@@ -3,6 +3,7 @@
 // Each writing one takes the worker capability, checked first, and a
 // key: acting once for each key is `once`. Hiding, deleting or
 // reporting a review is not offered (see the README).
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import { MarketingPost } from "@payroll/contract";
 import {
   marketingHolds, marketingIsKey, marketingIsPlainText, marketingOk,
@@ -54,7 +55,8 @@ async function publish(ctx: GbpCtx, client: string,
   const o = await openSession(ctx, client);
   if (!o.ok) return o;
   return once(ctx, client, i.idempotencyKey, "publish", i, (steps) =>
-    publishItem(ctx, client, o.session, post, plan, steps));
+    publishItem(classed(ctx, post.rateClass), client, o.session, post,
+      plan, steps));
 }
 
 async function removePost(ctx: GbpCtx, client: string, i: {

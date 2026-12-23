@@ -3,7 +3,9 @@
 //   live      WebGL draws every frame while the host is on screen.
 //   still     reduced motion: one frame at the spec's still time.
 //   fallback  no WebGL or data saver: the CSS gradient only.
-import { pace } from "./pace";
+import {
+  nextFrame, stopFrame,
+} from "../../../../tools/lib/governor.mjs";
 import { pixelRatioCap, type Env } from "../capabilities";
 import { isRtl } from "../capabilities";
 import { buildFragment, VERTEX_PASS } from "./glsl";
@@ -123,7 +125,6 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement, gl: GL,
   const ptr = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
   let pulse = [0.5, 0.5, -1], frames = 0, raf = 0, visible = false;
   let last = 0;
-  const rate = pace();
   for (const [k, d] of Object.entries(spec.uniforms)) {
     const v = opts.values?.[k] ?? (d.type === "float" ? d.value[0]! : d.value);
     setUniform(gl, loc(uniformName(k)), d.type, v as UniformValue);
@@ -135,8 +136,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement, gl: GL,
   gl.uniform1f(loc("uRtl"), isRtl(host) ? 1 : 0);
   const draw = () => {
     const [w, h] = canvasSize(canvas.clientWidth, canvas.clientHeight,
-      env, tier).map((v) => Math.max(1, Math.round(v * rate.scale()))) as
-      [number, number];
+      env, tier);
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h);
     }
@@ -152,8 +152,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement, gl: GL,
   const tick = (now: number) => {
     raf = 0;
     if (!visible) return;
-    raf = requestAnimationFrame(tick);
-    rate.frame(now);
+    raf = nextFrame(tick);
     if (now - last < 1000 / TIERS[tier].fps - 2) return;
     last = now; draw();
   };
@@ -174,7 +173,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement, gl: GL,
   if (still) draw();
   const io = new IntersectionObserver((es) => {
     visible = es.some((e) => e.isIntersecting);
-    if (visible && !raf && !still) raf = requestAnimationFrame(tick);
+    if (visible && !raf && !still) raf = nextFrame(tick);
   });
   io.observe(host);
   if (spec.pointer && !still) {
@@ -185,7 +184,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement, gl: GL,
   const stop = () => {
     if (gone) return;
     gone = true;
-    visible = false; cancelAnimationFrame(raf); io.disconnect();
+    visible = false; stopFrame(raf); io.disconnect();
     ro.disconnect(); canvas.remove();
     host.removeEventListener("pointermove", onMove);
     host.removeEventListener("pointerdown", onDown);

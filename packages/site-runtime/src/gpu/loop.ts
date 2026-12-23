@@ -1,6 +1,9 @@
 // Drives one started runner: sizes the canvas, follows the pointer,
 // pauses when off screen or hidden, and steps the particle count
 // down if frames run long. It owns no GPU code.
+import {
+  nextFrame, stopFrame,
+} from "../../../../tools/lib/governor.mjs";
 import { isRtl, pixelRatioCap, type Env } from "../capabilities";
 import type { Frame, LogEntry, Runner } from "./types";
 
@@ -55,7 +58,7 @@ export function drive(el: HTMLElement, canvas: HTMLCanvasElement,
   const schedule = () => {
     const run = !st.gone && !st.paused && st.visible && !document.hidden;
     if (!st.raf && run)
-      st.raf = requestAnimationFrame(tick);
+      st.raf = nextFrame(tick);
   };
   const ro = new ResizeObserver(size);
   const io = new IntersectionObserver((es) => {
@@ -76,11 +79,11 @@ export function drive(el: HTMLElement, canvas: HTMLCanvasElement,
     pause: (on) => {
       st.paused = on;
       st.lastDrawn = 0;
-      if (on) { cancelAnimationFrame(st.raf); st.raf = 0; } else schedule();
+      if (on) { stopFrame(st.raf); st.raf = 0; } else schedule();
     },
     stop: () => {
       st.gone = true;
-      cancelAnimationFrame(st.raf);
+      stopFrame(st.raf);
       ro.disconnect(); io.disconnect();
       el.removeEventListener("pointermove", point);
       el.removeEventListener("pointerleave", off);

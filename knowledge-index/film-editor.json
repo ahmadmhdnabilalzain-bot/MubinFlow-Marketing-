@@ -967,7 +967,7 @@
   ]},
   {"file":
    "series-edit.md",
-   "hash":"f4bb7ca1ab",
+   "hash":"a2fb29c164",
    "tags":[
    "episode","series","films","template","recaps","every","part","frames"
   ],"sections":[
@@ -1800,9 +1800,9 @@
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"b9e4babfca",
+   "hash":"7101e3ad5f",
    "tags":[
-   "versions","name","cover","loop","shorts","done","film","frame"
+   "versions","name","cover","loop","shorts","done","film","destination"
   ],"sections":[
    [1,1,"Playbook: versions and cover"],
    [5,2,"Trigger"],

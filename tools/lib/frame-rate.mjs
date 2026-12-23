@@ -194,3 +194,12 @@ export function judgePage(times, changed) {
   }
   return { ok: faults.length === 0, faults, slowestNewFps, peakFps: peak };
 }
+
+/** The publish context whose file check carries the post's class; a
+ * film posted without one is refused by the checker. */
+export function classed(ctx, rateClass) {
+  const check = ctx.o.check;
+  if (!check) return ctx;
+  return { ...ctx, o: { ...ctx.o,
+    check: (i) => check({ ...i, rateClass }) } };
+}

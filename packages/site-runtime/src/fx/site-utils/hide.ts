@@ -2,6 +2,9 @@
 // scroll up or near the top. A small dead zone stops jitter from a
 // trackpad flipping it. Focus inside the header keeps it visible, so a
 // keyboard visitor never loses the control they are on.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import type { Env } from "../../capabilities";
 
 /** Next hidden state from the last and current scroll positions. */
@@ -44,14 +47,14 @@ export function mountHide(header: HTMLElement, env: Env,
     if (keep || y <= (o.revealAt ?? 80) ||
       Math.abs(y - last) >= (o.threshold ?? 6)) last = y;
   };
-  const on = (): void => { if (!raf) raf = win.requestAnimationFrame(tick); };
+  const on = (): void => { if (!raf) raf = nextFrame(tick, win); };
   const focus = (): void => apply(false);
   win.addEventListener("scroll", on, { passive: true });
   header.addEventListener("focusin", focus);
   return { hidden: () => hidden, dispose: () => {
     win.removeEventListener("scroll", on);
     header.removeEventListener("focusin", focus);
-    win.cancelAnimationFrame(raf);
+    stopFrame(raf);
     s.transform = ""; s.transition = ""; header.removeAttribute("data-hidden");
     if (sticky) { s.position = was.position; s.top = was.top; }
   } };

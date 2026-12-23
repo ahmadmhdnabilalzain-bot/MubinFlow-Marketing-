@@ -67,8 +67,8 @@ ended; check against the claims list each time.
 ## Worked example (invented)
 
 Brief: Sadaf Dates (invented), a date grower, wants 30 daily films of
-45 s for the holy month, plus one 90 s opener. At 25 fps: a 3 s open
-(75 frames), a 4 s end card (100 frames), 38 s of story. Template
+45 s for the holy month, plus one 90 s opener. At 30 fps: a 3 s open
+(90 frames), a 4 s end card (120 frames), 38 s of story. Template
 frozen at episode one. Loudness reference set once; the 30 films
 measured within 0.8 LU. Recaps used only on the weekly film of day 7,
 14, 21 and 28: three facts, 18 s. One continuity error found at day 12

@@ -2,13 +2,16 @@
 // than its box shows at a pixel ratio of 2, and nothing moves while the
 // picture is off screen or the tab is hidden.
 
+import {
+  ratio as canvasRatio,
+} from "../../../tools/lib/governor.mjs";
 /** The canvas backing size: the picture's own, or less when the box it
  * is shown in (`css`, in CSS pixels; 0 when unknown) needs less. */
 export function backingSize(
   image: { width: number; height: number },
   css: { width: number; height: number },
 ): { width: number; height: number } {
-  const ratio = Math.max(1, Math.min(globalThis.devicePixelRatio || 1, 2));
+  const ratio = Math.max(1, canvasRatio(2));
   if (!css.width || !css.height) {
     return { width: image.width, height: image.height };
   }

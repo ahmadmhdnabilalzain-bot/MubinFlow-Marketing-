@@ -3,6 +3,7 @@
 // picture (bytes in the form), several pictures (each uploaded
 // unpublished, then one post), a film (an address Meta fetches) and
 // a reel (bytes to the upload host). Each step taken is noted.
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { MarketingPost } from "@payroll/contract";
 import type { MetaCtx } from "./ctx";
@@ -148,6 +149,7 @@ async function reel(c: Cx): Ans<Done> {
 /** Publishes one post to the Page; resumes from the steps noted. */
 export async function fbPublish(ctx: MetaCtx, client: string, s: Session,
   p: MarketingPost, x: Extra, steps: Steps): Ans<Done> {
+  ctx = classed(ctx, p.rateClass);
   const c: Cx = { ctx, client, token: s.pageToken, page: s.page, steps, x,
     p, w: { client, platform: "facebook" } };
   const k = p.kind, first = p.media[0];

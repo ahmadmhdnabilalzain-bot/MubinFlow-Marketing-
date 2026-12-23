@@ -2,6 +2,9 @@
 // mount's own pictures as one atlas (4 by 3 cells, cycled). Reduced
 // motion, no WebGL and a low-power hint draw a flat ground in the first
 // colour, never a gradient; a slow frame loop gives up the same way.
+import {
+  nextFrame, stopFrame, ratio,
+} from "../../governor.mjs";
 import { buildPreset, type PresetName } from '@src/site-shaders/src/presets';
 import { makeDrawer } from '@src/site-shaders/src/gl';
 import { FrameBudget } from '@src/site-shaders/src/budget';
@@ -71,14 +74,14 @@ export const fxPiece: Adapter = async (host, p, env) => {
   let raf = 0, seen = true, done = false;
   const io = new IntersectionObserver((r) => {
     seen = r.some((x) => x.isIntersecting);
-    if (seen && !raf && !done) raf = requestAnimationFrame(tick);
+    if (seen && !raf && !done) raf = nextFrame(tick);
   });
   io.observe(host);
   const tick = (ms: number): void => {
     raf = 0;
     if (done || !seen || document.hidden) return;
     // sharp on a phone (two at most); resizing clears, so only on change
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = ratio(2);
     const w = Math.round(host.clientWidth * dpr);
     const h2 = Math.round(host.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h2) { cv.width = w; cv.height = h2; }
@@ -89,19 +92,19 @@ export const fxPiece: Adapter = async (host, p, env) => {
     if (budget.frame(ms) === 'tripped') {
       stop(); flat(host, cols[0]!); return;
     }
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   };
   const vis = (): void => {
     budget.setHidden(document.hidden);
-    if (!document.hidden && !raf && !done) raf = requestAnimationFrame(tick);
+    if (!document.hidden && !raf && !done) raf = nextFrame(tick);
   };
   const stop = (): void => {
-    done = true; cancelAnimationFrame(raf); io.disconnect();
+    done = true; stopFrame(raf); io.disconnect();
     host.removeEventListener('pointermove', aim);
     document.removeEventListener('visibilitychange', vis);
     stage.remove();
   };
   document.addEventListener('visibilitychange', vis);
-  raf = requestAnimationFrame(tick);
+  raf = nextFrame(tick);
   return { dispose: stop };
 };

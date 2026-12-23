@@ -15,3 +15,5 @@ export function defaultFps(cls: RateClass, kind?: 'interface'): number;
 export function rateFault(cls: RateClass, fps: number): string;
 export function assertRate(cls: RateClass, fps: number): number;
 export function limitsAge(now?: string): string;
+export function classed<C extends { o: { check?: any } }>(ctx: C,
+  rateClass: RateClass | undefined): C;

@@ -79,7 +79,7 @@ ceilings; the titles; the cover candidates.
 ## Worked example: safe name rule
 
 Invented: Asir Juice Bar, Dubai, a 12-second loop for a mall screen
-that plays at 25 fps, 1080 x 1920. The source loop is 24 fps. The
+that plays at 30 fps, 1080 x 1920. The source loop is 24 fps. The
 client's file list:
 
 ```
@@ -90,14 +90,14 @@ asir_c0004_loop_9x16_en_v2.mp4
 `safe-names.mjs` fails the first (space, reserved character, upper
 case) and proposes `asir_loop_final_mall_screen.mp4`; the table goes in
 the hand-over note. The second passes. The pan in shot 2 is the
-judder risk. Choice (a): retime 24 to 25 fps with frame blending (a 4
-per cent change, inside the 3 to 8 per cent range of [speed and
-time](../frameworks/speed-and-time.md)) and check the pan frame by
-frame: it passes. Shot 3 drifts at its end and will not loop: choice
-(b) fails because the shorter loop drops the product. Write the costed
-regeneration line: 1080 x 1920 at 25 fps, unit price AED 1.80 / 0.9
-= AED 2.00, ours because the shot failed our own check; a client who
-asks for new content pays it as a new order, paid first.
+judder risk. Choice (a): converting 24 to 30 by repeating or blending
+frames is refused at delivery, and speeding the clip up to hide it is
+not allowed, so the shot is made again at 30. Shot 3 drifts at its end
+and will not loop: choice (b) fails because the shorter loop drops the
+product. Write the costed regeneration line: 1080 x 1920 at 30 fps,
+unit price AED 1.80 / 0.9 = AED 2.00, ours because the shot failed our
+own check; a client who asks for new content pays it as a new order,
+paid first.
 
 ## Decision points
 

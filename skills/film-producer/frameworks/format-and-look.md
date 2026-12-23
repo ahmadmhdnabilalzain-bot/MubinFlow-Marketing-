@@ -159,7 +159,7 @@ check; the arithmetic only tells you where to look. [judgment]
 - **2.39:1 at 24 fps, 172.8 degrees** fits a cinema trailer or a
   landscape and luxury hero shot under controlled light. It does not
   fit a vertical-first campaign or a bright LED-wall scene.
-- **16:9 at 25 fps** fits a UAE television or YouTube master and a
+- **16:9 at 25 fps** fits a UAE television master and a
   50 Hz location. It does not fit a film that will be conformed to a
   30 fps destination without a plan: judder.
 - **9:16 shot vertical at 30 fps** fits a social-only job. It does not
@@ -173,7 +173,7 @@ check; the arithmetic only tells you where to look. [judgment]
 - Luxury or fragrance: 2.39:1 or 1.85:1, 24 fps, 180 degrees,
   modern spherical or anamorphic, low-key 4:1 to 8:1, a cool-warm
   grade, fine grain, a slow locked or dolly move.
-- Food and hospitality: 16:9 or 4:5, 24 or 25 fps, a Cooke-type
+- Food and hospitality: 16:9 or 4:5, 30 fps (24 for cinema), a Cooke-type
   character lens, a 2:1 warm soft light, saturated reds and golds,
   a macro insert.
 - Interiors and architecture: 16:9, 24 fps, a 21 to 27 mm lens
@@ -181,7 +181,7 @@ check; the arithmetic only tells you where to look. [judgment]
   grade, verticals kept straight.
 - Retail and social: 9:16 or 4:5, 30 fps, a 35 mm look, a flat,
   clean light, bright and saturated, a handheld or locked feel.
-- Government or health: 16:9, 25 fps, a modern spherical lens,
+- Government or health: 16:9, 30 fps, a modern spherical lens,
   5,000 K light at 2:1, a neutral grade, no handheld shake.
 
 ## Words a video model obeys

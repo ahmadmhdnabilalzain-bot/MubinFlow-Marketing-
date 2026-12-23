@@ -167,7 +167,7 @@ bag's white label and the dark roasted beans sit in one frame: expose
 for the label's trace of detail, lift the beans' side with a white
 board. Lock focus on the roast date; a 2-second pull from the bag to
 the cup at the end: `Focus: bag, then cup, 2 s`. Format: the phone's
-4K default at 25 fps, one frame rate for the whole day; the brand film
+4K default at 30 fps, one frame rate for the whole day; the brand film
 the owner may want later would need a 10-bit mode and a storage
 plan. Done when a still shows the date readable, the label not
 clipped and the cup in focus.

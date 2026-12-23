@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11305212
+   "bytes": 11305214
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1608,
-   "bytes": 10553835
+   "bytes": 10553837
   },
   "seo-geo/craft": {
    "files": 956,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152688
+   "bytes": 11152690
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10189648
+   "bytes": 10189616
   },
   "website/order-steps": {
    "files": 61,
@@ -13848,9 +13848,9 @@
     "city-render-cost.md": [
      "Rendering a city: settings, memory and the pric...",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless o...",
-     "29d1ceccc7706132",
+     "ea7810ec505d55d5",
      "craft",
-     9024
+     9026
     ],
     "city-scatter-and-instancing.md": [
      "Scattering at city scale: instances, collection...",
@@ -20696,7 +20696,7 @@
      "render-plan-review.md": [
       "Reviewing a render plan for code-built video (R...",
       "Verified: 2026-12-14",
-      "74df2861a7f8e1a1",
+      "d9e983bc98e0bb6a",
       "craft",
       5213
      ],
@@ -20841,7 +20841,7 @@
       "cgi-vfx-direction.md": [
        "Framework: 3D, CGI and VFX direction",
        "Verified: 2026-12-14",
-       "cfca2e7b2e0d8a52",
+       "3e3026b5e2654130",
        "studies",
        4058
       ],
@@ -24944,7 +24944,7 @@
       "series-edit.md": [
        "Playbook: cut a series, episodes and recaps",
        "Verified: 2026-12-14",
-       "f94a0fa8e7da30c7",
+       "d2a1e26c01c57bbf",
        "studies",
        4287
       ]
@@ -25336,9 +25336,9 @@
      "versions-and-cover.md": [
       "Playbook: versions and cover",
       "Verified: 2026-12-14",
-      "2114c7083e9f9da2",
+      "0786e0cae2aa8685",
       "craft",
-      6607
+      6574
      ],
      "words-and-captions.md": [
       "Playbook: words and captions",
@@ -25472,9 +25472,9 @@
      "format-and-look.md": [
       "Format and look",
       "Read to set the sensor and delivery shape, aspe...",
-      "91c9b7a06d2237c9",
+      "1d6e02547df05f07",
       "craft",
-      10840
+      10839
      ],
      "frame-rate-arithmetic.md": [
       "Frame rate and timebase arithmetic",
@@ -26578,7 +26578,7 @@
      "match-generated-to-live.md": [
       "Playbook: match generated footage to live footage",
       "Verified: 2026-12-10",
-      "d6cc392d88df6325",
+      "afc69ea78bd358cf",
       "craft",
       4869
      ],
@@ -44099,7 +44099,7 @@
     "capture-fundamentals.md": [
      "Capture fundamentals: exposure, sensor, focus,...",
      "Read when briefing a person who films, choosing...",
-     "3eca1e47d78bfedf",
+     "71672dbdcc78b4a4",
      "craft",
      9800
     ],

@@ -9,6 +9,7 @@ import type { SnapLedger } from "./ledger";
 
 /** What a checker is asked, and answers. */
 export type FileCheck = (i: {
+  rateClass?: string | undefined;
   client: string; platform: "snapchat"; kind: string; file: string;
   bytes: Uint8Array;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;

@@ -4,6 +4,9 @@
 // frame budget trips when frames run long -> the cursor is removed and
 // the native pointer returns; a hidden tab -> no drawing. The native
 // pointer is hidden only while the cursor is on screen.
+import {
+  nextFrame, stopFrame, ratio,
+} from "../../../tools/lib/governor.mjs";
 import { FrameBudget, lowPowerHint, readHints, type BudgetOptions,
   type Hints } from "@payroll/marketing-site-shaders";
 import { marketingCursorDefaults, marketingCursorNormalise,
@@ -130,7 +133,7 @@ export function marketingMountCursorDef(stage: HTMLElement,
     if (stopped) return;
     const r = stage.getBoundingClientRect();
     tr.w = r.width; tr.h = r.height;
-    fit(stage, cv, Math.min(Number(s["maxDpr"]), devicePixelRatio || 1));
+    fit(stage, cv, ratio(Number(s["maxDpr"])));
     const dpr = cv.width / Math.max(1, r.width);
     const f = tr.frame(ms / 1000);
     if (!s["paused"]) inst.step?.({ ...f, dt: f.dt * Number(s["speed"]) });
@@ -149,12 +152,12 @@ export function marketingMountCursorDef(stage: HTMLElement,
   };
   const wake = (): void => {
     if (!raf && !stopped && !hidden && !document.hidden)
-      raf = requestAnimationFrame(tick);
+      raf = nextFrame(tick);
   };
   const vis = (): void => {
     budget.setHidden(document.hidden);
     // a frame already asked for is not drawn once the page is hidden
-    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    if (document.hidden) { stopFrame(raf); raf = 0; }
     wake();
   };
   // a new box or pixel ratio while the pointer rests: drawn again once
@@ -167,7 +170,7 @@ export function marketingMountCursorDef(stage: HTMLElement,
     ? globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") : null;
   const settle = (): void => {
     if (!calm?.matches || hidden || stopped) return;
-    cancelAnimationFrame(raf); state.mode = "off";
+    stopFrame(raf); state.mode = "off";
     state.reason = "reduced-motion"; cv.remove(); give();
   };
   calm?.addEventListener?.("change", settle);
@@ -185,7 +188,7 @@ export function marketingMountCursorDef(stage: HTMLElement,
       inst.dispose?.(); inst = make(); wake();
     },
     stop() {
-      stopped = true; cancelAnimationFrame(raf); cv.remove(); showNative();
+      stopped = true; stopFrame(raf); cv.remove(); showNative();
       boxed?.disconnect();
       globalThis.removeEventListener?.("resize", wake);
       if (!hidden) inst.dispose?.();

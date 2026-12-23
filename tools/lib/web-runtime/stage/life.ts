@@ -2,6 +2,9 @@
 // screen and the tab is visible, and a way out when the GPU takes the
 // WebGL context away. Nothing here draws.
 
+import {
+  nextFrame, stopFrame, ratio,
+} from "../../governor.mjs";
 /** Call `frame` every animation frame while `host` is on screen and
  * the tab is shown. Returns the function that ends it for good. */
 export function visibleFrames(host: HTMLElement,
@@ -11,11 +14,11 @@ export function visibleFrames(host: HTMLElement,
     raf = 0;
     if (!on || !seen || document.hidden) return;
     frame(now);
-    if (on) raf = requestAnimationFrame(run);
+    if (on) raf = nextFrame(run);
   };
   const kick = () => {
     if (on && !raf && seen && !document.hidden) {
-      raf = requestAnimationFrame(run);
+      raf = nextFrame(run);
     }
   };
   const io = typeof IntersectionObserver === "undefined" ? null :
@@ -26,7 +29,7 @@ export function visibleFrames(host: HTMLElement,
   document.addEventListener("visibilitychange", kick);
   kick();
   return () => {
-    on = false; cancelAnimationFrame(raf); raf = 0; io?.disconnect();
+    on = false; stopFrame(raf); raf = 0; io?.disconnect();
     document.removeEventListener("visibilitychange", kick);
   };
 }
@@ -59,7 +62,7 @@ export function releaseGl(cv: HTMLCanvasElement): void {
 export function boxSize(host: HTMLElement, max: number, dprMax = 2) {
   const b = host.getBoundingClientRect();
   // Never above 2, whatever the caller asks for (webgl-budget).
-  const k = Math.min(dprMax, Math.min(devicePixelRatio || 1, 2));
+  const k = Math.min(dprMax, ratio(2));
   const w = Math.max(1, b.width * k), h = Math.max(1, b.height * k);
   const s = Math.min(1, max / Math.max(w, h));
   return { width: Math.max(1, Math.round(w * s)),

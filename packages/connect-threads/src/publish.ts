@@ -5,6 +5,7 @@
 // one container for each item, then one for the whole. Each step is
 // noted, so a repeat resumes and never posts twice (the page: a
 // second publish of one `creation_id` returns the same post).
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import type { MarketingPost } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { isId, send, type Ans } from "./call";
@@ -126,6 +127,7 @@ async function parts(c: Cx, p: MarketingPost, x: Plan):
 /** Publishes one post. */
 export async function threadsPublish(ctx: ThreadsCtx, client: string,
   s: Session, p: MarketingPost, x: Plan, steps: Steps): Ans<Done> {
+  ctx = classed(ctx, p.rateClass);
   const have = steps.get("post");
   if (have) return marketingOk({ platformPostId: have,
     status: "published" as const });

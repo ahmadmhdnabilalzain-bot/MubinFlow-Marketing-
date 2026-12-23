@@ -5,6 +5,9 @@
 // reduced motion, a touch screen, a data saver, and a visitor who sent
 // Do Not Track or Global Privacy Control. A visible button turns the
 // cursors off, and then the page stops sending and listening.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import type { Env } from "../../capabilities";
 import { makePeers, makeSender } from "./peers";
 import { newId, readMessage, roomOf, type Message } from "./protocol";
@@ -105,7 +108,7 @@ export function mountLiveCursors(host: HTMLElement, env: Env,
     for (const [pid, el] of els) {
       if (!map.has(pid)) { el.remove(); els.delete(pid); }
     }
-    frame = live ? win.requestAnimationFrame(draw) : 0;
+    frame = live ? nextFrame(draw, win) : 0;
   };
   const move = (e: PointerEvent) => {
     const r = host.getBoundingClientRect();
@@ -124,14 +127,14 @@ export function mountLiveCursors(host: HTMLElement, env: Env,
     };
     host.addEventListener("pointermove", move);
     win.addEventListener("pagehide", bye);
-    frame = win.requestAnimationFrame(draw);
+    frame = nextFrame(draw, win);
   };
   const stop = () => {
     live = false;
     source?.close(); source = null;
     host.removeEventListener("pointermove", move);
     win.removeEventListener("pagehide", bye);
-    win.cancelAnimationFrame(frame);
+    stopFrame(frame);
     talk.stop();
     bye(); peers.clear(); layer.replaceChildren(); els.clear();
   };

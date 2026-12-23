@@ -1,6 +1,9 @@
 // One mount function for every scene block. It owns the canvas, the
 // renderer, the loop, visibility, resize, context loss and disposal;
 // a block only says what to build and how to draw one frame.
+import {
+  nextFrame, stopFrame,
+} from "../../../../tools/lib/governor.mjs";
 import type * as T from "three";
 import { isRtl, type Env } from "../capabilities";
 
@@ -116,11 +119,11 @@ function run(ctx: Ctx, b: Built, st: St, meter: FrameMeter,
       renderer.setPixelRatio(st.dpr);
       fit();
     }
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const stop = () => { stopFrame(raf); raf = 0; };
   const go = () => { if (!raf && st.form !== "still") {
-    last = performance.now(); raf = requestAnimationFrame(tick); } };
+    last = performance.now(); raf = nextFrame(tick); } };
   const io = new IntersectionObserver((es) => {
     st.visible = es.some((e) => e.isIntersecting);
     if (st.visible) go(); else stop();

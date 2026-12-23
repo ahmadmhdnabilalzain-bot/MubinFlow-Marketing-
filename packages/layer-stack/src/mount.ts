@@ -1,6 +1,9 @@
 // Puts a stack on a canvas: WebGL2 when there is one, a drawn still
 // when there is not, and a refusal (with the reason) when the stack
 // breaks a limit. Never throws for a missing GPU.
+import {
+  nextFrame, stopFrame,
+} from "../../../tools/lib/governor.mjs";
 import { createRenderer, type Renderer } from "./renderer";
 import { checkStack } from "./plan";
 import { paintStill } from "./still";
@@ -81,10 +84,10 @@ export function mountStack(canvas: HTMLCanvasElement, spec: StackSpec,
     draw: () => {}, passes: () => last,
     play() {
       const tick = (t: number) => { m.draw(t / 1000);
-        raf = requestAnimationFrame(tick); };
-      m.stop(); raf = requestAnimationFrame(tick);
+        raf = nextFrame(tick); };
+      m.stop(); raf = nextFrame(tick);
     },
-    stop() { if (raf) cancelAnimationFrame(raf); raf = 0; },
+    stop() { if (raf) stopFrame(raf); raf = 0; },
     dispose() { m.stop(); m.draw = () => {}; } };
   if (!verdict.ok) return { ...m, reason: verdict.reason };
   canvas.width = spec.width; canvas.height = spec.height;

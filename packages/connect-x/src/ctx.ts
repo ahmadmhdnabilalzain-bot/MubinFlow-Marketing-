@@ -37,6 +37,7 @@ export type XOptions = {
 /** What a checker is asked, and answers. `kind` is the delivery
  * profile's placement: `image`, `gif` or `video`. */
 export type FileCheck = (i: {
+  rateClass?: string | undefined;
   client: string; platform: "x"; kind: string; file: string;
   bytes: Uint8Array;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;

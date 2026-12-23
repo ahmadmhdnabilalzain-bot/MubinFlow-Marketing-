@@ -3,6 +3,7 @@
 // film. Each file is checked, then uploaded; alt text is attached by
 // the metadata call; then `POST /2/tweets` makes the post. Each step
 // taken is noted, so a repeat resumes and never posts twice.
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import type { MarketingPost } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { send, isId, type Ans } from "./call";
@@ -86,6 +87,7 @@ async function mediaIds(ctx: XCtx, client: string, s: Session,
 /** Publishes one post. */
 export async function xPublish(ctx: XCtx, client: string, s: Session,
   p: MarketingPost, steps: Steps): Ans<Done> {
+  ctx = classed(ctx, p.rateClass);
   const x = plan(p);
   if (typeof x === "string") return bad(x);
   const have = steps.get("post");

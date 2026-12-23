@@ -453,7 +453,8 @@ export const MARKETING_TOOLS = {
       + "grade, mix, composite or export (the act of your own pass), "
       + "from the timeline's stored file. A pass needs its earlier "
       + "pass signed; an export goes through the platform's delivery "
-      + "profile and is refused with the checker's reasons. An act "
+      + "profile and is refused with the checker's reasons. An export "
+      + "names rateClass: film, cinematic or animation. An act "
       + "answers at once with a job; wait for it." },
   site_look: { input: MarketingSiteLookInput,
     description: "See a page of the client's own site, or of a link "

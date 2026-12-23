@@ -169,7 +169,7 @@ async function run(o: FinishRunnerOptions, q: FinishRequest,
   let r: Rendering | Awaited<ReturnType<typeof marketingEditDeliver>>;
   if (p) {
     r = await marketingEditDeliver((x) => engineOf(o, q, x, w.layers) as
-      MarketingEditEngine, t, { ...ro, mode: "final" }, p);
+      MarketingEditEngine, t, { ...ro, mode: "final" }, p, q.rateClass);
   } else {
     r = await e.render(t, { ...ro, mode: q.times ? "stills" : "draft",
       ...(q.times ? { times: q.times } : {}) });

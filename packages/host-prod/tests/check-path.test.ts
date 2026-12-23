@@ -24,4 +24,15 @@ describe("the profile check by path", () => {
     expect(readdirSync(tmpdir()).filter((n) => n.startsWith("profile-"))
       .length).toBe(before);
   }, 60_000);
+
+  it("refuses a film that names no frame-rate class", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "chk-"));
+    const file = join(dir, "film.mp4");
+    execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i",
+      "testsrc2=size=320x240:rate=30", "-t", "1", "-pix_fmt", "yuv420p",
+      file]);
+    const r = await profileCheck(() => "2026-12-23")({ client: "demo-bakery",
+      platform: "tiktok", kind: "video", file: "film.mp4", path: file });
+    expect(!r.ok && r.differences.join()).toContain("no frame-rate class");
+  }, 60_000);
 });

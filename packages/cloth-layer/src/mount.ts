@@ -4,6 +4,9 @@
 // stops drawing while the canvas is off screen, and while the canvas
 // has lost its context (it draws again, from the same state, when the
 // browser gives the context back).
+import {
+  nextFrame, stopFrame,
+} from "../../../tools/lib/governor.mjs";
 import { quality } from "./budget";
 import { toRgba8 } from "./tex";
 import { createCloth, settle, stepCloth } from "./sim";
@@ -81,14 +84,14 @@ export function mountCloth(canvas: HTMLCanvasElement,
     const from = performance.now();
     draw();
     if (fit.spent(performance.now() - from)) { still = true; raf = 0; return; }
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   };
-  const halt = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+  const halt = () => { if (raf) stopFrame(raf); raf = 0; };
   // a frame is asked for only while the sheet may move and be seen
   const go = () => {
     if (still || raf || !onScreen || lost || ended) return;
     last = 0;
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   };
   const seen = typeof IntersectionObserver === "function"
     ? new IntersectionObserver((es) => {

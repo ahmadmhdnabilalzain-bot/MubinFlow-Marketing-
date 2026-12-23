@@ -11,7 +11,7 @@ import { AAC, H264, make, text, tone, video } from "./kit";
 vi.setConfig({ testTimeout: 60_000 });
 
 const reel = getProfile("instagram.reel")!;
-const NOW = { now: "2026-12-07" };
+const NOW = { now: "2026-12-07", rateClass: "film" as const };
 const MP4 = ["-movflags", "+faststart", "-use_editlist", "0"];
 
 const reelFile = (size = "1080x1920", rate = 30, secs = 3,
@@ -43,6 +43,11 @@ describe("a film that breaks a published figure", () => {
       + "at least 23");
   });
 
+  it("is refused when no frame-rate class is named", async () => {
+    const r = await checkFile(reelFile(), reel, { now: NOW.now });
+    expect(r.differences.join()).toContain("no frame-rate class");
+  });
+
   it("is refused at 301 MB", () => {
     const d = checkMeasured({ kind: "video", format: "mp4",
       bytes: 301_000_000, frameRate: 30 }, reel, NOW).differences;
@@ -57,7 +62,8 @@ describe("a film that breaks a published figure", () => {
       const r = await checkFile(at24, reel, { ...NOW, rateClass });
       expect(r.ok, rateClass).toBe(ok);
     }
-    const old = await checkFile(at24, reel, { now: "2027-03-01" });
+    const old = await checkFile(at24, reel,
+      { ...NOW, now: "2027-03-01" });
     expect(old.warnings?.join()).toContain("read on 2026-12-23");
     expect(old.ok).toBe(true);
   });
@@ -242,7 +248,8 @@ describe("a profile read long ago", () => {
   });
 
   it("puts the warning in the answer, not in the verdict", async () => {
-    const r = await checkFile(reelFile(), reel, { now: "2027-12-01" });
+    const r = await checkFile(reelFile(), reel,
+      { ...NOW, now: "2027-12-01" });
     expect(r.stale?.ageDays).toBeGreaterThan(180);
     expect(r.ok).toBe(true);
   });

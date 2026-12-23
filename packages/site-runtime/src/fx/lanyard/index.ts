@@ -3,6 +3,9 @@
 // must not move (reduced motion, data saver, low memory)
 // gets one posed badge image and no loop. Arrow keys push the badge, so
 // the effect needs no pointer.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import type { Env } from "../../capabilities";
 import { watchSize } from "../../interact/resize";
 import { badgeFace, badgeTransform, fitView, ropePath, stillImage,
@@ -82,16 +85,16 @@ function hang(host: HTMLElement, want: LanyardWant, plan: LanyardPlan) {
     for (; acc >= STEP; acc -= STEP) rig.step();
     draw();
     idle = rig.settled() ? idle + 1 : 0;
-    raf = idle > 90 ? 0 : requestAnimationFrame(frame);
+    raf = idle > 90 ? 0 : nextFrame(frame);
   };
   const wake = () => {
     if (raf) return;
     prev = performance.now(); idle = 0;
-    raf = requestAnimationFrame(frame);
+    raf = nextFrame(frame);
   };
   rig.nudge(1.5); wake();
   return { rig, badge: dom.badge, destroy() {
-    cancelAnimationFrame(raf); unwire(); rig.dispose();
+    stopFrame(raf); unwire(); rig.dispose();
     host.innerHTML = "";
   } };
 }

@@ -5,6 +5,9 @@
 // target shown in the same rounded frame (a card). Reduced motion
 // draws one frame at rest; with no WebGL, data saver or low memory
 // the poster in the HTML stays. Right-to-left mirrors the frame.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import type * as T from "three";
 import { isRtl, type Env } from "../../capabilities";
 
@@ -211,11 +214,11 @@ function loop(el: HTMLElement, canvas: HTMLCanvasElement, plan: PortalPlan,
       if (step === "static") return slow();
       st.dpr = step.dpr; renderer.setPixelRatio(st.dpr); fit();
     }
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   };
-  const halt = () => { cancelAnimationFrame(raf); raf = 0; };
+  const halt = () => { stopFrame(raf); raf = 0; };
   const go = () => {
-    if (!raf && plan.loop) raf = requestAnimationFrame(tick);
+    if (!raf && plan.loop) raf = nextFrame(tick);
   };
   const io = new IntersectionObserver((es) => {
     st.visible = es.some((e) => e.isIntersecting);

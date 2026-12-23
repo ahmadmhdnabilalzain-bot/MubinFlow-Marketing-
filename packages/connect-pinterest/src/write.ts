@@ -1,6 +1,7 @@
 // The writing operations offered: publish a Pin, remove a Pin, create
 // a board. Each takes the worker capability, which is checked first,
 // and a key: acting once for each key is `once`.
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import { MarketingPost } from "@payroll/contract";
 import {
   marketingHolds, marketingIsKey, marketingIsPlainText, marketingOk,
@@ -49,7 +50,7 @@ async function publish(ctx: PinCtx, client: string,
   const o = await openSession(ctx, client);
   if (!o.ok) return o;
   return once(ctx, client, i.idempotencyKey, "publish", i, (steps) =>
-    pinPublish(ctx, client, o.session, x, steps));
+    pinPublish(classed(ctx, post.rateClass), client, o.session, x, steps));
 }
 
 async function removePost(ctx: PinCtx, client: string, i: {

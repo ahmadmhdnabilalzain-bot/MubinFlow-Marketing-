@@ -42,6 +42,8 @@ export const MarketingFilmFinishInput = z.strictObject({
   key: MarketingMakeKey.optional(),
   timeline: Ref.optional(),
   profile: boundedText(1, 80, "id").optional(),
+  /** `export`: the film's frame-rate class (rule 5ai); none is refused. */
+  rateClass: z.enum(["animation", "cinematic", "film"]).optional(),
   /** `export-picture`: the placements (delivery profiles) to write. */
   // bound: guard: files one export call renders
   profiles: z.array(boundedText(1, 80, "id")).min(1).max(8).optional(),
@@ -54,7 +56,8 @@ export const MarketingFilmFinishInput = z.strictObject({
     ctx.addIssue({ code: "custom", path: [path], message });
   if (v.act === "wait") {
     if (!v.job) bad("job", "name the job to wait for");
-    for (const k of ["key", "timeline", "profile", "profiles", "draft",
+    for (const k of ["key", "timeline", "profile", "rateClass", "profiles",
+      "draft",
       "times"] as const) if (v[k] !== undefined) bad(k, "only an act has this");
     return;
   }

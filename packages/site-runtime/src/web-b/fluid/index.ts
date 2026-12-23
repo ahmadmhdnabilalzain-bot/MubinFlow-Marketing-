@@ -4,6 +4,9 @@
 // section keeps the existing `fluid-gradient` shader, so a page never
 // shows a hole. Reduced motion gets one still frame. The grid is capped
 // so a big screen cannot ask for a huge field.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import { WebGLRenderer } from "three";
 import { pixelRatioCap, type Env } from "../../capabilities";
 import { fluidGradient } from "../../shaders/fluid-gradient";
@@ -134,7 +137,7 @@ function live(host: HTMLElement, renderer: WebGLRenderer, plan: FluidPlan,
     show(); frames = 1;
   }
   const tick = (t: number) => {
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
     if (!seen || gone) return;
     const dt = Math.min(0.033, (t - (last || t)) / 1000 || 0.016);
     last = t; solver.step(dt); show(); frames++;
@@ -153,7 +156,7 @@ function live(host: HTMLElement, renderer: WebGLRenderer, plan: FluidPlan,
     io = new IntersectionObserver((es) => { seen = es.some((e) =>
       e.isIntersecting); });
     io.observe(host);
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   }
   const ro = new ResizeObserver(() => {
     const { width, height } = box();
@@ -164,7 +167,7 @@ function live(host: HTMLElement, renderer: WebGLRenderer, plan: FluidPlan,
   ro.observe(host);
   return { plan, frames: () => frames, solver: () => solver,
     fallback: () => null, stir, stop() {
-      gone = true; cancelAnimationFrame(raf); io?.disconnect();
+      gone = true; stopFrame(raf); io?.disconnect();
       if (move) host.removeEventListener("pointermove", move);
       ro.disconnect(); solver.dispose(); renderer.dispose();
       renderer.forceContextLoss?.(); renderer.domElement.remove();

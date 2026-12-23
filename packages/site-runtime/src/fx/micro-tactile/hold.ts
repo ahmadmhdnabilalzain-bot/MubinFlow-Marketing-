@@ -1,6 +1,9 @@
 // Press and hold to confirm. Pointer: hold the button. Keyboard: hold
 // Enter or Space. Let go early and it cancels; held long enough it
 // confirms once, announces it, and fires `mt-confirm`.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import { COPY, type Lang } from "./copy";
 import {
   announce, confirmEvent, hiddenText, isReduced, uid, type Control,
@@ -82,7 +85,7 @@ export function mountHold(host: HTMLElement, o: HoldOpts): Control {
     const r = m.tick(now());
     paint(r.progress);
     if (r.finished) return finish();
-    if (m.active) raf = requestAnimationFrame(loop);
+    if (m.active) raf = nextFrame(loop);
   };
   const finish = () => {
     btn.dataset["state"] = "done"; announce(copy.holdDone, doc);
@@ -91,11 +94,11 @@ export function mountHold(host: HTMLElement, o: HoldOpts): Control {
   const press = () => {
     if (m.done) return;
     m.press(now()); btn.dataset["state"] = "holding";
-    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    stopFrame(raf); raf = nextFrame(loop);
   };
   const release = () => {
     if (!m.release()) return;
-    cancelAnimationFrame(raf); paint(0);
+    stopFrame(raf); paint(0);
     btn.dataset["state"] = "idle"; announce(copy.holdCancel, doc);
   };
   const key = (type: "keydown" | "keyup") => (e: KeyboardEvent) => {
@@ -117,6 +120,6 @@ export function mountHold(host: HTMLElement, o: HoldOpts): Control {
   btn.addEventListener("blur", release);
   return {
     el: btn, state: () => btn.dataset["state"] ?? "idle",
-    destroy() { cancelAnimationFrame(raf); btn.remove(); hint.remove(); },
+    destroy() { stopFrame(raf); btn.remove(); hint.remove(); },
   };
 }

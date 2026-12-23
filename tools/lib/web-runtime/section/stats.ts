@@ -1,6 +1,9 @@
 // stat-count: each [data-count] counts up once when it is seen and ends
 // exactly as written. Latin and Arabic-Indic digits keep their form; the
 // width is held so nothing jitters.
+import {
+  nextFrame, stopFrame,
+} from "../../governor.mjs";
 import type { Adapter } from "../core";
 
 const AR = "٠١٢٣٤٥٦٧٨٩";
@@ -37,11 +40,11 @@ function count(el: HTMLElement, frames: Set<number>): void {
     const k = Math.min(1, (now - from) / 1200);
     el.textContent = k < 1
       ? written.replace(found, at(1 - (1 - k) ** 3)) : written;
-    if (k < 1) frames.add(requestAnimationFrame(tick));
+    if (k < 1) frames.add(nextFrame(tick));
     else { el.removeAttribute("data-mf-up");
       el.removeAttribute("aria-label"); }
   };
-  frames.add(requestAnimationFrame(tick));
+  frames.add(nextFrame(tick));
 }
 
 export const statCount: Adapter = (host, _p, env) => {
@@ -55,5 +58,5 @@ export const statCount: Adapter = (host, _p, env) => {
   }), { threshold: 0.6 });
   items.forEach((i) => io.observe(i));
   return { dispose: () => { io.disconnect();
-    frames.forEach((f) => cancelAnimationFrame(f)); } };
+    frames.forEach((f) => stopFrame(f)); } };
 };

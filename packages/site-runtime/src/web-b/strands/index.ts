@@ -3,6 +3,9 @@
 // shorter strands; reduced motion gets one settled frame and no loop;
 // no WebGL or a data saver gives no mount at all, so the page keeps its
 // poster. The caps are per tier, whatever the page asks for.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import { PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
 import { pixelRatioCap, type Env } from "../../capabilities";
 import { tierFor } from "../../shaders/fallback";
@@ -161,7 +164,7 @@ function run(host: HTMLElement, field: Strands, plan: StrandsPlan,
   size: () => void): () => void {
   let raf = 0, seen = true, gone = false, last = 0;
   const tick = (t: number) => {
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
     if (!seen || gone) return;
     const dt = Math.min(0.05, (t - (last || t)) / 1000 || 0.016);
     last = t; field.advance(dt, plan.wind, ptr); draw();
@@ -170,9 +173,9 @@ function run(host: HTMLElement, field: Strands, plan: StrandsPlan,
     seen = es.some((e) => e.isIntersecting); });
   const ro = new ResizeObserver(size);
   const stopPointer = trackPointer(host, plan, camera, ptr);
-  io.observe(host); ro.observe(host); raf = requestAnimationFrame(tick);
+  io.observe(host); ro.observe(host); raf = nextFrame(tick);
   return () => {
-    gone = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
+    gone = true; stopFrame(raf); io.disconnect(); ro.disconnect();
     stopPointer();
   };
 }
