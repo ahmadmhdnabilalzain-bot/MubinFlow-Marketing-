@@ -2,6 +2,7 @@
 import { when } from "@payroll/marketing-site-booking";
 import { money } from "@payroll/marketing-site-shop";
 import { CalendarDays, ShoppingBag } from "lucide-react";
+import { clientLine } from "../../../../../../org/client-arabic/lines";
 import { Button, Card } from "../../../components/app";
 import { Empty } from "../../../components/states/empty";
 import type { Locale } from "../../../i18n/config";
@@ -34,7 +35,7 @@ export function Bookings({ list, say, locale }:
         <br /><span className="app-t-small">{when(b, locale)} ·{" "}
           {say(b.status)}</span></span>
       {b.status !== "cancelled" && <Act action={actOnBooking}
-        label={say("cancelled")} fields={{ id: b.id }} />}
+        label={clientLine("site-booking.cancel")[locale]} fields={{ id: b.id }} />}
     </li>)}
   </ul></Card>;
 }
@@ -43,8 +44,12 @@ const stateOf = (o: Lists["orders"][number]): string =>
   o.payment && o.state === "awaiting-payment" ? "onDelivery"
     : o.state === "paid" ? "paidState" : o.state;
 
-export function Orders({ list, say, locale }:
-  { list: Lists["orders"]; say: Say; locale: Locale }) {
+type Named = { id: string; name: { en: string; ar: string } };
+
+export function Orders({ list, say, locale, products }: {
+  list: Lists["orders"]; say: Say; locale: Locale; products: Named[] }) {
+  const named = (id: string) =>
+    products.find((p) => p.id === id)?.name[locale] ?? id;
   if (list.length === 0) {
     return <Empty Icon={ShoppingBag} title={say("noOrders")}
       testId="no-shop-orders" />;
@@ -56,10 +61,11 @@ export function Orders({ list, say, locale }:
         <span><bdi>{o.buyer.name}</bdi> ·{" "}
           <bdi dir="ltr">{o.buyer.phone}</bdi><br />
           <span className="app-t-small">
-            <bdi>{o.lines.map((l) => `${l.qty} × ${l.productId}`)
+            <bdi>{o.lines.map((l) => `${l.qty} × ${named(l.productId)}`)
               .join(", ")}</bdi> · {money(o.totalFils, locale)} ·{" "}
             {say(stateOf(o))}<br />
-            <bdi>{o.buyer.address}, {o.buyer.emirate}</bdi></span></span>
+            <bdi>{o.buyer.address}</bdi>,{" "}
+            {clientLine(`site-shop.${o.buyer.emirate}`)[locale]}</span></span>
         <span className="flex gap-2">
           {(cash || o.state === "paid") && <Act action={actOnOrder}
             label={say("markDelivered")}

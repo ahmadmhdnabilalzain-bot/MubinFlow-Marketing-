@@ -17,8 +17,15 @@ export const ownBook: CalendarPort = {
   remove: async () => ({ ok: true }),
 };
 
-export const originOf = (h: ProdHost): string =>
-  h.config.app?.origin ?? "";
+/** The app's address for links in mail: its origin and base path. */
+export function originOf(h: ProdHost,
+  env: Record<string, string | undefined> = process.env): string {
+  const set = h.config.app?.origin ?? env.APP_ORIGIN?.trim();
+  if (!set) return "";
+  const base = (env.MARKETING_BASE_PATH ?? "/marketing").trim()
+    .replace(/^\/+|\/+$/g, "");
+  return `${new URL(set).origin}${base ? `/${base}` : ""}`;
+}
 
 export function bookingOf(h: ProdHost, client: string, s: Saved) {
   const b = s.booking!;

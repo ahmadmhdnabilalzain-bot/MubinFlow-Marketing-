@@ -1,4 +1,6 @@
 import { getLocale } from "next-intl/server";
+import { shownDir, shownLang }
+  from "../../../../../../org/client-arabic/lines";
 import { withBase } from "../../../lib/base-path";
 import { isLocale } from "../../../i18n/config";
 import { commerce } from "../../../server/commerce";
@@ -24,7 +26,10 @@ export default async function Commerce({ searchParams }: {
   const [lists, settings] = await Promise.all([
     m.ownerLists(h, seat.client), m.readSettings(h, seat.client)]);
   const link = (p: string) => withBase(`/site/${seat.client}/${p}`);
-  return <div className="app-rise grid gap-4">
+  // English words are never set right to left (not yet gated in Arabic)
+  const lang = shownLang(locale, "commerce-owner.save");
+  const dir = shownDir(locale, "commerce-owner.save");
+  return <div lang={lang} dir={dir} className="app-rise grid min-w-0 gap-4">
     <h1 className="app-t-h1">{say("pageTitle")}</h1>
     {q.r === "saved" && <p role="status">{say("saved")}</p>}
     {q.e && <p role="alert">{say("actionFailed")}</p>}
@@ -38,7 +43,8 @@ export default async function Commerce({ searchParams }: {
     <h2 className="app-t-h2">{say("bookings")}</h2>
     <Bookings list={lists.bookings} say={say} locale={locale} />
     <h2 className="app-t-h2">{say("orders")}</h2>
-    <Orders list={lists.orders} say={say} locale={locale} />
+    <Orders list={lists.orders} say={say} locale={locale}
+      products={settings?.shop?.products ?? []} />
     <h2 className="app-t-h2">{say("settings")}</h2>
     <SettingsForm value={settings} say={say} locale={locale} />
   </div>;

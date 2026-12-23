@@ -7,6 +7,7 @@ import {
   commerceDoor, commerceSweep, ownerLists, saveSettings,
   cancelBooking, clientOrderAct, type CommerceDeps,
 } from "../src";
+import { originOf } from "../src/commerce-booking";
 import { freshDb, hand, host } from "./kit";
 
 const CLIENT = "demo-bakery";
@@ -49,6 +50,16 @@ const buyer = { name: "Sample Buyer", phone: "+971501234567",
   qty_cake: "1" };
 const orderId = (n: number) =>
   `00000000-0000-4000-8000-00000000000${n}`;
+
+describe("the links in a message", () => {
+  it("carry the app's origin and base path", () => {
+    const h = { config: { app: { origin: "https://app.example.ae" } } };
+    expect(originOf(h as never, {}))
+      .toBe("https://app.example.ae/marketing");
+    expect(originOf(h as never, { MARKETING_BASE_PATH: "" }))
+      .toBe("https://app.example.ae");
+  });
+});
 
 describe("the booking door", () => {
   it("takes a booking once, mails it and lets it be cancelled",

@@ -8,13 +8,13 @@ import type { Say } from "./words";
 import { clientLine } from "../../../../../../org/client-arabic/lines";
 import type { Locale } from "../../../i18n/config";
 
-const BOX = "app-focus block min-h-11 w-full rounded-md border "
+const BOX = "app-focus block min-h-11 w-full min-w-0 rounded-md border "
   + "border-[var(--app-line)] bg-transparent px-3";
 
 const Field = ({ name, label, value, type = "text" }: { name: string;
   label: string; value?: string | number | undefined; type?: string }) =>
-  <label className="app-t-label block">{label}
-    <input className={BOX} name={name} type={type} defaultValue={value}
+  <label className="app-t-label block min-w-0">{label}
+    <input className={BOX} dir="auto" name={name} type={type} defaultValue={value}
       {...(type === "number" ? { min: 0, step: "any" } : {})} /></label>;
 
 const aedOf = (fils?: number) => fils === undefined ? undefined : fils / 100;
@@ -28,14 +28,15 @@ function Booking({ v, say, locale }: { say: Say; locale: Locale;
       value={v?.durationMin ?? 30} />
     <Field name="closed" label={say("closed")}
       value={v?.closed.join(" ")} />
-    <fieldset className="grid gap-2 sm:col-span-2">
+    <fieldset className="grid min-w-0 gap-2 sm:col-span-2">
       <legend className="app-t-label">{say("days")}</legend>
       {DAY_IDS.map((d) => {
         const day = clientLine(`site-booking.${["sun", "mon", "tue", "wed",
           "thu", "fri", "sat"][Number(d)]}`)[locale];
         const w = v?.open[d]?.[0];
-        return <div key={d} className="grid grid-cols-3 items-end gap-2">
-          <span>{day}</span>
+        return <div key={d} className={"grid grid-cols-2 items-end gap-2 "
+          + "sm:grid-cols-3"}>
+          <span className="col-span-2 sm:col-span-1">{day}</span>
           <Field name={`from${d}`} label={say("from")} type="time"
             value={w?.from} />
           <Field name={`to${d}`} label={say("to")} type="time"
