@@ -20,3 +20,9 @@ export function storeName(base, lane, madeMs) {
   return /^rec-\d{3}-/.test(base)
     ? `${stamp(madeMs)}-${lane}-${base}` : base;
 }
+
+/** A name that carries its time already stays as it is. */
+export function stamped(base, lane, madeMs) {
+  return /(^|-)\d{8}-\d{6}-/.test(base)
+    ? base : `${stamp(madeMs)}-${lane}-${base}`;
+}

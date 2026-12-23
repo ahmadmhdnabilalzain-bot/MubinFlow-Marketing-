@@ -4,13 +4,15 @@
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { call, dropState, fetchFile, health, loadState, outDir,
+import { call, dropState, fetchFile, health, loadState, lock, outDir,
   saveState } from './lib/visit/client.mjs';
 import { end, laneName, pods, rent } from './lib/visit/rent.mjs';
+import { billed, charge } from './lib/visit/money.mjs';
 import { keepCommand, store } from './lib/visit/keep-cli.mjs';
 
 export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   start [--replace]      rent a machine and wait until it draws (~4 min)
+        [--card a,b]     ask for these cards only
   stop [--discard]       end it; refused while a recording is not fetched
                          (also: 20 idle minutes, 4 hours at most)
   status                 mode, address, recording, money left
@@ -55,6 +57,7 @@ export async function start(lane, args, d = { rent, health, sleep,
   terminate: end, clock: Date.now, link }) {
   const token = randomBytes(32).toString('hex');
   const got = await d.rent({ lane, token, replace: Boolean(args.replace),
+    ...(args.card ? { cards: args.card.split(',') } : {}),
     may: (pod) => mayReplace(lane, pod, args),
     idleMs: args.idle && Number(args.idle) * 60_000 });
   const state = { ...got, token };
@@ -94,7 +97,8 @@ export async function mayReplace(lane, pod, args, ask = call) {
   } catch { return false; }
 }
 
-export async function stop(lane, d = { pods, end, ask: call }, args = {}) {
+export async function stop(lane, d = { pods, end, ask: call, billed },
+  args = {}) {
   const state = loadState(lane);
   const hours = (Date.now() - state.at) / 3600_000;
   const me = await d.pods();
@@ -112,9 +116,21 @@ export async function stop(lane, d = { pods, end, ask: call }, args = {}) {
     }
     await d.end(state.id);
   }
+  const line = charge(state, { billed: await d.billed?.(state.id) });
   dropState(lane);
-  return { ended: state.card, minutes: Math.round(hours * 60),
+  return { ended: state.card, costUsd: line.costUsd,
+    minutes: Math.round(hours * 60),
     aboutUsd: Number((hours * state.usdPerHour).toFixed(2)) };
+}
+
+/** A machine of this lane that ended itself is charged from the bill. */
+export async function settle(lane, d = { pods, billed }) {
+  let state;
+  try { state = loadState(lane); } catch { return null; }
+  if ((await d.pods()).pods.some((p) => p.id === state.id)) return null;
+  const line = charge(state, { billed: await d.billed(state.id) });
+  dropState(lane);
+  return line;
 }
 
 /** Gives the new machine the lane's store, so takes copy themselves. */
@@ -131,10 +147,18 @@ export async function link(lane, state, d = { store, call }) {
 export async function main(argv) {
   const { cmd, rest, lane, args } = parse(argv);
   if (cmd === 'help') return HELP;
-  if (cmd === 'start') return start(lane, args);
+  if (cmd === 'start') {
+    const free = lock(lane);
+    try {
+      await settle(lane);
+      return await start(lane, args);
+    } finally { free(); }
+  }
   if (cmd === 'stop') return stop(lane, undefined, args);
   if (cmd === 'keep' || cmd === 'kept') {
-    return keepCommand(cmd, rest, lane, args);
+    const r = await keepCommand(cmd, rest, lane, args);
+    if (r.failed?.length) process.exitCode = 1;
+    return r;
   }
   const state = loadState(lane);
   if (cmd === 'fetch') {
