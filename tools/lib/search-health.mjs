@@ -39,7 +39,7 @@ const stale = (kit, docs) => {
 export function searchHealth(root, { status = runtimeStatus(),
   kit = denseKit(root, status), docs, models = checkModels } = {}) {
   const bad = (why) => ({ ok: false,
-    note: `knowledge search is degraded: ${why}`.slice(0, 300) });
+    note: `knowledge search is degraded: ${why}` });
   if (!status.ok) return bad(`words only, ${status.why}`);
   if (!kit.store) return bad(`words only, ${kit.why}`);
   if (kit.lacks) return bad(`${kit.lacks}; ${REBUILD}`);
