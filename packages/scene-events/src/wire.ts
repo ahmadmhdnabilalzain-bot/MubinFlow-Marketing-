@@ -25,12 +25,16 @@ export function wireAppear(el: HTMLElement, b: Appear, threshold: number,
   win: Window, off: (fn: () => void) => void, kick: () => void): void {
   const IO = (win as Window & typeof globalThis).IntersectionObserver;
   if (!IO) { b.inView(true); kick(); return; }
+  // A block taller than the screen can never show that share of itself,
+  // so filling the same share of the screen counts too.
+  const enough = (e: IntersectionObserverEntry) => e.isIntersecting
+    && (e.intersectionRatio >= threshold || e.intersectionRect.height
+      >= (e.rootBounds?.height ?? win.innerHeight) * threshold);
   const io = new IO(es => {
-    for (const e of es) {
-      b.inView(e.isIntersecting && e.intersectionRatio >= threshold);
-    }
+    for (const e of es) b.inView(enough(e));
     kick();
-  }, { threshold: [0, threshold] });
+  }, { threshold: [threshold,
+    ...Array.from({ length: 101 }, (_, i) => i / 100)] });
   io.observe(el);
   off(() => io.disconnect());
 }

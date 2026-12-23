@@ -15,7 +15,7 @@ import { MODEL_OF, planRestyleOp, restyleFaults, restyleFilm }
   from './social-genfilm-restyle.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
 import { standInPng } from './social-pictures.mjs';
-import { socialSeams } from './social-order-seams.mjs';
+import { socialSeams } from './social-approved-seams.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const mod = (rel) => import(new URL(rel, `file://${root}`).href);

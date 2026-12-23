@@ -21690,11 +21690,20 @@
     "seo",
     "flow"
    ],
-   "check": "code",
-   "evidence": [
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The batch path stands and is safe over a restart; no step ",
+    "uses it. Mark the not-live steps that hold no tool, send ",
+    "them as a batch, and prove one real batch at the half ",
+    "price."
+   ],
+   "also": [
     "tools/rules-u11.test.mjs",
     "packages/queue/tests/batch.test.ts",
     "packages/runner/tests/batchable.test.ts",
+    "packages/queue/tests/round2-batch.test.ts",
     "tools/leftovers.test.mjs"
    ],
    "kinds": "seo-geo"
@@ -29186,13 +29195,18 @@
     "\"everything will finish today. i am staying awake\""
    ],
    "applies": [
-    "process"
+    "copy"
    ],
-   "check": "n/a",
-   "reasonKey": "process",
+   "check": "review",
+   "reasonKey": "open",
    "reason": [
-    "process (ledger map): a late rule turns the check red; the ",
-    "launch list for the owner is open"
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "What only the owner can supply for launch is named to him ",
+    "today; everything else is finished or shown to him with ",
+    "its reason."
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29209,11 +29223,16 @@
    "applies": [
     "process"
    ],
-   "check": "n/a",
-   "reasonKey": "process",
+   "check": "review",
+   "reasonKey": "open",
    "reason": [
-    "process (ledger map): the reading record is kept by code; ",
-    "the lists are not at zero yet"
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Thirteen workers read the last unread files, each with a ",
+    "record; the findings stand in one plan, and the plan is ",
+    "worked off."
+   ],
+   "also": [
+    "tools/audit-read.test.mjs"
    ],
    "kinds": "all"
   },

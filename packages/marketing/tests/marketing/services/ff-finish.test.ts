@@ -85,7 +85,7 @@ describe("film_finish", () => {
         { pass: "rough-cut", engine: "draft", machineMs: 1000,
           outcome: "done" }]);
     });
-  it("keeps a refusal of the engine and a film the viewer faulted",
+  it("keeps a refusal of the engine, with its words and no file",
     async () => {
       const no: FinishRunner = async () => ({ ok: false, code: "refused",
         message: "delivery:instagram.reel: the file has an edit list" });

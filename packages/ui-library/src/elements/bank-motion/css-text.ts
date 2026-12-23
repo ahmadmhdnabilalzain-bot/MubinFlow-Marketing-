@@ -60,7 +60,7 @@ var(--mf-bg));}
 .mfb-tx-shift>span{animation:none;transition:transform .3s var(--mf-ease);}
 .mfb-tx-shift>span:nth-child(odd):hover{transform:translateY(-4px);}
 .mfb-tx-shift>span:nth-child(even):hover{transform:translateY(4px);}
-.mfb-tx-cycle>span{animation:mfb-t-cycle 3s var(--mf-ease) infinite;
+.mfb-tx-cycle>span{animation:mfb-t-cycle 2.4s var(--mf-ease) 1;
 animation-delay:calc(var(--i) * .3s);color:var(--mf-fg-2);}
 @keyframes mfb-t-rise{from{opacity:0;transform:translateY(16px)}}
 @keyframes mfb-t-fade{from{opacity:0}}

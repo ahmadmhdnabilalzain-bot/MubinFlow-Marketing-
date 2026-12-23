@@ -1,0 +1,68 @@
+Social order rehearsal, 23 December 2026. A made-up UAE business, the real
+order job, store, wiring and seams; every model, picture, render, voice
+and film call is a stand-in (no model or paid call was made in this run).
+The order goes from brief to payment, month plan, script approval, making,
+piece approval and the delivery package, once in English and once in
+English and Arabic. Clock turned by hand.
+
+== Palm Laundry, laundry in Ajman: languages en
+before payment: 0 calls to any seat or maker
+planned p1 static: held, check passed, files 1
+planned p2 carousel: held, check passed, files 4
+planned p3 motion: held, check script, files 0
+planned p4 cinematic: held, check script, files 0
+renders or films before any script approval: 0
+script of p3 (read before approval):
+  Length: set by the motion template
+  Scene: headline (type-in-motion)
+  Voice: none
+  On-screen text: One team.
+script of p4 (read before approval):
+  Length: 7 seconds
+  Shot 1 (4 seconds): She looks up from her desk in morning light
+  Voice: One team for all of it.
+  On-screen text: none
+  Shot 2 (3 seconds): Her screen shows one calm, finished page
+  Voice: none
+  On-screen text: none
+made p1: waiting, check passed, files p1.png
+  caption: {"en":"Piece A: one team, one place."}
+made p2: waiting, check passed, files p2.png p2-2.png p2-3.png p2-4.png
+  caption: {"en":"Piece B: one team, one place."}
+made p3: waiting, check passed, files p3.mp4 p3.png
+  caption: {"en":"Piece C: one team, one place."}
+made p4: waiting, check passed, files p4.mp4 p4.png
+  caption: {"en":"Piece D: one team, one place."}
+delivered: true; package o-reh-en-content.zip, 428047 bytes
+calls (all stand-ins): {"write":1,"picture":4,"design":2,"seat":4,"motion-render":1}
+
+== Palm Laundry, laundry in Ajman: languages en + ar
+before payment: 0 calls to any seat or maker
+planned p1 static: held, check passed, files 2
+planned p2 carousel: held, check passed, files 8
+planned p3 motion: held, check script, files 0
+planned p4 cinematic: held, check script, files 0
+renders or films before any script approval: 0
+script of p3 (read before approval):
+  Length: set by the motion template
+  Scene: headline (type-in-motion)
+  Voice: none
+  On-screen text: One team.
+script of p4 (read before approval):
+  Length: 7 seconds
+  Shot 1 (4 seconds): She looks up from her desk in morning light
+  Voice: One team for all of it.
+  On-screen text: none
+  Shot 2 (3 seconds): Her screen shows one calm, finished page
+  Voice: none
+  On-screen text: none
+made p1: waiting, check passed, files p1.png p1-ar.png
+  caption: {"en":"Piece A: one team, one place.","ar":"القطعة أ: فريق واحد في مكان واحد."}
+made p2: waiting, check passed, files p2.png p2-2.png p2-3.png p2-4.png p2-ar.png p2-2-ar.png p2-3-ar.png p2-4-ar.png
+  caption: {"en":"Piece B: one team, one place.","ar":"القطعة ب: فريق واحد في مكان واحد."}
+made p3: waiting, check passed, files p3.mp4 p3.png
+  caption: {"en":"Piece C: one team, one place.","ar":"القطعة ج: فريق واحد في مكان واحد."}
+made p4: waiting, check passed, files p4.mp4 p4.png
+  caption: {"en":"Piece D: one team, one place.","ar":"القطعة د: فريق واحد في مكان واحد."}
+delivered: true; package o-reh-en-ar-content.zip, 819819 bytes
+calls (all stand-ins): {"write":1,"picture":4,"design":2,"seat":4,"motion-render":1}

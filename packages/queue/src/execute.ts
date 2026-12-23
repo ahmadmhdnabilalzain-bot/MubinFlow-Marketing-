@@ -33,6 +33,10 @@ export type RunContext = {
 export interface Handler {
   plan(u: Unit): Plan;
   run(u: Unit, ctx: RunContext): Promise<Outcome>;
+  /** Told when the queue ends a unit as failed, whether its run said
+   * so or its worker went silent too often: the one place that can
+   * still write the unit's result for whoever waits on it. */
+  gaveUp?(u: Unit, cause: string): Promise<void>;
 }
 
 /** The payment gate's answer for a unit that would spend. */
@@ -150,9 +154,15 @@ async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
     s);
   if (!ok) return "lost";
   if (out.retryable && u.attempts <= s.retryMs.length) return "retry";
-  // an alert that cannot be filed never undoes the unit's end
-  await d.onStopped?.(u, out.cause).catch(() => undefined);
+  await stopped(d, u, out.cause);
   return "failed";
+}
+
+/** A unit ended as failed: its handler writes what it must, and the
+ * alert is filed. Neither undoes the unit's end when it fails. */
+export async function stopped(d: ExecDeps, u: Unit, cause: string) {
+  await d.handlers[u.kind]?.gaveUp?.(u, cause).catch(() => undefined);
+  await d.onStopped?.(u, cause).catch(() => undefined);
 }
 
 /** A heartbeat on the real clock, a third of a lease apart. */

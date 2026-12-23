@@ -1,4 +1,5 @@
 import path from "node:path";
+import { marketingDubaiDay } from "@payroll/contract";
 import { cityById, CITIES } from "./cities";
 import { buildRecord } from "./gather";
 import { fixClient } from "./client";
@@ -11,7 +12,8 @@ function arg(name: string): string | undefined {
   return i > 0 ? process.argv[i + 1] : undefined;
 }
 
-const today = () => arg("today") ?? new Date().toISOString().slice(0, 10);
+const today = () => arg("today")
+  ?? marketingDubaiDay(new Date().toISOString());
 
 async function run(): Promise<void> {
   if (process.env["MARKETING_FIELD_LIVE"] !== "1") {

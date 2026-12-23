@@ -95,7 +95,7 @@ const T: Row[] = [
   ["tx-shift", "Words alternate", "playful,editorial", "Words "
     + "move up and down in turn on hover."],
   ["tx-cycle", "Ink cycle", "quiet,calm", "The strongest ink passes "
-    + "from word to word, forever."],
+    + "from word to word, once."],
 ];
 
 export const MOTION_ELEMENTS = [...bank(LOADER, L), ...bank(TEXT, T)];

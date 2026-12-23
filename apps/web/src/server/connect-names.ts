@@ -30,8 +30,13 @@ export function linkedinPage(typed: string): string | undefined {
   return !web && list.length === 1 ? word(list[0]) : undefined;
 }
 
+/** An advertising account is named by its number. */
+export const advertiserNumber = (typed: string): string | undefined =>
+  /^\d{1,30}$/.test(typed.trim()) ? typed.trim() : undefined;
+
 const NAMED: Record<string, (t: string) => string | undefined> = {
-  tiktok: tiktokHandle, linkedin: linkedinPage };
+  tiktok: tiktokHandle, linkedin: linkedinPage,
+  "tiktok-ads": advertiserNumber };
 
 /** True when the platform needs a name the address does not give. */
 export const namesNobody = (platform: string, typed?: string) => {

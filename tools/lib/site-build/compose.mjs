@@ -18,6 +18,7 @@ import { kindOf } from './pages/kind.mjs';
 import { productOf } from './pages/product-facts.mjs';
 import { serverFile } from './pages/server.mjs';
 import { urlOf } from './inputs.mjs';
+import { uaeToday } from '../uae-today.mjs';
 import { orgOf } from './org.mjs';
 import { decode, faqOf } from '../seo-geo-page.mjs';
 import { esc } from './html.mjs';
@@ -120,7 +121,7 @@ export function siteSpec(ctx, list) {
         : {}) };
   });
   const home = pages[0];
-  return { origin: ctx.origin, now: new Date().toISOString().slice(0, 10),
+  return { origin: ctx.origin, now: uaeToday(),
     name: ctx.brand, brand: ctx.brand, summary: home.description, facts: [],
     org: orgOf(ctx), pages };
 }

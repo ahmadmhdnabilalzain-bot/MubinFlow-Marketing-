@@ -5,7 +5,7 @@ import './ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { socialSeams } from './social-order-seams.mjs';
+import { socialSeams } from './social-approved-seams.mjs';
 import { standInDoc } from './social-layout-standin.mjs';
 import { standInPng } from './social-pictures.mjs';
 

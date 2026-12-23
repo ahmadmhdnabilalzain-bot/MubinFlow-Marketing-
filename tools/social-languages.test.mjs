@@ -47,6 +47,7 @@ test('a silent brief: every form in English, no Arabic anywhere',
   async () => {
     const r = await made();
     assert.equal(r.pieces.length, 4);
+    assert.ok(r.pieces.length > 0);
     for (const p of r.pieces) {
       assert.deepEqual(Object.keys(p.caption), ['en'], p.id);
     }
@@ -56,6 +57,7 @@ test('a silent brief: every form in English, no Arabic anywhere',
 
 test('a brief that asks for Arabic still gets both', async () => {
   const r = await made(['en', 'ar']);
+  assert.ok(r.pieces.length > 0);
   for (const p of r.pieces) {
     assert.ok(p.caption.en && p.caption.ar, p.id);
   }
@@ -67,6 +69,7 @@ test('a brief that asks for Arabic still gets both', async () => {
 test('an Arabic-only order: the Arabic picture is the main one',
   async () => {
     const r = await made(['ar'], { static: 1, carousel: 1 });
+    assert.ok(r.pieces.length > 0);
     for (const p of r.pieces) {
       assert.deepEqual(Object.keys(p.caption), ['ar'], p.id);
       assert.ok(p.files.includes(`${p.id}.png`));

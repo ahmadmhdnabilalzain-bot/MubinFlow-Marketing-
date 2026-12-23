@@ -39,20 +39,69 @@ export const SECTION_BLOCKS = [
   'The arrows jump to the next card without sliding.',
   'The row starts on the right and the arrows swap sides.',
   'The cards stacked, in order.'),
-  block('hero', 'heroSection', 'Page opening: headline, actions, picture.',
-  900, 'No motion.', 'Mirrors.', 'The words and links.'),
-  block('price-table', 'priceTable', 'The client\'s filed prices as plans.',
-  900, 'No motion.', 'Mirrors.', 'A list.', ['client-prices']),
-  block('testimonials', 'testimonialCards', 'The client\'s filed quotes.',
-  900, 'No motion.', 'Mirrors.', 'The quotes.', ['client-testimonials']),
-  block('process-steps', 'processSteps', 'Numbered steps.', 900,
-  'No motion.', 'Mirrors.', 'A list.'),
-  block('faq', 'faqList', 'Questions that open.', 900, 'No motion.',
-  'Mirrors.', 'Works without script.'),
-  block('site-footer', 'siteFooter', 'Footer columns.', 800, 'No motion.',
-  'Mirrors.', 'Stacked.'),
-  block('contact-location', 'contactLocation', 'Address and contact links.',
-  900, 'No motion.', 'Mirrors.', 'As written.'),
-  block('compare-table', 'compareTable', 'Comparison table.', 900,
-  'No motion.', 'Mirrors.', 'The table.'),
+  block('hero', 'heroSection',
+    'The opening of a page: the headline, one line of support, the '
+    + 'actions, and a picture of the order beside them when there is one. '
+    + 'Use it once, at the very top of the page, to say what the business '
+    + 'does and what to do next.',
+    900,
+    'It adds no motion.',
+    'The words start on the right and the picture moves to the left.',
+    'The headline, the words, the links and the picture, in order.'),
+  block('price-table', 'priceTable',
+    'The client\'s own prices as plans side by side. Use it only when the '
+    + 'client gave the prices to be shown; with none on file it is refused, '
+    + 'so leave it off the page.',
+    900,
+    'It adds no motion.',
+    'The first plan is on the right.',
+    'The plans as a list, each with its name and price.',
+    ['client-prices']),
+  block('testimonials', 'testimonialCards',
+    'What the client\'s own customers said, as cards with their names. '
+    + 'Use it only when the client filed testimonials and the person '
+    + 'agreed; with none on file it is refused, so leave it off the page.',
+    900,
+    'It adds no motion.',
+    'The first card is on the right.',
+    'The quotes and names in order.',
+    ['client-testimonials']),
+  block('process-steps', 'processSteps',
+    'How the work runs, as numbered steps, side by side when wide. Use it '
+    + 'when the buyer needs to know what happens after they get in touch.',
+    900,
+    'It adds no motion.',
+    'Step one is on the right.',
+    'A numbered list.'),
+  block('faq', 'faqList',
+    'Questions that open to their answers. Use it for what buyers ask '
+    + 'before they decide: price basis, time, place, what to bring.',
+    900,
+    'It adds no motion.',
+    'The questions read from the right and the marker sits at the left '
+    + 'end of each line.',
+    'The questions open and close without script.'),
+  block('site-footer', 'siteFooter',
+    'The foot of the page: a note about the business, its links and the '
+    + 'legal line, in columns when wide. Use it once, last on the page.',
+    800,
+    'It adds no motion.',
+    'The first column is on the right.',
+    'The same content stacked.'),
+  block('contact-location', 'contactLocation',
+    'Where the business is, beside the ways to reach it. Use it when '
+    + 'visitors come to a shop, clinic or office, or need the address to '
+    + 'trust it.',
+    900,
+    'It adds no motion.',
+    'The address is on the right and the links on the left.',
+    'The address and links as written.'),
+  block('compare-table', 'compareTable',
+    'Options set against each other row by row; the first column stays in '
+    + 'view when a phone scrolls the table sideways. Use it when the buyer '
+    + 'chooses between two or more packages or ways of doing something.',
+    900,
+    'It adds no motion.',
+    'The first column is on the right and the table scrolls from there.',
+    'The table as written.'),
 ];

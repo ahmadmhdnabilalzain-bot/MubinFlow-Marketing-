@@ -40,3 +40,33 @@ KETING_PAYMENTS off. Missing: STRIPE_HOOK is not set.
 e correct set-up (124 = still running when stopped): exit 124
 worker up; health on :39217
 stand-in values printed: 0
+
+Four more items: npx tsx scripts/round2-more-run.ts (stand-in Stripe).
+1 covered by credit: {"state":"paid","creditFils":295821}
+1b starts queued after a runner pass: ["order +0m"]
+2 no signed intake yet, 5 tries: ["order +0m","order:try:1 +5m","order:try:2 +15
+m","order:try:3 +60m","order:try:4 +240m","order:try:5 +1440m"]
+2b our team told: 1
+3 Stripe: plan changed at once: true
+3b old page at Stripe: expired
+3c money arrives on the old page: {"ok":true,"applied":true}
+3d order: {"state":"awaiting-payment","tier":"ambitious","recorded":[295821]}
+3e starts queued, team told: [0,1]
+3 test provider: plan changed at once: true
+3b old page still open: false
+3c money arrives on the old page: {"ok":true,"applied":true}
+3d order: {"state":"awaiting-payment","tier":"ambitious","recorded":[295821]}
+3e starts queued, team told: [0,1]
+
+Stripe test key, the real command on PostgreSQL 16, payments on.
+This replaces case e above, which used a test key in production.
+migrate: exit 0
+d1 test key, production: exit 2
+Payments are on and STRIPE_KEY (vendors.stripe.keySecret, secret "stripe-key") h
+olds a Stripe test key: put the live key in it, or switch MARKETING_PAYMENTS off
+.
+d2 test key, staging (124 = still running): exit 124
+worker up; health on :39217
+d3 live-shaped key, production: exit 124
+worker up; health on :39217
+stand-in values printed: 0

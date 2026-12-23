@@ -6,14 +6,14 @@ const FORM_AR = { name: "اسمك", email: "بريد العمل",
   message: "ما الذي تريد نقله؟", send: "اطلب عرض سعر" };
 
 export const TRADE_EN: MarketingCopy = {
-  brand: "Safar Freight", city: "Abu Dhabi",
+  brand: "Example Freight", city: "Abu Dhabi",
   nav: ["Services", "Network", "Tracking", "Contact"],
   eyebrow: "Freight across the Emirates",
   title: "Every pallet tracked from Jebel Ali to the door",
   lead: "Road, air and sea freight with one booking, live tracking "
     + "and customs paperwork handled for you.",
   cta: "Get a quote", cta2: "Track a shipment",
-  proof: "4,800 shipments moved last quarter",
+  proof: "Example line: your own figure goes here",
   features: [
     { title: "Live tracking", text: "See every leg on one screen, "
       + "with alerts before a delay happens." },
@@ -23,15 +23,18 @@ export const TRADE_EN: MarketingCopy = {
       + "minutes, from dock to dock." },
     { title: "One invoice", text: "Freight, duties and storage "
       + "billed together in dirhams." }],
-  stats: [{ value: "4,800", label: "shipments a quarter" },
-    { value: "98.2%", label: "on time" },
-    { value: "7", label: "emirates covered" },
-    { value: "24/7", label: "control room" }],
-  quotes: [
-    { text: "We stopped chasing updates. The tracking page does it.",
-      name: "Hessa M.", role: "Operations lead" },
-    { text: "Customs used to cost us two days. Now it is hours.",
-      name: "Rashid T.", role: "Procurement" }],
+  stats: [{ value: "4,800",
+      label: "Example: shipments a quarter" },
+    { value: "98%",
+      label: "Example: on time" },
+    { value: "7",
+      label: "Example: emirates covered" },
+    { value: "24/7",
+      label: "Example: control room" }],
+  quotes: [{ text: "Your client's own words go here, with their permission.",
+      name: "Client name", role: "Example quote" },
+    { text: "A second client's words go here, with their permission.",
+      name: "Client name", role: "Example quote" }],
   faq: [
     { q: "Which emirates do you serve?", a: "All seven, with daily "
       + "routes between Dubai, Abu Dhabi and Sharjah." },
@@ -58,14 +61,14 @@ export const TRADE_EN: MarketingCopy = {
 };
 
 export const TRADE_AR: MarketingCopy = {
-  brand: "سفر للشحن", city: "أبوظبي",
+  brand: "شحن المثال", city: "أبوظبي",
   nav: ["الخدمات", "الشبكة", "التتبع", "تواصل"],
   eyebrow: "شحن في أنحاء الإمارات",
   title: "كل منصة شحن مُتتبَّعة من جبل علي إلى الباب",
   lead: "شحن بري وجوي وبحري بحجز واحد وتتبع مباشر، "
     + "ونتولى عنك أوراق الجمارك.",
   cta: "اطلب عرض سعر", cta2: "تتبع شحنة",
-  proof: "٤٬٨٠٠ شحنة نُقلت في الربع الماضي",
+  proof: "سطر مثال: ضع رقمك هنا",
   features: [
     { title: "تتبع مباشر", text: "شاهد كل مرحلة على شاشة واحدة، "
       + "مع تنبيه قبل أي تأخير." },
@@ -75,15 +78,18 @@ export const TRADE_AR: MarketingCopy = {
       + "من الرصيف إلى الرصيف." },
     { title: "فاتورة واحدة", text: "الشحن والرسوم والتخزين "
       + "في فاتورة واحدة بالدرهم." }],
-  stats: [{ value: "٤٬٨٠٠", label: "شحنة في الربع" },
-    { value: "٩٨٫٢٪", label: "في الموعد" },
-    { value: "٧", label: "إمارات نغطيها" },
-    { value: "٢٤/٧", label: "غرفة تحكم" }],
-  quotes: [
-    { text: "توقفنا عن مطاردة التحديثات، فصفحة التتبع تكفي.",
-      name: "حصة م.", role: "مسؤولة العمليات" },
-    { text: "كانت الجمارك تكلفنا يومين، وهي الآن ساعات.",
-      name: "راشد ت.", role: "المشتريات" }],
+  stats: [{ value: "٤٬٨٠٠",
+      label: "مثال: شحنة في الربع" },
+    { value: "٩٨٪",
+      label: "مثال: في الموعد" },
+    { value: "٧",
+      label: "مثال: إمارات نغطيها" },
+    { value: "٢٤/٧",
+      label: "مثال: غرفة تحكم" }],
+  quotes: [{ text: "هنا تُكتب كلمات عميلك بإذنه.",
+      name: "اسم العميل", role: "رأي توضيحي" },
+    { text: "هنا كلمات عميل ثانٍ بإذنه.",
+      name: "اسم العميل", role: "رأي توضيحي" }],
   faq: [
     { q: "أي إمارات تخدمون؟", a: "جميعها السبع، مع رحلات يومية "
       + "بين دبي وأبوظبي والشارقة." },

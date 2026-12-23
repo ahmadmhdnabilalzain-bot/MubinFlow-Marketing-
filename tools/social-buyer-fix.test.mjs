@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ideaFaults } from './lib/social-idea.mjs';
 import { notOwn } from './lib/social-refused.mjs';
-import { socialSeams } from './lib/social-order-seams.mjs';
+import { socialSeams } from './lib/social-approved-seams.mjs';
 import { writeBrief } from './lib/social-order-text.mjs';
 import { buyerReader } from './lib/social-buyer.mjs';
 

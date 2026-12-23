@@ -5,6 +5,8 @@
 // filed difference, or claims what nothing holds, goes back.
 import { brandFaults, isOwnPositioning } from './brand-rules.mjs';
 import { textClaims } from './social-claims.mjs';
+import { filmWords, motionClaimWords, scriptWords }
+  from './social-script-words.mjs';
 
 /** What must be known before a word is written. */
 export const FIELDS = ['buyer', 'today', 'cost', 'difference'];
@@ -82,8 +84,7 @@ const textsOf = (v) => (typeof v === 'string' ? [v]
 /** Every word a reader of the piece meets. */
 export const wordsOfPiece = (w) => textsOf([w.caption, w.design?.copy,
   (w.design?.slides ?? []).map(({ picture: _p, screen: _s, ...x }) => x),
-  w.adScript, w.motion?.props, w.film?.shots?.map((s) => s.line),
-  w.film?.script?.map((s) => s.line ?? s)])
+  scriptWords(w.adScript), motionClaimWords(w.motion), filmWords(w.film)])
   .filter((t) => !/^(#[0-9a-f]{3,8}|[a-z0-9]+([-_./][a-z0-9]+)+)$/i
     .test(t));
 

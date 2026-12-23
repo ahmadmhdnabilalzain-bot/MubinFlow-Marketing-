@@ -14,6 +14,7 @@ import { makeDirections } from './social-directions.mjs';
 import { writeBrief } from './social-order-text.mjs';
 import { withUsage } from './usage.mjs';
 import { refuseByWishes } from './wish-checks.mjs';
+import { claimFolders } from './social-folder-owner.mjs';
 
 /** The brief every writer, designer and judge reads: the client's
  * standing wishes and confirmed facts, and the direction they chose. */
@@ -40,6 +41,7 @@ export function commentPorts({ records, profile = records, ask, briefOf,
   model = loopModels(loopConfig()).draft }) {
   const metered = async (client, role, step, o, fn) => {
     const job = jobOf(o ?? 'comments');
+    if (o) claimFolders(jobsRoot, job, client, o);
     fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
     // the usage door reads the order's signed brief, as for every seat
     if (o) writeBrief(jobsRoot, o, await briefOf(client, o),

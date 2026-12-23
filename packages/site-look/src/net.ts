@@ -73,17 +73,21 @@ async function decide(net: Net, guard: Guard, cdp: CDPSession,
 const READS = ["GET", "HEAD"];
 
 /** The protocol's watch below sees the page and no other. This one is
- * the whole window's: a frame of another site, a worker or a window the
- * page opens sends nothing either, and such a window is shut. */
+ * the whole window's: a frame of another site or a worker sends nothing
+ * either, and a window the page opens loads nothing at all, so no script
+ * of it ever runs. Such a window is left to close with the look: closing
+ * it at once lets go of requests still held here. */
 async function readOnly(context: BrowserContext, page: Page, net: Net) {
   await context.route("**/*", async (route) => {
-    const method = route.request().method();
-    if (READS.includes(method)) return route.fallback();
-    net.blocked.push(`${method} not sent`);
+    const request = route.request();
+    let own = false; // a new window has no frame yet, and `frame` throws
+    try { own = request.frame().page() === page; } catch { own = false; }
+    const why = !own ? "a new window loads nothing"
+      : READS.includes(request.method()) ? null
+        : `${request.method()} not sent`;
+    if (why === null) return route.fallback();
+    net.blocked.push(why);
     await route.abort("blockedbyclient").catch(() => undefined);
-  });
-  context.on("page", (p) => {
-    if (p !== page) void p.close().catch(() => undefined);
   });
 }
 

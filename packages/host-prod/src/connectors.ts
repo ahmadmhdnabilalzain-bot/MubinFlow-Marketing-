@@ -75,6 +75,10 @@ function lacking(d: ConnectorDeps, id: ConnectorId): string | null {
     : null;
 }
 
+/** TikTok advertising returns to a page of its own. */
+const adsBack = (id: ConnectorId, back: string) => id === "tiktok"
+  ? [back.replace(/tiktok\/return$/, "tiktok-ads-account/return")] : [];
+
 /** TikTok's advertising application, when both secrets are stored. */
 function adsApp(d: ConnectorDeps, id: ConnectorId) {
   const a = id === "tiktok" ? d.config.connectors[id]?.adsApp : undefined;
@@ -102,7 +106,7 @@ export function buildConnectors(d: ConnectorDeps): Built {
     const ads = adsApp(d, id);
     const m = MAKERS[id]({ ...base(d, id), app,
       // The one return address a sign-in may use, where it is checked.
-      ...(back ? { redirectUris: [back] } : {}), ...ads,
+      ...(back ? { redirectUris: [back, ...adsBack(id, back)] } : {}), ...ads,
       ...(cfg.checkFiles ? {} : { check: undefined }) });
     out.on[id] = m.connector;
     out.signIn[id] = signInWithRows(m.signIn, m.connector, d.store,

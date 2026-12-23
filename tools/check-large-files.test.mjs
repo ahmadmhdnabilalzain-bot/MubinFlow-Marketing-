@@ -1,9 +1,8 @@
 // A tracked file over 5 MB outside the allow-list fails the check.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { sizeInRoot, tooLarge, trackedFiles } from './check-large-files.mjs';
+import { allowed, sizeInRoot, tooLarge, trackedFiles } from
+  './check-large-files.mjs';
 
 const sizes = { 'a.bin': 6_000_000, 'b.bin': 100, 'c.bin': 5_000_000,
   'd.bin': 9_000_000 };
@@ -29,7 +28,9 @@ test('the lower-third alpha proof is under 1 MB and keeps its alpha', () => {
 });
 
 test('the allow-list names only files that exist', () => {
-  const allow = JSON.parse(fs.readFileSync(path.join(
-    import.meta.dirname, 'large-files-allow.json'), 'utf8')).allow;
-  for (const f of Object.keys(allow)) assert.ok(sizeInRoot(f) > 0, f);
+  const allow = allowed();
+  for (const f of Object.keys(allow)) {
+    assert.ok(sizeInRoot(f) > 0, f);
+    assert.ok(allow[f].length > 9, `${f} has a reason`);
+  }
 });

@@ -173,8 +173,9 @@ const WEB = rows("optional", [
     "off"],
   ["MARKETING_OWNER_FIXTURE", "owner page fixture (development)", "off"],
   ["MARKETING_CONNECT", "`scripted` connections (test)", "the real ones"],
-  ["MARKETING_LIMITS", "`memory` rate limits for one process",
-    "limits are kept in the database"],
+  ["MARKETING_LIMITS", "`memory` keeps rate limits and whom each upload "
+    + "link was given to in one process",
+  "both are kept in the database, for every process"],
   ["MARKETING_TRUSTED_HOPS", "proxies in front of the app", "none trusted"],
   ["MARKETING_STAGING_HOSTS", "hosts a private preview may live on",
     "no preview link is accepted"],

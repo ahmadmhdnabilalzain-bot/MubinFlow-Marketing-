@@ -43,6 +43,12 @@ const sharedFaults = (faults) => {
     .every((l) => l.includes(f))) : [];
 };
 
+/** A fault as a seat is told it: without the timing read on this run,
+ * so a rerun asks the same words and the kept answer is used. */
+const steady = (list) => [...new Set(list.map((f) => f
+  .replace(/largest paint \d+ ms is/, 'largest paint is')
+  .replace(/layout shift [\d.]+ is/, 'layout shift is')))];
+
 /** Repairs only what failed: the failing pages' plans are asked again
  * with all their faults at once; after that their own CSS and scene are
  * dropped (the plain design), which costs nothing. */
@@ -57,7 +63,7 @@ async function repair(state, plan, faults, round, c, deps) {
   // no page of a seat's own is left to mend
   if (shared.length && (round === 0 || !bad.length)) {
     const task = `${systemTask(c)}\n\nThe built site was refused: ${
-      shared.join('; ')}. Answer with the whole corrected JSON.`;
+      steady(shared).join('; ')}. Answer with the whole corrected JSON.`;
     const r = await seatDesign({ unit: 'system', task, files: c.board,
       check: systemFaults }, deps);
     state.cost += r.cost;
@@ -75,7 +81,7 @@ async function repair(state, plan, faults, round, c, deps) {
       continue;
     }
     const task = `${pageTask({ ...c, system: JSON.stringify(state.design
-      .systemJson) }, page)}\n\nThe built page was refused: ${said.join(
+      .systemJson) }, page)}\n\nThe built page was refused: ${steady(said).join(
       '; ')}. Answer with the whole corrected JSON.`;
     const r = await seatDesign({ unit: `page-${page.key}`, task,
       check: (j) => planFaults(j, page, c.screenIds, c.filed) }, deps);

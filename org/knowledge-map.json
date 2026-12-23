@@ -2894,22 +2894,6 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 5aa:",
-   "services": [
-    "lead"
-   ],
-   "why": "a process entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 5ab:",
-   "services": [
-    "lead"
-   ],
-   "why": "a process entry, not a rule: for the lead (4ut)"
-  },
-  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [

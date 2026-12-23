@@ -8,7 +8,8 @@ import { marketingClientLine } from "@payroll/contract";
 
 export type Words = { en: string; ar: string };
 
-const IDS = ["intake", "payment", "making", "preview", "reminder",
+const IDS = ["intake", "payment", "making",
+  "making-one", "preview", "reminder",
   "silence", "revising", "revised", "revision-used", "delivery", "done",
   "hold", "busy-revising", "busy-approved", "month-making", "month-ready",
   "month-reminder", "month-silence", "month-late", "slot-moved",
@@ -37,6 +38,14 @@ const word = (n: string, v: string | number, lang: "en" | "ar") =>
     : n === "platform" ? NAMES[String(v)] ?? String(v) : String(v);
 
 type Vars = Readonly<Record<string, string | number>>;
+
+/** "Payment received, we are making your posts": the two languages are
+ * named only to an order that asked for both (4yz). */
+export function makingLine(f: object, count: number): Words {
+  const langs = (f as { brief?: { languages?: string[] } }).brief?.languages;
+  return socialLine(langs?.length === 2 ? "making" : "making-one",
+    { count });
+}
 
 /** The line `id` in both languages, its slots filled from `vars`. */
 export function socialLine(id: string, vars: Vars = {}): Words {

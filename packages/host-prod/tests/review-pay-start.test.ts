@@ -13,9 +13,9 @@ const PROD = { NODE_ENV: "production", MARKETING_PAYMENTS: "1" };
 const stripe = { secrets: { ...FULL.secrets, "stripe-hook": "HOOK" },
   vendors: { stripe: { on: true, keySecret: "stripe-key",
     webhookSecret: "stripe-hook" } } };
-const good = { ...ENV, ...PROD };
+const good = { ...ENV, ...PROD, STRIPE_KEY: "sk_live_stand_in" };
 const without = (name: string) => ({ ...good, [name]: "" });
-const values = [ENV.STRIPE_KEY, ENV.HOOK];
+const values = [ENV.STRIPE_KEY, good.STRIPE_KEY, ENV.HOOK];
 
 function said(r: string | null, ...names: string[]) {
   expect(r).toContain(NO_PAY_KEYS);
@@ -54,6 +54,22 @@ describe("a production start with payments on", () => {
       expect(hostPayRefusal(config(stripe), env)).toBeNull();
       expect(await hostPayOpenRefusal(h, env)).toBeNull();
     }
+  });
+  it("is refused with a test key, except on staging", () => {
+    for (const key of ["sk_test_0001", "rk_test_0001"]) {
+      const r = hostPayRefusal(config(stripe),
+        { ...good, STRIPE_KEY: key });
+      expect(r).toContain("STRIPE_KEY");
+      expect(r).toContain("vendors.stripe.keySecret");
+      expect(r).not.toContain(key);
+    }
+    const test = { ...good, STRIPE_KEY: ENV.STRIPE_KEY };
+    expect(hostPayRefusal(config({ ...stripe, name: "staging" }), test))
+      .toBeNull();
+    expect(hostPayRefusal(config(stripe),
+      { ...test, MARKETING_PAYMENTS: "0" })).toBeNull();
+    expect(hostPayRefusal(config(stripe),
+      { ...test, NODE_ENV: "test" })).toBeNull();
   });
   it("asks nothing with payments off, or outside production", () => {
     const c = config({ vendors: {} });

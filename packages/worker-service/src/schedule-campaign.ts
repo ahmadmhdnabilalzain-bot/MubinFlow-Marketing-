@@ -7,12 +7,15 @@ import {
   totalOf,
 } from "@payroll/marketing-connect-zernio";
 import {
-  HOUR, tell, type Run,
+  COLL, HOUR, tell, type Run,
 } from "./schedule-core";
 import * as say from "./schedule-order-texts";
 import { lessonsNote } from "./result-lessons-job";
 import { readReported, roiReport } from "./social-report-roi";
 
+type Plan = NonNullable<Run["s"]["campaign"]>["plan"];
+type Approval = Awaited<ReturnType<Run["p"]["campaignApproval"]>>;
+type Platform = NonNullable<NonNullable<Run["s"]["campaign"]>["platform"]>;
 const platformOf = (linked: readonly { accountId: string;
   platform: string }[], accountId: string) => {
   const x = linked.find((l) => l.accountId === accountId);
@@ -37,6 +40,9 @@ export async function campaign(r: Run): Promise<"next" | "wait"> {
       plan.days));
   }
   const plan = r.s.campaign.plan;
+  // sent once and never answered: it may be running, so it is not sent
+  // again; a person of the agency looks at the platform
+  if (r.s.campaign.starting) return unconfirmed(r, plan.id);
   const a = await r.p.campaignApproval(r.client, r.order, plan.id);
   if (!a) return "wait";
   const m = await r.p.maySpend(r.client, r.order, "campaign");
@@ -45,10 +51,41 @@ export async function campaign(r: Run): Promise<"next" | "wait"> {
   // campaign whose platform is not known is never started
   const platform = platformOf(r.s.linked, plan.adAccountId);
   if (!platform) throw new Error("the campaign's platform is not known");
-  r.s.campaign.id = await r.p.zernio.startCampaign(plan, a, r.s.linked,
-    r.cfg.agencyAccountIds);
-  r.s.campaign.platform = platform;
+  return start(r, plan, a, platform);
+}
+
+/** Refused outright by the platform, so nothing was started there. */
+const REFUSED = /^campaign failed: (?!408|409)4\d\d$/;
+
+async function start(r: Run, plan: Plan, a: Approval,
+  platform: Platform): Promise<"next" | "wait"> {
+  const c = r.s.campaign!;
+  c.platform = platform;
+  c.starting = r.at;
+  await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
+  try {
+    c.id = await r.p.zernio.startCampaign(plan, a, r.s.linked,
+      r.cfg.agencyAccountIds);
+  } catch (x) {
+    if (REFUSED.test(String((x as Error).message))) delete c.starting;
+    throw x;
+  }
+  delete c.starting;
+  await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
   return "next";
+}
+
+async function unconfirmed(r: Run, id: string): Promise<"wait"> {
+  const key = `${r.client}/${r.order}/${id}/campaign-unconfirmed`;
+  if (!await r.e.records.get("senior-queue", key)) {
+    await r.e.records.put("senior-queue", key, { client: r.client,
+      order: r.order, piece: id, seat: "account-manager",
+      kind: "campaign-unconfirmed", status: "open", at: r.at,
+      reasons: ["a campaign start was sent and its answer is not on "
+        + "record: look at the platform before anything is sent"],
+      by: { kind: "system", id: "schedule-order" } });
+  }
+  return "wait";
 }
 
 /** Reads the spend; warns at 80 per cent, pauses at the approved total. */

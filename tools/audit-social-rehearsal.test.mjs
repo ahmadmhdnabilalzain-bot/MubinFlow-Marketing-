@@ -14,5 +14,10 @@ test('a rehearsal does not write to the filed profile', async () => {
   try {
     assert.equal(await rehearse(() => {}), true);
     assert.equal(fs.readFileSync(FILE, 'utf8'), before);
-  } finally { fs.writeFileSync(FILE, before); }
+  } finally {
+    // written only to mend a change: other tests read this file
+    if (fs.readFileSync(FILE, 'utf8') !== before) {
+      fs.writeFileSync(FILE, before);
+    }
+  }
 });

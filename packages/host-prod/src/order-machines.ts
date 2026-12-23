@@ -19,13 +19,16 @@ import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
+import { openLater } from "./order-retry";
 import { openWebsiteOrder } from "./website-open";
 import { readSocialForm } from "./social-form";
 import { socialBookPorts } from "./social-ports";
 import { jobsEnv } from "./runner-steps";
 
 /** What a machine says of a verified payment. */
-export type Started = { ok: boolean; first?: string; message?: string };
+export type Started = { ok: boolean; first?: string; message?: string;
+  /** Not opened: queue the order again, later. */
+  retry?: boolean };
 export type Paid = { client: string; order: string;
   event: { id: string; amountFils: number }; at: string };
 
@@ -120,7 +123,8 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
       const open = dir ? await openWebsiteOrder(h, w.order!, dir, p)
         : undefined;
       await applyPayments(h.db, w.order!.files);
-      if (open && !open.ok) return { ok: true,
+      // not opened: the order stays open and is tried again
+      if (open && !open.ok) return { ok: true, retry: true,
         message: `website: ${open.message}` };
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
@@ -184,7 +188,7 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
       if (!await m.owns(client, order, service)) continue;
       if (events.length === 0) return { ok: true, message: "no verified "
         + "payment event is on record for this order: nothing is paid" };
-      let first: string | undefined;
+      let first: string | undefined, again = false;
       const said: string[] = [];
       for (const ev of events) {
         const r = await m.paid({ client, order, at: h.time.iso(),
@@ -192,7 +196,9 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
         if (!r.ok) return { ok: false, message: r.message ?? "not started" };
         first ??= r.first;
         if (r.message) said.push(r.message);
+        again ||= r.retry === true;
       }
+      if (again) said.push(await openLater(h, client, order, said[0]!));
       return { ok: true, ...(first ? { first } : {}),
         ...(said.length ? { message: said.join("; ") } : {}) };
     }

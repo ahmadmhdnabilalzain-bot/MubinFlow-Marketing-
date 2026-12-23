@@ -11,7 +11,8 @@ const b = await launch();
 const rows: string[] = [];
 for (const t of MARKETING_TEMPLATES) {
   for (const lang of ["en", "ar"] as const) {
-    const html = marketingTemplateRender(t.id, { settings: { lang } }).html;
+    const html = marketingTemplateRender(t.id,
+      { preview: true, settings: { lang } }).html;
     const d = await inspect(b, html, 1280, lang === "en" ? {
       path: path.join(OUT, "covers", `${t.id}.jpg`), full: false }
       : undefined);

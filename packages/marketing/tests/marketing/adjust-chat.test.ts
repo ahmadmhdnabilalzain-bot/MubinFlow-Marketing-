@@ -259,10 +259,14 @@ describe("what the chat refuses", () => {
     const text = await w.store.create(C, "job-adjustment",
       { ...rec, round: 1, of: "two" } as never);
     expect(text.ok).toBe(false);
-    const jobText = await w.store.replace(C, "job", { ...(await w.store
-      .get(C, "job", w.job) as { record: object }).record,
-    revisionRounds: "two" } as never, 1);
-    expect(jobText.ok).toBe(false);
+    // A job is written once, so the count is tried on a new record.
+    const job = await w.store.get(C, "job", w.job) as { record: object };
+    const save = (revisionRounds: unknown) => w.store.create(C, "job",
+      { ...job.record, number: "C-0042-J002", revisionRounds } as never);
+    expect(await save("two"))
+      .toMatchObject({ ok: false, code: "invalid-record" });
+    // The control: the same write with a number is taken.
+    expect((await save(2)).ok).toBe(true);
   });
   it("4qr: the client is told up front and each round names itself",
     async () => {

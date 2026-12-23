@@ -1,0 +1,41 @@
+round2-forms live run, 2026-12-23
+template freight-quote; receiver: site-forms createFormHandler;
+inbox stand-in: refuses the first note, takes the rest
+
+PASS html en 390px failed: shown "Not sent. Your words are still here. Please try again.", box holds "Can you move two pallets?"
+PASS html en 390px sent: shown "Sent. Thank you, we have it.", box holds ""
+PASS html en 390px server answered held, ok; notes delivered 1
+PASS html en 390px no sideways scroll true, button 46px
+PASS html en 1280px failed: shown "Not sent. Your words are still here. Please try again.", box holds "Can you move two pallets?"
+PASS html en 1280px sent: shown "Sent. Thank you, we have it.", box holds ""
+PASS html en 1280px server answered held, ok; notes delivered 1
+PASS html en 1280px no sideways scroll true, button 46px
+PASS html ar 390px failed: shown "لم يتم الإرسال. ما كتبته ما زال هنا. حاول مرة أخرى.", box holds "هل تنقلون منصتين؟"
+PASS html ar 390px sent: shown "تم الإرسال. شكرًا لك.", box holds ""
+PASS html ar 390px server answered held, ok; notes delivered 1
+PASS html ar 390px no sideways scroll true, button 46px
+PASS html ar 1280px failed: shown "لم يتم الإرسال. ما كتبته ما زال هنا. حاول مرة أخرى.", box holds "هل تنقلون منصتين؟"
+PASS html ar 1280px sent: shown "تم الإرسال. شكرًا لك.", box holds ""
+PASS html ar 1280px server answered held, ok; notes delivered 1
+PASS html ar 1280px no sideways scroll true, button 46px
+PASS react en 390px failed: shown "Not sent. Your words are still here. Please try again.", box holds "Can you move two pallets?"
+PASS react en 390px sent: shown "Sent. Thank you, we have it.", box holds ""
+PASS react en 390px server answered held, ok; notes delivered 1
+PASS react en 390px no sideways scroll true, button 46px
+PASS react en 1280px failed: shown "Not sent. Your words are still here. Please try again.", box holds "Can you move two pallets?"
+PASS react en 1280px sent: shown "Sent. Thank you, we have it.", box holds ""
+PASS react en 1280px server answered held, ok; notes delivered 1
+PASS react en 1280px no sideways scroll true, button 46px
+PASS react ar 390px failed: shown "لم يتم الإرسال. ما كتبته ما زال هنا. حاول مرة أخرى.", box holds "هل تنقلون منصتين؟"
+PASS react ar 390px sent: shown "تم الإرسال. شكرًا لك.", box holds ""
+PASS react ar 390px server answered held, ok; notes delivered 1
+PASS react ar 390px no sideways scroll true, button 46px
+PASS react ar 1280px failed: shown "لم يتم الإرسال. ما كتبته ما زال هنا. حاول مرة أخرى.", box holds "هل تنقلون منصتين؟"
+PASS react ar 1280px sent: shown "تم الإرسال. شكرًا لك.", box holds ""
+PASS react ar 1280px server answered held, ok; notes delivered 1
+PASS react ar 1280px no sideways scroll true, button 46px
+PASS preview en shown "This is a preview: nothing is sent.", requests 0
+PASS preview ar shown "هذه معاينة فقط: لا يُرسَل أي شيء.", requests 0
+PASS build without an address refused: the contact form has nowhere to send an enquiry: give site.form (a site-forms FormSpec with its post address), or render a preview with preview: true
+
+failed checks: 0

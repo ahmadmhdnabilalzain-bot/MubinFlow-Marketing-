@@ -13,9 +13,10 @@ import {
   atJobPrice, BUSINESS_NAME_MAX, normalMobile, serviceOf, slug,
 } from "./flow-parts";
 import type { EmailProof } from "./email-proof";
-import { ensureInvoice, type Supplier } from "./invoice";
+import type { Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
+import { creditSettler, startPaid } from "./by-credit";
 import { marketingPayAsk } from "./pay-ask";
 import {
   dayPeriod, isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
@@ -30,6 +31,8 @@ import { marketingTermsPlainProblems } from "./terms-plain";
 import type { Tiers } from "./tiers";
 
 export type FlowDeps = {
+  /** As the call-back's: hands a paid order's work to the host. */
+  onPaid?: (order: Order) => Promise<void>;
   book: Book; proof: EmailProof; pay: PayPort; supplier: Supplier;
   texts: Record<Text["id"], Text>; now: () => Date;
   /** The client's tiers, and the service prices a choice writes. */
@@ -71,22 +74,7 @@ export function createFlow(d: FlowDeps) {
   /** Proved addresses, by the proof that proved them: a finish must
    * name the proof, so no one finishes for an address another proved. */
   const verified = new Map<string, string>();
-  /** An order the study credit covers whole has nothing to pay: it
-   * opens at once. The only path to paid besides the verified event
-   * (LEDGER 4qx); no person can reach it. */
-  async function settleByCredit(client: string, id: string):
-  Promise<R<{ invoice: string }>> {
-    const o = await d.book.order(client, id);
-    if (!o) return refuse("no-order", "No such order.");
-    const at = d.now().toISOString();
-    const paid: Order = { ...o, state: "paid", paidAt: at };
-    await d.book.saveOrder(paid);
-    const inv = await ensureInvoice({ book: d.book,
-      supplier: d.supplier, order: paid, at });
-    if (!inv) return refuse("no-invoice", "No invoice number yet.");
-    await d.book.saveOrder({ ...paid, invoice: inv.number });
-    return { ok: true, invoice: inv.number };
-  }
+  const settleByCredit = creditSettler(d);
   /** LEDGER 4re: a job order is asked for only after the brief is
    * confirmed, and for its full price from the table (no deposit):
    * the order is rewritten to that one line. Other orders: as is. */
@@ -243,12 +231,15 @@ export function createFlow(d: FlowDeps) {
       const owed = draft.grossFils - creditFils;
       const sameSum = had?.session
         && had.grossFils - had.creditFils === owed;
-      // a page open for another sum would take a payment no order
-      // matches: the client cancels that page before changing the sum
+      // a page open for another sum is closed with the provider first,
+      // so that the plan changes at once and no old page takes money
+      let closed = had?.closedPages ?? [];
       if (had?.session && had.state === "awaiting-payment" && !sameSum) {
-        return refuse("payment-page-open", "A payment page is open for "
-          + "this period. Cancel it before you change the plan or the "
-          + "period.");
+        if (!(await d.pay.expire?.(had.session))?.ok) {
+          return refuse("payment-page-open", "Your payment page could "
+            + "not be closed. Finish paying there, or try again.");
+        }
+        closed = [...closed, had.session];
       }
       // the credit is taken before the order is written: of two orders
       // chosen at once, one gets it and the other asks the full sum
@@ -259,6 +250,8 @@ export function createFlow(d: FlowDeps) {
       const order: Order = { ...draft, id, client, period, ...open,
         ...(picked ? { service: picked } : {}), creditFils,
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
+        ...(closed.length ? { closedPages: closed } : {}),
+        ...(had?.differs ? { differs: had.differs } : {}),
         state: "awaiting-payment", notices: had?.notices ?? [],
         createdAt: d.now().toISOString() };
       await d.book.saveOrder(order).catch(async (e) => {
@@ -275,6 +268,9 @@ export function createFlow(d: FlowDeps) {
       // the pick opens the matching job, named by this order (4lm)
       const job = picked ? await d.book.openJob(client, id, picked,
         `Your ${picked}`) : null;
+      // covered by credit: its work starts as a verified payment's does,
+      // once its job stands; a failed start is made good by the runner
+      if (creditFils === order.grossFils) await startPaid(d, client, id);
       return { ok: true, order: (await d.book.order(client, id))!,
         ...(job ? { job } : {}), watchedBy: marketingStepAgent("payment") };
     },
@@ -304,7 +300,8 @@ export function createFlow(d: FlowDeps) {
         .filter((n) => n.kind === "payment-failed").length;
       const r = await d.pay.create({ client, period: p.id,
         email: a.email, idempotencyKey: `${p.id}:${due}`
-          + (failures ? `:${failures}` : ""),
+          + (failures ? `:${failures}` : "")
+          + (p.closedPages?.length ? `:c${p.closedPages.length}` : ""),
         amount: due, successUrl: urls.success,
         cancelUrl: urls.cancel, lines: p.creditFils > 0
           ? [{ description: `${p.tier} ${p.period.start}, after the credit `
