@@ -119,8 +119,11 @@ export function marketingWeekBehind(row: MarketingTargetRow,
   const a = marketingActualRate(days, figure, weekDays[0] as string, last,
     MARKETING_WEEK_MIN_DAYS);
   if (a.value === null) return { behind: null, figures: a.why };
-  const line = round(targetLine(row.baseline.value, row.low,
-    targetDay(startsOn, last)));
+  const day = targetDay(startsOn, last);
+  if (day < 0) {
+    return { behind: null, figures: "the week ended before the targets" };
+  }
+  const line = round(targetLine(row.baseline.value, row.low, day));
   return { behind: a.value < line, figures: `${a.why}: ${a.value} `
     + `against the low line of ${line}` };
 }

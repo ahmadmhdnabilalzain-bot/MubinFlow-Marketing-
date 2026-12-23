@@ -24,8 +24,9 @@ export type MarketingItem = {
   started?: string; reviewIn?: string; signedOff?: string;
   done?: string;
   rework: boolean; cancelled: boolean;
-  /** Spans in progress, as [from, to] times; open spans end at `to`. */
-  spans: { from: string; to: string }[];
+  /** Spans in progress, as [from, to] times. A span still `open` has
+   * no end yet: it runs to the end of whatever period is read. */
+  spans: { from: string; to: string; open?: true }[];
 };
 
 const FLOW = ["queued", "in-progress", "in-review", "signed-off",
@@ -95,7 +96,10 @@ export function marketingBuildItems(moves: readonly MarketingTaskMove[],
   }
   for (const [id, at] of releases) {
     const it = items.get(id);
-    if (it && it.done === undefined && !it.cancelled) it.done = gulf(at);
+    if (it && it.done === undefined && !it.cancelled) {
+      it.done = gulf(at);
+      close(it, it.done);
+    }
   }
   return { ok: true, items: [...items.values()] };
 }
@@ -105,6 +109,13 @@ function gulf(instant: string): string {
   return `${t.slice(0, 10)} ${t.slice(11, 16)}`;
 }
 
+function close(it: MarketingItem, at: string) {
+  const s = it.spans[it.spans.length - 1];
+  if (!s?.open) return;
+  s.to = at;
+  delete s.open;
+}
+
 function apply(items: Map<string, MarketingItem>, m: MarketingTaskMove) {
   const it = items.get(m.taskId) ?? { id: m.taskId, owner: m.owner,
     created: m.timestamp, rework: false, cancelled: false, spans: [] };
@@ -112,12 +123,9 @@ function apply(items: Map<string, MarketingItem>, m: MarketingTaskMove) {
   it.owner = m.owner;
   if (m.to === "in-progress") {
     it.started ??= m.timestamp;
-    it.spans.push({ from: m.timestamp, to: m.timestamp });
+    it.spans.push({ from: m.timestamp, to: m.timestamp, open: true });
   }
-  if (m.from === "in-progress") {
-    const s = it.spans[it.spans.length - 1];
-    if (s) s.to = m.timestamp;
-  }
+  if (m.from === "in-progress") close(it, m.timestamp);
   if (m.to === "in-review") it.reviewIn ??= m.timestamp;
   if (m.to === "signed-off") it.signedOff ??= m.timestamp;
   if (m.to === "delivered") it.done = m.timestamp;

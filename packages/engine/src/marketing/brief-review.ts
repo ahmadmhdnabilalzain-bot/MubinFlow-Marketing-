@@ -80,8 +80,19 @@ const isAsk = (v: unknown) => typeof v === "object" && v !== null
 const isAssumed = (v: unknown) => typeof v === "object" && v !== null
   && "assumed" in v;
 
+/** A figure written before the currency, in either script's digits.
+ * It only sources a stated figure: a price of goods written this way
+ * must not count as an answer to the budget question. */
+function figureFirst(t: string): string[] {
+  const plain = t.replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660))
+    .replace(/٬/g, ",");
+  return all(plain, /(\d[\d,]*(?:\.\d+)?)\s?(?:AED\b|Dhs?\b|dirhams?\b|درهم)/gi)
+    .map((m) => money(m[1] ?? "0"));
+}
+
 function sourced(field: string, value: unknown, text: string): boolean {
-  const say = SAYS[field]?.(text) ?? [];
+  const say = [...(SAYS[field]?.(text) ?? []),
+    ...(field === "budget.mediaMonthly" ? figureFirst(text) : [])];
   const mine = typeof value === "string" ? value : "";
   return say.includes(mine) || say.includes(squash(mine))
     || (mine !== "" && squash(text).includes(squash(mine)));

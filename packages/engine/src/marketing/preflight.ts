@@ -79,18 +79,18 @@ export function marketingPreflightRun(input: unknown):
   const base = { text: f.text, today: f.today };
   const terms = f.terms === undefined ? {} : { terms: f.terms };
   const gates: (MarketingGateResult | MarketingPreflightRefusal)[] = [
-    marketingPreflightClaims({ ...base, ...audience,
-      ...obj(f.claims) }),
+    marketingPreflightClaims({ ...obj(f.claims), ...base,
+      ...audience }),
     marketingPreflightOffers({ ...base, ...(f.offer === undefined ? {}
       : { offer: f.offer }), ...terms }),
-    marketingPreflightPolicy({ ...base, ...obj(f.policy), ...terms }),
+    marketingPreflightPolicy({ ...obj(f.policy), ...base, ...terms }),
   ];
   if (f.kind === "creator-post") gates.push(f.endorsement === undefined
     ? missing("endorsement", "The creator's return and permit")
-    : marketingPreflightEndorsement({ ...base, ...obj(f.endorsement) }));
+    : marketingPreflightEndorsement({ ...obj(f.endorsement), ...base }));
   if (f.kind === "message") gates.push(f.consent === undefined
     ? missing("consent", "The list's basis and record")
-    : marketingPreflightConsent({ today: f.today, ...obj(f.consent) }));
+    : marketingPreflightConsent({ ...obj(f.consent), today: f.today }));
   const done = gates;
   if (done.some((g) => !g.ok)) return marketingPreflightBad();
   const ok = done as MarketingGateResult[];

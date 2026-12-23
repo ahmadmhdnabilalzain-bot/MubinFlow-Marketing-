@@ -4,7 +4,7 @@
 import {
   MARKETING_GULF_CALENDAR, marketingWorkingDaysBetween,
 } from "./schedule-days";
-import { marketingUgcStrike } from "./ugc-rules";
+import { marketingUgcDay, marketingUgcStrike } from "./ugc-rules";
 
 /** Working days a creator has to accept and propose a date. */
 export const MARKETING_UGC_ACCEPT_DAYS = 3;
@@ -13,10 +13,9 @@ export const MARKETING_UGC_DELIVER_DAYS = 5;
 /** Working days a client may stay silent when asked for a date. */
 export const MARKETING_UGC_CLIENT_DAYS = 3;
 
-const day = (iso: string) => iso.slice(0, 10);
 const since = (from: string, now: string) =>
-  marketingWorkingDaysBetween(day(from), day(now),
-    MARKETING_GULF_CALENDAR);
+  marketingWorkingDaysBetween(marketingUgcDay(from),
+    marketingUgcDay(now), MARKETING_GULF_CALENDAR);
 
 export type MarketingUgcVerdict =
   | { action: "wait" }

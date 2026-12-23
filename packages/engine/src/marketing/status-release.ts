@@ -70,7 +70,7 @@ function clientBack(c: Ctx, m: Back): Out {
   }
   const bad = badDate(c, m.date);
   if (bad) return bad;
-  const { signOff: _s, clientApproval: _a, ...rest } = c.env;
+  const { signOff: _s, clientApproval: _a, approval: _p, ...rest } = c.env;
   return { ok: true, envelope: { ...rest, status: "changes-requested" } };
 }
 

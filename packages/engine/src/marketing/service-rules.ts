@@ -140,6 +140,11 @@ const NEW_DIRECTION = ["new direction", "different concept",
   "change the brief", "new idea", "another style", "full rework",
   "rebrand", "start over", "from scratch"];
 
+const WORD_CHAR = "[\\p{L}\\p{N}]";
+/** A vague phrase counts as whole words only: "freshly" is not "fresh". */
+const says = (text: string, phrase: string) => new RegExp(
+  `(?<!${WORD_CHAR})${phrase}(?!${WORD_CHAR})`, "u").test(text);
+
 /** Whether feedback may start a revision round: every point names
  * a delivered item and says what to change in words that can be done;
  * nothing is a new direction. Vague points are listed to be asked
@@ -161,7 +166,7 @@ export function marketingRevisionCheck(input: {
       || p.kind === "new-direction") {
       outside.push(p.target);
     } else if (!input.delivered.includes(p.target) || words < 4
-      || VAGUE.some((v) => t.includes(v))) {
+      || VAGUE.some((v) => says(t, v))) {
       vague.push(p.target || "(no item named)");
     }
   }
