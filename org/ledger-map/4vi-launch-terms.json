@@ -1047,7 +1047,9 @@
   "evidence": [
    "tools/actions.test.mjs",
    "tools/actions-sites.test.mjs",
-   "tools/rule-binding.test.mjs"
+   "tools/rule-binding.test.mjs",
+   "tools/social-seat-guides.test.mjs",
+   "tools/action-steps.test.mjs"
   ],
   "fix": "None needed",
   "why": "each action opens the guides written for it"
@@ -1098,7 +1100,11 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/actions-sites.test.mjs"
+   "tools/actions-sites.test.mjs",
+   "tools/social-seat-guides.test.mjs",
+   "tools/action-steps.test.mjs",
+   "tools/social-receipt.test.mjs",
+   "tools/pool-wanted.test.mjs"
   ],
   "why": "a call takes its step's action; no guide opened, not shown"
  }

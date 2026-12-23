@@ -74,3 +74,10 @@ test('every row and role names actions that are there', () => {
   for (const [, to] of t.patterns) assert.ok(t.steps[to], to);
   for (const x of rows) assert.match(x.does, /^(make|judge|call)$/);
 });
+
+test('the social wiring declares no actions: a declared set would win '
+  + 'over every step\'s own', () => {
+  const src = fs.readFileSync(path.join(ROOT,
+    'tools/lib/social-order-wiring.mjs'), 'utf8');
+  assert.doesNotMatch(src, /\bactions\s*[:=]|\bACTIONS\b/);
+});
