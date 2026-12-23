@@ -1,7 +1,7 @@
 export const UNKNOWN_HOLD_MS: number;
 export type PaidRecord = { at: number; pid: number; kind?: string;
   id?: string; unknown?: boolean; [more: string]: any };
-export type Claim = { rec: PaidRecord | null; held: boolean;
+export type Claim = { rec: PaidRecord | null; held: boolean; busy: boolean;
   put(next: Record<string, unknown>): void; drop(): void; done(): void };
 export function paidJobsDir(env?: Record<string, string | undefined>):
   string;
@@ -19,3 +19,6 @@ export function keptFrame(dir: string | undefined, key: string):
 export function keepFrame(dir: string | undefined, key: string,
   png: Uint8Array, meta: unknown): void;
 export function mayHaveBeenTaken(e: unknown): boolean;
+export const BEAT_MS: number;
+export function inProgress(what: string): string;
+export function scope(client?: string): string[];

@@ -62,6 +62,7 @@ Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number }
   const got = await runQueued(c, { ...falSpec(op.endpoint, op.body,
     "speech"), fileUrl: audioOf }, "fal");
   if (!got.ok) return got;
+  got.got.stored?.();
   if (got.got.bytes.length === 0) return charged(
     "fal: the answer held no audio", op.cost, "by table");
   return { ok: true, bytes: got.got.bytes, id: got.got.id, cost: op.cost };
@@ -98,6 +99,7 @@ Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number }
     "dubbed sound"), fileUrl: audioOf, meter: { seconds: op.seconds } },
   "fal");
   if (!got.ok) return got;
+  got.got.stored?.();
   return { ok: true, bytes: got.got.bytes, id: got.got.id, cost: op.cost };
 }
 

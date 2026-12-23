@@ -44,7 +44,10 @@ export function filmPart(d: FilmPartDeps): MarketingFilmPort | undefined {
     },
     async film(ask) {
       const key = (await d.vault.open(keyName)) ?? undefined;
-      return answerOf(await filmSite(ask, { endpointId, key, http }));
+      const made = await filmSite(ask, { endpointId, key, http });
+      // handed to the caller, who files it at once
+      if (made.ok) made.stored?.();
+      return answerOf(made);
     },
   };
 }

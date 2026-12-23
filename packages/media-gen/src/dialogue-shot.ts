@@ -107,5 +107,6 @@ export async function runDialogueShot(c: CallContext, a: DialogueArgs) {
   const plan = planDialogueShot(a);
   if ("ok" in plan) return plan;
   const ran = await runFalOp(c, plan);
+  if (ran.ok) ran.stored?.();
   return ran.ok ? { ...ran, fit: plan.fit } : ran;
 }
