@@ -19,7 +19,8 @@
 Two homes: a teaser (en-GB, for the new R2) and the US home. Kinds
 seen: model pages R1S and R2; technology; demo-drive booking (vehicle,
 place, details, FAQ); inventory shop (asks a postal code first);
-company ("This is Rivian"); stories list and one story; privacy
+company ("This is Rivian"; its own section bar: mission, products,
+impact, locations, leadership); stories list and one story; privacy
 notice; not-found. In the footer and menu, not opened: R1T, fleet,
 charging pages (their address gave the not-found page), gear shop,
 spaces, service, careers, investors, sign in.
@@ -51,7 +52,12 @@ Teaser home (rec-067):
   newsletter; footer.
 US home (rec-078):
 - Hero film with copy left; on idle the camera sways in and out with a
-  period of about 1.3 s; arrows, a dot bar and pause below.
+  period of about 1.3 s; arrows, a dot bar and pause below. The hero is
+  a carousel of at least five slides, each with its own headline, two
+  lines and two pills: the new trim with its range and price; a
+  self-driving feature over a rainy city seen from the driver's seat;
+  year-end finance rates; a holiday mode on the car's screen; a
+  magazine award with its badge. A slide leaves sideways.
 - Scroll 1: hero leaves; "R1S" black on warm white, the side view car
   rising in front of the letters; a sentence, price, two buttons.
 - The next scroll moves the stage SIDEWAYS (24 to 29 s): R1S leaves
@@ -107,6 +113,8 @@ glow, no particles.
 
 - White header and grounds; off-white #f2f2f2; stage grey #d0d0d0.
 - Black #000000 type and dark sections; footer near #1a1a1a.
+- A deep plum block, #432551, holds the demo-drive questions: white
+  words, outline boxes in two columns.
 - One action amber #fca904 (buttons and the chat button).
 - Technology adds flat tan, teal, sage, pink, red and blue shapes.
 - Teaser home adds terracotta and black blocks.
@@ -170,7 +178,9 @@ teaser film and a black "Drag" bubble on the car and cabin viewers.
 
 ## 12. Play
 
-Carousel arrows and pause; hero tabs; lineup tabs; paint and wheel
+Carousel arrows and pause; hero tabs; story filter chips (all,
+product, adventure, company, events, more) with a search box; lineup
+tabs; paint and wheel
 dots (drop-downs on the phone); RWD/AWD switch; drag to turn the car;
 captain's chairs or 7-seat switch and two trim dots on the cabin
 viewer; FAQ; the route drawing and the stadium windows play from
@@ -256,3 +266,23 @@ Recipe for a scene of this class: film or stills of the product in real
 use (client supplies or shoots them), one cut-out set of the product
 for each paint from a few angles, one typeface, CSS or canvas masks and
 scroll-bound scale, a lazy-loaded video set with a blurred still.
+
+## Second look
+
+23 December 2026, by a second reader, from the stored recordings.
+
+| Point | Corrected or added |
+|---|---|
+| 1 | the company page's own section bar |
+| 3 | the hero carousel's five slides |
+| 6 | the plum question block, measured |
+| 12 | story filters and search |
+| 14 | confirmed: all six recordings are digitally silent |
+
+How it was looked at: all recordings at one picture a second or slower.
+The sheets of ten a second were not read, so hover states and reveal
+timings in points 2, 3, 9 and 11 stand on the first reader's word.
+
+Unseen: R1T, fleet, charging, gear shop, spaces, service, careers and
+investor pages; pressed states.
+

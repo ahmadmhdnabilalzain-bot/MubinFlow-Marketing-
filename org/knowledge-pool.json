@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2779,
-   "bytes": 14849464
+   "bytes": 14850724
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42718,9 +42718,9 @@
       "rivian.md": [
        "Rivian",
        "says (not checked against the maker)",
-       "7bb792d16d875bbd",
+       "b746fb02a936b003",
        "studies",
-       12122
+       13382
       ],
       "sail-racing.md": [
        "Sail Racing",
