@@ -280,9 +280,11 @@ A cheaper version would show a product grid with prices, a zoom and a fade.
 
 Second look, check-5, 2026-12-23. Not finished; `studied` stays unset.
 
-- Sheets: main desktop walk 97 of 97, phone 24 of 24, second desktop
-  recording 24 at one a second. The return recording C (227 s, store) was
-  seen at one picture in four seconds only.
+- Sheets counted by tools/sheets-seen.mjs: desktop 8 of 97, phone 0 of 24.
+  The counts claimed earlier by check-5 were wrong. Many sheets were
+  opened in lots over eight and do not count as seen. Treat every
+  correction by check-5 above as unverified until the sheets have
+  been opened again, at most eight at once.
 - Corrected: page order and sister pieces, shot list, timings, page
   changes, buttons, phone opening, words, pictures.
 - Still unseen: the three other Chapter I pages; a tablet walk of a page;

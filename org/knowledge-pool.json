@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2770,
-   "bytes": 14775749
+   "bytes": 14776040
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42431,16 +42431,16 @@
       "cartier-le-choeur-des-pierres.md": [
        "Cartier, Le Choeur des Pierres",
        "chapters; high-jewellery clients and press",
-       "10661ee7ce04f6e8",
+       "ddb1095e1df89bc3",
        "studies",
-       13935
+       14068
       ],
       "cartier-watches-and-wonders.md": [
        "Cartier at Watches and Wonders",
        "novelties; buyers, collectors, press",
-       "53e220f572657782",
+       "b49b10bac46e599a",
        "studies",
-       17234
+       17342
       ],
       "cat-labs.md": [
        "Cat Labs",
@@ -42634,9 +42634,9 @@
       "lightship.md": [
        "Lightship",
        "(award pages, not checked against the maker)",
-       "9edf9171afb35e1a",
+       "f239bf8e296a7d5c",
        "studies",
-       12448
+       12498
       ],
       "likuid-studio.md": [
        "Likuid Studio",

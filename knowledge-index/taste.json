@@ -2925,7 +2925,7 @@
   ]},
   {"file":
    "cartier-le-choeur-des-pierres.md",
-   "hash":"1d507bb7ea",
+   "hash":"a43a7f52f2",
    "tags":[
    "page","stone","colour","necklace","scroll","chapters","stones",
    "chooser"
@@ -2956,7 +2956,7 @@
   ]},
   {"file":
    "cartier-watches-and-wonders.md",
-   "hash":"7cfc244ea1",
+   "hash":"59343edf19",
    "tags":[
    "rooms","pages","watches","film","item","black","light","screen"
   ],"sections":[
@@ -3438,9 +3438,9 @@
   ]},
   {"file":
    "lightship.md",
-   "hash":"5c9964495e",
+   "hash":"6a4e20cbee",
    "tags":[
-   "pages","cards","film","black","product","opened","phone","photo"
+   "pages","cards","film","black","product","opened","photo","phone"
   ],"sections":[
    [1,1,"Lightship"],
    [15,2,"1. Page list"],

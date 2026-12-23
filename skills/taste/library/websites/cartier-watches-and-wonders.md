@@ -338,9 +338,11 @@ and a fade, and put a buy button on every screen.
 
 Second look, check-5, 2026-12-23. Not finished; `studied` stays unset.
 
-- Sheets: main desktop walk 154 of 154, phone 26 of 26, second desktop
-  recording 34 sheets at one a second. Close-ups cut: hall push, a room
-  change, Explore and X (only the first sheet or three of each opened).
+- Sheets counted by tools/sheets-seen.mjs: desktop 136 of 154, phone 8 of 26.
+  The counts claimed earlier by check-5 were wrong. Many sheets were
+  opened in lots over eight and do not count as seen. Treat every
+  correction by check-5 above as unverified until the sheets have
+  been opened again, at most eight at once.
 - Corrected: loop timing, item page, page changes, buttons, type, phone
   film room, how it sells.
 - Still unseen: item page on the phone; rooms on the tablet; "Watch the

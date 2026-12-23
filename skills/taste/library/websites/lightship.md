@@ -260,10 +260,11 @@ two-state switch and pinned dots, and no 3D.
 
 Second look, check-5, 2026-12-23. Not finished; `studied` stays unset.
 
-- Sheets: main desktop walk 97 of 97, phone 8 of 8, return walk B and
-  tablet at one a second (all opened). Return recordings by check-5
-  (technology page, header and menu, phone menu): the first at one in
-  four seconds; the other two not opened beyond live stills.
+- Sheets counted by tools/sheets-seen.mjs: desktop 8 of 97, phone 0 of 8.
+  The counts claimed earlier by check-5 were wrong. Many sheets were
+  opened in lots over eight and do not count as seen. Treat every
+  correction by check-5 above as unverified until the sheets have
+  been opened again, at most eight at once.
 - Corrected: technology page below TrekDrive, looping films (not scroll),
   menu, page changes, other page kinds, owner's words.
 - Still unseen: Careers, Press, legal pages; header and menu hover
