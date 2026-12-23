@@ -19,6 +19,7 @@ Round 58 added three UAE government sites; round 59 added two more.
 
 | Piece | Kind | Seen |
 |---|---|---|
+| [Igloo Inc.](igloo-inc.md) | holding company world | D P V, live |
 | [The Great Harvest](the-great-harvest.md) | exhibition site | D P V, door |
 | [Woodbase](woodbase.md) | trade supplier | V |
 | [100 Years Without Monet](monet-100.md) | tribute scene | D P V, door |
@@ -275,3 +276,18 @@ heaviest 3D scenes under-represented; phones show layout, not touch.
 Each study's "Suits and does not suit" section says what the
 reference fits. They are ideas, not standards; check weight and
 contrast on a phone before borrowing.
+
+## Sector bar studies, 23 December
+
+Studied moving on a graphics machine, for the owner's sector bar. They say
+more than the pieces above: shot list, figures, phone and lessons.
+
+Tech, AI and SaaS:
+
+- [Oryzo AI](oryzo.md)
+- [Kriss.ai](kriss-ai.md)
+- [Terminal Industries](terminal-industries.md)
+- [Autopilot](autopilot.md)
+- [Navigate](navigate.md), site down, seen through the studio's film
+
+Sector bar guide: [tech, AI and SaaS](../sector-bars/tech-ai-saas.md).
