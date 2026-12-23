@@ -458,3 +458,10 @@ two approval lines, lines listed by w-comments and w-positioning.
 - Pull request 68: failures found so far are mended (pool filing, door
   sizes, order service default, logo picture size); whole run going on
   6cfde715.
+
+## 23 December, 21:20Z
+
+- r12 accepted: Autopilot (arrival, step changes, climb, return visit,
+  phone compared with the recordings) and Navigate (films only, the site
+  answers 525). Session closed.
+- Lanes hand in site by site and end the visit machine before they write.
