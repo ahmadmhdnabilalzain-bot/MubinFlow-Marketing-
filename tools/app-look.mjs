@@ -3,10 +3,17 @@
 //   ... run <order.json> [--live]      the next step (and those after,
 //                                      up to the owner's next word)
 //   ... pick <order.json> <a|b|c> --words "his words"
+//   ... yes <order.json> --words "his words"   to the finished screens
+//   ... apply|restore <order.json> [--root dir]
 //   ... page <order.json>              the owner's page
 // Without --live every seat is a scripted stand-in: nothing is paid.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { apply, restore, sayYes } from './lib/app-look/apply.mjs';
+import { makeScreens, makeSystem } from './lib/app-look/build.mjs';
+import { ROOT } from './lib/app-look/capture.mjs';
+import { runChecks } from './lib/app-look/checks.mjs';
+import { judgeScreens } from './lib/app-look/judging.mjs';
 import { fileRecord, load, newOrder, stepOf } from './lib/app-look/order.mjs';
 import { IDS, makeDirections } from './lib/app-look/directions.mjs';
 import { writePage } from './lib/app-look/page.mjs';
@@ -18,6 +25,12 @@ const opt = (argv, k) => {
   const i = argv.indexOf(`--${k}`);
   return i < 0 ? undefined : argv[i + 1];
 };
+
+// the steps a run makes; `app-pick` and `app-yes` wait for the owner
+const STEP = { 'app-directions': makeDirections, 'app-system': makeSystem,
+  'app-screens': makeScreens, 'app-checks': runChecks,
+  'app-judging': judgeScreens };
+const PAGED = ['app-directions', 'app-judging'];
 
 /** Runs the order's next steps until it waits for the owner. */
 async function run(file, argv, log) {
@@ -34,9 +47,10 @@ async function run(file, argv, log) {
   }
   const ctx = contextOf(file, load(file), { log,
     ...(live ? {} : { ask: scriptedAsk(standinAnswer) }) });
-  if (stepOf(load(file)) === 'app-directions') {
-    await makeDirections(ctx);
-    log(`page: ${await writePage(file)}`);
+  ctx.only = only;
+  for (let at = stepOf(load(file)); STEP[at]; at = stepOf(load(file))) {
+    await STEP[at](ctx);
+    if (PAGED.includes(at)) log(`page: ${await writePage(file)}`);
   }
   log(`seat calls ${ctx.spent.calls}, USD ${ctx.spent.usd.toFixed(2)}; `
     + `the order stands at ${stepOf(load(file))}`);
@@ -56,6 +70,11 @@ export async function main(argv, log = console.log) {
   if (cmd === 'new') { newOrder(file); log(`order ${file}`); return; }
   if (cmd === 'run') return run(file, rest, log);
   if (cmd === 'pick') return pick(file, rest);
+  const root = opt(rest, 'root') ?? ROOT;
+  if (cmd === 'yes') return void sayYes(file, opt(rest, 'words'));
+  if (cmd === 'apply') return void apply(file, root).forEach((f) => log(
+    `applied ${f.file}`));
+  if (cmd === 'restore') return restore(file, root);
   if (cmd === 'page') { log(await writePage(file)); return; }
   throw new Error(`unknown command ${cmd}`);
 }

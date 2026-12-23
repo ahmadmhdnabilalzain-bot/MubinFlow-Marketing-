@@ -62,7 +62,7 @@ async function settle(page) {
 }
 
 async function shoot(browser, shot, { base, ids, state, outDir, css,
-  reduced, scale }) {
+  reduced, scale, probe }) {
   const phone = shot.width < 800;
   const ctx = await browser.newContext({ bypassCSP: true,
     viewport: { width: shot.width, height: phone ? 844 : 900 },
@@ -90,6 +90,7 @@ async function shoot(browser, shot, { base, ids, state, outDir, css,
     row.text = (await page.locator('body').innerText()).slice(0, 1800);
     row.outline = await page.evaluate(outlineInPage);
   }
+  if (probe) row.probe = await probe(page, shot);
   await ctx.close();
   return row;
 }
@@ -107,7 +108,7 @@ async function signedIn(browser, base, signInAs) {
 /** Captures the shots on the worlds `{ demo, job, ids }`; one app at a
  * time (a second dev server in one folder is refused by Next). */
 export async function captureShots({ worlds, shots, outDir, css, reduced,
-  scale, port = 3163, log = () => {} }) {
+  scale, probe, port = 3163, log = () => {} }) {
   const { startApp, signInAs } = await import(
     '../../../apps/web/tests/e2e/kit.ts');
   fs.mkdirSync(outDir, { recursive: true });
@@ -123,7 +124,7 @@ export async function captureShots({ worlds, shots, outDir, css, reduced,
         const state = await signedIn(browser, app.url, signInAs);
         for (const shot of mine) {
           rows.push(await shoot(browser, shot, { base: app.url, state,
-            ids: worlds.ids, outDir, css, reduced, scale }));
+            ids: worlds.ids, outDir, css, reduced, scale, probe }));
           log(`shot ${shot.name} ${rows.at(-1).at}`);
         }
       } finally {

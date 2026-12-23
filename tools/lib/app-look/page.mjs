@@ -61,6 +61,7 @@ const strip = (dir, shots) => `<div class="scroll">${shots.map((s) => (
 /** The finished screens, once the order has made them. */
 function finished(dir, order) {
   const shots = lastOf(order, 'app-judging')?.shown;
+  if (shots && !order.signed.includes('app-judging')) return '';
   if (!shots) return '';
   return `<h2>The finished screens</h2>${strip(dir, shots)}<p>Say yes to `
     + 'these screens, or name the one to change.</p>';

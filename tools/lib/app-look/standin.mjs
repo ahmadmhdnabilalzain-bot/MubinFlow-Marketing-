@@ -42,6 +42,22 @@ background:var(--ink);color:var(--bg);font:inherit}
 
 const HUES = { a: '#0f6e62', b: '#8a5a00', c: '#3b4cca' };
 
+/** A small true stylesheet: a token, a card's depth, a focus ring. */
+export function standinCss(part) {
+  if (part !== 'system') return `/* stand-in: ${part} */
+.app-scope main { overflow-x: clip }`;
+  return `/* stand-in design system */
+:root { --app-r-card: 20px; }
+:focus-visible { outline: 3px solid var(--app-focus); outline-offset: 2px; }
+.app-scope :is(button, select, summary) { min-height: 44px; }
+.app-scope button:hover { filter: brightness(1.08); }
+.app-scope main { animation: look-in 420ms ease-out both; }
+@keyframes look-in { from { opacity: 0.6; transform: translateY(6px) } }
+@media (prefers-reduced-motion: reduce) {
+  .app-scope main { animation: none; }
+}`;
+}
+
 /** The stand-in answer of each step. */
 export function standinAnswer({ task, step }) {
   const made = /Your direction:\n(\{.*\})/.exec(task)?.[1];
@@ -54,6 +70,9 @@ export function standinAnswer({ task, step }) {
       name: `Stand-in ${id.toUpperCase()}`,
       idea: 'A scripted direction that proves the order runs.' })) });
   }
+  if (task.includes('Write the DESIGN SYSTEM')) return standinCss('system');
+  const group = /screens only: ([\w-]+)/.exec(task)?.[1];
+  if (group) return standinCss(group);
   if (step === 'review') return JSON.stringify({ faults: {} });
   throw new Error(`no stand-in answer for ${step}`);
 }

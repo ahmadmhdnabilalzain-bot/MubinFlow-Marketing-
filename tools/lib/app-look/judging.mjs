@@ -1,0 +1,84 @@
+// Step 7: the creative director's review of the finished screens, group
+// by group. A faulted group is made again and checked again; then the
+// pictures the owner will see are kept with the order.
+import fs from 'node:fs';
+import path from 'node:path';
+import { shotFiles } from './brief.mjs';
+import { GROUPS, lookShas, makePart, PARTS } from './build.mjs';
+import { baselineOf, faultsOf, measure, returnsOf } from './checks.mjs';
+import { directionsOf } from './directions.mjs';
+import { dirOf, fileRecord, guideFaults, lastOf, load } from './order.mjs';
+import { readOf, workOf } from './read.mjs';
+import { directorReview, pointsOf, ROUNDS } from './review.mjs';
+
+const seen = (rows) => ({ screens: rows.map((r) => ({ ...r,
+  file: r.file })) });
+
+function picturesOf(ctx, rows, ids) {
+  const read = seen(rows.map((r) => ({ ...r,
+    file: path.relative(dirOf(ctx.file), r.file) })));
+  return [{ theme: 'light' }, { theme: 'dark' }, { lang: 'ar' },
+    { width: 1440 }].flatMap((o) => shotFiles(ctx.file, read, ids, o));
+}
+
+async function approved(ctx, rows) {
+  const d = directionsOf(ctx.file).find((x) => x.id
+    === lastOf(load(ctx.file), 'app-pick').pick);
+  const returned = []; const left = [];
+  for (const [part, ids] of Object.entries(GROUPS)) {
+    let now = rows;
+    for (let round = 1; round <= ROUNDS + 1; round += 1) {
+      const faults = await directorReview(ctx, {
+        step: `app-judging-${part}-${round}`, ids,
+        files: picturesOf(ctx, now, ids),
+        what: `Finished screens of our client app (${ids.join(', ')}): `
+          + 'light, dark, Arabic and desktop.',
+        ask: `The approved direction: ${d.name}. ${d.idea} Are these true `
+          + 'to it and fit for release?' });
+      const list = Object.values(faults).flat();
+      if (!list.length) break;
+      if (!returned.includes(part)) returned.push(part);
+      if (round > ROUNDS) { left.push(part); break; }
+      await makePart(ctx, part, list);
+      const again = await measure(ctx, { screens: ids, log: ctx.log });
+      const back = returnsOf(faultsOf([...again.rows, ...again.probed],
+        baselineOf(readOf(ctx.file))));
+      if (back[part]) await makePart(ctx, part, back[part]);
+      now = (await measure(ctx, { screens: ids, log: ctx.log })).rows;
+    }
+  }
+  return pointsOf(returned, left);
+}
+
+function keepShown(ctx, rows) {
+  const dir = path.join(dirOf(ctx.file), 'shown');
+  fs.mkdirSync(dir, { recursive: true });
+  const want = (r) => (r.width === 390 && (r.lang === 'en'
+    || r.theme === 'light')) || (r.width === 1440 && r.lang === 'en'
+    && r.theme === 'light');
+  return rows.filter(want).map((r) => {
+    fs.copyFileSync(r.file, path.join(dir, `${r.name}.jpg`));
+    return { file: `shown/${r.name}.jpg`, label: `${r.screen}, ${
+      r.lang === 'ar' ? 'Arabic' : 'English'}, ${r.theme}, ${r.width}` };
+  });
+}
+
+export async function judgeScreens(ctx) {
+  const first = await measure(ctx, { log: ctx.log });
+  const points = await approved(ctx, first.rows);
+  // a stylesheet made again is checked again over the whole app
+  const last = points.length ? await measure(ctx, { log: ctx.log }) : first;
+  const open = returnsOf(faultsOf([...last.rows, ...last.probed],
+    baselineOf(readOf(ctx.file))));
+  if (Object.keys(open).length) {
+    throw new Error(`checks fail after the judging in: ${Object.keys(open)
+      .join(', ')}`);
+  }
+  const { rows } = last;
+  const bare = guideFaults(ctx.file, load(ctx.file), 'app-judging');
+  if (bare.length) throw new Error(bare.join('; '));
+  const shown = keepShown(ctx, rows);
+  fileRecord(ctx.file, { artifact: 'app-judging', role: 'creative-director',
+    kind: 'review', points, shown, sha256s: lookShas(ctx.file),
+    parts: PARTS, costUsd: ctx.spent.usd, scripted: ctx.scripted });
+}
