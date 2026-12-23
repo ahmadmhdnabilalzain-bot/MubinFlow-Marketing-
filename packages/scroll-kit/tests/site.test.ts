@@ -14,7 +14,7 @@ beforeAll(async () => {
   for (const [k, src] of [["a", films.a], ["r", films.reversed],
     ["red", films.red], ["wide", films.wide]] as const) {
     const dir = path.join(films.dir, `fr-${k}`);
-    const r = await extractFrames({ source: src, outDir: dir, fps: 10 });
+    const r = await extractFrames({ source: src, outDir: dir, fps: 30 });
     if (!r.ok) throw new Error(r.message);
     legs[k] = { dir, manifest: r.value };
   }
@@ -37,7 +37,7 @@ describe("the seam check", () => {
       expect(r.value.meanDiff).toBeLessThan(0.1);
     });
   it("is the same read backward", async () => {
-    const x = await decodeFrame(path.join(legs.a!.dir, "frame-00019.webp"));
+    const x = await decodeFrame(path.join(legs.a!.dir, "frame-00059.webp"));
     const y = await decodeFrame(path.join(legs.red!.dir, "frame-00000.webp"));
     if (!x.ok || !y.ok) throw new Error("decode");
     const f = compareFrames(x.value, y.value);
@@ -123,7 +123,7 @@ describe("writeSite", () => {
         timeline: timeline(a.manifest) }] });
     if (!r.ok) throw new Error(r.message);
     for (const f of ["index.html", "scroll-kit.js", "copy.json",
-      "frames/main/frame-00000.webp", "frames/main/frame-00019.webp"])
+      "frames/main/frame-00000.webp", "frames/main/frame-00059.webp"])
       expect(fs.existsSync(path.join(out, f))).toBe(true);
     expect(fs.readFileSync(path.join(out, "scroll-kit.js"), "utf8"))
       .toBe(runtimeSource());
