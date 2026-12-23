@@ -6,6 +6,7 @@ import * as fontkit from "fontkit";
 import * as opentype from "opentype.js";
 import { ensureFont, source } from "./fonts";
 import { P, dataOf, pathOf } from "./paper";
+import { visualRuns } from "./bidi";
 
 export type LoadedFont = {
   id: string; upem: number; hb: hb.Font; ot: opentype.Font;
@@ -78,10 +79,14 @@ async function run(fontId: string, text: string, size: number,
   const f = await loadFont(fontId);
   const arabic = ARABIC.test(text);
   const letters = (text.match(ARABIC_LETTER) ?? []).length;
-  if (arabic && letters < 2 && !single) {
+  if (arabic && letters === 1 && !single) {
     throw new Error("Arabic is outlined as a joined run, not a single letter");
   }
-  const { infos, pos } = shapeGlyphs(f, text, arabic);
+  // A joiner asks for one letter's form: that is a single RTL run.
+  const shaped = (single ? [{ text, rtl: true }] : visualRuns(text))
+    .map((r) => shapeGlyphs(f, r.text, r.rtl));
+  const infos = shaped.flatMap((s) => s.infos);
+  const pos = shaped.flatMap((s) => s.pos);
   const k = size / f.upem;
   const parts: string[] = [];
   let pen = 0;
