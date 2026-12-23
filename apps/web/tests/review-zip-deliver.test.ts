@@ -37,12 +37,14 @@ async function set() {
   return { w, k: { ports: { store: w.store } } as unknown as HostKit };
 }
 
+const NO_FAULT = async () => [] as string[];
+
 describe("a delivered website order", () => {
   it("holds every handover file and passed the QA gate", async () => {
     const { w, k } = await set();
     const seen: string[] = [];
     const d = await deliverSiteZip(k, { client: C, job: w.job, version: 1,
-      name: "Rimal Cafe", files: SITE, reports: REPORTS,
+      name: "Rimal Cafe", files: SITE, reports: REPORTS, pageRate: NO_FAULT,
       qa: async (f) => { seen.push(path.basename(f)); return []; } });
     expect(d.ok ? "" : d.message).toBe("");
     if (!d.ok) return;
@@ -55,7 +57,7 @@ describe("a delivered website order", () => {
     const { w, k } = await set();
     const before = readdirSync(dir).length;
     const d = await deliverSiteZip(k, { client: C, job: w.job, version: 1,
-      name: "Rimal Cafe", files: SITE, reports: REPORTS,
+      name: "Rimal Cafe", files: SITE, reports: REPORTS, pageRate: NO_FAULT,
       qa: async () => ["390 px: control covered: <button>"] });
     expect(!d.ok && d.code).toBe("qa-gate");
     expect(!d.ok && d.message).toMatch(/index\.html: 390 px/);
@@ -66,14 +68,24 @@ describe("a delivered website order", () => {
     const page = Buffer.from(PAGE.toString()
       .replace("</body>", "<a href=\"gone.html\">Menu</a></body>"));
     const d = await deliverSiteZip(k, { client: C, job: w.job,
-      version: 1, name: "Rimal Cafe", reports: REPORTS,
+      version: 1, name: "Rimal Cafe", reports: REPORTS, pageRate: NO_FAULT,
       files: [{ path: "index.html", bytes: page }, ...SITE.slice(1)] });
     expect(!d.ok && d.code).toBe("qa-gate");
   });
+  it("is held by the real page check without a graphics card",
+    async () => {
+      const { w, k } = await set();
+      const d = await deliverSiteZip(k, { client: C, job: w.job,
+        version: 1, name: "Rimal Cafe", files: SITE, reports: REPORTS,
+        qa: async () => [] });
+      expect(!d.ok && d.code).toBe("page-rate");
+      expect(!d.ok && d.message).toMatch(/not measured on a graphics card/);
+    }, 120_000);
   it("runs the real QA gate when none is given", async () => {
     const { w, k } = await set();
     const d = await deliverSiteZip(k, { client: C, job: w.job, version: 1,
-      name: "Rimal Cafe", files: SITE, reports: REPORTS });
+      name: "Rimal Cafe", files: SITE, reports: REPORTS,
+      pageRate: NO_FAULT });
     expect(d.ok ? "" : d.message).toBe("");
   });
 });

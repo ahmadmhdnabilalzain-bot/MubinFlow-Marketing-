@@ -23,13 +23,15 @@ async function streamInfo(file) {
     .filter(Number.isFinite) };
 }
 
-/** Changed pixels of each frame against the one before. */
-function differences(file, w, h) {
+/** Changed pixels of each frame against the one before. `input` is
+ * ffmpeg's input arguments; `feed` is written to it when given. */
+export function differences(input, w, h, feed) {
   const size = w * h;
-  const p = spawn('ffmpeg', ['-v', 'error', '-i', path.resolve(file),
-    '-an', '-vf', `scale=${w}:${h},format=gray`, '-fps_mode',
-    'passthrough', '-f', 'rawvideo', '-'],
-  { stdio: ['ignore', 'pipe', 'pipe'] });
+  const p = spawn('ffmpeg', ['-v', 'error', ...input, '-an', '-vf',
+    `scale=${w}:${h},format=gray`, '-fps_mode', 'passthrough', '-f',
+    'rawvideo', '-'], { stdio: [feed ? 'pipe' : 'ignore', 'pipe',
+    'pipe'] });
+  if (feed) p.stdin.end(feed);
   const out = [];
   let prev = null, rest = Buffer.alloc(0), err = '';
   p.stderr.on('data', (d) => { err = (err + d).slice(-500); });
@@ -37,13 +39,7 @@ function differences(file, w, h) {
     rest = rest.length ? Buffer.concat([rest, chunk]) : chunk;
     while (rest.length >= size) {
       const now = Buffer.from(rest.subarray(0, size));
-      let n = 0;
-      if (prev) {
-        for (let i = 0; i < size; i++) {
-          if (Math.abs(now[i] - prev[i]) > PIXELS.step) n++;
-        }
-      }
-      out.push(n);
+      out.push(prev ? changedPixels(prev, now) : 0);
       prev = now;
       rest = rest.subarray(size);
     }
@@ -51,8 +47,16 @@ function differences(file, w, h) {
   return new Promise((resolve, reject) => {
     p.on('error', reject);
     p.on('close', (code) => code === 0 ? resolve(out)
-      : reject(new Error(`ffmpeg ${file}: ${err}`)));
+      : reject(new Error(`ffmpeg: ${err}`)));
   });
+}
+
+function changedPixels(a, b) {
+  let n = 0;
+  for (let i = 0; i < a.length; i++) {
+    if (Math.abs(a[i] - b[i]) > PIXELS.step) n++;
+  }
+  return n;
 }
 
 /** A file's frame times and changed pixels. */
@@ -60,7 +64,7 @@ export async function frames(file) {
   const i = await streamInfo(file);
   const w = Math.min(W, i.width);
   const h = Math.max(2, Math.round(i.height * w / i.width / 2) * 2);
-  const changed = await differences(file, w, h);
+  const changed = await differences(['-i', path.resolve(file)], w, h);
   const n = Math.min(changed.length, i.times.length);
   return { times: i.times.slice(0, n), changed: changed.slice(0, n) };
 }

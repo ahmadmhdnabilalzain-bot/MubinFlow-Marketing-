@@ -31,6 +31,7 @@ const send = async (reports: Rep, o: { assets?: boolean;
   const d = await marketingDeliverZip(w.env, agent, { client: C,
     job: w.job, version: 1, name: "Rimal Cafe", files: o.files ?? SITE,
     reports: reports as never, rights: o.rights ?? RIGHTS,
+    pageRate: async () => [],
     keep: (n, b) => { kept.set(n, b); return `d/${n}`; } });
   return { d, kept, w };
 };

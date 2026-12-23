@@ -70,19 +70,21 @@ export function limitsAge(now = new Date().toISOString().slice(0, 10)) {
 // before; motion is clear (and judged) at CLEAR. Pixels are those of
 // the measure's 320-wide picture.
 export const PIXELS = Object.freeze({ step: 10, new: 4, clear: 40 });
-const GAP_S = 0.13;   // a longer pause in clear motion ends a span
+// A longer pause in clear motion ends a span: 0.22 s still judges
+// anything moving 5 or more times a second.
+const GAP_S = 0.22;
 const SPAN_S = 0.4;   // a shorter span proves nothing
 const WINDOW_S = 1;
 const SLACK = 0.95;   // 29.97 and one dropped frame pass
 
 /** The spans where something clearly moves: [first, last] frame. */
-export function movingSpans(times, changed) {
+export function movingSpans(times, changed, gap = GAP_S) {
   const at = [];
   changed.forEach((n, i) => { if (n >= PIXELS.clear) at.push(i); });
   const out = [];
   for (const i of at) {
     const last = out.at(-1);
-    if (last && times[i] - times[last[1]] <= GAP_S) last[1] = i;
+    if (last && times[i] - times[last[1]] <= gap) last[1] = i;
     else out.push([i, i]);
   }
   return out.filter(([a, b]) => times[b] - times[a] >= SPAN_S);
@@ -167,4 +169,28 @@ export function judge(cls, times, changed) {
     writtenFps: r2(w.fps), peakFps: w.peak, constant: w.constant,
     movingSpans: spans.length, slowestNewFps: newFps === null ? null
       : r2(newFps) };
+}
+
+// A live page sends a frame only when something changes, so its still
+// moments are not judged, and a slower pause (3 a second) still counts.
+const PAGE_GAP_S = 0.34;
+
+/** The verdict on one capture of a running page: every moving span at
+ * 30 or more new frames a second, and no second holding over 60. */
+export function judgePage(times, changed) {
+  const { min, max } = CLASSES.animation;
+  const faults = [];
+  const peak = times.length > 1 ? written(times).peak : 0;
+  if (peak > max + 1) faults.push(`${peak} frames drawn in one second; `
+    + `a page draws at most ${max}`);
+  let slowestNewFps = null;
+  for (const span of movingSpans(times, changed, PAGE_GAP_S)) {
+    const s = slowest(times, changed, span);
+    slowestNewFps = slowestNewFps === null ? r2(s.fps)
+      : Math.min(slowestNewFps, r2(s.fps));
+    if (s.fps < min * SLACK) faults.push(`${r2(s.fps)} new frames a `
+      + `second from ${r2(s.from - times[0])} s to ${
+        r2(s.to - times[0])} s; a page needs ${min}`);
+  }
+  return { ok: faults.length === 0, faults, slowestNewFps, peakFps: peak };
 }

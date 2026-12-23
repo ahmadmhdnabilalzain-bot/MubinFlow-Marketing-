@@ -9,6 +9,8 @@ import { launchPrint } from './launch-print.mjs';
 import {
   buildMatchProblems, deliveredCopy, releaseProblems,
 } from './build-match.mjs';
+import { buildOf } from './build-folder.mjs';
+import { pageRateProblems } from './page-rate.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 
@@ -62,6 +64,13 @@ async function fileDelivery(order, file) {
   const ids = h.fileDelivered(order.clientRecord.dir, [w.piece]);
   console.log(ids.length ? `FILED ${ids[0]} in the client record`
     : 'already in the client record');
+}
+
+/** The folder that goes live: the delivered copy, else the build. */
+function builtFolder(order, file, copy) {
+  if (copy && fs.existsSync(copy)) return copy;
+  const built = buildOf(order, file);
+  return built && path.resolve(path.dirname(file), built.dir);
 }
 
 /** The command of a delivery step; true when it was one. */
@@ -126,7 +135,9 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       const p = [...releaseProblems(order, path.resolve(file),
         { copy: deliveredCopy(w.job) }),
       ...await w.m.marketingLaunchProblems(w.store, w.client, w.job,
-        { stands: await w.env.stands() })];
+        { stands: await w.env.stands() }),
+      ...await pageRateProblems(builtFolder(order, path.resolve(file),
+        deliveredCopy(w.job)))];
       console.log(p.length ? p.map((x) => `OPEN ${x}`).join('\n')
         : 'LAUNCH may close');
       if (p.length) process.exitCode = 1;
