@@ -135,9 +135,10 @@ None; all one page.
 
 | Control | At rest | Hover or tap | Done |
 |---|---|---|---|
-| Scroll down | grey pill | not seen | story moves |
+| Scroll down | grey pill | grows about 15%, hand | story moves |
 | Square button | black, two lines | hand | panel unrolls |
-| Gauge | a bar and two dots | not tried | fills black with scroll |
+| Gauge | a bar and two dots | hand, no change | fills with scroll |
+| Ledger button | ring with a minus | hand | dim lifts, whole page |
 | Artwork | picture | hand; record card | link, close |
 | Stock-book thumb | small page, low right | grows open | ledger |
 | Underlined title | black, underline | not filmed | outward link |
@@ -151,8 +152,9 @@ Scrolling drives everything. Clicking a floating work opens a small card,
 bottom right on desktop, with thumbnail, title, maker, date, credit and
 licence. Deep in the painting a thumbnail of a dealer's stock book waits at
 low right: opened, it covers the right two thirds with the ledger page, the
-one sale line lit and the rest dimmed, the source cited under it; a moment
-later the whole page shows undimmed (030, 1:45 to 2:19). Nothing is dragged.
+one sale line lit and the rest dimmed, the source cited under it. A round
+button at its top left lifts the dim and shows the whole open book (030,
+1:45 to 2:19). Nothing is dragged.
 This is the story's best moment of proof.
 
 ## 13. Pictures and film
