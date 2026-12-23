@@ -9,6 +9,7 @@
 // made only from its approved
 // script, never before. Statics and carousels have no script step.
 import { later } from "./answer-window";
+import { promised } from "./social-promise";
 import { plainProblems } from "./client-messages";
 import { hoursSince } from "./social-order-rules";
 import { ALERT_HOURS, MAKE_HOURS } from "./social-window";
@@ -89,7 +90,10 @@ export async function announceScripts(c: Ctx) {
   if (!w || n === 0 || c.unread) return;
   // where silence approves nothing, the message never says it does
   if (!bySilence(c)) {
-    for (const p of open(c)) await tellScript(c, p);
+    for (const p of open(c)) {
+      await tellScript(c, p);
+      p.scripting!.told = null;
+    }
     return;
   }
   // queued late, the window is counted from now and says so; queued
@@ -98,6 +102,7 @@ export async function announceScripts(c: Ctx) {
   if (await tell(c, "scripts/open", "stage", socialLine("scripts-open",
     { count: n, by: stamp(by) }), `/client/month/${c.order}`)) {
     w.deadline = by;
+    for (const p of open(c)) p.scripting!.told = c.hours;
   }
 }
 
@@ -111,8 +116,9 @@ function approve(c: Ctx, p: PieceState,
 /** The one-at-a-time owner is told a script is ready to approve. */
 export async function tellScript(c: Ctx, p: PieceState) {
   const n = p.scripting?.edits ?? 0;
-  await tell(c, `${p.id}/script-ready${n > 0 ? `-${n}` : ""}`, "stage",
-    socialLine("script-ready", slots(p)), `/client/month/${c.order}`);
+  if (await tell(c, `${p.id}/script-ready${n > 0 ? `-${n}` : ""}`, "stage",
+    socialLine("script-ready", slots(p)), `/client/month/${c.order}`)
+    && p.scripting) p.scripting.told = bySilence(c) ? c.hours : null;
 }
 
 /** The writer's checks on the client's words; never throws. */
@@ -202,7 +208,9 @@ async function closesAt(c: Ctx, p: PieceState): Promise<string | null> {
     : "scripts/open";
   const told = await heardAt(c, key);
   if (told !== null) {
-    const end = afterWorkingDays(later(s.openedAt, told), daysOf(c.hours));
+    const held = await promised(c, s, later(s.openedAt, told), c.hours);
+    if (!held) return null;
+    const end = afterWorkingDays(held.since, daysOf(held.hours));
     // sent late: the screen and the month follow the real closing time
     if (s.edits === 0) {
       c.rec.scripts!.deadline = later(c.rec.scripts!.deadline, end);

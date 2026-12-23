@@ -68,6 +68,8 @@ export type PieceStatus = "held" | "waiting" | "revising" | "approved";
 /** A piece and where it stands with the client. */
 export type PieceState = SocialPiece & { status: PieceStatus;
   shownAt?: string; stage: "first" | "final"; reminded: boolean;
+  /** The window the client was told of this preview (promise.ts). */
+  told?: number | null; from?: string | undefined;
   approvedBy?: "client" | "silence"; revised: number;
   /** When it was approved, by either. */
   approvedAt?: string;
@@ -91,6 +93,8 @@ export type ScriptState = { text: Words;
   status: "open" | "approved"; openedAt: string; deadline: string;
   by?: "client" | "edited" | "silence"; approvedAt?: string;
   edits: number;
+  /** The window the client was told for it (promise.ts). */
+  told?: number | null; from?: string | undefined;
   /** Why the last edit was returned, in words, until it is replaced. */
   returned?: string[];
   /** The video was asked for and kept (one paid making, never two). */
@@ -101,7 +105,9 @@ export type ScriptState = { text: Words;
 /** The three ideas of a campaign, and the one chosen (4zh). */
 export type Direction = { options: { say: string; why: string }[];
   pick: number; shownAt: string; reminded: boolean; chosen?: string;
-  by?: "client" | "own-words" | "silence"; chosenAt?: string };
+  by?: "client" | "own-words" | "silence"; chosenAt?: string;
+  /** The window the client was told for it (promise.ts). */
+  told?: number | null; from?: string | undefined };
 
 /** A client's comment as filed, in whatever service it was made. */
 export type CommentRow = { client: string; id: string; words: string;
@@ -128,6 +134,8 @@ export type SocialRecord = { step: string; since: string;
   /** The hours a shown piece waits before silence approves it, as of
    * the last tick; null when nothing is approved without an answer. */
   answerHours?: number | null;
+  /** The choice as last seen, and the notices of a change so far. */
+  promise?: { hours: number | null; n: number };
   scripts?: { openedAt: string; deadline: string; closedTold?: string;
     /** Notes of scripts closed by silence, so far. */
     batches?: number;

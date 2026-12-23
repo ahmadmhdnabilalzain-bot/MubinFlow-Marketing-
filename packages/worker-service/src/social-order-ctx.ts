@@ -85,8 +85,10 @@ export const shownKey = (p: PieceState, line: Line = lineOf(p)) => {
 export async function tellShown(c: Ctx, p: PieceState,
   line: Line = lineOf(p)) {
   if (c.unread) return;
-  await tell(c, shownKey(p, line), "preview",
-    lineFor(answerOf(c), line, slots(p)), previewOf(c, p));
+  if (await tell(c, shownKey(p, line), "preview",
+    lineFor(answerOf(c), line, slots(p)), previewOf(c, p))) {
+    p.told = answerOf(c);
+  }
 }
 
 export const slots = (p: PieceState) =>
@@ -97,5 +99,7 @@ export const previewOf = (c: Ctx, p: PieceState) =>
 /** Shows a piece to the client: the preview mail, at once (4ry). */
 export async function show(c: Ctx, p: PieceState, line?: Line) {
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
+  delete p.told;
+  delete p.from;
   await tellShown(c, p, line);
 }

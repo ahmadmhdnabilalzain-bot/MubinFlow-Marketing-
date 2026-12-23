@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  marketingChanges, marketingSilenceSent, marketingSilenceSweep,
+  marketingChanges, marketingSilenceSent, marketingSilenceNote,
+  marketingSilenceSettingOf,
+  marketingSilenceSweep,
   marketingWorker,
 } from "../../../src/marketing";
 import { action, fx, uid } from "../kit";
@@ -198,6 +200,50 @@ describe("silence releases a held piece", () => {
       hours(r, "2026-12-08T10:00:00.000Z");
       expect(await sweep(r, 6)).toEqual([{ action: a.id, hours: 49,
         window: 48 }]);
+    });
+  const choose = async (r: any, hours: number | null) => {
+    const st: any = await r.host.ports.store.get(r.client, "settings",
+      r.client);
+    await r.host.ports.store.replace(r.client, "settings",
+      { ...st.record, silenceApprovesAfterHours: hours }, st.version);
+  };
+  it("keeps the date the screen told when the choice shortens",
+    async () => {
+      const { r } = await rigged(6, { notAfter: "2026-12-12T08:00:00Z" });
+      await choose(r, 72);
+      await r.queue.list({ session: r.owner, client: r.client });
+      hours(r, "2026-12-08T10:00:00.000Z");
+      expect(await sweep(r, 48)).toEqual([]);
+      hours(r, "2026-12-09T10:00:00.000Z");
+      expect((await sweep(r, 48)).length).toBe(1);
+    });
+  it("releases nothing told as never until the screen tells a date",
+    async () => {
+      const { r } = await rigged(7, { notAfter: "2026-12-14T08:00:00Z" });
+      await choose(r, null);
+      await r.queue.list({ session: r.owner, client: r.client });
+      hours(r, "2026-12-09T10:00:00.000Z");
+      await choose(r, 48);
+      expect(await sweep(r, 48)).toEqual([]);
+      await r.queue.list({ session: r.owner, client: r.client });
+      expect(await sweep(r, 48)).toEqual([]);
+      hours(r, "2026-12-11T11:00:00.000Z");
+      expect((await sweep(r, 48)).length).toBe(1);
+    });
+  it("says nothing goes out while the setting cannot be read",
+    async () => {
+      const { r } = await rigged(8);
+      const real = r.host.ports.store.get.bind(r.host.ports.store);
+      const note = marketingSilenceNote(
+        (await real(r.client, "action", (await r.host.ports.store.list(
+          r.client, "action") as any).records[0].record.id) as any).record,
+        { persons: ["client"], now: r.host.test.clock.peek(),
+          regulated: false, ...await marketingSilenceSettingOf({
+            get: async () => ({ ok: false, code: "transaction-failed" }),
+          } as never, r.client) });
+      expect(note).toMatchObject({ releases: false,
+        why: "setting-unread" });
+      expect(String(note["message"])).not.toMatch(/48/);
     });
   it("is refused for a regulated or unsure client", async () => {
     const { r, a } = await rigged(3);

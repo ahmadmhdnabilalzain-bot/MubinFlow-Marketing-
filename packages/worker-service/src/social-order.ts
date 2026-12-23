@@ -24,6 +24,7 @@ import {
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
 import { socialLine } from "./social-order-lines";
+import { noteChange, promised } from "./social-promise";
 import {
   monthSilence, moveLate, showMonth, startMaking, watchWindow,
 } from "./social-month";
@@ -134,7 +135,7 @@ async function reviseDue(c: Ctx) {
 async function watchSilence(c: Ctx) {
   const at = c.rec.making?.shownAt;
   const due = { remind: [] as PieceState[], approved: [] as PieceState[],
-    since: c.at, window: 0 };
+    since: c.at, window: 0, hours: undefined as number | undefined };
   for (const p of c.rec.pieces) {
     if (p.status !== "waiting" || p.shownAt === undefined) continue;
     const month = p.shownAt === at && p.stage === "first";
@@ -143,9 +144,11 @@ async function watchSilence(c: Ctx) {
       if (!month) await tellShown(c, p);
       continue;
     }
-    const since = later(p.shownAt, told);
+    const held = await promised(c, p, later(p.shownAt, told));
+    const since = held?.since ?? later(p.shownAt, told);
     const heard = { ...p, shownAt: since };
-    const v = silenceApproves(heard, c.regulated, c.at, c.window);
+    const v = silenceApproves(heard, c.regulated, c.at,
+      held?.hours ?? "never");
     if (v) {
       p.status = "approved"; p.approvedBy = "silence";
       p.approvedAt = c.at;
@@ -156,15 +159,15 @@ async function watchSilence(c: Ctx) {
     } else if (reminderDue(heard, c.at)) {
       p.reminded = true;
       if (month) {
-        due.remind.push(p); due.since = since;
-      } else await remindOne(c, p, since);
+        due.remind.push(p); due.since = since; due.hours = held?.hours;
+      } else await remindOne(c, p, since, held?.hours ?? null);
     }
   }
   await monthSilence(c, due);
 }
 
-async function remindOne(c: Ctx, p: PieceState, since: string) {
-  const hours = answerOf(c);
+async function remindOne(c: Ctx, p: PieceState, since: string,
+  hours: number | null) {
   const left = hours === null ? 0
     : Math.max(1, Math.round(hours - hoursSince(since, c.at)));
   await tell(c, `${p.id}/reminder/${p.stage}`, "reminder", hours === null
@@ -231,6 +234,7 @@ async function one(c: Ctx) {
   await paidOn(c);
   if (!await buyerSettled(c, f.away === true)) return save(c);
   if (!await directionSettled(c)) return save(c);
+  if (!f.oneByOne) await noteChange(c);
   if (f.oneByOne) {
     // no silence on the owner's test order, so no message says so
     c.hours = null;
