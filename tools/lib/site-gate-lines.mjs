@@ -38,6 +38,18 @@ const meaning = (en) => String(en ?? '').replace(/\s*\([A-Z]{2,}\)/g, '');
 const asSent = ({ quoted, ...l }) => (quoted
   ? { ...l, en: `${QUOTED}${meaning(l.en)}` } : l);
 
+/** Where a first answer waits for its second gate. */
+function firstAnswer(ctx, step, sent) {
+  if (!ctx.cacheDir) return undefined;
+  const file = path.join(ctx.cacheDir,
+    `first-${step}-${keyOf(JSON.stringify(sent))}.json`);
+  return {
+    read: () => (fs.existsSync(file) ? read(file) : null),
+    write: (value) => keep(ctx, file, value),
+    drop: () => fs.rmSync(file, { force: true }),
+  };
+}
+
 /** One gate call for `lines`; a quoted term replaced is left out. */
 async function ask(ctx, lines, step) {
   const known = lines.filter((l) => l.quoted).map((l) => l.ar);
@@ -45,7 +57,8 @@ async function ask(ctx, lines, step) {
   const bad = engineFaults(sent);
   if (bad.length > 0) throw new Error(`${step}: a line cannot pass the `
     + `free check, so no gate is paid: ${bad.join('; ')}`);
-  const r = await gatedAgain(ctx.pageGate, sent, step, { known });
+  const r = await gatedAgain(ctx.pageGate, sent, step, { known },
+    firstAnswer(ctx, step, sent));
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
     r.heldBecause ?? 'not approved'}`);
   const back = new Map((r.lines ?? lines).map((l) => [l.id, l.ar]));

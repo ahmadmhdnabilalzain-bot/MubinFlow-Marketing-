@@ -17,19 +17,28 @@ export function usable(unit) {
 export async function designOf(c, plan, deps) {
   const system = await seatDesign({ unit: 'system', task: systemTask(c),
     check: systemFaults, files: c.board }, deps);
-  // a refused system ends the build: no page is paid for on top of it
-  if (!system.held && system.faults.length) return { system,
-    systemJson: {}, pages: [] };
+  // a refused or held system ends the build: no page is paid for on top
+  // of it
+  if (system.held || system.faults.length) {
+    return { system, systemJson: {}, pages: [] };
+  }
   const systemJson = usable(system) ?? {};
   const brief = JSON.stringify(systemJson);
   // a legal page has one plain design: no seat is paid for it
   const planOf = (page) => seatDesign({ unit: `page-${page.key}`,
     task: pageTask({ ...c, system: brief }, page),
     check: (j) => planFaults(j, page, c.screenIds, c.filed) }, deps);
-  const pages = await pool(plan.pages, 4, (page) => (page.legal
-    || c.composed?.(page)
-    ? { json: { hero: 'type', sections: [] }, faults: [], cost: 0 }
-    : planOf(page)));
+  // a review held part way stops the pages not yet started
+  let held = false;
+  const pages = await pool(plan.pages, 4, async (page) => {
+    if (page.legal || c.composed?.(page)) {
+      return { json: { hero: 'type', sections: [] }, faults: [], cost: 0 };
+    }
+    if (held) return { json: null, faults: [], cost: 0, held: true };
+    const unit = await planOf(page);
+    held ||= unit.held;
+    return unit;
+  });
   return { system, systemJson, pages };
 }
 

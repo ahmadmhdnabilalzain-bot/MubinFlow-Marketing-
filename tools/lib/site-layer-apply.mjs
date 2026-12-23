@@ -49,6 +49,17 @@ export function renamePictures(dir, spec, files) {
   return made;
 }
 
+const literal = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** `text` with a picture's path renamed where it stands whole: from the
+ * folder root, beside the page or after the site's address, never as a
+ * part of a longer path. */
+export function renamed(text, { from, to }, origin = '') {
+  const before = `(["'(=\\s,]${origin ? `|${literal(origin)}` : ''})`;
+  return text.replace(new RegExp(`(?<=${before}(?:\\.{0,2}/)*)${
+    literal(from)}(?=["')\\s,?#<]|$)`, 'g'), () => to);
+}
+
 /** Applies the layer; returns what it did, for the build record. */
 export function applyTechnicalLayer(dir, spec) {
   const did = { files: [], pages: [], renamed: [] };
@@ -61,7 +72,7 @@ export function applyTechnicalLayer(dir, spec) {
   did.renamed = renamePictures(dir, spec, files.map(([, f]) => f));
   for (const [pg, f] of files) {
     let html = fs.readFileSync(f, 'utf8');
-    for (const r of did.renamed) html = html.replaceAll(r.from, r.to);
+    for (const r of did.renamed) html = renamed(html, r, spec.origin);
     const need = [];
     if (!/rel="canonical"/.test(html)) need.push(`<link rel="canonical" `
       + `href="${spec.origin}${pg.path}">`);

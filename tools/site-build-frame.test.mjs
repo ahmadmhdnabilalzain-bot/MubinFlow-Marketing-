@@ -28,10 +28,10 @@ after(async () => {
 });
 
 const doc = (body, css = '', lang = 'en') => `<!doctype html><html lang="${
-  lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta name="viewport" `
-  + 'content="width=device-width,initial-scale=1"><style>:root{--line:#555;'
-  + '--body:#ccc;--muted:#aaa;--ink:#fff;--bg:#111;--accent:#fc0}'
-  + `${css}</style></head><body>${body}</body></html>`;
+  lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">`
+  + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+  + '<style>:root{--line:#555;--body:#ccc;--muted:#aaa;--ink:#fff;'
+  + `--bg:#111;--accent:#fc0}${css}</style></head><body>${body}</body></html>`;
 
 async function open(html, width = 390, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: 800 },
@@ -191,26 +191,47 @@ test('the 404 page is the site\'s own, naming both ways home', () => {
   assert.doesNotMatch(two, /class="nf-say nf-quiet"/);
 });
 
+const fontFile = (f) => fs.readFileSync(new URL(f, import.meta.url));
+// faces named, never the machine's own: they differ from runner to runner
+const OURS = { en: 'lib/site-fonts/inter-latin-600.woff2',
+  ar: 'lib/site-fonts/ibm-plex-sans-arabic-arabic-600.woff2' };
+const WIDE = 'file:///usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
+
 test('a phone button never takes three lines', async () => {
   const labels = { en: `Book a ${NAME} demo`,
     ar: `احجزوا عرضًا توضيحيًا لنظام ${NAME}` };
   const system = '.btn{padding-inline:24px;font-size:1.125rem}';
   for (const [lang, label] of Object.entries(labels)) {
     const link = keepNames(`<a class="btn" href="#">${label}</a>`, [NAME]);
-    const html = doc(`<div style="margin:0 20px;display:grid">${link}</div>`,
-      read('base.css') + system, lang);
-    for (const width of [360, 390]) {
-      const tab = await open(html, width);
-      const lines = await tab.evaluate(() => {
-        const a = document.querySelector('a');
-        const r = document.createRange();
-        r.selectNodeContents(a);
-        return new Set([...r.getClientRects()].filter((x) => x.width > 1)
-          .map((x) => Math.round((x.top + x.height / 2) / 10))).size;
-      });
-      const most = lang === 'en' && width === 390 ? 1 : 2;
-      assert.ok(lines <= most, `${lang} ${width}: ${lines} lines`);
-      await tab.context().close();
+    for (const [face, wide] of [[OURS[lang], false], [WIDE, true]]) {
+      // the filed subsets hold one script each: Inter stands behind for
+      // the Latin name inside Arabic words
+      const src = (name, f) => `@font-face{font-family:${name};font-weight:`
+        + `100 900;src:url(data:font/woff2;base64,${
+          fontFile(f).toString('base64')})}`;
+      const set = `${src('W', face)}${src('L', OURS.en)}`
+        + '.btn{font-family:W,L}';
+      const html = doc(`<div style="margin:0 20px;display:grid">${link}</div>`,
+        read('base.css') + system + set, lang);
+      for (const width of [360, 390]) {
+        const tab = await open(html, width);
+        const got = await tab.evaluate(async () => {
+          await document.fonts.ready;
+          const a = document.querySelector('a');
+          const r = document.createRange();
+          r.selectNodeContents(a);
+          return { loaded: [...document.fonts]
+            .some((f) => f.status === 'loaded'),
+          lines: new Set([...r.getClientRects()].filter((x) => x.width > 1)
+            .map((x) => Math.round((x.top + x.height / 2) / 10))).size };
+        });
+        assert.ok(got.loaded, 'the face is loaded');
+        // one line at 390 in our own face; never three in any
+        const most = lang === 'en' && width === 390 && !wide ? 1 : 2;
+        assert.ok(got.lines <= most, `${lang} ${width}${
+          wide ? ' wide' : ''}: ${got.lines} lines`);
+        await tab.context().close();
+      }
     }
   }
 });
