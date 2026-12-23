@@ -4798,3 +4798,80 @@ The owner's words are in
   wants; quality decides when a unit is done. Open rules that had a
   date up to 31 December carry a later one for the check alone. It does
   not lower 4yk or any other rule.
+- **5af** (2026-12-23) Owner: "i will try share the minimum requirement
+  i am expecting per sector", with a list of 54 named websites in
+  eleven sectors (`org/sector-bar.json`): real-time 3D worlds, real
+  product and architectural models, directed camera and scroll, custom
+  shaders, spatial sound. Rule: this is the least a client's website may
+  be, judged against the references of the client's own sector. A
+  concept says how it reaches them; the finished site is compared with
+  them side by side before the owner or a client sees it. They are
+  studied, never copied (4yj, 4tj). Objects in 3D are real models with
+  real materials and light, never simple shapes (5ad). A sector not on
+  the list takes the nearest one until he names its own.
+- **5ag** (2026-12-23) Owner, on the references of 5af: "they're gonna
+  browse into these like a real human ... You don't browse these by
+  code, you browse them as a human because you want to see the
+  animation, how things are going, the experience, the colors, the
+  themes, the visuals, the UI, the menus, every single aspect and detail
+  of the website, so that you can prepare a study. That study ... is
+  gonna be your reference for any website you do ... if these are the
+  standards, we will always end up with something good. Anything below
+  these will never be accepted ... they have the brief and everything
+  from the client ... then they have their references. Now it's time to
+  generate related media from Nano Banana ... and then we apply. So this
+  is mandatory, and you have to confirm to me that this is applied 100%.
+  Otherwise, we don't move anywhere else. You can hold all the other
+  work except the fixes that are already there, but do not work on the
+  social media now ... let's finish them one by one."
+  Rule: order of work: (1) every reference visited as a person on a real
+  graphics machine, recorded, watched and studied; (2) one study for any
+  website and one part per sector; (3) every website call that plans,
+  makes or judges opens it and says how it met it, and a site below it
+  is refused by code; (4) then the client's brief, then media generated
+  for that brief, then the build. Nothing else but mends already begun
+  goes on, no social work at all, until this is proven on a finished
+  opening of a real site that he accepts.
+- **5ah** (2026-12-23) Owner, on the study of 5ag: "once the study is
+  done. i need you to tell me if it conflicts with anything in the pool,
+  if it does, the study always win over the pool". Rule: when the study
+  is finished it is compared with every pack, card, template, checker
+  and limit that reaches a website call. Each conflict is listed for him
+  in plain words, and the pool side is corrected or taken out, never the
+  study. Until that is done the code puts the study above any passage it
+  contradicts. A speed or size limit the references themselves would
+  fail is such a conflict. His own earlier decisions are not pool: where
+  the study meets one of them, he is told and decides.
+- **5ai** (2026-12-23) Owner: "all animation in general must be 30 fps at
+  least with max at 60 fps"; then: "films follow current instagram
+  limits"; "cinematic movies are at 24". Rule: (1) animation of every
+  kind (logo and graphic motion, website clip, real-time scene, scroll
+  and interface motion, app) shows 30 to 60 new frames a second; (2) a
+  cinematic film runs at 24; (3) every film keeps inside Instagram's
+  limits as Meta publishes them, read again before they are relied on.
+  On 23 December 2026: 23 to 60 frames a second, 9:16 advised, at most
+  1920 wide, 25 Mbps, 3 seconds to 15 minutes, 300 MB; story 60 seconds
+  and 100 MB. A maker below its rate is brought up by true in-between
+  frames, never by repeats, or the take is refused. A real-time scene
+  under 30 on a phone is made lighter until it holds. The finished file
+  or page is measured, not its label.
+- **5aj** (2026-12-23) Owner, on the study: "is the study involving every
+  aspect of each site? i dont wanna know do this again so you need to
+  capture and do it extremely well". So each study answers every point
+  of `docs/briefs/attachments/site-study-list.md`, every kind of page is
+  visited, the recordings are kept for good in a private store, and a
+  second person checks each study against its recording before the site
+  counts as studied.
+- **5ak** (2026-12-23) Owner: "our pool need to match the brain and
+  knowledge of all top marketing agencies in UAE. there should be a
+  single thing or technique or rule or guide or such thing they have and
+  we dont. otherwise the pool is not sufficient and it needs further
+  upgrades" (read as: there should not be a single thing). So the pool
+  is measured agency by agency and technique by technique, with a source
+  for each; whatever is thin or missing is filled and proved on a task,
+  and the pool is called sufficient only when no row is open. Brief
+  `docs/briefs/w-agency-parity.md`; it follows the website study (5ag).
+  Owner, minutes later: "even by the world standard. better than UAE
+  only". So the measure is the world's best agencies and studios, the
+  UAE's among them. Craft and method come from anywhere; law, market,
+  calendar and dialect stay the UAE's (4fq).

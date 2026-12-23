@@ -2066,3 +2066,27 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   says the app is what he wants; quality decides when a unit is done. Open rules
   that had a date up to 31 December carry a later one for the check alone. It
   does not lower 4yk or any other rule.
+- 5af: this is the least a client's website may be, judged against the
+  references of the client's own sector. A concept says how it reaches them; the
+  finished site is compared with them side by side before the owner or a client
+  sees it. They are studied, never copied (4yj, 4tj).
+- 5ag: order of work: (1) every reference visited as a person on a real graphics
+  machine, recorded, watched and studied; (2) one study for any website and one
+  part per sector; (3) every website call that plans, makes or judges opens it
+  and says how it met it, and a site below it is refused by code; (4) then the
+  client's brief, then media generated for that...
+- 5ah: when the study is finished it is compared with every pack, card,
+  template, checker and limit that reaches a website call. Each conflict is
+  listed for him in plain words, and the pool side is corrected or taken out,
+  never the study. Until that is done the code puts the study above any passage
+  it contradicts.
+- 5ai: (1) animation of every kind (logo and graphic motion, website clip,
+  real-time scene, scroll and interface motion, app) shows 30 to 60 new frames a
+  second; (2) a cinematic film runs at 24; (3) every film keeps inside
+  Instagram's limits as Meta publishes them, read again before they are relied
+  on.
+- 5aj: "is the study involving every aspect of each site? i dont wanna know do
+  this again so you need to capture and do it extremely well".
+- 5ak: "our pool need to match the brain and knowledge of all top marketing
+  agencies in UAE. there should be a single thing or technique or rule or guide
+  or such thing they have and we dont.

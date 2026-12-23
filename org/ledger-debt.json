@@ -849,5 +849,98 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5af",
+  "grade": "partial",
+  "unit": "w-sector-bar",
+  "plan": [
+   "Study every reference, a guide per sector, the concept and judge",
+   "steps bound to it, and the directed 3D scene step with its gate."
+  ],
+  "files": [
+   "org/sector-bar.json",
+   "docs/briefs/w-sector-bar.md",
+   "docs/briefs/w-site-3d.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
+ },
+ {
+  "id": "5ag",
+  "grade": "partial",
+  "unit": "w-site-visitor",
+  "plan": [
+   "Recorder on a graphics machine, visits, study, binding, then one",
+   "finished opening of a real site that the owner accepts."
+  ],
+  "files": [
+   "docs/briefs/w-site-visitor.md",
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
+ },
+ {
+  "id": "5ah",
+  "grade": "partial",
+  "unit": "w-sector-bar conflicts",
+  "plan": [
+   "Compare the finished study with the pool, correct the pool side,",
+   "list every conflict for the owner, and test the precedence."
+  ],
+  "files": [
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
+ },
+ {
+  "id": "5ai",
+  "grade": "partial",
+  "unit": "w-frame-rate",
+  "plan": [
+   "One rate rule for every maker, measured at delivery, and every guide",
+   "that teaches a lower rate corrected."
+  ],
+  "files": [
+   "docs/briefs/w-frame-rate.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
+ },
+ {
+  "id": "5aj",
+  "grade": "partial",
+  "unit": "w-sector-bar",
+  "plan": [
+   "A check that refuses a study with an unanswered point, recordings",
+   "kept in a private store, and a second look at every study."
+  ],
+  "files": [
+   "docs/briefs/attachments/site-study-list.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
+ },
+ {
+  "id": "5ak",
+  "grade": "partial",
+  "unit": "w-agency-parity",
+  "plan": [
+   "List the best agencies, world and UAE, compare all with the pool,",
+   "fill what is thin or missing, prove each on a task, test it."
+  ],
+  "files": [
+   "docs/briefs/w-agency-parity.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  }
 ]

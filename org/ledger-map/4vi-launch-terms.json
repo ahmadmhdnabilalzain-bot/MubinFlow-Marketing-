@@ -1218,5 +1218,59 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "dates moved on his word; the check still names each open rule"
+ },
+ {
+  "id": "5af",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/sector-bar.json"
+  ],
+  "why": "the list is filed; study, guides, 3D scene step and gate are open"
+ },
+ {
+  "id": "5ag",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/sector-bar.json"
+  ],
+  "why": "visits, study, binding and the accepted proof are open"
+ },
+ {
+  "id": "5ah",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "why": "comparison waits for the study; code in work"
+ },
+ {
+  "id": "5ai",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-frame-rate.md"
+  ],
+  "why": "the makers, the checks and the guides are being brought to it"
+ },
+ {
+  "id": "5aj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/attachments/site-study-list.md"
+  ],
+  "why": "the study check, the store and the second look are in work"
+ },
+ {
+  "id": "5ak",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-agency-parity.md"
+  ],
+  "why": "the agency list, the comparison and the proof follow the study"
  }
 ]
