@@ -12,10 +12,12 @@
 
 Menu: Company, Technology, Solutions, Our Edge, Our Team, Investors,
 News, Get In Touch, EN and JP. Footer adds Careers, Contact Us, LinkedIn,
-Follow Us on X, Privacy Policy, Terms of Use, Manage Cookies. Walked in
-full: home (desktop and phone). Part of Technology filmed on the phone.
-Filmed on the return visit: Contact (EN and JP) and not-found. Seen as
-stills: Solutions, Our Edge, Company, Team, News, Investors.
+Follow Us on X, Privacy Policy, Terms of Use, Manage Cookies. Filmed top to
+bottom on desktop: home, Technology, Solutions, Our Edge, Company, Our
+Team, News, Contact, Investors (served as /investors-private) and the
+not-found page. Home and part of Technology also on the phone. The map also
+lists Careers, Company News, Media Resources, public notices, the two legal
+pages and single articles; see the second look.
 
 ## 2. Arrival
 
@@ -67,26 +69,82 @@ Home, desktop, native scroll, top to bottom (times are of the walk):
   ship from above); the sentence lights letter by letter from grey to
   white with the scroll and stays where the scroll leaves it.
 
+Technology, desktop (seconds of the inner-pages film):
+
+- Head (100 to 112 s): brown-grey band, headline left, two small
+  paragraphs right; reactor rods fade in under it with "The ZJ Reactor",
+  30 MWth and 950 C.
+- Vessel (112 to 121 s): the capped chrome vessel on a blue gradient with a
+  cyan glow.
+- Key stats (113 to 121 s): black sheet, "Engineered for the Highest
+  Performance Standards", the table rows arriving one by one.
+- Schematic (120 to 128 s): a white line drawing of the reactor on a dot
+  grid; with the scroll the rods lift and the core separates.
+- Cutaway (128 to 135 s): chrome vessel cut open; TRISO Particles,
+  Graphite and Helium callouts fade in.
+- Fuel (136 to 150 s): a ring of white pellets turns by itself, blue tints
+  travelling round it; a black TRISO card arrives about 142 s.
+- AI (143 to 158 s): "Leveraging AI to Reduce Costs", three photo cards.
+- Safety (158 to 165 s): text, a fact sheet button, a timeline whose 2010,
+  2022 and 2024 entries arrive in turn.
+- Modular (165 to 174 s): aerial render, black "Built to Scale" card.
+- Uses (174 to 200 s): dark list of eight industries with arrows, then
+  questions as rows with a plus.
+
+Other desktop pages (same film):
+
+- Solutions (212 to 292 s): "One Technology, Many Solutions" over a white
+  isometric town; eight industry tabs (Oil and Gas to Desalination), a
+  small isometric plant and five plus rows with the first open; a dark
+  sheet with four output tabs and a block diagram (SMR, heat exchanger,
+  hydrogen, its users); a see-through glass vessel with pale blue rods
+  beside "Uses of the HTGR in transportation"; an officer's quote with
+  portrait; the cutaway vessel rising on blue beside "Clean Heat and Power
+  as a Service"; Connect With Us; footer.
+- Our Edge (294 to 369 s): aerial film of the plant drifting; a line
+  drawing with a spec table; an exploded drawing labelled Heat, Heat and
+  Power, Hydrogen, Electricity; a quote; a row of industry cards;
+  questions; a contact block; pictures and film hard cutting about every
+  2 s under a dark overlay.
+- Company (371 to 437 s): aerial hero, vision beside the isometric town,
+  three cards, the chief executive's quote, founders and leaders, office
+  tiles arriving one by one, questions.
+- Our Team (437 to 481 s): full-bleed film cutting every 1.3 to 2 s with a
+  play thumbnail bottom right; quote; portraits four to a row with LinkedIn
+  and View Bio.
+- News (482 to 517 s): one large featured card, company news cards, media
+  films, a quote, a subscribe block over the turning pellet ring.
+- Contact (518 to 555 s): black; the form, three blue tiles fading in,
+  subscribe over a large turning ring arc.
+- Investors (555 to 585 s): "A New Era of Nuclear" on the brown-grey band,
+  a blue latest-release card, the cutaway vessel fading in, then three
+  cards under "Years Ahead of the Competition".
+
+
 ## 4. Models and scenes
 
 A reactor cutaway: chrome vessel, domed head, dozens of rods, dark core.
-The same object is the hero, the exploded view and, on Technology, a capped
-vessel and a white line drawing on black. A torus of white and pale blue
-capsules stands for TRISO fuel and turns slowly on its own. An isometric
-town of white blocks. No model file was among the loaded files of home or
-Technology, so these are pictures or film.
+It is the hero, the exploded view, the capped vessel on Technology, the
+white line drawing on black, and a glass see-through version on Solutions
+and News. A ring of white and pale blue pellets stands for TRISO fuel and
+turns by itself (Technology, News, Contact, not-found). An isometric town
+and small isometric plants of white blocks. No model file was among the
+loaded files of home or Technology, so these are pictures or film.
 
 ## 5. Materials, light, effects
 
-Polished steel with hard highlights and soft studio light; flat daylight on
-the white isometric town; matte capsules. No glow, fog or grain seen.
+Polished steel with hard highlights and soft studio light; clear glass on
+the see-through vessel; flat daylight on the white isometric town; matte
+pellets. One cyan glow, under the vessel on Technology's blue band. No fog
+or grain seen.
 
 ## 6. Colour and theme
 
 From recorded pixels: hero blue #7495d3 falling to peach #fbede2, pale blue
 button #d3e8fe, bar blue #618ad1, pale sheet #f1f5f9, dark sheet #1b1b1b,
-black #000000 (video compression may shift a step). Pale and dark sheets
-alternate; no theme switch.
+black #000000 (video compression may shift a step). Technology and Investors
+open on a brown-grey band near #524e48. Pale and dark sheets alternate; no
+theme switch.
 
 ## 7. Type
 
@@ -97,47 +155,63 @@ header links about 16 px; small tracked labels; a plain key-figure list.
 ## 8. Layout
 
 Wide margins, a small label left and a statement right on desktop;
-square-cornered pictures; much white space. On the phone everything stacks
-in one column in the same order.
+square-cornered pictures; much white space. Inner pages share one head: a
+large thin headline left, a small paragraph with a down arrow right, then a
+full-width picture, film or render. Portraits sit four to a row. On the
+phone everything stacks in one column in the same order.
 
 ## 9. Menu and moving about
 
 Header: logo, seven links, EN | JP, pale blue "Get In Touch". No dropdowns;
-the button turns dark slate on hover. It hides on the way down and returns
-on the way up. JP reloads the same page in Japanese. Footer: the line
-"Proven Advanced Nuclear Technology", link columns, social and legal links,
-a large logo, and between them a three-row band of tiny dots that drifts
-steadily left by itself.
+on hover a link's letters roll up in about 0.15 s and the button turns dark
+slate. It hides on the way down and returns on the way up. JP reloads the
+same page in Japanese. Footer: the line "Proven Advanced Nuclear
+Technology", link columns, social and legal links, a large logo, and
+between them a three-row band of tiny dots that drifts steadily left by
+itself.
 
 ## 10. Page changes
 
-The blinds wipe is the arrival. On the phone a tap on a menu link leaves a
-white sheet and then the new page's brown header panel; the hero returns
-from lower down the page after a short white flash. The not-found page is a
-huge slowly turning fuel ring on a pale sheet with a black card, "404: Page
-Not Found", and "Go Back Home".
+Every page change on desktop runs the blinds wipe, not only the arrival:
+ten in the inner-pages film. Pale blue covers the old page in about 0.1 s
+(sometimes rising from the bottom), holds 0.1 to 0.4 s, then thin vertical
+slats in four bands open over 0.7 to 0.9 s while the new headline and
+pictures fade in. Change of language runs it too. Within a page, some
+sheets are revealed by the same slats on scroll. On the phone a tap on a
+menu link leaves a white sheet and then the new page's brown header panel;
+the hero returns from lower down the page after a short white flash. The
+not-found page is a huge slowly turning pellet ring on a pale sheet; a
+black card, "404: Page Not Found" with "Go Back Home", fades in over about
+0.6 s.
 
 ## 11. Buttons, links, cursor
 
 Buttons are a pale blue square arrow tile beside a thin outlined label.
 Card links draw a line on hover. Carousels have two square arrow buttons.
-Contact form: dark filled fields, required marks, a country code list, an
+Fold-out rows end in a plus; tabs carry a blue underline. Team portraits
+have LinkedIn and View Bio; the Team film has a round play button. The
+cookie panel's Reject fades it out in about 0.35 s. Contact form: dark
+filled fields, required marks, a country code list, the browser's own
 inquiry type list (Business, Careers, Communications and Media, Investor
-Relations, Summer Programs, Others) and a message. Nothing was sent.
-System cursor.
+Relations, Summer Programs, Others) and a message. Nothing was sent. System
+cursor.
 
 ## 12. Play
 
-Scroll drives the reactor's parts, in both directions, and the film's size.
-Dragging and clicking the reactor does nothing. On desktop four industry
-tabs move a blue underline and swap the temperature bars over an unchanged
-reactor comparison; on the phone they are a drop-down. Team and industry
-cards page with arrows.
+Scroll drives the reactor's parts and line drawing, in both directions, and
+the home film's size. Dragging and clicking the reactor does nothing. On
+home, four industry tabs move the underline and redraw the heat bars: the
+old ones vanish and the new grow with their ranges in about 1.2 s (for
+example hydrogen: electrolysis 50 to 200 C, thermochemical 500 to 900), the
+reactor comparison unchanged; on the phone the tabs are a drop-down. Team
+and industry cards page with arrows. The fuel ring turns on its own and
+takes no input that was offered.
 
 ## 13. Pictures and film
 
-Hard-cut film of industry, a rendered plant, studio portraits, staff and
-worker photographs, aerial pictures.
+Hard-cut film of industry, people and cities; an aerial plant render and its
+drifting film; studio portraits with quotes; staff and worker photographs;
+aerial pictures of ships, mines and tanks; white isometric renders.
 
 ## 14. Sound
 
@@ -165,10 +239,12 @@ are a list and the vessel rises after it. Tables, chart and cards stack.
 Technology on the phone: a brown header panel, the vessel closed and then
 drawn as exploded lines on a dot grid, "Key Stats" (HTGR, 30 MWth, up to
 950 C, 30 x 30 m, inherently safe, TRISO, scalable), a cutaway column with
-TRISO, graphite and helium, the fuel torus, three AI cards with photographs
+TRISO, graphite and helium, the fuel ring, three AI cards with photographs
 and a safety timeline from 2010.
-Tablet keeps the desktop's two columns and the headline behind the vessel,
-with the menu button in place of the links.
+Tablet (22 s film): menu button in place of the links, the headline still
+behind the vessel, mission text above a film strip cutting every 2 to 3 s,
+a full-width "zettajoule" film, the plant render with its black card, then
+the reactor spec.
 
 ## 18. Speed
 
@@ -178,10 +254,12 @@ of it film. 60 frames a second on the recording machine.
 ## 19. The owner's words
 
 - "Interactive 3D reactor schematics, exploded technical views": the vessel
-  comes apart with the scroll on home, and Technology draws it as exploded
-  lines. It is scroll, not turning by hand.
-- "Molecular simulations": the nearest thing is the turning torus of fuel
-  capsules on Technology.
+  comes apart with the scroll on home; Technology draws it as a line
+  schematic that separates and as a cutaway with named parts; Our Edge
+  repeats a labelled exploded drawing. It is scroll, not turning by hand.
+- "Molecular simulations": the nearest thing is the ring of fuel pellets
+  that turns and changes tint by itself; no particle or molecule model was
+  seen.
 
 ## 20. Why it feels expensive
 
@@ -208,9 +286,18 @@ of 25 sheets opened. The text above is corrected from them.
 
 Return visit (rec-20261223-215015-r15-001-desktop.mp4, 261 s): arrival,
 header hovers, footer, scroll back up, drag and click on the reactor, the
-four tabs, the contact form, the JP switch and not-found. It was read as an
-overview at one frame every 3 s, with close cuts of the arrival and the
-footer band. A translate pop-up in it belongs to the recording browser.
+four tabs, the contact form, the JP switch and not-found; 29 of 29 sheets
+opened. A translate pop-up in it belongs to the recording browser.
 
-Unseen: the form's error and sent states, because nothing is sent. Unseen:
-the typeface's name and exact sizes, because only the picture was judged.
+Inner pages on desktop (20261223-183300-study-h-desktop-pages.mp4, 614 s):
+60 of 60 sheets opened, eight at a time or fewer. Tablet (22 s): 3 of 3
+sheets opened. Close cuts of the page changes, the cookie press, the header
+hover and the Solutions stretch: 30 of 30 sheets opened. Sound tracks of
+the desktop, tablet and return films measure as digital silence.
+
+Unseen: the Solutions tabs, plus rows and Explore Process pressed open, the
+question rows opened, and View Bio, because the films only scroll past
+them. Unseen: Careers, Company News, Media Resources, public notices, legal
+pages and articles, because no film opens them. Unseen: the form's error
+and sent states, because nothing is sent. Unseen: the typeface's name and
+exact sizes, because only the picture was judged.
