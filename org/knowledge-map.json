@@ -3508,6 +3508,10 @@
    "why": "a switch of the flow (which path makes the five), not guidance"
   },
   {
+   "match": "org/address-reasons.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
    "match": "org/judging-hold.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
