@@ -37,9 +37,9 @@
  "shelf": {
   "answers": "What do your clients see?",
   "screens": [
-   "side-cover",
-   "side-cards",
-   "side-members"
+   "shelf-cover",
+   "shelf-cards",
+   "shelf-members"
   ]
  },
  "records": [

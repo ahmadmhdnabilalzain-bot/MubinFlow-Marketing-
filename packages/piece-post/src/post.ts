@@ -32,11 +32,16 @@ async function mayPost(p: Piece, a: Approval | undefined, s: Seams,
 }
 
 function coverFault(p: Piece, a: Approval): PostResult | undefined {
-  if (!FILM.has(p.spec.kind) && p.network !== "youtube") return undefined;
+  const needed = FILM.has(p.spec.kind) || p.network === "youtube";
   if (!p.cover || p.cover.length === 0) {
-    return no("no-cover", `${p.spec.id} has no cover file`);
+    return needed
+      ? no("no-cover", `${p.spec.id} has no cover file`) : undefined;
   }
-  if (a.coverFingerprint && a.coverFingerprint !== fingerprint(p.cover)) {
+  if (!a.coverFingerprint) {
+    return no("not-approved", `the approval of ${p.spec.id} does not `
+      + "cover its cover file");
+  }
+  if (a.coverFingerprint !== fingerprint(p.cover)) {
     return no("file-changed", `the cover of ${p.spec.id} changed `
       + "after approval");
   }

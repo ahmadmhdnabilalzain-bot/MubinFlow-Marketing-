@@ -61,9 +61,9 @@ describe("shapley", () => {
     expect(c.A).toBeCloseTo(1.5);
     expect(c.B).toBeCloseTo(1.5);
   });
-  it("rejects too many channels", () => {
+  it("does not fail above the coalition sum's limit", () => {
     const many = Array.from({ length: 15 }, (_, i) => j(["c" + i], true));
-    expect(() => shapley(many)).toThrow();
+    expect(shapley(many).c0).toBeCloseTo(1);
   });
 });
 

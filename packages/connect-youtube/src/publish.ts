@@ -60,7 +60,9 @@ async function cover(ctx: YtCtx, client: string, token: string,
     query: { videoId: id }, bytes: { data: b.bytes, type: typeOf(file) } });
   // The film is up: YouTube refusing the cover is said beside it, so
   // nobody takes the publication for failed and uploads it again.
-  if (!r.ok) return r.message.startsWith("YouTube said:")
+  // A token that ran out is renewed and the cover sent again.
+  if (!r.ok) return r.code !== "token-lapsed"
+    && r.message.startsWith("YouTube said:")
     ? marketingOk({ problem: r.message }) : r;
   await steps.set("cover", "1");
   return marketingOk({});

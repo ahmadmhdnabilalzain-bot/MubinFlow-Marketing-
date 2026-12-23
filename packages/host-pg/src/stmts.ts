@@ -123,6 +123,12 @@ export const S = {
   filePut: client("filePut", `insert into files (client, ref, size, store)
     values ($1, $2, $3, $4) on conflict (client, ref)
     do update set size = excluded.size, store = excluded.store`),
+  slotTake: client("slotTake", `delete from file_pieces
+    where client = $1 and ref = $2
+    returning encode(bytes, 'base64') as text`),
+  slotSweep: client("slotSweep", `delete from file_pieces
+    where client = $1 and ref like '%/slot/%'
+    and (convert_from(bytes, 'UTF8')::json->>'until')::float8 < $2`),
   fileDrop: client("fileDrop", `delete from files
     where client = $1 and ref = $2 returning store`),
   pieceAdd: client("pieceAdd", `insert into file_pieces

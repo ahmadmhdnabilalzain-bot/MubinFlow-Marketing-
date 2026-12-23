@@ -673,6 +673,7 @@
       "adsEnd": "End it any time.",
       "agree": "I agree: go to {p}",
       "needAddress": "First give this account's address in the step, and save.",
+      "needName": "That address names no account. Save your page's address.",
       "notAvailable": "This connection is not on yet. We will say when it is.",
       "linked": "Connected",
       "lapses": "Needs renewing by {on}",

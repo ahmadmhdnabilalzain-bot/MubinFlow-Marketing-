@@ -3,6 +3,8 @@
 // scrubbed from every message. Meta's refusals come back in its own
 // words under this package's codes. A write is sent once here.
 // Pages read 2026-12-07 (see README).
+import { MARKETING_META_GRAPH_VERSION } from
+  "@payroll/contract/meta-graph-version";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer,
 } from "@payroll/marketing/marketing";
@@ -21,7 +23,7 @@ export type Json = Record<string, any>;
 
 export const GRAPH = "https://graph.facebook.com";
 /** The version the pages read on 2026-12-07 show in their examples. */
-export const VERSION = "v27.0";
+export const VERSION = MARKETING_META_GRAPH_VERSION;
 export const TOKEN_PURPOSE = "platform-token";
 /** Error codes the error-codes page ties to rate and throughput. */
 const THROTTLE = new Set([4, 80007, 130429, 131056]);

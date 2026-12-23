@@ -29,6 +29,7 @@ import {
   type MarketingJobRequestRouting,
 } from "@payroll/contract";
 import { clockOf } from "../lib/job-clock";
+import { uaeDayAt } from "../lib/uae-day";
 import { loadServer } from "./load";
 import type * as OrderNode from "./order-clock-node";
 import {
@@ -133,8 +134,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   const j = await s.get(client, "job", job);
   if (!j.ok) return null;
   const period = await marketingPeriodAt(s, client,
-    new Date().toISOString().slice(0, 10))
-    ?? marketingDayPeriodKey(new Date().toISOString());
+    uaeDayAt()) ?? marketingDayPeriodKey(uaeDayAt());
   const gate = await marketingMayBuild(s, client, job,
     await marketingBuildFactsOf(s, client, job, period));
   const pay = await marketingOrderFacts(s, client, job);

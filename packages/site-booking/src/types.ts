@@ -25,8 +25,13 @@ export interface CalendarEvent {
 }
 
 /** The client's own calendar. The package never owns one. */
+/** A busy time as the calendar tells it. For an event we made, `ref`
+ * is our own booking's id and `id` the calendar's id for it, so a
+ * write whose reply was lost is found again. */
+export type Busy = Span & { ref?: string; id?: string };
+
 export interface CalendarPort {
-  busy(from: number, to: number): Promise<Span[]>;
+  busy(from: number, to: number): Promise<Busy[]>;
   create(event: CalendarEvent): Promise<CalendarWrite>;
   remove(id: string): Promise<{ ok: boolean; reason?: string }>;
 }

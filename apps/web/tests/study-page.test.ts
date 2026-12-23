@@ -5,7 +5,7 @@ import { prerender } from "react-dom/static";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const hoisted = vi.hoisted(() => ({ lang: { value: "en" as "en" | "ar" },
-  study: { value: undefined as unknown } }));
+  study: { value: undefined as unknown }, asked: [] as string[] }));
 vi.mock("next-intl/server", () => ({
   getLocale: async () => hoisted.lang.value }));
 vi.mock("next/navigation", () => ({ redirect: (to: string) => {
@@ -15,7 +15,9 @@ vi.mock("../src/server/seat", () => ({
   requireClientPerson: async () => ({ client: "c" }) }));
 vi.mock("../src/server/data/social-form-write", () => ({
   ordersOf: async () => ["o1"],
-  studyOf: async () => ({ ok: true, value: hoisted.study.value }) }));
+  studyOf: async (_s: unknown, order: string) => {
+    hoisted.asked.push(order);
+    return { ok: true, value: hoisted.study.value }; } }));
 
 import Page from "../src/app/client/study/page";
 
@@ -61,7 +63,8 @@ describe("the study page", () => {
   });
   it("does not show another client's order", async () => {
     hoisted.study.value = undefined;
-    expect(await html({ order: "someone-elses" }))
-      .toContain('data-testid="study-wait"');
+    hoisted.asked.length = 0;
+    await html({ order: "someone-elses" });
+    expect(hoisted.asked).toEqual(["o1"]);
   });
 });

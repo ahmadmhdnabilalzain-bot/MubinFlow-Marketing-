@@ -16,10 +16,11 @@ import { format } from './validate';
 export async function measureFile(
   compositionFile: string, o: MeasureOptions = {},
 ): Promise<string[]> {
-  const c = readComposition(compositionFile);
   const base = path.dirname(path.resolve(compositionFile));
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-measure-'));
   try {
+    const c = readComposition(compositionFile, false,
+      path.join(stage, 'sounds'));
     const pre = await prepare(c, base, stage);
     const r = await openRenderer(pre, stage, 1);
     try {

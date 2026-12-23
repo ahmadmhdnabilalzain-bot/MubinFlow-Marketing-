@@ -67,7 +67,7 @@ function refuse(d, m) {
 }
 
 /** Checks one mount; { faults, props } (props are complete). */
-async function check(m, cat, files, dir) {
+async function check(m, cat, { files = [], dir, onFile }) {
   if (m.broken) return { faults: [`a mount of "${m.id}" is never closed`] };
   // a clip the bake step made: its own mount, played by the runtime
   if (m.id === BAKED_VIDEO) return { faults: [], props: {},
@@ -86,7 +86,7 @@ async function check(m, cat, files, dir) {
   const placed = d.id === 'hls-film' ? { props: full, faults: [] }
     : placeFiles(d, full, files);
   faults.push(...placed.faults);
-  faults.push(...await stageFaults(d, full, m.inner, files));
+  faults.push(...await stageFaults(d, full, m.inner, files, onFile));
   faults.push(...await fillFaults(d.id, m.inner, given, full, files));
   const media = faults.length ? { faults: [], extra: {} }
     : await webBFaults(d, placed.props, m.inner, { files, dir })
@@ -100,16 +100,16 @@ async function check(m, cat, files, dir) {
   return { d, faults, props: { ...placed.props, ...media.extra } };
 }
 
-function checkAll(mounts, cat, files, dir) {
-  return Promise.all(mounts.map((m) => check(m, cat, files, dir)));
-}
+const checkAll = (mounts, cat, ctx) => Promise.all(mounts.map((m) =>
+  check(m, cat, ctx)));
 
 const declared = (rows) => rows.reduce((n, r) => n + r.d.budget.gzipBytes, 0);
 
 const head = (html, add) => html.replace(/<\/head>/i, `${add}\n</head>`);
 
 /** Assembles the page. `ctx`: { dir, files, catalogueFile, limits,
- * shape } (files: paths of the order's files in the build folder). */
+ * shape, onFile } (files: paths of the order's files in the build folder;
+ * onFile: the client's filed testimonials and prices, web-facts.mjs). */
 export async function assemble(html, ctx) {
   const lim = { ...LIMITS, ...ctx.limits };
   const cat = catalogue(ctx.catalogueFile);
@@ -123,7 +123,7 @@ export async function assemble(html, ctx) {
   const mounts = parseMounts(html);
   if (!mounts.length) return { ok: true, html, baked: made.baked,
     blocks: made.baked.map((b) => b.id) };
-  const rows = await checkAll(mounts, cat, ctx.files ?? [], ctx.dir);
+  const rows = await checkAll(mounts, cat, ctx);
   const faults = rows.flatMap((r) => r.faults);
   // the page's script runs every mount it finds, so a mount hidden in
   // another's fallback would run with none of the checks above
@@ -131,8 +131,9 @@ export async function assemble(html, ctx) {
     if (!m.broken && INNER.test(m.inner)) faults.push(`${m.id}: a block is `
       + 'placed inside its fallback; place blocks side by side');
   }
-  // markup blocks hold no GPU context: only their bytes are counted
-  const live = rows.filter((r) => r.d?.kind !== 'markup').length;
+  // markup and section blocks hold no GPU context: only bytes are counted
+  const live = rows.filter((r) => r.d?.kind !== 'markup'
+    && r.d?.family !== 'section').length;
   if (live > lim.mounts) faults.push(`the page places ${live} blocks `
     + `that draw; ${lim.mounts} is the most`);
   if (!faults.length && declared(rows) > lim.declared) faults.push(

@@ -100,3 +100,11 @@ test('fx-piece draws at the screen\'s own sharpness, two at most',
       [e.width, e.clientWidth]);
     assert.equal(c[0], c[1] * 2, String(c));
   });
+
+test('a ">" inside a mount\'s props does not cut its tag short', async () => {
+  const { parseMounts } = await import('./lib/web-mounts.mjs');
+  const [m] = parseMounts('<div data-mf-block="faq" data-mf-props=\'{"t":'
+    + '"a > b"}\' id="x"><p>in</p></div>');
+  assert.equal(m.propsText, '{"t":"a > b"}');
+  assert.equal(m.inner, '<p>in</p>');
+});

@@ -27,9 +27,17 @@ export type Backup = {
 export type Target = "staging" | "live";
 export type Deployed = {
   id: string; url: string; target: Target;
-  /** Paths this deploy created, so a rollback removes them. */
+  /** The paths this deploy sent. */
   created: string[];
+  /** Where the host takes single files or pages: what each write did,
+   * under the id it was made with. A rollback works from this alone,
+   * never from names. */
+  made?: Made[];
 };
+/** `was`: null if this publish made it; "kept" if something was there
+ * that could not be copied; else what was there. */
+export type Made = { path: string; id: string;
+  was: null | "kept" | { bytes: Uint8Array; status?: string } };
 export type Restore = { deployed: Deployed; backup: Backup };
 
 export interface HostAdapter {

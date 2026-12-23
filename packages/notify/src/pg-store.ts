@@ -4,10 +4,35 @@
 // writers rewrite a shared document, and `once` is one conditional
 // insert: the first caller wins, however many processes ask.
 import type { SqlRunner } from "@payroll/marketing-host-pg";
-import type { Held, InboxItem, NotifyStore, Sub } from "./store";
+import {
+  LEASE_MS, type Held, type InboxItem, type Leased, type NotifyStore,
+  type Sub,
+} from "./store";
 
 const SUBS = "notify/sub", INBOX = "notify/inbox", HELD = "notify/held";
 const SEEN = "notify/seen";
+
+/** Adds a row only if its key is free. */
+const addOnce = (db: SqlRunner, now: () => string, area: string,
+  key: string, v: unknown) => db.query("insert into host_kv values ($1, "
+  + "$2, $3, $4) on conflict (area, key) do nothing returning key",
+[area, key, JSON.stringify(v), now()]);
+
+/** Leases each free held row by a write that only one taker wins. */
+async function takeHeld(db: SqlRunner, at: number): Promise<Held[]> {
+  const out: Held[] = [];
+  const all = await db.query("select key, value from host_kv where "
+    + "area = $1", [HELD]);
+  for (const r of all.rows) {
+    const { until, ...h } = JSON.parse(String(r.value)) as Leased;
+    if ((until ?? 0) > at) continue;
+    const won = await db.query("update host_kv set value = $4 where area "
+      + "= $1 and key = $2 and value = $3 returning key", [HELD, r.key,
+      r.value, JSON.stringify({ ...h, until: at + LEASE_MS })]);
+    if (won.rows.length > 0) out.push(h);
+  }
+  return out.sort((a, b) => a.at.localeCompare(b.at));
+}
 
 export function pgNotifyStore(db: SqlRunner, now: () => string):
 NotifyStore {
@@ -29,10 +54,18 @@ NotifyStore {
     async subsOf(client) {
       return (await rows<Sub>(SUBS, `${client}/`)).map((r) => r.value);
     },
-    async addInbox(i) { await put(INBOX, `${i.client}/${i.at}/${i.id}`, i); },
+    async addInbox(i) {
+      // rows written before this were keyed by time and id
+      const had = await db.query("select key from host_kv where area = $1 "
+        + "and starts_with(key, $2) and split_part(key, '/', 3) = $3",
+      [INBOX, `${i.client}/`, i.id]);
+      if (had.rows.length === 0) {
+        await addOnce(db, now, INBOX, `${i.client}/${i.id}`, i);
+      }
+    },
     async inboxOf(client, limit = 30) {
-      return (await rows<InboxItem>(INBOX, `${client}/`)).reverse()
-        .slice(0, limit).map((r) => r.value);
+      return (await rows<InboxItem>(INBOX, `${client}/`)).map((r) => r.value)
+        .sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);
     },
     async markRead(client) {
       let n = 0;
@@ -43,22 +76,18 @@ NotifyStore {
       }
       return n;
     },
-    async hold(h) { await put(HELD, `${h.at}/${h.id}`, h); },
-    async takeHeld() {
-      // each row is taken by the one process whose delete returns it
-      const out: Held[] = [];
-      for (const r of await rows<Held>(HELD, "")) {
-        const d = await db.query("delete from host_kv where area = $1 "
-          + "and key = $2 returning key", [HELD, r.key]);
-        if (d.rows.length > 0) out.push(r.value);
-      }
-      return out;
+    async hold(h) { await addOnce(db, now, HELD, h.id, h); },
+    takeHeld: (at = Date.parse(now())) => takeHeld(db, at),
+    async doneHeld(id) {
+      await db.query("delete from host_kv where area = $1 and (key = $2 "
+        + "or split_part(key, '/', 2) = $2)", [HELD, id]);
+    },
+    async seen(key) {
+      return (await db.query("select key from host_kv where area = $1 and "
+        + "key = $2", [SEEN, key])).rows.length > 0;
     },
     async once(key) {
-      const r = await db.query("insert into host_kv values ($1, $2, $3, "
-        + "$4) on conflict (area, key) do nothing returning key",
-      [SEEN, key, "1", now()]);
-      return r.rows.length > 0;
+      return (await addOnce(db, now, SEEN, key, 1)).rows.length > 0;
     },
   };
 }

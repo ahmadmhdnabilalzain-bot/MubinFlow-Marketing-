@@ -5,6 +5,7 @@
 // right-to-left row needs no change.
 import type { Env } from "../../capabilities";
 import { isRtl, itemsOf, wireKeys } from "./common";
+import { watchMotion } from "../../interact/motion";
 
 export interface DockOptions { max?: number; radius?: number }
 export interface Dock {
@@ -49,24 +50,28 @@ export function mountDock(root: HTMLElement, env: Env,
     el.style.transition = "transform 120ms ease-out";
   });
   const set = (s: number[]) => { now = s; apply(items, s); };
+  let calm = false;
   const move = (e: PointerEvent) => {
-    if (e.pointerType === "touch") return;
+    if (calm || e.pointerType === "touch") return;
     set(items.map((el) => dockScale(e.clientX - centreX(el), radius, max)));
   };
   const reset = () => set(items.map(() => 1));
   const focus = (e: FocusEvent) => {
     const at = items.indexOf(e.target as HTMLElement);
-    if (at >= 0) set(items.map((_, i) => dockScale(i - at, 2, max)));
+    if (at >= 0 && !calm) set(items.map((_, i) => dockScale(i - at, 2, max)));
   };
   root.addEventListener("pointermove", move);
   root.addEventListener("pointerleave", reset);
   root.addEventListener("focusin", focus);
   root.addEventListener("focusout", reset);
+  const unwatch = watchMotion(root.ownerDocument?.defaultView, (on) => {
+    calm = on; reset();
+  });
   return {
     magnifies: true,
     scales: () => now,
     dispose() {
-      stopKeys();
+      stopKeys(); unwatch();
       root.removeEventListener("pointermove", move);
       root.removeEventListener("pointerleave", reset);
       root.removeEventListener("focusin", focus);

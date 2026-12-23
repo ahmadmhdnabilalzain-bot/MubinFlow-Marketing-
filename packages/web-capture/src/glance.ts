@@ -10,7 +10,8 @@ import { join } from "node:path";
 import { marketingSiteAddressCheck } from "@payroll/contract";
 import { signInWall } from "../../site-look/src/wall";
 import { makeGate, type Gate } from "./gate";
-import { Failed, Refused, lockedBrowser, openPage } from "./scene";
+import { Failed, Refused, lockedBrowser, openPage, type Locked }
+  from "./scene";
 import { NOTICE, type CaptureOptions } from "./types";
 
 export const GLANCE_NOTE = "one look, not insights: what a visitor sees "
@@ -57,10 +58,15 @@ export function pressClose(): string | null {
   return null;
 }
 
+/** The browser of a look, so that a late one can be closed. */
+type Hold = { l?: Locked; late?: boolean };
+
 async function look(url: string, o: GlanceOptions, out: string,
-  ms: number): Promise<Glance> {
+  ms: number, hold: Hold): Promise<Glance> {
   const l = await lockedBrowser(o);
+  hold.l = l;
   try {
+    if (hold.late) throw new Failed("the glance was given up");
     const host = new URL(url).hostname.toLowerCase();
     const bare = host.replace(/^www\./, "");
     const hosts = [host, bare, `www.${bare}`];
@@ -97,12 +103,15 @@ export async function glance(url: string, opts: GlanceOptions = {}):
   const out = opts.out ?? mkdtempSync(join(tmpdir(), "web-glance-"));
   mkdirSync(out, { recursive: true });
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<never>((_, no) => { timer = setTimeout(() =>
-    no(new Failed(`the glance took longer than ${seconds} seconds`)),
-  seconds * 1000); });
+  const hold: Hold = {};
+  const late = new Promise<never>((_, no) => { timer = setTimeout(() => {
+    hold.late = true;
+    void hold.l?.close();
+    no(new Failed(`the glance took longer than ${seconds} seconds`));
+  }, seconds * 1000); });
   try {
     const g = await Promise.race([look(a.url, opts, out,
-      Math.min(45, seconds) * 1000), late]);
+      Math.min(45, seconds) * 1000, hold), late]);
     return { ok: true, glance: g };
   } catch (e) {
     const why = String((e as Error).message).split("\n")[0]!.slice(0, 300);

@@ -11,6 +11,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { isOpenId, send, type Ans } from "./api";
 import type { TtCtx } from "./ctx";
+import { ADS_PLATFORM, openAds } from "./ads-link";
 import { tiktokRest } from "./link-rest";
 import {
   forgetSecret, missingOf, nowMs, openSession, sealSession, type Session,
@@ -106,6 +107,20 @@ export async function linkSession(ctx: TtCtx, client: string,
     scopes: s.scopes ?? null } } : out;
 }
 
+/** The advertising link has no renewal of its own here: it is read,
+ * and marked lapsed once its token is. */
+async function refreshAds(ctx: TtCtx, client: string) {
+  const o = await openAds(ctx, client);
+  if (o.ok) return marketingOk({ connection: o.record, missing: [] });
+  if (o.code === "token-lapsed") {
+    const c = await ctx.o.store.get(client, "connection", ADS_PLATFORM);
+    if (c.ok) await ctx.o.store.replace(client, "connection",
+      { ...c.record, state: "lapsed", updatedAt: await iso(ctx) },
+      c.version);
+  }
+  return o;
+}
+
 /** The linking operations of the TikTok connector. */
 export function tiktokLinks(ctx: TtCtx): Links {
   const link: Links["link"] = async (_cap, client, i) => {
@@ -123,6 +138,7 @@ export function tiktokLinks(ctx: TtCtx): Links {
         ? { expected: x.expectedHandle } : {}) });
   };
   const refresh: Links["refresh"] = async (_cap, client, platform) => {
+    if (platform === ADS_PLATFORM) return refreshAds(ctx, client);
     if (platform !== "tiktok") return bad("platform");
     const f = await openSession(ctx, client);
     if (!f.ok) return f;

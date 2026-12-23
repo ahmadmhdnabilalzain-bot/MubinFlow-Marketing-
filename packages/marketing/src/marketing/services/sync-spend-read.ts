@@ -2,13 +2,16 @@
 // contract's spend entries: one per platform, campaign and day, a
 // later read superseding an earlier one and nothing else replaced.
 import {
-  MarketingAdPlatformId, MarketingSpendEntry,
+  MarketingSpendEntry, type MarketingAdPlatformId,
 } from "@payroll/contract";
 import { marketingFils, marketingMoneyFrom } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
 import { marketingKeyedId } from "./common";
 import { syncKey, syncNow, syncTellOperator } from "./sync-common";
 import type { MarketingSyncGate } from "./sync-quota";
+import {
+  syncSpendTargets, type MarketingSpendTargets,
+} from "./sync-spend-targets";
 import type { MarketingSyncPorts } from "./sync-types";
 
 /** What reading a period's spend found. */
@@ -82,45 +85,57 @@ async function keep(
   return done.ok ? done.n : 0;
 }
 
-/** Reads one ad platform's spend for the span, within its quota. */
-async function readOne(
+/** Reads one ad account's spend, within the platform's quota; true
+ * when it was read. */
+async function readAccount(
   p: MarketingSyncPorts, quota: MarketingSyncGate,
-  client: string, period: string, platform: string, span: [string, string],
-  out: MarketingSpendRead,
-): Promise<void> {
-  const room = await quota(client, platform, 1).catch(() => false);
-  if (!room) { out.deferred.push(platform); return; }
-  const r = await p.connector.readSpend(client, {
-    platform: platform as never, from: span[0], to: span[1] });
-  if (!r.ok) {
-    out.unread.push(platform);
+  client: string, period: string, span: [string, string],
+  of: { platform: MarketingAdPlatformId; account: string | undefined },
+  to: MarketingSpendTargets, out: MarketingSpendRead,
+): Promise<boolean> {
+  const { platform, account } = of;
+  if (!await quota(client, platform, 1).catch(() => false)) {
+    out.deferred.push(platform);
+    return false;
+  }
+  const r = await p.connector.readSpend(client, { platform,
+    from: span[0], to: span[1], ...(account ? { account } : {}) });
+  const failed = !r.ok || (r.notRead?.length ?? 0) > 0;
+  if (failed) {
     const key = syncKey("unread", client, platform, span[1]);
     await syncTellOperator(p, client, [platform, "spend-unread"], key);
-    return;
   }
+  if (!r.ok) { out.unread.push(platform); return false; }
   const at = await syncNow(p);
   const made: MarketingSpendEntry[] = [];
+  out.unconverted += r.unmapped?.length ?? 0;
   for (const row of r.spend as Row[]) {
-    const e = at ? await entryOf(p, client, period, row, at) : null;
+    // A campaign that is none of ours keeps the id it came with: if it
+    // is not in our shape the row is not kept, and is counted.
+    const campaign = to.ours(platform, row.campaign) ?? row.campaign;
+    const e = at
+      ? await entryOf(p, client, period, { ...row, campaign }, at) : null;
     if (e) made.push(e); else out.unconverted++;
   }
-  out.read.push(platform);
   out.kept += await keep(p, client, made);
+  return true;
 }
 
-/** Reads every linked advertising platform's spend for a period. */
+/** Reads every advertising platform's spend for a period. */
 export async function syncReadSpend(
   p: MarketingSyncPorts, quota: MarketingSyncGate,
   client: string, period: string, span: [string, string],
 ): Promise<MarketingSpendRead> {
   const out: MarketingSpendRead = { read: [], deferred: [], unread: [],
     unconverted: 0, kept: 0 };
-  const links = await p.store.list(client, "connection");
-  const ads = links.ok ? links.records.map((r) => r.record).filter((c) =>
-    c.state === "linked"
-    && MarketingAdPlatformId.safeParse(c.platform).success) : [];
-  for (const c of ads) {
-    await readOne(p, quota, client, period, c.platform, span, out);
+  const to = await syncSpendTargets(p, client);
+  for (const [platform, accounts] of to.accounts) {
+    let read = false;
+    for (const account of accounts) {
+      if (await readAccount(p, quota, client, period, span,
+        { platform, account }, to, out)) read = true;
+    }
+    if (read) out.read.push(platform);
   }
   if (out.unconverted > 0) {
     await syncTellOperator(p, client, [period, "spend-unconverted"],

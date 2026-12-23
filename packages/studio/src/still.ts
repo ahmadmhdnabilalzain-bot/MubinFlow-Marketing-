@@ -15,10 +15,11 @@ import { format } from './validate';
 export async function renderStill(
   compositionFile: string, frame: number, workers = 1,
 ): Promise<Buffer> {
-  const c = readComposition(compositionFile);
   const base = path.dirname(path.resolve(compositionFile));
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-'));
   try {
+    const c = readComposition(compositionFile, false,
+      path.join(stage, 'sounds'));
     const pre = await prepare(c, base, stage);
     const r = await openRenderer(pre, stage, workers, {});
     try {

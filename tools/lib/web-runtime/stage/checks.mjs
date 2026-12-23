@@ -97,7 +97,7 @@ async function stackEffects(d, props) {
 }
 
 /** Faults of one stage mount; [] for a block with no stage rule. */
-export async function stageFaults(d, props, inner, files) {
+export async function stageFaults(d, props, inner, files, onFile) {
   const out = [];
   if (PICTURE_HOST.includes(d.id)) out.push(...pictures(d, inner, files));
   if (d.id === 'scene-events') out.push(...await events(d, props));
@@ -109,7 +109,7 @@ export async function stageFaults(d, props, inner, files) {
   if (d.id === 'cursor-piece') out.push(...await cursorFaults(d, props));
   if (d.id === 'fx-piece') out.push(...fxPieceFaults(d, props, inner, files));
   out.push(...scrollFaults(d, props, inner));
-  out.push(...sectionFaults(d, inner, files));
+  out.push(...sectionFaults(d, inner, files, onFile));
   out.push(...fxFaults(d, props, inner, files));
   return out;
 }
