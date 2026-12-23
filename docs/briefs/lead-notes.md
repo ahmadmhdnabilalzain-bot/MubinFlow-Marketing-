@@ -286,3 +286,14 @@ two approval lines, lines listed by w-comments and w-positioning.
   included. Code that ships to a page copies the few words it needs and
   a test holds them equal to the store.
 - The record of guides sits inside the `pool` field of a usage line.
+
+## 23 December, 10:07Z
+
+- Read a worker's pushed branch while its session still runs: what comes
+  back then costs one message, after the join it costs a second session.
+- The function that writes "paid" checks the amount itself; a check in
+  its caller is lost when the code is moved.
+- Script that ships to a visitor uses no regular expression lookbehind:
+  iPhones before iOS 16.4 stop the whole file.
+- Anything read later about an outside account (spend, state) is read
+  with the account the campaign was built in, never today's choice.

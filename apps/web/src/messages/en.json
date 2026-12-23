@@ -353,7 +353,9 @@
         "x": "X",
         "linkedin": "LinkedIn",
         "snapchat": "Snapchat",
-        "google-business-profile": "Google Business Profile"
+        "google-business-profile": "Google Business Profile",
+        "threads": "Threads",
+        "google-ads": "Google Ads"
       },
       "addressHint": "https://… the account's address",
       "address": "Address of the {p} account",
@@ -391,7 +393,8 @@
       "silenceNever": "Never: I approve each piece",
       "silenceNote": "48 hours if you change nothing.",
       "connected": "Connected",
-      "linkedBadge": "linked"
+      "linkedBadge": "linked",
+      "soon": "Coming soon"
     },
     "waiting": {
       "title": "What waits for me",
@@ -688,7 +691,10 @@
       "notAvailable": "This connection is not on yet. We will say when it is.",
       "linked": "Connected",
       "lapses": "Needs renewing by {on}",
-      "disconnect": "Disconnect"
+      "disconnect": "Disconnect",
+      "adsRightFigures": "Read what was spent and what it brought.",
+      "ended": "Your {p} connection has ended. Connect it again.",
+      "chooseAccount": "Account and words of the ad"
     },
     "adsPreview": {
       "title": "Your ads plan",
@@ -1281,6 +1287,20 @@
         "copied": "Copied",
         "copyFailed": "Select and copy"
       }
+    },
+    "googleAds": {
+      "back": "Google Ads",
+      "title": "Your Google search ad",
+      "which": "Which account should the ads run from?",
+      "page": "The page people go to",
+      "keywords": "Searches to show for, one on each line",
+      "headlines": "3 headlines or more, one a line, 30 letters at most",
+      "descriptions": "2 descriptions or more, one a line, 90 letters at most",
+      "wholeUae": "My ads may show anywhere in the UAE.",
+      "save": "Save",
+      "saved": "Saved.",
+      "error": "Not saved. Check the page address and each line's length.",
+      "none": "Connect Google Ads first."
     }
   },
   "services": {
@@ -1441,6 +1461,8 @@
       "too-many-tries": "Too many tries. Ask for a new code.",
       "too-many": "Too many tries. Please wait a few minutes.",
       "unknown-proof": "No such proof.",
+      "bad-period": "Give the day the plan starts and how many days it runs.",
+      "past-start": "The plan cannot start before today.",
       "bad-tier": "That tier cannot be ordered.",
       "already-paid": "This package is paid.",
       "order-replaced": "Dates changed: old page closed. Pay this order.",
@@ -1711,7 +1733,6 @@
     "asked": "We are drawing them now. They appear here when ready.",
     "errUnpaid": "Your ideas start once the order is paid.",
     "errAsked": "You already asked for a new set on this order.",
-    "lock": "You can change your pick for 5 minutes. Then it is final.",
     "locked": "Your concept is locked. Changes stay within it.",
     "changeLeft": "You can still change your pick: {time} left.",
     "change": "Change my pick",
@@ -1884,9 +1905,9 @@
       },
       "locked": {
         "q": "Can I change the concept after I pick it?",
-        "a1": "Yes, within five minutes of picking, to another",
-        "a2": "concept of the same set. After that it is locked,",
-        "a3": "and the work goes on in that direction."
+        "a1": "No. Your pick is final the moment you make it, because",
+        "a2": "work on that concept starts at once. You still have your",
+        "a3": "rounds of changes to refine it."
       },
       "rounds": {
         "q": "How many rounds of changes do I get?",

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { wholePng } from '../../../tools/lib/paid-jobs.mjs';
 
 const PREFIX = 'studio-resume-';
 const STALE_MS = 2 * 86_400_000;
@@ -90,13 +91,22 @@ export function framesDir(parts: string[], files: string[]): string {
 type Stream = (frames: number[],
   take: (png: Buffer) => Promise<void>) => Promise<void>;
 
+/** Whether a kept frame can be used: there, and not cut short. */
+function whole(file: string): boolean {
+  if (!fs.existsSync(file)) return false;
+  const b = fs.readFileSync(file);
+  // empty, or the blank blocks a crash leaves
+  if (b.length === 0 || b[0] === 0) return false;
+  return b.readUInt32BE(0) !== 0x89504e47 || wholePng(b);
+}
+
 /** Draws the frames of 0..total-1 that are not on disk yet. A frame
  * gets its name only once it is wholly written. */
 export async function captureMissing(
   dir: string, total: number, stream: Stream,
 ): Promise<void> {
   const missing = Array.from({ length: total }, (_, i) => i)
-    .filter((i) => !fs.existsSync(path.join(dir, frameName(i))));
+    .filter((i) => !whole(path.join(dir, frameName(i))));
   if (missing.length === 0) return;
   let n = 0;
   await stream(missing, async (png) => {

@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import { drive, type Stop } from "../src/driver";
 import { openPilot } from "../src/host";
 import { readEntered } from "../src/ledger";
-import { ROOT, answerAll, decisionsOf, scripted, tempRun } from "./kit";
+import {
+  ROOT, answerAll, decisionsOf, scripted, tempRun, pinnedClock }
+  from "./kit";
 
 describe("a long walk", () => {
   it("goes as far as the decisions on file allow", async () => {
     const folder = tempRun();
-    const o = await openPilot({ folder, root: ROOT, session: scripted() });
+    const o = await openPilot({ folder, root: ROOT,
+      clock: pinnedClock(), session: scripted() });
     if (!o.ok) throw new Error(o.message);
     let have = decisionsOf().decisions;
     let stop: Stop | undefined;

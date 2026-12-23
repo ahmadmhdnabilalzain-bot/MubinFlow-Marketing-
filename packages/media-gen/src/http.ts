@@ -12,8 +12,15 @@ export const fetchHttp: Http = (r) => gatedHttp(r);
 /** Bounds each call of `http` to `ms` milliseconds. */
 export function withTimeout(http: Http, ms: number): Http {
   return (r) => new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error("timed out")), ms);
-    http(r).then((v) => { clearTimeout(t); resolve(v); },
+    const stop = new AbortController();
+    const t = setTimeout(() => {
+      const late = new Error("timed out");
+      late.name = "TimeoutError";
+      stop.abort(late);
+      reject(late);
+    }, ms);
+    http({ ...r, signal: stop.signal }).then(
+      (v) => { clearTimeout(t); resolve(v); },
       (e) => { clearTimeout(t); reject(e); });
   });
 }

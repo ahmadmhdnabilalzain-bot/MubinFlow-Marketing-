@@ -7,7 +7,8 @@ import type { PieceSpec } from "@payroll/marketing-spec-cost";
 import { costPiece } from "@payroll/marketing-spec-cost";
 import { recordedJudge, recordedPictures, recordedRefs, recordedSound,
   recordedTakes, recordedVoice, soundCosts, takeCost, type Fault,
-  type Refs, type Seams, type TakeRequest } from "../src";
+  type Ocr, type Refs, type Seams, type TakeRequest } from "../src";
+import { wordsOf } from "../src/ocr-local";
 
 const beat = (t: number, picture: string, voice = "", text = "") =>
   ({ t, picture, voice, text });
@@ -80,7 +81,13 @@ Seams & { takes: ReturnType<typeof recordedTakes> } {
     ...(o.faults ? { faults: o.faults } : {}) });
   return { takes, voice: recordedVoice(sound),
     sound: recordedSound(sound), pictures: recordedPictures(sound),
-    judge: recordedJudge(o.score ?? 9) };
+    judge: recordedJudge(o.score ?? 9), ocr: recordedReader(spec) };
+}
+
+/** A recorded reader: every word the spec asks to be drawn or said. */
+export function recordedReader(spec: PieceSpec): Ocr {
+  const all = [spec.hook, ...spec.beats.flatMap((b) => [b.text, b.voice])];
+  return { words: async () => all.flatMap(wordsOf) };
 }
 
 /** A warm look as a small .cube table. */

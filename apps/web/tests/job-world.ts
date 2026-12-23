@@ -1,6 +1,7 @@
 // A local world for the delivery end of a website job: a run folder
 // with one client, its owner, a member, the operator, a job that names
 // its sign-up order, and the signed-off documents the build needs.
+import { uaeDayAt } from "../src/lib/uae-day";
 import {
   mkdirSync, mkdtempSync, readFileSync, writeFileSync,
 } from "node:fs";
@@ -110,7 +111,7 @@ export async function jobWorld(o: { brief?: boolean;
     business: "Kestrel Bakery", email: "owner@kestrel.example",
     mobile: "+971500000000", createdAt: at });
   const w = await world(kit);
-  const start = new Date().toISOString().slice(0, 10);
+  const start = uaeDayAt();
   const chosen = await w.flow.choose(CLIENT, "lean", { start, days: 45 },
     "website");
   if (!chosen.ok) throw new Error(chosen.message);

@@ -5,6 +5,8 @@
 // server has answered yes. On anything else the typed words stay.
 // A preview form sends nothing and says so.
 
+import { hasCard } from "@payroll/marketing-site-forms";
+
 const WORDS = {
   en: { sending: "Sending…", sent: "Sent. Thank you, we have it.",
     failed: "Not sent. Your words are still here. Please try again.",
@@ -18,6 +20,12 @@ export const MARKETING_SEND_JS = `function wireForms(r) {
   var W = ${JSON.stringify(WORDS)};
   var w = W[r.getAttribute("lang")] || W.en;
   var off = [];
+  var isCard = ${hasCard.toString()};
+  var holdsCard = function (data) {
+    var found = false;
+    data.forEach(function (v) { if (isCard(v)) found = true; });
+    return found;
+  };
   var newId = function () {
     return window.crypto && crypto.randomUUID ? crypto.randomUUID()
       : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
@@ -66,13 +74,18 @@ export const MARKETING_SEND_JS = `function wireForms(r) {
         return say(w.preview, "preview");
       }
       if (busy) return;
+      if (holdsCard(new FormData(f))) {
+        return say(f.getAttribute("data-card") || w.failed, "failed");
+      }
       busy = true;
       // an unanswered try keeps its id, so the receiver acts once;
       // an answered one takes a fresh id
       id = id || newId();
       set("submissionId", id);
-      set("openedAt", opened);
-      set("consentAt", ticked || Date.now());
+      // a page left open counts as opened under a day ago
+      var oldest = Date.now() - 82800000;
+      set("openedAt", Math.max(opened, oldest));
+      set("consentAt", Math.max(ticked || Date.now(), oldest));
       var body = new URLSearchParams(new FormData(f));
       lock(true);
       say(w.sending, "sending");

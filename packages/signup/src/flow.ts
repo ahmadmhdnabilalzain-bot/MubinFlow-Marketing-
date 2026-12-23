@@ -16,7 +16,7 @@ import type { EmailProof } from "./email-proof";
 import type { Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
-import { creditSettler, startPaid } from "./by-credit";
+import { settleCovered, startPaid } from "./by-credit";
 import { closeOld, pointTo, releaseCredit, replacedByNew }
   from "./replace";
 import { marketingPayAsk } from "./pay-ask";
@@ -78,7 +78,7 @@ export function createFlow(d: FlowDeps) {
   /** Proved addresses, by the proof that proved them: a finish must
    * name the proof, so no one finishes for an address another proved. */
   const verified = new Map<string, string>();
-  const settleByCredit = creditSettler(d);
+  const settleByCredit = settleCovered(d);
   /** LEDGER 4re: a job order is asked for only after the brief is
    * confirmed, and for its full price from the table (no deposit):
    * the order is rewritten to that one line. Other orders: as is. */
@@ -201,6 +201,9 @@ export function createFlow(d: FlowDeps) {
         ? { start: choice.start, month: true } : choice);
       if (!period) return refuse("bad-period",
         "Give the day the plan starts and how many days it runs.");
+      // no one pays for days already over; the day is the UAE's
+      if (period.start < today()) return refuse("past-start",
+        "The plan cannot start before today.");
       const picked = serviceOf(service);
       if (picked === "bad") return refuse("bad-service",
         "That service cannot be ordered.");

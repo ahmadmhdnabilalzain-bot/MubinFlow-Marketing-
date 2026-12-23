@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { Item } from "../../../../components/team/item";
+import { Button, EmptyState } from "../../../../components/app";
+import { REFUSED, WORDS } from "../../../../lib/team-words";
+import { say, type Lang } from "../../../../owner/model";
+import { screenLang } from "../../../../server/owner/page";
+import { personOf, requireTeam } from "../../../../server/team/access";
+import { teamItem, type QueueDetail } from
+  "../../../../server/team/queue";
+
+function About({ d, lang }: { d: QueueDetail; lang: Lang }) {
+  const p = d.piece;
+  return <>{p ? <dl className="app-t-small mt-3 grid gap-1"
+    data-testid="piece">
+    {([[WORDS.platform, p.platform], [WORDS.day, p.day],
+      [WORDS.caption, p.caption[lang] || p.caption.en]] as const).map(
+      ([k, v]) => <div key={k.en} className="flex flex-wrap gap-2">
+        <dt className="app-t-label">{say(k, lang)}</dt>
+        <dd dir="auto" className="min-w-0 break-words">{v}</dd></div>)}
+  </dl> : null}
+  {d.comment ? <div className="mt-3" data-testid="comment">
+    <h3 className="app-t-label">{say(WORDS.comment, lang)}</h3>
+    <p dir="auto" className="app-t-body mt-1 break-words">{d.comment}</p>
+  </div> : null}</>;
+}
+
+/** One matter, with the piece or the words it is about. */
+export default async function TeamItem({ searchParams }:
+  { searchParams: Promise<Record<string, string | undefined>> }) {
+  const seat = await requireTeam();
+  const q = await searchParams;
+  const lang = await screenLang();
+  const me = personOf(seat);
+  const d = await teamItem(seat, q["id"] ?? "");
+  return <>
+    <Button asChild variant="quiet" size="sm" className="-ms-3 mb-3">
+      <Link href="/team/queue">{say(WORDS.back, lang)}</Link></Button>
+    <h1 className="sr-only">{say(WORDS.title, lang)}</h1>
+    {q["e"] && REFUSED[q["e"]] ? <p role="alert"
+      className="app-t-small mb-3 text-app-bad">
+      {say(REFUSED[q["e"]]!, lang)}</p> : null}
+    {d ? <Item i={d.item} me={me} lang={lang} from="item" open>
+      <About d={d} lang={lang} />
+      {me.owner && d.item.order ? <Button asChild variant="quiet"
+        size="sm" className="-ms-3 mt-2"><Link
+          href={`/owner/orders/${encodeURIComponent(d.item.order)}`}>
+          {say(WORDS.owner, lang)}</Link></Button> : null}
+    </Item> : <EmptyState title={say(WORDS.gone, lang)} />}
+  </>;
+}

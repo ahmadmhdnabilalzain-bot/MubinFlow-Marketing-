@@ -17,7 +17,8 @@ export default async function OwnerLayout({ children }:
   return <Shell kit wide obsidian seat={seat} home="/owner">
     <OwnerNav label={say(UI.nav, lang)} items={NAV.map(([href, , name]) =>
       ({ href, label: say(name, lang) })).concat([{ href: "/sign/orders",
-      label: say(l("Sign", "توقيع"), lang) }])} />
+      label: say(l("Sign", "توقيع"), lang) }, { href: "/team/queue",
+      label: say(l("Team queue", "قائمة الفريق"), lang) }])} />
     {children}
   </Shell>;
 }

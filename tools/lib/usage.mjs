@@ -124,8 +124,12 @@ export function readUsage(dir) {
   const raw = readUsageRaw(dir);
   const closed = new Set(raw.filter((l) => l.outcome !== "pending"
     && l.callId).map((l) => l.callId));
-  return raw.filter((l) => l.outcome !== "pending"
-    || !closed.has(l.callId));
+  // a later word on an ended job replaces the line of its call
+  const fixed = new Map(raw.filter((l) => l.corrects)
+    .map((l) => [l.callId, l]));
+  return raw.filter((l) => (l.outcome !== "pending"
+    || !closed.has(l.callId))
+    && (!fixed.has(l.callId) || fixed.get(l.callId) === l));
 }
 
 /** The job's cap in USD, or null when its order file holds none. */
@@ -343,6 +347,7 @@ function toLine(c, r, e, o) {
     ...(e.expectTokensIn ? { expectedTokensIn: e.expectTokensIn } : {}),
     outcome: o.outcome, status: o.status ?? null, callId: o.callId,
     requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
+    ...(o.reason ? { reason: String(o.reason).slice(0, 300) } : {}),
     ...(o.door ?? {}),
   };
 }
@@ -471,7 +476,7 @@ function failed(err, e, r) {
   const words = `${err?.name} ${err?.message}`;
   const outcome = /abort/i.test(words) ? "aborted"
     : /time(d)? ?out/i.test(words) ? "timeout" : "unknown";
-  return { ...lost(e, r), outcome };
+  return { ...lost(e, r), outcome, reason: words };
 }
 
 const PLATFORM_FETCH = globalThis.fetch;
@@ -602,12 +607,14 @@ export async function gatedFetch(url, init = {}) {
   // the guides line alone is no answer: asked once more, both counted,
   // and the second answer is treated as the first
   for (let asks = 0; ; asks += 1) {
-    try { res = await fetch(url, init); } catch (err) {
+    try {
+      res = await fetch(url, init);
+      buf = Buffer.from(await res.arrayBuffer());
+    } catch (err) {
       append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
         door }));
       throw err;
     }
-    buf = Buffer.from(await res.arrayBuffer());
     const headers = Object.fromEntries([...res.headers]
       .map(([k, v]) => [k.toLowerCase(), v]));
     a = readAnswer(r, e, res.status, headers, buf);
@@ -633,14 +640,36 @@ export async function gatedFetch(url, init = {}) {
   }
   append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
     door, outcome: good ? "ok" : "error",
-    ...(good ? {} : lost(e, r, res.status)) }));
+    ...(good ? {} : { ...lost(e, r, res.status),
+      reason: `HTTP ${res.status} ${buf.toString("utf8", 0, 200)}` }) }));
   return new Response(buf, { status: res.status, headers: res.headers });
+}
+
+/** A job or machine that was paid for by an earlier call has ended: the
+ * call's line now says how, what it cost and, if it failed, why. No line
+ * of that provider job: nothing is written. */
+export function bookEnd(requestId, end) {
+  const { dir } = folderOf(usageContext());
+  if (!dir) return false;
+  const line = readUsage(dir).filter((l) => l.requestId === requestId
+    && l.outcome !== "pending").at(-1);
+  if (!line) return false;
+  const next = { ...line, at: nowUae(), corrects: true,
+    outcome: end.ok ? "ok" : "error",
+    // a failed job that ran is still charged, so it is held as charged
+    status: end.ok ? line.status : 500,
+    costUsd: end.costUsd ?? line.costUsd,
+    ...(end.reason ? { reason: String(end.reason).slice(0, 300) } : {}) };
+  fs.appendFileSync(path.join(dir, USAGE_FILE),
+    `${JSON.stringify(next)}\n`);
+  return true;
 }
 
 /** The same gateway for the Http seam of packages/media-gen. */
 export async function gatedHttp(r) {
   const res = await gatedFetch(r.url, { method: r.method,
     headers: r.headers, ...(r.meter ? { meter: r.meter } : {}),
+    ...(r.signal ? { signal: r.signal } : {}),
     ...(r.bytes ? { body: r.bytes }
       : r.body === undefined ? {} : { body: r.body }) });
   const headers = {};

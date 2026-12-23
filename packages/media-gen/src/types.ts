@@ -46,6 +46,8 @@ export type HttpRequest = {
   bytes?: Uint8Array;
   /** What the usage log cannot read from the request; never sent. */
   meter?: Meter;
+  /** Aborts the call when its time is up. */
+  signal?: AbortSignal;
 };
 /** What came back: status, lower-case headers and the raw bytes. */
 export type HttpResponse = {
@@ -116,10 +118,16 @@ export type GeneratingMediaOptions = {
   jobGuard?: import("./job-join").JobGuard;
   /** Waits between status reads; real time if unset. */
   sleep?: (ms: number) => Promise<void>;
+  /** Where open paid jobs are recorded; the home folder if unset and
+   * the calls go out for real (no `http` given). */
+  jobs?: string;
 };
 
 /** What an adapter is given for one call. */
 export type CallContext = {
+  /** Where jobs still open at a provider are recorded
+   * (tools/lib/paid-jobs.mjs); none without it. */
+  jobs?: string;
   /** The id of the pool-carrying plan call that wrote the prompt of this
    * render; a render with none is refused (LEDGER 4tz). */
   planId?: string;
