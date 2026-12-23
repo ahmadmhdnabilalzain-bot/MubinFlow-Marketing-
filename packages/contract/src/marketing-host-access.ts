@@ -16,12 +16,22 @@ export const MARKETING_ACCOUNT_ID = /^[0-9a-f]{32}$/i;
 export const MarketingHostAccess = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  accountId: z.string().regex(MARKETING_ACCOUNT_ID),
+  /** Absent on a record made before the choice: Cloudflare. */
+  hostType: z.enum(["cloudflare", "cpanel", "netlify", "vercel"])
+    .optional(),
+  /** Cloudflare only. */
+  accountId: z.string().regex(MARKETING_ACCOUNT_ID).optional(),
+  /** The host's non-secret facts, by field name; never a key. */
+  facts: z.record(text(1, 40), text(1, 253)).optional(),
   secretRef: MarketingSecretRef.optional(),
   givenAt: Timestamp,
   removedAt: Timestamp.optional(),
   by: z.strictObject({ kind: z.literal("client"), id: text(1, 80) }),
 }).superRefine((a, ctx) => {
+  if ((a.hostType ?? "cloudflare") === "cloudflare" && !a.accountId) {
+    ctx.addIssue({ code: "custom", path: ["accountId"],
+      message: "a Cloudflare record names the account" });
+  }
   if ((a.secretRef === undefined) !== (a.removedAt !== undefined)) {
     ctx.addIssue({ code: "custom", path: ["secretRef"],
       message: "access is held with its pointer, or removed" });

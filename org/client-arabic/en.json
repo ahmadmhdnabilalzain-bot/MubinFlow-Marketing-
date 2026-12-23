@@ -1450,5 +1450,87 @@
   "saved": "Saved.",
   "notSaved": "Not saved. Please check: {field}",
   "actionFailed": "That could not be done."
- }
+ },
+  "host-access": {
+    "title": "Access to your hosting",
+    "lead": [
+      "We put your website live on your own hosting. Choose where ",
+      "it is hosted and give us one key."
+    ],
+    "choose": "Where is your website hosted?",
+    "notOffered": [
+      "We cannot yet put a site live over SFTP or FTP, or into ",
+      "WordPress. For those, use the zip and its guide."
+    ],
+    "cpanel1": [
+      "Sign in to cPanel and open Security, then Manage API ",
+      "Tokens."
+    ],
+    "cpanel2": "Create a token with an end date and copy it.",
+    "cpanel3": [
+      "Write your server name, your cPanel user name and the ",
+      "folder your site is served from."
+    ],
+    "netlify1": [
+      "In Netlify open User settings, Applications, then Personal ",
+      "access tokens."
+    ],
+    "netlify2": "Create a token with an end date and copy it.",
+    "netlify3": "Copy the Site ID from your site's Site configuration page.",
+    "vercel1": "In Vercel open Account Settings, then Tokens.",
+    "vercel2": [
+      "Create a token for your one team, with an end date, and ",
+      "copy it."
+    ],
+    "vercel3": "Copy your Team ID and the name of the project.",
+    "host": "Server name",
+    "cpanelUser": "cPanel user name",
+    "docroot": "Folder, such as /public_html",
+    "siteId": "Site ID",
+    "teamId": "Team ID",
+    "projectName": "Project name",
+    "token": "Access key",
+    "tick": "I own this account or I am authorised to give this access.",
+    "safe": [
+      "We keep the key encrypted and never show it. We check that ",
+      "it opens your site before we accept it."
+    ],
+    "send": "Check and save access",
+    "held": "Access is held for your {host} hosting.",
+    "replace": "Replace the access",
+    "remove": "Remove access",
+    "removeWarn": [
+      "Your website stays online, but we cannot update it until ",
+      "you give access again. Delete the key at your host too."
+    ],
+    "removeConfirm": "Yes, remove access",
+    "ownerOnly": "Only the account owner can give or remove this access.",
+    "live": "Your website is live at {host}.",
+    "saved": "Access checked and saved.",
+    "removed": "Access removed. We no longer hold the key.",
+    "token-missing": "Paste the access key, with no spaces.",
+    "token-rejected": "Your host did not accept the key. Nothing was changed.",
+    "scope-too-narrow": "The key lacks a permission. Nothing was changed.",
+    "not-found": [
+      "Your host does not know that site, project or folder. ",
+      "Nothing was changed."
+    ],
+    "rate-limited": "Your host asked us to wait. Try again a little later.",
+    "host-error": [
+      "We could not reach your host. Try again. Nothing was ",
+      "changed."
+    ],
+    "bad-address": "The server name must be your host's public address.",
+    "bad-folder": "The folder must be a folder path, such as /public_html.",
+    "fields-missing": "Fill in every field.",
+    "secret-in-fact": [
+      "A field holds something that looks like a key. Put the key ",
+      "in the key box only."
+    ],
+    "ownership-not-confirmed": [
+      "Tick the box to say the account ",
+      "is yours to give."
+    ],
+    "other": "We could not do that and nothing was changed. Try again."
+  }
 }
