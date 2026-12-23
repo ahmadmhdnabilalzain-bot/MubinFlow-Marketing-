@@ -3,8 +3,8 @@
 // client's own account, through the order's own function. A busy answer
 // puts the unit back for a later try; a refusal ends it, with the
 // reasons in the order's post record.
-import {
-  QUEUE_DEFAULTS, type Handler, type PostPayload, type Unit,
+import type {
+  Handler, PostPayload, Unit,
 } from "@payroll/marketing-queue";
 import type { JobEnv } from "./jobs";
 import { runPostUnit, type SchedulePorts } from "./schedule-order";
@@ -23,6 +23,9 @@ async function lastFailure(e: JobEnv, client: string, body: PostPayload,
 export function postHandler(e: JobEnv, p: SchedulePorts,
   now: () => string): Handler {
   return {
+    // the tries are used up, or the worker died twice: the order is told
+    gaveUp: (u: Unit) => lastFailure(e, u.client,
+      u.payload as PostPayload, now()),
     // one request of Zernio's: it also makes the worker ask the spend
     // rule first (an unpaid client's unit is held, not sent), and a limit
     // row for the vendor, once set, applies with no change here
@@ -39,9 +42,6 @@ export function postHandler(e: JobEnv, p: SchedulePorts,
         // a refusal is final; anything else is tried again (the send's
         // key is the same, so it never posts twice)
         const refused = cause.startsWith("post refused:");
-        if (!refused && u.attempts > QUEUE_DEFAULTS.retryMs.length) {
-          await lastFailure(e, u.client, body, now());
-        }
         return { ok: false as const, cause, retryable: !refused };
       }
     },

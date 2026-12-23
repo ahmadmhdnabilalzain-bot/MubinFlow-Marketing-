@@ -2,8 +2,9 @@
 // a provider's passing fault re-runs only the turn that met it.
 import { describe, expect, it } from "vitest";
 import {
-  API_URL, enqueue, getUnit, meteredSession, priceTable, reserve, runWorker,
-  slowDown, type Handler, type MeteredHttp,
+  API_URL, claim, enqueue, getUnit, meteredSession, priceTable, reserve,
+  runWorker, slowDown, workRound, QUEUE_DEFAULTS, type Handler,
+  type MeteredHttp,
 } from "../src";
 import { freshQueue, hand } from "./kit";
 import { request, rig, reply, usage } from "./metered-kit";
@@ -103,5 +104,27 @@ describe("work that can wait", () => {
     const { r } = request({ tools: [], native: [] });
     expect(await s.run(r)).not.toHaveProperty("batch");
     expect(urls).toEqual([API_URL]);
+  });
+});
+
+describe("a unit whose worker died twice", () => {
+  it("is given to its handler, to write what waits on it", async () => {
+    const db = await freshQueue(), now = hand();
+    const told: string[] = [], alerts: string[] = [];
+    const handlers: Record<string, Handler> = { k: {
+      plan: () => ({ needs: [], costCeilingMicros: 0 }),
+      run: async () => ({ ok: true }),
+      gaveUp: async (u, cause) => { told.push(`${u.id}:${cause}`); },
+    } };
+    await enqueue(db, now, { id: "u1", client: "acme-co", kind: "k" });
+    for (let i = 0; i < 2; i++) {
+      await claim(db, now, `dead-${i}`, 1);
+      now.add(QUEUE_DEFAULTS.leaseMs + 1);
+    }
+    await workRound({ db, now, id: "w", slots: 1, handlers,
+      onStopped: async (u) => { alerts.push(u.id); } });
+    expect(told).toEqual(["u1:lease-lost"]);
+    expect(alerts).toEqual(["u1"]);
+    expect((await getUnit(db, "u1"))?.state).toBe("failed");
   });
 });

@@ -2,7 +2,7 @@
 // `slots` at a time, and asks again. Any number of these may run at
 // once, in one process or many; the database decides who gets what.
 import { claim } from "./claim";
-import { execute, type ExecDeps } from "./execute";
+import { execute, stopped, type ExecDeps } from "./execute";
 import { QUEUE_DEFAULTS, type QueueSettings, type Unit } from "./types";
 
 export type WorkerOptions = ExecDeps & { id: string; slots: number;
@@ -21,7 +21,7 @@ Promise<number> {
 
 const claimed = async (o: WorkerOptions, free: number) => free <= 0 ? []
   : claim(o.db, o.now, o.id, free, o.settings ?? QUEUE_DEFAULTS,
-    async (u) => o.onStopped?.(u, "lease-lost"));
+    async (u) => stopped(o, u, "lease-lost"));
 
 async function runUnit(o: WorkerOptions, u: Unit) {
   const how = await execute(o, u);

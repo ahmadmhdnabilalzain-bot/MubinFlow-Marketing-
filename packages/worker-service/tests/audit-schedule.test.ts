@@ -62,7 +62,11 @@ function rig(o: { post?: "refuse" | "down" } = {}) {
     i: number, attempts = 1) => postHandler(e, p, () => NOW).run({
     client: "demo-bakery", payload: units[i]!.payload, attempts } as Unit &
     never, {} as never);
-  return { records, fake, units, d, e, seed, social, run,
+  const giveUp = (p: Awaited<ReturnType<typeof schedulePorts>>,
+    i: number) => postHandler(e, p, () => NOW).gaveUp!({
+    client: "demo-bakery", payload: units[i]!.payload } as never,
+  "lease-lost");
+  return { records, fake, units, d, e, seed, social, run, giveUp,
     hook: (f: typeof onEnqueue) => { onEnqueue = f; },
     msgs: async () => (await queuedMessages(records, "demo-bakery"))
       .map((m) => m.key),
@@ -109,6 +113,7 @@ describe("publishing an approved post", () => {
       await t.tick();
       expect((await t.state())!.attempts["a"]).toBeUndefined();
       await t.run(t.p, 0, 3);
+      await t.giveUp(t.p, 0);
       await t.tick();
       expect((await t.state())!.attempts["a"]).toBe(1);
       expect(t.units).toHaveLength(2);
