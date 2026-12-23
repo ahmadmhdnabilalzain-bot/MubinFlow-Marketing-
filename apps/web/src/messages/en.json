@@ -389,7 +389,7 @@
       "silenceTitle": "When does silence count as approval?",
       "silenceHours": "After {n, plural, one {# hour} other {# hours}}",
       "silenceNever": "Never: I approve each piece",
-      "silenceNote": "24 hours if you change nothing.",
+      "silenceNote": "48 hours if you change nothing.",
       "connected": "Connected",
       "linkedBadge": "linked"
     },

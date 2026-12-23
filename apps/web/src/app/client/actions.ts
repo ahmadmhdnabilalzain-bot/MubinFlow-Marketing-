@@ -3,6 +3,8 @@
 // signed-in person's session, so every rule the services hold holds
 // here; the answer comes back as a note in the address, in the
 // service's own words.
+import { MARKETING_SILENCE_DEFAULT_HOURS }
+  from "@payroll/engine/marketing";
 import { periodOf } from "../../lib/period";
 import { withoutBase } from "../../lib/base-path";
 import { safePath } from "../../lib/safe-path";
@@ -157,7 +159,8 @@ export async function savePeople(f: FormData) {
     if (!r.ok) back(to, r);
   }
   const raw = text(f, "silence");
-  const hours = raw === "never" ? null : raw === "" ? 24 : Number(raw);
+  const hours = raw === "never" ? null : Math.max(
+    Number(raw) || 0, MARKETING_SILENCE_DEFAULT_HOURS);
   back(to, await s.setup.saveSilence({ ...base, hours }));
 }
 

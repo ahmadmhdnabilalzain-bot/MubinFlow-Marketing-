@@ -389,7 +389,7 @@
       "silenceTitle": "متى يُعدّ الصمت موافقة؟",
       "silenceHours": "بعد {n, plural, one {ساعة} other {# ساعة}}",
       "silenceNever": "أبداً: أوافق على كل منشور",
-      "silenceNote": "24 ساعة إن لم تغيّر شيئاً.",
+      "silenceNote": "48 ساعة إن لم تغيّر شيئاً.",
       "connected": "مربوط",
       "linkedBadge": "مربوط"
     },

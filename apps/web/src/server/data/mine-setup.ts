@@ -1,6 +1,8 @@
 // The set-up as it stands: what each step has kept, read through the
 // ports with the seat's own check of the client.
 import { marketingPeriodOf } from "@payroll/contract";
+import { MARKETING_SILENCE_DEFAULT_HOURS }
+  from "@payroll/engine/marketing";
 import { marketingBudgetPeriodFor }
   from "@payroll/marketing/marketing";
 import type { Seat } from "../seat";
@@ -14,6 +16,10 @@ import type { SetupView } from "./mine-types";
  * read loosely until that unit's field is final. */
 const found = (l: object) => (l as { found?: unknown; source?: unknown })
   .found === true || (l as { source?: unknown }).source === "site";
+
+/** The window in force: never shorter than the standing one (4ry). */
+const windowOf = (h: number | null | undefined) => h === null ? null
+  : Math.max(h ?? 0, MARKETING_SILENCE_DEFAULT_HOURS);
 
 /** What the client has set up so far. */
 export async function setupOf(seat: Seat, client: string):
@@ -68,7 +74,6 @@ export async function setupOf(seat: Seat, client: string):
       ...(set?.comments ? { comments: set.comments } : {}),
       considerArabic: set?.considerArabic === true },
     replies: set?.replies ?? null,
-    silence: set?.silenceApprovesAfterHours === undefined ? 24
-      : set.silenceApprovesAfterHours };
+    silence: windowOf(set?.silenceApprovesAfterHours) };
   return yes(view);
 }
