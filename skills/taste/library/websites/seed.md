@@ -209,8 +209,8 @@ simulator; advisor portraits four to a row; a two-up photo slideshow
 
 ## 14. Sound
 
-No sound switch in the header. The walks are silent (the last 0.8 s of
-rec-119 carries a noise while nothing moves). Member films have their own
+No sound switch in the header. The desktop walk's sound track is silent
+throughout (measured on rec-119). Member films have their own
 sound button; playing one with sound is done on the return visit.
 
 ## 15. Words
@@ -290,8 +290,9 @@ walls of claims.
 ## Where this stands
 
 - Sheets (tools/sheets-seen.mjs): desktop 126 of 126 sheets, phone 14 of 14
-  sheets, all opened at most eight at once. Other files at one picture a second, partly
-  sampled for the mixed desktop-walk.mp4 (first seconds are another site).
+  sheets, all opened at most eight at once. Other files at one picture a
+  second, partly sampled for the mixed desktop-walk.mp4 (its first seconds
+  are another site).
 - Open (return visit): quiz steps, pressed and hover states of primary, text
   link, pause, sound and accordion, drag on capsule, body and tiles, keyboard,
   member film with sound, whether WebGL, speed and weight, the white-block
