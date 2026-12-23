@@ -125,11 +125,13 @@ export default async function SocialStart({ searchParams }:
   const payable = done && order && seat.client
     ? (await world.flow.payState(seat.client, order)).ok : false;
   const own = ["first-day", "split", "bad-first-day", "bad-split"];
-  const e = q["e"] ? (q["e"] in W || own.includes(q["e"]) ? q["e"]
-    : "other") : null;
+  // the address only picks a line: its own words are never shown
+  const e = q["e"] ? (Object.hasOwn(W, q["e"]) || own.includes(q["e"])
+    ? q["e"] : "other") : null;
   const offer = order && seat.client
     ? await firstDayOffer(seat, seat.client, order) : undefined;
   const fd = (k: string) => appLine("social", `start.firstday${k}`, lang);
+  const splitRule = appLine("social", "start.split.hint", lang);
   const at = q["p"] && (POSTING as readonly string[]).includes(q["p"])
     ? NAME[q["p"] as Posting][lang] : "";
   return <main
@@ -143,7 +145,7 @@ export default async function SocialStart({ searchParams }:
         <h2 className="app-t-h3">{fd("")}</h2>
         <p className="app-t-small">{fd(".hint")}</p>
         {e === "first-day" ? <p role="alert" data-testid="first-day-error"
-          className="app-t-small text-app-bad">{q["m"] ?? ""}</p> : null}
+          className="app-t-small text-app-bad">{fd(".hint")}</p> : null}
         <Field id="first-day" label={fd("")}>
           <Input type="date" name="day" required min={offer.earliest}
             defaultValue={q["fd"] ?? ""} /></Field>
@@ -161,7 +163,7 @@ export default async function SocialStart({ searchParams }:
         <p className="app-t-small">{appLine("social", "start.split.hint",
           lang)}</p>
         {e === "split" ? <p role="alert" data-testid="split-error"
-          className="app-t-small text-app-bad">{q["m"] ?? ""}</p> : null}
+          className="app-t-small text-app-bad">{splitRule}</p> : null}
         <Field id="split-motion" label={appLine("social",
           "start.split.motion", lang)}><Input type="number" name="motion"
           min={0} max={16} defaultValue={q["sp"] ?? "8"} /></Field>
@@ -247,7 +249,7 @@ export default async function SocialStart({ searchParams }:
             <legend className="app-t-h3">{fd("")}</legend>
             <p className="app-t-small">{fd(".hint")}</p>
             {e === "bad-first-day" ? <p role="alert" className={
-              "app-t-small text-app-bad"}>{q["m"] ?? ""}</p> : null}
+              "app-t-small text-app-bad"}>{fd(".hint")}</p> : null}
             <Input type="date" name="firstDay" required
               min={offer.earliest} defaultValue={q["fd"] ?? ""}
               aria-label={fd("")} />
@@ -258,7 +260,7 @@ export default async function SocialStart({ searchParams }:
             <p className="app-t-small">{appLine("social",
               "start.split.hint", lang)}</p>
             {e === "bad-split" ? <p role="alert" className={
-              "app-t-small text-app-bad"}>{q["m"] ?? ""}</p> : null}
+              "app-t-small text-app-bad"}>{splitRule}</p> : null}
             <Input type="number" name="motion" min={0} max={16}
               defaultValue="8" aria-label={appLine("social",
                 "start.split.motion", lang)} />
