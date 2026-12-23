@@ -73,3 +73,9 @@ test('a library shader goes in by name; an unknown one is refused',
     await assert.rejects(withShaders(html.replace('dawn-sky', 'nowhere')),
       /no such shader: nowhere/);
   });
+
+test('a phone that was hidden is drawn again when it is shown', () => {
+  const page = fs.readFileSync(new URL('./lib/app-look/page.mjs',
+    import.meta.url), 'utf8');
+  assert.match(page, /if\(was&&!f\.hidden\)f\.srcdoc=f\.srcdoc/);
+});

@@ -31,12 +31,15 @@ img{max-width:100%;border-radius:20px;border:1px solid #2c3542}
 .scroll figure{flex:0 0 min(300px,80vw);margin:0}
 figcaption{font-size:13px;color:#c9d1dc}`;
 
+// a hidden phone has no size, so what it drew is drawn again when shown
 const SWITCH = `document.querySelectorAll('[data-set]').forEach(function(b){
 b.addEventListener('click',function(){var card=b.closest('.card');
 card.querySelectorAll('[data-set]').forEach(function(x){
 x.setAttribute('aria-pressed',String(x===b))});
 card.querySelectorAll('iframe').forEach(function(f){
-f.hidden=f.getAttribute('data-theme')!==b.getAttribute('data-set')})})});`;
+var was=f.hidden;
+f.hidden=f.getAttribute('data-theme')!==b.getAttribute('data-set');
+if(was&&!f.hidden)f.srcdoc=f.srcdoc})})});`;
 
 async function card(dir, d) {
   const html = fs.readFileSync(path.join(dir, d.file), 'utf8');
