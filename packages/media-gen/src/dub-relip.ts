@@ -120,6 +120,7 @@ export async function dubThenRelip(c: CallContext, a: DubRelipArgs) {
     dub: dub.audio, check: a.check });
   if ("ok" in plan) return plan;
   const ran = await runFalOp(c, plan);
+  if (ran.ok) ran.stored?.();
   // The dub is paid for either way: a failed second call keeps it, so
   // the film can be tried again without buying the dub twice.
   return { ...ran, dub: { estimate: dub.estimate, audio: dub.audio } };

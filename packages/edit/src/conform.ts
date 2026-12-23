@@ -2,6 +2,7 @@
 // file at the canvas size and rate with exactly its frames: cut to
 // its range, repaired, graded, speed-changed, reversed or held. The
 // studio then lays these on its own timeline.
+import { chain, rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -72,7 +73,7 @@ function tailOf(t: Timeline, p: Placed): string[] {
       `tpad=stop_mode=clone:stop_duration=${c.hold}`]
     : [...(c.reverse ? ["reverse"] : []), `setpts=${setptsFor(c,
       p.map as never)}`];
-  return [...time, `fps=${t.canvas.fps}:round=near`, "format=yuv420p"];
+  return [...time, `fps=${t.canvas.fps}:round=near`];
 }
 
 /** The filter graph and input span of one clip. */
@@ -102,7 +103,7 @@ Promise<Plan> {
     parts.push(lookGraph(t.look, at, "s2"));
     at = "s2";
   }
-  parts.push(`[${at}]${tailOf(t, p).join(",")}[v]`);
+  parts.push(`[${at}]${chain(...tailOf(t, p), rgbTo709())}[v]`);
   return { graph: parts.join(";"), args: [...span, "-i", file] };
 }
 

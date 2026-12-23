@@ -2,6 +2,7 @@
 // the speech with a margin either side, optionally drop the words the
 // caller names as fillers, and join what is kept. Nothing here guesses
 // which words are fillers: the caller gives their indices.
+import { END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -120,7 +121,8 @@ function filterScript(kept: Span[], fps: number): string {
     + `setpts=PTS-STARTPTS[v${i}]`,
     `[0:a]atrim=start=${r.start}:end=${r.end},asetpts=PTS-STARTPTS[a${i}]`]);
   const ins = kept.map((_, i) => `[v${i}][a${i}]`).join("");
-  parts.push(`${ins}concat=n=${kept.length}:v=1:a=1[v][a]`);
+  parts.push(`${ins}concat=n=${kept.length}:v=1:a=1[joined][a]`,
+    `[joined]${END_709}[v]`);
   return parts.join(";\n");
 }
 

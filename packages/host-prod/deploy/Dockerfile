@@ -115,4 +115,10 @@ ENV REFRAME_PYTHON=/opt/marketing-py/bin/python \
 # The configuration file is given by MARKETING_HOST_CONFIG, and the web
 # app by MARKETING_APP_COMMAND. The default start migrates, then runs
 # the app.
+# the record of paid renders not yet collected: mount a volume here
+ENV MARKETING_PAID_JOBS=/var/lib/marketing/paid-jobs
+USER root
+RUN mkdir -p "$MARKETING_PAID_JOBS" && chown -R node /var/lib/marketing
+VOLUME ["/var/lib/marketing/paid-jobs"]
+USER node
 CMD ["sh", "packages/host-prod/deploy/start.sh"]

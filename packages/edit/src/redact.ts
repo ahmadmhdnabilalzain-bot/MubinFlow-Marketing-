@@ -2,6 +2,7 @@
 // The caller gives the box; nothing here finds faces or logos. The
 // result measures that the box changed and the rest of the frame did
 // not, on one frame taken inside the redacted span.
+import { END_709 } from "../../../tools/lib/rec709.mjs";
 import { ff, ffmpeg, rgbAt } from "./ff";
 import { probeSource } from "./probe";
 
@@ -60,7 +61,7 @@ function graph(o: RedactOptions, b: RedactBox): string {
   const on = b.from !== undefined || b.to !== undefined
     ? `:enable='between(t,${b.from ?? 0},${b.to ?? 1e9})'` : "";
   if (mode === "delogo") {
-    return `[0:v]delogo=x=${b.x}:y=${b.y}:w=${b.w}:h=${b.h}${on}[v]`;
+    return `[0:v]delogo=x=${b.x}:y=${b.y}:w=${b.w}:h=${b.h}${on},${END_709}[v]`;
   }
   const small = Math.min(b.w, b.h);
   const s = Math.max(1, Math.round(o.strength ?? 20));
@@ -68,7 +69,7 @@ function graph(o: RedactOptions, b: RedactBox): string {
     ? `boxblur=${Math.min(s, Math.floor(small / 2) - 1 || 1)}:3`
     : `pixelize=w=${Math.min(s, b.w)}:h=${Math.min(s, b.h)}`;
   return `[0:v]split[a][b];[b]crop=${b.w}:${b.h}:${b.x}:${b.y},${fx}[c];`
-    + `[a][c]overlay=${b.x}:${b.y}${on}[v]`;
+    + `[a][c]overlay=${b.x}:${b.y}${on},${END_709}[v]`;
 }
 
 /** Mean absolute difference of two RGB frames inside and outside a box. */
@@ -111,7 +112,8 @@ export async function redact(input: string, output: string,
   const end = Math.min(o.box.to ?? src.seconds, src.seconds);
   const at = Math.min(((o.box.from ?? 0) + end) / 2,
     Math.max(0, src.seconds - 1 / src.video.fps));
-  const [a, c] = await Promise.all([rgbAt(input, at, W, H),
+  // the source is read as the output was marked, so only the box counts
+  const [a, c] = await Promise.all([rgbAt(input, at, W, H, END_709),
     rgbAt(output, at, W, H)]);
   const d = diffs(a, c, W, o.box);
   return { output, seconds: out.seconds, width: out.video.width,

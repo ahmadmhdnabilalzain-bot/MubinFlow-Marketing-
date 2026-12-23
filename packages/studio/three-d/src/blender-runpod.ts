@@ -10,8 +10,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { bookEnd, gatedFetch } from "../../../../tools/lib/usage.mjs";
 import {
-  claim, heldUnknown, jobKey, keepFrame, keptFrame, mayHaveBeenTaken,
-  paidJobsDir, unknownWords, type Claim,
+  claim, heldUnknown, inProgress, jobKey, keepFrame, keptFrame,
+  mayHaveBeenTaken, paidJobsDir, scope, unknownWords, type Claim,
 } from "../../../../tools/lib/paid-jobs.mjs";
 import { compileShot } from "./compile";
 import { ModelRefused, modelOverLimit, type ModelFacts,
@@ -41,6 +41,8 @@ export type RunpodShotDeps = {
   /** Where open jobs and paid frames are kept; the home folder if unset
    * and no `fetch` is given. */
   jobs?: string;
+  /** Whose shot it is: one client never collects another's. */
+  client?: string;
 };
 
 type Out = { name: string; kind: string; text?: string; data_b64?: string };
@@ -136,7 +138,7 @@ async function send(d: RunpodShotDeps, input: object, open: Claim) {
     const sub = await runpodCall(d, "POST",
       `${BASE}/${d.endpointId}/run`, { input, policy: {
         executionTimeout: 900_000, ttl: 1_800_000 } });
-    open.put({ id: String(sub.id) });
+    open.put({ id: String(sub.id), keepMs: 2 * 3_600_000 });
     return String(sub.id);
   } catch (e) {
     if (!mayHaveBeenTaken(e)) open.drop();
@@ -162,8 +164,10 @@ Promise<{ id: string; s: Status }> {
  * only once they are used, or the job ended with nothing. */
 async function submit<T>(d: RunpodShotDeps, input: object,
   use: (files: Out[]) => T): Promise<T> {
-  const key = d.jobs ? jobKey("shot", d.endpointId, input) : "";
+  const key = d.jobs ? jobKey("shot", scope(d.client), d.endpointId, input)
+    : "";
   const open = claim(d.jobs, key);
+  if (open.busy) throw new Error(inProgress("this shot"));
   try {
     if (heldUnknown(open.rec)) throw new Error(unknownWords(d.jobs!, key));
     const { id, s } = await end(d, input, open);
@@ -187,8 +191,9 @@ async function submit<T>(d: RunpodShotDeps, input: object,
  * when they are inside the limits. */
 async function oneModel(d: RunpodShotDeps, input: object,
   outDir: string): Promise<ModelResult> {
-  const by = await submit(d, input, (all) =>
-    new Map(all.map((f) => [f.name, f])));
+  // the files are written before the job's record is let go
+  return submit(d, input, (all) => {
+  const by = new Map(all.map((f) => [f.name, f]));
   const glb = by.get("model.glb"), json = by.get("model.json");
   if (!glb?.data_b64 || !json) {
     throw new ModelRefused("the worker returned no model file");
@@ -203,13 +208,15 @@ async function oneModel(d: RunpodShotDeps, input: object,
   writeFileSync(file, Buffer.from(glb.data_b64, "base64"));
   writeFileSync(factsFile, JSON.stringify(facts));
   return { file, factsFile, facts };
+  });
 }
 
 /** One frame: the one already paid for where it is whole, else made. */
 async function oneFrame(d: RunpodShotDeps, input: object, n: number,
   outDir: string) {
   const file = framePath(outDir, n);
-  const key = d.jobs ? jobKey("frame", d.endpointId, input) : "";
+  const key = d.jobs ? jobKey("frame", scope(d.client), d.endpointId, input)
+    : "";
   const kept = keptFrame(d.jobs, key);
   if (kept) {
     writeFileSync(file, kept.png);

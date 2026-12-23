@@ -3,18 +3,22 @@
 // killed, leaves the provider's job id here, and the next run collects
 // that job instead of buying it again. Frames already paid for are kept
 // beside them.
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { crc32 } from 'node:zlib';
+import { usageContext } from './usage.mjs';
 
 /** How long a submit with no answer (so no job id) holds its work. */
 export const UNKNOWN_HOLD_MS = 24 * 3_600_000;
 const FRAME_KEEP_MS = 7 * 24 * 3_600_000;
 
+/** `MARKETING_PAID_JOBS`; else inside the jobs folder, which a server
+ * keeps across deploys; else (a developer's machine) the home folder. */
 export const paidJobsDir = (env = process.env) => env.MARKETING_PAID_JOBS
-  || path.join(os.homedir(), '.mubinflow', 'paid-jobs');
+  || (env.MF_JOBS_ROOT ? path.join(env.MF_JOBS_ROOT, '.paid-jobs')
+    : path.join(os.homedir(), '.mubinflow', 'paid-jobs'));
 
 export const jobKey = (...parts) => createHash('sha256')
   .update(JSON.stringify(parts)).digest('hex').slice(0, 32);
@@ -44,27 +48,97 @@ function read(file) {
   }
 }
 
-const busy = new Set();
-const NONE = { rec: null, held: false, put() {}, drop() {}, done() {} };
+const NONE = { rec: null, held: false, busy: false, put() {}, drop() {},
+  done() {} };
+const TAKEN = { ...NONE, busy: true };
 
-/** Takes the record of one piece of work. While this process or another
- * live one is on it, a second identical call gets an empty claim (two
- * takes of one prompt are two purchases, not one). Call `done` last. */
+// who holds a claim: this run of this process on this boot of this host
+const BOOT = (() => {
+  try {
+    return fs.readFileSync('/proc/sys/kernel/random/boot_id', 'utf8').trim();
+  } catch {
+    return String(Math.round(Date.now() / 1000 - os.uptime()));
+  }
+})();
+const ME = { host: os.hostname(), boot: BOOT, pid: process.pid,
+  run: randomUUID() };
+/** A holder refreshes its lock; one silent this long is gone. */
+export const BEAT_MS = 15_000;
+const SILENT_MS = 8 * BEAT_MS;
+
+/** Whether the holder written in a lock is gone. */
+function gone(lock) {
+  const o = read(lock);
+  let at;
+  try { at = fs.statSync(lock).mtimeMs; } catch { return true; }
+  if (Date.now() - at > SILENT_MS) return true;
+  if (!o || o.host !== ME.host) return false;
+  if (o.boot !== ME.boot) return true;
+  // a pid used again: our own number in another run
+  if (o.pid === ME.pid) return o.run !== ME.run;
+  return !alive(o.pid);
+}
+
+/** Creates the lock, or takes over a dead holder's; false when held. */
+function lockIt(lock) {
+  const words = JSON.stringify(ME);
+  try {
+    fs.writeFileSync(lock, words, { flag: 'wx', mode: 0o600 });
+    return true;
+  } catch (e) {
+    if (e.code !== 'EEXIST') throw e;
+  }
+  if (!gone(lock)) return false;
+  // one taker for each dead holder
+  let dead;
+  try { dead = fs.readFileSync(lock, 'utf8'); } catch { return lockIt(lock); }
+  const turn = `${lock}.${jobKey(dead, fs.statSync(lock).mtimeMs)}`;
+  try {
+    fs.writeFileSync(turn, words, { flag: 'wx' });
+  } catch {
+    return false;
+  }
+  saveWhole(lock, words);
+  return true;
+}
+
+/** Takes the record of one piece of work before anything is done for it.
+ * While another caller holds it the answer is `busy`: in progress, and
+ * never a reason to buy. A wanted second take has its own key. Call
+ * `done` last, on every way out. */
 export function claim(dir, key) {
   if (!dir) return NONE;
   const file = path.join(dir, `${key}.json`);
-  const rec = read(file);
-  const theirs = rec && rec.pid !== process.pid && alive(rec.pid);
-  if (busy.has(file) || theirs) return NONE;
-  busy.add(file);
+  const lock = path.join(dir, `${key}.lock`);
+  fs.mkdirSync(dir, { recursive: true });
+  if (!lockIt(lock)) return TAKEN;
+  const beat = setInterval(() => {
+    try { fs.utimesSync(lock, new Date(), new Date()); } catch { /* gone */ }
+  }, BEAT_MS);
+  beat.unref();
+  const found = read(file);
+  const old = found?.keepMs && Date.now() - found.at > found.keepMs;
   return {
-    rec,
+    rec: old ? null : found,
     held: true,
+    busy: false,
     put: (next) => saveWhole(file, JSON.stringify(
       { at: Date.now(), ...next, pid: process.pid })),
     drop: () => fs.rmSync(file, { force: true }),
-    done: () => busy.delete(file),
+    done: () => {
+      clearInterval(beat);
+      fs.rmSync(lock, { force: true });
+    },
   };
+}
+
+export const inProgress = (what) => `${what} is already in progress `
+  + 'elsewhere: it is not bought again; try again when it is finished';
+
+/** Whose work it is: the client, and the job and order being billed. */
+export function scope(client) {
+  const c = usageContext();
+  return [client ?? '', c.job ?? '', c.order ?? ''];
 }
 
 /** Whether a record says a submit went out and nothing came back. */
@@ -132,8 +206,22 @@ export function keepFrame(dir, key, png, meta) {
  * connection never made were not. */
 export function mayHaveBeenTaken(e) {
   const words = `${e?.name ?? ''} ${e?.message ?? e} ${e?.cause?.code ?? ''}`;
-  if (/ECONNREFUSED|ENOTFOUND|EAI_AGAIN/.test(words)) return false;
+  // never connected, or our own refusal before sending
+  if (/ECONNREFUSED|ENOTFOUND|EAI_AGAIN|usage refused|AgeRefused/.test(words)) {
+    return false;
+  }
   const lost = /time(d)? ?out|abort|socket|hang up|reset|terminated/i;
   return lost.test(words)
     || /fetch failed|network|HTTP 5\d\d|no answer/i.test(words);
+}
+
+/** For a script that calls a queued render itself: the files are saved
+ * in its job folder, and only then is the job's record let go. */
+export function keptThenLetGo(dir, got) {
+  if (dir) {
+    (got.files ?? []).forEach((f, i) => saveWhole(
+      path.join(dir, 'paid', `${jobKey(got.id)}-${i}`), f));
+  }
+  got.stored?.();
+  return got;
 }

@@ -120,8 +120,8 @@ own (its value); the part that uses it is "not connected" without it.
 - `RERANK_PYTHON`: Python of the knowledge reranker. Without it: searches keep
   word order only.
 - `MARKETING_PAID_JOBS`: folder that records paid renders not yet collected;
-  keep it on a disk that survives a restart. Without it: it is in the home
-  folder.
+  on a disk that survives a restart. Without it: a live host refuses paid
+  renders.
 - `MARKETING_HOST`: `prod` makes the web app use this host (set for the child
   by `app`). Without it: the file host.
 - `MARKETING_RUN_FOLDER`: run folder of the web app's file host. Without it:

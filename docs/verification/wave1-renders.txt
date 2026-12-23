@@ -57,3 +57,27 @@ the usage gateway, sockets, a killed process, ffmpeg, the scorer.
   failing reader: STOPPED (text) Arabic text was drawn and could not be
     read back: the reader failed (no language data)
   real local reader: a slide that did not read back STOPPED the delivery
+
+8. Rec.709 marking, ffmpeg 6.1.1 and 9.0.2 (static build, scratch only)
+  brand red #E8112D (232,17,45) through the studio final encoder, read as
+  a Rec.709 player reads it, both versions:
+    before: 249,39,44 and no colour tags
+    after:  231,16,45 and bt709 tags
+  real writers (3D shot, scene, video effects, joined shots):
+  ffmpeg 6.1.1-3ubuntu5
+    shot3d: tv,bt709,bt709,bt709
+    scene: tv,bt709,bt709,bt709
+    fx: tv,bt709,bt709,bt709
+    joined: tv,bt709,bt709,bt709
+  ffmpeg n9.0.2-17-g2a571b6068-20260930
+    shot3d: tv,bt709,bt709,bt709
+    scene: tv,bt709,bt709,bt709
+    fx: tv,bt709,bt709,bt709
+    joined: tv,bt709,bt709,bt709
+
+9. Two real processes on one records folder, the first killed
+  killed before sending: purchases 1; second process: DELIVERED
+  killed after sending: purchases 1; second process: REFUSED runpod: an earlier
+    submit of this work got no answer
+  killed during the wait: purchases 1; second process: DELIVERED
+  killed before storing: purchases 1; second process: DELIVERED

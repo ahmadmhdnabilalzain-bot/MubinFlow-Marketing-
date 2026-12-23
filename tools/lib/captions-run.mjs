@@ -5,6 +5,7 @@
 // burned in at the safe zone of the frame. Each failure comes back in
 // words as `{ error }`; the film itself is never touched. Run under
 // tsx (the transcription wrapper is TypeScript).
+import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -60,7 +61,7 @@ const esc = (p) => p.replace(/\\/g, '\\\\').replace(/:/g, '\\:')
 export function burn({ film, audio, ass, out, png, at }) {
   const vf = `ass=filename='${esc(ass)}':fontsdir='${esc(FONTS_DIR)}'`;
   const r = run('ffmpeg', ['-y', '-v', 'error', '-i', film, '-i', audio,
-    '-map', '0:v:0', '-map', '1:a:0', '-vf', vf,
+    '-map', '0:v:0', '-map', '1:a:0', '-vf', chain(vf, END_709),
     // a voice-over shorter than the film is padded with silence, so
     // `-shortest` ends the file with the picture, never with the voice
     '-af', 'apad', '-c:v', 'libx264',

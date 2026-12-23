@@ -1,5 +1,6 @@
 // Delivery with an alpha channel: frames on disk in, a WebM (VP9) or a
 // ProRes 4444 file out, and a probe that says whether alpha survived.
+import { rgbTo709 } from '../../../tools/lib/rec709.mjs';
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import { run } from './media';
@@ -32,11 +33,13 @@ export function checkAlphaOut(kind: AlphaKind, out: string): void {
  * frames make the same file. */
 export function alphaCodecArgs(kind: AlphaKind): string[] {
   if (kind === 'webm-vp9') {
-    return ['-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p',
+    return ['-vf', rgbTo709('yuva420p'), '-c:v', 'libvpx-vp9',
+      '-pix_fmt', 'yuva420p',
       '-auto-alt-ref', '0', '-b:v', '0', '-crf', '24', '-threads', '4',
       '-row-mt', '0'];
   }
-  return ['-c:v', 'prores_ks', '-profile:v', '4444',
+  return ['-vf', rgbTo709('yuva444p10le'), '-c:v', 'prores_ks',
+    '-profile:v', '4444',
     '-pix_fmt', 'yuva444p10le', '-vendor', 'apl0', '-threads', '4'];
 }
 

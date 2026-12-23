@@ -1,5 +1,6 @@
 // Exports: PNG, JPG, MP4 (frames through ffmpeg) and an HTML embed.
 // `shoot` is given in: the browser page that paints one picture.
+import { rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -49,7 +50,8 @@ export async function marketingExportVideo(shoot: Shoot, raw:
       png);
   }
   await run(["-y", "-framerate", String(o.fps), "-i",
-    path.join(o.dir, "f%05d.png"), "-an", "-c:v", "libx264", "-pix_fmt",
+    path.join(o.dir, "f%05d.png"), "-an", "-vf", rgbTo709(), "-c:v",
+      "libx264", "-pix_fmt",
     "yuv420p", "-crf", "18", "-movflags", "+faststart", o.out]);
   return times.length;
 }

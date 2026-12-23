@@ -1,5 +1,6 @@
 // composition file in, MP4 out: validate, prepare, capture, encode,
 // mux the sound, measure the sound.
+import { chain, rgbTo709 } from '../../../tools/lib/rec709.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,6 +12,7 @@ import {
 import { type Loudness, measureLoudness, run } from './media';
 import { prepare } from './prepare';
 import { captureMissing, framesDir, release } from './resume';
+import { COLOUR_TAGS } from './scenes/encode';
 import { expandSoundEvents } from './sound/compose';
 import { openRenderer, type MarketingStudioRenderer } from './renderer';
 import { measureComposition, type MeasureOptions } from './measure';
@@ -41,18 +43,20 @@ export function readComposition(file: string, finished = false,
  * draft trades quality for speed. */
 function encoder(fps: number, out: string, draft: number | null,
   input = '-') {
-  const shrink = draft === null ? [] : ['-vf', `scale=trunc(iw*${draft}/2)*2:`
-    + `trunc(ih*${draft}/2)*2:flags=area`];
+  const shrink = draft === null ? '' : `scale=trunc(iw*${draft}/2)*2:`
+    + `trunc(ih*${draft}/2)*2:flags=area`;
   // threads and look-ahead are fixed: the same frames, the same file,
   // on any machine and under any load
   const fixed = ['-threads', '4', '-x264-params',
     'rc-lookahead=40:sync-lookahead=0'];
   const q = [...fixed, ...(draft !== null ? ['-preset', 'veryfast',
     '-crf', '30'] : ['-preset', 'medium', '-crf', '16'])];
+  const vf = chain(shrink, rgbTo709());
   return spawn('ffmpeg', ['-v', 'error', '-y', '-f',
     input === '-' ? 'image2pipe' : 'image2',
-    '-framerate', String(fps), '-i', input, ...shrink, '-c:v', 'libx264', ...q,
-    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out],
+    '-framerate', String(fps), '-i', input, '-vf', vf, '-c:v', 'libx264',
+    ...q, '-pix_fmt', 'yuv420p', ...COLOUR_TAGS,
+    '-movflags', '+faststart', out],
   { stdio: ['pipe', 'inherit', 'inherit'] });
 }
 

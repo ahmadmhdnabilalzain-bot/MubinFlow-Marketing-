@@ -95,8 +95,8 @@ type Stream = (frames: number[],
 function whole(file: string): boolean {
   if (!fs.existsSync(file)) return false;
   const b = fs.readFileSync(file);
-  // empty, or the blank blocks a crash leaves
-  if (b.length === 0 || b[0] === 0) return false;
+  // empty or a few bytes, or the blank blocks a crash leaves
+  if (b.length < 4 || b[0] === 0) return false;
   return b.readUInt32BE(0) !== 0x89504e47 || wholePng(b);
 }
 
