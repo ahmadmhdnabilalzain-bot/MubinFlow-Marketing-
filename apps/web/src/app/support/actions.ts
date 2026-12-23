@@ -24,6 +24,6 @@ export async function sendSupport(f: FormData) {
   const r = message === "" ? { ok: false as const, code: "bad-input" }
     : await fileSupport(seat?.client ? seat : null, seat?.client ?? null,
       { topic: text(f, "topic"), email: text(f, "email"),
-        order: text(f, "order"), message, lang });
+        order: text(f, "order"), message, lang, visitor: ip });
   redirect(r.ok ? "/support?r=ok" : `/support?e=${r.code}`);
 }

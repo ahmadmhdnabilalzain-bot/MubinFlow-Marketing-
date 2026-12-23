@@ -32,8 +32,9 @@ const cases = [
   { topic: "other" as const, message: "Please make an exception: I need "
     + "a third set of concepts." }];
 for (const c of cases) {
-  await marketingFileSupport(env, { client: CLIENT, email:
-    "owner@kestrel.example", lang: "en", ...c });
+  await marketingFileSupport({ ...env, limit: { hit: async () => 0 } }, {
+    client: CLIENT, email: "owner@kestrel.example", lang: "en",
+    visitor: "v-1", ...c });
 }
 // the stand-in seats cannot settle money or an exception
 const r = await marketingAnswerSupport(env, async (a) => ({ ok: true,
