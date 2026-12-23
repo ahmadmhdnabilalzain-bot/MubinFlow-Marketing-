@@ -115,7 +115,7 @@ card stays and changes its words.
 | Control | At rest | Hover or press | Done |
 |---|---|---|---|
 | Enter | outline, notched, arrow box | fills cream | reel spins |
-| Explore | outline, arrow box | not filmed close | film page |
+| Explore | outline, arrow box | phone: teal flash | film page |
 | Menu | two lines | pressed shade | panel, cross |
 | Poster | dim | brightens, "scroll" ring | film |
 | Play mark | red triangle | not filmed | not played |
@@ -199,3 +199,13 @@ tiny labels, a gate before anything, a reel below 60 frames a second.
   stills, facts and real quotes with their sources.
 - A small client: full-width stills with a title table and one action.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. Corrected
+or added: point 11 (on the phone a press on "Explore" flashes teal for a
+moment before the film page). Read at one picture every two to three
+seconds, the second desktop recording not opened; no close-ups, so loader,
+slice flicker and menu timings stand on the first reader's word.
+
+Unseen: the legal pages, trailers played, button hovers, the tablet.
+
