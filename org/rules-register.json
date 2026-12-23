@@ -29454,6 +29454,33 @@
    "kinds": "all"
   },
   {
+   "id": "L-5al",
+   "source": {
+    "ledger": "5al",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"stop gemini and let sonnet do the browser screen shots ",
+    "but they have to be really frequent\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Take the Gemini watch step out of the visitor tool and add ",
+    "a test that no file of the visitor tool calls a Google ",
+    "model."
+   ],
+   "also": [
+    "tools/visit-shots.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

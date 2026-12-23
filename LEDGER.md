@@ -4875,3 +4875,14 @@ The owner's words are in
   only". So the measure is the world's best agencies and studios, the
   UAE's among them. Craft and method come from anywhere; law, market,
   calendar and dialect stay the UAE's (4fq).
+- **5al** (2026-12-23) Owner, on the website study: "stop gemini and let
+  sonnet do the browser screen shots but they have to be really
+  frequent"; "i dont wanna pay that much for google api"; "save what it
+  recorded so far and let sonnet agent carry on". So no Google model
+  watches a website visit any more. The Sonnet worker cuts its own
+  60-a-second recording with `tools/visit-shots.mjs`: ten pictures a
+  second wherever anything moves, thirty for a hover, a click or a page
+  change; it opens every sheet and writes what it sees. Sound is drawn
+  and timed by code. The accounts already paid for stay in our store as
+  a help to find a moment, not as proof. This replaces 4or for websites;
+  client films keep 4or until the owner says otherwise.

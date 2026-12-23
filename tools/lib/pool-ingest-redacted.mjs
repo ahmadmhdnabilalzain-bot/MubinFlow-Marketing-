@@ -13,6 +13,12 @@ import { onlyRedacted } from "./pool-redaction.mjs";
 import { GENERATED_SOURCES, LEDGER, addRecord, changedFiles, generatedOf }
   from "./pool-ingest-check.mjs";
 
+/** The names being taken out, one a line: kept out of git. */
+export const NAMES = "lab/private/redacted-names.txt";
+const namesOf = (root) => fs.existsSync(path.join(root, NAMES))
+  ? fs.readFileSync(path.join(root, NAMES), "utf8").split("\n")
+    .map((l) => l.trim()).filter(Boolean) : [];
+
 function fileAt(root, since, rel) {
   try {
     return execFileSync("git", ["show", `${since}:${rel}`], { cwd: root,
@@ -21,7 +27,7 @@ function fileAt(root, since, rel) {
 }
 
 /** The pending files, their old and new bytes, and why any may not. */
-function sort(root, since, sources) {
+function sort(root, since, sources, names) {
   // the ledger and generated files enter by their own paths
   const todo = (changedFiles(root) ?? []).filter((f) =>
     f !== LEDGER && !generatedOf(root, f, sources));
@@ -33,8 +39,9 @@ function sort(root, since, sources) {
     now.set(rel, bytes);
     if (!old) lines.push(`${rel}: not in ${since}`);
     else if (old.equals(bytes) || !onlyRedacted(old.toString("utf8"),
-      bytes.toString("utf8"))) {
-      lines.push(`${rel}: changed by more than a redaction since ${since}`);
+      bytes.toString("utf8"), names)) {
+      lines.push(`${rel}: changed by more than a redaction since ${since}`
+        + ` (a name taken out is listed in ${NAMES})`);
     }
   }
   return { todo, was, now, lines };
@@ -46,7 +53,7 @@ export async function ingestRedacted(opts) {
   const { root, since } = opts;
   if (!since) throw new Error("name the commit before the redaction");
   const { todo, was, now, lines } = sort(root, since,
-    opts.sources ?? GENERATED_SOURCES);
+    opts.sources ?? GENERATED_SOURCES, opts.names ?? namesOf(root));
   if (lines.length) return { ok: false, lines, records: [] };
   if (!todo.length) return { ok: true, records: [],
     lines: ["redacted files: nothing is waiting"] };

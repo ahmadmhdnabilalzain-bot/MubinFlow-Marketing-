@@ -10,7 +10,6 @@ const at = (p) => new URL(p, import.meta.url).href;
 const G = await import(at('../../packages/brand-kit/src/geometry.ts'));
 const BKK = await import(at('../../packages/brand-kit/src/index.ts'));
 
-export const VOID = '#08080a';
 const VERSION = '1.0.0';
 const SIDE = 200;
 const half = (v) => Math.round(v * 2) / 2;
@@ -66,24 +65,30 @@ function wordmarks(en, ar) {
   }));
 }
 
-/** The mark above the name, near square so an avatar does not crop it. */
+// A square canvas. Everything sits inside the circle a round avatar
+// cuts, with clear space; the mark has one size whatever the name, and
+// the name is held by both a width and a height.
+const CANVAS = SIDE * 2, MARK = 0.42, GAP = 0.05;
+const NAME = { w: 0.66, h: 0.16 };
+
 function stacked(mark, word) {
-  const w = SIDE * 2, gap = w * 0.08;
-  const k = w / size(word).w, wh = size(word).h * k;
-  const m = size(mark), side = w - gap - wh;
-  const mk = side / Math.max(m.w, m.h);
-  const h = up(m.h * mk + gap + wh);
-  return { w, h, items: [...fit(mark, mk, (w - m.w * mk) / 2, 0),
-    ...fit(word, k, 0, m.h * mk + gap)] };
+  const m = size(mark), n = size(word);
+  const mk = CANVAS * MARK / Math.max(m.w, m.h);
+  const k = Math.min(CANVAS * NAME.w / n.w, CANVAS * NAME.h / n.h);
+  const gap = CANVAS * GAP;
+  const top = (CANVAS - (m.h * mk + gap + n.h * k)) / 2;
+  return { w: CANVAS, h: CANVAS, items: [
+    ...fit(mark, mk, (CANVAS - m.w * mk) / 2, top),
+    ...fit(word, k, (CANVAS - n.w * k) / 2, top + m.h * mk + gap)] };
 }
 
-/** 1200 x 630: the reversed lockup on the void. */
-function shareImage(id, paper) {
+/** 1200 x 630: the reversed lockup on the client's own dark colour. */
+function shareImage(id, paper, ground) {
   const items = BKK.layout(id, 'horizontal').items
     .map((i) => ({ cmds: i.cmds, hex: paper }));
   const s = size(items), k = Math.min(800 / s.w, 400 / s.h);
   return png(fit(items, k, (1200 - s.w * k) / 2, (630 - s.h * k) / 2),
-    1200, 630, 1200, 630, VOID);
+    1200, 630, 1200, 630, ground);
 }
 
 function stackedFiles(id, mark, words) {
@@ -104,7 +109,8 @@ export function deliveryFiles(identity, made) {
   const mark = partOf(id, 'mark', 'mark');
   const words = { en: partOf(id, 'horizontal', 'latin'),
     ar: partOf(id, 'arabic', 'arabic') };
-  const paper = id.palette.find((p) => p.id === id.paper).hex;
+  const hexOf = (c) => id.palette.find((p) => p.id === c).hex;
+  const paper = hexOf(id.paper);
   const wm = wordmarks(words.en, words.ar);
   const files = [
     { path: 'logo/mark-only.svg', bytes: tightMark(mark) },
@@ -113,7 +119,8 @@ export function deliveryFiles(identity, made) {
     { path: 'logo/wordmark-en.svg', bytes: wm.en },
     { path: 'logo/wordmark-ar.svg', bytes: wm.ar },
     ...stackedFiles(id, mark, words),
-    { path: 'logo/og-image.png', bytes: shareImage(id, paper) }];
+    { path: 'logo/og-image.png', bytes: shareImage(id, paper,
+      hexOf(id.ink)) }];
   return [...files, manifest(id.slug, [...made, ...files])];
 }
 

@@ -178,10 +178,10 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
   try { cfg = await p.config(client, order); } catch (x) {
     // a failed read of the order never stops the other jobs of the client
     await e.records.put("schedule-config-fault", `${client}/${order}`,
-      { at, why: String((x as Error).message).slice(0, 200) });
+      { at, why: String((x as Error).message) });
     await fileMatter(e, `${client}/${order}/config`, { client, order,
       kind: "schedule-config-fault", at, reasons: [
-        String((x as Error).message).slice(0, 200)] });
+        String((x as Error).message)] });
     return { job, slot: "config", state: "retrying" };
   }
   await clearMatter(e, `${client}/${order}/config`);
@@ -210,7 +210,7 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     if (waiting !== "link") await report(r);
   } catch (x) {
     s.failures[s.step] = (s.failures[s.step] ?? 0) + 1;
-    s.held[s.step] = [String((x as Error).message).slice(0, 200)];
+    s.held[s.step] = [String((x as Error).message)];
     if (s.failures[s.step]! === MAX_TRIES) {
       await tell(r, `gave-up/${s.step}`, say.held(order,
         "we could not finish this step"));

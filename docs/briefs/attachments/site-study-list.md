@@ -85,9 +85,24 @@ first studies told WHAT is there; they must also tell HOW it behaves.
 - A lane is not finished, and its session is not closed, before its
   files are in the store and have been opened again from there.
 
+## Where first studies went wrong
+
+- Hover, press and close are looked at thirty pictures a second, close
+  up (`tools/visit-shots.mjs --rate 30 --crop`): a single still shows
+  "nothing changes" where a glow spreads for a third of a second.
+- Every item of a carousel, menu or row of links is opened or named.
+- Type size is measured on the letters, not guessed from line spacing.
+- The first screen is filmed for 20 seconds with nobody touching it: its
+  idle loop is described and timed.
+- "Does it by itself", "never goes back", "dropped on the phone": said
+  only when the recording shows it, tried twice and in both directions.
+- After `keep`, open each stored file: it is what its name says, and no
+  two files have the same sum.
+
 ## Second look
 
-Someone who did not write the study watches the recording from start to
-end with the study beside it and lists what is missing or wrong. The
-site is visited again for whatever the recording does not show. Only
+Someone who did not write the study opens every sheet of the recording
+(`tools/visit-shots.mjs`), start to end, with the study beside it, and
+lists what is missing or wrong. The site is visited again for whatever
+the recording does not show. Only
 then is `studied` set in `org/sector-bar.json`.

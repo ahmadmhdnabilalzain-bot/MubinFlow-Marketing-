@@ -5,8 +5,8 @@
 // sheet in both languages, with every one of its own checks; to these
 // the stamps are added. Nothing is paid for here.
 import './logo-tsx.mjs';
-import { shapesOf } from './logo-svg.mjs';
-import { LIB } from './logo-lib.mjs';
+import { colourRows, colourSheet, kitInks, markColours, markShapes } from
+  './logo-pantone.mjs';
 import { stampFiles } from './logo-stamp.mjs';
 import { extraFiles } from './logo-extras.mjs';
 import { deliveryFiles } from './logo-kit-files.mjs';
@@ -36,18 +36,8 @@ export function fitIdentity(route, sheet) {
 
 const norm = (h) => h.toLowerCase();
 
-/** The identity of a route and the sheet's names. */
-const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
-  .reduce((n, v, k) => n + v * [0.2126, 0.7152, 0.0722][k], 0);
 
-/** The kit sets dark ink on a light paper whatever the route's own
- * ground: a route on a dark ground gives the kit its two the other
- * way round, and its reversed lockups carry the dark look. */
-export function kitInks(p) {
-  const [dark, light] = lum(p.ink) <= lum(p.ground)
-    ? [p.ink, p.ground] : [p.ground, p.ink];
-  return { ...p, ink: dark, ground: light };
-}
+export { kitInks };
 
 export function identityOf(route, sheet) {
   const p = kitInks(route.palette);
@@ -60,12 +50,7 @@ export function identityOf(route, sheet) {
     idOf[norm(hex)] = id;
     palette.push({ id, name: id, hex: norm(hex), role });
   }
-  const logo = LIB.marketingLogo(route.mark);
-  const roleCount = LIB.marketingLogoRoles(logo).length;
-  const set = [p.primary, p.secondary, p.accent];
-  const colours = Array.from({ length: roleCount }, (_, i) =>
-    i === roleCount - 1 ? p.ink : set[i % set.length]);
-  const drawn = shapesOf(logo.draw(colours, sheet.tradeName.en));
+  const { logo, drawn } = markShapes(route, sheet.tradeName.en);
   // a mark may shade its colours: every fill it uses is a palette colour
   for (const s of drawn) {
     if (idOf[norm(s.fill)]) continue;
@@ -115,7 +100,9 @@ export async function makeKit(route, sheet, pictures = {}) {
   const files = [...kit.files.map((f) => ({ path: f.path, bytes: f.bytes })),
     ...stamps, ...logo, ...extraFiles(identity),
     ...deliveryFiles(identity, logo),
-    { path: 'logo/route-lockup.svg', bytes: Buffer.from(route.svg) }];
+    { path: 'logo/route-lockup.svg', bytes: Buffer.from(route.svg) },
+    { path: 'logo/print-colours.txt', bytes: Buffer.from(colourSheet(
+      colourRows(markColours(route, sheet.tradeName.en), route.spec))) }];
   // the card bans (LEDGER 4tb): every face of every card, every fault
   // ... and the digital card pages and email signatures (ruling 1)
   const ds = KIT.parseSheet(sheet), store = !!ds.store;
