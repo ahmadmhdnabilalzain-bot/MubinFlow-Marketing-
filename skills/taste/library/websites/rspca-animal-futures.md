@@ -4,14 +4,16 @@
 - Kind: a one-page game about five possible futures for animals
 - Business and audience: an animal charity; young people and the public
 - Source: the owner's list; maker Unseen Studio (found by search)
-- Seen: 2026-12-23, RTX 4090: desktop 1920 CSS px wide, phone 390,
-  tablet (title only so far)
+- Seen: 2026-12-23, RTX 4090: desktop 1920 and 1280 CSS px wide, phone
+  390, tablet 768 and 1024 (to the world view)
 - Sector: climate, sustainability and non-profit
 
 Times are from each recording's clock. Store folder
 `rspca-animal-futures/`: A `-desktop.mp4` (main walk), P `-phone.mp4`,
-C `...study-f-...-return-desktop.mp4`, T `...return-tablet.mp4`.
-Videos are 2560 wide for 1920 CSS px; sizes below are CSS px.
+C `...study-f-...-return-desktop.mp4`, T `...return-tablet.mp4`, and
+from the third visit D `...r21-...-v2-desktop.mp4` and E
+`...r21-...-v2-tablet.mp4`. A, C are 2560 wide for 1920 CSS px, D for
+1280; sizes below are CSS px.
 
 ## 1. Page list
 
@@ -62,7 +64,9 @@ into the clouds (1.2 s), then down onto the view. About 3 s, eased.
 **Companion** (A 44.2 on). The scene dims to blue. Heading letters drop
 in one at a time (0.7 s). Three card backs rise and turn over one after
 another to Ginger (fox, wildlife), Queenie (cow, farm), Max (dog, pet).
-The scene behind holds still until a choice.
+The scene behind holds still until a choice. On E one card shows at a
+time and a swipe slides the next one in (about 1.9 s, E 21.0 to 22.9),
+with a round arrow at each side that has a card.
 
 **Flight** (A 161.0 to 162.6, P 21.0 to 22.0). The cards fade, the
 camera flies forward over the three backs to the island, corner
@@ -76,7 +80,10 @@ in the middle over soft rings of cloud; words under it. The pointer
 does not turn or tilt the island. Small things move alone. Left alone,
 the lobby turns to the next world about every 16 s (starts A 163.9,
 179.5, 195.6, 211.6, 227.6; no click or drag), and the happiness count
-rises by one with each turn (A 163.6, 211.6).
+rises by one with each turn (A 163.6, 211.6). On D the turns fall
+exactly 16.0 s apart (65.2, 81.2, 97.3, 113.3, 129.3), pointer moving
+or not. A drag across the island and one up it, then the Right and Left
+keys (D 114 to 128), turn and tilt nothing.
 
 **World view** (A 232.7 to 234.8, P 31.3 to 34). Words fade (0.3 s),
 the island slides left and grows (1.2 s), a text column comes in from
@@ -92,10 +99,20 @@ links, arrows to the other two hotspots and its own small hold disc (C
 animals peek in from the lower corners, and the island changes before
 the visitor (see 10). "Well done!" rises over it.
 
+**Tablet** (E, 768 wide). Laid out as the phone in the world view:
+island on top, three "!" pins, "what happened?" centred below, "read
+more", the hold button in a blue foot bar, and "back to lobby" between
+arrows at the top. The companion speaks over a dark blue sheet, "tap to
+continue", and the red line fills in about 9.5 s and closes it by itself
+(E 52.3 to 62.3). The lobby shows logo, share and two buttons on top,
+island, chip, name, "explore this world" between arrows, five dashes,
+companion bottom left and two counts bottom right.
+
 ## 4. Models and scenes
 
-- Six model files, 10.8 MB desktop, 5.9 MB phone (the writer's
-  figures; not checkable on a recording).
+- Six model files, measured by the visit tool: about 10.6 MB desktop
+  (five worlds 1.4 to 2.9 MB each, the title scene 0.5 MB), 5.7 MB
+  phone, and one 29 KB environment texture.
 - Each island is a hexagon-edged slab about 60 per cent of the screen
   high, crowded with low-poly buildings, trees, vehicles and people,
   each with one tall centre piece.
@@ -187,6 +204,7 @@ itself after about 10 s (A 166.8 to 177.3, 235.7 to 246; P 34.8 to
 | quiz to heal | cut to the island, animals peek in | 1 |
 | island heals | old parts sink, new grow | 2 |
 | reward cards | three backs rise and turn over | 1.5 |
+| world back to lobby | column out, island centres, name rises | 2.3 |
 
 Between worlds (A 211.6 to 213.5): words fade (0.6 s); the island rolls
 over on a horizontal axis, edge on at the middle, the new one on its
@@ -202,26 +220,38 @@ desert's near half is fields. The chip then reads 60 per cent.
 
 | element | at rest | on pointer | pressed or done |
 | --- | --- | --- | --- |
+| begin, explore | blue with lip | rises 1 to 2 px | no sunk look; |
+| | | | fades in 0.4 s |
 | enter without | small white | hand cursor, no | title fades in |
-| audio (C 32.3) | text | other change | 0.4 s |
+| audio | text | other change | 0.4 s |
+| round arrows | white disc | disc +6%, triangle | world turns |
+| | | leaves, returns | |
+| | | in 0.4 s | |
+| share, cards, | with lip | rises 1 to 2 px | sheet opens |
+| settings button | | | card grows out |
+| read more | square, words | hand; the square | panel opens |
+| | | a touch bigger | |
+| back to lobby | faint box | box lighter, 0.2 s | column fades |
 | card before a choice | flat | lifts, white glow | |
-| companion card | upright | +6%, white glow, 0.3 s | others |
-| | | | tuck behind, 0.4 s |
+| companion card | upright | +6%, white glow, | others tuck |
+| | | 0.3 s | behind, 0.4 s |
 | continue | grey, off | | turns orange |
-| hotspot tag | cream, red "!" | line reads | green tick, |
-| | "0% explored" | "learn more" | "100%" |
+| hotspot tag | cream, red "!" | "0% explored" | green tick, |
+| | | rolls up to "learn | "100%" |
+| | | more", 0.2 s | |
 | hold to heal | blue disc | | grows to fill |
 | quiz answer | pale blue card | | tilts, a white |
 | | | | disc fills it |
-| settings button | blue with lip | | card grows out |
 
 Before a choice, whichever card is under the pointer lifts and glows
 while "continue" stays grey (A 134.9 to 142). After the click the
 chosen card does not react to the pointer. A chosen card's deck of the
 other two shows behind it, with "change selection".
-Cursor: system arrow, hand on clickable things. Hover of
-begin, explore, arrows and the top buttons was not held long enough on
-any recording to say; see "Where this stands".
+Cursor: system arrow, hand on clickable things. The hover rows come
+from D: 3.6 (begin), 8.5 (text link), 69.9 (explore), 77.4 and 85.1
+(arrows), 93.2 to 109.4 (top buttons), 154.9 (read more), 159.5 (tag),
+169.0 (back to lobby). A held press on explore (0.9 s, D 134) shows no
+pressed look. Escape leaves the world view open.
 
 ## 12. Play
 
@@ -236,7 +266,8 @@ real hold: the disc widens to the full screen over about 1.5 s of
 holding (P 52.8 to 54.2), then a blue sheet wipes up into the quiz.
 Desktop: the answer card tilts and a white disc fills it in about 3 s
 of holding (C 213 to 216), then "continue" lights.
-Drag and keys: not yet tried on a recording.
+Drag and the arrow keys do nothing in the lobby (see 3). Opening a world
+and going back sets its chip to 20 per cent (D 177).
 
 ## 13. Pictures and film
 
@@ -256,6 +287,10 @@ noise up to 14 kHz while each world is on screen. What instrument or
 place it is, is unseen: nobody listened. C clicks "enter without audio"
 at 32.8: sound had already begun at 31.75, as the pointer first moved,
 and carries on at the same -41 dB; Sounds reads ON later (C 98).
+D does the same: sound from 12.6, the click on the link at 13.4. So
+"enter without audio" does not give a silent visit on these runs. On D a
+short tick comes about 1 s before each turn (64, 80, 96, 112, 128) and a
+chime with it. E has sound from 0.4.
 
 ## 15. Words
 
@@ -292,10 +327,13 @@ out as the desktop in one column.
 
 ## 18. Speed
 
-First picture about 1.3 s and load 3.5 to 4.4 s; 15.3 MB desktop, 10.2
-MB phone (the writer's figures). Story starts at about 5 s on tablet,
-the title is ready by 20 s with the story left to run; "skip" shortens
-it. Frame rate not yet read.
+The third visit measured 14.9 MB and 139 requests on desktop (data 11.4,
+images 2.1, script 1.0, fonts 0.3) and 10.0 MB on phone; first picture
+0.4 s and load 1.0 s on desktop, 0.2 and 0.7 on phone, from a warm, fast
+line. Earlier figures were 1.3 s and 3.5 to 4.4 s. Frame rate 50 on
+desktop and 56 on the phone size, on an RTX 4090, so no promise for a
+weak device. Story starts at about 5 s on tablet, the title is ready by
+20 s with the story left to run; "skip" shortens it.
 
 ## 19. The owner's words
 
@@ -335,26 +373,35 @@ that scale in from the ground for the change, masked letter reveals,
 quiz data in a list. The client supplies the facts, the choices and
 the action. No scene here is to be copied.
 
-## Where this stands
+## Second look
 
-Second look by check-12, 2026-12-23; a third by r21. Not marked
-`studied`. r21 opened the main walk and the phone walk again, all 151
-sheets, and added the lobby's own turning, the hover before a choice,
-and the bubble times.
+By check-12 and then r21, 2026-12-23. The lead sets `studied`.
 
-Sheets seen of made, counted by `tools/sheets-seen.mjs` (which takes
-no sheet opened with more than eight others): main walk desktop 130
-of 130 and phone 21 of 21, ten a second, and both sound pictures;
-return desktop 14 of 14 and tablet 2 of 2, one a second. Close-ups:
-only part of them opened.
+- Sheets seen of made, main walk: desktop 130 of 130 and phone 21 of 21
+  sheets, ten a second, with both sound pictures.
+- Sheets of the second visit: desktop 14 of 14 and tablet 2 of 2, one a
+  second.
+- Sheets of the third visit: desktop 88 of 88 and tablet 31 of 31, ten a
+  second, with both sound pictures.
 
-Corrected: the healing does change one island (the earlier text said no
-morph was seen); hover, flip, hold, panels, settings, dashboard, share,
-rewards, not-found and timings.
+Counted by the rule of `tools/sheets-seen.mjs` (no sheet opened with
+more than eight others); this session's record is past Node's string
+limit, so the tool's own counting functions read it line by line. Hover
+and press states were read from close-ups of single frames.
 
-Still open: tablet beyond the title; drag and keys; hover and pressed
-states of begin, explore, arrows and top buttons; whether "enter
-without audio" is silent; frame rate; the kind of sound; type and
-libraries read from the page.
+Corrected on the third look: the earlier "letters scramble" on explore
+was the pointer covering a letter; the healing does change one island;
+hover, flip, hold, panels, settings, dashboard, share, rewards,
+not-found and timings.
 
-Next step: one visit for those points, then `site-study-pass`.
+Unseen:
+
+- Tablet quiz, heal, hotspot panel, dashboard, share and settings: the
+  tablet visit ended at the world view to keep the rented machine short.
+  Each is described from desktop.
+- The kind of sound and the words of any voice: nobody listened and no
+  model watched; only levels and the spectrum picture were read.
+- Font and library names from the page's own files: a plain fetch
+  answered 403 and no way round it was taken. The names in 7 are the
+  earlier writer's.
+- Keyboard focus ring: Tab was not part of the visit.
