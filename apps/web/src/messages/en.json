@@ -741,7 +741,14 @@
       "arabic": "Arabic",
       "save": "Save my words",
       "oneEach": "One on each line.",
-      "editFailed": "Not saved:"
+      "editFailed": "Not saved:",
+      "editWhy": {
+        "claim": "A claim we cannot make, or a word you told us never to use.",
+        "length": "Check the lengths and how many lines each box has.",
+        "made": "The campaign is already made, so the words stay.",
+        "busy": "We could not check the words just now. Please try again.",
+        "other": "Please check the words and try again."
+      }
     },
     "chat": {
       "title": "Your website: let us talk it through",

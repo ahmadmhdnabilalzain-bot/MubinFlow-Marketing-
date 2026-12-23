@@ -99,7 +99,7 @@ describe("Google Ads on the host", () => {
     const writer = ports.writers.google!;
     // nothing is built without a page to send people to, or words
     expect(await writer.build(CLIENT, "o1", PLAN, AD())).toMatchObject({
-      ok: false, mend: "words" });
+      ok: false, mend: "site" });
     await intake(h);
     expect(await writer.build(CLIENT, "o1", PLAN, []))
       .toMatchObject({ ok: false });

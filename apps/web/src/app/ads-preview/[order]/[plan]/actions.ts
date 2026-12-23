@@ -60,6 +60,16 @@ export async function approveBudget(f: FormData) {
     totalAed: Number(text(f, "total")) }));
 }
 
+/** Which of our own sentences says why the words were not taken. */
+function editReason(why: string) {
+  if (/claim|never/.test(why)) return "claim";
+  if (/headlines|descriptions|keywords|long|characters/.test(why)) {
+    return "length";
+  }
+  if (/already made/.test(why)) return "made";
+  return /could not be checked/.test(why) ? "busy" : "other";
+}
+
 const lines = (f: FormData, k: string) => text(f, k).split(/\r?\n/)
   .map((x) => x.trim()).filter(Boolean);
 
@@ -82,7 +92,7 @@ export async function editAd(f: FormData) {
       descriptions: lines(f, "descriptions") } } : {}) })
     : { ok: false as const, why: "" };
   redirect(here + (r.ok ? "?r=edited"
-    : `?e=edit&why=${encodeURIComponent(r.why)}`));
+    : `?e=edit&why=${editReason(r.why)}`));
 }
 
 /** What the client says happened: counted by the comment watch. */

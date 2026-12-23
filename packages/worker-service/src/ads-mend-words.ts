@@ -55,3 +55,11 @@ export function notStartedWords(x: AdsPlatform): Words {
     + "We are trying again, and our team has been told.";
   return { en, ar: en };
 }
+
+/** A share changed after another platform started: not started. */
+export function heldBackWords(x: AdsPlatform): Words {
+  const en = `${PLATFORM_NAMES[x].en}: you changed your budget after your `
+    + "other ads had started, so we did not start this one. Our team will "
+    + "arrange it with you.";
+  return { en, ar: en };
+}

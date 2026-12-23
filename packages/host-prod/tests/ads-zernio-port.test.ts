@@ -8,7 +8,7 @@ import { zernioCampaignPort, type ZernioPortDeps }
   from "../src/ads-zernio-port";
 
 const C = "demo-bakery";
-const FORM = { order: "o1", client: C, goal: "enquiries",
+const FORM = { order: "o1", client: C, goal: "visits",
   emirates: ["dubai"], languages: ["english"], platforms: [],
   savedAt: "2026-12-01T00:00:00Z", package: { tier: null, price: null },
   adBudget: { monthlyAed: 3000, paidTo: "platforms" } } as never;
@@ -83,7 +83,7 @@ describe("what is refused", () => {
   it("names what the client can mend and sends nothing", async () => {
     for (const [o, mend] of [[{ currency: "USD" }, "currency"],
       [{ zone: "Europe/London" }, "timezone"],
-      [{ site: false }, "words"]] as const) {
+      [{ site: false }, "site"]] as const) {
       const w = world(o);
       expect(await build(w)).toMatchObject({ ok: false, mend });
       expect(w.sent).toHaveLength(0);

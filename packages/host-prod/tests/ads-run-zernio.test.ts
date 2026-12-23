@@ -258,7 +258,8 @@ describe("the month's totals of a built campaign", () => {
         retired: [{ platform: "meta", campaignId: "camp-1" }],
         plan: { startDate: "2026-11-01" }, linked: [] } as never) });
       expect(await door.totals(C, O, "meta", "2026-11-01", "2026-11-02"))
-        .toEqual({ spendAed: 20, results: 4, clicks: 12 });
-      expect(new Set(read)).toEqual(new Set(["camp-1", "camp-2"]));
+        .toEqual({ spendAed: 10, results: 2, clicks: 6 });
+      // a retired campaign never ran: nothing is asked of it
+      expect(new Set(read)).toEqual(new Set(["camp-2"]));
     });
 });

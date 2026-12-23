@@ -5,7 +5,7 @@
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
 import { createHash } from "node:crypto";
-import { mendWords } from "./ads-mend-words";
+import { heldBackWords, mendWords } from "./ads-mend-words";
 import { clearMatter, fileMatter, TEAM_MATTERS } from "./team-matter";
 import { adWordsWhy } from "./ads-words-gate";
 import { recordStops } from "./stops";
@@ -112,8 +112,11 @@ async function plan(r: AdsRun): Promise<Go> {
   const made = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at, no);
   const old = r.s.plan;
   if (!old) { r.s.plan = made; r.s.planNo = no; return "next"; }
-  if (shape(old) === shape(made)
-    || Object.keys(r.s.launched).length > 0) return "next";
+  if (shape(old) === shape(made)) return "next";
+  if (Object.keys(r.s.launched).length > 0) {
+    await holdBack(r, old, made);
+    return "next";
+  }
   const next = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at,
     no + 1);
   const same = (x: AdsPlatform) => {
@@ -144,6 +147,30 @@ async function plan(r: AdsRun): Promise<Go> {
   r.s.plan = next; r.s.planNo = no + 1;
   replanned(r.s, r.at);
   return "next";
+}
+
+/** With a platform already started, one not yet started whose share
+ * the client has since changed or dropped is not started on the old
+ * sum: it leaves the plan, and the client and the team are told. */
+async function holdBack(r: AdsRun, old: AdsPlan, now: AdsPlan) {
+  const off = old.platforms.filter((a) => {
+    const b = now.platforms.find((p) => p.platform === a.platform);
+    return !r.s.launched[a.platform] && (!b || b.dailyAed !== a.dailyAed
+      || b.totalAed !== a.totalAed || b.adAccountId !== a.adAccountId);
+  });
+  for (const x of off) {
+    const built = r.s.built[x.platform];
+    if (built) await retire(r, built.campaignId);
+    delete r.s.built[x.platform];
+    delete r.s.held[x.platform];
+    const words = heldBackWords(x.platform);
+    await tell(r, `held-back/${old.id}/${x.platform}`, words);
+    await fileMatter(r.e, `${r.client}/${r.order}/ads-${x.platform}/held`,
+      { client: r.client, order: r.order, kind: "ads-held", at: r.at,
+        reasons: [words.en] });
+  }
+  r.s.plan = { ...old, platforms: old.platforms.filter((p) =>
+    !off.includes(p)) };
 }
 
 /** The client's acts, each taken once. An act of another client's

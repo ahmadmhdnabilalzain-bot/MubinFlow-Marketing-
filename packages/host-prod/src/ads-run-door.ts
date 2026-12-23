@@ -85,8 +85,8 @@ export function zernioRunDoor(z: ZernioRun, o: {
     // From then on: only the campaigns of this order.
     totals: async (client, order, x, from, to) => {
       const s = await o.state(client, order);
-      const ids = [s?.built[x]?.campaignId, ...(s?.retired ?? [])
-        .filter((r) => r.platform === x).map((r) => r.campaignId)]
+      // a retired campaign never ran: it has no figures to ask for
+      const ids = [s?.built[x]?.campaignId]
         .filter((id): id is string => !!id);
       if (s?.plan && from >= s.plan.startDate && ids.length) {
         return own(z, ids, from, to);

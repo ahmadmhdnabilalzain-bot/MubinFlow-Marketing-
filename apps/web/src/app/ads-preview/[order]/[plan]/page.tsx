@@ -21,6 +21,8 @@ const said = (r: string | undefined) => SAID.find((x) => x === r);
 /** The ads plan the client signs in to open (LEDGER 4un, 4ry): the
  * budget, each ad in English and in Arabic, and the buttons. It is the
  * client's own budget paid to the platforms; no fee of ours is shown. */
+const EDIT_WHY = ["claim", "length", "made", "busy", "other"] as const;
+
 export default async function AdsPreview({ params, searchParams }: {
   params: Promise<{ order: string; plan: string }>;
   searchParams: Promise<{ r?: string; e?: string; why?: string }> }) {
@@ -42,7 +44,7 @@ export default async function AdsPreview({ params, searchParams }: {
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
     {q.e === "edit" ? <p role="alert" data-testid="edit-failed"
       className={`${SM} rounded-xl border p-3`}>{t("editFailed")}{" "}
-      <bdi>{q.why}</bdi></p> : q.e
+      {t(`editWhy.${EDIT_WHY.find((x) => x === q.why) ?? "other"}`)}</p> : q.e
       ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
       {q.e === "card" ? refusal("card-number-refused")
         : t(q.e === "role" ? "refused" : q.e === "too-long" ? "tooLong"

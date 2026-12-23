@@ -83,8 +83,8 @@ async function partsOf(d: ZernioPortDeps, client: string,
   const fits = c.media && (c.platform !== "tiktok"
     || c.media.kind === "video") && (c.platform !== "pinterest"
     || c.media.kind === "image");
-  if (needsFile && !fits) return { mend: "media" as const, why: `${c.platform} needs your own `
-    + `${needsFile} and none is stored` };
+  if (needsFile && !fits) return { mend: "media" as const,
+    why: `${c.platform} needs your own ${needsFile} and none is stored` };
   if ((goal === "traffic" || c.platform === "meta") && !b.site) {
     return { mend: "site" as const,
       why: "there is no website address to send people to" };
@@ -137,20 +137,21 @@ const UNKNOWN = "outcome unknown: the create got no clear answer";
  * an unclear answer keeps the order locked to the same one, which is
  * sent again as it was and answered with the same job. */
 async function create(d: ZernioPortDeps, at: string, ref: string,
-  body: object, share: () => Promise<object | undefined>):
+  body: object, file: string, share: () => Promise<object | undefined>):
 Promise<{ id: string } | { why: string; mend?: AdsMend; retry?: true }> {
-  const hash = createHash("sha256").update(JSON.stringify(body))
+  // the file counts by its own name, never by an address of it
+  const hash = createHash("sha256").update(JSON.stringify([body, file]))
     .digest("hex");
   const held = await d.records.get<{ hash: string; sent?: object }>(SENT,
     at);
   if (held?.hash && held.hash !== hash) return { why: UNKNOWN,
     mend: "unknown" };
-  const file = held?.sent ?? await share();
-  if (!file) return { why: "the picture could not be shared",
+  const address = held?.sent ?? await share();
+  if (!address) return { why: "the picture could not be shared",
     retry: true };
-  await d.records.put(SENT, at, { hash, sent: file });
+  await d.records.put(SENT, at, { hash, sent: address });
   const r = await post(d, `ad-accounts/${encodeURIComponent(ref)}/ads`,
-    hash, { ...body, ...file });
+    hash, { ...body, ...address });
   if (r.status === 429) {
     await d.records.put(SENT, at, { hash: "" });
     return { why: "the platform asked us to wait", retry: true };
@@ -205,7 +206,7 @@ Promise<AdsBuildAnswer> {
       .digest("hex").substring(0, 8)}`,
     budgetAmount: p.dailyAed, budgetType: "daily", status: "PAUSED",
     countries: ["AE"], startDate: `${p.startDate}T00:00:00+04:00`,
-    endDate: `${endDate}T23:59:59+04:00` }, async () => {
+    endDate: `${endDate}T23:59:59+04:00` }, made.file ?? "", async () => {
     if (!made.file) return {};
     const url = await d.address(client, made.file);
     if (!url) return undefined;
