@@ -157,7 +157,7 @@ async function switchOver(i: LiveInput, m: Made, formServer?: string) {
     { backup: Backup; record: BackupRecord };
   // a release of ours whose answer was lost is not what to go back to
   if (i.state.pages && backup.liveMark === i.state.pages.mark) {
-    backup.seenRef = backup.liveRef;
+    backup.seenRef = backup.liveRef ?? "";
     backup.liveRef = i.state.pages.before;
   }
   backup.mark = i.tools.random();

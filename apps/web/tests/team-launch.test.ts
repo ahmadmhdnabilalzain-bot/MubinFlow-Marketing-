@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { marketingClientLine } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { askRetry, launchHeld } from "../src/server/team-launch-node";
 
@@ -26,5 +27,15 @@ describe("trying a held launch again", () => {
   it("is not offered before the third failure", () => {
     const w = orders({ failed: { n: 2 } });
     expect(launchHeld("demo", "J-1", w.env)).toBe(false);
+  });
+});
+
+// A new client sentence is shown in English until its Arabic is reviewed.
+describe("the new words on the client's card", () => {
+  it("read as English in Arabic too", () => {
+    for (const k of ["waits-nothing", "waits-held", "waits-not-restored"]) {
+      const line = marketingClientLine(`host-access.${k}`, {});
+      expect(line.ar, k).toBe(line.en);
+    }
   });
 });

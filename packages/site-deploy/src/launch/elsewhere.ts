@@ -133,12 +133,13 @@ export async function goLiveElsewhere(i: ElsewhereInput):
   if (no) return no;
   if (!redirectsOf(i.site.files)) return stop("nothing-changed", "the "
     + "build's redirects cannot be written for this host", "second-route");
-  const forms = formActions(i.site.files).length
-    ? await formServerFaults(i.options.http, url,
-      formActions(i.site.files)) : [];
-  if (forms.length) return stop("not-connected", forms.join("; "));
   const copy = await i.receive(i.site.files);
   if (!copy.ok) return stop("not-connected", copy.message, "triage");
+  // the receiver must answer at the addresses the copy posts to
+  const forms = formActions(copy.files);
+  const faults = forms.length
+    ? await formServerFaults(i.options.http, url, forms) : [];
+  if (faults.length) return stop("not-connected", faults.join("; "));
   await firstCopy(i);
   const done = await switchOver(i, copy.files, fingerprint);
   const bad = resultOf(done);
