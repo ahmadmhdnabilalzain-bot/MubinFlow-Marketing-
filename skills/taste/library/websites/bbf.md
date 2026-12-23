@@ -11,13 +11,15 @@
   drawn at 2560 x 1440 and recorded at 60 frames a second; phone 390 x
   844; tablet 768 x 1024 (one picture). Sizes are page pixels at 1920 wide
 - Store: kept bbf (bbf-desktop.mp4, bbf-phone.mp4, bbf-frames.tar).
-  Times "t" are on the desktop recording's clock
+  Times "t" are on the desktop recording's clock. Two more desktop
+  walks, ...rec-041 ("w") and ...rec-052 ("w2"), and rec-067 (phone)
 
 ## 1. Page list
 
-- Home; projects (list with filter and search); a project page (one
-  opened); services; about us; magazine (grid with year filter); careers;
-  contacts; a designed not-found page. All visited.
+- Home; projects (list with filter and search); project pages (two
+  opened); services; about us; magazine (grid with year filter at the
+  left and page numbers 1 to 12 at the foot); careers; contacts; a
+  designed not-found page. All visited.
 - An article page: the card was clicked and the list stayed; not seen.
 - Terms and privacy are in the footer and were not opened (the guessed
   address for privacy gave the not-found page).
@@ -29,6 +31,10 @@
   2.4 s).
 - The film appears at t 3.25 with "future." beside two white dots for
   about 0.6 s. A small cookie card sits bottom right.
+- The two dots then leave the middle, rise to the top centre and
+  stretch into the "contact us" pill, its words arriving last (w 3.6
+  to 4.5). The loader hands over to the header: nothing is thrown away.
+  The tagline fades in at the foot meanwhile (w 3.9 to 4.1).
 - One can scroll from about 3 s. No start button, no sound switch.
 
 ## 3. Shot list
@@ -88,8 +94,10 @@ Text blocks sit off-centre against one large picture.
 
 - Closed: the word "menu". Opening (t 169 to 170): a white panel, 32 %
   of the width, slides from the right in about 0.4 s; six links step in
-  one after another, settled by about 0.9 s. The page behind dims while
-  its film keeps playing. Top of panel: en, gr, ru, and "close".
+  one after another, settled by about 0.9 s. On a second take (w2 8.33
+  to 8.70) the whole opening took under 0.4 s, the links fading in on a
+  slant and straightening. The page behind dims while its film keeps
+  playing. Top of panel: en, gr, ru, and "close".
 - Hover on an item: a colon appears before it.
 - The header stays on every page; over white the pill turns to a thin
   outline. On the list page "search projects" joins the header.
@@ -116,8 +124,9 @@ System cursor only.
 
 ## 12. Play
 
-The project hero slides between projects by itself, about every 5 to 9 s,
-with a 0.5 s wipe; four dots show the place. Cards carry two dots, a
+The hero of the project list ("our projects", a name and city at bottom
+left, "discover", four dots) slides between projects by itself, about
+every 5 to 9 s, with a 0.5 s wipe. Cards carry two dots, a
 second medium each; switching them was not tried. The list has a filter
 and a search field (not used). Nothing to drag or turn.
 
@@ -143,10 +152,13 @@ long description, interiors.
 ## 16. How it sells
 
 - Offer: homes by project, each with status (sold out, price on request
-  or a starting price) and city, on the list itself.
+  or a starting price, from about half a million to 1.6 million euros)
+  and city, on the list itself. Filter words above it: all, residential,
+  commercial, master-plan developments.
 - Proof: years, staff, units managed, team sizes; named design studio.
-- Project page facts: distance to the sea, bedrooms, starting price,
-  energy rating; "get a brochure".
+- Project page facts: a short line on amenities beside four large
+  figures (distance to the sea, bedrooms or apartment sizes, starting
+  price, energy rating), the design studio by name, "get a brochure".
 - Contact: one tap from every screen. The form asks name, phone (country
   code filled in), email, message, preferred channel (phone, telegram,
   WhatsApp, email) and consent. Two offices with addresses. Not sent.
@@ -204,3 +216,26 @@ several button colours, and hide prices behind a form.
 - A small client's site would use fewer pictures, one still in the hero,
   and ordinary page changes, with the same honesty of facts.
 - Never copy the pictures, the colon device or the words.
+
+## Second look
+
+23 December 2026, by a second reader, from the stored recordings.
+
+| Point | Corrected or added |
+|---|---|
+| 1 | two project pages, not one; magazine page numbers |
+| 2 | the loader's dots become the contact pill |
+| 9 | menu timing on a second take; slanted link entrance |
+| 12, 16 | list hero, price range, filter words, fact block |
+| 14 | confirmed: all five recordings are digitally silent |
+
+How it was looked at: the recordings at one or two pictures a second,
+some sheets left out where the scroll held still; the loader and the
+menu again close up. Sheets of ten a second were not read for this
+site, so hover states and reveal times stand on the first reader's
+word.
+
+Unseen: an article page, terms, privacy, the card's second medium,
+filter and search in use, button and chip hovers, the tablet beyond the
+first screen.
+
