@@ -223,5 +223,11 @@ Times are seconds in the return desktop recording.
 - Still open: the sheets above; all of the return walk after 4:33; the
   phone walk; past the crashed plane; header forms (look, send nothing);
   not-found; tablet; cloud volumes. No machine was rented.
-- Next step: fetch with `kept fetch`, cut with `tools/visit-shots.mjs`,
-  open at most eight sheets at a time, then one visit for the open items.
+- Next step (supersedes the sheet-by-sheet plan above): fetch with
+  `kept fetch`, then `kept stop`. The main desktop walk (first screen to
+  last, under 4 minutes) and the phone walk are read whole at ten a
+  second. The 17-minute return walk is not the main walk: read it whole
+  at one a second (about 51 sheets), and at ten or thirty a second only
+  where something changes, answers a hand, or is not yet in the study.
+  Count the return walk on a line of its own. At most eight sheets in
+  one go. No visit until the lead allows one.
