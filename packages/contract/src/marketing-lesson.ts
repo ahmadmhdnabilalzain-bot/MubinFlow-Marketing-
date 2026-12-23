@@ -26,14 +26,24 @@ export const MARKETING_LESSON_REVIEW_DAYS = 180;
 export const MARKETING_LESSON_SHOWN = 5;
 export const MARKETING_LESSON_BLOCK_CHARS = 1000;
 
-const QUOTED = /"([^"]*)"|“([^”]*)”|'([^']{20,})'/g;
+// a quotation in double marks, or in single marks that open and close
+// at a word's edge: matches 'the best in town', not "client's ... brand's"
+const QUOTED = new RegExp([
+  '"([^"]*)"',
+  "“([^”]*)”",
+  "«([^»]*)»",
+  "(?<![\\p{L}\\p{N}])['‘]"
+    + "((?:[^'‘’]|(?<=\\p{L})['’](?=\\p{L})){20,})"
+    + "['’](?![\\p{L}\\p{N}])",
+].join("|"), "gu");
 
 /** The longest quotation in a text, in characters: client words are
  * data, so a rule that carries a long quotation is refused. */
 export function marketingLongestQuote(s: string): number {
   let most = 0;
   for (const m of s.matchAll(QUOTED)) {
-    most = Math.max(most, (m[1] ?? m[2] ?? m[3] ?? "").length);
+    const quoted = m.slice(1).find((g) => g !== undefined) ?? "";
+    most = Math.max(most, quoted.length);
   }
   return most;
 }

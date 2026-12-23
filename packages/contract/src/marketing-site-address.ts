@@ -127,6 +127,11 @@ function below(path: string, base: string): boolean {
   return b === "" || path === b || path.startsWith(`${b}/`);
 }
 
+/** A path as written, decoded where it can be: a bad escape stays. */
+function decoded(path: string): string {
+  try { return decodeURIComponent(path); } catch { return path; }
+}
+
 /** Whether an address is of the client's own site (any page of the
  * website's host, with or without `www.`) or of, or below, a link the
  * client gave at intake. Anything else is not the client's. */
@@ -135,7 +140,7 @@ export function marketingSiteOwn(address: string, website: string | null,
   let u: URL;
   try { u = new URL(address); } catch { return false; }
   const host = bare(u.hostname.toLowerCase());
-  const path = decodeURIComponent(u.pathname);
+  const path = decoded(u.pathname);
   const same = (given: string) => {
     try { return bare(new URL(given).hostname.toLowerCase()) === host; }
     catch { return false; }
@@ -143,7 +148,7 @@ export function marketingSiteOwn(address: string, website: string | null,
   if (website !== null && same(website)) return true;
   return links.some((l) => {
     try {
-      return same(l) && below(path, decodeURIComponent(new URL(l).pathname));
+      return same(l) && below(path, decoded(new URL(l).pathname));
     } catch { return false; }
   });
 }

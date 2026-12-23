@@ -5,17 +5,16 @@
 // with the day it was read. No line is made up.
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
+import {
+  MARKETING_RUNAWAY_ITEMS, MARKETING_URL_CHARS,
+} from "./marketing-bounds";
 
 /** The length limits of one positioning. */
 const SAY_MAX = 300;
 const SOURCE_MAX = 700;
 const DECIDES_MAX = 200;
-const LINES_MAX = 8;
 const FINDING_MAX = 400;
-const URL_MAX = 500;
-const FINDINGS_MAX = 40;
 const NAME_MAX = 120;
-const NAMES_MAX = 20;
 
 // accepts a web address by scheme: matches "https", not "javascript"
 const WEB = /^https?$/;
@@ -28,7 +27,7 @@ export type MarketingPositioningLine =
   z.infer<typeof MarketingPositioningLine>;
 
 const lines = z.array(MarketingPositioningLine)
-  .max(LINES_MAX);
+  .max(MARKETING_RUNAWAY_ITEMS);
 
 export const MarketingPositioning = z.strictObject({
   buyer: z.strictObject({
@@ -55,7 +54,8 @@ export const MarketingPositioningFinding = z.strictObject({
   kind: z.enum(["buyer", "today", "complaint", "words", "promise",
     "own-site"]),
   say: text(1, FINDING_MAX),
-  url: z.url({ protocol: WEB }).max(URL_MAX),
+  // bound: url: a web address a browser and a server still take
+  url: z.url({ protocol: WEB }).max(MARKETING_URL_CHARS),
   readAt: IsoDate,
 });
 export type MarketingPositioningFinding =
@@ -63,8 +63,9 @@ export type MarketingPositioningFinding =
 
 export const MarketingPositioningResearch = z.strictObject({
   at: IsoDate,
-  findings: z.array(MarketingPositioningFinding).max(FINDINGS_MAX),
-  names: z.array(text(1, NAME_MAX)).max(NAMES_MAX).default([]),
+  findings: z.array(MarketingPositioningFinding).max(MARKETING_RUNAWAY_ITEMS),
+  names: z.array(text(1, NAME_MAX)).max(MARKETING_RUNAWAY_ITEMS)
+    .default([]),
   /** Why nothing was found, when the research could not run. */
   failed: text(1, FINDING_MAX).optional(),
 });
