@@ -27,7 +27,8 @@ async function main() {
   await records.put(ASKS, `${C}/o1/s2`, ask("s2", false, "30"));
   const app = await startApp(folder, 3147, {
     MARKETING_SERVICE_FOLDER: folder });
-  const browser = await chromium.launch({ args: ["--no-sandbox"] });
+  const browser = await (chromium.launch as (o: object) =>
+    ReturnType<typeof chromium.launch>)({ args: ["--no-sandbox"] });
   try {
     for (const [lang, size, w] of [["en", "phone", 390],
       ["ar", "phone", 390], ["en", "computer", 1280],
