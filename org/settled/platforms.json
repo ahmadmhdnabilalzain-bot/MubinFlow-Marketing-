@@ -1,0 +1,534 @@
+{
+ "topic": "platforms", "read": "2026-12-23",
+ "answers": [
+  {
+   "id": "ig-hashtags",
+   "question": "How many hashtags may an Instagram post carry?",
+   "answer": [
+    "Five at most; write three to five. The publishing API page still",
+    "states 30; the app help page states 5 and is the one that holds."],
+   "condition": ["Instagram only."],
+   "authority": [
+    "https://help.instagram.com/351460621611097/",
+    "https://developers.facebook.com/documentation/instagram-platform/",
+    "instagram-graph-api/reference/ig-user/media"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "packages/runner/src/social-agents.ts:226",
+     "says": "MOST_HASHTAGS = 30", "becomes": "5 for IG"},
+    {
+     "at": "packages/runner/src/social-agents.ts:224",
+     "says": "maxima: 30 hashtags", "becomes": "IG: 5"},
+    {
+     "at": "packages/piece-post/src/words.ts:35", "says": "fallback 30",
+     "becomes": "fallback 5"},
+    {
+     "at": "skills/copywriter/frameworks/social-search-words.md:21",
+     "says": "up to 30 hashtags", "becomes": "up to 5"},
+    {
+     "at": "skills/social-media-manager/frameworks/hashtags-and-keywords.md:16",
+     "says": "five; figure unverified",
+     "becomes": "five, confirmed on help page"},
+    {
+     "at": "skills/social-media-manager/frameworks/vertical-cutdowns.md:77",
+     "says": "API: 30 hashtags", "becomes": "add: app 5"},
+    {
+     "at": "skills/platform-specs/quick-reference.md:47",
+     "says": "up to 5, 3 to 5", "becomes": "keeps"},
+    {
+     "at": "packages/delivery-profiles/src/copy-data.ts:22",
+     "says": "hashtagsMax 5 (third-party source)",
+     "becomes": "keeps; cite help page"}]},
+  {
+   "id": "tiktok-hashtags", "question": "How many hashtags on TikTok?",
+   "answer": [
+    "Three to five (house rule). TikTok states no hashtag count; the",
+    "only stated limit is the 2,200-character caption."],
+   "condition": ["TikTok captions."],
+   "authority": [
+    "https://developers.tiktok.com/doc/",
+    "content-posting-api-reference-direct-post"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "packages/delivery-profiles/src/copy-data.ts:39",
+     "says": "hashtagsMax 30, no published source", "becomes": "5"},
+    {
+     "at": "packages/worker-service/src/social-hashtags.ts:9",
+     "says": "tiktok: 5", "becomes": "keeps"}]},
+  {
+   "id": "ig-reel-length", "question": "How long may an Instagram Reel be?",
+   "answer": [
+    "API: 3 seconds to 15 minutes, 300 MB. Reels of 3 minutes or less",
+    "reach non-followers. Our own films: 30 to 45 s standard, 60 s at",
+    "most (owner 4wi)."],
+   "condition": ["Organic Reels. Story video: 3 to 60 s."],
+   "authority": [
+    "https://developers.facebook.com/documentation/instagram-platform/",
+    "instagram-graph-api/reference/ig-user/media"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/instagram.md:86",
+     "says": "3 s to 15 min", "becomes": "keeps"},
+    {
+     "at": "skills/social-media-manager/playbooks/platform-instagram.md:42",
+     "says": "3 min reach line", "becomes": "keeps"},
+    {
+     "at": "skills/social-media-manager/playbooks/video-brief.md:142",
+     "says": "under 60 s", "becomes": "keeps (4wi)"},
+    {
+     "at": "skills/zernio/instagram-posting.md:25", "says": "up to 15 minutes",
+     "becomes": "keeps"},
+    {
+     "at": "skills/zernio/instagram-posting.md:23",
+     "says": "carousel video about 90 s",
+     "becomes": "mark unverified; API page gives none"}]},
+  {
+   "id": "ig-publish-cap",
+   "question": "How many posts may the Instagram API publish a day?",
+   "answer": [
+    "50 in 24 hours (current publishing page). A carousel counts as", "one."],
+   "condition": [
+    "API publishing; read content_publishing_limit for the live figure."],
+   "authority": [
+    "https://developers.facebook.com/documentation/instagram-platform/",
+    "content-publishing"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/zernio/instagram-posting.md:27", "says": "100 posts",
+     "becomes": "50"},
+    {
+     "at": "skills/platform-specs/api-limits.md:20",
+     "says": "100, 50 for carousels", "becomes": "50"},
+    {
+     "at": "skills/platform-specs/organic/instagram.md:172",
+     "says": "plan on 50", "becomes": "keeps; 100 line gone"}]},
+  {
+   "id": "carousel-count", "question": "How many slides may a carousel hold?",
+   "answer": [
+    "Instagram 20, TikTok photo mode 35, Threads 20. Our templates make",
+    "2 to 10 by design."],
+   "condition": ["Per platform; 10 is a house design cap."],
+   "authority": [
+    "https://developers.facebook.com/documentation/instagram-platform/",
+    "instagram-graph-api/reference/ig-user/media"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "packages/runner/src/social-agents.ts:224",
+     "says": "platform maximum is 10 pictures",
+     "becomes": "say: house cap, not platform"},
+    {
+     "at": "packages/runner/src/social-agents.ts:225",
+     "says": "MOST_SLIDES = 10", "becomes": "keeps"},
+    {
+     "at": "packages/social-templates/src/set.ts:46", "says": "2 to 10 slides",
+     "becomes": "keeps"}]},
+  {
+   "id": "ig-story-caption",
+   "question": "Can an Instagram Story carry a caption?",
+   "answer": [
+    "Yes by the API since 20 October 2026 (changelog). Zernio and our",
+    "connector do not send one."],
+   "condition": ["Platform: yes. Our route: none today."],
+   "authority": [
+    "https://developers.facebook.com/documentation/instagram-platform/",
+    "changelog"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/instagram.md:114",
+     "says": "valid by API", "becomes": "keeps"},
+    {
+     "at": "skills/zernio/limits-against-native.md:20", "says": "no caption",
+     "becomes": "say: not via Zernio"},
+    {
+     "at": "skills/zernio/instagram-posting.md:38", "says": "show no caption",
+     "becomes": "say: not via Zernio"},
+    {
+     "at": "packages/piece-post/src/words.ts:57",
+     "says": "Instagram takes none",
+     "becomes": "say: our connector sends none"},
+    {
+     "at": "packages/connect-meta/src/ig-publish.ts:152",
+     "says": "refuses a caption", "becomes": "second round: allow or say why"}]},
+  {
+   "id": "ig-feed-size", "question": "What size is an Instagram feed image?",
+   "answer": ["1080 px wide, ratio 1.91:1 to 3:4; make 1080 x 1350."],
+   "condition": ["Organic feed. Paid Meta ads follow the Ads Guide sizes."],
+   "authority": ["https://help.instagram.com/1631821640426723"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/ceilings-organic.md:29",
+     "says": "1.91:1 to 3:4", "becomes": "keeps"},
+    {
+     "at": "skills/platform-specs/quick-reference.md:18",
+     "says": "1080 x 1350", "becomes": "keeps"}]},
+  {
+   "id": "film-size",
+   "question": "At what size are vertical films made and delivered?",
+   "answer": [
+    "1080 x 1920 (720 x 1280 where asked). No 4K or 1440 film request,",
+    "enlargement or export (owner 5ay, newest; replaces 4dc for films).",
+    "Shape follows the platform (5ax)."],
+   "condition": ["Films. Still images are not covered."],
+   "authority": ["LEDGER.md 5ay, 5ax"], "date": "2026-12-23",
+   "places": [
+    {
+     "at": "packages/delivery-profiles/src/data-meta-ads.ts:62",
+     "says": "video deliver 1440 x 2560", "becomes": "1080 x 1920"},
+    {
+     "at": "skills/platform-specs/organic/ceilings-organic.md:40",
+     "says": "test a 1440 x 2560 film", "becomes": "drop"},
+    {
+     "at": "skills/platform-specs/delivery-ceilings.md:50",
+     "says": "4K if asked in writing", "becomes": "no 4K film"},
+    {
+     "at": "skills/platform-specs/delivery-ceilings.md:154",
+     "says": "4K if brief asks", "becomes": "no 4K film"},
+    {
+     "at": "packages/delivery-profiles/src/data-youtube-others.ts:44",
+     "says": "3840 x 2160 if asked", "becomes": "films: none"},
+    {
+     "at": "skills/platform-specs/organic/youtube.md:149",
+     "says": "4K showroom film", "becomes": "1080p"}]},
+  {
+   "id": "fb-video",
+   "question": "Is every Facebook video a Reel, and how long?",
+   "answer": [
+    "In the app every video is shared as a Reel, any length (since",
+    "September 2025). Through the Reels API: 3 to 90 s; a Reel shared",
+    "as a Page Story: 60 s at most."],
+   "condition": ["App upload and API differ."],
+   "authority": [
+    "https://www.facebook.com/help/1041366099316573",
+    "https://developers.facebook.com/documentation/video-api/guides/",
+    "reels-publishing"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "packages/delivery-profiles/src/data-facebook-tiktok.ts:49",
+     "says": "3 to 90 s", "becomes": "keeps (API)"},
+    {
+     "at": "skills/zernio/facebook-posting.md:20",
+     "says": "240 min feed, 90 s Reel",
+     "becomes": "say: feed figure unverified"}]},
+  {
+   "id": "fb-fps-audio",
+   "question": "What frame rate and audio rate for Facebook video?",
+   "answer": [
+    "Export 30 fps or lower. Audio: the app help page says 44.1 kHz,",
+    "the Reels API says 48 kHz. Send 48 kHz by API, 44.1 kHz by hand",
+    "upload."],
+   "condition": ["Route decides the audio rate."],
+   "authority": [
+    "https://www.facebook.com/help/1041366099316573",
+    "https://developers.facebook.com/documentation/video-api/guides/",
+    "reels-publishing"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/ceilings-organic.md:62",
+     "says": "use 44.1 kHz, resample", "becomes": "by route"},
+    {
+     "at": "packages/delivery-profiles/src/data-facebook-tiktok.ts:20",
+     "says": "both, deliver 48000", "becomes": "keeps"}]},
+  {
+   "id": "tiktok-video",
+   "question": "How long and how large may a TikTok video be?",
+   "answer": [
+    "API: up to 10 minutes and 4 GB, 23 to 60 FPS, 360 to 4096 px a",
+    "side. All creators can post 3 minutes, some 5 or 10."],
+   "condition": ["Read the creator maximum from creator info before posting."],
+   "authority": [
+    "https://developers.tiktok.com/doc/",
+    "content-posting-api-media-requirements"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/tiktok.md:16",
+     "says": "3, 5 or 10 min", "becomes": "keeps"},
+    {
+     "at": "skills/zernio/tiktok-posting.md:30", "says": "3 s to 10 min",
+     "becomes": "keeps"}]},
+  {
+   "id": "tiktok-rate", "question": "How many TikTok posts may we send?",
+   "answer": [
+    "API: 6 requests a minute per user token. Zernio Business-app",
+    "accounts: 15 videos and 15 photo posts in 24 hours."],
+   "condition": ["Two different limits; both apply on the Zernio route."],
+   "authority": [
+    "https://developers.tiktok.com/doc/",
+    "content-posting-api-reference-direct-post"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/api-limits.md:25", "says": "6 a minute",
+     "becomes": "keeps"},
+    {
+     "at": "skills/social-media-manager/playbooks/platform-tiktok.md:111",
+     "says": "about 15 a day", "becomes": "keeps"}]},
+  {
+   "id": "tiktok-photo",
+   "question": "What text and count does a TikTok photo post take?",
+   "answer": [
+    "Up to 35 photos; title 90, description 4,000 UTF-16 units; photos",
+    "at most 1080p."],
+   "condition": ["Photo mode only; video caption is 2,200."],
+   "authority": [
+    "https://developers.tiktok.com/doc/",
+    "content-posting-api-reference-photo-post"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/zernio/tiktok-posting.md:59", "says": "35 photos",
+     "becomes": "keeps"}]},
+  {
+   "id": "x-video", "question": "How long and large may an X video be?",
+   "answer": [
+    "By hand: without a paid plan 140 s and 512 MB; with Premium under",
+    "4 hours, 16 GB (1080p up to 2 h per the page). API upload: 20",
+    "minutes and 512 MB by default, 6 hours and 16 GB for Premium.",
+    "Largest 1920 x 1200, 40 fps, 25 Mbps on the help page. Keep films",
+    "under 140 s."],
+   "condition": ["App upload and API upload publish different limits."],
+   "authority": [
+    "https://help.x.com/en/using-x/x-videos",
+    "https://docs.x.com/x-api/media/quickstart/media-upload-chunked"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/x.md:33",
+     "says": "140 s is only the DM cap",
+     "becomes": "140 s is the free app cap again"},
+    {
+     "at": "skills/platform-specs/organic/x.md:46",
+     "says": "hard rule 1280 x 1024", "becomes": "1920 x 1200"},
+    {
+     "at": "skills/platform-specs/quick-reference.md:55",
+     "says": "20 min free", "becomes": "say API; app 140 s"},
+    {
+     "at": "skills/social-media-manager/playbooks/platform-x.md:41",
+     "says": "2:20, 1 GB (ads)", "becomes": "mark ad figures"},
+    {
+     "at": "packages/delivery-profiles/src/data-x-snap-gbp.ts:15",
+     "says": "8 GB", "becomes": "Premium 16 GB; note app 140 s"},
+    {
+     "at": "packages/delivery-profiles/src/data-x-snap-gbp.ts:20",
+     "says": "125 minutes, 16 GB", "becomes": "under 4 h"},
+    {
+     "at": "packages/delivery-profiles/src/data-x-snap-gbp.ts:22",
+     "says": "1280 x 1024 contradicts", "becomes": "1920 x 1200"}]},
+  {
+   "id": "li-video", "question": "How long may a LinkedIn video be?",
+   "answer": [
+    "Member post 15 minutes; Page video page says 10 minutes (older);",
+    "video ad 3 s to 30 minutes, 500 MB. 5 GB organic. Keep ours short."],
+   "condition": ["Member post, Page post and ad are different products."],
+   "authority": [
+    "https://www.linkedin.com/help/linkedin/answer/a7174587",
+    "https://www.linkedin.com/help/linkedin/answer/a1311816",
+    "https://www.linkedin.com/help/lms/answer/a424737"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/linkedin.md:20",
+     "says": "Page 10 min", "becomes": "add member 15 min"},
+    {
+     "at": "skills/social-media-manager/playbooks/platform-linkedin.md:25",
+     "says": "Page 10 min", "becomes": "add member 15"},
+    {
+     "at": "packages/delivery-profiles/src/data-youtube-others.ts:96",
+     "says": "max 900 s", "becomes": "keeps (member)"},
+    {
+     "at": "skills/zernio/other-platforms-posting.md:19",
+     "says": "10 personal, 30 page", "becomes": "15 member, 10 page"},
+    {
+     "at": "skills/platform-specs/organic/linkedin.md:22",
+     "says": "MOV not supported", "becomes": "keeps (Page)"}]},
+  {
+   "id": "li-text", "question": "How long may a LinkedIn post be?",
+   "answer": ["3,000 characters."],
+   "condition": ["Ad intro text: 150 advised, 3,000 at most."],
+   "authority": ["https://www.linkedin.com/help/linkedin/answer/a528176"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/zernio/other-platforms-posting.md:19", "says": "3,000",
+     "becomes": "keeps"}]},
+  {
+   "id": "shorts-length", "question": "How long may a YouTube Short be?",
+   "answer": [
+    "Up to 3 minutes, square or vertical. Over 1 minute with a",
+    "copyright claim is blocked."],
+   "condition": ["Uploads after 15 October 2024."],
+   "authority": ["https://support.google.com/youtube/answer/15424877"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/youtube.md:48", "says": "3 minutes",
+     "becomes": "keeps"},
+    {
+     "at": "packages/delivery-profiles/src/data-youtube-others.ts:51",
+     "says": "max 180 s", "becomes": "keeps"}]},
+  {
+   "id": "yt-long", "question": "How long may a YouTube video be?",
+   "answer": [
+    "15 minutes unverified; verified accounts up to 12 hours or 256 GB."],
+   "condition": ["Account verification."],
+   "authority": ["https://support.google.com/youtube/answer/71673"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/zernio/other-platforms-posting.md:40",
+     "says": "15 min / 12 h", "becomes": "keeps"}]},
+  {
+   "id": "yt-thumb", "question": "What size is a YouTube thumbnail?",
+   "answer": [
+    "YouTube recommends 3840 x 2160 (Shorts 2160 x 3840), 640 px",
+    "minimum, 50 MB. Make 1920 x 1080 unless the client asks in writing",
+    "(4dc)."],
+   "condition": ["Still image; 5ay speaks of films only."],
+   "authority": ["https://support.google.com/youtube/answer/72431"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "packages/contract/src/marketing-output-ceilings.ts:107",
+     "says": "cover 3840 x 2160", "becomes": "ceiling; default 1920 x 1080"},
+    {
+     "at": "skills/platform-specs/organic/youtube.md:78",
+     "says": "recommended 3840, make 1920", "becomes": "keeps"},
+    {
+     "at": "skills/platform-specs/quick-reference.md:24",
+     "says": "1920 x 1080", "becomes": "keeps"}]},
+  {
+   "id": "pin-video", "question": "How long may a Pinterest video be?",
+   "answer": [
+    "Organic Pin: 4 s to 5 min. Video ad: 4 s to 15 min, 6 to 15 s",
+    "advised."],
+   "condition": ["Organic and paid are different specs; both pages current."],
+   "authority": [
+    "https://help.pinterest.com/en/article/review-pin-specs",
+    "https://help.pinterest.com/en/business/article/pinterest-product-specs"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/social-media-manager/playbooks/platform-pinterest.md:16",
+     "says": "organic 4 s to 5 min", "becomes": "keeps"},
+    {
+     "at": "skills/social-media-manager/playbooks/platform-pinterest.md:41",
+     "says": "calls 5 min older", "becomes": "say organic"},
+    {
+     "at": "packages/delivery-profiles/src/data-pinterest.ts:35",
+     "says": "4 to 300 s", "becomes": "keeps"},
+    {
+     "at": "packages/delivery-profiles/src/data-pinterest.ts:58",
+     "says": "4 to 900 s", "becomes": "keeps"}]},
+  {
+   "id": "pin-text", "question": "Pin safe zone and text limits?",
+   "answer": [
+    "Top 270, left 65, right 195, bottom 790 px at 1080 x 1920; title",
+    "100, description 800."],
+   "condition": ["Standard Pins."],
+   "authority": ["https://help.pinterest.com/en/article/review-pin-specs"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/quick-reference.md:34",
+     "says": "same figures", "becomes": "keeps"}]},
+  {
+   "id": "pin-schedule", "question": "How far ahead may a Pin be scheduled?",
+   "answer": ["Plan two weeks ahead until the account shows a longer window."],
+   "condition": [
+    "Two help pages differ (2 weeks and 30 days); not re-read today."],
+   "authority": ["not re-read; house rule takes the shorter"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/social-media-manager/playbooks/platform-pinterest.md:18",
+     "says": "30 days", "becomes": "two weeks"},
+    {
+     "at": "skills/social-media-manager/playbooks/platform-pinterest.md:45",
+     "says": "two weeks", "becomes": "keeps"}]},
+  {
+   "id": "threads", "question": "Threads limits?",
+   "answer": [
+    "500 characters; video 5 minutes, 1 GB; carousel 20; one topic tag",
+    "of 1 to 50 characters; 250 API posts a day."],
+   "condition": ["Threads API."],
+   "authority": ["https://developers.facebook.com/documentation/threads/posts"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/zernio/other-platforms-posting.md:49",
+     "says": "20, or 10 with video", "becomes": "mark the 10 unverified"}]},
+  {
+   "id": "snap-video", "question": "Snapchat organic video limits?",
+   "answer": [
+    "Web My Story: 5 to 60 s, 540 x 960 minimum. Spotlight: 5 s or", "longer."],
+   "condition": ["Snapchat ads: 3 to 180 s at 720 x 1280."],
+   "authority": [
+    "https://help.snapchat.com/hc/en-us/articles/7012310003348",
+    "https://help.snapchat.com/hc/en-us/articles/7012288096532",
+    "https://forbusiness.snapchat.com/en-US/resources/",
+    "advertising-guides/ad-specs"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/snapchat.md:10", "says": "5 to 60 s",
+     "becomes": "keeps"}]},
+  {
+   "id": "snap-caption", "question": "Snapchat caption length?",
+   "answer": [
+    "Keep to 160 characters. 160 (Spotlight) and 250 (Profile API) both",
+    "appear in our files; no help page read states one."],
+   "condition": ["Unverified; the smaller figure is safe."],
+   "authority": ["not stated on pages read"], "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/social-media-manager/playbooks/platform-snapchat.md:29",
+     "says": "250", "becomes": "160 to be safe"},
+    {
+     "at": "packages/delivery-profiles/src/copy-data.ts:48", "says": "160",
+     "becomes": "keeps"}]},
+  {
+   "id": "gbp-video", "question": "Google Business Profile video limits?",
+   "answer": ["Up to 30 seconds, 75 MB, 720p or higher."],
+   "condition": ["Profile photos and video."],
+   "authority": ["https://support.google.com/business/answer/6103862"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/organic/google-business-profile.md:20",
+     "says": "30 s, 75 MB", "becomes": "keeps"}]},
+  {
+   "id": "weekly-cadence", "question": "How many posts a week on a platform?",
+   "answer": [
+    "Inside a package: the package count; the same piece goes to every",
+    "ticked platform (4df, 4uk, 4wn). Playbook cadences are advice for",
+    "planning outside a package."],
+   "condition": ["Package work versus advice."],
+   "authority": ["LEDGER.md 4df, 4uk, 4wn"], "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/social-media-manager/playbooks/platform-tiktok.md:157",
+     "says": "3 to 4 a week", "becomes": "add condition"},
+    {
+     "at": "skills/social-media-manager/playbooks/platform-x.md:58",
+     "says": "1 to 2 a day", "becomes": "add condition"}]},
+  {
+   "id": "best-time", "question": "When is the best time to post?",
+   "answer": [
+    "From the account's own insights (4wm); with under 40 posts use the",
+    "UAE overlay and state low confidence. Published world tables are",
+    "not used."],
+   "condition": ["All platforms."], "authority": ["LEDGER.md 4wm"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/social-media-manager/frameworks/best-time-to-post.md:41",
+     "says": "UAE overlays", "becomes": "keeps"}]}]}
