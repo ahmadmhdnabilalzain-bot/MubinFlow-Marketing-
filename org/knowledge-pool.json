@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2798,
-   "bytes": 14992244
+   "bytes": 14992623
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42578,9 +42578,9 @@
       "forge-automotive.md": [
        "Forge Automotive",
        "phone, tablet. No 3D model and no sound",
-       "fc97fd33c8650641",
+       "479296ead1a6091e",
        "studies",
-       8589
+       8968
       ],
       "good-meat.md": [
        "GOOD Meat",

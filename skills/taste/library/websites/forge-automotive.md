@@ -197,3 +197,11 @@ Recipe: 20 to 30 retouched photos from the client (details, service
 work, whole cars on a dark floor), a serif and a sans, scroll-bound
 translate, mask and opacity steps, split-letter reveals, a light-sweep
 overlay. No 3D needed.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. No wrong
+statement found at this depth: the long desktop walk at about one picture
+every eleven seconds and the phone at one every two, no close-ups. Gate, word,
+menu and reveal timings stand on the first reader's word.
+
+Unseen: the "Play video" film, the tablet beyond the file name, frame rate.
