@@ -85,6 +85,8 @@ which packs you read whole and which you only searched: no claim of "all"
 without that.
 
 Branch `claude/w-conflicts-<topic>`, from `claude/adoring-rubin-ijyjx6`;
-push only there, open no pull request; push every 45 minutes. Three hours.
+push only there, open no pull request. Time: the first list (the conflicts
+that change our work most) is pushed and reported within 25 minutes, the
+whole topic within 60. Most important questions first.
 Checks: `node tools/check-lines.mjs`, valid JSON, every place's file and line
 exists.

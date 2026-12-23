@@ -18,9 +18,10 @@
 > found); w-launch-mends (last round after its review);
 > w-review-video-sources; w-review-no-drawn; frame rate. Ids:
 > list_sessions with children.
-> POOL AUDIT (5az), conflicts first, brief w-pool-conflicts: topics
-> `owner` and `films` run first; the other nine start once the lead has
-> read the first list. No pack is mended before that.
+> POOL AUDIT (5az), conflicts first, brief w-pool-conflicts: all topics
+> run since 23:51Z, 12 sessions, branches `claude/w-conflicts-<topic>`
+> (owner in two parts). They list, they mend nothing: the lead reads
+> each list, tells the owner, then the second round mends with a check.
 > NEXT: read each report, re-run its checks, independent review, join,
 > pull request 69 to green, merge. Then the conflicts list to the owner,
 > weaker lines replaced, mubinflow.ae through the flow. After the film
