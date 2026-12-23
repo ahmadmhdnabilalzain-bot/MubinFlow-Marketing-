@@ -32454,6 +32454,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/audit-finish-retry.test.ts",
     "packages/media-gen/tests/fault.test.ts"
    ]
   },
@@ -38657,7 +38658,7 @@
   },
   {
    "id": "packages/site-shop/src/checkout.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "/** Reads the form fields into a buyer; refuses what is ",
@@ -38705,10 +38706,12 @@
   },
   {
    "id": "packages/site-shop/src/stock.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "// last one. The client's own count is never changed here."
+    "// last one. The client's own count is never changed here. ",
+    "⏎ /** Lets the order's lines go; with `by`, only if no ",
+    "later call has"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -41907,8 +41910,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/audit-schedule.test.ts",
-    "packages/worker-service/tests/schedule-ports.test.ts"
+    "packages/worker-service/tests/audit-finish-silence.test.ts",
+    "packages/worker-service/tests/audit-schedule.test.ts"
    ]
   },
   {

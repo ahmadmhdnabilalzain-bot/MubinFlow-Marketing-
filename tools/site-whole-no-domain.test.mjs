@@ -92,3 +92,16 @@ test('the lab weighs the page as opened, with its own files', async () => {
   const { weightKb } = await labOf(dir, '/');
   assert.ok(weightKb >= 50 && weightKb < 60, `${weightKb} KB`);
 });
+
+test('audit-finish-door: a page that only reloads itself is still read',
+  async () => {
+    const seen = [];
+    const later = '<meta http-equiv="refresh" content="300">';
+    await bundleQaFaults([{ path: 'index.html', bytes: new Uint8Array(Buffer
+      .from(page('en', 'Demo', 'Words.').replace('</head>',
+        `${later}</head>`))) }], { qa: async (f) => {
+      seen.push(path.basename(f));
+      return [];
+    } });
+    assert.deepEqual(seen, ['index.html']);
+  });

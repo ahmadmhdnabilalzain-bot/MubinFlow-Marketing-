@@ -75,6 +75,8 @@ describe("the tower reveal", () => {
   });
   it("refuses a title with no Arabic letters", () => {
     const r = makeTitle("Marina Tower", "/f.ttf", "/o.png", "python3");
-    expect(r.ok).toBe(false);
+    // The font does not exist either: the reason must be the letters.
+    expect(r).toMatchObject({ ok: false, refusals: [{ where: "title",
+      message: "the title has no Arabic letter" }] });
   });
 });
