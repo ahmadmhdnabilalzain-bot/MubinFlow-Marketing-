@@ -10,16 +10,25 @@ const ok = (r: unknown) => expect(r, JSON.stringify(r))
   .toMatchObject({ ok: true });
 
 describe("vercel", () => {
-  const deps = reply(200, { deployments: [{ uid: "dpl_old" }] });
-  const routes = [on("GET", "/v2/user", reply(200, {})),
-    on("GET", "/v9/projects/demo-bakery", reply(200, { id: "prj" })),
-    on("GET", "/v6/deployments", deps),
+  const project = (live?: string) => on("GET", "/v9/projects/demo-bakery",
+    reply(200, { id: "prj", targets: live
+      ? { production: { id: live } } : {} }));
+  const sends = [on("GET", "/v2/user", reply(200, {})),
+    on("POST", "/v2/files", reply(200, {})),
+    on("GET", "/v13/deployments/", reply(200, { readyState: "READY" })),
     on("POST", "/v13/deployments", reply(200,
       { id: "dpl_new", url: "demo.vercel.example" })),
-    on("POST", "/promote/", reply(200, {}))];
+    on("POST", "/v10/projects/prj/promote/", reply(201, {}))];
   it("probes, backs up, deploys to preview and live, rolls back",
     async () => {
-      const { http, seen } = scripted(...routes);
+      // the production deploy becomes the project's current one
+      let live = "dpl_old";
+      const { http, seen } = scripted((r) => {
+        if (r.method === "POST" && r.url.includes("/v13/")
+          && String(r.body).includes("production")) live = "dpl_new";
+        return r.url.includes("/v9/projects/") ? reply(200, { id: "prj",
+          targets: { production: { id: live } } }) : undefined;
+      }, ...sends);
       const o = opts(http); const h = hostRef("vercel");
       const r = await withHost(o, h, async (a) => {
         const p = await a.probe(); const b = await a.backup();
@@ -29,7 +38,8 @@ describe("vercel", () => {
         return { p, b, s, l };
       });
       ok(r);
-      const posts = seen.filter((x) => x.url.includes("/v13/"));
+      const posts = seen.filter((x) => x.url.includes("/v13/")
+        && x.method === "POST");
       expect(JSON.parse(String(posts[0]?.body))["target"]).toBeUndefined();
       expect(JSON.parse(String(posts[1]?.body))["target"])
         .toBe("production");
@@ -37,21 +47,22 @@ describe("vercel", () => {
     });
   it("refuses a rollback on a first launch, naming the baseline",
     async () => {
-      const { http } = scripted(...routes.slice(0, 2),
-        on("GET", "/v6/deployments", reply(200, { deployments: [] })));
+      const { http } = scripted(...sends, project());
       const r = await withHost(opts(http), hostRef("vercel"), async (a) => {
         const b = await a.backup();
         await a.rollback({ deployed: { id: "x", url: "", target: "live",
           created: [] }, backup: b });
         return {};
       });
-      expect(r).toMatchObject({ ok: false, next: "second-route" });
+      expect(r).toMatchObject({ ok: false, code: "no-earlier-version",
+        next: "triage" });
     });
 });
 
 describe("netlify", () => {
   it("uploads only the files it is asked for, as a draft first", async () => {
     const { http, seen } = scripted(
+      on("GET", "/deploys/d_new", reply(200, { state: "ready" })),
       on("GET", "/sites/site-demo",
         reply(200, { published_deploy: { id: "d_old" } })),
       on("POST", "/restore", reply(200, {})),
@@ -229,7 +240,8 @@ describe("cpanel", () => {
           type: "file" }])),
         on("GET", "Fileman/get_file_content", reply(200,
           { status: 1, data: { content: "old" } })),
-        on("POST", "Fileman/save_file_content", reply(200, { status: 1 })));
+        on("POST", "Fileman/upload_files", reply(200, { status: 1,
+          data: { succeeded: 1, failed: 0 } })));
       const r = await withHost(opts(http), hostRef("cpanel"), async (a) => {
         const b = await a.backup();
         await a.deploy([file("index.html", "new")], "live");
@@ -238,11 +250,12 @@ describe("cpanel", () => {
       ok(r);
       expect(seen[0]?.headers["authorization"])
         .toBe(`cpanel bakery:${KEY}`);
-      expect(String(seen.at(-1)?.body)).toContain("content=new");
+      const sent = (seen.at(-1)?.body as FormData).get("file-0") as File;
+      expect(await sent.text()).toBe("new");
       expect(seen.every((x) => !x.url.includes(KEY))).toBe(true);
     });
   // round trip over real HTTP: cpanel-binary.test.ts
-  it("sends a binary file as an upload, not as text", async () => {
+  it("sends a binary file as an upload, as it is", async () => {
     const { http, seen } = scripted(on("GET", "Fileman/list_files",
       reply(200, { status: 1, data: [] })),
     on("POST", "Fileman/upload_files",

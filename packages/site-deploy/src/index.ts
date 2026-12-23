@@ -38,7 +38,7 @@ export {
 export {
   atRisk, confirmHostBackup, hostBackupGate, hostBackups, hostKey,
 } from "./host-backup";
-export type { BackupConfirm } from "./host-backup";
+export type { BackupAsk, BackupConfirm } from "./host-backup";
 export {
   buildHandover, checkRemoval, deleteDue, forgetAccess,
 } from "./handover";
@@ -69,6 +69,8 @@ export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
 export { checkLaunchAccess, LAUNCH_RIGHTS } from "./launch/access";
 export { checkHostAccess, hostFacts } from "./launch/host-check";
 export { goLiveElsewhere, type ElsewhereInput } from "./launch/elsewhere";
+export { rollbackElsewhere, type BackInput } from "./launch/restore";
+export type { KeptBackups } from "./backup";
 export type { AccessCheck, LaunchRight } from "./launch/access";
 export { runScheduler } from "./scheduler";
 export { provisionForm, type FormFacts } from "./form-provision";

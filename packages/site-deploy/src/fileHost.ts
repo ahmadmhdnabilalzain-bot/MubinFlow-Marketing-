@@ -17,6 +17,10 @@ export type FileOps = {
   /** False where `read` would not give the bytes as they are; asked
    * before a read, and again after it for what only the read shows. */
   faithful?(path: string): boolean;
+  /** Makes one folder; its parent is there. */
+  mkdir?(dir: string): Promise<void>;
+  /** Size and date of a file a listing showed, where the host says. */
+  stamp?(path: string): string | undefined;
 };
 
 export type FileHostOptions = {
@@ -75,6 +79,60 @@ async function there(ops: FileOps, root: string, path: string,
   return true;
 }
 
+/** Each folder on the way to `path`, made where it is not there. */
+async function folders(ops: FileOps, root: string, path: string,
+  seen: Map<string, string[]>): Promise<void> {
+  if (!ops.mkdir) return;
+  const base = root.replace(/\/$/, "");
+  let dir = root;
+  for (const part of path.slice(base.length + 1).split("/").slice(0, -1)) {
+    const names = seen.get(dir) ?? await ops.list(dir);
+    seen.set(dir, names);
+    const next = join(dir, part);
+    if (!names.includes(`${part}/`)) {
+      await ops.mkdir(next);
+      names.push(`${part}/`);
+      seen.set(next, []);
+    }
+    dir = next;
+  }
+}
+
+/** What a deploy of `paths` would write over, and nothing else: a large
+ * folder is no hard stop. */
+async function copyOf(o: FileHostOptions, paths: string[]):
+  Promise<Backup> {
+  const files: SiteFile[] = [], uncopied: string[] = [];
+  const absent: string[] = [], stamps: Record<string, string> = {};
+  const seen = new Map<string, string[]>();
+  for (const p of paths) {
+    const id = join(o.root, p);
+    if (!await there(o.ops, o.root, id, seen)) {
+      absent.push(p);
+      continue;
+    }
+    const bytes = o.ops.faithful?.(id) === false ? null
+      : await o.ops.read(id);
+    if (bytes && o.ops.faithful?.(id) !== false) {
+      files.push({ path: p, bytes });
+    } else {
+      uncopied.push(p);
+      stamps[p] = o.ops.stamp?.(id) ?? "";
+    }
+  }
+  return { files, uncopied, absent, stamps,
+    notes: [`${files.length} files read`],
+    limits: uncopied.length ? [`${uncopied.length} pictures, fonts and `
+      + "other such files cannot be copied by this route"] : [] };
+}
+
+/** The writes a kept copy stands for, for a restore after a stop. */
+const madeFrom = (root: string, b: Backup): Made[] => [
+  ...b.files.map((f) => ({ path: f.path, id: join(root, f.path),
+    was: { bytes: f.bytes } })),
+  ...(b.absent ?? []).map((p) => ({ path: p, id: join(root, p),
+    was: null }))];
+
 export function fileHost(o: FileHostOptions): HostAdapter {
   const cap = o.maxFiles ?? 5000;
   const pathOf = (t: Target, p: string) =>
@@ -86,7 +144,8 @@ export function fileHost(o: FileHostOptions): HostAdapter {
       return { state: "ok", platform: o.platform, broad: o.broad,
         missing: [], why: `${names.length} entries visible` };
     },
-    async backup(): Promise<Backup> {
+    async backup(only?: string[]): Promise<Backup> {
+      if (only) return copyOf(o, only);
       const paths: string[] = [];
       await walk(o.ops, o.root, paths, cap, o.stagingDir);
       const files: SiteFile[] = [];
@@ -131,6 +190,7 @@ export function fileHost(o: FileHostOptions): HostAdapter {
         created.push(f.path);
         const id = pathOf(target, f.path);
         try {
+          await folders(o.ops, o.root, id, seen);
           let was: Made["was"] = null;
           if (await there(o.ops, o.root, id, seen)) {
             const old = o.ops.faithful?.(id) === false ? null
@@ -150,7 +210,8 @@ export function fileHost(o: FileHostOptions): HostAdapter {
     },
     async rollback(r: Restore): Promise<void> {
       // what was there goes back; only what we made is removed
-      for (const m of [...r.deployed.made ?? []].reverse()) {
+      const made = r.deployed.made ?? madeFrom(o.root, r.backup);
+      for (const m of [...made].reverse()) {
         if (m.was === null) await removeIfThere(o.ops, o.root, m.id);
         else if (m.was !== "kept") await o.ops.write(m.id, m.was.bytes);
       }

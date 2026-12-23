@@ -19,6 +19,10 @@ export type Backup = {
   /** Paths on the host that this route cannot copy faithfully; a
    * rollback leaves them as they are. */
   uncopied?: string[];
+  /** Paths this deploy will send that were not on the host. */
+  absent?: string[];
+  /** Size and date at the host of each uncopied file, where it says. */
+  stamps?: Record<string, string>;
   /** The version or deployment live at the time. */
   liveRef?: string;
   /** Each page's state then, where the host has one (draft, publish). */
@@ -44,14 +48,18 @@ export interface HostAdapter {
   readonly type: HostType;
   /** Read-only: authenticate, list one level, read the platform. */
   probe(): Promise<Probe>;
-  backup(): Promise<Backup>;
+  /** With `paths`: only what a deploy of those would write over. */
+  backup(paths?: string[]): Promise<Backup>;
+  /** Whether this site or project is the one serving `domain`. */
+  servesDomain?(domain: string): Promise<boolean>;
   deploy(files: SiteFile[], target: Target): Promise<Deployed>;
   rollback(r: Restore): Promise<void>;
 }
 
 export type HostCode =
   | "token-rejected" | "scope-too-narrow" | "not-found" | "rate-limited"
-  | "host-error" | "bad-answer" | "refused-by-host" | "rolled-back";
+  | "host-error" | "bad-answer" | "refused-by-host" | "rolled-back"
+  | "not-restored" | "no-earlier-version";
 
 /** Says what failed in words that carry no secret. */
 export class HostError extends Error {
@@ -83,4 +91,8 @@ export const WHY: Record<HostCode, string> = {
   "bad-answer": "the host answered in a shape we do not know",
   "refused-by-host": "the host refused the request",
   "rolled-back": "the live check failed and the site was put back",
+  "not-restored": "the live check failed and the old site was NOT "
+    + "restored",
+  "no-earlier-version": "the live check failed, and there was no earlier "
+    + "version to go back to",
 };

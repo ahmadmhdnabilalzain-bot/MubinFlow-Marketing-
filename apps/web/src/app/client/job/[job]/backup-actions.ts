@@ -10,7 +10,8 @@ export async function confirmBackupAct(f: FormData) {
   const job = String(f.get("job") ?? "");
   const to = `/client/job/${encodeURIComponent(job)}`;
   if (f.get("made") !== "on") redirect(`${to}?hb=untick#host-backup`);
-  const r = await confirmOwnBackup(seat, seat.client, job);
+  const r = await confirmOwnBackup(seat, seat.client, job,
+    String(f.get("seen") ?? ""));
   redirect(`${to}?hb=${r.ok ? "ok" : encodeURIComponent(r.code)}`
     + "#host-backup");
 }

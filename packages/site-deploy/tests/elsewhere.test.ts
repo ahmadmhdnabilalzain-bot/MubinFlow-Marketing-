@@ -8,7 +8,9 @@ import {
   hostKey, type ElsewhereInput, type HostRef,
 } from "../src";
 import type { SiteFile } from "../src/adapter";
+import type { Held } from "../src/launch/elsewhere";
 import type { LaunchState } from "../src/launch/state";
+import { memoryBackups } from "./backups";
 import { fakeCpanel, ROOT } from "./fake-cpanel";
 import { CLIENT, file, KEY, opts } from "./kit";
 
@@ -18,8 +20,10 @@ beforeAll(async () => { host = await fakeCpanel(KEY); });
 afterAll(() => host.close());
 beforeEach(() => {
   host.disk.clear();
+  host.dirs.clear();
+  host.dirs.add(ROOT);
   host.state.stale = false;
-  host.disk.set(`${ROOT}/index.html`, Buffer.from("<html>OLD"));
+  host.put(`${ROOT}/index.html`, Buffer.from("<html>OLD"));
 });
 
 const page = (title: string, dir: string, at: string) =>
@@ -43,6 +47,7 @@ function input(over: Partial<ElsewhereInput> = {}): ElsewhereInput {
   options: opts(host.http), host: ref, domain: "demo.example",
   approved: { fingerprint: print, at: "t" }, gates: "g", state,
   save: () => {}, confirms: [], sleep: async () => {},
+  backups: memoryBackups(),
   receive: async (f) => ({ ok: true, files: f }), ...over };
 }
 const served = () => host.disk.get(`${ROOT}/index.html`)?.toString();
@@ -71,34 +76,38 @@ describe("live on the client's cPanel", () => {
     expect(i.state.live).toBeUndefined();
   });
   it("waits for every file to be confirmed, then goes on", async () => {
-    host.disk.set(`${ROOT}/logo.png`, Buffer.from("old-logo"));
+    host.put(`${ROOT}/logo.png`, Buffer.from("old-logo"));
     const held = await goLiveElsewhere(input());
     expect(held).toMatchObject({ ok: false, code: "host-backup-needed",
       files: ["logo.png"], hostKey: hostKey(ref) });
     expect(served()).toBe("<html>OLD");
     const store = marketingMemoryStore();
     await confirmHostBackup(store, { host: ref, files: ["logo.png"],
-      now: NOW - 1000, by: { kind: "client", id: "sara" } });
+      now: NOW - 1000, by: { kind: "client", id: "sara" },
+      attempt: held.ok ? "" : (held as Held).attempt,
+      stamps: (held as Held).stamps });
     const confirms = await hostBackups(store, ref);
     expect(await goLiveElsewhere(input({ confirms })))
       .toMatchObject({ ok: true });
   });
-  it("counts no confirmation for another folder or for files before "
-    + "our last publish", async () => {
-    host.disk.set(`${ROOT}/logo.png`, Buffer.from("old-logo"));
+  it("counts no confirmation for another folder, another publish or a "
+    + "file since changed", async () => {
+    host.put(`${ROOT}/logo.png`, Buffer.from("old-logo"));
+    const held = await goLiveElsewhere(input()) as Held;
     const store = marketingMemoryStore();
+    const by = { kind: "client", id: "sara" };
+    const given = { host: ref, files: ["logo.png"], now: NOW, by,
+      attempt: held.attempt, stamps: held.stamps };
     const other = { ...ref, facts: { ...ref.facts, docroot: "/shop" } };
-    await confirmHostBackup(store, { host: other, files: ["logo.png"],
-      now: NOW, by: { kind: "client", id: "sara" } });
+    await confirmHostBackup(store, { ...given, host: other });
     expect(await hostBackups(store, ref)).toEqual([]);
-    await confirmHostBackup(store, { host: ref, files: ["logo.png"],
-      now: NOW - 9000, by: { kind: "client", id: "sara" } });
-    const i = input({ confirms: await hostBackups(store, ref) });
-    i.state.live = { fingerprint: "old", stamp: "B0", deployId: "d",
-      url: "https://demo.example", at: new Date(NOW - 5000)
-        .toISOString() };
-    expect(await goLiveElsewhere(i)).toMatchObject({ ok: false,
-      code: "host-backup-needed" });
+    await confirmHostBackup(store, { ...given, attempt: "another" });
+    await confirmHostBackup(store, given);
+    // the client's own file is changed at their host after they confirm
+    host.put(`${ROOT}/logo.png`, Buffer.from("newer-logo"));
+    const confirms = await hostBackups(store, ref);
+    expect(await goLiveElsewhere(input({ confirms })))
+      .toMatchObject({ ok: false, code: "host-backup-needed" });
   });
   it("publishes nothing the client has not approved", async () => {
     const r = await goLiveElsewhere(input({ approved: undefined }));

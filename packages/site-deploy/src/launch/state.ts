@@ -26,6 +26,9 @@ export type LaunchState = {
    * `seenAt` once the host sees their record. */
   domain?: { host: string; target: string; checkedAt: string;
     seenAt?: string | undefined };
+  /** The kept copy of what the last publish wrote over. `pending`: the
+   * publish has not ended well, so it is restored before anything. */
+  restore?: { takenAt: string; pending: boolean; deployId?: string };
   /** The build taken down by hand: it is not put up again. */
   rolledBack?: string;
   /** Switches of one build that were put back, and when the last. */

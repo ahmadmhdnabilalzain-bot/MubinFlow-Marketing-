@@ -38,6 +38,7 @@ const NEXT: Record<HostCode, "retry" | "second-route" | "triage"
   "not-found": "client", "rate-limited": "retry",
   "host-error": "retry", "bad-answer": "triage",
   "refused-by-host": "second-route", "rolled-back": "triage",
+  "not-restored": "triage", "no-earlier-version": "triage",
 };
 
 /** Removes the secret and its base64 forms from a message. */

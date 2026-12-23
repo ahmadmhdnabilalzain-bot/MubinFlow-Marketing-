@@ -18,7 +18,11 @@ const files = [file("index.html", "<h1>Demo Bakery</h1>"),
   file("menu/index.html", "<h1>Menu</h1>"), file("robots.txt", "ok")];
 const vercel = [on("POST", "/v13/deployments", reply(200,
   { id: "dpl_new", url: "demo.vercel.example" })),
-on("POST", "/promote/", reply(200, {}))];
+on("POST", "/v2/files", reply(200, {})),
+on("GET", "/v13/deployments/", reply(200, { readyState: "READY" })),
+on("GET", "/v9/projects/", reply(200, { id: "prj",
+  targets: { production: { id: "dpl_new" } } })),
+on("POST", "/v10/projects/prj/promote/", reply(201, {}))];
 const site = (ok: boolean) => (r: { url: string }) =>
   r.url.startsWith("https://demobakery.example")
     ? (ok ? reply(200, "<h1>Demo Bakery</h1>") : reply(500)) : undefined;

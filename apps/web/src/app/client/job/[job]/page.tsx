@@ -16,7 +16,8 @@ import { JobApproval, JobChanges, JobMotion, JobPay } from
   "../../../../components/client/job-cards";
 import { HostAccess } from "../../../../components/client/host-access";
 import { HostBackup } from "../../../../components/client/host-backup";
-import { backupCard } from "../../../../server/data/mine-backup";
+import { backupCard, launchWaits } from
+  "../../../../server/data/mine-backup";
 import { DomainSteps } from
   "../../../../components/client/domain-steps";
 import { launchOf, launchOn } from
@@ -60,6 +61,8 @@ export default async function JobPage({ params, searchParams }: {
     && v.hosting !== undefined && v.hosting.host !== "none-yet"
     && Boolean(v.hosting.domain);
   const launch = canLaunch ? await launchOf(seat, seat.client, job) : null;
+  const waits = canLaunch
+    ? await launchWaits(seat, seat.client, job) : null;
   const onCloudflare = canLaunch && v.hosting?.host === "cloudflare"
     && (!launch?.ok || (launch.value.hostType ?? "cloudflare")
       === "cloudflare");
@@ -88,7 +91,7 @@ export default async function JobPage({ params, searchParams }: {
     <JobHosting v={v} job={job} launched={onCloudflare} typed={typed} />
     {launch?.ok ? <><HostAccess job={job} access={launch.value.access}
       owner={seat.signer.role === "client-owner"} outcome={q.la}
-      rights={q.rights} typed={typed} picked={q.on} kept={
+      rights={q.rights} typed={typed} picked={q.on} waits={waits} kept={
         launch.value.hostType} named={v.hosting?.host ?? ""}
       liveAt={!onCloudflare && launch.value.domain?.state === "live"
         ? launch.value.domain.host : undefined} />

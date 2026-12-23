@@ -11,7 +11,14 @@ export type Call = {
 
 /** Sends it; any status outside 2xx throws a `HostError`. */
 export async function call(http: Http, c: Call): Promise<HttpResponse> {
-  const r = await http({ ...c });
+  let r = await http({ ...c });
+  // a host that says how long to wait is waited for, a few times
+  for (let n = 0; n < 3 && r.status === 429; n++) {
+    const s = Number(r.headers["retry-after"]);
+    if (!(s >= 0 && s <= 60)) break;
+    await new Promise((done) => setTimeout(done, s * 1000));
+    r = await http({ ...c });
+  }
   if (r.status >= 200 && r.status < 300) return r;
   throw new HostError(codeOfStatus(r.status),
     `${c.method} answered ${r.status}`);

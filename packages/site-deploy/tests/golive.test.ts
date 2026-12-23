@@ -95,7 +95,11 @@ describe("the free checks before any write", () => {
 
 const vercel = [on("POST", "/v13/deployments", reply(200,
   { id: "dpl_new", url: "demo.vercel.example" })),
-on("POST", "/promote/", reply(200, {}))];
+on("POST", "/v2/files", reply(200, {})),
+on("GET", "/v13/deployments/", reply(200, { readyState: "READY" })),
+on("GET", "/v9/projects/", reply(200, { id: "prj",
+  targets: { production: { id: "dpl_new" } } })),
+on("POST", "/v10/projects/prj/promote/", reply(201, {}))];
 const site = (ok: boolean) => (r: { url: string }) =>
   r.url.startsWith("https://demobakery.example")
     ? (ok ? reply(200, "<h1>Demo Bakery</h1>") : reply(500)) : undefined;
@@ -130,12 +134,13 @@ describe("going live", () => {
   });
   it("sends a failed rollback of a first launch to the triage seat",
     async () => {
-      const { http } = scripted(...vercel.slice(0, 1), site(false));
+      const { http } = scripted(...vercel.slice(0, 2), site(false));
       const r = await goLive(opts(http), input({ backup: { files: [],
         notes: [], limits: [] } }));
-      expect(r).toMatchObject({ ok: false, code: "rolled-back",
+      expect(r).toMatchObject({ ok: false, code: "no-earlier-version",
         next: "triage" });
-      if (!r.ok) expect(r.message).toContain("triage seat restores");
+      // nothing came before, so nothing is said to have been put back
+      if (!r.ok) expect(r.message).toContain("no earlier version");
     });
   it("smoke test names a missing marker and an unreachable page",
     async () => {
@@ -182,8 +187,8 @@ describe("backup and the restore rehearsal", () => {
     });
   it("says a platform host rolls back by a platform call", async () => {
     const { http } = scripted(
-      on("GET", "/v6/deployments", reply(200,
-        { deployments: [{ uid: "dpl_old" }] })));
+      on("GET", "/v9/projects/", reply(200,
+        { targets: { production: { id: "dpl_old" } } })));
     const r = await backUp(opts(http), hostRef("vercel"),
       { put: async () => undefined }, { now: () => NOW });
     expect(r).toMatchObject({ ok: true, record: { liveRef: "dpl_old",

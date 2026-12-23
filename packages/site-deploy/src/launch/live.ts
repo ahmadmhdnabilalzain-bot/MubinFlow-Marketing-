@@ -8,6 +8,7 @@ import { backUp, type BackupRecord } from "../backup";
 import { withAccount, type DeployOptions, type HostRef }
   from "../credential";
 import { goLive, type PreLaunch } from "../golive";
+import type { BackupConfirm } from "../host-backup";
 import { fingerprintOf, inboxPrint } from "../release";
 import { account, bindForm, ensureDomain, ensureProject, restoreWorker,
   workerUrl, workerVersion } from "./account";
@@ -30,7 +31,9 @@ export type LiveInput = { site: Site; tools: Tools; stamp: string;
     inbox?: string | null | undefined } | undefined;
   /** How the build passed the flow's own gates. */
   gates: string;
-  state: LaunchState; save(s: LaunchState): void };
+  state: LaunchState; save(s: LaunchState): void;
+  /** What people have confirmed of this host's own backup. */
+  confirms?: BackupConfirm[] | undefined };
 export type Live = Answer<{ url: string; already: boolean }>;
 export type Stopped = Refusal & { steps?: string[] };
 
@@ -159,6 +162,7 @@ async function switchOver(i: LiveInput, m: Made, formServer?: string) {
       by: "client-owner", at: i.approved!.at,
       planHash: fingerprintOf(m.files, i.site.config, i.inbox) },
     config: i.site.config, inbox: i.inbox ?? null,
+    hostBackups: i.confirms ?? [], attempt: m.fingerprint,
     preLaunch: evidenceOf(i.site.files, i.state.staging!, i.gates,
       i.site.config !== null) as PreLaunch,
     stagingProved: true, now: i.tools.now(),

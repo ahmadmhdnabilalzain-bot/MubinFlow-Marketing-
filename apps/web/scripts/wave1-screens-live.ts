@@ -75,8 +75,7 @@ function waiting(file: string) {
   fs.writeFileSync(file, JSON.stringify({ ...o,
     hosting: { host: "cpanel", domain: "demo.example" },
     hostAccess: { ref: "ref-demo" }, siteLaunch: { problem: {
-      step: "site-live", code: refused.code,
-      message: refused.message } } }));
+      ...refused, step: "site-live" } } }));
 }
 
 async function main() {

@@ -17,6 +17,10 @@ export type BackupRecord = {
 export type BackupStore = {
   put(client: string, takenAt: string, b: Backup): Promise<void>;
 };
+/** A store a restore can be made from after any stop. */
+export type KeptBackups = BackupStore & {
+  get(client: string, takenAt: string): Promise<Backup | undefined>;
+};
 export type Clock = { now(): number };
 
 export const FRESH_MS = 60 * 60 * 1000;
@@ -32,10 +36,11 @@ export function hashFiles(b: Backup): string {
 /** Takes the backup, stores it, and rehearses the restore on staging. */
 export async function backUp(
   o: DeployOptions, h: HostRef, store: BackupStore, clock: Clock,
+  paths?: string[],
 ): Promise<Answer<{ record: BackupRecord; backup: Backup }>> {
   return withHost(o, h, async (a) => {
     const takenAt = new Date(clock.now()).toISOString();
-    const backup = await a.backup();
+    const backup = await a.backup(paths);
     await store.put(h.client, takenAt, backup);
     const base = { takenAt, hash: hashFiles(backup),
       fileCount: backup.files.length, limits: backup.limits,

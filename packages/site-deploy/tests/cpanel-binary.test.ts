@@ -34,7 +34,7 @@ beforeAll(async () => {
     } else {
       const form = await new Response(Buffer.concat(chunks), { headers:
         { "content-type": req.headers["content-type"]! } }).formData();
-      const file = form.get("file-1");
+      const file = form.get("file-0");
       if (u.pathname.endsWith("upload_files") && file instanceof File) {
         if (refuseUpload) data = { succeeded: 0, failed: 1 };
         else {

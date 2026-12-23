@@ -1458,6 +1458,29 @@
   "actionFailed": "That could not be done."
  },
   "host-access": {
+    "waits-other": "Publishing is waiting. Our team has been told.",
+    "waits-key": [
+      "Your host no longer accepts our key. Give us access ",
+      "again below."
+    ],
+    "waits-first": [
+      "The new site did not load correctly and there was no ",
+      "earlier version. Our team has been told."
+    ],
+    "waits-not-restored": [
+      "Publishing failed and your earlier site was not ",
+      "restored. Our team has been told. You can also restore ",
+      "it from your host's backup."
+    ],
+    "waits-back": [
+      "The new version did not load correctly, so your earlier ",
+      "site was put back. We are looking into it."
+    ],
+    "waits-domain": [
+      "Your hosting account does not serve your domain yet. ",
+      "Add the domain there, then set the DNS record it shows ",
+      "at your registrar. Nothing was changed."
+    ],
     "title": "Access to your hosting",
     "lead": [
       "We put your website live on your own hosting. Choose where ",

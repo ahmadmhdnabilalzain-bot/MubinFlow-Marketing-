@@ -10,6 +10,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
+import { backupFiles } from './host-backups.mjs';
 import { inboxOf } from './launch-print.mjs';
 import { BACK, LIVE, STAGING } from './site-launch-due.mjs';
 
@@ -50,11 +51,18 @@ async function failed(ctx, step, r) {
   const problem = { step, message: r.message, code: r.code,
     ...(r.steps ? { clientSteps: r.steps } : {}),
     // every file, so the client's page can have all of them confirmed
-    ...(r.files ? { files: r.files, hostKey: r.hostKey } : {}) };
+    ...(r.files ? { files: r.files, hostKey: r.hostKey,
+      stamps: r.stamps, attempt: r.attempt } : {}) };
   const was = readJson(file).siteLaunch?.problem;
   keep(file, { problem: { ...problem, at: new Date().toISOString() } });
   if (r.next === 'triage' && was?.message !== r.message) {
     await deps.tell?.(order.client, jobNumber, `${step}: ${r.message}`);
+  }
+  // every stuck launch is on the team's queue; waiting for the client's
+  // own backup is their move, filed when they give it
+  if (r.code !== 'host-backup-needed') {
+    await deps.matter?.(order.client, jobNumber,
+      `${step}: ${r.message}`);
   }
   return wait(r.message, r.steps ? { clientSteps: r.steps } : {});
 }
@@ -104,7 +112,8 @@ const saveState = (file) => (s) => keep(file, s.prepared ? s
   : { ...s, prepared: undefined });
 
 /** The order is live: said once on the order, the problem cleared. */
-function up(file, url) {
+async function up({ file, deps, order, jobNumber }, url) {
+  await deps.matterDone?.(order.client, jobNumber);
   note(file, (o) => ({ ...o, live: true,
     siteLaunch: { ...o.siteLaunch, problem: undefined } }));
   return { ok: true, note: `live: ${url}` };
@@ -123,12 +132,15 @@ async function liveElsewhere(ctx, at, host) {
     gates: `${at.stamp} filed through the flow's gates`,
     state: order.siteLaunch ?? {}, save: saveState(file),
     confirms: await deps.hostBackups?.(host) ?? [],
-    sleep: deps.sleep,
+    backups: backupFiles(file), sleep: deps.sleep,
+    // enquiries go to the inbox the client approved with the build
     receive: (files) => (deps.receive
       ? deps.receive({ client: order.client, job: jobNumber, files,
-        orderDir: path.dirname(path.resolve(file)) })
+        orderDir: path.dirname(path.resolve(file)),
+        ...(at.site.config === null ? {}
+          : { inbox: inboxOf(order, deps.env ?? process.env) }) })
       : Promise.resolve({ ok: true, files })) });
-  return r.ok ? up(file, r.url) : failed(ctx, LIVE, r);
+  return r.ok ? up(ctx, r.url) : failed(ctx, LIVE, r);
 }
 
 async function live(ctx, at) {
@@ -140,6 +152,8 @@ async function live(ctx, at) {
   const env = deps.env ?? process.env;
   const { goLiveSite, SENDING } = await pkg('launch/index.ts');
   const state = order.siteLaunch ?? {};
+  const confirms = await deps.hostBackups?.({ ...hostOf(order),
+    type: 'cloudflare', facts: {} }) ?? [];
   const r = await goLiveSite({ site: at.site, stamp: at.stamp,
     tools: toolsOf(deps), options: deps.options, host: hostOf(order),
     domain: order.hosting.domain, registrar: order.hosting.registrar,
@@ -147,8 +161,8 @@ async function live(ctx, at) {
     mailSending: env[SENDING] === 'on',
     approved: approvalOf(order),
     gates: `${at.stamp} filed through the flow's gates`,
-    state, save: saveState(file) });
-  return r.ok ? up(file, r.url) : failed(ctx, LIVE, r);
+    state, save: saveState(file), confirms });
+  return r.ok ? up(ctx, r.url) : failed(ctx, LIVE, r);
 }
 
 /** One launch step of the order; a repeat of a done one changes
@@ -167,18 +181,27 @@ export async function siteLaunchStep({ file, step, jobNumber, deps = {} }) {
 export const askRollback = (file) => keep(file,
   { rollbackAsked: Date.now() });
 
+/** cPanel, Netlify, Vercel: back to the copy kept at the publish. */
+async function backElsewhere(ctx, host) {
+  const { file, deps, order } = ctx;
+  const { rollbackElsewhere } = await pkg('launch/index.ts');
+  const state = order.siteLaunch ?? {};
+  const r = await rollbackElsewhere({ options: deps.options, host,
+    backups: backupFiles(file), state,
+    save: (s) => keep(file, { ...s, rollbackAsked: undefined }) });
+  if (r.ok) return { ok: true, note: 'rolled back' };
+  // said once, on the queue; asking again is a new request
+  keep(file, { rollbackAsked: undefined });
+  return failed(ctx, BACK, r);
+}
+
 export async function rollbackStep({ file, jobNumber, deps }) {
   const order = readJson(file);
   if (!deps.options || !order.hostAccess?.ref) {
     return wait('the client\'s host access is not connected');
   }
-  if (elsewhere(order)) {
-    // the old files were put back only if the read-back failed; later the
-    // host's own backup is the way back, and the request is not kept
-    keep(file, { rollbackAsked: undefined });
-    return wait('on this host an older version is restored from the '
-      + 'host\'s own backup or deploy history');
-  }
+  const host = elsewhere(order);
+  if (host) return backElsewhere({ file, deps, order, jobNumber }, host);
   const { rollbackSite } = await pkg('launch/index.ts');
   const r = await rollbackSite({ options: deps.options, job: jobNumber,
     host: hostOf(order), state: order.siteLaunch ?? {},

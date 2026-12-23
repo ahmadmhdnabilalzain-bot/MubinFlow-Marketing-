@@ -4,20 +4,32 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { fetchHttp, type Http } from "../src/http";
+import { CPANEL, outside } from "./provider-specs";
 
 export const ROOT = "/public_html";
 
 export async function fakeCpanel(token: string) {
   const disk = new Map<string, Buffer>();
-  const state = { down: false, stale: false, calls: 0 };
+  const dirs = new Set<string>([ROOT]);
+  const stamps = new Map<string, number>();
+  const state = { down: false, stale: false, calls: 0,
+    refused: [] as string[], failAfter: Infinity };
+  const put = (path: string, bytes: Buffer) => {
+    disk.set(path, bytes);
+    stamps.set(path, (stamps.get(path) ?? 0) + 1);
+  };
   const rows = (dir: string) => {
-    const seen = new Map<string, string>();
-    for (const p of disk.keys()) {
-      if (!p.startsWith(`${dir}/`)) continue;
-      const [name, ...rest] = p.slice(dir.length + 1).split("/");
-      seen.set(name!, rest.length ? "dir" : "file");
+    const seen = new Map<string, object>();
+    for (const d of dirs) {
+      if (d.slice(0, d.lastIndexOf("/")) === dir) seen.set(d, {
+        file: d.slice(dir.length + 1), type: "dir" });
     }
-    return [...seen].map(([file, type]) => ({ file, type }));
+    for (const [p, b] of disk) {
+      if (p.slice(0, p.lastIndexOf("/")) !== dir) continue;
+      seen.set(p, { file: p.slice(dir.length + 1), type: "file",
+        size: b.length, mtime: stamps.get(p) ?? 0 });
+    }
+    return [...seen.values()];
   };
   const server = createServer(async (req, res) => {
     const chunks: Buffer[] = [];
@@ -27,7 +39,7 @@ export async function fakeCpanel(token: string) {
     if (!u.pathname.startsWith("/execute/")) {
       // the public site; `stale`: a cache that still serves the old page
       const path = u.pathname.endsWith("/") ? `${u.pathname}index.html`
-        : u.pathname;
+        : decodeURIComponent(u.pathname);
       const got = state.stale ? undefined : disk.get(ROOT + path);
       res.statusCode = got ? 200 : 404;
       return res.end(got ?? "not here");
@@ -37,27 +49,45 @@ export async function fakeCpanel(token: string) {
       res.statusCode = state.down ? 500 : 401;
       return res.end("no");
     }
+    const form = req.method === "POST" && chunks.length
+      ? await new Response(Buffer.concat(chunks), { headers:
+        { "content-type": req.headers["content-type"]! } }).formData()
+      : undefined;
+    const bad = outside(CPANEL, req.method!, u,
+      [...form?.keys() ?? []]);
+    if (bad) {
+      state.refused.push(bad);
+      res.statusCode = 404;
+      return res.end(bad);
+    }
     const q = (k: string) => u.searchParams.get(k)!;
     const call = u.pathname.split("/").pop();
     let data: unknown = {}, status = 1;
-    if (call === "list_files") data = rows(q("dir"));
-    else if (call === "get_file_content") {
+    // a folder that is not there cannot be listed or written into
+    if (call === "list_files") {
+      if (!dirs.has(q("dir"))) status = 0;
+      else data = rows(q("dir"));
+    } else if (call === "get_file_content") {
       const buf = disk.get(`${q("dir")}/${q("file")}`);
       if (!buf) status = 0;
       else data = u.searchParams.get("from_charset")
         ? { content: buf.toString("latin1"), from_charset: "ISO-8859-1" }
         : { content: buf.toString("utf8") };
-    } else if (call === "trash") disk.delete(`${q("dir")}/${q("file")}`);
-    else {
-      const form = await new Response(Buffer.concat(chunks), { headers:
-        { "content-type": req.headers["content-type"]! } }).formData();
-      const file = form.get("file-1");
-      if (call === "upload_files" && file instanceof File) {
-        disk.set(`${form.get("dir")}/${file.name}`,
-          Buffer.from(await file.arrayBuffer()));
+    } else if (call === "trash_file") {
+      if (!disk.delete(q("path")) && !dirs.delete(q("path"))) status = 0;
+    } else if (call === "mkdir") {
+      if (!dirs.has(q("path"))) status = 0;
+      else dirs.add(`${q("path")}/${q("name")}`);
+    } else {
+      const file = form!.get("file-0");
+      const dir = String(form!.get("dir"));
+      if (!dirs.has(dir) || !(file instanceof File)
+        || state.failAfter-- <= 0) {
+        data = { succeeded: 0, failed: 1 };
+      } else {
+        put(`${dir}/${file.name}`, Buffer.from(await file.arrayBuffer()));
         data = { succeeded: 1, failed: 0 };
-      } else disk.set(`${form.get("dir")}/${form.get("file")}`,
-        Buffer.from(String(form.get("content"))));
+      }
     }
     res.end(JSON.stringify({ status, data }));
   });
@@ -66,5 +96,5 @@ export async function fakeCpanel(token: string) {
   /** Every host name is this machine: nothing leaves it. */
   const http: Http = (r) => fetchHttp({ ...r, url: r.url
     .replace(/^https:\/\/[^/]+/, `http://127.0.0.1:${port}`) });
-  return { disk, state, http, close: () => server.close() };
+  return { disk, dirs, state, http, put, close: () => server.close() };
 }

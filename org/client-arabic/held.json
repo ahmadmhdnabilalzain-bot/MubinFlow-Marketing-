@@ -1429,6 +1429,10 @@
    ]
   },
   "host-backup": {
+      "changed": [
+        "The list of files changed. Read it again, ",
+        "then confirm."
+      ],
    "title": [
     "Publishing is waiting for your backup"
    ],

@@ -30,6 +30,8 @@ export const KINDS: Record<string, L> = {
     + "بكثير. تحققوا إن كان هجومًا"),
   "form-unsent": l("Website enquiries could not be e-mailed to a client",
     "تعذر إرسال استفسارات الموقع إلى العميل بالبريد"),
+  "launch-stuck": l("A website could not be put live and is waiting",
+    "تعذر نشر أحد المواقع وهو بالانتظار"),
   "host-backup-confirmed": l("The client confirmed their host's backup. "
     + "The launch goes on by itself", "أكد العميل وجود نسخة احتياطية عند "
     + "المستضيف. ويستمر النشر من تلقاء نفسه"),
