@@ -14,6 +14,7 @@ import { marketingRequestRevision } from
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { composeNotes, parseNotes } from "../../server/data/mine-notes";
 import { saveAnswersOf } from "../../server/data/mine-answers";
+import { heldIntake } from "../../server/data/held-intake";
 import { helpRaise } from "../../server/data/help";
 import { kit } from "../../server/host";
 import { requireClientPerson } from "../../server/seat";
@@ -72,7 +73,9 @@ export async function saveFiles(f: FormData) {
   if (website || notes) {
     // the notes box holds the client's own words; the business step's
     // line and the answers to questions are kept beside them
-    const held = await readNotes(seat.client);
+    const g = await heldIntake(await kit(), seat.client);
+    if (!g.ok) back(to, { ok: false, code: "store-failed" });
+    const held = parseNotes(g.record?.notesData ?? "");
     const composed = composeNotes({ ...held, notes });
     if (tooLong(composed, "setupNotes")) back(to, TOO_LONG);
     const d = await s.intake.saveDetails({ ...base,
@@ -96,11 +99,6 @@ export async function saveFiles(f: FormData) {
   if (files.length === 0) back(to, { ok: true });
   const a = await s.intake.attach({ ...base, files });
   back(to, a);
-}
-
-async function readNotes(client: string) {
-  const g = await (await kit()).ports.store.get(client, "intake", client);
-  return parseNotes(g.ok ? g.record.notesData : "");
 }
 
 /** The answers to the questions for the client, kept in the intake. */

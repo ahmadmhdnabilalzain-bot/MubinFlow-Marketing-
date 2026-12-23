@@ -5,7 +5,8 @@ import { marketingBudgetPeriodFor }
   from "@payroll/marketing/marketing";
 import type { Seat } from "../seat";
 import { POSTING } from "../../lib/platforms";
-import { seatFor, yes, type Result } from "./common";
+import { no, seatFor, yes, type Result } from "./common";
+import { heldIntake } from "./held-intake";
 import { parseNotes } from "./mine-notes";
 import type { SetupView } from "./mine-types";
 
@@ -27,13 +28,14 @@ export async function setupOf(seat: Seat, client: string):
   const fixed = period.endsWith("-1d") ? null : marketingPeriodOf(period);
   const [pr, it, ch, bu, se, cons] = await Promise.all([
     store.get(client, "profile", client),
-    store.get(client, "intake", client),
+    heldIntake(s.value, client),
     store.get(client, "content-choice", client),
     store.get(client, "period-budget", period),
     store.get(client, "settings", client),
     Promise.all(POSTING.map((p) => store.get(client, "connection", p)))]);
+  if (!it.ok) return no("internal-error", it.message);
   const p = pr.ok ? pr.record : null;
-  const i = it.ok ? it.record : null;
+  const i = it.record;
   const set = se.ok ? se.record : null;
   const view: SetupView = { period,
     today: day.ok ? day.date : "",
