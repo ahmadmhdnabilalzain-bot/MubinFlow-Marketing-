@@ -6,7 +6,10 @@
 // (pieces/<client>/<order>/), so the client's screen can show them.
 import { coverIds, drawCover } from './social-cover.mjs';
 import { falDoor } from './social-people.mjs';
-import { personOf, scenePrompt, sceneSet } from './social-scenes.mjs';
+import { doorsOf, personOf, scenePrompt, sceneSet }
+  from './social-scenes.mjs';
+import { adultShot } from './adult-shot.mjs';
+import { AgeRefused } from './people-age.mjs';
 import { ideaFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
 import { backToIdeas, buyerFaults } from './social-buyer.mjs';
@@ -64,6 +67,10 @@ import { layoutReasons, layoutStep, leftToDesigner, piecePictures,
   usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
+import { directStep, mendOf, monitorsOf, reworded }
+  from './social-direct.mjs';
+import { lockStep, lockedShot } from './social-lock.mjs';
+import { ownScenes } from './social-own-scene.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
 import { sameScript, scriptOf, scriptPiece, scriptSeams }
@@ -121,6 +128,12 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, hashtags = false, memory = false,
   describePicture, filesOf: filesGiven, arabicGate,
+  // a test's writer for the direction of the pictures
+  directAsk,
+  // the seat that finds the blank screens of a photographed monitor
+  seeScreens,
+  // who looks at a take to be locked: { ask, model }
+  lockSeat,
   // the design agent: with one, every post and carousel is laid out for
   // its order (a test's own writer keeps the old family path)
   designer,
@@ -186,21 +199,50 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // the slides' own scenes, made from the cover's picture (4zb)
   const whoOf = async (c, o) => ({ order: o,
     business: (await briefOf(c, o)).business });
-  const sceneDoor = async (c, o, w, cover, keepIt) => sceneSet({ w, cover,
-    who: await whoOf(c, o), keep: keepIt, edit: (peopleDoor ?? falDoor({
-      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)) })).edit });
+  const doorOf = (o, more) => peopleDoor ?? falDoor({ job: jobOf(o),
+    dir: jobDir(jobsRoot, jobOf(o)), ...more });
+  const sceneDoor = async (c, o, w, cover, keepIt, pin) => sceneSet({ w,
+    cover, pin, who: await whoOf(c, o), keep: keepIt,
+    doors: doorsOf(doorOf(o), jobDir(jobsRoot, jobOf(o))),
+    edit: async (a) => doorOf(o, { blankScreens: a.blankScreens })
+      .edit(a) });
+  // the cover: who it shows is cast from written fields; a refusal for
+  // age rewrites the scene and never stops the order
+  const coverShot = async (c, o, w, words) => {
+    const base = isFilm(w) ? null : personOf(w, await whoOf(c, o));
+    const mend = mendOf(w, jobDir(jobsRoot, jobOf(o)));
+    // a test's own picture maker asks no seat
+    const doors = doorsOf(pictures === pictureOrStandIn ? doorOf(o) : {},
+      jobDir(jobsRoot, jobOf(o)));
+    return adultShot({ ...doors, scene: w.picture, people: !!base,
+      shot: async (scene, people) => {
+        const who = people && base ? await doors.cast(base, { scene,
+          fields: w.design.people }) : null;
+        const r = await pictures({ prompt: isFilm(w) ? scene
+          : `${mend.words}${scenePrompt(scene, 0, who)}${words}`, scene,
+        ...(who ? { character: who } : {}), refs: mend.refs,
+        people: people && !!base, blankScreens: !!words,
+        ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
+        planCheck: (full) => picturePromptFaults({ ...w, picture: scene },
+          full),
+        dir: jobDir(jobsRoot, jobOf(o)) });
+        if (r.underAge) throw new AgeRefused(r.why);
+        return r;
+      } });
+  };
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
       ? drawCover(w.picture, screened(await brandFor(c, o)),
         (await langsOf(c, o))[0]) : undefined)),
     scenes: sceneDoor,
-    make: async (c, o, w) => pictures({ prompt: isFilm(w) ? w.picture
-      : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))),
-    people: !!w.design?.people,
-      ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
-      planCheck: (full) => picturePromptFaults(w, full),
-      dir: jobDir(jobsRoot, jobOf(o)) }),
+    monitors: monitorsOf({ brandFor, seeScreens, door }),
+    chosen: (c, o, w) => lockedShot(w, jobDir(jobsRoot, jobOf(o))),
+    own: async (c, o, w, keep, pin, see) => ownScenes({ w, keep, pin, see,
+      who: await whoOf(c, o),
+      doors: doorsOf(doorOf(o), jobDir(jobsRoot, jobOf(o))),
+      doorFor: () => doorOf(o, { blankScreens: true }) }),
+    make: (c, o, w, words = '') => coverShot(c, o, w, words),
     finish: async (c, o, id, w, r) => finishPost({ id, w, r,
       dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
       business: (await briefOf(c, o)).business,
@@ -298,7 +340,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   };
   const designed = async (c, o, w0, asked, id = 'p1', idea = '',
     locked = false) => {
-    const own = (x) => lay ? leftToDesigner(x) : x;
+    const had = fs.existsSync(sidecar(c, o, id))
+      ? written(c, o, id).design : undefined;
+    const own = (x) => lay ? leftToDesigner(x, had) : x;
     const b = await briefOf(c, o);
     const langs = languagesOf(b);
     const { left: _l, ...first } = w0;
@@ -310,7 +354,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       const why = [...strayArabic(cur, langs), ...!DESIGNED.has(cur.kind)
         ? (cur.design ? ['only a post or a carousel carries `design`'] : [])
         : lay ? await layoutReasons(cur, langs,
-          (await brandFor(c, o)).screens)
+          (await brandFor(c, o)).screens, (await brandFor(c, o)).desktop)
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
             business: b.business, trial, languages: langs })];
       const set = await setOfPiece(c, o, id, asked);
@@ -511,7 +555,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       && (Boolean(old.left) || (!positioningFaults(old.campaign,
         b.positioning, set).length
         && !refusedFaults(set.things, old, set.passed).length));
-    if (resumed) return { old, w: leftToDesigner(old), resumed };
+    if (resumed) {
+      return { old, w: leftToDesigner(old, old.design), resumed };
+    }
     const other = sort.standOn && sort.standOn !== old.campaign?.difference;
     const anew = sort.newIdea || Boolean(other) || !old.campaign?.idea;
     // new ideas are chosen only when the client turned this one down, or
@@ -682,6 +728,34 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     },
     // the words of a change and nothing else: no picture is paid for, and
     // the change takes them up as they stand (4zd)
+    // the pictures are directed anew and every word stays (4zd)
+    async say(c, o, p, change) {
+      const next = reworded(written(c, o, p.id), change);
+      await keep(c, o, p.id, { ...next, answers: roundOf(p) });
+      return next;
+    },
+    async lock(c, o, p, take) {
+      const w = written(c, o, p.id);
+      const base = personOf(w, await whoOf(c, o));
+      // the person in the take is cast by the written fields, as ever
+      const who = base && await doorsOf(doorOf(o), jobDir(jobsRoot,
+        jobOf(o))).cast(base, { scene: w.picture,
+        fields: w.design.people });
+      const next = await lockStep({ w, take, character: who,
+        dir: jobDir(jobsRoot, jobOf(o)), model: lockSeat?.model,
+        ask: (a) => door('social-lock', 'creative-director', c, o,
+          () => lockSeat.ask(a)) });
+      await keep(c, o, p.id, { ...next, answers: roundOf(p) });
+      return next;
+    },
+    async direct(c, o, p, review, base) {
+      const w = await directStep({ w: written(c, o, p.id), review, door,
+        brief: await briefOf(c, o), brand: await brandFor(c, o), base,
+        ...(directAsk ? { ask: directAsk } : {}), c, o, id: p.id });
+      w.answers = roundOf(p);
+      await keep(c, o, p.id, w);
+      return w;
+    },
     // what the buyer says of the words as they are kept now
     async read(c, o, p) {
       return buyerLook(c, o, written(c, o, p.id), await briefOf(c, o));

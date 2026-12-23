@@ -8,7 +8,7 @@ import './ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { productsIn } from './one-product.mjs';
-import { ownBrand, ownScreens } from './social-own-brand.mjs';
+import { ownBrand, ownDesktop, ownScreens } from './social-own-brand.mjs';
 import { fullName, pageFacts, setOf } from './social-own-products.mjs';
 import { DOSSIER } from './client-dossier.mjs';
 
@@ -145,6 +145,6 @@ export async function openOwnOrder(records, languages) {
     goals, days: [] });
   await records.put('social-brand', `${client}/${id}`,
     // our own wordmark and filed product screens, for the designed pieces
-    { ...ownBrand(OWN.product, languages),
+    { ...ownBrand(OWN.product, languages), desktop: ownDesktop(id),
       ...brandFrom(business, order.brand.colours) });
 }

@@ -261,7 +261,7 @@
   "people": {"model": "muse_image_2",
    "coversPixels": 2400000,
    "larger": "nano_banana_3",
-   "largerUpToPixels": 4200000,
+   "largerSizes": [["2K", 4200000], ["4K", 16700000]],
    "reason": "first in 6 of 6 unlabelled scenes; larger finals need 2K"},
   "place": {"model": "nano_banana_3", "reason": "not yet compared"},
   "product": {"model": "nano_banana_3", "reason": "not yet compared"},

@@ -1,0 +1,38 @@
+{
+ "id": "5838bea8aafb",
+ "turn": "first",
+ "prompt": "@Image1 is the main person's face and @Image2 the same person full length: take only their face, hair, skin, marks and build from them. The light, pose, expression, the clothes' creases and the place come from this description, never from the references: A wide, upright 4:5 still from a well-shot film: a working UAE insurance brokerage office of about fifteen people, mid-morning.\n\nUse @Image1 and @Image2 only for the main woman's face, hair and build; her light, pose and clothing creases come from this scene. Use @Image3, the chosen take of this scene, for its general arrangement of central aisle, desks and colleagues. Replace its main person with the woman from @Image1 and @Image2, and wherever this description differs from @Image3, follow the description.\n\nThe camera stands close to the front desks, about 1.6 metres high, tilted very slightly down and looking straight up the aisle, with a 35 mm lens at T5.6 and deep focus. The aisle is a clear path of floor running from the bottom edge into the room. It is an ordinary office room with a low suspended ceiling, about three metres high, its square tiles receding to the far wall. The ceiling and the far accent wall share one even, calm navy-charcoal tone, and the square ceiling lights are dimmed until they barely show. This quiet field fills the upper two fifths of the frame. Every person, head, desk, monitor and window sits whole below it.\n\nShe is the owner, an ordinary, particular woman of 50 who reads as exactly that age: slim, with a round face, warm olive skin, a slightly crooked nose, a small mole on her right cheek and slightly uneven eyebrows. Her short dark hair is clearly flecked with grey, most at the temples and along the parting, with a loose, uneven edge. She wears her own soft white long-sleeved blouse and charcoal trousers, modest in cut and creased from the day. About three metres from the camera and a little left of the centre line, she is mid-step forward, weight rolling onto the front foot, a plain coffee cup in her left hand and her right hand open in a question. She is half smiling, mid-sentence, her eyes on the colleague at the front left desk, with one small catchlight in them. Her head is turned only slightly, so her right cheek and its mole face the camera and take the window light. She stands in the open gap between the two back monitors.\n\nThere are four pale oak desks, each carrying one large monitor that faces the camera. The two front desks sit low in the frame, pulled in from the sides and turned towards the camera by different amounts, so that a clear strip of room shows between each front monitor and the edge of the picture. The two back desks stand one step further in, one on each side of the aisle and higher in the picture. All four monitors are switched on to completely blank, bright, evenly lit white screens inside thin dark bezels. Each is clearly separate and seen whole, all four corners visible, with open air in front of it.\n\nAt the front left, a man in his thirties in a sage-green shirt sits low at the outer side of his desk, between the monitor and the frame edge, angled across the aisle in three-quarter view. He looks up at her and answers with a raised, open hand. At the front right, a woman in a long-sleeved dusty-blue blouse and a dark headscarf sits low at the outer side of her desk, turned in her chair towards the owner, in profile, amused and listening. Both of their chairs have warm golden-amber backs, clearly seen. At the back desks, colleagues in differing covered office clothes sit beside their monitors, one concentrating and one quietly talking. Beyond this second row there are only soft figures and desk edges.\n\nThe one light source is mid-morning daylight from the left, through a window whose blinds are fully lowered, their tilted slats a shaded mid-grey. It models each face, brightest on the window side of cheeks, noses and knuckles, where it just begins to clip on the highest points. It falls off into broad, open shadow on the far side of each face, under chins and in the folds of sleeves, and grows dimmer towards the right of the room. Desktops bounce a soft warmth back into the faces, and colour is as this light gives it.\n\nThe office is in use, unevenly: on the left desks a loose stack of closed, plain files and folders, one plain closed file beside the front monitor, a desk phone and a small plant; the right desks hold much less. A jacket has slipped to one side of the front left man's chair back, leaving its amber showing. The only chairs in the foreground are the two that are occupied. All paper stays closed. Everyone is an invented adult, nobody known. Apart from the four monitor screens, the walls, windows and fittings are mid-toned or darker. Every object and surface is plain, in solid colours and natural materials.",
+ "model": "muse_image_2",
+ "size": "2K",
+ "verdict": {
+  "believed": true,
+  "tells": [
+   {
+    "where": "blue-shirt man behind the left desk and woman in the taupe headscarf behind the right desk",
+    "tell": "both work at the back of their monitors: the lit screens face the camera, not them. This is the strongest tell, but it is a staging fault, not a fault in the people"
+   },
+   {
+    "where": "walking woman, face",
+    "tell": "reads as the accepted person (same brow, nose, jaw and short dark wavy hair), but the grey strands and the mole beside the nose are barely visible and the skin is slightly smoother than in the reference"
+   },
+   {
+    "where": "walking woman's right hand and seated man's raised hand",
+    "tell": "the two open-palm gestures nearly mirror each other, which looks a little posed; the finger count and anatomy look right on both"
+   },
+   {
+    "where": "seated man in green, face",
+    "tell": "skin on the cheek and forehead is slightly even at full size; the beard, hair edge and eye still look natural"
+   },
+   {
+    "where": "blue-shirt man and woman in the taupe headscarf, faces",
+    "tell": "soft, with little skin detail, and each partly cut by a monitor edge; this passes as distance and focus fall-off"
+   },
+   {
+    "where": "walking woman, feet",
+    "tell": "the rear foot is mostly hidden behind the front leg, so the stride looks a little narrow; the weight on the front foot is believable"
+   }
+  ],
+  "crops": 8,
+  "change": "Each seated colleague faces the lit side of their own monitor, so the monitors in front of the people who face the camera show their plain dark backs to us. The walking woman has fine grey strands through her short dark wavy hair, the small mole on her cheek beside the nose, and visible pores and fine lines around the eyes and mouth in the window light. The seated man in green rests one hand on the desk and the other on his papers while he listens, so only the walking woman gestures. His cheek shows pores and uneven tone. She is in mid-stride, with the rear heel lifted and clearly visible behind her."
+ }
+}

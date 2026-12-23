@@ -1,8 +1,9 @@
 // The schema of a design document: every fault in plain words, so the
 // design agent can put it right. [] means it may be drawn.
 import { COVER_MIN, FACES, GROUNDS, HIERARCHY, MARGIN, SCRIMS, SIZES,
-  SLOTS, TONES, WEIGHTS, type Box, type FrameDoc, type Screen }
+  SLOTS, THREADS, TONES, WEIGHTS, type Box, type FrameDoc, type Screen }
   from "./types";
+import { threadTop } from "./thread";
 
 export interface Want { frames: number; height: number;
   screens: Screen[]; photo: boolean }
@@ -125,6 +126,22 @@ function setFaults(frames: FrameDoc[]): string[] {
     + "same layout: vary the composition from frame to frame"] : [];
 }
 
+/** A carried line keeps its band: no words and no screen reach into it. */
+function threadFaults(thread: unknown, frames: FrameDoc[], h: number):
+string[] {
+  if (thread === undefined) return [];
+  if (!oneOf(thread, THREADS)) return [`thread is one of ${THREADS
+    .join(", ")}`];
+  if (frames.length < 3) return ["a thread needs three frames or more"];
+  const top = threadTop(h);
+  return frames.flatMap((f, i) => [
+    ...(f.text.box.y + f.text.box.h > top ? [`frames[${i}].text.box ends `
+      + `above y ${top}: the carried line runs under it`] : []),
+    ...(f.picture?.source.startsWith("screen:")
+      && f.picture.box.y + f.picture.box.h > top ? [`frames[${i}]: the `
+      + `screen ends above y ${top}: the carried line runs under it`] : [])]);
+}
+
 export function checkDoc(doc: unknown, want: Want): string[] {
   if (!isObj(doc) || doc.v !== 1 || !Array.isArray(doc.frames)) {
     return ["a design document is { v: 1, frames: [...] }"];
@@ -134,5 +151,7 @@ export function checkDoc(doc: unknown, want: Want): string[] {
   if (doc.frames.length !== want.frames) return [
     `give exactly ${want.frames} frames, not ${doc.frames.length}`];
   const out = doc.frames.flatMap((f, i) => frameFaults(f, i, want));
-  return out.length ? out : setFaults(doc.frames as FrameDoc[]);
+  if (out.length) return out;
+  return [...threadFaults(doc.thread, doc.frames as FrameDoc[],
+    want.height), ...setFaults(doc.frames as FrameDoc[])];
 }

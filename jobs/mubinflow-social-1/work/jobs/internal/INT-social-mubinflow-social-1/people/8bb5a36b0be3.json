@@ -1,0 +1,50 @@
+{
+ "id": "8bb5a36b0be3",
+ "turn": "cast-full-0",
+ "prompt": "The same person as image 1, unchanged: A casting photograph of one man in a warm, daylit UAE office, seen from a slightly raised eye line about two metres up. The man of image 1 is the only person in the picture, standing alone and shown full length from hair to shoes in three-quarter view, with natural 50 mm lens proportions and deep focus. Keep his face, hair and build exactly as in image 1.\n\nHe is an invented adult, nobody known, aged 28, and he reads as that age and no older. He is slim, with deep brown skin, a round face, a slightly crooked nose and a single dimple. His skin shows visible pores, slightly uneven tone and a little shine on the forehead, a few stray hairs catch the light, and each eye holds one catchlight. He wears his own everyday clothes in a modest cut: a white long-sleeved shirt, charcoal trousers and worn dark brown shoes, creased from the day.\n\nHe is caught mid-action, taking an easy step along the open central aisle while fastening the button of one shirt cuff, his weight shifting onto his front foot and his eyes lifted toward the window light.\n\nThe aisle runs as a clear path from the bottom edge of the frame into the room. Two unoccupied pale oak desks stand on the left of the aisle and two on the right, one pair nearer the camera and one pair a little further back. Exactly four large computer monitors, one on each desk, are clearly separated from one another and turned to face the camera. From left to right: the first is on the nearer left desk at the left of the frame, the second on the further left desk closer to the aisle, the third on the further right desk closer to the aisle, and the fourth on the nearer right desk at the right of the frame. Each is switched on inside a thin dark bezel and shows a completely plain, bright, evenly lit white screen. These four are the only screens or white panels in the picture.\n\nThe man stands within the width of the aisle, between the two pairs of desks, with clear space between him and every monitor. Each screen is seen whole, with all four corners inside the frame and an open view in front of it.\n\nUpright 4:5 composition. The upper two fifths of the frame are calm, plain, even, deep navy-charcoal wall. The man, the desks and the monitors all stand whole in the lower three fifths, the top of his hair below the upper two fifths and his shoes just above the bottom edge. The bottom edge is plain floor.\n\nTall windows along the left side give warm natural mid-morning daylight, with a warm amber accent in the room and soft shadows falling to the right. The man and the desks are brightly and crisply lit so they read at thumbnail size. The desktops are clear, and every surface and object is smooth and plain. Shot on 35 mm motion picture film stock with gentle grain, true skin colour and the natural weave of real cloth.",
+ "model": "nano_banana_3",
+ "size": "2K",
+ "verdict": {
+  "believed": true,
+  "tells": [
+   {
+    "where": "skin, forehead and cheeks",
+    "tell": "Slightly even and smooth at full size, but pores, a cheek crease and uneven tone are visible. It reads as real skin."
+   },
+   {
+    "where": "eyes",
+    "tell": "Catchlights are small and roughly match the window side. The gaze goes off frame to the window side with no clear target. Not noticeable at viewing size."
+   },
+   {
+    "where": "teeth",
+    "tell": "Only a thin strip shows between the lips, with little separation between teeth. Too small to notice."
+   },
+   {
+    "where": "hair edge",
+    "tell": "The hairline and side edge are very neat, with few loose hairs against the dark wall. It passes as a fresh short cut."
+   },
+   {
+    "where": "ear",
+    "tell": "The one visible ear is soft in its inner folds, but its shape and position are right."
+   },
+   {
+    "where": "upper hand",
+    "tell": "Four fingers are clear and the thumb is hidden behind the hand. The loosely curled pose is a little stiff, with no merged or extra fingers."
+   },
+   {
+    "where": "lower hand at the cuff",
+    "tell": "The fingertips meet the cuff edge softly and the grip on the fabric is vague. The cuff-adjusting gesture still reads as natural."
+   },
+   {
+    "where": "feet and floor",
+    "tell": "The contact shadows under the shoes are faint for the window light, so he looks very slightly placed in the room. A fine tell only."
+   },
+   {
+    "where": "room around him",
+    "tell": "The desks mirror each other left and right, the screens are blank white and there are no chairs. It looks staged, but this is the setting and does not make the person look unreal."
+   }
+  ],
+  "crops": 2,
+  "change": "skin, forehead and cheeks: Slightly even and smooth at full size, but pores, a cheek crease and uneven tone are visible. It reads as real skin.; eyes: Catchlights are small and roughly match the window side. The gaze goes off frame to the window side with no clear target. Not noticeable at viewing size.; teeth: Only a thin strip shows between the lips, with little separation between teeth. Too small to notice.; hair edge: The hairline and side edge are very neat, with few loose hairs against the dark wall. It passes as a fresh short cut.; ear: The one visible ear is soft in its inner folds, but its shape and position are right.; upper hand: Four fingers are clear and the thumb is hidden behind the hand. The loosely curled pose is a little stiff, with no merged or extra fingers.; lower hand at the cuff: The fingertips meet the cuff edge softly and the grip on the fabric is vague. The cuff-adjusting gesture still reads as natural.; feet and floor: The contact shadows under the shoes are faint for the window light, so he looks very slightly placed in the room. A fine tell only.; room around him: The desks mirror each other left and right, the screens are blank white and there are no chairs. It looks staged, but this is the setting and does not make the person look unreal."
+ }
+}

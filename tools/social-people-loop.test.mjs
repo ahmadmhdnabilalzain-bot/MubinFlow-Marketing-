@@ -16,12 +16,15 @@ const SCENES = ['Baker lifts a tray of loaves in a bright Dubai shop',
 const media = { makeUpload: (_k, label) => ({ label }),
   planFalEndpoint: (endpoint) => ({ endpoint }) };
 const PNG = Uint8Array.from([137, 80, 78, 71, 1]);
+const small = async (c) => ({ text: c.step === 'read'
+  ? '{"people":true,"under21":false}'
+  : '{"who":"the baker","sex":"man","age":38,"dress":"apron"}' });
 
 function door(held, log) {
   const model = fakeModel({}, log.asked);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pl-'));
   return falDoor({ job: 'INT-people', dir,
-    media, check: {}, config: config(held), premake: openGate(),
+    media, check: {}, config: config(held), premake: openGate(), small,
     judge: async () => ({ believed: true, tells: [] }),
     ask: (c) => model({ ...c, segments: [...String(c.carried).matchAll(
       /## segment (\S+)/g)].map((m) => ({ id: m[1] })) }),

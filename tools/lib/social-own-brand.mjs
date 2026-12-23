@@ -45,6 +45,16 @@ export function ownScreens(product, languages = languagesOf()) {
   });
 }
 
+/** Desktop captures filed with the order, for photographed monitors:
+ * each with where it was captured; none when the order has none. */
+export function ownDesktop(order) {
+  const at = `jobs/${order}/desktop`;
+  if (!fs.existsSync(path.join(root, at, 'screens.json'))) return [];
+  return JSON.parse(read(`${at}/screens.json`)).map((r) => ({ id: r.id,
+    file: `${at}/${r.file}`, shows: r.shows, label: r.label,
+    source: r.source, ...(r.phone ? { phone: true } : {}) }));
+}
+
 export const ownBrand = (product, languages) => ({ name: fullName(product),
   product, wordmark: ownWordmark(),
   screens: ownScreens(product, languages),

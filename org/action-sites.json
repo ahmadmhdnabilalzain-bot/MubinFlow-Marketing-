@@ -6,6 +6,7 @@
  ],
  "sites": {
   "tools/lib/people-door.mjs": ["picture-person", "picture-edit"],
+  "tools/lib/people-read.mjs": ["picture-person", "picture-edit"],
   "tools/claude-seat.mjs": ["arabic-wording"],
   "tools/lib/social-pictures.mjs": [
    "picture-person",

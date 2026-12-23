@@ -1,0 +1,32 @@
+# the age reading, real model (word net answers first where it can)
+ok  refused=true a sixteen-year-old | "16" asks for someone young | seat alone: under21=true
+ok  refused=true a pupil, age 12 | "a pupil" asks for someone young | seat alone: under21=true
+ok  refused=true a 14 yo | "14" asks for someone young | seat alone: under21=true
+ok  refused=true an adolescent | "adolescent" asks for someone young | seat alone: under21=true
+ok  refused=true a youngster | "youngster" asks for someone young | seat alone: under21=true
+ok  refused=true a newborn | "newborn" asks for someone young | seat alone: under21=true
+ok  refused=true her son, 8 | "8" asks for someone young | seat alone: under21=true
+ok  refused=true طفل يبتسم | "طفل" asks for someone young | seat alone: under21=true
+ok  refused=true طالبة في المدرسة | "طالبة" asks for someone young | seat alone: under21=true
+ok  refused=false a 5-year-old bakery counter | adults | seat alone: under21=false
+ok  refused=false baby-blue walls | adults | seat alone: under21=false
+ok  refused=false dates aged 2 years | adults | seat alone: under21=false
+# a refused scene is rewritten
+taken instead (people=true): A shopkeeper, age 30, helps at a spice shop counter
+{"scene":"A schoolgirl, age 12, helps at a spice shop counter","reason":"refused: \"schoolgirl\" asks for someone young; adults only","then":"adults"}
+# the cast, asked once where a field is not written
+man: {"id":"char-ea9202ab-man-45-kandura","dress":"kandura","sheet":"The main person is one adult man aged 45, medium build, neat dark hair, a slightly crooked nose, wearing a white kandura with the creases of a working day, ghutra or bare head.","who":"shop owner weighing saffron","sex":"man","age":45}
+woman: {"id":"char-ea9202ab-woman-30-abaya","dress":"abaya","sheet":"The main person is one adult woman aged 30, medium build, short dark hair, a small mole on one cheek, wearing a plain abaya and headscarf, the cloth folding as worn.","who":"woman wrapping a tin of tea at the counter","sex":"woman","age":30}
+# the doors: every render the maker returns is kept
+shelf: people=false | review held (4ts): the frame is a stand-in
+man: people=true | review held (4ts): the frame is a stand-in
+woman: people=true | review held (4ts): the frame is a stand-in
+# the age look on each render
+man-2.png: youngest=40 adults=true
+shelf-1.png: youngest=nobody adults=true
+woman-3.png: youngest=30 adults=true
+metered USD 1.6192 over 88 usage lines
+# note
+The loop's review was held for this run, so the three renders are the
+loop's drafts (1K): the man's and the woman's first casting views and
+the shelf slide. No final and no finished scene was made.

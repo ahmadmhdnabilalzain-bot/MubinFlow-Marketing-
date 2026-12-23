@@ -1,0 +1,46 @@
+{
+ "id": "b2b3125aaae1",
+ "turn": "cast-face-0",
+ "prompt": "Create a close head-and-shoulders casting still from a live-action feature film, upright 4:5, shot at her eye height on an 85 mm lens at T2.8, on 35 mm motion picture stock with gentle grain. One woman is alone in the frame: an invented adult, nobody known, aged 50 and looking exactly that age. Take her likeness from the first two reference pictures.\n\nShe is slim, with a round face, a slightly crooked nose and warm olive skin. One small mole sits on her right cheek, clearly visible. Her short hair is flecked with grey, with a few stray strands, and her eyebrows are slightly uneven. Her skin is true to her age in this light: visible pores, a faint shine on the nose, soft lines around the eyes and mouth, and naturally uneven tone.\n\nShe wears her own long-sleeved blouse in plain solid oatmeal cotton with her own trousers, modest in cut and creased from the day. She is caught mid-action, turning from a conversation, lips slightly parted, eyebrows a little raised, eyes on someone just beside the camera, one shoulder a touch lower than the other. Frame her from just above her hair to her upper chest, her whole head inside the picture, with one catchlight in each eye.\n\nBehind her is a smooth navy-charcoal wall, softly out of focus. Soft mid-morning daylight through window blinds falls on her from the left, warm and natural, with gentle shadow on the other side of her face. From the last reference picture, take only this wall colour and this quality of light.",
+ "model": "nano_banana_3",
+ "size": "2K",
+ "verdict": {
+  "believed": true,
+  "tells": [
+   {
+    "where": "cheek under the eye on the right of the frame",
+    "tell": "small raised, shiny bead-like texture beside the mole, slightly crusted rather than pore-like; seen only at full zoom"
+   },
+   {
+    "where": "mole on the cheek at the left of the frame",
+    "tell": "very round and evenly shaded with a small highlight, sits a little like an added bead; passes as a natural raised mole at screen size"
+   },
+   {
+    "where": "hair edge, both sides",
+    "tell": "a few stray strands curl in long isolated arcs and end abruptly against the dark wall; reads as ordinary flyaways"
+   },
+   {
+    "where": "lower face and jaw at the right of the frame",
+    "tell": "skin texture is softer and more even than on the forehead and nose; consistent with shadow and shallow focus"
+   },
+   {
+    "where": "teeth",
+    "tell": "upper teeth are slightly grey with soft divisions between them; plausible in the shade of the lip"
+   },
+   {
+    "where": "ear at the right of the frame",
+    "tell": "inner folds are simplified and partly lost under hair; no visible error in shape"
+   },
+   {
+    "where": "eyes",
+    "tell": "catchlights are small window shapes that match in both eyes and agree with the window; the gaze is directed off camera, no fault"
+   },
+   {
+    "where": "hands",
+    "tell": "not in frame, nothing to judge"
+   }
+  ],
+  "crops": 1,
+  "change": "cheek under the eye on the right of the frame: small raised, shiny bead-like texture beside the mole, slightly crusted rather than pore-like; seen only at full zoom; mole on the cheek at the left of the frame: very round and evenly shaded with a small highlight, sits a little like an added bead; passes as a natural raised mole at screen size; hair edge, both sides: a few stray strands curl in long isolated arcs and end abruptly against the dark wall; reads as ordinary flyaways; lower face and jaw at the right of the frame: skin texture is softer and more even than on the forehead and nose; consistent with shadow and shallow focus; teeth: upper teeth are slightly grey with soft divisions between them; plausible in the shade of the lip; ear at the right of the frame: inner folds are simplified and partly lost under hair; no visible error in shape; eyes: catchlights are small window shapes that match in both eyes and agree with the window; the gaze is directed off camera, no fault; hands: not in frame, nothing to judge"
+ }
+}

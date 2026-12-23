@@ -5,6 +5,7 @@
 import path from 'node:path';
 import { TAIL } from './social-pictures.mjs';
 import { characterOf, peoplePrompt } from './social-people.mjs';
+import { adultShot, wordsRead } from './adult-shot.mjs';
 
 const KEEP = 'Keep the world of the reference picture: the same place, '
   + 'materials, colours, light and lens, and every object that appears '
@@ -22,7 +23,8 @@ const ROOM = ' Composition: upright 4:5. The upper two fifths of the frame '
   + 'three fifths, heads included, never cut by the frame at the neck. '
   + 'The bottom edge is plain ground.';
 
-/** The invented person of this order, or null when none is shown. */
+/** The invented person of this order, or null when none is shown. Who
+ * they are is cast from the written fields (cast-of.mjs). */
 export function personOf(w, { business, order }) {
   if (!w.design?.people) return null;
   const c = characterOf({ business, order, dress: w.design.people.dress });
@@ -41,20 +43,65 @@ export function scenePrompt(asked, frame, character) {
   return p.prompt;
 }
 
+const PLACE_ONLY = ' Take only the place, light and colours from the '
+  + 'picture of the first frame: nobody in it appears here.';
+
+/** What a test's stand-in door leaves out: words alone, no seat. */
+export const doorsOf = (door, dir) => ({ dir, read: door.read ?? wordsRead,
+  rewrite: door.rewrite, cast: door.cast ?? ((who) => who) });
+
+/** Who one slide shows, and its prompt: the slide's own written person,
+ * else the order's, asked of the seat for this scene. */
+async function slidePrompt({ words, i, slide, people, base, main, doors }) {
+  const character = people ? await doors.cast(base, { scene: words,
+    fields: slide.people, context: await main() }) : null;
+  const same = !character || character.id === (await main())?.id;
+  const prompt = character && !same
+    ? `${scenePrompt(words, 0, character)}${PLACE_ONLY}`
+    : `${scenePrompt(words, i + 1, character)}${
+      base && !character ? PLACE_ONLY : ''}`;
+  return { prompt, character };
+}
+
+/** The order's usual person, cast once, when the cover shows them. */
+function mainOf(w, base, doors) {
+  let held;
+  return () => {
+    held ??= (async () => base && (await doors.read(w.picture)).people
+      ? doors.cast(base, { scene: w.picture, fields: w.design.people })
+      : null)();
+    return held.catch((e) => { if (e.underAge) return null; throw e; });
+  };
+}
+
 /** The slides' own pictures: { slide index: { bytes } }, made side by
- * side. `edit({ prompt, ratio, refs })` is the picture maker's door;
- * `keep(name, key, make)` returns a picture already paid for. */
-export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5' }) {
+ * side. `edit({ prompt, ratio, refs, scene, character, people })` is the
+ * picture maker's door; `keep(name, key, make)` returns a picture already
+ * paid for; `doors` are `doorsOf` it. A slide with nobody goes the place
+ * way, and one refused for age goes round (adult-shot.mjs). */
+export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5',
+  pin, doors = doorsOf({}) }) {
   const asked = (w.design?.slides ?? []).map((s, i) => [i, s.picture])
     .filter(([, scene]) => scene?.trim());
   if (!asked.length) return {};
-  const character = personOf(w, who);
+  const base = personOf(w, who);
+  const main = mainOf(w, base, doors);
   const made = await Promise.all(asked.map(async ([i, scene]) => {
-    const prompt = scenePrompt(scene, i + 1, character);
-    const r = await keep(`scene-${i + 2}`, `${w.picture} ${prompt}`,
-      () => edit({ prompt, ratio, refs: [{ label: 'cover',
-        bytes: cover }] }));
-    return [i, r];
+    const slide = w.design.slides[i];
+    const shot = async (words, people) => {
+      const p = await slidePrompt({ words, i, slide, people, base, main,
+        doors });
+      const take = (more = '', n = 0) => keep(`scene-${i + 2}`,
+        `${w.picture} ${p.prompt}${more && ' monitors'}${
+          n ? ` take ${n}` : ''}`,
+        () => edit({ prompt: `${p.prompt}${more}`, ratio, scene: words,
+          character: p.character, people: !!p.character,
+          blankScreens: !!more, refs: [{ label: 'cover', bytes: cover }] }));
+      // a slide whose monitors are planned has their screens pinned
+      return slide.monitors && pin ? pin(slide.monitors, take) : take();
+    };
+    return [i, await adultShot({ ...doors, scene, shot,
+      people: !!base })];
   }));
   return Object.fromEntries(made);
 }

@@ -52,7 +52,11 @@ export const rulesFor = (langs) => 'You write social posts for a business '
   + 'our designer lays them '
   + 'out, so name no family. When winners are given, follow one seed and '
   + 'name it in `design.seed`. When `design.people` is set the picture is '
-  + 'a scene of one invented adult in modest dress, never a real person.';
+  + 'a scene of an invented adult in modest dress, never a real person, '
+  + 'and `people` states the main one: {"who","sex","age","dress"}. '
+  + 'A monitor that faces the camera is listed in `design.monitors`, left '
+  + 'to right: {"screen"} of `monitorScreens` or {"form":{"style",'
+  + '"title"}} with style classic, cards, ledger or sheet.';
 
 /** The loop's draft text as the posts it holds. */
 export function parsePieces(text) {

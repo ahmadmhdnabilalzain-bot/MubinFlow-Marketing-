@@ -21,8 +21,11 @@ const LAID = 'Our own designer lays the piece out from your words, '
   + 'brand name unless the idea needs it there.';
 
 const PEOPLE = 'A scene may show a person: then set `design.people` to '
-  + '{"dress"}, one of smart-modest, casual-modest, abaya, kandura, '
-  + 'apron. They are invented, adult, never named or like anyone real; '
+  + '{"who","sex","age","dress"} of the main person: sex man or woman, age '
+  + '21 or more, dress one of smart-modest, casual-modest, abaya, kandura, '
+  + 'apron. A slide about another main person carries its own `people` '
+  + 'with the same fields; other people are described in the scene. They '
+  + 'are invented, adult, never named or like anyone real; '
   + 'their face may be seen, and a feeling on it carries the moment. ';
 
 const carousel = (langs) => 'For the carousel: kind "carousel" with '

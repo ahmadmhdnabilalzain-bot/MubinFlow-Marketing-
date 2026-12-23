@@ -7,7 +7,8 @@
 export const GROUNDS = ["dark", "panel", "light", "accent"] as const;
 export const TONES = ["auto", "muted", "accent", "light", "dark"] as const;
 export const SLOTS = ["kicker", "headline", "support", "figure"] as const;
-export const SCRIMS = ["top", "bottom", "start", "full"] as const;
+export const SCRIMS = ["top", "bottom", "start", "full",
+  "both", "foot"] as const;
 export const FACES = ["sans", "plex"] as const;
 export const WEIGHTS = [400, 500, 600, 700, 800] as const;
 
@@ -42,6 +43,8 @@ export interface PictureDoc {
   ar?: Pick<PictureDoc, "crop" | "box" | "radius">;
   scrim?: (typeof SCRIMS)[number];
   shadow?: boolean;
+  /** Set by code on a photograph whose monitor shows made-up data. */
+  example?: { en: string; ar?: string };
 }
 
 export interface Line { slot: Slot; size: number; weight?: number;
@@ -61,7 +64,10 @@ export interface FrameDoc {
   rule?: Box;
 }
 
-export interface DesignDoc { v: 1; face?: Face; frames: FrameDoc[] }
+/** One element carried across a carousel's frames. */
+export const THREADS = ["walk"] as const;
+export interface DesignDoc { v: 1; face?: Face; frames: FrameDoc[];
+  thread?: (typeof THREADS)[number] }
 
 /** A filed product screen the designer may place. */
 export interface Screen { id: string; file: string; fileAr?: string;

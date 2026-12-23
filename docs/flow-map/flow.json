@@ -1395,7 +1395,8 @@
           "found": true,
           "calledBy": [
             "tools/lib/card-ban-surface.mjs",
-            "tools/lib/concept-wire.mjs"
+            "tools/lib/concept-wire.mjs",
+            "tools/lib/social-direct.mjs"
           ],
           "runners": []
         },
@@ -8475,7 +8476,7 @@
       "id": "media-generation",
       "path": "skills/media-generation",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 0,
         "frameworks": 0,

@@ -4,6 +4,8 @@
 // at most. A piece that cannot be designed is refused, never passed as a
 // plain picture. The same words and picture are never designed twice.
 import fs from 'node:fs';
+import { carried } from './social-carried.mjs';
+import { toneStep } from './social-seam.mjs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { layoutTask } from './social-layout-brief.mjs';
@@ -83,8 +85,14 @@ async function drawAll(t, doc, k, tmp) {
       const r = await t.marketingRenderFrame({ frame, lang, index: i + 1,
         brand: k.brand, copy: framesOf(k.w.design)[i][lang], face: doc.face,
         height: k.height, photo: photoOf(k, i), business: k.business,
-        screens: k.screens }, path.join(tmp, file), k.browser);
+        screens: k.screens, ...(doc.thread ? { thread: { at: i,
+          of: doc.frames.length } } : {}) }, path.join(tmp, file), k.browser);
       faults.push(...r.faults.map((x) => `${lang} frame ${i + 1}: ${x}`));
+      if (frame.picture?.source === 'photo' && !r.faults.length) {
+        const y = await toneStep(path.join(tmp, file));
+        if (y) faults.push(`${lang} frame ${i + 1}: a straight tone step `
+          + `at y ${y}: the picture must run to the edge`);
+      }
       files.push(file);
     }
   }
@@ -94,7 +102,7 @@ async function drawAll(t, doc, k, tmp) {
 async function tryDoc(t, asked, k) {
   const want = { frames: framesOf(k.w.design).length, height: k.height,
     screens: k.screens, photo: true };
-  const { doc, faults: cut } = await wholeScreens(
+  const { doc: set, faults: cut } = await wholeScreens(
     wholeCover(inStory(asked), k.w.picture), k.screens, k.languages[0],
     k.height, k.languages).catch((e) => {
     // a malformed document is told to the designer below; anything else
@@ -102,6 +110,8 @@ async function tryDoc(t, asked, k) {
     if (!t.marketingCheckDoc(asked, want).length) throw e;
     return { doc: asked, faults: [] };
   });
+  // what carries over and what is labelled come from the piece, by code
+  const doc = carried(set, k);
   const why = t.marketingCheckDoc(doc, want);
   if (!why.length) why.push(...sceneFaults(doc, k.scenes));
   if (why.length || cut.length) return { faults: [...why, ...cut] };
@@ -116,6 +126,8 @@ async function tryDoc(t, asked, k) {
     return r;
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
+
+export { carried };
 
 const done = (k, doc, files) => ({ ok: true, files, design: {
   layout: true, shape: k.shape, frames: doc.frames.length,
@@ -133,7 +145,7 @@ async function ask(t, k, designer) {
   for (let n = 0; n < TRIES; n++) {
     const task = layoutTask({ brief: k.brief, kind: k.w.kind,
       picture: coverTold(k.w.picture), frames: framesOf(k.w.design),
-      height: k.height,
+      height: k.height, thread: k.w.design.thread,
       screens: k.screens, notes: k.w.design.notes,
       standing: k.standing, faults, previous,
       idea: k.w.campaign?.idea, languages: k.languages });
@@ -167,11 +179,13 @@ export async function makeLayout({ id, w, art, scenes = {}, dir, brand,
   const shape = w.design.shape ?? '4:5';
   const k = { id, w, dir, brand, business, brief, shape, art: artFile,
     scenes: own,
+    desktop: brand.desktop ?? [],
     languages: languagesOf(brief),
     height: HEIGHTS[shape], screens: await Promise.all(
       screensOf(brand).map(async (s) => ({ ...s,
         ...await sizeOf(s.file) }))) };
   const key = sha(JSON.stringify([framesOf(w.design), w.picture, shape,
+    w.design.thread ?? '',
     w.design.notes, brand.colours, sha(art),
     Object.values(scenes).map((s) => sha(s.bytes)),
     k.screens.map((s) => sha(fs.readFileSync(s.file)))]));

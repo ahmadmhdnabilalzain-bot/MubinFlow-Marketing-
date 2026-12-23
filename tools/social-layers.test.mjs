@@ -5,7 +5,7 @@
 // in words when its props are wrong, is made by the order from the
 // props alone, and reaches the studio render. Doors are stand-ins; the
 // last case renders for real.
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -13,12 +13,18 @@ import os from 'node:os';
 import path from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
-const plate = path.join(os.tmpdir(), 'layers-plate.png');
+// everything the run makes is in one folder of its own, removed after
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'layers-'));
+after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+const plate = path.join(tmp, 'layers-plate.png');
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
   'mandelbrot=size=1080x1920:rate=1', '-frames:v', '1', plate]);
+// it renders for real: about four minutes alone, longer on a loaded
+// machine (it was stopped at 280 s), so the limit only catches a hang
+const LIMIT_MS = 1_200_000;
 const r = spawnSync(process.execPath, ['--import', 'tsx',
   'tools/lib/social-layers-cases.mjs'], { cwd: root, encoding: 'utf8',
-  timeout: 280_000 });
+  timeout: LIMIT_MS, env: { ...process.env, TMPDIR: tmp } });
 const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
   .at(-1)) : null;
 

@@ -3,6 +3,7 @@
 // (or marked and checked) and the filed screen is laid there in
 // perspective, under the photograph's own light, grain and reflections.
 import { createRequire } from 'node:module';
+import { inventedForm } from './social-monitor-forms.mjs';
 
 const sharp = createRequire(new URL(
   '../../packages/asset-pipe/package.json', import.meta.url))('sharp');
@@ -61,9 +62,39 @@ function held({ pixels, corners }) {
   return out.length < pixels.length * 0.004;
 }
 
+// a phone's corners are round: each side is moved out to the lit pixels
+// furthest beyond it, and the corners are where the moved sides meet
+function squareUp({ pixels, corners }) {
+  const lines = corners.map((a, i) => {
+    const b = corners[(i + 1) % 4];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const n = [(b[1] - a[1]) / len, (a[0] - b[0]) / len];
+    const far = pixels.map(([x, y]) => n[0] * x + n[1] * y)
+      .sort((p, q) => q - p)[Math.floor(pixels.length * 0.001)];
+    return [...n, far];
+  });
+  return lines.map((l, i) => {
+    const m = lines[(i + 3) % 4];
+    const d = m[0] * l[1] - m[1] * l[0];
+    return [Math.round((m[2] * l[1] - m[1] * l[2]) / d),
+      Math.round((m[0] * l[2] - m[2] * l[0]) / d)];
+  });
+}
+
+// a screen seen face on with something over one side or corner: it is
+// the upright rectangle round its lit pixels, and what covers it stays
+function squared({ pixels }) {
+  const at = (k, f) => pixels.reduce((m, p) => f(m, p[k]), pixels[0][k]);
+  const [l, r] = [at(0, Math.min), at(0, Math.max)];
+  const [t, b] = [at(1, Math.min), at(1, Math.max)];
+  return pixels.length > 0.78 * (r - l + 1) * (b - t + 1)
+    ? [[[l, t], [r, t], [r, b], [l, b]]] : [];
+}
+
 /** The blank screens of a photograph, left to right, each as its corners
  * (top left, top right, bottom right, bottom left). */
-export async function findScreens(image, { least = 0.004 } = {}) {
+export async function findScreens(image, { least = 0.004,
+  faceOn = false, round = false } = {}) {
   const img = await raw(image);
   const seen = new Uint8Array(img.w * img.h);
   const out = [];
@@ -73,9 +104,10 @@ export async function findScreens(image, { least = 0.004 } = {}) {
     // a screen fills its own four corners; a lamp or a shirt does not
     const n = p.pixels.length;
     const fill = n / Math.max(1, area(p.corners));
-    if (n > least * seen.length && fill > 0.9 && fill < 1.1 && held(p)) {
-      out.push(p.corners);
-    }
+    if (n <= least * seen.length) continue;
+    if (round) out.push(...fill > 0.88 ? [squareUp(p)] : []);
+    else if (fill > 0.9 && fill < 1.1 && held(p)) out.push(p.corners);
+    else if (faceOn) out.push(...squared(p));
   }
   return out.sort((a, b) => a[0][0] - b[0][0]);
 }
@@ -128,6 +160,11 @@ function white(img, inside) {
   }
   return list.map((v) => v.sort((a, b) => a - b)[Math.floor(v.length * 0.9)]);
 }
+
+// a blank screen is near grey: a face in front of it is not, however
+// bright, and is left as photographed
+const grey = (rgb) => Math.min(1, Math.max(0,
+  (42 - (Math.max(...rgb) - Math.min(...rgb))) / 20));
 
 const SUB = [0.25, 0.75];
 
@@ -184,7 +221,8 @@ export async function pinScreens(photo, pins) {
     for (const [i, share, rgb] of all) {
       const under = [0, 1, 2].map((c) => img.data[i * 3 + c]);
       const clear = Math.min(1, Math.max(0,
-        (Math.min(...under) / Math.max(1, Math.min(...top)) - 0.45) / 0.25));
+        (Math.min(...under) / Math.max(1, Math.min(...top)) - 0.45) / 0.25))
+        * grey(under);
       for (let c = 0; c < 3; c++) {
         // white maps to the photograph's own pixel; glare stays on top
         const made = rgb[c] * under[c] / 255
@@ -196,22 +234,6 @@ export async function pinScreens(photo, pins) {
   }
   return sharp(out, { raw: { width: img.w, height: img.h, channels: 3 } })
     .png().toBuffer();
-}
-
-const xml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
-/** An older system as a plain invented form, no brand of anyone's. */
-export function inventedForm({ title, fields }) {
-  const rows = fields.map(([k, v], i) => `<text x="28" y="${130 + i * 96}"
-    font-size="24" fill="#4b5563">${xml(k)}</text><rect x="240"
-    y="${98 + i * 96}" width="560" height="50" fill="#fff"
-    stroke="#9ca3af"/><text x="256" y="${132 + i * 96}" font-size="26"
-    fill="#111827">${xml(v)}</text>`).join('');
-  return sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"
-    width="860" height="540" font-family="sans-serif"><rect width="860"
-    height="540" fill="#eef0f3"/><rect width="860" height="64"
-    fill="#4b5563"/><text x="28" y="42" font-size="30"
-    fill="#fff">${xml(title)}</text>${rows}</svg>`)).png().toBuffer();
 }
 
 /** `monitors`, left to right, each `{ screen }` or `{ form }`, with its
@@ -227,3 +249,5 @@ export async function pinMonitors(photo, monitors) {
     async (m, i) => ({ corners: m.corners ?? found[i],
       screen: m.screen ?? await inventedForm(m.form) }))));
 }
+
+export { inventedForm };

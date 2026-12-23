@@ -8,10 +8,10 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { characterOf, peoplePrompt } from './social-people.mjs';
 import { ONE_FACE } from './social-genfilm-plan.mjs';
 import { planRestyleOp } from './social-genfilm-restyle.mjs';
 import { measureLibsProblem } from './genfilm-needs.mjs';
@@ -176,22 +176,11 @@ export async function genFilmPorts(o) {
       return { bytes: Buffer.from(got.files[0]), standIn: false,
         costUsd: got.cost / 1e6 };
     },
-    async portrait({ look }) {
-      const c = characterOf({ business: o.brief?.business,
-        order: o.brief?.order });
-      const p = c.ok && peoplePrompt({ character: c.character,
-        scene: look });
-      if (!p?.ok) throw new Error(p?.why ?? c.why);
-      return loop('picture', `${p.prompt}${ONE_FACE}`, async (prompt) => {
-        const op = planned(m.planFalEndpoint(NB3, { prompt,
-          aspect_ratio: '9:16', resolution: '2K', num_images: 1,
-          output_format: 'png' }, { check, uploads: [] }));
-        const got = await send('social-film-speaker', op);
-        return { content: Buffer.from(got.files[0]), files: [],
-          note: 'the speaker', costUsd: got.cost / 1e6,
-          bytes: Buffer.from(got.files[0]) };
-      }, { people: true });
-    },
+    /** The speaker or the guest: a cast and judged person, on every
+     * door (4zi). */
+    portrait: ({ look }) => metered('social-film-speaker', () =>
+      judgedPortrait({ look, brief: o.brief, job: o.job, dir: o.dir,
+        tail: ONE_FACE })),
     async speech({ text, voice, language }) {
       const op = planned(m.planFalSpeech({ text, voice, language }));
       const got = await send('social-film-voice', op, m.runFalSpeech);
