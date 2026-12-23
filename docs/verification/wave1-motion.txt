@@ -25,14 +25,10 @@ Real Chromium; no paid call, nothing sent or published.
 7. a cut-up headline as a screen reader has it
   - heading "Made to be read" [level=2]
   - heading "نص يقرأ كاملا" [level=2]
-8. the shared access check over the element units and components
-  actions: 0 blocks with a problem
-  bank-control: 0 blocks with a problem
-  bank-motion: 0 blocks with a problem
-  bank-press: 0 blocks with a problem
-  bank-surface: 0 blocks with a problem
-  charts: 0 blocks with a problem
-  feedback: 0 blocks with a problem
-  forms: 0 blocks with a problem
-  layout: 0 blocks with a problem
-  components: 0 blocks with a problem
+8. the shared access check, every element unit and component, in English
+  and Arabic, pressing each pause button and comparing pictures:
+  ui-library tests 1854 of 1854 passed
+
+The pause button, light and dark, 390 and 1440 wide, English and Arabic:
+lab/wave1-motion/page-*.png (in a built page's block) and
+lab/wave1-motion/alone-*.png (a background on its own).

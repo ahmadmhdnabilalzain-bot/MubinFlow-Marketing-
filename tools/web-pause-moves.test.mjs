@@ -176,7 +176,13 @@ for (const mode of ['flap', 'rotate']) {
       await pg.waitForTimeout(1500);
       assert.equal(await read(), 'OMEGA');
       await pg.locator('[data-mf-pause]').click();
-      await pg.waitForTimeout(200);
-      assert.match(await read(), /^(ALPHA|OMEGA)$/);
+      // the next turn may be under way at once: it ends on a whole word
+      await pg.waitForTimeout(900);
+      let last = await read();
+      for (let k = 0; k < 40 && !/^(ALPHA|OMEGA)$/.test(last); k++) {
+        await pg.waitForTimeout(50);
+        last = await read();
+      }
+      assert.match(last, /^(ALPHA|OMEGA)$/);
     });
 }

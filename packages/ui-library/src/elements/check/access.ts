@@ -2,6 +2,7 @@
 // page of [data-spec] sections: forced colours, 200% text, the
 // keyboard, still mode, right to left, and a pause for whatever moves.
 import type { Browser, Page } from "playwright-core";
+import { MARKETING_STRINGS } from "../../strings";
 
 export type Found = Record<string, string[]>;
 
@@ -157,7 +158,9 @@ const drawn = (p: Page): Promise<string[]> => p.evaluate(() =>
     s.querySelector("canvas,video,img[src$='.gif']"))
     .map((s) => s.getAttribute("data-spec")!));
 
-const PAUSE = { en: /pause/i, ar: /إيقاف/ };
+// the library's own words for the button, from the gated store
+const PAUSE = { en: /pause/i,
+  ar: new RegExp(MARKETING_STRINGS.ar.pause.split(" ")[0]!) };
 
 async function motion(open: Open, out: Found): Promise<void> {
   for (const lang of ["en", "ar"] as const) {

@@ -84,7 +84,8 @@ function headings(root: Element, out: MarketingIssue[]): void {
   let last = 0;
   root.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach((h) => {
     const n = Number(h.tagName[1]);
-    if (!textOf(h)) out.push({ rule: "heading", where: where(h),
+    if (!textOf(h) && !h.getAttribute("aria-label")?.trim())
+      out.push({ rule: "heading", where: where(h),
       detail: "empty heading" });
     if (last && n > last + 1) out.push({ rule: "heading", where: where(h),
       detail: `level jumps from ${last} to ${n}` });
