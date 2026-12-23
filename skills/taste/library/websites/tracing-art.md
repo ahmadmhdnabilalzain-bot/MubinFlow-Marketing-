@@ -234,6 +234,7 @@ captions and a raw error page at a wrong address.
 
 ## Where this stands
 
-check-10 did not begin its second look (stopped by the lead, 2026-12-23):
-no sheet of this site was opened. Not marked. Next: kept fetch, both walks
-sheet by sheet, close-ups, then the return visit.
+Second look by W-STUDY-CLOSE (lane r4), in progress. Main walk 098:
+56 of 118 sheets opened at own size; section 2 matches so far. Next the
+rest of 098, the phone walk (113, 016), the other recordings and the
+return visit. Not marked.
