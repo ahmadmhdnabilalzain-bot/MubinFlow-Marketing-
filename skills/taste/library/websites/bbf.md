@@ -251,3 +251,21 @@ several button colours, and hide prices behind a form.
 - A small client's site would use fewer pictures, one still in the hero,
   and ordinary page changes, with the same honesty of facts.
 - Never copy the pictures, the colon device or the words.
+
+## Second look
+
+23 December 2026. All sheets opened: main walk 180 of 180, phone walk 22
+of 22; the other three takes at one picture a second.
+
+| Point | Corrected or added |
+|---|---|
+| 2 | loader counted; the first dark frame is not BBF; reload replays |
+| 3 | hero counted (about 25 shots); pinned column on services |
+| 9, 10 | menu and page change timed at thirty a second |
+| 11 | button, card and close hovers, earlier "not tried" |
+| 12 | list hero changes about every 10 s, wipe from the right |
+| 16, 17 | numbers on about; sold-out projects still priced; phone |
+
+Unseen, awaiting a return visit: an article page, terms, privacy, the
+card's second medium, filter and search in use, chip hovers, the tablet
+beyond the first screen. Not marked yet.

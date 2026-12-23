@@ -223,3 +223,19 @@ wide-angle pictures, star icons and many buttons.
 - A small client's site can use this almost whole in structure, with a
   faster intro and prices shown.
 - Never copy the name treatment's drawing or the sentences.
+
+## Second look
+
+23 December 2026. All sheets opened: main walk 161 of 161, phone walk 22
+of 22.
+
+| Point | Corrected or added |
+|---|---|
+| 2 | arrival counted on desktop and phone |
+| 3 | hero shots, object scene, cream chapter, footer loop |
+| 9, 10, 11 | phone menu, page changes, button hovers measured |
+| 12, 16, 17 | apartment page, sizes and guests, phone faults |
+
+Unseen, awaiting a return visit: imprint, terms, privacy, the change
+from a card to its apartment page, header link hover, the tablet beyond
+the first screen. Not marked yet.
