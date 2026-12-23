@@ -2,7 +2,7 @@
 // a provider's passing fault re-runs only the turn that met it.
 import { describe, expect, it } from "vitest";
 import {
-  API_URL, claim, enqueue, getUnit, meteredSession, priceTable, reserve,
+  claim, enqueue, getUnit, meteredSession, priceTable, reserve,
   runWorker, slowDown, workRound, QUEUE_DEFAULTS, type Handler,
   type MeteredHttp,
 } from "../src";
@@ -86,24 +86,6 @@ describe("a passing fault at the provider", () => {
     expect(x.got).toMatchObject({ reason: "error", turns: 1 });
     expect(x.got.costMicros).toBeGreaterThan(0);
     expect(x.bodies).toHaveLength(5);
-  });
-});
-
-// The half-price batch was taken out: a run waits on its own answers,
-// and a batch left at a restart would be asked, and paid for, twice.
-describe("work that can wait", () => {
-  it("is sent live, even with no tool to answer", async () => {
-    const x = await rig();
-    const urls: string[] = [];
-    const s = meteredSession({ ...x, holder: "operator",
-      prices: priceTable(), today: () => "2026-12-08",
-      http: async (q) => {
-        urls.push(q.url);
-        return reply({ stop_reason: "end_turn", usage, content: [] });
-      } });
-    const { r } = request({ tools: [], native: [] });
-    expect(await s.run(r)).not.toHaveProperty("batch");
-    expect(urls).toEqual([API_URL]);
   });
 });
 

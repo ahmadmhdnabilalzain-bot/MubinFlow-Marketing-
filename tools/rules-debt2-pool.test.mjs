@@ -53,11 +53,11 @@ test('4us: no tracked file holds an Anthropic API key', () => {
 });
 
 test('4us: only chooseSession reaches the metered interface', () => {
-  const OWN = /^packages\/queue\/src\/(metered|choose)-session\.ts$/;
+  const OWN = /^packages\/queue\/src\/(metered|batch|choose)-session\.ts$/;
   const src = tracked('packages').concat(tracked('tools'), tracked('apps'))
     .filter((f) => /\.(m?js|tsx?)$/.test(f) && !OWN.test(f)
       && !/\/tests?\/|\.test\./.test(f));
-  const CALL = /(?<![.\w])(meteredSession)\(/;
+  const CALL = /(?<![.\w])(meteredSession|batchRun)\(/;
   assert.deepEqual(src.filter((f) => CALL.test(read(f))), []);
   assert.match(read('packages/host-prod/src/build.ts'),
     /chooseSession\(vendors\.metered/);
