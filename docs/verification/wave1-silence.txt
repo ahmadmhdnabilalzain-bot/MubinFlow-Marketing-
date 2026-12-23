@@ -82,3 +82,13 @@ The mail sender down, then back (default choice)
   5 days with every message queued only, approved: 0 ; team item: open
   45 hours after the real send, approved: 0 ; team item: closed
   54 hours after the real send, approved: 16
+
+The choice changes after the client was told a date
+  72 then 48: approved 75 h after shown
+  48 then 72: approved 75 h after shown
+    Your answer time has changed. Nothing waiting for you is approved before
+Thursday 24 Dec at 12:00.
+  never then 48: approved 63 h after shown
+    Your answer time has changed. Nothing waiting for you is approved before
+Thursday 24 Dec at 00:00.
+  never, no idea picked after 51 h, team item: open

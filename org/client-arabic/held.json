@@ -616,6 +616,14 @@
     "Every post of your month is made and has its date and time. ",
     "Approve a post or tell us what to change. Nothing is approved ",
     "without your answer."
+   ],
+   "lines.window-changed": [
+    "Your answer time has changed. Nothing waiting for you is ",
+    "approved before {by}."
+   ],
+   "lines.window-changed-wait": [
+    "Your answer time has changed. Nothing waiting for you is ",
+    "approved without your answer."
    ]
   },
   "ads-order": {

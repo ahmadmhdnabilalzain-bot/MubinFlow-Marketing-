@@ -281,6 +281,8 @@
   "social.lines.scripts-closed",
   "social.lines.scripts-open",
   "social.lines.slot-moved",
+  "social.lines.window-changed",
+  "social.lines.window-changed-wait",
   "social.lines.wish-noted",
   "social.lines.wish-replaced",
   "social.month.approve",
