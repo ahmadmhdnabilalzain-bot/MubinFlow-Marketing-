@@ -83,8 +83,14 @@ describe("saying no to a document", () => {
       (x: any) => x.envelope.artifact === "budget-allocation");
     expect(l.records[0].record.envelope.status).toBe("changes-requested");
     expect(l.records[0].record.envelope.signOff).toBeUndefined();
-    expect(await ask(r, r.owner, "budget-allocation")).toMatchObject({
-      ok: false, code: "rule-refused" });
+    // the same ask again is its own success; a new ask is refused
+    expect(await ask(r, r.owner, "budget-allocation"))
+      .toMatchObject({ ok: true });
+    expect(await r.changes.ask({ session: r.owner, client: r.client,
+      id: uid(511), about: { type: "document",
+        artifact: "budget-allocation", version: 1,
+        period: "2026-12-01-31d" }, wordsData: "Say it again." }))
+      .toMatchObject({ ok: false, code: "rule-refused" });
   });
   it("is refused to a member and for a document not held", async () => {
     const r = await rigged();

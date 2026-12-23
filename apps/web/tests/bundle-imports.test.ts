@@ -18,6 +18,8 @@ const ALLOWED = new Set([
   "server/host-prod.ts", // loaded by loadServer from host
   "server/search-start.ts", // loaded by loadServer from chat-run, chat
   "server/social-test-kit.ts", // the test kit: no page imports it
+  // the owner's waits read the host's records: loaded by loadServer
+  "server/owner/waits-node.ts",
 ]);
 const isNode = (f: string) => /-node\.tsx?$/.test(f) || ALLOWED.has(f);
 

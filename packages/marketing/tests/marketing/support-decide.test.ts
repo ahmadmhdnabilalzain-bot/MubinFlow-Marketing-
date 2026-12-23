@@ -1,5 +1,6 @@
 // LEDGER 4td: the owner's typed decision is filed once, logged with who
 // and what, and the client is sent its answer in both languages.
+import { tryCounter } from "./try-counter-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingAnswerSupport, marketingDecide, marketingFileSupport,
@@ -8,12 +9,12 @@ import {
 
 const world = async () => {
   const store = marketingMemoryStore();
-  const env = { store, fallbackClient: "operator-own",
+  const env = { limit: tryCounter(), store, fallbackClient: "operator-own",
     now: () => "2026-12-20T09:00:00.000Z" };
   await store.create("operator-own", "client-number", { client:
     "operator-own", n: 1, owner: "operator-own", at: env.now() });
   const f = await marketingFileSupport(env, { client: null,
-    topic: "payment", email: "client@placeholder.example",
+    topic: "payment", visitor: "v-1", email: "client@placeholder.example",
     message: "Please refund me", lang: "en" });
   await marketingAnswerSupport(env, async () => ({ ok: true, en: "I see.",
     ar: "فهمت.", settled: false }));
