@@ -174,8 +174,9 @@ a plain dark list.
 
 ## 10. Page changes
 
-Plain page loads, showing the pale emblem loader for about 1 s. The flight
-has no page changes; chapters join through empty rings.
+Plain page loads: a white frame, then the pale emblem loader, about 5 s on
+the first entry from the main site (055). The flight has no page changes;
+chapters join through empty rings.
 
 ## 11. Buttons, links, cursor
 
@@ -190,6 +191,7 @@ has no page changes; chapters join through empty rings.
 | Character "+" | thin circle | not read | one stays, ring orange |
 | Trailer link | caps and triangle | pointed at, not read | card |
 | End buttons | slab, and outline | pointed at, not read | not pressed |
+| Main site bar link | small mono | teal underline | page |
 | Main site bar title | small mono | row fills cyan | list stays open |
 
 System cursor only. Economy figures count up when they come into view: first
