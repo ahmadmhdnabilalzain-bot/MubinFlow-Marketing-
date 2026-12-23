@@ -38076,6 +38076,21 @@
    ]
   },
   {
+   "id": "org/door-size.json:28",
+   "file": "org/door-size.json",
+   "line": 28,
+   "words": [
+    "\"The rules, bans and guides an agent must read grew by 2 ",
+    "to\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/door-split.test.mjs",
+    "tools/pool-audit-full.test.mjs"
+   ]
+  },
+  {
    "id": "org/effects-gaps.json:7",
    "file": "org/effects-gaps.json",
    "line": 7,

@@ -25,9 +25,15 @@ export const KINDS: Record<string, L> = {
   "schedule-config-fault": l("The settings of a scheduling order cannot "
     + "be read, so nothing is planned for it",
     "تتعذر قراءة إعدادات طلب جدولة، فلا يُخطط له شيء"),
+  "form-flood": l("A website form is far busier than usual. Look whether "
+    + "it is an attack", "نموذج في أحد المواقع يستقبل أكثر من المعتاد "
+    + "بكثير. تحققوا إن كان هجومًا"),
   "host-backup-confirmed": l("The client confirmed their host's backup. "
     + "The launch goes on by itself", "أكد العميل وجود نسخة احتياطية عند "
     + "المستضيف. ويستمر النشر من تلقاء نفسه"),
+  "silence-setting-unread": l("The client's answer time could not be "
+    + "read, so nothing is approved by silence", "تعذرت قراءة مهلة رد "
+    + "العميل، فلا يُعتمد شيء بالسكوت"),
 };
 export const kindWords = (kind: string, lang: Lang): string =>
   KINDS[kind]?.[lang] ?? kind;
@@ -68,6 +74,8 @@ export const REFUSED: Record<string, L> = {
   taken: l("A colleague has this one.", "يتولاها أحد الزملاء."),
   done: l("This one is already closed.", "هذا البند مغلق."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
+  "note-long": l("Your note is over 500 letters. Shorten it.",
+    "ملاحظتكم تزيد على 500 حرف. اختصروها."),
   "not-found": WORDS.gone,
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
 };

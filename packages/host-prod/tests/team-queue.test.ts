@@ -56,6 +56,9 @@ describe("the team's queue", () => {
     await takeItem(r, held, sara, NOW);
     expect(await finishItem(r, held, sara, "  ", NOW))
       .toEqual({ ok: false, code: "note-needed" });
+    // never cut without a word (4za)
+    expect(await finishItem(r, held, sara, "x".repeat(501), NOW))
+      .toEqual({ ok: false, code: "note-long" });
     expect(await finishItem(r, held, omar, "mine", NOW))
       .toEqual({ ok: false, code: "taken" });
     expect(await finishItem(r, held, sara, "wrote it again", NOW))

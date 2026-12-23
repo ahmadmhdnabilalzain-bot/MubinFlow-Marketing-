@@ -8,7 +8,7 @@ import type { FlowDeps } from "./flow";
 import { ensureInvoice } from "./invoice";
 import { refuse, type R } from "./result";
 
-export const creditSettler = (d: FlowDeps) =>
+export const settleCovered = (d: FlowDeps) =>
   async (client: string, id: string): Promise<R<{ invoice: string }>> => {
     const o = await d.book.order(client, id);
     if (!o) return refuse("no-order", "No such order.");

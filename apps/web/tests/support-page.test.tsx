@@ -74,7 +74,7 @@ describe("the FAQ", () => {
   it("says the rules, with no figure, price or claim", () => {
     const all = keys.map((k) => answerOf(en, k)).join(" ");
     for (const w of ["Stripe", "pay first", "in advance", "five",
-      "within minutes", "no third set", "within five minutes", "locked",
+      "within minutes", "no third set", "final the moment",
       "Two rounds", "at any time", "its own chat", "English and Arabic",
       "zip", "set-up guides", "do not sell domains", "forty-eight hours",
       "two revision rounds", "never approved by silence", "reminder",

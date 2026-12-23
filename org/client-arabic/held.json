@@ -9,6 +9,9 @@
  ],
  "lines": {
   "site-forms": {
+   "digest": [
+    "{count} more enquiries from your website form"
+   ],
    "card": [
     "Please do not send a card number here. Remove it ",
     "and send again. We never ask for card details."
@@ -1267,6 +1270,12 @@
    ],
    "period-fixed": [
     "Your current period starts on {start} and runs for {days} days."
+   ]
+  },
+  "connection": {
+   "lapsed": [
+    "Your {platform} connection has ended. Please open ",
+    "the app and connect {platform} again."
    ]
   },
   "host-backup": {

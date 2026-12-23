@@ -264,7 +264,7 @@ async function one(e: JobEnv, d: CommerceDeps, client: string,
 
 const gaveUp = (order: string, rec: CatalogueRecord): JobRan => ({
   ...jobOf(order, "error", "gave-up"),
-  why: Object.values(rec.held).join("; ").slice(0, 200) });
+  why: Object.values(rec.held).join("; ") });
 
 /** Takes each paid ads order of a client through its catalogue step. */
 export async function adsCommerceJobs(e: JobEnv, d: CommerceDeps,

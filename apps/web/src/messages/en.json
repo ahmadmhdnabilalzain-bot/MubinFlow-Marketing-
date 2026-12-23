@@ -1461,6 +1461,8 @@
       "too-many-tries": "Too many tries. Ask for a new code.",
       "too-many": "Too many tries. Please wait a few minutes.",
       "unknown-proof": "No such proof.",
+      "bad-period": "Give the day the plan starts and how many days it runs.",
+      "past-start": "The plan cannot start before today.",
       "bad-tier": "That tier cannot be ordered.",
       "already-paid": "This package is paid.",
       "other": "Something did not work. Please try again.",
@@ -1730,7 +1732,6 @@
     "asked": "We are drawing them now. They appear here when ready.",
     "errUnpaid": "Your ideas start once the order is paid.",
     "errAsked": "You already asked for a new set on this order.",
-    "lock": "You can change your pick for 5 minutes. Then it is final.",
     "locked": "Your concept is locked. Changes stay within it.",
     "changeLeft": "You can still change your pick: {time} left.",
     "change": "Change my pick",
@@ -1903,9 +1904,9 @@
       },
       "locked": {
         "q": "Can I change the concept after I pick it?",
-        "a1": "Yes, within five minutes of picking, to another",
-        "a2": "concept of the same set. After that it is locked,",
-        "a3": "and the work goes on in that direction."
+        "a1": "No. Your pick is final the moment you make it, because",
+        "a2": "work on that concept starts at once. You still have your",
+        "a3": "rounds of changes to refine it."
       },
       "rounds": {
         "q": "How many rounds of changes do I get?",

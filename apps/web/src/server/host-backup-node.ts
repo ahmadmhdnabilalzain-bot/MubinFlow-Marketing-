@@ -90,7 +90,7 @@ export async function confirmBackup(d: { store: MarketingStore;
   const host = { client: i.client, ref: w.ref, type: w.type,
     facts: { host: w.address } };
   const r = await confirmHostBackup(d.store, { host, files: w.files,
-    now: i.now, by: { kind: "client", id: i.by.slice(0, 80) } });
+    now: i.now, by: { kind: "client", id: i.by } });
   if (!r.ok) return { ok: false, code: "failed" };
   await (d.records ?? serviceRecords())?.put("senior-queue",
     `${i.client}/${w.order}/host-backup`, { client: i.client,

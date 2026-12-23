@@ -27,7 +27,8 @@ export type QueueItem = { id: string; client: string;
   takenBy: Stamp | null; done: (Stamp & { note: string }) | null;
   log: WorkEntry[] };
 
-export type ActCode = "not-found" | "taken" | "done" | "note-needed";
+export type ActCode = "not-found" | "taken" | "done" | "note-needed"
+  | "note-long";
 export type Act = { ok: true } | { ok: false; code: ActCode };
 
 /** What was done on this filing of the matter. A later filing under
@@ -100,8 +101,9 @@ export const giveBack = (records: ServiceRecords, id: string,
 
 export async function finishItem(records: ServiceRecords, id: string,
   who: Person, note: string, at: string): Promise<Act> {
-  const said = note.trim().slice(0, NOTE_MAX);
+  const said = note.trim();
   if (!said) return { ok: false, code: "note-needed" };
+  if (said.length > NOTE_MAX) return { ok: false, code: "note-long" };
   return act(records, id, (w) => others(w, who) ? "taken"
     : { ...w, done: { ...stamp(who, at), note: said },
       log: [...w.log, entry(who, at, "done", said)] });

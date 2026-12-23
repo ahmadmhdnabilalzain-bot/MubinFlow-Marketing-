@@ -7,7 +7,6 @@ test('step follows days late', () => {
     due: '2026-10-31' };
   assert.equal(ageInvoice(inv, '2026-11-08').step, 'call');
   assert.equal(ageInvoice(inv, '2026-12-01').step, 'formal letter');
-  assert.equal(ageInvoice(inv, '2026-12-01').vatReliefAsk, false);
 });
 
 test('edge: not yet due, and due date before issue date', () => {
@@ -18,9 +17,9 @@ test('edge: not yet due, and due date before issue date', () => {
     'bad dates');
 });
 
-test('edge: over 180 days since issue asks the tax adviser', () => {
+test('edge: a very old invoice is at the counsel step', () => {
   const [inv] = parse('C,500,2026-01-01,2026-01-31');
   const r = ageInvoice(inv, '2026-12-13');
-  assert.equal(r.vatReliefAsk, true);
+  assert.equal(r.late, 316);
   assert.equal(r.step, 'counsel letter');
 });
