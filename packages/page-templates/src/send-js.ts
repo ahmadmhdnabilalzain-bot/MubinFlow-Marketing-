@@ -18,6 +18,24 @@ export const MARKETING_SEND_JS = `function wireForms(r) {
   var W = ${JSON.stringify(WORDS)};
   var w = W[r.getAttribute("lang")] || W.en;
   var off = [];
+  // a card number is never sent: 13 to 19 digits with a good check digit
+  var luhn = function (d) {
+    return d.split("").reverse().reduce(function (sum, c, i) {
+      return sum + (i % 2 ? (c < 5 ? c * 2 : c * 2 - 9) : Number(c));
+    }, 0) % 10 === 0;
+  };
+  var hasCard = function (data) {
+    var found = false;
+    data.forEach(function (v) {
+      var t = String(v).replace(/[\\u0660-\\u0669\\u06f0-\\u06f9]/g,
+        function (c) { return c.charCodeAt(0) % 16; });
+      (t.match(/(?<![\\d+])[2-6](?:[ .-]?\\d){12,18}(?!\\d)/g) || [])
+        .forEach(function (m) {
+          if (luhn(m.replace(/\\D/g, ""))) found = true;
+        });
+    });
+    return found;
+  };
   var newId = function () {
     return window.crypto && crypto.randomUUID ? crypto.randomUUID()
       : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
@@ -66,13 +84,18 @@ export const MARKETING_SEND_JS = `function wireForms(r) {
         return say(w.preview, "preview");
       }
       if (busy) return;
+      if (hasCard(new FormData(f))) {
+        return say(f.getAttribute("data-card") || w.failed, "failed");
+      }
       busy = true;
       // an unanswered try keeps its id, so the receiver acts once;
       // an answered one takes a fresh id
       id = id || newId();
       set("submissionId", id);
-      set("openedAt", opened);
-      set("consentAt", ticked || Date.now());
+      // a page left open counts as opened under a day ago
+      var oldest = Date.now() - 82800000;
+      set("openedAt", Math.max(opened, oldest));
+      set("consentAt", Math.max(ticked || Date.now(), oldest));
       var body = new URLSearchParams(new FormData(f));
       lock(true);
       say(w.sending, "sending");

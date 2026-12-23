@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const code = fs.readFileSync(new URL(
   './lib/site-build/pages/client/contact.js', import.meta.url), 'utf8');
 
-function page(answers) {
+function page(answers, typed = []) {
   const sent = [];
   const on = {};
   const button = { disabled: false };
@@ -21,14 +21,19 @@ function page(answers) {
     addEventListener: (k, fn) => { on[k] = fn; } };
   vm.runInNewContext(code, { document: { querySelector: () => form },
     location: { search: '' }, URLSearchParams, Date, Math, Object,
-    String, performance, FormData: class { *[Symbol.iterator]() {} },
+    String, Number, performance, AbortController, setTimeout, clearTimeout,
+    FormData: class { *[Symbol.iterator]() { yield* typed; } },
     fetch: async (_url, o) => {
       sent.push(Object.fromEntries(o.body));
+      if (answers[sent.length - 1] === 'hang') {
+        return new Promise((_ok, no) => o.signal?.addEventListener(
+          'abort', () => no(new Error('aborted'))));
+      }
       const [ok, code] = answers[sent.length - 1];
       return { ok, json: async () => ({ ok, code }) };
     } });
   const press = () => on.submit({ preventDefault: () => {} });
-  return { sent, press };
+  return { sent, press, form };
 }
 
 test('a send carries how long it took, never a clock time', async () => {
@@ -51,4 +56,19 @@ test('after another refusal the send keeps its id', async () => {
   await p.press();
   await p.press();
   assert.equal(p.sent[0].submissionId, p.sent[1].submissionId);
+});
+
+test('a send that times out is repeated with the same id',
+  { timeout: 3000 }, async () => {
+  const p = page(['hang', [true]]);
+  p.form.dataset.timeout = '20';
+  await p.press();
+  await p.press();
+  assert.equal(p.sent[0].submissionId, p.sent[1].submissionId);
+});
+
+test('a card number in a field is never sent', async () => {
+  const p = page([[true]], [['message', 'pay 4111 1111 1111 1111']]);
+  await p.press();
+  assert.equal(p.sent.length, 0);
 });

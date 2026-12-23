@@ -65,6 +65,16 @@ export function consentWords(w, lang, ctx) {
     : `${words} ${link(esc(name))}`;
 }
 
+/** Said when a card number was typed: nothing is sent. The line is held
+ * in English until its Arabic is gated, and is marked as English. */
+function cardNote(ctx, lang) {
+  const line = ctx.words[lang].card;
+  const own = lang === 'ar' && line === ctx.words.en.card
+    ? ' lang="en" dir="ltr"' : '';
+  return `<p class="ct-state" data-state="card"${own} hidden>${
+    esc(line)}</p>`;
+}
+
 function form(w, lang, ctx) {
   const id = ctx.formKey;
   const state = (k) => `<p class="ct-state" data-state="${k}" hidden>${
@@ -92,7 +102,7 @@ function form(w, lang, ctx) {
     + 'autocomplete="off" aria-hidden="true">\n'
     + `<button class="btn" type="submit">${esc(w.send[lang])}</button>\n`
     + `<div aria-live="polite">${state('invalid')}${state('failed')}`
-    + `${state('success')}</div>\n</form>`;
+    + `${state('success')}${cardNote(ctx, lang)}</div>\n</form>`;
 }
 
 /** The headline and intro, the form, then each question ruled off; on a

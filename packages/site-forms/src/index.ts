@@ -5,6 +5,7 @@
 export { FormSpec, Lang } from "./spec";
 export { CONSENT_LINES, consentLine } from "./consent";
 export { esc, renderBlock, renderBlocks } from "./block";
+export { hasCard } from "./card";
 export { judgeSpam, MAX_FILL_MS, MAX_LINKS, MIN_FILL_MS } from "./guard";
 export type { Spam, SpamInput } from "./guard";
 export { notice } from "./notices";
