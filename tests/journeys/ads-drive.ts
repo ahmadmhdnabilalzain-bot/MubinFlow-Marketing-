@@ -11,6 +11,7 @@ import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
   queuedMessages, runJobs, standInCreatives, type AdsInbound, type JobEnv,
 } from "../../packages/worker-service/src";
+import { saveProfile } from "./profile";
 import { payAndStart, signUp, type World } from "./world";
 
 export const FORM = { platforms: [{ platform: "meta", adAccount: null }],
@@ -77,6 +78,7 @@ export async function paidAdsClient(w: World, t: { did(s: string): void }) {
     up.order.id, FORM);
   if (!saved.ok) throw new Error(saved.why);
   t.did("ads-form-saved");
+  await saveProfile(w, up.client);
   // paid on the 20th: the plan begins on the 21st, when the client acts
   w.clock.set(Date.UTC(2026, 11, 20, 9));
   const unit = await payAndStart(w, t, up as Required<typeof up>);

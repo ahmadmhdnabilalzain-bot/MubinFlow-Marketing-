@@ -25,6 +25,7 @@ import {
 import { shownMark } from "./ads-drive";
 import { ARABIC, LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+import { saveProfile } from "./profile";
 
 const WALK = process.env["WALK_OUT"];
 const T0 = D0 + 6 * 36e5, MIN = 6e4;
@@ -42,6 +43,7 @@ async function start(lang: Lang, p: Door) {
   const records = pgRecords(w.h.db, w.h.time.iso);
   const up = await signUp(w, "paid-social");
   if (!up.order) throw new Error(up.refused?.message ?? "no order");
+  await saveProfile(w, up.client);
   const at = (ms: number) => { w.clock.set(ms); return w.h.time.iso(); };
   const { client } = up, order = up.order.id;
   return { lang, w, p, env, records, up, client, order, at,
