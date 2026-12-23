@@ -54,7 +54,8 @@ const minutes = (s: number) => Math.ceil(s / 60);
 export function elevenTools(o: GeneratingMediaOptions) {
   const run = async <T extends { ok: true }>(client: string, tool: string,
     planId: string, call: (c: ReturnType<typeof callContext>) => Promise<T | Failure>) => {
-    const unplanned = noPlan(planId);
+    planId: string, call: (c: ReturnType<typeof callContext>)
+      => Promise<T | Failure>) => {
     if (unplanned) return failed(unplanned);
     const g = await routeGuard(o, client, "elevenlabs", ELEVEN_PRICES);
     if (!g.ok) return g;
