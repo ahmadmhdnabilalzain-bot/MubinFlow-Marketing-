@@ -2,240 +2,361 @@
 
 - Link: https://explore.ownprimland.com/
 - Kind: one full-screen 3D terrain of a mountain resort that the visitor
-  moves over, with homes to open and an inquiry form
+  moves over, with places and homes to open and an inquiry form
 - Business and audience: homes and homesites on a resort estate; wealthy
   second-home buyers
 - Source: the owner's reference list (rule 5af). Studio named in our bar
   file: Outpost
-- Seen: 23 December 2026, live, on an RTX 4090: desktop 1920 x 1080 page
-  recorded at 2560 x 1440 and 60 frames a second; phone 390 x 844; tablet
-  768 x 1024 (first screen). Times "t" are on the desktop film's clock
-- Store: kept explore-primland (explore-desktop, explore-phone,
-  tablet-explore); five short earlier takes under kept primland
+- Seen: 23 December 2026, live, on rented graphics cards: desktop 1920 x
+  1080 page recorded at 2560 x 1440 and 60 frames a second; phone 390 x
+  844; tablet 768 x 1024. Times "t" are on the named film's own clock
+- Store: kept explore-primland. Main walk: explore-desktop, explore-phone,
+  tablet-explore. Return takes: rec-20261223-213030-r6-021-desktop,
+  213622-r6-040-desktop, 213722-r6-044-phone, 213834-r6-047-tablet,
+  222105-r24-002-desktop. Earlier short takes are under kept primland
 - A separate sales site, ownprimland.com, was studied first by mistake;
   it is a scrolling page with a top-down map and is not this reference
-- Capture note: the main desktop film shows a hard-edged pale band across
-  the middle of the map. An earlier take has none, so it is our
-  recorder's fault; colours here come from the earlier take and stills
+- Capture note: the main desktop film has dark bands at top and foot and a
+  pale hard-edged band across the middle. The return takes have neither,
+  so both are our recorder's fault; take colours from the return takes
 
 ## 1. Page list
 
-One page with states, no scrolling page behind it: loader; welcome over
-the clouds; onboarding; the whole-estate map; place panels (lodge, courts
-and others); a close level for the Auberge Residences with a panel for
-each house; a list of places; the inquiry form. "Terms & Conditions" is
-linked in the list and was not opened. No not-found page was tried.
+One page with states, no scrolling page behind it:
+
+1. Loader (leaf in a thin ring with an orbiting dot).
+2. Welcome over the clouds, with a cookie card on a first visit.
+3. Gesture lessons ("Drag to move", "Scroll to zoom").
+4. Whole-estate map, in summer or autumn.
+5. Place list (from the bar at the foot).
+6. Venue panel (The Lodge, Outdoor Pursuits and others).
+7. Privacy Policy panel, opened by "Terms & Conditions".
+8. Close level: the Auberge Residences.
+9. House panel, with gallery, floor plans and related houses.
+10. Full-view photograph.
+11. Inquiry panel.
+
+A wrong address gave a plain white page with no error words (status 404).
 
 ## 2. Arrival
 
-- Desktop: forest green, a small leaf with a thin circle and an orbiting
-  dot (about 4 s), then the terrain fades in under cloud banks (t 6.4 to
-  7.1). "In the heart of / the Blue Ridge Mountains" rises letter by
-  letter, line by line (7.2 to 9.1), then "Explore the map" and, at the
-  foot, "Start without audio". About 7 s to act.
-- A green square turned behind the leaf for about 2 s once (a fault or a
-  capture fault).
-- Phone: the loader ran about 14 s before the map showed.
-- A small cookie card sits low left with an opt-out link.
-- Explore: the words fade (1 s), the clouds part, and cards "Drag to
-  move" and "Scroll to zoom" (phone: "Swipe to move", "Pinch to zoom")
-  alternate about every 4 s, each with a hand tracing the gesture, until
-  the visitor acts.
+- Desktop: forest green (#456a4b), a cream leaf in a thin circle with a
+  dot orbiting about every 2 s. On the first film a pale green square
+  turns behind the leaf for about 2 s; the return takes show none. The map
+  fades up through the green in 0.6 to 0.8 s under white cloud.
+- Times, main walk: navy, white, flat green, loader from 3.7, map 6.4 to
+  7.1. Return: loader 3.2 to 5.6, map by 6.5.
+- The headline rises line by line, letter by letter, in 1.8 to 2 s: eyebrow
+  "In the heart of" with an orange star, then "The Blue Ridge Mountains".
+  "Explore the map" and, at the foot, "Start without audio" fade in about
+  0.3 s after it starts. About 7 to 9 s from the first frame to act.
+- Idle: the welcome stays as long as it is left (55 s in one take). The
+  camera is still; only cloud drifts, birds pass now and then, and there
+  is no auto advance. No loop of its own beyond the drift.
+- First visit: a small cookie card low left ("We value your privacy", an
+  opt-out link, a close cross). Closed, it stays closed on reload.
+- Phone: loader about 14 s on the first walk, 12 s on the return take.
+- Explore: the words grow and fade (0.6 to 0.9 s), the camera dips and
+  the clouds part (about 1.5 s), and the gesture lessons begin.
 
 ## 3. Shot list
 
 The camera is driven by the visitor, not by scroll.
 
-1. Welcome: high view under slow clouds; nothing else moves.
-2. Whole estate: tilted view from high up; drag pans with inertia, wheel
-   zooms. Cloud shadows drift over the land.
-3. Flight to a place: on a pin or a list choice the camera eases to it in
-   0.5 to 1 s while the panel slides in; closing flies back.
-4. Close level (Auberge Residences): a green cover with the leaf loader
-   (1 to 2 s), wiped aside onto modelled houses among single trees, seen
-   at a slant; drag and zoom as before.
-5. Back to the estate: green wipe and parting clouds, about 3 s.
+**A. Welcome** (explore-desktop t 7 to 47). First frame: high top-down
+view of forest and river under white cloud. Last frame: the same, words
+on. Camera fixed, tilted slightly from vertical. Nothing moves but cloud
+and birds. Words in at about t 7.2 to 9.2 and stay until the press.
+
+**B. Entry** (explore-desktop t 48 to 50; r24-002 t 6.4 to 8). First
+frame: welcome. Last frame: clear map, lesson card at centre. The camera
+moves in a little; cloud banks slide off to the sides; words fade while
+growing. About 1.5 to 2 s, eased. A darker green logo box and "Inquire"
+arrive with it.
+
+**C. Lessons** (explore-desktop t 49 to 74; r6-021 t 81 to 124; r24-002
+t 8 to 71). Map still and dimmed a little. A serif card, a line hand that
+traces the gesture and a caps caption; each about 3.4 s, about 0.6 s of
+bare map between, "Drag to move" and "Scroll to zoom" in turn. They end
+when the visitor drags or scrolls. Untouched they faded after about 43 s
+in one take and were still looping after 63 s in another.
+
+**D. Map live** (r24-002 t 71 to 74; explore-desktop t 74 to 77). The map
+brightens over about 0.8 s, then the compass ring, then white pins one by
+one over about 1.7 to 2 s, then the place bar rises from the foot with
+home and season buttons. After that the camera never moves unaided.
+
+**E. Flight to a place** (explore-desktop t 117 to 119, 158 to 160; r24-002
+t 133 to 134). On a pin or a list choice the panel slides in from the
+right in 0.4 to 0.5 s and the camera eases to the place, ringed, in 0.6 to
+1.4 s; it ends to the left of the panel. Closing slides the panel out in
+0.4 to 0.6 s and flies back in about 1 s. Then the view holds; clouds,
+their shadows and birds are all that move.
+
+**F. To the close level** (explore-desktop t 163.9 to 171; r6-021 t 226 to
+236). A forest-green sheet wipes in from the left in about 0.5 s, carries
+the loader, then wipes off to the right in 0.5 s. Total 4.3 s on the main
+walk, 5.8 s on the return. It opens on modelled houses among single trees,
+slanted view, low white cloud that drifts off in about 1.5 s; pins pop one
+by one over about 3 s. The way back wipes the same way, about 2 s, and
+thick cloud clears as the camera settles.
+
+**G. Season change** (r24-002 t 112.2 to 114). Press on the leaf square.
+An autumn patch appears near the middle and grows as a ragged circle until
+it covers the view, about 1.4 s. Golf greens stay green, the river turns
+grey, light warms. The camera does not move.
 
 ## 4. Models and scenes
 
-- Terrain with relief from one height model (elevation.glb, 531 KB),
-  a river gorge, golf fairways and roads, thousands of tree crowns.
-- Small house and lodge blocks at the estate level; detailed houses with
-  roofs, windows, decks and cars at the close level.
-- Tree and shrub textures for five species; bird models that fly; layers
-  of soft cloud.
+- Terrain with relief from one height model (elevation.glb, 531 KB): a
+  river gorge, golf fairways, roads, thousands of tree crowns.
+- Small house and lodge blocks at estate level; detailed houses with roofs,
+  windows, decks and cars at the close level.
+- Tree and shrub textures for five species; bird models that fly in small
+  flocks; layers of soft cloud sprites.
+- Two full terrain textures, summer and autumn.
+- Read from the page: Nuxt (Vue), Three.js r179 through TresJS, GSAP
+  (SplitText, ScrollTrigger, drawSVG, morphSVG), Lenis, GLTF with Draco and
+  Meshopt, KTX2 compressed textures, a post-effect composer.
 
 ## 5. Materials, light, effects
 
-- One warm low sun; long soft shadows give the relief; the river is dark
-  blue-green.
-- Clouds: soft white sprites that hide the edges and part on entry.
-- Gentle tree sway and moving cloud shadows at the close level.
-- A round button low right (a sun) is offered as a light switch; its
-  effect could not be seen on the film.
+- One warm low sun; long soft shadows give the relief; the river is a dark
+  blue-green, grey in autumn.
+- Cloud sprites hide the map edges, part on entry, and keep drifting; soft
+  dark cloud shadows cross the land in about 5 s each.
+- A season switch, not a light switch: the round-cornered square low right
+  shows a sun in summer and a maple leaf in autumn.
+- A vignette darkens the corners; the map dims slightly under the lessons.
 
 ## 6. Colour and theme
 
-Forest greens and olive on the land; cream (about #fefae5) panels and
-bars; forest green (about #466a4b) loader, wipes and panel title bars;
-small orange labels; white type over the map. One theme.
+- Land: forest greens and olive in summer; yellow, orange and rust in
+  autumn, with golf still green.
+- Interface, from the page's own styles: cream #fffbe7 and #fffdf3, forest
+  green #456a4b, orange-brown #a8611a, sage #798d73, plus #eab279,
+  #f7d9bb, #eeeccf and a red #e22c2c.
+- Cream panels and bars, green title bars and wipes, orange small caps,
+  white type over the map. One theme; the season changes the land only.
 
 ## 7. Type
 
-A geometric sans in spaced capitals for the welcome headline (about 40 px
-on two lines) and labels; a light serif for panel titles (about 24 px),
-list items and body (about 14 to 16 px).
+Read from the page. Fonts are self-hosted: Petit Serif (headline, caps),
+Inferi (serif for panel titles and body, with italic), Centra (geometric
+sans, Book and Medium, for labels).
+
+- Root size clamp(9px, 1000vw / width, 10px).
+- Headline: Petit Serif caps, 52 px desktop, 48 tablet, 34 phone, letter
+  spacing 0.2 em, line height 1.12 (1.1 phone).
+- Second level 34 px (23 phone), line height 1.21; third 20 (23); body 17
+  (16 or 15 on phone), small 14, large 24.
 
 ## 8. Layout
 
-The map fills the screen. Fixed: a sound mark top left, logo top centre,
-"inquire" top right, a compass low left, the place bar with a home button
-low centre, the light button low right. Panels take about 31 % of the
-width at the right; on the phone they take the screen.
+The map fills the screen. Fixed: sound wave mark top left, logo in a box
+top centre, "Inquire" top right, compass ring low left, place bar with a
+home square low centre, season square low right. Panels take about 32 per
+cent of the width at the right and leave the map live; on a phone they take
+the screen. The welcome is centred; the lesson card sits just right of
+centre.
 
 ## 9. Menu and moving about
 
-- No menu in the usual sense. The place bar ("Explore Primland") opens a
-  list: The Lodge, Auberge Residences, Pool & Fitness, Stables Saloon,
-  Terms & Conditions. A dot appears before the item under the pointer.
-  "Terms & Conditions" opens a "Privacy Policy" panel at the right.
-- An address that does not exist gives a blank white page (status 404).
-- The bar then shows the chosen place; the home button returns.
-- Phone: the list rises as a cream sheet in about 0.8 s, names fading in
-  from the bottom up, with a green close bar.
+- No top menu. The bar "Explore Primland" opens a list that rises in 0.5 to
+  0.7 s, rows appearing from the bottom up: The Lodge, Auberge Residences,
+  Pool & Fitness, Stables Saloon, Terms & Conditions, with a green foot bar
+  that closes it. The current place shows pale with a dot.
+- After a choice the list shrinks into the bar in 0.3 to 0.6 s, rows going
+  from the top, and the bar takes the place's name.
+- Pins: white dot in a ring; hover shows a chip with icon and name; click
+  opens the panel. Houses show "Residence n" chips.
+- The home square returns to the estate. A compass shows the bearing.
+- Drag to pan with a glide that eases out; wheel or pinch to zoom.
+- "Terms & Conditions" opens a panel headed "Privacy Policy".
+- Escape does not close a panel: pressed on the Lodge panel, it stayed.
 
 ## 10. Page changes
 
-- Between levels: a green sheet wipes over with the leaf loader and wipes
-  away (desktop 1 to 2 s; phone about 10 s).
-- Phone, once: after choosing Stables Saloon the screen stayed flat
-  orange for 13 s with only the header and bar, until the form was
-  opened. A fault on our emulated phone; report it as seen once.
-- After a panel closes on desktop, a cream strip stood at the foot for a
-  few seconds while the map resized.
+- Between levels: green wipe from left to right with the loader (F above).
+  Lodge, venue and house choices do not wipe; only the change of level does.
+- Panels: slide from the right 0.4 to 0.5 s, out 0.4 to 0.6 s. The logo box,
+  bar and season square leave with the panel's arrival and come back 0.3 to
+  0.5 s after it goes.
+- Full view: page dims in 0.1 s, the photograph grows in over 0.35 to 0.4 s;
+  closing fades it in 0.2 to 0.5 s.
+- Phone: level wipe held about 9.7 s; a square turns behind the leaf and
+  grows as the green leaves (0.4 s).
+- Photographs load after flat blocks (olive, peach, salmon) show in their
+  place for about 0.1 to 0.5 s.
 
 ## 11. Buttons, links, cursor
 
-| Control | At rest | Hover | After press |
+Hover times are from close film at 30 frames a second.
+
+| Control | Rest | Hover | Press, then done |
 |---|---|---|---|
-| Explore the map | cream block | label rolls, 0.2 s | map opens |
-| Pin | white dot in ring | name chip, 0.2 s | panel, flight |
-| House | dot | chip with number | house panel |
-| Place bar | cream bar | not timed | list |
-| Gallery expand | round icon | on return film | full view; cross closes |
-| Close cross | on green bar | hand | slides out, 0.5 s |
+| Explore the map | cream block | label rolls, 0.15 s | words grow, map |
+| Start without audio | underline | line draws back | the same, silent |
+| Place bar | cream, chevron | text pales, 0.2 s | green; list rises |
+| List row | name | dot fades in, 0.15 s | folds; flight or wipe |
+| Pin | dot in ring | chip slides, 0.25 s | dark; panel, flight |
+| Season square | sun | "Summer", leaf above | on leaf: autumn |
+| Panel close | cross on green | quarter turn, 0.2 s | panel out, map back |
+| Gallery expand | white, 4 corners | corners out, 0.25 s | dim, full view |
+
+- On the leaf square the tag reads "Fall"; tags and squares take 0.2 s.
+- The "Summer" tag goes by itself after 0.6 to 5 s even with the pointer
+  left on the button.
+- Cursor: the system pointer, a hand over controls; the styles also set
+  grab and grabbing for the map. No custom cursor.
+- Full view closes by a small cross at top. A click on "Inquire" opens the
+  form; the submit button was left alone on purpose.
 
 ## 12. Play
 
-- Drag to pan, wheel or pinch to zoom, pins and houses to open.
-- A house panel: picture with expand, text, "Gallery (6)", "Floorplan
-  (2)", design and details, an inquiry prompt, share, and links to the
-  neighbouring houses.
-- A compass shows the bearing.
+- Drag, wheel or pinch; pins and houses to open; season switch; compass.
+- House panel, desktop: photograph with expand, "Residence 15", text
+  (three bedrooms, architect Hart Howerton, first residences summer 2026),
+  "Gallery (6)" with captioned thumbnails, arrows and a thin progress line,
+  accordions "Floorplan (2)", "Design", "Details", a green inquiry card,
+  "Share this property", and "Related" rows for four neighbours.
+- The panel scrolls alone, with an eased finish; the map stays fixed.
+- A venue panel holds a photograph, a title and a short text, nothing else.
 
 ## 13. Pictures and film
 
-Place panels: one photograph of people doing the thing. House panels:
-renderings of the house and its rooms with warm daylight. The full view
-carries a caption with the house number and bedrooms.
+No film anywhere. Venue panels: one photograph of the building or people
+using it. House panels: renderings of the house and its rooms in warm
+daylight. The full view carries a caption with house number and bedrooms;
+it holds still, with no zoom and no auto advance.
 
 ## 14. Sound
 
-Off until "Explore the map" (the film is silent before t 46.9 on desktop,
-35.8 on phone); "Start without audio" is offered beside it. A waveform
-mark top left switches it (silent after the click, t 331.6). Sound was
-timed, not listened to.
+- One file, /audio/ambient.mp3: a 20.448 s loop, 48 kHz stereo, -44 LUFS
+  integrated, range 9.7 LU. From its spectrogram: birds and insects at 2 to
+  7 kHz, a steady band near 2.5 kHz, a low rumble; no beat or tune.
+- Silent on the welcome. "Explore the map" starts it (main walk from t
+  46.9, phone return 36.9, tablet return 38.3); "Start without audio" keeps
+  it off. One desktop return (r24-002) stayed silent after the press; why
+  is unknown, a recorder fault being possible.
+- The film's sound sits near -52 dB mean while playing.
+- The wave mark switches it. On the main walk the sound stopped at t 331.6
+  and the mark gained a strike line at t 332.4; the recorder's sound and
+  picture may be offset, so the cause is read from the order of events.
+- Several takes end with a short sound in their last second with nothing
+  touched (for example r6-040 t 54.7); likely a recorder artefact.
+- Unseen: the sound heard by ear; this study judges it from levels and
+  spectrogram, since no listener or listening model is used.
 
 ## 15. Words
 
-A welcome of place and one line ("journey to the ultimate adventure
-paradise"), then very little: place names, short panel texts, house
-facts.
+A welcome of place and one line about an "adventure paradise", then very
+little: place names, short panel texts, house facts. Controls are named by
+the thing ("Explore the map", "Inquire", "Start without audio", "Drag to
+move", "Scroll to zoom"). The lessons spell out each gesture once.
 
 ## 16. How it sells
 
-- "Inquire" on every state. The form states opportunities start at USD
-  5.8 million, first residences in summer 2026, 25 Auberge Residences and
-  26 homesites; it asks name, email, phone, property kind, a message,
-  whether one has a broker, SMS consent and terms. Not sent.
-- Scarcity by count; house pages show what is near and what is inside.
-- Contact is one tap from any view; no price on the house panels seen.
+- "Inquire" is on every state. The form states that opportunities start at
+  USD 5.8 million, first residences in summer 2026, 25 Auberge Residences
+  and 26 homesites.
+- It asks first and last name, email, phone, property kind, a message (with
+  the current house suggested in the placeholder), whether one has a broker,
+  SMS consent and terms. Nothing was typed or sent.
+- Scarcity by count; house panels list rooms and neighbours; an inquiry
+  card sits inside each house. No price on the house panels seen.
 
 ## 17. Phone
 
-- Same states on a tall crop; bar full width at the foot, sound mark and
-  inquire at the top; compass not shown.
-- Gesture cards say swipe and pinch. Panels and the form are full screen.
-- Faults seen: the 14 s first load, the long level loader and the orange
-  screen above.
-- Tablet 768 x 1024: the welcome screen with the headline on two lines.
+- Same states on a tall crop: sound mark left, logo, "Inquire" right; the
+  place bar with home and sun squares fills the foot; no compass.
+- Welcome: headline in three lines; words arrive 14.7 to 15.1 on the main
+  walk. No cookie card shown on the first phone walk or on the returns.
+- Press: words grow and fade 0.9 s. Lessons "Swipe to move" (dotted arc,
+  hand) and "Pinch to zoom" (line growing between two dots), about 3.3 to
+  3.5 s each, roughly 8 s a full round. Untouched they never ended (67 s on
+  the phone, 69 s on the tablet), with no skip button.
+- A drag brightens the map (0.6 s); pins pop one by one over 1.8 s; the bar
+  slides up in 0.4 s. A finger drag glides and eases.
+- List rises 0.6 s, rows from the bottom; folds in 0.4 s.
+- Level wipe about 9.7 s. After choosing Stables Saloon the screen then
+  stayed flat orange for 13 s, with only the header and bar, until the form
+  was opened. Seen once, on an emulated phone.
+- Inquiry sheet rises from below in 0.5 s, full screen.
+- Tablet 768 x 1024: welcome with the headline on two lines; lessons as on
+  the phone.
+- Unseen: a venue or house panel on the phone (our one choice ended on the
+  orange screen); a pinch zoom (our phone takes drag only); the tablet past
+  the lessons (no gesture was made).
 
 ## 18. Speed
 
-Desktop: first picture about 0.9 s, 74 requests, about 7.1 MB (images
-3.1, script 1.8, fetched data 1.6), 60 frames a second on the RTX 4090.
-Return visit, same card: 60 frames a second on desktop, phone and tablet;
-desktop first picture 1.2 s, load 1.6 s, quiet at 8 s, about 28 MB after
-opening places (phone about 13 MB); 5 model files and 12 compressed
-textures, the two seasonal terrain textures about 10 MB each on desktop
-and about 2.9 MB on phone.
+Desktop: first picture about 0.9 s, 74 requests, about 7.1 MB (images 3.1,
+script 1.8, fetched data 1.6), 60 frames a second on the card used. Return
+visit, same card: 60 frames a second on desktop, phone and tablet; desktop
+first picture 1.2 s, load 1.6 s, quiet at 8 s, about 28 MB after opening
+places (phone about 13 MB); 5 model files and 12 compressed textures, the
+two seasonal terrain textures about 10 MB each on desktop and about 2.9 MB
+on phone.
 
 ## 19. The owner's words
 
 - "Replaces flat property maps with a live, cloud-draped 3D topographic
   terrain model": found, all of it. It is real 3D with relief, a slanted
-  camera, moving cloud shadows, a second level of modelled houses, and
-  places that open.
+  camera, moving cloud shadows, a second level of modelled houses, places
+  that open, and a season that changes the forest.
 
 ## 20. Why it feels expensive
 
-1. The estate itself is the interface: no page to read before looking.
+1. The estate itself is the interface: nothing to read before looking.
 2. Clouds that part make the first move feel like arriving.
 3. Two scales: the whole land, then single houses among single trees.
 4. Panels keep the map in view and the camera answers every choice.
-5. Cream and one green; the land supplies the rest of the colour.
-A cheaper version would use a flat drawn plan with red pins, pop-up
-boxes over the plan, and a brochure download.
+5. Cream and one green; the land supplies the rest, and can turn season.
+
+A cheaper version would use a flat drawn plan with red pins, pop-up boxes
+over the plan, and a brochure download.
 
 ## 21. For our agents
 
 - Principle: for land or a masterplan, open on the whole place in 3D and
   let the buyer go from the estate to one home and its facts.
-- Principle: teach the gesture once, with a moving hand, then get out of
-  the way. Offer to start without sound.
-- Principle: every place card says what it is, and every home panel ends
-  in an inquiry already naming that home.
-- Recipe: height model of the site; baked or instanced trees by species;
-  one sun; cloud sprites and shadow maps; two levels of detail swapped
-  behind a branded wipe; an orbit-limited camera with eased flights; pins
-  from a table. The client supplies survey or height data, the site plan,
-  house models or drawings, renderings and prices.
+- Principle: teach the gesture once with a moving hand, then get out of the
+  way; end the lesson by itself if the visitor does not act, on every device.
+- Principle: offer to start without sound.
+- Principle: every place card says what it is, and every home panel ends in
+  an inquiry already naming that home.
+- Principle: one change of state can show the land's other face (season, time
+  of day) without a new page.
+- Recipe: height model of the site; instanced trees by species; one sun;
+  cloud sprites and shadow maps; two levels of detail swapped behind a
+  branded wipe; an orbit-limited camera with eased flights; pins from a
+  table; a second texture set for a season, revealed by a growing circle.
+- The client supplies survey or height data, the site plan, house models or
+  drawings, renderings and prices.
 - Test the level change on a real phone and give it a fallback: a flat
   colour for seconds loses the buyer.
 - A small client's site would use one rendered top view in three zoom
-  layers, pins, and side panels.
+  layers, pins and side panels.
 - Never copy the artwork, the wording or the estate's data.
 
 ## Second look
 
 23 December 2026. The first study was of the sales site, so this one was
-written new from our own films of the reference. Sheets made: desktop 181,
-phone 44. Not all were seen; see below.
+written new from our own films of the reference and every sheet of them was
+opened by one reader. Desktop main walk 181 of 181 sheets, phone 44 of 44
+sheets. Return takes: 160 of 160 sheets, 23 of 23 sheets, 32 of 32 sheets,
+34 of 34 sheets, and the last one, 74 of 74 sheets.
 
 | Point | Corrected or added |
 |---|---|
-| all | replaced: right address |
-| 19 | the 3D terrain claim is met in full |
+| all | replaced: the right address |
+| 1 | terms panel and a wrong address opened |
+| 2 | loader, idle welcome, cookie choice kept |
+| 3 | new chapter list with times, including the season change |
+| 5, 11 | the square low right switches season, not light |
+| 9 | Escape leaves a panel open |
+| 11 | hover times; the cross turns; expand corners spread |
+| 14 | sound file read for length, loudness and kind |
 | 16 | price is from the inquiry form |
-
-Return visit (same day, a later worker): the terms panel, a wrong address,
-the gallery expand and its cross, Escape, phone and tablet, figures. The
-map drew with no flat grey band, so the band in the first film came from
-the capture. The light button was clicked in two views; the stills showed
-no clear change, and the film of it is still to be opened.
-
-## Where this stands
-
-Interim, not ready: lane r24 has read all 181 desktop and 44 phone sheets and
-return takes 1 to 3 (160, 23 and 32 sheets). Still to read: take 4 (34). The
-rewrite of sections 9 to 18 is still to come.
+| 17 | phone and tablet lessons never end by themselves |
