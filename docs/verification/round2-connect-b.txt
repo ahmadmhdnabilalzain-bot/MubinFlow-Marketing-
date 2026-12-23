@@ -19,3 +19,14 @@ spoke real HTTP to a stand-in site on 127.0.0.1; Google was scripted.
 
 wordpress two runs at once: done [ true, true ] title Second redirects 1
 youtube two renewals at once: [ true, true ] link reads true
+
+Third piece, 2026-12-23: two real processes on one real PostgreSQL 16,
+each told the same things at the same moment. Providers were a stand-in
+on 127.0.0.1; every credential was made up; no provider was called.
+
+{"setup":[true,true,true],"why":[null,null]}
+{"pid":7386,"told":false,"snapchat":true,"board":"that key is in use by another call; repeat it shortly","wordpress":true}
+{"pid":7387,"told":true,"snapchat":true,"board":"made","wordpress":true}
+{"sends_to_one_device":1,"bell_lines":1,"refresh_tokens_spent":1,"boards_made":1,"redirects_set":1}
+sender, bell write failing: {"pid":7427,"bell":0}
+scheduler, run twice:       {"pid":7444,"bell":1}
