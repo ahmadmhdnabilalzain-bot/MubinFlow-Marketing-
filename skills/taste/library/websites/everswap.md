@@ -234,3 +234,5 @@ check:
 rec-20261223-184241-study-j-054-desktop.mp4 and
 rec-20261223-184730-study-j-067-phone.mp4.
 Watch them before any new visit.
+Counted with tools/sheets-seen.mjs: every sheet above is seen.
+tools/site-study-pass.mjs refuses this study: it is not to be marked.

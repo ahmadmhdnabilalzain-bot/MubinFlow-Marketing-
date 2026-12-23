@@ -282,3 +282,5 @@ Next step: cut the return recording, then one visit for the open list.
 The store also holds the writer's later recording, not watched by this
 check: rec-20261223-183818-study-j-041-desktop.mp4. Watch it before any
 new visit.
+Counted with tools/sheets-seen.mjs: every sheet above is seen.
+tools/site-study-pass.mjs refuses this study: it is not to be marked.
