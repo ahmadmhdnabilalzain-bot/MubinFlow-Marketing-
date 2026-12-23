@@ -192,6 +192,30 @@ On the second visit the phone showed the introduction of the journey,
 the park from above with large round pins, and the Aquarium with "Tap
 an animal".
 
+The whole journey on the phone, third visit (3 min 10 s from "Start the
+journey" to "Into the park"):
+
+- Frame, every scene: the object centred in the upper half, a small heading
+  and the story in the lower third, seven dots down the right edge, the ring
+  and the menu on top. A swipe moves on; the text fades out in about 0.3 s
+  and the next fades in once the new object has arrived.
+- The introduction fades in 0.5 s into a counter that reaches 100 in about
+  6.5 s while the galaxy gathers behind it.
+- Scenes in order: galaxy, one white star, ice lump, the Earth rising under
+  it, the lump reddening and burning, a cloud drop, the city inside the drop,
+  rain, the park and its flamingos from above, ripples, bubbles under water,
+  Volvox growing from a dot to wider than the screen, the park.
+- Words light one at a time. A swipe before the last word takes the line
+  away unfinished: ice, air, cloud.
+- About 5 s after a finished line a card, "Scroll to fall" or "Scroll to go
+  on", covers the middle of the screen until the swipe.
+- A round photograph of the living Volvox sits top left with its source.
+- On leaving Volvox a medal fills the middle of the screen for about 2 s,
+  over the next text as it arrives, then flies to the ring (1/6).
+- The last screen: eight lines of text, "Into the park" and two text links.
+- Faults: the language tip lies over the "Click anywhere" line on the gate;
+  unlit words on the cloud scene are pale grey on grey.
+
 Tablet (1024x1366): the first screen is the desktop one, larger in the
 column. The menu keeps five columns, and the giant letters A, R and S
 are cut off by their columns: a fault.
@@ -279,6 +303,7 @@ second, at most eight pictures at a time, and counted with
 - Return visit, phone (053): 34 of 34 sheets.
 - Return visit, tablet (059): 14 of 14 sheets.
 - Return visit, short desktop run (062): 4 of 4 sheets.
+- Third visit, phone journey (001): 111 of 111 sheets.
 
 | Point | Corrected or added |
 |---|---|
@@ -289,6 +314,7 @@ second, at most eight pictures at a time, and counted with
 | 2 | the language tip shows from the first frame; Continue at 17.5 s |
 | 3 | the sphere at the end is pulled back by scrolling back up |
 | 18 | the park loader takes about 10 s, not 6 |
+| 17 | every journey scene on the phone, to "Into the park" |
 
 Return visit, same day. The phone run shows the menu rows sliding in from
 alternate sides in about 0.7 s, the park loader in about 4.5 s, a 6 s flight
@@ -323,8 +349,7 @@ The long desktop run (391 s) adds, by its own clock:
 
 Not marked as studied; the lead decides. The return visit opened the area
 screens, the not-found page, a pin's card, a planet's card, the round panel,
-the volume slider, and the phone and tablet looks.
+the volume slider, and the phone and tablet looks. The third visit walked
+the journey on the phone.
 
-Unseen: the journey scenes on the phone: the return walk there stopped at
-the introduction and left by the menu. Unseen: the sound by ear: the brief
-allows no listening model.
+Unseen: the sound by ear: the brief allows no listening model.
