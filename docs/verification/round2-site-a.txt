@@ -129,3 +129,5 @@ ar: assembled 6 blocks, runtime 7188 gzip bytes
   rival-picture and evidence tests pass (22 of 22), and the 27 site and
   story test files that read those screens pass (192 of 192).
 - The rival scan cuts a long description by rule to the client's own words.
+- Last run of the site-tool, pool, order-context, parity and site-build
+  tests (171 files): 1141 tests, 1137 passed, 2 skipped, 2 failed.
