@@ -4,6 +4,7 @@
 // faster-whisper words -> pysubs2 ASS -> burned in by ffmpeg, the film's
 // own sound copied). `o.words` replaces the transcription by a saved
 // word list (tests and offline proofs only). Run under tsx.
+import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -43,7 +44,8 @@ async function wordsOf({ source, lang, o, dir }) {
  * film's own sound is copied (its loudness is kept as set). */
 function burnOn({ film, ass, out }) {
   const vf = `ass=filename='${esc(ass)}':fontsdir='${esc(FONTS_DIR)}'`;
-  ffmpeg(['-i', film, '-vf', vf, '-c:v', 'libx264', '-crf', '18',
+  ffmpeg(['-i', film, '-vf', chain(vf, END_709), '-c:v', 'libx264', '-crf',
+    '18',
     '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart',
     out]);
 }
@@ -55,7 +57,8 @@ export function assemblePorts(o = {}) {
     /** The shot made exactly `secs` long: its last frame is held when it
      * is short, its end dropped when it is long; sound padded or cut. */
     async fitShot(file, out, secs) {
-      ffmpeg(['-i', file, '-vf', 'tpad=stop_mode=clone:stop_duration=2',
+      ffmpeg(['-i', file, '-vf',
+        chain('tpad=stop_mode=clone:stop_duration=2', END_709),
         '-af', 'apad=pad_dur=2', '-t', String(secs), '-c:v', 'libx264',
         '-pix_fmt', 'yuv420p', '-c:a', 'aac', out]);
     },

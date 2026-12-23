@@ -5,6 +5,7 @@ import { JOBS } from "../src/jobs-table";
 import { socialOrderJobs } from "../src/social-order";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
+import { sending } from "./sender-kit";
 import type { JobPorts } from "../src/types";
 import type { ClientAct, SocialOrderPorts, SocialPiece }
   from "../src/social-order-types";
@@ -39,7 +40,7 @@ function rig(count: number, kinds: SocialPiece["kind"][]) {
     acts: async () => acts.splice(0), settle: async () => {},
     deliver: async (_c, _o, ps) => { delivered.push([...ps]);
       return { ok: true, ref: "zips/x.zip", sha256: "a".repeat(64) }; } };
-  const rec = memoryRecords();
+  const rec = sending(memoryRecords());
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { socialOrders: ports } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },

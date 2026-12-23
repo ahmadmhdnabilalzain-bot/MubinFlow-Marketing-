@@ -1,13 +1,17 @@
 // The campaign's direction, once an order, before anything is designed
 // (LEDGER 4zh): three ideas in plain words, the client taps one or says
 // what they would rather. It waits on the order's own acts, with the
-// order's one reminder; unanswered for the window, the recommended one
-// is used and said plainly. A client who is silent is never blocked.
+// order's one reminder; unanswered for the client's window, the
+// recommended one is used and said plainly. A client who chose that
+// silence never approves is asked and waited for.
 import { MARKETING_REMINDER_HOURS } from "@payroll/engine/marketing";
 import {
   marketingShownOptions, marketingShownOptionsKey,
 } from "@payroll/marketing/marketing";
-import { save, tell, WINDOW, type Ctx } from "./social-order-ctx";
+import { later } from "./answer-window";
+import { ideaPicked, ideaWaiting, promised } from "./social-promise";
+import { heardAt, lineFor, save, tell, type Ctx }
+  from "./social-order-ctx";
 import { runSlot } from "./jobs";
 import { noted } from "./social-order-comments";
 import { socialLine } from "./social-order-lines";
@@ -20,13 +24,18 @@ const link = (c: Ctx) => `/client/month/${c.order}#direction`;
 const numbered = (d: Direction) => d.options.map((o, i) =>
   `${i + 1}. ${o.say}`).join(" ");
 
+async function ask(c: Ctx, d: Direction) {
+  if (c.unread) return;
+  if (await tell(c, "direction/choose", "preview", lineFor(c.hours,
+    "direction-choose", { list: numbered(d), pick: d.pick + 1 }),
+  link(c))) d.told = c.hours;
+}
+
 async function show(c: Ctx) {
   const made = await c.p.directions!(c.client, c.order);
   c.rec.direction = { ...made, shownAt: c.at, reminded: false };
   await save(c);
-  await tell(c, "direction/choose", "preview", socialLine("direction-choose",
-    { list: numbered(c.rec.direction), pick: made.pick + 1,
-      hours: WINDOW }), link(c));
+  await ask(c, c.rec.direction);
 }
 
 /** Makes the ideas, a paid call, under the job's rests and stops. */
@@ -61,6 +70,7 @@ async function choose(c: Ctx, d: Direction, text: string,
   by: "client" | "own-words" | "silence") {
   await keepShown(c, d, text);
   d.chosen = text; d.by = by; d.chosenAt = c.at;
+  await ideaPicked(c);
   await save(c);
   await tell(c, "direction/chosen", "stage", socialLine(by === "silence"
     ? "direction-silence" : "direction-chosen", { idea: text }), link(c));
@@ -78,15 +88,22 @@ async function answer(c: Ctx, d: Direction, a: ClientAct) {
 }
 
 async function watch(c: Ctx, d: Direction) {
-  const hours = hoursSince(d.shownAt, c.at);
-  if (hours >= WINDOW) {
+  const told = await heardAt(c, "direction/choose");
+  // never told: nothing counts until they are
+  if (told === null) return ask(c, d);
+  const held = await promised(c, d, later(d.shownAt, told), c.hours);
+  const hours = hoursSince(held?.since ?? later(d.shownAt, told), c.at);
+  await ideaWaiting(c, hours);
+  if (held && hours >= held.hours) {
     await choose(c, d, d.options[d.pick]!.say, "silence");
-  } else if (hours >= MARKETING_REMINDER_HOURS && !d.reminded) {
+  } else if (hours >= MARKETING_REMINDER_HOURS && !d.reminded
+    && !c.unread) {
     d.reminded = true;
     await save(c);
-    await tell(c, "direction/reminder", "reminder",
-      socialLine("direction-reminder", {
-        left: Math.max(1, Math.round(WINDOW - hours)) }), link(c));
+    await tell(c, "direction/reminder", "reminder", c.hours === null
+      ? lineFor(null, "direction-reminder")
+      : socialLine("direction-reminder", { left: Math.max(1,
+        Math.round((held?.hours ?? c.hours) - hours)) }), link(c));
   }
 }
 

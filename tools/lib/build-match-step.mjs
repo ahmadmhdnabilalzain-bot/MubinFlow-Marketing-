@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { serverFile } from './site-build/pages/server.mjs';
+import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
@@ -62,13 +64,20 @@ async function compare(file, jobNumber, deps) {
 
 /** The builder is told the differences and builds again; the last good
  * build stays on disk when the new one is refused. */
-async function repair(ctx, note) {
+const repair = (ctx, note) => oneBuild(ctx.file,
+  () => repaired(ctx, note));
+
+async function repaired(ctx, note) {
   const { file, maker, jobNumber, flow } = ctx;
   const order = readOrder(file);
   const rec = buildRecordOf(order);
   const dir = path.resolve(path.dirname(file), rec.rec.buildDir);
+  // a stop between a swap's renames is mended before the folder is read
+  recover(dir);
   const keep = fs.mkdtempSync(path.join(os.tmpdir(), 'match-keep-'));
   fs.cpSync(dir, keep, { recursive: true });
+  const settings = fs.existsSync(serverFile(dir))
+    ? fs.readFileSync(serverFile(dir)) : null;
   let done = false;
   try {
     const made = await maker({ step: BUILD, order, file, jobNumber,
@@ -84,6 +93,8 @@ async function repair(ctx, note) {
     if (!done) {
       fs.rmSync(dir, { recursive: true, force: true });
       fs.cpSync(keep, dir, { recursive: true });
+      fs.rmSync(serverFile(dir), { force: true });
+      if (settings) fs.writeFileSync(serverFile(dir), settings);
     }
     fs.rmSync(keep, { recursive: true, force: true });
   }

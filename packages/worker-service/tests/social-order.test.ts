@@ -7,6 +7,7 @@ import { JOBS } from "../src/jobs-table";
 import { socialOrderJobs } from "../src/social-order";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
+import { sending } from "./sender-kit";
 import { plainProblems, queuedMessages } from "../src/client-messages";
 import { socialLine, socialLineIds } from "../src/social-order-lines";
 import { marketingClientLineHeld } from "@payroll/contract";
@@ -52,7 +53,7 @@ function stub(o: { facts?: Partial<SocialFacts>; count?: number;
 
 function rig(s: ReturnType<typeof stub>) {
   let t = T0;
-  const rec = memoryRecords();
+  const rec = sending(memoryRecords());
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { socialOrders: s.ports } as JobPorts,
     host: { run: {}, ports: {

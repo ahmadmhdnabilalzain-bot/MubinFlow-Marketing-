@@ -1617,9 +1617,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   trade license".
 - 4vk: "i already mentioned we dont have vat before". Correction to 4vj: no TRN
   is asked or shown (4io, 4ru).
-- 4vl: "Email is. Management@quotesdone.com". Licence: DET Dubai Trader Licence
-  1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا, expires
-  2027-06-24.
+- 4vl: Owner sent the trade licence and the invoice e-mail address (kept on the
+  host only, never here). Licence: DET Dubai Trader Licence 1633275, trade name
+  QuotesDone Technologies / كوتس دن...
 - 4vm: "Portal covers it dont worry" / "Ya i know about vat so dont worry". The
   licence activities are settled and VAT watching is the owner's; neither is
   raised again.
@@ -2051,3 +2051,37 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5ab: the audit comes before new design work. It is finished when every
   hand-written code file has been read whole, with a record of the version read
   (tools/audit-read.mjs), and its findings stand in one plan.
+- 5ac: the client app is built in direction B, Daylight Gallery (large type, a
+  lot of space, one clear thing to do first). The seats of the app-look order
+  make the screens; the faults the creative director still held on it are mended
+  before he sees them, and no hand-made screen takes their place (4wx). He says
+  yes to the finished screens before they go in.
+- 5ad: that batch is refused and none of it is joined. No worker session makes a
+  visual: a design enters the library only when our own seats made it with their
+  guides opened, its pictures were generated, the creative director passed it
+  and he said yes. A count is never a reason to add one; one finished design is
+  shown to him before a second is started.
+- 5ae: no date closes or rushes a unit and he is not asked about one again. The
+  work goes on without a break, in order of what a paying client needs, until he
+  says the app is what he wants; quality decides when a unit is done. Open rules
+  that had a date up to 31 December carry a later one for the check alone. It
+  does not lower 4yk or any other rule.
+- 5af: this is the least a client's website may be, judged against the
+  references of the client's own sector. A concept says how it reaches them; the
+  finished site is compared with them side by side before the owner or a client
+  sees it. They are studied, never copied (4yj, 4tj).
+- 5ag: order of work: (1) every reference visited as a person on a real graphics
+  machine, recorded, watched and studied; (2) one study for any website and one
+  part per sector; (3) every website call that plans, makes or judges opens it
+  and says how it met it, and a site below it is refused by code; (4) then the
+  client's brief, then media generated for that...
+- 5ah: when the study is finished it is compared with every pack, card,
+  template, checker and limit that reaches a website call. Each conflict is
+  listed for him in plain words, and the pool side is corrected or taken out,
+  never the study. Until that is done the code puts the study above any passage
+  it contradicts.
+- 5ai: (1) animation of every kind (logo and graphic motion, website clip,
+  real-time scene, scroll and interface motion, app) shows 30 to 60 new frames a
+  second; (2) a cinematic film runs at 24; (3) every film keeps inside
+  Instagram's limits as Meta publishes them, read again before they are relied
+  on.

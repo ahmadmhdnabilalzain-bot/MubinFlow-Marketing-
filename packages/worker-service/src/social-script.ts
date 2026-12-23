@@ -1,18 +1,22 @@
 // The script step of the social order (LEDGER 4xa): on payment the
 // month plan is made at once, with the script of every video. The
-// client approves or edits each script; a script not answered within
-// 2 UAE working days counts as approved, and the client is told so when
-// the window opens and when it closes. An edited script goes through
-// the writer's own checks before it is approved, and no unchecked
-// client text reaches a prompt. A video is made only from its approved
+// client approves or edits each script. A script not answered within
+// the client's window counts as approved (48 hours is 2 UAE working
+// days, 72 is 3; never for "never" or a regulated trade), and the
+// client is told so when the window opens and when it closes. An
+// edited script goes through the writer's own checks before it is
+// approved, and no unchecked client text reaches a prompt. A video is
+// made only from its approved
 // script, never before. Statics and carousels have no script step.
+import { later } from "./answer-window";
+import { promised } from "./social-promise";
 import { plainProblems } from "./client-messages";
 import { hoursSince } from "./social-order-rules";
 import { ALERT_HOURS, MAKE_HOURS } from "./social-window";
 import { runSlot } from "./jobs";
 import { formOf, gulfDay, gulfInstant, HOUR } from "./social-calendar";
 import {
-  keepStory, save, slots, tell, type Ctx,
+  heardAt, keepStory, save, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import type {
@@ -20,8 +24,11 @@ import type {
 } from "./social-order-types";
 import { addWorkingDays } from "./social-work-days";
 
-/** The client's window on a script, in UAE working days. */
+/** The default window on a script, in UAE working days (48 hours). */
 export const SCRIPT_DAYS = 2;
+/** The working days a window of hours is on a script. */
+const daysOf = (hours: number | null): number =>
+  hours === null ? SCRIPT_DAYS : Math.ceil(hours / 24);
 /** The client's own review of a finished video, in working days. */
 export const REVIEW_DAYS = 1;
 
@@ -42,9 +49,9 @@ export function afterWorkingDays(at: string, n: number): string {
 /** The window of a month's scripts, opened at `at`: its deadline and
  * the earliest day a video may be published, which is the deadline,
  * then its making (24 hours), then one working day of client review. */
-export function scriptWindow(at: string): { openedAt: string;
-  deadline: string; videoFrom: string } {
-  const deadline = afterWorkingDays(at, SCRIPT_DAYS);
+export function scriptWindow(at: string, hours: number | null = 48):
+  { openedAt: string; deadline: string; videoFrom: string } {
+  const deadline = afterWorkingDays(at, daysOf(hours));
   const made = new Date(Date.parse(deadline) + MAKE_HOURS * HOUR)
     .toISOString();
   return { openedAt: at, deadline,
@@ -72,18 +79,31 @@ export function planned(p: SocialPiece, at: string, deadline: string):
 const open = (c: Ctx) => c.rec.pieces.filter((p) =>
   p.scripting?.status === "open");
 
+/** Silence may approve a script: not a regulated client, not "never",
+ * and the setting was read. */
+const bySilence = (c: Ctx) => !c.regulated && c.hours !== null;
+
 /** The client is told once, in plain words, when the window opens. */
 export async function announceScripts(c: Ctx) {
   const w = c.rec.scripts;
   const n = open(c).length;
-  if (!w || n === 0) return;
-  // a regulated client's silence approves nothing, so never says so
-  if (c.regulated) {
-    for (const p of open(c)) await tellScript(c, p);
+  if (!w || n === 0 || c.unread) return;
+  // where silence approves nothing, the message never says it does
+  if (!bySilence(c)) {
+    for (const p of open(c)) {
+      await tellScript(c, p);
+      p.scripting!.told = null;
+    }
     return;
   }
-  await tell(c, "scripts/open", "stage", socialLine("scripts-open",
-    { count: n, by: stamp(w.deadline) }), `/client/month/${c.order}`);
+  // queued late, the window is counted from now and says so; queued
+  // once, so a slow sender never moves the date again
+  const by = later(afterWorkingDays(c.at, daysOf(c.hours)), w.deadline);
+  if (await tell(c, "scripts/open", "stage", socialLine("scripts-open",
+    { count: n, by: stamp(by) }), `/client/month/${c.order}`)) {
+    w.deadline = by;
+    for (const p of open(c)) p.scripting!.told = c.hours;
+  }
 }
 
 function approve(c: Ctx, p: PieceState,
@@ -96,8 +116,9 @@ function approve(c: Ctx, p: PieceState,
 /** The one-at-a-time owner is told a script is ready to approve. */
 export async function tellScript(c: Ctx, p: PieceState) {
   const n = p.scripting?.edits ?? 0;
-  await tell(c, `${p.id}/script-ready${n > 0 ? `-${n}` : ""}`, "stage",
-    socialLine("script-ready", slots(p)), `/client/month/${c.order}`);
+  if (await tell(c, `${p.id}/script-ready${n > 0 ? `-${n}` : ""}`, "stage",
+    socialLine("script-ready", slots(p)), `/client/month/${c.order}`)
+    && p.scripting) p.scripting.told = bySilence(c) ? c.hours : null;
 }
 
 /** The writer's checks on the client's words; never throws. */
@@ -179,20 +200,54 @@ async function askAgain(c: Ctx, left: PieceState[]) {
   }
 }
 
-/** At the deadline every script still open counts as approved as
- * written, and the client is told so; never for a regulated client. */
+/** When silence approves this script, or null when the client was not
+ * told of its latest words yet: then they are told now. */
+async function closesAt(c: Ctx, p: PieceState): Promise<string | null> {
+  const s = p.scripting!;
+  const key = s.edits > 0 ? `${p.id}/script-ready-${s.edits}`
+    : "scripts/open";
+  const told = await heardAt(c, key);
+  if (told !== null) {
+    const held = await promised(c, s, later(s.openedAt, told), c.hours);
+    if (!held) return null;
+    const end = afterWorkingDays(held.since, daysOf(held.hours));
+    // sent late: the screen and the month follow the real closing time
+    if (s.edits === 0) {
+      c.rec.scripts!.deadline = later(c.rec.scripts!.deadline, end);
+    }
+    return end;
+  }
+  if (s.edits > 0) await tellScript(c, p);
+  else await announceScripts(c);
+  return null;
+}
+
+/** Past its window a script still open counts as approved as written,
+ * and the client is told so; never for a regulated client or "never". */
 export async function watchScripts(c: Ctx) {
   const w = c.rec.scripts;
-  if (!w || w.closedTold || Date.parse(c.at) < Date.parse(w.deadline)) {
+  if (!w || w.closedTold || c.unread) return;
+  const past = Date.parse(c.at) >= Date.parse(w.deadline);
+  if (!bySilence(c)) {
+    for (const p of open(c)) await tellScript(c, p);
+    if (past) await askAgain(c, open(c));
     return;
   }
-  const left = open(c);
-  if (c.regulated) return askAgain(c, left);
-  for (const p of left) approve(c, p, "silence");
-  w.closedTold = c.at;
-  if (left.length > 0) await tell(c, "scripts/closed", "stage",
-    socialLine("scripts-closed", { count: left.length }));
-  await save(c);
+  let approved = 0;
+  for (const p of open(c)) {
+    const end = await closesAt(c, p);
+    if (end === null || Date.parse(c.at) < Date.parse(end)) continue;
+    approve(c, p, "silence");
+    approved += 1;
+  }
+  if (past && open(c).length === 0) w.closedTold = c.at;
+  if (approved > 0) {
+    const n = w.batches ?? 0;
+    w.batches = n + 1;
+    await tell(c, `scripts/closed${n > 0 ? `-${n + 1}` : ""}`, "stage",
+      socialLine("scripts-closed", { count: approved }));
+  }
+  if (approved > 0 || w.closedTold) await save(c);
 }
 
 /** The owner is alerted once, by the same path as for statics (the

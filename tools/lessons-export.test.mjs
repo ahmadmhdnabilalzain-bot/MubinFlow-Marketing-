@@ -73,11 +73,18 @@ test('4lb: a rejected-concept lesson is a pack candidate only when '
 });
 
 test('4lb: the concept lessons use the existing store, no second loop',
-  () => {
-    const src = fs.readFileSync(
-      'packages/marketing/src/marketing/services/lesson-concept.ts',
-      'utf8');
-    assert.match(src, /from "\.\/lesson-store"/);
-    assert.match(src, /marketingLessonKey\(/);
-    assert.doesNotMatch(src, /writeFile|appendFile|fs\./);
+  async () => {
+    const { marketingConceptLessons } = await import('../packages/'
+      + 'marketing/src/marketing/services/lesson-concept.ts');
+    // a store that records what it is given: the one door a lesson takes
+    const filed = [];
+    const store = { open: () => null, replace: () => assert.fail('new'),
+      put: (l) => { filed.push(l); return { ok: true, lesson: l }; } };
+    const made = marketingConceptLessons(store, 'c-9', [{ id: 'glass',
+      status: 'rejected', rejectedWhy: 'no real screen' }], [],
+    '2026-12-16T10:00:00.000Z');
+    assert.equal(made.length, 1);
+    assert.deepEqual(filed, made);
+    assert.equal(filed[0].status, 'proposed');
+    assert.equal(filed[0].client, 'c-9');
   });

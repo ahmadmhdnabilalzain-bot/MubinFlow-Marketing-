@@ -39,8 +39,23 @@ export const fail = (db: SqlRunner, now: Clock, u: Unit, cause: string,
     [u.id, u.leaseToken, now() + delay, cause.slice(0, 300)]);
   }
   return one(db, `state = 'failed', finished_ms = $3, last_cause = $4, `
-    + `${CLEAR}`, [u.id, u.leaseToken, now(), cause.slice(0, 300)]);
+    + `untold_cause = $4, ${CLEAR}`,
+  [u.id, u.leaseToken, now(), cause.slice(0, 300)]);
 };
+
+/** Whether the unit's alert is still to be filed; it is marked filed. */
+export async function alertOnce(db: SqlRunner, id: string):
+Promise<boolean> {
+  const r = await db.query("update queue_units set alerted = true where "
+    + "id = $1 and not alerted returning id", [id]);
+  return r.rows.length === 1;
+}
+
+/** The handler has taken the unit's end: it is not told again. */
+export async function taken(db: SqlRunner, id: string): Promise<void> {
+  await db.query("update queue_units set untold_cause = null where id = $1",
+    [id]);
+}
 
 /** The unit could not start (a vendor limit): back with its earliest
  * time, and the attempt not counted. Never a failure. */

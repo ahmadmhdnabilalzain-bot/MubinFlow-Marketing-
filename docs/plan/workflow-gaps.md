@@ -185,8 +185,8 @@ All journeys: 22 open, 104 proven.
   - live: docs/verification/w-logo-m-run.txt
 - **LOGO-12** two revision rounds: proven, unit W-LOGO-M
   - code: packages/worker-service/src/logo-acts.ts:logoAct
-  - test: tests/journeys/order-steps.test.ts:LOGO-12: two rounds, counted by
-    the order; a third is refused
+  - test: tests/journeys/order-steps.test.ts:LOGO-12: two rounds a piece,
+    counted by the order; a third is refused
   - live: docs/verification/w-logo-m-run.txt
 - **LOGO-13** delivery and the zip with guides: proven, unit W-LOGO-M
   - code: packages/worker-service/src/logo-standin.ts:deliveryZip

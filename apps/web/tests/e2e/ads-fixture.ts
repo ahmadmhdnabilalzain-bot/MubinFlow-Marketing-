@@ -7,10 +7,12 @@
 // What was kept is in the file MARKETING_ADS_FIXTURE_FILE, for the walk
 // to read once the application has stopped.
 import fs from "node:fs";
-import { adsPreviewOver, standInCreatives }
+import { adsCrisisJobs, adsPreviewOver, standInCreatives }
   from "../../../../packages/worker-service/src";
 import { actOver, viewOver }
   from "../../../../packages/host-prod/src/ads-doors";
+import { causeViewOver, fileCauseOver }
+  from "../../../../packages/host-prod/src/ads-cause";
 import { at, own, rig, START }
   from "../../../../packages/worker-service/tests/ads-kit";
 
@@ -40,7 +42,7 @@ const world = (async () => {
     const rows: Kept["rows"] = {};
     for (const c of ["ads-order-config", "ads-order", "ads-act-row",
       "ads-shown", "ads-pieces", "ads-rounds", "client-message",
-      "ads-hold"]) {
+      "ads-hold", "ads-cause", "ads-crisis", "ads-lift"]) {
       rows[c] = Object.fromEntries((await r.records.list(c)).map((x) =>
         [x.key, x.value as unknown]));
     }
@@ -51,6 +53,15 @@ const world = (async () => {
     r.st.linked = [own("meta"), own("tiktok")];
     await r.pay(START);
     await r.tick(now());
+    // a walk of the lift starts with an open comment alarm
+    if (process.env["MARKETING_ADS_FIXTURE_ALARM"]) {
+      await r.records.put("ads-crisis", `demo-bakery/o1`, { alarms: [{
+        key: "comment-spike/meta", subject: "meta", level: 1,
+        raisedAt: now(), answerBy: now(), figures: "",
+        routeToAccountManager: false }], paused: { meta: { at: now(),
+        alarm: "comment-spike/meta" } }, pending: [], lifted: {},
+      seenLifts: [], log: [], held: [] });
+    }
     await save();
   }
   return { r, kept, now, save };
@@ -78,4 +89,35 @@ export async function adsDoorsOf() {
   return { edit: (seat: { client: string; name: string }, order: string,
     creative: string, words: { en: string; ar: string }) => actAds(
     undefined, seat, order, { kind: "edit", creative, ...words }) };
+}
+
+/** The cause form's doors, over the same records. */
+export async function adsCauseView(_h: unknown, client: string,
+  order: string) {
+  const w = await world;
+  return causeViewOver(w.r.records as never, w.now(), client, order);
+}
+export async function fileAdsCause(_h: unknown, seat: { client: string;
+  name: string }, order: string, a: { about: string; words: string }) {
+  const w = await world;
+  const done = await fileCauseOver(w.r.records as never, w.now(), seat,
+    order, a);
+  await w.save();
+  return done;
+}
+
+/** The lift: the owner's act, then the comment watch's next pass. */
+export async function liftAds(_h: unknown, seat: { client: string;
+  name: string }, order: string, alarm: string) {
+  const w = await world;
+  w.kept.hours += 1;
+  const at = w.now(), key = `${seat.client}/${order}`;
+  await w.r.records.put("ads-lift", `${key}/1`, { id: "l1", at, alarm,
+    by: seat.name, signedInAs: seat.client });
+  const lifts = (await w.r.records.list("ads-lift")).map((x) =>
+    x.value as never);
+  await adsCrisisJobs(w.r.e, w.r.ports, { baseline: async () => undefined,
+    lifts: async () => lifts }, seat.client, at);
+  await w.save();
+  return { ok: true as const };
 }

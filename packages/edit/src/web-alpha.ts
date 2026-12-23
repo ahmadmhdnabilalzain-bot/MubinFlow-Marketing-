@@ -4,6 +4,7 @@
 // small image sequence with alpha as the last rung. The webm is decoded
 // again and its alpha compared with the matte; a loop whose edges drift
 // is refused, never shipped.
+import { rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import { execFile } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -109,7 +110,7 @@ const graph = (head: string, w: number, tail: string) =>
 async function encodeWebm(o: WebAlphaOptions, f: Frames, out: string) {
   const i = input(o, f), w = o.maxWidth ?? 1280;
   await ffmpeg([...i.args, "-filter_complex",
-    graph(i.head, w, "format=yuva420p"), "-map", "[v]", "-c:v",
+    graph(i.head, w, rgbTo709("yuva420p")), "-map", "[v]", "-c:v",
     "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0", "-b:v",
     "0", "-crf", String(o.crf ?? 30), "-g", String(o.fps * 2),
     "-row-mt", "1", "-an", out]);

@@ -40,9 +40,9 @@ async function open(lang, body) {
 const pressed = async (lang) => {
   const pg = await open(lang, marquee);
   const btn = pg.locator('#blk > button');
-  const first = await btn.innerText();
+  const first = await btn.getAttribute('aria-label');
   await btn.click();
-  return [first, await btn.innerText()];
+  return [first, await btn.getAttribute('aria-label')];
 };
 
 test('the marquee button is Arabic on an Arabic page',
@@ -62,7 +62,7 @@ test('the marquee follows the language of its own part of the page',
   { skip }, async () => {
     const pg = await open('en', `<section lang="ar" dir="rtl">${marquee}`
       + '</section>');
-    assert.equal(await pg.locator('#blk > button').innerText(),
+    assert.equal(await pg.locator('#blk > button').getAttribute('aria-label'),
       'إيقاف مؤقت');
   });
 
@@ -70,7 +70,8 @@ test('the page pause control is Arabic on an ar-AE page',
   { skip }, async () => {
     const pg = await open('ar-AE', '<div data-mf-block="fluid-ink" '
       + 'style="min-height:240px"><p>كلمات</p></div>');
-    assert.equal(await pg.locator('[data-mf-pause]').innerText(),
+    assert.equal(await pg.locator('[data-mf-pause]')
+      .getAttribute('aria-label'),
       'إيقاف مؤقت');
   });
 

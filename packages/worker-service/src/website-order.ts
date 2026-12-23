@@ -47,10 +47,6 @@ Promise<string | undefined> {
 async function announce(e: JobEnv, k: OrderKind, client: string,
   order: string, st: OrderState, at: string) {
   const key = `order/${order}/${st.step}`;
-  if (st.until !== undefined) {
-    await tell(e, client, key, at, "stage", say.locking(st.until));
-    return;
-  }
   if (k.isClient(st.step)) {
     const time = await timeLeft(e, stretch(st.ahead ?? []));
     await tell(e, client, key, at, "stage",

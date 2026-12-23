@@ -1,0 +1,63 @@
+// Faults the creative director still held on the picked direction when
+// the owner chose it: the build is told to mend them, and the order does
+// not pass while one stands. Their words stay under private/.
+import fs from 'node:fs';
+import path from 'node:path';
+import { jsonOf } from '../gen-loop-record.mjs';
+import { dirOf, lastOf, load } from './order.mjs';
+import { ROUNDS } from './review.mjs';
+import { DIRECTOR } from './seat.mjs';
+
+const privately = (file, ...p) => path.join(dirOf(file), 'private', ...p);
+
+export function keepHeld(file, faults) {
+  fs.mkdirSync(privately(file), { recursive: true });
+  fs.writeFileSync(privately(file, 'open-faults.json'),
+    JSON.stringify(faults, null, 1));
+}
+
+/** An order made before the faults were kept: the last review's answer. */
+function fromReview(file, id) {
+  const dir = privately(file, 'answers');
+  const last = (fs.existsSync(dir) ? fs.readdirSync(dir) : [])
+    .map((f) => [Number(/^app-directions-review-(\d+)-\w+\.txt$/
+      .exec(f)?.[1]), f]).filter(([n]) => n).sort((a, b) => a[0] - b[0])
+    .at(-1);
+  return last ? jsonOf(fs.readFileSync(path.join(dir, last[1]), 'utf8'),
+    'the last review').faults?.[id] : [];
+}
+
+/** The picked direction's open faults; [] when the director held none. */
+export function heldFaults(file) {
+  const order = load(file);
+  const id = lastOf(order, 'app-pick')?.pick;
+  const open = lastOf(order, 'app-directions')?.points
+    ?.some((p) => p.id === id && p.status !== 'closed');
+  if (!open) return [];
+  const kept = privately(file, 'open-faults.json');
+  const list = fs.existsSync(kept)
+    ? JSON.parse(fs.readFileSync(kept, 'utf8'))[id] : fromReview(file, id);
+  if (!list?.length) {
+    throw new Error(`direction ${id} has open faults on record and their `
+      + 'words are not here: run where the directions were made');
+  }
+  return list.map(String);
+}
+
+/** `look(held)` says which still stand; `remake(list)` sends them back.
+ * The points to record once none stands; else the order stops. */
+export async function clearCarried(held, { look, remake }) {
+  if (!held.length) return [];
+  for (let round = 1; ; round += 1) {
+    const standing = await look(held);
+    if (!standing.length) break;
+    if (round > ROUNDS) {
+      throw new Error(`a fault held on the picked direction still stands: ${
+        standing.join('; ')}`);
+    }
+    await remake(standing);
+  }
+  return held.map((_, i) => ({ id: `held-${i + 1}`, kind: 'blocking',
+    status: 'closed', raisedBy: DIRECTOR, closedBy: DIRECTOR,
+    answer: 'mended in the finished screens' }));
+}

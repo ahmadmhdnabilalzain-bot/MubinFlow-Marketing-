@@ -151,7 +151,17 @@ export function marketingMountCursorDef(stage: HTMLElement,
     if (!raf && !stopped && !hidden && !document.hidden)
       raf = requestAnimationFrame(tick);
   };
-  const vis = (): void => { budget.setHidden(document.hidden); wake(); };
+  const vis = (): void => {
+    budget.setHidden(document.hidden);
+    // a frame already asked for is not drawn once the page is hidden
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    wake();
+  };
+  // a new box or pixel ratio while the pointer rests: drawn again once
+  const boxed = typeof ResizeObserver === "function"
+    ? new ResizeObserver(() => wake()) : null;
+  boxed?.observe(stage);
+  globalThis.addEventListener?.("resize", wake);
   // Less motion asked for while the page is open: the cursor goes.
   const calm = opts.hints?.reducedMotion === undefined
     ? globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") : null;
@@ -176,6 +186,8 @@ export function marketingMountCursorDef(stage: HTMLElement,
     },
     stop() {
       stopped = true; cancelAnimationFrame(raf); cv.remove(); showNative();
+      boxed?.disconnect();
+      globalThis.removeEventListener?.("resize", wake);
       if (!hidden) inst.dispose?.();
       stage.style.position = placed;
       calm?.removeEventListener?.("change", settle);

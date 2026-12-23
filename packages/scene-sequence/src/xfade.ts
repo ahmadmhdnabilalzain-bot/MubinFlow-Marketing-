@@ -1,5 +1,6 @@
 // The ffmpeg side: one filter graph that joins the shots, and the
 // encoder arguments for each file type.
+import { END_709 } from "../../../tools/lib/rec709.mjs";
 import type { Format, Plan } from "./types";
 
 const seconds = (frames: number, fps: number) => (frames / fps).toFixed(6);
@@ -21,7 +22,7 @@ export function buildGraph(plan: Plan): string {
       `[${next}]`);
     acc = next;
   }
-  parts.push(`[${acc}]fps=${fps},format=yuv420p[v]`);
+  parts.push(`[${acc}]fps=${fps},${END_709}[v]`);
   return parts.join(";");
 }
 

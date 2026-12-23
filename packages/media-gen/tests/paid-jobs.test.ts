@@ -117,9 +117,100 @@ describe("a queued picture", () => {
     const b: any = await runFalOp(ctx(again.http, dirs("q")), op());
     expect(b.ok).toBe(true);
     expect(again.seen.filter((r) => r.method === "POST")).toHaveLength(0);
-    // collected once: the next order of the same words is a new one
+    // not stored yet (the run died): collected again, still no purchase
+    const same: any = await runFalOp(ctx(again.http, dirs("q")), op());
+    expect(same.ok).toBe(true);
+    expect(again.seen.filter((r) => r.method === "POST")).toHaveLength(0);
+    same.stored();
+    // stored: the next order of the same words is a new one
     const c: any = await runFalOp(ctx(again.http, dirs("q")), op());
     expect(c.ok).toBe(true);
     expect(again.seen.filter((r) => r.method === "POST")).toHaveLength(1);
+  });
+});
+
+describe("a queued call that cannot have been bought", () => {
+  const op = () => planFalOp("nano_banana_3", "generate",
+    { prompt: "a jar" }, { check: { notes: [], sections: [] } }) as any;
+  const ctx = (http: unknown, jobs: string, more: object = {}) => ({
+    client: CLIENT, jobs, planId: "plan-1", key: "id:secret", http,
+    timeoutMs: 10_000, filmDelivery: "inline", sleep: async () => {},
+    ceilings: {}, references: [], ...more }) as any;
+
+  it.each([["a refused connection", Object.assign(new TypeError(
+    "fetch failed"), { cause: { code: "ECONNREFUSED" } })],
+  ["our own refusal", new Error("usage refused: no job folder")]])(
+    "is not held after %s", async (_n, error) => {
+      const jobs = dirs(`never-${_n.length}`);
+      await runFalOp(ctx(async () => { throw error; }, jobs), op());
+      const q = falQueue("image");
+      const out: any = await runFalOp(ctx(q.http, jobs), op());
+      expect(out.ok).toBe(true);
+    });
+
+  it("lets go of a job that ended with an error", async () => {
+    const jobs = dirs("errored");
+    const first = falQueue("image");
+    const bad = scripted((r) => (r.url.endsWith("/status")
+      ? json(200, { status: "COMPLETED" }) : r.method === "GET"
+        ? json(422, { detail: "bad input" }) : undefined),
+    (r) => (r.method === "POST" ? first.http(r) as any : undefined));
+    const a: any = await runFalOp(ctx(bad.http, jobs), op());
+    expect(a.chargeUnknown).toBeUndefined();
+    const q = falQueue("image");
+    expect((await runFalOp(ctx(q.http, jobs), op()) as any).ok).toBe(true);
+    expect(q.seen.filter((r) => r.method === "POST")).toHaveLength(1);
+  });
+
+  it("says in progress to a second caller, and buys for a second take",
+    async () => {
+      const jobs = dirs("twice");
+      const q = falQueue("image");
+      let release = () => {};
+      const slow = async (r: any) => {
+        if (r.method === "POST") {
+          await new Promise<void>((go) => { release = go; });
+        }
+        return q.http(r);
+      };
+      const one = runFalOp(ctx(slow, jobs), op());
+      await new Promise((r) => setTimeout(r, 30));
+      const two: any = await runFalOp(ctx(q.http, jobs), op());
+      expect(two.message).toContain("in progress");
+      const other: any = await runFalOp(ctx(q.http, jobs, { work: "take-2" }),
+        op());
+      expect(other.ok).toBe(true);
+      release();
+      expect((await one as any).ok).toBe(true);
+    });
+});
+
+describe("a site film whose answer cannot be read", () => {
+  const deps = (http: any, jobs: string) => ({ endpointId: "e", key: "k",
+    http, jobs, sleep: async () => {}, maxWaitMs: 10 });
+  it.each([["an unreadable body", () => ({ status: 200, headers: {},
+    body: new TextEncoder().encode("<html>") })],
+  ["a cancel that fails", (r: any) => (r.method === "POST"
+    ? { status: 500, headers: {}, body: new Uint8Array() }
+    : bytes({ status: "IN_QUEUE" }))]])("is kept after %s",
+    async (name, answer: any) => {
+      const jobs = dirs(`keep-${name.length}`);
+      let posts = 0;
+      const http = async (r: any) => (r.url.endsWith("/run")
+        ? (posts++, bytes({ id: "j1" })) : answer(r));
+      await filmSite(film, deps(http, jobs));
+      const good = async (r: any) => (r.url.endsWith("/run")
+        ? (posts++, bytes({ id: "j2" })) : filmed);
+      expect((await filmSite(film, deps(good, jobs))).ok).toBe(true);
+      expect(posts).toBe(1);
+    });
+  it("is never collected by another client", async () => {
+    const jobs = dirs("clients");
+    let posts = 0;
+    const http = async (r: any) => (r.method === "POST"
+      ? (posts++, bytes({ id: `j${posts}` })) : filmed);
+    await filmSite(film, { ...deps(http, jobs), client: "C-0001" });
+    await filmSite(film, { ...deps(http, jobs), client: "C-0002" });
+    expect(posts).toBe(2);
   });
 });

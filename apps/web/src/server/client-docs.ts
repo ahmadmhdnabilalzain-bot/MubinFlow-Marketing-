@@ -1,6 +1,7 @@
 // The client's one approval of their website documents (LEDGER 4te,
 // 4yn): the order file of the seat's own client, read and written only
 // through the flow's functions (tools/lib/site-client.mjs).
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
 import fs from "node:fs";
@@ -89,6 +90,8 @@ Promise<Out> {
   const file = await owned(seat, client);
   if (!file) return { ok: false, code: "not-ready" };
   if (tooLong(note, "docNote")) return { ok: false, code: "too-long" };
+  const card = marketingCardRefusal(note);
+  if (card) return { ok: false, code: card.code };
   if (note.trim()) await noteComment(client, { words: note.trim(),
     id: `doc-${artifact}-${Date.now()}`, at: new Date().toISOString(),
     piece: artifact, order: "", service: "website" });

@@ -8,7 +8,7 @@ export type WaitedFor = "client" | "owner" | "team" | "time";
 export type Waiting = { who: WaitedFor; why: string };
 
 const OWNER = /held by the owner|review held|4ua|4oj/i;
-const CLIENT = /client.{0,20}approv|one approval/i;
+const CLIENT = /client.{0,20}approv|one approval|then confirm it/i;
 
 export function waitedFor(st: OrderState, why = ""): Waiting {
   if (st.until !== undefined) return { who: "time", why: "pick lock" };

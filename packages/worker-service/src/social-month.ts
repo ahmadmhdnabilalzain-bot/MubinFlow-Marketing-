@@ -3,8 +3,9 @@
 // at once (one email with the preview link) so every piece's 48-hour
 // review clock starts together, and a piece not approved by its slot
 // is not published but moves to the next free slot.
-import { WINDOW, keepStory, save, tell, type Ctx }
-  from "./social-order-ctx";
+import {
+  answerOf, heardAt, keepStory, lineFor, save, tell, type Ctx,
+} from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import {
   addDays, type Best, floorOf, gulfDay, gulfInstant, mixOf, planMonth,
@@ -107,24 +108,43 @@ export async function showMonth(c: Ctx) {
     keepStory(c.rec, p);
   }
   m.shownAt = c.at; m.made = ready.length;
-  await tell(c, "month/preview", "preview", socialLine("month-ready",
-    { count: ready.length, hours: WINDOW }), monthLink(c));
+  await tellMonth(c, ready.length);
   await save(c);
 }
 
-/** One reminder for the month, one note when silence approved it. */
+/** The one mail that shows the month; queued once. */
+async function tellMonth(c: Ctx, count: number) {
+  if (c.unread) return;
+  if (!await tell(c, "month/preview", "preview",
+    lineFor(answerOf(c), "month-ready", { count }), monthLink(c))) return;
+  for (const p of c.rec.pieces) {
+    if (p.shownAt === c.rec.making?.shownAt) p.told = answerOf(c);
+  }
+}
+
+/** One reminder for the month, one note when silence approved it. A
+ * month whose mail did not go is told again. */
 export async function monthSilence(c: Ctx, due: {
-  remind: PieceState[]; approved: PieceState[] }) {
+  remind: PieceState[]; approved: PieceState[]; since: string;
+  window: number; hours: number | undefined }) {
   const at = c.rec.making?.shownAt;
-  const batch = (p: PieceState) => p.shownAt === at && p.stage === "first";
-  const r = due.remind.filter(batch);
-  if (r.length > 0) await tell(c, "month/reminder", "reminder",
-    socialLine("month-reminder", { count: r.length, left: Math.max(1,
-      Math.round(WINDOW - (Date.parse(c.at) - Date.parse(at!)) / HOUR)) }),
-    monthLink(c));
-  const a = due.approved.filter(batch);
-  if (a.length > 0) await tell(c, "month/silence", "stage",
-    socialLine("month-silence", { count: a.length, hours: WINDOW }));
+  if (!at) return;
+  if (await heardAt(c, "month/preview") === null) {
+    const n = c.rec.pieces.filter((p) => p.status === "waiting"
+      && p.shownAt === at && p.stage === "first").length;
+    if (n > 0) await tellMonth(c, n);
+    return;
+  }
+  const hours = due.hours ?? answerOf(c);
+  const r = due.remind.length;
+  if (r > 0) await tell(c, "month/reminder", "reminder", hours === null
+    ? lineFor(null, "month-reminder", { count: r })
+    : socialLine("month-reminder", { count: r, left: Math.max(1,
+      Math.round(hours - (Date.parse(c.at) - Date.parse(due.since))
+        / HOUR)) }), monthLink(c));
+  const a = due.approved.length;
+  if (a > 0) await tell(c, "month/silence", "stage",
+    socialLine("month-silence", { count: a, hours: due.window }));
 }
 
 /** The next free slot for a piece after `now`: a window of its

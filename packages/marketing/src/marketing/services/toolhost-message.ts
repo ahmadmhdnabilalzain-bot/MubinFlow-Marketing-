@@ -4,6 +4,7 @@
 // for every customer named and only those who gave it are written
 // to; a key makes the send act once. A send a person must release, or
 // one the flagger holds, waits in the release queue.
+import { marketingPolicyDoor, marketingWordsOf } from "./policy-door";
 import { marketingUnread } from "./common";
 import {
   MARKETING_ACTION_CLASSES, type MarketingAction,
@@ -90,7 +91,20 @@ export async function marketingCarrySend(env: MarketingToolEnv,
   }
   const ruled = await decide(env, i);
   if (ruled && "refused" in ruled) return ruled.refused;
-  return gated(env, i, ruled?.waits);
+  const policy = await sendPolicy(env, i);
+  if (policy.kind === "barred") {
+    return marketingToolNo("action-refused", `policy: ${policy.why}`);
+  }
+  return gated(env, i, ruled?.waits ?? (policy.kind === "hold"
+    ? { person: "client", why: `policy: ${policy.why}` } : undefined));
+}
+
+/** The policy gate over the words and subject this send carries. */
+async function sendPolicy(env: MarketingToolEnv, i: Input) {
+  const day = await env.ports.clock.localDate();
+  if (!day.ok) return { kind: "hold" as const, why: "no date" };
+  return marketingPolicyDoor(env.ports.store, i.client,
+    marketingWordsOf([i.subject, i.body]), day.date);
 }
 
 /** The kept send's own state, then the flags, then the holding. */

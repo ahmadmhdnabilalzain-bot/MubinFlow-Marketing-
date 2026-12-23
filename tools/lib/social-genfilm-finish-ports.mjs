@@ -3,6 +3,7 @@
 // ffmpeg that applies them, and ElevenLabs Music for `film.score`
 // (the key is read from the host's environment; none is set here).
 // Run under tsx. Nothing in this file judges how a film looks.
+import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -30,7 +31,7 @@ export async function finishPorts(o = {}) {
     shotLook: (file, secs) => lk.measureSpan(file, 0, secs ?? 4),
     async applyGrade(file, grade, out) {
       const vf = g.gradeFilter(grade);
-      ffmpeg(['-i', file, ...(vf ? ['-vf', `${vf},format=yuv420p`] : []),
+      ffmpeg(['-i', file, '-vf', chain(vf, END_709),
         '-c:v', 'libx264', '-c:a', 'copy', out]);
     },
     async loudness(file) {

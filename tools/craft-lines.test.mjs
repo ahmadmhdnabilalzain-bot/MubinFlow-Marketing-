@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { craftLines } from './lib/craft-lines.mjs';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const dir = `${root}skills/motion-design/`;
@@ -51,7 +52,8 @@ test('the pack cites only lines that exist', () => {
   }
 });
 test('each craft file is under 300 lines', () => {
-  for (const f of fs.readdirSync(dir).filter((x) => /^craft-/.test(x))) {
+  for (const f of
+    nonEmpty(fs.readdirSync(dir).filter((x) => /^craft-/.test(x)))) {
     assert.ok(fs.readFileSync(dir + f, 'utf8').split('\n').length < 300);
   }
 });

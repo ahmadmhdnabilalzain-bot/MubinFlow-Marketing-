@@ -19,6 +19,8 @@ export const linkAccounts = (links: string[]): Words => adsLine(
 
 export const payFirst = (): Words => L("payFirst");
 
+export const previewReady = (): Words => L("previewReady");
+
 export const silenceReminder = (by: string): Words =>
   L("silenceReminder", { by });
 

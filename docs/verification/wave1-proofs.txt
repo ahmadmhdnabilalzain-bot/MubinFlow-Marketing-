@@ -1,0 +1,79 @@
+W-WAVE1 unit proofs: live runs of the real code. Stand-ins only, no
+paid call, nothing sent.
+
+1. Logo order, dry: intake to delivery
+command: node --import tsx tools/logo-live-run.mjs --dry --out <dir>
+== before payment (nothing may run): payment:waiting-client -> next: payment
+== after payment: five routes: L1:routes:done, pick:waiting-client -> next: pick
+== the second set of five: L1:routes-more:done, pick:waiting-client -> next: pick
+== feedback: one route adjusted: L1:adjust:done, pick:waiting-client -> next: pick
+== inside the five minutes: no work starts: pick:waiting-client -> next: pick
+== pick locked: kit, gates, approval: L1:kit:done, L1:kit-gates:done, L1:approval:done, review:waiting-client -> next: review
+== revision and correction, kit rebuilt: L1:fix:done, L1:revise:done, L1:kit:2:done, L1:kit-gates:2:done, L1:approval:2:done, review:waiting-client -> next: review
+== accepted: delivery: L1:delivery:done -> next: done
+LIVE RUN COMPLETE
+zip listing: 305 files; gates.json logoBans: 0 faults
+  logo/app-icon.svg 498 bytes
+  logo/favicon.svg 456 bytes
+  logo/kit.json 472 bytes
+  logo/mark-only.svg 496 bytes
+  logo/og-image.png 18678 bytes
+  logo/stacked-ar-1024.png 32167 bytes
+  logo/stacked-ar.svg 6238 bytes
+  logo/stacked-en-1024.png 30546 bytes
+  logo/stacked-en.svg 3539 bytes
+  logo/wordmark-ar.svg 5345 bytes
+  logo/wordmark-en.svg 3002 bytes
+
+2. A port call that fails inside (marketingGuard)
+command: node --import tsx -e "<guarded port that throws a secret>"
+log: port save failed: TypeError | at save (eval)| at Object.out.<computed> (/home/user/MubinFlow-Marketing-/packages/marketing/src/marketing/ports/common.ts:76:25) | at (eval)
+answer to the client: {"ok":false,"code":"invalid-input","message":"save could not take that input"}
+internal cause kept: TypeError
+
+3. A small wording change in a pack, then the check and the command
+change: one sentence appended to skills/logo-designer/owner-terms.md
+stale: agents and knowledge index, knowledge pool, pool record. Run: npm run gen:text
+generated text is current
+generated text is current
+files changed:
+knowledge-index/logo-designer.json
+org/knowledge-pool.json
+org/pool-ingests.json
+skills/logo-designer/owner-terms.md
+tools/regen-text.mjs
+tools/lib/regen-record.mjs
+
+5. The browser tests start the app on a free port, or fail
+command: npx vitest run tests/e2e-launch.test.ts tests/e2e/client.test.ts tests/e2e/google-ads.test.ts (apps/web)
+launcher: 3 passed (stopped app, silent app, port already served)
+client browser test: 10 passed; google-ads browser test: 4 passed
+
+6. Every client screen in Arabic at 390 px (25 screens, live app)
+command: npx vitest run tests/e2e/arabic-screens.test.ts (apps/web)
+26 passed: all right to left, Arabic shown, nothing cut; unmarked English is filed in arabic-unmarked.json and may only shrink
+
+7. A website concept pick is final (live app, browser)
+command: npx vitest run tests/e2e/concepts-picked.test.ts (apps/web)
+1 passed: the pick shows as locked, no change form; worker-service suite
+943 passed, 2 skipped. The logo pick window is untouched.
+
+8. The strengthened checks
+command: node --import tsx --test (the eight files)
+# NO FILM PROOF IS FILED: nothing here shows a film was watched and passed (0 delivered films)
+# tests 63
+# pass 63
+# fail 0
+
+9. Tests that cannot fail, over the whole repository
+command: node tools/weak-tests.mjs
+weak tests: none new; 608 filed
+
+4. The journeys, as CI runs them (stand-ins only)
+command: npx vitest run -c vitest.journeys.config.ts <files>
+website-concepts, website-rounds, website-support, website, logo, logo-run,
+logo-launch, order-steps, seo-geo, seo-launch, seo-report-revise, seo-reach,
+ads-launch, site, social-campaigns, front-walk-machines: 16 files, 80 passed,
+2 skipped (parked, reason listed)
+website-launch: 2 passed; front-walk: 11 passed
+tools/journeys-skips.mjs lists each skip and its reason

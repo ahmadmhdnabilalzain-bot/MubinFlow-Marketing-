@@ -16,11 +16,19 @@ export const EMBED_SCRIPT = path.join(HERE, '..', 'embed.py');
 export const DIM = 384;
 export const MODEL = 'Xenova/multilingual-e5-small@761b726d (8-bit onnx)';
 export const STORE_DIR = 'lab/private/embeddings';
+/** The embedding models searched, the multilingual one first: each has
+ * its own store. `key` is what tools/embed.py --model takes. */
+export const SPECS = [{ key: 'e5', dir: STORE_DIR, model: MODEL },
+  { key: 'bge', dir: `${STORE_DIR}/bge`,
+    model: 'Xenova/bge-small-en-v1.5@ea104dac (8-bit onnx)' }];
 const SCALE = 127;
 
 /** The embedding model process. */
 export class Embedder extends PyServer {
-  constructor() { super(EMBED_SCRIPT); }
+  constructor(key = 'e5') {
+    super(EMBED_SCRIPT);
+    this.args = ['--model', key];
+  }
 
   /** Unit vectors (arrays of 384) for texts; kind is query or passage. */
   async embed(kind, texts) {
@@ -28,12 +36,12 @@ export class Embedder extends PyServer {
   }
 }
 
-const dirOf = (root) => path.join(root, STORE_DIR);
+const dirOf = (root, spec) => path.join(root, spec.dir);
 
 /** The stored vectors: { rows: Map sha -> row, mat: Int8Array } or null
  * when none are built; throws when what is built cannot be used. */
-export function loadStore(root = REPO) {
-  const m = path.join(dirOf(root), 'manifest.json');
+export function loadStore(root = REPO, spec = SPECS[0]) {
+  const m = path.join(dirOf(root, spec), 'manifest.json');
   if (!fs.existsSync(m)) return null;
   const bad = (why) => new Error(`the embedding index is unusable (${why});`
     + ' rebuild it: node tools/build-embeddings.mjs');
@@ -41,10 +49,11 @@ export function loadStore(root = REPO) {
   try { man = JSON.parse(fs.readFileSync(m, 'utf8')); } catch {
     throw bad('manifest.json is not JSON');
   }
-  if (man.model !== MODEL || man.dim !== DIM || !Array.isArray(man.shas)) {
-    throw bad(`built for ${man.model} (${man.dim}), not ${MODEL} (${DIM})`);
+  if (man.model !== spec.model || man.dim !== DIM || !Array.isArray(man.shas)) {
+    throw bad(`built for ${man.model} (${man.dim}), not ${spec.model} `
+      + `(${DIM})`);
   }
-  const v = path.join(dirOf(root), 'vectors.i8');
+  const v = path.join(dirOf(root, spec), 'vectors.i8');
   if (!fs.existsSync(v)) throw bad('vectors.i8 is missing');
   const buf = fs.readFileSync(v);
   if (buf.length !== man.shas.length * DIM) {
@@ -56,12 +65,13 @@ export function loadStore(root = REPO) {
 }
 
 /** Writes the store: shas (in row order) and their int8 rows. */
-export function saveStore(root, shas, mat) {
-  fs.mkdirSync(dirOf(root), { recursive: true });
-  fs.writeFileSync(path.join(dirOf(root), 'vectors.i8'), Buffer.from(
+export function saveStore(root, shas, mat, spec = SPECS[0]) {
+  const dir = dirOf(root, spec);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'vectors.i8'), Buffer.from(
     mat.buffer, mat.byteOffset, mat.length));
-  fs.writeFileSync(path.join(dirOf(root), 'manifest.json'),
-    JSON.stringify({ model: MODEL, dim: DIM, count: shas.length, shas }));
+  fs.writeFileSync(path.join(dir, 'manifest.json'),
+    JSON.stringify({ model: spec.model, dim: DIM, count: shas.length, shas }));
 }
 
 const quant = (v) => Int8Array.from(v, (x) => Math.round(x * SCALE));
@@ -69,8 +79,8 @@ const quant = (v) => Int8Array.from(v, (x) => Math.round(x * SCALE));
 /** Embeds what the store lacks and keeps the rest. `items` is
  * [{ esha, text }] (one per section); returns { added, kept, total }. */
 export async function buildStore(items, embedder, { root = REPO, batch = 64,
-  log = () => {} } = {}) {
-  const old = loadStore(root);
+  log = () => {}, spec = SPECS[0] } = {}) {
+  const old = loadStore(root, spec);
   const want = new Map(items.map((i) => [i.esha, i.text]));
   const shas = [...want.keys()];
   const mat = new Int8Array(shas.length * DIM);
@@ -87,7 +97,7 @@ export async function buildStore(items, embedder, { root = REPO, batch = 64,
     ix.forEach((i, j) => mat.set(quant(vecs[j]), i * DIM));
     if ((b / batch) % 50 === 0) log(`${b + ix.length} of ${todo.length}`);
   }
-  saveStore(root, shas, mat);
+  saveStore(root, shas, mat, spec);
   return { added: todo.length, kept: shas.length - todo.length,
     total: shas.length };
 }

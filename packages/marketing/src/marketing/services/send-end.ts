@@ -3,6 +3,11 @@
 // it.
 import type { MarketingAction } from "@payroll/contract";
 import { marketingOk, type MarketingPorts } from "../ports";
+import { marketingToldCut } from "./told-cut";
+
+/** The reason is kept whole; only one that would not fit the record's
+ * answer (16 KB) is shortened, and says so. */
+const REASON_MAX = 8_000;
 
 type Ports = Pick<MarketingPorts, "store" | "notify">;
 
@@ -14,7 +19,7 @@ export async function marketingSendEnd(p: Ports, a: MarketingAction,
     if (got.record.state !== "held") return marketingOk({ done: 0 });
     const w = await tx.replace(a.client, "action", { ...got.record,
       state: "failed", answerData: { at, outcome: "not-sent",
-        reason: reason.slice(0, 500) } }, got.version);
+        reason: marketingToldCut(reason, REASON_MAX) } }, got.version);
     return w.ok ? marketingOk({ done: 1 }) : w;
   });
   if (!t.ok || (t as unknown as { done: number }).done !== 1) return false;

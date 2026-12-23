@@ -114,10 +114,14 @@ test('the model\'s own script is refused; no mount, no runtime', async () => {
 });
 
 test('an order file is copied beside the page and may be named', async () => {
-  const f = path.join(dir, 'shoe.glb');
-  fs.writeFileSync(f, 'glb');
-  const r = await build([page(mount('fluid-ink'))], { assets: [f] });
+  const [f, spare] = ['shoe.glb', 'spare.glb'].map((n) =>
+    path.join(dir, n));
+  for (const x of [f, spare]) fs.writeFileSync(x, 'glb');
+  const r = await build([page(mount('fluid-ink'),
+    '<div data-model="assets/shoe.glb"></div>')], { assets: [f, spare] });
   assert.ok(r.r.records);
   assert.ok(fs.existsSync(path.join(r.build, 'assets', 'shoe.glb')));
+  // a file no page names is not delivered
+  assert.ok(!fs.existsSync(path.join(r.build, 'assets', 'spare.glb')));
   assert.match(r.asks[0], /assets\/shoe\.glb/);
 });

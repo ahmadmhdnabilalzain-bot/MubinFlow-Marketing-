@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { nonEmpty } from './lib/non-empty.mjs';
 import { adjust } from
   '../skills/performance-lead/scripts/multiple-tests.mjs';
 import { consentReach } from
@@ -111,7 +112,7 @@ for (const [pack, c] of Object.entries(PACKS)) {
     assert.ok(n('expert') * 3 >= heads.length - 1, 'expert depth');
     assert.equal((text.match(/Expected answer:/g) || []).length,
       heads.length);
-    for (const m of text.matchAll(/^File: `([^`]+)`/gm)) {
+    for (const m of nonEmpty(text.matchAll(/^File: `([^`]+)`/gm))) {
       assert.ok(fs.existsSync(path.join(dir, m[1])), m[1]);
     }
   });

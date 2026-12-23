@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11304979
+   "bytes": 11305184
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "1ff8d97fee49e7aa",
+   "3c92b52346d32ae9",
    "rules",
-   263001
+   268676
   ],
   "docs": {
    "benchmarks": {
@@ -10805,7 +10805,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "c8e11b2eccaa7ca6",
+     "24af6f5ca460ad08",
      "order-steps",
      13679
     ]
@@ -37029,9 +37029,9 @@
      "project-plan.md": [
       "Template: project-plan",
       "Artifact id `project-plan`. Producer: Project M...",
-      "a6481b8a3a49cbb2",
+      "dc2272837e79d1f0",
       "craft",
-      5543
+      5748
      ],
      "service-plan.md": [
       "Template: service-plan",

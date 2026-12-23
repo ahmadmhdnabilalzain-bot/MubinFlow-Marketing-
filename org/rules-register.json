@@ -26538,7 +26538,11 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"Email is. Management@quotesdone.com\""
+    "Owner sent the trade licence and the invoice e-mail ",
+    "address (kept on the host only, never here). Licence: DET ",
+    "Dubai Trader Licence 1633275, trade name QuotesDone ",
+    "Technologies / كوتس دن للتكنولوجيا, expires 2027-06-24. ",
+    "The document holds per"
    ],
    "applies": [
     "process"
@@ -29235,6 +29239,169 @@
     "tools/audit-read.test.mjs"
    ],
    "kinds": "all"
+  },
+  {
+   "id": "L-5ac",
+   "source": {
+    "ledger": "5ac",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"option B is good.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The order's seats make the screens in direction B; he says ",
+    "yes; they are applied to the app."
+   ],
+   "also": [
+    "tools/app-look.test.mjs",
+    "tools/app-look-carried.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ad",
+   "source": {
+    "ledger": "5ad",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"what are these? didnt i say all pictures have to be ",
+    "generated and we dont use such cheap quality\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/library-door.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ae",
+   "source": {
+    "ledger": "5ae",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"stop worrying about the date deadline. we will work ",
+    "contiuously till you give me the app i want\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5af",
+   "source": {
+    "ledger": "5af",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i will try share the minimum requirement i am expecting ",
+    "per sector\""
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Study every reference, a guide per sector, the concept and ",
+    "judge steps bound to it, and the directed 3D scene step ",
+    "with its gate."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ag",
+   "source": {
+    "ledger": "5ag",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"they're gonna browse into these like a real human ... You ",
+    "don't browse these by code, you browse them as a human ",
+    "because you want to see the animation, how things are ",
+    "going, the experience, the colors, the themes, the ",
+    "visuals, the UI, the menus, every single aspect and detail ",
+    "of the website, so that you can prepare a study. That ",
+    "study ... is gonna be your reference for any website you ",
+    "do ... if these are the standards, we will always end up ",
+    "with something good. Anything below these will never b"
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Recorder on a graphics machine, visits, study, binding, ",
+    "then one finished opening of a real site that the owner ",
+    "accepts."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ah",
+   "source": {
+    "ledger": "5ah",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"once the study is done. i need you to tell me if it ",
+    "conflicts with anything in the pool, if it does, the study ",
+    "always win over the pool\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Compare the finished study with the pool, correct the pool ",
+    "side, list every conflict for the owner, and test the ",
+    "precedence."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ai",
+   "source": {
+    "ledger": "5ai",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all animation in general must be 30 fps at least with max ",
+    "at 60 fps\""
+   ],
+   "applies": [
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One rate rule for every maker, measured at delivery, and ",
+    "every guide that teaches a lower rate corrected."
+   ],
+   "kinds": "logo-and-identity"
   },
   {
    "id": "am-1",

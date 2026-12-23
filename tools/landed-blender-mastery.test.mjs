@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const PACK = 'skills/blender';
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -152,7 +153,8 @@ test('thirty technical questions, a third at expert depth', () => {
 test('every new source is cited in the pack', () => {
   const src = pack('sources.md');
   const body = CITY.concat([PLAYBOOK, REPOS]).map(pack).join('\n');
-  for (const id of src.match(/^## S4(0[1-9]|[12]\d|3[01])$/gm) || []) {
+  for (const id of
+    nonEmpty(src.match(/^## S4(0[1-9]|[12]\d|3[01])$/gm) || [])) {
     const sid = id.slice(3);
     assert.ok(body.includes(`[${sid}]`), `${sid} is not cited`);
   }

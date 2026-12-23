@@ -4,6 +4,7 @@
 // writes a poster (the floor when nothing can play) and a small
 // manifest the site runtime reads. Bandwidths are measured from the
 // segment files, never guessed. Only FFmpeg is used, as a program.
+import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ff, ffmpeg, ratio } from "./ff";
@@ -106,7 +107,8 @@ export function rungArgs(input: string, r: Rung, fps: number,
   const vf = `scale=${r.width}:${r.height}:flags=lanczos,fps=${f},` +
     "format=yuv420p";
   const rate = `${r.videoKbps}k`;
-  return ["-i", input, "-vf", vf, "-c:v", "libx264", "-profile:v", "main",
+  return ["-i", input, "-vf", chain(vf, END_709), "-c:v", "libx264",
+    "-profile:v", "main",
     "-level", level, "-preset", "veryfast", "-b:v", rate, "-maxrate",
     `${Math.round(r.videoKbps * PEAK)}k`, "-bufsize",
     `${r.videoKbps * 2}k`, "-g", g, "-keyint_min", g, "-sc_threshold",

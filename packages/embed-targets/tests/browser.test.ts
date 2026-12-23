@@ -1,6 +1,7 @@
 // The runtime in headless Chromium (software WebGL2): lazy load,
 // scale, dpi, fps, reduced motion, no WebGL, pause, and every
 // component target mounted for real.
+import { PAUSE_ICONS } from "../../site-shaders/src/pause-icon";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
 import type { Browser, BrowserContext, Page } from "playwright-core";
@@ -270,7 +271,13 @@ describe.skipIf(!has)("a background can be stopped", () => {
       const { ctx, page } = await started(false, lang);
       const b = page.getByRole("button", { name: stop });
       const box = (await b.boundingBox())!;
-      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      expect([box.width, box.height]).toEqual([44, 44]);
+      // the one drawn icon of the product, and no words on the page
+      expect((await b.textContent())!.trim()).toBe("");
+      expect(await b.locator("svg path").getAttribute("d"))
+        .toBe(PAUSE_ICONS[0].match(/ d="([^"]+)"/)![1]);
+      expect(await b.evaluate((e) => getComputedStyle(e).borderRadius))
+        .toBe("50%");
       await b.focus();
       await page.keyboard.press("Enter");
       expect(await moving(page)).toBe(false);

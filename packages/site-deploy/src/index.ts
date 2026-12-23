@@ -7,7 +7,9 @@ export type {
   Backup, Deployed, HostAdapter, Probe, Restore, SiteFile, Target,
 } from "./adapter";
 export { HostError } from "./adapter";
-export { HOSTS, HOST_PURPOSE, HOST_TYPES, isHostType } from "./hosts";
+export { HOSTS, HOST_PURPOSE, HOST_TYPES, isHostType, LAUNCH_HOSTS }
+  from "./hosts";
+export type { LaunchHost } from "./hosts";
 export type { HostFacts, HostType } from "./hosts";
 export { buildAccessRequest } from "./request";
 export type { AccessRequest } from "./request";
@@ -65,6 +67,8 @@ export {
 export type { AutoLiveDeps, LiveNotice } from "./live-auto";
 export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
 export { checkLaunchAccess, LAUNCH_RIGHTS } from "./launch/access";
+export { checkHostAccess, hostFacts } from "./launch/host-check";
+export { goLiveElsewhere, type ElsewhereInput } from "./launch/elsewhere";
 export type { AccessCheck, LaunchRight } from "./launch/access";
 export { runScheduler } from "./scheduler";
 export { provisionForm, type FormFacts } from "./form-provision";

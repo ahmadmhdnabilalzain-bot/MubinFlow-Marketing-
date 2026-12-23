@@ -2,6 +2,7 @@
 // colour tags for BT.709 set explicitly, in chunks: each chunk is its
 // own ffmpeg run, joined by stream copy, so a long film never rests on
 // one process.
+import { TAG_709 } from '../../../../tools/lib/rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -16,7 +17,8 @@ export interface EncodeSpec {
 }
 
 const FILTER = 'scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=bicubic+accurate_rnd'
-  + '+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv420p';
+  + '+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv420p,'
+  + TAG_709;
 
 export const COLOUR_TAGS = ['-colorspace', 'bt709', '-color_primaries',
   'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];

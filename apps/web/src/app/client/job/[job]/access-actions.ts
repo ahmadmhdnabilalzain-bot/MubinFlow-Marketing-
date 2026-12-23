@@ -8,8 +8,13 @@ import {
 import { noteTyped } from "../../../../server/job-typed";
 import { requireClientPerson } from "../../../../server/seat";
 
-function back(job: string, r: AccessDone, done: string): never {
+const FIELDS = ["host", "cpanelUser", "docroot", "siteId", "teamId",
+  "projectName"] as const;
+
+function back(job: string, r: AccessDone, done: string,
+  on?: string): never {
   const u = new URLSearchParams(r.ok ? { la: done } : { la: r.code,
+    ...(on ? { on } : {}),
     ...("rights" in r && r.rights ? { rights: r.rights.join(",") } : {}) });
   redirect(`/client/job/${encodeURIComponent(job)}?${u}#host-access`);
 }
@@ -17,11 +22,15 @@ function back(job: string, r: AccessDone, done: string): never {
 export async function giveHostAccess(f: FormData) {
   const seat = await requireClientPerson();
   const job = String(f.get("job") ?? "");
+  const hostType = String(f.get("hostType") ?? "cloudflare");
   const r = await giveAccess(seat, seat.client, job, {
+    hostType, token: String(f.get("token") ?? ""),
     accountId: String(f.get("accountId") ?? ""),
-    token: String(f.get("token") ?? "") });
+    facts: Object.fromEntries(FIELDS.map((k) =>
+      [k, String(f.get(`h_${k}`) ?? "")])),
+    owns: f.get("owns") === "on" });
   await noteTyped(seat, job, f, !r.ok);
-  back(job, r, "saved");
+  back(job, r, "saved", hostType);
 }
 
 export async function removeHostAccess(f: FormData) {

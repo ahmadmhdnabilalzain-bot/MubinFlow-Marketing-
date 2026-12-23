@@ -20,18 +20,18 @@ export function openSpans(date: string, hours: Hours): Span[] {
   const base = dayStart(date);
   if (base === null || hours.closed.includes(date)) return [];
   const wd = parts(base).weekday as Weekday;
+  // a window that closes at or before it opens runs past midnight
   return (hours.open[wd] ?? []).map((w) => ({
     start: base + minutesOf(w.from) * MIN_MS,
-    end: base + minutesOf(w.to) * MIN_MS,
-  })).filter((s) => s.end > s.start);
+    end: base + minutesOf(w.to) * MIN_MS
+      + (minutesOf(w.to) <= minutesOf(w.from) ? DAY_MS : 0),
+  }));
 }
 
 /** True when the whole span sits inside one open window. */
 export function isOpen(span: Span, hours: Hours): boolean {
-  const first = parts(span.start).date;
-  const last = parts(span.end - 1).date;
-  if (first !== last) return false;
-  return openSpans(first, hours)
+  return [span.start, span.start - DAY_MS]
+    .flatMap((t) => openSpans(parts(t).date, hours))
     .some((o) => span.start >= o.start && span.end <= o.end);
 }
 

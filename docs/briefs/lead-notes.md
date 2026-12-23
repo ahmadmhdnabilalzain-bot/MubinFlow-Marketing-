@@ -4,6 +4,20 @@ What the next lead needs and cannot see in the code. HANDOVER.md holds
 the state; this file holds the how, the open points and the ideas. Keep
 it true at every handover (LEDGER 4zr).
 
+## Visuals (5ad)
+
+- Never give a worker session a design to make. Our own seats make every
+  visual, through the coded order; the lead briefs code only.
+- Show the owner one finished design before a second is started.
+- The bar is the 54 references of org/sector-bar.json (5af, 5ag). They
+  are watched moving, never judged from page code: this container draws
+  real-time 3D at about 6 frames a second, so visits run on a rented
+  graphics machine (tools/site-visit.mjs, branch claude/w-site-visitor).
+- Look at each recording and each finished piece yourself, at full size,
+  beside its references, before a word about it to the owner. Say
+  "applied" only with that proof, and say what is not reached.
+- After each round of visits check that no rented machine still runs.
+
 ## Commands
 
 - Website run (unset TMPDIR first): NODE_USE_ENV_PROXY=1,

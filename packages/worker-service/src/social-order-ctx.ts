@@ -2,6 +2,7 @@
 // tick, the mail to the client, the record's save, the preview.
 import { roundsOf, type MarketingSilenceWindow }
   from "@payroll/engine/marketing";
+import { toldAt } from "./answer-window";
 import { queueClientMessage } from "./client-messages";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
@@ -10,8 +11,6 @@ import { socialLine, type Words } from "./social-order-lines";
 import type {
   PieceState, SocialOrderPorts, SocialPiece, SocialRecord,
 } from "./social-order-types";
-
-export const WINDOW = 48;
 
 /** The order's record, with the story beside each piece (4ul). A story
  * is kept apart from the pieces the client approves: it is made from
@@ -38,8 +37,12 @@ export function keepStory(rec: Kept, p: SocialPiece) {
 export type Ctx = { e: JobEnv; p: SocialOrderPorts; row: JobRow;
   client: string; order: string; at: string; zone: string; rec: Kept;
   regulated: boolean; out: JobRan[];
-  /** The client's own silence setting. */
-  window: MarketingSilenceWindow };
+  /** The client's own silence setting, and its hours; null hours when
+   * silence approves nothing for them (never, or not readable). */
+  window: MarketingSilenceWindow; hours: number | null;
+  /** True when the setting could not be read on this tick: nothing
+   * that states a window is sent until it can. */
+  unread: boolean };
 
 export const tell = (c: Ctx, key: string, kind: string, w: Words,
   link?: string) => queueClientMessage(c.e, { client: c.client,
@@ -54,17 +57,49 @@ export async function save(c: Ctx) {
   await c.e.records.put(SOCIAL_ORDER, `${c.client}/${c.order}`, c.rec);
 }
 
+/** The hours a piece waits, or null: a regulated client's piece waits
+ * for their own word. */
+export const answerOf = (c: Ctx): number | null =>
+  c.regulated ? null : c.hours;
+
+/** A line that states the window, or its twin that says nothing goes
+ * out without the client's answer. */
+export const lineFor = (hours: number | null, id: string,
+  vars: Record<string, string | number> = {}): Words => hours === null
+  ? socialLine(`${id}-wait`, vars) : socialLine(id, { ...vars, hours });
+
+export const heardAt = (c: Ctx, key: string) =>
+  toldAt(c.e.records, c.client, `social/${c.order}/${key}`);
+
+type Line = "preview" | "revised";
+const lineOf = (p: PieceState): Line =>
+  p.stage === "final" ? "revised" : "preview";
+
+/** The key of the message that showed a piece. */
+export const shownKey = (p: PieceState, line: Line = lineOf(p)) => {
+  const n = roundsOf(p.revised);
+  return `${p.id}/${line}${n > 1 ? `-${n}` : ""}/${p.stage}`;
+};
+
+/** The preview mail of a shown piece; queued once. */
+export async function tellShown(c: Ctx, p: PieceState,
+  line: Line = lineOf(p)) {
+  if (c.unread) return;
+  if (await tell(c, shownKey(p, line), "preview",
+    lineFor(answerOf(c), line, slots(p)), previewOf(c, p))) {
+    p.told = answerOf(c);
+  }
+}
+
 export const slots = (p: PieceState) =>
   ({ day: p.day, platform: p.platform });
 export const previewOf = (c: Ctx, p: PieceState) =>
   `/client/chat?piece=${c.order}/${p.id}`;
 
 /** Shows a piece to the client: the preview mail, at once (4ry). */
-export async function show(c: Ctx, p: PieceState,
-  line: "preview" | "revised") {
+export async function show(c: Ctx, p: PieceState, line?: Line) {
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
-  const n = roundsOf(p.revised);
-  await tell(c, `${p.id}/${line}${n > 1 ? `-${n}` : ""}/${p.stage}`,
-    "preview", socialLine(line, { ...slots(p), hours: WINDOW }),
-    previewOf(c, p));
+  delete p.told;
+  delete p.from;
+  await tellShown(c, p, line);
 }

@@ -10,8 +10,11 @@ import type { HostRef } from "./credential";
 
 export type BackupConfirm = MarketingHostBackupConfirm;
 
-export const hostKey = (h: HostRef): string =>
-  `${h.type}:${h.facts["host"] ?? h.ref}`;
+/** The host and the folder on it: a confirmation for one folder says
+ * nothing of another. */
+export const hostKey = (h: HostRef): string => `${h.type}:${[
+  h.facts["host"] ?? h.ref, h.facts["cpanelUser"], h.facts["docroot"]]
+  .filter(Boolean).join("|")}`;
 
 /** Files on the host that this publish would overwrite and that the
  * restore point does not hold. */

@@ -36,6 +36,7 @@ export { runnerTick, serveRunner, type TickReport as RunnerReport }
 export { runnerSteps, notifyDepsOf, type RunnerStep, type RunnerWiring }
   from "./runner-steps";
 export { outboxChannel } from "./runner-outbox";
+export * from "./commerce-index";
 export { drainOutbox, mailCounts, reportMail, hashOf, MAX_TRIES }
   from "./runner-mail";
 export { httpsMailTransport, mailTransportOf, microsoftTransport,
@@ -63,7 +64,8 @@ export {
   registerSchedule, scheduleWiringOf, type ScheduleWiring,
 } from "./schedule-doors";
 export {
-  actAds, adsDoorsOf, adsOrderPort, adsViewOf, liftAds, metaInputsOf,
+  actAds, adsCauseView, adsDoorsOf, adsOrderPort, adsViewOf, fileAdsCause,
+  liftAds, metaInputsOf,
   type AdsActInput, type AdsDoors, type AdsSeams,
 } from "./ads-doors";
 export { briefGated, replyFactsOf, repliesStep } from "./ads-replies-door";
@@ -72,4 +74,5 @@ export { adsFormGate, FILL_THE_FORM } from "./ads-checkout";
 export { adsMaker, creativesFrom, panelReadOver } from "./ads-maker";
 export { hostTakes, inflightOf, videoGate, VIDEO_INFLIGHT_DEFAULT,
   VIDEO_INFLIGHT_ENV } from "./vendor-gate";
-export { formRequest, receiveSite, tidyForms } from "./form-receiver";
+export { formRequest, receiveSite } from "./form-receiver";
+export { tidyForms } from "./form-tidy";

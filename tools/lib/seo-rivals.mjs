@@ -83,12 +83,14 @@ function rowProblems(m, ids, read, exists) {
   return e;
 }
 
+const STALE = 'measured table is older than 30 days';
+
 export function measuredProblems(t, now) {
   const e = [];
   const on = Date.parse(t?.measuredOn ?? '');
   if (Number.isNaN(on)) return ['measured table has no date'];
   if (on > now + DAY) e.push('measured table is dated in the future');
-  if (now - on > 30 * DAY) e.push('measured table is older than 30 days');
+  if (now - on > 30 * DAY) e.push(STALE);
   for (const h of [...RIVAL_HOSTS, OWN_HOST]) {
     const row = (t.rows ?? []).find((r) => r.host === h);
     if (!row) e.push(`measured table has no row for ${h}`);
@@ -108,4 +110,11 @@ export function checkSeoRivals({ rivals, matrix, measured, now, root }) {
   return [...rivalProblems(list),
     ...rowProblems(matrix, ids, read, exists),
     ...measuredProblems(measured, now)];
+}
+
+/** For the command: the age of the table warns, the rest fails. */
+export function seoRivalsReport(input) {
+  const all = checkSeoRivals(input);
+  return { problems: all.filter((p) => p !== STALE),
+    warnings: all.filter((p) => p === STALE) };
 }

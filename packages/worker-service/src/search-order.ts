@@ -125,6 +125,11 @@ export interface SearchPorts {
   tell?(order: SearchOrder, key: string, kind: string,
     line: { en: string; ar: string }, at: string, link?: string):
   Promise<void>;
+  /** Whether the client was really told by the message `key`, and the
+   * window to judge their silence by; absent or null: silence approves
+   * nothing. */
+  heard?(order: SearchOrder, key: string, shownAt: string, now: string):
+  Promise<{ window: number; since: string } | null>;
   /** Writes the set again from the seat's notes after a return; absent:
    * the set is made again from the findings. */
   revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;

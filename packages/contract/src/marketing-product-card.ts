@@ -31,7 +31,29 @@ function luhn(digits: string): boolean {
   return sum % 10 === 0;
 }
 
-const card = (d: string) => d.length >= 13 && d.length <= 19 && luhn(d);
+/** A known issuer's prefix with one of its lengths. */
+const ISSUERS: readonly [RegExp, readonly number[]][] = [
+  [/^4/, [13, 16, 19]], // Visa
+  [/^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/, [16]], // Mastercard
+  [/^3[47]/, [15]], // American Express
+  [/^(30[0-5]|36|3[89])/, [14, 16, 19]], // Diners
+  [/^35(2[89]|[3-8])/, [16, 17, 18, 19]], // JCB
+  [/^(6011|64[4-9]|65|62)/, [16, 17, 18, 19]], // Discover, UnionPay
+  [/^(5018|5020|5038|5893|6304|6759|676[1-3])/, [13, 16, 18, 19]],
+];
+
+const card = (d: string) => ISSUERS.some(([p, n]) => p.test(d)
+  && n.includes(d.length)) && luhn(d);
+
+/** How a card is written: in one run, or in its usual groups. */
+const GROUPINGS = new Set(["4,4,4,4", "4,4,4,4,3", "4,4,4,1", "4,4,4,2",
+  "4,4,4,3", "4,6,5",
+  "4,6,4"]);
+const usual = (sizes: number[]) => sizes.length === 1
+  || GROUPINGS.has(sizes.join(","));
+
+/** A UAE IBAN and a tax registration number are never a card. */
+const NOT_CARDS = /\bAE[ -]?\d{2}(?:[ -]?\d){19}(?!\d)/gi;
 
 /** The Western value of a decimal digit of any script: the blocks of
  * digits run in tens, so the place in its run is its value. */
@@ -109,7 +131,8 @@ function windowIn(group: string): [number, number] | null {
     for (let i = 0; i + n <= k; i++) {
       const last = i + n - 1;
       const sums = last % 2 === 0 ? sgl : dbl;
-      if (((sums[i + n] as number) - (sums[i] as number)) % 10 === 0) {
+      if (((sums[i + n] as number) - (sums[i] as number)) % 10 === 0
+        && card(group.slice(i, i + n))) {
         return [i, n];
       }
     }
@@ -151,12 +174,14 @@ function merge(spans: MarketingCardSpan[]): MarketingCardSpan[] {
  * middle dot. In `document` mode any run of up to twelve characters
  * that are not letters or digits separates them (table bars, many
  * spaces, line breaks, brackets). A run of neighbouring groups of 13
- * to 19 digits that passes the Luhn check is a card number, and so is
- * a window of 13 to 19 inside one group of more than 19. An id in UUID
- * shape is not text and is left out. */
+ * to 19 digits with a known issuer's prefix and length, in one run or
+ * its usual groups, that passes the Luhn check is a card number, and so
+ * is such a window inside one group of more than 19. An id in UUID
+ * shape and a UAE IBAN are left out. */
 export function marketingCardNumberSpans(text: string,
   options: MarketingCardOptions = {}): MarketingCardSpan[] {
   const p = fold(text);
+  p.t = p.t.replace(NOT_CARDS, (m) => "|".repeat(m.length));
   const g = groupsOf(p.t);
   const near = joined(p.t, g, options.mode === "document"
     ? DOCUMENT_GAP : NOTE_GAP);
@@ -166,12 +191,14 @@ export function marketingCardNumberSpans(text: string,
   for (let i = 0; i < g.length; i++) {
     const first = g[i] as Group;
     let digits = "";
+    const sizes: number[] = [];
     for (let j = i; j < g.length; j++) {
       const x = g[j] as Group;
       if (j > i && !near[j]) break;
       digits += x.d;
+      sizes.push(x.d.length);
       if (digits.length > 19) break;
-      if (card(digits)) {
+      if (usual(sizes) && card(digits)) {
         add(first.at, x.at + x.d.length - 1);
         break;
       }

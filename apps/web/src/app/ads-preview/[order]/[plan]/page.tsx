@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Card } from "../../../../components/ui/card";
 import { Button } from "../../../../components/ui/button";
@@ -6,6 +6,8 @@ import { Badge } from "../../../../components/ui/badge";
 import { pageTitle } from "../../../../lib/page-title";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor } from "./door";
+import { CauseForm } from "./cause-form";
+import { PauseCard } from "./pause-card";
 import { approveAd, approveBudget, changeAd } from "./actions";
 import { AdWords } from "./words";
 import { WordGuard }
@@ -24,12 +26,15 @@ export default async function AdsPreview({ params, searchParams }: {
   searchParams: Promise<{ r?: string; e?: string; why?: string }> }) {
   const { order, plan } = await params;
   const q = await searchParams;
+  const refusal = await getTranslations("refusal");
   const told = said(q.r);
   const seat = await requireClientPerson();
   const door = await adsDoor();
   const v = door ? await door.view(seat.client, order, plan) : null;
   if (!v) return notFound();
   const t = await getTranslations("me.adsPreview");
+  const causes = await door!.causes(seat.client, order);
+  const lang = await getLocale() === "ar" ? "ar" as const : "en" as const;
   const name = (p: string) => t(`name.${p}` as never);
   const ready = v.creatives.every((c) => c.status === "approved");
   return <div className="rise mx-auto grid max-w-2xl gap-4">
@@ -39,10 +44,18 @@ export default async function AdsPreview({ params, searchParams }: {
       className={`${SM} rounded-xl border p-3`}>{t("editFailed")}{" "}
       <bdi>{q.why}</bdi></p> : q.e
       ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
-      {t(q.e === "role" ? "refused" : q.e === "too-long" ? "tooLong"
-        : "failed")}</p> : told
+      {q.e === "card" ? refusal("card-number-refused")
+        : t(q.e === "role" ? "refused" : q.e === "too-long" ? "tooLong"
+          : "failed")}</p> : told
       ? <p role="status" className={`${SM} rounded-xl border p-3`}>
-        {t(`said.${told}` as never)}</p> : null}
+        {t(`said.${told}` as never)}</p> : q.r === "cause"
+      ? <p role="status" dir="auto" data-testid="cause-saved"
+        className={`${SM} rounded-xl border p-3`}>
+        {causes.lines.saved[lang]}</p> : q.r === "lifted"
+      ? <p role="status" dir="auto" data-testid="lift-saved"
+        className={`${SM} rounded-xl border p-3`}>
+        {causes.lines.liftSaved[lang]}</p> : null}
+    <PauseCard view={causes} lang={lang} order={order} plan={plan} />
     <Card><p className="font-medium" data-testid="budget">
       {t("budget", { total: v.plan.totalAed, start: v.plan.startDate })}
     </p><ul className={`mt-2 ${SM}`}>{v.plan.platforms.map((p) =>
@@ -85,5 +98,8 @@ export default async function AdsPreview({ params, searchParams }: {
       <Button type="submit" data-testid="approve-money">
         {t("approveMoney", { total: v.plan.totalAed })}</Button></form>
       : <p className={SM} data-testid="money-wait">{t("moneyWait")}</p>}
+    {causes.closed ? null : <CauseForm view={causes} lang={lang}
+      order={order} plan={plan} platforms={v.plan.platforms.map((p) =>
+        ({ id: p.platform, label: name(p.platform) }))} />}
   </div>;
 }

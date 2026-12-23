@@ -1,0 +1,130 @@
+W-WAVE1 road: live runs of the real code
+
+Item 1. The road from sign-up to the next month's invoice.
+Scripted agents and vendors; no paid call.
+Step 7b stopped with 'expected undefined to be 3' where the
+studio's fetched test media was absent: media_render answered
+'no file .../assets/standin/scene.webm'. CI fetches it first.
+After: pnpm --filter @payroll/marketing-studio assets
+
+✓ tests/meta.test.ts > Meta on the production host > cannot be signed in: th
+✓ tests/road.test.ts > the road > 1 signs up 22ms
+✓ tests/road.test.ts > the road > 2 sets the business up 56ms
+✓ tests/road.test.ts > the road > 3 links X and TikTok through their sign-in
+✓ tests/footage.test.ts > the road's test media > says what to run when the 
+✓ tests/footage.test.ts > the road's test media > is satisfied by a file tha
+✓ tests/leaders.test.ts > the study with Meta on from the start > asks the d
+✓ tests/road.test.ts > the road > 4 is opened and studied 12612ms
+✓ tests/road.test.ts > the road > 5 chooses a tier 75ms
+✓ tests/road.test.ts > the road > 6 pays 37ms
+✓ tests/road.test.ts > the road > 7 plan and calendar 42792ms
+✓ tests/road.test.ts > the road > 7b the piece chain walks 82ms
+✓ tests/road.test.ts > the road > 8 makes a picture and a film 12231ms
+✓ tests/road.test.ts > the road > 9 turns Meta on 172ms
+✓ tests/road.test.ts > the road > 9b a picture is finished 9406ms
+✓ tests/road.test.ts > the road > 9c a film is not finished 23ms
+✓ tests/road.test.ts > the road > 10 four pieces wait 92ms
+✓ tests/road.test.ts > the road > 11 the client answers 65ms
+✓ tests/road.test.ts > the road > 12 publishes at the hours 324ms
+✓ tests/road.test.ts > the road > 13 silence releases 421ms
+✓ tests/road.test.ts > the road > 13b silence is refused 270ms
+✓ tests/road.test.ts > the road > 14 thirty days 11432ms
+✓ tests/road.test.ts > the road > 15 judged and alarmed 3ms
+✓ tests/road.test.ts > the road > 16 alarms are answered 4ms
+✓ tests/road.test.ts > the road > 17 a learning note 5ms
+✓ tests/road.test.ts > the road > 18 the next calendar 11646ms
+✓ tests/road.test.ts > the road > 19 the month is invoiced 37ms
+Test Files  4 passed (4)
+Tests  27 passed (27)
+
+Item 2. A known cause, and a level 1 alert.
+An inbound comment carries no post, so no record we hold ties one
+to a cause. The client files it on their ads page; the watch reads
+it for seven days. Run over the host's own doors (stand-in inbox),
+the watch and the page in Chromium (phone, computer, both
+languages; new words are held in English until their Arabic
+passes the gate). Tests:
+
+✓ tests/ads-crisis-cause.test.ts > a known cause > is what turns one signal 
+✓ tests/ads-crisis-cause.test.ts > a known cause > is raised by a cause file
+✓ tests/ads-crisis-cause.test.ts > a known cause > counts only the client's 
+✓ tests/ads-crisis-cause.test.ts > a known cause > needs three people, not o
+Tests  21 passed (21)
+✓ tests/ads-cause.test.ts > a cause the client files > turns a watched rise 
+✓ tests/ads-cause.test.ts > a cause the client files > is refused empty, too
+Tests  2 passed (2)
+
+Item 3. The hourly alarm pass is queued for clients only: the
+operator's own books (settings, invoice numbers) are holders of
+records, not clients. On the real host: a client, those books,
+putPasses; one alarm-pass unit, the client's (1 passed).
+
+Item 4. Each test below was run, then the code it guards was
+broken once and the test failed:
+- e2e-agency: every recorded stage named and reached.
+- host call-back: a signed one pays the order; an unsigned one
+  does not (failed when a bad signature was taken as done).
+- pilot drive: nothing real without the file (failed: instagram).
+- pilot decisions: entered as that person (failed: another name).
+- outside tools: one real order of each type on the host (4 of 4
+  failed with the holds removed).
+- vendor gate: the bound the host gives (failed: 100 for 450).
+- picture: a forced failed assert still stopped the worker.
+- stale lock: its temporary folders are removed (0 left).
+
+The walk again, 11:23Z, on the base where a past start is refused:
+the road orders from its sign-up day (2026-12-07) and the next
+period from the day it is ordered.
+
+✓ tests/meta.test.ts > Meta on the production host > is signed in only throu
+✓ tests/road.test.ts > the road > 1 signs up 18ms
+✓ tests/road.test.ts > the road > 2 sets the business up 73ms
+✓ tests/road.test.ts > the road > 3 links X and TikTok through their sign-in
+✓ tests/footage.test.ts > the road's test media > says what to run when the 
+✓ tests/footage.test.ts > the road's test media > is satisfied by a file tha
+✓ tests/leaders.test.ts > the study with Meta on from the start > asks the d
+✓ tests/road.test.ts > the road > 4 is opened and studied 12933ms
+✓ tests/road.test.ts > the road > 5 chooses a tier 72ms
+✓ tests/road.test.ts > the road > 6 pays 36ms
+✓ tests/road.test.ts > the road > 7 plan and calendar 44100ms
+✓ tests/road.test.ts > the road > 7b the piece chain walks 82ms
+✓ tests/road.test.ts > the road > 8 makes a picture and a film 12773ms
+✓ tests/road.test.ts > the road > 9 turns Meta on 160ms
+✓ tests/road.test.ts > the road > 9b a picture is finished 9707ms
+✓ tests/road.test.ts > the road > 9c a film is not finished 22ms
+✓ tests/road.test.ts > the road > 10 four pieces wait 91ms
+✓ tests/road.test.ts > the road > 11 the client answers 67ms
+✓ tests/road.test.ts > the road > 12 publishes at the hours 324ms
+✓ tests/road.test.ts > the road > 13 silence releases 442ms
+✓ tests/road.test.ts > the road > 13b silence is refused 278ms
+✓ tests/road.test.ts > the road > 14 thirty days 13560ms
+✓ tests/road.test.ts > the road > 15 judged and alarmed 3ms
+✓ tests/road.test.ts > the road > 16 alarms are answered 4ms
+✓ tests/road.test.ts > the road > 17 a learning note 5ms
+✓ tests/road.test.ts > the road > 18 the next calendar 6442ms
+✓ tests/road.test.ts > the road > 19 the month is invoiced 37ms
+Tests  27 passed (27)
+
+The comment watch after review: a lift button on the ads page
+(Chromium: the pause card, the tap, the card gone); level 1 needs
+three writers or a measured signal, praise not counted; the usual
+rate from the order's own earlier days (30 comments over 7 days
+at least) on the real host; one ask for a cause; one filing for a
+double press; none on a closed order; a forged signature with the
+current time refused.
+
+A start moved later at payment: the spend gate now lets a paid
+order open the planned period it replaced (packages/signup,
+tests/moved-start.test.ts, 137 signup tests passed).
+
+Second review: one payment opens one planned key (real host:
+days, plan approval and money gate agree); the older comments are
+read once a day and a failed read does not stop the watch; each
+pause names its own places.
+
+Full runs, 11:43Z to 12:01Z, tests passed: signup 137, contract
+3933, engine 2999, road 27, client-api 64, host-prod 547,
+worker-service 953, pilot 71, e2e-agency 5, host-file 85,
+marketing 3122 and web 1285; typecheck and next build clean. One
+marketing check (no silent cut) failed and passes after its fix;
+two web tests timed out under load and pass alone.

@@ -36,6 +36,8 @@ export const RULES = [
   S('tools/lib/site-build-fixture.mjs', 'fixture of the build tests'),
   M('tools/lib/site-build/render.mjs',
     'the Arabic colon and comma that part a title; never shown'),
+  M('tools/lib/site-build/face-width.mjs',
+    'letters counted to measure how wide a typeface runs; never shown'),
   F('tools/lib/site-build/ui-words.mjs',
     'the name of the Arabic language, as every language menu writes it'),
   M('tools/lib/site-build/copy-parse.mjs',
@@ -94,6 +96,9 @@ export const RULES = [
   M('tools/lib/site-legal-subjects.mjs', 'fixed words matched in the filed '
     + 'legal texts and proposed back to the client for approval'),
   S('tools/lib/site-standins-parts.mjs', 'stand-in writer of the tests'),
+  S('tools/lib/logo-standin-routes.mjs', 'stand-in writer of the tests'),
+  M('packages/marketing/src/marketing/services/testimonial-form.ts',
+    'words matched in what a client typed: agreed, none'),
   M('tools/lib/site-legal-language.mjs', 'the plural letters an edit of '
     + 'a filed legal text may add; no line of its own'),
   G('tools/lib/site-copy-page.mjs', 'the Vision heading the writer is told '
@@ -120,6 +125,8 @@ export const RULES = [
   M(['tools/own-demo-story.mjs', 'tools/lib/demo-capture.mjs'],
     'words the story capture looks for on the product demo; never shown'),
   S('packages/site-runtime/scripts/', 'demo pages for our own checks'),
+  S('packages/site-shaders/demo/', 'generated demo pages for our own '
+    + 'checks; the pause button\'s two words are the gated store\'s'),
   // FIX-FOLLOWUPS-7: invented demo sites no client page reads (the
   // sample list is SAMPLE_FILES in tools/arabic-site-samples.test.mjs)
   M('packages/proof-clinic/src/validate.ts',

@@ -2,6 +2,7 @@
 // id burned in, with an optional scratch audio, as one MP4 made
 // through FFmpeg. It costs nothing, so a film can be seen before it
 // is paid for. It makes no claim about how the film will look.
+import { rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -134,7 +135,8 @@ export function animatic(shots: AnimaticShot[], out: string,
     String(fps), "-t", String(frames[i]! / fps), "-i", s.frame));
   const parts = shots.map((s, i) => cell(i, s, w, h, fps, o.fontFile));
   const joined = shots.map((_, i) => `[v${i}]`).join("");
-  parts.push(`${joined}concat=n=${shots.length}:v=1:a=0[v]`);
+  parts.push(`${joined}concat=n=${shots.length}:v=1:a=0,`
+    + `${rgbTo709()}[v]`);
   if (o.audio) {
     args.push("-i", o.audio);
     parts.push(`[${shots.length}:a]apad=whole_dur=${total},` +

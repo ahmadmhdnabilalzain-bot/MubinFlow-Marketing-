@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, useEffect, useRef } from "react";
 import { useMarketing } from "../context";
 import type { MarketingLink } from "../types";
 
@@ -56,18 +56,48 @@ export function MarketingFooterMinimal(p: { brand: MarketingLink;
   );
 }
 
+/** Focus for a notice that opens over a page without blocking it:
+ *  call the result to send focus back before the notice goes. */
+function useNoticeFocus() {
+  const box = useRef<HTMLElement>(null);
+  const last = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const at = document.activeElement as HTMLElement | null;
+    const idle = !at || at === document.body;
+    if (!idle) last.current = at;
+    const seen = (e: Event) => {
+      if (!box.current?.contains(e.target as Node))
+        last.current = e.target as HTMLElement;
+    };
+    document.addEventListener("focusin", seen, true);
+    // never taken from someone already on a control of the page
+    if (idle) box.current?.focus({ preventScroll: true });
+    return () => document.removeEventListener("focusin", seen, true);
+  }, []);
+  const back = () => {
+    if (last.current?.isConnected)
+      last.current.focus({ preventScroll: true });
+  };
+  return Object.assign(back, { box });
+}
+
 export type MarketingCookieProps = { label: string; text: string;
   policy: MarketingLink; onChoice?: (accepted: boolean) => void };
 
 /** A notice with two equal choices. It is a region, not a trap:
- *  focus stays where it was and the page stays usable. */
+ *  focus goes to it when it opens, Tab leaves it as usual, and a
+ *  choice sends focus back to where the visitor last was. */
 export function MarketingCookieNotice(p: MarketingCookieProps) {
   const { t } = useMarketing();
   const [gone, setGone] = useState(false);
+  const back = useNoticeFocus();
   if (gone) return null;
-  const pick = (v: boolean) => { p.onChoice?.(v); setGone(true); };
+  const pick = (v: boolean) => {
+    p.onChoice?.(v); back(); setGone(true);
+  };
   return (
-    <section className="mf-cookie" aria-label={p.label}>
+    <section className="mf-cookie" aria-label={p.label} tabIndex={-1}
+      ref={back.box}>
       <p>{p.text} <a href={p.policy.href}>{p.policy.label}</a></p>
       <div className="mf-actions">
         <button type="button" className="mf-btn" onClick={() => pick(false)}>

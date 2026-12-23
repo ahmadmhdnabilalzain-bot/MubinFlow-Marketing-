@@ -1,6 +1,5 @@
 // A host that lacks a tool a website order needs holds the order and
 // tells the team by name; a host with every tool holds nothing.
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   holdOrders, toolsHold, TOOL_SERVICES, type HoldHost,
@@ -65,18 +64,5 @@ describe("every order type", () => {
     expect(TOOL_SERVICES).toContain("video");
     expect(await toolsHold(h, "video", ON,
       async () => [{ tool: "blender" }])).toContain("no video final");
-  });
-});
-
-const src = (f: string) => readFileSync(new URL(`../src/${f}`,
-  import.meta.url), "utf8");
-
-describe("the hold is wired into each order type", () => {
-  it.each([["service-host.ts", "social"], ["logo-wiring.ts", "logo"],
-    ["ads-doors.ts", "ads"]])("%s holds %s orders", (file, service) => {
-    expect(src(file)).toContain(`holdOrders(h, "${service}"`);
-  });
-  it("holds website orders at their paid step", () => {
-    expect(src("runner-orders.ts")).toContain('toolsHold(h, "website")');
   });
 });

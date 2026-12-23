@@ -131,6 +131,7 @@ test('the stale phrases are gone from every pack file', () => {
     /silence is not approval/i, /revision (line|fee)/i,
     /add us as a partner/i, /invite .{0,40} as admin/i,
     /share your login/i];
+  assert.ok(mdFiles(PACK).length > 20, 'no pack files were read');
   for (const f of mdFiles(PACK)) {
     const text = fs.readFileSync(f, 'utf8');
     for (const re of stale) {
@@ -141,10 +142,9 @@ test('the stale phrases are gone from every pack file', () => {
 });
 
 test('the old one-cause lines were corrected', () => {
-  assert.ok(!has('frameworks/mix-model-spec.md',
-    'add query volume as a control, and trust a test over the coefficient.')
-    || has('frameworks/mix-model-spec.md', 'step 6a'),
-  'mix-model-spec Reverse causality bullet must point to step 6a');
+  wants('frameworks/mix-model-spec.md', ['step 6a of', 'cause 2 of 3']);
+  wants('playbooks/dashboard-build.md', [
+    'add the data-health page and its tile', 'a reconciliation line with']);
   assert.ok(!/red tile exists for each quality rule/.test(
     read('playbooks/dashboard-build.md')), 'dashboard-build step 7 old test');
 });

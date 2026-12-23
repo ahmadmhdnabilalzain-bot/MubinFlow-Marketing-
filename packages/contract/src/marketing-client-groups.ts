@@ -42,6 +42,8 @@ import gAdsOrder from
   "../../../org/client-arabic/groups/ads-order.json";
 import gScheduleOrder from
   "../../../org/client-arabic/groups/schedule-order.json";
+import gTiktokChoices from
+  "../../../org/client-arabic/groups/tiktok-choices.json";
 import gAdsClose from
   "../../../org/client-arabic/groups/ads-close.json";
 import gAdsCommerce from
@@ -180,6 +182,7 @@ const FILES: Readonly<Record<string, File>> = {
   "ads-roi": gAdsRoi,
   "ads-roi-return": gAdsRoiReturn,
   "schedule-order": gScheduleOrder,
+  "tiktok-choices": gTiktokChoices,
   "ads-replies-door": gAdsRepliesDoor,
   "scene-chat": gSceneChat,
   "scene-chat-ui": gSceneChatUi,

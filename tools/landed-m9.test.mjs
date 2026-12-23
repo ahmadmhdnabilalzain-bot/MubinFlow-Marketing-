@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 
@@ -112,7 +113,8 @@ for (const u of UNITS) {
       'Bahrain', 'Egypt', 'India', 'America', 'Britain', 'Ofcom', 'FCC',
       'GDPR', 'London'].join('|') + ')\\b');
     const d = `skills/${u.pack}/library/m9`;
-    for (const f of fs.readdirSync(d)) assert.doesNotMatch(read(`${d}/${f}`),
+    for (const f of
+      nonEmpty(fs.readdirSync(d))) assert.doesNotMatch(read(`${d}/${f}`),
       bad, f);
   });
 }

@@ -1,4 +1,5 @@
 // Run the flyover in headless Blender (bpy) and join frames to video.
+import { rgbTo709 } from "../../../../tools/lib/rec709.mjs";
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -48,6 +49,7 @@ export async function renderFlyover(scene: PlaceScene, o: FlyoverOptions) {
 
 export async function encodeVideo(dir: string, fps: number, out: string) {
   await exec("ffmpeg", ["-y", "-framerate", String(fps), "-i",
-    path.join(dir, "frame_%04d.png"), "-c:v", "libx264", "-pix_fmt",
+    path.join(dir, "frame_%04d.png"), "-vf", rgbTo709(), "-c:v", "libx264",
+      "-pix_fmt",
     "yuv420p", "-crf", "20", out]);
 }

@@ -1,0 +1,60 @@
+{
+ "ledger": "4wx",
+ "files": {
+  "apps/web/public/icons/icon-192.png": {
+   "sha256": "e4008ebb5f0ea3bf76e84b599517579ca401ec3aa9d525a6c8dd55b2d4fecabd"
+  },
+  "apps/web/public/icons/icon-512.png": {
+   "sha256": "b398594a8eec822aca04a1726710a08078a4f319d0923992b2313ab93a36a38a"
+  },
+  "apps/web/public/icons/maskable-512.png": {
+   "sha256": "57893fad08486f584707fd6ddcf0aff001fc79d0f7ae906197a16e88367d7e04"
+  },
+  "apps/web/src/app/globals.css": {
+   "sha256": "b24c0a08caf95fc93ab66206e73eb8a9709ab9f31f8688e52f27e00cb3437226",
+   "order": "jobs/mubinflow-app-look/order.json"
+  },
+  "apps/web/src/styles/app-tokens.css": {
+   "sha256": "b28fe11ea0366cb6f023766a1f9c3ae5924c3860d741b3cba84e3ede39f745ab"
+  },
+  "apps/web/src/styles/owner-theme.css": {
+   "sha256": "5e1aacaa842517484cb57bb6610a6fd4ed6aaf3e4580e00d008a4ace0d738926"
+  },
+  "apps/web/src/styles/app-look/00-system.css": {
+   "sha256": "47318aab55f1a831c856c810f489816c73dccac00dbfce35f4cae57923b24de1",
+   "order": "jobs/mubinflow-app-look/order.json"
+  },
+  "apps/web/src/styles/app-look/01-shell.css": {
+   "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333",
+   "order": "jobs/mubinflow-app-look/order.json"
+  },
+  "apps/web/src/styles/app-look/02-entry.css": {
+   "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333",
+   "order": "jobs/mubinflow-app-look/order.json"
+  },
+  "apps/web/src/styles/app-look/03-chat.css": {
+   "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333",
+   "order": "jobs/mubinflow-app-look/order.json"
+  },
+  "apps/web/src/styles/app-look/04-review.css": {
+   "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333",
+   "order": "jobs/mubinflow-app-look/order.json"
+  },
+  "apps/web/src/styles/app-look/05-money.css": {
+   "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333",
+   "order": "jobs/mubinflow-app-look/order.json"
+  },
+  "apps/web/src/styles/app-look/06-work.css": {
+   "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333",
+   "order": "jobs/mubinflow-app-look/order.json"
+  },
+  "apps/web/src/styles/app-look/07-numbers.css": {
+   "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333",
+   "order": "jobs/mubinflow-app-look/order.json"
+  },
+  "apps/web/src/styles/app-look/08-states.css": {
+   "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333",
+   "order": "jobs/mubinflow-app-look/order.json"
+  }
+ }
+}

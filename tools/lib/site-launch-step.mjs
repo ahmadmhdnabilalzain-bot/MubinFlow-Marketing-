@@ -48,7 +48,9 @@ const httpOf = async (deps) => {
 async function failed(ctx, step, r) {
   const { file, deps, order, jobNumber } = ctx;
   const problem = { step, message: r.message, code: r.code,
-    ...(r.steps ? { clientSteps: r.steps } : {}) };
+    ...(r.steps ? { clientSteps: r.steps } : {}),
+    // every file, so the client's page can have all of them confirmed
+    ...(r.files ? { files: r.files, hostKey: r.hostKey } : {}) };
   const was = readJson(file).siteLaunch?.problem;
   keep(file, { problem: { ...problem, at: new Date().toISOString() } });
   if (r.next === 'triage' && was?.message !== r.message) {
@@ -76,6 +78,13 @@ const approvalOf = (order) => order.approved?.fingerprint
 
 const hostOf = (order) => ({ client: order.client,
   ref: order.hostAccess?.ref, accountId: order.hostAccess?.accountId });
+/** A host the client chose that is not Cloudflare; else null. */
+const elsewhere = (order) => {
+  const t = order.hostAccess?.hostType;
+  return t && t !== 'cloudflare' ? { client: order.client,
+    ref: order.hostAccess.ref, type: t,
+    facts: order.hostAccess.facts ?? {} } : null;
+};
 
 /** Why the live step cannot start: access, domain, the approved page. */
 function blocked(ctx) {
@@ -85,16 +94,49 @@ function blocked(ctx) {
   if (changed.length) return changed.join('; ');
   if (!order.hosting?.domain) return 'the client has named no domain';
   if (!order.hostAccess?.ref || !deps.options) {
-    return 'the client has not given access to their Cloudflare account '
+    return 'the client has not given access to their host '
       + '(the secure form, purpose site-host)';
   }
   return null;
+}
+
+const saveState = (file) => (s) => keep(file, s.prepared ? s
+  : { ...s, prepared: undefined });
+
+/** The order is live: said once on the order, the problem cleared. */
+function up(file, url) {
+  note(file, (o) => ({ ...o, live: true,
+    siteLaunch: { ...o.siteLaunch, problem: undefined } }));
+  return { ok: true, note: `live: ${url}` };
+}
+
+/** cPanel, Netlify, Vercel: the host's own connector, the confirmations
+ * the client gave of their host's backup, and our form receiver. */
+async function liveElsewhere(ctx, at, host) {
+  const { order, file, deps, jobNumber } = ctx;
+  const { goLiveElsewhere } = await pkg('launch/index.ts');
+  const r = await goLiveElsewhere({ site: at.site, stamp: at.stamp,
+    tools: toolsOf(deps), options: deps.options, host,
+    domain: order.hosting.domain,
+    inbox: inboxOf(order, deps.env ?? process.env) ?? undefined,
+    approved: approvalOf(order),
+    gates: `${at.stamp} filed through the flow's gates`,
+    state: order.siteLaunch ?? {}, save: saveState(file),
+    confirms: await deps.hostBackups?.(host) ?? [],
+    sleep: deps.sleep,
+    receive: (files) => (deps.receive
+      ? deps.receive({ client: order.client, job: jobNumber, files,
+        orderDir: path.dirname(path.resolve(file)) })
+      : Promise.resolve({ ok: true, files })) });
+  return r.ok ? up(file, r.url) : failed(ctx, LIVE, r);
 }
 
 async function live(ctx, at) {
   const why = blocked(ctx);
   if (why) return failed(ctx, LIVE, { code: 'not-connected', message: why });
   const { order, file, deps } = ctx;
+  const host = elsewhere(order);
+  if (host) return liveElsewhere(ctx, at, host);
   const env = deps.env ?? process.env;
   const { goLiveSite, SENDING } = await pkg('launch/index.ts');
   const state = order.siteLaunch ?? {};
@@ -105,12 +147,8 @@ async function live(ctx, at) {
     mailSending: env[SENDING] === 'on',
     approved: approvalOf(order),
     gates: `${at.stamp} filed through the flow's gates`,
-    state, save: (s) => keep(file, s.prepared ? s
-      : { ...s, prepared: undefined }) });
-  if (!r.ok) return failed(ctx, LIVE, r);
-  note(file, (o) => ({ ...o, live: true,
-    siteLaunch: { ...o.siteLaunch, problem: undefined } }));
-  return { ok: true, note: `live: ${r.url}` };
+    state, save: saveState(file) });
+  return r.ok ? up(file, r.url) : failed(ctx, LIVE, r);
 }
 
 /** One launch step of the order; a repeat of a done one changes
@@ -133,6 +171,13 @@ export async function rollbackStep({ file, jobNumber, deps }) {
   const order = readJson(file);
   if (!deps.options || !order.hostAccess?.ref) {
     return wait('the client\'s host access is not connected');
+  }
+  if (elsewhere(order)) {
+    // the old files were put back only if the read-back failed; later the
+    // host's own backup is the way back, and the request is not kept
+    keep(file, { rollbackAsked: undefined });
+    return wait('on this host an older version is restored from the '
+      + 'host\'s own backup or deploy history');
   }
   const { rollbackSite } = await pkg('launch/index.ts');
   const r = await rollbackSite({ options: deps.options, job: jobNumber,

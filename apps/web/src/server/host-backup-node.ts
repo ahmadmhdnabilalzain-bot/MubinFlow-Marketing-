@@ -14,7 +14,8 @@ import { serviceRecords } from "./social-view-node";
 type Env = Record<string, string | undefined>;
 type Order = { client?: string; orderId?: string; jobNumber?: string;
   hosting?: { host?: string }; hostAccess?: { ref?: string };
-  siteLaunch?: { problem?: { code?: string; message?: string;
+  siteLaunch?: { live?: { at?: string };
+    problem?: { code?: string; message?: string;
     files?: string[]; hostKey?: string } } };
 
 const REFUSAL = new RegExp("(\\d+) files on the host would be "
@@ -59,7 +60,11 @@ async function waiting(store: MarketingStore, env: Env, client: string,
     : filesNamed(p.message ?? "");
   const kept = await hostBackups(store, { client, ref, type,
     facts: { host: address } });
-  const covered = new Set(kept.flatMap((c) => c.files));
+  // as the publish gate reads them: one given before our last publish
+  // was for older files
+  const since = o.siteLaunch?.live?.at;
+  const covered = new Set(kept.filter((c) => !since || c.at > since)
+    .flatMap((c) => c.files));
   return { order: o.orderId ?? job, type, address, ref, files,
     confirmed: files !== null && files.every((f) => covered.has(f)) };
 }
@@ -92,7 +97,7 @@ export async function confirmBackup(d: { store: MarketingStore;
       order: w.order, seat: "account-manager",
       kind: "host-backup-confirmed", status: "open",
       at: new Date(i.now).toISOString(), reasons: [`${w.files.length} `
-        + `files confirmed on ${hostKey(host).split(":")[0]}; run the `
-        + "live launch step again"] });
+        + `files confirmed on ${hostKey(host).split(":")[0]}; the launch `
+        + "goes on by itself"] });
   return { ok: true };
 }

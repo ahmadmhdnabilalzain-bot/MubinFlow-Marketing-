@@ -19,7 +19,22 @@ export type AdsWords = { en: string; ar: string; search?: AdsSearch };
 export type AdsAct = { kind: "approve-creative"; creative: string }
   | { kind: "revise"; creative: string; note: string }
   | { kind: "approve-money"; plan: string; totalAed: number };
+type Words = { en: string; ar: string };
+export type CauseView = { closed: boolean; lines: Record<"title"
+  | "lead" | "about" | "all" | "note" | "send" | "saved" | "filed"
+  | "liftTitle" | "liftSince" | "liftWhere" | "liftWhy" | "liftButton"
+  | "liftNote" | "liftSaved" | "liftOther", Words>;
+paused: { alarm: string; since: string; others: boolean;
+  names: Words }[];
+filed: { id: string; at: string; about: string; words: string }[] };
+export type CauseInput = { about: string; words: string };
 type Door = {
+  liftAds(h: unknown, seat: { client: string; name: string }, o: string,
+    alarm: string): Promise<{ ok: true } | { ok: false; why: string }>;
+  adsCauseView(h: unknown, c: string, o: string): Promise<CauseView>;
+  fileAdsCause(h: unknown, seat: { client: string; name: string },
+    o: string, a: CauseInput): Promise<{ ok: true } | { ok: false;
+    why: string }>;
   adsViewOf(h: unknown, c: string, o: string, p: string):
   Promise<AdsView | null>;
   actAds(h: unknown, seat: { client: string; name: string }, o: string,
@@ -48,5 +63,10 @@ export async function adsDoor() {
   edit: async (s: { client: string; name: string }, o: string,
     creative: string, w: AdsWords) => m.adsDoorsOf
     ? (await m.adsDoorsOf(prod)).edit(s, o, creative, w)
-    : { ok: false as const, why: "" } };
+    : { ok: false as const, why: "" },
+  causes: (c: string, o: string) => m.adsCauseView(prod, c, o),
+  lift: (s: { client: string; name: string }, o: string, alarm: string) =>
+    m.liftAds(prod, s, o, alarm),
+  cause: (s: { client: string; name: string }, o: string, a: CauseInput) =>
+    m.fileAdsCause(prod, s, o, a) };
 }

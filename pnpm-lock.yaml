@@ -16,6 +16,9 @@ importers:
 
   .:
     devDependencies:
+      '@babel/parser':
+        specifier: 7.29.21
+        version: 7.29.21
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
@@ -103,12 +106,18 @@ importers:
       '@payroll/marketing-site-audit':
         specifier: workspace:*
         version: link:../../packages/site-audit
+      '@payroll/marketing-site-booking':
+        specifier: workspace:*
+        version: link:../../packages/site-booking
       '@payroll/marketing-site-check':
         specifier: workspace:*
         version: link:../../packages/site-check
       '@payroll/marketing-site-deploy':
         specifier: workspace:*
         version: link:../../packages/site-deploy
+      '@payroll/marketing-site-shop':
+        specifier: workspace:*
+        version: link:../../packages/site-shop
       '@payroll/marketing-watch':
         specifier: workspace:*
         version: link:../../packages/watch
@@ -1357,6 +1366,9 @@ importers:
       '@payroll/marketing-site-audit':
         specifier: workspace:*
         version: link:../site-audit
+      '@payroll/marketing-site-booking':
+        specifier: workspace:*
+        version: link:../site-booking
       '@payroll/marketing-site-deploy':
         specifier: workspace:*
         version: link:../site-deploy
@@ -1366,6 +1378,9 @@ importers:
       '@payroll/marketing-site-look':
         specifier: workspace:*
         version: link:../site-look
+      '@payroll/marketing-site-shop':
+        specifier: workspace:*
+        version: link:../site-shop
       '@payroll/marketing-site-workspace':
         specifier: workspace:*
         version: link:../site-workspace

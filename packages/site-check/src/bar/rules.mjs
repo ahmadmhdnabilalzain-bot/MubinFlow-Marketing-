@@ -7,14 +7,23 @@ const PLACEHOLDERS = [
   /name surname/i, /lorem/i, /\bTODO\b/, /example inc/i,
   /^company name$/i, /your name here/i, /sample text/i,
   /insert (?:text|copy)/i, /heading goes here/i, /\[(?:brand|name|text)\]/i,
+  // a sample testimonial: its label, its words and its signature line
+  /نص تجريبي/, /رأي توضيحي/, /^example quote$/i,
+  /client.s (?:own )?words go here/i, /هنا (?:تكتب )?كلمات عميل/,
 ];
+
+// Arabic vowel marks, set aside so a marked word still matches.
+const MARKS = /[\u064B-\u065F\u0670]/g;
 
 // Visible-text lines that match a placeholder pattern.
 export function findPlaceholders(text) {
   const hits = [];
   for (const line of text.split('\n')) {
     const t = line.trim();
-    if (t && PLACEHOLDERS.some((re) => re.test(t))) hits.push(t.slice(0, 80));
+    const bare = t.replace(MARKS, '');
+    if (t && PLACEHOLDERS.some((re) => re.test(bare))) {
+      hits.push(t.slice(0, 80));
+    }
   }
   return [...new Set(hits)];
 }

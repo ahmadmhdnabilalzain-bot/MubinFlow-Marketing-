@@ -15,6 +15,8 @@ import { jobsEnv } from "../src/runner-steps";
 import { briefOfBody, briefOfBook, socialBookPorts } from "../src/social-ports";
 import { CLIENT, type host } from "./kit";
 import { pay, world } from "./social-world";
+import { deliver } from
+  "../../worker-service/tests/sender-kit";
 
 const FOLDER = fs.mkdtempSync(path.join(os.tmpdir(), "sf-"));
 process.env["MARKETING_SERVICE_FOLDER"] = FOLDER;
@@ -41,8 +43,13 @@ function seams() {
 const job = JOBS.find((j) => j.id === "social-order")!;
 const clock = (h: Awaited<ReturnType<typeof host>>, k: SocialSeams) => {
   const env = jobsEnv(h, { env: {}, social: k as never }, "w");
-  return (at: string) => socialOrderJobs(env as never, job, CLIENT, at,
-    "Asia/Dubai");
+  // the mail sender stands in: what a tick queued has gone by its end
+  return async (at: string) => {
+    const out = await socialOrderJobs(env as never, job, CLIENT, at,
+      "Asia/Dubai");
+    await deliver(pgRecords(h.db, h.time.iso), at);
+    return out;
+  };
 };
 // the acts are filed where the app on this host files them
 const act = (w: Awaited<ReturnType<typeof world>>,

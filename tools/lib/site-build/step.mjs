@@ -15,6 +15,8 @@ import { workCache } from './work-cache.mjs';
 import { targets } from './compose.mjs';
 import { urlOf } from './inputs.mjs';
 import { shoot } from './look.mjs';
+import { inBuild } from './swap.mjs';
+import { leaveOut } from './prune.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -129,13 +131,30 @@ export async function siteStep(ctx, concept, deps, gates) {
   const brand = publicName(ctx.order, concept, deps.name);
   if (!brand) return NAMELESS;
   const out = path.join(dirOf(ctx.file), 'build');
-  // an earlier round's pages never pass for this one
-  for (const d of [out, `${out}-refused`]) {
-    fs.rmSync(d, { recursive: true, force: true });
-  }
-  fs.mkdirSync(out, { recursive: true });
   const started = Date.now();
-  const r = await buildSite({ order: ctx.order, concept, read: deps.read,
+  // refused pages are set aside to troubleshoot, never left in `build`
+  const r = await inBuild(out, ctx, async (dir, keep) => {
+    const built = await buildInto(dir, ctx, concept, deps, gates, brand);
+    if (!built.ok) return built;
+    const { leftOut, faults } = leaveOut(dir);
+    if (faults.length) {
+      return { ok: false, code: 'failed', faults, cost: built.cost };
+    }
+    keep();
+    return { ...built, leftOut };
+  });
+  if (!r.ok) {
+    return { ok: false, code: r.code, message: `website-build: the site `
+      + `is not kept: ${r.faults.join('; ')}`,
+    faults: r.faults, ...(r.cost ? { cost: r.cost } : {}) };
+  }
+  fs.writeFileSync(path.join(dirOf(ctx.file), SHOTS),
+    `${JSON.stringify(r.shots, null, 1)}\n`);
+  return filed(ctx, deps, gates, { r, out, concept, started, brand });
+}
+
+async function buildInto(out, ctx, concept, deps, gates, brand) {
+  return buildSite({ order: ctx.order, concept, read: deps.read,
     differences: gates.differences,
     out, files: await copyAssets(out, siteFiles(ctx.order, concept, deps),
       brand),
@@ -145,16 +164,6 @@ export async function siteStep(ctx, concept, deps, gates) {
     board: boardOf(ctx.order), brandDir: deps.brandDir, qa: deps.qa,
     layout: deps.layout,
     harden: deps.harden, look: deps.look ?? shoot });
-  if (!r.ok) {
-    // refused pages are set aside to troubleshoot, never left in `build`
-    if (!deps.keep) fs.renameSync(out, `${out}-refused`);
-    return { ok: false, code: r.code, message: `website-build: the site `
-      + `is not kept: ${r.faults.join('; ')}`,
-    faults: r.faults, ...(r.cost ? { cost: r.cost } : {}) };
-  }
-  fs.writeFileSync(path.join(dirOf(ctx.file), SHOTS),
-    `${JSON.stringify(r.shots, null, 1)}\n`);
-  return filed(ctx, deps, gates, { r, out, concept, started, brand });
 }
 
 /** What every later run of the SEO gates reads from the record: the
@@ -177,6 +186,7 @@ async function filed(ctx, deps, gates, { r, out, concept, started, brand }) {
     seoGeo: seoOf(r.ctx, brand),
     pages: files, fallbacks: r.fallbacks,
     ...(r.look ? { designPass: r.look } : {}),
+    ...(r.leftOut?.length ? { leftOut: r.leftOut } : {}),
     ...(r.englishOnArabic?.length ? { englishOnArabic:
       r.englishOnArabic } : {}),
     files: files.map((f) => path.relative(process.cwd(), path.join(out, f))),

@@ -1190,5 +1190,69 @@
    "tools/audit-read.test.mjs"
   ],
   "why": "code keeps the reading record; the lists are not at zero yet"
+ },
+ {
+  "id": "5ac",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/app-look.test.mjs",
+   "tools/app-look-carried.test.mjs"
+  ],
+  "why": "the order holds his pick; the screens are still to be made"
+ },
+ {
+  "id": "5ad",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/library-door.test.mjs"
+  ],
+  "why": "a design with no record of all four steps fails the check"
+ },
+ {
+  "id": "5ae",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "dates moved on his word; the check still names each open rule"
+ },
+ {
+  "id": "5af",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/sector-bar.json"
+  ],
+  "why": "the list is filed; study, guides, 3D scene step and gate are open"
+ },
+ {
+  "id": "5ag",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/sector-bar.json"
+  ],
+  "why": "visits, study, binding and the accepted proof are open"
+ },
+ {
+  "id": "5ah",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "why": "comparison waits for the study; code in work"
+ },
+ {
+  "id": "5ai",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-frame-rate.md"
+  ],
+  "why": "the makers, the checks and the guides are being brought to it"
  }
 ]

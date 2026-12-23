@@ -1,6 +1,7 @@
 // The scheduling order's doors on the production host: off until named,
 // the key from the vault only, nothing sent while `live` is off, the
 // handler on the queue, the order on the clock, the spend rule real.
+import { marketingFixture } from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import {
   SCHEDULE_ORDERS, scheduleOrderJobs,
@@ -17,6 +18,17 @@ const ON = { secrets: { ...FULL.secrets, "zernio-key": "ZERNIO_KEY" },
       agencyAccountIds: ["ours1"] } },
 app: { origin: "https://app.example.test" } };
 const WITH_KEY = { env: { ...ENV, ZERNIO_KEY: "zk-test-0001" } };
+
+/** An opened client's records, which the post step judges against. */
+async function opened(h: Awaited<ReturnType<typeof host>>) {
+  for (const [c, name] of [["switch", "switch"],
+    ["settings", "client-settings"], ["profile", "client-profile"]] as
+    const) {
+    const w = await h.ports.store.create("demo-bakery", c,
+      { ...marketingFixture(name), client: "demo-bakery" } as never);
+    expect(w).toMatchObject({ ok: true });
+  }
+}
 
 describe("the scheduling doors on the host", () => {
   it("is off until the configuration names it, and says why", async () => {
@@ -111,6 +123,7 @@ describe("the order on the host, end to end on fakes", () => {
         standIn: false, status: "approved", approvedBy: "client",
         stage: "first", reminded: false, revised: false,
         shownAt: "2026-12-19T08:00:00Z" }] });
+    await opened(h);
     const env = jobsEnv(h, { env: {}, schedule: ports } as never, "t");
     const ran = await runJobs(env, "demo-bakery", h.time.iso());
     expect(ran.some((x) => x.job === "schedule-order:o1")).toBe(true);
@@ -155,6 +168,7 @@ describe("with live off the order runs and only the send is refused", () => {
         files: ["a.png"], standIn: false, status: "approved",
         approvedBy: "client", stage: "first", reminded: false,
         revised: false, shownAt: "2026-12-19T08:00:00Z" }] });
+      await opened(h);
       const env = jobsEnv(h, { env: {}, schedule: ports } as never, "t");
       await runJobs(env, "demo-bakery", h.time.iso());
       await workRound({ db: h.db, now: h.time.ms, id: "w1", slots: 4,
@@ -195,7 +209,9 @@ describe("the scheduling starts with the paid content order (4ul)", () => {
       const ms = await machinesOf(h, { env: {} } as never, "t");
       const owners = await Promise.all(ms.map((m) => m.owns("c", "o",
         "paid-social")));
-      expect(owners.some(Boolean)).toBe(false);
+      expect(ms.length).toBeGreaterThan(0);
+      // every machine was asked, and each said no
+      expect(owners).toEqual(ms.map(() => false));
     }, 60_000);
   it("the order stops when the content order is closed", async () => {
     const h = await host(await freshDb(), WITH_KEY, ON);
@@ -266,6 +282,7 @@ describe("the content order's files on the host", () => {
         files: ["a.png"], standIn: false, status: "approved",
         approvedBy: "client", stage: "first", reminded: false,
         revised: false, shownAt: "2026-12-19T08:00:00Z" }] });
+      await opened(h);
       const env = jobsEnv(h, { env: {}, schedule: ports } as never, "t");
       await runJobs(env, "demo-bakery", h.time.iso());
       await workRound({ db: h.db, now: h.time.ms, id: "w1", slots: 4,

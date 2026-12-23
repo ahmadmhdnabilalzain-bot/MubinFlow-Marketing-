@@ -3,7 +3,7 @@
 // a key with billing:usage:read and is a different host from the
 // queue's. It returns per-day, per-endpoint totals (not per call), so
 // each charge is matched to the spend lines of the same day and model.
-import { readSpend, utcDay } from "./spend.mjs";
+import { readSpend } from "./spend.mjs";
 import { gatedFetch } from "./usage.mjs";
 
 export const FAL_USAGE = "https://api.fal.ai/v1/models/usage";
@@ -30,13 +30,17 @@ export async function fetchUsage(from, f = gatedFetch) {
   return out;
 }
 
+/** fal's buckets are UTC days, so a charge is matched on its own. */
+const falDay = (at) => Number.isNaN(Date.parse(at)) ? "unknown"
+  : new Date(at).toISOString().slice(0, 10);
+
 /** Lines: each fal charge beside the spend we hold for its day and
  * endpoint, with a flag when we hold none. */
 export function compare(series, rows) {
   const ours = {};
   for (const r of rows.filter((x) => x.provider === "fal"
     && typeof x.costUsd === "number")) {
-    const k = `${utcDay(r.at)} ${r.model}`;
+    const k = `${falDay(r.at)} ${r.model}`;
     ours[k] = (ours[k] ?? 0) + r.costUsd;
   }
   const out = [];

@@ -22,6 +22,19 @@ services:
       MINIO_ROOT_PASSWORD: local-object-secret
     ports: ["9000:9000", "9001:9001"]
     volumes: ["objects:/data"]
+  # the production image, on request only: `--profile host`
+  host:
+    build:
+      context: ../../..
+      dockerfile: packages/host-prod/deploy/Dockerfile
+    profiles: ["host"]
+    env_file: [example.env]
+    environment:
+      DATABASE_URL: postgres://marketing:marketing-local@postgres:5432/marketing
+      MARKETING_PAID_JOBS: /var/lib/marketing/paid-jobs
+    volumes: ["paid-jobs:/var/lib/marketing/paid-jobs"]
+    depends_on: [postgres]
 volumes:
   pgdata: {}
   objects: {}
+  paid-jobs: {}

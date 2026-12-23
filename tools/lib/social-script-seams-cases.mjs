@@ -107,8 +107,20 @@ await ws.markSocialPaid(recs, CLIENT, order, testPayment({ client: CLIENT,
   order, amount: 800_000, id: 'dry1', nowMs: T0 }));
 
 const iso = (ms) => new Date(ms).toISOString();
-const tick = (ms) => socialOrderJobs(env, row, CLIENT, iso(ms),
-  'Asia/Dubai');
+// the mail sender, as the host runs it: what a tick queued goes out at
+// once, and only a sent message counts as told
+const mailGoes = async (ms) => {
+  for (const { key } of await recs.list('client-message')) {
+    if (await recs.get('client-message-sent', key)) continue;
+    await recs.put('client-message-sent', key, { at: iso(ms) });
+  }
+};
+const tick = async (ms) => {
+  const ran = await socialOrderJobs(env, row, CLIENT, iso(ms),
+    'Asia/Dubai');
+  await mailGoes(ms);
+  return ran;
+};
 const rec = () => recs.get('social-order', `${CLIENT}/${order}`);
 const act = (a, ms) => ws.recordSocialAct(recs, CLIENT, order, a, iso(ms));
 const shots = () => glog.filter((l) => l.name === 'shot').length
