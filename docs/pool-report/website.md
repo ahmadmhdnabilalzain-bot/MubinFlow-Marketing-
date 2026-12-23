@@ -5,11 +5,12 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-34 commits touched the pool's map, scope, cards or door in the last day:
-- Ingest starter notes; regenerate
-- Guide: a packshot renders a supplied model, never a built one
+62 commits touched the pool's map, scope, cards or door in the last day:
+- The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
+- Every study answers the full list, is kept and checked twice (LEDGER 5aj)
+  [skip ci]
+- Regenerate the pool reports and rule register; wrap long lines
 - All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
-- Guides, generated catalogues and bundle inputs for the object rule
 - The study wins over the pool (LEDGER 5ah) [skip ci]
 - The study of the owner's references comes first (LEDGER 5ag)
 - The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
@@ -17,9 +18,9 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate the pool, register and gap index after the joins
 - Close the side door into the design library; mend the open check failures
 - Rebuild after the commerce join
-- Leave the address list out of the pool
+- Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 666 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 668 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 

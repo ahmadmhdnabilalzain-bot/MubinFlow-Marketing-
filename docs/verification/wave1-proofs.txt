@@ -77,3 +77,8 @@ ads-launch, site, social-campaigns, front-walk-machines: 16 files, 80 passed,
 2 skipped (parked, reason listed)
 website-launch: 2 passed; front-walk: 11 passed
 tools/journeys-skips.mjs lists each skip and its reason
+
+10. Review mends (stand-ins only)
+logo tests with the full dry order, Pantone and opening checks: passed
+Arabic screens: 27 passed against real preview, month and post
+gen:text on a clean clone: generated text is current, no file changed

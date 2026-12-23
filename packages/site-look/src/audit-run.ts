@@ -41,7 +41,10 @@ async function fetchFile(o: SiteLookOptions, browser: Browser,
     net.refused = refused;
     const secs = o.seconds ?? MARKETING_SITE_LIMITS.seconds;
     const r = await w.page.goto(address, { waitUntil: "load",
-      timeout: secs * 1000 }).catch(() => null);
+      timeout: secs * 1000 }).catch((e: Error) => e.message
+      .includes("ERR_TOO_MANY_REDIRECTS") ? "endless" as const : null);
+    // redirects without end count as no file (RFC 9309)
+    if (r === "endless") return { status: 404, text: "" };
     if (r === null || !hosts.includes(new URL(w.page.url()).hostname
       .toLowerCase())) return { status: 0, text: "" };
     const ok = r.status() < 400;
