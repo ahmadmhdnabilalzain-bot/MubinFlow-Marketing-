@@ -49,7 +49,7 @@ const spec = (common: object = {}): any => ({ id: SPEC, client: CLIENT,
     creative: [CR1], tracking: { pixel: "CPIXEL001",
       conversion: "SHOPPING", utm: {} }, ...common },
   platform: { platform: "tiktok-ads", settings: { limit: "500.00",
-    advertiserId: ADV, locationIds: ["784"], posts: { [CR1]:
+    advertiserId: ADV, locationIds: ["290557"], posts: { [CR1]:
       "7100000000000000001" }, identityType: "TT_USER",
     identityId: "id-demo-bakery", landingUrl: "https://bakery.example.ae",
     callToAction: "SHOP_NOW" } } });

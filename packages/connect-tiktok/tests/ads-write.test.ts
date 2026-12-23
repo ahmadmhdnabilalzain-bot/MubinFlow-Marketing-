@@ -52,7 +52,7 @@ const spec = (settings: object = {}, common: object = {}): any => ({
     creative: [CR1, CR2], tracking: { pixel: "CPIXEL001",
       conversion: "SHOPPING", utm: {} }, ...common },
   platform: { platform: "tiktok-ads", settings: { limit: "500.00",
-    advertiserId: ADV, locationIds: ["784"], posts: { [CR1]:
+    advertiserId: ADV, locationIds: ["290557"], posts: { [CR1]:
       "7100000000000000001", [CR2]: "7100000000000000002" },
     identityType: "TT_USER", identityId: "id-demo-bakery",
     landingUrl: "https://bakery.example.ae/eid", adText: ["Fresh daily"],
@@ -103,7 +103,7 @@ describe("a campaign from a plan", () => {
       schedule_type: "SCHEDULE_START_END",
       schedule_start_time: "2026-12-10 08:00:00",
       schedule_end_time: "2026-12-17 08:00:00",
-      targeting_spec: { location_ids: ["784"], languages: ["ar"],
+      targeting_spec: { location_ids: ["290557"], languages: ["ar"],
         targeting_optimization_mode: "MANUAL",
         age_groups: ["AGE_18_24", "AGE_25_34", "AGE_35_44"] } });
     expect(ad.creative_list).toHaveLength(2);

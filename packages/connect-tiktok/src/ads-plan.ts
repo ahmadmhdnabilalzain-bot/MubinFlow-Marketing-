@@ -15,13 +15,16 @@ export const MAX_GROUPS = 10, MAX_CREATIVES = 50;
 const money = z.string().regex(/^\d{1,9}\.\d{2}$/);
 const id = z.string().regex(/^\d{1,30}$/);
 
+/** The UAE's location id (GeoNames 290557), LEDGER 4fq. */
+export const UAE_LOCATION = "290557";
+
 /** Settings of a TikTok plan; strict, so no status, budget or
  * schedule can be named here. */
 export const TikTokSettings = z.strictObject({
   /** The most the caller allows for budget and total. */
   limit: money, advertiserId: id,
-  /** TikTok's location ids, from its targeting search. */
-  locationIds: z.array(id).min(1).max(20),
+  /** TikTok's location ids: the UAE's and no other. */
+  locationIds: z.array(z.literal(UAE_LOCATION)).min(1).max(1),
   /** Each creative id of the plan to the TikTok post it promotes. */
   posts: z.record(z.string(), id),
   identityType: z.enum(["AUTH_CODE", "TT_USER", "BC_AUTH_TT"]),
@@ -56,12 +59,15 @@ const AGES: [string, number, number][] = [["AGE_18_24", 18, 24],
   ["AGE_55_100", 55, 100]];
 
 /** The group's targeting, or why the audience does not fit. */
-function targetingOf(a: MarketingAudienceSpec, loc: string[]) {
+export function targetingOf(a: MarketingAudienceSpec, loc: string[]) {
   const t = a.targeting;
   if (a.source !== "targeting") return gone("Smart+ ad groups here "
     + `take a targeting audience, not a ${a.source}`);
   if (t.interests.length) return bad("an audience's interests need "
     + "TikTok interest ids this plan does not carry");
+  if (t.locations.length === 0 || t.locations.some((l) => l !== "AE")) {
+    return bad("a location is not the UAE; only the UAE (AE) is served");
+  }
   if ((t.ageMin ?? 18) < 18) return bad("ages under 18 are not "
     + "targeted");
   const spec: Json = { location_ids: loc, ...(t.languages.length
