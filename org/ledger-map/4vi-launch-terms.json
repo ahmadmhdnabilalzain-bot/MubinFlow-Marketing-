@@ -1172,5 +1172,23 @@
    "packages/scene-kit/tests/round2-spend.test.ts"
   ],
   "why": "both runs go past a dollar already spent and print the total"
+ },
+ {
+  "id": "5aa",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "a late rule turns the check red; the launch list for the owner is open"
+ },
+ {
+  "id": "5ab",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/audit-read.test.mjs"
+  ],
+  "why": "the reading record is kept by code; the lists are not at zero yet"
  }
 ]

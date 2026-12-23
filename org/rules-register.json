@@ -29177,6 +29177,47 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5aa",
+   "source": {
+    "ledger": "5aa",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"everything will finish today. i am staying awake\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "process",
+   "reason": [
+    "process (ledger map): a late rule turns the check red; the ",
+    "launch list for the owner is open"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ab",
+   "source": {
+    "ledger": "5ab",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"finish the audit first, make the plan of fixes and ",
+    "upgrades needed. thats the priority\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "process",
+   "reason": [
+    "process (ledger map): the reading record is kept by code; ",
+    "the lists are not at zero yet"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

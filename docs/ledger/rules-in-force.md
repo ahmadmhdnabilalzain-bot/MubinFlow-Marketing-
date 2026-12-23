@@ -2045,3 +2045,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   details in the current files.
 - 4zz: Owner, on the two USD 1 stops left in the image source run and the
   texture proof: "Remove the spend stops".
+- 5aa: no due date is moved to a later day by a lead; what cannot be finished
+  without him (hosting, keys, invoice details, approvals) is named to him the
+  same day, in plain words.
+- 5ab: the audit comes before new design work. It is finished when every
+  hand-written code file has been read whole, with a record of the version read
+  (tools/audit-read.mjs), and its findings stand in one plan.

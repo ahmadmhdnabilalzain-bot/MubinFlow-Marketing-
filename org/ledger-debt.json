@@ -778,5 +778,34 @@
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
+ },
+ {
+  "id": "5aa",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "What only the owner can supply for launch is named to him today;",
+   "everything else is finished or shown to him with its reason."
+  ],
+  "files": [
+   "docs/plan/deploy-runbook.md"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5ab",
+  "grade": "partial",
+  "unit": "w-audit-finish",
+  "plan": [
+   "Thirteen workers read the last unread files, each with a record;",
+   "the findings stand in one plan, and the plan is worked off."
+  ],
+  "files": [
+   "docs/briefs/w-audit-finish.md",
+   "tools/audit-read.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-23"
  }
 ]
