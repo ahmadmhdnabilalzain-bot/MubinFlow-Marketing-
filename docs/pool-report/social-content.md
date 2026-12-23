@@ -23,7 +23,7 @@ measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 202 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 203 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 426 KB | 109147 |
-| review | 264 KB | 67545 |
-| plan | 229 KB | 58507 |
-| study | 551 KB | 141038 |
-| all | 222 KB | 56893 |
+| make | 427 KB | 109197 |
+| review | 264 KB | 67595 |
+| plan | 229 KB | 58557 |
+| study | 551 KB | 141088 |
+| all | 222 KB | 56943 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 422276 | 105569 |
+| stable door prefix (cached) | 422476 | 105619 |
 | pack list after it | 462 | 116 |
 
 By size, 93.9 per cent of a call is the stable prefix, which a warm call reads

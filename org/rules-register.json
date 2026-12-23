@@ -28650,7 +28650,9 @@
    "check": "code",
    "evidence": [
     "tools/social-positioning.test.mjs",
-    "tools/social-contrast.test.mjs"
+    "tools/social-contrast.test.mjs",
+    "tools/social-buyer-fix.test.mjs",
+    "tools/social-safe.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28674,12 +28676,11 @@
    "applies": [
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Onboarding asks who buys and why them; a research step ",
-    "adds the market, with sources; every writer receives it."
+   "check": "code",
+   "evidence": [
+    "tools/review-profile-positioning.test.mjs",
+    "packages/worker-service/tests/social-buyer-wait.test.ts",
+    "packages/host-prod/tests/social-buyer.test.ts"
    ],
    "kinds": "all"
   },

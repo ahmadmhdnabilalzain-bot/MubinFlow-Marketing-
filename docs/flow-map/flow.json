@@ -8476,7 +8476,7 @@
       "id": "media-generation",
       "path": "skills/media-generation",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 0,
         "frameworks": 0,

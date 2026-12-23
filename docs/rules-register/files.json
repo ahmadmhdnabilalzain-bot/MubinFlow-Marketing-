@@ -34870,7 +34870,7 @@
   },
   {
    "id": "packages/runner/src/social-agents.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "* plan.mjs refuses what it cannot make, in words, before ",
@@ -41549,6 +41549,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/social-buyer-wait.test.ts",
     "packages/worker-service/tests/social-month-kit.ts"
    ]
   },
