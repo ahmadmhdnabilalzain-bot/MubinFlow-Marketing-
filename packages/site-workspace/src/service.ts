@@ -19,6 +19,7 @@ import {
   DEFAULT_IMPORTS, JOB_SECONDS, WORKSPACE_LIMITS, type TaskLimits,
 } from "./limits";
 import { lookBeforeBuild, record, shaOf } from "./look";
+import { missingFor } from "./needs";
 import { packSite, type PackReply } from "./pack-preview";
 import type { PreviewStore } from "./previews";
 import { tail, type BuildRunner } from "./runner";
@@ -179,7 +180,10 @@ export class SiteWorkspace {
     record(path.dirname(tree.root), got.copied.map((p) =>
       shaOf(readFileSync(path.join(tree.root, p)))),
     { from, to: to?.replace(/\/+$/, "") ?? "" });
-    return { ...got, held: tree.usage() };
+    const needs = missingFor(tree.root,
+      { from, to: to?.replace(/\/+$/, "") ?? "" });
+    return { ...got, ...(needs.length ? { needs } : {}),
+      held: tree.usage() };
   }
 
   private async job(c: Ctx, tree: WorkspaceTree,
