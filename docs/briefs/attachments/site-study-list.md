@@ -48,6 +48,34 @@ seen" (why, and what was used instead). An empty point is not a study.
 Numbers are measured on the recording or the frames, not guessed. Times
 come from the recording's clock, colours from its pixels.
 
+## How deep
+
+The test: a director, a 3D artist and a developer who have never seen the
+site could each make work of the same class from the study alone. The
+first studies told WHAT is there; they must also tell HOW it behaves.
+
+- **Shot list**: one block for each chapter: first frame and last frame;
+  what the camera does (moves in, turns, drops, follows) and from which
+  side; seconds at a reader's scroll; whether it eases, lags or snaps and
+  how long it settles after the hand stops; what moves by itself; when
+  the words come and go against the picture; the kept frames' names.
+  "A ship flies past" is a caption, not a shot.
+- **Seconds** are counted on the recording's frames for the loader, every
+  page change, the menu opening and closing, a hover, a reveal of words.
+  "Fast", "smooth" and "soft" stand only beside a number.
+- **Light and material**: where the light comes from, warm or cold, hard
+  or soft, how bright the rim, how rough or clear the surface, what is
+  sharp and what is blurred.
+- **Buttons and small reactions**: a short table: at rest, hover,
+  pressed, open or done; what changes, how much, in how long.
+- **Page kinds**: each is visited. "Not seen: the other pages" sends the
+  study back. The same for the tablet look and the not-found page.
+- **For our agents** also holds the recipe: how a scene of this class is
+  made (models, picture or film sources, particles, shader effects,
+  scroll control, sound), what the client must supply, and which part our
+  own makers cannot do yet. The last goes in your report, not the file.
+- Estimates are marked as such and are the exception.
+
 ## Kept for good
 
 - The recordings (desktop and phone, whole visit) and full-size frames
