@@ -175,3 +175,17 @@ cfc4705cb601 packages/site-runtime/src/fx/lanyard/index.test.ts
 788481059d1f packages/site-runtime/src/fx/live-cursors/live-cursors.test.ts
 88aaa353a1da packages/site-runtime/src/fx/micro-tactile/live.test.ts
 2a16b686d718 packages/site-runtime/src/fx/micro-tactile/logic.test.ts
+6dd99a000a67 packages/site-runtime/src/fx/micro-tactile/micro-tactile.browser.test.ts
+ef32b3ae8ac0 packages/site-runtime/src/fx/nav-fx/nav-fx.browser.test.ts
+200380d2041d packages/site-runtime/src/fx/nav-fx/nav-fx.test.ts
+dc0685794315 packages/site-runtime/src/fx/paper-fx/cleanup.test.ts
+2c5266507358 packages/site-runtime/src/fx/paper-fx/flap.test.ts
+16cfa4f05e82 packages/site-runtime/src/fx/paper-fx/flip.test.ts
+257d23e14f23 packages/site-runtime/src/fx/paper-fx/paper-fx.browser.test.ts
+bdad2b25cee4 packages/site-runtime/src/fx/paper-fx/peel.test.ts
+d7dbda2be80f packages/site-runtime/src/fx/paper-fx/tear.test.ts
+2c764cfad7de packages/site-runtime/src/fx/path-scrub/beam.browser.test.ts
+87b184b598de packages/site-runtime/src/fx/path-scrub/spec.test.ts
+1480450dac3f packages/site-runtime/src/fx/review-capc-ui/cam-cursor.browser.test.ts
+73130af76d8f packages/site-runtime/src/fx/review-capc-ui/ui.browser.test.ts
+0f818305ba54 packages/site-runtime/src/fx/review-capc-ui/units.test.ts
