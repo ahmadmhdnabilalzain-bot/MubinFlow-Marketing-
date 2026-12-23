@@ -72,7 +72,7 @@ export function batchCost(price: ModelPrice, u: Json): number {
 
 /** The request's name in the batch, one for each run and request. */
 const customOf = (key: string) => `s-${createHash("sha256").update(key)
-  .digest("hex").slice(0, 40)}`;
+  .digest("base64url")}`;
 
 /** The batch already sent for the request, or nothing when none was. */
 async function sentOf(e: BatchEnv, r: SessionRequest, key: string):
