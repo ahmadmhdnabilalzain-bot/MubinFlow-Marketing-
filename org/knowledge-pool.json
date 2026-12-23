@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2794,
-   "bytes": 14956090
+   "bytes": 14955933
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42647,10 +42647,10 @@
       ],
       "hubtown.md": [
        "Hubtown",
-       "page, a drawn city map of its projects, and ord...",
-       "48dea68db37060aa",
+       "drawn city map of its projects, and ordinary co...",
+       "6f5d34d1ebff759d",
        "studies",
-       16936
+       16892
       ],
       "igloo-inc.md": [
        "Igloo Inc.",
@@ -42662,9 +42662,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "bcbc36f745288f97",
+       "b3d2dec8adca6859",
        "studies",
-       16473
+       16467
       ],
       "into-the-storm.md": [
        "Into the Storm",
@@ -42703,10 +42703,10 @@
       ],
       "landonorris.md": [
        "Lando Norris",
-       "3D helmet, three inner pages and a store elsewhere",
-       "2ba9da0b6a0e1c92",
+       "helmet, three inner pages and a store elsewhere",
+       "297e5e9410b4f06c",
        "studies",
-       17188
+       17142
       ],
       "lexis-world.md": [
        "Lexi's World",
@@ -42843,10 +42843,10 @@
       ],
       "sea-shepherd-no-fishing-net.md": [
        "Sea Shepherd, no-fishing.net",
-       "address now shows only the studio's home page,...",
-       "c9d6171a25b78ff4",
+       "shows only the studio's home page, so the credi...",
+       "f124ff7dffba6a72",
        "studies",
-       13626
+       13565
       ],
       "shaky.md": [
        "Shaky Lab",

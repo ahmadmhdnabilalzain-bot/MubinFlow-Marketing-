@@ -23,7 +23,7 @@ token is counted as four characters unless a line says it was measured.
   own; research is async, bounded and remembered; bookkeeping never stops a
   call
 
-Ingest journal: 727 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 731 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
@@ -34,7 +34,7 @@ Ingest journal: 727 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | rules | 32 | 283 KB |
 | craft | 1738 | 11046 KB |
 | taste | 96 | 311 KB |
-| studies | 2794 | 14606 KB |
+| studies | 2794 | 14605 KB |
 | review-bar | 245 | 1297 KB |
 | order-steps | 61 | 400 KB |
 

@@ -16,7 +16,6 @@ means both language pages were seen; the scroll video is of the English page.
 Round 58 added three UAE government sites; round 59 added two more.
 
 ## Pieces
-
 | Piece | Kind | Seen |
 |---|---|---|
 | [Igloo Inc.](igloo-inc.md) | holding company world | D P V, live |
@@ -102,7 +101,6 @@ Round 58 added three UAE government sites; round 59 added two more.
 | [Animal Futures](rspca-animal-futures.md) | charity game | D P V |
 
 ## Ten patterns that separate the top from the average
-
 1. **One idea, acted out.** The top pieces can be told in a sentence and the
    page performs that sentence: a forge, a counter to 100, a colour you pick,
    a document edited by agents. The average lists features.
@@ -154,7 +152,6 @@ Round 58 added three UAE government sites; round 59 added two more.
    rasa-mantle, varazdin-novogradnja, atlas-motion.
 
 ## Gulf and Arabic pieces
-
 Sites of UAE businesses, each seen in English and Arabic except
 where the table says otherwise. They are commercial sites doing a job, not
 award entries, and are judged as such: two are kept as plain contrast
@@ -209,7 +206,6 @@ inside a physical window (nether), one contrasting word per line
 colors-la-garriga).
 
 ## Gulf government services
-
 Three UAE government and semi-government sites, added in round 58 and
 captured on 2026-12-11. They are judged as service sites: can a person
 find and finish a task, do the two languages share one system, and where
@@ -242,7 +238,6 @@ Faults seen, each a check for our own service pages:
   (gulf-dmcc).
 
 ## Not studied
-
 Captured pictures were required for a study. These were attempted and are not
 studied:
 
@@ -291,7 +286,6 @@ experiences were judged at the door; slow software rendering leaves the
 heaviest 3D scenes under-represented; phones show layout, not touch.
 
 ## Choosing
-
 - A site people must complete a task on (hospital, authority, bank):
   the Gulf studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D showpieces.
 - A brand that sells on atmosphere: Kvart, Sail Racing, Estheet, with
