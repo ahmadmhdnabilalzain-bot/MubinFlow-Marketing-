@@ -20,6 +20,7 @@ import type {
 import type { SentPost } from "./schedule-core";
 import { rulesOf } from "./silence";
 import type { UnitGate } from "./spend-gate";
+import type { ServicePorts } from "./types";
 import type { SocialRecord } from "./social-order-types";
 
 export const ORDERS = "schedule-order-config";
@@ -55,6 +56,8 @@ export interface ScheduleDoors {
   /** The run budget's own gate: `spendGates(store, now).unit`. The
    * queue worker asks the same one before a unit that spends. */
   maySpend: UnitGate;
+  /** The client's settings, where the silence window they chose is. */
+  ports?: ServicePorts;
   /** Told of each send that succeeded (the store's `post` record). */
   posted?(x: SentPost): Promise<void>;
   enqueue(u: NewUnit): Promise<unknown>;
@@ -215,7 +218,7 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
       && !x.value.closed).map((x) => x.key.slice(client.length + 1)),
     config: async (client, order): Promise<ScheduleConfig> => {
       const r = await need(client, order);
-      const rules = await rulesOf(d.records, client);
+      const rules = await rulesOf(d.records, client, d.ports);
       const sr = await d.records.get<SocialRecord>("social-order",
         keyOf(client, r.contentOrder));
       const shut = r.closed === true || sr?.closed === true;

@@ -98,8 +98,8 @@ describe("with no plan, only the closure starts", () => {
     const out = entries.find((e) => e.inProduct && triggered(e.id)
       && !closure.has(e.id) && FULL.includes(marketingServiceOf(e.id) as never)
       && rowOf(e.id)!.needs.length === 0)?.id;
-    if (!out) return;
-    const r = marketingNextSteps([], f({ triggers: [{ artifact: out,
+    expect(out).toBeDefined();
+    const r = marketingNextSteps([], f({ triggers: [{ artifact: out!,
       key: "k", period: PERIOD, from: { event: "client-request" } }] }));
     expect(r.ok && r.steps.some((s) => s.artifact === out)).toBe(false);
   });
