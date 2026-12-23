@@ -6,7 +6,7 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 11:02Z (read this before the rest)
+## 23 December, 11:13Z (read this before the rest)
 
 The owner's order of work today (5aa, 5ab): FIRST finish the audit and
 give him one plan of all fixes and upgrades; then everything else, the
@@ -20,10 +20,11 @@ whole app ready for customers. He stays awake; no due date is moved.
 - Fixes, brief docs/briefs/w-wave1.md, branches claude/w-wave1-*. Each
   is read by the lead, reviewed by an independent worker, tested in a
   side copy, then joined. Joined: reach part 1, screens, forms (its
-  second round still to come). Under test: small-faults. Points sent
-  back: posts, paid-work, forms, silence, renders, commerce, reach,
-  launch. Under review: motion. Near the end: site-build, road, proofs.
-- Round two social (claude/w-round2-social): under test and review.
+  second round still to come). Under test: site-build (also under
+  review), renders cc3891f106. Read, review to come: road, proofs,
+  launch. Second round after a review, not joined: posts, paid-work,
+  forms, silence, renders, commerce, reach, motion, small-faults,
+  and round two social (claude/w-round2-social).
 - Pool search to the 85 bar: claude/w-recall, second free search model
   built, being measured. Exam case web-03 is red until then.
 - Pull request 67: red for the exam case above, the road walk's dates
@@ -34,21 +35,20 @@ whole app ready for customers. He stays awake; no due date is moved.
 - Next, once the fixes are in: one whole order for each service by the
   real agents, brief docs/briefs/w-whole-order.md (five lanes).
 - The app's look (4wx, claude/w-app-visuals): the real run for three
-  directions goes in the lead's side copy; the owner picks A, B or C.
+  directions goes in the lead's side copy (A made, B being made); the
+  owner picks A, B or C.
   Library lanes (4yk): shader-a runs, the others wait for a place. Both
   due today: tools/ledger-map.test.mjs is red from the 24th if open.
 - With the owner, asked once, no answer yet: prices of the five services;
   the keys for payment, sign-up e-mail, hosting and our agents (secure
   form only); children in client pictures; the price of outside talent;
   an older price page; removing the last money stops.
-- Rule 4ma (half-price batches) is on the debt list: the path stands and
-  is safe over a restart, no step uses it yet.
+- Rule 4ma (half-price batches): the path stands, no step uses it yet.
 - About 19 cloud sessions run at once: a start above that stays pending
   until a finished one is archived, then needs one message.
-- Pool (4zt, 4zx): the code hands every step the guides of its own work;
-  told to the owner at 09:35Z as built, not yet proven on a full order.
-  Still to do: search recall to the 85 bar (4wt), the exam of the six
-  services again, a graded run per pack (4t).
+- Pool (4zt, 4zx): the code hands every step its own guides; not yet
+  proven on a full order. Still to do: search recall to 85 (4wt), the
+  six services' exam again, a graded run per pack (4t).
 - Website: seven pages in both languages are built. NOT ready: words and
   design are judged again with the right guides and what fails is made
   again; the concept he approved stays. Then `website-build` runs through
@@ -69,7 +69,7 @@ whole app ready for customers. He stays awake; no due date is moved.
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T11:02Z (lead)
+Updated: 2026-12-23T11:13Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
