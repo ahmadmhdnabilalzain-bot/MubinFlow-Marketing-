@@ -25,6 +25,8 @@ const page = (headline) => {
     first: { groups: [group('Brokers'), group('Marketing')] } });
   // a seat's own hero air and measure, as the paid system css writes it
   return '<!doctype html><style>body{margin:0;font-family:sans-serif}'
+    + '@font-face{font-family:Inter;src:url(/face.otf)}'
+    + '*{font-family:Inter!important}'
     + '.hero{padding-block:128px}.hero h1{max-inline-size:11ch}'
     + `${css}</style><header style="height:72px"></header>${hero}`;
 };
@@ -32,7 +34,11 @@ const page = (headline) => {
 test('any headline stands in even lines with both buttons on the first '
   + 'screen', async () => {
   let html = '';
+  // one face from the repository: the machine's own fonts differ
+  const face = fs.readFileSync(new URL(
+    '../packages/brand-kit/fonts/Inter-Bold.otf', import.meta.url));
   const server = createServer((q, r) => {
+    if (q.url === '/face.otf') { r.end(face); return; }
     r.writeHead(200, { 'content-type': 'text/html' }).end(html);
   });
   await new Promise((done) => server.listen(0, done));
@@ -44,6 +50,10 @@ test('any headline stands in even lines with both buttons on the first '
       for (const headline of HEADLINES) {
         html = page(headline);
         await tab.goto(`http://127.0.0.1:${server.address().port}/`);
+        assert.ok(await tab.evaluate(async () => {
+          await document.fonts.ready;
+          return [...document.fonts].some((f) => f.status === 'loaded');
+        }), 'the face is loaded');
         const got = await tab.evaluate(() => {
           const h = document.querySelector('h1');
           return { lines: Math.round(h.getBoundingClientRect().height

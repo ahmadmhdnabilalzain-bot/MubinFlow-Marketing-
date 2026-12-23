@@ -27,4 +27,10 @@ runs:
     - name: Point the browser tests at that Chromium
       shell: bash
       run: |
-        echo "MARKETING_SITE_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+        at=$(node -e "console.log(require('playwright').chromium.executablePath())")
+        echo "MARKETING_SITE_CHROMIUM=$at" >> "$GITHUB_ENV"
+        echo "MARKETING_STUDIO_CHROMIUM=$at" >> "$GITHUB_ENV"
+    # the tool tests render through the studio; they use its fonts only,
+    # so eleven jobs do not each ask the picture host for its media
+    - shell: bash
+      run: pnpm --filter @payroll/marketing-studio assets --fonts
