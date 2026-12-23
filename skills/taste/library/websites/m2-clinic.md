@@ -241,5 +241,6 @@ when the tooth happens to face the right way.
 | Other films | rec-198, rec-238, rec-243 at one picture every 2 to 3 s |
 | Corrected | self-running cut, light-line mechanics, icon fill, arrival |
 | Added | prices and not-found pages, weak points |
-| Not rechecked | type sizes, tablet, load time, hover timings at 30 a second |
+| Timed at 30 | arrival, tab change, cut sweep |
+| Not rechecked | type sizes, tablet, load time, hover states |
 | Unseen | sound (track silent), drag and zoom in the main walk, RU pages |

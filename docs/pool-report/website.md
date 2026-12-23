@@ -20,7 +20,7 @@ token is counted as four characters unless a line says it was measured.
 - The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
 
-Ingest journal: 697 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 698 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
