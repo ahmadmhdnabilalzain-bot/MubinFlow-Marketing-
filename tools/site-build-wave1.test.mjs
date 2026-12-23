@@ -14,8 +14,14 @@ import { openGate } from './lib/pre-make.mjs';
 import { paidOnce } from './lib/website-paid.mjs';
 import { productIn } from './lib/site-build/compose.mjs';
 import { offerSchema } from './lib/seo-geo-g-schema.mjs';
+import { renamed } from './lib/site-layer-apply.mjs';
+import { prepareStories, storyFaults }
+  from './lib/site-build/story/file.mjs';
+import { createRequire } from 'node:module';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 
+const sharp = createRequire(new URL('../packages/asset-pipe/package.json',
+  import.meta.url))('sharp');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wave1-'));
 const read = (f) => fs.readFileSync(f, 'utf8');
 
@@ -147,3 +153,29 @@ test('a product page that shows its price says so to the gates', () => {
   assert.equal(productIn(page('Books.'), ctx, 'en', 'x').service.offers,
     undefined);
 });
+
+test('a renamed picture leaves a longer path alone', () => {
+  const r = { from: 'assets/a.png', to: 'assets/b-c-d.png' };
+  const html = '<img src="assets/a.png" srcset="/assets/a.png 1x, '
+    + './assets/a.png 2x"><meta content="https://x.ae/assets/a.png">'
+    + '<img src="old-assets/a.png"><a href="assets/a.png.webp">'
+    + '<img src="/media/assets/a.png">';
+  assert.equal(renamed(html, r, 'https://x.ae'), html
+    .replace('src="assets/a.png"', 'src="assets/b-c-d.png"')
+    .replace('/assets/a.png 1x', '/assets/b-c-d.png 1x')
+    .replace('./assets/a.png', './assets/b-c-d.png')
+    .replace('x.ae/assets/a.png', 'x.ae/assets/b-c-d.png'));
+});
+
+test('a story whose phone twin names a screen shown nowhere else builds',
+  async () => {
+    const dir = tmp();
+    for (const id of ['wide', 'phone']) {
+      await sharp({ create: { width: 40, height: 40, channels: 3,
+        background: '#246' } }).png().toFile(path.join(dir, `${id}.png`));
+    }
+    const s = { dir, product: 'P', small: { wide: 'phone' } };
+    assert.deepEqual(storyFaults([s]), []);
+    const r = await prepareStories(path.join(dir, 'out'), [s]);
+    assert.ok(r.stories.P.pictures.wide.en.onPhone);
+  });
