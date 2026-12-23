@@ -113,18 +113,32 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
     + "cancel was sent; whether money was taken is not known");
 }
 
+/** A read that costs nothing, tried three times: one dropped
+ * connection must not throw away a film already paid for. */
+async function read(c: CallContext, url: string,
+  headers: Record<string, string>): Promise<HttpResponse> {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await c.http({ method: "GET", url, headers });
+      if (i >= 2 || !(r.status === 429 || r.status >= 500)) return r;
+    } catch (e) {
+      if (i >= 2) throw e;
+    }
+    await c.sleep(500 * 2 ** i);
+  }
+}
+
 async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   h: Record<string, string>, a: Addr, join?: QueueJoin) {
   let r: HttpResponse;
-  try { r = await c.http({ method: "GET", url: a.result, headers: h });
-  } catch { return unknownCharge(`${name}: ${a.id} done, result unread`); }
+  try { r = await read(c, a.result, h); } catch { return unknownCharge(`${name}: ${a.id} done, result unread`); }
   const j = json(r);
   const noun = s.noun ?? "film";
   const url = r.status === 200 && j ? s.fileUrl(j) : undefined;
   if (!url || !isHttps(url)) return unknownCharge(`${name} ${
     errorWords(r, c.key)}: the request completed without a ${noun}`);
   let f: HttpResponse;
-  try { f = await c.http({ method: "GET", url, headers: {} }); } catch {
+  try { f = await read(c, url, {}); } catch {
     return unknownCharge(`${name}: ${a.id} made a ${noun} that `
       + "could not be fetched");
   }
@@ -133,9 +147,11 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   const more: Uint8Array[] = [];
   for (const u of (j && s.moreUrls ? s.moreUrls(j) : [])) {
     let g: HttpResponse;
-    try { g = await c.http({ method: "GET", url: u, headers: {} }); }
-    catch { g = { status: 0, headers: {}, body: new Uint8Array() }; }
-    if (!isHttps(u) || g.status !== 200 || g.body.length === 0) {
+    const none = { status: 0, headers: {}, body: new Uint8Array() };
+    // Only an https address is asked for at all.
+    try { g = isHttps(u) ? await read(c, u, {}) : none; }
+    catch { g = none; }
+    if (g.status !== 200 || g.body.length === 0) {
       return unknownCharge(`${name}: ${a.id} made a ${noun} set with a `
         + "file that could not be fetched");
     }
