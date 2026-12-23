@@ -6,7 +6,7 @@ import { spawnClaude } from './claude-spawn.mjs';
 import { claudeUnits } from './prompt-cache.mjs';
 import { estimateSeatUsd } from './seat-cost.mjs';
 import { gatedCommand, usageContext, withUsage } from './usage.mjs';
-import { withKnowledge } from './model-door.mjs';
+import { withKnowledge, withPassages } from './model-door.mjs';
 import { servedAs } from './claude-ask.mjs';
 
 export const READ_MODEL = 'claude-haiku-5-5';
@@ -42,16 +42,17 @@ function run(system, task, ms) {
 }
 
 /** The model's text for one reading task. */
-export async function readerCall({ system, task, seat, service, ms }) {
+export async function readerCall({ system, task, ask, seat, service, ms }) {
   // no job, no paid call: the door would refuse it
   const at = usageContext();
   return withUsage({ ...at, step: STEP, role: seat ?? at.role,
     service: service ?? at.service ?? at.services, actions: [] },
     async () => (await gatedCommand({ provider: 'anthropic',
-      model: READ_MODEL, stepKind: 'make', askStep: STEP,
+      model: READ_MODEL, query: ask, stepKind: 'make', askStep: STEP,
       estimateUsd: (k) => estimateSeatUsd('haiku',
-        withKnowledge(system, k), task, 0) }, async (k) => {
-      const j = await run(withKnowledge(system, k), task, ms);
+        withKnowledge(system, k), withPassages(task, k), 0) }, async (k) => {
+      const j = await run(withKnowledge(system, k), withPassages(task, k),
+        ms);
       const served = Object.keys(j.modelUsage ?? {});
       const model = servedAs(READ_MODEL, served);
       if (!model) throw new Error(`asked for ${READ_MODEL}, got ${served}`);

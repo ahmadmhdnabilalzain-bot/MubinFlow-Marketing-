@@ -83,3 +83,39 @@ and a reviewer given fewer is refused (4vc).
 
 Re-run after merging the integration branch (3 sections changed, both
 indexes topped up): the floor test printed the same held-out numbers.
+
+======== Part two: a small model reads (2026-12-23) ========
+claude-haiku-5-5 through the metered door, step knowledge-search. It
+writes up to three other wordings (one call), their hits widen the list,
+and it orders the first 100 sections (path, heading, 250 characters).
+A bad, late (8 s) or refused answer keeps the free order, counted.
+
+== Chosen on the 161 tuning asks only ==
+                                     R@3   R@5  R@10
+free search                          61.5  68.9  73.3
+reader, 40 sections at 500 chars     69.6  72.7  77.6
+reader, 40 at 900                    71.4  74.5  77.6
+reader, wordings, 100 at 250         73.3  82.0  87.0   chosen
+A second, closer read of the first 16 gave at most 2 more: not kept.
+Right section in the first 100 of the list: 85.1 without wordings,
+91.9 with them. Runs differ by a few points on their own.
+
+== Held-out, scored ONCE with the choice above ==
+                          set 1 (32)          set 2 (53)     both (85)
+                       R@3  R@5  R@10      R@3  R@5  R@10    R@3  R@5  R@10
+free (as shipped)     75.0 81.3 84.4      69.8 79.2 86.8    71.8 80.0 85.9
+with the reader       71.9 75.0 84.4      69.8 81.1 92.5    70.6 78.8 89.4
+Bar: 85 on set 2, top three. NOT REACHED; the floor test stays todo.
+The tuning gain did not carry over to the top three or top five.
+85 searches: all read, none fell back; median 8.3 s, p95 9.4 s (free
+search 3.8 s); USD 2.30, so 0.027 a search. All reader calls of this
+work to here, tuning included: USD 51.30 (spend/2026-12-23.jsonl, job
+INT-knowledge-search). Cause of the cost: the door sends its rules,
+about 150,000 tokens, with every call.
+Decision: the reader is left OFF (SEARCH_READER unset in the image).
+
+After that scoring the call was brought in line with two checks of the
+repository: it is listed as making nothing (org/gen-loop-skip.json) and,
+like every door call, carries the door's passages. Tuning asks with them:
+R@3 67.1, R@5 73.3, R@10 81.4 (from 73.3, 82.0, 87.0). The held-out sets
+were not scored again. Reader spend in total: USD 55.62.

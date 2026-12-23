@@ -200,6 +200,12 @@
  ],
  "notGeneration": [
   {
+   "why": "the search's reading step: orders sections, makes no work",
+   "files": [
+    "tools/lib/search-reader-call.mjs"
+   ]
+  },
+  {
    "why": "reads a client's comments or files; a read",
    "files": [
     "packages/host-prod/src/comment-wiring.ts",

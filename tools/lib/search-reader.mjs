@@ -88,7 +88,7 @@ export async function readHits(ask, hits, o = {}) {
   try {
     if (!cache.has(key)) {
       stats.calls += 1;
-      const text = await late((o.call ?? readerCall)({ ...o, ms, task,
+      const text = await late((o.call ?? readerCall)({ ...o, ask, ms, task,
         system: ORDER_SYSTEM }), ms);
       cache.set(key, parseIds(text, head.length));
     }
@@ -128,7 +128,7 @@ export async function expandAsk(ask, o = {}) {
   const ms = o.ms ?? TIMEOUT_MS;
   try {
     if (!cache.has(key)) {
-      const text = await late((o.call ?? readerCall)({ ...o, ms, task,
+      const text = await late((o.call ?? readerCall)({ ...o, ask, ms, task,
         system: EXPAND_SYSTEM }), ms);
       const list = jsonOf(text).queries.filter((q) => typeof q === 'string'
         && q.trim()).slice(0, 3).map((q) => q.slice(0, 200));
