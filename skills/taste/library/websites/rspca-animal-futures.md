@@ -8,13 +8,16 @@
 - Sector: climate, sustainability and non-profit
 
 Times are from the recording's clock. Store folder
-`rspca-animal-futures/`: `-desktop.mp4` (A), `-phone.mp4` (P).
+`rspca-animal-futures/`: `-desktop.mp4` (A), `-phone.mp4` (P),
+`-return-desktop.mp4` (B), `-return-tablet.mp4`.
 
 ## 1. Page list
 
-No page reloads. Intro text, title, companion choice, a lobby of five
-worlds, a world view, quiz cards. Buttons for share, card collection
-and settings.
+No page reloads. Intro, title, companion choice, lobby of five worlds,
+world view, three topic panels per world (Farm, Pet, Wildlife), quiz,
+"well done", reward cards, card dashboard, share screen, settings. A
+missing address shows the server's bare "Not Found" text: no designed
+not-found page. Companion choice can be skipped.
 
 ## 2. Arrival
 
@@ -55,6 +58,16 @@ about 1.5 s). Then the pins pop in and a round blue hold button grows.
 
 **Quiz (P 54 on).** The blue hold button grows to fill the screen;
 question, then answer cards.
+
+**Panels (B about 2:57).** The island grows to fill the screen with
+sky and mountains, and a white sheet covers the right third: icon,
+large title, bold lead, body text with linked news stories, arrows to
+the other two topics, the hold button at its foot.
+
+**Healing (B 3:39 to 3:44).** After "continue" the dry ground turns
+green in patches and growth climbs the tower, while cow, dog and fox
+rise at the sides; then "well done", two sentences and a sign-up
+address.
 
 ## 4. Models and scenes
 
@@ -107,9 +120,11 @@ text right third.
 
 ## 9. Menu and moving about
 
-No menu. Arrows and dots move between worlds; "back to lobby" with
-arrows in a world. A speech bubble from the companion gives tips and
-closes on a cross.
+No menu. Arrows and dots move between worlds; "back to lobby" in a
+world. Top right: share (orange), cards and settings (blue). Settings
+is a small white card with two switches, sounds and low graphics. The
+card dashboard slides up as a bottom sheet with locked slots per world
+and "close dashboard".
 
 ## 10. Page changes
 
@@ -140,10 +155,11 @@ Cursor: system arrow, hand on clickable things.
 
 ## 12. Play
 
-Choose a companion, move between worlds, open hotspots (Farm, Pet,
-Wildlife, each with "% explored"), hold to heal, answer a question with
-two or three cards. The companion has a happiness bar; counts show
-worlds helped (of 5) and cards collected (of 16).
+Choose a companion, move between worlds, open three topics, hold to
+heal (3 s press was enough), pick one of three answers, press
+continue. The reward is three cards turned over one by one: a climate
+figure, the world card and a wildlife figure. Counters rise: cards
+3 of 15, happiness 2 to 16 of 100.
 
 ## 13. Pictures and film
 
@@ -164,8 +180,10 @@ sentence. Questions are plain and answers are full sentences.
 
 ## 16. How it sells
 
-The offer is taking part; the reward is cards and a healed world.
-Share is always on screen. No donation or sign-up step was met.
+The offer is taking part. After a healed world: a written sign-up
+address (not a button), "share your progress" and "keep exploring".
+Share shows the card, "copy card link" and two network buttons. No
+donation step was met.
 
 ## 17. Phone
 
@@ -176,6 +194,9 @@ bar with the companion and the two counts. World view: scene on top,
 covers the lower screen with "tap to continue". Quiz cards scroll
 sideways. No cookie box appeared.
 
+Tablet (1024 by 1366): only the title was looked at; same centred
+column, larger, on the cloud sky.
+
 ## 18. Speed
 
 First picture 1.3 s; load 3.5 to 4.4 s. 15.3 MB desktop, 10.2 MB
@@ -184,9 +205,9 @@ phone. The page is one screen high.
 ## 19. The owner's words
 
 "A World Flip transition morphing a 3D ecosystem between thriving and
-climate-impacted": the flip is there, between the five worlds: the
-island turns over and another future is on its back. It swaps whole
-models; it does not morph one into another.
+climate-impacted": both halves exist. Between worlds the island flips
+over to another future. Healing a world changes the same island:
+ground greens and growth appears. We healed one (Eco Carnage).
 
 ## 20. Why it feels expensive
 
@@ -195,6 +216,8 @@ models; it does not morph one into another.
 3. Screen colour follows the world.
 4. A companion who speaks and reacts.
 5. One type and button system from first screen to quiz.
+
+6. The healed island: the answer is seen on the world itself.
 
 A cheaper version: five cards with an illustration and a quiz form.
 
@@ -211,6 +234,3 @@ question each, one action at the end. Recipe: low-poly slabs on a flat
 ground, one camera, a roll to swap them, masked letter reveals, quiz
 data in a list. The client supplies the facts, choices and the action.
 No scene here is to be copied.
-
-Still to be seen: settings, cards, share, quiz results, not-found,
-tablet.

@@ -16,9 +16,12 @@ around it.
 
 ## 1. Page list
 
-Home, Products (filters and grid), a product page (Disc marker), About,
-Sustainability, Journal, search, legal. Seen: home, products, one product.
-Not opened: About, Sustainability, Journal, search, legal, not-found.
+Home, Products, a product page, About, Sustainability, Journal,
+not-found. All opened. Journal is a filtered list of articles with
+large photographs. The not-found page is designed: a line saying that
+getting lost in nature is a feature, a button home, and a rendered
+signpost reading 404 on a mossy rock. Search opens a field in the
+header; nothing was typed. Legal pages were not opened.
 
 ## 2. Arrival
 
@@ -114,7 +117,11 @@ catalogue; two large in-use photographs under each product.
 
 ## 14. Sound
 
-None seen or offered. The sound report shows no control; not judged further.
+Not silent, unlike our first note. A quiet bed (about -44 dB mean)
+plays on About and Sustainability and stops on Journal; on a second
+load of Sustainability it came back after a press. No switch was
+noticed. Read from the spectrum, not heard: steady tones with a
+repeating chirp pattern, as of an outdoor ambience.
 
 ## 15. Words
 
@@ -136,7 +143,8 @@ with the claim, a full-width button and the catalogue card. A yellow round
 cookie button bottom left. Products and product page were not filmed on the
 phone. 60 frames a second on the test machine.
 
-Tablet: not looked at.
+Tablet (1024 by 1366): home only; same floating pictures and
+sentence, pill menu as on phone.
 
 ## 18. Speed
 
@@ -149,9 +157,23 @@ First picture 1.1 s desktop, 0.5 s phone; load 3.2 s and 2.5 s (computed).
 
 ## 19. The owner's words
 
-"Tactile 3D material cubes with PBR shaders to inspect recycled laminates
-under shifting light." Not found on home, products or one product page. The
-products are still renders, turned a little by scroll.
+"Tactile 3D material cubes with PBR shaders to inspect recycled
+laminates under shifting light": found, on Sustainability. A textured
+cube of recycled plastic with a round wood-toned insert bearing the
+pressed name turns slowly in three dimensions inside a thin ring with
+three material swatches (recycled plastic, HPL, steel); shading moves
+across its faces as it turns. It also tipped under a drag. Our clicks
+on the swatches and names did not change the material; an arc round
+the ring grows with scrolling, which may be what changes it. Not
+confirmed.
+
+Other things the first visit missed: About opens on a large wordmark
+with a 3D sculpture of the emblem in snow and dry grass and an owl in
+flight, then a sentence held still while framed photographs pass it,
+a timeline of years on yellow and a three-step design, build, install
+panel. Sustainability is deep green with pale yellow line drawings of
+the products that enlarge as one scrolls, then photographs, a quote,
+and the cube.
 
 ## 20. Why it feels expensive
 
@@ -176,5 +198,4 @@ about 19 MB on first load.
 - Recipe: product renders or cut-outs, a filter grid, drifting thumbnails in
   CSS, photo wipes. The client supplies photos, drawings and specs.
 
-Missing before this is complete: About, Sustainability, Journal, search,
-legal, not-found, tablet, phone product pages, hover on cards' dots.
+Still unseen: legal pages, search results, the material switch.
