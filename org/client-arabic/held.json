@@ -9,6 +9,9 @@
  ],
  "lines": {
   "site-forms": {
+   "digest": [
+    "{count} more enquiries from your website form"
+   ],
    "card": [
     "Please do not send a card number here. Remove it ",
     "and send again. We never ask for card details."
