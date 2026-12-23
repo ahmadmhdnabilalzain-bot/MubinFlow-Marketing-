@@ -193,8 +193,8 @@ memory" is the only action it asks of the visitor.
 - Room titles wrap to two lines with a small number; side arrows; point
   scene thinner and less readable than on desktop (the house does not
   resolve).
-- Menu: full screen, cross top left, names slide in left to right (41.8 to
-  42.2 s), Polski, accessibility icon, Instagram, two legal links.
+- Menu: full screen, cross top left, names slide in left to right (41.7 to
+  42.4 s), Polski, accessibility icon, Instagram, two legal links.
 
 ## 18. Speed
 
@@ -246,7 +246,7 @@ Labyrinth; tablet; frames per second; whether any sound control exists.
 | --- | --- |
 | Date | 2026-12-23 |
 | Desktop sheets | 64 made, 64 opened |
-| Phone sheets | 10 made, 10 opened (read in halves) |
+| Phone sheets | 10 made, read as 21 halves |
 | Second recording | 4 sheets at one picture a second, all opened |
 | Close-ups | gate, menu, row, lightbox, cross, logo, flip at 30 a second |
 | Corrected | marker count, times, flip, lightbox, colours, type, idle |
@@ -254,7 +254,9 @@ Labyrinth; tablet; frames per second; whether any sound control exists.
 
 ## Where this stands
 
-- Sheets seen of made: desktop 64 of 64, phone 10 of 10, second
-  recording 4 of 4 (one a second).
+- `tools/sheets-seen.mjs`: desktop walk 65 of 65, phone walk 21 of 21
+  (sheets and sound picture; the phone sheets read as halves). Twelve
+  phone halves first failed to reach the checker and were opened again.
+  Second recording 4 of 4 (one a second).
 - Open: "Still to be seen on a visit" above; no return visit was made.
 - Next: one return visit, then the table and the `studied` mark.

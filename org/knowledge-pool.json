@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2778,
-   "bytes": 14841020
+   "bytes": 14841166
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42746,9 +42746,9 @@
       "pendereckis-garden.md": [
        "Penderecki's Garden",
        "Times are seconds in the desktop recording (172...",
-       "f69038afea296d9c",
+       "80ec47902aef7f7a",
        "studies",
-       12230
+       12376
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
