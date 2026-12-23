@@ -170,8 +170,8 @@ test('4af: no tracked file is a secret file, and git ignores them', () => {
 test('4af: the key-pattern scan is part of the tool tests', () => {
   assert.ok(fs.existsSync('tools/secret-scan.test.mjs'));
   const { scripts } = JSON.parse(read('package.json'));
-  assert.match(scripts['test:tools'], /tools:node -- tools\/\*\.test\.mjs$/);
-  assert.match(scripts['tools:node'], /node --import tsx --test$/);
+  assert.match(scripts['test:tools'],
+    /--tsx node --test tools\/\*\.test\.mjs$/);
 });
 
 // ---- 4cc: every agent has a senior bar: a list of capabilities.
