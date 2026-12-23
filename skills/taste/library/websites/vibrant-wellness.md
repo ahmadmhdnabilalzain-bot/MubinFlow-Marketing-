@@ -8,10 +8,13 @@
 - Source: the owner's reference list (rule 5af); made by Noomo Agency
 - Seen: 2026-12-23, live, RTX 4090; desktop page recorded at 2560 x 1440,
   60 frames a second; tablet 768 x 1024; phone 390 x 844
-- Store: kept vibrant-wellness (rec-001-desktop.mp4, rec-040-phone.mp4,
-  frames-vibrant-wellness.zip, files.md)
+- Store: kept vibrant-wellness (desktop-walk.mp4, phone-walk.mp4,
+  rec-001-desktop.mp4, rec-040-phone.mp4, frames-vibrant-wellness.zip,
+  files.md)
 
 Frame names below: frame-001-desktop-NNNN is the frame at (NNNN-1) x 4 s.
+Times marked "main walk" are from desktop-walk.mp4; others are from
+rec-001-desktop.mp4.
 
 ## 1. Page list
 
@@ -22,24 +25,24 @@ One application, no separate pages, menu or footer. Its states, all seen:
 - seven system views: Neurology, Cardiovascular, Toxins, Gut, Hormones,
   Genetics, Longevity;
 - test detail (opened Gut Zoomer: two case patterns and a test overview);
-- not-found: an unknown address gives the framework's default white page,
-  "404 - Page not found" and "Go back home".
+- not-found: an unknown address gives a plain white page, "404", "Page not
+  found" with the address (the line is printed twice) and "Go back home".
 
 Not on this site: home/list/item pages, about, contact, buying, legal.
 
 ## 2. Arrival
 
-Times from the recording; the page was asked for at about 1 s.
-
-- 2.0 s: white screen, soft blue disc, the company's molecule mark.
-- 3.0 to 8.75 s: a small white square holds a ring of thin arcs; a blue
-  diamond glow breathes round it (about 6 s of loading).
-- 8.75 s: fades to the pastel sky in under 0.25 s.
-- 9.5 to 10.25 s: the glass figure forms out of glassy blobs.
-- 10.25 to 10.75 s: the headline types in left to right; then the toggle
-  and the start button.
-- One can act about 9 s after the first picture. A start button gates the
-  content.
+- A soft blue disc on white with the molecule mark, rings pulsing outward.
+  On a first load a small white square with a ring of thin arcs sits on it
+  (rec-001, about 3 to 8 s); the main walk and the phone did not show it.
+- Loading took about 7 s in rec-001 and about 5 s in the main and phone
+  walks.
+- The glass figure forms out of liquid blobs in about 0.6 s (main walk 6.9
+  to 7.4 s).
+- Then the headline's letters rise into place from a mask, left to right,
+  line by line (about 1 s); the four proof points slide in one after
+  another; the toggle drops in and the start button rises.
+- A start button gates the content. Pressing it also turns sound on.
 
 ## 3. Shot list
 
@@ -50,17 +53,19 @@ text inside a panel, so scroll share does not apply.
    shoulders, centred, about 40% of the width. The head turns after the
    pointer with a soft lag; slow drifting bubbles. Words sit still. Holds
    as long as the visitor likes.
-2. Pull back (after Start). Pressed at about 53.5 s; the camera holds about
-   2.8 s, then pulls back over about 1 s to the hips (56.3 to 57.3 s). The
-   headline leaves, seven pulsing dots and the category panel arrive with
-   it, and organs glow red inside the glass for under a second.
-   First -0015, last -0025.
+2. Pull back (after Start). The button's letters roll on hover and a ring
+   marks it. The camera pulls back to the hips in 0.5 to 1 s (main walk
+   113.3 to 113.8 s). The headline leaves, seven pulsing dots, the category
+   panel and the logo (top right) arrive with it, and the organs show red
+   inside the glass for under a second. A 2.8 s wait seen in rec-001 is most
+   likely the pointer resting before the click; the click itself cannot be
+   timed from the frames. First -0015, last -0025.
 3. Zoom into an area (Gut). The panel fades at 100.5 s; by 101.0 s the
    camera is close on the organs, labels by 101.25 s. About 0.5 s, so it
    reads as a fast push, not a flight. First -0026, last -0030.
-4. Test detail. After the press the label turns solid blue; about 2.4 s
-   later the panel swaps in within 0.25 s while the organs slide to the
-   right half. First -0031, last -0059.
+4. Test detail. On hover the label turns solid blue with a chevron; after
+   the press the panel swaps in within about 0.25 s while the organs slide
+   to the right half. First -0031, last -0059.
 5. Next area (arrow). 261.4 to 262.2 s: the organs dissolve into the next
    system, the camera re-frames (0.8 s), label by 262.6 s.
 6. Longevity. The camera moves through the glass into one large cell that
@@ -75,15 +80,18 @@ text inside a panel, so scroll share does not apply.
   illustration level: folds and lobes modelled, no photographic texture.
 - Lit softly from the front and above; organs are warm (red, pink) inside
   a cool shell.
-- Moving alone: head sway, bubbles, sky gradient, cell membrane, hotspot
-  pulses.
+- Moving alone: head sway, bubbles, sky gradient, hotspot pulses, and a
+  heartbeat in the zoomed views: heart, gut and cell deepen and lighten in
+  colour about every 2 s. The body's tint drifts between blue and pink with
+  the sky.
 
 ## 5. Materials, light, effects
 
 - Skin: clear glass with blue-pink pearly highlights and a bright thin rim;
   what is behind shows faintly. No hard shadow.
 - Organs: opaque, matte to satin, soft light inside (they read as lit from
-  within when hovered).
+  within when hovered). Choosing the other sex re-forms the figure out of
+  glassy blobs in about 1 s.
 - Background: a slow, large, soft two-colour cloud gradient; round bokeh
   discs drift. No fog, grain, metal or water.
 - Two thin crosshair lines follow the pointer across the whole screen.
@@ -102,16 +110,16 @@ small capital labels (toggle, sound, "Explore categories", badge notes).
 At 1920 wide (estimate from the 1280 look): intro headline about 78 px in
 two lines, light weight, white; proof points about 20 px; detail headline
 about 44 px, semibold, dark; body about 17 px; biomarker notes about 12 px
-capitals, hard to read. Letters arrive left to right on the intro.
+capitals, hard to read. Intro letters rise into place from a mask.
 
 ## 8. Layout
 
 Model centred on every state. Intro: logo and headline left third, four
 proof points right, toggle top centre, button bottom centre, sound bottom
 left, studio credit bottom right. Overview: a panel 18% wide on the right.
-System view: back button top left, one bar at the bottom (area name left,
-arrows right). Detail: a translucent card over the left 55%, model right,
-tab pill on top. Much empty sky around the figure.
+System view: back button top left, logo top right, one bar at the bottom
+(area name left, arrows right). Detail: a translucent card over the left
+55%, model right, tab pill on top. Much empty sky around the figure.
 
 ## 9. Menu and moving about
 
@@ -132,12 +140,12 @@ from the left and fade; the panel fades to the right.
 
 | Control | At rest | Hover | Pressed or on |
 |---|---|---|---|
-| Start | white pill, blue text | soft ring | camera leaves |
+| Start | white pill, blue text | ring, letters roll | sound starts |
 | Female/Male | pill, one side blue | hand cursor | other side blue |
 | Sound | icon, "Sound off" | hand cursor | "Sound on", bars move |
 | Body dot | ring pulsing | organs glow | view opens |
 | Category row | glass, dark text | white, blue, glow | zoom |
-| Organ label | white pill, dot | hand cursor | solid blue |
+| Organ label | white pill, dot | solid blue, chevron | view opens |
 | Arrows | white round squares | name of next | next area |
 | Case tabs | text | hand cursor | blue pill |
 
@@ -145,7 +153,8 @@ System cursor (arrow, hand); no custom cursor apart from the crosshair.
 
 ## 12. Play
 
-- Choose female or male: the figure swaps within a second.
+- Choose female or male: the figure re-forms within about a second, and
+  the Hormones row's icon changes to match.
 - Hover a row or dot: its organs light.
 - Intro: the head follows the pointer.
 - A 400 px drag across the body did not turn it (one try).
@@ -161,10 +170,14 @@ be seen. A QR code offers a sample report.
 
 ## 14. Sound
 
-Off by default; switch bottom left, also on tablet. Once on, a quiet looping
-track plays (repeats about every 199 s, mean -31 dB on the recording).
-Character: could not be judged; the watcher reported no sound. Effects for
-clicks or hovers could not be told apart from the track. No voice heard.
+The intro reads "Sound off" and is silent, but pressing Start Experience
+switches sound on: the label changes to "Sound on" and audio begins (main
+walk 113.9 s; phone walk about 21 s; tablet label too). The switch is bottom
+left on desktop and tablet. The phone has none on any screen seen, so a
+phone visitor cannot turn it off there. A quiet looping track (repeats about
+every 199 s, mean about -32 to -37 dB on the recordings). Character: could
+not be judged. Click or hover effects could not be told apart from the
+track. No voice heard.
 
 ## 15. Words
 
@@ -184,10 +197,11 @@ QR code to a sample report (not scanned). Nothing was sent.
 ## 17. Phone
 
 - Intro: face fills the top, logo and headline below, large Start button in
-  thumb reach; proof points and sound switch dropped.
+  thumb reach; proof points and sound switch dropped (sound still starts).
 - Overview: bigger dots; the list is a bottom drawer ("Explore categories")
   that opens to seven large rows.
-- System view: organs full width, one bar at the bottom with arrows.
+- System view: organs full width, labels under their dots, one bar at the
+  bottom with the area name between two arrows.
 - Detail: full-width sheet over the model, film inline, tab bar fixed at the
   bottom; body text about 16 px.
 - 60 frames a second. Tablet: the phone composition, larger, with the sound
@@ -195,10 +209,10 @@ QR code to a sample report (not scanned). Nothing was sent.
 
 ## 18. Speed
 
-First picture about 1 s after the request, ready about 9 to 10 s after it
-(mostly the loader). 60 frames a second at rest on desktop, tablet and phone
-(RTX 4090). Heaviest moment not measured apart; no stall seen. Download size
-not measured.
+First picture about 1 s after the request, ready about 5 to 10 s after it
+(mostly the loader; shorter on the later walks). 60 frames a second at rest
+on desktop, tablet and phone (RTX 4090). Heaviest moment not measured apart;
+no stall seen. Download size not measured.
 
 ## 19. The owner's words
 
@@ -215,6 +229,9 @@ not measured.
 3. Hover previews the answer inside the object before the click.
 4. A calm moving sky instead of flat white.
 5. Science written as a patient story with numbers.
+Weak points: sound starts without being asked for and cannot be stopped on
+the phone; no contact or next step; long clinical text in small type.
+
 A cheaper version would use an icon grid over a stock body picture and list
 the tests in a table.
 
@@ -234,3 +251,24 @@ the tests in a table.
   every state, a readable list of the same services without 3D, and short
   copy.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+
+Second-look lane, 2026-12-23. Every sheet of the main walk (119) and the
+phone walk at ten pictures a second; rec-001 and rec-040 at one a second;
+full-size frames and ten-a-second sheets for the timed moments.
+
+| What | Result |
+|---|---|
+| Sound | corrected: Start switches it on; no switch on phone |
+| Arrival | corrected: blobs, rising letters, 5 to 7 s load |
+| Start to body | corrected: 0.5 to 1 s pull back; the hold was not the site |
+| Organ labels | corrected: solid blue is the hover state |
+| Idle life | added: 2 s heartbeat in heart, gut and cell; tint drift |
+| Toggle | added: figure re-forms; Hormones icon follows |
+| 404 | corrected wording |
+| Weak points | added |
+
+Still unseen: moving tablet footage (only two stills); type family and exact
+sizes; the character of the sound; the sample report behind the QR code
+(not scanned); test panels other than Gut Zoomer; download size.
