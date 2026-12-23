@@ -13115,7 +13115,7 @@
   {
    "match": "docs/standards/knowledge-pack.md",
    "services": "all",
-   "segment": "rules"
+   "segment": "craft"
   }
  ]
 }

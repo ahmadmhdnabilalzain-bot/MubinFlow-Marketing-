@@ -439,3 +439,14 @@ two approval lines, lines listed by w-comments and w-positioning.
   must be built first (`node tools/build-pool.mjs`).
 - Read another session with `list_events` and kinds ["result"] only: its
   tool calls fill the lead's context.
+
+## 23 December, 21:05Z
+
+- The account holds about 24 workers at once. Started: r4, r5, r6, r13,
+  r15, r16, r22; r7, r20 and the ads mends got their place. Created but
+  refused for the limit, wake each with one message, never recreate:
+  r23 session_013JoX2ehH8df32KgCK2Af5E, frame rate
+  session_013JoX2eiWYqCi4evCoV1tu9, no drawn objects
+  session_013JoX2fbNCdqSX52JB7jLqh.
+- A file about writing packs is ingested as `craft`, never `rules`:
+  `rules` is carried whole in every call and breaks the door sizes.
