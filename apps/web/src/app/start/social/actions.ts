@@ -8,7 +8,7 @@ import { redirect } from "next/navigation";
 import { allow } from "../../../server/api-tokens";
 import { fileSocialForm } from "../../../server/data/social-form-write";
 import { requireSeat } from "../../../server/seat";
-import { POSTING } from "../../../lib/platforms";
+import { SOCIAL } from "../../../lib/platforms";
 import { chooseFirstDay, chooseSplit } from "../../../server/social-view";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -19,7 +19,7 @@ const ASKED: Record<string, string[] | undefined> = {
 
 /** What the page's form sent, as the host's checks take it. */
 function readForm(f: FormData) {
-  const platforms = POSTING.filter((p) => f.get(`on-${p}`) !== null)
+  const platforms = SOCIAL.filter((p) => f.get(`on-${p}`) !== null)
     .map((p) => ({ platform: p as string, handle: text(f, `handle-${p}`) }));
   const day = text(f, "firstDay");
   const pkg = Number(text(f, "package"));

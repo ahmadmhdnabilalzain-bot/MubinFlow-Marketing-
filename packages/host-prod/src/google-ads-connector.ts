@@ -23,12 +23,17 @@ const REVOKE = "https://oauth2.googleapis.com/revoke";
 async function link(d: GadsDeps, client: string, i: any) {
   if (i?.platform !== PLATFORM || typeof i.credential !== "string"
     || i.credential.length < 8) return bad("platform or credential");
+  const had = await chosenBefore(d, client);
   let s: GadsSession = { v: 1, refresh: i.credential, accounts: [] };
   const found = await accountsOf(d, client, s.refresh);
   if (!found.ok) return found;
   const usable = found.accounts.filter((a) => !a.manager);
-  s = { ...s, accounts: found.accounts,
-    ...(usable.length === 1 ? { customer: usable[0]!.id } : {}) };
+  // an account that could not be read leaves the choice to the client
+  const one = usable.length === 1 && !found.unread ? usable[0]!.id
+    : undefined;
+  const customer = usable.some((a) => a.id === had) ? had : one;
+  s = { ...s, accounts: found.accounts, ...(customer ? { customer } : {}),
+    ...(found.unread ? { unread: found.unread } : {}) };
   if (!usable.length) return bad("this Google sign-in reaches no ad "
     + "account of its own");
   const ref = await sealed(d, client, s);
@@ -49,7 +54,18 @@ async function link(d: GadsDeps, client: string, i: any) {
   if (old.ok && old.record.secretRef) {
     await d.secrets.forget(client, old.record.secretRef, d.adapter);
   }
+  await d.relinked?.(client);
   return marketingOk({ connection: rec.data });
+}
+
+/** The account chosen under the link being replaced, if it can be. */
+async function chosenBefore(d: GadsDeps, client: string) {
+  const c = await d.store.get(client, "connection", PLATFORM);
+  if (!c.ok || !c.record.secretRef) return undefined;
+  const o = await d.secrets.open(client, c.record.secretRef, d.adapter);
+  try {
+    return o.ok ? (JSON.parse(o.value) as GadsSession).customer : undefined;
+  } catch { return undefined; }
 }
 
 /** The accounts the sign-in reaches, each with its name and money. */
@@ -62,26 +78,53 @@ async function accountsOf(d: GadsDeps, client: string, refresh: string) {
     const all = await reader.accessible(client);
     if (!all.ok) return all;
     const accounts = [];
+    let unread = 0;
     for (const id of (all as { customers: string[] }).customers
       .slice(0, 20)) {
       const r = await reader.structure(client, { customer: id });
       const me = r.ok ? (r.items as any[]).find((x) => x.id === id) : null;
-      // one that cannot be read is left out, never shown as usable
+      // one that cannot be read is left out and counted, never guessed
+      if (!me) unread += 1;
       if (me) accounts.push({ id, name: String(me.name ?? ""),
-        currency: String(me.currency ?? ""), manager: !!me.manager });
+        currency: String(me.currency ?? ""), manager: !!me.manager,
+        timeZone: String(me.timeZone ?? "") });
     }
-    return marketingOk({ accounts });
+    return marketingOk({ accounts, unread });
   } finally { await d.secrets.forget(client, tmp.ref, d.adapter); }
 }
 
-/** Disconnect: our campaigns are paused while the sign-in still works,
- * then Google is told to revoke it and the sealed value is forgotten. */
+/** What the client is told when a campaign could not be paused. */
+export const NOT_PAUSED = "We could not stop your Google Ads campaigns, "
+  + "so Google is still connected. In Google Ads, open Campaigns, choose "
+  + "each campaign whose name starts “MubinFlow - Marketing” and press "
+  + "Pause. Then disconnect here again.";
+
+/** Google says the grant is gone, or the link already ended. */
+async function dead(d: GadsDeps, client: string, state: string) {
+  if (state === "lapsed") return true;
+  const o = await openGads(d, client);
+  if (!o.ok) return false;
+  const r = await adsRead(readerOptions(d, o.ref, client, true))
+    .accessible(client);
+  return !r.ok && /sign-in lapsed/.test(r.message);
+}
+
+/** Disconnect: only when every campaign of ours answers paused is Google
+ * told to revoke the sign-in and the sealed value forgotten. */
 async function unlink(d: GadsDeps, client: string) {
   const o = await openGads(d, client);
   const c = await d.store.get(client, "connection", PLATFORM);
   if (!c.ok) return marketingRefuse("not-linked", "no connection");
+  // a check that fails counts as not paused: the sign-in is then kept
+  const running = await d.beforeUnlink?.(client).catch(() => 1) ?? 0;
+  if (running > 0) {
+    if (!await dead(d, client, c.record.state)) {
+      return marketingRefuse("platform-error", NOT_PAUSED);
+    }
+    // nothing can pause them now: the client and the team are told
+    await d.orphaned?.(client);
+  }
   if (o.ok) {
-    await d.beforeUnlink?.(client).catch(() => undefined);
     const http = d.http ?? makeFetchHttp(200_000);
     // a revoke Google does not answer still leaves us without the token
     await http({ method: "POST", url: REVOKE, headers: {
@@ -107,8 +150,11 @@ async function refresh(d: GadsDeps, client: string) {
   if (!o.ok) return o;
   const r = await adsRead(readerOptions(d, o.ref, client, true))
     .accessible(client);
-  return r.ok ? marketingOk({ connection: o.record }) : r.code
-    === "not-connected" ? marketingRefuse("token-lapsed", r.message) : r;
+  if (r.ok) return marketingOk({ connection: o.record });
+  // only Google's "invalid_grant" ends a link: no answer, a fault of
+  // our application or an API refusal is tried again
+  return marketingRefuse(/sign-in lapsed/.test(r.message)
+    ? "token-lapsed" : "platform-error", r.message);
 }
 
 export function googleAdsConnector(d: GadsDeps):

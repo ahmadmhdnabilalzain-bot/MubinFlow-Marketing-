@@ -11,6 +11,7 @@ const ARABIC = /[\u0600-\u06FF]/;
 
 async function changed(regulated: boolean) {
   const r = rig({ regulated });
+  r.ports.preview.rewrite = async (_c, _o, old) => old;
   await r.pay();
   r.st.linked = [own("meta"), own("tiktok")];
   await r.tick(START);

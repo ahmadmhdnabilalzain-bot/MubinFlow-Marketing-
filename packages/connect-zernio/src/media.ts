@@ -20,6 +20,9 @@ export const MEDIA_LIMITS: Readonly<Record<string, Limit>> = {
     video: VID("mp4", "quicktime"), videoMb: 300 },
   facebook: { image: IMG("jpeg", "png", "gif"), imageMb: 4,
     video: VID("mp4", "quicktime"), videoMb: 4096 },
+  // developers.facebook.com/documentation/threads/posts: 8 MB, 1 GB
+  threads: { image: IMG("jpeg", "png"), imageMb: 8,
+    video: VID("mp4", "quicktime"), videoMb: 1000 },
   tiktok: { image: IMG("jpeg", "png", "webp"), imageMb: 20,
     video: VID("mp4", "quicktime", "webm"), videoMb: 4096 },
   linkedin: { image: IMG("jpeg", "png", "gif"), imageMb: 8,

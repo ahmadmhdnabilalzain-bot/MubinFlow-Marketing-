@@ -117,6 +117,7 @@ export { openScheduling } from "./schedule-machine";
 export {
   adsOrderJobs, openAdsOrder,
 } from "./ads-order";
+export { relinked, unlinking } from "./ads-switch";
 export { adsRunJobs, RUN as ADS_RUN, type RunState as AdsRunState }
   from "./ads-run";
 export { adsReportJobs, REPORT as ADS_REPORT, type MonthReport as
@@ -139,7 +140,7 @@ export {
   adviceFor, preflightMaker, type PanelRead, type PreflightAdvice,
 } from "./ads-preflight";
 export {
-  ACTS as ADS_ACTS, adsPreviewLink, adsPreviewOver, recordAdsAct,
+  ACTS as ADS_ACTS, adsPreviewLink, adsActsOf, adsPreviewOver, recordAdsAct,
   SHOWN as ADS_SHOWN, standInCreatives, type CreativeMaker,
 } from "./ads-preview";
 export {
@@ -176,5 +177,15 @@ export type { AdsStep } from "./ads-core";
 export {
   storeApprovedPosts, type ApprovedPost,
 } from "./approved-posts";
+// A start refused for a reason the client is told (the writers).
+export { AnswerLost, StartRefused } from "./ads-ports";
+export { adActRefusal } from "./ads-act-gate";
+export { adChanging, adMark } from "./ads-mark";
+export type { AdsMend } from "./ads-ports";
+export type { AdsSearchWords, AdsSeen } from "./ads-ports";
+export { adWordsWhy } from "./ads-words-gate";
+export type { AdWords } from "./ads-words-gate";
+export { GATE } from "./ads-preflight";
+export { fileMatter, clearMatter, TEAM_MATTERS } from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";

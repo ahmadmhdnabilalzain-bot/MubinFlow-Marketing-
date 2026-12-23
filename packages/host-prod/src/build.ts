@@ -1,6 +1,7 @@
 // The host, built from a configuration. One function; every part of
 // the product joined here and nowhere else. A part that is switched
 // off or has no secret is not made, and says so in the report.
+import { openShared, sharedFiles } from "./shared-file";
 import {
   marketingMemorySecrets, marketingRefuse, marketingOk,
   type MarketingAnswer, type MarketingClock,
@@ -91,6 +92,7 @@ export type ProdHost = Omit<PgHost, "close"> & {
   config: HostConfig; db: SqlRunner; pg: PgHost; ports: MarketingPorts;
   vault: Vault; built: Built; finishing: Finishing;
   operator: OperatorService;
+  openShared(token: string): { client: string; ref: string } | undefined;
   /** Counts tries for the doors that have a limit (support). */
   tries: ReturnType<typeof marketingPgTries>;
   /** The service terms in force (set by the operator). */
@@ -255,8 +257,10 @@ async function assemble(config: HostConfig, d: Ctx, env: Env,
   db: SqlRunner, pg: PgHost, setVault: (v: Vault) => void):
 Promise<ProdHost> {
   const parts = partBook(), cap = pg.capabilities;
+  const share = { master: masterKey(env[config.database.secretsKeyEnv]),
+    nowMs: d.time.ms, ...(config.app ? { origin: config.app.origin } : {}) };
   const base = { ...pg.ports, secrets: secretsOf(config, db, env, parts,
-    d.time.iso) };
+    d.time.iso), files: sharedFiles(pg.ports.files, share) };
   const vault = await sealVault(base.secrets, { [TOKEN]: cap.adapter,
     [PAY]: cap.adapter }, config.holder, config.secrets, env,
   purposeOf(config));
@@ -273,6 +277,8 @@ Promise<ProdHost> {
     vendors);
   const { close: _c, ...rest } = pg;
   const host = { ...rest, ports, config, db, pg, vault, built, vendors,
+    /** The file a shared address names, or nothing. */
+    openShared: (token: string) => openShared(share, token),
     tries: marketingPgTries(db),
     time: d.time,
     ...inner, report: () => parts.report(d.time.iso()),

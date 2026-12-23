@@ -40,3 +40,110 @@ where no campaign can be built.
 
 5. Arabic checkers (hunspell, LanguageTool 6.6, CAMeL Tools 1.6.0) on
 the new lines: no open finding from hunspell or CAMeL.
+
+Part 2 and the review fixes: live runs of the real code, scripted
+platform answers, nothing sent and nothing paid.
+
+ ✓ tests/ads-zernio-port.test.ts > meta > is made paused in the client's acc
+ount and resumed only on the approval
+ ✓ tests/ads-zernio-port.test.ts > tiktok > is made paused in the client's a
+ccount and resumed only on the approval
+ ✓ tests/ads-zernio-port.test.ts > x > is made paused in the client's accoun
+t and resumed only on the approval
+ ✓ tests/ads-zernio-port.test.ts > pinterest > is made paused in the client'
+s account and resumed only on the approval
+ ✓ tests/ads-zernio-port.test.ts > what is refused > names what the client c
+an mend and sends nothing
+ ✓ tests/ads-zernio-port.test.ts > what is refused > takes a corrected body 
+after a clean refusal
+ ✓ tests/ads-zernio-port.test.ts > what is refused > stays on the same body 
+after no answer
+ ✓ tests/ads-zernio-port.test.ts > what is refused > does not start after th
+e last day
+ ✓ tests/google-ads-review.test.ts > figures come from the account the campa
+ign runs in > keeps reading it, refuses a change, and never reads zero
+ ✓ tests/google-ads-review.test.ts > a renewal > ends the link only when Goo
+gle says the grant is gone
+ ✓ tests/threads-google-ads.test.ts > Threads on the host > links by sign-in
+, renews, asks once to reconnect, disconnects
+ ✓ tests/google-ads-review.test.ts > what the build and the start refuse > t
+akes corrected words after Google refused the first
+ ✓ tests/threads-google-ads.test.ts > the daily renewal > covers every platf
+orm a client signs in to
+ ✓ tests/google-ads-review.test.ts > what the build and the start refuse > e
+nds on the plan's own day and will not start after it
+ ✓ tests/google-ads-review.test.ts > what the build and the start refuse > r
+efuses an account whose time zone is not Dubai
+ ✓ tests/google-ads-review.test.ts > the copywriter's search words > stand o
+n the ad and pass the gates
+ ✓ tests/threads-google-ads.test.ts > Google Ads on the host > takes a clien
+t from sign-in to a paused campaign, an approved start, spend, pause and disco
+nnect
+      Tests  17 passed (17)
+ ✓ tests/ads-mend.test.ts > an account changed before the launch > makes a n
+ew plan and builds in the new account
+ ✓ tests/ads-mend.test.ts > a build the client can mend > tells them once an
+d puts it on the team's list
+ ✓ tests/ads-mend.test.ts > a start that comes too late > is refused in word
+s, and the client is not told it launched
+ ✓ tests/ads-mend.test.ts > the client's own change to the words > replaces 
+the words and asks for their approval again
+ ✓ tests/ads-mend.test.ts > the client's own change to the words > is not ta
+ken once the campaign is made
+ ✓ tests/ads-mend.test.ts > the client's own change to the words > passes th
+e same checks as ours
+      Tests  6 passed (6)
+ ✓ tests/read.test.ts > reading Threads > gives the day and the posts in the
+ shape the figures take
+ ✓ tests/read.test.ts > reading Threads > refuses a question it does not ans
+wer
+      Tests  2 passed (2)
+
+Screens, phone and computer, English and Arabic:
+web/tests/e2e/ads-words.test.ts and google-ads.test.ts, 6 of 6.
+
+Run of 2026-12-23, the production host over an in-process database, the
+platforms scripted (nothing was sent, posted or paid for):
+
+  built twice, names: MubinFlow - Marketing b942083bae |
+    MubinFlow - Marketing 62de44ef9d
+  totals of our days: spend 25, clicks 12, results 2 (the account also
+    holds a campaign that is not ours)
+  after connecting again, chosen account: 2222222222
+  disconnect with a dead sign-in: done
+  to the client: "We could not reach your Google Ads account, so your
+    campaigns there may still run. In Google Ads, open Campaigns,
+    choose each campaign whose name starts “MubinFlow - Marketing” and
+    press Pause."
+  to the team: "Google Ads was disconnected with a dead sign-in; a
+    campaign may still run."
+
+Field names set beside Google's published v26 reference: the mutate
+request (mutateOperations, partialFailure, validateOnly), the eight
+operation kinds, the response (mutateOperationResponses), the campaign
+and budget fields used, and the campaign statuses. No call was made to
+Google, so its error bodies and refusals are not proven here.
+
+After the base branch was merged in (2026-12-23): worker-service 1,013
+passed, host-prod 637, connect-google 146, web 1,439 of 1,445; the six
+others give the same result on the base branch alone. Browser proofs of
+the Google Ads screens and the ad's words pass in that run.
+
+Run of 2026-12-23, the ads order over stand-in platforms: one start
+applied and its answer lost, one platform that will not pause.
+
+  after the launch: meta-c1 live, tiktok-c1 live; both counted as live
+  after closing the order: tiktok-c1 paused, meta-c1 still live
+  to the client: "Facebook and Instagram: we could not pause your
+    campaign. Please open your Facebook and Instagram ads account, find
+    the campaign whose name starts “MubinFlow - Marketing” and press
+    Pause. Our team has been told."
+  to the team: "A campaign should be ended and is live."
+
+worker-service/tests/ads-switch.test.ts kills the process between every
+two steps of a launch, for one platform and for two, then runs the
+month: what is live is always counted, the spend stays within the
+approved sum, and nothing is left running.
+
+The status read (GET /v2/campaigns/{id}/live-status) is taken from the
+connect service's published reference. No platform was called.

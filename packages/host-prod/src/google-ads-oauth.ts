@@ -1,15 +1,14 @@
 // The client's sign-in with Google for their ads (OAuth web-server
 // flow, scope `adwords`, offline access), then the connector's `link`;
-// and the two choices that follow: which ad account, and the words of
-// their search ads.
+// and the one choice that follows: which ad account.
 import {
   marketingHolds, marketingOk, marketingRefuse, type MarketingConnector,
 } from "@payroll/marketing/marketing";
 import {
-  ADS_SCOPE, AD_LIMITS, makeFetchHttp,
+  ADS_SCOPE, makeFetchHttp,
 } from "@payroll/marketing-connect-google";
 import {
-  keepSession, openGads, type GadsWords,
+  GULF, keepSession, openGads, TIME_ZONE,
 } from "./google-ads-session";
 import type { GadsDeps } from "./google-ads-reader";
 import { makeState, stateOk } from "./google-ads-state";
@@ -59,37 +58,27 @@ export function googleAdsSignIn(d: SignInDeps & GadsDeps & {
       const o = await openGads(d, client);
       return o.ok ? marketingOk({ accounts: o.session.accounts
         .filter((a) => !a.manager), customer: o.session.customer,
-      words: o.session.words }) : o;
+      unread: o.session.unread ?? 0 }) : o;
     },
     /** The client's own choice: only an account their sign-in reaches. */
-    async choose(cap: unknown, client: string, customer: string,
-      words: GadsWords) {
+    async choose(cap: unknown, client: string, customer: string) {
       if (!marketingHolds(cap, "link")) return marketingRefuse(
         "not-permitted", "the linking service alone links");
       const o = await openGads(d, client);
       if (!o.ok) return o;
-      if (!o.session.accounts.some((a) => a.id === customer
-        && !a.manager)) return no("not an account of this sign-in");
-      const bad = wordsWhy(words);
-      if (bad) return no(bad);
-      return keepSession(d, client, { ...o.session, customer, words });
+      const account = o.session.accounts.find((a) => a.id === customer
+        && !a.manager);
+      if (!account) return no("not an account of this sign-in");
+      if (customer !== o.session.customer && await d.running?.(client)) {
+        return no("a campaign of ours is running in the other account: "
+          + "the account cannot be changed until it has stopped");
+      }
+      if (account.timeZone !== GULF) return no(TIME_ZONE);
+      if (account.currency !== "AED") return no("this Google Ads account "
+        + "is not in dirhams");
+      return keepSession(d, client, { ...o.session, customer });
     },
   };
-}
-
-/** Why the client's words cannot make a search ad, or null. */
-export function wordsWhy(w: GadsWords): string | null {
-  const L = AD_LIMITS;
-  const fits = (xs: string[], [lo, hi]: readonly number[], n: number) =>
-    xs.length >= lo! && xs.length <= hi!
-    && xs.every((x) => x.trim() !== "" && [...x].length <= n);
-  if (!/^https:\/\/[^\s]+$/.test(w.finalUrl)) return "page";
-  if (!fits(w.keywords, [1, 50], L.keywordChars)) return "keywords";
-  if (!fits(w.headlines, L.headlines, L.headlineChars)) return "headlines";
-  if (!fits(w.descriptions, L.descriptions, L.descriptionChars)) {
-    return "descriptions";
-  }
-  return null;
 }
 
 async function exchange(d: GadsDeps & SignInDeps,

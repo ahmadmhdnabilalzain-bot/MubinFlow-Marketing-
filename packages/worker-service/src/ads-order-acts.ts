@@ -1,0 +1,104 @@
+// What the client does while the ads order waits for them: approving,
+// changing and writing the words, and approving the money.
+import { clearMatter, fileMatter } from "./team-matter";
+import { adWordsWhy } from "./ads-words-gate";
+import { MAX_TRIES, type AdsRun, type AdsState } from "./ads-core";
+import { type AdsAct } from "./ads-ports";
+import { adMark } from "./ads-mark";
+
+/** The client's acts, each taken once. An act of another client's
+ * sign-in counts for nothing; money counts only when it was asked and
+ * names this plan and its full total. */
+export async function acts(r: AdsRun): Promise<void> {
+  delete r.s.held.acts;
+  for (const a of await r.p.preview.acts(r.client, r.order)) {
+    if (r.s.seenActs.includes(a.id)) continue;
+    if (a.kind === "approve-money" && !r.s.moneyAsked) continue;
+    r.s.seenActs.push(a.id);
+    // instants, not text: an offset time, or one that cannot be read,
+    // never counts as given after the ask
+    if (a.kind === "approve-money" && !(Date.parse(a.at)
+      >= Date.parse(r.s.moneyAsked!))) continue;
+    if (a.signedInAs !== r.client) { r.s.held.acts = ["another client "
+      + "was signed in"]; continue; }
+    r.s.lastClientAt = a.at;
+    const c = "creative" in a ? r.s.creatives[a.creative] : undefined;
+    if (a.kind === "approve-creative" && c) {
+      // never an ad being changed, nor a version no longer standing
+      if (c.status !== "rewriting" && (a.shown === undefined
+        || a.shown === adMark(c.creative, c.rounds))) {
+        Object.assign(c, { status: "approved", how: "client-signed-in" });
+      }
+    } else if (a.kind === "edit" && c) {
+      edit(r, c, a);
+    } else if (a.kind === "revise" && c
+      && !r.s.built[c.creative.platform]) {
+      const v = await r.p.preview.revise(r.client, r.order, a.creative,
+        a.note, a.id);
+      // held until the new words are made: silence never approves
+      // words the client asked to have changed
+      if (v.ok) { Object.assign(c, { rounds: v.round,
+        status: "rewriting", note: a.note }); delete c.how; delete c.told;
+      r.s.lastRoundAt = a.at;
+      (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
+      else r.s.held[a.creative] = [v.why];
+    } else if (a.kind === "approve-money") money(r, a);
+  }
+}
+
+/** Each ad the client asked to have changed is written again; while it
+ * cannot be, it is held and the team has it. */
+export async function rewrite(r: AdsRun) {
+  for (const [id, c] of Object.entries(r.s.creatives)) {
+    if (c.status !== "rewriting") continue;
+    // each try is a paid model call: after a few, the team writes it
+    const n = `rewrite/${id}/${c.rounds}`;
+    if ((r.s.failures[n] ?? 0) >= MAX_TRIES) continue;
+    const key = `${r.client}/${r.order}/ads-rewrite/${id}/${c.rounds}`;
+    try {
+      if (!r.p.preview.rewrite) throw new Error("no writer is joined");
+      c.creative = await r.p.preview.rewrite(r.client, r.order, c.creative,
+        c.note ?? "");
+      Object.assign(c, { status: "shown", shownAt: r.at });
+      delete c.told;
+      delete c.note; delete r.s.held[id];
+      await clearMatter(r.e, key);
+    } catch (e) {
+      r.s.held[id] ??= ["the change asked for is not made yet"];
+      const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
+      const end = tries >= MAX_TRIES ? ` It failed ${tries} times and is `
+        + "not tried again: please write it." : "";
+      // a matter of its own: an open one keeps its first words
+      await fileMatter(r.e, end ? `${key}/end` : key, { client: r.client,
+        order: r.order, kind: "ads-held", at: r.at,
+        reasons: [`The client asked for a `
+          + `change to an ad and it is not written: “${c.note}”. ${
+            (e as Error).message}${end}`] });
+    }
+  }
+}
+
+/** New words drop the approval of the old ones. Once a campaign is made
+ * the words are at the platform and stay as they are. */
+function edit(r: AdsRun, c: AdsState["creatives"][string],
+  a: Extract<AdsAct, { kind: "edit" }>) {
+  const search = a.search ? { search: a.search } : {};
+  if (r.s.built[c.creative.platform] || r.s.money
+    || adWordsWhy({ en: a.en, ar: a.ar, ...search })) return;
+  c.creative = { ...c.creative, text: { en: a.en, ar: a.ar }, ...search };
+  Object.assign(c, { status: "shown", shownAt: a.at });
+  delete c.how;
+  delete c.told;
+}
+
+function money(r: AdsRun, a: { by: string; at: string; plan: string;
+  totalAed: number }) {
+  const p = r.s.plan;
+  if (!p || a.plan !== p.id || a.totalAed !== p.totalAed) {
+    r.s.held.money = ["the approval does not match the plan"];
+    return;
+  }
+  delete r.s.held.money;
+  r.s.money = { plan: p.id, totalAed: p.totalAed, by: a.by.trim() || "client",
+    at: a.at, how: "client-signed-in" };
+}

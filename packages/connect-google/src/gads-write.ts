@@ -12,8 +12,9 @@
 // What it never does: start a campaign (the campaign and every ad are
 // PAUSED), raise a limit (a budget over the caller's limit is refused
 // and no budget is ever updated), update or remove anything (create
-// operations only), or send a second request for one key. The only
-// address it can call is the mutate address (adsNotWrite below).
+// operations only), or send a second request for one key unless the
+// caller has looked in the account and reopened it (gads-find.ts). The
+// only address it writes to is the mutate address (adsNotWrite below).
 import {
   marketingOk, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
@@ -190,7 +191,7 @@ export function createAdsWriter(o: WriteOptions) {
   const kept = writtenKeys(o.store, o.client, o.now);
   return { create: (plan: Plan, limit: WriteLimit, key: string,
     validateOnly = false) => create(o, post, kept, plan, limit, key,
-    validateOnly) };
+    validateOnly), reopen: (key: string) => kept.reopen(key) };
 }
 
 async function send(http: Http, url: string,
@@ -239,7 +240,9 @@ async function create(o: WriteOptions, post: Post, kept: WrittenKeys,
     return r.ok ? marketingOk({ written: written(r.json, true),
       repeat: false }) : r;
   }
-  const taken = await kept.take(key, { plan, limit });
+  // the first day moves with the calendar: the key already names it
+  const taken = await kept.take(key, { plan: { ...plan, campaign: {
+    ...plan.campaign, startDate: undefined } }, limit });
   if (!taken.ok) return taken;
   if (taken.written) return marketingOk({ written: taken.written,
     repeat: true });

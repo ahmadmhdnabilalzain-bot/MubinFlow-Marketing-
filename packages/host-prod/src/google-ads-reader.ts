@@ -7,8 +7,15 @@ import type { SessionDeps } from "./google-ads-session";
 import type { AppRefs } from "./google-ads-signin";
 
 export type GadsDeps = SessionDeps & { app: AppRefs; http?: Http;
-  /** Pauses the client's running campaigns before a disconnect. */
-  beforeUnlink?: (client: string) => Promise<void> };
+  /** Pauses the client's running campaigns before a disconnect and
+   * answers how many of them did not answer paused. */
+  beforeUnlink?: (client: string) => Promise<number>;
+  /** Whether a campaign of ours is switched on. */
+  running?: (client: string) => Promise<boolean>;
+  /** Told when a link ends with campaigns we could not stop. */
+  orphaned?: (client: string) => Promise<void>;
+  /** Told when an account is connected. */
+  relinked?: (client: string) => Promise<void> };
 
 /** `refreshRef` is sealed for the client; the application's id and
  * secret for the operator, so one reader opens both. */

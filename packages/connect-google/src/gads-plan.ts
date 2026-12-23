@@ -18,7 +18,9 @@ export type Plan = {
     locations: string[]; /** Language constant ids, e.g. 1019 Arabic. */
     languages: string[];
     /** The last day it may run, `YYYY-MM-DD` in the account's zone. */
-    endDate?: string };
+    endDate?: string;
+    /** The first day it may run, `YYYY-MM-DD` in the account's zone. */
+    startDate?: string };
   adGroups: PlanAdGroup[];
   negatives: PlanKeyword[];
   sitelinks?: PlanSitelink[]; callouts?: string[];
@@ -114,6 +116,8 @@ export function planWhy(p: Plan): string[] {
     "a location is outside the UAE; only the UAE (2784) is served");
   if (c.languages.some((l) => !ID.test(l))) out.push(
     "a language is a constant id of digits");
+  if (c.startDate !== undefined && !/^\d{4}-\d\d-\d\d$/
+    .test(c.startDate)) out.push("the first day is YYYY-MM-DD");
   if (c.endDate !== undefined && !/^\d{4}-\d\d-\d\d$/.test(c.endDate)) {
     out.push("the last day is a day, YYYY-MM-DD");
   }

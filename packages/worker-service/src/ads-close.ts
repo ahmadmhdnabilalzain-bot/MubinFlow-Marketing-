@@ -7,7 +7,10 @@
 import {
   COLL, MAX_TRIES, ORDERS, type AdsOrderRecord, type AdsState,
 } from "./ads-core";
-import { RUN, readLast, type RunState } from "./ads-run";
+import { readLast } from "./ads-run";
+import {
+  countsLive, settleOrder, syncLaunched, want,
+} from "./ads-switch";
 import { queueClientMessage } from "./client-messages";
 import { adsLine } from "./ads-lines";
 import type { Words } from "./ads-order-texts";
@@ -37,19 +40,23 @@ export async function pauseClosed(e: JobEnv, p: AdsPorts, client: string,
   if (!shut || !s) return null;
   const done = await e.records.get<ClosedRecord>(CLOSED, key)
     ?? { at, paused: [] };
+  for (const x of await syncLaunched(e, client, order, s)) {
+    await want(e, client, order, x.built.campaignId,
+      (w) => { w.holds.closed ??= at; });
+  }
+  const { all: now } = await settleOrder(e, p, client, order, at);
   const all = Object.keys(s.launched) as AdsPlatform[];
+  const stopped = all.filter((x) => !now.some((w) => w.platform === x
+    && countsLive(w)));
   const todo = all.filter((x) => !done.paused.includes(x));
   const unread = all.filter((x) => !(done.read ?? []).includes(x));
   if (todo.length === 0 && unread.length === 0) return null;
-  const ran = (await e.records.get<RunState>(RUN, key))?.paused ?? {};
-  try {
-    for (const x of todo) {
-      if (!(x in ran)) await p.run.pause(client, order, x,
-        s.built[x]!.campaignId);
-      done.paused.push(x);
-      await e.records.put(CLOSED, key, done);
-    }
-  } catch { return { job, slot: "closed", state: "retrying" }; }
+  done.paused = [...new Set([...done.paused, ...stopped])];
+  await e.records.put(CLOSED, key, done);
+  // the switch has told the client and the team of what still runs
+  if (stopped.length < all.length) {
+    return { job, slot: "closed", state: "retrying" };
+  }
   await queueClientMessage(e, { client, key: `ads/${order}/closed`,
     kind: "stage", at, ...closedWords() });
   return lastRead(e, p, { client, order, at, key, job }, s, done, unread);

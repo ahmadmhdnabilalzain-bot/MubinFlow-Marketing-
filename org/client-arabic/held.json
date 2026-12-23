@@ -1645,6 +1645,217 @@
    "pageTitle": [
     "Bookings and orders"
    ]
+  },
+  "ads-mend": {
+   "words": [
+    "{name}: We need the words of your ad before we can make it. ",
+    "Please open the app and add them."
+   ],
+   "uae": [
+    "{name}: Your ads can only reach the whole UAE there. Please ",
+    "open the app and say that you agree, or drop that platform."
+   ],
+   "currency": [
+    "{name}: Your ad account there is not in dirhams. Please ",
+    "choose an account that is."
+   ],
+   "timezone": [
+    "{name}: Your ad account there is not set to Dubai time. ",
+    "Please choose an account that is."
+   ],
+   "refused": [
+    "{name}: The platform did not take your ad. Please open the ",
+    "app and check its words and your page address."
+   ],
+   "unknown": [
+    "{name}: We could not tell whether your ad was made. Please do ",
+    "not make one yourself; our team is checking your account."
+   ],
+   "ended": [
+    "{name}: The days of your ad passed before it was approved, so ",
+    "we did not start it. We are planning new days and will ask ",
+    "you to approve the sum again."
+   ],
+   "goal": [
+    "{name}: We cannot yet make an ad there for the goal you ",
+    "chose. Please choose another goal or drop that platform. Our ",
+    "team has been told."
+   ],
+   "media": [
+    "{name}: We need your own picture or film for this ad and do ",
+    "not have a usable one. Please send it in the app."
+   ],
+   "site": [
+    "{name}: We need your website address before we can make your ",
+    "ad. Please add it in the app."
+   ],
+   "long": [
+    "{name}: Your business name or the words are too long for this ",
+    "platform. Our team has been told."
+   ],
+   "account": [
+    "{name}: We could not use your ad account there. Please open ",
+    "the app and connect it again."
+   ],
+   "other": [
+    "{name}: We could not make your ad yet. Our team has been told ",
+    "and is looking into it."
+   ],
+   "notPaused": [
+    "{name}: we could not pause your campaign. Please open your ",
+    "{name} ads account, find the campaign whose name starts ",
+    "“MubinFlow - Marketing” and press Pause. Our team has been ",
+    "told."
+   ],
+   "notStarted": [
+    "{name}: your campaign has not started yet. We are trying ",
+    "again, and our team has been told."
+   ],
+   "notRestarted": [
+    "{name}: your campaign is paused in your {name} ads account, ",
+    "and we have not started it again. If you want it to run ",
+    "again, please tell us. Our team has been told."
+   ],
+   "heldBack": [
+    "{name}: you changed your budget after your other ads had ",
+    "started, so we did not start this one. Our team will arrange ",
+    "it with you."
+   ],
+   "alertNotStopped": [
+    "We have seen comments on {name} that complain or make serious ",
+    "claims. No automatic reply goes out. We are stopping your ads ",
+    "and have not been able to yet. Please read the comments and ",
+    "tell us the line you want."
+   ],
+   "liftedNotYet": [
+    "Thank you: you lifted the hold. Your ads have not started ",
+    "again yet; our team has been told and we are trying again."
+   ],
+   "liftedNotAll": [
+    "Thank you: you lifted the hold. Not all your ads start again: ",
+    "some are paused in your ads account or have run their days."
+   ],
+   "mayRun": [
+    "We could not reach your Google Ads account, so your campaigns ",
+    "there may still run. In Google Ads, open Campaigns, choose ",
+    "each campaign whose name starts “MubinFlow - Marketing” and ",
+    "press Pause."
+   ],
+   "daysOver": [
+    "{name}: the days of this campaign are over, so we did not ",
+    "start it again. Our team has been told."
+   ]
+  },
+  "ads-app": {
+   "notPaused": [
+    "Ads still run. Pause them in Google Ads, then disconnect."
+   ],
+   "edited": [
+    "Saved. Please approve them."
+   ],
+   "reach": [
+    "These ads reach the whole UAE."
+   ],
+   "searches": [
+    "Searches"
+   ],
+   "headlines": [
+    "Headlines"
+   ],
+   "descriptions": [
+    "Descriptions"
+   ],
+   "editTitle": [
+    "Change the words yourself"
+   ],
+   "english": [
+    "English"
+   ],
+   "arabic": [
+    "Arabic"
+   ],
+   "save": [
+    "Save my words"
+   ],
+   "oneEach": [
+    "One on each line."
+   ],
+   "editFailed": [
+    "Not saved:"
+   ],
+   "editClaim": [
+    "A claim we cannot make, or a word you told us never to use."
+   ],
+   "editLength": [
+    "Check the lengths and how many lines each box has."
+   ],
+   "editMade": [
+    "The campaign is already made, so the words stay."
+   ],
+   "editBusy": [
+    "We could not check the words just now. Please try again."
+   ],
+   "editOther": [
+    "Please check the words and try again."
+   ],
+   "gadsTitle": [
+    "Your Google Ads account"
+   ],
+   "gadsError": [
+    "Not saved. Please try again."
+   ],
+   "gadsUnread": [
+    "Some accounts could not be read, so none is chosen."
+   ],
+   "gadsRunning": [
+    "Our ad runs in your other account. Change after it stops."
+   ],
+   "gadsZone": [
+    "This account is not on Dubai time. Choose another."
+   ],
+   "gadsCurrency": [
+    "This account is not billed in AED. Choose another."
+   ],
+   "gadsAccount": [
+    "Your sign-in no longer reaches it. Connect again."
+   ],
+   "notDisconnected": [
+    "Google Ads was not disconnected. Please try again."
+   ],
+   "adChanging": [
+    "We are changing this ad; you will see the new one here."
+   ],
+   "adChanged": [
+    "This ad has changed since this page was opened. Please look at it again."
+   ],
+   "figNotRead": [
+    "Could not be read since {since}."
+   ],
+   "figPartial": [
+    "Spent AED {spent} that we could read, of the AED {limit} ",
+    "you approved. Not in this sum: {names}, not read since {since}."
+   ],
+   "figNone": [
+    "We could not read what was spent since {since}, so no sum ",
+    "is shown. You approved AED {limit}."
+   ]
+  },
+  "ads-report": {
+   "missing": [
+    "{name}: we could not read its figures, so they and its spend ",
+    "are not in this report."
+   ],
+   "unreadAll": [
+    "Your first month of ads is complete ({from} to {to}). We ",
+    "could not read the figures of your ad platforms, so none is ",
+    "shown here, your spend included."
+   ]
+  },
+  "ads-roi": {
+   "unread": [
+    "We could not read the figures of {list}, so they are not ",
+    "counted here."
+   ]
   }
  }
 }

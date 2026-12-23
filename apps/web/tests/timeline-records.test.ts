@@ -150,6 +150,7 @@ describe("a logo order's records", () => {
 describe("an ads order's records", () => {
   it("date link, plan, build and a change asked", async () => {
     const r = adsRig();
+    r.ports.preview.rewrite = async (_c, _o, old) => old;
     (r.e as { records: unknown }).records = records();
     await r.pay(at(1));
     r.st.linked = [own("meta"), own("tiktok")];

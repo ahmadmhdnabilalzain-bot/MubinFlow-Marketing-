@@ -254,6 +254,9 @@ export async function declineSend(f: FormData) {
     ...base, action: text(f, "action") }));
 }
 
+/** How the connector's not-paused refusal opens (its NOT_PAUSED). */
+const NOT_PAUSED_STARTS = "We could not stop your Google Ads campaigns";
+
 /** Ends a platform's link: the connector forgets the credential. */
 export async function disconnectPlatform(f: FormData) {
   const { seat } = await seatOf();
@@ -266,6 +269,13 @@ export async function disconnectPlatform(f: FormData) {
   }
   const r = await (await kit()).connect.unlink({ client: seat.client,
     platform });
+  // a campaign that would not pause keeps the link: say what to press.
+  // Any other failure says only that nothing was disconnected.
+  if (!r.ok && platform === "google-ads") {
+    const running = r.message.startsWith(NOT_PAUSED_STARTS);
+    redirect(`/client/connect/google-ads?e=${running ? "pause"
+      : "unlink"}`);
+  }
   back(to, r.ok ? { ok: true } : r);
 }
 
