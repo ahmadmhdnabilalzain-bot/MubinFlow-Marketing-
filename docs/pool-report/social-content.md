@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-16 commits touched the pool's map, scope, cards or door in the last day:
+17 commits touched the pool's map, scope, cards or door in the last day:
+- Healthcare sector guide, filed into the pool; studies listed [skip ci]
 - Igloo study in full (21 points), linked from the library index
 - One Lando Norris study in the pool: study-a's full one
 - Studies of igloo.inc and landonorris.com, filed in the pool
@@ -19,7 +20,6 @@ measured.
 - The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
 - Regenerate the pool, register and gap index after the joins
-- Close the side door into the design library; mend the open check failures
 
 Ingest journal: 351 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 

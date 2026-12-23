@@ -6,7 +6,7 @@ list of what to check and how to think, never a design to copy.
 Built from three live sites visited and recorded on desktop, tablet and
 phone (a clinic, a supplement shop, a lab's body explorer), one 3D builder's
 template for a therapy practice, and one offline campaign known from its
-case page and films. No second look has been done yet. [judgment]
+award pages and films. No second look has been done yet. [judgment]
 
 ## Yes or no, from looking
 

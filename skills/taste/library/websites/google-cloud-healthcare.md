@@ -6,9 +6,10 @@
 - Business and audience: a cloud vendor; healthcare organisations
 - Source: the owner's reference list (rule 5af), "Google Cloud Healthcare".
   Made by Jam3 (now Monks). Site of the Day at Awwwards 18 December 2020.
-- Seen: 2026-12-23, NOT the live site. Only the studio's Behance case page,
-  the Awwwards pages and their two element videos, recorded at 2560 x 1440.
-  Phone, speed, sound and the code could not be seen.
+- Seen: 2026-12-23, NOT the live site. Only the Awwwards pages and their two
+  element videos (security and biomedical research), recorded at 2560 x
+  1440. The studio's Behance page is not used: its robots file bars AI
+  agents. Phone, speed, sound and the code could not be seen.
 - Store: kept google-cloud-healthcare (rec-252-desktop.mp4,
   frames-google-cloud-healthcare.zip, files.md)
 
@@ -16,10 +17,11 @@ Frame names: frame-252-desktop-NNNN is at (NNNN-1) x 6 s.
 
 ## 1. Page list
 
-Seen: the opening "choose a demo" world; four demos (security, biomedical
-research, caregiver agility and telehealth, healthcare insights), each with
-an intro screen, three numbered steps and a summary card. Also a "Privacy"
-link and a share button. Menu, footer, about, contact, legal and not-found
+Seen: the opening "choose a demo" world with four demos named (security,
+biomedical research, caregiver agility and telehealth, healthcare
+insights). Inside, only security and biomedical research were seen: an
+intro screen, numbered steps and a summary card. Also a "Privacy" link and
+a share button. Menu, footer, about, contact, legal and not-found
 pages: could not be seen (site offline).
 
 ## 2. Arrival
@@ -52,10 +54,9 @@ Scroll share: not scroll-driven as far as seen; click-driven.
 ## 4. Models and scenes
 
 Simple rounded clay-like solids, built like toy machines: pipes, valves,
-gears, a DNA spiral, centrifuge drum, desks, locks, small people figures,
-stairs, clouds. One accent colour per demo on white. Rendered look with soft
-occlusion. Built in Cinema 4D with Redshift (the case page); whether the
-models are real-time or partly baked could not be seen.
+gears, a DNA spiral, a centrifuge drum, clouds. One accent colour per demo
+on white. Rendered look with soft occlusion. Whether the models are
+real-time or partly baked could not be seen.
 
 ## 5. Materials, light, effects
 
@@ -138,14 +139,14 @@ Could not be seen.
 ## 19. The owner's words
 
 - "Colourful interactive 3D spatial environments and tactile WebGL
-  animations": found in the films (four colour worlds, pressable machines).
+  animations": found in part (a four-colour world, two pressable machines).
 - "Visualise clinical data workflows": partly: data security and genome
   analysis are shown as machines; it is a marketing demo, not a clinical
   tool.
 
 ## 20. Why it feels expensive
 
-1. One modelling language, white plus one accent, across four worlds.
+1. One modelling language, white plus one accent, across the worlds.
 2. Abstract service made into a thing you can operate.
 3. Progress shown by colour filling the pipe.
 4. Plenty of white; one idea on screen at a time.

@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2772,
-   "bytes": 14775352
+   "bytes": 14775386
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 244,
-   "bytes": 1324972
+   "bytes": 1324974
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -741,23 +741,23 @@
   },
   "logo-and-identity/taste": {
    "files": 143,
-   "bytes": 406344
+   "bytes": 406346
   },
   "social-content/taste": {
    "files": 79,
-   "bytes": 239599
+   "bytes": 239601
   },
   "seo-geo/taste": {
    "files": 43,
-   "bytes": 137954
+   "bytes": 137956
   },
   "social-campaigns/taste": {
    "files": 79,
-   "bytes": 239599
+   "bytes": 239601
   },
   "ugc-photo-video/taste": {
    "files": 43,
-   "bytes": 137954
+   "bytes": 137956
   }
  },
  "tree": {
@@ -42126,9 +42126,9 @@
       "healthcare-biotech-wellness.md": [
        "Healthcare, biotech and wellness: the minimum w...",
        "The owner's floor for this sector. No site of o...",
-       "31ddf9ca1ec5d965",
+       "da73fb36665bf240",
        "review-bar",
-       4793
+       4795
       ],
       "index.md": [
        "Sector floors for websites",
@@ -42480,9 +42480,9 @@
       "google-cloud-healthcare.md": [
        "Google Cloud healthcare demos",
        "address listed on the award page, now redirects...",
-       "0c465891eb5ca79f",
+       "8959acb92761c320",
        "studies",
-       6593
+       6627
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",

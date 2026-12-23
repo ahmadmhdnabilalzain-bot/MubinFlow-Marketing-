@@ -2277,7 +2277,7 @@
  {"dir":"library/sector-bars","files":[
   {"file":
    "healthcare-biotech-wellness.md",
-   "hash":"ad70e23815",
+   "hash":"fc679f1059",
    "tags":[
    "price","shows","product","screen","body","booking","every","object"
   ],"sections":[
@@ -3050,32 +3050,32 @@
   ]},
   {"file":
    "google-cloud-healthcare.md",
-   "hash":"566198935e",
+   "hash":"8d40f236b5",
    "tags":[
-   "white","seen","demos","coloured","accent","card","could","button"
+   "seen","white","demos","coloured","accent","card","could","button"
   ],"sections":[
    [1,1,"Google Cloud healthcare demos"],
-   [17,2,"1. Page list"],
-   [25,2,"2. Arrival"],
-   [31,2,"3. Shot list"],
-   [52,2,"4. Models and scenes"],
-   [60,2,"5. Materials, light, effects"],
-   [66,2,"6. Colour and theme"],
-   [72,2,"7. Type"],
-   [79,2,"8. Layout"],
-   [84,2,"9. Menu and moving about"],
-   [89,2,"10. Page changes"],
-   [94,2,"11. Buttons, links, cursor"],
-   [106,2,"12. Play"],
-   [111,2,"13. Pictures and film"],
-   [115,2,"14. Sound"],
-   [119,2,"15. Words"],
-   [125,2,"16. How it sells"],
-   [130,2,"17. Phone"],
-   [134,2,"18. Speed"],
-   [138,2,"19. The owner's words"],
-   [146,2,"20. Why it feels expensive"],
-   [154,2,"21. For our agents"]
+   [18,2,"1. Page list"],
+   [27,2,"2. Arrival"],
+   [33,2,"3. Shot list"],
+   [54,2,"4. Models and scenes"],
+   [61,2,"5. Materials, light, effects"],
+   [67,2,"6. Colour and theme"],
+   [73,2,"7. Type"],
+   [80,2,"8. Layout"],
+   [85,2,"9. Menu and moving about"],
+   [90,2,"10. Page changes"],
+   [95,2,"11. Buttons, links, cursor"],
+   [107,2,"12. Play"],
+   [112,2,"13. Pictures and film"],
+   [116,2,"14. Sound"],
+   [120,2,"15. Words"],
+   [126,2,"16. How it sells"],
+   [131,2,"17. Phone"],
+   [135,2,"18. Speed"],
+   [139,2,"19. The owner's words"],
+   [147,2,"20. Why it feels expensive"],
+   [155,2,"21. For our agents"]
   ]},
   {"file":
    "gulf-aldar.md",
