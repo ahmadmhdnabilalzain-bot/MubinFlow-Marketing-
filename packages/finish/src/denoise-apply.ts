@@ -2,6 +2,7 @@
 // and temporal strengths for luma and chroma). The clip is measured
 // for grain and edge strength before and after, and the step is
 // proved only when the grain fell by enough and the edges held.
+import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import { ENCODE, ff, rawFrames, type Refusal } from "./grade-frames";
 import { noiseSigma, sharpness } from "./grade-measure";
 
@@ -66,7 +67,8 @@ export async function denoiseClip(r: DenoiseRequest):
   const before = await figures(r.input);
   if (!before) return { ok: false, why: `${r.input} is not a clip `
     + "this machine can read" };
-  const err = await ff(["-i", r.input, "-vf", `hqdn3d=${s.join(":")}`,
+  const err = await ff(["-i", r.input, "-vf",
+    chain(`hqdn3d=${s.join(":")}`, END_709),
     ...ENCODE, r.out]);
   if (err) return { ok: false, why: `ffmpeg could not denoise: ${err}` };
   const after = await figures(r.out);

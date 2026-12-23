@@ -10,8 +10,10 @@ import { enterPiece } from "./pieces";
 import { WORDS, type Road } from "./road";
 import { walk } from "./steps-study";
 
-/** The period after the one the client is in: same days, next start. */
-const nextPeriod = (key: string) => marketingPeriodShift(key, 1)!;
+/** The next period the client can order: thirty days from today in
+ * Dubai, since a day that is over is never ordered. */
+const nextPeriod = (at: string) => `${new Date(Date.parse(at)
+  + 4 * 3_600_000).toISOString().slice(0, 10)}-30d`;
 
 /** One more picture post, asked of the client and released at once. */
 async function dailyPost(r: Road, k: number) {
@@ -168,11 +170,14 @@ export async function learningNote(r: Road) {
 
 export async function nextCalendar(r: Road) {
   const { w, client } = r;
-  r.period = nextPeriod(r.period);
-  expect(r.period).toBe("2026-12-31-30d");
+  const first = r.period;
+  r.period = nextPeriod(w.time.iso());
+  const start = r.period.slice(0, 10);
+  // not before the first period has run its thirty days
+  expect(start >= marketingPeriodShift(first, 1)!.slice(0, 10)).toBe(true);
   const budget = await w.services.setup.saveBudgets({ session: r.session,
     client, contentCreating: "800.00", boostingAndOthers: "400.00",
-    start: "2026-12-31", days: 30 });
+    start, days: 30 });
   expect(budget, JSON.stringify(budget)).toMatchObject({ ok: true });
   const before = w.said.length;
   await walk(r);
@@ -204,7 +209,7 @@ export async function nextCalendar(r: Road) {
 export async function nextInvoice(r: Road) {
   const { s, w } = r;
   const c = await s.flow.choose(r.client, "standard",
-    { start: "2026-12-31", days: 30 });
+    { start: r.period.slice(0, 10), days: 30 });
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   expect(marketingPeriodKey(c.order.period)).toBe(r.period);
   const p: any = await s.flow.pay(r.client, c.order.id, {

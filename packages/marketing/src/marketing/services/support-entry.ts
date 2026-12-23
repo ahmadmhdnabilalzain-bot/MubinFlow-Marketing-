@@ -2,6 +2,7 @@
 // agent for its matter (LEDGER 4rd), and one acknowledgement queued in
 // the client record's outbox. Nothing is sent from here and no person
 // is told: the seat reads its entries.
+import { marketingCardRefusal } from "./card-words";
 import {
   marketingClientLine, MarketingSupportEntry as Entry,
   type MarketingSupportTopic,
@@ -45,6 +46,8 @@ const ACK = marketingClientLine("support-entry.ack");
 export async function marketingFileSupport(env: MarketingSupportEnv,
   i: MarketingSupportInput): Promise<MarketingAnswer<
   { entry: MarketingSupportEntry }, string>> {
+  const card = marketingCardRefusal(i.message);
+  if (card) return card;
   const client = i.client ?? env.fallbackClient;
   const message = one(i.message);
   const forwardTo = env.forwardTo?.trim() || undefined;

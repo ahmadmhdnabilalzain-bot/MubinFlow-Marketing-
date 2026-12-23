@@ -7,6 +7,7 @@ import {
 import type { NewUnit } from "@payroll/marketing-queue";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
+import { clientRecords } from "./client-records";
 import {
   runPostUnit, scheduleOrderJobs, type ContentPiece, type ScheduleConfig,
   type SchedulePorts,
@@ -42,15 +43,9 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
   const queue: NewUnit[] = [];
   const state = { pieces: o.pieces ?? [piece()], approval: o.approval,
     pay: o.pay ?? true };
-  const approvedSilence: string[] = [];
   const ports: SchedulePorts = {
     orders: async () => ["o1"], config: async () => cfg,
     content: async () => state.pieces,
-    approveBySilence: async (_c, _o, id, at) => {
-      approvedSilence.push(id);
-      return { how: "silence", at, fingerprint: state.pieces.find((x) =>
-        x.id === id)!.fingerprint };
-    },
     zernio: createZernio({ apiKey: "k", http: fake.http,
       wait: async () => {} }),
     connectUrl: async (_c, _o, p) => `https://link.example/${p}`,
@@ -62,10 +57,11 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
       : { ok: false, reason: "unpaid" } };
   const records = memoryRecords();
   const notified: unknown[] = [];
+  // the client's own records, which the post step judges against
+  const { market, seeded, ports: own } = clientRecords((n) =>
+    notified.push(n));
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t", ports: {},
-    host: { run: {}, ports: { notify: { put: async (_c: string,
-      n: unknown) => { notified.push(n); return { ok: true }; } },
-    store: { get: async () => ({ ok: false }) } } } } as never;
+    host: { run: {}, ports: own } } as never;
   const tick = (at: string) => scheduleOrderJobs(e, ports, "demo-bakery", at);
   const drain = async (at: string) => {
     const out: string[] = [];
@@ -76,5 +72,5 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
     return out;
   };
   return { fake, ports, queue, state, tick, drain, records, e,
-    approvedSilence };
+    market, seeded, notified };
 }

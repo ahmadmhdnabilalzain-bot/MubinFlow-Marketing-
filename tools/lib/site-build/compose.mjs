@@ -87,13 +87,34 @@ function faqIn(ctx, file) {
   return faq.length ? { faq } : {};
 }
 
-/** What a product page tells search engines: the product by its name and
- * the page's own words, with no price and no offer. */
-function productIn(page, ctx, description) {
+const plain = (t) => String(t ?? '').toLowerCase().replace(/[\s,]+/g, ' ')
+  .trim();
+const amount = (t) => /\d[\d,]*(?:\.\d+)?/.exec(t)?.[0].replaceAll(',', '');
+
+/** The offers of one product: its filed prices that the page shows. No
+ * sentence of the page is ever read as a price. */
+function offerIn(page, ctx, lang, name) {
+  const doc = page.doc?.[lang];
+  const shown = plain([...(doc?.lead ?? []), ...(doc?.sections ?? [])
+    .flat()].map((n) => n.t).join(' ')).replaceAll(' ', '');
+  const mine = (item) => plain(name) === plain(item)
+    || plain(name).endsWith(`- ${plain(item)}`);
+  const offers = (ctx.onFile?.prices ?? [])
+    .filter((p) => mine(p.item) && new RegExp(`(?<![\\d.])${
+      amount(p.price)}(?![\\d.]*\\d)`).test(shown))
+    .map((p) => ({ '@type': 'Offer', priceCurrency: 'AED',
+      price: amount(p.price), description: p.price }));
+  return offers.length ? { offers } : {};
+}
+
+/** What a product page tells search engines: the product by its name,
+ * the page's own words, and an offer only of a filed price it shows. */
+export function productIn(page, ctx, lang, description) {
   if (kindOf(page, ctx) !== 'product') return {};
-  return { service: { '@type': 'SoftwareApplication', description,
-    name: productOf(page, ctx).name,
-    applicationCategory: 'BusinessApplication' } };
+  const { name } = productOf(page, ctx);
+  return { service: { '@type': 'SoftwareApplication', description, name,
+    applicationCategory: 'BusinessApplication',
+    ...offerIn(page, ctx, lang, name) } };
 }
 
 /** The technical layer spec of the whole site. */
@@ -109,7 +130,7 @@ export function siteSpec(ctx, list) {
     return { path: urlOf(file), lang, core: kindOf(page, ctx) !== 'legal',
       ...faqIn(ctx, file),
       title: ar ? seo.titleAr : seo.titleEn,
-      description, ...productIn(page, ctx, description),
+      description, ...productIn(page, ctx, lang, description),
       ...(page.key === 'home' ? { home: true, homeLabel: ctx.brand }
         : { crumbs: [[ctx.brand, urlOf(ctx.pages[0].files[lang])],
           [ar ? seo.titleAr : page.name, urlOf(file)]] }),

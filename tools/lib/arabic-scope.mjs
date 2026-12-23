@@ -36,6 +36,8 @@ export const RULES = [
   S('tools/lib/site-build-fixture.mjs', 'fixture of the build tests'),
   M('tools/lib/site-build/render.mjs',
     'the Arabic colon and comma that part a title; never shown'),
+  M('tools/lib/site-build/face-width.mjs',
+    'letters counted to measure how wide a typeface runs; never shown'),
   F('tools/lib/site-build/ui-words.mjs',
     'the name of the Arabic language, as every language menu writes it'),
   M('tools/lib/site-build/copy-parse.mjs',

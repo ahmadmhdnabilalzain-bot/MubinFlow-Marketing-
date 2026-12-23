@@ -60,8 +60,8 @@
   // a held send is never repeated by the doors, so the next is a new one;
   // no answer at all keeps the id, so a resend cannot double
   const deliver = () => post().then(async (r) => {
-    if (r.ok) return true;
     const answer = await r.json().catch(() => ({}));
+    if (r.ok && answer.ok === true) return true;
     if (answer.code === 'held') sendId = newId();
     return false;
   }, () => false);

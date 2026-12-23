@@ -67,7 +67,8 @@ async function nextOf(e: MarketingBillingEnv, i: In) {
   const p = marketingPeriodOf(i.period);
   const l = p ? await e.ports.store.list(i.client, "signup-order") : null;
   const monthly = p !== null && l?.ok === true && l.records.some((r) =>
-    marketingPeriodKey(r.record.period) === i.period
+    r.record.replacedBy === undefined
+    && marketingPeriodKey(r.record.period) === i.period
     && marketingIsMonthly(r.record.service));
   if (!p || !monthly) return marketingNextPeriod(i.period);
   const start = iso(Date.parse(`${p.end}T00:00:00Z`) + DAY_MS);

@@ -75,7 +75,8 @@ function referenceJobs(refs: string[], notes: string[]): Job[] {
 
 async function keepFilm(env: MarketingToolEnv, j: Job,
   m: { video: Uint8Array; frames: Uint8Array[]; renderer: string;
-    gpu: boolean }, notes: string[]): Promise<MarketingSiteCheckFilm | null> {
+    gpu: boolean; stored?: () => void }, notes: string[]):
+  Promise<MarketingSiteCheckFilm | null> {
   const { client } = env.run;
   const put = (bytes: Uint8Array, extension: string) =>
     env.ports.files.put(client, { purpose: PURPOSE, bytes, extension });
@@ -85,6 +86,7 @@ async function keepFilm(env: MarketingToolEnv, j: Job,
       + say(v.message, 120));
     return null;
   }
+  m.stored?.();
   const stills = await Promise.all(m.frames.map((f) => put(f, "jpeg")));
   const frames = stills.flatMap((s) => s.ok ? [s.ref] : []);
   if (frames.length < stills.length) notes.push(`${stills.length

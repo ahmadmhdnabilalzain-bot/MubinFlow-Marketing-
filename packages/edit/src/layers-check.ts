@@ -4,6 +4,7 @@
 // the studio's own measuring pass refuses what it refuses anywhere:
 // words cut by the frame, outside the safe area, too small, on a
 // ground that is too weak, or colliding. A refusal names the layer.
+import { END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { marketingStudioMeasure } from "@payroll/marketing-studio";
@@ -30,7 +31,7 @@ export async function checkLayers(t: Timeline, base: string, work: string,
     const ground = path.join(dir, `${l.id}-behind.mp4`);
     await ffmpeg(["-ss", String(l.at), "-t", String(l.seconds), "-i",
       r.file, "-vf", `scale=${t.canvas.width}:${t.canvas.height},fps=`
-      + `${t.canvas.fps}`, "-an", "-c:v", "libx264", "-crf", "12",
+      + `${t.canvas.fps},${END_709}`, "-an", "-c:v", "libx264", "-crf", "12",
     "-pix_fmt", "yuv420p", ground]);
     const file = lay(path.join(dir, l.id));
     fs.writeFileSync(file, JSON.stringify(layerComposition(t, l, ground,

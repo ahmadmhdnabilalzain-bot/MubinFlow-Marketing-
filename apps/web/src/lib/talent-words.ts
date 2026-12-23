@@ -13,7 +13,7 @@ export const PAGE = {
 } as const;
 
 export const ERRORS: Record<Code | "email" | "too-many" | "other"
-  | "code" | "proof", string> = {
+  | "card" | "code" | "proof", string> = {
   "bad-name": "Give your full name.",
   "bad-age": "Give your age as a whole number.",
   "under-age": "You must be 18 or over to sign up.",
@@ -36,6 +36,7 @@ export const ERRORS: Record<Code | "email" | "too-many" | "other"
   "no-sample": "Upload at least one sample photo or video.",
   "bad-sample": "Samples must be JPG, PNG or WebP photos under 8 MB, or "
     + "MP4 videos under 40 MB, each with a category (12 files at most).",
+  card: "We saw a card number; it was not kept. Remove it.",
   "no-consent": "Please agree to us keeping your details.",
   email: "That is not an e-mail address.",
   "too-many": "Too many tries. Wait a few minutes and try again.",

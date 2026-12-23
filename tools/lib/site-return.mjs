@@ -4,7 +4,7 @@
 // with the note on it as an open item, so the next `make` has its maker
 // revise it and file it to wait again. The others stay waiting.
 import { waitFile } from './wait-file.mjs';
-import fs from 'node:fs';
+import { writeAtomic } from './atomic-write.mjs';
 import path from 'node:path';
 import {
   docOf, json, logEvent, openMakeHost, refuse, uae,
@@ -24,14 +24,18 @@ export const noteOf = (v) => String(v).replace(/^[\s-]+/, '').trim();
 async function sendBack(w, artifact, version, who, note) {
   const found = await docOf(w, artifact, version);
   if (!found) return `no ${artifact} v${version} in the product store`;
+  const asked = `The client asks: ${note}`;
+  // returned by a run that stopped before the order was written: the
+  // rest is still to be done, not refused
+  if (found.record.envelope.status === 'changes-requested'
+    && found.record.envelope.openItems?.[0]?.item === asked) return null;
   const today = uaeToday(Date.now());
   const moved = w.e.marketingApplyMove(found.record.envelope,
     { kind: 'client-return', name: who, role: 'client', date: today },
     { today, major: false, newerSignedOff: false });
   if (!moved.ok) return moved.message;
   // first, so that the maker reads the client's words before the rest
-  const openItems = [{ item: `The client asks: ${note}`,
-    owner: PRODUCER[artifact] },
+  const openItems = [{ item: asked, owner: PRODUCER[artifact] },
   ...(moved.envelope.openItems ?? [])];
   const put = await w.store.replace(w.client, 'document', { ...found.record,
     envelope: { ...moved.envelope, openItems } }, found.version);
@@ -57,7 +61,7 @@ export async function returnSiteDoc(fileName, artifact, opts, deps) {
     const bad = await sendBack(w, artifact, version, who, note);
     if (bad) return refuse([`signoff-store: ${bad}`]);
     const doc = (await docOf(w, artifact, version)).record;
-    fs.writeFileSync(waitFile(fileName, order, mark.doc), json({
+    writeAtomic(waitFile(fileName, order, mark.doc), json({
       envelope: doc.envelope, body: doc.body }));
     order.awaiting = order.awaiting.filter((a) => a !== mark);
     order.docChanges = [...(order.docChanges ?? []),

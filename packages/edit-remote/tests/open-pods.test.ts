@@ -10,6 +10,7 @@ import { readUsage, withUsage } from "../../../tools/lib/usage.mjs";
 import { readTimeline } from "../../edit/src/timeline";
 import { gateway } from "../src/gateway";
 import { remoteBlenderEngine } from "../src/remote";
+import { reapPods } from "../src/open-pods";
 import { startPod, terminatePod } from "../src/runpod";
 import { BASE, TOKEN, fakeEnv, seam, type Env } from "./support/fake";
 
@@ -75,7 +76,7 @@ describe("a call that never answers", () => {
 });
 
 describe("a pod a killed run left", () => {
-  it("is ended at the next start and its record goes", async () => {
+  it("past its time limit is ended at the next start", async () => {
     const env = await deletable();
     const jobs = path.join(dir, "jobs-killed");
     fs.mkdirSync(jobs, { recursive: true });
@@ -197,6 +198,90 @@ describe("a run killed while its media was still going up", () => {
       return inner(u, i);
     }) as typeof fetch;
     await run(engine(stuck, jobs), "w-mid").catch(() => undefined);
-    expect(seen[0].media.in).toContain(`jobs/${seen[0].id}/in/0-a.mp4`);
+    const media = `jobs/${seen[0].id}/in/0-a.mp4`;
+    expect(seen[0].media.in).toContain(media);
+    // the next start: the record as the killed run left it, long ago
+    fs.writeFileSync(path.join(jobs, "dead.json"),
+      JSON.stringify({ ...seen[0], startedAt: 1 }));
+    env.BUCKET.m.set(media, new Uint8Array([1]));
+    await reapPods({ jobs, http: inner, gateway: gateway({ base: BASE,
+      token: TOKEN, http: inner }) });
+    expect(env.BUCKET.m.has(media)).toBe(false);
+    expect(records(jobs)).toEqual([]);
+  }, 120_000);
+});
+
+describe("a young pod a killed run left", () => {
+  it("is waited for and collected, with no second purchase", async () => {
+    const env = await deletable();
+    const jobs = path.join(dir, "jobs-young");
+    let posts = 0, ends = 0, jobUrl = "";
+    let manifest: Uint8Array = new Uint8Array();
+    let kept: [string, string] | null = null, dead = true;
+    let gone = false, reads = 0;
+    const inner = seam(env, async (r) => {
+      if (r.method === "DELETE") {
+        ends++; gone = !dead; return Response.json({});
+      }
+      if (r.method === "GET") {
+        return Response.json({ pods: [{ id: "p1", name: kept![1] }] });
+      }
+      posts++;
+      jobUrl = (await r.json()).env.JOB_URL;
+      manifest = env.BUCKET.m.get(keyOf(jobUrl))!;
+      return Response.json({ id: "p1", cost: 0.3, gpu: { id: "x" } });
+    });
+    const http = (async (u: any, i?: RequestInit) => {
+      const url = String(u instanceof Request ? u.url : u);
+      if (dead && url.includes("status.json")) {
+        const f = records(jobs)[0]!;
+        const text = fs.readFileSync(path.join(jobs, f), "utf8");
+        kept = [f, JSON.parse(text).name];
+        fs.writeFileSync(path.join(dir, "young.json"), text);
+        throw new Error("killed here");
+      }
+      // the render finishes a while later, unless its pod was ended
+      if (!dead && !gone && url.includes("status.json") && ++reads === 4) {
+        env.BUCKET.m.set(keyOf(jobUrl), manifest);
+        await finish(env, jobUrl);
+      }
+      return inner(u, i);
+    }) as typeof fetch;
+    await run(engine(http, jobs), "w-y1").catch(() => undefined);
+    // what a killed process leaves: its record, and its pod running
+    fs.copyFileSync(path.join(dir, "young.json"), path.join(jobs, kept![0]));
+    dead = false;
+    const before = ends;
+    const r: any = await run(engine(http, jobs), "w-y2");
+    expect(r.ok).toBe(true);
+    expect(posts).toBe(1);
+    expect(ends).toBe(before + 1);
+  }, 120_000);
+});
+
+describe("a pod that would not end", () => {
+  it("is never joined by a second one for the same work", async () => {
+    const env = await deletable();
+    const jobs = path.join(dir, "jobs-stuck");
+    let posts = 0, name = "";
+    const http = seam(env, async (r) => {
+      if (r.method === "DELETE") return new Response("", { status: 500 });
+      if (r.method === "GET") {
+        return Response.json({ pods: [{ id: "p1", name }] });
+      }
+      posts++;
+      const b = await r.json();
+      name = b.name;
+      const m = JSON.parse(new TextDecoder().decode(env.BUCKET.m.get(
+        keyOf(b.env.JOB_URL))));
+      env.BUCKET.m.set(keyOf(m.outputs.status), new TextEncoder().encode(
+        '{"ok":false,"error":"no GPU"}'));
+      return Response.json({ id: "p1", cost: 0.3, gpu: b.gpu });
+    });
+    await run(engine(http, jobs), "w-s1");
+    const again: any = await run(engine(http, jobs), "w-s2");
+    expect(again.ok).toBe(false);
+    expect(JSON.stringify(again)).toContain("no second one");
+    expect(posts).toBe(1);
   }, 120_000);
 });

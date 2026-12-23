@@ -1,0 +1,28 @@
+{
+ "directions": [
+  {
+   "id": "a",
+   "name": "Stand-in A",
+   "idea": "A scripted direction that proves the order runs.",
+   "file": "directions/a.html",
+   "sha256": "01634bfda124dfe9e73fbf5c7ed9a919ae01fe2cb190799713542f39965ffa22",
+   "openChecks": 0
+  },
+  {
+   "id": "b",
+   "name": "Stand-in B",
+   "idea": "A scripted direction that proves the order runs.",
+   "file": "directions/b.html",
+   "sha256": "da2e617dcb5af09c94c139fd90228f0f45c0b5b08e451a5e8cf01ee9ddbd4df5",
+   "openChecks": 0
+  },
+  {
+   "id": "c",
+   "name": "Stand-in C",
+   "idea": "A scripted direction that proves the order runs.",
+   "file": "directions/c.html",
+   "sha256": "8bf3e8a8948babbafe1eccf0969a5355f695a93d1b56fd7eeed00ffad10c8707",
+   "openChecks": 0
+  }
+ ]
+}

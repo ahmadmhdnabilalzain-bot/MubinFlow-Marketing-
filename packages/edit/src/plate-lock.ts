@@ -2,6 +2,7 @@
 // the generated frames, on a track that follows the product through
 // the shot, so its label and logo are the client's pixels and are never
 // redrawn by a model. The picture is scaled and moved, not repainted.
+import { END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import { ffmpeg } from "./ff";
 
@@ -55,7 +56,8 @@ export function refusePlate(p: PlateLock): string | null {
 export function plateFilter(track: TrackPoint[]): string {
   return `[1:v]format=rgba,scale=w='${line(track, "w")}':h=-2:`
     + `eval=frame[p];[0:v][p]overlay=x='${line(track, "x")}':`
-    + `y='${line(track, "y")}':eval=frame:format=auto:shortest=1[v]`;
+    + `y='${line(track, "y")}':eval=frame:format=auto:shortest=1,`
+    + `${END_709}[v]`;
 }
 
 /** Writes the shot with the product plate locked over it. Returns a

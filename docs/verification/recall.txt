@@ -1,0 +1,85 @@
+W-RECALL: the right section in the top three (2026-12-23)
+Set: evals/retrieval/questions.json, 318 asks. Held-out hard asks are
+scored only, never read and never tuned on. 49,968 sections. Free local
+models on 4 CPU cores; no paid call, no key.
+
+== Held-out hard asks, the agent's whole search ==
+                          set 1 (32)          set 2 (53)     both (85)
+                       R@3  R@5  R@10      R@3  R@5  R@10      R@3
+1 as it stood         65.6 71.9 71.9      73.6 75.5 83.0      70.6
+3a + second model     75.0 78.1 81.3      67.9 69.8 83.0      70.6
+3b + blend (shipped)  75.0 81.3 84.4      69.8 79.2 86.8      71.8
+Both sets together, R@5: 74.1 before, 80.0 shipped. R@10: 78.8, 85.9.
+The agent is handed 5 sections by default, so R@5 is what it sees.
+Bar: 85 on held-out set 2, top three. NOT REACHED (69.8). The floor test
+keeps the bar and stays todo. Exact asks held (floor test passes).
+On set 2 the top three went from 73.6 to 69.8 (two asks of 53); one ask
+is 1.9 points. The choices were made on the tuning asks, not on this.
+Time per query: 3.1 s before, 3.8 s with the second model (this machine).
+
+== 2. Tuning asks only (161): where the first list stands ==
+Right section found (per cent), word search alone, top 200 of any query:
+83; e5-small alone, top 3: 26; so the meaning list was the first target.
+Model trials on a 19,667-section subset (top three of meaning alone):
+e5-small 34.2; bge-small-en-v1.5 45.3 (heading and body) and 46.6 (same
+text as e5). Pool of both together: 87.6 at 75 against 82.0 with e5.
+Tried and not adopted: a whole-file bonus, weighting words higher.
+
+== 3. What was kept ==
+a. bge-small-en-v1.5 (MIT, 8-bit onnx, 34 MB) searched beside
+   multilingual-e5-small, each with its own index; lists fused.
+b. The reranker's order mixed with the pool's order at half weight
+   (reciprocal rank, k = 3). On the tuning asks, full corpus:
+   R@3 60.2 -> 61.5, R@5 65.8 -> 67.7, R@10 72.7 -> 75.2.
+Index: 49,954 texts a model, 19.2 MB each; 1,006 s (e5), 1,204 s (bge).
+
+== 5. The server (not deployed, the image not built here) ==
+Models pinned by revision and SHA-256 (tools/model_pins.py); the image
+copies the pins and builds both indexes; the host's health answer has
+the part knowledge-search. Run of the real check on this machine:
+
+whole:
+  ok=true
+  words, 2 meaning models and the reranker; 49954 sections indexed
+RERANK=off:
+  ok=false
+  knowledge search is degraded: words only, switched off (RERANK=off)
+second index absent (the base copy):
+  ok=false
+  knowledge search is degraded: bge: no embedding index built (run node
+  tools/build-embeddings.mjs); run node tools/build-embeddings.mjs
+
+== 6. One dry order step, live (node tools/retrieval-live.mjs) ==
+social-content, social-calendar (make), instagram, reel. Ask: how long
+can I reply privately to a comment on our reel and what window applies
+to messages. Reranker used both times (bge-reranker-base).
+
+Before (base branch):
+1. social-media-manager/frameworks/api-limits.md
+   Comments and messages
+2. social-media-manager/frameworks/crisis-severity.md
+   First hour, any level of 2 or above
+3. social-media-manager/frameworks/response-matrix.md
+   The matrix
+4. social-media-manager/frameworks/response-matrix.md
+   Worked mini-example
+5. zernio/comments-api.md
+   Rate limits
+
+After:
+1. social-media-manager/frameworks/api-limits.md
+   Comments and messages
+2. social-media-manager/frameworks/response-matrix.md
+   Worked mini-example
+3. social-media-manager/frameworks/crisis-severity.md
+   First hour, any level of 2 or above
+4. zernio/comments-api.md
+   Rate limits
+5. social-media-manager/frameworks/response-matrix.md
+   The matrix
+
+After: the maker record keeps 5 sections, the reviewer reads the same 5,
+and a reviewer given fewer is refused (4vc).
+
+Re-run after merging the integration branch (3 sections changed, both
+indexes topped up): the floor test printed the same held-out numbers.

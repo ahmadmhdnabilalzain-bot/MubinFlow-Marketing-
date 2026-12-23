@@ -2,6 +2,7 @@
 // its field order; `bwdif` then removes the combing. `frame` keeps the
 // rate, `field` doubles it. A source that measures as progressive is
 // refused unless `force` is set.
+import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import { ff, ffmpeg, rgbAt } from "./ff";
 import { probeSource } from "./probe";
 import { needFilters } from "./redact";
@@ -74,7 +75,8 @@ export async function deinterlace(input: string, output: string,
   }
   const mode = o.mode === "frame" ? "send_frame" : "send_field";
   const parity = detected.order ?? "auto";
-  await ffmpeg(["-i", input, "-vf", `bwdif=mode=${mode}:parity=${parity}`,
+  await ffmpeg(["-i", input, "-vf",
+    chain(`bwdif=mode=${mode}:parity=${parity}`, END_709),
     "-map", "0:v", "-map", "0:a?", "-c:v", "libx264", "-crf", "14",
     "-pix_fmt", "yuv420p", "-c:a", "copy", output]);
   const out = await probeSource(output);

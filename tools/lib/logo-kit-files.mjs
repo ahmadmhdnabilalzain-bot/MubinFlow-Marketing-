@@ -1,0 +1,134 @@
+// The files of a logo delivery the brand kit does not draw (LEDGER 4ta):
+// the tight mark, favicon, app icon, share image, the two wordmarks on
+// one line box, the near-square stacked lockups in English and Arabic,
+// and the versioned manifest. All are code over the identity's own
+// shapes and shaped text: no picture model draws a letter.
+import './logo-tsx.mjs';
+import { sha } from './logo-ban-kit.mjs';
+
+const at = (p) => new URL(p, import.meta.url).href;
+const G = await import(at('../../packages/brand-kit/src/geometry.ts'));
+const BKK = await import(at('../../packages/brand-kit/src/index.ts'));
+
+export const VOID = '#08080a';
+const VERSION = '1.0.0';
+const SIDE = 200;
+const half = (v) => Math.round(v * 2) / 2;
+const up = (v) => Math.ceil(v * 2) / 2;
+
+/** The lockup's items of one part, with their palette hex. */
+function partOf(id, lockup, part) {
+  const hex = Object.fromEntries(id.palette.map((p) => [p.id, p.hex]));
+  return BKK.layout(id, lockup).items.filter((i) => i.part === part)
+    .map((i) => ({ cmds: i.cmds, hex: hex[i.colour] }));
+}
+
+const boxOf = (items) => G.union(items.map((i) => G.bbox(i.cmds)));
+
+/** The items scaled by k, their ink's top left corner put at (x, y). */
+function fit(items, k, x, y) {
+  const b = boxOf(items);
+  return items.map((i) => ({ hex: i.hex, cmds: G.mapPoints(i.cmds,
+    (px, py) => [half((px - b.x0) * k + x), half((py - b.y0) * k + y)]) }));
+}
+
+const size = (items) => { const b = boxOf(items);
+  return { w: b.x1 - b.x0, h: b.y1 - b.y0 }; };
+
+const svg = (w, h, items) => Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" `
+  + `width="${w}" height="${h}">${items.map((i) =>
+    `<path fill="${i.hex}" d="${G.toD(i.cmds)}"/>`).join('')}</svg>\n`);
+
+const png = (items, vw, vh, w, h, ground) => BKK.encodePng(
+  BKK.renderLayers(items, vw, vh, w, h, ground));
+
+/** The mark alone, its view box the ink itself. */
+function tightMark(mark) {
+  const s = size(mark), items = fit(mark, SIDE / Math.max(s.w, s.h), 0, 0);
+  const b = size(items);
+  return svg(up(b.w), up(b.h), items);
+}
+
+/** The mark centred in a square, filling `share` of it. */
+function squared(mark, share) {
+  const s = size(mark), k = SIDE * share / Math.max(s.w, s.h);
+  return svg(SIDE, SIDE, fit(mark, k, (SIDE - s.w * k) / 2,
+    (SIDE - s.h * k) / 2));
+}
+
+/** Both names on one line box, the Arabic ink as tall as the English. */
+function wordmarks(en, ar) {
+  const ink = SIDE / 2, box = ink * 1.2;
+  return Object.fromEntries([['en', en], ['ar', ar]].map(([l, items]) => {
+    const s = size(items), k = ink / s.h;
+    return [l, svg(up(s.w * k), box, fit(items, k, 0, (box - ink) / 2))];
+  }));
+}
+
+/** The mark above the name, near square so an avatar does not crop it. */
+function stacked(mark, word) {
+  const w = SIDE * 2, gap = w * 0.08;
+  const k = w / size(word).w, wh = size(word).h * k;
+  const m = size(mark), side = w - gap - wh;
+  const mk = side / Math.max(m.w, m.h);
+  const h = up(m.h * mk + gap + wh);
+  return { w, h, items: [...fit(mark, mk, (w - m.w * mk) / 2, 0),
+    ...fit(word, k, 0, m.h * mk + gap)] };
+}
+
+/** 1200 x 630: the reversed lockup on the void. */
+function shareImage(id, paper) {
+  const items = BKK.layout(id, 'horizontal').items
+    .map((i) => ({ cmds: i.cmds, hex: paper }));
+  const s = size(items), k = Math.min(800 / s.w, 400 / s.h);
+  return png(fit(items, k, (1200 - s.w * k) / 2, (630 - s.h * k) / 2),
+    1200, 630, 1200, 630, VOID);
+}
+
+function stackedFiles(id, mark, words) {
+  return Object.entries(words).flatMap(([lang, word]) => {
+    const s = stacked(mark, word);
+    const px = { w: 1024, h: Math.round(1024 * s.h / s.w) };
+    return [{ path: `logo/stacked-${lang}.svg`,
+      bytes: svg(s.w, s.h, s.items) },
+    { path: `logo/stacked-${lang}-1024.png`,
+      bytes: png(s.items, s.w, s.h, px.w, px.h) }];
+  });
+}
+
+/** The files to add, given the identity and the brand kit's own logo
+ * files (`made`, paths under logo/). */
+export function deliveryFiles(identity, made) {
+  const id = BKK.parseIdentity(identity);
+  const mark = partOf(id, 'mark', 'mark');
+  const words = { en: partOf(id, 'horizontal', 'latin'),
+    ar: partOf(id, 'arabic', 'arabic') };
+  const paper = id.palette.find((p) => p.id === id.paper).hex;
+  const wm = wordmarks(words.en, words.ar);
+  const files = [
+    { path: 'logo/mark-only.svg', bytes: tightMark(mark) },
+    { path: 'logo/favicon.svg', bytes: squared(mark, 0.92) },
+    { path: 'logo/app-icon.svg', bytes: squared(mark, 0.65) },
+    { path: 'logo/wordmark-en.svg', bytes: wm.en },
+    { path: 'logo/wordmark-ar.svg', bytes: wm.ar },
+    ...stackedFiles(id, mark, words),
+    { path: 'logo/og-image.png', bytes: shareImage(id, paper) }];
+  return [...files, manifest(id.slug, [...made, ...files])];
+}
+
+/** The five files under version control (item 146), by their names. */
+export const manifestNames = (slug) => ({
+  'logo-dark.svg': `logo/svg/${slug}-horizontal-reversed.svg`,
+  'logo-light.svg': `logo/svg/${slug}-horizontal-colour.svg`,
+  'mark-only.svg': 'logo/mark-only.svg',
+  'favicon.svg': 'logo/favicon.svg',
+  'og-image.png': 'logo/og-image.png' });
+
+function manifest(slug, all) {
+  const by = new Map(all.map((f) => [f.path, f.bytes]));
+  const files = Object.fromEntries(Object.entries(manifestNames(slug))
+    .map(([name, p]) => [name, sha(by.get(p))]));
+  return { path: 'logo/kit.json', bytes: Buffer.from(
+    `${JSON.stringify({ version: VERSION, files }, null, 1)}\n`) };
+}

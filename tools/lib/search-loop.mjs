@@ -44,6 +44,17 @@ export function rewrites(ask, bm, ctx = {}) {
   return out.filter((q) => q !== ask).slice(0, MAX_SEARCHES);
 }
 
+/** The reranker's order with the pool's order mixed in at half weight
+ * (reciprocal rank, k = 3; chosen on the training asks, W-RECALL): a
+ * section both lists like is not lost to one reranker score. */
+export function blend(reranked, pool, { k = 3, w = 0.5 } = {}) {
+  const key = (h) => h.doc.id ?? `${h.doc.path}:${h.doc.start}`;
+  const at = new Map(pool.map((h, i) => [key(h), i]));
+  const of = (h, i) => 1 / (k + i + 1) + w / (k + at.get(key(h)) + 1);
+  return reranked.map((h, i) => [of(h, i), h]).sort((a, b) => b[0] - a[0])
+    .map((x) => x[1]);
+}
+
 /** Searches like the agent does. o: { docs, bm, keep, kit, cache, ctx,
  * k }. Returns { hits (reranked, best first, each with `rank`), top,
  * weak, queries, dense, rerank }. */
@@ -60,7 +71,8 @@ export async function agenticSearch(ask, o) {
   const r = await rerankHits(ask, pool, { cache: o.cache,
     reranker: o.reranker, why: o.why });
   const top = r.rerank.used ? r.hits[0]?.rank ?? null : null;
-  return { hits: r.hits, top, weak: top !== null && top < WEAK_BELOW,
+  const hits = r.rerank.used ? blend(r.hits, pool) : r.hits;
+  return { hits, top, weak: top !== null && top < WEAK_BELOW,
     queries, dense, rerank: r.rerank };
 }
 

@@ -41,13 +41,13 @@ export class PyServer {
   constructor(script = SCRIPT, { firstMs = FIRST_MS,
     nextMs = NEXT_MS } = {}) {
     this.firstMs = firstMs; this.nextMs = nextMs;
-    this.script = script; this.waiting = []; this.proc = null;
+    this.script = script; this.args = []; this.waiting = []; this.proc = null;
     this.warm = false; this.ready = null;
   }
 
   start() {
     if (this.proc) return;
-    const p = spawn(python(), [this.script, '--serve'], {
+    const p = spawn(python(), [this.script, '--serve', ...this.args], {
       stdio: ['pipe', 'pipe', 'inherit'] });
     this.proc = p;
     let buf = '';

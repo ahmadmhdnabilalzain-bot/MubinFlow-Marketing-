@@ -1,5 +1,8 @@
 // Voice and dub through fal when no ElevenLabs key is set. Scripted:
 // no live call.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   dubThenRelip, planFalDub, planFalSpeech, runFalSpeech,
@@ -105,4 +108,23 @@ describe("a dub through fal", () => {
         .toBe(false);
       expect(s.seen[0]!.url).toBe(`${FAL}/fal-ai/elevenlabs/dubbing`);
     });
+});
+
+describe("speech whose store never happened", () => {
+  it("is collected again, and released only when told", async () => {
+    const jobs = fs.mkdtempSync(path.join(os.tmpdir(), "speech-jobs-"));
+    const s = speechQueue();
+    const ctx = { client: CLIENT, jobs, planId: "plan-1", key: "id:secret",
+      http: s.http, timeoutMs: 10_000, filmDelivery: "inline",
+      sleep: async () => {}, ceilings: {}, references: [] } as never;
+    const op = planFalSpeech({ text: "hello", voice: "Roger",
+      language: "en" }) as never;
+    const sent = () => s.seen.filter((r) => r.method === "POST").length;
+    expect((await runFalSpeech(ctx, op)).ok).toBe(true);
+    const second: any = await runFalSpeech(ctx, op);
+    expect(sent()).toBe(1);
+    second.stored();
+    await runFalSpeech(ctx, op);
+    expect(sent()).toBe(2);
+  });
 });

@@ -2,6 +2,7 @@
 // (FFmpeg's showwaves) over a solid colour or a still image. The sound
 // is carried through; its loudness is measured before and after and
 // the video's length is measured against the sound's.
+import { rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import { ffmpeg } from "./ff";
 import { loudnessOf, probeSource } from "./probe";
 
@@ -59,7 +60,7 @@ function graph(o: AudiogramOptions, seconds: number, fps: number) {
       + `crop=${w}:${h},setsar=1,fps=${fps}[bg]`;
   return [bg, `[0:a]showwaves=s=${w}x${box.height}:mode=cline:rate=${fps}:`
     + `draw=full:colors=${ffColour(o.wave.colour, "wave colour")}[wave]`,
-  `[bg][wave]overlay=x=0:y=${box.top}:shortest=1,format=yuv420p[v]`]
+  `[bg][wave]overlay=x=0:y=${box.top}:shortest=1,${rgbTo709()}[v]`]
     .join(";");
 }
 

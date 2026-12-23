@@ -37,6 +37,3 @@ export const documentsWait: Words =
 export const finished = (): Words => marketingClientLine("order.finished");
 
 
-/** The client picked; the five minutes to change it run until then. */
-export const locking = (until: string): Words =>
-  marketingClientLine("order.pick-locked", { time: until.slice(11, 16) });

@@ -13,6 +13,7 @@ import { ORDERS, schedulePorts } from "../../worker-service/src/schedule-ports";
 import { postHandler } from "../../worker-service/src/schedule-post-handler";
 import { scheduleOrderJobs } from "../../worker-service/src/schedule-order";
 import { freshQueue, hand } from "./kit";
+import { clientRecords } from "../../worker-service/tests/client-records";
 
 const NOW = "2026-12-21T06:00:00Z";
 const UNIT = "post-demo-co-o1-a-0";
@@ -46,9 +47,8 @@ describe("the scheduling chain on the real queue", () => {
         maySpend: async () => ({ ok: true }),
         enqueue: (u) => enqueue(db, clock, u) });
       const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
-        ports: {}, host: { run: {}, ports: { notify: { put: async () =>
-          ({ ok: true }) }, store: { get: async () => ({ ok: false }) } } }
-      } as never;
+        ports: {}, host: { run: {}, ports: clientRecords(() => {},
+          "demo-co").ports } } as never;
       const o = { db, now: clock, id: "w1", slots: 2,
         settings: POST_QUEUE_SETTINGS, handlers: { [POST_KIND]:
           postHandler(e, ports, () => NOW) },

@@ -1,0 +1,78 @@
+{
+ "client": "mubinflow-app-look",
+ "kind": "app-look",
+ "ownSite": true,
+ "job": "INT-mubinflow-app-look",
+ "orderVersion": 1,
+ "signed": [
+  "app-read",
+  "app-directions",
+  "app-pick"
+ ],
+ "records": [
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:06:12.815Z",
+   "artifact": "app-read",
+   "role": "code",
+   "kind": "make",
+   "files": [
+    "docs/app-read.json"
+   ],
+   "findings": 110,
+   "shots": 96
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [
+    {
+     "id": "a",
+     "kind": "advisory",
+     "status": "open",
+     "raisedBy": "creative-director"
+    },
+    {
+     "id": "b",
+     "kind": "advisory",
+     "status": "open",
+     "raisedBy": "creative-director"
+    },
+    {
+     "id": "c",
+     "kind": "advisory",
+     "status": "open",
+     "raisedBy": "creative-director"
+    }
+   ],
+   "done": true,
+   "finished": "2026-12-23T11:39:48.281Z",
+   "artifact": "app-directions",
+   "role": "graphic-designer",
+   "kind": "make",
+   "files": [
+    "directions/a.html",
+    "directions/b.html",
+    "directions/c.html"
+   ],
+   "sha256s": [
+    "59180d934b66fa9742f8a6d8c1ecd34860515b427aa8b790ff79afcc7bb9612c",
+    "bb9320bbadecf77826da65a0e4277c86de06c262ad3a3054b033625d25aa82ad",
+    "7769ebe03ff3b740fbc6d97c20e686f659f8bd6ec8a39c55b1871bd951201c90"
+   ],
+   "costUsd": 9.230672499999999
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:51:29.501Z",
+   "artifact": "app-pick",
+   "role": "owner",
+   "kind": "pick",
+   "pick": "b",
+   "words": "option B is good."
+  }
+ ]
+}

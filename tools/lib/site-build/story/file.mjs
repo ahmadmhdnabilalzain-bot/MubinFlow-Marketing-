@@ -20,7 +20,9 @@ export const idsOf = (s) => [...new Set([
   s.cover?.own?.desk, s.cover?.own?.phone, ...s.cover?.own?.wall ?? [],
   s.cover?.about,
   ...s.flow?.steps ?? [], s.thread?.screen, s.thread?.phone,
-  ...s.wall?.pieces ?? [], ...Object.values(s.small ?? {}),
+  ...s.wall?.pieces ?? [],
+  // both halves of `small`: the wide screen and what a phone is shown
+  ...Object.entries(s.small ?? {}).flat(),
   ...s.shelf?.screens ?? [],
   ...(s.records ?? []).flatMap((r) => r.views.map((v) => v.screen)),
 ].filter(Boolean))];

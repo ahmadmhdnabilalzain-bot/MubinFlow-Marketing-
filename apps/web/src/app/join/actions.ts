@@ -2,6 +2,7 @@
 // The talent sign-up steps (LEDGER 4wc): the e-mail code first, as in
 // the client sign-up and with the same limits, then the form. No
 // client, seat or session is made: it is a registration only.
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -105,6 +106,9 @@ Promise<State> {
   if (!g.ok) return g.why === "bot" ? back(kind, { error: "proof" })
     : back(kind, { error: "too-many" });
   const w = await signupWorld();
+  // a card number: nothing typed is kept or given back
+  if (marketingCardRefusal(text(form, "availability"), text(form, "line"),
+    text(form, "name"))) return back(kind, { error: "card" });
   const email = text(form, "email");
   const proof = text(form, "proof");
   if (!w.flow.proved(proof, email)) return back(kind, { error: "proof" });

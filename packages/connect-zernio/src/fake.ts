@@ -26,6 +26,14 @@ export type FakeZernio = { http: Http;
   /** What was PUT to the upload address: type, size, and any auth. */
   uploads: Map<string, { type: string; bytes: number;
     auth: string | undefined }>;
+  /** A day on: Zernio no longer knows the posts' idempotency keys. */
+  expireKeys: () => void;
+  /** The next post goes out as a feed post only: its story fails. */
+  partialNext: () => void;
+  /** The next post is made and its answer lost on the way. */
+  loseNext: () => void;
+  /** What the accounts' publishing limits answer from now on. */
+  creator: (info: Record<string, unknown>) => void;
   /** The next calls to `path` answer with these statuses. */
   failNext: (path: string, statuses: number[]) => void };
 
@@ -43,9 +51,14 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const accountRows = new Map<string, Record<string, unknown>[]>();
   const profiles = new Map<string, string>();
   const uploads: FakeZernio["uploads"] = new Map();
-  const tiktokInfo = { privacyLevels: ["PUBLIC_TO_EVERYONE"],
-    postingLimits: { allow_comment: { enabled: true }, allow_duet: {
-      enabled: false }, allow_stitch: { enabled: false } } };
+  const next = { partial: false, lose: false };
+  let tiktokInfo: Record<string, unknown> = { platform: "tiktok",
+    canPostMore: true,
+    privacyLevels: [{ value: "PUBLIC_TO_EVERYONE", label: "Everyone" },
+      { value: "SELF_ONLY", label: "Only me" }],
+    postingLimits: { interactionSettings: { allow_comment: {
+      enabled: true }, allow_duet: { enabled: false }, allow_stitch: {
+      enabled: false } } } };
   const fails = new Map<string, number[]>();
   const http: Http = async (r) => {
     const u = new URL(r.url);
@@ -71,7 +84,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
         auth: r.headers.authorization });
       return { status: 200, body: null };
     }
-    if (/\/accounts\/[^/]+\/tiktok\/creator-info$/.test(path)) {
+    if (/\/accounts\/[^/]+\/publishing-limits$/.test(path)) {
       return { status: 200, body: tiktokInfo };
     }
     if (path === "/profiles") {
@@ -86,6 +99,12 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
         characters: null, tiktokDirectPost: d.platform === "tiktok"
           ? { canPublish: true, alreadyPostedToday: false, reason: "" }
           : null })) } };
+    if (path === "/posts" && r.method === "GET") {
+      const own = u.searchParams.get("externalId");
+      return { status: 200, body: { data: [...posts.values()].filter((p) =>
+        (p as { externalId?: string }).externalId === own),
+      pagination: { hasMore: false, nextCursor: null } } };
+    }
     if (path === "/posts") {
       const key = r.headers["idempotency-key"] ?? "";
       const id = `post-${posts.size + 1}`;
@@ -98,8 +117,19 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
           "unknown_field", message: bad.join(), retryable: false } } };
       }
       if (posts.has(key)) return { status: 200, body: posts.get(key) };
-      posts.set(key, { id, status: "scheduled" });
-      return { status: 201, body: posts.get(key) };
+      const part = next.partial;
+      next.partial = false;
+      const platforms = ((body?.platforms ?? []) as { platform: string;
+        platformOptions?: { contentType?: string } }[]).map((d) => ({
+        ...d, status: part && d.platformOptions?.contentType === "story"
+          ? "failed" : "published" }));
+      posts.set(key, { id, status: part ? "partial" : "scheduled",
+        externalId: body?.externalId ?? null, platforms });
+      if (next.lose) {
+        next.lose = false;
+        throw new Error("the connection dropped");
+      }
+      return { status: part ? 207 : 201, body: posts.get(key) };
     }
     if (path === "/metrics/accounts") {
       const t = totals.get(u.searchParams.get("fromDate") ?? "");
@@ -182,7 +212,17 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
         ?? [] } };
     return { status: 404, body: null };
   };
-  return { http, calls, posts, campaigns, totals, uploads, insights,
+  const expireKeys = () => {
+    for (const [k, v] of [...posts]) {
+      posts.delete(k);
+      posts.set(`gone:${posts.size}:${k}`, v);
+    }
+  };
+  return { http, calls, expireKeys,
+    partialNext: () => { next.partial = true; },
+    loseNext: () => { next.lose = true; },
+    creator: (info) => { tiktokInfo = info; }, posts, campaigns, totals,
+      uploads, insights,
     bestTime, currency, accountRows, adAccountList,
     failNext: (p, s) => { fails.set(p, s); } };
 }
