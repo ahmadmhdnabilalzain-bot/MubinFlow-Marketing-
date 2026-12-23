@@ -8,7 +8,10 @@ import { TOKEN_PURPOSE, type ThreadsCtx } from "./ctx";
 import { isId, type Ans } from "./call";
 
 /** What a link seals. `v` lets a later form be told from this one. */
-export type Session = { v: 1; user: string; id: string; name: string };
+export type Session = { v: 1; user: string; id: string; name: string;
+  /** When this token was taken (ms); Threads renews one only after a
+   * day. */
+  since?: number };
 
 export async function sealSession(ctx: ThreadsCtx, client: string,
   s: Session): Ans<{ ref: string }> {

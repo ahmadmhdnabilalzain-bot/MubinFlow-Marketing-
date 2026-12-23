@@ -54,4 +54,6 @@ export type ThreadsCtx = {
 };
 
 export const API = "https://graph.threads.com/v1.0";
+/** Where a token is renewed: the host alone, with no version. */
+export const TOKEN_ROOT = "https://graph.threads.com";
 export const TOKEN_PURPOSE = "platform-token";

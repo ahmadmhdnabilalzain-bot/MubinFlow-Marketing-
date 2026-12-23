@@ -36,15 +36,14 @@ describe("link", () => {
     expect(await link(t)).toMatchObject({ code: "rate-limited" });
     expect(t.seen.length).toBe(n);
   });
-  it("only the linking service links; refresh is not offered",
+  it("only the linking service links and renews",
     async () => {
       const r = rig();
       expect(await r.connector.link(r.host.capabilities.worker as never,
         CLIENT, {} as never)).toMatchObject({ code: "not-permitted" });
       await link(r);
-      expect(await r.connector.refresh(r.host.capabilities.link,
-        CLIENT, "threads")).toMatchObject({
-        code: "operation-not-offered" });
+      expect(await r.connector.refresh(r.host.capabilities.worker as never,
+        CLIENT, "threads")).toMatchObject({ code: "not-permitted" });
     });
   it("unlink forgets the credential; then nothing publishes",
     async () => {

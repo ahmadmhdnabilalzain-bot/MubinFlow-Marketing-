@@ -65,7 +65,9 @@ describe("what a platform takes", () => {
       const z = createZernio({ apiKey: "k", http: f.http });
       await expect(z.post({ content: "x", idempotencyKey: "k",
         platforms: [{ platform: "instagram", accountId: "a" }],
-        publishNow: true })).rejects.toThrow(/needs a picture/);
+        publishNow: true,
+        approval: { at: "2026-12-20T09:00:00Z" } }))
+        .rejects.toThrow(/needs a picture/);
       expect(f.calls).toHaveLength(0);
     });
 });
