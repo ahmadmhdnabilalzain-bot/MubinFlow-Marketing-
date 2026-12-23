@@ -26,9 +26,12 @@ import * as say from "./ads-order-texts";
 import { chosenHours } from "./answer-window";
 import { clientTold } from "./client-told";
 import {
-  StartRefused, type AdsAct, type AdsMend, type AdsPlan, type AdsPlatform,
+  type AdsAct, type AdsMend, type AdsPlan, type AdsPlatform,
   type AdsPorts, type AdsTotals,
 } from "./ads-ports";
+import {
+  countsLive, settle, switchBuilt, syncLaunched, want,
+} from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
 
 export * from "./ads-core";
@@ -126,6 +129,7 @@ async function plan(r: AdsRun): Promise<Go> {
     (r.s.retired ??= []).push({ platform: x, campaignId:
       r.s.built[x]!.campaignId, plan: old.id, replacedBy: next.id,
     at: r.at });
+    await retire(r, r.s.built[x]!.campaignId);
     delete r.s.built[x];
   }
   const kept = next.platforms.map((p) => p.platform);
@@ -295,6 +299,7 @@ async function build(r: AdsRun): Promise<Go> {
       + "campaign was not built paused within the plan");
     delete r.s.held[pp.platform];
     r.s.built[pp.platform] = b;
+    await switchBuilt(r.e, r.client, r.order, b);
   }
   return waiting ? "wait" : "next";
 }
@@ -309,6 +314,9 @@ async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend) {
       reasons: [mendWords(x, mend).en] });
 }
 
+const retire = (r: AdsRun, campaignId: string) => want(r.e, r.client,
+  r.order, campaignId, (s) => { s.holds.retired ??= r.at; });
+
 /** The days of the plan passed with nothing started: a new plan from
  * tomorrow, the campaigns made again and the sum asked for again. With a
  * platform already running, the team takes it up instead. */
@@ -322,6 +330,7 @@ async function renew(r: AdsRun, x: AdsPlatform) {
     (r.s.retired ??= []).push({ platform: y, campaignId:
       r.s.built[y]!.campaignId, plan: old.id, replacedBy: next.id,
     at: r.at });
+    await retire(r, r.s.built[y]!.campaignId);
   }
   Object.assign(r.s, { plan: next, planNo: no, built: {} });
   delete r.s.money;
@@ -370,20 +379,28 @@ async function launch(r: AdsRun): Promise<Go> {
   }
   const ok = await r.p.maySpend(r.client, r.order, "launch");
   if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
+  // what the start rests on is stored before anything that can spend
+  await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
+  let all = true;
   for (const pp of p.platforms) {
-    if (r.s.launched[pp.platform]) continue;
-    try {
-      await r.p.writers[pp.platform]!.start(r.client, r.order,
-        r.s.built[pp.platform]!, m);
-    } catch (e) {
-      if (!(e instanceof StartRefused)) throw e;
-      r.s.held[pp.platform] = [e.message];
-      if (e.mend === "ended") await renew(r, pp.platform);
-      else await askToMend(r, pp.platform, e.mend);
+    const built = r.s.built[pp.platform]!;
+    await switchBuilt(r.e, r.client, r.order, built);
+    await want(r.e, r.client, r.order, built.campaignId,
+      (s) => { s.approval = m; });
+    const s = await settle(r.e, r.p, r.client, r.order, built.campaignId,
+      r.at);
+    if (s && (s.ran || countsLive(s))) {
+      r.s.launched[pp.platform] ??= { at: s.ran ?? r.at };
+    }
+    if (s?.observed === "live") continue;
+    all = false;
+    r.s.held[pp.platform] = [s?.refused?.why ?? "not started yet"];
+    if (s?.refused?.mend === "ended") {
+      await renew(r, pp.platform);
       return "wait";
     }
-    r.s.launched[pp.platform] = { at: r.at };
   }
+  if (!all) return "wait";
   // client memory: the approved creatives are what was delivered
   await fileHandOver(r.e.records, r.client, Object.values(r.s.creatives)
     .filter((c) => c.status === "approved").map((c) => ({
@@ -420,6 +437,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   }
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
   if (s.step === "running") return { job, slot: "running", state: "done" };
+  await syncLaunched(e, client, order, s);
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
   const began = s.step;

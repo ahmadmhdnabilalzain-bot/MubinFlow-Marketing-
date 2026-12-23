@@ -36,3 +36,10 @@ export function notPausedWords(x: AdsPlatform): Words {
     + "“MubinFlow - Marketing” and press Pause. Our team has been told.";
   return { en, ar: en };
 }
+
+/** A start that did not go through: said as it is, no more. */
+export function notStartedWords(x: AdsPlatform): Words {
+  const en = `${PLATFORM_NAMES[x].en}: your campaign has not started yet. `
+    + "We are trying again, and our team has been told.";
+  return { en, ar: en };
+}

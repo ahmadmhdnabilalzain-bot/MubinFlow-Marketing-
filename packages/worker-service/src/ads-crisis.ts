@@ -28,6 +28,9 @@ import { platformAds } from "./platform-names";
 import { adsLine, AR_COMMA } from "./ads-lines";
 import { recordedNegative, recordedPraise } from "./ads-crisis-signals";
 import { causesBySubject, type CrisisCause } from "./ads-crisis-cause";
+import {
+  countsLive, settle, syncLaunched, want, wanted,
+} from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 
@@ -197,7 +200,11 @@ async function pauseSpend(c: Ctx, alarm: string,
     if (!built || c.s.paused[x] || run?.paused?.[x]) continue;
     if (only && !only.includes(x)) continue;
     try {
-      await c.p.run.pause(c.client, c.order, x, built.campaignId);
+      await want(c.e, c.client, c.order, built.campaignId,
+        (w) => { w.holds.crisis ??= c.at; });
+      const w = await settle(c.e, c.p, c.client, c.order, built.campaignId,
+        c.at);
+      if (!w || countsLive(w)) { failed.push(x); continue; }
       c.s.paused[x] = { at: c.at, alarm };
       note(c.s, c.at, `paused ${x}: spend stopped, replies held`);
     } catch { failed.push(x); }
@@ -208,19 +215,24 @@ async function pauseSpend(c: Ctx, alarm: string,
 /** After the last alarm is lifted, what we paused starts again within
  * the money the client approved, and only if the spend gate agrees. */
 async function restart(c: Ctx): Promise<void> {
-  const money = c.order_s?.money;
-  if (openOf(c.s).length > 0 || !money) return;
-  const run = await c.e.records.get<{ paused?: Record<string, unknown> }>(
-    "ads-run", keyOf(c.client, c.order));
+  if (openOf(c.s).length > 0) return;
+  // the lift is stored before anything starts
+  await c.e.records.put(CRISIS, keyOf(c.client, c.order), c.s);
   for (const x of Object.keys(c.s.paused) as AdsPlatform[]) {
-    // the spend run paused it too (the total or the days): it stays
-    if (run?.paused?.[x]) { delete c.s.paused[x]; continue; }
-    const built = c.order_s?.built[x], w = c.p.writers[x];
-    if (!built || !w) continue;
-    if (!(await c.p.maySpend(c.client, c.order, "restart")).ok) continue;
-    await w.start(c.client, c.order, built, money);
-    delete c.s.paused[x];
-    note(c.s, c.at, `started ${x} again after the client lifted the hold`);
+    const built = c.order_s?.built[x];
+    if (!built) continue;
+    try {
+      await want(c.e, c.client, c.order, built.campaignId,
+        (w) => { delete w.holds.crisis; });
+      const w = await settle(c.e, c.p, c.client, c.order, built.campaignId,
+        c.at);
+      // ended by the spend or the days: it stays ended
+      if (!w || wanted(w) === "ended") delete c.s.paused[x];
+      else if (w.observed === "live") {
+        delete c.s.paused[x];
+        note(c.s, c.at, `started ${x} again after the client lifted it`);
+      }
+    } catch { /* this platform is tried again; the others go on */ }
   }
 }
 
@@ -301,6 +313,7 @@ async function one(e: JobEnv, p: AdsPorts, d: CrisisDeps, client: string,
   if (cfg.closed || !cfg.form) return null;
   const s = await load(e.records, client, order);
   const order_s = await e.records.get<AdsState>(COLL, keyOf(client, order));
+  if (order_s) await syncLaunched(e, client, order, order_s);
   const c: Ctx = { e, p, d, client, order, at, s,
     ...(order_s ? { order_s } : {}) };
   return pass(c, cfg.form.platforms.map((x) => x.platform));

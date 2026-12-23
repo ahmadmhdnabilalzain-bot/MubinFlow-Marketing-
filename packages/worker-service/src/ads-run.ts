@@ -18,8 +18,9 @@ import type { Words } from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
 import { pauseKind } from "./ads-forecast";
 import type { JobEnv, JobRan } from "./jobs";
-import { notPausedWords } from "./ads-mend-words";
-import { fileMatter } from "./team-matter";
+import {
+  countsLive, settle, settleOrder, syncLaunched, want,
+} from "./ads-switch";
 
 export const RUN = "ads-run";
 /** Platforms that cannot hold a total themselves; we stop them early.
@@ -133,18 +134,12 @@ function reason(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan): Why | null {
 
 async function stop(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan,
   why: Why): Promise<void> {
-  try {
-    await c.p.run.pause(c.client, c.order, x, c.s.built[x]!.campaignId);
-  } catch (e) {
-    // never silent: the team first, then the client, each once; then
-    // it is tried again
-    await fileMatter(c.e, `${c.client}/${c.order}/ads-${x}/not-paused`,
-      { client: c.client, order: c.order, kind: "ads-held", at: c.at,
-        reasons: [`A campaign did not pause (${why}): ${
-          (e as Error).message}`] });
-    await tell(c, `not-paused/${x}`, notPausedWords(x));
-    throw e;
-  }
+  const id = c.s.built[x]!.campaignId;
+  await want(c.e, c.client, c.order, id, (s) => {
+    s.holds[why] ??= c.at; });
+  const s = await settle(c.e, c.p, c.client, c.order, id, c.at);
+  // said to the client and the team by the switch; tried again
+  if (!s || countsLive(s)) throw new Error(`${x}: not paused`);
   const spentAed = spentOn(c.rs, x);
   // Recorded once the client is told: a failed message leaves the
   // pause to be made again (it is idempotent) and the message retried.
@@ -211,9 +206,13 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   at: string, force: boolean): Promise<JobRan | null> {
   const key = `${client}/${order}`, job = `ads-run:${order}`;
   const rec = await e.records.get<AdsOrderRecord>(ORDERS, key);
-  if (!rec || rec.closed || (await p.order.config(client, order)).closed) {
-    return null;
-  }
+  if (!rec) return null;
+  const shut = rec.closed === true
+    || (await p.order.config(client, order)).closed === true;
+  // a closed order is the close job's to set right
+  if (shut) return null;
+  // every run sets each campaign beside what the platform says of it
+  await settleOrder(e, p, client, order, at);
   const s = await e.records.get<AdsState>(COLL, key);
   // A half-started order is watched too: what did start spends.
   if (!s || !s.plan || !s.money) return null;
@@ -227,6 +226,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     && Date.parse(at) - Date.parse(rs.readAt) < READ_EVERY_HOURS * HOUR) {
     return null;
   }
+  await syncLaunched(e, client, order, s);
   const c: Ctx = { e, p, client, order, at, today, s, plan: s.plan, rs,
     cap: Math.min(s.plan.totalAed, s.money.totalAed) };
   if (live(c).length === 0) return { job, slot: today, state: "done" };

@@ -136,6 +136,9 @@ export type AdsBuilt = { platform: AdsPlatform; campaignId: string;
 export type AdsBuildAnswer = { ok: true; built: AdsBuilt }
   | { ok: false; why: string; mend?: AdsMend };
 
+/** A campaign's own status as the platform says it now. */
+export type AdsSeen = "live" | "paused" | "ended" | "unknown";
+
 /** gu-ads-meta, and one writer for each other platform. A platform with
  * no writer is a named hold, never a failure. */
 export interface AdsCampaignPort {
@@ -144,9 +147,10 @@ export interface AdsCampaignPort {
    * above either is refused with a reason, nothing is created. */
   build(client: string, order: string, p: AdsPlatformPlan,
     creatives: AdsCreative[]): Promise<AdsBuildAnswer>;
-  /** Starts a built campaign. Called only after the approval. */
+  /** Starts a built campaign. Called only after the approval.
+   * `intent` names this one start: a retry of it carries it again. */
   start(client: string, order: string, built: AdsBuilt,
-    approval: AdsMoneyApproval): Promise<void>;
+    approval: AdsMoneyApproval, intent?: string): Promise<void>;
 }
 
 /** Figures of one platform over a range of Gulf days (inclusive). */
@@ -161,7 +165,10 @@ export interface AdsRunPort {
   spend(client: string, order: string, platform: AdsPlatform,
     campaignId: string, day: string): Promise<AdsDay>;
   pause(client: string, order: string, platform: AdsPlatform,
-    campaignId: string): Promise<void>;
+    campaignId: string, intent?: string): Promise<void>;
+  /** Read from the platform now; `unknown` where it cannot be. */
+  status?(client: string, order: string, platform: AdsPlatform,
+    campaignId: string): Promise<AdsSeen>;
   /** Figures for a range; the machine reads the 30 days before we
    * started (the baseline), the month's report reads the month. */
   totals(client: string, order: string, platform: AdsPlatform,
