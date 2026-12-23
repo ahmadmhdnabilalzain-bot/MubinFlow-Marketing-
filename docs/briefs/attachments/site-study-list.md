@@ -115,4 +115,16 @@ first studies told WHAT is there; they must also tell HOW it behaves.
 Someone who did not write the study looks again as "How many pictures"
 says, with the study beside it, and lists what is missing or wrong. The
 site is visited again for whatever the recordings do not show. Only then
-is `studied` set in `org/sector-bar.json`.
+is `studied` set in `org/sector-bar.json`, with the study's path beside
+it (`"study": "skills/taste/library/websites/<name>.md"`).
+
+`node tools/site-study-pass.mjs <study.md>` says what is still open, and
+a test refuses a mark while it finds anything: "not tried", "not
+measured", "not rechecked", "not verified", "could not be ...", a tablet
+known from stills, a missing point, or sheet counts that differ. The
+counts stand in the second look as "desktop 147 of 147 sheets, phone 27
+of 27 sheets". Such a line is closed by trying the thing on a visit, not
+by wording it away. What nobody may see (a page behind a sign-in, a shop
+on another address) is listed after "Unseen:", with the reason. Type,
+sizes, download weight and libraries are read from the page itself; the
+kind of sound is told from its levels and spectrogram beside the film.
