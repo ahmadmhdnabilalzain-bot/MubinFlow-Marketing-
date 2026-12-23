@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2779,
-   "bytes": 14834143
+   "bytes": 14836276
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42613,9 +42613,9 @@
       "landonorris.md": [
        "Lando Norris",
        "3D helmet, three inner pages and a store elsewhere",
-       "7b0ce24cfa8d164c",
+       "2ba9da0b6a0e1c92",
        "studies",
-       15055
+       17188
       ],
       "lexis-world.md": [
        "Lexi's World",

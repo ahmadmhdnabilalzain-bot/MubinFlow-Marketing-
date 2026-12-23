@@ -84,6 +84,27 @@ are of about 24 screens at 1280 x 720 (estimate).
 
 Scrolling back up plays the same states in reverse (4:00 to 4:10).
 
+Inner pages, in order of scroll:
+
+- On Track (main walk 4:38 on; study-a2 rec-010): "On" in lime hand
+  and "Track" across the top, the black-and-gold helmet at the left, a
+  line of last lap, age and town, the next-race cards with a turning
+  track drawing; the helmet then turns and shrinks into the middle of a
+  five-line statement; a podium count taller than the screen; career
+  figures that count up and a season table with lime bars; a blue
+  table of best results, the pointer's row in lime with its photo;
+  photo wall; helmet grid; store block; socials; footer.
+- Off Track (pages recording): "Off Track" in serif and sans over a
+  large off-duty photograph; a drifting sponsor row; a six-line
+  statement with a small photograph changing over it; "Personal
+  projects", a run of frames that travels sideways (padel, photography,
+  a brick-built helmet, golf); helmets, store, socials, footer.
+- Calendar (main walk 5:28 to 5:56): "Upcoming 2026 calendar" with the
+  signature drawn across it; standing and round; two outline buttons;
+  a framed panel for the next circuit (dates, length, distance, first
+  year, laps, session results) over the glowing circuit; then a table of
+  rounds with finish and fastest lap, past rounds struck through.
+
 ## 4. Models and scenes
 
 - Three compressed 3D models on first load: helmet (137 KB), disco-ball
@@ -97,7 +118,7 @@ Scrolling back up plays the same states in reverse (4:00 to 4:10).
   and ends as a small badge between laurels.
 - Calendar and On Track: a circuit as a raised glowing lime ribbon with
   thin posts at the turns, sweeping slowly to and fro by itself.
-- Not-found: one helmet turns alone, a full turn in about 27 s.
+- Not-found: one helmet turns alone, a full turn in about 25 s.
 
 ## 5. Materials, light, effects
 
@@ -125,8 +146,8 @@ Scrolling back up plays the same states in reverse (4:00 to 4:10).
 
 One accent everywhere. Themes change by scroll, as one slow blend (photo
 wall) or a hard edge that slides over (grid, store, footer). No switch.
-On the return visit a flat blue band sat behind the header from the
-"Pre-F1 career" block down; not seen on the main walk.
+On the return visit the header kept a flat blue band from the blue
+results table down to the footer; not seen on the main walk.
 
 ## 7. Type
 
@@ -156,7 +177,8 @@ to 1.5 percent of width at the edges, very tight.
 - Opening, from 4:12.8: a dark olive sheet with a curved lower edge drops
   over the page in 0.5 s; four portraits unfold from curved masks one by
   one while the four names rise line by line and lime dashes slide in;
-  all set by 1.0 s. The button becomes a cross.
+  names and pictures set by 1.0 s, the small lines by about 1.5 s. The
+  button becomes a cross.
 - Open: portraits two by two on the left, names on the right, the current
   page struck through by a lime line, badge, "Business enquiries", socials.
 - Item hover: letters slice and roll upward in turn (0.35 s), turn lime,
@@ -211,8 +233,8 @@ are cut-outs on black, all at the same three-quarter angle. No film.
 
 ## 14. Sound
 
-None. The whole 358 s desktop track is silent but for one blip at the very
-end, and no sound switch was found on any size.
+None. All seven recordings measure digitally silent (peak -91 dB), and no
+sound switch was found on any size.
 
 ## 15. Words
 
@@ -237,8 +259,9 @@ in laurels. No price on this site, no form, nothing asked. Nothing sent.
   phone, kept on the tablet.
 - Split keeps two columns with helmet and profile below; helmet grid two
   columns; social cards fan from a stack; footer in two columns.
-- Tablet 768 x 1024: the phone layout widened, with the next-race card;
-  the menu opens to a plain centred list without portraits.
+- The menu, on phone and tablet, is a plain centred list on olive with
+  badge, enquiry link and socials, without the portraits.
+- Tablet 768 x 1024: the phone layout widened, with the next-race card.
 - Turned sideways on the phone: a lime screen, a line drawing of hands on a
   steering wheel that tilts to and fro every 2 s, and a request to rotate.
 - 60 frames a second on phone and tablet.
@@ -295,3 +318,24 @@ a dead privacy page, and a loader longer than the loading.
   three chapter grounds, one statement a screen, captions of 14 px or more,
   and the offer button always in the header.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+
+23 December 2026, by a second reader, from the stored recordings.
+
+| Point | Corrected or added |
+|---|---|
+| 3 | shot lists for On Track, Off Track and Calendar added |
+| 4 | turn time of the not-found helmet |
+| 6 | where the blue band starts |
+| 9 | menu settle time; phone menu has no portraits |
+| 14 | no blip: the recordings are wholly silent |
+
+How it was looked at: all recordings at one picture a second or slower;
+loader, menu opening and page change again at 10 to 15 a second. The
+sheets of ten a second of the whole walk were not read, so small hover
+timings in point 11 stand on the first reader's word.
+
+Unseen: the Store (another site), the Terms link, the calendar's two
+arrow buttons pressed, frame rate in the heaviest chapters.
+
