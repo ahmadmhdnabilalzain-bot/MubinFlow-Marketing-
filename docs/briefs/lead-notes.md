@@ -347,3 +347,11 @@ two approval lines, lines listed by w-comments and w-positioning.
 - A video model samples pictures; it does not watch. For a fast effect
   look at thirty pictures a second yourself.
 - A check that clips a page judges only its top: look at the whole.
+
+## 23 December, 16:50Z
+
+- A study session is spent after about five sites (700,000 tokens): end it
+  with everything pushed and stored, start a fresh one for the rest.
+- A lane that waits for others is idle: give the checker its own sites.
+- When a test passes here and fails online, copy the online conditions one
+  at a time; if none shows it, make the test say why and run it there.

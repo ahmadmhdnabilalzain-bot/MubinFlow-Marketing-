@@ -15,8 +15,10 @@ and how, and no site of ours may be weaker.
 
 ## Study lanes
 
-- `study-a`: gaming.
-- `study-b`: tech, finance (Igloo is with the second look).
+- `study-a`: gaming (second session, branch ...-study-a2).
+- `study-b`: tech (second session, branch ...-study-b2).
+- `study-j`: finance (Igloo is done). Four are filmed and stored, none
+  written.
 - `study-c`: food; then `any-site.md` (below), when all sectors are in.
 - `study-d`: real estate.
 - `study-e`: healthcare.
