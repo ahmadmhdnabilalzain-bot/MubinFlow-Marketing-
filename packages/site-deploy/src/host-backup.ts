@@ -13,7 +13,8 @@ export type BackupConfirm = MarketingHostBackupConfirm;
 /** The host and the folder on it: a confirmation for one folder says
  * nothing of another. */
 export const hostKey = (h: HostRef): string => `${h.type}:${[
-  h.facts["host"] ?? h.ref, h.facts["cpanelUser"], h.facts["docroot"]]
+  h.facts["host"] ?? h.ref, h.facts["cpanelUser"], h.facts["docroot"],
+  h.facts["folder"], h.facts["username"]]
   .filter(Boolean).join("|")}`;
 
 /** Files on the host that this publish would overwrite and that the

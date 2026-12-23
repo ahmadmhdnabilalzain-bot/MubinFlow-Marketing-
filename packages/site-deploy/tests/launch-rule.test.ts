@@ -3,14 +3,17 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it }
   from "vitest";
 import {
-  confirmHostBackup, goLiveElsewhere, hostBackups, rollbackElsewhere,
+  confirmHostBackup, goLiveElsewhere, hostBackups, hostKey,
+  rollbackElsewhere, withHost,
 } from "../src";
 import { marketingMemoryStore } from "@payroll/marketing/marketing";
 import type { Held } from "../src/launch/elsewhere";
 import { memoryBackups } from "./backups";
 import { fakeCpanel, ROOT } from "./fake-cpanel";
 import { fakePlatform } from "./fake-platforms";
-import { file } from "./kit";
+import {
+  file, hostRef as kitRef, on as route, opts, reply, scripted,
+} from "./kit";
 import {
   inputOf, NOW, refOf, siteOf, stopping,
 } from "./rule-kit";
@@ -155,10 +158,12 @@ describe("8: the client's .htaccess, byte for byte", () => {
   it("keeps a byte that is not UTF-8", async () => {
     cp.put(`${ROOT}/.htaccess`, Buffer.from("Redirect /caf\u00e9 /b\n",
       "latin1"));
-    const files = [...siteOf("Demo"), file(".htaccess", "Header set X 1\n")];
+    const files = [...siteOf("Demo"), 
+      file(".htaccess", "Header set X 1\n")];
     await goLiveElsewhere(inputOf("cpanel", cp.http, { files }));
     const got = cp.disk.get(`${ROOT}/.htaccess`)!;
-    expect(got.includes(Buffer.from("/caf\u00e9 /b", "latin1"))).toBe(true);
+    expect(got.includes(Buffer.from("/caf\u00e9 /b", "latin1")))
+      .toBe(true);
     expect(got.toString()).toContain("Header set X 1");
   });
 });
@@ -173,5 +178,28 @@ describe("9: a promote is done only when production says so", () => {
       expect(await rollbackElsewhere(i)).toMatchObject({ ok });
       if (ok) expect(host.state.live).toBe("old");
     }
+  });
+});
+
+describe("the other places the rule is kept", () => {
+  it("leaves a Cloudflare deployment that is not ours", async () => {
+    const { http, seen } = scripted(route("GET", "/pages/projects/demo-bakery",
+      reply(200, { success: true, result:
+        { canonical_deployment: { id: "theirs" } } })));
+    const r = await withHost(opts(http), kitRef("cloudflare"), async (a) => {
+      await a.rollback({ deployed: { id: "ours", url: "", target: "live",
+        created: [] }, backup: { files: [], notes: [], limits: [],
+        liveRef: "old" } });
+      return {};
+    });
+    expect(r).toMatchObject({ ok: false, code: "not-restored",
+      files: ["theirs"] });
+    expect(seen.map((x) => x.method)).toEqual(["GET"]);
+  });
+  it("tells one SFTP folder or login from another", () => {
+    const at = (folder: string, username: string) => hostKey({
+      ...kitRef("sftp"), facts: { host: "h", folder, username } });
+    expect(new Set([at("/a", "u"), at("/b", "u"), at("/a", "v")]).size)
+      .toBe(3);
   });
 });
