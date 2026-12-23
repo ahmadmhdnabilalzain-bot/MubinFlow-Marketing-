@@ -7,9 +7,14 @@ const WORDS = '(?:wine|champagne|prosecco|beers?|lager|pint|'
   + '(?:amber|golden) (?:drink|liquid)|glass of (?:amber|gold)\\w*)';
 const DRINK = new RegExp(`\\b${WORDS}\\b`, 'i');
 
-// "no wine or beer": the denial takes the drinks it names, nothing else
-const NAMED = `(?:(?:any|a|an|the|visible|other)\\s+|(?:glass|bottle)(?:es|s)?`
-  + `\\s+of\\s+)*(?:${WORDS}|alcohol(?:ic drinks?)?)`
+// "no wine or beer": the denial takes the drinks it names, nothing else.
+// A closed list of words may stand before a drink ("no empty wine
+// glasses"), and drink words may follow each other ("no whisky tumbler").
+const BEFORE = '(?:(?:any|a|an|the|visible|other|empty|full|crystal|'
+  + '(?:sign|hint)\\s+of|(?:(?:people|anyone)\\s+)?(?:drinking|holding))'
+  + '\\s+|(?:glass|bottle)(?:es|s)?\\s+of\\s+)*';
+const ONE = `(?:${WORDS}|alcohol(?:ic drinks?)?)`;
+const NAMED = `${BEFORE}${ONE}(?:[\\s-]+${ONE})*`
   + '(?:\\s+glass(?:es)?|\\s+bottles?)?';
 const DENIED = new RegExp('\\b(?:no|never|without)\\s+'
   + `(?:(?:show|serve|include)\\s+)?${NAMED}`

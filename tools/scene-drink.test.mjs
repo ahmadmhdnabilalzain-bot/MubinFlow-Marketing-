@@ -20,3 +20,23 @@ test('a drink named after an unrelated "no" is still found', () => {
     assert.equal(drinkFault(s), word, s);
   }
 });
+
+test('review-scene: a denial takes the words that describe its drink', () => {
+  for (const s of ['no whisky tumbler on the desk', 'no crystal decanter',
+    'no sign of wine or beer', 'no empty wine glasses',
+    'no people drinking beer', 'no alcohol, wine, beer or cocktails',
+    'without any wine, champagne or spirits']) {
+    assert.equal(drinkFault(s), null, s);
+  }
+});
+
+test('review-scene: the denial stops where another clause starts', () => {
+  for (const [s, word] of [
+    ['no wine, but a tumbler of juice stands by', 'tumbler'],
+    ['no logo, a glass of wine on the table', 'wine'],
+    ['no smoking, a cocktail in hand', 'cocktail'],
+    ['no wine but a whisky beside it', 'whisky'],
+    ['no text, wine on the table', 'wine']]) {
+    assert.equal(drinkFault(s), word, s);
+  }
+});
