@@ -29328,6 +29328,36 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5ag",
+   "source": {
+    "ledger": "5ag",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"they're gonna browse into these like a real human ... You ",
+    "don't browse these by code, you browse them as a human ",
+    "because you want to see the animation, how things are ",
+    "going, the experience, the colors, the themes, the ",
+    "visuals, the UI, the menus, every single aspect and detail ",
+    "of the website, so that you can prepare a study. That ",
+    "study ... is gonna be your reference for any website you ",
+    "do ... if these are the standards, we will always end up ",
+    "with something good. Anything below these will never b"
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Recorder on a graphics machine, visits, study, binding, ",
+    "then one finished opening of a real site that the owner ",
+    "accepts."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -2070,3 +2070,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   references of the client's own sector. A concept says how it reaches them; the
   finished site is compared with them side by side before the owner or a client
   sees it. They are studied, never copied (4yj, 4tj).
+- 5ag: order of work: (1) every reference visited as a person on a real graphics
+  machine, recorded, watched and studied; (2) one study for any website and one
+  part per sector; (3) every website call that plans, makes or judges opens it
+  and says how it met it, and a site below it is refused by code; (4) then the
+  client's brief, then media generated for that...
