@@ -143,3 +143,13 @@ dd45cb47ec15 tools/concept-elements.test.mjs
 5765f12866f3 tools/concept-gate-wiring.test.mjs
 a6bd55db1fe9 tools/concept-gates.test.mjs
 73190983ae78 tools/concept-preview-flow.test.mjs
+4a013e4ef916 tools/concept-preview-run.test.mjs
+9c31cca96ad0 tools/concept-preview.test.mjs
+bd731c968b01 tools/concept-repair.test.mjs
+c64faaba92b7 tools/concept-select.test.mjs
+f4dbf8b12ce6 tools/concept-sheet.test.mjs
+abdd087d0e55 tools/concept-sign.test.mjs
+55b24524706b tools/concept-slots.test.mjs
+a87e9e2d47df tools/concept-whole-offer.test.mjs
+d6c7bc1b578a tools/concepts-written.test.mjs
+c84f271b755f tools/context-guard.test.mjs
