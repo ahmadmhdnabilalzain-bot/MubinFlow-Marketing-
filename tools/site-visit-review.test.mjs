@@ -18,7 +18,6 @@ import { upload } from './lib/visit/kept.mjs';
 import { keepCommand, store } from './lib/visit/keep-cli.mjs';
 import { stop } from './site-visit.mjs';
 import { run, standIn } from './lib/visit/standin.mjs';
-import { ask } from './lib/visit/watch.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'review-'));
 process.env.SITE_VISIT_HOME = tmp;
@@ -219,17 +218,6 @@ test('an upload the store got wrong is refused here too', async () => {
   await assert.rejects(upload({ id: 'x' }, 'site', f, 'l', via), /whole/);
 });
 
-test('a cut-off or refused Gemini answer is not an account', async () => {
-  const part = path.join(tmp, 'part.mp4');
-  fs.writeFileSync(part, 'x');
-  const usage = { job: 'INT-site-visit', step: 'watch', role: 'motion-notes' };
-  for (const c of [{ finishReason: 'MAX_TOKENS',
-    content: { parts: [{ text: 'half' }] } }, undefined]) {
-    await assert.rejects(ask(part, usage, async () => new Response(
-      JSON.stringify({ candidates: c ? [c] : [] }))), /nothing is filed/);
-  }
-});
-
 test('stop refuses while a recording is only on the machine', async () => {
   const ended = [];
   const d = { end: async (id) => ended.push(id),
@@ -257,4 +245,17 @@ test('a recording counts as fetched once its sum is asked', async () => {
     { headers: { 'x-token': 'k' } });
   srv.close();
   assert.equal(m.unfetched.size, 0);
+});
+
+test('no file of the visitor calls Gemini (the owner\'s order)', () => {
+  const dir = 'tools/lib/visit';
+  const files = ['tools/site-visit.mjs', ...fs.readdirSync(dir,
+    { recursive: true }).map((f) => path.join(dir, f))
+    .filter((f) => fs.statSync(f).isFile())];
+  assert.ok(files.length > 10);
+  const calls = /gemini|generativelanguage|generateContent|google-relay/i;
+  for (const f of files) {
+    assert.doesNotMatch(fs.readFileSync(f, 'utf8'), calls, f);
+  }
+  assert.ok(!fs.existsSync(path.join(dir, 'watch.mjs')));
 });

@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 import { call, dropState, fetchFile, health, loadState, outDir,
   saveState } from './lib/visit/client.mjs';
 import { end, laneName, pods, rent } from './lib/visit/rent.mjs';
-import { watch } from './lib/visit/watch.mjs';
 import { keepCommand } from './lib/visit/keep-cli.mjs';
 
 export const HELP = `node tools/site-visit.mjs <command> [--lane name]
@@ -23,8 +22,6 @@ export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   phone | tablet | desktop [--size 1080]
   record on|off          60 frames a second with sound
   fetch <file> [--out]   copy a recording or picture here
-  watch <recording.mp4>  Gemini's timed account, and frames (paid by the
-                         minute: cut long recordings before watching)
   figures                weight, timings, 3D files, rate, height
   fps | gpu | proof
   keep <site> <files...> put files in our private store (and check them)
@@ -108,7 +105,6 @@ export async function main(argv) {
   if (cmd === 'help') return HELP;
   if (cmd === 'start') return start(lane, args);
   if (cmd === 'stop') return stop(lane, undefined, args);
-  if (cmd === 'watch') return watch(rest[0]);
   if (cmd === 'keep' || cmd === 'kept') {
     return keepCommand(cmd, rest, lane, args);
   }
