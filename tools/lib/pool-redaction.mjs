@@ -39,6 +39,11 @@ const kindOf = (hole) => ["[phone]", "[email]", "[token]"].includes(hole)
 export function onlyRedacted(was, now, names = []) {
   const listed = new Set(names.map(flat));
   const { out: old, at: from0 } = squash(was), text = squash(now).out;
+  // half done is not done: no listed name may be left anywhere
+  const low = text.toLowerCase();
+  if ([...listed].some((n) => n && low.includes(n.toLowerCase()))) {
+    return false;
+  }
   const holes = text.match(HOLES) ?? [];
   const parts = text.split(HOLES);
   if (!old.startsWith(parts[0])) return false;

@@ -153,7 +153,8 @@ export function gulfMovingDates(input: GulfMovingInput): GulfMovingAnswer {
       "The country and the span of dates are not valid.");
   }
   const { country, from, to } = r.data;
-  const a = [...r.data.announcements ?? [], ...GULF_ANNOUNCEMENTS]
+  // the record comes first: `announced` takes the first it finds
+  const a = [...GULF_ANNOUNCEMENTS, ...r.data.announcements ?? []]
     .filter((x) => gulfAnnouncementFault(x) === null);
   const lo = gulfIsoToHijri(from)?.year;
   const hi = gulfIsoToHijri(to)?.year;

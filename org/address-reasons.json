@@ -29,6 +29,7 @@
     "souqkeepsakes.ae": "the invented shop of a test order"
   },
   "addresses": {
+    "user@fcm.googleapis.com": "a URL with a user name that the push check must refuse",
     "salma@gmail.com": "Gmail's own rules; Gmail cannot issue it",
     "t.u@gmail.com": "Gmail's own rules; Gmail cannot issue it",
     "tu@gmail.com": "Gmail's own rules; Gmail cannot issue it",

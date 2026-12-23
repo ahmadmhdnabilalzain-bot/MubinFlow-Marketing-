@@ -111,6 +111,20 @@ test("only the listed name may go, in both languages", () => {
     names));
 });
 
+test("a half-done redaction is refused", () => {
+  const names = [...SARA, "سارة الوادي"];
+  for (const [was, now] of [
+    ["Sara Vale and Sara Vale met.", "[Founder] and Sara Vale met."],
+    ["Call Sara Vale. SARA VALE is in.", "Call [Founder]. SARA VALE is in."],
+    ["Ask Sara Vale of Sara\nVale.", "Ask [Founder] of Sara\nVale."],
+    ["سارة الوادي ثم سارة الوادي", "[Founder] ثم سارة الوادي"],
+  ]) {
+    assert.equal(onlyRedacted(was, now, names), false, was);
+  }
+  assert.ok(onlyRedacted("Sara Vale and Sara Vale met.",
+    "[Founder] and [Founder] met.", names));
+});
+
 test("with no list of names, no name may go", () => {
   assert.equal(onlyRedacted("Ask Sara Vale.", "Ask [Founder]."), false);
 });

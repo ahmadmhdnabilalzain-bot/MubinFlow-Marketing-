@@ -50,9 +50,11 @@ describe("a sample testimonial", () => {
   });
 
   it.each(["en", "ar"])("never reaches a published page (%s)", (lang) => {
+    expect(quoting.length).toBeGreaterThan(3);
     for (const t of quoting) {
       const r = marketingTemplateRender(t.id, { site: formData(),
         settings: { lang } });
+      expect(r.body, t.id).toContain("<section");
       expect(figures(r.body), t.id).toEqual([]);
       expect(r.body, t.id).not.toMatch(LABEL);
     }
