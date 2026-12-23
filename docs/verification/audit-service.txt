@@ -26,3 +26,10 @@ client messages:
 Passed: one queued send per order after two ticks; the send held by the
 outage went out once; nothing was sent for the closed order; the client
 was told once.
+
+The road of one client, whole, on the same code (packages/road, after the
+studio's stand-in assets are made by packages/studio/scripts/
+fetch-assets.mjs): the production host on an in-process PostgreSQL, the
+real order service and worker loop, scripted agents and vendors, from
+sign-up through payment, calendar, media, publishing, thirty days,
+alarms and the next invoice. 25 of 25 tests passed in 3 files.
