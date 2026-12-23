@@ -45,7 +45,9 @@ export type MarketingExported = {
   gzipHint: number;
 };
 
-const RUNTIME = `(function(){var C=__CFG__,el=document.getElementById(C.id);
+const RUNTIME = `(function(){var C=__CFG__,s=document.currentScript,
+p=s&&s.previousElementSibling,
+el=p&&p.id===C.id?p:document.getElementById(C.id);
 if(!el)return;
 var dead=0;
 function still(why){dead=1;el.setAttribute("data-fx","still");
@@ -125,6 +127,15 @@ const pieces = (text: string, n = 56): string => "[\n"
 const attr = (s: string): string => s.replace(/&/g, "&amp;")
   .replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+/** A short, repeatable mark of some text (FNV-1a), so two exports on
+ * one page do not share an id. */
+const mark = (s: string): string => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++)
+    h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36);
+};
+
 /** Numbers as a JS array, eight to a line. */
 const numbers = (v: number[]): string => "[\n" + Array.from(
   { length: Math.ceil(v.length / 8) }, (_, i) => v.slice(i * 8, i * 8 + 8)
@@ -164,7 +175,8 @@ export function marketingExportEffect(name: PresetName,
 function exportHtml(name: PresetName, hexes: readonly string[],
   o: MarketingExportOptions): MarketingExported {
   const pre = buildPreset(name, hexes);
-  const id = o.id ?? `mf-fx-${name}`;
+  const id = o.id ?? `mf-fx-${name}-${mark(JSON.stringify(
+    [hexes, o]))}`;
   const cols = Array.from(colourUniform(pre.colours)).map(
     (v) => Math.round(v * 1e4) / 1e4);
   const js = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
@@ -184,5 +196,6 @@ function exportHtml(name: PresetName, hexes: readonly string[],
     + `<script>${RUNTIME.replace("__CFG__", () => cfg)}</script>\n`;
   const bytes = new TextEncoder().encode(html).length;
   return { format: "html", code: html, html,
-    file: `${id}.html`, bytes, gzipHint: Math.round(bytes / 3) };
+    file: `${o.id ?? `mf-fx-${name}`}.html`,
+    bytes, gzipHint: Math.round(bytes / 3) };
 }

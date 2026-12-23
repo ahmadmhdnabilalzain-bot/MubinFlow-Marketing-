@@ -19,20 +19,21 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
  * edges was rewritten as 1.-smoothstep(e1,e0,x), same picture (mean
  * pixel difference under 0.0001 of 255), new text. All moved again with the
  * line by line audit: the snippet stays still once it has gone back to
- * its still, and lets its WebGL context go. */
+ * its still, and lets its WebGL context go; and again when each export
+ * got its own id, so two on one page stay two. */
 const HTML_BEFORE: Record<string, string> = {
-  grain: "a3079750ea0f9b2b", mesh: "db99621d4fa2aef7",
-  noise: "8122769da9ce1c86", orb: "c82a6e2b8b1e7363",
-  blob: "7c84d4e3de57c974", glass: "435687682ccb52fa",
-  gallery: "a94205e8a0be4b94", tunnel: "c3d8d708fa48514f",
-  chroma: "1deff3cc3425ad15", film: "059cff69a54e81f2",
-  tilt: "edc7202a5b032545", beams: "d7443375d7c63bc7",
-  marquee: "c62365d142520680", wobble: "97f935bc5f5137e3",
-  carousel: "8485f5f6f93a3d3a",
+  grain: "38c2b3fef967212b", mesh: "c6a94ed4e7ffd0ef",
+  noise: "b2a275e521ac72a5", orb: "ca3555e194fecebc",
+  blob: "efef2bceaedd1fe8", glass: "56553c61572efaa4",
+  gallery: "dec6296d31ee20c3", tunnel: "9b08197c486038e3",
+  chroma: "543bf01093baec30", film: "86bf784836c0c860",
+  tilt: "22f012bd986711f5", beams: "d601d1287bb1be69",
+  marquee: "1ce6eaafa3e0b5c2", wobble: "0e0da9a1d20d919a",
+  carousel: "a435f10e736e3d55",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "fe3aa791ffa24992", sculpt: "406583d6c01ba3d7",
-  glow: "c8a9e78a0a55eb71", star: "e12510334c166af7",
+  helix: "c1217102c72d351e", sculpt: "e79a5bdbe74fcb74",
+  glow: "fb4f1732fa9f3030", star: "4b017d3e308cda6a",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });
