@@ -9,6 +9,7 @@
 import { seatRecordHolds } from './past-seats.mjs';
 import { readFileSync } from 'node:fs';
 import { norm } from './concept-breadth.mjs';
+import { readOrRepair } from './concept-repair.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -67,6 +68,16 @@ export function parseDifference(answer) {
 const pairs = (items) => items.flatMap((a, i) => items.slice(i + 1)
   .map((b) => [a, b]));
 
+const SHAPE = '{"difference": n, "reason": "one short line"}';
+
+/** One pair rated; an unreadable answer is repaired, not asked again. */
+async function ratePair(ask, a, b, swap) {
+  const call = (system, task) => ask({ model: JUDGE_MODEL, system, task });
+  const got = await readOrRepair(await call(JUDGE_SYSTEM,
+    pairTask(a, b, swap)), parseDifference, SHAPE, call);
+  return { a: a.id, b: b.id, cost: got.costUsd, ...got.value };
+}
+
 /** Rates every pair of `approved` through `ask({model, system, task})`
  * (-> {text, costUsd}); the record the gate reads. The ten calls run
  * together, so the judge costs about one call's time, not ten (the
@@ -77,9 +88,7 @@ export async function judgeSet(approved, ask, seed = 1) {
   const jobs = pairs(approved).map(([a, b]) => {
     n = (Math.imul(n, 1103515245) + 12345) >>> 0;
     const swap = (n >>> 16) % 2 === 1;
-    return ask({ model: JUDGE_MODEL, system: JUDGE_SYSTEM,
-      task: pairTask(a, b, swap) }).then((r) => ({ a: a.id, b: b.id,
-      cost: r.costUsd ?? 0, ...parseDifference(r.text) }));
+    return ratePair(ask, a, b, swap);
   });
   const got = await Promise.all(jobs);
   return { model: JUDGE_MODEL, bar: DISTINCT_BAR,
