@@ -76,10 +76,12 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   await fileHeroAsset(h, c, job, file, built);
   await fileSiteAssets(h, c, job, path.dirname(file), built);
   // the client hosts the zip: its forms post to our receiver
-  const who = await h.ports.store.get(c, "signup-account", c);
   const sent = await receiveSite(h, { client: c, job, files: built,
     orderDir: path.dirname(file),
-    email: who.ok ? who.record.email : null });
+    email: async () => {
+      const a = await h.ports.store.get(c, "signup-account", c);
+      return a.ok ? a.record.email : null;
+    } });
   if (!sent.ok) {
     await tellHeld(h, c, job, sent.message);
     return null;

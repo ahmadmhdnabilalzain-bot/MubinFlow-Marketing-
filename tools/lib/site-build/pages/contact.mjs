@@ -68,7 +68,8 @@ export function consentWords(w, lang, ctx) {
 /** Said when a card number was typed: nothing is sent. The line is held
  * in English until its Arabic is gated, and is marked as English. */
 function cardNote(ctx, lang) {
-  const line = ctx.words[lang].card;
+  const line = ctx.words?.[lang]?.card;
+  if (!line) return '';
   const own = lang === 'ar' && line === ctx.words.en.card
     ? ' lang="en" dir="ltr"' : '';
   return `<p class="ct-state" data-state="card"${own} hidden>${

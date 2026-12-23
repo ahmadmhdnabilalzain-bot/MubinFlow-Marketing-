@@ -28,7 +28,7 @@ async function world() {
 
 const deliver = (hh: Awaited<ReturnType<typeof world>>["hh"],
   email: string | null = "owner@bakery.example") => receiveSite(hh, {
-  client: CLIENT, job: "MF-1", email,
+  client: CLIENT, job: "MF-1", email: async () => email,
   orderDir: fs.mkdtempSync(path.join(os.tmpdir(), "rx-")),
   files: [{ path: "contact.html", bytes: bytes(PAGE) }] }, ENV);
 
