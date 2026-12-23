@@ -12,14 +12,16 @@
 > place (send one message, never create again; ids in lead-notes): r23,
 > frame rate, no drawn objects. About 24 workers fit at once; RunPod
 > gives 8 graphics machines at once, so return visits queue and each lane
-> retries by itself. CONFIRMED BY THE LEAD: 28 of 53.
-> Visited (23): Lando Norris, Messenger, Siena film (r3), Autopilot
+> retries by itself. CONFIRMED BY THE LEAD: 30 of 53.
+> Visited (24): Lando Norris, Messenger, Siena film (r3), Autopilot
 > (r12), Everswap, Oryzo (r10), Igloo, KPR (r9), Good Meat, Kombu (r18),
 > Sea Shepherd (r22), Penderecki's Garden, Benno's Light (r19), Hubtown,
 > BBF, Casa Momo (r2), Kriss, Terminal Industries (r11), Vibrant
-> Wellness, M2 Clinic (r13), Forge, Rivian (r1), Seed (r14).
-> From films only (5): Navigate (r12),
-> Springs, Rouge Dior, Dioriviera, Moncler Mondogenius (r23; Rouge Dior
+> Wellness, M2 Clinic (r13), Forge, Rivian (r1), Seed (r14),
+> Floema (r21).
+> From films only (6): Navigate (r12),
+> Springs, Rouge Dior, Dioriviera, Gucci Dive, Moncler Mondogenius
+> (r23, closed; Rouge Dior
 > stands in for the Dior perfume project and Mondogenius for Grenoble,
 > neither of which was found). Each on its lane's
 > branch `claude/w-study-close-rN`, joined with the study.
@@ -69,7 +71,7 @@ is in this repository. Read, in this order, before the first word to him:
 
 - THE ORDER (5ag): the study of his 53 websites first. No social work, no
   new design; only mends already begun go on beside it.
-- Confirmed by the lead: 28 of 53 (named at the top). The owner dropped Into
+- Confirmed by the lead: 30 of 53 (named at the top). The owner dropped Into
   the Storm (5ao). Most sites owe one return visit, some owe sheets.
 - After it, his four steps (5am): study done and proved useful to agents;
   the conflicts report; weaker lines replaced; mubinflow.ae upgraded.
