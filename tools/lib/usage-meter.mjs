@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOOGLE_HOSTS } from "./gemini-door.mjs";
 import {
-  VENDOR_HOSTS, vendorEstimate, vendorRow,
+  VENDOR_HOSTS, vendorActual, vendorEstimate, vendorRow,
 } from "./usage-vendors.mjs";
 import {
   anthropicActual, anthropicBatchActual, anthropicBatchSubmitted,
@@ -400,6 +400,8 @@ export function readAnswer(r, e, status, headers, body) {
   const requestId = headers["x-request-id"] ?? headers["request-id"]
     ?? j?.responseId ?? j?.request_id ?? j?.id ?? null;
   if (!ok) return { micros: null, units: e.units, requestId };
+  const read = vendorActual(r, e, j);
+  if (read) return { ...read, requestId };
   if (r.provider === "google") {
     const a = isInteractionsCreate(r)
       ? interactionAnswer(e, j, priceRow, rowModel)
