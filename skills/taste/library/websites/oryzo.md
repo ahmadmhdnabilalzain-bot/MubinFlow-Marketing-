@@ -19,8 +19,9 @@ One long page (68 458 px high at 1440 x 810; 51 314 on the phone) with
 four anchors: Intro, Features, Product, Contact. All visited.
 
 Kinds: the story page; a side tab on the first screen that jumps to the
-mock model release; a founder film in an overlay; terms (a three-page PDF)
-and privacy (a PDF) in the browser's viewer; and no not-found page of its
+mock model release; a founder film in an overlay; terms and privacy as
+PDFs in the browser's viewer (privacy: three pages, dated 17 March 2026);
+and no not-found page of its
 own (the bare server's 404). Footer links out (studio, X, Instagram,
 LinkedIn) were not followed. No shop, cart or contact page.
 
@@ -91,10 +92,12 @@ every change up to the film cards.
 13. Cream, ch-sustainability, ch-fact-cards (117 to 125 s; 5%). The dark
     ground warms to cream with palm shadows; three fact cards, one with a
     drawn trunk turning, one with a stack of thank-you words rolling.
-14. Reviews, ch-reviews (126 to 149 s; 14%). Star quotes scroll up at the
-    left with pictures at the right; the coaster tumbles slowly between.
+14. Reviews, ch-reviews (126 to 149 s; 14%). A header with "[384]" and
+    4.9 stars, then five joke quotes scroll up at the left with pictures at
+    the right; the coaster tumbles slowly between.
 15. Posters, ch-posters (150 to 161 s; 7%). Vertical scroll drives a
-    sideways strip of large posters, each a different joke and colour.
+    sideways strip of large posters, each a different joke and colour
+    (nine, as the phone's nine tick marks count them).
 16. Choose, ch-versions, ch-compare-table (162 to 165 s; 2%). Name, three
     version pills, coaster on black, then a comparison table.
 17. Release and foot, ch-release, ch-footer (166 s on). A mock research
@@ -154,16 +157,20 @@ about 1 s, dark to cream in about 9 s of scroll, colour to grey in 1 s.
 
 Object in the middle; copy in side columns or a left third
 panel; side margins about 40 px at 1440. Big empty fields in the dark
-chapters. Words sometimes pass behind the object, never over it. A thin
-cream scroll bar at the right edge is the only progress mark.
+chapters. The object and words cross: the coaster and the cup stand in
+front of large words in places, and on the phone the turning coaster
+covers headline and body for about a second, where reading suffers. A
+thin cream scroll bar at the right edge is the only progress mark.
 
 ## 9. Menu and moving about
 
 - Desktop, tablet: four caps links top right, the current one dotted
   under; name top left after the first screen.
-- Hover on a link: the whole page dims to about a third, starting at once
-  and done in 0.17 s; it stays while the pointer is there.
-- Click: a jump under that dim, shown in under 1 s.
+- Hover on a link: the link's letters roll and the whole page dims to
+  about a third, done in 0.17 s; it stays while the pointer is there and
+  lifts in 0.15 s.
+- Click: a very fast scroll under that dim, with sections seen passing for
+  about half a second.
 - Phone: a "Menu" pill. The panel slides from the right in about 0.4 s
   while the page dims; four large links, an email at the foot; "Close"
   replaces the pill. Closing takes about the same.
@@ -181,28 +188,31 @@ to full screen (1.5 s), and a black beat of about 5 s before the bark
 
 | Control | At rest | Hover | Pressed or done |
 |---|---|---|---|
-| Nav link | cream caps | page dims, 0.17 s | jump |
-| Lead text | cream | orange band, at once | band stays |
-| Dark pill | brown | orange ring, letters roll 0.3 s | follows link |
-| Version pill | brown | ring | ring stays, copy re-reveals |
+| Nav link | cream caps | letters roll, page dims | fast scroll |
+| Lead text | cream | none; an orange band reads as selected text | |
+| Dark pill | brown | orange ring, letters roll 0.2 s | follows link |
+| Version pill | brown | ring | copy wipes out and in, 0.4 s |
 | Side tab | cream tab | none seen | jumps to release |
 | Film tile | "Play" clip | none seen | lit frame opens |
-| Copy URL, socials, legal | plain | none seen | not pressed |
+| Copy URL, socials, legal | plain | letters roll | legal opens PDF |
 | Email field | dotted line | text cursor | not typed in |
 
-The ring comes in one frame, fades in 0.2 s; "none seen" was judged at two
-pictures a second. System arrow and hand; a white dot trails on the hand.
+The ring comes one frame after the pointer and fades in over 0.2 s; the
+studio button in the footer takes the same ring. System arrow and hand; a
+white dot trails on the hand.
 
 ## 12. Play
 
 - Hand: the screen glow runs without the pointer. Holding the pointer on
   the hand adds a lit pink and white edge along the fingers, gone within
-  0.5 s of leaving.
+  0.5 s of leaving, and a finger shifts a little under it.
 - Versions: each pill re-writes the name, text and three points and adds
-  coaster layers from below in about 0.3 s.
-- Friction card: the two dots move by themselves; dragging them changed
-  neither the figure (0.80) nor the pattern.
-- Decode field: nothing typed (we type into no form).
+  coaster layers from below in about 0.3 s; the pointer over the model
+  turns it a little.
+- Friction card: the two dots move by themselves; a pointer drag shows a
+  hand and moves the dot, and the figure stays 0.80.
+- Decode field: it arrives filled with "ORYZO" above a "Decode message"
+  button; nothing was typed and the button was not pressed.
 - Desk: the pointer tilted and moved nothing (five frames compared).
 
 ## 13. Pictures and film
@@ -216,14 +226,16 @@ caption, a cross below to close.
 
 ## 14. Sound
 
-None while browsing: every walk is silent. The founder film has sound and
-a speaker button. No site sound switch or music exists.
+None while browsing: the sound track of every recording is flat (-91 dB)
+except the walk that opens the founder film, which peaks at -7 dB. The
+film has sound and a speaker button. No site sound switch was seen.
 
 ## 15. Words
 
 Mock-serious technology launch talk about a humble thing, dry and short.
 Headlines two to four words; one to three lines of body; one joke to a
-screen. Order: what it is, the "AI" claim, portability, three claims, two
+screen; one slip stands on the site ("CHOOSE YOU OWN ORYZO"). Order:
+what it is, the "AI" claim, portability, three claims, two
 gimmicks, green claim, quotes, posters, versions, "paper", the studio's
 offer.
 
@@ -245,9 +257,9 @@ sent.
 - Film cards, foil packet, heat view, bark, table and coffee beans all
   stay; the hand's glow runs by itself. Hover effects have no touch form.
 - Flicks drive it; menu as in 9; 60 frames a second.
-- Tablet 768 x 1024 (first screen to the grip chapter): the desktop
-  composition made tall, the four links kept, no Menu pill, 60 frames a
-  second.
+- Tablet 768 x 1024: the desktop composition made tall, the four links
+  kept, no Menu pill, 60 frames a second. Recorded from the loader to the
+  grip chapter (1 min 18 s); the tablet past it: not checked.
 
 ## 18. Speed
 
@@ -298,3 +310,37 @@ sent.
   enquiry button in the first screen, a readable page without 3D, and a
   light total weight [judgment]. No invented reviews or claims.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+
+23 December 2026, by a later checker (check-8), from the stored recordings;
+no return visit (the store credit was nearly used). Sheets opened and
+counted with tools/sheets-seen.mjs, at most eight a turn: desktop walk
+135 of 135 sheets, phone walk 55 of 55 sheets and other recordings 83 of
+83 sheets (each walk count includes its sound chart)
+
+| Point | Corrected or added |
+|---|---|
+| 1 | privacy PDF read: three pages and its date |
+| 3 | review header and count of quotes; nine posters |
+| 8 | the object does stand over words; said the opposite before |
+| 9 | a nav click is a fast scroll, not a jump; hover lifts in 0.15 s |
+| 11 | footer controls do have hover states; lead text band, pill times |
+| 12 | friction dot follows a drag; hand and model move; field pre-filled |
+| 14 | sound tracks measured |
+| 15 | the typo on the version heading |
+| 17 | how far the tablet was recorded |
+
+Still open, so the site is not marked studied: browser back (point 9),
+frame rate under hard scrolling (point 18), the "Decode message" press
+(point 12) and the tablet past the grip chapter (point 17).
+
+Unseen: the pages of the studio and its social accounts (other sites).
+
+## Where this stands
+
+Sheets seen of made (tools/sheets-seen.mjs): desktop walk 135 of 135,
+phone walk 55 of 55, other recordings 83 of 83. Not marked studied. Still
+open: browser back, frame rate under hard scrolling, the "Decode message"
+press, the tablet past the grip chapter. Next step: one return visit that
+tries those four, then run tools/site-study-pass.mjs.

@@ -49,19 +49,22 @@ views. One block per view, in order.
 
 1. Hero (walk 6 to 24 s). Camera three-quarter and level with the roof;
    headline in the sky above, house cut off by the lower edge. Alone:
-   clouds drift; the audience word changes about every 2.5 s (five
-   audiences), old word fading as the new one fades in, 0.4 s.
-2. Message. The hero words go and the assistant's own two paragraphs type
-   in while the camera pushes toward the roof (phone and tablet takes). A
-   white bubble at the corner button says it will live there.
+   clouds drift; the audience word changes every 2.0 s (five audiences:
+   healthcare professionals, dentists, health insurance agents, doctors,
+   pharmacists), old word fading as the new one fades in, about 0.3 s.
+2. Message. The hero words go and the assistant's own words type in over
+   the house ("I'm integrated into your website"; longer on phone and
+   tablet). A white bubble at the corner button says it will live there.
 3. Whole house (walk 24 to 29 s). The camera pulls far back, the house
    shrinks to about a tenth of the screen among clouds, then comes to fill
    it; seven round plus markers sit on the rooms.
-4. Rooms, one view each, in this order: front desk, doctor's office,
-   post-operative garden, treatment and surgery, administration, patient
-   consultation, server room. Camera high three-quarter, about a room wide.
-   Between rooms it pulls out past the floors and dives back in: about 2 to
-   3 s, eased at both ends. The card cross-fades in about 0.2 s and the
+4. Rooms, one view each. The order is the footer's: front desk, patient
+   consultation, treatment and surgery, doctor's office, server room
+   ("Data Driven Chatbot"), administration, post-operative care. The walk's
+   wheel strokes stepped three rooms at a time, titles flicking past, so it
+   stopped at them in another order. Camera high three-quarter, about a
+   room wide. Between rooms it pulls out past the floors and dives back in:
+   about 2 s, eased at both ends. The card changes in 0.2 to 0.3 s and the
    header button takes the room's tint.
 5. After the last room the tour starts again at the front desk.
 
@@ -126,7 +129,7 @@ the right; clouds behind.
 
 ## 10. Page changes
 
-To an inner page: the screen goes to the flat sky with the percentage
+To an inner page: a full reload to the flat sky with the percentage
 counting again (1% to 100%, about 3 to 5 s on the walk), then the words type
 or fade in. Between rooms: section 3.
 
@@ -134,13 +137,13 @@ or fade in. Between rooms: section 3.
 
 | Control | At rest | Hover | Pressed or done |
 |---|---|---|---|
-| Nav link | dark text | corner bars slide to it | loads page |
+| Nav link | dark text | bars above and below | loads page |
 | Explore Features | tinted bar | brackets close in, 0.4 s | panel opens |
 | Plus marker | ring and plus | name pill in room tint | dives to room |
 | Demo, buy cards | frosted | bars at top, card lighter | follow |
 | Room controls | small squares | framed | camera moves |
-| FAQ row | arrow down | none seen | opens, arrow up |
-| Chat button | white K | bubble once | chat window opens |
+| FAQ row | arrow down | none seen | opens, arrow flips |
+| Chat button | white K | darkens | teal panel up in 1 s |
 
 The bracket is the site's signature: two white corners that grow from the
 element's sides and meet round it. System cursor only.
@@ -148,8 +151,10 @@ element's sides and meet round it. System cursor only.
 ## 12. Play
 
 - Seven room markers can be clicked in any order.
-- "Explore Features" opens a left panel where a sample question types
-  itself and a long answer follows in steps; a cross closes it.
+- "Explore Features" opens a tall frosted column on the left, headed for
+  the room ("Enhanced patient education"). A sample question about an
+  implant types itself in about 1.4 s and a long numbered answer streams
+  in; a cross closes it. Nobody types: it is scripted.
 - The chat button opens a large window with one field, "Ask me anything".
   Nothing was typed (we type into no form).
 - FAQ rows open in place. The camera does not follow the pointer.
@@ -161,7 +166,8 @@ demo and buy cards, and small coloured icons beside each list line.
 
 ## 14. Sound
 
-None: every take is silent and no switch is shown.
+None: the sound track of every recording is flat (-91 dB) and no switch
+is shown.
 
 ## 15. Words
 
@@ -173,9 +179,10 @@ other pages.
 ## 16. How it sells
 
 - Offer: a chat bot for the practice's website, one click to try (the K).
-- Proof: none from customers; a comparison table with "traditional
-  chatbots" in ticks and crosses.
-- Price: on Plans, a monthly fee with a setup fee, a "Sign Up" button.
+- Proof: none from customers; a table against "traditional chatbots",
+  six rows of which three are ticked for Kriss alone.
+- Price: on Plans, a monthly fee with a setup fee, a "Sign Up" button and
+  five features.
 - Contact: "Book Demo" on every screen and a phone number in the footer.
   The booking box failed on the day ("this Calendly URL is not valid").
 - Cookie box on inner pages; on the phone it is squeezed into a column one
@@ -190,7 +197,8 @@ other pages.
   in 16 tries: how rooms change on a phone could not be seen.
 - Plans, footer and booking stack in one column. 60 frames a second.
 - Tablet 768 x 1024: the phone layout with larger type (menu square, dots,
-  card at the foot), not the desktop one.
+  card at the foot), not the desktop one. Its recording ends at the front
+  desk; the tablet past it: not checked.
 
 ## 18. Speed
 
@@ -236,3 +244,38 @@ list of features.
   with three tappable spots, each a short card, price line and a booking
   button that works, readable without 3D.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+
+23 December 2026, by a later checker (check-8), from the stored recordings;
+no return visit (the store credit was nearly used). Sheets opened and
+counted with tools/sheets-seen.mjs, at most eight a turn: desktop walk
+158 of 158 sheets, phone walk 20 of 20 sheets and other recordings 21 of
+21 sheets (each walk count includes its sound chart).
+
+| Point | Corrected or added |
+|---|---|
+| 3 | the room order; audience word timing; the typed message on desktop |
+| 10 | an inner page is a full reload |
+| 11 | nav hover, chat button and FAQ arrow |
+| 12 | what the feature panel types |
+| 14 | sound tracks measured |
+| 16 | the plan features and the comparison table |
+| 17 | how far the tablet was recorded |
+
+Still open, so the site is not marked studied: the phone menu (point 9),
+rooms two to seven on the phone (point 17) and the tablet past the front
+desk (point 17). The privacy, terms and not-found lines of point 1 were
+not rechecked: no recording of them was opened. The load and weight
+figures of point 18 stand as the writer counted them.
+
+Unseen: the social accounts (other sites) and the booking calendar, whose
+address the site gives wrongly.
+
+## Where this stands
+
+Sheets seen of made (tools/sheets-seen.mjs): desktop walk 158 of 158,
+phone walk 20 of 20, other recordings 21 of 21. Not marked studied. Still
+open: the phone menu, rooms two to seven on the phone, the tablet past the
+front desk, and the privacy, terms and not-found pages. Next step: one
+return visit that tries those, then run tools/site-study-pass.mjs.
