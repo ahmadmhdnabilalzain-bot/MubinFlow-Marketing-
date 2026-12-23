@@ -54,15 +54,19 @@ Each block has one moving thing that plays by itself.
    brown fibre bursts out, the white inner capsule shows with a puff of
    white powder, the parts close again: one loop of about 7 s. Two leader
    lines with a dot name the two shells. A counter rolls from 6x to 17x in
-   about 0.4 s as the card enters; the small label above the headline types
-   itself letter by letter (phone: about 0.8 s). A round pause button sits
+   about 0.3 s as the card enters, and rolls again on each return; the
+   small label above the headline types itself letter by letter (desktop
+   about 0.2 s, phone about 0.8 s). The loop is 7.0 s: whole capsule, fibre,
+   burst, white inner capsule, powder, shells apart, closed. A round pause
+   button sits
    on the film.
 4. Product row: four jars (synbiotic, multivitamin, energy, sleep), a
    one-line promise and "Shop Now" each.
 5. Body film (frame-119-desktop-0019 to -0021). Green lines appear on a
    pale ground, close into a translucent head, which turns; the view pulls
    back and down to torso, gut (darkest), legs, then clears and starts
-   again. A loop of about 16 s. "Discover" button on the phone.
+   again. A loop of about 16 s. A "Discover" button stands beside it on
+   desktop and phone.
 6. Bundle block: two jars, "save 25%", three small stills.
 7. "Over 1 million" member films: a wide card playing without sound, the
    next card peeking, under it a small bar (sound, play with the member's
