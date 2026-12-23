@@ -19,6 +19,7 @@ import { marketingLookExport, marketingLookPrompt }
   from "../src/looks/export";
 import { LOOK_SLOTS, marketingLookFragment } from "../src/looks/glsl";
 import type { MarketingLookRow } from "../src/looks/types";
+import { shaderBRows } from "../src/looks/shader-b";
 
 const LOOKS = looksJson as MarketingLookRow[];
 const ROOT = path.resolve(__dirname, "../../..");
@@ -29,10 +30,15 @@ const schemaOf = (r: MarketingLookRow) => marketingLookSchema(r,
 
 describe("the looks answer the catalogue", () => {
   it("has one look for every catalogue shader row, none extra", () => {
+    // Every other row must be a declared design of our own, and only that.
+    const own = new Set(shaderBRows().map((r) => r.id));
+    const theirs = LOOKS.filter((l) => !own.has(l.id));
     const urls = cat.map((r) => r.url).sort();
-    const answered = LOOKS.flatMap(answersOf).sort();
+    const answered = theirs.flatMap(answersOf).sort();
     expect(answered).toEqual(urls);
-    expect(LOOKS.length).toBe(urls.length);
+    expect(theirs.length).toBe(urls.length);
+    expect(LOOKS.filter((l) => own.has(l.id)).map((l) => l.id))
+      .toEqual([...own]);
   });
   it("carries every range of its row, same bounds, step and default",
     () => {

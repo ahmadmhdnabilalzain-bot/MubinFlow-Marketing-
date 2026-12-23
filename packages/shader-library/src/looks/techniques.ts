@@ -1,4 +1,5 @@
 import type { MarketingTechnique } from "./types";
+import { SHADER_B_TECHNIQUES } from "./shader-b";
 import { ARMS, FLUID, FOLDS, PLEAT, RAYS, SHAFTS } from "./engine-a";
 import { BEAM, CHLADNI, CREST, DRIP, FLUTES, FOIL, HALFTONE, HORIZON }
   from "./engine-b";
@@ -19,7 +20,7 @@ export const MARKETING_TECHNIQUES: readonly MarketingTechnique[] = [
   FLOAT_GLASS, DOT_GRADIENT, HALFTONE_ORBIT, HALO, IRID_FLOW, PETAL, WARP,
   LIQUID, GRAINS, NEURAL, TELEVISION, VEIL, PHOSPHOR, PIXEL_BEAMS, BLOOM,
   SPECTRUM, RIPPLE, RINGS, GRAIN_R, SILK_CURRENT, SILVER_STREAM, SIRI,
-  TERRAIN, DUST];
+  TERRAIN, DUST, ...SHADER_B_TECHNIQUES];
 
 export const marketingTechniqueById = (id: string): MarketingTechnique => {
   const t = MARKETING_TECHNIQUES.find((x) => x.id === id);

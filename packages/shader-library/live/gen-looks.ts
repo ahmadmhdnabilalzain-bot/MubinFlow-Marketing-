@@ -11,6 +11,7 @@ import { marketingPaletteAt, MARKETING_PALETTES }
 import { marketingTechniqueById } from "../src/looks/techniques";
 import { BESPOKE } from "../src/looks/bespoke";
 import type { MarketingLookRow } from "../src/looks/types";
+import { shaderBRows } from "../src/looks/shader-b";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
@@ -132,7 +133,8 @@ export const toSources = (rows: MarketingLookRow[]): string => {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const rows = generate();
-  const text = toText(rows), src = toSources(rows);
+  // Our own designs answer no catalogue page and follow the rest.
+  const text = toText([...rows, ...shaderBRows()]), src = toSources(rows);
   if (process.argv.includes("--check")) {
     if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== text
       || !existsSync(SOURCES) || readFileSync(SOURCES, "utf8") !== src) {
