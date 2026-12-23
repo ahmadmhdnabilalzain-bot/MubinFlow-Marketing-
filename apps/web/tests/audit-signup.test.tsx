@@ -50,6 +50,16 @@ describe("the business step", () => {
     expect(out).toContain('value="Kestrel Bakery"');
     expect(out).toContain('value="050 12"');
   });
+
+  it("never gives a long name back cut", async () => {
+    const { keepTyped, typed } = await import("../src/app/sign-up/typed");
+    const name = "\u0645\u062e\u0628\u0632 ".repeat(58).trim();
+    await keepTyped({ business: name, mobile: "050 12" });
+    expect((await typed()).business).toBe(name);
+    // more than a browser keeps: the box is empty, which is seen
+    await keepTyped({ business: name.repeat(9), mobile: "050 12" });
+    expect(await typed()).toEqual({ business: "", mobile: "050 12" });
+  });
 });
 
 describe("a start-up fault", () => {

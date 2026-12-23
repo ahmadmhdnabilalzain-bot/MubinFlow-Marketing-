@@ -105,6 +105,14 @@ Promise<{ told: number; released: number }> {
   const counted: Tell = async (...a) => {
     const r = await tell(...a); if (r) told++; return r;
   };
-  for (const c of await d.clients()) await watchClient(d.ops, counted, c);
-  return { told, released: await releaseHeld(d) };
+  const failed: string[] = [];
+  for (const c of await d.clients()) {
+    await watchClient(d.ops, counted, c).catch((e) => {
+      failed.push(`${c}: ${String((e as Error)?.message ?? e)}`);
+    });
+  }
+  const released = await releaseHeld(d);
+  // the others are done; the run still counts as failed
+  if (failed.length > 0) throw new Error(failed.join(" | "));
+  return { told, released };
 }

@@ -7,6 +7,7 @@
 // from the plan approval of that period, else from the accepted terms.
 import { marketingPeriodKey } from "@payroll/contract";
 import type { ProdHost } from "./build";
+import { eachClient } from "./each-client";
 import { hostServices } from "./services";
 import type { RunnerStep } from "./runner-steps";
 
@@ -33,7 +34,7 @@ export function renewalStep(h: ProdHost): RunnerStep {
     const billing = hostServices(h).billing;
     const out: unknown[] = [];
     const ids = await h.ports.store.operatorViewClientIds();
-    for (const client of ids.ok ? ids.clients : []) {
+    await eachClient(ids.ok ? ids.clients : [], async (client) => {
       const l = await h.ports.store.list(client, "signup-order",
         (o) => o.state === "paid"
           && RENEWING_SERVICES.includes(o.service ?? ""));
@@ -44,7 +45,7 @@ export function renewalStep(h: ProdHost): RunnerStep {
           period, daysBefore: DAYS_BEFORE,
           ...(ownerUserId ? { ownerUserId } : {}) }) as object) });
       }
-    }
+    });
     return out;
   } };
 }
