@@ -17,7 +17,8 @@
 > (r12), Everswap, Oryzo (r10), Igloo, KPR (r9), Good Meat, Kombu (r18),
 > Sea Shepherd (r22), Penderecki's Garden, Benno's Light (r19), Hubtown,
 > BBF, Casa Momo (r2), Kriss, Terminal Industries (r11), Vibrant
-> Wellness, M2 Clinic (r13), Forge, Rivian (r1), Seed (r14). From films only (5): Navigate (r12),
+> Wellness, M2 Clinic (r13), Forge, Rivian (r1), Seed (r14).
+> From films only (5): Navigate (r12),
 > Springs, Rouge Dior, Dioriviera, Moncler Mondogenius (r23; Rouge Dior
 > stands in for the Dior perfume project and Mondogenius for Grenoble,
 > neither of which was found). Each on its lane's
