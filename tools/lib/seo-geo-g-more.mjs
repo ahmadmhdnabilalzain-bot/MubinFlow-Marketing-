@@ -48,13 +48,12 @@ export const thinPages = (site) => indexable(site)
   .map((pg) => msg(pg.url,
     'an empty page: a stub for a keyword variant is a doorway page'));
 
-const ABOUT = /\/about(\.html|\/)?$/;
 const PLACE = /Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|دبي|أبوظبي|الشارقة/;
 const FOUNDER = /founder|founded by|managing director|المؤسس|مؤسس/i;
 const ENTITY = /\b(L\.?L\.?C\.?|FZ-?LLC|FZE|FZCO|Ltd|Limited)\b|ذ\.م\.م/;
 
 export const brandHub = (site) => {
-  const about = indexable(site).filter((pg) => ABOUT.test(pg.path));
+  const about = indexable(site).filter((pg) => /\/about\/?$/.test(pg.path));
   if (!about.length) return [msg(site.origin, 'no About page: a '
     + 'fact-dense brand hub states the legal name, founders, home and '
     + 'positioning in plain sentences')];
@@ -70,13 +69,9 @@ export const brandHub = (site) => {
   });
 };
 
-// a service page by its folder, or the builder's product page, which
-// is named "<slug>.html" and known by its own name line
 const SERVICE = /\/(services?|products?|solutions?)\/[^/]+\/?$/;
-const OFFER_PAGE = (pg) => SERVICE.test(pg.path)
-  || /class="pp-name"/.test(pg.html);
 export const faqPresent = (site) => indexable(site)
-  .filter(OFFER_PAGE).filter((pg) => !pg.p.faq?.length)
+  .filter((pg) => SERVICE.test(pg.path)).filter((pg) => !pg.p.faq?.length)
   .map((pg) => msg(pg.url, 'a service or product page has no FAQ: Q and '
     + 'A pairs mirror the way people ask an AI'));
 
