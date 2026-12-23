@@ -7,6 +7,7 @@
 import { marketingClientLine } from "@payroll/contract";
 import type { Book, Invoice, Order } from "./book";
 import { fromFils } from "./money";
+import { uaeDay } from "./period";
 
 /** Who issues invoices; the operator supplies it. A placeholder is
  * marked so and shown so. */
@@ -29,14 +30,15 @@ export async function ensureInvoice(i: {
   if (o.state !== "paid") return null;
   const number = await i.book.invoiceNumber({ client: o.client,
     order: o.id, issuer: i.supplier.issuer,
-    year: Number(i.at.slice(0, 4)) });
+    // the contract ties a number's year to the UAE's day of issue
+    year: Number(uaeDay(new Date(i.at)).slice(0, 4)) });
   if (!number) return null;
   const have = await i.book.invoice(o.client, number);
   if (have) return have;
   const a = await i.book.account(o.client);
   const s = i.supplier;
   const inv: Invoice = { number, client: o.client, order: o.id,
-    issuedOn: i.at.slice(0, 10),
+    issuedOn: uaeDay(new Date(i.at)),
     supplier: { issuer: s.issuer, name: s.tradeName, address: s.address,
       placeholder: s.placeholder,
       ...(s.contact ? { contact: s.contact } : {}),

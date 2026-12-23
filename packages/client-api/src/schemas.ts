@@ -167,13 +167,26 @@ export const Devices = z.strictObject({ devices: z.array(
     createdAt: Stamp, lastUsedAt: Stamp, current: z.boolean() })) });
 export type Devices = z.infer<typeof Devices>;
 
+/** A push service is reached by a public name: never a bare address,
+ * a name of this machine or of a private network. The server sends to
+ * this address itself. */
+function publicAddress(u: string): boolean {
+  try {
+    const { hostname: h, username, password } = new URL(u);
+    return !username && !password && h.includes(".")
+      && !h.startsWith("[") && !/^[\d.]+$/.test(h)
+      && !/\.(local|localhost|internal|lan|home|arpa)\.?$/i.test(h);
+  } catch { return false; }
+}
+
 /** A device that said yes to being told things: a browser's web push
  * subscription, or a phone's token kept for the mobile app. */
 export const PushBody = z.strictObject({
   kind: z.enum(["web", "mobile"]),
   lang: z.enum(["en", "ar"]).default("en"),
   /** web: the browser's subscription. */
-  endpoint: z.string().startsWith("https://").max(1000).optional(),
+  endpoint: z.string().startsWith("https://").max(1000)
+    .refine(publicAddress, "not a public address").optional(),
   keys: z.strictObject({ p256dh: z.string().min(10).max(200),
     auth: z.string().min(10).max(100) }).optional(),
   /** mobile: the phone's token. */

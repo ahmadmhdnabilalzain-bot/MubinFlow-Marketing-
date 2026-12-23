@@ -25,7 +25,10 @@ function order(result: { ok: boolean }) {
       }
       return result;
     } }) };
-  const h = { ports: { store: {} }, time: { iso: () => "" },
+  // 4zq: the client's profile is read before a step; none is filed
+  const store = { get: async () => ({ ok: false }),
+    list: async () => ({ ok: true, records: [] }) };
+  const h = { ports: { store }, time: { iso: () => "" },
     db: { query: async () => ({ rows: [] }) } };
   const builds = tmp();
   const port = websiteOrders(h as never, { files: () => ({ o1: file }),
