@@ -28,8 +28,9 @@ No page reloads: everything is one canvas with panels over it.
 - "The project" panel (about, with a Play Film button, not pressed).
 - Donation scene, then a drawer asking "France" or "Worldwide". We
   stopped there; the next step leaves the site.
-- "Share": clicked on desktop, nothing visible within 4 s. On phone it
-  is a button under "the project".
+- "Share": a blue "Copied to clipboard" bar wipes in at the bottom
+  centre (white line, white block, blue, words) and fades after about
+  2 s. On phone it is a button under "the project".
 - No legal page is linked. A missing address answers 403, blank: no
   not-found page. We then reopened only the home page (it answers 200).
 
@@ -153,6 +154,11 @@ text columns at the bottom with a wide empty middle.
 ## 9. Menu and moving about
 
 - No desktop menu: logo, "the project", "share" stacked top left.
+- "The project": a white half sheet from the left (0.6 s), then logo,
+  large wordmark, photograph, copy, blue close disc, a black "Play
+  Film" disc, a rule and a blue "Take action" box in turn (2.5 s in
+  all). The globe stays live to the right. "Play Film" hovers as the
+  other discs do.
 - Panels close with a round cross, which turns black under the pointer;
   the contents fade and the sheet slides out to the right (about
   0.9 s). The donation scene has "Back".
@@ -178,6 +184,9 @@ text columns at the bottom with a wide empty middle.
 | its contents | title, photo, facts, text, a rule | to 2.4 |
 | fleet to donation | fade to black, fade to the 3D scene | 1.5 |
 | donation controls | camera pulls back; title, Back, slider, button | 4 |
+| Donate, drawer | white band rises, sea dims; two black discs | 1.3 |
+| drawer closes | band slides down | 0.6 |
+| Back to globe | to charcoal, globe up, round buttons pop in | 2.6 |
 
 The globe stays behind every panel, dimmed and moved left, so the
 visitor never loses the place.
@@ -193,6 +202,7 @@ visitor never loses the place.
 | Take action, round | blue disc | grows, turns white | to donation |
 | Donate | blue disc | grows, turns white, | drawer rises |
 | | | word underlined | |
+| drawer and Back crosses | blue or white disc | the other colour | closes |
 | Skip | white box | | |
 | ring handle | dot on the dashed ring | grows by itself to a | drag along the |
 | | | disc with an arrow | ring |
