@@ -52,8 +52,11 @@ export const fetchMetered: MeteredHttp = async (r) => {
     body: await x.text() };
 };
 
+/** A batch is waited for about an hour before the call goes live. */
+export const LATE_MS = 60 * 60_000;
+
 /** The batch seam by default: the platform's `fetch`. */
-const fetchBatch: BatchHttp = async (r) => {
+export const fetchBatch: BatchHttp = async (r) => {
   const x = await gatedFetch(r.url, { method: r.method, headers: r.headers,
     ...(r.body === undefined ? {} : { body: r.body }), signal: r.signal });
   return { status: x.status, body: await x.text() };
@@ -73,6 +76,8 @@ export type MeteredConfig = {
   /** The seam of the batch path (LEDGER 4ma), `fetch` if unset, and
    * how it is looked at: every `everyMs`, at most `looks` times. */
   batch?: { http?: BatchHttp; everyMs?: number; looks?: number;
+    /** A batch older than this is given up for a live call. */
+    lateMs?: number;
     /** Where a sent batch's id is kept; with none, nothing is batched,
      * for a restart would pay twice. */
     keep?: BatchKeep };
@@ -152,7 +157,8 @@ export function meteredSession(c: MeteredConfig): ModelSession {
         headers: { "x-api-key": key, "anthropic-version": API_VERSION,
           "content-type": "application/json" }, sleep,
         everyMs: c.batch?.everyMs ?? 60_000,
-        looks: c.batch?.looks ?? 1440 }, r, price,
+        looks: c.batch?.looks ?? 1440,
+        lateMs: c.batch?.lateMs ?? LATE_MS }, r, price,
       body(r, marked(msgs), c.maxTokens
         ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
       if (got !== "live") return got;
