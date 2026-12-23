@@ -88,7 +88,9 @@ function cloud({ balance = 20, free = CARDS, pods = [] } = {}) {
     }
     log.push([q.includes('Terminate') ? 'end' : 'rent', v.i]);
     if (q.includes('Terminate')) return {};
-    if (!free.includes(v.i.gpuTypeId)) throw new Error('none free');
+    if (!free.includes(v.i.gpuTypeId)) {
+      throw new Error('RunPod: There are no longer any instances available');
+    }
     return { podFindAndDeployOnDemand: { id: 'new', costPerHr: 0.9,
       vcpuCount: 16 } };
   };

@@ -3,6 +3,9 @@
 # drawn by the card (NVIDIA's own driver, no monitor), sound and the
 # recorder. If anything fails, or the server stops, the machine ends.
 exec > /visit-boot.log 2>&1
+# the server counts its own end from here, as the watchdog below does
+VISIT_BOOT_AT=$(date +%s)000
+export VISIT_BOOT_AT
 set -x
 HERE=$(dirname "$0")
 end_machine() {

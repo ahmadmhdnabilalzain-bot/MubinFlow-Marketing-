@@ -177,7 +177,9 @@ export const COMMANDS = {
     return m.proof;
   },
   taken: async (m, a) => {
-    if (await m.hash(a.name) === a.sha256) m.unfetched.delete(a.name);
+    if (a.name !== m.rec.on() && await m.hash(a.name) === a.sha256) {
+      m.unfetched.delete(a.name);
+    }
     return { unfetched: [...m.unfetched] };
   },
   store: async (m, a) => {
@@ -185,9 +187,11 @@ export const COMMANDS = {
     return { copies: true };
   },
   status: async (m) => ({ mode: m.mode, recording: m.rec.on(),
+    endsInMin: m.endsAt ? Math.round((m.endsAt - m.clock()) / 60_000) : null,
     unfetched: [...(m.unfetched ?? [])],
     stored: m.copy?.stored() ?? [], copying: m.copy?.busy() ?? false,
     copyError: m.copy?.error() ?? null,
+    copyWaiting: m.copy?.waiting?.() ?? [],
     url: await m.evaluate('location.href') }),
 };
 

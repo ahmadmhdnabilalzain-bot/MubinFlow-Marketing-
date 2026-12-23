@@ -66,6 +66,7 @@ export async function tellCause(f: FormData) {
   const seat = await requireClientPerson();
   if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
   if (tooLong(text(f, "words"), "cause")) redirect(`${here}?e=too-long`);
+  if (marketingCardRefusal(text(f, "words"))) redirect(`${here}?e=card`);
   const door = await adsDoor();
   const r = door ? await door.cause({ client: seat.client,
     name: seat.signer.name }, order, { about: text(f, "about"),

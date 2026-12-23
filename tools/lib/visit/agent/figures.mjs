@@ -26,14 +26,14 @@ export function summarise(rows) {
     byType[r.type] = (byType[r.type] ?? 0) + r.bytes;
   }
   const files = (re) => rows.filter((r) => re.test(r.url)).map((r) => ({
-    file: r.url.split('?')[0].split('/').at(-1).slice(0, 60),
+    file: r.url.split('?')[0].split('/').at(-1),
     kb: kb(r.bytes) })).sort((a, b) => b.kb - a.kb);
   const models = files(MODEL);
   const textures = files(TEXTURE);
   return { requests: rows.length, totalKb: total(rows),
     kbByType: Object.fromEntries(Object.entries(byType)
       .map(([k, v]) => [k, kb(v)])),
-    models: models.slice(0, 20), textures: textures.slice(0, 20),
+    models, textures,
     modelCount: models.length, textureCount: textures.length };
 }
 

@@ -3,7 +3,7 @@
 import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { charge, storage } from './money.mjs';
+import { charge, chargeEnd, storage } from './money.mjs';
 import { stamped } from './agent/names.mjs';
 import { dropState, health, loadState, outDir, saveState } from
   './client.mjs';
@@ -30,13 +30,15 @@ async function answers(have, d, fresh) {
 
 /** The lane's store machine, rented if there is none that answers. */
 export async function store(lane, d = { rentKeeper, health, sleep,
-  terminate, clock: Date.now, storage }, { fresh = false } = {}) {
+  terminate, clock: Date.now, storage, charge: chargeEnd },
+{ fresh = false } = {}) {
   let have = null;
   try { have = loadState(slot(lane)); } catch { /* none yet */ }
   if (have && await answers(have, d, fresh)) return have;
   const token = randomBytes(32).toString('hex');
   const got = { ...await d.rentKeeper({ lane, token,
     replaceId: have?.id }), token };
+  if (have) await d.charge?.(have);
   saveState(slot(lane), got);
   d.storage?.(VOLUME_GB);
   for (const end = d.clock() + 8 * 60_000; d.clock() < end;) {
@@ -44,6 +46,7 @@ export async function store(lane, d = { rentKeeper, health, sleep,
     await d.sleep(5000);
   }
   await d.terminate(got.id);
+  await d.charge?.(got);
   dropState(slot(lane));
   throw new Error('the store machine was not ready in 8 minutes');
 }
