@@ -16,12 +16,15 @@ describe("a provider call that throws", () => {
       throw new Error("the line dropped");
     };
     const host = await r.run("generation-specialist");
-    const a = ask(await host.call("media_make", make("still-one", "make-key-0001")));
+    const a = ask(await host.call("media_make",
+      make("still-one", "make-key-0001")));
     expect(said(a)).toMatch(/may have been charged/);
-    const b = ask(await host.call("media_make", make("still-one", "make-key-0001")));
+    const b = ask(await host.call("media_make",
+      make("still-one", "make-key-0001")));
     expect(b.output).toMatchObject({ state: "failed-charged",
       replayed: true });
-    const c = ask(await host.call("media_make", make("still-one", "make-key-0002")));
+    const c = ask(await host.call("media_make",
+      make("still-one", "make-key-0002")));
     expect(said(c)).toMatch(/redo-refused/);
     expect(calls).toBe(1);
   });
