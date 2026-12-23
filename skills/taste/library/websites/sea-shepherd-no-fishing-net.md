@@ -3,9 +3,9 @@
 - Link: https://www.no-fishing.net/
 - Kind: a one-page campaign: film, live 3D globe, donation scene
 - Business and audience: an ocean conservation charity; donors
-- Source: the owner's list, which names makemepulse. Their case
-  address now shows only the studio's home page, so the credit is not
-  confirmed by us
+- Source: the owner's list, which names makemepulse. The studio's own
+  case page (makemepulse.com/case-study/no-fishing-net) says it built
+  the site
 - Seen: 2026-12-23, RTX 4090 then RTX 5090: desktop 1920 CSS px wide,
   tablet, phone 390 wide
 - Sector: climate, sustainability and non-profit
@@ -134,7 +134,7 @@ Dark for the problem, white paper for reading. No light or dark switch.
 
 - Headlines, numbers, ship names and round buttons: a flared,
   calligraphic display serif with unusual joined shapes (the "f", "h",
-  "k"). Family not confirmed.
+  "k"). Family name: see Unseen.
 - Labels and body: a geometric sans in the manner of Poppins.
 - Sizes measured on letters, CSS px, approximate: headline 35 on a 35
   line, centred, four lines; counter number 64; counter label 13 in
@@ -172,7 +172,7 @@ text columns at the bottom with a wide empty middle.
   region and two lines of text, and turns the globe to that ship while
   other names fade.
 - Phone: "=" top right opens "the project" with a foot bar ("Official
-  site", "Share"). No footer or language switch; back not tried.
+  site", "Share"). No footer or language switch.
 
 ## 10. Page changes
 
@@ -280,24 +280,30 @@ low-heavy noise, as of weather or water.
   knob shrinks it to a trident disc with the sum in a bubble above.
   At 500 dollars the clear patch spans the screen and a gull flies
   close past. Only hover effects are lost.
-- Tablet (1024 by 1366): only the entry was opened; the globe fills the
-  screen, words centred and low.
+- Tablet (1024 by 1366), from a 23 s recording: the entry arrives in
+  the same order; the globe fills the screen, words centred and low.
+  It then stands still.
 
 ## 18. Speed
 
 - First picture 0.7 s desktop, 0.4 s phone; network quiet 1.0 s.
 - 63 requests, 14.1 MB, of which 12.3 MB is fetched data.
-- 60 frames a second on desktop, phone and tablet at rest (RTX 5090).
-  Rate inside the donation scene was not measured with the meter.
+- 60 frames a second on desktop, phone and tablet at rest (RTX 5090,
+  the meter).
+- Donation scene, counted on the recordings: 600 different frames in
+  10 s on desktop (at three moments) and 480 in 8 s on phone (at two),
+  so 60 a second. The same count on the still entry gives 22 in 600.
 
 ## 19. The owner's words
 
 - "Underwater volumetric lighting": dark yes; no underwater view and no
   light shafts seen.
-- "Cloth-physics mesh": the nets move with the water; whether simulated
-  could not be judged.
-- "Spatial audio": one bed under the film; placement could not be
-  judged.
+- "Cloth-physics mesh": by eye on the sheets the mesh is drawn on the
+  water and rises and falls with it; no thread folds or drapes on its
+  own, so no cloth behaviour shows.
+- "Spatial audio": the globe, fleet and donation views are silent, so
+  no sound follows any object. The one bed is the film's: stereo (the
+  two channels differ), fixed to the film.
 
 ## 20. Why it feels expensive
 
@@ -331,3 +337,27 @@ clear it; small models (boat, birds); a slider mapped to mask size,
 camera distance and birds; a short film; timed fades; a phone layout.
 The client supplies sourced figures, own photographs and donation
 routes. No scene here is to be copied.
+
+## Second look
+
+23 December 2026, by a second reader, from the stored recordings, ten
+pictures a second: desktop 207 of 207 sheets, phone 53 of 53 sheets,
+tablet 5 of 5 sheets (each count includes the sound picture).
+
+Added or corrected: points 2, 9 to 12, 17, 18 and 19 (arrival, menu,
+timings, "Share", "the project", the phone walk, donation frame rate)
+and the studio credit.
+
+A return visit was started and stopped before any page was drawn: the
+site's robots address now answers 403, which our rule counts as a
+refusal of automated visitors. The site is left alone.
+
+Unseen: (each because of that refusal, unless said)
+
+- Play Film in "the project": its button was hovered, never pressed.
+- "Browse fleet" and the back button on the phone.
+- The tablet beyond the entry.
+- The name of the display type family (the label face looks like
+  Poppins).
+- What follows "France" or "Worldwide": another address, and it asks for
+  money.
