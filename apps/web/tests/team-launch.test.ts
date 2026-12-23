@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { marketingClientLine } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
+import { launchCopy } from "../src/server/host-backup-node";
 import { askRetry, launchHeld } from "../src/server/team-launch-node";
 
 function orders(siteLaunch: object) {
@@ -33,9 +34,25 @@ describe("trying a held launch again", () => {
 // A new client sentence is shown in English until its Arabic is reviewed.
 describe("the new words on the client's card", () => {
   it("read as English in Arabic too", () => {
-    for (const k of ["waits-nothing", "waits-held", "waits-not-restored"]) {
+    for (const k of ["waits-nothing", "waits-held", "waits-not-restored",
+      "copy-part", "copy-none"]) {
       const line = marketingClientLine(`host-access.${k}`, {});
       expect(line.ar, k).toBe(line.en);
     }
+  });
+});
+
+describe("the copy of their old site", () => {
+  it("is spoken of only where it is not whole", () => {
+    const of = (copy?: object) => {
+      const w = orders(copy ? { copy } : {});
+      return launchCopy("demo", "J-1", w.env);
+    };
+    expect(of()).toBeNull();
+    expect(of({ taken: true, limits: ["a database is not reached"] }))
+      .toBeNull();
+    expect(of({ taken: true, limits: ["2 pictures cannot be copied"] }))
+      .toBe("part");
+    expect(of({ taken: false, limits: ["too large"] })).toBe("none");
   });
 });

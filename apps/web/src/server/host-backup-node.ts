@@ -16,7 +16,8 @@ type Env = Record<string, string | undefined>;
 type Order = { client?: string; orderId?: string; jobNumber?: string;
   siteLaunch?: { problem?: { code?: string; files?: string[];
     hostKey?: string; attempt?: string;
-    stamps?: Record<string, string> } } };
+    stamps?: Record<string, string> };
+    copy?: { taken?: boolean; limits?: string[] } } };
 
 function orderOf(env: Env, client: string, job: string): Order | null {
   const dir = env["MARKETING_ORDERS_DIR"];
@@ -74,6 +75,16 @@ export async function backupWait(store: MarketingStore, client: string,
 export function launchCode(client: string, job: string,
   env: Env = process.env): string | null {
   return orderOf(env, client, job)?.siteLaunch?.problem?.code ?? null;
+}
+
+/** What the client is told of the copy of their old site: nothing when
+ * it is whole. */
+export function launchCopy(client: string, job: string,
+  env: Env = process.env): "part" | "none" | null {
+  const c = orderOf(env, client, job)?.siteLaunch?.copy;
+  if (!c) return null;
+  if (!c.taken) return "none";
+  return c.limits?.some((l) => /cannot be copied/.test(l)) ? "part" : null;
 }
 
 export type Confirmed = { ok: true } | { ok: false;

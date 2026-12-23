@@ -36995,19 +36995,6 @@
    ]
   },
   {
-   "id": "packages/site-deploy/src/fileHost.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "* at the host is no answer, and is never taken for an ",
-    "absent file. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/site-deploy/tests/review-deploy.test.ts"
-   ]
-  },
-  {
    "id": "packages/site-deploy/src/fingerprint.mjs",
    "rules": 2,
    "kinds": "website",

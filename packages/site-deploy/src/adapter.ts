@@ -19,11 +19,6 @@ export type Backup = {
   /** Paths on the host that this route cannot copy faithfully; a
    * rollback leaves them as they are. */
   uncopied?: string[];
-  /** Paths this deploy will send that were not on the host. */
-  absent?: string[];
-  /** A hash of every file the publish sends, by path: the way back
-   * writes over nothing else. */
-  sent?: Record<string, string>;
   /** The release read as live, where the way back goes elsewhere. */
   seenRef?: string;
   /** The mark the live release carries, where the host tells it. */

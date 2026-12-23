@@ -20,7 +20,7 @@ export type { DeployOptions, HostRef } from "./credential";
 export { backUp, hashFiles, isFresh } from "./backup";
 export type { BackupRecord, BackupStore } from "./backup";
 export {
-  checkStaging, protectedStagingFiles, testModesOk,
+  checkStaging, testModesOk,
 } from "./staging";
 export {
   applyPlan, isMail, mailDiff, planChanges, planPartHash,

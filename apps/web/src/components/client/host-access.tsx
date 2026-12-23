@@ -158,7 +158,9 @@ export async function HostAccess(p: Props & { named: string;
   picked?: string | undefined; kept: string | null;
   liveAt?: string | undefined;
   /** Why the launch waits, as its code. */
-  waits?: string | null | undefined }) {
+  waits?: string | null | undefined;
+  /** The copy of their old site, where it is not whole. */
+  copy?: "part" | "none" | null | undefined }) {
   const { say } = await launchWords("access");
   const words = await hostSay();
   const on = choiceOf(p.picked, p.access?.held ? p.kept : null, p.named);
@@ -171,6 +173,8 @@ export async function HostAccess(p: Props & { named: string;
       hint={cf ? say("lead") : words("lead")} /></div>
     {p.liveAt ? <p data-testid="site-live" dir="auto" className={
       "app-t-body mb-4"}>{words("live", { host: p.liveAt })}</p> : null}
+    {p.copy ? <p className="app-t-small mb-4" data-testid="launch-copy"
+      dir="auto">{words(`copy-${p.copy}`)}</p> : null}
     {p.waits && p.waits !== "host-backup-needed" ? <p role="status"
       data-testid="launch-waits" dir="auto" className={"app-t-body mb-4 "
         + "rounded-app-control bg-app-bad-wash px-4 py-3 text-app-bad"}>

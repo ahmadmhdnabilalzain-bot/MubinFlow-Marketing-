@@ -1501,6 +1501,14 @@
       "The new site did not load correctly and there was no ",
       "earlier version. Our team has been told."
     ],
+    "copy-part": [
+      "We kept a copy of your site as it was before. Pictures, ",
+      "fonts and similar files may not be in it."
+    ],
+    "copy-none": [
+      "We could not take a copy of your site as it was before. ",
+      "None of your files was written over."
+    ],
     "waits-nothing": [
       "Your website was not published and nothing on your ",
       "site was changed. Your host does not do something we ",
