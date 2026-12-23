@@ -1,74 +1,136 @@
 # 100 Years Without Monet
 
 - Link: https://100yearsmonet.com/
-- Kind: immersive tribute site, 3D scene with an entry gate
-- Business and audience: an independent, non-commercial tribute (the page says
-  so); art lovers and the design community
-- Source: Awwwards 3D collection (awwwards.com/websites/3d/), shown there as
-  Site of the Day; credited to übernatural
-- Seen: 2026-12-11. Desktop, phone and scroll video. Only the loading and
-  entry screen was reached; the walk-through sits behind an "enter" control we
-  do not press.
+- Kind: an immersive tribute: an intro film, a 3D gallery, painting pages
+- Business and audience: an independent non-commercial tribute; art lovers
+- Source: the owner's list; footer "Designed by Ubernatural"
+- Seen: 2026-12-23. RTX 4090, desktop and phone, past the Enter button.
+  Store: monet-100/
+- Sector: museums, culture and education
+- Note: replaces the 2026-12-11 study that saw only the gate.
 
-## What you see
+## 1. Page list
 
-- Layout: a single painted-looking scene fills the screen: a stone house front
-  with an arch, flowers, a terrace and a pond with lilies. The title sits dead
-  centre over the arch.
-- Type: one decorative high-contrast display face with swash-like forms for
-  "100" and the title, and a tiny plain sans for labels. The numeral is about
-  five times the title size.
-- Colour: dark greens, ochre stone and small flecks of pink and blue; the type
-  is warm white. The edges are vignetted so the centre glows.
-- Imagery: a 3D or painted garden lit as if by late sun, with reflections in
-  the water.
-- Motion: the video shows the loader as a counter, 012 then 058 then 100, set
-  in the same display face in pale gold, turning into the title; then a round
-  "enter" ring and a "sound on" note appear.
-- Finish: a small line of text says it is not linked to any museum or estate;
-  on the phone the arch is reframed to stay centred.
+Gate, intro film, gallery, painting page, Water Lilies view, all works,
+sources and museum links. Seen: gate, film, gallery, a painting, the lily
+painting, end screen. Not seen: all-works grid, not-found.
 
-## The idea
+## 2. Arrival
 
-The loader is the story: the count to 100 is the hundred years.
+A count in a swash display face becomes the title over a painted 3D house
+door with willow and flowers; round ENTER, "Sound on", an unofficial note.
+Enter starts the film (about 30 s, Skip offered).
 
-## Why it works
+## 3. Shot list
 
-- Waiting time is turned into meaning: the percentage becomes the title
-  number.
-- One scene, one title, one control. The eye has nowhere wrong to go.
-- The type colour is sampled from the light in the picture, so text and scene
-  feel made together.
-- The arch frames the title on desktop and phone alike; the crop was designed,
-  not left to chance.
-- It states plainly what it is not, which builds trust for an unofficial
-  piece.
+1. Intro film: painted scenes (boy drawing, the shore, light on water),
+   the year large top right, narration left, chapter name and progress bar.
+2. Gallery: a navy corridor with gilt frames under picture lights; a black
+   mirror water floor with lilies; an arched lily painting at the end.
+   Scrolling walks forward.
+3. Huge statements hang in the air and mirror in the water ("Light, not
+   things."; "One subject, every hour.").
+4. The camera enters the lily painting.
+5. A closing quote on black with museum links.
+The page is about 21 600 px (20 screens).
 
-## Why it sells
+## 4. Models and scenes
 
-It sells attention and reputation for its makers: a visitor remembers the
-trick of the counter and tells someone. For a brand, the same device makes a
-launch date, an anniversary or a number of units feel like an event.
+A corridor, frames, water plane with reflections, floating lilies.
+Paintings are flat images; no model files.
 
-## What a weak version does instead
+## 5. Materials, light, effects
 
-A spinning circle loader, then a carousel of paintings with captions and a
-wall of biography text.
+Warm picture lamps on cool walls; reflective water with ripples; dust
+motes; vignette.
 
-## Lessons for our agent
+## 6. Colour and theme
 
-- If a page must load, make the loader carry the message (a year, a count, a
-  name).
-- Frame the headline inside an architectural shape in the picture.
-- Sample type colours from the image light.
-- Ask before sound; show the sound state.
-- Say clearly what an unofficial page is and is not.
+Navy-black #060606 to #1e1e1e, gilt frames, warm white type.
 
-## Suits and does not suit
+## 7. Type
 
-- Suits: a tribute, cultural or anniversary page where the loader carries the
-  message
-- Does not suit: a transactional page; it needs "sound off" and a note saying
-  it is unofficial
-- Use it as an idea to adapt, not a standard to copy; the look came from one
-  client, one budget and one market.
+Quelia (display swash), Manrope for text, small Arial items. Sizes 8 to 562
+px desktop.
+
+## 8. Layout
+
+Vanishing point centre; painting labels near their frames; nav top left and
+right; chapter line at the bottom.
+
+## 9. Menu and moving about
+
+"Gallery", "Water Lilies", "All works" in the header; "100 years" centre.
+Esc closes a painting; "Back to the garden" at the end.
+
+## 10. Page changes
+
+Painting opens as an overlay with the frame on a wall, about 1 s.
+
+## 11. Buttons, links, cursor
+
+Round ENTER ring; "Open" appears by a painting on hover; small dot cursor;
+close with a key hint.
+
+## 12. Play
+
+Walk by scrolling; open a painting; hover it "to bring it to life".
+
+## 13. Pictures and film
+
+The paintings themselves, with date, size and place; museum source links.
+
+## 14. Sound
+
+"Sound on" at the gate; narration lines in the film; judged from the
+account in the store.
+
+## 15. Words
+
+A biography in short sentences, then three-word statements.
+
+## 16. How it sells
+
+Nothing to sell; sends visitors to real museums. Credit to the designer.
+
+## 17. Phone
+
+Film full-bleed, large year, Skip; 60 frames a second. Gallery on the phone
+was not walked.
+
+## 18. Speed
+
+First picture 0.2 to 0.4 s; load about 1 s.
+
+### Figures
+
+- First load 3.9 MB desktop, 3.5 MB phone; no model files.
+- Page height 21 600 px desktop, 16 780 phone; 3 canvases.
+- Type 8 to 562 px.
+
+## 19. The owner's words
+
+"Impressionist paintings reconstructed as explorable 3D with brushstroke
+particle shaders": a painted 3D door, corridor, water and painterly film
+were found. Brushstroke particles and walking inside a painting were not
+seen beyond the lily arch.
+
+## 20. Why it feels expensive
+
+1. A real gallery light and reflection.
+2. A display face used like art.
+3. The year counter as the story's spine.
+4. Sources listed: honesty.
+
+A cheap version would be a carousel of paintings with captions.
+
+## 21. For our agents
+
+- Show a catalogue as a room to walk.
+- Put one large sentence in the space between works.
+- A small client: corridor with six framed products and a water floor.
+- Recipe: a simple corridor mesh, image planes, a mirror shader, a scroll
+  camera. Client supplies the works and text.
+
+Missing: all-works view, phone gallery, hover-life effect, tablet,
+not-found.
