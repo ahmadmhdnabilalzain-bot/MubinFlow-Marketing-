@@ -188,6 +188,8 @@ One dark theme; no light version and no switch seen.
 - To All works (return, 28.3): black in 0.35 s, a second of black, the
   lily-bud end screen comes up (29.7 to 30.1) with its quote, then dims;
   about 2 s later the page scrolls down to the catalogue beneath it.
+- "Back to the garden" (last return, 150.6): the end screen cross-fades
+  through the pond to the head of the corridor in about 1.2 s.
 
 ## 11. Buttons, links, cursor
 
@@ -209,7 +211,9 @@ One dark theme; no light version and no switch seen.
 - A click on the centre catalogue frame opens the picture large over a
   dimmed, blurred page: title, year and museum, an underlined "Record
   on Wikidata" link; Escape closes it.
-- A click on the timeline jumps the carousel to that year.
+- A click on the timeline jumps the carousel to that year. Hover raises a
+  marker with the year; the fan runs to it in about 0.5 s (last return,
+  desktop 213).
 - Footer links: museum, designer and "Back to the garden", hovered.
 
 ## 12. Play
@@ -218,7 +222,11 @@ One dark theme; no light version and no switch seen.
 - Click a painting to stand in front of it; the open painting is a living
   picture: sea, boats and smoke move in a loop of about 2 s. It keeps
   moving after the pointer leaves (return, 9 to 22 s).
-- The pointer stirs the water floor.
+- The pointer stirs the water floor; an open painting says "Hover the
+  painting to bring it to life" at the bottom.
+- The first statement tilts a little with the pointer, and its letters
+  take a painted gold surface as scroll carries on (last return, 88 to
+  116).
 - In All works, scrolling turns the fan of frames and runs the years
   (return 38.9 to 43: 1856 to 1861, a step each 0.6 to 1 s).
 
@@ -362,13 +370,14 @@ Return visit, same day: tablet 35 of 35 sheets opened (sound picture
 included). Upright at 1024 x 1366 the walk matches the desktop one: doors
 open in about 0.7 s, Skip fades to the corridor, and "Museums & sources"
 opens in one step under the catalogue. Phone 49 of 49 sheets opened (sound
-picture included). The desktop recording of that visit is still being
-opened.
+picture included). Desktop 106 of 106 sheets opened (sound picture
+included): the gate, film, corridor, first statement, end screen, a
+painting opened and closed, and the catalogue gave the same design again.
 
 ## Where this stands
 
 Not marked as studied; the lead decides. The return visit tried the sound
 switch, the hovers, scrolling back, the not-found page, a catalogue frame
-and the phone and tablet looks. Its desktop sheets are still being opened.
+and the phone and tablet looks. All its sheets are opened.
 
 Unseen: the sound by ear: the brief allows no listening model.
