@@ -1,6 +1,8 @@
 // What a maker may place from our own library: any registered shader,
 // by name, on a canvas. The code puts the shader's source and a small
 // runner into the page; a maker writes no GLSL and loads nothing.
+import fs from 'node:fs';
+
 const load = async () => ({
   ...await import('../../../packages/shader-library/src/index.ts'),
   ...await import('../../../packages/shader-library/src/glsl.ts') });
@@ -9,6 +11,20 @@ const load = async () => ({
 export async function shaderLines() {
   const lib = await load();
   return lib.MARKETING_SHADERS.map((d) => `${d.id}: ${d.about}`).join('\n');
+}
+
+const BLOCKS = new URL('../../../org/web-blocks.json', import.meta.url);
+
+/** Every web block of our library (3D scenes and motion among them), the
+ * small motion pieces and the shaders: one line each, none left out. */
+export async function pieceLines() {
+  const { blocks } = JSON.parse(fs.readFileSync(BLOCKS, 'utf8'));
+  const rows = blocks.map((b) => {
+    const ids = b.id === 'ui-motion-piece'
+      ? ` Pieces: ${b.props?.properties?.id?.enum?.join(', ')}.` : '';
+    return `${b.id} (${b.family}): ${[b.what].flat().join(' ')}${ids}`;
+  });
+  return `${rows.join('\n')}\n\nShaders:\n${await shaderLines()}`;
 }
 
 const RUNNER = `(function(){

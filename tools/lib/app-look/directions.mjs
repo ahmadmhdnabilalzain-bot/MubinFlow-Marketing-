@@ -150,7 +150,8 @@ export async function makeDirections(ctx) {
   if (bare.length) throw new Error(bare.join('; '));
   fileRecord(ctx.file, { artifact: 'app-directions', role: MAKER,
     kind: 'make', points, files: kept.map((d) => d.file),
-    sha256s: kept.map((d) => d.sha256), costUsd: ctx.spent.usd });
+    sha256s: kept.map((d) => d.sha256), costUsd: ctx.spent.usd,
+    scripted: ctx.scripted });
   return kept;
 }
 

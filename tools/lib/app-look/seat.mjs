@@ -17,7 +17,10 @@ export const DIRECTOR = 'creative-director';
 
 /** ctx of a run: `ask` is claudeAsk, or a scripted stand-in. */
 export function contextOf(file, order, { ask = claudeAsk, log } = {}) {
-  return { file, order, ask, log: log ?? (() => {}), loop: loopConfig(),
+  // a scripted seat's answers and records are marked: never taken as real
+  const scripted = ask !== claudeAsk;
+  return { file, order, ask, scripted, loop: loopConfig(),
+    log: log ?? (() => {}),
     jobsRoot: dirOf(file), spent: { usd: 0, calls: 0 },
     cacheDir: path.join(dirOf(file), 'private', 'answers') };
 }
@@ -25,7 +28,9 @@ export function contextOf(file, order, { ask = claudeAsk, log } = {}) {
 const meter = (ctx, step, role, fn) => withUsage({ job: ctx.order.job,
   step, role, service: 'website', root: ctx.jobsRoot }, fn);
 
-const keyOf = (spec) => sha(JSON.stringify([spec.role, spec.system,
+const keyOf = (ctx, spec) => sha(JSON.stringify([
+  ...(ctx.scripted ? ['scripted'] : []), spec.role,
+  spec.system,
   spec.task, (spec.files ?? []).map((f) => sha(f.bytes))])).slice(0, 16);
 
 /** Through the loop: a making call. */
@@ -56,7 +61,7 @@ async function judge(ctx, spec) {
 /** spec: { step, role, system, task, files, judging, check }. The text.
  * An answer `check` refuses is set aside, so a restart asks again. */
 export async function askSeat(ctx, spec) {
-  const held = path.join(ctx.cacheDir, `${spec.step}-${keyOf(spec)}.txt`);
+  const held = path.join(ctx.cacheDir, `${spec.step}-${keyOf(ctx, spec)}.txt`);
   if (fs.existsSync(held)) return fs.readFileSync(held, 'utf8');
   ctx.log(`call ${spec.step} (${spec.role})`);
   const text = await (spec.judging ? judge : make)(ctx, spec);
@@ -77,6 +82,18 @@ export async function askJson(ctx, spec, shape) {
     return v;
   };
   return read(await askSeat(ctx, { ...spec, check: read }));
+}
+
+/** Sets a step's kept answers aside, so a restart asks again after its
+ * repairs ran out. */
+export function forget(ctx, step) {
+  if (!fs.existsSync(ctx.cacheDir)) return;
+  for (const f of fs.readdirSync(ctx.cacheDir)) {
+    if (f.startsWith(`${step}-`) && f.endsWith('.txt')) {
+      const at = path.join(ctx.cacheDir, f);
+      fs.renameSync(at, `${at}.refused`);
+    }
+  }
 }
 
 /** The body of a fenced answer, or the answer as it is. */

@@ -7,6 +7,12 @@
  ],
  "infra": [
   {
+   "why": "the app-look dry run's scripted seat: no model is asked",
+   "files": [
+    "tools/lib/app-look/standin.mjs"
+   ]
+  },
+  {
    "why": "the people picture render seam: the loop's render port",
    "files": [
     "tools/lib/people-render.mjs"
