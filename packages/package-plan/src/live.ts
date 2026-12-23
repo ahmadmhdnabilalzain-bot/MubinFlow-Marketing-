@@ -55,7 +55,7 @@ export const keyFrom = (env: Record<string, string | undefined>) =>
   env[KEY_NAME] || undefined;
 
 function prompt(r: WriteRequest, direction: string, faults: string[]) {
-  const shape = r.kind === "carousel" ? `${r.slides} slides, one beat `
+  const shape = r.kind === "carousel" || r.kind === "story" ? `${r.slides} slides, one beat `
     + "each, beat i at t=i" : r.kind === "picture" ? "one beat at t=0"
     : `${r.durationS} seconds; first beat at t=0 and under 2 seconds;`
     + " at most 2.5 voice words a second in every beat";
@@ -107,10 +107,12 @@ export function liveWriter(o: LiveWriterOptions): Writer {
     for (let n = 0; n <= MAX_RETRIES; n++) {
       // a plan is a generation (LEDGER 4ty): the five-step loop; held
       // (4ts) it stops at the draft and nothing is final
-      const r = await generateWith({ actions: ACTIONS,
-        id: `${req.id}:plan:${n}`,
+      // held in a variable: the loop reads `actions`, which its type
+      // does not list
+      const job = { actions: ACTIONS, id: `${req.id}:plan:${n}`,
         kind: "social", service: "social",
-        task: prompt(req, o.direction, faults) }, (c) => ask(o,
+        task: prompt(req, o.direction, faults) };
+      const r = await generateWith(job, (c) => ask(o,
         `${c.system}\n\n${c.task}`, c.model), { config: o.loop?.config });
       if (r.held) throw new Error("review held (4ts): the plan is not "
         + "final");
