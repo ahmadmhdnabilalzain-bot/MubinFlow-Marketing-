@@ -10,6 +10,7 @@ import { Card } from "../../../../components/ui/card";
 import { Input } from "../../../../components/client/form";
 import { withBase } from "../../../../lib/base-path";
 import { pageTitle } from "../../../../lib/page-title";
+import { advertiserNumber } from "../../../../server/connect-names";
 import { kit } from "../../../../server/host";
 import { requireClientPerson } from "../../../../server/seat";
 import { setupOf } from "../../../../server/data/mine-setup";
@@ -30,7 +31,7 @@ export default async function AdsAccount({ searchParams }: {
     x.platform === "tiktok-ads" && x.state === "linked") : undefined;
   const { connect } = await kit();
   const typed = q.advertiser?.trim();
-  const ready = typed && !connect.unnamed("tiktok-ads", typed);
+  const ready = typed && advertiserNumber(typed);
   const off = q.e === "not-connected" || q.e === "not-linked"
     || connect.why("tiktok-ads") !== null;
   return <div className="rise mx-auto max-w-md">

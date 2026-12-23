@@ -38,7 +38,9 @@ export async function setupOf(seat: Seat, client: string):
     store.get(client, "content-choice", client),
     store.get(client, "period-budget", period),
     store.get(client, "settings", client),
-    Promise.all(POSTING.map((p) => store.get(client, "connection", p)))]);
+    // the reading-only advertising link is shown on its own page
+    Promise.all([...POSTING, "tiktok-ads"].map((p) =>
+      store.get(client, "connection", p)))]);
   if (!it.ok) return no("internal-error", it.message);
   const p = pr.ok ? pr.record : null;
   const i = it.record;
