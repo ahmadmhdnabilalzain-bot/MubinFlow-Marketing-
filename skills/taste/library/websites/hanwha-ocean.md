@@ -10,7 +10,8 @@
   https://www.awwwards.com/sites/hanwha-ocean
 - Seen: 2026-12-23, desktop 2560 x 1440 and phone, 60 frames a second
 - Store: kept hanwha-ocean (desktop-walk.mp4, desktop-naval.mp4,
-  desktop-showroom.mp4, desktop-pages and phone-walk recordings)
+  desktop-showroom.mp4, desktop-pages, phone-walk and the r16 desktop
+  visit recording)
 - Silent throughout (sound.txt on both walks shows no level).
 
 ## 1. Page list
@@ -33,7 +34,8 @@ mask line by line 7.8 to 8.2, then sub-line, white film progress line,
 down arrow and side index "Home 01 .. 06". Phone: rings about 5.4 s
 (12.2 to 17.6), headline 18.0, sub-line 18.4. The same loader returns on
 every page change. Other loads ran from 2 s to 14 s; one directions
-page load held the rings for about 46 s.
+page load held the rings for about 46 s. On the visit machine a home
+load held them for about 15 s.
 
 ## 3. Shot list
 
@@ -114,8 +116,7 @@ grades in deep sea blue (#182430); FPSO scenes pale blue-grey
 
 A rounded geometric sans, sentence case. Large two-line headlines on the
 left third; very large pale words behind renders; the logo face is used
-once inside a heading ("Hanwha Ocean's"). Face name and sizes: to be
-read from the page on the return visit.
+once inside a heading ("Hanwha Ocean's").
 
 ## 8. Layout
 
@@ -128,8 +129,11 @@ FPSO page text sits left over the scene and the chapter marker right.
 Header: logo, Sustainability, Who we are, What we do, What we innovate,
 Investors, Media, Careers, KOR switch, grid icon. One hover opens all
 columns at once on a frosted sheet over the top half; the hovered name
-gets a rule under it and an orange mark above. Plain scrolling moves
-the home page; no snapping was seen. Phone: a four-dot grid icon only.
+gets a rule under it and an orange mark above. The grid icon opens a
+full-screen dark frosted sitemap over a ship picture: eight groups in
+rows (Sustainability to Contact us) with their pages, closed by a cross.
+Plain scrolling moves the home page; no snapping was seen. Phone: a
+four-dot grid icon only.
 
 ## 10. Page changes
 
@@ -142,15 +146,17 @@ cross-fade change between pages was seen.
 | Control | Rest | Hover | Pressed or done |
 |---|---|---|---|
 | Menu word | text | frosted panel, rule | opens page |
-| Tab | grey text | not tried | black, underline grows |
-| View More | dot and text | not tried | opens page |
+| Tab | grey text | — | black, underline grows |
+| View More | dot and text | — | opens page |
 | Card (offshore list) | picture, name | name underlined | opens page |
-| Major Performance | black pill | not tried | not pressed |
-| Back / Main (404) | pale and black pill | not tried | not pressed |
-| System dot (showroom) | orange pulse | not tried | camera flies in |
+| Major Performance | black pill | — | — |
+| Back (not-found) | white pill | fills black | — |
+| Main (not-found) | near-black pill | darker black | — |
+| Grid icon | four dots | hand pointer | sitemap, cross |
+| System dot (showroom) | orange pulse | — | camera flies in |
 
-The cursor stays the system arrow. Rows marked not tried are for the
-return visit.
+The cursor stays the system arrow and hand. A dash: the pointer was not
+put there, or the control was not pressed.
 
 ## 12. Play
 
@@ -188,14 +194,17 @@ two lines; showroom ships stack. The FPSO page runs the same live 3D
 with the camera swing, chapter marker along the bottom and the cards;
 long white paragraphs over the busy close view are hard to read.
 Showroom shows the same 360 badge and coach marks, then dots; the
-camera swings by itself to a high stern view. Tablet: to be looked at
-on the return visit.
+camera swings by itself to a high stern view. On a 768-wide tablet the
+home page showed the same ring loader and the FPSO page the arc spinner,
+still loading after 25 s.
 
 ## 18. Speed
 
-Loader times are in point 2. Frames a second and the card: to be read on
-the return visit. The showroom and FPSO scenes moved smoothly in the
-recordings.
+Loader times are in point 2. Visit machine (RTX 5090, desktop), FPSO
+page: first picture 8.8 s, network quiet at 15 s, page 6068 px high, 60
+frames a second, 49 requests, about 3 MB when counted (script 1.4 MB);
+no separate model file was listed. The showroom and FPSO scenes moved
+smoothly in the recordings.
 
 ## 19. The owner's words
 
@@ -220,10 +229,13 @@ and phone, and the showroom adds drag and hotspots.
 - Do not put a long full-page loader in front of every page.
 
 Unseen: investors, careers and sustainability pages; wind, plant and
-brochure pages; a contact or enquiry form (none was found).
+brochure pages (outside the 3D story); a contact or enquiry form (none
+was found); the type face's name (the server reset the stylesheet fetch
+twice, and it was left alone); the tablet layout past the loaders; hover
+states marked with a dash in point 11.
 
 ## Second look
 
-Sheets opened from the two main walks: desktop 43 of 43 sheets, phone
-75 of 75 sheets. The showroom, naval and pages recordings were read at
-one picture every two seconds.
+Both main walks read in full: desktop 43 of 43 sheets, phone 75 of 75
+sheets. The showroom, naval and pages recordings were read at one picture
+every two seconds, the visit recording at one a second.

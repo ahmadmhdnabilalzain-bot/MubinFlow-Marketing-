@@ -2,10 +2,12 @@
 
 - Link: https://www.anduril.com/
 - Kind: company site of a defence technology maker
-- Seen: 2026-12-23, desktop 2560 x 1440, 60 frames a second
-- Store: kept anduril (desktop-walk.mp4, desktop-lattice.mp4 and three
-  study-h2 desktop recordings)
-- Silent: the main walk has no sound at all (213 s).
+- Seen: 2026-12-23, desktop 2560 x 1440 at 60 frames a second, phone and
+  a 768-wide tablet
+- Store: kept anduril (desktop-walk.mp4, desktop-lattice.mp4, three
+  study-h2 desktop recordings, and the r16 desktop and phone visit
+  recordings)
+- Silent: the main walk (213 s) and the phone walk have no sound at all.
 
 ## 1. Page list
 
@@ -22,9 +24,10 @@ careers, open roles; leadership; gear store; legal; not-found page.
 Black. A thin lime line grows left to right along the top, then header
 and hero film fade in together and the headline types itself from random
 capitals into place, finished about 1.3 s after the black. A small year
-counter runs 2016 to 2021 and becomes "-> FUTURE". A grey cookie box
+counter runs 2016 to 2023 and becomes "-> FUTURE". A grey cookie box
 (Accept, Reject) fades in bottom right and stays until answered. The
-same black, lime line and typed headline return on a reload.
+same black, lime line and typed headline return on a reload. On the
+phone the letters settle about 1.6 s after they start.
 
 ## 3. Shot list
 
@@ -46,10 +49,10 @@ off-white "News & Insights"; two posters in olive and grey with
 part 01 and part 02 cards; a black footer.
 
 Product page (Fury): huge white name on black, a short spec line, a
-hangar film behind sliding doors; then "Take Control", a dark 3D
-aircraft with small ringed points and a button "Launch interactive
-view"; "Fury Build Qualities" with four tabs and a white card (number,
-text, film); "Fight Unfair" in very large capitals; footer.
+hangar film behind sliding doors; "System initializing, please wait",
+then "Take Control", a dark 3D aircraft with ringed points and a button
+"Launch Interactive View"; "Fury Build Qualities" with four tabs and a
+white card (number, text, film); "Fight Unfair" very large; footer.
 
 Arsenal-2: name, factory renders, stations seen from above numbered
 01 to 12, a large rolled hull section, "Shipyard to Superfactory", then
@@ -75,47 +78,56 @@ benefits by country as an accordion whose open row turns black.
 Open roles: a giant count (2649), filters for department, location and
 type, rows by team, a lime "Top" square.
 
+Not-found page: black, the same dot terrain rolling slowly, "Page not
+found" on the left, a huge "404" on the right, then the footer.
+
 ## 4. Models and scenes
 
-Films carry most of the site. Real-time pieces seen: the Fury aircraft
-block on its product page (black airframe, ringed points) and the dot
-terrain and dot panels on Command & Control. No map was seen.
+Films carry most of the site. Three pieces are drawn live. The Fury
+aircraft: black airframe with its own markings and short lime ticks,
+on pure black, in the product page block and in a full-screen viewer.
+The dot terrain on Command & Control and on the not-found page. The dot
+panels and arrow grids on Command & Control. No tactical map showed.
+No separate 3D model file appeared in the home page's file list.
 
 ## 5. Materials, light, effects
 
 Filmed footage is graded cold and dim, with warm flame and sunset as
-the exceptions. The menu panel blurs the film behind it. No bloom,
+the exceptions. The aircraft is matt black with one raking light along
+its upper edge, so the shape reads against black. Menu panels and the
+viewer's text panel are frosted over what is behind them. No bloom,
 particles or grain over the page itself.
 
 ## 6. Colour and theme
 
 Black #000000 and white #fcfcfc on home and product pages; pale grey
 #d2d2d2 on the Lattice page; off-white about #f0eee8 on mission and
-news; lime green for the loader line, "Top" square and lit arrows.
-Film inside the page brings the only other colour.
+news; lime green for the loader line, "Top" square, lit arrows and the
+chosen hotspot. Film inside the page brings the only other colour.
 
 ## 7. Type
 
-One grotesque sans throughout. Product names very large and tight;
-capitals for the home and slogan headlines; small labels in spaced
-capitals. Face name and sizes to be read from the page on the return
-visit.
+The pages load Helvetica Now Display and a second face called Elios.
+Product names very large and tight; capitals for the home and slogan
+headlines; small labels in spaced capitals; hotspot names in a small
+lime monospaced-looking face.
 
 ## 8. Layout
 
 A fixed thin header; wide edges kept to about 12 px for media; tile
 grid of 2 and 3 across; text in a left label column and a right text
-column.
+column. On the phone everything is one column.
 
 ## 9. Menu and moving about
 
 Header: Subterranean (on later visits), Sea, Land, Air, Space, Lattice,
-Arsenal; Search; Company +. Hovering a word drops a full-width black
-panel with a one-paragraph description and a list of sub-pages; the
-film behind goes blurred and dim. Company: mission, newsroom,
-leadership, gear store; careers, early, veteran, open roles; Armory,
-BlueChip; contact e-mail and social links. Search opens a full-width
-field "Search Anduril". Long plain scroll, no snapping.
+Arsenal; Search; Company +. Hovering a word drops a full-width panel
+(black on dark pages, frosted grey on light ones) with a one-paragraph
+description and a list of sub-pages; the page behind goes blurred and
+dim. Company: mission, newsroom, leadership, gear store; careers,
+early, veteran, open roles; Armory, BlueChip; contact e-mail and social
+links. Search opens a full-width field "Search Anduril". Long plain
+scroll, no snapping.
 
 ## 10. Page changes
 
@@ -126,19 +138,33 @@ newsroom came up this way). The same lime line runs on a reload.
 
 | Control | Rest | Hover | Pressed or done |
 |---|---|---|---|
-| Header word | small white | black panel | not tried |
+| Header word | small text | drop panel | panel of sub-pages |
 | Product tile | name | second line, arrow | opens page |
 | Job row | white | turns black | not pressed |
 | Benefit row | white, plus | turns black | opens |
-| Read More | underline, arrow | not tried | opens story |
-| Launch interactive view | white box | not tried | not tried |
+| Read More | underline, arrow | line redraws | opens story |
+| Launch button | white box | outline only | text scrambles, viewer |
+| Hotspot | ringed dot | lime, named | camera flies there |
+| Viewer row | ruled, plus | hand pointer | opens, minus, text |
+| Viewer arrows | ringed circle | fills white | next feature |
+| Viewer close | grey disc | none seen | back to page |
+| Phone footer row | white, plus | none on touch | blue flash, opens |
+| Phone menu | two lines | none on touch | sheet slides in |
 
 The cursor stays the system arrow and hand.
 
 ## 12. Play
 
-The Fury 3D block invites "Explore features. Activate layers." It has
-not been tried. Tabs on build qualities and on careers switch cards.
+The best part of the site. "Explore features. Activate layers." opens a
+full screen: aircraft left, a panel right headed "Fury: Autonomous Air
+Vehicle" with five rows (flexible mission configs, modular subsystems,
+fuel for any size theatre, affordable mass, fighter performance), round
+arrows below, logo bottom left, a close disc top right. Dragging turns
+the aircraft freely, down to a head-on view. Choosing a row swings the
+camera close to that part, turns its hotspot lime with a label and opens
+two lines of plain text. Arrows step through the same five. Tabs on
+build qualities and on careers switch cards. The pointer moved across
+the dot terrain without any visible reaction from it.
 
 ## 13. Pictures and film
 
@@ -147,7 +173,8 @@ photograph per mission section, two illustrated posters.
 
 ## 14. Sound
 
-Not on this site: the main walk is silent from start to end.
+Not on this site: the desktop and phone walks are silent from start to
+end, the viewer included.
 
 ## 15. Words
 
@@ -163,42 +190,61 @@ prices, no product checkout; a contact e-mail and a partner button.
 
 ## 17. Phone
 
-Not yet filmed; to be done on the return visit, with a tablet look.
+A logo and a two-line menu button over a full-height hero film with the
+same typed headline, which scrambles away after a few seconds. Then one
+column of film tiles, each with name and arrow; their second lines type
+themselves in as they arrive. Grey rows, news, the two posters ("PT —
+01/02"), and a footer whose four headings open as accordions above the
+legal links. The menu is a full black sheet sliding in from the right:
+Search, the domain list, contact e-mail, five social marks. Fury keeps
+the 3D block and button; "Take Control" breaks into two lines. In the
+viewer the title and text sit on top, arrows under them and the aircraft
+below; dragging turns it and the arrows fly the camera to each part.
+At 768 wide the tablet shows the phone layout.
 
 ## 18. Speed
 
-Loader about 1.3 s on a warm load. Frames a second and the card: to be
-read on the return visit.
+Visit machine (RTX 5090, desktop): first picture 0.64 s, load 0.61 s,
+network quiet at 8 s, page 6457 px high, 30 to 33 frames a second on the
+home page with its films, 32 requests, about 2.2 MB when counted. Command
+& Control ran at 14 frames a second at rest while being recorded, the
+heaviest page met. The Fury viewer ran at 60. Phone: 35 frames a second.
+The earlier walks were made on an RTX 6000 Ada.
 
 ## 19. The owner's words
 
-"Tactical real-time 3D spatial terrain maps": partly. The Lattice page
-draws a dot terrain and dot panels; no tactical map was seen.
-"Autonomous hardware models": seen as the Fury 3D block; its
-interactive view not yet opened. "HUD-style WebGL telemetry": partly;
-numbered points on the model and dot panels, no live read-out.
+"Tactical real-time 3D spatial terrain maps": partly. The Lattice and
+not-found pages draw a live dot terrain; no tactical map showed.
+"Autonomous hardware models": yes, the Fury model and its viewer.
+"HUD-style WebGL telemetry": partly; ringed hotspots, lime labels,
+"System online" and "3D interact" marks, but no live read-out.
 
 ## 20. Why it feels expensive
 
 1. Real footage of real hardware, cut fast and graded as one film.
-2. Black, one type face and very large names.
+2. Black, one main type face and very large names.
 3. Tiles that all move, on a strict grid with hairline gaps.
 4. A headline that assembles itself, once, and then keeps still.
-5. Each page keeps one idea and lots of empty space round it.
+5. One aircraft you can turn and question, lit so only its edges shine.
 
 ## 21. For our agents
 
 - Grade all footage to one cold key and let flame be the warm note.
 - Name the product huge, then show it moving; put specs after.
 - A typed or scrambled headline works once per load, never on scroll.
-- Menus as full-width sheets over a blurred page keep the place.
+- Give one product a viewer: few hotspots, one short fact each.
+- Keep the same parts reachable by drag, by list and by arrows.
 - Show scale as four large figures in ruled rows.
 
-Unseen: the gear store and legal pages; search results; the not-found
-page, leadership, the other Lattice pages and phone are still on the
-list for the return visit.
+Unseen: the gear store, job applications and contact forms (nothing is
+bought or sent); search results (no query was typed); the other Lattice
+pages, leadership and legal pages (guessed addresses for two answered
+"not found", and the visit's time went to the viewer); product and
+article pages beyond the samples named above.
 
 ## Second look
 
-Main walk: desktop 51 of 51 sheets. The other four recordings were read
-at one picture every two seconds. Phone: not yet filmed.
+Main walk and phone walk read in full: desktop 51 of 51 sheets, phone
+35 of 35 sheets. The visit's desktop recording was read at one picture a
+second with repeats dropped; the other four earlier recordings at one
+picture every two seconds.
