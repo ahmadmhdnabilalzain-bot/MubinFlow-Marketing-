@@ -395,11 +395,12 @@
   },
   {
    "id": "healthcare-biotech-wellness",
-   "guide": null,
+   "guide":
+    "skills/taste/library/sector-bars/healthcare-biotech-wellness.md",
    "references": [
     {
      "name": "Vibrant Wellness",
-     "url": null,
+     "url": "https://vibrant.noomoagency.com/",
      "studied": null,
      "madeBy": [
       "Built by Noomo Agency — Awwwards Site of the Day"
@@ -412,7 +413,7 @@
     },
     {
      "name": "M2 Clinic",
-     "url": null,
+     "url": "https://m2clinic.ru/en",
      "studied": null,
      "madeBy": [
       "Awwwards WebGL Showcase"
@@ -447,7 +448,7 @@
     },
     {
      "name": "Anima Wellness",
-     "url": null,
+     "url": "https://anima.peachworlds.com/",
      "studied": null,
      "madeBy": [
       "Awwwards WebGL Inspiration"

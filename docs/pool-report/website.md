@@ -5,8 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-37 commits touched the pool's map, scope, cards or door in the last day:
-- Igloo study to the deeper level: shot by shot, figures, controls
+18 commits touched the pool's map, scope, cards or door in the last day:
+- Healthcare study: Google demos without the Behance case page [skip ci]
+- Healthcare sector guide, filed into the pool; studies listed [skip ci]
 - Igloo study in full (21 points), linked from the library index
 - One Lando Norris study in the pool: study-a's full one
 - Studies of igloo.inc and landonorris.com, filed in the pool
@@ -18,21 +19,20 @@ token is counted as four characters unless a line says it was measured.
 - The study of the owner's references comes first (LEDGER 5ag)
 - The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
-- Regenerate the pool, register and gap index after the joins
 
-Ingest journal: 688 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 696 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4948 sources, 27792 KB.
+4954 sources, 27842 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
-| craft | 1737 | 11040 KB |
-| taste | 98 | 330 KB |
-| studies | 2776 | 14446 KB |
-| review-bar | 244 | 1293 KB |
+| craft | 1738 | 11046 KB |
+| taste | 102 | 348 KB |
+| studies | 2777 | 14471 KB |
+| review-bar | 244 | 1294 KB |
 | order-steps | 61 | 400 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,8 +44,8 @@ Ingest journal: 688 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10627 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 775 (4703 KB) are this
+1787 sources (10625 KB) are common to every service and copied into this one;
+2386 (12463 KB) are shared with some services; 781 (4754 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -65,10 +65,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 472 KB | 120920 |
-| review | 292 KB | 74878 |
+| make | 473 KB | 121045 |
+| review | 293 KB | 74981 |
 | plan | 256 KB | 65611 |
-| study | 611 KB | 156380 |
+| study | 611 KB | 156430 |
 | all | 249 KB | 63694 |
 
 - make opens: rules, craft, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 391199 | 97800 |
+| stable door prefix (cached) | 391200 | 97800 |
 | pack list after it | 462 | 116 |
 
 By size, 93.4 per cent of a call is the stable prefix, which a warm call reads

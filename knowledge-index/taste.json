@@ -2290,11 +2290,24 @@
    [69,2,"What the references do, and where they fall short"]
   ]},
   {"file":
-   "index.md",
-   "hash":"b55cbdf513",
+   "healthcare-biotech-wellness.md",
+   "hash":"fc679f1059",
    "tags":[
-   "sector","client's","beverage","culinary","floors","food",
-   "food-beverage-culinary","guide"
+   "price","shows","product","screen","body","booking","every","object"
+  ],"sections":[
+   [1,1,"Healthcare, biotech and wellness: the minimum website"],
+   [11,2,"Yes or no, from looking"],
+   [47,2,"Principles for a scene"],
+   [61,2,"How it still sells"],
+   [71,2,"Weak versions"],
+   [81,2,"What the references do, and where they fall short"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"4cbb3026af",
+   "tags":[
+   "sector","client's","beverage","biotech","culinary","floors","food",
+   "food-beverage-culinary"
   ],"sections":[
    [1,1,"Sector floors for websites"]
   ]}
@@ -2867,6 +2880,35 @@
    [62,2,"Suits and does not suit"]
   ]},
   {"file":
+   "anima-wellness.md",
+   "hash":"a50db58199",
+   "tags":[
+   "words","door","rooms","light","page","scroll","buttons","camera"
+  ],"sections":[
+   [1,1,"Anima (therapy practice world)"],
+   [18,2,"1. Page list"],
+   [26,2,"2. Arrival"],
+   [35,2,"3. Shot list"],
+   [61,2,"4. Models and scenes"],
+   [68,2,"5. Materials, light, effects"],
+   [77,2,"6. Colour and theme"],
+   [83,2,"7. Type"],
+   [91,2,"8. Layout"],
+   [97,2,"9. Menu and moving about"],
+   [103,2,"10. Page changes"],
+   [107,2,"11. Buttons, links, cursor"],
+   [120,2,"12. Play"],
+   [125,2,"13. Pictures and film"],
+   [129,2,"14. Sound"],
+   [135,2,"15. Words"],
+   [141,2,"16. How it sells"],
+   [148,2,"17. Phone"],
+   [155,2,"18. Speed"],
+   [160,2,"19. The owner's words"],
+   [168,2,"20. Why it feels expensive"],
+   [178,2,"21. For our agents"]
+  ]},
+  {"file":
    "arcord.md",
    "hash":"73307342ac",
    "tags":[
@@ -3208,6 +3250,35 @@
    [205,2,"21. For our agents"]
   ]},
   {"file":
+   "google-cloud-healthcare.md",
+   "hash":"8d40f236b5",
+   "tags":[
+   "seen","white","demos","coloured","accent","card","could","button"
+  ],"sections":[
+   [1,1,"Google Cloud healthcare demos"],
+   [18,2,"1. Page list"],
+   [27,2,"2. Arrival"],
+   [33,2,"3. Shot list"],
+   [54,2,"4. Models and scenes"],
+   [61,2,"5. Materials, light, effects"],
+   [67,2,"6. Colour and theme"],
+   [73,2,"7. Type"],
+   [80,2,"8. Layout"],
+   [85,2,"9. Menu and moving about"],
+   [90,2,"10. Page changes"],
+   [95,2,"11. Buttons, links, cursor"],
+   [107,2,"12. Play"],
+   [112,2,"13. Pictures and film"],
+   [116,2,"14. Sound"],
+   [120,2,"15. Words"],
+   [126,2,"16. How it sells"],
+   [131,2,"17. Phone"],
+   [135,2,"18. Speed"],
+   [139,2,"19. The owner's words"],
+   [147,2,"20. Why it feels expensive"],
+   [155,2,"21. For our agents"]
+  ]},
+  {"file":
    "gulf-aldar.md",
    "hash":"eaaa03d65e",
    "tags":[
@@ -3421,17 +3492,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"f6bbde4637",
+   "hash":"ad49337891",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [89,2,"Ten patterns that separate the top from the average"],
-   [141,2,"Gulf and Arabic pieces"],
-   [196,2,"Gulf government services"],
-   [229,2,"Not studied"],
-   [278,2,"Choosing"]
+   [94,2,"Ten patterns that separate the top from the average"],
+   [146,2,"Gulf and Arabic pieces"],
+   [201,2,"Gulf government services"],
+   [234,2,"Not studied"],
+   [284,2,"Choosing"]
   ]},
   {"file":
    "into-the-storm.md",
@@ -3582,6 +3653,36 @@
    [53,2,"What a weak version does instead"],
    [58,2,"Lessons for our agent"],
    [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "m2-clinic.md",
+   "hash":"a548c160d2",
+   "tags":[
+   "page","tooth","line","words","models","dark","phone","list"
+  ],"sections":[
+   [1,1,"M2 Clinic"],
+   [20,2,"1. Page list"],
+   [29,2,"2. Arrival"],
+   [40,2,"3. Shot list"],
+   [77,2,"4. Models and scenes"],
+   [86,2,"5. Materials, light, effects"],
+   [96,2,"6. Colour and theme"],
+   [103,2,"7. Type"],
+   [111,2,"8. Layout"],
+   [118,2,"9. Menu and moving about"],
+   [124,2,"10. Page changes"],
+   [129,2,"11. Buttons, links, cursor"],
+   [143,2,"12. Play"],
+   [151,2,"13. Pictures and film"],
+   [157,2,"14. Sound"],
+   [161,2,"15. Words"],
+   [169,2,"16. How it sells"],
+   [178,2,"17. Phone"],
+   [189,2,"18. Speed"],
+   [194,2,"19. The owner's words"],
+   [203,2,"20. Why it feels expensive"],
+   [215,2,"21. For our agents"],
+   [235,2,"Second look"]
   ]},
   {"file":
    "made-good.md",
@@ -3846,6 +3947,35 @@
    [159,2,"21. For our agents"]
   ]},
   {"file":
+   "seed.md",
+   "hash":"027d04e8f9",
+   "tags":[
+   "product","page","capsule","cart","science","green","body","button"
+  ],"sections":[
+   [1,1,"Seed"],
+   [17,2,"1. Page list"],
+   [26,2,"2. Arrival"],
+   [35,2,"3. Shot list"],
+   [59,2,"4. Models and scenes"],
+   [67,2,"5. Materials, light, effects"],
+   [74,2,"6. Colour and theme"],
+   [80,2,"7. Type"],
+   [88,2,"8. Layout"],
+   [94,2,"9. Menu and moving about"],
+   [103,2,"10. Page changes"],
+   [108,2,"11. Buttons, links, cursor"],
+   [121,2,"12. Play"],
+   [127,2,"13. Pictures and film"],
+   [133,2,"14. Sound"],
+   [138,2,"15. Words"],
+   [146,2,"16. How it sells"],
+   [155,2,"17. Phone"],
+   [165,2,"18. Speed"],
+   [171,2,"19. The owner's words"],
+   [179,2,"20. Why it feels expensive"],
+   [189,2,"21. For our agents"]
+  ]},
+  {"file":
    "shaky.md",
    "hash":"7b11f11cc0",
    "tags":[
@@ -3961,6 +4091,35 @@
    [51,2,"What a weak version does instead"],
    [56,2,"Lessons for our agent"],
    [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "vibrant-wellness.md",
+   "hash":"c8116d16f7",
+   "tags":[
+   "organs","body","white","blue","left","list","right","first"
+  ],"sections":[
+   [1,1,"Vibrant Wellness (interactive body)"],
+   [16,2,"1. Page list"],
+   [30,2,"2. Arrival"],
+   [44,2,"3. Shot list"],
+   [69,2,"4. Models and scenes"],
+   [81,2,"5. Materials, light, effects"],
+   [91,2,"6. Colour and theme"],
+   [98,2,"7. Type"],
+   [107,2,"8. Layout"],
+   [116,2,"9. Menu and moving about"],
+   [125,2,"10. Page changes"],
+   [131,2,"11. Buttons, links, cursor"],
+   [146,2,"12. Play"],
+   [154,2,"13. Pictures and film"],
+   [162,2,"14. Sound"],
+   [169,2,"15. Words"],
+   [178,2,"16. How it sells"],
+   [184,2,"17. Phone"],
+   [196,2,"18. Speed"],
+   [203,2,"19. The owner's words"],
+   [211,2,"20. Why it feels expensive"],
+   [221,2,"21. For our agents"]
   ]},
   {"file":
    "weflash-studio.md",

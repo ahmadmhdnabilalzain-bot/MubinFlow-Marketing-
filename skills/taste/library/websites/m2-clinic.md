@@ -1,0 +1,245 @@
+# M2 Clinic
+
+- Link: https://m2clinic.ru/en (English version of a Moscow clinic site)
+- Kind: full clinic website with real-time 3D dental models
+- Business and audience: a new dentistry and aesthetic medicine clinic;
+  local patients
+- Source: the owner's reference list (rule 5af), listed there without an
+  address; found through the maker's case page
+  (pellucid.studio/cases/m2, Pellucid Studio, 2026). The case page says
+  nominated at CSS Design Awards.
+- Seen: 2026-12-23, live, RTX 4090; desktop page recorded at 2560 x 1440,
+  60 frames a second; tablet 768 x 1024; phone 390 x 844. The site showed an
+  automatic browser check to a plain script request; the visiting browser
+  loaded it normally with nothing to do.
+- Store: kept m2-clinic (rec-198/238-desktop.mp4, rec-243-phone.mp4,
+  frames-m2-clinic.zip, files.md)
+
+Frame names below: frame-198-desktop-NNNN is the frame at (NNNN-1) x 5 s.
+
+## 1. Page list
+
+Header: Specialties, Doctors, Prices, For patients, About, Contacts, RU|EN,
+phone, Book. Visited: home, specialties list, one service page (root canal),
+doctors, prices, for patients, about, contacts, booking window, not-found.
+Linked but not opened: licence and documents, legal, privacy, cookie policy,
+sitemap, site search, visit rating, accessibility, reviews, Telegram blog,
+other service pages, first visit, tax deduction, FAQ, doctor profile.
+
+## 2. Arrival
+
+- No loader and no gate. Dark page, then words and the tooth fade up on its
+  glowing floor within about 0.4 s; one can act at once.
+- First words: "Keep your natural teeth", one bold promise line, two facts,
+  two buttons.
+- A cookie bar appears on the first scroll (desktop) or at once (phone, where
+  it covers about a tenth of the screen).
+- The first 1.2 s of desktop-walk.mp4 show the site visited before this one;
+  they are not part of this site.
+
+## 3. Shot list
+
+1. Hero, nobody touching. The tooth turns slowly by itself. Exactly every 6 s
+   a bright upright light bar crosses it (about 0.9 s) and switches between
+   the whole tooth and a cut section with pulp and canals; a dot on the line
+   "The tooth, canals and pulp" below moves with it. The cut face shows only
+   when the turn brings it round. This loop is the site's main idea.
+2. Area tabs. Therapy, Surgery, Orthodontics, Prosthodontics swap model,
+   headline and facts (about 0.5 s): the words fade while a flat light plate
+   wipes the old model away and uncovers the new. Each model has the same
+   sweep: the jaw opens a window on roots and an implant; braces turn into
+   clear aligners; the crown lifts off a prepared tooth.
+3. "Our approach". On scroll the chosen model moves to the centre and grows
+   (about 2 s). A thin light line runs down the page, brightening the two
+   text blocks and turning one word of each gold, then changes the model
+   (tooth cut open; braces to aligners). It follows the scroll and stops when
+   the hand stops.
+4. Specialties: the next section slides up over the model: heading and a
+   two-column list of ten, each with a small 3D icon and a "from" price.
+5. Ten service blocks, one per scroll step: title left, object centre, text
+   and price right. Each object waits as a faint outline drawing; a fixed
+   gold line fills it with colour and solidity as it passes, tied to the
+   scroll, so a stopped hand leaves it half made.
+6. Founder: the photo wipes in, the name fades in word by word, the photo
+   drifts as one scrolls. Then a cream "first visit" block with three
+   expanding rows, then the lobby photo with address, phone and hours, whose
+   headline arrives word by word. Footer: a huge wordmark rises from below.
+
+Root canal page: photo hero; then one tooth sticky on the left passing four
+states as text scrolls (sound outside, X-ray with a dark patch and a flare,
+canals lit gold, sealed); then a blue X-ray style film with five numbered
+stages (examination to restoration) on a timeline.
+
+Prices page: fine line drawings with drifting points of light, then seven
+numbered cards. Not found: a cream page, a large 404, "Pages here never
+happened, or we've already remade it" and three links.
+
+## 4. Models and scenes
+
+- Molar: smooth ivory enamel, lobed crown, two roots; cut version shows
+  dentine, pulp and canals with fine red lines. High, clean, not scanned
+  looking.
+- Jaw section with bone texture and threaded implant; arches with brackets;
+  crown and stump; ten small objects (instruments, aligner, serum drop).
+- Moving alone: slow turn, the 6 s cut sweep, glints, the X-ray film.
+
+## 5. Materials, light, effects
+
+- One warm key light from front left, soft; bright specular on enamel;
+  copper rim on the dark side; soft contact reflection below, fading.
+- Enamel satin-gloss, not mirror; bone matte; implant metal; aligner clear.
+- Effects: glow line, light pool, progress line at the very top of the
+  screen. No fog, grain or particles.
+- In rec-198 a dark rectangle covers part of the right half of the tooth. The
+  main walk and the phone show none, so it is taken as a fault of that visit.
+
+## 6. Colour and theme
+
+Dark and warm: background #0c0c09, text ivory #efecdd, buttons #f1ecde,
+gold accent #d3a173 (key word in each headline). Sections of cream #f1ecde
+with dark text break the dark on home, patients and about. Gold is the only
+accent. No theme switch.
+
+## 7. Type
+
+A neo-grotesque sans for headlines and text, a monospaced face for small
+section marks (for example section numbers), an italic high-contrast serif
+in the footer wordmark. At 1920 wide (estimate from the look): hero headline
+about 96 px in two lines, regular weight; lead 21 px; body 17 px; facts
+36 px; small marks 12 px capitals. Lines under 50 characters in the hero.
+
+## 8. Layout
+
+A centred grid about 1350 px wide at 1920 with wide margins; hero splits
+words left, object right; header one line with a phone number; large empty
+dark areas; lists in hairline-ruled rows. Service blocks mirror around a
+central object.
+
+## 9. Menu and moving about
+
+Plain top bar, current page underlined in gold; hides while scrolling down
+and returns upwards. Phone and booking always in it. Footer repeats every
+page, contacts and hours. RU/EN switch top right (not switched).
+
+## 10. Page changes
+
+Ordinary page loads; dark background carries the eye; content fades in. No
+covering wipe.
+
+## 11. Buttons, links, cursor
+
+| Control | At rest | Hover | After press |
+|---|---|---|---|
+| Book (cream pill) | cream, icon | ring cursor grows | window |
+| Outline button | thin border | cursor grows | page |
+| Nav link | ivory | ring, translucent disc | underline |
+| Area tab | text | disc | filled dark pill, plate wipe |
+| Slider dot | gold on a line | disc | model changes |
+| List row | hairline | arrow on row end | page |
+
+Custom cursor: a small gold dot in a thin ring (about 20 px) that swells to
+a soft disc over controls.
+
+## 12. Play
+
+- Drag turns the tooth. Slider opens it (it also plays by itself). Tabs
+  swap the field of dentistry.
+- Hint: Ctrl and scroll zooms (not tried).
+- Scroll drives the light line, the icon fills and the four tooth states.
+- Booking window: name, phone, specialty (optional), consent box, send.
+
+## 13. Pictures and film
+
+Warm studio photographs of the clinic, chair and founder; the doctor
+portrait in white coat before dark marble. Film: the X-ray style tooth stage
+sequence, cool blue with orange canals.
+
+## 14. Sound
+
+Not on this site: no switch, and the recording is silent.
+
+## 15. Words
+
+Calm, plain, second person, fears answered first. Headlines two lines, one
+gold word ("natural"). Every block: what it is, what happens, price from.
+Promise: "we do not rush decisions and do not promise the impossible". A
+legal line sits under the hero. Order: promise, fields, approach, price
+list, services, people, first visit, contact.
+
+## 16. How it sells
+
+Offer: ten services with "from" prices in the list and each block; first
+visit length; magnification. Proof: equipment and material names, doctor
+credentials, reviews link, licence link. Contact: phone in the header on
+every page, booking button on every screen, a window of four fields, a
+contacts page form with the same, hours and address in the footer. One
+step from anywhere. Nothing was sent.
+
+## 17. Phone
+
+- Header keeps mark, language, a call button and the menu.
+- Menu: full screen, six large numbered rows, phone number and address at
+  the foot.
+- Hero: tooth on top, slider and tabs under it, headline below, two full
+  width buttons. A drag turns the tooth.
+- Lists and blocks stack; the small objects sit top right of each block.
+- 60 frames a second. Tablet: desktop layout narrowed, tooth partly off the
+  right edge, 59 frames a second.
+
+## 18. Speed
+
+About 0.6 s from request to the tooth on screen on our line; no loader.
+60 frames a second at rest (RTX 4090). Download size not measured.
+
+## 19. The owner's words
+
+- "Dark luxury": found (near-black, ivory, gold).
+- "Photorealistic, cursor-reactive 3D anatomical tooth in real-time WebGL":
+  found: a detailed tooth that turns by itself and under a drag, and opens
+  on its own, with a slider and with scroll. Following the pointer
+  without a drag could not be
+  confirmed.
+
+## 20. Why it feels expensive
+
+1. One object lit like a jewel on black, with its reflection.
+2. A single warm accent used only on the word that matters.
+3. The model answers a patient question (what is inside, what happens),
+   without being asked.
+4. One light bar is the only effect: it cuts, swaps and fills.
+5. Large quiet space and hairline rules instead of cards.
+6. Price and booking stated plainly, without clutter.
+A cheaper version would use a stock smile photograph, blue and white, icons
+in boxes and hidden prices.
+
+## 21. For our agents
+
+- Principle: make the 3D object explain the treatment, not decorate it.
+- Principle: show the explanation by itself on a slow loop; do not wait to
+  be touched. Use one visual device for every change.
+- Principle: let the visitor choose the field and have the whole hero change.
+- Principle: price "from" and a booking button within every screen.
+- Recipe: one accurate tooth, jaw, implant, crown and arch model; cut
+  versions for sections; a studio light rig with a reflective floor;
+  slider and drag controls; scroll-driven clip plane for the cut; short
+  explanation film for the procedure; all words in HTML. The client
+  supplies real services, prices, doctors, licence details, photographs of
+  the clinic and a dentist to check every model and line.
+- A small client's site would keep the same order, one model for the main
+  service, and photographs for the rest.
+- Use it as an idea to adapt, never a scene to copy.
+
+Weak points: the text blocks are small and grey on black; the cut shows only
+when the tooth happens to face the right way.
+
+## Second look
+
+| Item | Result |
+| --- | --- |
+| Date | 2026-12-23 |
+| Frames read | main walk (180 s) and phone walk (32 s), all sheets at 10 a s |
+| Other films | rec-198, rec-238, rec-243 at one picture every 2 to 3 s |
+| Corrected | self-running cut, light-line mechanics, icon fill, arrival |
+| Added | prices and not-found pages, weak points |
+| Not rechecked | type sizes, tablet, load time, hover timings at 30 a second |
+| Unseen | sound (track silent), drag and zoom in the main walk, RU pages |
