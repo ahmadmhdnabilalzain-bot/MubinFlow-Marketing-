@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { AdSpendRow } from "@payroll/contract";
 import { capabilityRecords, createTikTokAdSpend } from "../src";
-import { at, CLIENT, json, rig, scripted, signedIn, tokens, user }
+import { at, CLIENT, json, rig, scripted, adsSignedIn, signedIn, tokens, user }
   from "./kit";
 
 const PATH = "/open_api/v2.0/report/integrated/get/";
@@ -20,6 +20,7 @@ const ok = (list: object[], total = 1) => json(200, { code: 0,
 async function build(answer: (u: URL) => any) {
   const r = await rig([tokens().h, user()]);
   await signedIn(r);
+  await adsSignedIn(r, "123456");
   const s = scripted(at("GET", PATH, (_r, u) => answer(u)));
   const reader = createTikTokAdSpend({ store: r.host.ports.store,
     secrets: r.host.ports.secrets, adapter: r.host.capabilities.adapter,
@@ -43,7 +44,7 @@ describe("tiktok ad spend", () => {
     const q = new URL(seen[0]!.url).searchParams;
     expect(JSON.parse(q.get("dimensions")!)).toEqual(["campaign_id",
       "stat_time_day"]);
-    expect(seen[0]!.headers["access-token"]).toMatch(/^act-/);
+    expect(seen[0]!.headers["access-token"]).toMatch(/^ads-/);
     expect(seen[0]!.url).not.toContain("act-");
   });
   it("keeps a 19-digit campaign id exact", async () => {

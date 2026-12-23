@@ -5,7 +5,6 @@
 // token lapses. The application's key and secret come through the
 // Secrets port (purpose `platform-app`); the secret travels in the
 // body of the exchange, as the page shows, and never in an address.
-import { randomBytes } from "node:crypto";
 import {
   marketingHolds, marketingOk, marketingRefuse, type MarketingConnector,
 } from "@payroll/marketing/marketing";
@@ -13,12 +12,13 @@ import type { Ans } from "./api";
 import type { TtCtx } from "./ctx";
 import { linkSession } from "./link";
 import { NEEDS_READ, NEEDS_WRITE } from "./pages";
+import { tiktokAdsSignIn } from "./ads-link";
+import { makeState, takeState } from "./signin-state";
 import {
   appOf, forgetSecret, nowMs, openRaw, sealSession, tokenCall,
 } from "./session";
 
 type Link = Parameters<MarketingConnector["link"]>;
-const STATE_MINUTES = 10;
 const AUTHORIZE = "https://www.tiktok.com/v2/auth/authorize/";
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 const NOT_LINK = () => marketingRefuse("not-permitted",
@@ -27,44 +27,37 @@ const NOT_LINK = () => marketingRefuse("not-permitted",
 /** The sign-in operations. */
 export function tiktokSignIn(ctx: TtCtx) {
   return {
+    /** Advertising has its own sign-in, kept apart from content. */
+    ads: tiktokAdsSignIn(ctx),
     /** Where to send the client, and the `state` to check on return.
-     * The redirect address must be one registered for the app; the
-     * page allows no query and no fragment in it. */
+     * The redirect address must be on the allow-list; the page allows
+     * no query and no fragment in it. */
     address: async (client: string, i: { redirectUri: string;
-      scopes?: readonly string[] }): Ans<{ url: string;
+      seat: string; scopes?: readonly string[] }): Ans<{ url: string;
       state: string }> => {
-      if (!/^https:\/\/[^\s#?]{1,500}$/.test(String(i?.redirectUri))) {
-        return bad("redirect address: https, no query, no fragment");
-      }
       const app = await appOf(ctx);
       if (!app.ok) return app;
-      const at = await nowMs(ctx);
-      if (at === undefined) return bad("the clock gave no time");
-      const state = randomBytes(24).toString("base64url");
-      await ctx.ledger.put(client, `state:${state}`, { shape: "",
-        op: "state", steps: { at: String(at), redirect: i.redirectUri } });
+      const s = await makeState(ctx, client, "state", i);
+      if (!s.ok) return s;
       const q = new URLSearchParams({ client_key: app.key,
-        response_type: "code", redirect_uri: i.redirectUri, state,
+        response_type: "code", redirect_uri: i.redirectUri,
+        state: s.state,
         scope: (i.scopes ?? [...NEEDS_READ, ...NEEDS_WRITE]).join(",") });
-      return marketingOk({ state, url: `${AUTHORIZE}?${q}` });
+      return marketingOk({ state: s.state, url: `${AUTHORIZE}?${q}` });
     },
     /** The code came back: check the state, exchange, link. TikTok's
-     * own `error` on the return address is passed as `error`. */
+     * own `error` on the return address is passed as `error`. The link
+     * is kept only for the account the client entered. */
     complete: async (cap: Link[0], client: string, i: {
-      state: string; code?: string; error?: string;
+      state: string; seat: string; code?: string; error?: string;
       accountLabelData: string; consents: Link[2]["consents"];
-      expectedHandle?: string }) => {
+      expectedHandle: string }) => {
       if (!marketingHolds(cap, "link")) return NOT_LINK();
-      const seen = typeof i?.state === "string"
-        ? await ctx.ledger.get(client, `state:${i.state}`) : undefined;
-      const at = await nowMs(ctx);
-      if (!seen || seen.steps.used || at === undefined
-        || at - Number(seen.steps.at) > STATE_MINUTES * 60_000) {
-        return bad("the state is not one this sign-in made, or it has "
-          + "lapsed or been used");
-      }
-      seen.steps.used = "1";
-      await ctx.ledger.put(client, `state:${i.state}`, seen);
+      if (!i?.expectedHandle) return bad("a sign-in names the account "
+        + "the client entered: expectedHandle");
+      const steps = await takeState(ctx, client, "state", i);
+      if (!steps) return bad("the state is not one this sign-in made, "
+        + "or it has lapsed or been used");
       if (i.error) return marketingRefuse("invalid-input", "the client "
         + `did not authorise: ${String(i.error).slice(0, 100)}`);
       if (typeof i.code !== "string" || i.code.length < 4
@@ -75,11 +68,11 @@ export function tiktokSignIn(ctx: TtCtx) {
       const t = await tokenCall(ctx, client, { client_key: app.key,
         client_secret: app.secret, code: i.code,
         grant_type: "authorization_code",
-        redirect_uri: seen.steps.redirect! }, app.secret);
+        redirect_uri: steps.redirect! }, app.secret);
       if (!t.ok) return t;
       return linkSession(ctx, client, t.s, { wayIn: "operator-app",
         given: i.accountLabelData, consents: i.consents,
-        ...(i.expectedHandle ? { expected: i.expectedHandle } : {}) });
+        expected: i.expectedHandle });
     },
     /** Whether the refresh token lapses within `withinDays`. An
      * unknown lapse date counts as due. */

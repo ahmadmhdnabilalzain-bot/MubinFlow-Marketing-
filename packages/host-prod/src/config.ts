@@ -26,6 +26,9 @@ const App = z.strictObject({
 const Platform = Switch.extend({
   /** The operator's application (id and secret) for sign-in. */
   app: App,
+  /** TikTok only: the advertising (API for Business) application, for
+   * its own sign-in. */
+  adsApp: App,
   /** Looks a file up against its delivery profile before any upload. */
   checkFiles: z.boolean().default(true),
 });
@@ -229,7 +232,8 @@ export function usedSecrets(c: HostConfig): string[] {
   const out: (string | undefined)[] = [];
   for (const id of CONNECTORS) {
     const p = c.connectors[id];
-    if (p?.on) out.push(p.app?.idSecret, p.app?.secretSecret);
+    if (p?.on) out.push(p.app?.idSecret, p.app?.secretSecret,
+      p.adsApp?.idSecret, p.adsApp?.secretSecret);
   }
   if (c.email.on) out.push(c.email.keySecret);
   if (c.whatsapp.on) out.push(c.whatsapp.tokenSecret,

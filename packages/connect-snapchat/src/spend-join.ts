@@ -17,8 +17,9 @@ export function snapchatReadSpend(
   reader: ReturnType<typeof createSnapchatAdSpend>) {
   return async (client: string, input: unknown): Ans => {
     const i = (input ?? {}) as Asked;
-    if (i.platform !== "snapchat") return marketingRefuse("invalid-input",
-      "platform");
+    if (i.platform !== "snapchat-ads" && i.platform !== "snapchat") {
+      return marketingRefuse("invalid-input", "platform");
+    }
     const r = await reader.readAdSpend(client, { account: i.account,
       from: i.from, to: i.to } as AdSpendInput);
     if (!r.ok) return r;

@@ -26,6 +26,8 @@ export type LiOptions = {
   /** Called before any upload; a file that fails is refused. The
    * delivery profiles' unit builds one. */
   check?: FileCheck;
+  /** The return addresses a sign-in may use; none if unset. */
+  redirectUris?: string[];
   /** The application's id and secret, sealed by the operator under
    * the purpose `platform-app`. */
   app?: { holder: string; idRef: string; secretRef: string;

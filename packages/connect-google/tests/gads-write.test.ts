@@ -1,22 +1,11 @@
+import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import { buildPlan, createAdsWriter, mutateWhy, toOps, type Plan }
   from "../src";
+import { LIMIT, plan } from "./gads-plan-kit";
 import { json } from "./kit";
 import { apiCalls, oauthRig } from "./oauth-kit";
 
-const ad = { headlines: ["Fast Visas", "Dubai Experts", "Book Today"],
-  descriptions: ["Visa help for UAE residents.", "Clear fees, no "
-    + "surprises."], finalUrl: "https://example.test/visa" };
-const plan = (over: Partial<Plan> = {}): Plan => ({ customer: "1234567890",
-  currency: "AED", campaign: { name: "Visa search", dailyBudget: 120,
-    bidding: "MAXIMIZE_CONVERSIONS", locations: ["2784"],
-    languages: ["1000", "1019"] },
-  adGroups: [{ name: "Visa", keywords: [{ text: "visa agent dubai",
-    match: "PHRASE" }], ads: [ad] }],
-  negatives: [{ text: "free", match: "PHRASE" }],
-  sitelinks: [{ text: "Prices", finalUrl: "https://example.test/p" }],
-  callouts: ["Fixed fees"], ...over });
-const LIMIT = { dailyBudget: 150, currency: "AED" };
 const URL = "https://googleads.googleapis.com/v26/customers/1234567890"
   + "/googleAds:mutate";
 
@@ -32,6 +21,7 @@ async function rig(more: object = {}) {
     : undefined;
   const x = o.run(reply);
   const opts = { ...x.options, developerTokenRef: sealed.ref as string,
+    store: marketingMemoryHost().ports.store, client: "demo-bakery",
     ...more };
   return { ...x, o, opts, w: createAdsWriter(opts as any) };
 }
@@ -155,7 +145,8 @@ describe("google ads writer", () => {
     const x = o.run((r: any) => r.url === URL ? json(500, {
       error: { message: "boom" } }) : undefined);
     const w = createAdsWriter({ ...x.options,
-      developerTokenRef: sealed.ref } as any);
+      developerTokenRef: sealed.ref,
+      store: marketingMemoryHost().ports.store, client: "demo-bakery" } as any);
     const a: any = await w.create(plan(), LIMIT, "k8");
     expect(a.ok).toBe(false);
     const b: any = await w.create(plan(), LIMIT, "k8");
@@ -170,7 +161,8 @@ describe("google ads writer", () => {
     const x = o.run((r: any) => r.url === URL ? json(400, { error: {
       message: `bad ${o.s.access} dev-token-12345` } }) : undefined);
     const w = createAdsWriter({ ...x.options,
-      developerTokenRef: sealed.ref } as any);
+      developerTokenRef: sealed.ref,
+      store: marketingMemoryHost().ports.store, client: "demo-bakery" } as any);
     const r: any = await w.create(plan(), LIMIT, "k9");
     expect(r.message).not.toContain(o.s.access);
     expect(r.message).not.toContain("dev-token-12345");
