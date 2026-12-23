@@ -43,7 +43,9 @@ export function clientSeams(k) {
           async () => agents.repair(await briefOf(c, o),
             { ...old, caption: p.caption }, reasons, catalogue)))),
         undefined, p.id, '', true));
-      if (!sameScript(old, w)) throw new Error(`${p.id}: ${SCRIPT_KEPT}`);
+      const { wordsFirst } = await briefOf(c, o);
+      if (!sameScript(old, w, wordsFirst)) throw new Error(
+        `${p.id}: ${SCRIPT_KEPT}`);
       if (dropsSlides(old, w)) throw new Error(bareCarousel(w));
       // why it came back reaches the designer too
       if (lay && usesLayout(w)) w.design = { ...w.design,
@@ -114,7 +116,8 @@ export function clientSeams(k) {
       if (DESIGNED.has(w.kind)) w.answers = roundOf({ ...p, request });
       await keep(c, o, p.id, w);
       // new words or scenes: the client approves them before any render
-      if (isFilm(w) && scriptOf(w).en !== scriptOf(old).en) {
+      const read = isFilm(w) || (await briefOf(c, o)).wordsFirst;
+      if (read && scriptOf(w).en !== scriptOf(old).en) {
         return { ...p, caption: w.caption, rescript: scriptOf(w) };
       }
       const fresh = resumed || w.picture !== old.picture;

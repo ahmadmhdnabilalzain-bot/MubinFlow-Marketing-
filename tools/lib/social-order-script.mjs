@@ -15,6 +15,7 @@ import { requiredScriptReasons }
   from '../../packages/engine/src/marketing/ad-script.ts';
 import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
+import { filesText } from './social-motion-files.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
 import { fileApproval } from './social-script-approval.mjs';
 import { HeldPiece, heldWords, release, setAside }
@@ -68,8 +69,8 @@ export function scriptOf(w) {
 
 /** Whether a film's words and scenes stayed as they were; a piece that
  * is no film has no script to keep. */
-export const sameScript = (old, w) => !isFilm(old)
-  || scriptOf(old).en === scriptOf(w).en;
+export const sameScript = (old, w, wordsFirst = false) => (!isFilm(old)
+  && !wordsFirst) || scriptOf(old).en === scriptOf(w).en;
 
 /** The first sentence of the caption: the hook the plan shows. */
 const hookOf = (w) => Object.fromEntries(Object.entries(w.caption)
@@ -196,7 +197,8 @@ export function scriptSeams(k) {
           o, async () => k.agents.revise(b,
             { ...old, caption: p.caption }, 'The client edited the video '
             + `script. Make the plan say exactly this, and change nothing `
-            + `else:\n${text}`, await k.catFor(c, o))), languagesOf(b));
+            + `else:\n${text}`, `${k.catalogue ?? ''}${filesText(
+              await k.clientFiles(c, o))}` || undefined)), languagesOf(b));
         const why = [...(await motionReasons(w, k.motion,
           await k.clientFiles(c, o))).map((x) => `motion: ${x}`),
         ...filmLanguageFaults(w, languagesOf(b)),

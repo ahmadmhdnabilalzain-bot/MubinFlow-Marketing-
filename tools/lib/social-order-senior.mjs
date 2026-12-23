@@ -79,7 +79,7 @@ export function seniorSeam(k) {
           await clientFiles(c, o)),
           ...filmLanguageFaults(cur, await langsOf(c, o)),
           ...strayArabic(cur, await langsOf(c, o)),
-          ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];
+          ...(sameScript(was, cur, b.wordsFirst) ? [] : [SCRIPT_KEPT])];
         if (bad.length) { cur = was; reasons = bad; return; }
         cur = await designed(c, o, cur, p.request, p.id, '', true);
         // a stop from here on is taken up with this text (see `revise`)

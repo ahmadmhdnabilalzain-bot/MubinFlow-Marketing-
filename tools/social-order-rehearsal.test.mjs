@@ -42,7 +42,9 @@ test('the order runs from intake to delivery on stand-ins', () => {
     timeout: 280_000 });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   // our own brief names no language: English alone (4yz)
-  assert.match(r.stdout, /p1 carousel approved, 4 file/);
+  // our own order reads its words first: the carousel was approved
+  // there before it was drawn
+  assert.match(r.stdout, /p1 carousel approved, script approved, 4 file/);
   assert.doesNotMatch(r.stdout, /-ar[.-]/);
   assert.match(r.stdout, /voice line now: One team, and you approve it/);
   assert.match(r.stdout, /stops with "review held \(4ts\)"/);
