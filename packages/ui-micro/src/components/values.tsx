@@ -55,6 +55,10 @@ export const STEPPER_SCHEMA = [
 export type StepperProps = MicroProps & { label: string; value?: number;
   defaultValue?: number; onChange?: (v: number) => void };
 
+/** Arabic-Indic and Persian digits typed on an Arabic keyboard. */
+const latin = (s: string) => s.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
+  (d) => String(d.charCodeAt(0) & 15));
+
 const clamp = (n: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, n));
 
@@ -87,7 +91,7 @@ export function Stepper(p: StepperProps): ReactNode {
         <input role="spinbutton" inputMode="numeric" aria-labelledby={id}
           aria-valuemin={min} aria-valuemax={max} aria-valuenow={v}
           value={microNumber(lang, v)} onKeyDown={key}
-          onChange={(e) => { const n = Number(e.target.value);
+          onChange={(e) => { const n = Number(latin(e.target.value));
             if (Number.isFinite(n)) set(n); }} />
         <button type="button" aria-label={`${w.increase}: ${p.label}`}
           disabled={v >= max} onClick={() => set(v + step)}>+</button>

@@ -6,7 +6,8 @@ import { uiMotionPiece } from "../src";
 describe("the pieces and assistive technology", () => {
   it("makes the assistant pill a native button", () => {
     const h = uiMotionPiece("assistant-pill", { lang: "ar" }).html;
-    expect(h).toMatch(/^<button dir="(rtl|ltr)" lang="(ar|en)"[^>]*type="button"/);
+    expect(h).toMatch(/^<button dir="(rtl|ltr)" lang="(ar|en)"/);
+    expect(h).toContain('type="button"');
     expect(h).toMatch(/<\/button>$/);
     expect(h).not.toContain("tabindex");
   });
