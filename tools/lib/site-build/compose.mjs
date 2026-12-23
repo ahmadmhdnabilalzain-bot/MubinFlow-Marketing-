@@ -83,6 +83,23 @@ function faqIn(ctx, file) {
   return faq.length ? { faq } : {};
 }
 
+/** What the site's Organization data says, from what the order holds:
+ * the client's accounts, the icon cut from their logo, the contact page,
+ * the Emirates. A founder or founding date is not on file, so none is
+ * written. */
+export function orgOf(ctx) {
+  const contact = ctx.formKey
+    && ctx.pages.find((p) => p.key === ctx.formKey);
+  const accounts = (ctx.social ?? []).map((s) => s.url).filter(Boolean);
+  return { name: ctx.brand, areaServed: 'AE',
+    ...(ctx.legalName ? { legalName: ctx.legalName } : {}),
+    ...(ctx.icon ? { logo: '/icon-512.png' } : {}),
+    ...(accounts.length ? { sameAs: accounts } : {}),
+    ...(contact ? { contactPoint: { '@type': 'ContactPoint',
+      contactType: 'customer service', availableLanguage: ctx.languages,
+      url: `${ctx.origin}${urlOf(contact.files.en)}` } } : {}) };
+}
+
 /** The technical layer spec of the whole site. */
 export function siteSpec(ctx, list) {
   const pages = list.map(({ page, lang, file }) => {
@@ -109,8 +126,7 @@ export function siteSpec(ctx, list) {
   const home = pages[0];
   return { origin: ctx.origin, now: new Date().toISOString().slice(0, 10),
     name: ctx.brand, brand: ctx.brand, summary: home.description, facts: [],
-    org: { name: ctx.brand, ...(ctx.legalName
-      ? { legalName: ctx.legalName } : {}) }, pages };
+    org: orgOf(ctx), pages };
 }
 
 /** Renders and writes the site; returns Map file -> faults. */
@@ -132,7 +148,8 @@ export async function composeSite(ctx, plan, { check, harden }) {
     `${JSON.stringify({ missing: ctx.needs }, null, 1)}\n`);
   frontDoor(ctx);
   const step = harden === false ? null : harden ?? hardenSite;
+  // the icons are cut from the client's own mark, never a drawn letter
   if (step) await step(ctx.out, { name: ctx.brand, origin: ctx.origin,
-    direction: ctx.direction });
+    logo: ctx.icon, direction: ctx.direction });
   return faults;
 }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { framed, rings, shot } from './lib/site-build/story/shot.mjs';
 import { partFor } from './lib/site-build/story/parts.mjs';
-import { records } from './lib/site-build/story/records.mjs';
+import { records, zoom } from './lib/site-build/story/records.mjs';
 import { toldHome } from './lib/site-build/story/styles.mjs';
 
 const pic = (w, h) => ({ src: 's.webp', small: 'h.webp', half: w / 2, w, h,
@@ -55,6 +55,14 @@ test('records switch by radio; with no gated label all stand', () => {
   assert.match(ar, /sty-all/);
 });
 
+test('stacked records print a repeated line once', () => {
+  const view = { screen: 'a', line: 'x', device: 'phone' };
+  const s = { ...story, lines: { x: { ar: 'sentence', en: 'sentence' } },
+    records: [{ id: 'claim', views: [view] }, { id: 'c2', views: [view] }] };
+  const made = records(nodes, s, { lang: 'ar', words });
+  assert.equal(made.match(/<figcaption>/g).length, 1);
+});
+
 test('the home page is told only when a product filed a cover', () => {
   const first = { groups: [{ product: { en: 'P' } }] };
   assert.equal(toldHome({ first, stories: { P: { cover: {} } } }), true);
@@ -74,4 +82,19 @@ test('every story stylesheet closes each block it opens', () => {
     }
     assert.equal(depth, 0, `${name}: a block is left open`);
   }
+});
+
+test('a stacked wall on a phone is not faded by the row rule', () => {
+  const css = fs.readFileSync(new URL('./lib/site-build/story/'
+    + 'story-parts.css', import.meta.url), 'utf8');
+  const unmask = css.lastIndexOf('html[dir] .sty-wall:not(.sty-collage,');
+  assert.ok(unmask > css.lastIndexOf('linear-gradient('));
+});
+
+test('a long row is shown whole or from where it is read', () => {
+  const screen = pic(1600, 1000);
+  assert.match(zoom([0.2, 0.4, 0.05, 0.03], screen), /--zw:240%/);
+  const wide = [0.2, 0.4, 0.68, 0.05];
+  assert.match(zoom(wide, screen), /--zw:160%;--zx:-28\.8%/);
+  assert.match(zoom(wide, screen, true), /--zx:-44\.0%/);
 });

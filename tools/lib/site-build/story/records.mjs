@@ -16,17 +16,26 @@ const label = (id, lang, words) => said(words, lang, KEY[id] ?? id);
 // on a phone a desk screen is read close, round its shared value
 const ZOOM = 2.4;
 const TALL = 1;
-function zoom(box = [0.4, 0.2, 0, 0], pic) {
+const FITS = 0.92;
+/** The style that brings `box` into a square window. A short value is
+ * read close; a long row is shown smaller and, where it still does not
+ * fit, from the side the language is read from. */
+export function zoom(box = [0.4, 0.2, 0, 0], pic, rtl = false) {
   const [x, y, w, h] = box;
-  const high = ZOOM * pic.h / pic.w;
+  // never so far out that the window is left empty below the screen
+  const z = Math.max(Math.min(ZOOM, FITS / w), TALL * pic.w / pic.h, 1);
+  const high = z * pic.h / pic.w;
   const at = (v, most) => Math.min(Math.max(v, 0), Math.max(most, 0));
-  const left = at((x + w / 2) * ZOOM - 0.5, ZOOM - 1);
+  const start = rtl ? (x + w + 0.02) * z - 1 : (x - 0.02) * z;
+  const left = at(w * z > FITS ? start : (x + w / 2) * z - 0.5, z - 1);
   const top = at((y + h / 2) * high - TALL / 2, high - TALL);
-  return `--zx:${(-left * 100).toFixed(1)}%;--zy:${
-    (-top * 100).toFixed(1)}%`;
+  return `--zw:${(z * 100).toFixed(0)}%;--zx:${(-left * 100).toFixed(1)
+  }%;--zy:${(-top * 100).toFixed(1)}%`;
 }
 
-function view(v, story, p, i) {
+/** `quiet` holds the lines already under an earlier screen, when every
+ * record is on show at once: the same sentence is not printed again. */
+function view(v, story, p, quiet) {
   const pic = shown(story, v.screen, p.lang);
   const marks = (v.marks?.[p.lang] ?? []).map((b) => within(b, pic.box));
   const line = story.lines?.[v.line]?.[p.lang] ?? '';
@@ -35,8 +44,15 @@ function view(v, story, p, i) {
     sizes: desk ? '(min-width: 64rem) 62vw, 240vw'
       : '(min-width: 64rem) 20vw, 80vw' });
   return `<figure class="sty-view sty-${desk ? 'wide' : 'mine'}"${desk
-    ? ` style="${zoom(marks[0], pic)}"` : ''}><div class="sty-glass">${
-    picture}</div><figcaption>${esc(line)}</figcaption></figure>`;
+    ? ` style="${zoom(marks[0], pic,
+      p.lang === 'ar')}"` : ''}><div class="sty-glass">${
+    picture}</div>${caption(line, quiet)}</figure>`;
+}
+
+function caption(line, quiet) {
+  if (quiet?.has(line)) return '';
+  quiet?.add(line);
+  return `<figcaption>${esc(line)}</figcaption>`;
 }
 
 /** The switch and its panels. Where a label is missing in this language
@@ -44,8 +60,9 @@ function view(v, story, p, i) {
  * languages are shown the same screens. */
 function switcher(story, p) {
   const names = story.records.map((r) => label(r.id, p.lang, p.words));
+  const quiet = names.every(Boolean) ? null : new Set();
   const panels = story.records.map((r) => `<div class="sty-panel p-${
-    r.id}">${r.views.map((v, i) => view(v, story, p, i)).join('\n')
+    r.id}">${r.views.map((v) => view(v, story, p, quiet)).join('\n')
   }</div>`).join('\n');
   if (!names.every(Boolean)) {
     return `<div class="sty-panels sty-all">\n${panels}\n</div>`;

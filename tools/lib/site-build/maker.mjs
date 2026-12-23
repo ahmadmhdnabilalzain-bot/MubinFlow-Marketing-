@@ -6,6 +6,7 @@ import path from 'node:path';
 import { answerBlockFaults } from '../answer-block-gate.mjs';
 import { imageSize } from '../rules-assets.mjs';
 import { conceptText } from '../preview-prompt.mjs';
+import { iconSource } from '../site-mark.mjs';
 import { factsOf } from '../site-facts.mjs';
 import { originOf } from '../site-layer-spec.mjs';
 import { docOf, sitePlanOf } from './inputs.mjs';
@@ -138,6 +139,7 @@ export async function buildSite(d) {
   const base = { out: d.out, pages: plan.pages, languages: plan.languages,
     formKey: formPageKey(plan.pages), brand, screens, mark, hero,
     legalName: d.order.legalName,
+    icon: iconSource(d.order, d.brandDir, d.concept),
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand),
     captures: d.order.screenAssets ?? [], facts: factsOf(d.order),

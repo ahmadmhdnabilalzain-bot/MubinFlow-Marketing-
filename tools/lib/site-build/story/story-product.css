@@ -53,3 +53,5 @@ min-block-size:min(46rem,calc(100dvh - 5rem))}
 html[dir=rtl] .sty-own .sty-desk{transform:perspective(1800px)
 rotateY(9deg)}
 }
+/* the leaning piece grows towards the reader: the demo label clears it */
+.sty-own .sty-collage~.pp-demo{position:relative;margin-block-start:2rem}

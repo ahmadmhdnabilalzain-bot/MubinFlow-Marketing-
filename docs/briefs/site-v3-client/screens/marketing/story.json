@@ -105,7 +105,7 @@
    0.2,
    0.05,
    0.6,
-   0.95
+   0.66
   ],
   "marketing-dashboard": [
    0.2,
@@ -129,10 +129,12 @@
   "answers": "What does the marketing system cover?",
   "wide": true,
   "screens": [
-   "marketing-results"
+   "marketing-results",
+   "marketing-order-timeline"
   ]
  },
  "small": {
-  "marketing-results": "marketing-results-phone"
+  "marketing-results": "marketing-results-phone",
+  "marketing-order-timeline": "marketing-order-timeline-phone"
  }
 }

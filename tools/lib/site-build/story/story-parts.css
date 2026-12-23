@@ -66,7 +66,7 @@ background:color-mix(in srgb,var(--accent) 24%,transparent);
 mix-blend-mode:multiply;border-radius:8px}
 @media(max-width:39.99rem){
 .sty-wide .sty-glass{aspect-ratio:1}
-.sty-wide .sty-shot{inline-size:240%;max-inline-size:none;
+.sty-wide .sty-shot{inline-size:var(--zw,240%);max-inline-size:none;
 margin-inline-start:var(--zx);margin-block-start:var(--zy)}
 }
 @media(min-width:64rem){
@@ -217,6 +217,10 @@ mask-image:linear-gradient(270deg,#000 0 84%,#0006 94%,#000 100%)}
 /* one piece alone takes the width, with nothing to fade */
 .sty-wall li:only-child{flex-basis:100%}
 html .sty-wall:has(li:only-child){mask-image:none}
+}
+/* stacked on a phone, no row runs on: no fade lies over a piece */
+@media(max-width:39.99rem){
+html[dir] .sty-wall:not(.sty-collage,.sty-month){mask-image:none}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
