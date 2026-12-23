@@ -6,6 +6,7 @@ exec > /visit-boot.log 2>&1
 set -x
 HERE=$(dirname "$0")
 end_machine() {
+  { set +x; } 2> /dev/null  # the key below is never traced
   Q="mutation { podTerminate(input: {podId: \"$RUNPOD_POD_ID\"}) }"
   Q=${Q//\"/\\\"}
   sleep "${1:-5}"
