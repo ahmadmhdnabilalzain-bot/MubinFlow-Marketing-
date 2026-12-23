@@ -2,7 +2,11 @@
 // Flux, or a size with no row, is never priced as 3.1.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { register } from 'tsx/esm/api';
 import { estimateCall } from './lib/usage-meter.mjs';
+
+// the planner is TypeScript; a plain `node --test` must load it
+register();
 
 const call = (path, json) => estimateCall({ provider: 'fal', method: 'POST',
   url: `https://queue.fal.run/${path}`, host: 'queue.fal.run',
