@@ -17,8 +17,9 @@ screen recorded at full speed.
 ## Build `tools/site-visit.mjs`
 
 - `start`: rents one machine through the RunPod API (the proxy adds the
-  key; `api.runpod.io` GraphQL answers, `rest.runpod.io` may not), 16 to
-  24 GB card, the cheapest one that is free, a public image, driver
+  key; `api.runpod.io` GraphQL answers, `rest.runpod.io` may not), a
+  strong card (the owner's word, 23 December): RTX 4090, else RTX 5090,
+  RTX 6000 Ada, L40S, RTX A6000, in the secure cloud, a public image, driver
   capabilities for graphics on. On it: a headed Chrome on a virtual
   screen drawn by the card, a screen recorder at 60 frames a second with
   sound, and a small server behind the machine's https address that

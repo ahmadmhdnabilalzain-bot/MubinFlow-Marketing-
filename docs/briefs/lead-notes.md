@@ -9,6 +9,17 @@ it true at every handover (LEDGER 4zr).
 - Never give a worker session a design to make. Our own seats make every
   visual, through the coded order; the lead briefs code only.
 - Show the owner one finished design before a second is started.
+- The bar is the 54 references of org/sector-bar.json (5af, 5ag). They
+  are watched moving, never judged from page code: this container draws
+  real-time 3D at about 6 frames a second, so visits run on a rented
+  graphics machine (tools/site-visit.mjs, branch claude/w-site-visitor).
+- Look at each recording and each finished piece yourself, at full size,
+  beside its references, before a word about it to the owner. Say
+  "applied" only with that proof, and say what is not reached.
+- A brief names the paid calls a worker may make and their most; check
+  its spend at every visit (one search test ran far past its estimate).
+- After each round of visits check that no rented machine still runs.
+- About 19 cloud sessions run at once: above that, archive one first.
 
 ## Commands
 
