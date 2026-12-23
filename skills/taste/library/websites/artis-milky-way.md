@@ -28,8 +28,9 @@ not-found page were not tried.
    "Continue" pill and a ticket link, complete in the first frame.
 2. Words turn from grey to white one at a time as a voice reads (about
    13 s for the disclaimer on the phone). On the desktop a yellow tip in
-   two languages points at the NL/EN switch at 10 s.
-3. 17.2 s: Continue pressed; the text fades out (0.5 s) and the introduction
+   two languages points at the NL/EN switch from the first frame until
+   Continue.
+3. 17.5 s: Continue pressed; the text fades out (0.4 s) and the introduction
    fades in (0.4 s), read the same way until 38 s.
 4. 38.2 s: "Start the journey" appears.
 5. 143 to 156.7 s: a loader, a very large number bottom left counting to 100
@@ -63,9 +64,10 @@ Nothing moves. In the journey every scene keeps turning or drifting.
    organism sits bottom right.
 9. 352 s: a badge ("The fall") pops over the sphere and flies to the progress
    ring top right (354 s).
-10. 421 s to the end: an input, not shown in the pictures, fades the card
-    and pulls the camera back; the sphere halves in about 2 s and holds,
-    with only the micrograph's label left. No park appears in this walk.
+10. 420.6 s to the end: a scroll back up (told from the motion) fades the
+    card in about 0.3 s and pulls the camera back; the sphere halves in about
+    2 s and holds, with only the micrograph's label left. No park appears in
+    this walk.
 
 The desktop page is 17 928 px high (16.6 screens).
 
@@ -222,6 +224,9 @@ scene; long waits with nothing moving on the introduction.
 
 2026-12-23, desktop, file `rec-...-171035-...-027`.
 
+- The header badge already read 1 of 6 on the phone walk: progress is kept
+  between visits.
+
 - Menu (open at the start): at 1.5 s the column under the pointer widens and
   brightens.
 - Pressing The park at 8 s: names fade, the giant letters fall, the columns
@@ -238,9 +243,9 @@ scene; long waits with nothing moving on the introduction.
 
 ## Second look
 
-23 December 2026, by a later checker (check-7), at ten pictures a second,
-counted with `tools/sheets-seen.mjs`. Sheets opened: desktop 171 of 171
-sheets, phone 18 of 18 sheets, return walk 33 of 33 sheets.
+23 December 2026, lane r20, at ten pictures a second, counted with
+`tools/sheets-seen.mjs`. Sheets opened: desktop 170 of 170 sheets, phone 17
+of 17 sheets, return walk 32 of 32 sheets.
 
 | Point | Corrected or added |
 |---|---|
@@ -248,6 +253,8 @@ sheets, phone 18 of 18 sheets, return walk 33 of 33 sheets.
 | 11, 12 | menu column hover and press; Into the park; pan and zoom |
 | 14 | what the sound is, from levels and spectrograms |
 | 17 | the phone menu's motion; what the phone walk never reaches |
+| 2 | the language tip shows from the first frame; Continue at 17.5 s |
+| 3 | the sphere at the end is pulled back by scrolling back up |
 | 18 | the park loader takes about 10 s, not 6 |
 
 ## Where this stands
