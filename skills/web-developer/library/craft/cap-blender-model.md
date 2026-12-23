@@ -6,6 +6,13 @@ When you need X, read from the line of Y: the code is under "Code
 pattern"; the numbers are under "Tuned values"; what went wrong is
 under "Pitfalls". The export side is in `cap-blender-export.md`.
 
+**Objects are never drawn in code.** A thing a visitor would name
+is a generated picture or film, the client's own picture, or a 3D model
+that is generated, scanned or supplied. Ask the picture seat for it.
+The `blender-products-starter` is refused and no product is modelled
+by script for a client. Use this page only to finish, light and check
+a supplied model.
+
 ## Technique
 
 Model each product as code. Revolve a (radius, height) profile for

@@ -981,13 +981,8 @@
               "y2k-arrow",
               "y2k-heart-arrow",
               "bit-arrow",
-              "bit-pencil",
               "bit-heart",
               "y2k-star",
-              "y2k-bunny",
-              "y2k-cherry",
-              "kitty",
-              "peepers",
               "ghost",
               "silky",
               "swirl",
@@ -999,8 +994,6 @@
               "shockwave",
               "flashlight",
               "particle-web",
-              "rope",
-              "spring-chain",
               "squish",
               "cloth",
               "fluid-smoke",
@@ -1014,9 +1007,7 @@
               "magnetic",
               "liquid-glass",
               "liquid-glass-trail",
-              "variable-type",
-              "butterfly",
-              "eyes"
+              "variable-type"
             ]
           },
           "tune": {
@@ -1755,7 +1746,8 @@
       "kind": "mount",
       "mount": "mount",
       "what": [
-        "A 3D piece."
+        "The order's pictures on moving cards, or falling light",
+        "beams."
       ],
       "props": {
         "type": "object",
@@ -1763,17 +1755,12 @@
         "properties": {
           "name": {
             "type": "string",
-            "default": "blob",
+            "default": "beams",
             "enum": [
               "tunnel",
               "helix",
               "tilt",
-              "blob",
-              "glass",
-              "sculpt",
-              "star",
-              "beams",
-              "orb"
+              "beams"
             ]
           },
           "colours": {
@@ -2443,9 +2430,8 @@
       "kind": "mount",
       "mount": "mountStack",
       "what": [
-        "Layers of picture, video, 3D scene, text or colour laid",
-        "over one canvas with blend modes, masks and effect",
-        "passes."
+        "Layers of picture, video, text or colour laid over one",
+        "canvas with blend modes, masks and effect passes."
       ],
       "props": {
         "type": "object",
@@ -2489,34 +2475,13 @@
                     "image",
                     "video",
                     "text",
-                    "solid",
-                    "scene"
+                    "solid"
                   ]
                 },
                 "colour": {
                   "type": "string",
                   "default": "#10151c",
                   "pattern": "^#[0-9a-fA-F]{6}$"
-                },
-                "scene": {
-                  "type": "string",
-                  "default": "sdf-solid",
-                  "enum": [
-                    "sdf-solid",
-                    "env-scene"
-                  ]
-                },
-                "family": {
-                  "type": "string",
-                  "default": "sky"
-                },
-                "shape": {
-                  "type": "string",
-                  "default": "gem"
-                },
-                "material": {
-                  "type": "string",
-                  "default": "glass"
                 },
                 "effect": {
                   "type": "string",

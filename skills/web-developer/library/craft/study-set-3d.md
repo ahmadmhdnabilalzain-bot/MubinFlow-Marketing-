@@ -2,6 +2,12 @@
 
 Verified: 2026-12-15
 
+**Objects are never drawn in code.** A thing a visitor would name
+is a generated picture or film, the client's own picture, or a 3D model
+that is generated, scanned or supplied. Ask the picture seat for it.
+Where this study names the Blender starter, read "a supplied, scanned
+or generated model".
+
 Eight sites: one procedural shader, four built on authored 3D
 and sound, three on custom engines. Part of the [study set](study-set.md);
 read the grade rule there first. Technique only; never copy a

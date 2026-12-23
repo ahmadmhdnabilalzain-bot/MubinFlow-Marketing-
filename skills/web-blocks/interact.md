@@ -43,13 +43,12 @@ pointer.
 Props (JSON):
 
 - `cursor` (string, default `silky`): The cursor. values: aero-arrow,
-  custom-pointer, y2k-arrow, y2k-heart-arrow, bit-arrow, bit-pencil,
-  bit-heart, y2k-star, y2k-bunny, y2k-cherry, kitty, peepers, ghost, silky,
-  swirl, stardust, pixel-trail, dot-trail, text-flag, click-burst,
-  shockwave, flashlight, particle-web, rope, spring-chain, squish, cloth,
-  fluid-smoke, ink-fluid, ascii-field, magnet-lines, dot-grid-warp,
+  custom-pointer, y2k-arrow, y2k-heart-arrow, bit-arrow, bit-heart,
+  y2k-star, ghost, silky, swirl, stardust, pixel-trail, dot-trail,
+  text-flag, click-burst, shockwave, flashlight, particle-web, squish,
+  cloth, fluid-smoke, ink-fluid, ascii-field, magnet-lines, dot-grid-warp,
   crosshair, dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail,
-  variable-type, butterfly, eyes
+  variable-type
 - `tune` (object, default `{}`): colour0 to colour2, size, speed and the
   cursor's own sliders
 
@@ -77,6 +76,11 @@ Props (JSON):
 - `glow` (string, default `#c8a24a`): Colour of the light
 
 ## lanyard
+
+**Not on client pages:** it draws a badge on a rope in code; objects
+are never drawn in code: ask the picture seat for a generated picture
+or film, or use the client's own picture or a supplied 3D model. The
+assembler refuses this block; do not place it.
 
 A name badge hanging on a rope; the visitor can grab it, throw it and
 watch it swing to rest.

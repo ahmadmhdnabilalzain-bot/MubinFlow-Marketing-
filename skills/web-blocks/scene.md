@@ -46,6 +46,12 @@ Props (JSON):
 
 ## env-scene
 
+**Not on client pages:** it builds a world of towers, palms, boats and
+solids from shapes; objects are never drawn in code: ask the picture
+seat for a generated picture or film, or use the client's own picture
+or a supplied 3D model. The assembler refuses this block; do not place
+it.
+
 A real-time three.js world behind text, lit by a chosen rig and
 finish.
 
@@ -123,7 +129,7 @@ Props (JSON):
 
 ## fx-piece
 
-A 3D piece.
+The order's pictures on moving cards, or falling light beams.
 
 **Package:** `@payroll/marketing-site-shaders`, `mount` (mount)
 **Needs:** none
@@ -136,12 +142,17 @@ ground.
 
 Props (JSON):
 
-- `name` (string, default `blob`): The piece. values: tunnel, helix, tilt,
-  blob, glass, sculpt, star, beams, orb
+- `name` (string, default `beams`): The piece. values: tunnel, helix,
+  tilt, beams
 - `colours` (array, default `[]`): 2 to 6 brand colours, the ground first;
   no beige or purple
 
 ## globe
+
+**Not on client pages:** it draws a globe and a map of a place in
+code; objects are never drawn in code: ask the picture seat for a
+generated picture or film, or use the client's own picture or a
+supplied 3D model. The assembler refuses this block; do not place it.
 
 A slow globe of the UAE with the seven emirates pinned and arcs drawn
 out of Dubai, behind a caption.
@@ -263,6 +274,11 @@ Props (JSON):
 
 ## sdf-solid
 
+**Not on client pages:** it draws a 3D solid from maths; objects are
+never drawn in code: ask the picture seat for a generated picture or
+film, or use the client's own picture or a supplied 3D model. The
+assembler refuses this block; do not place it.
+
 A raymarched 3D solid drawn in one WebGL2 shader over the page
 picture.
 
@@ -322,6 +338,11 @@ Props (JSON):
   pin, pass
 
 ## strands-hair
+
+**Not on client pages:** it draws a furry dome in code; objects are
+never drawn in code: ask the picture seat for a generated picture or
+film, or use the client's own picture or a supplied 3D model. The
+assembler refuses this block; do not place it.
 
 Hair or fur strands on a dome or plane that sway with wind and bend
 away from the pointer.

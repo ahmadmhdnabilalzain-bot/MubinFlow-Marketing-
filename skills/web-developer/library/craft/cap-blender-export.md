@@ -6,6 +6,12 @@ When you need X, read from the line of Y: commands are under
 "Pipeline"; numbers under "Measured"; the viewer code under "Code
 pattern". Modelling is in `cap-blender-model.md`.
 
+**Objects are never drawn in code.** A thing a visitor would name
+is a generated picture or film, the client's own picture, or a 3D model
+that is generated, scanned or supplied. Ask the picture seat for it.
+The `blender-products-starter` is refused: bake and export only a
+supplied, scanned or generated model.
+
 ## Technique
 
 Bake ambient occlusion (AO) and a lightmap in Cycles onto one shared

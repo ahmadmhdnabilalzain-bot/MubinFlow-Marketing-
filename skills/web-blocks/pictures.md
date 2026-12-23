@@ -188,6 +188,11 @@ Props (JSON):
 
 ## mockup-screen-clip
 
+**Not on client pages:** its device is built from shapes, not
+photographed; objects are never drawn in code: ask the picture seat
+for a generated picture or film, or use the client's own picture or a
+supplied 3D model. The assembler refuses this block; do not place it.
+
 A screen recording played on the screen of a posed, lit device and
 written as an MP4.
 
@@ -208,6 +213,12 @@ Props (JSON):
   to 3840
 
 ## mockup-still
+
+**Not on client pages:** its boxes, bags, phones and shirts are built
+from shapes, not photographed; objects are never drawn in code: ask
+the picture seat for a generated picture or film, or use the client's
+own picture or a supplied 3D model. The assembler refuses this block;
+do not place it.
 
 The client's own picture printed on a posed, lit mockup (a box, a bag,
 a phone, a shirt and 42 more) and written as a PNG.

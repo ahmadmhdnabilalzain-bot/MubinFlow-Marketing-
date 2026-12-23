@@ -6,6 +6,14 @@ When you need X, read from the line of Y: "When to use" decides if
 this is the base; "How to start" is the first ten minutes; "Swap the
 subject" is the edit; "Performance budget" is the gate before review.
 
+**Objects are never drawn in code.** A thing a visitor would name
+is a generated picture or film, the client's own picture, or a 3D model
+that is generated, scanned or supplied. Ask the picture seat for it.
+The `spatial-starter` is refused: its faceted shards are objects built
+from shapes, and `site_workspace` will not seed it. A hero is a
+generated picture or film, the client's own, or a supplied model. The
+camera, loading and budget notes below still apply to those.
+
 ## When to use
 
 Use it for any page whose first screen is a hero, a launch, a

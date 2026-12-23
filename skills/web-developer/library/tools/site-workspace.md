@@ -30,7 +30,9 @@ answer carries `act`, `call` (the number of this call) and
 | `build` | none | Vite build into `dist/` |
 | `preview` | none | copy `dist/` under a new preview id |
 
-A starter: `from` is like `web-developer/templates/spatial-starter`.
+A starter: `from` is like `web-developer/templates/micro-starter`.
+Starters that build objects from shapes are refused by name: an object
+is a generated picture or film, or a supplied model.
 All of it fits or none is copied (a file up to 8 MB, 20 MB in all).
 
 ## What a workspace holds

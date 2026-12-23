@@ -2,6 +2,12 @@
 
 Verified: 2026-12-14
 
+**Objects are never drawn in code.** A thing a visitor would name
+is a generated picture or film, the client's own picture, or a 3D model
+that is generated, scanned or supplied. Ask the picture seat for it.
+The `cap-perf-starter` is refused: its hero is built from shapes. Use
+the loading and budget notes with a supplied model or a film.
+
 ## Technique
 
 Poster first, live scene behind it, budgeted by pixels. Start from

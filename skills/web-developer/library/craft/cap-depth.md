@@ -6,6 +6,13 @@ When you need X, read from the line of Y. Start code: seed
 `templates/cap-depth-starter/` with `site_workspace` (act `seed`).
 It holds both scenes below, a phone path and a reduced-motion path.
 
+**Objects are never drawn in code.** A thing a visitor would name
+is a generated picture or film, the client's own picture, or a 3D model
+that is generated, scanned or supplied. Ask the picture seat for it.
+The plates of a depth scene are generated pictures or the client's
+own, never renders of terrain or objects built by script. The sample
+plates are not copied when the starter is seeded.
+
 ## Choose the technique
 
 - Layers that only slide and scale: CSS perspective is enough, and

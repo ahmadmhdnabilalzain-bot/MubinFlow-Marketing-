@@ -5,6 +5,13 @@ Verified: 2026-12-14
 When you need X, read from the line of Y: the loop is under "Minimal
 code"; the numbers are under "Settings"; one section per use follows.
 
+**Objects are never drawn in code.** A thing a visitor would name
+is a generated picture or film, the client's own picture, or a 3D model
+that is generated, scanned or supplied. Ask the picture seat for it.
+The `cap-physics-starter` is refused: its pile is built from shapes.
+Use the physics notes only for the page's own cards, words and
+supplied models.
+
 ## Technique
 
 Run a Rapier world on a fixed 1/60 s step, draw it with interpolated
