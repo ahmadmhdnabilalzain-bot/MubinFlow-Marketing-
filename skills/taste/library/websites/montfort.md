@@ -9,6 +9,9 @@
 - Seen: 2026-12-23, live, desktop recorded at 2560 x 1440, 60 frames a
   second (the page is drawn about 1.33 x its own size). Main walk 303 s,
   menu and Trading page 62 s. Phone walk lost; to be filmed again.
+- Status: first draft, not ready for the second look. Read from an
+  index of each walk and selected sheets, not every sheet; no
+  return visit yet.
 - Store: montfort/ (desktop-walk.mp4, desktop-menu-trading.mp4, frames in
   *-study-j-montfort-frames.tar with its list *-montfort-frames.md)
 

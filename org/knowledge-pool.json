@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2771,
-   "bytes": 14773590
+   "bytes": 14774186
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42466,9 +42466,9 @@
       "everswap.md": [
        "EverSwap",
        "pools; liquidity providers, traders and borrowers",
-       "5dbccfa1d0ff1eae",
+       "41828679ca278250",
        "studies",
-       8141
+       8290
       ],
       "factura.md": [
        "Factura",
@@ -42592,9 +42592,9 @@
       "kpr.md": [
        "KPR",
        "fiction; collectors, fans, partners and recruits",
-       "2de3524476810b3a",
+       "653342991eb707aa",
        "studies",
-       9859
+       10008
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -42641,9 +42641,9 @@
       "montfort.md": [
        "Montfort",
        "parties, banks, partners and recruits",
-       "1efced3c830e839e",
+       "c5ace27e695f58f4",
        "studies",
-       13723
+       13872
       ],
       "motive-one.md": [
        "Motive",
@@ -42795,9 +42795,9 @@
       "zentry.md": [
        "Zentry",
        "token holders, investors and partners",
-       "16643b6b31d512e0",
+       "9da6792cb7158f3b",
        "studies",
-       10209
+       10358
       ]
      }
     },

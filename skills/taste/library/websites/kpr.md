@@ -8,6 +8,9 @@
   our bar file: Resn (not checked on an award page yet)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
+- Status: first draft, not ready for the second look. Read from an
+  index of each walk and selected sheets, not every sheet; no
+  return visit yet.
 - Store: kpr/ (desktop-walk.mp4, phone-walk.mp4, frames in
   *-study-j-kpr-frames.tar with its list frames.md)
 
