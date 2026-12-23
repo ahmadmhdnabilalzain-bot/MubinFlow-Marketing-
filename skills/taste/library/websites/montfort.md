@@ -53,8 +53,8 @@ Ch 1, the peaks (0 to 46 s; ch1-home.jpg)
   (watched 40 s on arrival and 12 s again at 261 to 273 s). Peaks stay still.
 
 Ch 2, above the cloud (46.7 to 78 s; ch2-*.jpg)
-- Push 1 (46.7 s): header fades out (0.3 s), logo fades while rising (0.7 s),
-  hint goes, camera pulls back and up; peaks shrink to about a third by
+- Push 1 (46.7 s): header fades out (0.3 s), logo fades while rising (about
+  1.1 s, 46.9 to 48.0), hint goes by 48.4, camera pulls back and up; peaks shrink to about a third by
   49.5 s while cloud rises round them.
 - A section name and small tick marks appear lower left at 49.3 s; the one-
   line statement of what the company is rises bottom right at 49.5 s.
@@ -71,7 +71,8 @@ Ch 3, the tanker and four divisions (79 to 110 s; ch3-*.jpg)
 - One push per division. Each block: a diamond with its number 1 to 4, the
   division name small, a three-line capital statement, a text button with a
   round white arrow and a hairline. Blocks alternate left, right, left,
-  right, never over the ship.
+  right; where a block reaches the ship the words run over it (Capital over
+  the stern, 88.8 to 90.2 s).
 - From the third (about 100 s) a drawing of nested contour rings ripples
   lower left and the sea turns to pale cloud under it.
 
@@ -186,7 +187,8 @@ and dark switch.
 - Side margins about 12% of the width. Header: nav left, News and Menu right.
   Lower left: tick marks and section name; lower right: up arrow and sound.
 - Each block holds one side; the other side is left to the picture. A great
-  deal of empty sky. Text never sits on the ship or the peak.
+  deal of empty sky. Text keeps off the peaks; it crosses the ship briefly
+  on desktop and all through the division blocks on the phone.
 - In the forest the grid is three columns, first column larger type.
 
 ## 9. Menu and moving about
@@ -283,7 +285,10 @@ the hover preview. Headlines fill the width; division blocks stack on the
 left over the ship; the globe fills the screen and turns under the thumb;
 forest text goes to one column; photographs become a one-card swipe row;
 partner logos 2 x 2; footer offices stack and drop the link list. Thin grey
-headings on the dark foliage are hard to read. Not tried: the phone menu, any
+headings on the dark foliage are hard to read. A news count badge sits by
+News; truncated paragraphs end in a round down-arrow button and a round
+up-arrow sits lower right. Over Arabia on the phone globe no office label
+showed. Not tried: the phone menu, any
 tap, the ESG tabs. No tablet look.
 
 ## 18. Speed
