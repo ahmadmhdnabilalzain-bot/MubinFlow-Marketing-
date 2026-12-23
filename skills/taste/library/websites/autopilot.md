@@ -1,239 +1,276 @@
 # Autopilot
 
-DRAFT: not finished, not ready for a checker. See "Where this stands".
-
 - Link: https://launch.joinautopilot.com/
 - Kind: investing app pitched to people who would run a fund
-- Source: owner's sector bar (tech, AI, SaaS); built by OFF+BRAND
+- Business and audience: "pilots" publish trades; followers copy them
+- Source: owner's sector bar (tech, AI, SaaS); built by OFF+BRAND;
+  Awwwards Site of the Day 21 December 2026
 - Seen: 2026-12-23 on a rented RTX 4090. Times are from the clock of
-  the stored `desktop-walk.mp4` and `phone-walk.mp4`. "Still" means a
-  screenshot taken live on a later visit, not yet checked on sheets.
-  Colours and sizes are estimates by eye unless a tool gave them.
+  the stored `desktop-walk.mp4` and `phone-walk.mp4`. Sizes marked
+  "page" were read from the page itself; other colours and sizes are
+  estimates by eye. No model watched for this text.
 
 ## 1. Page list
 
-- Home: the scroll story, proof, questions, closing scene, footer.
-- `/hall-of-fame`: tribute to known investors, then featured pilots.
-- `/monetization`: how a pilot is paid, three pinned steps.
-- `/news`: article list; `/blog-posts/<name>`: one article.
-- `/faq`: grouped questions.
-- `/privacy-policy`: legal text.
-- Not-found page with a 3D wheel.
-- Sign-in (`pilot.joinautopilot.com/signin`): phone number field.
-- Menu also lists Careers, Contact, X/Twitter; footer adds Become a
-  Pilot, Terms, Disclaimer, Client Relationship Summary. Not opened.
+| Page | What it is for |
+|---|---|
+| Home | scroll story, proof, questions, closing scene, footer |
+| `/hall-of-fame` | tribute to known investors, featured pilots |
+| `/monetization` | how a pilot is paid, three timed steps |
+| `/news` | lead article, search, filter, grid of articles |
+| `/blog-posts/<name>` | one article |
+| `/faq` | grouped questions that open |
+| `/privacy-policy`, `/terms-conditions`, `/disclaimer` | legal text |
+| unknown address | 404 page with a turning wheel |
+| `pilot.joinautopilot.com` | sign-in: phone number field |
+| `careers.joinautopilot.com` | separate site: a 3D office city |
+
+- Contact is a mail link, not a page. X/Twitter and Client Relationship
+  Summary leave the site.
+- Unseen: anything behind sign-in (no number was typed or sent).
 
 ## 2. Arrival
 
-- Desktop: black near #0e0e0e with soft rings; words blur in one by
-  one (about 1 s after black); wheel icon in a rounded square with a
-  line drawing round it; percent counter at the foot, 24 to 100 in
-  about 1.9 s; grey dot-screen portrait fades in; the head turns; a
-  peach halftone-dot sweep brings colour; the big name rises out of a
-  blur (0.3 s); the glass cards and the Launch pill follow.
-- From black (7.3 s) to ready (13.0 s): 5.7 s.
-- Phone: same order without the percent figure; black (1.3 s) to
-  Launch pill (6.9 s): 5.6 s.
+- Desktop: black (page: body rgb 13,13,13) with soft rings; the
+  promise and the name blur in; a wheel in a rounded square draws an
+  outline; a percent counter runs to 100 in about 1.9 s; a grey
+  dot-screen portrait fades in; the head turns; a peach dot sweep
+  brings colour; the big name rises out of blur; cards and the Launch
+  pill follow. Black to ready: 5.7 s (7.3 to 13.0 s).
+- Phone: same order without the percent figure; 5.3 to 5.6 s.
+- No gate, no sound question. Inner pages opened by address or by a
+  link replay the loader.
 
 ## 3. Shot list
 
-1. Hero. Portrait in the middle, a ring of stock cards turning round
-   the head, never stopping; ticker chips slide; figures count.
-2. Hero to step 1 (desktop 35.4 to 37.8 s). Words fade, dot sweep
-   turns the figure into a peach silhouette, the camera swings from
-   the front to behind the shoulder (about 0.7 s), cards break into
-   chart panels that collapse into a phone, second sweep clears,
-   ticker cards (AAPL, AMZN, PLTR) appear, headline types in.
-3. Step 1 "Pick your stocks": hand, phone, ticker cards; still.
-4. Step 2 "Users invest" (44.6 to 45.3 s): sweep; broker chips
-   (public, coinbase, webull) replace the tickers.
-5. Step 2 to 3 (46.2 to 48.2 s): picture turns to a grey dot matrix,
-   the car appears in it, colour returns, sweep, "Monetize your
-   strategy"; earning figure rolls in to about $100,000 with 800
-   subscribers; steering wheel is a lit dot matrix.
-6. The climb (55.3 to 56.3 s): camera flies out through the
-   windscreen to the mountains, a white curve draws, the figure rolls
-   to about $10,000,000 and 50,000 subscribers (about 0.8 s); rain
-   like streaks run; a second line says this is the fun part.
-7. Take-off card (58.0 to 58.9 s): headlines blur out, the frame
-   shrinks to a rounded card, "It's your time to take off" with
-   "Become a Pilot today".
-8. Light half: two comparison lines beside a phone; "Pilot Stories"
-   video carousel; three totals counting up; marquee of investor
-   names; Hall of Fame link; five questions.
-9. Closing: figure on a chair on a hill above clouds, call to launch,
-   phone screens changing every 2.4 s (12 s cycle), footer.
+1. Hero. A man in black, turned a little, centre. Two tiers of glass
+   stock cards circle the head without stopping; ticker chips slide;
+   figures change; pixel-block glitches cross the cards.
+2. Hero to step 1 (35.0 to 37.8 s). Words fade, a dot sweep makes the
+   figure a peach silhouette, the camera swings from the front to
+   behind the shoulder, cards collapse into a phone, a second sweep
+   clears, ticker cards appear, "Pick your stocks." types in.
+3. Step 1: hand, phone, ticker cards; a step pill fills.
+4. Step 2 "Users invest." (44.5 to 46 s): sweep; broker chips replace
+   tickers; one extra sweep pulse follows (45.8 to 46.1 s).
+5. Step 3 (46.2 to 48.3 s): a grey dot matrix, a car appears in it,
+   colour returns, "Monetize your strategy.", about $100,000 a year
+   with 800 subscribers; the steering wheel is a lit dot matrix.
+6. The climb (55.3 to 56.2 s): out through the windscreen to the
+   mountains, a white curve draws, about $10,000,000 with 50,000
+   subscribers, rain streaks, "This is where it gets fun."
+7. Take-off card (57.8 to 58.9 s): words blur out, the frame shrinks
+   to a rounded card with "Become a Pilot today".
+8. Light half: a comparison with a named fund manager beside a phone;
+   "Pilot Stories" videos; three totals counting up; a marquee of
+   investor names; Hall of Fame link; five questions.
+9. Closing: a man on a chair on a hill above a lake, a ring of light,
+   phone screens changing about every 2.4 s (12 s loop); the footer
+   lies over the same photograph.
 
-Scrolling back up plays the same changes in reverse (seen 282.9 to
-296.8 s). Camera moves follow scroll position. Whether they depend on
-scroll speed ("momentum") is not yet checked.
+Scrolling back plays the changes in reverse (283 to 302 s). Passing a
+second time shows the same changes.
 
 ## 4. Models and scenes
 
 - Photographs given depth: texture names show normal-and-depth maps
-  for character, car and phone, with separate phone versions.
-- Two real 3D files: card ring (605 KB) and bull (51 KB).
-- Hall of Fame: 3D ring of portrait cards round a bull made of small
-  blocks; a wheel made of blocks turns on not-found and sign-in.
+  for person, car and phone, with separate phone versions.
+- Real 3D files: card ring (605 KB) and bull (51 KB). Hall of Fame:
+  ring of portrait cards round a bull of small blocks. 404 and
+  sign-in: a steering wheel of blocks, one turn in about 4 s.
+- Libraries found in the page: Three.js, Lenis, Webflow, jQuery.
 
 ## 5. Materials, light, effects
 
 - Frosted, half-clear cards with green and red charts.
 - Warm rim light from the right on the portrait, black ground.
-- Signature effects: halftone-dot sweep (peach dots on desktop, with
-  colour fringes on phone), dot matrix, pixel-block glitches that
-  cross the cards at rest, blur on words entering and leaving.
+- Signature effects: halftone-dot sweep (peach; with colour fringes
+  on phone), dot matrix, pixel blocks, blur on words in and out.
 
 ## 6. Colour and theme
 
 - Dark half: near black, white, market green and red, peach sweep.
-- Light half: off white (about #fbfbfb), near-black text.
-- The change is inside the scroll: the last scene becomes a rounded
-  card on the light page.
-- Phone footer is black (still); desktop footer is light.
+- Light half: off white (page: rgb 252,252,252 on legal pages), text
+  near black; muted text is the same colour at 0.35 to 0.6 alpha.
+- The change happens inside the scroll: the last scene becomes a
+  rounded card on the light page.
+- Footer: over the dark hill photograph on home (desktop), white on
+  inner pages, black in two columns on phone.
 
 ## 7. Type
 
-- One grotesque family (FKGrotesk, from the first study). Name about
-  a third of screen width on desktop, nearly full width on phone.
-- Tight spacing, regular weight, sentence case, short lines.
-- Letters enter staggered and tilted, from blur; leave into blur.
+- One grotesque, FKGrotesk, one weight (page: 400).
+- At 1920 x 1080 (page): name 160 px, tracking -9.6, line 160; H2 91
+  px; H3 64 px; promise 37 px; menu link 21 px; body 18 px; small 15
+  and 13 px. Tablet width 1366: name 137 px; 1024: 121 px.
+- Sentence case, tight. Letters enter staggered and tilted from blur
+  and leave into blur. The name is about a third of the desktop width
+  and nearly the whole phone width.
 
 ## 8. Layout
 
-- Figure centred; promise top left, name bottom left; steps put the
-  words bottom left with a step chip and 01/02/03 marks.
-- Light pages: two columns split by hairlines, wide margins.
-- A dash rail at the right shows the section.
+- Figure centred; promise top left, name bottom left; steps put words
+  bottom left with a step pill and 01/02/03; a dash rail at the right.
+- Light pages: two columns split by hairlines, wide margins; section
+  titles often pinned at left while text scrolls (privacy).
 
 ## 9. Menu and moving about
 
-- Top left: wheel button and "Menu" pill. Open (406.8 to 407.3 s,
-  about 0.5 s): hero words fade, dark panel, four items type in, then
-  Careers, Contact, X. Button reads "Close". Close about 0.2 s.
-- Phone: one bar holds wheel, Menu and "Launch a Fund"; same panel.
-- Keys (Escape, Tab) were pressed on the new take; not yet checked.
+- Top left: wheel button (tooltip "Go to Home") and "Menu" pill; it
+  opens on hover as well as on click. Dark panel (about 0.5 s): Hall
+  of Fame, Monetization, News, FAQ, then Careers, Contact, X/Twitter.
+  Hero words fade out; hovered row stays bright and underlined, the
+  rest dim; closes in about 0.2 s.
+- Keys: Tab first shows an "Access to main content" pill at the top;
+  a green ring marks the focused button. Escape showed no change.
+- Phone: one bar holds wheel, Menu and "Launch a Fund"; the panel
+  spans the width. No language switch anywhere.
+- Scroll: a big wheel move does not cross the story; it stops at the
+  next scene and plays the change.
 
 ## 10. Page changes
 
-- To an inner page (422.3 to 426.8 s): black, the loader again with
-  counter, then the dark sheet slides down off the light page and the
-  heading types in. About 4.5 s for `/faq`.
-- Fault: privacy page opened from the footer stayed near-black text on
-  black (two stills, about 11 s apart, after scroll); opened by its
-  address it is dark on off white. Article page showed the same dim
-  state in one still.
+- To an inner page: the current page shrinks into a rounded card and
+  dims, the wheel shows on dark, the next page arrives; about 1.5 to
+  4.5 s, sometimes with the loader and counter again.
+- Fault, seen once of two tries: a Privacy page and an article
+  reached by a link stayed near-black text on black until reload. On
+  the return visit a real click on the footer's Privacy link changed
+  pages in about 2 s and rendered black on white. Loaded by address
+  it was always right.
 
 ## 11. Buttons, links, cursor
 
-| Thing | At rest | Hover or press |
-|---|---|---|
-| Launch a Fund | white pill | letters roll, pill greys, 0.4 s |
-| Discover (pilots) | grey pill | arrow moves to the left side |
-| Plus (FAQ) | round | opens answer, turns to a cross |
-| Hall of Fame ring | cards | grab cursor, drags |
+| Control | At rest | Hover | Pressed or done |
+|---|---|---|---|
+| Launch a Fund | white pill | letters roll, pill greys | sign-in |
+| Launch | dark pill | arrow moves to the left side | sign-in |
+| Menu | pill | panel opens | reads "Close" |
+| Discover (pilots) | grey pill | arrow moves left | not pressed |
+| FAQ plus | round | none | answer unfolds, plus to cross |
+| Hall of Fame ring | cards | grab cursor | drags; arrows turn |
+| Footer link | grey | brightens | page change |
+| 404 "Return to homepage" | dark pill | arrow swaps side | home |
 
-- Cursor is the system one. Other hovers are on the new takes and are
-  not yet measured.
+- The system cursor only.
 
 ## 12. Play
 
-- Hall of Fame ring: drag, or round arrows left and right.
-- Pilot videos: pause, progress line, mute button.
-- Scroll drives the whole story; nothing else to drive.
+- Hall of Fame ring: "Click and drag to explore all investors", or
+  round arrows.
+- Pilot videos: pause, progress line, mute.
+- Careers: drag orbits the 3D city; circles look around; a button
+  starts an office tour. Unseen: the tour itself (not pressed).
+- Otherwise scroll drives everything.
 
 ## 13. Pictures and film
 
-- Made for this product: one man as the face of it (portrait, hand
-  with phone, driver, seated on the hill), warm low light, film look.
+- One man as the face of the product (portrait, hand with phone,
+  driver, seated on the hill), warm low light, film look.
 - Real talking-head videos in the pilot carousel.
 - Black-and-white cut-out portraits for investors and pilots.
 
 ## 14. Sound
 
-- No sound on the recorded walk (silent from 0.07 to 430.9 s). The
-  videos start muted and have a mute button. No site-wide switch seen.
+- None: both walks are silent from start to end (flat sound plot).
+  The pilot videos start muted and have a mute button. No site switch.
 
 ## 15. Words
 
-- Plain, confident, second person. Promise of one line, then three
+- Plain, confident, second person. A one-line promise, then three
   steps of one short headline and one sentence each.
 - Order: promise, three steps, earning claim, call, comparison,
   stories, totals, honour, questions, call, legal notice.
+- Questions show "5 out of 20 items" with "View all"; the FAQ page
+  groups them with a count beside each group.
 
 ## 16. How it sells
 
-- "Launch a Fund" is on every screen. One click leads to sign-in that
-  asks for a phone number (nothing was typed or sent).
-- Proof: comparison with a known investor, money allocated, video
-  stories, totals. "Visuals are illustrative only" sits by the claims.
-- Price: not shown on what was opened.
-- Fault: story cards show placeholders ([Name], [Bio], [Total AUM]).
+- Offer: launch your own fund from the app.
+- Proof: a comparison with a known investor, money allocated, video
+  stories, totals. "Visuals are illustrative only" sits by claims.
+- Price: none seen.
+- "Launch a Fund" is on every screen; it leads to a phone-number
+  sign-in.
+- Faults on the day: story cards showed placeholders ([Name], [Bio],
+  [Total AUM]); featured pilots each read "0 Portfolios"; on phone
+  "[Total Subscribers]" overlaps "[Piloting Since]".
 
 ## 17. Phone
 
 - Hero restacks: line at top, sub-line, Launch pill, face, huge name.
-- Steps keep words on top, picture below, progress tabs at the foot.
-- Menu, carousel, questions and footer all work (stills).
-- Tablet upright (768 by 1024): the whole site is replaced by "please
-  rotate your device to a landscape mode". Tablet landscape not tried.
+- Steps keep words on top, picture below, progress pills at the foot;
+  same sweeps and climb; then the light proof with video card,
+  stacked totals, marquee, questions and a black two-column footer.
+- Tablet upright (768 x 1024): the whole site is replaced by "Please
+  rotate your device to a landscape mode".
+- Tablet landscape (1366 x 1024 and 1024 x 768, ordinary browser):
+  normal home text and no rotate message. Unseen: its pictures on a
+  touch tablet (the rented machine emulates upright only).
 
 ## 18. Speed
 
-- From `figures`, desktop: first picture 168 ms, load 585 ms, network
-  quiet 1.5 s, 59 requests, 11.8 MB (10.7 MB of it fetched assets),
-  page 23,398 px, 60 frames a second.
-- Phone figures: 172 ms, 754 ms, 58 requests, 4.9 MB, 18,406 px.
-- `fps`: 57 at rest, 60 after a long wheel move (RTX 4090).
+- Desktop: first picture 168 ms, load 585 ms, network quiet 1.5 s, 59
+  requests, 11.8 MB, page 23,398 px, 60 frames a second.
+- Phone: 172 ms, 754 ms, 58 requests, 4.9 MB, 18,406 px.
+- 57 frames a second at rest, 60 after a long wheel move.
+- The loader hides the heavy start; no stall in the walks.
 
 ## 19. The owner's words
 
-- "Bold kinetic typography": found (giant name, typed-in headlines,
+- "Bold kinetic typography": found (giant name, typed headlines,
   rolling figures and button letters).
-- "Real-time 3D objects": found in part: card ring, bull, block wheel
-  are 3D; the people and car are photographs with depth maps.
+- "Real-time 3D objects": found in part: card ring, bull and block
+  wheel are 3D; people and car are photographs with depth maps.
 - "Fluid WebGL transitions": found (dot sweeps, camera moves).
-- "Respond to scroll momentum": follow scroll, found; response to
-  speed NOT yet checked (flicks are on the new hover take).
+- "Respond to scroll momentum": the glide comes from Lenis smooth
+  scrolling; scene changes are triggered by position and then play at
+  their own pace. A 150 ms flick and a 6 s move gave changes of about
+  the same length (viewed at one frame a second); no speed-driven
+  effect showed.
 
 ## 20. Why it feels expensive
 
-- One person and one story held from first screen to last.
-- A transition of its own (the dot sweep) used at every change.
-- Real numbers made into an event (the curve and the climb).
-- Restraint: black, white, two market colours, one typeface.
-- A cheaper version would fade flat stock pictures between blocks.
+1. One person and one story held from first screen to last.
+2. A transition of its own, the dot sweep, used at every change.
+3. A claim made into an event: the curve and the climb.
+4. Restraint: black, white, two market colours, one typeface.
+5. A calm light page for proof after a dark story.
+A cheaper version fades flat stock pictures between blocks.
 
 ## 21. For our agents
 
-- Say the promise, show three steps, then proof; keep one button.
-- Give a claim a moment the visitor drives.
+- Principle: say the promise, show three steps, then proof; keep one
+  button on every screen.
+- Principle: give one claim a moment the visitor drives.
+- Principle: invent one change effect and use it for every change.
 - Recipe: studio photographs of one subject, depth and normal maps per
   layer, a few small 3D files, a shader that dot-screens and sweeps,
   scroll position driving camera and words, separate phone textures.
-- Client must supply: the person, the product screens, provable
-  figures, proof with names.
-- A small client: one portrait with depth, two or three real cards,
-  three steps, one action.
-- Never ship placeholders; never block a tablet; check each page's
-  theme after moving between pages.
+- Client must supply: the person and permission, product screens,
+  figures that can be proved, named proof.
+- A small client's version: one portrait with depth, two or three real
+  cards, three steps, one action, proof.
+- Lessons: never publish placeholders; do not block a tablet; check
+  each page's theme after moving between pages.
+- Use as an idea to adapt, never a scene to copy.
 
-## Where this stands
+## Second look
 
-| Recording | Sheets made | Sheets opened |
-|---|---|---|
-| desktop-walk.mp4 (7 min 12 s) | 140 | 140 |
-| phone-walk.mp4 (55 s) | 21 | 21 |
-| five study-b3 takes | 0 | 0 |
+All sheets were opened again, up to eight at once: desktop 140 of 140
+sheets and phone 21 of 21 sheets, plus both sound plots.
 
-- Sheets 31 to 108 of the desktop walk were noted only briefly.
-- `tools/sheets-seen.mjs` counts 140 of 140 and 21 of 21 seen
-  (the one file it lists as unseen is the sound picture).
-- Stored (all under `autopilot/`, prefix `20261223-18…-study-b3-ap-b3-`):
-  `hover-menu-scroll`, `inner-pages`, `legal-signin`,
-  `phone-menu-footer`, `tablet-rotate-wall`.
-- Open: cut and open the five takes (ten a second; hovers, menu,
-  drags and flicks at thirty, close up); measure type and colour from
-  frames; scroll momentum; keys; Terms, Disclaimer, Contact, Careers;
-  tablet landscape; a main walk under 4 minutes; then a checker.
-- Next step: `kept fetch` the five takes and `tools/visit-shots.mjs`.
+- Stored under `autopilot/`: `desktop-walk.mp4`, `phone-walk.mp4`,
+  five takes (prefix `20261223-18…-study-b3-ap-b3-`): hover-menu-scroll,
+  inner-pages, legal-signin, phone-menu-footer, tablet-rotate-wall; and
+  two return takes (`…210452-r12-020`, `…210756-r12-025`).
+- The take sheets (one frame a second) were opened too.
+- Corrected from the earlier text: the desktop home footer is dark, not
+  light; type sizes now come from the page; the dark-page fault is
+  reported as seen once, not always.
+- Tried on the return visit: flick against slow scroll, scrolling
+  back, footer Privacy by real click, FAQ open and close, careers drag,
+  Tab and Escape, FAQ page.
+- Unseen: pages behind sign-in; the careers office tour; tablet
+  landscape on touch; the video sound (videos start muted and were not
+  unmuted).
