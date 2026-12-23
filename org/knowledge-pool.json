@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2778,
-   "bytes": 14832002
+   "bytes": 14834536
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42781,9 +42781,9 @@
       "seed.md": [
        "Seed",
        "who read the science before they buy",
-       "c64ad41a6cb90eab",
+       "1e4bc2fe49bfbfff",
        "studies",
-       8554
+       11088
       ],
       "shaky.md": [
        "Shaky Lab",
