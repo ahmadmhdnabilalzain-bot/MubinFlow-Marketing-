@@ -87,6 +87,7 @@ describe("a starter's drawings", () => {
     const { globSync } = await import("node:fs");
     const found = globSync("templates/**/*.svg", { cwd: SKILL })
       .filter((f) => !f.includes("node_modules"));
+    expect(found.length).toBeGreaterThan(0);
     for (const f of found) {
       const tags = readFileSync(path.join(SKILL, f), "utf8")
         .match(/<\w+/g)!.map((t) => t.slice(1));
