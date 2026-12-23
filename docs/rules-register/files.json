@@ -107405,6 +107405,20 @@
    ]
   },
   {
+   "id": "skills/web-developer/scripts/review-spatial-field.test.mjs",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// count, so the new material must be displaced again."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-developer/scripts/webhook-check.mjs",
    "rules": 1,
    "kinds": "website",
@@ -107646,6 +107660,21 @@
    "words": [
     "// Run a spring only when movement is allowed; otherwise ",
     "jump."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-developer/templates/micro-starter/src/submit.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// button can never say \"sent\" for a brief that went ",
+    "nowhere."
    ],
    "check": "review",
    "reasonKey": "guidance",
