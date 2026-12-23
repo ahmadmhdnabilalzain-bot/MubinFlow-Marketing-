@@ -25,7 +25,8 @@ import { payAndStart, signUp, world } from "./world";
 const live = process.env["MF_LIVE_SEARCH"] === "1";
 const say = (s: string) => console.log(`[live] ${s}`);
 
-describe.skipIf(!live)("search order, live", () => {
+describe.skipIf(!live)("search order, live (skipped unless "
+  + "MF_LIVE_SEARCH=1: it calls the real doors)", () => {
   it("runs from sign-up to the pack with the real doors", async () => {
     const site = process.env["MF_LIVE_SITE"] ?? "https://example.com/";
     const jobs = mkdtempSync(path.join(tmpdir(), "mf-jobs-"));

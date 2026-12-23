@@ -172,6 +172,23 @@ describe.each(["en", "ar"] as const)("keyboard in %s", (lang) => {
     });
   });
 
+  it("cookie notice: takes focus, lets it go, gives it back", async () => {
+    await on("cookie-notice", lang, async (p) => {
+      const at = () => p.evaluate(() => document.activeElement?.id
+        || document.activeElement?.className || "");
+      await p.waitForFunction(() =>
+        document.activeElement?.classList.contains("mf-cookie"));
+      await p.evaluate(() => {
+        const b = document.createElement("button");
+        b.id = "page"; b.textContent = "page";
+        document.body.prepend(b); b.focus();
+      });
+      await p.getByRole("button", { name: T(lang).accept }).focus();
+      await p.keyboard.press("Enter");
+      expect(await at()).toBe("page");
+    });
+  });
+
   it("before and after: the slider answers the arrow keys", async () => {
     await on("before-after", lang, async (p) => {
       const r = p.getByRole("slider");

@@ -19,10 +19,10 @@ import { buildSystem } from './media-review.mjs';
 import { cafeBrief, cafeSheet } from './lib/logo-fixture.mjs';
 import { makers, orderStore, writeSignedBrief } from
   './lib/logo-run.mjs';
-import { markPool, OFFERED } from './lib/logo-routes.mjs';
+import { markPool } from './lib/logo-routes.mjs';
+import { standInRoutes } from './lib/logo-standin-routes.mjs';
 import { paidBy, payPort, signedEvent } from './lib/logo-pay.mjs';
 import { LIB } from './lib/logo-lib.mjs';
-import { cleanMarks } from './lib/logo-ban-cliche.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['logo-mark', 'colour-type'];
@@ -69,26 +69,7 @@ export async function main() {
   const claudeAsk = orderAsk(raw, orderFile);
 
   const DRY = process.argv.includes('--dry');
-  const IDEAS = ['saffron dawn over the dunes', 'coffee cup as a lighthouse',
-    'woven palm leaf craft heritage', 'bold monogram for a busy corner',
-    'quiet geometric tile garden'];
-  const dryRoutes = (taken = []) => {
-    const seen = new Set();
-    const pool = cleanMarks(OFFERED, cafeSheet().sector)
-      .filter((l) => !taken.includes(l.id));
-  const first = pool.filter((l) => !seen.has(l.family)
-      && seen.add(l.family));
-    const ms = [...first, ...pool.filter((l) => !first.includes(l))]
-      .slice(0, 5);
-    const hues = ['#d62828', '#2a9d8f', '#3a0ca3', '#e9c46a', '#6a994e'];
-    const faces = ['inter', 'dm-serif', 'bebas', 'script', 'archivo'];
-    return { routes: ms.map((l, i) => ({ name: `Route ${i}`,
-      idea: IDEAS[i], story: `${IDEAS[i]} told in a way ${i}`,
-      mark: l.id, font: faces[i], layout: 'side',
-      palette: { ground: '#ffffff', ink: '#111111', primary: hues[i],
-        secondary: '#888888', accent: '#cccccc' },
-      headline: { en: `Head ${i}`, ar: `عنوان ${i}` } })) };
-  };
+  const dryRoutes = (taken = []) => standInRoutes(cafeSheet().sector, taken);
   const takenIn = (t) => (/Do not reuse these marks: ([^.]*)\./.exec(t)?.[1]
     ?? '').split(', ').filter(Boolean);
   // Live, a set of routes is a generation: the five-step loop (4ty).

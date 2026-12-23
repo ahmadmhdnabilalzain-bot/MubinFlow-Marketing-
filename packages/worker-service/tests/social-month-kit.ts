@@ -5,6 +5,7 @@ import { socialOrderJobs } from "../src/social-order";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
 import { queuedMessages } from "../src/client-messages";
+import { sending } from "./sender-kit";
 import type { JobPorts } from "../src/types";
 import type { Best, Mix } from "../src/social-calendar";
 import type { Kept } from "../src/social-order-ctx";
@@ -50,6 +51,10 @@ export type Kit = { mix: Mix; firstDay?: string; paid?: boolean;
   /** Makes the writer's checks on an edited script fail. */
   badScript?: (text: string) => string[];
   regulated?: boolean;
+  /** False while the mail sender is down. */
+  sender?: () => boolean;
+  /** What the store answers for the client's settings. */
+  settings?: () => unknown;
 };
 
 const isVid = (p: SocialPiece) => p.kind === "reel";
@@ -107,11 +112,12 @@ export function monthRig(o: Kit) {
     deliver: async () => ({ ok: true, ref: "zips/x.zip",
       sha256: "a".repeat(64) }) };
   let t = T0;
-  const rec = memoryRecords();
+  const rec = sending(memoryRecords(), o.sender);
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { socialOrders: ports } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }),
+      store: { get: async (_c: string, col: string) => col === "settings"
+        && o.settings ? o.settings() : { ok: false },
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;

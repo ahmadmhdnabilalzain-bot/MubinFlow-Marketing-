@@ -28,12 +28,17 @@ export const KINDS: Record<string, L> = {
   "form-flood": l("A website form is far busier than usual. Look whether "
     + "it is an attack", "نموذج في أحد المواقع يستقبل أكثر من المعتاد "
     + "بكثير. تحققوا إن كان هجومًا"),
+  "form-unsent": l("Website enquiries could not be e-mailed to a client",
+    "تعذر إرسال استفسارات الموقع إلى العميل بالبريد"),
   "host-backup-confirmed": l("The client confirmed their host's backup. "
     + "The launch goes on by itself", "أكد العميل وجود نسخة احتياطية عند "
     + "المستضيف. ويستمر النشر من تلقاء نفسه"),
   "silence-setting-unread": l("The client's answer time could not be "
     + "read, so nothing is approved by silence", "تعذرت قراءة مهلة رد "
     + "العميل، فلا يُعتمد شيء بالسكوت"),
+  "client-not-told": l("A message to a client has not been sent, so "
+    + "nothing is approved by silence", "لم تُرسل رسالة إلى العميل، فلا "
+    + "يُعتمد شيء بالسكوت"),
 };
 export const kindWords = (kind: string, lang: Lang): string =>
   KINDS[kind]?.[lang] ?? kind;

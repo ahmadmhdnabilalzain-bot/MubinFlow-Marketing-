@@ -9,12 +9,15 @@ import {
   addLine, changeLine, confirmLine, removeDocument, removeLine,
 } from "./actions";
 
-export default async function Profile() {
+export default async function Profile({ searchParams }: {
+  searchParams?: Promise<{ e?: string }> } = {}) {
+  const q = await searchParams;
   const seat = await requireClientPerson();
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const r = await profileFor(seat, seat.client);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
-  return <ProfileView profile={r.value} l={lang} remove={removeLine}
-    confirm={confirmLine} change={changeLine} add={addLine}
-    removeDocument={removeDocument} />;
+  return <>{q?.e ? <Refusal code={q.e} message="" /> : null}
+    <ProfileView profile={r.value} l={lang} remove={removeLine}
+      confirm={confirmLine} change={changeLine} add={addLine}
+      removeDocument={removeDocument} /></>;
 }

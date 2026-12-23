@@ -125,7 +125,12 @@ export type SocialRecord = { step: string; since: string;
   /** The campaign ideas could not be made: the order goes on. */
   noDirection?: true;
   /** The script window (4xa): opened once, with the plan. */
+  /** The hours a shown piece waits before silence approves it, as of
+   * the last tick; null when nothing is approved without an answer. */
+  answerHours?: number | null;
   scripts?: { openedAt: string; deadline: string; closedTold?: string;
+    /** Notes of scripts closed by silence, so far. */
+    batches?: number;
     /** The earliest day a video may be placed (4xa). */
     videoFrom: string };
   /** When the client was asked who buys (4zd). */

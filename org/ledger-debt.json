@@ -823,5 +823,19 @@
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
+ },
+ {
+  "id": "5ac",
+  "grade": "partial",
+  "unit": "w-app-visuals",
+  "plan": [
+   "The order's seats make the screens in direction B; he says yes;",
+   "they are applied to the app."
+  ],
+  "files": [
+   "tools/app-look.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-23"
  }
 ]

@@ -301,3 +301,12 @@ two approval lines, lines listed by w-comments and w-positioning.
   iPhones before iOS 16.4 stop the whole file.
 - Anything read later about an outside account (spend, state) is read
   with the account the campaign was built in, never today's choice.
+
+## 23 December, 11:48Z
+
+- A page that keeps a phone hidden (an iframe at no size) draws it again
+  when it is shown: a canvas drawn at no size stays empty.
+- Test the joins of several finished units in ONE side copy: one run in
+  place of five. Never merge into that copy while its run goes on.
+- A limit in a test that comes from one machine's render is measured in
+  the test itself from the source film, not written as a number.

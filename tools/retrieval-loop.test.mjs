@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Bm25, stem, synonymsOf, words as wordsOf }
   from './lib/knowledge-search.mjs';
-import { WEAK_BELOW, WEAK_LINE, agenticSearch, rewrites, stepWords }
+import { WEAK_BELOW, WEAK_LINE, agenticSearch, blend, rewrites, stepWords }
   from './lib/search-loop.mjs';
 import { embedText, fileContext, loadCorpus } from './lib/retrieval-corpus.mjs';
 
@@ -99,3 +99,16 @@ test('the reranker prefers bge and falls back to MiniLM with a warning',
       'utf8');
     assert.match(docker, /rerank\.py --prefetch/);
   });
+
+test('the pool order is mixed into the reranker order at half weight', () => {
+  const h = (id) => ({ doc: { id } });
+  const pool = ['a', 'b', 'c', 'd', 'e'].map(h);
+  const ids = (l) => blend(l, pool).map((x) => x.doc.id);
+  // first in both stays first
+  assert.equal(ids(['a', 'b', 'c', 'd', 'e'].map(h))[0], 'a');
+  // the reranker's lead still wins over the pool's, at half weight
+  assert.equal(ids(['b', 'a', 'c', 'd', 'e'].map(h))[0], 'b');
+  // the pool's first is not dropped far by one low score
+  assert.ok(ids(['c', 'd', 'e', 'a', 'b'].map(h)).indexOf('a') < 3);
+  assert.deepEqual(ids(pool).sort(), ['a', 'b', 'c', 'd', 'e']);
+});

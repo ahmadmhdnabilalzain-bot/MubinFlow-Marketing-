@@ -5,6 +5,7 @@ import { socialOrderJobs } from "../src/social-order";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
 import { queuedMessages } from "../src/client-messages";
+import { sending } from "./sender-kit";
 import type { JobPorts } from "../src/types";
 import type {
   ClientAct, SocialFacts, SocialOrderPorts, SocialPiece,
@@ -58,10 +59,12 @@ export function stub(h: Hooks = {}, facts0: Partial<SocialFacts> = {}) {
 export function rig(s: ReturnType<typeof stub>, h: Hooks = {}) {
   let t = T0, puts = 0;
   const base = memoryRecords();
-  const rec = { ...base, put: async (c: string, k: string, v: unknown) => {
+  const failing = { ...base, put: async (c: string, k: string,
+    v: unknown) => {
     if (c === "client-message" && ++puts === h.mailThrowsOn) {
       throw new Error("mail is down"); }
     return base.put(c, k, v); } };
+  const rec = sending(failing);
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { socialOrders: s.ports } as JobPorts,
     host: { run: {}, ports: {

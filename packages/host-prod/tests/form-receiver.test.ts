@@ -6,7 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { recorderTransport } from "../src/mail-transport";
-import { formRequest, receiveSite, tidyForms } from "../src/form-receiver";
+import { formRequest, receiveSite } from "../src/form-receiver";
+import { tidyForms } from "../src/form-tidy";
 import { drainOutbox } from "../src/runner-mail";
 import { CLIENT, freshDb, hand, host } from "./kit";
 

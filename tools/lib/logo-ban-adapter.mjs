@@ -20,8 +20,19 @@ export const guideText = (html) => html && String(html)
 export function specRowsOf(route, master) {
   const hexes = [...new Set([...String(master).matchAll(
     /fill="(#[0-9a-fA-F]{6})"/g)].map((m) => m[1].toLowerCase()))];
-  return hexes.map((hex) => ({ hex, rgb: [1, 3, 5].map((i) =>
-    parseInt(hex.slice(i, i + 2), 16)), ...(route.spec?.[hex] ?? {}) }));
+  return hexes.map((hex) => {
+    const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    return { hex, rgb, cmyk: cmykOf(rgb), ...(route.spec?.[hex] ?? {}) };
+  });
+}
+
+/** CMYK is arithmetic from RGB; a Pantone reference is a designer's
+ * choice and is never made up here. */
+function cmykOf(rgb) {
+  const k = 1 - Math.max(...rgb) / 255;
+  if (k >= 1) return [0, 0, 0, 100];
+  return [...rgb.map((v) => (1 - v / 255 - k) / (1 - k) * 100), k * 100]
+    .map(Math.round);
 }
 
 /** The delivery the gates take, from a built kit's `files`
@@ -32,8 +43,9 @@ export function kitDelivery(files, route, sheet, slug) {
   const named = {
     'logo-horizontal-en.svg': logo('horizontal-colour'),
     'logo-horizontal-ar.svg': logo('arabic-colour'),
-    'logo-stacked-en.svg': logo('stacked-colour'),
-    'mark-only.svg': logo('mark-colour'),
+    'logo-stacked-en.svg': text(by.get('logo/stacked-en.svg')),
+    'logo-stacked-ar.svg': text(by.get('logo/stacked-ar.svg')),
+    'mark-only.svg': text(by.get('logo/mark-only.svg')),
     'logo-light.svg': logo('horizontal-colour'),
     'logo-dark.svg': logo('horizontal-reversed'),
     'favicon.svg': text(by.get('logo/favicon.svg')),

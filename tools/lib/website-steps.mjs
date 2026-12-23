@@ -29,6 +29,7 @@ import { conceptOf } from './website-makers.mjs';
 import { inStep, orderIdOf } from './generation-lift.mjs';
 import { onCardPath } from './card-path.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
+import { forgetPaid } from './website-paid.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -173,9 +174,13 @@ export async function fileMade(step, made, ctx) {
         : ['step', ctx.file, recFile, ...(docFile ? ['--doc', docFile]
           : [])];
       const r = await fileThrough(ctx.flow, argv);
-      if (r.refused) return fail('failed', `${step} was refused by the `
-        + `flow: ${r.lines.filter((l) => l.startsWith('REFUSED'))
-          .join('; ') || 'no reason given'}`);
+      if (r.refused) {
+        // what our own flow refused is asked afresh, whoever filed it
+        forgetPaid(ctx.file, step);
+        return fail('failed', `${step} was refused by the flow: ${r.lines
+          .filter((l) => l.startsWith('REFUSED')).join('; ')
+          || 'no reason given'}`);
+      }
     }
     return { ok: true, ...(made.doc ? { doc: made.doc } : {}) };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }

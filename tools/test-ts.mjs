@@ -8,10 +8,13 @@ const BROWSER = ["site-judge", "site-audit", "site-runtime", "web", "brand-kit"]
   .map((n) => `@payroll/marketing-${n}`);
 
 function run(args) {
-  const r = spawnSync("pnpm", ["-r", "--if-present", ...args, "test"],
-    { stdio: "inherit" });
-  if (r.status !== 0) process.exit(r.status ?? 1);
+  const r = spawnSync("pnpm", ["-r", "--no-bail", "--if-present", ...args,
+    "test"], { stdio: "inherit" });
+  return r.status === 0 ? 0 : 1;
 }
 
-run(BROWSER.map((n) => `--filter=!${n}`));
-run(["--workspace-concurrency=1", ...BROWSER.map((n) => `--filter=${n}`)]);
+// both groups run even if the first fails, so every red test is listed
+const rest = run(BROWSER.map((n) => `--filter=!${n}`));
+const browser = run(["--workspace-concurrency=1",
+  ...BROWSER.map((n) => `--filter=${n}`)]);
+process.exit(rest || browser);

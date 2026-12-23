@@ -1,0 +1,100 @@
+{
+ "/client/account": [
+  "Notifications are blocked in this browser. Allow them in the",
+  "Tell me when something needs me"
+ ],
+ "/client/documents": [
+  "Nothing to approve yet",
+  "Your website documents appear here when they are ready"
+ ],
+ "/client/figures": [
+  "Each figure beside the period before, per",
+  "No figures to compare yet",
+  "This period against the one before"
+ ],
+ "/client/job/[job]": [
+  "Approve this version",
+  "Ask for this change",
+  "Final approval",
+  "The build can start",
+  "The live site has not been checked yet",
+  "This order is paid",
+  "What should change",
+  "Where is the site hosted"
+ ],
+ "/client/learnt": [
+  "Nothing yet. When you tell us what you like, it appears here",
+  "We keep these for all your work. Remove any line that is not",
+  "What we have learnt about how you like things"
+ ],
+ "/client/plan": [
+  "Your website, full price"
+ ],
+ "/client/profile": [
+  "Add something",
+  "Consistent and clean on Instagram posts",
+  "Dermatology and aesthetics clinic, one branch",
+  "From the signed brief of job C-",
+  "No before-and-after images until consent forms exist",
+  "No cure or guaranteed result",
+  "No naming",
+  "No paid ads before the advertisement licence number",
+  "No price comparison with another clinic",
+  "Paid search; Paid social; Content; Site fixes",
+  "The business",
+  "We run",
+  "What we know about your business. Every service works from i",
+  "What you do not want",
+  "Your business",
+  "Your profile",
+  "doctor reviews all medical content",
+  "skin clinic in Dubai: laser and facials",
+  "staff, three doctors; sells consultations, laser hair remova"
+ ],
+ "/client/questions": [
+  "Advertising accounts",
+  "Analytics and tags",
+  "CRM and messaging platforms",
+  "Comments from the audience",
+  "Consider Arabic for content creation",
+  "Customer list and email",
+  "Messages kept on the platform",
+  "My WhatsApp",
+  "No, leave them out",
+  "Pages and profiles",
+  "Prices or special offers in the campaign",
+  "Search console",
+  "Store and product feed",
+  "The agency replies",
+  "The brand's own files",
+  "The emirate of my trade licence",
+  "The whole UAE",
+  "Website and domain",
+  "Where interested people are sent",
+  "Where to focus",
+  "Yes, show them"
+ ],
+ "/client/setup": [
+  "Advertising accounts",
+  "Analytics and tags",
+  "CRM and messaging platforms",
+  "Comments from the audience",
+  "Consider Arabic for content creation",
+  "Customer list and email",
+  "Messages kept on the platform",
+  "My WhatsApp",
+  "No, leave them out",
+  "Pages and profiles",
+  "Prices or special offers in the campaign",
+  "Search console",
+  "Store and product feed",
+  "The agency replies",
+  "The brand's own files",
+  "The emirate of my trade licence",
+  "The whole UAE",
+  "Website and domain",
+  "Where interested people are sent",
+  "Where to focus",
+  "Yes, show them"
+ ]
+}

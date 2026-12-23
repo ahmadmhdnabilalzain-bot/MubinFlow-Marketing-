@@ -1,13 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { BarChart3, Bell, BookUser, ChevronRight, ListChecks, LogOut }
-  from "lucide-react";
+import { BarChart3, Bell, BookUser, ChevronRight, Clapperboard,
+  ListChecks, LogOut } from "lucide-react";
 import { signOut } from "../../auth-actions";
 import { Avatar, Badge, Button, Card, LanguageSwitch }
   from "../../../components/app";
 import { NotifyOptIn } from "../../../components/client/notify-optin";
 import { requireClientPerson } from "../../../server/seat";
 import { pageTitle } from "../../../lib/page-title";
+import { appLine } from "../../../lib/app-lines";
 
 export const generateMetadata = pageTitle("clientAccount");
 
@@ -16,6 +17,7 @@ const PLACES = [
   { href: "/client/waiting", key: "waiting", Icon: Bell },
   { href: "/client/figures", key: "figures", Icon: BarChart3 },
   { href: "/client/setup", key: "setup", Icon: ListChecks },
+  { href: "/client/tiktok", key: "tiktok", Icon: Clapperboard },
 ] as const;
 
 /** The fourth tab: the places that are not in the bar, the language
@@ -56,7 +58,9 @@ export default async function Account() {
               <Icon size={20} aria-hidden strokeWidth={1.75}
                 className="text-app-text-2" />
               <span className="app-t-body flex-1">{key === "profile"
-                ? a("profile") : tabs(key)}</span>
+                ? a("profile") : key === "tiktok"
+                  ? appLine("tiktok-choices", "title", locale)
+                  : tabs(key)}</span>
               <ChevronRight size={18} aria-hidden
                 className="text-app-text-3 rtl:rotate-180" />
             </Link></li>)}

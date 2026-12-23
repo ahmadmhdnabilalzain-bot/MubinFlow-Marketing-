@@ -18,7 +18,8 @@ const CSS = `${B}{display:flex;gap:8px;flex-wrap:wrap}`
   + `color:var(--mf-bar-ink);border-block-start:1px solid ${INK}}`
   + `${B} a{flex:1;min-inline-size:0;padding:0 8px}`
   + "body[data-mf-has-bar]{padding-block-end:var(--mf-bar-room)!important}"
-  + "body[data-mf-has-bar] [data-mf-pause]{inset-block-end:"
+  + "body[data-mf-has-bar] button[data-mf-pause=fixed][data-mf-pause]"
+  + "[data-mf-pause]{inset-block-end:"
   + "calc(var(--mf-bar-room) + 8px)}}";
 
 export const contactBar: Adapter = (host) => {

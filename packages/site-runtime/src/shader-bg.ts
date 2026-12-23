@@ -2,6 +2,7 @@
 // gradient is set first, so the same colours show if WebGL is missing,
 // motion is reduced or the page is still loading.
 import { pixelRatioCap, type Env } from "./capabilities";
+import { pauseButton } from "../../site-shaders/src/pause-button";
 import { hexToRgb } from "../../brand-kit/src/colour";
 
 export const VERTEX = "attribute vec2 p;void main(){gl_Position=" +
@@ -88,12 +89,14 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement,
   cols: [string, string, string?]): ShaderBg {
   const u = bind(gl, prog, cols);
   host.append(canvas);
-  let frames = 0, raf = 0, visible = false;
+  let frames = 0, raf = 0, visible = false, paused = false;
   const draw = (now: number) => {
     paint(canvas, gl, u, env, now);
     frames++;
     raf = 0;
-    if (visible && !env.reducedMotion) raf = requestAnimationFrame(draw);
+    if (visible && !paused && !env.reducedMotion) {
+      raf = requestAnimationFrame(draw);
+    }
   };
   const io = new IntersectionObserver((es) => {
     visible = es.some((e) => e.isIntersecting);
@@ -105,6 +108,12 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement,
     if (visible && !raf) raf = requestAnimationFrame(draw);
   });
   ro.observe(host);
+  // it drifts with no end, so the visitor can stop it
+  const unpress = env.reducedMotion ? () => undefined
+    : pauseButton(host, (on) => {
+      paused = on;
+      if (!on && visible && !raf) raf = requestAnimationFrame(draw);
+    });
   let gone = false;
   const stop = () => {
     if (gone) return;
@@ -113,6 +122,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement,
     cancelAnimationFrame(raf);
     io.disconnect();
     ro.disconnect();
+    unpress();
     canvas.remove();
     gl.deleteProgram(prog);
     gl.getExtension("WEBGL_lose_context")?.loseContext();

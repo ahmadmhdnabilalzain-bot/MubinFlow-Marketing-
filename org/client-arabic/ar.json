@@ -1089,6 +1089,12 @@
     "noWebgl": "لا يستطيع هذا المتصفح رسم المعاينة.",
     "langArabic": "العربية"
   },
+  "ui-count": {
+    "oneResult": "نتيجة واحدة",
+    "twoResults": "نتيجتان",
+    "fewResults": "{n} نتائج",
+    "manyResults": "{n} نتيجة"
+  },
   "ui-words": {
     "menu": "القائمة",
     "closeMenu": "إغلاق القائمة",

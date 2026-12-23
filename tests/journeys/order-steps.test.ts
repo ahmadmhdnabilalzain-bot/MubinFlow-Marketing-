@@ -212,17 +212,17 @@ describe("logo: the client's steps at review", () => {
       expect(k.some((m) => m.endsWith("/delivery"))).toBe(false);
       expect(k.filter((m) => m.includes("/reminder/"))).toHaveLength(1);
     });
-  it("LOGO-12: two rounds, counted by the order; a third is refused",
-    async () => {
+  it("LOGO-12: two rounds a piece, counted by the order; a third is "
+    + "refused", async () => {
       const x = await toReview(true);
       const ask = (piece: "logo" | "stamp") => logoAct(x.env, x.ev,
         x.client, x.order, { kind: "change", piece,
           text: "make the colour warmer" }, x.at(8));
-      expect((await ask("logo")).ok).toBe(true);
-      expect((await ask("logo")).ok).toBe(true);
-      expect(await ask("logo")).toMatchObject({ ok: false,
-        code: "no-more-rounds" });
-      expect(await ask("stamp")).toMatchObject({ ok: false,
-        code: "no-more-rounds" });
+      for (const piece of ["logo", "stamp"] as const) {
+        expect((await ask(piece)).ok).toBe(true);
+        expect((await ask(piece)).ok).toBe(true);
+        expect(await ask(piece)).toMatchObject({ ok: false,
+          code: "no-more-rounds" });
+      }
     });
 });

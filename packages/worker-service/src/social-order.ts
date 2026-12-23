@@ -2,11 +2,14 @@ import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
+import {
+  chosenHours, later, noteUnread, watchUnsent,
+} from "./answer-window";
 import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
 import {
-  keepStory, previewOf, save, show, slots, storyOf, tell, WINDOW,
-  type Ctx, type Kept,
+  answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
+  slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
 import { carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
@@ -105,7 +108,7 @@ async function reviseOne(c: Ctx, p: PieceState) {
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
     revised: roundsOf(p.revised) + 1 });
   keepStory(c.rec, p);
-  await show(c, p, "revised");
+  await show(c, p);
 }
 
 /** A change is a paid job of its own: the comment is kept first, a
@@ -125,28 +128,48 @@ async function reviseDue(c: Ctx) {
 }
 
 /** Silence: a piece shown with the month is spoken of once for the
- * whole month; any other piece keeps its own words (4ry, 4wm). */
+ * whole month; any other piece keeps its own words (4ry, 4wm). The
+ * window runs from when the client was told: a piece whose message did
+ * not go is told again and waits. */
 async function watchSilence(c: Ctx) {
   const at = c.rec.making?.shownAt;
-  const due = { remind: [] as PieceState[], approved: [] as PieceState[] };
+  const due = { remind: [] as PieceState[], approved: [] as PieceState[],
+    since: c.at, window: 0 };
   for (const p of c.rec.pieces) {
-    const v = silenceApproves(p, c.regulated, c.at, c.window);
+    if (p.status !== "waiting" || p.shownAt === undefined) continue;
     const month = p.shownAt === at && p.stage === "first";
+    const told = await heardAt(c, month ? "month/preview" : shownKey(p));
+    if (told === null) {
+      if (!month) await tellShown(c, p);
+      continue;
+    }
+    const since = later(p.shownAt, told);
+    const heard = { ...p, shownAt: since };
+    const v = silenceApproves(heard, c.regulated, c.at, c.window);
     if (v) {
       p.status = "approved"; p.approvedBy = "silence";
       p.approvedAt = c.at;
-      if (month) due.approved.push(p);
-      else await tell(c, `${p.id}/silence/${p.stage}`, "stage",
+      if (month) {
+        due.approved.push(p); due.window = v.window;
+      } else await tell(c, `${p.id}/silence/${p.stage}`, "stage",
         socialLine("silence", { ...slots(p), hours: v.window }));
-    } else if (reminderDue(p, c.at)) {
+    } else if (reminderDue(heard, c.at)) {
       p.reminded = true;
-      if (month) due.remind.push(p);
-      else await tell(c, `${p.id}/reminder/${p.stage}`, "reminder",
-        socialLine("reminder", { ...slots(p), left: Math.max(1, Math.round(
-          WINDOW - hoursSince(p.shownAt!, c.at))) }), previewOf(c, p));
+      if (month) {
+        due.remind.push(p); due.since = since;
+      } else await remindOne(c, p, since);
     }
   }
   await monthSilence(c, due);
+}
+
+async function remindOne(c: Ctx, p: PieceState, since: string) {
+  const hours = answerOf(c);
+  const left = hours === null ? 0
+    : Math.max(1, Math.round(hours - hoursSince(since, c.at)));
+  await tell(c, `${p.id}/reminder/${p.stage}`, "reminder", hours === null
+    ? lineFor(null, "reminder", slots(p))
+    : socialLine("reminder", { ...slots(p), left }), previewOf(c, p));
 }
 
 async function deliverAll(c: Ctx): Promise<JobResult> {
@@ -190,8 +213,12 @@ const allApproved = (c: Ctx) => c.rec.pieces.length > 0
 async function one(c: Ctx) {
   const f = await c.p.facts(c.client, c.order);
   c.regulated = f.regulated;
-  c.window = (await rulesOf(c.e.records, c.client, c.e.host.ports))
-    .silenceHours;
+  const rules = await rulesOf(c.e.records, c.client, c.e.host.ports);
+  c.window = rules.silenceHours;
+  c.hours = chosenHours(rules.silenceHours);
+  c.unread = rules.unread === true;
+  await noteUnread(c.e.records, c.client, c.unread, c.at);
+  c.rec.answerHours = answerOf(c);
   if (c.rec.closed || c.rec.done
     || await isSocialClosed(c.e.records, c.client, c.order)) return;
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
@@ -204,7 +231,12 @@ async function one(c: Ctx) {
   await paidOn(c);
   if (!await buyerSettled(c, f.away === true)) return save(c);
   if (!await directionSettled(c)) return save(c);
-  if (f.oneByOne) return oneByOne(c, f, was);
+  if (f.oneByOne) {
+    // no silence on the owner's test order, so no message says so
+    c.hours = null;
+    c.rec.answerHours = null;
+    return oneByOne(c, f, was);
+  }
   await startMaking(c, f);
   if (!c.rec.made) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
@@ -266,8 +298,10 @@ export async function socialOrderJobs(e: JobEnv, row: JobRow,
     const rec = await e.records.get<Kept>(COLLECTION,
       `${client}/${order}`) ?? { step: "start", since: at, pieces: [] };
     await one({ e, p, row, client, order, at, zone, rec, out,
-      regulated: true, window: "never" }).catch((x) => out.push(
+      regulated: true, window: "never", hours: null, unread: true })
+      .catch((x) => out.push(
       jobFailed(`social-order:${order}`, client, at, x)));
   }
+  await watchUnsent(e.records, client, at);
   return out;
 }

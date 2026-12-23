@@ -1,4 +1,5 @@
 // A PNG sequence to a video the studio can take as footage.
+import { rgbTo709 } from "../../../../tools/lib/rec709.mjs";
 import { spawn } from "node:child_process";
 
 export interface EncodeOptions {
@@ -15,10 +16,12 @@ export function encodeArgs(o: EncodeOptions): string[] {
   const input = ["-y", "-framerate", String(o.fps), "-start_number",
     String(o.start ?? 1), "-i", `${o.dir}/frame_%04d.png`];
   if (o.format === "webm") {
-    return [...input, "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p",
+    return [...input, "-vf", rgbTo709("yuva420p"), "-c:v", "libvpx-vp9",
+      "-pix_fmt", "yuva420p",
       "-b:v", "0", "-crf", "24", o.out];
   }
-  return [...input, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16",
+  return [...input, "-vf", rgbTo709(), "-c:v", "libx264", "-pix_fmt",
+    "yuv420p", "-crf", "16",
     "-preset", "slow", "-movflags", "+faststart", o.out];
 }
 

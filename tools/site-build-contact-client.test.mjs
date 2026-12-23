@@ -30,11 +30,14 @@ function page(answers, typed = []) {
         return new Promise((_ok, no) => o.signal?.addEventListener(
           'abort', () => no(new Error('aborted'))));
       }
+      if (answers[sent.length - 1] === 'page') {
+        return { ok: true, json: async () => { throw new Error('html'); } };
+      }
       const [ok, code] = answers[sent.length - 1];
       return { ok, json: async () => ({ ok, code }) };
     } });
   const press = () => on.submit({ preventDefault: () => {} });
-  return { sent, press, form };
+  return { sent, press, form, button };
 }
 
 test('a send carries how long it took, never a clock time', async () => {
@@ -72,4 +75,13 @@ test('a card number in a field is never sent', async () => {
   const p = page([[true]], [['message', 'pay 4111 1111 1111 1111']]);
   await p.press();
   assert.equal(p.sent.length, 0);
+});
+
+test('a page in place of an answer is not "sent"', async () => {
+  const p = page(['page', [true]]);
+  await p.press();
+  // the button stays ready: nothing was taken
+  assert.equal(p.button.disabled, false);
+  await p.press();
+  assert.equal(p.sent[0].submissionId, p.sent[1].submissionId);
 });

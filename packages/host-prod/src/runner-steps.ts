@@ -29,7 +29,7 @@ import { pgRecords } from "./kv";
 import { tellTeam } from "./team-notice";
 import { allOrderWatch } from "./order-watch";
 import { outboxChannel, queueTeamAlert } from "./runner-outbox";
-import { tidyForms } from "./form-receiver";
+import { tidyForms } from "./form-tidy";
 import { commerceSweep } from "./commerce-shop";
 import { serviceHost, serviceJobs } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";

@@ -4,7 +4,8 @@
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingOrderId } from "./marketing-order-id";
-import { MarketingPlanPeriod } from "./marketing-period";
+import { MarketingPlanPeriod, marketingPeriodKey }
+  from "./marketing-period";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingSignupService } from "./marketing-intake-chat";
 import { MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
@@ -43,6 +44,10 @@ const SignupOrderBase = z.strictObject({
   id: MarketingOrderId,
   client: MarketingClientId,
   period: MarketingPlanPeriod,
+  /** The key of the plan the order was made from, when the client moved
+   * the start at payment: what was filed under it is what they pay
+   * for. */
+  planned: z.string().regex(/^\d{4}-\d\d-\d\d-\d+d$/).optional(),
   tier: text(1, 40),
   /** The service the client picked at sign-up (LEDGER 4lm step 1). */
   service: MarketingSignupService.optional(),
@@ -71,6 +76,9 @@ const SignupOrderBase = z.strictObject({
   /** Payment pages closed with the provider when the client changed the
    * plan: money that lands on one opens nothing. */
   closedPages: z.array(text(1, 200)).optional(),
+  /** The order that took this one's place when the client changed the
+   * period: this one can no longer be paid. */
+  replacedBy: MarketingOrderId.optional(),
   invoice: text(1, 60).optional(),
   /** The payment provider's invoice, kept after a paid event so the
    * client page and the operator can open it. */
@@ -158,3 +166,8 @@ export const MarketingSignupAccount = z.strictObject({
 });
 export type MarketingSignupAccount =
   z.infer<typeof MarketingSignupAccount>;
+
+/** The one key an order's work is filed and paid under. */
+export const marketingOrderPlanKey = (o: { planned?: string | undefined;
+  period: unknown }): string => o.planned
+  ?? marketingPeriodKey(o.period as MarketingPlanPeriod);

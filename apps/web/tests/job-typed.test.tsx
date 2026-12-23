@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { memoryKv, useSharedKv } from "../src/server/shared-kv";
 import { Went, form, html, went } from "./audit-kit";
 
-const h = vi.hoisted(() => ({ ok: false, broke: false,
+const h = vi.hoisted(() => ({ ok: false, broke: false, card: false,
   thrown: null as unknown }));
 vi.mock("next/navigation", async (real) => ({
   unstable_rethrow: (await real<typeof import("next/navigation")>())
@@ -15,11 +15,13 @@ vi.mock("../src/server/seat", () => ({ requireClientPerson: async () =>
 vi.mock("../src/server/data/mine-job", () => ({ jobAct: async () => {
   if (h.thrown) throw h.thrown;
   if (h.broke) throw new Error("down");
-  return h.ok ? { ok: true } : { ok: false, code: "store-failed" };
+  return h.ok ? { ok: true } : { ok: false,
+    code: h.card ? "card-number-refused" : "store-failed" };
 } }));
 vi.mock("../src/server/data/mine-motion", () => ({}));
 
-beforeEach(() => { useSharedKv(memoryKv()); h.ok = false; h.broke = false; });
+beforeEach(() => { useSharedKv(memoryKv()); h.ok = false; h.broke = false;
+  h.card = false; });
 const acts = () => import("../src/app/client/job/[job]/actions");
 const typed = async (job = "J1", user = "u1") => (await import(
   "../src/server/job-typed")).typedOf(user, job);
@@ -75,5 +77,25 @@ describe("the forms", () => {
     const out = await html(<JobScene job="J1" card={card} lang="en"
       typed={{ words: "Slower, please" }} />);
     expect(out).toContain("Slower, please</textarea>");
+  });
+});
+
+describe("words too long to keep", () => {
+  it("are refused in clear words, never shortened", async () => {
+    const { askChange } = await acts();
+    expect(await went(askChange(form({ job: "J9",
+      request: "a".repeat(20_001) })))).toContain("e=too-long");
+    expect(await typed("J9")).toEqual({});
+  });
+});
+
+describe("a card number typed on a job page", () => {
+  it("is not kept, and what was kept is removed", async () => {
+    const { askChange } = await acts();
+    await went(askChange(form({ job: "J7", request: "Bluer" })));
+    h.card = true;
+    await went(askChange(form({ job: "J7",
+      request: "card 4111 1111 1111 1111" })));
+    expect(await typed("J7")).toEqual({});
   });
 });

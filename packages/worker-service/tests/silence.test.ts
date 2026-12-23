@@ -15,6 +15,7 @@ import { queuedMessages } from "../src/client-messages";
 import { memoryRecords } from "../src/records";
 import { pilotHost } from "../src/pilot-host";
 import { createService } from "../src/service";
+import { sending } from "./sender-kit";
 import { isFinalPreview } from "../src/silence";
 import {
   addClient, decisionsOf, fakeJobs, movingClock, open, tickUntilQuiet,
@@ -72,7 +73,7 @@ const piece = async (p: Awaited<ReturnType<typeof open>>) => {
 
 const service = (p: Awaited<ReturnType<typeof open>>, rec =
   memoryRecords()) => ({ rec, s: createService({ host: pilotHost(p),
-  jobs: fakeJobs().ports, records: rec }) });
+  jobs: fakeJobs().ports, records: sending(rec) }) });
 
 describe("silence approves a piece", () => {
   it("after the client's window, by the rule, and the client is told",
