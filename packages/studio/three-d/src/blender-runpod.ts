@@ -32,19 +32,32 @@ export type RunpodShotDeps = {
   guard: (frames: number, samples?: number) => string | undefined;
   /** Most milliseconds to wait for one frame; 900,000 if unset. */
   maxWaitMs?: number;
+  /** Most milliseconds for one call; 60,000 if unset. */
+  requestMs?: number;
 };
 
 type Out = { name: string; kind: string; text?: string; data_b64?: string };
 type Status = { status?: string; output?: { ok?: boolean; error?: string;
   files?: Out[] }; error?: string };
 
-async function call(d: RunpodShotDeps, method: string, url: string,
-  body?: object): Promise<any> {
+/** One call with a time limit, the reading of the answer included. */
+export async function runpodCall(d: RunpodShotDeps, method: string,
+  url: string, body?: object): Promise<any> {
   const f = d.fetch ?? gatedFetch;
-  const res = await f(url, { method, headers: {
-    authorization: `Bearer ${d.key}`, "content-type": "application/json" },
-  ...(body ? { body: JSON.stringify(body) } : {}) });
-  const text = await res.text();
+  const ms = d.requestMs ?? 60_000;
+  const signal = AbortSignal.timeout(ms);
+  let res: Response, text: string;
+  try {
+    res = await f(url, { method, signal, headers: {
+      authorization: `Bearer ${d.key}`,
+      "content-type": "application/json" },
+    ...(body ? { body: JSON.stringify(body) } : {}) });
+    text = await res.text();
+  } catch (e) {
+    if (!signal.aborted) throw e;
+    throw new Error(`runpod gave no answer within ${ms} ms; a job sent `
+      + "may still run and be charged");
+  }
   if (res.status === 401 || res.status === 403) {
     throw new Error("runpod did not accept the key");
   }
@@ -57,13 +70,13 @@ const MAX_FAILED_READS = 5;
 async function finished(d: RunpodShotDeps, id: string): Promise<Status> {
   const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
   const base = `${BASE}/${d.endpointId}`;
-  const cancel = () => call(d, "POST", `${base}/cancel/${id}`)
+  const cancel = () => runpodCall(d, "POST", `${base}/cancel/${id}`)
     .catch(() => undefined);
   let spent = 0, gap = 1000, failed = 0;
   for (;;) {
     let s: Status = {};
     try {
-      s = await call(d, "GET", `${base}/status/${id}`);
+      s = await runpodCall(d, "GET", `${base}/status/${id}`);
       failed = 0;
     } catch (e) {
       // The job runs on (and is charged) while a read fails: ask again,
@@ -106,7 +119,7 @@ export function modelJob(job: object) {
 
 async function submit(d: RunpodShotDeps, input: object): Promise<Out[]> {
   const base = `${BASE}/${d.endpointId}`;
-  const sub = await call(d, "POST", `${base}/run`, { input, policy: {
+  const sub = await runpodCall(d, "POST", `${base}/run`, { input, policy: {
     executionTimeout: 900_000, ttl: 1_800_000 } });
   const s = await finished(d, String(sub.id));
   if (s.status !== "COMPLETED" || !s.output?.ok) {

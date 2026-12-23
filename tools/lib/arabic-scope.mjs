@@ -99,8 +99,6 @@ export const RULES = [
   G('tools/lib/site-legal.mjs', 'the labels beside a legal text go '
     + 'through the page gate on every order (legalLines, legalRow)'),
   S('tools/lib/cards-expand-standin.mjs', 'rehearsal stand-in, no client'),
-  S('tools/lib/site-standins-testkit.mjs',
-    'filler of the rehearsal stand-ins, no client'),
   I('org/visual-evidence.json',
     'rival page titles quoted as evidence; no client sees it'),
   S('tools/live/web-b-reach/order.mjs', 'a made-up client in a live run'),
@@ -153,7 +151,6 @@ export const RULES = [
   M('tools/lib/site-owner-facts.mjs',
     'compliance-claim words looked for on a built page; never shown'),
   S('tools/social-order-scenario.mjs', 'a scenario script'),
-  S('tools/social-language-review.test.mjs', 'planted stray words'),
   M(['tools/lib/social-languages.mjs', 'tools/social-asked.test.mjs'],
     'words a client asks a language with; never shown'),
   S('tools/lib/social-order-next-cases.mjs', 'stand-in cases of a test'),
@@ -266,7 +263,33 @@ export const RULES = [
     'Arabic-Indic digits the number scrub reads and writes; no words'),
   S('packages/site-runtime/src/fx/webcam-grid/page-entry.ts',
     'lab page for our own browser test; never sent to a client'),
+  // W-ROUND2: files that came to hold Arabic since, one reason each
+  G('tools/lib/social-safe.mjs', 'the invitation of a mended piece; the '
+    + 'gate reads it with the piece before it is kept (social-order-keep)'),
+  M(['packages/contract/src/marketing-agent-words.ts',
+    'tools/lib/brand-rules.mjs', 'tools/lib/social-claims.mjs',
+    'tools/lib/social-piece-faults.mjs', 'tools/lib/people-age.mjs',
+    'tools/lib/picture-again.mjs', 'tools/lib/web-guide.mjs',
+    'packages/marketing/src/marketing/services/lesson-match.ts'],
+  'words the checks look for; never shown'),
+  M(['packages/contract/src/marketing-dossier-words.ts',
+    'tools/lib/client-wording.mjs', 'tools/lib/site-build/blocks/story.mjs',
+    'tools/lib/site-build/pages/about.mjs',
+    'tools/lib/site-build/stage-scenes.mjs'],
+  'the Arabic question mark that ends a sentence; never shown'),
+  M(['tools/lib/site-build/blocks/figures.mjs',
+    'tools/lib/web-runtime/section/stats.ts'],
+  'Arabic-Indic digits and signs, read and written; no words'),
+  M('packages/site-deploy/src/form.ts',
+    'a comment naming the Arabic ending of a domain'),
+  F('packages/ui-motion/src/pieces-b.ts',
+    'the Arabic comma that parts a list of figures; no words'),
+  S('tools/lib/site-standins-rich.mjs',
+    'filler of a rehearsal; the paid writer writes the true words'),
+  S('tools/live/web-sections/kit.mjs',
+    'made-up pages of the section tests and the live proof'),
 ];
+
 
 /** The rule that covers a repository path, or undefined. */
 export const ruleOf = (file) => RULES.find((r) => [r.at].flat().some(

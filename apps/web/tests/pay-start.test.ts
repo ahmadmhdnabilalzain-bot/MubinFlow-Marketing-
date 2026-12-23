@@ -52,7 +52,10 @@ describe("starting with payments on", () => {
   it("opens no sign-up world on the stand-in provider", async () => {
     for (const [k, v] of Object.entries(bad)) vi.stubEnv(k, v);
     const { signupWorld } = await import("../src/server/signup");
-    await expect(signupWorld()).rejects.toThrow(/payment keys/);
+    for (const other of ["scripted", "none"]) {
+      h.provider = other;
+      await expect(signupWorld()).rejects.toThrow(/payment keys/);
+    }
     h.provider = "stripe";
     await expect(signupWorld()).resolves.toBeTruthy();
   });

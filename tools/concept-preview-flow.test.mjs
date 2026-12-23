@@ -172,20 +172,18 @@ async () => {
   assert.equal(startedBeforeFirstEnd(k), 1, k.events.join());
 });
 
-test('speed: the spend rule counts every concept together and stops '
-  + 'the run', async () => {
+test('speed: no spend figure stops the run: every concept is '
+  + 'judged', async () => {
   const f = await filed('previews-spend');
   const k = slow(f.ids, 30);
   const pv = await realMake(f, k, { limits: { maxCostMicros: 500_000 } });
   assert.equal(pv.code, 0, pv.out);
-  // No concept alone costs 0.5; the five together do.
-  assert.ok(k.seen.floor < 5, `${k.seen.floor} judged`);
+  assert.equal(k.seen.floor, 5, `${k.seen.floor} judged`);
   const order = read(f.w.file);
   const rec = order.records.findLast((r) => r.artifact === 'concept-preview');
   const rows = read(rec.files[0]).body.previews;
   assert.equal(rows.length, 5);
-  assert.ok(rows.some((r) => r.outcome === 'held' && r.reasons.some((x) =>
-    /spend rule/.test(x))));
+  assert.ok(!rows.some((r) => r.outcome === 'held'));
 });
 
 const bodyOf = (file) => read(read(file).records.findLast((r) =>

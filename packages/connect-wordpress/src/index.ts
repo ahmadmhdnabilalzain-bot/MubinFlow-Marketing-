@@ -38,6 +38,15 @@ export function createWordPressConnector(o: WordPressOptions) {
   type In = object | null | undefined;
   const on = <T>(f: (c: Ctx, client: string, i: In) => T) =>
     (client: string, input?: In) => f(ctx, client, input);
+  // One writing run for a client at a time, so two never interleave.
+  const turns = new Map<string, Promise<unknown>>();
+  const inTurn = <T>(f: (c: Ctx, client: string, i: In) => Promise<T>) =>
+    (client: string, input?: In) => {
+      const run = (turns.get(client) ?? Promise.resolve())
+        .then(() => f(ctx, client, input));
+      turns.set(client, run.catch(() => undefined));
+      return run;
+    };
   return marketingGuard({
     /** Free first: who are we, and what does the site offer? */
     siteCheck: on(read.siteCheck),
@@ -58,7 +67,7 @@ export function createWordPressConnector(o: WordPressOptions) {
       return marketingOk({ set: { ...s, approval: { by,
         at: await stamp(ctx), digest: d } } });
     },
-    applyChanges: on(apply), rollbackChanges: on(rollback),
+    applyChanges: inTurn(apply), rollbackChanges: inTurn(rollback),
   }, "invalid-input");
 }
 

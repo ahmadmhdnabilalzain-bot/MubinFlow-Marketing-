@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { decodeEntities } from './html-entities.mjs';
+import { altsInPlace } from './web-img.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -75,8 +76,10 @@ export function langAt(html, at) {
  * reported as `broken`. */
 export function parseMounts(html) {
   const out = [];
-  const re = /<([a-z][a-z0-9]*)\b[^>]*\sdata-mf-block\s*=[^>]*>/gi;
+  // a quoted value may hold ">": the tag ends at the first one outside
+  const re = /<([a-z][a-z0-9]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
   for (let m = re.exec(html); m; m = re.exec(html)) {
+    if (!/\sdata-mf-block\s*=/i.test(m[0])) continue;
     const tag = m[1].toLowerCase();
     const c = closeOf(html, m.index, tag);
     const id = attr(m[0], 'data-mf-block');
@@ -89,9 +92,8 @@ export function parseMounts(html) {
 }
 
 /** The text of a mount's fallback with tags removed. */
-export const plainOf = (inner) => decodeEntities(inner
-  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
-  .replace(/<img\b[^>]*\balt="([^"]+)"[^>]*>/gi, ' $1 ')
+export const plainOf = (inner) => decodeEntities(altsInPlace(inner
+  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ''))
   .replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 const PLACE = /^\/(models|media)\//;

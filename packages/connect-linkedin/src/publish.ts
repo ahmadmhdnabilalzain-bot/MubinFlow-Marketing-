@@ -9,7 +9,7 @@ import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { isPost, send, type Ans } from "./api";
 import * as up from "./assets";
 import type { LiCtx } from "./ctx";
-import { sendOnce, type Steps } from "./ledger";
+import { sendOnce, unknownOutcome, type Steps } from "./ledger";
 import { kindOfFile } from "./media";
 import { little, type Extra } from "./plan";
 import type { Session } from "./session";
@@ -21,17 +21,18 @@ type Content = Record<string, unknown> | undefined;
 
 async function create(ctx: LiCtx, client: string, s: Session,
   p: MarketingPost, x: Extra, content: Content, st: Steps): Ans<Done> {
-  const r = await sendOnce(st, "post", () => send(ctx, client, s.token, {
-    method: "POST",
-    path: "posts", json: { author: s.org, commentary: little(p.words!),
-      visibility: "PUBLIC", distribution: { feedDistribution:
-        "MAIN_FEED", targetEntities: [], thirdPartyDistributionChannels:
-        [] }, ...(content ? { content } : {}), lifecycleState:
-        "PUBLISHED", isReshareDisabledByAuthor: x.noReshare } }));
+  const r = await sendOnce(st, "post", async () => {
+    const a = await send(ctx, client, s.token, { method: "POST",
+      path: "posts", json: { author: s.org, commentary: little(p.words!),
+        visibility: "PUBLIC", distribution: { feedDistribution:
+          "MAIN_FEED", targetEntities: [], thirdPartyDistributionChannels:
+          [] }, ...(content ? { content } : {}), lifecycleState:
+          "PUBLISHED", isReshareDisabledByAuthor: x.noReshare } });
+    // Accepted with no usable name: it may be up, so the note stays.
+    return a.ok && !isPost(a.headers["x-restli-id"]) ? unknownOutcome() : a;
+  });
   if (!r.ok) return r;
-  const id = r.headers["x-restli-id"];
-  if (!isPost(id)) return marketingRefuse("platform-error", "LinkedIn "
-    + "gave no usable post identifier");
+  const id = r.headers["x-restli-id"]!;
   return marketingOk({ platformPostId: id, status: "published" as const });
 }
 

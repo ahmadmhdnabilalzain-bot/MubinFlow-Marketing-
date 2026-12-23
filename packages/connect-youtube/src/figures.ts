@@ -77,7 +77,7 @@ export async function totals(ctx: YtCtx, client: string, token: string,
 async function uploadIds(ctx: YtCtx, client: string, token: string,
   s: Session, max: number): Ans<{ ids: string[]; more: boolean }> {
   const ids: string[] = [];
-  let page: string | undefined;
+  let page: string | undefined, cut = false;
   for (let i = 0; i < 4 && ids.length < max; i++) {
     const r = await send(ctx, who(client), token, { method: "GET",
       url: `${HOST.data}/playlistItems`, query: { part: "snippet",
@@ -86,11 +86,12 @@ async function uploadIds(ctx: YtCtx, client: string, token: string,
     if (!r.ok) return r;
     for (const it of (r.json.items ?? []) as Json[]) {
       const v = it.snippet?.resourceId?.videoId;
-      if (isId(v) && ids.length < max) ids.push(v);
+      if (!isId(v)) continue;
+      if (ids.length < max) ids.push(v); else cut = true;
     }
     page = isCursor(r.json.nextPageToken) ? r.json.nextPageToken
       : undefined;
-    if (!page) return marketingOk({ ids, more: false });
+    if (!page) return marketingOk({ ids, more: cut });
   }
   return marketingOk({ ids, more: true });
 }

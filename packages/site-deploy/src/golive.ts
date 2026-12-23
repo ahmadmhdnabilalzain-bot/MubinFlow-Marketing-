@@ -11,6 +11,7 @@ import { type DeployOptions, type HostRef, withHost } from "./credential";
 import { type Http, text } from "./http";
 import { type BuildFolder, writeBuild } from "./build-folder";
 import { formActions, formServerFaults } from "./form-server";
+import { type BackupConfirm, hostBackupGate } from "./host-backup";
 import { checkRelease, fingerprintOf, type ReleaseRecord } from "./release";
 
 // "seo-geo" is the owner's SEO and GEO blacklist as gates (4tc): the
@@ -66,6 +67,9 @@ export type GoLiveInput = {
   record: BackupRecord; release: ReleaseRecord | undefined;
   preLaunch: PreLaunch; stagingProved: boolean; smoke: Smoke;
   now: number;
+  /** People's confirmations of the host's own backup, needed when the
+   * publish overwrites files the restore point could not copy. */
+  hostBackups?: BackupConfirm[];
   /** Where the site's server part answers before the switch; needed
    * when the build has a form. */
   formServer?: string;
@@ -112,7 +116,7 @@ export function freeChecks(i: GoLiveInput): Answer {
     return refuse("rehearsal-invalid", "the restore rehearsal is void",
       "retry");
   }
-  return ok({});
+  return hostBackupGate(i);
 }
 
 async function watchLive(i: GoLiveInput, http: Http): Promise<string[]> {

@@ -112,7 +112,7 @@ describe("a client's film of 600 MiB on the local disk", () => {
           size, ttlSeconds: 600 });
         if (!a.ok) throw new Error(a.message);
         const token = a.url.split("/").pop()!;
-        expect(await files.receiveUpload(token, createReadStream(path)))
+        expect(await files.receiveUpload(token, createReadStream(path), C))
           .toMatchObject({ ok: true });
         return a.upload;
       };

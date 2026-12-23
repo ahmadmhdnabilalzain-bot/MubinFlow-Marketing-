@@ -41,9 +41,12 @@ export function loadBriefs(dir = PRIVATE) {
   return JSON.parse(fs.readFileSync(f, "utf8"));
 }
 
-/** Writes lab/door-ab/gated.json: per service the rules named only and
+export const GATED_FILE = "lab/door-ab/gated.json";
+
+/** Writes `file` (lab/door-ab/gated.json): per service the rules named only and
  * how each is enforced, and what the lean door leaves out. */
-export function writeGated(root = REPO) {
+export function writeGated(root = REPO,
+  file = path.join(root, GATED_FILE)) {
   const out = { note: "Rules a code gate enforces (checkOutput and the "
     + "gates it calls) are named in one line in the lean door instead of "
     + "carried whole (LEDGER 4vh). `leftOut` is what it does not carry.",
@@ -52,9 +55,8 @@ export function writeGated(root = REPO) {
     out.services[s] = { gated: gatedOf([s], root),
       leftOut: leftOutOf([s], root) };
   }
-  const f = path.join(root, "lab", "door-ab", "gated.json");
-  fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, `${JSON.stringify(out, null, 1)}\n`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
   return out;
 }
 

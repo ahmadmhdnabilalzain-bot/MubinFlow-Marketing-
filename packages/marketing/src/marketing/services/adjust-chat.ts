@@ -5,6 +5,7 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
+import { marketingUnread } from "./common";
 import {
   MARKETING_ROUNDS_TEXT, marketingClientBoth, marketingRoundLine,
   type MarketingAdjustChat,
@@ -133,6 +134,9 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     const left = await marketingRoundsLeft(store, client, job,
       d.rounds ?? MARKETING_ADJUSTMENT_ROUNDS);
     const had = await store.get(client, "adjust-chat", job);
+    if (marketingUnread(had)) {
+      return marketingRefuse("store-failed", "the chat cannot be read");
+    }
     const base: MarketingAdjustChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
     const st: MarketingAdjustChat = { ...base,

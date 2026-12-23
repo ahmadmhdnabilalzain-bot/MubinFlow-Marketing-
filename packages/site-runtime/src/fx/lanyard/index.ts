@@ -4,6 +4,7 @@
 // gets one posed badge image and no loop. Arrow keys push the badge, so
 // the effect needs no pointer.
 import type { Env } from "../../capabilities";
+import { watchSize } from "../../interact/resize";
 import { badgeFace, badgeTransform, fitView, ropePath, stillImage,
   type BadgeText, type View } from "./badge";
 import { wireBadge } from "./wire";
@@ -64,18 +65,9 @@ function liveDom(host: HTMLElement, want: LanyardWant, view: View,
   return { svg, path, badge };
 }
 
-/** Mount the badge in `host`; the host must have a height. */
-export async function mountLanyard(host: HTMLElement, want: LanyardWant,
-  env: Env): Promise<Mounted> {
-  const plan = planLanyard(env, want);
-  const w = host.clientWidth || 600, h = host.clientHeight || 700;
-  host.style.position ||= "relative";
-  const still = (reason: string): Mounted => {
-    host.innerHTML = stillImage(want.text, w, h, plan.rig.length,
-      plan.rig.badgeHalf);
-    return { form: "still", reason, destroy: () => { host.innerHTML = ""; } };
-  };
-  if (plan.form === "still") return still(plan.reason);
+// One hanging for one size of host.
+function hang(host: HTMLElement, want: LanyardWant, plan: LanyardPlan) {
+  const { w, h } = sizeOf(host);
   const view = fitView(w, h, plan.rig.length, plan.rig.badgeHalf);
   const rig = createRig({ ...plan.rig, bounds: w / 2 / view.scale });
   const dom = liveDom(host, want, view, plan.rig);
@@ -98,8 +90,39 @@ export async function mountLanyard(host: HTMLElement, want: LanyardWant,
     raf = requestAnimationFrame(frame);
   };
   rig.nudge(1.5); wake();
-  return { form: "live", rig, destroy() {
+  return { rig, badge: dom.badge, destroy() {
     cancelAnimationFrame(raf); unwire(); rig.dispose();
     host.innerHTML = "";
   } };
+}
+
+const sizeOf = (host: HTMLElement) =>
+  ({ w: host.clientWidth || 600, h: host.clientHeight || 700 });
+
+/** Mount the badge in `host`; the host must have a height. */
+export async function mountLanyard(host: HTMLElement, want: LanyardWant,
+  env: Env): Promise<Mounted> {
+  const plan = planLanyard(env, want);
+  host.style.position ||= "relative";
+  if (plan.form === "still") {
+    const pose = () => {
+      const { w, h } = sizeOf(host);
+      host.innerHTML = stillImage(want.text, w, h, plan.rig.length,
+        plan.rig.badgeHalf);
+    };
+    pose();
+    const unwatch = watchSize(host, pose);
+    return { form: "still", reason: plan.reason,
+      destroy: () => { unwatch(); host.innerHTML = ""; } };
+  }
+  let live = hang(host, want, plan);
+  // the view is worked out from the size: a new size hangs it again
+  const unwatch = watchSize(host, () => {
+    const held = host.contains(host.ownerDocument.activeElement);
+    live.destroy();
+    live = hang(host, want, plan);
+    if (held) live.badge.focus({ preventScroll: true });
+  });
+  return { form: "live", get rig() { return live.rig; },
+    destroy() { unwatch(); live.destroy(); } };
 }

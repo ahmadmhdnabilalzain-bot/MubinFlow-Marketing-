@@ -2,12 +2,15 @@
 //   stills|draft|final --out <folder> [--times 0,1.5] [--fps 60]
 //   [--samples 4|auto] [--workers 3]
 import { parseArgs } from 'node:util';
+import { registerKitSynth } from '../sound/synth';
 import { renderScene } from './job';
 import type { SceneMode } from './types';
 
 const MODES = ['stills', 'draft', 'final'];
 
 async function main(): Promise<void> {
+  // Events named in cues.json are made by the studio's sound kit.
+  registerKitSynth();
   const { values, positionals } = parseArgs({ allowPositionals: true,
     options: { mode: { type: 'string' }, out: { type: 'string' },
       times: { type: 'string' }, fps: { type: 'string' },

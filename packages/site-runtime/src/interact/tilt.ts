@@ -5,6 +5,7 @@
 import type { Env } from "../capabilities";
 import { frameLoop, makeBudget } from "./budget";
 import { damp, tiltAngles, type Vec } from "./math";
+import { watchMotion } from "./motion";
 
 export interface TiltOptions { max?: number; perspective?: number }
 export interface Tilt { dispose: () => void; slow: () => boolean }
@@ -17,9 +18,10 @@ export function mountTilt(el: HTMLElement, env: Env,
   if (!tiltWanted(env)) return null;
   const max = o.max ?? 8, persp = o.perspective ?? 800;
   const goal: Vec = { x: 0, y: 0 }, now: Vec = { x: 0, y: 0 };
-  let hover = false, slow = false;
+  let hover = false, slow = false, calm = false;
   el.style.willChange = "transform";
   const loop = frameLoop((_, dt) => {
+    if (calm) return false;
     now.x = damp(now.x, goal.x, dt, 60);
     now.y = damp(now.y, goal.y, dt, 60);
     el.style.transform = `perspective(${persp}px) ` +
@@ -27,7 +29,7 @@ export function mountTilt(el: HTMLElement, env: Env,
     return hover || Math.abs(now.x) + Math.abs(now.y) > 0.02;
   }, makeBudget(3), () => { slow = true; });
   const move = (e: PointerEvent) => {
-    if (slow || e.pointerType === "touch") return;
+    if (calm || slow || e.pointerType === "touch") return;
     hover = true;
     const r = el.getBoundingClientRect();
     const t = tiltAngles({ x: e.clientX, y: e.clientY }, r, max);
@@ -39,10 +41,16 @@ export function mountTilt(el: HTMLElement, env: Env,
   const leave = () => { hover = false; goal.x = 0; goal.y = 0; loop.wake(); };
   el.addEventListener("pointermove", move);
   el.addEventListener("pointerleave", leave);
+  const unwatch = watchMotion(el.ownerDocument?.defaultView, (on) => {
+    calm = on;
+    if (!on) return;
+    hover = false; goal.x = 0; goal.y = 0; now.x = 0; now.y = 0;
+    el.style.transform = ""; el.style.removeProperty("--tilt-x");
+  });
   return {
     slow: () => slow,
     dispose() {
-      loop();
+      loop(); unwatch();
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
       el.style.transform = "";

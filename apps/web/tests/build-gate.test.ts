@@ -70,7 +70,7 @@ describe("the app's own copy of the build (4qh, review)", () => {
     put({ ownerPick: { card: { id: "card-1", picture: "sha256:0",
       pictureFile: picture } }, buildMatch: [{ version: 1,
       build: { sha256: "sha256:compared" } }] });
-    await buildGate(kit([]), "c-1", "J-1", 1);
+    expect(await buildGate(kit([]), "c-1", "J-1", 1)).toBe(HELD);
     delete process.env["MARKETING_BUILDS_DIR"];
     expect(String(log.mock.calls[0]?.[0])).toMatch(/delivered copy/);
   });

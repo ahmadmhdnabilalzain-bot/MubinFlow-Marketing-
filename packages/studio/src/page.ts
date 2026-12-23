@@ -1,5 +1,6 @@
 // The page the renderer loads: shell, fonts, data and the bundled
 // runtime. Everything is a local file; nothing is fetched.
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -16,10 +17,15 @@ export async function bundleRuntime(): Promise<string> {
   return r.outputFiles[0]?.text ?? '';
 }
 
-/** The staged name of a font: its whole path, so that two files called
- * alike in different folders stay two files. */
-export const stagedFont = (file: string): string =>
-  file.replace(/[^\w.-]+/g, '_').slice(-200);
+/** The staged name of a font: a readable part and a mark of the whole
+ * path, so that files of any script and any folder stay apart. */
+export const stagedFont = (file: string): string => {
+  const ext = path.extname(file).replace(/[^\w.]+/g, '');
+  const stem = path.basename(file, path.extname(file))
+    .replace(/[^\w.-]+/g, '_').slice(-80);
+  const mark = createHash('sha256').update(file).digest('hex').slice(0, 16);
+  return `${stem}-${mark}${ext}`;
+};
 
 export function pageHtml(pre: Prepared, script: string): string {
   const c = pre.composition;

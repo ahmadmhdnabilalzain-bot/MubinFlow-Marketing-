@@ -1162,5 +1162,15 @@
    "tools/secret-scan.test.mjs"
   ],
   "why": "public stays (4af); the scan holds secrets out of the files"
+ },
+ {
+  "id": "4zz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/image-effects/tests/round2-spend.test.ts",
+   "packages/scene-kit/tests/round2-spend.test.ts"
+  ],
+  "why": "both runs go past a dollar already spent and print the total"
  }
 ]

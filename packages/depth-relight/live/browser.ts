@@ -51,14 +51,59 @@ string {
   return canvas!.toDataURL(type, 0.92);
 }
 
-function noGl(): { mode: string } {
-  const c = document.createElement("canvas");
-  const real = c.getContext.bind(c) as (t: string, o?: unknown) => unknown;
-  (c as unknown as { getContext: unknown }).getContext =
-    (t: string, o?: unknown) => (t === "webgl2" ? null : real(t, o));
-  const r = mountRelight(c, raster(new Array(16).fill(0.5), 2, 2),
+/** The next WebGL2 contexts asked for, kept to take away, or refused. */
+const made: WebGL2RenderingContext[] = [];
+function watchGl(refuse: boolean): () => void {
+  const proto = HTMLCanvasElement.prototype;
+  const real = proto.getContext;
+  proto.getContext = function (this: HTMLCanvasElement, t: string,
+    ...a: unknown[]) {
+    if (t === "webgl2" && refuse) return null;
+    const c = (real as (...x: unknown[]) => unknown).call(this, t, ...a);
+    if (t === "webgl2" && c) made.push(c as WebGL2RenderingContext);
+    return c;
+  } as never;
+  return () => { proto.getContext = real; };
+}
+
+const small = () => mountSmall(document.createElement("canvas"));
+const mountSmall = (c: HTMLCanvasElement) =>
+  mountRelight(c, raster(new Array(16).fill(0.5), 2, 2),
     depthOf([0, 1, 0, 1], 2, 2), { lights: [] });
+
+function noGl(): { mode: string } {
+  const back = watchGl(true);
+  const r = small();
+  back();
   return { mode: r.mode };
+}
+
+const tick = () => new Promise((r) => setTimeout(r, 150));
+
+/** A styled canvas through a narrower box, then a lost context. */
+async function follow(w: number, h: number) {
+  const c = document.createElement("canvas");
+  c.style.cssText = "width:192px;height:128px";
+  document.body.appendChild(c);
+  const back = watchGl(false);
+  made.length = 0;
+  const r = mountRelight(c, raster(new Array(w * h * 4).fill(0.5), w, h),
+    depthOf(new Array(w * h).fill(0), w, h), { lights: [] });
+  back();
+  const wide = c.width;
+  c.style.cssText = "width:24px;height:16px";
+  await tick();
+  const narrow = c.width;
+  c.style.cssText = "width:192px;height:128px";
+  await tick();
+  const again = c.width;
+  made[0]!.getExtension("WEBGL_lose_context")!.loseContext();
+  await tick();
+  const alpha = c.getContext("2d")!.getImageData(0, 0, 1, 1).data[3];
+  const out = { wide, narrow, again, mode: r.mode, alpha,
+    kept: c.isConnected, pixels: c.width };
+  c.remove();
+  return out;
 }
 
 /** Real pointer events on the canvas move the picture. */
@@ -80,4 +125,5 @@ async function track(p: number[], d: number[], lights: Light[],
   return diff / before.length;
 }
 
-Object.assign(globalThis, { LIVE: { frame, open, shot, noGl, track, pixels } });
+Object.assign(globalThis, { LIVE: { frame, open, shot, noGl, track, pixels,
+  follow } });

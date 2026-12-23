@@ -2,7 +2,8 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // Judges one of our real-time scenes beside the HorizonX scene it is
 // meant to match (LEDGER 4oa, 4nh, 4nt): the floor's pair judge for live
 // effects (marketingEffectPairJudge), blind, in a random order, seat
-// Claude (org/runtime.json), metered with no cap (4nd, 4of). Ours are
+// Claude (org/runtime.json), metered with no cap (4nd, 4of): no cap
+// file is written, so nothing here can stop a call. Ours are
 // four stills of the scene over two seconds; theirs four frames of the
 // card clip held in the references clone. The verdict goes to
 // lab/w-gap-props/scene-verdicts/<id>--r<round>.json.
@@ -22,7 +23,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 const DIR = path.join(ROOT, 'lab', 'w-gap-props');
 const JOB = 'INT-scenes-judge';
-const CAP_USD = 1000;
 const TIMES = [2.0, 2.6, 3.2, 3.8];
 
 /** The clip of a scene: the newest card, else the hero preview. */
@@ -58,8 +58,6 @@ export async function main(argv) {
   await ensureReferences({ pack: ['creative-director'] });
   process.env.MF_JOBS_ROOT ??= path.join(DIR, 'jobs');
   const usage = await import('./lib/usage.mjs');
-  const jd = usage.jobDir(process.env.MF_JOBS_ROOT, JOB);
-  if (usage.readCap(jd) === null) usage.writeCap(jd, CAP_USD);
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
   const { buildSystem } = await import('./media-review.mjs');
   const fl = await import('./lib/floor-run.mjs');
