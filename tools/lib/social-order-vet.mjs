@@ -9,6 +9,7 @@ import {
 } from '../../packages/engine/src/marketing/ad-script.ts';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
 import { assertApproved } from './social-script-approval.mjs';
+import { assertWritten } from './social-writer-seat.mjs';
 
 export function vettingDoors(k) {
   const {
@@ -50,6 +51,7 @@ export function vettingDoors(k) {
     brief: { ...await briefOf(c, o), order: o } });
   // the one door to a video's voice and film
   const filmOf = async (c, o, id, w, plate) => {
+    assertWritten(id, w);
     assertApproved(dir(c, o), id, w);
     return makeFilm({ w, id, mp: motion, plate: plate
       ?? platePng(c, o, id), dir: dir(c, o), gen: gen(c, o),

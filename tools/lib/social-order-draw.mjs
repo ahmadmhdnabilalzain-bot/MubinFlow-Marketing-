@@ -19,6 +19,7 @@ import { ownScenes } from './social-own-scene.mjs';
 import { screened, sameDesign } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { assertApproved } from './social-script-approval.mjs';
+import { assertWritten } from './social-writer-seat.mjs';
 
 export function drawingDoors(k) {
   const {
@@ -79,6 +80,7 @@ export function drawingDoors(k) {
         (a) => withPiece(w, () => lay({ c, o, ...a })) } : {}) }) });
   // a video's picture is paid for only once its script is approved
   const asked = (make) => async (c, o, id, w, ...rest) => {
+    assertWritten(id, w);
     assertApproved(dir(c, o), id, w);
     return make(c, o, id, w, ...rest);
   };

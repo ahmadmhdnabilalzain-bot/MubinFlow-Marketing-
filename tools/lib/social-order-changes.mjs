@@ -70,6 +70,8 @@ export function changeDoors(k) {
     // the accepted cover line stands word for word
     const line = cover || old.design?.copy?.en?.headline;
     if (line && w.design?.copy?.en) w.design.copy.en.headline = line;
+    // a cover line the lead typed is not the writer's
+    if (cover && cover !== old.design?.copy?.en?.headline) w.seat = 'lead';
     return { w: only.length ? mended(old, w, only) : w };
   };
   return { rewritten, reviewed };
