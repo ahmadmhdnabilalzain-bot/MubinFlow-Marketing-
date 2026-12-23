@@ -325,9 +325,6 @@
  "packages/host-prod/tests/client-profile.test.ts": [
   "source-search:69256380ce"
  ],
- "packages/host-prod/tests/vendor-gate.test.ts": [
-  "source-search:e060df9a33"
- ],
  "packages/ig-study/tests/dossier.test.ts": [
   "loop-only:ef9c564706",
   "every:ef7fcc4e5c"
@@ -792,6 +789,9 @@
  "packages/site-shaders/tests/fix4.test.ts": [
   "loop-only:b37bbd2dc5"
  ],
+ "packages/site-shaders/tests/pause.browser.test.ts": [
+  "loop-only:7bbdbbaec1"
+ ],
  "packages/social-chain/tests/chain.test.ts": [
   "every:2188b3adc9",
   "loop-only:468bd0c854",
@@ -1030,6 +1030,12 @@
  ],
  "tools/actions-sites.test.mjs": [
   "loop-only:7fa27cbfbf"
+ ],
+ "tools/app-look-apply.test.mjs": [
+  "every:aab3363cf9"
+ ],
+ "tools/app-look.test.mjs": [
+  "source-search:bef079a894"
  ],
  "tools/arabic-gate-scope.test.mjs": [
   "source-search:daafb6d5eb",
@@ -1421,9 +1427,6 @@
  ],
  "tools/site-brief-faults.test.mjs": [
   "every:df038d3801"
- ],
- "tools/site-build-rounds.test.mjs": [
-  "every:d2c5d6cb9c"
  ],
  "tools/site-build-story-pages.test.mjs": [
   "loop-only:a39a7c75f9"
