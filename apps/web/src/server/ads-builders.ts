@@ -9,9 +9,9 @@ type Doors = { adsDoorsOf(h: unknown): Promise<
   { ports: { writers: object } }> };
 
 export async function adsBuilders(): Promise<Set<string>> {
-  const prod = (await kit()).prod;
-  if (!prod) return new Set();
   try {
+    const prod = (await kit()).prod;
+    if (!prod) return new Set();
     const m = await loadServer<Doors>(DOORS);
     return new Set(Object.keys((await m.adsDoorsOf(prod)).ports.writers));
   } catch { return new Set(); }

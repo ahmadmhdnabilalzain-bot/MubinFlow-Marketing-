@@ -4,6 +4,8 @@ import { kit } from "./host";
 
 export async function signInOff(platforms: readonly string[]):
 Promise<Set<string>> {
-  const { connect } = await kit();
-  return new Set(platforms.filter((p) => connect.why(p) !== null));
+  try {
+    const { connect } = await kit();
+    return new Set(platforms.filter((p) => connect.why(p) !== null));
+  } catch { return new Set(); } // no host to ask: nothing is marked
 }
