@@ -54,7 +54,16 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
       - run: pnpm install --frozen-lockfile
+      # the road renders a real picture and a real film on its way
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Point the studio at that Chromium
+        run: |
+          echo "MARKETING_STUDIO_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - run: pnpm --filter @payroll/marketing-studio assets
       - run: npm run test:core
   studio-tests:
     # the rendered studio suites run on the real media; a media or
