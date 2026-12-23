@@ -1,6 +1,7 @@
 // Checks a backup log against recovery targets: freshness (RPO), restore
 // test age, and measured restore time (RTO). See library/g12/.
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 const HOUR = 3600000;
 const DAY = 24 * HOUR;
@@ -38,7 +39,7 @@ export function restoreCheck({ now, backups, drills, rpoHours, rtoMinutes,
   return { ok: findings.length === 0, findings };
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1])) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const r = restoreCheck(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')));
   console.log(r.ok ? 'OK' : `FIX: ${r.findings.join('; ')}`);
 }

@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import { CAPABILITY_ASPECT, GAPS_DIR, SERVICES, fileProblems,
   rivalsOf, rowProblems } from './lib/rival-gaps.mjs';
+import { pathToFileURL } from 'node:url';
 
 export const PENDING_DIR = `${GAPS_DIR}/pending`;
 const GROUPS = [[/^web-[a-z0-9]+$/, 'website'],
@@ -124,7 +125,7 @@ function finish(plans, texts, pendingDir, gapsDir) {
   for (const p of plans) fs.rmSync(`${pendingDir}/${p.name}`);
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (process.argv.includes('--check')) {
     const waiting = pendingFiles();
     if (waiting.length) {

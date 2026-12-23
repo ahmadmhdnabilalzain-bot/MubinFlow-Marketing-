@@ -1,6 +1,7 @@
 // Stress test of agency cash over 12 months for named downside cases.
 // See library/l5/scenarios.md. Amounts in dirhams per month.
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 export function run(plan, sc) {
   const at = sc.atMonth ?? 1;
@@ -29,7 +30,7 @@ export function stress(plan) {
   return plan.scenarios.map((s) => run(plan, s));
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1])) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const plan = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   for (const r of stress(plan)) {
     console.log(`${r.name}: lowest ${r.low} in month ${r.lowMonth}, `

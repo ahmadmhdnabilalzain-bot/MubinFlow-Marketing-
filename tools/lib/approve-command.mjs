@@ -3,7 +3,8 @@
 // it, may send it back, consult or escalate, and every decision is filed
 // on the order. No person approves; a name on the command is refused.
 import fs from 'node:fs';
-import { decideOnOrder, seatNameProblems } from './approval-gate.mjs';
+import { decideOnOrder, documentMark, documentOf, seatNameProblems }
+  from './approval-gate.mjs';
 import { loadApprovals, matterOf } from './approvals.mjs';
 import { startProblems } from './step-loop.mjs';
 import { seatAsk } from './approval-seats.mjs';
@@ -16,8 +17,7 @@ const root = new URL('../../', import.meta.url).pathname;
 /** The text a seat is shown: the filed document of an artefact, or the
  * words given with `--about` for a decision. */
 function docText(order, subject, opts) {
-  const rec = [...(order.records ?? [])].reverse().find((r) =>
-    r.artifact === subject && r.files?.[0] && fs.existsSync(r.files[0]));
+  const rec = documentOf(order, subject);
   if (rec) return fs.readFileSync(rec.files[0], 'utf8');
   return String(opts.about ?? '');
 }
@@ -63,7 +63,8 @@ export async function approveCommand(file, subject, opts, deps) {
     look: (artifact) => orderLook(order, artifact) });
   const r = await decideOnOrder(order, subject, { root, matrix, ask,
     stopOnReturn: true, prior: priorOf(order, subject),
-    now: () => new Date().toISOString() });
+    now: () => new Date().toISOString(),
+    docMark: documentMark(order, subject) });
   if (matrix.decisions?.[subject]) {
     order.decisions = [...(order.decisions ?? []), { subject,
       status: r.status, by: r.by, about: String(opts.about) }];
