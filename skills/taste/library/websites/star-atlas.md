@@ -29,9 +29,10 @@ off-white ground.
 
 ## 2. Arrival
 
-Main site: dark ground, a sign-up card appears first (about 2 s on
-rec-055), then game film plays behind it with no click. The card covers
-the middle and has to be closed.
+Main site: dark ground, a sign-up card at about 2.4 s on rec-055, game
+film behind it from about 2.5 s with no click, the tagline typing in
+from 3.2 to 5.8 s (2.2 to 4.9 s on the phone, rec-070). The card covers
+the middle and has a close cross.
 
 Experience:
 - A flat pale page with the game's grey emblem and a thin loading line,
@@ -130,8 +131,9 @@ monospace for body, 11 to 14 px, faint over film. Words arrive from blur
 Flight: everything on the centre line or low left of centre, one small
 block at a time, very wide margins; logo top left, "Play now" top right,
 the chapter rail at left, counter and trailer link at the foot. Main site: a
-centred card, later moved to low left once the top bar arrives (about 54 s
-on rec-055), then boxed sections numbered 0001, 0002.
+centred card that moves left as the top bar drops in (about 54 s on
+rec-055); closing it (64.5 s) drops the wordmark and tagline to low left
+in about 0.6 s; then boxed sections numbered 0001, 0002.
 
 ## 9. Menu and moving about
 
@@ -181,7 +183,9 @@ faction's name and one line under the figure.
 ## 12. Play
 
 Scroll drives the flight and back; scrolling up replays a scene in reverse
-order. The rail gives a map and a count. The three "+" marks choose a
+order. The Galia page holds a film with the browser's own controls, four
+figures, three cards, five numbered first steps and six feature buttons.
+The rail gives a map and a count. The three "+" marks choose a
 faction. Dragging did not turn the view. Roadmap: scroll walks past
 pictures hung at depths; a four-item filter at the lower right (not used).
 A trailer plays in a small card.
@@ -233,7 +237,8 @@ positions" under a hiring call.
   the screen, titles centred, scene words low left of centre, the faction
   question moved above the figures, counter and trailer link kept.
 - Main site, phone: film behind a sign-up card that fills most of the
-  screen; burger menu with a plain list.
+  screen; the burger opens a dark list in about 0.2 s: Game (three
+  titles), Experience, News and info, Contact, Galactic Marketplace.
 - 60 frames a second on the phone size; the tablet recording is 60 too.
 
 ## 18. Speed
@@ -280,3 +285,29 @@ on inner pages.
 - A small client's site: a few drawn layers with parallax, a chapter rail,
   one action always in reach.
 - Use it as an idea to adapt, never a scene to copy.
+
+Scene captions seen, chapter by chapter: 1, "Depths of the universe",
+"Space technology of tomorrow", "What faction will you join"; 2, "A
+universe of opportunities", "Explore and conquer"; 4, the ship maker and
+"The crew quarters"; 5, "Player character customisation", "Decide the
+future and direction of Star Atlas".
+
+## Where this stands
+
+Second look by check-10, 2026-12-23, stopped by the lead. Not marked.
+
+| Recording | Sheets | Seen at own size |
+|---|---|---|
+| Main site 055 | 63 | 63 |
+| Experience 074 | 119 | 16 |
+| Phone 070, 094, 008, 012 | 48 | 0 (opened shrunk only) |
+
+- Also opened at one picture a second: 074 from 79 s to the end, 030, 015
+  and 025, all sheets.
+- Corrected: arrival and card timing, phone menu, Galia page, captions.
+- Still open: 074 sheets 017 to 119; the phone sheets at their own size;
+  sound.png of each; all 30-a-second close-ups (hovers, menu, rail,
+  loader, title reveal); whether the floating art page is the Gallery or
+  the Roadmap (its address was not seen); sound switch; drag and keys;
+  the count-up start value; frame rate on the phone.
+- Next: finish the sheets and close-ups, then one return visit.

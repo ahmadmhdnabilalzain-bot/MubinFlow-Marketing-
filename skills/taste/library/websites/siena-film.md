@@ -240,3 +240,23 @@ tiny labels, a gate before anything, a reel below 60 frames a second.
   stills, facts and real quotes with their sources.
 - A small client: full-width stills with a title table and one action.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Second look by check-10, 2026-12-23, stopped by the lead. Not marked.
+
+| Recording | Sheets | Seen (tools/sheets-seen.mjs) |
+|---|---|---|
+| Main walk 117 | 73 | 64; 065 to 073 to open again |
+| Phone 135 | 7 | 7 |
+
+- Also opened at one picture a second: 014, 039 and 049, all sheets; and
+  close-ups of Enter, menu, title roll, reel and one menu row.
+- Corrected: page list, arrival, reel and Work modes, menu and page-change
+  times, buttons table, phone and tablet.
+- Still open: the nine main-walk sheets and both sound.png; close-ups of
+  Explore, mode toggle, 404 digits, page change; drag; the trailer (never
+  played); sound switch; Cookie and Privacy pages; phone menu, About and
+  Contact on the phone; phone frame rate; the owner's words on a return
+  visit.
+- Next: open the sheets left, then one return visit for those points.

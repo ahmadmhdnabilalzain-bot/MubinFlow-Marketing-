@@ -231,3 +231,9 @@ captions and a raw error page at a wrong address.
 - A small client: the same with real photographs and CSS depth, ten
   screens, not seventy-five, and a contact at the end.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+check-10 did not begin its second look (stopped by the lead, 2026-12-23):
+no sheet of this site was opened. Not marked. Next: kept fetch, both walks
+sheet by sheet, close-ups, then the return visit.
