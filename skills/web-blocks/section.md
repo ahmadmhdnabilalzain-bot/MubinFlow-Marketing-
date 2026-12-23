@@ -284,6 +284,24 @@ full.
 Props (JSON):
 
 
+## depth-window
+
+A tall arched opening with a picture moving behind it at its own
+depth, and the words standing in front. Use when: one strong upright
+picture of a place should feel like a view into it. Not when: the
+picture is wide with its subject at the edges, or small.
+
+**Package:** `tools/web-runtime`, `depthWindow` (mount)
+**Needs:** picture
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The view and words stand still.
+**Right to left:** yes; The arch is on the right and the words lap
+over from the left.
+**No-script fallback:** The picture and its caption.
+
+Props (JSON):
+
+
 ## dial-select
 
 A round dial of names that turns the chosen one to the top mark while
@@ -372,6 +390,25 @@ are few items, or an item belongs to several groups.
 Props (JSON):
 
 
+## finish-picker
+
+Round swatches lit like beads under one large picture; choosing one
+turns the card over in depth to that finish. Use when: one product or
+surface comes in two to eight colours or materials and each was
+photographed. Not when: the finishes are not photographed: never tint
+one picture to stand for another.
+
+**Package:** `tools/web-runtime`, `finishPicker` (mount)
+**Needs:** picture
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The picture changes at once.
+**Right to left:** yes; Swatches start on the right and the card turns
+the other way.
+**No-script fallback:** Every finish with its name, in order.
+
+Props (JSON):
+
+
 ## flip-board
 
 A dark board whose rows turn over piece by piece, like a station
@@ -386,6 +423,40 @@ list is long, or prices are to be compared (use a price list).
 **Reduced motion:** The rows are shown, unmoved.
 **Right to left:** yes; Columns start on the right.
 **No-script fallback:** The table as written.
+
+Props (JSON):
+
+
+## floor-index
+
+A cut through a building: floors to choose and a lift car that rides
+the shaft to the chosen one. Use when: the business spreads over three
+or more floors (clinic, showroom, office tower) and the floors were
+filed. Not when: it is on one floor, or the floors are not known.
+
+**Package:** `tools/web-runtime`, `floorIndex` (mount)
+**Needs:** none
+**Budget:** 2600 bytes gzip
+**Reduced motion:** The car is at the floor at once.
+**Right to left:** yes; The shaft stands on the right.
+**No-script fallback:** The list of floors with what is on each.
+
+Props (JSON):
+
+
+## fold-panels
+
+Three panels folded like a printed leaflet that open out on their
+hinges when reached. Use when: exactly three parts read as one piece:
+before, during and after a visit; or a short brochure. Not when: there
+are not three parts, or a part is much longer than the rest.
+
+**Package:** `tools/web-runtime`, `foldPanels` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The leaflet lies open.
+**Right to left:** yes; The panels read and fold from the right.
+**No-script fallback:** The three parts one after another.
 
 Props (JSON):
 
@@ -446,23 +517,6 @@ the right.
 Props (JSON):
 
 
-## lightbox-flight
-
-An uneven mosaic of pictures; a pressed picture flies out of its place
-to fill a dark room, with arrows, keys and swipe. Use when: the client
-has five or more real photographs worth looking at closely. Not when:
-there are only one or two pictures, or they are low resolution.
-
-**Package:** `tools/web-runtime`, `lightboxFlight` (mount)
-**Needs:** picture
-**Budget:** 3000 bytes gzip
-**Reduced motion:** The large view appears at once.
-**Right to left:** yes; Arrows and swipe directions mirror.
-**No-script fallback:** The pictures and captions in order.
-
-Props (JSON):
-
-
 ## loupe-glass
 
 A round glass over a picture that magnifies what is under it, moved by
@@ -512,6 +566,24 @@ be read carefully.
 **Reduced motion:** The ring is turned without movement.
 **Right to left:** yes; The order runs the mirrored way round.
 **No-script fallback:** The pictures in order.
+
+Props (JSON):
+
+
+## page-book
+
+Pages that turn over on a spine, one leaf at a time, by arrows, keys
+or swipe. Use when: a lookbook, a story or a menu of courses that is
+pleasant to leaf through. Not when: readers need to scan or compare,
+or a page holds long text.
+
+**Package:** `tools/web-runtime`, `pageBook` (mount)
+**Needs:** none
+**Budget:** 2600 bytes gzip
+**Reduced motion:** The next page is shown at once.
+**Right to left:** yes; The book opens from the right, as an Arabic
+book does.
+**No-script fallback:** Every page in order.
 
 Props (JSON):
 
@@ -649,6 +721,24 @@ carries meaning, or there are two or three rows.
 **Right to left:** yes; Columns start on the right; Arabic digits sort
 as numbers.
 **No-script fallback:** The table as written.
+
+Props (JSON):
+
+
+## spin-viewer
+
+A product turned left and right by dragging, or with the slider and
+keys, through its own photographs on a lit floor. Use when: the client
+filed eight or more photographs taken round one object at even steps.
+Not when: the pictures are of different things or angles are uneven;
+never fill gaps with made pictures.
+
+**Package:** `tools/web-runtime`, `spinViewer` (mount)
+**Needs:** picture
+**Budget:** 2400 bytes gzip
+**Reduced motion:** Frames change only as the visitor turns.
+**Right to left:** yes; Dragging mirrors.
+**No-script fallback:** The photographs in order.
 
 Props (JSON):
 

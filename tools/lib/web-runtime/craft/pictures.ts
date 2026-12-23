@@ -1,9 +1,7 @@
-// The order's own pictures: lightbox-flight (a picture flies out of its
-// place to fill the screen) and coverflow-stage (pictures on a lit arc).
+// The order's own pictures: finish-picker (swatches that turn the piece
+// over to another finish) and coverflow-stage (pictures on a lit arc).
 import { clientLine } from "../../../../org/client-arabic/lines";
-import { all, clamp, craft, drag, el, fly, own, type Craft, FACE }
-  from "./kit";
-import { closer } from "./nav";
+import { all, clamp, craft, drag, el, own, type Craft, FACE } from "./kit";
 
 export function arrows(c: Craft, step: (by: number) => void): HTMLElement {
   const make = (by: number, sign: string, key: string) => {
@@ -20,75 +18,72 @@ export function arrows(c: Craft, step: (by: number) => void): HTMLElement {
 export const ARROWS = ".mfc-arrows{display:flex;gap:10px;"
   + "justify-content:center;padding-block:14px}";
 
-const LIGHT = "[data-mfc=lightbox-flight]{display:grid;gap:10px;"
-  + "grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(90px,14vw,"
-  + "200px);grid-auto-flow:dense}"
-  + "[data-mfc=lightbox-flight]>figure{margin:0;grid-column:span 2;"
-  + "overflow:hidden;border-radius:14px;cursor:zoom-in;position:relative}"
-  + "[data-mfc=lightbox-flight]>figure:nth-child(4n+1){grid-column:span 4;"
-  + "grid-row:span 2}"
-  + "@media (max-width:640px){[data-mfc=lightbox-flight]>figure,"
-  + "[data-mfc=lightbox-flight]>figure:nth-child(4n+1){grid-column:span 6}"
-  + "[data-mfc=lightbox-flight]{grid-auto-rows:clamp(150px,44vw,240px)}}"
-  + "[data-mfc=lightbox-flight]>figure>img{inline-size:100%;block-size:100%;"
-  + "object-fit:cover;transition:scale .8s var(--spring)}"
-  + "[data-mfc=lightbox-flight]>figure:hover>img{scale:1.06}"
-  + "[data-mfc=lightbox-flight] figcaption{position:absolute;"
-  + "inset-block-end:8px;inset-inline-start:8px;padding:4px 12px;"
-  + "border-radius:999px;background:var(--face);font-size:14px}"
-  + "[data-mfc=lightbox-flight] figure>button{position:absolute!important;"
-  + "inset:0;"
-  + "inline-size:100%;opacity:0;border-radius:14px}"
-  + "[data-mfc=lightbox-flight] figure>button:focus-visible{opacity:1;"
-  + "background:none}"
-  + "dialog.mfc-light{inline-size:100vw;block-size:100dvh;background:"
-  + "radial-gradient(70% 60% at 50% 30%,#2a2f3a,#0c0e13 75%);color:#f4f6f8}"
-  + "dialog.mfc-light[open]{display:grid;grid-template-rows:auto 1fr auto;"
-  + "justify-items:center;padding:14px;box-sizing:border-box;--line:"
-  + "rgba(244,246,248,.2);--soft:rgba(244,246,248,.08)}"
-  + ".mfc-light .mfc-x{justify-self:end;color:#f4f6f8}"
-  + ".mfc-light figure{margin:0;display:grid;grid-template-rows:1fr auto;"
-  + "min-block-size:0;justify-items:center;gap:10px}"
-  + ".mfc-light figure img{max-block-size:100%;min-block-size:0;"
-  + "object-fit:contain;border-radius:10px}"
-  + ARROWS;
+const FINISH = "[data-mfc=finish-picker]{text-align:center;"
+  + "perspective:1400px}"
+  + ".mfc-shown-piece{display:grid;justify-items:center;margin:auto;"
+  + "max-inline-size:620px;padding:24px 24px 30px;border-radius:28px;"
+  + `${FACE};transform-style:preserve-3d}`
+  + ".mfc-shown-piece>figure{grid-area:1/1;margin:0;inline-size:100%}"
+  + ".mfc-shown-piece img{inline-size:100%;max-block-size:56vh;"
+  + "object-fit:cover;border-radius:18px;display:block;margin:auto}"
+  + ".mfc-shown-piece figcaption{font-size:clamp(20px,3vw,32px);"
+  + "font-weight:700;padding-block-start:14px}"
+  + ".mfc-shown-piece>[hidden]{display:none}"
+  + ".mfc-swatches{display:flex;flex-wrap:wrap;justify-content:center;"
+  + "gap:14px;padding-block-start:18px}"
+  + "[data-mfc=finish-picker] .mfc-swatches>button{inline-size:52px;"
+  + "block-size:52px;padding:0;border-radius:50%;background:radial-gradient("
+  + "circle at 34% 28%,color-mix(in srgb,#f4f6f8 70%,var(--c)),var(--c) 46%,"
+  + "color-mix(in srgb,#10131a 45%,var(--c)));border:.5px solid var(--line);"
+  + "outline-offset:4px}"
+  + "[data-mfc=finish-picker] .mfc-swatches>button[aria-checked=true]{"
+  + "outline:1.5px solid currentColor}";
 
-export const lightboxFlight = craft("lightbox-flight", LIGHT, (c) => {
+export const finishPicker = craft("finish-picker", FINISH, (c) => {
   const items = own(c.host).filter((n) => n.tagName === "FIGURE");
-  const d = c.dialog("mfc-light");
-  d.style.color = "#f4f6f8";
-  const stage = el("figure");
-  let at = 0;
-  const show = (n: number, from?: DOMRect): void => {
-    at = (n + items.length) % items.length;
-    const img = items[at]!.querySelector("img")!;
-    const big = img.cloneNode() as HTMLImageElement;
-    const cap = items[at]!.querySelector("figcaption");
-    stage.replaceChildren(big,
-      el("figcaption", {}, cap?.textContent ?? img.alt));
-    d.setAttribute("aria-label", img.alt);
-    if (from) fly(c, big, from);
-    else if (!c.still) big.animate([{ opacity: 0, scale: "0.94" },
-      { opacity: 1, scale: "1" }], { duration: 320 });
+  const piece = el("div", { class: "mfc-shown-piece", "aria-live":
+    "polite" }, ...items);
+  const row = el("div", { class: "mfc-swatches", role: "radiogroup",
+    "aria-label": c.word("label") });
+  let at = 0, turn: Animation | null = null;
+  const dots = items.map((f) => {
+    const b = el("button", { type: "button", role: "radio",
+      "aria-label": f.querySelector("figcaption")!.textContent!.trim() });
+    b.style.setProperty("--c", f.dataset.swatch!);
+    row.append(b);
+    return b;
+  });
+  const set = (): void => {
+    items.forEach((f, i) => { f.hidden = i !== at; });
+    dots.forEach((d, i) => { d.setAttribute("aria-checked", String(i === at));
+      d.tabIndex = i === at ? 0 : -1; });
   };
-  d.append(closer(c, d), stage, arrows(c, (by) => show(at + by)));
-  items.forEach((f, i) => {
-    const b = el("button", { type: "button", "aria-haspopup": "dialog",
-      "aria-label": f.querySelector("img")!.alt });
-    f.append(b);
-    c.done(() => b.remove());
-    c.on(b, "click", () => {
-      d.showModal();
-      show(i, f.getBoundingClientRect());
-    });
+  const pick = (n: number): void => {
+    if (n === at) return;
+    const side = Math.sign(n - at) * c.dir;
+    at = n;
+    turn?.cancel();
+    if (c.still) return set();
+    // the card turns edge on, changes, and comes round with the new one
+    turn = piece.animate([{ transform: `rotateY(${side * 90}deg)` }],
+      { duration: 240, easing: "cubic-bezier(.5,0,1,.6)" });
+    turn.onfinish = () => { set(); piece.animate([{ transform:
+      `rotateY(${-side * 90}deg)` }, { transform: "none" }],
+    { duration: 520, easing: "cubic-bezier(.2,.9,.3,1)" }); };
+  };
+  dots.forEach((d, i) => c.on(d, "click", () => pick(i)));
+  c.on(row, "keydown", (e) => {
+    const by = e.key === "ArrowRight" ? c.dir
+      : e.key === "ArrowLeft" ? -c.dir : 0;
+    if (!by) return;
+    pick((at + by + items.length) % items.length);
+    dots[at]!.focus();
   });
-  c.on(d, "keydown", (e) => {
-    const by = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (by) show(at + by * c.dir);
-  });
-  drag(c, stage, () => {}, (dx) => {
-    if (Math.abs(dx) > 50) show(at - Math.sign(dx) * c.dir);
-  });
+  c.host.append(piece, row);
+  c.done(() => { c.host.append(...items);
+    items.forEach((f) => { f.hidden = false; }); piece.remove();
+    row.remove(); });
+  set();
 });
 
 const FLOW = "[data-mfc=coverflow-stage]{overflow:hidden;border-radius:24px;"

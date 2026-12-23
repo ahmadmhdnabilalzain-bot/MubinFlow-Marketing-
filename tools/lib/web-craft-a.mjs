@@ -74,19 +74,19 @@ export const CRAFT_A = [
     fallback: 'Every card with all its words.',
     hint: 'two or more <article> children, each <h3>, a short <p>, then '
       + '<div data-more> with the full words; data-label="(button words)"' }),
-  block('lightbox-flight', { adapter: ['craft/pictures.ts', 'lightboxFlight'],
-    bytes: 3000,
-    what: 'An uneven mosaic of pictures; a pressed picture flies out of its '
-      + 'place to fill a dark room, with arrows, keys and swipe.',
-    use: 'the client has five or more real photographs worth looking at '
-      + 'closely.',
-    not: 'there are only one or two pictures, or they are low resolution.',
-    still: 'The large view appears at once.',
-    rtl: 'Arrows and swipe directions mirror.',
-    fallback: 'The pictures and captions in order.',
-    needs: ['picture'],
-    hint: 'two to twelve <figure> children, each <img src alt width height> '
-      + 'and an optional <figcaption>' }),
+  block('finish-picker', { adapter: ['craft/pictures.ts', 'finishPicker'],
+    what: 'Round swatches lit like beads under one large picture; choosing '
+      + 'one turns the card over in depth to that finish.',
+    use: 'one product or surface comes in two to eight colours or materials '
+      + 'and each was photographed.',
+    not: 'the finishes are not photographed: never tint one picture to stand '
+      + 'for another.',
+    still: 'The picture changes at once.',
+    rtl: 'Swatches start on the right and the card turns the other way.',
+    fallback: 'Every finish with its name, in order.', needs: ['picture'],
+    hint: 'two to eight <figure data-swatch="#rrggbb">, each <img src alt '
+      + 'width height> and <figcaption> (the finish name); data-label="('
+      + 'Choose a finish)"' }),
   block('coverflow-stage', { adapter: ['craft/pictures.ts', 'coverflowStage'],
     props: { tilt: num(48, 0, 70, 'how far side pictures turn, degrees') },
     bytes: 2800,

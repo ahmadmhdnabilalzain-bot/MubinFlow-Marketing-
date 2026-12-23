@@ -41,8 +41,9 @@ export const RULES = {
   'card-expand': [attr('data-label'), kids(2, 9),
     some(/<article\b/gi, 2, 'holds two or more <article>'),
     some(/\sdata-more\b/gi, 2, 'each card holds a <div data-more>')],
-  'lightbox-flight': [kids(2, 12), some(/<figure\b[^>]*>\s*<img\b/gi, 2,
-    'holds <figure> children, each starting with an <img>')],
+  'finish-picker': [attr('data-label'), kids(2, 8),
+    some(/<figure\b[^>]*\sdata-swatch="#[0-9a-f]{6}"/gi, 2,
+      'holds <figure data-swatch="#rrggbb"> children', 8)],
   'coverflow-stage': [attr('data-label'), kids(3, 12),
     some(/<figure\b[^>]*>\s*<img\b/gi, 3, 'holds three <figure> with <img>')],
   'swipe-deck': [attr('data-label'), kids(3, 8)],
@@ -91,6 +92,16 @@ export const RULES = {
     'holds a <ul> of five to twenty <li>', 20),
     some(/<h3\b/gi, 5, 'each <li> has an <h3>')],
   'scroll-deck': [kids(3, 6)],
+  'fold-panels': [attr('data-label'), kids(3, 3)],
+  'page-book': [attr('data-label'), kids(3, 10)],
+  'depth-window': [some(/<figure\b/gi, 1, 'holds one <figure>', 1),
+    some(/<img\b/gi, 1, 'holds one <img>', 1),
+    some(/<figcaption\b/gi, 1, 'holds a <figcaption>', 1)],
+  'floor-index': [some(/<li\b[^>]*\sdata-floor="[^"]+"/gi, 3,
+    'holds an <ol> of three to twelve <li data-floor>', 12),
+    some(/<h3\b/gi, 3, 'each floor has an <h3>')],
+  'spin-viewer': [attr('data-label'), some(/<img\b/gi, 8,
+    'holds eight to thirty-six <img>', 36)],
 };
 
 /** Faults of one craft mount; [] for a block with no craft rule. */

@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 136,
+  "count": 141,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -1539,6 +1539,44 @@
       ]
     },
     {
+      "id": "depth-window",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "depthWindow",
+      "what": [
+        "A tall arched opening with a picture moving behind it at",
+        "its own depth, and the words standing in front. Use",
+        "when: one strong upright picture of a place should feel",
+        "like a view into it. Not when: the picture is wide with",
+        "its subject at the edges, or small."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The view and words stand still."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The arch is on the right and the words lap over from the",
+          "left."
+        ]
+      },
+      "fallback": [
+        "The picture and its caption."
+      ],
+      "needs": [
+        "picture"
+      ]
+    },
+    {
       "id": "dial-select",
       "package": "tools/web-runtime",
       "family": "section",
@@ -2224,6 +2262,45 @@
       ]
     },
     {
+      "id": "finish-picker",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "finishPicker",
+      "what": [
+        "Round swatches lit like beads under one large picture;",
+        "choosing one turns the card over in depth to that",
+        "finish. Use when: one product or surface comes in two to",
+        "eight colours or materials and each was photographed.",
+        "Not when: the finishes are not photographed: never tint",
+        "one picture to stand for another."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The picture changes at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Swatches start on the right and the card turns the other",
+          "way."
+        ]
+      },
+      "fallback": [
+        "Every finish with its name, in order."
+      ],
+      "needs": [
+        "picture"
+      ]
+    },
+    {
       "id": "flip-board",
       "package": "tools/web-runtime",
       "family": "section",
@@ -2256,6 +2333,43 @@
       },
       "fallback": [
         "The table as written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "floor-index",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "floorIndex",
+      "what": [
+        "A cut through a building: floors to choose and a lift",
+        "car that rides the shaft to the chosen one. Use when:",
+        "the business spreads over three or more floors (clinic,",
+        "showroom, office tower) and the floors were filed. Not",
+        "when: it is on one floor, or the floors are not known."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2600
+      },
+      "reducedMotion": [
+        "The car is at the floor at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The shaft stands on the right."
+        ]
+      },
+      "fallback": [
+        "The list of floors with what is on each."
       ],
       "needs": [
         "none"
@@ -2320,6 +2434,43 @@
       "fallback": [
         "A CSS gradient in the section; shader gradient if no",
         "half float target."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "fold-panels",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "foldPanels",
+      "what": [
+        "Three panels folded like a printed leaflet that open out",
+        "on their hinges when reached. Use when: exactly three",
+        "parts read as one piece: before, during and after a",
+        "visit; or a short brochure. Not when: there are not",
+        "three parts, or a part is much longer than the rest."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The leaflet lies open."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The panels read and fold from the right."
+        ]
+      },
+      "fallback": [
+        "The three parts one after another."
       ],
       "needs": [
         "none"
@@ -3228,44 +3379,6 @@
       ]
     },
     {
-      "id": "lightbox-flight",
-      "package": "tools/web-runtime",
-      "family": "section",
-      "kind": "mount",
-      "mount": "lightboxFlight",
-      "what": [
-        "An uneven mosaic of pictures; a pressed picture flies",
-        "out of its place to fill a dark room, with arrows, keys",
-        "and swipe. Use when: the client has five or more real",
-        "photographs worth looking at closely. Not when: there",
-        "are only one or two pictures, or they are low",
-        "resolution."
-      ],
-      "props": {
-        "type": "object",
-        "properties": {},
-        "additionalProperties": false
-      },
-      "budget": {
-        "gzipBytes": 3000
-      },
-      "reducedMotion": [
-        "The large view appears at once."
-      ],
-      "rtl": {
-        "supported": true,
-        "how": [
-          "Arrows and swipe directions mirror."
-        ]
-      },
-      "fallback": [
-        "The pictures and captions in order."
-      ],
-      "needs": [
-        "picture"
-      ]
-    },
-    {
       "id": "live-cursors",
       "package": "@payroll/marketing-site-runtime",
       "family": "interact",
@@ -3999,6 +4112,43 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "page-book",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "pageBook",
+      "what": [
+        "Pages that turn over on a spine, one leaf at a time, by",
+        "arrows, keys or swipe. Use when: a lookbook, a story or",
+        "a menu of courses that is pleasant to leaf through. Not",
+        "when: readers need to scan or compare, or a page holds",
+        "long text."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2600
+      },
+      "reducedMotion": [
+        "The next page is shown at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The book opens from the right, as an Arabic book does."
+        ]
+      },
+      "fallback": [
+        "Every page in order."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -6860,6 +7010,44 @@
       ],
       "needs": [
         "none"
+      ]
+    },
+    {
+      "id": "spin-viewer",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "spinViewer",
+      "what": [
+        "A product turned left and right by dragging, or with the",
+        "slider and keys, through its own photographs on a lit",
+        "floor. Use when: the client filed eight or more",
+        "photographs taken round one object at even steps. Not",
+        "when: the pictures are of different things or angles are",
+        "uneven; never fill gaps with made pictures."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "Frames change only as the visitor turns."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Dragging mirrors."
+        ]
+      },
+      "fallback": [
+        "The photographs in order."
+      ],
+      "needs": [
+        "picture"
       ]
     },
     {

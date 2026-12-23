@@ -9,7 +9,7 @@ export const ACT = {
   'bottom-sheet': click('#blk > div > button, #blk > button'),
   'peek-card': (pg) => pg.locator('#blk a').nth(1).hover(),
   'card-expand': click('#blk article button', 1),
-  'lightbox-flight': click('#blk figure > button', 2),
+  'finish-picker': click('#blk [role=radio]', 2),
   'coverflow-stage': click('#blk [data-by="1"]'),
   'swipe-deck': click('#blk [data-by="1"]'),
   'column-towers': (pg) => pg.locator('#blk tbody tr').nth(2).hover(),
@@ -22,6 +22,13 @@ export const ACT = {
   'countdown-tiles': (pg) => pg.waitForTimeout(600),
   'wheel-picker': click('#blk [role=option]', 2),
   'scroll-deck': (pg) => pg.mouse.wheel(0, 900),
+  'fold-panels': (pg) => pg.locator('#blk > button').click(),
+  'page-book': click('#blk [data-by="1"]'),
+  'depth-window': (pg) => pg.mouse.move(150, 400),
+  'floor-index': click('#blk .mfc-tower-cut button', 1),
+  'spin-viewer': async (pg) => {
+    await pg.locator('#blk input[type=range]').fill('3');
+  },
   'filter-shuffle': click('#blk .mfc-chips button', 2),
   'cube-turn': click('#blk [data-by="1"]'),
   'orbit-ring': click('#blk [data-by="1"]'),

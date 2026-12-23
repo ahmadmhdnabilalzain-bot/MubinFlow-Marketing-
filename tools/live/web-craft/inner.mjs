@@ -44,7 +44,10 @@ export const INNER = {
   'peek-card': (t) => ['', `<ul>${times(5, (i) => `<li><a href="#p${i}">`
     + `<span>${t.names[i]}</span>${img(t, i)}</a></li>`)}</ul>`],
   'card-expand': (t) => [`data-label="${t.see}"`, times(5, article(t))],
-  'lightbox-flight': (t) => ['', times(7, figure(t))],
+  'finish-picker': (t) => [`data-label="${t.set}"`, ['#5f7fa8', '#b0825a',
+    '#5e9c90', '#7a6fa0'].map((c, i) => `<figure data-swatch="${c}">`
+    + `${img(t, i)}<figcaption>${t.names[i]}</figcaption></figure>`)
+    .join('')],
   'coverflow-stage': (t) => [`data-label="${t.set}"`, times(6, figure(t))],
   'swipe-deck': (t) => [`data-label="${t.set}"`, times(5, (i) =>
     `<article>${img(t, i)}<h3>${t.names[i]}</h3><p>${t.line}</p>`
@@ -86,6 +89,17 @@ export const INNER = {
     `<ul>${times(8, item(t))}</ul>`],
   'scroll-deck': (t) => ['', times(4, (i) => `<article><h3>${t.names[i]}`
     + `</h3><p>${t.line}</p>${img(t, i)}</article>`)],
+  'fold-panels': (t) => [`data-label="${t.see}"`, times(3, (i) =>
+    `<section>${img(t, i)}<h3>${t.names[i]}</h3><p>${t.line}</p></section>`)],
+  'page-book': (t) => [`data-label="${t.set}"`, times(5, (i) =>
+    `<article>${img(t, i)}<h3>${t.names[i]}</h3><p>${t.line}</p>`
+    + '</article>')],
+  'depth-window': (t) => ['', `<figure>${img(t, 1)}<figcaption><h3>`
+    + `${t.names[1]}</h3><p>${t.line}</p></figcaption></figure>`],
+  'floor-index': (t) => ['', `<ol>${times(5, (i) => `<li data-floor="`
+    + `${4 - i}"><h3>${t.names[i]}</h3><p>${t.line}</p></li>`)}</ol>`],
+  'spin-viewer': (t) => [`data-label="${t.see}"`, times(8, (i) =>
+    img(t, i))],
   'filter-shuffle': (t) => [`data-all="${t.all}"`, times(8, (i) =>
     `<article data-kind="${t.kinds[i % 3]}">${img(t, i)}`
     + `<h3>${t.names[i]}</h3></article>`)],

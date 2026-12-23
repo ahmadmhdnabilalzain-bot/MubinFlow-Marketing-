@@ -253,6 +253,11 @@ history or a project plan of three or more dated steps. Not when: no dates were
 filed (never make any up), or the page is short. props: one <ol> of three or
 more <li>, each <time>, <h3> and <p>; only dates the client filed. Budget: 2.4
 KB gzip. RTL: yes.
+- depth-window: A tall arched opening with a picture moving behind it at its own
+depth, and the words standing in front. Use when: one strong upright picture of
+a place should feel like a view into it. Not when: the picture is wide with its
+subject at the edges, or small. props: one <figure> with an <img> and a
+<figcaption> of <h3> and <p>. Budget: 2.4 KB gzip. RTL: yes.
 - dial-select: A round dial of names that turns the chosen one to the top mark
 while its words appear beside it. Use when: three to eight choices of equal
 weight, where the act of choosing suits the brand (blends, programmes, spaces).
@@ -309,6 +314,13 @@ two to five plain groups (work by trade, menu by course). Not when: there are
 few items, or an item belongs to several groups. props: six or more children
 each with data-kind="(group name, page language)"; data-all="(word for all)" on
 the mount. Budget: 2.4 KB gzip. RTL: yes.
+- finish-picker: Round swatches lit like beads under one large picture; choosing
+one turns the card over in depth to that finish. Use when: one product or
+surface comes in two to eight colours or materials and each was photographed.
+Not when: the finishes are not photographed: never tint one picture to stand for
+another. props: two to eight <figure data-swatch="#rrggbb">, each <img src alt
+width height> and <figcaption> (the finish name); data-label="(Choose a
+finish)". Budget: 2.4 KB gzip. RTL: yes.
 - flip-board: A dark board whose rows turn over piece by piece, like a station
 departure board; Arabic turns word by word so letters stay joined. Use when: a
 short timetable or list that changes by day (classes, sittings, sailings,
@@ -316,9 +328,21 @@ sessions) as the client filed it. Not when: the list is long, or prices are to
 be compared (use a price list). props: the mount holds one <table> with
 <caption>, <thead> and <tbody>, at most four columns; data-label="(words of the
 replay button)". Budget: 2.4 KB gzip. RTL: yes.
+- floor-index: A cut through a building: floors to choose and a lift car that
+rides the shaft to the chosen one. Use when: the business spreads over three or
+more floors (clinic, showroom, office tower) and the floors were filed. Not
+when: it is on one floor, or the floors are not known. props: one <ol> from the
+top floor down, three to twelve <li data-floor="(short floor label)">, each <h3>
+and <p>. Budget: 2.6 KB gzip. RTL: yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
 sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
 force:number=1. Budget: 8.0 KB gzip. RTL: yes.
+- fold-panels: Three panels folded like a printed leaflet that open out on their
+hinges when reached. Use when: exactly three parts read as one piece: before,
+during and after a visit; or a short brochure. Not when: there are not three
+parts, or a part is much longer than the rest. props: exactly three <section>
+children, each <h3> and words, <img> optional; data-label="(words of the open
+and close button)". Budget: 2.4 KB gzip. RTL: yes.
 - fx-piece: A 3D piece. props: name:<one of the 9 slugs in
 skills/web-blocks/enums.md#fx-piece>="blob", colours:array=[]. Budget: 20.0 KB
 gzip. RTL: yes.
@@ -387,12 +411,6 @@ adds the 3D weight when env-scene; a layer may name an effect id (gaussian-blur,
 bloom...); a layer has only id, kind, colour, blend, opacity, scene, family,
 shape, material and effect: no src, its picture is the next <img> of the mount.
 Budget: 9.0 KB gzip. RTL: yes.
-- lightbox-flight: An uneven mosaic of pictures; a pressed picture flies out of
-its place to fill a dark room, with arrows, keys and swipe. Use when: the client
-has five or more real photographs worth looking at closely. Not when: there are
-only one or two pictures, or they are low resolution. props: two to twelve
-<figure> children, each <img src alt width height> and an optional <figcaption>.
-Budget: 3.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
 rings that glide; no storage, off until the order turns it on. props:
 on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
@@ -449,6 +467,12 @@ upright pictures that feel like one family (finishes, pieces, plates). Not when:
 there are fewer than five, or each needs to be read carefully. props: five to
 twelve <figure> children, each <img src alt width height> and <figcaption>;
 data-label="(name of the set)". Budget: 2.7 KB gzip. RTL: yes.
+- page-book: Pages that turn over on a spine, one leaf at a time, by arrows,
+keys or swipe. Use when: a lookbook, a story or a menu of courses that is
+pleasant to leaf through. Not when: readers need to scan or compare, or a page
+holds long text. props: three to ten <article> children, each a short <h3> and
+<p>, <img> optional; data-label="(name of the book)". Budget: 2.6 KB gzip. RTL:
+yes.
 - paper-fx: A card that flips between two faces, a card with a perforated stub
 that tears off, or a sticker whose corner peels. props: <6 props in
 skills/web-blocks/enums.md#paper-fx> flip: two children, data-face=front and
@@ -584,6 +608,12 @@ different columns (plot, size, date). Not when: the order of rows carries
 meaning, or there are two or three rows. props: one <table> with <thead> and
 <tbody> of at least four rows; put only facts the client gave. Budget: 2.4 KB
 gzip. RTL: yes.
+- spin-viewer: A product turned left and right by dragging, or with the slider
+and keys, through its own photographs on a lit floor. Use when: the client filed
+eight or more photographs taken round one object at even steps. Not when: the
+pictures are of different things or angles are uneven; never fill gaps with made
+pictures. props: eight to thirty-six <img src alt width height> in turning
+order, same size; data-label="(Turn the object)". Budget: 2.4 KB gzip. RTL: yes.
 - stat-count: Numbers count up once when seen and end exactly as written, in
 Latin or Arabic digits. props: put data-count on the element that holds each
 number; only numbers the client gave. Budget: 1.0 KB gzip. RTL: yes.

@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-136 blocks in 18 families.
+141 blocks in 18 families.
 
 ## How a block is placed
 
@@ -61,12 +61,14 @@ says.
   `card-rail`, `chat-answers`, `column-towers`, `command-find`,
   `compare-slider`, `compare-table`, `contact-bar`, `contact-location`,
   `copy-card`, `countdown-tiles`, `coverflow-stage`, `cube-turn`,
-  `depth-timeline`, `dial-select`, `drawer-menu`, `enquiry-tray`, `faq`,
-  `filter-shuffle`, `flip-board`, `hero`, `hotspot-picture`, `iso-stack`,
-  `lightbox-flight`, `loupe-glass`, `open-hours`, `orbit-ring`, `peek-card`,
+  `depth-timeline`, `depth-window`, `dial-select`, `drawer-menu`,
+  `enquiry-tray`, `faq`, `filter-shuffle`, `finish-picker`, `flip-board`,
+  `floor-index`, `fold-panels`, `hero`, `hotspot-picture`, `iso-stack`,
+  `loupe-glass`, `open-hours`, `orbit-ring`, `page-book`, `peek-card`,
   `price-table`, `process-steps`, `ring-share`, `scroll-deck`,
-  `shrink-header`, `site-footer`, `sort-table`, `stat-count`, `step-wizard`,
-  `swipe-deck`, `testimonials`, `tilt-tabs`, `visit-planner`, `wheel-picker`
+  `shrink-header`, `site-footer`, `sort-table`, `spin-viewer`, `stat-count`,
+  `step-wizard`, `swipe-deck`, `testimonials`, `tilt-tabs`, `visit-planner`,
+  `wheel-picker`
 - [shaders](shaders.md): `scene-variables` (not on client pages),
   `shader-aurora` (not on client pages), `shader-extra`, `shader-fabric`,
   `shader-light`, `shader-lines`, `shader-particles`, `shader-pattern`,

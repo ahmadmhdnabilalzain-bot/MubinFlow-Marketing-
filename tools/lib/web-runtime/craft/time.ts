@@ -128,7 +128,11 @@ const PILE = "[data-mfc=scroll-deck]{perspective:1400px}"
 export const scrollDeck = craft("scroll-deck", PILE, (c) => {
   const cards = own(c.host);
   cards.forEach((card, i) => { card.style.top = `${16 + i * 16}px`; });
-  c.done(() => cards.forEach((n) => n.removeAttribute("style")));
+  // a keyboard steps from card to card; the page brings each into view
+  cards.forEach((card) => { card.tabIndex = 0;
+    c.on(card, "focus", () => card.scrollIntoView({ block: "nearest" })); });
+  c.done(() => cards.forEach((n) => { n.removeAttribute("style");
+    n.removeAttribute("tabindex"); }));
   if (c.still) return;
   onScroll(c, () => cards.forEach((card, i) => {
     let over = 0;
