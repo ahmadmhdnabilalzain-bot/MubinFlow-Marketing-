@@ -283,7 +283,7 @@ recycled laminates under shifting light." Found: on Sustentabilidade,
 under the manager's quote (C 295 to 312 and 403 to 573): a rough,
 textured cube of recycled plastic turning under one light, its faces
 brightening and darkening, beside a list of plastic, HPL and steel.
-The visitor was not seen to turn it by hand.
+The visitor can turn it too: a drag spins it (D 9:04.4 to 9:05.0).
 
 ## 20. Why it feels expensive
 
