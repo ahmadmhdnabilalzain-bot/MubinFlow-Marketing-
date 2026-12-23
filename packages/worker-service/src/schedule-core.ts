@@ -111,6 +111,8 @@ export const gateCtx = (r: Run) => ({ now: r.at, profileId: r.cfg.profileId,
 
 export const POSTS = "schedule-post";
 export type PostResult = { state: "posted" | "failed"; at: string;
+  /** Which queued try this is the answer of. */
+  attempt?: number;
   uploads?: Uploaded[];
   postId?: string; reasons?: string[] };
 export const postKey = (r: { client: string; order: string }, piece: string) =>

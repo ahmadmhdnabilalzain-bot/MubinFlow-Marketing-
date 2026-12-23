@@ -207,8 +207,9 @@ export function sdkSession(exe?: string,
     const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
     const env = cleanEnv(process.env, { HOME: home,
       CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv });
+    const o = options(r, seen);
     const q = query({ prompt: promptOf(r), options: {
-      ...options(r, seen), env,
+      ...o, env,
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
     try {
       for await (const m of q) {
@@ -224,7 +225,9 @@ export function sdkSession(exe?: string,
       f.end = { ...f.end, reason: r.signal.aborted ? "aborted" : "error",
         error: e instanceof Error ? e.message : "failed" };
     }
-    rmSync(home, { recursive: true, force: true });
+    for (const d of [home, o.cwd!]) {
+      rmSync(d, { recursive: true, force: true });
+    }
     return f.end;
   } };
 }

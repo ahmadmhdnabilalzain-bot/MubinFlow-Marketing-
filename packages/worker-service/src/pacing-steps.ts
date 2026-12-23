@@ -20,11 +20,12 @@ export async function recordPacing(e: JobEnv, client: string,
   for (const r of records) {
     const k = keyOf(client, r);
     if (await e.records.get(PACING, k) !== undefined) continue;
-    await e.records.put(PACING, k, r);
     // Arabic is held (4wa): the English line stands in both fields.
     await queueClientMessage(e, { client, key: `pacing/${k.slice(
       client.length + 1)}`, kind: "pacing", at, en: r.clientWords,
     ar: r.clientWords });
+    // kept once told, so a failed message is said on the next pass
+    await e.records.put(PACING, k, r);
     n += 1;
   }
   return n;
