@@ -77,3 +77,34 @@ describe("renderSceneRemote", () => {
     expect(remoteRefusal(h as never)).toContain("hdri");
   });
 });
+
+describe("a studio call with a problem", () => {
+  const jobs = () => mkdtempSync(path.join(tmpdir(), "scene-jobs-"));
+  const out = () => mkdtempSync(path.join(tmpdir(), "remote-"));
+
+  it("gives up on a call that never answers", async () => {
+    const hung = (() => new Promise(() => {})) as unknown as typeof fetch;
+    await expect(renderSceneRemote(spec(), out(), { ...deps(hung),
+      requestMs: 20 })).rejects.toThrow("timed out");
+  });
+
+  it("collects the job it sent when the status was lost", async () => {
+    const dir = jobs();
+    let posts = 0, down = true;
+    const f = (async (_url: string, init?: RequestInit) => {
+      if (init?.method === "POST") {
+        posts++;
+        return new Response('{"id":"j1"}');
+      }
+      if (down) throw new Error("socket hang up");
+      return new Response(JSON.stringify(done));
+    }) as typeof fetch;
+    await expect(renderSceneRemote(spec(), out(), { ...deps(f),
+      jobs: dir })).rejects.toThrow("hang up");
+    down = false;
+    const r = await renderSceneRemote(spec(), out(), { ...deps(f),
+      jobs: dir });
+    expect(r.manifest.name).toBe("x");
+    expect(posts).toBe(1);
+  });
+});
