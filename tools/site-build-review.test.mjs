@@ -8,6 +8,7 @@ import path from 'node:path';
 import { asideBuild, inBuild, recover } from './lib/site-build/swap.mjs';
 import { fileMade } from './lib/website-steps.mjs';
 import { paidOnce } from './lib/website-paid.mjs';
+import { leaveOut, pruneUnused } from './lib/site-build/prune.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'review-'));
 const put = (f, text) => {
@@ -107,4 +108,49 @@ test('a record the flow refuses is not replayed, by any caller', async () => {
   assert.equal(filed.ok, false);
   await make();
   assert.equal(paid, 2);
+});
+
+const site = (files) => {
+  const dir = tmp();
+  for (const [f, text] of Object.entries(files)) {
+    put(path.join(dir, f), text);
+  }
+  return dir;
+};
+const x = 'x';
+
+test('a picture named in any spelling is kept', () => {
+  const dir = site({ 'index.html': '<img src="assets/R&amp;D.png">'
+    + '<img src="assets/it&#39;s.png"><img src="assets/a%20b.png">'
+    + '<style>p{background:url(assets/my\\ shot.png)}'
+    + 'q{background:url("assets/x\\20 y.png")}</style>'
+    + '<script>a="assets\\/j\\u0020k.png"</script>',
+  'assets/R&D.png': x, "assets/it's.png": x, 'assets/a b.png': x,
+  'assets/my shot.png': x, 'assets/x y.png': x, 'assets/j k.png': x,
+  'assets/spare.png': x });
+  assert.deepEqual(pruneUnused(dir), ['assets/spare.png']);
+});
+
+test('a playlist, a base or a pattern keeps what it stands for', () => {
+  const dir = site({ 'index.html': '<video src="assets/film/main.m3u8">'
+    + '<div data-base="assets/seq/" data-name="%04d.webp"></div>'
+    + '<div data-frames="assets/turn-%03d.jpg"></div>'
+    + '<script>f=`assets/spin-${i}.avif`;d="assets/dash/v.mpd"</script>',
+  'assets/film/main.m3u8': 'low/index.m3u8\n',
+  'assets/film/low/index.m3u8': 'seg0.ts\n', 'assets/film/low/seg0.ts': x,
+  'assets/seq/0001.webp': x, 'assets/seq/0002.webp': x,
+  'assets/turn-001.jpg': x, 'assets/spin-2.avif': x,
+  'assets/dash/v.mpd': '<MPD/>', 'assets/dash/chunk-1.m4s': x,
+  'assets/turn-x.jpg': x, 'assets/other/0001.webp': x });
+  assert.deepEqual(pruneUnused(dir).sort(),
+    ['assets/other/0001.webp', 'assets/turn-x.jpg']);
+});
+
+test('a link the pruning broke is a fault', () => {
+  const dir = site({ 'index.html': '<a href="/assets/gone.pdf">g</a>' });
+  assert.deepEqual(leaveOut(dir).faults, []);
+  const cut = site({ 'index.html': '<a href="/assets/doc.pdf">g</a>',
+    'assets/doc.pdf': x });
+  assert.deepEqual(leaveOut(cut).faults, []);
+  assert.equal(fs.existsSync(path.join(cut, 'assets/doc.pdf')), true);
 });

@@ -135,11 +135,13 @@ export async function siteStep(ctx, concept, deps, gates) {
   // refused pages are set aside to troubleshoot, never left in `build`
   const r = await inBuild(out, ctx, async (dir, keep) => {
     const built = await buildInto(dir, ctx, concept, deps, gates, brand);
-    if (built.ok) {
-      built.leftOut = leaveOut(dir);
-      keep();
+    if (!built.ok) return built;
+    const { leftOut, faults } = leaveOut(dir);
+    if (faults.length) {
+      return { ok: false, code: 'failed', faults, cost: built.cost };
     }
-    return built;
+    keep();
+    return { ...built, leftOut };
   });
   if (!r.ok) {
     return { ok: false, code: r.code, message: `website-build: the site `

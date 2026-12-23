@@ -383,7 +383,9 @@ export function buildMaker(deps = {}) {
       return { ok: false, code: 'failed', message: 'website-build: the '
         + `final site is not kept: ${last.join('; ')}` };
     }
-    const leftOut = leaveOut(out);
+    const { leftOut, faults: cut } = leaveOut(out);
+    if (cut.length) return { ok: false, code: 'failed', message:
+      `website-build: the site is not kept: ${cut.join('; ')}` };
     keep();
     const doc = await buildDoc(ctx, final, deps);
     return { ...(doc ? { doc } : {}),
