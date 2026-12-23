@@ -109,7 +109,8 @@ export async function settleElsewhere(i: BackInput): Promise<Outcome | null> {
     i.save(s);
   }
   // put back since it was held: what is said of it is brought up to date
-  if (out.code === "nothing-changed" && out.mended
+  if ((out.code === "put-back"
+    || (out.code === "nothing-changed" && out.mended))
     && s.failed?.code === "not-restored") {
     hold(s, s.failed.fingerprint, Date.now(), "restored", out.why);
     i.save(s);

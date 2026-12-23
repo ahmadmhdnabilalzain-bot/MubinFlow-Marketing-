@@ -20,6 +20,16 @@ afterAll(() => cp.close());
 type World = { http: Http; shows(): Promise<string> };
 const titled = (s: string) => /<title>(Demo|Two)/.exec(s)?.[1];
 
+/** The live inner page answers 500 while release `of` is the one up. */
+const atFault = (world: World, of: string): World => ({ ...world,
+  http: async (r) => {
+    const res = await world.http(r);
+    const u = new URL(r.url);
+    return u.hostname === DOMAIN && u.pathname === "/en/"
+      && Buffer.from(res.body).toString().includes(`<title>${of} en`)
+      ? { ...res, status: 500 } : res;
+  } });
+
 function worldOf(kind: Kind): World {
   if (kind !== "cpanel") {
     const host = fakePlatform(kind, DOMAIN);
@@ -43,17 +53,24 @@ function worldOf(kind: Kind): World {
   } };
 }
 
-type Op = { name: string; back: boolean; before: string[]; after: string };
+type Op = { name: string; back: boolean; before: string[]; after: string;
+  /** The release asked for, whose inner page is at fault. */
+  faulty?: string };
 const OPS: Op[] = [
   { name: "first launch", back: false, before: [], after: "Demo" },
   { name: "second launch", back: false, before: ["Demo"], after: "Two" },
   { name: "way back", back: true, before: ["Demo"], after: "old" },
   { name: "way back to the first release", back: true,
-    before: ["Demo", "Two"], after: "Demo" }];
+    before: ["Demo", "Two"], after: "Demo" },
+  { name: "first launch, inner page at fault", back: false, before: [],
+    after: "old", faulty: "Demo" },
+  { name: "second launch, inner page at fault", back: false,
+    before: ["Demo"], after: "Demo", faulty: "Two" }];
 
 /** Stops at step `at`, before it (`sent` false) or after it. */
 async function run(kind: Kind, op: Op, at: number, sent: boolean) {
-  const world = worldOf(kind);
+  const world = op.faulty ? atFault(worldOf(kind), op.faulty)
+    : worldOf(kind);
   const backups = memoryBackups();
   let state: LaunchState = {};
   const input = (title: string, http: Http): ElsewhereInput => {
@@ -64,7 +81,7 @@ async function run(kind: Kind, op: Op, at: number, sent: boolean) {
   for (const title of op.before) {
     await goLiveElsewhere(input(title, world.http));
   }
-  const title = op.back ? op.before.at(-1)! : op.after;
+  const title = op.back ? op.before.at(-1)! : op.faulty ?? op.after;
   let n = 0, dead = false;
   const step = async <T>(go: () => Promise<T>): Promise<T> => {
     if (dead || (++n === at && !sent)) { dead = true; throw new Error(); }

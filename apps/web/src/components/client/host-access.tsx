@@ -113,7 +113,8 @@ const WAITS: Record<string, string> = { "wrong-domain": "waits-domain",
   "host-too-old": "waits-old", "nothing-changed": "waits-nothing",
   held: "waits-held", "another-release": "waits-another-release",
   "theirs-live": "waits-theirs-live",
-  "unmatched-release": "waits-unmatched", restored: "waits-restored" };
+  "unmatched-release": "waits-unmatched", restored: "waits-restored",
+  "domains-not-assigned": "waits-domains-not-assigned" };
 
 /** Which host the card shows: the one just chosen or refused, else the
  * one whose key we hold, else the one the client named. */

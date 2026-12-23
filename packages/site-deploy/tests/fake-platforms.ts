@@ -30,7 +30,9 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     ready: new Map<string, number>(),
     /** Netlify's `published_at`; Vercel's `readySubstate`. */
     published: new Map<string, number>([["old", 1]]),
-    substate: new Map<string, string>([["old", "PROMOTED"]]) };
+    substate: new Map<string, string>([["old", "PROMOTED"]]),
+    /** Vercel: off after a rollback there, on again by a promote. */
+    autoAssign: true, asked: null as object | null };
   const when = (n?: number) => n === undefined ? null
     : new Date(n * 1000).toISOString();
   const goes = (id: string) => {
@@ -88,6 +90,7 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     if (p[1] === "deploys") {
       return out(200, { state: state.queued.has(p[2]!) ? "enqueued"
         : "ready", created_at: when(state.made.get(p[2]!)),
+        published_at: when(state.published.get(p[2]!)),
         title: state.titles.get(p[2]!) ?? "" });
     }
     return out(200, { name: "s", custom_domain: state.domains[0] ?? null,
@@ -120,7 +123,7 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
       }
       if (b.target === "production") {
         state.substate.set(id, "STAGED");
-        if (!state.building) goes(id);
+        if (!state.building && state.autoAssign) goes(id);
       }
       return out(200, { id, url: `${id}.preview.example` });
     }
@@ -164,12 +167,13 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     }
     if (p[0] === "deployments") return out(200, {
       readyState: state.queued.has(p[1]!) ? "QUEUED" : "READY",
-      createdAt: state.made.get(p[1]!),
+      createdAt: state.made.get(p[1]!), ready: state.ready.get(p[1]!),
       meta: state.metas.get(p[1]!) ?? {} });
     if (p[2] === "promote") {
       if (state.promoteFails) return out(500);
       // answered before it is done, as the real one is
       state.promoting = { to: p[3]!, left: state.promoteDelay };
+      state.autoAssign = true;
       if (state.promoteDelay === 0) goes(p[3]!);
       return out(201, "");
     }
@@ -179,9 +183,12 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     if (going && going.left > 0 && --going.left === 0) {
       goes(going.to);
     }
-    return u.pathname === "/v2/user" ? out(200, { user: {} })
-      : out(200, { id: "prj_1", targets: { production:
-        { id: state.live } } });
+    if (u.pathname === "/v2/user") return out(200, { user: {} });
+    // only with `rollbackInfo=true`, as the published description says
+    return out(200, { id: "prj_1", autoAssignCustomDomains:
+      state.autoAssign, targets: { production: { id: state.live } },
+    lastAliasRequest: u.searchParams.get("rollbackInfo") === "true"
+      ? state.asked : null });
   };
   const api = kind === "netlify" ? "api.netlify.com" : "api.vercel.com";
   const http: Http = async (r) => {
@@ -204,11 +211,22 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     state.made.set(id, 100 + state.n);
     state.ready.set(id, 100 + state.n);
     theirs.add(id);
-    if (staged) state.substate.set(id, "STAGED");
-    else goes(id);
+    if (staged || (kind === "vercel" && !state.autoAssign)) {
+      state.substate.set(id, "STAGED");
+    } else goes(id);
     return id;
   };
-  return { http, state, deploys, byClient,
+  /** The client publishes a release that exists: on Vercel a promote,
+   * or with `rollback` their way back, which also stops new releases
+   * from taking the domain. Netlify has the one act, publishing. */
+  const byClientChoice = (id: string,
+    type: "promote" | "rollback" = "promote") => {
+    state.asked = { type, toDeploymentId: id, fromDeploymentId: state.live,
+      requestedAt: 100 + ++state.n, jobStatus: "succeeded" };
+    state.autoAssign = type === "promote";
+    goes(id);
+  };
+  return { http, state, deploys, byClient, byClientChoice,
     live: (file = "index.html") => deploys.get(state.live)!.get(file)
       ?.toString() };
 }

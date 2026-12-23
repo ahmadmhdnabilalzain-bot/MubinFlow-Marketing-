@@ -48,25 +48,78 @@ const FAULTS = [
   ['counts a staged release as live', 'src/adapters/vercel.ts',
     'return s !== "STAGED";', 'return true;'],
 ];
+// One for each mend of the launch: [name, file, from, to].
+const R = 'src/switch/releases.ts', O = 'src/launch/over.ts';
+const V = 'src/adapters/vercel.ts', N = 'src/adapters/netlify.ts';
+const E = 'src/switch/engine.ts';
+const NONE = '{ pages: [], redirects: [] }';
+const SWITCH = FAULTS.length;
+FAULTS.push(
+  ['a settle reads only the marker, on releases', R,
+    'p.checks ? await checked(i, p.mark, p.checks) : [UNCHECKABLE]',
+    `await checked(i, p.mark, ${NONE})`],
+  ['a settle reads only the marker, on files', E,
+    'await faults(i, f, i.state.checks)', `await faults(i, f, ${NONE})`],
+  ['d an unchecked old record is called live', E,
+    ': [UNCHECKABLE];', ': [];'],
+  ['b a failed way back is forgotten', R,
+    'const why = "why" in back ? back.why : "";',
+    'delete i.state.pending; const why = "why" in back ? back.why : "";'],
+  ['b a restored release still says it was not', O,
+    'if ((out.code === "put-back"', 'if ((false'],
+  ['b an asked way back drops the record first', R,
+    'try {\n    await i.adapter.rollback(',
+    'delete i.state.live;\n  try {\n    await i.adapter.rollback('],
+  ['c a stopped way back is not known as ours', 'src/switch/back.ts',
+    'if (ourWay) return', 'if (false) return'],
+  ['d a record with no way back is acted on', O,
+    'if (s.live && !kept(s)) {', 'if (false) {'],
+  ['e netlify: no upper time', N,
+    '&& Date.parse(str(d["published_at"])) <= end)', ')'],
+  ['e vercel: no upper time', V,
+    '&& Number(d["ready"] ?? 0) <= end', ''],
+  ['f vercel: builds with automatic domains off', V,
+    '["autoAssignCustomDomains"] === false', '["never"] === false'],
+  ['g vercel: their promote is not read', V,
+    'const chosen = to &&', 'const chosen = false && to &&'],
+  ['g netlify: their publish is not read', N,
+    'return (await deploys())\n', 'return [...[]]\n'],
+  ['h a failed build goes up after a way back', O,
+    's.failed = { ...s.failed, n: MOST };', ''],
+);
 const TESTS = ['tests/switch', 'tests/switch-faults', 'tests/switch-kill',
   'tests/release-kill', 'tests/launch-switch', 'tests/switch-forms',
   'tests/release-meanwhile', 'tests/mend-orders', 'tests/mend-disk',
   'tests/mend-releases'];
+// the tests of the mends, the only ones run for a fault of a mend
+const MENDS = ['tests/mend-hosted', 'tests/mend-client-acts',
+  'tests/mend-files', 'tests/launch-kill'];
 
+const FAILED = /^ FAIL +tests\/(mend-(hosted|client|files)|launch-kill)/;
 let survived = 0;
-for (const [name, file, from, to] of FAULTS) {
+// `node scripts/plant-faults.mjs mends`: only the faults of the mends
+const chosen = process.argv[2] === 'mends' ? FAULTS.slice(SWITCH) : FAULTS;
+for (const [name, file, from, to] of chosen) {
+  const tests = FAULTS.findIndex((f) => f[0] === name) < SWITCH
+    ? TESTS : MENDS;
   const was = fs.readFileSync(file, 'utf8');
   if (!was.includes(from)) throw new Error(`no place for: ${name}`);
   fs.writeFileSync(file, was.replace(from, to));
   try {
-    const run = spawnSync('npx', ['vitest', 'run', ...TESTS],
+    const run = spawnSync('npx', ['vitest', 'run', ...tests],
       { encoding: 'utf8', timeout: 600_000 });
     const said = /Tests\s+(.*)/.exec(run.stdout)?.[1] ?? 'no result';
     const caught = run.status !== 0;
     if (!caught) survived += 1;
     process.stdout.write(`${caught ? 'caught ' : 'SURVIVED'} ${name}: ${
       said.replace(/\u001b\[[0-9;]*m/g, '')}\n`);
+    // which of the tests of the mends failed, by name
+    const all = (run.stdout + run.stderr)
+      .replace(/\u001b\[[0-9;]*m/g, '').split('\n');
+    for (const line of all.filter((l) => FAILED.test(l))) {
+      process.stdout.write(`    ${line.trim()}\n`);
+    }
   } finally { fs.writeFileSync(file, was); }
 }
-process.stdout.write(`${FAULTS.length} planted, ${survived} survived\n`);
+process.stdout.write(`${chosen.length} planted, ${survived} survived\n`);
 process.exit(survived ? 1 : 0);

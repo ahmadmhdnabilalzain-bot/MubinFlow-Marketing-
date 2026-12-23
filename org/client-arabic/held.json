@@ -1661,6 +1661,12 @@
     "Publishing stopped because a file on your host was not ",
     "saved whole. We have since put your file back as it was. ",
     "Our team has been told."
+   ],
+   "waits-domains-not-assigned": [
+    "Your website was not published. Vercel has stopped ",
+    "putting new releases on your domain by itself, as happens ",
+    "after a rollback there. Promote a release in your Vercel ",
+    "project to turn it on again. Our team has been told."
    ]
   }
  }
