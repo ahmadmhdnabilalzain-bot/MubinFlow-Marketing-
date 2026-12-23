@@ -13,7 +13,7 @@ import { craftRefusal, craftText } from './craft-lines.mjs';
 import { pickFile } from './social-motion-files.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
 const studioDir = new URL('../../packages/studio/', import.meta.url)
@@ -209,8 +209,11 @@ export function thenClips(motion, frames) {
     at, frames: n, props: t.join.props ?? {} } };
 }
 
+// its own folder each time: pieces render side by side, and each removes
+// its frames when done
 const seqDir = (key) => path.join(studioDir, 'assets', 'plates',
-  `seq-${createHash('sha256').update(key).digest('hex').slice(0, 12)}`);
+  `seq-${createHash('sha256').update(key).digest('hex').slice(0, 12)}-`
+  + randomUUID().slice(0, 8));
 const place = { x: 0.5, y: 0.5, width: 0.5 };
 
 /** Writes a light Lottie from code and plays it to alpha frames. */

@@ -74,8 +74,9 @@ test('web design bans go to web work only', async () => {
     ['docs/standards/ui-bans.md'] };
   const bans = /DATA guideline docs\/standards\/ui-bans\.md/;
   const social = await asked({ kind: 'picture', premakeConfig: gate,
-    checklist: gate.requiredGuidelines }).catch(() => null);
-  if (social) assert.doesNotMatch(social.draft, bans);
+    checklist: gate.requiredGuidelines });
+  assert.match(social.draft, /segment /);
+  assert.doesNotMatch(social.draft, bans);
   const src = fs.readFileSync(`${ROOT}/tools/lib/gen-loop.mjs`, 'utf8');
   assert.match(src, /isWeb\(ctx\.job\) \? g\.text : ""/);
 });

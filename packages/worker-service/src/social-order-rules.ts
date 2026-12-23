@@ -4,7 +4,8 @@
 // second reading of the rule.
 import {
   classifyByRules, decideRevision, marketingSilenceVerdict,
-  MARKETING_REMINDER_HOURS, roundsOf, type RevisionDecision,
+  MARKETING_REMINDER_HOURS, roundsOf, type MarketingSilenceWindow,
+  type RevisionDecision,
 } from "@payroll/engine/marketing";
 import type { PieceState } from "./social-order-types";
 
@@ -18,11 +19,11 @@ export const reminderDue = (p: PieceState, now: string): boolean =>
 
 /** Whether silence approves the piece now (the engine decides). */
 export function silenceApproves(p: PieceState, regulated: boolean,
-  now: string) {
+  now: string, window: MarketingSilenceWindow) {
   if (p.status !== "waiting" || p.shownAt === undefined) return null;
   const v = marketingSilenceVerdict({ artifact: p.kind === "reel"
     ? "rough-cut" : "design-deliverable", step: "client-approve",
-  shownAt: p.shownAt, now, regulated, stage: p.stage });
+  shownAt: p.shownAt, now, regulated, stage: p.stage, window });
   return v.approved ? v : null;
 }
 

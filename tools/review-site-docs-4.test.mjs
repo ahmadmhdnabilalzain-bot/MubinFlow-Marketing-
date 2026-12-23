@@ -18,7 +18,7 @@ const refused = (cut) => {
 };
 const page = (b, p) => b.pages.find((x) => x.path === p);
 const hole = (name, cut, what) => test(name, () => {
-  if (fs.existsSync(ORDER)) assert.match(refused(cut), what);
+  assert.match(refused(cut), what);
 });
 
 hole('a page cut to one section in both languages', (b) => {

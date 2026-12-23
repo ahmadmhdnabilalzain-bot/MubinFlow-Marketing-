@@ -3,6 +3,7 @@
 // invented. The address (origin) comes from the order or the caller; a
 // build with none is filed without the layer and the gate refuses it.
 import { decode, faqOf, textOf } from './seo-geo-page.mjs';
+import { uaeToday } from './uae-today.mjs';
 
 const clip = (s, max) => {
   if (s.length <= max) return s;
@@ -46,7 +47,7 @@ export function specFromPage(order, html, deps = {}) {
   const faq = faqOf(html).map((f) => [decode(f.q), decode(f.a)])
     .filter(([q, a]) => q && a);
   const name = deps.name ?? order.brand?.name ?? order.client ?? title;
-  const now = deps.now ?? new Date().toISOString().slice(0, 10);
+  const now = deps.now ?? uaeToday();
   return { spec: { origin, now, name, brand: name,
     summary: description, facts: [], org: { name },
     pages: [{ path: '/', lang, title, description, core: true,

@@ -266,3 +266,34 @@ two approval lines, lines listed by w-comments and w-positioning.
   one entry.
 - Work filed "for a person" needs a screen where that person sees it:
   check for the reader, not only the writer.
+
+## 23 December, 09:30Z
+
+- A test that needs a program (espeak-ng, OpenCV, pysubs2) is red here
+  and green in CI, which installs it: read the error before chasing it.
+- A nested `node --test` inherits NODE_TEST_CONTEXT, runs nothing and
+  exits 0. Take the variable out of the child's environment.
+- Files shared by two units of a wave are named with their owner in the
+  session message, so neither waits for the other.
+
+## 23 December, 09:46Z
+
+- A CI job that renders needs the studio's fonts: `pnpm --filter
+  @payroll/marketing-studio assets --fonts`, now in the shared setup.
+- A test that measures lines of text names its own font file; the
+  machine's default font differs from one runner to the next.
+- Arabic a visitor sees comes from org/client-arabic, a pause button
+  included. Code that ships to a page copies the few words it needs and
+  a test holds them equal to the store.
+- The record of guides sits inside the `pool` field of a usage line.
+
+## 23 December, 10:07Z
+
+- Read a worker's pushed branch while its session still runs: what comes
+  back then costs one message, after the join it costs a second session.
+- The function that writes "paid" checks the amount itself; a check in
+  its caller is lost when the code is moved.
+- Script that ships to a visitor uses no regular expression lookbehind:
+  iPhones before iOS 16.4 stop the whole file.
+- Anything read later about an outside account (spend, state) is read
+  with the account the campaign was built in, never today's choice.

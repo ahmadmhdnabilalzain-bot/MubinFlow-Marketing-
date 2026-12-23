@@ -28,7 +28,9 @@ test('every suite script runs inside it', () => {
   const { scripts } = JSON.parse(read('../package.json'));
   for (const s of ['test:tools', 'test:packs', 'test:ts', 'test:core',
     'journeys']) {
-    assert.match(scripts[s], /^node tools\/tmp\.mjs /, s);
+    // a script may hand its files to another script that runs inside it
+    const via = /^npm run ([\w:-]+) -- /.exec(scripts[s]);
+    assert.match(scripts[via?.[1] ?? s], /^node tools\/tmp\.mjs /, s);
   }
 });
 

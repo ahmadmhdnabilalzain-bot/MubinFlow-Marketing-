@@ -6,20 +6,31 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 08:55Z (read this before the rest)
+## 23 December, 10:07Z (read this before the rest)
 
 The owner's order of work today (5aa, 5ab): FIRST finish the audit and
 give him one plan of all fixes and upgrades; then everything else, the
 whole app ready for customers. He stays awake; no due date is moved.
-- Audit, rounds one and two: all parts reported, about 317 errors mended
-  in round one. Round two is joined up to 08:52Z. Still at work: social
-  (one held video must not fail the month), infra, sites, site-a, rules,
-  suite. Reports are the last message of each session, never a file.
-- Audit, last part (5ab): the files no worker had read, mostly tests:
-  13 units, 3,826 files, brief docs/briefs/w-audit-finish.md, progress
-  `node tools/audit-read.mjs status`, branches claude/w-audit-finish-*.
-  Done and joined: sites, marketing-a, marketing-b (669 files, no
-  product fault, weak tests mended). The other ten run.
+- Audit, rounds one and two: joined, but for social, which has a last
+  list (words first, refused words never reused, one held piece never
+  stops the set). Reports are the last message of a session, not a file.
+- Audit, last part (5ab): files no worker had read, 3,826 in 13 units,
+  brief docs/briefs/w-audit-finish.md, `node tools/audit-read.mjs
+  status`. 2,970 read and joined. Still reading: host, web, tools-b
+  (branches claude/w-audit-finish-*).
+- First group of fixes: brief docs/briefs/w-wave1.md, branches
+  claude/w-wave1-*, nine sessions. Joined: reach part 1 (Google Ads and
+  Threads on the live host). Its independent review sent nine points
+  back; its session mends them, then joins the other ad platforms. Read
+  by the lead, with points sent back: silence, forms, commerce, renders.
+  Read, no point: screens, posts to bb27d960b6. Running: paid-work,
+  site-build. The item lists are in the session messages.
+- Pool search to the 85 bar: brief docs/briefs/w-recall.md, session
+  running (branch claude/w-recall).
+- Pull request 67: still red for the colour tags under a newer ffmpeg
+  (renders), a font in a phone button test (site-build), old lists
+  (claude/w-cont-suite) and our site's filed pages, which wait for the
+  site's rebuild through the flow.
 - The plan: a first version went to the owner at 08:36Z; the full one
   follows when the last file is read. It names weaknesses, so it is
   never filed here (public); it is in the lead's scratchpad and the chat.
@@ -34,10 +45,11 @@ whole app ready for customers. He stays awake; no due date is moved.
   is safe over a restart, no step uses it yet.
 - The account runs about 19 cloud sessions at once; a start above that
   stays pending until a finished one is archived, then needs one message.
-- Joining happens in the main worktree; checks run on scratchpad/join4.
-  tools/lead/regen.sh after every merge.
-- Pool (4zt, 4zx): the guides work is joined; every step of a social or
-  website order opens the guides of its own work.
+- Joining: in the main worktree, tools/lead/regen.sh after every merge.
+- Pool (4zt, 4zx): the code hands every step the guides of its own work;
+  told to the owner at 09:35Z as built, not yet proven on a full order.
+  Still to do: search recall to the 85 bar (4wt), the exam of the six
+  services again, a graded run per pack (4t).
 - Website: seven pages in both languages are built. NOT ready: words and
   design are judged again with the right guides and what fails is made
   again; the concept he approved stays. Then `website-build` runs through
@@ -48,8 +60,8 @@ whole app ready for customers. He stays awake; no due date is moved.
 - REFUSED by the owner on 23 December (4zs, 4zu): every social piece so
   far; none is reused. The set starts again from the ideas; he reads the
   words and script before any render.
-- The 23 late rules are due on 31 December (4zv).
-- Pull request 67 replaces 66; it is merged only when all checks pass.
+- The 23 late rules are due on 31 December (4zv). Pull request 67 is
+  merged only when all checks pass.
 - This file, the lead's notes and the chat record are refreshed every 30
   minutes by two hourly scheduled tasks (minutes 07 and 37). A new
   session must create its own: they wake the old one.
@@ -58,7 +70,7 @@ whole app ready for customers. He stays awake; no due date is moved.
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T08:55Z (lead)
+Updated: 2026-12-23T10:07Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this

@@ -7,12 +7,14 @@ const OP = { userId: "u-op", name: "Op", role: "operator" };
 const ORIGIN = "https://app.example.com";
 const ALL = Object.fromEntries(CONNECTORS.map((c) => [c,
   { on: true, app: { idSecret: `${c}-id`, secretSecret: `${c}-sec` } }]));
+// an id with a hyphen is no name for an environment variable
+const env = (c: string) => c.toUpperCase().replaceAll("-", "_");
 const SECRETS = { ...FULL.secrets, ...Object.fromEntries(
-  CONNECTORS.flatMap((c) => [[`${c}-id`, `${c.toUpperCase()}_ID`],
-    [`${c}-sec`, `${c.toUpperCase()}_SEC`]])) };
+  CONNECTORS.flatMap((c) => [[`${c}-id`, `${env(c)}_ID`],
+    [`${c}-sec`, `${env(c)}_SEC`]])) };
 const ENVV = Object.fromEntries(CONNECTORS.flatMap((c) => [
-  [`${c.toUpperCase()}_ID`, `${c}-app-id-0001`],
-  [`${c.toUpperCase()}_SEC`, `${c}-app-secret-0001`]]));
+  [`${env(c)}_ID`, `${c}-app-id-0001`],
+  [`${env(c)}_SEC`, `${c}-app-secret-0001`]]));
 
 async function rows(h: Awaited<ReturnType<typeof host>>) {
   const l: any = await h.ports.store.list(CLIENT, "capability");

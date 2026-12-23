@@ -109,12 +109,13 @@ export async function seatFacts(dir, film, describe, w) {
 
 /** The measures code took of a generated film, in words (the mouth
  * against the sound, the face against the speaker's picture). */
-export function checkText({ checks, shots = [], finish }) {
+export function checkText({ checks, shots = [], finish, voice }) {
   const one = (name, c) => c ? `${name}: ${c.verdict}${c.reason ? ` (${
     c.reason})` : ''}.` : `${name}: no spoken shot to measure.`;
   return `Measured by code, not seen: ${shots.length} shots. `
     + `${one('mouth against sound', checks.sync)} `
     + one('face against the speaker picture', checks.face)
+    + (voice?.check ? ` ${one('voice against the script', voice.check)}` : '')
     + takesText(shots) + finishText(finish);
 }
 

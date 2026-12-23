@@ -36,6 +36,7 @@ export function createCrmConnector(o: CrmOptions) {
     http: withTimeout(o.http ?? fetchHttp, o.timeoutMs ?? 30_000),
     ledger: o.ledger ?? memoryLedger(), blocked: new Map(),
     known: new Set(), flying: new Map(), zoho: new Map(),
+    zohoRefused: new Map(),
     held: o.held ?? memoryHeld(), seen: o.seen ?? memorySeen() };
   return marketingGuard({
     /** Score a lead first; a flagged one is held, not written. */

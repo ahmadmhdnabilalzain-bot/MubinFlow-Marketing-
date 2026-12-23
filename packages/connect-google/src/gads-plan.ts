@@ -16,7 +16,9 @@ export type Plan = {
     bidding: "MAXIMIZE_CONVERSIONS" | "MANUAL_CPC" | "MAXIMIZE_CLICKS";
     /** Geo target constant ids, e.g. 2784 for the UAE. */
     locations: string[]; /** Language constant ids, e.g. 1019 Arabic. */
-    languages: string[] };
+    languages: string[];
+    /** The last day it may run, `YYYY-MM-DD` in the account's zone. */
+    endDate?: string };
   adGroups: PlanAdGroup[];
   negatives: PlanKeyword[];
   sitelinks?: PlanSitelink[]; callouts?: string[];
@@ -112,6 +114,9 @@ export function planWhy(p: Plan): string[] {
     "a location is outside the UAE; only the UAE (2784) is served");
   if (c.languages.some((l) => !ID.test(l))) out.push(
     "a language is a constant id of digits");
+  if (c.endDate !== undefined && !/^\d{4}-\d\d-\d\d$/.test(c.endDate)) {
+    out.push("the last day is a day, YYYY-MM-DD");
+  }
   if (p.adGroups.length === 0) out.push("the plan has no ad group");
   p.adGroups.forEach((g, i) => out.push(...groupWhy(g, i)));
   out.push(...extrasWhy(p));

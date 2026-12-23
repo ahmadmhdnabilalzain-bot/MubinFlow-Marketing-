@@ -6,7 +6,7 @@ import { MARKETING_SILENCE_DEFAULT_HOURS }
 import { marketingBudgetPeriodFor }
   from "@payroll/marketing/marketing";
 import type { Seat } from "../seat";
-import { POSTING } from "../../lib/platforms";
+import { POSTING, SIGNED } from "../../lib/platforms";
 import { no, seatFor, yes, type Result } from "./common";
 import { heldIntake } from "./held-intake";
 import { parseNotes } from "./mine-notes";
@@ -39,7 +39,7 @@ export async function setupOf(seat: Seat, client: string):
     store.get(client, "period-budget", period),
     store.get(client, "settings", client),
     // the reading-only advertising link is shown on its own page
-    Promise.all([...POSTING, "tiktok-ads"].map((p) =>
+    Promise.all([...POSTING, ...SIGNED, "tiktok-ads"].map((p) =>
       store.get(client, "connection", p)))]);
   if (!it.ok) return no("internal-error", it.message);
   const p = pr.ok ? pr.record : null;

@@ -223,12 +223,6 @@
   },
   {
    "dir": "tools/lib",
-   "file": "social-design-spec.mjs",
-   "export": "VARIANT_MAX",
-   "why": "a cap on how many variants one post may make; shows no choice"
-  },
-  {
-   "dir": "tools/lib",
    "file": "client-store.mjs",
    "export": "groupShown",
    "why": "whether a text group has passed for Arabic; no option set"
@@ -619,6 +613,48 @@
    "file": "intake-chat-positioning.ts",
    "export": "marketingPositioningUnshown",
    "why": "checks the reply holds the difference; no set is shown"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "intake-chat-profile.ts",
+   "export": "marketingProfileShown",
+   "why": "the profile text an agent reads; shows no option set"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "switches-expert.ts",
+   "export": "marketingLiveChoice",
+   "why": [
+    "finds the running 'let the expert decide' consent;",
+    "shows and drops no option"
+   ]
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-ideas-first.mjs",
+   "export": "chosenLine",
+   "why": "words the chosen idea for the writer; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-ideas-first.mjs",
+   "export": "pickOf",
+   "why": "reads the number a judge named; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-ideas-first.mjs",
+   "export": "ideaChooser",
+   "why": [
+    "the agents' own choice, no client sees it; onChoice hands",
+    "every idea on to be filed (social-order-ideas)"
+   ]
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "build-gate.ts",
+   "export": "shownLaunch",
+   "why": "reads the one built site up for approval; no option set"
   }
  ]
 }

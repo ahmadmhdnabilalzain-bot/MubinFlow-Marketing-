@@ -36,6 +36,7 @@ test('every prop row of the catalogue has a spec, and no spec is made up',
   () => {
     const slugs = new Set(Object.values(rows).filter(isProp)
       .map((r) => r.slug));
+    assert.ok(slugs.size > 0, 'no prop row was read from the catalogue');
     assert.deepEqual([...slugs].filter((i) => !ids.has(i)), []);
     const all = new Set(Object.values(rows).map((r) => r.slug));
     assert.deepEqual([...ids].filter((i) => !all.has(i)), []);

@@ -12,8 +12,9 @@ import { FORM_HANDLER } from './site-form-bind.mjs';
 const isPage = (f) => /\.html?$/i.test(f) && !/(^|\/)404\.html$/i.test(f);
 /** A whole site's front door only sends the visitor on: the page it
  * sends to is read, not the door. */
-const onlySends = (f) => /<meta[^>]+http-equiv="refresh"[^>]*>/i
-  .test(Buffer.from(f.bytes).toString('utf8'));
+const onlySends = (f) => (Buffer.from(f.bytes).toString('utf8')
+  .match(/<meta[^>]+http-equiv="refresh"[^>]*>/gi) ?? [])
+  .some((m) => /content="0\s*;\s*url=/i.test(m));
 
 /** `files`: [{ path, bytes }]; `qa` replaces the gate (tests). */
 export async function bundleQaFaults(files, { qa = siteQaFaults,
