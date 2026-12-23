@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -166,7 +167,7 @@ test('stale phrases are gone from every pack file', () => {
     /\((clinic|clinics), (finance|advisory), property\)/i,
     /finance, property/i, /property, food/i, /high-ticket, property/i,
     /replies to people who already write in/i];
-  for (const file of walk(PACK)) {
+  for (const file of nonEmpty(walk(PACK))) {
     const text = flat(fs.readFileSync(file, 'utf8'));
     for (const re of stale) {
       assert.ok(!re.test(text),

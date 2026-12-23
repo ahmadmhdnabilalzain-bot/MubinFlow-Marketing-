@@ -69,8 +69,9 @@
     "seo": "node tools/check-seo-geo-all.mjs",
     "ready": "node tools/build-machine-ready.mjs",
     "check:n": "npm run lines && npm run names && npm run ui-bans",
+    "weak": "node tools/weak-tests.mjs",
     "check:n1": "npm run gen:text:chk && npm run check:n && npm run defined",
-    "check:n2": "npm run check:n1 && npm run arabic",
+    "check:n2": "npm run check:n1 && npm run arabic && npm run weak",
     "spend": "node tools/spend.mjs check",
     "check:cache": "npm run spend && npm run cache:static",
     "cache:static": "node tools/cache-check.mjs static",
@@ -96,6 +97,7 @@
   },
   "packageManager": "pnpm@10.28.0",
   "devDependencies": {
+    "@babel/parser": "7.29.21",
     "@types/node": "22.20.7",
     "fast-check": "4.11.0",
     "gpt-tokenizer": "4.1.2",
