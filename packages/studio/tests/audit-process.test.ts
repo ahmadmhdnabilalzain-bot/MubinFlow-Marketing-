@@ -44,7 +44,8 @@ describe('an error thrown in the render page', () => {
 });
 
 describe('a Lottie file', () => {
-  it.skipIf(skipReason() !== null)('draws from its own bytes only', async () => {
+  it.skipIf(skipReason() !== null)('draws from its own bytes only',
+  async () => {
     let hits = 0;
     const server = http.createServer((_q, res) => { hits += 1; res.end(); });
     await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
