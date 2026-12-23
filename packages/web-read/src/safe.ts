@@ -18,7 +18,9 @@ export type Fetched = { status: number; finalUrl: string;
   notes: string[] };
 
 export type SafeOptions = { timeoutMs?: number; allowLocal?: boolean;
-  gapMs?: number; maxBytes?: number; accept?: string };
+  gapMs?: number; maxBytes?: number; accept?: string;
+  /** How one hop is asked for; `pinnedFetch` also pins the address. */
+  send?: typeof fetch };
 
 /** Throws a Refusal if the address may not be requested. */
 export async function judge(url: string, local: boolean): Promise<void> {
@@ -64,7 +66,7 @@ export async function safeFetch(url: string, o: SafeOptions = {}):
     const shut = shutOut(here);
     if (shut !== null) throw new Refusal(shut);
     await pace(new URL(here).hostname, o.gapMs ?? MIN_GAP_MS);
-    const res = await fetch(here, { redirect: "manual",
+    const res = await (o.send ?? fetch)(here, { redirect: "manual",
       signal: AbortSignal.timeout(o.timeoutMs ?? 20000),
       headers: { "user-agent": AGENT, accept: o.accept
         ?? "text/html,application/pdf;q=0.9,*/*;q=0.5" } });
