@@ -26,7 +26,7 @@ test('the command and the CI step are wired', () => {
   assert.equal(STEPS.length, 5);
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
   assert.equal(pkg.scripts['gen:text'], 'node tools/regen-text.mjs');
-  assert.match(pkg.scripts['check:a'], /gen:text:chk/);
+  assert.match(pkg.scripts['check:n1'], /gen:text:chk/);
   const ci = fs.readFileSync('.github/workflows/check.yml', 'utf8');
   assert.match(ci, /npm run gen:text\n[\s\S]{0,200}git status --porcelain/);
 });
