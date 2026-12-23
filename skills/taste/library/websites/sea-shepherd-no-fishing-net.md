@@ -154,12 +154,14 @@ text columns at the bottom with a wide empty middle.
 
 - No desktop menu: logo, "the project", "share" stacked top left.
 - Panels close with a round cross, which turns black under the pointer;
-  the sheet slides out to the right (about 0.6 s). The donation scene
-  has "Back".
+  the contents fade and the sheet slides out to the right (about
+  0.9 s). The donation scene has "Back".
 - Browse fleet: the round button fills blue from the pointer; on the
   press, white cards (photograph right, name left) slide in one by one
-  from the right (about 1 s) and scroll with the wheel in a loop. Nine
-  ships seen. The pointer becomes a blue disc with the emblem over the
+  from the right, the middle one first (about 1.3 s), and scroll with
+  the wheel in a loop. Nine ships seen. Left alone, the list fades out
+  (0.5 s) and the button returns. The pointer becomes a blue disc with the
+  emblem over the
   list. Hovering a card shifts it left about 30 px, widens it with
   region and two lines of text, and turns the globe to that ship while
   other names fade.
@@ -172,9 +174,10 @@ text columns at the bottom with a wide empty middle.
 | --- | --- | --- |
 | entry to film | button block fades, screen to black, sea up | 0.9 |
 | film to globe | black, then ships, globe, words in turn | 3.5 |
-| ship panel opens | white sheet slides in from the right | 0.7 |
-| its contents | title, photo, facts, text in turn | to 2.0 |
+| ship panel opens | white sheet slides in from the right | 1.1 |
+| its contents | title, photo, facts, text, a rule | to 2.4 |
 | fleet to donation | fade to black, fade to the 3D scene | 1.5 |
+| donation controls | camera pulls back; title, Back, slider, button | 4 |
 
 The globe stays behind every panel, dimmed and moved left, so the
 visitor never loses the place.
@@ -184,16 +187,17 @@ visitor never loses the place.
 | element | at rest | hover | press or done |
 | --- | --- | --- | --- |
 | Take action, entry | blue box, white caps | white disc grows | |
-| | | from the centre to | box fades with |
+| | | from the pointer to | box fades with |
 | | | fill it, 0.35 s; | page, 0.55 s |
 | | | words turn dark | |
 | Take action, round | blue disc | grows, turns white | to donation |
 | Donate | blue disc | grows, turns white, | drawer rises |
 | | | word underlined | |
 | Skip | white box | | |
-| ring handle | dot on the dashed ring | grows to a disc with | drag along the |
-| | | an arrowhead, 0.4 s | ring |
-| slider knob | white disc with sum | bubble with sum above it | |
+| ring handle | dot on the dashed ring | grows by itself to a | drag along the |
+| | | disc with an arrow | ring |
+| slider knob | white disc, trident | hand cursor | bubble with |
+| | or two arrows | | the sum |
 | fleet card | white card | shifts and widens | opens panel |
 
 Cursor: system arrow; a hand on links; an open hand over the globe and
@@ -211,7 +215,8 @@ which looks like a fault.
 - Donation slider with seven stops: 5, 10, 20, 50, 100, 500 dollars
   and "More". The clear patch grows with each stop, from about a
   quarter of the screen to most of it, more gulls arrive and the camera
-  pulls back. Dragging back shrinks it. This is the best idea on the
+  pulls back over about 1 s a stop. Dragging back shrinks it. Gulls
+  cross close to the camera. This is the best idea on the
   site: the money buys clean sea, in front of the donor's eyes.
 
 ## 13. Pictures and film
