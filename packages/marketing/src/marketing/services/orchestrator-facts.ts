@@ -123,6 +123,16 @@ export function marketingPaidOf(p: Parameters<typeof marketingMayAdvertise>[0]):
 
 const BOUGHT = ["paid", "working", "delivered", "closed"];
 
+/** What the client bought, from the service orders: the purchase is
+ * the fact the website and the bought services rest on. */
+export function marketingBoughtOf(
+  orders: readonly { route: string; state: string }[]) {
+  const paid = orders.filter((r) => BOUGHT.includes(r.state));
+  return { website: paid.some((r) => r.route === "website"),
+    purchased: [...new Set(paid.flatMap((r) => MARKETING_ROUTES.find((x) =>
+      x.id === r.route)?.services ?? []))] as never };
+}
+
 /** The scope the engine works out from the client's stored records:
  * the services in scope and each service out with its reason. */
 export async function marketingScopeOf(ops: MarketingStoreOps,
@@ -139,15 +149,10 @@ export async function marketingScopeOf(ops: MarketingStoreOps,
     || !orders.ok) return null;
   const connections = conn.records.map((r) => ({
     platform: r.record.platform, state: r.record.state }));
-  // The purchase is the fact: a website order the client has paid for.
-  const website = orders.records.some((r) => r.record.route === "website"
-    && BOUGHT.includes(r.record.state));
-  const purchased = [...new Set(orders.records
-    .filter((r) => BOUGHT.includes(r.record.state))
-    .flatMap((r) => MARKETING_ROUTES.find((x) => x.id === r.record.route)
-      ?.services ?? []))];
+  const { website, purchased } = marketingBoughtOf(
+    orders.records.map((r) => r.record));
   const s = marketingScope({ client, period, paidAdvertising, website,
-    purchased: purchased as never,
+    purchased,
     ...(b.ok ? { budgets: b.record.budgets } : {}),
     ticked: connections.map((x) => x.platform), connections,
     capabilities: caps.records.map((r) => ({ platform: r.record.platform,

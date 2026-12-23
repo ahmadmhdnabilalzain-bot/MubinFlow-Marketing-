@@ -6,6 +6,7 @@ import type {
   MarketingContentKind, MarketingMediaAsset, MarketingPlatformId,
   MarketingPost,
 } from "@payroll/contract";
+import { marketingGulfDay } from "./period-at";
 
 /** What the client may narrow the library by. */
 export type MarketingLibraryFilter = {
@@ -41,7 +42,7 @@ function lineOf(a: MarketingMediaAsset, posts: readonly MarketingPost[]):
 
 function matches(e: MarketingLibraryEntry, f: MarketingLibraryFilter) {
   if (f.dueMonth !== undefined
-    && !(e.due ?? "").startsWith(f.dueMonth)) {
+    && !marketingGulfDay(e.due ?? "").startsWith(f.dueMonth)) {
     return false;
   }
   if (f.platform !== undefined

@@ -106,7 +106,7 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       for (const x of sr.refused) w.stopped.push(x);
       // the client's own choice to let the expert decide, asked first
       const ex = await marketingExpertApprovals(ports, v.view, w.waiting);
-      w.held = ex.held;
+      w.held = marketingHeldAfter(w.held, ex.held);
       if (ex.approved > 0) continue;
       const mt = await marketingMeetingTurn(e, client, period, w, batch);
       if (mt === "bound") return marketingOk({ walk: w });
@@ -120,6 +120,12 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
     }
   } finally { held.stop(); }
 }
+
+/** The pieces a walk holds: those the judge's loop held, with their
+ * verdicts, stay; what the expert could not approve is as last asked. */
+export const marketingHeldAfter = (held: MarketingWalk["held"],
+  expert: NonNullable<MarketingWalk["held"]>) =>
+  [...(held ?? []).filter((h) => h.verdicts !== undefined), ...expert];
 
 /** Takes the client's run lease, walks, and gives the lease back. */
 export async function marketingWalk(e: MarketingWalkEnv, client: string,

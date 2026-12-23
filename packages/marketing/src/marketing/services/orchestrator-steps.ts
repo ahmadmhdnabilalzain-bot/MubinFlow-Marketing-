@@ -17,6 +17,7 @@ import {
   marketingRefuse, type MarketingAnswer, type MarketingStoreOps,
 } from "../ports";
 import type { MarketingView } from "./orchestrator-facts";
+import { marketingGulfDay } from "./period-at";
 import {
   marketingAskedReviewers, marketingOnboardingReviewers,
 } from "./orchestrator-reviewers";
@@ -95,7 +96,7 @@ export async function marketingTriggers(ops: MarketingStoreOps,
   }
   const asked = await ops.list(v.client, "client-request");
   for (const r of asked.ok ? asked.records.map((x) => x.record) : []) {
-    if (!marketingPeriodHas(v.period, r.at)) continue;
+    if (!marketingPeriodHas(v.period, marketingGulfDay(r.at))) continue;
     out.push({ artifact: "work-request", key: r.id, period: v.period,
       from: { event: "client-request" } });
   }

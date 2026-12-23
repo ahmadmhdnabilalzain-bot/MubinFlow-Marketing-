@@ -9,7 +9,7 @@ import {
 } from "../ports";
 import {
   MARKETING_METER_ACTOR, marketingAuditNow, marketingDoor, marketingNow,
-  marketingTellOperator,
+  marketingKeyedId, marketingTellOperator,
 } from "./common";
 import { z } from "zod";
 import { marketingSizeCheck } from "./meter-size";
@@ -226,15 +226,14 @@ export async function marketingSettlePiece(
   }
   const o = out as { settlement: object; already: boolean;
     dropped: boolean };
-  if (o.already) return marketingOk({ settlement: o.settlement,
-    already: true });
+  // keyed, so a call after a failed write adds it and never twice
   const a = await marketingAuditNow(p, client, MARKETING_METER_ACTOR,
-    "move", [piece]);
+    "move", [piece], marketingKeyedId("settle-audit", client, piece));
   if (a) return a;
   if (o.dropped) {
     await marketingTellOperator(p, client, ["piece-dropped", piece]);
   }
-  return marketingOk({ settlement: o.settlement, already: false });
+  return marketingOk({ settlement: o.settlement, already: o.already });
 }
 
 /** Stores a cost, and, if its piece is settled at that moment, the

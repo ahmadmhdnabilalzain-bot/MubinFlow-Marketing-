@@ -46,14 +46,16 @@ export async function marketingDecide(env: Env, i: { client: string;
   const answer: MarketingOwnerAnswer = { id, decision: d.record.id,
     entry: d.record.entry, client: i.client, kind: i.kind, text,
     by: i.by, at: env.now() };
-  const sent = await env.store.create(i.client, "client-message", {
+  // filed and queued in one write: the client is sent what is logged
+  const done = await env.store.transaction(i.client, async (tx) => {
+    const put = await tx.create(i.client, "owner-answer", answer);
+    if (!put.ok) return put;
+    const sent = await tx.create(i.client, "client-message", {
     id: `msg-${id}`, client: i.client, direction: "out", state: "queued",
     reason: "owner-answer", text, to: e.record.email, at: answer.at });
-  if (!sent.ok && sent.code !== "exists") {
-    return marketingRefuse("store-failed", sent.message);
-  }
-  const put = await env.store.create(i.client, "owner-answer", answer);
-  if (!put.ok) return marketingRefuse(put.code === "exists"
-    ? "already-decided" : "store-failed", put.message);
+    return sent.ok || sent.code === "exists" ? marketingOk() : sent;
+  });
+  if (!done.ok) return marketingRefuse(done.code === "exists"
+    ? "already-decided" : "store-failed", done.message);
   return marketingOk({ answer });
 }

@@ -80,7 +80,9 @@ export async function marketingAnswerSupport(env: Env,
       if (left <= 0) return out;
       const rs = await env.store.list(client, "support-reply",
         (x) => x.entry === e.id);
-      const prior = rs.ok ? rs.records.map((x) => x.record) : [];
+      // unread replies are not no replies: the next pass looks again
+      if (!rs.ok) continue;
+      const prior = rs.records.map((x) => x.record);
       if (prior.some((r) => ["answered", "held", "owner"]
         .includes(r.outcome))) continue;
       const waits = prior.filter((r) => r.outcome === "deferred")
