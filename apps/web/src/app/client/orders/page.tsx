@@ -13,7 +13,7 @@ import { readApi } from "../../../server/api-call";
 import { moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
-import { aed, day, DOT, range } from "../../../lib/format";
+import { aed, day, range } from "../../../lib/format";
 import { paymentsOn } from "../../../server/flags";
 import { appLine } from "../../../lib/app-lines";
 import { pageTitle } from "../../../lib/page-title";
@@ -130,8 +130,8 @@ export default async function Orders() {
             "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 "
             + "px-5 py-3 " + (k > 0 ? "shadow-[0_-1px_0_var(--app-line)]"
               : "")}>
-          <span className="app-t-small" dir="ltr">{i.number}{DOT}
-            {day(locale, i.issuedOn)}</span>
+          <span className="app-t-small whitespace-nowrap" dir="ltr">
+            {i.number} ·{" "}{day(locale, i.issuedOn)}</span>
           <span className="flex items-center gap-4">
             <span dir="ltr" className="figure app-t-label">
               {aed(locale, i.grossFils / 100)}</span>

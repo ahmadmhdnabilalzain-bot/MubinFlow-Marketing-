@@ -127,6 +127,16 @@ async function progressOf(s: HostKit["ports"]["store"], client: string,
   return { facts, quality, staging: stagingOf(build?.round) };
 }
 
+/** How the job ended, if it has: closed wins over delivered. */
+async function endedOf(s: HostKit["ports"]["store"], client: string,
+  job: string): Promise<"delivered" | "closed" | undefined> {
+  const h = await s.list(client, "job-history", (x) =>
+    x.jobNumber === job && (x.kind === "closed" || x.kind === "delivered"));
+  if (!h.ok || h.records.length === 0) return undefined;
+  return h.records.some((x) => x.record.kind === "closed")
+    ? "closed" : "delivered";
+}
+
 /** What the job page shows, read in one place. */
 export async function jobView(k: HostKit, client: string, job: string,
   deps?: HostingDeps | null, lang: Lang = "en") {
@@ -158,7 +168,8 @@ export async function jobView(k: HostKit, client: string, job: string,
   const order = await node.orderClockFor(client, now, k.records);
   const facts = { ...prog.facts, built: built > 0,
     buildStarted: order?.stage === "building" };
-  return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
+  return { ended: await endedOf(s, client, job),
+    job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
     waiting }, order: pay.order ?? null, paid,
   hosting: h.ok ? h.record : null,
   rounds: rounds.ok ? rounds.records.map((r) => r.record) : [],

@@ -62,6 +62,10 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
       <div className="min-w-0">
         <h2 className="app-t-h3">{view.title}</h2>
         <p className="app-t-small mt-0.5">{view.lead}</p>
+        {kind === "several" && docs ? <p className="app-t-small mt-1">
+          {docs.title}{" "}<Link className={"inline-flex min-h-11 "
+            + "items-center underline"} href="/client/documents">
+            {docs.action}</Link></p> : null}
       </div>
     </div>
     {view.go ? <Button asChild className="w-full shrink-0 sm:w-auto">

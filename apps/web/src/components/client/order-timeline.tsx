@@ -107,7 +107,7 @@ function Heading({ id, locale }: { id: string; locale: Locale }) {
 
 export type OrderTimelineProps = { entries: TimelineEntry[];
   website: boolean; pay: boolean; service?: Service | undefined;
-  withUs?: boolean | undefined;
+  withUs?: boolean | undefined; owed?: boolean | undefined;
   passed?: readonly string[] | undefined;
   /** The half of a combined order this is. */
   half?: "logo" | "website" | undefined;

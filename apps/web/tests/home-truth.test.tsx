@@ -94,7 +94,7 @@ describe("3: the client's step carries its action", () => {
     const entries = [{ step: "pictures-made" as const,
       at: "2027-01-01", href: null }];
     const todo = stepsToCome(entries, { website: true, pay: true,
-      passed: ["brief-signed"] });
+      owed: true, passed: ["brief-signed"] });
     expect(todo[0]!.id).toBe("payment");
   });
 });
