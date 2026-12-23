@@ -28,6 +28,27 @@ export function loadState(lane) {
 export const dropState = (lane) => fs.rmSync(stateFile(lane),
   { force: true });
 
+const alive = (pid) => {
+  try { process.kill(pid, 0); return true; } catch { return false; }
+};
+
+/** One start at a time on a lane; returns the way to let go. */
+export function lock(lane) {
+  fs.mkdirSync(home(), { recursive: true, mode: 0o700 });
+  const file = path.join(home(), `${lane}.lock`);
+  for (let go = 0; go < 2; go++) {
+    try {
+      fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
+      return () => fs.rmSync(file, { force: true });
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+      if (alive(Number(fs.readFileSync(file, 'utf8')))) break;
+      fs.rmSync(file, { force: true });
+    }
+  }
+  throw new Error(`lane ${lane} is already starting`);
+}
+
 /** A folder for pictures and recordings: never inside the repository. */
 export function outDir(lane, asked) {
   const dir = path.resolve(asked ?? path.join(home(), lane));

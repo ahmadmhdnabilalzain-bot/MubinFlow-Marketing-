@@ -156,6 +156,7 @@ test('ending writes the cap first and is confirmed', async () => {
 test('stop ends the lane\'s own machine and no other', async () => {
   const ended = [];
   const d = (name) => ({ end: async (id) => ended.push(id),
+    billed: async () => null,
     ask: async () => ({ unfetched: [] }),
     pods: async () => ({ pods: [{ id: 'm', name }] }) });
   saveState('a', { id: 'm', at: 0, usdPerHour: 1 });

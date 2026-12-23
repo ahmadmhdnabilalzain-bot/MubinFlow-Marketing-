@@ -17,3 +17,17 @@ Run with the real tool on rented machines, after the review's fixes.
 
 Not run live: the four-hour limit, a full volume, a lost rental answer and
 a boot that hangs. Each has a test on a stand-in machine only.
+
+## Second review (16:15 to 16:30 UTC)
+
+| Step | Result |
+|---|---|
+| `start` | takes are set to copy to the store by themselves |
+| 16 s take, `record off`, no other command | copied, sum checked |
+| `status` | nothing left only on the machine |
+| `stop` | ended, machine hours written to the spend log |
+| `kept fetch` of that take | came back whole |
+| store health | the disk reports 626 781 GB; the volume has 20 of 40 GB free |
+
+Not run live: a rental answer lost, two volumes of one name, the 4-hour
+and idle ends with a copy running. Each has a test on a stand-in only.

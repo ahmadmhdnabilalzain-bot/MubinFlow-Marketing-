@@ -1,8 +1,8 @@
 # Chartogne-Taillet
 
 - Link: https://chartogne-taillet.com/en
-- Kind: a champagne grower's site: 3D engraved village, painted vine plots,
-  wine and history pages
+- Kind: a champagne grower's site: engraved village, map of vine plots,
+  wine, history and contact pages
 - Business and audience: a family champagne house; buyers, sommeliers,
   visitors
 - Source: the owner's list. Credit correction: the menu says "Website by
@@ -10,142 +10,197 @@
 - Seen: 2026-12-23. RTX 4090, desktop and phone. Store: chartogne-taillet/
 - Sector: food, beverage and culinary
 
+Times below are seconds in the desktop recording (512 s) unless "phone"
+(48 s) is named. All sheets were read at ten pictures a second; the pointer
+and a menu press at thirty.
+
 ## 1. Page list
 
-Age gate, village (plots), flat map, a plot page (e.g. Les Barres), wines
-list, history, contact, legal information. Languages FR, EN, JP. Seen:
-all but legal and not-found; of the seven wines, about five.
+Age gate, title, village view, parcel map, a plot view (Les Barres), its
+reading page, main menu (Plots, Wines, History, Contact), wines, history,
+contact. Languages FR, EN, JP. Seen: all these. Not visited: legal, the
+other plots' pages, not-found.
 
 ## 2. Arrival
 
-A dark first screen with a small wordmark, then a cream sheet wipes up.
-The age statement types in letter by letter, engraved map patches fade in
-behind it in blocks; "Enter" with a thin line. Then huge spaced letters
-spell "Parcelles de Chartogne-Taillet" before dissolving into the 3D view.
-Acts in a few seconds after Enter; a progress bar fills along the foot on
-the phone.
+(The first 1.1 s of the desktop clip belong to the site visited before.)
+
+1. A blank cream sheet, then "Enter", the logo, and the age sentence typing
+   in letter by letter in random order (2.4 to 3.4 s, about 1 s).
+2. An engraved map then appears behind it in blocks, like tiles.
+3. After Enter the letters fall out at random (1.3 s), and "Parcelles de
+   Chartogne Taillet" assembles from letter fragments in four widely spaced
+   lines while a line fills below (about 1.5 s).
+4. The words break into tiles that become the engraved village (1 s); the
+   camera settles by itself.
+
+About 5 s from Enter to the village.
 
 ## 3. Shot list
 
-1. Village: a bird's-eye engraving in 3D; the camera drifts and zooms out
-   slowly by itself; drag pans.
-2. Map: the 3D view flattens to an engraved map with an inset second area.
-3. Plot: the title dissolves into rising dots and the camera moves into a
-   painted vine row made of soft dots that shimmer and drift.
-4. Plot page: the dots give way to plain paper; facts, soil, wine and
-   photographs scroll in the normal way.
-Desktop: the plot views are one screen; the reading pages are long.
+First screen, nobody touching: 4 to 19 s desktop (15 s), 0 to 12 s phone.
+The engraved tiles behind the age sentence keep shifting; the text is still.
+
+1. Village (30 to 38 s): a bird's-eye engraving with faint clouds and small
+   markers on the plots.
+2. Map (38 to 41 s): the camera rises to a flat parcel map; a framed title
+   "Merfy et Saint Thierry", an inset detail card on the right and the plot
+   names in one row at the foot.
+3. Choosing a plot (87 to 90 s): its title assembles, the map turns and
+   zooms into engraved vine rows; a small solid block spins briefly.
+4. 95 to 97 s: the engraving fades to blank paper and colour dots bloom into
+   a painted vineyard (0.8 s). This is the site's main moment.
+5. It then stays, leaves shimmering and drifting, the title scattering and
+   reforming now and then (seen for more than 60 s).
+6. Plot page (423 to 511 s): the painting bursts into dots and is gone
+   (1.3 s); "The plot's soil" with colour, moisture, exposure; long text; a
+   dark photograph of a bottle lying on the soil; a soil depth diagram with
+   named layers; a root drawn downward as one scrolls; "The wine's
+   specificities"; the bottle rising into view; a large pull quote; "Aging"
+   with a barrel photograph; "Maturation"; a technical sheet download;
+   "Discover plots".
 
 ## 4. Models and scenes
 
-A village, fields, trees and buildings drawn as an engraving (seven small
-model files, 464 KB); vine rows as thousands of coloured discs of varying
-size. Bottles are photographs with a soft shadow.
+Seven model files load with the home (computed: 464 KB together). The
+village is drawn as an engraving; the vineyard as thousands of soft colour
+discs. Bottles are photographs with a soft shadow.
 
 ## 5. Materials, light, effects
 
-Flat ink-on-paper shading; paper grain; the plot scene has soft, even
-light, no shadows, gentle size pulsing of dots.
+Ink-on-paper shading with paper tint; no hard shadows. Three effects carry
+the site: letters assembling from fragments, pictures arriving as tiles, and
+colour arriving as dots.
 
 ## 6. Colour and theme
 
-Paper #f6ead2 and #fdf8ec; ink near #1e1e1e; a brick red #c65a5a for the
-cursor square and titles; plot scenes greens, peach, pink grapes on cream.
+Cream #f6ead2 and near-white #fdf8ec; ink near #1e1e1e; brick red #c65a5a for
+the pointer square, current item and chapter titles. Colour appears only in
+the painted plot and the photographs.
 
 ## 7. Type
 
-A classical serif (Sabon measured) with very wide letter spacing for
-headings; a script face for the signature. Sizes up to 31 px by the
-measure, but headings render much larger on the plot views.
+One classical serif (computed: Sabon), capitals with very wide tracking for
+titles. Measured on the frames (desktop): title-screen capitals about 80 px,
+menu words about 55 px on a 160 px line pitch, body text under 20 px (the
+computed sizes reach only 31 px). Body text is small for a wide screen.
 
 ## 8. Layout
 
-Centre composition with very wide margins. Menu word top left, note and
-"map" top right, plot names in one row at the foot.
+Centred compositions in very wide margins. Fixed: menu word top left, sound
+note and "Map" top right. The plot list is one thin row at the foot. Reading
+pages use one narrow column, or two for pairs of paragraphs.
 
 ## 9. Menu and moving about
 
-"Menu" (stacked letters) opens a cream page over the whole screen: Plots,
-Wines, History, Contact in large spaced capitals, a red progress rule,
-languages and socials, the credit. "Close" returns. A map link stays top
-right. Plot names at the foot jump to plots.
+Main menu (138.3 to 139.4 s, 1.1 s to assemble): white page, faint grid,
+logo above four spaced words, a red upright rule beside the current one,
+languages, legal and social links at the foot. Choosing a word turns it red,
+the letters dissolve (0.6 s) and the new page assembles (about 1.5 to 2 s in
+all). Plot names at the foot jump between plots.
 
 ## 10. Page changes
 
-Fades to cream, about 0.5 to 1 s; no hard cuts.
+Always through blank paper: letters break up, paper, new letters assemble.
+About 1.5 to 2.5 s. No hard cut and no sliding panel.
 
 ## 11. Buttons, links, cursor
 
-The cursor is a solid square that grows over things (red on light, grey on
-menus). "Discover" with a falling line; a red rule under the active plot.
+| Item | Rest | Pointer or press | Time |
+|---|---|---|---|
+| Pointer | small dot | red square about 90 px trails it | about 0.2 s |
+| Pointer in menus | | square turns grey | |
+| Square over a list | free | shrinks into the item (chosen) | 0.3 s |
+| Enter | red word | square covers it, word stays | |
+| Menu word | black | turns red; old one returns | about 0.2 s |
+| Wine in list | grey | black, bottle and name change | 0.9 s |
+| History link "Discover" | with a line | hover not filmed | |
 
 ## 12. Play
 
-Drag the landscape, click plot markers and names, pick wines, read soil
-layers, download a technical sheet.
+Move and click the map, pick plots, pick wines, scroll the reading pages,
+download a technical sheet, switch language. Dragging the landscape was not
+filmed.
+
+Wines (225 to 260 s): the old bottle fades out upward (0.4 s), the next fades
+in and its name assembles; grape, planting and exposure sit beside it.
+Sainte-Anne, Le Rosé, Orizeaux, Les Barres, Chemin de Reims, Les Couarres
+and Heurtebise were all shown.
 
 ## 13. Pictures and film
 
-One dark soil photograph, one barrel photograph, one old engraving of an
-abbey, bottle cut-outs.
+One old engraving of an abbey (history), a horse in autumn vines, a soil
+photograph, a barrel photograph, bottle cut-outs. No film.
 
 ## 14. Sound
 
-A note icon toggle top right; we heard nothing with it untouched. Music was
-not turned on: could not be judged.
+A note control top right. The desktop track has sound from 25 to 139 s and
+327 to 426 s (map and plot views) and is silent in the menu and reading
+pages; phone 22 to 45 s. It was not heard by the viewer and is not judged.
 
 ## 15. Words
 
-Quiet, specific: soil, moisture, exposure, depths in metres, barrel size.
-The history page opens with one large red title.
+Quiet and specific: soil, moisture, exposure, depths, barrel size. History is
+three short chapters (Benedictine, family, wine grower) and one large line:
+"Every gesture is guided by a request from the plants, the vines and our
+environment."
 
 ## 16. How it sells
 
-No shop or price. Proof is the detail of each plot. Contact page shows the
-grower's name and address very large, phone and email. Two clicks from
-anywhere.
+No shop or price. Proof is the detail of each plot. Contact sets the grower's
+name and address in huge red letters, with email, Facebook and Instagram.
 
 ## 17. Phone
 
-The same village, taller; the menu fills the screen. 60 frames a second.
+Same gate (engraving moving, language switch at the foot), same title and
+village, taller. A red square stays near the top. Menu fills the screen with
+the four words, legal and social links, credit and languages. No sideways
+scroll was seen. 60 frames a second on the test machine. Reading pages and
+wines were not opened on the phone.
+
 Tablet: not looked at.
 
 ## 18. Speed
 
-First picture about 1.3 to 1.7 s, full load 6.6 to 17 s (software
-browser). 60 fps on the RTX 4090.
+First picture about 1.3 to 1.7 s; full load 6.6 s (phone) and 17 s (desktop)
+in a software browser. 60 frames a second on the RTX 4090.
 
 ### Figures
 
-- First load 8.7 MB; 7 model files, 464 KB.
-- Page height equals the screen on the entry; canvas 1.
-- Type sizes 11 to 31 px.
+- First load 8.7 MB; 7 model files.
+- Entry page height equals the screen; one canvas.
+- Computed type sizes 11 to 31 px.
 
 ## 19. The owner's words
 
-- 3D vineyard you explore: found (village and plot views).
-- Soil layers: found, "Soil level I, II, III" with names and depths.
+- A 3D vineyard you explore: found (village and plot views).
+- Soil layers: found, named layers with depths.
 - Terroir map: found.
-- Harvest chapters: not found in the pages opened.
+- Harvest chapters: not found on the pages opened.
 
 ## 20. Why it feels expensive
 
 1. One engraving style carries the whole brand.
-2. The plot scene turns paint into a place.
-3. Facts are precise enough to be trusted.
-4. Silence, space and slow motion.
-5. The cursor and rules are small signatures.
+2. Paint arriving on an engraving turns a map into a place.
+3. Facts precise enough to be trusted.
+4. Every change uses the same three effects.
+5. Slow motion and empty space.
 
 A cheap version would use stock vineyard photos and a bottle carousel.
+
+Weak points: waits of 1.5 to 2.5 s on every change; small body text; no way
+to buy.
 
 ## 21. For our agents
 
 - Choose one drawing style from the client's own craft and keep it.
 - Put a map of the real place in the site when place is the product.
-- A small client (a date farm, a honey maker): one illustrated map with
-  four stops and a facts page each.
-- Recipe: a flat-shaded low-poly landscape with line textures, a
-  dot-particle shader for planting, camera pan limits, plain reading pages.
-  Client supplies plot facts, photos, a map.
+- One signature reveal (drawing to colour), used once per visit.
+- A small client (a date farm, a honey maker): one illustrated map with four
+  stops and a facts page each.
+- Recipe: flat line-art landscape, a dot reveal, SVG letter assembly, plain
+  reading pages. The client supplies plot facts, photographs and a map.
 
-Missing: sound on, three wines, legal and not-found, tablet, timed hovers.
+Missing before this is complete: legal and not-found, other plot pages,
+dragging the landscape, hover on links, phone reading pages and wines,
+tablet.

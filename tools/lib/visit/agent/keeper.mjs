@@ -7,7 +7,12 @@ import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { allowed, live } from './serve.mjs';
 import { terminate } from './end.mjs';
-import { done, list, place, put } from './shelf.mjs';
+import { done, list, place, put, room } from './shelf.mjs';
+
+const statfs = (dir) => {
+  const s = fs.statfsSync(dir);
+  return s.bavail * s.bsize;
+};
 
 /** What this store speaks: an older one could overwrite. */
 export const STORE = 2;
@@ -33,7 +38,9 @@ async function answer(req, res, root) {
   const [kind, site, name, ...more] = seg;
   if (!kind) {
     return send(res, 200, { ready: true, store: STORE,
-      ageMin: Math.round(process.uptime() / 60) });
+      ageMin: Math.round(process.uptime() / 60),
+      statfsGb: Math.round(statfs(root) / 1e9),
+      roomGb: Math.round(room(root) / 1e8) / 10 });
   }
   if (kind === 'list') {
     return send(res, 200, list(root, site, u.searchParams.has('all')));
