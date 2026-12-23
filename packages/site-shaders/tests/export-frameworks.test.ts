@@ -23,18 +23,18 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
  * got its own id, so two on one page stay two; and again when a lost
  * context began to bring the still back. */
 const HTML_BEFORE: Record<string, string> = {
-  grain: "423fa3c709bcb7a1", mesh: "bb8600d5efbe5729",
-  noise: "3ba41aa9afdb52d4", orb: "99b6677196e9209e",
-  blob: "98ef0cca6a853642", glass: "8b7f69874a7b4cca",
-  gallery: "d65e8fee8ac5d02b", tunnel: "d0301934747758d8",
-  chroma: "ffef2546ebeee945", film: "4509cf2f503fc997",
-  tilt: "60d9e73cefa9a042", beams: "882c60ff52891a48",
-  marquee: "5dbb5011f5e2a826", wobble: "e4ff03509e5c551c",
-  carousel: "53f443d996ba2955",
+  grain: "7542fce4d04355ed", mesh: "9cbe33506855d025",
+  noise: "25aae18bdf4918ba", orb: "05bc32ebc3da4b6f",
+  blob: "6355108bde849dfa", glass: "2a1c981294fecbcb",
+  gallery: "b509d8c1e1a4f910", tunnel: "897b64924b08cf1e",
+  chroma: "96c363b37a986c50", film: "6b97d3fe1af87c02",
+  tilt: "13153745ac4f633b", beams: "8656adfca6617f23",
+  marquee: "2c5052387b0495e4", wobble: "ebe0566e83408d27",
+  carousel: "958079b5473fa584",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "91913746d3e2541c", sculpt: "2e4f3cdd4a819747",
-  glow: "dcbefa001d4cc49c", star: "4d44a38d29587cb8",
+  helix: "40f27da988073913", sculpt: "75fbd865a1ba76e2",
+  glow: "dcecaeea6eb83e5d", star: "34e5c0ec7c7f20dc",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });

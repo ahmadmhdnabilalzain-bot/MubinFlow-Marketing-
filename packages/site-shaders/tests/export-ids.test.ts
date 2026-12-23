@@ -18,3 +18,14 @@ describe("the ids of exported effects", () => {
     expect(out.file).toBe("mf-fx-orb.html");
   });
 });
+
+describe("the id of one snippet", () => {
+  it("does not depend on how the options were written", () => {
+    const hexes = ["#101820", "#ff2d2d"];
+    const a = marketingExportEffect("orb", hexes,
+      { maxDpr: 1, budget: false }).html;
+    const b = marketingExportEffect("orb", hexes,
+      { budget: false, scrollRate: 0.6, maxDpr: 1, force: false }).html;
+    expect(b).toBe(a);
+  });
+});

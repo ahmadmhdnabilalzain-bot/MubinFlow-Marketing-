@@ -177,12 +177,10 @@ export function marketingExportEffect(name: PresetName,
 function exportHtml(name: PresetName, hexes: readonly string[],
   o: MarketingExportOptions): MarketingExported {
   const pre = buildPreset(name, hexes);
-  const id = o.id ?? `mf-fx-${name}-${mark(JSON.stringify(
-    [hexes, o]))}`;
   const cols = Array.from(colourUniform(pre.colours)).map(
     (v) => Math.round(v * 1e4) / 1e4);
   const js = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
-  const cfg = `{id:${js(id)},\nvs:${pieces(VERTEX)},\n`
+  const body = `vs:${pieces(VERTEX)},\n`
     + `fs:${pieces(pre.fragment)},\ncols:${numbers(cols)},\n`
     + `n:${pre.colours.length},scrollRate:${o.scrollRate ?? 0.6},`
     + `maxDpr:${o.maxDpr ?? 1.5},\nbudget:${o.budget !== false},`
@@ -192,6 +190,9 @@ function exportHtml(name: PresetName, hexes: readonly string[],
     p.replace(/'/g, "%27")).replace(/"/g, "'"));
   const bg = o.poster
     ? `center / cover no-repeat url(${url(o.poster)}),\n${grad}` : grad;
+  // Named from what it holds, so the same snippet keeps the same id.
+  const id = o.id ?? `mf-fx-${name}-${mark(body + bg)}`;
+  const cfg = `{id:${js(id)},\n${body}`;
   const html = `<div id="${attr(id)}" class="mf-fx" data-fx="still"\n`
     + `style="position:relative;overflow:hidden;width:100%;height:100%;\n`
     + `background:${bg}"></div>\n`
