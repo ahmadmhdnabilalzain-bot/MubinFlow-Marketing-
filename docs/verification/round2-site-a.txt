@@ -89,3 +89,15 @@ ar: assembled 6 blocks, runtime 7188 gzip bytes
     bar: static
     hours: مغلق الآن
     counted: 12 4,500+ ٩٨٪
+
+4. Page runtime, proven in real Chromium by the tests named
+   tools/web-page-words.test.mjs: the runtime's own words are Arabic on
+     an Arabic page
+   tools/web-runtime-audit.test.mjs: page language by default; a block
+     put away stops drawing; a phrase is shown once; sharp 3D canvas
+   tools/web-browser-tests.test.mjs: a browser test that never ends is
+     cut off and leaves no browser behind
+   tools/web-live-safety.test.mjs: the stage proof ends by itself
+
+5. All test files of the unit's paths, with the rival and pool tests:
+   600 tests, 597 pass, 2 skipped (no toktx encoder here).
