@@ -1244,6 +1244,6 @@
   "evidence": [
    "docs/briefs/w-sector-bar.md"
   ],
-  "why": "the comparison runs when the study is finished; precedence in code is being built"
+  "why": "comparison waits for the study; code in work"
  }
 ]
