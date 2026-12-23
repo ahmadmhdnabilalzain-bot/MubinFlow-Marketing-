@@ -41,7 +41,9 @@ export function refusal({ branch, reason }, heads = []) {
   // git matches a partial ref too: heads/main deletes main
   const bare = branch.replace(/^(refs\/)?(remotes\/)?(origin\/|heads\/)*/,
     '');
-  if ([...PROTECTED, ...heads].includes(bare)) return `refusing to delete ${bare}`;
+  if ([...PROTECTED, ...heads].includes(bare)) {
+    return `refusing to delete ${bare}`;
+  }
   return '';
 }
 
