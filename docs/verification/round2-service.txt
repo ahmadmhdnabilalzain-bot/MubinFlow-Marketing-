@@ -18,3 +18,5 @@ item 4: two processes, 25 read-and-write turns each on one order
   exit codes 0,0; counted 50 of 50
 item 2: a local stand-in answers 502 to the second turn
   requests 3; turn 2 sent again unchanged: true; tool runs 1; ended finished after 2 turns
+batch: the process stops while waiting and a new one takes the run
+  batches sent 1; ended finished, batched true; ids kept after recording 0

@@ -21690,10 +21690,19 @@
     "seo",
     "flow"
    ],
-   "check": "code",
-   "evidence": [
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The batch path is kept and safe over a restart; no run ",
+    "reaches it while every agent of a not-live step holds a ",
+    "tool."
+   ],
+   "also": [
     "tools/rules-u11.test.mjs",
-    "packages/queue/tests/round2-queue.test.ts",
+    "packages/queue/tests/batch.test.ts",
+    "packages/runner/tests/batchable.test.ts",
+    "packages/queue/tests/round2-batch.test.ts",
     "tools/leftovers.test.mjs"
    ],
    "kinds": "seo-geo"

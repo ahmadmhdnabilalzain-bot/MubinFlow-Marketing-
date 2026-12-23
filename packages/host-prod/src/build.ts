@@ -237,9 +237,9 @@ async function parties(c: HostConfig, d: Ctx, db: SqlRunner,
 async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
   parts: Parts, db: SqlRunner) {
   // a sent batch's id is kept in the database, over a restart
-  const metered = { ...vendors.metered, batch: { ...vendors.metered.batch,
-    keep: pgBatchKeep(db) } };
-  const m = await chooseSession(metered, d.session
+  vendors.metered.batch = { ...vendors.metered.batch,
+    keep: pgBatchKeep(db) };
+  const m = await chooseSession(vendors.metered, d.session
     ?? doorSession(sdkSession(), { estimateUsd: 0.12 }));
   if (m.mode === "metered") parts.on("vendor:model", m.why);
   else if (c.vendors.model.on) parts.notConnected("vendor:model", m.why);

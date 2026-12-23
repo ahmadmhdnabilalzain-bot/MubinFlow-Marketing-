@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "all",
    "words": [
-    "session, never a pushed file (public repository). ⏎ step ",
-    "recorded on our two orders must open the guides of its own ",
-    "work,"
+    "session, never a pushed file (public repository). ⏎ held ",
+    "piece must not stop the others), service (approved pieces ",
+    "becoming"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27099,6 +27099,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/pay-start-check.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// A production host with payments on starts only when ",
+    "Stripe can take ⏎ // is missing is said by the name of its ",
+    "setting, never by a value."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-pay-start.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/registry.ts",
    "rules": 1,
    "kinds": "all",
@@ -34658,6 +34672,22 @@
    ]
   },
   {
+   "id": "packages/queue/src/batch-session.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// before the first look: a restart looks at the same ",
+    "batch and never ⏎ * long to wait between looks and at most ",
+    "how many looks. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/queue/src/budget.ts",
    "rules": 1,
    "kinds": "all",
@@ -34731,7 +34761,7 @@
   },
   {
    "id": "packages/queue/src/metered-session.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// waits at least `retry-after` seconds, longer each time, ",
@@ -35165,11 +35195,9 @@
    "words": [
     "* included, is refused, never run on a guess. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/batchable.test.ts"
    ]
   },
   {
@@ -41289,6 +41317,37 @@
    "evidence": [
     "packages/worker-service/tests/ads-decisions-kit.ts",
     "packages/worker-service/tests/ads-run.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/approved-job.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Once for each piece and reason, never at every tick. ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/approved-words.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// The words of a post: the released copy, whole. Never ",
+    "cut and never ⏎ /** Why the words do not fit the platform, ",
+    "or null. A capability row"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

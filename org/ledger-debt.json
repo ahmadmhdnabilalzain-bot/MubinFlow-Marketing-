@@ -778,5 +778,20 @@
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
+ },
+ {
+  "id": "4ma",
+  "grade": "partial",
+  "unit": "service",
+  "plan": [
+   "The batch path is kept and safe over a restart; no run reaches it",
+   "while every agent of a not-live step holds a tool."
+  ],
+  "files": [
+   "packages/queue/tests/round2-batch.test.ts",
+   "packages/runner/tests/batchable.test.ts"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
  }
 ]
