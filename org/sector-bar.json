@@ -8,7 +8,8 @@
  "sectors": [
   {
    "id": "gaming-sports-entertainment",
-   "guide": null,
+   "guide":
+    "skills/taste/library/sector-bars/gaming-sports-entertainment.md",
    "references": [
     {
      "name": "Lando Norris",

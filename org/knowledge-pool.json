@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 242,
-   "bytes": 1319953
+   "files": 245,
+   "bytes": 1330253
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 94,
-   "bytes": 300362
+   "files": 93,
+   "bytes": 294484
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 405615
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238870
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137225
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238870
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137225
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
-     "taste",
-     5878
+     "08ab14362273dca2",
+     "review-bar",
+     6010
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42120,6 +42120,22 @@
        "0569d657a7e948e6",
        "taste",
        2558
+      ]
+     },
+     "sector-bars": {
+      "gaming-sports-entertainment.md": [
+       "Gaming, sports and entertainment: the minimum w...",
+       "The owner's floor for this sector. No site of o...",
+       "a3ea479cfbfa55af",
+       "review-bar",
+       4064
+      ],
+      "index.md": [
+       "Sector floors for websites",
+       "The least a client's website must do in its sec...",
+       "f78ae064eb366d5f",
+       "review-bar",
+       226
       ]
      },
      "social": {

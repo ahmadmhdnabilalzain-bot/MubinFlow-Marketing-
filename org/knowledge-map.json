@@ -13224,6 +13224,57 @@
      "segment": "studies"
     }
    }
+  },
+  {
+   "match": "skills/taste/library/sector-bars/index.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/gaming-sports-ent",
+    "ertainment.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/SKILL.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "review-bar"
+    }
+   }
   }
  ]
 }
