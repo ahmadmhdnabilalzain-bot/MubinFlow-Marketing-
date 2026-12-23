@@ -144,8 +144,11 @@ has no page changes; chapters join through empty rings.
 | Character "+" | thin circle | not filmed | not pressed |
 | Main site CTA | cyan outline slab | not filmed | not sent |
 
-System cursor only. Economy figures count up from about a third of their
-value in 2 s when they come into view.
+System cursor only. Economy figures (volume traded, yearly output, coins
+earned daily) count up from about a third of their value in 2 s when they
+come into view, with two cyan buttons under them (economic report,
+marketplace). Pointing at "Experience" in the main site's top bar drops a
+small dark list of three games, the pointed one on a cyan bar.
 
 ## 12. Play
 
@@ -191,6 +194,8 @@ positions" under a hiring call.
   a cookie card covers the lower third until accepted.
 - Main site: film behind a sign-up card that fills most of the screen;
   burger menu with a plain list.
+- The loader is far longer on the phone recording: about 2 to 15 s on the
+  emblem (rec-008), against 3 to 4 s on the desktop.
 - 60 frames a second. Tablet: could not be seen (no rental credit for
   another machine on the second visit).
 
@@ -236,3 +241,14 @@ on inner pages.
 - A small client's site: a few drawn layers with parallax, a chapter rail,
   one action always in reach.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. Corrected
+or added: point 11 (the games drop-down, the buttons under the figures) and
+points 17 and 18 (the long phone loader). Read at one picture every two or
+three seconds only; no close-ups, so hover, menu and word timings stand on
+the first reader's word.
+
+Unseen: the other game pages, legal pages, the Experience's not-found page,
+menu item and button hovers, the trailer, the tablet.
+

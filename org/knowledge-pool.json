@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2794,
-   "bytes": 14955933
+   "bytes": 14956774
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42893,9 +42893,9 @@
       "star-atlas.md": [
        "Star Atlas",
        "a separate scroll flight in 3D (the \"Experien...",
-       "a8e187e49c39d538",
+       "c9bc0b9c6a6032df",
        "studies",
-       10700
+       11541
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
