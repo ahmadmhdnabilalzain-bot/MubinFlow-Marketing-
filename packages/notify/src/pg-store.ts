@@ -10,7 +10,7 @@ import {
 } from "./store";
 
 const SUBS = "notify/sub", INBOX = "notify/inbox", HELD = "notify/held";
-const SEEN = "notify/seen";
+const SEEN = "notify/seen", CLAIM = "notify/claim";
 
 /** Adds a row only if its key is free. */
 const addOnce = (db: SqlRunner, now: () => string, area: string,
@@ -32,6 +32,24 @@ async function takeHeld(db: SqlRunner, at: number): Promise<Held[]> {
     if (won.rows.length > 0) out.push(h);
   }
   return out.sort((a, b) => a.at.localeCompare(b.at));
+}
+
+/** Takes a free or run-out claim by a write only one taker wins. */
+async function claim(db: SqlRunner, now: () => string, key: string,
+  at: number): Promise<boolean> {
+  const until = JSON.stringify(at + LEASE_MS);
+  if ((await addOnce(db, now, CLAIM, key, at + LEASE_MS)).rows.length > 0) {
+    return true;
+  }
+  const had = await db.query("select value from host_kv where area = $1 "
+    + "and key = $2", [CLAIM, key]);
+  const old = had.rows[0]?.value;
+  if (old === undefined || Number(JSON.parse(String(old))) > at) {
+    return false;
+  }
+  return (await db.query("update host_kv set value = $4 where area = $1 "
+    + "and key = $2 and value = $3 returning key", [CLAIM, key, old,
+    until])).rows.length > 0;
 }
 
 export function pgNotifyStore(db: SqlRunner, now: () => string):
@@ -81,6 +99,11 @@ NotifyStore {
     async doneHeld(id) {
       await db.query("delete from host_kv where area = $1 and (key = $2 "
         + "or split_part(key, '/', 2) = $2)", [HELD, id]);
+    },
+    claim: (key, at) => claim(db, now, key, at),
+    async release(key) {
+      await db.query("delete from host_kv where area = $1 and key = $2",
+        [CLAIM, key]);
     },
     async seen(key) {
       return (await db.query("select key from host_kv where area = $1 and "

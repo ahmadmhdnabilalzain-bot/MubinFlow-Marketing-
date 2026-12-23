@@ -58,6 +58,11 @@ async function cover(ctx: YtCtx, client: string, token: string,
   const r = await send(ctx, { client, platform: PLATFORM }, token, {
     method: "POST", url: `${HOST.thumb}/thumbnails/set`,
     query: { videoId: id }, bytes: { data: b.bytes, type: typeOf(file) } });
+  // Asked to wait: the key is left open, so a repeat after the wait
+  // sets the cover alone (the film's steps are kept).
+  if (!r.ok && r.code === "rate-limited") return marketingRefuse(
+    "rate-limited", `the film is up (${id}), its cover is not set yet; `
+    + `repeat the call with its key to set it. ${r.message}`);
   // The film is up: YouTube refusing the cover is said beside it, so
   // nobody takes the publication for failed and uploads it again.
   // A token that ran out is renewed and the cover sent again.

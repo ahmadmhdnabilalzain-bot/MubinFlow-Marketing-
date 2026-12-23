@@ -8,6 +8,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { isUuid, type Ans } from "./api";
 import { TOKEN_PURPOSE, type SnapCtx } from "./ctx";
+import { alone } from "./lease";
 import { tokenCall } from "./token";
 
 /** What a link seals. `v` lets a later form be told from this one. */
@@ -126,7 +127,7 @@ export async function renewing(ctx: SnapCtx, client: string,
     const j = await run;
     return j.ok ? openSession(ctx, client) : j;
   }
-  const job = f();
+  const job = alone(ctx, client, () => clockMs(ctx), f);
   ctx.flying.set(id, job);
   try { return await job; } finally { ctx.flying.delete(id); }
 }

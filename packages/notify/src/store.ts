@@ -42,6 +42,11 @@ export interface NotifyStore {
   seen(key: string): Promise<boolean>;
   /** True the first time a key is seen, false every time after. */
   once(key: string): Promise<boolean>;
+  /** Takes a key for `LEASE_MS` by one conditional write: true for one
+   * taker only, until it releases it or the time passes. */
+  claim(key: string, now: number): Promise<boolean>;
+  /** Lets a claimed key go, for another try. */
+  release(key: string): Promise<void>;
 }
 
 /** How long a taker keeps a held push before another may. */
@@ -54,7 +59,7 @@ export const subId = (client: string, key: string) =>
     .digest("hex").slice(0, 20);
 
 type Data = { subs: Sub[]; inbox: InboxItem[]; held: Leased[];
-  seen: string[] };
+  seen: string[]; claims?: Record<string, number> };
 
 /** The store in memory; with `file`, loaded from it and saved to it. */
 export function notifyStore(file?: string): NotifyStore {
@@ -115,6 +120,14 @@ export function notifyStore(file?: string): NotifyStore {
     async doneHeld(id) {
       d.held = d.held.filter((h) => h.id !== id); save();
     },
+    async claim(key, now) {
+      const claims = (d.claims ??= {});
+      if ((claims[key] ?? 0) > now) return false;
+      claims[key] = now + LEASE_MS;
+      save();
+      return true;
+    },
+    async release(key) { delete d.claims?.[key]; save(); },
     async seen(key) { return d.seen.includes(key); },
     async once(key) {
       if (d.seen.includes(key)) return false;
@@ -144,5 +157,7 @@ NotifyStore {
     doneHeld: async (i) => (await s()).doneHeld(i),
     seen: async (k) => (await s()).seen(k),
     once: async (k) => (await s()).once(k),
+    claim: async (k, n) => (await s()).claim(k, n),
+    release: async (k) => (await s()).release(k),
   };
 }

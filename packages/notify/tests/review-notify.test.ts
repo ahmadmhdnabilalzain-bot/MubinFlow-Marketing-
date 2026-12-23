@@ -4,7 +4,11 @@ import { PGlite } from "@electric-sql/pglite";
 import { describe, expect, it } from "vitest";
 import { pgliteRunner } from "@payroll/marketing-host-pg";
 import {
-  doublePort, notifyStore, pgNotifyStore, releaseHeld, subId, tellerOf,
+  marketingMemoryChannel, marketingMemoryHost,
+} from "@payroll/marketing/marketing";
+import {
+  doublePort, notifyStore, pgNotifyStore, pushChannel, releaseHeld,
+  runNotifyWatch, subId, tellerOf,
   type NotifyStore, type PushPort, type Sub,
 } from "../src";
 
@@ -88,5 +92,43 @@ for (const [kind, make] of [["memory", async () => notifyStore()],
       expect(ok.sent).toHaveLength(2);
       expect(await releaseHeld({ ...after, now: MORNING(40) })).toBe(0);
     });
+
+    it("pushes once when two tell of one thing at once", async () => {
+      const store = await make();
+      await store.addSub(sub(1));
+      const port = doublePort();
+      const slow: PushPort = { send: async (x, p) => {
+        await new Promise((r) => setTimeout(r, 30));
+        return port.send(x, p);
+      } };
+      const d = { store, port: slow, now: DAY };
+      await Promise.all([tellerOf(d)("a", "reminder", "k4"),
+        tellerOf(d)("a", "reminder", "k4")]);
+      expect(port.sent).toHaveLength(1);
+      expect(await store.inboxOf("a")).toHaveLength(1);
+    });
+
+    it("writes the bell on a later run when it failed at sending",
+      async () => {
+        const store = await make();
+        const ops = marketingMemoryHost().ports.store;
+        const m = { id: "m1", client: "demo-bakery", direction: "out",
+          state: "queued", reason: "delivery", at: DAY().toISOString(),
+          text: { en: "Ready.", ar: "Ready." } };
+        for (const r of [m, { ...m, id: "m1/sent", state: "sent" }]) {
+          expect((await ops.create(m.client, "client-message", r)).ok)
+            .toBe(true);
+        }
+        const d = { store: failing(store, "addInbox"), port: doublePort(),
+          now: DAY };
+        await pushChannel(marketingMemoryChannel(), tellerOf(d)).send({
+          id: m.id, client: m.client, to: "a@b.test", subject: "s",
+          en: "e", ar: "a", reason: m.reason });
+        expect(await store.inboxOf(m.client)).toHaveLength(0);
+        const run = () => runNotifyWatch({ ...d, ops,
+          clients: async () => [m.client] });
+        await run(); await run();
+        expect(await store.inboxOf(m.client)).toHaveLength(1);
+      });
   });
 }

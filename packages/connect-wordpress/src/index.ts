@@ -9,17 +9,19 @@
 import { marketingGuard, marketingOk, marketingRefuse }
   from "@payroll/marketing/marketing";
 import { apply } from "./apply";
+import type { Ans } from "./call";
 import { digestOf, isApproved, type ChangeSet } from "./changes";
 import {
   DEFAULT_PURPOSE, memoryJournal, type Ctx, type WordPressOptions,
 } from "./ctx";
 import { fetchHttp, withTimeout } from "./http";
+import { turnsOf } from "./lease";
 import { propose } from "./propose";
 import * as read from "./read";
 import { rollback } from "./rollback";
 import { stamp } from "./write";
 
-export type { WordPressOptions, Site, Journal, Entry } from "./ctx";
+export type { WordPressOptions, Site, Journal, Entry, TurnLedger } from "./ctx";
 export { DEFAULT_PURPOSE, memoryJournal } from "./ctx";
 export type { Http, HttpRequest, HttpResponse } from "./http";
 export { fetchHttp, withTimeout } from "./http";
@@ -39,14 +41,10 @@ export function createWordPressConnector(o: WordPressOptions) {
   const on = <T>(f: (c: Ctx, client: string, i: In) => T) =>
     (client: string, input?: In) => f(ctx, client, input);
   // One writing run for a client at a time, so two never interleave.
-  const turns = new Map<string, Promise<unknown>>();
-  const inTurn = <T>(f: (c: Ctx, client: string, i: In) => Promise<T>) =>
-    (client: string, input?: In) => {
-      const run = (turns.get(client) ?? Promise.resolve())
-        .then(() => f(ctx, client, input));
-      turns.set(client, run.catch(() => undefined));
-      return run;
-    };
+  const turn = turnsOf(ctx);
+  const inTurn = <T extends object>(f: (c: Ctx, client: string, i: In) =>
+    Ans<T>) => (client: string, input?: In) =>
+    turn(client, () => f(ctx, client, input));
   return marketingGuard({
     /** Free first: who are we, and what does the site offer? */
     siteCheck: on(read.siteCheck),
