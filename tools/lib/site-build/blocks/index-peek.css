@@ -10,6 +10,7 @@ font-variant-numeric:tabular-nums}
 .blk-index-peek .bk-pic{grid-column:2;display:block;aspect-ratio:4/3;
 overflow:hidden;border-radius:var(--bk-r)}
 .blk-index-peek .bk-pic img{width:100%;height:100%;object-fit:cover}
+.blk-index-peek .bk-word{display:none}
 @media(min-width:60rem){
 .blk-index-peek .bk-index-list{position:relative;padding-inline-end:45%;
 min-height:30rem;perspective:1400px}
@@ -19,6 +20,10 @@ background:radial-gradient(90% 70% at 70% 20%,
 color-mix(in srgb,var(--accent) 50%,var(--raised)),var(--raised) 70%);
 transform:rotateY(calc(var(--dir) * -9deg))}
 .blk-index-peek .bk-entry p{opacity:.75}
+.blk-index-peek .bk-entry .bk-word{display:grid;place-content:center;
+padding:2rem;text-align:start;font-size:clamp(2rem,3.4vw,3.25rem);
+font-weight:600;border-radius:var(--bk-r);
+color:var(--accent-text)}
 .blk-index-peek .bk-entry .bk-pic{position:absolute;inset-block-start:0;
 inset-inline-end:0;width:40%;height:100%;aspect-ratio:auto;z-index:1;
 opacity:0;transform:rotateY(calc(var(--dir) * -30deg)) scale(.92);

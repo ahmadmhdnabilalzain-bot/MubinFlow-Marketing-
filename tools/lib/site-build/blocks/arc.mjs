@@ -1,5 +1,5 @@
 // The product as a curved display: the screen bends round the visitor in
-// panels and flattens as it is read.
+// panels and turns past them as it is read.
 import { design, esc, img, items } from './a-kit.mjs';
 
 const PANELS = 5;

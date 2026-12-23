@@ -16,7 +16,7 @@ color:var(--accent-ink);min-height:12rem}
 .blk-flipcards .bk-flip{gap:0;view-timeline-name:--bk-flip}
 .blk-flipcards .bk-flip p{grid-area:1/1;backface-visibility:hidden;
 animation:bk-fr both ease-in-out;animation-timeline:--bk-flip;
-animation-range:cover 18% cover 48%;min-height:14rem}
+animation-range:cover 16% cover 40%;min-height:14rem}
 .blk-flipcards .bk-flip p.bk-back{animation-name:bk-bk}}}
 @keyframes bk-fr{to{transform:rotateY(180deg)}}
 @keyframes bk-bk{from{transform:rotateY(-180deg)}}
