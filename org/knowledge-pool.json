@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2771,
-   "bytes": 14744918
+   "bytes": 14748152
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42675,10 +42675,10 @@
       ],
       "oryzo.md": [
        "Oryzo AI",
-       "Awwwards Site of the Day 13 April 2026",
-       "bbba4ef07c639ae5",
+       "brands its craft through a product that does no...",
+       "9793072fba23c4f5",
        "studies",
-       11676
+       14910
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
