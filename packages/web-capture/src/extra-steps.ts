@@ -2,7 +2,8 @@
 // vision reading. Each stands apart so that the main run stays short.
 import { mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { safeFetch } from "@payroll/marketing-web-read";
+import { safeFetch, TooManyRedirects }
+  from "@payroll/marketing-web-read";
 import { allowed, readStatus, robotsFor, UNREACHABLE }
   from "../../site-look/src/audit-robots";
 import type { Gate } from "./gate";
@@ -44,7 +45,10 @@ async function plainRobots(u: URL, o: CaptureOptions) {
       maxBytes: 512 * 1024, accept: "text/plain",
       ...(o.allowLocal ? { allowLocal: true, gapMs: 0 } : {}) });
     return { status: r.status, text: r.body.toString("utf8") };
-  } catch { return { status: 0, text: "" }; }
+  } catch (e) {
+    // more than five redirects counts as no file (RFC 9309)
+    return { status: e instanceof TooManyRedirects ? 404 : 0, text: "" };
+  }
 }
 
 /** A short recording of a slow scroll from top to bottom. */

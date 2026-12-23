@@ -45,11 +45,21 @@ export function makePeers(own: string, max = 8, ttl = 6000): Peers {
   };
 }
 
+export interface Sender {
+  send: (x: number, y: number, now: number, busy?: boolean) =>
+    Message | null;
+  flush: (now: number) => Message | null;
+  pending: () => boolean;
+  drop: () => void;
+}
+
 /** Sends at most one move every `gap` ms, and only when it has moved
- * by `min` of the mount. A move the gap holds back is kept, and
- * `flush` hands it over once the gap has passed, so the place a
- * pointer comes to rest is always sent. */
-export function makeSender(id: string, gap = 50, min = 0.002) {
+ * by `min` of the mount. A move the gap (or a message still on the
+ * road, `busy`) holds back is kept, and `flush` hands it over once the
+ * gap has passed, so the place a pointer comes to rest is always
+ * sent. */
+export function makeSender(id: string, gap = 50, min = 0.002):
+  Sender {
   let last = -Infinity, lx = -1, ly = -1;
   let held: { x: number; y: number } | null = null;
   const take = (x: number, y: number, now: number): Message => {
@@ -57,14 +67,15 @@ export function makeSender(id: string, gap = 50, min = 0.002) {
     return { id, x, y };
   };
   return {
-    send(x: number, y: number, now: number): Message | null {
-      if (Math.hypot(x - lx, y - ly) < min) return null;
-      if (now - last < gap) { held = { x, y }; return null; }
+    send(x, y, now, busy = false) {
+      if (Math.hypot(x - lx, y - ly) < min) { held = null; return null; }
+      if (busy || now - last < gap) { held = { x, y }; return null; }
       return take(x, y, now);
     },
-    flush(now: number): Message | null {
+    flush(now) {
       return held && now - last >= gap ? take(held.x, held.y, now) : null;
     },
     pending: () => held !== null,
+    drop() { held = null; },
   };
 }

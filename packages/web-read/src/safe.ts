@@ -13,6 +13,8 @@ import { pinnedFetch } from "./pinned";
 import { AGENT, MAX_PAGE_BYTES, MIN_GAP_MS } from "./types";
 
 export class Refusal extends Error {}
+/** A chain longer than the five redirects that are followed. */
+export class TooManyRedirects extends Refusal {}
 
 export type Fetched = { status: number; finalUrl: string;
   type: string; body: Buffer; capped: boolean;
@@ -91,5 +93,5 @@ export async function safeFetch(url: string, o: SafeOptions = {}):
       type: (res.headers.get("content-type") ?? "").toLowerCase(),
       notes: capped ? [`page cut at ${max} bytes`] : [] };
   }
-  throw new Refusal("too many redirects");
+  throw new TooManyRedirects("too many redirects");
 }

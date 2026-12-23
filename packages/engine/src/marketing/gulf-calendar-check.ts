@@ -4,6 +4,7 @@ import type { GulfIndex } from "./gulf-calendar-index";
 import { gulfClassify } from "./gulf-calendar-work";
 import type { GulfDay } from "./gulf-calendar-work";
 import type { GulfCountry } from "./gulf-calendar-data";
+import { gulfAnnouncementFault } from "./gulf-calendar-moving";
 import type { GulfAnnouncement } from "./gulf-calendar-moving";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -26,6 +27,16 @@ export type GulfCheckAnswer =
 export const gulfFinding = (code: string, severity: GulfFinding["severity"],
   path: string, message: string, date?: string): GulfFinding => ({ code,
   severity, path, message, ...(date ? { date } : {}) });
+
+/** An error for every announcement that is set aside as unbelievable. */
+export const gulfAnnouncementFindings = (
+  list: readonly GulfAnnouncement[] = []): GulfFinding[] =>
+  list.flatMap((a, i) => {
+    const why = gulfAnnouncementFault(a);
+    return why === null ? [] : [gulfFinding("announcement-rejected",
+      "error", `announcements.${i}`, `The announcement of ${a.event} `
+      + `is not taken: ${why}.`, a.date)];
+  });
 
 /** The answer of a check: within the rules when no finding is an error. */
 export const gulfVerdict = (findings: GulfFinding[]): GulfCheckAnswer => ({

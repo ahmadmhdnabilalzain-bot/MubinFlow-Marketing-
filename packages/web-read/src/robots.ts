@@ -2,7 +2,8 @@
 // What an answer means is the look package's one rule (RFC 9309).
 import { parseRobots, readStatus, robotsAllowed, robotsFor }
   from "@payroll/marketing-site-look";
-import { Refusal, safeFetch, type SafeOptions } from "./safe";
+import { Refusal, safeFetch, TooManyRedirects, type SafeOptions }
+  from "./safe";
 import { TOKEN } from "./types";
 
 type Read = { robots: ReturnType<typeof parseRobots>;
@@ -27,6 +28,8 @@ export function robotsOf(origin: string, o: SafeOptions):
         if (got.unreachable) seen.delete(origin);
         return got;
       }).catch((e: unknown) => {
+        // more than five redirects counts as no file (RFC 9309)
+        if (e instanceof TooManyRedirects) return answer(404, "");
         seen.delete(origin);
         // the guard's own refusal keeps its own reason
         if (e instanceof Refusal) throw e;

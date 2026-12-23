@@ -31,11 +31,9 @@ The model for depth is the Igloo study (claude/w-site-visitor,
 `skills/taste/library/websites/igloo-inc.md`): the same 21 numbered
 headings in the same order.
 
-Money: a graphics machine is about USD 0.90 to 1.40 an hour, and Gemini
-watching costs more than the machine. Look at the frames yourself for
-everything a still can show; send Gemini only what needs time or ears:
-at most six minutes a site, cut to the arrival, the changes and the
-sound, at 4 frames a second. End the machine whenever you only write.
+Money: a graphics machine is about USD 0.90 to 1.40 an hour. No Google
+model watches for us (rule 5al): you look at the pictures yourself. End
+the machine whenever you only look or write.
 Every recording and kept frame goes into the store with `keep` before
 the machine ends. A site is finished when its study is at full depth,
 pushed, and `kept <site>` lists its files; write "ready for the second
@@ -64,10 +62,16 @@ For every reference:
    Decide each next move from what you see. Then the same on a phone
    size. A site that refuses automated visits is left alone: no way
    round it; use the studio's own film and case page.
-3. Have the recordings watched (Gemini Flash, through
-   `tools/lib/gemini-door.mjs`): a timed account of every movement,
-   transition, light, camera move and sound. Look at the frames yourself
-   at full size, compare them with that account, and correct it.
+3. Look at every recording yourself (rule 5al):
+   `node tools/visit-shots.mjs <rec.mp4>` cuts it into sheets with ten
+   pictures a second wherever anything moves. Every hover, click and
+   page change again at thirty a second and close up: `--from s --to s
+   --rate 30 --crop w:h:x:y`. Open every sheet in order, none skipped,
+   and write the timed list from what you see on them. `sound.png` and
+   `sound.txt` draw and time the sound: say when it starts, stops and
+   what happens on screen then; do not claim to have heard it. Accounts
+   Gemini wrote earlier stay in the store and may help you find a
+   moment; they prove nothing.
 4. Write `skills/taste/library/websites/<id>.md` in the form of the
    files there, and add what those lack: first ten seconds; the shot
    list (what the camera does, chapter by chapter, with scroll share);

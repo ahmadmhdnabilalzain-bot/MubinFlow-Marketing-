@@ -14,10 +14,10 @@
 import { createHash } from "node:crypto";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { SessionEnd, SessionRequest } from "@payroll/marketing-runner";
-import { BATCH_URL, earlierBatch } from "./batch-find";
+import { earlierBatch } from "./batch-find";
 import { costOf, type ModelPrice } from "./vendor-data";
 
-export { BATCH_URL };
+export const BATCH_URL = "https://api.anthropic.com/v1/messages/batches";
 const INTENT = "intent:";
 /** The fraction of the price a batch call is charged. */
 export const BATCH_RATE = 0.5;
@@ -79,7 +79,8 @@ async function sentOf(e: BatchEnv, r: SessionRequest, key: string):
   Promise<string | SessionEnd | undefined> {
   const had = await e.keep.get(key);
   if (!had?.startsWith(INTENT)) return had;
-  const got = await earlierBatch(e, r.signal, customOf(key),
+  const got = await earlierBatch({ ...e, url: BATCH_URL }, r.signal,
+    customOf(key),
     Number(had.slice(INTENT.length)));
   if (got === "none") return undefined;
   if (got === "unknown") return fail("batch: an earlier send cannot be "

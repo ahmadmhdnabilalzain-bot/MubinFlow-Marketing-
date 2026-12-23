@@ -15,7 +15,7 @@ const ev = {
   url: "https://shop.example/thanks", value: 120, currency: "aed",
   transactionId: "T-1", items: [{ id: "sku1", quantity: 2, price: 60 }],
   contact: {
-    email: "  Test.User@Gmail.com ", phone: "050 123 4567",
+    email: "  an-invented.user@gmail.com ", phone: "050 123 4567",
     firstName: "Sara", country: "AE",
   },
   signals: { fbp: "fb.1.1.2", gaClientId: "123.456", gaSessionId: "99" },
@@ -71,7 +71,7 @@ describe("platforms", () => {
     const m = metaEvent(ev as never, ok);
     expect(m.event_id).toBe("evt-12345678");
     expect(m.event_name).toBe("Purchase");
-    expect(m.user_data.em).toBe(sha256("test.user@gmail.com"));
+    expect(m.user_data.em).toBe(sha256("an-invented.user@gmail.com"));
     expect(m.user_data.ph).toBe(sha256("971501234567"));
     expect(m.custom_data.currency).toBe("AED");
     expect(m.user_data.fbp).toBe("fb.1.1.2");
@@ -83,7 +83,7 @@ describe("platforms", () => {
     const e = g.body.events[0]!;
     expect(e.params["transaction_id"]).toBe("T-1");
     expect(g.body.user_data?.sha256_email_address).toEqual([
-      sha256("testuser@gmail.com"),
+      sha256("an-inventeduser@gmail.com"),
     ]);
   });
 });

@@ -46,9 +46,10 @@ export function marketingIsWorkingDay(date: string,
   const t = marketingDayTime(date);
   if (t === null) return false;
   if (cal.weekend.includes(new Date(t).getUTCDay())) return false;
-  if (cal.opens?.includes(date)) return true;
-  return !cal.holidays.includes(date)
-    && marketingPublicHoliday(date, cal.announced) === null;
+  // a removed date stays removed; opening only lifts a public holiday
+  if (cal.holidays.includes(date)) return false;
+  return cal.opens?.includes(date) === true
+    || marketingPublicHoliday(date, cal.announced) === null;
 }
 
 /** The public holidays that took a working day from `from` to `to`, both
@@ -62,7 +63,8 @@ export function marketingHolidaysWithin(from: string, to: string,
     && t <= end; t += DAY_MS) {
     const h = marketingPublicHoliday(text(t), cal.announced);
     if (h && !cal.weekend.includes(new Date(t).getUTCDay())
-      && !cal.opens?.includes(h.date)) out.push(h);
+      && (cal.holidays.includes(h.date)
+        || !cal.opens?.includes(h.date))) out.push(h);
   }
   return out;
 }
