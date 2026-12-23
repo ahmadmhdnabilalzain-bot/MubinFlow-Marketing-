@@ -11,129 +11,186 @@
   60 frames a second; tablet 768 x 1024; phone 390 x 844
 - Store: kept seed (rec-119/185-desktop.mp4, rec-171-phone.mp4,
   frames-seed.zip, files.md)
+- Second look (2026-12-23): every sheet of the desktop walk (126 of
+  rec-119) and the phone walk (17 of rec-171) opened; rec-185 and the
+  earlier mixed file at one picture a second.
 
 Frame names: frame-119-desktop-NNNN is at (NNNN-1) x 5 s; frame-185 x 4 s.
 
 ## 1. Page list
 
-Header: Shop, Science, Learn, Sign in, Cart. Visited: home, product
-(daily synbiotic), shop all, science approach, a learning article
-(Microbiome 101), quiz (first step), SeedLabs, sustainability,
-practitioners, privacy policy, cart drawer, not-found (/science/ gave the
-404). Linked, not opened: other products, press, careers, terms,
-accessibility, account, help, contact, international, checkout.
+Header: Shop, Science, Learn, Sign in, Cart. Seen on recordings: home,
+product (daily synbiotic), shop all, science approach, a learning article
+(Microbiome 101, in the "Cultured" section), quiz (first question),
+SeedLabs, sustainability, practitioners, privacy policy, cart drawer,
+not-found (/science/ gave the 404). Linked, not opened: other products,
+press, careers, terms, accessibility, account, help, contact,
+international, checkout.
 
 ## 2. Arrival
 
-- No loader and no gate. Hero picture and words stand at the first frame;
-  time to first picture not measured.
-- A cookie bar rises along the foot (reject, accept, settings).
+- No loader and no gate. From a cached load: white, a pale page about
+  0.2 s later, the full hero about 0.4 s after the first change.
+- A cookie bar fades up along the foot about 1 s after the hero (settings,
+  reject all, accept all); "reject" lightens under the pointer and the bar
+  is gone 0.3 s after the click.
 - First words: a lime offer badge (quiz, 25% off), a three-line headline
   about the microbiome, one line on the product, a button and a shop link.
+- Left alone for 19 s, nothing in the hero moves.
 - One can act at once.
 
 ## 3. Shot list
 
-A page that scrolls normally; no camera drives it. Each block has one
-moving thing that plays by itself (on view or in a loop).
+A page that scrolls plainly; no camera drives it, nothing snaps or lags.
+Each block has one moving thing that plays by itself.
 
-1. Hero (frame-119-desktop-0001). Studio still of a water glass, a dark
-   green jar and two capsules, in a rounded card filling most of the screen.
-   Still.
-2. Benefit timeline: four white cards (7 days to 3 months).
-3. Capsule (frame-119-desktop-0016 to -0017). A capsule stands before a
-   blurred field of bacteria. Its outer shell parts, brown and white powder
-   bursts out and the dark inner capsule shows; then it closes. About a 7 s
-   loop. Two leader lines name the shells.
-4. Product row: four jars, "Shop now" each.
-5. Body (-0019 to -0021). A translucent green head turns, then the view
-   travels down to torso, gut and legs while turning. Over about 10 s.
-6. Bundle block, member videos ("over 1 million"), a mosaic of photos and
-   press quotes, two feature cards, footer.
-7. Footer: huge soft letters break into droplets and re-form, about every
-   7 s, over a green aerial-looking macro.
-
-Shares (estimate): hero 1/8, capsule 1/8, products and body 2/8, stories
-2/8, cards and footer 2/8.
+1. Hero (frame-119-desktop-0001). A still of a water glass, a dark green
+   jar and two capsules in a rounded card that ends above the fold. The
+   copy stands left, the glass and jar centre and right. Nothing moves.
+2. Benefit strip: a heading left, four cards in a row (7 days, 2 weeks,
+   4 weeks, 3 months), each a line icon, the time and the result.
+3. Capsule card (frame-119-desktop-0016, -0017). A frosted card lies over
+   a blurred, slowly moving field of microbes. A green capsule splits, a
+   brown fibre bursts out, the white inner capsule shows with a puff of
+   white powder, the parts close again: one loop of about 7 s. Two leader
+   lines with a dot name the two shells. A counter rolls from 6x to 17x in
+   about 0.4 s as the card enters; the small label above the headline types
+   itself letter by letter (phone: about 0.8 s). A round pause button sits
+   on the film.
+4. Product row: four jars (synbiotic, multivitamin, energy, sleep), a
+   one-line promise and "Shop Now" each.
+5. Body film (frame-119-desktop-0019 to -0021). Green lines appear on a
+   pale ground, close into a translucent head, which turns; the view pulls
+   back and down to torso, gut (darkest), legs, then clears and starts
+   again. A loop of about 16 s. "Discover" button on the phone.
+6. Bundle block: two jars, "save 25%", three small stills.
+7. "Over 1 million" member films: a wide card playing without sound, the
+   next card peeking, under it a small bar (sound, play with the member's
+   name, a face).
+8. A strip of mixed tiles (circle, rounded squares, press quotes, selfie
+   films) drifting slowly leftwards by itself.
+9. Two feature cards (research division; gut health), then the footer.
+10. Footer end: the words "Awaken Within" over an aerial forest: dots
+    gather into soft liquid letters in about 1.2 s, stand bold about 5 s,
+    thin, and vanish; the loop is 7.0 s.
 
 ## 4. Models and scenes
 
-Capsule with two shells and powder; product jar with real labels (rotates);
-translucent body with vessels and gut; dark petri dish in the article;
-microbe field. Detail is high and photographic. Whether real-time or
-rendered video could not be told from the frames, except the jar, which is
-presented as a 3D object.
+- Capsule with two shells, fibre and powder.
+- Product jar with its real labels, shown on the product page turning and
+  tipping on deep green: one full cycle about 14 s, by itself.
+- Translucent body with vessels and gut.
+- Microbe field; microscope footage of cells and a petri dish (article).
+Detail is high and photographic. Whether real-time or rendered film cannot
+be told from the pictures; checked on the return visit.
 
 ## 5. Materials, light, effects
 
-Matte dark glass jar with a soft green reflection, soft single key light
-from the upper left, shallow focus; capsule shells glossy and clear; powder
-granular; background bacteria heavily blurred; menu panels frosted glass
-(background blurred behind). Grain and fog: none.
+- Jar: matte dark green glass with a soft green inner glow; in the hero,
+  light from the left, the glass of water throwing bright caustic streaks
+  onto a glossy table; shallow focus, the far table falling to near black.
+- Capsule shells glossy and clear; fibre and powder grainy.
+- Background microbes heavily blurred; the card and menu panels frosted
+  (the picture blurred behind them).
+- No page-wide grain, fog or glow.
 
 ## 6. Colour and theme
 
-Sage and deep green: page #eef0e1, dark green text and buttons #1f3e08,
-footer #1c3813, hero #0c170c, offer lime #d3f998, white cards. Accent colour
-is the lime; the not-found page is black. One theme; no switch.
+Read off a frame: hero ground #0f160e (top left), page sage #eff1e3,
+cards #f2f4e6. Read by eye: deep green buttons, text and footer, a lime
+offer pill, a white article page, a black not-found band with a blue glow.
+One theme, no switch.
 
 ## 7. Type
 
-A clean grotesque sans with a monospaced small face for section marks and
-labels. At 1920 wide (estimate): hero headline about 68 px, three lines,
-regular weight, tight; section headings 40 to 56 px; body 17 px; fine print
-and footnote marks about 11 px. Claims carry superscript marks.
-[judgment]
+One clean grotesque in regular weight and a monospaced small face for
+section marks and labels. Measured on the letters at 1280 x 720: hero
+headline about 31 px (cap height 22 px, line 35 px), three lines; the
+line under it about 11 px (line 13 px); footnote marks smaller. Claims
+carry superscript marks. The footer words are a custom soft display form.
 
 ## 8. Layout
 
-Wide margins; a 12-column-like grid; rounded 24 px cards; a pill header that
-floats once one scrolls; product page as large pictures left with a narrow
-buy column right.
+Wide margins, a grid of four on card rows (four across on desktop and on
+the tablet, two on the phone), rounded cards (about 24 px), one block to a
+screen with much empty space. Product page: gallery left (a large film,
+then a two-by-two of stills and the facts table), narrow buy column right.
 
 ## 9. Menu and moving about
 
-Top bar with Shop, Science, Learn. Hovering opens a frosted panel: Shop
-lists products with thumbnails; Science lists approach, labs, scientists,
-sustainability and references per product; Learn lists guides and articles.
-It closes when the pointer leaves. On scroll the header shrinks to a pill.
-Footer: mission line, newsletter box, columns, country and currency. No
-language switch.
+- Desktop: hovering Shop, Science or Learn opens a frosted panel under the
+  word. It fades in and slides down in 0.25 to 0.3 s (measured 56.6 to
+  56.83 s of rec-119). Shop: seven products with picture, code and name
+  (one marked "save 20%") and "shop all". Science: approach, labs,
+  scientists, sustainability with pictures, then six product references.
+  Learn: two guides, three featured articles and a link to all. A row
+  under the pointer takes a pale pill; the header word too. The panel
+  closes in about 0.25 s when the pointer leaves.
+- Header: transparent over the hero; after scrolling, separate floating
+  pale pills (logo, links, cart).
+- The article has its own header: a lime bar, search, category tabs and a
+  reading-progress line that grows with the scroll.
+- Footer: mission line with small drawn icons, newsletter field, columns,
+  a legal statement box, country and currency. No language switch.
 
 ## 10. Page changes
 
-Ordinary loads, no wipe. The article opens with a progress bar at the top.
-Cart slides in from the right in about 0.25 s with a dim over the page.
+- Plain loads, no wipe. Science approach: new page about 0.5 s after the
+  click, the old menu panel fading off over it in 0.2 s.
+- Article: about 0.9 s of blank white between the click and the page.
+- Product page: the buy column draws first, the pictures 0.1 s later, the
+  rest 0.4 s after the first paint.
+- Cart drawer slides in from the right in about 0.33 s over a grey scrim,
+  its rows filling in just after; the close cross slides it away in 0.2 s.
+- The article's 25% off pop-up arrives about 21 s after the page: the
+  scrim at once, then the box, the picture and the words in turn, about
+  0.47 s in all. It stays until its cross is pressed.
+- A sticky buy bar on the product page: a round jar thumb appears bottom
+  right, stretches into a pill, "Start Now" and then the name fade in,
+  about 0.7 s.
 
 ## 11. Buttons, links, cursor
 
-| Control | At rest | Hover | After press |
+| Control | At rest | Under the pointer (seen) | After press |
 |---|---|---|---|
-| Primary | dark green or white pill | hand cursor | next step |
-| Text link | underlined, arrow | hand cursor | page |
-| Menu item | text | pill behind, panel | page |
-| Add to cart | pill | hand cursor | drawer |
-| Accordion | row with plus | hand cursor | opens |
-| Pause | small round | hand cursor | film stops |
+| Menu word | text | pale pill, panel opens | page |
+| Menu row | picture and name | pale row | page |
+| Reject all | dark green | lighter green | bar leaves |
+| Shop Now (jar row) | dark pill | lighter | product page |
+| Start Now (sticky) | white pill | little change | cart drawer |
+| Checkout | dark green | lighter | not pressed |
+| Accordion | row with plus | not rechecked | opens |
 
-System cursor; no custom one.
+No custom cursor. Primary, text link, pause, sound and accordion states
+are checked close up on the return visit.
 
 ## 12. Play
 
-The quiz (11 steps, one question a screen with a progress bar; only step one
-seen); product accordions; review search and filters; video stories; cart
-quantity and promo code. Capsule and body animate alone.
+- Quiz: its first question is "how often do you go" with four choice
+  cards and only the logo above; the offer bar promises 25% and a free
+  gift. Number of steps not yet walked.
+- Product accordions (benefits open, formulation, clinical trials), a
+  benefits timeline whose four rows light one by one as one scrolls, a
+  comparison table, subscription cards, a questions accordion, review
+  search and topic chips, video stories, cart quantity and promo code.
+- Capsule, body, jar, footer words and tile strip move by themselves.
+  Dragging them is tried on the return visit.
 
 ## 13. Pictures and film
 
-Studio product stills on deep green; hands with capsules; unboxing; warm
-portraits of members; lab macro photographs; microscope film of cells;
-advisor head-shots in a grid; large research figures.
+Studio stills on deep green; hands with capsules and unboxing; warm member
+portraits and selfie films; macro photographs of bees, coral and soil for
+the research pages; a bees film heads the sustainability page; microscope
+footage; a heat map of flow cytometry, a genome ring diagram, a mosaic of
+faces whose tiles swap every half second, a drawn flask diagram of the gut
+simulator; advisor portraits four to a row; a two-up photo slideshow
+(changing about every 3 s) heads the practitioners page.
 
 ## 14. Sound
 
-Not on this site: no switch; the recordings are silent. Member videos were
-not played.
+No sound switch in the header. The walks are silent (the last 0.8 s of
+rec-119 carries a noise while nothing moves). Member films have their own
+sound button; playing one with sound is done on the return visit.
 
 ## 15. Words
 
@@ -145,36 +202,43 @@ idea behind, proof from people, labs, footer.
 
 ## 16. How it sells
 
-Price on the product page ($49.99 a month) with "Start now", a 30-day
-guarantee line, sticky buy bar while reading, rating (4.8 from 16,219),
-bundle 25% off, free travel vial in the cart, quiz for a discount, and an
-email pop-up for 25% off on the article. Cart: items, gift, cross-sell,
-total, checkout. Two steps from hero to cart. Checkout not opened; nothing
-sent. [judgment]
+Price on the product page ($49.99 a month) with "Start Now" and a
+guarantee line; a sticky buy bar while reading; 4.8 from 16,219 reviews
+with a bar for each star; 25% bundle offer beside the price; the cart adds
+a free travel vial and two bundle offers; a quiz and a pop-up trade a
+discount for attention or an email. Two presses from the hero to the cart
+(shop link, then start). Checkout was not opened; nothing was sent.
 
 ## 17. Phone
 
-- Copy first, two buttons, then the product picture; cart with a count and
-  a two-line menu button.
-- Menu: full panel with Shop, Science, Learn tabs and sign in.
-- Capsule block becomes a tall card with the two labels stacked; a pause
-  button; products two across; footer in two columns.
-- 60 frames a second. Tablet 768 x 1024: phone-like stacking, 61 frames a
-  second.
+- Copy first (badge, headline, line, button and link), the product picture
+  below; header is logo, cart pill with a count and a two-line menu button.
+- Menu: a frosted panel with Shop, Science, Learn tabs, sign in and a
+  cross; seven products listed, scrolling inside. Opens in about 0.27 s,
+  closes in 0.25 s.
+- Benefit cards two by two; the capsule card is tall with the two labels
+  stacked and the counter under them; jars two by two; the member film is
+  portrait with the person's name and years.
+- Footer stacked in two columns with the same closing words.
+- Tablet 768 x 1024 (two stills, look-183 and -184): the phone's header
+  and stacked hero, but the four benefit cards in one row.
 
 ## 18. Speed
 
-60 to 61 frames a second at rest on tablet and phone; desktop proof 60. Time
-to first picture and download size not measured. Some frames of our capture
-showed text boxes drawn as blocks while loading (our machine).
+Time to first picture, weight and frame rates are measured on the return
+visit. In our desktop recording a white, later green, block covered the
+header and hero words from about 2 s to 56 s, gone when the menu opened;
+its cause is checked on the return visit.
 
 ## 19. The owner's words
 
-- "Macro-photographic aesthetics": found (microbe field, cell film, jar).
-- "Smooth WebGL shaders": smooth movement found; that it is WebGL or a
-  shader could not be seen.
-- "Interactive 3D biological visualisations": capsule, body and jar move;
-  none of them answered the pointer. Interaction with them was not found.
+- "Macro-photographic aesthetics": found (microbe field, cell footage,
+  jar, capsule).
+- "Smooth WebGL shaders": smooth motion found; whether it is WebGL is
+  checked on the return visit.
+- "Interactive 3D biological visualisations": capsule, body and jar move
+  by themselves; whether they answer the pointer is checked by dragging on
+  the return visit.
 
 ## 20. Why it feels expensive
 
