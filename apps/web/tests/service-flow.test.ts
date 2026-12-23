@@ -14,6 +14,7 @@ import { SERVICE_HOOKS, startServiceOrder } from
   "../src/server/service-hooks";
 import { SERVICE_CHATS } from "../src/lib/service-chats";
 import { CLIENT, jobWorld } from "./job-world";
+import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 // LEDGER 4rw, 4rk, 4ri: the five services launch together, each with
 // its own chat and its own order machine started from the signed
@@ -33,14 +34,16 @@ const GUARD = (service: MarketingIntakeService) => ({
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
   return [...f.required, ...f.optional].map((field) => ({ field,
-    value: field === "site" ? "none" : `answer for ${field}` }));
+    value: field === "site" ? "none"
+      : field === "notReady" ? "nothing" : `answer for ${field}` }));
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;
   return { reviewer: (async () => ({ enough: true, gaps: [] })) as
     MarketingIntakeReviewer,
   agent: (async () => n++ < 1 ? { say: "Tell me about it." }
-    : { say: `Send this? We deliver: Your ${service}, as agreed.`,
+    : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
+      + "as agreed.", positioning: POSITIONING,
       ready: true, floor: floorOf(service),
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" }, ...GUARD(service) }) as
