@@ -122,9 +122,7 @@ async function store(env: MarketingToolEnv, i: Input) {
     if (!d.ok && !marketingAsksPerson(d.code)) {
       return marketingRefuse("action-refused", `${d.code}: ${d.message}`);
     }
-    const id = marketingKeyedId("action", run.client, i.action,
-      p.built.ref, p.built.platform ?? "-",
-      i.scheduledFor ?? p.built.dueAt ?? "asap");
+    const id = await actionId(tx, run.client, i, p.built);
     const now = await ports.clock.now();
     const a = actionOf(env, i, p.built, d, id,
       now.ok ? Date.parse(now.instant) : 0);
@@ -142,6 +140,26 @@ async function store(env: MarketingToolEnv, i: Input) {
     }
     return marketingOk({ id, replay: !w.ok, view: v.view, built: p.built });
   });
+}
+
+/** The id of the action a request makes: the same request, the same id.
+ * A campaign switched on, then paused, is switched on by a new one. */
+async function actionId(tx: MarketingStoreOps, client: string, i: Input,
+  b: MarketingBuilt): Promise<string> {
+  const parts = ["action", client, i.action, b.ref, b.platform ?? "-",
+    i.scheduledFor ?? b.dueAt ?? "asap"];
+  let id = marketingKeyedId(...parts);
+  if (b.type !== "activate" || b.item === undefined) return id;
+  const c = await tx.get(client, "platform-campaign", b.item.id);
+  for (let n = 2; ; n++) {
+    const had = await tx.get(client, "action", id);
+    if (!had.ok || had.record.state !== "done") return id;
+    const next = marketingKeyedId(...parts, String(n));
+    const later = await tx.get(client, "action", next);
+    // the last one ran: only a campaign off again asks for another
+    if (!later.ok && !(c.ok && c.record.state === "paused")) return id;
+    id = next;
+  }
 }
 
 async function gateOf(env: MarketingToolEnv, tx: MarketingStoreOps,
