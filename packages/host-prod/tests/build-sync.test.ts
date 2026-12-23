@@ -12,6 +12,7 @@ vi.mock("@payroll/marketing/marketing", () => ({
     d: { envelope: { version: number } }) => {
     saved.push(d.envelope.version);
     docs.push({ record: { ...d, jobNumber: "C-0001-J001" } });
+    return { ok: true };
   } }));
 const { syncBuild } = await import("../src/build-record");
 
