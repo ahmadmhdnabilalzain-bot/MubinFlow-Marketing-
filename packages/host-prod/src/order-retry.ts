@@ -7,7 +7,7 @@ import { queueTeamAlert } from "./runner-outbox";
 
 const MIN = 60_000;
 const WAITS = [5, 15, 60, 240, 1440];
-/** The try after which our team hears of it: some five hours in. */
+/** The failure after which our team hears of it: 80 minutes in. */
 const TELL_AFTER = 4;
 
 async function tell(h: ProdHost, client: string, order: string,
