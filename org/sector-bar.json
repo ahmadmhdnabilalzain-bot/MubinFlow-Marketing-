@@ -260,7 +260,7 @@
    "references": [
     {
      "name": "Montfort",
-     "url": null,
+     "url": "https://mont-fort.com/",
      "studied": null,
      "madeBy": [
       "Built by Immersive Garden — Awwwards Site of the Month"
@@ -268,7 +268,8 @@
      "ownerSees": [
       "Renders dramatic, photorealistic WebGL mountain peaks with dynamic",
       "volumetric fog, shifting daylight shaders, and spatial audio."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/montfort"
     },
     {
      "name": "Zentry",
@@ -281,7 +282,8 @@
       "Weaves a glowing, organic 3D wireframe sculpture directly in front",
       "of and behind massive hero typography with real-time distortion",
       "shaders."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/zentry"
     },
     {
      "name": "Igloo Inc.",
@@ -307,11 +309,12 @@
       "A cyberpunk Web3 brand world featuring interactive 3D spatial",
       "exploration, real-time glitch/post-processing shaders, and kinetic",
       "HUD overlays."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/kpr"
     },
     {
      "name": "EverSwap",
-     "url": null,
+     "url": "https://everswap.com/",
      "studied": null,
      "madeBy": [
       "Built by Lusion"
@@ -319,13 +322,14 @@
      "ownerSees": [
       "Replaces standard DeFi charts with GPU-computed fluid simulations",
       "and interactive morphing 3D geometry."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/everswap"
     }
    ]
   },
   {
    "id": "tech-ai-saas",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/tech-ai-saas.md",
    "references": [
     {
      "name": "Oryzo AI",
@@ -338,24 +342,26 @@
       "Renders a central 3D hero object in real-time Three.js with",
       "realistic physical inertia, custom refraction shaders, and true",
       "Z-axis camera depth."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/oryzo-ai"
     },
     {
      "name": "Kriss.ai",
      "url": "https://kriss.ai/",
      "studied": null,
      "madeBy": [
-      "Awwwards Site of the Month"
+      "Built by Studio 28K"
      ],
      "ownerSees": [
       "Combines an interactive 3D dental/AI assistant character with",
       "real-time spatial lighting, smooth camera transitions, and",
       "reactive micro-animations."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/kriss-ai"
     },
     {
      "name": "Navigate",
-     "url": null,
+     "url": "https://nvg8.io/",
      "studied": null,
      "madeBy": [
       "Built by Resn — Awwwards Site of the Month"
@@ -364,24 +370,27 @@
       "Turns a decentralized data platform into a surreal, playable 3D",
       "visual world packed with custom GLSL shaders and interactive",
       "spatial chapters."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/navigate",
+     "note": "nvg8.io answered 525 (down) on 23 December 2026."
     },
     {
      "name": "Terminal Industries",
      "url": "https://terminal-industries.com/",
      "studied": null,
      "madeBy": [
-      "Built by REJOUICE — Awwwards Site of the Month"
+      "Built by REJOUICE and PROPAGANDE"
      ],
      "ownerSees": [
       "Uses high-precision 3D logistics environments and spatial",
       "LiDAR-style point-cloud shaders to visualize automated yard",
       "operations."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/terminal-industries"
     },
     {
      "name": "Autopilot",
-     "url": null,
+     "url": "https://launch.joinautopilot.com/",
      "studied": null,
      "madeBy": [
       "Built by OFF+BRAND"
@@ -389,7 +398,8 @@
      "ownerSees": [
       "Pairs bold kinetic typography with real-time 3D objects and fluid",
       "WebGL transitions that respond to scroll momentum."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/autopilot"
     }
    ]
   },
@@ -399,7 +409,7 @@
    "references": [
     {
      "name": "Vibrant Wellness",
-     "url": null,
+     "url": "https://vibrant.noomoagency.com/",
      "studied": null,
      "madeBy": [
       "Built by Noomo Agency — Awwwards Site of the Day"
@@ -408,20 +418,23 @@
       "Uses real-time Three.js and GSAP to let users fly through an",
       "interactive 3D anatomical model, zooming into gut, cardiovascular,",
       "and neural systems."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/vibrant-wellness"
     },
     {
      "name": "M2 Clinic",
-     "url": null,
+     "url": "https://m2clinic.ru/en",
      "studied": null,
      "madeBy": [
-      "Awwwards WebGL Showcase"
+      "Pellucid Studio — Awwwards nominee"
      ],
      "ownerSees": [
       "Anchors a dark luxury aesthetic with a photorealistic,",
       "cursor-reactive 3D anatomical tooth model rendered in real-time",
       "WebGL."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/m2-clinic",
+     "note": "Only site of this name found; match likely."
     },
     {
      "name": "Seed",
@@ -438,24 +451,31 @@
     },
     {
      "name": "Google Cloud Healthcare",
-     "url": null,
+     "url": "https://showcase.withgoogle.com/healthcare-security/",
      "studied": null,
      "ownerSees": [
       "Uses colorful, interactive 3D spatial environments and tactile",
       "WebGL animations to visualize clinical data workflows."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/google-cloud-demos-healthcare",
+     "madeBy": [
+      "Built by Jam3 — Awwwards Site of the Day"
+     ],
+     "note": "Offline: redirects to google.com."
     },
     {
      "name": "Anima Wellness",
-     "url": null,
+     "url": "https://kindly-2e8okmvk.peachworlds.com/",
      "studied": null,
      "madeBy": [
-      "Awwwards WebGL Inspiration"
+      "PeachWeb — Awwwards Honorable Mention"
      ],
      "ownerSees": [
       "Pairs organic, floating 3D sculptural meshes with custom lighting",
       "shaders and fluid scroll-triggered transitions"
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/anima-wellness-i-peachweb",
+     "note": "A builder showcase; match not certain."
     }
    ]
   },
@@ -465,7 +485,7 @@
    "references": [
     {
      "name": "ON Energy",
-     "url": null,
+     "url": "https://www.on.energy/",
      "studied": null,
      "madeBy": [
       "Built by Studio 28K — Awwwards Site of the Day & Developer Award"
@@ -474,11 +494,12 @@
       "Visualizes high-voltage data center power infrastructure using",
       "real-time WebGL energy-stream shaders and interactive 3D hardware",
       "models."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/on-energy"
     },
     {
      "name": "ZettaJoule",
-     "url": null,
+     "url": "https://zetta-joule.com/",
      "studied": null,
      "madeBy": [
       "Built by Zypsy"
@@ -487,20 +508,22 @@
       "Showcases next-generation nuclear reactor engineering through",
       "interactive 3D reactor schematics, molecular simulations, and",
       "exploded technical views."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/zettajoule"
     },
     {
      "name": "Hanwha Ocean FPSO",
-     "url": null,
+     "url": "https://www.hanwhaocean.com/en/",
      "studied": null,
      "madeBy": [
-      "Awwwards WebGL Showcase"
+      "FAVE and Reflexion — Awwwards nominee"
      ],
      "ownerSees": [
       "Uses scroll-choreographed 3D marine engineering scenes to",
       "demonstrate offshore floating production, storage, and offloading",
       "vessels in action."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/hanwha-ocean"
     },
     {
      "name": "Anduril",
