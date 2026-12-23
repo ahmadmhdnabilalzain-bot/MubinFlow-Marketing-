@@ -86,7 +86,9 @@ small columns of text, then a white card carries a short verse with a 3D
 glass over it, then the bottle screen. The phone walk shows a red screen
 with two small lines instead; no slogan or verse card was seen there.
 
-Then "Select houses forthcoming" and a black footer (329 on).
+Then "Select houses forthcoming", between two small red labels (the brand
+and the collection names), and a black footer (329 on). This last screen
+does not move: nothing changed on it from 332 to 371 s.
 
 ## 4. Models and scenes
 
@@ -94,8 +96,9 @@ Drawn characters and architecture with ink-engraving hatching, layered for
 depth; panels tilt a few degrees. Character movement is drawn at a low
 frame rate against smooth scrolling. The end of the story has one 3D glass
 and one 3D ribbed glass bottle with a dark cap, a label band and two-tone
-liquid, softly lit from the front, with no floor or shadow. How the comic
-panels are built could not be told from pictures.
+liquid, softly lit from the front, with no floor or shadow. On screen the
+comic panels behave as flat drawn sheets with white gutters: they slide and
+tilt whole, and the art inside loops on its own.
 
 ## 5. Materials, light, effects
 
