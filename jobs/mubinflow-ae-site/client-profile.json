@@ -1006,6 +1006,94 @@
     "ref": "the site order"
    },
    "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f87-my02yyo0",
+   "area": "difference",
+   "say": "One complete system built for insurance brokers, instead of a separate quotation system, CRM and ERP that are not linked",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "product": "Insurance Brokers"
+  },
+  {
+   "id": "f88-my02yyo0",
+   "area": "buyer",
+   "say": "A UAE company of any sector that would otherwise need a full marketing team",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f89-my02yyo0",
+   "area": "today",
+   "say": "A company's marketing needs a full team of its own",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f90-my02yyo0",
+   "area": "cost",
+   "say": "A full marketing team to build and keep",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f91-my02yyo0",
+   "area": "difference",
+   "say": "One marketing manager is enough, instead of a full marketing team in the company",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f92-my02yyo0",
+   "area": "difference",
+   "say": "A company of any sector uses it directly",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f93-my02yyo0",
+   "area": "not-yet",
+   "say": "Say the need for a team, never a promise about anyone's job",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f94-my02yyo0",
+   "area": "not-yet",
+   "say": "Never sell it by a demo: a company opens it and uses it",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
   }
  ],
  "documents": [

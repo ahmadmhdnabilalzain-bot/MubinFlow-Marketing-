@@ -3,6 +3,7 @@
 // rules: facts only, live products only, no price, never CRM or ERP,
 // smart before AI, no compliance claim, UAE only, no invented figures.
 import { makerCredits, withoutCredits } from './maker-credit.mjs';
+import { brandFaults } from './brand-rules.mjs';
 import { BRAND_TERM, ownerTermsFaults } from './owner-terms-gate.mjs';
 import { promiseFaults } from './site-promises.mjs';
 import { filedTexts } from './site-filed.mjs';
@@ -78,6 +79,9 @@ export function copyFaults(parts, facts) {
     const hidden = marketingClientWordIn(text);
     if (hidden) out.push({ field, fault: `how the work is made ("${hidden
       }"): never a model, a tool or an agent; say what it does` });
+    for (const fault of facts.ownBrand ? brandFaults(text) : []) {
+      out.push({ field, fault });
+    }
     const people = peopleWordsIn(text);
     if (people) out.push({ field, fault: `"${people}" reads as human `
       + 'experts: our smart system does this work' });
