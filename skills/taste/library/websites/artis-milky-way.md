@@ -160,12 +160,13 @@ one real micrograph beside the rendered cell.
 
 ## 14. Sound
 
-A button top right opens a volume slider with a mute button. Desktop: a voice from 12 to
-38 s, silence until 141 s, then the voice in bursts over a wide wash under
-the sky, fire and cloud (about 200 to 305 s) and a steady tonal bed from
-322 s. Return: short ticks, then a birdsong-like park ambience from about
-9 s and a two-note chime with the badge (about 20 s). Phone: the voice from
-0 to 13 s and 34 to 57 s. Kinds are told from levels and spectrograms.
+A button top right opens a volume slider with a mute button. Desktop: a
+voice from 12 to 38 s, silence until 141 s, then the voice in bursts over a
+wide wash under the sky, fire and cloud (about 200 to 305 s) and a steady
+tonal bed from 322 s. Return: short ticks, then a birdsong-like park
+ambience from about 9 s and a two-note chime with the badge (about 20 s).
+Phone: the voice from 0 to 13 s and 34 to 57 s. Kinds are told from levels
+and spectrograms.
 
 ## 15. Words
 
