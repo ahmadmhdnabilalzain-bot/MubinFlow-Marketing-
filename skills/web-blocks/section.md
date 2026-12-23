@@ -19,6 +19,42 @@ pointer.
 Props (JSON):
 
 
+## bottom-sheet
+
+Details that rise from the foot of the screen on a sheet with a grip
+to pull it down again. Use when: a short summary reads alone and the
+long part (terms of a visit, what to bring, ingredients) is wanted by
+some readers only. Not when: the details are what the page is for, or
+are needed to decide.
+
+**Package:** `tools/web-runtime`, `bottomSheet` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The sheet appears at once.
+**Right to left:** yes; Text and close button follow the page.
+**No-script fallback:** Summary and details, one after the other.
+
+Props (JSON):
+
+
+## card-expand
+
+Uneven cards, one of them large; pressing one grows it out of its
+place into a full reading view. Use when: a few offerings need a short
+line now and several paragraphs on request, without leaving the page.
+Not when: each item has its own page already, or the long text is
+short enough to show.
+
+**Package:** `tools/web-runtime`, `cardExpand` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The reading view appears at once.
+**Right to left:** yes; The large card starts on the right.
+**No-script fallback:** Every card with all its words.
+
+Props (JSON):
+
+
 ## card-rail
 
 Cards in a row that swipes and snaps, with previous and next buttons
@@ -31,6 +67,24 @@ named in the page's language.
 **Right to left:** yes; The row starts on the right and the arrows
 swap sides.
 **No-script fallback:** The cards stacked, in order.
+
+Props (JSON):
+
+
+## command-find
+
+A find box over the page's own links: opens with a button or Ctrl+K,
+filters as the visitor types, moved by arrow keys. Use when: there are
+many services, treatments, areas or help pages that a visitor looks up
+by name. Not when: there are fewer than eight links, or the visitors
+are unlikely to know what a thing is called.
+
+**Package:** `tools/web-runtime`, `commandFind` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The box opens at once.
+**Right to left:** yes; Field and results read from the right.
+**No-script fallback:** The list of links.
 
 Props (JSON):
 
@@ -103,6 +157,45 @@ the left.
 Props (JSON):
 
 
+## coverflow-stage
+
+Pictures standing on a lit floor along an arc in depth: the middle one
+faces the visitor, the others turn and recede. Use when: a short
+series of equal standing (rooms, models, collections) where one at a
+time deserves the light. Not when: the pictures must be compared side
+by side, or are wide groups that lose their meaning when cropped tall.
+
+**Package:** `tools/web-runtime`, `coverflowStage` (mount)
+**Needs:** picture
+**Budget:** 2800 bytes gzip
+**Reduced motion:** Pictures change place at once.
+**Right to left:** yes; The arc and arrows run from the right.
+**No-script fallback:** The pictures in order.
+
+Props (JSON):
+
+- `tilt` (number, default `48`): how far side pictures turn, degrees.
+  values: 0 to 70
+
+## drawer-menu
+
+A menu button that swings a side drawer in, its links turning into
+place one after another, like pages of a folder. Use when: a site has
+four to ten pages and the header must stay calm on every screen. Not
+when: there are three links or fewer (show them), or a header already
+has its own menu.
+
+**Package:** `tools/web-runtime`, `drawerMenu` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The drawer and links appear at once.
+**Right to left:** yes; The drawer enters from the left and links turn
+from the right.
+**No-script fallback:** The links as written.
+
+Props (JSON):
+
+
 ## faq
 
 Questions that open to their answers. Use it for what buyers ask
@@ -115,6 +208,23 @@ before they decide: price basis, time, place, what to bring.
 **Right to left:** yes; The questions read from the right and the
 marker sits at the left end of each line.
 **No-script fallback:** The questions open and close without script.
+
+Props (JSON):
+
+
+## filter-shuffle
+
+Chips that sort a collection: what stays glides to its new place, what
+arrives tips up into view. Use when: eight or more items fall into two
+to five plain groups (work by trade, menu by course). Not when: there
+are few items, or an item belongs to several groups.
+
+**Package:** `tools/web-runtime`, `filterShuffle` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** Items change place at once.
+**Right to left:** yes; Chips and grid start on the right.
+**No-script fallback:** All items, unsorted.
 
 Props (JSON):
 
@@ -138,6 +248,23 @@ picture, in order.
 Props (JSON):
 
 
+## lightbox-flight
+
+An uneven mosaic of pictures; a pressed picture flies out of its place
+to fill a dark room, with arrows, keys and swipe. Use when: the client
+has five or more real photographs worth looking at closely. Not when:
+there are only one or two pictures, or they are low resolution.
+
+**Package:** `tools/web-runtime`, `lightboxFlight` (mount)
+**Needs:** picture
+**Budget:** 3000 bytes gzip
+**Reduced motion:** The large view appears at once.
+**Right to left:** yes; Arrows and swipe directions mirror.
+**No-script fallback:** The pictures and captions in order.
+
+Props (JSON):
+
+
 ## open-hours
 
 Says whether the business is open now, by the clock in Dubai, and
@@ -149,6 +276,24 @@ marks today in the client's own table of hours.
 **Reduced motion:** It adds no motion.
 **Right to left:** yes; The words are the page's own.
 **No-script fallback:** The table of hours as written.
+
+Props (JSON):
+
+
+## peek-card
+
+A large typeset list where pointing at a name brings its picture
+alongside, leaning with the movement of the pointer. Use when: four to
+ten services, projects or dishes each with a good picture and a page
+of its own. Not when: the pictures are weak or missing, or visitors
+mostly use phones and the pictures carry the choice (use a gallery).
+
+**Package:** `tools/web-runtime`, `peekCard` (mount)
+**Needs:** picture
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The picture appears upright, with no lean.
+**Right to left:** yes; The list reads from the right.
+**No-script fallback:** The list with its small pictures.
 
 Props (JSON):
 
@@ -185,6 +330,25 @@ when the buyer needs to know what happens after they get in touch.
 Props (JSON):
 
 
+## shrink-header
+
+A generous header that draws itself into a slim frosted capsule as the
+page moves, with a hairline showing how far the reader is. Use when:
+long pages where the brand should open large and then give the room
+back to the content. Not when: the page is one screen long, or a
+different fixed header exists.
+
+**Package:** `tools/web-runtime`, `shrinkHeader` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The two sizes change at once, with no easing.
+**Right to left:** yes; Brand on the right; the reading line grows
+from the right.
+**No-script fallback:** The header at its full size.
+
+Props (JSON):
+
+
 ## site-footer
 
 The foot of the page: a note about the business, its links and the
@@ -211,6 +375,24 @@ or Arabic digits.
 **Reduced motion:** The numbers are shown as written, at once.
 **Right to left:** yes; Digits and signs keep their own order.
 **No-script fallback:** The numbers as written.
+
+Props (JSON):
+
+
+## swipe-deck
+
+Cards stacked in depth; the top one is thrown aside by swipe, keys or
+buttons and slides to the back of the stack. Use when: a handful of
+equal items (care tips, packages of work, rooms) are read one at a
+time, on phones above all. Not when: the visitor needs to see all of
+them at once or find one again quickly.
+
+**Package:** `tools/web-runtime`, `swipeDeck` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The next card is shown at once.
+**Right to left:** yes; Cards fly the mirrored way; arrows swap.
+**No-script fallback:** The cards one after another.
 
 Props (JSON):
 

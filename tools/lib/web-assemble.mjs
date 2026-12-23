@@ -17,6 +17,7 @@ import { ADAPTERS, HINTS, PICTURE_HOST, UNPLACEABLE }
   from './web-runtime/registry.mjs';
 import { mediaChecks } from './web-media-files.mjs';
 import { stageFaults } from './web-runtime/stage/checks.mjs';
+import { craftFaults } from './web-runtime/craft/checks.mjs';
 import { runtimeSource, bundle } from './web-bundle.mjs';
 import { pauseWords } from './web-words.mjs';
 import { shapeOf } from './web-bake.mjs';
@@ -88,6 +89,7 @@ async function check(m, cat, { files = [], dir, onFile }) {
     : placeFiles(d, full, files);
   faults.push(...placed.faults);
   faults.push(...await stageFaults(d, full, m.inner, files, onFile));
+  faults.push(...craftFaults(d, m.inner, m.open));
   faults.push(...await fillFaults(d.id, m.inner, given, full, files));
   const media = faults.length ? { faults: [], extra: {} }
     : await webBFaults(d, placed.props, m.inner, { files, dir })

@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 106,
+  "count": 116,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -515,6 +515,82 @@
       ]
     },
     {
+      "id": "bottom-sheet",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "bottomSheet",
+      "what": [
+        "Details that rise from the foot of the screen on a sheet",
+        "with a grip to pull it down again. Use when: a short",
+        "summary reads alone and the long part (terms of a visit,",
+        "what to bring, ingredients) is wanted by some readers",
+        "only. Not when: the details are what the page is for, or",
+        "are needed to decide."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The sheet appears at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Text and close button follow the page."
+        ]
+      },
+      "fallback": [
+        "Summary and details, one after the other."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "card-expand",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "cardExpand",
+      "what": [
+        "Uneven cards, one of them large; pressing one grows it",
+        "out of its place into a full reading view. Use when: a",
+        "few offerings need a short line now and several",
+        "paragraphs on request, without leaving the page. Not",
+        "when: each item has its own page already, or the long",
+        "text is short enough to show."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The reading view appears at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The large card starts on the right."
+        ]
+      },
+      "fallback": [
+        "Every card with all its words."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "card-rail",
       "package": "tools/web-runtime",
       "family": "section",
@@ -736,6 +812,45 @@
       ]
     },
     {
+      "id": "command-find",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "commandFind",
+      "what": [
+        "A find box over the page's own links: opens with a",
+        "button or Ctrl+K, filters as the visitor types, moved by",
+        "arrow keys. Use when: there are many services,",
+        "treatments, areas or help pages that a visitor looks up",
+        "by name. Not when: there are fewer than eight links, or",
+        "the visitors are unlikely to know what a thing is",
+        "called."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The box opens at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Field and results read from the right."
+        ]
+      },
+      "fallback": [
+        "The list of links."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "compare-slider",
       "package": "tools/web-runtime",
       "family": "section",
@@ -874,6 +989,52 @@
       ],
       "needs": [
         "none"
+      ]
+    },
+    {
+      "id": "coverflow-stage",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "coverflowStage",
+      "what": [
+        "Pictures standing on a lit floor along an arc in depth:",
+        "the middle one faces the visitor, the others turn and",
+        "recede. Use when: a short series of equal standing",
+        "(rooms, models, collections) where one at a time",
+        "deserves the light. Not when: the pictures must be",
+        "compared side by side, or are wide groups that lose",
+        "their meaning when cropped tall."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "tilt": {
+            "type": "number",
+            "default": 48,
+            "minimum": 0,
+            "maximum": 70
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2800
+      },
+      "reducedMotion": [
+        "Pictures change place at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The arc and arrows run from the right."
+        ]
+      },
+      "fallback": [
+        "The pictures in order."
+      ],
+      "needs": [
+        "picture"
       ]
     },
     {
@@ -1272,6 +1433,45 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "drawer-menu",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "drawerMenu",
+      "what": [
+        "A menu button that swings a side drawer in, its links",
+        "turning into place one after another, like pages of a",
+        "folder. Use when: a site has four to ten pages and the",
+        "header must stay calm on every screen. Not when: there",
+        "are three links or fewer (show them), or a header",
+        "already has its own menu."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The drawer and links appear at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The drawer enters from the left and links turn from the",
+          "right."
+        ]
+      },
+      "fallback": [
+        "The links as written."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -1682,6 +1882,43 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "filter-shuffle",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "filterShuffle",
+      "what": [
+        "Chips that sort a collection: what stays glides to its",
+        "new place, what arrives tips up into view. Use when:",
+        "eight or more items fall into two to five plain groups",
+        "(work by trade, menu by course). Not when: there are few",
+        "items, or an item belongs to several groups."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "Items change place at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Chips and grid start on the right."
+        ]
+      },
+      "fallback": [
+        "All items, unsorted."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -2575,6 +2812,44 @@
       ]
     },
     {
+      "id": "lightbox-flight",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "lightboxFlight",
+      "what": [
+        "An uneven mosaic of pictures; a pressed picture flies",
+        "out of its place to fill a dark room, with arrows, keys",
+        "and swipe. Use when: the client has five or more real",
+        "photographs worth looking at closely. Not when: there",
+        "are only one or two pictures, or they are low",
+        "resolution."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3000
+      },
+      "reducedMotion": [
+        "The large view appears at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Arrows and swipe directions mirror."
+        ]
+      },
+      "fallback": [
+        "The pictures and captions in order."
+      ],
+      "needs": [
+        "picture"
+      ]
+    },
+    {
       "id": "live-cursors",
       "package": "@payroll/marketing-site-runtime",
       "family": "interact",
@@ -3438,6 +3713,45 @@
       ],
       "needs": [
         "none"
+      ]
+    },
+    {
+      "id": "peek-card",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "peekCard",
+      "what": [
+        "A large typeset list where pointing at a name brings its",
+        "picture alongside, leaning with the movement of the",
+        "pointer. Use when: four to ten services, projects or",
+        "dishes each with a good picture and a page of its own.",
+        "Not when: the pictures are weak or missing, or visitors",
+        "mostly use phones and the pictures carry the choice (use",
+        "a gallery)."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The picture appears upright, with no lean."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The list reads from the right."
+        ]
+      },
+      "fallback": [
+        "The list with its small pictures."
+      ],
+      "needs": [
+        "picture"
       ]
     },
     {
@@ -5751,6 +6065,45 @@
       ]
     },
     {
+      "id": "shrink-header",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "shrinkHeader",
+      "what": [
+        "A generous header that draws itself into a slim frosted",
+        "capsule as the page moves, with a hairline showing how",
+        "far the reader is. Use when: long pages where the brand",
+        "should open large and then give the room back to the",
+        "content. Not when: the page is one screen long, or a",
+        "different fixed header exists."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The two sizes change at once, with no easing."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Brand on the right; the reading line grows from the",
+          "right."
+        ]
+      },
+      "fallback": [
+        "The header at its full size."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "site-footer",
       "package": "tools/web-runtime",
       "family": "section",
@@ -6111,6 +6464,44 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "swipe-deck",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "swipeDeck",
+      "what": [
+        "Cards stacked in depth; the top one is thrown aside by",
+        "swipe, keys or buttons and slides to the back of the",
+        "stack. Use when: a handful of equal items (care tips,",
+        "packages of work, rooms) are read one at a time, on",
+        "phones above all. Not when: the visitor needs to see all",
+        "of them at once or find one again quickly."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The next card is shown at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Cards fly the mirrored way; arrows swap."
+        ]
+      },
+      "fallback": [
+        "The cards one after another."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {

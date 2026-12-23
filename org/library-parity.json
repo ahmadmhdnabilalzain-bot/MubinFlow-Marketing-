@@ -8,7 +8,7 @@
  "open": {
   "template": { "ours": 0 },
   "section": { "ours": 16 },
-  "component": { "ours": 106 },
+  "component": { "ours": 116 },
   "shader": { "ours": 251 }
  }
 }

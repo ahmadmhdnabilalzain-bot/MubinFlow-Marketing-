@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-106 blocks in 18 families.
+116 blocks in 18 families.
 
 ## How a block is placed
 
@@ -57,10 +57,12 @@ says.
   `strands-hair`
 - [scroll](scroll.md): `clip-reveal`, `feature-story`, `keys-scroll`,
   `marquee`, `path-scrub`, `scroll-hscroll`, `scroll-pin`
-- [section](section.md): `bento-grid`, `card-rail`, `compare-slider`,
-  `compare-table`, `contact-bar`, `contact-location`, `faq`, `hero`,
-  `open-hours`, `price-table`, `process-steps`, `site-footer`, `stat-count`,
-  `testimonials`
+- [section](section.md): `bento-grid`, `bottom-sheet`, `card-expand`,
+  `card-rail`, `command-find`, `compare-slider`, `compare-table`,
+  `contact-bar`, `contact-location`, `coverflow-stage`, `drawer-menu`,
+  `faq`, `filter-shuffle`, `hero`, `lightbox-flight`, `open-hours`,
+  `peek-card`, `price-table`, `process-steps`, `shrink-header`,
+  `site-footer`, `stat-count`, `swipe-deck`, `testimonials`
 - [shaders](shaders.md): `scene-variables` (not on client pages),
   `shader-aurora` (not on client pages), `shader-extra`, `shader-fabric`,
   `shader-light`, `shader-lines`, `shader-particles`, `shader-pattern`,

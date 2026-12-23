@@ -1,6 +1,8 @@
 // The blocks a page can run, by catalogue id: the adapter file and
 // export. A block of the catalogue that is not here is refused in
 // words by the assembler (it has no page runtime yet).
+import { CRAFT_ADAPTERS, CRAFT_HINTS } from '../web-craft.mjs';
+
 const SHADER = ['sky', 'aurora', 'water', 'fabric', 'vortex', 'light',
   'pattern', 'solid', 'particles', 'lines', 'ripples', 'waves'];
 export const ADAPTERS = {
@@ -247,3 +249,7 @@ export const HINTS = {
 export const UNPLACEABLE = {
   'loader-intro': 'a built site has no preloader or loading screen',
 };
+
+// the craft blocks (library parity): listed in one place, web-craft.mjs
+Object.assign(ADAPTERS, CRAFT_ADAPTERS);
+Object.assign(HINTS, CRAFT_HINTS);

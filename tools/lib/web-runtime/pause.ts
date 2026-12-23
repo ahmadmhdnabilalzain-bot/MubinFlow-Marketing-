@@ -32,6 +32,11 @@ export function installPause(): void {
   window.cancelAnimationFrame = (id) => {
     if (!held.delete(id)) caf(id);
   };
+  // a clip started while the page is paused (it scrolled into view)
+  document.addEventListener("play", (e) => {
+    if (!paused || !(e.target instanceof HTMLVideoElement)) return;
+    films.add(e.target); e.target.pause();
+  }, true);
   (window as any).__mfRaf = raf;
   (window as any).__mfHeld = () => held.size;
 }
@@ -46,9 +51,9 @@ function hold(on: boolean): void {
     held = new Map();
     todo.forEach((cb) => raf((t) => cb(t - offset)));
   }
-  // the page's own CSS animations; a script's animations are its own
+  // CSS animations, and endless script ones (a strip that drifts)
   for (const a of document.getAnimations()) {
-    if (!(a instanceof CSSAnimation)) continue;
+    if (!(a instanceof CSSAnimation) && !endless(a)) continue;
     try { if (on) a.pause(); else a.play(); } catch { /* it ended */ }
   }
   for (const v of document.querySelectorAll("video")) {
@@ -57,6 +62,26 @@ function hold(on: boolean): void {
   }
   document.documentElement.toggleAttribute("data-mf-paused", on);
 }
+
+const endless = (a: Animation): boolean =>
+  a.effect?.getTiming().iterations === Infinity;
+
+/** True when something on the page moves by itself with no end: a
+ * drawing, a looping clip, a block on a timer or an endless animation. */
+export function anythingMoves(hosts: HTMLElement[]): boolean {
+  const open = hosts.filter((h) => !h.hasAttribute("data-mf-own-pause"));
+  const block = (h: Element) => h.matches("[data-mf-moves]")
+    || !!h.querySelector("canvas,video[loop]:not([controls]),"
+      + "video[autoplay]:not([controls])");
+  const own = (a: Animation) => !!(a.effect as KeyframeEffect | null)
+    ?.target?.closest("[data-mf-own-pause]");
+  return open.some(block)
+    || document.getAnimations().some((a) => endless(a) && !own(a));
+}
+
+// animations that start later are held by the same switch
+const HELD = "html[data-mf-paused] *,html[data-mf-paused] *::before,"
+  + "html[data-mf-paused] *::after{animation-play-state:paused!important}";
 
 const CSS = "[data-mf-pause]{position:fixed;inset-block-end:16px;"
   + "inset-inline-end:16px;z-index:2147483000;min-block-size:44px;"
@@ -88,7 +113,7 @@ export function pauseControl(moving: boolean, words: Words):
   if (!document.querySelector("style[data-mf-pause-css]")) {
     const s = document.createElement("style");
     s.setAttribute("data-mf-pause-css", "");
-    s.textContent = CSS;
+    s.textContent = CSS + HELD;
     document.head.append(s);
   }
   document.body.append(b);

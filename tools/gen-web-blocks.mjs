@@ -30,6 +30,8 @@ export async function collect() {
   blocks.push(...sc.SCROLL_BLOCKS);
   const sec = await import('./lib/web-sections.mjs');
   blocks.push(...sec.SECTION_BLOCKS);
+  const craft = await import('./lib/web-craft.mjs');
+  blocks.push(...craft.CRAFT_BLOCKS);
   for (const p of fs.readdirSync('packages').sort()) {
     if (p === 'site-runtime') continue;
     if (!fs.existsSync(`packages/${p}/src/web-blocks.ts`)) continue;

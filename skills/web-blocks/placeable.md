@@ -143,6 +143,18 @@ behind the words; give the mount a min-height. Budget: 5.5 KB gzip. RTL: yes.
 carry. props: <2 props in skills/web-blocks/enums.md#blur-lens-effects> the
 mount holds <img src=(a file of the order) alt=...>: that is its picture.
 Budget: 6.0 KB gzip. RTL: yes.
+- bottom-sheet: Details that rise from the foot of the screen on a sheet with a
+grip to pull it down again. Use when: a short summary reads alone and the long
+part (terms of a visit, what to bring, ingredients) is wanted by some readers
+only. Not when: the details are what the page is for, or are needed to decide.
+props: the mount holds the summary, then one <div data-sheet> with the details;
+data-label="(button words)" on the mount. Budget: 2.4 KB gzip. RTL: yes.
+- card-expand: Uneven cards, one of them large; pressing one grows it out of its
+place into a full reading view. Use when: a few offerings need a short line now
+and several paragraphs on request, without leaving the page. Not when: each item
+has its own page already, or the long text is short enough to show. props: two
+or more <article> children, each <h3>, a short <p>, then <div data-more> with
+the full words; data-label="(button words)". Budget: 2.4 KB gzip. RTL: yes.
 - card-rail: Cards in a row that swipes and snaps, with previous and next
 buttons named in the page's language. props: two or more children, each one
 card. Budget: 1.4 KB gzip. RTL: yes.
@@ -155,6 +167,13 @@ RTL: yes.
 the wind and folds under the pointer. props: <6 props in
 skills/web-blocks/enums.md#cloth-layer> the mount holds <img src=(a file of the
 order) alt=...>: that is its picture. Budget: 6.0 KB gzip. RTL: yes.
+- command-find: A find box over the page's own links: opens with a button or
+Ctrl+K, filters as the visitor types, moved by arrow keys. Use when: there are
+many services, treatments, areas or help pages that a visitor looks up by name.
+Not when: there are fewer than eight links, or the visitors are unlikely to know
+what a thing is called. props: put data-label="(what to find, page language)"
+and data-empty="(nothing found words)" on the mount; it holds one <ul> of
+<li><a>. Budget: 2.4 KB gzip. RTL: yes.
 - compare-slider: Before and after: two pictures of the order under one handle,
 moved by pointer, touch or keys. props: exactly two <img src alt width height>
 of the order, before then after, taken from the same view. Budget: 1.2 KB gzip.
@@ -175,6 +194,13 @@ when visitors come to a shop, clinic or office, or need the address to trust it.
 props: a <div> with a heading and <address> as the client gave it, then a <div>
 of tel:, mailto:, https://wa.me/ or map <a> links; never a made-up address or
 number. Budget: 0.9 KB gzip. RTL: yes.
+- coverflow-stage: Pictures standing on a lit floor along an arc in depth: the
+middle one faces the visitor, the others turn and recede. Use when: a short
+series of equal standing (rooms, models, collections) where one at a time
+deserves the light. Not when: the pictures must be compared side by side, or are
+wide groups that lose their meaning when cropped tall. props: tilt:number=48
+three to twelve <figure> children, each <img src alt width height> and
+<figcaption>; data-label="(name of the set)". Budget: 2.8 KB gzip. RTL: yes.
 - cursor-image: The mount's own pictures follow the pointer as a trail, or one
 picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
@@ -197,6 +223,12 @@ file of the order) alt=...>: that is its picture. Budget: 5.0 KB gzip. RTL: yes.
 props: <6 props in skills/web-blocks/enums.md#distort-feedback> the mount holds
 <img src=(a file of the order) alt=...>: that is its picture. Budget: 7.5 KB
 gzip. RTL: yes.
+- drawer-menu: A menu button that swings a side drawer in, its links turning
+into place one after another, like pages of a folder. Use when: a site has four
+to ten pages and the header must stay calm on every screen. Not when: there are
+three links or fewer (show them), or a header already has its own menu. props:
+the mount is a <nav> holding two to twelve <a> links as direct children. Budget:
+2.4 KB gzip. RTL: yes.
 - electric: A hairline bolt of light that strikes now and then behind the words,
 or a hairline border that ripples round the mount. One thin stroke, no glow.
 props: kind:bolt|border="bolt", seed:integer=7, amp:integer=3, radius:integer=16
@@ -221,6 +253,12 @@ words; two to eight features, every picture a file of the order. props:
 reveal:scroll|none="scroll" children are <section data-feature=id> with <div
 class=fs-words> and <figure data-slot=id> holding one <img src alt width height>
 of the order; two to eight. Budget: 0.9 KB gzip. RTL: yes.
+- filter-shuffle: Chips that sort a collection: what stays glides to its new
+place, what arrives tips up into view. Use when: eight or more items fall into
+two to five plain groups (work by trade, menu by course). Not when: there are
+few items, or an item belongs to several groups. props: six or more children
+each with data-kind="(group name, page language)"; data-all="(word for all)" on
+the mount. Budget: 2.4 KB gzip. RTL: yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
 sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
 force:number=1. Budget: 8.0 KB gzip. RTL: yes.
@@ -280,6 +318,12 @@ adds the 3D weight when env-scene; a layer may name an effect id (gaussian-blur,
 bloom...); a layer has only id, kind, colour, blend, opacity, scene, family,
 shape, material and effect: no src, its picture is the next <img> of the mount.
 Budget: 9.0 KB gzip. RTL: yes.
+- lightbox-flight: An uneven mosaic of pictures; a pressed picture flies out of
+its place to fill a dark room, with arrows, keys and swipe. Use when: the client
+has five or more real photographs worth looking at closely. Not when: there are
+only one or two pictures, or they are low resolution. props: two to twelve
+<figure> children, each <img src alt width height> and an optional <figcaption>.
+Budget: 3.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
 rings that glide; no storage, off until the order turns it on. props:
 on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
@@ -340,6 +384,13 @@ never fill a section as a field (owner ban 4se).
 scrolls, with a marker carried along it. props: colour:string="#b8892e",
 weight:number=2 the children are the milestones, top to bottom; draw no <svg> of
 your own. Budget: 4.0 KB gzip. RTL: yes.
+- peek-card: A large typeset list where pointing at a name brings its picture
+alongside, leaning with the movement of the pointer. Use when: four to ten
+services, projects or dishes each with a good picture and a page of its own. Not
+when: the pictures are weak or missing, or visitors mostly use phones and the
+pictures carry the choice (use a gallery). props: the mount holds one <ul> of
+<li><a href><span>name</span><img src alt width height></a>. Budget: 2.4 KB
+gzip. RTL: yes.
 - portal-scene: A stencil frame with one scene inside another, growing to fill
 the view as the page scrolls. props: <5 props in
 skills/web-blocks/enums.md#portal-scene>. Budget: 4.5 KB gzip. RTL: yes.
@@ -413,6 +464,12 @@ skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
+- shrink-header: A generous header that draws itself into a slim frosted capsule
+as the page moves, with a hairline showing how far the reader is. Use when: long
+pages where the brand should open large and then give the room back to the
+content. Not when: the page is one screen long, or a different fixed header
+exists. props: the mount is a <header>: first child the brand name or logo, then
+a <nav> of <a>; place it once, first in the body. Budget: 2.4 KB gzip. RTL: yes.
 - site-footer: The foot of the page: a note about the business, its links and
 the legal line, in columns when wide. Use it once, last on the page. props:
 place it on a <footer>, once and last: a <div> with a short note, a <nav> of <a>
@@ -444,6 +501,12 @@ an editable SVG. props: effect:guilloche | recursive-grid | mondrian | tracking
 | pixel-stretch="guilloche", options:object={} FALLBACK: the order's own picture
 as <img src="an order file" alt="client words">; the page gets the stylised
 picture. Budget: 64.5 KB gzip. RTL: yes.
+- swipe-deck: Cards stacked in depth; the top one is thrown aside by swipe, keys
+or buttons and slides to the back of the stack. Use when: a handful of equal
+items (care tips, packages of work, rooms) are read one at a time, on phones
+above all. Not when: the visitor needs to see all of them at once or find one
+again quickly. props: three to eight <article> children; data-label="(name of
+the set)". Budget: 2.4 KB gzip. RTL: yes.
 - testimonials: What the client's own customers said, as cards with their names.
 Use it only when the client filed testimonials and the person agreed; with none
 on file it is refused, so leave it off the page. props: only the client's filed
