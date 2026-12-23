@@ -33,7 +33,8 @@ flex-direction:column;justify-content:end}
 .mt-quote.big{grid-column:span 2;background:var(--ink);color:var(--paper)}
 .mt-quote.big .mt-muted{color:color-mix(in srgb,var(--paper) 70%,var(--ink))}
 .mt-quote.big .mt-q{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.4}
-.mt-quote.big .mt-stars,.mt-quote.big .mt-mark{color:var(--paper)}
+.mt-quote.big .mt-stars,.mt-quote.big .mt-mark,
+.mt-quote.big .mt-sample{color:var(--paper)}
 .mt-mark{font:700 4rem/0.6 Georgia,serif;color:var(--accent-text);
 height:28px}
 .mt-stars{letter-spacing:.15em;color:var(--accent-text);font-size:.95rem}
