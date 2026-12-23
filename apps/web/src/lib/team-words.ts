@@ -26,6 +26,9 @@ export const KINDS: Record<string, L> = {
   "silence-setting-unread": l("The client's answer time could not be "
     + "read, so nothing is approved by silence", "تعذرت قراءة مهلة رد "
     + "العميل، فلا يُعتمد شيء بالسكوت"),
+  "client-not-told": l("A message to a client has not been sent, so "
+    + "nothing is approved by silence", "لم تُرسل رسالة إلى العميل، فلا "
+    + "يُعتمد شيء بالسكوت"),
 };
 export const kindWords = (kind: string, lang: Lang): string =>
   KINDS[kind]?.[lang] ?? kind;

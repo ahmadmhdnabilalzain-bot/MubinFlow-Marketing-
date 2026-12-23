@@ -78,7 +78,7 @@ Nothing is approved without your answer.
 ready. Approve it or tell us what to change. Nothing is made until you approve
 it.
 
-The month mail did not go
-  100 hours with the failure on record, approved: 0
-  45 hours after it was sent, approved: 0
-  54 hours after it was sent, approved: 16
+The mail sender down, then back (default choice)
+  5 days with every message queued only, approved: 0 ; team item: open
+  45 hours after the real send, approved: 0 ; team item: closed
+  54 hours after the real send, approved: 16

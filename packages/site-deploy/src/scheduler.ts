@@ -127,24 +127,25 @@ async function liveDue(d: SchedulerDeps, client: string) {
 type WorkerNote = { client: string; en: string; ar: string };
 
 /** The worker's own queued notes (stage changes, delays) go to the
- * channel too, once each: a `<key>` in `client-message-sent` marks it. */
+ * channel too, once each: a `<key>` in `client-message-handed` marks
+ * that. `client-message-sent` says the mail has gone: written here only
+ * when the channel delivered it itself; a channel that queues it leaves
+ * that to its own sender. No approval counts from a note not sent. */
 async function handWorkerNotes(d: SchedulerDeps, client: string,
   c: { sent: string[]; held: string[] }) {
   const all = await d.records.list?.<WorkerNote>("client-message") ?? [];
   const to = await d.emailOf(client);
   for (const { key, value: m } of all) {
     if (m.client !== client
+      || await d.records.get("client-message-handed", key)
       || await d.records.get("client-message-sent", key)) continue;
-    const r = to === null ? undefined : await d.channel.send({
-      id: `note/${key}`, client, to,
+    if (to === null) { c.held.push(key); continue; }
+    const r = await d.channel.send({ id: `note/${key}`, client, to,
       subject: "A note from your marketing team", en: m.en, ar: m.ar });
-    // a note that did not go is marked: no approval counts from it
-    if (!r?.ok) {
-      await d.records.put("client-message-failed", key, { at: d.env.now() });
-      c.held.push(key);
-      continue;
-    }
-    await d.records.put("client-message-sent", key, { at: d.env.now() });
+    if (!r.ok) { c.held.push(key); continue; }
+    const at = { at: d.env.now() };
+    await d.records.put("client-message-handed", key, at);
+    if (r.delivered) await d.records.put("client-message-sent", key, at);
     c.sent.push(key);
   }
 }

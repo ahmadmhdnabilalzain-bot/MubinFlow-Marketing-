@@ -14,16 +14,43 @@ export const later = (a: string, b: string | null): string =>
   b !== null && Date.parse(b) > Date.parse(a) ? b : a;
 
 /** When the client was told by the message `key`, or null when they
- * were not: never queued, or the sender could not send it. */
+ * were not. Queued is not told: only the sender's own record of the
+ * send counts, however long it takes. */
 export async function toldAt(records: ServiceRecords, client: string,
   key: string): Promise<string | null> {
-  const full = `${client}/${key}`;
-  const m = await records.get<{ at: string }>("client-message", full);
-  if (!m) return null;
   const sent = await records.get<{ at: string }>("client-message-sent",
-    full);
-  if (sent) return later(m.at, sent.at);
-  return await records.get("client-message-failed", full) ? null : m.at;
+    `${client}/${key}`);
+  return sent?.at ?? null;
+}
+
+/** How long a message may wait unsent before the team is told. */
+export const UNSENT_TELL_HOURS = 6;
+
+/** Puts one matter on the team's queue while a message of this client
+ * has waited unsent too long, and closes it once all have gone. */
+export async function watchUnsent(records: ServiceRecords,
+  client: string, now: string): Promise<void> {
+  const [queued, sent] = await Promise.all([
+    records.list<{ client: string; at: string }>("client-message"),
+    records.list("client-message-sent")]);
+  const gone = new Set(sent.map((x) => x.key));
+  const late = queued.filter((x) => x.value.client === client
+    && !gone.has(x.key) && Date.parse(now) - Date.parse(x.value.at)
+      >= UNSENT_TELL_HOURS * 3_600_000).map((x) => x.value.at).sort();
+  const key = `${client}/client-not-told`;
+  const was = await records.get<{ status: string }>("senior-queue", key);
+  if (late.length === 0) {
+    if (was?.status === "open") await records.put("senior-queue", key,
+      { ...was, status: "closed" });
+    return;
+  }
+  if (was?.status === "open") return;
+  await records.put("senior-queue", key, { client, order: "-",
+    piece: "-", seat: "account-manager", kind: "client-not-told",
+    status: "open", at: now, reasons: [`a message to the client has not `
+      + `been sent since ${late[0]}: check the mail sender and the `
+      + `client's address. Nothing is approved by silence until it goes`],
+    by: { kind: "system", id: "silence" } });
 }
 
 /** How long the setting may be unreadable before the team is told. */

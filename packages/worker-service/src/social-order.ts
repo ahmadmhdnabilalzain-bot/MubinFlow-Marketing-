@@ -2,7 +2,9 @@ import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
-import { chosenHours, later, noteUnread } from "./answer-window";
+import {
+  chosenHours, later, noteUnread, watchUnsent,
+} from "./answer-window";
 import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
 import {
@@ -300,5 +302,6 @@ export async function socialOrderJobs(e: JobEnv, row: JobRow,
       .catch((x) => out.push(
       jobFailed(`social-order:${order}`, client, at, x)));
   }
+  await watchUnsent(e.records, client, at);
   return out;
 }

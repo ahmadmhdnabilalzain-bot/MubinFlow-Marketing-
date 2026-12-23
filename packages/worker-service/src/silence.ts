@@ -8,7 +8,9 @@ import {
   marketingIsSilenceProof, marketingSilenceProof,
   marketingSilenceVerdict, type MarketingMove, type MarketingStep,
 } from "@payroll/engine/marketing";
-import { chosenHours, later, noteUnread, toldAt } from "./answer-window";
+import {
+  chosenHours, later, noteUnread, toldAt, watchUnsent,
+} from "./answer-window";
 import {
   marketingKeyedId, marketingOk, marketingPieceIdOf, marketingRefuse,
 } from "@payroll/marketing/marketing";
@@ -221,5 +223,6 @@ export async function approveBySilence(ports: ServicePorts,
     done.push({ artifact: s.artifact, version: s.version, key: s.key!,
       hours: v.hoursWaited, window: v.window, kind: s.kind });
   }
+  await watchUnsent(records, w.client, now);
   return done;
 }

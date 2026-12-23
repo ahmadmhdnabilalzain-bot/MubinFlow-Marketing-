@@ -92,10 +92,13 @@ export async function announceScripts(c: Ctx) {
     for (const p of open(c)) await tellScript(c, p);
     return;
   }
-  // told late, the window is counted from now and says so
-  w.deadline = later(afterWorkingDays(c.at, daysOf(c.hours)), w.deadline);
-  await tell(c, "scripts/open", "stage", socialLine("scripts-open",
-    { count: n, by: stamp(w.deadline) }), `/client/month/${c.order}`);
+  // queued late, the window is counted from now and says so; queued
+  // once, so a slow sender never moves the date again
+  const by = later(afterWorkingDays(c.at, daysOf(c.hours)), w.deadline);
+  if (await tell(c, "scripts/open", "stage", socialLine("scripts-open",
+    { count: n, by: stamp(by) }), `/client/month/${c.order}`)) {
+    w.deadline = by;
+  }
 }
 
 function approve(c: Ctx, p: PieceState,
@@ -199,7 +202,12 @@ async function closesAt(c: Ctx, p: PieceState): Promise<string | null> {
     : "scripts/open";
   const told = await heardAt(c, key);
   if (told !== null) {
-    return afterWorkingDays(later(s.openedAt, told), daysOf(c.hours));
+    const end = afterWorkingDays(later(s.openedAt, told), daysOf(c.hours));
+    // sent late: the screen and the month follow the real closing time
+    if (s.edits === 0) {
+      c.rec.scripts!.deadline = later(c.rec.scripts!.deadline, end);
+    }
+    return end;
   }
   if (s.edits > 0) await tellScript(c, p);
   else await announceScripts(c);

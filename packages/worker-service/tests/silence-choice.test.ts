@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { rulesOf } from "../src/silence";
 import { memoryRecords } from "../src/records";
+import { deliver } from "./sender-kit";
 import { HOUR, MIX1, monthRig, type Kit } from "./social-month-kit";
 
 const chose = (h: number | null) => () => ({ ok: true,
@@ -105,21 +106,52 @@ describe("the setting cannot be read", () => {
   });
 });
 
-describe("a client who was never told", () => {
-  it("no window runs while the month's mail did not go", async () => {
-    const r = month({ plan: false });
+describe("queued is not told", () => {
+  const ideas = async () => ({ options: [{ say: "a" }, { say: "b" },
+    { say: "c" }], pick: 1 });
+  const team = (r: R) => r.rec.get<{ status: string }>("senior-queue",
+    "demo-bakery/client-not-told");
+
+  it("a sender down for days approves no post, script or direction; "
+    + "once it sends, the full window runs from the send", async () => {
+    let up = false;
+    const r = month({ sender: () => up });
+    r.ports.directions = ideas as never;
+    const back = async () => { up = true; await deliver(r.rec, r.now()); };
     await r.tick();
-    await run(r, 30);
-    expect((await r.state())!.making!.shownAt).toBeDefined();
-    const mail = "demo-bakery/social/o1/month/preview";
-    await r.rec.put("client-message-failed", mail, { at: r.now() });
-    await run(r, 100);
+    await run(r, 120);
+    expect((await r.state())!.direction!.chosen).toBeUndefined();
+    expect((await team(r))?.status).toBe("open");
+    await back();
+    await run(r, 45);
+    expect((await r.state())!.direction!.chosen).toBeUndefined();
+    expect((await team(r))?.status).toBe("closed");
+    up = false;
+    await run(r, 9); // the idea is taken; the month is made, unsent
+    expect((await r.state())!.direction!.by).toBe("silence");
+    await run(r, 200);
+    const st = (await r.state())!;
+    expect(st.making!.shownAt).toBeDefined();
     expect(await waits(r)).toEqual([]);
-    await r.rec.put("client-message-sent", mail, { at: r.now() });
+    expect(st.pieces.filter((p) => p.scripting?.status === "approved"))
+      .toEqual([]);
+    expect((await team(r))?.status).toBe("open");
+    await back();
     await run(r, 45);
     expect(await waits(r)).toEqual([]);
+    expect(r.calls.video).toEqual([]);
     await run(r, 9);
     expect((await waits(r)).length).toBeGreaterThan(0);
+    await run(r, 96);
+    expect(r.calls.video.length).toBeGreaterThan(0);
+  });
+  it("the team is told only after six hours unsent", async () => {
+    const r = month({ plan: false, sender: () => false });
+    await r.tick();
+    await run(r, 3);
+    expect(await team(r)).toBeUndefined();
+    await run(r, 6);
+    expect((await team(r))?.status).toBe("open");
   });
 });
 
