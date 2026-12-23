@@ -6,6 +6,7 @@
 //   List Records   GET  /zones/{zone_id}/dns_records?type=&name.exact=
 //   Create Record  POST /zones/{zone_id}/dns_records
 //   Update Record  PUT  /zones/{zone_id}/dns_records/{record_id}
+//   Delete Record  DELETE /zones/{zone_id}/dns_records/{record_id}
 // Every answer is `{ success, errors, result }`. This file only talks
 // to Cloudflare. WHICH change may be made is decided by the grant gate
 // (grant.ts) in connect-cloudflare.ts, the only caller of `cfPut`.
@@ -21,7 +22,10 @@ export type CfAnswer<T> = { ok: true; value: T }
   | { ok: false; reason: string };
 export type CfRecord = {
   id: string; type: string; name: string; content: string;
+  ttl?: number; proxied?: boolean;
 };
+/** What a record said, enough to write it again. */
+export type CfBefore = { content: string; ttl: number; proxied: boolean };
 export type CfWrite = { type: "A" | "CNAME"; name: string;
   content: string };
 export type CfAction = "created" | "updated" | "unchanged";
@@ -32,7 +36,7 @@ const scrub = (s: string, token: string) =>
 type Body = { success?: boolean; result?: unknown;
   errors?: { message?: string }[] };
 
-async function call(cf: Cf, method: "GET" | "POST" | "PUT", path: string,
+async function call(cf: Cf, method: "GET" | "POST" | "PUT" | "DELETE", path: string,
   body?: object): Promise<CfAnswer<unknown>> {
   try {
     const r = await cf.http({ method, url: `${MARKETING_CF_API}${path}`,
@@ -87,20 +91,36 @@ export async function marketingCfList(cf: Cf, zone: string,
     && x.name.toLowerCase() === name.toLowerCase()) };
 }
 
-/** Writes one authorised record: updates the one there, or creates
- * it. Not exported from the package: the gate is the only way in. */
-export async function cfPut(cf: Cf, zone: string, w: CfWrite):
-Promise<CfAnswer<CfAction>> {
-  const had = await marketingCfList(cf, zone, w.type, w.name);
+/** The one record there, or null; more than one is not guessed at. */
+export async function marketingCfOne(cf: Cf, zone: string, type: string,
+  name: string): Promise<CfAnswer<CfRecord | null>> {
+  const had = await marketingCfList(cf, zone, type, name);
   if (!had.ok) return had;
   if (had.value.length > 1) return { ok: false, reason:
-    `more than one ${w.type} record is at ${w.name}: we do not guess` };
-  const one = had.value[0];
+    `more than one ${type} record is at ${name}: we do not guess` };
+  return { ok: true, value: had.value[0] ?? null };
+}
+
+export const marketingCfBefore = (r: CfRecord | null): CfBefore | null =>
+  r && { content: r.content, ttl: r.ttl ?? TTL, proxied: r.proxied ?? false };
+
+/** Writes one authorised record over the one read before, or creates
+ * it. Not exported from the package: the gate is the only way in. */
+export async function cfPut(cf: Cf, zone: string, w: CfWrite,
+  one: CfRecord | null, keep = { ttl: TTL, proxied: false }):
+Promise<CfAnswer<CfAction>> {
   if (one?.content === w.content) return { ok: true, value: "unchanged" };
   const body = { type: w.type, name: w.name, content: w.content,
-    ttl: TTL, proxied: false };
+    ttl: keep.ttl, proxied: keep.proxied };
   const r = one
     ? await call(cf, "PUT", `/zones/${zone}/dns_records/${one.id}`, body)
     : await call(cf, "POST", `/zones/${zone}/dns_records`, body);
   return r.ok ? { ok: true, value: one ? "updated" : "created" } : r;
+}
+
+/** Removes a record we created. The gate is the only way in. */
+export async function cfRemove(cf: Cf, zone: string, id: string):
+Promise<CfAnswer<true>> {
+  const r = await call(cf, "DELETE", `/zones/${zone}/dns_records/${id}`);
+  return r.ok ? { ok: true, value: true } : r;
 }
