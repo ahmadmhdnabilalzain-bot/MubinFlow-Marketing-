@@ -58,6 +58,10 @@ export function buildPlan(a, c) {
 
 const gulfDay = new Intl.DateTimeFormat('en-US',
   { weekday: 'short', timeZone: 'Asia/Dubai' });
+const gulfDate = new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  timeZone: 'Asia/Dubai',
+});
 
 // Next three working days (Monday to Friday) in Gulf time.
 export function buildSlots(now = new Date()) {
@@ -66,7 +70,7 @@ export function buildSlots(now = new Date()) {
   while (dates.length < 3) {
     day.setUTCDate(day.getUTCDate() + 1);
     if (!['Sat', 'Sun'].includes(gulfDay.format(day))) {
-      dates.push(day.toISOString().slice(0, 10));
+      dates.push(gulfDate.format(day));
     }
   }
   return dates.map((date) => ({ date, times: ['10:00', '14:00', '16:30'] }));
