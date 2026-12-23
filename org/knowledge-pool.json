@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2771,
-   "bytes": 14742652
+   "files": 2772,
+   "bytes": 14746150
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42488,6 +42488,13 @@
        "4899e04194e7c603",
        "studies",
        4109
+      ],
+      "good-meat.md": [
+       "GOOD Meat",
+       "Home, menu groups Eat (United States, Singapore...",
+       "8bb2a3cfdcb42e0b",
+       "studies",
+       3498
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
