@@ -1,5 +1,5 @@
 import type { OpeningHoursSpecification, PostalAddress } from "schema-dts";
-import { clean, pick, type Lang, type Localised } from "./text";
+import { clean, pick, type Lang, type Localised } from "./text.ts";
 
 export const EMIRATES = [
   "Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain",

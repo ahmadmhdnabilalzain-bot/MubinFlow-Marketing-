@@ -24,6 +24,9 @@ export const RULES: Record<string, Rule> = {
     required: ["price", "priceCurrency"],
     recommended: ["availability", "url", "priceValidUntil", "itemCondition"],
   },
+  Service: {
+    required: ["name"], recommended: ["description", "url"],
+  },
   FAQPage: { required: ["mainEntity"], recommended: [] },
   Question: { required: ["name", "acceptedAnswer"], recommended: [] },
   Answer: { required: ["text"], recommended: [] },

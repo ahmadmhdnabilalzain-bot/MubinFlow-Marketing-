@@ -1,5 +1,5 @@
-import { EMIRATES } from "./place";
-import { ruleFor } from "./rules";
+import { EMIRATES } from "./place.ts";
+import { ruleFor } from "./rules.ts";
 
 export type Level = "required" | "recommended" | "format";
 export type Finding = {

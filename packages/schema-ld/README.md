@@ -6,7 +6,7 @@ our own validator. Types come from google/schema-dts (Apache-2.0, see
 
 ## Builders (`src/builders.ts`)
 
-`organization`, `localBusiness` (kinds: LocalBusiness, Restaurant,
+`service`, `organization`, `localBusiness` (kinds: LocalBusiness, Restaurant,
 Dentist, BeautySalon, RealEstateAgent, LegalService, Store,
 AutoRepair), `product`, `offer`, `faqPage`, `article`, `event`,
 `breadcrumbs`, `graph` (several nodes in one block) and `toScript`
@@ -21,6 +21,13 @@ AutoRepair), `product`, `offer`, `faqPage`, `article`, `event`,
   so a Friday or weekend split is two blocks.
 - Offers default to AED. Prices are written as strings, as the
   vocabulary expects.
+
+## Filed facts (`src/business.ts`)
+
+`factFaults` names every filed field that is empty or wrong;
+`businessNode`, `serviceNode` and `productNode` turn what a client
+filed (place, hours, booked service, shop products with price and
+stock) into nodes. Nothing that was not filed is said.
 
 ## Validator (`src/validate.ts`, `src/rules.ts`)
 

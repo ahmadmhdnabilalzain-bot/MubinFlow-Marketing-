@@ -1,9 +1,9 @@
 import type {
   Article, BreadcrumbList, Event, FAQPage, LocalBusiness, Offer,
-  Organization, Product, Thing, WithContext,
+  Organization, Product, Service, Thing, WithContext,
 } from "schema-dts";
-import { address, hours, type HoursBlock, type UaeAddress } from "./place";
-import { clean, inLanguage, pick, type Lang, type Localised } from "./text";
+import { address, hours, type HoursBlock, type UaeAddress } from "./place.ts";
+import { clean, inLanguage, pick, type Lang, type Localised } from "./text.ts";
 
 type Base = { lang?: Lang };
 // WithContext also admits a string form; the builders never return it.
@@ -82,6 +82,19 @@ export function product(i: ProductInput): Doc<Product> {
     url: i.url, brand: i.brand && { "@type": "Brand", name: i.brand },
     offers: offers && (offers.length === 1 ? offers[0] : offers),
   }) as Doc<Product>;
+}
+
+export type ServiceInput = Base & {
+  name: Localised; description?: Localised; url?: string;
+};
+
+export function service(i: ServiceInput): Doc<Service> {
+  const lang = i.lang ?? "en";
+  return clean({
+    "@context": CTX, "@type": "Service", name: pick(i.name, lang),
+    description: pick(i.description, lang), url: i.url,
+    inLanguage: inLanguage(lang),
+  }) as unknown as Doc<Service>;
 }
 
 export type FaqInput = Base & { items: { q: Localised; a: Localised }[] };
