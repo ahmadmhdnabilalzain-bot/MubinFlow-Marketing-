@@ -223,12 +223,15 @@ One dark theme; no light version and no switch seen.
 
 ## 14. Sound
 
-- "Sound on" is the default state at the gate. The recording is silent
-  from 0.07 s and sound starts at 13.6 s, about the time of the hover on
-  ENTER.
+- "Sound on" is the default state at the gate. The desktop recording is
+  silent until about 12 s, around the hover and press on ENTER.
+- Film: a voice-like track (syllable bursts with pauses) over a low tonal
+  bed, desktop about 12 to 50 s, phone recording from 5 s.
+- Gallery, painting view and catalogue: a slow tonal music of single
+  struck notes and held tones, with no voice.
 - Sound bars sit bottom right in film and gallery.
-- What the sound is (music, voice, water, clicks) could not be seen: it
-  was not listened to; only its presence was measured.
+- Kinds are told from the spectrograms of the four recordings; nothing
+  was heard, so the words spoken and the instrument are not claimed.
 
 ## 15. Words
 
@@ -332,7 +335,7 @@ return visit; times, colours and type sizes measured.
 Still open: sound switch, Close and Esc hover, scrolling back, not-found,
 tablet, header hovers, clicking a catalogue frame, footer links, phone
 painting and All works, desktop frame rate.
-Unseen: the sound by ear (no model that hears is used).
+Unseen: the sound by ear: the brief allows no listening model.
 
 ## Where this stands
 
