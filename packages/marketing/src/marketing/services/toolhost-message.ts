@@ -11,6 +11,7 @@ import {
   marketingAsksPerson, marketingCarriesArabic,
 } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
+import { marketingKeyedId } from "./common";
 import { marketingReadView } from "./orchestrator-facts";
 import { marketingAuditMove } from "./toolhost-moves";
 import { judge } from "./toolhost-release";
@@ -81,7 +82,29 @@ export async function marketingToolMessage(env: MarketingToolEnv,
     return marketingToolNo("no-consent", "no one named has given consent "
       + `(${who.no.none} without, ${who.no.withdrawn} withdrawn)`);
   }
-  return send(env, i, who.yes, who.no);
+  const flagged = await flags(env, i);
+  return flagged ?? send(env, i, who.yes, who.no);
+}
+
+/** The same flagger as a release: a flag, or flags that cannot be read,
+ * holds the send for a person. */
+async function flags(env: MarketingToolEnv, i: Input):
+  Promise<MarketingToolAnswer | null> {
+  const subject = marketingKeyedId("send", i.client, i.key);
+  const f = await env.flagger.flagSend({ client: i.client, subject,
+    agent: env.run.agent });
+  const found = f.ok && "flags" in f ? f.flags.map((x) => x.id as string)
+    : undefined;
+  if (found && found.length === 0) return null;
+  if (!found) {
+    await env.ports.notify.put(i.client, { to: { kind: "operator" },
+      kind: "operator-advice", refersTo: [subject],
+      idempotencyKey: `unflagged-${subject}` });
+  }
+  return marketingOk({ output: { sent: false, state: "held",
+    waitsFor: "a-person", person: "client", flags: found ?? [],
+    why: found ? `flagged: ${found.join(", ")}`
+      : "the flags cannot be read", notice: PARTS_NOTICE } });
 }
 
 async function send(env: MarketingToolEnv, i: Input, to: string[],
