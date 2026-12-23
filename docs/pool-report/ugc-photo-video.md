@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-32 commits touched the pool's map, scope, cards or door in the last day:
+33 commits touched the pool's map, scope, cards or door in the last day:
+- Correct the sheets-seen counts; montfort is not ready for the second look
+  yet
 - Study lane j wrap-up: where each finance study and the guide stand
 - Montfort study with its return visit: ready for the second look: montfort
 - Zentry study at full depth from its recordings, no return visit yet
@@ -19,7 +21,6 @@ measured.
   [skip ci]
 - Igloo study to the deeper level: shot by shot, figures, controls
 - Igloo study in full (21 points), linked from the library index
-- One Lando Norris study in the pool: study-a's full one
 
 Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 

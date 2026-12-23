@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2771,
-   "bytes": 14778601
+   "bytes": 14778689
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42641,9 +42641,9 @@
       "montfort.md": [
        "Montfort",
        "counterparties, banks, partners and recruits",
-       "d2e86270525160c3",
+       "71d7be37c1ea2883",
        "studies",
-       14665
+       14679
       ],
       "motive-one.md": [
        "Motive",
@@ -42795,9 +42795,9 @@
       "zentry.md": [
        "Zentry",
        "token holders, investors and partners",
-       "652966eedb544fd9",
+       "cf6b0de83f41a9d4",
        "studies",
-       12531
+       12605
       ]
      }
     },

@@ -8,7 +8,7 @@
   crediting that studio (May 2025, honours); the page was not opened.
 - Seen: 2026-12-23, live, desktop recorded at 2560 x 1440, 60 frames a
   second (the page is drawn about 1.33 x its own size). Main walk 303 s:
-  every sheet read. Menu and Trading page 62 s: every sheet read.
+  every sheet read. Menu and Trading: 15 of 23 sheets.
 - Return visit the same day: other pages, phone, tablet, figures. Read from
   stills taken during it and the phone take at one picture a second.
 - Store: montfort/ (walk, menu and two visit takes; frames tar and list)
@@ -295,6 +295,6 @@ Cheaper: a stock mountain photo, gradient cards, four icons.
 
 ## Where this stands
 
-Sheets: walk 111 of 111, menu and Trading 23 of 23; visit takes not cut into
-sheets. Open: News, ESG, Privacy, Terms, Trading's foot, timed hovers, scroll
-frame rate. Next: second look.
+Sheets: walk 111 of 111, menu and Trading 15 of 23 (open 001 003 004 008 009
+012 015 019). Also open: News, ESG, Privacy, Terms, Trading's foot, hovers.
+Not ready for the second look until those eight are read.

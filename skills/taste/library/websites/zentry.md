@@ -9,7 +9,7 @@
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
 - Status: not ready for the second look: visit findings are only in "Where
-  this stands". Sheets: desktop 158 of 158, phone 16 of 16.
+  this stands". Sheets: desktop 111 of 158, phone 16 of 16.
 - Store: zentry/ (walks, two visit takes, frames tar with frames.md)
 
 Times are minutes and seconds on desktop-walk.mp4 (475 s); "phone" times
@@ -280,7 +280,7 @@ a card grid.
 
 ## Where this stands
 
-Sheets: walk 158 of 158, phone 16 of 16. Seen on the visit (stills):
+Sheets: walk 111 of 158, phone 16 of 16. Seen on the visit (stills):
 - Products opens a full-screen dark layer: huge product names to scroll, 3D
   cards at the right, a short line and "Launch site" per product.
 - Header link hover: a pale pill; the current page's link is outlined.
@@ -291,3 +291,4 @@ Sheets: walk 158 of 158, phone 16 of 16. Seen on the visit (stills):
 Open: burger menu, privacy, not-found, other hovers and presses, tablet, frame
 rate and weight, sound. Next: fold these into the sections above and time the
 new transitions from the visit takes.
+47 walk sheets are unseen: open them, at most eight at once, before that.
