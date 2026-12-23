@@ -736,8 +736,8 @@
    "bytes": 203416
   },
   "website/taste": {
-   "files": 96,
-   "bytes": 326578
+   "files": 97,
+   "bytes": 335686
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42398,6 +42398,13 @@
        "taste",
        3074
       ],
+      "bbf.md": [
+       "BBF",
+       "space, with live WebGL not evident",
+       "1b012e2126d820c1",
+       "taste",
+       9044
+      ],
       "breakpoint-club.md": [
        "Break Point tennis club",
        "play and to join",
@@ -42555,9 +42562,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "55f1aa4b4d3baabc",
+       "5eeeefcd3a724228",
        "taste",
-       14833
+       14897
       ],
       "ironflow.md": [
        "Ironflow",
