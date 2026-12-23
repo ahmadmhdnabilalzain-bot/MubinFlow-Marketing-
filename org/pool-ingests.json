@@ -35381,6 +35381,348 @@
    "prefixChanged": [
     "website"
    ]
+  },
+  {
+   "file": "skills/taste/library/sector-bars/healthcare-biotech-wellness.md",
+   "sha": "da73fb36665bf240",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 1,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 1,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/vibrant-wellness.md",
+   "sha": "8ef404268c2080b5",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 1,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 1,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/m2-clinic.md",
+   "sha": "753293b56018c0f2",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 1,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 1,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/anima-wellness.md",
+   "sha": "70a9e18c1941c4b3",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 1,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/google-cloud-healthcare.md",
+   "sha": "8959acb92761c320",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/seed.md",
+   "sha": "c64ad41a6cb90eab",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/index.md",
+   "sha": "6b56c00358bf9d3a",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/sector-bars/index.md",
+   "sha": "7fe6d93724507a35",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/SKILL.md",
+   "sha": "08ab14362273dca2",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
   }
  ]
 }

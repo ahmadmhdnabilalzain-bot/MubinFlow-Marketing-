@@ -6,32 +6,32 @@ measured.
 
 ## What was upgraded (from git)
 
-62 commits touched the pool's map, scope, cards or door in the last day:
+18 commits touched the pool's map, scope, cards or door in the last day:
+- Healthcare study: Google demos without the Behance case page [skip ci]
+- Healthcare sector guide, filed into the pool; studies listed [skip ci]
+- Igloo study in full (21 points), linked from the library index
+- One Lando Norris study in the pool: study-a's full one
+- Studies of igloo.inc and landonorris.com, filed in the pool
 - The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
 - Every study answers the full list, is kept and checked twice (LEDGER 5aj)
   [skip ci]
-- Regenerate the pool reports and rule register; wrap long lines
 - All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
 - The study wins over the pool (LEDGER 5ah) [skip ci]
 - The study of the owner's references comes first (LEDGER 5ag)
 - The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
-- Regenerate the pool, register and gap index after the joins
-- Close the side door into the design library; mend the open check failures
-- Rebuild after the commerce join
-- Announcements come from the record, only the listed name is redacted
 
 Ingest journal: 221 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-3583 sources, 19085 KB.
+3585 sources, 19090 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 234 KB |
 | craft | 911 | 6049 KB |
-| taste | 141 | 392 KB |
+| taste | 143 | 397 KB |
 | studies | 2260 | 11016 KB |
 | review-bar | 208 | 1177 KB |
 | order-steps | 34 | 217 KB |
@@ -45,8 +45,8 @@ Ingest journal: 221 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10627 KB) are common to every service and copied into this one;
-1466 (6898 KB) are shared with some services; 330 (1577 KB) are this service's
+1786 sources (10621 KB) are common to every service and copied into this one;
+1469 (6908 KB) are shared with some services; 330 (1577 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -66,8 +66,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 331 KB | 84706 |
-| review | 245 KB | 62731 |
+| make | 331 KB | 84777 |
+| review | 245 KB | 62802 |
 | plan | 204 KB | 52325 |
 | study | 495 KB | 126653 |
 | all | 200 KB | 51199 |

@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14716667
+   "files": 2772,
+   "bytes": 14775386
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -632,8 +632,8 @@
    "bytes": 13883226
   },
   "website/craft": {
-   "files": 1737,
-   "bytes": 11305128
+   "files": 1738,
+   "bytes": 11311138
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 242,
-   "bytes": 1319953
+   "files": 244,
+   "bytes": 1324974
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 315128
+   "files": 93,
+   "bytes": 294484
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 406346
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 239601
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137956
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 239601
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137956
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
-     "taste",
-     5878
+     "08ab14362273dca2",
+     "craft",
+     6010
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42122,6 +42122,22 @@
        2558
       ]
      },
+     "sector-bars": {
+      "healthcare-biotech-wellness.md": [
+       "Healthcare, biotech and wellness: the minimum w...",
+       "The owner's floor for this sector. No site of o...",
+       "da73fb36665bf240",
+       "review-bar",
+       4795
+      ],
+      "index.md": [
+       "Sector floors for websites",
+       "The least a client's website must do in its sec...",
+       "7fe6d93724507a35",
+       "review-bar",
+       226
+      ]
+     },
      "social": {
       "apple-airpods-pro.md": [
        "Apple: AirPods Pro product page (UAE)",
@@ -42384,6 +42400,13 @@
        "taste",
        2830
       ],
+      "anima-wellness.md": [
+       "Anima (therapy practice world)",
+       "no-code 3D builder, with invented practice content",
+       "70a9e18c1941c4b3",
+       "studies",
+       7929
+      ],
       "arcord.md": [
        "Arcord Web Studio",
        "configurators; brand owners who sell or want to...",
@@ -42453,6 +42476,13 @@
        "a732d8bfa12749c6",
        "taste",
        3276
+      ],
+      "google-cloud-healthcare.md": [
+       "Google Cloud healthcare demos",
+       "address listed on the award page, now redirects...",
+       "8959acb92761c320",
+       "studies",
+       6627
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
@@ -42548,9 +42578,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "ac329e5fe540759f",
-       "taste",
-       14766
+       "6b56c00358bf9d3a",
+       "studies",
+       15154
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42593,6 +42623,13 @@
        "2d6f45120b070d93",
        "taste",
        2955
+      ],
+      "m2-clinic.md": [
+       "M2 Clinic",
+       "local patients",
+       "753293b56018c0f2",
+       "studies",
+       9606
       ],
       "made-good.md": [
        "Made Good",
@@ -42650,6 +42687,13 @@
        "taste",
        2978
       ],
+      "seed.md": [
+       "Seed",
+       "who read the science before they buy",
+       "c64ad41a6cb90eab",
+       "studies",
+       8554
+      ],
       "shaky.md": [
        "Shaky Lab",
        "birthday \"frequency\" gimmick; casual players...",
@@ -42698,6 +42742,13 @@
        "1b205f3a5acdbc62",
        "taste",
        2987
+      ],
+      "vibrant-wellness.md": [
+       "Vibrant Wellness (interactive body)",
+       "installation; not the company's own website)",
+       "8ef404268c2080b5",
+       "studies",
+       10849
       ],
       "weflash-studio.md": [
        "WEFLASH Studio",
