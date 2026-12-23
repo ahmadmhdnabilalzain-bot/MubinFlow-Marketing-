@@ -158,3 +158,15 @@ test('no seat is paid for a screen fault: code places screens', async () => {
   assert.equal(log.length, 6, log.slice(6).map((x) => x.unit).join());
   assert.match(r.faults.join(), /our own page code is at fault/);
 });
+
+test('audit-finish-rounds: a new timing reading buys no repair again',
+  async () => {
+    const dir = tmp();
+    const log = [];
+    const slow = (ms) => (f, n) => (f === 'about.html' && n === 1
+      ? [`largest paint ${ms} ms is over 2500`, `layout shift 0.${ms} is `
+        + 'over 0.1'] : []);
+    await buildSite(setup(dir, { qa: slow(2601), log }));
+    const again = await buildSite(setup(dir, { qa: slow(2714), log }));
+    assert.equal(again.cost, 0, log.at(-1).task.slice(-200));
+  });

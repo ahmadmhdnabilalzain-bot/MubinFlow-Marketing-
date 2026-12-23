@@ -2,6 +2,7 @@
 // 3B, item 1). Written as two number literals, a reversed pair fails.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { reversedEdges, reversedEdgesInPackages }
   from './lib/smoothstep-edges.mjs';
 
@@ -25,5 +26,6 @@ test('detector: the safe forms are left alone', () => {
 });
 
 test('no shader in packages/*/src has reversed literal edges', () => {
-  assert.deepEqual(reversedEdgesInPackages('.'), []);
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  assert.deepEqual(reversedEdgesInPackages(root), []);
 });

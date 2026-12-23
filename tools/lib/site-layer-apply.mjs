@@ -18,6 +18,15 @@ function pageFile(dir, pg) {
   return /\.html?$/.test(p) ? p : path.join(p, 'index.html');
 }
 
+/** The path for `base` beside `src` that no file holds yet. */
+function freeName(dir, src, base) {
+  const at = (n) => `${path.dirname(src)}/${base}${n > 1 ? `-${n}` : ''}${
+    path.extname(src)}`;
+  let n = 1;
+  while (fs.existsSync(path.join(dir, at(n).replace(/^\//, '')))) n += 1;
+  return at(n);
+}
+
 /** Renames pictures with a generic name after their alt text; returns
  * the renames made, [{ from, to }] (paths from the folder root). */
 export function renamePictures(dir, spec, files) {
@@ -29,10 +38,10 @@ export function renamePictures(dir, spec, files) {
       const alt = /\balt="([^"]+)"/.exec(m[0])?.[1];
       if (!src || !alt || !nameProblem(src) || /^https?:/.test(src)) continue;
       const base = slug(`${spec.brand ?? spec.org.name} ${alt}`);
-      const to = `${path.dirname(src)}/${base}${path.extname(src)}`;
       const old = path.join(dir, src.replace(/^\//, ''));
       if (base.split('-').length < 3 || !fs.existsSync(old)
         || made.some((x) => x.from === src)) continue;
+      const to = freeName(dir, src, base);
       fs.renameSync(old, path.join(dir, to.replace(/^\//, '')));
       made.push({ from: src, to });
     }

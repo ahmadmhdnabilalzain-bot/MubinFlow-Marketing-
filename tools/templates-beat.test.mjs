@@ -76,6 +76,7 @@ test('4oa: every pair names a template that exists and a capture', () => {
     'packages/page-templates/src/templates.ts'), 'utf8');
   const lists = fs.readFileSync(path.join(ROOT,
     'lab/w-hx-b/shots.sha256'), 'utf8');
+  assert.ok(cfg.pairs.length > 0, 'no pair is listed');
   for (const p of cfg.pairs) {
     assert.ok(src.includes(`"${p.template}"`)
       || src.includes(`"${p.template.replace('section-', '')}"`),
