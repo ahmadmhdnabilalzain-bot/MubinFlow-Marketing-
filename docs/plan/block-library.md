@@ -141,3 +141,12 @@ The design seat was a stand-in: no model was called.
 - A second round of tiles is made only when the picture step runs again
   after a build.
 - Next by gap: card rows, gallery, logo wall, team, forms, charts.
+
+## Lane-a section designs
+
+`tools/lib/site-build/blocks/set-a.mjs` adds thirty designs: openings,
+product stories, features, comparisons, object scenes and galleries. They
+read the same section shapes as the blocks above, take every word from the
+order's own copy, and move only with the visitor's scroll, so nothing
+loops and each stands still when less motion is asked for. Each says in its
+module when to use it and when not.
