@@ -281,3 +281,12 @@ and a spinning model that explains nothing.
   or three stills, four true facts, one quote, form in one tap, text of
   16 px or more, phone layout that keeps the product large.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+- Not yet second-looked: nothing above was checked by check-18.
+- Sheets seen of made: desktop walk 0 of 41, phone walk 0 of 86, tablet
+  0 of 9; other recordings at one a second 0 of 105.
+- Next: cut with `tools/visit-shots.mjs` (files `desktop-walk.mp4`,
+  `phone-walk.mp4`, `tablet-look.mp4`, `desktop-pages.mp4`,
+  `openings-all-energy.mp4`), open the sheets, correct, then visit.

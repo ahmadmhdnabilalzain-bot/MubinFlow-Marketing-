@@ -251,3 +251,10 @@ Labyrinth; tablet; frames per second; whether any sound control exists.
 | Close-ups | gate, menu, row, lightbox, cross, logo, flip at 30 a second |
 | Corrected | marker count, times, flip, lightbox, colours, type, idle |
 | Unseen | the list above; sound by ear |
+
+## Where this stands
+
+- Sheets seen of made: desktop 64 of 64, phone 10 of 10, second
+  recording 4 of 4 (one a second).
+- Open: "Still to be seen on a visit" above; no return visit was made.
+- Next: one return visit, then the table and the `studied` mark.

@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2778,
-   "bytes": 14832140
+   "bytes": 14841020
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -737,7 +737,7 @@
   },
   "website/taste": {
    "files": 103,
-   "bytes": 363648
+   "bytes": 364056
   },
   "logo-and-identity/taste": {
    "files": 144,
@@ -42438,9 +42438,9 @@
       "bennos-light.md": [
        "Benno's Light",
        "students, teachers and the public",
-       "6c7d9eae7b44c840",
+       "bf51f7ef2acc5458",
        "studies",
-       7384
+       11642
       ],
       "breakpoint-club.md": [
        "Break Point tennis club",
@@ -42732,9 +42732,9 @@
       "on-energy.md": [
        "ON.energy",
        "units for AI data centres",
-       "d4b2160ba14b496a",
+       "d6dd6ce91b27715f",
        "taste",
-       13169
+       13577
       ],
       "one-grain.md": [
        "One Grain",
@@ -42745,10 +42745,10 @@
       ],
       "pendereckis-garden.md": [
        "Penderecki's Garden",
-       "Times below are seconds in the desktop recordin...",
-       "3734b21e86eb1923",
+       "Times are seconds in the desktop recording (172...",
+       "f69038afea296d9c",
        "studies",
-       7608
+       12230
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",

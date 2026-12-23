@@ -242,3 +242,11 @@ the slider beyond picture 1; language menu; a not-found address; frame rate.
 | Close-ups | gate, title card, chapter card, phone gate at 30 a second |
 | Corrected | chapter names, pictures of ch 1, timings, colours, type sizes |
 | Unseen | the list above; sound by ear |
+
+## Where this stands
+
+- Sheets seen of made: desktop 75 of 75, phone 3 of 3, second
+  recording 6 of 6 (one a second).
+- Open: "Still to be seen on a visit" above; no return visit was made.
+- Next: one return visit (chapters 2 and 5, the phone past the title),
+  then the table and the `studied` mark.
