@@ -199,8 +199,9 @@ One dark theme; no light version and no switch seen.
   1.5 s under it the picture smears outward and comes alive.
 - In a painting view a round ring with "Esc" follows the pointer and
   fades when the pointer leaves.
-- On catalogue frames a zoom-glass cursor appears; a click was never
-  tried. Footer links were never hovered.
+- On catalogue frames at the sides a small zoom-glass cursor appears
+  (return, 51 to 56); a click was never tried. Footer links were never
+  hovered.
 
 ## 12. Play
 
@@ -255,8 +256,12 @@ First phone recording (32 s, film only) and return (50 s):
   with a 0.3 s cross-dissolve.
 - Gallery: a portrait corridor; scroll walks in steps; the side paintings
   sit at the screen edges, so the corridor reads as nearly empty. The
-  statements assemble, hold about 4.5 s and break as on desktop.
-- Not seen on the phone: opening a painting, All works, Water Lilies,
+  first two statements assemble with their mirror image, hold about 5 s
+  and break into gold flakes as on desktop (return 26 to 35, 45 on).
+- Phone header: "100 / Years" left, "Gallery" underlined, "Water Lilies"
+  and "All works"; sound bars bottom right.
+- Skip (return, 14 s) cross-fades to the corridor in about 0.8 s.
+- Not on any phone recording: opening a painting, All works, Water Lilies,
   statements three and four, the end.
 - Frame rate: 60 a second (from the figures of the first visit).
 - Tablet: could not be seen; no recording holds it.
@@ -315,28 +320,20 @@ particle shaders."
 
 ## Second look
 
-| Recording | Sheets made | Sheets opened |
-| --- | --- | --- |
-| Desktop walk, 10 a second | 93 | 93 |
-| Phone walk, 10 a second | 16 | 16 |
-| Return desktop, 10 a second | 28 | 28 |
-| Return phone, 10 a second | 25 | 25 |
-| Close-ups, 30 a second (desktop, return, skip) | 40 | 40 |
+2026-12-23, lane r20. Every sheet of the four recordings opened, at most
+eight at a time: desktop 93 of 93 sheets, phone 16 of 16 sheets, return
+desktop 28 of 28 sheets, return phone 25 of 25 sheets (10 frames a
+second).
 
-2026-12-23, check-7. Corrected: a fourth statement was missing; an open
-painting keeps moving after the pointer leaves; the phone gallery was
-walked on the return visit; times, colours and type sizes measured.
-Unseen: the sound by ear, a painting or All works on the phone, tablet,
-not-found, desktop frame rate, header hovers other than All works.
+Corrected earlier: a fourth statement was missing; an open painting keeps
+moving after the pointer leaves; the phone gallery was walked on the
+return visit; times, colours and type sizes measured.
+
+Still open: sound switch, Close and Esc hover, scrolling back, not-found,
+tablet, header hovers, clicking a catalogue frame, footer links, phone
+painting and All works, desktop frame rate.
+Unseen: the sound by ear (no model that hears is used).
 
 ## Where this stands
 
-Not marked as studied. The counts above are the checker's own tally. They
-were not verified by `tools/sheets-seen.mjs` (the sheets were deleted before
-that tool arrived), so some may never have arrived: cut the sheets again
-from the store and open them. Still open: sound switch, Close and Esc,
-scrolling back, not-found, tablet, header hovers, phone painting and All
-works, frame rate in the heaviest chapter.
-
-Next step: recut and reread the sheets, one visit for the open points, then
-run `tools/site-study-pass.mjs` on this file.
+Not marked as studied. Next: one visit for the open lines above.
