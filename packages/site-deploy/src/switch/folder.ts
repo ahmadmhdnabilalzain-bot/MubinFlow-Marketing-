@@ -34,8 +34,17 @@ export async function readFile(r: Root, path: string):
   const cut = path.lastIndexOf("/");
   const dir = path.slice(0, Math.max(cut, 0));
   if (dir && !(await names(r)).includes(`${dir}/`)) return null;
-  if (!(await names(r, dir)).includes(path.slice(cut + 1))) return null;
-  const bytes = await r.ops.read(at(r, path));
+  const name = path.slice(cut + 1), there = await names(r, dir);
+  const exact = there.includes(name);
+  const alike = there.some((n) => n.toLowerCase() === name.toLowerCase());
+  if (!exact && !alike) return null;
+  let bytes: Uint8Array;
+  try { bytes = await r.ops.read(at(r, path)); } catch (e) {
+    // another spelling only: a server that tells capitals apart says no
+    if (!exact && e instanceof HostError
+      && e.code === "refused-by-host") return null;
+    throw e;
+  }
   if (r.ops.exact?.(at(r, path)) === false) throw new HostError(
     "refused-by-host", `the host does not give ${path} back byte for byte`);
   return bytes;

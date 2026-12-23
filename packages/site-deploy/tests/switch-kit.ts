@@ -29,7 +29,8 @@ export async function clientHost() {
     cp.dirs.clear();
     cp.dirs.add(ROOT);
     Object.assign(cp.state, { down: false, stale: false, rewrites: true,
-      cut: undefined, mangle: false, full: false, failAfter: Infinity });
+      cut: undefined, mangle: false, full: false, failAfter: Infinity,
+      caseless: false, stale: false });
     cp.put(`${ROOT}/index.php`, Buffer.from("<?php their site"));
     cp.put(`${ROOT}/index.html`, Buffer.from("THEIR front page"));
     cp.put(`${ROOT}/about.html`, Buffer.from("THEIR about"));

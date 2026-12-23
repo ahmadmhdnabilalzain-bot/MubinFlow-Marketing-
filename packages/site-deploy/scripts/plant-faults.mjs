@@ -1,0 +1,54 @@
+// Plants one fault for each numbered point of the switch brief and runs
+// the tests: every one must fail. The files are restored afterwards.
+// Run from packages/site-deploy: node scripts/plant-faults.mjs
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+
+const FAULTS = [
+  ['1 writes outside our folder', 'src/switch/folder.ts',
+    'await put(MARKER,', "await r.ops.write(at(r, 'index.html'), "
+    + 'new Uint8Array());\n  await put(MARKER,'],
+  ['2 switches without proof', 'src/switch/engine.ts',
+    'if (bad) return { code: "nothing-changed", why: bad };', ''],
+  ['3 writes over their file from an old read', 'src/switch/engine.ts',
+    'if (!same(await readFile(i.site, HTACCESS), seen.bytes)) continue;',
+    ''],
+  ['3 drops their lines when switching', 'src/switch/block.ts',
+    'new Uint8Array([...write(block), ...rest]);',
+    'new Uint8Array([...write(block)]);'],
+  ['4 goes back to the kept copy, not to their file of now',
+    'src/switch/engine.ts', 'if (broke && now.length) await putHtaccess('
+    + 'i.site, before);', 'if (before) await putHtaccess(i.site, before);'],
+  ['5 does not mend its own half write', 'src/switch/engine.ts',
+    'if (broke && now.length) await putHtaccess(i.site, before);', ''],
+  ['6 clears a folder that is not ours', 'src/switch/engine.ts',
+    'if (stay.includes(f.name) || !await ours(i.site, f)) continue;',
+    'if (stay.includes(f.name)) continue;'],
+  ['7 writes into a folder that was there', 'src/switch/folder.ts',
+    'await put(MARKER,', "await r.ops.write(at(r, 'img/logo.png'), "
+    + 'new Uint8Array([1]));\n  await put(MARKER,'],
+  ['releases: takes theirs off production', 'src/adapters/releases.ts',
+    'if (!(now === id ||', 'if (false && !(now === id ||'],
+  ['releases: goes over a newer release', 'src/switch/releases.ts',
+    'if (await host.current() !== before) {', 'if (false) {'],
+];
+const TESTS = ['tests/switch', 'tests/switch-faults', 'tests/switch-kill',
+  'tests/release-kill', 'tests/launch-switch'];
+
+let survived = 0;
+for (const [name, file, from, to] of FAULTS) {
+  const was = fs.readFileSync(file, 'utf8');
+  if (!was.includes(from)) throw new Error(`no place for: ${name}`);
+  fs.writeFileSync(file, was.replace(from, to));
+  try {
+    const run = spawnSync('npx', ['vitest', 'run', ...TESTS],
+      { encoding: 'utf8', timeout: 600_000 });
+    const said = /Tests\s+(.*)/.exec(run.stdout)?.[1] ?? 'no result';
+    const caught = run.status !== 0;
+    if (!caught) survived += 1;
+    process.stdout.write(`${caught ? 'caught ' : 'SURVIVED'} ${name}: ${
+      said.replace(/\u001b\[[0-9;]*m/g, '')}\n`);
+  } finally { fs.writeFileSync(file, was); }
+}
+process.stdout.write(`${FAULTS.length} planted, ${survived} survived\n`);
+process.exit(survived ? 1 : 0);

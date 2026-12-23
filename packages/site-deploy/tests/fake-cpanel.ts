@@ -21,7 +21,10 @@ export async function fakeCpanel(token: string) {
     /** An upload that keeps only the first bytes, then fails. */
     cut: undefined as undefined | { path: string; bytes: number },
     /** Pictures come back changed, as some hosts serve them. */
-    mangle: false, full: false };
+    mangle: false, full: false, caseless: false };
+  /** The name a file is kept under, as this server matches names. */
+  const keyOf = (p: string) => !state.caseless ? p : [...disk.keys()]
+    .find((k) => k.toLowerCase() === p.toLowerCase()) ?? p;
   const put = (path: string, bytes: Buffer) => {
     disk.set(path, bytes);
     stamps.set(path, (stamps.get(path) ?? 0) + 1);
@@ -92,7 +95,7 @@ export async function fakeCpanel(token: string) {
       if (!dirs.has(q("dir"))) status = 0;
       else data = rows(q("dir"));
     } else if (call === "get_file_content") {
-      const buf = disk.get(`${q("dir")}/${q("file")}`);
+      const buf = disk.get(keyOf(`${q("dir")}/${q("file")}`));
       if (!buf) status = 0;
       else data = u.searchParams.get("from_charset")
         ? { content: buf.toString("latin1"), from_charset: "ISO-8859-1" }
@@ -124,7 +127,8 @@ export async function fakeCpanel(token: string) {
         || state.failAfter-- <= 0) {
         data = { succeeded: 0, failed: 1 };
       } else {
-        put(`${dir}/${file.name}`, Buffer.from(await file.arrayBuffer()));
+        put(keyOf(`${dir}/${file.name}`),
+          Buffer.from(await file.arrayBuffer()));
         data = { succeeded: 1, failed: 0 };
       }
     }
