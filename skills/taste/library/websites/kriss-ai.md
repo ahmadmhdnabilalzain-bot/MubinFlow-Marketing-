@@ -8,9 +8,10 @@
 - Source: the owner's sector bar (tech, AI, SaaS); Awwwards Site of the Day
   24 October 2024, credited to Studio 28K
 - Seen: 2026-12-23, live, on an RTX 4090; desktop 1920 x 1080 and 2560 x
-  1440, phone 390 x 844, tablet 768 x 1024, 60 frames a second. No model
-  watched for this text.
-- Store: kept kriss-ai (desktop-walk.mp4, phone-walk.mp4, *-b2-*.mp4)
+  1440, phone 390 x 844, tablet 768 x 1024, 60 frames a second. A return
+  visit the same day on an RTX 5090. No model watched for this text.
+- Store: kept kriss-ai (desktop-walk.mp4, phone-walk.mp4, *-b2-*.mp4,
+  and the return visit's rec-*-r11-*.mp4)
 
 "Walk" below is desktop-walk.mp4 (342 s), times from its clock.
 
@@ -35,8 +36,7 @@ icons, privacy and terms. Social links not followed.
 ## 2. Arrival
 
 - 0 to 3 s (walk 2 to 5 s): flat dusty pink sky, a huge soft percentage
-  counting to 100% bottom right. In the phone walk it held 94% for over a
-  second.
+  counting to 100% bottom right (about 2.5 s in the phone walk).
 - Then the nav fades in; "Hi, I'm Kriss." types itself with a caret (about
   1 s), the audience line fades in under it, then "Learn More".
 - 2 to 3 s later the house rises into the lower half and clouds appear.
@@ -123,8 +123,12 @@ the right; clouds behind.
   black "Book Demo"; white corner brackets frame it. It stays while
   scrolling inner pages and can sit over their text.
 - Rooms: grid button (back to the whole house), previous, next, chat.
-- Phone: logo, a menu square and "Book Demo"; a row of dots at the foot
-  instead of arrows. Open menu: could not be seen.
+- Phone and tablet: logo, a menu square and "Book Demo"; a row of dots at
+  the foot instead of arrows. The square opens a frosted panel with Home,
+  Setup, Plans, About and FAQ in large type split by thin rules, then "Buy
+  Now" with a "Sign Up" button; the square becomes a cross.
+- Phone rooms: tap a plus marker to dive in, swipe sideways to change room
+  (left is next, right goes back). Flicks up or down do not change rooms.
 - Footer on inner pages; an arrow to the top. No language switch.
 
 ## 10. Page changes
@@ -157,6 +161,9 @@ element's sides and meet round it. System cursor only.
   in; a cross closes it. Nobody types: it is scripted.
 - The chat button opens a large window with one field, "Ask me anything".
   Nothing was typed (we type into no form).
+- On a phone "Explore Features" fills the screen with a frosted sheet:
+  cross, small icon, feature title, a line of text, then a scripted chat
+  that ends in a sample treatment summary document.
 - FAQ rows open in place. The camera does not follow the pointer.
 
 ## 13. Pictures and film
@@ -192,13 +199,14 @@ other pages.
 
 - Same world, portrait: percentage loader, typed greeting, the house under
   it, the message, then the house with markers and a dot row.
-- A flick gives the front desk, card at the foot with title, text and
-  button (the three points are dropped). Further flicks up did not move on
-  in 16 tries: how rooms change on a phone could not be seen.
+- A first flick gives the front desk, card at the foot with title, text
+  and button (the three points are dropped). Later rooms come by sideways
+  swipe or by marker (point 9), each with the same short card.
+- Nothing on screen says to swipe sideways, apart from the dots [judgment].
 - Plans, footer and booking stack in one column. 60 frames a second.
 - Tablet 768 x 1024: the phone layout with larger type (menu square, dots,
-  card at the foot), not the desktop one. Its recording ends at the front
-  desk; the tablet past it: not checked.
+  card at the foot), not the desktop one. Swipes and the menu panel work
+  as on the phone; rooms seen to the doctor's office.
 
 ## 18. Speed
 
@@ -247,27 +255,27 @@ list of features.
 
 ## Second look
 
-23 December 2026, by a later checker (check-8), from the stored recordings;
-no return visit (the store credit was nearly used). Sheets opened and
-counted with tools/sheets-seen.mjs, at most eight a turn: desktop walk
-158 of 158 sheets, phone walk 20 of 20 sheets and other recordings 21 of
-21 sheets (each walk count includes its sound chart).
+23 December 2026, by a later checker (check-8), from the stored recordings,
+then closed the same day by a second one (lane r11) with a return visit.
+The second checker opened every sheet of both walks, at most eight a turn
+(tools/sheets-seen.mjs): desktop walk 158 of 158 sheets, phone walk 20 of
+20 sheets (each count includes its sound chart). The return recordings were
+read at one frame a second.
 
 | Point | Corrected or added |
 |---|---|
+| 1 | privacy and terms seen; the not-found page is bare, status 404 |
+| 2 | the phone loader time |
 | 3 | the room order; audience word timing; the typed message on desktop |
+| 9 | the phone menu; how rooms change on a phone |
 | 10 | an inner page is a full reload |
 | 11 | nav hover, chat button and FAQ arrow |
-| 12 | what the feature panel types |
+| 12 | what the feature panel types, and its phone form |
 | 14 | sound tracks measured |
 | 16 | the plan features and the comparison table |
-| 17 | how far the tablet was recorded |
+| 17 | sideways swipes, on phone and tablet |
 
-Still open, so the site is not marked studied: the phone menu (point 9),
-rooms two to seven on the phone (point 17) and the tablet past the front
-desk (point 17). The privacy, terms and not-found lines of point 1 were
-not rechecked: no recording of them was opened. The load and weight
-figures of point 18 stand as the writer counted them.
+The load and weight figures of point 18 stand as the writer counted them.
 
 Unseen: the social accounts (other sites) and the booking calendar, whose
 address the site gives wrongly.
@@ -275,7 +283,5 @@ address the site gives wrongly.
 ## Where this stands
 
 Sheets seen of made (tools/sheets-seen.mjs): desktop walk 158 of 158,
-phone walk 20 of 20, other recordings 21 of 21. Not marked studied. Still
-open: the phone menu, rooms two to seven on the phone, the tablet past the
-front desk, and the privacy, terms and not-found pages. Next step: one
-return visit that tries those, then run tools/site-study-pass.mjs.
+phone walk 20 of 20. Nothing is open beyond the "Unseen" line above. Not
+marked studied: that is the lead's step.
