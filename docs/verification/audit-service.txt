@@ -1,0 +1,35 @@
+Service scope: live scenario run, 2026-12-23.
+Real code: the queue on an in-process PostgreSQL, the worker round, the
+schedule order jobs and the send handler. Stand-ins: the posting vendor
+and a clock moved by hand. No paid call, no message to a real person.
+The run used made-up orders for one made-up client.
+
+Scenario: two orders each hold one approved Instagram post. The tick runs
+twice. The second order is closed after its post is queued. The vendor is
+unreachable for the first send and back an hour later. The tick runs
+twice more.
+
+Output:
+queued after two ticks: 2
+after send 1 (vendor down, order 2 closed):
+  post:o1:s1:ig1:0 queued, attempts 1, "network is down"
+  post:o2:s2:ig1:0 failed, attempts 1, "post refused: order-closed"
+after vendor returns:
+  post:o1:s1:ig1:0 done, attempts 2
+  post:o2:s2:ig1:0 failed, attempts 1, "post refused: order-closed"
+posts at vendor: 1
+client messages:
+  schedule/o1/calendar/1
+  schedule/o1/posted/s1
+  schedule/o2/calendar/1
+
+Passed: one queued send per order after two ticks; the send held by the
+outage went out once; nothing was sent for the closed order; the client
+was told once.
+
+The road of one client, whole, on the same code (packages/road, after the
+studio's stand-in assets are made by packages/studio/scripts/
+fetch-assets.mjs): the production host on an in-process PostgreSQL, the
+real order service and worker loop, scripted agents and vendors, from
+sign-up through payment, calendar, media, publishing, thirty days,
+alarms and the next invoice. 25 of 25 tests passed in 3 files.

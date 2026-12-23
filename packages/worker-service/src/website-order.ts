@@ -9,7 +9,7 @@
 // rule first; a refusal holds the step and asks the client to pay.
 import { readLeftOver } from "./social-order-comments";
 import { recordStops } from "./stops";
-import { runSlot, type JobEnv, type JobRan } from "./jobs";
+import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { waitedFor } from "./order-waiting";
 import {
@@ -157,7 +157,8 @@ export async function ordersOf(e: JobEnv, row: JobRow, k: OrderKind | null,
   if (!k) return [];
   const out: JobRan[] = [];
   for (const order of await k.ports.orders(client)) {
-    await one(e, row, k, client, order, at, zone, out);
+    await one(e, row, k, client, order, at, zone, out).catch((x) =>
+      out.push(jobFailed(`website-order:${order}`, client, at, x)));
   }
   return out;
 }

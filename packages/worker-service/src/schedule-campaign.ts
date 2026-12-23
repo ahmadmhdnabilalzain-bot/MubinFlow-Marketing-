@@ -90,11 +90,12 @@ export async function report(r: Run): Promise<void> {
     ...range });
   const d = change(r.s.baseline, now);
   const told = await readReported(r.e.records, r.client, r.order, start);
-  r.s.reports.push(start);
   await r.e.records.put("schedule-report", `${r.client}/${r.order}/${start}`,
     { ...range, before: r.s.baseline, after: now, change: d.reach,
       reported: told, at: r.at });
   await tell(r, `report/${start}`, roiReport(range, now, d, told));
+  // marked once the client is told, so a failed message is sent again
+  r.s.reports.push(start);
   // the month's results teach the agents (4wl); never fails the report
   await lessonsNote(r.e, r.client, "social", start.slice(0, 7), r.at,
     r.s.linked.map((a) => a.platform));

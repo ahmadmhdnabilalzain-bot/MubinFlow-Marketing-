@@ -98,12 +98,13 @@ export async function watchSilence(o: SearchOrder, p: Outbox,
     stage: o.stage });
   if (v.approved) {
     o.approvedBy = "silence"; o.done.push("client-approval");
-    await say(o, p, `silence/${o.stage}`, "stage", "silence", at);
+    await say(o, p, `silence/${o.stage}${roundMark(o)}`, "stage",
+      "silence", at);
   } else if (!o.reminded && hoursSince(o.shownAt, at)
     >= MARKETING_REMINDER_HOURS) {
     o.reminded = true;
-    await say(o, p, `reminder/${o.stage}`, "reminder", "reminder", at,
-      searchPreviewLink(o));
+    await say(o, p, `reminder/${o.stage}${roundMark(o)}`, "reminder",
+      "reminder", at, searchPreviewLink(o));
   }
 }
 

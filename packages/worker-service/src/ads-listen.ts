@@ -236,9 +236,10 @@ export async function adsListenJobs(e: JobEnv, p: AdsPorts,
         `${key}/${addDays(wk.from, -7)}`);
       const dig = await makeDigest(d, setup, { client, order, ...wk, at,
         ...(before ? { before } : {}) });
-      await e.records.put(LISTEN, `${key}/${wk.from}`, dig);
+      // told first: the record is what stops a week being told again
       await queueClientMessage(e, { client, key: `ads/${order}/listen/`
         + wk.from, kind: "stage", at, ...digestWords(dig) });
+      await e.records.put(LISTEN, `${key}/${wk.from}`, dig);
       out.push({ job, slot: wk.from, state: "done" });
     } catch { out.push({ job, slot: wk.from, state: "retrying" }); }
   }

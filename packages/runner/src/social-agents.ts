@@ -229,11 +229,11 @@ const Monitors = z.array(z.object({ screen: z.string().optional(),
   form: z.object({ style: z.string(), title: z.string(),
     fields: z.array(z.array(z.string())).optional(),
     rows: z.array(z.union([z.string(), z.array(z.string())]))
-      .optional() }).optional() })).max(4);
+      .optional() }).optional() }));
 // the main person as written fields: the casting never guesses them
 const Person = z.object({ who: z.string().optional(),
   sex: z.enum(["man", "woman"]).optional(),
-  age: z.number().int().min(21).max(100).optional(),
+  age: z.number().int().min(21).optional(),
   dress: z.string().optional() });
 const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
   shape: z.enum(["4:5", "1:1"]).optional(),

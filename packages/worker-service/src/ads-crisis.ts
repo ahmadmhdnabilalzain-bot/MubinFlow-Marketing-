@@ -205,7 +205,11 @@ async function pauseSpend(c: Ctx, alarm: string,
 async function restart(c: Ctx): Promise<void> {
   const money = c.order_s?.money;
   if (openOf(c.s).length > 0 || !money) return;
+  const run = await c.e.records.get<{ paused?: Record<string, unknown> }>(
+    "ads-run", keyOf(c.client, c.order));
   for (const x of Object.keys(c.s.paused) as AdsPlatform[]) {
+    // the spend run paused it too (the total or the days): it stays
+    if (run?.paused?.[x]) { delete c.s.paused[x]; continue; }
     const built = c.order_s?.built[x], w = c.p.writers[x];
     if (!built || !w) continue;
     if (!(await c.p.maySpend(c.client, c.order, "restart")).ok) continue;

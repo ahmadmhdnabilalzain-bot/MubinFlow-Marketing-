@@ -28,7 +28,13 @@ export const logoDeliveryLink = (order: string) =>
   `/client/messages/download/${encodeURIComponent(order)}/1`;
 
 type Review = { shownAt: string; stage: "first" | "final";
-  reminded: boolean };
+  reminded: boolean;
+  /** Which approved kit is in front of the client. */
+  round?: number };
+
+/** The key's mark of a review: a later kit's mail is said again. */
+const tagOf = (stage: "first" | "final", round: number) =>
+  round > (stage === "first" ? 1 : 2) ? `${stage}-${round}` : stage;
 const hoursSince = (from: string, now: string) =>
   (Date.parse(now) - Date.parse(from)) / 3_600_000;
 
@@ -57,24 +63,28 @@ async function previews(e: JobEnv, say: Say, client: string,
 
 /** The kit waits for the client: the reminder, then silence. */
 async function watchReview(e: JobEnv, ev: LogoEvents, say: Say,
-  client: string, order: string, at: string, stage: "first" | "final") {
+  client: string, order: string, at: string, stage: "first" | "final",
+  round: number) {
   const key = `${client}/${order}`;
+  const tag = tagOf(stage, round);
   let r = await e.records.get<Review>("logo-review", key);
-  if (!r || r.stage !== stage) r = { shownAt: at, stage, reminded: false };
+  if (!r || r.stage !== stage || (r.round ?? round) !== round) {
+    r = { shownAt: at, stage, reminded: false, round };
+  }
   const file = await logoFileOf(e.records, client, order);
   const v = marketingSilenceVerdict({ artifact: "design-deliverable",
     step: "client-approve", shownAt: r.shownAt, now: at,
     regulated: file?.regulated ?? true, stage });
   if (v.approved) {
     await ev.add(client, order, { kind: "accepted", at });
-    await say(`silence/${stage}`, "stage", "silence", undefined,
+    await say(`silence/${tag}`, "stage", "silence", undefined,
       { hours: MARKETING_FIRST_WINDOW_HOURS });
   } else if (!r.reminded
     && hoursSince(r.shownAt, at) >= MARKETING_REMINDER_HOURS) {
     r = { ...r, reminded: true };
     // a regulated client's silence never approves: its line says so
     const regulated = file?.regulated ?? true;
-    await say(`reminder/${stage}`, "reminder",
+    await say(`reminder/${tag}`, "reminder",
       regulated ? "reminder-regulated" : "reminder",
       logoPieceLink(order, "kit"), { hours: MARKETING_FIRST_WINDOW_HOURS });
   }
@@ -90,9 +100,10 @@ export async function logoClientSteps(e: JobEnv, ev: LogoEvents,
     const say = sayer(e, client, order, at);
     const stage = list.some((x) => x.kind === "revision-made")
       ? "final" : "first";
-    await previews(e, say, client, order, stage);
+    const round = list.filter((x) => x.kind === "approved").length;
+    await previews(e, say, client, order, tagOf(stage, round));
     if (st.step === "review") {
-      await watchReview(e, ev, say, client, order, at, stage);
+      await watchReview(e, ev, say, client, order, at, stage, round);
     }
     if (st.done) {
       await say("delivery", "stage", "delivery", logoDeliveryLink(order));
