@@ -22957,6 +22957,20 @@
    ]
   },
   {
+   "id": "packages/delivery-profiles/src/check.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Told to the team; refuses nothing. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/delivery-profiles/src/copy-check.ts",
    "rules": 1,
    "kinds": "all",
@@ -47023,12 +47037,12 @@
   },
   {
    "id": "skills/blender/library/characters/character-looks-toon-npr.md",
-   "rules": 3,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "the near alternatives do not (LEDGER 4gx). Where none ",
-    "fits, say so. ⏎ 20 seconds on software rendering, mostly ",
-    "shader compile; do not time"
+    "fits, say so. ⏎ 30 for animation, 24 for a cinematic film. ",
+    "Depart when: never. Trap:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -67545,6 +67559,21 @@
    ]
   },
   {
+   "id": "skills/ffmpeg/gif-webp-avif.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "3 to 6 s; save weight by length, size and colours, never ",
+    "by rate. Check"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/ffmpeg/hardware-encoders-and-licence.md",
    "rules": 5,
    "kinds": "all",
@@ -74030,7 +74059,7 @@
   },
   {
    "id": "skills/graphic-designer/library/f1/stickers.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "- A static sticker is at most 100 KB; an animated one at ",
@@ -84252,11 +84281,11 @@
   },
   {
    "id": "skills/motion-design/character-and-rigs.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "never a clock ([in-code.md](in-code.md)). ⏎ least 2 ",
-    "frames. [judgment] Arabic has sounds Latin visemes do not"
+    "animation, 24 for a cinematic film); never hold a drawing ",
+    "for two ⏎ never a clock ([in-code.md](in-code.md))."
    ],
    "check": "review",
    "reasonKey": "guidance",

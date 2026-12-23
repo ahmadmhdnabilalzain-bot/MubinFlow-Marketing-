@@ -15,8 +15,9 @@ Numbers assume 30 fps. [judgment]
   every 1 to 1.5 s) want 110 to 130 bpm; calm pieces with 2 to 4 s
   shots want 70 to 95 bpm. A retail offer reel is 115 to 128; a
   clinic or villa film 70 to 90.
-- MUS2. Prefer a tempo whose beat is a whole number of frames at 30
-  fps: 120 bpm is 15 frames, 100 bpm is 18, 90 bpm is 20, 75 bpm is
+- MUS2. Prefer a tempo whose beat is a whole number of frames at the
+  film's rate: at 24 fps (cinematic) 120 bpm is 12 frames, 96 is 15,
+  90 is 16, 80 is 18; at 30 fps 120 is 15, 100 is 18, 90 is 20, 75 is
   24. Then every cut lands on a frame with no rounding.
 - MUS3. A bar is 4 beats: 2 s at 120 bpm (60 frames), 2.4 s at 100
   bpm (72 frames), 2.67 s at 90 bpm (80 frames).

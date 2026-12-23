@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11305278
+   "bytes": 11305350
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1608,
-   "bytes": 10553763
+   "bytes": 10553835
   },
   "seo-geo/craft": {
    "files": 956,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152626
+   "bytes": 11152698
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10189576
+   "bytes": 10189648
   },
   "website/order-steps": {
    "files": 61,
@@ -40444,9 +40444,9 @@
      "music-bed-and-cut-to-beat.md": [
       "Music beds and cutting to the beat",
       "Verified: 2026-12-21",
-      "9d75d9c2ae59961f",
+      "6cb8fd9311fcafcd",
       "craft",
-      6629
+      6701
      ],
      "pace-and-breath.md": [
       "Pace and breath",
