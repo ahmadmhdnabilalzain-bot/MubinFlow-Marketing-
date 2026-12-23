@@ -2118,3 +2118,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5au: "i dont want my credits wasted for nothing. unless he is literally
   auditing and explaining every single aspect of every video then there is no
   point".
+- 5av: Owner, shown Muse Video 2 and Happy Wan from the same prompt and told
+  that Happy Wan's face looks more real in the close-up: "exactly. its happy
+  wan".
