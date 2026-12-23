@@ -225,6 +225,10 @@ news (press cuttings and event photographs). No film seen.
   about every 56 s (measured on the level).
 - With the menu open the level fell by about 15 dB.
 - A new page load starts silent again.
+- On the phone recording sound starts about 65 s in, just after the first
+  press of "next", with the switch showing on; each later chapter change
+  carries one rising and falling rush of noise (about 67, 75, 81 and 88 s).
+  It goes quiet when the loader for the map comes (about 101 s).
 - On walk 2 sound starts with the press on the switch (w 113).
 
 ## 15. Words
