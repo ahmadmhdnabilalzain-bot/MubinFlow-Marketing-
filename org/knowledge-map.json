@@ -3444,6 +3444,10 @@
    "why": "which guides each document opens: code data"
   },
   {
+   "match": "org/action-steps.json",
+   "why": "which actions each step takes: code data"
+  },
+  {
    "match": "org/action-sites.json",
    "why": "which call sites declare which actions"
   },
