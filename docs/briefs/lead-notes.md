@@ -540,3 +540,20 @@ two approval lines, lines listed by w-comments and w-positioning.
 - sheets-seen.mjs reads a session record piece by piece now (it broke on
   records over 512 MB).
 - Pull request 68: every check passed on ea71290cb.
+
+## 23 December, 22:25Z
+
+- ZettaJoule (r15) matches its films; one short visit for what was never
+  pressed, together with ON Energy, then it counts.
+- The owner asked whether 37 repositories are useful (question only, in
+  the chat record). Already used: React, three.js, Motion, sharp, OpenCV,
+  shadcn/ui (charts use Recharts, so ECharts adds nothing now).
+  Worth taking: bradtraversy's design-resources list,
+  as a map of free sources (its own licence MIT; each source it names
+  needs its own licence check): queued behind the three video sources,
+  same test. Worth a trial at go-live, when we pay per use: Headroom
+  (Apache-2.0). React Bits stays reference only (MIT plus Commons Clause:
+  no selling or passing on the components). Not taken: animate.css
+  (Hippocratic licence, not plainly free), lux (downloads other people's
+  videos), crawlee (declined in packages/site-audit/README.md); the
+  other interface kits, helpers, foreign-language tools and link lists.
