@@ -1863,7 +1863,7 @@
         "enum": ["stated", "observed", "assumed"]
       },
       "__schema34": {
-        "maxItems": 8,
+        "maxItems": 10000,
         "type": "array",
         "items": {"$ref": "#/$defs/__schema35"}
       },

@@ -19017,6 +19017,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/connect-linkedin/tests/audit-once.test.ts",
     "packages/connect-linkedin/tests/comments.test.ts"
    ]
   },
@@ -19187,11 +19188,12 @@
   },
   {
    "id": "packages/connect-meta/src/ads-build.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// that stopped part-way goes on from there and never ",
-    "makes one twice."
+    "makes one twice. ⏎ // It may have been made: it is never ",
+    "made again blind."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -20069,12 +20071,12 @@
   },
   {
    "id": "packages/connect-tiktok/src/publish.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// stopped part-way resumes and a repeat never starts a ",
-    "second post. ⏎ /** Waits for the post's outcome, looking ",
-    "at most `polls.max` times. */"
+    "second post. ⏎ // answer it is never started again. An ",
+    "upload sends nothing yet."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -20962,6 +20964,23 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-marketing-strategy.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// half a fil apart is the same figure: decimals do not ",
+    "add exactly"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/audit-input.test.ts",
+    [
+     "packages/contract/tests/marketing-art-marketing-strategy",
+     ".test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-art-measurement-plan.ts",
    "rules": 1,
    "kinds": "all",
@@ -21250,11 +21269,9 @@
     "is told the ⏎ * word counted once; marks and symbols do ",
     "not count. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/audit-text.test.ts"
    ]
   },
   {
@@ -21665,6 +21682,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/contract/tests/audit-text.test.ts",
     "packages/contract/tests/marketing-hidden-names.test.ts"
    ]
   },
@@ -21750,11 +21768,9 @@
     "never an ⏎ /** An instruction: \"Do ...\" or \"Do not ...\", ",
     "at most 300 characters,"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/audit-text.test.ts"
    ]
   },
   {
@@ -21958,6 +21974,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/contract/tests/audit-dates.test.ts",
     "packages/contract/tests/marketing-product-connection.test.ts"
    ]
   },
@@ -22106,6 +22123,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/contract/tests/audit-dates.test.ts",
     [
      "packages/contract/tests/marketing-product-invoice-number",
      ".test.ts"
@@ -22450,11 +22468,9 @@
     "https, never ⏎ /** The social platforms: a rival's page ",
     "here is never looked at, only"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/audit-input.test.ts"
    ]
   },
   {
@@ -28331,7 +28347,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/asset-derived.test.ts"
+    "packages/marketing/tests/marketing/asset-derived.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/audit-lists.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -29318,12 +29338,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* try again, give up the loop, refuse for the facts, or go ",
-    "on. */ ⏎ * refusal; what the agent said is never kept or ",
-    "shown. */"
+    "on. */ ⏎ * null: there was none), so a slow call never ",
+    "undoes a newer one. */"
    ],
    "check": "code",
    "evidence": [
@@ -29762,11 +29782,12 @@
     "// not guessed. A comment alone is never a consent to be ",
     "contacted."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/audit-words.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -29794,7 +29815,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
+    "packages/marketing/tests/limits/allowed-cuts.json",
+    [
+     "packages/marketing/tests/marketing/services/audit-words.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -29822,6 +29847,10 @@
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/audit-dubai.",
+     "test.ts"
+    ],
     "packages/marketing/tests/marketing/services/library.test.ts"
    ]
   },
@@ -29862,7 +29891,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/meter-ledger.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* counts only if it is the one stored on the piece. */ ⏎ * ",
@@ -30024,7 +30053,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/orchestrator-run.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// A render costs nothing and is no paid attempt: it is ",
@@ -30034,7 +30063,7 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
-    "packages/marketing/tests/marketing/services/judge-flow.test.ts"
+    "packages/marketing/tests/marketing/services/audit-walk.test.ts"
    ]
   },
   {
@@ -30269,6 +30298,10 @@
    "check": "code",
    "evidence": [
     [
+     "packages/marketing/tests/marketing/services/audit-dubai.",
+     "test.ts"
+    ],
+    [
      "packages/marketing/tests/marketing/services/prepublish-s",
      "chedule.test.ts"
     ]
@@ -30447,11 +30480,12 @@
    "words": [
     "* (one \"Do\", one \"Do not\", on the same words). */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/audit-words.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -30483,7 +30517,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
+    "packages/marketing/tests/limits/allowed-cuts.json",
+    [
+     "packages/marketing/tests/marketing/services/audit-words.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -30688,11 +30726,9 @@
     "here. A change ⏎ // is made only if the contract's own ",
     "schema accepts the result."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/audit-host.test.ts"
    ]
   },
   {
@@ -30823,6 +30859,10 @@
    "check": "code",
    "evidence": [
     [
+     "packages/marketing/tests/marketing/services/audit-calend",
+     "ar.test.ts"
+    ],
+    [
      "packages/marketing/tests/marketing/services/figures-wire",
      ".test.ts"
     ]
@@ -30840,7 +30880,10 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
-    "packages/marketing/tests/marketing/services/check-film.test.ts"
+    [
+     "packages/marketing/tests/marketing/services/audit-previe",
+     "w.test.ts"
+    ]
    ]
   },
   {
@@ -31349,7 +31392,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost-speed.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// intake) are tested; what the service answers is data, ",
@@ -31360,8 +31403,8 @@
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
     [
-     "packages/marketing/tests/marketing/services/p2-workspace",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/audit-previe",
+     "w.test.ts"
     ]
    ]
   },
@@ -31425,8 +31468,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/check-film.test.ts",
-    "packages/marketing/tests/marketing/services/check-tool.test.ts"
+    [
+     "packages/marketing/tests/marketing/services/audit-previe",
+     "w.test.ts"
+    ],
+    "packages/marketing/tests/marketing/services/check-film.test.ts"
    ]
   },
   {
@@ -38686,11 +38732,9 @@
     "* copy, written elsewhere, must point at them by absolute ",
     "path. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/audit-batch.test.ts"
    ]
   },
   {
@@ -38747,8 +38791,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/families/data-race/race.test.ts",
-    "packages/studio/tests/families/diagram/diagram.test.ts"
+    "packages/studio/tests/audit-figures.test.ts",
+    "packages/studio/tests/families/data-race/race.test.ts"
    ]
   },
   {
@@ -38762,8 +38806,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/families/graphics/counter.test.ts",
-    "packages/studio/tests/scene.test.ts"
+    "packages/studio/tests/audit-figures.test.ts",
+    "packages/studio/tests/families/graphics/counter.test.ts"
    ]
   },
   {
@@ -38978,8 +39022,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/families/graphics/counter.test.ts",
-    "packages/studio/tests/scene.test.ts"
+    "packages/studio/tests/audit-figures.test.ts",
+    "packages/studio/tests/families/graphics/counter.test.ts"
    ]
   },
   {
@@ -39222,8 +39266,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/families/data-race/race.test.ts",
-    "packages/studio/tests/families/diagram/diagram.test.ts"
+    "packages/studio/tests/audit-figures.test.ts",
+    "packages/studio/tests/families/data-race/race.test.ts"
    ]
   },
   {
@@ -39292,6 +39336,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/audit-scene.test.ts",
     "packages/studio/tests/svg-nodes.test.ts"
    ]
   },
@@ -39320,8 +39365,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/families/picture/cutout.test.ts",
-    "packages/studio/tests/families/picture/matte.test.ts"
+    "packages/studio/tests/audit-batch.test.ts",
+    "packages/studio/tests/families/picture/cutout.test.ts"
    ]
   },
   {
@@ -39333,6 +39378,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/audit-figures.test.ts",
     "packages/studio/tests/scene-kinds.test.ts"
    ]
   },
@@ -39350,31 +39396,30 @@
   },
   {
    "id": "packages/studio/src/scenes/encode.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// own ffmpeg run, joined by stream copy, so a long film ",
-    "never rests on"
+    "never rests on ⏎ // A dead ffmpeg never drains: its end is ",
+    "awaited as well."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/audit-process.test.ts"
    ]
   },
   {
    "id": "packages/studio/src/scenes/guard.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Refuses sockets, dialogs and pop-ups on one page. */"
+    "// Peer connections do not pass the route below, so there ",
+    "are none. ⏎ /** Refuses sockets, dialogs and pop-ups on ",
+    "one page. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/audit-scene.test.ts"
    ]
   },
   {

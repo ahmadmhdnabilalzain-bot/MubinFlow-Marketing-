@@ -124,7 +124,8 @@ describe("work out of tries", () => {
 
 describe("orders held for a missing tool", () => {
   const env = { MARKETING_OUTSIDE_TOOLS: "required" };
-  const port = (ids: string[]) => ({ orders: async () => ids });
+  const port = (ids: string[]) => ({
+    orders: async (_client: string) => ids });
   const waits = async (h: H) => (await pgRecords(h.db, h.time.iso)
     .list<{ waits: boolean }>("tool-wait", C)).some((x) => x.value.waits);
 

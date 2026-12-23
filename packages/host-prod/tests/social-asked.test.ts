@@ -5,7 +5,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { marketingChatKey } from "@payroll/contract";
 import { briefOfBook } from "../src/social-ports";
 import { socialChatPort, socialFormRecords, writeSocialForm }
   from "../src/social-form";
@@ -28,7 +27,7 @@ const chat = (w: W, value: string, prefilled?: "site-study") =>
         "Staff": "Our staff speak Arabic" }, briefVersion: 0,
       uploads: [], study: null, ready: false, startedAt: at,
       ...(prefilled ? { prefilled: { language: prefilled } } : {}),
-    }, marketingChatKey(CLIENT, "organic-social"));
+    });
     if (!r.ok) throw new Error(r.message);
     return r;
   });
