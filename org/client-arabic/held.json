@@ -8,6 +8,12 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "site-forms": {
+   "card": [
+    "Please do not send a card number here. Remove it ",
+    "and send again. We never ask for card details."
+   ]
+  },
   "profile": {
    "title": [
     "Your profile"
