@@ -66,9 +66,11 @@ cut-out objects turn. Shares are of the recording's scroll time.
      (4:27 to 4:29); it then fills the screen in 0.5 s with a sentence in
      the sky, pans, and shrinks back to a small card (4:34 to 4:36).
 5. The index (4:55 to 5:07). Specks fade in as rings of thumbnails round
-   named collectors; they merge into one disc (5:02); a list of museums
-   opens beside it; two figures are stated in sentences (nearly 40 percent,
-   about 1 percent); the disc moves right and dissolves into empty frames.
+   ten named collectors, then regroup round five dealers and auctioneers
+   (5:01); they merge into one disc (5:02); a list of ten museums opens
+   beside it with a "..." button under it; two figures are stated in
+   sentences (nearly 40 percent, about 1 percent); the disc moves right
+   and dissolves into empty frames.
 6. End (5:08 on). A closing sentence whose one word changes by itself about
    every 2 s (geopolitical, economic, social, cultural, interpersonal),
    resource links, credits and the wordmark.
@@ -113,7 +115,8 @@ under 1 percent and hard to read. Words fade and rise; no letter effects.
 
 One centre column for the object and its words; free pictures at both
 edges; wordmark top centre at the start; square menu button top right; a
-small scroll gauge on the right edge; year line at the foot; hint pill low
+small progress gauge on the right edge (a long mark and two dots, filling
+black as the three parts pass); year line at the foot; hint pill low
 right.
 
 ## 9. Menu and moving about
@@ -134,7 +137,7 @@ None; all one page.
 |---|---|---|---|
 | Scroll down | grey pill | not seen | story moves |
 | Square button | black, two lines | hand | panel unrolls |
-| Gauge | three marks | becomes "i" | panel |
+| Gauge | a bar and two dots | not tried | fills black with scroll |
 | Artwork | picture | hand; record card | link, close |
 | Stock-book thumb | small page, low right | grows open | ledger |
 | Underlined title | black, underline | not filmed | outward link |
@@ -234,7 +237,6 @@ captions and a raw error page at a wrong address.
 
 ## Where this stands
 
-Second look by W-STUDY-CLOSE (lane r4), in progress. Main walk 098:
-56 of 118 sheets opened at own size; section 2 matches so far. Next the
-rest of 098, the phone walk (113, 016), the other recordings and the
-return visit. Not marked.
+Second look by W-STUDY-CLOSE (lane r4), in progress. Main walk 098: 119
+of 119 sheets seen. Phone walk (113, 016) read at own size. Next the
+other recordings and the return visit. Not marked.
