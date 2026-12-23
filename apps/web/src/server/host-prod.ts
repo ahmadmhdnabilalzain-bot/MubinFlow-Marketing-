@@ -5,7 +5,7 @@
 // workspace packages.
 import { readFileSync } from "node:fs";
 import {
-  buildHost, hostServices, OWNER, parseConfig, pgRecords, type HostDeps,
+  buildHost, formRequest, hostServices, OWNER, parseConfig, pgRecords, type HostDeps,
   type ProdHost,
 } from "@payroll/marketing-host-prod";
 import { MarketingSigner } from "@payroll/contract";
@@ -60,6 +60,8 @@ export function kitOf(host: ProdHost): HostKit {
       why: (id) => host.report().parts.find((p) =>
         p.id === `connector:${id}`)?.note ?? null }),
     prod: host,
+    // the forms of client sites hosted elsewhere post here
+    forms: (req, site, form) => formRequest(host, req, site, form),
     records,
     close: () => { useHostRecords(undefined); return host.close(); },
   };

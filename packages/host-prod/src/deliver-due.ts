@@ -13,6 +13,7 @@ import { releaseHeld, tellHeld } from "./release-hold";
 import { websiteOrders, type OrderDeps } from "./runner-orders";
 import { fileSiteAssets } from "./site-assets";
 import { publishSite } from "./site-publish";
+import { receiveSite } from "./form-receiver";
 
 export type Deliver = (i: { client: string; job: string; version: number;
   name: string; files: { path: string; bytes: Uint8Array }[] }) =>
@@ -74,8 +75,17 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   }
   await fileHeroAsset(h, c, job, file, built);
   await fileSiteAssets(h, c, job, path.dirname(file), built);
+  // the client hosts the zip: its forms post to our receiver
+  const who = await h.ports.store.get(c, "signup-account", c);
+  const sent = await receiveSite(h, { client: c, job, files: built,
+    orderDir: path.dirname(file),
+    email: who.ok ? who.record.email : null });
+  if (!sent.ok) {
+    await tellHeld(h, c, job, sent.message);
+    return null;
+  }
   const r = await d.deliver({ client: c, job, version: 1,
-    name: `${c}-site`, files: built });
+    name: `${c}-site`, files: sent.files });
   if (!r.ok) {
     await tellHeld(h, c, job, r.message ?? "the delivery was refused");
     return null;

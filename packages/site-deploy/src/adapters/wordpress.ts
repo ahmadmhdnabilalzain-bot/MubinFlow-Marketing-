@@ -13,6 +13,20 @@ export type WpOptions = {
   facts: Record<string, string>; secret: string; http: Http;
 };
 
+/** A slug as WordPress keeps it: it splits `slug=` on spaces and commas,
+ * so a name holding one is never asked for as it stands. */
+const slugOf = (path: string, target: Target) =>
+  `${target === "staging" ? "mf-staging-" : ""}`
+  + path.replace(/\.html$/, "").replace(/[^\p{L}\p{M}\p{N}_-]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+
+/** WordPress returns a non-Latin slug percent-encoded. */
+const sameSlug = (got: string, want: string): boolean => {
+  let plain = got;
+  try { plain = decodeURIComponent(got); } catch { /* as it came */ }
+  return plain.toLowerCase() === want.toLowerCase();
+};
+
 export function wordpressAdapter(o: WpOptions): HostAdapter {
   const site = (o.facts["siteUrl"] ?? "").replace(/\/$/, "");
   const headers = { authorization:
@@ -26,10 +40,8 @@ export function wordpressAdapter(o: WpOptions): HostAdapter {
       body: JSON.stringify(b) });
   const bySlug = async (slug: string) => arr(json(await get(
     `pages?slug=${encodeURIComponent(slug)}&context=edit&status=any`)))
-    .map(obj)[0];
-  const slugOf = (path: string, target: Target) =>
-    `${target === "staging" ? "mf-staging-" : ""}`
-    + path.replace(/\.html$/, "");
+    .map(obj).find((r) => r["slug"] === undefined
+      || sameSlug(str(r["slug"]), slug));
   /** Every page, a hundred at a time. */
   const allPages = async () => {
     const rows: Record<string, unknown>[] = [];

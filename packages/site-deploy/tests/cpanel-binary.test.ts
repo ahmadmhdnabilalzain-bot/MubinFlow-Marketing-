@@ -22,8 +22,13 @@ beforeAll(async () => {
     const q = (k: string) => u.searchParams.get(k)!;
     let data: unknown = {}, status = 1;
     if (u.pathname.endsWith("list_files")) data = rows(q("dir"));
-    else if (u.pathname.endsWith("get_file_content")) data = { content:
-      disk.get(`${q("dir")}/${q("file")}`)!.toString("utf8") };
+    else if (u.pathname.endsWith("get_file_content")) {
+      // as cPanel does: the text in the charset asked, and which it was
+      const buf = disk.get(`${q("dir")}/${q("file")}`)!;
+      data = u.searchParams.get("from_charset") === "ISO-8859-1"
+        ? { content: buf.toString("latin1"), from_charset: "ISO-8859-1" }
+        : { content: buf.toString("utf8") };
+    }
     else if (u.pathname.endsWith("trash")) {
       disk.delete(`${q("dir")}/${q("file")}`);
     } else {
@@ -87,5 +92,22 @@ describe("a cPanel upload", () => {
     await a.rollback({ backup, deployed });
     expect(disk.get("/public_html/index.html")?.toString()).toBe("old");
     expect(disk.get("/public_html/a.png")?.equals(next)).toBe(true);
+  });
+});
+
+describe("a page that is not UTF-8", () => {
+  it("is put back with its own letters", async () => {
+    disk.clear();
+    // "مرحبا" in windows-1256
+    const old = Buffer.from([0x3c, 0x70, 0x3e, 0xe3, 0xd1, 0xcd, 0xc8,
+      0xc7]);
+    disk.set("/public_html/index.html", Buffer.from(old));
+    const a = adapter();
+    const backup = await a.backup();
+    expect(Buffer.from(backup.files[0]!.bytes).equals(old)).toBe(true);
+    const deployed = await a.deploy([{ path: "index.html", bytes: page }],
+      "live");
+    await a.rollback({ backup, deployed });
+    expect(disk.get("/public_html/index.html")?.equals(old)).toBe(true);
   });
 });

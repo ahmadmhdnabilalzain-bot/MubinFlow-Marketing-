@@ -14,7 +14,9 @@ export type Readiness = { handler: typeof FORM_SERVER; ready: boolean;
   /** Held requests past the warning day. */
   overdue?: number };
 
-const ACTION = /<form\b[^>]*\saction="(\/api\/forms\/[A-Za-z0-9_-]+)"/g;
+/** Our own path, or the receiver a site hosted elsewhere posts to. */
+const ACTION = new RegExp('<form\\b[^>]*\\saction="(\\/api\\/forms\\/[A-Za-z0-9_-]+'
+  + '|https:\\/\\/[^"\\s]+\\/forms\\/[a-z0-9-]+\\/[A-Za-z0-9_-]+)"', "g");
 
 /** The form addresses the built pages post to. */
 export function formActions(files: SiteFile[]): string[] {
@@ -40,6 +42,7 @@ async function faultOf(http: Http, url: string, key?: string):
 export async function formServerFaults(http: Http, base: string,
   actions: string[], key?: string): Promise<string[]> {
   const found = await Promise.all(actions.map((a) =>
-    faultOf(http, base.replace(/\/$/, "") + a, key)));
+    faultOf(http, a.startsWith("/") ? base.replace(/\/$/, "") + a : a,
+      key)));
   return found.filter((f): f is string => f !== null);
 }
