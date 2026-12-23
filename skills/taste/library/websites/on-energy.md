@@ -177,7 +177,7 @@ fading up over about 1.5 s.
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
 | Menu tab | frosted | white, items drop | page load |
-| Get in touch | yellow | not seen to change | panel |
+| Get in touch | yellow | black, yellow letters | panel |
 | See Why | black label | label swaps by sliding, 0.4 s | link |
 | Product card | dark grey | whole card yellow, under 0.3 s | page |
 | News row | hairline | grey band, photo follows pointer | article |
@@ -314,4 +314,5 @@ and a spinning model that explains nothing.
 The desktop main walk (kept on-energy, desktop-walk.mp4): 41 of 41 sheets
 opened. The phone walk (phone-walk.mp4): 72 of 72 sheets opened. The text
 above is corrected from them; the other pages rest on stills taken at each
-step of the long page recording.
+step of the long page recording. A short return recording shows the "Get in
+touch" hover (rec-20261223-215534-r15-010-desktop.mp4).

@@ -14,15 +14,18 @@ Menu: Company, Technology, Solutions, Our Edge, Our Team, Investors,
 News, Get In Touch, EN and JP. Footer adds Careers, Contact Us, LinkedIn,
 Follow Us on X, Privacy Policy, Terms of Use, Manage Cookies. Walked in
 full: home (desktop and phone). Part of Technology filmed on the phone.
-Seen as stills: Solutions, Our Edge, Company, Team, News, Contact (a form
-with fields), Investors, not-found.
+Filmed on the return visit: Contact (EN and JP) and not-found. Seen as
+stills: Solutions, Our Edge, Company, Team, News, Investors.
 
 ## 2. Arrival
 
-The hero is already drawn when both walks begin. A black cookie panel sits
-bottom right (Preferences, Reject, Accept). Accept greys on hover and the
-panel fades in about 0.5 s. On an empty cache the reactor area once showed
-striped bars for over 20 s; a reload was clean.
+On an empty cache (return visit): a flat pale blue sheet; about 1 s later
+the striped circle mark appears, the wordmark is uncovered beside it and
+the pair sinks out of sight; then thin vertical blinds, in four bands, open
+onto the hero while the headline fades up. Sheet to finished hero is about
+3.5 s. The striped bars once seen for over 20 s were this wipe stuck; a
+reload was clean. A black cookie panel sits bottom right (Preferences,
+Reject, Accept); a button greys on hover and the panel fades in about 0.5 s.
 
 ## 3. Shot list
 
@@ -80,14 +83,16 @@ the white isometric town; matte capsules. No glow, fog or grain seen.
 
 ## 6. Colour and theme
 
-By eye: sky blue to peach hero, white, very pale blue, near black, one mid
-blue for links and the leading bar. Pale and dark sheets alternate; no
-theme switch.
+From recorded pixels: hero blue #7495d3 falling to peach #fbede2, pale blue
+button #d3e8fe, bar blue #618ad1, pale sheet #f1f5f9, dark sheet #1b1b1b,
+black #000000 (video compression may shift a step). Pale and dark sheets
+alternate; no theme switch.
 
 ## 7. Type
 
-One light neo-grotesque; very large thin hero words on two lines; small
-tracked labels; a plain key-figure list.
+One light neo-grotesque; the hero words are very large and thin on two
+lines, capitals about 145 px high at 1920 wide (roughly 200 px type);
+header links about 16 px; small tracked labels; a plain key-figure list.
 
 ## 8. Layout
 
@@ -98,26 +103,36 @@ in one column in the same order.
 ## 9. Menu and moving about
 
 Header: logo, seven links, EN | JP, pale blue "Get In Touch". No dropdowns;
-the button darkens on hover. It hides on the way down. Footer (phone):
-two link columns, social links, legal links, a very large logo.
+the button turns dark slate on hover. It hides on the way down and returns
+on the way up. JP reloads the same page in Japanese. Footer: the line
+"Proven Advanced Nuclear Technology", link columns, social and legal links,
+a large logo, and between them a three-row band of tiny dots that drifts
+steadily left by itself.
 
 ## 10. Page changes
 
-On the phone, a tap on a menu link leaves a white sheet and then the new
-page's brown header panel. The hero returns from lower down the page after
-a short white flash.
+The blinds wipe is the arrival. On the phone a tap on a menu link leaves a
+white sheet and then the new page's brown header panel; the hero returns
+from lower down the page after a short white flash. The not-found page is a
+huge slowly turning fuel ring on a pale sheet with a black card, "404: Page
+Not Found", and "Go Back Home".
 
 ## 11. Buttons, links, cursor
 
 Buttons are a pale blue square arrow tile beside a thin outlined label.
 Card links draw a line on hover. Carousels have two square arrow buttons.
+Contact form: dark filled fields, required marks, a country code list, an
+inquiry type list (Business, Careers, Communications and Media, Investor
+Relations, Summer Programs, Others) and a message. Nothing was sent.
 System cursor.
 
 ## 12. Play
 
-Scroll drives the reactor's parts and the film's size. Industry tabs
-(desktop) become a drop-down on the phone. Team and industry cards page
-with arrows.
+Scroll drives the reactor's parts, in both directions, and the film's size.
+Dragging and clicking the reactor does nothing. On desktop four industry
+tabs move a blue underline and swap the temperature bars over an unchanged
+reactor comparison; on the phone they are a drop-down. Team and industry
+cards page with arrows.
 
 ## 13. Pictures and film
 
@@ -152,6 +167,8 @@ drawn as exploded lines on a dot grid, "Key Stats" (HTGR, 30 MWth, up to
 950 C, 30 x 30 m, inherently safe, TRISO, scalable), a cutaway column with
 TRISO, graphite and helium, the fuel torus, three AI cards with photographs
 and a safety timeline from 2010.
+Tablet keeps the desktop's two columns and the headline behind the vessel,
+with the menu button in place of the links.
 
 ## 18. Speed
 
@@ -188,3 +205,12 @@ question; much space. A cheaper version would use stock cooling towers.
 The desktop walk of home (195 s, kept zettajoule, desktop-walk.mp4): 73 of
 73 sheets opened. The phone walk (158 s, the Technology page included): 25
 of 25 sheets opened. The text above is corrected from them.
+
+Return visit (rec-20261223-215015-r15-001-desktop.mp4, 261 s): arrival,
+header hovers, footer, scroll back up, drag and click on the reactor, the
+four tabs, the contact form, the JP switch and not-found. It was read as an
+overview at one frame every 3 s, with close cuts of the arrival and the
+footer band. A translate pop-up in it belongs to the recording browser.
+
+Unseen: the form's error and sent states, because nothing is sent. Unseen:
+the typeface's name and exact sizes, because only the picture was judged.
