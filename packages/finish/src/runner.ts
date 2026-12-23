@@ -73,6 +73,7 @@ async function storeAll(o: FinishRunnerOptions, client: string,
   device: deviceOf(r), machineMs: 0 };
 }
 
+const SOURCE_ID = /^[a-z][a-z0-9-]{0,39}$/;
 /** The timeline of the client, with each source made a local file. */
 async function readIn(o: FinishRunnerOptions, q: FinishRequest,
   dir: string) {
@@ -83,6 +84,12 @@ async function readIn(o: FinishRunnerOptions, q: FinishRequest,
     return no("refused", "the timeline is not JSON");
   }
   for (const s of raw.sources ?? []) {
+    // The id names a file here, so it is held to the shape of an id
+    // before anything is written, not only when the timeline is read.
+    if (!SOURCE_ID.test(String(s?.id)) || typeof s.path !== "string") {
+      return no("refused", "a source needs an id of lower-case words "
+        + "with digits and hyphens, and a path");
+    }
     const file = path.join(dir, `${s.id}${path.extname(s.path)}`);
     // Written to the folder in pieces: a film is never held whole.
     const g = await o.files.readToFile(q.client, s.path, file);
