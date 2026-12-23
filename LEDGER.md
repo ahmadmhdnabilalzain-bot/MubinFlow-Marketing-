@@ -4707,3 +4707,26 @@ The owner's words are in
   claude". Rule: every 30 minutes while work runs, the lead refreshes the
   chat record (tools/chat-record.mjs), brings HANDOVER.md and
   docs/briefs/lead-notes.md up to date, and pushes.
+- **4zs** (2026-12-23) Owner, on being shown the film's work: "Its
+  rejected. For me and the film also rejected". Rule: the film's work
+  shown so far (key frames and script) is refused and stopped; none of
+  it is reused, and no new film is made before its script is written
+  from the pool's script guides and read by the owner (4xa).
+- **4zt** (2026-12-23) Owner: "Am quite sure the agent is not following
+  the pool standards." Found true: no recorded call of our social order
+  opened its guide, and the film's script was written by the picture
+  seat without the script and hook guides. Rule: a seat's call on an
+  order that names no action is given the action of its step by code;
+  work shown to a reader carries the guides it was made and judged by;
+  a piece whose calls opened none is not shown. The check that finds
+  such a call runs on every push.
+- **4zu** (2026-12-23) Owner, asked which piece he had refused: "Yea
+  social content is rejected". Rule, wider than 4zs: every social piece
+  made so far for MubinFlow (carousel, motion graphics, film) is refused
+  and none of it is reused. New ones start again from the ideas, once
+  every seat works from the pool's guides (4zt), and he reads the words
+  and the script before pictures or film are paid for.
+- **4zv** (2026-12-23) Owner, asked whether the rules whose finish date
+  passed on 22 December may have new dates: "Yea adjust date". Rule: the
+  23 rules of the debt list that were due on 22 December are due on
+  31 December. No other date moves.
