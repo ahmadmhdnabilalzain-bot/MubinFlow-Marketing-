@@ -14,39 +14,47 @@ Dior Parfums product page. It is the house's nearest full-screen 3D world.
 - Business and audience: a fashion house; shoppers of a summer collection
 - Source: the owner's list names Dior; maker: Immersive Garden, whose page
   says Awwwards, FWA and CSS Design Awards Site of the Day
-- Seen: 23 December 2026: screen films (hero, two clips, two phone, four
-  close views) and backstage films, every sheet at ten pictures a second
+- Seen: 23 December 2026, lane r23: screen films, phone films and backstage
+  films, every sheet at ten pictures a second (counts under "Second look")
 - Store (kept dior): `dioriviera-*.mp4`
 
 ## 1. Page list
 
-One journey through rooms: beach cove, orange garden, stair, water halls,
-elephant room, a last reveal of the monogram (the maker's words; not seen).
-Top right: "Discover" and "About" (in one view "Shop" and "About"); those
-pages were not shown.
+One journey through rooms: beach cove, orange garden, rock stair, white
+spiral stair, water halls, elephant room, and (the maker's words) a last
+reveal of the monogram. Top right: "Discover" and "About", "Shop" and
+"About" in one film, French words on the filmed phone.
+
+Unseen: the pages behind those links and the monogram reveal. Reason: no
+film shows them and the site bars automated visitors.
 
 ## 2. Arrival
 
-The cove with the small logo. The name rises letter by letter out of a
-hidden line in about 0.5 s; an outlined button fades in at about 1.5 s. A
-loader: not shown.
+The cove, a small logo, a blue print tiger walking. The name rises out of a
+hidden line, left letters first, and is whole about 0.4 s into the film; a
+small outlined button under it fades in from about 1.5 s to 1.7 s.
+
+Unseen: a loader and the seconds until one can act. Reason: the films begin
+with the cove already drawn.
 
 ## 3. Shot list
 
-A guided camera on a path; the films show "scroll to explore" by the
+A guided camera on a path; a ring reading "scroll to explore" follows the
 pointer.
 
-- Cove: slow forward drift; rocks, sea, a blue print tiger walking.
-- Garden: the camera sweeps the orange wall and arches, then closes on a
-  tote on a white plinth with a giraffe behind (about 1 s from far to near).
-- Stair: it descends a white spiral whose treads carry the print; a rainbow
-  stands over it; then water and rocks open out.
-- Sandal: it circles a sandal on a stone stack (half a turn in about 1 s).
-- Halls: it walks a round hall with a fan above a plinth, water over stones,
-  a wall in carved relief, an elephant.
-- Between two halls the views cross-fade through each other in about 0.8 s.
+- Cove: slow forward drift; rocks, sea, the tiger.
+- Garden: it sweeps the orange wall and arches, then closes on a tote on a
+  white plinth with a giraffe behind (about 0.8 s from far to near).
+- Stair: it turns down a white spiral whose treads carry the print, a
+  rainbow over it (gone after about 1 s), then water, rocks and an elephant.
+- Sandal: it circles a sandal on a stone stack, a half turn in about 1.2 s.
+- Water hall: a fan hangs over a disc plinth; a quarter turn in about 3 s.
+- Relief wall: a slow sideways pass along carved animals and trees (5 s).
+- Elephant hall: held view while the animal steps.
+- Room to room: one camera, or a cross-fade of about 0.7 s.
 
-Share of scroll and settle time: not shown.
+Unseen: share of scroll per scene and settle time. Reason: we could not
+scroll it ourselves.
 
 ## 4. Models and scenes
 
@@ -60,15 +68,17 @@ fan, surfboard, scarf-like forms). Sea and pool water move; animals step.
 - Water shows the stones under it, ripples and mirrors the walls; ripples
   also lie on the ceiling.
 - The signature: the blue print paints onto the floor path, the giraffe and
-  the elephant as the pointer passes, then fades behind it (about 1 s to
-  cover the giraffe; the phone film shows the trail fading in about 2 s).
+  the elephant where the pointer or finger passes. On the giraffe it climbs
+  from legs to neck in about 1 s; on the elephant it spreads head to back
+  over about 3 s; on the floor the older part of a trail fades in about 2 s.
 - A soft dark vignette at the screen's edges.
 
 ## 6. Colour and theme
 
 Sky blue, sand and rock; saturated orange against white and toile blue;
-white and pale water; in one view a pink and peach evening sky over a calm
-sea. No dark/light switch.
+white and pale water; an evening sea in pink and peach; warm pink-gold rock
+and relief in two close views. Backstage screens show the print drawn in
+orange, pink and blue. No dark/light switch on the screens shown.
 
 ## 7. Type
 
@@ -78,39 +88,49 @@ serif house logo.
 
 ## 8. Layout
 
-Scene full bleed. Product title, one line, "discover" and colour dots
-bottom left; logo top; two links top right; sound bottom right.
+Scene full bleed. Bottom left: product name in tall caps, a material line,
+a size, colour dots and "Shop" or "Discover". Logo top (centred on the
+cove, left elsewhere); two links top right; sound mark bottom right.
 
 ## 9. Menu and moving about
 
-Scroll moves along the path; a white disc marks a product place. Menu open
-states and language: not shown.
+Scroll moves along the path; a small white disc marks a product place; a
+small cross over an opened product closes it.
+
+Unseen: open menu states and a language switch. Reason: no film opens them.
 
 ## 10. Page changes
 
-Room to room is one camera, or a cross-fade. The "about" and "discover"
-changes: not shown.
+Room to room is one camera, or a cross-fade of about 0.7 s (3.8 to 4.5 s in
+the fan film, header fading with it).
+
+Unseen: what "About" and "Discover" change to. Reason: never pressed on film.
 
 ## 11. Buttons, links, cursor
 
-A thin ring follows the pointer and carries "scroll to explore"; a large
-"Discover" ring appears over a product on the phone; a "drag for 360 view"
-ring by the sandal; white discs; colour dots. Hover states of the links:
-not shown.
+A thin ring follows the pointer with "scroll to explore"; a large
+"Discover" ring grows over a product on the phone (about 0.2 s); a "drag for
+360 view" ring by the sandal; white discs; colour dots. The product panel
+fades in over about 0.6 s and out over about 0.4 s.
+
+Unseen: hover states of the links and dots. Reason: no film hovers them.
 
 ## 12. Play
 
-Paint the print with pointer or finger; turn a product (360 ring); pick a
-colour; go to the shop.
+Paint the print with pointer or finger; turn a product (360 ring, the fan
+turns too); pick a colour; go to the shop.
 
 ## 13. Pictures and film
 
-No photography: all 3D. Backstage films show mood boards, drawn plans of
-each room, grey block models and camera paths before the finish.
+No photography: all 3D. Backstage films show a mood board (headings in
+French), drawn plans of each room, plant and rock models, grey block models
+of the stair and camera paths drawn as curves before the finish.
 
 ## 14. Sound
 
-A sound button on every screen; the films carry no sound track.
+A sound mark on every screen. None of the seventeen films has a sound track.
+
+Unseen: what the site sounds like. Reason: the films are silent.
 
 ## 15. Words
 
@@ -118,25 +138,33 @@ Name, product title, one material line, "discover", "scroll to explore".
 
 ## 16. How it sells
 
-Each product has its name and a way to the shop; price not seen.
+Each product stands alone with its name, material, size, colours and a way
+to the shop.
+
+Unseen: price and basket. Reason: the films stop at the shop link.
 
 ## 17. Phone
 
-Two screen films and a film of a hand with a phone: the same worlds
-upright, camera wider, logo left with "Discover" and "About" top, sound
-bottom right; a finger draws the print trail; a large "Discover" ring under
-the product. Frame rate, loading and tablet: not shown.
+Screen films and a filmed hand: the same worlds upright, camera wider, logo
+left, two links top, sound bottom right. A finger draws the print along the
+path, then a swipe moves on to the tote and its panel; a large "Discover"
+ring sits under the surfboard.
+
+Unseen: frame rate, loading and tablet. Reason: a film of a phone cannot
+show them.
 
 ## 18. Speed
 
-Not shown.
+Unseen: load time and frame rate. Reason: not in any film and the site is
+not to be opened.
 
 ## 19. The owner's words
 
 - "Full-screen WebGL spatial environments": SHOWN.
-- "Golden-hour atmospheric shaders": mostly clear daylight; one pink and
-  peach evening sea on the phone. A golden hour scene as such: not shown.
-- "Interactive 3D bottle inspection": no bottle; a 360 view of a sandal.
+- "Golden-hour atmospheric shaders": mostly clear daylight; warm evening
+  light in the phone's sea view and the rock and relief close views.
+- "Interactive 3D bottle inspection": no bottle; a 360 view of a sandal and
+  an opened fan.
 
 ## 20. Why it feels expensive
 
@@ -163,14 +191,22 @@ A cheaper version would put cut-outs on a beach photograph.
   trail on the floor.
 - Use these as ideas to adapt, never a scene to copy.
 
+## Second look
+
+23 December 2026, lane r23. From films; the site was never visited. Sheets
+were opened at most eight at a time (tools/sheets-seen.mjs).
+
+- Film sheets: 57 of 57.
+- Close-up sheets at thirty a second (name rise, print trail, cross-fade):
+  5 of 5.
+
+What this pass changed: the earlier unread phone, elephant and fan films are
+now read; product panel, cross-fade and print timings added; warm evening
+light recorded.
+
 ## Where this stands
 
-23 December 2026, checker check-11. `studied` not set.
+23 December 2026. Counted "from films", never as visited; the site is not to
+be opened. `studied` not set. Unseen: live behaviour, hovers, menus, sound,
+price and the monogram reveal, for the reasons above.
 
-- Sheets: 63 made. tools/sheets-seen.mjs counts 8 of the 24 opened at
-  full size (hero 5, first clip 3). It does not count the other 16 (first
-  clip 2, second clip 5, phone films 6, fan film 3): treat what this study
-  says from them (phone, elephant, fan) as unchecked. 39 more were only
-  shrunk and joined; one of those films is another client's, not stored.
-- Open: those 16 and the 39 at full size; close-ups of the print trail,
-  name rise and cross-fade; a second look by someone else.
