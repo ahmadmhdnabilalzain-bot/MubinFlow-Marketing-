@@ -15,8 +15,10 @@ export type Readiness = { handler: typeof FORM_SERVER; ready: boolean;
   overdue?: number };
 
 /** Our own path, or the receiver a site hosted elsewhere posts to. */
-const ACTION = new RegExp('<form\\b[^>]*\\saction="(\\/api\\/forms\\/[A-Za-z0-9_-]+'
-  + '|https:\\/\\/[^"\\s]+\\/forms\\/[a-z0-9-]+\\/[A-Za-z0-9_-]+)"', "g");
+const PATH = "\\/api\\/forms\\/[A-Za-z0-9_-]+";
+const WHOLE = 'https:\\/\\/[^"\\s]+\\/forms\\/[a-z0-9-]+\\/[A-Za-z0-9_-]+';
+const ACTION = new RegExp(
+  `<form\\b[^>]*\\saction="(${PATH}|${WHOLE})"`, "g");
 
 /** The form addresses the built pages post to. */
 export function formActions(files: SiteFile[]): string[] {

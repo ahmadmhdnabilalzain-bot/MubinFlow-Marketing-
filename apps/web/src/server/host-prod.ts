@@ -5,8 +5,8 @@
 // workspace packages.
 import { readFileSync } from "node:fs";
 import {
-  buildHost, formRequest, hostServices, OWNER, parseConfig, pgRecords, type HostDeps,
-  type ProdHost,
+  buildHost, formRequest, hostServices, OWNER, parseConfig, pgRecords,
+  type HostDeps, type ProdHost,
 } from "@payroll/marketing-host-prod";
 import { MarketingSigner } from "@payroll/contract";
 import type { DevPerson, HostKit } from "./kit";

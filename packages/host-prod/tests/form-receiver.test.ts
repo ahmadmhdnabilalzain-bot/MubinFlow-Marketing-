@@ -20,7 +20,7 @@ const str = (b: Uint8Array) => new TextDecoder().decode(b);
 async function world() {
   // daytime in the Gulf: client mail is not held
   const clock = hand(Date.UTC(2026, 11, 7, 9));
-  const h = await host(await freshDb(), { time: clock });
+  const h = await host(await freshDb(), { now: clock });
   const hh = { db: h.db, time: h.time, host: h,
     config: { app: { origin: "https://app.example.ae" } } };
   return { h, hh, clock };
