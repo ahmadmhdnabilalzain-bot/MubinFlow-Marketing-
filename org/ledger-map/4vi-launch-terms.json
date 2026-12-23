@@ -1339,5 +1339,14 @@
    "docs/briefs/lead-notes.md"
   ],
   "why": "the bar is noted; the film upgrade and its test follow"
+ },
+ {
+  "id": "5as",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/social-genfilm-people.mjs"
+  ],
+  "why": "shots with people are judged; the film upgrade raises the bar"
  }
 ]

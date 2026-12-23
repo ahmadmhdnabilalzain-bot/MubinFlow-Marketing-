@@ -2110,3 +2110,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5ar: they "are basically the standards for us in terms of the quality,
   editing, vfx, sfx"; "tell me honestly what we need to upgrade to let our
   agents create these.
+- 5as: "this is not about 480p or 4k. this is about how people are generated in
+  a very realistic way also"; "average people wont even know this is AI".

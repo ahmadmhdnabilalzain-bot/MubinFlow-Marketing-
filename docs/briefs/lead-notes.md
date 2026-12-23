@@ -610,3 +610,23 @@ two approval lines, lines listed by w-comments and w-positioning.
   arrive: a ledger entry, then a study film by film (shots, cuts, effects,
   sound), after the last website studies (5ag). The films are other
   people's: study only, stored privately, never in this repository.
+
+## 23 December, 23:20Z: why our people look made (5as)
+
+The owner put a fashion film beside the refused carousel. Causes in code:
+
+- `people-cast.mjs`: a face is drawn by lot from four faces, four skins
+  and four marks; nobody casts for the brand or the role.
+- `social-people.mjs`: six plain outfits; no styling.
+- `people-brief.mjs`: asks for "an ordinary, particular person" in "a
+  used place"; nothing directs set, colour or attitude to a look.
+- Screens and objects are made blank and unmarked.
+- `people-judge.mjs` asks only "would a person scrolling take it for a
+  photograph"; never "is it as good as the bar". Every picture with a
+  verdict on file passed, with 4 to 10 faults listed.
+- Film: at most two people are held (`social-genfilm-refs.mjs`), from
+  one picture each; a spoken shot always looks at the camera.
+
+Mend: casting, styling, set, light and posing directed per brief; judge
+side by side with the bar; the cast kept with several views and
+outfits; then film. Modest dress stays.

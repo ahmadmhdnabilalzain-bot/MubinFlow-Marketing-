@@ -4934,3 +4934,9 @@ The owner's words are in
   Flash watches them (4ox, 4ud), and what our film making lacks beside
   them is closed. The films are other people's: study only, never in
   this repository, never copied (4pk).
+- **5as** (2026-12-23) Owner, on the visuals of those films: "this is not
+  about 480p or 4k. this is about how people are generated in a very
+  realistic way also"; "average people wont even know this is AI". So the
+  test of a person in our films is an ordinary viewer who does not notice
+  it is AI: face, skin, eyes, hands, movement, acting and voice, the same
+  person in every shot. Size is not the answer to this.

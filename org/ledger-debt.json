@@ -986,5 +986,19 @@
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
+ },
+ {
+  "id": "5as",
+  "grade": "partial",
+  "unit": "w-film-standard",
+  "plan": [
+   "A cast held through every shot, directed acting, a person check of",
+   "each shot, and a film the owner takes for real beside his examples."
+  ],
+  "files": [
+   "tools/lib/social-genfilm-people.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
  }
 ]

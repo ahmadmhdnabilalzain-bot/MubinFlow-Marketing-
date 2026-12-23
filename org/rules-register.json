@@ -29606,9 +29606,34 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "the bar is noted; the film upgrade and its test follow"
+    "Guides made from the 21 films reach the film makers, the ",
+    "film making gaps are closed, and each finished film is ",
+    "compared with the bar."
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5as",
+   "source": {
+    "ledger": "5as",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"this is not about 480p or 4k. this is about how people ",
+    "are generated in a very realistic way also\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A cast held through every shot, directed acting, a person ",
+    "check of each shot, and a film the owner takes for real ",
+    "beside his examples."
+   ],
+   "kinds": "all"
   },
   {
    "id": "am-1",
