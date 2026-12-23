@@ -16,6 +16,9 @@ importers:
 
   .:
     devDependencies:
+      '@babel/parser':
+        specifier: 7.29.21
+        version: 7.29.21
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7

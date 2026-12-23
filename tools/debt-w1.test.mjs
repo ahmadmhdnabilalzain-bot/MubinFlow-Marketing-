@@ -5,15 +5,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { loadReasons, realAddresses } from './lib/real-addresses.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
+const REASONS = loadReasons(root);
 const read = (f) => fs.readFileSync(`${root}${f}`, 'utf8');
 const tracked = (...dirs) => execFileSync('git', ['ls-files', ...dirs],
   { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n')
   .filter(Boolean);
 
 // ---- 4vl: the licence stays private; the contact is set on the host.
-const CONTACT = new RegExp('management@quotes' + 'done\\.com', 'i');
+// The real contact is set on the host and is never written here; the
+// address below is an invented stand-in.
+const CONTACT = new RegExp('invoice\\.contact@' + 'example\\.com', 'i');
 /** Shipped files (code and config) that hold the invoice contact. */
 export const contactLeaks = (files) => files.filter(({ text }) =>
   CONTACT.test(text)).map((f) => f.path);
@@ -38,6 +42,8 @@ test('4vl: no shipped file holds the invoice contact address', () => {
     .map((p) => ({ path: p, text: read(p) }));
   assert.ok(files.length > 500, 'the shipped files were not found');
   assert.deepEqual(contactLeaks(files), []);
+  assert.deepEqual(files.filter((f) => realAddresses(f.text, f.path,
+    REASONS).length).map((f) => f.path), []);
 });
 
 test('4vl: the licence folder is git-ignored; the issuer is whole', () => {
@@ -47,7 +53,9 @@ test('4vl: the licence folder is git-ignored; the issuer is whole', () => {
 
 test('planted 4vl: a leaked contact, an open folder, a weak issuer', () => {
   assert.deepEqual(contactLeaks([{ path: 'a.ts',
-    text: 'const c = "Management@Quotes' + 'Done.com";' }]), ['a.ts']);
+    text: 'const c = "Invoice.Contact@' + 'Example.com";' }]), ['a.ts']);
+  const real = `${'billing'}@${'acme-trading.ae'}`;
+  assert.deepEqual(realAddresses(real, 'a.ts', REASONS), [real]);
   assert.equal(privateIgnored('node_modules/\nlab/\n'), false);
   const src = read('packages/signup/src/issuer.ts');
   assert.deepEqual(issuerFaults(src.replace('كوتس دن للتكنولوجيا', 'x')),

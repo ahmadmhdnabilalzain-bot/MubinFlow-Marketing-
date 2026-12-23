@@ -255,6 +255,8 @@ describe("seat isolation", () => {
   });
   it("a seat can take no client from the input", async () => {
     const o = await call("orders", A, { id: "b", body: { client: "b" } });
+    expect(o.status).toBe(200);
+    expect(JSON.stringify(o.body)).toContain("ord-a");
     expect(JSON.stringify(o.body)).not.toContain("ord-b");
   });
 });

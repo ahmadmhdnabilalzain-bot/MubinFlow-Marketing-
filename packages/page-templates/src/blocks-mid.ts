@@ -51,17 +51,23 @@ const quote = (c: MarketingBlockCtx, q: Quote, i = 1,
     + `${esc(q.role)}</span></span></figcaption></figure>`;
 };
 
-const wall = (c: MarketingBlockCtx): string =>
-  `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.quotes)}`
+/** The quotes this page may carry: a preview shows the samples, marked;
+ * a published page carries only the client's own. */
+const shown = (c: MarketingBlockCtx): readonly Quote[] => c.preview
+  ? c.t.quotes : c.t.quotes.filter((q) => !isSampleQuote(q.text));
+
+const wall = (c: MarketingBlockCtx): string => shown(c).length === 0 ? ""
+  : `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.quotes)}`
   + `</h2><div class="mt-wall">`
-  + `${c.t.quotes.map((q, i) => quote(c, q, i, i === 0)).join("")}`
+  + `${shown(c).map((q, i) => quote(c, q, i, i === 0)).join("")}`
   + `</div></div></section>`;
 
-const single = (c: MarketingBlockCtx): string =>
-  `<section class="mt-sec"><div class="mt-wrap" style="max-width:760px">`
-  + `${quote(c, c.t.quotes[0]
-    ?? { text: "", name: "", role: "" }, 0, true)}`
-  + `</div></section>`;
+const single = (c: MarketingBlockCtx): string => {
+  const q = shown(c)[0];
+  return q === undefined ? "" : `<section class="mt-sec"><div `
+    + `class="mt-wrap" style="max-width:760px">${quote(c, q, 0, true)}`
+    + `</div></section>`;
+};
 
 type Plan = MarketingBlockCtx["t"]["plans"][0];
 

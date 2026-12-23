@@ -152,6 +152,9 @@ describe("payment gates the build", () => {
       }
     });
   it("starts the intake's own steps with no payment", () => {
-    expect(ask("client-brief", [], OWN).code).not.toBe("unpaid");
+    const r = ask("client-brief", [], OWN, { order: "acme-job-1",
+      orders: [{ id: "acme-job-1", paid: false }] });
+    expect(r.ok).toBe(true);
+    expect(r.code).not.toBe("unpaid");
   });
 });

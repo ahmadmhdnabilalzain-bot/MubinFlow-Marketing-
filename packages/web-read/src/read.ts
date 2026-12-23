@@ -6,6 +6,7 @@ import { pdfText } from "./pdf";
 import { render } from "./render";
 import { shutOut } from "./deny";
 import { robotsCheck } from "./robots";
+import { UNREACHABLE } from "@payroll/marketing-site-look";
 import { judge, Refusal, safeFetch } from "./safe";
 import { DATA_NOTE, type ReadOptions, type ReadResult } from "./types";
 
@@ -93,7 +94,8 @@ export async function read(url: string, o: ReadOptions = {}):
   const notes: string[] = [];
   const so = { ...(o.allowLocal ? { allowLocal: true } : {}),
     ...(o.gapMs !== undefined ? { gapMs: o.gapMs } : {}) };
-  const c = await robotsCheck(url, so).catch(() => ({ ok: true }));
+  const c = await robotsCheck(url, so);
+  if (c.unreachable) throw new Refusal(UNREACHABLE);
   if (!c.ok && o.obeyRobots === true) {
     throw new Refusal("robots.txt disallows this page");
   }
