@@ -340,21 +340,18 @@ a dead privacy page, and a loader longer than the loading.
 
 ## Second look
 
-23 December 2026, by a second reader, from the stored recordings.
+23 December 2026, by a later checker (check-3), from the stored recordings.
+Sheets of ten a second: desktop walk 147 of 147, phone 27 of 27 and 17 of
+17; all opened. It replaces an earlier look made from a sample.
 
 | Point | Corrected or added |
 |---|---|
-| 3 | shot lists for On Track, Off Track and Calendar added |
-| 4 | turn time of the not-found helmet |
-| 6 | where the blue band starts |
-| 9 | menu settle time; phone menu has no portraits |
-| 14 | no blip: the recordings are wholly silent |
+| 2, 3 | the helmet reveal repeats by itself; statement of seven lines |
+| 3 | wall ground timing; sixteen helmets; partners, socials, footer |
+| 3 | On Track has six statement lines and more blocks than were listed |
+| 4 | the gap that runs round the circuit |
+| 9, 10, 11 | menu, hover, page change and card times at 30 a second |
+| 12, 19 | phone lock button; sixteen helmets, not twenty |
 
-How it was looked at: all recordings at one picture a second or slower;
-loader, menu opening and page change again at 10 to 15 a second. The
-sheets of ten a second of the whole walk were not read, so small hover
-timings in point 11 stand on the first reader's word.
-
-Unseen: the Store (another site), the Terms link, the calendar's two
-arrow buttons pressed, frame rate in the heaviest chapters.
-
+Unseen: the Store (another site); the calendar's arrow buttons pressed;
+the Terms link; frame rate in the heaviest chapters.
