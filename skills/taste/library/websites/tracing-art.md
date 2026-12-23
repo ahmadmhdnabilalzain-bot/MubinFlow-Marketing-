@@ -11,17 +11,19 @@
 - Seen: 2026-12-23, live, on an RTX 4090; desktop recorded at 2560 x 1440
   at 60 frames a second, tablet 768 x 1024, phone 390 x 844
 - Store: kept tracing-art. Main walk rec-098-desktop (325 s), phone
-  rec-113 and rec-016-phone, return visit 030-desktop (153 s) and
-  036-tablet (58 s). Times are on rec-098 unless another is named.
+  rec-113 and rec-016-phone, return visits 030-desktop (153 s),
+  036-tablet (58 s) and 035-desktop (285 s, saved as
+  rec-20261223-215018-r4-035). Times are on rec-098 unless another is
+  named.
 
 ## 1. Page list
 
 One long page: opening; the journey of one still life; "the World of the
 GPI" (artists as collectors, three pairs or families); the index as a map;
-closing line, resources and credits. An "about" panel. Links go out to
-museum records, licences and the Provenance Index. No other pages of its
-own. A wrong address (030, 2:20) shows the file store's raw XML "access
-denied" page: no design, no way back.
+closing line, resources and credits. An "about" panel and a chapters
+panel. Links go out to museum records, licences and the Provenance Index.
+No other pages of its own. A wrong address (030, 2:20) shows the file
+store's raw XML "access denied" page: no design, no way back.
 
 ## 2. Arrival
 
@@ -68,7 +70,8 @@ cut-out objects turn. Shares are of the recording's scroll time.
 5. The index (4:55 to 5:07). Specks fade in as rings of thumbnails round
    ten named collectors, then regroup round five dealers and auctioneers
    (5:01); they merge into one disc (5:02); a list of ten museums opens
-   beside it with a "..." button under it; two figures are stated in
+   beside it with a "..." pill under it (the pointer stays an arrow and a
+   press does nothing, 035); two figures are stated in
    sentences (nearly 40 percent, about 1 percent); the disc moves right
    and dissolves into empty frames.
 6. End (5:08 on). A closing sentence whose one word changes by itself about
@@ -123,9 +126,16 @@ right.
 
 The black square opens a rounded grey panel by unrolling from the button in
 about 0.8 s: a heading, one paragraph about the index, two links, wordmark.
-A cross closes it, rolling back in 0.5 s. No page menu, footer links or
-language switch. The year line and the gauge at the right edge show place.
-Scrolling up reverses.
+A cross closes it, rolling back in 0.5 s. No footer links or language
+switch.
+
+The gauge at the right edge is the chapter menu (035): a press opens a
+frosted "Chapters" panel beside it, three numbered rows ("Tracing a
+Painting Through Time", "Artists as Collectors", "Collectors, Museums and
+the Market"), the current number in a black square with a line under its
+row, a cross and the wordmark. Hover outlines a number; a press closes the
+panel and fades to the chapter's start in 1 to 2 s. The year line and the
+gauge also show place. Scrolling up reverses.
 
 ## 10. Page changes
 
@@ -137,11 +147,14 @@ None; all one page.
 |---|---|---|---|
 | Scroll down | grey pill | grows about 15%, hand | story moves |
 | Square button | black, two lines | hand | panel unrolls |
-| Gauge | a bar and two dots | hand, no change | fills with scroll |
+| Gauge | a bar and two dots | hand, no change | opens Chapters |
+| Chapter row | number, title | number outlined, hand | jumps |
+| About links | underlined | hand only | outward link |
+| Museum "..." | grey pill | arrow, no change | nothing |
 | Ledger button | ring with a minus | hand | dim lifts, whole page |
 | Artwork | picture | hand; record card | link, close |
 | Stock-book thumb | small page, low right | grows open | ledger |
-| Underlined title | black, underline | not filmed | outward link |
+| Underlined title | black, underline | hand only | outward link |
 | Hint pill | "click (tap) an artwork" | none | fades |
 
 System cursor only.
@@ -237,8 +250,25 @@ captions and a raw error page at a wrong address.
   screens, not seventy-five, and a contact at the end.
 - Use it as an idea to adapt, never a scene to copy.
 
+## Second look
+
+By W-STUDY-CLOSE (lane r4), 2026-12-23.
+
+| Recording | Second look |
+|---|---|
+| Main walk 098 | desktop 119 of 119 sheets |
+| Phone walk 113, 016 | phone 19 of 19 sheets |
+| Return visits 030, 036 | 11 of 11 one-a-second sheets |
+| Return visit 035 | 15 of 15 one-a-second sheets |
+
+Tried on 035: the gauge and its three rows, the about panel and its links,
+the museum list and its "..." pill, two underlined titles under the
+pointer.
+
+Unseen: where the outward links lead (other sites, not opened); the
+chapter panel at phone and tablet size (found on the last visit, at
+desktop only).
+
 ## Where this stands
 
-Second look by W-STUDY-CLOSE (lane r4), in progress. Main walk 098: 119
-of 119 sheets seen. Phone walk (113, 016) read at own size. Next the
-other recordings and the return visit. Not marked.
+Second look finished; ready for the lead. Not marked.
