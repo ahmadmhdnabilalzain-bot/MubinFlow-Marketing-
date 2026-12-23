@@ -10,3 +10,20 @@ mockup studio, textures after 1 and 40 paints, then put away: {"first":5,"later"
 :5,"contextLost":true}
 cloth of 720 by 900 running 12 s: {"before":"live","after":"still","framesDrawn"
 :25,"canvas":[864,1080]}
+
+Follow-up, site runtime: real Chromium (SwiftShader), the shipped source
+bundled into a page (tests/round2-page.browser.test.ts, 14 cases).
+- A box resized from 400x240 to 200x400: the retro background canvas
+  takes the new shape, live and still. The electric canvas, the hanging
+  badge and the marquee follow their boxes too.
+- A screen video paused before its first frame stays usable and plays
+  when seen again. The hero's fallback video pauses off screen, resumes,
+  and is removed on destroy.
+- Reduced motion switched on while the page is open: spotlight, glare,
+  dock, flowing menu, cursor, tilt, image trail, burn-through and text
+  shader all go still.
+Package run: 1292 passed, 2 skipped. No paid call was made.
+
+Follow-up, relight and pointer: depth-relight 63 passed and proof-cafe
+105 passed, both with browser cases for the resize, lost context and
+reduced-motion behaviour.
