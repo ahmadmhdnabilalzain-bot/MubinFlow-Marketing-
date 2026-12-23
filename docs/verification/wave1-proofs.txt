@@ -52,3 +52,8 @@ client browser test: 10 passed; google-ads browser test: 4 passed
 6. Every client screen in Arabic at 390 px (25 screens, live app)
 command: npx vitest run tests/e2e/arabic-screens.test.ts (apps/web)
 26 passed: all right to left, Arabic shown, nothing cut; unmarked English is filed in arabic-unmarked.json and may only shrink
+
+7. A website concept pick is final (live app, browser)
+command: npx vitest run tests/e2e/concepts-picked.test.ts (apps/web)
+1 passed: the pick shows as locked, no change form; worker-service suite
+943 passed, 2 skipped. The logo pick window is untouched.

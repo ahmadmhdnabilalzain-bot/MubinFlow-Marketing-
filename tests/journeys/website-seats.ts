@@ -290,15 +290,15 @@ export function seats(w: World, c: Ctx) {
       if (!r.ok) throw new Error(r.message);
       return rows.length;
     },
-    /** The client's pick, as the app's page files it (4rn): changes
-     * within five minutes, then locked. */
+    /** The client's pick, as the app's page files it: final the
+     * moment it is made (4yc). */
     async pick(id: string, comments = "", all: string[] = IDS) {
       const at = w.h.time.iso();
       const r = await w.h.ports.store.create(c.client, "concept-pick", {
         client: c.client, jobNumber: c.job, pick: id,
         order: [id, ...all.filter((x) => x !== id)].slice(0, 5), comments,
         by: { name: "Noor", role: "client" }, firstAt: at,
-        lockedAt: new Date(Date.parse(at) + 5 * 60_000).toISOString(),
+        lockedAt: at,
         changes: 0, at } as never);
       if (!r.ok) throw new Error(r.message);
     },
