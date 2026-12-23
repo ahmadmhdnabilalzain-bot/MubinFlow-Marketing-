@@ -1,33 +1,59 @@
-// The place a client takes each of their own steps. A step we do has
-// none, so only the client's step carries an action.
-export type StepPlaces = { client: string; job: string | null;
-  order?: string | undefined };
+// The place a client takes each of their own steps, offered only when
+// that page would accept it now. A step we do, or one nothing can take
+// yet, has none.
+export type StepFacts = { client: string; job: string | null;
+  order?: string | undefined;
+  /** The checkout would take a payment for this order now. */
+  payable: boolean;
+  /** The brief waits for the client's approval on its page. */
+  briefReady: boolean;
+  /** The service's chat, when the brief is still being written. */
+  chat?: string | undefined;
+  conceptsShown: boolean; motionOpen: boolean; approveReady: boolean;
+  socialShown: boolean;
+  /** The ads order's plan, and what waits on its preview. */
+  ads: { plan: string; creativesDue: boolean; moneyDue: boolean } | null;
+  /** The logo order's own step, when the client is asked. */
+  logo?: "pick" | "review" | undefined };
 
-type To = (p: StepPlaces) => string | null;
+type To = (f: StepFacts) => string | null;
 
-const fixed = (href: string): To => () => href;
-const checkout: To = (p) => p.order
-  ? `/checkout/${p.client}?order=${p.order}` : `/checkout/${p.client}`;
-const job: To = (p) => p.job ? `/client/job/${p.job}` : null;
+const checkout: To = (f) => !f.payable ? null : f.order
+  ? `/checkout/${f.client}?order=${f.order}` : `/checkout/${f.client}`;
+const job = (ok: (f: StepFacts) => boolean): To => (f) =>
+  f.job && ok(f) ? `/client/job/${f.job}` : null;
+const brief: To = (f) => f.briefReady ? "/client/brief"
+  : f.chat ?? "/client/chat";
+const ads = (due: (a: NonNullable<StepFacts["ads"]>) => boolean): To =>
+  (f) => f.ads && f.order && due(f.ads)
+    ? `/ads-preview/${encodeURIComponent(f.order)}/`
+      + encodeURIComponent(f.ads.plan) : null;
+const logo = (step: "pick" | "review"): To => (f) =>
+  f.order && f.logo === step ? `/client/logo/${f.order}` : null;
 
 const STEPS: Record<string, To> = {
-  "brief-confirm": fixed("/client/brief"), payment: checkout,
-  pick: (p) => p.job ? `/client/job/${p.job}/concepts` : null,
-  "website-motion-choice": job, approve: job, hosting: job,
-  launch: job,
-  "social-brief": fixed("/client/brief"), "social-payment": checkout,
-  "social-approve": (p) => p.order ? `/client/month/${p.order}` : null,
-  "logo-brief": fixed("/client/brief"), "logo-payment": checkout,
-  "logo-pick": fixed("/client/messages"),
-  "logo-accept": fixed("/client/messages"),
-  "ads-payment": checkout, "ads-link": fixed("/client/setup"),
-  "ads-creatives": fixed("/client/waiting"),
-  "ads-money": fixed("/client/waiting"),
+  "brief-confirm": brief, payment: checkout,
+  pick: (f) => f.job && f.conceptsShown
+    ? `/client/job/${f.job}/concepts` : null,
+  "website-motion-choice": job((f) => f.motionOpen),
+  approve: job((f) => f.approveReady), hosting: job(() => true),
+  "social-brief": brief, "social-payment": checkout,
+  "social-approve": (f) => f.order && f.socialShown
+    ? `/client/month/${f.order}` : null,
+  "logo-brief": brief, "logo-payment": checkout,
+  "logo-pick": logo("pick"), "logo-accept": logo("review"),
+  "ads-payment": checkout, "ads-link": () => "/client/setup",
+  "ads-creatives": ads((a) => a.creativesDue),
+  "ads-money": ads((a) => a.moneyDue),
 };
 
-/** Where the client takes this step, or null when it is ours. */
-export const stepAction = (step: string, p: StepPlaces): string | null =>
-  STEPS[step]?.(p) ?? null;
+/** Where the client can take this step now, or null. */
+export const stepOffer = (step: string, f: StepFacts): string | null =>
+  STEPS[step]?.(f) ?? null;
+
+/** The steps that are the client's own, offered or not. */
+export const isClientStep = (step: string) => step in STEPS
+  || step === "launch";
 
 /** Whether the step is paid at the checkout. */
 export const isPayStep = (step: string) => step === "payment"

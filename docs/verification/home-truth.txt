@@ -1,11 +1,9 @@
-W-HOME-TRUTH: a walk of an order's states on the real app (a
-development server over a made-up test client), 2026-12-23.
-Made by: HOME_TRUTH_WALK=<file> npx vitest run tests/e2e/home-truth
-in apps/web. Screens: home, orders, job, waiting, plan; English and
-Arabic; unpaid, paid, delivered, closed. 'Waiting for approval' and
-'refunded' are walked in tests/home-truth.test.tsx and
-packages/client-api/tests/order-state.test.ts. Each screen is cut at
-900 letters.
+W-HOME-TRUTH: walks of an order's states on the real app over a
+made-up test client, 2026-12-23. Records are filed by the app's own
+services (payment, delivery as a zip, close for silence). Screens:
+home, orders, job, waiting, plan; English and Arabic. Each screen is
+cut at 900 letters. Made by HOME_TRUTH_WALK and
+HOME_TRUTH_WALK_CLOSED with apps/web/tests/e2e/home-truth*.
 
 == unpaid / en / home
 Welcome, Noor
@@ -177,7 +175,7 @@ Your pictures were made
 ⁨14 يونيو 2027⁩
 Order placed
 (Done)
-⁨23 ديسمبر 2026 في 5:54 م⁩
+⁨23 ديسمبر 2026 في 7:28 م⁩
 == unpaid / ar / orders
 الطلبات والفواتير
 طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
@@ -287,11 +285,11 @@ Your pictures were made
 14 Jun 2027
 Payment received
 (Done)
-23 Dec 2026, 17:54
+23 Dec 2026, 19:29
 Open
 Order placed
 (Done)
-23 Dec 2026, 17:54
+23 Dec 2026, 19:28
 == paid / en / orders
 Orders and invoices
 Your own orders, what is paid, and the invoice for each.
@@ -401,11 +399,11 @@ Your pictures were made
 ⁨14 يونيو 2027⁩
 Payment received
 (Done)
-⁨23 ديسمبر 2026 في 5:54 م⁩
+⁨23 ديسمبر 2026 في 7:29 م⁩
 Open
 Order placed
 (Done)
-⁨23 ديسمبر 2026 في 5:54 م⁩
+⁨23 ديسمبر 2026 في 7:28 م⁩
 == paid / ar / orders
 الطلبات والفواتير
 طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
@@ -506,13 +504,19 @@ Open
 Your pictures were made
 (Done)
 14 Jun 2027
+Your website files were delivered
+(Done)
+23 Dec 2026, 19:29
+Open
+You approved your website
+(Done)
+23 Dec 2026, 19:29
+Open
 Payment received
 (Done)
-23 Dec 2026, 17:54
+23 Dec 2026, 19:29
 Open
-Order placed
-(Done)
-23 Dec 2026, 17:54
+Show all
 == delivered / en / orders
 Orders and invoices
 Your own orders, what is paid, and the invoice for each.
@@ -536,10 +540,20 @@ done
 Designing
 done
 Building
-Delivered
+done
 Checking
+Delivered
 Ready for you
 Live
+Your site on a private link
+Only you can open this copy. It is not your live site.
+Open your site in a new tab
+Phone
+Computer
+English
+Arabic
+You may be asked for the review login. Or open the link.
+Preview blank? Open it in a new tab.
 Payment
 This order is paid.
 The build can start.
@@ -548,20 +562,15 @@ Write what should change, in your own words.
 Rounds left: 2 of 2
 Two change rounds included. Fixing a fact is free.
 You have not asked for a change yet.
-What should change?
-Ask for this change
+Final approval
+You approved version 10.
+The live site has not been checked yet.
 Where is the site hosted?
 Only tailors your guide. We never sell domains or host.
 Guidance only
-Host
-Cloudflare
-A UAE registrar
-GoDaddy
-Other
-None yet
-Registrar
-Domain
-Save
+Your step-by-step guide is in your site's zip: C-0012-J001-v10.zip.
+Recorded: None yet.
+We deliver your finished website as a zip file, with a note in
 == delivered / en / waiting
 What waits for me
 Newest first. Approve with one touch, or say no with a comment.
@@ -610,13 +619,19 @@ Open
 Your pictures were made
 (Done)
 ⁨14 يونيو 2027⁩
+Your website files were delivered
+(Done)
+⁨23 ديسمبر 2026 في 7:29 م⁩
+Open
+You approved your website
+(Done)
+⁨23 ديسمبر 2026 في 7:29 م⁩
+Open
 Payment received
 (Done)
-⁨23 ديسمبر 2026 في 5:54 م⁩
+⁨23 ديسمبر 2026 في 7:29 م⁩
 Open
-Order placed
-(Done)
-⁨23 ديسمبر 2026 في 5:54 م⁩
+Show all
 == delivered / ar / orders
 الطلبات والفواتير
 طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
@@ -640,10 +655,20 @@ Bookings and orders
 التصميم
 تم
 البناء
-تم التسليم
+تم
 الفحص
+تم التسليم
 جاهز لك
 منشور
+موقعك على رابط خاص
+أنت وحدك تفتح هذه النسخة. ليست موقعك المنشور.
+افتح موقعك في تبويب جديد
+الهاتف
+الحاسوب
+الإنجليزية
+العربية
+قد يُطلب منك دخول المعاينة. أو افتح الرابط.
+المعاينة فارغة؟ افتحها في تبويب جديد.
 Payment
 This order is paid.
 The build can start.
@@ -652,20 +677,17 @@ Changes
 الجولات المتبقية: 2 من 2
 تشمل خدمتك جولتي تعديل. وتصحيح المعلومة مجاني.
 لم تطلب أي تعديل بعد.
-What should change?
-Ask for this change
+Final approval
+You approved version 10.
+The live site has not been checked yet.
 Where is the site hosted?
 هذا لتخصيص دليلك فقط. لا نبيع النطاقات ولا نستضيف.
 للإرشاد فقط
-Host
-Cloudflare
-A UAE registrar
-GoDaddy
-Other
-None yet
-Registrar
-Domain
-Save
+دليلك خطوة بخطوة في ملف الموقع المضغوط: C-0012-J001-v10.zip.
+Recorded: None yet.
+نسلّم موقعك الجاهز في ملف مضغوط (zip) مع ملاحظة بالعربية والإنجليزية.
+(C-0012-J001-v10.zip)
+يضم الملف المضغوط مجلد الدليل: افتح guide/index.html
 == delivered / ar / waiting
 ما ينتظرني
 الأحدث أولاً. وافق بلمسة واحدة، أو قل لا مع تعليق.
@@ -716,11 +738,11 @@ Your pictures were made
 14 Jun 2027
 Payment received
 (Done)
-23 Dec 2026, 17:54
+23 Dec 2026, 19:26
 Open
 Order placed
 (Done)
-23 Dec 2026, 17:54
+23 Dec 2026, 19:26
 == closed / en / orders
 Orders and invoices
 Your own orders, what is paid, and the invoice for each.
@@ -757,8 +779,6 @@ Write what should change, in your own words.
 Rounds left: 2 of 2
 Two change rounds included. Fixing a fact is free.
 You have not asked for a change yet.
-What should change?
-Ask for this change
 Where is the site hosted?
 Only tailors your guide. We never sell domains or host.
 Guidance only
@@ -821,11 +841,11 @@ Your pictures were made
 ⁨14 يونيو 2027⁩
 Payment received
 (Done)
-⁨23 ديسمبر 2026 في 5:54 م⁩
+⁨23 ديسمبر 2026 في 7:26 م⁩
 Open
 Order placed
 (Done)
-⁨23 ديسمبر 2026 في 5:54 م⁩
+⁨23 ديسمبر 2026 في 7:26 م⁩
 == closed / ar / orders
 الطلبات والفواتير
 طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
@@ -862,8 +882,6 @@ Changes
 الجولات المتبقية: 2 من 2
 تشمل خدمتك جولتي تعديل. وتصحيح المعلومة مجاني.
 لم تطلب أي تعديل بعد.
-What should change?
-Ask for this change
 Where is the site hosted?
 هذا لتخصيص دليلك فقط. لا نبيع النطاقات ولا نستضيف.
 للإرشاد فقط

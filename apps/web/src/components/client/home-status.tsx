@@ -14,10 +14,14 @@ export type OneThing = { title: string; lead?: string | undefined;
 /** The home banner. One thing waiting is named, with its own action;
  * only several together read "something waits", and are counted. */
 export async function HomeStatus({ waiting, openQuestions, docs = null,
-  owed = [], one = null, client = "" }:
+  owed = [], one = null, client = "", step = null, waitingUs = false }:
   { waiting: number; openQuestions: number;
     docs?: { title: string; action: string } | null;
-    owed?: OwedOrder[]; one?: OneThing | null; client?: string }) {
+    owed?: OwedOrder[]; one?: OneThing | null; client?: string;
+    /** The client's current step, with its page when it can be done. */
+    step?: { title: string; href: string | null } | null;
+    /** An order is placed and we have not started on it. */
+    waitingUs?: boolean }) {
   const a = await getTranslations("app.home");
   const q = await getTranslations("me.questions");
   const s = await getTranslations("me.plan.orderState");
@@ -30,7 +34,8 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     dir={shownDir(lang, `app-home.${id}`)}>
     {appLine("app-home", id, lang, vars)}</span>;
   const { kind, things } = bannerOf({ pay: owed.length, asks: waiting,
-    docs: Boolean(docs), questions: openQuestions });
+    docs: Boolean(docs), questions: openQuestions,
+    step: Boolean(step), waitingUs });
   const all = { href: "/client/waiting", label: a("needsAction") };
   const view = {
     several: () => ({ title: a("needsTitle"),
@@ -43,12 +48,18 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
       go: { href: "/client/documents", label: docs!.action } }),
     one: () => ({ title: one?.title ?? w("otherTitle"),
       lead: one?.lead ?? w("lead"), go: one?.go ?? all }),
+    step: () => ({ title: step!.title, lead: a("heroLead"),
+      go: step!.href ? { href: step!.href, label: a("needsAction") }
+        : null }),
+    "waiting-us": () => ({ title: a("orderTitle"),
+      lead: held("not-started"), go: null }),
     ask: () => ({ title: q("title"), lead: q("lead"),
       go: { href: "/client/chat", label: q("open") } }),
     clear: () => ({ title: a("clearTitle"), lead: a("clearLead"),
       go: null }),
   }[kind]();
-  const state = kind === "ask" || kind === "clear" ? kind : "needs";
+  const state = kind === "ask" || kind === "clear" ? kind
+    : kind === "waiting-us" ? "clear" : "needs";
   const Icon = { needs: Bell, ask: CircleHelp,
     clear: CheckCircle2 }[state];
   return <Card className="mt-5 flex flex-col gap-4 sm:flex-row
@@ -60,7 +71,7 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
           : "bg-app-ok-wash text-app-ok")}>
         <Icon size={20} strokeWidth={1.75} /></span>
       <div className="min-w-0">
-        <h2 className="app-t-h3">{view.title}</h2>
+        <h2 className="app-t-h3 first-letter:uppercase">{view.title}</h2>
         <p className="app-t-small mt-0.5">{view.lead}</p>
         {kind === "several" && docs ? <p className="app-t-small mt-1">
           {docs.title}{" "}<Link className={"inline-flex min-h-11 "

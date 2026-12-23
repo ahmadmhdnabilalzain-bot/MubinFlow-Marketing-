@@ -74,7 +74,8 @@ export default async function JobPage({ params, searchParams }: {
     <h1 className="app-t-h1 break-words" dir="auto">{title}</h1>
     <JobProgress rows={v.stage.rows} progress={v.stage.progress}
       paid={v.paid} paymentsOn={pay} ended={v.ended}
-      payHref={pay && !v.paid && v.order
+      noOrder={!v.order || v.payable === false}
+      payHref={pay && !v.paid && v.order && v.payable !== false
         ? `/checkout/${seat.client}?order=${v.order}` : undefined} />
     {v.staging ? <JobStaging staging={v.staging} labels={labels} />
       : null}

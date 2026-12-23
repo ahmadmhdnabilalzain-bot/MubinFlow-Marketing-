@@ -23,6 +23,9 @@ export type OrderFacts = {
   kinds?: Iterable<string>;
   /** Payments off: no page speaks of paying (LEDGER 4qq). */
   paymentsOn?: boolean;
+  /** False when the checkout would refuse a payment now (the brief is
+   * not confirmed, or no price is set). */
+  payable?: boolean;
   /** Something of this order waits for the client's approval. */
   approvalDue?: boolean;
   /** A question of this order waits for the client's answer. */
@@ -36,9 +39,12 @@ const at = (code: OrderNowCode, stage: OrderStageName,
   next: OrderNext = null): OrderNow => ({ code, stage, next });
 
 /** Unpaid work has not started: the stage stays "received" even when a
- * job record exists. */
+ * job record exists, and nothing is asked that cannot be done. */
 function unpaid(f: OrderFacts): OrderNow | null {
-  if (f.paymentsOn === false) return null;
+  if (f.payment !== "paid" && f.payment !== "refunded"
+    && (f.paymentsOn === false || f.payable === false)) {
+    return at("received", "received");
+  }
   if (f.payment === "awaiting-payment") {
     return at("payment-due", "received", "pay");
   }

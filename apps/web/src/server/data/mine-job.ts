@@ -5,6 +5,7 @@ import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { OUTSIDE_ORDER } from "../../lib/outside-order";
 import { no, seatFor, yes, type Result } from "./common";
+import { payableNow } from "./order-truth";
 
 type HostingDeps = import("@payroll/marketing-domain-connect")
   .HostingDeps;
@@ -14,7 +15,9 @@ const delivery = () => loadServer<Delivery>("job-delivery.ts");
 type Assist0 = typeof import("../assisted");
 export type JobView = NonNullable<Awaited<ReturnType<
   Delivery["jobView"]>>> & { assisted: ReturnType<
-  Assist0["assistedState"]> };
+  Assist0["assistedState"]> } & {
+  /** The checkout would take this job's payment now. */
+  payable?: boolean };
 
 /** The job's state for its page. */
 export async function jobOf(seat: Seat, client: string, job: string,
@@ -26,7 +29,9 @@ Promise<Result<JobView>> {
     lang);
   if (!v) return no("no-job", "there is no such job");
   const a = await loadServer<Assist0>("assisted.ts");
-  return yes({ ...v, assisted: a.assistedState(client, job) });
+  const payable = v.order && !v.paid
+    ? await payableNow(client, v.order, "awaiting-payment") : false;
+  return yes({ ...v, payable, assisted: a.assistedState(client, job) });
 }
 
 type Act = "saveHosting" | "askChange" | "approveFinal"

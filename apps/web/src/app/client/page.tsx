@@ -10,6 +10,8 @@ import { home as homeOf, orderNow, orders as ordersRoute, type Home,
 import { owedOrders } from "../../lib/home-waits";
 import { FigureLine, figureRow } from
   "../../components/client/figure-line";
+import { marketingClientLine } from "@payroll/contract";
+import { truthOf } from "../../server/data/order-truth";
 import { oneThing } from "../../components/client/one-thing";
 import { HomeHero } from "../../components/client/home-hero";
 import { HomeStatus } from "../../components/client/home-status";
@@ -55,12 +57,23 @@ export default async function ClientHome() {
   const os = await readApi<Orders>(ordersRoute, seat);
   // the API lists the newest order first
   const latest = os.ok ? os.value.orders[0] : null;
-  const owed = os.ok ? owedOrders(os.value.orders, pay) : [];
+  const truth = await truthOf(seat, seat.client,
+    os.ok ? os.value.orders : []);
+  const payable = (id: string) => truth.get(id)?.payable ?? false;
+  const owed = os.ok ? owedOrders(os.value.orders, pay, payable) : [];
+  const mine = latest ? truth.get(latest.id) : undefined;
+  const at = mine?.step;
+  const step = at ? { href: at.href, title: marketingClientLine(
+    at.line === "flow" ? `timeline.flow-${at.id}`
+      : `order.${at.line}.${at.id}`)[lang] } : null;
+  const waitingUs = !!latest && latest.state !== "paid" && !mine?.ended
+    && !payable(latest.id);
   const onTiles = waiting + owed.length + (docs ? 1 : 0);
   const one = onTiles === 1 && waiting === 1 ? await oneThing(seat) : null;
   const ps = await getTranslations("me.plan.orderState");
   const now = latest ? orderNow({ payment: latest.state, job: latest.job,
-    kinds: [latest.stage], paymentsOn: pay }) : null;
+    kinds: [latest.stage], paymentsOn: pay,
+    payable: payable(latest.id) }) : null;
   const ao = await getTranslations("app.orders");
   const ord = await getTranslations("me.tier.name");
   const stages = Object.fromEntries(["received", "in-progress",
@@ -80,7 +93,8 @@ export default async function ClientHome() {
       stages, open: ao("openJob"), emptyTitle: a("noOrderTitle"),
       emptyLead: a("noOrderLead"), emptyAction: tOrders("seePlan") }} />
     <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
-      owed={owed} one={one} client={seat.client} />
+      owed={owed} one={one} client={seat.client} step={step}
+      waitingUs={waitingUs} />
     <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
     <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
@@ -121,10 +135,10 @@ export default async function ClientHome() {
         title={t(pay ? "orders" : "ordersFree")} />
     </div>
     {timeline.ok ? [timeline.value, ...timeline.value.also ? [
-      timeline.value.also] : []].map(({ also: _, order: id, job, ...one }) =>
-      <OrderTimeline key={one.half ?? "one"} {...one} locale={locale}
-        places={{ client: seat.client, job: job ?? null, order: id }}
-        payWord={tOrders("pay")} />)
+      timeline.value.also] : []].map(({ also: _, order: id, job: _j,
+      ended: _e, ...one }) => <OrderTimeline key={one.half ?? "one"}
+        {...one} locale={locale} offer={truth.get(id ?? "")?.step
+          ?? undefined} payWord={tOrders("pay")} />)
       : <Refusal code={timeline.code} message={timeline.message} />}
   </div>;
 }

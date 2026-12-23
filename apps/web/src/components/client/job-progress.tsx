@@ -12,15 +12,22 @@ import { AutoRefresh } from "./auto-refresh";
  * The steps run down the page in a list, so the order reads the same
  * in English and in Arabic; the line between them flips with it. */
 export async function JobProgress({ rows, progress, paid, payHref,
-  paymentsOn = true, ended }: { rows: StageRow[]; progress: Progress;
+  paymentsOn = true, ended, noOrder = false }:
+  { rows: StageRow[]; progress: Progress;
     paid: boolean; payHref?: string | undefined;
     paymentsOn?: boolean | undefined;
     /** The job is over: nothing runs and no time is left. */
-    ended?: "delivered" | "closed" | undefined }) {
+    ended?: "delivered" | "closed" | undefined;
+    /** The job names no order: there is nothing to pay. */
+    noOrder?: boolean | undefined }) {
   const t = await getTranslations("me.jobProgress");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const held = (k: string) => appLine("app-client-job", k, lang);
-  const owed = !paid && paymentsOn;
+  // payments off, or nothing to pay: we have the order, no more
+  const idle = !paid && !ended && (!paymentsOn || noOrder);
+  const owed = !paid && paymentsOn && !idle;
+  const shown = idle ? rows.filter((r) => r.stage !== "paid")
+    .map((r) => ({ ...r, state: "next" as const })) : rows;
   const pt = await getTranslations("me.job.pay");
   const os = await getTranslations("me.plan.orderState");
   const ao = await getTranslations("app.orders");
@@ -39,14 +46,16 @@ export async function JobProgress({ rows, progress, paid, payHref,
   return <Card data-testid="progress">
     <CardHeader level={2} title={t("title")} />
     {running ? <AutoRefresh seconds={5} /> : null}
-    {over ? null : <Bar p={progress} t={t as never} unpaid={owed}
+    {idle ? <p className="app-t-label mb-4" data-testid="stage-note">
+      {appLine("app-home", "not-started", lang)}</p> : over ? null
+      : <Bar p={progress} t={t as never} unpaid={owed}
       held={progress.held && paid ? held("held-step") : null} />}
-    <ol className="m-0 list-none p-0">{rows.map((r, i) =>
+    <ol className="m-0 list-none p-0">{shown.map((r, i) =>
       <li key={r.stage} data-testid="stage" data-stage={r.stage}
         data-state={r.state}
         aria-current={r.state === "current" ? "step" : undefined}
         className="relative flex gap-3 pb-5 last:pb-0">
-        {i < rows.length - 1 ? <span aria-hidden className={cn(
+        {i < shown.length - 1 ? <span aria-hidden className={cn(
           "absolute start-3 top-6 -bottom-0 w-px -translate-x-1/2 "
           + "rtl:translate-x-1/2", r.state === "done"
           ? "bg-app-ink" : "bg-app-line-strong")} /> : null}

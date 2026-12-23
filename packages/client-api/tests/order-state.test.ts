@@ -25,7 +25,9 @@ const WALK: [string, OrderFacts, string, string, string | null][] = [
   ["refunded", { payment: "refunded", job: "J-a" },
     "refunded", "closed", null],
   ["payments off", { payment: "awaiting-payment", job: "J-a",
-    paymentsOn: false }, "in-progress", "in-progress", null],
+    paymentsOn: false }, "received", "received", null],
+  ["not payable yet", { payment: "awaiting-payment", job: "J-a",
+    payable: false }, "received", "received", null],
 ];
 
 describe("one state for an order", () => {

@@ -21,7 +21,7 @@ import { JobProgress } from "../src/components/client/job-progress";
 import { JobApproval } from "../src/components/client/job-cards";
 import { figureRow } from "../src/components/client/figure-line";
 import { bannerOf, owedOrders } from "../src/lib/home-waits";
-import { stepAction } from "../src/lib/step-action";
+import { stepOffer, type StepFacts } from "../src/lib/step-action";
 import { stepsToCome } from "../src/lib/order-timeline-view";
 import { DOT, day, range } from "../src/lib/format";
 import { clockOf } from "../src/lib/job-clock";
@@ -82,12 +82,15 @@ describe("2: what waits is named", () => {
 });
 
 describe("3: the client's step carries its action", () => {
-  const places = { client: "c1", job: "J1", order: "o1" };
+  const places: StepFacts = { client: "c1", job: "J1", order: "o1",
+    payable: true, briefReady: false, conceptsShown: false,
+    motionOpen: false, approveReady: true, socialShown: false,
+    ads: null };
   it("gives the client's steps a place and ours none", () => {
-    expect(stepAction("payment", places)).toBe("/checkout/c1?order=o1");
-    expect(stepAction("approve", places)).toBe("/client/job/J1");
-    expect(stepAction("website-build", places)).toBeNull();
-    expect(stepAction("social-make", places)).toBeNull();
+    expect(stepOffer("payment", places)).toBe("/checkout/c1?order=o1");
+    expect(stepOffer("approve", places)).toBe("/client/job/J1");
+    expect(stepOffer("website-build", places)).toBeNull();
+    expect(stepOffer("social-make", places)).toBeNull();
   });
   it("never offers a step past a payment still owed", () => {
     // planted: later pictures used to move the current step on

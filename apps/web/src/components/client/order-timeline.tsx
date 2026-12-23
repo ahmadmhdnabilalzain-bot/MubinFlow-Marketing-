@@ -16,8 +16,7 @@ import {
   groupTimeline, stepsToCome, type TimelineRow,
 } from "../../lib/order-timeline-view";
 import type { Service } from "../../lib/order-flows";
-import { isPayStep, stepAction, type StepPlaces }
-  from "../../lib/step-action";
+import { isPayStep } from "../../lib/step-action";
 
 /** The done rows shown before "Show all". */
 export const SHOWN_DONE = 5;
@@ -73,10 +72,11 @@ function doneStep(row: TimelineRow, i: number, locale: Locale): Step {
 
 /** The step in progress, marked "Now", and the steps after it. */
 function comingSteps(todo: ReturnType<typeof stepsToCome>,
-  locale: Locale, places?: StepPlaces, payWord?: string): Step[] {
+  locale: Locale, offer?: Offer, payWord?: string): Step[] {
   return todo.map((s, i) => ({ id: s.id,
-    ...(i === 0 && places ? { note: <Act step={s.id} places={places}
-      locale={locale} payWord={payWord} /> } : {}),
+    ...(i === 0 && offer?.href && offer.id === s.id ? { note: <Act
+      step={s.id} href={offer.href} locale={locale} payWord={payWord} />
+    } : {}),
     state: i === 0 ? "current" as const : "upcoming" as const,
     title: <span data-testid="timeline-next" data-step={s.id}
       className="flex flex-wrap items-center gap-2">
@@ -87,11 +87,11 @@ function comingSteps(todo: ReturnType<typeof stepsToCome>,
     </span> }));
 }
 
-/** The action of the client's own step; nothing for a step of ours. */
-function Act({ step, places, locale, payWord }: { step: string;
-  places: StepPlaces; locale: Locale; payWord?: string | undefined }) {
-  const href = stepAction(step, places);
-  if (!href) return null;
+/** The client's current step and the page that takes it now. */
+export type Offer = { id: string; href: string | null };
+
+function Act({ step, href, locale, payWord }: { step: string; href: string;
+  locale: Locale; payWord?: string | undefined }) {
   return <Link data-testid="step-action" href={href}
     className="app-t-label inline-flex min-h-11 items-center gap-1">
     {isPayStep(step) && payWord ? payWord
@@ -111,18 +111,18 @@ export type OrderTimelineProps = { entries: TimelineEntry[];
   passed?: readonly string[] | undefined;
   /** The half of a combined order this is. */
   half?: "logo" | "website" | undefined;
-  /** Where the client's own steps are taken. */
-  places?: StepPlaces | undefined;
+  /** The client's step that can be taken now. */
+  offer?: Offer | undefined;
   /** The words of the payment step's action. */
   payWord?: string | undefined };
 
-export function OrderTimeline({ entries, half, locale, places, payWord,
+export function OrderTimeline({ entries, half, locale, offer, payWord,
   ...flow }:
   OrderTimelineProps & { locale: Locale }) {
   const say = (id: string) => marketingClientLine(`timeline.${id}`)[locale];
   const done = groupTimeline(entries).map((r, i) =>
     doneStep(r, i, locale));
-  const todo = comingSteps(stepsToCome(entries, flow), locale, places,
+  const todo = comingSteps(stepsToCome(entries, flow), locale, offer,
     payWord);
   const older = done.slice(SHOWN_DONE);
   const labels = { doneLabel: say("done"), currentLabel: say("now") };

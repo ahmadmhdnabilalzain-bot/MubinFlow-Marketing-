@@ -8,6 +8,7 @@ import { Card } from "../ui/card";
 import { owedOrders, type OwedOrder } from "../../lib/home-waits";
 import { readApi } from "../../server/api-call";
 import { siteDocsOf } from "../../server/client-docs";
+import { truthOf } from "../../server/data/order-truth";
 import { paymentsOn } from "../../server/flags";
 import type { Seat } from "../../server/seat";
 import { docLine } from "./doc-words";
@@ -17,8 +18,11 @@ export type More = { owed: OwedOrder[]; docs: boolean };
 export async function moreWaiting(seat: Seat): Promise<More> {
   const r = await readApi<Orders>(ordersRoute, seat);
   const site = await siteDocsOf(seat, seat.client!);
+  const rows = r.ok ? r.value.orders : [];
+  const truth = await truthOf(seat, seat.client!, rows);
   return { docs: site?.canApprove === true,
-    owed: r.ok ? owedOrders(r.value.orders, paymentsOn()) : [] };
+    owed: owedOrders(rows, paymentsOn(),
+      (id) => truth.get(id)?.payable ?? false) };
 }
 
 const go = "mt-3 inline-flex min-h-11 items-center font-medium "

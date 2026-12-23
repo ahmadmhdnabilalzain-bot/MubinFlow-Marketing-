@@ -10,7 +10,8 @@ import {
   PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports, SupportBody,
   SupportFiled, SupportForm, SupportTopic,
 } from "./schemas";
-import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
+import type { ApiSeat, ClientApiPorts, HistoryRow, OrderRow, Res }
+  from "./ports";
 
 export type Out = { status: number; body: unknown };
 const out = (status: number, body: unknown): Out => ({ status, body });
@@ -92,8 +93,7 @@ async function ordersWith(p: ClientApiPorts, s: ApiSeat, c: string) {
 }
 
 async function rowOf(p: ClientApiPorts, s: ApiSeat, c: string,
-  o: { id: string; tier: string; state: string;
-    period: { start: string; end: string } },
+  o: OrderRow,
   job: { number: string; title: string; openedAt: string } | undefined) {
   const h: Res<HistoryRow[]> = job ? await p.history(s, c, job.number)
     : { ok: true, value: [] };
@@ -101,7 +101,9 @@ async function rowOf(p: ClientApiPorts, s: ApiSeat, c: string,
   return { row: { id: o.id, tier: o.tier, period: { start:
     o.period.start, end: o.period.end }, state: o.state,
   stage: orderNow({ payment: o.state, job: job?.number ?? null,
-    kinds: rows.map((x) => x.kind) }).stage,
+    kinds: o.ended ? [o.ended] : rows.map((x) => x.kind),
+    paymentsOn: o.paymentsOn ?? true,
+    payable: o.payable ?? true }).stage,
   job: job?.number ?? null },
   rows };
 }

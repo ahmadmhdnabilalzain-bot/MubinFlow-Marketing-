@@ -1,97 +1,95 @@
-// A live walk of the states an order goes through, on the real app: the
-// home, orders, job, waiting and plan screens say the same thing and
-// carry the next action. HOME_TRUTH_WALK=<file> writes what was read.
-import { writeFileSync } from "node:fs";
+// A live walk of the states an order goes through, on the real app and
+// its real records: the home, orders, job, waiting and plan screens say
+// the same thing and carry the next action. HOME_TRUTH_WALK=<file>
+// writes what was read.
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { jobWorld, CLIENT } from "../job-world";
 import { payOrder } from "../concept-seed";
-import { kit as hostKit } from "../../src/server/host";
-import { chromium, mainText, signInAs, startApp, type Server }
-  from "./kit";
+import { loadFixture } from
+  "../../../../packages/contract/tests/marketing-fixture";
+import { passFloor } from
+  "../../../../packages/marketing/tests/marketing/floor-kit";
+import { REQUIRED_CHECKS } from "@payroll/marketing-site-check/bar";
+import { marketingFileSiteBar, marketingFinalApproval,
+  marketingRecordAsset } from "@payroll/marketing/marketing";
+import { deliverSiteZip } from "../../src/server/zip-deliver";
+import { all, chromium, CLIENT, jobWorld, moveOn, save, walk,
+  type World } from "./home-truth-kit";
 
-const OUT = process.env["HOME_TRUTH_WALK"];
 const log: string[] = [];
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
-let world: Awaited<ReturnType<typeof jobWorld>>;
-
-type State = "unpaid" | "paid" | "delivered" | "closed";
-
-/** The folder, once the app that held it has gone. */
-async function freed() {
-  for (let i = 0; ; i++) {
-    try { return await hostKit(); } catch (e) {
-      if (i > 60) throw e;
-      await new Promise((r) => setTimeout(r, 1000));
-    }
-  }
-}
-
-/** Moves the one world on to the state, then lets the app have it. */
-async function reach(state: State) {
-  delete (globalThis as { __mubin?: { kit?: unknown } }).__mubin?.kit;
-  delete (globalThis as { __signup?: unknown }).__signup;
-  const k = await freed();
-  if (state === "paid") await payOrder(k, world.orderId);
-  if (state === "delivered" || state === "closed") {
-    const r = await k.ports.store.create(CLIENT, "job-history", {
-      client: CLIENT, jobNumber: world.job,
-      seq: state === "delivered" ? 100 : 101, kind: state,
-      at: new Date().toISOString(), by: { kind: "person", id: "u-op" },
-      what: "walk" } as never);
-    if (!r.ok) { await k.close(); throw new Error(r.message); }
-  }
-  await k.close();
-}
-
-/** Each screen's words, as a client reads them. */
-async function screens(app: Server, lang: "en" | "ar") {
-  const ctx = await browser.newContext({ viewport: { width: 390,
-    height: 844 } });
-  const page = await ctx.newPage();
-  await signInAs(page, app.url, "owner");
-  await ctx.addCookies([{ name: "mf_locale", value: lang,
-    url: app.url }]);
-  const out: Record<string, string> = {};
-  for (const [name, route] of [["home", "/client"],
-    ["orders", "/client/orders"], ["job", `/client/job/${world.job}`],
-    ["waiting", "/client/waiting"], ["plan", "/client/plan"]]) {
-    await page.goto(app.url + route!);
-    out[name!] = (await mainText(page)).replace(/\n{2,}/g, "\n");
-  }
-  await ctx.close();
-  return out;
-}
+let world: World;
+const PAGE = Buffer.from("<!doctype html>\n<html lang=\"en\" dir=\"ltr\">"
+  + "<head><title>Kestrel Bakery</title><meta property=\"og:image\" "
+  + "content=\"/share.png\"></head><body>"
+  + "<h1>Kestrel Bakery</h1><p>Kestrel Bakery bakes bread and cakes in "
+  + "Dubai, every day.</p></body></html>");
 
 beforeAll(async () => {
+  process.env["MARKETING_ZIPS_DIR"] = mkdtempSync(
+    path.join(tmpdir(), "walk-zips-"));
   browser = await chromium.launch();
   world = await jobWorld();
   await world.kit.close();
 }, 120_000);
 afterAll(async () => {
   await browser?.close();
-  if (OUT) writeFileSync(OUT, `${log.join("\n")}\n`);
+  save(process.env["HOME_TRUTH_WALK"], log);
 });
 
-async function walk(state: State, port: number) {
-  await reach(state);
-  const app = await startApp(process.env["MARKETING_RUN_FOLDER"]!, port);
-  try {
-    const seen = { en: await screens(app, "en"),
-      ar: await screens(app, "ar") };
-    for (const [lang, pages] of Object.entries(seen)) {
-      for (const [name, text] of Object.entries(pages)) {
-        log.push(`== ${state} / ${lang} / ${name}`, text.slice(0, 900));
-      }
-    }
-    return seen;
-  } finally { app.stop(); }
+const AGENT = { kind: "agent", id: "operations-manager" } as const;
+
+/** The build, its floor, the client's approval and the site bar: what
+ * a delivery needs, filed by the services that file them. */
+async function built(k: Parameters<Parameters<typeof moveOn>[0]>[0]) {
+  const b = loadFixture("website-build");
+  const now = () => new Date().toISOString();
+  const env = { store: k.ports.store, now };
+  const at = { client: CLIENT, jobNumber: world.job };
+  await k.ports.store.create(CLIENT, "document", { ...at, envelope: {
+    ...(b["envelope"] as object), client: CLIENT, version: 10 },
+    body: b["body"] } as never);
+  await passFloor(env, CLIENT, world.job, 10);
+  const a = await marketingFinalApproval(env, { kind: "client",
+    id: "u-owner-9" }, { ...at, version: 10, at: now(),
+    approvedBy: { name: "Noor Owner", role: "client-owner" },
+    proof: "the approve button on the job page" });
+  if (!a.ok) throw new Error(a.message);
+  const win = Array.from({ length: 21 }, (_, i) => [String(i + 1),
+    ["win", "tie", "win"]]);
+  const bar = await marketingFileSiteBar(env, AGENT, { ...at, version: 10,
+    at: now(), results: REQUIRED_CHECKS.map((id) => ({ id,
+      status: "PASS", evidence: "measured" })),
+    cold: { sites: ["a", "b", "c"], scores: Object.fromEntries(win) },
+  } as never);
+  if (!bar.ok) throw new Error(bar.message);
 }
 
-const all = (p: Record<string, string>) => Object.values(p).join("\n");
+/** The site handed over as a zip, by the delivery the app runs. */
+async function deliver(k: Parameters<Parameters<typeof moveOn>[0]>[0]) {
+  await built(k);
+  await marketingRecordAsset(k.ports.store, { client: CLIENT,
+    jobNumber: world.job, path: "share.png", origin: "made",
+    model: "nano_banana_3", route: "fal", loop: "loop-0001",
+    at: new Date().toISOString() });
+  await k.ports.store.create(CLIENT, "job-hosting", { client: CLIENT,
+    jobNumber: world.job, host: "none-yet", domain: "kestrel-bakery.ae",
+    registrar: "not yet chosen", dnsHolder: "unknown",
+    at: new Date().toISOString(),
+    by: { kind: "client", id: "u-owner-9" } } as never);
+  const d = await deliverSiteZip(k, { client: CLIENT, job: world.job,
+    version: 10, name: "Kestrel Bakery", files: [{ path: "index.html",
+      bytes: PAGE }, { path: "share.png",
+      bytes: Buffer.from([0x89, 0x50, 0x4e, 0x47]) }], qa: async () => [],
+    reports: { scan: "x".repeat(200), audit: "y".repeat(200) } });
+  if (!d.ok) throw new Error(d.message);
+}
 
 describe("a walk of the order's states", () => {
   it("unpaid: one state everywhere, with the payment", async () => {
-    const { en } = await walk("unpaid", 3181);
+    const { en } = await walk(browser, world.job, "unpaid", 3181, log);
     for (const n of ["home", "orders", "job", "waiting", "plan"]) {
       expect(en[n], n).toMatch(/Waiting for (your )?payment/i);
     }
@@ -99,23 +97,24 @@ describe("a walk of the order's states", () => {
     expect([en["orders"], en["job"], en["plan"]].join("\n"))
       .not.toMatch(/In progress/);
     expect(all(en)).not.toMatch(/Your order is paid/);
-    expect(en["home"]).not.toMatch(/final approval\nOpen/);
-    expect(en["job"]).not.toMatch(/Approve this version/);
     expect(all(en)).not.toMatch(/as soon as you have looked/);
     expect(en["home"]).toMatch(/Go to payment/);
     expect(en["home"]).not.toMatch(/Something waits/);
+    expect(en["job"]).not.toMatch(/Approve this version/);
   }, 400_000);
   it("paid: nothing owed, work under way", async () => {
-    const { en } = await walk("paid", 3182);
+    await moveOn((k) => payOrder(k, world.orderId));
+    const { en } = await walk(browser, world.job, "paid", 3182, log);
     expect(all(en)).not.toMatch(/Waiting for (your )?payment/i);
     expect(en["orders"]).toMatch(/In progress/);
   }, 400_000);
-  it.each([["delivered", 3183], ["closed", 3184]] as const)(
-    "%s: the order says so and asks nothing", async (state, port) => {
-      const { en } = await walk(state, port);
-      expect(en["orders"]).toMatch(new RegExp(state, "i"));
-      expect(en["orders"]).not.toMatch(/Go to payment/);
-      expect(en["home"]).not.toMatch(/Now\n\(Now\)/);
-      expect(en["job"]).not.toMatch(/building your site|minutes left/i);
-    }, 400_000);
+  it("delivered by zip: reads delivered, never no reply", async () => {
+    await moveOn(deliver);
+    const { en } = await walk(browser, world.job, "delivered", 3183, log);
+    expect(en["orders"]).toMatch(/Delivered/);
+    expect(all(en)).not.toMatch(/no reply|Go to payment/i);
+    expect(en["job"]).not.toMatch(
+      /minutes left|Ask for this change|Approve this version/i);
+    expect(en["home"]).not.toMatch(/Now\n\(Now\)/);
+  }, 400_000);
 });

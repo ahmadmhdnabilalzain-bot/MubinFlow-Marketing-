@@ -10,8 +10,14 @@
  "lines": {
   "app-home": {
    "figure": [
-    "Now {actual} · target {low} to {high} · since ",
-    "{date}"
+    "Now {actual} per 30 days · target {low} to ",
+    "{high} · plan since {date}"
+   ],
+   "figure-never": [
+    "No daily figure is read for this one."
+   ],
+   "not-started": [
+    "We have your order. We have not started yet."
    ],
    "figure-none": [
     "We measure since {date}. No value yet."

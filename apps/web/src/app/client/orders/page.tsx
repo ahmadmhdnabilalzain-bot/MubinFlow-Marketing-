@@ -14,6 +14,8 @@ import { moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aed, day, range } from "../../../lib/format";
+import { truthOf } from "../../../server/data/order-truth";
+import { marketingClientLine } from "@payroll/contract";
 import { paymentsOn } from "../../../server/flags";
 import { appLine } from "../../../lib/app-lines";
 import { pageTitle } from "../../../lib/page-title";
@@ -54,6 +56,8 @@ export default async function Orders() {
     const priced = r.value.orders.find((o) => o.id === l.id);
     return priced ? [{ ...priced, stage: l.stage, job: l.job }] : [];
   });
+  const truth = await truthOf(seat, seat.client, orders);
+  const lang = locale === "ar" ? "ar" : "en";
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="app-rise">
     <h1 className="app-t-h1">{t(pay ? "title" : "titleFree")}</h1>
@@ -70,9 +74,11 @@ export default async function Orders() {
         <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
       </Button></Empty> : <ul aria-label={a("listLabel")}
       className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
-      {orders.map((o) => ({ o, now: orderNow({ payment: o.state,
-        job: o.job, kinds: [o.stage], paymentsOn: pay }) })).map(
-        ({ o, now }) => <li key={o.id} className="flex">
+      {orders.map((o) => ({ o, t: truth.get(o.id) })).map(({ o, t: k }) => ({
+        o, k, now: orderNow({ payment: o.state, job: o.job,
+          kinds: [k?.ended ?? o.stage], paymentsOn: pay,
+          payable: k?.payable ?? false }) })).map(
+        ({ o, k, now }) => <li key={o.id} className="flex">
         <Card data-testid="order"
           className="flex w-full flex-col gap-3">
           <div className="flex items-start justify-between gap-3">
@@ -89,7 +95,7 @@ export default async function Orders() {
               {now.code in OWED ? s(OWED[now.code as keyof typeof OWED])
                 : a(`stage.${now.stage}` as never)}</Status>
           </div>
-          {o.stage === "closed" ? <p className="app-t-small m-0"
+          {(k?.ended ?? o.stage) === "closed" ? <p className="app-t-small m-0"
             data-testid="order-closed-new">{a("closedNew")}</p> : null}
           {pay && now.next !== "pay" ? <p className="m-0">
             <Badge tone={PAY[o.state] ?? "neutral"}>
@@ -98,6 +104,12 @@ export default async function Orders() {
             <summary className={"app-focus flex min-h-11 cursor-pointer "
               + "items-center app-t-label"}>{t("open")}</summary>
             <PricedLines s={o} /></details> : null}
+          {k?.step?.href && now.next !== "pay" ? <Button asChild
+            data-testid="order-step"><Link href={k.step.href}>
+              {marketingClientLine(k.step.line === "flow"
+                ? `timeline.flow-${k.step.id}`
+                : `order.${k.step.line}.${k.step.id}`)[lang]}</Link>
+          </Button> : null}
           {now.next === "pay" ? <Button asChild>
             <Link href={`/checkout/${seat.client}?order=${o.id}`}>
               {t("pay")}</Link>

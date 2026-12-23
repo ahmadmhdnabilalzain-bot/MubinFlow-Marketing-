@@ -27,7 +27,8 @@ export async function JobPay({ v, client }: P) {
     {v.paid ? null : <>
       <p className="app-t-body">{v.order ? t("pay.ask")
         : t("pay.noOrder")}</p>
-      {v.order ? <Button asChild className="mt-3 w-full sm:w-auto">
+      {v.order && v.payable !== false ? <Button asChild
+        className="mt-3 w-full sm:w-auto">
         <Link data-testid="pay-link"
           href={`/checkout/${client}?order=${v.order}`}>
           {t("pay.link")}</Link></Button> : null}</>}
@@ -72,8 +73,9 @@ export async function JobChanges({ v, job, typed }:
               ? t("changes.done") : t("changes.open")}</Badge></div>
           <p className="app-t-body mt-1" dir="auto">{x.request}</p>
         </li>)}</ul>}
-    {left === 0 ? <p className="app-t-label mt-4" data-testid="rounds-used">
-      {a("roundsUsedUp")}</p> : <form action={askChange}
+    {v.ended ? null : left === 0 ? <p className="app-t-label mt-4"
+      data-testid="rounds-used">{a("roundsUsedUp")}</p>
+      : <form action={askChange}
       key={typed?.request ?? ""} className="mt-4 grid gap-3">
       <Hidden job={job} />
       <WordGuard kind="chat">
@@ -95,8 +97,8 @@ export async function JobApproval({ v, job }: P) {
   const stale = Boolean(v.approval && v.shown
     && v.approval.fingerprint !== v.shown);
   const done = v.approval && !stale;
-  // nothing is built yet: there is nothing to approve or check
-  if (!v.approval && v.built === 0) return null;
+  // nothing is built yet, or the job is over: nothing to approve
+  if (!v.approval && (v.built === 0 || v.ended)) return null;
   return <Card data-testid="approval">
     <CardHeader level={2} title={t("approve.title")}
       {...(done ? {} : { hint: a(stale ? "approveAgain"
@@ -105,7 +107,7 @@ export async function JobApproval({ v, job }: P) {
       "app-t-body flex items-center gap-2 font-medium"}>
       <CheckCircle2 size={18} aria-hidden className="text-app-ok" />
       {t("approve.done", { v: v.approval.version })}</p>
-      : <form action={approveFinal}><Hidden job={job} />
+      : v.ended ? null : <form action={approveFinal}><Hidden job={job} />
         <input type="hidden" name="shown" value={v.shown ?? ""} />
         <Submit className="w-full sm:w-auto">{t("approve.button")}</Submit>
       </form>}
