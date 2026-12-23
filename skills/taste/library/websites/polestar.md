@@ -146,8 +146,9 @@ still, model and figures low left (about 15 s on screen); "The SUV that
 drives like a sports car" on black with a wheel spinning out of the
 dark; a sunset road film (front, rear, wheel); an offer on black; a side
 render with a "Body / Wheels" box, "Gallery" and "360"; then a grey
-chapter where a top view of the roof rises as one scrolls, with a thin
-leader line and a caption.
+chapter where a top view of the roof rises as one scrolls, with four
+captions (front wing, glass roof, flat floor, rear wing) on thin leader
+lines, alternating sides.
 
 **Polestar 4 coupe page.** A grey hold (about 3 s of loading), then film:
 a whip blur across the sea, a front view on a mountain road, a long view
@@ -179,9 +180,9 @@ and self-drawing shots on contest and concept pages are films. The "360"
 button on the Polestar 3 page blanks the stage for about 0.2 s, fades in the
 car on a slab by the sea, dims it for about 2 s under arrows and "Drag to
 rotate", then lets a round "< >" handle turn it: side to rear three-quarter
-in about 0.5 s. A swatch inside it (Snow to Midnight) blanks the stage about
-0.6 s, shows a side view, then returns to the dragged angle. The turn is a
-set of rendered pictures.
+in about 0.5 s and stays where it is let go. A swatch inside it (Snow to
+Midnight) blanks the stage about 0.6 s, shows a side view, then returns to
+the dragged angle. The turn is a set of rendered pictures.
 
 ## 5. Materials, light, effects
 
@@ -234,7 +235,8 @@ about 0.4 s while the page dims; an "x" top right; large rows with
 chevrons in the lower half (Polestar 2, 3, 4; Pre-owned, Shopping tools,
 Ownership, More; location and account icons). A tapped row goes pale blue,
 the others grey, and a second sheet slides in (title, Discover, Test
-drive, Offers, shop cars, Configure, a back arrow low left).
+drive, Offers, shop cars, Configure, a back arrow low left). The "x"
+slides the sheet out to the right in about 0.3 s.
 Model pages add a tab strip (name, Performance, Interior, Infotainment,
 Safety, Tech specs; an underline on the open one) with "Test drive" and
 "Buy". Tablet: mark and a menu button.
@@ -271,8 +273,9 @@ right. Concept cards do not zoom their picture on hover.
 ## 12. Play
 
 Body, cladding and wheel pickers, gallery and 360 buttons, day and night
-cabin; configuring: motor, colour, wheels (the render zooms to the wheel
-while the wheel list is in view), interior, three packs with "Read
+cabin; configuring: motor, colour, wheels (the render cross-fades to a
+wheel close-up in about 0.2 s while the wheel list is in view, and back
+at the upgrades), interior, three packs with "Read
 more", price and delivery, "Ask a question", "Continue"; test drive:
 model, address with a map of retailers (pins and cluster counts draw
 about 2 s after a model is chosen), date, contact details; FAQ rows.
@@ -329,6 +332,10 @@ cut-out; large "400 V" and "Up to 200 kW" over hairlines; swipe photos;
 a top-down render with "Body / Cladding" tabs and square swatches; a
 tall cabin film with a "Day / Night" switch and a pause ring; rear seat
 film; a close shot of the lit dial. A round question button low right.
+The Polestar 3 page keeps the offer words and two outline buttons over
+its hero film: cuts about 3 s apart, the pause ring drawing each shot's
+progress.
+
 Tablet (home): the black offer strip and menu button, the hero loop full
 width, model cards stacked with words left and render right, the three
 large rows, the promise photograph, "Charging", footer in three
@@ -387,9 +394,20 @@ menu panel, text rows that roll on hover, a pause control on film.
 
 ## Second look
 
-2026-12-23, by a later worker who opened every sheet of the walks and of
-the return recordings: desktop 257 of 257 sheets, phone 47 of 47 sheets,
-tablet 7 of 7 sheets.
+2026-12-23, by a later worker who opened every sheet of every kept
+recording, at one picture a second or finer:
+
+- -153045 desktop walk: 74 of 74 sheets
+- -153054 phone walk: 12 of 12 sheets
+- -172920 later desktop walk: 66 of 66 sheets
+- -173413 tablet: 8 of 8 sheets
+- -212213 contest and concept cars: 26 of 26 sheets
+- -212555 360 viewer: 25 of 25 sheets
+- -212851 phone menu: 12 of 12 sheets
+- -215901 contest years: 59 of 59 sheets
+- -220646 Formula 2030: 50 of 50 sheets
+- -221117 concept cars and articles: 34 of 34 sheets
+- -221422 phone, winners and Formula 2030: 25 of 25 sheets
 
 Corrected: the hero loop's shot lengths; the menu timings; the About,
 charging, legal and not-found pages; the phone and tablet, which were
