@@ -15,6 +15,8 @@ import {
   type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
 import { livePayOnly } from "@payroll/marketing-pay-stripe";
+// one switch for the host and the web server
+import { paymentsOn } from "../../../apps/web/src/server/flags";
 import type { ProdHost } from "./build";
 import { adsFormGate } from "./ads-checkout";
 
@@ -24,14 +26,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 export type SignupOptions = { supplier?: Supplier; textsDir?: string;
   now?: () => Date; payHook?: string; pricesFile?: string;
   paymentsOn?: () => boolean };
-
-/** MARKETING_PAYMENTS (LEDGER 4qq): off in production unless "1", on
- * elsewhere unless "0": the same rule as the application's switch. */
-const paymentsOn = () => {
-  const v = process.env["MARKETING_PAYMENTS"];
-  return v === "1" ? true : v === "0" ? false
-    : process.env["NODE_ENV"] !== "production";
-};
 
 /** The sign-up world over a host. */
 export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
@@ -52,7 +46,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     supplier, texts, now, studyFee, prices,
     briefConfirmed: storeBriefConfirmed(h.ports.store),
     ...adsFormGate(h),
-    paymentsOn: o.paymentsOn ?? paymentsOn,
+    paymentsOn: o.paymentsOn ?? (() => paymentsOn()),
     tiers: storeTiers(h.ports.store, now) });
   // LEDGER 4rp: the verified payment puts a unit that starts the order
   // at once, so the concept run waits for no tick and no person

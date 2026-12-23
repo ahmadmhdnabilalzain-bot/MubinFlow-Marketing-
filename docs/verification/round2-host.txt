@@ -21,3 +21,22 @@ dueFils":295821,"paidFils":295321}]}
 6 takers of a left lock, 6 processes, 5 rounds: [1,1,1,1,1]
 7 ids in one burst, distinct: 20000
 9 push to this machine: failed
+
+Start-up with payments on, the real command on PostgreSQL 16,
+NODE_ENV=production, stand-in key values:
+migrate: exit 0
+a Stripe off: exit 2
+Payments are on and no payment keys are set: set the payment keys, or switch MAR
+KETING_PAYMENTS off. Missing: vendors.stripe.on is off in MARKETING_HOST_CONFIG.
+b sign-up scripted, Stripe off: exit 2
+Payments are on and no payment keys are set: set the payment keys, or switch MAR
+KETING_PAYMENTS off. Missing: vendors.stripe.on is off in MARKETING_HOST_CONFIG.
+c key variable unset: exit 2
+Payments are on and no payment keys are set: set the payment keys, or switch MAR
+KETING_PAYMENTS off. Missing: STRIPE_KEY is not set.
+d hook variable unset: exit 2
+Payments are on and no payment keys are set: set the payment keys, or switch MAR
+KETING_PAYMENTS off. Missing: STRIPE_HOOK is not set.
+e correct set-up (124 = still running when stopped): exit 124
+worker up; health on :39217
+stand-in values printed: 0
