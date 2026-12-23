@@ -9,6 +9,8 @@ import type { MarketingLookRow, MarketingTechnique } from "./types";
 export type MarketingLookRenderer = {
   draw: (timeS: number, v: MarketingLookSettings,
     pointer?: [number, number]) => void;
+  /** Frees the program and buffer; the renderer is then spent. */
+  dispose: () => void;
 };
 
 function compile(gl: WebGL2RenderingContext, type: number,
@@ -59,5 +61,9 @@ export function marketingLookRenderer(gl: WebGL2RenderingContext,
     gl.uniform2f(u("u_res"), cv.width, cv.height);
     gl.uniform1f(u("u_a"), marketingLookAngle(timeS, k.speed));
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }, dispose() {
+    gl.useProgram(null);
+    gl.getAttachedShaders(prog)?.forEach((s) => gl.deleteShader(s));
+    gl.deleteBuffer(buf); gl.deleteProgram(prog);
   } };
 }

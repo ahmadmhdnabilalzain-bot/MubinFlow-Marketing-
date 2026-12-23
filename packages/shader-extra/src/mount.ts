@@ -36,15 +36,26 @@ export function extraMountShader(canvas: HTMLCanvasElement, id: string,
     reason: choice.reason as string | null, frames: 0 };
   let raf = 0, stopped = false;
   const budget = new FrameBudget(opts.budget);
-  if (!gl || choice.reason === "no-webgl") {
+  const gradient = (): void => {
     canvas.style.background = cssGradient(def.colours);
     state.mode = "gradient";
+  };
+  const flat = (): MarketingMounted => {
+    gradient();
     return { get mode() { return state.mode; },
       get reason() { return state.reason; }, frames: 0,
       update: () => undefined, stop: () => undefined,
       dispose: () => undefined };
-  }
-  const r = extraRenderer(gl, def);
+  };
+  if (!gl || choice.reason === "no-webgl") return flat();
+  let r: ReturnType<typeof extraRenderer>;
+  try { r = extraRenderer(gl, def); }
+  catch { state.reason = "shader-failed"; return flat(); }
+  const lost = (e: Event): void => {
+    e.preventDefault(); stopped = true; cancelAnimationFrame(raf);
+    state.reason = "context-lost"; gradient();
+  };
+  canvas.addEventListener("webglcontextlost", lost);
   const paint = (t: number): void => {
     size(canvas, Number(s["maxDpr"]));
     r.draw(t, s);
@@ -79,6 +90,10 @@ export function extraMountShader(canvas: HTMLCanvasElement, id: string,
       if (state.mode === "still") still(); },
     stop() { stopped = true; cancelAnimationFrame(raf);
       document.removeEventListener("visibilitychange", onVisible); },
-    dispose() { this.stop(); r.dispose(); },
+    dispose() {
+      this.stop();
+      canvas.removeEventListener("webglcontextlost", lost);
+      r.dispose();
+    },
   };
 }
