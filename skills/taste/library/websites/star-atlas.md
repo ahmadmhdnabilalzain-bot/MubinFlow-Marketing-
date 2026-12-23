@@ -182,9 +182,9 @@ has no page changes; chapters join through empty rings.
 
 System cursor only. Economy figures count up when they come into view: first
 seen at about a fifth of their value, final about 2.4 s later (83.2 to
-85.6 s on 055). Closing the sign-up card removes it at once. Pressing a character's "+" (tablet)
-fades the other two, rings the circle twice in orange and writes the
-faction's name and one line under the figure.
+85.6 s on 055). Closing the sign-up card removes it at once. Pressing a
+character's "+" (tablet) fades the other two, rings the circle twice in
+orange and writes the faction's name and one line under the figure.
 
 ## 12. Play
 
