@@ -275,3 +275,13 @@ and a fade, and put a buy button on every screen.
   parallax, keep prices and contact in one tap, and hold weight under 8 MB
   [judgment].
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. No wrong
+statement found in what was checked: the first desktop walk at about one
+picture every six to seven seconds, two of three sheets, no close-ups and the
+phone recording not read. Loader, dive, room and hover timings stand on the
+first reader's word. This is the thinnest check of these lanes' studies and
+should be done again in full.
+
+Unseen: everything the first reader lists as not visited.

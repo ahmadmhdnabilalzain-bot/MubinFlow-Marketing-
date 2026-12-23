@@ -3067,7 +3067,7 @@
   ]},
   {"file":
    "cartier-le-choeur-des-pierres.md",
-   "hash":"4dfd76cc0b",
+   "hash":"655dae7cdf",
    "tags":[
    "colour","stone","stones","chooser","chapters","necklace","page",
    "paper"
@@ -3093,11 +3093,12 @@
    [197,2,"18. Speed"],
    [203,2,"19. The owner's words"],
    [211,2,"20. Why it feels expensive"],
-   [222,2,"21. For our agents"]
+   [222,2,"21. For our agents"],
+   [241,2,"Second look"]
   ]},
   {"file":
    "cartier-watches-and-wonders.md",
-   "hash":"095c491bd2",
+   "hash":"a2409c34be",
    "tags":[
    "rooms","pages","watches","item","black","light","sound","film"
   ],"sections":[
@@ -3122,7 +3123,8 @@
    [228,2,"18. Speed"],
    [235,2,"19. The owner's words"],
    [244,2,"20. Why it feels expensive"],
-   [257,2,"21. For our agents"]
+   [257,2,"21. For our agents"],
+   [279,2,"Second look"]
   ]},
   {"file":
    "casa-momo.md",
@@ -3385,9 +3387,9 @@
   ]},
   {"file":
    "forge-automotive.md",
-   "hash":"fb681e2f7e",
+   "hash":"01b171fb24",
    "tags":[
-   "builds","word","page","photo","scroll","stock","menu","phone"
+   "word","builds","page","photo","menu","scroll","stock","phone"
   ],"sections":[
    [1,1,"Forge Automotive"],
    [16,2,"1. Page list"],
@@ -3410,7 +3412,8 @@
    [167,2,"18. Speed"],
    [172,2,"19. The owner's words"],
    [181,2,"20. Why it feels expensive"],
-   [188,2,"21. For our agents"]
+   [188,2,"21. For our agents"],
+   [201,2,"Second look"]
   ]},
   {"file":
    "good-meat.md",
@@ -3849,9 +3852,9 @@
   ]},
   {"file":
    "lightship.md",
-   "hash":"2eb0e2abb2",
+   "hash":"afa022ec1d",
    "tags":[
-   "pages","card","product","film","black","render","inquire","opened"
+   "pages","card","product","film","black","render","inquire","phone"
   ],"sections":[
    [1,1,"Lightship"],
    [15,2,"1. Page list"],
@@ -3874,7 +3877,8 @@
    [181,2,"18. Speed"],
    [186,2,"19. The owner's words"],
    [194,2,"20. Why it feels expensive"],
-   [202,2,"21. For our agents"]
+   [202,2,"21. For our agents"],
+   [216,2,"Second look"]
   ]},
   {"file":
    "likuid-studio.md",
@@ -4029,7 +4033,7 @@
   ]},
   {"file":
    "on-energy.md",
-   "hash":"510cbffd20",
+   "hash":"bae86c16b5",
    "tags":[
    "yellow","black","page","film","card","product","models","line"
   ],"sections":[
@@ -4054,7 +4058,8 @@
    [232,2,"18. Speed"],
    [241,2,"19. The owner's words"],
    [251,2,"20. Why it feels expensive"],
-   [262,2,"21. For our agents"]
+   [262,2,"21. For our agents"],
+   [285,2,"Second look"]
   ]},
   {"file":
    "one-grain.md",
@@ -4073,9 +4078,9 @@
   ]},
   {"file":
    "pebble.md",
-   "hash":"4a685abc62",
+   "hash":"e7566899e0",
    "tags":[
-   "pages","film","order","button","cards","headline","product","word"
+   "pages","film","order","button","cards","phone","word","headline"
   ],"sections":[
    [1,1,"Pebble"],
    [15,2,"1. Page list"],
@@ -4098,7 +4103,8 @@
    [158,2,"18. Speed"],
    [163,2,"19. The owner's words"],
    [170,2,"20. Why it feels expensive"],
-   [177,2,"21. For our agents"]
+   [177,2,"21. For our agents"],
+   [188,2,"Second look"]
   ]},
   {"file":
    "pendereckis-garden.md",
@@ -4132,32 +4138,33 @@
   ]},
   {"file":
    "polestar.md",
-   "hash":"e0b208b2ef",
+   "hash":"dd660030ce",
    "tags":[
-   "model","pages","film","grey","offers","black","cars","buttons"
+   "model","pages","film","grey","offers","black","buttons","cars"
   ],"sections":[
    [1,1,"Polestar"],
    [15,2,"1. Page list"],
    [23,2,"2. Arrival"],
-   [32,2,"3. Shot list"],
-   [59,2,"4. Models and scenes"],
-   [64,2,"5. Materials, light, effects"],
-   [70,2,"6. Colour and theme"],
-   [77,2,"7. Type"],
-   [85,2,"8. Layout"],
-   [90,2,"9. Menu and moving about"],
-   [100,2,"10. Page changes"],
-   [105,2,"11. Buttons, links, cursor"],
-   [118,2,"12. Play"],
-   [126,2,"13. Pictures and film"],
-   [131,2,"14. Sound"],
-   [135,2,"15. Words"],
-   [140,2,"16. How it sells"],
-   [147,2,"17. Phone"],
-   [154,2,"18. Speed"],
-   [159,2,"19. The owner's words"],
-   [165,2,"20. Why it feels expensive"],
-   [172,2,"21. For our agents"]
+   [33,2,"3. Shot list"],
+   [60,2,"4. Models and scenes"],
+   [65,2,"5. Materials, light, effects"],
+   [71,2,"6. Colour and theme"],
+   [78,2,"7. Type"],
+   [86,2,"8. Layout"],
+   [91,2,"9. Menu and moving about"],
+   [101,2,"10. Page changes"],
+   [106,2,"11. Buttons, links, cursor"],
+   [119,2,"12. Play"],
+   [127,2,"13. Pictures and film"],
+   [132,2,"14. Sound"],
+   [136,2,"15. Words"],
+   [141,2,"16. How it sells"],
+   [148,2,"17. Phone"],
+   [155,2,"18. Speed"],
+   [160,2,"19. The owner's words"],
+   [166,2,"20. Why it feels expensive"],
+   [173,2,"21. For our agents"],
+   [183,2,"Second look"]
   ]},
   {"file":
    "rasa-mantle.md",

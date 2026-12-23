@@ -281,3 +281,10 @@ and a spinning model that explains nothing.
   or three stills, four true facts, one quote, form in one tap, text of
   16 px or more, phone layout that keeps the product large.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. Spot check
+only: the opening recording and two of three sheets of the main walk, at about
+one picture every two seconds; no close-ups, phone and page recordings not
+read. Nothing wrong was seen in that part. This study has not had its second
+look in full.

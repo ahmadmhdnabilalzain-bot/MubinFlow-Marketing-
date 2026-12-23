@@ -13558,6 +13558,45 @@
      "segment": "studies"
     }
    }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/cartier-le-choeur-de",
+    "s-pierres.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/cartier-watches-and-",
+    "wonders.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/on-energy.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }

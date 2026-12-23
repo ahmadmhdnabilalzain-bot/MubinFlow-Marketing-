@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2798,
-   "bytes": 14992623
+   "files": 2801,
+   "bytes": 15031272
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 98,
-   "bytes": 344711
+   "files": 95,
+   "bytes": 307366
   },
   "logo-and-identity/taste": {
    "files": 148,
@@ -42480,16 +42480,16 @@
       "cartier-le-choeur-des-pierres.md": [
        "Cartier, Le Choeur des Pierres",
        "chapters; high-jewellery clients and press",
-       "0aefd041b0603866",
-       "taste",
-       10814
+       "5fa5beca0d8f500e",
+       "studies",
+       11297
       ],
       "cartier-watches-and-wonders.md": [
        "Cartier at Watches and Wonders",
        "novelties; buyers, collectors, press",
-       "0523fe2dc8f5cf71",
-       "taste",
-       13362
+       "395a63207d4ba189",
+       "studies",
+       13845
       ],
       "casa-momo.md": [
        "Casa Momo",
@@ -42809,9 +42809,9 @@
       "on-energy.md": [
        "ON.energy",
        "units for AI data centres",
-       "d4b2160ba14b496a",
-       "taste",
-       13169
+       "147d7925795e20af",
+       "studies",
+       13507
       ],
       "one-grain.md": [
        "One Grain",
