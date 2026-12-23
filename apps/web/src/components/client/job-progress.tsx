@@ -26,18 +26,19 @@ export async function JobProgress({ rows, progress, paid, payHref,
   // payments off, or nothing to pay: we have the order, no more
   const idle = !paid && !ended && (!paymentsOn || noOrder);
   const owed = !paid && paymentsOn && !idle;
-  const shown = idle ? rows.filter((r) => r.stage !== "paid")
-    .map((r) => ({ ...r, state: "next" as const })) : rows;
   const pt = await getTranslations("me.job.pay");
   const os = await getTranslations("me.plan.orderState");
   const ao = await getTranslations("app.orders");
   const running = !ended && progress.current !== "ready"
     && progress.current !== "live" && paid;
-  const label = (s: Stage) => s === "paid" && owed
+  const label = (s: Stage) => s === "paid" && idle
+    ? ao("stage.received") : s === "paid" && owed
     ? os("awaiting-payment") : t(`stage.${s}` as never);
   const over = ended === "closed" ? ao("closedNew")
     : ended ? ao("stage.delivered") : null;
-  const note = (s: Stage) => over ? over : s === "paid" && owed ? <>{pt("ask")}
+  const note = (s: Stage) => over ? over : s === "paid" && idle
+    ? appLine("app-home", "not-started", lang)
+    : s === "paid" && owed ? <>{pt("ask")}
     {payHref ? <> <Link data-testid="stage-action" href={payHref}
       className="inline-flex min-h-11 items-center underline">
       {pt("link")}</Link></> : null}</>
@@ -46,16 +47,15 @@ export async function JobProgress({ rows, progress, paid, payHref,
   return <Card data-testid="progress">
     <CardHeader level={2} title={t("title")} />
     {running ? <AutoRefresh seconds={5} /> : null}
-    {idle ? <p className="app-t-label mb-4" data-testid="stage-note">
-      {appLine("app-home", "not-started", lang)}</p> : over ? null
+    {over || idle ? null
       : <Bar p={progress} t={t as never} unpaid={owed}
       held={progress.held && paid ? held("held-step") : null} />}
-    <ol className="m-0 list-none p-0">{shown.map((r, i) =>
+    <ol className="m-0 list-none p-0">{rows.map((r, i) =>
       <li key={r.stage} data-testid="stage" data-stage={r.stage}
         data-state={r.state}
         aria-current={r.state === "current" ? "step" : undefined}
         className="relative flex gap-3 pb-5 last:pb-0">
-        {i < shown.length - 1 ? <span aria-hidden className={cn(
+        {i < rows.length - 1 ? <span aria-hidden className={cn(
           "absolute start-3 top-6 -bottom-0 w-px -translate-x-1/2 "
           + "rtl:translate-x-1/2", r.state === "done"
           ? "bg-app-ink" : "bg-app-line-strong")} /> : null}

@@ -98,7 +98,7 @@ describe("a logo order, from the ideas to the files", () => {
     expect([pic.status(), pic.headers()["content-type"]])
       .toEqual([200, "image/png"]);
     expect(await page.locator("[data-testid=idea] img").first()
-      .evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBe(96);
+      .evaluate((i: { naturalWidth: number }) => i.naturalWidth)).toBe(96);
     await page.getByRole("button", { name: "Pick this one" }).nth(1)
       .click();
     await page.getByText("Saved. We have it.").waitFor();
