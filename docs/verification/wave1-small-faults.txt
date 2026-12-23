@@ -23,8 +23,11 @@ stand-in sites, no paid call, nobody contacted.
 
 3. plan calendar, Eid al-Fitr 2027 (stand-in announcement)
   expected only: 10 Mar false, 12 Mar false (working?)
-  announced: 10 Mar false, 12 Mar true (working?)
-  announced, client opens 10th: 10 Mar true, 12 Mar true (working?)
+  recorded: 10 Mar false, 12 Mar true (working?)
+  recorded, wrong date: 10 Mar false, 12 Mar false (working?)
+  written in the plan itself: 10 Mar false, 12 Mar false (working?)
+  recorded, client opens 10th: 10 Mar true, 12 Mar true (working?)
+  opens a removed 10th: 10 Mar false, 12 Mar true (working?)
 
 4. attribution over 20 channels
   Above 14 channels: an equal split of each sale among the channels it touched
@@ -34,14 +37,21 @@ stand-in sites, no paid call, nobody contacted.
 6. seo rivals: PASS
 
 7. real addresses and UAE mobiles in tracked files
-  # pass 9, # fail 0
+  # pass 10, # fail 0
 
 8. spend ledger day for 01:30 in Dubai on 24 December
   filed as 2026-12-24.jsonl
 
 9. a name's redaction
-  "We met [Founder]." accepted: false
-  "We met [Founder] Monday." accepted: true
+  "[Founder] 40" accepted: false
+  "[Founder] Invoice 40" accepted: true
+  "دفعت [Founder]" accepted: false
+  "دفعت [Founder] فاتورة" accepted: true
 
-10. negative-only tests: 513
+11. endless robots.txt redirect, and a published profile screen
+  read through the loop: 200
+  app-profile en: sample client in preview true, published false
+  app-profile ar: sample client in preview true, published false
+
+10. negative-only tests: 518
 
