@@ -49,7 +49,7 @@ describe("review-login: a login that cannot be deleted", () => {
       domain: D, provider: "cloudflare", user: USER, pass: PASS });
     if (!k.ok) throw new Error(k.message);
     const stuck = { ...w.secrets, forget: async () => ({ ok: false as const,
-      code: "platform-error" as const, message: "down" }) };
+      code: "not-found" as const, message: "down" }) };
     const down = { ...w.deps(), secrets: stuck as typeof w.secrets };
     const end = await marketingEndLogin(down, C, w.job, "client-withdrew");
     expect(end.ok).toBe(false);
