@@ -153,3 +153,13 @@ b9ad8414afb3 tools/lib/social-storyboard.mjs
 393d3b50c0ae tools/motion-notes-path.test.mjs
 2a29dd9e43c4 tools/motion-notes-stored.test.mjs
 0d3b55504f88 tools/motion-notes.mjs
+87149aeba640 tools/motion-notes.test.mjs
+b4f48599754b tools/people-adults.test.mjs
+e4eee0305a73 tools/people-bar.test.mjs
+9ced55928b4f tools/people-cast-fields.test.mjs
+9ed7abb0bad1 tools/people-path.test.mjs
+c4e2a8d0d94d tools/people-picture.test.mjs
+565d729a7cad tools/people-shot.test.mjs
+9308713fec84 tools/social-3d-live.mjs
+72a552e7edbc tools/social-arabic.test.mjs
+185d9c9e729d tools/social-asked.test.mjs
