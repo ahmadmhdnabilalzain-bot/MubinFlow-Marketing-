@@ -21,6 +21,13 @@ const attr = (name) => (_, open) => (new RegExp(`\\s${name}=("[^"]+"|`
 const table = some(/<thead\b[\s\S]*<tbody\b/gi, 1,
   'holds a <table> with <thead> and <tbody>');
 
+const wa = (...slots) => (inner) => {
+  const a = /<a\b[^>]*>/i.exec(inner)?.[0] ?? '';
+  return /href="https:\/\/wa\.me\/\d+"/.test(a) && slots.every((s) =>
+    new RegExp(`data-message="[^"]*\\${s}`).test(a)) ? null : 'holds an '
+    + `<a href="https://wa.me/(number)" data-message="... ${slots.join(' ')}">`;
+};
+
 export const RULES = {
   'drawer-menu': [some(/<a\b[^>]*\shref=/gi, 2, 'holds two to twelve <a> '
     + 'links', 12)],
@@ -61,6 +68,29 @@ export const RULES = {
     'holds a <figure> with one <img>', 1),
     some(/<li\b[^>]*\sdata-x=[^>]*\sdata-y=/gi, 2,
       'holds two to eight <li data-x data-y>', 8)],
+  'column-towers': [table, some(/<tr\b/gi, 4,
+    'holds a heading row and three to eight rows', 9)],
+  'ring-share': [some(/<li\b[^>]*\sdata-value="\d/gi, 2,
+    'holds a <ul> of two to seven <li data-value>', 7)],
+  'copy-card': [attr('data-label'), attr('data-done'),
+    some(/<dd\b/gi, 1, 'holds a <dl> of <div><dt><dd>')],
+  'visit-planner': [some(/<ul\b/gi, 2, 'holds a <ul> of days, then of times',
+    2), wa('{day}', '{time}')],
+  'enquiry-tray': [attr('data-add'), attr('data-added'),
+    some(/<li\b/gi, 2, 'holds a <ul> of names'), wa('{list}')],
+  'step-wizard': [some(/<form\b/gi, 1, 'holds one <form>', 1),
+    some(/<fieldset\b/gi, 2, 'holds two to four <fieldset>', 4),
+    some(/type=["']?submit|<button(?![^>]*type=)/gi, 1,
+      'holds one submit button', 1)],
+  'chat-answers': [some(/<dt\b/gi, 3, 'holds three to eight <dt> and <dd>', 8),
+    some(/<dd\b/gi, 3, 'holds an answer for each question', 8)],
+  'countdown-tiles': [attr('data-ended'),
+    some(/<time\b[^>]*\sdatetime="\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?\+04:00"/gi,
+      1, 'holds one <time datetime> in UAE time (+04:00)', 1)],
+  'wheel-picker': [attr('data-label'), some(/<li\b/gi, 5,
+    'holds a <ul> of five to twenty <li>', 20),
+    some(/<h3\b/gi, 5, 'each <li> has an <h3>')],
+  'scroll-deck': [kids(3, 6)],
 };
 
 /** Faults of one craft mount; [] for a block with no craft rule. */

@@ -3,8 +3,9 @@
 import { described } from './web-craft-kit.mjs';
 import { CRAFT_A } from './web-craft-a.mjs';
 import { CRAFT_B } from './web-craft-b.mjs';
+import { CRAFT_C } from './web-craft-c.mjs';
 
-export const CRAFT = [...CRAFT_A, ...CRAFT_B];
+export const CRAFT = [...CRAFT_A, ...CRAFT_B, ...CRAFT_C];
 export const CRAFT_BLOCKS = described(CRAFT);
 export const CRAFT_ADAPTERS = Object.fromEntries(CRAFT.map((d) =>
   [d.id, d.adapter]));

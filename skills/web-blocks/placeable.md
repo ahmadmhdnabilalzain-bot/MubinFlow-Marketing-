@@ -158,6 +158,12 @@ the full words; data-label="(button words)". Budget: 2.4 KB gzip. RTL: yes.
 - card-rail: Cards in a row that swipes and snaps, with previous and next
 buttons named in the page's language. props: two or more children, each one
 card. Budget: 1.4 KB gzip. RTL: yes.
+- chat-answers: Common questions offered as buttons and answered in a message
+thread, with a brief typing sign before each answer. Use when: three to eight
+short questions, for a brand that speaks warmly. The answers are written ones:
+the page must not pose as a person. Not when: answers are long, or search
+engines must read them in view (use faq). props: one <dl> of three to eight
+<dt>question</dt><dd>answer</dd>. Budget: 2.4 KB gzip. RTL: yes.
 - clip-reveal: Clip reveal. props: kind:up|start|circle="up". Budget: 1.5 KB
 gzip. RTL: yes.
 - clip-scrub: A glTF animation clip scrubbed by scroll or played by click.
@@ -167,6 +173,13 @@ RTL: yes.
 the wind and folds under the pointer. props: <6 props in
 skills/web-blocks/enums.md#cloth-layer> the mount holds <img src=(a file of the
 order) alt=...>: that is its picture. Budget: 6.0 KB gzip. RTL: yes.
+- column-towers: A two-column table stood up as solid columns that rise when
+seen; pointing at a row leaves its column alone in the light. Use when: three to
+eight true figures of one unit, filed by the client (seats per room, days per
+stage). Not when: there are no filed figures (never make any up), units differ,
+or one value dwarfs the rest. props: one <table> with <caption>, <thead> and
+<tbody> of three to eight rows, label then number; only figures the client gave.
+Budget: 2.4 KB gzip. RTL: yes.
 - command-find: A find box over the page's own links: opens with a button or
 Ctrl+K, filters as the visitor types, moved by arrow keys. Use when: there are
 many services, treatments, areas or help pages that a visitor looks up by name.
@@ -194,6 +207,18 @@ when visitors come to a shop, clinic or office, or need the address to trust it.
 props: a <div> with a heading and <address> as the client gave it, then a <div>
 of tel:, mailto:, https://wa.me/ or map <a> links; never a made-up address or
 number. Budget: 0.9 KB gzip. RTL: yes.
+- copy-card: A contact card that leans with the pointer, each line with a button
+that copies it and draws a tick. Use when: visitors will note down an address,
+licence line, email or number to use elsewhere. Not when: the only action wanted
+is a call or a map (use contact-bar). props: data-label="(Copy)"
+data-done="(Copied)" on the mount; one <dl> of <div><dt>what</dt><dd>the line as
+filed</dd></div>. Budget: 2.4 KB gzip. RTL: yes.
+- countdown-tiles: Large flip tiles counting to one date and time, then saying
+it has passed; the shared pause control holds them. Use when: a real event,
+opening or last order date the client filed. Not when: the date is invented or
+rolls over to push a sale. props: data-ended="(words once passed)" on the mount;
+one <time datetime="YYYY-MM-DDTHH:MM:00+04:00">the date in words</time>. Budget:
+2.4 KB gzip. RTL: yes.
 - coverflow-stage: Pictures standing on a lit floor along an arc in depth: the
 middle one faces the visitor, the others turn and recede. Use when: a short
 series of equal standing (rooms, models, collections) where one at a time
@@ -256,6 +281,13 @@ min-height. Budget: 3.5 KB gzip. RTL: yes.
 prop names, kept in the build's handoff folder for the client's developer; the
 page lists them. props: <9 props in skills/web-blocks/enums.md#embed-target>.
 Budget: 3.0 KB gzip. RTL: yes.
+- enquiry-tray: Services with an add button each; chosen ones fly into a frosted
+tray that writes them all into one WhatsApp message. Use when: visitors often
+ask about several services or items at once and the client answers on WhatsApp.
+Not when: it is a shop with a basket and payment, or no number was filed. props:
+data-add="(Add)" data-added="(Added)" on the mount; a <ul> of service names,
+then <a href="https://wa.me/(filed number)" data-message="(sentence with
+{list})">send words</a>. Budget: 2.4 KB gzip. RTL: yes.
 - env-scene: A real-time three.js world behind text, lit by a chosen rig and
 finish. props: <6 props in skills/web-blocks/enums.md#env-scene> behind the
 mount's text; keep the text light and short. Budget: 9.0 KB gzip. RTL: yes.
@@ -457,6 +489,12 @@ Use it when the buyer needs to know what happens after they get in touch. props:
 a heading, then <ol> of two or more <li>, each with a short <h3> and one <p>;
 only steps the business really takes; no promised time the client did not give.
 Budget: 0.9 KB gzip. RTL: yes.
+- ring-share: A thick ring lying at an angle whose arcs draw round in shades of
+the ink; pointing at a name swells its arc. Use when: parts of one whole the
+client filed (what a day holds, what a blend is made of). Not when: the parts do
+not add to a whole, or no true shares were filed. props: one <ul> of two to
+seven <li data-value="(number)"> whose words state the name and the figure.
+Budget: 2.8 KB gzip. RTL: yes.
 - scene-events: Binds appear, scroll, hover, mouse move, stages, breakpoints and
 a pointer-scrubbed sequence to a scene's parameters. props:
 specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
@@ -474,6 +512,12 @@ var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where video
 or WebGL is missing. props: <6 props in
 skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
+- scroll-deck: Full-width cards that stick and pile up as the page moves, the
+ones beneath sinking back into shade. Use when: three to six chapters of one
+story or offer, each with a big title, told in order. Not when: a card holds
+more than fits one screen, or readers must jump between them. props: three to
+six <article> children, each <h3>, <p> and an optional <img>. Budget: 2.4 KB
+gzip. RTL: yes.
 - scroll-hscroll: Sideways track. props: . Budget: 1.5 KB gzip. RTL: yes.
 - scroll-pin: Pinned section. props: steps:boolean=false. Budget: 1.5 KB gzip.
 RTL: yes.
@@ -543,6 +587,12 @@ gzip. RTL: yes.
 - stat-count: Numbers count up once when seen and end exactly as written, in
 Latin or Arabic digits. props: put data-count on the element that holds each
 number; only numbers the client gave. Budget: 1.0 KB gzip. RTL: yes.
+- step-wizard: The order's own form shown one group at a time, each step
+arriving out of depth, with a progress line and field checks. Use when: an
+enquiry needs more than five fields and they fall into two to four groups. Not
+when: the form has a few fields only: show them all. props: the mount holds one
+<form> (with its own action) of two to four <fieldset> each with <legend> and
+<label>s, then one submit button. Budget: 2.4 KB gzip. RTL: yes.
 - strands-hair: Hair or fur strands on a dome or plane that sway with wind and
 bend away from the pointer. props: <7 props in
 skills/web-blocks/enums.md#strands-hair>. Budget: 9.0 KB gzip. RTL: yes.
@@ -646,7 +696,20 @@ MP4 the page plays. props: preset:slit-scan|trace|vhs|motion-blur|crt="vhs",
 maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p> caption in the
 client's words; "input" must be an order video file; the page gets a clip.
 Budget: 82.5 KB gzip. RTL: yes.
+- visit-planner: Day and time chips beside a calendar leaf that turns to the
+choice and writes it into a WhatsApp message. Use when: the client takes visit
+requests on WhatsApp and has filed the days and times they accept. Not when:
+there is a real booking system, or no WhatsApp number was filed. The page never
+says a time is held. props: <ul> of days, <ul> of times (words as filed), then
+<a href="https://wa.me/(filed number)" data-message="(sentence with {day} and
+{time})">send words</a>. Budget: 2.4 KB gzip. RTL: yes.
 - webcam-grid: The visitor's camera drawn as a grid of squares, started only by
 their own press of a button; no frame is kept or sent. props: lang:en="en" a
 camera button the visitor must press; keep a line that says what the camera is
 for. Budget: 4.5 KB gzip. RTL: yes.
+- wheel-picker: A drum of names rolled by touch, wheel or arrow keys, the middle
+one square to the visitor with its words beside. Use when: six to twenty choices
+with short names, above all on phones (areas served, sizes, cuts). Not when:
+there are fewer than five, or names are longer than three words. props:
+data-label="(name of the choice)"; one <ul> of five to twenty <li>, each <h3>
+and <p>. Budget: 2.4 KB gzip. RTL: yes.

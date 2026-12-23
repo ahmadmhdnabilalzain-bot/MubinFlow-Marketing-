@@ -71,6 +71,42 @@ swap sides.
 Props (JSON):
 
 
+## chat-answers
+
+Common questions offered as buttons and answered in a message thread,
+with a brief typing sign before each answer. Use when: three to eight
+short questions, for a brand that speaks warmly. The answers are
+written ones: the page must not pose as a person. Not when: answers
+are long, or search engines must read them in view (use faq).
+
+**Package:** `tools/web-runtime`, `chatAnswers` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** Answers appear at once.
+**Right to left:** yes; Questions sit left, answers right.
+**No-script fallback:** The questions and answers as a list.
+
+Props (JSON):
+
+
+## column-towers
+
+A two-column table stood up as solid columns that rise when seen;
+pointing at a row leaves its column alone in the light. Use when:
+three to eight true figures of one unit, filed by the client (seats
+per room, days per stage). Not when: there are no filed figures (never
+make any up), units differ, or one value dwarfs the rest.
+
+**Package:** `tools/web-runtime`, `columnTowers` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The columns stand at full height at once.
+**Right to left:** yes; The first column stands on the right.
+**No-script fallback:** The table as written.
+
+Props (JSON):
+
+
 ## command-find
 
 A find box over the page's own links: opens with a button or Ctrl+K,
@@ -153,6 +189,40 @@ trust it.
 **Right to left:** yes; The address is on the right and the links on
 the left.
 **No-script fallback:** The address and links as written.
+
+Props (JSON):
+
+
+## copy-card
+
+A contact card that leans with the pointer, each line with a button
+that copies it and draws a tick. Use when: visitors will note down an
+address, licence line, email or number to use elsewhere. Not when: the
+only action wanted is a call or a map (use contact-bar).
+
+**Package:** `tools/web-runtime`, `copyCard` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The card stays flat; the tick appears at once.
+**Right to left:** yes; Buttons sit at the left end of each line.
+**No-script fallback:** The lines as written.
+
+Props (JSON):
+
+
+## countdown-tiles
+
+Large flip tiles counting to one date and time, then saying it has
+passed; the shared pause control holds them. Use when: a real event,
+opening or last order date the client filed. Not when: the date is
+invented or rolls over to push a sale.
+
+**Package:** `tools/web-runtime`, `countdownTiles` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** Days, hours and minutes only, without flipping.
+**Right to left:** yes; Days start on the right.
+**No-script fallback:** The date in words.
 
 Props (JSON):
 
@@ -247,6 +317,24 @@ has its own menu.
 **Right to left:** yes; The drawer enters from the left and links turn
 from the right.
 **No-script fallback:** The links as written.
+
+Props (JSON):
+
+
+## enquiry-tray
+
+Services with an add button each; chosen ones fly into a frosted tray
+that writes them all into one WhatsApp message. Use when: visitors
+often ask about several services or items at once and the client
+answers on WhatsApp. Not when: it is a shop with a basket and payment,
+or no number was filed.
+
+**Package:** `tools/web-runtime`, `enquiryTray` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** Names appear in the tray at once.
+**Right to left:** yes; Chips gather from the right.
+**No-script fallback:** The list and the plain WhatsApp link.
 
 Props (JSON):
 
@@ -478,6 +566,41 @@ when the buyer needs to know what happens after they get in touch.
 Props (JSON):
 
 
+## ring-share
+
+A thick ring lying at an angle whose arcs draw round in shades of the
+ink; pointing at a name swells its arc. Use when: parts of one whole
+the client filed (what a day holds, what a blend is made of). Not
+when: the parts do not add to a whole, or no true shares were filed.
+
+**Package:** `tools/web-runtime`, `ringShare` (mount)
+**Needs:** none
+**Budget:** 2800 bytes gzip
+**Reduced motion:** The ring is drawn at once.
+**Right to left:** yes; The list sits on the other side.
+**No-script fallback:** The list with its figures.
+
+Props (JSON):
+
+
+## scroll-deck
+
+Full-width cards that stick and pile up as the page moves, the ones
+beneath sinking back into shade. Use when: three to six chapters of
+one story or offer, each with a big title, told in order. Not when: a
+card holds more than fits one screen, or readers must jump between
+them.
+
+**Package:** `tools/web-runtime`, `scrollDeck` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The cards stack without sinking or tilting.
+**Right to left:** yes; Words and pictures swap sides.
+**No-script fallback:** The cards one after another.
+
+Props (JSON):
+
+
 ## shrink-header
 
 A generous header that draws itself into a slim frosted capsule as the
@@ -545,6 +668,24 @@ or Arabic digits.
 Props (JSON):
 
 
+## step-wizard
+
+The order's own form shown one group at a time, each step arriving out
+of depth, with a progress line and field checks. Use when: an enquiry
+needs more than five fields and they fall into two to four groups. Not
+when: the form has a few fields only: show them all.
+
+**Package:** `tools/web-runtime`, `stepWizard` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** Steps change at once.
+**Right to left:** yes; Steps arrive from the other side.
+**No-script fallback:** The whole form, every field, which still
+sends.
+
+Props (JSON):
+
+
 ## swipe-deck
 
 Cards stacked in depth; the top one is thrown aside by swipe, keys or
@@ -593,5 +734,42 @@ there are many views.
 **Reduced motion:** The panel changes at once.
 **Right to left:** yes; Tabs start on the right and the swing mirrors.
 **No-script fallback:** Every panel, one after another.
+
+Props (JSON):
+
+
+## visit-planner
+
+Day and time chips beside a calendar leaf that turns to the choice and
+writes it into a WhatsApp message. Use when: the client takes visit
+requests on WhatsApp and has filed the days and times they accept. Not
+when: there is a real booking system, or no WhatsApp number was filed.
+The page never says a time is held.
+
+**Package:** `tools/web-runtime`, `visitPlanner` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The leaf changes without turning.
+**Right to left:** yes; The leaf sits on the right and chips start
+there.
+**No-script fallback:** The days, times and the plain WhatsApp link.
+
+Props (JSON):
+
+
+## wheel-picker
+
+A drum of names rolled by touch, wheel or arrow keys, the middle one
+square to the visitor with its words beside. Use when: six to twenty
+choices with short names, above all on phones (areas served, sizes,
+cuts). Not when: there are fewer than five, or names are longer than
+three words.
+
+**Package:** `tools/web-runtime`, `wheelPicker` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The drum stays flat and jumps.
+**Right to left:** yes; The words sit on the other side.
+**No-script fallback:** The list with every description.
 
 Props (JSON):

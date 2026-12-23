@@ -18,6 +18,16 @@ const spots = (t) => `<figure>${img(t, 1)}</figure><ol>`
     + `data-y="${y}"><h3>${t.names[i]}</h3><p>${t.line}</p></li>`).join('')
   + '</ol>';
 const item = (t) => (i) => `<li><h3>${t.names[i]}</h3><p>${t.line}</p></li>`;
+const nums = (t) => `<table><caption>${t.set}</caption><thead><tr><th>`
+  + `${t.service}</th><th>${t.all}</th></tr></thead><tbody>`
+  + [12, 30, 18, 44, 26].map((n, i) => `<tr><th>${t.names[i]}</th><td>${n}`
+    + '</td></tr>').join('') + '</tbody></table>';
+const wa = (t, message) => `<a href="https://wa.me/97140000000" `
+  + `data-message="${t.see}: ${message}">${t.see}</a>`;
+const form = (t) => `<form action="/">${[0, 1, 2].map((i) => '<fieldset>'
+  + `<legend>${t.kinds[i]}</legend><label>${t.names[i]}<input name="a${i}">`
+  + `</label><label>${t.names[i + 3]}<input name="b${i}"></label>`
+  + '</fieldset>').join('')}<button type="submit">${t.see}</button></form>`;
 const article = (t) => (i) => `<article><h3>${t.names[i]}</h3>`
   + `<p>${t.line}</p><div data-more><p>${t.long}</p></div></article>`;
 
@@ -55,6 +65,27 @@ export const INNER = {
     + `${t.kinds[i]}"><h3>${t.names[i]}</h3><p>${t.long}</p></section>`)],
   'loupe-glass': (t) => ['', img(t, 3)],
   'hotspot-picture': (t) => ['', spots(t)],
+  'column-towers': (t) => ['', nums(t)],
+  'ring-share': (t) => ['', `<ul>${[40, 25, 20, 15].map((n, i) =>
+    `<li data-value="${n}">${t.names[i]} ${n}%</li>`).join('')}</ul>`],
+  'copy-card': (t) => [`data-label="${t.see}" data-done="${t.all}"`,
+    `<dl>${times(3, (i) => `<div><dt>${t.kinds[i]}</dt><dd>`
+      + `${t.names[i]}, ${t.service}</dd></div>`)}</dl>`],
+  'visit-planner': (t) => ['', `<ul>${times(4, (i) => `<li>${t.names[i]}`
+    + `</li>`)}</ul><ul><li>10:00</li><li>14:00</li><li>18:00</li></ul>`
+    + wa(t, '{day} {time}')],
+  'enquiry-tray': (t) => [`data-add="${t.all}" data-added="${t.set}"`,
+    `<ul>${times(6, (i) => `<li>${t.names[i]}</li>`)}</ul>${wa(t,
+      '{list}')}`],
+  'step-wizard': (t) => ['', form(t)],
+  'chat-answers': (t) => ['', `<dl>${times(4, (i) => `<dt>${t.names[i]}?`
+    + `</dt><dd>${t.line}</dd>`)}</dl>`],
+  'countdown-tiles': (t) => [`data-ended="${t.none}"`,
+    '<time datetime="2027-03-01T18:00:00+04:00">2027-03-01 18:00</time>'],
+  'wheel-picker': (t) => [`data-label="${t.set}"`,
+    `<ul>${times(8, item(t))}</ul>`],
+  'scroll-deck': (t) => ['', times(4, (i) => `<article><h3>${t.names[i]}`
+    + `</h3><p>${t.line}</p>${img(t, i)}</article>`)],
   'filter-shuffle': (t) => [`data-all="${t.all}"`, times(8, (i) =>
     `<article data-kind="${t.kinds[i % 3]}">${img(t, i)}`
     + `<h3>${t.names[i]}</h3></article>`)],

@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 126,
+  "count": 136,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -625,6 +625,45 @@
       ]
     },
     {
+      "id": "chat-answers",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "chatAnswers",
+      "what": [
+        "Common questions offered as buttons and answered in a",
+        "message thread, with a brief typing sign before each",
+        "answer. Use when: three to eight short questions, for a",
+        "brand that speaks warmly. The answers are written ones:",
+        "the page must not pose as a person. Not when: answers",
+        "are long, or search engines must read them in view (use",
+        "faq)."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "Answers appear at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Questions sit left, answers right."
+        ]
+      },
+      "fallback": [
+        "The questions and answers as a list."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "clip-reveal",
       "package": "@payroll/marketing-site-runtime",
       "family": "scroll",
@@ -812,6 +851,44 @@
       ]
     },
     {
+      "id": "column-towers",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "columnTowers",
+      "what": [
+        "A two-column table stood up as solid columns that rise",
+        "when seen; pointing at a row leaves its column alone in",
+        "the light. Use when: three to eight true figures of one",
+        "unit, filed by the client (seats per room, days per",
+        "stage). Not when: there are no filed figures (never make",
+        "any up), units differ, or one value dwarfs the rest."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The columns stand at full height at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The first column stands on the right."
+        ]
+      },
+      "fallback": [
+        "The table as written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "command-find",
       "package": "tools/web-runtime",
       "family": "section",
@@ -986,6 +1063,80 @@
       },
       "fallback": [
         "The address and links as written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "copy-card",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "copyCard",
+      "what": [
+        "A contact card that leans with the pointer, each line",
+        "with a button that copies it and draws a tick. Use when:",
+        "visitors will note down an address, licence line, email",
+        "or number to use elsewhere. Not when: the only action",
+        "wanted is a call or a map (use contact-bar)."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The card stays flat; the tick appears at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Buttons sit at the left end of each line."
+        ]
+      },
+      "fallback": [
+        "The lines as written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "countdown-tiles",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "countdownTiles",
+      "what": [
+        "Large flip tiles counting to one date and time, then",
+        "saying it has passed; the shared pause control holds",
+        "them. Use when: a real event, opening or last order date",
+        "the client filed. Not when: the date is invented or",
+        "rolls over to push a sale."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "Days, hours and minutes only, without flipping."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Days start on the right."
+        ]
+      },
+      "fallback": [
+        "The date in words."
       ],
       "needs": [
         "none"
@@ -1736,6 +1887,44 @@
       "fallback": [
         "The client's own words in the box; the page links the",
         "files."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "enquiry-tray",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "enquiryTray",
+      "what": [
+        "Services with an add button each; chosen ones fly into a",
+        "frosted tray that writes them all into one WhatsApp",
+        "message. Use when: visitors often ask about several",
+        "services or items at once and the client answers on",
+        "WhatsApp. Not when: it is a shop with a basket and",
+        "payment, or no number was filed."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "Names appear in the tray at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Chips gather from the right."
+        ]
+      },
+      "fallback": [
+        "The list and the plain WhatsApp link."
       ],
       "needs": [
         "none"
@@ -4265,6 +4454,43 @@
       ]
     },
     {
+      "id": "ring-share",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "ringShare",
+      "what": [
+        "A thick ring lying at an angle whose arcs draw round in",
+        "shades of the ink; pointing at a name swells its arc.",
+        "Use when: parts of one whole the client filed (what a",
+        "day holds, what a blend is made of). Not when: the parts",
+        "do not add to a whole, or no true shares were filed."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2800
+      },
+      "reducedMotion": [
+        "The ring is drawn at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The list sits on the other side."
+        ]
+      },
+      "fallback": [
+        "The list with its figures."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "scene-events",
       "package": "@payroll/marketing-scene-events",
       "family": "interact",
@@ -4812,6 +5038,44 @@
         "model",
         "video",
         "picture"
+      ]
+    },
+    {
+      "id": "scroll-deck",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "scrollDeck",
+      "what": [
+        "Full-width cards that stick and pile up as the page",
+        "moves, the ones beneath sinking back into shade. Use",
+        "when: three to six chapters of one story or offer, each",
+        "with a big title, told in order. Not when: a card holds",
+        "more than fits one screen, or readers must jump between",
+        "them."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The cards stack without sinking or tilting."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Words and pictures swap sides."
+        ]
+      },
+      "fallback": [
+        "The cards one after another."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -6633,6 +6897,43 @@
       ]
     },
     {
+      "id": "step-wizard",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "stepWizard",
+      "what": [
+        "The order's own form shown one group at a time, each",
+        "step arriving out of depth, with a progress line and",
+        "field checks. Use when: an enquiry needs more than five",
+        "fields and they fall into two to four groups. Not when:",
+        "the form has a few fields only: show them all."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "Steps change at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Steps arrive from the other side."
+        ]
+      },
+      "fallback": [
+        "The whole form, every field, which still sends."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "strands-hair",
       "package": "@payroll/marketing-site-runtime",
       "family": "scene",
@@ -7931,6 +8232,44 @@
       ]
     },
     {
+      "id": "visit-planner",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "visitPlanner",
+      "what": [
+        "Day and time chips beside a calendar leaf that turns to",
+        "the choice and writes it into a WhatsApp message. Use",
+        "when: the client takes visit requests on WhatsApp and",
+        "has filed the days and times they accept. Not when:",
+        "there is a real booking system, or no WhatsApp number",
+        "was filed. The page never says a time is held."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The leaf changes without turning."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The leaf sits on the right and chips start there."
+        ]
+      },
+      "fallback": [
+        "The days, times and the plain WhatsApp link."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "webcam-grid",
       "package": "@payroll/marketing-site-runtime",
       "family": "camera",
@@ -7969,6 +8308,44 @@
       },
       "fallback": [
         "The mount's own caption and a still picture."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "wheel-picker",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "wheelPicker",
+      "what": [
+        "A drum of names rolled by touch, wheel or arrow keys,",
+        "the middle one square to the visitor with its words",
+        "beside. Use when: six to twenty choices with short",
+        "names, above all on phones (areas served, sizes, cuts).",
+        "Not when: there are fewer than five, or names are longer",
+        "than three words."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The drum stays flat and jumps."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The words sit on the other side."
+        ]
+      },
+      "fallback": [
+        "The list with every description."
       ],
       "needs": [
         "none"

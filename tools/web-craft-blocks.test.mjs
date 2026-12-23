@@ -103,6 +103,20 @@ test('craft: each changes what is seen when used', { skip }, async () => {
   }
 });
 
+test('craft: what moves by itself gets the shared pause control, and '
+  + 'it holds', { skip }, async () => {
+  const pg = await open('countdown-tiles');
+  const seconds = () => pg.locator('#blk b').last().textContent();
+  await pg.locator('[data-mf-pause]').click();
+  const at = await seconds();
+  await pg.waitForTimeout(2200);
+  assert.equal(await seconds(), at);
+  await pg.locator('[data-mf-pause]').click();
+  await pg.waitForFunction((t) => [...document.querySelectorAll('#blk b')]
+    .at(-1).textContent !== t, at);
+  await pg.context().close();
+});
+
 test('craft: reduced motion leaves nothing running', { skip }, async () => {
   for (const id of IDS) {
     const pg = await open(id, 'ar', 390, { reducedMotion: 'reduce' });
@@ -121,7 +135,7 @@ test('craft: the words are on the page without script', { skip },
       const pg = await open(id, 'en', 390, { javaScriptEnabled: false });
       const seen = await pg.locator('#blk').evaluate((e) => e.textContent
         + [...e.querySelectorAll('img')].map((i) => i.alt).join(' '));
-      assert.match(seen, /Morning|Sample|Stone|Long/, id);
+      assert.match(seen, /Morning|Sample|Stone|Long|2027/, id);
       await pg.context().close();
     }
   });
@@ -132,7 +146,8 @@ test('craft: a keyboard reaches something to work in each', { skip },
       const pg = await open(id);
       await pg.keyboard.press('Tab');
       const inside = await pg.evaluate(() => !!document.activeElement
-        ?.closest('#blk'));
+        // a clock has nothing to work but the shared pause control
+        ?.closest('#blk, [data-mf-pause]'));
       assert.ok(inside, id);
       await pg.context().close();
     }
