@@ -45,9 +45,12 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const accountRows = new Map<string, Record<string, unknown>[]>();
   const profiles = new Map<string, string>();
   const uploads: FakeZernio["uploads"] = new Map();
-  const tiktokInfo = { privacyLevels: ["PUBLIC_TO_EVERYONE"],
-    postingLimits: { allow_comment: { enabled: true }, allow_duet: {
-      enabled: false }, allow_stitch: { enabled: false } } };
+  const tiktokInfo = { platform: "tiktok", canPostMore: true,
+    privacyLevels: [{ value: "PUBLIC_TO_EVERYONE", label: "Everyone" },
+      { value: "SELF_ONLY", label: "Only me" }],
+    postingLimits: { interactionSettings: { allow_comment: {
+      enabled: true }, allow_duet: { enabled: false }, allow_stitch: {
+      enabled: false } } } };
   const fails = new Map<string, number[]>();
   const http: Http = async (r) => {
     const u = new URL(r.url);
@@ -73,7 +76,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
         auth: r.headers.authorization });
       return { status: 200, body: null };
     }
-    if (/\/accounts\/[^/]+\/tiktok\/creator-info$/.test(path)) {
+    if (/\/accounts\/[^/]+\/publishing-limits$/.test(path)) {
       return { status: 200, body: tiktokInfo };
     }
     if (path === "/profiles") {

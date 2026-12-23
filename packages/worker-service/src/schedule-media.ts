@@ -4,7 +4,9 @@
 // TikTok the creator's allowed settings with a dry run first. The upload
 // ids come back so the post's record names the file that was posted.
 import {
-  mediaItem, shaOf, tiktokSettingsFor, type createZernio, type MediaFile,
+  mediaItem, shaOf, tiktokSettingsFor, type createZernio,
+  type MediaFile,
+  type TiktokChoice,
 } from "@payroll/marketing-connect-zernio";
 import type { ServiceRecords } from "./records";
 
@@ -36,9 +38,11 @@ export async function attach(records: ServiceRecords, z: Zernio,
 /** TikTok's settings for an account, and the dry run that says whether
  * the post can be published; or why not. */
 export async function tiktokReady(z: Zernio, accountId: string,
+  choice: TiktokChoice | undefined,
   dry: (settings: Record<string, unknown>) => Promise<boolean>):
   Promise<{ settings: Record<string, unknown> } | { refused: string }> {
-  const s = tiktokSettingsFor(await z.tiktokInfo(accountId));
+  if (!choice) return { refused: "tiktok-choices-missing" };
+  const s = tiktokSettingsFor(await z.tiktokInfo(accountId), choice);
   if ("refused" in s) return { refused: "tiktok-settings" };
   return (await dry({ ...s })) ? { settings: { ...s } }
     : { refused: "tiktok-dry-run" };

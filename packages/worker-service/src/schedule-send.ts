@@ -12,6 +12,7 @@ import {
 import type { JobEnv } from "./jobs";
 import { attach, tiktokReady } from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
+import { choiceOf } from "./schedule-post-tiktok";
 import * as say from "./schedule-order-texts";
 
 /** What the queue's post handler found, taken into the order's state.
@@ -29,8 +30,7 @@ export async function syncPosts(r: Run): Promise<void> {
       r.s.attempts[id] = (r.s.attempts[id] ?? 0) + 1;
       r.s.held[id] = got.reasons ?? ["refused"];
       await tell(r, `held/${id}/${r.s.attempts[id]}`, say.held(id,
-        r.s.held[id]!.includes("send-failed") ? "we could not send it yet"
-          : "it did not pass our checks"));
+        heldWhy(r.s.held[id]!)));
     }
   }
 }
@@ -60,6 +60,12 @@ async function sendOnce(e: JobEnv, p: SchedulePorts, post: Parameters<
   if (got.outcome !== "posted") return { refused: got.outcome };
   return (got.body as { id?: string } | null)?.id;
 }
+
+const heldWhy = (why: string[]) => why.includes("send-failed")
+  ? "we could not send it yet"
+  : why.includes("tiktok-choices-missing")
+    ? "your TikTok choices for it are missing"
+    : "it did not pass our checks";
 
 /** What a queue worker does with one post unit: the gate again, now,
  * on the order as it stands; then one send to the client's own account.
@@ -113,7 +119,8 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
         d.platform === "tiktok" && d.tiktokDirectPost?.canPublish === true)
         === true;
     };
-    const t = await tiktokReady(p.zernio, body.accountId, dry);
+    const t = await tiktokReady(p.zernio, body.accountId,
+      await choiceOf(e.records, client, order, body.piece), dry);
     if ("refused" in t) return refuse([t.refused]);
     settings = t.settings;
   }

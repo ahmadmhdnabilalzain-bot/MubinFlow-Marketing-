@@ -23,6 +23,7 @@ import {
   type Step,
 } from "./schedule-core";
 import { syncPosts } from "./schedule-send";
+import { askTiktok } from "./schedule-post-tiktok";
 import * as say from "./schedule-order-texts";
 
 export * from "./schedule-core";
@@ -141,12 +142,13 @@ async function post(r: Run): Promise<"next" | "wait"> {
   if (ready.length === 0) return "next";
   const m = await r.p.maySpend(r.client, r.order, "post");
   if (!m.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
-  const res = marketingSchedulePrepublish(ready.map((x) => gateOf(r, x)),
+  const chosen = await askTiktok(r, ready);
+  const res = marketingSchedulePrepublish(chosen.map((x) => gateOf(r, x)),
     gateCtx(r));
   // kept before anything is queued: a quick worker reads it at once
   await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
   for (const x of res) {
-    const piece = ready.find((y) => y.id === x.piece)!;
+    const piece = chosen.find((y) => y.id === x.piece)!;
     if (!x.clear) {
       r.s.held[piece.id] = x.findings.map((f) => f.code);
       await tell(r, `held/${piece.id}/${r.s.held[piece.id]!.join("-")}`,

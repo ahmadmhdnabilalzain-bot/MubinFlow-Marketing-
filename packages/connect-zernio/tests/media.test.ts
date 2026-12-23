@@ -92,21 +92,39 @@ describe("TikTok's required settings", () => {
     expect(info).toEqual({ privacyLevels: ["PUBLIC_TO_EVERYONE",
       "SELF_ONLY"], comment: true, duet: false, stitch: true });
     expect(readCreatorInfo({})).toBeNull();
-    expect(creatorInfoRequest("k", "a/b").url).toContain("a%2Fb/tiktok/");
+    expect(creatorInfoRequest("k", "a/b").url)
+      .toContain("a%2Fb/publishing-limits");
   });
-  it("sends both confirmations and a public level, duet and stitch off",
-    () => {
-      expect(tiktokSettingsFor(info)).toEqual({
-        content_preview_confirmed: true, express_consent_given: true,
-        privacy_level: "PUBLIC_TO_EVERYONE", allow_comment: true,
-        allow_duet: false, allow_stitch: false,
-        commercialContentType: "brand_organic" });
-    });
-  it("planted: not read, or no public level, gives no settings", () => {
-    expect(tiktokSettingsFor(null)).toHaveProperty("refused");
+  const chosen = { who: "PUBLIC_TO_EVERYONE", comment: true, duet: true,
+    stitch: false, commercial: "brand_organic", consent: true };
+  it("sends both confirmations and the client's choice, within what the "
+    + "creator allows", () => {
+    expect(tiktokSettingsFor(info, chosen)).toEqual({
+      content_preview_confirmed: true, express_consent_given: true,
+      privacy_level: "PUBLIC_TO_EVERYONE", allow_comment: true,
+      allow_duet: false, allow_stitch: false,
+      commercialContentType: "brand_organic" });
+  });
+  it("planted: no choice, not read, a level not offered or no consent "
+    + "gives no settings", () => {
+    expect(tiktokSettingsFor(info, undefined)).toHaveProperty("refused");
+    expect(tiktokSettingsFor(null, chosen)).toHaveProperty("refused");
     expect(tiktokSettingsFor({ privacyLevels: ["SELF_ONLY"], comment: true,
-      duet: false, stitch: false })).toHaveProperty("refused");
+      duet: false, stitch: false }, chosen)).toHaveProperty("refused");
+    expect(tiktokSettingsFor(info, { ...chosen, consent: false }))
+      .toHaveProperty("refused");
+    expect(tiktokSettingsFor(info, { ...chosen, who: "SELF_ONLY",
+      commercial: "brand_content" })).toHaveProperty("refused");
   });
+  it("reads v2's publishing limits, and nothing while posting is barred",
+    () => {
+      const v2 = { canPostMore: true, privacyLevels: [{ value:
+        "SELF_ONLY", label: "Only me" }], postingLimits: {
+        interactionSettings: { allow_comment: { enabled: true } } } };
+      expect(readCreatorInfo(v2)).toMatchObject({ privacyLevels:
+        ["SELF_ONLY"], comment: true, duet: false });
+      expect(readCreatorInfo({ ...v2, canPostMore: false })).toBeNull();
+    });
   it("the fake answers a dry run and creator-info", async () => {
     const f = fakeZernio([]);
     const z = createZernio({ apiKey: "k", http: f.http });

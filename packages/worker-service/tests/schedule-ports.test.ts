@@ -7,6 +7,8 @@ import {
 } from "@payroll/marketing-connect-zernio";
 import { memoryRecords } from "../src/records";
 import { clientRecords } from "./client-records";
+import { CHOICES } from "../src/schedule-post-tiktok";
+import { CHOICE } from "./tiktok-choice";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import {
   approveCampaign, ORDERS, schedulePorts, type ScheduleDoors,
@@ -61,6 +63,11 @@ function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
     await records.put("social-order", "demo-bakery/s1", { step: "x",
       since: NOW, pieces: o.pieces ?? [piece("a", { status: "approved",
         approvedBy: "client" })] } as unknown as SocialRecord);
+    // the client's own TikTok choices, saved for each post
+    for (const x of (o.pieces ?? []) as { id: string; platform?: string }[]) {
+      if (x.platform === "tiktok") await records.put(CHOICES,
+        `demo-bakery/o1/${x.id}`, CHOICE);
+    }
   };
   return { d, records, fake, seen, queue, seed };
 }
@@ -349,7 +356,7 @@ describe("the files of a post (the media route)", () => {
     await run(t, await schedulePorts(t.d));
     const urls = t.fake.calls.map((c) => `${c.method} ${new URL(c.url)
       .pathname.replace(/^\/v\d+/, "")}`);
-    const i = urls.indexOf("GET /accounts/tt1/tiktok/creator-info");
+    const i = urls.indexOf("GET /accounts/tt1/publishing-limits");
     expect(i).toBeGreaterThan(-1);
     // v2: the dry run is POST /posts/validations, then POST /posts, the
     // settings inside the TikTok destination's platformOptions
@@ -385,7 +392,7 @@ describe("the files of a post (the media route)", () => {
       files: ["a.mp4"] })] });
     await t.seed();
     const inner = t.d.http!;
-    t.d.http = async (r) => r.url.includes("creator-info")
+    t.d.http = async (r) => r.url.includes("publishing-limits")
       ? { status: 200, body: { privacyLevels: ["SELF_ONLY"] } } : inner(r);
     const p = await schedulePorts(t.d);
     const e = ENV2(t);
