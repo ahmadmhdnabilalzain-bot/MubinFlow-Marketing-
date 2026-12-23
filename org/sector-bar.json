@@ -525,7 +525,8 @@
   },
   {
    "id": "food-beverage-culinary",
-   "guide": null,
+   "guide":
+    "skills/taste/library/sector-bars/food-beverage-culinary.md",
    "references": [
     {
      "name": "Santioni Spirits",

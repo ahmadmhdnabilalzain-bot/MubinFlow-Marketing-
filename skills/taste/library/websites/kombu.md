@@ -135,6 +135,7 @@ The sheets and sound picture show silence for the whole visit (one click at
 
 One mood paragraph per flavour (about 40 words), price with pack size, a
 page of small claims ("better taste", "healthy benefits"), ingredient list.
+[judgment]
 
 ## 16. How it sells
 

@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2780,
-   "bytes": 14809384
+   "files": 2776,
+   "bytes": 14792896
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 242,
-   "bytes": 1319953
+   "files": 244,
+   "bytes": 1324086
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 93,
-   "bytes": 300361
+   "files": 98,
+   "bytes": 338102
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 405458
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238713
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137068
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238713
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137068
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
+     "08ab14362273dca2",
      "taste",
-     5878
+     6010
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42122,6 +42122,22 @@
        2558
       ]
      },
+     "sector-bars": {
+      "food-beverage-culinary.md": [
+       "Food, beverage and culinary: the minimum website",
+       "The owner's floor for this sector. No site of o...",
+       "b77b882cf9c61851",
+       "review-bar",
+       3917
+      ],
+      "index.md": [
+       "Sector floors for websites",
+       "The least a client's website must do in its sec...",
+       "808cac5a2c45e03f",
+       "review-bar",
+       216
+      ]
+     },
      "social": {
       "apple-airpods-pro.md": [
        "Apple: AirPods Pro product page (UAE)",
@@ -42394,9 +42410,9 @@
       "artis-milky-way.md": [
        "ARTIS, from the Milky Way to a microbe",
        "and families. The site is an unofficial concept...",
-       "c35b271fbc89f28a",
-       "studies",
-       7553
+       "34c322f7de08d9b2",
+       "taste",
+       9278
       ],
       "atlas-motion.md": [
        "Atlas (Instruments of Motion)",
@@ -42408,9 +42424,9 @@
       "bennos-light.md": [
        "Benno's Light",
        "students, teachers and the public",
-       "89f209a092c86d57",
-       "studies",
-       5117
+       "6c7d9eae7b44c840",
+       "taste",
+       7384
       ],
       "breakpoint-club.md": [
        "Break Point tennis club",
@@ -42464,9 +42480,9 @@
       "esa-eclipse-trio.md": [
        "Eclipse Trio 2026-2028 (the ESA-backed outreach...",
        "support; the public, schools, teachers",
-       "55711dc1a0b7777e",
-       "studies",
-       4017
+       "875f592bcee76621",
+       "taste",
+       7241
       ],
       "estheet.md": [
        "Estheet",
@@ -42484,10 +42500,10 @@
       ],
       "floema.md": [
        "Floema",
-       "golf and resort buyers",
-       "4899e04194e7c603",
+       "in recycled materials",
+       "ff283b25537756b4",
        "studies",
-       4109
+       6734
       ],
       "good-meat.md": [
        "GOOD Meat",
@@ -42590,16 +42606,16 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "cff05064aebd8f16",
+       "e3b13dd09037835d",
        "studies",
-       15531
+       15592
       ],
       "into-the-storm.md": [
        "Into the Storm",
-       "rescue documentary by Media.Monks. No climate s...",
-       "16cc2d4364330dc9",
+       "climate piece, whatever sector it was listed un...",
+       "b0db052a69098512",
        "studies",
-       2926
+       5828
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42618,9 +42634,9 @@
       "kombu.md": [
        "Kombu",
        "frames a second; phone 390x844. Every sheet of...",
-       "eaa49a1da58de215",
+       "26cbdfc86878059b",
        "studies",
-       7199
+       7210
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -42660,9 +42676,9 @@
       "monet-100.md": [
        "100 Years Without Monet",
        "Store: monet-100/",
-       "80c0a0e08b8134b5",
-       "studies",
-       4111
+       "247d32f98b6563c6",
+       "taste",
+       6098
       ],
       "motive-one.md": [
        "Motive",
@@ -42695,9 +42711,9 @@
       "pendereckis-garden.md": [
        "Penderecki's Garden",
        "Times below are seconds in the desktop recordin...",
-       "9521224cee60843d",
-       "studies",
-       6432
+       "3734b21e86eb1923",
+       "taste",
+       7608
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
@@ -42709,9 +42725,9 @@
       "rspca-animal-futures.md": [
        "RSPCA Animal Futures",
        "Store: rspca-animal-futures/",
-       "cbb3331ee3b7269e",
+       "ed41fea3d38f5d7c",
        "studies",
-       3556
+       7006
       ],
       "sail-racing.md": [
        "Sail Racing",
@@ -42768,6 +42784,13 @@
        "dbfc501d9f2f776a",
        "taste",
        2995
+      ],
+      "umami-land.md": [
+       "Umami Land",
+       "https://www.lovethework.com/en/work/campaigns/u...",
+       "321d6a15904a752a",
+       "studies",
+       1693
       ],
       "varazdin-novogradnja.md": [
        "Varaždin Novogradnja",

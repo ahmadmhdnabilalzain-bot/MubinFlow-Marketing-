@@ -20,19 +20,19 @@ token is counted as four characters unless a line says it was measured.
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
 - Regenerate the pool, register and gap index after the joins
 
-Ingest journal: 672 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 688 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4945 sources, 27767 KB.
+4948 sources, 27792 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
 | craft | 1737 | 11040 KB |
-| taste | 93 | 293 KB |
-| studies | 2780 | 14462 KB |
-| review-bar | 242 | 1289 KB |
+| taste | 98 | 330 KB |
+| studies | 2776 | 14446 KB |
+| review-bar | 244 | 1293 KB |
 | order-steps | 61 | 400 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,7 +45,7 @@ Ingest journal: 672 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 772 (4678 KB) are this
+2386 (12463 KB) are shared with some services; 775 (4703 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -65,10 +65,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 472 KB | 120776 |
-| review | 292 KB | 74664 |
+| make | 472 KB | 120920 |
+| review | 292 KB | 74878 |
 | plan | 256 KB | 65611 |
-| study | 611 KB | 156498 |
+| study | 611 KB | 156380 |
 | all | 249 KB | 63694 |
 
 - make opens: rules, craft, taste

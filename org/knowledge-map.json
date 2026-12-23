@@ -13105,40 +13105,7 @@
    "segment": "craft"
   },
   {
-   "match": "skills/taste/library/websites/artis-milky-way.md",
-   "services": [
-    "website"
-   ],
-   "in": {
-    "website": {
-     "segment": "studies"
-    }
-   }
-  },
-  {
-   "match": "skills/taste/library/websites/bennos-light.md",
-   "services": [
-    "website"
-   ],
-   "in": {
-    "website": {
-     "segment": "studies"
-    }
-   }
-  },
-  {
    "match": "skills/taste/library/websites/chartogne-taillet.md",
-   "services": [
-    "website"
-   ],
-   "in": {
-    "website": {
-     "segment": "studies"
-    }
-   }
-  },
-  {
-   "match": "skills/taste/library/websites/esa-eclipse-trio.md",
    "services": [
     "website"
    ],
@@ -13182,32 +13149,7 @@
    }
   },
   {
-   "match": [
-    "skills/taste/library/websites/pendereckis-garden.m",
-    "d"
-   ],
-   "services": [
-    "website"
-   ],
-   "in": {
-    "website": {
-     "segment": "studies"
-    }
-   }
-  },
-  {
    "match": "skills/taste/library/websites/santioni-spirits.md",
-   "services": [
-    "website"
-   ],
-   "in": {
-    "website": {
-     "segment": "studies"
-    }
-   }
-  },
-  {
-   "match": "skills/taste/library/websites/monet-100.md",
    "services": [
     "website"
    ],
@@ -13264,6 +13206,110 @@
    "in": {
     "website": {
      "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/umami-land.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/food-beverage-cul",
+    "inary.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/sector-bars/index.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/artis-milky-way.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "taste"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/bennos-light.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "taste"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/esa-eclipse-trio.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "taste"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/monet-100.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "taste"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/pendereckis-garden.m",
+    "d"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "taste"
     }
    }
   }

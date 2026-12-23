@@ -10,152 +10,183 @@
 - Seen: 2026-12-23. RTX 4090, desktop and phone. Store: esa-eclipse-trio/
 - Sector: museums, culture and education
 
+Times below are seconds in the desktop recording (382 s) unless "phone"
+(29 s) is named. The first 114 s of that recording are a different site
+(trioeclipses.es, the government portal, seen by mistake) and are not counted.
+All sheets were read at ten pictures a second.
+
 ## 1. Page list
 
-Home (scroll), Events, Eclipse Trio, Eclipse Classroom, Gallery, Where to
-observe, How to observe, Citizen science, Links, Contact, Data protection.
-Seen: home, classroom, trio, gallery, where and how to observe. Not: rest.
+Home, Events, Eclipse Trio, Eclipse Classroom, Gallery, Where to observe, How
+to observe, Citizen science, Interesting links, Contact, Data protection.
+Seen: home, the menu, Classroom, Trio; Gallery, Where and How to observe on
+the return visit. Not opened: the other five and not-found.
 
 ## 2. Arrival
 
-About 6 s, nothing to press: plain navy (about 2 s), a film of a sunny
-cloudy sky, then the moon slides across the sun to a thin crescent while the
-sky turns navy. What is left is a black disc with a white corona, "Eclipse
-Trio" curved round it, a year in brackets that changes about every 2 s
-(2026, 2027, 2028), a countdown and six links. The eclipse itself is the
-loading animation.
+1. A navy blank, then (114.8 s) a film of a bright sun in a cloudy sky.
+2. 116.8 to 117.6 s: a dark disc slides over the sun to a thin crescent.
+3. 117.6 to 118.3 s: the sky turns to night; the disc gets a corona and the
+   letters ECLIPSE TRIO set round it, with six links and a countdown.
+
+About 4 s, no press needed. It replayed the same way on a return (244 s).
 
 ## 3. Shot list
 
-1. Opening disc, held; the corona glows.
-2. A "historic eclipse" panel: a large disc with small plus points on an arc
-   round it, and a "learn more" button.
-3. Each eclipse as a ring with a curved title, date inside, type, visibility
-   and highlights at the sides, the previous and next date below.
-4. A round map of events with cluster pins, set across a white band and the
-   navy page; "use ctrl + scroll to zoom".
-5. An event calendar: rows with a plus; an open row shows a picture, a place,
-   "view event" and a red live tag.
-Scrolling is smooth; white sections with very large rounded corners slide up
-over navy.
+First screen, nobody touching: 182 to 215 s (33 s). Only the countdown digits
+change; disc, corona and stars are still.
+
+Home, by scroll:
+
+1. The disc and links.
+2. 119.2 s: the disc grows, "A historic eclipse trio" types in scrambled.
+3. 120.5 s: it shrinks into a ring carrying "TOTAL SOLAR ECLIPSE", the date
+   12 August 2026 inside, visibility left and highlights right, with the dates
+   of the other two eclipses as arrows below.
+4. 121.6 s: a white sheet with huge round corners rises: "Interactive event
+   map".
+5. 129 to 130 s: a round map with cluster pins grows up into view.
+6. 132 to 133 s: navy again: "Event calendar", dated rows with a plus.
+7. 140 s: ESA mark, footer links, scientific commission, "powered by
+   morpheon".
+
+Classroom page: "Turning wonder into knowledge", a photograph of children in
+eclipse glasses, educational resources, training for teachers, working group,
+contact. Trio page: heading with three date rings, a path map of Iberia, then
+a section per eclipse with a globe and a map, navy and white sheets in turn.
 
 ## 4. Models and scenes
 
-Flat discs, curved type, a photographic corona, star dots. No 3D models
-(no model files, no canvas).
+Flat discs, curved lettering, a filmed sky, star dots, a web map. No 3D model
+files and no canvas (computed).
 
 ## 5. Materials, light, effects
 
-Soft glow round the disc, fine stars. Nothing else.
+A soft glow round the disc and fine stars. Headings everywhere arrive as
+scrambled characters that settle in about 1 s.
 
 ## 6. Colour and theme
 
-Navy #06061e, white, orange ring for the annular eclipse. White sections
-alternate with navy. No toggle.
+Navy #06061e, white, an orange ring for the annular eclipse, cream for the
+pointer dot. White sheets alternate with navy. No theme toggle.
 
 ## 7. Type
 
-Condensed tracked capitals (Rajdhani, Barlow Condensed) and Geist. Sizes
-10 to 45 px; 12 to 18 most common on the phone.
+Condensed widely spaced capitals (computed: Rajdhani, Barlow Condensed) with
+Geist. Measured on the frames at 1920 wide: section headings about 35 px,
+ring lettering about 20 px, body text under 15 px. Computed 10 to 45 px.
 
 ## 8. Layout
 
-Centred rings with text flanking; two columns on reading pages; large
-margins.
+Ring centred with text either side; two columns on reading pages; very wide
+margins. Fixed: the mark top left, language globe and menu top right.
 
 ## 9. Menu and moving about
 
-A two-line button opens a full navy screen: six big tracked rows, small side
-links and an eclipsed disc on the right edge. Under the pointer the other
-rows dim, the row gains an arrow, and a picture of that page appears inside
-the disc (a path map, children with eclipse glasses). This is the best
-detail on the site. Logo and "Home" fixed top left, language globe top right.
+Open (251.2 to 251.7 s, 0.5 s): a navy page, six large rows drawing in from
+the top and five small links beside them, a dark disc on the right edge.
+Under the pointer a row stays white, the others dim, an arrow appears and a
+photograph of that page shows inside the disc. Close: the page wipes away.
 
 ## 10. Page changes
 
-To navy, then the new page: its heading decodes from random letters and
-figures (about 1 s) and a white rounded sheet with the main picture rises.
-About 2 to 3 s from press to a settled page.
+Press a row, navy blank, then the new heading assembles. Classroom about
+0.5 s (255.4 s); Trio about 2.4 s (325.7 to 328.1 s).
 
 ## 11. Buttons, links, cursor
 
-White pill buttons; the cursor is a thin ring; rows open with plus to
-cross.
+| Item | Rest | Pointer or press | Time |
+|---|---|---|---|
+| Pointer | small ring | cream dot, grows over links | 0.2 s |
+| Menu button | two lines | dot covers it; cross when open | 0.3 s |
+| Menu row | white | others dim, arrow, photo in disc | 0.2 s |
+| Calendar row | plus | opens with picture and live badge | 0.5 s |
+| Map | white | dims: "Use ctrl + scroll to zoom" | 0.2 s |
+| White pill buttons | white | hover not filmed | |
 
 ## 12. Play
 
-Swipe cards, drag the event map (cluster pins), open event rows, expand
-map. No simulator was found.
+Open event rows, move the map, move between the three eclipses. No orbit or
+shadow simulator was seen. Dragging on the Trio page selected text.
 
 ## 13. Pictures and film
 
-Sun film, corona image, pupils with eclipse glasses, path maps.
+A sky film, a photograph of pupils with glasses, a false-colour eclipse image,
+path maps and globes.
 
 ## 14. Sound
 
-No sound at all.
+No sound control. The track is silent until the last second of the recording;
+nothing was heard by the viewer.
 
 ## 15. Words
 
-Plain and factual: date, type, where it is visible, what to expect.
+Plain and factual: "A historic eclipse trio", type, visibility, highlights;
+"Talks, courses, festivals and much more, throughout the Iberian Peninsula".
 
 ## 16. How it sells
 
-Nothing sold. The job is to tell where and how to watch safely; a calendar
-gives the next step.
+Nothing is sold. The job is to say where and when to watch and to send people
+to events; the countdown gives urgency.
 
 ## 17. Phone
 
-Same order, one column; six links become a grid under the disc. 60 frames a
-second. Tablet: not looked at.
+One column: ring, facts below it, date arrows, a full-width map that asks for
+two fingers, "Go to events page", calendar rows with round plus buttons. The
+menu is top right. The opening film was not filmed on the phone.
+
+Tablet: not looked at.
 
 ## 18. Speed
 
-First picture 1.3 to 4.4 s; 60 fps.
+First picture 4.4 s desktop, 1.3 s phone (computed). 60 frames a second.
 
 ### Figures
 
-- First load 21.9 MB desktop, 23.3 MB phone (one video). No model files.
-- Page height equals the screen at load; type 10 to 45 px.
+- First load 21.9 MB desktop, 23.3 MB phone, one video. No model files.
+- Page height equals the screen at load.
 
 ## 19. The owner's words
 
-"An orbital simulator in WebGL to move alignments and shadow cones": not
-found on home, classroom or trio pages. The other pages were not opened.
+"An orbital simulator in WebGL to move alignments and shadow cones." Not found
+on any of the six pages opened. Five pages were not opened.
 
 ## 20. Why it feels expensive
 
-1. One motif, the eclipsed disc, used for hero, menu and sections.
-2. Curved type as an ornament tied to the subject.
-3. A calm two-colour system.
-4. Rounded white sheets that give rhythm.
+1. One motif, the eclipsed disc, is hero, section mark and menu.
+2. The arrival acts out the subject: day turns to eclipse.
+3. Two colours, held strictly.
+4. Round-cornered white sheets give the scroll a rhythm.
 
-A cheaper version would be a government portal with tables.
+A cheaper version would be a government portal with tables, which is what the
+other eclipse site looks like.
+
+Weak points: very small body text; scrambled headings delay reading.
 
 ## 21. For our agents
 
 - Turn the subject's own shape into the navigation.
+- Act out the subject once in the first seconds, without a press.
 - For events: countdown, date, place, safety, calendar.
 - A small client (a yearly fair): ring motif, three dates, map, calendar.
-- Recipe: CSS and SVG with one image; no 3D needed.
+- Recipe: CSS and SVG with one short film; no 3D needed.
 
 ## Return visit
 
 2026-12-23, desktop, file `rec-...-170616-...-023`.
-- Where to observe: a curved title round the lynx mascot, then large
+
+- Where to observe: curved lettering round the lynx mascot, then large
   pictures and rounded sheets: arrive early, the way back, protection.
 - How to observe: long safety text with photographs, glasses, pinholes.
-- Gallery: a disc that changes photograph, then a full-screen wall of
-  eclipse photos in columns that drift at different speeds.
-No orbit simulator is on any page opened.
+- Gallery: a disc that changes photograph, then a full-screen wall of eclipse
+  photographs in columns that drift at different speeds.
 
 ## Second look
 
 | Item | Result |
 | --- | --- |
 | Date | 2026-12-23 |
-| Frames read | desktop, sampled every 2 s, key moments at 2 to 5 a second |
-| Corrected | arrival, shot list, menu hover, page change |
-| Note | the first two minutes of the recording are the government portal |
-| Not rechecked | phone, type sizes, colour values, section 18 figures |
-| Unseen | events, citizen science, links, contact, sound, tablet |
+| Frames read | first visit every 2 s, key moments closer; the return |
+| Added | three pages; the menu picture seen again |
+| Not rechecked | the ten-a-second timings, phone, type |
+| Unseen | five pages, the opening on the phone, sound, tablet, 404 |
