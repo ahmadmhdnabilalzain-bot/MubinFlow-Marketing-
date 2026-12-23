@@ -113,10 +113,10 @@ test('renting: the card order, our own forgotten machine only', async () => {
     cap: () => {} }), /lane/);
 });
 
-test('renting is refused under two hours of credit', async () => {
-  const c = cloud({ balance: 1.9 });
+test('the credit kept back for the store is never rented out', async () => {
+  const c = cloud({ balance: 2.4 });
   await assert.rejects(rent({ lane: 'a', token: 't', gql: c.gql,
-    cap: () => {} }), /credit covers 1\.9 h/);
+    cap: () => {} }), /credit covers 0\.4 h/);
   assert.equal(c.log.length, 0);
 });
 

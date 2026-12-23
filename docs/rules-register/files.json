@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 18,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "Tool joined: tools/site-visit.mjs (refuses sites that bar ",
-    "visitors). ⏎ - RunPod credit: he adds it later; do not ",
-    "raise it again."
+    "> place (send one message, never create again; ids in ",
+    "lead-notes): r23, ⏎ The owner must never repeat himself ",
+    "(4zr). Everything he said and decided"
    ],
    "check": "review",
    "reasonKey": "guidance",

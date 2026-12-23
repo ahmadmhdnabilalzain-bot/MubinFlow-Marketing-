@@ -139,7 +139,7 @@ out of the repository; describe in your own words.
 
 ## Lane `second-look`
 
-You wrote none of the studies. Base: `claude/dazzling-meitner-68qe52`
+You wrote none of the studies. Base: `claude/adoring-rubin-ijyjx6`
 with `claude/w-site-visitor` merged. For every study marked "ready for
 the second look" on the lanes' branches (Igloo first): fetch its files
 with `kept fetch`; look through the frames and the recordings from start
@@ -248,7 +248,7 @@ the ledger files in `org/`. You make no visual. Run `npm run gen:check`,
 ## Report
 
 Branch `claude/w-sector-bar-<lane>`, based on
-`claude/dazzling-meitner-68qe52`: push there only, no pull request, at
+`claude/adoring-rubin-ijyjx6`: push there only, no pull request, at
 least every 30 minutes. Do not stop to ask: decide and say so. Your last
 message is the report: which references you saw yourself, which only
 through a case page, which you could not find, and what the lead must

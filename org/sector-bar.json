@@ -700,18 +700,6 @@
       "(PBR) shaders so architects can inspect recycled laminates under",
       "shifting light."
      ]
-    },
-    {
-     "name": "Into the Storm",
-     "url": null,
-     "studied": null,
-     "madeBy": [
-      "Built by Media.Monks — Awwwards Site of the Month"
-     ],
-     "ownerSees": [
-      "Simulates severe weather phenomena in real-time WebGL with",
-      "volumetric clouds, wind particle systems, and spatial telemetry."
-     ]
     }
    ]
   }

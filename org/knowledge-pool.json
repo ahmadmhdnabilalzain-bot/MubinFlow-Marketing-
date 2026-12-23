@@ -633,27 +633,27 @@
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11305214
+   "bytes": 11305296
   },
   "logo-and-identity/craft": {
    "files": 911,
-   "bytes": 6193707
+   "bytes": 6193789
   },
   "social-content/craft": {
    "files": 1608,
-   "bytes": 10553837
+   "bytes": 10553919
   },
   "seo-geo/craft": {
    "files": 956,
-   "bytes": 6632814
+   "bytes": 6632896
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152690
+   "bytes": 11152772
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10189616
+   "bytes": 10189698
   },
   "website/order-steps": {
    "files": 61,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "78b9ba5d6e464790",
+   "5636e8f7799dea55",
    "rules",
-   271611
+   272492
   ],
   "docs": {
    "benchmarks": {
@@ -10805,7 +10805,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "c73702799d406f47",
+     "3c6e1b624549ac37",
      "order-steps",
      13679
     ]
@@ -11539,9 +11539,9 @@
     "knowledge-pack.md": [
      "Knowledge pack standard",
      "A knowledge pack is the expertise one agent loa...",
-     "94ab7ef6af3027e4",
+     "419c90f1b36be4b0",
      "craft",
-     14419
+     14501
     ],
     "logo-bans.md": [
      "Logo bans: 150 things top brands never do in lo...",

@@ -29425,6 +29425,9 @@
     "recordings kept in a private store, and a second look at ",
     "every study."
    ],
+   "also": [
+    "tools/site-study-pass.test.mjs"
+   ],
    "kinds": "all"
   },
   {
@@ -29500,6 +29503,48 @@
     "Finish and check the study, prove agents use it in every ",
     "sector, list the conflicts, replace the weaker lines, ",
     "upgrade mubinflow.ae."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5an",
+   "source": {
+    "ledger": "5an",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"wrap up the current sub sessions all of them. i am gonna ",
+    "continue from my other account. and create a full deep ",
+    "handover for the next account to continue directly with ",
+    "what we are doing and all what we discussed and i decided ",
+    "on\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): a one-time order, carried out in the ",
+    "handover"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ao",
+   "source": {
+    "ledger": "5ao",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Into the Storm\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/site-study-pass.test.mjs"
    ],
    "kinds": "all"
   },

@@ -377,6 +377,97 @@ two approval lines, lines listed by w-comments and w-positioning.
 - After every handover refresh run `node --test tools/done-gate.test.mjs`:
   a unit named there as done without a filed record turns it red online.
 - Before a branch with new tools is joined, the whole of `npm run -s
-  test:tools` (or its five online parts), not only the tests beside it.
+  test:tools` (or its eight online parts), not only the tests beside it.
 - Second looks: several checkers, two or three sites each
   (claude/w-sector-bar-check-3 to -5); nobody marks a site from a sample.
+
+## 23 December, 18:15Z
+
+- A machine needs half an hour of credit, not two hours; each site's
+  recordings are stored before the next is opened.
+- A study file may run to 500 lines (docs/standards/knowledge-pack.md).
+- An online tools part once spent 20 of 30 minutes on a slow package
+  server: eight parts now, 50 minutes each. Look at the timestamps in a
+  job's log before calling it a hang.
+- The approve button of a built site never hangs on payment: the build
+  waits for payment, and our own site has no paid order.
+
+## 23 December, 18:35Z
+
+- The owner allows more sessions; every site has a lane or a checker.
+- Checkers: 3 Lando, Messenger; 4 BBF, Primland, Casa Momo; 5 both
+  Cartier; 6 Forge, Pebble; 7 Monet, ESA, ARTIS; 8 Oryzo, Kriss; 9 Kombu,
+  GOOD Meat; 10 Siena, Star Atlas, Tracing Art; 11 Gucci, Moncler, Dior,
+  Springs (public films only); 12 Animal Futures, Floema, Into the Storm;
+  13 Montfort, Zentry; 14 Seed, Anima, Google Cloud; 15 Lightship,
+  Polestar; 16 KPR, EverSwap; 17 Santioni, Chartogne-Taillet; 18
+  Penderecki, Benno's Light, ON.energy. 7 and 8 run in the lead's
+  container, worktrees check7 and check8.
+- Hold every study's address against org/sector-bar.json when it comes in:
+  one was written on a resort's sales site, not on its 3D map.
+- A study claimed as passed is read by the lead. "Not rechecked", "not
+  tried" or "could not be confirmed" in its table sends it back.
+- A lane refused a machine for credit usually carries the old tool: it
+  merges this branch first.
+
+## 23 December, 19:20Z (the move)
+
+- State and next steps: docs/handover/2026-12-23-*.md. The three bundles
+  there hold branches that only the lead's container had: a lead pushes to
+  one branch, so they travel as files. Unpack, push, then delete them.
+- Checkers opened up to forty pictures at once; those above eight never
+  reached them, and counts were too high for hours. Prove a count with
+  tools/sheets-seen.mjs from the first site, not at the end.
+- One site was counted as passed on a report and had to be taken back in
+  front of the owner. The lead reads the study before the owner hears it.
+- Give one site to one lane. Lightship, Seed, KPR and Santioni were given
+  twice, and two texts must now be joined by hand.
+- A recording over about 1 GB does not go into the store in one piece:
+  cut it into parts of about two minutes (ffmpeg -c copy) first.
+- A checker's session is full after two or three sites at ten pictures a
+  second: give it two, then a fresh one.
+- One full tools run takes over three hours in the container beside other
+  work; online it runs in eight parts. Let the pull request do it.
+
+## 23 December, 20:40Z (new account)
+
+- The account allows about 14 of our sessions beside the owner's other
+  project. A session refused at its start keeps its message: wake it later
+  with one message.
+- An edit of a file in the pool, a standard included, is filed at once
+  with `pool.mjs ingest <file> --service common --segment rules`; the pool
+  must be built first (`node tools/build-pool.mjs`).
+- Read another session with `list_events` and kinds ["result"] only: its
+  tool calls fill the lead's context.
+
+## 23 December, 21:05Z
+
+- The account holds about 24 workers at once. Started: r4, r5, r6, r13,
+  r15, r16, r22; r7, r20 and the ads mends got their place. Created but
+  refused for the limit, wake each with one message, never recreate:
+  r23 session_013JoX2ehH8df32KgCK2Af5E, frame rate
+  session_013JoX2eiWYqCi4evCoV1tu9, no drawn objects
+  session_013JoX2fbNCdqSX52JB7jLqh.
+- A file about writing packs is ingested as `craft`, never `rules`:
+  `rules` is carried whole in every call and breaks the door sizes.
+
+## 23 December, 21:15Z
+
+- r1, r8, r17, r21 have read every sheet and wait only for a graphics
+  machine (8 at once for the account); each asks again by itself.
+- Pull request 68: failures found so far are mended (pool filing, door
+  sizes, order service default, logo picture size); whole run going on
+  6cfde715.
+
+## 23 December, 21:20Z
+
+- r12 accepted: Autopilot (arrival, step changes, climb, return visit,
+  phone compared with the recordings) and Navigate (films only, the site
+  answers 525). Session closed.
+- Lanes hand in site by site and end the visit machine before they write.
+
+## 23 December, 21:35Z
+
+- r3: Messenger accepted (arrival, Begin, outfit, gesture tray, errand
+  counts compared). Siena sent back: menu times name no recording and do
+  not fit rec-117 or rec-014. Lando drift line still to be added.
