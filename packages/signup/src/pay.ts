@@ -39,11 +39,11 @@ export interface PayPort {
   /** A hosted payment page for an amount. */
   create(i: CheckoutInput):
   Promise<R<{ session: string; url: string }, PayCode>>;
-  /** The pages paid since a moment, asked of the provider itself, so
-   * that a call-back that never came loses no payment. */
   /** Closes an open page so that it can take no money. Refused when it
    * cannot be closed (paid meanwhile, or no answer). */
   expire?(session: string): Promise<R<object, PayCode>>;
+  /** The pages paid since a moment, asked of the provider itself, so
+   * that a call-back that never came loses no payment. */
   paidSince?(sinceMs: number):
   Promise<R<{ events: PayEvent[] }, PayCode>>;
   /** Checks a call-back's signature, then reads it. `nowMs` lets the

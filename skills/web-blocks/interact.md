@@ -199,6 +199,7 @@ pointer-scrubbed sequence to a scene's parameters.
 **Needs:** none
 **Budget:** 4000 bytes gzip
 **Reduced motion:** Parameters jump to their end value; no tween.
+Stages that run over five seconds otherwise carry a stop button.
 **Right to left:** yes; Pointer x is mirrored in RTL pages.
 **No-script fallback:** The scene's own CSS still; events change
 nothing without script.

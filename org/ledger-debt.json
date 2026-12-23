@@ -807,5 +807,21 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-23"
+ },
+ {
+  "id": "4ma",
+  "grade": "partial",
+  "unit": "w-batch-live",
+  "plan": [
+   "The batch path stands and is safe over a restart; no step uses it.",
+   "Mark the not-live steps that hold no tool, send them as a batch,",
+   "and prove one real batch at the half price."
+  ],
+  "files": [
+   "packages/queue/src",
+   "packages/runner/src"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
  }
 ]

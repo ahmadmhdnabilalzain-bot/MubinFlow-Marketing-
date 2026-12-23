@@ -1412,7 +1412,7 @@
         "gzipBytes": 3000
       },
       "reducedMotion": [
-        "The scene shows its still frame."
+        "The scene starts on its still frame; a button plays it."
       ],
       "rtl": {
         "supported": true,
@@ -3825,7 +3825,9 @@
         "gzipBytes": 4000
       },
       "reducedMotion": [
-        "Parameters jump to their end value; no tween."
+        "Parameters jump to their end value; no tween. Stages",
+        "that run over five seconds otherwise carry a stop",
+        "button."
       ],
       "rtl": {
         "supported": true,
