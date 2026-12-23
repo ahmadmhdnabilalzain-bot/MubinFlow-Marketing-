@@ -357,3 +357,26 @@ two approval lines, lines listed by w-comments and w-positioning.
   at a time; if none shows it, make the test say why and run it there.
 - A test that is green only where Claude is signed in is asking a real
   model. The guard in tests/journeys/no-live-model.ts names it.
+
+## 23 December, 17:40Z
+
+- Lanes were sent back when a report said sheets were sampled: gaming
+  (four sites) and the museums' long films. Real estate (study-d) closed;
+  second-look-2 mends its texts itself.
+- Guides: each point carries a figure counted in the studies; an ordinary
+  good site must fail at least half, the weakest reference passes nine in
+  ten. Lane `guides` starts when a sector's sites have passed.
+- Every website-flow comparison is to use recordings, not six stills; our
+  site stands at or above the middle of its references.
+- One first-round lane had recorded a site whose robots file bars
+  visitors; no study uses it and the tool now refuses such sites.
+- Journeys: `no-live-model.ts` fails any journey that starts a real model.
+  A journey green here and red online: look for a signed-in tool first.
+- In the container: ads mends (lead-ads2), launch review. After them one
+  code batch is pushed for the online checks.
+- After every handover refresh run `node --test tools/done-gate.test.mjs`:
+  a unit named there as done without a filed record turns it red online.
+- Before a branch with new tools is joined, the whole of `npm run -s
+  test:tools` (or its five online parts), not only the tests beside it.
+- Second looks: several checkers, two or three sites each
+  (claude/w-sector-bar-check-3 to -5); nobody marks a site from a sample.

@@ -2,6 +2,7 @@
 // ports. The route files only turn a request into these calls, and
 // the web pages call the same ones (LEDGER 4qu).
 import type { z } from "zod";
+import { orderNow } from "./order-state";
 import {
   Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, Concepts,
   Done, Home, Marked, Me, MessageBody,
@@ -9,7 +10,8 @@ import {
   PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports, SupportBody,
   SupportFiled, SupportForm, SupportTopic,
 } from "./schemas";
-import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
+import type { ApiSeat, ClientApiPorts, HistoryRow, OrderRow, Res }
+  from "./ports";
 
 export type Out = { status: number; body: unknown };
 const out = (status: number, body: unknown): Out => ({ status, body });
@@ -72,7 +74,9 @@ export const home: H = (p, seat) => asClient(p, seat, async (s, c) => {
     openQuestions: qs.ok && qs.value ? qs.value.unanswered : 0,
     setup: { done: steps.filter(Boolean).length, of: steps.length },
     targets: fig.ok ? fig.value.targets.map((t) => ({ key: t.key,
-      measure: t.measure, standing: t.standing })) : [] });
+      measure: t.measure, standing: t.standing, actual: t.actual,
+      pathLow: t.pathLow, pathHigh: t.pathHigh,
+      ...(t.since ? { since: t.since } : {}) })) : [] });
 });
 
 const LABEL: Record<string, string> = { opened: "Work started",
@@ -80,14 +84,6 @@ const LABEL: Record<string, string> = { opened: "Work started",
   "client-approval": "You approved", delivered: "Delivered",
   "hosting-recorded": "Hosting noted", adjustment: "A change was made",
   "live-check": "Checked live", closed: "Closed" };
-
-/** Where an order stands, from what its job has done. */
-function stageOf(job: string | null, h: HistoryRow[]) {
-  const kinds = new Set(h.map((x) => x.kind));
-  if (kinds.has("closed")) return "closed" as const;
-  if (kinds.has("delivered")) return "delivered" as const;
-  return job ? "in-progress" as const : "received" as const;
-}
 
 async function ordersWith(p: ClientApiPorts, s: ApiSeat, c: string) {
   const [o, j] = await Promise.all([p.orders(s, c), p.jobs(s, c)]);
@@ -97,15 +93,18 @@ async function ordersWith(p: ClientApiPorts, s: ApiSeat, c: string) {
 }
 
 async function rowOf(p: ClientApiPorts, s: ApiSeat, c: string,
-  o: { id: string; tier: string; state: string;
-    period: { start: string; end: string } },
+  o: OrderRow,
   job: { number: string; title: string; openedAt: string } | undefined) {
   const h: Res<HistoryRow[]> = job ? await p.history(s, c, job.number)
     : { ok: true, value: [] };
   const rows = h.ok ? h.value : [];
   return { row: { id: o.id, tier: o.tier, period: { start:
     o.period.start, end: o.period.end }, state: o.state,
-  stage: stageOf(job?.number ?? null, rows), job: job?.number ?? null },
+  stage: orderNow({ payment: o.state, job: job?.number ?? null,
+    kinds: o.ended ? [o.ended] : rows.map((x) => x.kind),
+    paymentsOn: o.paymentsOn ?? true,
+    payable: o.payable ?? true }).stage,
+  job: job?.number ?? null },
   rows };
 }
 

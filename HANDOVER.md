@@ -6,7 +6,7 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 17:15Z (read this before the rest)
+## 23 December, 17:40Z (read this before the rest)
 
 THE ORDER NOW (5ag): the study of the owner's 54 reference websites comes
 first. Nothing else moves but mends already begun; no social work at all.
@@ -15,13 +15,16 @@ first. Nothing else moves but mends already begun; no social work at all.
   a hover or page change). The owner stopped Gemini here (5al); accounts
   it wrote are kept as a help only. Brief docs/briefs/w-sector-bar.md;
   list org/sector-bar.json; what a study holds: docs/briefs/attachments/
-  site-study-list.md. 30 of 54 written, 1 checked (Igloo).
-- Lanes claude/w-sector-bar-*: study-a2 gaming, -b2 tech, -c food, -d real
-  estate, -e health, -f climate, -g automotive, -h energy, -i luxury, -j
-  finance; -second-look museums, tech, finance, food, health;
-  -second-look-2 the rest; they set `studied` (5aj). Ready for it:
-  hubtown, bbf, lando, messenger, rivian, sea shepherd. -wire binds it in
-  code. Tool: claude/w-site-visitor 92c5fb5a3, reviewed, being joined.
+  site-study-list.md. 1 of 54 has passed its second look (Igloo); about
+  20 more are written in full and wait for theirs. A site passes only
+  when every sheet of its main and phone walks was opened.
+- Lanes claude/w-sector-bar-*: study-a2 gaming, -b2 tech, -c food, -e
+  health, -f climate, -g automotive, -h energy, -i luxury, -j finance;
+  -d real estate is finished; -second-look health, tech, finance, food;
+  -second-look-2 the rest and a cross check of the museums; they set
+  `studied` (5aj). First guides are too easy: "How high the points are
+  set" in the brief. -wire binds it in code; six additions asked there.
+  Tool joined: tools/site-visit.mjs (refuses sites that bar visitors).
 - RunPod credit: he adds it later; do not raise it again.
 - His order after it (5am), each finished before the next: 1) tell him
   when the study is done AND agents in every sector are shown to use it;
@@ -30,12 +33,12 @@ first. Nothing else moves but mends already begun; no social work at all.
   mubinflow.ae (docs/briefs/w-site-3d.md), opening first, nothing live
   before he approves. Then docs/briefs/w-agency-parity.md (5ak).
 - Animation 30 to 60 frames, cinematic films 24 (5ai): claude/w-frame-rate.
-- Pull request 67: the social journeys asked a real model by accident;
-  tests/journeys/no-picture.ts and no-live-model.ts mend and guard it.
-- Mends open, each reviewed before it is joined: w-no-drawn-objects,
-  w-wave1-launch (done at c45587c50, review due), w-frame-rate; local
-  branches lead-home2 (w-home-truth) and lead-ads2 (w-wave1-reach) with
-  their review's mends. claude/w-recall is closed, NOT joined.
+- Pull request 67: social journeys mended (no-picture.ts and the guard
+  no-live-model.ts in tests/journeys); all 108 pass here, online run on.
+- Mends, each reviewed before it is joined: home screens joined 17:38Z;
+  open: w-no-drawn-objects, w-frame-rate, w-wave1-launch (c45587c50, in
+  review), local branch lead-ads2 (w-wave1-reach with its review's
+  mends). claude/w-recall is closed, NOT joined.
 - PAUSED, pushed, not ready to join: claude/w-wave2-shop-pay,
   -booking-calendar, -site-data, -batch; claude/w-app-screens;
   claude/w-round2-social. App-look run stopped: a stylesheet alone cannot
@@ -51,10 +54,8 @@ the whole app ready for customers, without a break (5ae).
 - Launch: MARKETING_PAID_JOBS on a lasting disk; deploy the file gateway.
 - Library (5ad): lanes refused, claude/w-library-* never joined; a design
   enters only through tools/lib/library-door.mjs.
-- No date presses any unit (5ae): never ask him about one again.
-- With the owner, asked once, no answer yet: prices of five services and
-  of outside talent; keys (secure form only); children in client
-  pictures; an older price page; removing the last money stops.
+- With the owner, asked once: prices of five services and outside talent;
+  keys (secure form); children in pictures; old price page; money stops.
 - Pool (4zt, 4zx): the code hands every step its own guides; not yet
   proven on a full order. Still to do: search recall to 85 (4wt), the
   six services' exam again, a graded run per pack (4t).
@@ -73,7 +74,7 @@ the whole app ready for customers, without a break (5ae).
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T17:15Z (lead)
+Updated: 2026-12-23T17:40Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this

@@ -26,6 +26,8 @@ Round 58 added three UAE government sites; round 59 added two more.
 | [Explore Primland](explore-primland.md) | resort, terrain map | D P V, live |
 | [Casa Momo](casa-momo.md) | boutique apartments | D P V, live |
 | [Springs](springs.md) | residence tower, case page | D |
+| [Cartier watches](cartier-watches-and-wonders.md) | rooms | D P V, live |
+| [Cartier stones](cartier-le-choeur-des-pierres.md) | jewels | D P V, live |
 | [The Great Harvest](the-great-harvest.md) | exhibition site | D P V, door |
 | [Woodbase](woodbase.md) | trade supplier | V |
 | [100 Years Without Monet](monet-100.md) | tribute scene | D P V, door |
