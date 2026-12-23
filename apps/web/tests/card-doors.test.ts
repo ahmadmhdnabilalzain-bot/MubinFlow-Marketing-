@@ -36,6 +36,8 @@ const BOXES: Record<string, [number, string[]]> = {
     [SVC + "intake-chat.ts", SVC + "adjust-chat.ts"]],
   "app/ads-preview/[order]/[plan]/page.tsx": [1,
     [WEB + "app/ads-preview/[order]/[plan]/actions.ts"]],
+  "app/ads-preview/[order]/[plan]/cause-form.tsx": [1,
+    [WEB + "app/ads-preview/[order]/[plan]/actions.ts"]],
 };
 /** Not a client's words: the team's, the owner's, a shared part, a
  * sample screen that sends nothing. */

@@ -91,7 +91,7 @@ describe("the scheduler's channel tells the devices", () => {
     const ch = pushChannel(mail, async () => { throw new Error("x"); });
     expect(await ch.send({ id: "m", client: CLIENT, to: "a@x.test",
       subject: "s", en: "e", ar: "a", reason: "delivery" }))
-      .toEqual({ ok: true });
+      .toEqual({ ok: true, delivered: true });
   });
 });
 
