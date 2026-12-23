@@ -202,6 +202,8 @@ desert's near half is fields. The chip then reads 60 per cent.
 
 | element | at rest | on pointer | pressed or done |
 | --- | --- | --- | --- |
+| enter without | small white | hand cursor, no | title fades in |
+| audio (C 32.3) | text | other change | 0.4 s |
 | card before a choice | flat | lifts, white glow | |
 | companion card | upright | +6%, white glow, 0.3 s | others |
 | | | | tuck behind, 0.4 s |
@@ -251,8 +253,9 @@ not heard: a steady low loop with a repeating beat of harmonics below
 about 1.5 kHz; short clicks on the choice screens; a bright pitched
 chime as the world turns (about 196, 212, 228 s); and blocks of broad
 noise up to 14 kHz while each world is on screen. What instrument or
-place it is, is unseen: nobody listened. Whether "enter without audio"
-is silent is still to be checked.
+place it is, is unseen: nobody listened. C clicks "enter without audio"
+at 32.8: sound had already begun at 31.75, as the pointer first moved,
+and carries on at the same -41 dB; Sounds reads ON later (C 98).
 
 ## 15. Words
 
