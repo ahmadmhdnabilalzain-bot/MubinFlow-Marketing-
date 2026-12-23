@@ -1,21 +1,21 @@
 Approval by silence: live run of the real code, stand-in makers,
 scripted answers, a moved clock. Nothing sent, nothing paid.
 
-1. A held post, by the client's choice (hours after it was shown)
+A held post, by the client's choice (hours after it was shown)
   default: 25 h not-yet, 49 h released, 73 h released
   72: 25 h not-yet, 49 h not-yet, 73 h released
   never: 25 h window-never, 49 h window-never, 73 h window-never
 
-2. Setting unreadable for 200 hours, then read again (choice 72)
+Setting unreadable for 200 hours, then read again (choice 72)
   approved by silence: 0 ; team item: open
   read again, team item: closed ; approved on that tick: 0
   80 hours later, approved by silence: 8
 
-3. Scheduling only reads the content order
+Scheduling only reads the content order
   unapproved after 10 days, queued: 0
   revised then approved, queued: 0 ; posts sent: 1
 
-4, 5 and 7. One client of each choice through a whole month
+One client of each choice through a whole month
 
   default 48: 16 of 16 approved by silence, waited 51 to 51 h
   direction: silence; scripts closed: 8; videos made: 8
@@ -53,8 +53,6 @@ time, hook, caption and hashtags. 8 video scripts wait for you: approve or edit
 each one by Tuesday 29 Dec at 12:00. A script with no answer by then is
 approved as written. No video is made before its script is approved.
 
-  never, idea not picked after 100 h: pieces made: 0
-
   never: 0 of 16 approved by silence
   direction: client; scripts closed: 0; videos made: 0
     [direction/choose] Before we design anything, pick the idea for this
@@ -80,7 +78,7 @@ Nothing is approved without your answer.
 ready. Approve it or tell us what to change. Nothing is made until you approve
 it.
 
-6. The month mail did not go
+The month mail did not go
   100 hours with the failure on record, approved: 0
   45 hours after it was sent, approved: 0
   54 hours after it was sent, approved: 16
