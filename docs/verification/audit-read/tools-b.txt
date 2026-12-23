@@ -190,3 +190,17 @@ f424c4c21baa tools/no-frames-to-claude.test.mjs
 463aaa80b5ac tools/note-overlap-wiring.test.mjs
 31f628e57c5e tools/note-overlap.test.mjs
 dad52ade61f4 tools/one-concept-build.test.mjs
+482d4e6436e7 tools/option-keep.test.mjs
+e0124843e11e tools/order-amend.test.mjs
+5d6e28d972c4 tools/order-consistency.test.mjs
+8039d0da65e6 tools/order-context.test.mjs
+e65bfc823fcb tools/order-margin.test.mjs
+03fffe370e89 tools/order-materials.test.mjs
+aae6823982d5 tools/order-sector.test.mjs
+acd244f241ce tools/order-steps-replay.test.mjs
+dc2e17f76d2e tools/order-timing.test.mjs
+79b67bd0c8f0 tools/order-wiring.test.mjs
+096b73f89a63 tools/outside-tools.test.mjs
+88ed9345a0f9 tools/own-site-brief-signoff.test.mjs
+1c87b3b4b8af tools/own-site-brief-v9.test.mjs
+e511228052dc tools/own-site-owner-director.test.mjs
