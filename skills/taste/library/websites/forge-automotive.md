@@ -128,15 +128,21 @@ paragraph with italic phrases; "> Play video"; then daylight photos of
 the finished car outdoors, full width and in pairs with thin black
 gutters; last "Next Build" very large with "Back to top" (p-build).
 
-**Stock car's page** (return visit, rec-20261223-185805). Number and
-price chips, the name in italic serif, one line, "Availability" and
-"Specification: View full specs". That link slides a drawer in from the
-right over the blurred page: price in gold, then folding groups
-(Overview: mileage, registration, fuel, body, engine, gearbox, doors,
-seats, emission class, colour, drive; Performance; Size & Dimensions;
-Running Costs). Below: daylight photos, then an oxblood "Purchase This
-Build" block with name, way of contact, email, optional message and
-"Submit enquiry". The card said 60 frames a second in desktop mode.
+**Stock car's page** (return visit, rec-20261223-185805). Number and price
+chips, the name in italic serif, one line, "Availability" and
+"Specification: View full specs". Coming in from "View build", the button's
+border draws and its letters roll under the pointer; the click takes the
+title away first and fades the rest to black (about 1 s) before the new page
+fades up. That link slides a drawer in from the right over the dimmed,
+blurred page (about 0.4 s); the group rows cascade in, each indented a step
+further, and Overview opens by itself. Over the page the pointer becomes a
+round "Close" badge; the cross slides the drawer out again. Inside: price in
+gold, then folding groups (Overview: mileage, registration, fuel, body,
+engine, gearbox, doors, seats, emission class, colour, drive; Performance;
+Size & Dimensions; Running Costs). Below: daylight photos, then an oxblood
+"Purchase This Build" block with name, way of contact, email, optional
+message and "Submit enquiry". The card said 60 frames a second in desktop
+mode.
 
 **Contact.** A car under a dark sheet in warm side light and "Every
 Build Starts With A Conversation". Scrolling floods the page oxblood
@@ -363,18 +369,10 @@ upload and a message; the earlier recordings are in the store.
 
 ## Where this stands
 
-Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 248 of 257,
-phone 31 of 31, tablet 8 of 8, earlier lane 20 of 35. `studied` stays
-null.
-Lane r1 is reading the walks again: desktop 257 of 257,
-phone 31 of 31, tablet 8
-of 8; return walk next.
+Sheets seen of made, by `tools/sheets-seen.mjs`, all read by lane r1:
+desktop 257 of 257, phone 31 of 31, tablet 8 of 8, return visit 37 of 37.
+The three short recordings of the first lane were not opened again.
+`studied` stays null.
 
-Open: nine desktop sheets and fifteen earlier-lane sheets never reached
-the reader (opened more than eight at once). The Privacy and Terms
-tabs, the "Play video" link, frames a second in the home's heaviest
-chapter. The return visit's recording is stored but was read only
-through single pictures, not sheets.
-
-Next step: run `sheets-seen` on the cut recordings and open what it
-names; cut rec-20261223-185805; then run `tools/site-study-pass.mjs`.
+Open: the Privacy and Terms tabs, the "Play video" link, frames a second
+in the home's heaviest chapter, the tablet menu and pages.
