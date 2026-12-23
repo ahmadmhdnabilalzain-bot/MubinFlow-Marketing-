@@ -1,6 +1,8 @@
 name: check
 on:
   pull_request:
+  # by hand, for a pull request that GitHub cannot test-merge
+  workflow_dispatch:
   push:
     branches: [main]
 permissions:
