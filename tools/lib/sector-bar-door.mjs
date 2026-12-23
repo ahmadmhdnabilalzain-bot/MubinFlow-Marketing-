@@ -10,6 +10,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
 import { barFor } from './sector-bar.mjs';
+import { barFirst } from './sector-bar-wins.mjs';
 import { currentScope } from './judging-hold.mjs';
 
 export class BarRefusal extends Error {
@@ -115,8 +116,7 @@ export function barDoor(c) {
   const block = barBlock(bar, judges(c),
     list(order.barReturns).filter((r) => r.seat === c.role));
   return {
-    into: (k) => ({ ...k, bar,
-      guides: [block, k.guides].filter(Boolean).join('\n\n') }),
+    into: (k) => ({ ...barFirst(k, block), bar }),
     /** Reads what the answer said; asks once more when a point is
      * missing. Returns the answer and the point numbers met. */
     take: async (a, again, dir) => {
