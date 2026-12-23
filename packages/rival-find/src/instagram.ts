@@ -29,8 +29,10 @@ Promise<{ handle?: string; how: string }> {
   for (const hit of hits) {
     const h = handleOf(hit.url);
     const flat = h?.replace(/[._]/gu, "");
-    if (h && flat && name && (flat.includes(name.slice(0, 6))
-      || name.includes(flat.slice(0, 6)))) return { handle: h,
+    // Three letters or fewer sit inside almost any name.
+    if (h && flat && (flat === name || (flat.length > 3 && name.length > 3
+      && (flat.includes(name.slice(0, 6))
+        || name.includes(flat.slice(0, 6)))))) return { handle: h,
       how: "search" };
   }
   return { how: "no handle found" };

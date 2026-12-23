@@ -11,10 +11,12 @@ const DAY = 86_400_000;
 async function candidates(b: ClientBrief, o: FindOptions,
   queries: string[]) {
   const seen = new Map<string, string>();
+  // The client's own address, read the way a hit's address is read.
+  const own = hostOf(`https://${b.host.replace(/^https?:\/\//iu, "")}`);
   for (const q of queries) {
     for (const h of await o.search.search(q)) {
       const host = hostOf(h.url);
-      if (host === "instagram.com" || host === b.host) continue;
+      if (host === "instagram.com" || host === own) continue;
       if (!seen.has(host)) seen.set(host, h.url);
     }
   }

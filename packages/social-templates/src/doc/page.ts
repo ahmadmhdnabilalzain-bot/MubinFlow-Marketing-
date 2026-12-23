@@ -1,6 +1,7 @@
 // One frame of a design document as one HTML page. Every word comes
 // from the piece's own copy and the brand's own files; the document only
 // says where each goes.
+import { safeSvg } from "../svg-guard";
 import fs from "node:fs";
 import { digitsFor, esc } from "../fit";
 import { visibleOf } from "../runs";
@@ -115,9 +116,7 @@ function markHtml(inp: FrameInput, p: Palette): string {
   const [v, side] = corner.split("-") as [string, string];
   const dark = isDarkGround(inp.frame.ground);
   const svg = inp.brand.wordmark?.[dark ? "onDark" : "onLight"];
-  if (svg && /<script|<foreignObject|\son\w+\s*=|javascript:/i.test(svg)) {
-    throw new Error("brand: the wordmark SVG holds script or a handler");
-  }
+  if (svg) safeSvg(svg);
   const name = svg ? `<span class="wm" style="height:${size}px">${svg}`
     + "</span>" : `<span class="name">${esc(inp.brand.name)}</span>`;
   const product = svg && inp.brand.product

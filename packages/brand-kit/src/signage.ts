@@ -15,7 +15,7 @@ import { pathOps } from "./pdf";
 import { MM } from "./print-page";
 import { inkOf } from "./print-vector";
 import { pageStreams } from "./print-vector-files";
-import { hexOf, variantHex } from "./svg";
+import { hexOf, variantHex, xmlText } from "./svg";
 import type { Colour, Identity, LockupName } from "./types";
 
 export type Sign = { id: string; label: string; wMm: number; hMm: number;
@@ -95,7 +95,7 @@ export function signSvg(id: Identity, f: Flat): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s.wMm} ` +
     `${s.hMm}" width="${r2(s.wMm / s.scale)}mm" ` +
     `height="${r2(s.hMm / s.scale)}mm" role="img">` +
-    `<title>${id.name} ${s.label}</title>` +
+    `<title>${xmlText(id.name)} ${s.label}</title>` +
     `<desc>${realNote(f)}</desc>\n${paths.join("\n")}\n</svg>\n`;
 }
 

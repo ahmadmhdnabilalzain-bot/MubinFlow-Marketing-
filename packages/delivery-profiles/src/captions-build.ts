@@ -49,7 +49,9 @@ function retime(cues: Cue[], l: CaptionLimits): void {
       ? cues[i + 1]!.start - l.gapSeconds : Infinity;
     const wanted = Math.min(Math.max(c.end, c.start + need),
       c.start + l.maxSeconds);
-    c.end = Math.max(Math.min(wanted, room), c.start + 0.2);
+    // A short floor keeps a caption visible, never over the next one.
+    const next = cues[i + 1]?.start ?? Infinity;
+    c.end = Math.max(Math.min(wanted, room), Math.min(c.start + 0.2, next));
   });
 }
 
