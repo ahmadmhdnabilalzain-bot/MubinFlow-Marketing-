@@ -471,3 +471,26 @@ two approval lines, lines listed by w-comments and w-positioning.
 - r3: Messenger accepted (arrival, Begin, outfit, gesture tray, errand
   counts compared). Siena sent back: menu times name no recording and do
   not fit rec-117 or rec-014. Lando drift line still to be added.
+
+## 23 December, 21:45Z
+
+- 15 of 53 confirmed. Closed: r3, r9, r12, r18, r19, r22. Read whole,
+  still to be compared with the recordings: Oryzo (r10), Dioriviera and
+  Moncler (r23), Kriss and Terminal Industries (r11), Vibrant Wellness
+  and M2 Clinic (r13). Gucci Dive (r23): three stills, no film found.
+- The study store was full (error -122). Grown from 80 to 140 GB, about
+  USD 4 a month more; nothing deleted. A store machine rented before
+  the change still sees 80: stop it and rent a new one.
+- Fetch kept files one after another: 17 at once gave one file.
+- PROMISED TO THE OWNER: when mubinflow.ae is upgraded, it is also
+  tried on ordinary devices (a laptop without a graphics card, an
+  ordinary phone), not only on the graphics machines.
+- He asked how useful 13 public video repositories are. Read, not run,
+  nothing installed. Worth borrowing after the study, in our own words
+  and with the source named: Vincentwei1021/mg-styles-15 (styles and
+  jury sheet), bmz404/ReelCue (sound locked to the picture, sound
+  checks), alisadiq-ai/favstash (reading the style of a film). Second
+  line: tuzhechen2005/opus-video-skills, Melvynx/video-agent-skills,
+  0xS4N4TG/papercut-explainer. Skip the other seven; the four that let
+  Claude watch films break 4ox (no film frames to Claude).
+  Remotion needs a paid licence above a company size; HyperFrames not.
