@@ -74,3 +74,37 @@ export async function retryEnquiry(db: SqlRunner, key: string) {
     + "key = $1) or (area = 'mail-try' and starts_with(key, $2))",
   [key, `${key}/`]);
 }
+
+/** The queued enquiry itself. */
+export async function enquiryRow(db: SqlRunner, key: string):
+  Promise<Enquiry | null> {
+  const r = await db.query("select value from host_kv where area = "
+    + "'outbox' and key = $1", [key]);
+  return r.rows[0] ? JSON.parse(String(r.rows[0].value)) as Enquiry : null;
+}
+
+/** Whether a try of it ended unknown: it may have gone. */
+export async function enquiryUncertain(db: SqlRunner, key: string):
+  Promise<boolean> {
+  const r = await db.query("select 1 from host_kv where area = 'mail-try' "
+    + "and starts_with(key, $1) and value like '%outcome unknown%'",
+  [`${key}/`]);
+  return r.rows.length > 0;
+}
+
+/** Points a queued enquiry at the client's address as it is now. */
+export async function readdressEnquiry(db: SqlRunner, key: string,
+  to: string): Promise<void> {
+  const row = await enquiryRow(db, key);
+  if (!row || row.to === to) return;
+  await db.query("update host_kv set value = $2 where area = 'outbox' and "
+    + "key = $1", [key, JSON.stringify({ ...row, to })]);
+}
+
+/** Old send marks of enquiries whose copy is gone. */
+export async function forgetSendMarks(db: SqlRunner, before: string) {
+  await db.query("delete from host_kv m where m.area in ('mail-done', "
+    + "'mail-try') and starts_with(m.key, 'form/') and m.updated_at < $1 "
+    + "and not exists (select 1 from host_kv o where o.area = 'outbox' and "
+    + "(m.key = o.key or starts_with(m.key, o.key || '/')))", [before]);
+}

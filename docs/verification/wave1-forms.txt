@@ -62,8 +62,26 @@ dead '#' links left in site-shaders: 0
 == web app's browser files hold none either)
 == Receiver limits (host-prod tests): the sender's address is the one our
 == proxy added. Past 30 an hour or 100 a day for a site, enquiries are
-== kept, thanked and mailed in one digest an hour, and the team queue gets
+== kept, thanked and mailed in hourly digests of a limited size, and the team queue gets
 == one matter. Only past 2,000 a day is a send refused, and that is filed.
+== One address, or one IPv6 /64, may send a site 50 a day (UAE day).
  ✓ tests/form-flood.test.ts > a busy form > loses none of 150 enquiries in a day 2632ms
  ✓ tests/form-flood.test.ts > a busy form > keeps a flood of 5,000 out of the inbox and refuses only past the hard ceiling, telling the team 16250ms
       Tests  2 passed (2)
+
+== Forms under strain (host-prod tests: the real receiver, sender and
+== database engine, a recording mail stand-in)
+ ✓ tests/form-guard.test.ts > one source > never takes more than its share of a site's day 2831ms
+ ✓ tests/form-guard.test.ts > one source > is a whole IPv6 /64 259ms
+ ✓ tests/form-guard.test.ts > one source > starts again with the UAE day 297ms
+ ✓ tests/form-guard.test.ts > one source > stays limited however many others come 37ms
+ ✓ tests/form-guard.test.ts > a digest > is split by size and count, and loses nothing 2507ms
+ ✓ tests/form-guard.test.ts > a digest > cannot be given a false entry by what a visitor writes 250ms
+ ✓ tests/form-guard.test.ts > a digest > is not sent twice for a resend, and another site is not hushed 261ms
+ ✓ tests/form-guard.test.ts > mail that failed > is not sent again when it may have gone 151ms
+ ✓ tests/form-guard.test.ts > mail that failed > is tried for a few rounds only, one alert for a site a day 419ms
+ ✓ tests/form-guard.test.ts > mail that failed > goes to the client's new address after a change 79ms
+ ✓ tests/form-guard.test.ts > mail that failed > leaves no old send marks behind 88ms
+ ✓ tests/form-guard.test.ts > a form that cannot send > is held at delivery and reported not ready 68ms
+ ✓ tests/form-guard.test.ts > a form that cannot send > thanks the visitor even when the team cannot be told 163ms
+      Tests  13 passed (13)
