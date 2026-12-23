@@ -1,119 +1,150 @@
-# Dioriviera (nearest project found for Dior Sauvage and Parfums)
+# Dioriviera (Christian Dior, collection world)
 
-SEEN FROM THE MAKER'S FILMS ONLY. This is NOT a Dior Sauvage or perfume site:
-no web project for Sauvage with a golden hour scene or a bottle was found. It
-is a Dior fashion collection world, studied as the nearest real Dior work.
+NOT VISITED: the house's sites are barred to automated visitors, and the
+maker's live copy answered 502. This study stands on the maker's case and
+backstage pages (immersive-g.com/projects/dioriviera-1) and their films.
+The films are the maker's edit: timings show how a thing moves, not how
+fast the live site runs. Nothing was hovered or pressed by us.
 
-- Link: https://immersive-g.com/projects/dioriviera-1/ (its live copy
-  answered 502 on 2026-12-23)
-- Kind: a collection world with products on plinths and a link to the shop
+This is NOT a Dior Sauvage or perfume site; see dior-rouge-dior.md for the
+Dior Parfums product page. It is the house's nearest full-screen 3D world.
+
+- Link: https://immersive-g.com/projects/dioriviera-1
+- Kind: a collection world with products on plinths and links to the shop
 - Business and audience: a fashion house; shoppers of a summer collection
-- Source: the owner's list names Dior; maker of this one: Immersive Garden
-- Seen: 2026-12-23: the case film (10 s, 1920 px) and a backstage film (5 s),
-  every sheet at ten pictures a second
-- Store: kept dior-dioriviera (hero.mp4, back.mp4)
+- Source: the owner's list names Dior; maker: Immersive Garden, whose page
+  says Awwwards, FWA and CSS Design Awards Site of the Day
+- Seen: 23 December 2026: screen films (hero, two clips, two phone, four
+  close views) and backstage films, every sheet at ten pictures a second
+- Store (kept dior): `dioriviera-*.mp4`
 
 ## 1. Page list
 
-Seen: opening scene and three product places. Top right names "Discover" and
-"About" pages; they were not shown.
+One journey through rooms: beach cove, orange garden, stair, water halls,
+elephant room, a last reveal of the monogram (the maker's words; not seen).
+Top right: "Discover" and "About" (in one view "Shop" and "About"); those
+pages were not shown.
 
 ## 2. Arrival
 
-The collection name rises letter by letter from behind the cliffs in about
-0.3 s; a small button fades in at about 1.5 s. A loader could not be seen.
+The cove with the small logo. The name rises letter by letter out of a
+hidden line in about 0.5 s; an outlined button fades in at about 1.5 s. A
+loader: not shown.
 
 ## 3. Shot list
 
-The film is an edit, so cut timing is not the site's own.
+A guided camera on a path; the films show "scroll to explore" by the
+pointer.
 
-- Opening: a beach cove with rocks, sea, a balustrade, small animals.
-- Garden: a printed path through orange leaves, white arches, a giraffe.
-- Bag: the camera closes on a tote on a white plinth.
-- Stair: a white spiral with a printed tread, clear water, rocks, a rainbow.
-- Sandal: on a stone stack in water; the camera circles it.
+- Cove: slow forward drift; rocks, sea, a blue print tiger walking.
+- Garden: the camera sweeps the orange wall and arches, then closes on a
+  tote on a white plinth with a giraffe behind (about 1 s from far to near).
+- Stair: it descends a white spiral whose treads carry the print; a rainbow
+  stands over it; then water and rocks open out.
+- Sandal: it circles a sandal on a stone stack (half a turn in about 1 s).
+- Halls: it walks a round hall with a fan above a plinth, water over stones,
+  a wall in carved relief, an elephant.
+- Between two halls the views cross-fade through each other in about 0.8 s.
+
+Share of scroll and settle time: not shown.
 
 ## 4. Models and scenes
 
-Rocks with real texture, animals as smooth white forms, flat cut leaves,
-products modelled with their real prints, water with rocks under it.
+Textured rocks, flat cut leaves in thousands, smooth white animals, white
+plaster halls, relief wall, products with their true prints (tote, sandal,
+fan, surfboard, scarf-like forms). Sea and pool water move; animals step.
 
 ## 5. Materials, light, effects
 
-Clear high sun with soft shadows, haze in the white rooms, water with
-refraction and reflection, a rainbow flare on the stair.
+- High sun with long soft shadows; haze in the white halls.
+- Water shows the stones under it, ripples and mirrors the walls; ripples
+  also lie on the ceiling.
+- The signature: the blue print paints onto the floor path, the giraffe and
+  the elephant as the pointer passes, then fades behind it (about 1 s to
+  cover the giraffe; the phone film shows the trail fading in about 2 s).
+- A soft dark vignette at the screen's edges.
 
 ## 6. Colour and theme
 
-Sky blue, sand and rock; then saturated orange against white and toile blue;
-then white stone and pale water. Daylight, not golden hour.
+Sky blue, sand and rock; saturated orange against white and toile blue;
+white and pale water; in one view a pink and peach evening sky over a calm
+sea. No dark/light switch.
 
 ## 7. Type
 
-A tall condensed white sans for the name and product titles; tiny light sans
-for description and links; a small serif house logo top centre.
+A tall condensed white sans for the name (about two fifths of the width)
+and product titles; tiny light sans for description and links; a small
+serif house logo.
 
 ## 8. Layout
 
-Scene full bleed. Product title, one line and a link bottom left with colour
-dots; logo top centre; two links top right; sound bottom right.
+Scene full bleed. Product title, one line, "discover" and colour dots
+bottom left; logo top; two links top right; sound bottom right.
 
 ## 9. Menu and moving about
 
-A guided camera from place to place; a round marker over each product.
-Scroll or click could not be told from the film.
+Scroll moves along the path; a white disc marks a product place. Menu open
+states and language: not shown.
 
 ## 10. Page changes
 
-Could not be told: the film cuts.
+Room to room is one camera, or a cross-fade. The "about" and "discover"
+changes: not shown.
 
 ## 11. Buttons, links, cursor
 
-Product marker (white disc), "Discover" link, colour dots, a "360 view" ring
-hint beside the sandal. States on hover: could not be seen.
+A thin ring follows the pointer and carries "scroll to explore"; a large
+"Discover" ring appears over a product on the phone; a "drag for 360 view"
+ring by the sandal; white discs; colour dots. Hover states of the links:
+not shown.
 
 ## 12. Play
 
-Turn around a product (the 360 ring); pick a colour; follow to the shop (the
-maker's backstage text says it links to the online shop).
+Paint the print with pointer or finger; turn a product (360 ring); pick a
+colour; go to the shop.
 
 ## 13. Pictures and film
 
-No photography on screen: all 3D. The backstage film shows mood boards and
-drawn layouts of each room before building.
+No photography: all 3D. Backstage films show mood boards, drawn plans of
+each room, grey block models and camera paths before the finish.
 
 ## 14. Sound
 
-A sound button is on screen; the maker lists sound design. Not judged.
+A sound button on every screen; the films carry no sound track.
 
 ## 15. Words
 
-Name, product title, material line, "Discover". Very little.
+Name, product title, one material line, "discover", "scroll to explore".
 
 ## 16. How it sells
 
-Each product has its name and a link to the shop; price not seen.
+Each product has its name and a way to the shop; price not seen.
 
 ## 17. Phone
 
-Could not be seen.
+Two screen films and a film of a hand with a phone: the same worlds
+upright, camera wider, logo left with "Discover" and "About" top, sound
+bottom right; a finger draws the print trail; a large "Discover" ring under
+the product. Frame rate, loading and tablet: not shown.
 
 ## 18. Speed
 
-Could not be seen.
+Not shown.
 
 ## 19. The owner's words
 
-- "Full-screen WebGL spatial environments": seen.
-- "Golden-hour atmospheric shaders": not on this project; clear daylight.
+- "Full-screen WebGL spatial environments": SHOWN.
+- "Golden-hour atmospheric shaders": mostly clear daylight; one pink and
+  peach evening sea on the phone. A golden hour scene as such: not shown.
 - "Interactive 3D bottle inspection": no bottle; a 360 view of a sandal.
 
 ## 20. Why it feels expensive
 
 1. Each product stands in its own place, lit like a set.
-2. The collection's print becomes paths and stairs.
+2. The collection's print is the paths, stairs, animals and the pointer's
+   trail: the brand is what the visitor paints with.
 3. Three colours at a time, strong and clean.
-4. Big empty sky and water around small products.
+4. Big empty sky and water round small products.
 5. One calm camera that leads.
 
 A cheaper version would put cut-outs on a beach photograph.
@@ -121,9 +152,13 @@ A cheaper version would put cut-outs on a beach photograph.
 ## 21. For our agents
 
 - Principle: build the world from the collection's own print and colour.
+- Principle: let the pointer reveal the brand's pattern on the world.
 - Principle: give each product a plinth, a name, one line and the shop link.
-- Recipe: sketch each room first; a few textured rocks, simple white forms,
-  water shader, product models with true prints, a camera on a path, 360 on
-  the hero. The client supplies product scans or photographs and the print.
-- A small client's site would use one place with three products and prices.
-- Use it as an idea to adapt, never a scene to copy.
+- Recipe: sketch each room and its plan first; block it in grey; a few
+  textured rocks and simple white forms; a water shader; a trail mask drawn
+  from pointer positions that mixes the print into white materials; a camera
+  on a path driven by scroll; 360 on the hero product. The client supplies
+  product scans or photographs and the print.
+- A small client's site: one place, three products with prices, the pattern
+  trail on the floor.
+- Use these as ideas to adapt, never a scene to copy.

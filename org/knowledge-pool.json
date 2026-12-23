@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 107,
-   "bytes": 406457
+   "files": 108,
+   "bytes": 415868
   },
   "logo-and-identity/taste": {
    "files": 144,
@@ -42492,11 +42492,18 @@
        2793
       ],
       "dior-dioriviera.md": [
-       "Dioriviera (nearest project found for Dior Sauv...",
-       "SEEN FROM THE MAKER'S FILMS ONLY. This is NOT a...",
-       "4a423995575c6fd1",
+       "Dioriviera (Christian Dior, collection world)",
+       "NOT VISITED: the house's sites are barred to au...",
+       "241e52705bc5be7d",
        "taste",
-       4372
+       6312
+      ],
+      "dior-rouge-dior.md": [
+       "Rouge Dior (Christian Dior Parfums)",
+       "NOT VISITED: the house's site is barred to auto...",
+       "eafe352ea3abdd7b",
+       "taste",
+       7407
       ],
       "estheet.md": [
        "Estheet",
@@ -42627,9 +42634,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "c51f77ad52ea8ce1",
+       "2a47f7d2ba1858d2",
        "taste",
-       15422
+       15486
       ],
       "ironflow.md": [
        "Ironflow",
