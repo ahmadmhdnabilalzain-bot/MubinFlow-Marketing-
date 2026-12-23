@@ -296,6 +296,24 @@
    "readAt": "2026-12-18",
    "source": "https://fal.ai/models/alibaba/happy-wan/text-to-video"
   },
+  "fal/blackforestlabs/flux-3.1:1k": {
+   "micros": 30000,
+   "unit": "picture",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image"
+  },
+  "fal/blackforestlabs/flux-3.1:2k": {
+   "micros": 60000,
+   "unit": "picture",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image"
+  },
+  "fal/blackforestlabs/flux-3.1:4k": {
+   "micros": 280000,
+   "unit": "picture",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image"
+  },
   "fal/fal-ai/elevenlabs/dubbing": {
    "micros": 10000,
    "unit": "second of film",
@@ -341,28 +359,10 @@
    "readAt": "2026-12-18",
    "source": "https://fal.ai/models/google/nano-banana-3"
   },
-  "fal/blackforestlabs/flux-3.1:1k": {
-   "micros": 30000,
-   "unit": "picture",
-   "readAt": "2026-12-22",
-   "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image"
-  },
-  "fal/blackforestlabs/flux-3.1:2k": {
-   "micros": 60000,
-   "unit": "picture",
-   "readAt": "2026-12-22",
-   "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image"
-  },
-  "fal/blackforestlabs/flux-3.1:4k": {
-   "micros": 280000,
-   "unit": "picture",
-   "readAt": "2026-12-22",
-   "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image"
-  },
   "fal/meta/muse-image-2:image": {
    "micros": 10000,
    "unit": "picture",
-   "readAt": "2026-12-22",
+   "readAt": "2026-12-18",
    "source": "https://fal.ai/models/meta/muse-image-2"
   },
   "fal/muse-video-2:second": {

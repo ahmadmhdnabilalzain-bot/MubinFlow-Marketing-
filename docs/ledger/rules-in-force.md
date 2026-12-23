@@ -2020,3 +2020,15 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4zr: every 30 minutes while work runs, the lead refreshes the chat record
   (tools/chat-record.mjs), brings HANDOVER.md and docs/briefs/lead-notes.md up
   to date, and pushes.
+- 4zs: the film's work shown so far (key frames and script) is refused and
+  stopped; none of it is reused, and no new film is made before its script is
+  written from the pool's script guides and read by the owner (4xa).
+- 4zt: a seat's call on an order that names no action is given the action of its
+  step by code; work shown to a reader carries the guides it was made and judged
+  by; a piece whose calls opened none is not shown. The check that finds such a
+  call runs on every push.
+- 4zu: "Yea social content is rejected". Rule, wider than 4zs: every social
+  piece made so far for MubinFlow (carousel, motion graphics, film) is refused
+  and none of it is reused.
+- 4zv: the 23 rules of the debt list that were due on 22 December are due on 31
+  December. No other date moves.
