@@ -6,7 +6,8 @@ color-mix(in srgb,var(--accent) 45%,var(--bg)),transparent 70%),
 radial-gradient(70% 70% at 0 100%,
 color-mix(in srgb,var(--accent) 24%,var(--bg)),transparent 70%),
 var(--raised)}
-.blk-louvres .bk-wall{display:grid;position:relative;z-index:1;min-height:30rem;align-content:end;
+.blk-louvres .bk-wall{display:grid;position:relative;z-index:1;min-height:30rem;
+align-content:end;
 padding:var(--pad);grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));
 gap:2rem}
 .blk-louvres .bk-wall span{display:block;font-size:clamp(1.5rem,2.6vw,2.4rem);

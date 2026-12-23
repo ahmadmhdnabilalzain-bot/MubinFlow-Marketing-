@@ -14,8 +14,9 @@ box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,var(--bg))}
 padding:var(--pad)}
 .blk-spine .bk-no{display:block;font-size:2rem;color:var(--accent-text);
 font-variant-numeric:tabular-nums}
-.blk-spine h3{font-size:clamp(1.6rem,3vw,2.6rem);margin:.5rem 0 .75rem}
-.blk-spine p{margin:0;font-size:1.15rem}
+.blk-spine :not(.bk-head)>h3{font-size:clamp(1.6rem,3vw,2.6rem);
+margin:.5rem 0 .75rem}
+.blk-spine :not(.bk-head)>p{margin:0;font-size:1.15rem}
 @media(min-width:56rem){
 .blk-spine .bk-light{inset-inline-start:calc(50% - 1.5px)}
 .blk-spine .bk-nodes{gap:0}

@@ -9,9 +9,10 @@ color-mix(in srgb,var(--accent) 30%,var(--raised)),var(--raised) 75%)}
 position:absolute;z-index:-1;inset:7%;border-radius:var(--bk-r);
 border:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
 .blk-tunnel .bk-room::after{inset:14%}
-.blk-tunnel h3{font-size:clamp(2.2rem,6vw,5rem);margin:0 0 1rem;
+.blk-tunnel :not(.bk-head)>h3{font-size:clamp(2.2rem,6vw,5rem);margin:0 0 1rem;
 max-width:16ch}
-.blk-tunnel p{font-size:1.25rem;margin:0;max-width:40ch;color:var(--ink)}
+.blk-tunnel :not(.bk-head)>p{font-size:1.25rem;margin:0;max-width:40ch;
+color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
 .blk-tunnel .bk-rooms{perspective:none}

@@ -5,8 +5,8 @@ grid-template-columns:3rem 1fr;align-items:baseline;
 border-block-end:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .blk-index-peek .bk-no{color:var(--accent-text);
 font-variant-numeric:tabular-nums}
-.blk-index-peek h3{margin:0;font-size:clamp(1.8rem,3.6vw,3.2rem)}
-.blk-index-peek p{grid-column:2;margin:0;font-size:1.15rem}
+.blk-index-peek :not(.bk-head)>h3{margin:0;font-size:clamp(1.8rem,3.6vw,3.2rem)}
+.blk-index-peek :not(.bk-head)>p{grid-column:2;margin:0;font-size:1.15rem}
 .blk-index-peek .bk-pic{grid-column:2;display:block;aspect-ratio:4/3;
 overflow:hidden;border-radius:var(--bk-r)}
 .blk-index-peek .bk-pic img{width:100%;height:100%;object-fit:cover}
@@ -38,7 +38,8 @@ opacity:1;transform:rotateY(calc(var(--dir) * -9deg));z-index:2}
 .blk-index-peek .bk-entry:is(:hover,:focus) p{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
-.blk-index-peek h3{animation:bk-idx both ease-out;animation-timeline:view();
+.blk-index-peek :not(.bk-head)>h3{animation:bk-idx both ease-out;
+animation-timeline:view();
 animation-range:entry 0% cover 30%}}}
 @media(prefers-reduced-motion:reduce){
 .blk-index-peek .bk-pic{transition:none}}

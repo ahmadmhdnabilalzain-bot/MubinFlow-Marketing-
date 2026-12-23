@@ -14,8 +14,9 @@ align-content:end;min-height:22rem;border-radius:var(--bk-r);
 background:radial-gradient(100% 90% at 100% 0,
 color-mix(in srgb,var(--accent) 36%,var(--raised)),var(--raised) 68%)}
 .blk-strips input:checked+label+.bk-open{display:grid}
-.blk-strips h3{font-size:clamp(2.2rem,5vw,4.5rem);margin:0}
-.blk-strips p{font-size:1.25rem;margin:0;max-width:42ch;color:var(--ink)}
+.blk-strips :not(.bk-head)>h3{font-size:clamp(2.2rem,5vw,4.5rem);margin:0}
+.blk-strips :not(.bk-head)>p{font-size:1.25rem;margin:0;max-width:42ch;
+color:var(--ink)}
 .blk-strips .bk-pic{display:block;aspect-ratio:16/9;overflow:hidden;
 border-radius:var(--bk-r)}
 .blk-strips .bk-pic img{width:100%;height:100%;object-fit:cover}

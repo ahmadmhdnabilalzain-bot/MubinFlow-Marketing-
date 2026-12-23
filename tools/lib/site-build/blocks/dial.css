@@ -5,8 +5,8 @@
 background:var(--raised)}
 .blk-dial .bk-no{font-size:2.5rem;color:var(--accent-text);
 font-variant-numeric:tabular-nums}
-.blk-dial h3{font-size:clamp(1.8rem,3.2vw,2.8rem);margin:.5rem 0}
-.blk-dial p{font-size:1.2rem;margin:0}
+.blk-dial :not(.bk-head)>h3{font-size:clamp(1.8rem,3.2vw,2.8rem);margin:.5rem 0}
+.blk-dial :not(.bk-head)>p{font-size:1.2rem;margin:0}
 @media(min-width:56rem){
 .blk-dial .bk-dialbox{display:grid;grid-template-columns:5fr 7fr;
 column-gap:4rem;view-timeline-name:--bk-dial}

@@ -11,8 +11,9 @@ color-mix(in srgb,var(--accent) 26%,var(--raised)),var(--raised) 70%);
 border-block-start:1px solid color-mix(in srgb,var(--ink) 34%,transparent);
 box-shadow:var(--bk-lift)}
 .blk-floor-tiles .bk-floor li:nth-child(even){margin-block-start:2.5rem}
-.blk-floor-tiles h3{margin:0;font-size:clamp(1.6rem,2.4vw,2.25rem)}
-.blk-floor-tiles p{margin:0;font-size:1.15rem;color:var(--ink)}
+.blk-floor-tiles :not(.bk-head)>h3{margin:0;font-size:clamp(1.6rem,2.4vw,
+2.25rem)}
+.blk-floor-tiles :not(.bk-head)>p{margin:0;font-size:1.15rem;color:var(--ink)}
 .blk-floor-tiles .bk-pic{display:block;aspect-ratio:4/3;overflow:hidden;
 border-radius:var(--bk-r)}
 .blk-floor-tiles .bk-pic img{width:100%;height:100%;object-fit:cover}

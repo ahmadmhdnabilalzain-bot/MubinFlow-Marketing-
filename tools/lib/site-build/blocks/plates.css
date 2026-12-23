@@ -3,8 +3,9 @@
 .blk-plates .bk-layers{display:grid;gap:1rem}
 .blk-plates .bk-layers li{padding:var(--pad);border-radius:var(--bk-r);
 background:var(--raised);border-inline-start:3px solid var(--accent)}
-.blk-plates h3{font-size:clamp(1.6rem,2.6vw,2.4rem);margin:0 0 .5rem}
-.blk-plates p{margin:0;font-size:1.15rem}
+.blk-plates :not(.bk-head)>h3{font-size:clamp(1.6rem,2.6vw,2.4rem);
+margin:0 0 .5rem}
+.blk-plates :not(.bk-head)>p{margin:0;font-size:1.15rem}
 @media(min-width:56rem){
 .blk-plates .bk-rig{display:grid;grid-template-columns:1fr 1fr;gap:4rem;
 align-items:center;view-timeline-name:--bk-rig}

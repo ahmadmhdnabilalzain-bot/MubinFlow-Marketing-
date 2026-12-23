@@ -1,8 +1,8 @@
 .blk-depth-type{overflow-x:clip}
 .blk-depth-type .bk-well{perspective:900px;overflow:clip;
-padding-block:1rem}
+padding:1rem .75rem}
 .blk-depth-type .bk-layers{transform-style:preserve-3d;display:grid}
-.blk-depth-type .bk-layers li{font-size:clamp(2.6rem,9vw,8.5rem);
+.blk-depth-type .bk-layers li{font-size:clamp(2.1rem,9vw,8.5rem);
 font-weight:600;padding-block:.15em;
 overflow-wrap:anywhere}
 html[lang=ar] .blk-depth-type .bk-layers li{line-height:1.6}
@@ -17,6 +17,6 @@ animation-timeline:view();animation-range:entry 0% cover 42%}
 .blk-depth-type .bk-layers li:nth-child(even){animation-name:bk-depth2}}}
 @keyframes bk-depth{from{transform:translateZ(-700px) rotateX(35deg);
 opacity:.1}}
-@keyframes bk-depth2{from{transform:translateZ(320px) rotateX(-30deg);
+@keyframes bk-depth2{from{transform:translateZ(70px) rotateX(-30deg);
 opacity:.1}}
 html[lang=en] .blk-depth-type .bk-layers li{line-height:1.08}

@@ -11,7 +11,7 @@ color:var(--accent-ink)}
 .blk-lens-toggle .bk-answers{flex-basis:100%;margin-block-start:2rem}
 .blk-lens-toggle .bk-q{display:grid;gap:.75rem 3rem;padding-block:2rem;
 border-block-start:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
-.blk-lens-toggle h3{margin:0;font-size:1.3rem;color:var(--muted)}
+.blk-lens-toggle :not(.bk-head)>h3{margin:0;font-size:1.3rem;color:var(--muted)}
 .blk-lens-toggle .bk-slot{perspective:900px}
 .blk-lens-toggle .bk-slot p{display:none;margin:0;max-width:none;
 font-size:clamp(1.8rem,4.4vw,3.75rem);font-weight:600;

@@ -1,6 +1,7 @@
 .blk-faceoff{overflow-x:clip}
 .blk-faceoff .bk-duel{display:grid;gap:3rem}
-.blk-faceoff h3{text-align:center;font-size:clamp(1.4rem,2.6vw,2.2rem);
+.blk-faceoff :not(.bk-head)>h3{text-align:center;font-size:clamp(1.4rem,2.6vw,
+2.2rem);
 margin:0 0 1rem}
 .blk-faceoff .bk-pair{display:grid;gap:.5rem}
 .blk-faceoff .bk-pair p{margin:0;padding:var(--pad);

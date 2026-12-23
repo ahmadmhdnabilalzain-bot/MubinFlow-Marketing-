@@ -11,19 +11,22 @@ background:radial-gradient(120% 70% at 50% 0,
 color-mix(in srgb,var(--accent) calc(18% + var(--i) * 7%),var(--raised)),
 var(--raised) 75%);
 border-block-start:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
-.blk-coverflow h3{margin:0;font-size:clamp(1.8rem,3vw,2.6rem)}
-.blk-coverflow p{margin:0;font-size:1.15rem;color:var(--ink)}
+.blk-coverflow :not(.bk-head)>h3{margin:0;font-size:clamp(1.8rem,3vw,2.6rem)}
+.blk-coverflow :not(.bk-head)>p{margin:0;font-size:1.15rem;color:var(--ink)}
 .blk-coverflow .bk-pic{display:block;aspect-ratio:4/3;overflow:hidden;
 border-radius:var(--bk-r)}
 .blk-coverflow .bk-pic img{width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
-.blk-coverflow .bk-reel li{animation:bk-cover both linear;
+html[dir=ltr] .blk-coverflow .bk-reel li{animation:bk-cover both linear;
 animation-timeline:view(inline)}
-html[dir=rtl] .blk-coverflow .bk-reel li{animation-name:bk-cover2}}}
+/* sideways timelines run backwards right to left: there each card turns
+   to face the visitor as it rises into view */
+html[dir=rtl] .blk-coverflow .bk-reel li{animation:bk-face2 both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 40%}
+}}
 @keyframes bk-cover{0%{transform:perspective(1100px) rotateY(-42deg)
 scale(.84);opacity:.5}30%,70%{transform:none;opacity:1}
 100%{transform:perspective(1100px) rotateY(42deg) scale(.84);opacity:.5}}
-@keyframes bk-cover2{0%{transform:perspective(1100px) rotateY(42deg)
-scale(.84);opacity:.5}30%,70%{transform:none;opacity:1}
-100%{transform:perspective(1100px) rotateY(-42deg) scale(.84);opacity:.5}}
+@keyframes bk-face2{from{transform:perspective(1100px) rotateY(42deg);
+opacity:.4}}
