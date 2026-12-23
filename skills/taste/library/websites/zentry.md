@@ -18,10 +18,11 @@ are on phone-walk.mp4 (50 s). The first 0.9 s is the previous page.
 ## 1. Page list
 
 Home, About and Contact in the header; zTerminal, Radiant and Zigma lead to
-other sites (arrow marks). "Products" opens a drop-down; "Whitepaper" is a
-document link. Footer: Home, About, Contact, the five products (one greyed),
-Discord, X, YouTube, Medium, Media Kit, Privacy Policy. Visited: home, the
-top of About. Not yet: Contact, the drop-down, privacy, not-found.
+other sites (arrow marks). "Products" opens a full-screen dark layer;
+"Whitepaper" is a document link. Footer: Home, About, Contact, the five
+products (one greyed), Discord, X, YouTube, Medium, Media Kit, Privacy
+Policy. Visited: home, About to its stack chapter, Contact, the Products
+layer.
 
 ## 2. Arrival
 
@@ -53,7 +54,7 @@ Ch 2, the statement (0:36 to 0:58)
 - The black hero leaves by the top over a pale page. A tiny "welcome to
   Zentry" types in, then "Human life powers AI and AI expands human
   potential" arrives word by word (0:38.1 to 38.65, about 0.1 s a word),
-  each tilted and settling.
+  each tilted and settling. It types in again each time it re-enters.
 - A dark slanted card rises with a glass ball in violet light; a ribbed
   chrome hand rises into the card from its foot.
 - Under it: one bold line and three grey ones.
@@ -76,7 +77,8 @@ Ch 5, "The symbiotic world powered by ZENT" (1:52 to 2:26)
 - The headline swings up from small and tilted (1:52.1 to 1:52.9), pins top
   left with a black "Enter vault" pill. Below it a list 01 to 03 types in;
   the item in reach grows, gains a rail and a paragraph, and hands over to
-  the next in about 0.35 s as the scroll goes on.
+  the next in about 0.35 s. With the page still it moves on by itself about
+  every 8 s.
 
 Ch 6, mission (2:28 to 2:38)
 - "We're building a new reality that rewards user and empowers humans and AI
@@ -154,20 +156,26 @@ ch 7). The header turns dark or light to match. No user switch.
 ## 9. Menu and moving about
 
 - Desktop: logo, "Products" and "Whitepaper" pills left; zTerminal, About,
-  Contact right, each with an arrow. No full-screen menu.
-- Scrolling down hides the header. A nudge up slides a black rounded bar
-  with the whole header down in about 0.3 s; scrolling down again takes it
-  away in the same time.
+  Contact right, each with an arrow.
+- Products: a full-screen dark violet layer, "scroll to select" at the top,
+  an X top right. Huge product names stacked left, the chosen one white and
+  the rest violet; tilted pale 3D cards right (a cluster of violet balls that
+  opens and closes, one glass ball, a field of small peaks, art tiles); two
+  lines and a "Launch site" or "Coming soon" pill. The names type in on
+  opening.
+- Scrolling down hides the header. A nudge up slides a black rounded bar with
+  the whole header down in about 0.3 s. The bar also came down now and then
+  in a slow downward scroll (6:16.8 to 6:21.5).
 - Under the pointer the logo gets a thin outlined box and a hand.
 - The current page's link is ringed.
 - Phone: logo, "Products" pill, a two-line burger (not opened).
 
 ## 10. Page changes
 
-Home to About. No click on the About link was filmed: the pointer was
-resting on the logo, top left, when the screen cut at about 7:25.55, so this
-is most likely the address being opened, which replays the loader. What a
-click on the header link does is still to be seen.
+The loader is the page change: Home to About, About to Contact and Contact to
+Home all run black, violet folding into the Z, a short hold, the mark
+swelling, a pale five-sided window, then the headline swinging in. About 4 to
+5 s. Home comes back with its own intro. On the first walk, from 7:25.55:
 
 | Time | What happens |
 |---|---|
@@ -179,14 +187,22 @@ click on the header link does is still to be seen.
 | 28.75 to 29.6 | pale five-sided window opens |
 | 29.7 to 30.6 | "About Zentry" swings in, huge and black |
 
-About 5 s: the loader used again. On About, the violet slab tilts and grows
-with scroll, then "Our project: human-agentic operating system" swings in.
+About: a violet slab with the Z mark rises, tilts level and fills the screen;
+"Our project: human-agentic operating system" with a glass orb on a starred
+card; "Our mission" in three centred lines; the ground fades to black for
+"Zentry stack", then three layers one at a time (zApp, zAI, zData), name left
+and paragraph right, on a ground that warms to dark violet.
+
+Contact: huge "Contact us", a violet card covered in moving dot waves that
+levels as you scroll, then "Get in touch with us" and four numbered blocks
+(general, careers, partner, press), each a mail address in an outlined pill.
+No form.
 
 ## 11. Buttons, links, cursor
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Header link | white capitals, arrow | not shown | ringed on its page |
+| Header link | white capitals, arrow | white pill | ringed on its page |
 | Logo | wordmark | thin box, hand | not shown |
 | Products, Whitepaper | pale pills | not shown | not shown |
 | Enter vault | black pill | not shown | not shown |
@@ -194,7 +210,7 @@ with scroll, then "Our project: human-agentic operating system" swings in.
 | Contact us | outlined pill | not shown | not shown |
 
 System pointer only; no custom cursor. A thin outlined box showed at the top
-left just before the About click; what it is was not shown.
+left while the pointer rested on the logo.
 
 ## 12. Play
 
@@ -222,8 +238,8 @@ what can be bought.
 
 Sells belonging to a token and ecosystem: product names, "Enter vault" at
 about a quarter of the way, figures, well-known backers, then "Contact us"
-near the foot and in the header. No price and no form on the home page. The
-Contact page was not seen.
+near the foot and in the header. No price and no form on any page seen: the
+Contact page gives four mail addresses.
 
 ## 17. Phone
 
@@ -232,8 +248,9 @@ Contact page was not seen.
   read.
 - The statement breaks into three lines and slides in from the left.
 - The card stayed a thin empty outline: no dark fill, ball or hand. It grows
-  to full screen (phone 28.5 to 28.9 s), leaving about 5 s of blank pale
-  screen with only the caption.
+  to full screen (phone 28.5 to 28.9 s); its top and foot edges then lie
+  across the caption as two stray lines until about 34 s, on a blank pale
+  screen. The second visit showed the same.
 - Panels stack, one column, fading up in about 0.5 s, empty.
 - The walk ends at the zAI panel (50 s): nothing below it was filmed.
 - Frame rate and tablet: not measured.

@@ -54,8 +54,8 @@ Ch 1, the peaks (0 to 46 s; ch1-home.jpg)
 
 Ch 2, above the cloud (46.7 to 78 s; ch2-*.jpg)
 - Push 1 (46.7 s): header fades out (0.3 s), logo fades while rising (about
-  1.1 s, 46.9 to 48.0), hint goes by 48.4, camera pulls back and up; peaks shrink to about a third by
-  49.5 s while cloud rises round them.
+1.1 s, 46.9 to 48.0), hint goes by 48.4, camera pulls back and up; peaks
+  shrink to about a third by 49.5 s while cloud rises round them.
 - A section name and small tick marks appear lower left at 49.3 s; the one-
   line statement of what the company is rises bottom right at 49.5 s.
 - Push 2 (57 s): statement leaves by the top; a short paragraph and a text
