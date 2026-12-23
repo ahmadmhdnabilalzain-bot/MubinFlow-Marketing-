@@ -50,6 +50,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const adAccountList = new Map<string, Record<string, unknown>[]>();
   const accountRows = new Map<string, Record<string, unknown>[]>();
   const profiles = new Map<string, string>();
+  const changes = new Map<string, { status: number; body: unknown }>();
   const uploads: FakeZernio["uploads"] = new Map();
   const next = { partial: false, lose: false };
   let tiktokInfo: Record<string, unknown> = { platform: "tiktok",
@@ -65,6 +66,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     const body = r.body ? JSON.parse(r.body) : null;
     calls.push({ method: r.method, url: r.url, body });
     const path = u.pathname.replace(/^\/v\d+/, "");
+    const idem = r.headers["idempotency-key"];
     const queued = fails.get(path);
     if (queued?.length) return { status: queued.shift()!, body: {
       error: { retryable: true } } };
@@ -157,7 +159,17 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
       jobs.set(job.id, job);
       return { status: 202, body: { ...job, result: null } };
     }
+    const seen = /^\/campaigns\/([^/]+)\/live-status$/.exec(path);
+    if (seen) {
+      const c = campaigns.get(decodeURIComponent(seen[1]!));
+      return c ? { status: 200, body: { statusReadAt:
+        new Date().toISOString(), platformStatus: c.paused ? "PAUSED"
+          : "ACTIVE" } } : { status: 404, body: null };
+    }
     if (path === "/campaigns/status-changes") {
+      // a key already used is answered from memory: nothing is done
+      const kept = changes.get(idem ?? "");
+      if (idem && kept) return kept;
       const rows = ((body?.campaigns ?? []) as { platformCampaignId:
         string }[]).map((x) => {
         const c = campaigns.get(x.platformCampaignId);
@@ -177,7 +189,9 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
               x) => x.skipped).length, failed: rows.filter((x) =>
               "error" in x).length }, results: rows } };
       jobs.set(job.id, job);
-      return { status: 202, body: { ...job, result: null } };
+      const answer = { status: 202, body: { ...job, result: null } };
+      if (idem) changes.set(idem, answer);
+      return answer;
     }
     const jm = /^\/jobs\/([^/]+)$/.exec(path);
     if (jm) {
@@ -213,6 +227,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     return { status: 404, body: null };
   };
   const expireKeys = () => {
+    changes.clear();
     for (const [k, v] of [...posts]) {
       posts.delete(k);
       posts.set(`gone:${posts.size}:${k}`, v);
