@@ -3208,17 +3208,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"79c1d24547",
+   "hash":"af8436be47",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [77,2,"Ten patterns that separate the top from the average"],
-   [129,2,"Gulf and Arabic pieces"],
-   [184,2,"Gulf government services"],
-   [217,2,"Not studied"],
-   [266,2,"Choosing"]
+   [78,2,"Ten patterns that separate the top from the average"],
+   [130,2,"Gulf and Arabic pieces"],
+   [185,2,"Gulf government services"],
+   [218,2,"Not studied"],
+   [267,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
@@ -3686,6 +3686,35 @@
    [53,2,"What a weak version does instead"],
    [58,2,"Lessons for our agent"],
    [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "zettajoule.md",
+   "hash":"b2d221bb35",
+   "tags":[
+   "blue","page","seen","reactor","could","small","heat","pale"
+  ],"sections":[
+   [1,1,"ZettaJoule"],
+   [15,2,"1. Page list"],
+   [22,2,"2. Arrival"],
+   [29,2,"3. Shot list"],
+   [58,2,"4. Models and scenes"],
+   [64,2,"5. Materials, light, effects"],
+   [69,2,"6. Colour and theme"],
+   [75,2,"7. Type"],
+   [80,2,"8. Layout"],
+   [85,2,"9. Menu and moving about"],
+   [90,2,"10. Page changes"],
+   [96,2,"11. Buttons, links, cursor"],
+   [101,2,"12. Play"],
+   [105,2,"13. Pictures and film"],
+   [110,2,"14. Sound"],
+   [114,2,"15. Words"],
+   [119,2,"16. How it sells"],
+   [125,2,"17. Phone"],
+   [129,2,"18. Speed"],
+   [133,2,"19. The owner's words"],
+   [140,2,"20. Why it feels expensive"],
+   [146,2,"21. For our agents"]
   ]}
  ]}
 ]}
