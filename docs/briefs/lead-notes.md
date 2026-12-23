@@ -374,3 +374,9 @@ two approval lines, lines listed by w-comments and w-positioning.
   A journey green here and red online: look for a signed-in tool first.
 - In the container: ads mends (lead-ads2), launch review. After them one
   code batch is pushed for the online checks.
+- After every handover refresh run `node --test tools/done-gate.test.mjs`:
+  a unit named there as done without a filed record turns it red online.
+- Before a branch with new tools is joined, the whole of `npm run -s
+  test:tools` (or its five online parts), not only the tests beside it.
+- Second looks: several checkers, two or three sites each
+  (claude/w-sector-bar-check-3 to -5); nobody marks a site from a sample.
