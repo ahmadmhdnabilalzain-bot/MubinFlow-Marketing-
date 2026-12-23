@@ -99,6 +99,61 @@ Ch 9, news (ch10-news.jpg), ch 10 footer (ch11-footer.jpg)
 
 Return: scrolling up runs the same chapters backwards (tried on P).
 
+Inner pages (pages film; times are minutes:seconds of that film)
+
+AI Workloads, stepped by scroll or the two arrows bottom right
+- 2:09 press on the hero card: fade to black, about 0.7 s. 2:10 headline
+  sharpens left to right; 2:11 to 2:14 a grey model brightens from black.
+- 2:30 questions; 2:35 a yellow sheet rises with a statement whose first
+  phrase is black and the rest pale.
+- 3:17 the sheet slides off a white isometric city with a red power line.
+  Cards top left: problem 1 (3:19), problem 2 with a voltage graph (3:37),
+  camera pans to the data-centre campus (4:07), zooms to one hall (4:16),
+  problem 3 with a live load graph (4:30), the roof lifts off racks (4:40).
+- 7:46 problem 4 with a table. 8:09 the camera turns, containers labelled
+  AI UPS drop in (8:12), red pulses turn yellow (8:14), the old UPS room
+  empties and fills with racks (8:15 to 8:17).
+- Solutions 1 to 4 on yellow cards (8:25, 9:06, 9:49, 10:28): a ring grows
+  round the hall, then the camera backs away to the whole campus.
+- 11:08 the city slides up; black sheet "Gigawatt Scale" (copy wipes in),
+  dark figure cards, two customer quotes (11:30), two deployment photos,
+  yellow footer (11:40).
+
+Technology (loads 14:23)
+- Black, title wipes in, container brightens in 1 s. The film then cuts
+  between container front, louvred door, radiator fins and transformer,
+  each 2 to 4 s; the title never moves.
+- A yellow sheet with a long statement, then a front-on row of hardware.
+  15:34 the walls break into flat panels and float up (1 s), one tag
+  appears; 15:43 to 15:46 the ground turns pale, panels leave, the units are
+  see-through with three tags. 16:11 a specification table; 16:25 a white
+  line drawing of one unit on black.
+
+Product and other pages
+- AI UPS (16:36): headline in white and yellow, four figures, questions, a
+  video card, a dark essay block, a light sheet of six requirement cards,
+  a comparison table with four boxed figures, a laboratory photo, two
+  ride-through graphs, then real test traces in dark panels.
+- Comparison (20:06): dim photo head, questions, a pale-to-ink statement,
+  numbered cards 01 to 05 stacking, two circuit drawings side by side, the
+  maker's own framed in yellow.
+- Rule guide (21:37): headline in the right half, an aerial photo in a
+  rounded frame that grows with the scroll, cards with dot-pattern icons.
+- Requirements page (22:51): a white card of three questions, a yellow tab
+  strip, four grid-operator cards with status pills, a very large yellow
+  figure on black.
+- Financing (23:43): three money cards, a statement, then partner logo
+  tiles rising in a stagger.
+- Projects (25:06): one row a site (name, megawatts, grid) with a satellite
+  picture; rows rise one after another.
+- Team (27:03): title wipes in, an office photo grows as it scrolls, then
+  black-and-white portraits four to a row.
+- Not found (28:41): "404" drawn in dots, the missed address, one button.
+- Press and Blog (29:27, 30:22): two picture cards, two quotes, filter tabs
+  over a long dated list.
+- Datasheet (31:13): a silver close-up, a yellow download button, spec
+  tables. An article (31:49) has a yellow X and a document page embedded.
+
 ## 4. Models and scenes
 
 - Home and Technology hardware: chrome containers, transformer and power
@@ -112,6 +167,9 @@ Return: scrolling up runs the same chapters backwards (tried on P).
 - Flat drawing style: white, greys, black, black hard shadows, thin ink
   edges. No textured realism.
 - Moving alone: power-line pulses, a car on the road, small charts.
+- The city is one scene: all four problems and four solutions are camera
+  moves and swaps inside it (roof off, containers dropped, racks added,
+  ring drawn, lightning tags on every hall).
 
 ## 5. Materials, light, effects
 
@@ -125,6 +183,8 @@ Return: scrolling up runs the same chapters backwards (tried on P).
   and the band brightens in pulses of about 1 s.
 - Header tabs: frosted, translucent over the picture.
 - No bloom, grain, fog or depth of field seen.
+- Exploded view: wall panels become flat tiles that rise and leave; the
+  floor crosses from charcoal to pale grey in about 3 s behind them.
 
 ## 6. Colour and theme
 
@@ -150,6 +210,9 @@ Hero words left at mid height, small copy bottom left, offer card bottom
 right. Later chapters use a two-column split with the content in the right
 half and the left half empty. Cards have round corners of about 30 px and
 sit in pairs. Much empty space.
+Inner pages: text pages use one centred column or a right-half column;
+questions are two columns of hairline rows; the story keeps one card column
+at the top left (copy card over a data card) and the scene everywhere else.
 
 ## 9. Menu and moving about
 
@@ -163,6 +226,8 @@ sit in pairs. Much empty space.
   Hovering one large footer entry greys the others (W 140.5 s).
 - Story arrows (bottom right) step to the next or previous block. No
   language switch.
+- Pages film: every page starts black with the header already in place, so
+  the header is the one thing that never blinks.
 
 ## 10. Page changes
 
@@ -171,6 +236,9 @@ first, content wiping in. No transition is carried between pages. On the
 phone a change from AI Workloads to Technology is a hard cut to black,
 the header turning yellow, then the title wiping in and the render
 fading up over about 1.5 s.
+Desktop, pages film: each page is black with the header, then its title
+wipes in from the left (about 1 s) and the picture or model brightens over
+1 to 3 s. Every inner page ends in the same questions and yellow footer.
 
 ## 11. Buttons, links, cursor
 
@@ -189,6 +257,10 @@ fading up over about 1.5 s.
 | FAQ row | hairline | | opens, chevron flips |
 
 System cursor only. Small square buttons carry a dot-pattern arrow.
+Pages film: a 3D tag under the pointer turns from yellow to black (19:36)
+and its panel is in within 0.4 s (19:39); the panel's X turns black on hover;
+an open question pushes the rows below it down (14:16, under 0.7 s); a
+hovered question row gets a faint grey plate.
 
 ## 12. Play
 
@@ -199,6 +271,8 @@ System cursor only. Small square buttons carry a dot-pattern arrow.
 - AI Workloads: scroll or arrows walk a numbered story (challenges 1 to 4,
   solutions 1 to 4). Dragging the scene selects text; nothing turns.
 - Testimonial arrows, FAQ rows, project list, a datasheet download.
+- Tried on the pages film: battery panel opened, stepped once to the
+  transformer (19:53, cross-fade), closed (20:02).
 
 ## 13. Pictures and film
 
@@ -207,6 +281,8 @@ System cursor only. Small square buttons carry a dot-pattern arrow.
   project list; studio black-and-white team portraits; one office photo;
   an isometric yellow render on a partner card; a comic-style portrait on
   a blog article.
+- Inner pages add an aerial photo of a site, a laboratory yard from above,
+  a video card with huge yellow lettering, and grid-operator graphs.
 
 ## 14. Sound
 
@@ -254,7 +330,11 @@ datasheet page and downloads serve engineers. Nothing was sent.
 - The menu fades in over 0.5 s, items one by one; the contact panel's
   close cross assembles from dots.
 - Tablet 768 x 1024: phone header, desktop-like composition, 60 frames a
-  second.
+  second. Tablet film (32 s): the exploded model with three yellow "+" tags,
+  then black (0.7 to 1.7 s), headline sharpening over the yard (2.3 to
+  3.3 s), yellow offer card bottom left with scrambling letters, cut to
+  top-down at 11 s, yellow sheet at 14 s, header pill turning black at
+  18.7 s, the chrome close-up with "See validation" from 22.7 s.
 
 ## 18. Speed
 
@@ -271,7 +351,8 @@ datasheet page and downloads serve engineers. Nothing was sent.
   bands with moving tags and pulses.
   Unseen: whether a custom shader draws them; only the picture was judged.
 - "Interactive 3D hardware models": the labelled hardware on Technology is
-  interactive but is film with tags, not a model you can turn. The one live
+  interactive but is film with tags, not a model you can turn. On the
+  pages film the tags open panels and the panels step with arrows. The one live
   3D model is the data-hall story. Drag was tried: nothing rotates.
 - "Real-time WebGL": only that one model file was loaded.
 
@@ -313,6 +394,7 @@ and a spinning model that explains nothing.
 
 The desktop main walk (kept on-energy, desktop-walk.mp4): 41 of 41 sheets
 opened. The phone walk (phone-walk.mp4): 72 of 72 sheets opened. The text
-above is corrected from them; the other pages rest on stills taken at each
-step of the long page recording. A short return recording shows the "Get in
+above is corrected from them. The tablet film (tablet-look.mp4): 4 of 4 sheets
+opened. The openings film (openings-all-energy.mp4): 12 of 12 sheets opened;
+this site is its stretch from 1.7 to 16 s. A short return recording shows the "Get in
 touch" hover (rec-20261223-215534-r15-010-desktop.mp4).
