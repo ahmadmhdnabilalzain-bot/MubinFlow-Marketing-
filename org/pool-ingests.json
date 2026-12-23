@@ -35381,6 +35381,1252 @@
    "prefixChanged": [
     "website"
    ]
+  },
+  {
+   "file": "skills/taste/library/websites/landonorris.md",
+   "sha": "f5b2e7419d6e28f1",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 5,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/messenger-abeto.md",
+   "sha": "54e7b705e7274bce",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/star-atlas.md",
+   "sha": "1abde34110648c52",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/tracing-art.md",
+   "sha": "94b6fc03a55dfbd0",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/siena-film.md",
+   "sha": "9d4d248af0cdc31e",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/index.md",
+   "sha": "cbb5420be2f9fa79",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/star-atlas.md",
+   "sha": "d35920e0599aac5f",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 2,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/websites/siena-film.md",
+   "sha": "d7c97c4084bcdb14",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/websites/tracing-art.md",
+   "sha": "b45388046570a8f3",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/websites/forge-automotive.md",
+   "sha": "433f5729606e1c24",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/rivian.md",
+   "sha": "fd3f81a4ed9d948d",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/lightship.md",
+   "sha": "7c632b06a03c8cf2",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/pebble.md",
+   "sha": "99c285afd19b5023",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/polestar.md",
+   "sha": "a93af56530edb54f",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/index.md",
+   "sha": "0c0a69b8bd194186",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 4,
+    "3": 5,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/index.md",
+   "sha": "2d9b16390051b194",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/websites/landonorris.md",
+   "sha": "819bb55f8286026b",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 6,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/landonorris.md",
+   "sha": "fa2e3aee4c5d25b3",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/websites/landonorris.md",
+   "sha": "7b0ce24cfa8d164c",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/messenger-abeto.md",
+   "sha": "49e2c97613bac050",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/star-atlas.md",
+   "sha": "a8e187e49c39d538",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/tracing-art.md",
+   "sha": "feb8d6e108469e86",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/siena-film.md",
+   "sha": "876aa7e29b61b3b6",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/sector-bars/index.md",
+   "sha": "205ee454f74c321e",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/taste/library/sector-bars/gaming-sports-entertainment.md",
+   "sha": "a3ea479cfbfa55af",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/taste/SKILL.md",
+   "sha": "08ab14362273dca2",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 6,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/sector-bars/index.md",
+   "sha": "f78ae064eb366d5f",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/websites/messenger-abeto.md",
+   "sha": "4da4a4f6472b52fc",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/websites/messenger-abeto.md",
+   "sha": "4da4a4f6472b52fc",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/websites/messenger-abeto.md",
+   "sha": "04fb213786277a42",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/messenger-abeto.md",
+   "sha": "32f176d4ebf263f3",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/websites/star-atlas.md",
+   "sha": "2683001cfa6b3461",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/tracing-art.md",
+   "sha": "8dec5435a77230dd",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
   }
  ]
 }
