@@ -4961,3 +4961,9 @@ The owner's words are in
   side-by-side results, and by a small test of both on the same shot where
   those do not settle it. Every result is kept, with what made it look
   real or false, so the knowledge grows.
+- **5aw** (2026-12-23) Owner: "so confirm first that the pool contains the
+  exact guidelines for every model fully". Checked the same day: it did
+  not. So every allowed model has a record of each page of its maker's own
+  guide, each piece of advice is in our guide or left out with a reason,
+  and the whole guide reaches the agents' calls; no paid film or picture is
+  made with a model whose record is not complete.
