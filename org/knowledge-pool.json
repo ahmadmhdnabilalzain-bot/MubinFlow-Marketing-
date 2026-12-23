@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14716667
+   "files": 2771,
+   "bytes": 14744918
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 315128
+   "files": 97,
+   "bytes": 318960
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 404559
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 237814
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 136169
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 237814
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 136169
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
+     "e243fa060ece0862",
      "taste",
-     5878
+     5995
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42122,6 +42122,22 @@
        2558
       ]
      },
+     "sector-bars": {
+      "index.md": [
+       "Sector bars",
+       "The least a website of each sector must do, as...",
+       "037082ac15c233cc",
+       "taste",
+       159
+      ],
+      "tech-ai-saas.md": [
+       "Sector bar: tech, AI and SaaS",
+       "The least a website in this sector must do. Dra...",
+       "55752916ffae34c3",
+       "taste",
+       3090
+      ]
+     },
      "social": {
       "apple-airpods-pro.md": [
        "Apple: AirPods Pro product page (UAE)",
@@ -42398,6 +42414,13 @@
        "taste",
        3074
       ],
+      "autopilot.md": [
+       "Autopilot",
+       "followers who copy them",
+       "0c977cd3e5ea1c50",
+       "studies",
+       4306
+      ],
       "breakpoint-club.md": [
        "Break Point tennis club",
        "play and to join",
@@ -42548,9 +42571,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "ac329e5fe540759f",
+       "54516e4f326b7613",
        "taste",
-       14766
+       15232
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42565,6 +42588,13 @@
        "92a50f0069b42291",
        "taste",
        3065
+      ],
+      "kriss-ai.md": [
+       "Kriss.ai",
+       "staff (the site prints \"$199 / month\" and a s...",
+       "300095067018f977",
+       "studies",
+       4821
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -42615,6 +42645,13 @@
        "taste",
        2982
       ],
+      "navigate.md": [
+       "Navigate",
+       "handshake failed, 525\")",
+       "329b13bdb896c521",
+       "studies",
+       2919
+      ],
       "nether.md": [
        "Nether Inc.",
        "planning, production, direction, consulting and...",
@@ -42635,6 +42672,13 @@
        "65d31a88607d73c3",
        "taste",
        2711
+      ],
+      "oryzo.md": [
+       "Oryzo AI",
+       "Awwwards Site of the Day 13 April 2026",
+       "bbba4ef07c639ae5",
+       "studies",
+       11676
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
@@ -42677,6 +42721,13 @@
        "421b5ce3b6570cc2",
        "taste",
        2688
+      ],
+      "terminal-industries.md": [
+       "Terminal Industries",
+       "manufacturers",
+       "193f6308c7398d95",
+       "studies",
+       4529
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
