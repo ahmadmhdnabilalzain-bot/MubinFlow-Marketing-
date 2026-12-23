@@ -49,3 +49,16 @@ test('every reason says something', () => {
     }
   }
 });
+
+test('an excused gmail address is one Gmail cannot issue', () => {
+  // under six letters, or a sign Gmail never allows; one real licence
+  // line of a third party is kept as published
+  const cannot = (a) => {
+    const local = a.split('@')[0].replace(/\./g, '');
+    return local.length < 6 || /[^a-z0-9]/.test(local);
+  };
+  const real = Object.keys(reasons.addresses).filter((a) =>
+    a.endsWith('@gmail.com') && !cannot(a)
+    && !reasons.addresses[a].includes('licence'));
+  assert.deepEqual(real, []);
+});

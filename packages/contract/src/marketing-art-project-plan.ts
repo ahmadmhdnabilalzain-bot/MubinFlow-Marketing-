@@ -103,17 +103,6 @@ const Holiday = z.strictObject({
   dates: z.array(IsoDate).min(1),
 });
 
-/** An official announcement of a moon-sighted day, as recorded. */
-const Announced = z.strictObject({
-  event: z.enum(["ramadan-start", "ramadan-end", "eid-al-fitr",
-    "arafat-day", "eid-al-adha", "hijri-new-year", "prophets-birthday"]),
-  hijriYear: z.number().int(),
-  date: IsoDate,
-  holidayDates: z.array(IsoDate).min(1).optional(),
-  source: text(1, 200),
-  announcedOn: IsoDate,
-});
-
 const Calendar = marketingSection({
   clientWeek: marketingProse(400),
   holidays: marketingTable(Holiday),
@@ -124,7 +113,6 @@ const Calendar = marketingSection({
   leaveAndSummer: marketingProse(400),
   weekendRule: z.array(MarketingWeekday).min(1),
   daysRemoved: z.array(IsoDate),
-  announcements: z.array(Announced).optional(),
   /** Holiday dates the client says it opens on. */
   opens: z.array(IsoDate).optional(),
 });
