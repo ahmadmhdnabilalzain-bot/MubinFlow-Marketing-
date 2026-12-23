@@ -24,7 +24,11 @@ export type Receiving = { db: SqlRunner;
   config: { app?: { origin: string } | undefined } };
 
 const AREA = "form-site";
+const RATE = "form-rate";
 const PER_MINUTE = 5;
+/** What one client's mailbox may be sent, whoever sends. */
+export const SITE_HOUR = 30;
+export const SITE_DAY = 100;
 const seen = new Map<string, number[]>();
 
 /** The application's public address, with its base path. */
@@ -83,6 +87,8 @@ export async function receiveSite(h: Receiving, i: { client: string;
 const outboxDoor = (h: Receiving, site: string): InboxPort => ({
   async deliver(_cap, client, note) {
     try {
+      if (await siteFull(h, site)) return { ok: false,
+        code: "rate-limited", message: "the site is over its ceiling" };
       await h.db.query("insert into host_kv values ('outbox', $1, $2, $3) "
         + "on conflict (area, key) do nothing",
       [`form/${site}/${note.idempotencyKey}`, JSON.stringify({ client,
@@ -96,13 +102,36 @@ const outboxDoor = (h: Receiving, site: string): InboxPort => ({
     }
   } });
 
-function limited(req: Request, site: string, now: number): boolean {
-  const who = `${site} ${(req.headers.get("x-forwarded-for") ?? "")
-    .split(",")[0]!.trim()}`;
+/** The caller's address as our own proxy saw it: the entry it added, at
+ * the right (MARKETING_TRUSTED_HOPS names more proxies, as for the app).
+ * What the sender wrote stands to the left and is never read. */
+function callerOf(req: Request, env: Env): string {
+  const hops = Math.max(1, Number(env.MARKETING_TRUSTED_HOPS) || 1);
+  const parts = (req.headers.get("x-forwarded-for") ?? "").split(",")
+    .map((p) => p.trim()).filter(Boolean);
+  return parts[Math.max(0, parts.length - hops)] ?? "local";
+}
+
+function limited(who: string, now: number): boolean {
   if (seen.size > 5000) seen.clear();
   const recent = (seen.get(who) ?? []).filter((t) => now - t < 60_000);
   seen.set(who, [...recent, now]);
   return recent.length >= PER_MINUTE;
+}
+
+/** Counts one enquiry for the site in the database, so every process
+ * and a restart see the same number; true when it is over a ceiling. */
+async function siteFull(h: Receiving, site: string): Promise<boolean> {
+  const at = h.time.iso();
+  for (const [span, max] of [[at.slice(0, 13), SITE_HOUR],
+    [at.slice(0, 10), SITE_DAY]] as const) {
+    const r = await h.db.query("insert into host_kv values ($1, $2, '1', "
+      + "$3) on conflict (area, key) do update set value = "
+      + "(host_kv.value::int + 1)::text returning value",
+    [RATE, `${site}/${span}`, at]);
+    if (Number(r.rows[0]?.value) > max) return true;
+  }
+  return false;
 }
 
 const HEAD = { "access-control-allow-origin": "*",
@@ -112,7 +141,7 @@ const json = (body: object, status = 200) =>
 
 /** A browser that posted the form itself is answered with a page. */
 function reply(req: Request, lang: Lang, status: number,
-  body: { ok: boolean; notice?: string }): Response {
+  body: { ok: boolean; code?: string; notice?: string }): Response {
   if (!(req.headers.get("accept") ?? "").includes("text/html")) {
     return json(body, status);
   }
@@ -144,15 +173,19 @@ function timed(post: Record<string, string>, now: number) {
     : { ...post, filledMs: String(Math.max(0, now - opened)) }, now);
 }
 
+/** Over a ceiling: said, never dropped without a word. */
+const later = (req: Request, lang: Lang) => reply(req, lang, 429,
+  { ok: false, code: "rate-limited", notice: notice("held", lang) });
+
 async function take(h: Receiving, req: Request, site: string, id: string,
-  spec: object): Promise<Response> {
-  if (limited(req, site, h.time.ms())) {
-    return reply(req, "en", 429, { ok: false });
-  }
+  spec: object, env: Env): Promise<Response> {
   const sent = split(await readPost(req));
   if (!sent) return reply(req, "en", 422, { ok: false });
   const post = completed(req, id, sent.rest);
   const lang: Lang = post["lang"] === "ar" ? "ar" : "en";
+  if (limited(`${site} ${callerOf(req, env)}`, h.time.ms())) {
+    return later(req, lang);
+  }
   const minted = marketingMintCapabilities({}, []);
   const handler = createFormHandler(spec, {
     cap: minted.ok ? minted.capabilities.worker : undefined,
@@ -160,6 +193,8 @@ async function take(h: Receiving, req: Request, site: string, id: string,
       never,
     inbox: outboxDoor(h, site) });
   const answer = await handler.submit(timed(post, h.time.ms()));
+  if (!answer.ok && answer.hold?.failed
+    .some((f) => f.reason === "rate-limited")) return later(req, lang);
   return reply(req, lang, answer.ok ? 200 : 422, answer);
 }
 
@@ -177,7 +212,7 @@ export async function formRequest(h: Receiving, req: Request,
         missing });
     }
     if (!spec) return reply(req, "en", 404, { ok: false });
-    return await take(h, req, site, id, spec);
+    return await take(h, req, site, id, spec, env);
   } catch {
     return reply(req, "en", 503, { ok: false });
   }
@@ -193,6 +228,8 @@ export async function tidyForms(h: Receiving, team: string | undefined):
     + "d.updated_at < $1)", [new Date(h.time.ms() - 3_600_000)
     .toISOString()]);
   const out = { removed: 0, requeued: 0 };
+  await h.db.query("delete from host_kv where area = $1 and updated_at < $2",
+    [RATE, new Date(h.time.ms() - 2 * 86_400_000).toISOString()]);
   for (const row of r.rows) {
     const key = String(row.key);
     if (row.value === "sent") {

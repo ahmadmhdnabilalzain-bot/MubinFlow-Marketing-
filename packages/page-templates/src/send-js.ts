@@ -5,6 +5,8 @@
 // server has answered yes. On anything else the typed words stay.
 // A preview form sends nothing and says so.
 
+import { hasCard } from "@payroll/marketing-site-forms";
+
 const WORDS = {
   en: { sending: "Sending…", sent: "Sent. Thank you, we have it.",
     failed: "Not sent. Your words are still here. Please try again.",
@@ -18,22 +20,10 @@ export const MARKETING_SEND_JS = `function wireForms(r) {
   var W = ${JSON.stringify(WORDS)};
   var w = W[r.getAttribute("lang")] || W.en;
   var off = [];
-  // a card number is never sent: 13 to 19 digits with a good check digit
-  var luhn = function (d) {
-    return d.split("").reverse().reduce(function (sum, c, i) {
-      return sum + (i % 2 ? (c < 5 ? c * 2 : c * 2 - 9) : Number(c));
-    }, 0) % 10 === 0;
-  };
-  var hasCard = function (data) {
+  var isCard = ${hasCard.toString()};
+  var holdsCard = function (data) {
     var found = false;
-    data.forEach(function (v) {
-      var t = String(v).replace(/[\\u0660-\\u0669\\u06f0-\\u06f9]/g,
-        function (c) { return c.charCodeAt(0) % 16; });
-      (t.match(/(?<![\\d+])[2-6](?:[ .-]?\\d){12,18}(?!\\d)/g) || [])
-        .forEach(function (m) {
-          if (luhn(m.replace(/\\D/g, ""))) found = true;
-        });
-    });
+    data.forEach(function (v) { if (isCard(v)) found = true; });
     return found;
   };
   var newId = function () {
@@ -84,7 +74,7 @@ export const MARKETING_SEND_JS = `function wireForms(r) {
         return say(w.preview, "preview");
       }
       if (busy) return;
-      if (hasCard(new FormData(f))) {
+      if (holdsCard(new FormData(f))) {
         return say(f.getAttribute("data-card") || w.failed, "failed");
       }
       busy = true;

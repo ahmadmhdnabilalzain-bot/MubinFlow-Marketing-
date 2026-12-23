@@ -3,11 +3,12 @@
 // send.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import vm from 'node:vm';
+import { scriptOf } from './lib/site-build/pages/script.mjs';
 
-const code = fs.readFileSync(new URL(
-  './lib/site-build/pages/client/contact.js', import.meta.url), 'utf8');
+// the script as a built page gets it
+const code = scriptOf({ key: 'contact' },
+  { formKey: 'contact', first: { groups: [] } });
 
 function page(answers, typed = []) {
   const sent = [];

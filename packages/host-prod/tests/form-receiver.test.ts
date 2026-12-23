@@ -6,7 +6,9 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { recorderTransport } from "../src/mail-transport";
-import { formRequest, receiveSite, tidyForms } from "../src/form-receiver";
+import { formRequest, receiveSite, SITE_DAY, SITE_HOUR,
+  tidyForms }
+  from "../src/form-receiver";
 import { drainOutbox } from "../src/runner-mail";
 import { CLIENT, freshDb, hand, host } from "./kit";
 
@@ -142,6 +144,50 @@ describe("the form receiver", () => {
       expect(a.status).toBe(200);
       expect(a.text).toContain("<p>Thank you.");
     });
+
+  it("reads the address our proxy added, not the one a sender wrote",
+    async () => {
+      const w = await world();
+      await deliver(w.hh);
+      const codes: number[] = [];
+      for (let i = 0; i < 7; i++) {
+        const r = post({ submissionId: `sub-spoof-000${i}` });
+        r.headers.set("x-forwarded-for", `9.9.9.${i}, 203.0.113.7`);
+        codes.push((await send(w, r)).status);
+      }
+      expect(codes).toEqual([200, 200, 200, 200, 200, 429, 429]);
+    });
+
+  it("caps a site however many addresses send, and says try later",
+    async () => {
+      const w = await world();
+      await deliver(w.hh);
+      const one = (i: number) => send(w,
+        post({ submissionId: `sub-flood-${1000 + i}` }));
+      for (let i = 0; i < SITE_HOUR; i++) {
+        expect((await one(i)).status).toBe(200);
+      }
+      const over = await one(SITE_HOUR);
+      expect(over.status).toBe(429);
+      expect(JSON.parse(over.text)).toMatchObject({ ok: false,
+        code: "rate-limited" });
+      expect(JSON.parse(over.text).notice).toMatch(/again/);
+      expect(await rows(w.hh)).toHaveLength(SITE_HOUR);
+      w.clock.add(3_600_000);
+      expect((await one(SITE_HOUR)).status).toBe(200);
+    }, 60_000);
+
+  it("caps a site for the day as well", async () => {
+    const w = await world();
+    await deliver(w.hh);
+    let taken = 0;
+    for (let i = 0; i < SITE_DAY + 1; i++) {
+      if (i % SITE_HOUR === 0) w.clock.add(3_600_000);
+      const a = await send(w, post({ submissionId: `sub-day-${2000 + i}` }));
+      if (a.status === 200) taken++;
+    }
+    expect(taken).toBe(SITE_DAY);
+  }, 60_000);
 
   it("refuses a card number and keeps nothing", async () => {
     const w = await world();

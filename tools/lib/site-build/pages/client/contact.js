@@ -43,14 +43,8 @@
   form.addEventListener('input', mended);
   form.addEventListener('change', mended);
   form.noValidate = true;
-  // a card number is never sent: 13 to 19 digits with a good check digit
-  const luhn = (d) => [...d].reverse().reduce((sum, c, i) => sum
-    + (i % 2 ? (c < 5 ? c * 2 : c * 2 - 9) : Number(c)), 0) % 10 === 0;
-  const latin = (s) => s.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
-    (c) => c.charCodeAt(0) % 16);
-  const card = () => [...new FormData(form)].some(([, v]) => (latin(
-    String(v)).match(/(?<![\d+])[2-6](?:[ .-]?\d){12,18}(?!\d)/g) ?? [])
-    .some((m) => luhn(m.replace(/\D/g, ''))));
+  // a card number is never sent (`hasCard` is put above this script)
+  const card = () => [...new FormData(form)].some(([, v]) => hasCard(v));
   // no answer in 20 seconds is no answer: the button comes back
   const post = () => {
     const stop = new AbortController();

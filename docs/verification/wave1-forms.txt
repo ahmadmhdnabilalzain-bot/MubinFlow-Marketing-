@@ -56,3 +56,10 @@ dead '#' links left in site-shaders: 0
  ✓ tests/cpanel-binary.test.ts > a cPanel upload > never writes back a mangled copy of a picture 16ms
  ✓ tests/cpanel-binary.test.ts > a page that is not UTF-8 > is put back with its own letters 8ms
       Tests  6 passed (6)
+
+== Older iPhones: no script we ship holds a regular expression lookbehind
+== (node --test tools/visitor-scripts.test.mjs: 3 of 3 pass; the built
+== web app's browser files hold none either)
+== Receiver limits (host-prod/tests/form-receiver.test.ts): the address is
+== the one our proxy added; a site takes 30 enquiries an hour and 100 a
+== day, and a sender over that is told to try again later
