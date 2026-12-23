@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2775,
-   "bytes": 14757098
+   "files": 2776,
+   "bytes": 14761209
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203416
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 310678
+   "files": 94,
+   "bytes": 307645
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42652,10 +42652,10 @@
       ],
       "monet-100.md": [
        "100 Years Without Monet",
-       "so); art lovers and the design community",
-       "a627096600cdd6af",
-       "taste",
-       3033
+       "Store: monet-100/",
+       "80c0a0e08b8134b5",
+       "studies",
+       4111
       ],
       "motive-one.md": [
        "Motive",
