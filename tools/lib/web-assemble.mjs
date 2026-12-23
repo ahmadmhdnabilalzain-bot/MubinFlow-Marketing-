@@ -25,7 +25,9 @@ import { fillFaults } from './web-fill.mjs';
 import { NOTES } from './web-notes.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { withoutUnfiled } from './web-claims.mjs';
+import { codeFaults } from './code-look.mjs';
 import { DRAWN_BLOCKS, drawnFaults } from './drawn-objects.mjs';
+import { iconMarks } from './site-build/social.mjs';
 
 export const RUNTIME = 'mf-runtime.js';
 /** Gzip bytes: the blocks' own declared budgets summed, and the whole
@@ -109,6 +111,16 @@ const declared = (rows) => rows.reduce((n, r) => n + r.d.budget.gzipBytes, 0);
 
 const head = (html, add) => html.replace(/<\/head>/i, `${add}\n</head>`);
 
+/** The page's own markup and script, under the one code check. The
+ * order's SVG files are its logo files; they may be inline. */
+function pageFaults(html, { files = [], dir }) {
+  const logos = files.filter((f) => /\.svg$/i.test(f)).map((f) =>
+    path.resolve(dir ?? '.', f)).filter((f) => fs.existsSync(f))
+    .map((f) => fs.readFileSync(f, 'utf8'));
+  return codeFaults([{ path: 'page.html', text: html }],
+    { icons: [...iconMarks(), ...logos] });
+}
+
 /** Assembles the page. `ctx`: { dir, files, catalogueFile, limits,
  * shape, onFile } (files: paths of the order's files in the build folder;
  * onFile: the client's filed testimonials and prices, web-facts.mjs). */
@@ -120,7 +132,8 @@ export async function assemble(html, ctx) {
     ok: false, faults: [`${BAKED_VIDEO}: the build makes this mount from `
       + 'a video-fx-clip or mockup-screen-clip; do not write it'] };
   // refused before any bake step spends work on it
-  const drawn = drawnFaults(parseMounts(html), ctx);
+  const drawn = [...drawnFaults(parseMounts(html), ctx),
+    ...pageFaults(html, ctx)];
   if (drawn.length) return { ok: false, faults: drawn };
   const made = await bakeAll(html, ctx, cat);
   if (made.faults.length) return { ok: false, faults: made.faults };
