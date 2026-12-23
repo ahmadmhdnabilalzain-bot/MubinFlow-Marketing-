@@ -242,3 +242,9 @@ fa996b5bdbd3 tools/pool-exam-spend.test.mjs
 929b296e2ed1 tools/pool-exam.test.mjs
 ee78cbcfea9e tools/pool-fix-ar.test.mjs
 9e9320fccc4e tools/pool-fix-cd.test.mjs
+45ba0bc8debe tools/pool-fix-gen.test.mjs
+eb833761c155 tools/pool-fix-logo.test.mjs
+fc1a41f58722 tools/pool-fix-role.test.mjs
+42a57b78214f tools/pool-fix-soc.test.mjs
+bcb7802e9695 tools/pool-fix-web.test.mjs
+85fd6b61849c tools/pool-ingest-generated.test.mjs
