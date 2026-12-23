@@ -79,7 +79,8 @@ async function sentOf(e: BatchEnv, r: SessionRequest, key: string):
   Promise<string | SessionEnd | undefined> {
   const had = await e.keep.get(key);
   if (!had?.startsWith(INTENT)) return had;
-  const got = await earlierBatch({ ...e, url: BATCH_URL }, r.signal, customOf(key),
+  const got = await earlierBatch({ ...e, url: BATCH_URL }, r.signal,
+    customOf(key),
     Number(had.slice(INTENT.length)));
   if (got === "none") return undefined;
   if (got === "unknown") return fail("batch: an earlier send cannot be "

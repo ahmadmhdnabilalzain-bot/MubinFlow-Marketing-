@@ -6,23 +6,19 @@ measured.
 
 ## What was upgraded (from git)
 
-42 commits touched the pool's map, scope, cards or door in the last day:
-- Block list back under its size cap; pool report current
-- Payments: production takes Stripe or nothing; web dates follow the UAE day
-- Shorter section lines in the maker's block list
-- Eight page sections; testimonials and prices only from the client's file
-- Six section blocks for business sites, on the client's own markup
-- Host joined; invoices in the UAE new year; typed words come back whole
-- Films' people meet the realism judge; map records and debt for the rules
-  closed
-- Rules 4zw and 4zx: the founder and company, and guides on every website step
-- Patched undici, ws and domutils; social set refused, late rules redated
-- Owner: film refused, seats must work from the pool; brief w-guides-bind
-- Adults read on every prompt; the cast is written fields; takes filed
-- Review findings mended, each with a test: guides never in a tool turn or an
-  answer; judges never lean; document steps open guides; seats declare their
-  own; research is async, bounded and remembered; bookkeeping never stops a
-  call
+57 commits touched the pool's map, scope, cards or door in the last day:
+- The study of the owner's references comes first (LEDGER 5ag)
+- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
+- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
+- Regenerate the pool, register and gap index after the joins
+- Close the side door into the design library; mend the open check failures
+- Rebuild after the commerce join
+- Announcements come from the record, only the listed name is redacted
+- Leave the address list out of the pool
+- Ledger 5ac: the app's look is direction B, Daylight Gallery
+- Enquiries go through the outbox's own code; door ceilings measured again
+- Regenerate the pool and register after the joins
+- Record the edited overdue-chase example in the pool
 
 Ingest journal: 221 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 

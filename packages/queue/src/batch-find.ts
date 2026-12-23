@@ -6,7 +6,8 @@
 const SKEW_MS = 10 * 60_000;
 
 /** `url` is the batch endpoint, held by the session that may call it. */
-export type FindEnv = { url: string; http: (r: { method: "GET" | "POST"; url: string;
+export type FindEnv = { url: string;
+  http: (r: { method: "GET" | "POST"; url: string;
   headers: Record<string, string>; signal: AbortSignal }) =>
 Promise<{ status: number; body: string }>;
 headers: Record<string, string>; sleep: (ms: number) => Promise<void>;

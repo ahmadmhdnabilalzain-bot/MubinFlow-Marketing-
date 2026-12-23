@@ -37760,6 +37760,22 @@
    ]
   },
   {
+   "id": "org/address-reasons.json:32",
+   "file": "org/address-reasons.json",
+   "line": 32,
+   "words": [
+    "\"user@fcm.googleapis.com\": \"a test URL the push check ",
+    "refuses\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/approvals.json:4",
    "file": "org/approvals.json",
    "line": 4,
