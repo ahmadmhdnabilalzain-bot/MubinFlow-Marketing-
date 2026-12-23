@@ -1,6 +1,7 @@
 # Gucci Dive
 
-SEEN FROM THREE STILL PICTURES ONLY, never live and never in motion.
+NOT VISITED: the house's site refuses automated visitors. SEEN FROM
+THREE STILL PICTURES ONLY, never live and never in motion.
 
 - Link: https://guccidive.gucci.com (answers 403 to automated visitors in
   its robots check on 2026-12-23; left alone)
@@ -107,7 +108,10 @@ Could not be seen.
 
 - "Pilot a 3D diver through marine environments": a submarine in a cave was
   seen, not a diver figure.
-- "Uncover timepieces": not seen in any still.
+- "Uncover timepieces": no watch is shown, but the ring round the play
+  screen is drawn like a dive watch bezel (ticks, numbers, triangle
+  marks and the word "made" at its foot). The play screen also counts
+  lives, distance and coins.
 
 ## 20. Why it feels expensive
 
@@ -129,3 +133,18 @@ A cheaper version would be a banner with a watch and a discount.
 - A small client's site would use a short playable moment on one screen,
   with the product and price beside it.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+23 December 2026, checker check-11. `studied` not set.
+
+- Sheets: none made; no film was obtained. Three award stills opened.
+- Found, not fetched: a phone screen film of the game on
+  loadmo.re/posts/gucci-dive (its file
+  `0115-gucci-dive-post-min.mp4`); the tunnel reset twice.
+- Read: the esports team's news page (25 June 2020 announcement: the watch,
+  the game in the house app's arcade section). Its two campaign films on
+  YouTube were not downloaded or watched.
+- Open: every point about motion, sound, loader and phone.
+- Next: fetch that gallery film, cut it, open every sheet. The maker's own
+  host answered 403 to a robots check: leave it alone.

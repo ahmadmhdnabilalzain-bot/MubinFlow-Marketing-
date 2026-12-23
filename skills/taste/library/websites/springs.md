@@ -210,3 +210,12 @@ map and a table of flats in another style.
 - A small client's site: a floor plan table with pictures, one palette, one
   water change at the top, the map with times.
 - Use these as ideas to adapt, never a scene to copy.
+
+## Where this stands
+
+23 December 2026, checker check-11. `studied` not set.
+
+- Sheets: 24 of 24 of the six films opened; 4 of 4 close-up sheets at
+  thirty a second; the case page stills seen on 3 contact sheets.
+- Open: live behaviour, hovers, menu, loader, phone in motion, sound.
+- Next: the lead decides how a study from case films counts.

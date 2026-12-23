@@ -162,3 +162,14 @@ A cheaper version would put cut-outs on a beach photograph.
 - A small client's site: one place, three products with prices, the pattern
   trail on the floor.
 - Use these as ideas to adapt, never a scene to copy.
+
+## Where this stands
+
+23 December 2026, checker check-11. `studied` not set.
+
+- Sheets: 63 made. 24 opened at full size (hero, two clips, two phone
+  films, the fan film); 39 only shrunk, three joined side by side (close
+  views, backstage, hand with phone). One of those is another client's
+  film and was left out of the store.
+- Open: the 39 at full size; thirty-a-second close-ups of the print trail,
+  name rise and cross-fade; a second look by someone else.

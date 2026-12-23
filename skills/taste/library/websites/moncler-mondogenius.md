@@ -136,3 +136,16 @@ A cheaper version would be one video embed with a countdown.
   client supplies places, names, the film and the date.
 - A small client's site would use two or three chapters and one share card.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+23 December 2026, checker check-11. `studied` not set.
+
+- The right Grenoble project (3D terrain, particle snow, expedition) was
+  NOT found in several searches. This stand-in is not that.
+- Sheets: this checker opened none of the four films; the lines above are
+  the first writer's and are not checked a second time.
+- Open: the second look at this study; the Grenoble search.
+- Next: unread leads are silviorondelli.com/moncler-cortina-spring-2026,
+  offsite.productions/moncler and mhedman.com (Mondogenius). Then cut the
+  four stored films and check every line.

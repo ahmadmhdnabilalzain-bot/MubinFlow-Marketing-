@@ -180,3 +180,12 @@ grid of shades.
 - A small client's site: one opening product model, three variants, one
   film, one fixed button.
 - Use these as ideas to adapt, never a scene to copy.
+
+## Where this stands
+
+23 December 2026, checker check-11. `studied` not set.
+
+- Sheets: 37 of 37 of the five films opened. No thirty-a-second close-ups.
+- Open: close-ups of the cap, card turn and red cloud; a second look by
+  someone else; no Sauvage or bottle project was found.
+- Next: the sector guide does not yet cite this study.
