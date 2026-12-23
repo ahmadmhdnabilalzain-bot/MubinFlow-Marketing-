@@ -20,62 +20,79 @@
 
 One campaign address. Visited:
 
-- Chooser, Chapter I (five stones) and Chapter II (three stones).
-- Necklace pages: Stellara (A), Etnara (A), Panthere Tunya (B, P), Haryma
-  (B, first screen only).
-- "Menu": the shop's own header slides down over the chooser (B).
+- Chooser, Chapter I (five stones) and Chapter II (three stones). Names on
+  hover: II Stellara, Panthere Tunya, Etnara; I Panthere Kertia
+  (sapphire), Tesselia (ruby), Olorra (emerald), Haryma (yellow). The
+  blue diamond was not hovered.
+- Necklace pages: Stellara and Etnara (A), Panthere Tunya (B whole, P),
+  Haryma (B: opening, drawing, first sentence, then closed).
+- A necklace page holds more than its own piece: under Tunya come two
+  further pieces, Tutti Chaya and Fibria, and a braided ruby, emerald and
+  turquoise necklace, each with words and photographs (B 2:40 to 5:35).
+- "Menu": the shop's own header slides down over the chooser.
 - Not-found: the shop's page ("Sorry, something went wrong", a red ribbon
   picture, a link home), seen at a wrong address. No campaign one seen.
 - Legal: cookie box and the shop footer only; not opened.
-- Not visited: the other Chapter I necklaces.
+- Not visited: the pages of Kertia, Tesselia, Olorra and the diamond.
 
 ## 2. Arrival
 
 - A and B: a cookie box and then a country box cover a dimmed chooser; the
   stones and title are already drawn behind them.
-- P, on a reload (53.6 to 55.2 s): white screen under the shop header; at its
-  centre a filled stone-shaped blob with a percent counter that changes shape
-  and colour (blue oval 35, red cushion 74 and 89, green cushion 95 and 98),
-  and at the foot "Click anywhere to enable sound" with a speaker mark.
-- Once the boxes are closed, the visitor can act at once; no start button.
+- P (0 to 3.5 s, and again on a reload at 53.5): white screen under the
+  shop header; in the middle a filled stone-shaped blob with a percent
+  counter that changes shape and colour (blue oval, red cushion 73, green
+  cushion 94, grey square 99, a tall yellow one at 100), and at the foot
+  "Click anywhere to enable sound" with a speaker mark. A panther's head
+  plays beside the logo as it leaves.
+- P 3.7 to 5.4 s: "Cartier presents" over drifting window shadows, then
+  the title. By itself the five Chapter I stones pass across and the three
+  Chapter II stones arrive as a column (5.5 to 7.5 s); "Choose a stone" at
+  7.5 and the chapter buttons at 8.3.
+- Once the boxes are closed the visitor can act at once; no start button.
 
 ## 3. Shot list
 
-No free scroll on the chooser. On a necklace page a long scroll drives the
+No free scroll on the chooser. On a necklace page the scroll drives the
 story, and it ends back at the chooser.
 
-Chooser (B 24 to 51 s)
+Chooser
 - Camera: straight down on stones lying on pale paper.
 - By itself: soft window shadows and light bands drift across the paper.
 - Chapter II: sapphire, emerald, rubellite in a row (a column on phone and
   tablet). Chapter I: sapphire, ruby, emerald, yellow stone, blue diamond.
-- Chapter change (P 1:07 to 1:10): the three stones slide off one side
-  while the five arrive from the other, about 1.2 s, the title stays.
+- Chapter change: the old row leaves diagonally down and right, the new
+  one drops in from the upper left, about 1.8 s (B 6:24.2 to 6:26); on the
+  phone the columns slide sideways, about 1.6 s (P 1:08.4 to 1:10).
 
-Dive (B 53.0 to 57 s, about 3.5 s)
-- 53.3 to 53.6 s: the titles fade out.
-- 53.6 to 53.8 s: the camera rushes into the stones; neighbours leave the
-  sides.
-- 53.8 to about 56 s: inside the chosen stone: soft bright facets and dark
-  folds in its colour.
-- Then the necklace resolves out of the colour; the name and "Scroll to
-  discover" fade up last (P 30.4 to 30.8 s).
+Dive (click to the whole necklace 3 to 3.5 s; name by about 4 s)
+- Titles fade out in 0.4 s.
+- The camera rushes into the chosen stone; neighbours leave the sides.
+- About 1.3 s inside the stone: soft bright facets and dark folds in its
+  colour.
+- The necklace resolves out of the colour on water-light ground; the
+  name, "Scroll to discover" and the white X fade in last.
 
-Necklace page, in order (shares by eye, over a full scroll of B's walk):
+Necklace page, in order (from B's full walk of Tunya and A's of Etnara)
 
-1. Opening (about 1/6): necklace flat on coloured paper with moving water
-   light. A soft white disc follows the pointer and shows the gouache design
-   drawing under the jewel.
-2. Drawing (1/6): the white spreads as ragged ink patches until the screen is
-   the drawing: necklace on grey paper with ruled lines and, for Tunya, the
-   loose centre stone beside it. Name in wide capitals.
-3. Sentence (1/6): one serif sentence, centred, on the pale paper.
-4. Colour turn (under 1 s of scroll): a cloud of deep colour rises from the
-   foot and floods the screen.
-5. The necklace again, from above on deep colour, lowering and closing into
-   its full shape as you scroll (1/6).
-6. Editorial (1/6): photographs and short texts in two loose columns.
-7. Macro: the centre stone very close, then the chooser rises back.
+1. Opening: necklace flat on coloured paper with moving water light. A
+   soft white disc follows the pointer and shows the gouache design
+   drawing under the jewel. Stays as long as nobody scrolls.
+2. Drawing: ragged white patches spread with the scroll until the screen
+   is the drawing: necklace on grey paper with ruled lines, the loose
+   centre stone beside it, an embossed round seal at the top right. About
+   3 s on a quick scroll, 10 s at a reader's (B 1:13 to 1:23).
+3. Sentence: one serif sentence, centred, on the pale paper.
+4. Photographs: a full-width one narrowing into margins, then a tall one
+   beside a small caption.
+5. Colour turn: a cloud of the stone's colour rises from the foot and
+   floods the screen over about 4 to 10 s of reading scroll.
+6. On the colour: Tunya's page opens the next piece (Tutti Chaya, serif
+   statement, workshop photographs, a tray photograph on wood); Stellara's
+   and Etnara's instead show the necklace again from above, lowering into
+   its full shape as you scroll, with words beside it.
+7. Macro: the centre stone very close (A 4:01), then the chooser rises
+   from below while the photograph narrows away.
 
 Scroll eases and settles about 1 s after the hand stops.
 
@@ -93,8 +110,8 @@ top-down objects with their own shadows and coloured light.
   window or leaves.
 - Stones: glossy domes and facets, a hard white highlight, deep colour, and
   a pool of the stone's colour thrown onto the paper (caustic glow).
-- Hover: a ragged ink halo of the stone's colour grows from it in about
-  0.2 s (B 52.7 to 52.9) and fades when the pointer leaves.
+- Hover: a ragged ink halo of the stone's colour grows from it in 0.2 to
+  0.4 s (A 1:15.3; 4:43.9) and fades when the pointer leaves.
 - Water-like light moving over the coloured backgrounds; bright bokeh.
 - Metal and pave diamonds in the necklaces are sharp against blurred ground.
 
@@ -103,7 +120,9 @@ top-down objects with their own shadows and coloured light.
 Each stone owns a world. Chooser #ededed paper with #dadada shade. Panthere
 Tunya: #163920 to #88b294 green, then #d8d8d8 paper, then #38583b. Etnara:
 pink and deep burgundy. Stellara: mid and navy blue. Haryma: gold yellow.
-White text on colour, near-black on paper.
+White text on colour, near-black on paper. Tutti Chaya sits on a flat
+#3a5a3c. Small captions in thin grey or dim tone on colour are hard to
+read on the frames (A 3:36; B 2:30).
 
 ## 7. Type
 
@@ -112,7 +131,9 @@ White text on colour, near-black on paper.
   the big words at 1920 wide.
 - A wide spaced sans in capitals for names, labels and "Menu" / "Sound".
 - The same serif, light, for sentences (about 2 to 5 lines) and captions.
-- Sentences appear word by word from blurred to sharp over about 1 s.
+- Sentences appear word by word from blurred to sharp as they are
+  scrolled; about 2 s at a quick scroll, and they stay half-sharp while
+  the scroll is held (A 3:05 to 3:16; P 42 to 46 s).
 
 ## 8. Layout
 
@@ -123,19 +144,23 @@ placed off-grid at different sizes, wide empty paper between.
 
 ## 9. Menu and moving about
 
-- "Menu" top left opens the shop header (eight items, search, account,
-  location, wishlist, bag).
-- Chapter I and II buttons: the active one ringed, the other faint.
+- "Menu" top left drops the shop header (eight items, search, account,
+  location, wishlist, bag) in about 0.4 s; a panther's head then plays
+  beside the logo for some seconds.
+- Chapter I and II buttons: the active one ringed, the other faint;
+  "Choose another stone" rides with the cursor over the other.
 - On a necklace page a white X sits top right; scrolling to the end also
   returns to the chooser. No footer inside the experience.
 - No language switch; the address carries the language.
 
 ## 10. Page changes
 
-- Chooser to necklace: the dive above, about 3.5 s, the stone's colour is
-  the carrier.
-- Necklace back: at the end of the scroll the chooser slides up from below.
-- Chapter to chapter: the stones slide across (about 1.2 s).
+- Chooser to necklace: the dive above, 3 to 3.5 s; the stone's colour
+  carries it.
+- Necklace back by X: the page fades to white in 0.6 s, the chooser fades
+  in over 0.5 s (B-side timing A 5:36.9 to 5:38).
+- Necklace back by scrolling: the chooser slides up from below.
+- Chapter to chapter: the stones move across, under 2 s.
 
 ## 11. Buttons, links, cursor
 
@@ -145,7 +170,7 @@ placed off-grid at different sizes, wide empty paper between.
 | Chapter I / II | thin circle | not seen changing | stones slide |
 | Sound | caps | hand | struck through when off |
 | Menu | two lines and word | not seen | shop header drops |
-| X | white square | black square | back |
+| X | white square | black square, 0.3 s | fade to white |
 | Down arrow | thin ring | not tried | scrolls |
 
 Cursor on the chooser: a thin ring trailing the pointer with "Choose a stone"
@@ -161,15 +186,16 @@ is turned or dragged.
 ## 13. Pictures and film
 
 Flat lay photography on coloured sand and paper with a hard soft-edged
-light; hands assembling and polishing pieces in warm light; the gouache
-design sheet as its own picture; extreme macro of the centre stone. Film was
-not seen on the pages walked.
+light; a necklace and earrings on a black tray on wood; a bust with a
+craftsman's hands; hands holding a carved emerald and a diamond mesh; a
+loose stone row on fingers; a designer drawing the gouache; extreme macro
+of the centre stone. Film was not seen on the pages walked.
 
 ## 14. Sound
 
 "Sound" bottom right; a loader line asks for one click to enable it.
-Measured on the tracks, not heard: present from the chooser (B up to 46 s,
-when the switch was pressed; A from 33 to 71 s). Character of the music or
+Measured on the tracks, not heard: A has sound from 33 s (the boxes
+closed) to 71 s, then silence; P from 27 to 52 s. Character of the music or
 effects not verified.
 
 ## 15. Words
@@ -177,7 +203,9 @@ effects not verified.
 Very few. Title, "Choose a stone", "Discover" and a name, "Scroll to
 discover", one sentence per screen, short captions with carat weights
 (48.12-carat Zambian emerald, 41.01-carat Ceylon sapphire, a 67-carat
-rubellite). Order: the stone, the design, the necklace, the hands.
+rubellite, emeralds totalling 56.97 carats), a name over each further
+piece. Order: the stone, the design, the necklace, the hands, the sister
+pieces.
 
 ## 16. How it sells
 
@@ -193,6 +221,7 @@ is the offer and the story is the proof.
   the dive and the page are the same, the text in one column.
 - Tablet 768 x 1024: the column layout with larger stones.
 - A flick scrolls the page; the menu becomes the shop's mobile header.
+- The phone's opening runs by itself from Chapter I to II (arrival above).
 
 ## 18. Speed
 
@@ -206,7 +235,8 @@ on desktop and phone; the dive shows about 37 distinct frames a second.
   folds and highlights; whether refraction is computed live or rendered
   ahead could not be told from the frames.
 - "Caustics": the coloured pools under each stone, and moving water light.
-- "Spatial choreography": the dive into the stone and the lowering necklace.
+- "Spatial choreography": the dive into the stone, the chapter change and
+  the lowering necklace.
 
 ## 20. Why it feels expensive
 
@@ -226,12 +256,14 @@ A cheaper version would show a product grid with prices, a zoom and a fade.
 - Principle: show the making (sketch, hands) under or after the finished
   piece.
 - Principle: keep one sentence a screen and let photographs carry the rest.
+- Principle: after the chosen piece, carry on to its sisters on the same
+  page. Keep small print dark enough to read on the colour.
 - Principle: give every hover one colour answer that belongs to the object.
 - Recipe: top-down renders or cut-out photographs of the hero objects with
   coloured glow and shadow layers on a paper ground with drifting shadow
   texture; a ragged noise mask for halo and reveal; a timed zoom into a
-  blurred macro for the change; scroll-driven steps built from the client's
-  photographs, a design sketch and a few lines; sound behind a switch.
+  blurred macro for the change; words that sharpen with the scroll;
+  scroll-driven steps built from the client's photographs, a design sketch and a few lines; sound behind a switch.
   The client supplies the hero photographs on a plain ground, a sketch or
   drawing, workshop shots and one line per piece.
 - A small client's site would use two or three products, a price or a
