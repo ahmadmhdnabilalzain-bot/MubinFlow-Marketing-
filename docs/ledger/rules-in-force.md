@@ -2061,3 +2061,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   guides opened, its pictures were generated, the creative director passed it
   and he said yes. A count is never a reason to add one; one finished design is
   shown to him before a second is started.
+- 5ae: no date closes or rushes a unit and he is not asked about one again. The
+  work goes on without a break, in order of what a paying client needs, until he
+  says the app is what he wants; quality decides when a unit is done. Open rules
+  that had a date up to 31 December carry a later one for the check alone. It
+  does not lower 4yk or any other rule.
