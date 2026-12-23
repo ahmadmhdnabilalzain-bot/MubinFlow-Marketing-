@@ -309,6 +309,8 @@ investor pages; pressed states.
 
 Sheets opened of made: desktop 92 of 92 (teaser home 23, US home on 66, header
 3), phone 13 of 13. The 320 s return walk and the tablet recording were read at
-one picture a second only. Still open: one return visit (R1T, fleet, charging,
+one picture a second only. The sheet
+counts were checked with tools/sheets-seen.mjs. Still open: the return walk
+and tablet at ten a second, and one return visit (R1T, fleet, charging,
 gear shop, spaces, service, careers, investors, pressed states). Next step:
 that visit, then tools/site-study-pass.mjs before any mark. Not marked studied.

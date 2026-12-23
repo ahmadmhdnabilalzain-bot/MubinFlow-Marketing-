@@ -299,4 +299,7 @@ The other four recordings, and the rest of the main walk, were read earlier at
 one picture a second or slower. Still open: main sheets 113 to 206 (donation
 scene and after), all 52 phone sheets, then one return visit for play film,
 share, the next donation step, legal pages and the tablet beyond the entry.
+A longer study of this
+site, after its return visit, is on claude/w-sector-bar-study-f (6cd3ae203):
+merge that first, keeping these corrections to points 9, 11 and 12.
 Next step: open sheet 113 onwards. Not marked studied.
