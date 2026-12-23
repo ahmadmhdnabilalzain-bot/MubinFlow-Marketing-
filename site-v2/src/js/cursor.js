@@ -18,7 +18,7 @@ export function initCursor() {
     at.x += (at.tx - at.x) * k;
     at.y += (at.ty - at.y) * k;
     ring.style.transform = `translate(${at.x}px, ${at.y}px)`;
-    if (!document.hidden) requestAnimationFrame(loop);
+    requestAnimationFrame(loop); // the browser pauses it when hidden
   };
   addEventListener("pointermove", (e) => {
     at.tx = e.clientX; at.ty = e.clientY;
@@ -26,11 +26,6 @@ export function initCursor() {
     ring.classList.toggle("is-hot", !!e.target.closest("a, button, summary"));
     magnets(e);
   }, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) return;
-    last = performance.now();
-    requestAnimationFrame(loop);
-  });
   requestAnimationFrame(loop);
 }
 
