@@ -27,8 +27,7 @@ const reset = (): Response => { throw new Error("connection reset"); };
 const made = () => Response.json({ id: "p2", cost: 0.3 });
 const mine = { id: "p1", name: "mf-j1", cost: 0.2, gpu: { id: "A" } };
 
-describe("a start that may have happened", () => {
-  const busy = () => new Response("Service Unavailable",
+const busy = () => new Response("Service Unavailable",
   { status: 503 });
 
 describe("a start that may have happened", () => {

@@ -27,6 +27,12 @@ type Made = { id: string; name?: string; cost?: number;
 const podOf = (p: Made, g: Gpu): Pod => ({ id: p.id,
   gpu: p.gpu?.id ?? g.id, usdPerHour: p.cost ?? g.usdPerHour });
 
+class Refusal extends Error {}
+
+// words that say plainly no machine was given ("Service Unavailable"
+// is not among them)
+const NONE = /\bno (room|[\w ]*(instances|capacity))\b/i;
+
 /** One ask for a card: the pod, the reason none was given, or `maybe`
  * when the answer does not say whether a pod was started. */
 async function askFor(s: PodSpec, g: Gpu): Promise<{ pod: Pod }
@@ -46,15 +52,14 @@ async function askFor(s: PodSpec, g: Gpu): Promise<{ pod: Pod }
     const room = /available|instances|capacity|no room/i.test(why);
     if ((r.status === 400 && !room) || r.status === 401
       || r.status === 422) throw new Refusal(`start pod: ${r.status} ${why}`);
-    return r.status >= 500 ? { maybe: String(r.status) }
-      : { none: String(r.status) };
+    return r.status >= 500 && !NONE.test(why)
+      ? { maybe: String(r.status) } : { none: String(r.status) };
   } catch (e) {
     if (e instanceof Refusal) throw e;
     return { maybe: e instanceof Error ? e.message : String(e) };
   }
 }
 
-class Refusal extends Error {}
 
 /** The pod of this name, or null; throws when the list is unread. */
 async function findPod(s: PodSpec): Promise<Made | null> {
