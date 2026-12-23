@@ -65,7 +65,7 @@ export function vercelHost(first = "dpl_old"): Route[] {
   on("GET", "/v7/deployments", reply(200, { deployments: [] })),
   on("GET", "/v9/projects/", () => reply(200, { id: "prj",
     targets: live ? { production: { id: live } } : {} })),
-  on("POST", "/promote/", (r) => {
+  on("POST", "/rollback/", (r) => {
     live = new URL(r.url).pathname.split("/").pop()!;
     return reply(201, {});
   })];

@@ -215,9 +215,11 @@ async function backElsewhere(ctx, host) {
   if (!backups) return wait('there is no sealed store of what was written');
   const r = await rollbackElsewhere({ options: deps.options, host,
     backups, domain: order.hosting?.domain, state: order.siteLaunch ?? {},
-    save: saveState(file), sleep: deps.sleep });
-  // said once, on the queue; asking again is a new request
-  keep(file, { rollbackAsked: undefined });
+    save: saveState(file), sleep: deps.sleep,
+    finish: saveState(file, { rollbackAsked: undefined }) });
+  // said once, on the queue; asking again is a new request. A fault of
+  // the host's passes, so that one is tried again at the next tick
+  if (r.next !== 'retry') keep(file, { rollbackAsked: undefined });
   // asked, and there was nothing to do: our team is told, no more
   if (!r.ok && r.code === 'nothing-to-roll-back') {
     await deps.tell?.(order.client, ctx.jobNumber, `${BACK}: ${r.message}`);
@@ -245,8 +247,9 @@ export async function rollbackStep({ file, jobNumber, deps }) {
     await deps.matterDone?.(order.client, jobNumber);
     return { ok: true, note: `rolled back: ${r.url}` };
   }
-  // refused: the request is dropped, told and put on the queue
-  keep(file, { rollbackAsked: undefined });
+  // refused: the request is dropped, told and put on the queue; after a
+  // fault of the host's it stays and is tried again
+  if (r.next !== 'retry') keep(file, { rollbackAsked: undefined });
   return r.code === 'nothing-to-roll-back' ? wait(r.message)
     : failed({ file, deps, order, jobNumber }, BACK, r);
 }

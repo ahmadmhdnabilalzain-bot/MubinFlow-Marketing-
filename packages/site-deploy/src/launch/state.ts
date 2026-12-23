@@ -24,6 +24,8 @@ export type LaunchState = {
   prepared?: { fingerprint: string; mark: string;
     before?: string | undefined };
   live?: Released; previous?: Released;
+  /** A build being switched in on a host that is not Cloudflare. */
+  asked?: Staged;
   /** The client's domain as the launch last read it at their host:
    * `seenAt` once the host sees their record. */
   domain?: { host: string; target: string; checkedAt: string;

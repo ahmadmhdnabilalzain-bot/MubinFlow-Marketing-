@@ -16,7 +16,7 @@ import { builtFor } from "./checks";
 import { sameDomain } from "./domain";
 import { evidenceOf, needsOf } from "./evidence";
 import { stop, type LaunchState, type Site, type Tools } from "./state";
-import { hold, switchOver, theirsLive } from "./over";
+import { hold, recordLive, switchOver, theirsLive } from "./over";
 
 /** After this many failed launches of one build it waits for a person. */
 export const MOST = 3;
@@ -107,7 +107,7 @@ export function resultOf(o: Outcome): Held | null {
   if (o.code === "stuck") return refuse(host === "no-earlier-version"
     ? "no-earlier-version" : "not-restored", o.why, "triage");
   // the host's own setting, not this build: a person turns it back on
-  if (host === "domains-not-assigned") {
+  if (host === "domains-not-assigned" || host === "locked") {
     return refuse(host, o.why, "triage");
   }
   if (host === "moved") return refuse("another-release", o.why, "retry");
@@ -169,19 +169,14 @@ export async function goLiveElsewhere(i: ElsewhereInput):
     ? await formServerFaults(i.options.http, url, forms) : [];
   if (faults.length) return stop("not-connected", faults.join("; "));
   await firstCopy(i);
+  const at = new Date(i.tools.now()).toISOString();
+  // what a later run records, if this one stops after the switch
+  i.state.asked = { fingerprint, stamp: i.stamp, url, at };
+  i.save(i.state);
   const done = await switchOver(i, copy.files, fingerprint);
   const bad = resultOf(done);
   if (bad) return failedAt(i, fingerprint, done, bad);
-  const at = new Date(i.tools.now()).toISOString();
-  if (i.state.live) {
-    i.state.previous = { ...i.state.live, earlier: i.state.previous };
-  }
-  i.state.live = { fingerprint, stamp: i.stamp, url, at,
-    deployId: (done as { name: string }).name };
-  i.state.domain = { host: i.domain, target: i.domain, checkedAt: at,
-    seenAt: at };
-  delete i.state.failed;
-  delete i.state.rolledBack;
+  recordLive(i.state, i.domain, (done as { name: string }).name, at);
   i.save(i.state);
   const { note } = done as { note?: string };
   return ok({ url, already: false, ...(note ? { note } : {}) });

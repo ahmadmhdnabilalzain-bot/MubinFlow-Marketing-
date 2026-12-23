@@ -1,7 +1,7 @@
 // Vercel through its REST API and a team-scoped token (paths as
 // openapi.vercel.sh publishes them). A preview deployment is staging; a
-// production deployment is live; rollback promotes the deployment that
-// was the project's current production one before.
+// production deployment is live; rollback is Vercel's own rollback to
+// the deployment that was the current production one before.
 import { createHash } from "node:crypto";
 import type { Backup, HostAdapter, Probe } from "../adapter";
 import { HostError } from "../adapter";
@@ -78,10 +78,12 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
       }
       return waiting.size;
     },
+    // `to` served production before: Vercel does not promote such a one
+    // again, it is rolled back to (which stops auto-assignment there)
     async promote(to) {
       const projectId = str((await project())["id"]);
       await call(o.http, { method: "POST", headers,
-        url: url(`/v10/projects/${projectId}/promote/${to}`) });
+        url: url(`/v1/projects/${projectId}/rollback/${to}`) });
     },
   };
   const self: HostAdapter = {
@@ -175,9 +177,10 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
     // as after a rollback there: a new one is built and never served
     async unfit() {
       return (await project())["autoAssignCustomDomains"] === false
-        ? "Vercel no longer puts a new release on your domain by itself, "
-          + "as happens after a rollback there. It is turned on again in "
-          + "your Vercel project by promoting a release" : null;
+        ? { code: "domains-not-assigned" as const, why: "Vercel no longer "
+          + "puts a new release on your domain by itself, as happens after "
+          + "a rollback there. It is turned on again in your Vercel project "
+          + "by promoting a release" } : null;
     },
     /** The published promote call takes only a production deployment,
      * so the preview we checked is built again as one: one call. */

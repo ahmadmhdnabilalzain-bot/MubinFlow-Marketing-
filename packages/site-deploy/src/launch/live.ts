@@ -160,7 +160,9 @@ async function switchOver(i: LiveInput, m: Made, formServer?: string) {
     backup.seenRef = backup.liveRef ?? "";
     backup.liveRef = i.state.pages.before;
   }
-  backup.mark = i.tools.random();
+  // one mark until a release is recorded: after two stops, the release
+  // of ours that is up is still known as ours
+  backup.mark = i.state.pages?.mark ?? i.tools.random();
   i.state.pages = { mark: backup.mark, before: backup.liveRef ?? "" };
   i.save(i.state);
   const answer = await goLive(i.options, { host, files: m.files, backup,
@@ -199,6 +201,7 @@ async function proveOrRestore(i: LiveInput, m: Made, deployId: string,
       return {};
     });
   await unprepare(i, m);
+  if (back.ok) delete i.state.pages;
   return back.ok ? { bad } : { left: true, bad: [...bad,
     `the old version was not restored: ${back.message}`] };
 }

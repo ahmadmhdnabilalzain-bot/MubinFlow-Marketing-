@@ -110,7 +110,7 @@ describe("going live", () => {
       const r = await goLive(opts(http), input());
       expect(r).toMatchObject({ ok: false, code: "rolled-back",
         next: "triage" });
-      expect(seen.some((x) => x.url.includes("/promote/dpl_old")))
+      expect(seen.some((x) => x.url.includes("/rollback/dpl_old")))
         .toBe(true);
     });
   it("rolls back when the 60-minute watch sees a failure", async () => {

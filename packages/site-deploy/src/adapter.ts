@@ -86,7 +86,8 @@ export interface HostAdapter {
       Promise<string[]>;
     servedAt?(id: string): Promise<number | undefined>;
     /** Why a new release would not reach the domain; null: it would. */
-    unfit?(): Promise<string | null>;
+    unfit?(): Promise<{ code: "domains-not-assigned" | "locked";
+      why: string } | null>;
     promote(id: string): Promise<void>;
   };
   rollback(r: Restore): Promise<void>;

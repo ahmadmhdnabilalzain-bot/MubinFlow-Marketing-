@@ -16,7 +16,7 @@ describe("vercel", () => {
     on("GET", "/v7/deployments", reply(200, { deployments: [] })),
     on("POST", "/v13/deployments", reply(200,
       { id: "dpl_new", url: "demo.vercel.example" })),
-    on("POST", "/v10/projects/prj/promote/", reply(201, {}))];
+    on("POST", "/v1/projects/prj/rollback/", reply(201, {}))];
   it("probes, backs up, deploys to preview and live, rolls back",
     async () => {
       // the production deploy becomes the project's current one
@@ -24,7 +24,7 @@ describe("vercel", () => {
       const { http, seen } = scripted((r) => {
         if (r.method === "POST" && r.url.includes("/v13/")
           && String(r.body).includes("production")) live = "dpl_new";
-        if (r.url.includes("/promote/dpl_old")) live = "dpl_old";
+        if (r.url.includes("/rollback/dpl_old")) live = "dpl_old";
         return r.url.includes("/v9/projects/") ? reply(200, { id: "prj",
           targets: { production: { id: live } } }) : undefined;
       }, ...sends);
@@ -42,7 +42,7 @@ describe("vercel", () => {
       expect(JSON.parse(String(posts[0]?.body))["target"]).toBeUndefined();
       expect(JSON.parse(String(posts[1]?.body))["target"])
         .toBe("production");
-      expect(seen.some((x) => x.url.includes("/promote/dpl_old")))
+      expect(seen.some((x) => x.url.includes("/rollback/dpl_old")))
         .toBe(true);
     });
   it("refuses a rollback on a first launch, naming the baseline",

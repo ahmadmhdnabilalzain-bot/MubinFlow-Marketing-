@@ -24,6 +24,9 @@ async function run(kind: "netlify" | "vercel", op: typeof OPS[number],
   const die = (): never => {
     if (!dead && changed) {
       own = host.byClient("<html>THEIRS");
+      // after a way back of ours Vercel holds their new one back, so
+      // releasing it there is their promote of it
+      if (host.state.live !== own) host.byClientChoice(own);
       host.state.queued.add("their-build");
       host.state.made.set("their-build", 900);
     }

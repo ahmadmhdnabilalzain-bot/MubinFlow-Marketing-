@@ -20,7 +20,10 @@ export const placeOf = (h: HostRef): string => [h.type, ...["host",
   "projectName"].map((f) => h.facts[f])].filter(Boolean).join("|");
 
 export type BackInput = Pick<ElsewhereInput, "options" | "host" | "backups"
-  | "state" | "save" | "sleep"> & { domain: string };
+  | "state" | "save" | "sleep"> & { domain: string;
+    /** The one write that records a way back done: the caller drops the
+     * request in it, so that a stop cannot ask for a second one. */
+    finish?: (s: LaunchState) => void };
 
 const timer = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -100,6 +103,11 @@ export async function settleElsewhere(i: BackInput): Promise<Outcome | null> {
     if (a.releases) return settleRelease(releasing(i, a));
     return await settle(switching(i, a)) ?? { code: "already", name: "" };
   });
+  if (out.code === "live" && s.asked
+    && s.asked.fingerprint === printUp(s, out.name)) {
+    recordLive(s, i.domain, out.name, new Date().toISOString());
+    i.save(s);
+  }
   if (out.code === "theirs-live") {
     theirsLive(s, out.print, Date.now(), out.why);
     i.save(s);
@@ -133,6 +141,22 @@ export const theirsLive = (s: LaunchState, fingerprint: string,
 };
 
 const printOf = (s: LaunchState) => s.staging?.fingerprint ?? "";
+
+/** The build the release or folder of ours named `name` was made of. */
+const printUp = (s: LaunchState, name: string) => s.release?.live?.id === name
+  ? s.release.live.print
+  : s.switch?.folders?.find((f) => f.name === name)?.print;
+
+/** What was asked for is on record as the live release. */
+export function recordLive(s: LaunchState, domain: string, deployId: string,
+  at: string): void {
+  if (s.live) s.previous = { ...s.live, earlier: s.previous };
+  s.live = { ...s.asked!, at, deployId };
+  s.domain = { host: domain, target: domain, checkedAt: at, seenAt: at };
+  delete s.asked;
+  delete s.failed;
+  delete s.rolledBack;
+}
 
 /** The record brought to what the host answers: `now` serves. */
 function recorded(s: LaunchState, now: string) {
@@ -205,7 +229,7 @@ function said(i: BackInput, out: Outcome) {
   const still = s.live?.deployId;
   const now = "now" in out ? out.now : undefined;
   if (now !== undefined) recorded(s, now);
-  i.save(s);
+  (i.finish ?? i.save)(s);
   if (out.code !== "put-back" || (still !== undefined && now === still)) {
     return { ok: false as const, code: "nothing-to-roll-back",
       next: "triage" as const,
@@ -214,6 +238,9 @@ function said(i: BackInput, out: Outcome) {
   return ok({ earlier: true });
 }
 
+/** A fault of the host's passes: the way back is tried again. */
+const PASSING = ["host-error", "rate-limited"];
 const stuck = (why: string, host?: string) => ({ ok: false as const,
   code: host === "no-earlier-version" ? host : "not-restored",
-  next: "triage" as const, message: why });
+  next: PASSING.includes(host ?? "") ? "retry" as const : "triage" as const,
+  message: why });

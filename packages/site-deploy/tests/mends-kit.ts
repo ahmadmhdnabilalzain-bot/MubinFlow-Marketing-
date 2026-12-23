@@ -15,7 +15,7 @@ export const goingLive = (kind: Release, r: HttpRequest) =>
     : String(r.body).includes("deploymentId");
 /** The one call that goes back to what was there before the first. */
 export const goingBack = (kind: Release, r: HttpRequest) =>
-  r.url.includes(kind === "netlify" ? "/old/restore" : "/promote/old");
+  r.url.includes(kind === "netlify" ? "/old/restore" : "/rollback/old");
 /** A read of the live inner page. */
 export const innerPage = (r: HttpRequest) => {
   const u = new URL(r.url);

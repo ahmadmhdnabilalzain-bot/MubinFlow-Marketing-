@@ -96,7 +96,7 @@ export async function publishRelease(i: Releasing, files: SiteFile[],
     }
     const unfit = await host.unfit?.();
     if (unfit) return { code: "nothing-changed",
-      host: "domains-not-assigned", why: unfit };
+      host: unfit.code, why: unfit.why };
     const mark = i.random();
     const all = [...files, { path: MARKER,
       bytes: new TextEncoder().encode(mark) }];
@@ -119,6 +119,12 @@ export async function publishRelease(i: Releasing, files: SiteFile[],
       return { code: "nothing-changed", host: "moved", why: "another "
         + "release went live while we prepared ours, so ours was not put "
         + "over it" };
+    }
+    const shut = await host.unfit?.();
+    if (shut) {
+      delete i.state.pending;
+      i.save();
+      return { code: "nothing-changed", host: shut.code, why: shut.why };
     }
     const made = await host.goLive(up.id, mark);
     i.state.pending.id = made;
@@ -257,7 +263,8 @@ export async function takeBack(i: Releasing, ours: { id?: string;
     return { code: "put-back", now: ours.before,
       why: "the release before ours is live" };
   } catch (e) {
+    // anything not said by the host is a fault on the way to it
     return { code: "stuck", why: why(e),
-      ...(e instanceof HostError ? { host: e.code } : {}) };
+      host: e instanceof HostError ? e.code : "host-error" };
   }
 }

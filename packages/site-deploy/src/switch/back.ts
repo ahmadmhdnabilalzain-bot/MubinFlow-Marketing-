@@ -1,5 +1,6 @@
 // The way back on a host of files: our block out of their file as it is
 // now, or the block of the release that was live before this one.
+import { HostError } from "../adapter";
 import { withBlock } from "./block";
 import { look, ours, type Folder, type Seen } from "./look";
 import { Lost, mendHalf, replace } from "./write";
@@ -59,7 +60,8 @@ export async function takeOut(i: Switching): Promise<Outcome> {
     }
     return await stepBack(i, on, h[n - 1], n);
   } catch (e) {
-    return e instanceof Lost ? EMPTY : { code: "stuck", why: why(e) };
+    return e instanceof Lost ? EMPTY : { code: "stuck", why: why(e),
+      host: e instanceof HostError ? e.code : "host-error" };
   }
 }
 

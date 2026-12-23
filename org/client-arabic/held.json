@@ -1662,6 +1662,11 @@
     "saved whole. We have since put your file back as it was. ",
     "Our team has been told."
    ],
+   "waits-locked": [
+    "Your website was not published and nothing on your site ",
+    "was changed. Publishing is locked in your Netlify site. ",
+    "Unlock it there to let us publish. Our team has been told."
+   ],
    "waits-domains-not-assigned": [
     "Your website was not published. Vercel has stopped ",
     "putting new releases on your domain by itself, as happens ",

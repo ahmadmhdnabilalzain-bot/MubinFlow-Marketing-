@@ -32,7 +32,9 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     published: new Map<string, number>([["old", 1]]),
     substate: new Map<string, string>([["old", "PROMOTED"]]),
     /** Vercel: off after a rollback there, on again by a promote. */
-    autoAssign: true, asked: null as object | null };
+    autoAssign: true, asked: null as object | null,
+    /** Netlify: the client locked the published deploy. */
+    locked: false };
   const when = (n?: number) => n === undefined ? null
     : new Date(n * 1000).toISOString();
   const goes = (id: string) => {
@@ -63,7 +65,7 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
         files: Record<string, string> };
       const id = fresh();
       state.titles.set(id, u.searchParams.get("title") ?? "");
-      if (!b.draft && !state.building) goes(id);
+      if (!b.draft && !state.building && !state.locked) goes(id);
       return out(200, { id, deploy_ssl_url: `https://${id}.preview.example`,
         required: Object.values(b.files) });
     }
@@ -95,7 +97,7 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     }
     return out(200, { name: "s", custom_domain: state.domains[0] ?? null,
       domain_aliases: state.domains.slice(1),
-      published_deploy: { id: state.live } });
+      published_deploy: { id: state.live, locked: state.locked } });
   };
   const vercel = (r: HttpRequest, u: URL): HttpResponse => {
     const p = u.pathname.split("/").slice(2);
@@ -169,11 +171,16 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
       readyState: state.queued.has(p[1]!) ? "QUEUED" : "READY",
       createdAt: state.made.get(p[1]!), ready: state.ready.get(p[1]!),
       meta: state.metas.get(p[1]!) ?? {} });
-    if (p[2] === "promote") {
+    if (p[2] === "promote" || p[2] === "rollback") {
       if (state.promoteFails) return out(500);
+      // one that served before is rolled back to, never promoted again
+      if (p[2] === "promote" && state.substate.get(p[3]!) === "PROMOTED") {
+        return out(409, "already promoted");
+      }
       // answered before it is done, as the real one is
       state.promoting = { to: p[3]!, left: state.promoteDelay };
-      state.autoAssign = true;
+      // a promote assigns domains by itself again; a rollback stops it
+      state.autoAssign = p[2] === "promote";
       if (state.promoteDelay === 0) goes(p[3]!);
       return out(201, "");
     }
@@ -211,7 +218,8 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     state.made.set(id, 100 + state.n);
     state.ready.set(id, 100 + state.n);
     theirs.add(id);
-    if (staged || (kind === "vercel" && !state.autoAssign)) {
+    if (staged || state.locked
+      || (kind === "vercel" && !state.autoAssign)) {
       state.substate.set(id, "STAGED");
     } else goes(id);
     return id;

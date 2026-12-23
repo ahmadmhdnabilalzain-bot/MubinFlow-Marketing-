@@ -110,6 +110,14 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
     },
     current: published, marked: releases.marked,
     promote: releases.promote,
+    // the client stopped auto publishing: a restore would go past that
+    async unfit() {
+      const s = await get(`/sites/${site}`);
+      return obj(s["published_deploy"])["locked"] === true
+        ? { code: "locked" as const, why: "publishing is locked in your "
+          + "Netlify site, so nothing was published over it. Unlock it "
+          + "there to let a new release go live" } : null;
+    },
     goLive: async (id) => {
       await releases.promote(id);
       return id;

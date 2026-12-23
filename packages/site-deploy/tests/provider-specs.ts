@@ -20,7 +20,9 @@ export const VERCEL: Call[] = [
     "state", "since", "limit"]],
   ["PATCH", at("/v12/deployments/*/cancel"), team],
   ["GET", at("/v6/deployments/*/files"), team],
-  ["POST", at("/v10/projects/*/promote/*"), team, []]];
+  ["POST", at("/v10/projects/*/promote/*"), team, []],
+  ["POST", at("/v1/projects/*/rollback/*"), [...team, "description"],
+    []]];
 
 export const NETLIFY: Call[] = [
   ["GET", at("/api/v1/sites/*"), []],
