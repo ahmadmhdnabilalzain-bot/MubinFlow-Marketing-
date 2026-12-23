@@ -428,3 +428,14 @@ two approval lines, lines listed by w-comments and w-positioning.
   second: give it two, then a fresh one.
 - One full tools run takes over three hours in the container beside other
   work; online it runs in eight parts. Let the pull request do it.
+
+## 23 December, 20:40Z (new account)
+
+- The account allows about 14 of our sessions beside the owner's other
+  project. A session refused at its start keeps its message: wake it later
+  with one message.
+- An edit of a file in the pool, a standard included, is filed at once
+  with `pool.mjs ingest <file> --service common --segment rules`; the pool
+  must be built first (`node tools/build-pool.mjs`).
+- Read another session with `list_events` and kinds ["result"] only: its
+  tool calls fill the lead's context.

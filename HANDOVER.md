@@ -7,6 +7,13 @@
 > Connections: GitHub, RunPod, the store, the Gemini relay, ElevenLabs
 > answer. Render has no key here. Zernio's key is not in this account.
 > `rest.runpod.io` answers 502: use `api.runpod.io` (our tool does).
+> Sessions (20:37Z), named "MF ...", all on Sonnet: running are lanes
+> r1, r2, r3, r8 to r12, r14, r17, r18, r19, r21 and the launch mends.
+> Created but refused for the account's session limit (send each one
+> message when a place is free, never create it again): r7, r20, the ads
+> mends. Not created: r4, r5, r6, r13, r15, r16, r22, r23, frame rate, no
+> drawn objects. Lando Norris: read by the lead, one menu hover is tried
+> again by r3, then it passes. Pull request 68 replaces 67.
 
 ## START HERE
 

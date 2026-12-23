@@ -632,28 +632,28 @@
    "bytes": 13883226
   },
   "website/craft": {
-   "files": 1737,
-   "bytes": 11305128
+   "files": 1736,
+   "bytes": 11290627
   },
   "logo-and-identity/craft": {
-   "files": 911,
-   "bytes": 6193789
+   "files": 910,
+   "bytes": 6179288
   },
   "social-content/craft": {
-   "files": 1608,
-   "bytes": 10553751
+   "files": 1607,
+   "bytes": 10539250
   },
   "seo-geo/craft": {
-   "files": 956,
-   "bytes": 6632896
+   "files": 955,
+   "bytes": 6618395
   },
   "social-campaigns/craft": {
-   "files": 1694,
-   "bytes": 11152604
+   "files": 1693,
+   "bytes": 11138103
   },
   "ugc-photo-video/craft": {
-   "files": 1504,
-   "bytes": 10189564
+   "files": 1503,
+   "bytes": 10175063
   },
   "website/order-steps": {
    "files": 61,
@@ -680,8 +680,8 @@
    "bytes": 243273
   },
   "website/rules": {
-   "files": 32,
-   "bytes": 289311
+   "files": 33,
+   "bytes": 303812
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -692,16 +692,16 @@
    "bytes": 4601003
   },
   "social-content/rules": {
-   "files": 33,
-   "bytes": 262305
+   "files": 34,
+   "bytes": 276806
   },
   "seo-geo/rules": {
-   "files": 26,
-   "bytes": 204300
+   "files": 27,
+   "bytes": 218801
   },
   "social-campaigns/rules": {
-   "files": 29,
-   "bytes": 227281
+   "files": 30,
+   "bytes": 241782
   },
   "website/review-bar": {
    "files": 242,
@@ -728,12 +728,12 @@
    "bytes": 1280837
   },
   "logo-and-identity/rules": {
-   "files": 29,
-   "bytes": 239329
+   "files": 30,
+   "bytes": 253830
   },
   "ugc-photo-video/rules": {
-   "files": 27,
-   "bytes": 203537
+   "files": 28,
+   "bytes": 218038
   },
   "website/taste": {
    "files": 95,
@@ -11540,7 +11540,7 @@
      "Knowledge pack standard",
      "A knowledge pack is the expertise one agent loa...",
      "419c90f1b36be4b0",
-     "craft",
+     "rules",
      14501
     ],
     "logo-bans.md": [
