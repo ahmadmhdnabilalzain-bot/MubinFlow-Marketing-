@@ -8,6 +8,7 @@ import path from 'node:path';
 import { loopAsk } from './lib/site-build/step.mjs';
 import { seatDesign } from './lib/site-build/seat-run.mjs';
 import { workCache } from './lib/site-build/work-cache.mjs';
+import { seatJson } from './lib/site-seat.mjs';
 import { config, emptyReview } from './lib/gen-loop-testkit.mjs';
 import { stepOf } from './lib/gen-loop-fake.mjs';
 
@@ -34,4 +35,28 @@ test('a review that fails does not lose the paid draft', async () => {
   const r = await run();
   assert.deepEqual(r.json, { a: 1 });
   assert.equal(drafts, 1);
+});
+
+test('a website-copy seat keeps its draft the same way', async () => {
+  let drafts = 0;
+  let broken = true;
+  const ask = async (c) => {
+    if (stepOf(c.system) === 'draft') {
+      drafts += 1;
+      return { text: '{"a":1}', costUsd: 1, model: c.model };
+    }
+    if (broken) throw new Error('the review seat did not answer');
+    return emptyReview(c);
+  };
+  const ctx = { ask, loop: config(false), jobNumber: 'J-2', order: {},
+    jobsRoot: dir, cacheDir: path.join(dir, 'site-copy') };
+  const spec = { step: 'home-en', role: 'copywriter', system: 's',
+    task: 't', facts: {} };
+  await assert.rejects(seatJson(ctx, spec), /did not answer/);
+  broken = false;
+  assert.deepEqual(await seatJson(ctx, spec), { a: 1 });
+  assert.equal(drafts, 1);
+  // the answer is filed, the draft held for it is gone
+  assert.deepEqual(fs.readdirSync(ctx.cacheDir).filter((f) =>
+    f.endsWith('.draft')), []);
 });
