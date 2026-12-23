@@ -50,6 +50,6 @@ what was proven, not what was weak.
 
 ## Report
 
-Push to `claude/w-wave1-<unit>` only, no pull request, commit as you go.
-Time limit 120 minutes. Last message: each item with file and test, what
-is left and why, the counts of the checks.
+Push to your branch, `claude/w-wave1-<unit>`, only; no pull request,
+commit as you go. Time limit 120 minutes. Last message: each item with
+file and test, what is left and why, the counts of the checks.

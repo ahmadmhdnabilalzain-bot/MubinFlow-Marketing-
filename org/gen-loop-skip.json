@@ -511,12 +511,6 @@
    ]
   },
   {
-   "why": "the script loops in social-film-seats; this re-words one shot",
-   "files": [
-    "tools/social-film-board.mjs"
-   ]
-  },
-  {
    "why": "test cases: the seats, the model stubbed, nothing sent",
    "files": [
     "tools/lib/social-seat-guides-cases.mjs"
