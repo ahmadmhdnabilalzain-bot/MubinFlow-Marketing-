@@ -185,10 +185,8 @@ export const HINTS = {
   'feature-story': 'children are <section data-feature=id> with <div '
     + 'class=fs-words> and <figure data-slot=id> holding one '
     + '<img src alt width height> of the order; two to eight',
-  'bento-grid': 'three or more children, each one card; the first is '
-    + 'the large one; give the cards no width of their own',
-  'compare-slider': 'exactly two <img src alt width height> of the order, '
-    + 'before then after, taken from the same view',
+  'bento-grid': '3+ cards, the large one first; set no widths',
+  'compare-slider': 'two order <img alt width height>, before then after',
   'stat-count': 'put data-count on the element that holds each number; '
     + 'only numbers the client gave',
   'open-hours': 'one element a day with data-day="sun".."sat", '
@@ -196,9 +194,7 @@ export const HINTS = {
     + '<p data-state data-open-word="Open now until {time}" '
     + 'data-closed-word="Closed now"> in the page\'s language; hours as '
     + 'the client gave them',
-  'contact-bar': 'one to three <a> links the client gave: tel:, '
-    + 'https://wa.me/, mailto: or a map link; short link words; place it '
-    + 'once, high in the page',
+  'contact-bar': '1 to 3 of the client\'s tel:, wa.me, mailto or map <a>',
   'card-rail': 'two or more children, each one card',
   hero: 'h2, line, <a>s, maybe one order <img>',
   'price-table': 'filed only: <li data-plan><h3>item</h3><p data-price>',

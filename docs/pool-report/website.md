@@ -5,7 +5,13 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-35 commits touched the pool's map, scope, cards or door in the last day:
+40 commits touched the pool's map, scope, cards or door in the last day:
+- Shorter section lines in the maker's block list
+- Eight page sections; testimonials and prices only from the client's file
+- Six section blocks for business sites, on the client's own markup
+- Host joined; invoices in the UAE new year; typed words come back whole
+- Films' people meet the realism judge; map records and debt for the rules
+  closed
 - Rules 4zw and 4zx: the founder and company, and guides on every website step
 - Patched undici, ws and domutils; social set refused, late rules redated
 - Owner: film refused, seats must work from the pool; brief w-guides-bind
@@ -16,24 +22,17 @@ token is counted as four characters unless a line says it was measured.
   call
 - Judge checks cast age and relation; records after joining the branch
 - Regenerate after the joins; record the lost video pack ingest
-- Monitors, the carried line and picture direction become steps of the flow
-- Film and picture makers get the rules that bind them; gap flow mended by the
-  live run; rules list regenerated (4zn, 4zo)
-- Handover 20:58Z: people accepted, lean guides decided, film art direction
-- Actions declared at every call site; a missing guide is researched, kept and
-  audited, never a stop (4zn, 4zo); three-form proof
-- Join claude/w-chat-record: the chat kept in the repository, lead helpers
 
-Ingest journal: 477 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 487 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4932 sources, 27673 KB.
+4932 sources, 27675 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 279 KB |
-| craft | 1737 | 11036 KB |
+| craft | 1737 | 11038 KB |
 | taste | 94 | 297 KB |
 | studies | 2766 | 14372 KB |
 | review-bar | 242 | 1289 KB |
@@ -49,7 +48,7 @@ Ingest journal: 477 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 759 (4583 KB) are this
+2386 (12463 KB) are shared with some services; 759 (4585 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 469 KB | 119987 |
-| review | 289 KB | 73875 |
-| plan | 253 KB | 64791 |
-| study | 607 KB | 155293 |
-| all | 246 KB | 62875 |
+| make | 469 KB | 120055 |
+| review | 289 KB | 73943 |
+| plan | 253 KB | 64860 |
+| study | 607 KB | 155362 |
+| all | 246 KB | 62943 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 387922 | 96981 |
+| stable door prefix (cached) | 388196 | 97049 |
 | pack list after it | 462 | 116 |
 
 By size, 93.4 per cent of a call is the stable prefix, which a warm call reads

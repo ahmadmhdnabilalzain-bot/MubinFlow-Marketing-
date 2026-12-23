@@ -317,9 +317,7 @@
       "kind": "mount",
       "mount": "bentoGrid",
       "what": [
-        "A feature grid of unequal cards: the first is large, the",
-        "last row is always full; one column on a phone, two on a",
-        "tablet, four on a desktop."
+        "Feature cards of unequal size."
       ],
       "props": {
         "type": "object",
@@ -521,8 +519,7 @@
       "kind": "mount",
       "mount": "cardRail",
       "what": [
-        "Cards in a row that swipes and snaps, with previous and",
-        "next buttons named in the page's language."
+        "Swipeable row of cards."
       ],
       "props": {
         "type": "object",
@@ -742,8 +739,7 @@
       "kind": "mount",
       "mount": "compareSlider",
       "what": [
-        "Before and after: two pictures of the order under one",
-        "handle, moved by pointer, touch or keys."
+        "Before and after under one handle."
       ],
       "props": {
         "type": "object",
@@ -810,8 +806,7 @@
       "kind": "mount",
       "mount": "contactBar",
       "what": [
-        "The call, WhatsApp and directions links in a bar at the",
-        "foot of a phone; in place on wider screens."
+        "Call, WhatsApp, map bar on a phone."
       ],
       "props": {
         "type": "object",
@@ -3184,9 +3179,7 @@
       "kind": "mount",
       "mount": "openHours",
       "what": [
-        "Says whether the business is open now, by the clock in",
-        "Dubai, and marks today in the client's own table of",
-        "hours."
+        "Open now, Dubai time."
       ],
       "props": {
         "type": "object",
@@ -5880,8 +5873,7 @@
       "kind": "mount",
       "mount": "statCount",
       "what": [
-        "Numbers count up once when seen and end exactly as",
-        "written, in Latin or Arabic digits."
+        "Numbers count up."
       ],
       "props": {
         "type": "object",

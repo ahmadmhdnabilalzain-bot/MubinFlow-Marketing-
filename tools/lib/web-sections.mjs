@@ -11,31 +11,24 @@ const block = (id, mount, what, gzipBytes, reducedMotion, how, fallback,
   budget: { gzipBytes }, reducedMotion, rtl: RTL(how), fallback, needs });
 
 export const SECTION_BLOCKS = [
-  block('bento-grid', 'bentoGrid', 'A feature grid of unequal cards: the '
-    + 'first is large, the last row is always full; one column on a '
-    + 'phone, two on a tablet, four on a desktop.', 1400,
+  block('bento-grid', 'bentoGrid', 'Feature cards of unequal size.', 1400,
   'Cards do not lift and no light follows the pointer.',
   'The grid starts on the right.', 'The cards stacked, in order.'),
-  block('compare-slider', 'compareSlider', 'Before and after: two pictures '
-    + 'of the order under one handle, moved by pointer, touch or keys.',
+  block('compare-slider', 'compareSlider', 'Before and after under one handle.',
   1200, 'Nothing moves by itself; the handle is the visitor\'s.',
   'Before sits on the right and the handle mirrors.',
   'Both pictures, one above the other, with their descriptions.',
   ['picture']),
-  block('stat-count', 'statCount', 'Numbers count up once when seen and '
-    + 'end exactly as written, in Latin or Arabic digits.', 1000,
+  block('stat-count', 'statCount', 'Numbers count up.', 1000,
   'The numbers are shown as written, at once.',
   'Digits and signs keep their own order.', 'The numbers as written.'),
-  block('open-hours', 'openHours', 'Says whether the business is open now, '
-    + 'by the clock in Dubai, and marks today in the client\'s own table '
-    + 'of hours.', 900, 'It adds no motion.',
+  block('open-hours', 'openHours', 'Open now, Dubai time.', 900,
+  'It adds no motion.',
   'The words are the page\'s own.', 'The table of hours as written.'),
-  block('contact-bar', 'contactBar', 'The call, WhatsApp and directions '
-    + 'links in a bar at the foot of a phone; in place on wider screens.',
+  block('contact-bar', 'contactBar', 'Call, WhatsApp, map bar on a phone.',
   900, 'It adds no motion.', 'Logical spacing; the links keep the page\'s '
     + 'order.', 'The links where they are written.'),
-  block('card-rail', 'cardRail', 'Cards in a row that swipes and snaps, '
-    + 'with previous and next buttons named in the page\'s language.', 1400,
+  block('card-rail', 'cardRail', 'Swipeable row of cards.', 1400,
   'The arrows jump to the next card without sliding.',
   'The row starts on the right and the arrows swap sides.',
   'The cards stacked, in order.'),
