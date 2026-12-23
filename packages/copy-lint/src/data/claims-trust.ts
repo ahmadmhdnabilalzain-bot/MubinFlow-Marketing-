@@ -1,5 +1,5 @@
 import type { RuleSpec } from "../types";
-import { arTerms, arx, enTerms, enx, pat } from "../words";
+import { arClaims, arx, enTerms, enx, pat } from "../words";
 
 const PROOF = "needs proof in the claims log, or remove it";
 
@@ -20,7 +20,7 @@ export const compliance: RuleSpec = {
     pat(enx("(?:gdpr|pdpl|hipaa|pci(?: dss)?|iso\\s?\\d{4,5})"
       + "[- ](?:ready|safe|approved)"),
     `compliance claim: ${PROOF}`),
-    pat(arTerms(["معتمد", "معتمدة", "حاصل على شهادة",
+    pat(arClaims(["معتمد", "معتمدة", "حاصل على شهادة",
       "حاصلة على شهادة", "مرخص", "مرخصة", "مطابق للمعايير",
       "مطابقة للمعايير", "متوافق مع", "متوافقة مع",
       "شهادة الأيزو", "بموافقة"]),
@@ -45,7 +45,7 @@ export const superlative: RuleSpec = {
       `"only" claim: ${PROOF}`),
     pat(enx("the first (?:in|to|and only)"),
       `"first" claim: ${PROOF}`),
-    pat(arTerms(["الأفضل", "أفضل", "الأول", "رقم 1", "رقم واحد",
+    pat(arClaims(["الأفضل", "أفضل", "الأول", "رقم 1", "رقم واحد",
       "الرائد", "الأكبر", "الأضخم", "الوحيد", "الأرخص", "الأسرع",
       "الأقوى", "بلا منافس", "لا يضاهى", "لا تضاهى",
       "عالمي المستوى", "الأكثر ثقة", "الأعلى تقييما"]),
