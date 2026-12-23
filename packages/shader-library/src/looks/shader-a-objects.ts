@@ -110,7 +110,8 @@ return c;}`, pace: 0.35 },
   avoid: "Lantern release is restricted in places: keep it as mood.",
   colours: ["#ffcf85", "#e0683c", "#5a5a8c", "#0d0f24"],
   names: ["Flame glow", "Paper", "Low sky", "Night"],
-  sliders: [["Lantern size", 0.05, 0.13, 0.085], ["Lantern share", 0.3, 1, 0.65],
+  sliders: [["Lantern size", 0.05, 0.13, 0.085],
+    ["Lantern share", 0.3, 1, 0.65],
     ["Drift", 0, 1, 0.5]],
   body: `vec3 scene(vec2 p){
 vec3 c=mix(C*.6,u_b,sat((p.y+.9)*.7));
@@ -371,7 +372,8 @@ return c;}`, pace: 0.4 },
   avoid: "Never imply an environmental claim or real project.",
   colours: ["#eef2ee", "#6f9b95", "#f0b785", "#1b3142"],
   names: ["Turbine", "Land", "Horizon glow", "Upper sky"],
-  sliders: [["Turbine height", 0.3, 0.8, 0.58], ["Blade length", 0.15, 0.4, 0.29],
+  sliders: [["Turbine height", 0.3, 0.8, 0.58],
+    ["Blade length", 0.15, 0.4, 0.29],
     ["Ridge roll", 0, 1, 0.55]],
   body: `vec3 scene(vec2 p){float s=side();
 vec3 c=mix(C,u_b*1.6,sat((p.y+.55)*.9));c=mix(c,u_b,sat(p.y*.9));
