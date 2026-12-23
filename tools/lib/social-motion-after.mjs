@@ -6,7 +6,7 @@
 // `{ error }` in words. Run under tsx.
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
 const studioDir = new URL('../../packages/studio/', import.meta.url)
@@ -18,7 +18,9 @@ const MAX_ROWS = 5;
 function tempComp(comp, name) {
   const dir = path.join(studioDir, 'compositions');
   fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, `_order-${name}.json`);
+  // its own file: another piece of the same words removes only its own
+  const file = path.join(dir, `_order-${name}-${randomUUID().slice(0, 8)}`
+    + '.json');
   fs.writeFileSync(file, JSON.stringify(comp));
   return file;
 }

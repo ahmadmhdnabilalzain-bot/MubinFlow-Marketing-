@@ -66,4 +66,8 @@ export type CrmCtx = {
   /** Zoho access tokens in use, by client: when each ends (ms) and the
    * sealed grant it came from. */
   zoho: Map<string, { access: string; until: number; grant: string }>;
+  /** A renewal Zoho refused: the same grant is not sent again until
+   * this time, so a dead grant is not tried on every call. */
+  zohoRefused: Map<string, { grant: string; until: number;
+    why: string }>;
 };
