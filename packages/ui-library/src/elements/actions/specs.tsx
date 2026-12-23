@@ -12,16 +12,22 @@ const wrap = (c: ReactNode) => <div style={{ padding: "1.5rem" }}>{c}</div>;
 const col = (...c: ReactNode[]) => <div style={{ display: "grid",
   gap: "1.25rem", justifyItems: "start" }}>{c}</div>;
 
+// The gallery has no server: its stand-in says yes after a moment.
+const yes = () => new Promise<boolean>((done) => {
+  setTimeout(() => done(true), 1400); });
+
 export const ACTION_ELEMENTS: KitSpec[] = [
   { id: "press-button", name: "Press button", family: "buttons",
     mood: ["bold", "precise"],
     summary: "A button with ready, working and done states, announced.",
     props: ["label*|string|the action, named", "busy*|string|while working",
-      "done*|string|when finished"],
+      "done*|string|when finished",
+      "onPress|() => answer|the work; true or ok means done"],
     tune: ["label", "busy", "done"], keyboard: ["Enter or Space presses"],
     motion: "presses 1 px; a small ring turns while working",
     sample: (l) => wrap(col(
-      <ElPress label={w(l).start!} busy={w(l).busy!} done={w(l).done!} />,
+      <ElPress label={w(l).start!} busy={w(l).busy!} done={w(l).done!}
+        onPress={yes} />,
       <ElPress label={w(l).start!} busy={w(l).busy!} done={w(l).done!}
         startAs="done" />)) },
   { id: "arrow-button", name: "Arrow button", family: "buttons",

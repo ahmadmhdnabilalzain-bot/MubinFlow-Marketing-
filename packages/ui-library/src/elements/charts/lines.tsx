@@ -65,14 +65,17 @@ export function ElSpark(p: { title: string; unit: string; move: string;
   const vals = p.data.map((d) => d.value);
   const top = niceMax(Math.max(...vals));
   const pts = linePoints(vals, 120, 40, top, dir === "rtl");
-  const last = vals[vals.length - 1] ?? 0, first = vals[0] ?? 1;
-  const change = Math.round(((last - first) / first) * 100);
+  const last = vals[vals.length - 1] ?? 0, first = vals[0] ?? 0;
+  // A rise from nothing has no percentage.
+  const change = first === 0 ? null
+    : Math.round(((last - first) / first) * 100);
   return (
     <Frame title={p.title} head={[p.title, p.unit]} cls="mfc-spark"
       rows={p.data.map((d) => [d.label, d.value])}>
       <p className="mfc-big"><output>{num(last, lang)}</output>
-        <span data-up={change >= 0}>{change >= 0 ? "+" : "-"}
-          {num(Math.abs(change), lang)}% {p.move}</span></p>
+        {change === null ? null : <span data-up={change >= 0}>
+          {change >= 0 ? "+" : "-"}{num(Math.abs(change), lang)}% {p.move}
+        </span>}</p>
       <svg className="mfc-svg" viewBox="0 0 120 40">
         <path className="mfc-line" d={linePath(pts)} pathLength={1} />
       </svg>

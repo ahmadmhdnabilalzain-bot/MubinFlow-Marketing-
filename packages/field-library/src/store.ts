@@ -41,6 +41,9 @@ export function refuseInsideRepo(out: string): void {
 const JUDGING =
   /\b(weak|poor|bad at|worst|terrible|awful|incompetent|scam|fraud|fake)\b/i;
 const PHONE = /(\+?\d[\d\s().-]{8,}\d)/;
+/** Arabic-Indic and Persian digits as 0 to 9, so a number is a number. */
+const latin = (s: string) => s.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
+  (d) => String(d.charCodeAt(0) & 15));
 
 /** A leader whose maps source keeps its identifier alone holds no
  * rating, no score, and no name or address that its own pages did not
@@ -81,7 +84,7 @@ export function checkRecord(r: FieldRecord): void {
   const bad = JUDGING.exec(text);
   if (bad) throw new Error(`a record may not judge a business: "${bad[0]}"`);
   // A day (2026-01-15) is not a phone number: dates sit in every study.
-  if (PHONE.test(text.replace(/\d{4}-\d{2}-\d{2}/g, " "))) {
+  if (PHONE.test(latin(text).replace(/\d{4}-\d{2}-\d{2}/g, " "))) {
     throw new Error("a record holds no phone number");
   }
   if (!r.label.includes(r.readOn) || !r.label.includes(r.readAgainBy)) {

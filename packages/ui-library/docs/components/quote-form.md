@@ -16,7 +16,7 @@ Family: forms. Wrap it in `MarketingProvider`.
 - `lede` (string): Support line.
 - `submitLabel` (string, required): Text of the button.
 - `action` (string): Where the form posts without a handler.
-- `onSubmit` ((data) => void): Handle the values in the page.
+- `onSubmit` ((data) => answer): Send the values; true or ok means arrived.
 - `labels` (MarketingQuoteLabels, required): service, budget, details, email.
 - `services` (string[], required): Radio choices.
 - `budgets` (string[], required): Options of the select.
@@ -39,7 +39,7 @@ Family: forms. Wrap it in `MarketingProvider`.
 ## Screen reader
 
 - Every field has a visible label tied to it; required fields say so in words.
-- The thank-you line is a status region, announced when it appears.
+- The thank-you or try-again line is a status region, announced.
 
 ## Motion and reduced motion
 

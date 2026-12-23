@@ -1,6 +1,6 @@
 // Guide cursors: the measuring crosshair, the viewfinder ring that
 // snaps to elements, the shared-file teammate and the text tape.
-import { dot, glow, line, MONO, tag } from "../draw";
+import { box, dot, glow, line, MONO, tag } from "../draw";
 import { clamp, damp, lerp, num, rgba, TAU } from "../math";
 import { MarketingHistory } from "../sim/history";
 import { COOL, GREEN, ON_DARK, WARM } from "../colours";
@@ -64,7 +64,7 @@ export const CROSSHAIR: MarketingCursorDef = { id: "crosshair",
         const w = g.measureText(label).width + 16;
         const bx = flipX ? x - 16 - w : x + 16, by = flipY ? y - 38 : y + 16;
         g.fillStyle = "rgba(16,21,28,.9)"; g.beginPath();
-        g.roundRect(bx, by, w, 22, 3); g.fill();
+        box(g, bx, by, w, 22, 3); g.fill();
         g.strokeStyle = rgba(c1, 0.8); g.lineWidth = 1; g.stroke();
         g.fillStyle = c0; g.textBaseline = "middle";
         g.fillText(label, bx + 8, by + 11.5);
@@ -184,19 +184,27 @@ export const TEXT_FLAG: MarketingCursorDef = { id: "text-flag",
     const letters: L[] = [];
     const path = new MarketingHistory(400);
     let lx = 0, ly = 0, run = 0, n = 0, dir = 1, on = false;
+    // Joined scripts lose their shapes if cut into letters.
+    const joined = /\p{Script=Arabic}/u.test(String(m.s["words"]));
     return {
       alive: () => letters.length > 0,
       step(f) {
         const words = String(m.s["words"]) || " ";
+        const units = joined ? words.split(/\s+/).filter(Boolean)
+          : [...words];
         if (f.inside) {
           if (on) {
             const d = Math.hypot(f.x - lx, f.y - ly);
             if (Math.abs(f.x - lx) > 1.5 && Math.sign(f.x - lx) !== dir) {
               dir = Math.sign(f.x - lx); n = 0; }
             run += d;
-            if (run >= num(m.s, "space")) { run = 0;
-              const L = words.length, i = dir > 0 ? n % L : L - 1 - (n % L);
-              letters.push({ x: f.x, y: f.y, t: f.t, ch: words[i]! }); n++; }
+            const L = units.length;
+            // Arabic reads from the right, so the tape is laid that way.
+            const forward = joined ? dir < 0 : dir > 0;
+            const unit = units[forward ? n % L : L - 1 - (n % L)] ?? " ";
+            const room = joined ? unit.length * num(m.s, "fontPx") * 0.5 : 0;
+            if (run >= num(m.s, "space") + room) { run = 0;
+              letters.push({ x: f.x, y: f.y, t: f.t, ch: unit }); n++; }
             path.push(f.x, f.y, f.t);
           }
           lx = f.x; ly = f.y; on = true;
@@ -219,8 +227,10 @@ export const TEXT_FLAG: MarketingCursorDef = { id: "text-flag",
           const last = i === letters.length - 1;
           const fs = num(m.s, "fontPx") * num(m.s, "size");
           g.fillStyle = rgba("#10151c", 0.82 * k); g.beginPath();
-          g.roundRect(l.x - fs * 0.45, l.y - 14 - fs * 0.62, fs * 0.9,
-            fs * 1.24, 4); g.fill();
+          const wide = Math.max(fs * 0.9,
+            joined ? g.measureText(l.ch).width + fs * 0.4 : 0);
+          box(g, l.x - wide / 2, l.y - 14 - fs * 0.62, wide, fs * 1.24, 4);
+          g.fill();
           g.strokeStyle = rgba(last ? c1 : c0, 0.35 * k); g.lineWidth = 1;
           g.stroke();
           g.shadowColor = last ? c1 : "transparent";
