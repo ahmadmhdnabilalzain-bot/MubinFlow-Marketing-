@@ -1,4 +1,8 @@
 {
+ "iris-six": {
+  "iconPx": 48,
+  "screenPx": 160
+ },
  "north-star": {
   "iconPx": 96,
   "screenPx": 280
@@ -6,6 +10,10 @@
  "wing-pair": {
   "iconPx": 24,
   "screenPx": 96
+ },
+ "fold-pair": {
+  "iconPx": 32,
+  "screenPx": 128
  },
  "quarter-split": {
   "iconPx": 24,
@@ -16,6 +24,18 @@
   "screenPx": 280
  },
  "fold-corner": {
+  "iconPx": 32,
+  "screenPx": 128
+ },
+ "lattice-weave": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "knot-x": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "spire": {
   "iconPx": 32,
   "screenPx": 128
  },
@@ -34,6 +54,14 @@
  "swash": {
   "iconPx": 128,
   "screenPx": 400
+ },
+ "starburst": {
+  "iconPx": 96,
+  "screenPx": 280
+ },
+ "ornament": {
+  "iconPx": 64,
+  "screenPx": 200
  },
  "date-palm": {
   "iconPx": 24,

@@ -15,7 +15,7 @@ import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aed, day, range } from "../../../lib/format";
 import { truthOf } from "../../../server/data/order-truth";
-import { marketingClientLine } from "@payroll/contract";
+import { StepWords } from "../../../components/client/step-words";
 import { paymentsOn } from "../../../server/flags";
 import { appLine } from "../../../lib/app-lines";
 import { pageTitle } from "../../../lib/page-title";
@@ -106,9 +106,8 @@ export default async function Orders() {
             <PricedLines s={o} /></details> : null}
           {k?.step?.href && now.next !== "pay" ? <Button asChild
             data-testid="order-step"><Link href={k.step.href}>
-              {marketingClientLine(k.step.line === "flow"
-                ? `timeline.flow-${k.step.id}`
-                : `order.${k.step.line}.${k.step.id}`)[lang]}</Link>
+              <StepWords id={k.step.id} line={k.step.line}
+                lang={lang} /></Link>
           </Button> : null}
           {now.next === "pay" ? <Button asChild>
             <Link href={`/checkout/${seat.client}?order=${o.id}`}>

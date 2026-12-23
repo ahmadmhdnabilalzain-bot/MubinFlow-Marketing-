@@ -19,7 +19,7 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     docs?: { title: string; action: string } | null;
     owed?: OwedOrder[]; one?: OneThing | null; client?: string;
     /** The client's current step, with its page when it can be done. */
-    step?: { title: string; href: string | null } | null;
+    step?: { title: React.ReactNode; href: string | null } | null;
     /** An order is placed and we have not started on it. */
     waitingUs?: boolean }) {
   const a = await getTranslations("app.home");

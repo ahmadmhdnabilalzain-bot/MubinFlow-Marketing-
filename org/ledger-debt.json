@@ -942,5 +942,20 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5al",
+  "grade": "partial",
+  "unit": "w-site-visitor",
+  "plan": [
+   "Take the Gemini watch step out of the visitor tool and add a",
+   "test that no file of the visitor tool calls a Google model."
+  ],
+  "files": [
+   "docs/briefs/w-site-visitor.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  }
 ]

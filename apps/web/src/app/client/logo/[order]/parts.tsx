@@ -32,8 +32,10 @@ export function Ideas({ v, order, w, src }: Base & { v: LogoScreen;
       <h2 className="app-t-h2">{w("set", { n })}</h2>
       {v.ideas.filter((i) => i.set === n).map((i) => <Card key={i.id}
         data-testid="idea">
-        <CardHeader level={3} title={i.name} action={v.picked === i.id
-          ? <Status tone="ok">{w("picked")}</Status> : undefined} />
+        <div lang="en"><CardHeader level={3} title={i.name}
+          action={v.picked === i.id
+            ? <Status tone="ok">{w("picked")}</Status> : undefined} />
+        </div>
         {i.picture ? <img src={src(i.id)} alt={i.name}
           className="mb-3 max-w-full" />
           : <p className="app-t-small mb-3">{w("no-picture")}</p>}
@@ -54,6 +56,7 @@ const Words40 = ({ id, w }: { id: string; w: Words }) =>
 
 export function Feedback({ v, order, w }: Base & { v: LogoScreen }) {
   return <Card data-testid="feedback">
+    <div lang={w.lang} dir={w.lang === "ar" ? "rtl" : "ltr"}>
     <CardHeader level={2} title={w.text("feedback-title")} />
     <form action={logoForm} className="grid gap-3">
       <Hidden order={order} kind="feedback" />
@@ -65,11 +68,12 @@ export function Feedback({ v, order, w }: Base & { v: LogoScreen }) {
       <Words40 id="logo-feedback" w={w} />
       <Submit className="w-full sm:w-auto sm:justify-self-start">
         {w("send")}</Submit>
-    </form></Card>;
+    </form></div></Card>;
 }
 
 export function Change({ order, w }: Base) {
   return <Card data-testid="change">
+    <div lang={w.lang} dir={w.lang === "ar" ? "rtl" : "ltr"}>
     <CardHeader level={2} title={w.text("change-title")} />
     <form action={logoForm} className="grid gap-3">
       <Hidden order={order} kind="change" />
@@ -81,18 +85,19 @@ export function Change({ order, w }: Base) {
         <input type="checkbox" name="fact" />{w("fact")}</label>
       <Submit className="w-full sm:w-auto sm:justify-self-start">
         {w("send")}</Submit>
-    </form></Card>;
+    </form></div></Card>;
 }
 
 export function Files({ v, w, zip }: Base & { v: LogoScreen;
   zip: string }) {
   return <Card data-testid="files">
+    <div lang={w.lang} dir={w.lang === "ar" ? "rtl" : "ltr"}>
     <CardHeader level={2} title={w.text("files")} />
     {v.done ? <p className="app-t-body mb-2">{w("done")}</p> : null}
     <ul className="m-0 grid list-none gap-1 p-0">{v.files.map((f) =>
-      <li key={f} className="app-t-small" dir="ltr">{f}</li>)}</ul>
+      <li key={f} className="app-t-small" lang="en" dir="ltr">{f}</li>)}</ul>
     {v.zip ? <a href={zip} data-testid="logo-zip" className={
       "app-t-label mt-2 inline-flex min-h-11 items-center underline"}>
       {w("download")}</a> : null}
-  </Card>;
+    </div></Card>;
 }

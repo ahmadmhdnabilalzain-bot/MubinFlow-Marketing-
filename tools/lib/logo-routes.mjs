@@ -9,6 +9,8 @@ import { LIB } from './logo-lib.mjs';
 import { readFileSync } from 'node:fs';
 import { overlap } from './concept-breadth.mjs';
 import { cleanMarks, clicheFaults } from './logo-ban-cliche.mjs';
+import { lowerSpec, onlyPantone, pantoneProblems } from
+  './logo-pantone.mjs';
 
 const { marketingLogo, marketingLogoRoles, marketingLogoSvg } = LIB;
 
@@ -17,6 +19,7 @@ const { marketingLogo, marketingLogoRoles, marketingLogoSvg } = LIB;
  * (tools/logo-kit-marks.mjs keeps the list; a test keeps it true). */
 export const KIT_MARKS = JSON.parse(readFileSync(new URL(
   './logo-kit-marks.json', import.meta.url), 'utf8'));
+
 export const OFFERED = [...LIB.MARKETING_LOGOS, ...LIB.MARKETING_KIT_LOGOS]
   .filter((l) => l.id in KIT_MARKS);
 
@@ -65,7 +68,9 @@ export function routesTask(brief, set = 1, earlier = [], sector) {
     + '"primary":"#hex","secondary":"#hex","accent":"#hex"},'
     + '"spec":{"#hex":{"pantone":"PANTONE ... C"}},'
     + '"headline":{"en":"","ar":""}}]}. English and formal Arabic. In '
-    + '"spec" name the Pantone reference of the primary and the ink.';
+    + '"spec" suggest a Pantone reference for every colour the mark is '
+    + 'drawn in (primary, secondary, accent, ink as used), lower-case hex '
+    + 'keys. Never state one you do not know.';
 }
 
 export function parseRoutes(text) {
@@ -151,6 +156,9 @@ export function routeProblems(routes, earlierMarks = [], sector) {
       }
     }
   }
+  // asked last, so that a set's own faults are told with them
+  routes.forEach((r, i) => out.push(...pantoneProblems(r)
+    .map((p) => `route ${i + 1}: ${p}`)));
   return out;
 }
 
@@ -181,9 +189,10 @@ export async function makeRoutes({ brief, name, set = 1, earlier = [], ask,
       + (notes.length ? `\nFix these problems:\n${notes.join('\n')}` : '');
     const routes = parseRoutes(await ask(task, SYSTEM));
     notes = routeProblems(routes, earlier, sector);
-    if (notes.length === 0) {
+    if (notes.length === 0 || (n > 0 && onlyPantone(notes))) {
       return { ok: true, set, routes: routes.map((r, i) => ({
-        ...r, id: `s${set}-r${i + 1}`, svg: drawRoute(r, name),
+        ...r, spec: lowerSpec(r.spec), id: `s${set}-r${i + 1}`,
+        svg: drawRoute(r, name),
         ...(sector === undefined ? {} : { sector }) })) };
     }
   }

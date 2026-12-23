@@ -49,7 +49,8 @@ export default async function Logo({ params, searchParams }: {
     {v.canAccept ? <Send order={order} kind="accept"
       label={w("accept")} /> : null}
     {v.canChange ? <Change order={order} w={w} /> : null}
-    {v.asked.length > 0 ? <Card><CardHeader level={2} title={w.text("asked")} />
+    {v.asked.length > 0 ? <Card><div lang={w.lang}><CardHeader level={2}
+      title={w.text("asked")} /></div>
       <ul className="grid gap-1.5">{v.asked.map((x, i) => <li key={i}
         dir="auto" className="app-t-body">{x}</li>)}</ul></Card> : null}
   </div>;

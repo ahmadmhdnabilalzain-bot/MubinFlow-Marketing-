@@ -10,7 +10,7 @@ import { home as homeOf, orderNow, orders as ordersRoute, type Home,
 import { owedOrders } from "../../lib/home-waits";
 import { FigureLine, figureRow } from
   "../../components/client/figure-line";
-import { marketingClientLine } from "@payroll/contract";
+import { StepWords } from "../../components/client/step-words";
 import { truthOf } from "../../server/data/order-truth";
 import { oneThing } from "../../components/client/one-thing";
 import { HomeHero } from "../../components/client/home-hero";
@@ -63,9 +63,8 @@ export default async function ClientHome() {
   const owed = os.ok ? owedOrders(os.value.orders, pay, payable) : [];
   const mine = latest ? truth.get(latest.id) : undefined;
   const at = mine?.step;
-  const step = at ? { href: at.href, title: marketingClientLine(
-    at.line === "flow" ? `timeline.flow-${at.id}`
-      : `order.${at.line}.${at.id}`)[lang] } : null;
+  const step = at ? { href: at.href, title: <StepWords id={at.id}
+    line={at.line} lang={lang} /> } : null;
   const waitingUs = !!latest && latest.state !== "paid" && !mine?.ended
     && !payable(latest.id);
   const onTiles = waiting + owed.length + (docs ? 1 : 0);

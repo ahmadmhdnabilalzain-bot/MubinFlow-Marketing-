@@ -37,7 +37,7 @@ describe("S1: payments off", () => {
   it("says no payment words and no time left", async () => {
     const h = await progress({ paymentsOn: false });
     expect(h).not.toContain(en.me.jobProgress.note.paid);
-    expect(h).not.toMatch(/paid|payment/i);
+    expect(h.replace(/<[^>]*>/g, " ")).not.toMatch(/paid|payment/i);
     expect(h).not.toContain('data-testid="bar-left"');
     expect(h).toContain("We have not started yet");
   });

@@ -158,11 +158,12 @@ describe("no float holds money", () => {
   });
   it("takes no card number, expiry or code in its inputs", () => {
     const bad = /\b(cardNumber|expiry|cvv|cvc|securityCode)\b/;
+    const taking = (texts: [string, string][]) => texts
+      .filter(([, text]) => bad.test(text)).map(([name]) => name);
     expect(files.length).toBeGreaterThan(5);
-    expect("card: { cardNumber: string }").toMatch(bad);
-    for (const f of files) {
-      const text = readFileSync(new URL(f, dir), "utf8");
-      expect(text).not.toMatch(bad);
-    }
+    expect(taking([["a.ts", "card: { cardNumber: string }"],
+      ["b.ts", "cardToken: string"]])).toEqual(["a.ts"]);
+    expect(taking(files.map((f) =>
+      [f, readFileSync(new URL(f, dir), "utf8")]))).toEqual([]);
   });
 });
