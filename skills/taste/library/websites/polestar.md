@@ -22,7 +22,10 @@
 | Configure (4 coupe) | motor, colour, wheels, interior, packs, price |
 | Test drive | four numbered steps |
 | Offers, available cars | stock and finance |
-| About, charging, legal | company and support |
+| About | statement, neon wordmark film, "purpose" columns,
+  milestones by year, a flat world map |
+| Charging | two flat orange tiles, ruled questions, articles |
+| Legal | a grey panel of ethics, privacy, cookies, terms |
 | Not found | a car over a huge "404" |
 
 Footer and menu also list Polestar 1 and 2 pages, pre-owned, locations,
@@ -44,9 +47,9 @@ one can do nothing but answer. The hero loops with nobody touching.
 
 | Shot | What the camera does | Seconds |
 |---|---|---|
-| 1 | rear three-quarter, slowly closing in, car drifting right | 4.3 |
-| 2 | close on the headlight and hood, gliding along | 2.4 |
-| 3 | from behind the tailgate, the red light bar rising in | 3.1 |
+| 1 | rear three-quarter, slowly closing in, car drifting right | 3.8 |
+| 2 | close on the headlight and hood, gliding along | 2.5 |
+| 3 | from behind the tailgate, the red light bar rising in | 3 |
 
 The words stay: model, offer headline, footnote, two outline buttons; a
 pause ring low right.
@@ -127,9 +130,10 @@ choices scroll on the right over a fixed price bar.
 Header: mark; Polestar 2, 3, 4; Pre-owned, Shopping tools, Ownership,
 More; location and account icons; a black offer strip above that leaves
 on scroll. Pointer on a word: the page dims (0.2 s) and a white panel
-drops over about the top half (0.35 s in all), with up to three link
+drops over about the top half (about 0.4 s), with up to three link
 columns and, for a model, its side render; moving to another word
-cross-fades words and car (about 0.3 s). Leaving, it lifts the same way.
+cross-fades words and car (0.2 to 0.3 s). Leaving, it fades and lifts
+in about 0.3 s. The other header words go pale.
 Model pages add a tab strip (name, Performance, Interior, Infotainment,
 Safety, Tech specs; an underline on the open one) with "Test drive" and
 "Buy". Phone and tablet: mark and a menu button (not opened).
@@ -137,13 +141,14 @@ Safety, Tech specs; an underline on the open one) with "Test drive" and
 ## 10. Page changes
 
 Plain loads: white or grey placeholder blocks for 0.5 to 3 s, then the
-page. No transition.
+page. No transition. The not-found page is white for about 0.3 s, then
+a silver car over a huge grey "404" and a black "Return Home".
 
 ## 11. Buttons, links, cursor
 
 | What | At rest | Pointer over | Time |
 |---|---|---|---|
-| Outline button | thin box, arrow | box and words pale | 0.2 s |
+| Outline button | thin box, arrow | box pales, arrow shifts | 0.2 s |
 | Large row | black words, chevron | letters roll up, grey | 0.5 s |
 | Header word | plain | bold look, others pale | 0.2 s |
 | Test drive card | grey tile | hand, warmer tint | at once |
@@ -159,7 +164,8 @@ Body, cladding and wheel pickers, gallery and 360 buttons, day and night
 cabin; configuring: motor, colour, wheels (the render zooms to the wheel
 while the wheel list is in view), interior, three packs with "Read
 more", price and delivery, "Ask a question", "Continue"; test drive:
-model, address with a map of retailers, date, contact details; FAQ rows.
+model, address with a map of retailers (pins and cluster counts draw
+about 2 s after a model is chosen), date, contact details; FAQ rows.
 
 ## 13. Pictures and film
 
@@ -186,10 +192,19 @@ stock cars; retailer finder; an order page with a running price and
 ## 17. Phone
 
 Recorded on a 4 coupe page: mark and menu, model name with a black
-"Buy", a tab strip that scrolls sideways, portrait film with name and
-price low, range and power appearing on the first scroll, black offer
-band, stacked renders and figures. Tablet (home): hero film full width,
-cards stacked, the three large rows, the promise photograph, footer.
+"Buy", a tab strip that scrolls sideways; on the first scroll the mark
+leaves and the model bar and tabs stay. Portrait film of its own cut
+(1 to 2 s a shot: a blurred sweep, a close nose, the car on the road,
+tail lamp, headlamp, cliff and breaking wave) with name and price low;
+range, 0-60 and power fade in on scroll; black offer band; white car
+cut-out; large "400 V" and "Up to 200 kW" over hairlines; swipe photos;
+a top-down render with "Body / Cladding" tabs and square swatches; a
+tall cabin film with a "Day / Night" switch and a pause ring; rear seat
+film; a close shot of the lit dial. A round question button low right.
+Tablet (home): the black offer strip and menu button, the hero loop full
+width, model cards stacked with words left and render right, the three
+large rows, the promise photograph, "Charging", footer in three
+columns. Nothing parallaxes; scroll is one to one.
 
 ## 18. Speed
 
@@ -230,37 +245,24 @@ menu panel, text rows that roll on hover, a pause control on film.
 
 ## Second look
 
-2026-12-23, by a checker who did not write the study.
+2026-12-23, by a later worker who opened every sheet of the walks:
+desktop 65 of 65 sheets, phone 11 of 11 sheets, tablet 7 of 7 sheets.
 
-| Walk | Made | Seen |
-|---|---|---|
-| Desktop, ten a second | 65 | 8 |
-| Phone, ten a second | 11 | 0 |
-| Tablet, ten a second | 7 | 0 |
-| Earlier desktop walk, one a second | 14 | 0 |
-
-Close-ups: menu panel, panel swap, button and card hovers.
-
-Corrected: the hero loop; the model pages (Polestar 3, 4 coupe, 5) and
-the order page, which the study gave in outline; the panel's height and
-timing; buttons do change under the pointer; rows roll. The later desktop
-walk was filmed with the consent dialog open until 188 s.
+Corrected: the hero loop's shot lengths; the menu timings; the About,
+charging, legal and not-found pages; the phone and tablet, which were
+given in outline; the retailer map on the test drive page. The later
+desktop walk was filmed with the consent dialog open until 188 s.
 
 ## Where this stands
 
-Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 8 of 65, phone
-0 of 11, tablet 0 of 7, earlier walk 0 of 14. `studied` stays null.
+Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 65 of 65
+sheets, phone 11 of 11 sheets, tablet 7 of 7 sheets. `studied` stays
+null.
 
-**Treat this study as unverified.** The checker opened more than eight
-sheets at once, so most may never have counted as seen. The "Second
-look" text above may rest on pictures never seen.
-
-Open: a full second look. No return visit was made. The owner listed
-this site for its design contest and concept cars: film
+Open: the return visit. The owner listed this site for its design
+contest and concept cars: film
 polestar.com/global/polestar-design-contest/ (with its years),
 about.polestar.com/polestar-design-contest/ and the concept cars'
 pages, put them first in the study and the sales site second; if no
 page shows a live 3D scene, say so plainly. Also the 360 button, the
 phone menu and frames a second.
-
-Next step: open all sheets, at most eight in one turn, then visit.
