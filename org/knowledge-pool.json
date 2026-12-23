@@ -737,7 +737,7 @@
   },
   "website/taste": {
    "files": 95,
-   "bytes": 313450
+   "bytes": 315128
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42541,9 +42541,9 @@
       "igloo-inc.md": [
        "Igloo Inc.",
        "OverpassIP); partners, investors and followers...",
-       "d40c44bda4c174c4",
+       "c6eb35ebde35f9c1",
        "taste",
-       9593
+       11271
       ],
       "index.md": [
        "Websites: studied library",

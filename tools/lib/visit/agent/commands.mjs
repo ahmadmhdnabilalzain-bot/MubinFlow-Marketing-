@@ -6,6 +6,7 @@ import { clickRefusal, drawRefusal, IN_FIELD } from './guards.mjs';
 import { drag, glide, press, swipe, tap, wheel } from './hands.mjs';
 import { lookArgs, proof } from './recorder.mjs';
 import { open } from './pageops.mjs';
+import { figures } from './figures.mjs';
 
 const num = (v, name) => {
   if (!Number.isFinite(Number(v))) throw new Error(`${name} is no number`);
@@ -166,6 +167,7 @@ export const COMMANDS = {
   desktop: (m, a) => size(m,
     String(a.size) === '1080' ? 'desktop1080' : 'desktop'),
   record,
+  figures,
   fps: async (m) => ({ fps: await m.fps(), mode: m.mode }),
   gpu: async (m) => ({ renderer: await m.renderer(), card: (await m.x.run(
     'nvidia-smi', ['--query-gpu=name', '--format=csv,noheader'])).trim() }),
