@@ -13,7 +13,11 @@ const hashOf = (f) => crypto.createHash('sha256')
 
 /** The font id of a shipped file name (its licence file's stem). */
 const FONTS = [[/^inter-latin-/, 'Inter'],
-  [/^ibm-plex-sans-arabic-/, 'IBM-Plex-Sans-Arabic']];
+  [/^ibm-plex-sans-arabic-/, 'IBM-Plex-Sans-Arabic'],
+  // the heading faces of the design directions (site-fonts.mjs DISPLAY)
+  [/^fraunces-latin-/, 'Fraunces'], [/^amiri-arabic-/, 'Amiri'],
+  [/^bricolage-latin-/, 'Bricolage-Grotesque'],
+  [/^kufi-arabic-/, 'Noto-Kufi-Arabic']];
 
 function fontNotes(out) {
   const dir = path.join(out, 'fonts');
