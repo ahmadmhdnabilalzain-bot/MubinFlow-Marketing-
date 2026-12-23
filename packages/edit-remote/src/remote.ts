@@ -104,7 +104,8 @@ async function runPod(o: RemoteOptions, ro: RenderOptions, id: string,
   const pod = await startPod({ image: o.image ?? IMAGE, name: `mf-${id}`,
     env: { JOB_URL: jobUrl }, ...(o.gpus ? { gpus: o.gpus } : {}),
     ...(o.runpodBase ? { base: o.runpodBase } : {}),
-    ...(o.http ? { http: o.http } : {}) });
+    ...(o.http ? { http: o.http } : {}),
+    ...(o.sleep ? { sleep: o.sleep } : {}) });
   let ran: Ran | Refused;
   try {
     const st = await waitFor(o, `jobs/${id}/out/status.json`, t0);
