@@ -26,6 +26,7 @@ import {
   type OrderDeps,
 } from "./runner-orders";
 import { pgRecords } from "./kv";
+import { teamNoticeStep } from "./team-notice";
 import { allOrderWatch } from "./order-watch";
 import { outboxChannel, queueTeamAlert } from "./runner-outbox";
 import { tidyForms } from "./form-receiver";
@@ -273,7 +274,7 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
     jobsStep(h, w, owner), toolWaitStep(h, w, owner),
-    lessonsExportStep(h), siteBarStep(h, w),
+    lessonsExportStep(h), siteBarStep(h, w), teamNoticeStep(h),
     deliveryStep(h, w),
     mailStep(h, w),
     { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },

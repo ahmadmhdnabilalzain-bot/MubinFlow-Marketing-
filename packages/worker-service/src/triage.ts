@@ -5,6 +5,7 @@
 // is asked: nothing is addressed to an operator.
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
+import { fileMatter } from "./team-matter";
 import { timePhrase } from "./step-times";
 import type { JobEnv, JobState } from "./jobs";
 
@@ -40,6 +41,9 @@ export async function triage(e: JobEnv, client: string, s: JobState,
     slot: s.slot, at, error: s.lastError, alternative,
     expectedMinutes: DELAY_MINUTES };
   await e.records.put("triage", `${client}/${s.job}/${s.slot}`, rec);
+  await fileMatter(e, `${client}/triage/${s.job}/${s.slot}`, { client,
+    kind: "triage", at, reasons: [`${s.job} gave up at ${s.slot}: `
+      + String(s.lastError ?? "no error was recorded").slice(0, 200)] });
   const w = wordsOf(s.job);
   await queueClientMessage(e, { client, kind: "delay", at,
     key: `delay/${s.job}/${s.slot}`,
