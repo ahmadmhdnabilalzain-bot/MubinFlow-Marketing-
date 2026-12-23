@@ -7,8 +7,7 @@ import {
   marketingPlanInForce, maySpend, type PeriodPayment, type SpendVerdict,
 } from "@payroll/engine/marketing";
 import {
-  MarketingCharge, MarketingPlanApproval, marketingPeriodKey,
-  type MarketingPlanPeriod,
+  MarketingCharge, MarketingPlanApproval, marketingOrderPlanKey,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingFreeBeforePayment } from "./pre-payment";
@@ -45,8 +44,8 @@ export async function marketingPeriodPayment(store: MarketingStore,
 async function paidOrder(store: MarketingStore, client: string,
   period: string): Promise<boolean> {
   const l = await store.list(client, "signup-order", (o) =>
-    o.state === "paid" && o.tier !== "study" && marketingPeriodKey(
-      o.period as MarketingPlanPeriod) === period);
+    o.state === "paid" && o.tier !== "study"
+      && marketingOrderPlanKey(o) === period);
   return l.ok && l.records.length > 0;
 }
 
@@ -116,7 +115,7 @@ export async function marketingRecordPlanPayment(store: MarketingStore,
     for: { kind: "plan", planApproval: id, contentCreatingBudget: aed },
     chargedAt: p.at });
   const plan = MarketingPlanApproval.safeParse({ id, client: p.client,
-    period: marketingPeriodKey(o.record.period), approvedBy: by,
+    period: marketingOrderPlanKey(o.record), approvedBy: by,
     approvedAt: p.at, budgets: { contentCreating: aed,
       boostingAndOthers: "0.00" },
     documents: [{ artifact: "budget-allocation", version: 1 }],

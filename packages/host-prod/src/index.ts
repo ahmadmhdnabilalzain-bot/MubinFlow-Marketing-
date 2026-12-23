@@ -63,7 +63,8 @@ export {
   registerSchedule, scheduleWiringOf, type ScheduleWiring,
 } from "./schedule-doors";
 export {
-  actAds, adsDoorsOf, adsOrderPort, adsViewOf, liftAds, metaInputsOf,
+  actAds, adsCauseView, adsDoorsOf, adsOrderPort, adsViewOf, fileAdsCause,
+  liftAds, metaInputsOf,
   type AdsActInput, type AdsDoors, type AdsSeams,
 } from "./ads-doors";
 export { briefGated, replyFactsOf, repliesStep } from "./ads-replies-door";

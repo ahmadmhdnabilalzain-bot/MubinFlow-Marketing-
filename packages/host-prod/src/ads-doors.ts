@@ -22,13 +22,19 @@ import {
   type AdsPorts, type AdsRunPort, type AdsState, type CreativeMaker,
   type JobEnv, type JobPorts, type ReplyDoor, type ReplyFacts, type ReplyModel,
   type ListenDeps, type CrisisDeps, guardReplies, guardSpend,
-  type CrisisLift,
+  type CrisisLift, type AdsInbound, BASELINE_DAYS, crisisBaseline,
+  recordedNegative,
 } from "@payroll/marketing-worker-service";
 import type { Http } from "@payroll/marketing-connect-zernio";
+import type { SpikeBaseline }
+  from "../../engine/src/marketing/spike-detect";
 import type { ProdHost } from "./build";
 import { adsAccountsOver } from "./ads-accounts";
 import { withGoogleAds } from "./google-ads-doors";
 import { adsFormStore } from "./ads-form";
+import {
+  causesOver, causeViewOver, fileCauseOver, type CauseInput,
+} from "./ads-cause";
 import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
@@ -257,12 +263,45 @@ Promise<{ ok: true } | { ok: false; why: string }> {
 }
 const LIFTS = "ads-lift";
 
-/** The comment crisis watch on this host: its counts of comments are
- * not held yet (so only a voice or a trigger word raises an alarm, never
- * a volume), and a lift is the client's own signed-in act. */
-function crisisDoors(h: ProdHost): CrisisDeps {
+/** The client files what happened, under their own order. */
+export const fileAdsCause = (h: ProdHost, seat: { client: string;
+  name: string }, order: string, a: CauseInput) =>
+  fileCauseOver(records(h), h.time.iso(), seat, order, a);
+/** The form's words and what the client told us, for the ads page. */
+export const adsCauseView = (h: ProdHost, client: string, order: string) =>
+  causeViewOver(records(h), h.time.iso(), client, order);
+
+/** The usual hourly rate of an order's comments, read once a day from
+ * the inboxes' own earlier days; none under the stated minimum. No paid
+ * call: the same read the reply pass makes. */
+async function usualOf(h: ProdHost, ports: AdsPorts, client: string,
+  order: string) {
+  const rec = records(h), now = h.time.iso();
+  const key = `${client}/${order}/${now.slice(0, 10)}`;
+  // "none yet" is an answer too, kept for the day like a rate
+  const had = await rec.get<SpikeBaseline | { none: true }>(
+    "ads-crisis-usual", key);
+  if (had) return "none" in had ? undefined : had;
+  const form = (await ports.order.config(client, order)).form;
+  const since = new Date(Date.parse(now) - BASELINE_DAYS * DAY)
+    .toISOString();
+  const past: AdsInbound[] = [];
+  for (const x of form?.platforms ?? []) {
+    past.push(...await ports.replies.inbox(client, order, x.platform,
+      since));
+  }
+  const made = crisisBaseline(past, now, recordedNegative);
+  await rec.put("ads-crisis-usual", key, made ?? { none: true });
+  return made;
+}
+
+/** The comment crisis watch on this host: the usual rate and the
+ * complaint words measure, a cause and a lift are the client's acts. */
+function crisisDoors(h: ProdHost, ports: AdsPorts): CrisisDeps {
   const rec = records(h);
-  return { baseline: async () => undefined,
+  return { baseline: (c, o) => usualOf(h, ports, c, o),
+    negative: recordedNegative,
+    causes: (c, o) => causesOver(rec, c, o, h.time.iso()),
     lifts: async (c, o) => (await rec.list<CrisisLift>(LIFTS,
       `${c}/${o}/`)).map((x) => x.value) };
 }
@@ -304,7 +343,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const jobs: AdsDoors["jobs"] = { adsOrders: ports,
     ...(s.listen ? { adsListen: s.listen } : {}),
     ...(s.commerce ? { adsCommerce: s.commerce } : {}),
-    adsCrisis: s.crisis ?? crisisDoors(h) };
+    adsCrisis: s.crisis ?? crisisDoors(h, ports) };
   return { ports, watch, env, step: repliesStep(h, ports), jobs };
 }
 

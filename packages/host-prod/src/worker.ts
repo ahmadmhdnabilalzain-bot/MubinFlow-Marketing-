@@ -19,10 +19,16 @@ import { socialOf } from "./runner-wiring";
 import { renewPass } from "./threads-renew";
 import { adsDoorsOf } from "./ads-doors";
 import { registerSchedule } from "./schedule-doors";
+import { OPERATOR } from "./operator";
 import { serviceHost, serviceJobs } from "./service-host";
 import { unitStopped } from "./stopped";
 
 const MIN = 60_000;
+
+/** The store lists every holder of a record. These are the operator's
+ * own books (its settings, the invoice numbers), never a client, so no
+ * client's pass is queued for them. */
+const BOOKS = [OPERATOR, "operator-own"];
 
 /** Puts the passes that come by the clock: an alert pass each minute
  * (for the whole host), an alarm pass each hour for every client. */
@@ -34,12 +40,14 @@ export async function putPasses(h: ProdHost, now = h.time.ms()) {
     key: `alert:${slot.slice(0, 16)}` });
   const all = await h.ports.store.operatorViewClientIds();
   if (!all.ok) return 0;
-  for (const client of all.clients) {
+  const books = new Set([...BOOKS, h.config.holder]);
+  const clients = all.clients.filter((c) => !books.has(c));
+  for (const client of clients) {
     await h.queue.enqueue({ client, kind: "alarm-pass",
       key: `alarm:${slot.slice(0, 13)}` });
   }
   await renewPass(h, now);
-  return all.clients.length;
+  return clients.length;
 }
 
 /** Runs the worker until the signal aborts. */
