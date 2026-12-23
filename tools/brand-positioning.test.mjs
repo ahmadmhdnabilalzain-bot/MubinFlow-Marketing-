@@ -5,16 +5,17 @@ import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { brandFaults } from './lib/brand-rules.mjs';
-import { OWN_POSITIONING as filed } from './lib/positioning-own.mjs';
-import { SETS } from './lib/social-own-products.mjs';
-import { claimFaults } from './lib/social-positioning.mjs';
-import { englishFaults } from './lib/site-copy-page.mjs';
-import { factsOf } from './lib/site-facts.mjs';
-import { marketingDossierFor }
-  from '../packages/contract/src/marketing-dossier-read.ts';
-import { MarketingPositioning, marketingPositioningFaults }
-  from '../packages/contract/src/index.ts';
+// loaded after ts-load, which is what lets node read the TypeScript
+const { brandFaults } = await import('./lib/brand-rules.mjs');
+const { OWN_POSITIONING: filed } = await import('./lib/positioning-own.mjs');
+const { SETS } = await import('./lib/social-own-products.mjs');
+const { claimFaults } = await import('./lib/social-positioning.mjs');
+const { englishFaults } = await import('./lib/site-copy-page.mjs');
+const { factsOf } = await import('./lib/site-facts.mjs');
+const { marketingDossierFor } = await import(
+  '../packages/contract/src/marketing-dossier-read.ts');
+const { MarketingPositioning, marketingPositioningFaults } = await import(
+  '../packages/contract/src/index.ts');
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../${f}`,
   import.meta.url), 'utf8'));

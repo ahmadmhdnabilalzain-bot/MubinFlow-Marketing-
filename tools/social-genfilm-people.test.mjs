@@ -11,6 +11,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { looksRealDoor, shotsLookMade }
   from './lib/social-genfilm-people.mjs';
+import { fakePorts } from './lib/genfilm-fakes.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fp-'));
 const film = path.join(dir, 'shot.mp4');
@@ -47,3 +48,16 @@ test('4zj: the film is stopped before the join, by the real ports', () => {
   assert.match(src('social-genfilm-ports.mjs'),
     /looksReal: looksRealDoor\(filmJudges\(o\)\)/);
 });
+
+test('4zj: the film maker itself gives no film for a look-made shot',
+  async () => {
+    const { makeGenFilm } = await import('./lib/social-genfilm.mjs');
+    const log = [];
+    const got = await makeGenFilm({ w: { film: { shots: [
+      { scene: 'a baker lifts a tray', seconds: 3 }] } },
+    plate: Buffer.from('p'), id: 'p1', dir: fs.mkdtempSync(path.join(
+      os.tmpdir(), 'fm-')), d: { ...fakePorts(log),
+      looksReal: async () => ({ believed: false, change: 'waxy' }) } });
+    assert.match(got.error, /shot s1 looks made: waxy/);
+    assert.ok(!log.some((l) => l.name === 'join'));
+  });
