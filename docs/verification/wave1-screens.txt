@@ -41,6 +41,6 @@ backup-confirmed ar phone: 200, sideways 0px
 backup-confirmed ar computer: 200, sideways 0px
 on the team queue now: A post is held and the client is waiting for it | The client confirmed their host's backup. The site can be published
 
-Checks: host-prod 523 passed, 4 skipped; contract 3932 passed;
+Checks: host-prod 525 passed, 4 skipped; contract 3932 passed;
 Arabic store tools 16 passed; next build and both typechecks pass;
 line length ok.
