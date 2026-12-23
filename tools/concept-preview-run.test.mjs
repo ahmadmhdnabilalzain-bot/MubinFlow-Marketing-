@@ -1,6 +1,6 @@
 // The run of a concept preview, held to the audit's five points: length
 // is cut by code and never costs a round; a fail gets three rounds with
-// two plain reasons; a hard stop at three times the estimate and the
+// two plain reasons; a team notice at three times the estimate and the
 // real cost of a crashed concept; the address, status words and menu
 // come from the order, and no ledger id reaches a model; and a run with
 // no pass says so and signs nothing. Every seam is a fake.
@@ -90,22 +90,23 @@ test('4qh: a fail has three rounds, and the writer is told the two '
   assert.equal(fixOf(bad(1)).length, 3);
 });
 
-const base = { maxCostMicros: 1e15 };
-
-test('4qh: with no spend cap the run still stops at its hard stop, '
-  + 'holding the concept with the reason', async () => {
+test('4qh: no money figure stops the run; at three times the estimate '
+  + 'the team is told once', async () => {
   const s = seams({ verdicts: [verdict('back')] });
-  const f = facts({}, { m, limits: base, hardStopMicros: 500_000,
-    ledger: { cost: 0 } });
+  const f = facts({}, { m, limits: { maxCostMicros: 1 },
+    noticeMicros: 300_000, ledger: { cost: 0 } });
   const row = await previewOne(concept(), f, s.d);
-  assert.equal(row.outcome, 'held');
-  assert.equal(row.rounds, 2, 'stopped before the third round');
-  assert.match(row.reasons.join(' '), /hard stop of USD 0\.50/);
-  assert.ok(f.ledger.cost >= 0.5 && f.ledger.cost < 0.7);
+  assert.equal(row.rounds, 3, 'the bounded remakes end it');
+  assert.doesNotMatch(row.reasons.join(' '), /stop|spend/);
   const b = seams({ verdicts: [verdict('pass')] });
   const next = await previewOne(concept({ id: 'council-2' }), f, b.d);
-  assert.equal(next.outcome, 'held', 'the next concept stops too');
-  assert.equal(b.calls.ask, 0, 'before any paid call');
+  assert.equal(next.outcome, 'passed', 'the next concept goes on');
+  const said = fs.readFileSync(path.join(f.docs, 'team-notice.txt'),
+    'utf8').trim().split('\n');
+  assert.equal(said.length, 1, 'one notice');
+  assert.match(said[0], /has cost USD \d+\.\d\d so far/);
+  assert.match(said[0], /estimate of USD 0\.10/);
+  assert.match(said[0], /Running: concept council-1, round \d/);
 });
 
 test('4qh: a concept that crashes keeps the cost its paid calls '
@@ -120,7 +121,7 @@ test('4qh: a concept that crashes keeps the cost its paid calls '
   assert.equal(f.ledger.cost.toFixed(2), '0.12');
 });
 
-test('4qh: the estimate gives the one-pass base the hard stop '
+test('4qh: the estimate gives the one-pass base the team notice '
   + 'multiplies by three', () => {
   const t = readPrices(path.join(ROOT, 'tools', 'lib', 'usage-prices.json'));
   const e = estimate(t, { writer: 'claude-sonnet-5-5', judge:
@@ -133,7 +134,7 @@ test('4qf: the summary counts calls and cost, names every held '
   const s = seams({ verdicts: [verdict('back')] });
   const f = facts({}, { m, ledger: { cost: 0 } });
   const row = await previewOne(concept(), f, s.d);
-  const sum = summaryOf([row], 1.5, { estimateUsd: 1, hardStopUsd: 3 });
+  const sum = summaryOf([row], 1.5, { estimateUsd: 1, noticeAtUsd: 3 });
   assert.deepEqual(sum.calls, { writer: 3, image: 3, judge: 3 });
   assert.equal(sum.held[0].concept, 'council-1');
   assert.match(sum.held[0].reasons.join(), /fell short/);
@@ -150,14 +151,14 @@ test('4qf: no concept passed gives a "none passed" outcome with the '
   const s = seams({ verdicts: [mk(1, 1), mk(2, 4), mk(3, 2)] });
   const f = facts({}, { m });
   const row = await previewOne(concept(), f, s.d);
-  const sum = summaryOf([row], 1, { estimateUsd: 1, hardStopUsd: 3 });
+  const sum = summaryOf([row], 1, { estimateUsd: 1, noticeAtUsd: 3 });
   assert.equal(sum.outcome, 'none passed');
   assert.equal(sum.best.round, 2, 'the nearest to a pass, not the last');
   assert.ok(fs.existsSync(path.join(f.docs, '..', path.basename(f.docs),
     sum.best.image.replace(/^docs\//, ''))));
   assert.match(sum.best.reasons.join(), /fell short/);
   assert.match(summaryLines(sum).join('\n'), /NONE PASSED: the step is not/);
-  assert.equal(sum.stoppedBy, undefined);
+  assert.equal(sum.noticeAtUsd, 3);
 });
 
 test('4qf: through make, an all-held run writes the summary beside the '

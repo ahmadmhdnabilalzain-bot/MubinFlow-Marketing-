@@ -5,8 +5,8 @@
 // reference list and the concept (tools/lib/preview-run.mjs). The order
 // records, per concept, the image, its prompt, its verdict, whether it
 // passed or is held and why, and what it cost. A held concept never
-// stops the run (LEDGER 4mq). Spend is metered under the order's spend
-// rule.
+// stops the run (LEDGER 4mq), and no money figure does (4ys): spend is
+// metered and reported.
 import { ownerPickedIds } from './owner-pick.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -173,16 +173,16 @@ export async function makePreview(w, fileName, order, life, deps) {
   // The concepts run side by side (default 5); one ledger holds what
   // they have spent together, for the order's spend rule.
   const size = sizeOf(deps.concurrency ?? opts.concurrency);
-  // Even with no spend cap the run stops at three times its estimate.
+  // No cap stops the run; the team is told at three times its estimate.
   const run = { ...i, ledger: { cost: 0 },
-    hardStopMicros: Math.round(3 * est.base * 1e6) };
+    noticeMicros: Math.round(3 * est.base * 1e6) };
   try {
     rows.push(...await runPool(five, size, (c) => safely(c, run, d, one),
       progress));
   } finally { fs.rmSync(i.tmp, { recursive: true, force: true }); }
   const cost = runCost(rows, i, started);
   const sum = summaryOf(rows, cost, { estimateUsd: est.base,
-    hardStopUsd: run.hardStopMicros / 1e6 });
+    noticeAtUsd: run.noticeMicros / 1e6 });
   writeSummary(i.docs, sum);
   for (const l of summaryLines(sum)) console.log(l);
   const docFile = path.join(i.docs, `${PREVIEW}.json`);
