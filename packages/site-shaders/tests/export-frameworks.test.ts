@@ -24,18 +24,18 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
  * context began to bring the still back; and again when each live
  * export got its pause button. */
 const HTML_BEFORE: Record<string, string> = {
-  grain: "f9b77639d5f74430", mesh: "d2d86e8cda94561f",
-  noise: "553d002cf04f2e97", orb: "e7da78af33256eeb",
-  blob: "d3d671625c82306d", glass: "971ded5fe28a2cb2",
-  gallery: "08af512ebd59a12b", tunnel: "75be771bd48afa6a",
-  chroma: "df26652db25a2d54", film: "bf8d9598508c9d6a",
-  tilt: "7c4730a3ce6d1ef9", beams: "0383332a0cd58d6a",
-  marquee: "9d9d07157d339649", wobble: "a9f6bc63bb5bf63c",
-  carousel: "c8017e5e1b720e78",
+  grain: "d561c7f4e6d4f6bc", mesh: "c0b999bc0fe8c9ff",
+  noise: "920ff47045caf4ba", orb: "2bf7b0032ba75949",
+  blob: "361c388b5e8cb866", glass: "573cd8de9b37eabe",
+  gallery: "e797eba023664ea8", tunnel: "affb44bce5fd774c",
+  chroma: "c91eae10ef814c18", film: "c7c235a2e7e57933",
+  tilt: "6c377554cc910501", beams: "0b45bff7aa39eda8",
+  marquee: "e40d9b60fbdbd4e9", wobble: "2d214083c2f8a1d6",
+  carousel: "cc744b2b8338f0b0",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "dcdc724061deb63a", sculpt: "4cc91adf50a14492",
-  glow: "a9c7f8ff12ee18f1", star: "516163b39fb51d29",
+  helix: "c31673ff5c0b07ff", sculpt: "90600c2c62e658aa",
+  glow: "fe7c5fd1dccf7fdb", star: "78d31e5ae8d9faf7",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });

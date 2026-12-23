@@ -54,7 +54,8 @@ var dead=0,held=false,unpress=null;
 __STOP__
 function still(why){dead=1;el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");
-if(c)c.remove();if(unpress)unpress();var x=gl&&gl.getExtension("WEBGL_lose_context");
+if(c)c.remove();
+if(unpress)unpress();var x=gl&&gl.getExtension("WEBGL_lose_context");
 if(x)x.loseContext();}
 var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
 var cv=document.createElement("canvas"),gl=null;
@@ -90,7 +91,8 @@ var uT=U("u_time"),uR=U("u_res"),uM=U("u_mouse"),uS=U("u_scroll");
 cv.setAttribute("aria-hidden","true");
 cv.style.cssText="position:absolute;inset:0;width:100%;height:100%";
 el.appendChild(cv);el.setAttribute("data-fx","live");
-unpress=mfStop(el,function(on){held=on;last=0;if(on)stop();else go();});
+unpress=mfStop(el,function(on){held=on;last=0;
+if(on)stop();else go();});
 var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
 var t0=performance.now();
 el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
