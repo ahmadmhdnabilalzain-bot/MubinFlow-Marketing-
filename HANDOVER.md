@@ -1,9 +1,12 @@
 # Handover
 
-> STOP NOTICE (23 Dec 19:20Z): the owner moves to another account. The
-> session that starts there is the LEAD. The former lead
-> (session_01MHFn2pK7NxxM1fZCnigm9g) and all its workers are closed and
-> push nothing more. No rented machine is meant to run.
+> THE MOVE IS DONE (23 Dec 20:35Z). Lead: session_013JoX2gufpA9B8Vif9hnGGA
+> on branch `claude/adoring-rubin-ijyjx6`, which holds all of the former
+> branch `claude/dazzling-meitner-68qe52`. Study lanes now follow
+> `docs/briefs/w-study-close.md` (r1 to r23).
+> Connections: GitHub, RunPod, the store, the Gemini relay, ElevenLabs
+> answer. Render has no key here. Zernio's key is not in this account.
+> `rest.runpod.io` answers 502: use `api.runpod.io` (our tool does).
 
 ## START HERE
 
