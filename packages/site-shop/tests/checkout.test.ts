@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  addToCart, buyerFromForm, emptyCart, placeOrder, policyReady,
+  addToCart, buyerFromForm, emptyCart, inStock, placeOrder, policyReady,
   looksLikeCardNumber,
 } from "../src";
 import { NOW, buyerForm, fresh, policy } from "./kit";
@@ -24,9 +24,10 @@ describe("UAE only (4fq)", () => {
     const ksa = buyerFromForm(buyerForm({ emirate: "riyadh" }));
     expect(!ksa.ok && ksa.code).toBe("bad-emirate");
   });
-  it("sells in AED fils only: no currency field exists", () => {
+  it("sells in AED fils only: no currency field exists", async () => {
     const f = fresh();
-    const o = placeOrder({ id: "o1", cart: cartOf(f), catalog: f.catalog,
+    const o = await placeOrder({ id: "o1", cart: cartOf(f),
+      catalog: f.catalog, store: f.store,
       policy: f.policy, buyer: ok(buyerFromForm(buyerForm())), now: NOW });
     expect(o.ok && o.value.totalFils).toBe(2 * 4500 + 1500);
     expect(JSON.stringify(o)).not.toMatch(/USD|SAR|EUR|GBP/);
@@ -50,21 +51,23 @@ describe("the client sets the rules before checkout opens", () => {
     const r = policyReady(bad, "dubai");
     expect(!r.ok && r.code).toBe("no-refund-rule");
   });
-  it("takes the delivery fee from the client's own list", () => {
+  it("takes the delivery fee from the client's own list", async () => {
     const f = fresh();
     const buyer = ok(buyerFromForm(buyerForm({ emirate: "sharjah" })));
-    const o = ok(placeOrder({ id: "o2", cart: cartOf(f),
-      catalog: f.catalog, policy: f.policy, buyer, now: NOW }));
+    const o = ok(await placeOrder({ id: "o2", cart: cartOf(f),
+      catalog: f.catalog, store: f.store, policy: f.policy, buyer, now: NOW }));
     expect(o.deliveryFils).toBe(2000);
   });
-  it("takes the stock and refuses an empty cart", () => {
+  it("takes the stock and refuses an empty cart", async () => {
     const f = fresh();
     const buyer = ok(buyerFromForm(buyerForm()));
-    ok(placeOrder({ id: "o3", cart: cartOf(f), catalog: f.catalog,
+    ok(await placeOrder({ id: "o3", cart: cartOf(f), catalog: f.catalog,
+      store: f.store,
       policy: f.policy, buyer, now: NOW }));
-    expect(f.catalog.products.get("dates-ajwa")?.stock).toBe(8);
-    const e = placeOrder({ id: "o4", cart: emptyCart(),
-      catalog: f.catalog, policy: f.policy, buyer, now: NOW });
+    expect((await inStock(f.store, f.catalog))
+      .products.get("dates-ajwa")?.stock).toBe(8);
+    const e = await placeOrder({ id: "o4", cart: emptyCart(),
+      catalog: f.catalog, store: f.store, policy: f.policy, buyer, now: NOW });
     expect(!e.ok && e.code).toBe("empty-cart");
   });
 });

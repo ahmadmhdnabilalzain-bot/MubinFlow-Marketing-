@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  approveRefund, confirmPayment, loadCatalog, memoryStore, placeOrder,
+  approveRefund, confirmPayment, inStock, loadCatalog, memoryStore,
+  placeOrder,
   recordedDoor, releaseStock, requestRefund, startPayment, type Buyer,
   type CartLine, type Policy,
 } from "../src";
@@ -18,12 +19,13 @@ const buyer: Buyer = { name: "B", phone: "+971501234567",
   emirate: "dubai", address: "Villa 12" };
 const catalog = () => loadCatalog([{ id: "a", name: { en: "A", ar: "أ" },
   priceFils: 1000, stock: 5, ...stated }]);
-const order = (lines: CartLine[], c = catalog(), id = "o1") =>
-  placeOrder({ id, cart: { lines }, catalog: c, policy, buyer, now: NOW });
+const order = (lines: CartLine[], c = catalog(), store = memoryStore()) =>
+  placeOrder({ id: "o1", cart: { lines }, catalog: c, store, policy,
+    buyer, now: NOW });
 
 async function placed() {
   const store = memoryStore();
-  const o = order([{ productId: "a", qty: 1 }]);
+  const o = await order([{ productId: "a", qty: 1 }]);
   if (!o.ok) throw new Error(o.reason);
   await store.put(o.value);
   const door = recordedDoor(ACCOUNT);
@@ -35,11 +37,11 @@ const count = (d: ReturnType<typeof recordedDoor>, call: string) =>
   d.calls.filter((c) => c.call === call).length;
 
 describe("a cart sent back by the browser", () => {
-  it("buys whole, positive counts within stock only", () => {
+  it("buys whole, positive counts within stock only", async () => {
     for (const lines of [[{ productId: "a", qty: -3 }],
       [{ productId: "a", qty: 0.001 }], [{ productId: "a", qty: 0 }],
       [{ productId: "a", qty: 3 }, { productId: "a", qty: 3 }]]) {
-      expect(order(lines)).toMatchObject({ ok: false, code: "bad-qty" });
+      expect(await order(lines)).toMatchObject({ ok: false, code: "bad-qty" });
     }
   });
 });
@@ -74,14 +76,14 @@ describe("money moves once", () => {
   });
   it("puts a cancelled order's stock back once", async () => {
     const c = catalog();
-    const o = order([{ productId: "a", qty: 2 }], c);
+    const store = memoryStore();
+    const o = await order([{ productId: "a", qty: 2 }], c, store);
     if (!o.ok) throw new Error(o.reason);
     const cancelled = { ...o.value, state: "cancelled" as const };
-    const store = memoryStore();
     await store.put(cancelled);
-    await Promise.all([releaseStock(store, c, cancelled.id),
-      releaseStock(store, c, cancelled.id)]);
-    await releaseStock(store, c, cancelled.id);
-    expect(c.products.get("a")?.stock).toBe(5);
+    await Promise.all([releaseStock(store, cancelled.id),
+      releaseStock(store, cancelled.id)]);
+    await releaseStock(store, cancelled.id);
+    expect((await inStock(store, c)).products.get("a")?.stock).toBe(5);
   });
 });

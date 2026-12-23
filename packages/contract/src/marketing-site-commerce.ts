@@ -53,3 +53,13 @@ export const MarketingBookingHolds = z.strictObject({
   holds: z.array(z.strictObject({ id: Id, start: Ms, end: Ms })),
 });
 export type MarketingBookingHolds = z.infer<typeof MarketingBookingHolds>;
+
+/** What a client's shop has taken from their stock, in one record. */
+export const MarketingStockLedger = z.strictObject({
+  client: MarketingClientId,
+  id: z.literal("stock"),
+  stated: z.record(z.string(), z.number().int().min(0)),
+  taken: z.array(z.strictObject({ order: Id, productId: Words,
+    qty: z.number().int().min(1), gone: z.boolean().optional() })),
+});
+export type MarketingStockLedger = z.infer<typeof MarketingStockLedger>;

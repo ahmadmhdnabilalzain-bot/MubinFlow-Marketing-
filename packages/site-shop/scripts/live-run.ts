@@ -51,8 +51,8 @@ async function main(): Promise<void> {
   const store = memoryStore();
   const door = recordedDoor(ACCOUNT);
   const buyer = must(buyerFromForm(form));
-  const order = must(placeOrder({ id: "order-1", cart, catalog, policy,
-    buyer, now: NOW }));
+  const order = must(await placeOrder({ id: "order-1", cart, catalog,
+    policy, buyer, now: NOW, store }));
   await store.put(order);
   say("placed", { state: order.state, totalFils: order.totalFils });
   const page = must(await startPayment(store, door, policy.merchant,

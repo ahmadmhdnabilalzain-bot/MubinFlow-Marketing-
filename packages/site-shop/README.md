@@ -20,6 +20,14 @@ whole fils, the seven emirates, +971 mobiles, English and Arabic.
 - **Tax treatment**: the client's; the shop adds no tax line and makes
   no claim.
 
+## Stock
+
+The client's count is read, never changed. What orders have taken is
+kept in one ledger, written only over the version read, so two servers
+on one store cannot sell the same item (`stock.ts`). `inStock` gives
+the catalogue with what is left, for the cart and the pages. When the
+client states a new count, what was already delivered drops out.
+
 ## Card data
 
 None is asked for, kept or logged. The checkout page has no card field;
