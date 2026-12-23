@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2777,
-   "bytes": 14784172
+   "bytes": 14785300
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42583,9 +42583,9 @@
       "landonorris.md": [
        "Lando Norris",
        "the list says)",
-       "f5b2e7419d6e28f1",
+       "819bb55f8286026b",
        "studies",
-       8308
+       9436
       ],
       "lexis-world.md": [
        "Lexi's World",

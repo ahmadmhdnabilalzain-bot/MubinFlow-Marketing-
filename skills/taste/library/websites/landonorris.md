@@ -18,15 +18,20 @@ Home (the story), On Track (results, helmet, figures), Off Track
 (another site, opened from the yellow button), Partnerships, Privacy
 and Terms, a not-found page. Contact is a mail link, "business
 enquiries". Home, On Track, Off Track, Calendar, Privacy and not-found
-were visited. Partnerships and the store were not seen.
+were visited. I did not see Partnerships or the store (the visitor session filmed the
+store: a top bar, a turning gift card, a product grid priced in pounds).
 
 ## 2. Arrival
 
-0 to 2 s plain navy screen. 2 to 6.5 s a flat lime screen with the small
-monogram building in the middle and the name small at the foot. At 7 s
-the page is there: the driver's face, a helmet breaking into bands over
-it, the name top left, "Store" button top right. No button to press.
-The page can be acted on at about 7 s.
+Times are on lando/rec-001-desktop.mp4, read at 10 pictures a second.
+- 0 to 2.0 s: flat navy screen.
+- 2.0 s: flat lime, "LOAD NORRIS" small at the foot.
+- 2.8 to 6.9 s: the monogram is drawn stroke by stroke in the middle.
+- 7.0 s: the monogram turns into a "4"-shaped window showing the face.
+- 7.1 s: the page is there at once; pale blob shapes drift behind.
+- 7.1 to 8.1 s: the helmet assembles over the face in slices (gold and
+  black, chrome visor), then starts to part again by 8.2 to 8.9 s.
+No button to press. One can act from about 7.1 s.
 
 ## 3. Shot list
 
@@ -86,26 +91,42 @@ helmet, text behind, signature in front.
 
 ## 9. Menu and moving about
 
-Closed: a small square button with two lines, top right. Open: the dark
-ground, four portraits in a 2x2 block on the left, "Home, On track, Off
-track, Calendar" very large on the right, "Home" struck through by a
-lime line, social links and "Business enquiries" below. Hovering an item
-turns it lime. The button becomes a cross. The header (name, store,
-menu) stays put while scrolling. Footer: a huge "Always bringing the
-fight", the helmeted portrait, page and social columns, sponsor marks,
-a "Business enquiries" button.
+Closed: a small square button with two lines, top right. On hover a lime
+fill rises inside it (about 0.1 s).
+Opening, measured at 30 a second from 4:12.8 on the same recording:
+- 0 to 0.5 s: a dark olive sheet with a curved lower edge drops over the
+  page, the social cards showing under it until it passes.
+- 0.5 to 0.8 s: four portraits unfold from curved masks, one after
+  another, then "Home, On track, Off track, Calendar" rise line by line
+  while short lime bars slide in below.
+Hover on an item: its letters roll (slice and settle, about 0.2 s), turn
+lime, and one of the four portraits turns from sage duotone to colour.
+"Home" stays struck through by a lime line. The button becomes a cross.
+The header stays while scrolling. Footer: a huge "Always bringing the
+fight", the helmeted portrait, page and social columns, sponsor marks, a
+"Business enquiries" button.
 
 ## 10. Page changes
 
-A full lime sheet covers the screen with the small monogram in the
-middle, then the new page rises; under 2 s. Header and cursor stay.
+From a menu item (4:36.0 on the desktop recording):
+- 0 to 0.4 s: a solid lime "4" shape grows from the middle to cover the
+  screen.
+- 0.4 s on: flat lime, the small monogram turning over in the middle,
+  then the new page rises. The header and cursor stay.
+The whole change takes under 2 s.
 
 ## 11. Buttons, links, cursor
 
-"Store": solid lime with a bag icon. Menu: outlined square. Small lime
-round buttons with an arrow under "On track / Off track". Cards gain a
-lime edge and a photo on hover. Cursor: the system arrow; a pointing
-hand on controls. No custom cursor seen.
+| Control | At rest | Hover | Press or done |
+|---|---|---|---|
+| Menu button | outlined square | lime fill rises | cross, lime |
+| Menu item | cream caps | letters roll, lime, photo colours | lime 4 |
+| Store | solid lime, bag | not filmed close | opens another site |
+| Helmet card | outlined card | lime edge, photo appears | not pressed |
+
+Cursor: the system arrow, a pointing hand on controls; no custom cursor.
+A small line icon above "What's up on socials" changes every 0.4 s or so
+(camera, ball, racket, gamepad), moving by itself.
 
 ## 12. Play
 
@@ -142,7 +163,7 @@ proof of worth. No price on the site; the store is elsewhere. No form.
 ## 17. Phone
 
 The same story, rebuilt for a tall screen: the name centred above the
-face, "Store" top left, menu top right, a "tap to look" button for the
+face, "Store" top left, menu top right, a "tap to lock" button for the
 helmet. Helmet grid two columns, social cards fanned. Menu is a full
 screen list. 60 frames a second. Turned sideways it asks to rotate
 back, with a drawing of a steering wheel: "this is a vertical drive".
