@@ -49,7 +49,7 @@ export const faqSchema = (site) => indexable(site)
   });
 
 const OFFERED = ['Service', 'Product', 'SoftwareApplication'];
-const PRICE = /(AED|درهم|د\.إ)\s?\d|\d\s?(AED|درهم|د\.إ)/;
+export const PRICE = /(AED|درهم|د\.إ)\s?\d|\d\s?(AED|درهم|د\.إ)/;
 
 /** An offer is owed only where a price is released: while no page of the
  * site shows one, none is written and none is invented. */

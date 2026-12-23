@@ -21,6 +21,7 @@ import { urlOf } from './inputs.mjs';
 import { uaeToday } from '../uae-today.mjs';
 import { orgOf } from './org.mjs';
 import { decode, faqOf } from '../seo-geo-page.mjs';
+import { PRICE } from '../seo-geo-g-schema.mjs';
 import { esc } from './html.mjs';
 import { keepNames, unheld } from './names.mjs';
 import { withMenu } from './menu.mjs';
@@ -87,13 +88,23 @@ function faqIn(ctx, file) {
   return faq.length ? { faq } : {};
 }
 
-/** What a product page tells search engines: the product by its name and
- * the page's own words, with no price and no offer. */
-function productIn(page, ctx, description) {
+/** The price the page itself shows, as an offer; none is invented. */
+function offerIn(page, lang) {
+  const doc = page.doc?.[lang];
+  const said = [...(doc?.lead ?? []), ...(doc?.sections ?? []).flat()]
+    .map((n) => n.t).find((t) => PRICE.test(t ?? ''));
+  return said ? { offers: { '@type': 'Offer', priceCurrency: 'AED',
+    description: said } } : {};
+}
+
+/** What a product page tells search engines: the product by its name,
+ * the page's own words, and an offer only where the page shows a price. */
+export function productIn(page, ctx, lang, description) {
   if (kindOf(page, ctx) !== 'product') return {};
   return { service: { '@type': 'SoftwareApplication', description,
     name: productOf(page, ctx).name,
-    applicationCategory: 'BusinessApplication' } };
+    applicationCategory: 'BusinessApplication',
+    ...offerIn(page, lang) } };
 }
 
 /** The technical layer spec of the whole site. */
@@ -109,7 +120,7 @@ export function siteSpec(ctx, list) {
     return { path: urlOf(file), lang, core: kindOf(page, ctx) !== 'legal',
       ...faqIn(ctx, file),
       title: ar ? seo.titleAr : seo.titleEn,
-      description, ...productIn(page, ctx, description),
+      description, ...productIn(page, ctx, lang, description),
       ...(page.key === 'home' ? { home: true, homeLabel: ctx.brand }
         : { crumbs: [[ctx.brand, urlOf(ctx.pages[0].files[lang])],
           [ar ? seo.titleAr : page.name, urlOf(file)]] }),

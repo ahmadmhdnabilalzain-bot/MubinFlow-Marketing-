@@ -12,6 +12,8 @@ import { setup } from './lib/site-build-setup.mjs';
 import { buildMaker } from './lib/website-build-maker.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { paidOnce } from './lib/website-paid.mjs';
+import { productIn } from './lib/site-build/compose.mjs';
+import { offerSchema } from './lib/seo-geo-g-schema.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wave1-'));
@@ -128,4 +130,20 @@ test('paid drafts are kept until the order holds the record', async () => {
   fs.writeFileSync(file, JSON.stringify({ records: [record] }));
   await run();
   assert.equal(drafts, 2);
+});
+
+test('a product page that shows its price says so to the gates', () => {
+  const ctx = { screens: {}, captures: [], first: { groups: [{
+    product: { en: 'Mubin - Marketing' }, screens: [] }] } };
+  const page = (t) => ({ key: 'marketing', name: 'Marketing', doc: { en: {
+    lead: [{ k: 'p', t }], sections: [] } } });
+  const gate = (t) => {
+    const { service } = productIn(page(t), ctx, 'en', t);
+    return offerSchema({ pages: [{ url: 'https://a.example/en/',
+      p: { text: t, ldAll: [service] } }] });
+  };
+  assert.deepEqual(gate('From AED 90 a month.'), []);
+  assert.deepEqual(gate('Books your jobs.'), []);
+  assert.equal(productIn(page('Books.'), ctx, 'en', 'x').service.offers,
+    undefined);
 });
