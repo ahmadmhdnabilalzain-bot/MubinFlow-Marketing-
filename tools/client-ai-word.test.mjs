@@ -1,8 +1,9 @@
 // "smart", never "AI" in client-read text (LEDGER 4kl, 4to).
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import fs from 'node:fs';
 import {
-  aiLines, clientAiFaults, CLIENT_FILES,
+  aiLines, clientAiFaults, CLIENT_DIRS, CLIENT_FILES,
 } from './lib/client-ai-word.mjs';
 
 test('no client-read text says "AI" as our own word', () => {
@@ -11,6 +12,10 @@ test('no client-read text says "AI" as our own word', () => {
 
 test('the scan covers every listed file and the intake folder', () => {
   assert.ok(CLIENT_FILES.length >= 10);
+  assert.ok(CLIENT_DIRS.includes('org/intake'));
+  for (const f of [...CLIENT_FILES, ...CLIENT_DIRS]) {
+    assert.ok(fs.existsSync(new URL(`../${f}`, import.meta.url)), f);
+  }
 });
 
 test('planted: English and Arabic AI wording is found', () => {

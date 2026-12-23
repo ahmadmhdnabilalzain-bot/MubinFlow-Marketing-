@@ -16,7 +16,7 @@ const refused = (artifact, cut) => {
 };
 const page = (body, p) => body.pages.find((x) => x.path === p);
 const hole = (name, artifact, cut, what) => test(name, () => {
-  if (fs.existsSync(ORDER)) assert.match(refused(artifact, cut), what);
+  assert.match(refused(artifact, cut), what);
 });
 const C = 'website-copy';
 

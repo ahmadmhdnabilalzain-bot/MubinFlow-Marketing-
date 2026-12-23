@@ -15,6 +15,9 @@ export type OrderStore = {
   get(id: string): Promise<Order | undefined>;
   /** Creates or replaces; rejects when the order was not saved. */
   put(order: Order): Promise<void>;
+  /** Saves a new order; an id already saved is left as it is. Gives
+   * the order as saved. */
+  create(order: Order): Promise<Order>;
   all(): Promise<Order[]>;
   /** One conditional write of the stock ledger: `change` is asked
    * again if another writer came first; null writes nothing. Gives
@@ -38,6 +41,10 @@ export function memoryStore(): OrderStore {
     },
     get: async (id) => structuredClone(m.get(id)),
     put: async (o) => { m.set(o.id, structuredClone(o)); },
+    create: async (o) => {
+      if (!m.has(o.id)) m.set(o.id, structuredClone(o));
+      return structuredClone(m.get(o.id)!);
+    },
     all: async () => [...m.values()].map((o) => structuredClone(o)),
   };
 }

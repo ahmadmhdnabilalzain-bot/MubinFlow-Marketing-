@@ -1,6 +1,7 @@
 // What the social order's steps share: the context of one order in one
 // tick, the mail to the client, the record's save, the preview.
-import { roundsOf } from "@payroll/engine/marketing";
+import { roundsOf, type MarketingSilenceWindow }
+  from "@payroll/engine/marketing";
 import { queueClientMessage } from "./client-messages";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
@@ -36,7 +37,9 @@ export function keepStory(rec: Kept, p: SocialPiece) {
 
 export type Ctx = { e: JobEnv; p: SocialOrderPorts; row: JobRow;
   client: string; order: string; at: string; zone: string; rec: Kept;
-  regulated: boolean; out: JobRan[] };
+  regulated: boolean; out: JobRan[];
+  /** The client's own silence setting. */
+  window: MarketingSilenceWindow };
 
 export const tell = (c: Ctx, key: string, kind: string, w: Words,
   link?: string) => queueClientMessage(c.e, { client: c.client,

@@ -162,6 +162,7 @@ describe("agreement with status.ts", () => {
   it("every proposed move is accepted by marketingApplyMove", () => {
     const statuses = ["draft", "changes-requested", "in-review",
       "signed-off"] as const;
+    let proposed = 0;
     for (const e of entries) {
       for (const status of statuses) for (const major of [false, true]) {
         for (const clientApproved of [false, true]) for (const approved of
@@ -170,6 +171,7 @@ describe("agreement with status.ts", () => {
           const d = doc(e, { status, clientApproved, approved, reviewedBy });
           if (status !== "signed-off" && (clientApproved || approved)) continue;
           for (const s of next(d, { ...F, major })) {
+            proposed += 1;
             const r = marketingApplyMove(stateOf(e, d), synth(e, s),
               facts(e, { major }));
             expect(r.ok, `${e.id} ${status} ${s.kind}`).toBe(true);
@@ -177,6 +179,7 @@ describe("agreement with status.ts", () => {
         }
       }
     }
+    expect(proposed).toBeGreaterThan(0);
   });
 });
 

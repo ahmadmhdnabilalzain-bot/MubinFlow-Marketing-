@@ -6,7 +6,8 @@ import { spawnSync } from 'node:child_process';
 
 const root = new URL('..', import.meta.url).pathname;
 const r = spawnSync(process.execPath, ['--import', 'tsx',
-  'tools/lib/review-film-cases.mjs'], { cwd: root, encoding: 'utf8' });
+  'tools/lib/review-film-cases.mjs'], { cwd: root, encoding: 'utf8',
+  timeout: 900_000 });
 const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
   .at(-1)) : null;
 

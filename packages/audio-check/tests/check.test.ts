@@ -112,9 +112,9 @@ describe("loudness", () => {
 });
 
 describe.skipIf(!weightsPresent())("whisper read-back", () => {
-  it("transcribes a spoken file", async () => {
-    const f = process.env.AUDIO_CHECK_SAMPLE;
-    if (!f) return;
+  const sample = process.env.AUDIO_CHECK_SAMPLE;
+  it.skipIf(!sample)("transcribes a spoken file", async () => {
+    const f = sample!;
     const t = await whisper().transcribe(f, "en");
     expect(t.text.length).toBeGreaterThan(0);
   });
