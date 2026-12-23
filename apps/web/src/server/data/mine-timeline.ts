@@ -100,7 +100,11 @@ async function jobRecords(s: Store, client: string, job: string,
     changes, approvals, liveChecks, deliveries,
     pick: pick.ok ? pick.record : undefined,
     more: more.ok ? more.record : undefined };
-  return { records, passed: hosting.length > 0 ? ["hosting"] : [] };
+  // an ended job has no step left for the client
+  const ended = history.some((h) => h.kind === "closed"
+    || h.kind === "delivered");
+  return { records, passed: [...hosting.length > 0 ? ["hosting"] : [],
+    ...ended ? ["finished"] : []] };
 }
 
 /** The job the timeline is of and its order: the latest job, unless a

@@ -12,20 +12,25 @@ import { AutoRefresh } from "./auto-refresh";
  * The steps run down the page in a list, so the order reads the same
  * in English and in Arabic; the line between them flips with it. */
 export async function JobProgress({ rows, progress, paid, payHref,
-  paymentsOn = true }: { rows: StageRow[]; progress: Progress;
+  paymentsOn = true, ended }: { rows: StageRow[]; progress: Progress;
     paid: boolean; payHref?: string | undefined;
-    paymentsOn?: boolean | undefined }) {
+    paymentsOn?: boolean | undefined;
+    /** The job is over: nothing runs and no time is left. */
+    ended?: "delivered" | "closed" | undefined }) {
   const t = await getTranslations("me.jobProgress");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const held = (k: string) => appLine("app-client-job", k, lang);
   const owed = !paid && paymentsOn;
   const pt = await getTranslations("me.job.pay");
   const os = await getTranslations("me.plan.orderState");
-  const running = progress.current !== "ready"
+  const ao = await getTranslations("app.orders");
+  const running = !ended && progress.current !== "ready"
     && progress.current !== "live" && paid;
   const label = (s: Stage) => s === "paid" && owed
     ? os("awaiting-payment") : t(`stage.${s}` as never);
-  const note = (s: Stage) => s === "paid" && owed ? <>{pt("ask")}
+  const over = ended === "closed" ? ao("closedNew")
+    : ended ? ao("stage.delivered") : null;
+  const note = (s: Stage) => over ? over : s === "paid" && owed ? <>{pt("ask")}
     {payHref ? <> <Link data-testid="stage-action" href={payHref}
       className="inline-flex min-h-11 items-center underline">
       {pt("link")}</Link></> : null}</>
@@ -34,8 +39,8 @@ export async function JobProgress({ rows, progress, paid, payHref,
   return <Card data-testid="progress">
     <CardHeader level={2} title={t("title")} />
     {running ? <AutoRefresh seconds={5} /> : null}
-    <Bar p={progress} t={t as never} unpaid={owed}
-      held={progress.held && paid ? held("held-step") : null} />
+    {over ? null : <Bar p={progress} t={t as never} unpaid={owed}
+      held={progress.held && paid ? held("held-step") : null} />}
     <ol className="m-0 list-none p-0">{rows.map((r, i) =>
       <li key={r.stage} data-testid="stage" data-stage={r.stage}
         data-state={r.state}

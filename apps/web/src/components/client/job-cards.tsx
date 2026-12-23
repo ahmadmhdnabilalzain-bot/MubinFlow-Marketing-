@@ -95,6 +95,8 @@ export async function JobApproval({ v, job }: P) {
   const stale = Boolean(v.approval && v.shown
     && v.approval.fingerprint !== v.shown);
   const done = v.approval && !stale;
+  // nothing is built yet: there is nothing to approve or check
+  if (!v.approval && v.built === 0) return null;
   return <Card data-testid="approval">
     <CardHeader level={2} title={t("approve.title")}
       {...(done ? {} : { hint: a(stale ? "approveAgain"

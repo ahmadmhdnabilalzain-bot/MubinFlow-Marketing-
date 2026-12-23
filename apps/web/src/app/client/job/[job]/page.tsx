@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Refusal } from "../../../../components/refusal";
 import { Button } from "../../../../components/app";
+import { historyOf } from "../../../../server/data/mine-api";
 import { jobOf } from "../../../../server/data/mine-job";
 import { motionCard } from "../../../../server/data/mine-motion";
 import { requireClientPerson } from "../../../../server/seat";
@@ -43,6 +44,10 @@ export default async function JobPage({ params, searchParams }: {
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const v = r.value;
   const pay = paymentsOn();
+  const h = await historyOf(seat, seat.client, job);
+  const kinds = new Set(h.ok ? h.value.map((x) => x.kind) : []);
+  const ended = kinds.has("closed") ? "closed" as const
+    : kinds.has("delivered") ? "delivered" as const : undefined;
   const ts = await getTranslations("me.jobProgress.staging");
   const labels = { ...Object.fromEntries(["title", "lead", "open",
     "phone", "desktop", "english", "arabic", "frame", "note"].map((k) =>
@@ -73,7 +78,7 @@ export default async function JobPage({ params, searchParams }: {
       + "text-app-ok"}>{t("saved")}</p> : null}
     <h1 className="app-t-h1 break-words" dir="auto">{title}</h1>
     <JobProgress rows={v.stage.rows} progress={v.stage.progress}
-      paid={v.paid} paymentsOn={pay} payHref={pay && !v.paid && v.order
+      paid={v.paid} paymentsOn={pay} ended={ended} payHref={pay && !v.paid && v.order
         ? `/checkout/${seat.client}?order=${v.order}` : undefined} />
     {v.staging ? <JobStaging staging={v.staging} labels={labels} />
       : null}
