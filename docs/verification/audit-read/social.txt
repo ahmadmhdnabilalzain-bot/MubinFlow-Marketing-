@@ -163,3 +163,15 @@ c4e2a8d0d94d tools/people-picture.test.mjs
 9308713fec84 tools/social-3d-live.mjs
 72a552e7edbc tools/social-arabic.test.mjs
 185d9c9e729d tools/social-asked.test.mjs
+244e13de3a5c tools/social-briefing-ask.mjs
+41dc6261a373 tools/social-briefing-check.mjs
+ed6ab2bdd53b tools/social-briefing-file.mjs
+41705f8574c0 tools/social-briefing-grade.mjs
+c0e390a60eb6 tools/social-briefing-prompts.mjs
+5a6cc5072da0 tools/social-briefing-run.mjs
+f06c73b5eab7 tools/social-briefing.test.mjs
+5a0afb9c889e tools/social-buyer-fix.test.mjs
+a3eddfbc0a7e tools/social-calendar-dry-run.mjs
+72c41533b022 tools/social-calendar-shots.mjs
+53191f5ff98b tools/social-carousel-paths.test.mjs
+9dc34135fdb8 tools/social-carousel.test.mjs
