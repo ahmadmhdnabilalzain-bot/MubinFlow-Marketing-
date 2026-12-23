@@ -37,7 +37,7 @@ async function link(d: GadsDeps, client: string, i: any) {
   const rec = MarketingConnection.safeParse({ client, platform: PLATFORM,
     wayIn: i.wayIn, state: "linked", secretRef: ref.ref,
     consents: i.consents, updatedAt: await iso(d),
-    accountLabelData: labelOf(s).slice(0, 200) });
+    accountLabelData: labelOf(s) });
   if (!rec.success) {
     await d.secrets.forget(client, ref.ref, d.adapter);
     return bad("the connection fails its schema");

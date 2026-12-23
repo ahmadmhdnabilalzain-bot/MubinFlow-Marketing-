@@ -16,7 +16,7 @@ import type { EmailProof } from "./email-proof";
 import type { Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
-import { creditSettler, startPaid } from "./by-credit";
+import { settleCovered, startPaid } from "./by-credit";
 import { marketingPayAsk } from "./pay-ask";
 import {
   dayPeriod, isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
@@ -74,7 +74,7 @@ export function createFlow(d: FlowDeps) {
   /** Proved addresses, by the proof that proved them: a finish must
    * name the proof, so no one finishes for an address another proved. */
   const verified = new Map<string, string>();
-  const settleByCredit = creditSettler(d);
+  const settleByCredit = settleCovered(d);
   /** LEDGER 4re: a job order is asked for only after the brief is
    * confirmed, and for its full price from the table (no deposit):
    * the order is rewritten to that one line. Other orders: as is. */

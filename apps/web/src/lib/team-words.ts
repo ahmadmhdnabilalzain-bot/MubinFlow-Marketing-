@@ -66,6 +66,8 @@ export const REFUSED: Record<string, L> = {
   taken: l("A colleague has this one.", "يتولاها أحد الزملاء."),
   done: l("This one is already closed.", "هذا البند مغلق."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
+  "note-long": l("Your note is over 500 letters. Shorten it.",
+    "ملاحظتكم تزيد على 500 حرف. اختصروها."),
   "not-found": WORDS.gone,
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
 };
