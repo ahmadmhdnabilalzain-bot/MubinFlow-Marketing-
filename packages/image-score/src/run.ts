@@ -24,13 +24,26 @@ export type Runner = (
 const PY = join(dirname(fileURLToPath(import.meta.url)), "..", "py");
 const exec = promisify(execFile);
 
+/** Most milliseconds for one scoring: five minutes to load a model and a
+ * minute a picture. IMAGE_SCORE_TIMEOUT_MS replaces it. */
+export const timeLimit = (files: number, env = process.env): number =>
+  Number(env.IMAGE_SCORE_TIMEOUT_MS) || 300_000 + 60_000 * files;
+
 export const pythonRunner: Runner = async (files, scorer, prompt) => {
   const args = ["-I", join(PY, "score.py"), "--scorer", scorer,
     ...(prompt ? ["--prompt", prompt] : []), ...files];
   const python = process.env.IMAGE_SCORE_PYTHON || "python3";
-  const { stdout } = await exec(python, args, {
-    maxBuffer: 16 * 1024 * 1024,
-  });
+  const ms = timeLimit(files.length);
+  let stdout: string;
+  try {
+    ({ stdout } = await exec(python, args, {
+      maxBuffer: 16 * 1024 * 1024, timeout: ms, killSignal: "SIGKILL",
+    }));
+  } catch (e) {
+    if (!(e as { killed?: boolean }).killed) throw e;
+    throw new Error(`the picture scorer timed out after ${ms} ms and was `
+      + "stopped");
+  }
   return (JSON.parse(stdout) as { results: PyResult[] }).results;
 };
 

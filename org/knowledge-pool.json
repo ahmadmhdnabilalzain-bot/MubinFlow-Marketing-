@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14716815
+   "bytes": 14716667
   },
   "logo-and-identity/studies": {
    "files": 2260,
-   "bytes": 11280463
+   "bytes": 11280315
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12943800
+   "bytes": 12943652
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13883374
+   "bytes": 13883226
   },
   "website/craft": {
    "files": 1737,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5538209
+   "bytes": 5538061
   },
   "seo-geo/studies": {
    "files": 835,
-   "bytes": 4601151
+   "bytes": 4601003
   },
   "social-content/rules": {
    "files": 33,
@@ -12330,9 +12330,9 @@
       "g8-overdue-chase-rimal.md": [
        "Example: an overdue invoice (Rimal Roastery)",
        "Invented client, invented figures. Rimal Roaste...",
-       "7049e7d3080deead",
+       "da386381873e0dec",
        "studies",
-       2358
+       2210
       ],
       "g8-qbr-daleel.md": [
        "Example: a QBR and a satisfaction check (Daleel...",

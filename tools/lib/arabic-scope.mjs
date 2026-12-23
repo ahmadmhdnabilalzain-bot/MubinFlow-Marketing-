@@ -187,6 +187,8 @@ export const RULES = [
   I('apps/web/src/app/gallery/',
     'a development page: a 404 in a production build'),
   I('apps/web/src/app/owner/', 'the owner console behind requireOwner'),
+  I('apps/web/src/lib/team-words.ts',
+    'the words of the team queue: staff screens only'),
   F(['apps/web/src/components/lang-switch.tsx',
     'apps/web/src/components/app/language-switch.tsx'],
   'the name of a language in its own script, the same in every text'),

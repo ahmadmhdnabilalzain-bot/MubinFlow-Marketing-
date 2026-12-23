@@ -69,7 +69,7 @@ export default async function Checkout({ params, searchParams }: {
       <input type="hidden" name="client" value={client} />
       <label className="grid gap-1 text-sm">{t("start")}
         <input type="date" name="start" required dir="ltr"
-          defaultValue={uaeDayAt()}
+          defaultValue={uaeDayAt()} min={uaeDayAt()}
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
       <label className="grid gap-1 text-sm">{t("days")}

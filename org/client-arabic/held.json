@@ -8,6 +8,12 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "site-forms": {
+   "card": [
+    "Please do not send a card number here. Remove it ",
+    "and send again. We never ask for card details."
+   ]
+  },
   "profile": {
    "title": [
     "Your profile"
@@ -1261,6 +1267,52 @@
    ],
    "period-fixed": [
     "Your current period starts on {start} and runs for {days} days."
+   ]
+  },
+  "connection": {
+   "lapsed": [
+    "Your {platform} connection has ended. Please open ",
+    "the app and connect {platform} again."
+   ]
+  },
+  "host-backup": {
+   "title": [
+    "Publishing is waiting for your backup"
+   ],
+   "titleDone": [
+    "Your backup is confirmed"
+   ],
+   "lead": [
+    "Publishing would write over files on your hosting that we ",
+    "cannot copy first. Make a backup in your host's control panel, ",
+    "then confirm it here."
+   ],
+   "files": [
+    "Files this covers"
+   ],
+   "tick": [
+    "I have made a backup of these files in my host's control ",
+    "panel."
+   ],
+   "confirm": [
+    "Confirm the backup"
+   ],
+   "confirmed": [
+    "Your confirmation is kept. Our team has been told that ",
+    "the site can be published."
+   ],
+   "ownerOnly": [
+    "Only the account owner can confirm the backup."
+   ],
+   "unknown": [
+    "We cannot list the files yet. Our team will send you the ",
+    "list."
+   ],
+   "untick": [
+    "Tick the box once the backup is made."
+   ],
+   "failed": [
+    "Your confirmation was not kept. Try again."
    ]
   }
  }

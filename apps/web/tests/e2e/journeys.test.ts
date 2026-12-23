@@ -118,7 +118,7 @@ describe("sign-in by e-mail link", () => {
       await s.ctx.close();
     }, 240_000);
 
-  it("our staff's address opens the owner's side; in Arabic",
+  it("our staff's address opens the team's queue; in Arabic",
     async () => {
       const { p, ctx } = await phone();
       await p.goto(`${app.url}/sign-in`);
@@ -131,7 +131,8 @@ describe("sign-in by e-mail link", () => {
         .innerText()).match(/\d{6}/)![0];
       await p.fill("#code", code);
       await p.click("form:has(#code) button");
-      await p.waitForURL(/\/owner/);
+      await p.waitForURL(/\/team\/queue/);
+      expect(await p.locator("h1").innerText()).toBe("قائمة الفريق");
       await ctx.close();
       expect(client).not.toBe("");
     }, 120_000);

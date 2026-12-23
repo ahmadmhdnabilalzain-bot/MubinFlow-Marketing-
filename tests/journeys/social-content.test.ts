@@ -88,7 +88,13 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     const tick = (hours: number) => runJobs(jobsEnv(w.h, w.wiring,
       "journey"), client, new Date(w.h.time.ms() + hours * HOUR)
       .toISOString());
-    // previews at once, each with a link that is a route of the app
+    // the profile does not say who buys: the client is asked once, and
+    // the order goes on after a day without an answer (4zd)
+    expect((await queuedMessages(rec, client)).filter((m) =>
+      m.key.endsWith("/buyer-ask"))).toHaveLength(1);
+    w.clock.add(25 * HOUR);
+    await tick(0);
+    // previews then, each with a link that is a route of the app
     const app = new URL("../../apps/web/src/app", import.meta.url).pathname;
     const previews = (await queuedMessages(rec, client))
       .filter((m) => m.kind === "preview");

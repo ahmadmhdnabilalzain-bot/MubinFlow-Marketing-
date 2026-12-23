@@ -3,6 +3,7 @@
 // the queue for renewal. A sign-in that can no longer be renewed is
 // marked lapsed, the client is asked once to connect again, and it is
 // not tried again until they do.
+import { marketingClientLine } from "@payroll/contract";
 import {
   queueClientMessage,
 } from "@payroll/marketing-worker-service";
@@ -19,16 +20,9 @@ const AHEAD = 10 * 86_400_000;
 export const isRenewed = (p: unknown): p is Renewed =>
   (RENEWED as readonly string[]).includes(String(p));
 
-const WORDS: Record<Renewed, { en: string; ar: string }> = {
-  threads: {
-    en: "Your Threads connection has ended. Please open the app and "
-      + "connect Threads again.",
-    ar: "انتهى ربط حسابك في Threads. افتح التطبيق واربطه من جديد." },
-  "google-ads": {
-    en: "Your Google Ads connection has ended. Please open the app and "
-      + "connect Google Ads again.",
-    ar: "انتهى ربط حسابك في Google Ads. افتح التطبيق واربطه من جديد." },
-};
+/** The name a client knows each one by. */
+const NAMES: Record<Renewed, string> = {
+  threads: "Threads", "google-ads": "Google Ads" };
 
 /** Puts the day's renewals on the queue and tells each client whose
  * sign-in has lapsed, once. */
@@ -45,7 +39,8 @@ export async function renewPass(h: ProdHost, now = h.time.ms()) {
       if (c.record.state === "lapsed") {
         await queueClientMessage({ host: serviceHost(h), records }, {
           client, key: `reconnect/${platform}/${c.record.updatedAt}`,
-          ...WORDS[platform] } as never);
+          ...marketingClientLine("connection.lapsed",
+            { platform: NAMES[platform] }) } as never);
         continue;
       }
       const end = c.record.lapsesOn;

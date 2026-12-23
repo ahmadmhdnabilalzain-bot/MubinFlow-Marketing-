@@ -7,7 +7,7 @@ import { requireClientPerson } from "../../../../server/seat";
 
 const PAGE = "/client/connect/google-ads-account";
 const lines = (f: FormData, name: string) => String(f.get(name) ?? "")
-  .split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 60);
+  .split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
 
 export async function saveGoogleAds(f: FormData) {
   const seat = await requireClientPerson();

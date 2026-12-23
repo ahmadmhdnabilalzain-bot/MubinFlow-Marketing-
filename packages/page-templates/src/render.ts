@@ -74,6 +74,23 @@ const vars = (s: MarketingTemplateSettings): string => {
     + `--r:${s["radius"]}px;--d:${s["density"]};--m:${s["motion"]}`;
 };
 
+const EMPTY_MENU = new RegExp('<details class="mt-menu"><summary[^>]*>'
+  + '(?:(?!</summary>)[\\s\\S])*</summary><div></div></details>', "g");
+
+/** A link to a part of the page that was not drawn is not drawn either:
+ * the brand stays as words, and a menu left empty goes with its links. */
+export function liveLinks(inner: string): string {
+  const ids = new Set([...inner.matchAll(/ id="([^"]*)"/g)]
+    .map((m) => m[1]));
+  return inner.replace(/<a ([^>]*?)href="#([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,
+    (all, a: string, to: string, b: string, words: string) => {
+      if (ids.has(to)) return all;
+      return /mt-brand/.test(a + b) ? `<span ${a}${b}>${words}</span>` : "";
+    })
+    .replace(/<nav aria-label="Main"><\/nav>/g, "")
+    .replace(EMPTY_MENU, "");
+}
+
 /** The template's parts, before they are put in a page or a project. */
 export interface MarketingParts {
   id: string; lang: MarketingLang;
@@ -94,11 +111,11 @@ export function marketingTemplateParts(id: string,
   const artId = marketingArtId(id, def.family, def.sample);
   const heads = MARKETING_HEADS[def.sample]![lang];
   const drawn = opts.blocks ?? def.blocks;
-  const inner = drawn.map((b) =>
+  const inner = liveLinks(drawn.map((b) =>
     marketingBlockById(b).render({ s: settings, t, lang, h: heads,
       art: artId !== null,
       ...(opts.preview ? { preview: true } : {}),
-      ...(opts.site ? { site: opts.site } : {}) })).join("\n");
+      ...(opts.site ? { site: opts.site } : {}) })).join("\n"));
   const cls = `mt${settings["dark"] === true ? " mt-dark" : ""}${
     settings["display"] === "serif" ? " mt-serif" : ""}${
     drawn.length === 1 ? " mt-solo" : ""}`;
