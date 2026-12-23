@@ -11,6 +11,8 @@
 // --agentic runs the agent's whole search (ask + rewrites + meaning +
 // rerank of 50) as the tool does,
 // --only=exact,held,nheld,train,ntrain scores those groups only,
+// --read (with --agentic) adds the PAID reading step, through the metered
+// door (job INT-knowledge-search); prints its counts and time a search,
 // --label scores the free context label with the text, --misses lists
 // the questions whose section is not in the top 3.
 import { agenticLists, hybridLists, loadCorpus, loadQuestions, report,
@@ -35,9 +37,12 @@ let lists;
 let note = '';
 if (args.has('--agentic')) {
   const t0 = Date.now();
+  const paid = args.has('--read') ? await import('./lib/read-scoring.mjs')
+    : null;
   const r = await agenticLists(questions, docs, { kit: denseKit(process
-    .cwd()) });
+    .cwd()), ...paid?.readerOptions() });
   lists = r.lists;
+  if (paid) console.log(paid.readerSummary(r.ms));
   note = `, the agent's loop: ask + rewrites, meaning, rerank 50 (${(
     (Date.now() - t0) / questions.length).toFixed(0)} ms a query)${
     r.warnings.length ? ` WARNING ${r.warnings.join('; ')}` : ''}`;

@@ -115,6 +115,9 @@
   ]
  },
  "none": {
+  "a search helper: it orders sections and makes nothing: no guides": [
+   "tools/lib/search-reader-call.mjs"
+  ],
   "it checks a guide, and makes nothing for an order": [
     "tools/lib/guide-audit.mjs"
   ],

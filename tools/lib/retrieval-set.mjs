@@ -188,21 +188,24 @@ export const ctxFor = (q) => ({ service: q.service, step: q.step,
  * { lists, weak, tops, ... }: `tops` is the best rerank score of each
  * question and its first hit's rightness, to place the weak line. */
 export async function agenticLists(questions, docs, { kit, rerank = true,
-  reranker } = {}) {
+  reranker, reader, around = (f) => f() } = {}) {
   const lists = new Map();
   const tops = [];
   const bm = indexOf(docs, { label: true });
   const cache = new Map();
   const warnings = new Set();
+  const ms = [];
   for (const q of questions) {
     const keep = (d) => passes(d.meta, filterFor(q));
-    const r = await agenticSearch(q.q, { docs, bm, keep, kit, cache,
-      reranker, ctx: ctxFor(q) });
+    const t0 = Date.now();
+    const r = await around(() => agenticSearch(q.q, { docs, bm, keep, kit,
+      cache, reranker, ctx: ctxFor(q), reader: reader?.(q) }));
+    ms.push(Date.now() - t0);
     if (!r.rerank.used) warnings.add(r.rerank.warning);
     if (!r.dense.used) warnings.add(r.dense.warning);
     lists.set(q.id, r.hits.map((h) => h.doc));
     tops.push({ id: q.id, top: r.top, right: q.expect.includes(
       r.hits[0]?.doc.id) });
   }
-  return { lists, tops, warnings: [...warnings] };
+  return { lists, tops, ms, warnings: [...warnings] };
 }

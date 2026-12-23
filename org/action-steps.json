@@ -337,6 +337,7 @@
   ["^(home|faq|turns|first-screen|contact-form)(-|$)", "website-copy"],
   ["^(headline|edits|revise|route)(-|$)", "website-copy"]],
  "askSteps": {
+  "knowledge-search": {"does": "call", "actions": []},
   "locate": {"does": "judge", "actions": ["app-screen"]},
   "read": {"does": "judge", "actions": ["picture-person"]},
   "rewrite": {"does": "make", "actions": ["picture-person"]},

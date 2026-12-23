@@ -138,6 +138,14 @@ a machine set up by hand:
   `not-connected`, `degraded` is true and the note says what; do not take
   orders until it is `on`. The same line is logged at start.
 
+- The reading step: `SEARCH_READER=on` (set in the image) has a small
+  model write other wordings of an ask and order the first 100 sections.
+  It uses the same Claude sign-in as the seats, is metered as step
+  `knowledge-search`, and costs about 1 US cent a search (about 17 cents
+  when the hour's prompt cache is cold). `GET /health` lists the part
+  `knowledge-reader` with how often it read and how often the free order
+  was kept instead.
+
 ## 4. Environment of the web app
 
 Status is **ready** where the code is complete and the value is only the

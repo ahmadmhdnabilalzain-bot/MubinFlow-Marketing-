@@ -40,7 +40,8 @@ export async function stepSearchRanked(query, step = {}, o = {}) {
   const r = await agenticSearch(query, { docs,
     bm: indexOf(docs, { label: true }), keep: (d) => !d.meta
       || passes(d.meta, f), kit: o.kit ?? denseKit(o.root ?? process.cwd()),
-    cache: o.cache, reranker: o.reranker, why: o.why, ctx: { ...o.ctx,
+    cache: o.cache, reranker: o.reranker, why: o.why, reader: o.reader,
+    ctx: { ...o.ctx,
       service: step.service, step: step.kind, channel: step.channel,
       asset: step.asset } });
   return { hits: r.hits.slice(0, o.limit ?? 5), rerank: r.rerank,

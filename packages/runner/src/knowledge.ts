@@ -16,6 +16,8 @@ import { denseKit, type DenseInfo } from "../../../tools/lib/hybrid.mjs";
 import { WEAK_LINE, agenticSearch, type StepContext }
   from "../../../tools/lib/search-loop.mjs";
 import type { AgentPack } from "./definition";
+import { readerOn } from "../../../tools/lib/search-reader.mjs";
+import { usageContext } from "../../../tools/lib/usage.mjs";
 
 /** The pack that holds the agent's own role file. */
 export const ROLE_PACK = "my-role";
@@ -114,6 +116,14 @@ const CACHE = new Map<string, Section[]>();
 const INDEX = new Map<string, { docs: Section[]; bm: Bm25<Section> }>();
 
 /** The searchable knowledge of one agent. */
+// the paid reading step, where it is switched on: asked as the seat and
+// for the service of the call that is searching
+function readerFor() {
+  if (!readerOn()) return {};
+  const at = usageContext();
+  return { reader: { seat: at.role, service: at.services ?? at.service } };
+}
+
 export class Knowledge {
   private readonly docs: Section[];
   private readonly bm: Bm25<Section>;
@@ -245,7 +255,8 @@ export class Knowledge {
     }
     const r = await agenticSearch(query, { docs: where,
       bm: pack ? new Bm25(where) : this.bm, keep: this.keep,
-      kit: denseKit(this.root), cache: this.cache, ctx: this.ctx });
+      kit: denseKit(this.root), cache: this.cache, ctx: this.ctx,
+      ...readerFor() });
     this.dense = r.dense;
     this.rerank = r.rerank;
     const text = this.render(r.hits.slice(0, n));

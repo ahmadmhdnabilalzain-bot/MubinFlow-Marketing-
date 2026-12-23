@@ -95,6 +95,10 @@ RUN node --import tsx tools/arabic-image-check.mjs
 # is generated, not committed. HF_HUB_OFFLINE: from here on the pinned
 # models in the image are the only ones read.
 ENV HF_HUB_OFFLINE=1
+# The paid reading step of the search (claude-haiku-5-5 through the metered
+# door, about 1 US cent a search); without it, or when it fails, the free
+# order stands and the health answer counts it.
+ENV SEARCH_READER=on
 RUN node tools/build-embeddings.mjs
 # The web app, built once; the base path is fixed here and at start.
 RUN pnpm --filter @payroll/marketing-web build

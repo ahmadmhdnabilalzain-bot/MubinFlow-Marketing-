@@ -25,7 +25,9 @@ import { buildConnectors, type Built } from "./connectors";
 import { wireGoogleAds } from "./google-ads-doors";
 import { profileCheck } from "./check";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
-import { searchPart } from "./search-part";
+import { readerPart, searchPart } from "./search-part";
+import { readerOn, readerStats }
+  from "../../../tools/lib/search-reader.mjs";
 import { healthPort } from "./health";
 import { pgKeyValue, pgRecords } from "./kv";
 import { operatorService, type OperatorService } from "./operator";
@@ -275,7 +277,10 @@ Promise<ProdHost> {
   const host = { ...rest, ports, config, db, pg, vault, built, vendors,
     tries: marketingPgTries(db),
     time: d.time,
-    ...inner, report: () => parts.report(d.time.iso()),
+    ...inner, report: () => {
+      readerPart(parts, readerOn(), readerStats());
+      return parts.report(d.time.iso());
+    },
     setPart: (id: string, state: PartState, note: string) =>
       parts.set(id, state, note), close: async () => {
       await pg.close(); if (!d.db) await db.close();

@@ -3,7 +3,7 @@ import { enqueue, setLimits, workRound } from "@payroll/marketing-queue";
 import { watchPass } from "@payroll/marketing-watch";
 import { startHealth } from "../src";
 import { partBook } from "../src/parts";
-import { searchPart } from "../src/search-part";
+import { readerPart, searchPart } from "../src/search-part";
 import { CLIENT, freshDb, host } from "./kit";
 
 const HOUR = 3_600_000;
@@ -84,4 +84,20 @@ describe("the knowledge search in the health answer", () => {
       searchPart(book, { ok: true, note: "whole" });
       expect(book.report("now").parts.at(-1)!.state).toBe("on");
     });
+});
+
+describe("the reading step in the health answer", () => {
+  const n = { calls: 2, used: 0, none: 0, fallbacks: 2, noWords: 1,
+    lastWhy: "no sign-in" };
+  it("counts what fell back, and says degraded when all of it did", () => {
+    const book = partBook();
+    readerPart(book, true, n);
+    expect(book.find("knowledge-reader")).toMatchObject({
+      state: "not-connected" });
+    readerPart(book, true, { ...n, used: 1 });
+    expect(book.find("knowledge-reader")!.note).toContain("2 kept");
+    expect(book.find("knowledge-reader")!.state).toBe("on");
+    readerPart(book, false, n);
+    expect(book.find("knowledge-reader")!.state).toBe("off");
+  });
 });

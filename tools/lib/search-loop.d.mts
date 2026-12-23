@@ -12,6 +12,7 @@ export function rewrites(ask: string, bm: { idf(w: string): number },
 export function agenticSearch<D extends { esha?: string; id?: string }>(
   ask: string, o: { docs: D[]; bm: any; keep?: (d: D) => boolean;
     kit?: DenseKit; cache?: Map<string, any>; ctx?: StepContext;
-    reranker?: any; why?: string }): Promise<{ hits: { doc: D; score: number;
+    reranker?: any; why?: string; reader?: {
+      seat?: string | undefined; service?: string | string[] | undefined } }): Promise<{ hits: { doc: D; score: number;
     rank?: number }[]; top: number | null; weak: boolean; queries: string[];
   dense: DenseInfo; rerank: RerankInfo }>;

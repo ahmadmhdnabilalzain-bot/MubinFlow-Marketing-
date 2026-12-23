@@ -93,3 +93,5 @@ export type DoorKnowledge = { agent: string; text: string;
 export function proxyProblem(provider: string, env?: Record<string, string | undefined>, f?: unknown): string | null;
 export function bookEnd(requestId: string, end: { ok: boolean;
   costUsd?: number; reason?: string }): boolean;
+export function usageContext(): { role?: string; service?: string;
+  services?: string[]; job?: string };
