@@ -14,3 +14,4 @@ floor a reviewer answers yes or no by looking, never a scene to copy.
 | Sector | Guide |
 |---|---|
 | Real estate and hospitality | [bar](real-estate-architecture-hospitality.md) |
+| Automotive and mobility | [bar](automotive-mobility.md) |

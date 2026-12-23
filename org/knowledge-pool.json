@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2796,
-   "bytes": 14975703
+   "files": 2797,
+   "bytes": 14989450
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1738,
-   "bytes": 11311056
+   "bytes": 11311257
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 245,
-   "bytes": 1328609
+   "bytes": 1328669
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -740,24 +740,24 @@
    "bytes": 301621
   },
   "logo-and-identity/taste": {
-   "files": 146,
-   "bytes": 417703
+   "files": 147,
+   "bytes": 421153
   },
   "social-content/taste": {
-   "files": 82,
-   "bytes": 250958
+   "files": 83,
+   "bytes": 254408
   },
   "seo-geo/taste": {
-   "files": 46,
-   "bytes": 149313
+   "files": 47,
+   "bytes": 152763
   },
   "social-campaigns/taste": {
-   "files": 82,
-   "bytes": 250958
+   "files": 83,
+   "bytes": 254408
   },
   "ugc-photo-video/taste": {
-   "files": 46,
-   "bytes": 149313
+   "files": 47,
+   "bytes": 152763
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "08ab14362273dca2",
+     "5105332db306597b",
      "craft",
-     6010
+     6211
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42123,6 +42123,13 @@
       ]
      },
      "sector-bars": {
+      "automotive-mobility.md": [
+       "Sector bar: automotive and mobility",
+       "The least a website in this sector must have, t...",
+       "fdcf5bf076418120",
+       "studies",
+       3189
+      ],
       "climate-sustainability-non-profit.md": [
        "Climate, sustainability and non-profit: the min...",
        "The owner's floor for this sector. No site of o...",
@@ -42147,9 +42154,9 @@
       "index.md": [
        "Sector floors for websites",
        "The least a client's website must do in its sec...",
-       "a27990eee40ebf30",
+       "83c617fc2c82fb29",
        "review-bar",
-       675
+       735
       ],
       "real-estate-architecture-hospitality.md": [
        "Sector bar: real estate, architecture and hospi...",
@@ -42549,10 +42556,10 @@
       ],
       "forge-automotive.md": [
        "Forge Automotive",
-       "forge/rec-001, rec-038 (desktop), rec-060 (phone).",
-       "433f5729606e1c24",
+       "phone, tablet. No 3D model and no sound",
+       "fc97fd33c8650641",
        "studies",
-       5144
+       8589
       ],
       "good-meat.md": [
        "GOOD Meat",
@@ -42787,10 +42794,10 @@
       ],
       "pebble.md": [
        "Pebble",
-       "pebble/rec-135, rec-158.",
-       "3d1d48d923bb0745",
+       "phone, tablet. No 3D model and no sound",
+       "92aaa85477a14160",
        "studies",
-       3901
+       7553
       ],
       "pendereckis-garden.md": [
        "Penderecki's Garden",
@@ -42801,10 +42808,10 @@
       ],
       "polestar.md": [
        "Polestar",
-       "polestar/rec-163, rec-190.",
-       "a93af56530edb54f",
+       "phone, tablet. No 3D model and no sound",
+       "0e22a98e2268f691",
        "studies",
-       3744
+       7205
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
