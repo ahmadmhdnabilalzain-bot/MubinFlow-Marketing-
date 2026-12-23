@@ -26,6 +26,8 @@ import { seatsOf } from './social-film-seats.mjs';
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-guides-'));
 process.env.MF_JOBS_ROOT = root;
 process.env.MF_GAPS_DIR = path.join(root, 'gaps');
+// stubbed calls are no spend: never the repository's ledger
+process.env.MF_SPEND_ROOT = path.join(root, 'spend');
 const MODEL = 'claude-sonnet-5-6';
 const ORDER = 'o-seats';
 const JOB = 'INT-social-seats';
