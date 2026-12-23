@@ -32,7 +32,7 @@ export function CauseForm({ view, lang, order, plan, platforms }: {
         </select></label>
       <label className={SM} dir="auto">{w("note")}
         <WordGuard kind="other">
-          <textarea name="words" required maxLength={view.max} dir="auto"
+          <textarea name="words" required dir="auto"
             className="mt-1 w-full rounded-xl border p-2" />
         </WordGuard></label>
       <Button type="submit" variant="outline">{w("send")}</Button>

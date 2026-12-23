@@ -104,3 +104,11 @@ period from the day it is ordered.
 ✓ tests/road.test.ts > the road > 18 the next calendar 6442ms
 ✓ tests/road.test.ts > the road > 19 the month is invoiced 37ms
 Tests  27 passed (27)
+
+The comment watch after review: a lift button on the ads page
+(Chromium: the pause card, the tap, the card gone); level 1 needs
+three writers or a measured signal, praise not counted; the usual
+rate from the order's own earlier days (30 comments over 7 days
+at least) on the real host; one ask for a cause; one filing for a
+double press; none on a closed order; a forged signature with the
+current time refused.

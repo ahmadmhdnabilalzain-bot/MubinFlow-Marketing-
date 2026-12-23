@@ -7,6 +7,7 @@ import { pageTitle } from "../../../../lib/page-title";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor } from "./door";
 import { CauseForm } from "./cause-form";
+import { PauseCard } from "./pause-card";
 import { approveAd, approveBudget, changeAd } from "./actions";
 import { WordGuard }
   from "../../../../components/client/word-guard";
@@ -44,7 +45,11 @@ export default async function AdsPreview({ params, searchParams }: {
         {t(`said.${told}` as never)}</p> : q.r === "cause"
       ? <p role="status" dir="auto" data-testid="cause-saved"
         className={`${SM} rounded-xl border p-3`}>
-        {causes.lines.saved[lang]}</p> : null}
+        {causes.lines.saved[lang]}</p> : q.r === "lifted"
+      ? <p role="status" dir="auto" data-testid="lift-saved"
+        className={`${SM} rounded-xl border p-3`}>
+        {causes.lines.liftSaved[lang]}</p> : null}
+    <PauseCard view={causes} lang={lang} order={order} plan={plan} />
     <Card><p className="font-medium" data-testid="budget">
       {t("budget", { total: v.plan.totalAed, start: v.plan.startDate })}
     </p><ul className={`mt-2 ${SM}`}>{v.plan.platforms.map((p) =>
@@ -84,8 +89,8 @@ export default async function AdsPreview({ params, searchParams }: {
       <Button type="submit" data-testid="approve-money">
         {t("approveMoney", { total: v.plan.totalAed })}</Button></form>
       : <p className={SM} data-testid="money-wait">{t("moneyWait")}</p>}
-    <CauseForm view={causes} lang={lang} order={order} plan={plan}
-      platforms={v.plan.platforms.map((p) =>
-        ({ id: p.platform, label: name(p.platform) }))} />
+    {causes.closed ? null : <CauseForm view={causes} lang={lang}
+      order={order} plan={plan} platforms={v.plan.platforms.map((p) =>
+        ({ id: p.platform, label: name(p.platform) }))} />}
   </div>;
 }

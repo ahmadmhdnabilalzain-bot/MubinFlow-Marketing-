@@ -59,10 +59,22 @@ export async function tellCause(f: FormData) {
   const order = text(f, "order"), here = place(order, text(f, "plan"));
   const seat = await requireClientPerson();
   if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
-  if (tooLong(text(f, "words"), "other")) redirect(`${here}?e=too-long`);
+  if (tooLong(text(f, "words"), "cause")) redirect(`${here}?e=too-long`);
   const door = await adsDoor();
   const r = door ? await door.cause({ client: seat.client,
     name: seat.signer.name }, order, { about: text(f, "about"),
     words: text(f, "words") }) : { ok: false as const };
   redirect(here + (r.ok ? "?r=cause" : "?e=other"));
+}
+
+/** The account owner's own act: the paused ads may start again. */
+export async function liftPause(f: FormData) {
+  const order = text(f, "order"), here = place(order, text(f, "plan"));
+  const seat = await requireClientPerson();
+  if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
+  const door = await adsDoor();
+  const r = door ? await door.lift({ client: seat.client,
+    name: seat.signer.name }, order, text(f, "alarm"))
+    : { ok: false as const };
+  redirect(here + (r.ok ? "?r=lifted" : "?e=other"));
 }

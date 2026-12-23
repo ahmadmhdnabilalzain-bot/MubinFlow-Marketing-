@@ -20,12 +20,29 @@ beforeAll(async () => {
     MARKETING_ADS_FIXTURE: path.join(import.meta.dirname,
       "ads-fixture.ts"),
     MARKETING_ADS_FIXTURE_FILE: path.join(kept, "ads.json"),
+    MARKETING_ADS_FIXTURE_ALARM: "1",
     APP_ORIGIN: `http://localhost:${PORT}` });
   browser = await chromium.launch();
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
 
 describe("the cause the client files", () => {
+  it("lifts a pause from the screen", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390,
+      height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1 });
+    const p = await ctx.newPage();
+    await signInAs(p, app.url, "owner");
+    await p.goto(`${app.url}/ads-preview/o1/o1-plan1`);
+    const card = p.locator("[data-testid=paused]");
+    await card.waitFor();
+    expect(await card.innerText()).toContain("Facebook and Instagram");
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS,
+      "phone-paused.png"), fullPage: true });
+    await card.locator("button").click();
+    await p.locator("[data-testid=lift-saved]").waitFor();
+    expect(await card.count()).toBe(0);
+    await ctx.close();
+  }, 180_000);
   for (const [name, width, height] of [["phone", 390, 844],
     ["computer", 1280, 900]] as const) {
     it(`is filed and shown on a ${name}, then in Arabic`, async () => {
