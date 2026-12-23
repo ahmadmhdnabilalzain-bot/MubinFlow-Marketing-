@@ -5,13 +5,13 @@
 // on; otherwise every door is as it was.
 import { adsRead } from "@payroll/marketing-connect-google";
 import {
-  ADS_ORDER_STATE, type AdsAccountsPort, type AdsPorts, type AdsRunPort,
-  type AdsState,
+  ADS_ORDER_STATE, fileMatter, queueClientMessage, type AdsAccountsPort,
+  type AdsPorts, type AdsRunPort, type AdsState,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
 import { pgRecords } from "./kv";
-import { TEAM_QUEUE } from "./team-queue";
+import { serviceHost } from "./service-host";
 import { clientAssets } from "./ads-assets";
 import { openGads } from "./google-ads-session";
 import { readerOptions, type GadsDeps } from "./google-ads-reader";
@@ -26,11 +26,16 @@ export const gadsOf = (h: ProdHost): GadsDeps | undefined =>
 /** One matter on the team's queue for each thing to say. */
 async function tellTeam(d: GadsPortDeps, client: string, mark: string,
   reason: string, at: string) {
-  const key = `${client}/google-ads/${mark}`;
-  if (await d.records.get(TEAM_QUEUE, key)) return;
-  await d.records.put(TEAM_QUEUE, key, { client, kind: "ads-held",
-    status: "open", reasons: [reason], at });
+  await fileMatter({ records: d.records } as never,
+    `${client}/google-ads/${mark}`,
+    { client, kind: "ads-held", reasons: [reason], at });
 }
+
+/** Said when we can no longer stop them. Held in English (4wa). */
+export const MAY_RUN = "We could not reach your Google Ads account, so "
+  + "your campaigns there may still run. In Google Ads, open Campaigns, "
+  + "choose each campaign whose name starts “MubinFlow - Marketing” and "
+  + "press Pause.";
 
 export function gadsPortDeps(h: ProdHost, gads: GadsDeps): GadsPortDeps {
   const rec = pgRecords(h.db, h.time.iso);
@@ -49,8 +54,18 @@ export function wireGoogleAds(h: ProdHost): void {
   const gads = gadsOf(h);
   if (!gads) return;
   const d = gadsPortDeps(h, gads);
+  // a campaign past its last day no longer runs
   gads.running = async (client) => (await d.records.list<GadsBuiltRecord>(
-    BUILT, `${client}/`)).some((x) => x.value.running);
+    BUILT, `${client}/`)).some((x) => x.value.running
+    && x.value.endDate >= d.today());
+  gads.orphaned = async (client) => {
+    await queueClientMessage({ host: serviceHost(h), records: d.records }, {
+      client, key: `google-ads/may-run/${d.today()}`, kind: "stage",
+      at: h.time.iso(), en: MAY_RUN, ar: MAY_RUN } as never);
+    await tellTeam(d, client, `may-run/${d.today()}`, "Google Ads was "
+      + "disconnected with a dead sign-in; a campaign may still run.",
+    h.time.iso());
+  };
   gads.beforeUnlink = async (client) => {
     let running = 0;
     for (const x of await d.records.list<GadsBuiltRecord>(BUILT,
@@ -107,9 +122,9 @@ function run(h: ProdHost, d: GadsPortDeps, base: AdsRunPort): AdsRunPort {
         + `Google Ads account (${id}) cannot be read: ${why}`, h.time.iso());
       throw new Error(`google: the account ${id} cannot be read: ${why}`);
     };
-    if (!o.session.accounts.some((a) => a.id === id)) {
-      return unread("the sign-in no longer reaches it");
-    }
+    const account = o.session.accounts.find((a) => a.id === id);
+    if (!account) return unread("the sign-in no longer reaches it");
+    if (account.currency !== "AED") return unread("it is not in dirhams");
     const r = await adsRead(readerOptions(d.gads, o.ref, client, true))
       .daily(client, { customer: id, startDate: from, endDate: to,
         pages: 10 });
@@ -146,13 +161,17 @@ function run(h: ProdHost, d: GadsPortDeps, base: AdsRunPort): AdsRunPort {
     totals: async (c, o, x, from, to) => {
       if (x !== "google") return base.totals(c, o, x, from, to);
       const built = (await d.records.list<GadsBuiltRecord>(BUILT, `${c}/`))
-        .filter((r) => r.value.order === o);
-      // every account a campaign of this order was built in
-      const ids = [...new Set(built.map((r) => r.value.customer))];
-      const rows = (await Promise.all((ids.length ? ids : [undefined])
-        .map((id) => days(c, id, from, to)))).flat();
-      // Google gives no reach for search ads
-      return { spendAed: sum(rows, (r) => r.costMicros) / 1e6, reach: 0,
+        .filter((r) => r.value.order === o && r.value.startDate <= to);
+      // before our first campaign's day: the whole account (baseline);
+      // from then on only the campaigns of this order
+      const mineOnly = built.length > 0;
+      const ids = new Set(built.map((r) => r.key.split("/").pop()!));
+      const accounts = [...new Set(built.map((r) => r.value.customer))];
+      const rows = (await Promise.all((mineOnly ? accounts : [undefined])
+        .map((id) => days(c, id, from, to)))).flat()
+        .filter((r) => !mineOnly || ids.has(r.campaignId));
+      // Google gives no reach for search ads: none is reported
+      return { spendAed: sum(rows, (r) => r.costMicros) / 1e6,
         clicks: sum(rows, (r) => r.clicks),
         results: sum(rows, (r) => r.conversions) };
     },

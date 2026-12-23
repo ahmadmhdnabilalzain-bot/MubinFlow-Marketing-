@@ -57,7 +57,8 @@ export function googleAdsSignIn(d: SignInDeps & GadsDeps & {
     async accounts(client: string) {
       const o = await openGads(d, client);
       return o.ok ? marketingOk({ accounts: o.session.accounts
-        .filter((a) => !a.manager), customer: o.session.customer }) : o;
+        .filter((a) => !a.manager), customer: o.session.customer,
+      unread: o.session.unread ?? 0 }) : o;
     },
     /** The client's own choice: only an account their sign-in reaches. */
     async choose(cap: unknown, client: string, customer: string) {
@@ -73,6 +74,8 @@ export function googleAdsSignIn(d: SignInDeps & GadsDeps & {
           + "the account cannot be changed until it has stopped");
       }
       if (account.timeZone !== GULF) return no(TIME_ZONE);
+      if (account.currency !== "AED") return no("this Google Ads account "
+        + "is not in dirhams");
       return keepSession(d, client, { ...o.session, customer });
     },
   };

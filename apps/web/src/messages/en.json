@@ -1307,7 +1307,14 @@
       "save": "Save",
       "saved": "Saved.",
       "error": "Not saved. Please try again.",
-      "none": "Connect Google Ads first."
+      "none": "Connect Google Ads first.",
+      "unread": "Some accounts could not be read, so none is chosen.",
+      "errors": {
+        "running": "Our ad runs in your other account. Change after it stops.",
+        "zone": "This account is not on Dubai time. Choose another.",
+        "currency": "This account is not billed in AED. Choose another.",
+        "account": "Your sign-in no longer reaches it. Connect again."
+      }
     }
   },
   "services": {

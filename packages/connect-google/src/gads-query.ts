@@ -39,6 +39,9 @@ export const GAQL = {
     + "search_term_view.status, campaign.id, ad_group.id, "
     + `customer.currency_code, ${M} FROM search_term_view `
     + `WHERE ${between(r)} ORDER BY metrics.cost_micros DESC`,
+  /** One campaign's status, a removed one included. */
+  campaignStatus: (id: string) => "SELECT campaign.id, campaign.status "
+    + `FROM campaign WHERE campaign.id = ${Number(id)}`,
   daily: (r: Range) => "SELECT segments.date, campaign.id, "
     + `campaign.name, customer.currency_code, ${M} FROM campaign `
     + `WHERE ${between(r)} ORDER BY segments.date, campaign.id`,

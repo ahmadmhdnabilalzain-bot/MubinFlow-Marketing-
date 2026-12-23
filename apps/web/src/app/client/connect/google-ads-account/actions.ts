@@ -12,5 +12,13 @@ export async function saveGoogleAds(f: FormData) {
   const { connect } = await kit();
   const r = await connect.gads?.choose(seat.client,
     String(f.get("customer") ?? ""));
-  redirect(r?.ok ? `${PAGE}?r=ok` : `${PAGE}?e=1`);
+  redirect(r?.ok ? `${PAGE}?r=ok` : `${PAGE}?e=${reason(r?.message)}`);
+}
+
+/** One true message for each refusal; anything else is "not saved". */
+function reason(why = "") {
+  if (/is running in the other account/.test(why)) return "running";
+  if (/time zone/.test(why)) return "zone";
+  if (/not in dirhams/.test(why)) return "currency";
+  return /not an account of this sign-in/.test(why) ? "account" : "other";
 }

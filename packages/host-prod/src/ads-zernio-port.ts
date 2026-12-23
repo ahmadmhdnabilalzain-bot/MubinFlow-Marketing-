@@ -73,10 +73,13 @@ async function partsOf(d: ZernioPortDeps, client: string,
     ? await d.address(client, c.media.file) : undefined;
   if (needsFile && !url) return { why: "the picture could not be shared" };
   const body = bodyOf(c, form);
+  const cap = c.platform === "pinterest" ? 100 : 255;
+  if (c.platform !== "x" && b.name.length > cap) return { why: "your "
+    + "business name is too long to be the ad's headline" };
   if (c.platform === "x" && [...body].length > 255) return { why:
     "the words are too long for X" };
   return { parts: { goal, body, ...(c.platform === "x" ? {}
-    : { headline: b.name.slice(0, c.platform === "pinterest" ? 100 : 255) }),
+    : { headline: b.name }),
   ...(b.site ? { linkUrl: b.site } : {}),
   ...(c.platform === "meta" ? { callToAction: "LEARN_MORE" } : {}),
   ...(url ? c.platform === "meta" && c.media!.kind === "video"
@@ -111,7 +114,7 @@ const UNKNOWN = "outcome unknown: the create got no clear answer";
 async function create(d: ZernioPortDeps, at: string, ref: string,
   body: object): Promise<{ id: string } | { why: string; mend?: AdsMend }> {
   const hash = createHash("sha256").update(JSON.stringify(body))
-    .digest("hex").slice(0, 40);
+    .digest("hex");
   const held = await d.records.get<{ hash: string }>(SENT, at);
   if (held?.hash && held.hash !== hash) return { why: UNKNOWN,
     mend: "unknown" };
@@ -156,10 +159,14 @@ Promise<AdsBuildAnswer> {
   const made = await partsOf(d, client, form, c);
   if (!made.parts) return no(made.why!, "words");
   const endDate = plusDays(p.startDate, p.days - 1);
+  if (endDate < d.today()) return no("the days of the plan are over",
+    "ended");
   const sent = await create(d, `${client}/${order}/${x}/${p.adAccountId}/`
     + `${p.startDate}/${p.dailyAed}`, p.accountRef, {
     accountId: p.adAccountId, adAccountId: p.accountRef, ...made.parts,
-    name: `MubinFlow ${order} ${x}`.slice(0, 255),
+    name: `MubinFlow - Marketing ${order} ${x} ${createHash("sha256")
+      .update(`${p.accountRef}/${p.startDate}/${p.dailyAed}/${p.days}`)
+      .digest("hex").substring(0, 8)}`,
     budgetAmount: p.dailyAed, budgetType: "daily", status: "PAUSED",
     countries: ["AE"], startDate: `${p.startDate}T00:00:00+04:00`,
     endDate: `${endDate}T23:59:59+04:00` });

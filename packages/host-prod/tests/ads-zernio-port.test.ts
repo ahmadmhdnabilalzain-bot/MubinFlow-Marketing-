@@ -113,11 +113,17 @@ describe("what is refused", () => {
       .toBe(w.sent[0]!.headers["idempotency-key"]);
   });
   it("does not start after the last day", async () => {
-    const w = world({ today: "2027-03-01" });
+    const w = world();
     const port = zernioCampaignPort(w.d, "meta");
     const made = await port.build(C, "o1", plan("meta"), ad("meta", image));
     if (!made.ok) throw new Error(made.why);
+    w.d.today = () => "2027-03-01";
     await expect(port.start(C, "o1", made.built, approval))
       .rejects.toThrow(StartRefused);
+  });
+  it("does not build days that are over", async () => {
+    const w = world({ today: "2027-03-01" });
+    expect(await build(w)).toMatchObject({ ok: false, mend: "ended" });
+    expect(w.sent).toEqual([]);
   });
 });

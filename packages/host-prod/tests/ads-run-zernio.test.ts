@@ -67,11 +67,21 @@ async function world(maySpend = true) {
   return { h, ads, fz, log, act, state, tick, run, rec };
 }
 
+/** A client not known to be unregulated: a person releases the words. */
+async function release(w: Awaited<ReturnType<typeof world>>) {
+  const [held] = await w.rec.list<{ at: string }>("senior-queue",
+    `${C}/${O}/ads-release/`);
+  await w.rec.put("senior-queue-work", held!.key,
+    { of: held!.value.at, done: { by: "team" } });
+  await w.tick(2);
+}
+
 /** Paid, linked, creatives approved, built paused, money asked. */
 async function toMoney(w: Awaited<ReturnType<typeof world>>) {
   await w.tick(0);
   await w.act({ kind: "approve-creative", creative: "cr-meta" }, 1);
   await w.tick(2);
+  await release(w);
   return (await w.state())!;
 }
 
@@ -190,6 +200,7 @@ describe("a re-plan retires the old paused campaign, never deletes it",
         await w.tick(0);
         await w.act({ kind: "approve-creative", creative: "cr-meta" }, 1);
         await w.tick(2);
+        await release(w);
         const first = (await w.state())!;
         expect(first.built.meta?.campaignId).toBe("camp-1");
         // the client raises the budget: a new plan, a new campaign
@@ -230,4 +241,24 @@ describe("the account's totals use the Zernio ad account id", () => {
     await expect(door().totals(C, O, "meta", "2026-11-01", "2026-11-30"))
       .rejects.toThrow(/not known/);
   });
+});
+
+describe("the month's totals of a built campaign", () => {
+  it("count this order's campaigns a day at a time, no reach",
+    async () => {
+      const day = async () => ({ spentAed: 5, results: 1 });
+      const read: string[] = [];
+      const door = zernioRunDoor({ campaignSpend: day,
+        campaignInsights: async (id: string) => {
+          read.push(id);
+          return { clicks: 3, impressions: 10 };
+        }, pauseCampaign: async () => true,
+        accountTotals: async () => { throw new Error("whole account"); } },
+      { state: async () => ({ built: { meta: { campaignId: "camp-2" } },
+        retired: [{ platform: "meta", campaignId: "camp-1" }],
+        plan: { startDate: "2026-11-01" }, linked: [] } as never) });
+      expect(await door.totals(C, O, "meta", "2026-11-01", "2026-11-02"))
+        .toEqual({ spendAed: 20, results: 4, clicks: 12 });
+      expect(new Set(read)).toEqual(new Set(["camp-1", "camp-2"]));
+    });
 });

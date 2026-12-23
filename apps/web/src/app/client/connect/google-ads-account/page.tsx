@@ -12,6 +12,8 @@ import { saveGoogleAds } from "./actions";
 
 export const generateMetadata = pageTitle("clientConnectId");
 
+const REASONS = ["running", "zone", "currency", "account"];
+
 export default async function GoogleAdsAccount({ searchParams }:
   { searchParams: Promise<{ r?: string; e?: string }> }) {
   const seat = await requireClientPerson();
@@ -33,7 +35,10 @@ export default async function GoogleAdsAccount({ searchParams }:
       className="mt-3 text-sm">{t("saved")}</p> : null}
     {q.e ? <p role="alert" data-testid="gads-error"
       className="mt-3 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
-      {t("error")}</p> : null}
+      {t(REASONS.includes(q.e) ? `errors.${q.e}` : "error")}</p> : null}
+    {view.unread ? <p role="status" data-testid="gads-unread"
+      className="mt-3 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
+      {t("unread")}</p> : null}
     <Card className="mt-4"><form action={saveGoogleAds}
       className="grid gap-4">
       <fieldset className="grid gap-2">
@@ -42,7 +47,7 @@ export default async function GoogleAdsAccount({ searchParams }:
           className="flex min-h-11 items-center gap-2 text-sm">
           <input type="radio" name="customer" value={a.id} required
             defaultChecked={a.id === view.customer
-              || view.accounts.length === 1} />
+              || view.accounts.length === 1 && !view.unread} />
           <span>{a.name} <bdi dir="ltr">{a.id} · {a.currency}</bdi></span>
         </label>)}
       </fieldset>

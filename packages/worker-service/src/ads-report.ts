@@ -57,7 +57,9 @@ export async function monthReport(p: AdsPorts, client: string,
     const now = await p.run.totals(client, order, x, period.start, to);
     const before = s.baseline?.[x] ?? null;
     const change = {} as Row["change"];
-    for (const k of KEYS) change[k] = pct(before?.[k], now[k]);
+    for (const k of KEYS) {
+      change[k] = now[k] === undefined ? null : pct(before?.[k], now[k]);
+    }
     rows.push({ platform: x, before, now, change });
   }
   return { client, order, from: period.start, to,
@@ -82,10 +84,13 @@ function delta(c: number | null, lang: "en" | "ar"): string {
 }
 
 function rowLine(r: Row, lang: "en" | "ar"): string {
-  const bits = KEYS.map((k) => adsLine("ads-report.bit", {
-    now: n(r.now[k]), label: LABEL[k][lang],
-    was: r.before ? n(r.before[k]) : "-",
-    delta: delta(r.before ? r.change[k] : null, lang) })[lang]);
+  // a figure the platform does not give is left out, never shown as 0
+  const bits = KEYS.filter((k) => r.now[k] !== undefined).map((k) => {
+    const was = r.before?.[k];
+    return adsLine("ads-report.bit", { now: n(r.now[k]!),
+      label: LABEL[k][lang], was: was === undefined ? "-" : n(was),
+      delta: delta(r.before ? r.change[k] : null, lang) })[lang];
+  });
   return `${NAMES[r.platform][lang]}: ${bits.join(lang === "en" ? ", "
     : AR_COMMA)}.`;
 }
@@ -112,7 +117,8 @@ Promise<string> {
   const period = rep.from.slice(0, 7);
   for (const r of rep.rows) {
     await fileChannelFigures(e.records, client, period, r.platform,
-      { reach: r.now.reach, clicks: r.now.clicks, results: r.now.results });
+      { ...(r.now.reach === undefined ? {} : { reach: r.now.reach }),
+        clicks: r.now.clicks, results: r.now.results });
   }
   const lines = await barLinesFor(e.records, client, period);
   return lines.length ? `Against last period: ${lines.join("; ")}.` : "";

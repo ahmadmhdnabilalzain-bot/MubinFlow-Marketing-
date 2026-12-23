@@ -4,7 +4,9 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
+import { createHash } from "node:crypto";
 import { mendWords } from "./ads-mend-words";
+import { fileMatter, TEAM_MATTERS } from "./team-matter";
 import { adWordsWhy } from "./ads-words-gate";
 import { recordStops } from "./stops";
 import {
@@ -245,6 +247,11 @@ const stamp = (d: Date) => new Date(d.getTime() + 4 * HOUR).toISOString()
  * yet, or a refusal (a plan above the account's limit), is a named wait. */
 async function build(r: AdsRun): Promise<Go> {
   let waiting = false;
+  if (r.cfg.regulated && !await released(r)) {
+    r.s.held.release = ["waiting for a person to release the words"];
+    return "wait";
+  }
+  delete r.s.held.release;
   for (const pp of r.s.plan!.platforms) {
     if (r.s.built[pp.platform]) continue;
     // a share under the platform's own minimum is refused: nothing is
@@ -269,6 +276,7 @@ async function build(r: AdsRun): Promise<Go> {
       c.platform === pp.platform));
     if (!a.ok) {
       r.s.held[pp.platform] = [a.why]; waiting = true;
+      if (a.mend === "ended") { await renew(r, pp.platform); break; }
       if (a.mend) await askToMend(r, pp.platform, a.mend);
       continue;
     }
@@ -282,19 +290,52 @@ async function build(r: AdsRun): Promise<Go> {
   return waiting ? "wait" : "next";
 }
 
-/** The team's queue, as the team screen reads it. */
-const TEAM_QUEUE = "senior-queue";
-
 /** A hold only the client can lift is said to them once, in plain
- * words, and put on the team's list. */
+ * words, and put on the team's queue. */
 async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend) {
   await tell(r, `mend/${r.s.plan!.id}/${x}/${mend}`,
     mendWords(x, mend));
-  const key = `${r.client}/${r.order}/ads-${x}/${mend}`;
-  if (await r.e.records.get(TEAM_QUEUE, key)) return;
-  await r.e.records.put(TEAM_QUEUE, key, { client: r.client,
-    order: r.order, kind: "ads-held", status: "open", at: r.at,
-    reasons: [mendWords(x, mend).en] });
+  await fileMatter(r.e, `${r.client}/${r.order}/ads-${x}/${mend}`,
+    { client: r.client, order: r.order, kind: "ads-held", at: r.at,
+      reasons: [mendWords(x, mend).en] });
+}
+
+/** The days of the plan passed with nothing started: a new plan from
+ * tomorrow, the campaigns made again and the sum asked for again. With a
+ * platform already running, the team takes it up instead. */
+async function renew(r: AdsRun, x: AdsPlatform) {
+  await askToMend(r, x, "ended");
+  if (Object.keys(r.s.launched).length > 0) return;
+  const old = r.s.plan!, no = (r.s.planNo ?? 1) + 1;
+  const next = makePlan(r.order, r.cfg.form, r.s.linked,
+    addDays(gulfDate(r.at), 1), r.at, no);
+  for (const y of Object.keys(r.s.built) as AdsPlatform[]) {
+    (r.s.retired ??= []).push({ platform: y, campaignId:
+      r.s.built[y]!.campaignId, plan: old.id, replacedBy: next.id,
+    at: r.at });
+  }
+  Object.assign(r.s, { plan: next, planNo: no, built: {} });
+  delete r.s.money;
+  delete r.s.moneyAsked;
+  delete r.s.link;
+}
+
+/** A regulated business's words also need a person of the team to
+ * release them before anything is sent to a platform. */
+async function released(r: AdsRun): Promise<boolean> {
+  const words = Object.values(r.s.creatives).map((c) => [c.creative.id,
+    c.creative.text, c.creative.search ?? null]);
+  const key = `${r.client}/${r.order}/ads-release/${createHash("sha256")
+    .update(JSON.stringify(words)).digest("hex").slice(0, 16)}`;
+  const [filed, work] = await Promise.all([
+    r.e.records.get<{ at: string }>(TEAM_MATTERS, key),
+    r.e.records.get<{ of: string; done?: unknown }>(
+      "senior-queue-work", key)]);
+  if (filed && work?.done && work.of === filed.at) return true;
+  await fileMatter(r.e, key, { client: r.client, order: r.order,
+    kind: "ads-release", at: r.at, reasons: ["A regulated business: read "
+      + "the approved ad words. Marking this done releases them."] });
+  return false;
 }
 
 /** The client is asked for the money once, after everything is built
@@ -328,7 +369,8 @@ async function launch(r: AdsRun): Promise<Go> {
     } catch (e) {
       if (!(e instanceof StartRefused)) throw e;
       r.s.held[pp.platform] = [e.message];
-      await askToMend(r, pp.platform, e.mend);
+      if (e.mend === "ended") await renew(r, pp.platform);
+      else await askToMend(r, pp.platform, e.mend);
       return "wait";
     }
     r.s.launched[pp.platform] = { at: r.at };

@@ -2,6 +2,7 @@
 // a hold, and when a start comes too late.
 import { describe, expect, it } from "vitest";
 import { adWordsWhy, StartRefused } from "../src";
+import { adsRunJobs } from "../src/ads-run";
 import { at, C, ORDER, own, rig, START, type Rig } from "./ads-kit";
 
 const state = async (r: Rig) => (await r.records.get<{ plan: { id: string;
@@ -104,5 +105,60 @@ describe("the client's own change to the words", () => {
     expect(adWordsWhy({ en: "Fresh", ar: "خبز", search: { keywords: ["a"],
       headlines: ["one"], descriptions: ["x", "y"] } }))
       .toContain("headlines");
+  });
+});
+
+describe("days that passed before the start", () => {
+  it("are planned anew and the sum is asked for again", async () => {
+    const r = rig();
+    let late = true;
+    const start = r.ports.writers.meta!.start;
+    r.ports.writers.meta!.start = async (...a) => {
+      if (late) throw new StartRefused("ended", "the last day has passed");
+      return start(...a);
+    };
+    await toBuild(r);
+    const first = (await state(r)).plan;
+    await approve(r);
+    await r.tick(at(24 * 40));
+    late = false;
+    await r.tick(at(24 * 40 + 1));
+    const s = await r.records.get<any>("ads-order", `${C}/${ORDER}`);
+    expect(s.plan.id).not.toBe(first.id);
+    expect(s.plan.startDate > first.startDate).toBe(true);
+    expect(s.money).toBeUndefined();
+    expect(s.moneyAsked).toBeDefined();
+    expect(r.log).not.toContain("start:meta");
+  });
+});
+
+describe("a regulated business", () => {
+  it("sends nothing until a person releases the words", async () => {
+    const r = rig({ regulated: true });
+    await toBuild(r);
+    expect(r.log.filter((l) => l.startsWith("build"))).toEqual([]);
+    const [m] = await r.records.list<{ at: string; kind: string }>(
+      "senior-queue");
+    expect(m!.value.kind).toBe("ads-release");
+    await r.records.put("senior-queue-work", m!.key,
+      { of: m!.value.at, done: { note: "read" }, log: [] });
+    await r.tick(at(2));
+    expect(r.log).toContain("build:meta");
+  });
+});
+
+describe("a pause that does not go through", () => {
+  it("is said to the client and the team, never silent", async () => {
+    const r = rig();
+    await toBuild(r);
+    await approve(r);
+    await r.tick(at(4));
+    r.ports.run.pause = async () => { throw new Error("no answer"); };
+    r.ports.run.spend = async () => ({ spentAed: 1e6, results: 0 });
+    await adsRunJobs(r.e as never, r.ports, C, at(72), true);
+    await adsRunJobs(r.e as never, r.ports, C, at(96), true);
+    expect((await r.msgs()).map((m) => m.en).join(" "))
+      .toContain("could not pause");
+    expect((await r.records.list("senior-queue")).length).toBeGreaterThan(0);
   });
 });

@@ -150,7 +150,8 @@ export interface AdsCampaignPort {
 }
 
 /** Figures of one platform over a range of Gulf days (inclusive). */
-export type AdsTotals = { spendAed: number; reach: number;
+/** `reach` is left out where the platform does not say it. */
+export type AdsTotals = { spendAed: number; reach?: number;
   clicks: number; results: number };
 export type AdsDay = { spentAed: number; results: number };
 

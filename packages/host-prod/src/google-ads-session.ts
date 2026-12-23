@@ -16,7 +16,9 @@ export const GULF = "Asia/Dubai";
 export const TIME_ZONE = "this Google Ads account's time zone is not "
   + "Dubai (GMT+4), so its days would not match your budget";
 export type GadsSession = { v: 1; refresh: string;
-  accounts: GadsAccount[]; customer?: string };
+  accounts: GadsAccount[]; customer?: string;
+  /** Accounts the sign-in reaches that could not be read. */
+  unread?: number };
 
 export type SessionDeps = { store: MarketingStore;
   secrets: MarketingSecrets; adapter: MarketingAdapterCapability;

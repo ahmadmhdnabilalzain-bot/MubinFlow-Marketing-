@@ -29,6 +29,22 @@ export interface ZernioRun {
       clicks: number; results: number }>;
 }
 
+/** This order's campaigns, a day at a time; no reach is summed, as
+ * the same person may be reached on many days. */
+async function own(z: ZernioRun, ids: string[], from: string, to: string) {
+  const sum = { spendAed: 0, clicks: 0, results: 0 };
+  for (let t = Date.parse(from); t <= Date.parse(to); t += 86_400_000) {
+    const day = new Date(t).toISOString().substring(0, 10);
+    for (const id of ids) {
+      const spend = await z.campaignSpend(id, day);
+      sum.spendAed += spend.spentAed;
+      sum.results += spend.results;
+      sum.clicks += (await z.campaignInsights(id, day)).clicks;
+    }
+  }
+  return sum;
+}
+
 export function zernioRunDoor(z: ZernioRun, o: {
   state: (client: string, order: string) => Promise<AdsState | undefined>;
 }): AdsRunPort {
@@ -56,10 +72,17 @@ export function zernioRunDoor(z: ZernioRun, o: {
         throw new Error(`${x}: the campaign was not paused`);
       }
     },
-    // The account's own figures: the Zernio account the client linked
-    // for this platform (docs: `/metrics/ad-accounts`, read per account).
+    // Before our plan starts (the baseline): the whole account, the
+    // one the client linked for this platform (`/metrics/ad-accounts`).
+    // From then on: only the campaigns of this order.
     totals: async (client, order, x, from, to) => {
       const s = await o.state(client, order);
+      const ids = [s?.built[x]?.campaignId, ...(s?.retired ?? [])
+        .filter((r) => r.platform === x).map((r) => r.campaignId)]
+        .filter((id): id is string => !!id);
+      if (s?.plan && from >= s.plan.startDate && ids.length) {
+        return own(z, ids, from, to);
+      }
       const acc = s?.linked.find((a) => a.platform === x && a.owned);
       if (!acc) throw new Error(`${x}: no linked ad account for this order`);
       if (!acc.adAccountId) throw new Error(`${x}: the ad account is not `

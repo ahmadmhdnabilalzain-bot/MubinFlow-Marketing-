@@ -18,6 +18,8 @@ import type { Words } from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
 import { pauseKind } from "./ads-forecast";
 import type { JobEnv, JobRan } from "./jobs";
+import { notPausedWords } from "./ads-mend-words";
+import { fileMatter } from "./team-matter";
 
 export const RUN = "ads-run";
 /** Platforms that cannot hold a total themselves; we stop them early.
@@ -131,7 +133,18 @@ function reason(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan): Why | null {
 
 async function stop(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan,
   why: Why): Promise<void> {
-  await c.p.run.pause(c.client, c.order, x, c.s.built[x]!.campaignId);
+  try {
+    await c.p.run.pause(c.client, c.order, x, c.s.built[x]!.campaignId);
+  } catch (e) {
+    // never silent: the team first, then the client, each once; then
+    // it is tried again
+    await fileMatter(c.e, `${c.client}/${c.order}/ads-${x}/not-paused`,
+      { client: c.client, order: c.order, kind: "ads-held", at: c.at,
+        reasons: [`A campaign did not pause (${why}): ${
+          (e as Error).message}`] });
+    await tell(c, `not-paused/${x}`, notPausedWords(x));
+    throw e;
+  }
   const spentAed = spentOn(c.rs, x);
   // Recorded once the client is told: a failed message leaves the
   // pause to be made again (it is idempotent) and the message retried.

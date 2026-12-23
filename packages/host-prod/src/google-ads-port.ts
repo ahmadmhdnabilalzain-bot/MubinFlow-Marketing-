@@ -7,7 +7,7 @@
 // says why and nothing is made. Money is whole dirhams.
 import { createHash } from "node:crypto";
 import {
-  createAdsStatus, createAdsWriter, type Plan,
+  adsRead, createAdsStatus, createAdsWriter, type Plan,
 } from "@payroll/marketing-connect-google";
 import { StartRefused, type AdsMend }
   from "@payroll/marketing-worker-service";
@@ -25,7 +25,8 @@ import { readerOptions, type GadsDeps } from "./google-ads-reader";
 
 export const BUILT = "google-ads-built";
 export type GadsBuiltRecord = { order: string; customer: string;
-  campaign: string; ads: string[]; endDate: string; running?: boolean };
+  campaign: string; ads: string[]; startDate: string; endDate: string;
+  running?: boolean };
 
 /** The UAE and its two languages, as Google's constants. */
 const UAE = "2784";
@@ -62,9 +63,12 @@ export function googlePlan(s: GadsSession, form: MarketingAdsForm,
     + "order" };
   if (!site) return { ok: false, why: "there is no website address to "
     + "send people to", mend: "words" };
-  const key = createHash("sha256").update(order).digest("hex").slice(0, 8);
+  // Google refuses two campaigns or budgets of one name: each build
+  // of another account, budget or day has a name of its own
+  const tag = createHash("sha256").update([order, account.id, p.dailyAed,
+    p.days, startDay].join("/")).digest("hex").slice(0, 10);
   return { ok: true, plan: { customer: account.id, currency: "AED",
-    negatives: [], campaign: { name: `MubinFlow ${key}`,
+    negatives: [], campaign: { name: `MubinFlow - Marketing ${tag}`,
       dailyBudget: p.dailyAed, bidding: "MAXIMIZE_CLICKS",
       locations: [UAE], languages: [...new Set(form.languages
         .map((l) => LANGUAGE[l]))], endDate: plusDays(startDay,
@@ -89,17 +93,20 @@ async function build(d: GadsPortDeps, client: string, order: string,
   const made = googlePlan(o.session, form, order, p, day,
     creatives[0]?.search, await d.site(client));
   if (!made.ok) return no(made.why, made.mend);
+  if (made.plan.campaign.endDate! < d.today()) return no("the days of the "
+    + "plan are over", "ended");
   const writer = createAdsWriter({ ...readerOptions(d.gads, o.ref, client,
     true), store: d.gads.store, client });
   const r = await writer.create(made.plan, { dailyBudget: p.dailyAed,
-    currency: "AED" }, `${client}/${order}/${p.dailyAed}/${p.days}/${day}`);
+    currency: "AED" }, `${client}/${order}/${made.plan.customer}/${p.dailyAed}`
+    + `/${p.days}/${day}`);
   if (!r.ok) return no(r.message, /outcome unknown/.test(r.message)
     ? "unknown" : r.code === "invalid-input" ? "refused" : undefined);
   const { campaign, resources } = r.written;
   if (!campaign) return no("Google named no campaign");
   const id = campaign.split("/").pop()!;
   await d.records.put(BUILT, `${client}/${id}`, { order,
-    endDate: made.plan.campaign.endDate!,
+    endDate: made.plan.campaign.endDate!, startDate: day,
     customer: made.plan.customer, campaign,
     ads: resources.filter((x) => x.includes("/adGroupAds/")) } satisfies
     GadsBuiltRecord);
@@ -121,10 +128,19 @@ export async function switchGads(d: GadsPortDeps, client: string,
   const r = await createAdsStatus(readerOptions(d.gads, o.ref, client,
     true))({ customer: made.customer, campaign: made.campaign,
     ...(status === "ENABLED" ? { ads: made.ads } : {}) }, status);
-  if (!r.ok) throw new Error(`google: the campaign was not ${status
+  if (!r.ok && !(status === "PAUSED" && await removed(d, o.ref, client,
+    made.customer, campaignId))) throw new Error(
+    `google: the campaign was not ${status
     === "PAUSED" ? "paused" : "started"}: ${r.message}`);
   await d.records.put(BUILT, `${client}/${campaignId}`,
     { ...made, running: status === "ENABLED" });
+}
+
+async function removed(d: GadsPortDeps, ref: string, client: string,
+  customer: string, id: string): Promise<boolean> {
+  const r = await adsRead(readerOptions(d.gads, ref, client, true))
+    .campaignStatus(client, { customer, campaign: id });
+  return r.ok && (r.items as { status: string }[])[0]?.status === "REMOVED";
 }
 
 async function start(d: GadsPortDeps, client: string, order: string,

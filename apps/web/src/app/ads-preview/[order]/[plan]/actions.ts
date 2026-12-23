@@ -52,7 +52,7 @@ export async function approveBudget(f: FormData) {
 }
 
 const lines = (f: FormData, k: string) => text(f, k).split(/\r?\n/)
-  .map((x) => x.trim()).filter(Boolean).slice(0, 60);
+  .map((x) => x.trim()).filter(Boolean);
 
 /** The client's own words for one ad, through the same checks as ours. */
 export async function editAd(f: FormData) {
@@ -73,5 +73,5 @@ export async function editAd(f: FormData) {
       descriptions: lines(f, "descriptions") } } : {}) })
     : { ok: false as const, why: "" };
   redirect(here + (r.ok ? "?r=edited"
-    : `?e=edit&why=${encodeURIComponent(r.why.slice(0, 200))}`));
+    : `?e=edit&why=${encodeURIComponent(r.why)}`));
 }

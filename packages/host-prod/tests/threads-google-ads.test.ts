@@ -109,7 +109,13 @@ describe("Google Ads on the host", () => {
     const sent = seen.filter((x) => x.url.endsWith(":mutate"));
     expect(sent).toHaveLength(1);
     expect(sent[0]!.url).toContain("/customers/2222222222/");
-    expect(sent[0]!.body).not.toContain('"ENABLED","advertising');
+    const ops = JSON.parse(sent[0]!.body).mutateOperations as any[];
+    expect(ops[0].campaignBudgetOperation.create.amountMicros)
+      .toBe("100000000");
+    const campaign = ops.find((o) => o.campaignOperation)!
+      .campaignOperation.create;
+    expect(campaign.status).toBe("PAUSED");
+    expect(campaign.name).toMatch(/^MubinFlow - Marketing [0-9a-f]{10}$/);
     expect(sent[0]!.body).toContain('"endDateTime":"2027-01-06 23:59:59"');
     if (!made.ok) return;
     const approval = { plan: "p", totalAed: 3000, by: "o", at: h.time.iso(),

@@ -48,7 +48,7 @@ export interface ConnectDriver {
 }
 
 export type GadsView = { accounts: { id: string; name: string;
-  currency: string }[]; customer?: string };
+  currency: string }[]; customer?: string; unread?: number };
 export type GadsChoice = {
   view(client: string): Promise<({ ok: true } & GadsView) | Said>;
   choose(client: string, customer: string): Promise<Done>;

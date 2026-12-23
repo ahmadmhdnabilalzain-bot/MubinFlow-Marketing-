@@ -11,7 +11,8 @@ export const res = (status: number, v: unknown) => ({ status, headers: {},
   body: new TextEncoder().encode(JSON.stringify(v)) });
 export const script = { threadsDead: false, googleSpend: 25_000_000,
   pauseDown: false, token: "ok" as string, refuseWords: false,
-  zone: "Asia/Dubai", reach: ["1111111111", "2222222222"] };
+  zone: "Asia/Dubai", currency: "AED", unreadable: "", status: "PAUSED",
+  names: new Set<string>(), reach: ["1111111111", "2222222222"] };
 
 export async function threads(r: { url: string; body?: unknown }) {
   const u = new URL(r.url);
@@ -48,19 +49,32 @@ export async function google(r: { url: string; method: string; body?:
     }
     if (script.refuseWords) return res(400, { error: { message:
       "a headline was not taken", status: "INVALID_ARGUMENT" } });
+    // as Google does: two campaigns or budgets cannot share a name
+    const names = (ops as any[]).flatMap((o) => [o.campaignBudgetOperation,
+      o.campaignOperation].map((x) => x?.create?.name)).filter(Boolean);
+    if (names.some((n) => script.names.has(n))) return res(400, { error: {
+      message: "duplicate name", status: "INVALID_ARGUMENT" } });
+    for (const n of names) script.names.add(n);
     return res(200, { mutateOperationResponses: [
       { campaignResult: { resourceName: `customers/${id}/campaigns/9` } },
       { adGroupAdResult: { resourceName:
         `customers/${id}/adGroupAds/5~6` } }] });
   }
+  if (body.includes("customer_client")
+    && id === script.unreadable) return res(503, {});
+  if (body.includes("campaign.status FROM campaign WHERE")) return res(200,
+    { results: [{ campaign: { id: "9", name: "c",
+      status: script.status } }] });
   if (body.includes("customer_client")) return res(200, { results: [{
     customerClient: { id, descriptiveName: `Bakery ${id[0]}`,
-      manager: false, currencyCode: "AED", level: "0",
+      manager: false, currencyCode: script.currency, level: "0",
       timeZone: script.zone } }] });
-  return res(200, { results: [{ segments: { date: "2026-12-08" },
-    campaign: { id: "9", name: "c" }, customer: { currencyCode: "AED" },
+  const row = (id: string) => ({ segments: { date: "2026-12-08" },
+    campaign: { id, name: "c" }, customer: { currencyCode: "AED" },
     metrics: { costMicros: String(script.googleSpend), clicks: "12",
-      impressions: "300", conversions: 2 } }] });
+      impressions: "300", conversions: 2 } });
+  // the account holds our campaign and one of the client's own
+  return res(200, { results: [row("9"), row("555")] });
 }
 
 export const ORIGIN = "https://app.example";
@@ -68,6 +82,8 @@ export async function world() {
   seen.length = 0;
   Object.assign(script, { threadsDead: false, pauseDown: false,
     token: "ok", refuseWords: false, zone: "Asia/Dubai",
+    currency: "AED", unreadable: "", status: "PAUSED",
+    names: new Set<string>(),
     reach: ["1111111111", "2222222222"] });
   const app = { idSecret: "g-id", secretSecret: "g-secret" };
   const time = hand();
@@ -131,9 +147,9 @@ export async function chosen(account = "2222222222") {
   expect(made, JSON.stringify(made)).toMatchObject({ ok: true });
   const pick = (id: string) => si.choose!(h.capabilities.link, CLIENT, id);
   await pick(account);
-  const build = (day = "2026-12-08", search?: object) =>
-    doors.ports.writers.google!.build(CLIENT, "o1",
-      { ...PLAN, startDate: day }, AD(search));
+  const build = (day = "2026-12-08", search?: object,
+    adAccountId = account) => doors.ports.writers.google!.build(CLIENT,
+    "o1", { ...PLAN, adAccountId, startDate: day }, AD(search));
   const held = async (made: any) => rec.put(ADS_ORDER_STATE,
     `${CLIENT}/o1`, { plan: { startDate: "2026-12-08" },
       built: { google: made.built } });

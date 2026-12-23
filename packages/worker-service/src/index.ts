@@ -179,3 +179,4 @@ export type { AdsSearchWords } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";
 export type { AdWords } from "./ads-words-gate";
 export { GATE } from "./ads-preflight";
+export { fileMatter, clearMatter, TEAM_MATTERS } from "./team-matter";

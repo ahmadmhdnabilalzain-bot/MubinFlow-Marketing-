@@ -19,10 +19,20 @@ const MEND: Record<AdsMend, string> = {
   unknown: "We could not tell whether your ad was made. Please do not "
     + "make one yourself; our team is checking your account.",
   ended: "The days of your ad passed before it was approved, so we did "
-    + "not start it. Nothing was spent. We will plan new days.",
+    + "not start it. Nothing was spent. We are planning new days and will "
+    + "ask you to approve the sum again.",
 };
 
 export function mendWords(x: AdsPlatform, mend: AdsMend): Words {
   const en = `${PLATFORM_NAMES[x].en}: ${MEND[mend]}`;
+  return { en, ar: en };
+}
+
+/** A pause that did not go through: how the client stops it. */
+export function notPausedWords(x: AdsPlatform): Words {
+  const name = PLATFORM_NAMES[x].en;
+  const en = `${name}: we could not pause your campaign. Please open your `
+    + `${name} ads account, find the campaign whose name starts `
+    + "“MubinFlow - Marketing” and press Pause. Our team has been told.";
   return { en, ar: en };
 }

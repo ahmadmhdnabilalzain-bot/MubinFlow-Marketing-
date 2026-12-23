@@ -7,8 +7,17 @@ import type { AdsSearchWords } from "./ads-ports";
 
 export type AdWords = { en: string; ar: string; search?: AdsSearchWords };
 
+// best, the best, guaranteed, the first, cheapest (claim words we
+// look for, never shown to anyone)
+const CLAIMS_AR = [
+  "\\u0623\\u0641\\u0636\\u0644",
+  "\\u0627\\u0644\\u0623\\u0641\\u0636\\u0644",
+  "\\u0645\\u0636\\u0645\\u0648\\u0646",
+  "\\u0627\\u0644\\u0623\\u0648\\u0644",
+  "\\u0623\\u0631\\u062E\\u0635",
+].join("|");
 const CLAIM = new RegExp("\\b(best|first|guaranteed?|number one|cheapest)"
-  + "\\b|#\\s?1\\b|أفضل|الأفضل|مضمون|الأول|أرخص", "i");
+  + "\\b|#\\s?1\\b|" + CLAIMS_AR, "i");
 const ARABIC = /[\u0600-\u06FF]/;
 const LISTS = [["headlines", 3, 15, 30], ["descriptions", 2, 4, 90],
   ["keywords", 1, 50, 80]] as const;
