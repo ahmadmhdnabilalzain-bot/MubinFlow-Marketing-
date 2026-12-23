@@ -54,3 +54,55 @@ the real form (scripts/shoot-tiktok-choices.ts).
 [ar phone] posts: 2
 [en computer] posts: 2
 [ar computer] posts: 2
+
+One month on the real queue and order clock, a tick and a worker round
+every two hours, fake Zernio: a new client with no settings, a lost answer,
+a partial send, a day's pause, two TikTok posts approved on different days.
+
+day 2: the next answer from Zernio is lost
+day 2: lost (instagram) approved by the client
+day 2: client told: Your posting calendar is ready: 1 posts, the first on
+      2026-12-02 12:30. Each one goes out only after you approve it.
+day 2: client told: The post "lost" is scheduled for 2026-12-02 12:30 (Gulf
+      time) on your own account.
+day 2: result lost posted 
+day 6: t1 (tiktok) approved by the client
+day 6: client told: Your posting calendar is ready: 2 posts, the first on
+      2026-12-02 12:30. Each one goes out only after you approve it.
+day 6: client told: Before we can publish on TikTok (bakery), choose for each
+      post who can see it and what viewers can do. Open your account, then
+      TikTok posts.
+day 7: client chooses for t1: true
+day 7: client told: The post "t1" is scheduled for 2026-12-07 12:30 (Gulf
+      time) on your own account.
+day 7: result t1 posted 
+day 10: the next post goes out in part
+day 10: part (instagram) approved by the client
+day 10: client told: Your posting calendar is ready: 3 posts, the first on
+      2026-12-02 12:30. Each one goes out only after you approve it.
+day 10: client told: Only part of your post "part" went out. Published:
+      instagram post. Not published: instagram story. We are looking into it.
+day 10: result part partial 
+day 10: team matter part: partial: not published: instagram story
+day 15: client pauses
+day 16: t2 (tiktok) approved by the client
+day 16: p (instagram) approved by the client
+day 16: client told: Your posting calendar is ready: 5 posts, the first on
+      2026-12-02 12:30. Each one goes out only after you approve it.
+day 16: client told: The post "p" was not sent: it did not pass our checks.
+      We are fixing it.
+day 16: client told: Before we can publish on TikTok (bakery), choose for
+      each post who can see it and what viewers can do. Open your account,
+      then TikTok posts.
+day 16: team matter p: client-paused
+day 17: client ends the pause
+day 17: client chooses for t2: true
+day 17: client told: The post "p" is scheduled for 2026-12-17 19:30 (Gulf
+      time) on your own account.
+day 17: result p posted 
+day 17: team matter p: client-paused (cleared)
+day 17: client told: The post "t2" is scheduled for 2026-12-17 12:30 (Gulf
+      time) on your own account.
+day 17: result t2 posted 
+month end: posts at Zernio 5 for 5 pieces; tries counted {}; sent lost, p,
+      part, t1, t2; team alerts 0

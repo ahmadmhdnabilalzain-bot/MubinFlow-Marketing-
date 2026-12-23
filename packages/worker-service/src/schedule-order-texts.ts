@@ -38,6 +38,9 @@ export const held = (id: string, why: string): Words =>
 export const tiktokChoices = (account: string): Words =>
   marketingClientLine("tiktok-choices.ask", { account });
 
+export const partly = (id: string, went: string, missed: string): Words =>
+  marketingClientLine("tiktok-choices.partly", { id, went, missed });
+
 export const campaignAsk = (aed: number, days: number): Words =>
   say("campaignAsk", { aed, days });
 

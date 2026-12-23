@@ -125,6 +125,7 @@ export * from "./first-shot-report";
 export * from "./first-shot-store";
 export * from "./first-shot-deliver";
 export * from "./pay-period";
+export * from "./policy-door";
 export * from "./period-at";
 export {
   marketingSizingFor, type MarketingPricing, type MarketingSizing,

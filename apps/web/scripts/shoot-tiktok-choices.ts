@@ -14,7 +14,8 @@ const C = "demo-bakery";
 const ask = (piece: string, video: boolean, day: string) => ({ client: C,
   order: "o1", piece, accountId: "tt1", username: "demo.bakery",
   caption: "Fresh bread from seven\nخبز طازج من السابعة", video,
-  publishAt: `2026-12-${day}T14:00:00.000Z`, allowed: { levels:
+  publishAt: `2026-12-${day}T14:00:00.000Z`, hash: "f1",
+  askedAt: "2026-12-23T06:00:00.000Z", allowed: { levels:
     ["PUBLIC_TO_EVERYONE", "SELF_ONLY"], comment: true, duet: video,
   stitch: video } });
 
@@ -56,7 +57,7 @@ async function main() {
         console.log(`[en] answer: ${await p.locator(
           "[data-testid=answer]").innerText()}`);
         console.log(`[en] stored: ${JSON.stringify(await records.get(
-          CHOICES, `${C}/o1/s1`))}`);
+          CHOICES, `${C}/o1/s1/f1`))}`);
         await p.screenshot({ fullPage: true,
           path: path.join(out, "tiktok-saved-en.png") });
       }

@@ -9,7 +9,8 @@ import {
   type MarketingActionDecision,
 } from "@payroll/engine/marketing";
 import {
-  marketingAttentionHoldOf, marketingFlagger, marketingScriptedClassifier,
+  marketingAttentionHoldOf, marketingFlagger, marketingPolicyDoor,
+  marketingScriptedClassifier,
   type MarketingPorts,
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
@@ -36,23 +37,27 @@ const unread = (what: string): never => {
   throw new Error(`busy: ${what} cannot be read`);
 };
 
+/** The client's facts; null when it has no switch. No settings record
+ * means the defaults, as set-up reads it. */
 async function factsOf(ports: Ports, client: string) {
   const [sw, st, day, states] = await Promise.all([
     ports.store.get(client, "switch", client),
     ports.store.get(client, "settings", client), ports.clock.localDate(),
     ports.store.list(client, "account-state")]);
-  if (!sw.ok || !st.ok || !day.ok || !states.ok) {
-    return unread("the client's records");
-  }
+  if (!sw.ok && sw.code === "not-found") return null;
+  if (!sw.ok || (!st.ok && st.code !== "not-found") || !day.ok
+    || !states.ok) return unread("the client's records");
   const level = marketingLevel(sw.record);
   if (!level.ok) return unread("the client's level");
-  return { level, settings: st.record, today: day.date,
+  return { level, today: day.date,
+    settings: st.ok ? st.record : { replies: null, arabicCheck: true },
     holds: states.records.filter((r) => r.record.restricted)
       .map((r) => r.record.platform) };
 }
 
-async function judge(ports: Ports, x: PostToRelease,
-  f: Awaited<ReturnType<typeof factsOf>>) {
+type Facts = NonNullable<Awaited<ReturnType<typeof factsOf>>>;
+
+async function judge(ports: Ports, x: PostToRelease, f: Facts) {
   const attention = await marketingAttentionHoldOf(ports.store, x.client,
     { type: "calendar-slot", id: x.piece });
   return marketingDecideAction({ action: CLASS, agent: AGENT,
@@ -99,13 +104,25 @@ type Flag = { id: string; person: string };
 const cleared = (f: Flag, how: PostToRelease["how"]) =>
   how === "client-signed-in" && f.person === "client";
 
+/** The sector and platform gate over the words: a barred matter always
+ * holds; what it wants read, the client's own signed approval has read. */
+async function policy(e: JobEnv, x: PostToRelease, today: string) {
+  const v = await marketingPolicyDoor(e.host.ports.store, x.client, x.words,
+    today);
+  if (v.kind === "barred") return ["policy-barred"];
+  return v.kind === "person" && x.how !== "client-signed-in"
+    ? ["policy-person"] : [];
+}
+
 /** Why the post is held, or nothing when it may be sent. */
 export async function postHolds(e: JobEnv, x: PostToRelease):
   Promise<string[]> {
   const f = await factsOf(e.host.ports, x.client);
+  if (!f) return ["no-switch"];
   const d = await judge(e.host.ports, x, f);
   const why = [
     ...(f.level.why?.reason === "paused" ? ["client-paused"] : []),
+    ...await policy(e, x, f.today),
     ...(!d.ok && !answered(d) ? [`release-${d.code}`] : []),
     ...(await flagsOf(e, x)).filter((f) => !cleared(f, x.how))
       .map((f) => `flagged-${f.id}`)];

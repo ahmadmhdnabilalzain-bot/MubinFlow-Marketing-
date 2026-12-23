@@ -7,8 +7,9 @@ import {
 } from "@payroll/marketing-connect-zernio";
 import type { ServiceRecords } from "./records";
 import {
-  POSTS, tell, type ContentPiece, type PostResult, type Run,
+  HOUR, POSTS, tell, type ContentPiece, type PostResult, type Run,
 } from "./schedule-core";
+import { fileMatter } from "./schedule-post-matter";
 import * as say from "./schedule-order-texts";
 
 export const ASKS = "tiktok-post-ask";
@@ -17,20 +18,30 @@ export const CHOICES = "tiktok-post-choice";
 /** One post that needs, or has, the client's choices. */
 export type TiktokAsk = { client: string; order: string; piece: string;
   accountId: string; username: string; caption: string; video: boolean;
-  publishAt: string; allowed: { levels: string[]; comment: boolean;
+  publishAt: string;
+  /** The piece as it was asked about: a revised one is asked afresh. */
+  hash: string; askedAt: string; allowed: { levels: string[]; comment: boolean;
     duet: boolean; stitch: boolean } };
-export type SavedChoice = TiktokChoice & { by: string; at: string };
+export type SavedChoice = TiktokChoice & { by: string; at: string;
+  /** The account no longer offers it. */
+  stale?: boolean };
 
 const keyOf = (client: string, order: string, piece: string) =>
   `${client}/${order}/${piece}`;
 
-export const choiceOf = (records: ServiceRecords, client: string,
-  order: string, piece: string) => records.get<SavedChoice>(CHOICES,
-  keyOf(client, order, piece));
+const choiceKey = (client: string, order: string, piece: string,
+  hash: string) => `${keyOf(client, order, piece)}/${hash}`;
+
+export async function choiceOf(records: ServiceRecords, client: string,
+  order: string, piece: string, hash: string) {
+  const c = await records.get<SavedChoice>(CHOICES,
+    choiceKey(client, order, piece, hash));
+  return c && !c.stale ? c : undefined;
+}
 
 const sent = async (records: ServiceRecords, a: TiktokAsk) =>
   (await records.get<PostResult>(POSTS, keyOf(a.client, a.order, a.piece)))
-    ?.state === "posted";
+    ?.state.match(/^(posted|partial)$/) != null;
 
 /** The client's posts still to go out, soonest first, each with its
  * choice once saved. */
@@ -43,7 +54,8 @@ export async function waitingPosts(records: ServiceRecords, client: string,
   const open: TiktokAsk[] = [];
   for (const a of ahead) if (!await sent(records, a)) open.push(a);
   return Promise.all(open.map(async (a) => {
-    const choice = await choiceOf(records, client, a.order, a.piece);
+    const choice = await choiceOf(records, client, a.order, a.piece,
+      a.hash);
     return { ...a, ...(choice ? { choice } : {}) };
   }));
 }
@@ -62,7 +74,8 @@ export async function saveChoice(records: ServiceRecords, client: string,
   if (why) return { ok: false, why };
   const off = (x: "comment" | "duet" | "stitch") =>
     c[x] === true && ask.allowed[x];
-  await records.put(CHOICES, key, { who: c.who, comment: off("comment"),
+  await records.put(CHOICES, choiceKey(client, order, piece, ask.hash), {
+    who: c.who, comment: off("comment"),
     duet: off("duet"), stitch: off("stitch"), commercial: c.commercial,
     consent: true, by, at } satisfies SavedChoice);
   return { ok: true };
@@ -77,6 +90,27 @@ async function allowedOf(r: Run, accountId: string, video: boolean) {
     stitch: video && (i?.stitch ?? true) };
 }
 
+/** The account refused a saved choice: what it allows is read again and
+ * the client is asked afresh. Left as it is while that cannot be read. */
+export async function choiceRefused(e: Run["e"], p: Run["p"], x: {
+  client: string; order: string; piece: string; hash: string;
+  accountId: string }): Promise<void> {
+  const key = keyOf(x.client, x.order, x.piece);
+  const ask = await e.records.get<TiktokAsk>(ASKS, key);
+  const i = await p.zernio.tiktokInfo(x.accountId).catch(() => null);
+  const c = await choiceOf(e.records, x.client, x.order, x.piece, x.hash);
+  if (!ask || !i || !c || !tiktokChoiceFault(c, i.privacyLevels)) return;
+  await e.records.put(ASKS, key, { ...ask, allowed: {
+    levels: i.privacyLevels, comment: i.comment,
+    duet: ask.video && i.duet, stitch: ask.video && i.stitch } });
+  await e.records.put(CHOICES, choiceKey(x.client, x.order, x.piece,
+    x.hash), { ...c, stale: true });
+}
+
+const ANSWER_MS = 48 * HOUR;
+
+/** Keeps the post put to the client; true when it is put for the first
+ * time, or afresh after a revision. */
 async function ask(r: Run, x: ContentPiece) {
   const { accountId, publishAt } = r.s.planned[x.id]!;
   const video = x.media?.[0]?.contentType.startsWith("video/") ?? false;
@@ -84,27 +118,41 @@ async function ask(r: Run, x: ContentPiece) {
     ?.username ?? "TikTok";
   const key = keyOf(r.client, r.order, x.id);
   const had = await r.e.records.get<TiktokAsk>(ASKS, key);
-  await r.e.records.put(ASKS, key, {
-    client: r.client, order: r.order, piece: x.id, accountId, username,
-    caption: x.caption, video, publishAt,
-    allowed: had?.accountId === accountId ? had.allowed
+  const same = had?.hash === x.fingerprint && had.accountId === accountId;
+  const askedAt = same ? had.askedAt : r.at;
+  await r.e.records.put(ASKS, key, { client: r.client, order: r.order,
+    piece: x.id, accountId, username, caption: x.caption, video, publishAt,
+    hash: x.fingerprint, askedAt, allowed: same ? had.allowed
       : await allowedOf(r, accountId, video) } satisfies TiktokAsk);
-  await tell(r, `tiktok-ask/${accountId}`, say.tiktokChoices(username));
+  if (Date.parse(r.at) - Date.parse(askedAt) >= ANSWER_MS) {
+    await fileMatter(r.e, r.client, r.order, x.id,
+      "tiktok: the client has not chosen after 48 hours", r.at);
+  }
+  return same ? null : { accountId, username, mark: `${x.id}:${
+    x.fingerprint}` };
 }
 
 /** The pieces that may be queued; a TikTok one with no choice is put to
- * the client and held until they have chosen. */
+ * the client and held until they have chosen. One message for each batch
+ * of new posts on an account. */
 export async function askTiktok(r: Run, ready: ContentPiece[]):
   Promise<ContentPiece[]> {
   const out: ContentPiece[] = [];
+  const fresh: NonNullable<Awaited<ReturnType<typeof ask>>>[] = [];
   for (const x of ready) {
-    if (x.platform !== "tiktok"
-      || await choiceOf(r.e.records, r.client, r.order, x.id)) {
+    if (x.platform !== "tiktok" || await choiceOf(r.e.records, r.client,
+      r.order, x.id, x.fingerprint)) {
       out.push(x);
       continue;
     }
     r.s.held[x.id] = ["tiktok-choices-missing"];
-    await ask(r, x);
+    const n = await ask(r, x);
+    if (n) fresh.push(n);
+  }
+  for (const id of new Set(fresh.map((n) => n.accountId))) {
+    const mine = fresh.filter((n) => n.accountId === id);
+    await tell(r, `tiktok-ask/${id}/${mine.map((n) => n.mark).join("+")}`,
+      say.tiktokChoices(mine[0]!.username));
   }
   return out;
 }

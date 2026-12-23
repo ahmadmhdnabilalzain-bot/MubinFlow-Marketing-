@@ -307,7 +307,8 @@ describe("every platform the rivals list, on the client's own accounts",
         const r = rig({ accounts, pieces, cfg: { platforms:
           NAMES.map(([m]) => m), campaign: false } });
         for (const x of pieces.filter((y) => y.platform === "tiktok")) {
-          await r.records.put(CHOICES, `demo-bakery/o1/${x.id}`, CHOICE);
+          await r.records.put(CHOICES,
+            `demo-bakery/o1/${x.id}/${x.fingerprint}`, CHOICE);
         }
         await r.tick(NOW);
         expect(await r.drain(NOW)).toEqual(NAMES.map(() => "posted"));

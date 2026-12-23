@@ -64,10 +64,12 @@ function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
       since: NOW, pieces: o.pieces ?? [piece("a", { status: "approved",
         approvedBy: "client" })] } as unknown as SocialRecord);
     // the client's own TikTok choices, saved for each post
-    for (const x of (o.pieces ?? []) as { id: string; platform?: string }[]) {
-      if (x.platform === "tiktok") await records.put(CHOICES,
-        `demo-bakery/o1/${x.id}`, CHOICE);
-    }
+    const tt = ((o.pieces ?? []) as { id: string; platform?: string }[])
+      .filter((x) => x.platform === "tiktok");
+    if (!tt.length) return;
+    const shown = await (await schedulePorts(d)).content("demo-bakery", "o1");
+    for (const x of tt) await records.put(CHOICES, `demo-bakery/o1/${x.id}/${
+      shown.find((c) => c.id === x.id)!.fingerprint}`, CHOICE);
   };
   return { d, records, fake, seen, queue, seed };
 }

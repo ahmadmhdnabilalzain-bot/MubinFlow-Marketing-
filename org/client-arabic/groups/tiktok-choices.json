@@ -91,6 +91,11 @@
     ],
     "failed-no-post": [
       "That post is no longer waiting."
+    ],
+    "partly": [
+      "Only part of your post \"{id}\" went out. ",
+      "Published: {went}. Not published: {missed}. ",
+      "We are looking into it."
     ]
   },
   "ar": {
@@ -184,6 +189,10 @@
     ],
     "failed-no-post": [
       "لم يعد هذا المنشور في الانتظار."
+    ],
+    "partly": [
+      "لم يُنشر من منشوركم \"{id}\" إلا جزء. نُشر: ",
+      "{went}. لم يُنشر: {missed}. نحن نعالج الأمر."
     ]
   }
 }

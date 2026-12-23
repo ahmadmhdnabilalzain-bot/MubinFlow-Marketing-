@@ -65,12 +65,12 @@ describe("a TikTok post with no choice yet", () => {
     await save(r, "s1");
     await r.tick("2026-12-21T06:20:00.000Z");
     const unit = r.queue[0]!.payload as never;
-    await r.records.put("tiktok-post-choice", `${C}/o1/s1`,
+    await r.records.put("tiktok-post-choice", `${C}/o1/s1/f1`,
       undefined as never);
     await expect(runPostUnit(r.e, r.ports, C, "o1", unit, AT))
       .rejects.toThrow(/post refused: tiktok-choices-missing/);
     expect((await r.records.get<PostResult>(POSTS, `${C}/o1/s1`))?.state)
-      .toBe("failed");
+      .toBe("held");
     expect(sent(r)).toEqual([]);
   });
 });

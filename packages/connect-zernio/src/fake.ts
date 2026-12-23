@@ -28,6 +28,12 @@ export type FakeZernio = { http: Http;
     auth: string | undefined }>;
   /** A day on: Zernio no longer knows the posts' idempotency keys. */
   expireKeys: () => void;
+  /** The next post goes out as a feed post only: its story fails. */
+  partialNext: () => void;
+  /** The next post is made and its answer lost on the way. */
+  loseNext: () => void;
+  /** What the accounts' publishing limits answer from now on. */
+  creator: (info: Record<string, unknown>) => void;
   /** The next calls to `path` answer with these statuses. */
   failNext: (path: string, statuses: number[]) => void };
 
@@ -45,7 +51,9 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const accountRows = new Map<string, Record<string, unknown>[]>();
   const profiles = new Map<string, string>();
   const uploads: FakeZernio["uploads"] = new Map();
-  const tiktokInfo = { platform: "tiktok", canPostMore: true,
+  const next = { partial: false, lose: false };
+  let tiktokInfo: Record<string, unknown> = { platform: "tiktok",
+    canPostMore: true,
     privacyLevels: [{ value: "PUBLIC_TO_EVERYONE", label: "Everyone" },
       { value: "SELF_ONLY", label: "Only me" }],
     postingLimits: { interactionSettings: { allow_comment: {
@@ -109,9 +117,19 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
           "unknown_field", message: bad.join(), retryable: false } } };
       }
       if (posts.has(key)) return { status: 200, body: posts.get(key) };
-      posts.set(key, { id, status: "scheduled",
-        externalId: body?.externalId ?? null });
-      return { status: 201, body: posts.get(key) };
+      const part = next.partial;
+      next.partial = false;
+      const platforms = ((body?.platforms ?? []) as { platform: string;
+        platformOptions?: { contentType?: string } }[]).map((d) => ({
+        ...d, status: part && d.platformOptions?.contentType === "story"
+          ? "failed" : "published" }));
+      posts.set(key, { id, status: part ? "partial" : "scheduled",
+        externalId: body?.externalId ?? null, platforms });
+      if (next.lose) {
+        next.lose = false;
+        throw new Error("the connection dropped");
+      }
+      return { status: part ? 207 : 201, body: posts.get(key) };
     }
     if (path === "/metrics/accounts") {
       const t = totals.get(u.searchParams.get("fromDate") ?? "");
@@ -200,7 +218,11 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
       posts.set(`gone:${posts.size}:${k}`, v);
     }
   };
-  return { http, calls, expireKeys, posts, campaigns, totals, uploads, insights,
+  return { http, calls, expireKeys,
+    partialNext: () => { next.partial = true; },
+    loseNext: () => { next.lose = true; },
+    creator: (info) => { tiktokInfo = info; }, posts, campaigns, totals,
+      uploads, insights,
     bestTime, currency, accountRows, adAccountList,
     failNext: (p, s) => { fails.set(p, s); } };
 }

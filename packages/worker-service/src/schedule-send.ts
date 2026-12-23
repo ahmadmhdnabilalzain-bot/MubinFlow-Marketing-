@@ -12,8 +12,12 @@ import {
 import type { JobEnv } from "./jobs";
 import { attach, tiktokReady, type Uploaded } from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
-import { choiceOf } from "./schedule-post-tiktok";
-import { alreadySent, externalIdOf, sendOnce } from "./schedule-post-once";
+import { choiceOf, choiceRefused } from "./schedule-post-tiktok";
+import { fileMatter } from "./schedule-post-matter";
+import { heldWhy } from "./schedule-post-holds";
+import {
+  alreadySent, externalIdOf, sendOnce, type Went,
+} from "./schedule-post-once";
 import * as say from "./schedule-order-texts";
 
 /** What the queue's post handler found, taken into the order's state.
@@ -25,29 +29,32 @@ export async function syncPosts(r: Run): Promise<void> {
     const got = await r.e.records.get<PostResult>(POSTS, postKey(r, id));
     // an earlier try's answer is not this one's
     if (!got || (got.attempt ?? 0) < (r.s.attempts[id] ?? 0)) continue;
-    if (got.state === "posted") sent.postId = got.postId ?? id;
-    else {
-      delete r.s.sent[id];
-      r.s.attempts[id] = (r.s.attempts[id] ?? 0) + 1;
-      r.s.held[id] = got.reasons ?? ["refused"];
-      await tell(r, `held/${id}/${r.s.attempts[id]}`, say.held(id,
-        heldWhy(r.s.held[id]!)));
-    }
+    if (got.state === "posted" || got.state === "partial") {
+      sent.postId = got.postId ?? id;
+      if (got.state === "partial") r.s.held[id] = ["partial"];
+    } else await notSent(r, id, got);
   }
 }
 
-const heldWhy = (why: string[]) => why.includes("send-failed")
-  ? "we could not send it yet"
-  : why.includes("tiktok-choices-missing")
-    ? "your TikTok choices for it are missing"
-    : "it did not pass our checks";
+async function notSent(r: Run, id: string, got: PostResult) {
+  delete r.s.sent[id];
+  r.s.attempts[id] = (r.s.attempts[id] ?? 0) + 1;
+  const why = got.reasons ?? ["refused"];
+  r.s.held[id] = why;
+  const held = got.state === "held";
+  if (held) (r.s.freed ??= {})[id] = (r.s.freed[id] ?? 0) + 1;
+  await tell(r, `held/${id}/${held ? why.join("-") : r.s.attempts[id]}`,
+    say.held(id, heldWhy(why)));
+}
 
-/** A post that went out: its record, the store's and the client's. */
-async function recorded(e: JobEnv, p: SchedulePorts, client: string,
-  order: string, body: PostPayload, at: string, id: string | undefined,
+/** A post that went out, whole or in part: its record, the store's, and
+ * what the client and the team are told. */
+export async function recorded(e: JobEnv, p: SchedulePorts, client: string,
+  order: string, body: PostPayload, at: string, went: Went,
   uploads?: Uploaded[]): Promise<"posted"> {
-  await e.records.put(POSTS, postKey({ client, order },
-    body.piece), { state: "posted", at, attempt: body.attempt,
+  const { id, parts } = went;
+  await e.records.put(POSTS, postKey({ client, order }, body.piece), {
+    state: parts ? "partial" : "posted", at, attempt: body.attempt,
     ...(uploads ? { uploads } : {}),
     ...(id ? { postId: id } : {}) } satisfies PostResult);
   const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
@@ -58,7 +65,17 @@ async function recorded(e: JobEnv, p: SchedulePorts, client: string,
     publishAt: when, caption: x?.caption ?? body.caption,
     files: (x?.media ?? []).map((f) => f.name), at });
   const r = { e, p, client, order, at, s } as unknown as Run;
-  await tell(r, `posted/${body.piece}`, say.posted(body.piece, gulf(when)));
+  if (!parts) {
+    await tell(r, `posted/${body.piece}`,
+      say.posted(body.piece, gulf(when)));
+    return "posted";
+  }
+  const named = (ok: boolean) => parts.filter((y) => y.went === ok)
+    .map((y) => y.name).join(", ") || "-";
+  await fileMatter(e, client, order, body.piece,
+    `partial: not published: ${named(false)}`, at);
+  await tell(r, `partly/${body.piece}`,
+    say.partly(body.piece, named(true), named(false)));
   return "posted";
 }
 
@@ -73,8 +90,11 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   const put = (v: PostResult) => e.records.put(POSTS, key,
     { ...v, attempt: body.attempt });
   const externalId = externalIdOf(client, order, body);
-  const refuse = async (reasons: string[]): Promise<never> => {
-    await put({ state: "failed", at, reasons });
+  const refuse = async (reasons: string[],
+    state: "failed" | "held" = "failed"): Promise<never> => {
+    await put({ state, at, reasons });
+    if (state === "held") await fileMatter(e, client, order, body.piece,
+      reasons.join(", "), at);
     throw new Error(`post refused: ${reasons.join(", ")}`);
   };
   // a send whose answer was lost is taken in first: what went out is
@@ -96,7 +116,7 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   const holds = await postHolds(e, { client, order, piece: body.piece,
     platform: body.platform, words: x.caption, fingerprint: x.fingerprint,
     how: s.approvals[body.piece]!.how, at });
-  if (holds.length) return refuse(holds);
+  if (holds.length) return refuse(holds, "held");
   const m = await attach(e.records, p.zernio, client, x.media ?? []);
   const base = { content: x.caption, idempotencyKey:
     `${client}:${body.piece}:${body.accountId}`, platforms: [{ platform:
@@ -120,15 +140,20 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
         === true;
     };
     const t = await tiktokReady(p.zernio, body.accountId,
-      await choiceOf(e.records, client, order, body.piece), dry);
-    if ("refused" in t) return refuse([t.refused]);
+      await choiceOf(e.records, client, order, body.piece, x.fingerprint),
+      dry);
+    if (t && "refused" in t) {
+      if (t.refused === "tiktok-dry-run") return refuse([t.refused]);
+      if (t.refused === "tiktok-settings") await choiceRefused(e, p,
+        { client, order, piece: body.piece, hash: x.fingerprint,
+          accountId: body.accountId });
+      return refuse([t.refused], "held");
+    }
     settings = t.settings;
   }
   const sent = await sendOnce(e, p, { ...base,
     ...(settings ? { tiktokSettings: settings } : {}),
     externalId }, at);
-  if (typeof sent !== "string" && sent !== undefined) {
-    return refuse([`zernio-${sent.refused}`]);
-  }
+  if ("refused" in sent) return refuse([`zernio-${sent.refused}`]);
   return recorded(e, p, client, order, body, at, sent, m.uploads);
 }

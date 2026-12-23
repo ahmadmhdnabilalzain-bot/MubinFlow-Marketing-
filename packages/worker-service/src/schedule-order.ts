@@ -24,6 +24,7 @@ import {
 } from "./schedule-core";
 import { syncPosts } from "./schedule-send";
 import { askTiktok } from "./schedule-post-tiktok";
+import { heldBeforeQueue } from "./schedule-post-holds";
 import * as say from "./schedule-order-texts";
 
 export * from "./schedule-core";
@@ -130,7 +131,7 @@ async function approve(r: Run): Promise<"next" | "wait"> {
 }
 
 const spent = (s: ScheduleState, id: string) =>
-  (s.attempts[id] ?? 0) >= MAX_TRIES;
+  (s.attempts[id] ?? 0) - (s.freed?.[id] ?? 0) >= MAX_TRIES;
 
 /** Clears each approved piece through the gate, then puts one unit in
  * the queue for it; a piece held waits, with its reasons. */
@@ -155,6 +156,7 @@ async function post(r: Run): Promise<"next" | "wait"> {
         say.held(piece.id, "it did not pass our checks"));
       continue;
     }
+    if (await heldBeforeQueue(r, piece)) continue;
     delete r.s.held[piece.id];
     const pl = r.s.planned[piece.id]!;
     await r.p.enqueue(postUnitOf(r.client, { piece: piece.id, platform:

@@ -63,11 +63,14 @@ Promise<number> {
     + `finished_ms = case when lease_losses < $2 then null else $1 end, `
     + `last_cause = 'lease-lost', untold_cause = case when lease_losses `
     + `< $2 then null else 'lease-lost' end where state = 'running' `
-    + `and lease_until_ms < $1 returning ${COLS}), untold as (select `
-    + `${COLS} from queue_units where untold_cause is not null and `
-    + `finished_ms < $3 order by seq limit 20) select true lapsed, * from `
-    + `lapsed union all select false, * from untold`,
-  [now, retries, now - leaseMs]);
+    + `and lease_until_ms < $1 returning ${COLS}), untold as (update `
+    + `queue_units set untold_tries = untold_tries + 1, untold_next_ms = `
+    + `$1::float8 + $3::float8 * power(2, least(untold_tries, 8)) where `
+    + `id in (select id from queue_units where state = 'failed' and `
+    + `untold_cause is not null and coalesce(untold_next_ms, finished_ms + `
+    + `$3::float8) <= $1::float8 order by seq limit 20) returning ${COLS}) `
+    + `select true lapsed, * from lapsed union all select false, * from `
+    + `untold`, [now, retries, leaseMs]);
   failed.push(...r.rows.map(unitOf).filter((u) => u.state === "failed"));
   return r.rows.filter((x) => x.lapsed).length;
 }
