@@ -49,3 +49,23 @@ const looksReal = looksRealDoor({ age: async () => ({ youngest: 40 }),
   judge: async () => ({ believed: false, change: 'skin like wax' }) });
 say('4zj: a real film file, a stand-in judge saying no',
   await shotsLookMade([{ id: 's1', file, seconds: 3 }], { looksReal }));
+
+// the same film twice: the judge refuses s1 once
+const { makeGenFilm } = await import('../../tools/lib/social-genfilm.mjs');
+const { fakePorts } = await import('../../tools/lib/genfilm-fakes.mjs');
+const film = { shots: [{ scene: 'a baker lifts a tray', seconds: 3 },
+  { scene: 'a tray of loaves', seconds: 3 }] };
+const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'live-film-'));
+for (const [n, no] of [[1, 's1'], [2, '']]) {
+  const bought = [];
+  const got = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),
+    id: 'p1', dir: kept, d: { ...fakePorts([]),
+      shot: async (a) => { bought.push(`${a.shot}: ${a.prompt}`);
+        return { bytes: Buffer.from(`mp4 ${a.shot} run ${n}`) }; },
+      lastFrame: async (f, out) => fs.writeFileSync(out, fs.readFileSync(f)),
+      looksReal: async (f) => (no && f.endsWith(`-${no}.mp4`)
+        ? { believed: false, change: 'pores and uneven skin tone' }
+        : { believed: true }) } });
+  say(`4zj: run ${n} of one film`, `${got.error ?? 'film made'}\nbought: ${
+    bought.join('\n  ')}`);
+}

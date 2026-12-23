@@ -33,7 +33,7 @@ import { promptTrace } from './plan-prompt.mjs';
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm({ w, plate, id, dir, d: doors, files }) {
   // what was paid for is taken up again, never bought twice
-  const d = paidOnce(doors, dir);
+  const d = paidOnce(doors, dir, id);
   if (isRestyle(w.film)) return restyleFilm({ film: w.film, files, plate,
     id, dir, d });
   const ex = await expandFilm(w.film);
@@ -116,7 +116,9 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
   for (const s of plan.shots) {
     const secs = s.spoken ? fitSeconds(voice.seconds, film.dub
       ? Math.max(s.seconds, DUB_MIN) : s.seconds) : s.seconds;
-    const one = { ...s, seconds: secs };
+    // the judge's reason goes with the next ask for a refused shot
+    const one = { ...s, seconds: secs,
+      scene: `${s.scene}${d.refusals.note(s.id, s.scene)}` };
     let got = await makeShot({ s: one, film, start, speaker, voice,
       guest, plate, prev, d });
     const file = at(dir, `${id}-${s.id}.mp4`);
@@ -135,6 +137,7 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
     start = fs.readFileSync(last);
     made.push({ id: s.id, spoken: s.spoken, start: s.start, fn: s.fn,
       look: s.look, with: s.with, end: s.end, extends: s.extends,
+      scene: s.scene,
       ...(ext ? { holdsSource: ext.holdsSource } : {}), seconds: secs,
       file, costUsd: got.costUsd ?? 0, prompt: got.trace?.prompt,
       ...(took ? { takes: took.takes, takeFiles: took.files } : {}) });

@@ -46,13 +46,22 @@ export function filmJudges({ job, dir }) {
     } };
 }
 
-/** '' when every shot passes, else why the film is stopped. */
+/** '' when every shot passes, else why the film is stopped. Every shot
+ * is looked at, and the store is told which were refused. A refused
+ * extension that holds its source takes the source shot with it. */
 export async function shotsLookMade(made, d) {
   if (!d.looksReal) return '';
-  for (const s of made.filter((m) => !m.absorbed)) {
+  const ok = [], no = [], why = [];
+  for (const [i, s] of made.entries()) {
+    if (s.absorbed || d.refusals?.passed(s.file)) continue;
     const v = await d.looksReal(s.file, s.seconds);
-    if (!v.believed) return `shot ${s.id} looks made: ${v.change ?? ''}`
-      + ' (LEDGER 4zj), so the film is not shown';
+    if (v.believed) { ok.push(s); continue; }
+    const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
+    no.push(...also.map((x) => ({ id: x.id, scene: x.scene,
+      why: v.change ?? '' })));
+    why.push(`shot ${s.id} looks made: ${v.change ?? ''}`);
   }
-  return '';
+  d.refusals?.judged({ ok, no });
+  return why.length ? `${why.join('; ')} (LEDGER 4zj), so the film is not `
+    + 'shown' : '';
 }

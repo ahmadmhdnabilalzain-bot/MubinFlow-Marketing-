@@ -1029,6 +1029,7 @@
    "tools/people-bar.test.mjs",
    "tools/people-picture.test.mjs",
    "tools/social-genfilm-people.test.mjs",
+   "tools/social-genfilm-refused.test.mjs",
    "docs/verification/round2-ledger.txt"
   ],
   "why": "pictures and film shots judged to the bar; judge not run live"

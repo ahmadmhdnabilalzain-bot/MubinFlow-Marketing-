@@ -28795,7 +28795,8 @@
    "evidence": [
     "tools/people-bar.test.mjs",
     "tools/people-picture.test.mjs",
-    "tools/social-genfilm-people.test.mjs"
+    "tools/social-genfilm-people.test.mjs",
+    "tools/social-genfilm-refused.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

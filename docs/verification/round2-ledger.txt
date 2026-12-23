@@ -33,3 +33,12 @@ every one is as listed; none made by an order yet
 
 ## 4zj: a real film file, a stand-in judge saying no
 shot s1 looks made: skin like wax (LEDGER 4zj), so the film is not shown
+
+## 4zj: run 1 of one film
+shot s1 looks made: pores and uneven skin tone (LEDGER 4zj), so the film is not shown
+bought: s1: a baker lifts a tray. Camera: slow push-in, about 1 metre over 3 seconds, until the subject fills the frame. Lens: 35 mm lens, natural depth. Light: soft window light. Vertical film, no text on screen.
+  s2: a tray of loaves. Camera: slow push-in, about 1 metre over 3 seconds, until the subject fills the frame. Lens: 35 mm lens, natural depth. Light: soft window light. Vertical film, no text on screen.
+
+## 4zj: run 2 of one film
+film made
+bought: s1: a baker lifts a tray. Camera: slow push-in, about 1 metre over 3 seconds, until the subject fills the frame. Lens: 35 mm lens, natural depth. Light: soft window light. pores and uneven skin tone Vertical film, no text on screen.
