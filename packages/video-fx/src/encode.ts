@@ -4,6 +4,7 @@ import {
   marketingToRgba8, type MarketingRaster,
 } from '@payroll/marketing-image-effects';
 import { VideoFxError } from './tool';
+import { ffLimit } from '../../../tools/lib/ff-limit.mjs';
 
 export interface EncodeOptions {
   width: number;
@@ -11,6 +12,8 @@ export interface EncodeOptions {
   fps: number;
   crf?: number;
   ffmpeg?: string;
+  /** The film's length where it is known; it sets the time limit. */
+  seconds?: number;
 }
 
 export class VideoEncoder {
@@ -24,7 +27,8 @@ export class VideoEncoder {
       '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${o.width}x${o.height}`,
       '-r', String(o.fps), '-i', '-', '-c:v', 'libx264',
       '-pix_fmt', 'yuv420p', '-crf', String(o.crf ?? 18),
-      '-movflags', '+faststart', file], { stdio: ['pipe', 'ignore', 'pipe'] });
+      '-movflags', '+faststart', file], { stdio: ['pipe', 'ignore', 'pipe'],
+      ...ffLimit('ffmpeg', [], o.seconds) });
     this.p.stderr?.on('data', (d) => { this.err += String(d); });
     this.p.stdin?.on('error', () => undefined);
     this.done = new Promise((res) => {

@@ -10,6 +10,7 @@ import { isLocale } from "../../i18n/config";
 import { outcomeToShow } from "../../lib/access-outcome";
 import { dateTime } from "../../lib/format";
 import type { LaunchView } from "../../server/data/mine-launch";
+import type { Typed } from "../../server/job-typed";
 import { giveHostAccess, removeHostAccess } from
   "../../app/client/job/[job]/access-actions";
 
@@ -56,14 +57,16 @@ async function Guide() {
     <p className="app-t-small">{say("endDate")}</p></>;
 }
 
-async function KeyForm({ job }: { job: string }) {
+async function KeyForm({ job, account }: { job: string;
+  account?: string | undefined }) {
   const { say, has } = await launchWords("access");
   return <form action={giveHostAccess} data-testid="access-form"
     className="mt-4 grid gap-4">
     <input type="hidden" name="job" value={job} />
     <Field id="accountId" label={say("accountId")} hint={say("accountIdHint")}>
       <Input name="accountId" dir="ltr" required autoComplete="off"
-        spellCheck={false} /></Field>
+        spellCheck={false} key={account ?? ""}
+        defaultValue={account ?? ""} /></Field>
     <Field id="token" label={say("token")} hint={say("tokenHint")}>
       <Input name="token" type="password" dir="ltr" required
         autoComplete="off" /></Field>
@@ -73,7 +76,8 @@ async function KeyForm({ job }: { job: string }) {
   </form>;
 }
 
-async function Held({ job, at }: { job: string; at: string }) {
+async function Held({ job, at, account }: { job: string; at: string;
+  account?: string | undefined }) {
   const { say, has } = await launchWords("access");
   const raw = await getLocale();
   return <><p data-testid="access-held" className={
@@ -83,7 +87,7 @@ async function Held({ job, at }: { job: string; at: string }) {
     </span></p>
   <details data-testid="access-replace" className="mt-3">
     <summary className={summary}>{say("replace")}</summary>
-    <Guide /><KeyForm job={job} /></details>
+    <Guide /><KeyForm job={job} account={account} /></details>
   <details data-testid="access-remove">
     <summary className={summary}>{say("remove")}</summary>
     <p className="app-t-body mt-1">{say("removeWarn")}</p>
@@ -93,9 +97,10 @@ async function Held({ job, at }: { job: string; at: string }) {
         {say("removeConfirm")}</Submit></form></details></>;
 }
 
-export async function HostAccess({ job, access, owner, outcome, rights }: {
-  job: string; access: LaunchView["access"]; owner: boolean;
-  outcome?: string | undefined; rights?: string | undefined }) {
+export async function HostAccess({ job, access, owner, outcome, rights,
+  typed }: { job: string; access: LaunchView["access"]; owner: boolean;
+  outcome?: string | undefined; rights?: string | undefined;
+  typed?: Typed | undefined }) {
   const { say, has } = await launchWords("access");
   const raw = await getLocale();
   const shown = outcomeToShow(outcome, access);
@@ -104,10 +109,11 @@ export async function HostAccess({ job, access, owner, outcome, rights }: {
     {shown ? <Outcome code={shown} rights={rights ?? ""} /> : null}
     {!owner ? <p className="app-t-body">{access?.held ? say("held")
       : say("ownerOnly")}</p>
-      : access?.held ? <Held job={job} at={access.at} />
+      : access?.held ? <Held job={job} at={access.at}
+        account={typed?.accountId} />
         : <>{access ? <p data-testid="access-removed"
           className="app-t-body mb-3">{say("removedOn", { date: dateTime(
             isLocale(raw) ? raw : "en", access.at) })}</p> : null}
-          <Guide /><KeyForm job={job} /></>}
+          <Guide /><KeyForm job={job} account={typed?.accountId} /></>}
   </Card>;
 }

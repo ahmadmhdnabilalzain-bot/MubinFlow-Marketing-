@@ -4,6 +4,7 @@ import {
   marketingFromRgba8, type MarketingRaster,
 } from '@payroll/marketing-image-effects';
 import { VideoFxError } from './tool';
+import { ffLimit } from '../../../tools/lib/ff-limit.mjs';
 
 export interface DecodeOptions {
   width: number;
@@ -29,7 +30,7 @@ export async function* decodeFrames(file: string, o: DecodeOptions):
   const args = ['-v', 'error', '-i', file, '-vf', vf.join(','),
     '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'];
   const p = spawn(o.ffmpeg ?? 'ffmpeg', args, {
-    stdio: ['ignore', 'pipe', 'pipe'] });
+    stdio: ['ignore', 'pipe', 'pipe'], ...ffLimit('ffmpeg', args) });
   let err = '';
   p.stderr.on('data', (d) => { err += String(d); });
   // A program that cannot start is an error to report, not a crash.

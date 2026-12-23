@@ -69,7 +69,7 @@ describe("confirmation and links", () => {
     if (!a.ok) throw new Error("setup");
     const r = await svc.change(a.booking.token, MON + 30 * MIN_MS);
     expect(r).toMatchObject({ ok: false, code: "clash" });
-    expect(svc.lookup(a.booking.token)?.start).toBe(MON);
+    expect((await svc.lookup(a.booking.token))?.start).toBe(MON);
   });
 
   it("states no price anywhere", async () => {

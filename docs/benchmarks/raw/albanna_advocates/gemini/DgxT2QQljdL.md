@@ -39,7 +39,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Phone '+971 54 445 2993' and
+**ending_and_call_to_action**: Phone '[phone]' and
   'www.albannaadvocates.com'
 
 **what_it_does**: Explains UAE inheritance distribution with or without a Will

@@ -11,7 +11,8 @@ import type { Fault } from "./fault-types";
 import {
   readStatus, settleJob, submitOnce, type QueueJoin,
 } from "./job-join";
-import type { CallContext, Failure, HttpResponse } from "./types";
+import type { CallContext, Failure, HttpResponse, Meter }
+  from "./types";
 
 /** What a queue service is, as data and two small readers. */
 export type QueueSpec = {
@@ -35,6 +36,8 @@ export type QueueSpec = {
   /** The response header that reports billable units, if any. */
   unitsHeader?: string;
   pollMs: number;
+  /** What the usage log cannot read from the submit; never sent. */
+  meter?: Meter;
 };
 
 export type Queued = { bytes: Uint8Array; units?: string; id: string;
@@ -56,7 +59,8 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
 Promise<{ ok: true; got: Queued } | Failure> {
   const auth = { authorization: `Key ${c.key}` };
   const put = await submitOnce(c, { method: "POST", url: s.submitUrl,
-    headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body) },
+    headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body),
+    ...(s.meter ? { meter: s.meter } : {}) },
   join);
   if (!put.ok) return submitFailed(name, c.key, put.fault);
   const sub = put.response;

@@ -45,7 +45,7 @@ not be told. Links point to the public post; nothing is copied.
   (00:17-00:18), and light-leak flashes.
 - motion graphics and onscreen type: Bold Latin sans-serif type (white, black,
   yellow) with 3D perspective and kinetic pops; no Arabic; ending gold 'MO
-  MELISSA ORTA' and silver 'MARZUCCO REAL ESTATE' logos (00:29-00:31).
+  [Realtor]' and silver 'MARZUCCO REAL ESTATE' logos (00:29-00:31).
 - captions on screen: Burned-in English kinetic subtitles/lyrics throughout
   (00:00-00:27), word-by-word timing in white, black, and yellow.
 - music: Mid-tempo commercial hip-hop track; cuts, flashes, and text pops land
@@ -57,7 +57,7 @@ not be told. Links point to the public post; nothing is copied.
   speech (00:12-00:27) and rises at 00:27.
 - cuts per 10 seconds: 4
 - ending and call to action: Verbal CTA 'Let's lock you in' (00:26-00:27)
-  followed by aerial shot with 'MO MELISSA ORTA' and 'MARZUCCO REAL ESTATE'
+  followed by aerial shot with 'MO [Realtor]' and 'MARZUCCO REAL ESTATE'
   logos (00:29-00:31).
 - real filming or real product needed: Real realtor likeness/voice, actual
   Lehigh Acres listed properties, and real brokerage logos.
@@ -73,7 +73,7 @@ not be told. Links point to the public post; nothing is copied.
   s
 - summary: A 36-second vertical real estate tour showcasing a modern white-
   and-black home in Lehigh Acres, Florida, priced under $430k, hosted by
-  realtor Melissa Orta.
+  realtor [Realtor].
 - format and length: Vertical 9:16, 36 seconds (00:00–00:36).
 - hook first 2s: 00:00–00:02: Wide exterior shot of the house with 3D-tracked
   text 'IN NAPLES' on the driveway and '$1,000,000' above the roof as the
@@ -93,7 +93,7 @@ not be told. Links point to the public post; nothing is copied.
   and vibrant greens.
 - texture: Sharp, clean digital footage with minimal grain; 3D-tracked CGI
   text overlays.
-- people as ai characters: One female realtor (Melissa Orta) in a black
+- people as ai characters: One female realtor ([Realtor]) in a black
   sleeveless mini dress and black heels, dark long hair. Speaks on camera
   (00:00–00:04, 00:18–00:22, 00:29–00:33) and poses (00:27–00:29). AI would
   need to maintain facial consistency, lip-sync, natural walking gait, and
@@ -110,7 +110,7 @@ not be told. Links point to the public post; nothing is copied.
 - motion graphics and onscreen type: Bold sans-serif and serif Latin fonts.
   3D-tracked 'IN NAPLES', '$1,000,000' (00:00–00:01), 'ACCENT WALL' (00:11),
   'LEE BLVD' with 'Your Home' arrow (00:27). Ending logos: glowing gold 'MO
-  MELISSA ORTA' and 'MARZUCCO REAL ESTATE' (00:34–00:36).
+  [Realtor]' and 'MARZUCCO REAL ESTATE' (00:34–00:36).
 - captions on screen: Burned-in English captions throughout (00:00–00:33),
   mixing serif and bold sans-serif styles with pop-in and blur animations.
 - music: Upbeat synth-pop track with male vocals ('The morning light is
@@ -123,7 +123,7 @@ not be told. Links point to the public post; nothing is copied.
   pops; voice sits clearly above the music.
 - cuts per 10 seconds: 6
 - ending and call to action: 00:32–00:36: Realtor says 'Message me before it's
-  gone,' followed by rear exterior shot with 'MO MELISSA ORTA' and 'MARZUCCO
+  gone,' followed by rear exterior shot with 'MO [Realtor]' and 'MARZUCCO
   REAL ESTATE' logos.
 - real filming or real product needed: Actual property footage and the real
   estate agent's likeness are required for an authentic listing.

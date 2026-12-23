@@ -39,7 +39,7 @@ Usage: 4485 in, 1042 out, 1331 thought tokens
   flashes, and subtle speed ramps.
 - motion_graphics_and_onscreen_type: Large stylized Latin serif words ('this',
   'build', 'Bored', 'Answer', 'Somewhere', 'Lehigh'); iOS-style notification
-  pop-up at 00:26; gold 'MO MELISSA ORTA' logo and white 'MARZUCCO REAL
+  pop-up at 00:26; gold 'MO [Realtor]' logo and white 'MARZUCCO REAL
   ESTATE' logo at 00:27-00:30.
 - captions_on_screen: Burned-in white sans-serif subtitles, centered, timed to
   speech in English (00:00-00:27).

@@ -29,7 +29,8 @@ test('another headline is refused', () => {
 
 test('the guard holds the Arabic home headline to it', () => {
   const file = 'jobs/mubinflow-ae-site/order.json';
-  if (!fs.existsSync(file)) return;
+  // the order is in the repository: a missing one is a failure, not a pass
+  assert.ok(fs.existsSync(file), file);
   const doc = JSON.parse(fs.readFileSync(
     'lab/w-site-docs/samples/website-copy.json', 'utf8'));
   const home = doc.body.pages.find((p) => p.path === '/');

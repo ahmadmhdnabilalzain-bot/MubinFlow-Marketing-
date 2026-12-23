@@ -27,7 +27,7 @@ Caption line: "⚖️ هل تواجه قضية جنائية في الإمارا�
   the background.
 - Transitions: not visible
 - Effects: Background blur and a white gradient overlay on the right for text.
-- Motion graphics, type: Static graphics: 'IBRAHIM AL BANNA', 'محامٍ متخصص في
+- Motion graphics, type: Static graphics: '[Lawyer B]', 'محامٍ متخصص في
   القضايا الجنائية في الإمارات', three red icon bullets, red CTA button, dark
   bottom contact bar.
 - On-screen captions: not visible
@@ -37,7 +37,7 @@ Caption line: "⚖️ هل تواجه قضية جنائية في الإمارا�
 - Edit pace: not visible
 - Ending, CTA: Red button: 'احصل على استشارة قانونية الآن', plus phone, website,
   and Dubai location.
-- What it does: Promotes criminal law services by Ibrahim Al Banna Advocates in
+- What it does: Promotes criminal law services by [Lawyer B] Advocates in
   the UAE.
 - Real product or venue: Office space, desk, book, and traditional Emirati
   attire.
@@ -77,7 +77,7 @@ Caption line: "⚖️ IS YOUR BUSINESS PARTNER HIDING COMPANY FINANCES AND WITH"
 - Edit pace: Not visible.
 - Ending, CTA: "GET LEGAL SUPPORT FROM EXPERIENCED LAWYERS" with phone, website,
   and Dubai location.
-- What it does: Promotes legal services by Ibrahim Al Banna Advocates for
+- What it does: Promotes legal services by [Lawyer B] Advocates for
   business partners facing withheld profits.
 - Real product or venue: No physical product; a Dubai office backdrop or
   stock/AI-generated office scene suffices.
@@ -114,7 +114,7 @@ Caption line: "⚖️ هل لديك شيك مرتجع في الإمارات؟ ل
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Bottom bar with phone/WhatsApp (+971 54 445 2993), website
+- Ending, CTA: Bottom bar with phone/WhatsApp ([phone]), website
   (www.albannaadvocates.com), and Dubai location.
 - What it does: Promotes legal services for recovering bounced cheques in Dubai,
   outlining four clear steps.
@@ -152,7 +152,7 @@ Caption line: "Lost money in a crypto scam? Facing a criminal investigation"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Bottom bar: 'CALL / WHATSAPP +971 54 445 2993' and 'VISIT OUR
+- Ending, CTA: Bottom bar: 'CALL / WHATSAPP [phone]' and 'VISIT OUR
   WEBSITE www.albannaadvocates.com'.
 - What it does: Promotes UAE legal representation for crypto fraud and criminal
   defense cases.
@@ -191,7 +191,7 @@ Caption line: "收到国际刑警组织（INTERPOL）红色通缉令？  或担�
 - Voice-over: Not visible (static image, no audio).
 - Sound effects, mix: Not visible (static image, no audio).
 - Edit pace: Not visible (single static image).
-- Ending, CTA: Footer with phone/WeChat/WhatsApp '+971 54 445 2993' and website
+- Ending, CTA: Footer with phone/WeChat/WhatsApp '[phone]' and website
   'www.albannaadvocates.com'.
 - What it does: Advertises legal defense services in the UAE for Interpol Red
   Notices.
@@ -222,12 +222,12 @@ Caption line: "Has your business suffered losses due to a breach of contrac"
 - Motion graphics, type: Static sans-serif typography, icons (scales,
   courthouse, phone, pin, shield, globe), and IB logo.
 - On-screen captions: COMMERCIAL CLAIMS IN THE LOCAL COURTS OF UAE; CALL &
-  WHATSAPP +971 54 445 2993.
+  WHATSAPP [phone].
 - Music: not visible
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Call & WhatsApp +971 54 445 2993; website
+- Ending, CTA: Call & WhatsApp [phone]; website
   www.albannaadvocates.com.
 - What it does: Promotes legal services for commercial claims in UAE local
   courts.

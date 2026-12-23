@@ -16,6 +16,7 @@ export * from "./samples";
 export { SAMPLE_AR } from "./samples-ar";
 export { MARKETING_SPECS } from "./specs";
 export { MARKETING_UI_FAMILIES } from "./families";
+export type { MarketingAnswer, MarketingSend } from "./send";
 export * from "./components/hero";
 export * from "./components/nav";
 export * from "./components/menus";

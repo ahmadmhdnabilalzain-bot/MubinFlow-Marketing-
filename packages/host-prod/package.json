@@ -35,6 +35,7 @@
     "@payroll/marketing-connect-youtube": "workspace:*",
     "@payroll/marketing-connect-zernio": "workspace:*",
     "@payroll/marketing-delivery-profiles": "workspace:*",
+    "@payroll/marketing-domain-connect": "workspace:*",
     "@payroll/marketing-edit": "workspace:*",
     "@payroll/marketing-field-library": "workspace:*",
     "@payroll/marketing-finish": "workspace:*",

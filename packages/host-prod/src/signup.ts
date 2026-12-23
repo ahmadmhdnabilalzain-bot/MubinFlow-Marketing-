@@ -7,12 +7,14 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
+  applyPayEvent, buildPdf, createFlow, ensureInvoice, finishPaid,
+  fromFils, handleCallback,
   invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
   scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
-  storeTiers, studyProgress, supplierOf,
-  type Supplier,
+  storeTiers, studyProgress, supplierOf, uaeDay,
+  type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
+import { livePayOnly } from "@payroll/marketing-pay-stripe";
 import type { ProdHost } from "./build";
 import { adsFormGate } from "./ads-checkout";
 
@@ -37,7 +39,8 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const now = o.now ?? (() => new Date(h.time.ms()));
   const proof = scriptedProof(h.time.ms);
   const scripted = scriptedPay(o.payHook ?? "scripted-secret");
-  const chosen = await h.vendors.pay(scripted.port);
+  const chosen = livePayOnly(await h.vendors.pay(scripted.port),
+    process.env);
   const book = storeBook(h.ports.store, h.capabilities.billing);
   const studyFee = storeStudyFee(h.ports.store, supplier.issuer);
   const texts = loadTexts(o.textsDir ?? path.join(ROOT, "packages",
@@ -60,14 +63,21 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
       kind: "website-order-start", key: `order:${order.id}`,
       payload: { order: order.id } });
   };
-  const callback = (body: string, sig: string) => handleCallback({
-    book, pay: chosen.port, supplier, now, onPaid }, body, sig);
+  const paidWorld = { book, pay: chosen.port, supplier, now, onPaid };
+  const callback = (body: string, sig: string) =>
+    handleCallback(paidWorld, body, sig);
   h.useCallback(callback);
   return { flow, book, proof, texts, now, showAed, fromFils,
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call, studyFee, callback,
+    /** For the runner's pass: the provider's paid pages, one of them
+     * taken as its call-back would be, and a hand-over not yet done. */
+    paidSince: chosen.port.paidSince,
+    applyPaid: (e: PayEvent) => applyPayEvent(paidWorld, e),
+    finishPaid: (client: string, id: string) =>
+      finishPaid(paidWorld, client, id),
     spend: (client: string) => maySpendOn(book, h.ports.store, client,
-      now().toISOString().slice(0, 10)),
+      uaeDay(now())),
     study: async (client: string) =>
       mayStudy(book, client, await studyFee()),
     progress: (client: string) => studyProgress(h.ports.store, client),

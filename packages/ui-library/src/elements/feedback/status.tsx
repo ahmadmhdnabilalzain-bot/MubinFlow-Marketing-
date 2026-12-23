@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 type Tone = "ok" | "warn" | "bad" | "idle";
 
@@ -17,7 +17,7 @@ export function ElStatus(p: { label: string; tone: Tone; pulse?: boolean }) {
  * the pointer moves onto it, and Escape puts it away. */
 export function ElTip(p: { trigger: string; tip: string; open?: boolean }) {
   const [off, setOff] = useState(false);
-  const id = `mfe-tip-${p.trigger.length}-${p.tip.length}`;
+  const id = useId();
   return (
     <span className="mfe-tip" data-off={off} data-open={p.open ?? false}
       onMouseLeave={() => setOff(false)} onBlur={() => setOff(false)}

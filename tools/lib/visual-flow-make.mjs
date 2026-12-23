@@ -34,7 +34,7 @@ import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
-import { trailOf } from './approval-gate.mjs';
+import { documentMark, trailOf } from './approval-gate.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -217,7 +217,8 @@ function filed(order, artifact, made, life, recs, docFile) {
   const at = uae(Date.now());
   order.approvals = [...(order.approvals ?? []), ...(made.escalations ?? [])
     .map((e) => ({ ...e, at })), ...recs.filter((r) => r.kind === 'sign-off'
-    && r.verdict === 'approved').map((r) => trailOf(artifact, r.role, at))];
+    && r.verdict === 'approved').map((r) => trailOf(artifact, r.role, at,
+      documentMark(order, artifact)))];
   if (life.row.clientApproval === 'none') {
     order.signed.push(artifact);
     return 'signed';

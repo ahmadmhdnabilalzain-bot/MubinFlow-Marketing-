@@ -44,7 +44,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **ending_and_call_to_action**: Website URL "www.abdullaalawadi.com" at the
   bottom.
 
-**what_it_does**: Celebrates Labour Day and promotes Abdulla Alawadi &
+**what_it_does**: Celebrates Labour Day and promotes [Lawyer A] &
   Associates.
 
 **real_product_or_venue_needed**: No, fully illustrated graphic.

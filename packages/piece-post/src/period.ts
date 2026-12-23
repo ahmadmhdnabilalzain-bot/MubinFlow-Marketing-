@@ -9,9 +9,20 @@ const dayAt = (start: string, n: number) =>
   new Date(Date.parse(`${start}T00:00:00Z`) + n * DAY_MS)
     .toISOString().slice(0, 10);
 
+/** The time of a day's next post: an hour after the one before, or,
+ * near midnight, an hour before the first. */
+function later(time: string, nth: number): string {
+  const [h, m] = time.split(":") as [string, string];
+  const to = Number(h) + nth;
+  const hour = to < 24 ? to : Number(h) - (to - 23);
+  return `${String(hour).padStart(2, "0")}:${m}`;
+}
+
 /** `count` slots spread evenly over a period (its key, "2026-12-20-45d",
- * Gulf dates), at `time`, one a day at most, none before `from` (a
- * Gulf date inside the period). None when the key is no period. */
+ * Gulf dates), at `time`, none before `from` (a Gulf date inside the
+ * period). One a day while the days last; with more posts than days the
+ * extra ones are shared out, each at its own hour. None when the key is
+ * no period. */
 export function periodSlots(period: string, count: number,
   time = "19:30", from?: string): Slot[] {
   const m = KEY.exec(period);
@@ -23,10 +34,13 @@ export function periodSlots(period: string, count: number,
     + 1;
   if (days < 1) return [];
   const step = Math.max(1, Math.floor(days / Math.max(1, count)));
+  const taken = new Map<number, number>();
   return Array.from({ length: count }, (_, i) => {
-    const n = Math.min(days - 1, i * step);
+    const n = count > days ? Math.floor((i * days) / count) : i * step;
+    const nth = taken.get(n) ?? 0;
+    taken.set(n, nth + 1);
     return { id: `${period}-slot-${String(i + 1).padStart(2, "0")}`,
-      date: dayAt(first, n), time };
+      date: dayAt(first, n), time: nth === 0 ? time : later(time, nth) };
   });
 }
 

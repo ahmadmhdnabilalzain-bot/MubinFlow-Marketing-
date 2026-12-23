@@ -44,7 +44,7 @@ Answer, unedited apart from line wrapping:
 - edit_pace_cuts_per_10s: 0 cuts per 10 seconds (continuous scrolling animation
   with 6 distinct scene stops).
 - ending_and_call_to_action: The car drives off to the right, leaving the
-  'Digital Dunes' logo, 'Contact us now!', and phone number '+971 58 545 6651'.
+  'Digital Dunes' logo, 'Contact us now!', and phone number '[phone]'.
 - aspect_ratio: 9:16
 - language_spoken_and_written: English (written).
 - cut_count_estimate: 0

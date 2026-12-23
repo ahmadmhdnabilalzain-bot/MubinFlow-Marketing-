@@ -25,6 +25,7 @@ inset-inline-start:50%;inline-size:44px;block-size:44px;border-radius:50%;
 transform:translate(-50%,-50%);background:var(--mf-accent);
 border:3px solid var(--mf-card-bg);
 box-shadow:var(--mf-shadow-2),0 0 0 1px var(--mf-hair);}
+[dir="rtl"] .mf-ba-line::after{transform:translate(50%,-50%);}
 .mf-ba-range{position:absolute;inset:0;inline-size:100%;block-size:100%;
 margin:0;opacity:0;cursor:ew-resize;}
 .mf-ba:has(.mf-ba-range:focus-visible){

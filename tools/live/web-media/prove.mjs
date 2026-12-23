@@ -2,6 +2,7 @@
 // through the assembler, then opened in headless Chromium at 390 and
 // 1440 px (normal, reduced motion, no script). Numbers only (4tr).
 //   node --import tsx tools/live/web-media/prove.mjs <out-dir> [ids...]
+import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { assemble } from '../../lib/web-assemble.mjs';
@@ -11,8 +12,7 @@ import { measure } from '../web-assemble/measure.mjs';
 const out = path.resolve(process.argv[2]);
 const ids = process.argv.slice(3).length ? process.argv.slice(3)
   : Object.keys(BLOCKS);
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
+emptyDir(out);
 const say = (s) => process.stdout.write(`${s}\n`);
 const made = path.join(out, '_files');
 fs.mkdirSync(made);

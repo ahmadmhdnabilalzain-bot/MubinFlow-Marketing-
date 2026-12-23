@@ -13,7 +13,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
   skyline",
  "grade_and_texture": "clean, high-contrast digital finish with white, navy, and
   crimson accents",
- "product_or_subject": "Legal Notice service by Ibrahim Al Banna Advocates &
+ "product_or_subject": "Legal Notice service by [Lawyer B] Advocates &
   Legal Consultants",
  "people": "none",
  "motion_graphics": "not present",

@@ -4,6 +4,7 @@
 // page-parameter blocks read in the page. Numbers only; no look is
 // judged here (4tr). Run:
 //   node --import tsx tools/live/web-reach-stage/proof.mjs <out-dir>
+import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -12,7 +13,7 @@ import { standInPicture } from '../web-assemble/seed.mjs';
 import { measure } from '../web-assemble/measure.mjs';
 
 const out = path.resolve(process.argv[2] ?? 'lab/reach/stage/proof');
-fs.rmSync(out, { recursive: true, force: true });
+emptyDir(out);
 fs.mkdirSync(path.join(out, 'order'), { recursive: true });
 const say = (s) => process.stdout.write(`${s}\n`);
 const picture = await standInPicture(out);
@@ -104,7 +105,10 @@ async function probe(dir, w, reduced) {
   const css = (sel, v) => page.evaluate(([s, n]) => getComputedStyle(
     document.querySelector(s)).getPropertyValue(n), [sel, v]);
   const rows = { reduced, w };
-  if (!dir.endsWith('stage-b')) return rows;
+  if (!dir.endsWith('stage-b')) {
+    await b.close(); srv.close();
+    return rows;
+  }
   rows.amountTop = await css('[data-mf-block="scene-events"]', '--mf-amount');
   await page.evaluate(() => document.querySelector(
     '[data-mf-block="scene-events"]').scrollIntoView());

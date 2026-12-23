@@ -1,6 +1,8 @@
 VERDICT: pass
-CLEAR: F1 [client-wording-1]: «مباشرة» here means live or immediate updating ("live status"), not the "intending/heading to" sense the rule targets. It is correct, established Modern Standard Arabic.
-CLEAR: F2 [client-wording-1]: «بينما» links two parallel clauses in the sense of "while". Placing it mid-sentence is standard in current Modern Standard Arabic, and the objection is a purist style preference that misleads no reader.
-CLEAR: F3 [client-wording-1]: «بندًا بندًا» is a deliberate and correct repetition used as a حال, meaning "item by item" (line by line), not a duplicated word.
-CLEAR: F4 [client-wording-1]: «المهل» is a non-human broken plural (of «مهلة»), so the feminine singular adjective «المحددة» agrees correctly.
-CLEAR: F5 [client-wording-1]: «الحالة» and «محدّثة» are both feminine singular, so the agreement is correct, with «محدّثة» as a حال.
+CLEAR F1: «ما» in «كل ما تحتاج إليه» is a relative pronoun meaning «الذي», not the masdariyya «ما», so writing it separately from «كل» is correct.
+CLEAR F2: in «كل ما يحتاج إليه تسويق الشركة», «ما» is again relative, and «إليه» refers back to it, so «كلما» would be wrong.
+CLEAR F3: «الفِرَق» is a broken plural of «فريق», so «التي» with the feminine singular verb «تعمل» is correct Modern Standard Arabic.
+CLEAR F4: «التوضيحي» is a standard adjective from «التوضيح», and «العرض التوضيحي» is the usual term for a demo.
+CLEAR F5: «مختلف» is not an adjective of «الإمارات». It is the first term of a genitive construction («بمختلف أحجامها»), and the following «الصغيرة منها أو المتوسطة أو الكبيرة» shows that it refers to the companies.
+CLEAR F6: a dual noun may be followed by two coordinated singular adjectives, one for each item, so «اللغتين العربية والإنجليزية» is correct.
+CLEAR F7: «الحلول» is a non-human plural, so the feminine singular adjective «البرمجية» agrees with it correctly.

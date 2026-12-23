@@ -1,4 +1,6 @@
-import { createBooking, recordedCalendar, UAE_WEEK } from "../src";
+import {
+  createBooking, memoryBookings, recordedCalendar, UAE_WEEK,
+} from "../src";
 import { dayStart, MIN_MS } from "../src/uaetime";
 
 /** Monday 21 December 2026, 09:00 UAE time. */
@@ -11,7 +13,7 @@ export const NOW = at("2026-12-20", 8);
 export function rig(over: Record<string, unknown> = {}) {
   const cal = recordedCalendar();
   let k = 0;
-  const svc = createBooking({
+  const svc = createBooking({ store: memoryBookings(),
     calendar: cal.port, hours: UAE_WEEK, baseUrl: "https://shop.example",
     now: () => NOW, token: () => `tok${++k}`, ...over,
   });

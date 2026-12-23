@@ -70,10 +70,14 @@ function abandoned(file) {
   } catch { return false; }
 }
 
+/** The claim's full path: one casting a person, however spelt. */
+export const claimKey = (dir, id) =>
+  path.resolve(dir, 'cast', `${id}.claim`);
+
 /** Runs `make` while holding the order's claim on this cast id, so two
  * runs never cast the same person side by side. */
 export async function claimed(dir, id, make, wait = 2000) {
-  const file = path.join(dir, 'cast', `${id}.claim`);
+  const file = claimKey(dir, id);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   for (;;) {
     try {
@@ -106,7 +110,7 @@ export async function personOf(o, given, scene = '') {
   if (!given?.id) throw new Error('no cast id was given: name the '
     + 'character to cast');
   const character = await written(o, given, scene);
-  const key = `${o.dir} ${character.id}`;
+  const key = claimKey(o.dir, character.id);
   if (!running.has(key)) {
     running.set(key, claimed(o.dir, character.id,
       () => cast(o, character, scene)).finally(() => running.delete(key)));

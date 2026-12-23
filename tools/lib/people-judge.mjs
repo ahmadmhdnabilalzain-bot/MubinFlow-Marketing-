@@ -25,7 +25,13 @@ const LOCATE = 'Find every face and every pair of hands in the picture. '
   + '"y":0,"w":0,"h":0}]}, each number a fraction of the picture, with '
   + 'a little room around.';
 
-export const QUESTION = 'You see a whole picture, then close crops of it '
+// the owner's bar (LEDGER 4zj): a short video made by AI, of a woman
+// talking in a car, that reads as real
+export const BAR = 'The bar is set by one example: a person talking in '
+  + 'their car, filmed close, made by AI and taken for real. A picture '
+  + 'that looks more made than that is a no. ';
+
+export const QUESTION = BAR + 'You see a whole picture, then close crops of it '
   + 'at full size. Does every human here look real, as in a well-shot film '
   + '(any camera, a cinema camera too), and would a person scrolling take '
   + 'it for a photograph? The bar is that viewer, not a lab: list every '

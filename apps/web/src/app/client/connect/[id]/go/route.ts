@@ -22,6 +22,7 @@ export async function GET(req: NextRequest,
     .find((l) => l.platform === platform)?.url : undefined;
   const to = (path: string) => NextResponse.redirect(
     new URL(withBase(path), req.url), 303);
+  if (!setup.ok) return to(`${SETUP}&e=${setup.code}`);
   if (!typed) return to(`${SETUP}&e=bad-input`);
   const origin = config().origin.replace(/\/+$/, "");
   const k = await kit();

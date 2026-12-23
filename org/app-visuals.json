@@ -1,0 +1,23 @@
+{
+ "ledger": "4wx",
+ "files": {
+  "apps/web/public/icons/icon-192.png": {
+   "sha256": "e4008ebb5f0ea3bf76e84b599517579ca401ec3aa9d525a6c8dd55b2d4fecabd"
+  },
+  "apps/web/public/icons/icon-512.png": {
+   "sha256": "b398594a8eec822aca04a1726710a08078a4f319d0923992b2313ab93a36a38a"
+  },
+  "apps/web/public/icons/maskable-512.png": {
+   "sha256": "57893fad08486f584707fd6ddcf0aff001fc79d0f7ae906197a16e88367d7e04"
+  },
+  "apps/web/src/app/globals.css": {
+   "sha256": "128a5b92c6672bc2f35c634ae7cfc58459398a45af6e5678fd2b8758a2cf0647"
+  },
+  "apps/web/src/styles/app-tokens.css": {
+   "sha256": "b28fe11ea0366cb6f023766a1f9c3ae5924c3860d741b3cba84e3ede39f745ab"
+  },
+  "apps/web/src/styles/owner-theme.css": {
+   "sha256": "5e1aacaa842517484cb57bb6610a6fd4ed6aaf3e4580e00d008a4ace0d738926"
+  }
+ }
+}

@@ -4,7 +4,7 @@
 //   node tools/references.mjs pull [list.sha256 ...]   (none: all lists)
 //   node tools/references.mjs push <list.sha256>
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { allLists, pull, push, refsDir } from './lib/references.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -35,7 +35,7 @@ export function main(argv, env = process.env, root = ROOT) {
   return 2;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   try { process.exitCode = main(process.argv.slice(2)); } catch (e) {
     console.error(`references: ${e.message}`);
     process.exitCode = 1;

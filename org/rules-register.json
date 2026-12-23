@@ -27394,11 +27394,12 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "App screens made by our agents through the website order ",
-    "flow from the library, judged to 4sb and 4sd."
+    "Built: no hand-made or changed app visual passes. Missing: ",
+    "an app-screen order type with its maker, apply step and ",
+    "judging."
    ],
    "also": [
-    "tools/rules-4up.test.mjs"
+    "tools/app-visuals.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28221,16 +28222,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "sheet rivals read from order data; global leaders; weak ",
-    "sites dropped intake rival scan follows the same rule for ",
-    "every client"
-   ],
-   "also": [
-    "tools/intake-rival-scan.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/intake-rival-scan.test.mjs",
+    "tools/library-parity.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28258,9 +28253,12 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "sheet: rivals for outlook only, our bar higher (done on ",
-    "w-cards-1) audit our web-block library against horizonx ",
-    "templates"
+    "Built: the parity check. Missing: the designs, on ",
+    "templates, sections, components and shaders ",
+    "(org/library-parity.json)."
+   ],
+   "also": [
+    "tools/library-parity.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28458,13 +28456,11 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "An order of four named pieces through the coded flow, ",
-    "opened with oneByOne for the owner's own page, with a test ",
-    "on its four kinds."
+   "check": "code",
+   "evidence": [
+    "tools/social-own-order.test.mjs",
+    "packages/worker-service/tests/social-one-by-one.test.ts",
+    "tools/social-order-next.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28703,11 +28699,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The brand's positioning filed and told to every service."
+   "check": "code",
+   "evidence": [
+    "tools/brand-positioning.test.mjs",
+    "tools/positioning-own.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28731,12 +28726,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The Marketing product's positioning filed and told to its ",
-    "set."
+   "check": "code",
+   "evidence": [
+    "tools/brand-positioning.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28798,12 +28790,12 @@
    "applies": [
     "picture"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The judge of a people picture reads face and hand crops ",
-    "against the bar, and a picture that looks made is refused."
+   "check": "code",
+   "evidence": [
+    "tools/people-bar.test.mjs",
+    "tools/people-picture.test.mjs",
+    "tools/social-genfilm-people.test.mjs",
+    "tools/social-genfilm-refused.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28875,12 +28867,12 @@
    "applies": [
     "picture"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Flux 3.1 and Muse Image 2 join the allow-list; the kind of ",
-    "picture chooses the model by a judged test."
+   "check": "code",
+   "evidence": [
+    "tools/gen-models.test.mjs",
+    "tools/people-picture.test.mjs",
+    "tools/people-bar.test.mjs",
+    "tools/usage-fal-pictures.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -29132,6 +29124,24 @@
     "A replay of every step our orders recorded: each opens the ",
     "guides of its own work; our site's words and design are ",
     "judged again by them."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zy",
+   "source": {
+    "ledger": "4zy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Its ok leave it public\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/secret-scan.test.mjs"
    ],
    "kinds": "all"
   },

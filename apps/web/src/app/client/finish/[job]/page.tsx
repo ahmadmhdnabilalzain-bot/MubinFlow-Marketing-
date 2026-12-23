@@ -51,6 +51,11 @@ async function sourceOf(client: string, ref: string) {
   });
 }
 
+export async function generateMetadata() {
+  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  return { title: appLine("app-finish", "title", lang) };
+}
+
 /** The finishing page of a client's own order: pick a picture, set
  * the controls, see it, export it at two sizes. No look, no pack. */
 /** The Arabic line of this page (English until its group is gated). */
@@ -93,9 +98,10 @@ export default async function Finish({ params, searchParams }: {
     dir={ar ? "rtl" : "ltr"}>
     <h1 className="text-xl font-semibold">{ar ? A("title")
       : "Finish your pictures"}</h1>
-    <ul className="flex flex-wrap gap-2">{all.pictures.map((p) =>
-      <li key={p.ref}><Link className="underline"
-        href={`?ref=${encodeURIComponent(p.ref)}`}>{p.ref}</Link></li>)}
+    <ul className="flex flex-wrap gap-2">{all.pictures.map((p, i) =>
+      <li key={p.ref}><Link className={"inline-flex min-h-11 min-w-11 "
+        + "items-center justify-center underline"}
+        href={`?ref=${encodeURIComponent(p.ref)}`}>{i + 1}</Link></li>)}
     </ul>
     {pic ? <form method="get" className="grid gap-3">
       <input type="hidden" name="ref" value={pic.ref} />
@@ -115,7 +121,8 @@ export default async function Finish({ params, searchParams }: {
           : "Export at two sizes"}</button>
     </form> : null}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    {preview ? <img src={preview} alt={pic?.ref ?? ""}
+    {preview ? <img src={preview}
+      alt={appLine("app-finish", "title", ar ? "ar" : "en")}
       width={dims.width} height={dims.height}
       className="h-auto w-full rounded" /> : null}
     {links.map((l) => <a key={l.size} href={l.href} download={

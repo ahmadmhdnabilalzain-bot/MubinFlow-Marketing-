@@ -43,6 +43,8 @@ export const MarketingConceptAdjustment = z.strictObject({
   by: z.strictObject({ kind: z.literal("client"), id: boundedText(1, 80,
     "id") }),
   at: Timestamp,
+  /** When what this files was said back: one filing for one. */
+  askedAt: Timestamp.optional(),
 });
 export type MarketingConceptAdjustment =
   z.infer<typeof MarketingConceptAdjustment>;

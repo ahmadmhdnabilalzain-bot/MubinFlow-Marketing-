@@ -40,9 +40,9 @@ export function uiMotionPiece(id: PieceId, opts: PieceOptions = {}): Piece {
   const lang: Lang = shownLang(opts.lang ?? "en", "motion.loading");
   let html = raw.html({ ...opts, lang }, lang)
     .replace('class="mfu', `class="mfu${opts.still ? " mfu-still" : ""}`);
-  html = html.replace('<div class="mfu', `<div dir="${lang === "ar"
-    ? "rtl" : "ltr"}" lang="${lang}" style="--mfu-accent:${safeColour(
-    opts.accent, "#3b82f6")}" class="mfu`);
+  html = html.replace(/^<(div|button) class="mfu/, (_, tag) => `<${tag} dir="${
+    lang === "ar" ? "rtl" : "ltr"}" lang="${lang}" style="--mfu-accent:${
+    safeColour(opts.accent, "#3b82f6")}" class="mfu`);
   return { id, lang, html, css: `${BASE_CSS}\n${raw.css}`.trim(),
     animates: raw.animates };
 }

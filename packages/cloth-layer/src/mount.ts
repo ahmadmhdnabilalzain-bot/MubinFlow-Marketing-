@@ -1,11 +1,14 @@
 // Puts the cloth on a canvas. The sheet runs on requestAnimationFrame;
-// under reduced motion it is drawn once, settled, and never moves. It
+// under reduced motion it is drawn once, settled, and never moves. A
+// slow device gets a smaller picture, then a still. It
 // stops drawing while the canvas is off screen, and while the canvas
 // has lost its context (it draws again, from the same state, when the
 // browser gives the context back).
+import { quality } from "./budget";
 import { toRgba8 } from "./tex";
 import { createCloth, settle, stepCloth } from "./sim";
 import { renderCloth } from "./raster";
+import type { MarketingRaster } from "@payroll/marketing-image-effects";
 import type {
   Cloth, ClothOptions, Look, PointerInput, RenderOptions, TextureSource,
 } from "./types";
@@ -36,6 +39,21 @@ const prefersStill = (o: MountOptions): boolean => o.reducedMotion
   ?? (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")
     .matches ?? false);
 
+/** Puts a picture on the canvas, stretched to fill it when the budget
+ * has made the picture smaller than the canvas. */
+function painter() {
+  let spare: HTMLCanvasElement | undefined;
+  return (ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement,
+    img: MarketingRaster): void => {
+    const data = new ImageData(toRgba8(img), img.width, img.height);
+    if (img.width >= canvas.width) { ctx.putImageData(data, 0, 0); return; }
+    spare ??= document.createElement("canvas");
+    spare.width = img.width; spare.height = img.height;
+    spare.getContext("2d")!.putImageData(data, 0, 0);
+    ctx.drawImage(spare, 0, 0, canvas.width, canvas.height);
+  };
+}
+
 /** Draws `texture` on a hanging sheet over `canvas`. */
 export function mountCloth(canvas: HTMLCanvasElement,
   texture: TextureSource, o: MountOptions): ClothLayer {
@@ -46,19 +64,24 @@ export function mountCloth(canvas: HTMLCanvasElement,
   let look = o.look ?? "solid", tex = texture, ptr: PointerInput | undefined;
   let raf = 0, last = 0, drawn = 0;
   let onScreen = true, lost = false, ended = false;
+  const fit = quality(), small = painter();
   const draw = (): number => {
-    const img = renderCloth(cloth, tex, { width: canvas.width,
-      height: canvas.height, look, ...o.render }, cloth.time);
-    ctx.putImageData(new ImageData(toRgba8(img), img.width,
-      img.height), 0, 0);
+    const k = fit.scale();
+    const img = renderCloth(cloth, tex, { width: Math.round(canvas.width * k),
+      height: Math.round(canvas.height * k), look, ...o.render }, cloth.time);
+    small(ctx, canvas, img);
     return ++drawn;
   };
-  const still = prefersStill(o);
+  let still = prefersStill(o);
   settle(cloth, o.warm ?? 2, 60);
   draw();
   const tick = (now: number) => {
     stepCloth(cloth, last ? (now - last) / 1000 : 1 / 60, ptr);
-    last = now; draw(); raf = requestAnimationFrame(tick);
+    last = now;
+    const from = performance.now();
+    draw();
+    if (fit.spent(performance.now() - from)) { still = true; raf = 0; return; }
+    raf = requestAnimationFrame(tick);
   };
   const halt = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
   // a frame is asked for only while the sheet may move and be seen
@@ -79,13 +102,19 @@ export function mountCloth(canvas: HTMLCanvasElement,
   };
   canvas.addEventListener("contextlost", loseCtx);
   canvas.addEventListener("contextrestored", backCtx);
+  const calm = o.reducedMotion === undefined
+    ? globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") : undefined;
+  const turned = () => { if (calm?.matches) { still = true; halt(); } };
+  calm?.addEventListener?.("change", turned);
   go();
-  return { mode: still ? "still" : "live", cloth,
+  return { get mode() { return still ? "still" as const : "live" as const; },
+    cloth,
     setLook(l) { look = l; draw(); },
     setTexture(t) { tex = t; draw(); },
     setPointer(p) { ptr = p; }, draw, frames: () => drawn,
     stop() {
       ended = true; halt(); seen?.disconnect();
+      calm?.removeEventListener?.("change", turned);
       canvas.removeEventListener("contextlost", loseCtx);
       canvas.removeEventListener("contextrestored", backCtx);
     } };

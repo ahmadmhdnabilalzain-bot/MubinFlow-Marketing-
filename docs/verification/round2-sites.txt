@@ -1,0 +1,22 @@
+Round 2, unit sites: live run of 23 December 2026
+No live call, no paid call, no real person or account.
+
+Run 1. The real booking service on the real on-disk Store
+(packages/host-file), the host closed and opened again between steps,
+then the real cPanel adapter sending over real HTTP to a stand-in
+server that reads the upload as a server does. The PNG is a screenshot
+taken in Chromium; the font is a shipped brand-kit TTF.
+
+passed: a booking is made and filed in the on-disk store
+passed: after a restart the slot is still taken
+passed: the first booking is read back from disk
+passed: a real PNG of 1865 bytes arrives byte for byte
+passed: a real font of 298372 bytes arrives byte for byte
+
+Run 2. The runtime blocks in real Chromium
+(packages/site-runtime/tests/round2.browser.test.ts):
+passed: a changing text is named only on an element that can carry it
+passed: a click-to-play 3D clip plays with Enter and Space too
+passed: every WebGL context is released when its block goes
+passed: a model's pictures are freed with its materials
+passed: the fluid block redraws at its new size

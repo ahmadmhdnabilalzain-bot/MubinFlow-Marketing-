@@ -77,7 +77,11 @@ export const fxPiece: Adapter = async (host, p, env) => {
   const tick = (ms: number): void => {
     raf = 0;
     if (done || !seen || document.hidden) return;
-    cv.width = host.clientWidth; cv.height = host.clientHeight;
+    // sharp on a phone (two at most); resizing clears, so only on change
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(host.clientWidth * dpr);
+    const h2 = Math.round(host.clientHeight * dpr);
+    if (cv.width !== w || cv.height !== h2) { cv.width = w; cv.height = h2; }
     mouse[0] += (goal[0] - mouse[0]) * 0.12;
     mouse[1] += (goal[1] - mouse[1]) * 0.12;
     drawer.draw(ms / 1000, { mouse: [mouse[0], mouse[1]],

@@ -2,6 +2,7 @@
 // drafts a reply for the outbox; a seat that cannot settle it passes it
 // up; the last seat sends the owner what only the owner may decide, with
 // the honest line to the client. No person in the loop.
+import { tryCounter } from "./try-counter-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingAnswerSupport, marketingFileSupport, marketingManagementLine,
@@ -11,12 +12,13 @@ import {
 
 const world = async (topic: "payment" | "delivery" = "delivery") => {
   const store = marketingMemoryStore();
-  const env = { store, fallbackClient: "operator-own",
+  const env = { limit: tryCounter(), store, fallbackClient: "operator-own",
     now: () => "2026-12-20T09:00:00.000Z" };
   await store.create("operator-own", "client-number", { client:
     "operator-own", n: 1, owner: "operator-own", at: env.now() });
   const r = await marketingFileSupport(env, { client: null, topic,
-    email: "visitor@placeholder.example", message: "Where is my file?",
+    visitor: "v-1", email: "visitor@placeholder.example",
+      message: "Where is my file?",
     lang: "en" });
   return { env, store, id: r.ok ? r.entry.id : "" };
 };

@@ -35,13 +35,19 @@ export function line(g: G, x0: number, y0: number, x1: number, y1: number,
   g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
 }
 
+/** A rounded box, square where the browser has no `roundRect`. */
+export function box(g: G, x: number, y: number, w: number, h: number,
+  r: number): void {
+  if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h);
+}
+
 /** A pill label with monospace text; (x, y) is its top left. */
 export function tag(g: G, text: string, x: number, y: number,
   bg: string, fg: string): number {
   g.font = MONO;
   const w = Math.ceil(g.measureText(text).width) + 12;
   g.fillStyle = bg; g.beginPath();
-  g.roundRect(x, y, w, 18, 4); g.fill();
+  box(g, x, y, w, 18, 4); g.fill();
   g.fillStyle = fg; g.textBaseline = "middle";
   g.fillText(text, x + 6, y + 9.5);
   return w;

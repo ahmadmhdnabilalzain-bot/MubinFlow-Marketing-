@@ -75,11 +75,12 @@ describe("a time-out whose charge succeeded at the provider", () => {
       expect((await charges(r))[0].invoice).toBeDefined();
       expect(r.books).toHaveLength(1);
     });
-  it("puts the first approval in force when it asks again", async () => {
+  it("puts the first approval in force whoever settles it", async () => {
     const { r, first, other } = await setup();
     await r.billing.approvePlan(input(r, other, uid(2)));
     expect(await r.billing.planInForce({ client: r.client,
-      period: "2026-12-01-31d" })).toMatchObject({ inForce: false });
+      period: "2026-12-01-31d" })).toMatchObject({ inForce: true,
+      approval: uid(1) });
     expect(await r.billing.approvePlan(input(r, first))).toMatchObject(
       { ok: true, already: true });
     expect(await r.billing.planInForce({ client: r.client,

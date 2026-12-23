@@ -53,13 +53,17 @@ const FOUNDER = /founder|founded by|managing director|المؤسس|مؤسس/i;
 const ENTITY = /\b(L\.?L\.?C\.?|FZ-?LLC|FZE|FZCO|Ltd|Limited)\b|ذ\.م\.م/;
 
 export const brandHub = (site) => {
-  const about = indexable(site).filter((pg) => /\/about\/?$/.test(pg.path));
+  const about = indexable(site)
+    .filter((pg) => /\/about(\.html|\/)?$/.test(pg.path));
   if (!about.length) return [msg(site.origin, 'no About page: a '
     + 'fact-dense brand hub states the legal name, founders, home and '
     + 'positioning in plain sentences')];
   return about.flatMap((pg) => {
-    const miss = [['legal name', site.config?.legalName
-      ? pg.p.text.includes(site.config.legalName) : ENTITY.test(pg.p.text)],
+    // the name the page's own Organization data gives as its legal one
+    const legal = site.config?.legalName ?? pg.p.ldAll?.find((n) =>
+      n.legalName)?.legalName;
+    const miss = [['legal name', legal
+      ? pg.p.text.includes(legal) : ENTITY.test(pg.p.text)],
     ['headquarters', PLACE.test(pg.p.text)],
     ['founder', FOUNDER.test(pg.p.text)],
     ['plain facts in words', pg.p.words > 0]]

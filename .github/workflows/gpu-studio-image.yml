@@ -1,7 +1,7 @@
 name: gpu-studio-image
 on:
   push:
-    branches: [main, claude/keen-hawking-l3f8cw]
+    branches: [main]
     paths:
       - engines/gpu-studio/**
       - tools/rerank.py

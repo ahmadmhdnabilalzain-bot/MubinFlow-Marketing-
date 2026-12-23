@@ -3,12 +3,14 @@ import * as THREE from "three";
 import { marketingNormalise } from "../src/controls";
 import { marketingSampleDesign } from "../src/design";
 import { marketingModel } from "../src/models/index";
-import { marketingPaint, marketingStudio, type Studio } from "../src/stage";
+import { marketingDispose, marketingPaint, marketingStudio, type Studio }
+  from "../src/stage";
 
 let studio: Studio | null = null;
 let current = "";
 
 function open(id: string) {
+  if (studio) marketingDispose(studio);
   const model = marketingModel(id);
   const canvas = document.createElement("canvas");
   const tex = new THREE.CanvasTexture(marketingSampleDesign(model.aspect));

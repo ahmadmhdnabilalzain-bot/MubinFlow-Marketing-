@@ -11,14 +11,14 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "light": "soft, even front-lit indoor lighting",
  "grade_and_texture": "clean, sharp digital finish with warm wood tones and a
   blue bottom gradient",
- "product_or_subject": "law firm team portrait and branding for Abdulla Alawadi
+ "product_or_subject": "law firm team portrait and branding for [Lawyer A]
   & Associates",
  "people": "five real men (lawyers) in suits, one seated and four standing",
  "motion_graphics": "static overlays including logo, social icons, and blue
   gradient",
  "type_latin_arabic": "both Arabic and Latin sans-serif",
- "onscreen_text_quote": "ABDULLA ALAWADI & ASSOCIATES Call to find our more +971
-  56 166 6558",
+ "onscreen_text_quote": "[Lawyer A] & ASSOCIATES Call to find our more +971
+  [phone]",
  "sound_music_voice": "not present",
  "spoken_language": "none",
  "edit_pace": "not present",

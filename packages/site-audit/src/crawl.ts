@@ -39,8 +39,10 @@ function skip(c: Crawl, url: string, why: string, seen: Set<string>) {
   c.skipped.push({ url, why });
 }
 
-async function visit(f: Fetcher, c: Crawl, url: string):
-  Promise<Facts | null> {
+/** `host`: the client's own, or null for the address asked for, which
+ * may rightly move to their new domain. */
+async function visit(f: Fetcher, c: Crawl, url: string,
+  host: string | null): Promise<Facts | null> {
   c.attempted.add(url);
   let got: Got;
   try { got = await f.get(url); } catch (e) {
@@ -59,6 +61,10 @@ async function visit(f: Fetcher, c: Crawl, url: string):
     c.skipped.push({ url, why: `not a page (${got.type || "no type"})` });
     return null;
   }
+  if (host !== null && !sameSite(new URL(got.finalUrl).hostname, host)) {
+    c.skipped.push({ url, why: "moves to another site" });
+    return null;
+  }
   return factsOf(got);
 }
 
@@ -74,7 +80,8 @@ export async function crawl(f: Fetcher, start: string, max: number):
   let sitemapDone = false;
   while (q.length > 0 && c.attempted.size < max) {
     const url = q.shift() as string;
-    const facts = await visit(f, c, url);
+    const facts = await visit(f, c, url,
+      url === keyOf(start) ? null : host);
     if (facts !== null) {
       c.pages.push(facts);
       seen.add(keyOf(facts.finalUrl));

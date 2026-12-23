@@ -25,7 +25,7 @@ async function placed() {
   const store = memoryStore();
   const o = order([{ productId: "a", qty: 1 }]);
   if (!o.ok) throw new Error(o.reason);
-  store.put(o.value);
+  await store.put(o.value);
   const door = recordedDoor(ACCOUNT);
   const pay = () => startPayment(store, door, policy.merchant, "o1",
     "https://s.example/t");
@@ -56,7 +56,7 @@ describe("money moves once", () => {
   it("keeps the reference of a paid page", async () => {
     const { store, door, pay } = await placed();
     await pay();
-    door.settle(store.get("o1")!.payRef!, "paid");
+    door.settle((await store.get("o1"))!.payRef!, "paid");
     expect(await pay()).toMatchObject({ code: "already-paid" });
     const done = await confirmPayment(store, door, "o1", NOW);
     expect(done).toMatchObject({ value: { state: "paid" } });
@@ -64,21 +64,24 @@ describe("money moves once", () => {
   it("refunds once when approved twice at once", async () => {
     const { store, door, pay } = await placed();
     await pay();
-    door.settle(store.get("o1")!.payRef!, "paid");
+    door.settle((await store.get("o1"))!.payRef!, "paid");
     await confirmPayment(store, door, "o1", NOW);
-    requestRefund(store, policy.refund, "o1", NOW);
+    await requestRefund(store, policy.refund, "o1", NOW);
     const approve = () => approveRefund(store, door, policy.merchant, "o1",
       "client-owner");
     await Promise.all([approve(), approve()]);
     expect(count(door, "refund")).toBe(1);
   });
-  it("puts a cancelled order's stock back once", () => {
+  it("puts a cancelled order's stock back once", async () => {
     const c = catalog();
     const o = order([{ productId: "a", qty: 2 }], c);
     if (!o.ok) throw new Error(o.reason);
     const cancelled = { ...o.value, state: "cancelled" as const };
-    releaseStock(c, cancelled);
-    releaseStock(c, cancelled);
+    const store = memoryStore();
+    await store.put(cancelled);
+    await Promise.all([releaseStock(store, c, cancelled.id),
+      releaseStock(store, c, cancelled.id)]);
+    await releaseStock(store, c, cancelled.id);
     expect(c.products.get("a")?.stock).toBe(5);
   });
 });

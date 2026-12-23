@@ -195,7 +195,7 @@ not be told. Links point to the public post; nothing is copied.
 - one short quote: They are very much IRR driven.
 - post caption: 374 characters, English, 0 emoji, 2 hashtags; call to action
   words: none seen; first line: "In the latest episode of The Business
-  Breakfast, Abdullah Al Ajaji,..."
+  Breakfast, [Founder],..."
 
 ## 2026-12-07 reel https://www.instagram.com/reel/DgpH8HSMKwW/
 - Public numbers: 466 likes, 8 comments, 25062 public Instagram plays, 63 s

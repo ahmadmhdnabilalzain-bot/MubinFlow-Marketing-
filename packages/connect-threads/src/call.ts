@@ -80,6 +80,8 @@ export type Send = {
   query?: Record<string, string | number>;
   /** Form fields of a POST. */
   form?: Record<string, string | number | boolean>;
+  /** Another root than the versioned one (the token address). */
+  root?: string;
 };
 
 /** One call. Never repeated here: a write is sent once. */
@@ -93,7 +95,7 @@ export async function send(ctx: ThreadsCtx, w: Who, token: string,
   const qs = new URLSearchParams([...Object.entries(c.query ?? {})
     .map(([k, v]) => [k, String(v)] as [string, string]),
   ...(post ? [] : [["access_token", token] as [string, string]])]);
-  const url = `${API}/${safePath(c.path)}${qs.size ? `?${qs}` : ""}`;
+  const url = `${c.root ?? API}/${safePath(c.path)}${qs.size ? `?${qs}` : ""}`;
   const form = post ? new URLSearchParams([...Object.entries(c.form
     ?? {}).map(([k, v]) => [k, String(v)] as [string, string]),
   ["access_token", token]]).toString() : undefined;

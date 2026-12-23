@@ -33,6 +33,11 @@ function followFocus(section: HTMLElement, view: HTMLElement,
     const el = e.target as HTMLElement;
     win.requestAnimationFrame(() => {
       view.scrollLeft = 0;
+      // already in view (a press with the mouse): the page stays put
+      const seen = el.getBoundingClientRect(),
+        v = view.getBoundingClientRect();
+      if (seen.left >= v.left && seen.right <= v.right &&
+        seen.top >= 0 && seen.bottom <= win.innerHeight) return;
       const travel = track.scrollWidth - view.clientWidth;
       if (travel <= 0) return;
       const a = el.getBoundingClientRect(), t = track.getBoundingClientRect();

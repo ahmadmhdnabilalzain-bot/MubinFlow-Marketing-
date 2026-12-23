@@ -13,7 +13,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "grade_and_texture": "warm indoor tones, natural contrast, clean digital
   finish",
  "product_or_subject": "Employee of the Year 2024 awards ceremony and team
-  celebration for Abdulla Alawadi & Associates",
+  celebration for [Lawyer A] & Associates",
  "people": "real employees and leadership in Emirati kanduras and business
   attire",
  "motion_graphics": "blue gradient title card, blurred side bars, mirror/slide
@@ -28,7 +28,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "hook_first_2s": "A blue background reveals white animated text reading
   'CELEBRATING EXCELLENCE: EMPLOYEE OF THE YEAR 2024'.",
  "aspect_ratio": "9:16",
- "what_it_does": "It highlights Abdulla Alawadi & Associates' 2024 Employee of
+ "what_it_does": "It highlights [Lawyer A] & Associates' 2024 Employee of
   the Year awards and team celebration.",
  "why_it_works": "It strengthens employer branding by showing authentic staff
   recognition and camaraderie in iconic Dubai settings.",

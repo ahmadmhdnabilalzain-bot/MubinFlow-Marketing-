@@ -17,6 +17,7 @@ import { applyDirections } from './lib/concept-wire-ctx.mjs';
 import { brandHeader, conceptsOf } from './lib/make-concept.mjs';
 import { councilOf } from './lib/make-concept-council.mjs';
 import { openMakeHost, taskOf } from './lib/make-host.mjs';
+import { pathToFileURL } from 'node:url';
 
 const ART = 'website-concept';
 const AGENT = 'creative-director';
@@ -162,6 +163,11 @@ export async function replayPatch(fixture = FIXTURE) {
   });
 }
 
+/** Whether the replay showed what it claims: a recording with no reason
+ * in it shows nothing. */
+export const replayPasses = (res, pa) => res.reasons > 0
+  && res.caught === res.reasons && res.stored === 0 && pa.clean;
+
 /** The replay as the text of its report. */
 export function replayText(res) {
   const out = [];
@@ -181,8 +187,7 @@ export function replayText(res) {
   return `${out.join('\n')}\n`;
 }
 
-const self = process.argv[1] && path.resolve(process.argv[1])
-  === path.resolve(new URL(import.meta.url).pathname);
+const self = import.meta.url === pathToFileURL(process.argv[1] ?? '').href;
 if (self) {
   register();
   const args = process.argv.slice(2);
@@ -199,7 +204,8 @@ if (self) {
       ? 'clean' : `NOT clean: ${pa.faults.join(' | ')}`}\n`;
   if (out) fs.writeFileSync(out, text);
   process.stdout.write(text);
-  if (res.caught !== res.reasons || res.stored !== 0 || !pa.clean) {
+  if (res.reasons === 0) console.error('no refusal reason is recorded');
+  if (!replayPasses(res, pa)) {
     process.exitCode = 1;
   }
 }

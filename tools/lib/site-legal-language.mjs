@@ -3,6 +3,7 @@
 // seat names the sentences, and code holds it to plural letters inside
 // the same words, so no word is added, dropped or swapped.
 import { seatRepaired } from './site-seat.mjs';
+import { all } from './site-all.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const PLURAL = new Set(['و', 'ن', 'ا', 'م']);
@@ -57,7 +58,7 @@ async function pageChanges(ctx, f, page, text) {
 }
 
 /** The proposed language edits of every filed Arabic legal text. */
-export const languageChanges = async (ctx, f) => (await Promise.all(Object
+export const languageChanges = async (ctx, f) => (await all(Object
   .entries(f.legal ?? {}).filter(([, text]) => text.ar)
   .map(([page, text]) => pageChanges(ctx, f, page, text.ar)))).flat();
 

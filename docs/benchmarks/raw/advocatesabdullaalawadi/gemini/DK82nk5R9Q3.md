@@ -55,7 +55,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **edit_pace_cuts_per_10s**: not visible
 
 **ending_and_call_to_action**: Slide 7 urges viewers to "Get in touch today!"
-  with phone "+9714-335-2200" and "WWW.ABDULLAALAWADI.COM".
+  with phone "[phone]" and "WWW.ABDULLAALAWADI.COM".
 
 **what_it_does**: Educates UAE residents on consequences of missing a court
   hearing and promotes law firm services.

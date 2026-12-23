@@ -41,7 +41,8 @@ function motif(family: FamilyId, w: number, h: number, c: string,
 export function stillFallbackSvg(family: FamilyId, options: EnvOptions = {},
   width = 390, height = 844): string {
   const l = lightingFor(options);
-  const accent = options.accent ?? "#2b3fff";
+  const asked = options.accent ?? "";
+  const accent = /^#(?:[0-9a-f]{3}){1,2}$/i.test(asked) ? asked : "#2b3fff";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" `
     + `height="${height}" viewBox="0 0 ${width} ${height}" role="img" `
     + `aria-label="${family} scene, ${l.hour} hours">`
