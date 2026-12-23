@@ -175,7 +175,7 @@ yellow, with line drawings.
 | --- | --- | --- | --- |
 | nav pill | white | pale yellow, necks | 0.1 s |
 | Deny | outline | box fades | 0.2 s |
-| product card | cream | its tag fills with colour | 0.2 s |
+| product card | cream | its tag fills with colour | 0.13 s |
 | files and codes rows | tinted bar | a shade darker | 0.1 s |
 | filter button | floating pill | hover not filmed | |
 | "see products" | white pill | hover not filmed | |
