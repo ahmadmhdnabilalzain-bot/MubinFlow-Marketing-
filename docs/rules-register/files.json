@@ -18729,11 +18729,9 @@
     "(gads-auth.ts) refuses ⏎ // People in the place only: ",
     "never those just interested in it."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-google/tests/gads-status.test.ts"
    ]
   },
   {
@@ -18783,7 +18781,7 @@
   },
   {
    "id": "packages/connect-google/src/gads-write.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// What it never does: start a campaign (the campaign and ",
@@ -26942,8 +26940,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// The seven platform connectors, each built only when it ",
-    "is switched"
+    "// The platform connectors, each built only when it is ",
+    "switched"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26974,6 +26972,65 @@
     "// The finishing engines, by data. A final is never the ",
     "FFmpeg draft ⏎ /** Renders by purpose: a deliverable never ",
     "comes from the draft. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/google-ads-connector.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// one that cannot be read is left out, never shown as ",
+    "usable"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/google-ads-doors.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is taken out of Zernio's hands only when the ",
+    "`google-ads` connector is"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/google-ads-port.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never in another account than the one it was built in"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/google-ads-signin.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// return address must be the one the host's configuration ",
+    "names."
    ],
    "check": "review",
    "reasonKey": "guidance",
