@@ -127,3 +127,41 @@ describe("what is refused", () => {
     expect(w.sent).toEqual([]);
   });
 });
+
+describe("the goal asked", () => {
+  it.each(["sales", "installs", "bookings"])("is never turned into "
+    + "another: %s", async (goal) => {
+    const w = world();
+    w.d.form = async () => ({ ...(FORM as object), goal }) as never;
+    expect(await zernioCampaignPort(w.d, "tiktok").build(C, "o1",
+      plan("tiktok"), ad("tiktok", film))).toMatchObject({ ok: false,
+      mend: "goal" });
+    expect(w.sent).toHaveLength(0);
+  });
+});
+
+describe("a send that has to be tried again", () => {
+  const changing = () => {
+    const w = world();
+    let n = 0;
+    w.d.address = async (_c, f) => `https://files.example/${n += 1}/${f}`;
+    return w;
+  };
+  const build = (w: ReturnType<typeof world>) => zernioCampaignPort(w.d,
+    "meta").build(C, "o1", plan("meta"), ad("meta", image));
+  it("is not locked out by a 429", async () => {
+    const w = changing();
+    w.script.create = 429;
+    expect(await build(w)).toMatchObject({ ok: false, retry: true });
+    w.script.create = 202;
+    expect(await build(w)).toMatchObject({ ok: true });
+  });
+  it("is the same body though the file's address changes", async () => {
+    const w = changing();
+    w.script.create = 0;
+    await build(w);
+    w.script.create = 202;
+    expect(await build(w)).toMatchObject({ ok: true });
+    expect(String(w.sent[1]!.body)).toBe(String(w.sent[0]!.body));
+  });
+});
