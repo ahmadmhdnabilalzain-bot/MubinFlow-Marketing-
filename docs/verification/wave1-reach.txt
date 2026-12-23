@@ -128,3 +128,22 @@ After the base branch was merged in (2026-12-23): worker-service 1,013
 passed, host-prod 637, connect-google 146, web 1,439 of 1,445; the six
 others give the same result on the base branch alone. Browser proofs of
 the Google Ads screens and the ad's words pass in that run.
+
+Run of 2026-12-23, the ads order over stand-in platforms: one start
+applied and its answer lost, one platform that will not pause.
+
+  after the launch: meta-c1 live, tiktok-c1 live; both counted as live
+  after closing the order: tiktok-c1 paused, meta-c1 still live
+  to the client: "Facebook and Instagram: we could not pause your
+    campaign. Please open your Facebook and Instagram ads account, find
+    the campaign whose name starts “MubinFlow - Marketing” and press
+    Pause. Our team has been told."
+  to the team: "A campaign should be ended and is live."
+
+worker-service/tests/ads-switch.test.ts kills the process between every
+two steps of a launch, for one platform and for two, then runs the
+month: what is live is always counted, the spend stays within the
+approved sum, and nothing is left running.
+
+The status read (GET /v2/campaigns/{id}/live-status) is taken from the
+connect service's published reference. No platform was called.
