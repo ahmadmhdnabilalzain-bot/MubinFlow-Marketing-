@@ -43,12 +43,11 @@ pointer.
 Props (JSON):
 
 - `cursor` (string, default `silky`): The cursor. values: aero-arrow,
-  custom-pointer, y2k-arrow, y2k-heart-arrow, bit-arrow, bit-heart,
-  y2k-star, ghost, silky, swirl, stardust, pixel-trail, dot-trail,
-  text-flag, click-burst, shockwave, flashlight, particle-web, rope, squish,
-  cloth, fluid-smoke, ink-fluid, ascii-field, magnet-lines, dot-grid-warp,
-  crosshair, dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail,
-  variable-type
+  custom-pointer, bit-arrow, ghost, silky, swirl, stardust, pixel-trail,
+  dot-trail, text-flag, click-burst, shockwave, flashlight, particle-web,
+  rope, squish, cloth, fluid-smoke, ink-fluid, ascii-field, magnet-lines,
+  dot-grid-warp, crosshair, dot-ring, figma, magnetic, liquid-glass,
+  liquid-glass-trail, variable-type
 - `tune` (object, default `{}`): colour0 to colour2, size, speed and the
   cursor's own sliders
 

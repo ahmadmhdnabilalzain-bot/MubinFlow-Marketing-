@@ -12,7 +12,8 @@ describe("the cursor-piece block", () => {
   });
   it("offers every cursor but those that draw an object", () => {
     const drawn = ["y2k-bunny", "y2k-cherry", "kitty", "peepers",
-      "butterfly", "eyes", "bit-pencil", "spring-chain"];
+      "butterfly", "eyes", "bit-pencil", "spring-chain", "y2k-arrow",
+      "bit-heart", "y2k-heart-arrow", "y2k-star"];
     const offered = d.props.properties!["cursor"]!.enum;
     expect(offered).toEqual(MARKETING_CURSORS.map((c) => c.id)
       .filter((id) => !drawn.includes(id)));

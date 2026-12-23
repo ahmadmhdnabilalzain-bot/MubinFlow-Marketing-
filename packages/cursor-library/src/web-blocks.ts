@@ -2,13 +2,11 @@
 // cursors that draw no object, over the mount.
 import type { JsonSchema, WebBlockDescriptor }
   from "../../site-runtime/src/web-blocks";
+import { DRAWN_CURSORS } from "../../../tools/lib/own-pieces.mjs";
 import { MARKETING_CURSORS } from "./cursors";
 
-// these draw an object or a creature, so no page is offered them
-const DRAWN = ["y2k-bunny", "y2k-cherry", "kitty", "peepers", "butterfly",
-  "eyes", "bit-pencil", "spring-chain"];
 const IDS = MARKETING_CURSORS.map((c) => c.id)
-  .filter((id) => !DRAWN.includes(id));
+  .filter((id) => !DRAWN_CURSORS.includes(id));
 
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "cursor-piece", package: "@payroll/marketing-cursor-library",

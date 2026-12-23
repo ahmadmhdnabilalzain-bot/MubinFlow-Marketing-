@@ -86,3 +86,11 @@ describe("the tower reveal", () => {
       message: "the title has no Arabic letter" }] });
   });
 });
+
+it("shows a supplied jewel in macro and never a built one", () => {
+  const size = { width: 1080, height: 1920, fps: 25, out: "o",
+    report: "r", seconds: 8, stones: 5 };
+  const own = gemsJob({ ...size, model: "ring.glb" });
+  expect(own.ok && (own.job as { model: string }).model).toBe("ring.glb");
+  expect(gemsJob(size).ok).toBe(false);
+});

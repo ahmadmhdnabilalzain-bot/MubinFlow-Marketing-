@@ -32,3 +32,9 @@ export const COMPONENT_SHOWS = {
     'gfx-stroke gfx-chart data-bar-race flow-diagram path-morph'),
   'scene-3d': 'extruded type, or the order\'s own model file',
 };
+
+/** Cursors that draw an object, a hand or a creature: no page is
+ * offered them. Type and dot cursors stay. */
+export const DRAWN_CURSORS = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers',
+  'butterfly', 'eyes', 'bit-pencil', 'spring-chain', 'y2k-arrow',
+  'bit-heart', 'y2k-heart-arrow', 'y2k-star'];

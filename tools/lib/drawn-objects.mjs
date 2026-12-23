@@ -7,6 +7,7 @@
 // read it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { DRAWN_CURSORS } from './own-pieces.mjs';
 
 export const WHY = 'objects are never drawn in code: ask the picture '
   + 'seat for a generated picture or film, or use the client\'s own '
@@ -41,8 +42,7 @@ export const DRAWN_VALUES = {
   'fx-piece': { prop: 'name', values: { blob: solid, glass: solid,
     sculpt: solid, orb: solid, star: solid } },
   'cursor-piece': { prop: 'cursor', values: Object.fromEntries(
-    ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers', 'butterfly', 'eyes',
-      'bit-pencil', 'spring-chain'].map((c) => [c,
+    DRAWN_CURSORS.map((c) => [c,
       'it draws an object or a creature in code'])) },
 };
 /** Pieces that hang pictures: without them the shader draws scenery. */

@@ -978,11 +978,7 @@
             "enum": [
               "aero-arrow",
               "custom-pointer",
-              "y2k-arrow",
-              "y2k-heart-arrow",
               "bit-arrow",
-              "bit-heart",
-              "y2k-star",
               "ghost",
               "silky",
               "swirl",
