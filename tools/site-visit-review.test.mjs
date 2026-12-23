@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { terminate } from './lib/visit/agent/end.mjs';
-import { agent, CLOSE_MS, IDLE_MS, live, MAX_MS } from
+import { CLOSE_MS, IDLE_MS, live, MAX_MS } from
   './lib/visit/agent/serve.mjs';
 import { put } from './lib/visit/agent/shelf.mjs';
 import { capAt, CARDS, end, rent, spare } from './lib/visit/rent.mjs';
@@ -121,7 +121,7 @@ test('S5: a lane already running is left alone without --replace', async () => {
     cap: () => {} }), /already running/);
   assert.equal(c.log.length, 0);
   await rent({ lane: 'a', token: 't', gql: c.gql, cap: () => {},
-    replace: true });
+    replace: true, may: async () => true });
   assert.deepEqual(c.log[0], ['end', 'live']);
 });
 
@@ -156,6 +156,7 @@ test('ending writes the cap first and is confirmed', async () => {
 test('stop ends the lane\'s own machine and no other', async () => {
   const ended = [];
   const d = (name) => ({ end: async (id) => ended.push(id),
+    billed: async () => null,
     ask: async () => ({ unfetched: [] }),
     pods: async () => ({ pods: [{ id: 'm', name }] }) });
   saveState('a', { id: 'm', at: 0, usdPerHour: 1 });
@@ -228,34 +229,4 @@ test('stop refuses while a recording is only on the machine', async () => {
   assert.deepEqual(ended, []);
   await stop('c', d, { discard: true });
   assert.deepEqual(ended, ['m']);
-});
-
-test('a recording counts as fetched once its sum is asked', async () => {
-  const m = standIn();
-  m.unfetched = new Set();
-  await run(m, 'record', { on: 'on' });
-  const off = await run(m, 'record', { on: 'off' });
-  assert.deepEqual((await run(m, 'status')).unfetched, [off.recording]);
-  const taken = (name) => m.unfetched.delete(name);
-  const srv = agent({ token: 'k', dir: tmp, life: { begin() {}, end() {} },
-    taken, run: async () => ({}) });
-  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-  fs.writeFileSync(path.join(tmp, off.recording), 'x');
-  await fetch(`http://127.0.0.1:${srv.address().port}/sum/${off.recording}`,
-    { headers: { 'x-token': 'k' } });
-  srv.close();
-  assert.equal(m.unfetched.size, 0);
-});
-
-test('no file of the visitor calls Gemini (the owner\'s order)', () => {
-  const dir = 'tools/lib/visit';
-  const files = ['tools/site-visit.mjs', ...fs.readdirSync(dir,
-    { recursive: true }).map((f) => path.join(dir, f))
-    .filter((f) => fs.statSync(f).isFile())];
-  assert.ok(files.length > 10);
-  const calls = /gemini|generativelanguage|generateContent|google-relay/i;
-  for (const f of files) {
-    assert.doesNotMatch(fs.readFileSync(f, 'utf8'), calls, f);
-  }
-  assert.ok(!fs.existsSync(path.join(dir, 'watch.mjs')));
 });

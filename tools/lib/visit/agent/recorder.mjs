@@ -56,14 +56,24 @@ export function recorder(m) {
     const file = `${m.dir}/${name}.mp4`;
     const child = m.x.spawn('ffmpeg', recordArgs(m.mode, file));
     now = { name: `${name}.mp4`, child, at: m.clock() };
+    // listed from its first frame: whatever happens, it is not forgotten
+    m.unfetched?.add(now.name);
+    const mine = now;
+    child.done.then(() => {
+      if (now !== mine || mine.stopping) return;
+      now = null;
+      m.copy?.add(mine.name);
+    });
     return { recording: now.name, size: rect(m.mode) };
   }
   async function stop() {
     if (!now) throw new Error('nothing is being recorded');
     const { name, child, at } = now;
-    now = null;
+    now.stopping = true;
     child.stdin.write('q');
     const code = await child.done;
+    now = null;
+    m.copy?.add(name);
     const file = `${m.dir}/${name}`;
     const seconds = Math.round(Number(await m.x.run('ffprobe', ['-v',
       'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file])));
@@ -72,7 +82,6 @@ export function recorder(m) {
       throw new Error(`${name}: the recorder failed (exit ${code}); `
         + `${seconds || 0} of ${asked} s were written`);
     }
-    m.unfetched?.add(name);
     return { recording: name, seconds, askedSeconds: asked,
       bytes: await m.size(file) };
   }
