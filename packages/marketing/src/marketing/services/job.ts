@@ -214,19 +214,26 @@ type Change = { next: MarketingStepRecord; kind: MarketingJobEventKind;
 export function marketingStartJobStep(env: Env, k: Key, by: By,
   model: string, orderFileVersion: number):
   A<{ record: MarketingStepRecord }> {
-  return env.store.transaction(k.client, async (tx) => {
-    const record: MarketingStepRecord = { client: k.client,
-      jobNumber: k.job, artifact: k.artifact, role: k.role, kind: k.kind,
-      model, orderFileVersion, round: k.round, started: env.now(), files: [],
-      costUsd: 0,
-      findings: 0, points: [], returns: 0, decidedBy: null, done: false };
-    const made = await tx.create(k.client, "step-record", record);
-    if (!made.ok) return made;
-    const ev = await appendIn(tx, env.now, { client: k.client, job: k.job,
-      by, kind: "step-started", step: k.artifact,
-      what: `${k.role} began ${k.kind}, round ${k.round}` });
-    return ev.ok ? marketingOk({ record }) : ev;
-  });
+  return env.store.transaction(k.client, (tx) =>
+    marketingStartStepIn(tx, env.now, k, by, model, orderFileVersion));
+}
+
+/** The same inside a transaction already open, for a caller whose own
+ * record must be filed with the step or not at all. */
+export async function marketingStartStepIn(tx: MarketingStoreOps,
+  now: () => string, k: Key, by: By, model: string,
+  orderFileVersion: number): A<{ record: MarketingStepRecord }> {
+  const record: MarketingStepRecord = { client: k.client,
+    jobNumber: k.job, artifact: k.artifact, role: k.role, kind: k.kind,
+    model, orderFileVersion, round: k.round, started: now(), files: [],
+    costUsd: 0,
+    findings: 0, points: [], returns: 0, decidedBy: null, done: false };
+  const made = await tx.create(k.client, "step-record", record);
+  if (!made.ok) return made;
+  const ev = await appendIn(tx, now, { client: k.client, job: k.job,
+    by, kind: "step-started", step: k.artifact,
+    what: `${k.role} began ${k.kind}, round ${k.round}` });
+  return ev.ok ? marketingOk({ record }) : ev;
 }
 
 /** Opens a closed step again for the same round: a change the reviewer
