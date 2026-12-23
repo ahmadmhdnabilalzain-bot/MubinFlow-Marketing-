@@ -107,7 +107,23 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
   const filed = async (client: string, job: string) => {
     const l = await store.list(client, "concept-adjustment",
       (r) => r.jobNumber === job);
-    return l.ok ? l.records.length : 0;
+    return l.ok ? l.records.map((x) => x.record) : [];
+  };
+  /** Files what was said back, once: a yes given again, after the chat
+   * could not be saved, finds the one already filed. */
+  const file = async (st: MarketingConceptChat,
+    p: NonNullable<MarketingConceptChat["pending"]>,
+    by: { kind: "client"; id: string }, at: string, said: string) => {
+    const all = await filed(st.client, st.jobNumber);
+    const had = all.find((r) => r.askedAt === p.at
+      && r.concept === p.concept && r.change === p.change);
+    if (had) return marketingOk({ n: had.n });
+    const rec: MarketingConceptAdjustment = { client: st.client,
+      jobNumber: st.jobNumber, n: all.length + 1, kind: "concept-adjust",
+      concept: p.concept, change: p.change, said, by, at, askedAt: p.at };
+    const w = await store.create(st.client, "concept-adjustment", rec);
+    return w.ok ? marketingOk({ n: rec.n })
+      : marketingRefuse("store-failed", w.message);
   };
 
   /** The client says something; the agent answers. An adjustment is
@@ -160,13 +176,9 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     delete (next as { notice?: string }).notice;
     let n: number | undefined;
     if (t.confirmed === true && st.pending) {
-      n = (await filed(st.client, st.jobNumber)) + 1;
-      const rec: MarketingConceptAdjustment = { client: st.client,
-        jobNumber: st.jobNumber, n, kind: "concept-adjust",
-        concept: st.pending.concept, change: st.pending.change, said, by,
-        at };
-      const w = await store.create(st.client, "concept-adjustment", rec);
-      if (!w.ok) return marketingRefuse("store-failed", w.message);
+      const made = await file(st, st.pending, by, at, said);
+      if (!made.ok) return made;
+      n = made.n;
       delete (next as { pending?: unknown }).pending;
     } else if (t.withdrawn === true) {
       delete (next as { pending?: unknown }).pending;

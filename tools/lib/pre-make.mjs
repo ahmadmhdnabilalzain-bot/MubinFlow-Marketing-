@@ -97,9 +97,11 @@ const PICTURE = new Set(["pictures", "picture", "video", "film",
   "logo-marks"]);
 
 /** What a prompt keeps out ("no neon", "without stock photos"), to the end
- * of the clause: naming a ban is not breaking it. */
+ * of its own clause, so naming a ban is not breaking it. A comma ends the
+ * clause, unless it lists single words closed by "or" or "nor". */
 const EXCLUDED = new RegExp("\\b(?:no|not|without|never|avoid|nor|free of)"
-  + "\\b(?:(?!\\bbut\\b)[^.;:\\n])*", "gi");
+  + "\\b(?:(?!\\bbut\\b)[^.,;:\\n])*"
+  + "(?:(?:,\\s*[\\w-]+)*,?\\s+n?or\\b(?:(?!\\bbut\\b)[^.,;:\\n])*)?", "gi");
 
 /** Prompt rules for picture and film plans (ui-bans, 4mn, 4sd). */
 function promptFaults(plan, cfg) {

@@ -30,7 +30,7 @@ not be told. Links point to the public post; nothing is copied.
 - texture: 00:00-00:11 smooth 3D CGI render; 00:11-00:42 sharp, clean digital
   camera footage with no visible film grain.
 - people as ai characters: 00:02-00:06 CGI man in grey striped sweater and
-  jeans, non-speaking, stiff motion. 00:11-00:39 Female realtor (Melissa Orta)
+  jeans, non-speaking, stiff motion. 00:11-00:39 Female realtor ([Realtor])
   in black romper and heels, long dark wavy hair, speaking with natural
   gestures; AI replication would need consistent facial identity, accurate
   lip-sync, natural finger articulation, and wardrobe continuity across
@@ -48,7 +48,7 @@ not be told. Links point to the public post; nothing is copied.
   warp at 00:26-00:27.
 - motion graphics and onscreen type: Bold white/black sans-serif kinetic
   typography (Latin only; no Arabic) popping in sync with speech; 00:40-00:42
-  gold 'MO MELISSA ORTA' house-roof logo and white 'MARZUCCO REAL ESTATE'
+  gold 'MO [Realtor]' house-roof logo and white 'MARZUCCO REAL ESTATE'
   wordmark.
 - captions on screen: 00:00-00:10 centered white bold uppercase word-by-word
   captions with glow and a water-gun emoji at 00:10; 00:11-00:39 dynamic large
@@ -64,7 +64,7 @@ not be told. Links point to the public post; nothing is copied.
 - cuts per 10 seconds: 8
 - ending and call to action: 00:38-00:42 Realtor says 'Comment Lehigh for more
   info' while seated at the island, followed by an exterior shot displaying
-  Melissa Orta and Marzucco Real Estate logos.
+  [Realtor] and Marzucco Real Estate logos.
 - real filming or real product needed: Actual interior and exterior footage of
   the specific Lehigh property, the real lot and street near Gunnery Road, and
   the real realtor's likeness and brokerage branding.
@@ -78,7 +78,7 @@ not be told. Links point to the public post; nothing is copied.
 
 ## 2026-11-18 reel https://www.instagram.com/reel/Df4m4fquZoI/
 - Public numbers: 272 likes, 7 comments, 12929 public Instagram plays, 32 s
-- summary: Real estate update video by Melissa Orta announcing a planned
+- summary: Real estate update video by [Realtor] announcing a planned
   Walmart Supercenter and retail lineup on State Road 82 in Lehigh, combining
   on-camera presenter segments with aerial drone footage and brand logo
   overlays.
@@ -100,7 +100,7 @@ not be told. Links point to the public post; nothing is copied.
   greens and blues boosted in drone shots.
 - texture: Sharp digital camera and drone footage; real-world textures with
   slight motion blur during rapid whip transitions.
-- people as ai characters: One presenter (Melissa Orta): young woman with long
+- people as ai characters: One presenter ([Realtor]): young woman with long
   dark wavy hair, black sleeveless top, black wide-leg pants/skirt, gold
   necklace, hoop earrings, black sandals. Speaking throughout. AI would need
   consistent face, hair, outfit, natural hand gestures, walking gait, and
@@ -119,8 +119,8 @@ not be told. Links point to the public post; nothing is copied.
   light leak/ray overlay (00:02-00:03), and 3D-style pop-up brand logos.
 - motion graphics and onscreen type: Bold sans-serif Latin text ('Lehigh',
   'big news', 'Comment below'); brand logos for Walmart, Panda Express, 7
-  Brew, Wendy's, McDonald's, Taco Bell, AutoZone; closing gold 'MO MELISSA
-  ORTA' and white 'MARZUCCO REAL ESTATE' logos (00:28-00:31).
+  Brew, Wendy's, McDonald's, Taco Bell, AutoZone; closing gold 'MO [Realtor]
+  [Realtor]' and white 'MARZUCCO REAL ESTATE' logos (00:28-00:31).
 - captions on screen: Burned-in dynamic English subtitles in white sans-serif
   with subtle drop shadow, centered/lower-middle, synced word-by-word to
   speech (00:00-00:28).
@@ -134,7 +134,7 @@ not be told. Links point to the public post; nothing is copied.
 - cuts per 10 seconds: 4
 - ending and call to action: 00:25-00:31: Presenter asks 'Which businesses are
   you most excited about? Comment below' while pointing down, followed by
-  closing 'MO Melissa Orta / Marzucco Real Estate' branding over highway drone
+  closing 'MO [Realtor] / Marzucco Real Estate' branding over highway drone
   shot.
 - real filming or real product needed: Actual aerial drone footage of the
   specific Lehigh / State Road 82 land parcels and real presenter
@@ -150,7 +150,7 @@ not be told. Links point to the public post; nothing is copied.
 ## 2026-11-16 reel https://www.instagram.com/reel/Dfzlf6PudPi/
 - Public numbers: 1727 likes, 59 comments, 62635 public Instagram plays, 57 s
 - summary: A 56-second vertical real estate tour showcasing a modern $450,000
-  home in Lehigh Acres, Florida, hosted by realtor Melissa Orta.
+  home in Lehigh Acres, Florida, hosted by realtor [Realtor].
 - format and length: 9:16 vertical, 56 seconds (00:00-00:56).
 - hook first 2s: 00:00-00:02: A realtor walks down a paved driveway toward the
   camera in front of a modern house while 3D metallic '$2,000,000' text floats
@@ -172,7 +172,7 @@ not be told. Links point to the public post; nothing is copied.
   and deep blacks; moderate-to-high contrast.
 - texture: Sharp, clean digital real footage with glossy floor reflections and
   smooth CGI text overlays; no visible film grain.
-- people as ai characters: One female realtor (Melissa Orta): long dark hair,
+- people as ai characters: One female realtor ([Realtor]): long dark hair,
   black romper, black heels. Speaks on-camera (00:00-00:04, 00:21-00:23,
   00:41-00:44, 00:49-00:53) and walks through spaces. AI would need to
   maintain her facial identity, outfit continuity, natural walking gait in
@@ -191,7 +191,7 @@ not be told. Links point to the public post; nothing is copied.
 - motion graphics and onscreen type: Bold 3D metallic '$2,000,000' and
   white/black sans-serif Latin text ('WHY SPEND in MIAMI', 'for under $450k in
   Lehigh ACRES', 'SOUGHT-AFTER NEIGHBORHOODS'); pink-red gradient bar (00:43);
-  gold/white 'MO MELISSA ORTA' and 'MARZUCCO REAL ESTATE' logos (00:54-00:56).
+  gold/white 'MO [Realtor]' and 'MARZUCCO REAL ESTATE' logos (00:54-00:56).
 - captions on screen: Burned-in centered white/black sans-serif word-by-word
   English subtitles throughout (00:09-00:53).
 - music: Upbeat commercial pop/indie-pop track with female vocals; cuts and
@@ -204,9 +204,9 @@ not be told. Links point to the public post; nothing is copied.
 - cuts per 10 seconds: 6
 - ending and call to action: 00:49-00:56: Realtor says 'Contact me for more
   information' in the kitchen, followed by the darkened exterior shot
-  displaying 'MO MELISSA ORTA / MARZUCCO REAL ESTATE'.
+  displaying 'MO [Realtor] / MARZUCCO REAL ESTATE'.
 - real filming or real product needed: Real footage of the specific property
-  at 4007 and the actual licensed realtor Melissa Orta are required for
+  at 4007 and the actual licensed realtor [Realtor] are required for
   authentic real estate representation.
 - why it works: Opens with a strong price-comparison hook ($2M vs. $450k),
   uses rhythmic speed-ramped transitions to keep pace high, and pairs

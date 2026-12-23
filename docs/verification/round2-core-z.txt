@@ -1,0 +1,48 @@
+Live runs of round 2, unit core-z, 2026-12-23. Real code; no paid
+call, nothing sent. Only network answers are scripted.
+
+A. A batch's results with cache tokens, through the gateway and the
+cost report. Price rule read 2026-12-23:
+https://platform.claude.com/docs/en/about-claude/pricing
+filed: cost USD 0.0174; units {"tokensIn":86400,"tokensOut":600,"cacheTokens":
+84000,"cacheRead":80000,"cacheWrite":4000}
+by hand (the page's batch and cache rows): USD 0.0174
+Claude cost by service:
+  social-content                         1 calls  USD     0.0174  cache hit 92
+.6%
+Claude cost by order:
+  o-1                                    1 calls  USD     0.0174
+Claude cost by model:
+  claude-sonnet-5-6                      1 calls  USD     0.0174
+Claude total: 1 calls, USD 0.0174 (held for unknown cost: USD 0.0000)
+lines with no service (old lines): 0
+
+B. A run of a tools test that writes a tracked file:
+  node tools/tmp.mjs node --test tools/build-agents.test.mjs
+# pass 55
+# fail 0
+a tools test left a tracked file changed: org/monitor/line-caps.json
+  exit 1
+
+C. node --import tsx tools/scheduler-scenario.mjs (last lines)
+=== day 0: nothing is due but the first live check (site down) (simulated 2026
+-12-01T09:00Z) ===
+outbox now holds 0 message(s)
+=== day 0 again: a second run does nothing twice (simulated 2026-12-01T09:00Z)
+ ===
+outbox now holds 0 message(s)
+=== day 31: the 30-day reminder is due (simulated 2027-01-01T09:00Z) ===
+outbox now holds 1 message(s)
+=== day 31 again: nothing is sent twice (simulated 2027-01-01T09:00Z) ===
+outbox now holds 1 message(s)
+=== day 91: the 90-day reminder is due (simulated 2027-03-02T09:00Z) ===
+outbox now holds 2 message(s)
+=== site is up: the live check passes, the client is told once (simulated 2027
+-03-06T09:00Z) ===
+outbox now holds 3 message(s)
+=== site is up, again: no check, no second message (simulated 2027-03-06T09:00
+Z) ===
+outbox now holds 3 message(s)
+=== OUTBOX (development transport; nothing was sent) ===
+=== ACTORS FILED (job history, every client) ===
+no person actor was filed

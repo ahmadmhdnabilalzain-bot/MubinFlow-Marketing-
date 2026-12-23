@@ -4,6 +4,7 @@
 // normal and reduced motion, English and Arabic words. No model call, no
 // order, no spend. Numbers only; nothing is judged (4tr).
 //   node --import tsx tools/live/web-gs-enums/prove.mjs <out-dir>
+import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -15,8 +16,7 @@ import { decide, encode, COOKIE_NAME }
   from '../../../packages/site-runtime/src/consent/state.ts';
 
 const out = path.resolve(process.argv[2] ?? 'lab/gs-web-enums/run');
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
+emptyDir(out);
 const say = (s) => process.stdout.write(`${s}\n`);
 const mk = (id, props, inner) => mountOf(id, props)
   .replace(MOUNTS[id].inner, inner);

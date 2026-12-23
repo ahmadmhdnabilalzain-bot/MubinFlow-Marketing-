@@ -160,7 +160,8 @@ export const LIQUID_GLASS_TRAIL: MarketingCursorDef = {
       ...glassLens(stage, `mf-lens-${m.seed}-t${i}`, num(m.s, "bend"), px),
       x: -999, y: -999 }));
     return {
-      alive: () => true,
+      // Out of the stage the sheet is invisible: nothing left to draw.
+      alive: () => false,
       step(f) {
         let tx = f.x, ty = f.y;
         const melt = clamp(f.speed / 400, 0, 1);
@@ -213,7 +214,7 @@ export const VARIABLE_TYPE: MarketingCursorDef = { id: "variable-type",
       "inline-block"; s.style.whiteSpace = "pre"; host.append(s); return s; });
     const w = spans.map(() => num(m.s, "min"));
     return {
-      alive: () => true,
+      alive: () => w.some((v) => v - num(m.s, "min") > 1),
       step(f) {
         const sr = stage.getBoundingClientRect();
         spans.forEach((s, i) => {

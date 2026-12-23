@@ -72,6 +72,17 @@ for (const d of blocks.filter((b) => b.package.endsWith('site-runtime'))) {
   }
 }
 
+// sections: the code is the assembler's own adapter; the file registered
+// for the block must export the mount it names.
+const { ADAPTERS } = await import('./lib/web-runtime/registry.mjs');
+for (const d of blocks.filter((b) => b.package === 'tools/web-runtime')) {
+  const [file, name] = ADAPTERS[d.id] ?? [];
+  const m = file ? await exported(`tools/lib/web-runtime/${file}`) : {};
+  if (name !== d.mount || typeof m[d.mount] !== 'function') {
+    problems.push(`${d.id}: ${d.mount} is not the registered adapter`);
+  }
+}
+
 // web-a: each package lists a block and exports every mount it names.
 for (const p of LISTED) {
   const own = blocks.filter((d) => d.package.endsWith(`marketing-${p}`));

@@ -3,7 +3,7 @@
 // with no console error, draws frames where it has a canvas, keeps its
 // words for reduced motion and for no script, and the camera opens only
 // on the visitor's own press. Skipped (said so) when there is no browser.
-import test from 'node:test';
+import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import { build, browse, tmpRoot } from './live/web-capc-wire/browse.mjs';
 

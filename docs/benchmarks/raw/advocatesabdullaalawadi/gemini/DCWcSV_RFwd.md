@@ -50,8 +50,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: Approximately 0.6 cuts per 10 seconds.
 
-**ending_and_call_to_action**: Speaker invites viewers to contact Abdulla
-  Alawadi & Associates, followed by logo card.
+**ending_and_call_to_action**: Speaker invites viewers to contact [Lawyer A]
+   & Associates, followed by logo card.
 
 **what_it_does**: Shares legal tips for UAE business agreements and promotes the
   law firm.

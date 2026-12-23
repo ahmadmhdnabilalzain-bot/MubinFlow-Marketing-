@@ -7,7 +7,7 @@ not be told. Links point to the public post; nothing is copied.
 
 ## 2026-12-03 reel https://www.instagram.com/reel/DgfQ9fzBA2k/
 - Public numbers: 234 likes, 10 comments, 8885 public Instagram plays, 22 s
-- summary: A 21-second vertical community announcement by Melissa Orta
+- summary: A 21-second vertical community announcement by [Realtor]
   (Marzucco Real Estate) promoting a December 19th Christmas diaper, baby
   wipes, and toy drive at Victory Church in Lehigh Acres.
 - format and length: 9:16 vertical, 21 seconds (00:00-00:21).
@@ -45,7 +45,7 @@ not be told. Links point to the public post; nothing is copied.
   logo reveal (00:18).
 - motion graphics and onscreen type: Bold sans-serif Latin text (white, black,
   blue) with pop/slide animations; 3D-style square icons for Sponsors,
-  Donations, Volunteers (00:12); 'MO Melissa Orta' gold house logo and
+  Donations, Volunteers (00:12); 'MO [Realtor]' gold house logo and
   'Marzucco Real Estate' white wordmark (00:18-00:21). No Arabic text.
 - captions on screen: Burned-in centered white and black sans-serif captions
   synced word-by-word throughout 00:00-00:18 in English, with a white pill
@@ -60,7 +60,7 @@ not be told. Links point to the public post; nothing is copied.
   voice mixed clearly above the background music.
 - cuts per 10 seconds: 4.3
 - ending and call to action: 00:15-00:21: Presenter asks viewers to 'Message
-  us to get involved' and share the video, ending on the Melissa Orta /
+  us to get involved' and share the video, ending on the [Realtor] /
   Marzucco Real Estate logo card.
 - real filming or real product needed: Real presenter likeness, the actual
   Victory Church exterior/parking lot location in Lehigh Acres, and authentic
@@ -74,7 +74,7 @@ not be told. Links point to the public post; nothing is copied.
 
 ## 2026-12-01 reel https://www.instagram.com/reel/DgaG3fchp3J/
 - Public numbers: 592 likes, 20 comments, 22074 public Instagram plays, 33 s
-- summary: A 32-second vertical real estate update by Melissa Orta announcing
+- summary: A 32-second vertical real estate update by [Realtor] announcing
   Target's $9M land purchase and upcoming retail development in Lehigh Acres,
   Florida.
 - format and length: 9:16 vertical, 32 seconds (00:00-00:32).
@@ -93,7 +93,7 @@ not be told. Links point to the public post; nothing is copied.
   desaturated greens, and warm earth tones on dirt pads.
 - texture: Crisp digital smartphone/mirrorless and drone footage, minimal
   grain, real footage with overlaid 2D graphics.
-- people as ai characters: One presenter (Melissa Orta), long dark hair, black
+- people as ai characters: One presenter ([Realtor]), long dark hair, black
   sleeveless keyhole top, black wide-leg pants, black heels, speaking
   throughout. AI must hold consistent face, outfit, natural hand gestures,
   walking gait (00:10-00:13), and accurate lip-sync.
@@ -110,7 +110,7 @@ not be told. Links point to the public post; nothing is copied.
   (00:29-00:32).
 - motion graphics and onscreen type: Clean sans-serif Latin typography (black,
   white, red) popping in on beat; Target (00:00), Publix (00:19), Home Depot
-  (00:20), and gold/white 'MO Melissa Orta / Marzucco Real Estate' logos
+  (00:20), and gold/white 'MO [Realtor] / Marzucco Real Estate' logos
   (00:29-00:32).
 - captions on screen: Burned-in white sans-serif English subtitles centered in
   the lower third during drone shots (00:03-00:10, 00:13-00:21), switching to
@@ -124,7 +124,7 @@ not be told. Links point to the public post; nothing is copied.
   00:18, 00:22); voice mixed clearly above background music.
 - cuts per 10 seconds: 2.2
 - ending and call to action: 00:28-00:32 presenter says 'Follow me to stay
-  updated' followed by a branded end-card for Melissa Orta and Marzucco Real
+  updated' followed by a branded end-card for [Realtor] and Marzucco Real
   Estate.
 - real filming or real product needed: Actual aerial drone footage of the
   specific Lehigh Acres intersection and construction site, plus the real
@@ -173,7 +173,7 @@ not be told. Links point to the public post; nothing is copied.
   cutout, 3x3 photo grid overlay, and pulsing green phone icon.
 - motion graphics and onscreen type: Bold Latin sans-serif kinetic text
   (black, white, blue), price tags ($260,000-$300,000), phone icon, and
-  glowing gold/white end-card logos (MO Melissa Orta, Marzucco Real Estate).
+  glowing gold/white end-card logos (MO [Realtor], Marzucco Real Estate).
   No Arabic.
 - captions on screen: Burned-in English kinetic subtitles synced to dialogue
   at 00:04-00:08, 00:15-00:20, and 00:29-00:32.
@@ -186,7 +186,7 @@ not be told. Links point to the public post; nothing is copied.
   and clear dialogue mixed over ducked background music.
 - cuts per 10 seconds: 4.0
 - ending and call to action: Woman on couch says 'Call me today!' with a green
-  phone icon (00:31-00:32), cutting to Melissa Orta / Marzucco Real Estate
+  phone icon (00:31-00:32), cutting to [Realtor] / Marzucco Real Estate
   logo card (00:32-00:35).
 - real filming or real product needed: Authentic footage of the specific
   Lehigh Acres properties for sale and the real estate agent's likeness and
@@ -235,7 +235,7 @@ not be told. Links point to the public post; nothing is copied.
   flashes, and subtle speed ramps.
 - motion graphics and onscreen type: Large stylized Latin serif words ('this',
   'build', 'Bored', 'Answer', 'Somewhere', 'Lehigh'); iOS-style notification
-  pop-up at 00:26; gold 'MO MELISSA ORTA' logo and white 'MARZUCCO REAL
+  pop-up at 00:26; gold 'MO [Realtor]' logo and white 'MARZUCCO REAL
   ESTATE' logo at 00:27-00:30.
 - captions on screen: Burned-in white sans-serif subtitles, centered, timed to
   speech in English (00:00-00:27).

@@ -1,7 +1,7 @@
 // Mounting an extra shader on a canvas, with the library's rules: no
 // WebGL2 -> the CSS gradient; reduced motion or a low-power hint -> one
 // still frame, no loop; a slow frame budget -> the still frame, loop
-// stopped; a hidden tab -> no drawing.
+// stopped; a hidden tab or a canvas off screen -> no drawing.
 import { FrameBudget, choose, cssGradient, readHints, type Hints }
   from "@payroll/marketing-site-shaders";
 import type { MarketingMountOptions, MarketingMounted,
@@ -70,16 +70,29 @@ export function extraMountShader(canvas: HTMLCanvasElement, id: string,
     }
     raf = requestAnimationFrame(tick);
   };
+  let inView = true;
   const onVisible = (): void => {
-    const hidden = document.visibilityState === "hidden";
+    const hidden = document.visibilityState === "hidden" || !inView;
     budget.setHidden(hidden);
     cancelAnimationFrame(raf);
     if (!hidden && state.mode === "shader" && !stopped)
       raf = requestAnimationFrame(tick);
   };
+  const watch = typeof IntersectionObserver === "function"
+    ? new IntersectionObserver((es) => {
+      const next = es[es.length - 1]?.isIntersecting ?? inView;
+      if (next !== inView) { inView = next; onVisible(); }
+    }) : null;
+  const calm = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const turned = (): void => {
+    if (!calm?.matches || stopped || state.mode !== "shader") return;
+    cancelAnimationFrame(raf); state.reason = "reduced-motion"; still();
+  };
   if (choice.mode === "static") still();
   else {
+    calm?.addEventListener?.("change", turned);
     document.addEventListener("visibilitychange", onVisible);
+    watch?.observe(canvas);
     raf = requestAnimationFrame(tick);
   }
   return {
@@ -89,7 +102,9 @@ export function extraMountShader(canvas: HTMLCanvasElement, id: string,
     update(next) { s = extraShaderNormalise(id, next);
       if (state.mode === "still") still(); },
     stop() { stopped = true; cancelAnimationFrame(raf);
-      document.removeEventListener("visibilitychange", onVisible); },
+      document.removeEventListener("visibilitychange", onVisible);
+      watch?.disconnect();
+      calm?.removeEventListener?.("change", turned); },
     dispose() {
       this.stop();
       canvas.removeEventListener("webglcontextlost", lost);

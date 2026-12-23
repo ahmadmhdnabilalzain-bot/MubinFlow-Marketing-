@@ -6636,15 +6636,15 @@
   ]},
   {"file":
    "README.md",
-   "hash":"3c2d83533c",
+   "hash":"748ee68438",
    "tags":[
-   "form","checks","site","brief","client's","copy","live","motion"
+   "form","brief","checks","site","client's","copy","live","motion"
   ],"sections":[
    [1,1,"Micro-starter"],
    [8,2,"What is in it"],
    [20,2,"How the agent uses it"],
    [28,2,"Where things live"],
-   [40,2,"Before it ships"]
+   [41,2,"Before it ships"]
   ]}
  ]},
  {"dir":"templates/spatial-starter","files":[

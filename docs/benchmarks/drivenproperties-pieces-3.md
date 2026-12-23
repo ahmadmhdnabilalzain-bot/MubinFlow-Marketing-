@@ -148,7 +148,7 @@ not be told. Links point to the public post; nothing is copied.
   executive authority, keeping dense market figures engaging.
 - one short quote: So, 7.3 billion in transaction, great liquidity metric.
 - post caption: 193 characters, English, 0 emoji, 0 hashtags; call to action
-  words: none seen; first line: "Monday Hot Take with Abdullah Alajaji,
+  words: none seen; first line: "Monday Hot Take with [Founder],
   Founder & CEO."
 
 ## 2026-11-23 picture https://www.instagram.com/p/DgFhaIAtoyM/

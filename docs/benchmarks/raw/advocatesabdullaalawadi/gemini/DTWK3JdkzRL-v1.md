@@ -11,14 +11,14 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "light": "warm indoor office lighting and evening outdoor ambient light",
  "grade_and_texture": "natural, slightly warm digital finish",
  "product_or_subject": "Employee of the year 2025 awards ceremony and team
-  dinner at Abdulla Alawadi & Associates",
+  dinner at [Lawyer A] & Associates",
  "people": "real people, firm leadership and employees in Emirati traditional
   attire and Western business wear",
  "motion_graphics": "3-2-1 countdown, logo title card, 3D cube and flip
   transitions, split-screen frames",
  "type_latin_arabic": "clean sans-serif Latin and Arabic lettering",
- "onscreen_text_quote": "Employee of the year 2025 عبد الله العوضي ومشاركوه
-  ABDULLA ALAWADI & ASSOCIATES",
+ "onscreen_text_quote": "Employee of the year 2025 [Lawyer A] ومشاركوه
+  [Lawyer A] & ASSOCIATES",
  "sound_music_voice": "upbeat pop-rock song (Hall of Fame) with brief Arabic
   speech",
  "spoken_language": "Arabic",
@@ -27,7 +27,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
   award title card.",
  "aspect_ratio": "9:16",
  "what_it_does": "Celebrates the 2025 Employee of the Year awardees and team at
-  Abdulla Alawadi & Associates.",
+  [Lawyer A] & Associates.",
  "why_it_works": "Pairs authentic award moments and team photos with uplifting
   music to highlight company culture.",
  "needs_real_filming": "Real employees, firm leadership, actual boardroom,

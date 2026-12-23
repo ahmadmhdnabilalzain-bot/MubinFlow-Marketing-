@@ -105,7 +105,7 @@ Approximately 3 to 4 cuts per 10 seconds.
 ## ending_and_cta
 
 White end-card featuring Dopamine Travel logo, orange 'احجز الآن' button,
-dopaminetravel.com, and WhatsApp +971 4577 3380.
+dopaminetravel.com, and WhatsApp [phone].
 
 ## ai_generation_notes
 

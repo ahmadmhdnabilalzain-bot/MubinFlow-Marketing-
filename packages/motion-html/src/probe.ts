@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 export type Probe = {
   duration: number;
@@ -17,7 +18,7 @@ export function probe(file: string): Probe {
     ["-v", "error", "-count_frames", "-select_streams", "v:0",
      "-show_entries", "stream=nb_read_frames,width,height:format=duration",
      "-of", "json", file],
-    { encoding: "utf8" },
+    { encoding: "utf8", ...ffLimit("ffprobe") },
   );
   const j = JSON.parse(out) as {
     streams: { nb_read_frames: string; width: number; height: number }[];
@@ -40,7 +41,7 @@ export function sample(file: string, at: number, w = 64, h = 64): Buffer {
     "ffmpeg",
     ["-v", "error", "-ss", String(at), "-i", file, "-frames:v", "1",
      "-vf", `scale=${w}:${h},format=gray`, "-f", "rawvideo", "-"],
-    { maxBuffer: 1 << 20 },
+    { maxBuffer: 1 << 20, ...ffLimit("ffmpeg", ["-i", file]) },
   );
 }
 
@@ -52,10 +53,9 @@ export function saveFrame(
 ) {
   mkdirSync(dir, { recursive: true });
   const to = join(dir, name);
-  execFileSync("ffmpeg", [
-    "-v", "error", "-y", "-ss", String(at), "-i", file,
-    "-frames:v", "1", to,
-  ]);
+  const args = ["-v", "error", "-y", "-ss", String(at), "-i", file,
+    "-frames:v", "1", to];
+  execFileSync("ffmpeg", args, ffLimit("ffmpeg", args));
   return to;
 }
 

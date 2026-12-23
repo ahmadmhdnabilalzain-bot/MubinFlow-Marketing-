@@ -4,7 +4,7 @@ Piece: https://www.instagram.com/reel/DgxWOs2Npse/
 Model: gemini-4-hydrogen; status completed; id None
 Usage: 3857 in, 1145 out, 2016 thought tokens
 
-- summary: Short real estate reel featuring realtor Melissa Orta offering
+- summary: Short real estate reel featuring realtor [Realtor] offering
   negotiation and builder-incentive help for buyers in Lehigh Acres, mixing
   talking-head clips with a fast property tour.
 - format_and_length: 9:16 vertical, 24 seconds (00:00-00:24).
@@ -38,7 +38,7 @@ Usage: 3857 in, 1145 out, 2016 thought tokens
 - motion_graphics_and_onscreen_type: Bold sans-serif Latin text; 00:00-00:07
   kinetic stacked words in black and white; 00:13-00:16 "$260,000",
   "$275,000", "$300,000" over 3D house cards; 00:22-00:24 glowing gold "MO
-  MELISSA ORTA" and white "MARZUCCO REAL ESTATE" logos.
+  [Realtor]" and white "MARZUCCO REAL ESTATE" logos.
 - captions_on_screen: Burned-in Spanish subtitles; 00:00-00:07 large kinetic
   black and white display type; 00:10-00:21 smaller clean white sans-serif
   centered at lower third, synced word-by-word.
@@ -53,11 +53,11 @@ Usage: 3857 in, 1145 out, 2016 thought tokens
   00:08-00:17 tour and 00:22-00:24 outro.
 - cuts_per_10_seconds: 3.8
 - ending_and_call_to_action: 00:18-00:21 realtor says "Comenta casa" to find a
-  dream home; 00:22-00:24 ends on "MO MELISSA ORTA / MARZUCCO REAL ESTATE"
+  dream home; 00:22-00:24 ends on "MO [Realtor] / MARZUCCO REAL ESTATE"
   logo card.
 - real_filming_or_real_product_needed: Real footage of the specific Lehigh
-  Acres properties, exact builder floor plans, and the actual realtor Melissa
-  Orta for authentic local representation.
+  Acres properties, exact builder floor plans, and the actual realtor [Realtor]
+  [Realtor] for authentic local representation.
 - why_it_works: Pairs a direct location hook with fast, beat-synced property
   visuals and concrete price tiers ($260k-$300k) to build urgency and drive
   comment engagement.

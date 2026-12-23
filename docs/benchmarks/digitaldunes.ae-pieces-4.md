@@ -40,7 +40,7 @@ https://www.instagram.com/p/DQelVZsD5MG/
 - Sound effects and mix: not visible
 - Edit pace: not visible
 - Ending and CTA: Slide 4 ends with 'Book Your Shoot' and the phone number '+971
-  56 111 6651'.
+  [phone]'.
 - Aspect: 4:5 vertical
 - Language: English
 - Cuts: about 0.
@@ -83,7 +83,7 @@ https://www.instagram.com/p/DP1a3r_D_WS/
 - Sound effects and mix: not visible
 - Edit pace: not visible
 - Ending and CTA: Slide 6 ends with the text 'STOP BLENDING IN MAKE THEM NOTICE'
-  and the phone number '+971 56 111 6651'.
+  and the phone number '[phone]'.
 - Aspect: 4:5 vertical
 - Language: English written; spoken not visible.
 - Cuts: about 6.

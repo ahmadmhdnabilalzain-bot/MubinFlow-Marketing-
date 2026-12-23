@@ -4,6 +4,7 @@
 // writes nothing and exits 1 when the file differs.
 import fs from 'node:fs';
 import { allItems, GENERATED_QUESTION } from './lib/ui-bans.mjs';
+import { pathToFileURL } from 'node:url';
 
 export const OUT = 'docs/standards/ui-bans-judge.md';
 const KINDS = [['picture', 'Picture judge'], ['visual', 'Visual judge'],
@@ -59,7 +60,7 @@ export function build() {
   return out.join('\n');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const text = build();
   const have = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
   if (process.argv.includes('--check')) {

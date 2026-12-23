@@ -181,7 +181,7 @@ https://www.instagram.com/p/Dere0e0D6Y4/
 - Sound effects and mix: not visible
 - Edit pace: not visible
 - Ending and CTA: Slide 6 ends with "Your brand deserves marketing built for
-  what's next" and the phone number "+971 58 545 6651".
+  what's next" and the phone number "[phone]".
 - Aspect: 4:5 vertical
 - Language: Written English; spoken language not visible.
 - Cuts: about 0.

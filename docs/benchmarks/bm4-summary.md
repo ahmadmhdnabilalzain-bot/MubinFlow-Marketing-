@@ -50,7 +50,7 @@ the pack gives a working path and no quality doubt.
 
 1. People on camera for 30 to 110 s as AI characters: a speaking
    executive walking one take (Driven), a realtor walking and talking
-   through a house (Orta), a presenter in an interview set. Needs one
+   through a house ([Realtor]), a presenter in an interview set. Needs one
    face, hands, outfit, gait, Gulf or American English lip-sync, held
    across shots. The speech-to-camera playbook says this fails most at
    first attempt. Closes with: a test of 8 s talking-head clips from a
@@ -82,7 +82,7 @@ the pack gives a working path and no quality doubt.
    and a rights step in the brief; compliance rules on likeness.
 
 Also Close, not top five: 3D camera-tracked kinetic type and speed
-ramps (Orta), long-exposure light streaks and whip blur (Emaar), CGI
+ramps ([Realtor]), long-exposure light streaks and whip blur (Emaar), CGI
 tower reveals with wireframe and particles (Binghatti, Blender 5.3).
 All have packs; none has been run on a clip.
 

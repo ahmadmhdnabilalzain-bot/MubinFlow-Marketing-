@@ -58,7 +58,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: Approximately 1.7 cuts per 10 seconds.
 
-**ending_and_call_to_action**: Ends with company logo 'ABDULLA ALAWADI &
+**ending_and_call_to_action**: Ends with company logo '[Lawyer A] &
   ASSOCIATES' and website 'WWW.ABDULLAALAWADI.COM'.
 
 **what_it_does**: Informs viewers about the legal consequences of removing

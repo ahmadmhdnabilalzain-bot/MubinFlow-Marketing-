@@ -28,7 +28,7 @@ in SEO, since 2009
 
 incl. Dubai’s Best SEO Agency 2026
 
-[Get a Free SEO & AI-Visibility Audit](https://wa.me/971528286005?text=Hi%2C%20I%27d%20like%20a%20free%20SEO%20%26%20AI-Visibility%20Audit.) [Call +971 52 828 6005](tel:+971528286005)
+[Get a Free SEO & AI-Visibility Audit](https://wa.me/[phone]?text=Hi%2C%20I%27d%20like%20a%20free%20SEO%20%26%20AI-Visibility%20Audit.) [Call [phone]](tel:[phone])
 
 ![SEO Tech Experts Dubai SEO agency](assets/img/optimized/hero-960.webp)
 
@@ -44,7 +44,7 @@ Our difference is simple: we started as a pure SEO company, so every service we 
 -   Featured in Gulf News, Khaleej Times, Gulf Today and CEO Weekly
 -   Listed on Clutch, GoodFirms and DesignRush · Proud BNI Central Dubai member
 
-<table><caption>SEO Tech Experts – key facts</caption><tbody><tr><th scope="row">Legal name</th><td>SEO Tech Experts LLC</td></tr><tr><th scope="row">Founded</th><td>2009</td></tr><tr><th scope="row">Founder</th><td>Sachin Gupta (Director, SEO Consultant)</td></tr><tr><th scope="row">Office</th><td>106 Bay Square 11, Business Bay, Dubai, UAE</td></tr><tr><th scope="row">Trade License</th><td>2311819.01</td></tr><tr><th scope="row">Core services</th><td>SEO, Local SEO / Google Business Profile, AEO, GEO, Arabic SEO, Technical SEO, Web Design, PPC</td></tr><tr><th scope="row">Languages</th><td>English, Arabic</td></tr><tr><th scope="row">Areas served</th><td>All 7 Emirates and Saudi Arabia</td></tr><tr><th scope="row">SEO pricing</th><td>From AED 2,999 per month</td></tr><tr><th scope="row">Contact</th><td><a href="tel:+971528286005" rel="nofollow">+971 52 828 6005</a> · <a href="mailto:hello@seotechexperts.ae" rel="nofollow">hello@seotechexperts.ae</a></td></tr></tbody></table>
+<table><caption>SEO Tech Experts – key facts</caption><tbody><tr><th scope="row">Legal name</th><td>SEO Tech Experts LLC</td></tr><tr><th scope="row">Founded</th><td>2009</td></tr><tr><th scope="row">Founder</th><td>Sachin Gupta (Director, SEO Consultant)</td></tr><tr><th scope="row">Office</th><td>106 Bay Square 11, Business Bay, Dubai, UAE</td></tr><tr><th scope="row">Trade License</th><td>2311819.01</td></tr><tr><th scope="row">Core services</th><td>SEO, Local SEO / Google Business Profile, AEO, GEO, Arabic SEO, Technical SEO, Web Design, PPC</td></tr><tr><th scope="row">Languages</th><td>English, Arabic</td></tr><tr><th scope="row">Areas served</th><td>All 7 Emirates and Saudi Arabia</td></tr><tr><th scope="row">SEO pricing</th><td>From AED 2,999 per month</td></tr><tr><th scope="row">Contact</th><td><a href="tel:[phone]" rel="nofollow">[phone]</a> · <a href="mailto:hello@seotechexperts.ae" rel="nofollow">hello@seotechexperts.ae</a></td></tr></tbody></table>
 
 Search has changed
 

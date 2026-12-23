@@ -1,6 +1,7 @@
 // The scheduler (LEDGER 4qp, 4qt, 4qz): one entry point that, each run,
 // takes every client's timed work forward by itself: the follow-up
-// tick (30- and 90-day "no host yet" reminders), the live checks that
+// tick (30- and 90-day "no host yet" reminders), the clean-up of saved
+// hosting logins, the live checks that
 // are due on their retry schedule, and the hand-over of queued client
 // messages to the send channel. Nothing waits on a person. Running it
 // twice in a row does nothing the second time: reminders are queued
@@ -47,13 +48,16 @@ export type SchedulerDeps = {
   http: Http; resolver: Resolver;
   /** The orders that wait on the client (4rg, 4rm); absent: none. */
   orders?: OrderWatch;
+  /** Destroys the client's saved hosting logins that have run out
+   * (4np); gives the jobs it ended. Absent: the host keeps none. */
+  sweepLogins?(client: string): Promise<string[]>;
 };
 
 /** What one run did, for a log line. */
 export type SchedulerReport = { at: string;
   clients: { client: string; reminders: string[];
     live: { job: string; ran: boolean; passed: boolean; why?: string }[];
-    orders: string[];
+    orders: string[]; cleaned: string[];
     sent: string[]; held: string[]; problems: string[] }[] };
 
 const COLLECTION = "live-state";
@@ -146,8 +150,12 @@ export async function runScheduler(d: SchedulerDeps):
   const report: SchedulerReport = { at: d.env.now(), clients: [] };
   for (const client of await d.clients()) {
     const c: SchedulerReport["clients"][number] = { client,
-      reminders: [], live: [], orders: [], sent: [], held: [], problems: [] };
+      reminders: [], live: [], orders: [], cleaned: [], sent: [],
+      held: [], problems: [] };
     report.clients.push(c);
+    // on its own: a fault here or later must not stop the other
+    try { c.cleaned = await d.sweepLogins?.(client) ?? []; }
+    catch (x) { c.problems.push(String((x as Error)?.message ?? x)); }
     try {
       const f = await marketingFollowUpTick(d.env, client);
       if (f.ok) c.reminders = f.queued; else c.problems.push(f.message);

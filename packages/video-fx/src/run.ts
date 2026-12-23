@@ -8,6 +8,7 @@ import { VideoEncoder } from './encode';
 import { FrameHistory } from './history';
 import { type StepContext, videoFxPreset } from './presets';
 import { type ClipInfo, probeClip } from './tool';
+import { ffLimit } from '../../../tools/lib/ff-limit.mjs';
 
 export interface VideoFxOptions {
   input: string;
@@ -40,6 +41,7 @@ export async function runVideoFx(o: VideoFxOptions): Promise<VideoFxResult> {
   const size = fitEven(source.width, source.height, o.maxWidth ?? 480);
   const fps = o.fps ?? (Math.round(source.fps * 100) / 100 || 24);
   const enc = new VideoEncoder(o.output, { ...size, fps,
+    seconds: o.limit ? o.limit / fps : source.durationS,
     ...(o.ffmpeg ? { ffmpeg: o.ffmpeg } : {}) });
   const history = new FrameHistory(preset.depth);
   const ctx: StepContext = { frame: undefined as never, history,

@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { createBooking, recordedCalendar, UAE_WEEK } from "../src";
+import {
+  createBooking, memoryBookings, recordedCalendar, UAE_WEEK,
+} from "../src";
 import { dayStart, MIN_MS } from "../src/uaetime";
 
 const day = dayStart("2026-12-21")!;
 const at = (h: number, m = 0) => day + (h * 60 + m) * MIN_MS;
 function make() {
   const cal = recordedCalendar();
-  const svc = createBooking({ calendar: cal.port, hours: UAE_WEEK,
+  const svc = createBooking({ store: memoryBookings(),
+    calendar: cal.port, hours: UAE_WEEK,
     baseUrl: "https://c.example", durationMin: 60, bufferMin: 15,
     now: () => day - 86_400_000 });
   return { cal, svc };

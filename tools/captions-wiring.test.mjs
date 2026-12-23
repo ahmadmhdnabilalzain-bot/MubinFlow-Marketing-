@@ -11,9 +11,10 @@ import { missingNeeds, needText } from './lib/py-need.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 // the caption writer runs on the real python (CAPTIONS_PYTHON), which
-// needs pysubs2: a machine without it is told so, not left to fail
+// needs pysubs2, and the reel needs the studio's fonts: a machine
+// without either is told so, not left to fail on a missing file
 const miss = missingNeeds(process.env.CAPTIONS_PYTHON || 'python3',
-  ['pysubs2']);
+  ['pysubs2'], { fonts: true });
 const r = miss.length ? { status: 1, stderr: needText(miss) }
   : spawnSync(process.execPath, ['--import', 'tsx',
     'tools/lib/captions-wiring-cases.mjs'], { cwd: root,

@@ -9,7 +9,7 @@ import {
 describe("4gb: the chat hides contact details", () => {
   it("hides a phone number, an email and a link", () => {
     const m = marketingUgcChatMessage("Call +971 50 123 4567 or "
-      + "sara@mail.com or see https://insta.example/sara ok");
+      + "sara@example.com or see https://insta.example/sara ok");
     expect(m.hidden).toEqual(["email", "link", "phone"]);
     expect(m.text).not.toMatch(/971|@|https/);
   });

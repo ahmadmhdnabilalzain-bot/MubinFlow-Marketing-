@@ -2,7 +2,7 @@
 // scene-sequence clip, a shader written from the client's brief and
 // the embed-target files (R2B, W-CAP-BUILD). Each test fails when the
 // block cannot be placed from an order.
-import test from 'node:test';
+import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -127,4 +127,4 @@ test('shader-author-loop bakes the shader the model port wrote: a '
   const j = JSON.parse(spawnSync('ffprobe', ['-v', 'error', '-show_entries',
     'format=duration', '-of', 'json', path.join(o.dir, mp4)]).stdout);
   assert.equal(Math.round(Number(j.format.duration)), 12);
-}, { timeout: 120000 });
+});

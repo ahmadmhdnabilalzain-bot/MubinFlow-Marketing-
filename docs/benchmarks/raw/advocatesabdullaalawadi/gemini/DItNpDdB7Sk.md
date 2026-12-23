@@ -31,8 +31,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **effects**: Blue horizontal accent bar, top blue gradient, bottom dark
   vignette.
 
-**motion_graphics_and_onscreen_type**: Static sans-serif text: 'MR. IBRAHIM
-  HANIFEH', 'Partner at Abdulla Alawadi & Associates...', and firm logo.
+**motion_graphics_and_onscreen_type**: Static sans-serif text: 'Mr. [Lawyer C]
+  HANIFEH', 'Partner at [Lawyer A] & Associates...', and firm logo.
 
 **captions_or_subtitles_on_screen**: not visible
 
@@ -47,10 +47,10 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **ending_and_call_to_action**: No explicit call to action; announces DIFC Courts
   registration.
 
-**what_it_does**: Announces Ibrahim Hanifeh's official registration as a
+**what_it_does**: Announces [Lawyer C]'s official registration as a
   practitioner before the DIFC Courts.
 
-**real_product_or_venue_needed**: Real person (Ibrahim Hanifeh) and law firm
+**real_product_or_venue_needed**: Real person ([Lawyer C]) and law firm
   branding; office backdrop.
 
 **confidence**: 0.95

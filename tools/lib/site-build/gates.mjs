@@ -1,9 +1,11 @@
 // The browser reads the site QA gate does not do, on every page: no
 // sideways scroll from 320 to 1440 px, and the paint and layout-shift
 // budget (LEDGER 4tc) on a phone width. Free: no model.
+import { all } from '../site-all.mjs';
 import { launchQa } from '../site-qa.mjs';
 import { serve } from '../site-qa-serve.mjs';
 import { smallType, TYPE_FLOOR } from './pages/type-size.mjs';
+import { pageScreens, repeatFaults } from './screen-gates.mjs';
 
 export const WIDTHS = [320, 390, 768, 1024, 1440];
 export const BUDGET = { lcp: 2500, cls: 0.1 };
@@ -38,7 +40,7 @@ async function overflowOf(page, width) {
   });
 }
 
-async function readPage(browser, url) {
+async function readPage(browser, url, known) {
   const ctx = await browser.newContext({ viewport: { width: 390,
     height: 844 }, isMobile: true });
   try {
@@ -62,21 +64,31 @@ async function readPage(browser, url) {
         faults.push(...small.map((s) => `${w} px: ${s}`));
       }
     }
-    return { lab, faults };
+    const screens = await pageScreens(page, known);
+    return { lab, faults: [...faults, ...screens.faults], ids: screens.ids };
   } finally { await ctx.close(); }
 }
 
 /** { faults: Map file -> [..], lab: Map file -> {lcp, cls} }. */
-export async function layoutFaults(dir, files) {
+/** `repeats` false: a staged home with no product stories shows every
+ * signed screen, so a product page has none of its own to show. */
+export async function layoutFaults(dir, files, known, { repeats = true }
+  = {}) {
   const site = await serve(dir);
   const browser = await launchQa();
   const faults = new Map();
   const lab = new Map();
+  const screens = new Map();
   try {
     for (const f of files) {
-      const r = await readPage(browser, `${site.origin}/${f}`);
+      const r = await readPage(browser, `${site.origin}/${f}`,
+        known);
       faults.set(f, r.faults);
       lab.set(f, r.lab);
+      screens.set(f, r.ids);
+    }
+    for (const [f, again] of repeats ? repeatFaults(screens) : []) {
+      faults.set(f, [...faults.get(f), ...again]);
     }
   } finally { await browser.close(); await site.close(); }
   return { faults, lab };
@@ -93,7 +105,7 @@ export async function pool(items, n, job) {
       out[i] = await job(items[i], i);
     }
   };
-  await Promise.all(Array.from({ length: Math.min(n, items.length) },
-    worker));
+  // the jobs may be paid seats: one failing waits for the others
+  await all(Array.from({ length: Math.min(n, items.length) }, worker));
   return out;
 }

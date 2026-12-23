@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE } from "./i18n/config";
 import { cookiePath } from "./lib/base-path";
 import { switchedOff } from "./server/flags";
+import { bodyRefused } from "./lib/body-limit";
 import { langOf, withLocaleCookie } from "./lib/lang-param";
 import { maintenanceReply } from "./lib/maintenance";
 import { correlationOf }
@@ -59,6 +60,8 @@ export function proxy(req: NextRequest) {
   const down = maintenanceReply(req.nextUrl.pathname);
   if (down) { down.headers.set("x-request-id", id); return down; }
   if (switchedOff(req.nextUrl.pathname)) return plain(404, "Not found", id);
+  const over = bodyRefused(req.method, req.nextUrl.pathname, req.headers);
+  if (over) return plain(over, "Too large to send", id);
   const nonce = btoa(crypto.randomUUID());
   const csp = policy(nonce, process.env.NODE_ENV !== "production",
     /^\/client\/job\/[^/]+\/?$/.test(req.nextUrl.pathname),
@@ -78,7 +81,10 @@ export function proxy(req: NextRequest) {
   return res;
 }
 
+// The streamed upload addresses are left out: the proxy would keep only
+// the first part of a long body, and the rest would be lost.
 export const config = { matcher: [{
-  source: "/((?!_next/static|_next/image|favicon.ico).*)",
+  source:
+"/((?!_next/(?:static|image)|favicon.ico|client/(?:model/|upload/(?!fin))).*)",
   missing: [{ type: "header", key: "next-router-prefetch" },
     { type: "header", key: "purpose", value: "prefetch" }] }] };

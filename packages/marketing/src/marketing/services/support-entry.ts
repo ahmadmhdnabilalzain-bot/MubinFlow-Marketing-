@@ -12,7 +12,19 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
 import type { MarketingStore } from "../ports/store";
 import { marketingSupportRoute } from "./support-seats";
 
+/** Counts tries: 0 when this one is counted, else the seconds to wait.
+ * The production host keeps the counts in its database. */
+export interface MarketingTryCounter {
+  hit(key: string, max: number, ms: number): Promise<number>;
+}
+
+/** Entries in one hour: from one e-mail address, and from one visitor. */
+export const MARKETING_SUPPORT_TRIES = { address: 5, visitor: 10 };
+const HOUR = 3_600_000;
+
 export type MarketingSupportEnv = { store: MarketingStore;
+  /** No counter, no filing. */
+  limit?: MarketingTryCounter | undefined;
   now: () => string;
   /** The client entries of visitors with no account are filed under. */
   fallbackClient: string;
@@ -22,6 +34,8 @@ export type MarketingSupportEnv = { store: MarketingStore;
 export type MarketingSupportInput = {
   /** The signed-in client, or none for a visitor. */
   client: string | null; topic: MarketingSupportTopic; email: string;
+  /** Who is asking: the signed-in person, or the visitor's network. */
+  visitor: string;
   order?: string | undefined; message: string; lang: "en" | "ar" };
 
 const one = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -35,6 +49,8 @@ export async function marketingFileSupport(env: MarketingSupportEnv,
   const message = one(i.message);
   const forwardTo = env.forwardTo?.trim() || undefined;
   const route = marketingSupportRoute(i.topic);
+  const over = await counted(env.limit, i.email, i.visitor);
+  if (over) return over;
   for (let tries = 0; tries < 5; tries += 1) {
     const all = await env.store.list(client, "support-entry");
     if (!all.ok) return marketingRefuse("store-failed", all.message);
@@ -68,6 +84,21 @@ export async function marketingFileSupport(env: MarketingSupportEnv,
     return marketingOk({ entry: parsed.data });
   }
   return marketingRefuse("store-failed", "no free entry number");
+}
+
+/** Counts this filing against its address and its visitor; the
+ * refusal when either is past its limit or cannot be counted. */
+async function counted(limit: MarketingTryCounter | undefined,
+  email: string, visitor: string) {
+  if (!limit) {
+    return marketingRefuse("no-limit", "support is not taken here now");
+  }
+  const max = MARKETING_SUPPORT_TRIES;
+  const wait = await limit.hit(`support-address:${email.toLowerCase()}`,
+    max.address, HOUR) || await limit.hit(`support-visitor:${visitor}`,
+    max.visitor, HOUR);
+  return wait ? marketingRefuse("too-many", "too many messages; try again "
+    + "later") : null;
 }
 
 /** The message as the forwarded line carries it: a long one says

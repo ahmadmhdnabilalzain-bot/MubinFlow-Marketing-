@@ -3,6 +3,7 @@
 // and names its source. Anything less is left out, so its block is not
 // offered.
 import fs from 'node:fs';
+import { uaeToday } from '../../uae-today.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const DAY = /^\d{4}-\d\d-\d\d$/;
@@ -18,12 +19,12 @@ const read = (ref, load) => {
 };
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
-/** A real day that has come. */
-const past = (d) => DAY.test(d ?? '') && !Number.isNaN(Date.parse(d))
-  && new Date(d).toISOString().startsWith(d) && Date.parse(d) <= Date.now();
+/** A real day that has come in the UAE: it starts at Dubai's midnight. */
+const past = (d, now) => DAY.test(d ?? '') && !Number.isNaN(Date.parse(d))
+  && new Date(d).toISOString().startsWith(d) && d <= uaeToday(now);
 
-const quoteOk = (q) => both(q.quote) && both(q.name) && Boolean(q.source)
-  && past(q.consentedOn);
+const quoteOk = (q, now) => both(q.quote) && both(q.name) && Boolean(q.source)
+  && past(q.consentedOn, now);
 
 /** Words filed in one language only would vanish from the other page. */
 const paired = (v) => v === undefined || both(v);
@@ -41,7 +42,8 @@ function pricesOf(p) {
 
 /** { proof: [quote], prices: list or null } from the order's
  * `siteProof.file` and `priceList.file`. */
-export function filedOf(order, load = json) {
-  return { proof: list(read(order.siteProof, load)?.quotes).filter(quoteOk),
+export function filedOf(order, load = json, now = Date.now()) {
+  const quotes = list(read(order.siteProof, load)?.quotes);
+  return { proof: quotes.filter((q) => quoteOk(q, now)),
     prices: pricesOf(read(order.priceList, load)) };
 }

@@ -4,8 +4,8 @@
 import * as THREE from "three";
 import { marketingNormalise } from "../../mockup-studio/src/controls";
 import { marketingModel } from "../../mockup-studio/src/models/index";
-import { marketingPaint, marketingStudio, type Studio } from
-  "../../mockup-studio/src/stage";
+import { marketingDispose, marketingPaint, marketingStudio, type Studio }
+  from "../../mockup-studio/src/stage";
 import { screenFitRect, type ScreenFit } from "../src/fit";
 
 const EDGE = 1280;
@@ -15,6 +15,7 @@ let screen: HTMLCanvasElement;
 let tex: THREE.CanvasTexture;
 
 function open(id: string) {
+  if (studio) marketingDispose(studio);
   const model = marketingModel(id);
   const a = model.aspect;
   screen = document.createElement("canvas");

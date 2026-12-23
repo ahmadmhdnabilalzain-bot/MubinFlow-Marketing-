@@ -16,21 +16,27 @@ type Built = { prog: WebGLProgram; fb: WebGLFramebuffer | null;
 function compile(gl: WebGL2RenderingContext, type: number, src: string) {
   const s = gl.createShader(type)!;
   gl.shaderSource(s, src); gl.compileShader(s);
-  return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? { s, log: "" }
-    : { s: null, log: gl.getShaderInfoLog(s) ?? "compile failed" };
+  if (gl.getShaderParameter(s, gl.COMPILE_STATUS)) return { s, log: "" };
+  const log = gl.getShaderInfoLog(s) ?? "compile failed";
+  gl.deleteShader(s);
+  return { s: null, log };
 }
 
 function program(gl: WebGL2RenderingContext, src: string) {
   const v = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const f = compile(gl, gl.FRAGMENT_SHADER, src);
-  if (!v.s || !f.s) return { prog: null, log: v.log || f.log };
+  const drop = () => [v.s, f.s].forEach((s) => { if (s) gl.deleteShader(s); });
+  if (!v.s || !f.s) { drop(); return { prog: null, log: v.log || f.log }; }
   const prog = gl.createProgram()!;
   gl.attachShader(prog, v.s); gl.attachShader(prog, f.s);
   gl.bindAttribLocation(prog, 0, "p");
   gl.linkProgram(prog);
-  return gl.getProgramParameter(prog, gl.LINK_STATUS)
-    ? { prog, log: "" } : { prog: null, log: gl.getProgramInfoLog(prog)
-      ?? "link failed" };
+  // Flagged here, freed with the program.
+  drop();
+  if (gl.getProgramParameter(prog, gl.LINK_STATUS)) return { prog, log: "" };
+  const log = gl.getProgramInfoLog(prog) ?? "link failed";
+  gl.deleteProgram(prog);
+  return { prog: null, log };
 }
 
 function target(gl: WebGL2RenderingContext, w: number, h: number) {
@@ -49,12 +55,20 @@ function target(gl: WebGL2RenderingContext, w: number, h: number) {
   return { tex, fb };
 }
 
-function triangle(gl: WebGL2RenderingContext): void {
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+function triangle(gl: WebGL2RenderingContext): WebGLBuffer {
+  const buffer = gl.createBuffer()!;
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]),
     gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  return buffer;
+}
+
+function free(gl: WebGL2RenderingContext, built: Built[]): void {
+  built.forEach((b) => {
+    gl.deleteProgram(b.prog); if (b.fb) gl.deleteFramebuffer(b.fb);
+    if (b.tex) gl.deleteTexture(b.tex); });
 }
 
 function buildAll(gl: WebGL2RenderingContext, passes: AssembledPass[])
@@ -62,7 +76,7 @@ function buildAll(gl: WebGL2RenderingContext, passes: AssembledPass[])
   const built: Built[] = [];
   for (const [i, p] of passes.entries()) {
     const r = program(gl, p.source);
-    if (!r.prog) return { pass: i, log: r.log };
+    if (!r.prog) { free(gl, built); return { pass: i, log: r.log }; }
     const last = i === passes.length - 1;
     built.push({ prog: r.prog, ...(last ? { fb: null, tex: null }
       : target(gl, gl.canvas.width, gl.canvas.height)) });
@@ -74,7 +88,7 @@ export function authoredRenderer(gl: WebGL2RenderingContext,
   passes: AssembledPass[], controls: ShaderControl[]): Drawer {
   const built = buildAll(gl, passes);
   if (!Array.isArray(built)) return { ok: false, ...built };
-  triangle(gl);
+  const buffer = triangle(gl);
   const draw = (a: number, values: Record<string, number>,
     colours: readonly string[] = DEFAULT_COLOURS) => {
     const rgb = colours.flatMap(hexToRgb);
@@ -89,9 +103,7 @@ export function authoredRenderer(gl: WebGL2RenderingContext,
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     });
   };
-  const dispose = () => built.forEach((b) => {
-    gl.deleteProgram(b.prog); if (b.fb) gl.deleteFramebuffer(b.fb);
-    if (b.tex) gl.deleteTexture(b.tex); });
+  const dispose = () => { free(gl, built); gl.deleteBuffer(buffer); };
   return { ok: true, draw, dispose };
 }
 

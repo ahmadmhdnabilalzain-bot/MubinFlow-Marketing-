@@ -23,7 +23,7 @@ def _frames(path, w, h):
         if len(b) < n:
             break
         yield np.frombuffer(b, np.uint8).reshape(h, w, 3) / 255.0
-    p.wait()
+    p.wait(timeout=600)
 
 
 def main():
@@ -39,7 +39,7 @@ def main():
         rgba = np.dstack([c, a]) * 255.0 + 0.5
         enc.stdin.write(rgba.astype(np.uint8).tobytes())
     enc.stdin.close()
-    enc.wait()
+    enc.wait(timeout=600)
 
 
 main()

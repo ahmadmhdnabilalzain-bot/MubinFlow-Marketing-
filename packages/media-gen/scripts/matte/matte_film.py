@@ -8,6 +8,9 @@ import numpy as np
 from PIL import Image
 from matte_core import cut, raw_alpha, refine
 
+# the longest one FFmpeg run may take: the job itself is held to 20 min
+LIMIT_S = 1200
+
 
 def decode(video, work, fps=0, long_side=0):
     os.makedirs(work, exist_ok=True)
@@ -20,7 +23,8 @@ def decode(video, work, fps=0, long_side=0):
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", video]
     if vf:
         cmd += ["-vf", ",".join(vf)]
-    subprocess.run(cmd + [os.path.join(work, "f%05d.png")], check=True)
+    subprocess.run(cmd + [os.path.join(work, "f%05d.png")], check=True,
+                   timeout=LIMIT_S)
     return sorted(glob.glob(os.path.join(work, "f*.png")))
 
 
@@ -60,7 +64,8 @@ def encode(out, fps, dest):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate",
                     str(fps), "-i", os.path.join(out, "cut", "f%05d.png"),
                     "-c:v", "prores_ks", "-profile:v", "4444",
-                    "-pix_fmt", "yuva444p10le", dest], check=True)
+                    "-pix_fmt", "yuva444p10le", dest], check=True,
+                   timeout=LIMIT_S)
     return dest
 
 
@@ -68,6 +73,6 @@ def probe_fps(video):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams",
                         "v:0", "-show_entries", "stream=r_frame_rate",
                         "-of", "json", video], capture_output=True,
-                       text=True, check=True)
+                       text=True, check=True, timeout=120)
     n, d = json.loads(r.stdout)["streams"][0]["r_frame_rate"].split("/")
     return float(n) / float(d or 1)

@@ -30,7 +30,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **effects**: Shallow depth-of-field blur and translucent blue graphic overlays.
 
-**motion_graphics_and_onscreen_type**: Static type. Logo: 'ABDULLA ALAWADI &
+**motion_graphics_and_onscreen_type**: Static type. Logo: '[Lawyer A] &
   ASSOCIATES'. Headline: 'Why Legal Risk Management Should Be a Priority for
   Every Business'.
 
@@ -44,8 +44,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: Not visible.
 
-**ending_and_call_to_action**: 'Read the caption to learn more.', phone '+971 56
-  166 6558', and website 'WWW.ABDULLAALAWADI.COM'.
+**ending_and_call_to_action**: 'Read the caption to learn more.', phone '[phone]
+  ', and website 'WWW.ABDULLAALAWADI.COM'.
 
 **what_it_does**: Promotes legal risk management services for businesses.
 

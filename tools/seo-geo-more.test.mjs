@@ -51,3 +51,9 @@ for (const g of MORE) {
     assert.ok(g.run(s).length > 0, `${g.id} did not fail`);
   });
 }
+
+test('brand-hub finds an About page saved as about.html', () => {
+  const s = good();
+  s.pages[1] = { ...s.pages[1], path: '/en/about.html' };
+  assert.deepEqual(MORE.find((g) => g.id === 'brand-hub').run(s), []);
+});

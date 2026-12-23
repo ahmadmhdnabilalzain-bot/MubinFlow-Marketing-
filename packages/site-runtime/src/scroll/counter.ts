@@ -2,6 +2,7 @@
 // holds the final figure, so no script means the right number. Western
 // digits by default; the figure is isolated so right-to-left text
 // around it cannot reorder it.
+import { nameAs } from "../name";
 import type { Env } from "../capabilities";
 import { chooseForm, type Block } from "./form";
 import { counterValue, formatNumber } from "./math";
@@ -19,7 +20,7 @@ export function mountCounter(el: HTMLElement, env: Env,
   const text = (v: number) => formatNumber(v, loc || "en", dec, o.numerals);
   el.style.unicodeBidi = "isolate";
   el.style.fontVariantNumeric = "tabular-nums";
-  el.setAttribute("aria-label", text(o.to));
+  nameAs(el, text(o.to));
   el.textContent = text(o.to);
   if (form === "still" || typeof IntersectionObserver === "undefined") {
     return { form, dispose: () => undefined };

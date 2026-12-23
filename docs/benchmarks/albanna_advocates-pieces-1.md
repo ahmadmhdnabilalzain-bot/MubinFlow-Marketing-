@@ -28,7 +28,7 @@ Caption line: "⚖️ LOST A FAMILY MEMBER WHO OWNED ASSETS IN THE UAE? HOW CAN"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Phone '+971 54 445 2993' and 'www.albannaadvocates.com'
+- Ending, CTA: Phone '[phone]' and 'www.albannaadvocates.com'
 - What it does: Explains UAE inheritance distribution with or without a Will
 - Real product or venue: No, uses stock Dubai skyline and legal imagery
 
@@ -57,7 +57,7 @@ Caption line: "⚖️ FACING A COMMERCIAL DISPUTE? RESOLVE IT THROUGH DIAC ARBI"
   DIAC building exterior.
 - Transitions: not visible
 - Effects: Drop shadows, angled color banners, gold curved divider at bottom.
-- Motion graphics, type: IBRAHIM AL BANNA; ARBITRATION IN DIAC; EXPERT LEGAL
+- Motion graphics, type: [Lawyer B]; ARBITRATION IN DIAC; EXPERT LEGAL
   REPRESENTATION; Commercial Disputes; Construction & Development; Enforcement
   of Arbitral Awards.
 - On-screen captions: not visible
@@ -65,7 +65,7 @@ Caption line: "⚖️ FACING A COMMERCIAL DISPUTE? RESOLVE IT THROUGH DIAC ARBI"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Bottom banner with phone '+971 54 445 2993' and website
+- Ending, CTA: Bottom banner with phone '[phone]' and website
   'www.albannaadvocates.com'.
 - What it does: Promotes legal representation services for DIAC arbitration in
   Dubai.
@@ -97,14 +97,14 @@ Caption line: "⚠️ PAID YOUR CONTRACTOR BUT DIDN’T GET WHAT YOU WERE PROMIS
 - Transitions: not visible
 - Effects: Soft white gradient fade blending the left text area into the right
   photo.
-- Motion graphics, type: Static text: 'IBRAHIM AL BANNA', 'CONTRACTOR FAILED TO
+- Motion graphics, type: Static text: '[Lawyer B]', 'CONTRACTOR FAILED TO
   DELIVER?', 'Protect your investment...', four bullet points.
 - On-screen captions: not visible
 - Music: not visible
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Bottom banner with phone '+971 54 445 2993' and website
+- Ending, CTA: Bottom banner with phone '[phone]' and website
   'www.albannaadvocates.com'.
 - What it does: Promotes legal services for construction and contractor disputes
   in Dubai.
@@ -140,7 +140,7 @@ Caption line: "⚖️ ВСЕМИРНЫЙ АРЕСТ АКТИВОВ (WFO) ЧЕР�
 - Voice-over: not visible (static image)
 - Sound effects, mix: not visible (static image)
 - Edit pace: not visible (static image)
-- Ending, CTA: Bottom bar with phone '+971 54 445 2993' and website
+- Ending, CTA: Bottom bar with phone '[phone]' and website
   'www.albannaadvocates.com'.
 - What it does: Promotes legal services for Worldwide Freezing Orders (WFO) in
   DIFC Courts.
@@ -173,10 +173,10 @@ Caption line: "🇦🇪 Happy 55th Eid Al Etihad!  On this special occasion, Ibr
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Contact box: 'CALL / WHATSAPP +971 54 445 2993' and
+- Ending, CTA: Contact box: 'CALL / WHATSAPP [phone]' and
   'www.albannaadvocates.com'.
-- What it does: Celebrates the 55th UAE National Day while promoting Ibrahim Al
-  Banna Advocates.
+- What it does: Celebrates the 55th UAE National Day while promoting [Lawyer B]
+   Advocates.
 - Real product or venue: No, purely digital graphic.
 
 ### DgaKOp8nGHY (single, 2026-12-01)
@@ -208,9 +208,9 @@ Caption line: "⚖️ BEFORE TAKING YOUR DISPUTE TO COURT, MAKE YOUR LEGAL POSI"
 - Voice-over: Not visible (static image).
 - Sound effects, mix: Not visible (static image).
 - Edit pace: Not visible (static image).
-- Ending, CTA: Bottom bar: 'CALL / WHATSAPP +971 54 445 2993', website, and
+- Ending, CTA: Bottom bar: 'CALL / WHATSAPP [phone]', website, and
   'DUBAI, UAE'.
-- What it does: Promotes legal notice services by Ibrahim Al Banna Advocates for
+- What it does: Promotes legal notice services by [Lawyer B] Advocates for
   resolving disputes.
 - Real product or venue: No; uses standard legal props and a Dubai skyline
   backdrop.
