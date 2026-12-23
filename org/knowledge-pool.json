@@ -737,7 +737,7 @@
   },
   "website/taste": {
    "files": 108,
-   "bytes": 418731
+   "bytes": 418728
   },
   "logo-and-identity/taste": {
    "files": 144,
@@ -42767,9 +42767,9 @@
       "springs.md": [
        "Springs",
        "NOT VISITED: the site's robots file bars all au...",
-       "dd2b97f05ad99c94",
+       "c352f0ea904fe2c8",
        "taste",
-       9945
+       9942
       ],
       "stanza27.md": [
        "Stanza27: A Developer's Odyssey",
