@@ -51,3 +51,11 @@ describe("a look", () => {
       expect(calls, k).toContain(k);
   });
 });
+
+describe("an exported look", () => {
+  it("lets its WebGL context go when unmounted", () => {
+    for (const f of ["html", "react", "svelte"] as const)
+      expect(marketingLookExport(row, marketingLookDefaults(schema), f)
+        .code).toContain("WEBGL_lose_context\")?.loseContext()");
+  });
+});
