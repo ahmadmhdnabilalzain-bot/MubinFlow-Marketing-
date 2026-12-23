@@ -153,12 +153,15 @@ export const campaignMetricsRequest = (key: string, campaignId: string,
     granularity: "day", fromDate: from, toDate: to })}` });
 
 /** A campaign's whole-range total (no `granularity`): `data[].metrics`.
- * Same docs page: with no dates it reads only the last 90 days, so the
- * range starts before any campaign of ours. */
-export const campaignTotalRequest = (key: string, campaignId: string):
-Req => ({ method: "GET", headers: auth(key), url:
+ * Same docs page: with no dates it reads only the last 90 days. A range
+ * over 730 days is refused (live GET, 2026-12-23), so it starts 729
+ * days back. */
+export const campaignTotalRequest = (key: string, campaignId: string,
+  today = new Date().toISOString().slice(0, 10)): Req => ({ method: "GET",
+  headers: auth(key), url:
   `${ZERNIO_API}/metrics/campaigns?${new URLSearchParams({ campaignId,
-    metrics: "spend,conversions", fromDate: "2020-01-01" })}` });
+    metrics: "spend,conversions",
+    fromDate: addDays(today, -729) })}` });
 
 /** The spend so far in dirhams, or null (not AED, not a number). */
 export function readCampaignTotal(body: unknown, campaignId: string):

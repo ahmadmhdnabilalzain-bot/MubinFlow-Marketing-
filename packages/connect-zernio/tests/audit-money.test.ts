@@ -41,8 +41,8 @@ describe("a post that is itself a Story", () => {
 });
 
 describe("a campaign's total so far", () => {
-  it("asks from a day before any campaign, not the last 90 days", () => {
-    const u = new URL(campaignTotalRequest("k", "123").url);
-    expect(u.searchParams.get("fromDate")).toBe("2020-01-01");
+  it("asks for the longest range taken, not the last 90 days", () => {
+    const u = new URL(campaignTotalRequest("k", "123", "2026-12-23").url);
+    expect(u.searchParams.get("fromDate")).toBe("2024-12-24");
   });
 });
