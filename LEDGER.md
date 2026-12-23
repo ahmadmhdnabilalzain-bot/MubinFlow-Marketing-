@@ -4862,3 +4862,27 @@ The owner's words are in
   visited, the recordings are kept for good in a private store, and a
   second person checks each study against its recording before the site
   counts as studied.
+- **5ak** (2026-12-23) Owner: "our pool need to match the brain and
+  knowledge of all top marketing agencies in UAE. there should be a
+  single thing or technique or rule or guide or such thing they have and
+  we dont. otherwise the pool is not sufficient and it needs further
+  upgrades" (read as: there should not be a single thing). So the pool
+  is measured agency by agency and technique by technique, with a source
+  for each; whatever is thin or missing is filled and proved on a task,
+  and the pool is called sufficient only when no row is open. Brief
+  `docs/briefs/w-agency-parity.md`; it follows the website study (5ag).
+  Owner, minutes later: "even by the world standard. better than UAE
+  only". So the measure is the world's best agencies and studios, the
+  UAE's among them. Craft and method come from anywhere; law, market,
+  calendar and dialect stay the UAE's (4fq).
+- **5al** (2026-12-23) Owner, on the website study: "stop gemini and let
+  sonnet do the browser screen shots but they have to be really
+  frequent"; "i dont wanna pay that much for google api"; "save what it
+  recorded so far and let sonnet agent carry on". So no Google model
+  watches a website visit any more. The Sonnet worker cuts its own
+  60-a-second recording with `tools/visit-shots.mjs`: ten pictures a
+  second wherever anything moves, thirty for a hover, a click or a page
+  change; it opens every sheet and writes what it sees. Sound is drawn
+  and timed by code. The accounts already paid for stay in our store as
+  a help to find a moment, not as proof. This replaces 4or for websites;
+  client films keep 4or until the owner says otherwise.

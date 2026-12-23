@@ -19,6 +19,9 @@ import { OFFERED } from './logo-routes.mjs';
 import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
 import { briefWithProfile } from './client-dossier.mjs';
+import { arabicFaults, kitFileFaults } from './logo-open.mjs';
+import { colourRows, lowerSpec, markColours, onlyPantone,
+  pantoneProblems, SUGGESTED } from './logo-pantone.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -136,12 +139,21 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
     approve: async () => approveKit(st, seatAsk),
     async deliver() {
       const files = listKit(st.dir);
+      // every file is opened and looked at before the client gets it
+      const faults = await openFaults(st.get('sheet.json'), files);
+      if (faults.length) return fail(faults.join('; '));
       const z = buildLogoZip(st.get('sheet.json').tradeName.en, files);
       st.save('delivery/logo-kit.zip', z.bytes);
       st.put('delivery/listing.json', { sha256: z.sha256, files: z.listing });
       return ok;
     },
   };
+}
+
+async function openFaults(sheet, files) {
+  const ar = sheet.tradeName.ar;
+  return [...await kitFileFaults(files), ...ar ? await arabicFaults(files,
+    slugOf(sheet.tradeName.en), ar) : []];
 }
 
 function listKit(dir) {
@@ -179,9 +191,12 @@ async function adjustRoute(st, ask, file) {
       : '';
     const route = routeIn(await ask(task + more));
     const next = { ...now, ...route, mark: now.mark };
+    next.spec = lowerSpec(next.spec);
     notes = route ? routeOne(next, 0, st.get('sheet.json').sector)
       : ['the reply holds no route as JSON'];
-    if (notes.length === 0) {
+    // a changed route is asked for its colours' references again
+    if (route && !notes.length) notes = pantoneProblems(next);
+    if (notes.length === 0 || (n > 0 && onlyPantone(notes))) {
       st.put('overrides.json', { ...o, [base.id]: strip(next) });
       return { ok: true };
     }
@@ -220,9 +235,13 @@ async function gates(st, readBack) {
   const found = [await ST.silhouetteCheck(svg),
     await ST.confusionCheck(svg), await ST.readBackCheck(svg, brief,
       readBack, READ_SIZES)];
-  const bans = await bansOf(st);
+  // a missing Pantone leaves its row out: it never fails an order (the
+  // route check asked for every one before the client saw the route)
+  const bans = (await bansOf(st)).filter((f) => !/^ban-74 pantone/.test(f));
+  const route = currentRoute(st);
   st.put('gates.json', { kitChecks: checks.length, stranger: found,
-    logoBans: bans });
+    logoBans: bans, pantone: { note: SUGGESTED, rows: colourRows(
+      markColours(route, name), route.spec) } });
   const failed = [...bad.map((c) => `kit: ${c.name}`), ...bans.map(
     (f) => `logo bans (4ta): ${f}`), ...found
     .filter((c) => c.verdict === 'failed').map((c) => `${c.id}: ${c.summary}`)];

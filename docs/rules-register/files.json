@@ -28,8 +28,8 @@
    "kinds": "all",
    "words": [
     "accepts it before anything more is made. Never say ",
-    "\"applied\" without ⏎ - The READING is finished (3,826 of ",
-    "3,826). The audit closes only when"
+    "\"applied\" without ⏎ - The READING is finished (3,826 ",
+    "files). The audit closes only when every"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24822,6 +24822,21 @@
    ]
   },
   {
+   "id": "packages/engine/src/marketing/gulf-calendar-check-plan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// opening lifts a holiday, never a day the plan itself ",
+    "removes"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/engine/src/marketing/gulf-calendar-check.ts",
    "rules": 1,
    "kinds": "all",
@@ -24848,6 +24863,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/gulf-calendar-moving.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* a person, never by a plan being checked. None is ",
+    "recorded yet. */ ⏎ /** A moon sighting moves a day this ",
+    "far from the table at most. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/announcement-guard.test.ts"
    ]
   },
   {
@@ -25516,6 +25545,21 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/audit-time.test.ts"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/schedule-check.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* Announcements come from the record, never from the plan. ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -41837,8 +41881,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-forecast.test.ts"
+    "packages/worker-service/tests/ads-changed-mail.test.ts",
+    "packages/worker-service/tests/ads-decisions-replies.test.ts"
    ]
   },
   {
@@ -42010,8 +42054,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-decisions-run.test.ts"
+    "packages/worker-service/tests/ads-changed-mail.test.ts",
+    "packages/worker-service/tests/ads-decisions-replies.test.ts"
    ]
   },
   {

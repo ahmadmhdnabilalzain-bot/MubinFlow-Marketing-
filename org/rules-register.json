@@ -29428,6 +29428,59 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ak",
+   "source": {
+    "ledger": "5ak",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"our pool need to match the brain and knowledge of all top ",
+    "marketing agencies in UAE. there should be a single thing ",
+    "or technique or rule or guide or such thing they have and ",
+    "we dont. otherwise the pool is not sufficient and it needs ",
+    "further upgrades\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "List the best agencies, world and UAE, compare all with ",
+    "the pool, fill what is thin or missing, prove each on a ",
+    "task, test it."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5al",
+   "source": {
+    "ledger": "5al",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"stop gemini and let sonnet do the browser screen shots ",
+    "but they have to be really frequent\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Take the Gemini watch step out of the visitor tool and add ",
+    "a test that no file of the visitor tool calls a Google ",
+    "model."
+   ],
+   "also": [
+    "tools/visit-shots.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

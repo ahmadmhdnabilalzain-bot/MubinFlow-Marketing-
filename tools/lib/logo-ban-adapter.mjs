@@ -6,6 +6,7 @@ import { logoBansGate } from './logo-bans.mjs';
 import { sha } from './logo-ban-kit.mjs';
 import { LIB } from './logo-lib.mjs';
 import { guidePage } from './logo-guide.mjs';
+import { lowerSpec } from './logo-pantone.mjs';
 
 const text = (b) => (b ? Buffer.from(b).toString('utf8') : undefined);
 
@@ -22,7 +23,8 @@ export function specRowsOf(route, master) {
     /fill="(#[0-9a-fA-F]{6})"/g)].map((m) => m[1].toLowerCase()))];
   return hexes.map((hex) => {
     const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-    return { hex, rgb, cmyk: cmykOf(rgb), ...(route.spec?.[hex] ?? {}) };
+    return { hex, rgb, cmyk: cmykOf(rgb),
+      ...(lowerSpec(route.spec)[hex] ?? {}) };
   });
 }
 

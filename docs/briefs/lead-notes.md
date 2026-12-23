@@ -18,6 +18,17 @@ it true at every handover (LEDGER 4zr).
   "applied" only with that proof, and say what is not reached.
 - A brief names the paid calls a worker may make and their most; check
   its spend at every visit (one search test ran far past its estimate).
+- Recordings of visits go into the private store with `keep <site>` and
+  are checked with `kept <site>` (tools/site-visit.mjs); files left in a
+  worker's container die with it.
+- Rounds of single patches do not converge on code that spends money or
+  writes on a client's host: ask for one rule every path goes through,
+  failing tests first, stand-ins that behave like the real service, and
+  a fresh reviewer after every round.
+- A conflict in org/pool-ingests.json is joined by keeping the entries of
+  both sides; the pool files are then made again by regen.sh.
+- When a sector moves to another lane, tell both lanes in the same
+  minute and have the first one store and hand over what it recorded.
 - After each round of visits check that no rented machine still runs.
 - About 19 cloud sessions run at once: above that, archive one first.
 
@@ -327,3 +338,12 @@ two approval lines, lines listed by w-comments and w-positioning.
   place of five. Never merge into that copy while its run goes on.
 - A limit in a test that comes from one machine's render is measured in
   the test itself from the source film, not written as a number.
+
+## 23 December, 16:12Z
+
+- When lanes are redrawn while sessions run, interrupt (priority now) and
+  check their next summary: two kept recording sectors handed to others.
+- Ask the store what it holds, never a report: `site-visit.mjs kept`.
+- A video model samples pictures; it does not watch. For a fast effect
+  look at thirty pictures a second yourself.
+- A check that clips a page judges only its top: look at the whole.

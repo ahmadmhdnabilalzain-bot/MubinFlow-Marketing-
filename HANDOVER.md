@@ -6,30 +6,37 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 14:11Z (read this before the rest)
+## 23 December, 16:12Z (read this before the rest)
 
 THE ORDER NOW (5ag): the study of the owner's 54 reference websites comes
 first. Nothing else moves but mends already begun; no social work at all.
-- Watched as a person sees them, on a rented graphics machine, recorded:
-  claude/w-site-visitor (tool and first two studies), then lanes
-  claude/w-sector-bar-study-a, -b, -c; binding in code:
-  claude/w-sector-bar-wire. Brief docs/briefs/w-sector-bar.md; the list
-  and his own words on each site are in org/sector-bar.json. State: the
-  recorder works (60 frames, sound), visits run in four sessions since
-  13:52Z, no study finished; no address yet: Moncler Grenoble, Umami Land.
+- Visited as a person, recorded on a rented machine, then LOOKED AT in
+  frequent pictures by Sonnet (tools/visit-shots.mjs: 10 a second, 30 for
+  a hover or page change). The owner stopped Gemini here (5al); accounts
+  it wrote are kept as a help only. Brief docs/briefs/w-sector-bar.md;
+  list org/sector-bar.json; what a study holds: docs/briefs/attachments/
+  site-study-list.md. 26 of 54 written, 1 checked (Igloo).
+- Lanes claude/w-sector-bar-*: study-a gaming, automotive; -b tech,
+  finance, energy; -c food, climate; -d real estate, luxury; -e health;
+  -second-look the museums, then what is marked ready; it sets `studied`
+  (5aj), or a cross check does. -wire binds it in code. Tool:
+  claude/w-site-visitor, in its second review. Recordings of -a and -b
+  were not in our store at 15:57Z: told to save them first.
+- He was asked to add USD 20 to RunPod; USD 16.42 left at 16:08Z.
 - Then the conflict lane (5ah): the study wins over the pool; every
   conflict is corrected in the pool and listed for him.
 - Then ONE finished opening for mubinflow.ae (docs/briefs/w-site-3d.md):
   brief, study, concept, media generated for the brief, build. He
   accepts it before anything more is made. Never say "applied" without
-  that proof.
+  that proof. Then docs/briefs/w-agency-parity.md, world bar (5ak).
 - Animation 30 to 60 frames, cinematic films 24 (5ai): claude/w-frame-rate.
-- Red checks of pull request 67: claude/w-green-journeys and
-  claude/w-green-gates (holds small-faults part 2 too).
-- Mends open: claude/w-no-drawn-objects, claude/w-home-truth,
-  claude/w-wave1-reach, claude/w-wave1-launch (new review before it is
-  joined). claude/w-recall is closed, NOT joined: no more paid search
-  tests; pages are merged after the conflict lane.
+- Pull request 67: the journeys mends are joined at f9e130af46, with the
+  live cursors, long-page review and logo fault mends; checks running.
+- Mends open: claude/w-no-drawn-objects (rebuilding, w-no-drawn-2.md),
+  claude/w-wave1-launch (rebuilding, w-launch-switch.md),
+  claude/w-home-truth, claude/w-wave1-reach, claude/w-frame-rate (pages
+  still to do). Each gets a new review before it is joined.
+  claude/w-recall is closed, NOT joined; no paid search tests.
 - PAUSED, pushed, not ready to join: claude/w-wave2-shop-pay,
   -booking-calendar, -site-data, -batch; claude/w-app-screens;
   claude/w-round2-social. App-look run stopped: a stylesheet alone cannot
@@ -39,19 +46,16 @@ first. Nothing else moves but mends already begun; no social work at all.
 
 Order of work (5aa, 5ab): the audit and one plan of fixes first; then
 the whole app ready for customers, without a break (5ae).
-- The READING is finished (3,826 of 3,826). The audit closes only when
-  every serious fault is mended and all checks are green.
-- The PLAN (43 items, 10 of the owner's own) went to him in the chat at
-  10:27Z. It names weaknesses, so it is never filed here (public); it is
-  in the lead's scratchpad (plan/plan.md, out/).
+- The READING is finished (3,826 files). The audit closes only when every
+  serious fault is mended and all checks are green. The PLAN (43 items)
+  went to him at 10:27Z; it names weaknesses, so it is never filed here.
 - Launch: MARKETING_PAID_JOBS on a lasting disk; deploy the file gateway.
 - Library (5ad): lanes refused, claude/w-library-* never joined; a design
   enters only through tools/lib/library-door.mjs.
 - No date presses any unit (5ae): never ask him about one again.
-- With the owner, asked once, no answer yet: prices of the five services;
-  the keys for payment, sign-up e-mail, hosting and our agents (secure
-  form only); children in client pictures; the price of outside talent;
-  an older price page; removing the last money stops.
+- With the owner, asked once, no answer yet: prices of five services and
+  of outside talent; keys (secure form only); children in client
+  pictures; an older price page; removing the last money stops.
 - Pool (4zt, 4zx): the code hands every step its own guides; not yet
   proven on a full order. Still to do: search recall to 85 (4wt), the
   six services' exam again, a graded run per pack (4t).
@@ -70,7 +74,7 @@ the whole app ready for customers, without a break (5ae).
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T14:11Z (lead)
+Updated: 2026-12-23T16:12Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -78,7 +82,7 @@ repository. Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/briefs/lead-notes.md: commands, open points, ideas, what each
    unit owes, questions already answered (never ask those again).
-3. LEDGER.md, newest entries first (latest: 4zr to 5ab).
+3. LEDGER.md, newest entries first (latest: 5ag to 5al).
 4. The chat, word for word (addresses, keys and ids removed), newest
    first: docs/history/chat-2026-12-23.md, -12-22, -12-21-evening,
    -12-20-21. Refreshed by `node tools/chat-record.mjs <session
@@ -154,11 +158,6 @@ office." (the owner walks from the quotation screen to the CRM, the ERP,
 payroll and more; then he sits down: one screen). Words are judged
 first, then pictures, then he sees it. p2 script goes to him before the
 film is final (4xa). p3: idea chosen, script in work.
-
-To ask the owner once: before 23 December, new due dates for 26 older
-rules (recommended yes), else the ledger-map test goes red; and whether
-the few new Arabic lines may go through the paid Arabic check
-(recommended yes).
 
 ## Branches
 

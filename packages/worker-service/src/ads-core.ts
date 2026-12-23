@@ -32,7 +32,10 @@ export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
   | "launch" | "running";
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved"; how?: "client-signed-in" | "silence";
-  rounds: number };
+  rounds: number;
+  /** The mail that told the client of this version; unset for one
+   * changed since, or filed before it was kept. */
+  told?: string };
 
 export type AdsRetired = { platform: AdsPlatform; campaignId: string;
   plan: string; replacedBy: string; at: string };
