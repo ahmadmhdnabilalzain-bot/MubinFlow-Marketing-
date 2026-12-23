@@ -51,8 +51,9 @@ export async function orderPage(h: ProdHost, c: Ctx,
   }).join("");
   const placed = esc(say(c, "placed", { id: o.id }))
     .replace(esc(o.id), `<bdi dir="ltr">${esc(o.id)}</bdi>`);
-  return page(c, say(c, "shopTitle"), `<p>${placed}</p><div class="sum"><ul>${lines}</ul><p>${
-    say(c, "site-shop.delivery")}: ${money(o.deliveryFils, c.lang)}</p>`
+  return page(c, say(c, "shopTitle"), `<p>${placed}</p>`
+    + `<div class="sum"><ul>${lines}</ul><p>${
+      say(c, "site-shop.delivery")}: ${money(o.deliveryFils, c.lang)}</p>`
     + `<p><strong>${say(c, "orderTotal",
       { total: money(o.totalFils, c.lang) })}</strong></p></div>`
     + `<p role="status">${say(c, state)}</p>${link}`);
