@@ -59,7 +59,7 @@ import {
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
   MarketingFinalApproval, MarketingLiveCheck, MarketingSiteBar,
-  MarketingHostAccess, MarketingLaunchDomain,
+  MarketingHostAccess, MarketingHostBackupConfirm, MarketingLaunchDomain,
   marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
@@ -276,6 +276,10 @@ export const MARKETING_COLLECTIONS = {
   // The client's host access for the launch (a pointer, never the
   // token) and where their domain stands: one of each for a job.
   "job-host-access": def(MarketingHostAccess, (r) => r.jobNumber),
+  // Who confirmed the host's own backup, before files we cannot copy
+  // were overwritten.
+  "host-backup": def(MarketingHostBackupConfirm,
+    (r) => `${r.host}/${r.at}`, true),
   "job-launch-domain": def(MarketingLaunchDomain, (r) => r.jobNumber),
   "job-dns-change": def(MarketingDnsChange,
     (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
