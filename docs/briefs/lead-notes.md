@@ -510,3 +510,12 @@ two approval lines, lines listed by w-comments and w-positioning.
 - r14 does one short visit more for Anima (keyboard, sound off, cue).
 - Running: MF three video sources for the pool
   (session_013JoX2dZYWt4hugkNqdZ2sF, branch claude/w-three-video-sources).
+
+## 23 December, 22:05Z
+
+- 28 of 53 confirmed: Forge, Rivian (r1, closed) and Seed (r14) match
+  their recordings. Anima matches too and owes one short visit (r14).
+- Polestar (r6) read whole and sent back for one short visit: the contest
+  winners, past contests and the concept cars' own pages, which are what
+  the owner listed the site for. Primland went to a fresh worker, r24
+  (session_013JoX2dcKx67EHgwNHTLBCd); its recordings are all in the store.
