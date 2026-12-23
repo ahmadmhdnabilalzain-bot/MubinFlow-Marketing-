@@ -25,7 +25,8 @@ export const PROMPT = 'This is a screen recording of a person visiting a '
 /** Small parts a request can carry (720 lines, 1 Mbit/s at most). */
 export function cutParts(file, dir) {
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-vf',
-    'scale=-2:720', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28',
+    'fps=15,scale=-2:720', '-c:v', 'libx264', '-preset', 'veryfast',
+    '-crf', '28',
     '-maxrate', '1M', '-bufsize', '2M', '-c:a', 'aac', '-b:a', '64k',
     '-force_key_frames', `expr:gte(t,n_forced*${PART_S})`, '-f', 'segment',
     '-segment_time', String(PART_S), '-reset_timestamps', '1',
@@ -34,7 +35,7 @@ export function cutParts(file, dir) {
     .sort().map((f) => path.join(dir, f));
 }
 
-/** Frames every half second (named by time) and at each cut. */
+/** Frames every half second (half-0001 is at 0 s) and at each cut. */
 export function frames(file, dir) {
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-vf', 'fps=2',
     '-q:v', '3', path.join(dir, 'half-%04d.jpg')]);
@@ -74,6 +75,7 @@ export async function watch(file, { asker = ask } = {}) {
   const cuts = frames(file, dir);
   const parts = cutParts(file, dir);
   const usage = { job: 'INT-site-visit', step: 'watch', role: MOTION_ROLE,
+    service: 'website',
     root: process.env.MF_JOBS_ROOT ?? path.join(home(), 'jobs') };
   const out = [`cuts at (s): ${cuts.join(', ') || 'none'}`];
   for (const [i, part] of parts.entries()) {

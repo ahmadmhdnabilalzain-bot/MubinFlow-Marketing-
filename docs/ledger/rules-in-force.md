@@ -2080,3 +2080,13 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   listed for him in plain words, and the pool side is corrected or taken out,
   never the study. Until that is done the code puts the study above any passage
   it contradicts.
+- 5ai: (1) animation of every kind (logo and graphic motion, website clip,
+  real-time scene, scroll and interface motion, app) shows 30 to 60 new frames a
+  second; (2) a cinematic film runs at 24; (3) every film keeps inside
+  Instagram's limits as Meta publishes them, read again before they are relied
+  on.
+- 5aj: "is the study involving every aspect of each site? i dont wanna know do
+  this again so you need to capture and do it extremely well".
+- 5ak: "our pool need to match the brain and knowledge of all top marketing
+  agencies in UAE. there should be a single thing or technique or rule or guide
+  or such thing they have and we dont.

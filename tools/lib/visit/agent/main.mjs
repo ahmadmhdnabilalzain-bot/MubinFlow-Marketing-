@@ -10,6 +10,7 @@ import { proof, recorder } from './recorder.mjs';
 import { FPS, go, RENDERER } from './pageops.mjs';
 import { runner } from './commands.mjs';
 import { agent, lifetime } from './serve.mjs';
+import { terminate } from './end.mjs';
 import { LIGHT } from './light.mjs';
 
 const DIR = '/visit';
@@ -41,21 +42,6 @@ function browser() {
     ...Object.entries(env).map(([k, v]) => `${k}=${v}`), 'google-chrome',
     ...flags], { env, stdio: 'ignore' });
   c.on('exit', () => setTimeout(browser, 1000));
-}
-
-/** Ends this machine through its own scoped key. */
-async function terminate(why) {
-  console.log(`ending the machine: ${why}`);
-  const { RUNPOD_API_KEY: key, RUNPOD_POD_ID: podId, VISIT_API: api } =
-    process.env;
-  const query = `mutation { podTerminate(input: {podId: "${podId}"}) }`;
-  for (let i = 0; i < 20; i++) {
-    const r = await fetch(api, { method: 'POST', headers: {
-      'content-type': 'application/json', authorization: `Bearer ${key}` },
-    body: JSON.stringify({ query }) }).catch((e) => e);
-    console.log(`terminate answered ${r.status ?? r.message}`);
-    await sleep(30_000);
-  }
 }
 
 const m = { mode: 'desktop', count: 0, dir: DIR, x, sleep, status: 0,

@@ -8,6 +8,7 @@ import { call, dropState, fetchFile, health, loadState, outDir,
   saveState } from './lib/visit/client.mjs';
 import { laneName, pods, rent, terminate } from './lib/visit/rent.mjs';
 import { watch } from './lib/visit/watch.mjs';
+import { keepCommand } from './lib/visit/keep-cli.mjs';
 
 export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   start                  rent a machine and wait until it draws (~4 min)
@@ -18,11 +19,13 @@ export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   move x y | hover x y | click x y | press x y [--ms 1500]
   drag x y x2 y2 [--ms]  | wheel dy [--ms] [--x n --y n]
   key <Escape|Return|...> | type <text> | back
-  phone | desktop [--size 1080]
+  phone | tablet | desktop [--size 1080]
   record on|off          60 frames a second with sound
   fetch <file> [--out]   copy a recording or picture here
   watch <recording.mp4>  Gemini's timed account, and frames
-  fps | gpu | proof`;
+  fps | gpu | proof
+  keep <site> <files...> put files in our private store (and check them)
+  kept [site] | kept fetch <site>/<file> [--out] | kept stop`;
 
 const ARGS = { open: ['url'], move: ['x', 'y'], hover: ['x', 'y'],
   click: ['x', 'y'], press: ['x', 'y'], drag: ['x', 'y', 'x2', 'y2'],
@@ -89,13 +92,16 @@ export async function main(argv) {
   if (cmd === 'start') return start(lane, args);
   if (cmd === 'stop') return stop(lane);
   if (cmd === 'watch') return watch(rest[0]);
+  if (cmd === 'keep' || cmd === 'kept') {
+    return keepCommand(cmd, rest, lane, args);
+  }
   const state = loadState(lane);
   if (cmd === 'fetch') {
     return { file: await fetchFile(state, rest[0],
       outDir(lane, args.out)) };
   }
   const result = await call(state, cmd, args);
-  if (result.picture) {
+  if (typeof result.picture === 'string') {
     return { ...result, file: await fetchFile(state, result.picture,
       outDir(lane, args.out)) };
   }
