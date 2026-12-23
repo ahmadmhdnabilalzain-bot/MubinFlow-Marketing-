@@ -145,7 +145,7 @@ export function MonthView({ order, month, lang, at, approve, comment,
   const m = month.making;
   const here = (p: PieceState) => said?.piece === p.id;
   const placed = month.pieces.some(here);
-  return <main data-testid="month" data-now={at} className={"app-scope "
+  return <div data-testid="month" data-now={at} className={"app-scope "
     + "mx-auto grid max-w-3xl gap-4 px-4 pb-24 pt-6 md:px-8"}>
     <h1 className="app-t-h1">{w(lang, "title")}</h1>
     {month.direction && !month.direction.chosen ? null
@@ -173,5 +173,5 @@ export function MonthView({ order, month, lang, at, approve, comment,
             <Post key={p.id} p={p} order={order} l={lang}
               said={here(p) ? said?.node : null}
               approve={approve} comment={comment} />)}</div></>}
-  </main>;
+  </div>;
 }
