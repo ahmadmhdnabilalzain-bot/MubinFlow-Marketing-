@@ -154,7 +154,8 @@ export const MarketingIntakeChatState = z.strictObject({
    * from; each line with its client answer or source. */
   positioning: MarketingPositioning.optional(),
   /** Questions already followed up once after a vague answer. */
-  followedUp: z.array(marketingData(40)).max(10).optional(),
+  followedUp: z.array(marketingData(40)).max(MARKETING_RUNAWAY_ITEMS)
+    .optional(),
   /** The latest review of the brief, if any. */
   review: MarketingIntakeReview.optional(),
   /** The current brief has the reviewer's yes: the client may confirm. */
