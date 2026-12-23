@@ -133,10 +133,8 @@ async function page() {
  * check runs under this order, so the judging hold is asked, not passed
  * by: it opens only for an order the owner lifted. */
 export async function main() {
-  await withUsage({ job, step: `${piece}-references`, order,
-    role: 'copywriter', service: 'social-content' }, () =>
-    ensureReferences({ pack: ['copywriter', 'creative-director',
-      'generation-specialist'] }));
+  await metered('draft', 'copywriter', () => ensureReferences({
+    pack: ['copywriter', 'creative-director', 'generation-specialist'] }));
   if (verb === 'board') await board(rest.length && rest.map(Number));
   else if (verb === 'page') await page();
   else await writeScript(verb);
