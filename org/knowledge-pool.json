@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2794,
-   "bytes": 14955933
+   "bytes": 14958010
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -633,27 +633,27 @@
   },
   "website/craft": {
    "files": 1738,
-   "bytes": 11311056
+   "bytes": 11311138
   },
   "logo-and-identity/craft": {
    "files": 911,
-   "bytes": 6193707
+   "bytes": 6193789
   },
   "social-content/craft": {
    "files": 1608,
-   "bytes": 10553669
+   "bytes": 10553751
   },
   "seo-geo/craft": {
    "files": 956,
-   "bytes": 6632814
+   "bytes": 6632896
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152522
+   "bytes": 11152604
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10189482
+   "bytes": 10189564
   },
   "website/order-steps": {
    "files": 61,
@@ -737,7 +737,7 @@
   },
   "website/taste": {
    "files": 96,
-   "bytes": 318858
+   "bytes": 321276
   },
   "logo-and-identity/taste": {
    "files": 146,
@@ -11539,9 +11539,9 @@
     "knowledge-pack.md": [
      "Knowledge pack standard",
      "A knowledge pack is the expertise one agent loa...",
-     "94ab7ef6af3027e4",
+     "419c90f1b36be4b0",
      "craft",
-     14419
+     14501
     ],
     "logo-bans.md": [
      "Logo bans: 150 things top brands never do in lo...",
@@ -42445,9 +42445,9 @@
       "bbf.md": [
        "BBF",
        "space, with live WebGL not evident",
-       "d4827dd6e442b7d1",
+       "32ceafe904227950",
        "studies",
-       10732
+       12809
       ],
       "bennos-light.md": [
        "Benno's Light",
@@ -42466,9 +42466,9 @@
       "casa-momo.md": [
        "Casa Momo",
        "film, warm photography, large type, one object...",
-       "30e42c6b8d0c7658",
+       "6f4ceaa90133c810",
        "taste",
-       8046
+       10464
       ],
       "cat-labs.md": [
        "Cat Labs",

@@ -6,7 +6,7 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 17:40Z (read this before the rest)
+## 23 December, 18:15Z (read this before the rest)
 
 THE ORDER NOW (5ag): the study of the owner's 54 reference websites comes
 first. Nothing else moves but mends already begun; no social work at all.
@@ -18,12 +18,12 @@ first. Nothing else moves but mends already begun; no social work at all.
   site-study-list.md. 1 of 54 has passed its second look (Igloo); about
   20 more are written in full and wait for theirs. A site passes only
   when every sheet of its main and phone walks was opened.
-- Lanes claude/w-sector-bar-*: study-a2 gaming, -b2 tech, -c food, -e
-  health, -f climate, -g automotive, -h energy, -i luxury, -j finance;
-  -d real estate is finished; -second-look health, tech, finance, food;
-  -second-look-2 the rest and a cross check of the museums; they set
-  `studied` (5aj). First guides are too easy: "How high the points are
-  set" in the brief. -wire binds it in code; six additions asked there.
+- Lanes claude/w-sector-bar-*: study-a2 gaming, -b2 tech, -c food, -f
+  climate, -h energy, -i luxury, -j finance; written and closed: -d real
+  estate, -e health, -g automotive. Checkers set `studied` (5aj):
+  -second-look health; -second-look-2 Hubtown, Rivian, Sea Shepherd;
+  -check-3 Lando, Messenger; -check-4 BBF, Primland, Casa Momo; -check-5
+  Cartier, Lightship. No checker yet: the rest. -wire binds it in code.
   Tool joined: tools/site-visit.mjs (refuses sites that bar visitors).
 - RunPod credit: he adds it later; do not raise it again.
 - His order after it (5am), each finished before the next: 1) tell him
@@ -32,12 +32,12 @@ first. Nothing else moves but mends already begun; no social work at all.
   that weaker pool lines are replaced; 4) test it by upgrading
   mubinflow.ae (docs/briefs/w-site-3d.md), opening first, nothing live
   before he approves. Then docs/briefs/w-agency-parity.md (5ak).
-- Animation 30 to 60 frames, cinematic films 24 (5ai): claude/w-frame-rate.
 - Pull request 67: social journeys mended (no-picture.ts and the guard
-  no-live-model.ts in tests/journeys); all 108 pass here, online run on.
+  no-live-model.ts in tests/journeys); all pass online; the five
+  other online faults are mended, one full push is due.
 - Mends, each reviewed before it is joined: home screens joined 17:38Z;
-  open: w-no-drawn-objects, w-frame-rate, w-wave1-launch (c45587c50, in
-  review), local branch lead-ads2 (w-wave1-reach with its review's
+  open: w-no-drawn-objects, w-frame-rate, local branches lead-launch2
+  (w-wave1-launch) and lead-ads2 (w-wave1-reach), each with its review's
   mends). claude/w-recall is closed, NOT joined.
 - PAUSED, pushed, not ready to join: claude/w-wave2-shop-pay,
   -booking-calendar, -site-data, -batch; claude/w-app-screens;
@@ -74,7 +74,7 @@ the whole app ready for customers, without a break (5ae).
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T17:40Z (lead)
+Updated: 2026-12-23T18:15Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this

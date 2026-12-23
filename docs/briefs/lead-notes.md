@@ -377,6 +377,17 @@ two approval lines, lines listed by w-comments and w-positioning.
 - After every handover refresh run `node --test tools/done-gate.test.mjs`:
   a unit named there as done without a filed record turns it red online.
 - Before a branch with new tools is joined, the whole of `npm run -s
-  test:tools` (or its five online parts), not only the tests beside it.
+  test:tools` (or its eight online parts), not only the tests beside it.
 - Second looks: several checkers, two or three sites each
   (claude/w-sector-bar-check-3 to -5); nobody marks a site from a sample.
+
+## 23 December, 18:15Z
+
+- A machine needs half an hour of credit, not two hours; each site's
+  recordings are stored before the next is opened.
+- A study file may run to 500 lines (docs/standards/knowledge-pack.md).
+- An online tools part once spent 20 of 30 minutes on a slow package
+  server: eight parts now, 50 minutes each. Look at the timestamps in a
+  job's log before calling it a hang.
+- The approve button of a built site never hangs on payment: the build
+  waits for payment, and our own site has no paid order.
