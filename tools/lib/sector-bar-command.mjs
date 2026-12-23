@@ -32,7 +32,7 @@ function ownerEntry(order, file, opts) {
       why: note }] : [] };
 }
 
-/** `deps`: { read, write, ask, shoot, frames, maker }. */
+/** `deps`: { read, write, ask, walk, frames, maker }. */
 export async function barCompareCommand(file, opts, deps) {
   const order = deps.read(file);
   const bar = barFor(order);

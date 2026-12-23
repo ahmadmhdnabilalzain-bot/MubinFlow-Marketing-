@@ -14,6 +14,7 @@ import { barHttp, barless, takeBar, withSectorBar }
   from './lib/sector-bar-door.mjs';
 import { gatedCommand, withUsage } from './lib/usage.mjs';
 import { barFirst, beaten } from './lib/sector-bar-wins.mjs';
+import { withNo } from './lib/sector-bar-concept.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-door-'));
 process.env.MF_SPEND_ROOT = path.join(root, 'spend');
@@ -106,6 +107,37 @@ test('an agent run is never run twice; what it says is kept, the rest '
     'tech-ai-saas-2']);
 });
 
+test('planted: a making seat gets the whole studies, a reviewer the '
+  + 'guides and must say yes or no', async () => {
+  const seen = [];
+  await call(ORDER, fine, seen);
+  assert.match(seen[0].passageBlock, /Recipe: a subject lit/);
+  const judge = async (answer) => withSectorBar(() => ORDER,
+    () => withUsage({ job: 'INT-bar', step: 'website-concept-review', root,
+      role: 'creative-director', service: 'website' }, () => gatedCommand(
+      { provider: 'anthropic', model: 'claude-sonnet-5-6',
+        estimateUsd: 0.1, query: 'judge', stepKind: 'review' },
+      async (k) => { seen.push(k);
+        return { costUsd: 0.01, text: answer(k) }; })));
+  const got = await judge((k) => `VERDICT: approved${
+    barAnswer(k, ['any-2'])}`);
+  assert.doesNotMatch(seen.at(-1).passageBlock, /Recipe: a subject/);
+  assert.equal(got.barAnswers['any-2'].yes, false);
+  assert.equal(got.barAnswers['any-1'].yes, true);
+  assert.match(withNo(got.text, got.barAnswers), /^VERDICT: changes-asked/);
+  // a claim that is not yes or no is no answer
+  await assert.rejects(judge(() => `ok\n<bar>\nany-1: the maker says so, `
+    + `it is met\n</bar>`), /does not say how it meets/);
+});
+
+test('planted: a making seat with fewer than three studies is refused',
+  async () => {
+    const undo = useBarRoot(standInRoot((d, dir) => fs.rmSync(path.join(
+      dir, 'skills/taste/library/websites/tech-ai-saas-site-3.md'))));
+    await assert.rejects(call(ORDER, fine), /not filed/);
+    undo();
+  });
+
 test('planted conflict: a beaten card reaches no website call, the study '
   + 'stands first', () => {
   const card = { path: 'skills/x/card.md', from: 10, to: 20,
@@ -113,15 +145,21 @@ test('planted conflict: a beaten card reaches no website call, the study '
   const other = { path: 'skills/y/card.md', from: 1, to: 9,
     text: 'keep the words short', id: 'c2' };
   const k = { passages: [card, other], passageBlock: 'old',
-    guides: '## The guides\n\n### G1 from skills/x/card.md\nbeaten\n\n'
+    guides: '## The guides\n\n### G1 from skills/x/card.md\nbeaten? no\n'
+      + 'never move the camera\nand this line stays\n\n'
       + '### G2 from skills/y/card.md\nkept\n' };
   const dir = standInRoot((d, root) => fs.writeFileSync(path.join(root,
     'org/bar-conflicts.json'), JSON.stringify({ rows: [{ beaten: true,
     pool: { file: 'skills/x/card.md', lines: '12-14' } }] })));
-  const got = barFirst(k, '## The sector bar', beaten(dir));
+  fs.mkdirSync(path.join(dir, 'skills/x'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'skills/x/card.md'),
+    `${'l\n'.repeat(11)}never move the camera\n`);
+  const got = barFirst(k, '## The sector bar', beaten(dir), dir);
   assert.deepEqual(got.passages.map((p) => p.id), ['c2']);
   assert.doesNotMatch(got.passageBlock + got.guides,
-    /never move the camera|beaten/);
+    /never move the camera/);
+  // only the beaten lines go, never the whole guide
+  assert.match(got.guides, /and this line stays/);
   assert.match(got.guides, /kept/);
   assert.ok(got.passageBlock.startsWith('## The sector bar'));
   assert.match(got.passageBlock, /This study wins/);

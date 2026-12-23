@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FALLBACK, ROW_OF } from './sector-bar-map.mjs';
+import { studiesOf } from './sector-bar-studies.mjs';
 
 // not import.meta.dirname: the web app bundles this through the gateway
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -129,6 +130,7 @@ function unstudied(row) {
 export function barFor(order, root = rootNow) {
   const row = rowFor(order, root);
   if (!row) return { ok: false, row: null, points: [], guides: [],
+    studies: [], missing: [],
     why: 'the order names no sector, so it has no sector row' };
   const data = barData(root);
   const found = data.sectors.find((s) => s.id === row.id);
@@ -142,5 +144,6 @@ export function barFor(order, root = rootNow) {
     `the guide of ${row.id}`, row.id, problems) : null;
   const guides = [any, own].filter(Boolean);
   return { ok: problems.length === 0, row, guides,
+    ...studiesOf(root, own?.text ?? ''),
     points: guides.flatMap((g) => g.points), why: problems.join('; ') };
 }

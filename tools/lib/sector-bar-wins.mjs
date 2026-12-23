@@ -31,21 +31,40 @@ export function beaten(root = barRoot()) {
 const hit = (p, rows) => rows.some((r) => r.file === p.path
   && (!r.range || (p.from <= r.range[1] && p.to >= r.range[0])));
 
-/** The action guides with the blocks of beaten files taken out. */
-function guidesWithout(text, rows) {
+/** The beaten lines of a file, as they are written. */
+function linesOf(root, rows) {
+  const out = [];
+  for (const r of rows.filter((x) => x.range)) {
+    const f = path.join(root, r.file);
+    if (!fs.existsSync(f)) continue;
+    out.push(...fs.readFileSync(f, 'utf8').split('\n')
+      .slice(r.range[0] - 1, r.range[1])
+      .filter((l) => l.trim() !== '').map((l) => ({ file: r.file, l })));
+  }
+  return out;
+}
+
+/** The action guides with the beaten text taken out: a whole file only
+ * where the row names no lines, else those lines alone. */
+function guidesWithout(text, rows, root) {
   if (!text) return text;
-  const files = new Set(rows.map((r) => r.file));
-  return text.split(/(?=^### G\d+ from )/m).filter((part) => {
-    const m = /^### G\d+ from (\S+)/.exec(part);
-    return !m || !files.has(m[1]);
+  const whole = new Set(rows.filter((r) => !r.range).map((r) => r.file));
+  const gone = linesOf(root, rows);
+  return text.split(/(?=^### G\d+ from )/m).map((part) => {
+    const file = /^### G\d+ from (\S+)/.exec(part)?.[1];
+    if (!file) return part;
+    if (whole.has(file)) return '';
+    const lines = gone.filter((g) => g.file === file).map((g) => g.l);
+    return part.split('\n').filter((l) => !lines.includes(l)).join('\n');
   }).join('');
 }
 
 /** What the door packed, with the bar first and nothing beaten. */
-export function barFirst(k, block, rows = beaten()) {
+export function barFirst(k, block, rows = beaten(), root = barRoot()) {
   const passages = list(k.passages).filter((p) => !hit(p, rows));
   const kept = k.passages ? passageBlock(passages) : k.passageBlock;
-  return { ...k, passages, guides: guidesWithout(k.guides, rows),
+  return { ...k, passages, guides: guidesWithout(k.guides,
+    rows, root),
     passageBlock: [`${block}\n\n${WINS}`, kept].filter(Boolean)
       .join('\n\n') };
 }

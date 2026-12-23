@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { barFor } from './sector-bar.mjs';
 import { barFirst } from './sector-bar-wins.mjs';
+import { MAKING_ROLES, studiesProblem } from './sector-bar-studies.mjs';
 import { currentScope } from './judging-hold.mjs';
 
 export class BarRefusal extends Error {
@@ -58,28 +59,48 @@ function barOfCall() {
 }
 
 const JUDGING = /(^|[-_ :])(judge|review|reviewer|sign-off)([-_ :]|$)/i;
-const judges = (c) => c.stepKind === 'review' || c.askStep === 'review'
-  || JUDGING.test(c.step ?? '');
+/** The blind ranking is of several sites at once: it reads the bar but
+ * answers no point; each point is answered of our site alone. */
+const ranking = (c) => c.askStep === 'rank';
+const judges = (c) => !ranking(c) && (c.stepKind === 'review'
+  || c.askStep === 'review' || JUDGING.test(c.step ?? ''));
+const makes = (c) => !judges(c) && !ranking(c)
+  && MAKING_ROLES.includes(c.role);
 
-/** The text a website seat receives: the two guides, whole, and how to
- * say what was met. */
-export function barBlock(bar, judging, returns = []) {
-  const ask = judging
-    ? 'You judge: return any work that would not reach a point below. '
-    : 'Your work must reach every point below. ';
+const HOW = ['After your answer, even where you are told to answer with '
+  + 'JSON or the text alone, add a block (taken off before the answer is '
+  + 'read), one line for every point number, saying how this work meets '
+  + 'it (or where it does not apply to this task):', '<bar>',
+'any-1: how', '...', '</bar>'];
+const JUDGE_HOW = ['After your answer, even where you are told to answer '
+  + 'with JSON alone, add a block (taken off before the answer is read), '
+  + 'one line for every point number: yes or no, and what you saw. A '
+  + 'maker saying it met a point is a claim; only your own look counts. '
+  + 'On a no, name the aspect it is about, one of concept, pictures, '
+  + 'motion, design, build, words, sound, arabic:', '<bar>',
+'any-1: yes - what you saw', 'any-2: no (motion) - what you saw', '...',
+'</bar>'];
+
+const studyText = (bar) => ['### The studies of the sector\'s sites, whole '
+  + '(recipes included)', '', ...bar.studies.flatMap((s) =>
+  [`#### From ${s.rel}`, s.text.trim(), ''])];
+
+/** The text a website seat receives: the guides, whole, the studies for
+ * a making seat, and how to say what was met. */
+export function barBlock(bar, { judging = false, rank = false,
+  making = false, returns = [] } = {}) {
+  const ask = judging ? 'You judge: return any work that would not reach a '
+    + 'point below. ' : 'Your work must reach every point below. ';
   return [`## The sector bar of this order: ${bar.row.id}`
     + (bar.row.how === 'nearest' ? ' (the nearest row)' : ''), '',
   `${ask}Study, never copy: no scene, text or layout of any site.`, '',
-  ...(returns.length ? ['### The last comparison sent these back to '
-    + 'you', ...returns.map((r) => `- ${r.why}`), ''] : []),
+  ...(returns.length ? ['### The last comparison sent these back to you',
+    ...returns.map((r) => `- ${r.why}`), ''] : []),
   ...bar.guides.flatMap((g) => [`### From ${g.rel}`, g.text.trim(), '']),
+  ...(making ? studyText(bar) : []),
   '### The points, by number',
   ...bar.points.map((p) => `- ${p.id}: ${p.text}`), '',
-  'After your answer, even where you are told to answer with JSON or the '
-    + 'text alone, add a block (taken off before the answer is read), one '
-    + 'line for every point number, saying how this work meets it (or '
-    + 'where it does not apply to this task):', '<bar>', 'any-1: how',
-  '...', '</bar>'].join('\n');
+  ...(rank ? [] : judging ? JUDGE_HOW : HOW)].join('\n');
 }
 
 const TAG = /\n?\s*<bar>([\s\S]*?)<\/bar>\s*/g;
@@ -113,6 +134,17 @@ export function barless(session, said) {
 export const unsaid = (bar, said) => bar.points.map((p) => p.id)
   .filter((id) => !said[id]);
 
+const VERDICT = /^(yes|no)\b\s*(?:\(([a-z]+)\))?\s*[-:\u2013]\s*(.{8,})$/i;
+
+/** A judge's lines as yes or no with what was seen: { id: { yes,
+ * aspect, saw } }. A line with neither is no answer. */
+export function judged(said) {
+  return Object.fromEntries(Object.entries(said).map(([id, how]) =>
+    [id, VERDICT.exec(how)]).filter(([, m]) => m).map(([id, m]) =>
+    [id, { yes: m[1].toLowerCase() === 'yes',
+      aspect: m[2]?.toLowerCase(), saw: m[3].trim() }]));
+}
+
 function file(dir, step, row, said) {
   if (!dir) return;
   const f = path.join(dir, 'sector-bar.jsonl');
@@ -133,33 +165,45 @@ function agentTake(a, bar, step, dir) {
 export function barDoor(c) {
   if (!barApplies(c)) return null;
   const { order, bar } = barOfCall();
-  const block = barBlock(bar, judges(c),
-    list(order.barReturns).filter((r) => r.seat === c.role));
+  const judging = judges(c);
+  const making = makes(c);
+  const lacking = making && studiesProblem(bar);
+  if (lacking) throw new BarRefusal(lacking);
+  const block = barBlock(bar, { judging, making, rank: ranking(c),
+    returns: list(order.barReturns).filter((r) => r.seat === c.role) });
   return {
-    into: (k) => ({ ...barFirst(k, block), bar }),
+    into: (k) => ({ ...barFirst(k, block), bar: { ...bar, judging } }),
     /** Reads what the answer said; asks once more when a point is
-     * missing. Returns the answer and the point numbers met. */
-    take: async (a, again, dir) => {
-      // an agent run is never run twice: it has already filed its work,
-      // so what it left unsaid is recorded (its document is gated)
-      if (a.barSaid !== undefined) return agentTake(a, bar, c.step, dir);
-      let got = a;
-      let said = takeBar(got);
-      if (unsaid(bar, said).length > 0) {
-        const b = await again();
-        const costs = [got.costUsd, b.costUsd];
-        got = { ...b, costUsd: costs.every(Number.isFinite)
-          ? costs[0] + costs[1] : null };
-        said = takeBar(got);
-      }
-      const left = unsaid(bar, said);
-      if (left.length > 0) throw new BarRefusal('the answer does not say '
-        + `how it meets: ${left.join(', ')}`);
-      file(dir, c.step, bar.row, said);
-      return { answer: got, met: { row: bar.row.id, how: bar.row.how,
-        points: Object.keys(said) } };
-    },
+     * missing. Returns the answer and the points met. */
+    take: (a, again, dir) => (ranking(c) ? { answer: a, met: { row:
+      bar.row.id, how: bar.row.how, points: [] } }
+      : readAnswer({ a, again, dir, c, bar, judging })),
   };
+}
+
+const answered = (said, judging) => (judging ? judged(said) : said);
+
+async function readAnswer({ a, again, dir, c, bar, judging }) {
+  // an agent run is never run twice: it has already filed its work,
+  // so what it left unsaid is recorded (its document is gated)
+  if (a.barSaid !== undefined) return agentTake(a, bar, c.step, dir);
+  let got = a;
+  let said = answered(takeBar(got), judging);
+  if (unsaid(bar, said).length > 0) {
+    const b = await again();
+    const costs = [got.costUsd, b.costUsd];
+    got = { ...b, costUsd: costs.every(Number.isFinite)
+      ? costs[0] + costs[1] : null };
+    said = answered(takeBar(got), judging);
+  }
+  const left = unsaid(bar, said);
+  if (left.length > 0) throw new BarRefusal('the answer does not say '
+    + `how it meets: ${left.join(', ')}`);
+  file(dir, c.step, bar.row, said);
+  const no = judging ? Object.keys(said).filter((id) => !said[id].yes) : [];
+  if (judging) got.barAnswers = said;
+  return { answer: got, met: { row: bar.row.id, how: bar.row.how,
+    points: Object.keys(said), ...(no.length ? { no } : {}) } };
 }
 
 /** For a paid HTTP call (a picture, a film): the guides must stand and

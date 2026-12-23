@@ -1,14 +1,17 @@
-// The finished site beside the sector's references (LEDGER 5af): the same
-// number of frames, desktop and phone, no names; the judge says which is
-// weaker and why. A site weaker than all of them goes back, with each
-// reason to the seat that can mend it. `barCompareProblems` is the one
-// decision on whether a version may be approved; the flow's approve and
-// the app's approve both reach it through the build match.
+// The finished site beside the sector's references (LEDGER 5af): the
+// same sheets of the same walks, no names; the judge ranks them blind,
+// then answers every point of the bar about our site alone. It passes
+// only at or above the middle of its references with no point answered
+// no; each failing goes back to the seat that mends it.
+// `barCompareProblems` is the one decision on whether a version may be
+// approved; the flow's approve and the app's approve both reach it
+// through the build match.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
-import { barFor, barData, barRoot } from './sector-bar.mjs';
-import { LEAST_REFERENCES, sameCount, spread } from './sector-bar-frames.mjs';
+import { barFor } from './sector-bar.mjs';
+import { LEAST_REFERENCES, sameCounts, spread }
+  from './sector-bar-sheets.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 /** Who mends each kind of weakness. */
@@ -17,46 +20,52 @@ export const SEATS = { concept: 'creative-director',
   design: 'web-developer', build: 'web-developer', words: 'copywriter',
   sound: 'sound-designer', arabic: 'arabic-editor' };
 
-/** The references of a row, as sector-bar.json names them. */
-export const referencesOf = (row) => list(barData(barRoot()).sectors
-  .find((s) => s.id === row)?.references);
-
 const rank = (seed, key) => crypto.createHash('sha256')
   .update(`${seed}|${key}`).digest('hex');
 
+const filesOf = (sheets, label, counts) => Object.entries(counts).flatMap(
+  ([kind, n]) => spread(sheets[kind] ?? [], n).map((f, k) => ({
+    name: `site-${label}-${kind}-${k + 1}.jpg`,
+    bytes: fs.readFileSync(f) })));
+
 /** The sites under letters, in an order only the seed decides: ours is
- * not named, and no reference is. `ours` and each ref: { desktop,
- * phone } of files. Returns { files, ourLabel, labels, frames }. */
+ * not named, and no reference is. `ours` and each ref: { kind: files }.
+ * Returns { files, ourFiles, ourLabel, labels, counts }. */
 export function blindSet(ours, refs, seed) {
-  const sites = [{ ...ours, mine: true }, ...refs]
+  const sites = [{ sheets: ours, mine: true },
+    ...refs.map((r) => ({ sheets: r.sheets }))]
     .map((s, i) => ({ ...s, key: rank(seed, i) }))
     .sort((a, b) => a.key.localeCompare(b.key));
-  const n = sameCount(sites);
+  const counts = sameCounts(sites.map((s) => s.sheets));
   const labels = sites.map((_, i) => String.fromCharCode(65 + i));
-  const files = sites.flatMap((s, i) => ['desktop', 'phone'].flatMap(
-    (d) => spread(s[d], n).map((f, k) => ({
-      name: `site-${labels[i]}-${d}-${k + 1}.png`,
-      bytes: fs.readFileSync(f) }))));
-  return { files, labels, frames: n,
-    ourLabel: labels[sites.findIndex((s) => s.mine)] };
+  const files = sites.flatMap((s, i) => filesOf(s.sheets, labels[i],
+    counts));
+  const mine = sites.findIndex((s) => s.mine);
+  return { files, labels, counts, ourLabel: labels[mine],
+    ourFiles: filesOf(ours, 'ours', counts) };
 }
 
-export function compareTask({ labels, frames }) {
+export function compareTask({ labels, counts }) {
   return `Here are ${labels.length} websites, ${labels.join(', ')}, each `
-    + `in ${frames} desktop and ${frames} phone frames from the top of `
-    + 'the page to its end. You are not told which is which. Rank them '
-    + 'from the weakest to the strongest against the points you carry, '
-    + 'and say for every site but the strongest why it is weaker. Each '
-    + 'reason names the aspect it is about, one of '
+    + 'recorded as a person used it and cut into sheets of pictures with '
+    + `their time: ${Object.keys(counts).join(', ')}. You are not told `
+    + 'which is which. Judge the movement as much as the stills. Rank '
+    + 'them from the weakest to the strongest against the points you '
+    + 'carry, and say for every site but the strongest why it is weaker. '
+    + 'Each reason names the aspect it is about, one of '
     + `${Object.keys(SEATS).join(', ')}. Answer JSON only: `
     + '{"weakestFirst":["<letter>",...],"why":{"<letter>":'
     + '[{"aspect":"<aspect>","why":"<what, where>"}]}}';
 }
 
+export const POINTS_TASK = 'These are sheets of one website recorded as a '
+  + 'person used it. Answer every point of the sector bar you carry about '
+  + 'this site, yes or no, from what you see on the sheets alone.';
+
 const fail = (m) => { throw new Error(`bar compare: ${m}`); };
 
-/** The judge's answer checked: every letter once, a reason with a known
- * aspect for every site but the strongest. */
+/** The judge's ranking checked: every letter once, a reason with a
+ * known aspect for every site but the strongest. */
 export function readRanking(text, labels) {
   const found = /\{[\s\S]*\}/.exec(String(text ?? ''));
   if (!found) fail('the judge gave no ranking');
@@ -76,20 +85,37 @@ export function readRanking(text, labels) {
   return { order, why: v.why };
 }
 
-/** Ours is weaker than every reference when it stands first. */
-export function verdictOf({ order, why }, ourLabel) {
-  const weaker = order[0] === ourLabel;
-  const returns = weaker ? list(why[ourLabel]).map((r) => ({
-    seat: SEATS[r.aspect], aspect: r.aspect, why: String(r.why) })) : [];
-  return { weaker, place: order.indexOf(ourLabel) + 1,
-    of: order.length, returns };
+/** The judge's answers to every point, or the step fails. */
+export function readPoints(answers, points) {
+  const left = points.filter((p) => !answers?.[p.id]).map((p) => p.id);
+  if (left.length > 0) fail(`no yes or no for: ${left.join(', ')}`);
+  return points.map((p) => ({ id: p.id, ...answers[p.id] }));
+}
+
+const back = (aspect, why) => ({ seat: SEATS[aspect] ?? SEATS.design,
+  aspect: SEATS[aspect] ? aspect : 'design', why });
+
+/** Ours stands at or above the middle of its references, and no point
+ * is answered no; what fails goes back to its seat. */
+export function verdictOf({ order, why }, ourLabel, points = []) {
+  const beaten = order.indexOf(ourLabel);
+  const refs = order.length - 1;
+  const below = beaten < Math.ceil(refs / 2);
+  const no = points.filter((p) => !p.yes);
+  const returns = [
+    ...(below ? list(why[ourLabel]).map((r) => back(r.aspect,
+      String(r.why))) : []),
+    ...no.map((p) => back(p.aspect, `${p.id}: ${p.saw}`))];
+  return { weaker: below || no.length > 0, below, place: beaten + 1,
+    of: order.length, no: no.map((p) => p.id), returns };
 }
 
 /** The references the comparison needs, or why it cannot run. */
 export function enough(refs) {
   return refs.length >= LEAST_REFERENCES ? null
-    : `frames of ${refs.length} reference(s) of the sector, at least `
-      + `${LEAST_REFERENCES} are needed (MF_BAR_FRAMES)`;
+    : `sheets of ${refs.length} reference(s) of the sector, at least `
+      + `${LEAST_REFERENCES} are needed (MF_BAR_FRAMES; `
+      + 'tools/bar-sheets.mjs)';
 }
 
 /** Why the version may not be approved over the sector comparison. */
@@ -107,8 +133,9 @@ export function barCompareProblems(order, version, orderFile) {
     out.push('sector bar: compared with another sector\'s references');
   }
   if (last.weaker) {
-    out.push(`sector bar: version ${version} is weaker than every `
-      + `reference: ${list(last.returns).map((r) => r.why).join('; ')}`);
+    out.push(`sector bar: version ${version} is below the middle of its `
+      + `references or fails a point: ${list(last.returns)
+        .map((r) => r.why).join('; ')}`);
   }
   if (last.record !== buildRecordOf(order)?.stamp
     || buildOf(order, orderFile)?.sha256 !== last.build?.sha256) {

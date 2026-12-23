@@ -18,9 +18,10 @@ import { loopConfig } from './gen-loop-config.mjs';
 import { heldWhy } from './picture-judge.mjs';
 import { seatModel } from './floor-run.mjs';
 import { barFor } from './sector-bar.mjs';
-import { barDue, blindSet, compareTask, enough, readRanking,
-  referencesOf, verdictOf } from './sector-bar-compare.mjs';
-import { referenceFrames, shootSite } from './sector-bar-frames.mjs';
+import { barDue, blindSet, compareTask, enough, POINTS_TASK, readPoints,
+  readRanking, verdictOf } from './sector-bar-compare.mjs';
+import { walkSite } from './sector-bar-record.mjs';
+import { referenceSheets } from './sector-bar-sheets.mjs';
 import { withUsage } from './usage.mjs';
 
 export const BAR = 'bar-compare';
@@ -50,31 +51,39 @@ function blocked(order, deps) {
 async function shown(order, file, deps) {
   const bar = barFor(order);
   const rec = buildRecordOf(order);
-  const refs = (deps.frames ?? referenceFrames)(bar.row.id,
-    referencesOf(bar.row.id));
+  const refs = (deps.frames ?? referenceSheets)(bar.row.id, bar.studies);
   const lack = enough(refs);
   if (lack) return { lack };
   const dir = buildOf(order, file);
-  const ours = await (deps.shoot ?? shootSite)(path.resolve(
+  const ours = await (deps.walk ?? walkSite)(path.resolve(
     path.dirname(file), dir.dir));
   return { bar, rec, dir, set: blindSet(ours, refs,
     `${order.orderId}|${rec.stamp}`) };
 }
 
-/** The entry of one comparison, asked of the senior seat. */
-async function compare({ file, jobNumber, deps }, got) {
+/** One question of the senior seat, metered under the job. */
+function asker({ file, jobNumber, deps }) {
   const order = readOrder(file);
-  const ask = () => withUsage({ job: jobNumber, step: BAR,
+  return (q) => withUsage({ job: jobNumber, step: BAR,
     role: 'creative-director', service: 'website', root: deps.jobsRoot,
     spend: order.spend }, () => deps.ask({ model: deps.model
-    ?? seatModel(), step: 'review', task: compareTask(got.set),
-    files: got.set.files }));
-  const r = await ask();
-  const v = verdictOf(readRanking(r.text, got.set.labels),
-    got.set.ourLabel);
+    ?? seatModel(), ...q }));
+}
+
+/** The entry of one comparison: the blind ranking, then every point of
+ * the bar answered about our site alone. */
+async function compare(ctx, got) {
+  const ask = asker(ctx);
+  const ranked = await ask({ step: 'rank', task: compareTask(got.set),
+    files: got.set.files });
+  const ranking = readRanking(ranked.text, got.set.labels);
+  const checked = await ask({ step: 'review', task: POINTS_TASK,
+    files: got.set.ourFiles });
+  const points = readPoints(checked.barAnswers, got.bar.points);
   return { version: got.rec.rec.version ?? got.rec.n,
     record: got.rec.stamp, build: { sha256: got.dir.sha256 },
-    row: got.bar.row.id, frames: got.set.frames, ...v, by: r.model,
+    row: got.bar.row.id, frames: got.set.counts, points,
+    ...verdictOf(ranking, got.set.ourLabel, points), by: ranked.model,
     at: uae(Date.now()) };
 }
 
@@ -100,7 +109,8 @@ const tries = (order, kind, stamp) => list(order.barTries).filter((t) =>
 /** The builder's reasons mend the build; { out } ends the step. */
 async function sendBack(ctx, entry) {
   const mine = entry.returns.filter((r) => BUILD_SEATS.includes(r.seat));
-  const why = `the site is weaker than every reference (${reasons(entry)})`;
+  const why = 'the site is below the middle of its references or fails '
+    + `a point (${reasons(entry)})`;
   if (!ctx.maker || mine.length === 0
     || tries(readOrder(ctx.file), 'repair') >= BAR_REPAIRS) {
     return failed(`${why}; it goes back to the seats named`);

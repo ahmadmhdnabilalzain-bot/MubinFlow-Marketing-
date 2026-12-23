@@ -9,7 +9,11 @@ import { barFor, useBarRoot } from './sector-bar.mjs';
 
 const REPO = path.resolve(import.meta.dirname, '..', '..');
 const DIR = 'skills/taste/library/sector-bars';
-const guide = (title) => [`# ${title}`, '', '## The least a site must have',
+const study = (name) => `# ${name}\n\n- Store: kept ${name}\n\nRecipe: a `
+  + 'subject lit in real time, moved by the scroll.\n';
+const guide = (title, links = []) => [`# ${title}`, '',
+  ...links.map((l) => `Seen on [a site](../websites/${l}.md).`), '',
+  '## The least a site must have',
   '', '- The first screen says what is sold and where.',
   '- A visitor reaches contact from every screen.', '',
   '## Typical weak versions', '', '- A wall of text.', ''].join('\n');
@@ -23,10 +27,16 @@ export function standInRoot(change) {
   fs.mkdirSync(path.join(dir, DIR), { recursive: true });
   fs.mkdirSync(path.join(dir, 'org'));
   fs.writeFileSync(path.join(dir, DIR, 'any-site.md'), guide('Any site'));
+  const studies = path.join(dir, 'skills/taste/library/websites');
+  fs.mkdirSync(studies, { recursive: true });
   for (const row of data.sectors) {
     row.guide = `${DIR}/${row.id}.md`;
     for (const r of row.references) r.studied = 'stand-in';
-    fs.writeFileSync(path.join(dir, row.guide), guide(row.id));
+    const ids = [1, 2, 3].map((n) => `${row.id}-site-${n}`);
+    for (const id of ids) {
+      fs.writeFileSync(path.join(studies, `${id}.md`), study(id));
+    }
+    fs.writeFileSync(path.join(dir, row.guide), guide(row.id, ids));
   }
   change?.(data, dir);
   fs.writeFileSync(path.join(dir, 'org/sector-bar.json'),
@@ -60,6 +70,9 @@ export function barPassed(order, version, orderFile) {
 }
 
 /** The block a scripted seat adds for every point the door carried. */
-export const barAnswer = (k) => (k?.bar ? `\n<bar>\n${k.bar.points
-  .map((p) => `${p.id}: the work answers this point plainly`)
-  .join('\n')}\n</bar>` : '');
+export const barAnswer = (k, no = []) => (k?.bar ? `\n<bar>\n${k.bar.points
+  .map((p) => `${p.id}: ${!k.bar.judging
+    ? 'the work answers this point plainly' : no.includes(p.id)
+      ? 'no (motion) - nothing moves on this screen'
+      : 'yes - seen plainly on the first screen'}`).join('\n')}\n</bar>`
+  : '');

@@ -189,7 +189,7 @@ export function makersFor(deps = {}) {
     ask: deps.matchAsk ?? deps.ask ?? claudeAsk, jobsRoot: deps.jobsRoot,
     loop: deps.loop };
   // the finished site blind beside the sector's references (5af)
-  if (deps.judgeLive || deps.barAsk) out[BAR] = { shoot: deps.shoot,
+  if (deps.judgeLive || deps.barAsk) out[BAR] = { walk: deps.walk,
     frames: deps.frames, ask: deps.barAsk ?? deps.ask ?? claudeAsk,
     jobsRoot: deps.jobsRoot, loop: deps.loop };
   const cards = cardDeps(deps);

@@ -47,6 +47,16 @@ export function sectorBarFaults(order, body) {
   });
 }
 
+/** The review with every point the reviewer answered no: it then asks
+ * for changes, with what was seen. */
+export function withNo(text, answers) {
+  const no = Object.entries(answers ?? {}).filter(([, a]) => !a.yes);
+  if (no.length === 0) return text;
+  return [String(text).replace(/^\s*VERDICT:\s*approved\b/i,
+    'VERDICT: changes-asked'), '', 'Points answered no:',
+  ...no.map(([id, a]) => `- ${id}: ${a.saw}`)].join('\n');
+}
+
 /** The points of the order's bar as the maker is told them. */
 export function sectorBarLists(order) {
   const bar = barFor(order);
