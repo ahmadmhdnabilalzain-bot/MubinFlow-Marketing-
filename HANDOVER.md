@@ -30,7 +30,7 @@ is in this repository. Read, in this order, before the first word to him:
    the pull request, order of joining.
 5. docs/briefs/lead-notes.md: commands and lessons, by hour.
 6. LEDGER.md from 5aa on; the chat word for word in
-   docs/history/chat-2026-12-23.md; older state in
+   docs/history/chat-2026-12-23.md (then chat-lead2-*); older state in
    docs/history/handover-archive.md.
 
 ## First hour of the new lead
