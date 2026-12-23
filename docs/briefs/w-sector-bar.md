@@ -15,19 +15,30 @@ and how, and no site of ours may be weaker.
 
 ## Study lanes
 
-- `study-a`: gaming, automotive.
-- `study-b`: tech, finance (Igloo is done).
-- `study-c`: food, museums, climate; then `any-site.md` (below).
-- `study-d`: real estate, luxury.
+- `study-a`: gaming.
+- `study-b`: tech, finance (Igloo is with the second look).
+- `study-c`: food; then `any-site.md` (below), when all sectors are in.
+- `study-d`: real estate.
 - `study-e`: healthcare.
-- the visitor session (claude/w-site-visitor): energy.
-- `second-look`: see its own section below.
+- `study-f`: climate. First studies are on claude/w-sector-bar-study-c,
+  recordings in the store.
+- `study-g`: automotive. First studies are on claude/w-sector-bar-study-a.
+- `study-h`: energy. Nothing written; ask the store what is recorded.
+- `study-i`: luxury. Nothing written.
+- `second-look`: Igloo and the museums; see its own section below.
+
+A lane that takes over a study first merges the branch it is on, then
+owns that file: the former lane edits it no more. Recordings come from
+the store (`kept <site>`, `kept fetch`); film only what is not there.
+Recording safely: after every `record off`, `fetch`, open the local copy
+(ffprobe), `keep`, see it in `kept <site>`; only then the next one. Never
+`stop` on an error of `status`, never `start --replace`.
 
 The trades of UAE clients that the owner's list does not name (beauty,
 retail, law, contracting, schools, events, logistics) wait until his 54
 are done; until then `any-site.md` is their bar.
 
-The model for depth is the Igloo study (claude/w-site-visitor,
+The model for depth is the Igloo study (claude/w-sector-bar-second-look,
 `skills/taste/library/websites/igloo-inc.md`): the same 21 numbered
 headings in the same order.
 
