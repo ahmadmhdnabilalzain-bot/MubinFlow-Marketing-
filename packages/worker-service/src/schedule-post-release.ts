@@ -92,7 +92,7 @@ async function flagsOf(e: JobEnv, x: PostToRelease): Promise<Flag[]> {
   return (acted as unknown as { flags: Flag[] }).flags;
 }
 
-type Flag = { id: string; person: "client" | "operator" | "no-one" };
+type Flag = { id: string; person: string };
 
 /** A signed-in client answers a flag that asks the client; silence
  * answers none. */
