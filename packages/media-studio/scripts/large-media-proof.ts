@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createStudioMedia } from "../src";
 import { openFileFiles } from "../../host-file/src/files";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const MB = 1024 * 1024;
 const clock = { now: async () => ({ ok: true as const,
@@ -42,7 +43,8 @@ const sha = (p: string) => new Promise<string>((ok) => {
 });
 const probe = (p: string) => JSON.parse(execFileSync("ffprobe", ["-v",
   "error", "-show_entries", "format=duration,size,bit_rate:stream="
-  + "codec_name,width,height", "-of", "json", p]).toString());
+  + "codec_name,width,height", "-of", "json", p],
+  ffLimit("ffprobe")).toString());
 
 async function main() {
   // 1. The clip: 1080p, constant 80 Mb/s for 62 s, about 620 MB.
@@ -51,7 +53,8 @@ async function main() {
     "sine=frequency=440", "-t", "62", "-c:v", "libx264", "-preset",
     "ultrafast", "-b:v", "80M", "-minrate", "80M", "-maxrate", "80M",
     "-bufsize", "80M", "-x264-params", "nal-hrd=cbr", "-c:a", "aac",
-    "-movflags", "+faststart", clip], { stdio: "inherit" });
+    "-movflags", "+faststart", clip],
+  { stdio: "inherit", ...ffLimit("ffmpeg", [], 62) });
   const size = statSync(clip).size;
   say(`clip made by ffmpeg: ${size} bytes (${(size / MB).toFixed(1)} MiB)`);
   const files = openFileFiles(join(dir, "store"), clock);

@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { SoundCue } from "./spec";
+import { ffLimit } from "../../../../tools/lib/ff-limit.mjs";
 
 const KINDS = {
   click: { dir: "ui", prefix: "ui-click-", gain: 1 },
@@ -54,6 +55,7 @@ export function mixArgs(video: string, placed: Placed[], duration: number,
 export function mixCues(video: string, dir: string, cues: SoundCue[],
   duration: number, out: string): Placed[] {
   const placed = placeCues(dir, cues);
-  execFileSync("ffmpeg", mixArgs(video, placed, duration, out));
+  const args = mixArgs(video, placed, duration, out);
+  execFileSync("ffmpeg", args, ffLimit("ffmpeg", args));
   return placed;
 }

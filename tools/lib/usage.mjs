@@ -517,7 +517,7 @@ export async function gatedFetch(url, init = {}) {
   const href = String(url instanceof Request ? url.url : url);
   const method = init.method ?? (url instanceof Request ? url.method
     : "GET");
-  const r = readRequest(href, method, bodyOf(init));
+  const r = readRequest(href, method, bodyOf(init), init.meter);
   if (!r) return fetch(url, init);
   const held = heldReason(r);
   if (held) fail(held);
@@ -612,7 +612,8 @@ export async function gatedFetch(url, init = {}) {
 /** The same gateway for the Http seam of packages/media-gen. */
 export async function gatedHttp(r) {
   const res = await gatedFetch(r.url, { method: r.method,
-    headers: r.headers, ...(r.bytes ? { body: r.bytes }
+    headers: r.headers, ...(r.meter ? { meter: r.meter } : {}),
+    ...(r.bytes ? { body: r.bytes }
       : r.body === undefined ? {} : { body: r.body }) });
   const headers = {};
   res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });

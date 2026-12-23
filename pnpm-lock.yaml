@@ -2670,6 +2670,9 @@ importers:
       '@payroll/marketing-brand-kit':
         specifier: workspace:*
         version: link:../brand-kit
+      '@payroll/marketing-motion-html':
+        specifier: workspace:*
+        version: link:../motion-html
       '@payroll/marketing-site-look':
         specifier: workspace:*
         version: link:../site-look

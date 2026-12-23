@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { z } from "zod";
 import { Easing, EASINGS, easeExpr } from "./ease";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 export const TRANSITIONS = ["fade", "wipeleft", "wiperight",
   "slideleft", "slideright"] as const;
@@ -119,7 +120,7 @@ export function renderTransitions(input: PlanInput, output: string):
   args.push("-filter_complex_script", file, "-map", "[out]",
     "-pix_fmt", "yuv420p", output);
   return new Promise<void>((resolve, reject) => {
-    const f = spawn("ffmpeg", args);
+    const f = spawn("ffmpeg", args, ffLimit("ffmpeg", args));
     let err = "";
     f.stderr.on("data", (d) => (err += d));
     f.on("error", reject);

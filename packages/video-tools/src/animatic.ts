@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { VideoToolsError } from "./run";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 export type AnimaticShot = {
   /** Shot id as in the shot table, e.g. "s1-2". */
@@ -80,7 +81,8 @@ function check(shots: AnimaticShot[]): void {
 /** Seconds of a media file, by ffprobe. */
 export function mediaSeconds(file: string): number {
   const out = execFileSync("ffprobe", ["-v", "error", "-show_entries",
-    "format=duration", "-of", "default=nw=1:nk=1", resolve(file)]);
+    "format=duration", "-of", "default=nw=1:nk=1", resolve(file)],
+  ffLimit("ffprobe"));
   const n = Number(out.toString().trim());
   if (!Number.isFinite(n)) {
     throw new AnimaticError(`cannot read the length of ${file}`);
@@ -92,7 +94,7 @@ export function hasSound(file: string): boolean {
   try {
     return execFileSync("ffprobe", ["-v", "error", "-select_streams",
       "a:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0",
-      resolve(file)]).toString().trim() !== "";
+      resolve(file)], ffLimit("ffprobe")).toString().trim() !== "";
   } catch {
     return false;
   }
@@ -144,7 +146,8 @@ export function animatic(shots: AnimaticShot[], out: string,
     "-movflags", "+faststart", out);
   mkdirSync(dirname(out), { recursive: true });
   try {
-    execFileSync("ffmpeg", args, { stdio: ["ignore", "ignore", "pipe"] });
+    execFileSync("ffmpeg", args, { stdio: ["ignore", "ignore", "pipe"],
+      ...ffLimit("ffmpeg", args, total) });
   } catch (e) {
     rmSync(out, { force: true });
     const err = String((e as { stderr?: unknown }).stderr ?? e);
