@@ -29,11 +29,22 @@ describe("review focus: another client's document", () => {
     const own = ASK(await mine.host.call("artifact_read",
       { client: CLIENT, artifact: "client-brief" }));
     expect(own.output.envelope.client).toBe(CLIENT);
-    for (const tool of ["review_record", "signoff_decide", "task_update",
-      "release_request", "escalate", "platform_read"]) {
-      const a = ASK(await mine.host.call(tool as never, { client:
-        "other-bakery" }));
-      expect(a.ok, tool).toBe(false);
+    // Whole, well-shaped calls: only the client can be what is refused.
+    const ref = { artifact: "client-brief", version: 1 };
+    const calls: [string, object][] = [
+      ["review_record", { ref, verdict: "agree" }],
+      ["signoff_decide", { ref, kind: "sign-off", decision: "pass",
+        openItems: [] }],
+      ["task_update", { task: mine.task.id, status: "done" }],
+      ["release_request", { action: "send-client-update", summary: "x",
+        ref: { artifact: "client-update", version: 1 } }],
+      ["escalate", { to: "person", reason: "other", summary: "x",
+        urgent: false }],
+      ["platform_read", { platform: "instagram", question: "results" }]];
+    for (const [tool, input] of calls) {
+      const a = ASK(await mine.host.call(tool as never, { ...input,
+        client: "other-bakery" }));
+      expect(said(a), tool).toMatch(/^other-client/);
     }
   });
 });
