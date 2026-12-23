@@ -8,6 +8,22 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "app-home": {
+   "figure": [
+    "Now {actual} · target {low} to {high} · since ",
+    "{date}"
+   ],
+   "figure-none": [
+    "We measure since {date}. No value yet."
+   ],
+   "figure-unstarted": [
+    "Not measured yet."
+   ],
+   "count": [
+    "{n} things wait for you. Each moves on once you ",
+    "pay, approve or answer it."
+   ]
+  },
   "signup-change": {
    "title": [
     "You have an unpaid order"

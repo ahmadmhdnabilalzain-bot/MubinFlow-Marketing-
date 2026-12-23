@@ -73,7 +73,9 @@ export const home: H = (p, seat) => asClient(p, seat, async (s, c) => {
     openQuestions: qs.ok && qs.value ? qs.value.unanswered : 0,
     setup: { done: steps.filter(Boolean).length, of: steps.length },
     targets: fig.ok ? fig.value.targets.map((t) => ({ key: t.key,
-      measure: t.measure, standing: t.standing })) : [] });
+      measure: t.measure, standing: t.standing, actual: t.actual,
+      pathLow: t.pathLow, pathHigh: t.pathHigh,
+      ...(t.since ? { since: t.since } : {}) })) : [] });
 });
 
 const LABEL: Record<string, string> = { opened: "Work started",

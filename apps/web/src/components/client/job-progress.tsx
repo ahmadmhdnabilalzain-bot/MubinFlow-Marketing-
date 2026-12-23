@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { Card, CardHeader } from "../app";
 import { appLine } from "../../lib/app-lines";
@@ -10,20 +11,30 @@ import { AutoRefresh } from "./auto-refresh";
 /** Where the job stands, in six plain steps, the current one marked.
  * The steps run down the page in a list, so the order reads the same
  * in English and in Arabic; the line between them flips with it. */
-export async function JobProgress({ rows, progress, paid }:
-  { rows: StageRow[]; progress: Progress; paid: boolean }) {
+export async function JobProgress({ rows, progress, paid, payHref,
+  paymentsOn = true }: { rows: StageRow[]; progress: Progress;
+    paid: boolean; payHref?: string | undefined;
+    paymentsOn?: boolean | undefined }) {
   const t = await getTranslations("me.jobProgress");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const held = (k: string) => appLine("app-client-job", k, lang);
+  const owed = !paid && paymentsOn;
+  const pt = await getTranslations("me.job.pay");
+  const os = await getTranslations("me.plan.orderState");
   const running = progress.current !== "ready"
     && progress.current !== "live" && paid;
-  const note = (s: Stage) => s === "paid" && !paid ? t("note.paid")
+  const label = (s: Stage) => s === "paid" && owed
+    ? os("awaiting-payment") : t(`stage.${s}` as never);
+  const note = (s: Stage) => s === "paid" && owed ? <>{pt("ask")}
+    {payHref ? <> <Link data-testid="stage-action" href={payHref}
+      className="inline-flex min-h-11 items-center underline">
+      {pt("link")}</Link></> : null}</>
     : progress.held && paid ? <span dir="auto">{held("held-note")}</span>
       : t(`note.${s}` as never);
   return <Card data-testid="progress">
     <CardHeader level={2} title={t("title")} />
     {running ? <AutoRefresh seconds={5} /> : null}
-    <Bar p={progress} t={t as never}
+    <Bar p={progress} t={t as never} unpaid={owed}
       held={progress.held && paid ? held("held-step") : null} />
     <ol className="m-0 list-none p-0">{rows.map((r, i) =>
       <li key={r.stage} data-testid="stage" data-stage={r.stage}
@@ -44,7 +55,7 @@ export async function JobProgress({ rows, progress, paid }:
               "size-2 rounded-full bg-app-mark"} /> : null}</span>
         <span className="min-w-0 flex-1 pt-0.5">
           <span className={cn("app-t-label block", r.state === "next"
-            && "text-app-text-3")}>{t(`stage.${r.stage}` as never)}
+            && "text-app-text-3")}>{label(r.stage)}
             {r.state === "done" ? <span className="sr-only">
               {" "}{t("done")}</span> : null}</span>
           {r.state === "current" ? <span data-testid="stage-note"
@@ -59,11 +70,12 @@ type T = (k: string, v?: Record<string, string | number>) => string;
 /** The bar: the step in plain words, steps done of total, the time
  * left in minutes or hours. A step that runs long is never a failure:
  * the client reads that it takes a little longer. */
-function Bar({ p, t, held }:
-  { p: Progress; t: T; held: string | null }) {
+function Bar({ p, t, held, unpaid }:
+  { p: Progress; t: T; held: string | null; unpaid: boolean }) {
   const w = minutesWords(p.left);
   const left = p.current === "live" || p.current === "ready"
-    || p.waiting || held ? null : p.slower || p.left === 0 ? t("slower")
+    || p.waiting || held || unpaid ? null
+    : p.slower || p.left === 0 ? t("slower")
       : w.hours === 0 ? t("leftMinutes", { n: w.minutes })
         : t("leftHours", { h: w.hours, m: w.minutes });
   return <div data-testid="bar" className="mb-4 grid gap-1.5">

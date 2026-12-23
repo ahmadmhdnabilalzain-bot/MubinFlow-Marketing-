@@ -50,6 +50,7 @@ export type ClientApiPorts = {
     targets: { key: string; platform: string; measure: string;
       unit: string; standing: string; actual: number | null;
       pathLow: number | null; pathHigh: number | null; reason: string;
+      since?: string | undefined;
       series: { day: string; low: number | null; high: number | null;
         actual: number | null }[] }[];
     posts: { post: string; title: string; platform: string;

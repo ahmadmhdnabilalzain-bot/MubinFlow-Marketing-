@@ -143,6 +143,8 @@ export type ClientTimeline = { entries: TimelineEntry[];
   service?: Service | undefined;
   /** A change the client asked for is being made. */
   withUs?: boolean;
+  /** The order and job this is of: where its steps are taken. */
+  order?: string | undefined; job?: string | null;
   /** The order's half and the other half of a combined order. */
   half?: "logo" | "website"; also?: ClientTimeline };
 
@@ -195,6 +197,7 @@ async function timelineOf(seat: Seat, s: Store, client: string,
     extra: [...own?.facts ?? [], ...docs?.facts ?? []] },
   job?.number ?? null);
   return { entries: forPayments(all, paymentsOn()),
+    order: order?.id, job: job?.number ?? null,
     website: service === "website", service,
     pay: paymentsOn() && order !== undefined,
     passed: [...found.passed, ...own?.passed ?? [],

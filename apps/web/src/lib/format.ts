@@ -21,6 +21,18 @@ export function day(l: Locale, iso: string | undefined): string {
     timeZone: TIME_ZONE }).format(t));
 }
 
+/** The dot between two parts of one line, never alone at a line's
+ * start or end: non-breaking on both sides. */
+export const DOT = "\u00a0·\u00a0";
+
+/** A span of days, read in the reader's direction: an Arabic range
+ * runs right to left, whatever the element around it says. */
+export function range(l: Locale, start: string, end: string): string {
+  const a = day(l, start), b = day(l, end);
+  return l === "ar" ? `\u2067${a}\u00a0←\u00a0${b}\u2069`
+    : `${a}\u00a0→\u00a0${b}`;
+}
+
 export const num = (l: Locale, n: number, max = 2): string =>
   new Intl.NumberFormat(intlTag(l), { maximumFractionDigits: max })
     .format(n);
