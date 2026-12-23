@@ -171,8 +171,13 @@ export const COMMANDS = {
   fps: async (m) => ({ fps: await m.fps(), mode: m.mode }),
   gpu: async (m) => ({ renderer: await m.renderer(), card: (await m.x.run(
     'nvidia-smi', ['--query-gpu=name', '--format=csv,noheader'])).trim() }),
-  proof: async (m) => (m.proof = await proof(m, m.lightPage)),
+  proof: async (m) => {
+    if (m.rec.on()) throw new Error('stop the recording first');
+    m.proof = await proof(m, m.lightPage);
+    return m.proof;
+  },
   status: async (m) => ({ mode: m.mode, recording: m.rec.on(),
+    unfetched: [...(m.unfetched ?? [])],
     url: await m.evaluate('location.href') }),
 };
 

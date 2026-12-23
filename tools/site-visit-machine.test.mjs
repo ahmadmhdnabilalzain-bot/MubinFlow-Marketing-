@@ -99,7 +99,8 @@ test('renting: the card order, our own forgotten machine only', async () => {
   const pods = [{ id: 'old', name: 'mf-site-visit-a' },
     { id: 'b', name: 'mf-site-visit-b' }, { id: 'o', name: 'gpu-studio' }];
   const c = cloud({ pods, free: CARDS.slice(2) });
-  const r = await rent({ lane: 'a', token: 't', gql: c.gql, cap: () => {} });
+  const r = await rent({ lane: 'a', token: 't', gql: c.gql, cap: () => {},
+    replace: true });
   assert.equal(r.card, CARDS[2]);
   assert.deepEqual(c.log.filter((l) => l[0] === 'end').map((l) => l[1]),
     [{ podId: 'old' }]);

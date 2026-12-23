@@ -6,13 +6,13 @@ import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { call, dropState, fetchFile, health, loadState, outDir,
   saveState } from './lib/visit/client.mjs';
-import { laneName, pods, rent, terminate } from './lib/visit/rent.mjs';
-import { watch } from './lib/visit/watch.mjs';
+import { end, laneName, pods, rent } from './lib/visit/rent.mjs';
 import { keepCommand } from './lib/visit/keep-cli.mjs';
 
 export const HELP = `node tools/site-visit.mjs <command> [--lane name]
-  start                  rent a machine and wait until it draws (~4 min)
-  stop                   end it (also: 20 idle minutes, 4 hours at most)
+  start [--replace]      rent a machine and wait until it draws (~4 min)
+  stop [--discard]       end it; refused while a recording is not fetched
+                         (also: 20 idle minutes, 4 hours at most)
   status                 mode, address, recording, money left
   open <url>             go to a page
   look [--full]          a picture now (points below are on this picture)
@@ -22,8 +22,6 @@ export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   phone | tablet | desktop [--size 1080]
   record on|off          60 frames a second with sound
   fetch <file> [--out]   copy a recording or picture here
-  watch <recording.mp4>  Gemini's timed account, and frames (paid by the
-                         minute: cut long recordings before watching)
   figures                weight, timings, 3D files, rate, height
   fps | gpu | proof
   keep <site> <files...> put files in our private store (and check them)
@@ -38,8 +36,9 @@ export function parse(argv) {
   const words = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--full') flags.full = true;
-    else if (a.startsWith('--')) flags[a.slice(2)] = argv[++i];
+    if (['--full', '--replace', '--discard'].includes(a)) {
+      flags[a.slice(2)] = true;
+    } else if (a.startsWith('--')) flags[a.slice(2)] = argv[++i];
     else words.push(a);
   }
   const [cmd = 'help', ...rest] = words;
@@ -53,9 +52,9 @@ export function parse(argv) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function start(lane, args, d = { rent, health, sleep,
-  terminate, clock: Date.now }) {
+  terminate: end, clock: Date.now }) {
   const token = randomBytes(32).toString('hex');
-  const got = await d.rent({ lane, token,
+  const got = await d.rent({ lane, token, replace: Boolean(args.replace),
     idleMs: args.idle && Number(args.idle) * 60_000 });
   const state = { ...got, token };
   saveState(lane, state);
@@ -77,12 +76,25 @@ async function end_(lane, state, d, why) {
   throw new Error(why);
 }
 
-async function stop(lane) {
+/** Recordings still only on the machine; none if it cannot be asked. */
+async function left(state, ask) {
+  try {
+    const s = await ask(state, 'status');
+    return [...(s.unfetched ?? []), ...(s.recording ? [s.recording] : [])];
+  } catch { return []; }
+}
+
+export async function stop(lane, d = { pods, end, ask: call }, args = {}) {
   const state = loadState(lane);
+  const only = await left(state, d.ask);
+  if (only.length && !args.discard) {
+    throw new Error(`not stopped: these are only on the machine: `
+      + `${only.join(', ')}. Fetch them, or stop --discard`);
+  }
   const hours = (Date.now() - state.at) / 3600_000;
-  const me = await pods();
+  const me = await d.pods();
   if (me.pods.some((p) => p.id === state.id
-    && p.name === laneName(lane))) await terminate(state.id);
+    && p.name === laneName(lane))) await d.end(state.id);
   dropState(lane);
   return { ended: state.card, minutes: Math.round(hours * 60),
     aboutUsd: Number((hours * state.usdPerHour).toFixed(2)) };
@@ -92,8 +104,7 @@ export async function main(argv) {
   const { cmd, rest, lane, args } = parse(argv);
   if (cmd === 'help') return HELP;
   if (cmd === 'start') return start(lane, args);
-  if (cmd === 'stop') return stop(lane);
-  if (cmd === 'watch') return watch(rest[0]);
+  if (cmd === 'stop') return stop(lane, undefined, args);
   if (cmd === 'keep' || cmd === 'kept') {
     return keepCommand(cmd, rest, lane, args);
   }
