@@ -12,6 +12,7 @@ import { register } from 'tsx/esm/api';
 import { parseMounts, plainOf, schemaTools } from './web-mounts.mjs';
 import { bakeMockup, digest } from './web-bake-clip.mjs';
 import { decodeEntities } from './html-entities.mjs';
+import { fallbackImg } from './web-img.mjs';
 import { bakeEmbed, bakeSequence, bakeShaderLoop } from './web-bake-gen.mjs';
 import { bakeMockupStill } from './web-bake-still.mjs';
 import { bakeMark, markCountFaults } from './web-bake-mark.mjs';
@@ -63,17 +64,17 @@ function raster(file, make) {
 }
 
 async function bakeStylise({ props, m, dir, files }) {
-  const img = /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/i.exec(m.inner);
+  const img = fallbackImg(m.inner);
   if (!img) return { faults: ['stylise-picture: the fallback must hold the '
     + 'order\'s picture as <img src="..." alt="...">'] };
-  const bad = own(img[1], files, 'stylise-picture', 'img src');
+  const bad = own(img.src, files, 'stylise-picture', 'img src');
   if (bad) return { faults: [bad] };
-  const alt = decodeEntities(/\balt="([^"]+)"/i.exec(img[0])?.[1] ?? '');
+  const alt = decodeEntities(img.alt);
   if (!alt) return { faults: ['stylise-picture: the <img> needs the '
     + 'client\'s own alt text'] };
   const ef = await pk('effects-stylise');
   const fx = await pk('image-effects');
-  const src = path.join(dir, img[1].replace(/^\//, ''));
+  const src = path.join(dir, img.src.replace(/^\//, ''));
   const r = raster(src, fx.marketingFromRgba8);
   const out = ef.stylise(props.effect, r, props.options ?? {});
   const name = `baked/stylise-${sha(props.effect, JSON.stringify(
@@ -90,16 +91,16 @@ async function bakeStylise({ props, m, dir, files }) {
  * mixed with the original by `strength`. The page gets a baked PNG; the
  * order's own picture stays under it for a reader without <picture>. */
 async function bakeLook({ props, m, dir, files }) {
-  const img = /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/i.exec(m.inner);
+  const img = fallbackImg(m.inner);
   if (!img) return { faults: ['image-look: the fallback must hold the '
     + 'order\'s picture as <img src="..." alt="...">'] };
-  const bad = own(img[1], files, 'image-look', 'img src');
+  const bad = own(img.src, files, 'image-look', 'img src');
   if (bad) return { faults: [bad] };
-  const alt = decodeEntities(/\balt="([^"]+)"/i.exec(img[0])?.[1] ?? '');
+  const alt = decodeEntities(img.alt);
   if (!alt) return { faults: ['image-look: the <img> needs the client\'s '
     + 'own alt text'] };
   const fx = await pk('image-effects');
-  const src = path.join(dir, img[1].replace(/^\//, ''));
+  const src = path.join(dir, img.src.replace(/^\//, ''));
   const r = raster(src, fx.marketingFromRgba8);
   const out = fx.marketingRender(props.look, r).raster;
   const k = props.strength;
@@ -112,7 +113,7 @@ async function bakeLook({ props, m, dir, files }) {
   fs.mkdirSync(path.join(dir, 'baked'), { recursive: true });
   fs.writeFileSync(path.join(dir, `${name}.png`), fx.marketingPng(out));
   return { html: `<picture><source srcset="${name}.png"><img src="${
-    esc(img[1])}" alt="${esc(alt)}" width="${out.width}" height="${
+    esc(img.src)}" alt="${esc(alt)}" width="${out.width}" height="${
     out.height}" style="max-width:100%;height:auto"></picture>`,
   files: [`${name}.png`] };
 }

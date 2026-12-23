@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { decodeEntities } from './html-entities.mjs';
+import { altsInPlace } from './web-img.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -89,9 +90,8 @@ export function parseMounts(html) {
 }
 
 /** The text of a mount's fallback with tags removed. */
-export const plainOf = (inner) => decodeEntities(inner
-  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
-  .replace(/<img\b[^>]*\balt="([^"]+)"[^>]*>/gi, ' $1 ')
+export const plainOf = (inner) => decodeEntities(altsInPlace(inner
+  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ''))
   .replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 const PLACE = /^\/(models|media)\//;
