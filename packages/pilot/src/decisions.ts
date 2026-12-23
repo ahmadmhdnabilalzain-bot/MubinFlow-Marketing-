@@ -194,3 +194,7 @@ export function readDecisions(folder: string):
   return { ok: false, message: p.error.issues.map((i) => `${
     i.path.join(".")}: ${i.message}`).join("; ") };
 }
+
+/** What is taken for real: only what the decisions file names. */
+export const sourcesOf = (d: Decisions) => ({
+  ...(d.link ? { link: d.link } : {}), ...d.sources });

@@ -18,7 +18,8 @@ async function conf() {
   const kept = new Map<string, string>();
   const keep = { get: async (k: string) => kept.get(k),
     put: async (k: string, id: string) => { kept.set(k, id); },
-    drop: async (k: string) => { kept.delete(k); } };
+    drop: async (k: string) => { kept.delete(k); },
+    owns: async (id: string) => [...kept.values()].includes(id) };
   return { keep, secrets, cap: m.capabilities.adapter, holder: "operator",
     key: { name: "model-key", ...(s.ok ? { ref: s.ref } : {}) },
     prices: priceTable(), today: () => "2026-12-08" };

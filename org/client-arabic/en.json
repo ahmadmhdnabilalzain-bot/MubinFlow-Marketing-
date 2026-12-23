@@ -1208,6 +1208,12 @@
     "noWebgl": "This browser cannot draw the preview.",
     "langArabic": "Arabic"
   },
+  "ui-count": {
+    "oneResult": "1 result",
+    "twoResults": "2 results",
+    "fewResults": "{n} results",
+    "manyResults": "{n} results"
+  },
   "ui-words": {
     "menu": "Menu",
     "closeMenu": "Close menu",

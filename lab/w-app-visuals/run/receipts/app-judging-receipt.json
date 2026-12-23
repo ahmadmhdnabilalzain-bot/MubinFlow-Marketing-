@@ -1,0 +1,110 @@
+{
+ "piece": "app-judging",
+ "calls": [
+  {
+   "step": "app-judging-shell-1",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:app-restyle"
+   ],
+   "opened": [
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-judging-entry-1",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:app-restyle"
+   ],
+   "opened": [
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-judging-chat-1",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:app-restyle"
+   ],
+   "opened": [
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-judging-review-1",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:app-restyle"
+   ],
+   "opened": [
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-judging-money-1",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:app-restyle"
+   ],
+   "opened": [
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-judging-work-1",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:app-restyle"
+   ],
+   "opened": [
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-judging-numbers-1",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:app-restyle"
+   ],
+   "opened": [
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-judging-states-1",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:app-restyle"
+   ],
+   "opened": [
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  }
+ ],
+ "unguided": []
+}

@@ -29,6 +29,7 @@ import { choosePay } from "@payroll/marketing-pay-stripe";
 import { createPublicProvider } from "@payroll/marketing-public-provider";
 import { priceTable, type MeteredConfig } from "@payroll/marketing-queue";
 import { scriptedPay, type PayPort } from "@payroll/marketing-signup";
+import { paidRendersRefused } from "./paid-renders";
 import type { HostConfig } from "./config";
 import { ledgerService } from "./ledger";
 import type { HostClock } from "./clock";
@@ -134,6 +135,13 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
     if (gate(d, `vendor:media:${name}`, !!c?.on, c?.keySecret)) {
       slots[id] = slot(d.vault, c?.keySecret);
     }
+  }
+  // said at start, for the operator: no queue or GPU purchase without it
+  const refused = paidRendersRefused();
+  if (refused) {
+    delete slots.fal;
+    delete slots.runpod;
+    d.parts.off("paid renders", refused);
   }
   const rp = m.runpod;
   const shots = rp?.on && rp.blenderShots && rp.endpointId

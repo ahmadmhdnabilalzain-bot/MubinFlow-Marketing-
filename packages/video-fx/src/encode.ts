@@ -1,4 +1,5 @@
 // Encodes float rasters to an H.264 MP4 through FFmpeg.
+import { rgbTo709 } from '../../../tools/lib/rec709.mjs';
 import { type ChildProcess, spawn } from 'node:child_process';
 import {
   marketingToRgba8, type MarketingRaster,
@@ -25,7 +26,7 @@ export class VideoEncoder {
   constructor(readonly file: string, private readonly o: EncodeOptions) {
     this.p = spawn(o.ffmpeg ?? 'ffmpeg', ['-v', 'error', '-y',
       '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${o.width}x${o.height}`,
-      '-r', String(o.fps), '-i', '-', '-c:v', 'libx264',
+      '-r', String(o.fps), '-i', '-', '-vf', rgbTo709(), '-c:v', 'libx264',
       '-pix_fmt', 'yuv420p', '-crf', String(o.crf ?? 18),
       '-movflags', '+faststart', file], { stdio: ['pipe', 'ignore', 'pipe'],
       ...ffLimit('ffmpeg', [], o.seconds) });

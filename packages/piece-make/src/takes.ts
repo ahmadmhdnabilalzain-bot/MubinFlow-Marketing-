@@ -1,6 +1,7 @@
 // Every shot of a reel: its clips, a take at a time through the
 // TakeMaker, each checked, the best kept, the clips joined to the
 // shot's length. Spend is asked of the ledger before each call.
+import { END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { coverShot, type Coverage, type ShotLine }
@@ -88,7 +89,8 @@ async function join(files: string[], seconds: number, out: string) {
   const list = `${out}.txt`;
   fs.writeFileSync(list, files.map((f) => `file '${f}'`).join("\n"));
   await ffmpeg(["-f", "concat", "-safe", "0", "-i", list, "-t",
-    String(seconds), "-an", "-c:v", "libx264", "-preset", "veryfast",
+    String(seconds), "-an", "-vf", END_709, "-c:v", "libx264", "-preset",
+      "veryfast",
     "-crf", "14", "-pix_fmt", "yuv420p", out]);
 }
 

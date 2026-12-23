@@ -29237,6 +29237,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ac",
+   "source": {
+    "ledger": "5ac",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"option B is good.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The order's seats make the screens in direction B; he says ",
+    "yes; they are applied to the app."
+   ],
+   "also": [
+    "tools/app-look.test.mjs",
+    "tools/app-look-carried.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

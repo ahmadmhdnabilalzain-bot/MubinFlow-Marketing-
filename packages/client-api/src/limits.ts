@@ -16,6 +16,8 @@ export const WORDS_MAX = {
   change: 2000,
   /** A help ticket or a support message. */
   support: 2000,
+  /** What happened, as the comment watch counts it. */
+  cause: 500,
   /** What the client says about the concepts. */
   concept: 600,
   /** The set-up notes and answers, all together. */

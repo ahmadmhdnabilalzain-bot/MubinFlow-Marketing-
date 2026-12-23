@@ -1,10 +1,11 @@
 // The banner and the preference panel, on vanilla-cookieconsent (MIT).
 // The library only draws and handles the dialogs; the answer is copied
 // into our own store, which tags and the server-side conversions read.
-// "Accept all" and "Reject all" are equal buttons. Keyboard: the
-// library traps focus in the open dialog, Tab and Shift+Tab move,
-// Enter and Space act, Escape closes the panel.
+// "Accept all" and "Reject all" are equal buttons. Keyboard: focus goes
+// to the notice when it opens and may leave it again (focus.ts); the
+// choices panel holds it; Enter and Space act, Escape closes the panel.
 import * as CC from "vanilla-cookieconsent";
+import { noticeFocus } from "./focus";
 import { decide, langOf, type Category } from "./state";
 import { TEXTS, type Lang, type Texts } from "./texts";
 import type { Store } from "./store";
@@ -46,6 +47,8 @@ export async function mountConsent(o: ConsentOptions): Promise<ConsentUi> {
     for (const c of OPTIONAL) pick[c] = CC.acceptedCategory(c);
     o.store.set(decide(pick));
   };
+  // listening before the library draws, so no first focus is missed
+  const focus = noticeFocus();
   await CC.run({
     revision: 1,
     autoClearCookies: true,
@@ -62,6 +65,9 @@ export async function mountConsent(o: ConsentOptions): Promise<ConsentUi> {
       translations: { en: translation(TEXTS.en),
         ar: translation(TEXTS.ar) } },
     onFirstConsent: sync, onConsent: sync, onChange: sync,
+    onModalHide: ({ modalName }) => {
+      if (modalName === "consentModal") focus.restore();
+    },
   });
   // A choice withdrawn in our store is withdrawn in the library's own
   // record too, or the next page would read the old answer back.
@@ -70,6 +76,6 @@ export async function mountConsent(o: ConsentOptions): Promise<ConsentUi> {
   });
   return {
     showPreferences: () => CC.showPreferences(),
-    dispose: () => { off(); CC.reset(); },
+    dispose: () => { off(); focus.dispose(); CC.reset(); },
   };
 }

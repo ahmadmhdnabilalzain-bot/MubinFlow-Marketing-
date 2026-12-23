@@ -1,0 +1,23 @@
+{
+ "piece": "app-system",
+ "calls": [
+  {
+   "step": "app-system-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-system"
+   ],
+   "opened": [
+    "skills/web-developer/frameworks/design-system-and-tokens.md",
+    "skills/design-foundations/interface/colour-roles-dark-focus.md",
+    "skills/design-foundations/type/arabic-latin-pairing.md",
+    "skills/motion-design/transition-timings.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  }
+ ],
+ "unguided": []
+}

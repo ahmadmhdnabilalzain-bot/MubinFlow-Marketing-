@@ -55,23 +55,23 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 <p>A 3D card gallery that curves at the edges.</p>
 </div>
 <div class="stage">
-<div id="mf-fx-gallery-k7nehb" class="mf-fx" data-fx="still"
+<div id="mf-fx-gallery-706l2r" class="mf-fx" data-fx="still"
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/gallery.jpg'),
 radial-gradient(circle at 20% 25%,
-#1f3bd6 0%,
+#6878d7 0%,
 transparent 60%),
 radial-gradient(circle at 40% 75%,
 #e8452c 0%,
 transparent 60%),
 radial-gradient(circle at 60% 25%,
-#1f3bd6 0%,
+#6878d7 0%,
 transparent 60%),
 radial-gradient(circle at 80% 75%,
 #f7f0e0 0%,
 transparent 60%),
 #efe8d8"></div>
-<script>(function(){var C={id:"mf-fx-gallery-k7nehb",
+<script>(function(){var C={id:"mf-fx-gallery-706l2r",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
 "}"
@@ -264,10 +264,42 @@ atlas:"atlas-cobalt.jpg"},s=document.currentScript,
 p=s&&s.previousElementSibling,
 el=p&&p.id===C.id?p:document.getElementById(C.id);
 if(!el)return;
-var dead=0;
+var dead=0,held=false,unpress=null;
+function mfStop(el,set){
+if(!el.closest)return function(){};
+if(el.closest("[data-mf-block]")){var r=document.documentElement;
+var t=function(){set(r.hasAttribute("data-mf-paused"));};
+var o=new MutationObserver(t);
+o.observe(r,{attributeFilter:["data-mf-paused"]});t();
+return function(){o.disconnect();};}
+var a=el.closest("[lang]"),w=/^ar/i.test(a?a.getAttribute("lang"):"")?
+["إيقاف مؤقت","تشغيل"]:
+["Pause","Play"];
+var i=["<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" ar"
++"ia-hidden=\"true\" focusable=\"false\" fill=\"currentCo"
++"lor\"><path d=\"M5 4h3v12H5zM12 4h3v12h-3z\"/></svg>",
+"<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" ar"
++"ia-hidden=\"true\" focusable=\"false\" fill=\"currentCo"
++"lor\"><path d=\"M6 4l10 6-10 6z\"/></svg>"];
+var b=document.createElement("button"),p=false;b.type="button";
+b.setAttribute("data-mf-stop","");
+b.style.cssText=
+"box-sizing:border-box;width:44px;height:44px;min-w"
++"idth:44px;padding:0;margin:0;border-radius:50%;dis"
++"play:inline-grid;place-items:center;cursor:pointer"
++";color:var(--mf-fg,var(--fg,CanvasText));backgroun"
++"d:color-mix(in srgb,var(--mf-bg,var(--bg,Canvas)) "
++"70%,transparent);border:1px solid color-mix(in srg"
++"b,currentColor 45%,transparent);position:absolute;"
++"top:8px;inset-inline-end:8px;z-index:2147483000;";
+var d=function(){var v=w[+p];b.innerHTML=i[+p];b.title=v;
+b.setAttribute("aria-label",v);};
+b.onclick=function(){p=!p;d();set(p);};
+d();el.appendChild(b);return function(){b.remove();};}
 function still(why){dead=1;el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");
-if(c)c.remove();var x=gl&&gl.getExtension("WEBGL_lose_context");
+if(c)c.remove();
+if(unpress)unpress();var x=gl&&gl.getExtension("WEBGL_lose_context");
 if(x)x.loseContext();}
 var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
 var cv=document.createElement("canvas"),gl=null;
@@ -303,6 +335,8 @@ var uT=U("u_time"),uR=U("u_res"),uM=U("u_mouse"),uS=U("u_scroll");
 cv.setAttribute("aria-hidden","true");
 cv.style.cssText="position:absolute;inset:0;width:100%;height:100%";
 el.appendChild(cv);el.setAttribute("data-fx","live");
+unpress=mfStop(el,function(on){held=on;last=0;
+if(on)stop();else go();});
 var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
 var t0=performance.now();
 el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
@@ -314,7 +348,7 @@ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
 function stop(){cancelAnimationFrame(raf);raf=0;}
 cv.addEventListener("webglcontextlost",function(e){
 if(dead)return;e.preventDefault();stop();still("context-lost");});
-function go(){if(!dead&&!raf&&seen&&!document.hidden)
+function go(){if(!dead&&!raf&&!held&&seen&&!document.hidden)
 raf=requestAnimationFrame(tick);}
 function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
 gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);

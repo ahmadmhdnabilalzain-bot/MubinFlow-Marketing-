@@ -4,6 +4,7 @@
 // local); the crop path is planned and smoothed in reframe-path.mjs;
 // ffmpeg cuts each crop and keeps three frames of it to look at.
 // Nothing is sent anywhere and nothing costs. Run under node.
+import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
@@ -79,7 +80,8 @@ async function cutRatio({ film, plan, fps, id, dir }) {
     const mp4 = path.join(dir, `${name}.mp4`);
     // the master's sound rides with every crop (a reel without it is
     // silent); a master with no sound gives a crop with none
-    await ff(['-i', film, '-vf', `sendcmd=f=${cmds},crop=${w}:${h}:0:0`,
+    await ff(['-i', film, '-vf', chain(`sendcmd=f=${cmds},crop=${w}:${h}:0:0`,
+      END_709),
       '-map', '0:v:0', '-map', '0:a:0?', '-c:a', 'aac', '-c:v',
       'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', mp4]);
     const n = plan.path.length;

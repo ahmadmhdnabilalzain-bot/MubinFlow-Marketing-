@@ -1,7 +1,7 @@
 // The scheduling and campaigns order (LEDGER 4rw, 4ry, 4re): the
 // agency schedules and posts for the client, through the client's own
-// linked accounts only, and only after the client approved a piece (or
-// 48 hours of silence approved a social piece that may be). A paid
+// linked accounts only, and only after the content order shows a piece
+// approved (by the client, or by their silence there). A paid
 // campaign runs in the client's own ad account on a budget the client
 // signed in to approve; silence never approves money. Each tick takes
 // the order as far as it goes: link, calendar, approve, post, campaign,
@@ -10,9 +10,6 @@
 import {
   freeInstants, STARTING_SLOTS, targetFault, periodBefore, periodRange,
 } from "@payroll/marketing-connect-zernio";
-import {
-  marketingSilenceVerdict, MARKETING_REMINDER_HOURS,
-} from "@payroll/engine/marketing";
 import { marketingSchedulePrepublish } from "@payroll/marketing/marketing";
 import { postUnitOf, type PostPayload } from "@payroll/marketing-queue";
 import type { JobEnv, JobRan } from "./jobs";
@@ -23,6 +20,8 @@ import {
   type Step,
 } from "./schedule-core";
 import { syncPosts } from "./schedule-send";
+import { askTiktok } from "./schedule-post-tiktok";
+import { heldBeforeQueue } from "./schedule-post-holds";
 import * as say from "./schedule-order-texts";
 
 export * from "./schedule-core";
@@ -98,38 +97,28 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
   return "next";
 }
 
-/** The client's sign-in approves; 48 hours of silence approves a piece
- * that may be approved so, after one reminder. */
+/** Carries the content order's approval of each planned piece. The
+ * content order is the only approver (the client's sign-in, or their
+ * silence); scheduling reads it and never approves. A piece shown anew
+ * is read anew: what was held of its earlier preview is dropped. */
 async function approve(r: Run): Promise<"next" | "wait"> {
   const pieces = await r.p.content(r.client, r.order);
+  const at = r.s.shownAt ??= {};
   for (const x of pieces) {
-    if (!r.s.planned[x.id] || r.s.approvals[x.id]) continue;
-    const seen = r.s.shown[x.id] ?? x.fingerprint;
-    if (x.approval) {
-      r.s.approvals[x.id] = { ...x.approval, fingerprint: seen };
-      continue;
+    if (at[x.id] !== undefined && at[x.id] !== x.shownAt) {
+      r.s.shown[x.id] = x.fingerprint;
+      delete r.s.approvals[x.id];
     }
-    if (x.regulated) continue;
-    const v = marketingSilenceVerdict({ artifact: "copy-deliverable",
-      step: "client-approve", shownAt: x.shownAt, now: r.at,
-      window: r.cfg.silenceHours, regulated: false });
-    const age = Date.parse(r.at) - Date.parse(x.shownAt);
-    if (v.approved) {
-      r.s.approvals[x.id] = { ...await r.p.approveBySilence(r.client,
-        r.order, x.id, r.at), fingerprint: seen };
-    } else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
-      && !r.s.reminded.includes(x.id)) {
-      r.s.reminded.push(x.id);
-      await tell(r, `remind/${x.id}`, say.silenceReminder(x.id, gulf(
-        new Date(Date.parse(x.shownAt) + windowHours(r) * HOUR)
-          .toISOString())));
-    }
+    at[x.id] = x.shownAt;
+    if (!r.s.planned[x.id] || r.s.approvals[x.id] || !x.approval) continue;
+    r.s.approvals[x.id] = { ...x.approval,
+      fingerprint: r.s.shown[x.id] ?? x.fingerprint };
   }
   return "next";
 }
 
 const spent = (s: ScheduleState, id: string) =>
-  (s.attempts[id] ?? 0) >= MAX_TRIES;
+  (s.attempts[id] ?? 0) - (s.freed?.[id] ?? 0) >= MAX_TRIES;
 
 /** Clears each approved piece through the gate, then puts one unit in
  * the queue for it; a piece held waits, with its reasons. */
@@ -141,18 +130,20 @@ async function post(r: Run): Promise<"next" | "wait"> {
   if (ready.length === 0) return "next";
   const m = await r.p.maySpend(r.client, r.order, "post");
   if (!m.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
-  const res = marketingSchedulePrepublish(ready.map((x) => gateOf(r, x)),
+  const chosen = await askTiktok(r, ready);
+  const res = marketingSchedulePrepublish(chosen.map((x) => gateOf(r, x)),
     gateCtx(r));
   // kept before anything is queued: a quick worker reads it at once
   await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
   for (const x of res) {
-    const piece = ready.find((y) => y.id === x.piece)!;
+    const piece = chosen.find((y) => y.id === x.piece)!;
     if (!x.clear) {
       r.s.held[piece.id] = x.findings.map((f) => f.code);
       await tell(r, `held/${piece.id}/${r.s.held[piece.id]!.join("-")}`,
         say.held(piece.id, "it did not pass our checks"));
       continue;
     }
+    if (await heldBeforeQueue(r, piece)) continue;
     delete r.s.held[piece.id];
     const pl = r.s.planned[piece.id]!;
     await r.p.enqueue(postUnitOf(r.client, { piece: piece.id, platform:

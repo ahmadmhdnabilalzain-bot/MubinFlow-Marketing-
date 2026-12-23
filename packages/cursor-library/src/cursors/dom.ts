@@ -203,15 +203,21 @@ export const VARIABLE_TYPE: MarketingCursorDef = { id: "variable-type",
     if (!host) throw new Error("variable-type needs a headline in the stage");
     const original = host.innerHTML, text = host.textContent ?? "";
     // Joined scripts lose their shapes if cut into letters: cut Arabic
-    // into words, and give the headline one name for screen readers.
+    // into words. A screen reader gets the headline once, whole, as its
+    // name; the pieces are hidden from it. A name is passed over on a
+    // plain element, so such a host also gets the role that carries it.
     const pieces = /\p{Script=Arabic}/u.test(text)
       ? text.split(/(\s+)/).filter(Boolean) : [...text];
     const label = host.getAttribute("aria-label");
+    const plain = host.matches?.("h1,h2,h3,h4,h5,h6,a,button,[role]")
+      === false;
+    if (plain) host.setAttribute("role", "img");
     host.setAttribute("aria-label", text);
     host.textContent = "";
     const spans = pieces.map((ch) => { const s = document
       .createElement("span"); s.textContent = ch; s.style.display =
-      "inline-block"; s.style.whiteSpace = "pre"; host.append(s); return s; });
+      "inline-block"; s.style.whiteSpace = "pre";
+      s.setAttribute?.("aria-hidden", "true"); host.append(s); return s; });
     const w = spans.map(() => num(m.s, "min"));
     return {
       alive: () => w.some((v) => v - num(m.s, "min") > 1),
@@ -232,6 +238,7 @@ export const VARIABLE_TYPE: MarketingCursorDef = { id: "variable-type",
       draw() { /* the headline is a page element */ },
       dispose() {
         host.innerHTML = original;
+        if (plain) host.removeAttribute("role");
         if (label === null) host.removeAttribute("aria-label");
         else host.setAttribute("aria-label", label);
       },

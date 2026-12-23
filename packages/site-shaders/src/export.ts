@@ -9,6 +9,7 @@ import { marketingComponentName, marketingReactSource,
   from "./export-react";
 import { marketingSvelteSource } from "./export-svelte";
 import { cssGradient } from "./fallback";
+import { pauseButtonSource } from "./pause-button";
 import { buildPreset, colourUniform, VERTEX, type PresetName }
   from "./presets";
 
@@ -49,10 +50,12 @@ const RUNTIME = `(function(){var C=__CFG__,s=document.currentScript,
 p=s&&s.previousElementSibling,
 el=p&&p.id===C.id?p:document.getElementById(C.id);
 if(!el)return;
-var dead=0;
+var dead=0,held=false,unpress=null;
+__STOP__
 function still(why){dead=1;el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");
-if(c)c.remove();var x=gl&&gl.getExtension("WEBGL_lose_context");
+if(c)c.remove();
+if(unpress)unpress();var x=gl&&gl.getExtension("WEBGL_lose_context");
 if(x)x.loseContext();}
 var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
 var cv=document.createElement("canvas"),gl=null;
@@ -88,6 +91,8 @@ var uT=U("u_time"),uR=U("u_res"),uM=U("u_mouse"),uS=U("u_scroll");
 cv.setAttribute("aria-hidden","true");
 cv.style.cssText="position:absolute;inset:0;width:100%;height:100%";
 el.appendChild(cv);el.setAttribute("data-fx","live");
+unpress=mfStop(el,function(on){held=on;last=0;
+if(on)stop();else go();});
 var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
 var t0=performance.now();
 el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
@@ -99,7 +104,7 @@ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
 function stop(){cancelAnimationFrame(raf);raf=0;}
 cv.addEventListener("webglcontextlost",function(e){
 if(dead)return;e.preventDefault();stop();still("context-lost");});
-function go(){if(!dead&&!raf&&seen&&!document.hidden)
+function go(){if(!dead&&!raf&&!held&&seen&&!document.hidden)
 raf=requestAnimationFrame(tick);}
 function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
 gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);
@@ -196,7 +201,8 @@ function exportHtml(name: PresetName, hexes: readonly string[],
   const html = `<div id="${attr(id)}" class="mf-fx" data-fx="still"\n`
     + `style="position:relative;overflow:hidden;width:100%;height:100%;\n`
     + `background:${bg}"></div>\n`
-    + `<script>${RUNTIME.replace("__CFG__", () => cfg)}</script>\n`;
+    + `<script>${RUNTIME.replace("__CFG__", () => cfg)
+      .replace("__STOP__", () => pauseButtonSource())}</script>\n`;
   const bytes = new TextEncoder().encode(html).length;
   return { format: "html", code: html, html,
     file: `${o.id ?? `mf-fx-${name}`}.html`,

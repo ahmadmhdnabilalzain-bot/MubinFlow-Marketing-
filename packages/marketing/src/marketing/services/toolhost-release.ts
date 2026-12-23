@@ -2,6 +2,9 @@
 // judged it, calls the flagger, and says what the action waits for. It
 // carries nothing out; the action worker does, when the engine says so.
 import {
+  marketingPolicyApplies, marketingPolicyDoor, marketingWordsOf,
+} from "./policy-door";
+import {
   MARKETING_ACTION_CLASSES,
   type MarketingActionClassId, type MarketingReleaseRequestInput,
   type MarketingAction,
@@ -122,10 +125,23 @@ async function store(env: MarketingToolEnv, i: Input) {
     if (!d.ok && !marketingAsksPerson(d.code)) {
       return marketingRefuse("action-refused", `${d.code}: ${d.message}`);
     }
+    const policy = await releasePolicy(env, tx, i, p.built, v.view);
+    if (policy.kind === "barred") {
+      return marketingRefuse("action-refused", `policy: ${policy.why}`);
+    }
     const id = await actionId(tx, run.client, i, p.built);
     const now = await ports.clock.now();
-    const a = actionOf(env, i, p.built, d, id,
+    let a = actionOf(env, i, p.built, d, id,
       now.ok ? Date.parse(now.instant) : 0);
+    if (policy.kind === "person") {
+      // held for the person its class names; where none may be asked,
+      // it cannot go
+      const basis = heldBasis(i.action);
+      if (basis.by !== "awaiting") {
+        return marketingRefuse("action-refused", `policy: ${policy.why}`);
+      }
+      a = { ...a, allowedBy: basis, state: "held" };
+    }
     if (p.built.body !== undefined) {
       const kept = await tx.create(run.client, "payload", { client:
         run.client, ref: { type: p.built.type, ref: p.built.ref,
@@ -140,6 +156,18 @@ async function store(env: MarketingToolEnv, i: Input) {
     }
     return marketingOk({ id, replay: !w.ok, view: v.view, built: p.built });
   });
+}
+
+/** The policy gate over the words the action would show: its own
+ * body, else the document it names. */
+async function releasePolicy(env: MarketingToolEnv, tx: MarketingStoreOps,
+  i: Input, b: MarketingBuilt, v: MarketingView) {
+  if (!marketingPolicyApplies(i.action)) return { kind: "pass" as const };
+  const g = b.body === undefined && i.ref !== undefined
+    ? await marketingFindDoc(tx, env.run.client, i.ref, env.run.step)
+    : null;
+  return marketingPolicyDoor(tx, env.run.client,
+    marketingWordsOf(b.body ?? g?.record.body), v.today);
 }
 
 /** The id of the action a request makes: the same request, the same id.

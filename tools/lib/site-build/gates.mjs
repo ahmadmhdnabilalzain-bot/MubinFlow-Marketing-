@@ -5,12 +5,15 @@ import { all } from '../site-all.mjs';
 import { launchQa } from '../site-qa.mjs';
 import { serve } from '../site-qa-serve.mjs';
 import { smallType, TYPE_FLOOR } from './pages/type-size.mjs';
+import { readText, textFaults } from './pages/unseen.mjs';
 import { pageScreens, repeatFaults } from './screen-gates.mjs';
 
 export const WIDTHS = [320, 390, 768, 1024, 1440];
 export const BUDGET = { lcp: 2500, cls: 0.1 };
 // where product text in a picture is measured
 export const TYPE_WIDTHS = [768, 1440];
+// where every word is looked for: a phone and a computer
+export const TEXT_WIDTHS = [390, 1440];
 
 const WATCH = `window.__lcp=0;window.__cls=0;try{new PerformanceObserver(
 (l)=>{for(const e of l.getEntries())window.__lcp=e.startTime}).observe(
@@ -59,6 +62,9 @@ async function readPage(browser, url, known) {
       const { over, by } = await overflowOf(page, w);
       if (over > 1) faults.push(`${w} px: scrolls sideways by ${over} px${
         by.length ? ` (${by.join(', ')})` : ''}`);
+      if (TEXT_WIDTHS.includes(w)) {
+        faults.push(...textFaults(await page.evaluate(readText), `${w} px`));
+      }
       if (TYPE_WIDTHS.includes(w)) {
         const small = await page.evaluate(smallType, TYPE_FLOOR);
         faults.push(...small.map((s) => `${w} px: ${s}`));
@@ -75,11 +81,12 @@ async function readPage(browser, url, known) {
 export async function layoutFaults(dir, files, known, { repeats = true }
   = {}) {
   const site = await serve(dir);
-  const browser = await launchQa();
+  let browser;
   const faults = new Map();
   const lab = new Map();
   const screens = new Map();
   try {
+    browser = await launchQa();
     for (const f of files) {
       const r = await readPage(browser, `${site.origin}/${f}`,
         known);
@@ -90,7 +97,7 @@ export async function layoutFaults(dir, files, known, { repeats = true }
     for (const [f, again] of repeats ? repeatFaults(screens) : []) {
       faults.set(f, [...faults.get(f), ...again]);
     }
-  } finally { await browser.close(); await site.close(); }
+  } finally { await browser?.close(); await site.close(); }
   return { faults, lab };
 }
 

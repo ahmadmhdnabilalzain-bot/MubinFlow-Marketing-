@@ -17,7 +17,7 @@ import { themeOf } from './theme.mjs';
 import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
 import { formPageKey, linkFaults, placedOn } from './render.mjs';
-import { gateRounds } from './gate-rounds.mjs';
+import { gateRounds, HELD } from './gate-rounds.mjs';
 import { stageFaults } from './stage.mjs';
 import { cropScreens } from './crop.mjs';
 import { stageOf } from './stage-words.mjs';
@@ -190,8 +190,7 @@ export async function buildSite(d) {
   const units = [design.system, ...design.pages];
   const cost = units.reduce((n, u) => n + u.cost, 0);
   if (units.some((u) => u.held)) return { ok: false, code: 'not-connected',
-    held: true, cost, faults: ['review held (4ts): the drafts of the '
-      + `${units.length} design units are kept and not paid for again`] };
+    held: true, cost, faults: [HELD] };
   const theme = themeOf(d.concept.palette, design.systemJson);
   const { plans, fallbacks } = plansOf(design, plan.pages, c.screenIds,
     d.cache);

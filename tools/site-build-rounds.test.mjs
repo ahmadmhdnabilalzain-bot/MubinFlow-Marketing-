@@ -6,45 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildSite } from './lib/site-build/maker.mjs';
-import { workCache } from './lib/site-build/work-cache.mjs';
-import { SCREENS, standInAsk } from './lib/site-build-fixture.mjs';
-import { standInOrder } from './lib/site-build-standin.mjs';
+import { setup } from './lib/site-build-setup.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
-
-/** A build with no browser: `qa(file, n)` answers for the page gates. */
-function setup(dir, { qa = () => [], held = false, log = [] } = {}) {
-  const { order, deps } = standInOrder(dir);
-  const out = path.join(dir, 'build');
-  fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
-  const shots = SCREENS.map((id) => path.join(order.screensDir, `${id}.webp`));
-  const files = [path.join(deps.brandDir, 'mubinflow-wordmark-paper.svg'),
-    ...shots].map((f) => {
-    const to = `assets/${path.basename(f)}`;
-    fs.copyFileSync(f, path.join(out, to));
-    return { file: f, to };
-  });
-  const concept = JSON.parse(fs.readFileSync(path.join(dir, 'docs',
-    'website-concept.json'), 'utf8')).body.landingConcepts[0];
-  const answer = standInAsk();
-  const ask = async ({ unit, task, draft }) => {
-    log.push({ unit, task, draft });
-    const { text } = await answer({ unit });
-    return held ? { draft: draft ?? text, held: true, costUsd: draft ? 0 : 1 }
-      : { content: text, costUsd: 1 };
-  };
-  const seen = {};
-  const seenAt = (file) => path.relative(out, file);
-  return { order, concept, files, out, ask, brand: 'MubinFlow', hero: null,
-    cache: workCache(path.join(dir, 'site-work')), board: [], harden: false,
-    check: () => [], textCheck: () => [], layout: async () =>
-      ({ faults: new Map(), lab: new Map() }),
-    qa: async (file) => {
-      const name = path.basename(file);
-      seen[seenAt(file)] = (seen[seenAt(file)] ?? 0) + 1;
-      return qa(name, seen[seenAt(file)]);
-    } };
-}
 
 test('a clean build asks the system once and each page once', async () => {
   const log = [];
@@ -115,10 +79,12 @@ test('a held review keeps the drafts and never pays twice', async () => {
   const log = [];
   const first = await buildSite(setup(dir, { held: true, log }));
   assert.equal(first.held, true);
-  assert.equal(first.cost, 6);
+  // only the system is drafted: nothing is built on a held one
+  assert.equal(first.cost, 1);
   const again = await buildSite(setup(dir, { held: true, log }));
   assert.equal(again.cost, 0);
-  assert.ok(log.slice(6).every((x) => x.draft));
+  assert.equal(log.length, 2);
+  assert.ok(log[1].draft);
 });
 
 test('a copy fault stops the build before any seat is paid', async () => {

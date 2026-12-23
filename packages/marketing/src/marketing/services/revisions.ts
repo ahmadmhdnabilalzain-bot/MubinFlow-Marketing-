@@ -6,6 +6,7 @@
 // piece and the reason. The kind is a field of the change record, and
 // the package size is the one stored on the period's approved plan, so
 // the count is read from what was kept, never from memory.
+import { marketingCardRefusal } from "./card-words";
 import { marketingPeriodHas } from "@payroll/contract";
 import {
   classifyRequest, decideRevision, revisionsLeft, type Classifier,
@@ -64,7 +65,8 @@ export type RevisionAnswer =
     message: string }
   | { ok: false; code: "request-routing"; message: string;
     order: string; offer?: "new-piece" }
-  | { ok: false; code: "unreadable" | "refused"; message: string };
+  | { ok: false; code: "unreadable" | "refused" | "card-number-refused";
+    message: string };
 
 /** What a change record holds of the client's words (the contract's
  * ceiling). A longer change is refused in words, never cut. */
@@ -73,6 +75,8 @@ const CHANGE_HELD = 2000;
 /** Sorts, counts, and only then sends the piece back. */
 export async function marketingRequestRevision(
   d: Deps, a: RevisionAsk): Promise<RevisionAnswer> {
+  const card = marketingCardRefusal(a.words);
+  if (card) return card;
   if (a.words.length > CHANGE_HELD) {
     return { ok: false, code: "refused", message: `a change is `
       + `${CHANGE_HELD} characters or less; nothing was recorded` };

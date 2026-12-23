@@ -409,6 +409,42 @@
    "signals": ["\\b(diagram|infographic|icon set|chart of)\\b"],
    "judgeGuides": [["@design/interface/icons-shadows-radii-borders.md"]]
   },
+  "app-direction": {
+   "is": "a direction for an app's look and movement",
+   "makes": ["text", "website"],
+   "why": "an app look with no depth or movement reads as a template",
+   "guides": [
+    ["@graphic/frameworks/product-interface.md"],
+    ["@motion/interface-animation.md"],
+    ["@motion/depth-and-richness.md"],
+    ["@web/frameworks/premium-brand-sites.md"]],
+   "judgeGuides": [
+    ["@judge/standards-ui-component.md"],
+    ["@design/experience/senior-page-review.md"]]},
+  "app-system": {
+   "is": "an app's design system for light and dark",
+   "makes": ["text", "website"],
+   "why": "screens with no shared tokens drift apart",
+   "guides": [
+    ["@web/frameworks/design-system-and-tokens.md"],
+    ["@design/interface/colour-roles-dark-focus.md"],
+    ["@design/type/arabic-latin-pairing.md"],
+    ["@motion/transition-timings.md"]],
+   "judgeGuides": [
+    ["@judge/standards-ui-component.md"],
+    ["@design/experience/senior-page-review.md"]]},
+  "app-restyle": {
+   "is": "the look of an app's real screens and states",
+   "makes": ["text", "website"],
+   "why": "a screen restyled blind loses states, targets and right to left",
+   "guides": [
+    ["@graphic/frameworks/product-interface.md"],
+    ["@design/interface/modals-and-states.md"],
+    ["@design/phone/thumb-zones-and-targets.md"],
+    ["@design/space/rtl-mirroring.md"]],
+   "judgeGuides": [
+    ["@judge/standards-ui-component.md"],
+    ["@design/experience/senior-page-review.md"]]},
   "app-screen": {
    "is": "an app screen, shown in a device frame",
    "makes": ["text", "picture", "website", "social"],
@@ -785,6 +821,9 @@
    "colour-type",
    "diagram-icon",
    "app-screen",
+   "app-direction",
+   "app-system",
+   "app-restyle",
    "logo-mark",
    "design-system",
    "tracking-plan"

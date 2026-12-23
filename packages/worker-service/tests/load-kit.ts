@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { SqlRunner } from "../../host-pg/src";
 import { S } from "../../host-pg/src/stmts";
-import type { MarketingTask } from "@payroll/contract";
+import { marketingPeriodOf, type MarketingTask } from "@payroll/contract";
 import { marketingScreenOf } from "@payroll/engine/marketing";
 import { marketingDemoCapabilities, marketingFixture }
   from "@payroll/marketing/marketing";
@@ -303,6 +303,15 @@ export async function setUp(h: ProdHost, c: string) {
     const w = await h.ports.store.create(c, col, r as never);
     if (!w.ok) throw new Error(`${c} ${col}: ${w.message}`);
   }
+  // the client pays for the period first: nothing runs unpaid
+  const p = marketingPeriodOf(rec.period)!;
+  const paid = await h.ports.store.create(c, "signup-order", { id: `${c}-o1`,
+    client: c, period: p, tier: "standard", lines: [{ kind: "service",
+      description: "The period", quantity: 1, unitFils: 100,
+      netFils: 100 }], netFils: 100, grossFils: 100, creditFils: 0,
+    state: "paid", paidAt: "2026-12-01T00:00:00.000Z", notices: [],
+    createdAt: "2026-12-01T00:00:00.000Z" } as never);
+  if (!paid.ok) throw new Error(`${c} order: ${paid.message}`);
   await linkPlatform(h, c);
   const o: any = await h.openClient(c, OWNER);
   if (!o.ok) throw new Error(`${c}: ${o.message}`);

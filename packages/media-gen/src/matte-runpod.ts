@@ -16,8 +16,8 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
-  claim, heldUnknown, jobKey, mayHaveBeenTaken, paidJobsDir, unknownWords,
-  type Claim,
+  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
+  scope, unknownWords, type Claim,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import { within } from "../../../tools/lib/within.mjs";
@@ -58,6 +58,8 @@ export type RunpodDeps = {
   /** Where open jobs are recorded; the home folder if unset and `http`
    * is the real one. */
   jobs?: string;
+  /** Whose film it is: one client never collects another's. */
+  client?: string;
   read?: (p: string) => Promise<Uint8Array>;
   write?: (p: string, b: Uint8Array) => Promise<void>;
 };
@@ -180,7 +182,7 @@ async function send(d: RunpodDeps, j: FilmJob, bytes: Uint8Array,
     return sub;
   }
   const sent = { id: String(sub.j.id), get: slot.get, shared };
-  open.put(sent);
+  open.put({ ...sent, keepMs: 2 * 3_600_000 });
   return sent;
 }
 
@@ -236,9 +238,10 @@ Promise<MatteDone | MatteFail> {
   if (!est.ok) return est;
   const bytes = await (d.read ?? readFile)(j.src);
   const jobs = d.jobs ?? (d.http === fetchHttp ? paidJobsDir() : undefined);
-  const key = jobs ? jobKey("matte", d.endpointId, createHash("sha256")
-    .update(bytes).digest("hex"), j.fps, j.longSide) : "";
+  const key = jobs ? jobKey("matte", scope(d.client), d.endpointId,
+    createHash("sha256").update(bytes).digest("hex"), j.fps, j.longSide) : "";
   const open = claim(jobs, key);
+  if (open.busy) return fail(inProgress("runpod: this cut-out"));
   try {
     if (heldUnknown(open.rec)) return fail(
       `runpod: ${unknownWords(jobs!, key)}`, { chargeUnknown: true });

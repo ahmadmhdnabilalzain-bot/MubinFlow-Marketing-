@@ -1,0 +1,449 @@
+{
+ "client": "mubinflow-app-look",
+ "kind": "app-look",
+ "ownSite": true,
+ "job": "INT-mubinflow-app-look",
+ "orderVersion": 1,
+ "signed": [
+  "app-read",
+  "app-directions",
+  "app-pick",
+  "app-system",
+  "app-screens",
+  "app-checks",
+  "app-judging",
+  "app-yes"
+ ],
+ "records": [
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:04:33.125Z",
+   "artifact": "app-read",
+   "role": "code",
+   "kind": "make",
+   "files": [
+    "docs/app-read.json"
+   ],
+   "shots": 96
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:04:48.234Z",
+   "artifact": "app-directions",
+   "role": "graphic-designer",
+   "kind": "make",
+   "files": [
+    "directions/a.html",
+    "directions/b.html",
+    "directions/c.html"
+   ],
+   "sha256s": [
+    "01634bfda124dfe9e73fbf5c7ed9a919ae01fe2cb190799713542f39965ffa22",
+    "da2e617dcb5af09c94c139fd90228f0f45c0b5b08e451a5e8cf01ee9ddbd4df5",
+    "8bf3e8a8948babbafe1eccf0969a5355f695a93d1b56fd7eeed00ffad10c8707"
+   ],
+   "costUsd": 0,
+   "scripted": true
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:04:48.444Z",
+   "artifact": "app-pick",
+   "role": "owner",
+   "kind": "pick",
+   "pick": "b",
+   "words": "scripted stand-in for the owner: B"
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:04:50.896Z",
+   "artifact": "app-system",
+   "role": "graphic-designer",
+   "kind": "make",
+   "files": [
+    "look/00-system.css"
+   ],
+   "sha256s": [
+    "ed06111418c6b99c6241b7ce2139cd8cde0ae946c0cac042fa22e821dc488f4c"
+   ],
+   "costUsd": 0,
+   "scripted": true
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:04:53.681Z",
+   "artifact": "app-screens",
+   "role": "graphic-designer",
+   "kind": "make",
+   "files": [
+    "look/01-shell.css",
+    "look/02-entry.css",
+    "look/03-chat.css",
+    "look/04-review.css",
+    "look/05-money.css",
+    "look/06-work.css",
+    "look/07-numbers.css",
+    "look/08-states.css"
+   ],
+   "sha256s": [
+    "b9a61560cc386f20cae21cb631158bbcb798f31feea2be968596341699594de8",
+    "1a9371998809d5f312c0a4d40ed3a412d858b1c5d3fd626c0e4b001908561934",
+    "7031ff4610fef3cc1c6e2939b400bad6ace125f2e6022a600869f744623be44f",
+    "dd1b93f0a3758dea98ef33c2b989dd27ddd0c675bc72c00a4314bee5bab7f46e",
+    "a6faf9de46a1ef46618952db56065d063c10c8cec3de7b9a7f923f948c2c4376",
+    "a2e27ce53320438fefc3a936f8c497fbc06ec04082294e90cf247e96d5be2329",
+    "d10c835ba505e143eb0f0f20235ac5a9039f0ec8158cc9155cf85b21e7b594fb",
+    "8245ea5f86342b706a28548cc13246111ecaa6efc97fbb1a3d2d37daf2a518ab"
+   ],
+   "costUsd": 0,
+   "scripted": true
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:32:52.891Z",
+   "artifact": "app-checks",
+   "role": "code",
+   "kind": "check",
+   "files": [
+    "docs/app-checks.json"
+   ],
+   "shots": 96,
+   "returned": [],
+   "faultsAsBefore": 130,
+   "weightKb": 1,
+   "slowestFps": 60,
+   "slowestFpsToday": 60,
+   "scripted": true
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:41:34.197Z",
+   "artifact": "app-judging",
+   "role": "creative-director",
+   "kind": "review",
+   "shown": [
+    {
+     "file": "shown/home-en-light-390.jpg",
+     "label": "home, English, light, 390"
+    },
+    {
+     "file": "shown/home-en-light-1440.jpg",
+     "label": "home, English, light, 1440"
+    },
+    {
+     "file": "shown/home-en-dark-390.jpg",
+     "label": "home, English, dark, 390"
+    },
+    {
+     "file": "shown/home-ar-light-390.jpg",
+     "label": "home, Arabic, light, 390"
+    },
+    {
+     "file": "shown/sign-in-en-light-390.jpg",
+     "label": "sign-in, English, light, 390"
+    },
+    {
+     "file": "shown/sign-in-en-light-1440.jpg",
+     "label": "sign-in, English, light, 1440"
+    },
+    {
+     "file": "shown/sign-in-en-dark-390.jpg",
+     "label": "sign-in, English, dark, 390"
+    },
+    {
+     "file": "shown/sign-in-ar-light-390.jpg",
+     "label": "sign-in, Arabic, light, 390"
+    },
+    {
+     "file": "shown/sign-up-en-light-390.jpg",
+     "label": "sign-up, English, light, 390"
+    },
+    {
+     "file": "shown/sign-up-en-light-1440.jpg",
+     "label": "sign-up, English, light, 1440"
+    },
+    {
+     "file": "shown/sign-up-en-dark-390.jpg",
+     "label": "sign-up, English, dark, 390"
+    },
+    {
+     "file": "shown/sign-up-ar-light-390.jpg",
+     "label": "sign-up, Arabic, light, 390"
+    },
+    {
+     "file": "shown/chat-en-light-390.jpg",
+     "label": "chat, English, light, 390"
+    },
+    {
+     "file": "shown/chat-en-light-1440.jpg",
+     "label": "chat, English, light, 1440"
+    },
+    {
+     "file": "shown/chat-en-dark-390.jpg",
+     "label": "chat, English, dark, 390"
+    },
+    {
+     "file": "shown/chat-ar-light-390.jpg",
+     "label": "chat, Arabic, light, 390"
+    },
+    {
+     "file": "shown/piece-review-en-light-390.jpg",
+     "label": "piece-review, English, light, 390"
+    },
+    {
+     "file": "shown/piece-review-en-light-1440.jpg",
+     "label": "piece-review, English, light, 1440"
+    },
+    {
+     "file": "shown/piece-review-en-dark-390.jpg",
+     "label": "piece-review, English, dark, 390"
+    },
+    {
+     "file": "shown/piece-review-ar-light-390.jpg",
+     "label": "piece-review, Arabic, light, 390"
+    },
+    {
+     "file": "shown/plan-en-light-390.jpg",
+     "label": "plan, English, light, 390"
+    },
+    {
+     "file": "shown/plan-en-light-1440.jpg",
+     "label": "plan, English, light, 1440"
+    },
+    {
+     "file": "shown/plan-en-dark-390.jpg",
+     "label": "plan, English, dark, 390"
+    },
+    {
+     "file": "shown/plan-ar-light-390.jpg",
+     "label": "plan, Arabic, light, 390"
+    },
+    {
+     "file": "shown/checkout-en-light-390.jpg",
+     "label": "checkout, English, light, 390"
+    },
+    {
+     "file": "shown/checkout-en-light-1440.jpg",
+     "label": "checkout, English, light, 1440"
+    },
+    {
+     "file": "shown/checkout-en-dark-390.jpg",
+     "label": "checkout, English, dark, 390"
+    },
+    {
+     "file": "shown/checkout-ar-light-390.jpg",
+     "label": "checkout, Arabic, light, 390"
+    },
+    {
+     "file": "shown/figures-en-light-390.jpg",
+     "label": "figures, English, light, 390"
+    },
+    {
+     "file": "shown/figures-en-light-1440.jpg",
+     "label": "figures, English, light, 1440"
+    },
+    {
+     "file": "shown/figures-en-dark-390.jpg",
+     "label": "figures, English, dark, 390"
+    },
+    {
+     "file": "shown/figures-ar-light-390.jpg",
+     "label": "figures, Arabic, light, 390"
+    },
+    {
+     "file": "shown/settings-en-light-390.jpg",
+     "label": "settings, English, light, 390"
+    },
+    {
+     "file": "shown/settings-en-light-1440.jpg",
+     "label": "settings, English, light, 1440"
+    },
+    {
+     "file": "shown/settings-en-dark-390.jpg",
+     "label": "settings, English, dark, 390"
+    },
+    {
+     "file": "shown/settings-ar-light-390.jpg",
+     "label": "settings, Arabic, light, 390"
+    },
+    {
+     "file": "shown/states-en-light-390.jpg",
+     "label": "states, English, light, 390"
+    },
+    {
+     "file": "shown/states-en-light-1440.jpg",
+     "label": "states, English, light, 1440"
+    },
+    {
+     "file": "shown/states-en-dark-390.jpg",
+     "label": "states, English, dark, 390"
+    },
+    {
+     "file": "shown/states-ar-light-390.jpg",
+     "label": "states, Arabic, light, 390"
+    },
+    {
+     "file": "shown/work-in-progress-en-light-390.jpg",
+     "label": "work-in-progress, English, light, 390"
+    },
+    {
+     "file": "shown/work-in-progress-en-light-1440.jpg",
+     "label": "work-in-progress, English, light, 1440"
+    },
+    {
+     "file": "shown/work-in-progress-en-dark-390.jpg",
+     "label": "work-in-progress, English, dark, 390"
+    },
+    {
+     "file": "shown/work-in-progress-ar-light-390.jpg",
+     "label": "work-in-progress, Arabic, light, 390"
+    },
+    {
+     "file": "shown/delivery-en-light-390.jpg",
+     "label": "delivery, English, light, 390"
+    },
+    {
+     "file": "shown/delivery-en-light-1440.jpg",
+     "label": "delivery, English, light, 1440"
+    },
+    {
+     "file": "shown/delivery-en-dark-390.jpg",
+     "label": "delivery, English, dark, 390"
+    },
+    {
+     "file": "shown/delivery-ar-light-390.jpg",
+     "label": "delivery, Arabic, light, 390"
+    }
+   ],
+   "sha256s": [
+    "ed06111418c6b99c6241b7ce2139cd8cde0ae946c0cac042fa22e821dc488f4c",
+    "b9a61560cc386f20cae21cb631158bbcb798f31feea2be968596341699594de8",
+    "1a9371998809d5f312c0a4d40ed3a412d858b1c5d3fd626c0e4b001908561934",
+    "7031ff4610fef3cc1c6e2939b400bad6ace125f2e6022a600869f744623be44f",
+    "dd1b93f0a3758dea98ef33c2b989dd27ddd0c675bc72c00a4314bee5bab7f46e",
+    "a6faf9de46a1ef46618952db56065d063c10c8cec3de7b9a7f923f948c2c4376",
+    "a2e27ce53320438fefc3a936f8c497fbc06ec04082294e90cf247e96d5be2329",
+    "d10c835ba505e143eb0f0f20235ac5a9039f0ec8158cc9155cf85b21e7b594fb",
+    "8245ea5f86342b706a28548cc13246111ecaa6efc97fbb1a3d2d37daf2a518ab"
+   ],
+   "parts": [
+    "system",
+    "shell",
+    "entry",
+    "chat",
+    "review",
+    "money",
+    "work",
+    "numbers",
+    "states"
+   ],
+   "costUsd": 0,
+   "scripted": true
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:41:34.426Z",
+   "artifact": "app-yes",
+   "role": "owner",
+   "kind": "approval",
+   "words": "scripted stand-in for the owner: yes",
+   "sha256s": [
+    "ed06111418c6b99c6241b7ce2139cd8cde0ae946c0cac042fa22e821dc488f4c",
+    "b9a61560cc386f20cae21cb631158bbcb798f31feea2be968596341699594de8",
+    "1a9371998809d5f312c0a4d40ed3a412d858b1c5d3fd626c0e4b001908561934",
+    "7031ff4610fef3cc1c6e2939b400bad6ace125f2e6022a600869f744623be44f",
+    "dd1b93f0a3758dea98ef33c2b989dd27ddd0c675bc72c00a4314bee5bab7f46e",
+    "a6faf9de46a1ef46618952db56065d063c10c8cec3de7b9a7f923f948c2c4376",
+    "a2e27ce53320438fefc3a936f8c497fbc06ec04082294e90cf247e96d5be2329",
+    "d10c835ba505e143eb0f0f20235ac5a9039f0ec8158cc9155cf85b21e7b594fb",
+    "8245ea5f86342b706a28548cc13246111ecaa6efc97fbb1a3d2d37daf2a518ab"
+   ]
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:41:35.600Z",
+   "artifact": "app-apply",
+   "role": "code",
+   "kind": "apply",
+   "files": [
+    "apps/web/src/styles/app-look/00-system.css",
+    "apps/web/src/styles/app-look/01-shell.css",
+    "apps/web/src/styles/app-look/02-entry.css",
+    "apps/web/src/styles/app-look/03-chat.css",
+    "apps/web/src/styles/app-look/04-review.css",
+    "apps/web/src/styles/app-look/05-money.css",
+    "apps/web/src/styles/app-look/06-work.css",
+    "apps/web/src/styles/app-look/07-numbers.css",
+    "apps/web/src/styles/app-look/08-states.css",
+    "apps/web/src/app/globals.css"
+   ],
+   "applied": [
+    {
+     "file": "apps/web/src/styles/app-look/00-system.css",
+     "sha256": "47318aab55f1a831c856c810f489816c73dccac00dbfce35f4cae57923b24de1"
+    },
+    {
+     "file": "apps/web/src/styles/app-look/01-shell.css",
+     "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333"
+    },
+    {
+     "file": "apps/web/src/styles/app-look/02-entry.css",
+     "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333"
+    },
+    {
+     "file": "apps/web/src/styles/app-look/03-chat.css",
+     "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333"
+    },
+    {
+     "file": "apps/web/src/styles/app-look/04-review.css",
+     "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333"
+    },
+    {
+     "file": "apps/web/src/styles/app-look/05-money.css",
+     "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333"
+    },
+    {
+     "file": "apps/web/src/styles/app-look/06-work.css",
+     "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333"
+    },
+    {
+     "file": "apps/web/src/styles/app-look/07-numbers.css",
+     "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333"
+    },
+    {
+     "file": "apps/web/src/styles/app-look/08-states.css",
+     "sha256": "f49945edff3000497208e626b015044e0e83923c198021f1591305955bd12333"
+    },
+    {
+     "file": "apps/web/src/app/globals.css",
+     "sha256": "b24c0a08caf95fc93ab66206e73eb8a9709ab9f31f8688e52f27e00cb3437226"
+    }
+   ]
+  },
+  {
+   "artifact": "app-restore",
+   "role": "code",
+   "done": true,
+   "orderFileVersion": 1,
+   "finished": "2026-12-23T11:42:37.090Z"
+  }
+ ]
+}

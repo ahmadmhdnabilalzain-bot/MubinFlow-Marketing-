@@ -106,6 +106,21 @@ describe.skipIf(!chromiumFound())("an enquiry in a browser", () => {
     await p.close();
   }, 60_000);
 
+  it("does not take its own hidden fields for a card", async () => {
+    s.posts.length = 0;
+    const p = await open("/ids", htmlPage("en"));
+    await p.evaluate(() => {
+      crypto.randomUUID = () => "4111-1111-1111-1111-abcd" as never;
+    });
+    await fill(p);
+    // the first send leaves its id in the form; the second reads it
+    await p.click('form [type="submit"]');
+    await state(p, "failed");
+    await p.click('form [type="submit"]');
+    await expect.poll(() => s.posts.length).toBe(2);
+    await p.close();
+  }, 60_000);
+
   it("no answer: words kept, the retry has the same id", async () => {
     const p = await open("/drop", htmlPage("en"));
     const ids: (string | null)[] = [];

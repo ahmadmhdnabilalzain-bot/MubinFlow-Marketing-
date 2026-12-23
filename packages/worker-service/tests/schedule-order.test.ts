@@ -1,3 +1,5 @@
+import { CHOICES } from "../src/schedule-post-tiktok";
+import { CHOICE } from "./tiktok-choice";
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
 import { ACCOUNTS, PLAN, piece, rig } from "./schedule-kit";
@@ -73,39 +75,36 @@ describe("the scheduling order, end to end on fakes", () => {
   });
 });
 
-describe("approval and the 48 hours of silence", () => {
-  it("planted: an unapproved piece is not queued, not sent", async () => {
+describe("approval is the content order's, never scheduling's", () => {
+  it("planted: an unapproved piece is not queued, however long", async () => {
     const r = rig({ pieces: [piece()] });
-    await r.tick("2026-12-20T09:00:00Z");
+    await r.tick("2026-12-30T08:00:00Z");
     expect(r.queue).toHaveLength(0);
-    expect(r.approvedSilence).toEqual([]);
+    expect((await said(r)).filter((k) => k.includes("remind"))).toEqual([]);
+    const s = await r.records.get<{ approvals: object }>(
+      "schedule-order", "demo-bakery/o1");
+    expect(s!.approvals).toEqual({});
   });
-  it("one reminder at 24 hours, approval at 48, then it posts", async () => {
+  it("posts once the content order shows it approved", async () => {
     const r = rig({ pieces: [piece()] });
-    await r.tick("2026-12-21T09:00:00Z");
-    await r.tick("2026-12-21T10:00:00Z");
-    expect((await said(r)).filter((k) => k.includes("remind"))).toHaveLength(1);
-    expect(r.queue).toHaveLength(0);
-    await r.tick("2026-12-22T08:00:00Z");
-    expect(r.approvedSilence).toEqual([]); // exactly 48 hours still waits
-    await r.tick("2026-12-22T08:01:00Z");
-    expect(r.approvedSilence).toEqual(["s1"]);
+    await r.tick("2026-12-22T09:00:00Z");
+    r.state.pieces = [piece({ approval: { how: "silence",
+      at: "2026-12-22T08:01:00Z", fingerprint: "f1" } })];
+    await r.tick("2026-12-22T09:05:00Z");
     expect(r.queue).toHaveLength(1);
   });
-  it("planted: a client who set silence to never is never approved by it",
-    async () => {
-      const r = rig({ pieces: [piece()], cfg: { silenceHours: "never" } });
-      await r.tick("2026-12-30T08:00:00Z");
-      expect(r.approvedSilence).toEqual([]);
-      expect(r.queue).toHaveLength(0);
-    });
-  it("planted: silence never approves a regulated client's piece",
-    async () => {
-      const r = rig({ pieces: [piece({ regulated: true })] });
-      await r.tick("2026-12-30T08:00:00Z");
-      expect(r.approvedSilence).toEqual([]);
-      expect(r.queue).toHaveLength(0);
-    });
+  it("planted: a change asked for before approval does not hold the "
+    + "revised post", async () => {
+    const r = rig({ pieces: [piece()] });
+    await r.tick("2026-12-20T09:00:00Z");
+    r.state.pieces = [piece({ fingerprint: "f2",
+      shownAt: "2026-12-21T09:00:00Z", approval: { ...SIGNED,
+        fingerprint: "f2" } })];
+    await r.tick("2026-12-21T10:00:00Z");
+    expect(r.queue).toHaveLength(1);
+    await r.drain("2026-12-21T10:00:00Z");
+    expect(posts(r)).toHaveLength(1);
+  });
   it("planted: a file changed after approval is refused at send time",
     async () => {
       const r = rig({ pieces: [piece({ approval: SIGNED })] });
@@ -304,6 +303,10 @@ describe("every platform the rivals list, on the client's own accounts",
               bytes: new Uint8Array(8) }] } : {}) }));
         const r = rig({ accounts, pieces, cfg: { platforms:
           NAMES.map(([m]) => m), campaign: false } });
+        for (const x of pieces.filter((y) => y.platform === "tiktok")) {
+          await r.records.put(CHOICES,
+            `demo-bakery/o1/${x.id}/${x.fingerprint}`, CHOICE);
+        }
         await r.tick(NOW);
         expect(await r.drain(NOW)).toEqual(NAMES.map(() => "posted"));
         const sent = posts(r).filter((c) => !c.url.endsWith("/validations"))
