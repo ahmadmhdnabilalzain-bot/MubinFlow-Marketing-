@@ -20,6 +20,11 @@ Round 58 added three UAE government sites; round 59 added two more.
 | Piece | Kind | Seen |
 |---|---|---|
 | [Igloo Inc.](igloo-inc.md) | holding company world | D P V, live |
+| [Hubtown](hubtown.md) | property developer world | D P V, live |
+| [BBF](bbf.md) | developer film and sales site | D P V, live |
+| [Explore Primland](explore-primland.md) | resort, terrain map | D P V, live |
+| [Casa Momo](casa-momo.md) | boutique apartments | D P V, live |
+| [Springs](springs.md) | residence tower, case page | D |
 | [The Great Harvest](the-great-harvest.md) | exhibition site | D P V, door |
 | [Woodbase](woodbase.md) | trade supplier | V |
 | [100 Years Without Monet](monet-100.md) | tribute scene | D P V, door |
@@ -72,6 +77,29 @@ Round 58 added three UAE government sites; round 59 added two more.
 | [RTA Dubai](gulf-rta.md) | transport authority | D P, EN AR |
 | [MOHRE](gulf-mohre.md) | UAE ministry | D P, EN AR |
 | [DMCC](gulf-dmcc.md) | Dubai free zone | D P, EN AR |
+| [Lando Norris](landonorris.md) | racing driver | D P V |
+| [Messenger](messenger-abeto.md) | 3D world game | D P V |
+| [Star Atlas](star-atlas.md) | space game | D P V |
+| [Tracing Art](tracing-art.md) | museum story | D P V |
+| [Siena Film](siena-film.md) | film producer | D P V |
+| [Forge Automotive](forge-automotive.md) | car atelier | D P V |
+| [Rivian](rivian.md) | car maker | D P V |
+| [Lightship](lightship.md) | trailer maker | D P V |
+| [Pebble](pebble.md) | trailer maker | D P V |
+| [Polestar](polestar.md) | car maker | D P V |
+| [ARTIS, Milky Way to microbe](artis-milky-way.md) | museum journey | D P V |
+| [Benno's Light](bennos-light.md) | testimony | D P V |
+| [Chartogne-Taillet](chartogne-taillet.md) | champagne grower | D P V |
+| [Eclipse Trio](esa-eclipse-trio.md) | outreach | D P V |
+| [Floema](floema.md) | maker catalogue | D P V |
+| [GOOD Meat](good-meat.md) | food brand | D P V |
+| [Into the Storm](into-the-storm.md) | rescue story | D V |
+| [Kombu](kombu.md) | drink shop | D P V |
+| [Penderecki's Garden](pendereckis-garden.md) | virtual garden | D P V |
+| [Santioni Spirits](santioni-spirits.md) | comic launch story | D P V |
+| [Umami Land](umami-land.md) | food theme park | not seen |
+| [Sea Shepherd](sea-shepherd-no-fishing-net.md) | campaign globe | D P V |
+| [Animal Futures](rspca-animal-futures.md) | charity game | D P V |
 
 ## Ten patterns that separate the top from the average
 
