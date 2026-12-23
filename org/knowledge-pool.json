@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2772,
-   "bytes": 14779767
+   "bytes": 14782214
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42403,9 +42403,9 @@
       "anima-wellness.md": [
        "Anima (therapy practice world)",
        "no-code 3D builder, with invented practice content",
-       "70a9e18c1941c4b3",
+       "c8c91e323c8e1e00",
        "studies",
-       7929
+       9606
       ],
       "arcord.md": [
        "Arcord Web Studio",
@@ -42480,9 +42480,9 @@
       "google-cloud-healthcare.md": [
        "Google Cloud healthcare demos",
        "address listed on the award page, now redirects...",
-       "8959acb92761c320",
+       "8f9b8653bd70880d",
        "studies",
-       6627
+       6818
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
@@ -42690,9 +42690,9 @@
       "seed.md": [
        "Seed",
        "who read the science before they buy",
-       "6cd98f9da3aa92b5",
+       "76538c60e8544436",
        "studies",
-       12935
+       13514
       ],
       "shaky.md": [
        "Shaky Lab",

@@ -13,24 +13,30 @@
 - Store: kept anima-wellness (rec-052-desktop.mp4, rec-095-phone.mp4,
   frames-anima-wellness.zip, files.md)
 
+Second look (2026-12-23): every sheet of desktop-walk.mp4 (80) and
+phone-walk.mp4 (19) opened at ten a second; rec-052 and rec-095 at one
+a second; hovers, door, phone menu at thirty a second.
+
 Frame names: frame-052-desktop-NNNN is the frame at (NNNN-1) x 5 s.
 
 ## 1. Page list
 
 One page. Header links (Services, Approach, About, Blog, Get in touch),
-footer "Privacy Policy" and social icons. Clicking Approach and Get in touch
-moved nothing within 3 s; Services returned to the top. An unknown address
+footer "Privacy Policy" and social icons. A press on "Get in touch" reloads
+the same page, loader and all (seen twice, rec-052 10:52 and 11:02); no
+contact page or form appears. An unknown address
 and /privacy-policy both show the home page with status 200. No separate
 list, item, about, contact, legal or not-found page exists to visit.
 
 ## 2. Arrival
 
-- About 1.8 s: dark navy screen, the wordmark in a hairline ring, the
-  builder's mark low down.
-- 1.75 to 9.0 s: the ring fills while models load (about 7 s).
-- 9.0 s: the room appears; headline fades up; paragraph at 9.5 to 9.75 s;
-  "Book session" at 10.0 s.
-- No gate. One can scroll from about 9 s.
+- Dark navy screen, the wordmark in a hairline ring, "build with" and the
+  builder's mark low down. About 7 s on a cold load (rec-052 2 to 9 s),
+  under 3 s on a warm one. A progress fill in the ring was not seen.
+- Then the room appears, the headline fades up 0.2 s later, the paragraph
+  0.5 s after that, "Book session" 0.4 s after that: all in about 1.2 s.
+- Untouched, the hero hardly moves: a very slight sway of the view.
+- No gate. One can scroll as soon as the room shows.
 
 ## 3. Shot list
 
@@ -41,18 +47,27 @@ chapters. Frame names frame-052-desktop-00NN.
 
 1. Hero (-0002 to -0017): white plaster bust and framed mirror right, arch
    with a hanging key behind. Camera drifts forward through the arch.
-2. About (-0019 to -0029): a rust leather chair before a round window with
-   a bare tree, mirror floor. Camera swings left, stops in front of chair.
-3. Method (-0030 to -0040): arched niche with a huge black key lit warm;
-   three glass cards right.
+2. About (-0019 to -0029): a rust leather chair before a round window
+   with a tree behind it, mirrored in the floor. The camera travels past
+   the key niches and stops facing the chair and window.
+3. Method (-0030 to -0040): an arched niche lit warm with a huge black
+   key that turns on its own axis, about one turn in 12 s; three frosted
+   cards right. On the way there the key passes behind the words, which
+   are hard to read over the lit niche for some seconds.
 4. Gains (-0042 to -0053): stacked river stones on a rough rock float
    before a round window; four cards left.
-5. Who (-0054 to -0061): giant chess pieces on low plinths by a warm arch.
+5. Who (-0054 to -0061): a white pawn, black knight and rook on board
+   tiles, mirrored in the floor, before a warm arch. For part of the
+   travel the pieces sit behind the cards and words.
 6. Testimonial (-0062 to -0071): an open shell with pearls.
 7. Passage (-0072 to -0080): camera climbs pale stairs and passes columns;
    no words.
 8. Door (-0081 onward): a dark door standing on still water before blue
-   mountains; it opens a crack with warm light; blue butterflies fly. Holds.
+   mountains; the walls pass to each side, the door opens a crack with warm
+   light and closes again on scrolling back; small blue winged shapes fly.
+
+A change of words: the old block fades out in about 0.3 s, the new comes in
+label, headline, text, then cards or button over about 1 s.
 
 Shares (estimate): hero 1/6, five content rooms about 1/8 each, passage and
 door 1/5. At a reader's pace the walk took about 8 minutes of recording,
@@ -82,10 +97,10 @@ niche, dark wood door. Rooms do not change theme; no dark switch.
 
 ## 7. Type
 
-A geometric sans with one word per headline in a high-contrast italic serif
-("journey", "Safe place", "rewards"). At 1920 wide (estimate): headline
-about 72 px in two lines, regular weight; body about 21 px, light; small
-capital labels with a dot, about 13 px, spaced out; quote about 34 px serif.
+A geometric sans with one word or phrase per headline in a high-contrast
+italic serif ("journey", "Safe place", "rewards"). Measured on the letters
+of a 1280 x 720 page (estimate from them): headline about 47 px on a 52 px
+line, two lines; body about 15 px; small spaced capital labels with a dot.
 Words fade and rise a little.
 
 ## 8. Layout
@@ -108,19 +123,21 @@ No page changes; chapters flow by camera movement only.
 
 | Control | At rest | Hover | After press |
 |---|---|---|---|
-| Book session | white pill, arrow | hand, thin ring | nothing seen |
-| Get in touch | white pill | hand, ring | nothing seen |
-| Header link | small capitals | hand | Services: top |
+| Book session | white pill, arrow | hand, soft halo, 0.1 s | not seen |
+| Get in touch | white pill | hand, ring | page reloads |
+| Header link | small capitals | word brightens | Services: top |
 | Learn/Read more | ghost outline pill | hand | not tried |
 | Sound | waveform ring | hand | bars move |
 | Scroll cue | text and arrow | hand | not tried |
 
-System cursor.
+System cursor. Phone menu: a pale sheet drops from the top over about
+0.3 s with four links, a black button, privacy, three social icons and a
+cross.
 
 ## 12. Play
 
-Scroll only. No drag, choice or game. The pointer did not clearly move the
-camera (watcher reported a slight drift; not confirmed).
+Scroll only. No drag, choice or game seen. Whether the pointer moves the
+camera could not be told from these recordings.
 
 ## 13. Pictures and film
 
@@ -129,8 +146,9 @@ No photographs or film; all 3D. No photo of a person or of the practice.
 ## 14. Sound
 
 Off until the button bottom left is pressed; then a soft looping track
-(repeats about every 250 s, mean -36 dB). The watcher heard only a low
-ambient tone. No effects told apart. On phone the same button.
+(gaps about every 250 s; mean -36 dB over the long recording). Not
+listened to; no effects told apart. The button's bars move while on. Same
+button on the phone.
 
 ## 15. Words
 
@@ -188,3 +206,14 @@ boxes.
 - A small client's site would add prices or ranges, real faces, a form or
   WhatsApp that works, and a short page that reads without 3D.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+- Sheets: desktop walk 80 of 80, phone walk 19 of 19 opened. rec-052 (23)
+  and rec-095 (5) one-a-second sheets opened. Close-ups: 8 moments.
+- Open: pressed states, keyboard, drag, Book session and Learn/Read more
+  presses, header links About and Blog, pointer effect on the camera,
+  scroll settle time, sound toggle off, tablet on a recording, frame rate
+  and weight, the owner's words (shaders, floating meshes), footer links.
+- Next: one return visit for those, then the "Second look" table. Not
+  marked studied.

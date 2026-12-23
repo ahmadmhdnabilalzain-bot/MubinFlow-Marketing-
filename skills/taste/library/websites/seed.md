@@ -265,3 +265,14 @@ walls of claims.
 - Never carry a health claim over; it must come from the client and be
   checked for the UAE market.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+- Sheets: desktop walk (rec-119) 126 of 126, phone walk (rec-171) 17 of 17
+  opened; other files at one picture a second, partly sampled for the
+  mixed desktop-walk.mp4 (first seconds are another site).
+- Open (return visit): quiz steps, pressed and hover states of primary,
+  text link, pause, sound and accordion, drag on capsule, body and tiles,
+  keyboard, member film with sound, whether WebGL, speed and weight, the
+  white-block capture fault over the hero, a tablet recording.
+- Next: that visit, then the "Second look" table. Not marked studied.

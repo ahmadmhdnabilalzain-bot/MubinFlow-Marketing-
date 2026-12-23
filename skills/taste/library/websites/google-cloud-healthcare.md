@@ -166,3 +166,9 @@ A cheaper version would use an icon row and a flow chart.
 - A small client's site would use one such machine for its main process and
   plain cards for the rest, with contact at the end.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+- Not second-looked: no sheet opened by lane check-14.
+- Open: the whole check, from the stored films only (demos offline;
+  Behance is never opened). Stays unstudied.
