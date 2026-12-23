@@ -10,9 +10,10 @@ import {
   type PostResult, type Run, type ScheduleState, type SchedulePorts,
 } from "./schedule-core";
 import type { JobEnv } from "./jobs";
-import { attach, tiktokReady } from "./schedule-media";
+import { attach, tiktokReady, type Uploaded } from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
 import { choiceOf } from "./schedule-post-tiktok";
+import { alreadySent, externalIdOf, sendOnce } from "./schedule-post-once";
 import * as say from "./schedule-order-texts";
 
 /** What the queue's post handler found, taken into the order's state.
@@ -35,37 +36,31 @@ export async function syncPosts(r: Run): Promise<void> {
   }
 }
 
-/** Kept before a send: from then on the post may be at Zernio. */
-const SENDING = "schedule-post-sending";
-
-/** One post under our id. A resend looks it up first (the answer may
- * have been lost, however long ago); else it is sent. Its id, or why it
- * was refused. */
-async function sendOnce(e: JobEnv, p: SchedulePorts, post: Parameters<
-  SchedulePorts["zernio"]["post"]>[0] & { externalId: string },
-  at: string): Promise<string | { refused: string } | undefined> {
-  const mark = (open: boolean) => e.records.put(SENDING, post.externalId,
-    { open, at });
-  if ((await e.records.get<{ open: boolean }>(SENDING,
-    post.externalId))?.open) {
-    const had = await p.zernio.findPost(post.externalId).catch(() => {
-      throw new Error("busy: the posts cannot be read");
-    });
-    if (had) return had.id;
-  } else await mark(true);
-  const got = await p.zernio.post(post);
-  if (got.outcome === "retry") throw new Error("busy: try again");
-  // a plain refusal made no post
-  if (got.outcome === "refused") await mark(false);
-  if (got.outcome !== "posted") return { refused: got.outcome };
-  return (got.body as { id?: string } | null)?.id;
-}
-
 const heldWhy = (why: string[]) => why.includes("send-failed")
   ? "we could not send it yet"
   : why.includes("tiktok-choices-missing")
     ? "your TikTok choices for it are missing"
     : "it did not pass our checks";
+
+/** A post that went out: its record, the store's and the client's. */
+async function recorded(e: JobEnv, p: SchedulePorts, client: string,
+  order: string, body: PostPayload, at: string, id: string | undefined,
+  uploads?: Uploaded[]): Promise<"posted"> {
+  await e.records.put(POSTS, postKey({ client, order },
+    body.piece), { state: "posted", at, attempt: body.attempt,
+    ...(uploads ? { uploads } : {}),
+    ...(id ? { postId: id } : {}) } satisfies PostResult);
+  const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
+  const x = (await p.content(client, order)).find((c) => c.id === body.piece);
+  const when = s?.planned[body.piece]?.publishAt ?? body.publishAt;
+  if (id) await p.posted?.({ client, order, piece: body.piece,
+    platform: body.platform, accountId: body.accountId, postId: id,
+    publishAt: when, caption: x?.caption ?? body.caption,
+    files: (x?.media ?? []).map((f) => f.name), at });
+  const r = { e, p, client, order, at, s } as unknown as Run;
+  await tell(r, `posted/${body.piece}`, say.posted(body.piece, gulf(when)));
+  return "posted";
+}
 
 /** What a queue worker does with one post unit: the gate again, now,
  * on the order as it stands; then one send to the client's own account.
@@ -77,10 +72,15 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   const key = postKey({ client, order }, body.piece);
   const put = (v: PostResult) => e.records.put(POSTS, key,
     { ...v, attempt: body.attempt });
+  const externalId = externalIdOf(client, order, body);
   const refuse = async (reasons: string[]): Promise<never> => {
     await put({ state: "failed", at, reasons });
     throw new Error(`post refused: ${reasons.join(", ")}`);
   };
+  // a send whose answer was lost is taken in first: what went out is
+  // recorded as posted, whatever the checks would say of it now
+  const had = await alreadySent(e, p, externalId);
+  if (had) return recorded(e, p, client, order, body, at, had);
   const cfg = await p.config(client, order);
   if (cfg.closed) return refuse(["order-closed"]);
   const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
@@ -126,18 +126,9 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   }
   const sent = await sendOnce(e, p, { ...base,
     ...(settings ? { tiktokSettings: settings } : {}),
-    externalId: `${client}:${order}:${body.piece}:${body.accountId}` }, at);
+    externalId }, at);
   if (typeof sent !== "string" && sent !== undefined) {
     return refuse([`zernio-${sent.refused}`]);
   }
-  const id = sent;
-  await put({ state: "posted", at, uploads: m.uploads,
-    ...(id ? { postId: id } : {}) });
-  if (id) await p.posted?.({ client, order, piece: body.piece,
-    platform: body.platform, accountId: body.accountId, postId: id,
-    publishAt: s.planned[body.piece]!.publishAt, caption: x.caption,
-    files: (x.media ?? []).map((f) => f.name), at });
-  await tell(r, `posted/${body.piece}`, say.posted(body.piece,
-    gulf(s.planned[body.piece]!.publishAt)));
-  return "posted";
+  return recorded(e, p, client, order, body, at, sent, m.uploads);
 }

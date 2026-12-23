@@ -30,6 +30,14 @@ describe("a resend after the key has lapsed", () => {
     expect(await r.records.get<PostResult>(POSTS, `${C}/o1/s1`))
       .toMatchObject({ state: "posted", postId: "post-1" });
   });
+  it("is recorded as posted though its planned time has passed",
+    async () => {
+      const { r } = await lost();
+      const unit = r.queue[0]!.payload as never;
+      expect(await runPostUnit(r.e, r.ports, C, "o1", unit,
+        "2026-12-30T06:00:00.000Z")).toBe("posted");
+      expect(r.fake.posts.size).toBe(1);
+    });
   it("sends nothing while it cannot be looked up", async () => {
     const { r, send } = await lost();
     r.fake.failNext("/posts", [500]);
