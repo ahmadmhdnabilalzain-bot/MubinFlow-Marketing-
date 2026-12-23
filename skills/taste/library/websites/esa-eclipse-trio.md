@@ -20,7 +20,9 @@ counted. All sheets were read at ten pictures a second.
 Menu: Events, Eclipse Trio, Eclipse Classroom, Gallery, Where to observe, How
 to observe, then Home, Citizen science, Interesting links, Contact, Data
 protection. Seen: home, menu, Classroom, Trio, Gallery, Where to observe, How
-to observe. Not opened yet: the other four, Events and not-found.
+to observe. Unseen: Events, Citizen science, Interesting
+links, Contact, Data protection and the not-found page: on the second
+visit (23 December) the site answered 403 to automated visitors.
 
 ## 2. Arrival
 
@@ -123,7 +125,7 @@ in. Classroom about 0.5 s; Trio about 2.4 s (325.7 to 328.1 s).
 | Calendar press | row | opens: place, "View event", LIVE, image | 0.2 s |
 | Map | white | grey "Use ctrl + scroll to zoom" | clears 0.4 s |
 | Gallery View | white pill | opens the wall | 0.6 s |
-| White pills | white | pointer state not filmed | |
+| White pills | white | Unseen: the site now answers 403 | |
 
 ## 12. Play
 
@@ -156,9 +158,8 @@ to events; the countdown gives urgency.
 column, date arrows; a square map that says "Use two fingers to move the map"
 while the page scrolls; "Go to events page"; "Event calendar" typing in; rows
 with round plus buttons stepping in. Header: logo, globe, burger. The opening
-film was not filmed on the phone.
-
-Tablet: not looked at.
+film is Unseen on the phone, as is the site on a tablet: the site now
+answers 403 to automated visitors and was left alone.
 
 ## 18. Speed
 
@@ -204,9 +205,10 @@ with tools/sheets-seen.mjs. Sheets opened: desktop 92 of 92 sheets, phone 5 of
 | --- | --- |
 | Changed | Classroom and Trio were filmed; menu and arrival timings |
 | Added | Where to observe, How to observe, Gallery, wall of photos |
-| Still open | Events, Citizen science, links, contact, data, 404, tablet |
-| Unseen | the opening on the phone |
+| Unseen | five menu pages, 404, tablet, phone opening, pill hover |
 
 ## Where this stands
 
-Not marked as studied. The text above comes from this session's own reading.
+Ready for the lead, not marked as studied. What is left is Unseen: the
+site now answers 403 to automated visitors, and no refusal is worked
+around.

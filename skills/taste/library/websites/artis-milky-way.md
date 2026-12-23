@@ -18,9 +18,22 @@ Times below are seconds in the desktop recording (442 s) unless "phone"
 One long page: a disclaimer, an introduction, a loader, the journey (Milky
 Way, a lump of ice, the atmosphere, a cloud, ARTIS from above, the pond,
 Volvox) and a menu to five areas (Aquarium, Rainforest, The park, Invisible,
-Stars). Links leave to artis.nl. Seen: all of the above, and the 3D park on
-the return visit. The four other area screens, any legal page and the
-not-found page were not tried.
+Stars). Links leave to artis.nl. The second visit opened the four area screens
+and the not-found page. No link to a legal page was seen: not on this
+site.
+
+- Aquarium: its own loader (name, clownfish, per cent), then an
+  illustrated sea floor with named swimming animals and "To the coral
+  reef".
+- Rainforest: a butterfly glasshouse with named butterflies and
+  "Further in".
+- Invisible: a microscope view with named creatures and a focus knob;
+  a creature opens a side card with photo, read-along text, two counts
+  and "The park".
+- Stars: a turning globe with a row of planet buttons and "Side by
+  side"; a planet opens a side card with its width and a next button.
+- Not-found: answers 404: green page, a flying flamingo, "404 Lost",
+  two plain sentences, "To the park" and "To the start".
 
 ## 2. Arrival
 
@@ -127,7 +140,7 @@ middle and fades once they move.
 | Into the park | white pill | tints; no change in the 11 s after | |
 | Area column in menu | dim photo | widens about 1.6 times | 0.3 s |
 | Area column pressed | wide | green screen wipes in | 0.9 s |
-| Park pin | round icon | not tried | |
+| Park pin | round icon | camera flies in, card opens | about 2 s |
 | Scroll hint | hidden | appears when idle, fades | 0.3 s |
 
 System cursor.
@@ -136,8 +149,9 @@ System cursor.
 
 Scroll, read or listen, open the menu. In the park: drag to pan and wheel to
 come closer, both seen working; pins multiply as the camera nears, and small
-animals walk by themselves. Clicking an animal or a pin, which the keeper
-offers, was not tried.
+animals walk by themselves. A pin flies the camera to the building and
+opens a side card: film, read-along text, two counts and "Go inside".
+The progress ring top right opens "Your round", six stops with ticks.
 
 ## 13. Pictures and film
 
@@ -146,7 +160,7 @@ one real micrograph beside the rendered cell.
 
 ## 14. Sound
 
-A toggle top right; pressing it was not tried. Desktop: a voice from 12 to
+A button top right opens a volume slider with a mute button. Desktop: a voice from 12 to
 38 s, silence until 141 s, then the voice in bursts over a wide wash under
 the sky, fire and cloud (about 200 to 305 s) and a steady tonal bed from
 322 s. Return: short ticks, then a birdsong-like park ambience from about
@@ -173,9 +187,13 @@ the journey" fades in (0.4 s). The menu press at 71 s turns the button into
 a cross; photo tiles slide in from alternate sides for about 1 s and the
 other header pills leave. It ends as five full-width photo rows, the initial
 of each name large, then the journey button, ticket, visit and today links.
-The journey and the park on the phone were not tried, nor was touch there.
+On the second visit the phone showed the introduction of the journey,
+the park from above with large round pins, and the Aquarium with "Tap
+an animal".
 
-Tablet: not tried.
+Tablet (1024x1366): the first screen is the desktop one, larger in the
+column. The menu keeps five columns, and the giant letters A, R and S
+are cut off by their columns: a fault.
 
 ## 18. Speed
 

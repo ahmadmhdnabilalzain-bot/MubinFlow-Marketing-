@@ -25,7 +25,9 @@ One scrolling page with views inside it:
 - End screen and footer: a quote, museum links, sources, credit.
 - Legal or contact pages: not on this site (the footer has a disclaimer
   line instead).
-- Not-found: could not be seen; no recording holds it.
+- Not-found: answers 404: black page, a huge cream "404", "This room
+  is not in the gallery." and an underlined "Back to the garden"; no
+  header.
 
 ## 2. Arrival
 
@@ -84,8 +86,8 @@ Gallery, scroll drives a camera walking forward, about 54 to 176 s:
     painted pond with one lily bud comes up in 0.4 s; a four-line quote
     by the painter appears over the bud (177.67 to 177.9); the picture
     then dims almost to black (to 178.5) and leaves the quote and footer.
-How the walk eases after the hand stops could not be measured: the
-recording does not show the wheel.
+Unseen: how long the walk eases after the hand stops: a recording
+does not show the wheel.
 
 ## 4. Models and scenes
 
@@ -162,10 +164,13 @@ One dark theme; no light version and no switch seen.
 - Phone header: "100 / Years" top left, the three items top right.
 - "All works" hover: pointer hand, an underline draws left to right in
   about 0.1 s, the word turns from grey to white.
-- Header hover of the other items: could not be seen (never hovered).
+- "Gallery", "Water Lilies" and the "100 Years" mark were hovered on
+  the second visit.
 - A page scrollbar shows at the right on the gallery.
 - Inside a painting the header is replaced by "Close, Esc" top right.
-- "Back to the garden" in the footer (not pressed). No language switch.
+- "Water Lilies" jumps to the end screen (quote and footer, no header).
+- "Back to the garden" returns to the start of the corridor, not the
+  gate. No language switch.
 
 ## 10. Page changes
 
@@ -189,9 +194,9 @@ One dark theme; no light version and no switch seen.
 | Thing | At rest | Hover | Pressed | Open or done |
 | --- | --- | --- | --- | --- |
 | ENTER ring | outline | cream fill, 0.1 s | dims | push in |
-| Sound on | moving bars | not tried | not tried | stays |
+| Sound on | moving bars | hand | toggles | "Sound off", dots |
 | Painting | dot cursor | ring, "Open" | camera walks | view |
-| Close, Esc | word, ring | not tried | pulls back | header |
+| Close, Esc | word, ring | cream disc | pulls back | header |
 | All works | grey | underline, 0.1 s | black | catalogue |
 | Skip | small word | underline | dissolve | gallery |
 
@@ -200,12 +205,16 @@ One dark theme; no light version and no switch seen.
 - In a painting view a round ring with "Esc" follows the pointer and
   fades when the pointer leaves.
 - On catalogue frames at the sides a small zoom-glass cursor appears
-  (return, 51 to 56); a click was never tried. Footer links were never
-  hovered.
+  (return, 51 to 56).
+- A click on the centre catalogue frame opens the picture large over a
+  dimmed, blurred page: title, year and museum, an underlined "Record
+  on Wikidata" link; Escape closes it.
+- A click on the timeline jumps the carousel to that year.
+- Footer links: museum, designer and "Back to the garden", hovered.
 
 ## 12. Play
 
-- Scroll walks the corridor; scroll back was not tried.
+- Scroll walks the corridor, forward and back.
 - Click a painting to stand in front of it; the open painting is a living
   picture: sea, boats and smoke move in a loop of about 2 s. It keeps
   moving after the pointer leaves (return, 9 to 22 s).
@@ -264,17 +273,25 @@ First phone recording (32 s, film only) and return (50 s):
 - Phone header: "100 / Years" left, "Gallery" underlined, "Water Lilies"
   and "All works"; sound bars bottom right.
 - Skip (return, 14 s) cross-fades to the corridor in about 0.8 s.
-- Not on any phone recording: opening a painting, All works, Water Lilies,
-  statements three and four, the end.
+- A tapped painting fills the screen: year and title above, a round
+  close button top right, the framed work, then the story to scroll.
+- All works: year and facts on top, one large frame, the ruler, a
+  "Museums & sources +" button, credit and "Back to the garden". A
+  tapped frame opens the large viewer with the Wikidata link.
+- Unseen: statements three and four and the end screen on the phone:
+  neither phone walk scrolled that far.
 - Frame rate: 60 a second (from the figures of the first visit).
-- Tablet: could not be seen; no recording holds it.
+- Tablet (1024 x 1366): the gate is the desktop stack with a smaller
+  ring. In the gallery the two near frames fall outside the screen, so
+  only their labels show. All works folds the sources into a
+  "Museums & sources +" button.
 
 ## 18. Speed
 
 - First picture 0.2 to 0.4 s; load about 1 s; phone 60 frames a second
   (tool figures from the first visit, RTX 4090).
-- Desktop frame rate at rest and in the heaviest chapter: could not be
-  seen; not measured.
+- Unseen: the desktop frame rate: no tool figure was taken for it on
+  either visit.
 
 ### Figures
 
