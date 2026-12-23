@@ -1,6 +1,7 @@
 // What a client's word, or a person of our team, does to a kept piece:
 // repaired, reworded, directed, changed, drawn again and delivered.
 import { doorsOf, personOf } from './social-scenes.mjs';
+import { refuseSet } from './social-refused-sets.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -30,6 +31,11 @@ export function clientSeams(k) {
     madeFilm, rewritten, reviewed,
   } = k;
   return {
+    // the owner said no to the set: none of it is ever used again
+    async refuseSet(c, o) {
+      refuseSet({ base: k.base, client: c, order: o,
+        jobFolder: jobDir(jobsRoot, jobOf(o)) });
+    },
     async repair(c, o, p, reasons) {
       const old = written(c, o, p.id);
       const w = await tagged(c, o, await designed(c, o, await vetted(c, o,

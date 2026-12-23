@@ -3,6 +3,7 @@
 import { commentSorter, resumer } from './social-order-sorted.mjs';
 import { safe } from './social-safe.mjs';
 import { HeldPiece } from './social-held.mjs';
+import { refusedWords } from './social-refused-sets.mjs';
 import fs from 'node:fs';
 import { filesOf } from './social-film.mjs';
 import { arabicPass } from './social-arabic.mjs';
@@ -15,15 +16,20 @@ import { kindsOf, withPiece } from './action-steps.mjs';
 export function keepingDoors(k) {
   const {
     jobsRoot, arabicGate, ideas, sorter, jobOf, door, dir, sidecar, filed,
-    written, briefOf, langsOf, gated, designOf, agents, catalogue
+    written, briefOf, langsOf, gated, designOf, agents, catalogue, base
   } = k;
   const arabic = arabicPass(arabicGate
     ?? liveArabicGate({ jobsRoot, jobOf }));
   // whatever rewrote it, no piece is kept with a claim nothing proves or a
   // thing the client refused (4zd)
-  const look = async (c, o, w) => safe(w, await briefOf(c, o), {
-    things: things(c, o), passed: refusedIdeas(c, o),
-    langs: await langsOf(c, o) });
+  const look = async (c, o, w) => {
+    const got = safe(w, await briefOf(c, o), { things: things(c, o),
+      passed: refusedIdeas(c, o), langs: await langsOf(c, o) });
+    const used = refusedWords(base, c, w);
+    return used.length ? { way: 'held', w, faults: [...got.faults,
+      ...used.map((x) => `"${x}" is from a set you refused: write it anew`)] }
+      : got;
+  };
   // nothing to take out would leave the writer's own piece
   const stuck = (w, got) => got.way === 'held' || w.seat === 'code'
     || got.way === 'plain from filed facts';
