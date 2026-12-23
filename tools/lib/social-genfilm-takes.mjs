@@ -61,6 +61,12 @@ async function measured({ file, s, speaker, d }) {
     probe, sync, face }) };
 }
 
+/** Whether `b` ran every measure `a` ran: a take nobody could measure
+ * has no flaws to show and is not the better one for it. */
+const asMeasured = (a, b) => ['probe', 'sync', 'face'].every((k) =>
+  !a[k] || a[k].verdict === 'not run'
+  || (b[k] && b[k].verdict !== 'not run'));
+
 /** A take, as the ladder reads it. */
 const record = (id, s, n, m, cost) => ({ shot: `${id}-${s.id}`
   .toLowerCase().replace(/[^a-z0-9-]/g, '-'), kind: 'film-shot',
@@ -103,7 +109,7 @@ export async function retake({ s, got, file, id, make, speaker, d }) {
   fs.writeFileSync(two, again.bytes);
   const m2 = await measured({ file: two, s, speaker, d });
   const c2 = again.costUsd ?? 0;
-  const second = m2.flaws.length < m1.flaws.length;
+  const second = asMeasured(m1, m2) && m2.flaws.length < m1.flaws.length;
   fs.copyFileSync(second ? two : one, file);
   return { got: { bytes: fs.readFileSync(file), costUsd: usd(c1, c2) },
     takes: [view(1, one, m1, c1, !second), view(2, two, m2, c2, second)],

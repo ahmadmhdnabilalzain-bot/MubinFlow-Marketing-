@@ -4,7 +4,10 @@
 import type { Stages } from "./stages";
 import type { StagesSpec } from "./types";
 
-const WORDS = { en: ["Pause", "Play"], ar: ["إيقاف", "تشغيل"] } as const;
+// The gated lines ui-words.pause and ui-words.play (org/client-arabic),
+// copied so that a page does not carry the store; a test keeps them equal.
+export const WORDS = { en: ["Pause", "Play"],
+  ar: ["إيقاف مؤقت", "تشغيل"] } as const;
 const STYLE = "position:absolute;inset-block-end:8px;inset-inline-end:8px;"
   + "min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;"
   + "border:1px solid #fff;background:rgba(0,0,0,.72);color:#fff;"

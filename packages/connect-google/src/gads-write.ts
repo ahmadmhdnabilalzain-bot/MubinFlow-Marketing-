@@ -159,16 +159,15 @@ Promise<{ ok: true; token: string } | ReturnType<typeof refuse>> {
 
 type Post = (customer: string, body: object) => Promise<Reply>;
 
-/** The writer; one request is made once and never repeated. */
-export function createAdsWriter(o: WriteOptions) {
+/** One signed request to the mutate address; never repeated. */
+export function poster(o: AdsOptions): Post {
   const http = withTimeout(o.http ?? makeFetchHttp(bound(o.maxBytes,
     MAX_BYTES)), bound(o.timeoutMs, 30000));
   const gate = makeGate(o.now);
   const known = new Set<string>();
-  const kept = writtenKeys(o.store, o.client, o.now);
   const clean = (s: string) => [...known].reduce(
     (t, v) => scrub(t, v), s);
-  const post: Post = async (customer, body) => {
+  return async (customer, body) => {
     const url = `${ADS_HOST}/${o.version ?? "v26"}/customers/${customer}`
       + "/googleAds:mutate";
     const no = adsNotWrite("POST", url);
@@ -183,6 +182,12 @@ export function createAdsWriter(o: WriteOptions) {
       + "not connected: the developer token could not be opened");
     return send(http, url, hdrs(o, t.token, dev), body, clean);
   };
+}
+
+/** The writer; one request is made once and never repeated. */
+export function createAdsWriter(o: WriteOptions) {
+  const post = poster(o);
+  const kept = writtenKeys(o.store, o.client, o.now);
   return { create: (plan: Plan, limit: WriteLimit, key: string,
     validateOnly = false) => create(o, post, kept, plan, limit, key,
     validateOnly) };

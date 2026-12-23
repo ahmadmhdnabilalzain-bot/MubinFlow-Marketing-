@@ -353,7 +353,9 @@
         "x": "X",
         "linkedin": "LinkedIn",
         "snapchat": "Snapchat",
-        "google-business-profile": "ملف نشاطي التجاري على Google"
+        "google-business-profile": "ملف نشاطي التجاري على Google",
+        "threads": "Threads",
+        "google-ads": "Google Ads"
       },
       "addressHint": "https://… عنوان الحساب",
       "address": "عنوان حساب {p}",
@@ -391,7 +393,8 @@
       "silenceNever": "أبداً: أوافق على كل منشور",
       "silenceNote": "48 ساعة إن لم تغيّر شيئاً.",
       "connected": "مربوط",
-      "linkedBadge": "مربوط"
+      "linkedBadge": "مربوط",
+      "soon": "قيد الإعداد"
     },
     "waiting": {
       "title": "ما ينتظرني",
@@ -688,7 +691,10 @@
       "notAvailable": "هذا الربط غير مفعّل بعد. سنخبرك عند تفعيله.",
       "linked": "مربوط",
       "lapses": "يحتاج إلى تجديد قبل {on}",
-      "disconnect": "فصل"
+      "disconnect": "فصل",
+      "adsRightFigures": "قراءة ما أُنفق وما حققه.",
+      "ended": "انتهى ربط حسابك في {p}. اربطه من جديد.",
+      "chooseAccount": "الحساب وكلمات الإعلان"
     },
     "adsPreview": {
       "title": "خطة إعلاناتكم",
@@ -1281,6 +1287,20 @@
         "copied": "تم النسخ",
         "copyFailed": "حدّد وانسخ"
       }
+    },
+    "googleAds": {
+      "back": "Google Ads",
+      "title": "إعلانك في بحث Google",
+      "which": "من أي حساب تُنشر الإعلانات؟",
+      "page": "الصفحة التي ينتقل إليها الناس",
+      "keywords": "عبارات البحث، عبارة في كل سطر",
+      "headlines": "ثلاثة عناوين أو أكثر، عنوان في كل سطر، حتى 30 حرفًا",
+      "descriptions": "على الأقل وصفان، وصف في كل سطر، حتى 90 حرفًا لكل منهما",
+      "wholeUae": "يمكن أن تظهر إعلاناتي في أي مكان في الإمارات.",
+      "save": "احفظ",
+      "saved": "تم الحفظ.",
+      "error": "تعذّر الحفظ. تحقق من عنوان الصفحة وطول كل سطر.",
+      "none": "اربط Google Ads أولًا."
     }
   },
   "services": {

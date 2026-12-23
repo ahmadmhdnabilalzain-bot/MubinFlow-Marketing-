@@ -29,6 +29,7 @@
     "@payroll/marketing-connect-linkedin": "workspace:*",
     "@payroll/marketing-connect-meta": "workspace:*",
     "@payroll/marketing-connect-snapchat": "workspace:*",
+    "@payroll/marketing-connect-threads": "workspace:*",
     "@payroll/marketing-connect-tiktok": "workspace:*",
     "@payroll/marketing-connect-whatsapp": "workspace:*",
     "@payroll/marketing-connect-x": "workspace:*",

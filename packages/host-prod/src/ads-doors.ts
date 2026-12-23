@@ -27,6 +27,7 @@ import {
 import type { Http } from "@payroll/marketing-connect-zernio";
 import type { ProdHost } from "./build";
 import { adsAccountsOver } from "./ads-accounts";
+import { withGoogleAds } from "./google-ads-doors";
 import { adsFormStore } from "./ads-form";
 import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
@@ -281,12 +282,14 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
       ?? { approved: [], never: [], regulated: true } }), facts), rec);
   const order = adsOrderPort(h);
+  const google = withGoogleAds(h, { accounts: acc,
+    writers: { ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
+      ...s.writers }, run: s.run ?? await runOver(h, s, rec) });
   const ports: AdsPorts = { order: holdOrders(h, "ads", order),
-    accounts: acc,
+    accounts: google.accounts,
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
-    writers: { ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
-      ...s.writers }, run: s.run ?? await runOver(h, s, rec), replies,
+    writers: google.writers, run: google.run, replies,
     // no new spend while a comment alarm is open (the crisis hold)
     maySpend: guardSpend(s.maySpend ?? (async (client) => {
       const r = await gate({ client });
