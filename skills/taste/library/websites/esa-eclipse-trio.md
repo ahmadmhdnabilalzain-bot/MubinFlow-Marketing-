@@ -11,59 +11,77 @@
 - Sector: museums, culture and education
 
 Times below are seconds in the desktop recording (382 s) unless "phone"
-(29 s) is named. The first 114 s of that recording are a different site
-(trioeclipses.es, the government portal, seen by mistake) and are not counted.
-All sheets were read at ten pictures a second.
+(29 s) or "return" (122 s) is named. The first 114 s of the desktop recording
+are a different site (trioeclipses.es, the government portal) and are not
+counted. All sheets were read at ten pictures a second.
 
 ## 1. Page list
 
-Home, Events, Eclipse Trio, Eclipse Classroom, Gallery, Where to observe, How
-to observe, Citizen science, Interesting links, Contact, Data protection.
-Seen: home, the menu, Classroom, Trio; Gallery, Where and How to observe on
-the return visit. Not opened: the other five and not-found.
+Menu: Events, Eclipse Trio, Eclipse Classroom, Gallery, Where to observe, How
+to observe, then Home, Citizen science, Interesting links, Contact, Data
+protection. Seen: home, menu, Classroom, Trio, Gallery, Where to observe, How
+to observe. Not opened yet: the other four, Events and not-found.
 
 ## 2. Arrival
 
-1. A navy blank, then (114.8 s) a film of a bright sun in a cloudy sky.
-2. 116.8 to 117.6 s: a dark disc slides over the sun to a thin crescent.
-3. 117.6 to 118.3 s: the sky turns to night; the disc gets a corona and the
-   letters ECLIPSE TRIO set round it, with six links and a countdown.
+1. A navy blank, then (114.8 s) a soft sun in a cloudy sky, sharp by 116 s.
+2. 116.7 to 117.6 s: a dark disc slides over it to a thin crescent.
+3. 117.6 to 117.9 s: the sky turns navy; 118.0 a diamond-ring flash.
+4. 118.1 to 118.7 s: corona, "ECLIPSE TRIO" and the year set round the disc,
+   three links each side and a countdown.
 
-About 4 s, no press needed. It replayed the same way on a return (244 s).
+About 4 s, no press. It replayed with the same timings (244.9 to 249 s).
 
 ## 3. Shot list
 
-First screen, nobody touching: 182 to 215 s (33 s). Only the countdown digits
-change; disc, corona and stars are still.
+First screen, nobody touching: the countdown ticks each second, the year under
+the disc steps 2026, 2027, 2028 about every 1.8 s, the corona breathes
+slightly.
 
-Home, by scroll:
+Home, by scroll (reversible, seen both ways):
 
-1. The disc and links.
-2. 119.2 s: the disc grows, "A historic eclipse trio" types in scrambled.
-3. 120.5 s: it shrinks into a ring carrying "TOTAL SOLAR ECLIPSE", the date
-   12 August 2026 inside, visibility left and highlights right, with the dates
-   of the other two eclipses as arrows below.
+1. 119 s: the ring text lifts and the disc drops; "A historic eclipse trio"
+   types in scrambled, with a white "Learn more" pill.
+2. 120.1 s: small discs with plus chips on a dashed arc.
+3. 121.2 to 121.9 s: a ring reading "TOTAL SOLAR ECLIPSE" with the date typing
+   in, type and visibility left, highlights right, other dates as arrows.
 4. 121.6 s: a white sheet with huge round corners rises: "Interactive event
-   map".
-5. 129 to 130 s: a round map with cluster pins grows up into view.
-6. 132 to 133 s: navy again: "Event calendar", dated rows with a plus.
-7. 140 s: ESA mark, footer links, scientific commission, "powered by
-   morpheon".
+   map". 128.8 s the round map grows from below; pins about 130 s.
+5. 132 s: navy again, "Event calendar"; four rows step in about 0.3 s apart.
+6. 140 s: ESA support line, link columns, a line-drawn mark that redraws
+   itself about every 7 s, "Powered by morpheon", social icons.
 
-Classroom page: "Turning wonder into knowledge", a photograph of children in
-eclipse glasses, educational resources, training for teachers, working group,
-contact. Trio page: heading with three date rings, a path map of Iberia, then
-a section per eclipse with a globe and a map, navy and white sheets in turn.
+Classroom: "Turning wonder into knowledge", italic intro, photo fading in,
+resources with a pill, training for teachers, working group, contact card.
+
+Trio (325.6 s): blank until about 328 s; three date rings slide in from the
+right (2028 orange), a faint lynx line mark, an Iberia map of the three paths,
+then one sheet per eclipse (navy, white, navy): turning ring, text, globe,
+map. The 2028 ring is orange and says "ANNULAR".
+
+Where to observe: curved words round a lynx mark that turns in depth, text,
+a wide landscape photo, then sheets "Arrive early", "Peace of mind for the
+return", "Protection for you and for the environment". Headings type in once
+and do not replay on the way back.
+
+How to observe: a corona photo with "risks to vision", two text columns, sheets
+on eclipse glasses and pinholes with a photo of two children.
+
+Gallery: a round window with two thin orbit rings that crossfades between
+pictures and film (105.9 s return: hard cut to a blue corona film), thin
+circles drifting behind, "Eclipse Gallery" and a "View" pill. Press: a wall
+of photos in loose columns that pop in over 0.6 s (return 110.9 to 111.5 s)
+and slide with the wheel.
 
 ## 4. Models and scenes
 
-Flat discs, curved lettering, a filmed sky, star dots, a web map. No 3D model
-files and no canvas (computed).
+Flat discs, curved lettering, film, star dots, a web map and a flat mark that
+turns in depth. No 3D model files and no canvas (computed).
 
 ## 5. Materials, light, effects
 
-A soft glow round the disc and fine stars. Headings everywhere arrive as
-scrambled characters that settle in about 1 s.
+A soft glow round the disc and fine stars. Headings arrive as scrambled
+characters that settle in about 1 s.
 
 ## 6. Colour and theme
 
@@ -83,41 +101,44 @@ margins. Fixed: the mark top left, language globe and menu top right.
 
 ## 9. Menu and moving about
 
-Open (251.2 to 251.7 s, 0.5 s): a navy page, six large rows drawing in from
-the top and five small links beside them, a dark disc on the right edge.
-Under the pointer a row stays white, the others dim, an arrow appears and a
-photograph of that page shows inside the disc. Close: the page wipes away.
+Open (158.5 click, 158.8 to 159.3 s, 0.5 s): a navy page, six large rows
+rising behind hairlines, five small links beside them, a half disc at the
+right. Under the pointer a row stays white, the others dim, an arrow appears
+and the disc shows a photo of that page (balloon, map, child with glasses,
+corona, hills, glasses). Close: wipes up in 0.4 s. A second open is the same.
 
 ## 10. Page changes
 
-Press a row, navy blank, then the new heading assembles. Classroom about
-0.5 s (255.4 s); Trio about 2.4 s (325.7 to 328.1 s).
+Press a row: a navy panel wipes up in about 0.4 s, then the new heading types
+in. Classroom about 0.5 s; Trio about 2.4 s (325.7 to 328.1 s).
 
 ## 11. Buttons, links, cursor
 
 | Item | Rest | Pointer or press | Time |
 |---|---|---|---|
-| Pointer | small ring | cream dot, grows over links | 0.2 s |
-| Menu button | two lines | dot covers it; cross when open | 0.3 s |
+| Pointer | dot and trailing ring | cream disc on buttons | 0.2 s |
+| Menu button | two lines | disc covers it; cross when open | 0.3 s |
 | Menu row | white | others dim, arrow, photo in disc | 0.2 s |
-| Calendar row | plus | opens with picture and live badge | 0.5 s |
-| Map | white | dims: "Use ctrl + scroll to zoom" | 0.2 s |
-| White pill buttons | white | hover not filmed | |
+| Calendar row | plus | highlight sweeps, plus turns white | 0.3 s |
+| Calendar press | row | opens: place, "View event", LIVE, image | 0.2 s |
+| Map | white | grey "Use ctrl + scroll to zoom" | clears 0.4 s |
+| Gallery View | white pill | opens the wall | 0.6 s |
+| White pills | white | pointer state not filmed | |
 
 ## 12. Play
 
-Open event rows, move the map, move between the three eclipses. No orbit or
-shadow simulator was seen. Dragging on the Trio page selected text.
+Open event rows, move the map, move between the three eclipses, scroll the
+photo wall. No orbit or shadow simulator was seen. Dragging selects text and
+drags images, which is the browser's own behaviour.
 
 ## 13. Pictures and film
 
-A sky film, a photograph of pupils with glasses, a false-colour eclipse image,
-path maps and globes.
+A sky film, a corona film, photographs of people with eclipse glasses, path
+maps and globes, and the wall of eclipse photographs with credit lines.
 
 ## 14. Sound
 
-No sound control. The track is silent until the last second of the recording;
-nothing was heard by the viewer.
+No sound control. All three recordings are silent from start to end.
 
 ## 15. Words
 
@@ -131,9 +152,11 @@ to events; the countdown gives urgency.
 
 ## 17. Phone
 
-One column: ring, facts below it, date arrows, a full-width map that asks for
-two fingers, "Go to events page", calendar rows with round plus buttons. The
-menu is top right. The opening film was not filmed on the phone.
+390 wide, home only: the date ring, then type, visibility and highlights in one
+column, date arrows; a square map that says "Use two fingers to move the map"
+while the page scrolls; "Go to events page"; "Event calendar" typing in; rows
+with round plus buttons stepping in. Header: logo, globe, burger. The opening
+film was not filmed on the phone.
 
 Tablet: not looked at.
 
@@ -149,7 +172,7 @@ First picture 4.4 s desktop, 1.3 s phone (computed). 60 frames a second.
 ## 19. The owner's words
 
 "An orbital simulator in WebGL to move alignments and shadow cones." Not found
-on any of the six pages opened. Five pages were not opened.
+on any of the seven pages opened.
 
 ## 20. Why it feels expensive
 
@@ -171,34 +194,19 @@ Weak points: very small body text; scrambled headings delay reading.
 - A small client (a yearly fair): ring motif, three dates, map, calendar.
 - Recipe: CSS and SVG with one short film; no 3D needed.
 
-## Return visit
-
-2026-12-23, desktop, file `rec-...-170616-...-023`.
-
-- Where to observe: curved lettering round the lynx mascot, then large
-  pictures and rounded sheets: arrive early, the way back, protection.
-- How to observe: long safety text with photographs, glasses, pinholes.
-- Gallery: a disc that changes photograph, then a full-screen wall of eclipse
-  photographs in columns that drift at different speeds.
-
 ## Second look
+
+2026-12-23, lane r20, every sheet read at ten pictures a second and counted
+with tools/sheets-seen.mjs. Sheets opened: desktop 92 of 92 sheets, phone 5 of
+5 sheets, return walk 36 of 36 sheets.
 
 | Item | Result |
 | --- | --- |
-| Date | 2026-12-23 |
-| Frames read | first visit every 2 s, key moments closer; the return |
-| Added | three pages; the menu picture seen again |
-| Not rechecked | the ten-a-second timings, phone, type |
-| Unseen | five pages, the opening on the phone, sound, tablet, 404 |
+| Changed | Classroom and Trio were filmed; menu and arrival timings |
+| Added | Where to observe, How to observe, Gallery, wall of photos |
+| Still open | Events, Citizen science, links, contact, data, 404, tablet |
+| Unseen | the opening on the phone |
 
 ## Where this stands
 
-Not marked as studied. check-7 did not correct the text above. Sheets that
-`tools/sheets-seen.mjs` counts as seen: desktop walk 49 of 74 sheets, phone
-0 of 6 sheets, return walk 24 of 37 sheets; close-ups 7 of 12 sheets. Treat
-no statement as rechecked until the rest have been opened.
-
-Next step: cut the sheets again from the store, open desktop 49 to 73, all
-phone, return 25 to 36 and the sound pictures, correct the study, then one
-visit for the pages never opened (Events, Citizen science, Interesting
-links, Contact, Data protection, not-found) and the tablet.
+Not marked as studied. The text above comes from this session's own reading.
