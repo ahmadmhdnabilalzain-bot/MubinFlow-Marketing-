@@ -71,3 +71,36 @@ broken once and the test failed:
 - vendor gate: the bound the host gives (failed: 100 for 450).
 - picture: a forced failed assert still stopped the worker.
 - stale lock: its temporary folders are removed (0 left).
+
+The walk again, 11:23Z, on the base where a past start is refused:
+the road orders from its sign-up day (2026-12-07) and the next
+period from the day it is ordered.
+
+✓ tests/meta.test.ts > Meta on the production host > is signed in only throu
+✓ tests/road.test.ts > the road > 1 signs up 18ms
+✓ tests/road.test.ts > the road > 2 sets the business up 73ms
+✓ tests/road.test.ts > the road > 3 links X and TikTok through their sign-in
+✓ tests/footage.test.ts > the road's test media > says what to run when the 
+✓ tests/footage.test.ts > the road's test media > is satisfied by a file tha
+✓ tests/leaders.test.ts > the study with Meta on from the start > asks the d
+✓ tests/road.test.ts > the road > 4 is opened and studied 12933ms
+✓ tests/road.test.ts > the road > 5 chooses a tier 72ms
+✓ tests/road.test.ts > the road > 6 pays 36ms
+✓ tests/road.test.ts > the road > 7 plan and calendar 44100ms
+✓ tests/road.test.ts > the road > 7b the piece chain walks 82ms
+✓ tests/road.test.ts > the road > 8 makes a picture and a film 12773ms
+✓ tests/road.test.ts > the road > 9 turns Meta on 160ms
+✓ tests/road.test.ts > the road > 9b a picture is finished 9707ms
+✓ tests/road.test.ts > the road > 9c a film is not finished 22ms
+✓ tests/road.test.ts > the road > 10 four pieces wait 91ms
+✓ tests/road.test.ts > the road > 11 the client answers 67ms
+✓ tests/road.test.ts > the road > 12 publishes at the hours 324ms
+✓ tests/road.test.ts > the road > 13 silence releases 442ms
+✓ tests/road.test.ts > the road > 13b silence is refused 278ms
+✓ tests/road.test.ts > the road > 14 thirty days 13560ms
+✓ tests/road.test.ts > the road > 15 judged and alarmed 3ms
+✓ tests/road.test.ts > the road > 16 alarms are answered 4ms
+✓ tests/road.test.ts > the road > 17 a learning note 5ms
+✓ tests/road.test.ts > the road > 18 the next calendar 6442ms
+✓ tests/road.test.ts > the road > 19 the month is invoiced 37ms
+Tests  27 passed (27)
