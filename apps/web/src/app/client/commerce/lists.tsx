@@ -23,6 +23,20 @@ const Act = ({ action, label, fields }: { label: string;
     <Button type="submit" variant="secondary">{label}</Button>
   </form>;
 
+/** A refund moves money, so it asks for a tick first. */
+const Refund = ({ id, total, say }:
+  { id: string; total: string; say: Say }) =>
+  <form action={actOnOrder} className="flex flex-wrap items-center gap-2">
+    <input type="hidden" name="id" value={id} />
+    <input type="hidden" name="act" value="refund" />
+    <label className="app-t-small flex min-h-11 items-center gap-2">
+      <input type="checkbox" name="sure" value="yes" required />
+      {say("refundSure", { total })}</label>
+    <Button type="submit" variant="secondary">{say("refund")}</Button>
+  </form>;
+
+const CARD = ["paid", "fulfilled", "refund-requested"];
+
 export function Bookings({ list, say, locale }:
   { list: Lists["bookings"]; say: Say; locale: Locale }) {
   if (list.length === 0) {
@@ -82,6 +96,8 @@ export function Orders({ list, say, locale, products }: {
             fields={{ id: o.id, act: "delivered" }} />}
           {cash && <Act action={actOnOrder} label={say("cancelOrder")}
             fields={{ id: o.id, act: "cancel" }} />}
+          {!o.payment && o.payRef && CARD.includes(o.state) && <Refund
+            id={o.id} total={money(o.totalFils, locale)} say={say} />}
         </span>
       </li>;
     })}

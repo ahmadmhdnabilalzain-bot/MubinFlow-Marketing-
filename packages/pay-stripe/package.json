@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@payroll/marketing": "workspace:*",
-    "@payroll/marketing-signup": "workspace:*"
+    "@payroll/marketing-signup": "workspace:*",
+    "@payroll/marketing-site-shop": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "22.20.7"

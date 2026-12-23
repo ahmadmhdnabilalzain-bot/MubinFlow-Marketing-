@@ -4,8 +4,9 @@ import { esc, money, type Cart } from "@payroll/marketing-site-shop";
 import type { ProdHost } from "./build";
 import { note, page, say, shopPage, type Ctx } from "./commerce-pages";
 import type { Saved } from "./commerce-settings";
+import type { Order } from "@payroll/marketing-site-shop";
 import {
-  doorOf, orderNow, orderState, shopStock, type CommerceDeps,
+  askDoor, doorOf, orderNow, orderState, shopStock, type CommerceDeps,
 } from "./commerce-shop";
 
 const ID = /^[0-9a-f-]{36}$/;
@@ -25,23 +26,42 @@ export async function shopFront(h: ProdHost, deps: CommerceDeps, c: Ctx,
   client: string, s: Saved, add: string | null): Promise<Response> {
   const left = await shopStock(h, client, s);
   return shopPage(c, s, { action: `${c.base}/shop/order`, order:
-    randomUUID(), online: !!doorOf(deps, client, s), add,
+    randomUUID(), online: !!await doorOf(h, deps, client, s), add,
   left: left.products });
 }
 
-/** The order's own page: what was placed and how it is paid. */
-export async function orderPage(h: ProdHost, c: Ctx,
-  client: string, s: Saved, id: string, pay?: string): Promise<Response> {
-  const r = await orderState(h, client, id);
+/** Which line says how this order stands. */
+const stateLine = (o: Order) => {
+  if (o.state === "cancelled") {
+    return o.cancelledBy === "shop" ? "byShop" : "lapsed";
+  }
+  if (o.state === "refunded" || o.state === "refund-requested") {
+    return o.stockReleased ? "late"
+      : o.state === "refunded" ? "refunded" : "refunding";
+  }
+  return o.payment ? "payDelivery" : o.state === "awaiting-payment"
+    ? "unpaid" : "paid";
+};
+
+/** The order's own page: what was placed and how it is paid. `back`
+ * is given when the buyer returns from the payment page: the account is
+ * asked before the page says how the order stands. */
+export async function orderPage(h: ProdHost, c: Ctx, client: string,
+  s: Saved, id: string, back?: CommerceDeps, pay?: string):
+Promise<Response> {
+  let r = await orderState(h, client, id);
   if (!r.ok) {
     return note(c, say(c, "shopTitle"), "closedPage", `${c.base}/shop`, 404);
   }
+  if (back && r.value.payRef) {
+    const door = await doorOf(h, back, client, s);
+    if (door && await askDoor(h, client, door, id)) {
+      const now = await orderState(h, client, id);
+      if (now.ok) r = now;
+    }
+  }
   const o = r.value;
-  const state = o.state === "cancelled"
-    ? (o.cancelledBy === "shop" ? "byShop" : "lapsed")
-    : o.state === "refunded" || o.state === "refund-requested" ? "late"
-      : o.payment ? "payDelivery" : o.state === "awaiting-payment"
-        ? "unpaid" : "paid";
+  const state = stateLine(o);
   // the pay address is kept on the order, so a reload still offers it
   const url = pay ?? (o.payment ? undefined : o.payUrl);
   const link = url && o.state === "awaiting-payment"
@@ -81,5 +101,5 @@ Promise<Response> {
       409);
   }
   const pay = "pay" in r ? String(r.pay) : undefined;
-  return orderPage(h, c, client, s, r.value.id, pay);
+  return orderPage(h, c, client, s, r.value.id, undefined, pay);
 }

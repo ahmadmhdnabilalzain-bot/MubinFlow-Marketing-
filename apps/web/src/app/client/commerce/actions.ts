@@ -46,7 +46,22 @@ export async function confirmIt(form: FormData) {
 
 export async function actOnOrder(form: FormData) {
   const { h, m, client } = await mine();
-  const act = form.get("act") === "cancel" ? "cancel" : "delivered";
+  const asked = form.get("act");
+  const act = asked === "cancel" || asked === "refund" ? asked : "delivered";
+  // money goes back only when the box that says so was ticked
+  if (act === "refund" && form.get("sure") !== "yes") redirect(PAGE);
   const r = await m.clientOrderAct(h, client, String(form.get("id")), act);
-  redirect(r.ok ? PAGE : `${PAGE}?e=1`);
+  redirect(r.ok ? PAGE : `${PAGE}?e=${act === "refund" ? "refund" : "1"}`);
+}
+
+export async function linkStripe(form: FormData) {
+  const { h, m, client } = await mine();
+  const r = await m.connectShop(h, client, String(form.get("key") ?? ""));
+  redirect(r.ok ? PAGE : `${PAGE}?pay=${r.code}`);
+}
+
+export async function unlinkStripe() {
+  const { h, m, client } = await mine();
+  const r = await m.disconnectShop(h, client);
+  redirect(r.ok ? PAGE : `${PAGE}?pay=${r.code}`);
 }

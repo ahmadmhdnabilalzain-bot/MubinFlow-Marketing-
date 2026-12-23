@@ -1492,8 +1492,89 @@
    ]
   },
   "commerce-owner": {
+   "payTitle": [
+    "Card payments"
+   ],
+   "payOff": [
+    "Buyers pay on delivery. Link your own St",
+    "ripe account to take card payments."
+   ],
+   "payOn": [
+    "Card payments go to your own Stripe acco",
+    "unt. Linked on {date}."
+   ],
+   "payTest": [
+    "This is a test key: no real money moves."
+   ],
+   "payKey": [
+    "Restricted secret key from your Stripe a",
+    "ccount"
+   ],
+   "payHelp": [
+    "Give the key write access to Checkout Se",
+    "ssions, to Charges and Refunds, and to W",
+    "ebhook Endpoints."
+   ],
+   "payConnect": [
+    "Link my account"
+   ],
+   "payDisconnect": [
+    "Unlink"
+   ],
+   "payDown": [
+    "Your account did not answer on {date}. T",
+    "hat order was taken as pay on delivery."
+   ],
+   "payBadKey": [
+    "Not linked. Stripe did not accept that k",
+    "ey."
+   ],
+   "payNoRight": [
+    "Not linked. The key lacks a permission l",
+    "isted above."
+   ],
+   "payTestKey": [
+    "Not linked. Use a live key, not a test k",
+    "ey."
+   ],
+   "payNotReady": [
+    "Card payments cannot be linked yet. Plea",
+    "se contact us."
+   ],
+   "payProvider": [
+    "Not linked. Stripe did not answer. Pleas",
+    "e try again."
+   ],
+   "payLinked": [
+    "An account is already linked. Unlink it ",
+    "first."
+   ],
+   "payOpenOrders": [
+    "A buyer may still be paying. Try again i",
+    "n an hour."
+   ],
+   "refund": [
+    "Refund"
+   ],
+   "refundSure": [
+    "Yes, return {total} to the buyer"
+   ],
+   "refundFailed": [
+    "The refund was not made. Check your Stri",
+    "pe account."
+   ],
    "pageTitle": [
     "Bookings and orders"
+   ]
+  },
+  "commerce": {
+   "refunded": [
+    "The payment for this order has been retu",
+    "rned."
+   ],
+   "refunding": [
+    "A refund for this order is being arrange",
+    "d."
    ]
   }
  }

@@ -1837,6 +1837,9 @@ importers:
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../signup
+      '@payroll/marketing-site-shop':
+        specifier: workspace:*
+        version: link:../site-shop
     devDependencies:
       '@types/node':
         specifier: 22.20.7

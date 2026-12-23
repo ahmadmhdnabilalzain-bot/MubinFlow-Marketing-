@@ -6,6 +6,7 @@ import { bookPage, tokenPage } from "./commerce-booking-door";
 import { lookFrom, lookOf } from "./commerce-look";
 import { originOf } from "./commerce-booking";
 import { confirmByLink } from "./commerce-confirm";
+import { shopEvent } from "./commerce-events";
 import { fromOf } from "./commerce-guard";
 import {
   confirmPage, langFor, note, say, type Ctx,
@@ -20,6 +21,21 @@ const PER_ADDRESS = 20;
 /** Reads are counted too, at a kinder limit. */
 const READS = 120;
 const CLIENT = /^[a-z0-9][a-z0-9-]{0,63}$/;
+/** A session event is a few thousand characters. */
+const EVENT_MAX = 200_000;
+
+/** Stripe's call to `shop/stripe`: its raw body and signature. It is
+ * not a visitor, so it is not counted or given a page. */
+async function eventDoor(h: ProdHost, deps: CommerceDeps, req: Request,
+  client: string): Promise<Response> {
+  const text = await req.text();
+  if (!CLIENT.test(client) || text.length > EVENT_MAX) {
+    return new Response(null, { status: 400 });
+  }
+  const status = await shopEvent(h, deps, client, text,
+    req.headers.get("stripe-signature") ?? "");
+  return new Response(null, { status });
+}
 
 async function body(req: Request): Promise<Record<string, string>> {
   const text = await req.text();
@@ -52,13 +68,17 @@ async function route(h: ProdHost, deps: CommerceDeps, c: Ctx,
   }
   if (b !== "order") return null;
   if (!d) return form ? shopPost(h, deps, c, client, s, form, from) : null;
-  return form ? null : orderPage(h, c, client, s, d);
+  return form ? null : orderPage(h, c, client, s, d,
+    url.searchParams.has("back") ? deps : undefined);
 }
 
 /** `path` is what follows /site/<client>/; `ip` is the caller's. */
 export function commerceDoor(h: ProdHost, deps: CommerceDeps = {}) {
   return async (req: Request, client: string, path: string[],
     who: { ip: string; base?: string }): Promise<Response> => {
+    if (req.method === "POST" && path.join("/") === "shop/stripe") {
+      return eventDoor(h, deps, req, client);
+    }
     const url = new URL(req.url);
     const form = req.method === "POST" ? await body(req) : undefined;
     const lang = langFor(form?.lang ?? url.searchParams.get("lang"));

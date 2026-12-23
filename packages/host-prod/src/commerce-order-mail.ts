@@ -45,3 +45,24 @@ export async function tellPaid(h: ProdHost, client: string, o: Order) {
   await toClient(h, { id: `paid-${client}-${o.id}-client`, client,
     subject: `Order ${o.id} is paid`, en: text });
 }
+
+/** The money went back through the client's account: told once. */
+export async function tellRefunded(h: ProdHost, client: string, o: Order) {
+  const text = `Order ${o.id}: ${money(o.totalFils, "en")} has been `
+    + `returned to the card.\n${await goodsOf(h, client, o)}`;
+  const subject = `Order ${o.id} is refunded`;
+  await toVisitor(h, { id: `refunded-${client}-${o.id}`, client,
+    to: o.buyer.email ?? "", subject, en: text });
+  await toClient(h, { id: `refunded-${client}-${o.id}-client`, client,
+    subject, en: text });
+}
+
+/** Stripe did not answer for an order: the client hears once a day. */
+export async function tellPayDown(h: ProdHost, client: string, o: Order) {
+  await toClient(h, { client,
+    id: `pay-down-${client}-${h.time.iso().slice(0, 10)}`,
+    subject: "Your Stripe account did not answer",
+    en: `Order ${o.id} was taken as pay on delivery: your Stripe account `
+      + "did not open a payment page. Check the key on your settings "
+      + "screen." });
+}

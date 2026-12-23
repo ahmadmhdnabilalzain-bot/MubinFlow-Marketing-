@@ -29,7 +29,7 @@ import { stripeHold } from "./hold";
 import { expireSession, paidSessions } from "./paid-sessions";
 
 export type HttpRequest = {
-  method: "GET" | "POST"; url: string; headers: Record<string, string>;
+  method: "GET" | "POST" | "DELETE"; url: string; headers: Record<string, string>;
   body?: string;
 };
 export type HttpResponse = { status: number; body: string };
@@ -59,7 +59,7 @@ export const VERSION = "2026-11-18.endive";
 /** The currencies page: the least AED a card payment may be. */
 const MIN_FILS = 200;
 
-const liveHttp: Http = async (r) => {
+export const liveHttp: Http = async (r) => {
   const res = await fetch(r.url, { method: r.method, headers: r.headers,
     redirect: "error", ...(r.body ? { body: r.body } : {}) });
   return { status: res.status, body: (await res.text()).slice(0, 2_000_000) };
@@ -250,6 +250,10 @@ PayCode> {
 }
 
 export { holdEventOf, holdForm, stripeHold } from "./hold";
+export {
+  registerShopHook, removeShopHook, SHOP_EVENTS, SHOP_KEY, shopDoor,
+  shopEventOf, shopSessionForm, type HookCode,
+} from "./shop";
 export { TEST_KEY } from "./launch-gate";
 export {
   choosePay, livePayOnly, PURPOSE, type PayChoice, type StripeSecrets,

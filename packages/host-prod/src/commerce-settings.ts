@@ -51,6 +51,20 @@ export type Saved = CommerceSettings & { savedAt: string };
 
 const records = (h: ProdHost) => pgRecords(h.db, () => h.time.iso());
 
+/** The client's linked Stripe account: references only, no secret. */
+export type ShopLink = {
+  /** The opaque account reference orders carry (our endpoint's id). */
+  account: string;
+  keyRef: string; hookRef: string;
+  live: boolean; linkedAt: string;
+  /** When Stripe last did not answer for an order. */
+  downAt?: string;
+};
+
+export const LINKS = "commerce-stripe";
+export const readLink = (h: ProdHost, client: string) =>
+  records(h).get<ShopLink>(LINKS, client);
+
 /** A record that no longer reads is no settings, never a crash that
  * stops the sweep for every other client. */
 export async function readSettings(h: ProdHost, client: string):
@@ -59,7 +73,11 @@ Promise<Saved | undefined> {
   if (!had) return undefined;
   const { savedAt, ...rest } = had;
   const p = CommerceSettings.safeParse(rest);
-  return p.success ? { ...p.data, savedAt } : undefined;
+  if (!p.success) return undefined;
+  // a linked account is the shop's account, whatever was saved before
+  const link = p.data.shop && await readLink(h, client);
+  if (link) p.data.shop!.account = link.account;
+  return { ...p.data, savedAt };
 }
 
 /** Every client who has a booking page or a shop. */
