@@ -203,6 +203,27 @@
                           },
                           "standing": {
                             "type": "string"
+                          },
+                          "actual": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "pathLow": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "pathHigh": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "since": {
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -1122,6 +1143,9 @@
                             ]
                           },
                           "reason": {
+                            "type": "string"
+                          },
+                          "since": {
                             "type": "string"
                           },
                           "series": {

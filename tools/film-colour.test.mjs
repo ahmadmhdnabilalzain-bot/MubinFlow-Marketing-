@@ -27,6 +27,7 @@ const NOT_DELIVERED = {
   'tools/lib/motion-segments.mjs': 'small copy a model looks at',
   'tools/lib/reframe-cases.mjs': 'test fixtures',
   'tools/lib/social-motion-files-fixtures.mjs': 'test fixtures',
+  'tools/lib/visit/agent/recorder.mjs': 'our own look at a site, for study',
 };
 
 function sources(dir) {

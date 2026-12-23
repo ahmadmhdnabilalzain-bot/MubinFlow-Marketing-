@@ -3,7 +3,8 @@
 // shown as written.
 import { getLocale, getTranslations } from "next-intl/server";
 import { MessageSquareQuote } from "lucide-react";
-import { dateTime } from "../../lib/format";
+import { dateTime, DOT } from
+  "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import type { PostView } from "../../server/data/mine-types";
 import { Badge } from "../ui/badge";
@@ -28,7 +29,7 @@ export async function Versions({ post }: { post: PostView }) {
         data-testid="your-comment">
         <p className="flex items-center gap-2 text-xs text-ink-2">
           <MessageSquareQuote size={14} aria-hidden />
-          {t("yourComment", { n: i + 1 })} · {dateTime(locale, r.at)}</p>
+          {t("yourComment", { n: i + 1 })}{DOT}{dateTime(locale, r.at)}</p>
         <p dir="auto" className="mt-1 whitespace-pre-line text-sm">
           {r.words}</p>
       </li>)}</ol>

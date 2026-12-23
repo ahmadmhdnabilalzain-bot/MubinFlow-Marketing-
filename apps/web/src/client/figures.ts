@@ -25,6 +25,8 @@ export type TargetCard = {
   pathLow: number | null; pathHigh: number | null;
   baseline: number | null; steps: { d30: [number, number];
     d60: [number, number]; d90: [number, number] } | null;
+  /** The day we began to measure toward this target. */
+  since?: string;
   /** The engine's reason, in its own words (English). */
   reason: string; series: TargetDay[];
 };

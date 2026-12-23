@@ -70,7 +70,7 @@ export async function rentKeeper({ lane, token, idleMs, gql = graphql,
         usdPerHour: d.deployCpuPod.costPerHr, at: now };
     } catch (e) {
       if (e instanceof Unsure) throw e;
-      why.push(`${size}: ${e.message.slice(0, 120)}`);
+      why.push(`${size}: ${e.message}`);
     }
   }
   throw new Error(`no store machine rented:\n  ${why.join('\n  ')}`);

@@ -7,8 +7,9 @@ import { Card } from "../../../components/ui/card";
 import { offeredTiers, moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
-import { aedFils, day } from "../../../lib/format";
+import { aedFils, day, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
+import { payableNow } from "../../../server/data/order-truth";
 import { paymentsOn } from "../../../server/flags";
 import { pageTitle } from "../../../lib/page-title";
 
@@ -28,6 +29,9 @@ export default async function Plan() {
   const mine = money.value.orders.filter((o) => o.tier !== "study");
   const order = mine.find((o) => today >= o.period.start
     && today <= o.period.end) ?? mine[0];
+  const o = await getTranslations("me.orders");
+  const owed = order !== undefined
+    && await payableNow(seat.client, order.id, order.state);
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
     <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
@@ -36,17 +40,24 @@ export default async function Plan() {
       {order ? <>
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-lg font-semibold">{name(order.tier)}</h2>
-          {paymentsOn() ? <Badge tone={order.state === "paid" ? "accent"
+          {paymentsOn() && (order.state === "paid" || owed)
+            ? <Badge tone={order.state === "paid" ? "accent"
             : "warn"}>{t(`orderState.${order.state}` as never)}</Badge>
             : null}
         </div>
         <p className="mb-3 text-sm text-ink-2">
-          {t("chosen", { period: `${day(locale, order.period.start)} → `
-            + day(locale, order.period.end) })}</p>
-        <PricedLines s={order} /></>
+          {t("chosen", { period: range(locale, order.period.start,
+            order.period.end) })}</p>
+        <PricedLines s={order} />
+        {owed ? <Link data-testid="plan-pay" className={"mt-3 inline-flex "
+          + "min-h-11 items-center font-medium text-accent"}
+          href={`/checkout/${seat.client}?order=${order.id}`}>
+          {o("pay")}</Link> : null}</>
         : <p className="text-ink-2">{t("notChosen")}{" "}
-          <Link href="/client/waiting" className="font-medium text-accent">
-            {t("choose")}</Link></p>}
+          {tiers.value?.tiers.length
+            ? <Link href="/client/waiting"
+              className="font-medium text-accent">{t("choose")}</Link>
+            : null}</p>}
     </Card>
     <h2 className="mb-2 mt-6 text-lg font-semibold">{t("offered")}</h2>
     {!tiers.value || tiers.value.tiers.length === 0

@@ -10,6 +10,7 @@ import { end, laneName, pods, rent } from './lib/visit/rent.mjs';
 import { billed, charge, chargeEnd } from './lib/visit/money.mjs';
 import { settleGone } from './lib/visit/settle.mjs';
 import { keepCommand, store } from './lib/visit/keep-cli.mjs';
+import { robotsRefusal } from './lib/visit/robots.mjs';
 
 export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   start [--replace]      rent a machine and wait until it draws (~4 min)
@@ -17,7 +18,7 @@ export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   stop [--discard]       end it; refused while a recording is not fetched
                          (also: 20 idle minutes; 3 h 45 min at most)
   status                 mode, address, recording, money left
-  open <url>             go to a page
+  open <url>             go to a page (not where robots are barred)
   look [--full]          a picture now (points below are on this picture)
   move x y | hover x y | click x y | press x y [--ms 1500]
   drag x y x2 y2 [--ms]  | wheel dy [--ms] [--x n --y n]
@@ -149,30 +150,35 @@ export async function link(lane, state, d = { store, call }) {
   }
 }
 
-export async function main(argv) {
+export async function main(argv,
+  d = { settle, settleGone, start, keepCommand }) {
   const { cmd, rest, lane, args } = parse(argv);
   if (cmd === 'help') return HELP;
   if (cmd === 'start') {
     const free = lock(lane);
     try {
-      await settle(lane);
-      await settleGone().catch(() => {});
-      return await start(lane, args);
+      await d.settle(lane);
+      await d.settleGone().catch(() => {});
+      return await d.start(lane, args);
     } finally { free(); }
   }
   if (cmd === 'stop') return stop(lane, undefined, args);
   if (cmd === 'keep' || cmd === 'kept') {
-    await settleGone().catch(() => {});
-    const r = await keepCommand(cmd, rest, lane, args);
+    await d.settleGone().catch(() => {});
+    const r = await d.keepCommand(cmd, rest, lane, args);
     if (r.failed?.length) process.exitCode = 1;
     return r;
   }
-  const state = loadState(lane);
+  const state = (d.state ?? loadState)(lane);
+  if (cmd === 'open' && args.url) {
+    const no = await (d.robots ?? robotsRefusal)(args.url);
+    if (no) throw new Error(no);
+  }
   if (cmd === 'fetch') {
     return { file: await fetchFile(state, rest[0],
       outDir(lane, args.out)) };
   }
-  const result = await call(state, cmd, args);
+  const result = await (d.call ?? call)(state, cmd, args);
   if (typeof result.picture === 'string') {
     return { ...result, file: await fetchFile(state, result.picture,
       outDir(lane, args.out)) };

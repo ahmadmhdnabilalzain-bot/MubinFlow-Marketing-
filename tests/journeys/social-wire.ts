@@ -19,6 +19,7 @@ import { igStudyPorts } from "../../packages/host-prod/src/study-ports";
 import {
   readStudy, studyStep,
 } from "../../packages/host-prod/src/study-record";
+import { noPicture } from "./no-picture";
 import type { World } from "./world";
 import { withPositioning } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
@@ -125,7 +126,7 @@ export async function useBookBrief(w: World) {
     p: object) => p, revise: async (_b: unknown, p: object) => p };
   // no picture model in a journey: its stand-ins are files (4sm)
   w.wiring.social = (await socialOrderWiring({ arabicGate: standInArabic,
-  standIns: true, records: pgRecords(w.db,
+  standIns: true, pictures: noPicture, records: pgRecords(w.db,
     w.h.time.iso), model: "sonnet", base: `${w.ordersDir}/social`,
   jobsRoot: `${w.ordersDir}/jobs`, agents, briefOf: briefOfBook(w.h) }))
     .ports;

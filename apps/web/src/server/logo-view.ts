@@ -1,0 +1,52 @@
+// The client's logo screen (LEDGER 4rf, 4rn): only an order of the
+// signed-in client's own, which is a logo order, is ever read or acted
+// on. Refusals are the client's words, held by their code.
+import { tooLong } from "@payroll/marketing-client-api/limits";
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
+import type { LogoAct } from "@payroll/marketing-worker-service";
+import { kit } from "./host";
+import { loadServer } from "./load";
+import type * as Node from "./logo-view-node";
+import type { Seat } from "./seat";
+import { no, seatFor, yes, type Result } from "./data/common";
+
+const node = () => loadServer<typeof Node>("logo-view-node.ts");
+
+async function own(seat: Seat, client: string, order: string,
+  roles: readonly ("client-owner" | "client-member")[]) {
+  const s = await seatFor(seat, client, [...roles]);
+  if (!s.ok) return s;
+  const o = await s.value.ports.store.get(client, "signup-order", order);
+  return o.ok && o.record.service === "logo-identity" ? yes(s.value)
+    : no("not-found", "there is no such logo order");
+}
+
+export async function logoScreen(seat: Seat, client: string,
+  order: string): Promise<Result<Node.LogoScreen>> {
+  const s = await own(seat, client, order,
+    ["client-owner", "client-member"]);
+  if (!s.ok) return s;
+  const v = await (await node()).screenOf(client, order);
+  return v ? yes(v) : no("not-found", "there is no such logo order");
+}
+
+export async function ideaPicture(seat: Seat, client: string,
+  order: string, id: string) {
+  const s = await own(seat, client, order,
+    ["client-owner", "client-member"]);
+  return s.ok ? (await node()).pictureOfIdea(client, order, id)
+    : undefined;
+}
+
+/** The code of a refusal the client has words for, or "ok". */
+export async function logoDo(seat: Seat, client: string, order: string,
+  a: LogoAct): Promise<string> {
+  const s = await own(seat, client, order, ["client-owner"]);
+  if (!s.ok) return "owner-only";
+  const text = "text" in a ? a.text ?? "" : "";
+  if ("text" in a && !text.trim()) return "say-what";
+  if (tooLong(text, "chat")) return "too-long";
+  if (marketingCardRefusal(text)) return "card";
+  const r = await (await node()).act((await kit()).ports, client, order, a);
+  return r.ok ? "ok" : r.code;
+}
