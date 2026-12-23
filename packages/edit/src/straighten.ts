@@ -1,6 +1,7 @@
 // Straighten: rotate a clip by a small angle. `crop` zooms just enough
 // to hide the corners; `pad` keeps the whole picture on a colour. The
 // size and frame rate stay those of the source.
+import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import { ffmpeg, rgbAt } from "./ff";
 import { probeSource } from "./probe";
 import { needFilters } from "./redact";
@@ -68,7 +69,8 @@ export async function straighten(input: string, output: string,
     ? `scale=${Math.ceil(W * zoom) + 2}:${Math.ceil(H * zoom) + 2},` : "";
   const rot = `rotate=${o.degrees * Math.PI / 180}:ow=${W}:oh=${H}`
     + `:c=${fill}`;
-  await ffmpeg(["-i", input, "-vf", `${grow}${rot}`, "-map", "0:v",
+  await ffmpeg(["-i", input, "-vf", chain(`${grow}${rot}`, END_709), "-map",
+    "0:v",
     "-map", "0:a?", "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p",
     "-c:a", "copy", output]);
   const out = await probeSource(output);

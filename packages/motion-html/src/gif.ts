@@ -1,3 +1,4 @@
+import { chain, rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, statSync } from "node:fs";
 import { dirname } from "node:path";
@@ -84,7 +85,7 @@ export function makeLoopMp4(src: string, out: string, o: LoopMp4Options = {}):
   const crf = [20, 24, 28, 32];
   for (const c of crf) {
     const args = ["-v", "error", "-y", "-stream_loop", String(plays - 1),
-      "-i", src, "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p",
+      "-i", src, "-vf", chain("scale=trunc(iw/2)*2:trunc(ih/2)*2", rgbTo709()),
       "-c:v", "libx264", "-crf", String(c), "-preset", "medium",
       "-movflags", "+faststart", "-an", out];
     execFileSync("ffmpeg", args, ffLimit("ffmpeg", args));

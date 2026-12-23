@@ -9,6 +9,7 @@ import { exportReview, colourOnly, askedFaults } from
   './lib/export-review.mjs';
 import { flashPatch, W, H, runsOf } from './lib/export-scan.mjs';
 import { webFaults } from './lib/export-probe.mjs';
+import { TAG_709 } from './lib/rec709.mjs';
 
 const CLI = fileURLToPath(new URL('./export-review.mjs', import.meta.url));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'export-'));
@@ -17,6 +18,10 @@ const T709 = ['-color_primaries', 'bt709', '-color_trc', 'bt709',
   '-colorspace', 'bt709', '-color_range', 'tv'];
 const T601 = ['-color_primaries', 'smpte170m', '-color_trc', 'smpte170m',
   '-colorspace', 'smpte170m', '-color_range', 'tv'];
+// newer ffmpeg takes a frame's colour from the filter graph
+const S709 = ['-vf', TAG_709, ...T709];
+const S601 = ['-vf', 'setparams=color_primaries=smpte170m:color_trc='
+  + 'smpte170m:colorspace=smpte170m:range=tv', ...T601];
 
 function ff(...args) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args],
@@ -30,11 +35,11 @@ const enc = ['-c:v', 'libx264', '-pix_fmt', 'yuv420p'];
 
 before(() => {
   const pic = 'testsrc2=s=320x180:r=30:d=2';
-  ff(...lav(pic), ...tone(0.1), ...enc, ...T709, '-c:a', 'aac', '-ar',
+  ff(...lav(pic), ...tone(0.1), ...enc, ...S709, '-c:a', 'aac', '-ar',
     '48000', '-ac', '2', f('good.mp4'));
   ff(...lav(pic), ...lav('sine=d=2:sample_rate=44100'), '-c:v', 'libx264',
     '-pix_fmt', 'yuv444p', '-c:a', 'aac', '-ac', '1', f('bad.mp4'));
-  ff(...lav(pic), ...enc, ...T601, f('t601.mp4'));
+  ff(...lav(pic), ...enc, ...S601, f('t601.mp4'));
   ff('-i', f('t601.mp4'), '-c', 'copy', ...T709, f('conflict.mp4'));
   ff(...lav('color=c=0x202020:s=640x360:r=30:d=2,drawbox=x=100:y=100:'
     + "w=40:h=40:color=white:t=fill:enable='eq(n,20)'"), ...enc,
@@ -45,9 +50,9 @@ before(() => {
     '[0][1][2]concat=n=3:v=1:a=0', ...enc, f('flat.mp4'));
   ff(...lav('testsrc2=s=320x180:r=30:d=3'), '-vf',
     "select='lt(mod(n,10),3)'", '-fps_mode', 'vfr', ...enc, f('vfr.mp4'));
-  ff(...lav(pic), ...tone(8), ...enc, ...T709, '-c:a', 'aac', '-ar',
+  ff(...lav(pic), ...tone(8), ...enc, ...S709, '-c:a', 'aac', '-ar',
     '48000', '-ac', '2', f('loud.mp4'));
-  ff(...lav(pic), ...enc, ...T709, f('mute.mp4'));
+  ff(...lav(pic), ...enc, ...S709, f('mute.mp4'));
 });
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
 

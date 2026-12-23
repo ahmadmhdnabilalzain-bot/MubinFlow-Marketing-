@@ -8,6 +8,7 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { END_709 } from './rec709.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
 import fs from 'node:fs';
@@ -63,8 +64,9 @@ export function joinShots(files, out) {
     + `;[${i}:a]aresample=44100,aformat=channel_layouts=stereo[a${i}]`);
   const cat = files.map((_f, i) => `[v${i}][a${i}]`).join('')
     + `concat=n=${files.length}:v=1:a=1[v][a]`;
-  ffmpeg([...inputs, '-filter_complex', `${parts.join(';')};${cat}`,
-    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-pix_fmt',
+  ffmpeg([...inputs, '-filter_complex',
+    `${parts.join(';')};${cat};[v]${END_709}[film]`,
+    '-map', '[film]', '-map', '[a]', '-c:v', 'libx264', '-pix_fmt',
     'yuv420p', '-c:a', 'aac', out]);
 }
 
