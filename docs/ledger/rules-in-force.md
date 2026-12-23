@@ -2080,7 +2080,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   listed for him in plain words, and the pool side is corrected or taken out,
   never the study. Until that is done the code puts the study above any passage
   it contradicts.
-- 5ai: everything that moves and that we make (film, reel, ad, logo motion,
-  website clip, real-time scene, scroll and interface motion, app) shows 30 to
-  60 new frames a second. A maker that gives fewer is brought up by true
-  in-between frames, never by repeating frames, or its take is refused.
+- 5ai: (1) animation of every kind (logo and graphic motion, website clip,
+  real-time scene, scroll and interface motion, app) shows 30 to 60 new frames a
+  second; (2) a cinematic film runs at 24; (3) every film keeps inside
+  Instagram's limits as Meta publishes them, read again before they are relied
+  on.

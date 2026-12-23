@@ -4843,10 +4843,15 @@ The owner's words are in
   fail is such a conflict. His own earlier decisions are not pool: where
   the study meets one of them, he is told and decides.
 - **5ai** (2026-12-23) Owner: "all animation in general must be 30 fps at
-  least with max at 60 fps". Rule: everything that moves and that we make
-  (film, reel, ad, logo motion, website clip, real-time scene, scroll and
-  interface motion, app) shows 30 to 60 new frames a second. A maker
-  that gives fewer is brought up by true in-between frames, never by
-  repeating frames, or its take is refused. A real-time scene that falls
-  under 30 on a phone is made lighter until it holds. Checked by
-  measuring the finished file or page, not by its label.
+  least with max at 60 fps"; then: "films follow current instagram
+  limits"; "cinematic movies are at 24". Rule: (1) animation of every
+  kind (logo and graphic motion, website clip, real-time scene, scroll
+  and interface motion, app) shows 30 to 60 new frames a second; (2) a
+  cinematic film runs at 24; (3) every film keeps inside Instagram's
+  limits as Meta publishes them, read again before they are relied on.
+  On 23 December 2026: 23 to 60 frames a second, 9:16 advised, at most
+  1920 wide, 25 Mbps, 3 seconds to 15 minutes, 300 MB; story 60 seconds
+  and 100 MB. A maker below its rate is brought up by true in-between
+  frames, never by repeats, or the take is refused. A real-time scene
+  under 30 on a phone is made lighter until it holds. The finished file
+  or page is measured, not its label.

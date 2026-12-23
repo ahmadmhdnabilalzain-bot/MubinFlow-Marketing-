@@ -21,7 +21,7 @@ first. Nothing else moves but mends already begun; no social work at all.
   brief, study, concept, media generated for the brief, build. He
   accepts it before anything more is made. Never say "applied" without
   that proof.
-- All motion runs at 30 to 60 frames a second (5ai): claude/w-frame-rate.
+- Animation 30 to 60 frames, cinematic films 24 (5ai): claude/w-frame-rate.
 - Red checks of pull request 67: claude/w-green-journeys and
   claude/w-green-gates (holds small-faults part 2 too).
 - Mends still open: claude/w-no-drawn-objects, claude/w-home-truth,
