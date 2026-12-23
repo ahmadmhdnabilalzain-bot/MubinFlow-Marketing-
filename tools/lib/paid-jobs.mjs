@@ -13,8 +13,11 @@ import { crc32 } from 'node:zlib';
 export const UNKNOWN_HOLD_MS = 24 * 3_600_000;
 const FRAME_KEEP_MS = 7 * 24 * 3_600_000;
 
+/** `MARKETING_PAID_JOBS`; else inside the jobs folder, which a server
+ * keeps across deploys; else (a developer's machine) the home folder. */
 export const paidJobsDir = (env = process.env) => env.MARKETING_PAID_JOBS
-  || path.join(os.homedir(), '.mubinflow', 'paid-jobs');
+  || (env.MF_JOBS_ROOT ? path.join(env.MF_JOBS_ROOT, '.paid-jobs')
+    : path.join(os.homedir(), '.mubinflow', 'paid-jobs'));
 
 export const jobKey = (...parts) => createHash('sha256')
   .update(JSON.stringify(parts)).digest('hex').slice(0, 32);

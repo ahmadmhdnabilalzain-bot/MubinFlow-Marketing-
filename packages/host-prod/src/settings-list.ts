@@ -123,8 +123,8 @@ const HOST = rows("optional", [
   ["RERANK_PYTHON", "Python of the knowledge reranker",
     "searches keep word order only"],
   ["MARKETING_PAID_JOBS", "folder that records paid renders not yet "
-    + "collected; keep it on a disk that survives a restart",
-    "it is in the home folder"],
+    + "collected; on a disk that survives a restart",
+    "`.paid-jobs` in MF_JOBS_ROOT, else the home folder"],
 ]);
 
 const WEB = rows("optional", [

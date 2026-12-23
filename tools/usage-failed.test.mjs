@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import {
   bookEnd, gatedFetch, readUsage, spentUsd, withUsage, writeCap,
 } from './lib/usage.mjs';
+import { paidJobsDir } from './lib/paid-jobs.mjs';
 
 const URL_ = 'https://api.runpod.ai/v2/e/run';
 const post = { method: 'POST',
@@ -54,4 +55,12 @@ test('a job that failed later replaces its line, once', async () => {
   assert.equal(lines[0].outcome, 'error');
   assert.equal(lines[0].reason, 'out of memory');
   assert.equal(spentUsd(lines), 0.002);
+});
+
+test('open paid jobs are kept where a server keeps its jobs', () => {
+  assert.equal(paidJobsDir({ MARKETING_PAID_JOBS: '/disk/p',
+    MF_JOBS_ROOT: '/disk/jobs' }), '/disk/p');
+  assert.equal(paidJobsDir({ MF_JOBS_ROOT: '/disk/jobs' }),
+    path.join('/disk/jobs', '.paid-jobs'));
+  assert.ok(paidJobsDir({}).startsWith(os.homedir()));
 });
