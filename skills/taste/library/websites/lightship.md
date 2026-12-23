@@ -9,6 +9,7 @@
   phone, tablet. No sound
 - Store: kept lightship: rec-20261223-171137-study-g-032-desktop (main
   walk, 591 s), rec-107-desktop (earlier walk, 273 s), rec-129-phone,
+  three check-5 recordings (Technology 247 s, menu 56 s, phone menu),
   rec-20261223-172138-study-g-058-tablet; stills in lightship-frames.txt
   (f- chapters, p- page kinds). Times below are from the main walk
   unless a name says otherwise.
@@ -101,8 +102,10 @@ longer than one screen; motion follows the wheel.
   and four lift posts stay, the view closes in on the frame and the
   body returns, over about 10 s of scrolling.
 - **Test film**: factory roof, the canopy from below; a red-orange arc
-  draws itself with the scroll inside a ring of fine ticks; "Canopy
-  Stress Test: 1,000+ Cycles", "Watch video".
+  draws itself by time inside a ring of fine ticks (page and card
+  still, a full turn in about 30 s) over film that cuts every few
+  seconds; "Canopy Stress Test: 1,000+ Cycles", "Watch video" (fills
+  red-orange under the pointer).
 - "Go Twice as Far with TrekDrive" cards.
 
 ### Specs
@@ -196,9 +199,14 @@ and a white sheet wipes down in about 0.35 s; three picture tiles
 (Technology, Experience, AE.1) grow from grey blocks while a large list
 (AE.1, Technology, Experience, Inquire Now) rises line by line, all in
 about 0.45 s; small links below (Company, Journal, Careers, Specs, Press
-and Media). The footer repeats the list with two stars, "Go Further.",
+and Media). A list word under the pointer
+is underlined, as are the header links; the menu mark turns into a
+cross. The footer repeats the list with two stars, "Go Further.",
 a newsletter (zip, email, Register), links and five social icons.
-Phone: menu mark, AE.1, stars, Inquire Now. No language switch.
+Phone: menu mark, AE.1, stars, Inquire Now; the sheet holds the
+four-word list, the small links and the three picture tiles stacked,
+scrolls, and the cross closes it back to the film. No language
+switch.
 
 ## 10. Page changes
 
@@ -292,7 +300,7 @@ three paint dots; no Exterior, Interior or Floor Plan tabs and no
 hotspots were on screen. "Features" cards replace them; the floor plan
 and "See full specs" stay. Tablet: header as on desktop, the hero lines
 stacked left, "This is the AE.1" full width, photo cards in one column;
-the 404 wraps to two lines. Menu and touches: return visit.
+the 404 wraps to two lines.
 
 ## 18. Speed
 
