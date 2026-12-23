@@ -106,10 +106,19 @@ async function finish(url: string, here: string, res: Response,
   if (method === "GET" && (type === "" || TEXTY.test(type))) {
     const buf = await take(res, max);
     bytes = buf.length;
-    body = buf.toString("utf8");
+    body = decode(buf, type);
   } else await res.body?.cancel();
   return { url, finalUrl: here, status: res.status, chain, type, body,
     bytes, headers };
+}
+
+/** The text in the character set the page names, else UTF-8. */
+function decode(buf: Buffer, type: string): string {
+  const named = /charset=["']?([\w-]+)/i.exec(type)?.[1]
+    ?? /<meta[^>]+charset=["']?([\w-]+)/i.exec(
+      buf.subarray(0, 2048).toString("latin1"))?.[1];
+  try { return new TextDecoder(named ?? "utf-8").decode(buf); }
+  catch { return buf.toString("utf8"); } // a set we do not know
 }
 
 /** The body up to `max` bytes; the rest is not read. */
