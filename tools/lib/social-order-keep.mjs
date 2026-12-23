@@ -1,0 +1,98 @@
+// What is kept of a piece and of its order: the last check before a
+// client, the files, what was refused and the idea chosen.
+import { commentSorter, resumer } from './social-order-sorted.mjs';
+import { safe } from './social-safe.mjs';
+import fs from 'node:fs';
+import { filesOf } from './social-film.mjs';
+import { arabicPass } from './social-arabic.mjs';
+import { strayArabic } from './social-languages.mjs';
+import { liveArabicGate } from './social-arabic-live.mjs';
+import { formOfWritten } from './social-order-form.mjs';
+import { refusedOf } from './social-order-kept.mjs';
+
+export function keepingDoors(k) {
+  const {
+    jobsRoot, arabicGate, ideas, sorter, jobOf, door, dir, sidecar, filed,
+    written, briefOf, langsOf, gated, designOf
+  } = k;
+  const arabic = arabicPass(arabicGate
+    ?? liveArabicGate({ jobsRoot, jobOf }));
+  // whatever rewrote it, no piece is kept with a claim nothing proves or a
+  // thing the client refused (4zd)
+  const held = async (c, o, id, w) => {
+    const got = safe(w, await briefOf(c, o), { things: things(c, o),
+      passed: refusedIdeas(c, o), langs: await langsOf(c, o) });
+    if (got.way === 'as written') return;
+    filed(c, o, { piece: id, way: got.way, faults: got.faults });
+    const left = [...w.left ?? [], ...got.faults, `gone on: ${got.way}`];
+    for (const k of Object.keys(w)) delete w[k];
+    Object.assign(w, got.w, { left });
+  };
+  const keep = async (c, o, id, w) => {
+    if (id !== 'winners') await held(c, o, id, w);
+    // nothing is kept, so nothing is drawn, with ungated Arabic (4me),
+    // or with any Arabic in an order that asked for none (4yz)
+    if (id !== 'winners') {
+      const stray = strayArabic(await gated(c, o, w), await langsOf(c, o));
+      if (stray.length) throw new Error(`${id}: ${stray.join('; ')}`);
+      await arabic(w, { dir: dir(c, o), id, c, o });
+    }
+    fs.mkdirSync(dir(c, o), { recursive: true });
+    fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
+  };
+  const asPiece = (id, w, r, film) => ({ id, kind: w.kind,
+    platform: w.platform, day: w.day, caption: w.caption,
+    form: formOfWritten(w),
+    ...(w.hashtags ? { hashtags: w.hashtags } : {}),
+    files: film ? filesOf(id, film) : r.files ?? filesOf(id),
+    standIn: r.standIn,
+    ...(designOf(w, r) ? { design: designOf(w, r) } : {}),
+    ...(film ? { film } : {}),
+    ...(w.left?.length ? { left: w.left } : {}) });
+  // the month written and vetted, before anything is made
+  const resume = resumer(jobsRoot, jobOf);
+  const { sortOf, things } = commentSorter({ sorter: sorter && ((c, o, ...a) =>
+    door('comment-read', 'account-manager', c, o, () => sorter(c, o, ...a))),
+  dir, briefOf, resume });
+  const saidBefore = (c, o, id) => fs.existsSync(sidecar(c, o, id))
+    ? written(c, o, id) : undefined;
+  // the campaigns of the order's pieces, for what was refused or taken
+  const campaigns = (c, o) => (fs.existsSync(dir(c, o))
+    ? fs.readdirSync(dir(c, o)).filter((f) => /^p\d+\.json$/.test(f)) : [])
+    .map((f) => ({ id: f.slice(0, -5),
+      ...written(c, o, f.slice(0, -5)).campaign }));
+  const refusedIdeas = (c, o) => refusedOf(campaigns(c, o));
+  const setOfPiece = async (c, o, id, asked, more = {}) => ({
+    opening: id === 'p1',
+    used: [...more.used ?? [], ...campaigns(c, o)
+      .filter((x) => Number(x.id.slice(1)) < Number(id?.slice(1)))
+      .map((x) => x.difference)].filter(Boolean),
+    asked, wanted: more.wanted, things: things(c, o),
+    passed: refusedIdeas(c, o) });
+  const chooseIdea = async (c, o, asked) => {
+    const b = await briefOf(c, o);
+    if (!ideas || !b.positioning) return '';
+    const { id = 'p1', used, wanted, fresh: anew, onIdea, ...more } = asked;
+    const passed = [more.passed, ...refusedIdeas(c, o)].filter(Boolean)
+      .join(' | ');
+    const set = await setOfPiece(c, o, id, more.request, { used, wanted });
+    const input = { brief: b, ...set, ...more, passed };
+    const make = async () => {
+      let idea;
+      const line = await ideas({ ...input, onChoice: (x) => {
+        idea = { line: x.idea?.line, difference: x.idea?.difference };
+        filed(c, o, x);
+      }, door: (step, role, fn) => door(step, role, c, o, fn) });
+      return { line, idea };
+    };
+    // words asked anew are never the filed ones
+    const got = anew ? await make()
+      : await resume(c, o, `idea-${id}`, input, make);
+    if (got.idea?.line) onIdea?.(got.idea);
+    return got.line;
+  };
+  return {
+    arabic, held, keep, asPiece, resume, sortOf, things, saidBefore,
+    campaigns, refusedIdeas, setOfPiece, chooseIdea
+  };
+}
