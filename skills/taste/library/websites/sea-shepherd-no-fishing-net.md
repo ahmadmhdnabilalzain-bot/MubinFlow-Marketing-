@@ -265,13 +265,23 @@ low-heavy noise, as of weather or water.
 
 ## 17. Phone
 
-Entry: globe in the top half, words and button below, still. Film: the
-same footage cropped tall. Impact: number, globe, instruction stacked;
-same drag. Fleet: counter top left, menu top right, two round buttons
-at the bottom. Panels are full-screen white sheets, photograph on top,
-scrolling. Donation: title block, scene, slider, Donate disc. 60 frames
-a second; only hover effects are lost. Tablet (1024 by 1366): only the
-entry was opened; the globe fills the screen, words centred and low.
+- Entry: globe in the top half, words and button below, still; the
+  same order of arrival as desktop, about 6 s to the button.
+- Film: the same four shots cropped tall; Skip low in the middle.
+- Impact: number, globe, instruction stacked. The handle swaps its
+  arrow for the trident while held; the lighter ground follows it.
+- Fleet: counter top left, "=" top right, "Take action" and "Browse
+  fleet" side by side at the foot. All six figures run here too.
+- Panels: full-screen white sheets from the right (0.6 s), photograph
+  on top, then logo or name, then text; they scroll. The project sheet
+  has a blue foot bar: "Official site", "Share". No legal link and no
+  language switch.
+- Donation: title band on top, scene, slider, Donate disc. Holding the
+  knob shrinks it to a trident disc with the sum in a bubble above.
+  At 500 dollars the clear patch spans the screen and a gull flies
+  close past. Only hover effects are lost.
+- Tablet (1024 by 1366): only the entry was opened; the globe fills the
+  screen, words centred and low.
 
 ## 18. Speed
 
