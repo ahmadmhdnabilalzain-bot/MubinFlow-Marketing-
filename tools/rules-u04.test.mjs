@@ -88,6 +88,18 @@ test('4aq: the scan catches n8n, a scoped tool and a pip name', () => {
 // ---- 4bb: the repository is set up properly ----
 // A quick check runs on every pull request; the lead merges once it
 // passes (LEDGER 4bb). The check must also hold no secret (3c, 4ag).
+/** A script runs when a step runs it, or every part it is made of. The
+ * tools tests may run as the legs of tools/test-leg.mjs. */
+function covered(name, ran, scripts) {
+  if (ran.includes(`npm run ${name}`)) return true;
+  if (name === 'test:tools') {
+    return ran.some((r) => r.startsWith('node tools/test-leg.mjs '));
+  }
+  const parts = (scripts[name] ?? '').split(' && ');
+  return parts.every((p) => /^npm (run \S+|test)$/.test(p)
+    && covered(p === 'npm test' ? 'test' : p.slice(8), ran, scripts));
+}
+
 export function ciProblems(yml, scripts) {
   const out = [];
   const on = /^on:\s*\n((?:[ ]{2}.*\n?)*)/m.exec(yml)?.[1] ?? '';
@@ -100,11 +112,17 @@ export function ciProblems(yml, scripts) {
   if (!/permissions:\s*\n\s+contents: read/.test(yml)) {
     out.push('permissions are not read-only');
   }
+  // the commands a step runs, whether written there or in a matrix
+  const ran = [...yml.matchAll(/^\s*(?:- )?(?:run|command): (.+)$/gm)]
+    .flatMap((m) => m[1].split(' && '));
   for (const run of ['pnpm install --frozen-lockfile', 'npm run check:a',
     'npm run check:b', 'npm run gen:check', 'npm run typecheck',
     'npm run test:core']) {
-    if (!yml.includes(`- run: ${run}`)) out.push(`CI does not run ${run}`);
     const name = /^npm run (\S+)/.exec(run)?.[1];
+    // the set-up lives in the composite action when the jobs share it
+    const there = name ? covered(name, ran, scripts) : yml.includes(run)
+      || yml.includes('uses: ./.github/actions/checks-setup');
+    if (!there) out.push(`CI does not run ${run}`);
     if (name && !(name in scripts)) out.push(`script ${name} is gone`);
   }
   return out;
