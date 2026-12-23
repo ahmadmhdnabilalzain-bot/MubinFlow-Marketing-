@@ -77,3 +77,12 @@ describe("the forms", () => {
     expect(out).toContain("Slower, please</textarea>");
   });
 });
+
+describe("words too long to keep", () => {
+  it("are refused in clear words, never shortened", async () => {
+    const { askChange } = await acts();
+    expect(await went(askChange(form({ job: "J9",
+      request: "a".repeat(20_001) })))).toContain("e=too-long");
+    expect(await typed("J9")).toEqual({});
+  });
+});

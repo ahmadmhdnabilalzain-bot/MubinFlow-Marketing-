@@ -18,9 +18,10 @@ async function act(job: string, what: Parameters<typeof jobAct>[3],
       console.error("job act failed", what, e);
       return { ok: false as const, code: "other", message: "" };
     });
-  await noteTyped(seat, job, f, !r.ok);
+  const lost = await noteTyped(seat, job, f, !r.ok);
   if (r.ok && r.url) redirect(r.url);
-  const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code ?? "other",
+  const u = new URLSearchParams(r.ok ? { r: "ok" } : {
+    e: lost ? "too-long" : r.code ?? "other",
     m: String(r.message ?? "").slice(0, 200) });
   redirect(`/client/job/${encodeURIComponent(job)}?${u}`);
 }

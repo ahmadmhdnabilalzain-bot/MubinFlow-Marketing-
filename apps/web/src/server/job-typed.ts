@@ -26,11 +26,13 @@ const save = async (user: string, job: string, t: Typed) => {
   else await kv.put(AREA, key(user, job), JSON.stringify(t));
 };
 
-/** Keeps the form's fields when `refused`, else forgets them. */
+/** Keeps the form's fields when `refused`, else forgets them. True when
+ * one was too long to keep, so that the page can say so in words. */
 export async function noteTyped(seat: Seat, job: string, f: FormData,
-  refused: boolean) {
+  refused: boolean): Promise<boolean> {
   const sent = KEEP.filter((k) => f.has(k));
-  if (sent.length === 0) return;
+  if (sent.length === 0) return false;
+  let dropped = false;
   const user = seat.signer.userId;
   const t = await typedOf(user, job);
   for (const k of sent) {
@@ -38,6 +40,8 @@ export async function noteTyped(seat: Seat, job: string, f: FormData,
     // whole or not at all: an empty box is seen, a cut text is not
     if (refused && v.length <= LONGEST) t[k] = v;
     else delete t[k];
+    if (refused && v.length > LONGEST) dropped = true;
   }
   await save(user, job, t);
+  return dropped;
 }
