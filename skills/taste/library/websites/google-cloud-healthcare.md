@@ -9,7 +9,8 @@
 - Seen: 2026-12-23, NOT the live site. Only the Awwwards pages and their two
   element videos (security and biomedical research), recorded at 2560 x
   1440. The studio's Behance page is not used: its robots file bars AI
-  agents. Phone, speed, sound and the code could not be seen.
+  agents. The stored recording, from an earlier visit, holds frames of that
+  page; nothing here is taken from them. See "Unseen".
 - Store: kept google-cloud-healthcare (rec-252-desktop.mp4,
   frames-google-cloud-healthcare.zip, files.md)
 
@@ -20,15 +21,17 @@ Frame names: frame-252-desktop-NNNN is at (NNNN-1) x 6 s.
 Seen: the opening "choose a demo" world with four demos named (security,
 biomedical research, caregiver agility and telehealth, healthcare
 insights). Inside, only security and biomedical research were seen: an
-intro screen, numbered steps and a summary card. Also a "Privacy" link and
-a share button. Menu, footer, about, contact, legal and not-found
-pages: could not be seen (site offline).
+intro screen, numbered steps and a summary card. Also the brand mark top
+left, a share button top right and a "Privacy" link bottom right. No menu,
+footer or further pages appear in the films (see "Unseen").
 
 ## 2. Arrival
 
-Could not be seen. The first screen in the films: headline "Explore our
-healthcare-grade secure cloud", "Select a demo to begin", and a cluster of
-3D shapes with four labelled icons. No start button shown.
+The first screen in the films: headline "Explore our healthcare-grade secure
+cloud", "Select a demo to begin", and a cluster of 3D shapes with four
+labelled icons. No start button. The world builds in about 2.5 s: clouds,
+then stacks, icons, labels and the headline last; then all but one demo grey
+out in turn, about 3 s each, showing what each one is.
 
 ## 3. Shot list
 
@@ -49,20 +52,30 @@ positions. Times from the Awwwards element videos (studio's own capture).
 5. Summary card: one sentence, "Learn more", replay, other demos. Home
    button top right returns through the same white fade.
 
-Scroll share: not scroll-driven as far as seen; click-driven.
+Times measured on the security film: headline slides off in about 0.3 s,
+the step card rises in about 1 s (number, title, then body and button), a
+ring pulses on the live dot. Pressing the next dot turns the finished one
+into a tick, sends the card out to the right (0.4 s) and fills the pipe
+segment solid; the next card comes about 1 s later. The last step swaps
+challenge for solution in place (0.2 s) with a back arrow and "Continue";
+the pipes fill from pale to full accent in about 1 s. "Continue" zooms the
+camera out (0.5 s), all dots ticked. The research film does the same with a
+camera that travels along pipes (0.8 s) to a DNA helix.
+
+Scroll share: click-driven; no scrolling appears in the films.
 
 ## 4. Models and scenes
 
 Simple rounded clay-like solids, built like toy machines: pipes, valves,
 gears, a DNA spiral, a centrifuge drum, clouds. One accent colour per demo
-on white. Rendered look with soft occlusion. Whether the models are
-real-time or partly baked could not be seen.
+on white. Rendered look with soft occlusion. Whether the
+models are live 3D or baked: see "Unseen".
 
 ## 5. Materials, light, effects
 
 Matte white plastic, matte accent colours; soft light from top left with
 gentle contact shadows; no metal, glass, water, fog, grain or bloom. The
-depth comes from shading alone. Fade to white between scenes.
+depth comes from shading alone. Fade to white between scenes (about 0.5 s).
 
 ## 6. Colour and theme
 
@@ -74,8 +87,8 @@ Headline grey-dark. One light theme.
 
 A rounded geometric sans (the vendor's brand face, by eye). Headline 2 to 3
 lines, about one third of the width, first line in accent colour; small grey
-body in cards; step label "01 - Challenge". Sizes could not be measured
-reliably (films are scaled).
+body in cards; step label "01 - Challenge". The films are scaled, so sizes
+are given as shares of the frame only.
 
 ## 8. Layout
 
@@ -85,7 +98,7 @@ home button top right; brand mark top left. Much white around the machine.
 ## 9. Menu and moving about
 
 No menu seen. Home button returns to the world. Choose again from the four
-icons or from the summary card. Footer, language switch: could not be seen.
+icons or from the summary card. No footer or language switch appears.
 
 ## 10. Page changes
 
@@ -101,8 +114,10 @@ carried into the demo.
 | Numbered dot | white circle | card; later a tick |
 | Card button | solid accent bar | advances |
 | Home | white circle | back to world |
+| End card | "Learn more" | "Start over", "Explore other solutions" |
 
-Cursor shapes and hover effects: could not be seen.
+A button under the pointer takes a thin outline in the accent colour.
+"Start over" rebuilds the scene in about 1 s.
 
 ## 12. Play
 
@@ -115,7 +130,8 @@ No photographs. The films are screen captures of the demos.
 
 ## 14. Sound
 
-Could not be seen (the films played without sound).
+The stored recording of the films is silent from start to end (measured).
+Whether the live demos had sound is under "Unseen".
 
 ## 15. Words
 
@@ -130,11 +146,11 @@ seen. "Learn more" at the end; no price or form seen.
 
 ## 17. Phone
 
-Could not be seen (offline; the films are desktop).
+The site is offline and the films are desktop only; see "Unseen".
 
 ## 18. Speed
 
-Could not be seen.
+The site is offline; see "Unseen".
 
 ## 19. The owner's words
 
@@ -167,8 +183,23 @@ A cheaper version would use an icon row and a flow chart.
   plain cards for the rest, with contact at the end.
 - Use it as an idea to adapt, never a scene to copy.
 
+## Second look
+
+The stored film recording, cut at ten pictures a second: desktop 172 of 172
+sheets opened, and its sound picture (tools/sheets-seen.mjs). There is no
+phone recording of this site, so it has no phone count.
+
 ## Where this stands
 
-- Not second-looked: no sheet opened by lane check-14.
-- Open: the whole check, from the stored films only (demos offline;
-  Behance is never opened). Stays unstudied.
+The stored films are fully looked through. The site is offline, so no return
+visit is possible. Without a phone walk the study cannot pass the two-count
+rule; that call is the lead's.
+
+Unseen:
+
+- The live site itself (offline, the address redirects to google.com).
+- Phone and tablet layouts; load time, weight and frame rate.
+- The caregiver and insights demos: no film of them is held.
+- Menu, footer, about, contact, legal and not-found pages.
+- Sound of the live demos, real hover states and cursor beyond the films.
+- Whether the models are live 3D or baked: the code is not held.
