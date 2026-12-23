@@ -170,6 +170,9 @@ export function holdNote(why: HoldWhy, lang: Lang, f: ReplyFacts): string {
 
 /** Plain complaint words, English and Arabic: the recorded stand-in for
  * the sentiment test (4sm) looks for them; they are never shown. */
+export const PRAISE = ["amazing", "love", "great", "excellent",
+  "wonderful", "fantastic", "beautiful", "delicious", "best", "thank",
+  "ممتاز", "رائع", "روعة", "أحب", "شكرا"];
 export const COMPLAINT = ["terrible", "worst", "rubbish", "disgusting",
   "awful", "never again", "سيئ", "سيء", "أسوأ", "اسوأ", "مقرف", "فاشل",
   "لن أعود"];

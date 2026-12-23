@@ -17,8 +17,8 @@ test('one held piece does not stop the others', async () => {
   assert.match(held.blocked.join(), /figure "9"/);
   assert.deepEqual([held.files, held.caption, held.shownAt],
     [[], {}, undefined]);
-  // one more round with the writer for the faults, never more
-  assert.equal(got.first.calls.write, 1);
+  // two new pieces asked of the writer for the faults, never more
+  assert.equal(got.first.calls.write, 3);
   assert.ok(got.first.calls.picture === 2);
   assert.equal(got.first.tasks.length, 1);
   assert.equal(got.first.lines.filter((m) => /polishing/.test(said(m)))
@@ -38,7 +38,7 @@ test('a later pass pays for nothing again and files nothing again',
 test('once the fact is filed, only the held piece is made', async () => {
   const got = await walkHeld();
   await got.fileFact('Open 9 hours a day');
-  assert.equal(got.now.calls.write, 1);
+  assert.equal(got.now.calls.write, got.first.calls.write);
   assert.equal(got.now.calls.picture, got.first.calls.picture + 1);
   assert.equal(got.now.pieces[1].status, 'waiting');
   assert.equal(got.now.pieces[1].blocked, undefined);

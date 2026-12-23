@@ -2,6 +2,7 @@
 // client, the files, what was refused and the idea chosen.
 import { commentSorter, resumer } from './social-order-sorted.mjs';
 import { safe } from './social-safe.mjs';
+import { freshPiece } from './social-order-fresh.mjs';
 import { HeldPiece } from './social-held.mjs';
 import { refusedIdeaLines, refusedWords, stillWanted }
   from './social-refused-sets.mjs';
@@ -31,41 +32,35 @@ export function keepingDoors(k) {
       ...used.map((x) => `"${x}" is from a set you refused: write it anew`)] }
       : got;
   };
-  // nothing to take out would leave the writer's own piece
-  const stuck = (w, got) => got.way === 'held' || w.seat === 'code'
-    || got.way === 'plain from filed facts';
-  // one more round with its writer, for faults it has not been told of
-  const again = async (c, o, w, faults) => {
-    if (faults.every((f) => w.left?.includes(f))) return null;
-    const b = await briefOf(c, o);
-    const got = await gated(c, o, await door('social-repair', 'copywriter',
-      c, o, () => agents.repair(b, w, faults.map((f) => `claim: ${f}`),
-        catalogue)));
-    return (await look(c, o, got)).way === 'as written' ? got : null;
-  };
   const take = (w, next) => {
     for (const k of Object.keys(w)) delete w[k];
     Object.assign(w, next);
   };
-  const held = async (c, o, id, w) => {
+  // `unfit`: why the writing steps before could not pass it. Words typed
+  // by the client or our lead are said back, never written over.
+  const held = async (c, o, id, w, typed) => {
     const got = await look(c, o, w);
-    if (got.way === 'as written' && w.seat !== 'code') return;
+    const bad = got.way === 'held' || w.unfit || w.seat === 'code';
+    if (got.way === 'as written' && !bad) return;
     filed(c, o, { piece: id, way: got.way, faults: got.faults });
-    if (!stuck(w, got)) {
+    if (!bad) {
       return take(w, { ...got.w, left: [...w.left ?? [], ...got.faults,
         `gone on: ${got.way}`] });
     }
-    const mended = await again(c, o, w, got.faults);
-    if (mended) return take(w, mended);
-    const words = w.unproven ?? w;
-    throw new HeldPiece(id, { ...words, left: [...w.left ?? [],
-      ...got.faults] }, got.faults.length ? got.faults
-      : (w.left ?? []).filter((x) => !x.startsWith('gone on:')));
+    const faults = [...new Set([...got.faults, ...w.unfit ?? []])];
+    const anew = typed || w.seat === 'lead' ? { faults }
+      : await freshPiece(k, look, c, o, id, w, faults);
+    if (anew.w) {
+      return take(w, { ...anew.w, ...(w.answers ? { answers: w.answers }
+        : {}), left: [...faults, 'gone on: written anew'] });
+    }
+    throw new HeldPiece(id, { ...w, left: [...w.left ?? [], ...faults] },
+      anew.faults);
   };
-  const keep = async (c, o, id, w) => {
+  const keep = async (c, o, id, w, { typed = false } = {}) => {
     if (w.buyerHeld) throw new HeldPiece(id, w, w.buyerHeld.map((x) =>
       `the buyer check never passed: ${x}`));
-    if (id !== 'winners') await held(c, o, id, w);
+    if (id !== 'winners') await held(c, o, id, w, typed);
     // nothing is kept, so nothing is drawn, with ungated Arabic (4me),
     // or with any Arabic in an order that asked for none (4yz)
     if (id !== 'winners') {

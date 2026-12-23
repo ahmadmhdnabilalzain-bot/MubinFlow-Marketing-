@@ -8,7 +8,8 @@ import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
 import {
-  claim, heldUnknown, jobKey, mayHaveBeenTaken, unknownWords, type Claim,
+  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, scope,
+  unknownWords, type Claim,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import type { Fault } from "./fault-types";
@@ -45,7 +46,13 @@ export type QueueSpec = {
 };
 
 export type Queued = { bytes: Uint8Array; units?: string; id: string;
-  more?: Uint8Array[] };
+  more?: Uint8Array[];
+  /** Call once the files are safely stored: only then is the job's
+   * record let go, so a run killed before that collects it again. */
+  stored?: () => void };
+
+/** How long fal keeps a job's result. */
+const KEPT_MS = 7 * 24 * 3_600_000;
 
 const json = (r: HttpResponse): Record<string, any> | null => {
   try { return JSON.parse(new TextDecoder().decode(r.body)); } catch {
@@ -63,8 +70,10 @@ type Done = { ok: true; got: Queued } | Failure;
  * same work, whose answer was lost, is collected: nothing is sent. */
 export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined = c.join): Promise<Done> {
-  const key = c.jobs ? jobKey("queue", c.client, s.submitUrl, s.body) : "";
+  const key = c.jobs ? jobKey("queue", scope(c.client), c.work ?? "",
+    s.submitUrl, s.body) : "";
   const open = claim(c.jobs, key);
+  if (open.busy) return providerWords(inProgress(`${name}: this work`));
   try {
     if (heldUnknown(open.rec)) {
       return unknownCharge(`${name}: ${unknownWords(c.jobs!, key)}`);
@@ -73,8 +82,11 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
     const had = open.rec?.job as PaidJob | undefined;
     const got = had ? await resumeQueued(c, s, name, had, join)
       : await submit(c, s, name, join, auth, open);
-    // collected, or ended at the provider: nothing is left to look up
-    if (got.ok || !got.chargeUnknown) open.drop();
+    if (got.ok) {
+      return { ok: true, got: { ...got.got, stored: () => open.drop() } };
+    }
+    // ended at the provider: nothing is left to look up
+    if (!got.chargeUnknown) open.drop();
     return got;
   } finally {
     open.done();
@@ -86,15 +98,24 @@ async function submit(c: CallContext, s: QueueSpec, name: string,
   open: Claim): Promise<Done> {
   // noted before it is sent: a run killed now does not buy it again
   open.put({ unknown: true });
-  const put = await submitOnce(c, { method: "POST", url: s.submitUrl,
+  // the error itself, before it is classified: it says if it ever left
+  let thrown: unknown;
+  const http: typeof c.http = async (r) => {
+    try { return await c.http(r); } catch (e) { thrown = e; throw e; }
+  };
+  const put = await submitOnce({ ...c, http }, { method: "POST", url:
+      s.submitUrl,
     headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body),
     ...(s.meter ? { meter: s.meter } : {}) },
   join);
   if (!put.ok) {
+    if (thrown !== undefined && !mayHaveBeenTaken(thrown)) {
+      open.drop();
+      return providerWords(`${name}: nothing was sent (${
+        scrub(String((thrown as Error).message ?? thrown), c.key)})`);
+    }
     const f = submitFailed(name, c.key, put.fault);
-    const taken = put.fault.status === undefined
-      ? mayHaveBeenTaken(put.fault.message) : put.fault.status >= 500;
-    if (!(f.chargeUnknown && taken)) open.drop();
+    if (!f.chargeUnknown) open.drop();
     return f;
   }
   const sub = put.response;
@@ -107,7 +128,7 @@ async function submit(c: CallContext, s: QueueSpec, name: string,
   if (!a || ![a.status, a.result, a.cancel].every((u) =>
     onHost(u, s.hosts))) return providerWords(
     `${name} ${errorWords(sub, c.key)}`);
-  open.put({ job: a });
+  open.put({ job: a, keepMs: KEPT_MS });
   return waitFor(c, s, name, auth, a, join);
 }
 
@@ -197,6 +218,13 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   }
   const j = json(r);
   const noun = s.noun ?? "film";
+  // the job ended with an error: reading it again changes nothing
+  if (r.status >= 400 && r.status < 500 && r.status !== 429) {
+    const why = `${name}: ${a.id} ended without a ${noun}: ${
+      errorWords(r, c.key)}`;
+    bookEnd(a.id, { ok: false, reason: why });
+    return providerWords(why);
+  }
   const url = r.status === 200 && j ? s.fileUrl(j) : undefined;
   if (!url || !isHttps(url)) return lost(a, `${name} ${
     errorWords(r, c.key)}: the request completed without a ${noun}`);

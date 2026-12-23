@@ -61,8 +61,8 @@ function guardsOf(mem, { agents, door, briefOf, catalogue }) {
       for (let tries = 0; ; tries++) {
         const why = mem.textProblems(c, o, cur, id);
         if (!why.length) return cur;
-        if (tries === 2) throw new Error(`the post ${id} repeats the `
-          + `client's earlier work: ${why.join('; ')}`);
+        if (tries === 2) return { ...cur, unfit: [`the post ${id} repeats `
+          + `the client's earlier work: ${why.join('; ')}`] };
         const b = await briefOf(c, o);
         cur = gateCopy(await door('social-repair', 'copywriter', c, o,
           async () => agents.repair(b, cur,

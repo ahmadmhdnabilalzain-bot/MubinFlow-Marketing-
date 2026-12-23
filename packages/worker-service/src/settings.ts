@@ -56,12 +56,12 @@ const whole = (v: unknown): v is number =>
 
 /** One client's own rules the service reads: how long silence waits, and
  * the zone of its clock. The application writes them; the default is
- * the day and the Gulf. */
+ * two days and the Gulf. */
 export type ClientRules = {
   silenceHours: number | "never";
   timeZone: string;
 };
 
 export const CLIENT_RULES_DEFAULT: Readonly<ClientRules> = {
-  silenceHours: 24, timeZone: "Asia/Dubai",
+  silenceHours: 48, timeZone: "Asia/Dubai",
 };

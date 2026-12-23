@@ -16,6 +16,10 @@ import { isScreenFault } from './screen-gates.mjs';
 import { toldHome } from './story/styles.mjs';
 import { designPass } from './look.mjs';
 
+/** What a stop for a held review says. */
+export const HELD = 'review held (4ts): the drafts made so far are kept '
+  + 'and not paid for again';
+
 /** Every gate on every page: Map file -> faults. */
 async function gateAll(ctx, plan, d) {
   const files = targets(plan).map((t) => t.file);
@@ -67,7 +71,8 @@ async function repair(state, plan, faults, round, c, deps) {
     const r = await seatDesign({ unit: 'system', task, files: c.board,
       check: systemFaults }, deps);
     state.cost += r.cost;
-    if (!r.faults.length) state.ctx.systemCss = r.json.css ?? '';
+    state.held = r.held;
+    if (!r.held && !r.faults.length) state.ctx.systemCss = r.json.css ?? '';
     return;
   }
   for (const page of bad) {
@@ -86,6 +91,8 @@ async function repair(state, plan, faults, round, c, deps) {
     const r = await seatDesign({ unit: `page-${page.key}`, task,
       check: (j) => planFaults(j, page, c.screenIds, c.filed) }, deps);
     state.cost += r.cost;
+    state.held = r.held;
+    if (r.held) return;
     if (!r.faults.length) state.ctx.plans[page.key] = r.json;
   }
 }
@@ -151,6 +158,8 @@ export async function gateRounds(state, plan, c, d, deps) {
     if (ours.length) return { ok: false, code: 'failed', cost: state.cost,
       faults: [...ours, 'our own page code is at fault: no seat was asked'] };
     await repair(state, plan, faults, round, c, deps);
+    if (state.held) return { ok: false, code: 'not-connected', held: true,
+      cost: state.cost, faults: [HELD] };
   }
   const listed = [...faults].flatMap(([f, l]) => l.map((x) => `${f}: ${x}`));
   // a plain design standing in for a refused one never reaches the client

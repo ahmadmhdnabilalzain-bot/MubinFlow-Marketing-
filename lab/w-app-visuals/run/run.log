@@ -1,0 +1,42 @@
+order <copy>/jobs/mubinflow-app-look/order.json
+call app-directions-brief (graphic-designer)
+call app-directions-a (graphic-designer)
+direction a: 0 check faults
+call app-directions-b (graphic-designer)
+direction b: 0 check faults
+call app-directions-c (graphic-designer)
+direction c: 0 check faults
+call app-directions-review-1 (creative-director)
+page: <copy>/jobs/mubinflow-app-look/page/index.html
+seat calls 5, USD 0.00; the order stands at app-pick
+call app-system (graphic-designer)
+call app-screens-shell (graphic-designer)
+call app-screens-entry (graphic-designer)
+call app-screens-chat (graphic-designer)
+call app-screens-review (graphic-designer)
+call app-screens-money (graphic-designer)
+call app-screens-work (graphic-designer)
+call app-screens-numbers (graphic-designer)
+call app-screens-states (graphic-designer)
+call app-screens-work (graphic-designer)
+call app-judging-shell-1 (creative-director)
+call app-judging-entry-1 (creative-director)
+call app-judging-chat-1 (creative-director)
+call app-judging-review-1 (creative-director)
+call app-judging-money-1 (creative-director)
+call app-judging-work-1 (creative-director)
+call app-judging-numbers-1 (creative-director)
+call app-judging-states-1 (creative-director)
+page: <copy>/jobs/mubinflow-app-look/page/index.html
+seat calls 8, USD 0.00; the order stands at app-yes
+applied apps/web/src/styles/app-look/00-system.css
+applied apps/web/src/styles/app-look/01-shell.css
+applied apps/web/src/styles/app-look/02-entry.css
+applied apps/web/src/styles/app-look/03-chat.css
+applied apps/web/src/styles/app-look/04-review.css
+applied apps/web/src/styles/app-look/05-money.css
+applied apps/web/src/styles/app-look/06-work.css
+applied apps/web/src/styles/app-look/07-numbers.css
+applied apps/web/src/styles/app-look/08-states.css
+applied apps/web/src/app/globals.css
+DONE

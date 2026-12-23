@@ -14,12 +14,14 @@ import { checkRanges, sources, type EngineTag, type Refused,
 import type { FinishingEngine } from "../../edit/src/finishing";
 import type { Timeline } from "../../edit/src/timeline";
 import type { Gateway, Http } from "./gateway";
-import { claim, jobKey, paidJobsDir, type Claim }
+import { claim, inProgress, paidJobsDir, type Claim }
   from "../../../tools/lib/paid-jobs.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import { KIND, reapPods } from "./open-pods";
+import { cleared, collect, refuse, waitFor, workKey, type Ctx, type Done }
+  from "./collect";
 import { again, fetchResults, finish, type Ran } from "./results";
-import { costOf, MAX_POD_MINUTES, PodMayRun, startPod, terminatePod,
+import { costOf, PodMayRun, startPod, terminatePod,
   type Gpu }
   from "./runpod";
 import { POD, stageFiles, stageManifest, unstage,
@@ -34,10 +36,9 @@ export type RemoteOptions = { gateway: Gateway; image?: string;
   sleep?: (ms: number) => Promise<void>; jobId?: () => string;
   /** Where open pods are recorded. With the platform's fetch it is the
    * home folder; a caller with its own `http` names it, or none. */
-  jobs?: string; requestMs?: number };
-
-const refuse = (message: string): Refused => ({ ok: false,
-  refusals: [{ where: "blender-remote", message }] });
+  jobs?: string; requestMs?: number;
+  /** Whose edit it is: one client never collects another's. */
+  client?: string };
 
 export function remoteBlenderEngine(o: RemoteOptions): FinishingEngine {
   const info = { id: "blender-vse-remote", tier: "professional" as const,
@@ -78,55 +79,21 @@ async function render(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   return finish(t, ro, ran, { draft, stills, info });
 }
 
-type Ctx = Exclude<Awaited<ReturnType<typeof sources>>, Refused>;
-
 async function onPod(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   ctx: Ctx, x: { draft: boolean; stills: number[] }):
   Promise<Ran | Refused> {
   const gw = o.gateway;
   const jobs = o.jobs ?? (o.http ? undefined : paidJobsDir());
   await reapPods({ ...o, jobs });
-  const key = jobs ? workKey(t, o, ctx, x) : "";
-  let work = claim(jobs, key);
-  // the same edit running twice at once: the second pod is recorded too
-  if (jobs && !work.held) work = claim(jobs, `${key}-${randomUUID()}`);
+  const work = claim(jobs, jobs ? workKey(t, o, ctx, x) : "");
+  if (work.busy) return refuse(inProgress("this edit's render"));
   try {
-    const had = await collect(o, ro, work, x.stills);
+    const had = await collect(o, ro, { ...o, jobs }, work, x.stills);
     if (had) return had;
     return await buy(t, ro, o, ctx, x, work);
   } finally {
     work.done();
   }
-}
-
-/** The same edit of the same media is the same paid work. */
-function workKey(t: Timeline, o: RemoteOptions, ctx: Ctx,
-  x: { draft: boolean; stills: number[] }): string {
-  const sums = [...ctx.files.values()].map((f) => createHash("sha256")
-    .update(fs.readFileSync(f)).digest("hex"));
-  return jobKey(KIND, t, x, o.export ?? null, o.layers ?? null, sums);
-}
-
-/** A result already paid for and not yet fetched, or null. */
-async function collect(o: RemoteOptions, ro: RenderOptions, work: Claim,
-  stills: number[]): Promise<Ran | Refused | null> {
-  const rec = work.rec;
-  if (!rec?.id) return null;
-  const got = await o.gateway.get(`jobs/${rec.id}/out/status.json`);
-  const st = got ? JSON.parse(new TextDecoder().decode(got)) : null;
-  if (!st?.ok) { work.drop(); return null; }
-  let ran: Ran;
-  try {
-    ran = await again(o, () => fetchResults(o.gateway, ro, rec.id!, stills,
-      { ...rec.remote, collected: true }));
-  } catch (e) {
-    // a result that is not there cannot be collected, ever
-    if (/is missing/.test((e as Error).message)) work.drop();
-    throw e;
-  }
-  work.drop();
-  const media = rec.media as Media;
-  return cleared(o.gateway, media, { ran, running: false, collected: true });
 }
 
 /** Stages the media and pays for one pod. */
@@ -137,8 +104,10 @@ async function buy(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   const id = (o.jobId ?? randomUUID)();
   const media: Media = { in: [], out: [] };
   let done: Done;
+  // each note adds to the ones before
+  const said: Record<string, unknown> = {};
   const note = (more: object) => work.put({ kind: KIND, id,
-    name: `mf-${id}`, media, ...more });
+    name: `mf-${id}`, media, ...Object.assign(said, more) });
   // recorded from the first upload on, and again as it goes
   media.save = () => note({});
   try {
@@ -148,6 +117,7 @@ async function buy(t: Timeline, ro: RenderOptions, o: RemoteOptions,
       work.drop();
       return url;
     }
+    note({ startedAt: (o.now ?? Date.now)() });
     done = await runPod(o, ro, id, url, x.stills, note);
   } catch (e) {
     // a pod that may be running still reads its inputs
@@ -155,27 +125,14 @@ async function buy(t: Timeline, ro: RenderOptions, o: RemoteOptions,
       await unstage(gw, media.in);
       if (!await gw.get(`jobs/${id}/out/status.json`).catch(() => true)) {
         work.drop();
-      }
+      } else note({ ended: true });
     } else note({ orphan: true });
     throw e;
   }
   if (done.running) note({ orphan: true });
   else if (done.collected) work.drop();
+  else note({ ended: true });
   return cleared(gw, media, done);
-}
-
-/** What a pod run gave, and what it leaves open. */
-type Done = { ran: Ran | Refused; running: boolean; collected: boolean };
-
-/** Removes the job's media. A result not yet collected is kept: it is
- * paid for. So is everything a pod that did not end may still use. */
-async function cleared(gw: Gateway, media: Media, d: Done):
-  Promise<Ran | Refused> {
-  if (d.running) return d.ran;
-  const left = await unstage(gw, [...media.in,
-    ...(d.collected ? media.out : [])]);
-  if (!left || !d.ran.ok) return d.ran;
-  return { ...d.ran, remote: { ...d.ran.remote, leftStaged: left } };
 }
 
 /** Uploads the media and the job; the manifest's address. */
@@ -257,18 +214,5 @@ async function end(o: RemoteOptions, id: string): Promise<string | null> {
       + `hand (${e instanceof Error ? e.message : String(e)})`;
     console.error(said);
     return said;
-  }
-}
-
-async function waitFor(o: RemoteOptions, key: string, t0: number):
-  Promise<{ ok: boolean; error?: string }> {
-  const now = o.now ?? Date.now;
-  const sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
-  const limit = (o.maxMinutes ?? MAX_POD_MINUTES - 5) * 60000;
-  for (;;) {
-    const got = await again(o, () => o.gateway.get(key));
-    if (got) return JSON.parse(new TextDecoder().decode(got));
-    if (now() - t0 > limit) return { ok: false, error: "time limit" };
-    await sleep(o.pollMs ?? 5000);
   }
 }

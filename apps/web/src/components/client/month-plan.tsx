@@ -57,7 +57,9 @@ export function MonthPlan({ month, order, l, at, approve, edit, said }: {
   const plan = month.pieces.filter((p) => !p.shownAt).sort((a, b) =>
     (a.publishAt ?? a.day).localeCompare(b.publishAt ?? b.day));
   if (plan.length === 0) return null;
-  const by = month.scripts && new Intl.DateTimeFormat(l === "ar"
+  // only where silence may approve a script is a closing time stated
+  const by = typeof month.answerHours === "number" && month.scripts
+    && new Intl.DateTimeFormat(l === "ar"
     ? "ar-AE-u-nu-latn" : "en-GB", { timeZone: "Asia/Dubai",
     weekday: "long", day: "numeric", month: "short", hour: "2-digit",
     minute: "2-digit", hour12: false }).format(

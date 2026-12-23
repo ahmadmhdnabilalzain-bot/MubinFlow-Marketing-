@@ -1,6 +1,7 @@
 // Word focus: one word stays sharp while the rest blur, moving through
 // the sentence in order. Reduced motion keeps every word sharp and only
 // underlines the active one, so nothing blurs or cycles.
+import { held } from "../../held";
 import { splitSafe } from "../../scroll/split";
 import { reduced } from "./marks";
 
@@ -44,7 +45,8 @@ export function trueFocus(el: HTMLElement,
     timer = undefined;
   };
   if (o.auto !== false && !calm && words.length > 1) {
-    timer = setInterval(() => setActive(at + 1), o.interval ?? 900);
+    timer = setInterval(() => { if (!held()) setActive(at + 1); },
+      o.interval ?? 900);
   }
   return { words, active: () => at, setActive, stop,
     revert: () => { stop(); s.revert(); } };

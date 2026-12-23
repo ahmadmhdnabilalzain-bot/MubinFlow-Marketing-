@@ -105,8 +105,7 @@ export async function studyByStep(w: World, client: string,
 
 const wrote = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
-  // no time or figure: the order has none on file, so none is claimed
-  caption: { en: "Fresh bread, ready each morning.",
+  caption: { en: "Fresh bread from our oven.",
     ar: "خبز طازج كل صباح" },
   // the writer is told to add them (4wm); the order refuses a piece
   // without them

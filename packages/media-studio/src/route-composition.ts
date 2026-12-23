@@ -1,6 +1,7 @@
 // The composition route: the studio's own components. The studio
 // renders a whole film from a composition file; stills and a draft are
 // taken from that film, so nothing here changes what the studio makes.
+import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -68,7 +69,8 @@ function refusal(source: string, file: string, i: RouteInput) {
 /** Cuts a half-size, 30-frame copy: the draft. */
 async function halve(final: string, out: string) {
   await ff("ffmpeg", ["-v", "error", "-y", "-i", final, "-vf",
-    "scale=trunc(iw/4)*2:trunc(ih/4)*2,fps=30", "-c:v", "libx264", "-crf",
+    chain("scale=trunc(iw/4)*2:trunc(ih/4)*2,fps=30", END_709), "-c:v",
+      "libx264", "-crf",
     "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "copy",
     out]);
 }

@@ -128,6 +128,9 @@ export type CallContext = {
   /** Where jobs still open at a provider are recorded
    * (tools/lib/paid-jobs.mjs); none without it. */
   jobs?: string;
+  /** Which piece of work this call is; a wanted second take of the same
+   * words has another. */
+  work?: string;
   /** The id of the pool-carrying plan call that wrote the prompt of this
    * render; a render with none is refused (LEDGER 4tz). */
   planId?: string;
@@ -157,6 +160,8 @@ export type MadeImage = { bytes: Uint8Array; mime: string;
 
 /** What a provider made, before it is stored. */
 export type Made = {
+  /** Called once the files are stored (see queue-film.ts). */
+  stored?: () => void;
   bytes: Uint8Array; extension: string; model: string;
   /** Every picture, in the provider's order, when a call made more
    * than one (layer 0 first for a layer split). `bytes` is the first. */

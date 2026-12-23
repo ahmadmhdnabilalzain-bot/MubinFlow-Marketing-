@@ -55,7 +55,7 @@ const queueKey = (c: Ctx, p: PieceState) =>
   `${c.client}/${c.order}/${p.id}/held`;
 
 /** The client is told once; the agency's queue holds the reasons. */
-async function tellHold(c: Ctx, p: PieceState) {
+export async function tellHold(c: Ctx, p: PieceState) {
   await tell(c, `${p.id}/hold`, "stage", socialLine("hold", slots(p)));
   // one missed picture is asked for again before anyone is troubled
   if (p.noFile && (p.misses ?? 1) < 2) return;
@@ -113,7 +113,7 @@ export async function carry(c: Ctx, p: PieceState) {
     keepStory(c.rec, p);
     // the month is shown whole (4wm); a piece passing after that is
     // shown by itself
-    if (c.rec.making?.shownAt) await show(c, p, "preview");
+    if (c.rec.making?.shownAt) await show(c, p);
     await save(c);
   } else if (p.check === "returned") await tellHold(c, p);
 }
@@ -150,7 +150,7 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
     if (best) c.rec.best = best;
     // words read first have no window: silence never approves them
     if (!f.wordsFirst && scripted(set).length > 0) c.rec.scripts = {
-      ...scriptWindow(c.at) };
+      ...scriptWindow(c.at, c.hours) };
     const cal = c.rec.firstDay ? calendarize(c, set) : [];
     c.rec.pieces = set.map((m, i): PieceState => ({ ...m,
       ...(cal[i] ? { day: cal[i].day, time: cal[i].time,
@@ -221,7 +221,7 @@ export async function releaseHeld(c: Ctx) {
     else {
       Object.assign(p, a.piece ?? {}, { check: "passed" });
       keepStory(c.rec, p);
-      if (c.rec.making?.shownAt) await show(c, p, "preview");
+      if (c.rec.making?.shownAt) await show(c, p);
       const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));
       if (q) await c.e.records.put(QUEUE, queueKey(c, p), { ...q,
         status: "released", releasedAt: c.at });

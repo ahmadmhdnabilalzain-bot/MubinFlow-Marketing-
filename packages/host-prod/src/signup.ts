@@ -45,6 +45,11 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier, texts, now, studyFee, prices,
     briefConfirmed: storeBriefConfirmed(h.ports.store),
+    planned: async (c) => {
+      const l = await h.ports.store.list(c, "period-budget");
+      return l.ok ? l.records.map((r) => r.record).sort((a, b) =>
+        b.enteredAt.localeCompare(a.enteredAt))[0]?.period : undefined;
+    },
     ...adsFormGate(h),
     paymentsOn: o.paymentsOn ?? (() => paymentsOn()),
     onPaid: (order) => onPaid(order),

@@ -105,11 +105,17 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
       platform: k.platform }, ask);
   const made = await inParallel(one ? ws.slice(0, 1) : ws, PARALLEL,
     async (w0, i) => withActions({ pieceId: `p${(one?.n ?? i) + 1}` },
-      async () => k.wished(c, o, await k.tagged(c, o, await k.designed(c, o,
-      await k.vetted(c, o, await k.fresh(c, o,
-        gateCopy(w0, languagesOf(brief)), `p${(one?.n ?? i) + 1}`)),
-      undefined, `p${(one?.n ?? i) + 1}`,
-      lineOf(one?.n ?? i) ?? '')))));
+      async () => {
+        const id = `p${(one?.n ?? i) + 1}`;
+        const first = await k.fresh(c, o,
+          gateCopy(w0, languagesOf(brief)), id);
+        const done = await k.wished(c, o, await k.tagged(c, o,
+          await k.designed(c, o, await k.vetted(c, o, first, true),
+            undefined, id, lineOf(one?.n ?? i) ?? '')));
+        // a later step's writer must not lose why it is unfit
+        const unfit = [...first.unfit ?? [], ...done.unfit ?? []];
+        return unfit.length ? { ...done, unfit } : done;
+      }));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
   // (one piece alone makes its own, from the same invented person)

@@ -20,7 +20,9 @@ export function vettingDoors(k) {
   } = k;
   // a motion the studio would refuse goes back to the writer with the
   // reasons (twice at most), before any picture or render is made
-  const vetted = async (c, o, w) => {
+  // `soft`: in the month's writing a piece that still fails is marked
+  // unfit, so it is written anew or held alone and the rest go on
+  const vetted = async (c, o, w, soft = false) => {
     let cur = w;
     for (let tries = 0; ; tries++) {
       // a reel or story that carries `adScript` is checked on the script
@@ -34,8 +36,12 @@ export function vettingDoors(k) {
         ...requiredScriptReasons(cur.shape, cur.adScript).map((x) =>
           `script: ${x}`)];
       if (!why.length) return cur;
-      if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
-        + `cannot be made as a video: ${why.join('; ')}`);
+      if (tries === 2) {
+        const said = `the ${cur.kind} for ${cur.day} cannot be made as a `
+          + `video: ${why.join('; ')}`;
+        if (soft) return { ...cur, unfit: [said] };
+        throw new Error(said);
+      }
       cur = await gated(c, o, await door('social-repair', 'copywriter',
         c, o, async () => agents.repair(await briefOf(c, o), cur, why,
           await catFor(c, o))));
@@ -91,8 +97,8 @@ export function vettingDoors(k) {
     for (let tries = 0; wishFaults; tries++) {
       const why = await wishFaults(c, o, cur);
       if (!why.length) return cur;
-      if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
-        + `breaks a standing wish: ${why.join('; ')}`);
+      if (tries === 2) return { ...cur, unfit: [`the ${cur.kind} for ${
+        cur.day} breaks a standing wish: ${why.join('; ')}`] };
       cur = await gated(c, o, await door('social-repair', 'copywriter',
         c, o, async () => agents.repair(await briefOf(c, o), cur, why,
           await catFor(c, o))));

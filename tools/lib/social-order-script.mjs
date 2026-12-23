@@ -258,7 +258,7 @@ export function scriptSeams(k) {
           .map((x) => `script: ${x}`), ...scriptFaults(text, w),
         ...(typed ? typedFaults(text, w) : [])];
         if (why.length) return { ok: false, reasons: why };
-        await k.keep(c, o, p.id, w);
+        await k.keep(c, o, p.id, w, { typed: true });
         // nothing of ours may rewrite it on the way to being kept
         const lost = typed ? typedFaults(text, w) : [];
         if (lost.length) {

@@ -63,7 +63,9 @@ export function routesTask(brief, set = 1, earlier = [], sector) {
     + 'JSON: {"routes":[{"name":"","idea":"","story":"","mark":"id",'
     + '"font":"","layout":"","palette":{"ground":"#hex","ink":"#hex",'
     + '"primary":"#hex","secondary":"#hex","accent":"#hex"},'
-    + '"headline":{"en":"","ar":""}}]}. English and formal Arabic.';
+    + '"spec":{"#hex":{"pantone":"PANTONE ... C"}},'
+    + '"headline":{"en":"","ar":""}}]}. English and formal Arabic. In '
+    + '"spec" name the Pantone reference of the primary and the ink.';
 }
 
 export function parseRoutes(text) {

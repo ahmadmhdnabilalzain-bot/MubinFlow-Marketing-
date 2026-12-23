@@ -5,6 +5,7 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
+import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
 import {
   MARKETING_ROUNDS_TEXT, marketingClientBoth, marketingRoundLine,
@@ -121,6 +122,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
    * request is recorded here and nowhere else in the chat. */
   async function reply(client: string, job: string, words: string,
     by: { kind: "client"; id: string }): Promise<Answer> {
+    const card = marketingCardRefusal(words);
+    if (card) return card;
     const at = await stamp();
     const said = at ? marketingWordTurns("client" as const, words, at) : [];
     if (!at || said.length === 0) {

@@ -1,9 +1,8 @@
 // The last door before a client (LEDGER 4zd): a figure or a rank nothing
-// on file proves, and a thing the client refused, never pass. Nothing
-// stops and nobody is waited for: the offending sentence is taken out;
-// where that leaves no piece, a plain one is written from filed facts
-// only and checked by the same code. A video is never made a post: it
-// is held for our team instead.
+// on file proves, and a thing the client refused, never pass. The
+// offending sentence is taken out; where that leaves no piece, the piece
+// is `held`, and its writer is asked for a new one (social-order-fresh).
+// Code writes no words of its own.
 import { textClaims, withoutSentences } from './social-claims.mjs';
 import { claimFaults } from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
@@ -28,35 +27,6 @@ function cut(w, brief, { things }) {
     .filter((x) => !refused(String(x?.thing))) } };
 }
 
-const ASK = { en: 'Message us to ask.', ar: 'راسلنا للاستفسار.' };
-const PICTURES = ['A calm plain ground in soft daylight, no people, no '
-  + 'objects', 'A plain single colour', ''];
-
-// only the trade name, one filed line of the offer and an invitation
-function plain(w, brief, opts) {
-  const passes = (s) => s && !hardFaults({ caption: { en: s } }, brief,
-    opts).length;
-  const line = [brief.offer, brief.sector].map((x) => String(x ?? '')
-    .split(';')[0].trim()).find(passes) ?? '';
-  const name = String(brief.business ?? '');
-  const copy = Object.fromEntries(opts.langs.map((l) => [l, {
-    headline: name, ...(l === 'en' && line ? { body: line } : {}),
-    cta: ASK[l] }]));
-  const caption = Object.fromEntries(opts.langs.map((l) => [l,
-    [`${name}.`, l === 'en' && line ? `${line}.` : '', ASK[l]]
-      .filter(Boolean).join(' ')]));
-  const picture = PICTURES.find((s) => !hardFaults({ picture: s }, brief,
-    opts).length) ?? '';
-  // what is no word of the piece stays: its day, its hashtags
-  const { film, motion, adScript, script, hook, ...rest } = w;
-  const tags = rest.hashtags?.filter((t) => !hardFaults({ caption: {
-    en: t } }, brief, opts).length);
-  return { ...rest, seat: 'code', unproven: w, kind: 'post', picture, caption,
-    design: { copy },
-    ...(tags ? { hashtags: tags } : {}),
-    ...(w.campaign ? { campaign: { ...w.campaign, things: [] } } : {}) };
-}
-
 // a line of the video that the cut left with nothing
 const emptied = (a, b) => (typeof a === 'string'
   ? a.trim() !== '' && !b?.trim()
@@ -64,19 +34,17 @@ const emptied = (a, b) => (typeof a === 'string'
 const VIDEO = ['reel', 'story'];
 const video = (w) => [w.motion, w.film, w.adScript];
 
-/** `{ w, way, faults }`: the piece a client may be shown. A video that
- * cannot lose the words is `held`: never turned into a plain post. */
+/** `{ w, way, faults }`: the piece a client may be shown, or `held`
+ * where it cannot lose the words and stay whole. */
 export function safe(w, brief, { things = [], passed = [],
   langs = ['en'] } = {}) {
   const opts = { things, passed, langs };
   const faults = hardFaults(w, brief, opts);
   if (!faults.length) return { w, way: 'as written', faults };
   const trimmed = cut(w, brief, opts);
-  const isVideo = VIDEO.includes(w.kind);
   if (whole(trimmed, langs) && !hardFaults(trimmed, brief, opts).length
-    && !(isVideo && emptied(video(w), video(trimmed)))) {
+    && !(VIDEO.includes(w.kind) && emptied(video(w), video(trimmed)))) {
     return { w: trimmed, way: 'sentences removed', faults };
   }
-  if (isVideo) return { w, way: 'held', faults };
-  return { w: plain(w, brief, opts), way: 'plain from filed facts', faults };
+  return { w, way: 'held', faults };
 }

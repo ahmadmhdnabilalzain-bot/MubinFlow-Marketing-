@@ -23,6 +23,9 @@ export type MarketingFilmAsk = {
 export type MarketingFilmMade = {
   video: Uint8Array; frames: Uint8Array[]; renderer: string;
   gpu: boolean; seconds: number;
+  /** Call once the film is stored: until then a run that dies collects
+   * the same render again instead of buying it. */
+  stored?: () => void;
 };
 
 /** The film port. */

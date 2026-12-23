@@ -56,7 +56,8 @@ describe("the help widget is on every client page", () => {
       "../src/components/client/help-widget");
     const labels = { open: "Need help?", title: "Help", stuck: "I'm stuck",
       complaint: "Raise a complaint", words: "Words", send: "Send",
-      sent: "Sent", assisted: "More", failed: "No", lang: "en" as const };
+      sent: "Sent", assisted: "More", failed: "No", card: "Card",
+      lang: "en" as const };
     const { prelude } = await prerender(HelpWidget({ labels }));
     const html = await new Response(prelude).text();
     expect(html).toContain('data-testid="help-stuck"');

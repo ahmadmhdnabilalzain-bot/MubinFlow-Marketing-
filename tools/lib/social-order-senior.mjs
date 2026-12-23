@@ -1,5 +1,6 @@
 // The senior seat's reading of a finished piece, and the writer's answer
 // to what it returns, by the approval matrix.
+import { HeldPiece } from './social-held.mjs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { receiptFaults } from './social-receipt.mjs';
@@ -94,7 +95,11 @@ export function seniorSeam(k) {
           cur = was;
           return;
         }
-        await keep(c, o, p.id, cur);
+        try { await keep(c, o, p.id, cur); } catch (e) {
+          if (!(e instanceof HeldPiece)) throw e;
+          [reasons, cur] = [e.reasons, was];
+          return;
+        }
         now = await redesign(c, o, p.id, cur, was, now);
         if (isFilm(cur) && !sameMotion(cur, was)) {
           // a render the studio refuses goes back to the writer, as in

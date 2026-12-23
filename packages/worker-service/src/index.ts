@@ -130,8 +130,11 @@ export { adsListenJobs, type ListenDeps } from "./ads-listen";
 export { adsCommerceJobs, type CommerceDeps } from "./ads-commerce";
 export {
   adsCrisisJobs, CRISIS as ADS_CRISIS, guardReplies, guardSpend,
+  type CrisisState,
   type CrisisDeps, type CrisisLift,
 } from "./ads-crisis";
+export { CAUSE_DAYS, liveCauses, type CrisisCause }
+  from "./ads-crisis-cause";
 export {
   adviceFor, preflightMaker, type PanelRead, type PreflightAdvice,
 } from "./ads-preflight";
@@ -172,3 +175,5 @@ export type { AdsStep } from "./ads-core";
 export {
   storeApprovedPosts, type ApprovedPost,
 } from "./approved-posts";
+export { BASELINE_DAYS, crisisBaseline, recordedNegative }
+  from "./ads-crisis-signals";

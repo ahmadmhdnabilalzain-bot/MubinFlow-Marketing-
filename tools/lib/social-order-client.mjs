@@ -1,6 +1,7 @@
 // What a client's word, or a person of our team, does to a kept piece:
 // repaired, reworded, directed, changed, drawn again and delivered.
 import { doorsOf, personOf } from './social-scenes.mjs';
+import { HeldPiece, setAside } from './social-held.mjs';
 import { refuseSet } from './social-refused-sets.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,7 +53,11 @@ export function clientSeams(k) {
       // why it came back reaches the designer too
       if (lay && usesLayout(w)) w.design = { ...w.design,
         notes: designerNotes(reasons, p.request) };
-      await keep(c, o, p.id, w);
+      try { await keep(c, o, p.id, w); } catch (e) {
+        if (!(e instanceof HeldPiece)) throw e;
+        // the kept words stand; the senior seat holds the piece alone
+        return p;
+      }
       // a render the studio refuses goes back to the writer (madeFilm)
       const made = isFilm(w) && !sameMotion(w, old)
         ? await madeFilm(c, o, p.id, w) : { w, film: p.film };
@@ -116,7 +121,10 @@ export function clientSeams(k) {
       if (lay && !resumed && DESIGNED.has(w.kind) && w.design) w.design = {
         ...w.design, notes: designerNotes([], request) };
       if (DESIGNED.has(w.kind)) w.answers = roundOf({ ...p, request });
-      await keep(c, o, p.id, w);
+      try { await keep(c, o, p.id, w); } catch (e) {
+        if (!(e instanceof HeldPiece)) throw e;
+        return { ...p, ...setAside(dir(c, o), e) };
+      }
       // new words or scenes: the client approves them before any render
       const read = isFilm(w) || (await briefOf(c, o)).wordsFirst;
       if (read && scriptOf(w).en !== scriptOf(old).en) {
