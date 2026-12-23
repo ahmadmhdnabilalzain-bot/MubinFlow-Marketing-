@@ -31,6 +31,7 @@ export const MARKETING_LESSON_BLOCK_CHARS = 1000;
 const QUOTED = new RegExp([
   '"([^"]*)"',
   "“([^”]*)”",
+  "«([^»]*)»",
   "(?<![\\p{L}\\p{N}])['‘]"
     + "((?:[^'‘’]|(?<=\\p{L})['’](?=\\p{L})){20,})"
     + "['’](?![\\p{L}\\p{N}])",
@@ -41,7 +42,8 @@ const QUOTED = new RegExp([
 export function marketingLongestQuote(s: string): number {
   let most = 0;
   for (const m of s.matchAll(QUOTED)) {
-    most = Math.max(most, (m[1] ?? m[2] ?? m[3] ?? "").length);
+    const quoted = m.slice(1).find((g) => g !== undefined) ?? "";
+    most = Math.max(most, quoted.length);
   }
   return most;
 }

@@ -9,6 +9,7 @@ client document: أنجزه وكلاء الذكاء الاصطناعي -> refuse
 lesson rule: accepted
 own page with bad escape: true
 research with 41 findings: kept
+numbers in an Arabic list: 1 2 3
 
-Suites passed: contract 3873, engine 2829, marketing 3018.
+Suites passed: contract 3878, engine 2829, marketing 3018.
 tsc --noEmit (contract) and tools/check-lines.mjs passed.

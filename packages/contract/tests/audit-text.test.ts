@@ -1,5 +1,6 @@
 // What a text rule reads in English and in Arabic.
 import { describe, expect, it } from "vitest";
+import { marketingCdNumbers } from "../src/marketing-cd-count";
 import { marketingClientWordIn } from "../src/marketing-hidden-names";
 import {
   MarketingLessonRule, marketingLongestQuote,
@@ -40,5 +41,24 @@ describe("Arabic words for agents", () => {
     "عدد الوكلاء الذين عملوا: خمسة",
   ])("never says how the work was made: %s", (text) => {
     expect(marketingClientWordIn(text)).not.toBe(null);
+  });
+});
+
+describe("numbers in a list are each their own", () => {
+  it.each([
+    ["الأيام ١،٢،٣", ["1", "2", "3"]],
+    ["sizes 2,4,6", ["2", "4", "6"]],
+    ["1,200 عميل و ٥٬٠٠٠ درهم", ["1200", "5000"]],
+    ["AED 1,234,567.50", ["1234567.50"]],
+  ])("reads %s", (text, want) => {
+    expect(marketingCdNumbers(text)).toEqual(want);
+  });
+});
+
+describe("a quotation in Arabic marks", () => {
+  it("is counted like any other", () => {
+    expect(MarketingLessonRule.safeParse(
+      "Do not write «أفضل كعك في المدينة كلها يخبز كل صباح»").success)
+      .toBe(false);
   });
 });
