@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 315128
+   "files": 96,
+   "bytes": 328365
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42548,9 +42548,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "ac329e5fe540759f",
+       "c3d378e3837e6843",
        "taste",
-       14766
+       14834
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42628,6 +42628,13 @@
        "6db4b74616441277",
        "taste",
        3199
+      ],
+      "on-energy.md": [
+       "ON.energy",
+       "units for AI data centres",
+       "d4b2160ba14b496a",
+       "taste",
+       13169
       ],
       "one-grain.md": [
        "One Grain",
