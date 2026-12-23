@@ -134,6 +134,25 @@ export function createBooking(o: Options) {
     catch (e) { return { ok: false, reason: String(e) }; }
   };
 
+  /** Takes the events off; gives the ids that would not go. */
+  const clear = async (ids: string[]) => {
+    const left: string[] = [];
+    for (const id of ids) if (!(await remove(id)).ok) left.push(id);
+    return left;
+  };
+
+  /** Another server changed the booking first: what this one took and
+   * wrote is let go, unless the other one stands on the same. */
+  async function lost(id: string, s: Span, event: string) {
+    const now = await byId(id);
+    if (now?.status === "cancelled" || now?.start !== s.start) {
+      await store.drop(id, s.start);
+    }
+    if (now?.calendarId !== event) await clear([event]);
+    return { ok: false as const, code: now?.status === "cancelled"
+      ? "cancelled" as const : "clash" as const };
+  }
+
   const slots = async (from: number, to: number) => {
     const busy = await o.calendar.busy(from, to);
     return freeSlots(from, to, [...busy, ...await ours()], now(), rules);
@@ -159,10 +178,10 @@ export function createBooking(o: Options) {
     }
     const w = await write(b);
     if (!w.ok) return held(b, "book", w.reason);
-    b.status = "confirmed"; b.calendarId = w.id;
-    await store.put(b);
-    return { ok: true, booking: b, links: links(b),
-      message: message("confirmed", b, links(b)) };
+    const done: Booking = { ...b, status: "confirmed", calendarId: w.id };
+    if (!await store.swap(done, b)) return lost(b.id, s, w.id);
+    return { ok: true, booking: done, links: links(done),
+      message: message("confirmed", done, links(done)) };
   });
 
   const change = (token: string, start: number) => serial(
@@ -177,33 +196,48 @@ export function createBooking(o: Options) {
       if (!await take(b.id, s)) return { ok: false, code: "clash" };
       const w = await write(next);
       if (!w.ok) { // old time stays
-        await store.keep(b.id, b);
+        if (s.start !== b.start) await store.drop(b.id, s.start);
         return held(b, "change", w.reason);
       }
-      if (b.calendarId && b.calendarId !== w.id) await remove(b.calendarId);
-      Object.assign(b, s, { status: "confirmed", calendarId: w.id });
-      await store.put(b);
-      await store.keep(b.id, s);
-      return { ok: true, booking: b, links: links(b),
-        message: message("changed", b, links(b)) };
+      const old = [...b.stale ?? [], ...b.calendarId ? [b.calendarId] : []]
+        .filter((id) => id !== w.id);
+      const moved: Booking = { ...next, status: "confirmed",
+        calendarId: w.id, stale: old };
+      if (!await store.swap(moved, b)) return lost(b.id, s, w.id);
+      if (s.start !== b.start) await store.drop(b.id, b.start);
+      const left = await clear(old);
+      await store.swap({ ...moved, stale: left }, moved);
+      return { ok: true, booking: moved, links: links(moved),
+        message: message("changed", moved, links(moved)) };
     });
 
+  /** Every event the calendar may hold for the booking. */
+  const eventsOf = async (b: Booking) => [...new Set([
+    ...(await o.calendar.busy(b.start, b.end))
+      .filter((t) => t.ref === b.id && t.id !== undefined)
+      .map((t) => t.id!),
+    ...b.calendarId ? [b.calendarId] : [], ...b.stale ?? [],
+  ])];
+
   const cancel = (token: string) => serial(async (): Promise<Result> => {
-    const b = await byToken(token);
-    if (!b) return { ok: false, code: "unknown" };
-    if (b.status === "cancelled") return { ok: false, code: "cancelled" };
-    let event = b.calendarId;
-    try { event ??= await found(b); }
-    catch (e) { return held(b, "cancel", String(e)); }
-    if (event !== undefined) {
-      const r = await remove(event);
-      if (!r.ok) return held(b, "cancel", r.reason ?? "remove failed");
+    for (let tries = 0; tries < 3; tries++) {
+      const b = await byToken(token);
+      if (!b) return { ok: false, code: "unknown" };
+      if (b.status === "cancelled") return { ok: false, code: "cancelled" };
+      let events: string[];
+      try { events = await eventsOf(b); }
+      catch (e) { return held(b, "cancel", String(e)); }
+      for (const id of events) {
+        const r = await remove(id);
+        if (!r.ok) return held(b, "cancel", r.reason ?? "remove failed");
+      }
+      const gone: Booking = { ...b, status: "cancelled", stale: [] };
+      if (!await store.swap(gone, b)) continue;
+      await store.keep(b.id, null);
+      return { ok: true, booking: gone, links: links(gone),
+        message: message("cancelled", gone, null) };
     }
-    b.status = "cancelled";
-    await store.put(b);
-    await store.keep(b.id, null);
-    return { ok: true, booking: b, links: links(b),
-      message: message("cancelled", b, null) };
+    return { ok: false, code: "clash" };
   });
 
   /** Try the calendar write again for a held booking. */
@@ -222,10 +256,10 @@ export function createBooking(o: Options) {
     }
     const w = await write(b);
     if (!w.ok) return held(b, "book", w.reason);
-    b.status = "confirmed"; b.calendarId = w.id;
-    await store.put(b);
-    return { ok: true, booking: b, links: links(b),
-      message: message("confirmed", b, links(b)) };
+    const done: Booking = { ...b, status: "confirmed", calendarId: w.id };
+    if (!await store.swap(done, b)) return lost(b.id, b, w.id);
+    return { ok: true, booking: done, links: links(done),
+      message: message("confirmed", done, links(done)) };
   });
 
   return {

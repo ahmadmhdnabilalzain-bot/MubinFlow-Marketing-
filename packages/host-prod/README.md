@@ -169,3 +169,11 @@ application's sign-up service (`HostDeps.callback`); the trend watch
 and the rivals' study still answer "not connected" (their units are
 not joined); a professional finishing engine needs a machine and a
 licence this build does not hold.
+
+## Booking and shop
+
+`commerce-*.ts`: the public doors at `/site/<client>/` (`book`, `shop`),
+the client's settings (`host_kv`), mail through the outbox, the client's
+list (`/client/commerce` in the app) and the runner step
+`commerce-release`. Live run on a real PostgreSQL:
+`MARKETING_PG_URL=... node --import tsx scripts/commerce-live.ts`.

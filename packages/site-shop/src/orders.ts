@@ -19,6 +19,11 @@ export type OrderStore = {
    * the order as saved. */
   create(order: Order): Promise<Order>;
   all(): Promise<Order[]>;
+  /** One conditional write of an order: `change` is asked again if
+   * another writer came first; null writes nothing. Says what it
+   * wrote, undefined when it wrote nothing. */
+  update(id: string, change: (o: Order) => Order | null):
+    Promise<Order | undefined>;
   /** One conditional write of the stock ledger: `change` is asked
    * again if another writer came first; null writes nothing. Gives
    * the ledger as it then stands. */
@@ -46,6 +51,12 @@ export function memoryStore(): OrderStore {
       return structuredClone(m.get(o.id)!);
     },
     all: async () => [...m.values()].map((o) => structuredClone(o)),
+    update: async (id, change) => {
+      const had = m.get(id);
+      const next = had ? change(structuredClone(had)) : null;
+      if (next) m.set(id, structuredClone(next));
+      return next ? structuredClone(next) : undefined;
+    },
   };
 }
 
@@ -80,6 +91,9 @@ async function openOnce(
 ): Promise<Result<{ url: string }>> {
   const o = await need(store, id);
   if (!o.ok) return o;
+  if (o.value.payment === "on-delivery") {
+    return fail("pay-on-delivery", "this order is paid on delivery");
+  }
   if (o.value.merchantRef !== merchant.accountRef) {
     return fail("not-client-account", "order and merchant do not match");
   }
@@ -100,7 +114,8 @@ async function openOnce(
   return ok({ url: s.value.url });
 }
 
-/** Asks the door whether it was paid; only the door's word counts. */
+/** Asks the door whether it was paid; only the door's word counts.
+ * Money for an order already cancelled goes back. */
 export async function confirmPayment(
   store: OrderStore, door: PayDoor, id: string, now: string,
 ): Promise<Result<Order>> {
@@ -108,17 +123,42 @@ export async function confirmPayment(
   if (!o.ok) return o;
   const order = o.value;
   if (!order.payRef) return fail("not-started", "no payment was opened");
-  if (order.state !== "awaiting-payment") return ok(order);
+  if (order.state !== "awaiting-payment" && order.state !== "cancelled") {
+    return ok(order);
+  }
   let status;
   try { status = await door.status(order.payRef); } catch {
     return fail("door-down", "the payment could not be checked");
   }
   if (status === "unpaid") return ok(order);
-  const next: Order = status === "paid"
-    ? { ...order, state: "paid", paidAt: now }
-    : { ...order, state: "cancelled" };
-  await store.put(next);
-  return ok(next);
+  if (status === "paid") {
+    const paid = await store.update(id, (x) =>
+      x.state === "awaiting-payment"
+        ? { ...x, state: "paid", paidAt: now } : null);
+    if (paid) return ok(paid);
+    return refundLate(store, door, id, now);
+  }
+  await store.update(id, (x) => x.state === "awaiting-payment"
+    ? { ...x, state: "cancelled" } : null);
+  return need(store, id);
+}
+
+/** Only the writer that claims the cancelled order asks the door. A
+ * door that will not refund leaves the order for the client owner. */
+async function refundLate(
+  store: OrderStore, door: PayDoor, id: string, now: string,
+): Promise<Result<Order>> {
+  const claimed = await store.update(id, (x) => x.state === "cancelled"
+    ? { ...x, state: "refund-requested", paidAt: now } : null);
+  if (!claimed) return need(store, id);
+  let done = false;
+  try {
+    done = await door.refund(claimed.payRef!, claimed.totalFils);
+  } catch { done = false; }
+  if (!done) return ok(claimed);
+  await store.update(id, (x) => x.state === "refund-requested"
+    ? { ...x, state: "refunded" } : null);
+  return need(store, id);
 }
 
 /** Puts the stock back when an order is cancelled before payment;
@@ -128,9 +168,8 @@ Promise<void> {
   const order = await store.get(id);
   if (order?.state !== "cancelled") return;
   await store.ledger((l) => unreserved(l, id));
-  if (!order.stockReleased) {
-    await store.put({ ...order, stockReleased: true });
-  }
+  await store.update(id, (x) => x.state === "cancelled" && !x.stockReleased
+    ? { ...x, stockReleased: true } : null);
 }
 
 /** The client marks the goods delivered; refunds count from here. */
@@ -139,11 +178,15 @@ export async function markDelivered(
 ): Promise<Result<Order>> {
   const o = await need(store, id);
   if (!o.ok) return o;
-  if (o.value.state !== "paid") {
-    return fail("not-paid", `order is ${o.value.state}`);
-  }
-  const next: Order = { ...o.value, state: "fulfilled", deliveredAt: now };
-  await store.put(next);
+  const next = await store.update(id, (x) => {
+    const cash = x.payment === "on-delivery";
+    if (x.state !== "paid" && !(cash && x.state === "awaiting-payment")) {
+      return null;
+    }
+    return { ...x, state: "fulfilled", deliveredAt: now,
+      paidAt: x.paidAt ?? now };
+  });
+  if (!next) return fail("not-paid", `order is ${o.value.state}`);
   await store.ledger((l) => delivered(l, id));
   return ok(next);
 }

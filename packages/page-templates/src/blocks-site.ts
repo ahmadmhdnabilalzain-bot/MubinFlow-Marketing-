@@ -76,13 +76,17 @@ const blog = (c: MarketingBlockCtx): string => {
 
 const shop = (c: MarketingBlockCtx): string => {
   const d = need(c.site?.shop, "products and policy", "site-shop");
+  if (!FormSpec.shape.action.safeParse(d.action).success) {
+    throw new Error("site-shop needs a real address to order at");
+  }
   const w = WORDS[c.lang];
   const cards = d.products.filter((p) => p.stock > 0).map((p) =>
     `<article class="mt-card" data-product="${esc(p.id)}"><h3>${
       esc(p.name[c.lang])}</h3><p class="mt-muted">${
       esc(p.description[c.lang])}</p><strong>${
-      money(p.price.fils, c.lang)}</strong><form method="post" `
-    + `action="/cart/add"><input type="hidden" name="product" value="${
+      money(p.price.fils, c.lang)}</strong><form method="get" `
+    + `action="${esc(d.action)}"><input type="hidden" name="lang" value="${
+      c.lang}"><input type="hidden" name="add" value="${
       esc(p.id)}"><button class="mt-btn pri" type="submit">${w.add}`
     + `</button></form></article>`).join("");
   return section("shop", w.shop,
