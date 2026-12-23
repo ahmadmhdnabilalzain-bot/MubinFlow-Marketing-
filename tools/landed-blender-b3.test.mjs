@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { runScriptTests } from './lib/script-test.mjs';
 
 const PACK = 'skills/blender';
 const DIR = `${PACK}/library/characters`;
@@ -116,8 +117,7 @@ test('5. the script plans cues and writes a bpy job', () => {
   for (const name of ['viseme-keys', 'alignment-cues']) {
     const file = `${PACK}/scripts/${name}.test.mjs`;
     assert.ok(fs.existsSync(file), file);
-    const t = spawnSync('node', ['--test', file], { encoding: 'utf8' });
-    assert.equal(t.status, 0, t.stdout);
+    runScriptTests(file);
   }
 });
 
