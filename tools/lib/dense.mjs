@@ -50,7 +50,8 @@ export function loadStore(root = REPO, spec = SPECS[0]) {
     throw bad('manifest.json is not JSON');
   }
   if (man.model !== spec.model || man.dim !== DIM || !Array.isArray(man.shas)) {
-    throw bad(`built for ${man.model} (${man.dim}), not ${spec.model} (${DIM})`);
+    throw bad(`built for ${man.model} (${man.dim}), not ${spec.model} `
+      + `(${DIM})`);
   }
   const v = path.join(dirOf(root, spec), 'vectors.i8');
   if (!fs.existsSync(v)) throw bad('vectors.i8 is missing');

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Builds (or tops up) the embedding store for every knowledge section:
-// lab/private/embeddings/, one store a model (generated, not committed), keyed by the sha of the
-// text embedded, so only changed sections cost anything. Run it with the
-// pool build; the production image runs it at build time (W-RETRIEVAL).
+// Builds (or tops up) the embedding stores for every knowledge section:
+// lab/private/embeddings/, one store a model (generated, not committed),
+// keyed by the sha of the text embedded, so only changed sections cost
+// anything. Run it with the pool build; the production image runs it at
+// build time (W-RETRIEVAL, W-RECALL).
 import fs from 'node:fs';
 import { Embedder, SPECS, buildStore } from './lib/dense.mjs';
 import { embedText, loadCorpus } from './lib/retrieval-corpus.mjs';
