@@ -13,6 +13,7 @@ import { Area } from "./form";
 import { SearchFix } from "./search-fix";
 import { WordGuard }
   from "./word-guard";
+import { DOT } from "../../lib/format";
 
 type Found = Extract<SearchView, { found: true }>;
 // Arabic needs a roomier line and 14 px at least (the app's standard)
@@ -34,7 +35,7 @@ export async function SearchPreview({ v }: { v: Found }) {
       {t("preparing")}</p> : <ol className="grid gap-3">
       {v.items.map((i) => <li key={i.id}><Card>
         <p className={MUTED}>{t(`section.${i.section}` as never)}
-          {" · "}{t(`level.${i.level}` as never)}</p>
+          {DOT}{t(`level.${i.level}` as never)}</p>
         <p className="mt-1 font-medium leading-relaxed" dir="auto">
           {i.title}</p>
         <p className={`mt-1 ${SM}`} dir="auto">{i.fix}</p>

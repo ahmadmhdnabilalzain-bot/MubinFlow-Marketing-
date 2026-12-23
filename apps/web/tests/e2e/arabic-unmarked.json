@@ -25,6 +25,11 @@
   "NO",
   "Notifications"
  ],
+ "/client/commerce": [
+  "Bookings and orders",
+  "NO",
+  "Notifications"
+ ],
  "/client/connect/[id]": [
   "Instagram",
   "NO",
@@ -86,6 +91,10 @@
   "We keep these for all your work. Remove any line that is not",
   "What we have learnt about how you like things"
  ],
+ "/client/logo/[order]": [
+  "NO",
+  "Notifications"
+ ],
  "/client/messages": [
   "NO",
   "Notifications"
@@ -111,6 +120,12 @@
   "story"
  ],
  "/client/orders": [
+  "NO",
+  "Notifications"
+ ],
+ "/client/piece/[id]": [
+  "Fresh from the oven at seven. Come early, they go fast",
+  "Instagram",
   "NO",
   "Notifications"
  ],
@@ -200,12 +215,6 @@
   "post only after you save its choices"
  ],
  "/client/waiting": [
-  "NO",
-  "Notifications"
- ],
- "/client/piece/[id]": [
-  "Fresh from the oven at seven. Come early, they go fast",
-  "Instagram",
   "NO",
   "Notifications"
  ]

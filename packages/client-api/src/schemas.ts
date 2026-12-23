@@ -27,7 +27,11 @@ export const Home = z.strictObject({
   setup: z.strictObject({ done: z.number().int(),
     of: z.number().int() }),
   targets: z.array(z.strictObject({ key: z.string(),
-    measure: z.string(), standing: z.string() })),
+    measure: z.string(), standing: z.string(),
+    actual: z.number().nullable().optional(),
+    pathLow: z.number().nullable().optional(),
+    pathHigh: z.number().nullable().optional(),
+    since: z.string().optional() })),
 });
 export type Home = z.infer<typeof Home>;
 
@@ -74,7 +78,7 @@ export const Reports = z.strictObject({
   targets: z.array(z.strictObject({ key: z.string(),
     platform: z.string(), measure: z.string(), unit: z.string(),
     standing: Standing, actual: Series, pathLow: Series,
-    pathHigh: Series, reason: z.string(),
+    pathHigh: Series, reason: z.string(), since: z.string().optional(),
     series: z.array(z.strictObject({ day: Day, low: Series,
       high: Series, actual: Series })) })),
   posts: z.array(z.strictObject({ post: z.string(), title: z.string(),

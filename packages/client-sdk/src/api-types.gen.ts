@@ -21,6 +21,10 @@ export interface Responses {
       key: string;
       measure: string;
       standing: string;
+      actual?: number | null;
+      pathLow?: number | null;
+      pathHigh?: number | null;
+      since?: string;
     }>;
   };
   "orders": {
@@ -88,6 +92,7 @@ export interface Responses {
       pathLow: number | null;
       pathHigh: number | null;
       reason: string;
+      since?: string;
       series: Array<{
         day: string;
         low: number | null;

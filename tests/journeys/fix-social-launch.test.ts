@@ -17,6 +17,7 @@ import {
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { writeSocialForm } from "../../packages/host-prod/src/social-form";
 import { runJobs } from "../../packages/worker-service/src";
+import { whyNotShown } from "./why-shown";
 import { Trail } from "./kit";
 import { payAndStart, openAsApp, signUp, world, type World } from "./world";
 import { FORM, briefByChat, useBookBrief } from "./social-wire";
@@ -135,7 +136,8 @@ describe("SOC-L4: a send writes the post record the figures read", () => {
       for (let i = 0; i < 12 && fake.posts.size === 0; i++) {
         await run(24); await w.round();
       }
-      expect(fake.posts.size).toBeGreaterThan(0);
+      expect(fake.posts.size, await whyNotShown(up.rec,
+        `${up.client}/${up.order.id}`)).toBeGreaterThan(0);
       const l = await w.h.ports.store.list(up.client, "post");
       const posts = l.ok ? l.records.map((r) => r.record) : [];
       expect(posts).toHaveLength(fake.posts.size);

@@ -88,7 +88,9 @@ function cloud({ balance = 20, free = CARDS, pods = [] } = {}) {
     }
     log.push([q.includes('Terminate') ? 'end' : 'rent', v.i]);
     if (q.includes('Terminate')) return {};
-    if (!free.includes(v.i.gpuTypeId)) throw new Error('none free');
+    if (!free.includes(v.i.gpuTypeId)) {
+      throw new Error('RunPod: There are no longer any instances available');
+    }
     return { podFindAndDeployOnDemand: { id: 'new', costPerHr: 0.9,
       vcpuCount: 16 } };
   };
@@ -111,10 +113,10 @@ test('renting: the card order, our own forgotten machine only', async () => {
     cap: () => {} }), /lane/);
 });
 
-test('renting is refused under two hours of credit', async () => {
-  const c = cloud({ balance: 1.9 });
+test('renting is refused under half an hour of credit', async () => {
+  const c = cloud({ balance: 0.4 });
   await assert.rejects(rent({ lane: 'a', token: 't', gql: c.gql,
-    cap: () => {} }), /credit covers 1\.9 h/);
+    cap: () => {} }), /credit covers 0\.4 h/);
   assert.equal(c.log.length, 0);
 });
 

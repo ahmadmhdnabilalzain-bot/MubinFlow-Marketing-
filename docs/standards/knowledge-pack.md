@@ -36,8 +36,9 @@ A pack is an Agent Skill: the directory `skills/<pack-id>/` with
   third person: what the pack covers and when an agent should load it).
   Write `description: >-` and wrap the text on the lines below it.
 - Every file is Markdown, UTF-8, at most 300 lines (`SKILL.md` at most
-  250; `sources.md` has no limit). Split by job or topic when a file
-  would run longer.
+  250; a website study in `library/websites/` at most 500, because it is
+  opened whole; `sources.md` has no limit). Split by job or topic when
+  a file would run longer.
 - Every line is at most 80 characters: prose, lists, tables and code
   alike. The one exception is a `- url:` line in `sources.md`. When a
   table will not fit in 80 characters, write a list. Length is counted

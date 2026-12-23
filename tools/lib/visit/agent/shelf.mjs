@@ -27,6 +27,9 @@ export async function sha256(file) {
   return h.digest('hex');
 }
 
+/** A file's facts, or nothing when it has just gone. */
+const look = (p) => fs.statSync(p, { throwIfNoEntry: false });
+
 /** Bytes used under a folder, a file held twice counted once. */
 function used(dir, seen = new Set()) {
   let total = 0;
@@ -34,7 +37,8 @@ function used(dir, seen = new Set()) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) total += used(p, seen);
     else {
-      const s = fs.statSync(p);
+      const s = look(p);
+      if (!s) continue; // another lane's part, finished meanwhile
       if (!seen.has(s.ino)) total += s.size;
       seen.add(s.ino);
     }
@@ -120,9 +124,9 @@ export function list(root, site, all = false) {
       const f = path.join(root, s, n);
       const sum = fs.existsSync(`${f}.sha256`)
         ? fs.readFileSync(`${f}.sha256`, 'utf8') : null;
-      const { size, mtimeMs } = fs.statSync(f);
-      return { site: s, name: n, bytes: size, sha256: sum,
-        at: new Date(mtimeMs).toISOString() };
+      const stat = look(f);
+      return stat && { site: s, name: n, bytes: stat.size, sha256: sum,
+        at: new Date(stat.mtimeMs).toISOString() };
     })
-    .filter((r) => all || (r.sha256 && !/\.part-/.test(r.name))));
+    .filter((r) => r && (all || (r.sha256 && !/\.part-/.test(r.name)))));
 }

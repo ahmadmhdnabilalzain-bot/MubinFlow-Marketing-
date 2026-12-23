@@ -8,7 +8,10 @@ import path from 'node:path';
 import { sha256 } from './shelf.mjs';
 
 export const IDLE_MS = 20 * 60_000;
+/** The boot script's own hard stop, counted from the start of the boot. */
 export const MAX_MS = 4 * 3600_000;
+/** The server's own end, early enough that its last copy is done. */
+export const VISIT_MS = MAX_MS - 15 * 60_000;
 
 const digest = (s) => createHash('sha256').update(String(s)).digest();
 export const allowed = (given, token) =>
@@ -22,9 +25,9 @@ export const COPY_MS = 10 * 60_000;
 /** Ends the machine once, when it has been idle or alive too long. A
  * running recording is activity, and is closed before the limit. */
 export function lifetime({ clock, terminate, idleMs = IDLE_MS,
-  maxMs = MAX_MS, recording = () => false, close = () => {} }) {
-  const born = clock();
-  let last = born;
+  maxMs = MAX_MS, born = clock(), recording = () => false,
+  close = () => {} }) {
+  let last = clock();
   let busy = 0;
   let ended = false;
   function tick() {

@@ -12,7 +12,10 @@ export const PREFIX = 'mf-site-visit-';
 /** The owner's order of cards (strongest the account can get first). */
 export const CARDS = ['NVIDIA GeForce RTX 4090', 'NVIDIA GeForce RTX 5090',
   'NVIDIA RTX 6000 Ada Generation', 'NVIDIA L40S', 'NVIDIA RTX A6000'];
-export const MIN_HOURS = 2;
+// Half an hour is one site's return visit. The lanes store each site's
+// recordings before they open the next, so a machine that ends early
+// loses at most the visit it was on.
+export const MIN_HOURS = 0.5;
 export const MIN_CORES = 12;
 const IMAGE = 'node:22-bookworm';
 const AGENT = path.join(path.dirname(fileURLToPath(import.meta.url)),
@@ -29,6 +32,10 @@ export function capAt(usd) {
 }
 
 export function graphql(query, variables) {
+  // a test once rented a real machine: the real RunPod is closed to them
+  if (process.env.NODE_TEST_CONTEXT) {
+    return Promise.reject(new Error('no real RunPod from a test'));
+  }
   return withUsage({ job: 'INT-site-visit', step: 'machine',
     role: 'visitor', service: 'website', root: ROOT() }, async () => {
     const r = await gatedFetch(API, { method: 'POST',
@@ -124,6 +131,11 @@ export async function found(name, gql, before) {
 
 export class Unsure extends Error {}
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** RunPod's own "no": nothing started, nothing to wait for. */
+const REFUSED = new RegExp('^RunPod: .*(no longer any instances|no instances'
+  + '|does not have the resources|not available|insufficient)', 'i');
+
 /** As `found`, but not knowing is an error: a second machine must never
  * be rented on a doubt. */
 export async function sure(name, gql, before) {
@@ -133,14 +145,27 @@ export async function sure(name, gql, before) {
   }
 }
 
-/** Credit left once the machines already running have their two hours. */
+/** After a failed rental: an answer that was lost may belong to a machine
+ * the list does not show yet, so it is looked for a minute. */
+export async function lookAgain(name, gql, before, error, wait = sleep) {
+  const tries = REFUSED.test(error.message) ? 1 : 7;
+  for (let go = 0; go < tries; go++) {
+    if (go) await wait(10_000);
+    const p = await sure(name, gql, before);
+    if (p) return p;
+  }
+  return null;
+}
+
+/** Credit left once the machines already running have their time. */
 export const spare = (me) => me.clientBalance - MIN_HOURS
   * me.pods.reduce((a, p) => a + (p.costPerHr ?? 0), 0);
 
 /** Ends a forgotten machine of this lane, then rents the first card of
- * the list that is free and that the credit covers for two hours. */
+ * the list that is free and that the credit covers for a visit. */
 export async function rent({ lane, token, idleMs, gql = graphql,
-  now = Date.now(), cards = CARDS, cap = capAt, replace = false, may }) {
+  now = Date.now(), cards = CARDS, cap = capAt, replace = false, may,
+  wait }) {
   const name = laneName(lane);
   const me = await pods(gql);
   cap(me.clientBalance);
@@ -156,14 +181,14 @@ export async function rent({ lane, token, idleMs, gql = graphql,
     try {
       const p = await deploy(gql,
         deployInput({ card, name, token, idleMs, now }))
-        .catch(async (e) => await sure(name, gql, me.pods)
+        .catch(async (e) => await lookAgain(name, gql, me.pods, e, wait)
           ?? Promise.reject(e));
       if (p?.id) return { id: p.id, card, usdPerHour: p.costPerHr,
         cores: p.vcpuCount, balance: me.clientBalance, at: now };
       why.push(`${card}: none given`);
     } catch (e) {
       if (e instanceof Unsure) throw e;
-      why.push(`${card}: ${e.message.slice(0, 90)}`);
+      why.push(`${card}: ${e.message}`);
     }
   }
   throw new Error(`no machine rented (a card needs ${MIN_HOURS} h of `
