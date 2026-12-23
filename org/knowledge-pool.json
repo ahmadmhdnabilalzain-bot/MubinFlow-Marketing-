@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2777,
-   "bytes": 14812472
+   "bytes": 14811503
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42641,9 +42641,9 @@
       "messenger-abeto.md": [
        "Messenger (Abeto)",
        "with other visitors",
-       "32f176d4ebf263f3",
+       "4da4a4f6472b52fc",
        "studies",
-       10934
+       9965
       ],
       "monet-100.md": [
        "100 Years Without Monet",
