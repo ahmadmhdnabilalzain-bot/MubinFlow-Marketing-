@@ -557,3 +557,24 @@ two approval lines, lines listed by w-comments and w-positioning.
   (Hippocratic licence, not plainly free), lux (downloads other people's
   videos), crawlee (declined in packages/site-audit/README.md); the
   other interface kits, helpers, foreign-language tools and link lists.
+
+## 23 December, 22:30Z
+
+- 36 of 53: Anima (r14, closed) matches its films.
+- Read whole and matching, one short visit each still out for what was
+  never pressed: ZettaJoule (r15), Lightship and Pebble (r5), ARTIS and
+  Monet (r20, phone only), Santioni and Chartogne-Taillet (r17).
+- Sent back to open the coarse recordings whole, then one visit:
+  Anduril, General Fusion, Hanwha (r16).
+- Being visited or written: ON Energy (r15), Polestar (r6), Explore
+  Primland (r24), both Cartier (r7), Montfort and Zentry (r8).
+- The extra pass over side recordings is done for r2, r9, r10, r13; all
+  stay counted. r2, r10, r14 closed. One more short visit asked of r9
+  (KPR holds and phone pages) and r13 (Vibrant panels, M2 stages).
+- Launch mends: dfae7a11 on claude/w-launch-mends; the independent
+  review runs in its own session on claude/w-review-launch-mends. Open
+  there: promote or rollback for the way back on Vercel, and a locked
+  deploy on Netlify, both to be read in the hosts' own pages.
+- The demo plan asked for the UTC day, so tests/demo-seed failed from
+  midnight to 04:00 in the UAE: mended in fe733d138, whose whole CI run
+  decides the merge of pull request 68.
