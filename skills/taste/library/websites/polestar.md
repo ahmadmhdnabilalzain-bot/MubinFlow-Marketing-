@@ -4,126 +4,177 @@
 - Kind: an electric car maker: model pages and configurator
 - Business and audience: buyers of premium electric cars
 - Source: the owner's reference list (rule 5af); no maker given
-- Seen: 2026-12-23. RTX 4090, desktop and phone. Recordings
-  polestar/rec-163, rec-190.
+- Seen: 2026-12-23, live, RTX 4090: desktop (page drawn 2560 x 1440),
+  phone, tablet. No 3D model and no sound
+- Store: kept polestar: rec-163 (desktop walk), rec-190 (phone),
+  rec-20261223-172920 (return walk), rec-20261223-173413 (tablet);
+  stills listed in polestar-frames.txt: f- chapters, p- page kinds, m-
+  menu panels, n- phone
 - Sector: automotive and mobility
 
 ## 1. Page list
 
-Home, Polestar 2, 3, 4 and 5, test drive, offers, stock cars,
-pre-owned, configure, locations, charging, ownership, about, careers,
-legal, login. Seen: home, 3, 4 coupe, configure 4, Polestar 5, the
-Polestar 3 menu drop. Not seen: test drive booking, offers, stock,
-legal.
+Home; model pages (Polestar 3, 4 coupe, 5) with a tab strip; configure;
+test drive booking; offers; stock cars; about; charging; legal;
+not-found. All visited. In the footer and menu, not opened: Polestar 1
+and 2 pages, pre-owned, locations, ownership, support, news, careers,
+login, fleet.
 
 ## 2. Arrival
 
-No loader: a top strip with a stock message, a white header, a car on
-grey with an offer; a cookie box in the middle (Reject all). The film
-starts at once.
+No loader. White header by 1.4 s on the recording, the hero film of a
+black car on pale grey by 1.5 s, a cookie box in the middle at 3.0 s that
+dims the page (Save choices, Reject all, Accept all). The home sent no
+pre-roll; with nobody touching it the hero loops: the car from behind
+turning slowly, then close shots of the headlight and roof (change at
+about 16 s).
 
 ## 3. Shot list
 
-Home: film of the car turning on grey, two model cards, "book a test
-drive, view offers, find a retailer" as three very large rows, a
-charging block, service links, footer. Model page: back view on grey
-with a spec table, road film, colour picker with 360, an overhead body
-view. Polestar 5: black car emerging from white, then from black with
-a red light line, chassis cut-away drawing, a "from concept to car"
-line.
+Home:
+- Hero: offer words left (model name, offer headline, footnote, two
+  outlined buttons), the car right on a grey sweep, a pause control.
+- Two model cards side by side with a side-view render each.
+- "Book a test drive / View offers / Find a retailer" as three very
+  large rows with arrows.
+- A wide studio photo of four cars from above with a service promise,
+  "Charging" in large type, three link columns, footnotes, footer.
+Model page (3): film full width, then a black band with an offer and
+road film (white car at sunset, 2 min 2 s on the walk), then a spec
+table on grey, a paint and wheel picker with "Gallery" and "360", then
+"Technical innovations are integrated..." and a top-view render that
+rises as one scrolls, with a thin leader line and a caption that fades
+in and out about 2 s after it (2:18 to 2:19).
+Model page (4 coupe): hero film cut every 1 to 4 s (headlight on road,
+curving road, coast with breaking waves), with model name and a price
+row low left; a sideways blur wipes to the next; a render on grey with
+"400 V" and "Up to 200 kW" as large figures; two road photos; day and
+night interior switch.
+Polestar 5: a black car from white to black, a red light line drawn
+across the tail in the dark, then a silhouette on pale grey with "From
+Concept to Car".
+The page scrolls natively; film does not follow the scroll. Reveals are
+small. At reading pace a model page took about 40 s.
 
 ## 4. Models and scenes
 
-No 3D model files were loaded; cars are studio renders and film.
+No 3D model is drawn. Cars are film and studio renders; the picker
+swaps renders; 360 is offered as a button and was not turned.
 
 ## 5. Materials, light, effects
 
-Very clean studio light, soft floor shadows, high gloss black, a single
-red light bar, grey grounds.
+Very even studio light with a soft floor shadow, high-gloss paint, grey
+seamless sweeps, one red tail light bar. No grain, glow or particles.
+Film is graded cool and desaturated, with warm dawn road scenes.
 
 ## 6. Colour and theme
 
-White #ffffff, mid grey #7f7f7f, black #000000, red light; no accent
-colour for buttons (black and outlined only).
+White #ffffff, hero grey #dcdddf, mid grey bands, black. No accent for
+buttons (black fill or outline). Orange appears only on consent
+switches and the configurator's chosen option border. Red only in the
+cars' lamps. No theme switch.
 
 ## 7. Type
 
-One grotesque ("Polestar Unica"): 12 to 110 px, tight, left aligned.
+One grotesque (Polestar Unica per the earlier study, not verified).
+Measured on a 1280 px view: the three action rows' capitals about 6%
+of the screen height, model names on film about 3%, hero headline
+about 3%, body about 1.5%, footnotes about 0.9% (hard to read). Tight,
+regular weight, left aligned.
 
 ## 8. Layout
 
-Strict columns, wide margins, thin rules, small text on the left,
-picture large.
+Strict left margin, wide empty grey, text small and the car large, thin
+rules in tables, two equal columns for model cards.
 
 ## 9. Menu and moving about
 
-White bar with model names; hovering a model drops a panel with links
-and a car picture, page dimmed. Model pages keep a tab row (overview,
-performance, interior, infotainment, safety, specs) with "Test drive"
-and "Buy". Phone: burger, tab row under the model name.
+Header: mark, Polestar 2, 3, 4, pre-owned, Shopping tools, Ownership,
+More, locations and account icons; a black offer strip above. Hovering a
+word drops a white panel to about a third of the screen (under 0.3 s)
+with a link column, a car side view, and dims the page. Model pages add
+a tab strip (name, Performance, Interior, Infotainment, Safety, Tech
+specs) with "Test drive" and "Buy". Footer: newsletter, five link
+columns, legal row, country.
 
 ## 10. Page changes
 
-Plain loads.
+Plain loads through a white page (about 1 s on the recording); the tab
+strip and header stay as they were on model pages.
 
 ## 11. Buttons, links, cursor
 
-Square outlined buttons with an arrow; black "Buy"; pause control on
-film; round help button low right.
+| What | At rest | Pointer over | Other |
+|---|---|---|---|
+| Outline button | thin box, arrow | not seen to change | |
+| "Buy" | black fill | not seen to change | menu drop |
+| Large row | words, arrow | greys slightly | |
+| Header word | plain | underline | panel drops |
+| Paint square | flat swatch | hand | ring round chosen |
+| Pause | ring icon | hand | stops film |
+
+System cursor; a round question button low right.
 
 ## 12. Play
 
-Body colour squares, wheels, 360 and gallery switch; configurator with
-motor, colour, wheels, interior, packs and a running price.
+Body colour squares, wheels, gallery and 360 buttons, day and night
+interior, configurator: motor (with price), colour, wheels, interior,
+packs with "Read more", running price, delivery line, "Continue";
+FAQ rows; test drive in four numbered steps (model, location, date,
+contact).
 
 ## 13. Pictures and film
 
-Cars on coast and road; studio renders; cabin details.
+Cars on coastal and mountain roads at dawn and dusk, extreme close-ups
+of lamps and wheels, renders on plain grey, cabin details.
 
 ## 14. Sound
 
-None on the recordings.
+None on any recording; no switch.
 
 ## 15. Words
 
-Very plain, sales facts first ("only a few remain, $25,000 off"), spec
-numbers large, footnotes long.
+Sales facts first (stock offer, figures, finance), then a calm line per
+section ("Grand Tourer. Game changer."). Legal footnotes long and small.
 
 ## 16. How it sells
 
-Price, lease per month and offer on the hero; "Test drive", "Buy",
-"View offers", retailer finder, "Ask a question" in the configurator.
+Offer on the first screen with "Shop available cars" and "View offers";
+price and monthly lease under each model name; "Test drive" and "Buy" in
+every model header; stock cars for faster handover; retailer finder;
+"Ask a question" beside "Continue". Nothing was sent.
 
 ## 17. Phone
 
-Model name, spec and price over film, tab row, pickers below a render,
-stacked photos. Tablet: not looked at.
+Header mark and menu, model name with a black "Buy", tab strip that
+scrolls sideways, portrait film with name and price low, Day and Night
+switch over the interior, stacked renders. Tablet: the home hero with
+the car under the words, then the three rows and footer columns.
 
 ## 18. Speed
 
-First paint 0.4 to 0.7 s, load 0.9 to 2 s (our container).
+Our container (earlier study): first paint 0.4 to 0.7 s, load 0.9 to 2 s;
+first load 2.2 MB desktop, 6.9 MB phone. Frame rate not measured.
 
 ## 19. The owner's words
 
 - "Concept cars in studio-lit WebGL": not found; renders and film.
+  The studio-lit look is there, as pictures.
 - "Interactive material and airflow shaders": not found.
 
 ## 20. Why it feels expensive
 
-1. Grey, white and black only. 2. A car that is the only thing on the
-screen. 3. Very large plain action words. 4. No decoration. A cheap
-version adds gradients and badges.
+1. Grey, white and black only; the car is the one object. 2. One typeface
+used very large for actions. 3. Film cut slowly with real weather.
+4. No decoration or effects. 5. The same three next steps everywhere.
+A cheaper version adds gradients, badges and coloured buttons.
 
 ## 21. For our agents
 
 - Restraint can carry a premium brand: one object, one typeface.
 - Put the three next steps as large rows.
-- Keep offer footnotes readable.
+- A dealer can use plain studio photos on one grey sweep.
+- Keep offer footnotes readable; do not set them under 12 px.
 
-## Figures
-
-- First load 2.2 MB desktop, 6.9 MB phone (88 and 70 requests).
-- First paint 0.7 s, load 2.0 s (desktop).
-- No 3D files; 1 video.
-- Page height 4 046 px desktop, 4 631 px phone (home).
-- Type 12 to 110 px.
+Recipe: one consistent studio photo per model and paint, short road
+clips, one grotesque, a two-tone layout, a pause control on film.

@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2777,
-   "bytes": 14803755
+   "files": 2780,
+   "bytes": 14816729
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 94,
-   "bytes": 300362
+   "files": 93,
+   "bytes": 294484
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 404828
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238083
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 136438
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238083
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 136438
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
-     "taste",
-     5878
+     "8a758e6f31e1db14",
+     "studies",
+     6015
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42122,6 +42122,22 @@
        2558
       ]
      },
+     "sector-bars": {
+      "automotive-mobility.md": [
+       "Sector bar: automotive and mobility",
+       "The least a website in this sector must have, t...",
+       "db4bf743bd60d314",
+       "studies",
+       3210
+      ],
+      "index.md": [
+       "Sector bars: the least a website must have, by...",
+       "Written from the studies in `../websites/` (rul...",
+       "a3969d8c827b26c9",
+       "studies",
+       288
+      ]
+     },
      "social": {
       "apple-airpods-pro.md": [
        "Apple: AirPods Pro product page (UAE)",
@@ -42673,10 +42689,10 @@
       ],
       "polestar.md": [
        "Polestar",
-       "polestar/rec-163, rec-190.",
-       "a93af56530edb54f",
+       "phone, tablet. No 3D model and no sound",
+       "0e22a98e2268f691",
        "studies",
-       3744
+       7205
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
