@@ -52,3 +52,15 @@ test('a guide that does not reach the calls fails', () => {
     'docs/benchmarks/makers/video-muse.md')).join(),
     /video-muse\.md does not reach the film-/);
 });
+
+test('each owner point has a verdict, a page and a line', () => {
+  assert.equal(wan(base()).owner.length, wan(base()).points.length);
+  assert.match(mutate((a) => wan(a).owner.shift()).join(),
+    /owner point 1: not compared/);
+  assert.match(mutate((a) => { wan(a).owner[0].verdict = 'x'; }).join(),
+    /owner point 1: no verdict/);
+  assert.match(mutate((a) => { wan(a).owner[0].page = 'ms:none.md'; })
+    .join(), /owner point 1: page not in the record/);
+  assert.match(mutate((a) => { wan(a).owner[0].verdict = 'silent'; })
+    .join(), /owner point 1: no "Owner" line/);
+});

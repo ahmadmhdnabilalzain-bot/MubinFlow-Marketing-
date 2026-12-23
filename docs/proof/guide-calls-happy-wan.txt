@@ -1,38 +1,44 @@
-== call: draft, 42996 characters
+== call: draft, 45499 characters
 craft pages: skills/generation-specialist/frameworks/prompt-method.md
   skills/media-generation/video-from-image.md
   skills/video-editing/performance-prompts.md
   skills/generation-specialist/frameworks/camera-and-motion-words.md
   docs/benchmarks/makers/video-happy-wan.md
   docs/benchmarks/makers/video-happy-wan-road.md
+  docs/benchmarks/makers/video-happy-wan-owner.md
   skills/media-generation/muse-prompting.md
   skills/media-generation/photographed-people.md
   skills/media-generation/video-from-text.md
   skills/media-generation/choosing-models.md
 whole docs/benchmarks/makers/video-happy-wan.md: yes
 whole docs/benchmarks/makers/video-happy-wan-road.md: yes
-== call: review, 36445 characters
+whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
+== call: review, 38948 characters
 craft pages: docs/benchmarks/makers/video-happy-wan.md
   docs/benchmarks/makers/video-happy-wan-road.md
+  docs/benchmarks/makers/video-happy-wan-owner.md
   skills/media-generation/judging.md
   skills/taste/slop-picture-film.md
   skills/video-editing/performance-failures.md
   skills/generation-specialist/frameworks/fault-causes-film.md
 whole docs/benchmarks/makers/video-happy-wan.md: yes
 whole docs/benchmarks/makers/video-happy-wan-road.md: yes
-== call: adjust, 43098 characters
+whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
+== call: adjust, 45601 characters
 craft pages: skills/generation-specialist/frameworks/prompt-method.md
   skills/media-generation/video-from-image.md
   skills/video-editing/performance-prompts.md
   skills/generation-specialist/frameworks/camera-and-motion-words.md
   docs/benchmarks/makers/video-happy-wan.md
   docs/benchmarks/makers/video-happy-wan-road.md
+  docs/benchmarks/makers/video-happy-wan-owner.md
   skills/media-generation/muse-prompting.md
   skills/media-generation/photographed-people.md
   skills/media-generation/video-from-text.md
   skills/media-generation/choosing-models.md
 whole docs/benchmarks/makers/video-happy-wan.md: yes
 whole docs/benchmarks/makers/video-happy-wan-road.md: yes
+whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
 == start of the guide as the writer receives it
 # Happy Wan: how to write for it
 

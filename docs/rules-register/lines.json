@@ -38075,9 +38075,9 @@
    ]
   },
   {
-   "id": "org/craft-handover.json:396",
+   "id": "org/craft-handover.json:397",
    "file": "org/craft-handover.json",
-   "line": 396,
+   "line": 397,
    "words": [
     "\"skills/media-generation/never-in-a-request.md\","
    ],
@@ -38900,9 +38900,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:10687",
+   "id": "org/knowledge-pool.json:10694",
    "file": "org/knowledge-pool.json",
-   "line": 10687,
+   "line": 10694,
    "words": [
     "\"What the build must include (top ten) and what...\","
    ],
@@ -38913,9 +38913,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:10913",
+   "id": "org/knowledge-pool.json:10920",
    "file": "org/knowledge-pool.json",
-   "line": 10913,
+   "line": 10920,
    "words": [
     "\"Use when a client's own site must show their wo...\","
    ],
@@ -38926,9 +38926,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:11512",
+   "id": "org/knowledge-pool.json:11519",
    "file": "org/knowledge-pool.json",
-   "line": 11512,
+   "line": 11519,
    "words": [
     "\"Card bans: 100 things top brands never do in bu...\","
    ],
@@ -38939,9 +38939,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:11561",
+   "id": "org/knowledge-pool.json:11568",
    "file": "org/knowledge-pool.json",
-   "line": 11561,
+   "line": 11568,
    "words": [
     "\"Logo bans: 150 things top brands never do in lo...\","
    ],
@@ -38952,24 +38952,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:11645",
+   "id": "org/knowledge-pool.json:11652",
    "file": "org/knowledge-pool.json",
-   "line": 11645,
+   "line": 11652,
    "words": [
     "\"SEO and GEO: 100 things top brands never do (ow...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:11876",
-   "file": "org/knowledge-pool.json",
-   "line": 11876,
-   "words": [
-    "\"Banned patterns, part 2: rulings, anti-cheap, a...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -38982,7 +38969,7 @@
    "file": "org/knowledge-pool.json",
    "line": 11883,
    "words": [
-    "\"The 200 banned patterns (owner, LEDGER 4sh)\","
+    "\"Banned patterns, part 2: rulings, anti-cheap, a...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -38995,7 +38982,7 @@
    "file": "org/knowledge-pool.json",
    "line": 11890,
    "words": [
-    "\"Judge criteria for the banned patterns (4se, 4sh)\","
+    "\"The 200 banned patterns (owner, LEDGER 4sh)\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39008,6 +38995,19 @@
    "file": "org/knowledge-pool.json",
    "line": 11897,
    "words": [
+    "\"Judge criteria for the banned patterns (4se, 4sh)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11904",
+   "file": "org/knowledge-pool.json",
+   "line": 11904,
+   "words": [
     "\"Banned UI, UX and visual patterns (owner, LEDGE...\","
    ],
    "kinds": "all",
@@ -39017,9 +39017,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:11988",
+   "id": "org/knowledge-pool.json:11995",
    "file": "org/knowledge-pool.json",
-   "line": 11988,
+   "line": 11995,
    "words": [
     "\"Checklist: the standard an internal brief must...\","
    ],
@@ -39030,9 +39030,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:14708",
+   "id": "org/knowledge-pool.json:14715",
    "file": "org/knowledge-pool.json",
-   "line": 14708,
+   "line": 14715,
    "words": [
     "\"what-we-never-state.md\": ["
    ],
@@ -39043,9 +39043,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:14709",
+   "id": "org/knowledge-pool.json:14716",
    "file": "org/knowledge-pool.json",
-   "line": 14709,
+   "line": 14716,
    "words": [
     "\"Framework: what we never state\","
    ],
@@ -39056,9 +39056,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:15836",
+   "id": "org/knowledge-pool.json:15843",
    "file": "org/knowledge-pool.json",
-   "line": 15836,
+   "line": 15843,
    "words": [
     "\"Playbook: read the intake and list what it must...\","
    ],
@@ -39069,9 +39069,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:16022",
+   "id": "org/knowledge-pool.json:16029",
    "file": "org/knowledge-pool.json",
-   "line": 16022,
+   "line": 16029,
    "words": [
     "\"Read only when a film goes to a cinema screen,...\","
    ],
@@ -39082,24 +39082,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:16380",
+   "id": "org/knowledge-pool.json:16387",
    "file": "org/knowledge-pool.json",
-   "line": 16380,
+   "line": 16387,
    "words": [
     "\"Read when the film's colour must match the clie...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:16809",
-   "file": "org/knowledge-pool.json",
-   "line": 16809,
-   "words": [
-    "\"Matters of law: refer, never judge\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39112,6 +39099,19 @@
    "file": "org/knowledge-pool.json",
    "line": 16816,
    "words": [
+    "\"Matters of law: refer, never judge\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:16823",
+   "file": "org/knowledge-pool.json",
+   "line": 16823,
+   "words": [
     "\"Measuring answers: what the log must show and w...\","
    ],
    "kinds": "all",
@@ -39121,9 +39121,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:17914",
+   "id": "org/knowledge-pool.json:17921",
    "file": "org/knowledge-pool.json",
-   "line": 17914,
+   "line": 17921,
    "words": [
     "\"Worked decision: a composite to refuse\","
    ],
@@ -39134,9 +39134,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:18767",
+   "id": "org/knowledge-pool.json:18774",
    "file": "org/knowledge-pool.json",
-   "line": 18767,
+   "line": 18774,
    "words": [
     "\"Framework: wording this agency refuses, with th...\","
    ],
@@ -39147,9 +39147,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:19530",
+   "id": "org/knowledge-pool.json:19537",
    "file": "org/knowledge-pool.json",
-   "line": 19530,
+   "line": 19537,
    "words": [
     "\"both pages must point at each other or the tags...\","
    ],
@@ -39160,9 +39160,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:19790",
+   "id": "org/knowledge-pool.json:19797",
    "file": "org/knowledge-pool.json",
-   "line": 19790,
+   "line": 19797,
    "words": [
     "\"Rate rises: a rate change moves the cost, never...\","
    ],
@@ -39173,9 +39173,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:20480",
+   "id": "org/knowledge-pool.json:20487",
    "file": "org/knowledge-pool.json",
-   "line": 20480,
+   "line": 20487,
    "words": [
     "\"Framework: tactics this agency refuses, with th...\","
    ],
@@ -39186,9 +39186,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:21595",
+   "id": "org/knowledge-pool.json:21602",
    "file": "org/knowledge-pool.json",
-   "line": 21595,
+   "line": 21602,
    "words": [
     "\"Use to choose the stages for a client; do not f...\","
    ],
@@ -39199,9 +39199,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:21988",
+   "id": "org/knowledge-pool.json:21995",
    "file": "org/knowledge-pool.json",
-   "line": 21988,
+   "line": 21995,
    "words": [
     "\"WhatsApp (4ho). Kept for reference only; do not...\","
    ],
@@ -39212,9 +39212,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:22115",
+   "id": "org/knowledge-pool.json:22122",
    "file": "org/knowledge-pool.json",
-   "line": 22115,
+   "line": 22122,
    "words": [
     "\"day of the quote, never copied into the pack\","
    ],
@@ -39225,9 +39225,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:23066",
+   "id": "org/knowledge-pool.json:23073",
    "file": "org/knowledge-pool.json",
-   "line": 23066,
+   "line": 23073,
    "words": [
     "\"Use when a page must earn trust before a bookin...\","
    ],
@@ -39238,9 +39238,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:23124",
+   "id": "org/knowledge-pool.json:23131",
    "file": "org/knowledge-pool.json",
-   "line": 23124,
+   "line": 23131,
    "words": [
     "\"Use when you must say how recently a family's l...\","
    ],
@@ -39251,9 +39251,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:23205",
+   "id": "org/knowledge-pool.json:23212",
    "file": "org/knowledge-pool.json",
-   "line": 23205,
+   "line": 23212,
    "words": [
     "\"Use when a design exists at 1440 px and must wo...\","
    ],
@@ -39264,9 +39264,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:24229",
+   "id": "org/knowledge-pool.json:24236",
    "file": "org/knowledge-pool.json",
-   "line": 24229,
+   "line": 24236,
    "words": [
     "\"Claude can't hear. So this skill never judges s...\","
    ],
@@ -39277,9 +39277,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:26451",
+   "id": "org/knowledge-pool.json:26458",
    "file": "org/knowledge-pool.json",
-   "line": 26451,
+   "line": 26458,
    "words": [
     "\"Read when a generated clip or set must be accep...\","
    ],
@@ -39290,9 +39290,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:30201",
+   "id": "org/knowledge-pool.json:30208",
    "file": "org/knowledge-pool.json",
-   "line": 30201,
+   "line": 30208,
    "words": [
     "\"qualified leads a month at no more than AED 900...\","
    ],
@@ -39303,9 +39303,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:30661",
+   "id": "org/knowledge-pool.json:30668",
    "file": "org/knowledge-pool.json",
-   "line": 30661,
+   "line": 30668,
    "words": [
     "\"Use when a list must be ranked: who is likely t...\","
    ],
@@ -39316,9 +39316,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:30747",
+   "id": "org/knowledge-pool.json:30754",
    "file": "org/knowledge-pool.json",
-   "line": 30747,
+   "line": 30754,
    "words": [
     "\"Use when a tag, trigger or variable must be bui...\","
    ],
@@ -39329,9 +39329,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:30775",
+   "id": "org/knowledge-pool.json:30782",
    "file": "org/knowledge-pool.json",
-   "line": 30775,
+   "line": 30782,
    "words": [
     "\"Use when a report table must refresh without a...\","
    ],
@@ -39342,9 +39342,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:31186",
+   "id": "org/knowledge-pool.json:31193",
    "file": "org/knowledge-pool.json",
-   "line": 31186,
+   "line": 31193,
    "words": [
     "\"The angle log: never repeat a losing angle\","
    ],
@@ -39355,9 +39355,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:32680",
+   "id": "org/knowledge-pool.json:32687",
    "file": "org/knowledge-pool.json",
-   "line": 32680,
+   "line": 32687,
    "words": [
     "\"never-in-a-request.md\": ["
    ],
@@ -39368,9 +39368,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:32681",
+   "id": "org/knowledge-pool.json:32688",
    "file": "org/knowledge-pool.json",
-   "line": 32681,
+   "line": 32688,
    "words": [
     "\"What never goes in a request\","
    ],
@@ -39381,9 +39381,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33071",
+   "id": "org/knowledge-pool.json:33078",
    "file": "org/knowledge-pool.json",
-   "line": 33071,
+   "line": 33078,
    "words": [
     "\"Read when a beat, a card or an end card must st...\","
    ],
@@ -39394,9 +39394,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33358",
+   "id": "org/knowledge-pool.json:33365",
    "file": "org/knowledge-pool.json",
-   "line": 33358,
+   "line": 33365,
    "words": [
     "\"Read when a motion element must carry alpha (a...\","
    ],
@@ -39407,9 +39407,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33452",
+   "id": "org/knowledge-pool.json:33459",
    "file": "org/knowledge-pool.json",
-   "line": 33452,
+   "line": 33459,
    "words": [
     "\"Accept only when every item passes; a failed it...\","
    ],
@@ -39420,9 +39420,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33573",
+   "id": "org/knowledge-pool.json:33580",
    "file": "org/knowledge-pool.json",
-   "line": 33573,
+   "line": 33580,
    "words": [
     "\"timed-out review only if the reviewer needs it.\","
    ],
@@ -39433,9 +39433,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:34464",
+   "id": "org/knowledge-pool.json:34471",
    "file": "org/knowledge-pool.json",
-   "line": 34464,
+   "line": 34471,
    "words": [
     "\"Rejected practices: what you never sign, fund o...\","
    ],
@@ -39446,9 +39446,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:34610",
+   "id": "org/knowledge-pool.json:34617",
    "file": "org/knowledge-pool.json",
-   "line": 34610,
+   "line": 34617,
    "words": [
     "\"Verified: 2026-12-14. Read when you must choose...\","
    ],
@@ -39459,9 +39459,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:35394",
+   "id": "org/knowledge-pool.json:35401",
    "file": "org/knowledge-pool.json",
-   "line": 35394,
+   "line": 35401,
    "words": [
     "\"with at least AED 3 million turnover that has b...\","
    ],
@@ -39472,9 +39472,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:36106",
+   "id": "org/knowledge-pool.json:36113",
    "file": "org/knowledge-pool.json",
-   "line": 36106,
+   "line": 36113,
    "words": [
     "\"campaign, and you must turn it into an account.\","
    ],
@@ -39485,9 +39485,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:36471",
+   "id": "org/knowledge-pool.json:36478",
    "file": "org/knowledge-pool.json",
-   "line": 36471,
+   "line": 36478,
    "words": [
     "\"summer peak at no more than AED 45 per booked j...\","
    ],
@@ -39498,9 +39498,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:37431",
+   "id": "org/knowledge-pool.json:37438",
    "file": "org/knowledge-pool.json",
-   "line": 37431,
+   "line": 37438,
    "words": [
     "\"Read when a critique must say what to change....\","
    ],
@@ -39511,24 +39511,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:37648",
+   "id": "org/knowledge-pool.json:37655",
    "file": "org/knowledge-pool.json",
-   "line": 37648,
+   "line": 37655,
    "words": [
     "\"Read when Arabic copy must sound right for a UA...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:37706",
-   "file": "org/knowledge-pool.json",
-   "line": 37706,
-   "words": [
-    "\"Playbook: accept or refuse a generated picture\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39541,7 +39528,7 @@
    "file": "org/knowledge-pool.json",
    "line": 37713,
    "words": [
-    "\"Playbook: accept or refuse a generated shot (film)\","
+    "\"Playbook: accept or refuse a generated picture\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39554,6 +39541,19 @@
    "file": "org/knowledge-pool.json",
    "line": 37720,
    "words": [
+    "\"Playbook: accept or refuse a generated shot (film)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:37727",
+   "file": "org/knowledge-pool.json",
+   "line": 37727,
+   "words": [
     "\"Playbook: accept or refuse a voice, effect or m...\","
    ],
    "kinds": "all",
@@ -39563,9 +39563,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:37826",
+   "id": "org/knowledge-pool.json:37833",
    "file": "org/knowledge-pool.json",
-   "line": 37826,
+   "line": 37833,
    "words": [
     "\"Read when a finished piece must be shown level...\","
    ],
@@ -39576,9 +39576,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:37847",
+   "id": "org/knowledge-pool.json:37854",
    "file": "org/knowledge-pool.json",
-   "line": 37847,
+   "line": 37854,
    "words": [
     "\"Any verdict of `refuse` on an attempt, `return`...\","
    ],
@@ -39589,9 +39589,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:38100",
+   "id": "org/knowledge-pool.json:38107",
    "file": "org/knowledge-pool.json",
-   "line": 38100,
+   "line": 38107,
    "words": [
     "\"The owner's 100 \\\"never\\\" items are in\","
    ],
@@ -39602,9 +39602,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39248",
+   "id": "org/knowledge-pool.json:39255",
    "file": "org/knowledge-pool.json",
-   "line": 39248,
+   "line": 39255,
    "words": [
     "\"Model for \\\"fill it, do not describe it\\\": see...\","
    ],
@@ -39615,9 +39615,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39256",
+   "id": "org/knowledge-pool.json:39263",
    "file": "org/knowledge-pool.json",
-   "line": 39256,
+   "line": 39263,
    "words": [
     "\"Smart production: what to use, what to refuse\","
    ],
@@ -39628,9 +39628,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39424",
+   "id": "org/knowledge-pool.json:39431",
    "file": "org/knowledge-pool.json",
-   "line": 39424,
+   "line": 39431,
    "words": [
     "\"Rejected growth tactics: what we never do and w...\","
    ],
@@ -39641,9 +39641,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39460",
+   "id": "org/knowledge-pool.json:39467",
    "file": "org/knowledge-pool.json",
-   "line": 39460,
+   "line": 39467,
    "words": [
     "\"Use it whenever a campaign idea must become cal...\","
    ],
@@ -39654,9 +39654,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39509",
+   "id": "org/knowledge-pool.json:39516",
    "file": "org/knowledge-pool.json",
-   "line": 39509,
+   "line": 39516,
    "words": [
     "\"Use it when you must make or defend a judgement...\","
    ],
@@ -39667,24 +39667,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40383",
+   "id": "org/knowledge-pool.json:40390",
    "file": "org/knowledge-pool.json",
-   "line": 40383,
+   "line": 40390,
    "words": [
     "\"Read when music and picture must lock: a film c...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:40547",
-   "file": "org/knowledge-pool.json",
-   "line": 40547,
-   "words": [
-    "\"Read when a film, a spot or a page video must b...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39697,6 +39684,19 @@
    "file": "org/knowledge-pool.json",
    "line": 40554,
    "words": [
+    "\"Read when a film, a spot or a page video must b...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40561",
+   "file": "org/knowledge-pool.json",
+   "line": 40561,
+   "words": [
     "\"Read when a film or page must work for viewers...\","
    ],
    "kinds": "all",
@@ -39706,9 +39706,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40874",
+   "id": "org/knowledge-pool.json:40881",
    "file": "org/knowledge-pool.json",
-   "line": 40874,
+   "line": 40881,
    "words": [
     "\"Read when a film must work muted, or needs a he...\","
    ],
@@ -39719,9 +39719,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42902",
+   "id": "org/knowledge-pool.json:42909",
    "file": "org/knowledge-pool.json",
-   "line": 42902,
+   "line": 42909,
    "words": [
     "\"Read when a thing is rising and you must decide...\","
    ],
@@ -39732,9 +39732,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42916",
+   "id": "org/knowledge-pool.json:42923",
    "file": "org/knowledge-pool.json",
-   "line": 42916,
+   "line": 42923,
    "words": [
     "\"Read when a thing is rising and you must say wh...\","
    ],
@@ -39745,9 +39745,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43007",
+   "id": "org/knowledge-pool.json:43014",
    "file": "org/knowledge-pool.json",
-   "line": 43007,
+   "line": 43014,
    "words": [
     "\"Read when a thing is rising and you must say ho...\","
    ],
@@ -39758,9 +39758,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43021",
+   "id": "org/knowledge-pool.json:43028",
    "file": "org/knowledge-pool.json",
-   "line": 43021,
+   "line": 43028,
    "words": [
     "\"Read when you must decide whether something is...\","
    ],
@@ -39771,9 +39771,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43538",
+   "id": "org/knowledge-pool.json:43545",
    "file": "org/knowledge-pool.json",
-   "line": 43538,
+   "line": 43545,
    "words": [
     "\"Retrieved 2026-12-06. Quotes are at most 25 words.\","
    ],
@@ -39784,9 +39784,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43659",
+   "id": "org/knowledge-pool.json:43666",
    "file": "org/knowledge-pool.json",
-   "line": 43659,
+   "line": 43666,
    "words": [
     "\"Retrieved 2026-12-10. Quotes are at most 25 words.\","
    ],
@@ -39797,9 +39797,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43987",
+   "id": "org/knowledge-pool.json:43994",
    "file": "org/knowledge-pool.json",
-   "line": 43987,
+   "line": 43994,
    "words": [
     "\"Read when one master edit must leave as 9:16, 4...\","
    ],
@@ -39810,9 +39810,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44057",
+   "id": "org/knowledge-pool.json:44064",
    "file": "org/knowledge-pool.json",
-   "line": 44057,
+   "line": 44064,
    "words": [
     "\"Read when editing a piece that must work with t...\","
    ],
@@ -39823,9 +39823,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44297",
+   "id": "org/knowledge-pool.json:44304",
    "file": "org/knowledge-pool.json",
-   "line": 44297,
+   "line": 44304,
    "words": [
     "\"Read when the agent must write a script and the...\","
    ],
@@ -39836,24 +39836,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44353",
+   "id": "org/knowledge-pool.json:44360",
    "file": "org/knowledge-pool.json",
-   "line": 44353,
+   "line": 44360,
    "words": [
     "\"Read when a plan hits a fork and the agent must...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:44369",
-   "file": "org/knowledge-pool.json",
-   "line": 44369,
-   "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39892,7 +39879,7 @@
    "file": "org/knowledge-pool.json",
    "line": 44390,
    "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand...\","
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39905,7 +39892,7 @@
    "file": "org/knowledge-pool.json",
    "line": 44397,
    "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand.\","
+    "\"Generated by `npm run gen`. Do not edit by hand...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39979,9 +39966,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44446",
+   "id": "org/knowledge-pool.json:44439",
    "file": "org/knowledge-pool.json",
-   "line": 44446,
+   "line": 44439,
    "words": [
     "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
@@ -40096,9 +40083,22 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44712",
+   "id": "org/knowledge-pool.json:44509",
    "file": "org/knowledge-pool.json",
-   "line": 44712,
+   "line": 44509,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:44719",
+   "file": "org/knowledge-pool.json",
+   "line": 44719,
    "words": [
     "\"Use to plan or build a site that must reach the...\","
    ],
@@ -40109,9 +40109,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44768",
+   "id": "org/knowledge-pool.json:44775",
    "file": "org/knowledge-pool.json",
-   "line": 44768,
+   "line": 44775,
    "words": [
     "\"Use when a page must produce sign-ups, leads or...\","
    ],
@@ -40122,9 +40122,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44857",
+   "id": "org/knowledge-pool.json:44864",
    "file": "org/knowledge-pool.json",
-   "line": 44857,
+   "line": 44864,
    "words": [
     "\"never-ship-may-bend.md\": ["
    ],
@@ -40135,9 +40135,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44858",
+   "id": "org/knowledge-pool.json:44865",
    "file": "org/knowledge-pool.json",
-   "line": 44858,
+   "line": 44865,
    "words": [
     "\"Never ship, and may bend for a reason\","
    ],
@@ -40148,9 +40148,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:45044",
+   "id": "org/knowledge-pool.json:45051",
    "file": "org/knowledge-pool.json",
-   "line": 45044,
+   "line": 45051,
    "words": [
     "\"Read when you must judge a site against the own...\","
    ],
@@ -40161,9 +40161,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:45050",
+   "id": "org/knowledge-pool.json:45057",
    "file": "org/knowledge-pool.json",
-   "line": 45050,
+   "line": 45057,
    "words": [
     "\"Showcase study: the sites we must beat\","
    ],
@@ -40174,9 +40174,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46294",
+   "id": "org/knowledge-pool.json:46301",
    "file": "org/knowledge-pool.json",
-   "line": 46294,
+   "line": 46301,
    "words": [
     "\"Use when a site needs real-time 3D and you must...\","
    ],
@@ -40187,9 +40187,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46463",
+   "id": "org/knowledge-pool.json:46470",
    "file": "org/knowledge-pool.json",
-   "line": 46463,
+   "line": 46470,
    "words": [
     "\"Scroll: native only, read and never taken over\","
    ],
@@ -40200,9 +40200,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46487",
+   "id": "org/knowledge-pool.json:46494",
    "file": "org/knowledge-pool.json",
-   "line": 46487,
+   "line": 46494,
    "words": [
     "\"Use when a 3D, scroll or motion-heavy page must...\","
    ],
@@ -40213,9 +40213,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46515",
+   "id": "org/knowledge-pool.json:46522",
    "file": "org/knowledge-pool.json",
-   "line": 46515,
+   "line": 46522,
    "words": [
     "\"Use for any site that must reach the level of t...\","
    ],
@@ -40226,9 +40226,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47043",
+   "id": "org/knowledge-pool.json:47050",
    "file": "org/knowledge-pool.json",
-   "line": 47043,
+   "line": 47050,
    "words": [
     "\"A three-page site where one 3D scene never relo...\","
    ],
@@ -40239,24 +40239,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47235",
+   "id": "org/knowledge-pool.json:47242",
    "file": "org/knowledge-pool.json",
-   "line": 47235,
+   "line": 47242,
    "words": [
     "\"Technique only, never copies. Each entry record...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:47460",
-   "file": "org/knowledge-pool.json",
-   "line": 47460,
-   "words": [
-    "\"The web never list (part 2: Motion, Copy, Tech,...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -40268,6 +40255,19 @@
    "id": "org/knowledge-pool.json:47467",
    "file": "org/knowledge-pool.json",
    "line": 47467,
+   "words": [
+    "\"The web never list (part 2: Motion, Copy, Tech,...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:47474",
+   "file": "org/knowledge-pool.json",
+   "line": 47474,
    "words": [
     "\"The web never list (part 1: Layout, Surface, Im...\","
    ],

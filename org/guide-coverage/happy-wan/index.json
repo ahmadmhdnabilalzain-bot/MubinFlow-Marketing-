@@ -9,7 +9,8 @@
  "index": "ms:llms.txt",
  "guide": [
   "docs/benchmarks/makers/video-happy-wan.md",
-  "docs/benchmarks/makers/video-happy-wan-road.md"
+  "docs/benchmarks/makers/video-happy-wan-road.md",
+  "docs/benchmarks/makers/video-happy-wan-owner.md"
  ],
  "listed": [
   "fal:alibaba/happy-wan/edit-video/llms.txt",

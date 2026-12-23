@@ -616,20 +616,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2768,
-   "bytes": 14735256
+   "files": 2769,
+   "bytes": 14737701
   },
   "logo-and-identity/studies": {
-   "files": 2262,
-   "bytes": 11298904
+   "files": 2263,
+   "bytes": 11301349
   },
   "social-content/studies": {
-   "files": 2530,
-   "bytes": 12962241
+   "files": 2531,
+   "bytes": 12964686
   },
   "social-campaigns/studies": {
-   "files": 2699,
-   "bytes": 13901815
+   "files": 2700,
+   "bytes": 13904260
   },
   "website/craft": {
    "files": 1737,
@@ -2425,6 +2425,13 @@
       "aca946d21e47089c",
       "studies",
       3118
+     ],
+     "video-happy-wan-owner.md": [
+      "Happy Wan: the owner's points beside the maker'...",
+      "From the owner's film guide (5ax, 23 December),...",
+      "0ce21ca2eaa3feb2",
+      "studies",
+      2445
      ],
      "video-happy-wan-road.md": [
       "Happy Wan: fields, defaults and limits on the r...",

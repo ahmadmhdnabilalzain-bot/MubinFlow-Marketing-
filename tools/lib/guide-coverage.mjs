@@ -2,6 +2,7 @@
 // org/guide-coverage/<model>/index.json (what the maker's own index and
 // endpoint pages list, and which files are our guide) and page files
 // with each piece of advice and where it stands, or why it is left out.
+// owner-points.json sets the owner's points beside the maker's pages.
 // org/guide-coverage/pending.json names the models not read yet.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,15 +31,18 @@ export const full = (u, bases) => u.replace(/^(\w+):(?!\/\/)/,
 function recordOf(dir) {
   const index = json(path.join(dir, 'index.json'));
   const pages = new Map();
+  let owned = {};
   for (const f of fs.readdirSync(dir).sort()) {
     if (f === 'index.json' || !f.endsWith('.json')) continue;
-    for (const p of json(path.join(dir, f)).pages) {
+    const file = json(path.join(dir, f));
+    if (file.owner) owned = { points: file.points, owner: file.owner };
+    for (const p of file.pages ?? []) {
       const had = pages.get(p.url);
       if (had) had.advice.push(...p.advice);
       else pages.set(p.url, structuredClone(p));
     }
   }
-  return { ...index, pages: [...pages.values()] };
+  return { ...index, ...owned, pages: [...pages.values()] };
 }
 
 export const loadRecords = (root = ROOT) => fs.readdirSync(
@@ -90,8 +94,33 @@ function pageFaults(rec, today, root) {
 function markFaults(rec, root) {
   return rec.guide.flatMap((g) => fs.readFileSync(path.join(root, g),
     'utf8').split('\n').filter((l) => l.startsWith('- ')
-    && !/^- (Official|Reported):/.test(l))
-    .map((l) => `${g}: not marked official or reported: ${l}`));
+    && !/^- (Official|Reported|Owner):/.test(l))
+    .map((l) => `${g}: not marked official, reported or owner: ${l}`));
+}
+
+const VERDICTS = ['agree', 'differs', 'silent'];
+
+function ownerFault(rec, point, marked) {
+  const row = rec.owner.find((o) => o.point === point);
+  if (!row) return 'not compared';
+  if (!VERDICTS.includes(row.verdict)) return 'no verdict';
+  if (!rec.pages.some((p) => p.url === row.page)) {
+    return 'page not in the record';
+  }
+  const name = String(point).startsWith('stage3') ? 'stage 3' : point;
+  const line = new RegExp(`^- Owner: ${name}:`, 'm');
+  return row.verdict !== 'agree' && !line.test(marked)
+    ? 'no "Owner" line' : null;
+}
+
+/** Each owner point has a verdict and a page; unless agreed, a line. */
+function ownerFaults(rec, root) {
+  const marked = rec.guide.map((g) => fs.readFileSync(path.join(root, g),
+    'utf8')).join('\n');
+  return (rec.points ?? []).flatMap((point) => {
+    const bad = ownerFault(rec, point, marked);
+    return bad ? [`${rec.model}: owner point ${point}: ${bad}`] : [];
+  });
 }
 
 /** The whole guide reaches the writer and the judge of its model. */
@@ -118,7 +147,7 @@ export function faults({ root = ROOT, today = new Date(), models,
       out.push(`${id}: listed as pending but has a record`);
     }
     out.push(...pageFaults(rec, today, root), ...markFaults(rec, root),
-      ...reachFaults(rec, kind, root));
+      ...ownerFaults(rec, root), ...reachFaults(rec, kind, root));
   }
   return out;
 }
