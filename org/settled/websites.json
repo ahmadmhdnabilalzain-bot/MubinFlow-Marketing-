@@ -58,6 +58,11 @@
      "at": "skills/web-developer/playbooks/core-web-vitals.md:22",
      "says": "Pages under 2 MB",
      "becomes": "Same condition"
+    },
+    {
+     "at": "skills/cro-specialist/library/f5/video-on-page.md:50",
+     "says": "Hero loop under 1.5 MB",
+     "becomes": "Loop for the first view only"
     }
    ]
   },
@@ -152,6 +157,21 @@
      "at": "tools/lib/asset-3d/budgets.mjs:5",
      "says": "Prop: 40k, 1.5 MB",
      "becomes": "Label as one prop; scenes use own budget"
+    },
+    {
+     "at": "skills/web-developer/library/rich/playbook-3d-menu.md:55",
+     "says": "Menu item: 20k",
+     "becomes": "One item starting point"
+    },
+    {
+     "at": "skills/web-developer/library/rich/playbook-3d-configurator.md:106",
+     "says": "150k triangles, 100 draws",
+     "becomes": "Starting point, not a ceiling"
+    },
+    {
+     "at": "skills/web-developer/library/rich/loading-order.md:182",
+     "says": "1.5 MB cap",
+     "becomes": "Starting point"
     }
    ]
   },
@@ -309,6 +329,16 @@
     {
      "at": "skills/quality-reviewer/frameworks/website-standard.md:89",
      "says": "Two faces at most",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/design-foundations/type/hierarchy-and-numerals.md:21",
+     "says": "Two families, 150 KB",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/design-foundations/experience/senior-page-review.md:26",
+     "says": "Two families, three weights",
      "becomes": "Stays"
     }
    ],
@@ -638,6 +668,69 @@
    "ownerToDecide": [
     "For rich experience pages, report the performance score instead of",
     "failing on it? Recommended: yes; keep search and access at 0.9."
+   ]
+  },
+  {
+   "question": [
+    "What kind of menu does a site use?"
+   ],
+   "answer": [
+    "Booking, buying and paid landing pages show a full bar from 1200 px.",
+    "Brand and experience pages may use a menu button with a full-screen",
+    "drawer at every width. The main action stays visible in both."
+   ],
+   "condition": [
+    "Phone: always a menu button and a visible main action."
+   ],
+   "authority": [
+    "Finished website studies (study-sources.txt); LEDGER 5af, 5ah"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/master-guide-3.md:73",
+     "says": "Full-screen menu drawer",
+     "becomes": "Add where it applies"
+    },
+    {
+     "at": "skills/web-developer/frameworks/responsive-layout.md:102",
+     "says": "Full bar from 1200",
+     "becomes": "Booking and buying pages"
+    },
+    {
+     "at": "skills/web-developer/frameworks/responsive-layout.md:118",
+     "says": "Never a hamburger on desktop",
+     "becomes": "Same condition"
+    }
+   ]
+  },
+  {
+   "question": [
+    "How many fields does a first enquiry form ask?"
+   ],
+   "answer": [
+    "Three to five; more only where each answer changes what happens next."
+   ],
+   "condition": [
+    "A quote or application that needs files or a specification may be",
+    "longer."
+   ],
+   "authority": [
+    "Pool rule; reference forms run from none (mail addresses) to long",
+    "quote forms with uploads"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/cro-specialist/library/j8/b2b-pages.md:37",
+     "says": "Three to five fields",
+     "becomes": "Add the longer-form case"
+    },
+    {
+     "at": "skills/cro-specialist/checklists/pre-handoff.md:48",
+     "says": "Each field has a reason",
+     "becomes": "Stays"
+    }
    ]
   }
  ]
