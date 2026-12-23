@@ -1,0 +1,40 @@
+Launch and way back: stand-in hosts on one machine, 2026-12-23.
+No real host, account or network was used.
+
+Stopped between every two steps, then tried again (launch-kill):
+cpanel | first launch | 120 stops | every next try ended on: Demo
+cpanel | second launch | 100 stops | every next try ended on: Two
+cpanel | way back | 36 stops | every next try ended on: old
+cpanel | way back to the first release | 42 stops | every next try ended on: Demo
+netlify | first launch | 48 stops | every next try ended on: Demo
+netlify | second launch | 44 stops | every next try ended on: Two
+netlify | way back | 8 stops | every next try ended on: old
+netlify | way back to the first release | 8 stops | every next try ended on: Demo
+vercel | first launch | 50 stops | every next try ended on: Demo
+vercel | second launch | 46 stops | every next try ended on: Two
+vercel | way back | 16 stops | every next try ended on: old
+vercel | way back to the first release | 16 stops | every next try ended on: Demo
+
+site-deploy suite:
+ Test Files  55 passed (55)
+      Tests  340 passed (340)
+
+Planted faults (scripts/plant-faults.mjs):
+caught  1 writes outside our folder: 17 failed | 57 passed (74)
+caught  2 switches without proof: 4 failed | 70 passed (74)
+caught  3 writes over their file from an old read: 1 failed | 73 passed (74)
+caught  3 drops their lines when switching: 12 failed | 62 passed (74)
+caught  4 goes back to the kept copy, not to their file of now: 4 failed | 70 passed (74)
+caught  5 does not mend its own half write: 4 failed | 70 passed (74)
+caught  6 clears a folder that is not ours: 1 failed | 73 passed (74)
+caught  7 writes into a folder that was there: 14 failed | 60 passed (74)
+caught  releases: takes theirs off production: 6 failed | 68 passed (74)
+caught  releases: goes over a newer release: 3 failed | 71 passed (74)
+caught  redirects: takes a form their rules redirect: 9 failed | 65 passed (74)
+caught  releases: stays over theirs in silence: 4 failed | 70 passed (74)
+caught  releases: forgets the release before: 4 failed | 70 passed (74)
+caught  takes over a release on no record: 1 failed | 73 passed (74)
+caught  launches without approval: 1 failed | 73 passed (74)
+caught  publishes past a file it emptied: 2 failed | 72 passed (74)
+caught  counts a staged release as live: 1 failed | 73 passed (74)
+17 planted, 0 survived
