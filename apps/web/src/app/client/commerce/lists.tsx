@@ -34,10 +34,14 @@ export function Bookings({ list, say, locale }:
       <span><bdi>{b.name}</bdi> · <bdi dir="ltr">{b.contact}</bdi>
         <br /><span className="app-t-small">{when(b, locale)} ·{" "}
           {say(b.status)}</span>
+        {b.status !== "cancelled" && noteOf(b) && <span
+          className="app-t-small block" data-testid="calendar-note">
+          {say(noteOf(b)!)}</span>}
         {!b.confirmedAt && b.status !== "cancelled" && <span
           className="app-t-small block" data-testid="call">
           {say("callThem")}</span>}</span>
-      {!b.confirmedAt && b.status !== "cancelled" && <Act action={confirmIt}
+      {(!b.confirmedAt || (b.overlap && !b.keepAnyway))
+        && b.status !== "cancelled" && <Act action={confirmIt}
         label={say("confirm")} fields={{ id: b.id, kind: "booking" }} />}
       {b.status !== "cancelled" && <Act action={actOnBooking}
         label={clientLine("site-booking.cancel")[locale]}
@@ -45,6 +49,11 @@ export function Bookings({ list, say, locale }:
     </li>)}
   </ul></Card>;
 }
+
+/** What the client's calendar has to do with a booking, if anything. */
+const noteOf = (b: Lists["bookings"][number]) => b.cancelAsked
+  ? "cancelAsked" : b.status !== "held" ? null
+    : b.overlap && !b.keepAnyway ? "overlap" : "waitingCalendar";
 
 const stateOf = (o: Lists["orders"][number]): string =>
   o.payment && o.state === "awaiting-payment" ? "onDelivery"

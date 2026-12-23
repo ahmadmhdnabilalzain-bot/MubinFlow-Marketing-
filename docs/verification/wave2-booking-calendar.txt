@@ -1,0 +1,30 @@
+W-WAVE2, lane booking-calendar. Where the work stands, 2026-12-23.
+Stopped on the lead's instruction before the lane was finished.
+
+BUILT
+- A client connects Google Calendar and Outlook from the bookings page.
+  The lasting sign-in token is sealed in the secrets store.
+- A booking is written to each linked calendar; busy times in either
+  close the slot.
+- Two people on one time: one is booked, the other is told at once.
+- A calendar that does not answer: the booking is kept and shown as
+  held, and the timed sweep finishes it.
+- A cancellation asked while a calendar is silent is finished later.
+
+RUN (local stand-ins for Google and Microsoft; no live call was made)
+- packages/host-prod: tests/calendar.test.ts and the commerce tests,
+  55 passed, on the in-process PostgreSQL, with a restart and repeated
+  sweeps.
+- packages/site-booking: 43 passed. packages/contract: 3941 passed.
+- apps/web: the existing commerce tests, 7 passed.
+- tsc --noEmit: host-prod, site-booking, contract, web clean.
+- check-lines ok; npm run gen:check exit 0.
+
+NOT YET RUN
+- The scenario from the client's screen through the web routes.
+- The live scenario on a standalone PostgreSQL server.
+
+SOURCES FOR THE STAND-INS
+Google Calendar API v3 events (insert, list, delete) and OAuth web
+server flow; Microsoft Graph v1.0 calendarView and create event;
+Microsoft identity platform code flow.

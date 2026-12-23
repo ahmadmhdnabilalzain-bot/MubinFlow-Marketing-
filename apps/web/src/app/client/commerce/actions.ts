@@ -30,6 +30,13 @@ export async function saveCommerce(form: FormData) {
     : `${PAGE}?field=${encodeURIComponent(r.field)}`);
 }
 
+export async function dropCalendar(form: FormData) {
+  const { h, m, client } = await mine();
+  const p = m.PROVIDERS.find((x) => x === form.get("provider"));
+  if (p) await m.calendarUnlink(h, client, p);
+  redirect(PAGE);
+}
+
 export async function actOnBooking(form: FormData) {
   const { h, m, client } = await mine();
   const r = await m.cancelBooking(h, client, String(form.get("id")));
