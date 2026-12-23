@@ -24,7 +24,8 @@ Home, On Track, Off Track, Calendar, Store. "Partnerships" is a section
 of the home page, not a page. Contact is "Business enquiries", a link.
 Visited: all of these but the Store (an earlier visitor run filmed it: a
 top bar, a turning gift card, a priced product grid). The footer's "Terms"
-link was not followed; /terms typed by hand is the not-found page. The
+link opens a plain terms page at /legal/terms-conditions, with the name and
+Store button but no menu button (/terms typed by hand is not-found). The
 Privacy page is broken: it shows only the policy service's notice that the
 policy is no longer active.
 
@@ -116,7 +117,8 @@ Inner pages, in order of scroll:
   buttons; a framed panel for the next circuit (dates, length, distance,
   first year, laps, session results) over the glowing circuit, two small
   lime arrow buttons in its corner; then a table of rounds with finish
-  and fastest lap, past rounds struck through.
+  and fastest lap, past rounds struck through; a list of seasons 2019 to
+  2026 with place and wins; the "Race Day" countdown; footer.
 
 ## 4. Models and scenes
 
@@ -223,7 +225,8 @@ address shows the lime loader instead.
 | Menu item | cream capitals | roll, lime, photo colour | lime "4" |
 | Footer link | cream capitals | letters roll, 0.4 s | page |
 | Business enquiries | lime pill, arrow | roll; arrow leaves, returns | link |
-| Terms | dark on lime | hand only | not followed |
+| Terms | dark on lime | hand only | loads the terms page |
+| Circuit arrows | two lime squares | hand only | circuit changes |
 | Helmet card | hairline frame | edge lime, then photo | none seen |
 | Result row (On Track) | white on black | row lime, photo floats | none seen |
 
@@ -242,7 +245,12 @@ hand only.
 - On Track results: the pointer picks a race and its photo follows.
 - Helmet grid: hover swaps helmet for the race-day photograph.
 - Calendar: "Track visualiser" and "Calendar list" links, and two arrow
-  buttons beside the circuit (not pressed).
+  buttons beside the circuit that step back and forward a round (it wraps
+  from the last round to the first). In about 1.4 s the old ribbon breaks
+  into dashes and dims, the new one gathers from dashes, and the dates,
+  figures and result table come back behind lime bars.
+- Phone: "Tap to lock" turns into "Back to scroll" with a cross; a finger
+  dragged over the face then opens blobs along its path.
 
 ## 13. Pictures and film
 
@@ -292,8 +300,9 @@ in laurels. No price on this site, no form, nothing asked. Nothing sent.
   the loader is longer than the loading on this line (data centre).
 - 59 requests, 5.3 MB desktop (pictures 2.4 MB, data 2.1 MB, scripts 0.6
   MB); 63 requests, 6.9 MB phone (data 5.1 MB).
-- 60 frames a second at rest on desktop, tablet and phone (RTX 4090). The
-  heaviest chapters were not measured apart.
+- 60 frames a second at rest on desktop, tablet and phone (RTX 4090), and
+  60 on On Track while scrolling and on the calendar circuit. One reading
+  of 33 on the home page, just after recording began.
 - Page height 17 163 px on the desktop, 10 084 px on the phone.
 
 ## 19. The owner's words
@@ -340,18 +349,20 @@ a dead privacy page, and a loader longer than the loading.
 
 ## Second look
 
-23 December 2026, by a later checker (check-3), from the stored recordings.
-Sheets of ten a second: desktop walk 147 of 147, phone 27 of 27 and 17 of
-17; all opened. It replaces an earlier look made from a sample.
+23 December 2026, by a later checker (check-3). Stored recordings at ten a
+second: desktop walk 147 of 147 sheets, phone 27 of 27 and 17 of 17, all
+opened. Then one return visit (rec 002-desktop, 012-phone of check-3). It
+replaces an earlier look made from a sample.
 
 | Point | Corrected or added |
 |---|---|
+| 1, 11 | the terms page; the circuit arrows |
 | 2, 3 | the helmet reveal repeats by itself; statement of seven lines |
 | 3 | wall ground timing; sixteen helmets; partners, socials, footer |
-| 3 | On Track has six statement lines and more blocks than were listed |
+| 3 | blocks on On Track and Calendar that were not listed |
 | 4 | the gap that runs round the circuit |
 | 9, 10, 11 | menu, hover, page change and card times at 30 a second |
-| 12, 19 | phone lock button; sixteen helmets, not twenty |
+| 12, 19 | arrows and phone lock pressed; sixteen helmets, not twenty |
+| 18 | frame rates on On Track and the circuit |
 
-Unseen: the Store (another site); the calendar's arrow buttons pressed;
-the Terms link; frame rate in the heaviest chapters.
+Unseen: the Store (another site).

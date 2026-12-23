@@ -17,8 +17,9 @@
 
 One page, one world. States inside it: loading, title planet, loading
 again, opening speech, the open town, the errand checklist, the outfit
-panel. No about, contact, legal or menu page and no outward link. Any
-address, /privacy included, serves the same page with status 200, so
+panel and the gesture panel. No about, contact, legal or menu page and no
+outward link.
+Any address, /privacy included, serves the same page with status 200, so
 there is no not-found page.
 
 ## 2. Arrival
@@ -132,7 +133,8 @@ the street. 0.5 to 1.3 s, straight edge, about 8 degrees, eased.
 | Checklist | list icon | square tilts a little | card grows |
 | Music | note | square tilts, hand | note struck out at once |
 | Outfit | shirt | not timed | panel, camera swing |
-| Emote | face | not seen | not pressed |
+| Emote | face | hand cursor | panel of ten grows 0.35 s |
+| A gesture | small picture | hand | floats over the head |
 | Outfit arrows, X | grey, red X | not seen | X closes |
 
 On opening the panel the side squares shrink to nothing in 0.2 s and the
@@ -145,9 +147,17 @@ change. System arrow and hand only.
 - Drag to turn the camera.
 - Talk on with the arrow; read the errand list.
 - Outfit: four rows of left and right arrows; no labels, and by their
-  height they are hair, top, skirt and shoes (estimate, none pressed).
-- Emote button for a gesture (not tried).
+  height they change hair, top, skirt or shorts, and shoes.
+- Emote button: a card of ten small drawings (skull, box, paper roll,
+  hourglass, magnifier, compass, shoe, poop, heart, hand) grows from the
+  button in 0.25 s and the drawings pop in by 0.35 s. Choosing the hand
+  floated it above a figure's head.
+- A passer-by answers in a small typed bubble over the head (on lunch
+  break).
 - Meet others: several strangers moved through the same street.
+- Outfit changes swap in one frame and were still worn on the next visit.
+- A later visit began by a boat in the harbour with another default
+  character, so start and figure are not fixed.
 - Errands are the goal; none was finished in our walk.
 
 ## 13. Pictures and film
@@ -187,8 +197,9 @@ must search for them.
   end of rec-052 at 37 s.
 - rec-049 held the title only (Begin never tapped); rec-052 went through
   Begin, the opening speech and a run up steps.
-- 60 frames a second. Tablet: could not be seen (no rental credit for
-  another machine at the time of the second visit).
+- Tablet (1024 x 1366): the phone's layout widened; title fills the width,
+  speech box almost full width, the same four squares, others in the
+  street, 60 frames a second.
 
 ## 18. Speed
 
@@ -236,18 +247,17 @@ on a large screen, and a camera that enters walls and the character.
 
 ## Second look
 
-23 December 2026, by a later checker (check-3), from the stored recordings.
-Sheets of ten a second: desktop walk 60 of 60, phone 16 of 16 and 19 of
-19; all opened. It replaces an earlier look made from a sample.
+23 December 2026, by a later checker (check-3). Stored recordings at ten a
+second: desktop walk 60 of 60 sheets, phone 16 of 16 and 19 of 19, all
+opened. Then one return visit (rec 017-desktop, 027-tablet of check-3). It
+replaces an earlier look made from a sample.
 
 | Point | Corrected or added |
 |---|---|
-| 2 | loader, sheet and button times; phone ready time |
-| 3 | Begin, entry and outfit times; title letters flip |
+| 2, 3 | loader, button, Begin, entry and outfit times; letters flip |
 | 7 | typing speed |
 | 9 | errand counts are 0 of 3 and 0 of 2, not 0 of 1 |
-| 11 | hover tilt, hand cursor, side squares' timing |
-| 17, 18 | phone recordings, camera fault, times to act |
+| 11, 12 | hover tilt; gesture panel; outfit arrows pressed |
+| 17 | tablet seen; camera fault on the phone |
 
-Unseen: tablet; the emote button; a finished errand; an outfit arrow
-pressed; what the sounds are, by ear.
+Unseen: a finished errand; what the sounds are, by ear.
