@@ -1190,5 +1190,15 @@
    "tools/audit-read.test.mjs"
   ],
   "why": "code keeps the reading record; the lists are not at zero yet"
+ },
+ {
+  "id": "5ac",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/app-look.test.mjs",
+   "tools/app-look-carried.test.mjs"
+  ],
+  "why": "the order holds his pick; the screens are still to be made"
  }
 ]
