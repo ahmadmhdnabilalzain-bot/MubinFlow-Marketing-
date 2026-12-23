@@ -266,14 +266,22 @@ cards.
 
 ## Second look
 
-Sheets opened of made: desktop walk 100 of 100 sheets (99 frame sheets and
-the sound picture), phone walk 23 of 23
-sheets, at most eight pictures at a time, counted with
-tools/sheets-seen.mjs. Then one return visit (2026-12-23) tried on the live
-page: the five diamonds, hover and click on both Launch App buttons and hover
-on Telegram and X, a drag, the corners, the keys, sound, a phone tap on the
-top button, the phone and tablet walks to the foot, speed and weight, and an
-unknown address. The visit's recordings were read as low-rate contact sheets.
+Every kept recording was opened whole, at most eight sheets a turn, counted
+with tools/sheets-seen.mjs. The two walks were cut finer than one a second.
+
+- desktop-walk: 100 of 100 sheets (99 frame sheets and the sound picture).
+- phone-walk: 23 of 23 sheets.
+- study-j-054, desktop: 11 of 11 sheets.
+- study-j-067, phone: 3 of 3 sheets.
+- r10-001, desktop: 7 of 7 sheets.
+- r10-012, desktop: 3 of 3 sheets.
+- r10-015, phone: 5 of 5 sheets.
+- r10-021, tablet: 5 of 5 sheets.
+
+One return visit (2026-12-23) tried on the live page: the five diamonds, hover
+and click on both Launch App buttons and hover on Telegram and X, a drag, the
+corners, the keys, sound, a phone tap on the top button, the phone and tablet
+walks to the foot, speed and weight, and an unknown address.
 
 Unseen: the app behind Launch App (the button goes nowhere yet); the pages
 behind Telegram and X (other sites); whether the scene is a fluid simulation

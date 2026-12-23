@@ -80,7 +80,8 @@ every change up to the film cards.
    third a frosted panel (icon, small title, three lines, one large closing
    line); right the scene: a) paper cup on the coaster, b) the same scene
    in heat colours with a formula and scale, c) top view fading to orange
-   pencil sketches round a measured circle.
+   pencil sketches round a measured circle; each stroke glows green as it
+   is drawn, then settles to orange.
 9. Name, ch-name-arcs (77 to 85 s; 5%). Drawn circles with handles become
    the two Os; the name fills the width, then shrinks onto the coaster.
 10. Flip message, ch-flip-message (85 to 110 s; 15%, mostly a held top
@@ -329,10 +330,28 @@ sent.
 
 ## Second look
 
-23 December 2026, by the closing checker. Sheets opened at most eight a
-turn and counted with tools/sheets-seen.mjs: desktop walk 317 of 317 sheets
-(316 cut 320 wide and the sound chart) and phone walk 131 of 131 sheets. One
-return visit on the same day, to try what was open.
+23 December 2026, by the closing checker. Every kept recording was opened
+whole, at most eight sheets a turn, counted with tools/sheets-seen.mjs.
+The first two walks were cut at 10 a second, the rest at one a second.
+
+- desktop-walk (the stepped first walk): 317 of 317 sheets, desktop.
+- phone-walk: 131 of 131 sheets, phone.
+- b2-desktop-walk-stepped: 23 of 23 sheets.
+- b2-desktop-walk-reader: 14 of 14 sheets.
+- b2-footer-states: 3 of 3 sheets.
+- b2-privacy-link: 1 of 1 sheets.
+- b2-first-screen-hovers-sidetab: 2 of 2 sheets.
+- b2-release-buttons: 1 of 1 sheets.
+- b2-versions-and-drag: 2 of 2 sheets.
+- b2-hand-hover: 1 of 1 sheets.
+- b2-friction-drag: 1 of 1 sheets.
+- b2-phone-walk-full: 6 of 6 sheets.
+- b2-phone-menu: 1 of 1 sheets.
+- b2-tablet-walk (ends in the grip chapter): 4 of 4 sheets.
+- return visit, desktop: 12 of 12 sheets.
+- return visit, tablet: 11 of 11 sheets.
+
+One return visit was made on the same day, to try what was open.
 
 | Point | Result |
 |---|---|
