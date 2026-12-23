@@ -22,7 +22,7 @@ Promise<number> {
 
 const claimed = async (o: WorkerOptions, free: number) => free <= 0 ? []
   : claim(o.db, o.now, o.id, free, o.settings ?? QUEUE_DEFAULTS,
-    async (u) => stopped(o, u, "lease-lost"));
+    async (u) => stopped(o, u, u.lastCause ?? "lease-lost"));
 
 async function runUnit(o: WorkerOptions, u: Unit) {
   const how = await execute(o, u);

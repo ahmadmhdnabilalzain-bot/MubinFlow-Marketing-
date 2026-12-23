@@ -7,6 +7,7 @@ import {
 import type { NewUnit } from "@payroll/marketing-queue";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
+import { clientRecords } from "./client-records";
 import {
   runPostUnit, scheduleOrderJobs, type ContentPiece, type ScheduleConfig,
   type SchedulePorts,
@@ -56,10 +57,11 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
       : { ok: false, reason: "unpaid" } };
   const records = memoryRecords();
   const notified: unknown[] = [];
+  // the client's own records, which the post step judges against
+  const { market, seeded, ports: own } = clientRecords((n) =>
+    notified.push(n));
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t", ports: {},
-    host: { run: {}, ports: { notify: { put: async (_c: string,
-      n: unknown) => { notified.push(n); return { ok: true }; } },
-    store: { get: async () => ({ ok: false }) } } } } as never;
+    host: { run: {}, ports: own } } as never;
   const tick = (at: string) => scheduleOrderJobs(e, ports, "demo-bakery", at);
   const drain = async (at: string) => {
     const out: string[] = [];
@@ -70,5 +72,5 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
     return out;
   };
   return { fake, ports, queue, state, tick, drain, records, e,
-    };
+    market, seeded, notified };
 }

@@ -67,6 +67,8 @@ export type ScheduleState = { step: Step; since: string;
   failures: Record<string, number>; held: Record<string, string[]>;
   /** Times a post was sent back to the queue after a refusal. */
   attempts: Record<string, number>; asked: string[];
+  /** Of those, the times it was held: a hold is not a try. */
+  freed?: Record<string, number>;
   /** The fingerprint of each piece when it was first seen: what the
    * client was shown, to be the file that is sent. */
   shown: Record<string, string>;
@@ -111,7 +113,8 @@ export const gateCtx = (r: Run) => ({ now: r.at, profileId: r.cfg.profileId,
       r.s.planned[id]!.publishAt })) });
 
 export const POSTS = "schedule-post";
-export type PostResult = { state: "posted" | "failed"; at: string;
+export type PostResult = {
+  state: "posted" | "failed" | "held" | "partial"; at: string;
   /** Which queued try this is the answer of. */
   attempt?: number;
   uploads?: Uploaded[];
