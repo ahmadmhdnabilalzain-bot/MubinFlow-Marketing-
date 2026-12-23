@@ -1293,5 +1293,14 @@
    "docs/briefs/w-sector-bar.md"
   ],
   "why": "the four steps follow the study, which is under way"
+ },
+ {
+  "id": "5an",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "a one-time order, carried out in the handover"
  }
 ]

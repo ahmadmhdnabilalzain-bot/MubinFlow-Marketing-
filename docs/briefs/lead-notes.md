@@ -409,3 +409,22 @@ two approval lines, lines listed by w-comments and w-positioning.
   tried" or "could not be confirmed" in its table sends it back.
 - A lane refused a machine for credit usually carries the old tool: it
   merges this branch first.
+
+## 23 December, 19:20Z (the move)
+
+- State and next steps: docs/handover/2026-12-23-*.md. The three bundles
+  there hold branches that only the lead's container had: a lead pushes to
+  one branch, so they travel as files. Unpack, push, then delete them.
+- Checkers opened up to forty pictures at once; those above eight never
+  reached them, and counts were too high for hours. Prove a count with
+  tools/sheets-seen.mjs from the first site, not at the end.
+- One site was counted as passed on a report and had to be taken back in
+  front of the owner. The lead reads the study before the owner hears it.
+- Give one site to one lane. Lightship, Seed, KPR and Santioni were given
+  twice, and two texts must now be joined by hand.
+- A recording over about 1 GB does not go into the store in one piece:
+  cut it into parts of about two minutes (ffmpeg -c copy) first.
+- A checker's session is full after two or three sites at ten pictures a
+  second: give it two, then a fresh one.
+- One full tools run takes over three hours in the container beside other
+  work; online it runs in eight parts. Let the pull request do it.
