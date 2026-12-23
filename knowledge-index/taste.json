@@ -2917,6 +2917,35 @@
    [63,2,"Suits and does not suit"]
   ]},
   {"file":
+   "casa-momo.md",
+   "hash":"d11e0b9b1a",
+   "tags":[
+   "page","book","apartments","dark","name","photograph","link","words"
+  ],"sections":[
+   [1,1,"Casa Momo"],
+   [15,2,"1. Page list"],
+   [22,2,"2. Arrival"],
+   [32,2,"3. Shot list"],
+   [53,2,"4. Models and scenes"],
+   [59,2,"5. Materials, light, effects"],
+   [67,2,"6. Colour and theme"],
+   [73,2,"7. Type"],
+   [81,2,"8. Layout"],
+   [88,2,"9. Menu and moving about"],
+   [95,2,"10. Page changes"],
+   [101,2,"11. Buttons, links, cursor"],
+   [112,2,"12. Play"],
+   [118,2,"13. Pictures and film"],
+   [124,2,"14. Sound"],
+   [128,2,"15. Words"],
+   [135,2,"16. How it sells"],
+   [144,2,"17. Phone"],
+   [152,2,"18. Speed"],
+   [157,2,"19. The owner's words"],
+   [165,2,"20. Why it feels expensive"],
+   [175,2,"21. For our agents"]
+  ]},
+  {"file":
    "cat-labs.md",
    "hash":"351e779b0e",
    "tags":[
@@ -3295,17 +3324,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"a83091b1f9",
+   "hash":"ea7e115824",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [79,2,"Ten patterns that separate the top from the average"],
-   [131,2,"Gulf and Arabic pieces"],
-   [186,2,"Gulf government services"],
-   [219,2,"Not studied"],
-   [268,2,"Choosing"]
+   [80,2,"Ten patterns that separate the top from the average"],
+   [132,2,"Gulf and Arabic pieces"],
+   [187,2,"Gulf government services"],
+   [220,2,"Not studied"],
+   [269,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
