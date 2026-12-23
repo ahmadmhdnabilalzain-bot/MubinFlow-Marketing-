@@ -4967,3 +4967,12 @@ The owner's words are in
   guide, each piece of advice is in our guide or left out with a reason,
   and the whole guide reaches the agents' calls; no paid film or picture is
   made with a model whose record is not complete.
+- **5ax** (2026-12-23) Owner gave a guide for cinematic films (beat sheet,
+  Blender blocking, sheets and key pictures, clips from named references,
+  finishing, 50 things to avoid) and one for motion graphics (titles from
+  Blender, small words by code, transparent overlays): "maybe these
+  guidelines for cinematic movies would help"; and "for aspect ratio it
+  depends on the platform though". Rule: both are our film agents' method,
+  the shape follows the platform, and where a maker's page or an earlier
+  decision of his differs the guide's last part says which holds
+  (`docs/briefs/attachments/owner-film-guide.md`).

@@ -1056,5 +1056,19 @@
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
+ },
+ {
+  "id": "5ax",
+  "grade": "partial",
+  "unit": "w-film-standard",
+  "plan": [
+   "The guide reaches every film agent's call, the shape set by platform;",
+   "Blender blocking, title kit and finishing steps, each with a check."
+  ],
+  "files": [
+   "tools/lib/social-genfilm.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
  }
 ]

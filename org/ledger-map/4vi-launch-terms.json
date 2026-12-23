@@ -1384,5 +1384,14 @@
    "org/craft-handover.json"
   ],
   "why": "maker pages are handed over in part; no record of each page exists"
+ },
+ {
+  "id": "5ax",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/attachments/owner-film-guide.md"
+  ],
+  "why": "filed as a guide; not yet in the agents' calls or checks"
  }
 ]
