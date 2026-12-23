@@ -4,16 +4,21 @@
 - Kind: brand world of a Web3 collectibles and story project (Keepers)
 - Business and audience: a 10,000-piece digital character collection and its
   fiction; collectors, fans, partners and recruits
-- Source: the owner's reference list (rule 5af); studio credit as listed in
-  our bar file: Resn (not checked on an award page yet)
+- Source: the owner's reference list (rule 5af); studio credit on an award
+  page: "KPR by Resn", Awwwards Site of the Day, 26 December 2022
+  (https://www.awwwards.com/sites/kpr, search excerpt read 2026-12-23)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
-  frames a second; phone walk 390 wide
-- Status: second look begun, not finished (see "Where this stands").
-  Both walks read sheet by sheet; a short return visit for the menu
-  and the inner pages.
+  frames a second; phone walk 390 wide; return visit at 1920 x 1080,
+  390 x 844 and 1024 x 1366
+- Status: complete for what a visitor can see without an account; what
+  stays out of reach is under "Unseen:"
 - Store: kpr/ (desktop-walk.mp4, phone-walk.mp4, frames in
-  *-study-j-kpr-frames.tar with its list frames.md); return visit at
-  1920 x 1080: rec-20261223-185258-check-16-001-desktop1080.mp4
+  *-study-j-kpr-frames.tar with its list frames.md); earlier recordings
+  rec-20261223-183818-study-j-041-desktop.mp4 and
+  rec-20261223-185258-check-16-001-desktop1080.mp4; return visit
+  rec-20261223-205305-r9-001-desktop1080.mp4,
+  rec-20261223-205956-r9-016-phone.mp4 and
+  rec-20261223-210232-r9-027-tablet.mp4
 
 Times are on desktop-walk.mp4. 0 to 2.3 s is the previous page leaving.
 
@@ -32,9 +37,15 @@ Kinds seen:
 - Media: filters All 71, Image 31, Video 34, Audio 6; a floating file
   viewer (trailer 0:41 with a play ring) and a column of file data.
 - Protocol: its own blue theme, tabs Vision, World, Characters, Portal,
-  Union, and "Hold [spacebar] for K.A.I mode".
+  Union, a sphere drawn as a thin circle with waving lines, and the button
+  "Hold [spacebar] for K.A.I mode".
+- About: one statement in huge capitals, then two tilted film cards.
+- Sign in: not a page but a panel (section 11).
+- Legal: Privacy Policy, Terms of Service, License in the footer. Privacy
+  opened: "Legal / Privacy policy", revision date 29.08.22 in a left
+  column, the title in very large tight capitals, one narrow text column.
 - Not found: "Oh no" at giant size, one line, "Go to homepage".
-Not opened: Careers, sign-in, legal pages.
+- Careers is an outside link (arrow mark), left alone.
 
 ## 2. Arrival
 
@@ -84,7 +95,7 @@ Ch 6, the Keep (128 to 166 s; ch6-keep)
 - Cards of a city fly apart and join into one painting: floating towers,
   ships with blue jets, rays of light; a pillar pulses pink, violet and teal
   on a cycle of about 3 s. A figure stands on a ledge. A "Click and hold" pill
-  follows the pointer (not tried).
+  follows the pointer; holding it is in 12.
 Ch 7, two factions (166 to 188 s; ch7-factions)
 - Pink painting, a man near the camera, a woman with a floating robot
   behind; small red electric arcs flick on the glove.
@@ -99,9 +110,13 @@ the brand statement in huge capitals, its lines darkening one by one.
 
 ## 4. Models and scenes
 
-Mostly flat painted layers in depth (parallax) and textured card planes that
-tilt and fold in 3D; one modelled crystal; no free-roaming 3D space. The
-collection wheel is cards on a curve.
+The painted scenes are not flat pictures. The home page loads 6 binary 3D
+models (.glb, about 1.6 to 5.7 MB each: named for the universe, the
+project, the landing, the factions, the Keep and the collection) and 34
+compressed textures (.ktx2; face, hair, cloth, light beam, cards). Painting
+is baked on to simple 3D shapes that the camera moves past, plus tilting
+card planes and a card wheel on a curve. There is no free roaming: the
+scroll drives the camera. The phone gets 6 smaller models and 5 textures.
 
 ## 5. Materials, light, effects
 
@@ -150,7 +165,10 @@ bleed art elsewhere.
   capitals: the current one sits in a lime notched box with its page
   number, a hovered one in a white box with its number.
 - Below them: Connect, Buy on, language, year; a sound mark at the foot
-  and a cross to close. Escape did not close it in this visit.
+  and a cross to close. Escape did not close it in the walk.
+- Phone: the panel fills the screen: "Discover", the six names, the current
+  one in the lime box "Page 001", then Connect (Twitter, Discord), Buy on
+  (OpenSea), US-EN, year and sound mark in ruled rows. Sign in stays.
 - Each inner page keeps the frame, the mark and its own header tabs.
 - Footer links on a four-column black grid; current item boxed white.
 
@@ -167,35 +185,55 @@ white loader, about 1.6 s (303.9 to 305.6 s).
 | Menu name | white capitals | white notched box | page opens |
 | Header name | small grey | bullet, rest dim | jump |
 | Portrait | flat tile | picture insets in tile | black panel |
-| Sign in | white notched tab | not read | not used |
-| Play ring | circle and triangle | not read | not tried |
-| "Click and hold" | crosshair and label | follows | not tried |
+| Sign in | white notched tab | pointer only | panel, page dims |
+| Play ring | circle and triangle | ring stays | film fills screen |
+| "Click & hold" | ring, crosshair | follows | held view (below) |
+| K.A.I button | white tab, key cap | turns black | mode opens |
+| Footer link | white text | current one boxed | page opens |
 
-System pointer plus a hand on controls.
+- Sign in: a white notched card in the middle, about 0.5 s to draw: compass
+  mark, "Welcome back Keeper" typing in, Email, Password, "Forgot
+  password?", a black Sign in bar, Google, "Sign up", a cross. Nothing was
+  typed or sent.
+- The pointer is the system one plus a hand on controls.
 
 ## 12. Play
 
-A wheel of cards that turns by itself (a step about every 1.3 s: 0.3 s
-moving, the rest held); gallery search, filters, shuffle and portrait
-panel; media file viewer; a hold gesture on the Keep painting and a
-spacebar mode on Protocol. Neither hold was carried out: not seen what
-they give back.
+- A wheel of cards that turns by itself (a step about every 1.3 s: 0.3 s
+  moving, the rest held); gallery search, filters, shuffle and portrait
+  panel; a media file viewer.
+- Hold on the Keep painting (held about 5 s): the painting darkens, "THE
+  KEEP" slides in vertically at the left, and small windows arrive: a violet
+  reactor view, a grey 3D model of the floating city that turns, a cloud
+  sample and tiny data lines. Letting go puts the painting back.
+- K.A.I mode on Protocol (the button held 6 s): the page turns black, the
+  lines in the circle thicken and move, a scope runs down the left with "147
+  WPM" and "K.A.I transmission", a "REC. ID #8472 approved" tag and "Scroll
+  at any point to exit" with a cross at the top. It stays after release; the
+  cross closes it.
+- Play on the trailer fills the screen with a rendered 3D film (green and
+  violet, stone figures, a helmeted head, swords), with pause, time, sound
+  and full-screen controls; Escape leaves.
 
 ## 13. Pictures and film
 
-Original painted character art with a consistent style (anime-like shading,
-strong rim light), used full-screen and in cards. A film inside one card was
-offered, not played.
+Painted character art in one style (anime-like shading, strong rim light),
+full-screen and in cards; separate from it, a rendered 3D trailer in the
+media library. A generated or rendered film and painted stills can share one
+site when palette and light agree.
 
 ## 14. Sound
 
-Silent in the walk until 290.7 s; then a steady beat about every 0.54 s
-(roughly 111 a minute) until 303 s, and again at 313.6 s. Invited by "Click
-to enable sound" in the loader. What starts it: not established; not heard
-by a person.
-A sound mark sits at the foot of the menu panel and of the inner pages;
-it was clicked once. On the return recording sound runs from 78.8 to
-123.2 s and is silent otherwise; what started it is not established.
+- The loader asks: "Click to enable sound" (phone: "Tap to enable sound").
+- Desktop return visit, by sound detection on the recording: silent until
+  the first click (Sign in, 43 s), then sound until about 62 s, when the
+  mark at bottom left was clicked; then silent, except during K.A.I mode
+  (about 136 to 172 s) and the trailer (about 207 to 223 s).
+- Phone: silent until the first tap (the menu, 26 s), then sound to the end.
+- The first walk heard a steady beat about every 0.54 s (about 111 a
+  minute). So: nothing plays before a gesture, and one mark turns it off.
+- Unseen: what the music and effects sound like: no person has listened;
+  only loudness over time was read.
 
 ## 15. Words
 
@@ -212,75 +250,108 @@ top; mail, social links and a brand book at the foot. No price was seen.
 
 ## 17. Phone
 
-- One column. Seen in the 57 s walk: loader with "Tap to enable sound",
-  the word KPR opening onto the face, the three-word line, the floating
-  cards, the sky with "You are a Keeper" and its question on one screen,
-  and the 10K count-up.
+- One column, same order as the desktop. Loader with "Tap to enable sound",
+  the word KPR opening on to the face, the header as logo, menu mark and
+  Sign in, the paragraph at the top right, the three-step line at the foot.
+- Cards of the world stack and tilt; the sky with "You are a Keeper" and its
+  question; 10K counting up; "10,000 unique digital collectibles" with the
+  line that each is built from over 400 hand-painted parts; one large card
+  turning on violet.
+- The Keep, the factions and the world keep full-height art, each with a
+  caption and "Tap & hold"; then KEEPERS with three tilted pictures, the
+  closing question and a three-block black footer with the brand book.
 - A large white bracket mark wipes in over the sky words and stays for
-  about 9 s (37.5 to 46.9 s), covering letters.
-- The walk ended before the collection wheel, the Keep, the factions,
-  the world and the footer: not seen on a phone.
-- Menu panel on phone, tablet and frame rate: not seen.
+  about 9 s in the first walk (37.5 to 46.9 s), covering letters.
+- Tablet 1024 x 1366: the site refuses the screen: "Error // Resolution not
+  supported", a line asking to resize the window, and RESIZE at giant size.
+  Nothing scrolls. This is the clearest thing not to copy.
 
 ## 18. Speed
 
-- Desktop: about 30 s to the hero in this walk, with 22 s stuck at 0%
-  (RTX 4090, data centre line); About page 1.6 s. Phone walk: hero within
-  about 3 s. 60 frames a second read at rest on the hero.
-  Weight not read.
+- First walk, desktop: about 31 s to the hero, with 22 s held at 0% (RTX
+  4090, data centre line); About page 1.6 s. A later fresh load on the same kind
+  of machine showed the hero by the first still, about 25 s after opening.
+- Browser figures on the home page, desktop: first picture 2.3 s, load 3.0 s,
+  network quiet 8.0 s, 595 requests, about 48 MB (49,537 KB), 55 frames a
+  second. Phone: 2.1 s, 2.2 s, 7.5 s, 395 requests, about 23 MB, 60.
 - Two gaps in the first walk: about 10 s of blank white after the word
   Keepers, before the footer (210 to 220 s), and mostly blank chapters
   when scrolling back up quickly (255 to 277 s).
+- 48 MB for a home page is far past what a shop or clinic could ask of a
+  visitor on mobile data.
 
 ## 19. The owner's words
 
-- "Interactive 3D spatial exploration": cards and layers move in depth; free
-  exploration of a 3D space was not found.
+- "Interactive 3D spatial exploration": real 3D shapes with painted skins,
+  moved by the scroll, and a turning city model on hold; no free
+  exploration.
 - "Real-time glitch / post-processing shaders": striped glitch wipes, letter
   scrambles and logo shards: found.
-- "Kinetic HUD overlays": hairline frame, labels, compass and progress strip:
-  found, mostly still.
+- "Kinetic HUD overlays": hairline frame, labels, compass, progress strip,
+  the held Keep view and the K.A.I scope: found.
 
 ## 20. Why it feels expensive
 
 1. One art director's hand in every painting.
-2. The notched card shape as frame, transition and button.
+2. The notched card shape as frame, transition, panel and button.
 3. White editorial chapters that rest the eye between paintings.
 4. Micro-labels and grid lines that make the world feel documented.
 5. A logo used at giant size twice (arrival and foot) and nowhere else.
+6. Holding something changes the world in front of you, not just a button.
 
-A cheaper version would use generated art in mixed styles, plain fades and a
-card grid.
+A cheaper version would use art in mixed styles, plain fades and a card
+grid.
 
 ## 21. For our agents
 
-- Principle: take one shape from the brand and use it for frames, wipes and
-  buttons.
+- Principle: take one shape from the brand and use it for frames, wipes,
+  panels and buttons.
 - Principle: alternate a full picture chapter with a white reading chapter.
 - Principle: let copy arrive as the reader reaches it, but keep it readable
   when the effect cannot run.
-- Recipe: layered painted or generated art (one style, client approved) cut
-  into depth planes; a curved card wheel; clip-path notched sheets; a short
-  shader glitch between chapters; scroll-linked type. The client supplies or
-  signs off every picture, the story and the rights to them.
+- Principle: never refuse a screen size; give it the phone layout.
+- Recipe: layered painted or generated art (one style, client approved) on
+  simple 3D shapes or cut into depth planes; scroll moves the camera; a card
+  wheel; clip-path notched sheets; a short glitch shader between chapters;
+  one hold gesture that reveals detail, with a tap fallback. Keep the first
+  screen under a few MB and load later chapters on demand. The client
+  supplies or signs off every picture, the story and the rights to them.
 - A small business would keep: a loader under 2 s or none, labels of 12 px
-  or more, and a buy or contact step in view.
+  or more, sound off until asked, and a buy or contact step in view.
 - An idea to adapt, never a scene to copy.
+
+## Second look
+
+2026-12-23: the walks read sheet by sheet, at most eight at once: desktop
+110 of 110 sheets, phone 15 of 15 sheets. Then a 24-minute return visit.
+
+| Point | Was | Now |
+|---|---|---|
+| 4 Models | flat layers, one crystal | 6 painted 3D models |
+| 12 Holds | none carried out | Keep view and K.A.I mode held |
+| 12, 13 Film | offered, never played | rendered 3D trailer played |
+| 11 Sign in | unused | panel opened, nothing typed |
+| 14 Sound | what starts it unknown | the first click or tap |
+| 17 Phone | page ended at 10K; no menu | whole page and menu seen |
+| 17 Tablet | unseen | the site refuses 1024 x 1366 |
+| 18 Weight | unknown | about 48 MB desktop, 23 MB phone |
 
 ## Where this stands
 
-Sheets opened of made: desktop walk 110 of 110, phone walk 16 of 16.
-Return visit recording: stored, watched only through live stills, not
-cut into sheets.
-Open: hold on the Keep and spacebar mode; video play; sign-in panel;
-hover and press at 30 a second; the rest of the phone page; phone menu;
-tablet; sound heard with the switch; weight; fresh-load timing.
-Sections 4 to 8 and 10, 13, 15, 19 to 21 were not rewritten and still
-rest on the writer's draft; inner-page type, layout and colour are not
-in them yet.
-Next step: cut the return recording, then one visit for the open list.
-The store also holds the writer's later recording, not watched by this
-check: rec-20261223-183818-study-j-041-desktop.mp4. Watch it before any
-new visit.
-Counted with tools/sheets-seen.mjs: every sheet above is seen.
-tools/site-study-pass.mjs refuses this study: it is not to be marked.
+Sheets opened of made: desktop walk 110 of 110, phone walk 15 of 15.
+The return visit recordings were cut at one picture a second and every
+sheet opened. Tried on that visit: sign-in panel, sound mark, hold on the
+Keep, K.A.I mode, the trailer, the footer pages, phone menu and full phone
+page, tablet, weight and load figures.
+Sections 5 to 8, 10, 15 and 16 rest on the first walk; type sizes are
+estimates from stills.
+Unseen: anything behind an account (sign in and sign up were opened only,
+nothing typed): we make no account.
+Unseen: the Careers page: an outside link, not part of the site.
+Unseen: the hold on the Factions and World art, and "Tap & hold" on a
+phone: only the Keep and K.A.I holds were held on the one visit.
+Unseen: the spacebar as the way into K.A.I mode: the on-screen button was
+held instead, and the mode was already open when the key was pressed.
+Unseen: the journal, gallery and media pages on a phone: only home and the
+menu were walked at 390 wide.
+Unseen: the sound as a listener hears it: recordings have no listener.

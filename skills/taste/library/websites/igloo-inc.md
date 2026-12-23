@@ -171,10 +171,10 @@ smeared, then shrinks into place.
 | Sound | icon and state | letters re-scramble | state flips |
 | Crystal | labels | glowing mesh trail | detail, 1.3 s |
 | Close | 4 corner brackets | re-scramble | back, 0.7 s |
-| Carousel name | in brackets | re-scramble | not followed |
+| Carousel name | in brackets | re-scramble | social page, same tab |
 | Carousel arrow | thin line | no change seen | shape changes |
-| Next name | faint | no change seen | not tried |
-| Link tags | grey text in [ ] | re-scramble, whiter | not followed |
+| Next name | faint | no change seen | arrows move the set |
+| Link tags | grey text in [ ] | re-scramble, whiter | outside links |
 
 A scramble lasts 0.3 s (Close) to 0.5 s (link rows). The crystal mesh is a
 triangle net that lights under the pointer within 0.2 s and trails it.
@@ -201,7 +201,9 @@ Off on a first visit; switch bottom left, on every chapter. The first click
 on a crystal or a carousel arrow turns it on by itself (both seen), and it
 stays on after a reload. Measured on the track, not heard by a person:
 silent until on, then continuous, mostly under 2 kHz, one 120 s loop with a
-0.2 s gap; short high-band bursts. Wind, music or effects: not verified.
+0.2 s gap; short high-band bursts. Return visit: a fresh desktop load showed
+"Sound: Off" and was silent until the label was clicked; on a 1024 x 1366
+tablet the first scroll turned it on.
 
 ## 15. Words
 
@@ -229,13 +231,15 @@ three social links. Nothing was sent.
   60 frames a second. A tap on a crystal opens its page: Close in corner
   brackets top right, Summary, Discover, Visit.
 - Tablet 768 x 1024: the desktop composition narrowed, "Scroll down" kept,
-  same chapters by flicks, 60 frames a second.
+  same chapters by flicks, 60 frames a second. Recorded again in motion at
+  1024 x 1366: the same scene and manifesto, the crystal stage with "Click to
+  explore", changes on scroll with the same fog.
 
 ## 18. Speed
 
 - Grey screen, then the first 3D picture about 2.5 s later; ready about 7 s.
 - 60 frames a second at rest and after every change on desktop, tablet and
-  phone. Rates during a change: could not be read; no stall visible.
+  phone. 60 also read right after a push, while the change ran; no stall.
 - Figures (empty cache, data-centre line): 92 requests, 14 960 KB, of which
   scripts 420 KB and data 14 537 KB; page load event 96 ms (the shell
   only); network quiet after 2.0 s desktop, 1.5 s phone.
@@ -307,16 +311,21 @@ visit (rec2-*.mp4); walks and hovers re-checked at 10 to 30 a second.
 The main walk and the phone walk opened again in full, at most eight at
 once: desktop 42 of 42 sheets, phone 95 of 95 sheets.
 
-Still unseen: frame rate during a change; why a change sometimes holds
-half way; the links (not followed); the sound by ear; the tablet in motion
-(stills only); whether a fresh phone browser starts with sound off.
+Return visit, one machine shared with the other site of this lane: the
+carousel arrows and name, sound from a fresh load, the tablet in motion,
+frame rate during a change and the weight figures.
+
+Unseen: why a change sometimes holds half way: it happens inside the page's
+own timeline and did not repeat on demand.
+Unseen: the brands' outside links on the detail pages: other companies'
+sites; the one contact link followed shows the pattern.
+Unseen: the sound as a listener hears it: recordings have no listener.
+Unseen: whether a fresh phone browser starts with sound off: the visit
+read this on desktop and tablet only.
 
 ## Where this stands
 
-A count here takes a sheet only when it was opened with at most eight
-others (larger batches can drop pictures unseen). By it the walk sheets of
-this study's second look are not counted:
-desktop and phone need opening again. Still open: the "Next name" control;
-frame rate during a change; the sound told from levels and a spectrogram;
-the tablet in motion; a fresh phone browser's sound state; the links; sheet
-counts. Next step: one visit for these, then the pass tool.
+The main walk and the phone walk were opened in full, at most eight at
+once: desktop 42 of 42 sheets, phone 95 of 95 sheets. The return visit's
+tablet and desktop recordings were cut at one picture a second and every
+sheet opened. What nobody may see is listed above under "Unseen:".
