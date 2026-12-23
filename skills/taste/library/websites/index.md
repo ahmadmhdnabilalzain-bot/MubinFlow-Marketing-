@@ -19,6 +19,8 @@ Round 58 added three UAE government sites; round 59 added two more.
 
 | Piece | Kind | Seen |
 |---|---|---|
+| [ON.energy](on-energy.md) | energy hardware maker | D P V, live |
+| [ZettaJoule](zettajoule.md) | reactor developer (draft) | V, live |
 | [Igloo Inc.](igloo-inc.md) | holding company world | D P V, live |
 | [M2 Clinic](m2-clinic.md) | dental clinic, 3D models | D P V, live |
 | [Seed](seed.md) | supplement shop | D P V, live |

@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2778,
-   "bytes": 14832002
+   "bytes": 14832140
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 101,
-   "bytes": 344734
+   "files": 103,
+   "bytes": 363648
   },
   "logo-and-identity/taste": {
    "files": 144,
@@ -42627,9 +42627,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "ece30cb67ec8838d",
+       "a3dd6e14b68b0071",
        "studies",
-       15980
+       16118
       ],
       "into-the-storm.md": [
        "Into the Storm",
@@ -42728,6 +42728,13 @@
        "6db4b74616441277",
        "taste",
        3199
+      ],
+      "on-energy.md": [
+       "ON.energy",
+       "units for AI data centres",
+       "d4b2160ba14b496a",
+       "taste",
+       13169
       ],
       "one-grain.md": [
        "One Grain",
@@ -42903,6 +42910,13 @@
        "ddb08471b558500c",
        "taste",
        3036
+      ],
+      "zettajoule.md": [
+       "ZettaJoule",
+       "DRAFT, not ready for the second look: home page...",
+       "33adb03021c1b97a",
+       "taste",
+       5745
       ]
      }
     },

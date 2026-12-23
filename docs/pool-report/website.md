@@ -5,9 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-18 commits touched the pool's map, scope, cards or door in the last day:
-- Healthcare study: Google demos without the Behance case page [skip ci]
-- Healthcare sector guide, filed into the pool; studies listed [skip ci]
+37 commits touched the pool's map, scope, cards or door in the last day:
+- Igloo study to the deeper level: shot by shot, figures, controls
 - Igloo study in full (21 points), linked from the library index
 - One Lando Norris study in the pool: study-a's full one
 - Studies of igloo.inc and landonorris.com, filed in the pool
@@ -19,19 +18,20 @@ token is counted as four characters unless a line says it was measured.
 - The study of the owner's references comes first (LEDGER 5ag)
 - The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
+- Regenerate the pool, register and gap index after the joins
 
 Ingest journal: 699 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4954 sources, 27844 KB.
+4956 sources, 27862 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
 | craft | 1738 | 11046 KB |
-| taste | 101 | 337 KB |
-| studies | 2778 | 14484 KB |
+| taste | 103 | 355 KB |
+| studies | 2778 | 14485 KB |
 | review-bar | 244 | 1294 KB |
 | order-steps | 61 | 400 KB |
 
@@ -45,7 +45,7 @@ Ingest journal: 699 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10625 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 781 (4756 KB) are this
+2386 (12463 KB) are shared with some services; 783 (4775 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -65,8 +65,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121028 |
-| review | 293 KB | 74964 |
+| make | 473 KB | 121074 |
+| review | 293 KB | 75010 |
 | plan | 256 KB | 65611 |
 | study | 611 KB | 156447 |
 | all | 249 KB | 63694 |
