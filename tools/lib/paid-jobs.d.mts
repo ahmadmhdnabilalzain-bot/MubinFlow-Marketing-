@@ -23,4 +23,5 @@ export const BEAT_MS: number;
 export function inProgress(what: string): string;
 export function scope(client?: string): string[];
 export function keptThenLetGo<T extends { files?: Uint8Array[];
-  id?: string; stored?: () => void }>(dir: string | undefined, got: T): T;
+  bytes?: Uint8Array; audio?: Uint8Array; id?: string;
+  stored?: () => void }>(dir: string | undefined, got: T): T;

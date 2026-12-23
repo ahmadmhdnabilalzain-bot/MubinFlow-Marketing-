@@ -219,7 +219,8 @@ export function mayHaveBeenTaken(e) {
  * in its job folder, and only then is the job's record let go. */
 export function keptThenLetGo(dir, got) {
   if (dir) {
-    (got.files ?? []).forEach((f, i) => saveWhole(
+    const files = got.files ?? [got.bytes ?? got.audio].filter(Boolean);
+    files.forEach((f, i) => saveWhole(
       path.join(dir, 'paid', `${jobKey(got.id)}-${i}`), f));
   }
   got.stored?.();

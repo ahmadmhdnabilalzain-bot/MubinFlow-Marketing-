@@ -69,14 +69,16 @@ export type DubAudioArgs = { film: Uint8Array; seconds: number;
 /** The first call: the dubbed sound of the film, as the provider's
  * lossless file, and the estimate of the dub in micros. */
 export async function dubAudio(c: CallContext, a: DubAudioArgs):
-Promise<{ ok: true; audio: Uint8Array; estimate: number } | Failure> {
+Promise<{ ok: true; audio: Uint8Array; estimate: number;
+  stored?: () => void } | Failure> {
   if (a.via === "fal") {
     const p = planFalDub({ film: a.film, seconds: a.seconds,
       language: a.language,
       ...(a.sourceLanguage ? { sourceLanguage: a.sourceLanguage } : {}) });
     if (!("cost" in p)) return p;
     const r = await runFalDub(c, p);
-    return r.ok ? { ok: true, audio: r.bytes, estimate: r.cost } : r;
+    return r.ok ? { ok: true, audio: r.bytes, estimate: r.cost,
+      ...(r.stored ? { stored: r.stored } : {}) } : r;
   }
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
@@ -120,8 +122,8 @@ export async function dubThenRelip(c: CallContext, a: DubRelipArgs) {
     dub: dub.audio, check: a.check });
   if ("ok" in plan) return plan;
   const ran = await runFalOp(c, plan);
-  if (ran.ok) ran.stored?.();
   // The dub is paid for either way: a failed second call keeps it, so
   // the film can be tried again without buying the dub twice.
-  return { ...ran, dub: { estimate: dub.estimate, audio: dub.audio } };
+  return { ...ran, dub: { estimate: dub.estimate, audio: dub.audio,
+    ...(dub.stored ? { stored: dub.stored } : {}) } };
 }

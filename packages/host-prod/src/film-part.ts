@@ -20,7 +20,8 @@ export type FilmPartDeps = {
 
 const answerOf = (r: FilmAnswer) => r.ok
   ? marketingOk({ video: r.video, frames: r.frames,
-    renderer: r.renderer, gpu: r.gpu, seconds: r.seconds })
+    renderer: r.renderer, gpu: r.gpu, seconds: r.seconds,
+    ...(r.stored ? { stored: r.stored } : {}) })
   : marketingRefuse(r.code, r.message);
 
 /** The film port, or undefined when it cannot run. */
@@ -46,10 +47,7 @@ export function filmPart(d: FilmPartDeps): MarketingFilmPort | undefined {
     },
     async film(ask) {
       const key = (await d.vault.open(keyName)) ?? undefined;
-      const made = await filmSite(ask, { endpointId, key, http });
-      // handed to the caller, who files it at once
-      if (made.ok) made.stored?.();
-      return answerOf(made);
+      return answerOf(await filmSite(ask, { endpointId, key, http }));
     },
   };
 }
