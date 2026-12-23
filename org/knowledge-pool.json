@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2780,
-   "bytes": 14800481
+   "bytes": 14803601
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42428,10 +42428,10 @@
       ],
       "chartogne-taillet.md": [
        "Chartogne-Taillet",
-       "wine and history pages",
-       "2cf01a54dbd246f6",
+       "wine, history and contact pages",
+       "d0712ba82a6687f6",
        "studies",
-       5189
+       8309
       ],
       "chef-masa.md": [
        "Chef Masa",
