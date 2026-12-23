@@ -60,3 +60,16 @@ describe('pixel stretch', () => {
     expect(a.info.streaks).toBeGreaterThan(3);
   });
 });
+
+describe('pixel stretch options out of range', () => {
+  it.each([0, -3, 0.4, 2.5, Number.NaN])('finishes with band %s',
+    (band) => {
+      const got = pixelStretch(bar(), { ...OPT, band });
+      expect(at(got.raster, 30, 5)[0]).toBeCloseTo(0.9);
+    });
+  it('finishes when the lengths are negative', () => {
+    const got = pixelStretch(bar(),
+      { ...OPT, minLength: -0.5, maxLength: -0.5 });
+    expect(at(got.raster, 30, 5)[0]).toBeCloseTo(0.1);
+  });
+});
