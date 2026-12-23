@@ -2,9 +2,10 @@
 // entry the agents choose from.
 import { PLACES_A } from "./shader-a-places";
 import { SOLIDS_A } from "./shader-a-solids";
+import { TILES_A } from "./shader-a-tiles";
 import { rowA, techniqueA, type SpecA } from "./shader-a-spec";
 
 export const SPECS_A: readonly SpecA[] = [
-  ...SOLIDS_A, ...PLACES_A];
+  ...SOLIDS_A, ...PLACES_A, ...TILES_A];
 export const TECHNIQUES_A = SPECS_A.map(techniqueA);
 export const ROWS_A = SPECS_A.map(rowA);

@@ -16,7 +16,7 @@ export type SpecA = {
   colours: [string, string, string, string];
   names: [string, string, string, string];
   /** At most four; "Calm behind words" is added as the fifth. */
-  sliders: SliderA[]; still?: number; pace?: number; calm?: number; body: string;
+  sliders: SliderA[]; still?: number; pace?: number;
 };
 
 const slidersOf = (s: SpecA): SliderA[] => {
