@@ -19,10 +19,8 @@ export function ageInvoice(inv, today) {
     return { ref: inv.ref, error: 'bad dates' };
   }
   const late = Math.floor((Date.parse(today) - due) / DAY);
-  const sinceIssue = Math.floor((Date.parse(today) - issued) / DAY);
   const step = late < 0 ? 'not due' : STEPS.find(([d]) => late >= d)[1];
-  return { ref: inv.ref, amount: inv.amount, late: Math.max(late, 0), step,
-    vatReliefAsk: sinceIssue > 180 };
+  return { ref: inv.ref, amount: inv.amount, late: Math.max(late, 0), step };
 }
 
 export function parse(text) {
@@ -39,7 +37,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const inv of parse(fs.readFileSync(file, 'utf8'))) {
     const r = ageInvoice(inv, today);
     console.log(r.error ? `${r.ref}: ${r.error}` :
-      `${r.ref} AED ${r.amount} ${r.late} days late: ${r.step}` +
-      (r.vatReliefAsk ? ' (ask the tax adviser about bad debt relief)' : ''));
+      `${r.ref} AED ${r.amount} ${r.late} days late: ${r.step}`);
   }
 }
