@@ -96,7 +96,8 @@ describe("a campaign is the client's, as approved", () => {
     await expect(z.startCampaign({ ...PLAN, dailyAed: 80 }, OK, A))
       .rejects.toThrow(/refused/);
     expect(f.calls).toHaveLength(0);
-    expect(() => campaignRequest("k", PLAN, undefined, A)).toThrow();
+    expect(() => campaignRequest("k", PLAN, undefined, A))
+      .toThrow(/approv/);
   });
   it("pauses at the approved total and warns at 80 per cent", () => {
     expect(monitorAction(100, OK)).toBe("ok");
