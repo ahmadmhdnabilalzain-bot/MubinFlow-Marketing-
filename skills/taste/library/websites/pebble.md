@@ -6,12 +6,21 @@
 - Source: the owner's reference list (rule 5af); maker not credited
 - Seen: 2026-12-23, live, RTX 4090: desktop (page drawn 2560 x 1440),
   phone (520 x 1126 recorded), tablet (1024 x 1366). No sound drawn
-- Store: kept pebble: rec-20261223-172242 (desktop walk, 332 s),
-  rec-20261223-172830 (tablet, 18 s), rec-20261223-153040 (earlier
-  desktop walk, 231 s), rec-20261223-153042 (phone, 30 s), and the return
-  visit: rec-20261223-214406 (desktop, 332 s), -215032 (phone, 63 s),
-  -220315 (desktop, 242 s); stills listed in pebble-frames.txt: f-
-  chapters, p- page kinds, b- panels, n- phone
+- Store: kept pebble:
+  - takes: 20261223-153040-study-a-rec-135-desktop.mp4 (231 s),
+    20261223-153042-study-a-rec-158-phone.mp4 (30 s),
+    rec-20261223-172242-study-g-059-desktop.mp4 (main walk, 332 s),
+    rec-20261223-172830-study-g-075-tablet.mp4 (18 s),
+    rec-20261223-214406-r5-002-desktop.mp4 (332 s),
+    rec-20261223-215032-r5-016-phone.mp4 (63 s),
+    rec-20261223-220315-r5-047-desktop.mp4 (242 s),
+    rec-20261223-222738-r5-012-desktop.mp4 (208 s),
+    rec-20261223-223557-r5-001-desktop.mp4 (52 s)
+  - notes: account-pebble-rec-135-desktop.md,
+    account-pebble-rec-158-phone.md, pebble-frames.txt
+  - pictures: sheet-pb1.jpg, sheet-pb2.jpg, sheet-pb3.jpg, b-tour.jpg and
+    the stills listed by name in pebble-frames.txt (f- chapters, p- page
+    kinds, b- panels, n- phone)
 - Sector: automotive and mobility
 
 ## 1. Page list
@@ -33,9 +42,13 @@
 | Contact | three contact cards and a form |
 | Login | picture left, email and password right |
 | Experience pages | book a tour, a regional tour page with a form |
+| Press | a heading and one button for the press kit |
+| Careers | a hosted jobs board |
+| Owner story | a dated article with the owner's film |
 
-All of these were opened; news is the "Pebble Life" grid on Community,
-and "/careers" returns the not-found page.
+All of these were opened; news is the "Pebble Life" grid on Community.
+The guessed address "/careers" returns the not-found page; the footer's
+"Careers" link is the working way in.
 
 ## 2. Arrival
 
@@ -121,8 +134,25 @@ alternating left and right; then page extras.
 - App: "One app, every control"; its numbered blocks show plain grey
   boxes that read "Image", a fault live on the day.
 
-**Community**: a couple photo, owner story rows each with a video
-button, a news grid with four filter tabs. **Company**: a window view, a
+**Community**: "Share your Flow" beside a couple photo, "Real owner
+stories" as rows ("Watch the full story"), then "Pebble Life", a news
+grid with four filter tabs.
+
+**Owner story**: the button opens an article, not a player on the spot:
+a "Community Stories" tag, the date, a large two-line title, one line of
+standfirst, a wide rounded photo, a YouTube player, a paragraph and an
+order link, "Related stories" (three cards, "Read more"), then a tall
+card "Effortless Adventure" over a mountain photo, and the footer.
+
+**Press**: "Press", "Media & press", one coral "Download the press kit"
+(not downloaded), then the footer at once.
+
+**Careers**: a board in its own plain white style, marked "Made with
+kula": a grey band with the name, a line, three paragraphs and a photo;
+"Open Positions" with a search box and department and location menus;
+ten job cards in three columns, each with a black "Apply Now".
+
+**Company**: a window view, a
 team photo, hiring, the closing card. **Support**: "Here to keep you
 moving", warranty in two columns, a drone photo, three contact cards, a
 form. **Not found**: "Not Found / Could not find requested resource."
@@ -219,6 +249,9 @@ System cursor. "Read more" links are underlined with a small arrow.
   you", a live video tour, picture cards, a cross.
 - Chat: a pill that swaps its two labels about every 3 s; a click opens
   an assistant panel that first asks for a human check (not solved).
+  At the foot of the home page the panel opened by itself over the
+  footer's right column, hiding "Press" and "Careers" until its cross
+  was pressed.
 - Order page: three trims (one a future model), exterior paint, cushion
   colour, floor plan, solar, awning, upgrades, accessories, finance or
   cash, a summary. Choosing a trim or paint wipes the new colour across
@@ -330,17 +363,23 @@ finer, older takes, return takes and tablet included.
 - return take, desktop (r5-002): 12 of 12 sheets.
 - return take, phone (r5-016): 3 of 3 sheets.
 - return take, desktop (r5-047): 9 of 9 sheets.
+- return take, desktop (r5-012): 7 of 7 sheets.
+- return take, desktop (r5-001): 2 of 2 sheets.
 
 Corrected: header hovers, tour panel, chat, phone and tablet layouts;
 Power, Design, Auto Dump, App, Contact, Login and tour pages added; phone
 menu and taps; hovers; the drag on the order page; figures.
 
-Unseen: the chat assistant past its human
-check, which was not solved; the login past its form, and any form being
-sent, which the rules forbid; the footer's Press and Careers links, which
-were not followed (the guessed "/careers" is not found); owner videos
-behind "Watch the full story", not pressed; a second browser or a slower
-phone, which this visit did not have.
+The last two takes followed "Press" and "Careers" from the footer and one
+"Watch the full story". The other stories were left shut: one
+stands for them.
+
+Unseen: the owners' films, because the YouTube player answered play with
+"Sign in to confirm that you're not a bot", a refusal that is left alone;
+the chat assistant past its human check, which was not solved; the login
+past its form, and any form being sent, job applications included, which
+the rules forbid; the press kit's contents, a download that was left; a
+second browser or a slower phone, which this visit did not have.
 
 ## Where this stands
 

@@ -7,12 +7,21 @@
   (award pages; the maker does not say)
 - Seen: 2026-12-23, live, RTX 4090: desktop (page drawn 2560 x 1440),
   phone, tablet. No sound
-- Store: kept lightship: rec-20261223-171137-study-g-032-desktop (main
-  walk, 591 s), rec-107-desktop (earlier walk, 273 s), rec-129-phone,
-  three check-5 recordings (Technology 247 s, menu 56 s, phone menu),
-  rec-20261223-172138-study-g-058-tablet, and the return visit
-  (rec-20261223-215222-r5-020-desktop, 422 s; -220053-r5-041-phone,
-  90 s); stills in lightship-frames.txt (f- chapters, p- page kinds).
+- Store: kept lightship:
+  - takes: 20261223-153037-study-a-rec-107-desktop.mp4 (273 s),
+    20261223-153039-study-a-rec-129-phone.mp4,
+    rec-20261223-171137-study-g-032-desktop.mp4 (main walk, 591 s),
+    rec-20261223-172138-study-g-058-tablet.mp4,
+    rec-20261223-184956-check-5-003-desktop.mp4 (Technology, 247 s),
+    rec-20261223-185523-check-5-008-desktop.mp4 (menu, 56 s),
+    rec-20261223-185704-check-5-012-phone.mp4 (phone menu),
+    rec-20261223-215222-r5-020-desktop.mp4 (422 s),
+    rec-20261223-220053-r5-041-phone.mp4 (90 s),
+    rec-20261223-222325-r5-001-desktop.mp4 (201 s)
+  - notes: account-lightship-rec-107-desktop.md,
+    account-lightship-rec-129-phone.md, lightship-frames.txt
+  - pictures: sheet-l1.jpg, sheet-l2.jpg, sheet-l3.jpg, and the stills
+    listed by name in lightship-frames.txt (f- chapters, p- page kinds)
   Times below are from the main walk unless a name says otherwise.
 - Sector: automotive and mobility
 
@@ -110,6 +119,12 @@ longer than one screen; motion follows the wheel.
   still, a full turn in about 30 s) over film that cuts every few
   seconds; "Canopy Stress Test: 1,000+ Cycles", "Watch video" (fills
   red-orange under the pointer).
+- **Test film, opened**: the page goes almost black, a spinner holds for
+  about 3 s, then a Vimeo player in the middle (cross, "Unmute", bar)
+  plays by itself without sound: a drone over the plain, the maker's
+  building, the factory hall, the title "Canopy Stress Test: 1000
+  Cycles", a team member speaking to camera, the trailer on its test
+  floor. About 20 s of it were watched; the cross returns to the page.
 - "Go Twice as Far with TrekDrive" cards.
 
 ### Specs
@@ -130,6 +145,17 @@ longer than one screen; motion follows the wheel.
 - "Fieldnotes": four tall video cards; "A Closer Look" and "Explore
   more on YouTube"; story rows (text left, picture right, "Watch this
   story"); a cream dotted band inviting a visit.
+- **Tours**: pressing it scrolls in about 1 s to a cream band with the
+  plus grid: "Private tours by invitation", "See the AE.1 up close, with
+  time set aside just for you.", two white cards, "Colorado Showroom"
+  ("Request a private tour", a showroom photograph) and "Can't make it in
+  person?" ("Request a virtual Tour", a tail-light photograph). Text
+  comes first, the photographs fade in after it. The buttons fill
+  red-orange under the pointer. "Videos" scrolls back to "Fieldnotes".
+- **Story window** ("Watch this story"): the page dims to near black and
+  a white card opens in the middle, cross top right: a YouTube player,
+  the title, the handle, the quote left and a paragraph right. The card
+  scrolls over the still page; the cross returns to the same place.
 
 ### Company
 
@@ -388,6 +414,7 @@ finer, older takes, return takes and tablet included.
 - take, phone (check-5-012): 1 of 1 sheet.
 - return take, desktop (r5-020): 15 of 15 sheets.
 - return take, phone (r5-041): 3 of 3 sheets.
+- return take, desktop (r5-001): 7 of 7 sheets.
 
 Corrected: the test ring fills and the canopy card plays by time, not
 by the wheel; hovers on
@@ -395,11 +422,16 @@ header links, menu words and the pinned button; menu on desktop and
 phone; phone stage taps; builder choices and Review; keys; figures; the
 footer pages.
 
-Unseen: the films behind "Watch video", "Watch this story" and the
-video cards, and the Tours side of Videos | Tours, because none was
-pressed; any form being sent, which the rules
-forbid; solar arrays unfolding, which no page walked shows; a second
-browser or a slower phone, which this visit did not have.
+The last take pressed Tours, one "Watch video" and one "Watch this
+story". The other story rows and the video cards were left shut: one
+story stands for them.
+
+Unseen: the story's YouTube film, whose player stayed black for more than
+20 s after play (on the same machine a YouTube player on another site
+answered with a sign-in check, which is left alone); any form being sent,
+the two tour requests included, which the rules forbid; solar arrays
+unfolding, which no page walked shows; a second browser or a slower
+phone, which this visit did not have.
 
 ## Where this stands
 
