@@ -5,13 +5,14 @@
 - Business and audience: swapping, lending and borrowing from single-sided
   pools; liquidity providers, traders and borrowers
 - Source: the owner's reference list (rule 5af); studio credit as listed in
-  our bar file: Lusion (not checked on an award page yet)
-- Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
-  frames a second; phone walk 390 wide
-- Status: second look begun, not finished (see "Where this stands").
-  Both walks read sheet by sheet; no return visit.
+  our bar file: Lusion (from that file, not from the site)
+- Seen: 2026-12-23, live: two walks (desktop drawn at 2560 x 1440 at 60
+  frames a second, phone 390 wide) and one return visit (desktop, phone,
+  tablet 1024 x 1366)
+- Status: second look done (see "Second look").
 - Store: everswap/ (desktop-walk.mp4, phone-walk.mp4, frames in
-  *-study-j-everswap-frames.tar with its list frames.md)
+  *-study-j-everswap-frames.tar with its list frames.md); the return
+  visit is rec-20261223-205302, -205614, -205833 and -210151
 
 Times are on desktop-walk.mp4. The first 4 s is the recorder's blank page.
 
@@ -136,8 +137,12 @@ with very large areas of pure picture.
 
 ## 9. Menu and moving about
 
-No menu. The five diamonds mark position (whether they click: to check). A
-thin white bar at the right edge is the scroll position. Launch App stays.
+No menu. Five small diamonds mark position and are buttons: on desktop the
+fourth jumps to "ReDeFined" and the fifth to "One Pool / Every Function", a
+short flight of about 4 s; the filled, dotted one is the current chapter. A
+thin white bar at the right edge is the scroll position. Launch App stays on
+every screen. Keys: space and the down arrow scroll a little; Page Down with
+End got no further than chapter 2; Home did nothing at the foot.
 
 ## 10. Page changes
 
@@ -145,19 +150,25 @@ One page. Chapter changes: camera moves, mist, and the diamond wipe.
 
 ## 11. Buttons, links, cursor
 
-| Control | At rest | Hover | Press or done |
+| Control | At rest | Hover | Press |
 |---|---|---|---|
-| Launch App (top) | frosted pill | rolls to "Coming soon" | not pressed |
-| Launch App (ch 6) | lime pill, dark disc | to check | not pressed |
-| Telegram, X | lime pill | to check | not pressed |
+| Launch App (top) | frosted pill | rolls to "Coming soon" | no change |
+| Launch App (ch 6) | lime pill, dark disc | "Coming soon" | no change |
+| Diamonds (5) | outlines, one filled | hand pointer | jump to chapter |
+| Telegram, X | lime pill | hand pointer only | not pressed |
 
-The hover (j-054, 18.5 to 23 s): within 0.5 s "Launch App" slides up and
-"Coming soon" slides in; it rolls back when the pointer leaves. So the main
-action is not live yet. System pointer only; no custom cursor.
+Within 0.5 s of a hover "Launch App" slides up and "Coming soon" slides in; a
+click or a phone tap leaves it reading "Coming soon" and goes nowhere, and a
+reload restores "Launch App". So the main action is not live yet. Tab gives
+the plain browser focus outline on the Telegram pill. System pointer only; no
+custom cursor. Text is selectable.
+Unseen: the pages behind Telegram and X (other companies' sites).
 
 ## 12. Play
 
-Nothing to drag or choose. Whether the scene answers the pointer: not shown.
+The five diamonds are the one thing to choose. A drag across the first screen
+only selects text ("Scroll to start" turns pale lime), and a pointer moved to
+the corners leaves the scene as it was.
 
 ## 13. Pictures and film
 
@@ -165,8 +176,10 @@ No photograph or film; a single hand-painted world, drawn live.
 
 ## 14. Sound
 
-Silent through the walk (a sound starts only in its last second, 281.6 s).
-No switch seen.
+Silent. The return visit's recordings, desktop, phone and tablet, hold no
+sound from first second to last, through clicks, taps and keys, and no screen
+has a sound switch. The first desktop walk has a sound only in its last second
+(281.6 s), with nothing on screen to match it.
 
 ## 15. Words
 
@@ -176,11 +189,11 @@ the promise again with the button.
 
 ## 16. How it sells
 
-One action, "Launch App", visible on every screen and repeated at the end,
-yet the top one answers a hover with "Coming soon": a launch page that sells
-the idea ahead of the product.
+One action, "Launch App", visible on every screen and repeated at chapter 6,
+yet both answer with "Coming soon": a launch page that sells the idea ahead of
+the product.
 The three audiences each get their benefit. No figures, price, audit badge,
-team or risk text was seen. No form.
+team or risk text on any screen. No form.
 
 ## 17. Phone
 
@@ -193,27 +206,36 @@ team or risk text was seen. No form.
   and dive 25.8 to 32 s. "One Pool" then stays half hidden under its line for
   about 5 s (32 to 37 s), rises 37.5 s with the sentence under it.
 - 43 to 44 s the camera moves, the words part; "Swap. Lend. Borrow." and the
-  diamond draw 49 to 49.5 s. Still to 57 s.
-- Past chapter 2 (j-067, one frame a second): a flat lilac wash at 39 to
-  41 s, then the title, mark and sentence stacked over the river seen from
-  above (42 to 46 s); "Made for EVERyone" at the top and LPs with
-  icon and two lines near the foot (47 to 53 s), bright current in one
-  channel. Chapters 5 to 7 are
-  not seen on a phone.
-- The first walk stops there, in chapter 2. Its white "LOADING" screen
-  after 57.8 s is another site's recording, not this one.
+  diamond draw 49 to 49.5 s. Still to 57 s. The first walk ends in chapter 2;
+  its white "LOADING" screen after 57.8 s is another site's recording.
+- The visit walks the phone to the foot: a lilac wash, "Where liquidity /
+  Flows", "Made for EVERyone" with LPs, Borrowers and Traders at the foot of
+  the screen, violet "ReDeFined", "One Pool / Every Function" (name on three
+  lines, button under it), then the diamond window, "Climb with EverSwap" and
+  the two pills. Same order as desktop; nothing is dropped.
+- Tablet, upright: the same story to the foot, the diamonds centred along the
+  bottom as on the phone and the sentence in two lines.
 
 ## 18. Speed
 
-Loader about 3 s on the phone, longer on desktop (to be timed from a fresh
-page); weight and frames a second: to be read on the return visit.
+Figures from a fresh load on the visit (rented RTX 4090, cache off):
+
+| | First picture | Loaded | Quiet | Requests | Weight |
+|---|---|---|---|---|---|
+| Desktop | 332 ms | 993 ms | 2.0 s | 61 | 7.3 MB |
+| Phone | 220 ms | 779 ms | 1.5 s | 61 | 4.4 MB |
+
+Weight is mostly pictures (4.7 MB desktop, 1.8 MB phone) and scene data
+(2.3 MB); scripts 0.2 MB, fonts 0.05 MB. No model or texture files are listed.
+60 frames a second on both. The loader on screen lasts about 4 s on the first
+desktop walk (2 to 6.3 s) and about 1.1 s on the phone (1.3 to 2.4 s).
 
 ## 19. The owner's words
 
 - "GPU-computed fluid simulations": flowing water and light streams were
   seen; that they are simulations is not provable from pictures.
 - "Interactive morphing 3D geometry": the diamond draws itself and windows
-  open; no morph answering the visitor was found.
+  open; the only answer to the visitor is the jump from a diamond.
 - "Replaces standard DeFi charts": true, there is no chart anywhere.
 
 ## 20. Why it feels expensive
@@ -242,21 +264,22 @@ cards.
   run.
 - An idea to adapt, never a scene to copy.
 
+## Second look
+
+Sheets opened of made: desktop walk 100 of 100 sheets (99 frame sheets and
+the sound picture), phone walk 23 of 23
+sheets, at most eight pictures at a time, counted with
+tools/sheets-seen.mjs. Then one return visit (2026-12-23) tried on the live
+page: the five diamonds, hover and click on both Launch App buttons and hover
+on Telegram and X, a drag, the corners, the keys, sound, a phone tap on the
+top button, the phone and tablet walks to the foot, speed and weight, and an
+unknown address. The visit's recordings were read as low-rate contact sheets.
+
+Unseen: the app behind Launch App (the button goes nowhere yet); the pages
+behind Telegram and X (other sites); whether the scene is a fluid simulation
+(pictures cannot show how it is made).
+
 ## Where this stands
 
-Sheets opened of made: desktop walk 99 of 99, phone walk 23 of 23.
-No return visit: the machine was stopped when the lane was wrapped up.
-Open: hover and press of Launch App, Telegram and X; whether the five
-diamonds click; drag, keys, pointer reaction; a not-found address; the
-phone page past chapter 2; tablet; speed, weight and frame rate; sound
-(none heard in either walk, no switch seen, not tried twice).
-Sections 1, 4, 5, 7 to 9, 11 to 16 and 19 to 21 still rest on the
-writer's draft; the desktop sheets did not contradict them.
-Next step: one visit for the open list.
-The store also holds the writer's later recordings, not watched by this
-check:
-rec-20261223-184241-study-j-054-desktop.mp4 and
-rec-20261223-184730-study-j-067-phone.mp4.
-Watch them before any new visit.
-Counted with tools/sheets-seen.mjs: every sheet above is seen.
-tools/site-study-pass.mjs refuses this study: it is not to be marked.
+Both walks and the return visit are read and written in. The study is left for
+the lead to accept; it is not marked studied here.
