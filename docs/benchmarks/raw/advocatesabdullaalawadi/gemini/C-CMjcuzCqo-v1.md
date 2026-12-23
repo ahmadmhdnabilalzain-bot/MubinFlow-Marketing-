@@ -12,19 +12,19 @@ Model gemini-4-hydrogen, run 2026-12-10.
   cove lights",
  "grade_and_texture": "clean, crisp digital finish with warm wood and cool white
   marble contrast",
- "product_or_subject": "Abdulla Alawadi law firm office interior",
+ "product_or_subject": "[Lawyer A] law firm office interior",
  "people": "none",
  "motion_graphics": "white flash transitions and a static bilingual logo overlay
   at the end",
  "type_latin_arabic": "sans-serif Latin and Arabic lettering",
- "onscreen_text_quote": "ABDULLA ALAWADI ADVOCATES & LEGAL CONSULTANTS",
+ "onscreen_text_quote": "[Lawyer A] ADVOCATES & LEGAL CONSULTANTS",
  "sound_music_voice": "not present",
  "spoken_language": "not present",
  "edit_pace": "about 4 cuts per 10 seconds, 12 seconds total",
  "hook_first_2s": "smooth push-in toward the glass entrance doors of the
   office",
  "aspect_ratio": "9:16",
- "what_it_does": "Tours the reception and waiting lounges of the Abdulla Alawadi
+ "what_it_does": "Tours the reception and waiting lounges of the [Lawyer A]
   law firm.",
  "why_it_works": "Builds institutional credibility by highlighting a clean,
   upscale office environment.",

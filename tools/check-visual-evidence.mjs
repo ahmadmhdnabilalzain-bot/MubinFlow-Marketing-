@@ -7,6 +7,7 @@ import { checkVisual, requiredRefs, unflaggedLooks }
 import { floorSites } from './lib/floor-sites.mjs';
 import { offDisk } from './lib/references.mjs';
 import { readRefused } from './lib/refused.mjs';
+import { pathToFileURL } from 'node:url';
 
 const load = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 /** References named by the direction papers (HorizonX, 4nl). */
@@ -60,7 +61,7 @@ export function run(a = loadAll(), now = Date.now(),
     ...unflaggedLooks(a.matrices)];
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const a = loadAll();
   const problems = run(a);
   const refs = a.ev.entries;

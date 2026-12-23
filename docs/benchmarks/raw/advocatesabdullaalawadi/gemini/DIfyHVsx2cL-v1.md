@@ -18,7 +18,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
   captions, light-flash transition, logo overlay",
  "type_latin_arabic": "Sans-serif Latin titles and captions; Arabic and Latin
   sans-serif in logo",
- "onscreen_text_quote": "THE JOURNEY OF ABDULLA ALAWADI: HOW IT ALL BEGAN",
+ "onscreen_text_quote": "THE JOURNEY OF [Lawyer A]: HOW IT ALL BEGAN",
  "sound_music_voice": "Soft inspirational background music with calm male
   voice",
  "spoken_language": "Arabic",
@@ -30,7 +30,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
   becoming an independent lawyer.",
  "why_it_works": "Builds trust and relatability through authentic storytelling
   and clear English captions.",
- "needs_real_filming": "Real founder Abdulla Alawadi, his authentic delivery,
+ "needs_real_filming": "Real founder [Lawyer A], his authentic delivery,
   and his actual office",
  "confidence": 0.95
 }

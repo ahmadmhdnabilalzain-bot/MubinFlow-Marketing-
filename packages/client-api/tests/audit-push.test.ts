@@ -17,7 +17,8 @@ describe("the push address a device gives", () => {
     for (const u of ["https://127.0.0.1/x", "https://10.0.0.5/x",
       "https://[::1]/x", "https://localhost/x", "https://db/x",
       "https://metadata.google.internal/x", "https://box.local/x",
-      "https://user@fcm.googleapis.com/x", "https://2130706433/x"]) {
+      "https://user@fcm.googleapis.com/x", "https://2130706433/x",
+      "https://localhost./x"]) {
       expect(PushBody.safeParse(body(u)).success).toBe(false);
     }
   });

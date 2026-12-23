@@ -361,6 +361,9 @@ importers:
       '@payroll/marketing-web-capture':
         specifier: workspace:*
         version: link:../web-capture
+      '@payroll/marketing-web-read':
+        specifier: workspace:*
+        version: link:../web-read
       culori:
         specifier: 4.0.2
         version: 4.0.2
@@ -1297,6 +1300,9 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
+      '@payroll/marketing-domain-connect':
+        specifier: workspace:*
+        version: link:../domain-connect
       '@payroll/marketing-edit':
         specifier: workspace:*
         version: link:../edit
@@ -1705,6 +1711,9 @@ importers:
 
   packages/notify:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/engine':
         specifier: workspace:*
         version: link:../engine
@@ -1854,6 +1863,9 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
+      '@payroll/marketing-field-library':
+        specifier: workspace:*
+        version: link:../field-library
       '@payroll/marketing-package-plan':
         specifier: workspace:*
         version: link:../package-plan
@@ -2412,6 +2424,10 @@ importers:
         version: 22.20.7
 
   packages/site-booking:
+    dependencies:
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -2596,6 +2612,10 @@ importers:
         version: 4.23.15
 
   packages/site-shop:
+    dependencies:
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -2650,6 +2670,9 @@ importers:
       '@payroll/marketing-brand-kit':
         specifier: workspace:*
         version: link:../brand-kit
+      '@payroll/marketing-motion-html':
+        specifier: workspace:*
+        version: link:../motion-html
       '@payroll/marketing-site-look':
         specifier: workspace:*
         version: link:../site-look

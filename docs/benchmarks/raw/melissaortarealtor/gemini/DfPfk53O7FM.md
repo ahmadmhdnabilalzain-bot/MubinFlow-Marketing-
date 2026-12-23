@@ -43,7 +43,7 @@ Usage: 4789 in, 1302 out, 2213 thought tokens
   whip transitions, and a dark dimming effect at 00:29-00:33.
 - motion_graphics_and_onscreen_type: Bold white and black sans-serif Latin
   text (no Arabic) popping on screen; 00:30-00:33 features a glowing gold 'MO
-  MELISSA ORTA' house-icon logo and white 'MARZUCCO REAL ESTATE' logo.
+  [Realtor]' house-icon logo and white 'MARZUCCO REAL ESTATE' logo.
 - captions_on_screen: Burned-in English subtitles (00:00-00:29) in bold
   white/black sans-serif, centered, word-by-word pop-in synced to speech and
   key specs ('4 Bedrooms', 'Under $300,000').
@@ -59,7 +59,7 @@ Usage: 4789 in, 1302 out, 2213 thought tokens
 - cuts_per_10_seconds: 7.4
 - ending_and_call_to_action: 00:25-00:29: Agent at kitchen island says
   'Comment HOME for more details and please, no fighting.' 00:30-00:33:
-  Glowing Melissa Orta and Marzucco Real Estate logos over porch.
+  Glowing [Realtor] and Marzucco Real Estate logos over porch.
 - real_filming_or_real_product_needed: Real footage of the specific Lehigh
   Acres property (interior, exterior, aerial lot) and the agent's real
   likeness and brokerage branding for authentic representation.

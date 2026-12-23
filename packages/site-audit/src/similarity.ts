@@ -47,10 +47,14 @@ export function cosine(a: string[], b: string[], idf: Idf): number {
   return dot / Math.sqrt(nx * ny);
 }
 
+const readable = (p: string): string => {
+  try { return decodeURI(p); } catch { return p; } // a stray per cent
+};
+
 /** A path as its language prefix and its slug words. */
 export function pathParts(path: string): { lang: string | null;
   slug: string; tokens: string[] } {
-  let p = decodeURI(path.split("?")[0] ?? "").toLowerCase()
+  let p = readable(path.split("?")[0] ?? "").toLowerCase()
     .replace(/\.(html?|php|aspx?|jsp)$/, "").replace(/\/index$/, "")
     .replace(/\/+$/, "");
   let lang: string | null = null;

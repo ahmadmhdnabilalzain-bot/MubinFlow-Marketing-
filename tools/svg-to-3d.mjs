@@ -17,6 +17,7 @@ import { MARKETING_BUDGETS } from './lib/asset-3d/budgets.mjs';
 import { mat } from './lib/asset-3d/shapes.mjs';
 import { readParts } from './lib/glb-read.mjs';
 import { bounds, groundReport, measures } from './lib/model-metrics.mjs';
+import { pathToFileURL } from 'node:url';
 
 const { extrudeSvg, Refusal } = await tsImport(
   '../packages/vectorise/src/extrude.ts', import.meta.url);
@@ -108,6 +109,6 @@ export async function main(argv) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   process.exitCode = await main(process.argv.slice(2));
 }

@@ -39,8 +39,11 @@ export function chooseVideo(n: VideoNeed): VideoChoice {
   const hd = n.width !== undefined && n.height !== undefined
     && Math.min(n.width, n.height) >= 1080;
   const long = (n.seconds ?? 0) > 30;
+  // Muse's schema takes 20 reference pictures, Happy Wan's 50
+  const many = n.roles.length > 20;
   const why = frames ? "a start or end frame" : hd ? "1080p"
-    : long ? "more than 30 seconds" : null;
+    : long ? "more than 30 seconds"
+      : many ? "more than 20 references" : null;
   if (why) return { ok: true, model: "happy_wan", source: SRC,
     why: `happy_wan: ${why}, which Muse Video 2.0 cannot do` };
   return { ok: true, model: "muse_video_2_0", source: SRC,

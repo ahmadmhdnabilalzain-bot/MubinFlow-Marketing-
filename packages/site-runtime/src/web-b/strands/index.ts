@@ -136,7 +136,8 @@ function live(host: HTMLElement, renderer: WebGLRenderer,
     dispose() {
       off(); ribbon.dispose(); skin.geometry.dispose();
       (skin.material as { dispose: () => void }).dispose();
-      renderer.dispose(); renderer.domElement.remove();
+      renderer.dispose(); renderer.forceContextLoss?.();
+      renderer.domElement.remove();
     } };
 }
 

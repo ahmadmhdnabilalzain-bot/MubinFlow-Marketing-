@@ -7,6 +7,7 @@ import { jobOf } from "../../../../server/data/mine-job";
 import { motionCard } from "../../../../server/data/mine-motion";
 import { requireClientPerson } from "../../../../server/seat";
 import { paymentsOn } from "../../../../server/flags";
+import { typedOf } from "../../../../server/job-typed";
 import { JobProgress } from "../../../../components/client/job-progress";
 import { JobQuality } from "../../../../components/client/job-quality";
 import { JobStaging } from "../../../../components/client/job-staging";
@@ -47,6 +48,8 @@ export default async function JobPage({ params, searchParams }: {
     Parameters<typeof JobStaging>[0]["labels"];
   const title = v.job.kind === "website" && a.has("kind.website")
     ? a("kind.website") : v.job.title;
+  // words of a refused act, given back to the forms
+  const typed = q.e || q.la ? await typedOf(seat.signer.userId, job) : {};
   const p = { v, job, client: seat.client };
   const motion = await motionCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
@@ -70,13 +73,14 @@ export default async function JobPage({ params, searchParams }: {
     {motion.ok ? <JobMotion job={job} card={motion.value} /> : null}
     <JobQuality checks={v.quality} />
     {pay ? <JobPay {...p} /> : null}
-    <JobChanges {...p} />
-    {scene.ok ? <JobScene job={job} card={scene.value} lang={lang} /> : null}
+    <JobChanges {...p} typed={typed} />
+    {scene.ok ? <JobScene job={job} card={scene.value} lang={lang}
+      typed={typed} /> : null}
     <JobApproval {...p} />
-    <JobHosting v={v} job={job} launched={onCloudflare} />
+    <JobHosting v={v} job={job} launched={onCloudflare} typed={typed} />
     {launch?.ok ? <><HostAccess job={job} access={launch.value.access}
       owner={seat.signer.role === "client-owner"} outcome={q.la}
-      rights={q.rights} />
+      rights={q.rights} typed={typed} />
     <DomainSteps view={launch.value} approved={v.approval !== null}
       registrar={v.hosting?.registrar ?? ""} /></> : null}
   </div>;

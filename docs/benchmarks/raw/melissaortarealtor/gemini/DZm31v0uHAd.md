@@ -41,7 +41,7 @@ Usage: 4591 in, 1135 out, 1525 thought tokens
   (00:17-00:18), and light-leak flashes.
 - motion_graphics_and_onscreen_type: Bold Latin sans-serif type (white, black,
   yellow) with 3D perspective and kinetic pops; no Arabic; ending gold 'MO
-  MELISSA ORTA' and silver 'MARZUCCO REAL ESTATE' logos (00:29-00:31).
+  [Realtor]' and silver 'MARZUCCO REAL ESTATE' logos (00:29-00:31).
 - captions_on_screen: Burned-in English kinetic subtitles/lyrics throughout
   (00:00-00:27), word-by-word timing in white, black, and yellow.
 - music: Mid-tempo commercial hip-hop track; cuts, flashes, and text pops land
@@ -53,7 +53,7 @@ Usage: 4591 in, 1135 out, 1525 thought tokens
   speech (00:12-00:27) and rises at 00:27.
 - cuts_per_10_seconds: 4
 - ending_and_call_to_action: Verbal CTA 'Let's lock you in' (00:26-00:27)
-  followed by aerial shot with 'MO MELISSA ORTA' and 'MARZUCCO REAL ESTATE'
+  followed by aerial shot with 'MO [Realtor]' and 'MARZUCCO REAL ESTATE'
   logos (00:29-00:31).
 - real_filming_or_real_product_needed: Real realtor likeness/voice, actual
   Lehigh Acres listed properties, and real brokerage logos.

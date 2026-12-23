@@ -70,7 +70,7 @@ Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number }
 export type DubArgs = { film: Uint8Array; seconds: number;
   language: string; sourceLanguage?: string };
 export type DubOp = { endpoint: string; model: string; fn: "dub";
-  body: Record<string, unknown>; cost: number };
+  body: Record<string, unknown>; cost: number; seconds: number };
 
 /** The plan of a dub of a film's sound, or why not. */
 export function planFalDub(a: DubArgs): DubOp | Failure {
@@ -84,7 +84,7 @@ export function planFalDub(a: DubArgs): DubOp | Failure {
   const url = `data:video/mp4;base64,${Buffer.from(a.film)
     .toString("base64")}`;
   return { endpoint: FAL_DUB_ENDPOINT, model: FAL_VOICE_MODEL, fn: "dub",
-    cost, body: { video_url: url, target_lang: a.language,
+    cost, seconds: a.seconds, body: { video_url: url, target_lang: a.language,
       ...(a.sourceLanguage ? { source_lang: a.sourceLanguage } : {}) } };
 }
 
@@ -95,7 +95,8 @@ Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number }
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
   const got = await runQueued(c, { ...falSpec(op.endpoint, op.body,
-    "dubbed sound"), fileUrl: audioOf }, "fal");
+    "dubbed sound"), fileUrl: audioOf, meter: { seconds: op.seconds } },
+  "fal");
   if (!got.ok) return got;
   return { ok: true, bytes: got.got.bytes, id: got.got.id, cost: op.cost };
 }

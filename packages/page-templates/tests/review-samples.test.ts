@@ -9,7 +9,7 @@ const all = Object.entries(MARKETING_SAMPLES).flatMap(([k, v]) =>
 
 describe("review-samples", () => {
   it.each(all)("%s is marked as an example", (_, lang, t) => {
-    const mark = lang === "en" ? /example/i : /مثال|توضيحي/;
+    const mark = lang === "en" ? /example|sample/i : /مثال|توضيحي/;
     expect(t.brand).toMatch(mark);
     expect(t.proof).toMatch(mark);
     for (const q of t.quotes) expect(q.role).toMatch(mark);

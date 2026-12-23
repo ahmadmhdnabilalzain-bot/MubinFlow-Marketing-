@@ -2,6 +2,7 @@
 // samples for silence and clipping, the EBU R128 meter for integrated
 // loudness and true peak. Nothing here judges; take-check.ts does.
 import { spawn } from "node:child_process";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 /** Sample rate the take is decoded at, for every measure. */
 export const MEASURE_RATE = 48_000;
@@ -18,8 +19,9 @@ type Ran = { code: number; out: Buffer; err: string };
 /** Runs FFmpeg with the bytes on its input; never hides a failure. */
 function ffmpeg(args: string[], bytes: Uint8Array): Promise<Ran> {
   return new Promise((done, fail) => {
-    const p = spawn("ffmpeg", ["-hide_banner", "-nostats", "-i",
-      "pipe:0", ...args], { stdio: ["pipe", "pipe", "pipe"] });
+    const all = ["-hide_banner", "-nostats", "-i", "pipe:0", ...args];
+    const p = spawn("ffmpeg", all, { stdio: ["pipe", "pipe", "pipe"],
+      ...ffLimit("ffmpeg", all) });
     const out: Buffer[] = [];
     let err = "";
     p.stdout.on("data", (b: Buffer) => out.push(b));

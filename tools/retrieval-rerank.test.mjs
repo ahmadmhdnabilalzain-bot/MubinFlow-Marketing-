@@ -164,8 +164,8 @@ test('start-up check: logs once, a warning when the reranker is '
   } finally { delete process.env.RERANK; resetStartupCheck(); }
 });
 
-test('start-up check: a model that will not load is a warning', async () => {
-  if (!runtimeStatus().ok) return;
+test('start-up check: a model that will not load is a warning', async (t) => {
+  if (!runtimeStatus().ok) return t.skip('no reranker runtime here');
   resetStartupCheck();
   const { l, log } = logs();
   const line = await startupCheck({ log, probe: async () => {
@@ -175,8 +175,8 @@ test('start-up check: a model that will not load is a warning', async () => {
   resetStartupCheck();
 });
 
-test('start-up check: says ready when the model loads', async () => {
-  if (!runtimeStatus().ok) return;
+test('start-up check: says ready when the model loads', async (t) => {
+  if (!runtimeStatus().ok) return t.skip('no reranker runtime here');
   resetStartupCheck();
   const { l, log } = logs();
   assert.equal(await startupCheck({ log, probe: async () => {} }),

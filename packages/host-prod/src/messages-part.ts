@@ -80,6 +80,13 @@ async function whatsapp(d: Deps, client: string, r: MarketingSendRequest) {
 
 /** The senders, by channel. */
 export function messagesPart(d: Deps): MarketingMessagePart {
-  return { send: (client, r) => r.channel === "email"
-    ? email(d, client, r) : whatsapp(d, client, r) };
+  return { send: async (client, r) => {
+    const got = await (r.channel === "email"
+      ? email(d, client, r) : whatsapp(d, client, r));
+    // no answer is not a no: the outcome is unknown, and the key holds
+    if (!got.ok && /time[ -]?out|timed out/i.test(got.message)) {
+      throw new Error("the sender did not answer");
+    }
+    return got;
+  } };
 }

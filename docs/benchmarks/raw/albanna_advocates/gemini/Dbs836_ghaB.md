@@ -45,7 +45,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Bottom bar: 'CALL / WHATSAPP +971 54 445 2993'
+**ending_and_call_to_action**: Bottom bar: 'CALL / WHATSAPP [phone]'
   and 'VISIT OUR WEBSITE www.albannaadvocates.com'.
 
 **what_it_does**: Promotes UAE legal representation for crypto fraud and

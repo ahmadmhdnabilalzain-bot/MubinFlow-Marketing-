@@ -3,13 +3,17 @@
 // sends nothing. `notify` is the one act: it writes the bell's list,
 // then pushes to the client's devices, or holds the push for the
 // morning when it is quiet hours in the Gulf and the news can wait.
-import type { Agent } from "node:https";
+import { lookup, type LookupAddress, type LookupOptions }
+  from "node:dns";
+import { Agent } from "node:https";
+import { marketingSiteIpPrivate } from "@payroll/contract";
 import webpush from "web-push";
 import { notificationFor, type NotifyKind, type NotifyLang }
   from "./words";
 import { subId, type NotifyStore, type Sub, type WebSub }
   from "./store";
 import type { Vapid } from "./vapid";
+import { judge } from "../../web-read/src/safe";
 
 export type Payload = { title: string; body: string; url: string;
   tag: string; kind: NotifyKind; lang: NotifyLang };
@@ -20,14 +24,37 @@ export interface PushPort {
   send(sub: WebSub, payload: Payload): Promise<SendResult>;
 }
 
-/** The real port: web push over the browser's own push service. */
-export function webPushPort(v: Vapid, o: { agent?: Agent } = {}):
-PushPort {
+type Found = (e: Error | null, address?: string | LookupAddress[],
+  family?: number) => void;
+
+/** The name lookup of the connection itself: the address connected to
+ * is the one judged, whatever the name answered a moment earlier. */
+export function publicLookup(host: string, o: LookupOptions,
+  done: Found): void {
+  lookup(host, { ...o, all: true }, (err, list) => {
+    if (err) return done(err);
+    const all = list as LookupAddress[];
+    if (all.some((a) => marketingSiteIpPrivate(a.address))) {
+      return done(new Error("refused: a private address"));
+    }
+    if (o.all) return done(null, all);
+    done(null, all[0]!.address, all[0]!.family);
+  });
+}
+
+/** The real port: web push over the browser's own push service. A push
+ * address comes from a device, so its name is resolved and judged at
+ * each send; `allowLocal` is for tests and proofs. */
+export function webPushPort(v: Vapid, o: { agent?: Agent;
+  allowLocal?: boolean } = {}): PushPort {
+  const agent = o.agent ?? (o.allowLocal ? undefined
+    : new Agent({ lookup: publicLookup as never }));
   return { async send(sub, payload) {
     try {
+      await judge(sub.endpoint, o.allowLocal === true);
       await webpush.sendNotification({ endpoint: sub.endpoint,
         keys: sub.keys }, JSON.stringify(payload), { TTL: 86_400,
-        ...(o.agent ? { agent: o.agent } : {}),
+        ...(agent ? { agent } : {}),
         vapidDetails: { subject: v.subject, publicKey: v.publicKey,
           privateKey: v.privateKey } });
       return "sent";

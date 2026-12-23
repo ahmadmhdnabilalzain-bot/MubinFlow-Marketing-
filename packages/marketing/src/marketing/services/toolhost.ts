@@ -200,7 +200,7 @@ export function marketingBounded(env: MarketingToolEnv,
 /** Makes the tool host over the ports it needs; `forRun` gives the
  * host of one run, fixed to its agent, client and task. */
 export function marketingToolHost(ports: MarketingToolPorts,
-  flagger: Pick<MarketingFlagger, "flagAction">,
+  flagger: Pick<MarketingFlagger, "flagAction" | "flagSend">,
   options: MarketingToolOptions) {
   const opts: MarketingToolOptions = { ...options, make: {
     attempts: options.make?.attempts ?? marketingMemoryMakeAttempts(),

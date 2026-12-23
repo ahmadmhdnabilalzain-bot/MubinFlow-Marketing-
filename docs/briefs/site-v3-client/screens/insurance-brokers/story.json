@@ -3,8 +3,8 @@
  "cover": {
   "desk": "broker-home",
   "phones": [
-   "flow-3",
-   "flow-5"
+   "home-pay",
+   "home-company-pay"
   ],
   "own": {
    "desk": "broker-renewals",

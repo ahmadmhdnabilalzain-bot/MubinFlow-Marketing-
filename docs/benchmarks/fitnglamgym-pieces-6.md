@@ -167,17 +167,17 @@ characters. Captions are measured, not copied.
 - "Conversations from woman to woman at FitnGlam 💗 This Breast "
 - Format and length: Static 7-slide carousel graphics post.
 - Hook (first 2 s): Slide 1 introduces 'WOMAN TO woman' with Dr.
-  Maria Khan, Family Medicine Consultant.
-- Shots: Slide 1: Medium portrait shot of Dr. Maria Khan. Slides
+  [Doctor], Family Medicine Consultant.
+- Shots: Slide 1: Medium portrait shot of [Doctor]. Slides
   2-6: Static graphic text cards. Slide 7: Close-up shot of Eleiko
   kettlebells on a gym rack.
-- Light: Soft studio portrait lighting for Dr. Khan; warm, ambient
+- Light: Soft studio portrait lighting for [Doctor]; warm, ambient
   gym lighting on kettlebells.
 - Grade: Muted, polished look with dominant dusty pink and deep
   violet gradient backgrounds.
 - Texture: Smooth digital graphics with a faint blurred backlight
   glow effect.
-- People (as AI characters): Dr. Maria Khan: South Asian female,
+- People (as AI characters): [Doctor]: South Asian female,
   dark shoulder-length hair, wearing a white medical coat over dark
   blue scrubs, smiling gently.
 - Product: FitnGlam women's fitness community and medical advice

@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import { entryOf, loadAll, required, run } from './check-visual-evidence.mjs';
 import { ASPECTS, CATEGORIES, pagesByKind } from './lib/visual-aspects.mjs';
+import { pathToFileURL } from 'node:url';
 
 const INJECT = ['4nt', '4nu'];
 const ledgerRows = () => JSON.parse(fs.readFileSync(
@@ -77,7 +78,7 @@ export function render(c) {
   return out.join('\n');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const cat = process.argv[2];
   if (!CATEGORIES.includes(cat)) {
     console.error(`usage: category-certificate.mjs <${CATEGORIES.join('|')}>`);

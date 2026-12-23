@@ -3,6 +3,7 @@
 export * from "./primitives";
 export * from "./marketing-ad-spend";
 export * from "./marketing-ads-form";
+export * from "./marketing-agent-words";
 export * from "./marketing-alternatives";
 export * from "./marketing-arabic-variety";
 export * from "./marketing-art-access-checklist";
@@ -242,6 +243,7 @@ export * from "./marketing-rights-record";
 export * from "./marketing-seats";
 export * from "./marketing-site-accounts";
 export * from "./marketing-site-address";
+export * from "./marketing-site-commerce";
 export * from "./marketing-site-survey";
 export * from "./marketing-stage-convert";
 export * from "./marketing-stage-onboarding";

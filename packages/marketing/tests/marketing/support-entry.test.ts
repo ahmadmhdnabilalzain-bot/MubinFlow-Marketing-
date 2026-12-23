@@ -1,5 +1,6 @@
 // LEDGER 4rm, 4rd: a support entry is filed once, routed to the senior
 // agent for its matter, and acknowledged in the outbox; no person.
+import { tryCounter } from "./try-counter-kit";
 import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -17,9 +18,11 @@ const chart = JSON.parse(readFileSync(path.resolve(import.meta.dirname,
   "../../../../org/approvals.json"), "utf8")) as {
   matters: Record<string, { seat: string }>;
   escalation: Record<string, string | null> };
-const env = () => ({ store: marketingMemoryStore(), fallbackClient:
+const env = () => ({ limit: tryCounter(), store: marketingMemoryStore(),
+  fallbackClient:
   "operator-own", now: () => "2026-12-20T09:00:00.000Z" });
-const base = { email: "noor@example.com", message: "My invoice is wrong",
+const base = { visitor: "v-1", email: "noor@example.com",
+  message: "My invoice is wrong",
   lang: "en" as const };
 
 describe("support routing", () => {

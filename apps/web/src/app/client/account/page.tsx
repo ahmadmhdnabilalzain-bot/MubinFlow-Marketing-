@@ -5,6 +5,7 @@ import { BarChart3, Bell, BookUser, ChevronRight, ListChecks, LogOut }
 import { signOut } from "../../auth-actions";
 import { Avatar, Badge, Button, Card, LanguageSwitch }
   from "../../../components/app";
+import { NotifyOptIn } from "../../../components/client/notify-optin";
 import { requireClientPerson } from "../../../server/seat";
 import { pageTitle } from "../../../lib/page-title";
 
@@ -73,6 +74,7 @@ export default async function Account() {
           <LanguageSwitch locale={locale} label={t("language")} />
         </div>
       </Card>
+      <div className="mt-3"><NotifyOptIn lang={locale} /></div>
     </section>
     <form action={signOut}>
       <Button type="submit" variant="secondary" block

@@ -1,4 +1,4 @@
-# advocatesabdullaalawadi: Abdulla Al Awadi and Associates
+# advocatesabdullaalawadi: [Lawyer A] and Associates
 
 Study date 2026-12-10. Public data only (ScrapeCreators profile,
 posts and reels pages; Gemini viewer on 16 pieces). Reference

@@ -32,8 +32,9 @@ it. Stills of the starter are in `shots/`.
 - Colour, durations, curves and springs: `src/tokens.css`, nowhere else.
 - Layout of each section: `src/page.css`.
 - Form: `src/brief.ts`. `SUBMIT_URL` at the top of that file is empty,
-  so the form sends nothing until it is set to the client's endpoint.
-  Set it, then submit a test brief and confirm it arrives.
+  so the form sends nothing and says it is not connected. Set it to
+  the client's endpoint, submit a test brief and confirm it arrives.
+  "Brief sent" shows only after the endpoint answers with success.
 - Interactions: one small file each in `src/` (button, inputs, cursor,
   field, light, enter, vt).
 

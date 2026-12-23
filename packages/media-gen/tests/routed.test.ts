@@ -100,7 +100,8 @@ describe("the host's ceilings", () => {
 const fmt = { format: "mp3_44100_128", codec: "mp3", rate: 44100,
   extension: "mp3", mime: "audio/mpeg" };
 const speech = { voiceId: "voice-abc12345", model: "eleven_v4",
-  language: "ar", format: fmt, text: "مرحبا ".repeat(20) };
+  language: "ar", format: fmt, text: "مرحبا ".repeat(20),
+  planId: "plan-call-1" };
 
 describe("ElevenLabs tools through the router's checks", () => {
   it("speaks long text once leave, key and estimate pass", async () => {
@@ -155,7 +156,8 @@ describe("ElevenLabs tools through the router's checks", () => {
       dictionary: { id: "d1", versionId: "v1" } });
     const ref = (await r.files.put(CLIENT, { purpose: "media", bytes: MP3,
       extension: "mp3" }) as any).ref;
-    const i: any = await t.isolate(CLIENT, { ref, seconds: 30 });
+    const i: any = await t.isolate(CLIENT, { ref, seconds: 30,
+      planId: "plan-call-1" });
     expect(i).toMatchObject({ ok: true, actualCost: 120_000 });
   });
   it("dubs into each language and stores one file for each", async () => {
@@ -174,7 +176,7 @@ describe("ElevenLabs tools through the router's checks", () => {
       extension: "mp3" }) as any).ref;
     const t = elevenTools(r.opts);
     const d: any = await t.dub(CLIENT, { ref, seconds: 60,
-      languages: ["ar"] });
+      languages: ["ar"], planId: "plan-call-1" });
     expect(d).toMatchObject({ ok: true, projectId: "p1" });
     expect(d.made).toHaveLength(1);
   });

@@ -52,7 +52,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **edit_pace_cuts_per_10s**: Not visible.
 
 **ending_and_call_to_action**: Slide 5: 'Feel free to reach out for trusted
-  legal support.' with phone '+971 56 166 6558' and 'WWW.ABDULLAALAWADI.COM'.
+  legal support.' with phone '[phone]' and 'WWW.ABDULLAALAWADI.COM'.
 
 **what_it_does**: Educates UAE employees on End-of-Service Benefits (EOSB) rules
   and promotes legal consultation services.

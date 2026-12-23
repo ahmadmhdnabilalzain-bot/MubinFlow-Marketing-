@@ -200,9 +200,10 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
             === "not a revision" ? "not-a-revision" : "second-adjustment" });
         if (!r.ok) return r;
         requestRouting = r.n;
-        next = { ...next, turns: [...next.turns, { from: "agent",
-          text: marketingClientBoth(MARKETING_OUTSIDE_ORDER),
-          at }] };
+        const line = marketingClientBoth(MARKETING_OUTSIDE_ORDER);
+        next = { ...next, turns: [...next.turns,
+          { from: "agent", text: line, at }] };
+        say += ` ${line}`;
       } else {
         const r = await marketingAdjustmentAsked(env, st.client,
           st.jobNumber, by, st.pending.request, d.rounds);

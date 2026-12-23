@@ -2,6 +2,7 @@
 // on the music, then the two are mixed. Plain ffmpeg, no model.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const exec = promisify(execFile);
 
@@ -19,7 +20,8 @@ export function duckFilter(o: DuckOptions = {}): string {
 /** Writes `out`: `music` lowered whenever `voice` speaks. */
 export async function duck(music: string, voice: string, out: string,
   o: DuckOptions = {}): Promise<void> {
-  await exec("ffmpeg", ["-hide_banner", "-y", "-i", music, "-i", voice,
-    "-filter_complex", duckFilter(o), "-map", "[o]", out],
-  { maxBuffer: 1 << 26 });
+  const args = ["-hide_banner", "-y", "-i", music, "-i", voice,
+    "-filter_complex", duckFilter(o), "-map", "[o]", out];
+  await exec("ffmpeg", args, { maxBuffer: 1 << 26,
+    ...ffLimit("ffmpeg", args) });
 }

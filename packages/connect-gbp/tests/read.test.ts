@@ -113,7 +113,8 @@ describe("results", () => {
     const x = await linked([]);
     const r = (from: string, to: string) => x.r.connector.readResults(
       CLIENT, { platform: "google-business-profile", from, to });
-    expect(await r("2026-12-03", "2026-12-01")).toMatchObject({ ok: false });
+    expect(await r("2026-12-03", "2026-12-01")).toMatchObject({ ok: false,
+      code: "invalid-input" });
     expect(await r("2024-01-01", "2026-12-01")).toMatchObject({ ok: false,
       code: "invalid-input" });
   });

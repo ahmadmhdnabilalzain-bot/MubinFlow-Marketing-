@@ -47,7 +47,7 @@ Usage: 4067 in, 1236 out, 645 thought tokens
   00:16 and 00:20.
 - motion_graphics_and_onscreen_type: Latin sans-serif bold white typography,
   animated pop-in/blur-in word by word. End card (00:23-00:26) features a
-  glowing gold 'MO' monogram with a house roof, 'MELISSA ORTA', and white
+  glowing gold 'MO' monogram with a house roof, '[Realtor]', and white
   'MARZUCCO REAL ESTATE' logo.
 - captions_on_screen: Burned-in English subtitles, bold white sans-serif with
   black drop shadow, centered on screen, timed dynamically to speech
@@ -62,8 +62,8 @@ Usage: 4067 in, 1236 out, 645 thought tokens
   mixed clearly above the music bed.
 - cuts_per_10_seconds: 2.7
 - ending_and_call_to_action: 00:21-00:23: Presenter asks 'What would you want
-  to see here?' followed by 00:23-00:26 black end card displaying 'MO MELISSA
-  ORTA' and 'MARZUCCO REAL ESTATE' logos.
+  to see here?' followed by 00:23-00:26 black end card displaying 'MO [Realtor]
+  [Realtor]' and 'MARZUCCO REAL ESTATE' logos.
 - real_filming_or_real_product_needed: Real aerial drone footage of the actual
   Lehigh property and surrounding roads to ground the local real estate pitch.
 - why_it_works: Pairs a strong local hook and energetic presenter with a

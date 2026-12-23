@@ -44,10 +44,10 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: Not visible (static image).
 
-**ending_and_call_to_action**: Bottom bar: 'CALL / WHATSAPP +971 54 445 2993',
+**ending_and_call_to_action**: Bottom bar: 'CALL / WHATSAPP [phone]',
   website, and 'DUBAI, UAE'.
 
-**what_it_does**: Promotes legal notice services by Ibrahim Al Banna Advocates
+**what_it_does**: Promotes legal notice services by [Lawyer B] Advocates
   for resolving disputes.
 
 **real_product_or_venue_needed**: No; uses standard legal props and a Dubai

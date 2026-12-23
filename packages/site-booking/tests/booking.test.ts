@@ -112,7 +112,7 @@ describe("a named hold", () => {
     const r = await svc.change(a.booking.token, MON + 60 * MIN_MS);
     expect(r).toMatchObject({ ok: false, code: "hold",
       hold: { op: "change" } });
-    expect(svc.lookup(a.booking.token)).toMatchObject({
+    expect((await svc.lookup(a.booking.token))).toMatchObject({
       start: MON, status: "confirmed" });
   });
 
@@ -124,6 +124,6 @@ describe("a named hold", () => {
     const r = await svc.cancel(a.booking.token);
     expect(r).toMatchObject({ ok: false, code: "hold",
       hold: { op: "cancel" } });
-    expect(svc.lookup(a.booking.token)?.status).toBe("confirmed");
+    expect((await svc.lookup(a.booking.token))?.status).toBe("confirmed");
   });
 });

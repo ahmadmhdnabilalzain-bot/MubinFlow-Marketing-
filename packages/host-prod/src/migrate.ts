@@ -18,9 +18,10 @@ Promise<string[]> {
   const names = (await readdir(OWN)).filter((n) => /^\d+_.+\.sql$/
     .test(n)).sort();
   return db.transaction(async (tx) => {
+    // the lock first: two at once must not both make the table
+    await tx.query("select pg_advisory_xact_lock(7102)");
     await tx.exec("create table if not exists host_migrations ("
       + "name text primary key, applied_at text not null)");
-    await tx.query("select pg_advisory_xact_lock(7102)");
     const done = new Set((await tx.query("select name from "
       + "host_migrations")).rows.map((r) => String(r.name)));
     const applied: string[] = [];

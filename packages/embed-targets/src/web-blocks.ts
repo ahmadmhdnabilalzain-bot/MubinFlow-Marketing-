@@ -37,7 +37,8 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
       loop: num(8, 1, 60, "Seconds for one full cycle"),
     }),
     budget: { gzipBytes: 3000 },
-    reducedMotion: "The scene shows its still frame.",
+    reducedMotion: "The scene starts on its still frame; a button plays "
+      + "it.",
     rtl: { supported: true, how: "No text; the picture is direction " +
       "free." },
     fallback: "The client's own words in the box; the page links the files.",

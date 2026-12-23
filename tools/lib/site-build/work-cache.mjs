@@ -4,6 +4,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from '../atomic-write.mjs';
 
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex')
   .slice(0, 16);
@@ -27,8 +28,9 @@ export function workCache(dir) {
     },
     write(unit, asked, patch) {
       const have = this.read(unit, asked);
-      fs.writeFileSync(file(unit, asked), JSON.stringify({ ...have,
-        ...patch }, null, 1));
+      // whole or not at all: a stop part way never leaves a broken entry
+      writeAtomic(file(unit, asked), JSON.stringify({ ...have, ...patch },
+        null, 1));
     },
   };
 }

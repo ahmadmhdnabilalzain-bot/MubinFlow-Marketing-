@@ -52,7 +52,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   PROFESSIONAL LEGAL SUPPORT' with phone, website, and Dubai location.
 
 **what_it_does**: Advertises criminal defense legal services in the UAE by
-  Ibrahim Al Banna Advocates & Legal Consultants.
+  [Lawyer B] Advocates & Legal Consultants.
 
 **real_product_or_venue_needed**: No physical product; requires an advocate
   portrait and Dubai skyline imagery.

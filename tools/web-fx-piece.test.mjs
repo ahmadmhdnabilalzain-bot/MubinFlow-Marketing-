@@ -1,7 +1,7 @@
 // The fx-piece block reaches a page through the assembler: a live 3D
 // piece behind the mount. Each refusal and each browser fact below fails
 // when the block is not wired in (registry, catalogue or check).
-import test from 'node:test';
+import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,13 +64,13 @@ test('the page keeps its words and pictures without script, and '
   assert.match(bare, /Thursday roast/);
   assert.match(bare, /<img src="assets\/a.png" alt="Roast 1"/);
   assert.doesNotMatch(bare, /gradient/i);
-  const srv = await serve(b.dir, b.r.html);
+  const srv = keep(await serve(b.dir, b.r.html));
   const req = createRequire(path.resolve('packages/site-runtime/'
     + 'package.json'));
   const { chromium } = req('playwright-core');
   const { findChromium } = await import(
     '../packages/site-look/src/chromium.ts');
-  const browser = await chromium.launch({
+  const browser = await launch(chromium, {
     executablePath: await findChromium(),
     args: ['--use-gl=angle', '--use-angle=swiftshader',
       '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -108,13 +108,13 @@ test('the page keeps its words and pictures without script, and '
 test('slow frames give the piece up: the budget returns the flat '
   + 'ground', { skip: !chrome }, async () => {
   const b = await build({ name: 'blob', colours: COLOURS });
-  const srv = await serve(b.dir, b.r.html);
+  const srv = keep(await serve(b.dir, b.r.html));
   const req = createRequire(path.resolve('packages/site-runtime/'
     + 'package.json'));
   const { chromium } = req('playwright-core');
   const { findChromium } = await import(
     '../packages/site-look/src/chromium.ts');
-  const browser = await chromium.launch({
+  const browser = await launch(chromium, {
     executablePath: await findChromium(),
     args: ['--use-gl=angle', '--use-angle=swiftshader',
       '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

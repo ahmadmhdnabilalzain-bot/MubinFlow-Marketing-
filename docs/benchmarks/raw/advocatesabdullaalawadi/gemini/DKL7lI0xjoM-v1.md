@@ -16,7 +16,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "motion_graphics": "not present; static overlays include top logo, bottom blue
   gradient, and contact icons",
  "type_latin_arabic": "both Latin sans-serif and Arabic lettering",
- "onscreen_text_quote": "ABDULLA ALAWADI & ASSOCIATES Call to find our more",
+ "onscreen_text_quote": "[Lawyer A] & ASSOCIATES Call to find our more",
  "sound_music_voice": "not present",
  "spoken_language": "none",
  "edit_pace": "not present",

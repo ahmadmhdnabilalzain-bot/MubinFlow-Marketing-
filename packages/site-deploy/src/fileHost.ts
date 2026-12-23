@@ -15,6 +15,8 @@ export type FileOps = {
   read(path: string): Promise<Uint8Array>;
   write(path: string, bytes: Uint8Array): Promise<void>;
   remove(path: string): Promise<void>;
+  /** False where `read` would not give the bytes as they are. */
+  faithful?(path: string): boolean;
 };
 
 export type FileHostOptions = {
@@ -37,10 +39,15 @@ async function walk(ops: FileOps, dir: string, out: string[], cap: number,
   }
 }
 
-/** A file that was never written is already gone. */
-async function removeIfThere(ops: FileOps, path: string): Promise<void> {
+/** A file that was never written is already gone, but only a host
+ * that still answers can say so. */
+async function removeIfThere(ops: FileOps, root: string, path: string):
+Promise<void> {
   try { await ops.remove(path); } catch (e) {
-    try { await ops.read(path); } catch { return; }
+    try { await ops.read(path); } catch {
+      await ops.list(root);
+      return;
+    }
     throw e;
   }
 }
@@ -60,8 +67,13 @@ export function fileHost(o: FileHostOptions): HostAdapter {
       const paths: string[] = [];
       await walk(o.ops, o.root, paths, cap, o.stagingDir);
       const files: SiteFile[] = [];
+      const uncopied: string[] = [];
       let bytes = 0;
       for (const p of paths) {
+        if (o.ops.faithful?.(p) === false) {
+          uncopied.push(p.slice(o.root.length + 1));
+          continue;
+        }
         const b = await o.ops.read(p);
         bytes += b.length;
         if (bytes > (o.maxBytes ?? 200_000_000)) {
@@ -69,9 +81,13 @@ export function fileHost(o: FileHostOptions): HostAdapter {
         }
         files.push({ path: p.slice(o.root.length + 1), bytes: b });
       }
-      return { files, notes: [`${files.length} files read`],
-        limits: ["a database is not reached by this grant: ask the host "
-          + "for its own backup and keep it with ours"] };
+      const limits = ["a database is not reached by this grant: ask the "
+        + "host for its own backup and keep it with ours"];
+      if (uncopied.length) limits.push(`${uncopied.length} pictures, `
+        + "fonts and other such files cannot be copied by this route: "
+        + "ask the host for its own backup of them");
+      return { files, uncopied, notes: [`${files.length} files read`],
+        limits };
     },
     async deploy(files, target): Promise<Deployed> {
       const created: string[] = [];
@@ -99,7 +115,10 @@ export function fileHost(o: FileHostOptions): HostAdapter {
         const old = r.deployed.target === "live" ? had.get(p) : undefined;
         const path = pathOf(r.deployed.target, p);
         if (old) await o.ops.write(path, old);
-        else await removeIfThere(o.ops, path);
+        // theirs was there and was not copied: ours stays, not a gap
+        else if (r.deployed.target === "live"
+          && r.backup.uncopied?.includes(p)) continue;
+        else await removeIfThere(o.ops, o.root, path);
       }
     },
   };

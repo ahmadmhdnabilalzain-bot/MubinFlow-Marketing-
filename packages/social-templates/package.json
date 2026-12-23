@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@payroll/marketing-brand-kit": "workspace:*",
+    "@payroll/marketing-motion-html": "workspace:*",
     "@payroll/marketing-site-look": "workspace:*",
     "playwright-core": "1.63.0"
   },

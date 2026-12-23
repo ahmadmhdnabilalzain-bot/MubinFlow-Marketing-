@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import type { Heard } from "./align";
 import type { Lang } from "./normalise";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const exec = promisify(execFile);
 
@@ -25,9 +26,10 @@ export function weightsPresent(model = DEFAULT_MODEL, cache = CACHE) {
 
 /** The file as 16 kHz mono float samples, which Whisper reads. */
 export async function samples16k(file: string): Promise<Float32Array> {
-  const r = await exec("ffmpeg", ["-v", "error", "-i", file, "-vn", "-ac",
-    "1", "-ar", "16000", "-f", "f32le", "-"], { encoding: "buffer",
-    maxBuffer: 1 << 29 });
+  const args = ["-v", "error", "-i", file, "-vn", "-ac", "1", "-ar",
+    "16000", "-f", "f32le", "-"];
+  const r = await exec("ffmpeg", args, { encoding: "buffer",
+    maxBuffer: 1 << 29, ...ffLimit("ffmpeg", args) });
   const b = r.stdout;
   return new Float32Array(b.buffer.slice(b.byteOffset,
     b.byteOffset + b.byteLength - (b.byteLength % 4)));

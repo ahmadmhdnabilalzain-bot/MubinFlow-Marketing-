@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import { ff, ffmpeg } from "./ff";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const run = promisify(execFile);
 
@@ -144,10 +145,10 @@ async function size(file: string) {
 
 /** Alpha planes of up to CHECK_FRAMES frames, at a fixed size. */
 async function planes(args: string[], vf: string, w: number, h: number) {
-  const r = await run("ffmpeg", ["-v", "error", ...args, "-filter_complex",
-    vf, "-map", "[v]", "-an", "-fps_mode", "passthrough", "-f", "rawvideo",
-    "-"],
-  { encoding: "buffer", maxBuffer: 1 << 29 });
+  const all = ["-v", "error", ...args, "-filter_complex", vf, "-map",
+    "[v]", "-an", "-fps_mode", "passthrough", "-f", "rawvideo", "-"];
+  const r = await run("ffmpeg", all, { encoding: "buffer",
+    maxBuffer: 1 << 29, ...ffLimit("ffmpeg", all) });
   const buf = r.stdout, per = w * h * 4, n = Math.floor(buf.length / per);
   return Array.from({ length: n }, (_, k) => {
     const a = new Uint8Array(w * h);

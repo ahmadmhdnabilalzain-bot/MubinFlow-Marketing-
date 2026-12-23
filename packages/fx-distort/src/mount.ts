@@ -61,7 +61,12 @@ function engine(canvas: HTMLCanvasElement, o: FeedbackOptions) {
   let why: string | null = o.forceCpu ? "the CPU engine was asked for"
     : null;
   try { if (!o.forceCpu) gpu = new GlFeedback(canvas, w, h); }
-  catch (e) { why = (e as Error).message; }
+  catch (e) {
+    why = (e as Error).message;
+    // A canvas keeps its context after the engine failed: give it back.
+    canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")
+      ?.loseContext();
+  }
   let shown = canvas;
   if (!gpu && !canvas.getContext("2d")) {
     shown = document.createElement("canvas");

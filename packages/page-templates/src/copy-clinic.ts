@@ -8,7 +8,7 @@ export const CLINIC_EN: MarketingCopy = {
   lead: "Check-ups, whitening and braces in Jumeirah, with the price "
     + "agreed before we start.",
   cta: "Book a visit", cta2: "See prices",
-  proof: "Example line: your own proof goes here",
+  proof: "Sample: your own proof goes here",
   features: [
     { title: "Same-week slots", text: "Most patients are seen within "
       + "five working days." },
@@ -73,7 +73,7 @@ export const CLINIC_AR: MarketingCopy = {
   lead: "فحوصات وتبييض وتقويم في جميرا، مع الاتفاق على السعر "
     + "قبل أن نبدأ.",
   cta: "احجز زيارة", cta2: "اطلع على الأسعار",
-  proof: "سطر مثال: ضع دليلك هنا",
+  proof: "مثال: ضع دليلك هنا",
   features: [
     { title: "مواعيد في الأسبوع نفسه", text: "نستقبل معظم المرضى "
       + "خلال خمسة أيام عمل." },

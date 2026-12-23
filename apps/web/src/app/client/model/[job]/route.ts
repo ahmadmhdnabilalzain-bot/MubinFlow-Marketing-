@@ -6,6 +6,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
+import { maintenanceReply } from "../../../../lib/maintenance";
 import { isJob } from "../../../../lib/preview-link";
 import { kit } from "../../../../server/host";
 import { currentSeat } from "../../../../server/seat";
@@ -30,6 +31,9 @@ async function mine(job: string) {
   return { client: seat.client, dir: join(dir, seat.client, job) };
 }
 
+const FORM_TOO_BIG = "The file is too large for a form. Send it as the "
+  + "body of the request, up to 200 MB.";
+
 /** The model sent: as a form (small), or as the body of the request
  * (up to 200 MB), which is stored in pieces through the Files port and
  * never held whole by this server before it is checked. */
@@ -38,13 +42,13 @@ Promise<{ name: string; bytes: Uint8Array } | NextResponse> {
   if (!(req.headers.get("content-type") ?? "").startsWith("multipart/")) {
     return streamed(req, client);
   }
+  // a form is read whole, so its stated size is checked first
+  const length = Number(req.headers.get("content-length") ?? NaN);
+  if (length > MAX_FORM_BYTES + 1024 * 1024) return say(413, FORM_TOO_BIG);
   const form = await req.formData().catch(() => null);
   const file = form?.get("model");
   if (!(file instanceof File)) return say(400, "Choose a model file.");
-  if (file.size > MAX_FORM_BYTES) {
-    return say(413, "The file is too large for a form. Send it as the "
-      + "body of the request, up to 200 MB.");
-  }
+  if (file.size > MAX_FORM_BYTES) return say(413, FORM_TOO_BIG);
   return { name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) };
 }
 
@@ -71,6 +75,8 @@ async function streamed(req: NextRequest, client: string) {
 
 export async function POST(req: NextRequest,
   { params }: { params: Promise<{ job: string }> }) {
+  const down = maintenanceReply(new URL(req.url).pathname);
+  if (down) return down;
   const { job } = await params;
   const who = await mine(job);
   if (who.err) return who.err;
@@ -92,8 +98,10 @@ export async function POST(req: NextRequest,
       glbUrl: `/client/model/${job}` } });
 }
 
-export async function GET(_: NextRequest,
+export async function GET(req: NextRequest,
   { params }: { params: Promise<{ job: string }> }) {
+  const down = maintenanceReply(new URL(req.url).pathname);
+  if (down) return down;
   const { job } = await params;
   const who = await mine(job);
   if (who.err) return who.err;

@@ -2,7 +2,7 @@
 // the order's built page plus the relay on one address; a visitor's
 // pointer shows as a ring for the others, and the privacy and off
 // rules hold. Skipped (said so) when there is no browser.
-import test from 'node:test';
+import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import { prove } from './live/web-presence/prove.mjs';
 

@@ -3,6 +3,7 @@
 import type { MarketingBlock, MarketingBlockCtx } from "./types";
 import { ICON_ORDER, esc, icon } from "./html";
 import { marketingContactForm } from "./contact";
+import { SAMPLE_LABEL, isSampleQuote } from "./sample-quotes";
 
 const COLS: MarketingBlock["controls"] = [{ kind: "range", key: "columns",
   label: "Columns", min: 2, max: 4, step: 1, default: 3 }];
@@ -36,24 +37,34 @@ const initials = (n: string): string => n.replace(/\./g, "")
 
 type Quote = { text: string; name: string; role: string };
 
-const quote = (q: Quote, i = 1, big = false): string =>
-  `<figure class="mt-card mt-rise mt-quote${big ? " big" : ""}" `
-  + `style="margin:0"><span class="mt-mark" aria-hidden="true">\u201c`
-  + `</span><blockquote class="mt-q" style="margin:0">`
-  + `${esc(q.text)}</blockquote><figcaption class="mt-who">`
-  + `<span class="mt-av" aria-hidden="true">${esc(initials(q.name))}`
-  + `</span><span><b>${esc(q.name)}</b><br><span class="mt-muted">`
-  + `${esc(q.role)}</span></span></figcaption></figure>`;
+/** Stars for the client's own quote; a sample one says what it is. */
+const mark = (sample: boolean, c: MarketingBlockCtx): string => sample
+  ? `<span class="mt-muted mt-sample">${esc(SAMPLE_LABEL[c.lang])}</span>`
+  : `<span class="mt-stars" aria-label="5 / 5">\u2605\u2605`
+    + `\u2605\u2605\u2605</span>`;
+
+const quote = (c: MarketingBlockCtx, q: Quote, i = 1,
+  big = false): string => {
+  const sample = isSampleQuote(q.text);
+  return `<figure class="mt-card mt-rise mt-quote${big ? " big" : ""}" `
+    + `style="margin:0"${sample ? ` data-sample="testimonial"` : ""}>`
+    + `<span class="mt-mark" aria-hidden="true">\u201c</span>`
+    + `${mark(sample, c)}<blockquote class="mt-q" style="margin:0">`
+    + `${esc(q.text)}</blockquote><figcaption class="mt-who">`
+    + `<span class="mt-av" aria-hidden="true">${esc(initials(q.name))}`
+    + `</span><span><b>${esc(q.name)}</b><br><span class="mt-muted">`
+    + `${esc(q.role)}</span></span></figcaption></figure>`;
+};
 
 const wall = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.quotes)}`
   + `</h2><div class="mt-wall">`
-  + `${c.t.quotes.map((q, i) => quote(q, i, i === 0)).join("")}`
+  + `${c.t.quotes.map((q, i) => quote(c, q, i, i === 0)).join("")}`
   + `</div></div></section>`;
 
 const single = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap" style="max-width:760px">`
-  + `${quote(c.t.quotes[0] ?? { text: "", name: "", role: "" }, 0, true)}`
+  + `${quote(c, c.t.quotes[0] ?? { text: "", name: "", role: "" }, 0, true)}`
   + `</div></section>`;
 
 type Plan = MarketingBlockCtx["t"]["plans"][0];

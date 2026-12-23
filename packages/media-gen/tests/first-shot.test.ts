@@ -136,7 +136,7 @@ describe("the gate: no ticket, no paid call", () => {
       const out: any = await elevenTools(r.opts).speak(CLIENT,
         { text: "Hello there, a short line", model: "eleven_v4",
           voiceId: "abcdefgh1234", language: "en",
-          format: "mp3_44100_128" } as never);
+          format: "mp3_44100_128", planId: "plan-call-1" } as never);
       expect(out.ok).toBe(false);
       expect(out.message).toMatch(/no confirmed ticket/);
       expect(s.seen).toHaveLength(0);

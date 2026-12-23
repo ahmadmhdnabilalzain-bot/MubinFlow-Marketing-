@@ -30,7 +30,7 @@ Caption line: "Eid Al Adha Mubarak!  Wishing you and your loved ones peace,"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Brand sign-off: 'ABDULLA ALAWADI & ASSOCIATES' logo at bottom.
+- Ending, CTA: Brand sign-off: '[Lawyer A] & ASSOCIATES' logo at bottom.
 - What it does: Corporate Eid Mubarak greeting card.
 - Real product or venue: No, fully 2D graphic design.
 
@@ -57,17 +57,17 @@ Caption line: "With over 126 years of combined legal experience, our team a"
   books.
 - Transitions: not visible
 - Effects: Blue gradient overlay at the bottom.
-- Motion graphics, type: Top: 'ABDULLA ALAWADI & ASSOCIATES' with Arabic text.
-  Bottom: 'Call to find our more +971 56 166 6558', 'www.abdullaalawadi.com',
+- Motion graphics, type: Top: '[Lawyer A] & ASSOCIATES' with Arabic text.
+  Bottom: 'Call to find our more [phone]', 'www.abdullaalawadi.com',
   'Follow us' with social icons.
 - On-screen captions: not visible
 - Music: not visible
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Call '+971 56 166 6558', visit 'www.abdullaalawadi.com', or
+- Ending, CTA: Call '[phone]', visit 'www.abdullaalawadi.com', or
   follow on social media.
-- What it does: Promotes the Abdulla Alawadi & Associates law firm and its team.
+- What it does: Promotes the [Lawyer A] & Associates law firm and its team.
 - Real product or venue: Law office library setting and four real team members.
 
 ### DKHUP7wRY75 (carousel, 2025-05-26)
@@ -130,16 +130,16 @@ Caption line: "Navigating the legal system in the UAE can be complex, wheth"
 - Set, location: Indoor law office library with wooden bookshelves.
 - Transitions: not visible
 - Effects: Blue gradient overlay at bottom.
-- Motion graphics, type: Logo 'ABDULLA ALAWADI & ASSOCIATES', 'Call to find our
-  more +971 56 166 6558', 'Follow us', 'www.abdullaalawadi.com'.
+- Motion graphics, type: Logo '[Lawyer A] & ASSOCIATES', 'Call to find our
+  more [phone]', 'Follow us', 'www.abdullaalawadi.com'.
 - On-screen captions: not visible
 - Music: not visible
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Call +971 56 166 6558, follow social media, visit
+- Ending, CTA: Call [phone], follow social media, visit
   www.abdullaalawadi.com.
-- What it does: Promotes legal services of Abdulla Alawadi & Associates.
+- What it does: Promotes legal services of [Lawyer A] & Associates.
 - Real product or venue: Real office/library venue and real staff preferred for
   authenticity.
 
@@ -178,13 +178,13 @@ Caption line: "Thinking of buying property in the UAE as a foreigner? Here’"
   investors...'. Slide 3: 'In Dubai, for example, foreigners can buy property in
   freehold areas...'. Slide 4: 'All property purchases must be registered with
   the Dubai Land Department...'. Slide 5: 'In such transactions, legal support
-  is highly recommended...'. Slide 6: 'At Abdulla Al Awadi & Associates, we're
+  is highly recommended...'. Slide 6: 'At [Lawyer A] & Associates, we're
   here to support you...'.
 - Music: not visible
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible (static carousel)
-- Ending, CTA: Slide 6: 'Call to find our more +971 56 166 6558' and
+- Ending, CTA: Slide 6: 'Call to find our more [phone]' and
   'WWW.ABDULLAALAWADI.COM'.
 - What it does: Educates foreign investors on UAE property buying rules and
   promotes legal services.
@@ -197,10 +197,10 @@ Counts: likes 3, comments 0, plays 659
 Audio: {"audio_type": "original_sounds", "original_sound": {"title": "Original
   audio", "artist": "advocatesabdullaalawadi"}}
 Caption: 445 chars, English, 0 emoji, 6 hashtags
-Caption line: "What exactly are DIFC Courts? How do they work?  Mr. Ibrahim"
+Caption line: "What exactly are DIFC Courts? How do they work?  Mr. [Lawyer C]"
 - Format, length: Vertical 9:16 video, 01:07 (67 seconds).
 - Hook, first 2 s: A man in a suit at a desk greets viewers: 'Hello everyone I
-  am Ibrahim Hanifeh'.
+  am [Lawyer C]'.
 - Shots: 00:00-00:29: Medium shot, eye-level, static camera, man at desk.
   00:29-01:07: Medium shot, slight side angle, static camera, man at desk.
 - Light: Warm indoor lighting from wall sconces and soft front key light.
@@ -213,7 +213,7 @@ Caption line: "What exactly are DIFC Courts? How do they work?  Mr. Ibrahim"
   sconces, UAE flags, and wooden desk.
 - Transitions: Hard cut at 00:29; logo overlay at 01:06.
 - Effects: None visible.
-- Motion graphics, type: 01:06-01:07: Blue and white logo with 'ABDULLA ALAWADI
+- Motion graphics, type: 01:06-01:07: Blue and white logo with '[Lawyer A]
   & ASSOCIATES' and Arabic text.
 - On-screen captions: Centered white and cyan word-by-word captions, e.g.,
   'Hello everyone', 'DIFC courts are independent'.
@@ -223,7 +223,7 @@ Caption line: "What exactly are DIFC Courts? How do they work?  Mr. Ibrahim"
 - Sound effects, mix: No sound effects; clear voiceover mixed over low
   background music.
 - Edit pace: Very slow pace, 1 cut in 67 seconds (approx. 0.15 cuts per 10s).
-- Ending, CTA: Invites viewers to contact Abdulla Alawadi & Associates for DIFC
+- Ending, CTA: Invites viewers to contact [Lawyer A] & Associates for DIFC
   court matters; displays firm logo.
 - What it does: Explains the role of DIFC courts in the UAE and promotes the law
   firm's services.

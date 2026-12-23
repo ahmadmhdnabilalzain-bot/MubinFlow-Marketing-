@@ -12,12 +12,17 @@ import { fallbackPlan, pageTask, planFaults, systemFaults, systemTask }
 import { seatDesign } from './seat-run.mjs';
 import { composeSite, targets } from './compose.mjs';
 import { layoutFaults, pool } from './gates.mjs';
+import { isScreenFault } from './screen-gates.mjs';
+import { toldHome } from './story/styles.mjs';
 import { designPass } from './look.mjs';
 
 /** Every gate on every page: Map file -> faults. */
 async function gateAll(ctx, plan, d) {
   const files = targets(plan).map((t) => t.file);
-  const layout = await (d.layout ?? layoutFaults)(ctx.out, files);
+  const known = [...Object.keys(ctx.screens ?? {}), ...Object.values(
+    ctx.stories ?? {}).flatMap((s) => Object.keys(s.pictures))];
+  const layout = await (d.layout ?? layoutFaults)(ctx.out, files, known,
+    { repeats: toldHome(ctx) });
   const found = await pool(files, 3, async (f) => [f, await (d.qa
     ?? siteQaFaults)(path.join(ctx.out, f), { handlers: [FORM_HANDLER],
       root: ctx.out, ...QA_STANDINS })]);
@@ -83,11 +88,17 @@ async function repair(state, plan, faults, round, c, deps) {
  * our own code's. No seat can mend them, so none is paid to try. */
 async function codeFaults(state, plan, faults, c, d) {
   const own = failing(plan, faults).filter((p) => c.composed?.(p));
-  if (!own.length) return [];
+  if (!own.length && ![...faults.values()].flat().some(isScreenFault)) {
+    return [];
+  }
   const bare = state.ctx.systemCss ? (await composed({ ...state,
     ctx: { ...state.ctx, systemCss: '' } }, plan, d)).faults : faults;
-  return own.flatMap((p) => plan.languages.flatMap((l) =>
-    (bare.get(p.files[l]) ?? []).map((f) => `${p.files[l]}: ${f}`)));
+  // code places every screen, on a seat's page too: no seat is asked
+  const files = new Set(own.flatMap((p) => plan.languages.map((l) =>
+    p.files[l])));
+  return [...bare].flatMap(([file, list]) => list
+    .filter((f) => files.has(file) || isScreenFault(f))
+    .map((f) => `${file}: ${f}`));
 }
 
 /** The flow's own SEO and GEO page gates (4tc), by page file, so a

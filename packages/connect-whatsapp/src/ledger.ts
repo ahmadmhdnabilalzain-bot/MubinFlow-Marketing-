@@ -1,13 +1,15 @@
 // What each idempotency key has done, kept so that a send acts once.
 // `claimItem` is atomic: of two callers asking for one item, one gets
-// `true`. An item claimed and never finished stays `claimed`: its
-// outcome is unknown, and nothing sends it again by itself. The same
+// `true`. An item claimed and never finished stays `claimed` (a run
+// still going, or one that died); Meta giving no answer makes it
+// `unknown`. Neither is sent again. The same
 // memory notes the moments a person was sent to, wrote in, or asked
 // to stop, for the weekly cap, the service window and the stop rule.
 import { createHash } from "node:crypto";
 
 export type Item =
   | { state: "claimed" }
+  | { state: "unknown" }
   | { state: "done"; wamid: string }
   | { state: "refused"; code: string; message: string }
   /** The first answer of a whole send, kept for a repeat. */
