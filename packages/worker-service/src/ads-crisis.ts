@@ -245,8 +245,7 @@ async function usual(c: Ctx): Promise<SpikeBaseline> {
   try {
     return await c.d.baseline(c.client, c.order) ?? NO_BASELINE;
   } catch (x) {
-    const what = `usual rate unread: ${String((x as Error).message)
-      .slice(0, 120)}`;
+    const what = `usual rate unread: ${String((x as Error).message)}`;
     if (!c.s.log.some((l) => l.what === what
       && l.at.slice(0, 10) === c.at.slice(0, 10))) note(c.s, c.at, what);
     return NO_BASELINE;

@@ -116,3 +116,15 @@ current time refused.
 A start moved later at payment: the spend gate now lets a paid
 order open the planned period it replaced (packages/signup,
 tests/moved-start.test.ts, 137 signup tests passed).
+
+Second review: one payment opens one planned key (real host:
+days, plan approval and money gate agree); the older comments are
+read once a day and a failed read does not stop the watch; each
+pause names its own places.
+
+Full runs, 11:43Z to 12:01Z, tests passed: signup 137, contract
+3933, engine 2999, road 27, client-api 64, host-prod 547,
+worker-service 953, pilot 71, e2e-agency 5, host-file 85,
+marketing 3122 and web 1285; typecheck and next build clean. One
+marketing check (no silent cut) failed and passes after its fix;
+two web tests timed out under load and pass alone.
