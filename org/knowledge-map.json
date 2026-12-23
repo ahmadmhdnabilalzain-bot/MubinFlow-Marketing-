@@ -13103,6 +13103,96 @@
    "match": "skills/media-generation/SKILL.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": "skills/taste/library/websites/montfort.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/zentry.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/kpr.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/everswap.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/index.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/finance-commoditi",
+    "es-web3.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/sector-bars/index.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "review-bar"
+    }
+   }
   }
  ]
 }

@@ -256,11 +256,12 @@
   },
   {
    "id": "finance-commodities-web3",
-   "guide": null,
+   "guide":
+    "skills/taste/library/sector-bars/finance-commodities-web3.md",
    "references": [
     {
      "name": "Montfort",
-     "url": null,
+     "url": "https://mont-fort.com/",
      "studied": null,
      "madeBy": [
       "Built by Immersive Garden — Awwwards Site of the Month"
@@ -311,7 +312,7 @@
     },
     {
      "name": "EverSwap",
-     "url": null,
+     "url": "https://everswap.com/",
      "studied": null,
      "madeBy": [
       "Built by Lusion"
