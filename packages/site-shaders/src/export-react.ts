@@ -23,12 +23,15 @@ export type MarketingComponentModel = {
 /** The engine as plain JS text: mfMount(el, C) draws into el and
  * returns the cleanup. Same rules as the HTML snippet's script. */
 export const MARKETING_MOUNT = `function mfMount(el: any, C: any): () => void {
-  var off: Array<() => void> = [];
+  var off: Array<() => void> = [], dead = false;
   function still(why: string) {
+    dead = true;
     el.setAttribute("data-fx", "still");
     el.setAttribute("data-why", why);
     var c = el.querySelector("canvas");
     if (c) c.remove();
+    var x = gl && gl.getExtension("WEBGL_lose_context");
+    if (x) x.loseContext();
   }
   function done() { while (off.length) off.pop()(); }
   var n = navigator, q = matchMedia("(prefers-reduced-motion: reduce)");
@@ -101,7 +104,8 @@ export const MARKETING_MOUNT = `function mfMount(el: any, C: any): () => void {
   }
   function stop() { cancelAnimationFrame(raf); raf = 0; }
   function go() {
-    if (!raf && seen && !document.hidden) raf = requestAnimationFrame(tick);
+    if (dead || raf || !seen || document.hidden) return;
+    raf = requestAnimationFrame(tick);
   }
   function tick(now: number) {
     raf = 0; size(); mx += (tx - mx) * .08; my += (ty - my) * .08;
