@@ -736,8 +736,8 @@
    "bytes": 203416
   },
   "website/taste": {
-   "files": 96,
-   "bytes": 317365
+   "files": 95,
+   "bytes": 310678
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42572,13 +42572,6 @@
        "3333ee2e8b7889c2",
        "taste",
        3151
-      ],
-      "lando-norris.md": [
-       "Lando Norris",
-       "merchandise, sponsors and press",
-       "b8e067fadfc741f9",
-       "taste",
-       6687
       ],
       "lexis-world.md": [
        "Lexi's World",
