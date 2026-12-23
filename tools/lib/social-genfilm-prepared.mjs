@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { keepResult, modelFaults, readRecord, unbacked }
   from './social-genfilm-models.mjs';
+import { ruleFaults, saidOf } from './social-genfilm-rules.mjs';
 
 const str = (x) => typeof x === 'string' && x.trim() !== '';
 const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
@@ -22,7 +23,8 @@ const PARTS = {
   shotList: { words: ['shot', 'action', 'camera'] },
 };
 const LOOK = ['light', 'colour', 'lens', 'texture'];
-export const PREPARED = ['story', 'look', 'storyboard', 'cast', 'clothes',
+export const PREPARED = ['beatSheet', 'story', 'look', 'storyboard',
+  'cast', 'clothes',
   'places', 'props', 'testTake', 'shotList'];
 
 /** A file beside the piece: a plain name that exists and holds bytes. */
@@ -66,6 +68,7 @@ function partFaults(name, value, { film, dir }) {
   if (name === 'look') return LOOK.filter((k) => !str(value?.[k]))
     .map((k) => `look has no ${k}`);
   if (name === 'testTake') return takeFaults(value, dir);
+  if (name === 'beatSheet') return [];
   const rule = PARTS[name];
   if (rule.none && str(value?.none)) {
     return rule.none === 'people' && (film.speaker || film.guest)
@@ -91,6 +94,7 @@ export function preparedRefusal(film, { dir, plan = [], list
     !list.shotList.some((e) => e?.shot === p.id))
     .map((p) => `shotList has no line for shot ${p.id}`),
   ...modelFaults(list.shotList, plan));
+  out.push(...ruleFaults({ film, list, plan, dir }));
   return out;
 }
 
@@ -141,7 +145,8 @@ export function preparedGate({ film, plan, id, dir, approved = false,
   fs.writeFileSync(path.join(dir, name), `${JSON.stringify({ list,
     missing: why }, null, 1)}\n`);
   if (!why.length) return { models: Object.fromEntries(shotList.map((e) =>
-    [e.shot, { model: e.model, modelReason: e.reason }])) };
+    [e.shot, { model: e.model, modelReason: e.reason,
+      said: saidOf(e) }])) };
   const rest = all.filter((x) => !x.startsWith('testTake')
     && x !== 'the list has no testTake');
   if (takeAllowed({ rest, takes, approved })) return { test: { list, takes,

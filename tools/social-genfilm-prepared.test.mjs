@@ -151,7 +151,7 @@ test('a test take past the order cap is not sent', async () => {
 });
 
 const person = (list) => Object.assign(list.shotList[0], { person: true,
-  framing: 'close-up', model: 'happy_wan',
+  framing: 'close-up', model: 'happy_wan', placement: 'left third',
   reason: 'the kept result for close-ups' });
 
 test('a model with a kept matching result is allowed', async () => {
@@ -181,7 +181,8 @@ test('every shot names a model and a written reason', async () => {
 test('an unsettled person shot runs the test on both models, and the '
   + 'judged pair goes into the record', async () => {
   const { dir, list } = whole();
-  Object.assign(list.shotList[0], { person: true, framing: 'wide' });
+  Object.assign(list.shotList[0], { person: true, framing: 'wide',
+    placement: 'centre' });
   const first = await make(list, { dir, approved: true, take: false });
   assert.deepEqual(first.paid.map((l) => l.arg.model), ['muse_video_2_0',
     'happy_wan']);

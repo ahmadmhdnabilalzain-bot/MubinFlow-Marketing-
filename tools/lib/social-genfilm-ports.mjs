@@ -11,6 +11,7 @@
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
+import { FPS } from './social-genfilm-rules.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
 import fs from 'node:fs';
@@ -58,11 +59,11 @@ const probe = (file) => {
 };
 
 /** The ffmpeg door: shots joined on the vertical canvas, a silent shot
- * given a silent track, every shot scaled to 1080 x 1920 at 30 fps. */
+ * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. */
 export function joinShots(files, out) {
   const inputs = files.flatMap((f) => ['-i', f]);
   const parts = files.map((_f, i) => `[${i}:v]scale=1080:1920:force_`
-    + `original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1[v${i}]`
+    + `original_aspect_ratio=increase,crop=1080:1920,fps=${FPS},setsar=1[v${i}]`
     + `;[${i}:a]aresample=44100,aformat=channel_layouts=stereo[a${i}]`);
   const cat = files.map((_f, i) => `[v${i}][a${i}]`).join('')
     + `concat=n=${files.length}:v=1:a=1[v][a]`;

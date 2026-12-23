@@ -148,6 +148,7 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
     await d.lastFrame(file, last);
     start = fs.readFileSync(last);
     made.push({ id: s.id, model: s.model, modelReason: s.modelReason,
+      said: s.said,
       spoken: s.spoken, start: s.start, fn: s.fn,
       look: s.look, with: s.with, end: s.end, extends: s.extends,
       scene: s.scene,

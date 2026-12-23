@@ -172,7 +172,8 @@ export function priceOf(plan, { rate = RATE, speech = 100,
 /** The prompt of a shot: the scene, in English words, with the speaker
  * named when the shot is spoken. The words spoken are in the voice. */
 export function shotPrompt(shot, speakerLook) {
-  const tail = ' Vertical film, no text on screen.';
+  const tail = `${shot.said ? ` ${shot.said}` : ''} Vertical film, no `
+    + 'text on screen.';
   if (!shot.spoken) return `${shot.scene}${tail}`;
   return `${shot.scene} Image 1 is the speaker: ${speakerLook.trim()} `
     + 'Keep the face and clothes exactly. The speaker looks at the camera '

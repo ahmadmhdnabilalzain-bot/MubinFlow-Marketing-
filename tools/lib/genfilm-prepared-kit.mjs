@@ -3,11 +3,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+/** A PNG header of that size: all the gate reads. */
+export function header(w, h) {
+  const b = Buffer.alloc(33);
+  b.writeUInt32BE(0x89504e47, 0);
+  b.writeUInt32BE(w, 16);
+  b.writeUInt32BE(h, 20);
+  return b;
+}
+
 export function wholeList(dir) {
-  for (const f of ['cast.png', 'place.png', 'prop.png', 'test.mp4']) {
-    fs.writeFileSync(path.join(dir, f), 'file');
+  for (const f of ['cast.png', 'place.png', 'prop.png']) {
+    fs.writeFileSync(path.join(dir, f), header(90, 160));
   }
+  fs.writeFileSync(path.join(dir, 'test.mp4'), 'file');
   return {
+    shape: '9:16',
+    beatSheet: { kind: 'social', pace: 'the line in the first 2 s' },
     story: [{ line: 'The first loaves come out', place: 'bakery counter' }],
     look: { light: 'the window', colour: 'brown and cream',
       lens: '35 mm, walking', texture: 'light grain' },
@@ -20,7 +32,10 @@ export function wholeList(dir) {
       pictures: ['prop.png'] }],
     shotList: ['s1', 's2'].map((shot) => ({ shot, action: 'one action',
       camera: 'one move', framing: 'medium', person: false,
-      model: 'muse_video_2_0', reason: 'no face in question' })),
+      model: 'muse_video_2_0', reason: 'no face in question',
+      lens: '35 mm', sound: { music: 'none', speech: shot === 's1'
+        ? 'the line, English' : 'none' }, blender: { none: 'still camera' },
+      refs: [{ name: 'speaker', job: 'the face' }] })),
   };
 }
 
