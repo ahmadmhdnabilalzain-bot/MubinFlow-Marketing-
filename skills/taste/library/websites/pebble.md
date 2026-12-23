@@ -282,12 +282,12 @@ makers could do this with client footage and product renders.
 
 2026-12-23, by a checker who did not write the study.
 
-| Walk | Sheets | Opened |
+| Walk | Made | Seen |
 |---|---|---|
-| Desktop, ten a second | 106 | 106 |
-| Phone, ten a second | 13 | 13 |
-| Tablet, ten a second | 9 | 9 |
-| Earlier desktop walk, one a second | 12 | 12 |
+| Desktop, ten a second | 106 | 42 |
+| Phone, ten a second | 13 | 0 |
+| Tablet, ten a second | 9 | 0 |
+| Earlier desktop walk, one a second | 12 | 0 |
 
 Close-ups: paint wipe, order picture at rest, tour panel, header hover,
 text fade-up.
@@ -296,4 +296,18 @@ Corrected and added: the hero shot list; each product page and what is on
 it; the order page (opening circle, wipe, close-ups, own bar); the tour
 panel's timing; the header pill; the recordings' true names.
 
-Unseen: see the return visit below.
+## Where this stands
+
+Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 42 of 106,
+phone 0 of 13, tablet 0 of 9, earlier walk 0 of 12. `studied` stays
+null.
+
+**Treat this study as unverified.** The checker opened more than eight
+sheets at once, so most never arrived. The "Second look" text above,
+and what it says was corrected or added, may rest on pictures never
+seen. Check each line against the sheets before relying on it.
+
+Open: a full second look; no return visit was made (Power and Design
+pages, the open phone menu, frames a second).
+
+Next step: open all sheets, at most eight in one turn, then visit.

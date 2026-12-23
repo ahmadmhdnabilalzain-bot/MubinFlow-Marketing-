@@ -203,8 +203,7 @@ card were not measured.
   sales site, studio-lit cars are film and renders; no live 3D was seen.
   The Polestar 5 page and the Precept mention are the nearest.
 - "Interactive material and aerodynamic airflow shaders": not seen on
-  the sales site. See the return visit for the contest and concept
-  pages.
+  the sales site. The contest and concept pages were not visited.
 
 ## 20. Why it feels expensive
 
@@ -233,12 +232,12 @@ menu panel, text rows that roll on hover, a pause control on film.
 
 2026-12-23, by a checker who did not write the study.
 
-| Walk | Sheets | Opened |
+| Walk | Made | Seen |
 |---|---|---|
-| Desktop, ten a second | 65 | 65 |
-| Phone, ten a second | 11 | 11 |
-| Tablet, ten a second | 7 | 7 |
-| Earlier desktop walk, one a second | 14 | 14 |
+| Desktop, ten a second | 65 | 8 |
+| Phone, ten a second | 11 | 0 |
+| Tablet, ten a second | 7 | 0 |
+| Earlier desktop walk, one a second | 14 | 0 |
 
 Close-ups: menu panel, panel swap, button and card hovers.
 
@@ -247,4 +246,21 @@ the order page, which the study gave in outline; the panel's height and
 timing; buttons do change under the pointer; rows roll. The later desktop
 walk was filmed with the consent dialog open until 188 s.
 
-Unseen: see the return visit below.
+## Where this stands
+
+Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 8 of 65, phone
+0 of 11, tablet 0 of 7, earlier walk 0 of 14. `studied` stays null.
+
+**Treat this study as unverified.** The checker opened more than eight
+sheets at once, so most may never have counted as seen. The "Second
+look" text above may rest on pictures never seen.
+
+Open: a full second look. No return visit was made. The owner listed
+this site for its design contest and concept cars: film
+polestar.com/global/polestar-design-contest/ (with its years),
+about.polestar.com/polestar-design-contest/ and the concept cars'
+pages, put them first in the study and the sales site second; if no
+page shows a live 3D scene, say so plainly. Also the 360 button, the
+phone menu and frames a second.
+
+Next step: open all sheets, at most eight in one turn, then visit.

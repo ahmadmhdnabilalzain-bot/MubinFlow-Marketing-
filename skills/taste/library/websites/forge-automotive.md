@@ -29,8 +29,8 @@
 | Not found | a red rear and twin tailpipes, "Back home" |
 | Menu | the way between them |
 
-No about page is linked. A stock car's own page and the "Play video"
-link were not opened.
+No about page is linked. A priced stock car has its own page (opened on the
+return visit). The "Play video" link was not opened.
 
 ## 2. Arrival
 
@@ -126,6 +126,16 @@ row; a large hero that moves slower than the page; a long centred serif
 paragraph with italic phrases; "> Play video"; then daylight photos of
 the finished car outdoors, full width and in pairs with thin black
 gutters; last "Next Build" very large with "Back to top" (p-build).
+
+**Stock car's page** (return visit, rec-20261223-185805). Number and
+price chips, the name in italic serif, one line, "Availability" and
+"Specification: View full specs". That link slides a drawer in from the
+right over the blurred page: price in gold, then folding groups
+(Overview: mileage, registration, fuel, body, engine, gearbox, doors,
+seats, emission class, colour, drive; Performance; Size & Dimensions;
+Running Costs). Below: daylight photos, then an oxblood "Purchase This
+Build" block with name, way of contact, email, optional message and
+"Submit enquiry". The card said 60 frames a second in desktop mode.
 
 **Contact.** A car under a dark sheet in warm side light and "Every
 Build Starts With A Conversation". Scrolling floods the page oxblood from
@@ -257,7 +267,8 @@ name, preferred way of contact (a choice list), email, phone, postcode,
 preferred site, car make and model, registration, a photo of the car
 (JPG or PNG up to 10 MB), a message marked optional, "Submit enquiry".
 The three steps after sending are shown under it. A price shows on one
-stock car, "Coming soon" on another. Nothing was sent.
+stock car, "Coming soon" on another. The priced car's page has its own
+shorter purchase form. Nothing was sent.
 
 ## 17. Phone
 
@@ -327,12 +338,12 @@ builds' facts and the prices.
 
 2026-12-23, by a checker who did not write the study.
 
-| Walk | Sheets | Opened |
+| Walk | Made | Seen |
 |---|---|---|
-| Desktop, ten a second | 257 | 257 |
+| Desktop, ten a second | 257 | 248 |
 | Phone, ten a second | 31 | 31 |
 | Tablet, ten a second | 8 | 8 |
-| Earlier lane, one a second (two desktop, one phone) | 35 | 35 |
+| Earlier lane, one a second | 35 | 20 |
 
 Close-ups at thirty a second: gate link, menu open, menu word, page
 change from the menu, menu close, "Next Build", button, contact row,
@@ -346,4 +357,17 @@ the light flare is on Builds as well as Stock; Stock loops; the phone
 shows one car at the top view's and close's place; the form has a photo
 upload and a message; the earlier recordings are in the store.
 
-Unseen: see the return visit below.
+## Where this stands
+
+Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 248 of 257,
+phone 31 of 31, tablet 8 of 8, earlier lane 20 of 35. `studied` stays
+null.
+
+Open: nine desktop sheets and fifteen earlier-lane sheets never reached
+the reader (opened more than eight at once). The Privacy and Terms
+tabs, the "Play video" link, frames a second in the home's heaviest
+chapter. The return visit's recording is stored but was read only
+through single pictures, not sheets.
+
+Next step: run `sheets-seen` on the cut recordings and open what it
+names; cut rec-20261223-185805; then run `tools/site-study-pass.mjs`.
