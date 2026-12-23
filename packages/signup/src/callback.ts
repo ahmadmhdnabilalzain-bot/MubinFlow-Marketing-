@@ -45,7 +45,7 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
   const again = e.kind === "paid" && taken(o, e.session);
   const first = again ? false : await d.book.settle({ id: e.id,
     client: e.client, order: o.id, kind: e.kind, amountFils: e.amount,
-    at }, nextOf(o, e, at));
+    at }, (now) => nextOf(now, e, at));
   if (e.kind === "paid") await finishPaid(d, o.client, o.id);
   return { ok: true, applied: first };
 }
@@ -99,12 +99,11 @@ export async function finishPaid(d: CallbackDeps, client: string,
   if (!now.invoice) {
     const inv = await ensureInvoice({ book: d.book,
       supplier: d.supplier, order: now, at });
-    if (inv) await d.book.saveOrder({ ...now, invoice: inv.number });
+    if (inv) await d.book.amend(client, id, { invoice: inv.number });
   }
   if (!d.onPaid || now.startedAt) return;
   await d.onPaid(now);
-  const latest = await d.book.order(client, id);
-  if (latest) await d.book.saveOrder({ ...latest, startedAt: at });
+  await d.book.amend(client, id, { startedAt: at });
 }
 
 const paid = (o: Order, at: string, invoice?: PayEvent["invoice"]):

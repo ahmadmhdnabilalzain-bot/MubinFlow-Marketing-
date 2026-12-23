@@ -61,6 +61,16 @@ describe("paying the page made before a price change", () => {
     await t.send("evt-old-async", t.old, 250_000);
     expect((await t.get()).differs).toHaveLength(1);
   });
+  it("keeps sight of both when the two are paid at once", async () => {
+    const t = await twoPages();
+    await Promise.all([t.send("evt-a", t.fresh, 300_000),
+      t.send("evt-b", t.old, 250_000)]);
+    const o = await t.get();
+    const other = o.session === t.fresh ? t.old : t.fresh;
+    expect(o.state).toBe("paid");
+    expect((o.differs ?? []).map((x) => x.session)).toContain(other);
+    expect(o.invoice).toBeDefined();
+  });
   it("an old page that failed or ran out holds nothing", async () => {
     const t = await twoPages();
     expect(await t.send("evt-x", t.old, 250_000, "expired"))
