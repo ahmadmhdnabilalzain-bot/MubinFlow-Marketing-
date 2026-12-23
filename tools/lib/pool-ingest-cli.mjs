@@ -48,6 +48,18 @@ async function runGenerated(args) {
   process.exitCode = r.ok ? 0 : 1;
 }
 
+async function runRedacted(args) {
+  const { ingestRedacted } = await import("./pool-ingest-redacted.mjs");
+  const dry = args.includes("--dry-run");
+  const since = args.find((a) => a !== "--dry-run");
+  const r = await ingestRedacted({ root: REPO, since, dry });
+  for (const l of r.lines) console.log(l);
+  if (!r.ok) console.error("REFUSED: nothing is recorded");
+  else console.log(`${dry ? "dry run: " : ""}${r.records.length
+  } redacted file(s) accepted`);
+  process.exitCode = r.ok ? 0 : 1;
+}
+
 function runCheck() {
   const faults = ingestFaults(REPO);
   if (faults === null) return console.log("no baseline: nothing to check");
@@ -64,6 +76,7 @@ export async function run(cmd, args) {
   if (cmd === "ingest") return runIngest(args);
   if (cmd === "ingest-check") return runCheck();
   if (cmd === "ingest-generated") return runGenerated(args);
+  if (cmd === "ingest-redacted") return runRedacted(args);
   const n = writeBaseline(REPO, { force: args.includes("--force") });
   console.log(`wrote ${BASELINE}: ${n} source files`);
 }

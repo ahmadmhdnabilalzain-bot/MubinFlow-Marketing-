@@ -15,40 +15,71 @@ concurrency:
 jobs:
   quick:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0 # rules-4up reads when each brief was added
+      - uses: ./.github/actions/checks-setup
+      - name: Dependency audit (high and critical fail the build)
+        run: pnpm audit --audit-level=high
+      - run: npm run check:a
+        if: ${{ !cancelled() }}
+      - run: npm run gen:check
+        if: ${{ !cancelled() }}
+  types:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            ffmpeg hunspell hunspell-ar espeak-ng
-      - name: Python packages of the caption and reframe tools
-        run: >-
-          python3 -m pip install --break-system-packages
-          -r tools/py/requirements.txt
       - run: pnpm install --frozen-lockfile
-      - name: Dependency audit (high and critical fail the build)
-        run: pnpm audit --audit-level=high
-      - run: pnpm exec playwright install --with-deps chromium
-      - name: Point the browser tests at that Chromium
-        run: |
-          echo "MARKETING_SITE_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
-      - run: npm run check:a
-      - run: npm run check:b
-        if: ${{ !cancelled() }}
-      - run: npm run gen:check
-        if: ${{ !cancelled() }}
       - run: npm run typecheck
-        if: ${{ !cancelled() }}
       # types alone do not show what the bundler cannot follow
       - run: pnpm --filter @payroll/marketing-web build
+        if: ${{ !cancelled() }}
+  # `npm run check:b`, cut into legs that run side by side
+  tools-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/checks-setup
+      - run: npm run pool
+      - run: node tools/test-leg.mjs ${{ matrix.leg }}/5
+        if: ${{ !cancelled() }}
+  check-parts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: pool
+            command: npm run pool:ing
+          - part: packs
+            command: npm run test:packs
+          - part: engines
+            command: npm run test:files && npm run test:py
+          - part: validate
+            command: npm run validate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/checks-setup
+      - run: npm run pool
+      - run: ${{ matrix.command }}
         if: ${{ !cancelled() }}
   package-tests:
     runs-on: ubuntu-latest

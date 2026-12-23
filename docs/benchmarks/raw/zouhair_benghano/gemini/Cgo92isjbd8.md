@@ -41,8 +41,8 @@ Usage: 4161 in, 1185 out, 1201 thought tokens
 - effects: Speed ramps (00:12-00:13, 00:22), selective red color tint (00:01),
   intentional defocus (00:17-00:18).
 - motion_graphics_and_onscreen_type: Static top and bottom overlays in bold
-  sans-serif Latin type: 'DIRECTED BY [Filmmaker]' (top), 'SOLOLO', 'ALI
-  SSAMID', 'DESIGNER TAREK REZZOUG' (bottom over lightning graphic).
+  sans-serif Latin type: 'DIRECTED BY [Filmmaker]' (top), 'SOLOLO', '[Singer]
+  ', 'DESIGNER [Designer]' (bottom over lightning graphic).
 - captions_on_screen: None.
 - music: Mid-tempo Moroccan trap/rap beat with heavy 808 bass, crisp hi-hats,
   and atmospheric synth; cuts land on beat drops and snare hits.

@@ -31,8 +31,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **effects**: Blue horizontal accent bar, top blue gradient, bottom dark
   vignette.
 
-**motion_graphics_and_onscreen_type**: Static sans-serif text: 'Mr. [Lawyer C]
-  HANIFEH', 'Partner at [Lawyer A] & Associates...', and firm logo.
+**motion_graphics_and_onscreen_type**: Static sans-serif text: 'MR. [Lawyer C]
+  ', 'Partner at [Lawyer A] & Associates...', and firm logo.
 
 **captions_or_subtitles_on_screen**: not visible
 
