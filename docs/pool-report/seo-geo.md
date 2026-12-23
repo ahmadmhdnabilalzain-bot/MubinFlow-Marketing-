@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-27 commits touched the pool's map, scope, cards or door in the last day:
+28 commits touched the pool's map, scope, cards or door in the last day:
+- Montfort study: every desktop sheet read; visit-only questions listed
 - Say in each finance draft what has not been looked at
 - Finance sector guide, addresses, and pool records for study-j
 - The owner's four steps after the study (5am) [skip ci]
@@ -19,7 +20,6 @@ token is counted as four characters unless a line says it was measured.
 - Every study answers the full list, is kept and checked twice (LEDGER 5aj)
   [skip ci]
 - Regenerate the pool reports and rule register; wrap long lines
-- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
 
 Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 

@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-27 commits touched the pool's map, scope, cards or door in the last day:
+28 commits touched the pool's map, scope, cards or door in the last day:
+- Montfort study: every desktop sheet read; visit-only questions listed
 - Say in each finance draft what has not been looked at
 - Finance sector guide, addresses, and pool records for study-j
 - The owner's four steps after the study (5am) [skip ci]
@@ -19,20 +20,19 @@ token is counted as four characters unless a line says it was measured.
 - Every study answers the full list, is kept and checked twice (LEDGER 5aj)
   [skip ci]
 - Regenerate the pool reports and rule register; wrap long lines
-- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
 
-Ingest journal: 661 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 664 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4939 sources, 27737 KB.
+4939 sources, 27738 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
 | craft | 1737 | 11040 KB |
 | taste | 94 | 293 KB |
-| studies | 2771 | 14428 KB |
+| studies | 2771 | 14429 KB |
 | review-bar | 244 | 1293 KB |
 | order-steps | 61 | 400 KB |
 
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 472 KB | 120803 |
 | review | 292 KB | 74761 |
 | plan | 256 KB | 65611 |
-| study | 610 KB | 156232 |
+| study | 610 KB | 156233 |
 | all | 249 KB | 63694 |
 
 - make opens: rules, craft, taste
