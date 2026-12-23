@@ -23,7 +23,7 @@ token is counted as four characters unless a line says it was measured.
   own; research is async, bounded and remembered; bookkeeping never stops a
   call
 
-Ingest journal: 726 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 727 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
@@ -32,10 +32,10 @@ Ingest journal: 726 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
-| craft | 1737 | 11040 KB |
+| craft | 1738 | 11046 KB |
 | taste | 96 | 311 KB |
 | studies | 2794 | 14606 KB |
-| review-bar | 246 | 1304 KB |
+| review-bar | 245 | 1297 KB |
 | order-steps | 61 | 400 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -68,8 +68,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 472 KB | 120880 |
-| review | 293 KB | 74901 |
+| make | 472 KB | 120903 |
+| review | 292 KB | 74878 |
 | plan | 256 KB | 65611 |
 | study | 613 KB | 156852 |
 | all | 249 KB | 63694 |

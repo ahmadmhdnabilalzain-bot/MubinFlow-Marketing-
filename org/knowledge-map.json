@@ -13261,22 +13261,6 @@
    }
   },
   {
-   "match": "skills/taste/SKILL.md",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "in": {
-    "website": {
-     "segment": "review-bar"
-    }
-   }
-  },
-  {
    "match": "skills/taste/library/websites/hubtown.md",
    "services": [
     "website"
@@ -13496,6 +13480,22 @@
    "in": {
     "website": {
      "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/SKILL.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
     }
    }
   }

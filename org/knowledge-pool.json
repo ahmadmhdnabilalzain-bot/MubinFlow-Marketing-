@@ -632,8 +632,8 @@
    "bytes": 13883226
   },
   "website/craft": {
-   "files": 1737,
-   "bytes": 11305046
+   "files": 1738,
+   "bytes": 11311056
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 246,
-   "bytes": 1334820
+   "files": 245,
+   "bytes": 1328609
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -741,23 +741,23 @@
   },
   "logo-and-identity/taste": {
    "files": 146,
-   "bytes": 417904
+   "bytes": 417703
   },
   "social-content/taste": {
    "files": 82,
-   "bytes": 251159
+   "bytes": 250958
   },
   "seo-geo/taste": {
    "files": 46,
-   "bytes": 149514
+   "bytes": 149313
   },
   "social-campaigns/taste": {
    "files": 82,
-   "bytes": 251159
+   "bytes": 250958
   },
   "ugc-photo-video/taste": {
    "files": 46,
-   "bytes": 149514
+   "bytes": 149313
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "ff1f40313f86e11f",
-     "review-bar",
-     6211
+     "08ab14362273dca2",
+     "craft",
+     6010
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
