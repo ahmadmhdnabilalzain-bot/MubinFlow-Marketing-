@@ -152,7 +152,18 @@ Product and other pages
 - Press and Blog (29:27, 30:22): two picture cards, two quotes, filter tabs
   over a long dated list.
 - Datasheet (31:13): a silver close-up, a yellow download button, spec
-  tables. An article (31:49) has a yellow X and a document page embedded.
+  tables. An article (31:49) has a yellow X and a document page embedded;
+  its text runs on in one long column on dark grey.
+- Contact (33:31): a heading and grey sentence on black, a small yellow
+  button, offices by country with black-and-white photos and addresses.
+- Media Kit (34:50): a yellow card whose paragraph darkens word by word,
+  then brand-asset tiles with download rows. Privacy (35:48): one long
+  plain column under a centred title.
+- Home again (37:31): the hero replays. 41:47 quote on pale with two
+  arrows; 42:54 "Performance Proven at Scale" with a gold light arc that
+  keeps changing shape while the page is still (46:21 to 47:38), a loop.
+  43:31 Latest News: two picture cards, dated rows; 45:07 to 47:52 the
+  whole page scrolled back up, then held to the end (48:02).
 
 ## 4. Models and scenes
 
@@ -183,6 +194,7 @@ Product and other pages
   and the band brightens in pulses of about 1 s.
 - Header tabs: frosted, translucent over the picture.
 - No bloom, grain, fog or depth of field seen.
+- A thin gold arc of light behind the performance chapter, always moving.
 - Exploded view: wall panels become flat tiles that rise and leave; the
   floor crosses from charcoal to pale grey in about 3 s behind them.
 
@@ -213,6 +225,10 @@ sit in pairs. Much empty space.
 Inner pages: text pages use one centred column or a right-half column;
 questions are two columns of hairline rows; the story keeps one card column
 at the top left (copy card over a data card) and the scene everywhere else.
+Inner heads repeat one pattern: small tag, large two-line title at the left
+48 px, one grey subline, at most one yellow button; the picture, when there
+is one, fills behind and fades to black at the foot. A side panel takes the
+right quarter at full height with 8 px of page around it.
 
 ## 9. Menu and moving about
 
@@ -231,14 +247,27 @@ at the top left (copy card over a data card) and the scene everywhere else.
 
 ## 10. Page changes
 
-A plain page load: white for a frame, then the new page on black, header
-first, content wiping in. No transition is carried between pages. On the
-phone a change from AI Workloads to Technology is a hard cut to black,
-the header turning yellow, then the title wiping in and the render
-fading up over about 1.5 s.
-Desktop, pages film: each page is black with the header, then its title
-wipes in from the left (about 1 s) and the picture or model brightens over
-1 to 3 s. Every inner page ends in the same questions and yellow footer.
+A plain page load on black, the header first and never blinking. Nothing is
+carried between pages. Timed at thirty pictures a second on the pages film:
+
+- Fade out first: hero card to AI Workloads, the whole page dims to black in
+  0.45 s, holds about 1 s, then the headline wipes in blurred from the left.
+- Blur wipe, letter by letter: the reload headline 0.6 s, "Gigawatt Scale"
+  1.2 s, Financing 0.9 s (the money card rises from below as it ends), Team
+  0.3 s (photo fading up under it), Press 0.5 s (cards rise and fade after),
+  the article 1.3 s (dark grey ground, a yellow X fading in).
+- No wipe: comparison, requirements, not found, Projects, Blog and Datasheet
+  put the title up at once, for a frame or two in a fallback face before the
+  site's own; the photo follows 0.1 to 0.4 s later. The rule guide cuts
+  straight to a light page with no black.
+- 3D pages: the Technology model lights up out of near-black over 1.2 to
+  1.9 s with a slight drift; the UPS page rises from a line drawing and the
+  product render fades in at the right within 1 s.
+
+On the phone a change from AI Workloads to Technology is a hard cut to
+black, the header turning yellow, then the title wiping in and the render
+fading up over about 1.5 s. Every inner page ends in the same questions and
+yellow footer.
 
 ## 11. Buttons, links, cursor
 
@@ -261,6 +290,13 @@ Pages film: a 3D tag under the pointer turns from yellow to black (19:36)
 and its panel is in within 0.4 s (19:39); the panel's X turns black on hover;
 an open question pushes the rows below it down (14:16, under 0.7 s); a
 hovered question row gets a faint grey plate.
+Close cuts: pressing a tag slides the panel in from the right in about
+0.2 s while the page dims for 0.5 s, and the tags under it become a close X
+and two arrows that assemble from dots. An arrow press darkens the button
+and cross-fades the panel's picture and words in about 0.2 s. X darkens,
+then panel and dim leave together in about 0.4 s. "Get in touch" darkens on
+press; the form fades in about 0.9 s later and its X closes it in about
+1.2 s.
 
 ## 12. Play
 
@@ -273,6 +309,8 @@ hovered question row gets a faint grey plate.
 - Testimonial arrows, FAQ rows, project list, a datasheet download.
 - Tried on the pages film: battery panel opened, stepped once to the
   transformer (19:53, cross-fade), closed (20:02).
+- The contact panel was opened from the Contact page (37:09) and closed
+  (37:27); nothing was typed or sent.
 
 ## 13. Pictures and film
 
@@ -283,6 +321,9 @@ hovered question row gets a faint grey plate.
   a blog article.
 - Inner pages add an aerial photo of a site, a laboratory yard from above,
   a video card with huge yellow lettering, and grid-operator graphs.
+- The article carries a grid operator's own slide as a picture; the Contact
+  page shows office photos in black and white; panel pictures are grey
+  studio renders of the part.
 
 ## 14. Sound
 
@@ -329,6 +370,8 @@ datasheet page and downloads serve engineers. Nothing was sent.
   line pulsing about once a second throughout.
 - The menu fades in over 0.5 s, items one by one; the contact panel's
   close cross assembles from dots.
+- Unseen: the inner pages at phone size beyond AI Workloads and Technology;
+  the phone and tablet walks did not open them.
 - Tablet 768 x 1024: phone header, desktop-like composition, 60 frames a
   second. Tablet film (32 s): the exploded model with three yellow "+" tags,
   then black (0.7 to 1.7 s), headline sharpening over the yard (2.3 to
@@ -354,6 +397,8 @@ datasheet page and downloads serve engineers. Nothing was sent.
   interactive but is film with tags, not a model you can turn. On the
   pages film the tags open panels and the panels step with arrows. The one live
   3D model is the data-hall story. Drag was tried: nothing rotates.
+  Close cuts of the Technology load show the model brightening and drifting
+  by itself, then holding still.
 - "Real-time WebGL": only that one model file was loaded.
 
 ## 20. Why it feels expensive
@@ -396,5 +441,9 @@ The desktop main walk (kept on-energy, desktop-walk.mp4): 41 of 41 sheets
 opened. The phone walk (phone-walk.mp4): 72 of 72 sheets opened. The tablet
 film (tablet-look.mp4): 4 of 4 sheets opened. The openings film
 (openings-all-energy.mp4): 12 of 12 sheets opened; this site is its stretch
-from 1.7 to 16 s. A short return recording shows the "Get in touch" hover
-(rec-20261223-215534-r15-010-desktop.mp4).
+from 1.7 to 16 s. The pages film (desktop-pages.mp4, 48 minutes, three
+pictures a second): 162 of 162 sheets opened. Close cuts of it at thirty a
+second for 26 page changes and presses: 39 of 39 sheets opened; their sound
+pictures are blank, matching the silent track. A short return recording
+shows the "Get in touch" hover (rec-20261223-215534-r15-010-desktop.mp4).
+The text above is corrected from these films; no new visit was made.
