@@ -7,7 +7,7 @@
   projects; buyers, investors, partners and job seekers
 - Source: the owner's reference list (rule 5af). Studio: Unseen Studio, Site of
   the Day listing of 10 June 2026 (checked by search; the award page itself
-  could not be read)
+  was not read)
 - Seen: 23 December 2026, live, on an RTX 4090; desktop 1920 x 1080 page drawn
   at 2560 x 1440 and recorded at 60 frames a second with sound; phone 390 x
   844; tablet 768 x 1024 (pictures only). Sizes below are in page pixels at
@@ -15,7 +15,9 @@
 - Store: kept hubtown (hubtown-desktop.mp4, hubtown-phone.mp4,
   hubtown-frames.tar with look-*.jpg, and three lane recordings: "walk 2" is
   ...rec-001-desktop.mp4, a clean second desktop walk; also rec-029 (map) and
-  rec-034 (phone). Times "t" are on hubtown-desktop.mp4 and "w" on walk 2
+  rec-034 (phone). Times "t" are on hubtown-desktop.mp4 and "w" on walk 2.
+  Return walks: rec-20261223-211410-r2-002 (desktop) and
+  rec-20261223-212122-r2-020 (phone)
 
 ## 1. Page list
 - Home: the story in six chapters (future, innovation, collaboration,
@@ -32,11 +34,17 @@
   together" headline over a night canyon with a river of light, then large
   words scrolling up (futures, communities, experiences). The about page ends
   with "work with us".
-- Legal: privacy policy visited. Terms, approvals, regulation policy, investor
-  relations and FAQs are linked but were not opened.
+- Legal and investor pages, all opened: privacy; terms (headed sections, a
+  last-update date, "get in touch"); approvals (files by year, each with its
+  size, a row lights under the pointer); regulation policy (a grid of 48 QR
+  codes by project over long legal text); investor relations (a "resources
+  hub" of 612 files in named categories); FAQ, in an older, different style
+  (back button, question list in its own scrolling box, an email box, an
+  "explore project" button). Most end in "work with us" and footer links.
 - Not found: its own page: "4", the logo mark as the zero, "4" stacked, a short
-  line that it is not built yet, and a "go to home" button. Login and WhatsApp:
-  not followed.
+  line that it is not built yet, and a "go to home" button.
+- Login opens a small panel over the dimmed page: four kinds of account and
+  "register now". None was followed, nor was WhatsApp.
 
 ## 2. Arrival
 - A dark navy screen (#010b17 on the pixels) with 13 small squares, a
@@ -200,8 +208,10 @@ scroll. The middle and top are left to the scene.
 
 ## 12. Play
 - Map: drag moved it; wheel zoomed from a city-wide road drawing to blocks
-  marking projects. A click on the mini map changed nothing seen. Clicking a
-  block on the map was not achieved.
+  marking projects. A click on the mini map changed nothing seen. A block
+  under the pointer puts a small card at the left (code, area, status,
+  "click to explore"); a click slides the project panel in from the right
+  over the dimmed map, its words arriving about 2 s later.
 - Project list: scrolls; each row name (sold-out ones say so), type, status,
   city; two location chips at its foot (not pressed).
 - Project panel: status tag and huge name over a blue-toned picture,
@@ -255,7 +265,7 @@ former name, chairman and floor area built, under construction and planned.
   larger lines, the main button under it.
 - The bottom bar shows sound, "next" (and "previous" after the first chapter)
   and WhatsApp: the walk changed chapters with these buttons, through the same
-  tiled swap. No swipe was tried.
+  tiled swap. Swipes up and sideways changed nothing: the chapter stayed.
 - Nothing advances by itself: the first chapter was held about 50 s with only
   the cube turning and the water moving.
 - After a tap on next or previous the words fade (about 0.5 s), the camera
@@ -266,8 +276,13 @@ former name, chairman and floor area built, under construction and planned.
 - Map fills the screen with a zoom figure, "project list" and filters. It grows
   out of a spot of light (about 1.5 s). At rest no pins or names showed, and no
   how-to card.
-- Only the first two chapters, the menu and the map were filmed at phone size;
-  the other chapters and pages were not.
+- All six chapters were walked with "next"; the text of each arrives by the
+  same decoding, under a shorter canvas of the same scenes.
+- News is one column of press cards with "6 of 63 articles" above them.
+- About and careers open on a large two or three word headline over the
+  scene. After a scroll the scene dimmed and the words went, and about 10 s
+  later nothing new had arrived on the screen.
+- Each page opened by address shows the loader, about 6 s.
 - 61 frames a second.
 - Tablet 768 x 1024: the desktop layout narrowed, rail kept, "explore" in the
   bar; 60 frames a second.
@@ -276,8 +291,11 @@ former name, chairman and floor area built, under construction and planned.
 First visit: about 64 s to the first scene (cold, RTX 4090, a fast data line).
 Later loads 8 to 12 s. At rest 60 frames a second on desktop, phone size and
 tablet size. On the phone each chapter change left about 5 s without words
-(section 17). Frame rate during changes: no stall seen on the recording; not
-measured. Download size: not measured.
+(section 17). No stall seen on the recordings in chapter changes. Cold load of
+home: desktop 23.3 MB in 95 requests, 61 frames a second; phone 23.3 MB in 86
+requests, 60 frames a second. About 18 MB of it is fetched scene files (the map
+model alone 7.9 MB), and the phone is sent the same weight as the desktop. On
+the return visit the loader took about 6 s.
 
 ## 19. The owner's words
 - "A glowing, sculptural 3D monolith": found, the hero cube; it also heads the
@@ -323,7 +341,10 @@ measured. Download size: not measured.
 points 1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 14, 16 and 17 on the first pass
 (pages, loader timings, tiled swap, decoding, menu, hovers, project panel,
 form, phone). Added on the full pass: the about page opening, the page
-openings and scrolling, Purpose and Legacy, the phone's waits and map.
+openings and scrolling, Purpose and Legacy, the phone's waits and map. Added
+on the return walks: the legal and investor pages, FAQ, login panel, a map
+block click, swipes, phone chapters three to six, news, about and careers on
+the phone, download weight and frame rate.
 
 | Walk | Recording | Sheets made | Sheets opened |
 |---|---|---|---|
@@ -334,16 +355,12 @@ Sheets are ten pictures a second, standing pictures dropped to one a second.
 The word, row, button and sound switch hovers were read at 30 a second. The
 other recordings were read at one picture a second or slower.
 
-Unseen: phone size beyond the first two chapters and the map; login,
-terms, approvals, regulation, investor and FAQ pages; a click on
-a map block; swiping on the phone; download weight.
+Unseen: anything behind the four logins and "register now" (accounts, not
+followed by rule); the WhatsApp chat (it would contact a real business); what
+the contact form and the FAQ email box do on sending (nothing is sent).
 
 ## Where this stands
 
-Sheets opened of made: main desktop walk 127 of 127, phone walk 51 of 51
-(checked with the lead's tools/sheets-seen.mjs; an earlier count of 127 was 15
-short until those were opened again; nothing in them changed the study). Still
-open: the points listed as unseen above, by one return visit (phone chapters
-three to six and the content pages, legal and login pages,
-a map block click, a swipe, download weight). Next step: that visit, then
-tools/site-study-pass.mjs before any mark. Not marked studied.
+Desktop 127 of 127 sheets and phone 51 of 51 sheets seen (counted with
+tools/sheets-seen.mjs). The return walks closed what the first walks left
+open. Not marked studied.
