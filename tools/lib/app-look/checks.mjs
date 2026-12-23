@@ -9,6 +9,7 @@ import { cssOf, GROUPS, makePart } from './build.mjs';
 import { captureShots, screenList, shotsOf } from './capture.mjs';
 import { dirOf, fileRecord } from './order.mjs';
 import { framesPerSecond, keyboard, moving } from './probes.mjs';
+import { forget } from './seat.mjs';
 import { readOf, workOf, worldsOf } from './read.mjs';
 import { ROUNDS } from './review.mjs';
 
@@ -102,6 +103,10 @@ export async function runChecks(ctx) {
     fs.mkdirSync(path.dirname(told), { recursive: true });
     fs.writeFileSync(told, JSON.stringify(back, null, 1));
     if (round >= ROUNDS) {
+      // a restart asks the makers again instead of replaying the answers
+      for (const part of Object.keys(back)) {
+        forget(ctx, part === 'system' ? 'app-system' : `app-screens-${part}`);
+      }
       throw new Error(`checks still fail after ${ROUNDS} returns in: ${
         Object.keys(back).join(', ')} (see ${told})`);
     }
