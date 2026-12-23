@@ -83,6 +83,7 @@ A clean grotesque sans with a monospaced small face for section marks and
 labels. At 1920 wide (estimate): hero headline about 68 px, three lines,
 regular weight, tight; section headings 40 to 56 px; body 17 px; fine print
 and footnote marks about 11 px. Claims carry superscript marks.
+[judgment]
 
 ## 8. Layout
 
@@ -149,7 +150,7 @@ guarantee line, sticky buy bar while reading, rating (4.8 from 16,219),
 bundle 25% off, free travel vial in the cart, quiz for a discount, and an
 email pop-up for 25% off on the article. Cart: items, gift, cross-sell,
 total, checkout. Two steps from hero to cart. Checkout not opened; nothing
-sent.
+sent. [judgment]
 
 ## 17. Phone
 
