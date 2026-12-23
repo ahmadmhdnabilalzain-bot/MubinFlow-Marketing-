@@ -6,13 +6,13 @@ import { HostError, type HostAdapter, type SiteFile } from "../adapter";
 import { withHost, type HostRef } from "../credential";
 import { redirectsOf } from "../switch/block";
 import {
-  publish, settle, wayBack, type Outcome, type Switching,
+  publish, settle, takeOut, type Outcome, type Switching,
 } from "../switch/engine";
 import {
   publishRelease, settleRelease, takeBack, type Releasing,
 } from "../switch/releases";
 import { MOST, type ElsewhereInput } from "./elsewhere";
-import type { LaunchState } from "./state";
+import type { LaunchState, Released } from "./state";
 
 /** The host and the folder or site on it, whatever key opens it. */
 export const placeOf = (h: HostRef): string => [h.type, ...["host",
@@ -100,16 +100,54 @@ export async function settleElsewhere(i: BackInput): Promise<Outcome | null> {
     return await settle(switching(i, a)) ?? { code: "already", name: "" };
   });
   if (out.code === "theirs-live") {
-    hold(s, out.print, Date.now());
+    theirsLive(s, out.print, Date.now(), out.why);
+    i.save(s);
+  }
+  if (out.code === "stuck" && out.held) {
+    hold(s, printOf(s), Date.now(), "not-restored", out.why);
+    i.save(s);
+  }
+  // put back since it was held: what is said of it is brought up to date
+  if (out.code === "nothing-changed" && out.mended
+    && s.failed?.code === "not-restored") {
+    hold(s, s.failed.fingerprint, Date.now(), "restored", out.why);
     i.save(s);
   }
   return out;
 }
 
-/** The build waits for a person: nothing puts it over theirs again. */
-export const hold = (s: LaunchState, fingerprint: string, at: number) => {
-  s.failed = { fingerprint, n: MOST, at };
+/** It waits for a person, and keeps saying why until one clears it. */
+export const hold = (s: LaunchState, fingerprint: string, at: number,
+  code: string, why: string) => {
+  s.failed = { fingerprint, n: MOST, at, code, why };
 };
+
+/** Theirs is the live one, so nothing is recorded as ours being live. */
+export const theirsLive = (s: LaunchState, fingerprint: string,
+  at: number, why: string) => {
+  hold(s, fingerprint, at, "theirs-live", why);
+  delete s.live;
+  delete s.previous;
+};
+
+const printOf = (s: LaunchState) => s.staging?.fingerprint ?? "";
+
+/** The record brought to what the host answers: `now` serves. */
+function recorded(s: LaunchState, now: string) {
+  if (!s.live || s.live.deployId === now) return;
+  // what was taken down is not put up again by a tick
+  s.rolledBack ??= s.live.stamp;
+  let was: Released | undefined = s.previous;
+  while (was && was.deployId !== now) was = was.earlier;
+  delete s.previous;
+  if (!was) {
+    delete s.live;
+    return;
+  }
+  const { earlier, ...live } = was;
+  s.live = live;
+  if (earlier) s.previous = earlier;
+}
 
 /** Undone when someone asks. */
 export async function rollbackElsewhere(i: BackInput):
@@ -124,21 +162,37 @@ export async function rollbackElsewhere(i: BackInput):
       message: "nothing published here can be undone" };
   }
   const out = await onHost(i, async (a) => {
-    if (!a.releases) return wayBack(switching(i, a));
+    // saved once, below, together with what is then recorded as live
+    if (!a.releases) return takeOut(switching(i, a));
     const r = releasing(i, a);
     const ours = r.state.pending ?? r.state.live;
-    return ours ? takeBack(r, ours)
+    return ours ? takeBack({ ...r, save: () => {} }, ours)
       : { code: "nothing-changed", why: "no release of ours is live" };
   });
-  if (out.code === "stuck") return stuck(out.why, out.host);
-  if (out.code === "nothing-changed" && out.host) {
-    return { ok: false, code: out.host, next: "client", message: out.why };
+  return said(i, out);
+}
+
+/** What a way back came to; only what the host shows is recorded. */
+function said(i: BackInput, out: Outcome) {
+  const s = i.state;
+  if (out.code === "stuck") {
+    if (out.held) hold(s, printOf(s), Date.now(), "not-restored", out.why);
+    i.save(s);
+    return stuck(out.why, out.host);
   }
-  if (s.live) s.rolledBack = s.live.stamp;
-  if (s.previous) s.live = s.previous;
-  else delete s.live;
-  delete s.previous;
+  if (out.code === "nothing-changed" && out.host) {
+    return { ok: false as const, code: out.host, next: "client" as const,
+      message: out.why };
+  }
+  const still = s.live?.deployId;
+  const now = "now" in out ? out.now : undefined;
+  if (now !== undefined) recorded(s, now);
   i.save(s);
+  if (out.code !== "put-back" || (still !== undefined && now === still)) {
+    return { ok: false as const, code: "nothing-to-roll-back",
+      next: "triage" as const,
+      message: `nothing was changed: ${"why" in out ? out.why : ""}` };
+  }
   return ok({ earlier: true });
 }
 

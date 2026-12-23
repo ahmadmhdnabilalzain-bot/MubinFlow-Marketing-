@@ -11,6 +11,9 @@ export type FileOps = {
   read(path: string): Promise<Uint8Array>;
   write(path: string, bytes: Uint8Array): Promise<void>;
   remove(path: string): Promise<void>;
+  /** Renames `from` over `to` in one step, where the host can do that
+   * to a file already there; cPanel's published rename cannot. */
+  replace?(from: string, to: string): Promise<void>;
   /** False where `read` would not give the bytes as they are; asked
    * before a read, and again after it for what only the read shows. */
   faithful?(path: string): boolean;

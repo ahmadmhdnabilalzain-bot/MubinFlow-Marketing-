@@ -106,6 +106,11 @@ export function findBlocks(bytes: Uint8Array): Found {
     broken: new RegExp(`(^|\\n)(${BEGIN}|${END})`).test(rest) };
 }
 
+/** The whole of the block that names `name`, as it stands. */
+export const blockText = (bytes: Uint8Array, name: string): string =>
+  [...read(bytes).matchAll(BLOCK)].filter((m) => m[2] === name)
+    .map((m) => m[0].slice(m[1]!.length))[0] ?? "";
+
 /** `block` first, then their file exactly as it was without ours. */
 export const withBlock = (block: string, rest: Uint8Array): Uint8Array =>
   new Uint8Array([...write(block), ...rest]);

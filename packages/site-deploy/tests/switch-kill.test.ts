@@ -56,6 +56,7 @@ async function stopped(op: Op, at: number, sent: boolean,
   host.reset();
   const o = order();
   await op.before(o);
+  const was = theirs(host);
   let n = 0, dead = false, left = "";
   const die = (): never => {
     if (!dead) { change(); left = theirs(host); }
@@ -76,7 +77,7 @@ async function stopped(op: Op, at: number, sent: boolean,
       get: i.copies.get } };
   };
   await op.run(frozen, http).catch(() => undefined);
-  return { o, left: dead ? left : theirs(host) };
+  return { o, was, left: dead ? left : theirs(host) };
 }
 
 const SHOWN = /<title>(one|two)<\/title>|^200 THEIR front page|^200 MENDED/;
@@ -90,16 +91,17 @@ describe.each(OPS)("$name", (op) => {
         for (const [what, change] of CHANGES) {
           const at_ = `${op.name}, ${sent ? "after" : "before"} call ${at}`
             + `, ${what}`;
-          const { o, left } = await stopped(op, at, sent, change);
+          const { o, was, left } = await stopped(op, at, sent, change);
+          // a file left empty with a write of ours not yet read back is
+          // put back from the copy kept; any other change is left be
+          const theirsNow = what === ".htaccess emptied"
+            ? [left, was] : [left];
           expect(theirs(host), at_).toBe(left);
           // the next run, whichever it is, ends somewhere known
           for (const next of [op.run, (x: Open) => wayBack(x(host))]) {
             const r = await next(o, host.http) as { code: string };
-            // only their emptied file is ever left to a person
-            if (what !== ".htaccess emptied") {
-              expect(r.code, at_).not.toBe("stuck");
-            }
-            expect(theirs(host), at_).toBe(left);
+            expect(r.code, at_).not.toBe("stuck");
+            expect(theirsNow, at_).toContain(theirs(host));
             expect(await host.on("/"), at_).toMatch(SHOWN);
           }
         }

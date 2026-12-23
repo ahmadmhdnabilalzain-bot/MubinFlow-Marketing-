@@ -15,14 +15,20 @@ import { liveFaults } from "./look";
 export type ReleaseState = {
   /** The one being made live: written before the call that does it. */
   pending?: { mark: string; print: string; before: string; id?: string;
+    /** The upload that is being made live. */
+    up?: string;
     /** When the live release was last read before the call. */
     at?: number;
     /** Its pages could not be read before it went live. */
     unread?: boolean };
   /** Ours that is live, and what was live before it. */
-  live?: { id: string; mark: string; print: string; before: string;
-    /** Seconds from the last read to ours being live. */
-    gap?: number } };
+  live?: LiveRelease | undefined };
+export type LiveRelease = { id: string; mark: string; print: string;
+  before: string;
+  /** Seconds from the last read to ours being live. */
+  gap?: number;
+  /** Ours that it replaced, kept for the way back after this one. */
+  earlier?: LiveRelease | undefined };
 export type Releasing = { adapter: HostAdapter; domain: string; http: Http;
   state: ReleaseState; save(): void; random(): string; now(): number;
   sleep(ms: number): Promise<void> };
@@ -90,7 +96,7 @@ export async function publishRelease(i: Releasing, files: SiteFile[],
     const { bad, unread } = await uploadFaults(i, up.id, up.url, files);
     if (bad.length) return { code: "nothing-changed",
       why: `the upload does not serve as it was sent: ${bad.join(", ")}` };
-    i.state.pending = { mark, print, before, at: i.now(),
+    i.state.pending = { mark, print, before, up: up.id, at: i.now(),
       ...(unread ? { unread } : {}) };
     i.save();
     // read again directly before the one call that goes live
@@ -105,11 +111,29 @@ export async function publishRelease(i: Releasing, files: SiteFile[],
     i.save();
     return await settleRelease(i, files, redirects);
   } catch (e) {
-    const code = e instanceof HostError ? { host: e.code } : {};
-    if (!i.state.pending) return { code: "nothing-changed", why: why(e),
-      ...code };
+    if (i.state.pending) return await afterCall(i, files, redirects, e);
+    return { code: "nothing-changed", why: why(e),
+      ...(e instanceof HostError ? { host: e.code } : {}) };
+  }
+}
+
+/** A call that went wrong: what is said comes from the host. */
+async function afterCall(i: Releasing, files: SiteFile[],
+  redirects: Redirect[], e: unknown): Promise<Outcome> {
+  const code = e instanceof HostError ? { host: e.code } : {};
+  try {
+    const out = await settleRelease(i, files, redirects);
+    return out.code === "nothing-changed"
+      ? { ...out, why: `${out.why} (${why(e)})`, ...code } : out;
+  } catch {
     return { code: "stuck", why: `${why(e)}; it is looked at again`, ...code };
   }
+}
+
+/** The release named `id` among ours that are kept. */
+function kept(live: LiveRelease | undefined, id: string) {
+  while (live && live.id !== id) live = live.earlier;
+  return live;
 }
 
 /** A release that may or may not have gone live: the host is asked. */
@@ -135,7 +159,8 @@ export async function settleRelease(i: Releasing, files: SiteFile[] = [],
   const id = await host.current();
   const gap = p.at === undefined ? undefined
     : Math.round((i.now() - p.at) / 1000);
-  const meanwhile = await host.newer?.(id, p.mark) ?? [];
+  const meanwhile = (await host.newer?.(id, p.mark, p.up) ?? [])
+    .filter((x) => x !== p.before);
   if (meanwhile.length) return giveWay(i, p, meanwhile[0]!);
   const bad = await liveFaults(following(i.http, i.domain), base(i), p.mark,
     files, i.random, redirects);
@@ -145,7 +170,8 @@ export async function settleRelease(i: Releasing, files: SiteFile[] = [],
       why: bad.join("; ") } : back;
   }
   i.state.live = { id, mark: p.mark, print: p.print, before: p.before,
-    ...(gap === undefined ? {} : { gap }) };
+    ...(gap === undefined ? {} : { gap }),
+    earlier: kept(i.state.live, p.before) };
   delete i.state.pending;
   i.save();
   return { code: "live", name: id, note: noteOf(gap, p.unread) };
@@ -194,9 +220,11 @@ export async function takeBack(i: Releasing, ours: { id?: string;
       target: "live", created: [] }, backup: { files: [], notes: [],
       limits: [], liveRef: ours.before, mark: ours.mark } });
     delete i.state.pending;
-    delete i.state.live;
+    // what the host now serves stays on record when it is ours too
+    i.state.live = kept(i.state.live, ours.before);
     i.save();
-    return { code: "put-back", why: "the release before ours is live" };
+    return { code: "put-back", now: ours.before,
+      why: "the release before ours is live" };
   } catch (e) {
     return { code: "stuck", why: why(e),
       ...(e instanceof HostError ? { host: e.code } : {}) };

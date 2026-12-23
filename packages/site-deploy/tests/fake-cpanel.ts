@@ -20,6 +20,8 @@ export async function fakeCpanel(token: string) {
       Record<string, string>, writes: 0, rewrites: true,
     /** An upload that keeps only the first bytes, then fails. */
     cut: undefined as undefined | { path: string; bytes: number },
+    /** A full disk, for these paths: an upload empties and fails. */
+    brim: undefined as undefined | ((path: string) => boolean),
     /** Pictures come back changed, as some hosts serve them. */
     mangle: false, full: false, caseless: false,
     /** Their own redirects, in rules below our block. */
@@ -128,6 +130,10 @@ export async function fakeCpanel(token: string) {
         state.cut = undefined;
         put(`${dir}/${file.name}`, Buffer.from(await file.arrayBuffer())
           .subarray(0, cut.bytes));
+        data = { succeeded: 0, failed: 1 };
+      } else if (file instanceof File
+        && state.brim?.(`${dir}/${file.name}`)) {
+        put(keyOf(`${dir}/${file.name}`), Buffer.alloc(0));
         data = { succeeded: 0, failed: 1 };
       } else if (!(file instanceof File) || state.full
         || state.failAfter-- <= 0) {

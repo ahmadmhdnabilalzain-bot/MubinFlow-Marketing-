@@ -30,7 +30,7 @@ export async function clientHost() {
     cp.dirs.add(ROOT);
     Object.assign(cp.state, { down: false, stale: false, rewrites: true,
       cut: undefined, mangle: false, full: false, failAfter: Infinity,
-      caseless: false, stale: false, blind: false,
+      caseless: false, blind: false, brim: undefined,
       force: { https: false, bare: false } });
     cp.put(`${ROOT}/index.php`, Buffer.from("<?php their site"));
     cp.put(`${ROOT}/index.html`, Buffer.from("THEIR front page"));
@@ -71,7 +71,8 @@ export function order() {
 export function theirs(host: Host): string {
   const out: string[] = [];
   for (const [p, b] of host.disk) {
-    if (/\/mf-[a-z0-9]{16}\//.test(p)) continue;
+    // our folders, and the file we check a write in
+    if (/\/mf-[a-z0-9]{16}\/|\/\.htmfnew$/.test(p)) continue;
     const bytes = p === HTACCESS ? b.toString("latin1").replace(
       /# BEGIN MubinFlow [\s\S]*?# END MubinFlow\r?\n/g, "")
       : b.toString("latin1");

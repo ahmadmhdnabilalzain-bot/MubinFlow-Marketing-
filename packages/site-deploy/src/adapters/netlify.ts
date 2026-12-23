@@ -33,14 +33,15 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
       "Netlify did not say which deploy is published");
     return str(obj(s["published_deploy"])["id"]);
   };
+  /** This one answers with a list, not an object. */
+  const deploys = async () => arr(json(await call(o.http, { method: "GET",
+    headers, url: `${BASE}/sites/${site}/deploys` }))).map(obj);
   const releases: Releases = {
     current: published,
     marked: async (id, mark) =>
       str((await get(`/deploys/${id}`))["title"]) === mark,
     async cancelOurs(made, mark) {
-      // this one answers with a list, not an object
-      const all = arr(json(await call(o.http, { method: "GET", headers,
-        url: `${BASE}/sites/${site}/deploys` }))).map(obj);
+      const all = await deploys();
       const waiting = all.filter((d) => (str(d["id"]) === made
         || (mark !== undefined && str(d["title"]) === mark))
         && !["ready", "error"].includes(str(d["state"])));
@@ -112,6 +113,20 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
     goLive: async (id) => {
       await releases.promote(id);
       return id;
+    },
+    // theirs that was published after ours was uploaded; one never
+    // published has no `published_at` [unverified on a real account]
+    async newer(id, mark, since = id) {
+      const made = Date.parse(str((await get(`/deploys/${since}`))
+        ["created_at"]));
+      if (Number.isNaN(made)) throw new HostError("bad-answer",
+        "Netlify did not say when our deploy was made");
+      return (await deploys())
+        .filter((d) => str(d["id"]) !== id && str(d["title"]) !== mark
+          && Date.parse(str(d["published_at"])) >= made)
+        .sort((a, b) => Date.parse(str(b["published_at"]))
+          - Date.parse(str(a["published_at"])))
+        .map((d) => str(d["id"]));
     },
   };
   return self;

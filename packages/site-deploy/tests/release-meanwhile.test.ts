@@ -31,7 +31,10 @@ describe("Vercel", () => {
     expect(r, JSON.stringify(r)).toMatchObject({ ok: false,
       code: "theirs-live", message: expect.stringContaining("theirs") });
     expect(host.state.live).toBe(own);
-    expect(await goLiveElsewhere(i)).toMatchObject({ code: "held" });
+    // held with its own reason, and nothing goes over theirs again
+    expect(await goLiveElsewhere(i)).toMatchObject({ code: "theirs-live" });
+    expect(host.state.live).toBe(own);
+    expect(i.state.live).toBeUndefined();
   });
   it("stops before the call when another release is live", async () => {
     const host = fakePlatform("vercel", DOMAIN);

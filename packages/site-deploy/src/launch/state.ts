@@ -11,6 +11,8 @@ import type { SiteFile } from "../adapter";
 export type Staged = { fingerprint: string; stamp: string; url: string;
   at: string };
 export type Released = Staged & { deployId: string;
+  /** What was live before that, on a host that is not Cloudflare. */
+  earlier?: Released | undefined;
   /** The secret our own calls to that version's form Worker carry. */
   mark?: string | undefined;
   workerVersion?: string | undefined;
@@ -40,8 +42,9 @@ export type LaunchState = {
   rolledBack?: string;
   /** Switches of one build that were put back, and when the last. */
   failed?: { fingerprint: string; n: number; at: number;
-    /** Not put up again until it is built anew. */
-    held?: boolean };
+    /** Why it waits for a person, where it is more than the count:
+     * kept, for every build, until one of the team clears it. */
+    code?: string; why?: string };
 };
 
 export type Site = { job: string; client: string; files: SiteFile[];

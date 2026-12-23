@@ -17,6 +17,16 @@ const BASE = "https://api.vercel.com";
 const bare = (h: string) => h.toLowerCase().replace(/^www\./, "");
 const WAITING = ["QUEUED", "BUILDING", "INITIALIZING"];
 
+/** Whether a ready production deployment ever served production, by the
+ * published `readySubstate`: STAGED never did; PROMOTED did, and keeps
+ * the value after a newer one takes over; ROLLING serves a part. */
+function served(d: Record<string, unknown>): boolean {
+  const s = str(d["readySubstate"]);
+  if (!["STAGED", "ROLLING", "PROMOTED"].includes(s)) throw new HostError(
+    "bad-answer", "Vercel did not say whether a release of yours was live");
+  return s !== "STAGED";
+}
+
 export function vercelAdapter(o: VercelOptions): HostAdapter {
   const team = `?teamId=${encodeURIComponent(o.facts["teamId"] ?? "")}`;
   const name = o.facts["projectName"] ?? "";
@@ -134,15 +144,17 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
     // this one answers with a list, not an object
     files: async (id) => flat(json(await call(o.http, { method: "GET",
       headers, url: url(`/v6/deployments/${id}/files`) })), ""),
-    async newer(id, mark) {
-      const ours = Number((await deployment(id))["createdAt"] ?? 0);
+    // counted from our upload: theirs may become live after our last
+    // read and before our one call, so before ours was made
+    async newer(id, mark, since = id) {
+      const ours = Number((await deployment(since))["createdAt"] ?? 0);
       const projectId = str((await project())["id"]);
       const listed = arr((await callJson(o.http, { method: "GET", headers,
         url: `${url("/v7/deployments")}&${new URLSearchParams({ projectId,
           target: "production", state: "READY" })}` }))["deployments"]);
       return listed.map(obj).filter((d) => str(d["uid"]) !== id
         && str(obj(d["meta"])["mfMark"]) !== mark
-        && Number(d["ready"] ?? 0) >= ours)
+        && Number(d["ready"] ?? 0) >= ours && served(d))
         .sort((a, b) => Number(b["ready"]) - Number(a["ready"]))
         .map((d) => str(d["uid"]));
     },

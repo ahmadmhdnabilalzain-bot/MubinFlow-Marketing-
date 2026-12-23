@@ -16,7 +16,7 @@ import { builtFor } from "./checks";
 import { sameDomain } from "./domain";
 import { evidenceOf, needsOf } from "./evidence";
 import { stop, type LaunchState, type Site, type Tools } from "./state";
-import { hold, switchOver } from "./over";
+import { hold, switchOver, theirsLive } from "./over";
 
 /** After this many failed launches of one build it waits for a person. */
 export const MOST = 3;
@@ -36,6 +36,8 @@ export type ElsewhereInput = { site: Site; tools: Pick<Tools, "now">;
 export type Held = Refusal & { steps?: string[] };
 
 function free(i: ElsewhereInput, fingerprint: string): Refusal | null {
+  const held = i.state.failed;
+  if (held?.code) return stop(held.code, held.why ?? "", "triage");
   if (i.approved?.fingerprint !== fingerprint) return stop(
     "release-missing", "the client has not approved this exact site and "
     + "its contact form settings: ask them to approve it again", "client");
@@ -99,6 +101,8 @@ export function resultOf(o: Outcome): Held | null {
   if (o.code === "put-back") return refuse("rolled-back", o.why, "triage");
   if (o.code === "theirs-live") return refuse("theirs-live", o.why,
     "triage");
+  if (o.code === "unmatched") return refuse("unmatched-release", o.why,
+    "triage");
   const { host } = o;
   if (o.code === "stuck") return refuse(host === "no-earlier-version"
     ? "no-earlier-version" : "not-restored", o.why, "triage");
@@ -119,6 +123,22 @@ function count(i: ElsewhereInput, fingerprint: string, r: Held): void {
     ? i.state.failed.n : 0;
   i.state.failed = { fingerprint, n: was + 1, at: i.tools.now() };
   i.save(i.state);
+}
+
+/** What waits for a person is held with its own reason; the rest is
+ * counted against the build. */
+function failedAt(i: ElsewhereInput, fingerprint: string, o: Outcome,
+  bad: Held): Held {
+  const at = i.tools.now();
+  if (o.code === "theirs-live") theirsLive(i.state, fingerprint, at, o.why);
+  else if (o.code === "unmatched" || (o.code === "stuck" && o.held)) {
+    hold(i.state, fingerprint, at, bad.code, o.why);
+  } else {
+    count(i, fingerprint, bad);
+    return bad;
+  }
+  i.save(i.state);
+  return bad;
 }
 
 export async function goLiveElsewhere(i: ElsewhereInput):
@@ -147,15 +167,11 @@ export async function goLiveElsewhere(i: ElsewhereInput):
   await firstCopy(i);
   const done = await switchOver(i, copy.files, fingerprint);
   const bad = resultOf(done);
-  if (bad) {
-    if (bad.code === "theirs-live") {
-      hold(i.state, fingerprint, i.tools.now());
-      i.save(i.state);
-    } else count(i, fingerprint, bad);
-    return bad;
-  }
+  if (bad) return failedAt(i, fingerprint, done, bad);
   const at = new Date(i.tools.now()).toISOString();
-  if (i.state.live) i.state.previous = i.state.live;
+  if (i.state.live) {
+    i.state.previous = { ...i.state.live, earlier: i.state.previous };
+  }
   i.state.live = { fingerprint, stamp: i.stamp, url, at,
     deployId: (done as { name: string }).name };
   i.state.domain = { host: i.domain, target: i.domain, checkedAt: at,

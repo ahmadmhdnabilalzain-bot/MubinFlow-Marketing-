@@ -79,9 +79,9 @@ export interface HostAdapter {
     marked(id: string, mark: string): Promise<boolean>;
     /** The upload's files by the host's own list, with their SHA-1. */
     files?(id: string): Promise<{ path: string; sha1: string }[]>;
-    /** Releases of someone else that became ready while ours, `id`,
-     * was on its way; newest first. */
-    newer?(id: string, mark: string): Promise<string[]>;
+    /** Releases of someone else that were live and are newer than our
+     * upload, `since`, while ours, `id`, was on its way; newest first. */
+    newer?(id: string, mark: string, since?: string): Promise<string[]>;
     promote(id: string): Promise<void>;
   };
   rollback(r: Restore): Promise<void>;

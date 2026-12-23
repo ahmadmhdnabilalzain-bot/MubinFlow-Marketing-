@@ -7,7 +7,7 @@ import { shaOf } from "./hash";
 import { pagesOf } from "../launch/checks";
 import { findBlocks, MARKER, type Found, type Redirect }
   from "./block";
-import { at, encoded, fetched, readFile, type Root } from "./folder";
+import { encoded, fetched, readFile, type Root } from "./folder";
 
 export const HTACCESS = ".htaccess";
 /** A folder of ours, named on the order before anything was in it. */
@@ -49,11 +49,4 @@ export async function liveFaults(http: Http, base: string, id: string,
     }
   }
   return bad;
-}
-
-/** Writes `bytes` as their `.htaccess`, or takes the file away. */
-export async function putHtaccess(r: Root, bytes: Uint8Array | null) {
-  const path = at(r, HTACCESS);
-  if (bytes) await r.ops.write(path, bytes);
-  else if (await readFile(r, HTACCESS) !== null) await r.ops.remove(path);
 }

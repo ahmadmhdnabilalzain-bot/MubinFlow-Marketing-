@@ -27,7 +27,17 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     promoteFails: false, refused: [] as string[], n: 0,
     /** Preview addresses answer 401, as behind the host's login. */
     guarded: false, listed: 0, altered: false,
-    ready: new Map<string, number>() };
+    ready: new Map<string, number>(),
+    /** Netlify's `published_at`; Vercel's `readySubstate`. */
+    published: new Map<string, number>([["old", 1]]),
+    substate: new Map<string, string>([["old", "PROMOTED"]]) };
+  const when = (n?: number) => n === undefined ? null
+    : new Date(n * 1000).toISOString();
+  const goes = (id: string) => {
+    state.live = id;
+    state.published.set(id, 100 + ++state.n);
+    state.substate.set(id, "PROMOTED");
+  };
   const theirs = new Set<string>();
   const site = (path: string, id?: string): HttpResponse => {
     if (id && state.guarded) return out(401);
@@ -51,7 +61,7 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
         files: Record<string, string> };
       const id = fresh();
       state.titles.set(id, u.searchParams.get("title") ?? "");
-      if (!b.draft && !state.building) state.live = id;
+      if (!b.draft && !state.building) goes(id);
       return out(200, { id, deploy_ssl_url: `https://${id}.preview.example`,
         required: Object.values(b.files) });
     }
@@ -68,15 +78,16 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     }
     if (p.at(-1) === "restore") {
       if (state.promoteFails) return out(500);
-      state.live = p[4]!;
+      goes(p[4]!);
       return out(201);
     }
     if (p.at(-1) === "deploys") return out(200, [...deploys.keys()]
       .map((id) => ({ id, title: state.titles.get(id) ?? "",
+        published_at: when(state.published.get(id)),
         state: state.queued.has(id) ? "enqueued" : "ready" })));
     if (p[1] === "deploys") {
       return out(200, { state: state.queued.has(p[2]!) ? "enqueued"
-        : "ready", title: state.titles.get(p[2]!) ?? "" });
+        : "ready", created_at: when(state.made.get(p[2]!)), title: state.titles.get(p[2]!) ?? "" });
     }
     return out(200, { name: "s", custom_domain: state.domains[0] ?? null,
       domain_aliases: state.domains.slice(1),
@@ -106,7 +117,10 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
         if (!got) return out(400, "missing_files");
         deploys.get(id)!.set(f.file, got);
       }
-      if (b.target === "production" && !state.building) state.live = id;
+      if (b.target === "production") {
+        state.substate.set(id, "STAGED");
+        if (!state.building) goes(id);
+      }
       return out(200, { id, url: `${id}.preview.example` });
     }
     if (p[0] === "deployments" && r.method === "PATCH") {
@@ -138,6 +152,7 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
         .filter((id) => theirs.has(id) || id.startsWith("dpl"))
         .map((uid) => ({ uid, ready: state.ready.get(uid),
           createdAt: state.made.get(uid),
+          readySubstate: state.substate.get(uid) ?? "STAGED",
           meta: state.metas.get(uid) ?? {} })) });
     }
     if (u.pathname === "/v7/deployments") {
@@ -154,14 +169,14 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
       if (state.promoteFails) return out(500);
       // answered before it is done, as the real one is
       state.promoting = { to: p[3]!, left: state.promoteDelay };
-      if (state.promoteDelay === 0) state.live = p[3]!;
+      if (state.promoteDelay === 0) goes(p[3]!);
       return out(201, "");
     }
     if (p[2] === "domains") return out(200, { domains: state.domains
       .map((name) => ({ name, verified: true })) });
     const going = state.promoting;
     if (going && going.left > 0 && --going.left === 0) {
-      state.live = going.to;
+      goes(going.to);
     }
     return u.pathname === "/v2/user" ? out(200, { user: {} })
       : out(200, { id: "prj_1", targets: { production:
@@ -180,14 +195,16 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     }
     return (kind === "netlify" ? netlify : vercel)(r, u);
   };
-  /** A production release the client makes themselves. */
-  const byClient = (words: string) => {
+  /** A production release the client makes themselves; `staged`: built
+   * for production and deliberately not promoted. */
+  const byClient = (words: string, staged = false) => {
     const id = `theirs${++state.n}`;
     deploys.set(id, new Map([["index.html", Buffer.from(words)]]));
     state.made.set(id, 100 + state.n);
     state.ready.set(id, 100 + state.n);
     theirs.add(id);
-    state.live = id;
+    if (staged) state.substate.set(id, "STAGED");
+    else goes(id);
     return id;
   };
   return { http, state, deploys, byClient,
