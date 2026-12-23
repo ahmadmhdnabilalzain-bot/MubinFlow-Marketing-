@@ -100,7 +100,11 @@ export function judgingDoors(k) {
         const best = bestLeft(tried, b, { laid: Boolean(lay), langs, locked,
           things: set.things, passed: set.passed });
         filed(c, o, { piece: id, left: best.left });
-        return best;
+        // a first writing the buyer never passed does not ship: the piece
+        // is held alone, and the others go on
+        return !locked && asked === undefined && noes > 0
+          && read?.unread === undefined
+          ? { ...best, buyerHeld: cold.length ? cold : best.left } : best;
       }
       // an idea that missed, or two noes, goes back to the ideas
       if (!locked && (backToIdeas(read) || noes >= 2)) {

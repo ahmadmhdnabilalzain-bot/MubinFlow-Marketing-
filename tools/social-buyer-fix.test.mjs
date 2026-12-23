@@ -96,13 +96,17 @@ test('the client\'s own goods are never refused', () => {
     ['balloon']);
 });
 
-test('a buyer who says no is heard, then it goes on, marked', async () => {
-  const r = rig({ answer: NO });
-  const [p] = await made(r.seams);
-  assert.equal(r.calls.buyer, 3);
-  assert.equal(r.calls.ideas.length, 2, 'the idea changes after two noes');
-  assert.match(p.left.join(), /not understood[\s\S]*gone on/);
-});
+test('a buyer who never passes a piece holds it, and nothing is drawn',
+  async () => {
+    let drawn = 0;
+    const r = rig({ answer: NO, pictures: async () => { drawn++;
+      return { bytes: Buffer.from('x'), standIn: true }; } });
+    const [p] = await made(r.seams);
+    assert.equal(r.calls.buyer, 3);
+    assert.equal(r.calls.ideas.length, 2, 'the idea changes after two noes');
+    assert.match(p.blocked.join(), /buyer check never passed: [\s\S]*under/);
+    assert.deepEqual([p.files, p.caption, drawn], [[], {}, 0]);
+  });
 
 test('a retry after a stop pays for nothing already filed', async () => {
   let stop = true;

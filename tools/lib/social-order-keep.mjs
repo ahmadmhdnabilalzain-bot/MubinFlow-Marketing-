@@ -56,6 +56,8 @@ export function keepingDoors(k) {
       : (w.left ?? []).filter((x) => !x.startsWith('gone on:')));
   };
   const keep = async (c, o, id, w) => {
+    if (w.buyerHeld) throw new HeldPiece(id, w, w.buyerHeld.map((x) =>
+      `the buyer check never passed: ${x}`));
     if (id !== 'winners') await held(c, o, id, w);
     // nothing is kept, so nothing is drawn, with ungated Arabic (4me),
     // or with any Arabic in an order that asked for none (4yz)
