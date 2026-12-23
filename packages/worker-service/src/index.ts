@@ -139,7 +139,7 @@ export {
   adviceFor, preflightMaker, type PanelRead, type PreflightAdvice,
 } from "./ads-preflight";
 export {
-  ACTS as ADS_ACTS, adsPreviewLink, adsPreviewOver, recordAdsAct,
+  ACTS as ADS_ACTS, adsPreviewLink, adsActsOf, adsPreviewOver, recordAdsAct,
   SHOWN as ADS_SHOWN, standInCreatives, type CreativeMaker,
 } from "./ads-preview";
 export {
@@ -177,6 +177,8 @@ export {
 } from "./approved-posts";
 // A start refused for a reason the client is told (the writers).
 export { AnswerLost, StartRefused } from "./ads-ports";
+export { adActRefusal } from "./ads-act-gate";
+export { adChanging, adMark } from "./ads-mark";
 export type { AdsMend } from "./ads-ports";
 export type { AdsSearchWords, AdsSeen } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";

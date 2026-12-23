@@ -16,7 +16,8 @@ import { ADS_GOAL_DESTINATION, type MarketingAdsForm }
 import type { OrderWatch } from "@payroll/marketing-site-deploy";
 import {
   ADS_ORDER_STATE, ADS_ORDERS, adsOrderWatch, adsPreviewOver, adsReplies,
-  pauseClosed, recordAdsAct, recordedReplyModel, rulesOf, serviceSettings,
+  pauseClosed, recordAdsAct, adActRefusal, adChanging, adMark, adsActsOf,
+  recordedReplyModel, rulesOf, serviceSettings,
   spendGates,
   type AdsAct, type AdsConfig, type AdsOrderPort, type AdsPlatform,
   type AdsPorts, type AdsRunPort, type AdsState, type CreativeMaker,
@@ -377,7 +378,7 @@ Promise<AdsDoors> {
 export type AdsRecords = Parameters<typeof recordAdsAct>[0];
 
 export type AdsActInput = Pick<AdsAct, "kind"> & (
-  | { kind: "approve-creative"; creative: string }
+  | { kind: "approve-creative"; creative: string; shown?: string }
   | { kind: "revise"; creative: string; note: string }
   | { kind: "edit"; creative: string; en: string; ar: string;
     search?: AdsSearchWords }
@@ -401,6 +402,8 @@ Promise<{ ok: true } | { ok: false; why: string }> {
   if (!await rec.get(ADS_ORDERS, `${seat.client}/${order}`)) {
     return { ok: false, why: "no such order" };
   }
+  const why = await adActRefusal(rec, seat.client, order, a);
+  if (why) return { ok: false, why };
   await recordAdsAct(rec, seat.client, order, { ...a, at, by: seat.name,
     signedInAs: seat.client, id: hex(seat.client, order, JSON.stringify(a),
       at.slice(0, 16)).slice(0, 24) } as AdsAct);
@@ -419,7 +422,10 @@ export async function viewOver(rec: AdsRecords, client: string,
   order: string, plan: string) {
   const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
   if (!s?.plan || s.plan.id !== plan) return null;
+  const acts = await adsActsOf(rec, client, order);
   return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
+    mark: adMark(c.creative, c.rounds),
+    changing: adChanging(s, acts, c.creative.id),
     id: c.creative.id, platform: c.creative.platform,
     text: c.creative.text, status: c.status,
     ...(c.creative.search ? { search: c.creative.search } : {}),

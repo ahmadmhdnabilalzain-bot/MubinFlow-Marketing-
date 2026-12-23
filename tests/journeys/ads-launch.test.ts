@@ -22,6 +22,7 @@ import {
   approvePlan, briefChat, D0, DAY, formOf, maker, note, PLATFORMS,
   platforms, reader, reads, said, story,
 } from "./ads-launch-kit";
+import { shownMark } from "./ads-drive";
 import { ARABIC, LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
 
@@ -116,7 +117,8 @@ async function creatives(c: C) {
   reads(lang, "revision", await said(env, client, lang, "round-1"));
   for (const [i, id] of ["cr-meta", "cr-meta-b", "cr-tiktok",
     "cr-google"].entries()) {
-    await act(5 + i, { kind: "approve-creative", creative: id });
+    await act(5 + i, { kind: "approve-creative", creative: id,
+      shown: await shownMark(c.w.h, c, plan, id) });
   }
   await tick(T0 + 10 * MIN);
   expect(p.log.filter((x) => x.startsWith("build")).length).toBe(3);

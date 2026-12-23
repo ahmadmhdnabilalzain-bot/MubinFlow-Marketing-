@@ -24,6 +24,9 @@ const said = (r: string | undefined) => SAID.find((x) => x === r);
  * client's own budget paid to the platforms; no fee of ours is shown. */
 const EDIT_WHY: Record<string, string> = { claim: "editClaim",
   length: "editLength", made: "editMade", busy: "editBusy" };
+/** Why a tap on an ad was not taken. */
+const NOT_TAKEN: Record<string, string> = { changing: "adChanging",
+  changed: "adChanged", made: "editMade" };
 
 export default async function AdsPreview({ params, searchParams }: {
   params: Promise<{ order: string; plan: string }>;
@@ -41,7 +44,8 @@ export default async function AdsPreview({ params, searchParams }: {
   const lang = await getLocale() === "ar" ? "ar" as const : "en" as const;
   const held = (id: string) => appLine("ads-app", id, lang);
   const name = (p: string) => t(`name.${p}` as never);
-  const ready = v.creatives.every((c) => c.status === "approved");
+  const ready = v.creatives.every((c) => c.status === "approved"
+    && !c.changing);
   return <div className="rise mx-auto grid max-w-2xl gap-4">
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
@@ -49,7 +53,8 @@ export default async function AdsPreview({ params, searchParams }: {
       className={`${SM} rounded-xl border p-3`}>{held("editFailed")}{" "}
       {held(EDIT_WHY[q.why ?? ""] ?? "editOther")}</p> : q.e
       ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
-      {q.e === "card" ? refusal("card-number-refused")
+      {NOT_TAKEN[q.e] ? held(NOT_TAKEN[q.e]!)
+        : q.e === "card" ? refusal("card-number-refused")
         : t(q.e === "role" ? "refused" : q.e === "too-long" ? "tooLong"
           : "failed")}</p> : told
       ? <p role="status" className={`${SM} rounded-xl border p-3`}>
@@ -76,11 +81,14 @@ export default async function AdsPreview({ params, searchParams }: {
       <p className={SM} lang="ar" dir="rtl">{c.text.ar}</p>
       <AdWords client={seat.client} order={order} plan={plan} ad={c}
         open={!v.moneyAsked} />
-      {c.status === "approved" ? <Badge tone="accent">{t("approved")}
+      {c.changing ? <p className={`mt-2 ${SM}`}
+        data-testid={`changing-${c.id}`}>{held("adChanging")}</p>
+        : c.status === "approved" ? <Badge tone="accent">{t("approved")}
       </Badge> : <div className="mt-3 grid gap-2">
         <form action={approveAd}><input type="hidden" name="order"
           value={order} /><input type="hidden" name="plan" value={plan} />
         <input type="hidden" name="creative" value={c.id} />
+        <input type="hidden" name="shown" value={c.mark} />
         <Button type="submit">{t("approve")}</Button></form>
         {c.left > 0 ? <form action={changeAd} className="grid gap-2">
           <input type="hidden" name="order" value={order} />

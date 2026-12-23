@@ -17,6 +17,10 @@ const place = (order: string, plan: string) => withoutBase(
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
+/** The door's reasons that have a sentence of their own. */
+const WHY: Record<string, string> = { changing: "changing",
+  changed: "changed", "already made": "made" };
+
 async function act(f: FormData, said: string,
   a: (plan: string) => AdsAct | null) {
   const order = text(f, "order"), plan = text(f, "plan");
@@ -28,13 +32,15 @@ async function act(f: FormData, said: string,
   const door = await adsDoor();
   const made = a(plan);
   const r = door && made ? await door.act({ client: seat.client,
-    name: seat.signer.name }, order, made) : { ok: false as const };
-  redirect(here + (r.ok ? `?r=${said}` : "?e=other"));
+    name: seat.signer.name }, order, made)
+    : { ok: false as const, why: "" };
+  redirect(here + (r.ok ? `?r=${said}`
+    : `?e=${WHY[r.why] ?? "other"}`));
 }
 
 export async function approveAd(f: FormData) {
   return act(f, "ad", () => ({ kind: "approve-creative",
-    creative: text(f, "creative") }));
+    creative: text(f, "creative"), shown: text(f, "shown") }));
 }
 
 export async function changeAd(f: FormData) {

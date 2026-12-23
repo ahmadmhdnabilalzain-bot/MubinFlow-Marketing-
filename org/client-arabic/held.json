@@ -1671,6 +1671,23 @@
    ],
    "notDisconnected": [
     "Google Ads was not disconnected. Please try again."
+   ],
+   "adChanging": [
+    "We are changing this ad; you will see the new one here."
+   ],
+   "adChanged": [
+    "This ad has changed since this page was opened. Please look at it again."
+   ],
+   "figNotRead": [
+    "Could not be read since {since}."
+   ],
+   "figPartial": [
+    "Spent AED {spent} that we could read, of the AED {limit} ",
+    "you approved. Not in this sum: {names}, not read since {since}."
+   ],
+   "figNone": [
+    "We could not read what was spent since {since}, so no sum ",
+    "is shown. You approved AED {limit}."
    ]
   },
   "ads-report": {

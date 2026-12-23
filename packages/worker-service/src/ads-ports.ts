@@ -109,7 +109,8 @@ export type AdsShown = { link: string; creatives: AdsCreative[] };
  * `signedInAs`; the machine refuses an act of another client. */
 export type AdsAct = { id: string; at: string; by: string;
   signedInAs: string } & (
-  | { kind: "approve-creative"; creative: string }
+  /** `shown`: the version of the ad the page showed (`adMark`). */
+  | { kind: "approve-creative"; creative: string; shown?: string }
   | { kind: "revise"; creative: string; note: string }
   /** The client's own change to the words, already gated at the door. */
   | { kind: "edit"; creative: string; en: string; ar: string;

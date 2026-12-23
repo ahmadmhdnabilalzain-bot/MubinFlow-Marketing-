@@ -66,3 +66,19 @@ Nothing more is spent. Nothing starts again unless you ask us for a new one.
    Meta pause keys: b4b18c0f, b875de86
    starts asked after the launch: 0
 
+
+C. An ad being changed, then approved (2026-12-23). The real door,
+preview records and order machine; writer and platforms stand in.
+Source: packages/host-prod/tests/proof-ads-approve.test.ts
+
+client: approves the TikTok ad -> taken
+client: asks for a change to the Meta ad -> taken
+client: approves the Meta ad on the page still open -> refused (changing)
+   meta ad "Fresh bread": shown, being changed; step creatives; starts none
+client: approves it again while it is being rewritten -> refused (changing)
+   meta ad "Fresh bread": rewriting, being changed; step creatives; starts none
+   meta ad "Warm bread today": shown; step creatives; starts none
+client: taps approve on the old page -> refused (changed)
+client: approves the new version -> taken
+client: approves the budget -> taken
+   meta ad "Warm bread today": approved; step running; starts start:meta start:tiktok

@@ -29,6 +29,7 @@ import {
   type AdsAct, type AdsMend, type AdsPlan, type AdsPlatform,
   type AdsPorts, type AdsTotals,
 } from "./ads-ports";
+import { adMark } from "./ads-mark";
 import {
   countsLive, over, settle, switchBuilt, syncLaunched, want,
 } from "./ads-switch";
@@ -196,10 +197,15 @@ async function acts(r: AdsRun): Promise<void> {
     r.s.lastClientAt = a.at;
     const c = "creative" in a ? r.s.creatives[a.creative] : undefined;
     if (a.kind === "approve-creative" && c) {
-      Object.assign(c, { status: "approved", how: "client-signed-in" });
+      // never an ad being changed, nor a version no longer standing
+      if (c.status !== "rewriting" && (a.shown === undefined
+        || a.shown === adMark(c.creative, c.rounds))) {
+        Object.assign(c, { status: "approved", how: "client-signed-in" });
+      }
     } else if (a.kind === "edit" && c) {
       edit(r, c, a);
-    } else if (a.kind === "revise" && c) {
+    } else if (a.kind === "revise" && c
+      && !r.s.built[c.creative.platform]) {
       const v = await r.p.preview.revise(r.client, r.order, a.creative,
         a.note, a.id);
       // held until the new words are made: silence never approves
@@ -457,7 +463,9 @@ async function ask(r: AdsRun): Promise<Go> {
       Math.max(...p.platforms.map((x) => x.dailyAed))));
   }
   await acts(r);
-  return r.s.money ? "next" : "wait";
+  // a change asked for since the ads were approved holds the start
+  return r.s.money && Object.values(r.s.creatives).every((c) =>
+    c.status === "approved") ? "next" : "wait";
 }
 
 /** The start: after the approval and the payment gate, one platform at

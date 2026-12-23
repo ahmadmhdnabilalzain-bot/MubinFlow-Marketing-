@@ -50,7 +50,7 @@ export async function recordAdsAct(records: Env["records"],
 }
 
 /** The acts of an order: the rows, and any kept before as one list. */
-async function actsOf(records: Env["records"], client: string,
+export async function adsActsOf(records: Env["records"], client: string,
   order: string): Promise<AdsAct[]> {
   const key = `${client}/${order}`;
   const old = await records.get<AdsAct[]>(ACTS, key) ?? [];
@@ -117,7 +117,7 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
       return shown;
     },
     async acts(client, order) {
-      const all = await actsOf(e.records, client, order);
+      const all = await adsActsOf(e.records, client, order);
       // By the instant (an offset may differ); equal ones keep order.
       const t = (a: AdsAct) => Date.parse(a.at);
       return [...all].sort((a, b) => Number.isNaN(t(a) - t(b)) ? 0

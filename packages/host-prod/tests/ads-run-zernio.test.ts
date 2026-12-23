@@ -64,7 +64,12 @@ async function world(maySpend = true) {
     at(when));
   const run = (when: number) => adsRunJobs(ads.env(), ads.ports, C,
     at(when), true);
-  return { h, ads, fz, log, act, state, tick, run, rec };
+  // as the page does: the version it shows is the one approved
+  const approve = async (when: number, plan = "o1-plan1") => act({
+    kind: "approve-creative", creative: "cr-meta", shown: (await viewOver(
+      rec, C, O, plan))!.creatives.find((c) => c.id === "cr-meta")!.mark },
+    when);
+  return { h, ads, fz, log, act, approve, state, tick, run, rec };
 }
 
 /** A client not known to be unregulated: a person releases the words. */
@@ -79,7 +84,8 @@ async function release(w: Awaited<ReturnType<typeof world>>) {
 /** Paid, linked, creatives approved, built paused, money asked. */
 async function toMoney(w: Awaited<ReturnType<typeof world>>) {
   await w.tick(0);
-  await w.act({ kind: "approve-creative", creative: "cr-meta" }, 1);
+  await w.tick(1); // linked, the ads are shown
+  await w.approve(1);
   await w.tick(2);
   await release(w);
   return (await w.state())!;
@@ -198,7 +204,8 @@ describe("a re-plan retires the old paused campaign, never deletes it",
       async () => {
         const w = await world();
         await w.tick(0);
-        await w.act({ kind: "approve-creative", creative: "cr-meta" }, 1);
+        await w.tick(1); // linked, the ads are shown
+        await w.approve(1);
         await w.tick(2);
         await release(w);
         const first = (await w.state())!;

@@ -6,6 +6,8 @@
   "reviewed change (tools/held-keys.test.mjs). Sorted, group.key."
  ],
  "keys": [
+  "ads-app.adChanged",
+  "ads-app.adChanging",
   "ads-app.arabic",
   "ads-app.descriptions",
   "ads-app.editBusy",
@@ -17,6 +19,9 @@
   "ads-app.editTitle",
   "ads-app.edited",
   "ads-app.english",
+  "ads-app.figNone",
+  "ads-app.figNotRead",
+  "ads-app.figPartial",
   "ads-app.gadsAccount",
   "ads-app.gadsCurrency",
   "ads-app.gadsError",

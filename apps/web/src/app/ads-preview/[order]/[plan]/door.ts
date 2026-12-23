@@ -11,12 +11,14 @@ export type AdsView = { plan: { id: string; totalAed: number;
     dailyAed: number; days: number; totalAed: number }[] };
 creatives: { id: string; platform: string; text: { en: string; ar: string };
   search?: AdsSearch; media?: { kind: "image" | "video"; file: string };
-  status: string; left: number }[]; moneyAsked: boolean;
+  status: string; left: number; mark: string; changing: boolean }[];
+moneyAsked: boolean;
 moneyApproved: boolean };
 export type AdsSearch = { keywords: string[]; headlines: string[];
   descriptions: string[] };
 export type AdsWords = { en: string; ar: string; search?: AdsSearch };
-export type AdsAct = { kind: "approve-creative"; creative: string }
+export type AdsAct = { kind: "approve-creative"; creative: string;
+  shown: string }
   | { kind: "revise"; creative: string; note: string }
   | { kind: "approve-money"; plan: string; totalAed: number };
 type Words = { en: string; ar: string };
