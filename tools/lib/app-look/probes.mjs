@@ -15,12 +15,16 @@ export async function keyboard(page, steps = 14) {
       const el = document.activeElement;
       if (!el || el === document.body || el.closest('nextjs-portal')
         || el.tagName === 'NEXTJS-PORTAL') return null;
-      const marks = (n) => {
-        const s = getComputedStyle(n);
-        return (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0)
-          || s.boxShadow !== 'none';
-      };
-      return { seen: marks(el) || (el.parentElement && marks(el.parentElement)),
+      const look = (n) => (n ? ['outlineStyle', 'outlineWidth',
+        'outlineColor', 'boxShadow', 'borderColor', 'backgroundColor',
+        'textDecorationLine'].map((k) => getComputedStyle(n)[k]).join()
+        : '');
+      // seen when the control, or what wraps it, changes with focus
+      const on = look(el) + look(el.parentElement);
+      el.blur();
+      const off = look(el) + look(el.parentElement);
+      el.focus({ preventScroll: true });
+      return { seen: on !== off,
         what: `${el.tagName.toLowerCase()} "${(el.innerText
           || el.getAttribute('aria-label') || el.getAttribute('name') || '')
           .slice(0, 30)}"` };

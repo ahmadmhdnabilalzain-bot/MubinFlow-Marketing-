@@ -42,7 +42,7 @@ async function approved(ctx, rows) {
       await makePart(ctx, part, list);
       const again = await measure(ctx, { screens: ids, log: ctx.log });
       const back = returnsOf(faultsOf([...again.rows, ...again.probed],
-        baselineOf(readOf(ctx.file))));
+        baselineOf(readOf(ctx.file)), again.today));
       if (back[part]) await makePart(ctx, part, back[part]);
       now = (await measure(ctx, { screens: ids, log: ctx.log })).rows;
     }
@@ -69,7 +69,7 @@ export async function judgeScreens(ctx) {
   // a stylesheet made again is checked again over the whole app
   const last = points.length ? await measure(ctx, { log: ctx.log }) : first;
   const open = returnsOf(faultsOf([...last.rows, ...last.probed],
-    baselineOf(readOf(ctx.file))));
+    baselineOf(readOf(ctx.file)), last.today));
   if (Object.keys(open).length) {
     throw new Error(`checks fail after the judging in: ${Object.keys(open)
       .join(', ')}`);

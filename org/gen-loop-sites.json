@@ -8,6 +8,13 @@
  "routes": [
   {
    "files": [
+    "tools/lib/app-look/seat.mjs"
+   ],
+   "kind": "website",
+   "why": "the client app's own look: directions, system, screens (4wx)"
+  },
+  {
+   "files": [
     "tools/lib/social-direct.mjs",
     "tools/social-film-board.mjs"
    ],
