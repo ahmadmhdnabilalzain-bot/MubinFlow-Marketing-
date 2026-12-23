@@ -26,47 +26,51 @@
     {
      "name": "Messenger by Abeto",
      "url": "https://messenger.abeto.co/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards Developer Site of the Year"
      ],
      "ownerSees": [
       "A live, multiplayer 3D WebGL world where you run around a stylized",
       "island with real-time lighting, physics, and custom toon shaders."
-     ]
+     ],
+     "study": "skills/taste/library/websites/messenger-abeto.md"
     },
     {
      "name": "Star Atlas",
      "url": "https://staratlas.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Renders massive, detailed 3D spacecraft in real-time WebGL with",
       "volumetric nebulae, lens flares, and deep-space parallax."
-     ]
+     ],
+     "study": "skills/taste/library/websites/star-atlas.md"
     },
     {
      "name": "Tracing Art",
-     "url": null,
-     "studied": null,
+     "url": "https://www.getty.edu/tracingart/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn — Awwwards Site of the Month"
      ],
      "ownerSees": [
       "An interactive 3D cultural experience combining sculptural WebGL",
       "meshes, spatial audio, and tactile physics."
-     ]
+     ],
+     "study": "skills/taste/library/websites/tracing-art.md"
     },
     {
      "name": "Siena Film Foundation",
-     "url": null,
-     "studied": null,
+     "url": "https://siena.film/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Niccolò Miranda — Awwwards Site of the Month"
      ],
      "ownerSees": [
       "Uses cinematic WebGL camera rigs, film-grain shaders, and 3D",
       "spatial galleries that feel like stepping inside a movie set."
-     ]
+     ],
+     "study": "skills/taste/library/websites/siena-film.md"
     }
    ]
   },
@@ -76,56 +80,61 @@
    "references": [
     {
      "name": "Forge Automotive",
-     "url": null,
-     "studied": null,
+     "url": "https://forgeautomotive.co.uk/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by 12 — Awwwards Developer Award"
      ],
      "ownerSees": [
       "Uses dark, moody WebGL lighting, custom metallic clear-coat",
       "shaders, and scroll-scrubbed 3D vehicle inspection."
-     ]
+     ],
+     "study": "skills/taste/library/websites/forge-automotive.md"
     },
     {
      "name": "Rivian",
      "url": "https://rivian.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Oui Will — Awwwards Developer Award"
      ],
      "ownerSees": [
       "Integrates real-time 3D vehicle cutaways, terrain physics",
       "visualizations, and spatial scroll transitions."
-     ]
+     ],
+     "study": "skills/taste/library/websites/rivian.md"
     },
     {
      "name": "Lightship",
      "url": "https://lightshiprv.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses real-time 3D mechanical animations synced to scroll to",
       "demonstrate the aerodynamic roof expanding and solar arrays",
       "deploying."
-     ]
+     ],
+     "study": "skills/taste/library/websites/lightship.md"
     },
     {
      "name": "Pebble",
      "url": "https://pebblelife.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Features interactive 3D exterior/interior vehicle walkthroughs and",
       "real-time automated hitching animations in the browser."
-     ]
+     ],
+     "study": "skills/taste/library/websites/pebble.md"
     },
     {
      "name": "Polestar",
      "url": "https://www.polestar.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Showcases concept EVs using minimalist studio-lit WebGL",
       "environments with interactive material and aerodynamic airflow",
       "shaders"
-     ]
+     ],
+     "study": "skills/taste/library/websites/polestar.md"
     }
    ]
   },
@@ -136,7 +145,7 @@
     {
      "name": "Hubtown",
      "url": "https://hubtown.co.in/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Unseen Studio — Awwwards Site of the Day"
      ],
@@ -144,52 +153,58 @@
       "Suspends a glowing, sculptural 3D monolith over a dark reflective",
       "WebGL landscape that morphs as you explore architectural",
       "developments."
-     ]
+     ],
+     "study": "skills/taste/library/websites/hubtown.md"
     },
     {
      "name": "BBF",
      "url": "https://bbf.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Immersive Garden"
      ],
      "ownerSees": [
       "Blends architectural photography with fluid WebGL depth-map",
       "transitions, water ripples, and spatial camera glides."
-     ]
+     ],
+     "study": "skills/taste/library/websites/bbf.md"
     },
     {
      "name": "Explore Primland",
-     "url": "https://ownprimland.com/",
-     "studied": null,
+     "url": "https://explore.ownprimland.com",
+     "studied": "2026-12-23",
      "ownerSees": [
       "Replaces flat property maps with a live, cloud-draped 3D",
       "topographic terrain model of a Blue Ridge Mountain resort."
-     ]
+     ],
+     "study": "skills/taste/library/websites/explore-primland.md"
     },
     {
      "name": "Springs",
      "url": null,
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Vide Infra"
      ],
      "ownerSees": [
       "Uses custom GLSL water distortion, depth-of-field shaders, and",
       "seamless WebGL page transitions for luxury residential living."
-     ]
+     ],
+     "study": "skills/taste/library/websites/springs.md",
+     "studiedFrom": "public films only"
     },
     {
      "name": "Casa Momo",
-     "url": null,
-     "studied": null,
+     "url": "https://www.casamomo.at/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Lucas Roßmann — Awwwards Developer Award"
      ],
      "ownerSees": [
       "Uses tactile 3D spatial rooms and smooth WebGL camera panning to",
       "tour architectural interiors."
-     ]
+     ],
+     "study": "skills/taste/library/websites/casa-momo.md"
     }
    ]
   },
@@ -199,8 +214,8 @@
    "references": [
     {
      "name": "Cartier Watches & Wonders",
-     "url": null,
-     "studied": null,
+     "url": "https://www.cartier.com/en-fr/watchesandwonders",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Immersive Garden — Awwwards Site of the Month"
      ],
@@ -208,39 +223,45 @@
       "Lets visitors navigate six self-contained 3D architectural alcoves",
       "with ray-traced-style metallic reflections and interactive",
       "gestures."
-     ]
+     ],
+     "study": "skills/taste/library/websites/cartier-watches-and-wonders.md"
     },
     {
      "name": "Cartier, Le Choeur des Pierres",
      "url": "https://www.cartier.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses high-precision WebGL gemstone refraction, caustics, and",
       "spatial choreography to showcase high jewelry."
      ],
      "madeBy": [
       "Built by makemepulse — Awwwards Developer Award"
-     ]
+     ],
+     "study": "skills/taste/library/websites/cartier-le-choeur-des-pierres.md"
     },
     {
      "name": "Gucci Dive",
      "url": "https://www.gucci.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Submerges users in an interactive underwater WebGL world where you",
       "pilot a 3D diver through marine environments to uncover",
       "timepieces."
-     ]
+     ],
+     "study": "skills/taste/library/websites/gucci-dive.md",
+     "studiedFrom": "public films only"
     },
     {
      "name": "Moncler Grenoble",
      "url": null,
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses real-time WebGL terrain mapping and particle snow shaders to",
       "turn winter outerwear collections into an interactive alpine",
       "expedition."
-     ]
+     ],
+     "study": "skills/taste/library/websites/moncler-mondogenius.md",
+     "studiedFrom": "public films only"
     },
     {
      "name": "Dior Sauvage and Parfums",
@@ -250,6 +271,11 @@
       "Frequently deploys full-screen WebGL spatial environments with",
       "golden-hour atmospheric shaders and interactive 3D bottle",
       "inspection"
+     ],
+     "study": "skills/taste/library/websites/dior-rouge-dior.md",
+     "studiedFrom": "public films only",
+     "moreStudies": [
+      "skills/taste/library/websites/dior-dioriviera.md"
      ]
     }
    ]
@@ -260,20 +286,21 @@
    "references": [
     {
      "name": "Montfort",
-     "url": null,
-     "studied": null,
+     "url": "https://mont-fort.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Immersive Garden — Awwwards Site of the Month"
      ],
      "ownerSees": [
       "Renders dramatic, photorealistic WebGL mountain peaks with dynamic",
       "volumetric fog, shifting daylight shaders, and spatial audio."
-     ]
+     ],
+     "study": "skills/taste/library/websites/montfort.md"
     },
     {
      "name": "Zentry",
      "url": "https://zentry.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn — Awwwards Site of the Month"
      ],
@@ -281,12 +308,13 @@
       "Weaves a glowing, organic 3D wireframe sculpture directly in front",
       "of and behind massive hero typography with real-time distortion",
       "shaders."
-     ]
+     ],
+     "study": "skills/taste/library/websites/zentry.md"
     },
     {
      "name": "Igloo Inc.",
      "url": "https://www.igloo.inc/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Abeto — Awwwards Site of the Year"
      ],
@@ -294,12 +322,13 @@
       "Opens on a procedurally lit snowy range where scrolling flies the",
       "camera inside a crystalline ice igloo built with custom refraction",
       "shaders."
-     ]
+     ],
+     "study": "skills/taste/library/websites/igloo-inc.md"
     },
     {
      "name": "KPR",
      "url": "https://kprverse.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn"
      ],
@@ -307,19 +336,21 @@
       "A cyberpunk Web3 brand world featuring interactive 3D spatial",
       "exploration, real-time glitch/post-processing shaders, and kinetic",
       "HUD overlays."
-     ]
+     ],
+     "study": "skills/taste/library/websites/kpr.md"
     },
     {
      "name": "EverSwap",
-     "url": null,
-     "studied": null,
+     "url": "https://everswap.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Lusion"
      ],
      "ownerSees": [
       "Replaces standard DeFi charts with GPU-computed fluid simulations",
       "and interactive morphing 3D geometry."
-     ]
+     ],
+     "study": "skills/taste/library/websites/everswap.md"
     }
    ]
   },
@@ -330,7 +361,7 @@
     {
      "name": "Oryzo AI",
      "url": "https://oryzo.ai/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Lusion"
      ],
@@ -338,12 +369,13 @@
       "Renders a central 3D hero object in real-time Three.js with",
       "realistic physical inertia, custom refraction shaders, and true",
       "Z-axis camera depth."
-     ]
+     ],
+     "study": "skills/taste/library/websites/oryzo.md"
     },
     {
      "name": "Kriss.ai",
      "url": "https://kriss.ai/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards Site of the Month"
      ],
@@ -351,12 +383,13 @@
       "Combines an interactive 3D dental/AI assistant character with",
       "real-time spatial lighting, smooth camera transitions, and",
       "reactive micro-animations."
-     ]
+     ],
+     "study": "skills/taste/library/websites/kriss-ai.md"
     },
     {
      "name": "Navigate",
-     "url": null,
-     "studied": null,
+     "url": "https://nvg8.io/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn — Awwwards Site of the Month"
      ],
@@ -364,12 +397,13 @@
       "Turns a decentralized data platform into a surreal, playable 3D",
       "visual world packed with custom GLSL shaders and interactive",
       "spatial chapters."
-     ]
+     ],
+     "study": "skills/taste/library/websites/navigate.md"
     },
     {
      "name": "Terminal Industries",
      "url": "https://terminal-industries.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by REJOUICE — Awwwards Site of the Month"
      ],
@@ -377,19 +411,21 @@
       "Uses high-precision 3D logistics environments and spatial",
       "LiDAR-style point-cloud shaders to visualize automated yard",
       "operations."
-     ]
+     ],
+     "study": "skills/taste/library/websites/terminal-industries.md"
     },
     {
      "name": "Autopilot",
-     "url": null,
-     "studied": null,
+     "url": "https://launch.joinautopilot.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by OFF+BRAND"
      ],
      "ownerSees": [
       "Pairs bold kinetic typography with real-time 3D objects and fluid",
       "WebGL transitions that respond to scroll momentum."
-     ]
+     ],
+     "study": "skills/taste/library/websites/autopilot.md"
     }
    ]
   },
@@ -399,8 +435,8 @@
    "references": [
     {
      "name": "Vibrant Wellness",
-     "url": null,
-     "studied": null,
+     "url": "https://vibrant.noomoagency.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Noomo Agency — Awwwards Site of the Day"
      ],
@@ -408,12 +444,13 @@
       "Uses real-time Three.js and GSAP to let users fly through an",
       "interactive 3D anatomical model, zooming into gut, cardiovascular,",
       "and neural systems."
-     ]
+     ],
+     "study": "skills/taste/library/websites/vibrant-wellness.md"
     },
     {
      "name": "M2 Clinic",
-     "url": null,
-     "studied": null,
+     "url": "https://m2clinic.ru/en",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards WebGL Showcase"
      ],
@@ -421,12 +458,13 @@
       "Anchors a dark luxury aesthetic with a photorealistic,",
       "cursor-reactive 3D anatomical tooth model rendered in real-time",
       "WebGL."
-     ]
+     ],
+     "study": "skills/taste/library/websites/m2-clinic.md"
     },
     {
      "name": "Seed",
      "url": "https://seed.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Combines macro-photographic aesthetics with smooth WebGL shaders",
       "and interactive 3D biological visualizations for probiotic",
@@ -434,28 +472,32 @@
      ],
      "madeBy": [
       "Built by BASIC/DEPT®"
-     ]
+     ],
+     "study": "skills/taste/library/websites/seed.md"
     },
     {
      "name": "Google Cloud Healthcare",
      "url": null,
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses colorful, interactive 3D spatial environments and tactile",
       "WebGL animations to visualize clinical data workflows."
-     ]
+     ],
+     "study": "skills/taste/library/websites/google-cloud-healthcare.md",
+     "studiedFrom": "public films only"
     },
     {
      "name": "Anima Wellness",
-     "url": null,
-     "studied": null,
+     "url": "https://anima.peachworlds.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards WebGL Inspiration"
      ],
      "ownerSees": [
       "Pairs organic, floating 3D sculptural meshes with custom lighting",
       "shaders and fluid scroll-triggered transitions"
-     ]
+     ],
+     "study": "skills/taste/library/websites/anima-wellness.md"
     }
    ]
   },
@@ -465,8 +507,8 @@
    "references": [
     {
      "name": "ON Energy",
-     "url": null,
-     "studied": null,
+     "url": "https://www.on.energy/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Studio 28K — Awwwards Site of the Day & Developer Award"
      ],
@@ -474,12 +516,13 @@
       "Visualizes high-voltage data center power infrastructure using",
       "real-time WebGL energy-stream shaders and interactive 3D hardware",
       "models."
-     ]
+     ],
+     "study": "skills/taste/library/websites/on-energy.md"
     },
     {
      "name": "ZettaJoule",
-     "url": null,
-     "studied": null,
+     "url": "https://zetta-joule.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Zypsy"
      ],
@@ -487,12 +530,13 @@
       "Showcases next-generation nuclear reactor engineering through",
       "interactive 3D reactor schematics, molecular simulations, and",
       "exploded technical views."
-     ]
+     ],
+     "study": "skills/taste/library/websites/zettajoule.md"
     },
     {
      "name": "Hanwha Ocean FPSO",
-     "url": null,
-     "studied": null,
+     "url": "https://www.hanwhaocean.com/en/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards WebGL Showcase"
      ],
@@ -500,26 +544,29 @@
       "Uses scroll-choreographed 3D marine engineering scenes to",
       "demonstrate offshore floating production, storage, and offloading",
       "vessels in action."
-     ]
+     ],
+     "study": "skills/taste/library/websites/hanwha-ocean.md"
     },
     {
      "name": "Anduril",
      "url": "https://www.anduril.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Integrates tactical, real-time 3D spatial terrain maps, autonomous",
       "hardware models, and HUD-style WebGL telemetry across its defense",
       "platform."
-     ]
+     ],
+     "study": "skills/taste/library/websites/anduril.md"
     },
     {
      "name": "General Fusion",
      "url": "https://generalfusion.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses interactive 3D plasma-compression animations and exploded",
       "reactor cutaways to explain magnetized target fusion."
-     ]
+     ],
+     "study": "skills/taste/library/websites/general-fusion.md"
     }
    ]
   },
@@ -529,8 +576,8 @@
    "references": [
     {
      "name": "Santioni Spirits",
-     "url": null,
-     "studied": null,
+     "url": "https://santionispirits.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Active Theory — Awwwards Food & Drink Collection"
      ],
@@ -538,12 +585,13 @@
       "Built by one of the top WebGL studios, featuring atmospheric 3D",
       "bottle lighting, liquid distortion shaders, and tactile scroll",
       "transitions."
-     ]
+     ],
+     "study": "skills/taste/library/websites/santioni-spirits.md"
     },
     {
      "name": "Chartogne-Taillet",
      "url": "https://chartogne-taillet.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by studio Bruno Simon / Bürocratik"
      ],
@@ -551,7 +599,8 @@
       "Turns a champagne house into an interactive 3D vineyard",
       "exploration where you navigate soil layers, terroir maps, and",
       "harvest chapters."
-     ]
+     ],
+     "study": "skills/taste/library/websites/chartogne-taillet.md"
     },
     {
      "name": "Umami Land",
@@ -567,27 +616,29 @@
     },
     {
      "name": "GOOD Meat",
-     "url": null,
-     "studied": null,
+     "url": "https://www.goodmeat.co/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn"
      ],
      "ownerSees": [
       "Uses surreal, hyper-tactile WebGL shaders and interactive 3D",
       "organic visuals to tell the story of cultivated meat."
-     ]
+     ],
+     "study": "skills/taste/library/websites/good-meat.md"
     },
     {
      "name": "Kombu",
-     "url": null,
-     "studied": null,
+     "url": "https://www.kombudrinks.com/en/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards Site of the Day"
      ],
      "ownerSees": [
       "Combines physics-driven 3D floating cans, effervescent particle",
       "shaders, and bold color transitions for a craft kombucha brand"
-     ]
+     ],
+     "study": "skills/taste/library/websites/kombu.md"
     }
    ]
   },
@@ -597,8 +648,8 @@
    "references": [
     {
      "name": "Penderecki's Garden",
-     "url": null,
-     "studied": null,
+     "url": "https://pendereckisgarden.pl/en",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards Immersive WebGL Exhibition"
      ],
@@ -606,24 +657,26 @@
       "Uses 3D photogrammetry, custom GLSL shaders, and spatial Web Audio",
       "API to transform a composer's life into an interactive botanical",
       "soundscape."
-     ]
+     ],
+     "study": "skills/taste/library/websites/pendereckis-garden.md"
     },
     {
      "name": "ARTIS, From the Milky Way to a Microbe",
-     "url": null,
-     "studied": null,
+     "url": "https://artis-two.vercel.app/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by ONFORM"
      ],
      "ownerSees": [
       "Scales smoothly across orders of magnitude in real-time 3D, taking",
       "visitors from cosmic galaxies down to microscopic organisms."
-     ]
+     ],
+     "study": "skills/taste/library/websites/artis-milky-way.md"
     },
     {
      "name": "ESA Solar Eclipses",
-     "url": null,
-     "studied": null,
+     "url": "https://divulgacion.trioeclipses.es/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Morpheon"
      ],
@@ -631,31 +684,34 @@
       "An educational orbital simulator rendered in WebGL that lets",
       "students manipulate planetary alignments and shadow cones in real",
       "time."
-     ]
+     ],
+     "study": "skills/taste/library/websites/esa-eclipse-trio.md"
     },
     {
      "name": "Benno's Light",
-     "url": null,
-     "studied": null,
+     "url": "https://bennos-light.org/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by makemepulse"
      ],
      "ownerSees": [
       "An interactive 3D narrative experience blending stylized WebGL",
       "characters, volumetric lighting, and spatial storytelling."
-     ]
+     ],
+     "study": "skills/taste/library/websites/bennos-light.md"
     },
     {
      "name": "Monet 100",
      "url": "https://100yearsmonet.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by übernatural"
      ],
      "ownerSees": [
       "Reconstructs Impressionist paintings as layered, explorable 3D",
       "WebGL environments with brushstroke particle shaders"
-     ]
+     ],
+     "study": "skills/taste/library/websites/monet-100.md"
     }
    ]
   },
@@ -665,20 +721,21 @@
    "references": [
     {
      "name": "Sea Shepherd, No Fishing Net",
-     "url": null,
-     "studied": null,
+     "url": "https://www.no-fishing.net/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by makemepulse — Awwwards Site of the Month"
      ],
      "ownerSees": [
       "Uses dark underwater WebGL volumetric lighting, cloth-physics mesh",
       "simulations, and spatial audio to highlight ocean conservation."
-     ]
+     ],
+     "study": "skills/taste/library/websites/sea-shepherd-no-fishing-net.md"
     },
     {
      "name": "RSPCA, Animal Futures",
-     "url": null,
-     "studied": null,
+     "url": "https://www.rspca.org.uk/webContent/animalfutures/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Unseen Studio"
      ],
@@ -686,12 +743,13 @@
       "Features a dramatic \"World Flip\" WebGL transition that morphs a 3D",
       "ecosystem between thriving biodiversity and climate-impacted",
       "futures."
-     ]
+     ],
+     "study": "skills/taste/library/websites/rspca-animal-futures.md"
     },
     {
      "name": "Floema",
-     "url": null,
-     "studied": null,
+     "url": "https://floema.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Bürocratik"
      ],
@@ -699,7 +757,8 @@
       "Uses tactile 3D material cubes with physically based rendering",
       "(PBR) shaders so architects can inspect recycled laminates under",
       "shifting light."
-     ]
+     ],
+     "study": "skills/taste/library/websites/floema.md"
     }
    ]
   }
