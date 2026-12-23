@@ -25,6 +25,10 @@ it true at every handover (LEDGER 4zr).
   writes on a client's host: ask for one rule every path goes through,
   failing tests first, stand-ins that behave like the real service, and
   a fresh reviewer after every round.
+- A conflict in org/pool-ingests.json is joined by keeping the entries of
+  both sides; the pool files are then made again by regen.sh.
+- When a sector moves to another lane, tell both lanes in the same
+  minute and have the first one store and hand over what it recorded.
 - After each round of visits check that no rented machine still runs.
 - About 19 cloud sessions run at once: above that, archive one first.
 
