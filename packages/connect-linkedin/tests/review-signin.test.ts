@@ -30,7 +30,8 @@ describe("linkedin sign-in", () => {
   });
   it.each([["another seat", { seat: "seat-2" }],
     ["no Page entered", { expectedOrganization: undefined }],
-    ["another Page", { expectedOrganization: "999" }]])(
+    ["another Page", { expectedOrganization: "999" }],
+    ["another Page name", { expectedOrganization: "other-shop" }]])(
     "keeps no link for %s", async (_n, over) => {
       const { r, go } = await start();
       expect(await go(over)).toMatchObject({ ok: false });

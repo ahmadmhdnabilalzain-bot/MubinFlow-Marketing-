@@ -21,18 +21,50 @@ function stamp(file: string): string {
   } catch { return file; }
 }
 
-/** Folders of renders that never came back are removed. */
-function sweep(): void {
-  for (const n of fs.readdirSync(os.tmpdir())) {
-    if (!n.startsWith(PREFIX)) continue;
-    const p = path.join(os.tmpdir(), n);
-    try {
-      if (Date.now() - fs.statSync(p).mtimeMs > STALE_MS) {
-        fs.rmSync(p, { recursive: true, force: true });
-      }
-    } catch { /* another run removed it */ }
+/** Kept frames go when the disk has less than this free. */
+const FREE_BYTES = 10e9;
+const MARK = '.pid';
+
+const freeBytes = (root: string): number => {
+  const s = fs.statfsSync(root);
+  return s.bavail * s.bsize;
+};
+
+/** Whether the render that marked a folder is still running. */
+function inUse(dir: string): boolean {
+  try {
+    process.kill(Number(fs.readFileSync(path.join(dir, MARK), 'utf8')), 0);
+    return true;
+  } catch (e) {
+    return (e as NodeJS.ErrnoException).code === 'EPERM';
   }
 }
+
+/** The kept folders nobody is using, the oldest first. */
+function idle(root: string): { p: string; at: number }[] {
+  return fs.readdirSync(root).filter((n) => n.startsWith(PREFIX))
+    .flatMap((n) => {
+      const p = path.join(root, n);
+      try {
+        return inUse(p) ? [] : [{ p, at: fs.statSync(p).mtimeMs }];
+      } catch { return []; /* another run removed it */ }
+    }).sort((a, b) => a.at - b.at);
+}
+
+/** Removes the folders of renders that never came back: the stale
+ * ones, and the oldest while the disk is short of space. */
+export function sweep(root = os.tmpdir(),
+  free = () => freeBytes(root)): void {
+  for (const { p, at } of idle(root)) {
+    if (Date.now() - at > STALE_MS || free() < FREE_BYTES) {
+      fs.rmSync(p, { recursive: true, force: true });
+    }
+  }
+}
+
+/** A render gives its folder up: its frames may be swept. */
+export const release = (dir: string): void =>
+  fs.rmSync(path.join(dir, MARK), { force: true });
 
 /** The studio's own source files: new code draws new frames. */
 export const codeFiles = (): string[] => fs.readdirSync(
@@ -44,12 +76,14 @@ export const codeFiles = (): string[] => fs.readdirSync(
 /** The frame folder of one render. `parts` are its texts and options,
  * `files` the fonts and sources it reads. */
 export function framesDir(parts: string[], files: string[]): string {
-  sweep();
   const key = createHash('sha256')
     .update(JSON.stringify([parts, [...files, ...codeFiles()].map(stamp)]))
     .digest('hex');
   const dir = path.join(os.tmpdir(), `${PREFIX}${key.slice(0, 32)}`);
   fs.mkdirSync(dir, { recursive: true });
+  // marked first, so that the sweep leaves it
+  fs.writeFileSync(path.join(dir, MARK), String(process.pid));
+  sweep();
   return dir;
 }
 

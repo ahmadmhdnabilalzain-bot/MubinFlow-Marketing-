@@ -10,7 +10,7 @@ import {
 } from './alpha-encode';
 import { type Loudness, measureLoudness, run } from './media';
 import { prepare } from './prepare';
-import { captureMissing, framesDir } from './resume';
+import { captureMissing, framesDir, release } from './resume';
 import { expandSoundEvents } from './sound/compose';
 import { openRenderer, type MarketingStudioRenderer } from './renderer';
 import { measureComposition, type MeasureOptions } from './measure';
@@ -179,8 +179,11 @@ export async function renderFile(
       await checked(r, c, o);
       lap('measure', t);
       t = Date.now();
-      await encodeFromDisk(c, r, silent, draft,
-        framesOf(c, compositionFile, out, o, stage), o.transparent ?? null);
+      const frames = framesOf(c, compositionFile, out, o, stage);
+      try {
+        await encodeFromDisk(c, r, silent, draft, frames,
+          o.transparent ?? null);
+      } finally { release(frames); }
       lap('captureAndEncode', t);
     } finally {
       await r.close();

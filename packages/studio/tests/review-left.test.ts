@@ -8,7 +8,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { runBatch } from '../src/batch/run';
-import { captureMissing, codeFiles, framesDir } from '../src/resume';
+import {
+  captureMissing, codeFiles, framesDir, sweep,
+} from '../src/resume';
 import { limitsOf } from '../src/scenes/limits';
 import { openSession } from '../src/scenes/session';
 import { expandSoundEvents } from '../src/sound/compose';
@@ -113,5 +115,34 @@ describe('the frames of a changed render', () => {
   });
   it('are not reused after the studio code changes', () => {
     expect(codeFiles().some((f) => f.endsWith('renderer.ts'))).toBe(true);
+  });
+});
+
+describe('kept frames on a filling disk', () => {
+  const kept = (root: string, name: string, age: number, pid?: number) => {
+    const d = path.join(root, `studio-resume-${name}`);
+    fs.mkdirSync(d);
+    if (pid) fs.writeFileSync(path.join(d, '.pid'), String(pid));
+    const at = new Date(Date.now() - age * 60_000);
+    fs.utimesSync(d, at, at);
+    return d;
+  };
+  it('go oldest first until 10 GB are free, never one in use', () => {
+    const root = tmp('left-sweep-');
+    const used = kept(root, 'used', 90, process.pid);
+    const old = kept(root, 'old', 60, 999_999_999);
+    const mid = kept(root, 'mid', 30);
+    const young = kept(root, 'young', 1);
+    let free = 8e9;
+    sweep(root, () => {
+      free = fs.existsSync(old) ? 8e9 : 11e9;
+      return free;
+    });
+    expect([used, old, mid, young].map((d) => fs.existsSync(d)))
+      .toEqual([true, false, true, true]);
+    sweep(root, () => 1);
+    expect([used, mid, young].map((d) => fs.existsSync(d)))
+      .toEqual([true, false, false]);
+    fs.rmSync(root, { recursive: true, force: true });
   });
 });
