@@ -55,6 +55,7 @@ export function profileCheck(today: () => string):
         { mode: 0o600 });
       const r = await checkFile(file, p, { now: today() });
       const stale = r.stale ? [r.stale.message] : [];
+      for (const w of r.warnings ?? []) console.warn(w);
       const all = [...r.differences, ...stale];
       return all.length === 0 ? { ok: true }
         : { ok: false, differences: all };

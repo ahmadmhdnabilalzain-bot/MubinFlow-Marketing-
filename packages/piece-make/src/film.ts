@@ -72,6 +72,7 @@ async function settle(file: string, p: DeliveryProfile, log: Log) {
     + `${norm.afterLufs} LUFS, true peak ${norm.afterTruePeakDb} dB in `
     + `${norm.passes.length} pass(es)`);
   const ck = await checkFile(file, p);
+  for (const w of ck.warnings ?? []) log.add("limits", w);
   if (!ck.ok) throw new Error(`the profile ${p.id} refuses the file: `
     + ck.differences.join("; "));
 }

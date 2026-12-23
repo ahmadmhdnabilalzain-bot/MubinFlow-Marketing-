@@ -103,7 +103,7 @@ export const COMPOSITION = JSON.stringify({
 /** A shot: a small red box turning under one light, a second long. */
 export const SHOT = JSON.stringify({
   version: 1, name: "tiny", seed: 1,
-  canvas: { width: 90, height: 160, fps: 10, seconds: 1 },
+  canvas: { width: 90, height: 160, fps: 24, seconds: 1 },
   objects: [{ id: "box", count: 1, model: { kind: "box", size: [4, 4, 4] },
     position: [0, 2, 0], spinPerSecond: [0, 90, 0],
     physics: { mode: "none" },
