@@ -1,0 +1,6 @@
+.sty-about{margin:0;border-radius:16px;overflow:hidden;
+background:#f4f6f8;aspect-ratio:4/3;
+box-shadow:0 0 0 1px #5b6471,0 48px 80px -32px rgb(10 14 20/.64)}
+.sty-about picture{display:block;block-size:100%}
+.sty-about img{display:block;inline-size:100%;block-size:100%;
+object-fit:cover;object-position:50% 0}

@@ -109,6 +109,8 @@ export const RULES = [
   M('tools/live/web-b-reach/prove.mjs',
     'an Arabic phrase the proof reads on a page; never shown'),
   I('org/knowledge-pool.json', 'index of the pool files; no client sees it'),
+  M(['tools/own-demo-story.mjs', 'tools/lib/demo-capture.mjs'],
+    'words the story capture looks for on the product demo; never shown'),
   S('packages/site-runtime/scripts/', 'demo pages for our own checks'),
   // FIX-FOLLOWUPS-7: invented demo sites no client page reads (the
   // sample list is SAMPLE_FILES in tools/arabic-site-samples.test.mjs)
