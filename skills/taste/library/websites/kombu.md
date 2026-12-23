@@ -26,8 +26,9 @@ opened: two of the four, same layout. The blog link leads to a bare server
 ## 2. Arrival
 
 No loader, gate or start button. The strawberry screen is complete on the
-first frame; price and "add to cart" are usable at once. Left alone for
-7 s nothing moves: there is no idle loop.
+first frame; price and "add to cart" are usable at once. The home screen
+left alone stays still (7 s on the desktop walk, 7.6 s on the phone, 12 s
+in a later take): no idle loop on home. Inner pages do move (section 4).
 
 ## 3. Shot list
 
@@ -35,70 +36,79 @@ No camera; each screen is a flat composition. One wheel step = one flavour.
 
 Ch 1-4, home slider
 - Layout held: can left of centre-right, words left of it, one diagonal
-  band behind the can, white wedge with cut-out fruit on the right.
-- Still while at rest.
+  band behind the can, white wedge with cut-out fruit on the right; the next
+  band and the edge of the next can show at the right edge.
 
-Flavour change (strawberry to cherry 7.0-9.2 s; maple 15.2-17.0 s;
-raspberry 24.2-26.2 s), about 2 s
-- 0 to 0.4 s: a pale second band grows left of the first.
-- 0.4 to 1.0 s: the words fade to nothing.
-- 0.8 to 1.4 s: the bands bend into a wave as they travel left and their
-  colour blends from old to new (red through brick and olive to green); the
-  old can slides off left while the next slides in from the right.
-- 1.4 to 2.0 s: new name, text, price and buttons fade in; new fruit cuts
-  are in place. Eases out; holds perfectly still after.
+Flavour change, strawberry to cherry, 30 a second, about 2 s
+- 7.03-7.4 s: a pale second band grows in at the left.
+- 7.4-8.2 s: name, text, price and buttons fade out.
+- 7.1-9.0 s: the bands bend into waves as they travel left, and their colour
+  blends (red through orange-brown and olive to green).
+- 7.6-8.5 s: the old can slides left while the next comes from the right; the
+  fruit grid changes with them.
+- 8.4-8.9 s: the new name, text, price and buttons fade in. Ends flat at
+  about 9.0 s and holds perfectly still.
 
-To a flavour page ("discover", click at about 57 s)
-- 58.0-58.4 s: the whole screen slides up and away (about 0.4 s).
-- 58.4-59.2 s: blank off-white, header cart only.
-- 59.2-60.0 s: the flavour colour rises from below with can and name; three
-  other-flavour tiles slide in from the right one after another.
+To a flavour page ("discover", raspberry)
+- 58.05-58.55 s: the whole screen slides up and away (0.5 s).
+- 58.55-59.25 s: blank off-white with the logo and cart only (0.7 s).
+- 59.25-60.0 s: the flavour colour rises from below with can and name; the
+  three other-flavour tiles slide in from the right one after another.
 
 Flavour page scroll (63.3-66.5 s)
-- A panel with a wavy top edge rises over the can: heading, paragraph,
-  ingredients. Then very large white words "better taste · healthy
-  benefits", a repeating grid of the fruit, a photo of a hand holding the
-  can, a "01/04" counter, and the footer. Page ends at about 66.5 s.
+- A panel with a wavy top edge rises over the can: a short head, a
+  paragraph, ingredients. Then very large white words "better taste" and
+  "healthy benefits", a repeating grid of the fruit, a photo of a hand
+  holding the can, a large thin "01/04" with dots, and the footer. About
+  three screens (estimate).
 
 Back to start (105.4-108.5 s)
 - About 2 s of blank, then the strawberry can and band slide in from the
   right (0.4 s) and the words fade in.
 
-Shares (estimate): home slider four equal screens; flavour page about
-three screens.
-
 Inner pages, from the return visit:
 
-- About: handwritten "about", a claim in very large thin capitals, a striped
-  rule, two columns with a drop capital, a wide photograph of cans, "Choose
-  yours" with the four cans.
-- Products: a fruit column, "Four delightful flavours!", then four colour
-  tiles in two rows, each with price, "add to cart" and mixed case.
-- Cocktails: a large capital headline, a photograph, recipe cards in three
-  columns with handwritten names, "share your recipes" and a hashtag.
-- Retailers: address and distance search, a map, a "interested?" form. The
-  page asks the browser for the visitor's location (we did not answer).
-- Contact: text, email, social links, a form (name, email, subject, message;
-  nothing filled). Privacy: handwritten title and plain text.
+- About: the ground is near black (#241f21) with white type, the only dark
+  page. Handwritten "about", a claim in very large thin capitals, a moving
+  four-colour rule beside it, "A Fresh View on Kombucha" over two columns
+  with a drop capital, a wide photograph of cans and a glass with a script
+  line laid over its edge, "Choose yours" with the four cans.
+- Products: a fruit column left, "Four delightful flavours!", then four
+  colour tiles in two rows, each with price, "add to cart" and mixed case.
+- Cocktails: a large thin capital headline, photographs, eight recipes in
+  three columns with handwritten names, "share your best recipes" with a
+  hashtag.
+- Retailers: address or postcode field, distance list, search, a map, then
+  an "interested?" form (business, name, email, phone, message, send). The
+  browser asks for the visitor's location (we did not answer).
+- Contact: text, email, social links, then a form (name, email, subject,
+  message, send; nothing filled). Privacy: handwritten title, plain text.
 - Not-found (the site's own, under /en/): a tiled "404" pattern that changes
-  colour about every second, a white card, one button (in French on the
+  colour about once a second, a white card, one yellow button (French on the
   English page) and the four cans.
 
 ## 4. Models and scenes
 
-Flat photographs: four cans, fruit cut-outs, one hand photo. No 3D model
-files; two canvases. Nothing moves by itself.
+Flat photographs: four cans, fruit cut-outs, photos of cans and glasses, one
+hand. No 3D model files; two canvases. Home holds still. On Retailers,
+Contact, Privacy and Cocktails a band of the four colours runs down the left
+edge (and along the top at the start of the page) and waves without stop; the
+rules inside About and Contact move the same way. The 404 pattern changes
+colour on its own.
 
 ## 5. Materials, light, effects
 
-Studio product light on cans, soft shadow below. The only effect is the wavy
-distortion of bands and panel edges during changes.
+Studio product light on the cans, soft shadow below. The only effect is the
+wavy distortion of bands, rules and panel edges. No blur, glow, grain,
+depth or particles anywhere.
 
 ## 6. Colour and theme
 
-Ground #f0f0f0 and white. Bands: strawberry #ff5a58, cherry #a0d880,
-maple #f8ea3a, raspberry #de9ec8. Text near black. On a flavour page the
-whole screen takes the band colour. No light or dark switch.
+Read off frames: home ground #f0f0f0 and white; bands strawberry #fe5759,
+cherry #a0d780, maple #f8eb3c, raspberry #dc9dc7; a flavour page is wholly
+its band colour; About #241f21; menu list panel #e0e0e0; cart panel
+#eff5f5; footer white on light pages, near black on About. No light or dark
+switch.
 
 ## 7. Type
 
@@ -114,46 +124,49 @@ Fruit on a loose 2 by 4 grid in the white wedge.
 
 ## 9. Menu and moving about
 
-Two ways. The round badge top left opens a full-screen menu that slides down
-in 0.85 s (easing out): the list on grey at the left (products, cocktails,
-about, retailers, les dessous du like, contact, social links, language,
-newsletter field) and the four cans in four colour quarters. The badge
-closes it; the Escape key does not. The footer repeats the same list very
-large on every inner page, dark on About and light elsewhere.
+The round badge top left (its "menu" ring turning) opens a full-screen menu
+that slides down from the top: 4.80 to about 5.5 s (0.75 s, easing out). The
+list sits on grey at the left (products, cocktails, about, retailers, les
+dessous du like, contact, social links, en|fr, newsletter field) and the
+four cans stand in four colour quarters on the right. It closes upwards in
+about 0.7 s (13.3-14.0 s). On the phone it is one grey list, about 0.6 s
+(22.7-23.3 s), and the badge shows a cross. The footer repeats the list very
+large on every inner page.
 
 ## 10. Page changes
 
-See section 3: home to flavour about 2 s; back about 3 s.
+Home to a flavour page about 2 s and back about 3 s (section 3). Menu links
+go the same way: screen leaves, about 1 s of blank off-white, new page. The
+header (logo, cart) carries over.
 
 ## 11. Buttons, links, cursor
 
-| Control | At rest | Press or done |
+| Control | Rest | Hover or press |
 |---|---|---|
-| Add to cart (home) | solid flavour colour | dims, a label flashes, then |
-| | | outline within 0.3 s |
-| Discover | outlined grey box | page change, 2 s |
-| Mixed case | underlined bold text | not pressed |
-| Cart block | black, white icon | drawer from right, 0.2 s |
-| Flavour tile | solid colour with can | not pressed |
+| Add to cart | solid | label rolls out and in (0.1 s), then the |
+| (home) | flavour | fill drains upwards to an outline (0.17 s) |
+| Discover | outline | label rolls, about 0.2 s; click: page leaves |
+| Cart block | black | turns the flavour colour; click: panel in |
+| Footer link | plain | thin underline draws in; its colour changes |
+| Menu badge | ring | phone: a blue tap flash, then a cross |
+| Mixed case | bold | underlined at rest |
+| Flavour tile | solid | not yet tried |
 
-Hover looked at: no change seen in the frames at 10 a second. A plain
-system cursor.
-
-Footer links draw a thin pink underline under the pointer in about 0.07 s.
+A hand cursor on controls, otherwise the plain system cursor. Frames of the
+label roll: kombu-desktop.mp4 111.5-112.1 s.
 
 ## 12. Play
 
-Wheel or swipe changes flavour; "discover"; add to cart; open the cart. The
-drawer showed "we're getting your cart ready" with a turning blue arc for at
-least 10 s and never filled in our visit (115.3-125 s). Nothing was bought.
-
-The cart opens full screen with a spinner and "We're getting your cart
-ready". It never loaded in three tries (8 s and more). Only "Continue
-shopping" closes it; a click elsewhere does not.
+Wheel or swipe changes flavour; dots and arrows are drawn; "discover"; add to
+cart; open the cart. The cart is a pale panel sliding in from the right over
+the whole screen (about 0.35 s, 115.07-115.45 s) with a turning blue arc and
+"We're getting your cart ready". It never filled in four openings (10 to
+21 s each). "Continue shopping" closes it. Nothing was bought.
 
 ## 13. Pictures and film
 
-Cut-out fruit on white, can photos, one styled hand photo. No film.
+Cut-out fruit on white, can photos, a styled hand photo, a moody
+photograph of cans and a full glass on About, cocktail pictures. No film.
 
 ## 14. Sound
 
@@ -174,14 +187,16 @@ offer; checkout not reached (cart never loaded).
 
 ## 17. Phone
 
-Can centred under a counter, price, white "add to cart", mixed case link;
-logo with menu badge and a black cart triangle. A swipe changes flavour
-with the same band warp (phone 7.8-9.6 s, 1.8 s). A second swipe did not
-change it in our recording.
+Can centred under a "01/04" counter with the next cans peeping at the sides,
+price, white "add to cart", mixed case link; logo with menu badge and a black
+cart corner; band and ground fill the whole lower screen. A swipe changes
+flavour in about 1.7 s (7.8-9.5 s): the band bends and blends, cans slide,
+words fade out and in; no fruit cut-outs and no name or description are on
+the phone's screen. A second swipe did not change it in that take.
 
-Tablet (first screen only): menu badge and logo, a corner cart, one large
-can, price and buttons under it; no flavour name or description was on
-screen 8 s after load.
+Tablet (first screen only, from the frames): menu badge and logo, a corner
+cart, one large can, price and buttons under it; no flavour name or
+description 8 s after load.
 
 ## 18. Speed
 
