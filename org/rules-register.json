@@ -29531,6 +29531,24 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ao",
+   "source": {
+    "ledger": "5ao",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Into the Storm\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/site-study-pass.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

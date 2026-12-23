@@ -2099,3 +2099,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5an: "wrap up the current sub sessions all of them. i am gonna continue from
   my other account. and create a full deep handover for the next account to
   continue directly with what we are doing and all...
+- 5ao: Owner, asked whether "Into the Storm" (a rescue documentary, not a
+  climate site) stays among his reference websites: "Drop it from the list".
