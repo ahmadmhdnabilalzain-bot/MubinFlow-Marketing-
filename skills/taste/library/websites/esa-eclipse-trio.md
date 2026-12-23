@@ -18,20 +18,26 @@ Seen: home, classroom, trio. Not seen: the rest, and a not-found page.
 
 ## 2. Arrival
 
-A short film of a sunny sky with the sun at centre, then night: a black
-disc with a white corona and the words "Eclipse Trio" curved round it, a
-countdown and six links. Usable at once.
+About 6 s, nothing to press: plain navy (about 2 s), a film of a sunny
+cloudy sky, then the moon slides across the sun to a thin crescent while the
+sky turns navy. What is left is a black disc with a white corona, "Eclipse
+Trio" curved round it, a year in brackets that changes about every 2 s
+(2026, 2027, 2028), a countdown and six links. The eclipse itself is the
+loading animation.
 
 ## 3. Shot list
 
 1. Opening disc, held; the corona glows.
-2. A "historic trio" panel: a planet rim with cards you swipe.
-3. Each eclipse as a ring with a curved title, date inside, arrows to the
-   previous and next one.
-4. A round white map of events set into the navy page.
-5. An event calendar as rows with plus buttons.
-Scrolling is smooth with some lag; sections slide up, white sections with
-very large rounded corners over navy.
+2. A "historic eclipse" panel: a large disc with small plus points on an arc
+   round it, and a "learn more" button.
+3. Each eclipse as a ring with a curved title, date inside, type, visibility
+   and highlights at the sides, the previous and next date below.
+4. A round map of events with cluster pins, set across a white band and the
+   navy page; "use ctrl + scroll to zoom".
+5. An event calendar: rows with a plus; an open row shows a picture, a place,
+   "view event" and a red live tag.
+Scrolling is smooth; white sections with very large rounded corners slide up
+over navy.
 
 ## 4. Models and scenes
 
@@ -59,14 +65,17 @@ margins.
 
 ## 9. Menu and moving about
 
-Two-line button opens a full navy screen with big tracked rows and small
-side links, an eclipsed disc on the right edge. It slides away with a
-letter-scramble on leaving. Logo and "Home" fixed top left, language globe
-top right.
+A two-line button opens a full navy screen: six big tracked rows, small side
+links and an eclipsed disc on the right edge. Under the pointer the other
+rows dim, the row gains an arrow, and a picture of that page appears inside
+the disc (a path map, children with eclipse glasses). This is the best
+detail on the site. Logo and "Home" fixed top left, language globe top right.
 
 ## 10. Page changes
 
-A full fade to navy, then content builds; about half a second.
+To navy, then the new page: its heading decodes from random letters and
+figures (about 1 s) and a white rounded sheet with the main picture rises.
+About 2 to 3 s from press to a settled page.
 
 ## 11. Buttons, links, cursor
 
@@ -130,5 +139,13 @@ A cheaper version would be a government portal with tables.
 - A small client (a yearly fair): ring motif, three dates, map, calendar.
 - Recipe: CSS and SVG with one image; no 3D needed.
 
-Missing: eight pages, the simulator (if it exists), timed transitions,
-tablet, not-found.
+## Second look
+
+| Item | Result |
+| --- | --- |
+| Date | 2026-12-23 |
+| Frames read | desktop, sampled every 2 s, key moments at 2 to 5 a second |
+| Corrected | arrival, shot list, menu hover, page change |
+| Note | the first two minutes of the recording are the government portal |
+| Not rechecked | phone, type sizes, colour values, section 18 figures |
+| Unseen | eight pages, any simulator, sound by ear, tablet, not-found |
