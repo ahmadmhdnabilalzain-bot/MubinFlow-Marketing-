@@ -140,9 +140,12 @@ wide empty middle.
 
 ## 9. Menu and moving about
 - No desktop menu: logo, "the project", "share" stacked top left.
-- Panels close with a round cross; the donation scene has "Back".
-- Browse fleet: a column of white cards (photograph right, name left) slides in
-  from the right and scrolls with the wheel. Seven or more ships. Hovering a
+- Panels close with a round cross, which turns black under the pointer; the
+  sheet slides out to the right (about 0.6 s). The donation scene has "Back".
+- Browse fleet: the round button fills blue from the pointer; on the press,
+  white cards (photograph right, name left) slide in one by one from the right
+  (about 1 s) and scroll with the wheel in a loop. Nine ships seen. The pointer
+  becomes a blue disc with the emblem over the list. Hovering a
   card shifts it left about 30 px, widens it with region and two lines of text,
   and turns the globe to that ship while other names fade.
 - Phone: "=" top right opens "the project" with a foot bar ("Official site",
@@ -181,7 +184,9 @@ slider. Text on the entry screen can be selected by dragging, which looks like
 a fault.
 
 ## 12. Play
-- Drag the handle along the ring: changes impact view to fleet view.
+- Drag the handle along the ring: a dim panel follows from the left; let go
+  early and the handle springs back (about 0.6 s); taken to the end it changes
+  impact view to fleet view, and the camera moves in (about 1.4 s).
 - Drag the globe to turn it, wheel to zoom (fleet view).
 - Click a ship or a card for its history.
 - Donation slider with seven stops: 5, 10, 20, 50, 100, 500 dollars and "More".
@@ -273,13 +278,25 @@ figures, own photographs and donation routes. No scene here is to be copied.
 
 ## Second look
 
-23 December 2026, by a second reader, from the stored recordings. Corrected:
-point 2: the trident rule and the turning emblem of the arrival.
+23 December 2026, by a second reader, from the stored recordings. Corrected or
+added: point 2, the trident rule and the turning emblem of the arrival; points
+9, 11 and 12, the fleet list, the panel close and the handle drag.
 
-How it was looked at: all five recordings at one picture a second or slower;
-the arrival again at 10 a second. The sheets of ten a second of the whole walk
-were not read; hover and change timings stand on the first reader's word.
-Nothing else was found wrong.
+## Where this stands
 
-Unseen: as the first reader lists (play film, share, the next donation step,
-legal pages, the tablet beyond the entry).
+Sheets counted by hand (ten pictures a second, standing ones dropped to one a
+second).
+
+| Recording | Sheets made | Sheets opened |
+|---|---|---|
+| Return desktop (main walk) | 206 | 112, to about 4 min 51 s |
+| Return phone (phone walk) | 52 | 0 |
+| First desktop | 21 | 0 |
+| First phone | 1 | 0 |
+| Return tablet | 4 | 0 |
+
+The other four recordings, and the rest of the main walk, were read earlier at
+one picture a second or slower. Still open: main sheets 113 to 206 (donation
+scene and after), all 52 phone sheets, then one return visit for play film,
+share, the next donation step, legal pages and the tablet beyond the entry.
+Next step: open sheet 113 onwards. Not marked studied.

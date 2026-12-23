@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2804,
-   "bytes": 15049964
+   "bytes": 15051575
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42676,9 +42676,9 @@
       "hubtown.md": [
        "Hubtown",
        "drawn city map of its projects, and ordinary co...",
-       "cd4f508bf292ace6",
+       "6afcdf0d233c8333",
        "studies",
-       18555
+       18951
       ],
       "igloo-inc.md": [
        "Igloo Inc.",
@@ -42851,9 +42851,9 @@
       "rivian.md": [
        "Rivian",
        "says (not checked against the maker)",
-       "76b2767cf3ec0a63",
+       "c78e3159b756eaf9",
        "studies",
-       14496
+       14913
       ],
       "rspca-animal-futures.md": [
        "RSPCA, Animal Futures",
@@ -42879,9 +42879,9 @@
       "sea-shepherd-no-fishing-net.md": [
        "Sea Shepherd, no-fishing.net",
        "shows only the studio's home page, so the credi...",
-       "f124ff7dffba6a72",
+       "36e204078ef21522",
        "studies",
-       13565
+       14363
       ],
       "shaky.md": [
        "Shaky Lab",

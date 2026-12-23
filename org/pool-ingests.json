@@ -39978,6 +39978,120 @@
    "prefixChanged": [
     "website"
    ]
+  },
+  {
+   "file": "skills/taste/library/websites/sea-shepherd-no-fishing-net.md",
+   "sha": "36e204078ef21522",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 2,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/hubtown.md",
+   "sha": "6afcdf0d233c8333",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/rivian.md",
+   "sha": "c78e3159b756eaf9",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
   }
  ]
 }

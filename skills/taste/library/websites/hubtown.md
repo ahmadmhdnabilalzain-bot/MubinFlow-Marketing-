@@ -330,3 +330,11 @@ other recordings were read at one picture a second or slower.
 Unseen: phone size beyond the first two chapters and the map; sound button
 hover; login, terms, approvals, regulation, investor and FAQ pages; a click on
 a map block; swiping on the phone; download weight.
+
+## Where this stands
+
+Sheets opened of made: main desktop walk 127 of 127, phone walk 43 of 43. Still
+open: the points listed as unseen above, by one return visit (phone chapters
+three to six and the content pages, sound button hover, legal and login pages,
+a map block click, a swipe, download weight). Next step: that visit, then
+tools/site-study-pass.mjs before any mark. Not marked studied.

@@ -3629,9 +3629,9 @@
   ]},
   {"file":
    "hubtown.md",
-   "hash":"6fe7847599",
+   "hash":"6df093235a",
    "tags":[
-   "page","projects","button","panel","light","chapters","cube","opens"
+   "page","projects","button","panel","chapters","light","opens","cube"
   ],"sections":[
    [1,1,"Hubtown"],
    [20,2,"1. Page list"],
@@ -3655,7 +3655,8 @@
    [275,2,"19. The owner's words"],
    [284,2,"20. Why it feels expensive"],
    [294,2,"21. For our agents"],
-   [314,2,"Second look"]
+   [314,2,"Second look"],
+   [334,2,"Where this stands"]
   ]},
   {"file":
    "igloo-inc.md",
@@ -4183,9 +4184,9 @@
   ]},
   {"file":
    "rivian.md",
-   "hash":"c89f9f2a1c",
+   "hash":"acbb9192be",
    "tags":[
-   "pages","film","model","buttons","home","white","word","pills"
+   "pages","film","model","home","buttons","white","word","pills"
   ],"sections":[
    [1,1,"Rivian"],
    [17,2,"1. Page list"],
@@ -4209,7 +4210,8 @@
    [245,2,"19. The owner's words"],
    [253,2,"20. Why it feels expensive"],
    [262,2,"21. For our agents"],
-   [279,2,"Second look"]
+   [279,2,"Second look"],
+   [308,2,"Where this stands"]
   ]},
   {"file":
    "rspca-animal-futures.md",
@@ -4289,9 +4291,9 @@
   ]},
   {"file":
    "sea-shepherd-no-fishing-net.md",
-   "hash":"83a0b31f4d",
+   "hash":"20ba618189",
    "tags":[
-   "globe","ships","donation","fleet","white","button","film","panels"
+   "globe","donation","ships","fleet","panels","button","white","film"
   ],"sections":[
    [1,1,"Sea Shepherd, no-fishing.net"],
    [18,2,"1. Page list"],
@@ -4303,19 +4305,20 @@
    [122,2,"7. Type"],
    [133,2,"8. Layout"],
    [141,2,"9. Menu and moving about"],
-   [151,2,"10. Page changes"],
-   [163,2,"11. Buttons, links, cursor"],
-   [183,2,"12. Play"],
-   [193,2,"13. Pictures and film"],
-   [197,2,"14. Sound"],
-   [203,2,"15. Words"],
-   [214,2,"16. How it sells"],
-   [222,2,"17. Phone"],
-   [231,2,"18. Speed"],
-   [237,2,"19. The owner's words"],
-   [244,2,"20. Why it feels expensive"],
-   [254,2,"21. For our agents"],
-   [274,2,"Second look"]
+   [154,2,"10. Page changes"],
+   [166,2,"11. Buttons, links, cursor"],
+   [186,2,"12. Play"],
+   [198,2,"13. Pictures and film"],
+   [202,2,"14. Sound"],
+   [208,2,"15. Words"],
+   [219,2,"16. How it sells"],
+   [227,2,"17. Phone"],
+   [236,2,"18. Speed"],
+   [242,2,"19. The owner's words"],
+   [249,2,"20. Why it feels expensive"],
+   [259,2,"21. For our agents"],
+   [279,2,"Second look"],
+   [285,2,"Where this stands"]
   ]},
   {"file":
    "shaky.md",

@@ -304,3 +304,11 @@ walk and the tablet recording were read at one picture a second.
 
 Unseen: R1T, fleet, charging, gear shop, spaces, service, careers and
 investor pages; pressed states.
+
+## Where this stands
+
+Sheets opened of made: desktop 92 of 92 (teaser home 23, US home on 66, header
+3), phone 13 of 13. The 320 s return walk and the tablet recording were read at
+one picture a second only. Still open: one return visit (R1T, fleet, charging,
+gear shop, spaces, service, careers, investors, pressed states). Next step:
+that visit, then tools/site-study-pass.mjs before any mark. Not marked studied.
