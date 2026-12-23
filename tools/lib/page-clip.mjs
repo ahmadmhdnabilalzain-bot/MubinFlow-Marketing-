@@ -2,12 +2,14 @@
 // The page is opened in Chromium at 360, 390 and 1440 px, left to
 // right and right to left; every animation is finished first (a page
 // that slides its headline in is read at its resting place); then each
-// element that holds text must sit inside the window, and the page
-// must not scroll sideways. A fault names the width, the direction and
-// the words.
+// element that holds text must sit inside the window, be whole inside
+// its own boxes and be seen (site-build/pages/unseen.mjs), and the
+// page must not scroll sideways. A fault names the width, the direction
+// and the words.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { readText, textFaults } from './site-build/pages/unseen.mjs';
 
 export const WIDTHS = [360, 390, 1440];
 export const DIRS = ['ltr', 'rtl'];
@@ -53,6 +55,8 @@ export async function clipFaults(file, d = {}) {
         const m = await page.evaluate(measure);
         for (const c of m.out) faults.push(`${width} px ${dir}: text `
           + `"${c.text}" is clipped (${c.left} to ${c.right})`);
+        faults.push(...textFaults(await page.evaluate(readText),
+          `${width} px ${dir}`));
         if (m.scrolls) faults.push(`${width} px ${dir}: the page `
           + 'scrolls sideways');
         await page.close();
