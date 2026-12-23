@@ -263,7 +263,8 @@ A cheaper version would show a product grid with prices, a zoom and a fade.
   coloured glow and shadow layers on a paper ground with drifting shadow
   texture; a ragged noise mask for halo and reveal; a timed zoom into a
   blurred macro for the change; words that sharpen with the scroll;
-  scroll-driven steps built from the client's photographs, a design sketch and a few lines; sound behind a switch.
+  scroll-driven steps built from the client's photographs, a design sketch and
+  a few lines; sound behind a switch.
   The client supplies the hero photographs on a plain ground, a sketch or
   drawing, workshop shots and one line per piece.
 - A small client's site would use two or three products, a price or a
