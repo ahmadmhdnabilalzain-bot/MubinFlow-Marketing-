@@ -1260,9 +1260,11 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
+   "tools/site-study-pass.test.mjs",
+   "tools/lib/visit/pass.mjs",
    "docs/briefs/attachments/site-study-list.md"
   ],
-  "why": "the study check, the store and the second look are in work"
+  "why": "a mark set too early is refused; the second looks are in work"
  },
  {
   "id": "5ak",
