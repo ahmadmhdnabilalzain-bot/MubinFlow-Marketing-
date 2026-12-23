@@ -33,7 +33,12 @@ One campaign address. Visited:
 - Not-found: the shop's page ("Sorry, something went wrong", a red ribbon
   picture, a link home), seen at a wrong address. No campaign one seen.
 - Legal: cookie box and the shop footer only; not opened.
-- Not visited: the pages of Kertia, Tesselia, Olorra and the diamond.
+- The blue diamond opens "Kinko", a ring page, not a necklace (C, the
+  check-5 recording rec-20261223-185851): the ring on water light, the
+  drawing patches, one sentence, a close photo and a drawing sheet, then
+  two further rings, "Auralis" and "Specula", each with name, sentence,
+  photo and drawings. So the collection is not only necklaces.
+- Not visited: the pages of Kertia, Tesselia and Olorra.
 
 ## 2. Arrival
 
@@ -270,3 +275,16 @@ A cheaper version would show a product grid with prices, a zoom and a fade.
 - A small client's site would use two or three products, a price or a
   "book a visit" button on each page, and stay under 6 MB [judgment].
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Second look, check-5, 2026-12-23. Not finished; `studied` stays unset.
+
+- Sheets: main desktop walk 97 of 97, phone 24 of 24, second desktop
+  recording 24 at one a second. The return recording C (227 s, store) was
+  seen at one picture in four seconds only.
+- Corrected: page order and sister pieces, shot list, timings, page
+  changes, buttons, phone opening, words, pictures.
+- Still unseen: the three other Chapter I pages; a tablet walk of a page;
+  the menu's hover; the down arrow; C's foot of page was not reached.
+- Next step: C at ten a second, the missing pages, then the table.

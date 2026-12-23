@@ -75,7 +75,15 @@ Technology:
 - Factory film with a red-orange arc and a ring of fine tick marks; the
   arc goes on sweeping while the page is still (A 4:05 to 4:09):
   "Canopy Stress Test: 1,000+ Cycles" and "Watch video".
-- "Go Twice as Far with TrekDrive" cards, then the builder.
+- "Go Twice as Far with TrekDrive" cards.
+- "Quiet Comes Standard": soft rays of warm light, a thin line that draws
+  down through round nodes (sun, battery, appliance), the line and nodes
+  turning green, a small card beside each.
+- "The Engineered Ease of CampQuiet": heading left, a list of systems.
+- "All Systems, at your Fingertips": a film of the app in use, three
+  cards; "Where Form Meets Function" on the front hub with three photos.
+- "Meet the AE.1" in giant black type with the photo cards rising over
+  it, as on the home page; questions accordion; newsletter; footer.
 
 The page itself follows the hand: nothing was seen to snap or pin for
 more than one screen. Seconds depend on scroll speed; at our reading pace a
@@ -127,7 +135,10 @@ list (AE.1, Technology, Experience, Inquire Now) rises into place, small
 links under it (Company, Careers, Specs, Journal, Press and Media). The
 footer: two large stars, "Go Further", the same list, newsletter, further
 links with FAQ and Contact, social icons, legal. Phone: menu mark, AE.1,
-star, Inquire Now. No language switch.
+star, Inquire Now. No language switch. The phone menu (return visit) is one
+white sheet:
+the small links at the top, then three picture tiles; the large list was
+not on the first screen.
 
 ## 10. Page changes
 
@@ -148,6 +159,7 @@ from a rounded card to full width. Click to settled page: 1.2 to 1.9 s
 | Hotspot dot | pulsing red disc | red name label | opens a panel |
 | Add upgrade | pale, plus | dark green | |
 | Panel close | black disc, cross | red-orange | closes |
+| Watch video | dark pill | red-orange | not pressed |
 
 System cursor; a hand over the 360 view.
 
@@ -210,8 +222,9 @@ column.
 
 ## 18. Speed
 
-Our container: first paint 0.6 s, load 1.1 s; first load 16.9 MB
-desktop and 9.4 MB phone. Frame rate was not measured on the card.
+60 frames a second on the technology page at rest on an RTX 4090 (return
+visit). Our container: first paint 0.6 s, load 1.1 s; first load 16.9 MB
+desktop and 9.4 MB phone.
 
 ## 19. The owner's words
 
@@ -242,3 +255,18 @@ photographed states from the same camera, a frame sequence for turn
 and for any mechanical move, a mark as a mask for transitions, one
 accent, a price bar. A small client can do this with photographs, a
 two-state switch and pinned dots, and no 3D.
+
+## Where this stands
+
+Second look, check-5, 2026-12-23. Not finished; `studied` stays unset.
+
+- Sheets: main desktop walk 97 of 97, phone 8 of 8, return walk B and
+  tablet at one a second (all opened). Return recordings by check-5
+  (technology page, header and menu, phone menu): the first at one in
+  four seconds; the other two not opened beyond live stills.
+- Corrected: technology page below TrekDrive, looping films (not scroll),
+  menu, page changes, other page kinds, owner's words.
+- Still unseen: Careers, Press, legal pages; header and menu hover
+  timings; the phone menu scrolled to its foot.
+- Next step: open the two unread recordings at ten a second, close-ups of
+  hovers, then the "Second look" table.

@@ -333,3 +333,17 @@ and a fade, and put a buy button on every screen.
   parallax, keep prices and contact in one tap, and hold weight under 8 MB
   [judgment].
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Second look, check-5, 2026-12-23. Not finished; `studied` stays unset.
+
+- Sheets: main desktop walk 154 of 154, phone 26 of 26, second desktop
+  recording 34 sheets at one a second. Close-ups cut: hall push, a room
+  change, Explore and X (only the first sheet or three of each opened).
+- Corrected: loop timing, item page, page changes, buttons, type, phone
+  film room, how it sells.
+- Still unseen: item page on the phone; rooms on the tablet; "Watch the
+  film"; where the product cards lead; the down arrow's hover.
+- Next step: one return visit for those, the close-ups for every other
+  timed line, then the "Second look" table.

@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14716667
+   "files": 2770,
+   "bytes": 14775749
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 108,
-   "bytes": 418567
+   "files": 104,
+   "bytes": 369767
   },
   "logo-and-identity/taste": {
    "files": 144,
@@ -42431,16 +42431,16 @@
       "cartier-le-choeur-des-pierres.md": [
        "Cartier, Le Choeur des Pierres",
        "chapters; high-jewellery clients and press",
-       "0aefd041b0603866",
-       "taste",
-       10814
+       "10661ee7ce04f6e8",
+       "studies",
+       13935
       ],
       "cartier-watches-and-wonders.md": [
        "Cartier at Watches and Wonders",
        "novelties; buyers, collectors, press",
-       "0523fe2dc8f5cf71",
-       "taste",
-       13362
+       "53e220f572657782",
+       "studies",
+       17234
       ],
       "cat-labs.md": [
        "Cat Labs",
@@ -42593,7 +42593,7 @@
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
        "c42570e20611add8",
-       "taste",
+       "studies",
        15465
       ],
       "ironflow.md": [
@@ -42634,9 +42634,9 @@
       "lightship.md": [
        "Lightship",
        "(award pages, not checked against the maker)",
-       "2fc4ab4f97c559d4",
-       "taste",
-       9159
+       "9edf9171afb35e1a",
+       "studies",
+       12448
       ],
       "likuid-studio.md": [
        "Likuid Studio",
