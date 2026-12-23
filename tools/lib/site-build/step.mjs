@@ -16,6 +16,7 @@ import { targets } from './compose.mjs';
 import { urlOf } from './inputs.mjs';
 import { shoot } from './look.mjs';
 import { inBuild } from './swap.mjs';
+import { leaveOut } from './prune.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -134,7 +135,10 @@ export async function siteStep(ctx, concept, deps, gates) {
   // refused pages are set aside to troubleshoot, never left in `build`
   const r = await inBuild(out, ctx.order, async (dir, keep) => {
     const built = await buildInto(dir, ctx, concept, deps, gates, brand);
-    if (built.ok) keep();
+    if (built.ok) {
+      built.leftOut = leaveOut(dir);
+      keep();
+    }
     return built;
   });
   if (!r.ok) {
@@ -180,6 +184,7 @@ async function filed(ctx, deps, gates, { r, out, concept, started, brand }) {
     seoGeo: seoOf(r.ctx, brand),
     pages: files, fallbacks: r.fallbacks,
     ...(r.look ? { designPass: r.look } : {}),
+    ...(r.leftOut?.length ? { leftOut: r.leftOut } : {}),
     ...(r.englishOnArabic?.length ? { englishOnArabic:
       r.englishOnArabic } : {}),
     files: files.map((f) => path.relative(process.cwd(), path.join(out, f))),

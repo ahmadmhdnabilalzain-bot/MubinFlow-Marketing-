@@ -27,3 +27,15 @@ No paid call, nothing sent, nothing under jobs/ changed.
    900 generated headlines of 40 to 60 letters at 1440x900 in DejaVu
    Sans Bold: 242 took five lines with the earlier rule, 9 with this
    one, the same 9 as in Inter.
+
+Unused pictures (run on a stand-in build and on a temporary copy of the
+filed pages of our own site):
+   stand-in: left out 110 files; 7330849 -> 1753497 bytes
+   stand-in: pages 11, requests that failed 0, broken-links gate 0
+   copy of our filed site: left out 238 files; 39625743 -> 8657094
+   bytes, assets/website-visuals-card-s-3.png among them
+   copy of our filed site: pages 15, requests that failed 0,
+   broken-links gate 0
+
+Phone button: held to two lines at 360 and 390 px, English and Arabic,
+in the shipped faces and in DejaVu Sans Bold (test run: 10 passed).

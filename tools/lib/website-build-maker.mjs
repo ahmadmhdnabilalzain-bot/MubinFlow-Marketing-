@@ -46,6 +46,7 @@ import { hasSiteDocs } from './site-build/inputs.mjs';
 import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
 import { inBuild } from './site-build/swap.mjs';
+import { leaveOut } from './site-build/prune.mjs';
 import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 
@@ -382,6 +383,7 @@ export function buildMaker(deps = {}) {
       return { ok: false, code: 'failed', message: 'website-build: the '
         + `final site is not kept: ${last.join('; ')}` };
     }
+    const leftOut = leaveOut(out);
     keep();
     const doc = await buildDoc(ctx, final, deps);
     return { ...(doc ? { doc } : {}),
@@ -391,6 +393,7 @@ export function buildMaker(deps = {}) {
       buildDir: path.relative(path.dirname(ctx.file), final),
       ...(made.spec ? { origin: made.spec.origin } : {}),
       ...(hero ? { hero } : {}),
+      ...(leftOut.length ? { leftOut } : {}),
       layer: layer ? { files: layer.files, pages: layer.pages.length,
         renamed: layer.renamed.length } : { skipped: made.why },
       ...(ex ? { exports: (built?.baked ?? []).flatMap((b) =>

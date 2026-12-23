@@ -18,6 +18,7 @@ import { faqPresent } from './lib/seo-geo-g-more.mjs';
 import { pageRecord } from './lib/seo-geo-site.mjs';
 import { headTags } from './lib/site-layer.mjs';
 import { renamed } from './lib/site-layer-apply.mjs';
+import { pruneUnused } from './lib/site-build/prune.mjs';
 import { prepareStories, storyFaults }
   from './lib/site-build/story/file.mjs';
 import { createRequire } from 'node:module';
@@ -196,3 +197,22 @@ test('a built product page passes the FAQ gate, not only fails it', () => {
   assert.deepEqual(faqPresent(read(faq)), []);
   assert.equal(faqPresent(read('<p>No questions.</p>')).length, 1);
 });
+
+test('a build holds only the pictures it names, and says which it left',
+  () => {
+    const dir = tmp();
+    fs.mkdirSync(path.join(dir, 'assets'));
+    const put = (f, text = 'x') => fs.writeFileSync(path.join(dir, f), text);
+    put('index.html', '<img src="/assets/a%20b.png" srcset="assets/a.webp">'
+      + '<link rel="stylesheet" href="assets/s.css">');
+    put('assets/s.css', 'p{background:url(deep.png)}');
+    for (const f of ['a b.png', 'a.webp', 'deep.png', 'data.png', 'card.png']) {
+      put(`assets/${f}`);
+    }
+    // data.png is not named by "a.webp" or by any longer name
+    put('en.html', '<img src="assets/bigcard.png">');
+    assert.deepEqual(pruneUnused(dir).sort(),
+      ['assets/card.png', 'assets/data.png']);
+    assert.deepEqual(fs.readdirSync(path.join(dir, 'assets')).sort(),
+      ['a b.png', 'a.webp', 'deep.png', 's.css']);
+  });
