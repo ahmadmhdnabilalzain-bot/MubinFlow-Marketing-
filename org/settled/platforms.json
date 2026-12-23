@@ -568,7 +568,7 @@
     "Meta Reels and Stories. Organic Reels: same, as our own margin."],
    "authority": [
     "https://www.facebook.com/business/ads-guide/update/video/",
-    "instagram-reels (as filed 2026-12-14; not re-read today)"],
+    "instagram-reels"],
    "date": "2026-12-23",
    "places": [
     {
@@ -607,4 +607,68 @@
      "says": "IG 2,200; 125 show", "becomes": "keeps"},
     {
      "at": "skills/platform-specs/organic/x.md:11", "says": "280",
-     "becomes": "keeps"}]}]}
+     "becomes": "keeps"}]},
+  {
+   "id": "meta-reels-ad",
+   "question": "What does an Instagram Reels ad take?",
+   "answer": [
+    "Up to 15 minutes, 4 GB, primary text 44, safe zone 14/35/6. The",
+    "page recommends 1440 x 2560; our films stay 1080 x 1920 (owner",
+    "5ay)."],
+   "condition": ["Reels ads. Feed ads: primary text 50 to 150, headline 27."],
+   "authority": [
+    "https://www.facebook.com/business/ads-guide/update/video/",
+    "instagram-reels"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/ads/meta-ads.md:76",
+     "says": "primary text 44", "becomes": "keeps"},
+    {
+     "at": "skills/platform-specs/ads/meta-ads.md:20",
+     "says": "recommends 1440 x 2560", "becomes": "we make 1080"},
+    {
+     "at": "packages/delivery-profiles/src/copy-data.ts:61",
+     "says": "primary text 150, cut near 125",
+     "becomes": "add: Reels 44"}]},
+  {
+   "id": "tiktok-ad-video",
+   "question": "How long and large may a TikTok ad video be?",
+   "answer": [
+    "Non-Spark: up to 10 minutes, 500 MB, 540 x 960 or more, no",
+    "hashtags or @ in the ad caption. Spark Ads: no length limit",
+    "stated."],
+   "condition": ["Spark and non-Spark differ."],
+   "authority": [
+    "https://ads.tiktok.com/resources/help/article/",
+    "tiktok-auction-in-feed-ads"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/ads/tiktok-snap-ads.md:28",
+     "says": "10 min, 500 MB", "becomes": "keeps"},
+    {
+     "at": "skills/platform-specs/quick-reference.md:58",
+     "says": "500 MB, 10 min", "becomes": "keeps"}]},
+  {
+   "id": "pin-title-fold",
+   "question": "How much of a Pin title shows?",
+   "answer": [
+    "Up to 100 characters; only the first 20 to 25 may show, and 30 for",
+    "Arabic. Put the point in the first 20."],
+   "condition": ["Pinterest ad spec page."],
+   "authority": [
+    "https://help.pinterest.com/en/business/article/",
+    "pinterest-product-specs"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "packages/delivery-profiles/src/copy-data.ts:116",
+     "says": "recommendedMax 40", "becomes": "25"},
+    {
+     "at": "skills/platform-specs/quick-reference.md:45",
+     "says": "first 40 show; 30 Arabic",
+     "becomes": "20 to 25; 30 Arabic"},
+    {
+     "at": "skills/platform-specs/organic/pinterest-threads.md:13",
+     "says": "first 40 may show", "becomes": "20 to 25"}]}]}
