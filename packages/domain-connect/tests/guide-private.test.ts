@@ -93,16 +93,19 @@ describe("a guide uses only masked files", () => {
   it("every picture in a rendered guide is a masked file", () => {
     const known = new Set(Object.values(man).flatMap((m) =>
       Object.values(m.files)));
+    let seen = 0;
     for (const g of MARKETING_GUIDES) {
       const r = marketingSetupGuide(g.id, "client-site.ae", RECS, "en",
         { pictures: maskedPictures() });
       const uris = [...(r.ok ? r.html : "").matchAll(
         /src="data:image\/png;base64,([^"]+)"/g)];
+      seen += uris.length;
       for (const u of uris) {
         expect(known.has(sha(Buffer.from(u[1] as string, "base64")))).toBe(
           true);
       }
     }
+    expect(seen).toBeGreaterThan(0);
   });
   it("a file that is not the manifest's is refused", () => {
     const dir = mkdtempSync(join(tmpdir(), "masked-"));
