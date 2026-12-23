@@ -152,6 +152,8 @@ export function marketingMountCursorDef(stage: HTMLElement,
     get frames() { return state.frames; },
     update(next) {
       s = marketingCursorNormalise(schema, next);
+      // Given up for good: nothing is put back on the page.
+      if (hidden || stopped) return;
       inst.dispose?.(); inst = make(); wake();
     },
     stop() {

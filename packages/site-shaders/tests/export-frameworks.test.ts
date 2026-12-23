@@ -17,20 +17,22 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
  * poster and atlas, joined by a NUL (see the report for how). The pins
  * of 17 presets moved in follow-ups 3B: every smoothstep with reversed
  * edges was rewritten as 1.-smoothstep(e1,e0,x), same picture (mean
- * pixel difference under 0.0001 of 255), new text. */
+ * pixel difference under 0.0001 of 255), new text. All moved again with the
+ * line by line audit: the snippet stays still once it has gone back to
+ * its still, and lets its WebGL context go. */
 const HTML_BEFORE: Record<string, string> = {
-  grain: "e8717a4c92d23531", mesh: "8eced50f4108ba8e",
-  noise: "fcd65f3ba3b4a4ad", orb: "d156e26ca6670003",
-  blob: "56e8e43f5c1cc549", glass: "bb3a54944b37b5fd",
-  gallery: "e0487751ff7d9ee6", tunnel: "dc62344575a11a14",
-  chroma: "6d7fc426d16bcc05", film: "f235742229480572",
-  tilt: "efe18e9e9f6e038f", beams: "1157b7ef207fbda0",
-  marquee: "33b5ea88c63e2270", wobble: "28954fa2a2cae15d",
-  carousel: "fa879920dca02fdb",
+  grain: "a3079750ea0f9b2b", mesh: "db99621d4fa2aef7",
+  noise: "8122769da9ce1c86", orb: "c82a6e2b8b1e7363",
+  blob: "7c84d4e3de57c974", glass: "435687682ccb52fa",
+  gallery: "a94205e8a0be4b94", tunnel: "c3d8d708fa48514f",
+  chroma: "1deff3cc3425ad15", film: "059cff69a54e81f2",
+  tilt: "edc7202a5b032545", beams: "d7443375d7c63bc7",
+  marquee: "c62365d142520680", wobble: "97f935bc5f5137e3",
+  carousel: "8485f5f6f93a3d3a",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "c93d6d2f6f0b242c", sculpt: "0c4a69322b3bb0f4",
-  glow: "fbefca74ab6a7381", star: "aed8baebefb6dfc1",
+  helix: "fe3aa791ffa24992", sculpt: "406583d6c01ba3d7",
+  glow: "c8a9e78a0a55eb71", star: "e12510334c166af7",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });

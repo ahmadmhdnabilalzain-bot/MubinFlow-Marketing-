@@ -3,7 +3,7 @@
 import { choose, cssGradient, readHints, type Choice, type Hints }
   from "./fallback";
 import { FrameBudget, type BudgetOptions } from "./budget";
-import { makeDrawer } from "./gl";
+import { makeDrawer, type Drawer } from "./gl";
 import { buildPreset, type PresetName } from "./presets";
 
 export type MountOptions = {
@@ -42,28 +42,39 @@ export function mount(el: HTMLElement, o: MountOptions,
 
 function loop(el: HTMLElement, canvas: HTMLCanvasElement,
   gl: WebGLRenderingContext, o: MountOptions): () => void {
-  const drawer = makeDrawer(gl, buildPreset(o.preset, o.colours));
+  const lose = (): void =>
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  let drawer: Drawer;
+  try {
+    drawer = makeDrawer(gl, buildPreset(o.preset, o.colours));
+  } catch {
+    canvas.remove(); lose(); still(el, o);
+    return () => undefined;
+  }
   if (o.atlas) {
     const img = new Image();
     img.onload = (): void => drawer.setAtlas(img);
     img.src = o.atlas;
   }
   const budget = new FrameBudget(o.budget);
-  let raf = 0;
+  let raf = 0, dead = false;
   const tick = (ms: number): void => {
     canvas.width = el.clientWidth; canvas.height = el.clientHeight;
     drawer.draw(ms / 1000);
     if (budget.frame(ms) === "tripped") { give(); return; }
     if (budget.state === "running") raf = requestAnimationFrame(tick);
   };
-  const give = (): void => { canvas.remove(); still(el, o); };
+  const end = (): void => {
+    dead = true; cancelAnimationFrame(raf); canvas.remove(); lose();
+    document.removeEventListener("visibilitychange", vis);
+  };
+  const give = (): void => { end(); still(el, o); };
   const vis = (): void => {
     budget.setHidden(document.hidden);
-    if (!document.hidden) raf = requestAnimationFrame(tick);
-    else cancelAnimationFrame(raf);
+    cancelAnimationFrame(raf);
+    if (!document.hidden && !dead) raf = requestAnimationFrame(tick);
   };
   document.addEventListener("visibilitychange", vis);
   vis();
-  return () => { cancelAnimationFrame(raf);
-    document.removeEventListener("visibilitychange", vis); };
+  return end;
 }
