@@ -156,6 +156,9 @@ export const MarketingAction = z.strictObject({
   awaitingSince: Timestamp.optional(),
   /** When the client was first shown it in their queue. */
   shownAt: Timestamp.optional(),
+  /** The earliest time silence may release it, as the client was told
+   * on their screen; "never" while they were told it will not. */
+  silenceUntil: z.union([Timestamp, z.literal("never")]).optional(),
   /** The latest time it may still be carried out; after it a held
    * action expires. Not before the due time. */
   notAfter: Timestamp.optional(),

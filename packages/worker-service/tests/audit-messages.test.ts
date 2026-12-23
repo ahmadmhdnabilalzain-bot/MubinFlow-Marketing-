@@ -57,7 +57,10 @@ describe("a later preview of a search change set", () => {
   it("has its own reminder and silence notice", async () => {
     const keys: string[] = [];
     const port = { tell: async (_o: unknown, k: string) => {
-      if (!keys.includes(k)) keys.push(k); } };
+      if (!keys.includes(k)) keys.push(k); },
+    // the sender stands in: what was queued has gone
+    heard: async (_o: unknown, _k: string, shownAt: string) =>
+      ({ window: 48, since: shownAt }) };
     const o = (revised: number) => ({ id: "S1", done: ["preview"],
       shownAt: "2026-12-20T08:00:00Z", stage: "final", reminded: false,
       revised }) as never;

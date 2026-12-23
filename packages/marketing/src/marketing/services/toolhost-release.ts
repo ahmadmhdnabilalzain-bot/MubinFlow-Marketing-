@@ -133,7 +133,7 @@ async function store(env: MarketingToolEnv, i: Input) {
     const now = await ports.clock.now();
     let a = actionOf(env, i, p.built, d, id,
       now.ok ? Date.parse(now.instant) : 0);
-    if (policy.kind === "person") {
+    if (policy.kind === "hold") {
       // held for the person its class names; where none may be asked,
       // it cannot go
       const basis = heldBasis(i.action);

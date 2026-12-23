@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MARKETING_SAMPLES, MARKETING_TEMPLATES, marketingTemplateExport,
   marketingTemplateRender } from "../src";
+import { formData } from "./forms-kit";
 
 const LABEL = /Sample text, not a real review|وليس رأي عميل حقيقي/;
 const figures = (html: string) =>
@@ -46,6 +47,15 @@ describe("a sample testimonial", () => {
         role: "Manager" }] } });
     expect(r.body).not.toMatch(LABEL);
     expect(r.body).not.toContain('data-sample="testimonial"');
+  });
+
+  it.each(["en", "ar"])("never reaches a published page (%s)", (lang) => {
+    for (const t of quoting) {
+      const r = marketingTemplateRender(t.id, { site: formData(),
+        settings: { lang } });
+      expect(figures(r.body), t.id).toEqual([]);
+      expect(r.body, t.id).not.toMatch(LABEL);
+    }
   });
 
   it("says so beside a sample rating as well", () => {

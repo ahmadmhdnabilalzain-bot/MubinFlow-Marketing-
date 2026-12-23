@@ -6,6 +6,9 @@ import { ExternalLink } from "lucide-react";
 import { Card, CardHeader, Field, Input, Status } from "../app";
 import { launchWords } from "./launch-words";
 import { Submit } from "./submit";
+import {
+  HOST_NAMES, HostOutcome, hostSay, OtherHostAccess, type OtherHost,
+} from "./host-other";
 import { isLocale } from "../../i18n/config";
 import { outcomeToShow } from "../../lib/access-outcome";
 import { dateTime } from "../../lib/format";
@@ -97,23 +100,74 @@ async function Held({ job, at, account }: { job: string; at: string;
         {say("removeConfirm")}</Submit></form></details></>;
 }
 
-export async function HostAccess({ job, access, owner, outcome, rights,
-  typed }: { job: string; access: LaunchView["access"]; owner: boolean;
-  outcome?: string | undefined; rights?: string | undefined;
-  typed?: Typed | undefined }) {
-  const { say, has } = await launchWords("access");
+type Props = { job: string; access: LaunchView["access"];
+  owner: boolean; outcome?: string | undefined;
+  rights?: string | undefined; typed?: Typed | undefined };
+
+type Choice = keyof typeof HOST_NAMES;
+
+/** Which host the card shows: the one just chosen or refused, else the
+ * one whose key we hold, else the one the client named. */
+export function choiceOf(picked: string | undefined,
+  kept: string | null, named: string): Choice {
+  const known = (v: string | null | undefined): v is Choice =>
+    !!v && Object.hasOwn(HOST_NAMES, v);
+  if (known(picked)) return picked;
+  if (known(kept)) return kept;
+  return named === "cloudflare" ? "cloudflare" : "cpanel";
+}
+
+async function Chooser({ job, on }: { job: string; on: Choice }) {
+  const say = await hostSay();
+  return <nav data-testid="host-choice" aria-label={say("choose")}
+    className="mb-4"><p className="app-t-label m-0" dir="auto">
+      {say("choose")}</p>
+    <ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0" dir="ltr">
+      {Object.entries(HOST_NAMES).map(([k, name]) => <li key={k}>
+        <a href={`/client/job/${encodeURIComponent(job)}?on=${k}`
+          + "#host-access"} aria-current={k === on ? "true" : undefined}
+          className={"app-focus app-t-label flex min-h-11 items-center "
+            + "rounded-app-control border px-4 " + (k === on
+            ? "border-2 font-semibold underline" : "")}>{name}</a></li>)}
+    </ul>
+    <p className="app-t-small mt-2" dir="auto">{say("notOffered")}</p></nav>;
+}
+
+async function Cloudflare({ job, access, held, outcome, rights, typed }:
+  Props & { held: boolean }) {
+  const { say } = await launchWords("access");
   const raw = await getLocale();
   const shown = outcomeToShow(outcome, access);
+  return <>{shown ? <Outcome code={shown} rights={rights ?? ""} /> : null}
+    {held && access ? <Held job={job} at={access.at}
+      account={typed?.accountId} />
+      : <>{access && !access.held ? <p data-testid="access-removed"
+        className="app-t-body mb-3">{say("removedOn", { date: dateTime(
+          isLocale(raw) ? raw : "en", access.at) })}</p> : null}
+        <Guide /><KeyForm job={job} account={typed?.accountId} /></>}</>;
+}
+
+export async function HostAccess(p: Props & { named: string;
+  picked?: string | undefined; kept: string | null;
+  liveAt?: string | undefined }) {
+  const { say } = await launchWords("access");
+  const words = await hostSay();
+  const on = choiceOf(p.picked, p.access?.held ? p.kept : null, p.named);
+  const held = Boolean(p.access?.held) && p.kept === on;
+  const cf = on === "cloudflare";
+  const shown = outcomeToShow(p.outcome, p.access);
   return <Card data-testid="host-access" id="host-access">
-    <CardHeader level={2} title={say("title")} hint={say("lead")} />
-    {shown ? <Outcome code={shown} rights={rights ?? ""} /> : null}
-    {!owner ? <p className="app-t-body">{access?.held ? say("held")
-      : say("ownerOnly")}</p>
-      : access?.held ? <Held job={job} at={access.at}
-        account={typed?.accountId} />
-        : <>{access ? <p data-testid="access-removed"
-          className="app-t-body mb-3">{say("removedOn", { date: dateTime(
-            isLocale(raw) ? raw : "en", access.at) })}</p> : null}
-          <Guide /><KeyForm job={job} account={typed?.accountId} /></>}
+    <div dir="auto"><CardHeader level={2}
+      title={cf ? say("title") : words("title")}
+      hint={cf ? say("lead") : words("lead")} /></div>
+    {p.liveAt ? <p data-testid="site-live" dir="auto" className={
+      "app-t-body mb-4"}>{words("live", { host: p.liveAt })}</p> : null}
+    {!p.owner ? <p className="app-t-body" dir="auto">{p.access?.held
+      ? say("held") : words("ownerOnly")}</p> : <>
+      <Chooser job={p.job} on={on} />
+      {cf ? <Cloudflare {...p} held={held} /> : <>
+        {shown ? <HostOutcome code={shown} /> : null}
+        <OtherHostAccess job={p.job} host={on as OtherHost} held={held}
+          typed={p.typed} /></>}</>}
   </Card>;
 }

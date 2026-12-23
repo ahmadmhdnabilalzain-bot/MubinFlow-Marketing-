@@ -7,6 +7,7 @@
 import { PAUSE_LOOK, paintPause }
   from "@src/site-shaders/src/pause-icon";
 import { langOf } from "./lang";
+import { follow } from "./pause-place";
 
 export type Words = Record<string, { en: string; ar: string }>;
 
@@ -113,22 +114,24 @@ const HELD = "html[data-mf-paused] *:not(.mf-flap *),"
   + "html[data-mf-paused] *:not(.mf-flap *)::after"
   + "{animation-play-state:paused!important}";
 
-// in the moving block's own corner, with room made under its words; over
-// the page only when what moves is the page itself
+// by the moving block on screen (pause-place.ts), with room made under
+// each block's words; in the screen's corner when the page itself moves
 // (said twice over: a block's own rule for its buttons must not win)
 const ONE = "button[data-mf-pause][data-mf-pause]";
-const CSS = `${ONE}{${PAUSE_LOOK}position:absolute;`
-  + "inset-block-end:8px;inset-inline-end:8px;z-index:2147483000}"
-  + `${ONE}[data-mf-pause=fixed]{position:fixed;inset-block-end:16px;`
-  + "inset-inline-end:16px}"
+const CSS = `${ONE}{${PAUSE_LOOK}position:fixed;z-index:2147483000}`
+  + `${ONE}[data-mf-pause=fixed]{inset-block-end:16px;`
+  + "min-block-size:44px;inset-inline-end:16px}"
   + "[data-mf-pause-room]{padding-block-end:60px!important}";
+let unfollow = (): void => {};
 
 /** The one control for a page; null when nothing on it moves. */
 export function pauseControl(moving: boolean, words: Words,
   hosts: HTMLElement[] = []): HTMLButtonElement | null {
   document.querySelector("[data-mf-pause]")?.remove();
-  document.querySelector("[data-mf-pause-room]")
-    ?.removeAttribute("data-mf-pause-room");
+  unfollow();
+  unfollow = () => {};
+  document.querySelectorAll("[data-mf-pause-room]")
+    .forEach((h) => h.removeAttribute("data-mf-pause-room"));
   if (!moving) return null;
   // a block that had its own button gives it up: one control a page
   document.querySelectorAll("[data-mf-own-pause] > button")
@@ -137,10 +140,10 @@ export function pauseControl(moving: boolean, words: Words,
   const lang = langOf(document.documentElement);
   const say = ["pause", "play"].map((k) => words[k]?.[lang]
     ?? (k === "play" ? "Play" : "Pause"));
-  const host = pageMoves() ? undefined : movers(hosts)[0];
+  const own = pageMoves() ? [] : movers(hosts);
   const b = document.createElement("button");
   b.type = "button";
-  b.setAttribute("data-mf-pause", host ? "" : "fixed");
+  b.setAttribute("data-mf-pause", own.length ? "" : "fixed");
   paintPause(b, paused, say);
   b.addEventListener("click", () => {
     hold(!paused); paintPause(b, paused, say);
@@ -151,7 +154,10 @@ export function pauseControl(moving: boolean, words: Words,
     s.textContent = CSS + HELD;
     document.head.append(s);
   }
-  host?.setAttribute("data-mf-pause-room", "");
-  (host ?? document.body).append(b);
+  // a drawing measures its block, so a block with one keeps its size
+  own.filter((h) => !h.querySelector("canvas"))
+    .forEach((h) => h.setAttribute("data-mf-pause-room", ""));
+  document.body.append(b);
+  if (own.length) unfollow = follow(b, own);
   return b;
 }

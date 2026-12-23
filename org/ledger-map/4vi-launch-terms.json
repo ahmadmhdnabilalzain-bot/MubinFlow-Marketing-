@@ -1200,5 +1200,41 @@
    "tools/app-look-carried.test.mjs"
   ],
   "why": "the order holds his pick; the screens are still to be made"
+ },
+ {
+  "id": "5ad",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/library-door.test.mjs"
+  ],
+  "why": "a design with no record of all four steps fails the check"
+ },
+ {
+  "id": "5ae",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "dates moved on his word; the check still names each open rule"
+ },
+ {
+  "id": "5af",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/sector-bar.json"
+  ],
+  "why": "the list is filed; study, guides, 3D scene step and gate are open"
+ },
+ {
+  "id": "5ag",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/sector-bar.json"
+  ],
+  "why": "visits, study, binding and the accepted proof are open"
  }
 ]

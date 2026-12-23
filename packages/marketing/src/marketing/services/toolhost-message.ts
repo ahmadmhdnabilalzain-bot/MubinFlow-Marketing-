@@ -95,14 +95,14 @@ export async function marketingCarrySend(env: MarketingToolEnv,
   if (policy.kind === "barred") {
     return marketingToolNo("action-refused", `policy: ${policy.why}`);
   }
-  return gated(env, i, ruled?.waits ?? (policy.kind === "person"
+  return gated(env, i, ruled?.waits ?? (policy.kind === "hold"
     ? { person: "client", why: `policy: ${policy.why}` } : undefined));
 }
 
 /** The policy gate over the words and subject this send carries. */
 async function sendPolicy(env: MarketingToolEnv, i: Input) {
   const day = await env.ports.clock.localDate();
-  if (!day.ok) return { kind: "person" as const, why: "no date" };
+  if (!day.ok) return { kind: "hold" as const, why: "no date" };
   return marketingPolicyDoor(env.ports.store, i.client,
     marketingWordsOf([i.subject, i.body]), day.date);
 }

@@ -78,6 +78,9 @@ export type GoLiveInput = {
   formKey?: string;
   /** Where the live check finds the built files (LEDGER 4lo). */
   build?: BuildFolder;
+  /** Reads the new version back on the live address; a fault named
+   * here puts the old one back, as a failed smoke test does. */
+  readBack?: () => Promise<string[]>;
   watch?: { minutes: number; everyMinutes: number;
     sleep: (ms: number) => Promise<void> };
 };
@@ -173,7 +176,7 @@ export async function goLive(
     const bad = [...await smokeTest(o.http, i.smoke),
       // the live address must reach the same handler
       ...await formServerFaults(o.http, i.smoke.base, forms, i.formKey),
-      ...await watchLive(i, o.http)];
+      ...await watchLive(i, o.http), ...await i.readBack?.() ?? []];
     if (bad.length) return putBack(a, i, d, bad);
     if (i.build) writeBuild(i.build, i.files);
     return { url: d.url, deployId: d.id,

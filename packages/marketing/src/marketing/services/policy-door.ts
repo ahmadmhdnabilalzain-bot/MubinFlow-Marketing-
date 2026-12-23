@@ -1,13 +1,13 @@
 // The sector and platform gate at the doors where words leave for the
 // public (LEDGER 4kg): a banned sector is refused; anything the gate
-// holds or wants read waits for a person, because unread counts as not
+// holds or wants read waits for the client, as unread counts as not
 // shown. A pass is "within the rules we hold", never "legal".
 import { MARKETING_ACTION_CLASSES } from "@payroll/contract";
 import { marketingPreflightPolicy } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 
 export type MarketingPolicyVerdict = { kind: "pass" }
-  | { kind: "barred" | "person"; why: string;
+  | { kind: "barred" | "hold"; why: string;
     /** The gate could not run: nobody's approval stands in for it. */
     unread?: true };
 
@@ -34,17 +34,17 @@ export async function marketingPolicyDoor(
   today: string): Promise<MarketingPolicyVerdict> {
   const p = await store.get(client, "profile", client);
   if (!p.ok && p.code !== "not-found") {
-    return { kind: "person", unread: true,
+    return { kind: "hold", unread: true,
       why: "the client's sector cannot be read" };
   }
   const r = p.ok ? p.record.regulated : undefined;
   const declaredSectors = r && r.verdict !== "not-regulated"
     ? r.sectors : [];
   const got = marketingPreflightPolicy({ text, today, declaredSectors });
-  if (!got.ok) return { kind: "person", unread: true,
+  if (!got.ok) return { kind: "hold", unread: true,
     why: "the words cannot be checked" };
   if (got.outcome === "pass") return { kind: "pass" };
   const barred = got.findings.find((f) => f.rule === "banned-sector");
   return barred ? { kind: "barred", why: barred.reason }
-    : { kind: "person", why: got.findings.map((f) => f.reason).join(" ") };
+    : { kind: "hold", why: got.findings.map((f) => f.reason).join(" ") };
 }

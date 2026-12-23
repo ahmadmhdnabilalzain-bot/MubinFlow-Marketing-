@@ -1,7 +1,8 @@
 // The spend ledger: every paid call the usage gateway writes to a job's
 // usage.jsonl is also written here, to a repository-level file
-// spend/<YYYY-MM-DD>.jsonl (UTC day), so the owner sees every charge in
-// one place even when a run never commits its job folder. Append only.
+// spend/<YYYY-MM-DD>.jsonl (the day in Dubai), so the owner sees every
+// charge in one place even when a run never commits its job folder.
+// Append only.
 // Tests set MF_SPEND_ROOT; a node --test or vitest child without it
 // writes to a temp folder, never to spend/.
 import crypto from "node:crypto";
@@ -46,11 +47,13 @@ export function callKey(line, source = "") {
   return `legacy-${h.slice(0, 16)}`;
 }
 
-/** UTC day (YYYY-MM-DD) of a line's `at` (it carries +04:00). */
-export function utcDay(at) {
+const DUBAI_MS = 4 * 3_600_000; // UTC+4 all year
+
+/** The day in Dubai (YYYY-MM-DD) of a line's `at`. */
+export function dubaiDay(at) {
   const t = Date.parse(at);
-  return Number.isNaN(t) ? "unknown" : new Date(t).toISOString()
-    .slice(0, 10);
+  return Number.isNaN(t) ? "unknown" : new Date(t + DUBAI_MS)
+    .toISOString().slice(0, 10);
 }
 
 /** A Claude line that cannot be filed, and why (plain words). */
@@ -152,7 +155,7 @@ export function recordSpend(line, ctx = {}, env = process.env) {
   const out = spendLine(line, { service,
     session: env.CLAUDE_CODE_SESSION_ID ?? null,
     branch: branchName(env) });
-  fs.appendFileSync(fileOf(root, utcDay(line.at)),
+  fs.appendFileSync(fileOf(root, dubaiDay(line.at)),
     `${JSON.stringify(out)}\n`);
   return out;
 }
@@ -168,7 +171,7 @@ export function importLines(items, root = spendRoot()) {
     const k = `${out.callId} ${out.outcome}`;
     if (seen.has(k)) continue;
     seen.add(k);
-    fs.appendFileSync(fileOf(root, utcDay(line.at)),
+    fs.appendFileSync(fileOf(root, dubaiDay(line.at)),
       `${JSON.stringify(out)}\n`);
     added += 1;
   }

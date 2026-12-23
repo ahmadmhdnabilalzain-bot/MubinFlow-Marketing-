@@ -36,6 +36,7 @@ export { runnerTick, serveRunner, type TickReport as RunnerReport }
 export { runnerSteps, notifyDepsOf, type RunnerStep, type RunnerWiring }
   from "./runner-steps";
 export { outboxChannel } from "./runner-outbox";
+export * from "./commerce-index";
 export { drainOutbox, mailCounts, reportMail, hashOf, MAX_TRIES }
   from "./runner-mail";
 export { httpsMailTransport, mailTransportOf, microsoftTransport,

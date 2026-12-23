@@ -16,6 +16,8 @@ export type MarketingPublicHoliday = {
 
 type Year = ReadonlyMap<string, MarketingPublicHoliday>;
 const cache = new Map<string, Year>();
+type Announced = readonly GulfAnnouncement[];
+const told = new WeakMap<Announced, Map<string, Year>>();
 
 /** The fixed days alone, for a year outside the lunar table. */
 function fixedOnly(year: string): Year {
@@ -44,10 +46,9 @@ export function marketingPublicHoliday(date: string,
   announced: readonly GulfAnnouncement[] = []):
   MarketingPublicHoliday | null {
   const year = date.slice(0, 4);
-  if (announced.length > 0) {
-    return yearOf(year, announced).get(date) ?? null;
-  }
-  let known = cache.get(year);
-  if (!known) cache.set(year, known = yearOf(year, []));
+  let years = announced.length === 0 ? cache : told.get(announced);
+  if (!years) told.set(announced, years = new Map());
+  let known = years.get(year);
+  if (!known) years.set(year, known = yearOf(year, announced));
   return known.get(date) ?? null;
 }

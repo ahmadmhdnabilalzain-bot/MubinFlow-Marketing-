@@ -9,6 +9,7 @@ import {
   marketingShownOptions, marketingShownOptionsKey,
 } from "@payroll/marketing/marketing";
 import { later } from "./answer-window";
+import { ideaPicked, ideaWaiting, promised } from "./social-promise";
 import { heardAt, lineFor, save, tell, type Ctx }
   from "./social-order-ctx";
 import { runSlot } from "./jobs";
@@ -25,8 +26,9 @@ const numbered = (d: Direction) => d.options.map((o, i) =>
 
 async function ask(c: Ctx, d: Direction) {
   if (c.unread) return;
-  await tell(c, "direction/choose", "preview", lineFor(c.hours,
-    "direction-choose", { list: numbered(d), pick: d.pick + 1 }), link(c));
+  if (await tell(c, "direction/choose", "preview", lineFor(c.hours,
+    "direction-choose", { list: numbered(d), pick: d.pick + 1 }),
+  link(c))) d.told = c.hours;
 }
 
 async function show(c: Ctx) {
@@ -68,6 +70,7 @@ async function choose(c: Ctx, d: Direction, text: string,
   by: "client" | "own-words" | "silence") {
   await keepShown(c, d, text);
   d.chosen = text; d.by = by; d.chosenAt = c.at;
+  await ideaPicked(c);
   await save(c);
   await tell(c, "direction/chosen", "stage", socialLine(by === "silence"
     ? "direction-silence" : "direction-chosen", { idea: text }), link(c));
@@ -88,8 +91,10 @@ async function watch(c: Ctx, d: Direction) {
   const told = await heardAt(c, "direction/choose");
   // never told: nothing counts until they are
   if (told === null) return ask(c, d);
-  const hours = hoursSince(later(d.shownAt, told), c.at);
-  if (c.hours !== null && hours >= c.hours) {
+  const held = await promised(c, d, later(d.shownAt, told), c.hours);
+  const hours = hoursSince(held?.since ?? later(d.shownAt, told), c.at);
+  await ideaWaiting(c, hours);
+  if (held && hours >= held.hours) {
     await choose(c, d, d.options[d.pick]!.say, "silence");
   } else if (hours >= MARKETING_REMINDER_HOURS && !d.reminded
     && !c.unread) {
@@ -97,8 +102,8 @@ async function watch(c: Ctx, d: Direction) {
     await save(c);
     await tell(c, "direction/reminder", "reminder", c.hours === null
       ? lineFor(null, "direction-reminder")
-      : socialLine("direction-reminder", {
-        left: Math.max(1, Math.round(c.hours - hours)) }), link(c));
+      : socialLine("direction-reminder", { left: Math.max(1,
+        Math.round((held?.hours ?? c.hours) - hours)) }), link(c));
   }
 }
 

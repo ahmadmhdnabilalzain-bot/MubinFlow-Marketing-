@@ -108,6 +108,12 @@
  ],
  "exempt": [
   {
+   "dir": "tools/lib",
+   "file": "logo-standin-routes.mjs",
+   "export": "PICKED_MARK",
+   "why": "the mark a stand-in answer names in tests; shows nothing"
+  },
+  {
    "dir": "apps/web/src/server",
    "file": "social-view.ts",
    "export": "chooseDirection",

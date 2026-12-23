@@ -5,6 +5,7 @@
 // failure: the lead reads it in the triage records.
 import { TRIAGE_SEAT, type TriageRecord } from "./triage";
 import type { JobEnv } from "./jobs";
+import { fileMatter } from "./team-matter";
 import {
   fileStepTime, isSlow, loadTable, minutesFor, timePhrase,
 } from "./step-times";
@@ -27,4 +28,6 @@ export async function noteStepTime(e: JobEnv, client: string,
     error: `slow: ${step} took ${Math.round(took)} minutes, `
       + `${expected} expected`, expectedMinutes: expected };
   await e.records.put("triage", `${client}/${order}/${step}/slow`, rec);
+  await fileMatter(e, `${client}/triage/${order}/${step}/slow`, { client,
+    order, kind: "triage", at, reasons: [rec.error!] });
 }

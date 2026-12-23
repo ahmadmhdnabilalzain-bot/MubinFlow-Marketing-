@@ -7,6 +7,7 @@ import {
   type MarketingAction,
 } from "@payroll/contract";
 import {
+  MARKETING_SILENCE_DEFAULT_HOURS,
   marketingSilenceOnAction, marketingSilenceWhen,
   type MarketingSilenceActionFacts, type MarketingSilenceWindow,
 } from "@payroll/engine/marketing";
@@ -23,18 +24,32 @@ type Ports = Pick<MarketingActPorts, "store" | "clock" | "audit"
   | "notify">;
 const OPEN = ["stored", "held"];
 
-/** The client's hours from their own setting: whole hours, "never", or
- * absent for the default. */
+/** The client's own setting: whole hours, "never", or absent for the
+ * default; `unread` when it cannot be read, and then nothing goes. */
+export async function marketingSilenceSettingOf(r: Reads,
+  client: string): Promise<{ window: MarketingSilenceWindow | undefined;
+    unread?: true }> {
+  const unread = { window: "never" as const, unread: true as const };
+  try {
+    const st = await r.get(client, "settings", client);
+    if (!st.ok) {
+      return st.code === "not-found" ? { window: undefined } : unread;
+    }
+    const rec = st.record as unknown as Record<string, unknown>;
+    if (!Object.hasOwn(rec, "silenceApprovesAfterHours")) {
+      return { window: undefined };
+    }
+    const v = rec["silenceApprovesAfterHours"];
+    return { window: v === null ? "never"
+      : typeof v === "number" ? v : undefined };
+  } catch {
+    return unread;
+  }
+}
+
 export async function marketingSilenceWindowOf(r: Reads, client: string):
   Promise<MarketingSilenceWindow | undefined> {
-  const st = await r.get(client, "settings", client);
-  const rec = st.ok ? st.record as unknown as Record<string, unknown>
-    : undefined;
-  if (!rec || !Object.hasOwn(rec, "silenceApprovesAfterHours")) {
-    return undefined;
-  }
-  const v = rec["silenceApprovesAfterHours"];
-  return v === null ? "never" : typeof v === "number" ? v : undefined;
+  return (await marketingSilenceSettingOf(r, client)).window;
 }
 
 /** True unless the licence verdict is a plain no. */
@@ -53,7 +68,8 @@ export function marketingSilenceFacts(a: MarketingAction, p: {
 }): MarketingSilenceActionFacts {
   return { payloadType: a.payload.type, classKind: kindOf(a),
     classId: a.classId, amount: a.amount, persons: p.persons,
-    shownAt: a.shownAt, now: p.now, window: p.window,
+    shownAt: a.shownAt, toldUntil: a.silenceUntil, now: p.now,
+    window: p.window,
     regulated: p.regulated, notAfter: a.notAfter };
 }
 
@@ -61,8 +77,12 @@ export function marketingSilenceFacts(a: MarketingAction, p: {
  * release it, or that it will not, and why. */
 export function marketingSilenceNote(a: MarketingAction, p: {
   persons: readonly string[]; now: string; regulated: boolean;
-  window: MarketingSilenceWindow | undefined;
+  window: MarketingSilenceWindow | undefined; unread?: true | undefined;
 }): Record<string, unknown> {
+  if (p.unread) {
+    return { releases: false, why: "setting-unread", message: "Nothing "
+      + "goes out until your setting can be read again." };
+  }
   const w = marketingSilenceWhen(marketingSilenceFacts(a, p));
   return "never" in w ? { releases: false, why: w.never,
     message: w.message } : { releases: true, at: w.at, hours: w.hours,
@@ -90,16 +110,38 @@ export async function marketingSilenceSent(r: Reads, client: string):
     says: marketingWentOutBecause(x.record)! })) : [];
 }
 
-/** Stamps when the client was first shown a waiting piece. A lost race
- * is left: the next reading stamps it. */
+/** The date to keep for a screen shown at `now`: never earlier than
+ * one already told. */
+function toldOf(got: MarketingAction, shownAt: string, now: string,
+  window: MarketingSilenceWindow | undefined): string {
+  if (window === "never") return "never";
+  const was = got.silenceUntil;
+  const from = was === "never" ? now : shownAt;
+  const hours = Math.max(window ?? MARKETING_SILENCE_DEFAULT_HOURS,
+    MARKETING_SILENCE_DEFAULT_HOURS);
+  const next = new Date(Date.parse(from) + hours * 3_600_000)
+    .toISOString();
+  return was !== undefined && was !== "never"
+    && Date.parse(was) >= Date.parse(next) ? was : next;
+}
+
+/** Stamps when the client was first shown a waiting piece, and the date
+ * its screen told. An unread setting tells no date. A lost race is
+ * left: the next reading stamps it. */
 export async function marketingStampShown(s: MarketingStoreOps,
   client: string, ids: readonly string[], now: string) {
+  const set = await marketingSilenceSettingOf(s, client);
   for (const id of ids) {
     const got = await s.get(client, "action", id);
-    if (!got.ok || got.record.shownAt !== undefined
-      || !OPEN.includes(got.record.state)) continue;
-    await s.replace(client, "action", { ...got.record, shownAt: now },
-      got.version);
+    if (!got.ok || !OPEN.includes(got.record.state)) continue;
+    const shownAt = got.record.shownAt ?? now;
+    const until = set.unread ? got.record.silenceUntil
+      : toldOf(got.record, shownAt, now, set.window);
+    if (got.record.shownAt !== undefined
+      && got.record.silenceUntil === until) continue;
+    await s.replace(client, "action", { ...got.record, shownAt,
+      ...(until === undefined ? {} : { silenceUntil: until }) },
+    got.version);
   }
 }
 

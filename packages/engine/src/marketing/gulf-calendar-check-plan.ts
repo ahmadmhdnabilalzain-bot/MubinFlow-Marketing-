@@ -25,6 +25,9 @@ const Input = z.strictObject({
     ramadan: z.looseObject({ startsAbout: IsoDate }),
     weekendRule: z.array(Day).min(1),
     daysRemoved: z.array(IsoDate),
+    announcements: z.array(GulfAnnouncement.omit({ country: true }))
+      .optional(),
+    opens: z.array(IsoDate).optional(),
   }),
   dates: z.array(z.looseObject({ id: z.string(), start: IsoDate,
     end: IsoDate })),
@@ -34,6 +37,14 @@ const Input = z.strictObject({
 });
 export type GulfProjectPlanInput = z.input<typeof Input>;
 type Plan = z.infer<typeof Input>;
+
+const opened = (p: Plan, d: string) =>
+  p.calendar.opens?.includes(d) ?? false;
+
+/** The facts with the plan's own announcements beside any given. */
+const withAnnounced = (p: Plan): Plan => ({ ...p, announcements: [
+  ...p.announcements ?? [], ...(p.calendar.announcements ?? [])
+    .map((a) => ({ ...a, country: p.country }))] });
 
 function weekFindings(c: GulfCountry, rule: readonly string[], on: string):
   GulfFinding[] {
@@ -67,7 +78,7 @@ function holidayFindings(p: Plan, ix: ReturnType<typeof gulfIndexFor>):
   }));
   const { start, end } = p.planningWindow;
   for (const [d, marks] of ix.index.marks) {
-    if (d < start || d > end || listed.has(d)) continue;
+    if (d < start || d > end || listed.has(d) || opened(p, d)) continue;
     if (gulfWeekendOn(p.country, d).includes(gulfWeekday(d)!)) continue;
     const sure = marks.some((m) => m.certain);
     out.push(gulfFinding(sure ? "holiday-missing" : "holiday-window-missing",
@@ -102,6 +113,7 @@ function taskFindings(p: Plan, ix: ReturnType<typeof gulfIndexFor>):
   const out: GulfFinding[] = [];
   p.dates.forEach((t, i) => (["start", "end"] as const).forEach((k) => {
     const day = gulfDayIn(ix.index, t[k]);
+    if (day.status !== "weekend" && opened(p, t[k])) return;
     const at = `dates.${i}.${k}`;
     if (day.status === "weekend" || day.status === "holiday") {
       out.push(gulfFinding("task-on-day-off", "error", at,
@@ -128,11 +140,16 @@ function gapFindings(p: Plan): GulfFinding[] {
     include: "end", announcements: p.announcements ?? [],
     daysOff: p.calendar.daysRemoved });
   if (!w.ok) return [];
+  // a holiday the client opens on is a working day of theirs
+  const own = w.days.off.filter((d) => d.status !== "weekend"
+    && opened(p, d.date));
+  const sure = own.filter((d) => d.status === "holiday").length;
+  const min = w.days.min + own.length;
+  const max = w.days.max + sure;
   const n = Math.abs(c.gapWorkingDays);
-  return n >= w.days.min && n <= w.days.max ? [] : [gulfFinding("gap-differs",
-    "error", "criticalPath.gapWorkingDays", `The dates are ${w.days.min}`
-    + (w.days.max > w.days.min ? ` to ${w.days.max}` : "")
-    + ` working days apart, not ${n}.`)];
+  return n >= min && n <= max ? [] : [gulfFinding("gap-differs",
+    "error", "criticalPath.gapWorkingDays", `The dates are ${min}`
+    + (max > min ? ` to ${max}` : "") + ` working days apart, not ${n}.`)];
 }
 
 /** Check the dates of a project plan against the Gulf calendar: the
@@ -143,7 +160,7 @@ export function gulfCheckProjectPlan(input: GulfProjectPlanInput):
   GulfCheckAnswer {
   const r = Input.safeParse(input);
   if (!r.success) return gulfRefuse("The project plan facts are not valid.");
-  const p = r.data;
+  const p = withAnnounced(r.data);
   if (p.planningWindow.end < p.planningWindow.start) {
     return gulfRefuse("The planning window ends before it starts.");
   }

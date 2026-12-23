@@ -27,7 +27,7 @@ import {
 } from "./queue-types";
 import { marketingAttentionShown } from "./toolhost-review";
 import {
-  marketingRegulatedOf, marketingSilenceNote, marketingSilenceWindowOf,
+  marketingRegulatedOf, marketingSilenceNote, marketingSilenceSettingOf,
 } from "./queue-silence";
 import {
   marketingActionEntry, marketingDocumentEntry, marketingTaskEntry,
@@ -125,7 +125,7 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
   if (list.length === 0) return [];
   const releases = rels.records.map((x) => x.record);
   const now = await clock.now();
-  const sil = { window: await marketingSilenceWindowOf(r, client),
+  const sil = { ...await marketingSilenceSettingOf(r, client),
     regulated: await marketingRegulatedOf(r, client),
     now: now.ok ? now.instant : "" };
   const input: MarketingBatchInput = { usage: g.facts.usage,

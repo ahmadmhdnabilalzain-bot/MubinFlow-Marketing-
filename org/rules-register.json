@@ -26538,7 +26538,11 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"Email is. Management@quotesdone.com\""
+    "Owner sent the trade licence and the invoice e-mail ",
+    "address (kept on the host only, never here). Licence: DET ",
+    "Dubai Trader Licence 1633275, trade name QuotesDone ",
+    "Technologies / كوتس دن للتكنولوجيا, expires 2027-06-24. ",
+    "The document holds per"
    ],
    "applies": [
     "process"
@@ -29258,6 +29262,98 @@
    "also": [
     "tools/app-look.test.mjs",
     "tools/app-look-carried.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ad",
+   "source": {
+    "ledger": "5ad",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"what are these? didnt i say all pictures have to be ",
+    "generated and we dont use such cheap quality\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/library-door.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ae",
+   "source": {
+    "ledger": "5ae",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"stop worrying about the date deadline. we will work ",
+    "contiuously till you give me the app i want\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5af",
+   "source": {
+    "ledger": "5af",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i will try share the minimum requirement i am expecting ",
+    "per sector\""
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Study every reference, a guide per sector, the concept and ",
+    "judge steps bound to it, and the directed 3D scene step ",
+    "with its gate."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ag",
+   "source": {
+    "ledger": "5ag",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"they're gonna browse into these like a real human ... You ",
+    "don't browse these by code, you browse them as a human ",
+    "because you want to see the animation, how things are ",
+    "going, the experience, the colors, the themes, the ",
+    "visuals, the UI, the menus, every single aspect and detail ",
+    "of the website, so that you can prepare a study. That ",
+    "study ... is gonna be your reference for any website you ",
+    "do ... if these are the standards, we will always end up ",
+    "with something good. Anything below these will never b"
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Recorder on a graphics machine, visits, study, binding, ",
+    "then one finished opening of a real site that the owner ",
+    "accepts."
    ],
    "kinds": "all"
   },

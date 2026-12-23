@@ -19,6 +19,8 @@ import {
   type AdsStep,
 } from "./ads-core";
 import * as say from "./ads-order-texts";
+import { chosenHours } from "./answer-window";
+import { clientTold } from "./client-told";
 import type {
   AdsPlan, AdsPlatform, AdsPorts, AdsTotals,
 } from "./ads-ports";
@@ -203,10 +205,17 @@ async function creatives(r: AdsRun): Promise<Go> {
   const open = Object.values(r.s.creatives).filter((c) =>
     c.status === "shown");
   for (const c of open) {
+    // silence counts only from the send of the message that says so
+    const key = `preview/${Date.parse(c.shownAt)}`;
+    await tell(r, key, say.previewReady());
     if (r.cfg.regulated) continue;
+    const heard = await clientTold(r.e.host.ports, r.e.records, r.client, {
+      base: `ads/${r.order}/${key}`, keys: [`ads/${r.order}/${key}`],
+      shownAt: c.shownAt, now: r.at,
+      hours: chosenHours(r.cfg.silenceHours) });
     const v = marketingSilenceVerdict({ artifact: "copy-deliverable",
-      step: "client-approve", shownAt: c.shownAt, now: r.at,
-      window: r.cfg.silenceHours, regulated: false });
+      step: "client-approve", shownAt: heard?.since ?? r.at, now: r.at,
+      window: heard?.window ?? "never", regulated: false });
     const age = Date.parse(r.at) - Date.parse(c.shownAt);
     if (v.approved) Object.assign(c, { status: "approved",
       how: "silence" });

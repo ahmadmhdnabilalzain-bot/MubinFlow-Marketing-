@@ -16,7 +16,7 @@ import { marketingGuideFiles, marketingZip }
 import type { SearchOrder, SearchPorts } from "./search-order";
 
 /** What the client steps need of the doors: the outbox. */
-export type Outbox = Pick<SearchPorts, "tell">;
+export type Outbox = Pick<SearchPorts, "tell" | "heard">;
 
 export const WINDOW_HOURS = MARKETING_FIRST_WINDOW_HOURS;
 /** The id-free path of the change set's preview (sign-in is needed). */
@@ -92,11 +92,14 @@ export async function watchSilence(o: SearchOrder, p: Outbox,
   at: string, regulated = false) {
   if (!waiting(o) || o.shownAt === undefined) return;
   // the engine's own verdict: one source for the window and for who
-  // silence never approves (a regulated client's pieces)
-  const v = marketingSilenceVerdict({ artifact: "seo-change-set",
-    step: "client-approve", shownAt: o.shownAt, now: at, regulated,
-    stage: o.stage });
-  if (v.approved) {
+  // silence never approves (a regulated client's pieces); it is asked
+  // only once the client was really told (client-told.ts)
+  const heard = await p.heard?.(o,
+    `search/${o.id}/preview/${o.stage}${roundMark(o)}`, o.shownAt, at);
+  const v = heard && marketingSilenceVerdict({ artifact: "seo-change-set",
+    step: "client-approve", shownAt: heard.since, now: at, regulated,
+    window: heard.window, stage: o.stage });
+  if (v?.approved) {
     o.approvedBy = "silence"; o.done.push("client-approval");
     await say(o, p, `silence/${o.stage}${roundMark(o)}`, "stage",
       "silence", at);

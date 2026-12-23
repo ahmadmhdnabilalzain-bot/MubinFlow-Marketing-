@@ -1,0 +1,34 @@
+live run on PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on
+x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,
+64-bit
+
+booking: 200; "pay on arrival" shown: true
+shop: 200; "pay on delivery" shown: true
+order: 200; on delivery: true
+client's list: 1 booking, 1 order (on-delivery); payment door calls: 0
+outbox: visitor-reply:Your booking is confirmed | visitor-reply:Your order
+00000001-0000-4000-8000-000000000000
+
+online order placed; sold out: true
+29 min: awaiting-payment
+30 min: cancelled; sold out: false
+paid late, two sweeps at once: refunded; refunds asked: 1
+
+25 rounds, 4 requests for one time over 2 hosts: 25 booked, 0 rounds doubled
+25 rounds, 4 orders for the last item over 2 hosts: 25 sold, 0 rounds oversold
+
+write's reply lost, then retried by 2 hosts: 1 calendar entry
+cancel reply lost: hold; asked again: cancelled; entries left: 0
+
+A day of a shop (PGlite), 3 cakes, no payment account
+09:00 order of 2, confirmed by the mailed link
+10:00 order of 1 by phone only, not confirmed
+10:05 the shop page says Sold out
+next day: first delivered, the other lapsed
+shop page: 1 left
+
+A day of a booking client (PGlite), one-hour visits
+booked and confirmed by the mailed link
+a second visitor is refused the same time
+moved, then cancelled; mails: We have your request | Your booking has moved |
+Your booking is cancelled

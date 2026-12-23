@@ -3745,11 +3745,12 @@ The owner's words are in
   DET Dubai Trader Licence No. 1633275. Only a contact e-mail for the
   invoice is still the owner's to give. No licence document is in the
   repository or in the connected Dropbox.
-- **4vl** (2026-12-20) Owner sent the trade licence and: "Email is.
-  Management@quotesdone.com". Licence: DET Dubai Trader Licence
-  1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا,
-  expires 2027-06-24. The document holds personal data, so it stays in
-  git-ignored lab/private/owner, never in the public repo; the repo
+- **4vl** (2026-12-20) Owner sent the trade licence and the invoice
+  e-mail address (kept on the host only, never here). Licence: DET
+  Dubai Trader Licence 1633275, trade name QuotesDone Technologies /
+  كوتس دن للتكنولوجيا, expires 2027-06-24. The document holds
+  personal data, so it stays in git-ignored lab/private/owner, never
+  in the public repo; the repo
   keeps the facts invoices need. The invoice contact is that e-mail,
   set as MARKETING_INVOICE_CONTACT on the host, not in pushed files.
   Flagged to the owner, not decided: the licensed activities are
@@ -4778,3 +4779,56 @@ The owner's words are in
   the creative director still held on it are mended before he sees them,
   and no hand-made screen takes their place (4wx). He says yes to the
   finished screens before they go in.
+- **5ad** (2026-12-23) Owner, on page designs that worker sessions had
+  drawn in code for the library (4yk): "what are these? didnt i say all
+  pictures have to be generated and we dont use such cheap quality",
+  "omg what are these??" and "how are these visuals even being generated
+  after all the rules we set". Rule: that batch is refused and none of
+  it is joined. No worker session makes a visual: a design enters the
+  library only when our own seats made it with their guides opened, its
+  pictures were generated, the creative director passed it and he said
+  yes. A count is never a reason to add one; one finished design is
+  shown to him before a second is started. This limits 4yk's count and
+  keeps 4lc, 4sf, 4tj and 4tn.
+- **5ae** (2026-12-23) Owner, asked to move the library's date: "stop
+  worrying about the date deadline. we will work contiuously till you
+  give me the app i want". Rule: no date closes or rushes a unit and he
+  is not asked about one again. The work goes on without a break, in
+  order of what a paying client needs, until he says the app is what he
+  wants; quality decides when a unit is done. Open rules that had a
+  date up to 31 December carry a later one for the check alone. It does
+  not lower 4yk or any other rule.
+- **5af** (2026-12-23) Owner: "i will try share the minimum requirement
+  i am expecting per sector", with a list of 54 named websites in
+  eleven sectors (`org/sector-bar.json`): real-time 3D worlds, real
+  product and architectural models, directed camera and scroll, custom
+  shaders, spatial sound. Rule: this is the least a client's website may
+  be, judged against the references of the client's own sector. A
+  concept says how it reaches them; the finished site is compared with
+  them side by side before the owner or a client sees it. They are
+  studied, never copied (4yj, 4tj). Objects in 3D are real models with
+  real materials and light, never simple shapes (5ad). A sector not on
+  the list takes the nearest one until he names its own.
+- **5ag** (2026-12-23) Owner, on the references of 5af: "they're gonna
+  browse into these like a real human ... You don't browse these by
+  code, you browse them as a human because you want to see the
+  animation, how things are going, the experience, the colors, the
+  themes, the visuals, the UI, the menus, every single aspect and detail
+  of the website, so that you can prepare a study. That study ... is
+  gonna be your reference for any website you do ... if these are the
+  standards, we will always end up with something good. Anything below
+  these will never be accepted ... they have the brief and everything
+  from the client ... then they have their references. Now it's time to
+  generate related media from Nano Banana ... and then we apply. So this
+  is mandatory, and you have to confirm to me that this is applied 100%.
+  Otherwise, we don't move anywhere else. You can hold all the other
+  work except the fixes that are already there, but do not work on the
+  social media now ... let's finish them one by one."
+  Rule: order of work: (1) every reference visited as a person on a real
+  graphics machine, recorded, watched and studied; (2) one study for any
+  website and one part per sector; (3) every website call that plans,
+  makes or judges opens it and says how it met it, and a site below it
+  is refused by code; (4) then the client's brief, then media generated
+  for that brief, then the build. Nothing else but mends already begun
+  goes on, no social work at all, until this is proven on a finished
+  opening of a real site that he accepts.

@@ -5,6 +5,7 @@
 import type { MarketingAdsForm } from "@payroll/contract";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
+import { sending } from "./sender-kit";
 import type { JobEnv } from "../src/jobs";
 import { adsOrderJobs, openAdsOrder } from "../src/ads-order";
 import type {
@@ -73,7 +74,7 @@ export function rig(o: Opt = {}) {
       draft: async () => ({ text: "Thank you" }) },
     maySpend: async () => st.pay ? { ok: true }
       : { ok: false, reason: "unpaid" } };
-  const records = memoryRecords();
+  const records = sending(memoryRecords());
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t", ports: {},
     host: { run: {}, ports: { notify: { put: async (_c: string,
       _n: unknown) => ({ ok: true }) },

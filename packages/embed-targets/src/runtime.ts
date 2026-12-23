@@ -7,13 +7,21 @@
 // a hidden tab, caps the frame rate and the pixel ratio, and cleans up.
 // box.dataset.mfMode says what it is doing: waiting, shader, still or
 // gradient; mfFrames counts the frames drawn.
+import { transformSync } from "esbuild";
 import { clientLine } from "../../../org/client-arabic/lines";
+import { PAUSE_STYLE } from "../../site-shaders/src/pause-button";
+import { PAUSE_PATHS, PAUSE_SVG } from "../../site-shaders/src/pause-icon";
 
 /** The stop button's two gated words, as a list in the page's code. */
 const words = (l: "en" | "ar"): string => JSON.stringify(
   ["pause", "play"].map((k) => clientLine(`ui-words.${k}`)[l]));
 
-export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
+// Written here to be read; a pasted page carries it minified, so that
+// the runtime stays a small part of the client's page.
+const small = (t: string): string =>
+  transformSync(t, { minify: true, lineLimit: 78 }).code.trim();
+
+export const RUNTIME_SOURCE = small(`function mfEmbed(box, sc, opt) {
   var d = { scale: 1, dpi: 1.5, fps: 60, lazyLoad: true, production: true };
   var r = { scale: [.25, 2], dpi: [1, 3], fps: [1, 120] }, o = {}, k;
   for (k in d) o[k] = opt && opt[k] != null ? opt[k] : d[k];
@@ -23,6 +31,8 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
   var want = null, btn;
   var ws = /^ar/i.test(document.documentElement.lang)
     ? ${words("ar")} : ${words("en")};
+  var IC = ${JSON.stringify(PAUSE_PATHS)};
+  var LOOK = ${JSON.stringify(PAUSE_STYLE)};
   var mq = matchMedia("(prefers-reduced-motion: reduce)"), rm = mq.matches;
   var set = function (m) { box.dataset.mfMode = m; };
   var u = function (s) { return gl.getUniformLocation(pr, s); };
@@ -82,16 +92,20 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
     if (!cv) return;
     if (rm && want === null) draw(sc.still);
     set(runs() ? "shader" : "still");
-    if (btn) btn.textContent = ws[+!runs()];
+    if (btn) face();
     sync();
   }
   function calm() { rm = mq.matches; show(); }
+  function face() {
+    var v = ws[+!runs()];
+    btn.innerHTML = '${PAUSE_SVG}<path d="' + IC[+!runs()] + '"/>';
+    btn.title = v;
+    btn.setAttribute("aria-label", v);
+  }
   function stopButton() {
     btn = document.createElement("button");
     btn.type = "button";
-    btn.style.cssText = "position:absolute;bottom:8px;inset-inline-end:8px;"
-      + "min-width:44px;height:44px;border-radius:22px;border:1px solid #fff;"
-      + "background:#000b;color:#fff;cursor:pointer;z-index:1";
+    btn.style.cssText = LOOK;
     btn.onclick = function () { want = !runs(); show(); };
     box.appendChild(btn);
   }
@@ -133,4 +147,4 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
     if (btn) btn.remove();
     if (cv) { cv.remove(); lose(); }
   };
-}`;
+}`);
