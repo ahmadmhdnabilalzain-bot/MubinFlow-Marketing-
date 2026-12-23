@@ -223,7 +223,8 @@ three social links. Nothing was sent.
   columns, scene in the middle, sound switch bottom left. "Scroll down to
   discover" shows as on desktop and fades on the first flick.
 - A single gentle swipe only turns the camera or smears the foot of the
-  picture and springs back; two or more quick flicks change chapter. All chapters and detail pages are present; detail text is
+  picture and springs back; two or more quick flicks change chapter. All
+  chapters and detail pages are present; detail text is
   larger and full width; a finger drag scrambles the letters it passes.
   60 frames a second. A tap on a crystal opens its page: Close in corner
   brackets top right, Summary, Discover, Visit.
