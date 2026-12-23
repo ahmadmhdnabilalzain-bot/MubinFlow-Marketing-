@@ -7,6 +7,7 @@ import { decideOnOrder, seatNameProblems } from './approval-gate.mjs';
 import { loadApprovals, matterOf } from './approvals.mjs';
 import { startProblems } from './step-loop.mjs';
 import { seatAsk } from './approval-seats.mjs';
+import { isVisual } from './seat-eyes.mjs';
 import { refuse } from './make-util.mjs';
 import { orderLook } from './order-look.mjs';
 
@@ -36,6 +37,11 @@ function problems(order, subject, opts, matrix, deps) {
   if (art) {
     const { needs } = deps.needsOf(subject, order);
     bad.push(...startProblems(subject, order.signed ?? [], needs));
+    // a seat decides on what it is shown, never on an empty page; a
+    // visual artefact is shown its pictures (seat-eyes refuses none)
+    if (!isVisual(subject) && !docText(order, subject, opts).trim()) {
+      bad.push(`approve: ${subject} has no filed document to show the seat`);
+    }
   } else if (!String(opts.about ?? '').trim()) {
     bad.push(`approve: ${subject} needs --about "<what is decided>"`);
   }
