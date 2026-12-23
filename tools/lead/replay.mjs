@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { keepMade } from './made.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const lib = (name) => import(path.join(ROOT, 'tools/lib', name));
@@ -55,3 +56,5 @@ const result = await build({ order: readJson(orderFile), file: orderFile,
   step: 'website-build', jobNumber: 'INT-replay',
   guidelines: guidelinesOf(config()) });
 console.log(JSON.stringify(result, null, 1).slice(0, 3000));
+for (const f of keepMade(result, { replayDir: path.dirname(orderFile),
+  jobDir })) console.log(`kept ${f}`);
