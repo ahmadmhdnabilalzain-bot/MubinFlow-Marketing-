@@ -1,0 +1,150 @@
+# Gucci Dive
+
+NOT VISITED: the house's site refuses automated visitors. SEEN FROM
+THREE STILL PICTURES ONLY, never live and never in motion.
+
+- Link: https://guccidive.gucci.com (answers 403 to automated visitors in
+  its robots check on 2026-12-23; left alone)
+- Kind: a browser game inside a watch campaign
+- Business and audience: a fashion house with an esports team; players
+- Source: the owner's reference list (rule 5af). The CSS Design Awards page
+  (website of the day, 2020-09-17) lists client Gucci Italy and tags WebGL;
+  a search summary of it names AQuest, whose own site blocks visitors.
+- Seen: 2026-12-23: three 1068 px screenshots from that award page; words
+  from the award page, a gallery listing and the esports team's news page
+- Store: kept gucci-dive (three jpg)
+
+## 1. Page list
+
+Seen: title screen, submarine chooser, play screen. Could not be seen:
+results, pause, settings, legal (a cookie and privacy link is at the foot).
+
+## 2. Arrival
+
+Could not be seen: stills only. The first screen shown is the title over a
+sea bed with one button.
+
+## 3. Shot list
+
+Camera in motion could not be seen. The stills show: title, a low three
+quarter view of the sea bed; chooser, the submarine side on above a rock
+pit; play, behind the submarine looking down a cave.
+
+## 4. Models and scenes
+
+Low polygon rocks, broken columns, coral, a round submarine with periscope
+and propeller, the team's logo on its hull. Flat shaded facets.
+
+## 5. Materials, light, effects
+
+Light shafts from above, rising bubbles, a wavy light pattern on the floor,
+glow around coral; no real reflections.
+
+## 6. Colour and theme
+
+Sea blues from deep violet-blue to pale cyan; an orange submarine and
+buttons as the single warm accent; a pink to cyan gradient frames the stage.
+
+## 7. Type
+
+A rock-textured gold serif logo; a rounded hand-drawn capitals face for
+buttons; small spaced sans for the gauges.
+
+## 8. Layout
+
+The scene sits in a rounded stage with a gradient margin; on the play screen
+it fills the frame with a ring gauge around the centre.
+
+## 9. Menu and moving about
+
+Chooser: previous and next arrows at the sides, three dots. Play: music
+button bottom left, pause bottom right. A menu could not be seen.
+
+## 10. Page changes
+
+Could not be seen: stills only.
+
+## 11. Buttons, links, cursor
+
+At rest: white "Select submarine", orange "Let's dive!" and "Boost!", all
+with a thick lower edge like a physical key. Hover, press and cursor: could
+not be seen.
+
+## 12. Play
+
+Choose one of three submarines, each with speed, boost and handling bars;
+dive; boost; collect coins and avoid obstacles (the team's news page). The
+gallery listing says phone gestures steer.
+
+## 13. Pictures and film
+
+No photographs in the stills. A campaign video is described on the team's
+page; not watched.
+
+## 14. Sound
+
+A music button is shown on the play screen. Behaviour could not be seen.
+
+## 15. Words
+
+A game name, short command labels, three gauge words.
+
+## 16. How it sells
+
+No watch, price or shop link in any of the three stills. The campaign sells a
+limited watch (100 numbered pieces, team's page); where the game links to it
+could not be seen.
+
+## 17. Phone
+
+Could not be seen. The gallery listing says it runs smoothly on phones with
+gestures.
+
+## 18. Speed
+
+Could not be seen.
+
+## 19. The owner's words
+
+- "Pilot a 3D diver through marine environments": a submarine in a cave was
+  seen, not a diver figure.
+- "Uncover timepieces": no watch is shown, but the ring round the play
+  screen is drawn like a dive watch bezel (ticks, numbers, triangle
+  marks and the word "made" at its foot). The play screen also counts
+  lives, distance and coins.
+
+## 20. Why it feels expensive
+
+1. One world and one mechanic, finished to the buttons.
+2. A small, fixed palette with one warm accent.
+3. The product's sport (diving) is the game itself.
+4. The house name is built into the world as a rock sign.
+5. The framed stage makes it read as a collectible.
+
+A cheaper version would be a banner with a watch and a discount.
+
+## 21. For our agents
+
+- Principle: turn the product's real use into one simple game.
+- Principle: keep the game's colours few and the action button obvious.
+- Recipe: low polygon scene, one vehicle model with variants, a chase
+  camera, a score bar, sound behind a button. The client supplies the
+  product, the story of its use and a way to win something.
+- A small client's site would use a short playable moment on one screen,
+  with the product and price beside it.
+- Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+23 December 2026, checker check-11. `studied` not set.
+
+- Sheets: none made; no film was obtained. Three award stills opened.
+- Found, not fetched: a phone screen film of the game on
+  loadmo.re/posts/gucci-dive (its file
+  `0115-gucci-dive-post-min.mp4`); the tunnel reset twice.
+- Read: the esports team's news page (25 June 2020 announcement: the watch,
+  the game in the house app's arcade section). Its two campaign films on
+  YouTube were not downloaded or watched.
+- Open: every point about motion, sound, loader and phone.
+- Next: fetch that gallery film, cut it, open every sheet. The maker's own
+  host answered 403 to a robots check: leave it alone.
