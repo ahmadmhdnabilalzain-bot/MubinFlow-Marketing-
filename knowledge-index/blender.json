@@ -797,7 +797,7 @@
   ]},
   {"file":
    "playbook-motion-led.md",
-   "hash":"dfaf347c99",
+   "hash":"6a91393f09",
    "tags":[
    "motion","film","layers","blender","text","arabic","graphics",
    "motion-design"
@@ -865,7 +865,7 @@
   ]},
   {"file":
    "render-engines-and-cost.md",
-   "hash":"f6772ff2de",
+   "hash":"d310abb297",
    "tags":[
    "cycles","eevee","samples","cost","frame","render","machine","card"
   ],"sections":[
@@ -1425,7 +1425,7 @@
   ]},
   {"file":
    "vse-proxies-sync-framerates.md",
-   "hash":"6697df054f",
+   "hash":"b0db1e2025",
    "tags":[
    "rates","proxies","frame","strips","drift","final","footage","frames"
   ],"sections":[
@@ -1470,10 +1470,10 @@
  {"dir":"library/characters","files":[
   {"file":
    "character-grease-pencil-2d.md",
-   "hash":"0fe8959f7d",
+   "hash":"7b8b47e598",
    "tags":[
-   "frame","line","object","layers","characters","drawing","frames",
-   "render"
+   "frame","line","object","layers","characters","frames","drawing",
+   "camera"
   ],"sections":[
    [1,1,"Characters: 2D animation and 2D in a 3D scene"],
    [22,2,"Choosing"],
@@ -1481,12 +1481,12 @@
    [51,2,"Choose the 2D route"],
    [67,2,"The ways a Grease Pencil object animates"],
    [89,2,"Production rules that save a week"],
-   [111,2,"Line Art: a 3D body drawn as 2D"],
-   [129,2,"Mixed 2D in a 3D set"],
-   [142,2,"Cost on the rented GPU"],
-   [150,2,"FFmpeg finish"],
-   [163,2,"Failure modes"],
-   [171,2,"Quality gate"]
+   [110,2,"Line Art: a 3D body drawn as 2D"],
+   [128,2,"Mixed 2D in a 3D set"],
+   [141,2,"Cost on the rented GPU"],
+   [149,2,"FFmpeg finish"],
+   [162,2,"Failure modes"],
+   [170,2,"Quality gate"]
   ]},
   {"file":
    "character-hair-cloth-crowds.md",
@@ -1547,9 +1547,9 @@
   ]},
   {"file":
    "character-looks-toon-npr.md",
-   "hash":"7eafbe4c6c",
+   "hash":"715731a161",
    "tags":[
-   "lines","render","toon","eevee","shader","bsdf","cycles","ramp"
+   "lines","toon","eevee","shader","render","frame","bsdf","cycles"
   ],"sections":[
    [1,1,"Characters: toon, anime and other non-photoreal looks"],
    [21,2,"Choosing"],
@@ -1558,11 +1558,11 @@
    [78,2,"The pieces and their traps"],
    [142,2,"What the studio does"],
    [151,2,"Anime-style recipe"],
-   [169,2,"Animate on twos, and render half"],
-   [182,2,"Cost on the rented GPU"],
-   [193,2,"FFmpeg finish"],
-   [203,2,"Failure modes"],
-   [212,2,"Quality gate"]
+   [169,2,"Every frame a new pose"],
+   [176,2,"Cost on the rented GPU"],
+   [187,2,"FFmpeg finish"],
+   [197,2,"Failure modes"],
+   [206,2,"Quality gate"]
   ]},
   {"file":
    "character-mocap-retarget.md",
@@ -1629,7 +1629,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"6dfbcf7150",
+   "hash":"1953b83a27",
    "tags":[
    "read","test","characters","script","blender","crowds","film","toon"
   ],"sections":[
@@ -1640,19 +1640,19 @@
   ]},
   {"file":
    "playbook-char-2d-mixed.md",
-   "hash":"e7dea0e4c3",
+   "hash":"09e22f5c0a",
    "tags":[
-   "character","cut-out","alpha","ffmpeg","frame","overlay","camera",
+   "character","cut-out","frame","alpha","ffmpeg","overlay","camera",
    "frames"
   ],"sections":[
    [1,1,"Playbook: 2D and mixed 2D-in-3D character film"],
-   [18,2,"Choosing"],
-   [27,2,"Trigger"],
-   [33,2,"Steps"],
-   [52,2,"Decision points"],
-   [59,2,"Quality gate"],
-   [65,2,"Worked example: Tharwa Advisory"],
-   [79,2,"Failure modes"]
+   [17,2,"Choosing"],
+   [26,2,"Trigger"],
+   [32,2,"Steps"],
+   [51,2,"Decision points"],
+   [58,2,"Quality gate"],
+   [64,2,"Worked example: Tharwa Advisory"],
+   [78,2,"Failure modes"]
   ]},
   {"file":
    "playbook-char-crowd-mocap.md",
@@ -1687,7 +1687,7 @@
   ]},
   {"file":
    "playbook-char-mascot-3d.md",
-   "hash":"ab5720e19c",
+   "hash":"fa34f28566",
    "tags":[
    "mascot","frame","three","frames","looks","playbook",
    "render-engines-and-cost","body"
@@ -1703,19 +1703,19 @@
   ]},
   {"file":
    "playbook-char-toon-anime.md",
-   "hash":"84b7a63e07",
+   "hash":"8c5823296a",
    "tags":[
-   "frames","character","twos","playbook","rendered","shader","camera",
-   "hull"
+   "character","frame","frames","playbook","shader","film","hull",
+   "inverted"
   ],"sections":[
    [1,1,"Playbook: a toon or anime-style character film"],
-   [17,2,"Choosing"],
-   [26,2,"Trigger"],
-   [32,2,"Steps"],
-   [52,2,"Decision points"],
-   [61,2,"Quality gate"],
-   [68,2,"Worked example: Daleel Home Care"],
-   [82,2,"Failure modes"]
+   [16,2,"Choosing"],
+   [25,2,"Trigger"],
+   [31,2,"Steps"],
+   [48,2,"Decision points"],
+   [57,2,"Quality gate"],
+   [64,2,"Worked example: Daleel Home Care"],
+   [76,2,"Failure modes"]
   ]},
   {"file":
    "repos-b3.md",
@@ -1814,25 +1814,25 @@
   ]},
   {"file":
    "playbook-car-film.md",
-   "hash":"88a69e2d5b",
+   "hash":"240b822fc6",
    "tags":[
-   "frames","shot","road","brief","camera","done","ffmpeg","hero"
+   "frames","shot","road","camera","done","ffmpeg","hero","note"
   ],"sections":[
    [1,1,"Playbook: car and vehicle film, brief to FFmpeg"],
    [11,2,"Choosing"],
    [24,2,"Trigger and inputs"],
    [32,2,"Steps"],
    [59,2,"Decision points"],
-   [72,2,"FFmpeg finish"],
-   [86,2,"Quality gate"],
-   [97,2,"Output"],
-   [102,2,"Failure modes"],
-   [108,2,"Effort"],
-   [113,2,"Worked example (invented client)"]
+   [70,2,"FFmpeg finish"],
+   [84,2,"Quality gate"],
+   [95,2,"Output"],
+   [100,2,"Failure modes"],
+   [106,2,"Effort"],
+   [111,2,"Worked example (invented client)"]
   ]},
   {"file":
    "playbook-destruction-explosion.md",
-   "hash":"6200dcde2e",
+   "hash":"a6f52886cb",
    "tags":[
    "bake","breaking","dust","frame","frames","done","film","fire"
   ],"sections":[
@@ -1850,7 +1850,7 @@
   ]},
   {"file":
    "playbook-shooter-style.md",
-   "hash":"a87ee393c4",
+   "hash":"86362a77c5",
    "tags":[
    "flash","brief","frames","eevee","done","ffmpeg","fits","frame"
   ],"sections":[

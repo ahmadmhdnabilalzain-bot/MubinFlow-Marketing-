@@ -617,23 +617,23 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14716667
+   "bytes": 14715709
   },
   "logo-and-identity/studies": {
    "files": 2260,
-   "bytes": 11280315
+   "bytes": 11280367
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12943652
+   "bytes": 12942694
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13883226
+   "bytes": 13882268
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11305184
+   "bytes": 11305278
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1608,
-   "bytes": 10553669
+   "bytes": 10553763
   },
   "seo-geo/craft": {
    "files": 956,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152532
+   "bytes": 11152626
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10189482
+   "bytes": 10189576
   },
   "website/order-steps": {
    "files": 61,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5538061
+   "bytes": 5537103
   },
   "seo-geo/studies": {
    "files": 835,
-   "bytes": 4601003
+   "bytes": 4601055
   },
   "social-content/rules": {
    "files": 33,
@@ -13997,9 +13997,9 @@
       "character-grease-pencil-2d.md": [
        "Characters: 2D animation and 2D in a 3D scene",
        "Read: 2026-12-13 from the Blender 5.3 manual; r...",
-       "c1c174f33ae32731",
+       "421bb973d0070cd7",
        "studies",
-       8446
+       8370
       ],
       "character-hair-cloth-crowds.md": [
        "Characters: hair, fur, cloth and crowds",
@@ -14025,9 +14025,9 @@
       "character-looks-toon-npr.md": [
        "Characters: toon, anime and other non-photoreal...",
        "Read: 2026-12-13 from the Blender 5.3 manual an...",
-       "7619b3c441dc6a97",
+       "35a2cdb9e73bf30d",
        "studies",
-       10663
+       10325
       ],
       "character-mocap-retarget.md": [
        "Characters: motion capture, retargeting and cycles",
@@ -14053,16 +14053,16 @@
       "index.md": [
        "Characters and animation: index (unit B3)",
        "Read: 2026-12-13. Read this first for any film...",
-       "12f04afe5a351693",
+       "de2c77bc0d75574d",
        "studies",
-       2933
+       2926
       ],
       "playbook-char-2d-mixed.md": [
        "Playbook: 2D and mixed 2D-in-3D character film",
        "Read: 2026-12-13; method from the character fil...",
-       "12a6930d0009ea27",
+       "bae601b237e1436a",
        "studies",
-       3446
+       3438
       ],
       "playbook-char-crowd-mocap.md": [
        "Playbook: captured motion and crowds",
@@ -14081,16 +14081,16 @@
       "playbook-char-mascot-3d.md": [
        "Playbook: a 3D mascot film, brief to FFmpeg",
        "Read: 2026-12-13; method from the character fil...",
-       "28f75c134481818c",
+       "a18a2061c2036768",
        "studies",
-       4872
+       4861
       ],
       "playbook-char-toon-anime.md": [
        "Playbook: a toon or anime-style character film",
        "Read: 2026-12-13; method from the character fil...",
-       "791dfcb93afeda24",
+       "320a0b2f5e25898b",
        "studies",
-       3613
+       3242
       ],
       "repos-b3.md": [
        "Open repositories for characters and animation...",
@@ -14124,24 +14124,24 @@
       ],
       "playbook-car-film.md": [
        "Playbook: car and vehicle film, brief to FFmpeg",
-       "Verified: 2026-12-14 (read in full; arithmetic...",
-       "bb8986d3a7a2c0b9",
+       "Verified: 2026-12-14 (read in full; encode flag...",
+       "505aa3328800a0e2",
        "studies",
-       6241
+       6124
       ],
       "playbook-destruction-explosion.md": [
        "Playbook: destruction and explosion film, brief...",
        "Verified: 2026-12-14 (read in full; arithmetic...",
-       "9ad76cbed0694adc",
+       "a972c9a0bebd1530",
        "studies",
-       6227
+       6228
       ],
       "playbook-shooter-style.md": [
        "Playbook: shooter-style action film, brief to F...",
        "Verified: 2026-12-14 (read in full; FFmpeg 6.1....",
-       "e1af0cb240d3e2e4",
+       "9ed9b499c7a59d3e",
        "studies",
-       5586
+       5503
       ],
       "repos-vehicles-action.md": [
        "Open repositories, add-ons and free assets: veh...",
@@ -14232,7 +14232,7 @@
     "playbook-motion-led.md": [
      "Playbook: motion-led film",
      "Verified: 2026-12-10.",
-     "83a1b542c63ab911",
+     "07dae614abad65fb",
      "craft",
      3736
     ],
@@ -14260,9 +14260,9 @@
     "render-engines-and-cost.md": [
      "Render engines and cost",
      "Verified: 2026-12-10 (Blender 5.3; RunPod price...",
-     "bfc9ee96b0c9dd03",
+     "d5309426a999b373",
      "craft",
-     6079
+     6078
     ],
     "render-output-settings.md": [
      "Render and output settings",
@@ -14400,9 +14400,9 @@
     "vse-proxies-sync-framerates.md": [
      "Proxies, frame rates and sync",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "a2ca8e95a018690f",
+     "44d81f302907d976",
      "craft",
-     2884
+     2920
     ],
     "vse-versus-resolve-premiere.md": [
      "Blender against Resolve and Premiere",
@@ -24358,7 +24358,7 @@
     "filtergraphs.md": [
      "Filtergraphs",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "0d4d3c8ba41e7d73",
+     "b60e54fafd39b7f3",
      "craft",
      5926
     ],
@@ -24372,9 +24372,9 @@
     "gif-webp-avif.md": [
      "GIF, WebP and AVIF",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "5c1d535af2cff132",
+     "7bb8286653e6613e",
      "craft",
-     4849
+     4917
     ],
     "hardware-encoders-and-licence.md": [
      "Hardware encoders and the licence rule",
@@ -24549,9 +24549,9 @@
     "timestamps-and-variable-frame-rate.md": [
      "Timestamps and variable frame rate",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "ad1bd29e284ace7b",
+     "0492ed19e31e6298",
      "craft",
-     6262
+     6273
     ],
     "transitions-xfade-acrossfade.md": [
      "Transitions: xfade and acrossfade",
@@ -27593,9 +27593,9 @@
       "stickers.md": [
        "Stickers, emoji and messaging assets",
        "Verified: 2026-12-13",
-       "ea50fd0784605a9d",
+       "eeb02f7f9d6dd83f",
        "studies",
-       3775
+       3827
       ],
       "tools-canva-depth.md": [
        "Canva depth: brand kits, templates, resizing an...",
@@ -32957,9 +32957,9 @@
     "character-and-rigs.md": [
      "Two-dimensional character and object animation,...",
      "Verified: 2026-12-14",
-     "2e8f9b20d1bc86ab",
+     "146ed06213ab729a",
      "craft",
-     7718
+     7723
     ],
     "choreography.md": [
      "Choreography and the hierarchy of a frame",
@@ -33048,9 +33048,9 @@
     "feedback-notes.md": [
      "Feedback notes on a motion piece",
      "Verified: 2026-12-14",
-     "68eb68de1039bc42",
+     "3fc269c43a3ac38f",
      "craft",
-     6060
+     6057
     ],
     "holds-and-ambient-motion.md": [
      "Holds and ambient motion",
@@ -33160,9 +33160,9 @@
     "principles-as-numbers.md": [
      "Principles of motion as numbers",
      "Read first, before any motion is specified. It...",
-     "86f6a58459f1a529",
+     "03b7dcffbdbea573",
      "craft",
-     7860
+     7838
     ],
     "product-and-hook-frame.md": [
      "The product, and the hook frame",

@@ -1797,18 +1797,18 @@
   ]},
   {"file":
    "stickers.md",
-   "hash":"b9bd2db744",
+   "hash":"421f04635c",
    "tags":[
-   "stickers","brand","animated","community","pack","size","chat",
-   "judgment"
+   "stickers","brand","size","animated","community","pack","chat",
+   "coloured"
   ],"sections":[
    [1,1,"Stickers, emoji and messaging assets"],
    [11,2,"When to use"],
    [19,2,"Specification"],
    [31,2,"Design"],
    [54,2,"Animated"],
-   [67,2,"Choosing"],
-   [81,2,"Checks"]
+   [68,2,"Choosing"],
+   [82,2,"Checks"]
   ]},
   {"file":
    "tools-canva-depth.md",

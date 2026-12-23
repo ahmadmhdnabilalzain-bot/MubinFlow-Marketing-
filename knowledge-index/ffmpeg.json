@@ -286,7 +286,7 @@
   ]},
   {"file":
    "filtergraphs.md",
-   "hash":"735bd514a8",
+   "hash":"098a16318b",
    "tags":[
    "filter","graph","complex","ffmpeg","output","files","scale","script"
   ],"sections":[
@@ -320,19 +320,19 @@
   ]},
   {"file":
    "gif-webp-avif.md",
-   "hash":"01ddd89c6e",
+   "hash":"42a33d485e",
    "tags":[
-   "webp","avif","still","looping","animated","palette","dither","ffmpeg"
+   "webp","avif","still","animated","looping","palette","size","colours"
   ],"sections":[
    [1,1,"GIF, WebP and AVIF"],
    [8,2,"When to use which"],
    [23,2,"A good GIF: a palette"],
-   [46,2,"Animated WebP"],
-   [58,2,"WebP and AVIF stills"],
-   [73,2,"Animated AVIF"],
-   [84,2,"Decision rules"],
-   [93,2,"Advanced: sizes on one clip (2026-12-14)"],
-   [121,2,"Choosing"]
+   [47,2,"Animated WebP"],
+   [59,2,"WebP and AVIF stills"],
+   [74,2,"Animated AVIF"],
+   [85,2,"Decision rules"],
+   [94,2,"Advanced: sizes on one clip (2026-12-14)"],
+   [122,2,"Choosing"]
   ]},
   {"file":
    "hardware-encoders-and-licence.md",
@@ -756,7 +756,7 @@
   ]},
   {"file":
    "timestamps-and-variable-frame-rate.md",
-   "hash":"d27e5699cc",
+   "hash":"2e96f24795",
    "tags":[
    "rate","frame","frames","file","audio","timestamps","duration","mode"
   ],"sections":[
