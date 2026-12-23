@@ -204,7 +204,8 @@ the reading again from the first word.
 ## 18. Speed
 
 First picture about 0.6 s, load 1.1 s (computed). The loader before the
-journey took about 14 s on the test machine. 60 frames a second.
+journey took about 14 s on the test machine. 60 frames a second (one
+later reading on the first screen said 37).
 
 ### Figures
 
@@ -268,8 +269,8 @@ scene; long waits with nothing moving on the introduction.
 ## Second look
 
 23 December 2026, lane r20, at ten pictures a second, counted with
-`tools/sheets-seen.mjs`. Sheets opened: desktop 170 of 170 sheets, phone 17
-of 17 sheets, return walk 32 of 32 sheets.
+`tools/sheets-seen.mjs`. Sheets opened: desktop 171 of 171 sheets, phone 18
+of 18 sheets, return walk 33 of 33 sheets (sound pictures included).
 
 | Point | Corrected or added |
 |---|---|
@@ -281,18 +282,42 @@ of 17 sheets, return walk 32 of 32 sheets.
 | 3 | the sphere at the end is pulled back by scrolling back up |
 | 18 | the park loader takes about 10 s, not 6 |
 
-Return visit, same day: phone 34 of 34 sheets, tablet 14 of 14 sheets and
-a short desktop run 4 of 4 sheets opened. The phone run shows the menu rows
-sliding in from alternate sides in about 0.7 s, the park loader in about
-4.5 s, a 6 s flight to the Aquarium and its own swimming-fish loader of
-about 2 s. The 391 s desktop recording of that visit is still being opened.
+Return visit, same day: phone 34 of 34 sheets, tablet 14 of 14 sheets, a
+short desktop run 4 of 4 sheets and the long desktop run 179 of 179 sheets
+opened (sound picture included). The phone run shows the menu rows sliding
+in from alternate sides in about 0.7 s, the park loader in about 4.5 s, a 6 s
+flight to the Aquarium and its own swimming-fish loader of about 2 s.
+
+The long desktop run (391 s) adds, by its own clock:
+
+- Gate: words light one at a time, 8.5 s in all; Continue works throughout.
+  NL fades the text out and back in Dutch in under 1 s and starts again.
+- Menu (46 s): five columns wipe in at different speeds in about 1 s.
+- A menu column flies the camera to its building, doors open and the screen
+  floods with that area's colour, then its loader. Aquarium: about 50 s,
+  held at 84 per cent for 19. Rainforest, Invisible, Stars: 2 to 4 s.
+- Each area enters its own way: a wavy waterline rises; a swarm of
+  butterflies wipes across; a circle closes and two eyepieces merge into
+  one; a thin line opens into a lens onto space, then a 5 s flight to Earth.
+- First visit to a stop: a medal pops in the centre and flies to the ring.
+- Invisible: the focus knob drifts and blurs the view; dragging it or
+  picking a creature brings one into focus and blurs the rest.
+- Pin card (191 s): the rest of the park loses colour; the card's film cuts
+  every 2 to 3 s; the voice bolds each word as it says it.
+- Planet dots: a name over the dot, a 2 s flight with star streaks, then a
+  card with image credit, width, size against Earth and the next planet.
+- "Your round": six stops, ticks, and "Do it all and win The Six Worlds".
+- Not-found: the green page fades in under 0.5 s; the flamingo bobs.
+- Sound, from levels and spectrogram: none until the voice at 20 s, then a
+  different bed for each area and short clicks and chimes.
+- A fault: the camera passes through tree crowns on the way to the
+  butterflies and leaves flat dark holes for about 2 s.
 
 ## Where this stands
 
 Not marked as studied; the lead decides. The return visit opened the area
-screens, the not-found page, a pin's card, the round panel, the volume
-slider, and the phone and tablet looks. Its desktop sheets are still being
-opened.
+screens, the not-found page, a pin's card, a planet's card, the round panel,
+the volume slider, and the phone and tablet looks.
 
 Unseen: the journey scenes on the phone: the return walk there stopped at
 the introduction and left by the menu. Unseen: the sound by ear: the brief
