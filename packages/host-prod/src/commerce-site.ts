@@ -6,6 +6,7 @@ import { clientLine, shownLang } from "../../../org/client-arabic/lines";
 import type { ProdHost } from "./build";
 import { bookingOf, originOf } from "./commerce-booking";
 import { catalogOf, policyOf, readSettings } from "./commerce-settings";
+import { idFrom, logError } from "./error-log";
 
 const DAY = 86_400_000;
 
@@ -24,10 +25,16 @@ export async function siteCommerce(h: ProdHost, client: string) {
   };
 }
 
-/** Each page of a delivered site links to the client's own pages. */
+/** Each page of a delivered site links to the client's own pages. A
+ * lookup that fails is logged and never holds the delivery back. */
 export async function linkCommerce(h: ProdHost, client: string,
   files: SiteFile[]): Promise<SiteFile[]> {
-  const site = await siteCommerce(h, client);
+  let site: Awaited<ReturnType<typeof siteCommerce>>;
+  try { site = await siteCommerce(h, client); } catch (x) {
+    logError(x, { correlationId: idFrom("site-links", client),
+      step: "site-links", owner: client, ts: new Date().toISOString() });
+    return files;
+  }
   if (!site.booking && !site.shop) return files;
   return files.map((f) => {
     if (!f.path.endsWith(".html")) return f;

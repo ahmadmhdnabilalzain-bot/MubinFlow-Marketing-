@@ -1,7 +1,8 @@
 import { recordedDoor } from "@payroll/marketing-site-shop";
 import { describe, expect, it } from "vitest";
 import {
-  cancelBooking, clientOrderAct, confirmByOwner, saveSettings,
+  cancelBooking, clientOrderAct, confirmByOwner, linkCommerce,
+  saveSettings, siteCommerce,
 } from "../src";
 import {
   buyer, CLIENT, HOUR, settings, who, world,
@@ -230,5 +231,20 @@ describe("paying online, on the stand-in door", () => {
     delete process.env.MARKETING_OPERATIONS_EMAIL;
     expect((await w.mail()).filter((m) => m.to === "team@example.ae"))
       .toHaveLength(1);
+  });
+});
+
+describe("a delivered site", () => {
+  it("links to the client's own pages from what they saved", async () => {
+    const w = await world();
+    const page = { path: "index.html", bytes: new TextEncoder()
+      .encode('<html lang="en"><body><h1>Hi</h1></body></html>') };
+    const [out] = await linkCommerce(w.h, CLIENT, [page]);
+    const html = new TextDecoder().decode(out!.bytes);
+    expect(html).toContain(`/site/${CLIENT}/book?lang=en`);
+    expect(html).toContain(`/site/${CLIENT}/shop?lang=en`);
+    const site = await siteCommerce(w.h, CLIENT);
+    expect(site.booking!.slots.length).toBeGreaterThan(0);
+    expect(site.shop!.products[0]!.id).toBe("cake");
   });
 });
