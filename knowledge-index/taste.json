@@ -3720,7 +3720,7 @@
   ]},
   {"file":
    "landonorris.md",
-   "hash":"fd5378bb74",
+   "hash":"d45aaf6ab7",
    "tags":[
    "lime","helmet","pages","track","phone","screen","lines","photo"
   ],"sections":[
@@ -3746,7 +3746,8 @@
    [308,2,"19. The owner's words"],
    [319,2,"20. Why it feels expensive"],
    [330,2,"21. For our agents"],
-   [350,2,"Second look"]
+   [350,2,"Second look"],
+   [370,2,"Where this stands"]
   ]},
   {"file":
    "lexis-world.md",
@@ -3840,9 +3841,9 @@
   ]},
   {"file":
    "messenger-abeto.md",
-   "hash":"6026e7fd23",
+   "hash":"3977f4dc87",
    "tags":[
-   "button","camera","walk","second","letter","begin","planet","white"
+   "button","camera","walk","letter","second","opening","begin","planet"
   ],"sections":[
    [1,1,"Messenger (Abeto)"],
    [18,2,"1. Page list"],
@@ -3857,16 +3858,17 @@
    [119,2,"10. Page changes"],
    [124,2,"11. Buttons, links, cursor"],
    [141,2,"12. Play"],
-   [158,2,"13. Pictures and film"],
-   [162,2,"14. Sound"],
-   [171,2,"15. Words"],
-   [178,2,"16. How it sells"],
-   [184,2,"17. Phone"],
-   [203,2,"18. Speed"],
-   [212,2,"19. The owner's words"],
-   [221,2,"20. Why it feels expensive"],
-   [232,2,"21. For our agents"],
-   [247,2,"Second look"]
+   [164,2,"13. Pictures and film"],
+   [168,2,"14. Sound"],
+   [177,2,"15. Words"],
+   [184,2,"16. How it sells"],
+   [190,2,"17. Phone"],
+   [209,2,"18. Speed"],
+   [218,2,"19. The owner's words"],
+   [227,2,"20. Why it feels expensive"],
+   [238,2,"21. For our agents"],
+   [253,2,"Second look"],
+   [271,2,"Where this stands"]
   ]},
   {"file":
    "monet-100.md",

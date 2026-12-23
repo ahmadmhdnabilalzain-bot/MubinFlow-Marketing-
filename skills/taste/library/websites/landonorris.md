@@ -366,3 +366,12 @@ replaces an earlier look made from a sample.
 | 18 | frame rates on On Track and the circuit |
 
 Unseen: the Store (another site).
+
+## Where this stands
+
+Sheets seen of made: desktop 147 of 147, phone 27 of 27 and 17 of 17; the
+three sound pictures are blank, which agrees with point 14. Sheets 128 to
+147 and the sound pictures were opened again on 23 December and add
+nothing new. The return recordings (check-3 002-desktop, 012-phone) were
+read at one picture a second, the circuit change at thirty. Open: the
+Store (another site). Marked studied. Next step: none for this site.

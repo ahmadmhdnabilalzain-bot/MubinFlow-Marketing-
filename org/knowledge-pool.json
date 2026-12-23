@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2794,
-   "bytes": 14964900
+   "bytes": 14966486
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42704,9 +42704,9 @@
       "landonorris.md": [
        "Lando Norris",
        "3D helmet, three inner pages and a store elsewhere",
-       "f13d78f6a20851b4",
+       "763d663dc53f6be2",
        "studies",
-       19210
+       19661
       ],
       "lexis-world.md": [
        "Lexi's World",
@@ -42746,9 +42746,9 @@
       "messenger-abeto.md": [
        "Messenger (Abeto)",
        "with other visitors",
-       "c90ee8ac7a0f55ef",
+       "c20158e916774ca3",
        "studies",
-       12296
+       13431
       ],
       "monet-100.md": [
        "100 Years Without Monet",

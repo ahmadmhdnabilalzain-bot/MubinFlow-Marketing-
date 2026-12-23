@@ -5,7 +5,12 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-75 commits touched the pool's map, scope, cards or door in the last day:
+79 commits touched the pool's map, scope, cards or door in the last day:
+- tracing-art: mend arrival, chapters, ledger, tablet, not-found from all
+  sheets
+- star-atlas: mend flight, rail, ending, not-found and tablet from all sheets
+- messenger-abeto: phone walk mended from all its sheets
+- messenger-abeto: mended from all desktop sheets and the return visit
 - Merge fix: one sector floors line in the taste pack index
 - Second look: Sea Shepherd checked against its recordings
 - Second look: Rivian checked against its recordings
@@ -14,23 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Second look: Lando Norris checked against its recordings
 - Second look: BBF method note
 - Messenger study: keep our own limits out of the public file
-- Second look: BBF filed in the pool
-- Gaming, sports and entertainment sector floor, from the five studies
-- Second look: Hubtown corrected from the recordings; revisit still due
-- Sector bar study-f: the climate, sustainability and non-profit guide
 
-Ingest journal: 735 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 737 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4966 sources, 27952 KB.
+4966 sources, 27953 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
 | craft | 1738 | 11046 KB |
 | taste | 96 | 311 KB |
-| studies | 2794 | 14614 KB |
+| studies | 2794 | 14616 KB |
 | review-bar | 245 | 1297 KB |
 | order-steps | 61 | 400 KB |
 
@@ -44,7 +45,7 @@ Ingest journal: 735 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10625 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 793 (4864 KB) are this
+2386 (12463 KB) are shared with some services; 793 (4866 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)

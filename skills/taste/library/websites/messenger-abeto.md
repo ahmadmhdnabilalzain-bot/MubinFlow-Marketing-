@@ -153,7 +153,13 @@ System arrow and hand only.
 - A later visit began by a boat in the harbour with another default
   character, so start and figure are not fixed.
 - Meet others: several strangers moved through the same street.
-- Errands are the goal; none was finished in our walk.
+- Errands are the goal; none was finished in our walk. One was opened
+  (check-3 001-desktop): beside the man at the boat the camera moves low
+  and close, an orange name tag reads "Captain Steve", and in typed lines
+  he tells of lock boxes found while diving and a letter for a man called
+  Dave at a place called Smelly Falls. Her own tag is blue, his orange.
+- Holding the pointer down walks her toward it; a short click often only
+  turns her or the camera.
 
 ## 13. Pictures and film
 
@@ -261,3 +267,16 @@ were merged in; where they differed, the frames of this look stand.
 | 17 | tablet seen; camera fault on the phone |
 
 Unseen: a finished errand; what the sounds are, by ear.
+
+## Where this stands
+
+Sheets seen of made: desktop 60 of 60, phone 16 of 16 and 19 of 19, opened
+by check-3 (the checker tool counts fewer for this session, because it
+reads only the session's recent record). Not marked studied. Open, from
+the lead: finish one errand to its reward and the list afterwards; walk
+with the list open (seen once, not timed); hover and press of the outfit
+button, its arrows and the ten gestures at thirty a second; the kinds of
+sound from levels and spectrogram beside the film, and remove the older
+account's line in point 14; walk the tablet. Next step: cut check-3
+001-desktop (642 s, not yet cut into sheets) for the errand's opening,
+then visit again and deliver the letter at Smelly Falls.

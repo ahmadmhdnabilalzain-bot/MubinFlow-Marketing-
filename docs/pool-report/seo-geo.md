@@ -5,7 +5,12 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-75 commits touched the pool's map, scope, cards or door in the last day:
+79 commits touched the pool's map, scope, cards or door in the last day:
+- tracing-art: mend arrival, chapters, ledger, tablet, not-found from all
+  sheets
+- star-atlas: mend flight, rail, ending, not-found and tablet from all sheets
+- messenger-abeto: phone walk mended from all its sheets
+- messenger-abeto: mended from all desktop sheets and the return visit
 - Merge fix: one sector floors line in the taste pack index
 - Second look: Sea Shepherd checked against its recordings
 - Second look: Rivian checked against its recordings
@@ -14,10 +19,6 @@ token is counted as four characters unless a line says it was measured.
 - Second look: Lando Norris checked against its recordings
 - Second look: BBF method note
 - Messenger study: keep our own limits out of the public file
-- Second look: BBF filed in the pool
-- Gaming, sports and entertainment sector floor, from the five studies
-- Second look: Hubtown corrected from the recordings; revisit still due
-- Sector bar study-f: the climate, sustainability and non-profit guide
 
 Ingest journal: 50 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
