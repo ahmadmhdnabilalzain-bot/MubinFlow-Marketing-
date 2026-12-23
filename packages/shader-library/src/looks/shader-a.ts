@@ -1,0 +1,8 @@
+// Lane shader-a: every design, its technique, its one look row and the
+// entry the agents choose from.
+import { SOLIDS_A } from "./shader-a-solids";
+import { rowA, techniqueA, type SpecA } from "./shader-a-spec";
+
+export const SPECS_A: readonly SpecA[] = [...SOLIDS_A];
+export const TECHNIQUES_A = SPECS_A.map(techniqueA);
+export const ROWS_A = SPECS_A.map(rowA);

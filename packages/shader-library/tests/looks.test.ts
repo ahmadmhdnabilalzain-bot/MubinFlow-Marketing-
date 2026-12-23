@@ -19,20 +19,25 @@ import { marketingLookExport, marketingLookPrompt }
   from "../src/looks/export";
 import { LOOK_SLOTS, marketingLookFragment } from "../src/looks/glsl";
 import type { MarketingLookRow } from "../src/looks/types";
+import { ROWS_A } from "../src/looks/shader-a";
 
 const LOOKS = looksJson as MarketingLookRow[];
 const ROOT = path.resolve(__dirname, "../../..");
 const cat = catalogueRows() as unknown as { url: string;
   controls: { ranges: string[] } }[];
+const OWN = new Set(ROWS_A.map((r) => r.id));
 const schemaOf = (r: MarketingLookRow) => marketingLookSchema(r,
   marketingTechniqueById(r.tech));
 
 describe("the looks answer the catalogue", () => {
   it("has one look for every catalogue shader row, none extra", () => {
     const urls = cat.map((r) => r.url).sort();
-    const answered = LOOKS.flatMap(answersOf).sort();
-    expect(answered).toEqual(urls);
-    expect(LOOKS.length).toBe(urls.length);
+    const theirs = LOOKS.filter((l) => !OWN.has(l.id));
+    expect(theirs.flatMap(answersOf).sort()).toEqual(urls);
+    expect(theirs.length).toBe(urls.length);
+    // the rest are our own designs, each listed once in its lane
+    expect(LOOKS.length).toBe(urls.length + ROWS_A.length);
+    expect(LOOKS.slice(urls.length)).toEqual(ROWS_A);
   });
   it("carries every range of its row, same bounds, step and default",
     () => {

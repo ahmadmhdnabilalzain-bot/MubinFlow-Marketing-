@@ -10,6 +10,7 @@ import { marketingPaletteAt, MARKETING_PALETTES }
   from "../src/looks/palettes";
 import { marketingTechniqueById } from "../src/looks/techniques";
 import { BESPOKE } from "../src/looks/bespoke";
+import { ROWS_A } from "../src/looks/shader-a";
 import type { MarketingLookRow } from "../src/looks/types";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -93,7 +94,8 @@ export function generate(): MarketingLookRow[] {
     const n = (seenName.get(base) ?? 0) + 1; seenName.set(base, n);
     l.name = n === 1 ? base : `${base} ${n}`;
   }
-  return out;
+  // our own designs follow; they answer no catalogue page
+  return [...out, ...ROWS_A];
 }
 
 /** Compact JSON, broken after commas so no line passes 78 characters. */
@@ -122,7 +124,9 @@ export const toText = (rows: MarketingLookRow[]): string => "[\n"
 /** A page url is the shared base plus its slug, so no line is long. */
 export const toSources = (rows: MarketingLookRow[]): string => {
   const base = "https://horizonx.so/shaders/";
-  const pages = Object.fromEntries(rows.map((r) => {
+  const own = new Set(ROWS_A.map((r) => r.id));
+  const theirs = rows.filter((r) => !own.has(r.id));
+  const pages = Object.fromEntries(theirs.map((r) => {
     if (!r.answers[0]!.startsWith(base)) throw new Error(r.answers[0]);
     return [r.id, r.answers[0]!.slice(base.length)];
   }));
