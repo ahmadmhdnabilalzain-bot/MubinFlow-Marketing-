@@ -22023,6 +22023,20 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-product-action.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* on their screen; \"never\" while they were told it will ",
+    "not. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-product-actions.test.ts",
+    "packages/contract/tests/marketing-product-c9.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-product-adjust.ts",
    "rules": 1,
    "kinds": "all",
@@ -25578,7 +25592,7 @@
   },
   {
    "id": "packages/engine/src/marketing/silence-action.ts",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// by the rule: 48 hours unless the client chose longer, ",
@@ -30865,12 +30879,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/queue-silence.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "/** The client's hours from their own setting: whole ",
-    "hours, \"never\", or ⏎ // Stamped only if the engine would ",
-    "then carry it out: a flag, an"
+    "/** The client's own setting: whole hours, \"never\", or ",
+    "absent for the ⏎ /** The date to keep for a screen shown ",
+    "at `now`: never earlier than"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36449,11 +36463,9 @@
     "/** 4jg: a custom cursor never replaces the native one on ",
     "touch or"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-check/tests/sample-quotes-gate.test.ts"
    ]
   },
   {
@@ -36523,11 +36535,9 @@
     "// In a right-to-left line the previous logical character ",
     "must sit to"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-check/tests/sample-quotes-gate.test.ts"
    ]
   },
   {
@@ -41317,7 +41327,7 @@
    "check": "code",
    "evidence": [
     "packages/web-capture/tests/fixes.test.ts",
-    "packages/web-capture/tests/round2-robots.test.ts"
+    "packages/web-capture/tests/robots-unreachable.test.ts"
    ]
   },
   {
@@ -41448,7 +41458,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/web-read/tests/review-site.test.ts"
+    "packages/web-read/tests/review-site.test.ts",
+    "packages/web-read/tests/robots-unreachable.test.ts"
    ]
   },
   {
@@ -42226,6 +42237,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/promise.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never brings approval forward: what waits keeps the ",
+    "longest window it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/records.ts",
    "rules": 2,
    "kinds": "all",
@@ -42803,6 +42829,22 @@
    "evidence": [
     "packages/worker-service/tests/social-month-kit.ts",
     "packages/worker-service/tests/social-order-kit.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-promise.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// matter for a campaign idea a \"never\" client has not ",
+    "picked. ⏎ /** A \"never\" client with no idea picked after ",
+    "two days is one matter"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
