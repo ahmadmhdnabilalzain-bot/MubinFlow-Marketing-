@@ -972,5 +972,19 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5ar",
+  "grade": "partial",
+  "unit": "w-film-standard",
+  "plan": [
+   "Guides made from the 21 films reach the film makers, the film making",
+   "gaps are closed, and each finished film is compared with the bar."
+  ],
+  "files": [
+   "docs/briefs/lead-notes.md"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
  }
 ]
