@@ -5,7 +5,7 @@
 // the line, so the client never approves half a thought.
 import { randomUUID } from "node:crypto";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
-import type { Ans, Json } from "./call";
+import type { Ans, Code, Json } from "./call";
 import {
   digestOf, type Change, type ChangeSet, type Made,
 } from "./changes";
@@ -21,27 +21,31 @@ type Seen = Map<string, string>;
 const MAX = 50, TEXT = /^[^\u0000-\u001f\u007f]{1,300}$/u;
 const bad = (n: number, m: string) => marketingRefuse("invalid-input",
   `change ${n + 1}: ${m}`);
+/** The site's refusal under its own code, with the change named. */
+const at = (n: number, r: { code: Code; message: string }) =>
+  marketingRefuse(r.code, `change ${n + 1}: ${r.message}`);
 const txt = (v: unknown): v is string => typeof v === "string"
   && TEXT.test(v);
 
 
 /** The value now, remembering earlier changes in this same set. */
 async function current(ctx: Ctx, client: string, t: Target, f: string,
-  seen: Seen): Promise<{ v: string; rec: Json } | { err: string }> {
+  n: number, seen: Seen):
+  Promise<{ v: string; rec: Json } | Extract<Made, { err: unknown }>> {
   const key = `${t.type}:${t.id}:${f}`;
   const r = await record(ctx, client, t);
-  if (!r.ok) return { err: r.message };
+  if (!r.ok) return { err: at(n, r) };
   const v = seen.get(key) ?? valueOf(r.data, f);
-  return v === undefined ? { err: `the site does not show ${f}` }
+  return v === undefined ? { err: bad(n, `the site does not show ${f}`) }
     : { v, rec: r.data };
 }
 
+/** A path or an address that a browser would open on this site. */
 function sameHost(ctx: Ctx, client: string, url: string): boolean {
-  if (url.startsWith("/") && !url.startsWith("//")) return true;
   try {
-    const base = ctx.o.site(client)?.baseUrl ?? "";
-    return new URL(url).host === new URL(base).host
-      && /^https?:$/.test(new URL(url).protocol);
+    const base = new URL(ctx.o.site(client)?.baseUrl ?? "");
+    const u = url.startsWith("/") ? new URL(url, base) : new URL(url);
+    return u.host === base.host && /^https?:$/.test(u.protocol);
   } catch { return false; }
 }
 
@@ -50,10 +54,11 @@ async function simple(ctx: Ctx, client: string, q: Req, n: number,
   const t = checkTarget(q);
   if (!("type" in t)) return { err: bad(n, t.message) };
   if (!txt(to)) return { err: bad(n, "to: text, 1 to 300 characters") };
-  const c = await current(ctx, client, t, field, seen);
-  if ("err" in c) return { err: bad(n, c.err) };
+  const c = await current(ctx, client, t, field, n, seen);
+  if ("err" in c) return c;
   return { change: { kind: q.kind, target: t, field, before: c.v,
-    after: to, diff: `- ${c.v}\n+ ${to}` } };
+    after: to, diff: `- ${c.v}\n+ ${to}` },
+  seen: [`${t.type}:${t.id}:${field}`, to] };
 }
 
 async function seoField(ctx: Ctx, client: string, q: Req, n: number,
@@ -62,7 +67,7 @@ async function seoField(ctx: Ctx, client: string, q: Req, n: number,
   if (!("type" in t) || t.type === "media") return { err: bad(n,
     "target: { type: page or post; id }") };
   const r = await record(ctx, client, t);
-  if (!r.ok) return { err: bad(n, r.message) };
+  if (!r.ok) return { err: at(n, r) };
   const key = seoOf(r.data).descKey;
   if (!key) return { err: marketingRefuse("not-exposed", `change ${n + 1}`
     + ": the site does not expose a Yoast or Rank Math description "
@@ -75,8 +80,8 @@ async function inContent(ctx: Ctx, client: string, q: Req, n: number,
   const t = checkTarget(q);
   if (!("type" in t) || t.type === "media") return { err: bad(n,
     "target: { type: page or post; id }") };
-  const c = await current(ctx, client, t, "content", seen);
-  if ("err" in c) return { err: bad(n, c.err) };
+  const c = await current(ctx, client, t, "content", n, seen);
+  if ("err" in c) return c;
   const e = q.kind === "heading"
     ? editHeading(c.v, Number(q.level), String(q.from), String(q.to))
     : editLink(c.v, String(q.anchor), String(q.url));
@@ -107,7 +112,9 @@ async function make(ctx: Ctx, client: string, q: Req, n: number,
     case "meta-description": return seoField(ctx, client, q, n, seen);
     case "heading": case "internal-link":
       return inContent(ctx, client, q, n, seen);
-    case "redirect": return redirectBefore(ctx, client, q, n);
+    case "redirect": return seen.has(`redirect:${q.from}`)
+      ? { err: bad(n, "this set already redirects that path") }
+      : redirectBefore(ctx, client, q, n);
     default: return { err: bad(n, "kind: title, meta-description, "
       + "heading, alt-text, internal-link or redirect") };
   }
