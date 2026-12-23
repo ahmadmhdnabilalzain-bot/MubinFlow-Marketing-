@@ -20,18 +20,18 @@ token is counted as four characters unless a line says it was measured.
 - The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
 
-Ingest journal: 698 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 699 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4954 sources, 27842 KB.
+4954 sources, 27844 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
 | craft | 1738 | 11046 KB |
 | taste | 101 | 337 KB |
-| studies | 2778 | 14482 KB |
+| studies | 2778 | 14484 KB |
 | review-bar | 244 | 1294 KB |
 | order-steps | 61 | 400 KB |
 
@@ -45,7 +45,7 @@ Ingest journal: 698 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10625 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 781 (4754 KB) are this
+2386 (12463 KB) are shared with some services; 781 (4756 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)

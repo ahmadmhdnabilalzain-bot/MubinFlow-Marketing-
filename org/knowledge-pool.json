@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2778,
-   "bytes": 14829812
+   "bytes": 14832002
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42844,9 +42844,9 @@
       "vibrant-wellness.md": [
        "Vibrant Wellness (interactive body)",
        "installation; not the company's own website)",
-       "8ef404268c2080b5",
+       "7c34fbc3f4cfabe6",
        "studies",
-       10849
+       13039
       ],
       "weflash-studio.md": [
        "WEFLASH Studio",
