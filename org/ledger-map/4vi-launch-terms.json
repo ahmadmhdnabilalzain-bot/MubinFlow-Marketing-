@@ -1263,5 +1263,14 @@
    "docs/briefs/attachments/site-study-list.md"
   ],
   "why": "the study check, the store and the second look are in work"
+ },
+ {
+  "id": "5ak",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-agency-parity.md"
+  ],
+  "why": "the agency list, the comparison and the proof follow the study"
  }
 ]

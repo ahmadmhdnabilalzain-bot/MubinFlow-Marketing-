@@ -22,7 +22,7 @@ first. Nothing else moves but mends already begun; no social work at all.
 - Then ONE finished opening for mubinflow.ae (docs/briefs/w-site-3d.md):
   brief, study, concept, media generated for the brief, build. He
   accepts it before anything more is made. Never say "applied" without
-  that proof.
+  that proof. Then docs/briefs/w-agency-parity.md (5ak).
 - Animation 30 to 60 frames, cinematic films 24 (5ai): claude/w-frame-rate.
 - Red checks of pull request 67: claude/w-green-journeys and
   claude/w-green-gates (holds small-faults part 2 too).

@@ -4862,3 +4862,12 @@ The owner's words are in
   visited, the recordings are kept for good in a private store, and a
   second person checks each study against its recording before the site
   counts as studied.
+- **5ak** (2026-12-23) Owner: "our pool need to match the brain and
+  knowledge of all top marketing agencies in UAE. there should be a
+  single thing or technique or rule or guide or such thing they have and
+  we dont. otherwise the pool is not sufficient and it needs further
+  upgrades" (read as: there should not be a single thing). So the pool
+  is measured agency by agency and technique by technique, with a source
+  for each; whatever is thin or missing is filled and proved on a task,
+  and the pool is called sufficient only when no row is open. Brief
+  `docs/briefs/w-agency-parity.md`; it follows the website study (5ag).

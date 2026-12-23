@@ -29428,6 +29428,32 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ak",
+   "source": {
+    "ledger": "5ak",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"our pool need to match the brain and knowledge of all top ",
+    "marketing agencies in UAE. there should be a single thing ",
+    "or technique or rule or guide or such thing they have and ",
+    "we dont. otherwise the pool is not sufficient and it needs ",
+    "further upgrades\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "List the top UAE agencies, compare every technique with ",
+    "the pool, fill what is thin or missing, prove each on a ",
+    "task, test it."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -927,5 +927,20 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5ak",
+  "grade": "partial",
+  "unit": "w-agency-parity",
+  "plan": [
+   "List the top UAE agencies, compare every technique with the pool,",
+   "fill what is thin or missing, prove each on a task, test it."
+  ],
+  "files": [
+   "docs/briefs/w-agency-parity.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  }
 ]
