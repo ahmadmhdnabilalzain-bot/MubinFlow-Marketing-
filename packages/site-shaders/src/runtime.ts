@@ -4,6 +4,7 @@ import { choose, cssGradient, readHints, type Choice, type Hints }
   from "./fallback";
 import { FrameBudget, type BudgetOptions } from "./budget";
 import { makeDrawer, type Drawer } from "./gl";
+import { pauseButton } from "./pause-button";
 import { buildPreset, type PresetName } from "./presets";
 
 export type MountOptions = {
@@ -57,7 +58,7 @@ function loop(el: HTMLElement, canvas: HTMLCanvasElement,
     img.src = o.atlas;
   }
   const budget = new FrameBudget(o.budget);
-  let raf = 0, dead = false, seen = true;
+  let raf = 0, dead = false, seen = true, paused = false;
   const tick = (ms: number): void => {
     size(el, canvas);
     drawer.draw(ms / 1000);
@@ -65,15 +66,20 @@ function loop(el: HTMLElement, canvas: HTMLCanvasElement,
     if (budget.state === "running") raf = requestAnimationFrame(tick);
   };
   const vis = (): void => {
-    const hidden = document.hidden || !seen;
+    const hidden = document.hidden || !seen || paused;
     budget.setHidden(hidden);
     cancelAnimationFrame(raf);
     if (!hidden && !dead) raf = requestAnimationFrame(tick);
   };
   const unwatch = watch(el, canvas, {
     seen: (on) => { seen = on; vis(); }, give: () => give() });
+  if (typeof getComputedStyle === "function"
+    && getComputedStyle(el).position === "static")
+    el.style.position = "relative";
+  const unpress = pauseButton(el, (on) => { paused = on; vis(); });
   const end = (): void => {
     dead = true; cancelAnimationFrame(raf); unwatch(); canvas.remove();
+    unpress();
     lose(); document.removeEventListener("visibilitychange", vis);
   };
   const give = (): void => { end(); still(el, o); };

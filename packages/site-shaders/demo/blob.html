@@ -200,10 +200,34 @@ atlas:"env-indigo.jpg"},s=document.currentScript,
 p=s&&s.previousElementSibling,
 el=p&&p.id===C.id?p:document.getElementById(C.id);
 if(!el)return;
-var dead=0;
+var dead=0,held=false,unpress=null;
+function mfStop(el,set){
+if(!el.closest)return function(){};
+var a=el.closest("[lang]"),w=/^ar/i.test(a?a.getAttribute("lang"):"")?
+["إيقاف مؤقت","تشغيل"]:
+["Pause","Play"];
+var b=document.createElement("button"),p=false;b.type="button";
+b.setAttribute("data-mf-stop","");
+b.style.cssText=
+"position:absolute;"
++"bottom:8px;"
++"inset-inline-end:8px;"
++"z-index:1;"
++"min-width:44px;"
++"height:44px;"
++"padding:0 14px;"
++"border-radius:22px;"
++"border:1px solid #fff;"
++"background:rgba(0,0,0,.78);"
++"color:#fff;"
++"font:600 14px/1 system-ui;"
++"cursor:pointer";
+b.textContent=w[0];
+b.onclick=function(){p=!p;b.textContent=w[+p];set(p);};
+el.appendChild(b);return function(){b.remove();};}
 function still(why){dead=1;el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");
-if(c)c.remove();var x=gl&&gl.getExtension("WEBGL_lose_context");
+if(c)c.remove();if(unpress)unpress();var x=gl&&gl.getExtension("WEBGL_lose_context");
 if(x)x.loseContext();}
 var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
 var cv=document.createElement("canvas"),gl=null;
@@ -239,6 +263,7 @@ var uT=U("u_time"),uR=U("u_res"),uM=U("u_mouse"),uS=U("u_scroll");
 cv.setAttribute("aria-hidden","true");
 cv.style.cssText="position:absolute;inset:0;width:100%;height:100%";
 el.appendChild(cv);el.setAttribute("data-fx","live");
+unpress=mfStop(el,function(on){held=on;last=0;if(on)stop();else go();});
 var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
 var t0=performance.now();
 el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
@@ -250,7 +275,7 @@ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
 function stop(){cancelAnimationFrame(raf);raf=0;}
 cv.addEventListener("webglcontextlost",function(e){
 if(dead)return;e.preventDefault();stop();still("context-lost");});
-function go(){if(!dead&&!raf&&seen&&!document.hidden)
+function go(){if(!dead&&!raf&&!held&&seen&&!document.hidden)
 raf=requestAnimationFrame(tick);}
 function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
 gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);

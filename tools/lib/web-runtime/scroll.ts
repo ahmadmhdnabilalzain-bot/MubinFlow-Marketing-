@@ -4,6 +4,7 @@
 // back when it is disposed; without script nothing is wrapped.
 import { chooseForm, mountClipReveal, mountHScroll, mountMarquee, mountPin }
   from '@rt/scroll';
+import { held as pagePaused } from '@rt/held';
 import { clientLine } from '../../../org/client-arabic/lines';
 import type { Adapter, Done } from './core';
 import { langOf } from './lang';
@@ -49,10 +50,12 @@ export const marquee: Adapter = (host, p, env) => {
   // moving content needs a way to stop it: a visible, labelled button
   let held = false;
   const b = mountMarquee(strip, env, { speed: 60,
-    held: () => held });
+    held: () => held || pagePaused() });
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.style.cssText = 'font:inherit;margin-block-end:.5em';
+  // it has its own stop button, so it does not ask for the page's
+  host.setAttribute('data-mf-own-pause', '');
   const say = (): void => {
     btn.textContent = stopWords(held ? 'play' : 'pause', langOf(host));
   };

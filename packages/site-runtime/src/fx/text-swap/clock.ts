@@ -1,10 +1,16 @@
 // A timer seam: the real clock for pages, a manual one for tests, so
 // cycle order and timing are proved to the millisecond.
+import { held } from "../../held";
+
 export interface Clock { after(fn: () => void, ms: number): () => void }
 
 export const realClock: Clock = {
   after(fn, ms) {
-    const h = setTimeout(fn, ms);
+    // due while the page is paused: it waits, then runs once
+    const run = () => {
+      if (held()) h = setTimeout(run, 200); else fn();
+    };
+    let h = setTimeout(run, ms);
     return () => clearTimeout(h);
   },
 };

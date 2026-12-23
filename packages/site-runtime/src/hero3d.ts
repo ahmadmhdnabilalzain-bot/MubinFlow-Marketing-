@@ -3,6 +3,7 @@
 // fetched only when the hero is near the viewport, drawing stops when
 // it is off screen, and any failure steps down a ladder:
 // scene, then video, then poster. The ladder never ends empty.
+import { pauseButton } from "../../site-shaders/src/pause-button";
 import { chooseTier, type Env, type Tier } from "./capabilities";
 import type { SceneHandle, SceneOptions } from "./hero-scene";
 
@@ -47,7 +48,8 @@ const videoIn = (el: HTMLElement) =>
   el.querySelector<HTMLVideoElement>("video.hero-video");
 
 // Scene and fallback video alike run only while they are seen.
-function run(el: HTMLElement, st: State, on: boolean): void {
+function run(el: HTMLElement, st: State, seen: boolean): void {
+  const on = seen && !st.paused;
   if (on) st.scene?.start(); else st.scene?.pause();
   const v = videoIn(el);
   if (!v) return;
@@ -74,6 +76,9 @@ interface State {
   visible: boolean;
   started: boolean;
   gone: boolean;
+  /** The visitor pressed Pause. */
+  paused: boolean;
+  unpress: (() => void) | null;
 }
 
 /** What the scene needs from the hero's options, nothing unset. */
@@ -101,9 +106,18 @@ function makeLoad(el: HTMLElement, env: Env, o: HeroOptions, st: State) {
         () => fail("context lost"), sceneOptions(o));
       if (st.gone) { st.scene.dispose(); return; }
       el.dataset.ready = "true";
-      if (st.visible) st.scene.start();
+      offerPause(el, st);
+      if (st.visible) run(el, st, true);
     } catch (e) { fail(`scene failed: ${(e as Error).message}`); }
   };
+}
+
+// What turns or loops with no end gets the visitor's pause button.
+function offerPause(el: HTMLElement, st: State): void {
+  st.unpress ??= pauseButton(el, (on) => {
+    st.paused = on;
+    run(el, st, st.visible);
+  });
 }
 
 // Near view starts loading; being on screen starts and stops drawing.
@@ -116,6 +130,7 @@ function observe(el: HTMLElement, o: HeroOptions, st: State,
     if (st.tier === "scene") void load();
     else if (st.tier === "video" && o.videoUrl) {
       showVideo(el, o.videoUrl);
+      offerPause(el, st);
       // near is not yet seen: it waits until it is
       const r = el.getBoundingClientRect();
       if (r.top >= doc.documentElement.clientHeight || r.bottom <= 0) {
@@ -145,7 +160,7 @@ export function mountHero(el: HTMLElement, env: Env,
   o: HeroOptions): Hero {
   const choice = chooseTier(env, !!o.videoUrl);
   const st: State = { tier: choice.tier, scene: null, visible: false,
-    started: false, gone: false };
+    started: false, gone: false, paused: false, unpress: null };
   setTier(el, st.tier, choice.reason);
   const unobserve = observe(el, o, st, makeLoad(el, env, o, st));
   return {
@@ -154,6 +169,7 @@ export function mountHero(el: HTMLElement, env: Env,
     dpr: () => st.scene?.dpr() ?? 0,
     destroy: () => {
       st.gone = true;
+      st.unpress?.();
       unobserve();
       st.scene?.dispose();
       const v = videoIn(el);
