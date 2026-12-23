@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2771,
-   "bytes": 14763850
+   "files": 2772,
+   "bytes": 14768133
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 97,
-   "bytes": 318960
+   "files": 96,
+   "bytes": 315870
   },
   "logo-and-identity/taste": {
    "files": 143,
-   "bytes": 404559
+   "bytes": 405471
   },
   "social-content/taste": {
    "files": 79,
-   "bytes": 237814
+   "bytes": 238726
   },
   "seo-geo/taste": {
    "files": 43,
-   "bytes": 136169
+   "bytes": 137081
   },
   "social-campaigns/taste": {
    "files": 79,
-   "bytes": 237814
+   "bytes": 238726
   },
   "ugc-photo-video/taste": {
    "files": 43,
-   "bytes": 136169
+   "bytes": 137081
   }
  },
  "tree": {
@@ -42133,9 +42133,9 @@
       "tech-ai-saas.md": [
        "Sector bar: tech, AI and SaaS",
        "The least a website in this sector must do. Dra...",
-       "55752916ffae34c3",
-       "taste",
-       3090
+       "fc2252bd2c21be53",
+       "studies",
+       4002
       ]
      },
      "social": {
@@ -42648,9 +42648,9 @@
       "navigate.md": [
        "Navigate",
        "handshake failed, 525\")",
-       "329b13bdb896c521",
+       "16818de4a2bcb41f",
        "studies",
-       2919
+       3200
       ],
       "nether.md": [
        "Nether Inc.",

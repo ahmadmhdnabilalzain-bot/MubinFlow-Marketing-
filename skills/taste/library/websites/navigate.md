@@ -10,6 +10,10 @@
   the studio's own film inside the Awwwards case study (1 min 36 s),
   played on the RTX 4090, and in the study's pictures. Nothing below is
   from a live visit: no hover, menu, sound or phone behaviour.
+- Not at full depth, not ready for the second look: that film was not kept,
+  and on a later try the same day the site still answered 525 and the case
+  page refused the connection. The notes below are the first viewing's,
+  not checked again, and no file in our store backs them.
 - What the owner sees in it: a surreal, playable 3D world with custom
   shaders and spatial chapters. Not found in the film: it shows flat 2D
   illustration and scroll-scrubbed video, not a 3D world. The studio's
