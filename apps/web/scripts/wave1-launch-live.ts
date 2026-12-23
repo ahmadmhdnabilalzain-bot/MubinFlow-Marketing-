@@ -263,12 +263,31 @@ async function main() {
   say(`team told: ${told.length}`);
   say(`kept copies: ${rows.size}, readable without the key: ${[
     ...rows.values()].join("").includes("their old")}`);
-  const asked = read();
-  fs.writeFileSync(file, JSON.stringify({ ...asked, siteLaunch: {
-    ...asked.siteLaunch, rollbackAsked: 1 } }));
+  const ask = (patch: object) => {
+    const now = read();
+    fs.writeFileSync(file, JSON.stringify({ ...now, siteLaunch: {
+      ...now.siteLaunch, ...patch } }));
+  };
+  const front = () => String(cp.disk.get(`${ROOT}/index.html`));
+  say("5. the client edits a page by hand, then the way back is asked");
+  const ours = cp.disk.get(`${ROOT}/index.html`)!;
+  cp.put(`${ROOT}/index.html`, Buffer.from("<html>MENDED BY HAND"));
+  ask({ rollbackAsked: 1 });
   say(await tick());
-  say(`front page after the way back: ${String(cp.disk.get(
-    `${ROOT}/index.html`)).slice(0, 14)}`);
+  say(`their edit after it: ${front()}`);
+  say("6. the page is as we sent it again; the next tick goes on");
+  cp.put(`${ROOT}/index.html`, ours);
+  say(await tick());
+  say(`front page: ${front().slice(0, 14)}; record kept: ${
+    read().siteLaunch.restore?.pending}; names: ${JSON.stringify(
+    read().siteLaunch.problem?.files)}`);
+  await shoot("", "host-access", "left-behind");
+  say("7. the team closes it; nothing more is written");
+  const writes = cp.state.writes;
+  ask({ closeRestore: 2 });
+  say(await tick());
+  say(`writes: ${cp.state.writes - writes}; record kept: ${
+    Boolean(read().siteLaunch.restore)}; order stands: ${await tick()}`);
   await browser.close();
   stop();
   cp.close();

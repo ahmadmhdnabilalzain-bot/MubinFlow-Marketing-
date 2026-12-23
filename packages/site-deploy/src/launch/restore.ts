@@ -44,8 +44,8 @@ async function restore(i: BackInput, kept: Kept):
   });
   if (!done.ok) {
     const { files } = done as { files?: string[] };
-    return { ...refuse("not-restored", "the old site was NOT restored: "
-      + done.message, "triage"), ...(files ? { files } : {}) };
+    return { ...refuse("not-restored", done.message, "triage"),
+      ...(files ? { files } : {}) };
   }
   return ok({ earlier: done.earlier });
 }

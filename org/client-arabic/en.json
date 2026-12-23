@@ -1502,9 +1502,9 @@
       "earlier version. Our team has been told."
     ],
     "waits-not-restored": [
-      "Publishing failed and your earlier site was not ",
-      "restored. Our team has been told. You can also restore ",
-      "it from your host's backup."
+      "We could not put your site back as it was before. Our ",
+      "team has been told. Any file named below is not as it ",
+      "was. You can also restore it from your host's backup."
     ],
     "waits-back": [
       "The new version did not load correctly, so your earlier ",

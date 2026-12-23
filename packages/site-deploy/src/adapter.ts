@@ -101,8 +101,7 @@ export const WHY: Record<HostCode, string> = {
   "bad-answer": "the host answered in a shape we do not know",
   "refused-by-host": "the host refused the request",
   "rolled-back": "the live check failed and the site was put back",
-  "not-restored": "the live check failed and the old site was NOT "
-    + "restored",
+  "not-restored": "the old site was NOT restored",
   "no-earlier-version": "the live check failed, and there was no earlier "
     + "version to go back to",
   "host-too-old": "the host's software is too old to publish to safely",

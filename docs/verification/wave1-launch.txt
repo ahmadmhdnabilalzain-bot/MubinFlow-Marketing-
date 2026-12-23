@@ -75,3 +75,24 @@ Run 4: restores, the way back and the kept copies
   by cPanel version) and the live launch run again with the sealed store:
   the copy of the old site is kept sealed, is not readable without the
   key, and the way back asked on the order restored the old front page.
+
+Run 5: the rule of the way back (23 Dec 2026)
+  Command: node --import tsx apps/web/scripts/wave1-launch-live.ts <out>
+  (exit 0; the real screens in Chromium and the real launch step, against
+  a stand-in cPanel; a made-up bakery). Its output after the publish:
+    5. the client edits a page by hand, then the way back is asked
+       the old site was NOT restored ... changed since we put our copy
+       there, so nothing was written over: index.html
+       their edit after it: <html>MENDED BY HAND
+    6. the page is as we sent it again; the next tick goes on
+       still as we published it, not as it was before: logo.png
+       front page: <html>OLD SITE; record kept: true
+    7. the team closes it; nothing more is written
+       writes: 0; record kept: false
+  Screens left-behind, English and Arabic, phone and computer: the card
+  names logo.png, no sideways scroll.
+  Tests: packages/site-deploy/tests/launch-rule.test.ts and
+  launch-kill.test.ts (cPanel, Netlify and Vercel stopped after every
+  call of a publish, a restore and a way back, with and without a change
+  by the client in between); packages/host-prod/tests/runner-watch.test.ts
+  and sealed-backups.test.ts; apps/web/tests/team-launch.test.ts.
