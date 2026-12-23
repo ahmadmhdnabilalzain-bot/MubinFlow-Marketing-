@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { runScriptTests } from './lib/script-test.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
@@ -76,8 +77,7 @@ test("4 the script runs and its tests pass", () => {
   const tt = read(join(PACK, "scripts", `${s}.test.mjs`));
   assert.ok((tt.match(/^test\(/gm) || []).length >= 2);
   assert.ok(/edge/.test(tt), "no edge case");
-  execFileSync("node", ["--test", join(PACK, "scripts", `${s}.test.mjs`)],
-    { stdio: "pipe" });
+  runScriptTests(join(PACK, "scripts", `${s}.test.mjs`));
   const out = execFileSync("node", [join(PACK, "scripts", `${s}.mjs`),
     "liability", "2000000", "0.01", "0.7"]).toString().trim();
   assert.equal(out, "14000");

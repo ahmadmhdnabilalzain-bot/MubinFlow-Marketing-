@@ -150,9 +150,9 @@ export function marketingDemoPage(s: MarketingDemoSpec, poster: string,
   const fx = marketingExportEffect(s.name, s.hexes, { poster,
     budget: o.budget !== false,
     ...(s.atlas || s.env ? { atlas: marketingAtlasFile(s) } : {}) });
+  // no buttons: a demo of an effect has nowhere for them to lead
   const copy = `<div class="copy">\n<h1>${s.title}</h1>\n<p>${s.lead}</p>\n`
-    + '<div class="btns"><a href="#">Start a project</a>\n'
-    + '<a href="#">See the work</a></div>\n</div>\n';
+    + '</div>\n';
   const stage = `<div class="stage">\n${fx.html}</div>\n`;
   const body = s.layout === "band" ? copy + stage : stage + copy;
   return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n`

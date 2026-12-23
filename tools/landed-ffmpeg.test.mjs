@@ -11,6 +11,7 @@ import { checkProbe, format }
 import spec from '../skills/ffmpeg/scripts/spec-social-9x16.mjs';
 import { buildPass2, parseMeasurement }
   from '../skills/ffmpeg/scripts/loudnorm-pass2.mjs';
+import { runScriptTests } from './lib/script-test.mjs';
 
 const PACK = 'skills/ffmpeg';
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -98,7 +99,7 @@ test('the loudness helper builds a command and refuses silence', () => {
 });
 
 test('the script cases beside the scripts pass', () => {
-  const r = spawnSync('node', ['--test', `${PACK}/scripts/`],
-    { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stdout.slice(-400));
+  const dir = `${PACK}/scripts`;
+  runScriptTests(...fs.readdirSync(dir).filter((n) => n.endsWith('.test.mjs'))
+    .map((n) => `${dir}/${n}`));
 });

@@ -75,6 +75,9 @@ describe("the real order's timeline on the client's home", () => {
       if (SHOTS) {
         writeFileSync(path.join(SHOTS, "render.txt"), `${text}\n`);
       }
+      const times = steps.map((s: Step) => s.at);
+      expect(times.every(Boolean)).toBe(true);
+      expect(times).toEqual([...times].sort().reverse());
       const names = steps.map((s: Step) => s.step);
       expect(names).toContain("brief-amended");
       const amended = names.filter((n) => n === "brief-amended");

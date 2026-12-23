@@ -1,0 +1,59 @@
+Wave 1, unit renders: live runs of the real code, 2026-12-23.
+Paid providers are stand-ins (local server or scripted answers); nothing
+was bought, sent or deployed. Real: the engines, the file gateway Worker,
+the usage gateway, sockets, a killed process, ffmpeg, the scorer.
+
+1. A call that never answers (real sockets), limits shortened
+  pod start: 604 ms -> start pod: runpod timed out: no answer within 300 ms; a
+    pod named mf-x may be running and could not be looked
+  pod end: 1204 ms -> terminate pod p: runpod timed out: no answer within 300 ms
+  file gateway read: 301 ms -> file gateway sign timed out: no answer within
+    300 ms
+  studio shot: 301 ms -> runpod gave no answer within 300 ms; a job sent may
+    still run and be charged
+  site film: 303 ms -> {"ok":false,"code":"failed","message":"runpod film: the
+    submit went out and no answer came; it may have been a
+  scene render: 304 ms -> runpod timed out: no answer within 300 ms
+  removed g
+  cut-out upload: 304 ms -> {"ok":false,"code":"failed","message":"runpod: the
+    film was not sent: runpod upload timed out: no answer withi
+  picture scorer: 509 ms -> the picture scorer timed out after 500 ms and was
+    stopped
+  real scorer still works: 184 ms ->
+    [{"file":"/tmp/lv-cut-S7NeiU/a.png","scorer":"heuristic","aesthetic":7.88,"f
+    it":null}]
+
+1b/5. A killed render's pod is found and ended; media deleted
+  pod is running
+  process killed; records left: 1
+  RunPod: pod pod-killed ended
+  RunPod: pod pod-next ended
+  next start rendered: ok=true; pods running: 0; objects left on the gateway: 0
+
+2. A resumed render (frames are real PNGs)
+  first run died: runpod HTTP 400
+  first run bought frames 1,2,3
+  resume bought frames 4,5; delivered 5
+  after cutting one kept frame short, bought frames 4
+
+3. A lost answer is collected, not bought again
+  first: runpod film film-1: status unreadable (socket hang up)
+  second: ok=true; submits in all: 1
+
+4. A failed paid call in the usage log (real gateway)
+  error cost=0.003723 reason=HTTP 500 no workers available
+  error cost=0.0019 reason=runpod: the job ended FAILED: out of memory
+
+6. The adults-only gate, with a picture to edit
+  passes   Remove the child from the background of the picture
+  passes   احذف الطفل من الخلفية
+  refused  Add a child in the background
+  refused  Remove the child's shirt
+  refused  Remove the background and add a child
+
+7. Arabic read-back (carousel with one Arabic slide, the real maker)
+  no reader: STOPPED (text) Arabic text was drawn and could not be read
+    back: no reader is installed
+  failing reader: STOPPED (text) Arabic text was drawn and could not be
+    read back: the reader failed (no language data)
+  real local reader: a slide that did not read back STOPPED the delivery

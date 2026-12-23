@@ -5,6 +5,7 @@
 // page's one-script rule and its CSP hold. Classes only.
 import { clientLine, shownLang } from "../../../org/client-arabic/lines";
 import { consentLine } from "./consent";
+import { notice } from "./notices";
 import type { FormSpec, Lang } from "./spec";
 
 const KEYS = ["name", "email", "phone", "message", "send",
@@ -36,6 +37,21 @@ function row(spec: FormSpec, lang: Lang, r: Row): string {
 const hidden = (n: string, v = "") =>
   `<input type="hidden" name="${n}" value="${esc(v)}">`;
 
+/** The consent line with the direction of the words it holds: a page
+ * may bring its own Arabic while the block's words are still English. */
+function consentSpan(spec: FormSpec, lang: Lang): string {
+  const line = consentLine(spec, lang);
+  const ar = /[\u0600-\u06FF]/.test(line);
+  return `<span lang="${ar ? "ar" : "en"}" dir="${ar ? "rtl" : "ltr"}">`
+    + `${esc(line)}</span>`;
+}
+
+/** What the runtime shows once a send has ended. */
+const resultWords = (lang: Lang): string =>
+  `data-sent="${esc(notice("received", lang))}" `
+  + `data-failed="${esc(notice("held", lang))}" `
+  + `data-card="${esc(notice("card", lang))}"`;
+
 /** The block for one language of a form. */
 export function renderBlock(spec: FormSpec, lang: Lang): string {
   const w = WORDS[lang];
@@ -49,7 +65,7 @@ export function renderBlock(spec: FormSpec, lang: Lang): string {
   const said = shownLang(lang, "site-forms.send");
   return `<form class="mf-form" id="${id}" method="post" `
     + `action="${esc(spec.action)}" data-form="${spec.id}" lang="${said}"`
-    + ` dir="${said === "ar" ? "rtl" : "ltr"}">`
+    + ` dir="${said === "ar" ? "rtl" : "ltr"}" ${resultWords(lang)}>`
     + '<p class="mf-notice" role="status" aria-live="polite" hidden></p>'
     + rows.map((r) => row(spec, lang, r)).join("")
     + '<div class="mf-trap" aria-hidden="true" style="position:absolute;'
@@ -61,8 +77,8 @@ export function renderBlock(spec: FormSpec, lang: Lang): string {
     + hidden("submissionId") + hidden("openedAt") + hidden("consentAt")
     + `<label class="mf-consent" for="${id}-consent">`
     + `<input id="${id}-consent" type="checkbox" name="consent" `
-    + `value="yes" required> <span>${esc(consentLine(spec, lang))}`
-    + `</span></label><button type="submit">${esc(w.send)}</button>`
+    + `value="yes" required> ${consentSpan(spec, lang)}`
+    + `</label><button type="submit">${esc(w.send)}</button>`
     + "</form>";
 }
 

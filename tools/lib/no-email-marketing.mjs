@@ -113,6 +113,14 @@ export function outboxProblems(files) {
     out.push('runner-steps.ts: the client\'s own address is not read '
       + 'from its sign-up account');
   }
+  const form = files['packages/host-prod/src/form-receiver.ts'] ?? '';
+  const site = files['packages/host-prod/src/deliver-due.ts'] ?? '';
+  if (!/to: note\.to, subject: note\.subject, reason: "enquiry"/.test(form)
+    || !/inbox: \{ to: email \}/.test(form)
+    || !/"signup-account"/.test(site)) {
+    out.push('form-receiver.ts: a website enquiry goes to the client\'s '
+      + 'own address on file, nobody else');
+  }
   for (const [f, text] of Object.entries(files)) {
     if (/['"]outbox['"]/.test(text) && !/\/runner-(outbox|mail)\.ts$/
       .test(f) && /host_kv/.test(text)) {

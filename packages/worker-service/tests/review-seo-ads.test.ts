@@ -9,9 +9,6 @@ const ticked = (monthlyAed: number): MarketingAdsForm => ({ ...FORM,
   adBudget: { ...FORM.adBudget, monthlyAed } });
 
 describe("a platform share under its own minimum never spends", () => {
-  // OPEN: the lead rules first (the shared fixture splits AED 3001 so
-  // TikTok gets AED 50 a day, under its AED 184 minimum; enforcing the
-  // refusal in ads-order `build` fails 40 fixture-bound tests).
   it("is not built, not put to the client as money, never started",
     async () => {
       const r = rig({ form: ticked(1500) });

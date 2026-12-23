@@ -50,5 +50,6 @@ describe("the host's vendor gate (W-CAPACITY round 2)", () => {
     await Promise.all(Array.from({ length: 40 }, () =>
       m.generate(req, "/tmp")));
     expect(seen.peak).toBeLessThanOrEqual(10);
+    expect(seen.peak).toBeGreaterThan(1);
   });
 });

@@ -94,6 +94,18 @@ describe.skipIf(!chromiumFound())("an enquiry in a browser", () => {
     }, 60_000);
   }
 
+  it("never posts a card number", async () => {
+    s.posts.length = 0;
+    const p = await open("/card", htmlPage("en"));
+    await fill(p);
+    await p.fill('[name="message"]', "take 4111 1111 1111 1111");
+    await p.click('form [type="submit"]');
+    await state(p, "failed");
+    expect(await note(p)).toContain("card number");
+    expect(s.posts).toHaveLength(0);
+    await p.close();
+  }, 60_000);
+
   it("no answer: words kept, the retry has the same id", async () => {
     const p = await open("/drop", htmlPage("en"));
     const ids: (string | null)[] = [];

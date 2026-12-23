@@ -13,7 +13,7 @@ beforeAll(async () => {
   const r = spawnSync("npx", ["tsx", "scripts/set-study-fee.ts", folder,
     "250.00"], { cwd: WEB, encoding: "utf8" });
   if (r.status !== 0) throw new Error(r.stderr || r.stdout);
-  app = await startApp(folder, 3132, { MARKETING_SIGNUP: "scripted" });
+  app = await startApp(folder, 3133, { MARKETING_SIGNUP: "scripted" });
   browser = await chromium.launch();
 }, 300_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });

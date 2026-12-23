@@ -83,11 +83,13 @@ describe("a spike in negative comments", () => {
     await r.watch(at(30.2));
     expect(await ALERT(r)).toHaveLength(1);
     expect(r.calls).toEqual(["pause:meta", "pause:tiktok"]);
-    r.t.inbox.push(...storm(3, 31, "terrible", "p"));
-    r.t.inbox.push(say("fp", "food poisoning, my child is in hospital",
-      at(30.6)));
-    await r.watch(at(30.7));
     expect((await r.open())[0]!.level).toBe(2);
+    // six hours of it, not one: the same alarm goes to level 3
+    for (let h = 31; h <= 36; h++) r.t.inbox.push(...storm(40, h));
+    await r.watch(at(36));
+    expect((await r.open()).map((a) => a.level)).toEqual([3]);
+    expect(await ALERT(r)).toHaveLength(2);
+    expect(r.calls).toEqual(["pause:meta", "pause:tiktok"]);
   });
 });
 

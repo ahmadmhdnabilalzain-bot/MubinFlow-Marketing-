@@ -8,7 +8,7 @@ let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 beforeAll(async () => {
   const folder = mkdtempSync(path.join(tmpdir(), "web-rtl-"));
-  app = await startApp(folder, 3140, { MARKETING_SIGNUP: "scripted" });
+  app = await startApp(folder, 3141, { MARKETING_SIGNUP: "scripted" });
   browser = await chromium.launch();
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
