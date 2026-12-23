@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2777,
-   "bytes": 14764268
+   "files": 2778,
+   "bytes": 14767824
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42698,6 +42698,13 @@
        "01b6bbe1e0532d72",
        "taste",
        2941
+      ],
+      "rspca-animal-futures.md": [
+       "RSPCA Animal Futures",
+       "Store: rspca-animal-futures/",
+       "cbb3331ee3b7269e",
+       "studies",
+       3556
       ],
       "sail-racing.md": [
        "Sail Racing",

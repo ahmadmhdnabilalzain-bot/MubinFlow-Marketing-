@@ -13222,6 +13222,20 @@
      "segment": "studies"
     }
    }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/rspca-animal-futures",
+    ".md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }
