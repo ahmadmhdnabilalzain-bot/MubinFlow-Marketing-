@@ -286,7 +286,7 @@
     {
      "name": "Igloo Inc.",
      "url": "https://www.igloo.inc/",
-     "studied": "2026-12-23",
+     "studied": null,
      "madeBy": [
       "Built by Abeto — Awwwards Site of the Year"
      ],
@@ -401,7 +401,7 @@
     {
      "name": "Vibrant Wellness",
      "url": "https://vibrant.noomoagency.com/",
-     "studied": "2026-12-23",
+     "studied": null,
      "madeBy": [
       "Built by Noomo Agency — Awwwards Site of the Day"
      ],
@@ -414,7 +414,7 @@
     {
      "name": "M2 Clinic",
      "url": "https://m2clinic.ru/en",
-     "studied": "2026-12-23",
+     "studied": null,
      "madeBy": [
       "Awwwards WebGL Showcase"
      ],
@@ -427,7 +427,7 @@
     {
      "name": "Seed",
      "url": "https://seed.com/",
-     "studied": "2026-12-23",
+     "studied": null,
      "ownerSees": [
       "Combines macro-photographic aesthetics with smooth WebGL shaders",
       "and interactive 3D biological visualizations for probiotic",

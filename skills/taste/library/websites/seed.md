@@ -73,7 +73,8 @@ Shares (estimate): hero 1/8, capsule 1/8, products and body 2/8, stories
 Capsule with two shells and two powders; product jar with real labels (rotates);
 translucent body with vessels and gut; dark petri dish in the article;
 microbe field. The product-page jar tumbles from its side, settles front
-on and tumbles again, about every 10 s. Detail is high and photographic. Whether real-time or
+on and tumbles again, about every 10 s. Detail is high and photographic.
+Whether real-time or
 rendered video could not be told from the frames, except the jar, which is
 presented as a 3D object.
 
@@ -142,7 +143,8 @@ quantity and promo code. Capsule and body animate alone.
 ## 13. Pictures and film
 
 Studio product stills on deep green; hands with capsules; unboxing; warm
-portraits of members; lab macro photographs; microscope film of cells; film of bees on the
+portraits of members; lab macro photographs; microscope film of cells; film
+of bees on the
 sustainability page; on the practitioners page, two film tiles side by side
 that change one at a time under a large headline;
 advisor head-shots in a grid; large research figures.
