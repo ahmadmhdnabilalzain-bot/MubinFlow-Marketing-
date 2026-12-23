@@ -45,26 +45,6 @@ reintake: rival scan NOT RUN: no research key is stored (4yj)
    prove.mjs)
 
 en: assembled 6 blocks, runtime 7188 gzip bytes
-  390 px: {"mounted":"6/6","spill":false,"columns":1,"bar":"fixed","hours":"Cl
-osed now","counted":"12 4,500+ ٩٨٪"} errors: 0
-  768 px: {"mounted":"6/6","spill":false,"columns":2,"bar":"static","hours":"C
-losed now","counted":"12 4,500+ ٩٨٪"} errors: 0
-  1440 px: {"mounted":"6/6","spill":false,"columns":4,"bar":"static","hours":"
-Closed now","counted":"12 4,500+ ٩٨٪"} errors: 0
-
-ar: assembled 6 blocks, runtime 7188 gzip bytes
-  390 px: {"mounted":"6/6","spill":false,"columns":1,"bar":"fixed","hours":"م
-غلق الآن","counted":"12 4,500+ ٩٨٪"} errors: 0
-  768 px: {"mounted":"6/6","spill":false,"columns":2,"bar":"static","hours":"�
-�غلق الآن","counted":"12 4,500+ ٩٨٪"} errors: 0
-  1440 px: {"mounted":"6/6","spill":false,"columns":4,"bar":"static","hours":"
-مغلق الآن","counted":"12 4,500+ ٩٨٪"} errors: 0
-
-3. Section blocks: all six on one page, built by the real assembler,
-   in real Chromium (node --import tsx tools/live/web-sections/
-   prove.mjs)
-
-en: assembled 6 blocks, runtime 7188 gzip bytes
   390 px, errors: 0
     mounted: 6/6
     spill: false
