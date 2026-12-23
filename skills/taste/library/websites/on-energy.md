@@ -25,8 +25,11 @@ Visited: home; AI Workloads (story); Projects (list of sites with MW and
 a satellite picture); Technology (hardware); AI UPS (product, long);
 comparison page; regulatory index and one rule guide; Financing; Team;
 Press and Blog (lists); one article; Datasheet; Contact; Media Kit;
-Privacy; not-found. Not visited: Patents, Terms, the Careers link (the
-address /careers, guessed, gives the not-found page).
+Privacy; not-found. Read as text, not watched: Patents (an overview, then
+pending and granted US patents as a plain list), Terms of Use (14 numbered
+parts, at /terms-of-use) and the careers link: the Team page's "Explore
+Open Roles" leaves for a Greenhouse job board. /careers and /terms give the
+not-found page.
 
 ## 2. Arrival
 
@@ -265,8 +268,8 @@ datasheet page and downloads serve engineers. Nothing was sent.
 ## 19. The owner's words
 
 - "Energy-stream shaders": found on AI Workloads as red and yellow power
-  bands with moving tags and pulses. Whether a custom shader draws them
-  could not be seen.
+  bands with moving tags and pulses.
+  Unseen: whether a custom shader draws them; only the picture was judged.
 - "Interactive 3D hardware models": the labelled hardware on Technology is
   interactive but is film with tags, not a model you can turn. The one live
   3D model is the data-hall story. Drag was tried: nothing rotates.
@@ -306,10 +309,9 @@ and a spinning model that explains nothing.
   16 px or more, phone layout that keeps the product large.
 - Use it as an idea to adapt, never a scene to copy.
 
-## Where this stands
+## Second look
 
-Finished, marked ready for the second look. Sheets opened: walk recording 40
-of its 41 (the last shows the next site); phone walk 2 of 10 one-a-second
-sheets; the long page recording was read through stills taken at each step,
-not sheet by sheet. Open for the second look: phone sheets, Patents and
-Terms pages, the Careers link. Next step: second look.
+The desktop main walk (kept on-energy, desktop-walk.mp4): 41 of 41 sheets
+opened. The phone walk (phone-walk.mp4): 72 of 72 sheets opened. The text
+above is corrected from them; the other pages rest on stills taken at each
+step of the long page recording.
