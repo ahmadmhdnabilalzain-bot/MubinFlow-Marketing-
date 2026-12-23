@@ -72,6 +72,10 @@ export function queryOf(text, max = 24) {
   });
   const terms = [...n].filter(([w]) => !out.has(w))
     .sort((a, b) => b[1] - a[1]).slice(0, max).map(([w]) => w);
+  // the pool is written in English: a task in Arabic alone would find
+  // nothing, so it is searched as an Arabic task
+  if (!terms.length && !out.has("arabic") && /\p{Script=Arabic}{3}/u
+    .test(String(text))) terms.push("arabic");
   return { terms, excluded: [...out] };
 }
 
