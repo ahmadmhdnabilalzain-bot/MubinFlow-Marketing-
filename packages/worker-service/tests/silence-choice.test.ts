@@ -81,9 +81,13 @@ describe("the setting cannot be read", () => {
     const st = (await r.state())!;
     expect(st.pieces.filter((p) => p.status === "approved")).toEqual([]);
     expect((await texts(r)).filter((t) => PROMISE.test(t))).toEqual([]);
+    const team = () => r.rec.get<{ status: string }>("senior-queue",
+      "demo-bakery/silence-setting-unread");
+    expect((await team())?.status).toBe("open");
     broken = false;
     await r.tick();
     expect((await texts(r)).join(" ")).toContain("in 72 hours");
+    expect((await team())?.status).toBe("closed");
     expect(await waits(r)).toEqual([]); // told only now: the clock starts
     await run(r, 80);
     expect((await waits(r)).length).toBeGreaterThan(0);

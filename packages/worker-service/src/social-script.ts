@@ -3,9 +3,10 @@
 // client approves or edits each script. A script not answered within
 // the client's window counts as approved (48 hours is 2 UAE working
 // days, 72 is 3; never for "never" or a regulated trade), and the
-// client is told so when the window opens and when it closes. An edited script goes through
-// the writer's own checks before it is approved, and no unchecked
-// client text reaches a prompt. A video is made only from its approved
+// client is told so when the window opens and when it closes. An
+// edited script goes through the writer's own checks before it is
+// approved, and no unchecked client text reaches a prompt. A video is
+// made only from its approved
 // script, never before. Statics and carousels have no script step.
 import { later } from "./answer-window";
 import { plainProblems } from "./client-messages";

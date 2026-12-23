@@ -22,7 +22,7 @@ const month = { pieces: [
   { ...base, id: "p10", kind: "reel", scripting: { text: { en: "Done",
     ar: "x" }, status: "approved", by: "silence", openedAt: "x",
   deadline: "x", edits: 0 } }],
-scripts: { openedAt: "x", deadline: "2026-12-23T08:00:00.000Z",
+answerHours: 48, scripts: { openedAt: "x", deadline: "2026-12-23T08:00:00.000Z",
   videoFrom: "2026-12-25" } } as unknown as Month;
 const noop = async () => {};
 
@@ -39,6 +39,14 @@ describe("the month plan", () => {
     expect(h).toMatch(/Wednesday 23 Dec/);
     expect(h).toMatch(/Approved as written: no answer in time/);
     expect(h).not.toMatch(/72/);
+  });
+  it("states no closing time where silence approves no script", async () => {
+    for (const answerHours of [null, undefined]) {
+      const h = await html(<MonthPlan month={{ ...month,
+        answerHours } as Month} order="o1" l="en"
+      at="2026-12-21T08:00:00Z" approve={noop} edit={noop} />);
+      expect(h).not.toContain('data-testid="window"');
+    }
   });
   it("shows nothing once the month is shown for review", async () => {
     const shown = { ...month, pieces: month.pieces.map((p) => ({ ...p,

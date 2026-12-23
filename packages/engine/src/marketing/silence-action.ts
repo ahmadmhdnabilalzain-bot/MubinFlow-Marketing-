@@ -1,6 +1,7 @@
 // Silence on a held piece (LEDGER 4be): a post shown to the client and
 // neither released nor returned within the client's hours is released
-// by the rule: 48 hours unless the client chose longer, or never. Pure: the caller gives the facts and the instant. Never
+// by the rule: 48 hours unless the client chose longer, or never.
+// Pure: the caller gives the facts and the instant. Never
 // for a regulated client (a verdict of yes or unsure both count), for
 // money, for a reply or for a message to customers: those wait for a
 // person. A piece whose latest time passes first still expires.

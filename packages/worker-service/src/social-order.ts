@@ -2,7 +2,7 @@ import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
-import { chosenHours, later } from "./answer-window";
+import { chosenHours, later, noteUnread } from "./answer-window";
 import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
 import {
@@ -215,6 +215,7 @@ async function one(c: Ctx) {
   c.window = rules.silenceHours;
   c.hours = chosenHours(rules.silenceHours);
   c.unread = rules.unread === true;
+  await noteUnread(c.e.records, c.client, c.unread, c.at);
   c.rec.answerHours = answerOf(c);
   if (c.rec.closed || c.rec.done
     || await isSocialClosed(c.e.records, c.client, c.order)) return;

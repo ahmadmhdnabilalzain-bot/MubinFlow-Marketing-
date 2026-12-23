@@ -20,7 +20,7 @@ async function waited(n: number, hold: (r: R, a: any) => Promise<void>) {
   const a = await storePost(r, n, { state: "held" });
   await r.queue.list({ session: r.owner, client: r.client });
   await hold(r, a);
-  r.host.test.clock.set("2026-12-07T10:00:00.000Z");
+  r.host.test.clock.set("2026-12-08T10:00:00.000Z");
   const done = await marketingSilenceSweep(r.ports as any, r.client,
     r.host.test.clock.peek(), undefined);
   const now: any = await s.get(r.client, "action", a.id);
