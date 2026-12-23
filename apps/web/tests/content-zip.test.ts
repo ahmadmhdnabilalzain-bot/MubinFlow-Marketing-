@@ -83,3 +83,14 @@ describe("the content zip", () => {
       "x")] })).toThrow(/YYYY-MM-DD/);
   });
 });
+
+describe("the guide of a one-language package", () => {
+  it("names no other language", () => {
+    const zip = contentZip({ paid: true, pieces: [{ date: "2026-12-28",
+      platform: "instagram", caption: "Fresh bread", arabic: false,
+      files: [{ name: "p1.png", bytes: new Uint8Array([1]) }] }] });
+    const guide = read((zip as { zip: Buffer }).zip).get("usage-guide.txt")!;
+    expect(guide).toContain("caption.txt");
+    expect(guide).not.toMatch(/Arabic|caption-ar|caption-en/);
+  });
+});

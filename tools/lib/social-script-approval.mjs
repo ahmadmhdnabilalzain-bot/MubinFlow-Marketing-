@@ -26,3 +26,20 @@ export function assertApproved(dir, id, w) {
   if (held !== scriptOf(w).en) throw new Error(`${id}: nothing is paid `
     + 'for a video before its script is approved on the order');
 }
+
+/** For a tool run by hand on our own order's folder `home`: throws
+ * unless a person approved the piece's script on the order. Storyboard
+ * frames are pictures: the words come first. */
+export function assertApprovedOnOrder(home, piece) {
+  let found;
+  try {
+    const dir = path.join(home, 'records', 'social-order');
+    found = fs.readdirSync(dir).flatMap((f) => JSON.parse(fs.readFileSync(
+      path.join(dir, f), 'utf8')).value?.pieces ?? [])
+      .find((p) => p.id === piece);
+  } catch { found = undefined; }
+  const s = found?.scripting;
+  if (s?.status !== 'approved' || s.by === 'silence') throw new Error(
+    `${piece}: no frame is bought before its script is approved on the `
+    + 'order');
+}

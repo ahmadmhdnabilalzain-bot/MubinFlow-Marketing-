@@ -11,7 +11,7 @@ import { readComment } from './comment-reading.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { makeDirections } from './social-directions.mjs';
-import { writeBrief } from './social-order-text.mjs';
+import { dubaiDay, writeBrief } from './social-order-text.mjs';
 import { withUsage } from './usage.mjs';
 import { refuseByWishes } from './wish-checks.mjs';
 import { claimFolders } from './social-folder-owner.mjs';
@@ -45,7 +45,7 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
     // the usage door reads the order's signed brief, as for every seat
     if (o) writeBrief(jobsRoot, o, await briefOf(client, o),
-      new Date().toISOString().slice(0, 10));
+      dubaiDay());
     return withUsage({ job, step, role, order: o,
       service: 'social-content', root: jobsRoot }, fn);
   };

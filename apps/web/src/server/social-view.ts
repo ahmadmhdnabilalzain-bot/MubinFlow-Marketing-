@@ -65,6 +65,8 @@ export async function fileOf(seat: Seat, client: string, order: string,
     type: string }>> {
   const p = await pieceOf(seat, client, order, piece);
   if (!p.ok) return p;
+  // held or still with us: nothing of it was shown, nothing is served
+  if (!p.value.shownAt) return no("not-found", "there is no picture");
   const f = p.value.files[n];
   if (!f || !FILE.test(f) || !FILE.test(order) || !FILE.test(client)) {
     return no("not-found", "there is no picture");

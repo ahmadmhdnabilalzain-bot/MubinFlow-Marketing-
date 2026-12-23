@@ -35,10 +35,11 @@ const part = (k: string, l: "en" | "ar") =>
  * is inside, the three steps to use a post, and that we do not post.
  * The Arabic follows once its group has its gate record (4me); until
  * then the guide is the English alone. */
-export function usageGuide(arabic = true): string {
+export function usageGuide(arabic = true, both = arabic): string {
+  const two = (k: string) => (both ? k : `${k}-one`);
   const one = (l: "en" | "ar") => [part("title", l), "",
-    part("inside", l) + ":", `- ${part("folders", l)}`,
-    `- ${part("schedule", l)}`, `- ${part("standin", l)}`, "",
+    part("inside", l) + ":", `- ${part(two("folders"), l)}`,
+    `- ${part(two("schedule"), l)}`, `- ${part("standin", l)}`, "",
     part("steps_title", l) + ":", part("step1", l), part("step2", l),
     part("step3", l), "", part("own", l), part("changes", l)].join("\n");
   if (!arabic || !marketingClientArabicShown("social")) {
@@ -52,7 +53,8 @@ export function contentEntries(pieces: ContentPiece[]): Entry[] {
   const out: Entry[] = [{ name: "README.txt",
     data: Buffer.from(`${NOT_POSTED}\n`) },
   { name: "usage-guide.txt", data: Buffer.from(usageGuide(
-    !pieces.every((p) => p.arabic === false))) }];
+    !pieces.every((p) => p.arabic === false),
+    pieces.some((p) => p.captionAr !== undefined))) }];
   const both = pieces.some((p) => p.captionAr !== undefined);
   const rows = [both ? "date,platform,folder,caption,caption_ar,files"
     : "date,platform,folder,caption,files"];

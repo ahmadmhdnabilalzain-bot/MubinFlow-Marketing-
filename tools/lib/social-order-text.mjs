@@ -1,6 +1,8 @@
 // The social order's text doors (LEDGER 4rr, 4sk, 4su, 4sv): the days
 // posts are due, the signed brief the knowledge door reads, and the one
 // gate every post's copy passes. Split from social-order-seams.mjs.
+import { gulfDay }
+  from '../../packages/worker-service/src/social-calendar.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gateClientText } from './owner-terms-gate.mjs';
@@ -10,6 +12,10 @@ import { lostCaptions, namesOf, onlyAsked }
   from './social-languages.mjs';
 
 const DAY = 86_400_000;
+
+/** Today in Dubai, `YYYY-MM-DD`: the day a brief is signed and the day
+ * the memory files by. */
+export const dubaiDay = (at = Date.now()) => gulfDay(at);
 
 /** The next `n` working days (Monday to Friday, the UAE week) from
  * `at`, every second day, starting two days on. */

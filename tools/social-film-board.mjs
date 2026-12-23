@@ -13,6 +13,7 @@ import { filmPage } from './lib/film-board-page.mjs';
 import { fileAccepted, orderPictures, restoreAccepted } from
   './lib/picture-file.mjs';
 import { allowedScenes } from './lib/social-storyboard.mjs';
+import { assertApprovedOnOrder } from './lib/social-script-approval.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const [verb, order, piece, ...rest] = process.argv.slice(2);
@@ -61,6 +62,7 @@ async function writeScript(how) {
 }
 
 async function board(only) {
+  assertApprovedOnOrder(home, piece);
   const door = await import('./lib/people-door.mjs');
   const sp = await import('./lib/social-people.mjs');
   const kept = await orderPictures(home);

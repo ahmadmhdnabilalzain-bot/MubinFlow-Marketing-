@@ -46,6 +46,7 @@ const piece = (id: string) => ({ id, kind: "post" as const,
   platform: "instagram", day: "2026-12-28", files: [`${id}.png`],
   standIn: false, caption: { en: `Bread ${id}`, ar: `خبز ${id}` } });
 
+let rec: ReturnType<typeof fileRecords>;
 beforeAll(async () => {
   w = await jobWorld();
   const s = w.kit.ports.store, at = new Date().toISOString();
@@ -64,7 +65,7 @@ beforeAll(async () => {
   const t = await (await open("/auth/token", { email: MAIL, device: "p",
     code: scriptedCode(MAIL)! })).json() as { accessToken: string };
   olive = (await seatOfAccess(t.accessToken))!.seat;
-  const rec = fileRecords(path.join(folder, "service"));
+  rec = fileRecords(path.join(folder, "service"));
   await openSocialOrder(rec, { client: CLIENT, order: ORDER,
     business: "Kestrel Bakery", count: 2, regulated: false });
   await confirmSocialBrief(rec, CLIENT, ORDER, { business: "K",
@@ -114,6 +115,19 @@ describe("the client sees the order's posts", () => {
       expect((await pictureOf(w.owner, CLIENT, ORDER, "../p1")).ok)
         .toBe(false);
     });
+});
+
+describe("a piece the client was not shown", () => {
+  it("serves none of its files by id", async () => {
+    const key = `${CLIENT}/${ORDER}`;
+    const was = await rec.get<any>("social-order", key);
+    await rec.put("social-order", key, { ...was, pieces: was.pieces.map(
+      (p: any) => (p.id === "p1" ? { ...p, shownAt: undefined,
+        status: "held" } : p)) });
+    expect((await pictureOf(w.owner, CLIENT, ORDER, "p1")).ok).toBe(false);
+    await rec.put("social-order", key, was);
+    expect((await pictureOf(w.owner, CLIENT, ORDER, "p1")).ok).toBe(true);
+  });
 });
 
 describe("approve and ask a change", () => {

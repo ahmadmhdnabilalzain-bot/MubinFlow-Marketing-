@@ -178,7 +178,7 @@ export function scriptSeams(k) {
           o, async () => k.agents.revise(b,
             { ...old, caption: p.caption }, 'The client edited the video '
             + `script. Make the plan say exactly this, and change nothing `
-            + `else:\n${text}`, k.catalogue)), languagesOf(b));
+            + `else:\n${text}`, await k.catFor(c, o))), languagesOf(b));
         const why = [...(await motionReasons(w, k.motion,
           await k.clientFiles(c, o))).map((x) => `motion: ${x}`),
         ...filmLanguageFaults(w, languagesOf(b)),

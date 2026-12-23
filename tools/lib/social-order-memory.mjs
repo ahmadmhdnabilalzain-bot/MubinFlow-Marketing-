@@ -2,6 +2,7 @@
 // history the agents read, the repeat checks on text and pictures, and
 // the filing of delivered pieces and results. `on` false: every door is
 // shut and the order runs as it did.
+import { dubaiDay } from './social-order-text.mjs';
 import {
   clientDirIn, fileDelivered, fileResults, hashesOf, socialPrint,
 } from './client-memory-hooks.mjs';
@@ -11,7 +12,7 @@ import { readRecord } from './client-record.mjs';
 import { gateCopy } from './social-order-text.mjs';
 import { languagesOf } from './social-languages.mjs';
 
-const day = () => new Date().toISOString().slice(0, 10);
+const day = () => dubaiDay();
 
 /** `dir(c, o)`: the order's folder of pieces; `written(c, o, id)`: the
  * writer's piece as kept. */

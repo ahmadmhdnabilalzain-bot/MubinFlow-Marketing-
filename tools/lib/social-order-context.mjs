@@ -13,7 +13,8 @@ import { defaultBrand } from './social-design-spec.mjs';
 import { socialMemory } from './social-order-memory.mjs';
 import { inTerms } from './social-order-terms.mjs';
 import { signedWriter } from './social-writer-seat.mjs';
-import { gateCopy, writeBrief } from './social-order-text.mjs';
+import { dubaiDay, gateCopy, writeBrief }
+  from './social-order-text.mjs';
 import { languagesOf } from './social-languages.mjs';
 import { layoutStep } from './social-layout-seam.mjs';
 import { makeTagged } from './social-order-form.mjs';
@@ -40,7 +41,7 @@ export function contextDoors(k) {
       writeOrderId(jobDir(jobsRoot, jobOf(o)), o, 'social-content');
     }
     writeBrief(jobsRoot, o, await plainBrief(c, o),
-      new Date().toISOString().slice(0, 10));
+      dubaiDay());
     return withUsage({ job: jobOf(o), step, role, order: o,
       service: 'social-content', root: jobsRoot }, fn);
   };

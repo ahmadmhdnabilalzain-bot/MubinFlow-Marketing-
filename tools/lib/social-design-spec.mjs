@@ -6,7 +6,7 @@
 // writer as a reason. Nothing here draws: social-design.mjs does.
 import { createHash } from 'node:crypto';
 import { sceneFaults, DRESS } from './social-people.mjs';
-import { MIN_AGE } from './people-age.mjs';
+import { castable, MIN_AGE } from './people-age.mjs';
 import { languagesOf } from './social-languages.mjs';
 
 const T = new URL('../../packages/social-templates/src/index.ts',
@@ -170,9 +170,8 @@ function peopleFaults(d, out) {
       Object.keys(DRESS).join(', ')}`);
     if (p.sex && !['man', 'woman'].includes(p.sex)) out.push(
       `${at}.sex is man or woman`);
-    if (p.age !== undefined && !(Number.isInteger(p.age) && p.age >= MIN_AGE
-      && p.age <= 100)) out.push(`${at}.age is a whole number from ${
-      MIN_AGE}: adults only`);
+    if (p.age !== undefined && !castable(p.age)) out.push(
+      `${at}.age is a whole number from ${MIN_AGE}: adults only`);
   }
 }
 

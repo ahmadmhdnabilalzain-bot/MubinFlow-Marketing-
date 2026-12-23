@@ -306,6 +306,14 @@
     "We want to have this right about you: {fact} Please confirm it or ",
     "remove it on your list."
    ],
+   "guide.folders-one": [
+    "One folder for each post, named by its day and network. ",
+    "Each holds the caption (caption.txt) and the pictures."
+   ],
+   "guide.schedule-one": [
+    "schedule.csv: every post with its day, network, folder ",
+    "and caption, to load into any scheduling tool you use."
+   ],
    "lines.making-one": [
     "Payment received. We are writing and designing your ",
     "first {count} posts now."

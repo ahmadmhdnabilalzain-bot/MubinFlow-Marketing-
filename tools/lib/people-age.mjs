@@ -95,13 +95,16 @@ export function adultsOnly(text) {
     `"${word}" asks for someone under ${MIN_AGE}`);
 }
 
+/** The one rule for a cast age, for the written design and the casting:
+ * a whole number, adults only; no upper age, an elder is cast (4za). */
+export const castable = (age) => Number.isInteger(age) && age >= MIN_AGE;
+
 /** The cast age: the written field, or null. */
 export function castAge(character, scene = '') {
   adultsOnly(`${scene} ${character.sheet ?? ''}`);
   const { age } = character;
   if (age === undefined) return null;
-  // no upper age: nothing breaks past one, and an elder is cast (4za)
-  if (!Number.isInteger(age) || age < MIN_AGE) {
+  if (!castable(age)) {
     throw new AgeRefused(
       `a cast person's age is a whole number from ${MIN_AGE}`);
   }

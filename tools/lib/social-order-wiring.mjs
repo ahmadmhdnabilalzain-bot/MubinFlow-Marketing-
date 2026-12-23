@@ -24,7 +24,7 @@ import { briefForAll, commentPorts }
 import { buyerGaps, drafter, positionedBrief }
   from './social-buyer-profile.mjs';
 import { jobDir } from './social-pictures.mjs';
-import { writeBrief } from './social-order-text.mjs';
+import { dubaiDay, writeBrief } from './social-order-text.mjs';
 import { withUsage } from './usage.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -110,7 +110,7 @@ export async function socialOrderWiring({ records, profile = records, model,
     : async (asked) => {
       const job = jobName(o);
       fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
-      writeBrief(jobsRoot, o, brief, new Date().toISOString().slice(0, 10));
+      writeBrief(jobsRoot, o, brief, dubaiDay());
       return withUsage({ job, step: 'social-positioning', order: o,
         role: 'marketing-strategist', service: 'social-content',
         root: jobsRoot }, () => drafter({ ask: claudeAsk, research,

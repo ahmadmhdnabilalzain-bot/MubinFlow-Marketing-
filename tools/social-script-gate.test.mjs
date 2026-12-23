@@ -109,3 +109,25 @@ test('an approval holds for its own words only', async () => {
   assert.match(got.rescript.en, /Tea by ten/);
   assert.deepEqual(paid, []);
 });
+
+test('the board tool buys no frame before a person approved the script',
+  async () => {
+    const { assertApprovedOnOrder } = await import(
+      './lib/social-script-approval.mjs');
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), 'board-'));
+    const dir = path.join(home, 'records', 'social-order');
+    fs.mkdirSync(dir, { recursive: true });
+    const file = (scripting) => fs.writeFileSync(path.join(dir, 'o.json'),
+      JSON.stringify({ value: { pieces: [{ id: 'p3', scripting }] } }));
+    assert.throws(() => assertApprovedOnOrder(home, 'p3'), /approved/);
+    for (const s of [{ status: 'open' },
+      { status: 'approved', by: 'silence' }]) {
+      file(s);
+      assert.throws(() => assertApprovedOnOrder(home, 'p3'), /approved/);
+    }
+    file({ status: 'approved', by: 'client' });
+    assertApprovedOnOrder(home, 'p3');
+    const tool = fs.readFileSync(new URL('./social-film-board.mjs',
+      import.meta.url), 'utf8');
+    assert.match(tool, /board\(only\) \{\n  assertApprovedOnOrder\(/);
+  });
