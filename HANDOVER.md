@@ -12,8 +12,9 @@
 > Created but refused for the account's session limit (send each one
 > message when a place is free, never create it again): r7, r20, the ads
 > mends. Not created: r4, r5, r6, r13, r15, r16, r22, r23, frame rate, no
-> drawn objects. Lando Norris: read by the lead, one menu hover is tried
-> again by r3, then it passes. Pull request 68 replaces 67.
+> drawn objects. CONFIRMED BY THE LEAD: 1 of 54,
+> Lando Norris (file on claude/w-study-close-r3; joined with the study).
+> Pull request 68 replaces 67.
 
 ## START HERE
 
@@ -59,8 +60,7 @@ is in this repository. Read, in this order, before the first word to him:
 
 - THE ORDER (5ag): the study of his 54 websites first. No social work, no
   new design; only mends already begun go on beside it.
-- Confirmed by the lead: 0 of 54. One checker claims Lando Norris in
-  full; read it and confirm it first. 53 have a study file; most owe one
+- Confirmed by the lead: 1 of 54 (Lando Norris, 20:50Z). 53 have a study file; most owe one
   return visit and some owe sheets.
 - After it, his four steps (5am): study done and proved useful to agents;
   the conflicts report; weaker lines replaced; mubinflow.ae upgraded.
