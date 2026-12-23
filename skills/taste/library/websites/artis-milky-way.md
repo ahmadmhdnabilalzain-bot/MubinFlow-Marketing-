@@ -27,7 +27,8 @@ about 40% grey to white as it is spoken. "Continue" (white pill) fades out
 the text in about 0.6 s; a second paragraph is read the same way; "Start
 the journey" appears when the voice ends (about 38 s after the click on
 desktop). Pressing it shows a huge counter bottom left with a thin bar,
-"Gathering the Milky Way", while the galaxy is already visible behind.
+"Gathering the Milky Way": behind it a dim cloud of particles winds itself
+into the spiral as the number rises, so the wait is the first scene.
 First action possible within a few seconds; the journey starts after
 about 40 to 60 s if the narration is heard out.
 
@@ -183,6 +184,14 @@ paragraph under each.
   path, a bloom pass, a glass shader for drops, recorded narration with
   word timings. The client supplies the story, real photographs, voice.
 
-Not on the pages seen: form, price, legal. Missing from this study: the
-park, the five area screens, hover states measured in time, a tablet and a
-not-found page.
+Not on the pages seen: form, price, legal.
+
+## Second look
+
+| Item | Result |
+| --- | --- |
+| Date | 2026-12-23 |
+| Frames read | desktop 441 s sampled every 3 s |
+| Corrected | loading screen; the rest of the story matches |
+| Not rechecked | phone, hover timings, type, sound, section 18 figures |
+| Unseen | the park, the five area screens, tablet, not-found |
