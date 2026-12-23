@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2780,
-   "bytes": 14821860
+   "bytes": 14821871
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42618,9 +42618,9 @@
       "kombu.md": [
        "Kombu",
        "frames a second; phone 390x844. Every sheet of...",
-       "eaa49a1da58de215",
+       "26cbdfc86878059b",
        "studies",
-       7199
+       7210
       ],
       "kvart-cafe.md": [
        "Kvart café",
