@@ -4842,3 +4842,11 @@ The owner's words are in
   contradicts. A speed or size limit the references themselves would
   fail is such a conflict. His own earlier decisions are not pool: where
   the study meets one of them, he is told and decides.
+- **5ai** (2026-12-23) Owner: "all animation in general must be 30 fps at
+  least with max at 60 fps". Rule: everything that moves and that we make
+  (film, reel, ad, logo motion, website clip, real-time scene, scroll and
+  interface motion, app) shows 30 to 60 new frames a second. A maker
+  that gives fewer is brought up by true in-between frames, never by
+  repeating frames, or its take is refused. A real-time scene that falls
+  under 30 on a phone is made lighter until it holds. Checked by
+  measuring the finished file or page, not by its label.

@@ -21,6 +21,7 @@ first. Nothing else moves but mends already begun; no social work at all.
   brief, study, concept, media generated for the brief, build. He
   accepts it before anything more is made. Never say "applied" without
   that proof.
+- All motion runs at 30 to 60 frames a second (5ai): claude/w-frame-rate.
 - Red checks of pull request 67: claude/w-green-journeys and
   claude/w-green-gates (holds small-faults part 2 too).
 - Mends still open: claude/w-no-drawn-objects, claude/w-home-truth,
@@ -57,9 +58,8 @@ whole app ready for customers, worked on without a break (5ae).
   design are judged again with the right guides and what fails is made
   again; the concept he approved stays. Then `website-build` runs through
   the flow. The old site is live; nothing is deployed before he approves.
-- Founder and founding date are ANSWERED (4zw): Ahmad Alzain, founder of
-  QuotesDone Technologies; MubinFlow is its product; June 2026 from the
-  licence. Nothing else of the licence is filed or published.
+- Founder and date are ANSWERED (4zw): Ahmad Alzain, QuotesDone
+  Technologies, June 2026. Nothing else of the licence is ever filed.
 - REFUSED by the owner on 23 December (4zs, 4zu): every social piece so
   far; none is reused. The set starts again from the ideas; he reads the
   words and script before any render.

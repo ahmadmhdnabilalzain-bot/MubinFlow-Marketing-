@@ -1245,5 +1245,14 @@
    "docs/briefs/w-sector-bar.md"
   ],
   "why": "comparison waits for the study; code in work"
+ },
+ {
+  "id": "5ai",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-frame-rate.md"
+  ],
+  "why": "the makers, the checks and the guides are being brought to it"
  }
 ]

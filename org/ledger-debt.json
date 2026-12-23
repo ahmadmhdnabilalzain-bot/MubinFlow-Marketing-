@@ -897,5 +897,20 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5ai",
+  "grade": "partial",
+  "unit": "w-frame-rate",
+  "plan": [
+   "One rate rule for every maker, measured at delivery, and every guide",
+   "that teaches a lower rate corrected."
+  ],
+  "files": [
+   "docs/briefs/w-frame-rate.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  }
 ]
