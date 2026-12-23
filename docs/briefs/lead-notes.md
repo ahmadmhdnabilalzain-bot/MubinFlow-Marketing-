@@ -220,7 +220,8 @@ two approval lines, lines listed by w-comments and w-positioning.
   text changed.
 - Never ask the owner again: founder and founding date (answered, 4zw),
   prices on the site (none), social accounts (on file), whether his
-  licence covers the work (settled earlier).
+  licence covers the work (settled earlier), whether the repository goes
+  private (no: 4af, 4zy).
 
 ## 23 December, 06:30Z
 

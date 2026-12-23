@@ -29137,6 +29137,24 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zy",
+   "source": {
+    "ledger": "4zy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Its ok leave it public\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/secret-scan.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

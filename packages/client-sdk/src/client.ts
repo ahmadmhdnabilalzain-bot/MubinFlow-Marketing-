@@ -73,6 +73,7 @@ export function createClient(o: ClientOptions) {
     async signOut(): Promise<Result<Ok>> {
       let r: Result<Ok> = ok({ ok: true });
       try {
+        await session.settled();
         const t = await session.current();
         if (t) r = await open<Ok>("revoke", { body: {
           refreshToken: t.refreshToken } });

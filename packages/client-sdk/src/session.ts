@@ -38,6 +38,10 @@ export class Session {
     if (announce) this.emit("signed-in");
     return s;
   }
+  /** Waits for a renewal under way, so that what follows it stays. */
+  async settled(): Promise<void> {
+    await this.flight?.catch(() => undefined);
+  }
   async drop(): Promise<void> {
     const had = await this.store.get();
     await this.store.clear();

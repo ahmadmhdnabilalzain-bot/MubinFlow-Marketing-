@@ -4,13 +4,14 @@
 // scripted one (nothing is sent), and its prices are the client's own
 // recommendation: no sample tier is ever taken. The application and the
 // road take this one; neither builds its own.
+import { randomBytes } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
   scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
-  storeTiers, studyProgress, supplierOf,
+  storeTiers, studyProgress, supplierOf, uaeDay,
   type Supplier,
 } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
@@ -31,12 +32,17 @@ const paymentsOn = () => {
     : process.env["NODE_ENV"] !== "production";
 };
 
+/** The scripted provider's signing secret. In production it is made
+ * afresh at each start, so no call-back from outside can be signed. */
+const scriptedSecret = () => process.env["NODE_ENV"] === "production"
+  ? randomBytes(32).toString("hex") : "scripted-secret";
+
 /** The sign-up world over a host. */
 export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const supplier = o.supplier ?? supplierOf(process.env);
   const now = o.now ?? (() => new Date(h.time.ms()));
   const proof = scriptedProof(h.time.ms);
-  const scripted = scriptedPay(o.payHook ?? "scripted-secret");
+  const scripted = scriptedPay(o.payHook ?? scriptedSecret());
   const chosen = await h.vendors.pay(scripted.port);
   const book = storeBook(h.ports.store, h.capabilities.billing);
   const studyFee = storeStudyFee(h.ports.store, supplier.issuer);
@@ -67,7 +73,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call, studyFee, callback,
     spend: (client: string) => maySpendOn(book, h.ports.store, client,
-      now().toISOString().slice(0, 10)),
+      uaeDay(now())),
     study: async (client: string) =>
       mayStudy(book, client, await studyFee()),
     progress: (client: string) => studyProgress(h.ports.store, client),
