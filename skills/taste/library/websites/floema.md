@@ -149,9 +149,10 @@ drawing, statements alternating left and right.
 ## 9. Menu and moving about
 
 Header: Produtos, Sobre, Sustentabilidade, Jornal pills, PT with a
-caret. Under the pointer a pill turns pale yellow and its edge joins
-the next one like a drop (A 178.37 to 178.43 of the hover, under
-0.1 s); on dark pages the pills are yellow. A product has a "back to
+caret. The pills touch at rest. Under the pointer one turns pale yellow
+and pulls away from its neighbour, a thin neck still joining them like
+a drop (A 178.30 to 178.40, 0.1 s); on dark pages the pills are
+yellow. A product has a "back to
 products" chip top left. Phone: logo, PT and one pill with menu lines
 and a search glass. Phone menu: not yet opened. Footer:
 yellow, with line drawings.
@@ -172,7 +173,7 @@ yellow, with line drawings.
 
 | item | at rest | pointer or press | time |
 | --- | --- | --- | --- |
-| nav pill | white | pale yellow, joins | 0.1 s |
+| nav pill | white | pale yellow, necks | 0.1 s |
 | Deny | outline | box fades | 0.2 s |
 | product card | cream | its tag fills with colour | 0.2 s |
 | files and codes rows | tinted bar | a shade darker | 0.1 s |
