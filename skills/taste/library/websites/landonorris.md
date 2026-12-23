@@ -37,8 +37,7 @@ policy is no longer active.
 - 7.0 s: the monogram becomes a "4" shaped window with the face inside.
 - 7.1 s: the whole page is there in one cut. No button to press.
 - 7.1 to 10.4 s: by itself the helmet sweeps on over the face in wavy
-  slices and drains away. Left alone it does this again about every 4 to
-  5 s (10.6, 16.0, 20.0, 36.9, 40.9 s): the page shows its own trick.
+  slices, holds, and drains away, leaving the bare portrait.
 One can act from 7.1 s.
 
 ## 3. Shot list
@@ -62,9 +61,8 @@ are of about 24 screens at 1280 x 720 (estimate).
    across a line just before it appears.
 4. Photo wall, about 3 screens (76 to 121 s). Photographs and two quotes at
    uneven places rise at different speeds. The ground turns slowly from
-   olive to sage grey (88 to 100 s) to off-white (101 to 112 s).    Colour
-   photos stay colour, others are a sage duotone. Captions and
-   quotes are typed out behind a small lime bar as they arrive.
+   olive to sage grey (88 to 100 s) to off-white (101 to 112 s). Colour
+   photos stay colour, others are a sage duotone.
 5. On Track / Off Track split, 1 screen (122 to 135 s). A cut-out helmet
    enters from the left edge, a profile from the right, both facing in.
    Dark bars cover the words, then slide off (0.5 to 1.5 s).
@@ -74,15 +72,12 @@ are of about 24 screens at 1280 x 720 (estimate).
    cut-out helmets on near black, each with name and year, then a laurel
    and "View on track".
 8. Store block (181 to 193 s). An off-white sheet with a curved top edge
-   rises over the black;    "World Drivers' Champion", product pictures that
-   slide up one after
-   another, the words wiping in behind dark bars.
+   rises over the black; "World Drivers' Champion", product pictures that
+   slide up one after another.
 9. Partners (193 to 200 s). A huge lime hand word "Collabs" behind the
    heading; a row of sponsor marks drifts sideways by itself.
 10. Socials (196 to 215 s). Seven story-shaped cards start as one stack and
-    spread into a fan in about 1.5 s; four platform names under them. A tiny
-    line drawing above the heading (racket, game pad, cassette, disc)
-    changes about every 0.3 s.
+    spread into a fan; four platform names under them.
 11. Footer (215 s on). A dark panel with a notched top rises on a lime
     ground: signature, three-word line, page and social columns, a helmeted
     portrait in the middle, sponsor marks drifting, "Business enquiries".
@@ -98,14 +93,10 @@ Scrolling back up plays the same states in reverse (4:00 to 4:10).
 - The portrait is a photograph, not a model; the helmet is drawn in 3D
   over it, at the same head angle.
 - On Track: a large black-and-gold helmet, cut by the left edge, turns
-  with scroll, then shrinks and travels to the middle, sits over the giant
-  statement still turning, and ends as a small badge between two laurels
-  (290 to 310 s). Then the figure "51 podiums" rises, taller than the
-  screen for about 6 s, with podium photographs floating past it.
+  with scroll, then shrinks into the middle of the statement, turns again
+  and ends as a small badge between laurels.
 - Calendar and On Track: a circuit as a raised glowing lime ribbon with
-  thin posts at the turns, sweeping slowly to and fro; lights run round it
-  in a loop of about 2 s. It rises into a notched card beside the race's
-  figures, and the season table wipes in below.
+  thin posts at the turns, sweeping slowly to and fro by itself.
 - Not-found: one helmet turns alone, a full turn in about 27 s.
 
 ## 5. Materials, light, effects
@@ -168,7 +159,6 @@ to 1.5 percent of width at the edges, very tight.
   all set by 1.0 s. The button becomes a cross.
 - Open: portraits two by two on the left, names on the right, the current
   page struck through by a lime line, badge, "Business enquiries", socials.
-- On the current page its name is struck through by a lime line.
 - Item hover: letters slice and roll upward in turn (0.35 s), turn lime,
   and one of the four portraits turns from duotone to colour (0.1 s).
 - Header: monogram or name, Store and menu stay on every page and scroll.
@@ -243,14 +233,12 @@ in laurels. No price on this site, no form, nothing asked. Nothing sent.
 ## 17. Phone
 
 - Same story rebuilt tall: monogram and name over the face, Store top left,
-  menu top right, "Tap to lock" bottom right (taps open tall drop-shaped
-  pieces of helmet that close in about 1 s); next-race card dropped on the
+  menu top right, "Tap to lock" bottom right; next-race card dropped on the
   phone, kept on the tablet.
 - Split keeps two columns with helmet and profile below; helmet grid two
   columns; social cards fan from a stack; footer in two columns.
 - Tablet 768 x 1024: the phone layout widened, with the next-race card;
-  the menu drops the same curved olive sheet and opens a centred list
-  without portraits, the current page struck through, on phone and tablet.
+  the menu opens to a plain centred list without portraits.
 - Turned sideways on the phone: a lime screen, a line drawing of hands on a
   steering wheel that tilts to and fro every 2 s, and a request to rotate.
 - 60 frames a second on phone and tablet.

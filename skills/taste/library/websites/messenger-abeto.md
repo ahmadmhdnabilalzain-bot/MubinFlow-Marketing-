@@ -51,8 +51,6 @@ The page is played, not scrolled. Times are on rec-037.
    34.8 to 36.0 s orbits to face her.
 5. Speech. Camera low, a little below her chest, sky filling two thirds.
    Three short lines; she blinks every few seconds and birds cross behind.
-   It waits for the arrow as long as one likes, while passers-by walk right
-   through the shot.
    The box folds away and regrows between lines in about 0.8 s.
 6. Town (from 53 s). The camera swings back behind her in 1 s, then follows
    behind and above with the horizon curved by the small planet. It lags
@@ -149,9 +147,6 @@ System cursor only.
 - Emote button: a white tray of ten small drawings (skull, box, paper
   roll, hourglass, magnifier, compass, shoe, face, heart, hand).
 - Meet others: several strangers moved through the same street.
-- Townspeople answer: near one, a blank white bubble pops up over the head
-  and then fills with a short line (a man says he is on his lunch break),
-  and he walks on past the camera (1:34 to 1:42 on 001).
 - Errands are the goal; none was finished in our walk.
 
 ## 13. Pictures and film

@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2777,
-   "bytes": 14814917
+   "bytes": 14812472
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42599,9 +42599,9 @@
       "landonorris.md": [
        "Lando Norris",
        "3D helmet, three inner pages and a store elsewhere",
-       "46ec22fd71145a25",
+       "7b0ce24cfa8d164c",
        "studies",
-       15902
+       15055
       ],
       "lexis-world.md": [
        "Lexi's World",
@@ -42641,9 +42641,9 @@
       "messenger-abeto.md": [
        "Messenger (Abeto)",
        "with other visitors",
-       "3049c9662c12166b",
+       "32f176d4ebf263f3",
        "studies",
-       11237
+       10934
       ],
       "monet-100.md": [
        "100 Years Without Monet",
@@ -42725,9 +42725,9 @@
       "siena-film.md": [
        "Siena Film Foundation",
        "partners, viewers",
-       "6e5b60d985235702",
+       "876aa7e29b61b3b6",
        "studies",
-       9586
+       8291
       ],
       "simetra-bio.md": [
        "Simetra Biosciences",
