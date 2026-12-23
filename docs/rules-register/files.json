@@ -39287,12 +39287,12 @@
   },
   {
    "id": "packages/site-workspace/src/look.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
-    "// is checked by the one code check, and each starter it ",
-    "seeded must have ⏎ /** Refuses the build when agent code ",
-    "draws a thing or a starter lacks a"
+    "// each starter must have the pictures and models it ",
+    "loads. A picture, ⏎ /** Files that run or lay out the ",
+    "page: a record never excuses them. */"
    ],
    "check": "code",
    "evidence": [
@@ -39992,7 +39992,7 @@
    "check": "code",
    "evidence": [
     "packages/studio/tests/cases.ts",
-    "packages/studio/tests/helpers.ts"
+    "packages/studio/tests/free-outline.test.ts"
    ]
   },
   {
@@ -40385,6 +40385,19 @@
    ]
   },
   {
+   "id": "packages/studio/src/outline-door.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A write-on draws path data, so its outline must be our ",
+    "own shaping"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/free-outline.test.ts"
+   ]
+  },
+  {
    "id": "packages/studio/src/prepare.ts",
    "rules": 1,
    "kinds": "all",
@@ -40591,8 +40604,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/helpers.ts",
-    "packages/studio/tests/sound/kit.test.ts"
+    "packages/studio/tests/free-outline.test.ts",
+    "packages/studio/tests/helpers.ts"
    ]
   },
   {

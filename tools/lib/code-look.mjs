@@ -75,11 +75,19 @@ function fileFaults(f, opts) {
   return [];
 }
 
+/** What only our own listed pieces may do: a starter's page code as we
+ * ship it. No way of building a solid is among these. */
+const PIECES_MAY = /^it draws on a 2D canvas$/;
+
+const faultsOf = (f, opts) => [...new Set(fileFaults(f, opts))]
+  .filter((why) => !(opts.listed?.(f) && PIECES_MAY.test(why)));
+
 /** Plain reasons, each with its file, for the files of one build.
  * files: [{ path, text }]. opts.recorded(file) true for a file with a
- * record; opts.icons: the icon and logo SVG texts that may be inline. */
+ * record; opts.listed(file) true for an unchanged file of a listed
+ * piece; opts.icons: the icon and logo SVG texts that may be inline. */
 export function codeFaults(files, opts = {}) {
   return files.filter((f) => !opts.recorded?.(f)).flatMap((f) =>
-    [...new Set(fileFaults(f, opts))]
+    faultsOf(f, opts)
       .map((why) => `${f.path}: refused, ${why}; ${CODE_WHY}`));
 }

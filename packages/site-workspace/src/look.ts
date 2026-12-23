@@ -1,7 +1,7 @@
 // The last door before a build makes files: every source the agent wrote
-// is checked by the one code check, and each starter it seeded must have
-// the pictures and models it loads. A file with a record (imported for
-// the order, or copied from a listed starter) is not agent code.
+// and each starter's page code are checked by the one code check, and
+// each starter must have the pictures and models it loads. A picture,
+// film, model or font with a record is a file, not code.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, renameSync, writeFileSync }
   from "node:fs";
@@ -12,6 +12,16 @@ import { missingFor, type Seed } from "./needs";
 import type { WorkspaceTree } from "./tree";
 
 export type Records = { sha: string[]; seeds: Seed[] };
+
+/** Files that run or lay out the page: a record never excuses them. */
+const CODE = /\.(html?|m?js|cjs|[jt]sx?|mts|cts|css|glsl|frag|vert|wgsl)$/i;
+/** A starter's own build and test tools, which make no page. */
+const TOOLING = /^(tools\/.+|[^/]+\.mjs)$/;
+
+const toolOf = (seeds: Seed[], file: string) => seeds.some((s) => {
+  const rel = s.to ? path.posix.relative(s.to, file) : file;
+  return TOOLING.test(rel);
+});
 
 const fileOf = (home: string) => path.join(home, "records.json");
 
@@ -43,8 +53,11 @@ export function lookBeforeBuild(tree: WorkspaceTree, home: string) {
     return { path: f.path, text: data.toString("utf8"), sha: shaOf(data) };
   });
   const shas = new Map(files.map((f) => [f.path, f.sha]));
-  const faults = codeFaults(files,
-    { recorded: (f) => known.has(shas.get(f.path)!) });
+  const unchanged = (f: { path: string }) => known.has(shas.get(f.path)!);
+  const faults = codeFaults(files, {
+    recorded: (f) => unchanged(f)
+      && (!CODE.test(f.path) || toolOf(recs.seeds, f.path)),
+    listed: unchanged });
   const lacks = recs.seeds.flatMap((s) => missingFor(tree.root, s));
   if (lacks.length) faults.push(`the starter needs files that are not `
     + `there, supply each (a picture, film or model with a record): `
