@@ -18,6 +18,7 @@ at only as one picture every five seconds.
 
 ## Where this stands
 
-Sheets opened: none of 10 a second. Open: no terrain map or HUD telemetry has been seen yet; phone, tablet, menu,
-hovers, inner pages, contact, not-found, sound, speed, the 21 points.
-Next step: one visit for what is missing, then sheets, then the study.
+Sheets opened: none of 10 a second. Open: no terrain map or HUD telemetry
+has been seen yet; phone, tablet, menu, hovers, inner pages, contact, not-
+found, sound, speed, the 21 points. Next step: one visit for what is
+missing, then sheets, then the study.

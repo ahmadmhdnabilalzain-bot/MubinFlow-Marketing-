@@ -16,6 +16,7 @@ at only as one picture every five seconds.
 
 ## Where this stands
 
-Sheets opened: none of 10 a second. Open: the technology page (plasma compression, cutaway) was not visited; phone, tablet, menu,
-hovers, inner pages, contact, not-found, sound, speed, the 21 points.
-Next step: one visit for what is missing, then sheets, then the study.
+Sheets opened: none of 10 a second. Open: the technology page (plasma
+compression, cutaway) was not visited; phone, tablet, menu, hovers, inner
+pages, contact, not-found, sound, speed, the 21 points. Next step: one visit
+for what is missing, then sheets, then the study.

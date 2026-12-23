@@ -285,8 +285,7 @@ and a spinning model that explains nothing.
 ## Where this stands
 
 Finished, marked ready for the second look. Sheets opened: walk recording
-38 of its 41 (the last one and two more belong to the next site or were
-not needed); phone walk 2 of 10 one-a-second sheets; the long page
+40 of its 41 (the last shows the next site); phone walk 2 of 10 one-a-second sheets; the long page
 recording was read through stills taken at each step, not sheet by sheet.
 Open for the second look: phone sheets, Patents and Terms pages, the
 Careers link. Next step: second look.
