@@ -24,6 +24,8 @@ export function keepingDoors(k) {
       passed: refusedIdeas(c, o), langs: await langsOf(c, o) });
     if (got.way === 'as written') return;
     filed(c, o, { piece: id, way: got.way, faults: got.faults });
+    if (got.way === 'held') throw new Error(`${id}: the ${w.kind} for ${
+      w.day} is held for our team: ${got.faults.join('; ')}`);
     const left = [...w.left ?? [], ...got.faults, `gone on: ${got.way}`];
     for (const k of Object.keys(w)) delete w[k];
     Object.assign(w, got.w, { left });

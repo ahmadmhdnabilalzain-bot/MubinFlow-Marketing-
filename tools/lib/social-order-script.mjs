@@ -15,30 +15,10 @@ import { requiredScriptReasons }
   from '../../packages/engine/src/marketing/ad-script.ts';
 import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
+import { motionWords, takes } from './social-script-words.mjs';
+import { claimFaults } from './social-positioning.mjs';
 
 const none = (x) => x === undefined || x === '' ? 'none' : x;
-
-// the keys of a motion ask whose value is a way of drawing, not a word
-const LOOK = new Set(['lang', 'build', 'family', 'component', 'source',
-  'sources', 'plate', 'style', 'colour', 'color', 'align', 'ease', 'mode',
-  'anchor', 'position', 'direction', 'shape', 'fit', 'grade', 'side']);
-// the keys whose figure is drawn, and so is a word of the script
-const FIGURE = new Set(['to', 'from', 'values', 'figure', 'value']);
-
-/** Every word a motion ask draws or speaks, in order. A key not known
- * to be a look is shown: an extra line costs less than a hidden one. */
-function wordsOf(v, key = '') {
-  if (typeof v === 'string') return LOOK.has(key) || !v.trim()
-    ? [] : [v.replace(/\s+/g, ' ').trim()];
-  if (typeof v === 'number') return FIGURE.has(key) ? [String(v)] : [];
-  if (!v || typeof v !== 'object') return [];
-  if (Array.isArray(v)) return v.flatMap((x) => wordsOf(x, key));
-  return Object.entries(v).flatMap(([k, x]) => wordsOf(x, k));
-}
-
-/** A film's shots, or the beats of one written as a `script`. */
-const takes = (film) => film.shots ?? (film.script ?? []).map((b) =>
-  typeof b === 'string' ? { scene: b } : b);
 
 function filmLines(film) {
   const shots = takes(film);
@@ -52,7 +32,7 @@ function filmLines(film) {
 
 function motionLines(m) {
   const { family, component, ...rest } = m;
-  const words = wordsOf(rest);
+  const words = motionWords(rest);
   return ['Length: set by the motion template',
     `Scene: ${component ?? 'motion'} (${family ?? 'motion'})`,
     'Voice: none', ...(words.length ? words : ['none']).map(
@@ -162,6 +142,8 @@ export function scriptSeams(k) {
         const why = [...(await motionReasons(w, k.motion)).map((x) =>
           `motion: ${x}`), ...filmLanguageFaults(w, languagesOf(b)),
         ...strayArabic(w, languagesOf(b)),
+        // an edit that claims what nothing holds is said, never cut away
+        ...claimFaults(w, b.positioning, b),
         ...requiredScriptReasons(w.shape, w.adScript)
           .map((x) => `script: ${x}`), ...scriptFaults(text, w)];
         if (why.length) return { ok: false, reasons: why };

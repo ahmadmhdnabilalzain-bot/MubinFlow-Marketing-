@@ -15,6 +15,13 @@ import { BAD, BAD_SHAPES, GOOD } from './ad-script-fixtures.mjs';
 const base = fs.mkdtempSync(path.join(os.tmpdir(), 'script-'));
 process.env.MARKETING_ZIPS_DIR = path.join(base, 'zips');
 const AT = '2026-12-21T08:00:00Z';
+// what the made-up businesses of the scripts have on file: a figure a
+// script says stands in one of these, as a real client's would
+const FACTS = { records: [
+  { say: 'The travel mug is AED 89', source: 'price list' },
+  { say: 'One hundred and twelve units serviced last quarter',
+    source: 'service log' },
+  { say: 'On sale at the Al Quoz cafe from 2 January', source: 'brief' }] };
 const MOTION = { family: 'type-in-motion', component: 'headline', props: {
   text: { text: 'Coffee by nine.', lang: 'en' }, size: 150,
   build: 'word', y: 0.4 } };
@@ -44,7 +51,7 @@ function rig(name, writes, fix) {
     describe: async (f) => ({ text: `WRITTEN ${path.basename(f)}` }),
     jobsRoot: path.join(base, 'jobs'), job: `INT-script-${name}`,
     briefOf: async () => ({ business: 'K', sector: 'cafe',
-      goals: 'reach', tone: 'warm' }) });
+      goals: 'reach', tone: 'warm', facts: FACTS }) });
   return { seams, log };
 }
 
