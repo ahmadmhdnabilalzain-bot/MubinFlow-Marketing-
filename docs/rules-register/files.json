@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 13,
+   "rules": 16,
    "kinds": "all",
    "words": [
-    "the new base). Reports are the last message of each ",
-    "session, never a ⏎ The owner may move to another account ",
-    "at any moment and must never have"
+    "session, never a pushed file (public repository). ⏎ step ",
+    "recorded on our two orders must open the guides of its own ",
+    "work,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18048,7 +18048,7 @@
   },
   {
    "id": "packages/client-api/src/schemas.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** A profile field only: never a way to sign in (LEDGER ",
@@ -27031,11 +27031,9 @@
     "/** A mail to our own team, never to a client: it does not ",
     "wait for the"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/audit-mail.test.ts"
    ]
   },
   {
@@ -27072,11 +27070,9 @@
     "* production wiring never sets it. */ ⏎ * nothing. Never ",
     "set for a client who did not connect one. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/audit-reach.test.ts"
    ]
   },
   {
@@ -27349,6 +27345,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/audit-open.test.ts",
     "packages/host-prod/tests/website-open.test.ts"
    ]
   },
