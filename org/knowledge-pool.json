@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 315128
+   "files": 98,
+   "bytes": 345780
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 144,
+   "bytes": 431845
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 80,
+   "bytes": 265100
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 44,
+   "bytes": 163455
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 80,
+   "bytes": 265100
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 44,
+   "bytes": 163455
   }
  },
  "tree": {
@@ -42120,6 +42120,29 @@
        "0569d657a7e948e6",
        "taste",
        2558
+      ]
+     },
+     "sector-bars": {
+      "energy-industrial-engineering.md": [
+       "Energy, industrial and engineering: the minimum...",
+       "The owner's floor for this sector. No site of o...",
+       "eda62b12eca2378b",
+       "taste",
+       9585
+      ],
+      "finance-commodities-web3.md": [
+       "Finance, commodities and Web3: the minimum website",
+       "The owner's floor for this sector. No site of o...",
+       "422144c09ed148de",
+       "taste",
+       11073
+      ],
+      "tech-ai-saas.md": [
+       "Tech, AI and SaaS: the minimum website",
+       "The owner's floor for this sector. No site of o...",
+       "42686c0ab23f8244",
+       "taste",
+       9994
       ]
      },
      "social": {

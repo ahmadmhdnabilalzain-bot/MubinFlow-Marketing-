@@ -2274,6 +2274,55 @@
    [59,2,"Suits and does not suit"]
   ]}
  ]},
+ {"dir":"library/sector-bars","files":[
+  {"file":
+   "energy-industrial-engineering.md",
+   "hash":"ffec54afa1",
+   "tags":[
+   "line","filmed","camera","machine","craft","library","model","part"
+  ],"sections":[
+   [1,1,"Energy, industrial and engineering: the minimum website"],
+   [14,2,"Yes or no, from looking"],
+   [79,2,"Principles for a scene"],
+   [88,2,"How it still sells"],
+   [97,2,"Weak versions"],
+   [105,2,"How to build it"],
+   [161,2,"What a small UAE client can have"],
+   [176,2,"Also"]
+  ]},
+  {"file":
+   "finance-commodities-web3.md",
+   "hash":"2abb3b1483",
+   "tags":[
+   "chapters","words","painted","light","camera","craft","library",
+   "screen"
+  ],"sections":[
+   [1,1,"Finance, commodities and Web3: the minimum website"],
+   [13,2,"Yes or no, from looking"],
+   [88,2,"Principles for a scene"],
+   [98,2,"How it still sells"],
+   [109,2,"Weak versions"],
+   [118,2,"How to build it"],
+   [181,2,"What a small UAE client can have"],
+   [197,2,"Also"]
+  ]},
+  {"file":
+   "tech-ai-saas.md",
+   "hash":"be76284cac",
+   "tags":[
+   "cards","page","change","craft","library","product","web-developer",
+   "seen"
+  ],"sections":[
+   [1,1,"Tech, AI and SaaS: the minimum website"],
+   [15,2,"Yes or no, from looking"],
+   [81,2,"Principles for a scene"],
+   [91,2,"How it still sells"],
+   [101,2,"Weak versions"],
+   [109,2,"How to build it"],
+   [167,2,"What a small UAE client can have"],
+   [184,2,"Also"]
+  ]}
+ ]},
  {"dir":"library/social","files":[
   {"file":
    "apple-airpods-pro.md",
