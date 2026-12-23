@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  callKey, importLines, keysOf, readSpend, REPO, utcDay,
+  callKey, importLines, keysOf, readSpend, REPO, dubaiDay,
 } from "./spend.mjs";
 
 /** One row a call: the latest line of each callId (a closing line
@@ -29,13 +29,13 @@ export function costOf(r) {
 
 /** Sums spend rows by day, provider, job and model. */
 export function summarise(rows, { from, to } = {}) {
-  const inDay = (r) => (!from || utcDay(r.at) >= from)
-    && (!to || utcDay(r.at) <= to);
+  const inDay = (r) => (!from || dubaiDay(r.at) >= from)
+    && (!to || dubaiDay(r.at) <= to);
   const tot = { day: {}, provider: {}, job: {}, model: {}, all: 0,
     held: 0, calls: 0, unknown: 0 };
   for (const r of calls(rows).filter(inDay)) {
     const { cost, held, unknown } = costOf(r);
-    const day = utcDay(r.at);
+    const day = dubaiDay(r.at);
     for (const [k, v] of [["day", day], ["provider", r.provider],
       ["job", r.job], ["model", r.model]]) {
       const o = tot[k][v] ??= { calls: 0, cost: 0, held: 0 };
