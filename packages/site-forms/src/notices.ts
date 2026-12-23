@@ -4,11 +4,11 @@ import { clientLine } from "../../../org/client-arabic/lines";
 import type { Lang } from "./spec";
 
 export type Notice = "received" | "no-consent" | "invalid" | "spam"
-  | "held" | "wrong-form";
+  | "held" | "wrong-form" | "card";
 
 const KEY: Record<Notice, string> = {
   received: "received", "no-consent": "noConsent", invalid: "invalid",
-  spam: "spam", held: "held", "wrong-form": "wrongForm",
+  spam: "spam", held: "held", "wrong-form": "wrongForm", card: "card",
 };
 
 export const notice = (n: Notice, lang: Lang): string =>

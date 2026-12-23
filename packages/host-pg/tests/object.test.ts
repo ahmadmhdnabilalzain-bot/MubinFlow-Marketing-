@@ -65,7 +65,10 @@ describe("the object form", () => {
       expect(r.path.startsWith("/demo-bucket/marketing/demo-bakery/"))
         .toBe(true);
     }
-    expect(JSON.stringify(s.seen.map((r) => r.body)).length).toBeGreaterThan(0);
+    const sent = Buffer.from(s.seen[0]!.body ?? []).toString();
+    expect(sent.length).toBeGreaterThan(0);
+    expect(sent).not.toContain(KEYS.accessKeyId);
+    expect(sent).not.toContain(KEYS.secretAccessKey);
   });
   it("derives the signing key as the public page does", () => {
     // The worked example of the signing-key steps (IAM, 2015-08-30).

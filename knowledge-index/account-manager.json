@@ -932,17 +932,17 @@
   ]},
   {"file":
    "g8-overdue-chase-rimal.md",
-   "hash":"476412fc39",
+   "hash":"680ba2dac2",
    "tags":[
-   "letter","client","account","asked","cause","days","debt","formal"
+   "letter","client","account","cause","days","formal","invoice","step"
   ],"sections":[
    [1,1,"Example: an overdue invoice (Rimal Roastery)"],
    [8,2,"The input"],
    [15,2,"The output (what was run)"],
-   [23,2,"What the account manager does"],
-   [38,2,"What the example shows"],
-   [44,2,"Choosing"],
-   [57,2,"Traps"]
+   [22,2,"What the account manager does"],
+   [36,2,"What the example shows"],
+   [42,2,"Choosing"],
+   [54,2,"Traps"]
   ]},
   {"file":
    "g8-qbr-daleel.md",

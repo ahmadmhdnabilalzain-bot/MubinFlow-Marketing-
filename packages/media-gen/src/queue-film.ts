@@ -7,6 +7,10 @@
 import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
+import {
+  claim, heldUnknown, jobKey, mayHaveBeenTaken, unknownWords, type Claim,
+} from "../../../tools/lib/paid-jobs.mjs";
+import { bookEnd } from "../../../tools/lib/usage.mjs";
 import type { Fault } from "./fault-types";
 import {
   readStatus, settleJob, submitOnce, type QueueJoin,
@@ -53,17 +57,48 @@ const onHost = (u: string, hosts: string[]) => {
     && hosts.includes(x.host); } catch { return false; }
 };
 
-/** Runs one queued call to its file. */
+type Done = { ok: true; got: Queued } | Failure;
+
+/** Runs one queued call to its file. A job already accepted for the
+ * same work, whose answer was lost, is collected: nothing is sent. */
 export async function runQueued(c: CallContext, s: QueueSpec, name: string,
-  join: QueueJoin | undefined = c.join):
-Promise<{ ok: true; got: Queued } | Failure> {
-  const auth = { authorization: `Key ${c.key}` };
+  join: QueueJoin | undefined = c.join): Promise<Done> {
+  const key = c.jobs ? jobKey("queue", c.client, s.submitUrl, s.body) : "";
+  const open = claim(c.jobs, key);
+  try {
+    if (heldUnknown(open.rec)) {
+      return unknownCharge(`${name}: ${unknownWords(c.jobs!, key)}`);
+    }
+    const auth = { authorization: `Key ${c.key}` };
+    const had = open.rec?.job as PaidJob | undefined;
+    const got = had ? await resumeQueued(c, s, name, had, join)
+      : await submit(c, s, name, join, auth, open);
+    // collected, or ended at the provider: nothing is left to look up
+    if (got.ok || !got.chargeUnknown) open.drop();
+    return got;
+  } finally {
+    open.done();
+  }
+}
+
+async function submit(c: CallContext, s: QueueSpec, name: string,
+  join: QueueJoin | undefined, auth: Record<string, string>,
+  open: Claim): Promise<Done> {
+  // noted before it is sent: a run killed now does not buy it again
+  open.put({ unknown: true });
   const put = await submitOnce(c, { method: "POST", url: s.submitUrl,
     headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body),
     ...(s.meter ? { meter: s.meter } : {}) },
   join);
-  if (!put.ok) return submitFailed(name, c.key, put.fault);
+  if (!put.ok) {
+    const f = submitFailed(name, c.key, put.fault);
+    const taken = put.fault.status === undefined
+      ? mayHaveBeenTaken(put.fault.message) : put.fault.status >= 500;
+    if (!(f.chargeUnknown && taken)) open.drop();
+    return f;
+  }
   const sub = put.response;
+  if (sub.status < 500 && sub.status >= 300) open.drop();
   if (sub.status === 401 || sub.status === 403) {
     return keyRefused(name, "");
   }
@@ -72,6 +107,7 @@ Promise<{ ok: true; got: Queued } | Failure> {
   if (!a || ![a.status, a.result, a.cancel].every((u) =>
     onHost(u, s.hosts))) return providerWords(
     `${name} ${errorWords(sub, c.key)}`);
+  open.put({ job: a });
   return waitFor(c, s, name, auth, a, join);
 }
 
@@ -115,14 +151,20 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
     if (!rd.ok) return lost(a, 
       `${pending} (${scrub(rd.fault.message, c.key)})`);
     const st = rd.response;
+    // the provider no longer has the job: it cannot be collected
+    if (st.status === 404) return providerWords(
+      `${pending}, and the provider no longer has it`);
     if (st.status >= 400) return lost(a, 
       `${pending} (${errorWords(st, c.key)})`);
     const j = json(st);
     const state = j ? s.state(j) : "waiting";
     if (state === "done") return fetchResult(c, s, name, h, a, join);
-    if (typeof state === "object") return providerWords(
-      `${name}: ${a.id} ended without a ${s.noun ?? "film"}: ${
-        scrub(state.failed, c.key)}; its pages say it is not charged`);
+    if (typeof state === "object") {
+      const why = `${name}: ${a.id} ended without a ${s.noun ?? "film"}: ${
+        scrub(state.failed, c.key)}; its pages say it is not charged`;
+      bookEnd(a.id, { ok: false, costUsd: 0, reason: why });
+      return providerWords(why);
+    }
     await c.sleep(s.pollMs);
   }
   try { await c.http({ method: s.cancelMethod ?? "PUT", url: a.cancel,

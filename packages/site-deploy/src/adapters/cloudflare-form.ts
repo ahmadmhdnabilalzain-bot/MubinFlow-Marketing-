@@ -2,7 +2,8 @@
 // handler of packages/site-forms (spam guard first) with the inbox door
 // that holds a request until the mailbox has it.
 import { marketingMintCapabilities } from "@payroll/marketing/capability";
-import { createFormHandler } from "@payroll/marketing-site-forms";
+import { createFormHandler, MAX_FILL_MS }
+  from "@payroll/marketing-site-forms";
 import type { Doors, InboxPort, SubmitAnswer }
   from "@payroll/marketing-site-forms";
 import type { D1 } from "../d1-count";
@@ -89,7 +90,9 @@ function removedAtOnce(env: Env): NonNullable<Doors["inbox"]> {
  * form was open, and the times are the server's own. */
 export function serverTimes(post: Record<string, string>, now: number) {
   const { filledMs, openedAt: _o, consentAt: _c, ...rest } = post;
-  const took = /^\d{1,12}$/.test(filledMs ?? "") ? Number(filledMs) : 0;
+  // a page left open for days still sends: it counts as 23 hours
+  const took = /^\d{1,12}$/.test(filledMs ?? "")
+    ? Math.min(Number(filledMs), MAX_FILL_MS - 3_600_000) : 0;
   return { ...rest, openedAt: String(now - took), consentAt: String(now) };
 }
 

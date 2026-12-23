@@ -2,7 +2,7 @@
 // client's own address, in the shape site-forms reads and with its
 // consent line; without that address a page is refused at build time.
 // A preview draws the same fields and sends nothing.
-import { consentLine, FormSpec } from "@payroll/marketing-site-forms";
+import { consentLine, FormSpec, notice } from "@payroll/marketing-site-forms";
 import type { MarketingBlockCtx } from "./types";
 import { esc } from "./html";
 
@@ -70,6 +70,7 @@ export function marketingContactForm(c: MarketingBlockCtx): string {
     throw new Error(`the contact form does not speak ${c.lang}`);
   }
   return `<form class="mt-form" method="post" action="${esc(spec.action)}"`
-    + ` data-form="${spec.id}">` + fields(c, spec.phone, spec.message)
+    + ` data-form="${spec.id}" data-card="${
+      esc(notice("card", c.lang))}">` + fields(c, spec.phone, spec.message)
     + extras(c, spec.id) + tail(c, consentLine(spec, c.lang)) + `</form>`;
 }

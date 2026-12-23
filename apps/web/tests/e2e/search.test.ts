@@ -23,7 +23,7 @@ beforeAll(async () => {
   const run = makeRun();
   records = mkdtempSync(path.join(tmpdir(), "web-records-"));
   for (const id of ["S1", "S2", "S3"]) seed(records, id);
-  app = await startApp(run, 3151, { MARKETING_SERVICE_FOLDER: records });
+  app = await startApp(run, 3152, { MARKETING_SERVICE_FOLDER: records });
   browser = await chromium.launch();
 }, 300_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });

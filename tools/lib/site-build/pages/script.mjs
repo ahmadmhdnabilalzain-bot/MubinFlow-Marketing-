@@ -7,6 +7,8 @@ import path from 'node:path';
 import { cspOf } from '../../web-assemble.mjs';
 import { clickEvent, homeCount } from './clicks.mjs';
 import { kindOf } from './kind.mjs';
+import { hasCard } from
+  '../../../../packages/site-forms/src/card.js';
 
 const read = (name) => fs.readFileSync(new URL(`client/${name}`,
   import.meta.url), 'utf8');
@@ -14,7 +16,8 @@ const read = (name) => fs.readFileSync(new URL(`client/${name}`,
 /** The script a page carries, or null. */
 export function scriptOf(page, ctx) {
   const kind = kindOf(page, ctx);
-  if (kind === 'contact') return read('contact.js');
+  // the card check is the forms package's own, so there is one source
+  if (kind === 'contact') return `${hasCard}\n${read('contact.js')}`;
   // the staged home's product buttons are counted as their pages' are
   if (page.key === 'home' && ctx.first) {
     return ctx.first.groups.some((g) => homeCount(g, ctx))

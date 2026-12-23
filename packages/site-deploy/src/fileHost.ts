@@ -14,7 +14,8 @@ export type FileOps = {
   read(path: string): Promise<Uint8Array>;
   write(path: string, bytes: Uint8Array): Promise<void>;
   remove(path: string): Promise<void>;
-  /** False where `read` would not give the bytes as they are. */
+  /** False where `read` would not give the bytes as they are; asked
+   * before a read, and again after it for what only the read shows. */
   faithful?(path: string): boolean;
 };
 
@@ -97,6 +98,10 @@ export function fileHost(o: FileHostOptions): HostAdapter {
           continue;
         }
         const b = await o.ops.read(p);
+        if (o.ops.faithful?.(p) === false) {
+          uncopied.push(p.slice(o.root.length + 1));
+          continue;
+        }
         bytes += b.length;
         if (bytes > (o.maxBytes ?? 200_000_000)) {
           throw new Error("the folder is larger than the backup limit");
@@ -126,9 +131,13 @@ export function fileHost(o: FileHostOptions): HostAdapter {
         created.push(f.path);
         const id = pathOf(target, f.path);
         try {
-          const was = !await there(o.ops, o.root, id, seen) ? null
-            : o.ops.faithful?.(id) === false ? "kept" as const
-              : { bytes: await o.ops.read(id) };
+          let was: Made["was"] = null;
+          if (await there(o.ops, o.root, id, seen)) {
+            const old = o.ops.faithful?.(id) === false ? null
+              : await o.ops.read(id);
+            was = old && o.ops.faithful?.(id) !== false
+              ? { bytes: old } : "kept";
+          }
           done.push({ path: f.path, id, was });
           await o.ops.write(id, f.bytes);
         } catch (e) {

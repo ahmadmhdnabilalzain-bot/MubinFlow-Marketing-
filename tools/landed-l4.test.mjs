@@ -2,8 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { runScriptTests } from './lib/script-test.mjs';
 
 const PACK = "skills/client-onboarding";
 const LIB = join(PACK, "library", "l4");
@@ -71,8 +71,7 @@ test("4 the script runs and its tests pass", () => {
   const tt = read(join(PACK, "scripts", `${s}.test.mjs`));
   assert.ok((tt.match(/^test\(/gm) || []).length >= 2);
   assert.ok(/edge/.test(tt), "no edge case");
-  execFileSync("node", ["--test", join(PACK, "scripts", `${s}.test.mjs`)],
-    { stdio: "pipe" });
+  runScriptTests(join(PACK, "scripts", `${s}.test.mjs`));
 });
 
 test("5 at least 30 questions: a third expert, 8 selection", () => {
