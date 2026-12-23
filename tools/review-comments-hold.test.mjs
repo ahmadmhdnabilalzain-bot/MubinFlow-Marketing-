@@ -46,7 +46,8 @@ test('the wish check is not stopped by the judging hold', async () => {
   standIn('{"broken":[{"n":1,"why":"it names a price"}]}');
   const records = store();
   await records.put('client-wishes', 'c1', { wishes: [
-    { id: 'w1', say: 'never name a price' }], facts: [] });
+    { id: 'w1', say: 'never name a price', at: '2026-12-22T10:00:00Z' }],
+  facts: [] });
   const found = await ports(records).wishFaults('c1', 'o1',
     { caption: 'Fresh bread today' });
   assert.equal(found.length, 1);

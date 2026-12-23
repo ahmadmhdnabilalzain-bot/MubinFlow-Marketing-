@@ -11,7 +11,7 @@ import { RULES } from './lib/site-copy-page.mjs';
 test('the social writer is told to write for the buyer', () => {
   const brief = { positioning: { buyer: {} } };
   assert.match(guidesFor(['kind post'], brief), /only lists features/);
-  assert.doesNotMatch(guidesFor(['kind post'], {}), /positioning/);
+  assert.doesNotMatch(guidesFor(['kind post'], {}), /only lists features/);
 });
 
 test('the website copy seat is told to write for the buyer', () => {

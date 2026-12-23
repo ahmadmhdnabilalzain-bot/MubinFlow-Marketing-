@@ -78,5 +78,6 @@ test('4yj: init and reintake both run the step', () => {
   const src = fs.readFileSync(new URL('./visual-flow.mjs', import.meta.url),
     'utf8');
   const at = src.indexOf("cmd === 'init' || cmd === 'reintake'");
-  assert.ok(at > 0 && src.slice(at, at + 200).includes('intakeRivalStep('));
+  const end = src.indexOf('} else {', at);
+  assert.ok(at > 0 && src.slice(at, end).includes('await intakeRivalStep('));
 });
