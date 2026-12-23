@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ce6f2bceac",
+   "hash":"17a15aaf9e",
    "tags":[
    "read","motion","catalogue","piece","ideas","renders","code","moves"
   ],"sections":[
@@ -763,7 +763,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"c49474f98f",
+   "hash":"3eddad50d0",
    "tags":[
    "supports","published","https","publisher","retrieved","tier","title",
    "docs"
@@ -924,7 +924,9 @@
    [1516,2,"S17816"],
    [1527,2,"S17817"],
    [1536,2,"S17818"],
-   [1547,2,"S17819"]
+   [1547,2,"S17819"],
+   [1561,2,"S50001"],
+   [1572,2,"S50003"]
   ]},
   {"file":
    "studied-motion.md",
@@ -1551,6 +1553,84 @@
    [105,2,"85. Slide transition between clips"],
    [130,2,"86. Seamless looping gradient"],
    [155,2,"87. Lottie pop-in on view"]
+  ]}
+ ]},
+ {"dir":"library/styles","files":[
+  {"file":
+   "depth-and-material.md",
+   "hash":"0ac4e61ca2",
+   "tags":[
+   "judgment","s50001","blur","arabic","builds","product","faults","fits"
+  ],"sections":[
+   [1,1,"Styles: depth, material and light"],
+   [6,2,"Isometric miniature"],
+   [24,2,"Soft 3D product ident"],
+   [41,2,"Liquid motion"],
+   [57,2,"Soft gradient and frosted glass"],
+   [74,2,"Tilt-shift miniature"]
+  ]},
+  {"file":
+   "drawn-and-paper.md",
+   "hash":"d7af804677",
+   "tags":[
+   "judgment","layers","arabic","paper","frames","grain","s50001","build"
+  ],"sections":[
+   [1,1,"Styles: hand-drawn, paper and print"],
+   [6,2,"Line boil, frame by frame"],
+   [23,2,"Cut-paper collage"],
+   [42,2,"Marker and whiteboard explainer"],
+   [59,2,"Paper pop-up and cut layers"],
+   [78,2,"Risograph print"]
+  ]},
+  {"file":
+   "flat-and-line.md",
+   "hash":"71ade8c025",
+   "tags":[
+   "judgment","s50001","line","arabic","shape","build","colours","faults"
+  ],"sections":[
+   [1,1,"Styles: flat, line and geometry"],
+   [7,2,"Flat vector"],
+   [26,2,"Line art, one continuous line"],
+   [45,2,"Shape morph"],
+   [61,2,"Geometric grid poster"],
+   [78,2,"Pictogram motion"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"894ddb3ea7",
+   "tags":[
+   "type","line","screen","type-and-screen","flat","information","paper",
+   "depth"
+  ],"sections":[
+   [1,1,"Which style"],
+   [36,2,"Judging a styled piece"],
+   [45,2,"Where this came from"]
+  ]},
+  {"file":
+   "information.md",
+   "hash":"4db8fbda7b",
+   "tags":[
+   "judgment","labels","arabic","part","axis","build","draw","faults"
+  ],"sections":[
+   [1,1,"Styles: information"],
+   [6,2,"Blueprint and teardown"],
+   [22,2,"Data story"],
+   [37,2,"Map explainer"]
+  ]},
+  {"file":
+   "type-and-screen.md",
+   "hash":"c7dac58092",
+   "tags":[
+   "judgment","s50001","arabic","frames","line","build","fits","faults"
+  ],"sections":[
+   [1,1,"Styles: type, screens and eras"],
+   [6,2,"Reaction captions"],
+   [22,2,"Sticker explainer"],
+   [39,2,"Retro neon"],
+   [55,2,"Pixel art"],
+   [70,2,"Interface overlay"],
+   [87,2,"Dark keynote"],
+   [102,2,"Swiss type grid"]
   ]}
  ]}
 ]}

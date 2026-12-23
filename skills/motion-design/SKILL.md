@@ -136,10 +136,10 @@ Judgement (read these first, in this order on a new job):
 - [More worked decisions](worked-decisions-2.md): read for senior
   calls seven to twelve.
 - [Sample patterns](sample-patterns.md): read for the bar set by
-  public animation and motion-graphics samples.
+  public samples; [a new look](library/styles/index.md) by trade.
 
 Craft, once an idea is chosen:
-- [Method](method.md): read for the five layers and their order.
+- [Method](method.md) for the five layers and their order.
 - [Kinetic type method](method-type.md): read to time and lay out type beats.
 - [Routes and faults](method-routes-and-faults.md): read to pick a
   route and trace a fault to its layer.
@@ -147,8 +147,8 @@ Craft, once an idea is chosen:
   right-to-left motion and Arabic type.
 - [Principles as numbers](principles-as-numbers.md): read for
   frames, ladders and step sizes.
-- [Easing and springs](easing-and-springs.md): read to choose a curve.
-- [Choreography](choreography.md): read when more than one thing moves.
+- [Easing and springs](easing-and-springs.md) to choose a curve;
+  [choreography](choreography.md) when more than one thing moves.
 - [Kinetic typography](kinetic-type.md): read when type moves.
 - [Type-led pieces](type-led-pieces.md): read when words are the hero.
 - [Logo reveals and stings](logo-reveals.md): read when a mark appears.

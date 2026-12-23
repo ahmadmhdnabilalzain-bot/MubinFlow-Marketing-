@@ -118,11 +118,11 @@ Playbooks (one per job):
 - [Effects to picture](playbooks/effects-to-picture.md): read to place
   them, and for "sync", "hit on a reveal" or "motion blur" (then
   [beat grid and sync](frameworks/beat-grid-and-sync.md)).
-- [Music for the piece](playbooks/music-for-the-piece.md): read for music.
+- [Music](playbooks/music-for-the-piece.md);
+  [late cut](playbooks/tie-sound-to-picture.md) keeps approved music.
 - [Prompts before the quote](playbooks/prompts-before-quote.md):
   a social client's voice and music prompts, written before the quote.
-- [Work to the beat grid](playbooks/work-to-the-beat-grid.md):
-  read when cut to music.
+- [Beat grid](playbooks/work-to-the-beat-grid.md): read when cut to music.
 - [Mix the piece](playbooks/mix-the-piece.md): read to balance, set loudness.
   For "level plan", "voice over music", "how loud is the mix" or "duck
   the music" read [levels](frameworks/levels-ducking-and-bands.md) too.

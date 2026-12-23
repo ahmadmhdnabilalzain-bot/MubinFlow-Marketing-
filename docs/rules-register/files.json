@@ -17370,6 +17370,21 @@
    ]
   },
   {
+   "id": "packages/audio-check/src/stems.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// loudness, by gain only: the louder is brought down, ",
+    "never the quieter"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/audio-check/src/transcribe.ts",
    "rules": 1,
    "kinds": "all",
@@ -69563,6 +69578,21 @@
    ]
   },
   {
+   "id": "skills/film-editor/playbooks/read-a-films-style.md",
+   "rules": 3,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "loud and when it hits. Never the words, script, ",
+    "characters, faces, ⏎ again, never average. [S50003]"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "skills/film-editor/playbooks/review-and-brief-another-ed",
     "itor.md"
@@ -84769,6 +84799,98 @@
    ]
   },
   {
+   "id": "skills/motion-design/library/styles/depth-and-material.md",
+   "rules": 2,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- Timing: cubic-bezier(0.22, 1, 0.36, 1), thrown, never ",
+    "even; side ⏎ - Arabic: all lettering sits above the ",
+    "finished blur, never inside it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/library/styles/drawn-and-paper.md",
+   "rules": 7,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- Arabic: boil the outline of the whole word as one shape; ",
+    "dots must ⏎ - Arabic: a torn strip holds one whole line; ",
+    "do not scatter letters as"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/library/styles/flat-and-line.md",
+   "rules": 8,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "start from, never a copy of a studied piece. ⏎ the buyer ",
+    "must see the real thing. [judgment]"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/library/styles/index.md",
+   "rules": 1,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "what is seen and the change in numbers; at least one ",
+    "raises the hero"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/library/styles/information.md",
+   "rules": 1,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- Build: `gfx-chart`, `gfx-counter`, `data-bar-race` only ",
+    "when order"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/library/styles/type-and-screen.md",
+   "rules": 6,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- Arabic: pop the whole word, never letter by letter; a ",
+    "rounded or ⏎ that must be true. [S50001][judgment]"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/motion-design/logo-reveals.md",
    "rules": 10,
    "kinds": "ugc-photo-video",
@@ -99685,6 +99807,22 @@
     "7. For a language version: the voice stem changes, the ",
     "others do not; ⏎ - More stems (split effects, split ",
     "music): only when a dub or a cinema"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/sound-designer/playbooks/tie-sound-to-picture.md",
+   "rules": 4,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- Every version is written to a new folder; the approved ",
+    "one is never ⏎ never by compressing, and play the same ",
+    "span of each. [S50002]"
    ],
    "check": "review",
    "reasonKey": "guidance",

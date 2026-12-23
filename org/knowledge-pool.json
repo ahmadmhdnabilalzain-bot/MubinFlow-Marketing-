@@ -616,48 +616,48 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14716667
+   "files": 2767,
+   "bytes": 14721649
   },
   "logo-and-identity/studies": {
-   "files": 2260,
-   "bytes": 11280315
+   "files": 2261,
+   "bytes": 11283503
   },
   "social-content/studies": {
-   "files": 2528,
-   "bytes": 12943652
+   "files": 2529,
+   "bytes": 12948634
   },
   "social-campaigns/studies": {
-   "files": 2697,
-   "bytes": 13883226
+   "files": 2698,
+   "bytes": 13888208
   },
   "website/craft": {
-   "files": 1737,
-   "bytes": 11305128
+   "files": 1744,
+   "bytes": 11330417
   },
   "logo-and-identity/craft": {
-   "files": 911,
-   "bytes": 6193789
+   "files": 919,
+   "bytes": 6232795
   },
   "social-content/craft": {
-   "files": 1608,
-   "bytes": 10553751
+   "files": 1615,
+   "bytes": 10579040
   },
   "seo-geo/craft": {
-   "files": 956,
-   "bytes": 6632896
+   "files": 964,
+   "bytes": 6671902
   },
   "social-campaigns/craft": {
-   "files": 1694,
-   "bytes": 11152604
+   "files": 1701,
+   "bytes": 11177893
   },
   "ugc-photo-video/craft": {
-   "files": 1504,
-   "bytes": 10189564
+   "files": 1512,
+   "bytes": 10218041
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 409862
+   "bytes": 409918
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -665,7 +665,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 357759
+   "bytes": 357815
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -673,11 +673,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 290523
+   "bytes": 290579
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 243273
+   "bytes": 243329
   },
   "website/rules": {
    "files": 32,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5538061
+   "bytes": 5539855
   },
   "seo-geo/studies": {
-   "files": 835,
-   "bytes": 4601003
+   "files": 836,
+   "bytes": 4604191
   },
   "social-content/rules": {
    "files": 33,
@@ -24572,9 +24572,9 @@
     "SKILL.md": [
      "Film Editor",
      "flicker: [final film audit](checklists/final-fi...",
-     "6988659ad8e4355a",
+     "63830b57acdf56e3",
      "order-steps",
-     14368
+     14424
     ],
     "checklists": {
      "caption-check.md": [
@@ -25277,6 +25277,13 @@
       "craft",
       3211
      ],
+     "read-a-films-style.md": [
+      "Read a film's editing style",
+      "Read when a client says \"edit it like this one...",
+      "84a7ed392c484d7c",
+      "studies",
+      3188
+     ],
      "review-and-brief-another-editor.md": [
       "Playbook: review another editor's cut and brief...",
       "Verified: 2026-12-14",
@@ -25358,9 +25365,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "65e6aa132fce1ef6",
+     "b0b40623f914dc53",
      "studies",
-     37144
+     37589
     ],
     "templates": {
      "rough-cut.md": [
@@ -32822,7 +32829,7 @@
     "SKILL.md": [
      "Motion design",
      "Used by the motion designer, the graphic design...",
-     "0189d8f93016dcef",
+     "36414cfb850a3299",
      "craft",
      12618
     ],
@@ -33094,6 +33101,52 @@
      "craft",
      7468
     ],
+    "library": {
+     "styles": {
+      "depth-and-material.md": [
+       "Styles: depth, material and light",
+       "Read when the piece needs volume, liquid, glass...",
+       "78bc23b94ce0affc",
+       "craft",
+       3955
+      ],
+      "drawn-and-paper.md": [
+       "Styles: hand-drawn, paper and print",
+       "Read when the piece should look made by hand or...",
+       "09b1afdc78008388",
+       "craft",
+       4223
+      ],
+      "flat-and-line.md": [
+       "Styles: flat, line and geometry",
+       "Read when the piece needs a named look built fr...",
+       "12d7f6bb894b96bf",
+       "craft",
+       4485
+      ],
+      "index.md": [
+       "Which style",
+       "Read when a client asks for a different look, o...",
+       "88273cdd6835d2e0",
+       "craft",
+       2634
+      ],
+      "information.md": [
+       "Styles: information",
+       "Read when the piece teaches: a part, a figure,...",
+       "a8cb74f9c919d529",
+       "craft",
+       2299
+      ],
+      "type-and-screen.md": [
+       "Styles: type, screens and eras",
+       "Read when words, an interface or a period look...",
+       "1f5f73183a747700",
+       "craft",
+       5443
+      ]
+     }
+    },
     "logo-reveals.md": [
      "Logo reveals and brand stings",
      "Read when a brand mark appears, resolves or clo...",
@@ -33237,9 +33290,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "661570082d7f04b9",
+     "8e300d88732b2b49",
      "studies",
-     48613
+     49557
     ],
     "studied-motion.md": [
      "What the studied pieces that move teach",
@@ -40278,9 +40331,9 @@
     "SKILL.md": [
      "Sound Designer and Mixer",
      "You make the sound of every film the agency shi...",
-     "96f830fcac6ea60e",
+     "b886330a715b2ce3",
      "craft",
-     13717
+     13743
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -40876,6 +40929,13 @@
       "order-steps",
       2492
      ],
+     "tie-sound-to-picture.md": [
+      "Tie sound to picture and keep approved music",
+      "Read when a late cut moves a shot, or a client...",
+      "67cf870297450ac0",
+      "craft",
+      2224
+     ],
      "trending-sound-request.md": [
       "A trending sound",
       "Read when a client, the calendar or the `trend-...",
@@ -40894,9 +40954,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read on 2026-...",
-     "9612503341fd565f",
+     "79b6fdb0187db11e",
      "studies",
-     39928
+     40333
     ],
     "templates": {
      "sound-pass.md": [
