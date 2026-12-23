@@ -71,18 +71,18 @@ Change to ring, about 3.5 s (change3-ring-assembling.jpg)
 - Curved ice segments rise from below, turn and lock into one ring.
 
 Ch 4, ring (ch4-ring-first/last.jpg)
-- Camera: head on. The ring stands unlit 4 to 7 s, then lights from
-  within as the camera creeps closer; a triangle mesh glows in the opening
-  and rays spill past the rim.
+- Camera: head on. It lights 1 to 2 s after it closes (once it stood unlit
+  6 s until a further push), brightening as the camera creeps closer; a
+  triangle mesh glows in the opening and rays spill past the rim.
 
 Change 4, dive, about 2 s (change4-dive.jpg)
 - The camera accelerates through the opening; the ring passes the edges;
   a bright core remains and becomes beads.
 
 Ch 5, contact room (ch5-room-overhead/level.jpg)
-- 1.5 to 2 s: camera swings from straight above the plinth to eye level and
+- About 1.5 s: camera swings from straight above the plinth to eye level and
   eases; beads gather into a penguin meanwhile.
-- By itself: the penguin turns, once in about 4 s; the ceiling ring glows.
+- By itself: the penguin turns, once in about 9 s; the ceiling ring glows.
 - Words: the three names fade in at the foot once the camera is level.
 
 Change back, 2.5 to 6 s (change5-blocks-return.jpg)
@@ -165,14 +165,14 @@ smeared, then shrinks into place.
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
 | Sound | icon and state | letters re-scramble | state flips |
-| Crystal | labels | glowing mesh trail | detail, about 2 s |
+| Crystal | labels | glowing mesh trail | detail, 1.3 s |
 | Close | 4 corner brackets | re-scramble | back, 0.7 s |
 | Carousel name | in brackets | re-scramble | not followed |
-| Carousel arrow | thin line | line redraws | shape changes |
+| Carousel arrow | thin line | no change seen | shape changes |
 | Next name | faint | no change seen | not tried |
 | Link tags | grey text in [ ] | re-scramble, whiter | not followed |
 
-A scramble or redraw lasts about 0.2 to 0.4 s. The crystal mesh is a
+A scramble lasts 0.3 s (Close) to 0.5 s (link rows). The crystal mesh is a
 triangle net that lights under the pointer within 0.2 s and trails it.
 Over the name or right arrow the beads also flashed white. System cursor
 only: arrow, then hand.
@@ -193,12 +193,11 @@ No photograph or film: all drawn live; social icons are letters.
 
 ## 14. Sound
 
-Off on a first visit; switch bottom left, on every chapter. A click on a
-carousel arrow also turned it on (seen twice), and the choice is still on
-after a reload. Measured on the track, not heard by a person: silent until
-on, then continuous, most of it under 2 kHz, one 120 s loop with a 0.2 s
-gap; short high-band bursts come and go. What the sounds are (wind, music,
-effects) has not been verified by ear.
+Off on a first visit; switch bottom left, on every chapter. The first click
+on a crystal or a carousel arrow turns it on by itself (both seen), and it
+stays on after a reload. Measured on the track, not heard by a person:
+silent until on, then continuous, mostly under 2 kHz, one 120 s loop with a
+0.2 s gap; short high-band bursts. Wind, music or effects: not verified.
 
 ## 15. Words
 
@@ -221,7 +220,8 @@ three social links. Nothing was sent.
   discover" shows as on desktop and fades on the first flick.
 - A single gentle swipe only turns the camera; two or more quick flicks
   change chapter. All chapters and detail pages are present; detail text is
-  larger and full width. 60 frames a second.
+  larger and full width; a finger drag scrambles the letters it passes.
+  60 frames a second.
 - Tablet 768 x 1024: the desktop composition narrowed, "Scroll down" kept,
   same chapters by flicks, 60 frames a second.
 
@@ -281,7 +281,7 @@ brands as a logo grid.
 ## Second look
 
 2026-12-23, second session: recordings watched before reading; a 12-minute
-visit (rec2-*.mp4); then every sheet of all 11 recordings at 10 a second.
+visit (rec2-*.mp4); walks and hovers re-checked at 10 to 30 a second.
 
 | Point | Was | Now |
 |---|---|---|
@@ -292,7 +292,7 @@ visit (rec2-*.mp4); then every sheet of all 11 recordings at 10 a second.
 | 7 Type | 13 to 14 px | about 17 to 18 px |
 | 2 Loader | dotted line | characters, retimed |
 | Added | | idle loop, click smear, link rows |
-| Timings | from one walk | every sheet of 11 recordings |
+| Timings | ring, penguin, sound | corrected on full-size sheets |
 | Store | rec-contact kept | it is a copy of the slow scroll |
 
 Still unseen: frame rate during a change; why a change sometimes holds
