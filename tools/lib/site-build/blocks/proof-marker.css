@@ -1,0 +1,25 @@
+/* type as the picture: a band of the client's colour follows the words */
+.blk-proof-marker figure{padding-block:clamp(2rem,5vw,4rem);
+border-block-start:1px solid
+color-mix(in srgb,var(--ink) 20%,transparent)}
+.blk-proof-marker blockquote p{margin:0;max-width:24ch;font-weight:600;
+font-size:clamp(2rem,5.4vw,4.75rem);}
+.blk-proof-marker blockquote span{color:var(--ink);
+background:conic-gradient(
+color-mix(in srgb,var(--accent) 28%,transparent) 0 0) no-repeat;
+background-size:100% .42em;background-position:0 82%;
+box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html[dir=rtl] .blk-proof-marker blockquote span{
+background-position:100% 82%}
+.blk-proof-marker figure:nth-child(even){text-align:end}
+.blk-proof-marker figure:nth-child(even) :is(p,figcaption){
+margin-inline-start:auto;justify-content:flex-end}
+html[lang=en] .blk-proof-marker blockquote p{line-height:1.4}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-proof-marker blockquote span{animation:qm-draw both linear;
+animation-timeline:view();animation-range:entry 20% cover 55%}
+.blk-proof-marker figure{animation:qm-in both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 30%}}
+@keyframes qm-draw{from{background-size:0 .42em}}
+@keyframes qm-in{from{transform:translateY(3rem)}}}

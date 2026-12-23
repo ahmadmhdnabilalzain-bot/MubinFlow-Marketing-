@@ -1,0 +1,20 @@
+/* a wall in perspective: columns at staggered heights */
+.blk-proof-plane .bk-plane{perspective:1100px}
+.blk-proof-plane .bk-wall{columns:18rem 3;column-gap:1.25rem;
+transform-style:preserve-3d}
+.blk-proof-plane figure{break-inside:avoid;padding:2rem;margin:0 0 1.25rem;
+background:var(--raised);border-radius:var(--bk-r);
+border-block-start:2px solid var(--accent)}
+.blk-proof-plane blockquote p{font-size:1.4rem;margin:0}
+.blk-proof-plane figure:nth-child(3n+2){margin-block-start:2.5rem}
+@media(max-width:39.99rem){
+.blk-proof-plane figure:nth-child(3n+2){margin-block-start:0}}
+html[lang=en] .blk-proof-plane blockquote p{line-height:1.5}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-proof-plane .bk-plane{view-timeline-name:--qp}
+.blk-proof-plane .bk-wall{animation:qp-stand both ease-out;
+animation-timeline:--qp;animation-range:entry 0% cover 50%;
+transform-origin:50% 0}}
+@keyframes qp-stand{from{transform:rotateX(42deg) rotateZ(calc(var(--dir)
+* -5deg)) scale(.92)}}}

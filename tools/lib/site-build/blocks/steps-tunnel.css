@@ -1,0 +1,20 @@
+/* sticky frames in depth, a light at the far end of each */
+.blk-steps-tunnel li{position:sticky;
+inset-block-start:calc(1.5rem + var(--i) * 1rem);margin-block-end:4vh;
+perspective:1000px}
+.blk-steps-tunnel li>div{min-height:min(62vh,32rem);display:flex;
+flex-direction:column;justify-content:center;align-items:center;
+text-align:center;padding:clamp(1.5rem,5vw,4rem);border-radius:var(--bk-r);
+background:radial-gradient(45% 55% at 50% 100%,
+color-mix(in srgb,var(--accent) 32%,transparent),transparent 75%),
+var(--raised);border-block-start:1px solid
+color-mix(in srgb,var(--ink) 35%,transparent)}
+.blk-steps-tunnel span{color:var(--muted);font-variant-numeric:tabular-nums}
+.blk-steps-tunnel h3{font-size:clamp(2rem,5vw,4.25rem);margin-block:.5rem;
+line-height:1.2}
+.blk-steps-tunnel li p{font-size:1.25rem;margin:0;max-width:46ch}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-steps-tunnel li>div{animation:st-come both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 40%}}
+@keyframes st-come{from{transform:translateZ(-420px) translateY(-4rem)}}}

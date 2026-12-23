@@ -165,7 +165,8 @@ function body(page, lang, plan, ctx) {
   let flip = false;
   doc.sections.forEach((nodes, i) => {
     const s = plan.sections[i];
-    const own = s.layout === 'band' || s.html?.includes('{{actions}}')
+    const own = s.layout === 'band' || BLOCKS[s.layout]?.acts
+      || s.html?.includes('{{actions}}')
       ? actionsOf(page, lang, ctx) : '';
     const shot = screen(s.screen);
     const needs = s.layout === 'showcase'

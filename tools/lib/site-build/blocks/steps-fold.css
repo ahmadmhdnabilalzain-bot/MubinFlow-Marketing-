@@ -1,0 +1,29 @@
+/* creases: odd panels face one way, even the other, lit differently */
+.blk-steps-fold .bk-leaf{display:grid;perspective:1800px}
+.blk-steps-fold li{padding:var(--pad);background:var(--raised);
+min-height:14rem;display:flex;flex-direction:column}
+.blk-steps-fold li:nth-child(even){
+background:color-mix(in srgb,var(--ink) 13%,var(--bg))}
+.blk-steps-fold .bk-no{font-size:clamp(4rem,8vw,7rem);font-weight:600;
+margin-block-end:auto;padding-block-end:2rem;
+color:var(--accent-text)}
+.blk-steps-fold h3{font-size:1.5rem}
+.blk-steps-fold li p{margin:0;color:var(--ink)}
+@media(min-width:56rem){
+.blk-steps-fold .bk-leaf{grid-template-columns:repeat(var(--n),1fr);
+transform-style:preserve-3d}
+.blk-steps-fold li{min-height:28rem;
+transform-origin:calc(50% - var(--dir) * 50%) 50%;
+transform:rotateY(calc(var(--dir) * -9deg))}
+.blk-steps-fold li:nth-child(even){
+transform-origin:calc(50% + var(--dir) * 50%) 50%;
+transform:rotateY(calc(var(--dir) * 9deg))}}
+html[lang=en] .blk-steps-fold .bk-no{line-height:1}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-steps-fold .bk-leaf{view-timeline-name:--sf}
+.blk-steps-fold li{animation:sf-open both ease-out;
+animation-timeline:--sf;animation-range:entry 10% cover 50%}
+.blk-steps-fold li:nth-child(even){animation-name:sf-open2}}
+@keyframes sf-open{from{transform:rotateY(calc(var(--dir) * -58deg))}}
+@keyframes sf-open2{from{transform:rotateY(calc(var(--dir) * 58deg))}}}

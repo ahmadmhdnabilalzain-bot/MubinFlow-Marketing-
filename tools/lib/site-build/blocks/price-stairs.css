@@ -1,0 +1,36 @@
+/* solid steps: a front face as tall as the price, a top and a side */
+.blk-price-stairs .bk-stairs{display:grid;gap:3rem}
+.blk-price-stairs .bk-block{position:relative;margin-inline-end:18px;
+padding:var(--pad);background:var(--raised);display:flex;
+flex-direction:column;justify-content:flex-end;
+min-height:calc(8rem + var(--h) * 16rem);margin-block-start:18px}
+.blk-price-stairs .bk-block::before{content:"";position:absolute;
+inset-inline:0;bottom:100%;height:18px;
+background:color-mix(in srgb,var(--ink) 16%,var(--bg));
+transform-origin:bottom;transform:skewX(calc(var(--dir) * -45deg))}
+.blk-price-stairs .bk-block::after{content:"";position:absolute;
+inset-block:0;inset-inline-start:100%;width:18px;
+background:color-mix(in srgb,var(--ink) 30%,var(--bg));
+transform-origin:calc(50% - var(--dir) * 50%) 50%;
+transform:skewY(calc(var(--dir) * -45deg))}
+.blk-price-stairs .bk-on .bk-block{background:var(--accent);
+color:var(--accent-ink)}
+.blk-price-stairs .bk-on .bk-block p{color:var(--accent-ink)}
+.blk-price-stairs .bk-sum{margin:0;font-weight:600;
+font-size:clamp(2.6rem,4.6vw,4.25rem);
+font-variant-numeric:tabular-nums}
+.blk-price-stairs .bk-per{margin:.5rem 0 0}
+.blk-price-stairs h3{margin-block:1.5rem .5rem;font-size:1.5rem}
+@media(min-width:48rem){.blk-price-stairs .bk-stairs{
+grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.25rem;
+grid-template-rows:auto auto 1fr}
+.blk-price-stairs .bk-stairs>li{display:grid;grid-row:span 3;
+grid-template-rows:subgrid;align-items:end;row-gap:0}
+.blk-price-stairs h3,.blk-price-stairs ul{align-self:start}}
+html[lang=en] .blk-price-stairs .bk-sum{line-height:1}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-price-stairs .bk-block{animation:ps-rise both ease-out;
+transform-origin:bottom;animation-timeline:view();
+animation-range:entry 0% cover 40%}}
+@keyframes ps-rise{from{transform:scaleY(.25)}}}

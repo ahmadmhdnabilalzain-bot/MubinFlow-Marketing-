@@ -1,0 +1,26 @@
+/* snapping stations on a rail; the next one always shows its edge */
+.blk-steps-track .bk-run{overflow-x:auto;scroll-snap-type:x mandatory;
+scroll-timeline:--sk x;padding-block-end:1rem;timeline-scope:--sk}
+.blk-steps-track ol{display:flex;gap:1.5rem;width:max-content;
+min-width:100%}
+.blk-steps-track li{scroll-snap-align:start;
+width:min(72vw,23rem);border-block-start:2px solid
+color-mix(in srgb,var(--ink) 25%,transparent);position:relative;
+padding:2.5rem 0 1rem}
+.blk-steps-track li span{position:absolute;inset-block-start:-1.75rem;
+width:3.5rem;height:3.5rem;border-radius:50%;display:grid;
+place-items:center;background:var(--ink);color:var(--bg);font-weight:600;
+font-size:1.4rem}
+.blk-steps-track h3{font-size:clamp(1.75rem,3vw,2.5rem)}
+.blk-steps-track li p{font-size:1.15rem}
+.blk-steps-track ol{padding-block-start:1.75rem!important}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-steps-track li{animation:sk-near both linear;
+animation-timeline:view(inline);animation-range:entry 0% contain 0%}
+.blk-steps-track .bk-run{view-timeline-name:--skv}
+.blk-steps-track ol{animation:sk-in both ease-out;
+animation-timeline:--skv;animation-range:entry 0% cover 40%}}
+@keyframes sk-near{from{transform:perspective(700px) rotateY(calc(var(--dir)
+* -35deg)) scale(.9)}}
+@keyframes sk-in{from{transform:translateX(calc(var(--dir) * 12rem))}}}

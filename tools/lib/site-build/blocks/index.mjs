@@ -14,10 +14,13 @@ import proof from './proof.mjs';
 import story from './story.mjs';
 import beforeAfter from './switch.mjs';
 import timeline from './timeline.mjs';
+import sectionB from './section-b.mjs';
 import { DIRECTIONS } from './direction.mjs';
 
 export const BLOCKS = Object.fromEntries([bento, compare, figures, object,
-  pricing, proof, story, beforeAfter, timeline].map((b) => [b.id, b]));
+  pricing, proof, story, beforeAfter, timeline, ...sectionB]
+  .map((b) => [b.id, b]));
+const OWN_B = new Set(sectionB.map((b) => b.id));
 
 /** The block's content for these nodes, or null when it cannot be made.
  * `given`: { screen, filed }. */
@@ -67,8 +70,9 @@ export function blockCss(ids, theme, footer, direction = 'precision') {
   const comp = used.map((id) => new URL(`${direction}/${id}.css`,
     import.meta.url)).filter((f) => fs.existsSync(f))
     .map((f) => fs.readFileSync(f, 'utf8'));
+  const b = used.some((id) => OWN_B.has(id)) ? [css('common-b')] : [];
   return [`:root{--bk-r:${cutOf(theme)};--accent-text:${theme.accentText}}`,
-    css('common'), ...used.map(css), ...type, ...comp, css('type'),
+    css('common'), ...b, ...used.map(css), ...type, ...comp, css('type'),
     css('tablet')].join('\n');
 }
 
@@ -82,10 +86,10 @@ export const blockGuide = (ids) => [...new Set(ids)].filter((id) => BLOCKS[id])
 export const BLOCK_SHAPES = 'A section may hold, under its paragraph, one '
   + 'of these shapes when the facts given truly have it (else prose only; '
   + 'never invent an item to fill one; the Arabic keeps the same shape, '
-  + 'item for item):\n' + Object.values(BLOCKS)
+  + 'item for item):\n' + [...new Set(Object.values(BLOCKS)
   .filter((b) => !/the order/.test(b.copy))
   .map((b) => `- ${b.copy.replace(/^"## " heading, (optional )?paragraphs, /,
-    '')};`).join('\n');
+    '')};`))].join('\n');
 
 /** The block a section of a page composed in code is set in: decided by
  * the shape of its English list, so both languages take the same one.

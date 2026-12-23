@@ -1,0 +1,25 @@
+/* a price book: leaves hinged at the top, the amount set very large */
+.blk-price-ledger .bk-leaves{perspective:1400px}
+.blk-price-ledger li{display:grid;gap:1.5rem 3rem;align-items:end;
+padding:var(--pad);background:var(--raised);transform-origin:50% 0;
+border-block-start:2px solid var(--ink);margin-block-end:.75rem}
+.blk-price-ledger .bk-on{background:var(--ink);color:var(--bg)}
+.blk-price-ledger .bk-on :is(h3,li,p,span){color:var(--bg)}
+.blk-price-ledger h3{font-size:clamp(1.75rem,3vw,2.5rem)}
+.blk-price-ledger ul{display:flex;flex-wrap:wrap;gap:.25rem 2rem}
+.blk-price-ledger ul li{display:block;padding:0;background:none;
+border:0;margin:0}
+.blk-price-ledger .bk-sum{margin:0;font-weight:600;
+font-size:clamp(3.5rem,9vw,7.5rem);
+font-variant-numeric:tabular-nums}
+.blk-price-ledger .bk-sum span{display:block;font-size:1rem;
+font-weight:400;line-height:1.6;margin-block-start:.5rem}
+@media(min-width:56rem){
+.blk-price-ledger .bk-leaves>li{grid-template-columns:1fr auto}
+.blk-price-ledger .bk-sum{text-align:end}}
+html[lang=en] .blk-price-ledger .bk-sum{line-height:1}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-price-ledger .bk-leaves>li{animation:pl-leaf both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 30%}}
+@keyframes pl-leaf{from{transform:rotateX(-38deg) translateY(2rem)}}}

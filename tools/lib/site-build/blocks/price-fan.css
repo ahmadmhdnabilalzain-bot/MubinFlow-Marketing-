@@ -1,0 +1,35 @@
+/* a hand of cards turned about a point far below */
+.blk-price-fan .bk-hand{display:grid;gap:1rem;perspective:1600px;
+padding-block:2rem}
+.blk-price-fan li{display:flex;flex-direction:column}
+.blk-price-fan .bk-hand>li{padding:clamp(1.5rem,3vw,2.5rem);
+background:var(--raised);border-radius:var(--bk-r);
+border-block-start:1px solid
+color-mix(in srgb,var(--ink) 30%,transparent);
+box-shadow:var(--bk-lift)}
+.blk-price-fan .bk-hand>.bk-on{background:var(--ink);color:var(--bg)}
+.blk-price-fan .bk-on :is(h3,li,p){color:var(--bg)}
+.blk-price-fan ul ul{margin-block-end:2rem}
+.blk-price-fan ul ul li{padding-block:.25rem}
+.blk-price-fan h3{font-size:1.75rem}
+.blk-price-fan .bk-sum{margin:auto 0 0;font-weight:600;
+font-size:clamp(2.8rem,5vw,4.5rem);
+font-variant-numeric:tabular-nums}
+.blk-price-fan .bk-per{margin:0}
+@media(min-width:56rem){
+.blk-price-fan .bk-hand{display:flex;justify-content:center;
+padding-block:3rem 4rem;gap:0}
+.blk-price-fan .bk-hand>li{flex:1;max-width:24rem;min-height:30rem;
+margin-inline:-.75rem;transform-origin:50% 180%;
+transform:rotate(calc(var(--k) * var(--dir) * 7deg))}
+.blk-price-fan .bk-hand>.bk-on{z-index:1;
+transform:rotate(calc(var(--k) * var(--dir) * 7deg)) translateY(-1.5rem)}}
+html[lang=en] .blk-price-fan .bk-sum{line-height:1.1}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+@media(min-width:56rem){
+.blk-price-fan .bk-hand{view-timeline-name:--pf}
+.blk-price-fan .bk-hand>li{animation:pf-open both ease-out;
+animation-timeline:--pf;animation-range:entry 10% cover 45%}}}
+@keyframes pf-open{from{transform:translateX(calc(var(--k) *
+var(--dir) * -92%)) rotate(calc(var(--k) * 2deg))}}}

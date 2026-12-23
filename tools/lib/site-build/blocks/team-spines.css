@@ -1,0 +1,47 @@
+/* spines stand on a shelf; the chosen one is pulled out and opened */
+.blk-team-spines .bk-shelf{display:flex;flex-direction:column;gap:8px;
+perspective:1600px}
+.blk-team-spines .bk-book{background:var(--raised);position:relative;
+border-radius:var(--bk-r);overflow:hidden}
+.blk-team-spines input{position:absolute;opacity:0;width:44px;height:44px;
+pointer-events:none}
+.blk-team-spines label{display:flex;gap:1rem;align-items:center;
+min-height:72px;padding-inline:1.25rem;cursor:pointer}
+.blk-team-spines label i{font-style:normal;font-weight:600;font-size:2.5rem;
+line-height:1.2;color:var(--accent-text)}
+.blk-team-spines label b{font-size:1.25rem}
+.blk-team-spines .bk-book p{display:none;margin:0;padding:0 1.25rem 1.5rem;
+font-size:1.2rem}
+.blk-team-spines .bk-book input:checked~p{display:block}
+.blk-team-spines .bk-book:has(input:checked){background:var(--ink)}
+.blk-team-spines .bk-book:has(input:checked) :is(label,b,i,p){
+color:var(--bg)}
+.blk-team-spines input:focus-visible+label{outline:3px solid var(--accent);
+outline-offset:-5px}
+@media(min-width:56rem){
+.blk-team-spines .bk-shelf{flex-direction:row;height:30rem;
+border-block-end:14px solid
+color-mix(in srgb,var(--ink) 25%,var(--bg))}
+.blk-team-spines .bk-book{flex:1;min-width:0;display:flex;
+flex-direction:column;
+}
+.blk-team-spines .bk-book:has(input:checked){flex-grow:4}
+.blk-team-spines label{flex-direction:column;justify-content:space-between;
+flex:1;padding-block:1.5rem}
+.blk-team-spines label b{writing-mode:vertical-rl}
+html[lang=en] .blk-team-spines label b{transform:rotate(180deg)}
+.blk-team-spines .bk-book:has(input:checked) label{flex:0 0 auto;
+flex-direction:row;justify-content:flex-start;gap:1.25rem}
+.blk-team-spines .bk-book:has(input:checked) label b{
+writing-mode:horizontal-tb;transform:none}
+.blk-team-spines .bk-book p{margin-block-start:auto;font-size:1.6rem;
+max-width:24ch;padding:2rem}}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-team-spines .bk-shelf{view-timeline-name:--ts}
+.blk-team-spines .bk-book{animation:ts-shelve both ease-out;
+animation-timeline:--ts;animation-range:entry 0% cover 40%;
+transform-origin:50% 100%}
+.blk-team-spines .bk-book:nth-child(even){animation-name:ts-shelve2}}
+@keyframes ts-shelve{from{transform:rotateX(-55deg)}}
+@keyframes ts-shelve2{from{transform:translateY(5rem) rotateX(-25deg)}}}

@@ -17,6 +17,9 @@ import { buildBlocks } from './fixtures/site-blocks.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'blocks-'));
 const IDS = Object.keys(SECTIONS);
+// the designs whose content is only what the order has on file
+const FILED = Object.keys(BLOCKS).filter((id) => /the order/
+  .test(BLOCKS[id].copy));
 const nodesOf = (md) => parseCopy(`# t\n\np\n\n${md}`).sections[0];
 const given = { screen: 'dashboard',
   filed: { proof: PROOF.quotes, prices: PRICES } };
@@ -38,7 +41,7 @@ test('a section that cannot fill a block is not offered it', () => {
   // the object block asks only for words and a true picture
   for (const id of IDS.filter((x) => x !== 'object')) {
     assert.ok(!fits(plain, true, given.filed).includes(id)
-      || ['proof', 'pricing'].includes(id), id);
+      || FILED.includes(id), id);
   }
   assert.ok(!fits(plain, false).includes('object'));
 });
@@ -77,7 +80,8 @@ test('a plan naming a block the words cannot fill is refused', () => {
 
 test('proof and prices show only what the order has on file', async () => {
   const plain = nodesOf(SECTIONS.proof.en);
-  for (const id of ['proof', 'pricing']) {
+  assert.ok(FILED.includes('proof') && FILED.includes('pricing'));
+  for (const id of FILED) {
     assert.ok(!fits(plain, true).includes(id), id);
   }
   const load = (file) => (file === 'q' ? { quotes: [{ ...PROOF.quotes[0],

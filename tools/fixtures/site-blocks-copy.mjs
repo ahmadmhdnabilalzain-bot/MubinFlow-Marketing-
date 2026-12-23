@@ -23,6 +23,8 @@ const both = (en, ar, enBody = '', arBody = '') => ({
   en: [`## ${en}`, EN, enBody].filter(Boolean).join('\n\n'),
   ar: [`## ${ar}`, AR, arBody].filter(Boolean).join('\n\n') });
 
+import { sectionsB } from './site-blocks-copy-b.mjs';
+
 export const SECTIONS = {
   story: both('From request to visit', 'من الطلب إلى الزيارة',
     parts([['Choose a time', 'Pick a free slot from the week. The page shows '
@@ -118,3 +120,6 @@ export const PRICES = { currency: 'AED', source: 'stand-in', plans: [
   plan('Team', 'فريق', 449, [BOOK, REMIND, REPORT], { featured: true }),
   plan('Several branches', 'عدة فروع', 1250, [BOOK, REMIND, REPORT,
     ['A list per branch', 'قائمة لكل فرع']])] };
+
+// the lane-b designs, each in the shape its block reads
+Object.assign(SECTIONS, sectionsB(both));
