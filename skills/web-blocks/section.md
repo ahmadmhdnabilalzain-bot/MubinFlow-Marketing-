@@ -53,6 +53,21 @@ descriptions.
 Props (JSON):
 
 
+## compare-table
+
+A comparison table that keeps its first column in view when it scrolls
+sideways on a phone.
+
+**Package:** `tools/web-runtime`, `compareTable` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The first column is on the right.
+**No-script fallback:** The table as written.
+
+Props (JSON):
+
+
 ## contact-bar
 
 The call, WhatsApp and directions links in a bar at the foot of a
@@ -65,6 +80,49 @@ phone; in place on wider screens.
 **Right to left:** yes; Logical spacing; the links keep the page's
 order.
 **No-script fallback:** The links where they are written.
+
+Props (JSON):
+
+
+## contact-location
+
+The address beside call, mail and map links.
+
+**Package:** `tools/web-runtime`, `contactLocation` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The address starts on the right.
+**No-script fallback:** The address and links as written.
+
+Props (JSON):
+
+
+## faq
+
+Questions that open to their answers.
+
+**Package:** `tools/web-runtime`, `faqList` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The marker sits at the far end of each line.
+**No-script fallback:** The questions open and close without script.
+
+Props (JSON):
+
+
+## hero
+
+The opening of a page: headline, line, actions, and a picture of the
+order beside them when there is one.
+
+**Package:** `tools/web-runtime`, `heroSection` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The words start on the right.
+**No-script fallback:** The headline, words and links in order.
 
 Props (JSON):
 
@@ -84,6 +142,49 @@ marks today in the client's own table of hours.
 Props (JSON):
 
 
+## price-table
+
+The client's own prices as plans side by side; refused unless each
+price is on file.
+
+**Package:** `tools/web-runtime`, `priceTable` (mount)
+**Needs:** client-prices
+**Budget:** 900 bytes gzip
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; Plans start on the right.
+**No-script fallback:** The plans as a list.
+
+Props (JSON):
+
+
+## process-steps
+
+How the work runs: numbered steps, side by side when wide.
+
+**Package:** `tools/web-runtime`, `processSteps` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; Step one is on the right.
+**No-script fallback:** A numbered list.
+
+Props (JSON):
+
+
+## site-footer
+
+The foot of the page: a note, links and the legal line in columns.
+
+**Package:** `tools/web-runtime`, `siteFooter` (mount)
+**Needs:** none
+**Budget:** 800 bytes gzip
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; Columns start on the right.
+**No-script fallback:** The same content stacked.
+
+Props (JSON):
+
+
 ## stat-count
 
 Numbers count up once when seen and end exactly as written, in Latin
@@ -95,5 +196,20 @@ or Arabic digits.
 **Reduced motion:** The numbers are shown as written, at once.
 **Right to left:** yes; Digits and signs keep their own order.
 **No-script fallback:** The numbers as written.
+
+Props (JSON):
+
+
+## testimonials
+
+The client's own quotes as cards; refused unless each is on file word
+for word.
+
+**Package:** `tools/web-runtime`, `testimonialCards` (mount)
+**Needs:** client-testimonials
+**Budget:** 900 bytes gzip
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; Cards start on the right.
+**No-script fallback:** The quotes and names in order.
 
 Props (JSON):
