@@ -592,3 +592,11 @@ two approval lines, lines listed by w-comments and w-positioning.
   one competitor comparison out of the public record.
 - Ads mends: 1e013086 on claude/w-ads-mends; the independent review runs
   on claude/w-review-ads-mends.
+
+## 23 December, 23:05Z
+
+- 43 of 53: Explore Primland (r24, closed) matches its films.
+- Pull request 68 merged as 918e661a9 with all 30 checks green on
+  fe733d138; 67 closed, it held nothing more. Main builds a new
+  mf-gpu-studio image; the live endpoint is pinned to an older one and
+  was not touched.
