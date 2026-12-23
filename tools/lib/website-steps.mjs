@@ -29,7 +29,7 @@ import { conceptOf } from './website-makers.mjs';
 import { inStep, orderIdOf } from './generation-lift.mjs';
 import { onCardPath } from './card-path.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
-import { dropPaid } from './website-paid.mjs';
+import { forgetPaid } from './website-paid.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -139,7 +139,7 @@ export async function runBound(step, ctx) {
     : { ok: true };
   const r = await fileMade(step, made, ctx);
   if (r.ok) passThrough(file, step);
-  else dropPaid(file, step);
+  else forgetPaid(file, step);
   return r;
 }
 

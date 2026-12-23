@@ -91,7 +91,7 @@ function onOrder(orderFile, made) {
 }
 
 /** Drops what was kept for a step, as when the flow refuses its record. */
-export const dropPaid = (orderFile, step) => store(orderFile, step).clear();
+export const forgetPaid = (orderFile, step) => store(orderFile, step).clear();
 
 /** Runs one maker over what it paid for before. `make({ ask, render })`
  * returns the maker's result. */
