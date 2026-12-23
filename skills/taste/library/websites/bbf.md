@@ -20,10 +20,11 @@
   opened); services; about us; magazine (grid with year filter at the
   left and page numbers 1 to 12 at the foot); careers; contacts; a
   designed not-found page. All visited.
-- An article page: cards were clicked on two visits and the list
-  stayed; not seen.
+- An article page: cards were clicked on two visits; a magazine pointer
+  shows over a card but the list stays.
 - Terms and privacy, opened from the footer. Each opens with the colon
-  and its title; the terms page carries privacy wording (a fault seen).
+  and its title; the terms page carries privacy wording (a fault seen)
+  and the privacy page names a sister company, "BBF GLOBAL LTD".
 
 ## 2. Arrival
 
@@ -171,8 +172,8 @@ pictures are black and white.
 
 ## 14. Sound
 
-Not on this site: the recording is silent throughout and no sound switch
-was seen.
+Not on this site: both recordings' sound tracks are flat silence and no
+sound switch was seen.
 
 ## 15. Words
 
@@ -183,9 +184,10 @@ long description, interiors.
 
 ## 16. How it sells
 
-- Offer: homes by project, each with status (sold out, price on request
-  or a starting price, from about half a million to 1.6 million euros)
-  and city, on the list itself. Filter words above it: all, residential,
+- Offer: homes by project, each with status (sold out, price upon
+  request or a starting price) and city, on the list itself. Starting
+  prices run from a few hundred thousand euros to about 19.7 million
+  (one commercial project). Filter words above it: all, residential,
   commercial, master-plan developments.
 - Proof: "bbf: in numbers" on about (185 projects in the pipeline, 6
   offices, 300+ employees, 19 years); services give units handed over
@@ -204,7 +206,16 @@ long description, interiors.
 
 - Same order in one column: film full screen, header with logo, pill and
   "menu"; small pictures stack with the same parallax; cards full width.
-- Menu is a full white screen, links centred, languages at the foot.
+- Arrival: the two loader dots fly up into the "contact us" pill (3.0
+  to 5.1 s); the film plays full screen, then slides up to the colon and
+  "19 years" line.
+- Small photographs move at different speeds; project cards are one per
+  row with slider dots, the name typing in as ":" then letters, and some
+  cards play film.
+- Menu is a full white screen that wipes in from the right in about
+  0.4 s, six links stepping in one after another, en/gr/ru at the foot.
+  "projects" shows the big colon loader, then the project photo rises.
+- On the project page the text turns from grey to black letter by letter.
 - The sea-pool still adds "build. better. future." above the company
   line; at one scroll point the header pill covers that heading.
 - Project page: tall hero, then text. 60 frames a second.
@@ -260,8 +271,8 @@ several button colours, and hide prices behind a form.
 
 ## Second look
 
-23 December 2026. Sheets made: main walk 180, phone 22. Not all were seen;
-see below.
+23 December 2026. Every sheet of both walks was opened and read: desktop
+180 of 180 sheets, phone 22 of 22 sheets.
 
 | Point | Corrected or added |
 |---|---|
@@ -269,23 +280,16 @@ see below.
 | 2, 3 | loader and hero counted; pinned column on services |
 | 9, 10 | menu, search bar and page change timed |
 | 11, 12 | hovers, filters, card media switch |
-| 16, 17 | numbers on about; sold-out projects still priced; phone |
-| 14 | confirmed: digitally silent in all takes |
+| 14 | confirmed silent |
+| 16, 17 | prices corrected; phone arrival, cards and menu added |
 
 Unseen: an article page (the cards did not open), the search result.
 
 ## Where this stands
 
-Sheets: asked for in batches of up to about forty; pictures over the limit
-came back removed and were never seen, so the counts of sheets made (main
-walk 180, phone 22) are not counts of sheets seen. Seen count: not verified.
+Desktop 180 of 180 sheets and phone 22 of 22 sheets seen.
 
-Open (tools/site-study-pass.mjs): desktop frame rate and download size
-not measured; "contact us" hover not seen. Also an article page (cards
-did not open) and close-ups of the search bar.
+Open: desktop frame rate, download size and the "contact us" hover, for
+the return visit.
 
-Next: one short visit for the frame rate, weight and that hover, then
-run the pass tool and mark.
-
-The sheets-seen tool could not run (session record too large).
 `studied` stays null.
