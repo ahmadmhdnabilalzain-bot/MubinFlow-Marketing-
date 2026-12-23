@@ -39,10 +39,13 @@ Experience:
   for 3 to 6 s; the sentence, mail field and cookie card come in around it.
 - Then a white disc with a pink rim inside blue light streaks fills the
   screen, "click . enter" at its centre.
-- After the click: the text and card fade in 0.2 s, the disc holds 2 s,
-  swells to white (0.4 s), shrinks into the paper ground (0.8 s), and the
-  first title sharpens out of blur from 5 s to 7 s after the click.
-About 4 s to the enter prompt, 7 s from click to reading.
+- After the click (074): the text and the video card fade out in 0.3 s,
+  the disc holds to 2 s, swells to white (0.6 s), shrinks to a dot into
+  the paper ground (0.8 s), and the first title sharpens out of blur,
+  letter group by letter group, from 4.3 to 6.1 s after the click.
+- The closed cookie card fades in about 0.3 s; the enter words trail the
+  pointer with a slight lag.
+About 4 s to the enter prompt, 6 s from click to reading.
 
 ## 3. Shot list
 
@@ -79,6 +82,9 @@ interstellar adventure awaits", the one-sentence description, Play now,
 Visit the gallery and a trailer picture with a play mark. It holds with no
 footer below.
 Between scenes there are often 5 to 15 s of scrolling over bare rings.
+On 074 a scene's words fade in rising from below over about 1.4 s and
+fade out as the next scene loads; the scene itself arrives and leaves as
+dots, a planet shrinking to its rim and then to nothing.
 
 Main site: one film behind the page, a cut every 1 to 3 s, about 39 s
 long and looping: a face close up, asteroid fight, gunfighters, a wreck
@@ -301,4 +307,5 @@ future and direction of Star Atlas".
 ## Where this stands
 
 Second look by W-STUDY-CLOSE (lane r4), in progress. Main site 055: 63 of
-63 sheets seen at own size. Experience 074 and the phone walk: next.
+63 sheets seen at own size. Experience 074: 82 of 119 so far. Then the
+phone walk.
