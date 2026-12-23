@@ -1,0 +1,20 @@
+export const UNKNOWN_HOLD_MS: number;
+export type PaidRecord = { at: number; pid: number; kind?: string;
+  id?: string; unknown?: boolean; [more: string]: any };
+export type Claim = { rec: PaidRecord | null;
+  put(next: Record<string, unknown>): void; drop(): void; done(): void };
+export function paidJobsDir(env?: Record<string, string | undefined>):
+  string;
+export function jobKey(...parts: unknown[]): string;
+export function alive(pid: number): boolean;
+export function saveWhole(file: string, data: string | Uint8Array): void;
+export function claim(dir: string | undefined, key: string): Claim;
+export function heldUnknown(rec: PaidRecord | null, now?: number): boolean;
+export function unknownWords(dir: string, key: string): string;
+export function openJobs(dir: string | undefined, kind: string):
+  (PaidRecord & { key: string })[];
+export function wholePng(buf: Uint8Array | null): boolean;
+export function keptFrame(dir: string | undefined, key: string):
+  { png: Buffer; meta: any } | null;
+export function keepFrame(dir: string | undefined, key: string,
+  png: Uint8Array, meta: unknown): void;

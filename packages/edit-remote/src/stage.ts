@@ -40,6 +40,10 @@ export async function stageManifest(gw: Gateway, id: string,
   s: Staged, job: object, stills: number[], media: Media):
   Promise<string> {
   const jobKey = `jobs/${id}/job.json`;
+  // the job and manifest hold the client's words and addresses too
+  media.in.push(jobKey, `jobs/${id}/manifest.json`);
+  media.out.push(`jobs/${id}/out/report.json`,
+    `jobs/${id}/out/status.json`);
   await gw.put(jobKey, JSON.stringify(job));
   const put = (name: string) => gw.sign(`jobs/${id}/out/${name}`, "PUT");
   media.out.push(`jobs/${id}/out/film.mp4`);
@@ -66,7 +70,7 @@ export async function unstage(gw: Gateway, keys: string[]):
   Promise<string | null> {
   const left: string[] = [];
   for (const k of keys) {
-    try { await gw.wipe(k); } catch { left.push(k); }
+    try { await gw.remove(k); } catch { left.push(k); }
   }
   if (left.length === 0) return null;
   const said = `client media NOT removed from the gateway: ${
