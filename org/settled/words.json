@@ -1098,6 +1098,191 @@
           "becomes": "Refused; say the category"
         }
       ]
+    },
+    {
+      "id": "arabic-gender-default",
+      "question": [
+        "Which address form for a mixed audience in Arabic?"
+      ],
+      "answer": [
+        "Nouns or the brand's 'we'; plural where a verb is",
+        "needed."
+      ],
+      "condition": [
+        "Masculine singular only when the client chooses it,",
+        "recorded."
+      ],
+      "authority": [
+        "arabic-address-gender.md 'Correction to the rule",
+        "list': pack holds no default"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": [
+            "skills/copywriter/frameworks/arabic-address-gender.md"
+          ],
+          "line": 26,
+          "says": "masculine is the conventional default",
+          "becomes": "follow the correction"
+        },
+        {
+          "file": "skills/copywriter/frameworks/arabic-craft.md",
+          "line": 129,
+          "says": "masculine plural or singular is the default",
+          "becomes": "point to the correction"
+        },
+        {
+          "file": [
+            "skills/copywriter/playbooks/brand-voice-and-messaging.md"
+          ],
+          "line": 45,
+          "says": "masculine singular as mixed-audience default",
+          "becomes": "point to the correction"
+        }
+      ]
+    },
+    {
+      "id": "third-language",
+      "question": [
+        "May we write a language other than Arabic or",
+        "English?"
+      ],
+      "answer": [
+        "Yes inside a website order (4rk); not in social or",
+        "other copy."
+      ],
+      "condition": [
+        "Quality cannot be Arabic-gated; say it is not",
+        "Arabic-checked."
+      ],
+      "authority": [
+        "LEDGER.md 4rk, 2026-12-20: extra languages accepted",
+        "within the order"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": true,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/copywriter/frameworks/copy-rejections.md"
+          ],
+          "line": 85,
+          "says": "other languages not offered",
+          "becomes": "add the website-order exception"
+        },
+        {
+          "file": [
+            "skills/copywriter/playbooks/micro-budget-business.md"
+          ],
+          "line": 50,
+          "says": "write nothing publishable in them",
+          "becomes": "add the website-order exception"
+        },
+        {
+          "file": "skills/copywriter/uae.md",
+          "line": 26,
+          "says": "write no other language for publication",
+          "becomes": "add the website-order exception"
+        }
+      ],
+      "recommendation": [
+        "Allow it for websites only and name who checks it."
+      ]
+    },
+    {
+      "id": "page-title-length",
+      "question": "How long are a page title and meta description?",
+      "answer": [
+        "Title 55-60, description 150-155 characters (owner",
+        "list item 87)."
+      ],
+      "condition": [
+        "Google sets no limit; 55-60 is our own rule, not",
+        "Google's."
+      ],
+      "authority": [
+        "LEDGER.md 4tc, docs/standards/seo-geo-bans.md item",
+        "87"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/copywriter/frameworks/headlines-hooks-ctas.md"
+          ],
+          "line": 146,
+          "says": "55-60 and 150-155",
+          "becomes": "keep"
+        },
+        {
+          "file": [
+            "skills/copywriter/frameworks/website-system-copy.md"
+          ],
+          "line": 77,
+          "says": "no length limit",
+          "becomes": "say the house limit is 55-60"
+        },
+        {
+          "file": [
+            "skills/copywriter/frameworks/website-system-copy.md"
+          ],
+          "line": 80,
+          "says": "description has no length limit",
+          "becomes": "say the house limit is 150-155"
+        },
+        {
+          "file": "skills/copywriter/playbooks/seo-article.md",
+          "line": 41,
+          "says": "no fixed length",
+          "becomes": "add the house limit"
+        }
+      ]
+    },
+    {
+      "id": "static-headline-words",
+      "question": "How many words in a headline on a static ad?",
+      "answer": [
+        "2 to 4 words (4jh); 4zc approved one longer line for",
+        "our own brand."
+      ],
+      "condition": "Body and caption lines are not headlines.",
+      "authority": "LEDGER.md 4jh",
+      "date": "2026-12-23",
+      "needsOwner": true,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/copywriter/frameworks/static-ad-copy-formats.md"
+          ],
+          "line": 23,
+          "says": "at most seven words",
+          "becomes": "2 to 4 words"
+        },
+        {
+          "file": [
+            "skills/copywriter/frameworks/static-ad-copy-formats.md"
+          ],
+          "line": 136,
+          "says": "at most seven words",
+          "becomes": "2 to 4 words"
+        },
+        {
+          "file": [
+            "skills/copywriter/playbooks/names-and-taglines.md"
+          ],
+          "line": 54,
+          "says": "taglines at most seven words",
+          "becomes": "keep: a tagline is not a headline"
+        }
+      ],
+      "recommendation": "Apply 2-4 words to every printed ad headline."
     }
   ]
 }
