@@ -231,9 +231,9 @@ several button colours, and hide prices behind a form.
 
 How it was looked at: the recordings at one or two pictures a second,
 some sheets left out where the scroll held still; the loader and the
-menu again close up. Sheets of ten a second were not read for this
-site, so hover states and reveal times stand on the first reader's
-word.
+menu again close up. Only a few ten-a-second sheets of walk w were
+read, as a spot check, so hover states and reveal times stand on the
+first reader's word.
 
 Unseen: an article page, terms, privacy, the card's second medium,
 filter and search in use, button and chip hovers, the tablet beyond the
