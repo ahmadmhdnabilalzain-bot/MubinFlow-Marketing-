@@ -13,7 +13,8 @@ or a return file (070, 073, 078) is named.
 Recordings in the store: santioni-spirits-desktop.mp4 (main walk),
 santioni-spirits-phone.mp4 (phone walk), and the study-c 070, 073 and 078
 desktop files (return visit). The last visit (2026-12-23) is in takes-r17/:
-rec-...-032 and -072 desktop, -059 tablet and -064 phone.
+rec-...-032, -072 and -049 desktop, -059 and -112 tablet, -064 and -086
+phone.
 
 ## 1. Page list
 
@@ -25,9 +26,10 @@ the bottle screen, a stockists line, the footer. Nothing else was found.
   stays a plain arrow over the flourish on three recordings, and nothing
   changes: it reads as decoration, not a third page.
 - Footer: Instagram, an email address, two maker credits, Legal.
-- Legal: pressing it (078, and again on the last visit) leaves the same
-  window on the footer, so it opens elsewhere. Typing /legal shows the age
-  gate and then the story.
+- Legal: pressing it (078, and again on the last visit, tablet included)
+  leaves the same window on the footer, so it opens elsewhere. The cookie
+  notice's "Privacy Policy" link behaves the same on desktop. Typing /legal
+  shows the age gate and then the story.
 - An unknown address also shows the gate and the story; there is no own
   not-found page.
 - No shop, list, item, about or contact page.
@@ -90,8 +92,10 @@ The comic. Scroll moves it; each panel also loops by itself when held.
 After the story, scrolled straight through (078, 47 to 53 s): the figure
 walks into a colonnade, "INDULGE NOW / ATONE LATER" fills a red screen with
 small columns of text, then a white card carries a short verse with a 3D
-glass over it, then the bottle screen. The phone walk shows a red screen
-with two small lines instead; no slogan or verse card was seen there.
+glass over it, then the bottle screen. The first phone walk showed a red
+screen with two small lines; the last visit's phone recording (086) shows
+"INDULGE NOW / ATONE LATER", the verse card under the glass, the bottle
+screen and the footer, as on desktop.
 
 Then "Select houses forthcoming", between two small red labels (the brand
 and the collection names), and a black footer (329 on). This last screen
@@ -186,6 +190,11 @@ wipe. The flood follows the scroll and reverses with it.
   - "Hold" over the eyes and the fall: one disc, first shown on the eyes
     close-up and kept into the fall. Held in the fall, blue drops burst
     around the figure and clear after release.
+  - Over the eyes while they fill the screen (desktop): the "Hold" disc
+    shows as they turn blue; held there, it shrinks to a small ring and
+    white speed lines and blue drops spray round the face, then it returns.
+  - Phone and tablet: the same holds answer a finger: red liquid at the
+    hand, a blue stream into the glass, blue drops in the fall.
 - Bottle screen: the pointer straightens and tilts the bottle. A press on a
   side name, or a drag of the bottle, changes the flavour and it stays:
   N.01 mint (green), N.02 orange (blue), N.03 marshmallow coffee (yellow).
@@ -231,7 +240,9 @@ the only short way, about 3 s.
 The same story as tall panels. Captions larger against the screen, with the
 red reading highlight. Menu box holds the two words only, no flourish.
 "Hold & move", "Hold & pour" and "Hold" discs appear; the walk scrolled past
-all three. Held screens stay alive on very little: the round doorway
+all three, and on the last visit all three answered a held press.
+The cookie box covers the foot of the screen until answered.
+Held screens stay alive on very little: the round doorway
 (phone 115 to 131 s) moves only hair and a few strokes, the colonnade (147 to
 164 s) almost nothing for 17 s. Bottle screen: two round arrow buttons under
 the label "Notturno N.02, 13% ABV, 700 ml", the flavour name behind the
@@ -246,7 +257,8 @@ credits, Legal) in a single column.
 Tablet (1024 by 1366): the same gate; after YES the same story with a
 slightly smaller name top left, the menu box with its flourish, and panels
 filling most of the width, through to the slogan card and glass. The
-"Hold & move", "Hold & pour" and "Hold" discs show there too.
+"Hold & move", "Hold & pour" and "Hold" discs show there too, and held
+presses answered as on the phone.
 
 ## 18. Speed
 
@@ -302,6 +314,9 @@ dropped) and opened whole by r17:
 - rec-...-059 tablet: 5 of 5 sheets.
 - rec-...-064 phone: 4 of 4 sheets.
 - rec-...-072 desktop: 10 of 10 sheets.
+- rec-...-049 desktop: 27 of 27 sheets.
+- rec-...-086 phone: 15 of 15 sheets.
+- rec-...-112 tablet: 17 of 17 sheets.
 
 Corrected from the sheets: the middle "menu item" (decoration), arrival
 times, type sizes, colour values, robe and eye timings, sound, the order
@@ -309,13 +324,13 @@ after the story, the phone header fault, what the hand hold does, where the
 last "Hold" starts, the holds on the tablet, the cookie Decline.
 
 Tried on the last visit: NO at the gate, an unknown address, /legal, the
-Legal link, the hand, pour and fall holds, a flavour by side name, drag and
-phone arrows, the phone sound switch and menu, the footer, a tablet pass and
-the page figures.
+Legal and Privacy Policy links, the hand, pour and fall holds on desktop,
+phone and tablet, a hold over the eyes, a flavour by side name, drag and
+phone arrows, the phone sound switch and menu, the footer and the page
+figures.
 
-Unseen: the Legal page's own text; it opens outside the recorded window.
-Unseen: a hold while the eyes still fill the screen, and any hold pressed on
-the phone or tablet; the visit was kept short to spare machine credit.
+Unseen: the Legal page's own text; a press opens it outside the recorded
+window.
 
 ## Where this stands
 

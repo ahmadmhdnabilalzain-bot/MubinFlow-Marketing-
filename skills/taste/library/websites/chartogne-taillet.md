@@ -17,7 +17,8 @@ sheets, phone 23 of 23 sheets.
 Recordings in the store: main walk chartogne-taillet-desktop.mp4 and phone
 walk chartogne-taillet-phone.mp4; the return visit is the study-c 085 and
 090 desktop and 100 phone files. The last visit (2026-12-23) is in
-takes-r17/: rec-...-001 desktop, -018 tablet and -023 phone.
+takes-r17/: rec-...-001 desktop, -018 tablet and -023 phone, then a short
+second pass: -001 tablet and -008, -038, -043 and -047 desktop.
 
 ## 1. Page list
 
@@ -25,9 +26,10 @@ Age gate, title, village view, parcel map, plot views, a plot reading page,
 main menu (Plots, Wines, History, Contact), wines, history, contact, legal
 information, an own not-found page. Languages FR, EN, JP. Seen: all these;
 plot views for Les Barres, Les Oriseaux, Les Beaux Sens, Le Chemin de
-Reims and Les Grands Champs. The plot row
-holds 14 numbered plots, from Les Barres to Les Heurtes Bises, then
-"Avize".
+Reims, Les Grands Champs, Les Fontaines, Le Closet, Les Brets, Les
+Alliées, Les Couarres, Les Bermonts, Les Ricordanes, Le Mont Agé and Les
+Heurtes Bises. The plot row holds 14 numbered plots, from Les Barres to
+Les Heurtes Bises, then "Avize →".
 
 ## 2. Arrival
 
@@ -91,8 +93,20 @@ From the return visit:
   progress line.
 - Les Beaux Sens follows the same sequence, and its page has the same
   layout with its own soil facts and leaf photograph.
-- History ends in a wide black media frame and "Discover Plots"; a press on
-  the frame left it black.
+- History's dark frames are photographs that load late (a horse among
+  vines, a tasting with a glass pipette, a barrel cellar, a landscape).
+  Left resting for 30 s they stayed still. It ends on "Discover Plots".
+- Plot views differ. Les Bermonts, Les Ricordanes and Le Closet show only a
+  fact card: the cuvée it joins (Sainte Anne), area, planting year and, on
+  two of them, the grape; there is no "Discover". Les Alliées and Le Mont
+  Agé show card and "Discover". Others seen show "Discover".
+- Les Fontaines' reading page has the same parts as Les Beaux Sens, with
+  its own soil facts, photographs and root drawing.
+- A press on the ground of a card-only plot returns to the flat map with
+  that plot tinted red.
+- "Avize →" opens a second village, Avize et Oger, with its own plot row
+  (Fosse le prêtre, Justice, Les Pierres Vaudon and more) and "Merfy →"
+  back. Its plot cards name the Côte des Blancs cuvée.
 - Seen once: a press on a plot name while the title was still loading left
   the title screen stuck for over 30 s; a reload cleared it.
 - "Discover" on a plot sometimes needs a second press some seconds later.
@@ -183,7 +197,7 @@ pointer lights its parcel in red lines and shows the plot's name.
 
 One old engraving of an abbey (history), old photographs in the plot
 shields, a horse in autumn vines, leaf, grape and soil photographs, barrel
-photographs, bottle cut-outs. History also has dark media frames.
+photographs, bottle cut-outs.
 
 ## 14. Sound
 
@@ -235,6 +249,10 @@ Tablet: the gate has the same composition; after Enter the village shows
 with a red compass ring marked N that drains away, then the plot view fills
 the screen with "Explore", "Discover", corner arrows and the progress line,
 and the tour advances by itself. The cookie notice was never accepted.
+On the last visit the tablet also showed the menu (a light blue mark under
+the finger, a progress rule at the left), History with all its sections,
+and Map, which returns to the village and then the flat map with an "Avize
+et Oger" inset.
 
 ## 18. Speed
 
@@ -293,20 +311,24 @@ dropped) and opened whole by r17:
 - rec-...-001 desktop: 17 of 17 sheets.
 - rec-...-018 tablet: 4 of 4 sheets.
 - rec-...-023 phone: 6 of 6 sheets.
+- rec-...-001 tablet: 5 of 5 sheets.
+- rec-...-008 desktop: 27 of 27 sheets.
+- rec-...-038 desktop: 2 of 2 sheets.
+- rec-...-043 desktop: 2 of 2 sheets.
+- rec-...-047 desktop: 1 of 1 sheets.
 
 Corrected from the sheets: the plots seen, the shield markers and their
 photographs, the tour's pace, the tablet's compass ring, the phone plot
 page's French heading, the "Wines" label, the pictures on History.
 
 Tried on the last visit: a third plot and its page, the end links, the menu,
-wines left alone, history to its end, the phone plot page, and a tablet pass
-past the gate.
+wines left alone, history to its end, the phone plot page, the tablet's
+menu, map and History, the History frames at rest, more plot views and the
+second village.
 
-Unseen: the pages of the other eleven plots; they share one layout.
-Unseen: what plays in the dark frames on History; one showed two people
-tasting for a moment, then stayed black.
-Unseen: the tablet menu, map and reading pages; the tablet pass was kept
-short to spare machine credit.
+Unseen: the reading pages of the plots not opened, and most plots of the
+Avize village; plot views differ, so their layout is not assumed.
+Unseen: a plot's reading page on the tablet.
 
 ## Where this stands
 
