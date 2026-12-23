@@ -10,6 +10,7 @@ import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { lessonsNote } from "./result-lessons-job";
+import { withOrderLock } from "./order-lock";
 import {
   barLinesFor, fileChannelFigures, fileHandOver, openClientRecord,
 } from "./client-memory";
@@ -49,12 +50,17 @@ export async function startSearchOrder(records: ServiceRecords,
  * payment event call this). */
 export async function recordClientStep(records: ServiceRecords,
   client: string, id: string, step: string, proof?: string) {
-  const o = await records.get<SearchOrder>(COLLECTION, keyOf(client, id));
-  if (!o) return { ok: false as const, why: "no such order" };
-  const r = clientStep(o, step, proof);
-  if (r.ok) await records.put(COLLECTION, keyOf(client, id), o);
-  return r;
+  return withOrderLock(records, lockOf(client, id), async () => {
+    const o = await records.get<SearchOrder>(COLLECTION, keyOf(client, id));
+    if (!o) return { ok: false as const, why: "no such order" };
+    const r = clientStep(o, step, proof);
+    if (r.ok) await records.put(COLLECTION, keyOf(client, id), o);
+    return r;
+  });
 }
+
+const lockOf = (client: string, id: string) =>
+  `search/${keyOf(client, id)}`;
 
 /** The outbox as the machine's `tell` door. */
 const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
@@ -97,6 +103,13 @@ export async function recordClientAct(e: JobEnv,
   client: string, id: string, at: string, act: { kind: "approve" }
     | { kind: "comment"; text: string }
     | { kind: "fix"; answer: "yes" | "no" | "rollback"; by?: string }):
+  Promise<{ ok: true } | { ok: false; message: string }> {
+  return withOrderLock(e.records, lockOf(client, id), () =>
+    clientActs(e, client, id, at, act));
+}
+
+async function clientActs(e: JobEnv, client: string, id: string,
+  at: string, act: Parameters<typeof recordClientAct>[4]):
   Promise<{ ok: true } | { ok: false; message: string }> {
   const o = await e.records.get<SearchOrder>(COLLECTION, keyOf(client, id));
   if (!o) return { ok: false, message: "no such order" };
@@ -205,11 +218,14 @@ export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
     COLLECTION)) {
     if (value.client !== client) continue;
     try {
-      // read again: the client may have acted while another order ran
-      const o = await e.records.get<SearchOrder>(COLLECTION, key) ?? value;
-      if (o.stuck && !await rested(e, p, o, at)) continue;
-      if (nextStep(o)) await one(e, p, o, at, out);
-      if (weeksDue(o, at).length > 0) await weekly(e, p, o, at, out);
+      await withOrderLock(e.records, lockOf(client, value.id), async () => {
+        // read again, now that no act can change it under us
+        const o = await e.records.get<SearchOrder>(COLLECTION, key)
+          ?? value;
+        if (o.stuck && !await rested(e, p, o, at)) return;
+        if (nextStep(o)) await one(e, p, o, at, out);
+        if (weeksDue(o, at).length > 0) await weekly(e, p, o, at, out);
+      });
     } catch (x) {
       out.push(jobFailed(`search-order:${value.id}`, client, at, x));
     }
