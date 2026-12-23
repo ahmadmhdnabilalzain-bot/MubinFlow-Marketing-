@@ -55,6 +55,7 @@
     "@payroll/marketing-signup": "workspace:*",
     "@payroll/marketing-site-audit": "workspace:*",
     "@payroll/marketing-site-deploy": "workspace:*",
+    "@payroll/marketing-site-forms": "workspace:*",
     "@payroll/marketing-site-look": "workspace:*",
     "@payroll/marketing-site-workspace": "workspace:*",
     "@payroll/marketing-vision": "workspace:*",
