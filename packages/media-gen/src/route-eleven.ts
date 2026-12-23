@@ -63,7 +63,8 @@ export function elevenTools(o: GeneratingMediaOptions) {
   };
   return {
     /** Long text said in parts, with voice settings and dictionaries. */
-    async speak(client: string, a: LongArgs & { planId: string }) {
+    async speak(client: string,
+      a: LongArgs & { planId: string }) {
       const probe = checkSpeak({ ...a, text: "x" });
       if (probe) return failed(probe);
       const r = await run(client, "speak", a.planId,
