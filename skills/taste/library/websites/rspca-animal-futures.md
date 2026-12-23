@@ -4,213 +4,308 @@
 - Kind: a one-page game about five possible futures for animals
 - Business and audience: an animal charity; young people and the public
 - Source: the owner's list; maker Unseen Studio (found by search)
-- Seen: 2026-12-23, RTX 4090: desktop 1920 CSS px wide, phone 390
+- Seen: 2026-12-23, RTX 4090: desktop 1920 CSS px wide, phone 390,
+  tablet (title only so far)
 - Sector: climate, sustainability and non-profit
 
-Times are from the recording's clock. Store folder
-`rspca-animal-futures/`: `-desktop.mp4` (A), `-phone.mp4` (P).
+Times are from each recording's clock. Store folder
+`rspca-animal-futures/`: A `-desktop.mp4` (main walk), P `-phone.mp4`,
+C `...study-f-...-return-desktop.mp4`, T `...return-tablet.mp4`.
+Videos are 2560 wide for 1920 CSS px; sizes below are CSS px.
 
 ## 1. Page list
 
-No page reloads. Intro text, title, companion choice, a lobby of five
-worlds, a world view, quiz cards. Buttons for share, card collection
-and settings.
+One page, no reloads; the states are its pages.
+
+| state | what it is for |
+| --- | --- |
+| loader, two story lines | sets the year and the stake |
+| title | the way in, with or without sound |
+| companion choice | three animals to travel with |
+| lobby | five futures, one at a time |
+| world view | what happened, three hotspots, the hold button |
+| hotspot panel | the long text and links for Farm, Pet, Wildlife |
+| quiz | one question, two or three answers |
+| heal and reward | the island changes, then new cards |
+| card dashboard | 15 locked cards, five worlds of three |
+| share | a poster card, copy link, two social buttons |
+| settings | sounds on or off, low graphics |
+
+There is no footer, legal page or menu of pages. A wrong address gives
+the web server's bare white "Not Found" (C 258 on, T 0): no designed
+not-found page.
 
 ## 2. Arrival
 
-- A: flat dark blue with a cream cookie box; a dot with "loading the
-  experience" becomes a hedgehog "skip introduction" badge at 2.0.
-- Story text 0 to 6.0, out by 6.3; one line ("the great news is
-  animals' futures are in our hands") in by 6.7 and held about 2 s.
-- Title over painted clouds by 8.7. Refusing cookies lifts the dim in
-  0.3 s (10.9 to 11.2).
-- The title then waits: "begin your journey", or "enter without
-  audio". Clouds drift and small sparks float; nothing else moves
-  (checked 11 to 40).
+- C: two flat hot-pink frames, then dark blue with a cream cookie box.
+  A badge assembles (2 to 3 s), the logo shows (4 s), a toothed dot
+  sits over "loading the experience".
+- "It's 2050..." and a short paragraph fade in line by line (C 9, T 5).
+- When loading ends the dot becomes a "skip introduction" animal badge
+  (C 17, T 10). Story to 21, one line ("the great news is...") to 24.
+- Title over painted clouds (C 25 to 29, T 19), letters rising from
+  behind a mask (P 4.1 to 4.7).
+- The title waits for a click. Clouds drift and small sparks float;
+  nothing else moves (A 11 to 40, T 20 to 33).
+- Refusing cookies lifts the dim in about 0.3 s (A 10.9 to 11.2).
 
 ## 3. Shot list
 
-**Dive in (A 41.1 to 44.3, P 5 to 8).** Words fade (41.2 to 41.5); the
-camera tips up into the clouds (41.6 to 42.5), then down again (42.9 to
-44.0) on a new view: a low-poly city island on a sea of cloud, and in
-front, seen from behind, a fox, a cow and a dog on a green hill with
-firs. Ease in and out; about 3 s.
+**Intro and title** (A 0 to 40). Flat colour, centred type; then a
+still sky. No camera.
 
-**Companion (A 44.3 to 161).** The scene dims to blue. Heading letters
-drop in one at a time (44.3 to 44.9). Three card backs rise from below
-and turn over one after another (44.8 to 45.7). Cards then rest.
+**Dive** (A 41.1 to 44.3, P 5.5 to 8.3). First frame: title; last: a
+low-poly city island on cloud, seen over the backs of a fox, a cow and
+a dog on a green hill with firs. Words fade (0.3 s), the camera tips up
+into the clouds (1.2 s), then down onto the view. About 3 s, eased.
 
-**Flight to the worlds (A 161 to 165).** The overlay clears, the camera
-flies forward over the animals to the island (about 3 s); corner
-controls arrive; then the island itself turns over into the first
-world.
+**Companion** (A 44.2 on). The scene dims to blue. Heading letters drop
+in one at a time (0.7 s). Three card backs rise and turn over one after
+another to Ginger (fox, wildlife), Queenie (cow, farm), Max (dog, pet).
+The scene behind holds still until a choice.
 
-**Lobby (A 165 to 232).** Fixed three-quarter view of one island in the
-middle, rings of cloud round it. Five worlds: Animals Speak Up, Tech
-Centric, Eco Carnage, Blinkered World, One Planet.
+**Flight** (A 161.0 to 162.6, P 21.0 to 22.0). The cards fade, the
+camera flies forward over the three backs to the island, corner
+controls fade in (0.4 s).
 
-**World view (A 232 on, P 33 on).** The lobby words fade (0.4 s), the
-island slides left and a text column slides in from the right (to
-about 1.5 s). Then the pins pop in and a round blue hold button grows.
+**First flip** (A 163.8 to 164.6). The island pales, tips on a
+horizontal axis, shows its underside and comes up as the first world.
 
-**Quiz (P 54 on).** The blue hold button grows to fill the screen;
-question, then answer cards.
+**Lobby** (A 164 to 232). A fixed three-quarter view, the island high
+in the middle over soft rings of cloud; words under it. The pointer
+does not turn or tilt the island. Small things move alone.
+
+**World view** (A 232.7 to 234.8, P 31.3 to 34). Words fade (0.3 s),
+the island slides left and grows (1.2 s), a text column comes in from
+the right, three hotspot tags pop, the blue hold disc grows. It then
+rests; only the island's small motion goes on.
+
+**Panel** (C 176 to 190). The camera moves in close on the island and a
+white card stands over the right third. Closing moves back.
+
+**Heal** (C 219 to 236). After a right answer the text goes, the three
+animals peek in from the lower corners, and the island changes before
+the visitor (see 10). "Well done!" rises over it.
 
 ## 4. Models and scenes
 
-- Six model files, 10.8 MB desktop, 5.9 MB phone.
+- Six model files, 10.8 MB desktop, 5.9 MB phone (the writer's
+  figures; not checkable on a recording).
 - Each island is a hexagon-edged slab about 60 per cent of the screen
-  high, crowded with low-poly buildings, trees, vehicles and people.
-  Each has one tall centre piece: a giant tree, a tower of shacks, a
-  rocket-like red spire, neon towers.
-- Small motion on the islands: a blimp, flying shapes, ticker signs,
-  wind turbines, a whirlwind on the desert, hologram animals over the
-  tech city.
-- Animals: faceted busts and whole bodies with flat colour.
+  high, crowded with low-poly buildings, trees, vehicles and people,
+  each with one tall centre piece.
+
+| world | centre piece | what moves |
+| --- | --- | --- |
+| Animals Speak Up | red rocket spire | airship, ring banner |
+| Tech Centric | neon towers | hologram animals, screens, cows |
+| Eco Carnage | tower of shacks | a wire-like whirlwind |
+| Blinkered World | port city, lighthouse | small traffic |
+| One Planet | pale green towers, tree | vehicles, water |
+
+- Companions: faceted heads and bodies in flat colour, also used big on
+  the choice cards, breaking out of the card's top edge.
 
 ## 5. Materials, light, effects
 
-Toy-like matte surfaces, one soft key from upper left, soft contact
-shadow under each slab. Ground is cloud in soft rings, the same hue as
-the world. Neon edges in the tech world. No bloom, grain or depth blur
+Matte, toy-like surfaces; one soft key from upper left; a soft contact
+glow under each slab; the slab's underside fades into its ground. Neon
+edge lines in the tech world. During the heal a small sun flares and
+green glints mark the growth. Confetti falls behind new reward cards.
+A fine dot pattern lies on the blue sheets. No film grain or depth blur
 seen.
 
 ## 6. Colour and theme
 
-| world or screen | ground |
-| --- | --- |
-| intro | #16127c (dimmed), bright blue on phone |
-| title sky | #0053e6 down to #a2b4f2 |
-| Animals Speak Up | pale mint and off-white |
-| Tech Centric | deep blue, about #3c4aa7 |
-| Eco Carnage | sand to rust, about #c6b7af |
-| Blinkered World | periwinkle, about #607de5 |
-| One Planet | teal |
+Sampled top, middle, bottom of the screen:
 
-Buttons are one strong blue (about #2a1ef6), share is orange-red. The
-whole screen takes the world's colour: that is how a future is read.
+| screen | top to bottom |
+| --- | --- |
+| intro | flat #2a28f0 (dimmed about #16127c) |
+| title sky | #0053e6 to #a2b4f2 |
+| Animals Speak Up | #e7e2e1, #bdd5d5, #86b9bb |
+| Tech Centric | #7a8ed5, #3d50ab, #2031aa |
+| Eco Carnage | #ecdbd3, #c69f91, #975746 |
+| Blinkered World | #9ec2fa, #809eef, #3f5af3 |
+| One Planet | teal, about #7ebfce to #4f9db3 |
+
+Buttons are one strong blue (about #2a1ef6) with a darker lip below;
+share, continue and read actions are orange-red. Overlays (choice,
+dashboard, share, rewards) tint the scene blue to violet and keep it
+visible. The whole screen takes the world's colour: that is how a
+future is read.
 
 ## 7. Type
 
-A condensed heavy display face (the files name Wilberforce) for
-titles, capitals; Roboto Condensed for text. Measured on A: title
-"ANIMAL FUTURES" capitals about 130 px in two lines; world names about
-60; body about 14 to 16, centred, four lines at most.
+A condensed heavy display face for titles, capitals, and condensed text
+under it (the writer names Wilberforce and Roboto Condensed from the
+files). Title "ANIMAL FUTURES" capitals about 130 and 160 tall on two
+lines; a world name about 100 tall; body about 20, centred, two to
+four lines. Small labels (chips, tags) about 12 to 14. Titles rise
+letter by letter from behind a mask; body lines fade up one by one.
 
 ## 8. Layout
 
-Title screen: one centred column. Lobby: island above, then
-completion chip, name, one line, button with arrows, five dots; corners
-hold companion (bottom left), progress icons (bottom right), share,
-cards and settings (top right). World view: island left two thirds,
-text right third.
+Title: one centred column. Lobby: island above; completion chip, name,
+one sentence, button between two round arrows, five dashes. Corners:
+logo top left, share, cards, settings top right, companion with a
+happiness bar bottom left, "worlds helped" and "cards collected"
+bottom right. World view: island left two thirds, text right third,
+"back to lobby" between arrows at the foot.
 
 ## 9. Menu and moving about
 
-No menu. Arrows and dots move between worlds; "back to lobby" with
-arrows in a world. A speech bubble from the companion gives tips and
-closes on a cross.
+No menu. Round arrows move between worlds; the dashes mark which. In a
+world, "back to lobby" with arrows. The dashboard closes on "close
+dashboard", share and panel on "close", settings on a cross; the panel
+has arrows to the other two hotspots. A speech bubble from the
+companion gives tips with a red timer line and closes on a cross or by
+itself. No language switch.
+
+- Settings: a white card grows out of its button in about 0.4 s
+  (C 97.6 to 98.0) and folds back in about 0.3 s (C 111.0 to 111.3).
+- Dashboard: the scene turns blue (0.5 s), a white tray slides up from
+  the foot, letters drop in (C 115.3 to 116.3).
+- Share: the scene turns violet (0.5 s), the heading letters drop, one
+  card rises (C 134 to 135).
 
 ## 10. Page changes
 
 | change | what happens | seconds |
 | --- | --- | --- |
-| title to choice | clouds tip up, then the valley | 3.2 |
-| between worlds | words fade, island flips, new words rise | 1.5 |
-| lobby to world | words out, island left, column in | 1.9 |
-| world to quiz | hold disc swallows the screen | about 1 |
+| title to choice | clouds up, then down onto the valley | 3.2 |
+| between worlds | words fade, island rolls, words rise | 1.9 |
+| lobby to world | words out, island left, column in | 2 |
+| world to quiz | hold disc swallows the screen | 1.7 |
+| quiz to heal | cut to the island, animals peek in | 1 |
+| island heals | old parts sink, new grow | 2 |
+| reward cards | three backs rise and turn over | 1.5 |
 
-Between worlds (A 179.6 to 181.1): the island rolls over on a
-horizontal axis, edge on at the middle, with the new one on its
-underside, while the ground colour cross-fades. The new title rises
-letter by letter from behind a mask.
+Between worlds (A 211.6 to 213.5): words fade (0.6 s); the island rolls
+over on a horizontal axis, edge on at the middle, the new one on its
+underside (0.55 s), while the ground cross-fades; the new name rises
+letter by letter (to 1.9 s).
+
+Healing (C 222.0 to 224.0): a sun flares; green spreads over the sand;
+the dead tower shrinks away (222.3 to 222.5); a greened one grows from
+the ground (222.9 to 223.1); trees and crop squares appear; by 224 the
+desert's near half is fields. The chip then reads 60 per cent.
 
 ## 11. Buttons, links, cursor
 
-| element | at rest | hover | chosen |
+| element | at rest | on pointer | pressed or done |
 | --- | --- | --- | --- |
-| companion card | upright | grows about 7%, white | others slide |
-| | | glow, 0.4 s | behind, 0.4 s |
+| companion card | upright | +6%, white glow, 0.3 s | others |
+| | | | tuck behind, 0.4 s |
 | continue | grey, off | | turns orange |
-| begin your journey | blue bar, dots | | words fade out |
-| hotspot pin | cream tag, red "!" | | |
-| hold to heal | blue disc | | grows, opens quiz |
+| hotspot tag | cream, red "!" | line reads | green tick, |
+| | "0% explored" | "learn more" | "100%" |
+| hold to heal | blue disc | | grows to fill |
+| quiz answer | pale blue card | | tilts, a white |
+| | | | disc fills it |
+| settings button | blue with lip | | card grows out |
 
-Cursor: system arrow, hand on clickable things.
+A chosen card's deck of the other two shows behind it, with "change
+selection". Cursor: system arrow, hand on clickable things. Hover of
+begin, explore, arrows and the top buttons was not held long enough on
+any recording to say; see "Second look".
 
 ## 12. Play
 
-Choose a companion, move between worlds, open hotspots (Farm, Pet,
-Wildlife, each with "% explored"), hold to heal, answer a question with
-two or three cards. The companion has a happiness bar; counts show
-worlds helped (of 5) and cards collected (of 16).
+Choose a companion, move between worlds, open three hotspots, hold to
+heal, answer a question, collect cards (15), share one. The companion's
+happiness bar rises (7 of 100 at the start on the phone, 9 after a
+heal), and a world's chip counts its completion. Phone: the hold is a
+real hold: the disc widens to the full screen over about 1.5 s of
+holding (P 52.8 to 54.2), then a blue sheet wipes up into the quiz.
+Desktop: the answer card fills as it is held, then "continue" lights.
+Drag and keys: not yet tried on a recording.
 
 ## 13. Pictures and film
 
-None. All drawn in 3D and graphics.
+No photographs or film. Everything is drawn in 3D and graphics,
+including the share poster and reward cards, which reuse the models.
 
 ## 14. Sound
 
-Offered on the title screen, with a way in without it. In A the sound
-starts at 41.2, as the journey begins, and runs on to the end. P
-records sound only from 70.2. Effects could not be told apart on the
-drawn spectrum.
+Offered on the title screen, with "enter without audio" under it, and a
+Sounds switch in settings. A: sound starts at 41.2, on "begin your
+journey". C: from 31.9. It runs under the lobby and worlds. P: the
+track is silent until 70.2. What the sounds are was not heard: only the
+drawn spectrum and silence times exist. Whether "enter without audio"
+is silent is still to be checked.
 
 ## 15. Words
 
 Second person, friendly, short. The intro sets a year and a stake in
-three sentences. Each world is named in two words and explained in one
-sentence. Questions are plain and answers are full sentences.
+three sentences. A world is two or three words and one sentence.
+"What happened?" opens a world in a plain voice ("Oh dear, you might
+not like what you see"). Questions are plain and each answer is a
+sentence. The reward cards carry one figure each.
 
 ## 16. How it sells
 
-The offer is taking part; the reward is cards and a healed world.
-Share is always on screen. No donation or sign-up step was met.
+The offer is taking part; the reward is a healed world and cards. Share
+is on screen all the time (copy link, two networks, a poster). The
+healed screen names a sign-up address in small text under "Well done!";
+no donation, form or price anywhere. Panel text links to the charity's
+articles.
 
 ## 17. Phone
 
-Same order. One companion card at a time, swiped, with a continue bar.
-Lobby: island on top, name and a short "explore" button, a blue foot
-bar with the companion and the two counts. World view: scene on top,
-"what happened?" below, hold button as a bottom bar; the companion
-covers the lower screen with "tap to continue". Quiz cards scroll
-sideways. No cookie box appeared.
+Same order. One companion card at a time, swiped ("swipe to select a
+friend"), a continue button with a next arrow. Lobby: logo, share and
+two buttons on top, island in the middle, name, short "explore" between
+arrows, a blue foot bar with the companion, happiness and two counts.
+World view: scene on top with three "!" pins in place of named tags,
+"what happened?" below, "read more", hold button as a foot bar; the
+companion covers the lower half with "tap to continue" and a timer
+line that runs out by itself (P 34.7 to 44.5). Quiz cards scroll
+sideways, the next one peeking. No cookie box appeared. No rotate
+notice. Tablet (T, 1024 by 1366): loader, story and title only, laid
+out as the desktop in one column.
 
 ## 18. Speed
 
-First picture 1.3 s; load 3.5 to 4.4 s. 15.3 MB desktop, 10.2 MB
-phone. The page is one screen high.
+First picture about 1.3 s and load 3.5 to 4.4 s; 15.3 MB desktop, 10.2
+MB phone (the writer's figures). Story starts at about 5 s on tablet,
+the title is ready by 20 s with the story left to run; "skip" shortens
+it. Frame rate not yet read.
 
 ## 19. The owner's words
 
-"A World Flip transition morphing a 3D ecosystem between thriving and
-climate-impacted": the flip is there, between the five worlds: the
-island turns over and another future is on its back. It swaps whole
-models; it does not morph one into another.
+"A World Flip WebGL transition that morphs a 3D ecosystem between
+thriving and climate-impacted futures". Found, in two parts:
+
+- The flip: moving between futures turns the island over (A 211.6).
+- The morph: healing changes the same island from dead sand to fields
+  and trees, part by part (C 222 to 224). It was not seen to go the
+  other way.
 
 ## 20. Why it feels expensive
 
 1. A whole crafted world for each future, not an icon.
 2. The flip: comparing futures is one physical gesture.
-3. Screen colour follows the world.
-4. A companion who speaks and reacts.
-5. One type and button system from first screen to quiz.
+3. Doing the right thing visibly repairs the land.
+4. Screen colour follows the world.
+5. A companion who travels, speaks and reacts.
 
-A cheaper version: five cards with an illustration and a quiz form.
+A cheaper version: five illustrated cards and a quiz form, with a
+score that changes a number and nothing on screen.
 
 ## 21. For our agents
 
-- Show choices as small worlds side by side and let one turn into the
-  next: fits before and after, plans, packages, locations.
+- Show choices as small worlds and let one turn into the next: fits
+  before and after, plans, packages, locations.
+- Make the visitor's action change the model (empty plot to finished,
+  bare to planted): the proof is seen, not told.
 - Change the whole ground colour with the choice.
-- Give the visitor someone to travel with and a simple score.
-- Offer a way in without sound.
+- Give the visitor a companion and a simple, visible score.
+- Offer a way in without sound, and a way past the story.
 
-A small client: two islands (today, improved), three hotspots, one
-question each, one action at the end. Recipe: low-poly slabs on a flat
-ground, one camera, a roll to swap them, masked letter reveals, quiz
-data in a list. The client supplies the facts, choices and the action.
-No scene here is to be copied.
-
-Still to be seen: settings, cards, share, quiz results, not-found,
-tablet.
+A small client: two states of one island (today, improved), three
+hotspots, one question each, one action at the end. Recipe: low-poly
+slabs on a flat ground, one fixed camera, a roll to swap worlds, parts
+that scale in from the ground for the change, masked letter reveals,
+quiz data in a list. The client supplies the facts, the choices and
+the action. No scene here is to be copied.
