@@ -55,6 +55,12 @@ export const MarketingSiteBooking = z.strictObject({
   from: Words.optional(),
   madeAt: Ms.optional(),
   changes: z.number().int().min(0).optional(),
+  /** Cancellation asked while a calendar did not answer. */
+  cancelAsked: z.boolean().optional(),
+  /** Something in the client's calendar lies over this booking, and
+   * whether they chose to keep it. */
+  overlap: z.boolean().optional(),
+  keepAnyway: z.boolean().optional(),
 });
 export type MarketingSiteBooking = z.infer<typeof MarketingSiteBooking>;
 

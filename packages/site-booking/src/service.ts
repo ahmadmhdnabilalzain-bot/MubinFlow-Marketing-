@@ -90,15 +90,23 @@ export function createBooking(o: Options) {
     return [...theirs, ...mine];
   }
 
-  async function check(s: Span, skip?: string): Promise<Refusal | null> {
+  /** `unread`: a calendar did not answer, so only our own list was
+   * looked at and nothing is confirmed on it. */
+  async function check(s: Span, skip?: string):
+  Promise<Refusal | "unread" | null> {
     if (!Number.isFinite(s.start)) return { ok: false, code: "bad-input" };
     if (s.start < now() + rules.leadMin * MIN_MS) {
       return { ok: false, code: "too-soon" };
     }
     if (!isOpen(s, o.hours)) return { ok: false, code: "outside-hours" };
-    const blocked = padded(await busyAround(s, skip), rules.bufferMin);
-    return blocked.some((b) => overlaps(s, b))
-      ? { ok: false, code: "clash" } : null;
+    let busy: Span[], unread = false;
+    try { busy = await busyAround(s, skip); }
+    catch { busy = await ours(skip); unread = true; }
+    const blocked = padded(busy, rules.bufferMin);
+    if (blocked.some((b) => overlaps(s, b))) {
+      return { ok: false, code: "clash" };
+    }
+    return unread ? "unread" : null;
   }
 
   function held(b: Booking, op: Hold["op"], reason: string): Refusal {
@@ -154,7 +162,9 @@ export function createBooking(o: Options) {
   }
 
   const slots = async (from: number, to: number) => {
-    const busy = await o.calendar.busy(from, to);
+    // a silent calendar offers our own free times; a booking made so
+    // is held until the calendar is read
+    const busy = await o.calendar.busy(from, to).catch(() => []);
     return freeSlots(from, to, [...busy, ...await ours()], now(), rules);
   };
 
@@ -164,7 +174,7 @@ export function createBooking(o: Options) {
     }
     const s = { start: i.start, end: i.start + duration * MIN_MS };
     const no = await check(s);
-    if (no) return no;
+    if (no && no !== "unread") return no;
     const b: Booking = {
       id: `bk-${randomBytes(8).toString("hex")}`, token: mint(), ...s,
       name: i.name.trim(),
@@ -176,6 +186,7 @@ export function createBooking(o: Options) {
       await store.keep(b.id, null);
       throw e;
     }
+    if (no === "unread") return held(b, "book", "calendar not read");
     const w = await write(b);
     if (!w.ok) return held(b, "book", w.reason);
     const done: Booking = { ...b, status: "confirmed", calendarId: w.id };
@@ -191,6 +202,7 @@ export function createBooking(o: Options) {
       if (b.status === "cancelled") return { ok: false, code: "cancelled" };
       const s = { start, end: start + duration * MIN_MS };
       const no = await check(s, b.id);
+      if (no === "unread") return held(b, "change", "calendar not read");
       if (no) return no;
       const next: Booking = { ...b, ...s };
       if (!await take(b.id, s)) return { ok: false, code: "clash" };
@@ -251,7 +263,8 @@ export function createBooking(o: Options) {
         .filter((t) => t.ref !== b.id);
     }
     catch (e) { return held(b, "book", String(e)); }
-    if (padded(theirs, rules.bufferMin).some((t) => overlaps(b, t))) {
+    if (!b.keepAnyway
+      && padded(theirs, rules.bufferMin).some((t) => overlaps(b, t))) {
       return { ok: false, code: "clash" };
     }
     const w = await write(b);

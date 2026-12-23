@@ -36,6 +36,9 @@ import {
   resyncPlatform, withCapabilities, type LimitOf,
 } from "./capabilities";
 import { hostClock, type HostClock } from "./clock";
+import {
+  calendarFetch, type CalHttp,
+} from "@payroll/marketing-site-booking";
 import { openClient } from "./open-client";
 import { filmPart } from "./film-part";
 import { workspacePart } from "./workspace-part";
@@ -62,6 +65,8 @@ export type HostDeps = {
   /** `false` leaves the migrations to the migrate command. */
   migrate?: boolean;
   http?: Record<string, any>;
+  /** How clients' calendars are reached; the real one if absent. */
+  calendarHttp?: CalHttp;
   /** For a test only: the first-shot gate's state and brief. The real
    * host gives none, so it reads `org/gate.json` (closed). */
   shotDeps?: import("./first-shot").HostShotExtras["deps"];
@@ -99,6 +104,7 @@ export type ProdHost = Omit<PgHost, "close"> & {
   site: SiteWiring;
   /** The host's one clock. */
   time: HostClock;
+  calendarHttp: CalHttp;
   /** The sign-up service gives the applier of payment call-backs. */
   useCallback(fn: (body: string, signature: string) =>
     Promise<{ ok: boolean }>): void;
@@ -274,7 +280,7 @@ Promise<ProdHost> {
   const { close: _c, ...rest } = pg;
   const host = { ...rest, ports, config, db, pg, vault, built, vendors,
     tries: marketingPgTries(db),
-    time: d.time,
+    time: d.time, calendarHttp: d.calendarHttp ?? calendarFetch,
     ...inner, report: () => parts.report(d.time.iso()),
     setPart: (id: string, state: PartState, note: string) =>
       parts.set(id, state, note), close: async () => {

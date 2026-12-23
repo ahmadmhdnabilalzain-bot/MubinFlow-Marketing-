@@ -37,7 +37,9 @@ const kept = (all: Held[], id: string, s: Span | null): Held[] =>
   all.filter((h) => h.id !== id || h.start === s?.start);
 
 const same = (a: Booking, b: Booking) => a.start === b.start
-  && a.status === b.status && a.calendarId === b.calendarId;
+  && a.status === b.status && a.calendarId === b.calendarId
+  && !a.cancelAsked === !b.cancelAsked
+  && !a.keepAnyway === !b.keepAnyway;
 
 const without = (all: Held[], id: string, start: number): Held[] =>
   all.filter((h) => h.id !== id || h.start !== start);

@@ -10,9 +10,10 @@ import { releaseStock, storedOrders } from "@payroll/marketing-site-shop";
 export const LAPSE_MS = 24 * 3_600_000;
 export type Kind = "order" | "booking";
 
-/** `key` is what the mail carried; the client's own word needs none. */
+/** `key` is what the mail carried; the client's own word needs none.
+ * "waiting": confirmed by them, but their time is not yet certain. */
 async function confirm(h: ProdHost, client: string, kind: Kind,
-  id: string, key: string | null): Promise<boolean> {
+  id: string, key: string | null): Promise<boolean | "waiting"> {
   const at = h.time.iso();
   if (kind === "order") {
     return !!await storedOrders(h.ports.store, client).update(id, (o) =>
@@ -23,7 +24,12 @@ async function confirm(h: ProdHost, client: string, kind: Kind,
   const b = (await store.all()).find((x) => x.id === id);
   if (!b || b.status === "cancelled"
     || (key !== null && b.confirmKey !== key)) return false;
-  return !!b.confirmedAt || store.swap({ ...b, confirmedAt: at }, b);
+  // the client's own word on an overlapped booking keeps it
+  const keep = key === null && b.overlap ? { keepAnyway: true } : {};
+  const done = b.confirmedAt && !("keepAnyway" in keep)
+    || await store.swap({ ...b, ...keep,
+      confirmedAt: b.confirmedAt ?? at }, b);
+  return !done ? false : b.status === "held" ? "waiting" : true;
 }
 
 export const confirmByLink = (h: ProdHost, client: string, kind: Kind,

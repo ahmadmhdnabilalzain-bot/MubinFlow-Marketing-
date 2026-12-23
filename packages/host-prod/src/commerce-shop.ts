@@ -8,6 +8,7 @@ import {
 } from "@payroll/marketing-site-shop";
 import { randomUUID } from "node:crypto";
 import type { ProdHost } from "./build";
+import { calendarSweep } from "./calendar-sync";
 import { originOf } from "./commerce-booking";
 import { lapse } from "./commerce-confirm";
 import { ordersFull, plainWords, smallCart } from "./commerce-guard";
@@ -115,6 +116,7 @@ export async function commerceSweep(h: ProdHost, deps: CommerceDeps = {}) {
   for (const client of await commerceClients(h)) {
     const s = await readSettings(h, client);
     if (!s) continue;
+    if (s.booking) await calendarSweep(h, client, s);
     await lapse(h, client, s);
     if (!s.shop) continue;
     await expireOrders(ordersOf(h, client), doorOf(deps, client, s),

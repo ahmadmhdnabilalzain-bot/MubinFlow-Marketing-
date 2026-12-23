@@ -51,6 +51,12 @@ export interface Booking {
   confirmKey?: string;
   from?: string;
   madeAt?: number;
+  /** Asked to be cancelled while a calendar did not answer. */
+  cancelAsked?: boolean;
+  /** Something in the client's calendar lies over this booking. */
+  overlap?: boolean;
+  /** The client saw the overlap and keeps the booking. */
+  keepAnyway?: boolean;
   /** Times moved, so each move has its own message. */
   changes?: number;
 }

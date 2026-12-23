@@ -1,7 +1,8 @@
 // The client's own list of bookings and orders, and their acts on them.
 import { storedBookings } from "@payroll/marketing-site-booking";
 import type { ProdHost } from "./build";
-import { bookingOf, said } from "./commerce-booking";
+import { cancelOrAsk } from "./calendar-sync";
+import { bookingOf } from "./commerce-booking";
 import { readSettings } from "./commerce-settings";
 import { ordersOf } from "./commerce-shop";
 
@@ -24,5 +25,8 @@ export async function cancelBooking(h: ProdHost, client: string,
   const svc = bookingOf(h, client, s);
   const b = (await svc.all()).find((x) => x.id === id);
   if (!b) return { ok: false as const, code: "unknown" };
-  return said(h, client, await svc.cancel(b.token), "cancelled");
+  const done = await cancelOrAsk(h, client, svc, b.token);
+  return done === "cancelled" || done === "asked"
+    ? { ok: true as const, state: done }
+    : { ok: false as const, code: done };
 }

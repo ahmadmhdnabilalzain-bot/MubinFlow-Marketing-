@@ -1494,6 +1494,66 @@
   "commerce-owner": {
    "pageTitle": [
     "Bookings and orders"
+   ],
+   "calendar": [
+    "Your calendar"
+   ],
+   "calendarNote": [
+    "Bookings are added to your calendar, and times you are busy there ",
+    "are not offered."
+   ],
+   "connect": [
+    "Connect {name}"
+   ],
+   "connected": [
+    "{name} is connected."
+   ],
+   "disconnect": [
+    "Disconnect {name}"
+   ],
+   "reconnect": [
+    "{name} is no longer signed in. Connect it again."
+   ],
+   "calendarFailed": [
+    "The calendar was not connected."
+   ],
+   "calendarDone": [
+    "The calendar is connected."
+   ],
+   "cancelAsked": [
+    "Cancellation waiting on your calendar."
+   ],
+   "overlap": [
+    "Something in your calendar lies over this time. Confirm to keep ",
+    "the booking, or cancel it."
+   ],
+   "waitingCalendar": [
+    "Your calendar has not answered yet for this booking."
+   ],
+   "heldSubject": [
+    "Booking waiting on your calendar"
+   ],
+   "overlapSubject": [
+    "A booking overlaps your calendar"
+   ],
+   "lostSubject": [
+    "{name} needs connecting again"
+   ],
+   "lostBody": [
+    "{name} no longer accepts our sign-in, so bookings are not being ",
+    "added to it and its busy times are not being read. Connect it ",
+    "again on your bookings page."
+   ]
+  },
+  "commerce": {
+   "confirmWaiting": [
+    "Thank you. We will confirm your time shortly."
+   ],
+   "cancelWaiting": [
+    "We have your request to cancel. It takes effect shortly."
+   ],
+   "notMoved": [
+    "Your booking has not moved yet. Please try again shortly."
    ]
   }
  }

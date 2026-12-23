@@ -42,6 +42,9 @@ const KindRow = z.strictObject({
   perClient: z.number().int().min(1).max(50),
 });
 
+const CalendarApp = z.strictObject({ idSecret: Name,
+  secretSecret: Name });
+
 export const HostConfigSchema = z.strictObject({
   /** The web developer's site workspace; off when absent. */
   workspace: WorkspaceConfigSchema.optional(),
@@ -70,6 +73,9 @@ export const HostConfigSchema = z.strictObject({
   holder: z.string().regex(/^[a-z][a-z0-9-]{1,39}$/).default("operator"),
   /** Each named secret and the variable that holds its value. */
   secrets: z.record(Name, EnvName).default({}),
+  /** Our applications for the clients' own calendar sign-ins. */
+  calendars: z.strictObject({ google: CalendarApp.optional(),
+    outlook: CalendarApp.optional() }).default({}),
   connectors: z.strictObject(Object.fromEntries(CONNECTORS.map((c) =>
     [c, Platform.optional()]))).default({}),
   email: Switch.extend({ region: z.enum(["us", "eu"]).default("us"),
@@ -230,6 +236,9 @@ export function parseConfig(raw: unknown):
 export function usedSecrets(c: HostConfig): string[] {
   const v = c.vendors;
   const out: (string | undefined)[] = [];
+  for (const a of [c.calendars.google, c.calendars.outlook]) {
+    out.push(a?.idSecret, a?.secretSecret);
+  }
   for (const id of CONNECTORS) {
     const p = c.connectors[id];
     if (p?.on) out.push(p.app?.idSecret, p.app?.secretSecret,

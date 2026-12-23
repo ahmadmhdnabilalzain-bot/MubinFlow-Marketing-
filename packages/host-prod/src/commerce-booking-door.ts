@@ -2,7 +2,10 @@
 import type { ProdHost } from "./build";
 import { randomUUID } from "node:crypto";
 import { storedBookings, when } from "@payroll/marketing-site-booking";
-import { bookingOf, originOf, said, tellBooking } from "./commerce-booking";
+import { cancelOrAsk } from "./calendar-sync";
+import {
+  bookingOf, linksOf, originOf, said, tellBooking,
+} from "./commerce-booking";
 import { bookingsFull, contactOk, plainWords } from "./commerce-guard";
 import { esc } from "@payroll/marketing-site-shop";
 import {
@@ -35,12 +38,16 @@ export async function bookPage(h: ProdHost, c: Ctx, client: string,
   }
   const r = await svc.book({ start: Number(form.start), name, contact,
     lang: c.lang });
-  if (!r.ok) return note(c, title, refusedKey(r.code), at, 409);
+  // a silent calendar holds the booking; it is never refused for that
+  if (!r.ok && r.code !== "hold") {
+    return note(c, title, refusedKey(r.code), at, 409);
+  }
   const key = randomUUID();
   const held = { ...r.booking, confirmKey: key, from,
     madeAt: h.time.ms() };
   await storedBookings(h.ports.store, client).swap(held, r.booking);
-  await tellBooking(h, client, "confirmed", held, r.links,
+  await tellBooking(h, client, r.ok ? "confirmed" : "held", held,
+    linksOf(h, client, held),
     `${originOf(h)}/site/${client}/confirm/booking/${held.id}/${key}`);
   return doneNote(c, title, `${when(held, c.lang)}\n${
     say(c, "confirmNote")}`, true);
@@ -63,6 +70,7 @@ Promise<Response> {
     return doneNote(c, title, say(c, "site-booking.cancelledSubject"),
       false);
   }
+  if (b.cancelAsked) return note(c, title, "cancelWaiting", c.base);
   if (b.start <= h.time.ms()) {
     return note(c, title, "passed", `${c.base}/book`, 409);
   }
@@ -70,10 +78,18 @@ Promise<Response> {
     return act === "cancel" ? cancelPage(c, at, b)
       : slotsPage(c, s, at, await freeOf(h, client, s), true);
   }
-  const r = act === "cancel"
-    ? await said(h, client, await svc.cancel(token), "cancelled")
-    : await said(h, client, await svc.change(token, Number(form.start)),
-      "changed");
-  return r.ok ? doneNote(c, title, r.message.body, act !== "cancel")
+  if (act === "cancel") {
+    const done = await cancelOrAsk(h, client, svc, token);
+    if (done === "asked") return note(c, title, "cancelWaiting", c.base);
+    return done === "cancelled"
+      ? doneNote(c, title, say(c, "site-booking.cancelledSubject"), false)
+      : note(c, title, refusedKey(done), at, 409);
+  }
+  const r = await said(h, client,
+    await svc.change(token, Number(form.start)), "changed");
+  if (!r.ok && r.code === "hold") {
+    return note(c, title, "notMoved", at, 503);
+  }
+  return r.ok ? doneNote(c, title, r.message.body, true)
     : note(c, title, refusedKey(r.code), at, 409);
 }

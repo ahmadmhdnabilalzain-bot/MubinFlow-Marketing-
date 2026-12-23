@@ -12,3 +12,9 @@ export { recordedCalendar } from "./recorded";
 export {
   OFFSET_MS, clock, dayStart, parseIso, parts, toIso,
 } from "./uaetime";
+export * from "./calendar/http";
+export { googleCalendar } from "./calendar/google";
+export { outlookCalendar } from "./calendar/outlook";
+export { allCalendars, calendarsIn } from "./calendar/all";
+export type { Linked, Provider } from "./calendar/all";
+export * from "./calendar/oauth";

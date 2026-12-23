@@ -43,8 +43,9 @@ async function route(h: ProdHost, deps: CommerceDeps, c: Ctx,
     const at = `${c.base}/${path.join("/")}`;
     if (!form) return confirmPage(c, at);
     const ok = await confirmByLink(h, client, b, d, path[3]);
-    return note(c, say(c, "confirmAsk"), ok ? "confirmedThanks"
-      : "closedPage", c.base, ok ? 200 : 404);
+    return note(c, say(c, "confirmAsk"), !ok ? "closedPage"
+      : ok === "waiting" ? "confirmWaiting" : "confirmedThanks",
+    c.base, ok ? 200 : 404);
   }
   if (!s.shop || a !== "shop") return null;
   if (!b && !form) {
