@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "all",
    "words": [
-    "session, never a pushed file (public repository). ⏎ held ",
-    "piece must not stop the others), service (approved pieces ",
-    "becoming"
+    "(one held video must not fail the month), infra, sites, ",
+    "site-a, rules, ⏎ suite. Reports are the last message of ",
+    "each session, never a file."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26307,6 +26307,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/field-library/tests/audit-finish-match.test.ts",
     "packages/field-library/tests/review-match.test.ts"
    ]
   },
@@ -31602,11 +31603,9 @@
     "* its own, at attempt one, so 4k's attempts never count it ",
     "and the ⏎ * attempt number never reaches the third. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/t9-review.test.ts"
    ]
   },
   {
@@ -35379,6 +35378,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/scene-events/src/wire.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A block taller than the screen can never show that ",
+    "share of itself,"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/scene-events/tests/audit-keyboard.test.ts"
    ]
   },
   {
