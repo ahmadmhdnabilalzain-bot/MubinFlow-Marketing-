@@ -68,8 +68,10 @@ describe("the real order's timeline on the client's home", () => {
   it("shows its recorded steps, newest first, with nothing internal",
     async () => {
       const { steps, text, next } = await home("en", 1100);
-      // this order has no sign-up, so no payment is asked of it
-      expect(next).toBe("website-concept");
+      // this order has no sign-up, so no payment is asked of it; which
+      // step is next moves as our own order does
+      expect(next).toMatch(/^[a-z-]+$/);
+      expect(next).not.toBe("payment");
       if (SHOTS) {
         writeFileSync(path.join(SHOTS, "render.txt"), `${text}\n`);
       }

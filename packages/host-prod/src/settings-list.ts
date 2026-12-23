@@ -22,7 +22,8 @@ const ALWAYS = rows("always", [
 const PRODUCTION = rows("production", [
   ["MARKETING_SECRETS_KEY", "master key that seals clients' tokens",
     "tokens stay in one process and are lost at a restart"],
-  ["MARKETING_ORDERS_DIR", "folder of the order files (absolute path)",
+  ["MARKETING_ORDERS_DIR", "folder of the order files (absolute path); "
+    + "with staging on, the web app needs it too",
     "no website order moves; no reminder or close runs"],
   ["MF_JOBS_ROOT", "folder of the jobs, where model calls are metered",
     "no website maker or model door is connected"],
@@ -110,7 +111,8 @@ const HOST = rows("optional", [
   ["MARKETING_SITE_MAIL_SENDING",
     "`on`: the owner lets live contact forms send",
     "a site with a form does not go live"],
-  ["SITE_FORM_INBOX", "mailbox of a built site's contact form",
+  ["SITE_FORM_INBOX", "mailbox of a built site's contact form; with "
+    + "staging on, the web app needs it as the runner has it",
     "a site with a form does not go live"],
   ["MARKETING_SITE_CHROMIUM", "Chromium of the site checks",
     "Playwright's own"],

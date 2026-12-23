@@ -3,7 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync }
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { gatedFetch, readUsage } from "../../../tools/lib/usage.mjs";
+import { capRefusal, gatedFetch, readUsage }
+  from "../../../tools/lib/usage.mjs";
 import { createRunner } from "../src";
 import { ALL_SERVICES, ROOT, TASK, clock, fakeHost, scripted }
   from "./kit";
@@ -54,12 +55,21 @@ describe("a step's paid call and the usage gateway", () => {
     expect(readFileSync(path.join(dir, "usage.jsonl"), "utf8"))
       .toContain(JOB);
   });
-  it("is refused over the cap of the job's folder", async () => {
+  it("is stopped by no money figure on a client's order", async () => {
     writeFileSync(path.join(dir, "order-file", "cap.json"),
       JSON.stringify({ capUsd: 0.0000001 }));
     await run();
-    expect(sent).toBe(0);
-    expect(readUsage(dir)).toEqual([]);
+    expect(sent).toBe(1);
+    expect(readUsage(dir)).toHaveLength(1);
+  });
+  it("keeps the ceiling of our own run that names no order", () => {
+    const own = path.join(jobs, "internal", "INT-proof", "order-file");
+    mkdirSync(own, { recursive: true });
+    writeFileSync(path.join(own, "cap.json"),
+      JSON.stringify({ capUsd: 0.01 }));
+    expect(capRefusal({ job: "INT-proof", step: "access-checklist",
+      role: "client-onboarding", service: "website", root: jobs },
+    "elevenlabs", 1)).toMatch(/the cap is USD/);
   });
   it("is refused when the task names no job", async () => {
     await run({ ...TASK } as never);

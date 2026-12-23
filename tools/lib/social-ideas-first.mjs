@@ -97,7 +97,9 @@ async function choice(ask, n) {
   return { pick: 0, why: 'no readable choice was given' };
 }
 
-const toldOf = ({ request, passed, taken, opening, p }) => [
+const toldOf = ({ request, passed, taken, opening, p, direction }) => [
+  direction && `The campaign the client chose is binding: "${direction}". `
+    + 'Every idea is made inside it, never another campaign.',
   request && `The client said of the last one: ${JSON.stringify(request)}. `
     + 'Obey it.',
   passed && `Passed over, never come back to it: ${passed}`,
@@ -119,7 +121,8 @@ export const ideaChooser = (ask, { config } = {}) => async (
     model: loopModels(config ?? loopConfig()).draft, files: [],
     step: 'review' })).text);
   const task = `${IDEA}\n\n${OFFER}\nThe piece is a ${kind
-    ?? 'social post'}.\n${toldOf({ request, passed, taken, opening, p })}\n`
+    ?? 'social post'}.\n${toldOf({ request, passed, taken, opening, p,
+      direction: brief.campaignDirection })}\n`
     + `<brief>${JSON.stringify(brief)}</brief>`;
   const set = { opening, used, wanted, things, asked: request,
     passed: passed ? [passed] : [] };

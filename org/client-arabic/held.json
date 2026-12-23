@@ -617,13 +617,13 @@
    ],
    "waiting-us": [
     "Your order is waiting on our side, so work on this step is ",
-    "not under way yet. Our team is on it and you do not need to ",
-    "do anything. We will tell you when work starts."
+    "not under way yet. We are working on it and you do not need ",
+    "to do anything. We will tell you when work starts."
    ],
    "looking-into-it": [
-    "Something on our side is holding your work. Our team is on it ",
-    "and you do not need to do anything. We will tell you when it ",
-    "carries on."
+    "Something on our side is holding your work. We are working on ",
+    "it and you do not need to do anything. We will tell you when ",
+    "it carries on."
    ]
   },
   "delay": {
@@ -1234,7 +1234,7 @@
     "We are on it: this step is waiting on our side"
    ],
    "held-note": [
-    "Work on this step is not under way yet. Our team is on it, ",
+    "Work on this step is not under way yet. We are working on it, ",
     "and you do not need to do anything."
    ]
   },

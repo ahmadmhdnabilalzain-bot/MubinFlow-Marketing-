@@ -12,6 +12,8 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { logoFiles } from './brand-source.mjs';
+import { MODELS } from './people-door.mjs';
+import { FIRST_MODEL } from './picture-models.mjs';
 import { screenFolders } from './preview-screens.mjs';
 
 export const ENDPOINT = 'google/nano-banana-3/edit';
@@ -177,9 +179,10 @@ export async function makeImage(i, d = {}) {
     r.bytes));
   const bad = uploads.find((u) => u.ok === false);
   if (bad) throw new Error(`reference refused: ${bad.message}`);
-  const op = m.planFalEndpoint(ENDPOINT, { prompt: i.prompt,
-    aspect_ratio: RATIO, resolution: SIZE, num_images: 1,
-    output_format: 'png' }, { check: await noteCheck(d), uploads,
+  const maker = MODELS[i.model ?? FIRST_MODEL];
+  const op = m.planFalEndpoint(maker.edit, { prompt: i.prompt,
+    aspect_ratio: RATIO, ...maker.body(SIZE), output_format: 'png' }, {
+    check: await noteCheck(d), uploads,
     facts: { inputPictures: i.refs.length } });
   if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
   const seen = { refusal: null };

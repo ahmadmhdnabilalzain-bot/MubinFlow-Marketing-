@@ -53,7 +53,7 @@ describe("a client's walk with no scope stored", () => {
     const team = await alerts(h, "work-stopped");
     expect(team).toHaveLength(1);
     expect(team[0]!.message).toContain("no scope is stored");
-    expect((await told(h)).filter((m) => /our team is on it/i.test(m)))
+    expect((await told(h)).filter((m) => /we are working on it/i.test(m)))
       .toHaveLength(1);
     await h.close();
   });

@@ -3,6 +3,7 @@
 // signed-in person's session, so every rule the services hold holds
 // here; the answer comes back as a note in the address, in the
 // service's own words.
+import { periodOf } from "../../lib/period";
 import { withoutBase } from "../../lib/base-path";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
@@ -130,22 +131,15 @@ export async function saveContent(f: FormData) {
 const money = (v: string) => /^\d+$/.test(v) ? `${v}.00`
   : /^\d+\.\d$/.test(v) ? `${v}0` : v;
 
-/** The period the budget form states: its start and its days, thirty
- * when no number is given; a number too long is refused by the door,
- * never changed. Nothing where the form shows a period already fixed. */
-function periodOf(f: FormData) {
-  if (!f.has("days")) return {};
-  const start = text(f, "start"), days = Number(text(f, "days"));
-  return { ...(/^\d{4}-\d{2}-\d{2}$/.test(start) ? { start } : {}),
-    days: Number.isInteger(days) && days >= 1 ? days : 30 };
-}
-
 /** Step 5: the two sums for the plan's period; each may be left empty. */
 export async function saveBudgets(f: FormData) {
   const { s, base } = await seatOf();
   const c = money(text(f, "content")), b = money(text(f, "boost"));
-  back("/client/setup?step=budgets", await s.setup.saveBudgets({ ...base,
-    ...periodOf(f),
+  const to = "/client/setup?step=budgets";
+  const period = periodOf(f);
+  if (!period) back(to, { ok: false, code: "bad-days" });
+  back(to, await s.setup.saveBudgets({ ...base,
+    ...period,
     ...(c ? { contentCreating: c } : {}),
     ...(b ? { boostingAndOthers: b } : {}) }));
 }

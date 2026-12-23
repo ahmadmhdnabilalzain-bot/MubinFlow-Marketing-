@@ -58,6 +58,7 @@
     "action-closed": "This is already closed.",
     "not-asked": "We are not waiting on you for this.",
     "wrong-person": "This is for someone else on your team.",
+    "bad-days": "Write the number of days: a whole number, at least 1.",
     "bad-input": "Something is missing or not right. Please check it.",
     "invalid-input": "Something is missing or not right. Please check it.",
     "card-number-refused": "No card number here. Pay on our secure page.",

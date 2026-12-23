@@ -12,7 +12,7 @@ import { MATCH } from './build-match-key.mjs';
 import { tileBrief } from './site-build/blocks/shots.mjs';
 import { wantedTiles } from './tile-pictures.mjs';
 import { conceptOf } from './concept-of.mjs';
-import { FIRST_MODEL } from './picture-models.mjs';
+import { FIRST_MODEL, PICTURE_MODELS } from './picture-models.mjs';
 import { remakeRefs, remakeTask } from './picture-remake.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -71,9 +71,11 @@ const SYSTEM = 'You write one image prompt for a picture model. Answer '
  * stand-ins replace the real seams). */
 function pictureMaker(step, deps) {
   return async (ctx) => {
-    // another model is used only where one is joined: nothing is paid
-    if (ctx.model && ctx.model !== FIRST_MODEL
-      && !deps.pictureModels?.includes(ctx.model)) {
+    // a stand-in picture seam renders the first model only, unless the
+    // caller names what else it takes: nothing is paid for the rest
+    const joined = deps.pictureModels
+      ?? (deps.image ? [FIRST_MODEL] : PICTURE_MODELS);
+    if (ctx.model && !joined.includes(ctx.model)) {
       return { ok: false, code: 'not-connected',
         message: `${step}: no picture seam for ${ctx.model}` };
     }
