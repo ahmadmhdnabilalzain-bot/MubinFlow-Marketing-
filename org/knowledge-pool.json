@@ -616,24 +616,24 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14716667
+   "files": 2768,
+   "bytes": 14735256
   },
   "logo-and-identity/studies": {
-   "files": 2260,
-   "bytes": 11280315
+   "files": 2262,
+   "bytes": 11298904
   },
   "social-content/studies": {
-   "files": 2528,
-   "bytes": 12943652
+   "files": 2530,
+   "bytes": 12962241
   },
   "social-campaigns/studies": {
-   "files": 2697,
-   "bytes": 13883226
+   "files": 2699,
+   "bytes": 13901815
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11305128
+   "bytes": 11305766
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1608,
-   "bytes": 10553751
+   "bytes": 10554389
   },
   "seo-geo/craft": {
    "files": 956,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152604
+   "bytes": 11153242
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10189564
+   "bytes": 10190324
   },
   "website/order-steps": {
    "files": 61,
@@ -689,7 +689,7 @@
   },
   "seo-geo/studies": {
    "files": 835,
-   "bytes": 4601003
+   "bytes": 4601125
   },
   "social-content/rules": {
    "files": 33,
@@ -2425,6 +2425,20 @@
       "aca946d21e47089c",
       "studies",
       3118
+     ],
+     "video-happy-wan-road.md": [
+      "Happy Wan: fields, defaults and limits on the r...",
+      "Read 2026-12-23 from fal's five endpoint pages...",
+      "fc7155aff301964e",
+      "studies",
+      3094
+     ],
+     "video-happy-wan.md": [
+      "Happy Wan: how to write for it",
+      "Read 2026-12-23 from the maker's own pages (Ali...",
+      "1dee097d93bb8e82",
+      "studies",
+      15373
      ],
      "video-index.md": [
       "Maker facts for the thin video models (KT1)",
@@ -26345,10 +26359,10 @@
      ],
      "recipe-happy-wan.md": [
       "Recipe: Happy Wan",
-      "Verified: 2026-12-10",
-      "b928b899ef23ef5d",
+      "Verified: 2026-12-23",
+      "a8e8073e0db0ba95",
       "craft",
-      6441
+      6561
      ],
      "recipes-cars-fashion.md": [
       "Recipes: cars and fashion",
@@ -32630,10 +32644,10 @@
     ],
     "choosing-models.md": [
      "Choosing a model and a mode",
-     "Verified: 2026-12-14",
-     "3410950bf222a2b9",
+     "Verified: 2026-12-23",
+     "8acd553ae6a4b7b1",
      "craft",
-     6012
+     6476
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -32785,9 +32799,9 @@
     "video-from-image.md": [
      "Video from a still, or between frames",
      "Verified: 2026-12-20",
-     "0897692ebe92f62a",
+     "75737c6c76698295",
      "studies",
-     8032
+     8154
     ],
     "video-from-text.md": [
      "Requests for video from text",
@@ -33006,9 +33020,9 @@
     "craft-plates-by-model.md": [
      "Plates and elements by model",
      "Read when writing the picture request or film c...",
-     "9d9dac8c340282d0",
+     "3ccd3dd8e495100b",
      "craft",
-     7651
+     7705
     ],
     "depth-and-richness.md": [
      "Depth and richness in a drawn piece",

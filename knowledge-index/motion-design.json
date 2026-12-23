@@ -173,18 +173,18 @@
   ]},
   {"file":
    "craft-plates-by-model.md",
-   "hash":"323f39c595",
+   "hash":"2a55e4b560",
    "tags":[
-   "plate","muse","patterns","banana","nano","word","frame","happy"
+   "plate","muse","patterns","banana","happy","nano","word","frame"
   ],"sections":[
    [1,1,"Plates and elements by model"],
-   [26,2,"What each model is asked for"],
-   [46,2,"Nano Banana 3: still plates and elements"],
-   [98,2,"Muse Video 2.0: plates that move"],
-   [134,2,"Happy Wan: plates that move, with one fault to respect"],
-   [157,2,"Chaining and reference"],
-   [168,2,"UAE examples"],
-   [181,2,"Checks on a plate before it goes in"]
+   [27,2,"What each model is asked for"],
+   [47,2,"Nano Banana 3: still plates and elements"],
+   [99,2,"Muse Video 2.0: plates that move"],
+   [135,2,"Happy Wan: plates that move, with one fault to respect"],
+   [158,2,"Chaining and reference"],
+   [169,2,"UAE examples"],
+   [182,2,"Checks on a plate before it goes in"]
   ]},
   {"file":
    "depth-and-richness.md",

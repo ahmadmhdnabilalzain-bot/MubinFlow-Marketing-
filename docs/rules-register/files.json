@@ -83791,12 +83791,12 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 5,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
-    "models are in ⏎ - Clip that must follow reference images, ",
-    "video or audio: Muse Video"
+    "models are in ⏎ take when one cast and world must hold ",
+    "through it; make separate"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84110,7 +84110,7 @@
   },
   {
    "id": "skills/media-generation/video-from-image.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "start image; never recut a still to another ratio. ⏎ - One ",

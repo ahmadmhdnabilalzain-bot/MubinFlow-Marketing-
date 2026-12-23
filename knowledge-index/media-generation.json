@@ -138,18 +138,18 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"7da16d7062",
+   "hash":"e2444b0e1f",
    "tags":[
-   "model","video","still","route","shot","happy","real","step"
+   "model","video","shot","take","happy","still","muse","real"
   ],"sections":[
    [1,1,"Choosing a model and a mode"],
-   [11,2,"Step 1: choose the route, not the model"],
-   [27,2,"Step 2: choose by shot type"],
-   [49,2,"Step 3: what each family does badly"],
-   [78,2,"Step 4: mode inside a model"],
-   [97,2,"Decision rule when two models fit"],
-   [103,2,"Failure modes"],
-   [110,2,"Choosing"]
+   [12,2,"Step 1: choose the route, not the model"],
+   [28,2,"Step 2: choose by shot type"],
+   [55,2,"Step 3: what each family does badly"],
+   [84,2,"Step 4: mode inside a model"],
+   [105,2,"Decision rule when two models fit"],
+   [111,2,"Failure modes"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "fallbacks.md",
@@ -541,7 +541,7 @@
   ]},
   {"file":
    "video-from-image.md",
-   "hash":"f9a609308b",
+   "hash":"87e665bbb3",
    "tags":[
    "still","clip","moves","shot","camera","frame","frames","step"
   ],"sections":[
@@ -552,10 +552,10 @@
    [63,2,"Loops"],
    [78,2,"Edit and extend"],
    [88,2,"Sequences longer than one shot (the 15-second case)"],
-   [108,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
-   [140,2,"People and movement"],
-   [150,2,"Failure modes"],
-   [157,2,"Choosing"]
+   [109,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
+   [141,2,"People and movement"],
+   [151,2,"Failure modes"],
+   [158,2,"Choosing"]
   ]},
   {"file":
    "video-from-text.md",

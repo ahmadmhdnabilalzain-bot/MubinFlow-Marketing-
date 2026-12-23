@@ -1381,8 +1381,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "org/craft-handover.json"
+   "tools/lib/guide-coverage.mjs",
+   "tools/guide-coverage.test.mjs"
   ],
-  "why": "maker pages are handed over in part; no record of each page exists"
+  "why": "Happy Wan is covered and checked; four models are still pending"
  }
 ]

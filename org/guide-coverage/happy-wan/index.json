@@ -1,0 +1,31 @@
+{
+ "model": "happy_wan",
+ "name": "Happy Wan",
+ "match": "happy.?wan",
+ "bases": {
+  "ms": "https://www.alibabacloud.com/help/en/model-studio/",
+  "fal": "https://fal.ai/models/"
+ },
+ "index": "ms:llms.txt",
+ "guide": [
+  "docs/benchmarks/makers/video-happy-wan.md",
+  "docs/benchmarks/makers/video-happy-wan-road.md"
+ ],
+ "listed": [
+  "fal:alibaba/happy-wan/edit-video/llms.txt",
+  "fal:alibaba/happy-wan/extend-video/llms.txt",
+  "fal:alibaba/happy-wan/image-to-video/llms.txt",
+  "fal:alibaba/happy-wan/reference-to-video/llms.txt",
+  "fal:alibaba/happy-wan/text-to-video/llms.txt",
+  "ms:cli/video.md",
+  "ms:happywan-api-reference.md",
+  "ms:happywan-guide.md",
+  "ms:happywan-prime-us.md",
+  "ms:happywan-prime.md",
+  "ms:happywan-video-generation-api-reference.md",
+  "ms:happywan-video-generation-prompt-guide.md",
+  "ms:happywan.md",
+  "ms:newly-released-models.md",
+  "ms:video-generate-edit-model.md"
+ ]
+}
