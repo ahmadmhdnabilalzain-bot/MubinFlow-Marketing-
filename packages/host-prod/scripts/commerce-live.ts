@@ -6,11 +6,13 @@ import {
   createBooking, recordedCalendar, storedBookings,
 } from "@payroll/marketing-site-booking";
 import { recordedDoor } from "@payroll/marketing-site-shop";
+import { clientLine } from "../../../org/client-arabic/lines";
 import {
   buildHost, commerceDoor, commerceSweep, ownerLists, parseConfig,
   saveSettings,
 } from "../src";
 
+const ar = (k: string) => clientLine(`commerce.${k}`).ar;
 const url = process.env.MARKETING_PG_URL!;
 const CLIENT = "demo-bakery";
 let clock = Date.parse("2026-12-06T13:00:00+04:00");
@@ -31,11 +33,11 @@ async function server() {
 const open = Object.fromEntries(["1", "2", "3", "4"].map((d) =>
   [d, [{ from: "09:00", to: "17:00" }]]));
 const settings = (account?: string, stock = 1) => ({
-  booking: { service: { en: "Consultation", ar: "استشارة" }, open,
+  booking: { service: { en: "Consultation", ar: ar("bookTitle") }, open,
     closed: [], durationMin: 30, bufferMin: 0 },
   shop: { seller: "Demo Bakery", products: [{ id: "cake",
-    name: { en: "Cake", ar: "كعكة" }, priceFils: 5000, stock }],
-  delivery: { dubai: 1500 }, refund: { en: "7 days.", ar: "٧ أيام.",
+    name: { en: "Cake", ar: ar("shopTitle") }, priceFils: 5000, stock }],
+  delivery: { dubai: 1500 }, refund: { en: "7 days.", ar: ar("payDelivery"),
     windowDays: 7 }, ...(account ? { account } : {}) },
 });
 
