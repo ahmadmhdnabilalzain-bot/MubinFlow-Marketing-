@@ -7,14 +7,15 @@ import { fileURLToPath } from 'node:url';
 import { call, dropState, fetchFile, health, loadState, lock, outDir,
   saveState } from './lib/visit/client.mjs';
 import { end, laneName, pods, rent } from './lib/visit/rent.mjs';
-import { billed, charge } from './lib/visit/money.mjs';
+import { billed, charge, chargeEnd } from './lib/visit/money.mjs';
+import { settleGone } from './lib/visit/settle.mjs';
 import { keepCommand, store } from './lib/visit/keep-cli.mjs';
 
 export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   start [--replace]      rent a machine and wait until it draws (~4 min)
         [--card a,b]     ask for these cards only
   stop [--discard]       end it; refused while a recording is not fetched
-                         (also: 20 idle minutes, 4 hours at most)
+                         (also: 20 idle minutes; 3 h 45 min at most)
   status                 mode, address, recording, money left
   open <url>             go to a page
   look [--full]          a picture now (points below are on this picture)
@@ -54,13 +55,16 @@ export function parse(argv) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function start(lane, args, d = { rent, health, sleep,
-  terminate: end, clock: Date.now, link }) {
+  terminate: end, clock: Date.now, link, charge: chargeEnd }) {
+  let old = null;
+  try { old = loadState(lane); } catch { /* none */ }
   const token = randomBytes(32).toString('hex');
   const got = await d.rent({ lane, token, replace: Boolean(args.replace),
     ...(args.card ? { cards: args.card.split(',') } : {}),
     may: (pod) => mayReplace(lane, pod, args),
     idleMs: args.idle && Number(args.idle) * 60_000 });
   const state = { ...got, token };
+  if (old) await d.charge?.(old); // it was replaced
   saveState(lane, state);
   const end = d.clock() + 12 * 60_000;
   while (d.clock() < end) {
@@ -77,6 +81,7 @@ export async function start(lane, args, d = { rent, health, sleep,
 
 async function end_(lane, state, d, why) {
   await d.terminate(state.id);
+  await d.charge?.(state);
   dropState(lane);
   throw new Error(why);
 }
@@ -151,11 +156,13 @@ export async function main(argv) {
     const free = lock(lane);
     try {
       await settle(lane);
+      await settleGone().catch(() => {});
       return await start(lane, args);
     } finally { free(); }
   }
   if (cmd === 'stop') return stop(lane, undefined, args);
   if (cmd === 'keep' || cmd === 'kept') {
+    await settleGone().catch(() => {});
     const r = await keepCommand(cmd, rest, lane, args);
     if (r.failed?.length) process.exitCode = 1;
     return r;

@@ -38,6 +38,10 @@ export function charge(state, { billed: bill = null, now = Date.now() }) {
   usd, bill === null ? 'estimate' : 'reported');
 }
 
+/** A machine we ended or found gone: the bill if there is one. */
+export const chargeEnd = async (state) => charge(state,
+  { billed: await billed(state.id) });
+
 /** The volume's keep, once for each day it is used (USD 0.07 a GB a
  * month). A volume grown in the day replaces that day's line. */
 export function storage(gb, now = Date.now()) {

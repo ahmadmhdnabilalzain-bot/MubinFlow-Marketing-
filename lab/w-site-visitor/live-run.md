@@ -47,3 +47,17 @@ other two volumes were left as they were.
 
 The volume's keep is now charged once a day, and again only when the
 volume has grown that day (it was charged on every use of the store).
+
+## The third review's mends, live (lane proof4)
+
+| step | result |
+|---|---|
+| start (RTX 4090, the new boot script) | ready in 145 s |
+| `status` time left | 223 min: 225 from boot start, less the boot |
+| record 12 s, then off | 12 s written; copied to the store by itself |
+| `status` after | nothing unfetched, no copy waiting, no error |
+| `stop` | ended, USD 0.0496 logged (estimate) |
+| old machine that had ended itself | charged from the bill, USD 0.0789 |
+
+Tested on stand-ins only: a failed copy tried again, a part vanishing
+while space is counted, a lost rental answer, a second stop.
