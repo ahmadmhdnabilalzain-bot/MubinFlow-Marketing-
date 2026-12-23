@@ -212,8 +212,8 @@ function addMesh(p: Parsed, mesh: Json, m: M4, g: ReturnType<typeof gather>) {
       : readAccessor(p, pr.indices);
     const count = ix ? ix.length : pos.length / 3;
     if ((g.idx.length + count) / 3 > GLB_LIMITS.maxTriangles) {
-      throw new GlbRefused("the model has too many triangles; the limit is "
-        + `${GLB_LIMITS.maxTriangles}`);
+      throw new GlbRefused(`the model has ${(g.idx.length + count) / 3} `
+        + `triangles; the limit is ${GLB_LIMITS.maxTriangles}`);
     }
     for (let i = 0; i < count; i++) g.idx.push(base + (ix ? ix[i]! : i));
   }
