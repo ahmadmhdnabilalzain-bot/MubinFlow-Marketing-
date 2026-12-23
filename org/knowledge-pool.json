@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 315128
+   "files": 101,
+   "bytes": 346863
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 142,
+   "bytes": 404283
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 78,
+   "bytes": 237538
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 42,
+   "bytes": 135893
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 78,
+   "bytes": 237538
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 42,
+   "bytes": 135893
   }
  },
  "tree": {
@@ -42122,6 +42122,15 @@
        2558
       ]
      },
+     "sector-bars": {
+      "tech-ai-saas.md": [
+       "Sector bar: tech, AI and SaaS",
+       "The least a website in this sector must do. Dra...",
+       "55752916ffae34c3",
+       "taste",
+       3090
+      ]
+     },
      "social": {
       "apple-airpods-pro.md": [
        "Apple: AirPods Pro product page (UAE)",
@@ -42398,6 +42407,13 @@
        "taste",
        3074
       ],
+      "autopilot.md": [
+       "Autopilot",
+       "followers who copy them",
+       "0c977cd3e5ea1c50",
+       "taste",
+       4306
+      ],
       "breakpoint-club.md": [
        "Break Point tennis club",
        "play and to join",
@@ -42548,9 +42564,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "ac329e5fe540759f",
+       "cdebf934c553bd5c",
        "taste",
-       14766
+       15160
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42565,6 +42581,13 @@
        "92a50f0069b42291",
        "taste",
        3065
+      ],
+      "kriss-ai.md": [
+       "Kriss.ai",
+       "staff (the site prints \"$199 / month\" and a s...",
+       "300095067018f977",
+       "taste",
+       4821
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -42615,6 +42638,13 @@
        "taste",
        2982
       ],
+      "navigate.md": [
+       "Navigate",
+       "handshake failed, 525\")",
+       "329b13bdb896c521",
+       "taste",
+       2919
+      ],
       "nether.md": [
        "Nether Inc.",
        "planning, production, direction, consulting and...",
@@ -42635,6 +42665,13 @@
        "65d31a88607d73c3",
        "taste",
        2711
+      ],
+      "oryzo.md": [
+       "Oryzo AI",
+       "Awwwards Site of the Day 13 April 2026",
+       "bbba4ef07c639ae5",
+       "taste",
+       11676
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
@@ -42677,6 +42714,13 @@
        "421b5ce3b6570cc2",
        "taste",
        2688
+      ],
+      "terminal-industries.md": [
+       "Terminal Industries",
+       "manufacturers",
+       "193f6308c7398d95",
+       "taste",
+       4529
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",

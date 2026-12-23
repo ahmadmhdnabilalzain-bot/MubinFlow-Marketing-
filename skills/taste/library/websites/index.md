@@ -289,3 +289,5 @@ Tech, AI and SaaS:
 - [Terminal Industries](terminal-industries.md)
 - [Autopilot](autopilot.md)
 - [Navigate](navigate.md), site down, seen through the studio's film
+
+Sector bar guide: [tech, AI and SaaS](../sector-bars/tech-ai-saas.md).
