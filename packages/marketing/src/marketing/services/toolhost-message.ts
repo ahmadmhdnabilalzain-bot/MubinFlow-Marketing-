@@ -2,18 +2,22 @@
 // WhatsApp campaign of a signed plan. The release rules for sends are
 // asked first (a person releases a one-off send); consent is read
 // for every customer named and only those who gave it are written
-// to; a key makes the send act once. A send a person must release is
-// held, not stored: the product has no stored form for it yet.
+// to; a key makes the send act once. A send a person must release, or
+// one the flagger holds, waits in the release queue.
 import {
-  MARKETING_ACTION_CLASSES, type MarketingMessageSendInput,
+  MARKETING_ACTION_CLASSES, type MarketingAction,
+  type MarketingMessageSendInput,
 } from "@payroll/contract";
 import {
   marketingAsksPerson, marketingCarriesArabic,
 } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
-import { marketingKeyedId } from "./common";
 import { marketingReadView } from "./orchestrator-facts";
 import { marketingAuditMove } from "./toolhost-moves";
+import {
+  marketingHoldSend, marketingSendClass, marketingSendDone,
+  marketingSendOf, marketingSendReleased, type MarketingSend,
+} from "./toolhost-message-held";
 import { judge } from "./toolhost-release";
 import { PARTS_NOTICE, partsDoor, signedDoc } from "./toolhost-parts-gate";
 import { marketingMessagesOff } from "./toolhost-parts-types";
@@ -22,6 +26,7 @@ import {
 } from "./toolhost-types";
 
 type Input = MarketingMessageSendInput;
+type Waits = { person: string; why: string };
 const KIND = { email: "marketing-email",
   whatsapp: "marketing-messages" } as const;
 
@@ -39,12 +44,17 @@ async function consented(env: MarketingToolEnv, i: Input) {
   return { yes, no };
 }
 
-async function decide(env: MarketingToolEnv, i: Input) {
+/** What the release rules say: null lets it go alone, `waits` asks a
+ * person, `refused` is the answer. */
+async function decide(env: MarketingToolEnv, i: Input): Promise<
+  { refused: MarketingToolAnswer } | { waits: Waits } | null> {
   const v = await marketingReadView(env.ports, env.ports.store,
     env.run.client, env.run.task.period);
-  if (!v.ok) return marketingToolNo("facts-unreadable", v.message);
-  const action = i.flow ? "send-in-approved-flow" : "send-one-off-campaign";
-  const built = { type: "report", ref: "-", hash: "-", arabic:
+  if (!v.ok) {
+    return { refused: marketingToolNo("facts-unreadable", v.message) };
+  }
+  const action = marketingSendClass(i);
+  const built = { type: "send", ref: "-", hash: "-", arabic:
     marketingCarriesArabic(i.body), item: { type: "campaign",
       id: `${i.campaign.artifact}-${i.campaign.version}` } } as never;
   const d = await judge(env, env.ports.store, v.view, { client: i.client,
@@ -53,10 +63,10 @@ async function decide(env: MarketingToolEnv, i: Input) {
   if (d.ok) return null;
   const c = MARKETING_ACTION_CLASSES.find((x) => x.id === action);
   return marketingAsksPerson(d.code)
-    ? marketingOk({ output: { sent: false, state: "held",
-      waitsFor: "a-person", person: c?.person ?? "client",
-      why: `${d.code}: ${d.message}`, notice: PARTS_NOTICE } })
-    : marketingToolNo("action-refused", `${d.code}: ${d.message}`);
+    ? { waits: { person: c?.person ?? "client",
+      why: `${d.code}: ${d.message}` } }
+    : { refused: marketingToolNo("action-refused",
+      `${d.code}: ${d.message}`) };
 }
 
 /** `message_send`. */
@@ -71,8 +81,29 @@ export async function marketingToolMessage(env: MarketingToolEnv,
     return marketingToolNo("plan-refused", `the signed plan has no `
       + `${i.channel} campaign`);
   }
-  const held = await decide(env, i);
-  if (held) return held;
+  const ruled = await decide(env, i);
+  if (ruled && "refused" in ruled) return ruled.refused;
+  return gated(env, i, ruled?.waits);
+}
+
+/** The kept send's own state, then the flags, then the holding. */
+async function gated(env: MarketingToolEnv, i: Input,
+  waits: Waits | undefined): Promise<MarketingToolAnswer> {
+  const s = marketingSendOf(i);
+  const had = await env.ports.store.get(i.client, "action", s.id);
+  const kept = had.ok ? had.record : undefined;
+  if (kept?.state === "done") return already(kept);
+  if (kept?.state === "refused") {
+    return marketingOk({ output: { sent: false, state: "refused",
+      action: s.id, why: "a person said no to this send",
+      notice: PARTS_NOTICE } });
+  }
+  const flags = await flagged(env, i, s.id);
+  const released = kept !== undefined
+    && await marketingSendReleased(env, kept);
+  if (flags === undefined || (!released && (waits || flags.length > 0))) {
+    return held(env, i, s, waits, flags);
+  }
   const who = await consented(env, i);
   if (who === null) {
     return marketingToolNo("not-connected", "people's consent cannot "
@@ -82,33 +113,43 @@ export async function marketingToolMessage(env: MarketingToolEnv,
     return marketingToolNo("no-consent", "no one named has given consent "
       + `(${who.no.none} without, ${who.no.withdrawn} withdrawn)`);
   }
-  const flagged = await flags(env, i);
-  return flagged ?? send(env, i, who.yes, who.no);
+  return send(env, i, who.yes, who.no, kept ? s.id : undefined);
 }
 
-/** The same flagger as a release: a flag, or flags that cannot be read,
- * holds the send for a person. */
-async function flags(env: MarketingToolEnv, i: Input):
-  Promise<MarketingToolAnswer | null> {
-  const subject = marketingKeyedId("send", i.client, i.key);
+/** A send that already went, as its record says. */
+function already(a: MarketingAction): MarketingToolAnswer {
+  const sent = (a.answerData as { sent?: number } | null)?.sent ?? 0;
+  return marketingOk({ output: { sent: true, count: sent, replayed: true,
+    action: a.id, notice: PARTS_NOTICE } });
+}
+
+/** The same flagger as a release, under the send's own id; undefined
+ * when the flags cannot be read, and then the operator is told. */
+async function flagged(env: MarketingToolEnv, i: Input, subject: string) {
   const f = await env.flagger.flagSend({ client: i.client, subject,
     agent: env.run.agent });
-  const found = f.ok && "flags" in f ? f.flags.map((x) => x.id as string)
-    : undefined;
-  if (found && found.length === 0) return null;
-  if (!found) {
-    await env.ports.notify.put(i.client, { to: { kind: "operator" },
-      kind: "operator-advice", refersTo: [subject],
-      idempotencyKey: `unflagged-${subject}` });
-  }
+  if (f.ok && "flags" in f) return f.flags.map((x) => x.id as string);
+  await env.ports.notify.put(i.client, { to: { kind: "operator" },
+    kind: "operator-advice", refersTo: [subject],
+    idempotencyKey: `unflagged-${subject}` });
+  return undefined;
+}
+
+async function held(env: MarketingToolEnv, i: Input, s: MarketingSend,
+  waits: Waits | undefined, flags: string[] | undefined):
+  Promise<MarketingToolAnswer> {
+  const kept = await marketingHoldSend(env, i, s);
+  if (!kept.ok) return marketingToolNo("store-failed", kept.message);
   return marketingOk({ output: { sent: false, state: "held",
-    waitsFor: "a-person", person: "client", flags: found ?? [],
-    why: found ? `flagged: ${found.join(", ")}`
-      : "the flags cannot be read", notice: PARTS_NOTICE } });
+    action: s.id, waitsFor: "a-person", person: waits?.person ?? "client",
+    flags: flags ?? [], why: flags === undefined
+      ? "the flags cannot be read" : waits?.why
+        ?? `flagged: ${flags.join(", ")}`, notice: PARTS_NOTICE } });
 }
 
 async function send(env: MarketingToolEnv, i: Input, to: string[],
-  no: { none: number; withdrawn: number }): Promise<MarketingToolAnswer> {
+  no: { none: number; withdrawn: number }, kept: string | undefined):
+  Promise<MarketingToolAnswer> {
   const part = env.opts.parts?.messages ?? marketingMessagesOff();
   let r;
   try {
@@ -130,6 +171,10 @@ async function send(env: MarketingToolEnv, i: Input, to: string[],
   const a = await marketingAuditMove(env.ports, i.client, env.run.agent,
     ["send", i.key]);
   if (!a.ok) return marketingToolNo("store-failed", a.message);
+  if (kept && !await marketingSendDone(env, i, kept, r.sent)) {
+    return marketingToolNo("store-failed", "it was sent and the record "
+      + "of it failed: send again with the same key to record it");
+  }
   return marketingOk({ output: { sent: true, count: r.sent,
     unknown: r.unknown, replayed: r.replayed, excluded: { noConsent:
       no.none, withdrawn: no.withdrawn }, notice: PARTS_NOTICE } });

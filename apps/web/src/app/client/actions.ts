@@ -246,6 +246,13 @@ export async function approvePiece(f: FormData) {
       hash: text(f, "hash") }] }));
 }
 
+/** No to a held message: it is not sent. */
+export async function declineSend(f: FormData) {
+  const { s, base } = await seatOf();
+  back(text(f, "to") || "/client/waiting", await s.queue.decline({
+    ...base, action: text(f, "action") }));
+}
+
 /** Ends a platform's link: the connector forgets the credential. */
 export async function disconnectPlatform(f: FormData) {
   const { seat } = await seatOf();

@@ -138,6 +138,13 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
   return Promise.all(out.results.flatMap((x) => {
     const a = list.find((y) => y.id === x.action) as MarketingAction;
     const ans = x.answer;
+    // held by something that no longer asks anyone: the operator's
+    if (ans.ok && a.state === "held" && a.allowedBy.by !== "person") {
+      return [marketingActionEntry(r, a, { person: "operator",
+        canAct: seat.kind === "operator", why: { code: "held",
+          message: "Held: release it or leave it.",
+          flags: g.facts.items.get(a.id)!.flags } })];
+    }
     if (ans.ok || !("persons" in ans) || !ans.persons) return [];
     const item = g.facts.items.get(a.id)!;
     return stillWaiting(a, item, g.facts, releases, ans.persons)

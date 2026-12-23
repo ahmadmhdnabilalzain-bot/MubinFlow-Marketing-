@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { boundedText } from "./marketing-bounds";
 import { MarketingCampaignCommon } from "./marketing-product-campaign";
 import {
   MarketingAdPlatformId,
@@ -103,6 +104,18 @@ export const MarketingActivatePayload = z.strictObject({
   total: Money,
 });
 
+/** An email or WhatsApp campaign as it would be sent: who is named,
+ * and what they would read. Consent is read when it goes, not here. */
+export const MarketingSendPayload = z.strictObject({
+  type: z.literal("send"),
+  channel: z.enum(["email", "whatsapp"]),
+  campaign: boundedText(1, 120, "id"),
+  audience: z.array(boundedText(1, 120, "id")).min(1),
+  subject: marketingData(300).optional(),
+  template: boundedText(1, 120, "id").optional(),
+  words: marketingData(10_000),
+});
+
 /** Set the spending limit of an ad account. */
 export const MarketingAccountLimitPayload = z.strictObject({
   type: z.literal("account-limit"),
@@ -123,6 +136,7 @@ export const MarketingPayloadBody = z.discriminatedUnion("type", [
   MarketingBoostPayload,
   MarketingActivatePayload,
   MarketingAccountLimitPayload,
+  MarketingSendPayload,
 ]);
 export type MarketingPayloadBody = z.infer<typeof MarketingPayloadBody>;
 

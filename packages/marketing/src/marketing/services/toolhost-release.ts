@@ -71,7 +71,7 @@ async function heldPlatforms(tx: MarketingStoreOps, client: string,
 
 /** What a held action waits for: the person its class names, where the
  * class has a person cell; else the basis the class itself allows. */
-function heldBasis(action: string): Basis {
+export function heldBasis(action: string): Basis {
   const c = MARKETING_ACTION_CLASSES.find((x) => x.id === action);
   const cells = [c?.level0, c?.level1, c?.level2] as string[];
   if (cells.includes("person")) {
