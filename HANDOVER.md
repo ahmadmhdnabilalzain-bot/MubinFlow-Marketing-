@@ -21,10 +21,11 @@ possible. State:
   start when one ends (send the queued session one message). Reports are
   the last message of each session, never a pushed file.
 - Carried on: brief docs/briefs/w-continue-23.md, on
-  `claude/w-cont-<unit>`: site and carousel (on the lead's machine),
-  motion and suite (cloud).
-- The p2 key frames are accepted with three mends. The p3 script page is
-  ready for the owner: lab/w-social-film/p3-script.pdf.
+  `claude/w-cont-<unit>`: site (on the lead's machine), suite (cloud).
+- REFUSED by the owner on 23 December, after the p3 script page and the
+  p2 key frames: "Its rejected. For me and the film also rejected". All
+  film work is stopped and the lead's yes to the p2 frames is withdrawn.
+  The carousel is paused until he says which pieces he meant and why.
 - Waiting for the owner: new dates for the older rules whose day passed
   on 22 December (the ledger-map test is red until then).
 - Staging still deploys the former branch.
