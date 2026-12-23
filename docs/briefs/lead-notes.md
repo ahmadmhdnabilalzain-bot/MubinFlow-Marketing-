@@ -519,5 +519,9 @@ two approval lines, lines listed by w-comments and w-positioning.
   winners, past contests and the concept cars' own pages, which are what
   the owner listed the site for. Primland went to a fresh worker, r24
   (session_013JoX2dcKx67EHgwNHTLBCd); its recordings are all in the store.
-- 30 of 53: Floema (r21, goes on with RSPCA) and Gucci Dive (r23, closed;
+- 31 of 53: Google Cloud healthcare (r14, films only), Floema (r21, goes on with RSPCA) and Gucci Dive (r23, closed;
   from two public films) match their recordings.
+- r15: ZettaJoule and ON Energy sent back. Their inner pages were told
+  from stills while the store holds a film of those pages nobody opened.
+  LESSON: before accepting, list the site's kept films and check that
+  the second look counts each one, not only the main walks.
