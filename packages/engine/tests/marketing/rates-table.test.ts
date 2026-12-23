@@ -22,6 +22,7 @@ describe("rate table", () => {
     expect(a).toMatchObject({ ok: true });
     const b = t.lookup({ platform: "tiktok", metric: "cpm",
       asOf: "2026-12-10" });
+    expect(b.ok).toBe(true);
     if (b.ok) expect(b.marked.startsWith("[assumption]")).toBe(true);
   });
   it("says not known and names no figure", () => {

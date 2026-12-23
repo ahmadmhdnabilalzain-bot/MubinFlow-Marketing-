@@ -28,7 +28,7 @@ export type Work = {
   finish?: (p: FinishPayload) => Promise<FinishJob>;
   /** The payment call-back, applied once; absent with no payments. */
   callback?: (body: string, signature: string) =>
-  Promise<{ ok: boolean; message?: string }>;
+  Promise<{ ok: boolean; code?: string; message?: string }>;
   /** LEDGER 4rp: takes a paid website order forward at once (the
    * worker's `orderNow`); absent, the kind ends as "not connected" and
    * the clock's tick takes the order on. */
@@ -130,7 +130,9 @@ export function kindHandlers(w: Work): Record<string, Handler> {
         result: { notConnected: "payments: no provider" } };
       const r = await w.callback(pay(u).body!, pay(u).signature!);
       return r.ok ? { ok: true, result: { applied: true } }
-        : { ok: false, retryable: false, cause: `pay: ${r.message}` };
+        // a provider not readable just now is asked again
+        : { ok: false, retryable: r.code === "not-connected",
+          cause: `pay: ${r.message}` };
     }),
   };
 }

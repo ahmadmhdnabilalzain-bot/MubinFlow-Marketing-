@@ -1708,6 +1708,9 @@ importers:
 
   packages/notify:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/engine':
         specifier: workspace:*
         version: link:../engine

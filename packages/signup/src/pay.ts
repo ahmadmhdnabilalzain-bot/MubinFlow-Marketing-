@@ -39,6 +39,10 @@ export interface PayPort {
   /** A hosted payment page for an amount. */
   create(i: CheckoutInput):
   Promise<R<{ session: string; url: string }, PayCode>>;
+  /** The pages paid since a moment, asked of the provider itself, so
+   * that a call-back that never came loses no payment. */
+  paidSince?(sinceMs: number):
+  Promise<R<{ events: PayEvent[] }, PayCode>>;
   /** Checks a call-back's signature, then reads it. `nowMs` lets the
    * adapter refuse a call-back that is too old. */
   verify(body: string, signature: string, nowMs: number):
