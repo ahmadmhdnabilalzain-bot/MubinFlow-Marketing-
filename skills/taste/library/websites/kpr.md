@@ -18,7 +18,9 @@
   rec-20261223-185258-check-16-001-desktop1080.mp4; return visit
   rec-20261223-205305-r9-001-desktop1080.mp4,
   rec-20261223-205956-r9-016-phone.mp4 and
-  rec-20261223-210232-r9-027-tablet.mp4
+  rec-20261223-210232-r9-027-tablet.mp4; last visit
+  rec-20261223-222620-r9-002-desktop.mp4 and
+  rec-20261223-222851-r9-008-phone.mp4
 
 Times are on desktop-walk.mp4. 0 to 2.3 s is the previous page leaving.
 
@@ -220,6 +222,13 @@ Media the floating files drift and move with the scroll.
   KEEP" slides in vertically at the left, and small windows arrive: a violet
   reactor view, a grey 3D model of the floating city that turns, a cloud
   sample and tiny data lines. Letting go puts the painting back.
+- Hold on the two factions painting (5 s, desktop): it darkens, "2
+  FACTIONS" stands vertically at the left, and small windows arrive: a
+  turning figure in a triangle frame, an amber prism, a flame picture, a
+  close-up of a glove. Letting go puts the painting back. The same 5 s on
+  the world painting changed nothing.
+- Spacebar on Protocol: seven taps, before the button was ever used,
+  changed nothing.
 - K.A.I mode on Protocol (the button held 6 s): the page turns black, the
   lines in the circle thicken and move, a scope runs down the left with "147
   WPM" and "K.A.I transmission", a "REC. ID #8472 approved" tag and "Scroll
@@ -274,6 +283,15 @@ top; mail, social links and a brand book at the foot. No price was seen.
 - The Keep, the factions and the world keep full-height art, each with a
   caption and "Tap & hold"; then KEEPERS with three tilted pictures, the
   closing question and a three-block black footer with the brand book.
+- "Tap & hold" on the Keep (6 s) works: the painting dims, "THE KEEP" runs
+  across the foot, and the reactor, tower scan, mining scan, terrain map and
+  air index windows arrive one after another, with a progress line on top.
+- Journal, Gallery and Media each open through the white loader with "Tap to
+  enable sound". Journal: a big title, a featured card, the four filters
+  stacked large, one column of cards. Gallery: a filter and shuffle bar, two
+  columns, grey tiles for about a second, two tabs fixed at the foot. Media:
+  file data at the top, film tiles that run off the right edge (a flaw), the
+  word MEDIA, an audio card, filters fixed at the foot.
 - A large white bracket mark wipes in over the sky words and stays for
   about 9 s in the first walk (37.5 to 46.9 s), covering letters.
 - Tablet 1024 x 1366: the site refuses the screen: "Error // Resolution not
@@ -359,23 +377,24 @@ Every kept recording, each opened whole at one picture a second or finer:
 - rec-20261223-210232-r9-027-tablet: 1 of 1 sheets
 - rec-20261223-185258-check-16-001-desktop1080: 8 of 8 sheets
 - rec-20261223-183818-study-j-041-desktop: 7 of 7 sheets
+- rec-20261223-222620-r9-002-desktop: 4 of 4 sheets
+- rec-20261223-222851-r9-008-phone: 2 of 2 sheets
 
 ## Where this stands
 
 Sheets opened of made: desktop walk 110 of 110, phone walk 15 of 15.
 The return visit recordings were cut at one picture a second and every
-sheet opened. Tried on that visit: sign-in panel, sound mark, hold on the
-Keep, K.A.I mode, the trailer, the footer pages, phone menu and full phone
-page, tablet, weight and load figures.
+sheet opened. A last 9-minute visit held the factions and world art, tapped
+the spacebar, held the Keep on a phone and scrolled Journal, Gallery and
+Media there. Tried on the earlier return visit: sign-in panel, sound mark,
+hold on the Keep, K.A.I mode, the trailer, the footer pages, phone menu and
+full phone page, tablet, weight and load figures.
 Sections 5 to 8, 10, 15 and 16 rest on the first walk; type sizes are
 estimates from stills.
 Unseen: anything behind an account (sign in and sign up were opened only,
 nothing typed): we make no account.
 Unseen: the Careers page: an outside link, not part of the site.
-Unseen: the hold on the Factions and World art, and "Tap & hold" on a
-phone: only the Keep and K.A.I holds were held on the one visit.
-Unseen: the spacebar as the way into K.A.I mode: the on-screen button was
-held instead, and the mode was already open when the key was pressed.
-Unseen: the journal, gallery and media pages on a phone: only home and the
-menu were walked at 390 wide.
+Unseen: "Tap & hold" on the factions and the world on a phone: only the
+Keep was held at phone size.
+Unseen: a held spacebar: the visit tool can only tap a key.
 Unseen: the sound as a listener hears it: recordings have no listener.
