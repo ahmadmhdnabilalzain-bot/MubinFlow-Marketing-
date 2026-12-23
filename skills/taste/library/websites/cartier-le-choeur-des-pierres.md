@@ -320,10 +320,17 @@ W-STUDY-CLOSE, lane r7, 2026-12-23; `studied` stays unset.
 
 | Recording | Sheets seen |
 |---|---|
-| Main walks | desktop 97 of 97 sheets, phone 20 of 20 sheets |
-| B and C (one a second) | 36 of 36 sheets |
-| Return: desktop, tablet, phone | 35 of 35, 6 of 6, 3 of 3 sheets |
-| Close-ups at 30 a second (menu, arrow) | 5 of 5 sheets |
+| First desktop walk (A) | 98 of 98 sheets |
+| First phone walk (P) | 20 of 20 sheets |
+| Second desktop, 170344-008 (B) | 24 of 24 sheets |
+| Third desktop, 185851-check-5-018 (C) | 12 of 12 sheets |
+| Return desktop, 220241-r7-049 (R) | 35 of 35 sheets |
+| Return tablet, 221704-r7-064 | 6 of 6 sheets |
+| Return phone, 221907-r7-068 | 3 of 3 sheets |
+| Close-ups at 30 a second (menu, arrow) | 7 of 7 sheets |
+
+Every kept recording is in the table, each opened whole. The three
+return takes are kept under the shorter name le-choeur-des-pierres.
 
 Tried on the return visit: the menu and its hover, the pages of Panthere
 Kentia, Tesselia, Olorra and Kinko to their feet, the down arrow, a tablet

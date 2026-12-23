@@ -384,12 +384,17 @@ and a fade, and put a buy button on every screen.
 
 W-STUDY-CLOSE, lane r7, 2026-12-23; `studied` stays unset.
 
-| Recording | Sheets seen of made |
+| Recording | Sheets seen |
 |---|---|
-| Main walks | desktop 154 of 154 sheets, phone 22 of 22 sheets |
-| Second desktop recording (one a second) | 34 of 34 sheets |
-| Return: desktop, phone, tablet | 32 of 32, 6 of 6, 6 of 6 sheets |
-| Close-ups at 30 a second (pill, card) | 3 of 3 sheets |
+| First desktop walk (A) | 155 of 155 sheets |
+| First phone walk | 22 of 22 sheets |
+| Second desktop, 171414-019 (B) | 34 of 34 sheets |
+| Return desktop, 213922-r7-001 | 32 of 32 sheets |
+| Return phone, 215531-r7-034 | 6 of 6 sheets |
+| Return tablet, 215939-r7-045 | 6 of 6 sheets |
+| Close-ups at 30 a second (pill, card) | 5 of 5 sheets |
+
+Every kept recording is in the table, each opened whole.
 
 Tried on the return visit: the down arrow, the Explore hover, a wait in the
 film room and "Watch the film", the listening line, "All pictures", a
