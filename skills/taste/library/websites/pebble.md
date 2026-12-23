@@ -8,8 +8,10 @@
   phone (520 x 1126 recorded), tablet (1024 x 1366). No sound drawn
 - Store: kept pebble: rec-20261223-172242 (desktop walk, 332 s),
   rec-20261223-172830 (tablet, 18 s), rec-20261223-153040 (earlier
-  desktop walk, 231 s), rec-20261223-153042 (phone, 30 s); stills listed
-  in pebble-frames.txt: f- chapters, p- page kinds, b- panels, n- phone
+  desktop walk, 231 s), rec-20261223-153042 (phone, 30 s), and the return
+  visit: rec-20261223-214406 (desktop, 332 s), -215032 (phone, 63 s),
+  -220315 (desktop, 242 s); stills listed in pebble-frames.txt: f-
+  chapters, p- page kinds, b- panels, n- phone
 - Sector: automotive and mobility
 
 ## 1. Page list
@@ -27,9 +29,13 @@
 | Build and order | choose and price the trailer |
 | Book a tour | a panel over any page |
 | Not found | a plain line and the footer |
+| Auto Dump, App | two further feature pages under the tab strip |
+| Contact | three contact cards and a form |
+| Login | picture left, email and password right |
+| Experience pages | book a tour, a regional tour page with a form |
 
-Seen: all of these except Power and Design; also not opened: the
-experience pages, team, news, careers, press, login.
+All of these were opened; news is the "Pebble Life" grid on Community,
+and "/careers" returns the not-found page.
 
 ## 2. Arrival
 
@@ -110,6 +116,10 @@ alternating left and right; then page extras.
 - Safety: "Confidence comes standard"; a cut-away render of the frame,
   crash and weather testing, towing, hitching.
 - Specs: a side index of five sections beside white tables.
+- Power, Design, Auto Dump: the same numbered line, with see-through
+  renders of the battery, frame and tank, and a white specification card.
+- App: "One app, every control"; its numbered blocks show plain grey
+  boxes that read "Image", a fault live on the day.
 
 **Community**: a couple photo, owner story rows each with a video
 button, a news grid with four filter tabs. **Company**: a window view, a
@@ -122,7 +132,9 @@ form. **Not found**: "Not Found / Could not find requested resource."
 No movable 3D model was seen. The order page shows a studio render of
 the trailer on a sand-to-grey sweep with one soft floor shadow; it stays
 still when nothing is pressed (watched 6 s close up) and is redrawn per
-paint and trim. Everything else is filmed or photographed; the drive and
+paint and trim. A drag across it turns nothing: it only drags a ghost of
+the picture. No 3D model or texture loaded on the home page (the visit
+tool's figures). Everything else is filmed or photographed; the drive and
 frame views are rendered films and stills.
 
 ## 5. Materials, light, effects
@@ -169,6 +181,10 @@ Order pages have their own bar: price, "Order summary", section tabs
 whose coral line follows the scroll. Footer: newsletter (email, postal
 code, consent, a human check) beside link columns. No language switch.
 
+Phone menu: a sheet drops from the top over the dimmed page with Pebble
+Flow, Experience, Community, Support, Login, "Book a Tour" and "Order";
+the cross closes it. "Pebble Flow" goes to the Automations page.
+
 ## 10. Page changes
 
 Plain loads. The old page goes, the new one paints in about 1 s, then
@@ -185,13 +201,19 @@ that grows from the left until it is the whole picture panel (0.5 s).
 | Header "Book a Tour" | sand | darkens; back with a soft sweep | 0.2 s |
 | Feature film card | narrow with a title | widens, shows text | - |
 | Trim card | white | hand | chosen: coral border draws round it |
+| "Build your Pebble" (white) | white | sand-grey | - |
+| "Explore all features" | dark olive | lighter olive | - |
+| Tour card in the panel | sand | darker, a white arrow appears | - |
+| Carousel arrow, after a click | white | outline ring | - |
 | Chat button | dark round pill | | changes its words by itself |
 
 System cursor. "Read more" links are underlined with a small arrow.
 
 ## 12. Play
 
-- Carousels with arrows, use tabs, question rows.
+- Carousels with arrows, use tabs, question rows. A question opens in
+  place and its arrow flips; on the FAQ page the side list underlines the
+  section in view. Escape closes the tour panel.
 - Book a tour: a panel slides in from the right (0.2 s) over a dimmed
   page while the film behind keeps playing: two demo sites, "We come to
   you", a live video tour, picture cards, a cross.
@@ -245,19 +267,23 @@ scroll sideways over one card with arrows; then the self-powered card
 tap was made. Chat button low right. Tablet: headline on one line over
 a tall film, then the same growth, the statement, buttons and the first
 feature film, which fills nearly the whole screen and looks soft there,
-enlarged past its size.
+enlarged past its size. On the return visit the menu was opened and
+closed, a tap on a use tab slid the carousel to it, and a swipe moved the
+cards on.
 
 ## 18. Speed
 
 Earlier lane, in our container: first paint 1.5 to 1.7 s, load 2.4 s;
-first load 10.2 MB desktop, 4.6 MB phone. Frames a second on the card
-were not measured.
+first load 10.2 MB desktop, 4.6 MB phone. On the card: 60 frames a
+second; home first picture 1.3 s (desktop), 0.5 s (phone); loaded 2.2 s
+and 1.3 s; 65 requests and 9.9 MB desktop, 68 and 5.0 MB phone.
 
 ## 19. The owner's words
 
 - "Interactive 3D exterior and interior walk-through": not seen. Looked
-  on home, Interior, Exterior and the order page: films, photographs,
-  floor plans and a still render that changes with choices.
+  on home, Interior, Exterior, Design, the app page and the order page,
+  and dragged the render there: films, photographs, floor plans and a
+  still render that changes with choices.
 - "Real-time automated hitching animation": not seen; hitching is shown
   in film and words.
 
@@ -291,34 +317,32 @@ makers could do this with client footage and product renders.
 
 ## Second look
 
-2026-12-23, by a checker who did not write the study.
+2026-12-23, the return visit and a full re-read by one checker.
 
-| Walk | Made | Seen |
+| Recording | Sheets made | Sheets opened |
 |---|---|---|
-| Desktop, ten a second | 106 | 42 |
-| Phone, ten a second | 13 | 0 |
-| Tablet, ten a second | 9 | 0 |
-| Earlier desktop walk, one a second | 12 | 0 |
+| main desktop walk, and its sound picture | 107 | 107 |
+| phone walk, half sheets | 26 | 26 |
+| tablet, and its sound picture | 10 | 10 |
+| return visit, desktop (r5-002, r5-047) | 8 | 8 |
+| return visit, phone (r5-016) | 2 | 2 |
 
-Close-ups: paint wipe, order picture at rest, tour panel, header hover,
-text fade-up.
+Sheets: desktop 107 of 107 sheets, phone 26 of 26 half sheets, tablet 10
+of 10 sheets, return visit 10 of 10 sheets.
 
-Corrected and added: the hero shot list; each product page and what is on
-it; the order page (opening circle, wipe, close-ups, own bar); the tour
-panel's timing; the header pill; the recordings' true names.
+Corrected: header hovers, tour panel, chat, phone and tablet layouts;
+Power, Design, Auto Dump, App, Contact, Login and tour pages added; phone
+menu and taps; hovers; the drag on the order page; figures.
+
+Unseen: the earlier desktop walk (231 s) only at one picture a second,
+the main walk having replaced it; the chat assistant past its human
+check, which was not solved; the login past its form, and any form being
+sent, which the rules forbid; the footer's Press and Careers links, which
+were not followed (the guessed "/careers" is not found); owner videos
+behind "Watch the full story", not pressed; a second browser or a slower
+phone, which this visit did not have.
 
 ## Where this stands
 
-Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 42 of 106,
-phone 0 of 13, tablet 0 of 9, earlier walk 0 of 12. `studied` stays
-null.
-
-**Treat this study as unverified.** The checker opened more than eight
-sheets at once, so most never arrived. The "Second look" text above,
-and what it says was corrected or added, may rest on pictures never
-seen. Check each line against the sheets before relying on it.
-
-Open: a full second look; no return visit was made (Power and Design
-pages, the open phone menu, frames a second).
-
-Next step: open all sheets, at most eight in one turn, then visit.
+The points are filled from the sheets and the return visit. `studied` is
+for the lead to set.
