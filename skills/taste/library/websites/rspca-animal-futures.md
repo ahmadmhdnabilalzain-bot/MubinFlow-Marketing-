@@ -212,8 +212,11 @@ any recording to say; see "Second look".
 
 ## 12. Play
 
-Choose a companion, move between worlds, open three hotspots, hold to
-heal, answer a question, collect cards (15), share one. The companion's
+Choose a companion (the choice can be skipped), move between worlds,
+open three hotspots, hold to heal, answer a question with up to three
+answers, collect cards (15), share one. The reward is three cards
+turned over one by one: a climate figure, the world's card and a
+wildlife figure (C 236 on). The companion's
 happiness bar rises (7 of 100 at the start on the phone, 9 after a
 heal), and a world's chip counts its completion. Phone: the hold is a
 real hold: the disc widens to the full screen over about 1.5 s of

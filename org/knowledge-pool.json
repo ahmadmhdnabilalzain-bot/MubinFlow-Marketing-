@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2783,
-   "bytes": 14836161
+   "bytes": 14839582
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -741,23 +741,23 @@
   },
   "logo-and-identity/taste": {
    "files": 144,
-   "bytes": 409730
+   "bytes": 409861
   },
   "social-content/taste": {
    "files": 80,
-   "bytes": 242985
+   "bytes": 243116
   },
   "seo-geo/taste": {
    "files": 44,
-   "bytes": 141340
+   "bytes": 141471
   },
   "social-campaigns/taste": {
    "files": 80,
-   "bytes": 242985
+   "bytes": 243116
   },
   "ugc-photo-video/taste": {
    "files": 44,
-   "bytes": 141340
+   "bytes": 141471
   }
  },
  "tree": {
@@ -42126,9 +42126,9 @@
       "climate-sustainability-non-profit.md": [
        "Climate, sustainability and non-profit: the min...",
        "The owner's floor for this sector. No site of o...",
-       "a8240049bf9561e8",
+       "6a0d259b8a7d9098",
        "studies",
-       4191
+       4322
       ],
       "food-beverage-culinary.md": [
        "Food, beverage and culinary: the minimum website",
@@ -42508,9 +42508,9 @@
       "floema.md": [
        "Floema",
        "in recycled materials",
-       "ff283b25537756b4",
+       "67364510d32def0e",
        "studies",
-       6734
+       7922
       ],
       "good-meat.md": [
        "GOOD Meat",
@@ -42620,9 +42620,9 @@
       "into-the-storm.md": [
        "Into the Storm",
        "climate piece, whatever sector it was listed un...",
-       "b0db052a69098512",
+       "4b8517c706c44742",
        "studies",
-       5828
+       6843
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42732,9 +42732,9 @@
       "rspca-animal-futures.md": [
        "RSPCA, Animal Futures",
        "Times are from the recording's clock. Store folder",
-       "f3d046380f919bf1",
+       "b4b13fa24f0f96bb",
        "studies",
-       8259
+       9346
       ],
       "sail-racing.md": [
        "Sail Racing",

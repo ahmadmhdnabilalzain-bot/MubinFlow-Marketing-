@@ -26,7 +26,8 @@ T `...return-tablet.mp4`. Sizes are CSS px at 1920 wide.
 | Jornal | articles with category filters |
 | not-found | a designed 404 with a way home |
 
-Search, language switch (PT) and legal pages: not yet opened.
+Search opens a field in the header (C 555 to 569); nothing was
+typed. Language switch (PT) and legal pages: not yet opened.
 
 ## 2. Arrival
 
@@ -134,7 +135,7 @@ caret. Under the pointer a pill turns pale yellow and its edge joins
 the next one like a drop (A 178.37 to 178.43 of the hover, under
 0.1 s); on dark pages the pills are yellow. A product has a "back to
 products" chip top left. Phone: logo, PT and one pill with menu lines
-and a search glass. Phone menu and search: not yet opened. Footer:
+and a search glass. Phone menu: not yet opened. Footer:
 yellow, with line drawings.
 
 ## 10. Page changes
@@ -170,7 +171,9 @@ Filter by collection or type; open a product; open references and
 files. The material cube turns by itself; the pointer was held over
 each of its three swatches (plastic, HPL, steel, C 456 to 511) and
 the list did not change: a click on a swatch has not yet been tried.
-A thin arc grows round its ring (C 492 to 520). The timeline offers a
+A thin arc grows round its ring (C 492 to 520); it may be what
+changes the material. The writer read a drag as tipping the cube:
+to be tried again. The timeline offers a
 drag; not yet dragged.
 
 ## 13. Pictures and film
@@ -183,7 +186,10 @@ for the catalogue; large in-use photographs under each product.
 
 No switch is offered anywhere. C carries sound from 29 to 314 s (the
 Sobre and film part) and again from 447 to 574 s; A is silent but for
-its last second. What the sounds are was not heard.
+its last second. Levels: a quiet bed of about -44 dB mean on Sobre and
+Sustentabilidade, none on Journal (the writer's reading). From the
+spectrum, not heard: steady tones with a repeating chirp, as of an
+outdoor ambience.
 
 ## 15. Words
 

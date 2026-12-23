@@ -13,9 +13,10 @@ Times below are seconds in the desktop recording (233 s) unless "phone"
 
 ## 1. Page list
 
-Sound notice, intro film, title screen; "Connect" and "Apply now" in the
-header. Seen: notice, film, title. Not reached: the mission chapters, the
-header's forms, not-found.
+Sound notice, intro film, title, then one continuous 3D mission with
+dated chapters and point markers; "connect" and "apply now" in the
+header lead to the recruiting site (dark film hero "aim high").
+Not-found not looked at. The last chapter was not reached.
 
 ## 2. Arrival
 
@@ -48,6 +49,17 @@ First screen, nobody touching: 0 to 12 s. The notice is entirely still.
 The button was pressed once (181.3 s); it squashed and came back, and no
 chapter followed in the 50 s recorded after. Scrolling on this screen did
 nothing in the visit. Whether this is the site or our browser is not known.
+
+**Mission (return take).** After "start the mission": a rendered
+helicopter beside a snow face with a rescuer's words as subtitles and
+their name; then "Day 1, 00:00 hrs", the helicopter filling the frame
+and a dashed line to drag down, "deploy the team" (it waits, rotor
+turning, until dragged). The camera falls to a glacier and a yellow
+route; scrolling flies along it past markers ("advice on ice", "wet
+and frozen", "shielded from the storm") with spoken lines, the light
+going from white to blue dusk and back. It ends for us at "Day 2,
+15:00 hrs": the crashed plane and a half circle to drag, "assess the
+situation".
 
 ## 4. Models and scenes
 
@@ -96,7 +108,10 @@ No page loads; the film is one continuous take with fades.
 
 ## 12. Play
 
-Start and skip only, as far as was reached.
+Start; drag a dashed line down to deploy (worked on desktop and
+phone); scroll to travel the route, a mouse hint saying so; point
+markers along it with a plus sign; drag a half circle to look round
+the plane (our drag did not complete it, so what follows is unseen).
 
 ## 13. Pictures and film
 
@@ -121,7 +136,9 @@ The story is the offer: join a team that does this.
 ## 17. Phone
 
 Only the sound notice was filmed: the same words stacked, a wide OK button.
-The film and title were not seen on the phone.
+On the phone the title, the start button and the deploy drag all
+work; the helicopter is cropped large and the header keeps both
+links.
 
 Tablet: not looked at.
 
@@ -136,9 +153,10 @@ First picture 1.2 s desktop, 1.1 s phone; load 8.2 s and 3.7 s (computed).
 
 ## 19. The owner's words
 
-"Real-time volumetric clouds, wind particles, spatial telemetry." Snow
-particles and haze: found. Volumetric clouds and telemetry: not seen; the
-chapters that might hold them were not reached.
+"Volumetric clouds, wind particles, spatial telemetry": snow and
+haze driven across the scene, a whiteout on the glacier, and a
+telemetry-like layer (day, hour, framed targets, a yellow route).
+Cloud volumes as such could not be judged.
 
 ## 20. Why it feels expensive
 
@@ -149,8 +167,9 @@ chapters that might hold them were not reached.
 
 A cheap version would be a news article with a video.
 
-Weak points: very small header action and button text; the one button did
-nothing in our visit; a wait of 30 s before the title unless skipped.
+Weak points: very small header action and button text; the first visit's
+button press did nothing, the return visit's did; a wait of
+30 s before the title unless skipped.
 
 ## 21. For our agents
 
@@ -161,5 +180,4 @@ nothing in our visit; a wait of 30 s before the title unless skipped.
   exposure still. A scripted film with a 3D aircraft is beyond a small
   budget.
 
-Missing before this is complete: the mission chapters, a second try of the
-button, header forms, the phone past the notice, tablet, not-found.
+Still unseen: beyond the plane, header forms, not-found, tablet.

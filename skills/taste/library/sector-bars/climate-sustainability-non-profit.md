@@ -4,7 +4,7 @@ The owner's floor for this sector. No site of ours may be weaker. It is a
 list of what to check and how to think, never a design to copy.
 
 Built from four sites visited and recorded. One of them, a rescue
-documentary, is not a climate site and was seen only to its title. No
+documentary, is not a climate site and was not seen to its end. No
 second look has been done yet. [judgment]
 
 ## Yes or no, from looking
@@ -76,12 +76,14 @@ back. All points here are our own bar. [judgment]
   globe, figures one by one, a donation slider that clears the sea. It does
   not say what a sum pays for; small labels.
 - [Animal Futures](../websites/rspca-animal-futures.md): five small worlds
-  that turn into one another, a companion, a quiz. A long wait before play;
-  no next step for a supporter was met.
+  that turn into one another, a companion, a quiz that visibly heals a
+  world. A long wait before play; sign-up is only a written address.
 - [Floema](../websites/floema.md): calm catalogue, renders beside real
-  places, files offered freely. A large consent box over the first screen.
+  places, files offered freely, a turning cube of the recycled material. A
+  large consent box over the first screen; sound with no switch noticed.
 - [Into the Storm](../websites/into-the-storm.md): a true event told in short
-  lines over one image. Its one button did nothing in our visit.
+  lines, then flown through with a drag and a scroll. Long, and the visitor
+  can stall at a gesture.
 
 None meets every point above. A new site must meet all of them, not the
 average of these. [judgment]
