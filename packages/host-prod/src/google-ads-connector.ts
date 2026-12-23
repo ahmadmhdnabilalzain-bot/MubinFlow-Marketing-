@@ -54,6 +54,7 @@ async function link(d: GadsDeps, client: string, i: any) {
   if (old.ok && old.record.secretRef) {
     await d.secrets.forget(client, old.record.secretRef, d.adapter);
   }
+  await d.relinked?.(client);
   return marketingOk({ connection: rec.data });
 }
 

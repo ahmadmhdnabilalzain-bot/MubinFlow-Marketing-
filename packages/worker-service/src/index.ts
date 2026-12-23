@@ -117,6 +117,7 @@ export { openScheduling } from "./schedule-machine";
 export {
   adsOrderJobs, openAdsOrder,
 } from "./ads-order";
+export { relinked, unlinking } from "./ads-switch";
 export { adsRunJobs, RUN as ADS_RUN, type RunState as AdsRunState }
   from "./ads-run";
 export { adsReportJobs, REPORT as ADS_REPORT, type MonthReport as

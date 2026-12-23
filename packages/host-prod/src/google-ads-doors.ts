@@ -6,7 +6,8 @@
 import { adsRead } from "@payroll/marketing-connect-google";
 import { marketingClientLine } from "@payroll/contract";
 import {
-  ADS_ORDER_STATE, fileMatter, queueClientMessage, type AdsAccountsPort,
+  ADS_ORDER_STATE, fileMatter, queueClientMessage, relinked, unlinking,
+  type AdsAccountsPort,
   type AdsPorts, type AdsRunPort, type AdsState,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
@@ -64,11 +65,18 @@ export function wireGoogleAds(h: ProdHost): void {
       + "disconnected with a dead sign-in; a campaign may still run.",
     h.time.iso());
   };
+  const env = { records: d.records } as never;
+  gads.relinked = (client) => relinked(env, client, "google",
+    h.time.iso());
   gads.beforeUnlink = async (client) => {
     let running = 0;
     for (const x of await d.records.list<GadsBuiltRecord>(BUILT,
       `${client}/`)) {
       const id = x.key.split("/").pop()!;
+      // only one that is running now is ours to start again later
+      if (await gadsStatus(d, client, x.value.order, id) === "live") {
+        await unlinking(env, client, x.value.order, id, h.time.iso());
+      }
       await switchGads(d, client, x.value.order, id, "PAUSED")
         .catch(async () => {
           running += 1;

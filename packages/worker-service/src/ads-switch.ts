@@ -39,6 +39,9 @@ export type Switch = { client: string; order: string;
   paused?: string;
   /** Since when it has been paused in the account, and not by us. */
   outside?: string;
+  /** Live when our own disconnect paused it: not started, and nothing
+   * said, until the account is connected again. */
+  unlinked?: string;
   /** One call's intent: kept only while that call has no answer. */
   intent?: { do: "live" | "paused"; id: string };
   refused?: { mend: AdsMend; why: string };
@@ -164,10 +167,16 @@ Promise<Switch | undefined> {
   if (!s) return undefined;
   observe(s, await read(p, s), at);
   const goal = wanted(s);
+  if (s.unlinked && goal === "live" && s.observed !== "live") {
+    delete s.off;
+    await keep(e, s);
+    return s;
+  }
   if (goal === "live") {
     if (s.observed === "live") {
       delete s.paused;
       delete s.outside;
+      delete s.unlinked;
     } else if (pausedThere(s)) s.outside ??= at;
     else if (!over(s)) {
       const may = await p.maySpend(client, order, "launch");
@@ -212,6 +221,25 @@ async function said(e: JobEnv, s: Switch, goal: Want, at: string) {
   await queueClientMessage(e, { client: s.client, kind: "stage", at,
     key: `ads/${s.order}/switch/${s.built.campaignId}/${what}/${since}`,
     ...words });
+}
+
+/** A disconnect is about to pause this running campaign. */
+export async function unlinking(e: JobEnv, client: string, order: string,
+  campaignId: string, at: string): Promise<void> {
+  await want(e, client, order, campaignId, (s) => { s.unlinked ??= at; });
+}
+
+/** Connected again: what our disconnect paused is ours to start, under
+ * the same conditions as any start. */
+export async function relinked(e: JobEnv, client: string,
+  platform: AdsPlatform, at: string): Promise<void> {
+  for (const { value: s } of await e.records.list<Switch>(SWITCH,
+    `${client}/`)) {
+    if (s.platform !== platform || !s.unlinked) continue;
+    delete s.unlinked;
+    s.paused = at;
+    await keep(e, s);
+  }
 }
 
 /** Every campaign of an order, each on its own. */

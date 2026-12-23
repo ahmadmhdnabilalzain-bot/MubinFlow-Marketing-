@@ -13,7 +13,9 @@ export type GadsDeps = SessionDeps & { app: AppRefs; http?: Http;
   /** Whether a campaign of ours is switched on. */
   running?: (client: string) => Promise<boolean>;
   /** Told when a link ends with campaigns we could not stop. */
-  orphaned?: (client: string) => Promise<void> };
+  orphaned?: (client: string) => Promise<void>;
+  /** Told when an account is connected. */
+  relinked?: (client: string) => Promise<void> };
 
 /** `refreshRef` is sealed for the client; the application's id and
  * secret for the operator, so one reader opens both. */
