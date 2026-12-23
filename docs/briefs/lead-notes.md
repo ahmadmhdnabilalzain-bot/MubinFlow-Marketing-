@@ -465,3 +465,9 @@ two approval lines, lines listed by w-comments and w-positioning.
   phone compared with the recordings) and Navigate (films only, the site
   answers 525). Session closed.
 - Lanes hand in site by site and end the visit machine before they write.
+
+## 23 December, 21:35Z
+
+- r3: Messenger accepted (arrival, Begin, outfit, gesture tray, errand
+  counts compared). Siena sent back: menu times name no recording and do
+  not fit rec-117 or rec-014. Lando drift line still to be added.

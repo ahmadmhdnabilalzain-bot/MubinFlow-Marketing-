@@ -12,8 +12,8 @@
 > place (send one message, never create again; ids in lead-notes): r23,
 > frame rate, no drawn objects. About 24 workers fit at once; RunPod
 > gives 8 graphics machines at once, so return visits queue and each lane
-> retries by itself. CONFIRMED BY THE LEAD: 3 of 53. Visited: Lando Norris
-> (file on claude/w-study-close-r3), Autopilot (r12). From films only,
+> retries by itself. CONFIRMED BY THE LEAD: 4 of 53. Visited: Lando Norris
+> and Messenger (claude/w-study-close-r3), Autopilot (r12). From films only,
 > its site is down: Navigate (r12). Joined with the study.
 > Pull request 68 replaces 67.
 
@@ -61,7 +61,7 @@ is in this repository. Read, in this order, before the first word to him:
 
 - THE ORDER (5ag): the study of his 53 websites first. No social work, no
   new design; only mends already begun go on beside it.
-- Confirmed by the lead: 3 of 53 (named at the top). The owner dropped Into
+- Confirmed by the lead: 4 of 53 (named at the top). The owner dropped Into
   the Storm (5ao). Most sites owe one return visit, some owe sheets.
 - After it, his four steps (5am): study done and proved useful to agents;
   the conflicts report; weaker lines replaced; mubinflow.ae upgraded.
