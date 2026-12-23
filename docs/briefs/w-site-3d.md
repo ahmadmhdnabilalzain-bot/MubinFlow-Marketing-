@@ -6,6 +6,9 @@ Read `docs/briefs/attachments/lean-rules.md` first and follow it. Do the
 work yourself, start no sub-sessions, skip any plugin set-up prompt.
 Never read `HANDOVER.md` or `LEDGER.md`.
 
+Rule 5ai: the scene holds 30 to 60 frames a second on desktop and phone,
+measured while it moves.
+
 ## Goal (rule 5af)
 
 The owner's least for a client's website is an award-level real-time 3D
