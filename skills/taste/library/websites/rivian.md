@@ -57,7 +57,9 @@ US home (rec-078):
   lines and two pills: the new trim with its range and price; a
   self-driving feature over a rainy city seen from the driver's seat;
   year-end finance rates; a holiday mode on the car's screen; a
-  magazine award with its badge. A slide leaves sideways.
+  magazine award with its badge. Left alone, each slide holds 20 s; the
+  next wipes in from the right over about 0.6 s, easing out, while the
+  old one drifts left more slowly.
 - Scroll 1: hero leaves; "R1S" black on warm white, the side view car
   rising in front of the letters; a sentence, price, two buttons.
 - The next scroll moves the stage SIDEWAYS (24 to 29 s): R1S leaves
@@ -143,7 +145,8 @@ The header is a floating white bar with a margin on all sides.
 - Bar: mark left; Vehicles, Charging, Technology, Discover, Gear Shop
   centred; "Demo drive" amber, chat and account right.
 - Hovering a word puts a grey pill behind it at once; about 0.2 s later a
-  panel fades in over about 0.2 s: Vehicles = three model cards with "Design
+  panel fades in over about 0.2 s (its cards stand as grey blocks until
+  the pictures arrive, about 0.3 s): Vehicles = three model cards with "Design
   yours" and "Explore" plus a text list; Charging = four picture tiles;
   Technology = three; Discover = three tiles and a list; Gear Shop =
   five product tiles. The teaser home has a lighter bar with three words.
@@ -174,8 +177,9 @@ and buttons follow within 0.5 s. The R2 page stays blank grey for about
 | Menu word | plain | grey pill behind | panel 0.3 s |
 | Carousel arrow | black disc | darker | dot bar moves |
 | Pause disc | white or black | none seen | stops film |
-| FAQ box | outline, plus | pointer hand | opens, minus |
-| Underlined link | black | not seen | |
+| FAQ box | outline, plus | pointer hand | flashes lilac, opens 0.15 s |
+| Story title | black | underline | opens the story |
+| Filter chip | pale, black chosen | grey | |
 
 System cursor, except the Play disc that follows the pointer on the
 teaser film and a black "Drag" bubble on the car and cabin viewers.
@@ -218,8 +222,13 @@ offer in the hero carousel, "Design yours" and "Book a drive" or "Demo
 drive" never more than one click away, and on the phone "Design yours" moves
 into the header past the first screen.
 Booking: pick a car, pick a place on a map, then first and last name,
-email, phone and postal code, with FAQ under it (nothing sent). The
-shop asks a postal code before showing stock. Proof: awards on the
+email, phone and postal code, with FAQ under it (nothing sent); the
+map said no place was near our machine. The shop stands as grey
+skeleton blocks behind a postal-code box whose button stays grey until
+typed in; we did not pass it. The company page opens on a film titled
+"This is Rivian", one centred statement and a photo strip drifting
+sideways; stories open on a film, filter chips, a search box, one
+feature and a grid. Proof: awards on the
 hero, safety badge, store cards with hours.
 
 ## 17. Phone
@@ -233,8 +242,14 @@ The cabin viewer keeps its seat switch, drag and trim dots. The floating
 chat button covers one of the four figures under the car (a fault).
 Tablet (1024 x 1366): the home hero with copy centred above the
 buttons, then each model as a full block (name, side view, sentence,
-price, two pills) stacked, tabs, a safety photo, a location card beside
-a sign-up card.
+price, two pills) stacked; each car drives in from the right with the
+scroll. Then tabs (Technology, Performance, Design) over a film card
+with its neighbours peeking, a safety photo that feathers into flat
+lilac, a store card whose photos slide on about every 4.5 s, and a
+sign-up card beside it.
+
+On the phone the lineup control, sub-bar and word-by-word route line
+behave as on desktop.
 
 ## 18. Speed
 
