@@ -78,10 +78,12 @@ Model page R1S:
   moment. "Take the / long way" comes word by word (80.5 to 82.4 s); a
   yellow route line draws along the road and a pin drops at 83.6 s.
 Model page R2:
-- From blank grey a stadium window opens with a giant "R" and "2" on
-  either side. Each scroll step opens the next scene as a smaller
-  stadium inside it and lets it grow: road, cabin, front, couple at the
-  tail, coast, hills, hand with key, door, city lights (90 to 105 s).
+- From blank grey (about 2 s) a stadium window opens with a giant "R"
+  and "2" on either side. Without any scroll, the next scene opens as a
+  small stadium inside it and grows to replace it, one every 1.5 to 2 s:
+  road, cabin, front, couple at the tail, coast road, hand with key, door,
+  city (90 to 105 s). A pause button sits beside "Reserve" and "Design
+  yours".
 - Then the lineup stage (Standard, Premium, Performance), three
   cards, a wide photo with "Any road, / any time" sliding up over it,
   two text columns, and a band of film cuts (forest, wheel arch, mud).
@@ -140,24 +142,26 @@ The header is a floating white bar with a margin on all sides.
 
 - Bar: mark left; Vehicles, Charging, Technology, Discover, Gear Shop
   centred; "Demo drive" amber, chat and account right.
-- Hovering a word puts a grey pill behind it within one frame and drops
-  a panel in about 0.3 s: Vehicles = three model cards with "Design
+- Hovering a word puts a grey pill behind it at once; about 0.2 s later a
+  panel fades in over about 0.2 s: Vehicles = three model cards with "Design
   yours" and "Explore" plus a text list; Charging = four picture tiles;
   Technology = three; Discover = three tiles and a list; Gear Shop =
   five product tiles. The teaser home has a lighter bar with three words.
 - On model and technology pages the bar turns into a section bar
   ("R1S lineup, Interior, Safety, Performance, Technology, Compare,
   Design yours") after about 0.5 s of scroll.
-- Phone: one menu button; a white sheet drops in about 0.2 s with five
-  fold-out groups, a demo-drive box and "Sign in", while "Design yours"
-  and "Book a drive" stay pinned below.
+- Phone: one menu button, which turns into a cross; a white sheet drops in
+  about 0.2 s with five fold-out groups, a demo-drive box and "Sign in". It
+  stops short of the foot, so the page's own two buttons stay in reach.
 - Footer: newsletter, model names large, columns, legal row.
 - No language switch beyond a country control in the footer.
 
 ## 10. Page changes
 
 Full reload through white: the header stays, the new media fades up
-over about 1 s. The not-found page shows white with "Return home" first
+after about 0.8 s and takes about 0.6 s; the model name and then the price
+and buttons follow within 0.5 s. The R2 page stays blank grey for about
+2 s. The not-found page shows white with "Return home" first
 (about 1 s), then the picture.
 
 ## 11. Buttons, links, cursor
@@ -178,7 +182,8 @@ teaser film and a black "Drag" bubble on the car and cabin viewers.
 
 ## 12. Play
 
-Carousel arrows and pause; hero tabs; story filter chips (all,
+Carousel arrows and pause (also on the R2 window, the photo row and the
+car screen, which all move by themselves); hero tabs; story filter chips (all,
 product, adventure, company, events, more) with a search box; lineup
 tabs; paint and wheel
 dots (drop-downs on the phone); RWD/AWD switch; drag to turn the car;
@@ -210,7 +215,8 @@ safety, technology, locations, sign-up. Figures big with small units
 
 Price on every model screen (a from-figure and a monthly lease), the
 offer in the hero carousel, "Design yours" and "Book a drive" or "Demo
-drive" never more than one click away, and a pinned pair on the phone.
+drive" never more than one click away, and on the phone "Design yours" moves
+into the header past the first screen.
 Booking: pick a car, pick a place on a map, then first and last name,
 email, phone and postal code, with FAQ under it (nothing sent). The
 shop asks a postal code before showing stock. Proof: awards on the
@@ -223,6 +229,8 @@ page keeps the film full screen with the giant name, price, two pills
 and "Scroll to explore". Cards become a swipe row with arrows and
 dots; the lineup stage keeps the drag turn with drop-downs; the header
 becomes "R1S lineup v / Design yours / menu". Menu as in point 9.
+The cabin viewer keeps its seat switch, drag and trim dots. The floating
+chat button covers one of the four figures under the car (a fault).
 Tablet (1024 x 1366): the home hero with copy centred above the
 buttons, then each model as a full block (name, side view, sentence,
 price, two pills) stacked, tabs, a safety photo, a location card beside
@@ -246,7 +254,7 @@ frames a second on the home page at rest.
 
 1. One typeface at very large size for the model name, over moving
    film. 2. One amber for every action, nothing else shouts. 3. Scenes
-   change by a shape that grows with the hand, not by a plain cut.
+   change by a shape that grows (under the hand or by itself), not by a cut.
 4. Real people and weather in every film. 5. The header changes to fit
    the page, so the next step is always near. A cheaper version slides
    stock car shots, uses several button colours and hides the price.
@@ -255,8 +263,9 @@ frames a second on the home page at rest.
 
 - A product page states name, price and two actions on the first
   screen; a section bar replaces the menu as one reads.
-- A "window that opens" (a mask whose size follows scroll) carries one
-  story step per scroll: good for a maker with several real photos.
+- A "window that opens" (a mask) carries a story: tied to scroll for one
+  big reveal, or running by itself with a pause button for many short
+  scenes. Good for a maker with several real photos or clips.
 - A route or feature drawn over a real photo explains better than
   text, and needs no 3D.
 - A small dealer: a drop of photos per paint for a picture-set "turn",
@@ -274,15 +283,24 @@ scroll-bound scale, a lazy-loaded video set with a blurred still.
 | Point | Corrected or added |
 |---|---|
 | 1 | the company page's own section bar |
-| 3 | the hero carousel's five slides |
+| 3 | hero slides; the R2 window plays by itself, not from scroll |
 | 6 | the plum question block, measured |
-| 12 | story filters and search |
-| 14 | confirmed: all six recordings are digitally silent |
+| 9 | menu timings; the phone sheet does not pin buttons |
+| 10 | page change timings; the R2 page's blank wait |
+| 12, 21 | story filters and search; which things move by themselves |
+| 14 | confirmed: the recordings are digitally silent |
+| 17 | cabin viewer; chat button over a figure |
 
-How it was looked at: all recordings at one picture a second or slower.
-The sheets of ten a second were not read, so hover states and reveal
-timings in points 2, 3, 9 and 11 stand on the first reader's word.
+| Walk | Recording | Sheets made | Sheets opened |
+|---|---|---|---|
+| Desktop, teaser home | rec-067, 92 s | 23 | 23 |
+| Desktop, US home on | rec-078, 223 s | 66 | 66 |
+| Desktop, header | rec-099, 16 s | 3 | 3 |
+| Phone | rec-101, 52 s | 13 | 13 |
+
+Sheets are ten pictures a second, standing pictures dropped to one a second.
+Both menus and one page change were read again at 30 a second. The return
+walk and the tablet recording were read at one picture a second.
 
 Unseen: R1T, fleet, charging, gear shop, spaces, service, careers and
 investor pages; pressed states.
-

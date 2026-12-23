@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2804,
-   "bytes": 15048850
+   "bytes": 15049964
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42851,9 +42851,9 @@
       "rivian.md": [
        "Rivian",
        "says (not checked against the maker)",
-       "b746fb02a936b003",
+       "76b2767cf3ec0a63",
        "studies",
-       13382
+       14496
       ],
       "rspca-animal-futures.md": [
        "RSPCA, Animal Futures",
