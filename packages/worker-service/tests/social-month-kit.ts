@@ -50,6 +50,8 @@ export type Kit = { mix: Mix; firstDay?: string; paid?: boolean;
   /** Makes the writer's checks on an edited script fail. */
   badScript?: (text: string) => string[];
   regulated?: boolean;
+  /** What the store answers for the client's settings. */
+  settings?: () => unknown;
 };
 
 const isVid = (p: SocialPiece) => p.kind === "reel";
@@ -111,7 +113,8 @@ export function monthRig(o: Kit) {
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { socialOrders: ports } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }),
+      store: { get: async (_c: string, col: string) => col === "settings"
+        && o.settings ? o.settings() : { ok: false },
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;

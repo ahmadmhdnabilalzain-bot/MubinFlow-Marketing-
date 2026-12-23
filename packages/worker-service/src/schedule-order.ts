@@ -1,7 +1,7 @@
 // The scheduling and campaigns order (LEDGER 4rw, 4ry, 4re): the
 // agency schedules and posts for the client, through the client's own
-// linked accounts only, and only after the client approved a piece (or
-// 48 hours of silence approved a social piece that may be). A paid
+// linked accounts only, and only after the content order shows a piece
+// approved (by the client, or by their silence there). A paid
 // campaign runs in the client's own ad account on a budget the client
 // signed in to approve; silence never approves money. Each tick takes
 // the order as far as it goes: link, calendar, approve, post, campaign,
@@ -10,9 +10,6 @@
 import {
   freeInstants, STARTING_SLOTS, targetFault, periodBefore, periodRange,
 } from "@payroll/marketing-connect-zernio";
-import {
-  marketingSilenceVerdict, MARKETING_REMINDER_HOURS,
-} from "@payroll/engine/marketing";
 import { marketingSchedulePrepublish } from "@payroll/marketing/marketing";
 import { postUnitOf, type PostPayload } from "@payroll/marketing-queue";
 import type { JobEnv, JobRan } from "./jobs";
@@ -98,32 +95,22 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
   return "next";
 }
 
-/** The client's sign-in approves; 48 hours of silence approves a piece
- * that may be approved so, after one reminder. */
+/** Carries the content order's approval of each planned piece. The
+ * content order is the only approver (the client's sign-in, or their
+ * silence); scheduling reads it and never approves. A piece shown anew
+ * is read anew: what was held of its earlier preview is dropped. */
 async function approve(r: Run): Promise<"next" | "wait"> {
   const pieces = await r.p.content(r.client, r.order);
+  const at = r.s.shownAt ??= {};
   for (const x of pieces) {
-    if (!r.s.planned[x.id] || r.s.approvals[x.id]) continue;
-    const seen = r.s.shown[x.id] ?? x.fingerprint;
-    if (x.approval) {
-      r.s.approvals[x.id] = { ...x.approval, fingerprint: seen };
-      continue;
+    if (at[x.id] !== undefined && at[x.id] !== x.shownAt) {
+      r.s.shown[x.id] = x.fingerprint;
+      delete r.s.approvals[x.id];
     }
-    if (x.regulated) continue;
-    const v = marketingSilenceVerdict({ artifact: "copy-deliverable",
-      step: "client-approve", shownAt: x.shownAt, now: r.at,
-      window: r.cfg.silenceHours, regulated: false });
-    const age = Date.parse(r.at) - Date.parse(x.shownAt);
-    if (v.approved) {
-      r.s.approvals[x.id] = { ...await r.p.approveBySilence(r.client,
-        r.order, x.id, r.at), fingerprint: seen };
-    } else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
-      && !r.s.reminded.includes(x.id)) {
-      r.s.reminded.push(x.id);
-      await tell(r, `remind/${x.id}`, say.silenceReminder(x.id, gulf(
-        new Date(Date.parse(x.shownAt) + windowHours(r) * HOUR)
-          .toISOString())));
-    }
+    at[x.id] = x.shownAt;
+    if (!r.s.planned[x.id] || r.s.approvals[x.id] || !x.approval) continue;
+    r.s.approvals[x.id] = { ...x.approval,
+      fingerprint: r.s.shown[x.id] ?? x.fingerprint };
   }
   return "next";
 }

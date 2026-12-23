@@ -143,7 +143,7 @@ describe("the worker carries a released action out once", () => {
     await verdict(r, "not-regulated");
     const { a, run } = await awaitingPost(r, 2);
     await r.queue.list({ session: r.owner, client: r.client });
-    hours(r, "2026-12-07T10:00:00.000Z");
+    hours(r, "2026-12-08T10:00:00.000Z");
     expect((await sweep(r)).length).toBe(1);
     await Promise.all([run(), run()]);
     expect((await get(r, a.id)).state).toBe("done");
@@ -152,10 +152,10 @@ describe("the worker carries a released action out once", () => {
 });
 
 describe("silence releases a held piece", () => {
-  const rigged = async (n = 1) => {
+  const rigged = async (n = 1, more = {}) => {
     const r = await peopleRig();
     await verdict(r, "not-regulated");
-    const a = await storePost(r, n, held);
+    const a = await storePost(r, n, { ...held, ...more });
     await r.queue.list({ session: r.owner, client: r.client });
     return { r, a };
   };
@@ -164,45 +164,45 @@ describe("silence releases a held piece", () => {
       const { r, a } = await rigged();
       const q: any = await r.queue.list({ session: r.owner });
       expect(q.entries[0].prepared.silence).toMatchObject({
-        releases: true, hours: 24, setting: "silenceApprovesAfterHours",
-        at: "2026-12-07T09:00:00.000Z" });
-      hours(r, "2026-12-07T08:59:00.000Z");
+        releases: true, hours: 48, setting: "silenceApprovesAfterHours",
+        at: "2026-12-08T09:00:00.000Z" });
+      hours(r, "2026-12-08T08:59:00.000Z");
       expect(await sweep(r)).toEqual([]);
-      hours(r, "2026-12-07T10:00:00.000Z");
+      hours(r, "2026-12-08T10:00:00.000Z");
       const done = await sweep(r);
-      expect(done).toEqual([{ action: a.id, hours: 25, window: 24 }]);
+      expect(done).toEqual([{ action: a.id, hours: 49, window: 48 }]);
       expect(await get(r, a.id)).toMatchObject({ state: "stored",
         allowedBy: { by: "silence-rule", setting:
-          "silenceApprovesAfterHours", hours: 24 } });
+          "silenceApprovesAfterHours", hours: 48 } });
       expect(await marketingSilenceSent(r.host.ports.store, r.client))
         .toEqual([{ action: a.id, platform: "instagram", says: "It went "
-          + "out because no answer came within 24 hours (your silence "
+          + "out because no answer came within 48 hours (your silence "
           + "setting)." }]);
       const au: any = await r.host.ports.audit.list(r.client);
       expect(JSON.stringify(au)).toContain(a.id);
       expect(await sweep(r)).toEqual([]);
     });
   it("honours the client's own hours and never", async () => {
-    const { r } = await rigged(2);
-    hours(r, "2026-12-07T10:00:00.000Z");
-    expect(await sweep(r, 48)).toEqual([]);
-    expect(await sweep(r, "never")).toEqual([]);
+    const { r } = await rigged(2, { notAfter: "2026-12-12T08:00:00Z" });
     hours(r, "2026-12-08T10:00:00.000Z");
-    expect((await sweep(r, 48)).length).toBe(1);
+    expect(await sweep(r, 72)).toEqual([]);
+    expect(await sweep(r, "never")).toEqual([]);
+    hours(r, "2026-12-09T10:00:00.000Z");
+    expect((await sweep(r, 72)).length).toBe(1);
   });
-  it("lets a client lengthen the hours, never go below 24 (4ft)",
+  it("lets a client lengthen the hours, never go below 48",
     async () => {
       const { r, a } = await rigged(4);
-      hours(r, "2026-12-06T20:00:00.000Z");
+      hours(r, "2026-12-07T20:00:00.000Z");
       expect(await sweep(r, 6)).toEqual([]);
-      hours(r, "2026-12-07T10:00:00.000Z");
-      expect(await sweep(r, 6)).toEqual([{ action: a.id, hours: 25,
-        window: 24 }]);
+      hours(r, "2026-12-08T10:00:00.000Z");
+      expect(await sweep(r, 6)).toEqual([{ action: a.id, hours: 49,
+        window: 48 }]);
     });
   it("is refused for a regulated or unsure client", async () => {
     const { r, a } = await rigged(3);
     await verdict(r, "unsure");
-    hours(r, "2026-12-07T10:00:00.000Z");
+    hours(r, "2026-12-08T10:00:00.000Z");
     const q: any = await r.queue.list({ session: r.owner });
     expect(q.entries[0].prepared.silence).toMatchObject({ releases: false,
       why: "person-releases" });
@@ -228,7 +228,7 @@ describe("silence releases a held piece", () => {
       expect((await r.host.ports.store.create(r.client, "action", x)).ok)
         .toBe(true);
     }
-    hours(r, "2026-12-07T10:00:00.000Z");
+    hours(r, "2026-12-08T10:00:00.000Z");
     const done = await sweep(r);
     expect(done.map((d) => d.action)).not.toContain(reply.id);
     expect(done.map((d) => d.action)).not.toContain(paid.id);
@@ -244,7 +244,7 @@ describe("silence releases a held piece", () => {
     const q: any = await r.queue.list({ session: r.owner });
     expect(q.entries[0].prepared.silence).toMatchObject({ releases: false,
       why: "lapsed" });
-    hours(r, "2026-12-07T10:00:00.000Z");
+    hours(r, "2026-12-08T10:00:00.000Z");
     expect(await sweep(r)).toEqual([]);
     expect((await get(r, a.id)).allowedBy.by).toBe("awaiting");
   });

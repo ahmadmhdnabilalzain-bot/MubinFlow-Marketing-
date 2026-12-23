@@ -42,9 +42,6 @@ export interface SchedulePorts {
   orders(client: string): Promise<string[]>;
   config(client: string, order: string): Promise<ScheduleConfig>;
   content(client: string, order: string): Promise<ContentPiece[]>;
-  /** Records the silence approval on the piece, as the content does. */
-  approveBySilence(client: string, order: string, piece: string, at: string):
-  Promise<ScheduleApproval>;
   zernio: ReturnType<typeof createZernio>;
   connectUrl(client: string, order: string, platform: string):
   Promise<string>;
@@ -73,7 +70,9 @@ export type ScheduleState = { step: Step; since: string;
   /** The fingerprint of each piece when it was first seen: what the
    * client was shown, to be the file that is sent. */
   shown: Record<string, string>;
-  reminded: string[]; campaign?: { plan: CampaignPlan; id?: string;
+  /** When that was, so a piece shown anew is seen anew. */
+  shownAt?: Record<string, string>;
+  campaign?: { plan: CampaignPlan; id?: string;
     /** When a start was sent whose answer is not on record yet. */
     starting?: string;
     /** The platform it runs on, kept at the launch: it is paused there. */
@@ -86,7 +85,7 @@ export const MAX_TRIES = 3;
 export const fresh = (at: string): ScheduleState => ({ step: "link", since: at,
   linked: [], planned: {}, approvals: {}, sent: {}, failures: {}, held: {},
   attempts: {}, asked: [], shown: {},
-  reminded: [], reports: [] });
+  reports: [] });
 
 export type Run = { e: JobEnv; p: SchedulePorts; client: string; order: string;
   at: string; cfg: ScheduleConfig; s: ScheduleState };

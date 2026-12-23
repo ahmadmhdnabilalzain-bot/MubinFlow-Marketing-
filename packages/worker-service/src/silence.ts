@@ -8,6 +8,7 @@ import {
   marketingIsSilenceProof, marketingSilenceProof,
   marketingSilenceVerdict, type MarketingMove, type MarketingStep,
 } from "@payroll/engine/marketing";
+import { chosenHours, later, noteUnread, toldAt } from "./answer-window";
 import {
   marketingKeyedId, marketingOk, marketingPieceIdOf, marketingRefuse,
 } from "@payroll/marketing/marketing";
@@ -29,22 +30,36 @@ type Seen = { at: string };
 type Stage = "first" | "final";
 const PIECE_STEPS = ["client-approve", "release"];
 
-/** The client's rules, as the application keeps them. */
+/** The client's rules; `unread` when they could not be read. */
+export type ReadRules = ClientRules & { unread?: true };
+
+/** The client's rules, as the application keeps them. When they cannot
+ * be read nothing is approved by silence: the answer is "never". */
 export async function rulesOf(records: ServiceRecords, client: string,
-  ports?: ServicePorts): Promise<ClientRules> {
-  const rules = await rulesFromRecords(records, client);
-  const st = ports ? await ports.store.get(client, "settings", client)
-    : undefined;
-  const rec = st?.ok ? st.record as unknown as Record<string, unknown>
-    : undefined;
-  // the client's own setting, once the contract holds it: whole hours
-  // from 1 to 720, null for never, absent for the default
-  if (rec && Object.hasOwn(rec, "silenceApprovesAfterHours")) {
-    const v = rec["silenceApprovesAfterHours"];
-    if (v === null) return { ...rules, silenceHours: "never" };
-    if (typeof v === "number") return { ...rules, silenceHours: v };
+  ports?: ServicePorts): Promise<ReadRules> {
+  const unread = (timeZone: string): ReadRules =>
+    ({ silenceHours: "never", timeZone, unread: true });
+  let rules: ClientRules | undefined;
+  try {
+    rules = await rulesFromRecords(records, client);
+    const st = ports ? await ports.store.get(client, "settings", client)
+      : undefined;
+    if (st && !st.ok && st.code && st.code !== "not-found") {
+      return unread(rules.timeZone);
+    }
+    const rec = st?.ok ? st.record as unknown as Record<string, unknown>
+      : undefined;
+    // the client's own setting, once the contract holds it: whole hours
+    // from 1 to 720, null for never, absent for the default
+    if (rec && Object.hasOwn(rec, "silenceApprovesAfterHours")) {
+      const v = rec["silenceApprovesAfterHours"];
+      if (v === null) return { ...rules, silenceHours: "never" };
+      if (typeof v === "number") return { ...rules, silenceHours: v };
+    }
+    return rules;
+  } catch {
+    return unread(rules?.timeZone ?? CLIENT_RULES_DEFAULT.timeZone);
   }
-  return rules;
 }
 
 async function rulesFromRecords(records: ServiceRecords, client: string):
@@ -164,6 +179,9 @@ export async function approveBySilence(ports: ServicePorts,
   records: ServiceRecords, w: ClientWork, now: string):
   Promise<SilenceDone[]> {
   const rules = await rulesOf(records, w.client, ports);
+  const unread = rules.unread === true;
+  await noteUnread(records, w.client, unread, now);
+  const answer = w.view.regulated ? null : chosenHours(rules.silenceHours);
   const done: SilenceDone[] = [];
   const docs = await ports.store.list(w.client, "document");
   const revised = await revisedPieces(ports, w.client);
@@ -173,13 +191,19 @@ export async function approveBySilence(ports: ServicePorts,
       && r.record.envelope.artifact === s.artifact
       && r.record.envelope.version === s.version) : undefined;
     if (!d) continue;
-    const since = await shownAt(records, idOf(w.client, s), now);
+    let since = await shownAt(records, idOf(w.client, s), now);
     if (marketingIsPieceDocument(s.artifact)) {
-      const waited = Math.max(0, (Date.parse(now) - Date.parse(since))
-        / 3_600_000);
-      await mailPiece(ports, records, w.client, s, now, waited,
-        typeof rules.silenceHours === "number"
-          ? Math.max(48, rules.silenceHours) : 48);
+      // the client is told their own window, so not while it is unread;
+      // and the window runs only from when they were really told
+      if (unread) continue;
+      const key = `piece/${s.artifact}/${s.version}/${s.key ?? "-"}`;
+      const was = await toldAt(records, w.client, `${key}/preview`);
+      const waited = was === null ? 0 : Math.max(0, (Date.parse(now)
+        - Date.parse(later(since, was))) / 3_600_000);
+      await mailPiece(ports, records, w.client, s, now, waited, answer);
+      const told = await toldAt(records, w.client, `${key}/preview`);
+      if (told === null) continue;
+      since = later(since, told);
     }
     const v = marketingSilenceVerdict({ artifact: s.artifact,
       step: s.kind as "client-approve" | "release",

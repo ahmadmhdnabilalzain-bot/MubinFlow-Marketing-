@@ -1,20 +1,24 @@
 // Silence on a held piece (LEDGER 4be): a post shown to the client and
 // neither released nor returned within the client's hours is released
-// by the rule. Pure: the caller gives the facts and the instant. Never
+// by the rule: 48 hours unless the client chose longer, or never. Pure: the caller gives the facts and the instant. Never
 // for a regulated client (a verdict of yes or unsure both count), for
 // money, for a reply or for a message to customers: those wait for a
 // person. A piece whose latest time passes first still expires.
 import {
-  MARKETING_SILENCE_MAX_HOURS, type MarketingSilenceWindow,
+  MARKETING_SILENCE_DEFAULT_HOURS, MARKETING_SILENCE_MAX_HOURS,
+  type MarketingSilenceWindow,
 } from "./silence";
 
-/** An action's own floor stays 24 h (LEDGER 4ft); 4ry changes pieces. */
-const ACTION_WINDOW_HOURS = 24;
+/** The client's hours, never below the default (48). */
+const hoursOf = (w: number) =>
+  Math.max(w, MARKETING_SILENCE_DEFAULT_HOURS);
 
-/** The client's hours, never below the final window (LEDGER 4ft). */
-const hoursOf = (w: number | undefined) => w === undefined
-  ? ACTION_WINDOW_HOURS
-  : Math.max(w, ACTION_WINDOW_HOURS);
+/** The setting as a number of hours, or null when it is not one. */
+function setting(w: MarketingSilenceWindow | undefined): number | null {
+  const n = w ?? MARKETING_SILENCE_DEFAULT_HOURS;
+  return typeof n === "number" && Number.isInteger(n) && n >= 1
+    && n <= MARKETING_SILENCE_MAX_HOURS ? n : null;
+}
 
 /** Why silence did not release the action. */
 export type MarketingSilenceActionNo =
@@ -85,22 +89,20 @@ export function marketingSilenceOnAction(f: MarketingSilenceActionFacts):
   const g = gate(f);
   if (g) return no(g);
   if (f.window === "never") return no("window-never");
-  if (!Number.isInteger(f.window ?? 24) || (f.window ?? 24) < 1
-    || (f.window ?? 24) > MARKETING_SILENCE_MAX_HOURS) {
-    return no("bad-window");
-  }
-  const win = hoursOf(f.window as number | undefined);
+  const chosen = setting(f.window);
+  if (chosen === null) return no("bad-window");
+  const win = hoursOf(chosen);
   if (f.shownAt === undefined) return no("not-shown");
   const from = Date.parse(f.shownAt);
   const now = Date.parse(f.now);
   if (!Number.isFinite(from) || !Number.isFinite(now) || now < from) {
     return no("bad-time");
   }
-  const at = from + (win as number) * 3_600_000;
+  const at = from + win * 3_600_000;
   const last = f.notAfter === undefined ? Infinity : Date.parse(f.notAfter);
   if (at > last || now > last) return no("lapsed");
   if (now <= at) return no("not-yet");
-  return { approved: true, window: win as number, at: new Date(at)
+  return { approved: true, window: win, at: new Date(at)
     .toISOString(), hoursWaited: Math.floor((now - from) / 60_000) / 60 };
 }
 
@@ -111,8 +113,8 @@ export function marketingSilenceWhen(f: MarketingSilenceActionFacts):
   const g = gate(f);
   const bad = g ?? (f.window === "never" ? "window-never" : null);
   if (bad) return { never: bad, message: MESSAGE[bad] };
-  const w = f.window === undefined ? 24 : f.window as number;
-  if (!Number.isInteger(w) || w < 1 || w > MARKETING_SILENCE_MAX_HOURS) {
+  const w = setting(f.window);
+  if (w === null) {
     return { never: "bad-window", message: MESSAGE["bad-window"] };
   }
   const win = hoursOf(w);

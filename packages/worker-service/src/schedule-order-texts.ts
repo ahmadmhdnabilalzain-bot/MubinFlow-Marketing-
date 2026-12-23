@@ -26,9 +26,9 @@ export const payFirst = (): Words => say("payFirst");
 export const calendarReady = (n: number, first: string): Words =>
   say("calendarReady", { n, first });
 
+
 export const silenceReminder = (id: string, by: string): Words =>
   say("silenceReminder", { id, by });
-
 export const posted = (id: string, when: string): Words =>
   say("posted", { id, when });
 

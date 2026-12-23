@@ -135,10 +135,15 @@ async function handWorkerNotes(d: SchedulerDeps, client: string,
   for (const { key, value: m } of all) {
     if (m.client !== client
       || await d.records.get("client-message-sent", key)) continue;
-    if (to === null) { c.held.push(key); continue; }
-    const r = await d.channel.send({ id: `note/${key}`, client, to,
+    const r = to === null ? undefined : await d.channel.send({
+      id: `note/${key}`, client, to,
       subject: "A note from your marketing team", en: m.en, ar: m.ar });
-    if (!r.ok) { c.held.push(key); continue; }
+    // a note that did not go is marked: no approval counts from it
+    if (!r?.ok) {
+      await d.records.put("client-message-failed", key, { at: d.env.now() });
+      c.held.push(key);
+      continue;
+    }
     await d.records.put("client-message-sent", key, { at: d.env.now() });
     c.sent.push(key);
   }
