@@ -23,6 +23,32 @@ function nativeRow(view: HTMLElement, track: HTMLElement): () => void {
   };
 }
 
+/** A link or field reached by keyboard may sit off to the side. The
+ * page is scrolled to where the track shows it; the clipped view is
+ * never scrolled itself, or the track would end short. */
+function followFocus(section: HTMLElement, view: HTMLElement,
+  track: HTMLElement, rtl: boolean): () => void {
+  const win = section.ownerDocument.defaultView!;
+  const show = (e: FocusEvent): void => {
+    const el = e.target as HTMLElement;
+    win.requestAnimationFrame(() => {
+      view.scrollLeft = 0;
+      const travel = track.scrollWidth - view.clientWidth;
+      if (travel <= 0) return;
+      const a = el.getBoundingClientRect(), t = track.getBoundingClientRect();
+      const from = rtl ? t.right - a.right : a.left - t.left;
+      const want = from - (view.clientWidth - a.width) / 2;
+      const p = Math.min(1, Math.max(0, want / travel));
+      const r = section.getBoundingClientRect();
+      const room = r.height - win.innerHeight;
+      win.scrollTo({ top: win.scrollY + r.top + room * p,
+        behavior: "instant" });
+    });
+  };
+  track.addEventListener("focusin", show);
+  return () => track.removeEventListener("focusin", show);
+}
+
 export function mountHScroll(section: HTMLElement, track: HTMLElement,
   env: Env): HScroll {
   const view = track.parentElement!;
@@ -39,6 +65,7 @@ export function mountHScroll(section: HTMLElement, track: HTMLElement,
     "block-size:100vh;overflow:hidden";
   track.style.willChange = "transform";
   let p = 0;
+  const unfollow = followFocus(section, view, track, rtl);
   const stop = onScrollFrame(win, () => {
     const tw = track.scrollWidth, vw = view.clientWidth;
     section.style.blockSize = `${sectionHeight(tw, vw, win.innerHeight)}px`;
@@ -48,7 +75,7 @@ export function mountHScroll(section: HTMLElement, track: HTMLElement,
       `translate3d(${trackOffset(p, tw, vw, rtl)}px,0,0)`;
   });
   return { form, progress: () => p, dispose: () => {
-    stop();
+    stop(); unfollow();
     section.style.blockSize = saved[0]!;
     view.style.cssText = saved[1]!;
     track.style.cssText = saved[2]!;

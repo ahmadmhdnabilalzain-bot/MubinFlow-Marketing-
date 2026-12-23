@@ -93,7 +93,10 @@ export function mountSlide(host: HTMLElement, o: SlideOpts): Control {
   });
   const end = () => { if (drag) { drag = false; settle(); } };
   h.addEventListener("pointerup", end);
-  h.addEventListener("pointercancel", end);
+  // a gesture the browser takes away is not a yes
+  h.addEventListener("pointercancel", () => {
+    if (drag) { drag = false; set(0, true); }
+  });
   return {
     el: track, state: () => track.dataset["state"] ?? "idle",
     destroy() { track.remove(); hint.remove(); },
