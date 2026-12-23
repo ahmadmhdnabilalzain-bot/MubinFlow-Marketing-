@@ -98,9 +98,10 @@ describe("a launch that fails half way", () => {
       h.cf.fail.on = (r) => r.url === `${ORIGIN}/ar/contact/`;
       await h.go(second, "2");
       await goLiveSite(h.input(second, "2"));
+      await goLiveSite(h.input(second, "2"));
       const before = h.cf.calls.length;
       expect(await goLiveSite(h.input(second, "2")))
-        .toMatchObject({ ok: false, code: "rolled-back" });
+        .toMatchObject({ ok: false, code: "held" });
       expect(h.cf.calls).toHaveLength(before);
       // another build is not held back by it
       h.cf.fail.on = undefined;

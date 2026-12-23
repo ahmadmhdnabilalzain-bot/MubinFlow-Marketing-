@@ -76,11 +76,12 @@ describe("what stops before anything of theirs is written", () => {
     stops(() => { host.state.mangle = true; }, /img\/logo\.png/));
   it("a full disk", () =>
     stops(() => { host.state.full = true; }, /did not save/));
-  it("a host that is down says so and nothing more", async () => {
-    host.state.down = true;
-    expect(await publish(order()(host), release("one")))
-      .toMatchObject({ code: "stuck" });
-  });
+  it("a host that is down: nothing was written, and it says so",
+    async () => {
+      host.state.down = true;
+      expect(await publish(order()(host), release("one")))
+        .toMatchObject({ code: "nothing-changed", host: "host-error" });
+    });
 });
 
 describe("a write that breaks off", () => {

@@ -6,8 +6,8 @@ import { REFUSED, WORDS } from "../../../../lib/team-words";
 import { say, type Lang } from "../../../../owner/model";
 import { screenLang } from "../../../../server/owner/page";
 import { personOf, requireTeam } from "../../../../server/team/access";
-import { closeRestore } from "../actions";
-import { teamItem, teamRestoreOpen, type QueueDetail } from
+import { retryLaunch } from "../actions";
+import { teamItem, teamLaunchHeld, type QueueDetail } from
   "../../../../server/team/queue";
 
 function About({ d, lang }: { d: QueueDetail; lang: Lang }) {
@@ -36,7 +36,7 @@ export default async function TeamItem({ searchParams }:
   const d = await teamItem(seat, q["id"] ?? "");
   const held = d && d !== "failed" && d.item.kind === "launch-stuck"
     && d.item.order
-    ? await teamRestoreOpen(seat, d.item.client, d.item.order) : false;
+    ? await teamLaunchHeld(seat, d.item.client, d.item.order) : false;
   return <>
     <Button asChild variant="quiet" size="sm" className="-ms-3 mb-3">
       <Link href="/team/queue">{say(WORDS.back, lang)}</Link></Button>
@@ -48,14 +48,14 @@ export default async function TeamItem({ searchParams }:
       className="app-t-body text-app-bad">{say(WORDS.failed, lang)}</p>
       : d ? <Item i={d.item} me={me} lang={lang} from="item" open>
       <About d={d} lang={lang} />
-      {held ? <form action={closeRestore} className="mt-3"
-        data-testid="close-restore">
+      {held ? <form action={retryLaunch} className="mt-3"
+        data-testid="retry-launch">
         <input type="hidden" name="id" value={d.item.id} />
         <input type="hidden" name="client" value={d.item.client} />
         <input type="hidden" name="order" value={d.item.order!} />
-        <p className="app-t-small mb-2">{say(WORDS.closeRestoreWhy, lang)}
+        <p className="app-t-small mb-2">{say(WORDS.retryLaunchWhy, lang)}
         </p>
-        <Submit variant="secondary">{say(WORDS.closeRestore, lang)}
+        <Submit variant="secondary">{say(WORDS.retryLaunch, lang)}
         </Submit></form> : null}
       {me.owner && d.item.order ? <Button asChild variant="quiet"
         size="sm" className="-ms-3 mt-2"><Link

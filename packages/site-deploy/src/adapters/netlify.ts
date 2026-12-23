@@ -26,8 +26,13 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
     callJson(o.http, { method: "GET", url: `${BASE}${p}`, headers });
   const post = (p: string) =>
     call(o.http, { method: "POST", url: `${BASE}${p}`, headers });
-  const published = async () => str(obj((await get(`/sites/${site}`))
-    ["published_deploy"])["id"]);
+  const published = async () => {
+    const s = await get(`/sites/${site}`);
+    // a field that is not there says nothing: it is not "no site"
+    if (!("published_deploy" in s)) throw new HostError("bad-answer",
+      "Netlify did not say which deploy is published");
+    return str(obj(s["published_deploy"])["id"]);
+  };
   const releases: Releases = {
     current: published,
     marked: async (id, mark) =>
@@ -36,19 +41,17 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
       // this one answers with a list, not an object
       const all = arr(json(await call(o.http, { method: "GET", headers,
         url: `${BASE}/sites/${site}/deploys` }))).map(obj);
-      for (const d of all) {
-        const ours = str(d["id"]) === made
-          || (mark !== undefined && str(d["title"]) === mark);
-        if (ours && str(d["state"]) !== "ready") {
-          await post(`/deploys/${str(d["id"])}/cancel`);
-        }
-      }
+      const waiting = all.filter((d) => (str(d["id"]) === made
+        || (mark !== undefined && str(d["title"]) === mark))
+        && !["ready", "error"].includes(str(d["state"])));
+      for (const d of waiting) await post(`/deploys/${str(d["id"])}/cancel`);
+      return waiting.length;
     },
     promote: async (to) => {
       await post(`/sites/${site}/deploys/${to}/restore`);
     },
   };
-  return {
+  const self: HostAdapter = {
     type: "netlify",
     async probe(): Promise<Probe> {
       const s = await get(`/sites/${site}`);
@@ -97,4 +100,18 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
     },
     rollback: (r) => restoreRelease(releases, r, o.sleep),
   };
+  self.releases = {
+    upload: (files, mark) => self.deploy(files, "staging", undefined, mark),
+    async ready(id) {
+      const state = str((await get(`/deploys/${id}`))["state"]);
+      return state === "ready" ? "ready" : state === "error" ? "failed"
+        : "waiting";
+    },
+    current: published, marked: releases.marked,
+    goLive: async (id) => {
+      await releases.promote(id);
+      return id;
+    },
+  };
+  return self;
 }

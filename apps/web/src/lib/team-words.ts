@@ -59,12 +59,11 @@ export const WORDS = {
   apply: l("Show", "عرض"), order: l("Order", "الطلب"),
   piece: l("Piece", "القطعة"), recorded: l("What was recorded",
     "ما سُجل"), view: l("Open the piece or order", "فتح القطعة أو الطلب"),
-  closeRestore: l("Leave the site as it is", "ترك الموقع كما هو"),
-  closeRestoreWhy: l("A restore of this website cannot finish by itself. "
-    + "Put the site right at the host, then close it here. Nothing more "
-    + "is written to the site.", "تعذر إتمام استعادة هذا الموقع تلقائيًا. "
-    + "أصلحوا الموقع لدى المستضيف ثم أغلقوا الطلب هنا. ولن يُكتب في "
-    + "الموقع شيء بعد ذلك."),
+  retryLaunch: l("Try the launch again", "إعادة محاولة النشر"),
+  retryLaunchWhy: l("This website failed to launch three times and waits. "
+    + "Put right what stopped it, then let it try again.", "تعذر نشر هذا "
+    + "الموقع ثلاث مرات وهو بالانتظار. أصلحوا سبب التعذر ثم أعيدوا "
+    + "المحاولة."),
   owner: l("Open the order on the dashboard", "فتح الطلب في اللوحة"),
   back: l("Back to the queue", "العودة إلى القائمة"),
   take: l("Take it", "أتولاها"), giveBack: l("Give it back", "أتركها"),

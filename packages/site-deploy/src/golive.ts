@@ -177,7 +177,8 @@ export async function goLive(
   return withHost(o, i.host, async (a) => {
     let d: Deployed;
     try {
-      d = await a.deploy(i.files, "live", i.created, i.backup.mark);
+      d = await a.deploy(i.files, "live", i.created, i.backup.mark,
+        i.backup.seenRef ?? i.backup.liveRef);
     } catch (e) {
       if (!(e instanceof PartialDeploy)) throw e;
       return putBack(a, i, e.deployed,

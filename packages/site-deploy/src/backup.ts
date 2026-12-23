@@ -1,8 +1,7 @@
-// Backup before any write (step 5): files read, hashed, kept off the
-// host, with a restore rehearsed once on staging and its time
-// recorded. The live restore point is retaken under an hour before
-// release. A host that keeps every release (Vercel, Netlify,
-// Cloudflare) rolls back by a platform call; that is said, not hidden.
+// The copy taken before a publish (step 5): files read, hashed, kept
+// off the host. On a host of files it is a service to the client: the
+// way back does not depend on it (./switch). A host that keeps every
+// release (Vercel, Netlify, Cloudflare) rolls back by a platform call.
 import { createHash } from "node:crypto";
 import { ok, type Answer } from "./answer";
 import type { Backup } from "./adapter";
@@ -33,37 +32,19 @@ export function hashFiles(b: Backup): string {
   return h.digest("hex");
 }
 
-/** What the host held, as far as two copies can be told apart. */
-const stateOf = (b: Backup) => JSON.stringify([hashFiles(b), b.liveRef,
-  b.uncopied, b.absent, b.stamps]);
-
-/** Takes the backup, stores it, and rehearses the restore on staging. */
+/** Takes the copy and stores it. Nothing is written to the host. */
 export async function backUp(
   o: DeployOptions, h: HostRef, store: BackupStore, clock: Clock,
   paths?: string[],
-  /** A copy already stored and rehearsed: kept while nothing changed. */
-  known?: Backup,
 ): Promise<Answer<{ record: BackupRecord; backup: Backup }>> {
   return withHost(o, h, async (a) => {
     const takenAt = new Date(clock.now()).toISOString();
     const backup = await a.backup(paths);
-    const same = known !== undefined && stateOf(known) === stateOf(backup);
-    if (!same) await store.put(h.client, takenAt, backup);
-    const base = { takenAt, hash: hashFiles(backup),
+    await store.put(h.client, takenAt, backup);
+    return { backup, record: { takenAt, hash: hashFiles(backup),
       fileCount: backup.files.length, limits: backup.limits,
-      ...(backup.liveRef ? { liveRef: backup.liveRef } : {}) };
-    if (same) return { backup: known, record: { ...base,
-      rehearsal: { state: backup.files.length ? "done" as const
-        : "platform-rollback" as const, ms: 0 } } };
-    if (!backup.files.length) {
-      return { backup, record: { ...base,
-        rehearsal: { state: "platform-rollback" as const } } };
-    }
-    const t0 = clock.now();
-    const d = await a.deploy(backup.files, "staging");
-    await a.rollback({ deployed: d, backup });
-    return { backup, record: { ...base,
-      rehearsal: { state: "done" as const, ms: clock.now() - t0 } } };
+      ...(backup.liveRef ? { liveRef: backup.liveRef } : {}),
+      rehearsal: { state: "platform-rollback" as const } } };
   });
 }
 

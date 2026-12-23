@@ -14,12 +14,15 @@ export const LAUNCH = 'site-launch';
 export const launchOn = (env = process.env) =>
   Boolean(env.MARKETING_SITE_STAGING_ACCOUNT_ID);
 
+export const unsettled = (order) => Boolean(
+  order.siteLaunch?.switch?.pending || order.siteLaunch?.switch?.unproved
+  || order.siteLaunch?.release?.pending);
+
 export function launchDue(order, env = process.env) {
   if (!launchOn(env) || !order.signed?.includes('website-build')) return null;
-  const asked = order.siteLaunch ?? {};
-  if (asked.rollbackAsked || asked.closeRestore) return BACK;
-  // a half-done publish is put back whatever else has changed since
-  if (order.siteLaunch?.restore?.pending) return LIVE;
+  if (order.siteLaunch?.rollbackAsked) return BACK;
+  // a switch stopped part way is settled whatever else has changed since
+  if (unsettled(order)) return LIVE;
   const build = buildRecordOf(order);
   if (!build || (!order.approved && matchDue(order))) return null;
   const at = order.siteLaunch ?? {};
@@ -35,6 +38,5 @@ export function launchDue(order, env = process.env) {
 
 /** The run's number: the clock keeps a done step done, so each build,
  * and each request to go back, is a step of its own. */
-export const launchRound = (order) => order.siteLaunch?.closeRestore
-  ?? order.siteLaunch?.rollbackAsked
+export const launchRound = (order) => order.siteLaunch?.rollbackAsked
   ?? buildRecordOf(order)?.n;

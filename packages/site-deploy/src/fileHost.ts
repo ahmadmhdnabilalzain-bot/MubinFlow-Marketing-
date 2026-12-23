@@ -1,10 +1,7 @@
-// A host we reach as files: SFTP and cPanel share this. The backup is
-// every file read. The way back on a live site follows ./sent.ts.
-import type {
-  Backup, Deployed, HostAdapter, Made, Probe, Restore, SiteFile, Target,
-} from "./adapter";
-import { HostError, PartialDeploy } from "./adapter";
-import { restoreSent } from "./sent";
+// A host we reach as files: SFTP and cPanel share this. It reads, and
+// takes the client's copy; publishing is ./switch.
+import type { Backup, HostAdapter, Probe, SiteFile } from "./adapter";
+import { HostError } from "./adapter";
 import type { HostType } from "./hosts";
 
 export type FileOps = {
@@ -25,38 +22,27 @@ export type FileOps = {
 
 export type FileHostOptions = {
   type: HostType; platform: string; root: string; ops: FileOps;
-  /** Subfolder of `root` for staging, with its protection files. */
-  stagingDir: string; stagingGuard: SiteFile[];
   broad: boolean; maxFiles?: number; maxBytes?: number;
 };
 
 const join = (a: string, b: string) => `${a.replace(/\/$/, "")}/${b}`;
 
-async function walk(ops: FileOps, dir: string, out: string[], cap: number,
-  skip: string): Promise<void> {
+async function walk(ops: FileOps, dir: string, out: string[],
+  cap: number): Promise<void> {
   for (const name of await ops.list(dir)) {
     if (out.length > cap) throw new Error("too many files to back up");
     const p = join(dir, name.replace(/\/$/, ""));
-    if (p.endsWith(skip)) continue;
-    if (name.endsWith("/")) await walk(ops, p, out, cap, skip);
+    // our own release folders are no part of their site
+    if (/\/mf-[a-z0-9]{16}$/.test(p)) continue;
+    if (name.endsWith("/")) await walk(ops, p, out, cap);
     else out.push(p);
   }
 }
 
 /** The host answered that it will not give it; a fault on the way or
  * at the host is no answer, and is never taken for an absent file. */
-const saidNo = (e: unknown) => !(e instanceof HostError)
-  || e.code === "refused-by-host" || e.code === "not-found";
-
-/** A file that is already gone is taken away; only the host's own
- * listing can say that it is. */
-async function removeIfThere(ops: FileOps, root: string, path: string):
-Promise<void> {
-  try { await ops.remove(path); } catch (e) {
-    if (!await there(ops, root, path, new Map())) return;
-    throw e;
-  }
-}
+const saidNo = (e: unknown) => e instanceof HostError
+  && (e.code === "refused-by-host" || e.code === "not-found");
 
 /** Whether something is at `path` on the host now. Listings only of
  * folders seen to be there, so an error is a fault, not an absence. */
@@ -112,27 +98,13 @@ async function copyOf(o: FileHostOptions, paths: string[]):
       + "other such files cannot be copied by this route"] : [] };
 }
 
-/** The live folder as the rule of the way back sees it. */
-function liveOf(o: FileHostOptions) {
-  let seen = new Map<string, string[]>();
-  const at = (p: string) => join(o.root, p);
-  return {
-    async read(p: string) {
-      seen = new Map();
-      return await there(o.ops, o.root, at(p), seen)
-        ? o.ops.read(at(p)) : null;
-    },
-    stamp: (p: string) => o.ops.stamp?.(at(p)),
-    write: (p: string, bytes: Uint8Array) => o.ops.write(at(p), bytes),
-    remove: (p: string) => removeIfThere(o.ops, o.root, at(p)),
-  };
-}
+const bySwitch = () => new HostError("refused-by-host", "a site on this "
+  + "host goes live by the switch, not by writing over files");
 
 export function fileHost(o: FileHostOptions): HostAdapter {
   const cap = o.maxFiles ?? 5000;
-  const pathOf = (t: Target, p: string) =>
-    join(t === "staging" ? join(o.root, o.stagingDir) : o.root, p);
   return {
+    files: { root: o.root, ops: o.ops },
     type: o.type,
     async probe(): Promise<Probe> {
       const names = await o.ops.list(o.root);
@@ -142,7 +114,7 @@ export function fileHost(o: FileHostOptions): HostAdapter {
     async backup(only?: string[]): Promise<Backup> {
       if (only) return copyOf(o, only);
       const paths: string[] = [];
-      await walk(o.ops, o.root, paths, cap, o.stagingDir);
+      await walk(o.ops, o.root, paths, cap);
       const files: SiteFile[] = [];
       const uncopied: string[] = [];
       let bytes = 0;
@@ -170,48 +142,9 @@ export function fileHost(o: FileHostOptions): HostAdapter {
       return { files, uncopied, notes: [`${files.length} files read`],
         limits };
     },
-    async deploy(files, target): Promise<Deployed> {
-      const created: string[] = [];
-      // the guard goes first, and no file of the site replaces it
-      const guard = new Set(o.stagingGuard.map((f) => f.path));
-      const all = target === "staging"
-        ? [...o.stagingGuard, ...files.filter((f) => !guard.has(f.path))]
-        : files;
-      const done: Made[] = [];
-      const seen = new Map<string, string[]>();
-      const made = () => ({ id: `${target}-${all.length}`, target,
-        created, made: done, url: "" });
-      for (const f of all) {
-        created.push(f.path);
-        const id = pathOf(target, f.path);
-        try {
-          let was: Made["was"] = null;
-          if (await there(o.ops, o.root, id, seen)) {
-            const old = o.ops.faithful?.(id) === false ? null
-              : await o.ops.read(id);
-            was = old && o.ops.faithful?.(id) !== false
-              ? { bytes: old } : "kept";
-          }
-          done.push({ path: f.path, id, was });
-          await o.ops.write(id, f.bytes);
-        } catch (e) {
-          throw new PartialDeploy(e instanceof HostError ? e.code
-            : "host-error", e instanceof Error ? e.message : "fault",
-          made());
-        }
-      }
-      return made();
-    },
-    async rollback(r: Restore): Promise<void> {
-      if (r.backup.sent) return restoreSent(r.backup, liveOf(o));
-      // the rehearsal, in our own staging folder: what it noted goes back
-      const made = r.deployed.made;
-      if (!made) throw new HostError("not-restored", "there is no record "
-        + "of what was sent, so nothing was written over");
-      for (const m of [...made].reverse()) {
-        if (m.was === null) await removeIfThere(o.ops, o.root, m.id);
-        else if (m.was !== "kept") await o.ops.write(m.id, m.was.bytes);
-      }
-    },
+    // nothing of a client's is written over: a site goes live on a
+    // host of files by the switch (./switch)
+    deploy: async () => { throw bySwitch(); },
+    rollback: async () => { throw bySwitch(); },
   };
 }

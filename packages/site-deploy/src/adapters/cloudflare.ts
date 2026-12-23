@@ -26,6 +26,15 @@ export function cloudflareAdapter(o: CloudflareOptions): HostAdapter {
       "Cloudflare did not accept the request");
     return r;
   };
+  const live = async () => {
+    const result = obj((await get(root))["result"]);
+    if (!("canonical_deployment" in result)) throw new HostError(
+      "bad-answer", "Pages did not say which deployment is live");
+    const d = obj(result["canonical_deployment"]);
+    return { id: str(d["id"]), mark: str(obj(obj(d["deployment_trigger"])
+      ["metadata"])["commit_message"]) };
+  };
+  const canonical = async () => (await live()).id;
   return {
     type: "cloudflare",
     async probe(): Promise<Probe> {
@@ -39,19 +48,27 @@ export function cloudflareAdapter(o: CloudflareOptions): HostAdapter {
         broad: false };
     },
     async backup(): Promise<Backup> {
-      const r = await get(`${root}/deployments?env=production&per_page=1`);
-      const ref = str(obj(arr(r["result"])[0])["id"]);
-      return { files: [], liveRef: ref, limits: ["Pages keeps every "
+      // what serves production now, not the newest one made
+      const { id: ref, mark } = await live();
+      return { files: [], liveRef: ref,
+        ...(mark ? { liveMark: mark } : {}), limits: ["Pages keeps every "
         + "deployment; the restore point is the deployment now live"],
       notes: [ref ? `deployment ${ref} is the restore point`
         : "no earlier deployment: this is a first launch"] };
     },
-    async deploy(files, target) {
+    async deploy(files, target, _created, mark, planned) {
       const jwt = str(obj((await get(`${root}/upload-token`))["result"])
         ["jwt"]);
       if (!jwt) throw new HostError("bad-answer", "no upload token");
       const form = await uploadAssets(o.http, jwt, files);
       form.set("branch", target === "live" ? "main" : "staging");
+      if (mark) form.set("commit_message", mark);
+      // Pages has no call that switches to an upload: this read is the
+      // last thing before the one call that goes live
+      if (target === "live" && planned !== undefined
+        && await canonical() !== planned) throw new HostError(
+        "refused-by-host", "another release went live since this one was "
+        + "planned, so nothing was published over it");
       const r = await callJson(o.http, { method: "POST", headers: auth,
         url: `${root}/deployments`, body: form });
       const d = obj(r["result"]);
@@ -64,8 +81,7 @@ export function cloudflareAdapter(o: CloudflareOptions): HostAdapter {
       if (!to) throw new HostError("refused-by-host", "a first launch has "
         + "no earlier deployment; the pre-launch backup is the baseline");
       // only our own release is taken off production
-      const now = str(obj(obj((await get(root))["result"])
-        ["canonical_deployment"])["id"]);
+      const now = await canonical();
       if (now === to) return;
       if (now !== r.deployed.id) throw new HostError("not-restored",
         `production serves ${now || "nothing we can name"}, which we did `

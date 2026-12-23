@@ -10,7 +10,7 @@ import { uaeToday } from './uae-today.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
 import { inboxOf } from './launch-print.mjs';
-import { BACK, LIVE, STAGING } from './site-launch-due.mjs';
+import { BACK, LIVE, STAGING, unsettled } from './site-launch-due.mjs';
 import { keep, note, readJson, saveState, wait }
   from './site-launch-file.mjs';
 
@@ -109,8 +109,8 @@ async function up({ file, deps, order, jobNumber }, url) {
   return { ok: true, note: `live: ${url}` };
 }
 
-/** cPanel, Netlify, Vercel: the host's own connector, the confirmations
- * the client gave of their host's backup, and our form receiver. */
+/** cPanel, Netlify, Vercel: the host's own connector, the switch and
+ * our form receiver. */
 async function liveElsewhere(ctx, at, host) {
   const { order, file, deps, jobNumber } = ctx;
   const { goLiveElsewhere } = await pkg('launch/index.ts');
@@ -124,9 +124,7 @@ async function liveElsewhere(ctx, at, host) {
     inbox: inboxOf(order, deps.env ?? process.env) ?? undefined,
     approved: approvalOf(order),
     gates: `${at.stamp} filed through the flow's gates`,
-    state, save: saveState(file),
-    confirms: await deps.hostBackups?.(host) ?? [],
-    backups, sleep: deps.sleep,
+    state, save: saveState(file), backups, sleep: deps.sleep,
     // enquiries go to the inbox the client approved with the build
     receive: (files) => (deps.receive
       ? deps.receive({ client: order.client, job: jobNumber, files,
@@ -137,27 +135,28 @@ async function liveElsewhere(ctx, at, host) {
   if (!r.ok) return failed(ctx, LIVE, r);
   // the copies no way back needs any more start their 30 days
   await backups.retire?.(order.client,
-    [state.back?.key, state.backBefore?.key]);
+    ['first-copy', ...(state.switch?.history ?? []).slice(-2)]);
   return up(ctx, r.url);
 }
 
-/** A publish that stopped part way is undone before anything else is
- * asked of the order: approval, build or domain may have changed since. */
-async function undone(ctx, step) {
+/** A switch that stopped part way is brought to a known end before
+ * anything else is asked of the order. */
+async function settled(ctx, step) {
   const { file, deps, order, jobNumber } = ctx;
-  const state = order.siteLaunch ?? {};
-  if (!state.restore?.pending) return null;
+  if (!unsettled(order)) return null;
   const host = elsewhere(order);
   const backups = deps.backups?.(jobNumber);
   if (!host || !backups || !deps.options) {
     return failed(ctx, step, { code: 'not-restored', next: 'triage',
-      message: 'a publish stopped part way and the old site cannot be put '
-        + 'back: the access to the host is gone' });
+      message: 'a publish stopped part way and cannot be looked at: the '
+        + 'access to the host is gone' });
   }
-  const { restorePending } = await pkg('launch/restore.ts');
-  const r = await restorePending({ options: deps.options, host, backups,
-    state, save: saveState(file) });
-  return r.ok ? null : failed(ctx, step, r);
+  const { settleElsewhere, resultOf } = await pkg('launch/index.ts');
+  const out = await settleElsewhere({ options: deps.options, host, backups,
+    domain: order.hosting?.domain, state: order.siteLaunch,
+    save: saveState(file), sleep: deps.sleep });
+  const bad = out && out.code !== 'nothing-changed' ? resultOf(out) : null;
+  return bad ? failed(ctx, step, bad) : null;
 }
 
 async function live(ctx, at) {
@@ -186,12 +185,9 @@ async function live(ctx, at) {
  * nothing. */
 export async function siteLaunchStep({ file, step, jobNumber, deps = {} }) {
   const order = readJson(file);
-  if (order.siteLaunch?.closeRestore) {
-    return closeStep({ file, deps, order, jobNumber });
-  }
   if (step === BACK) return rollbackStep({ file, jobNumber, deps });
   const ctx = { file, deps, order, jobNumber };
-  const stuck = await undone(ctx, step);
+  const stuck = await settled(ctx, step);
   if (stuck) return stuck;
   ctx.order = readJson(file);
   const at = await siteOf(order, file, jobNumber);
@@ -204,37 +200,21 @@ export async function siteLaunchStep({ file, step, jobNumber, deps = {} }) {
 export const askRollback = (file) => keep(file,
   { rollbackAsked: Date.now() });
 
-/** The team closed a restore that could not be finished: the site is
- * left as it is and no call is made to the host. */
-async function closeStep({ file, deps, order, jobNumber }) {
-  const { closePending } = await pkg('launch/restore.ts');
-  const state = order.siteLaunch ?? {};
-  closePending(state, buildRecordOf(order)?.stamp);
-  saveState(file, { closeRestore: undefined, rollbackAsked: undefined,
-    problem: undefined })(state);
-  await deps.matterDone?.(order.client, jobNumber);
-  return { ok: true, note: 'the pending restore was closed by the team' };
-}
-
-/** cPanel, Netlify, Vercel: back to the copy kept at the publish. */
+/** cPanel, Netlify, Vercel: our block out, or the release before. */
 async function backElsewhere(ctx, host) {
   const { file, deps, order } = ctx;
   const { rollbackElsewhere } = await pkg('launch/index.ts');
-  const state = order.siteLaunch ?? {};
   const backups = deps.backups?.(ctx.jobNumber);
-  if (!backups) return wait('there is no sealed store of the old site');
+  if (!backups) return wait('there is no sealed store of what was written');
   const r = await rollbackElsewhere({ options: deps.options, host,
-    backups, state, stamp: buildRecordOf(order)?.stamp,
-    save: saveState(file) });
-  if (r.ok) {
-    keep(file, { rollbackAsked: undefined, problem: undefined });
-    await deps.matterDone?.(order.client, ctx.jobNumber);
-    return { ok: true, note: 'rolled back' };
-  }
-  // one that has started stays asked for until it is finished or the
-  // team closes it; one that could not start is dropped
-  if (!state.restore?.pending) keep(file, { rollbackAsked: undefined });
-  return failed(ctx, BACK, r);
+    backups, domain: order.hosting?.domain, state: order.siteLaunch ?? {},
+    save: saveState(file), sleep: deps.sleep });
+  // said once, on the queue; asking again is a new request
+  keep(file, { rollbackAsked: undefined });
+  if (!r.ok) return failed(ctx, BACK, r);
+  keep(file, { problem: undefined });
+  await deps.matterDone?.(order.client, ctx.jobNumber);
+  return { ok: true, note: 'rolled back' };
 }
 
 export async function rollbackStep({ file, jobNumber, deps }) {
@@ -249,11 +229,14 @@ export async function rollbackStep({ file, jobNumber, deps }) {
     host: hostOf(order), state: order.siteLaunch ?? {},
     save: (s) => keep(file, { ...s, prepared: undefined,
       rollbackAsked: undefined }) });
-  // nothing to go back to: the request is dropped, not asked for ever
-  if (r.code === 'nothing-to-roll-back') keep(file,
-    { rollbackAsked: undefined });
-  return r.ok ? { ok: true, note: `rolled back: ${r.url}` }
-    : wait(r.message);
+  if (r.ok) {
+    await deps.matterDone?.(order.client, jobNumber);
+    return { ok: true, note: `rolled back: ${r.url}` };
+  }
+  // refused: the request is dropped, told and put on the queue
+  keep(file, { rollbackAsked: undefined });
+  return r.code === 'nothing-to-roll-back' ? wait(r.message)
+    : failed({ file, deps, order, jobNumber }, BACK, r);
 }
 
 /** The dry run: names only, never a value. */

@@ -14,7 +14,7 @@ export const VERCEL: Call[] = [
   ["POST", at("/v2/files"), team],
   ["POST", at("/v13/deployments"), [...team, "forceNew",
     "skipAutoDetectionConfirmation"], ["name", "project", "target",
-    "files", "projectSettings", "meta"]],
+    "files", "projectSettings", "meta", "deploymentId"]],
   ["GET", at("/v13/deployments/*"), [...team, "withGitRepoInfo"]],
   ["GET", at("/v7/deployments"), [...team, "projectId", "target",
     "state", "since", "limit"]],

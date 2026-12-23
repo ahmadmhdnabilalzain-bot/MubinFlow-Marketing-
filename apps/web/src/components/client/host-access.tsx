@@ -110,7 +110,8 @@ const WAITS: Record<string, string> = { "wrong-domain": "waits-domain",
   "rolled-back": "waits-back", "not-restored": "waits-not-restored",
   "no-earlier-version": "waits-first", "token-rejected": "waits-key",
   "scope-too-narrow": "waits-key", "wrong-folder": "waits-folder",
-  "host-too-old": "waits-old" };
+  "host-too-old": "waits-old", "nothing-changed": "waits-nothing",
+  held: "waits-held" };
 
 /** Which host the card shows: the one just chosen or refused, else the
  * one whose key we hold, else the one the client named. */
@@ -157,9 +158,7 @@ export async function HostAccess(p: Props & { named: string;
   picked?: string | undefined; kept: string | null;
   liveAt?: string | undefined;
   /** Why the launch waits, as its code. */
-  waits?: string | null | undefined;
-  /** What could not be put back. */
-  left?: string[] | undefined }) {
+  waits?: string | null | undefined }) {
   const { say } = await launchWords("access");
   const words = await hostSay();
   const on = choiceOf(p.picked, p.access?.held ? p.kept : null, p.named);
@@ -177,9 +176,6 @@ export async function HostAccess(p: Props & { named: string;
         + "rounded-app-control bg-app-bad-wash px-4 py-3 text-app-bad"}>
       {words(Object.hasOwn(WAITS, p.waits) ? WAITS[p.waits]!
         : "waits-other")}</p> : null}
-    {p.left?.length ? <ul data-testid="launch-left" dir="ltr"
-      className="app-t-small -mt-2 mb-4 break-all">{p.left.map((f) =>
-        <li key={f}>{f}</li>)}</ul> : null}
     {!p.owner ? <p className="app-t-body" dir="auto">{p.access?.held
       ? say("held") : words("ownerOnly")}</p> : <>
       <Chooser job={p.job} on={on} />

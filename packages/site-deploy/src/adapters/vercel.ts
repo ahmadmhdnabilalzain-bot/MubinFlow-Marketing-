@@ -35,8 +35,13 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
         "content-length": String(bytes.length) } });
     return { sha, size: bytes.length };
   };
-  const current = async () => str(obj(obj((await project())["targets"])
-    ["production"])["id"]);
+  const current = async () => {
+    const p = await project();
+    // a field that is not there says nothing: it is not "no site"
+    if (!("targets" in p)) throw new HostError("bad-answer",
+      "Vercel did not say which deployment serves production");
+    return str(obj(obj(p["targets"])["production"])["id"]);
+  };
   const deployment = (id: string) => get(`/v13/deployments/${id}`);
   const marked = async (id: string, mark: string) =>
     str(obj((await deployment(id))["meta"])["mfMark"]) === mark;
@@ -56,10 +61,12 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
         && str(obj(d["meta"])["mfMark"]) === mark).map((d) => str(d["uid"]));
       const told = made && WAITING.includes(str(
         (await deployment(made))["readyState"]));
-      for (const id of new Set([...ours, ...(told ? [made] : [])])) {
+      const waiting = new Set([...ours, ...(told ? [made] : [])]);
+      for (const id of waiting) {
         await call(o.http, { method: "PATCH", headers,
           url: url(`/v12/deployments/${id}/cancel`) });
       }
+      return waiting.size;
     },
     async promote(to) {
       const projectId = str((await project())["id"]);
@@ -67,7 +74,7 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
         url: url(`/v10/projects/${projectId}/promote/${to}`) });
     },
   };
-  return {
+  const self: HostAdapter = {
     type: "vercel",
     async probe(): Promise<Probe> {
       await get("/v2/user");
@@ -108,4 +115,25 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
     },
     rollback: (r) => restoreRelease(releases, r, o.sleep),
   };
+  self.releases = {
+    upload: (files, mark) => self.deploy(files, "staging", undefined, mark),
+    async ready(id) {
+      const state = str((await deployment(id))["readyState"]);
+      return state === "READY" ? "ready"
+        : WAITING.includes(state) ? "waiting" : "failed";
+    },
+    current, marked,
+    /** The published promote call takes only a production deployment,
+     * so the preview we checked is built again as one: one call. */
+    async goLive(id, mark) {
+      const r = await callJson(o.http, { method: "POST", headers,
+        url: url("/v13/deployments"), body: JSON.stringify({ name,
+          project: name, deploymentId: id, target: "production",
+          meta: { mfMark: mark } }) });
+      if (!str(r["id"])) throw new HostError("bad-answer",
+        "no deployment id");
+      return str(r["id"]);
+    },
+  };
+  return self;
 }

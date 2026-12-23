@@ -7,7 +7,6 @@ import { HostError } from "../adapter";
 import { call, enc, obj, str, arr } from "../api";
 import { fileHost, type FileOps } from "../fileHost";
 import { type Http, json } from "../http";
-import { protectedStagingFiles } from "../staging";
 
 export type CpanelOptions = {
   facts: Record<string, string>; secret: string; http: Http;
@@ -161,10 +160,7 @@ async function serves(o: CpanelOptions, domain: string): Promise<boolean> {
 
 export function cpanelAdapter(o: CpanelOptions): HostAdapter {
   const root = o.facts["docroot"] ?? "/public_html";
-  const guard = protectedStagingFiles(o.review.user, o.review.pass,
-    `${root}/_staging/.htpasswd`);
-  return { files: { root, ops: cpanelOps(o) },
-    ...fileHost({ type: "cpanel", platform: "cpanel", root,
-    ops: cpanelOps(o), stagingDir: "_staging", stagingGuard: guard,
-    broad: true }), servesDomain: (domain) => serves(o, domain) };
+  return { ...fileHost({ type: "cpanel", platform: "cpanel", root,
+    ops: cpanelOps(o), broad: true }),
+  servesDomain: (domain) => serves(o, domain) };
 }

@@ -24,9 +24,12 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     /** Reads of the project before a promote shows; -1: never. */
     promoteDelay: 0, promoting: undefined as
       { to: string; left: number } | undefined,
-    promoteFails: false, refused: [] as string[], n: 0 };
-  const site = (path: string): HttpResponse => {
-    const files = deploys.get(state.stale ? "old" : state.live);
+    promoteFails: false, refused: [] as string[], n: 0,
+    /** Preview addresses answer 401, as behind the host's login. */
+    guarded: false };
+  const site = (path: string, id?: string): HttpResponse => {
+    if (id && state.guarded) return out(401);
+    const files = deploys.get(id ?? (state.stale ? "old" : state.live));
     const name = path.endsWith("/") ? `${path}index.html` : path;
     const got = files?.get(decodeURIComponent(name.slice(1)));
     return got ? out(200, got) : out(404, "not here");
@@ -46,7 +49,7 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
       const id = fresh();
       state.titles.set(id, u.searchParams.get("title") ?? "");
       if (!b.draft && !state.building) state.live = id;
-      return out(200, { id, deploy_ssl_url: "https://draft.example",
+      return out(200, { id, deploy_ssl_url: `https://${id}.preview.example`,
         required: Object.values(b.files) });
     }
     if (r.method === "PUT") {
@@ -89,16 +92,19 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     }
     if (r.method === "POST" && u.pathname === "/v13/deployments") {
       const b = JSON.parse(String(r.body)) as { target?: string;
-        files: { file: string; sha: string }[] };
+        files: { file: string; sha: string }[]; deploymentId?: string };
       const id = fresh();
       state.metas.set(id, (b as { meta?: object }).meta ?? {});
-      for (const f of b.files) {
+      for (const [k, v] of deploys.get(b.deploymentId ?? "") ?? []) {
+        deploys.get(id)!.set(k, v);
+      }
+      for (const f of b.files ?? []) {
         const got = blobs.get(f.sha);
         if (!got) return out(400, "missing_files");
         deploys.get(id)!.set(f.file, got);
       }
       if (b.target === "production" && !state.building) state.live = id;
-      return out(200, { id, url: "x.vercel.example" });
+      return out(200, { id, url: `${id}.preview.example` });
     }
     if (p[0] === "deployments" && r.method === "PATCH") {
       state.cancelled.push(p[1]!);
@@ -135,7 +141,8 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
   const api = kind === "netlify" ? "api.netlify.com" : "api.vercel.com";
   const http: Http = async (r) => {
     const u = new URL(r.url);
-    if (u.hostname !== api) return site(u.pathname);
+    if (u.hostname !== api) return site(u.pathname,
+      /^(.*)\.preview\.example$/.exec(u.hostname)?.[1]);
     const bad = outside(kind === "netlify" ? NETLIFY : VERCEL, r.method,
       u, fields(r));
     if (bad) {

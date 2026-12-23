@@ -20,7 +20,9 @@ export type SwitchState = {
   /** The folder whose write of `.htaccess` has not been read back. */
   pending?: string;
   /** They had no `.htaccess`, so an empty one is ours to take away. */
-  created?: boolean };
+  created?: boolean;
+  /** Switched to, and the live address not yet read since. */
+  unproved?: string };
 export type Copies = {
   put(key: string, files: SiteFile[]): Promise<void>;
   get(key: string): Promise<SiteFile[] | undefined> };
@@ -33,7 +35,7 @@ export type Outcome =
   /** Nothing of theirs was written. */
   | { code: "nothing-changed"; why: string; host?: string }
   /** It is not as it should be and we cannot mend it. */
-  | { code: "stuck"; why: string };
+  | { code: "stuck"; why: string; host?: string };
 
 export type Release = { files: SiteFile[]; print: string;
   redirects: Redirect[]; canon: Canon };
@@ -131,6 +133,7 @@ export async function clearUp(i: Switching): Promise<void> {
 }
 
 export async function publish(i: Switching, r: Release): Promise<Outcome> {
+  let wrote = false;
   try {
     if (await mendHalf(i) === "empty") return EMPTY;
     const seen = await look(i.site);
@@ -149,14 +152,41 @@ export async function publish(i: Switching, r: Release): Promise<Outcome> {
     await i.copies.put(next.name, [{ path: "block",
       bytes: new TextEncoder().encode(block) }]);
     if (seen.bytes === null) i.state.created = true;
+    i.state.unproved = next.name;
+    wrote = true;
     if (!await replace(i, next.name, (rest) => withBlock(block, rest))) {
       return { code: "nothing-changed", why: "your .htaccess "
         + "kept changing, or did not take our lines" };
     }
     return await proved(i, r, next, "live");
   } catch (e) {
-    return await afterFault(i, r, e);
+    const host = e instanceof HostError ? { host: e.code } : {};
+    // a fault before the one write: nothing of theirs was touched
+    return wrote || i.state.pending ? await afterFault(i, r, e)
+      : { code: "nothing-changed", why: why(e), ...host };
   }
+}
+
+/** A switch whose live address was never read: it stays when it serves
+ * what it says it is, else it is taken out. */
+export async function settle(i: Switching): Promise<Outcome | null> {
+  if (await mendHalf(i) === "empty") return EMPTY;
+  const name = i.state.unproved;
+  if (!name) return null;
+  const f = i.state.folders?.find((x) => x.name === name);
+  if (!(await look(i.site)).names.includes(name) || !f) {
+    delete i.state.unproved;
+    i.save();
+    return null;
+  }
+  const bad = await liveFaults(following(i.http, i.domain), base(i), f.id,
+    [], i.random);
+  if (bad.length) return await wayBack(i);
+  delete i.state.unproved;
+  i.state.history = [...(i.state.history ?? []).filter((n) => n !== name),
+    name];
+  i.save();
+  return { code: "live", name };
 }
 
 /** Live is said only after the live address has been read. */
@@ -171,10 +201,11 @@ async function proved(i: Switching, r: Release, f: Folder,
       : { code: "stuck", why: `${bad.join("; ")}; ${"why" in back
         ? back.why : ""}` };
   }
+  delete i.state.unproved;
   if (i.state.history?.at(-1) !== f.name) {
     i.state.history = [...i.state.history ?? [], f.name];
-    i.save();
   }
+  i.save();
   // tidying is never a reason to call a good switch bad
   await clearUp(i).catch(() => undefined);
   return { code, name: f.name };
@@ -221,6 +252,7 @@ export async function wayBack(i: Switching): Promise<Outcome> {
         : !rest.length && i.state.created ? null : rest);
     if (!switched) return { code: "stuck", why: "your .htaccess did not take "
       + "the change" };
+    delete i.state.unproved;
     if (on) i.state.history = (i.state.history ?? [])
       .filter((n) => n !== on.name);
     i.save();

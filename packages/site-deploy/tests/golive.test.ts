@@ -160,8 +160,8 @@ function memFiles(initial: Record<string, string>) {
   return { c, m };
 }
 
-describe("backup and the restore rehearsal", () => {
-  it("stores the files, hashes them and times a restore on staging",
+describe("the copy taken before a publish", () => {
+  it("stores the files and their hash, and writes nothing to the host",
     async () => {
       const mem = memFiles({ "/site/index.html": "old" });
       let t = Date.parse("2026-12-12T20:00:00Z");
@@ -171,7 +171,7 @@ describe("backup and the restore rehearsal", () => {
       const r = await backUp(o, hostRef("sftp"),
         { put: async (_c, at) => { put.push(at); } }, clock);
       expect(r).toMatchObject({ ok: true, record: { fileCount: 1,
-        rehearsal: { state: "done", ms: 1500 } } });
+        rehearsal: { state: "platform-rollback" } } });
       expect(put).toHaveLength(1);
       expect([...mem.m.keys()]).toEqual(["/site/index.html"]);
       if (r.ok) {

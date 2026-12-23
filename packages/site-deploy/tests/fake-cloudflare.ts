@@ -34,6 +34,7 @@ export function fakeCloudflare() {
   const versions = new Map<string, Script>();
   const crons = new Set<string>();
   const projects = new Map<string, Project>();
+  const notes = new Map<string, string>();
   const assets = new Map<string, Uint8Array>();
   const dns = new Set<string>();
   const fail: { on?: ((r: HttpRequest) => boolean) | undefined } = {};
@@ -161,7 +162,8 @@ export function fakeCloudflare() {
         JSON.parse(r.body as string).deployment_configs.production
           .services)) p.services[k] = v.service;
       return good({ subdomain: `${name}.pages.dev`,
-        canonical_deployment: p.live ? { id: p.live } : null });
+        canonical_deployment: p.live ? { id: p.live, deployment_trigger:
+          { metadata: { commit_message: notes.get(p.live) } } } : null });
     }
     if (tail === "upload-token") return good({ jwt: "upload-jwt" });
     if (tail === "domains") {
@@ -183,6 +185,7 @@ export function fakeCloudflare() {
     }
     const d = id("dep");
     p.deployments.set(d, files);
+    notes.set(d, String(form.get("commit_message") ?? ""));
     p.live = d;
     return good({ id: d, url: `https://${d}.${name}.pages.dev` });
   }

@@ -16,8 +16,8 @@ export const keep = (file, patch) => note(file, (o) => ({ ...o,
 /** What the launch steps themselves keep: written whole, so a key they
  * delete is gone from the order too. */
 const STATE = ['staging', 'prepared', 'live', 'previous', 'domain',
-  'rolledBack', 'failed', 'restore', 'draft', 'back', 'backBefore',
-  'tries'];
+  'rolledBack', 'failed', 'place', 'switch', 'release', 'canon', 'copy',
+  'pages'];
 export const saveState = (file, more = {}) => (s) => note(file, (o) => {
   const launch = { ...o.siteLaunch, ...more };
   for (const k of STATE) delete launch[k];

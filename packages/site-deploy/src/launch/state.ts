@@ -16,9 +16,6 @@ export type Released = Staged & { deployId: string;
   workerVersion?: string | undefined;
   /** Where that version's form answers. */
   action?: string | undefined };
-/** A kept copy, and the only place it may be put back. */
-export type Kept = { key: string; place: string;
-  deployId?: string | undefined };
 export type LaunchState = {
   staging?: Staged;
   /** The form Worker already put up for a build not yet switched. */
@@ -29,18 +26,18 @@ export type LaunchState = {
    * `seenAt` once the host sees their record. */
   domain?: { host: string; target: string; checkedAt: string;
     seenAt?: string | undefined };
-  /** The attempt under way. `pending`: it has written, or may have,
-   * and has not ended well, so it is restored before anything. */
-  restore?: Kept & { pending: boolean;
-    /** It takes the live publish back, as someone asked. */
-    undo?: boolean };
-  /** A copy stored for a build nothing was written of yet. */
-  draft?: { key: string; fingerprint: string };
-  /** What undoes the publish that is live, and the one before it. Only
-   * a publish that goes live moves these. */
-  back?: Kept; backBefore?: Kept;
-  /** Publishes that have written, for confirmations given for one. */
-  tries?: number;
+  /** The host and folder or site the two records below are of. */
+  place?: string;
+  /** A host of files: our folders and the one block (../switch). */
+  switch?: import("../switch/engine").SwitchState;
+  /** Pages: the release being made live, and what was live before. */
+  pages?: { mark: string; before: string };
+  /** A host of releases. */
+  release?: import("../switch/releases").ReleaseState;
+  /** What their address redirected before our block was in their rules. */
+  canon?: import("../switch/block").Canon;
+  /** Their site as it stood before the first launch. */
+  copy?: { taken: boolean; limits: string[] };
   /** The build taken down by hand: it is not put up again. */
   rolledBack?: string;
   /** Switches of one build that were put back, and when the last. */

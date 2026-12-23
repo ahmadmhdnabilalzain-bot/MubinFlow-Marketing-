@@ -69,8 +69,9 @@ export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
 export { checkLaunchAccess, LAUNCH_RIGHTS } from "./launch/access";
 export { checkHostAccess, hostFacts } from "./launch/host-check";
 export { goLiveElsewhere, type ElsewhereInput } from "./launch/elsewhere";
-export { placeOf, rollbackElsewhere, type BackInput }
-  from "./launch/restore";
+export { placeOf, rollbackElsewhere, settleElsewhere,
+  type BackInput }
+  from "./launch/over";
 export type { KeptBackups } from "./backup";
 export type { AccessCheck, LaunchRight } from "./launch/access";
 export { runScheduler } from "./scheduler";

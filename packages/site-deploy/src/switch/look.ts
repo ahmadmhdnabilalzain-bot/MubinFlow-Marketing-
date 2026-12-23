@@ -3,7 +3,7 @@
 // says whether it is ours.
 import type { SiteFile } from "../adapter";
 import type { Http } from "../http";
-import { shaOf } from "../sent";
+import { shaOf } from "./hash";
 import { pagesOf } from "../launch/checks";
 import { findBlocks, MARKER, type Found, type Redirect }
   from "./block";
@@ -36,13 +36,15 @@ export async function liveFaults(http: Http, base: string, id: string,
   }
   const bad: string[] = [];
   for (const page of pagesOf(files)) {
-    // a page the build redirects from shows the page it sends to
-    const shown = redirects.find((r) => r.from === page)?.to ?? page;
-    const file = files.find((f) => `/${f.path}`
-      .replace(/(^\/|\/)index\.html$/, "$1") === shown);
+    const fileOf = (at: string) => files.find((f) => `/${f.path}`
+      .replace(/(^\/|\/)index\.html$/, "$1") === at);
+    // a page the build redirects from shows the page it sends to, where
+    // the host reads that rule, and its own where it does not
+    const to = redirects.find((r) => r.from === page)?.to;
+    const shown = [fileOf(page), ...(to ? [fileOf(to)] : [])];
     const got = await get(encoded(page));
     if (got?.status !== 200) bad.push(`${page} did not answer`);
-    else if (file && shaOf(got.body) !== shaOf(file.bytes)) {
+    else if (!shown.some((f) => f && shaOf(got.body) === shaOf(f.bytes))) {
       bad.push(`${page} is not the page that was sent`);
     }
   }

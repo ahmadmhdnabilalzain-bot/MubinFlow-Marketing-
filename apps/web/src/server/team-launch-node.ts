@@ -1,13 +1,14 @@
-// A restore that cannot be finished, closed by one of our team: the
-// request is written on the job's order file and the runner, which
-// keeps the launch's record, does the rest. Loaded by file address.
+// A build that failed to launch three times waits for one of our team:
+// their "try again" clears the count on the job's order file, and the
+// runner takes it from there. Loaded by file address.
 import fs from "node:fs";
 import path from "node:path";
 
 type Env = Record<string, string | undefined>;
 type Order = { jobNumber?: string;
-  siteLaunch?: { restore?: { pending?: boolean };
-    closeRestore?: number } };
+  siteLaunch?: { failed?: { n?: number } } };
+/** As the launch counts them (site-deploy, launch/elsewhere.ts). */
+const MOST = 3;
 
 function read(env: Env, client: string, job: string) {
   const dir = env["MARKETING_ORDERS_DIR"];
@@ -19,21 +20,19 @@ function read(env: Env, client: string, job: string) {
   } catch { return null; }
 }
 
-/** Whether there is a restore to close, and it is not yet asked. */
-export function restoreOpen(client: string, job: string,
+export function launchHeld(client: string, job: string,
   env: Env = process.env): boolean {
-  const s = read(env, client, job)?.order.siteLaunch;
-  return Boolean(s?.restore?.pending) && !s?.closeRestore;
+  return (read(env, client, job)?.order.siteLaunch?.failed?.n ?? 0) >= MOST;
 }
 
-export function askClose(client: string, job: string, now: number,
+export function askRetry(client: string, job: string,
   env: Env = process.env): boolean {
-  if (!restoreOpen(client, job, env)) return false;
+  if (!launchHeld(client, job, env)) return false;
   const at = read(env, client, job)!;
-  const next = { ...at.order,
-    siteLaunch: { ...at.order.siteLaunch, closeRestore: now } };
+  const { failed: _, ...rest } = at.order.siteLaunch!;
   const part = `${at.file}.${process.pid}.part`;
-  fs.writeFileSync(part, `${JSON.stringify(next, null, 2)}\n`);
+  fs.writeFileSync(part, `${JSON.stringify({ ...at.order,
+    siteLaunch: rest }, null, 2)}\n`);
   fs.renameSync(part, at.file);
   return true;
 }

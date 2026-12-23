@@ -60,14 +60,13 @@ export async function teamMove(seat: Seat, id: string, move: Move,
   } catch { return { ok: false, code: "failed" }; }
 }
 
-export async function teamRestoreOpen(seat: Seat, client: string,
+export async function teamLaunchHeld(seat: Seat, client: string,
   job: string): Promise<boolean> {
-  return isTeamSeat(seat) && (await launch()).restoreOpen(client, job);
+  return isTeamSeat(seat) && (await launch()).launchHeld(client, job);
 }
 
-/** Closes a restore that waits; false when none does. */
-export async function teamCloseRestore(seat: Seat, client: string,
+/** Lets a held launch be tried again; false when none is held. */
+export async function teamRetryLaunch(seat: Seat, client: string,
   job: string): Promise<boolean> {
-  return isTeamSeat(seat)
-    && (await launch()).askClose(client, job, Date.now());
+  return isTeamSeat(seat) && (await launch()).askRetry(client, job);
 }

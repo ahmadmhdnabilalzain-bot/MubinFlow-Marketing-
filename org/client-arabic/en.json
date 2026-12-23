@@ -1501,10 +1501,20 @@
       "The new site did not load correctly and there was no ",
       "earlier version. Our team has been told."
     ],
+    "waits-nothing": [
+      "Your website was not published and nothing on your ",
+      "site was changed. Your host does not do something we ",
+      "need. Our team has been told. You can also use the zip ",
+      "and its guide."
+    ],
+    "waits-held": [
+      "Publishing failed several times, so it waits for one of ",
+      "our team. You do not need to do anything."
+    ],
     "waits-not-restored": [
       "We could not put your site back as it was before. Our ",
-      "team has been told. Any file named below is not as it ",
-      "was. You can also restore it from your host's backup."
+      "team has been told. You can also restore it from your ",
+      "host's backup."
     ],
     "waits-back": [
       "The new version did not load correctly, so your earlier ",

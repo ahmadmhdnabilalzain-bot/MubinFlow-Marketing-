@@ -24,6 +24,10 @@ export type Backup = {
   /** A hash of every file the publish sends, by path: the way back
    * writes over nothing else. */
   sent?: Record<string, string>;
+  /** The release read as live, where the way back goes elsewhere. */
+  seenRef?: string;
+  /** The mark the live release carries, where the host tells it. */
+  liveMark?: string;
   /** Carried by each release this publish makes, where the host keeps
    * releases, so that one whose id we never heard is still ours. */
   mark?: string;
@@ -63,7 +67,22 @@ export interface HostAdapter {
   servesDomain?(domain: string): Promise<boolean>;
   /** `created`: told the host's id as soon as there is one. */
   deploy(files: SiteFile[], target: Target,
-    created?: (id: string) => void, mark?: string): Promise<Deployed>;
+    created?: (id: string) => void, mark?: string,
+    /** The release live when this was planned: none other is replaced. */
+    planned?: string): Promise<Deployed>;
+  /** A host that keeps releases: one is uploaded where no visitor sees
+   * it, and made live by one call. */
+  releases?: {
+    upload(files: SiteFile[], mark: string):
+      Promise<{ id: string; url: string }>;
+    ready(id: string): Promise<"ready" | "waiting" | "failed">;
+    /** The release serving production, "" for none; throws when the
+     * host does not say. */
+    current(): Promise<string>;
+    /** Makes it live; the id that is then serving. */
+    goLive(id: string, mark: string): Promise<string>;
+    marked(id: string, mark: string): Promise<boolean>;
+  };
   rollback(r: Restore): Promise<void>;
 }
 

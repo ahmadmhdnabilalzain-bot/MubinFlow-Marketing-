@@ -6,7 +6,7 @@ import type { SiteFile } from "../adapter";
 import { HostError } from "../adapter";
 import type { FileOps } from "../fileHost";
 import type { Http } from "../http";
-import { shaOf } from "../sent";
+import { shaOf } from "./hash";
 import { folderRules, MARKER, notServed } from "./block";
 
 export type Root = { ops: FileOps; root: string };

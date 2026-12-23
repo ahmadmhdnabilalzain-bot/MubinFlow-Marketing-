@@ -76,13 +76,6 @@ export function launchCode(client: string, job: string,
   return orderOf(env, client, job)?.siteLaunch?.problem?.code ?? null;
 }
 
-/** What could not be put back, by name, to be shown with the code. */
-export function launchFiles(client: string, job: string,
-  env: Env = process.env): string[] {
-  const p = orderOf(env, client, job)?.siteLaunch?.problem;
-  return p?.code === "not-restored" ? p.files ?? [] : [];
-}
-
 export type Confirmed = { ok: true } | { ok: false;
   code: "nothing-waiting" | "unknown" | "changed" | "failed" };
 

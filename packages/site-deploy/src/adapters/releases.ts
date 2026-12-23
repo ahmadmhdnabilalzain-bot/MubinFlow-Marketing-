@@ -10,8 +10,8 @@ export type Releases = {
   current(): Promise<string>;
   /** Whether that release carries `mark`. */
   marked(id: string, mark: string): Promise<boolean>;
-  /** Cancels those still waiting that carry our mark or id. */
-  cancelOurs(id: string, mark?: string, keptRef?: string): Promise<void>;
+  /** Cancels those of ours not in a final state; how many it found. */
+  cancelOurs(id: string, mark?: string, keptRef?: string): Promise<number>;
   promote(to: string): Promise<void>;
 };
 
@@ -23,8 +23,13 @@ export async function restoreRelease(host: Releases, r: Restore,
   const to = r.backup.liveRef ?? "";
   const { id } = r.deployed;
   const mark = r.backup.mark;
-  // ours, and waiting: it must not go live after this
-  await host.cancelOurs(id, mark, to || undefined);
+  // ours, and waiting: it must not go live after this, so it is looked
+  // at again until none is left
+  for (let n = 0; await host.cancelOurs(id, mark, to || undefined); n++) {
+    if (n === TRIES) throw new HostError("not-restored", "a build of ours "
+      + "is still waiting and could yet go live");
+    await sleep(3000);
+  }
   const now = await host.current();
   if (now === to) return;
   if (!(now === id || (mark && now && await host.marked(now, mark)))) {
