@@ -73,7 +73,10 @@ horizontal axis, shows its underside and comes up as the first world.
 
 **Lobby** (A 164 to 232). A fixed three-quarter view, the island high
 in the middle over soft rings of cloud; words under it. The pointer
-does not turn or tilt the island. Small things move alone.
+does not turn or tilt the island. Small things move alone. Left alone,
+the lobby turns to the next world about every 16 s (starts A 163.9,
+179.5, 195.6, 211.6, 227.6; no click or drag), and the happiness count
+rises by one with each turn (A 163.6, 211.6).
 
 **World view** (A 232.7 to 234.8, P 31.3 to 34). Words fade (0.3 s),
 the island slides left and grows (1.2 s), a text column comes in from
@@ -156,11 +159,13 @@ bottom right. World view: island left two thirds, text right third,
 ## 9. Menu and moving about
 
 No menu. Round arrows move between worlds; the dashes mark which. In a
-world, "back to lobby" with arrows. The dashboard closes on "close
+world, "back to lobby" with arrows. The lobby also turns by itself
+(see 3). The dashboard closes on "close
 dashboard", share and panel on "close", settings on a cross; the panel
 has arrows to the other two hotspots. A speech bubble from the
 companion gives tips with a red timer line and closes on a cross or by
-itself. No language switch.
+itself after about 10 s (A 166.8 to 177.3, 235.7 to 246; P 34.8 to
+44.4). No language switch.
 
 - Settings: a white card grows out of its button in about 0.4 s
   (C 97.6 to 98.0) and folds back in about 0.3 s (C 111.0 to 111.3).
@@ -195,6 +200,7 @@ desert's near half is fields. The chip then reads 60 per cent.
 
 | element | at rest | on pointer | pressed or done |
 | --- | --- | --- | --- |
+| card before a choice | flat | lifts, white glow | |
 | companion card | upright | +6%, white glow, 0.3 s | others |
 | | | | tuck behind, 0.4 s |
 | continue | grey, off | | turns orange |
@@ -205,8 +211,10 @@ desert's near half is fields. The chip then reads 60 per cent.
 | | | | disc fills it |
 | settings button | blue with lip | | card grows out |
 
-A chosen card's deck of the other two shows behind it, with "change
-selection". Cursor: system arrow, hand on clickable things. Hover of
+Before a choice, whichever card is under the pointer lifts and glows
+while "continue" stays grey (A 134.9 to 142). After the click the
+chosen card does not react to the pointer. A chosen card's deck of the
+other two shows behind it, with "change selection". Cursor: system arrow, hand on clickable things. Hover of
 begin, explore, arrows and the top buttons was not held long enough on
 any recording to say; see "Where this stands".
 
@@ -260,7 +268,10 @@ Same order. One companion card at a time, swiped ("swipe to select a
 friend"), a continue button with a next arrow. Lobby: logo, share and
 two buttons on top, island in the middle, name, short "explore" between
 arrows, a blue foot bar with the companion, happiness and two counts.
-World view: scene on top with three "!" pins in place of named tags,
+Before the dive the title and story sit in one column; "enter without
+audio" is at the foot. The card back turns over once (P 9.1 to 9.5) and
+a round play button joins "continue" (P 10). World view: scene on top
+with three "!" pins in place of named tags,
 "what happened?" below, "read more", hold button as a foot bar; the
 companion covers the lower half with "tap to continue" and a timer
 line that runs out by itself (P 34.7 to 44.5). Quiz cards scroll
@@ -315,7 +326,10 @@ the action. No scene here is to be copied.
 
 ## Where this stands
 
-Second look by check-12, 2026-12-23. Not marked `studied`.
+Second look by check-12, 2026-12-23; a third by r21. Not marked
+`studied`. r21 opened the main walk and the phone walk again, all 151
+sheets, and added the lobby's own turning, the hover before a choice,
+and the bubble times.
 
 Sheets seen of made, counted by `tools/sheets-seen.mjs` (which takes
 no sheet opened with more than eight others): main walk desktop 130
