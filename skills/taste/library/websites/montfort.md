@@ -11,9 +11,12 @@
   every sheet read. Menu and Trading page 62 s: every sheet read. Phone
   (520 x 1126) 93 s: every sheet read. A second desktop visit of 754 s:
   every page of it, one picture a second, the moments timed below closer.
-- Status: second look unfinished; see "Where this stands" at the end.
+- Status: second look done, 2026-12-23 (see "Second look" at the end).
 - Store: montfort/ (desktop-walk.mp4, desktop-menu-trading.mp4, frames in
   *-study-j-montfort-frames.tar with its list *-montfort-frames.md)
+
+"Return" times are the return visit's desktop recording (20 min 14 s, the
+same day, drawn 1920 wide); phone 390 wide, tablet 768 x 1024.
 
 Times: desktop-walk.mp4 unless "menu" (second recording). The faint blue box
 over header and wordmark (6.6 to 49 s) is the recorder's, not the site's.
@@ -31,6 +34,16 @@ Contact is a solid blue page (#2c638b): three office photographs, the three
 addresses with phone and mail, a media address, a helpline and compliance
 lines. No form anywhere.
 
+Return visit added: a News page (three columns, six rows of cards labelled
+Events, In Focus or Authority; FIRST, arrow, 1, arrow, LAST; a solid blue
+footer with News, Privacy, Terms, where other pages end in white). Privacy
+and Terms of Use are plain white text documents under the header. The
+footer's ESG link goes to the home sustainability chapter. The Trading
+page runs on to product cards among the barrels (crude, marine fuels,
+gasoline, LPG, gas and power, fuel oil, distillates, naphtha, low carbon),
+a Metals part with wire-frame beams, two rail ticks (Oil, Metals) and the
+white footer.
+
 ## 2. Arrival
 
 - 2.0 s: flat white. No spinner, no count, nothing moves.
@@ -38,6 +51,9 @@ lines. No form anywhere.
 - 5.7 s: the whole mountain scene appears at once with logo and scroll hint;
   5.9 to 6.1 s a short line under the first nav item draws in.
 - No gate or start button. 3.7 s from blank page to picture.
+- Return visit: white from 2 to 4 s, a consent banner (Cookiebot, "Allow
+  all" and "Deny", we pressed Deny) by 3 s, picture by 6 s. A round badge
+  stays bottom left afterwards; News carries a count of 29.
 
 ## 3. Shot list
 
@@ -212,6 +228,12 @@ and dark switch.
   thin vertical streaks of light fall through the cloud. Leaving reverses it
   in about 2 s. Clicking floods the preview with the division's colours in
   about 1.5 s. This is the site's signature answer to the visitor.
+- Hover in the open menu (return 15:25): the name turns dark, steps right,
+  and a white dot and a hairline appear beside and under it.
+- News link hover (return): a ring round the count.
+- Phone: MENU opens a full pale list of the five divisions with dividers,
+  and Terms, Privacy, ESG, Contact at bottom right; Contact opens from it.
+  The press to words took under 1 s. CLOSE returns to the page.
 - No language switch seen.
 
 ## 10. Page changes
@@ -227,17 +249,32 @@ the pointer resting on the name.
 Home to Trading (menu 31.0 s): fade to white in 0.3 s; white held 0.5 s; the
 mountain fades up through a grey veil (31.8 to 32.3 s); the title types in
 (32.2 to 33.0 s). About 2 s from click to words. Only the header carries over.
+Footer to Privacy or Terms (return): a grey-blue fade of about 1 s. Footer
+to ESG: white, then the sustainability chapter (3:05 to 3:10). News: a
+white wipe. Up arrow: back to the hero in about 1 s.
 
 ## 11. Buttons, links, cursor
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Nav item | pale small caps | underline slides, mountain preview | page |
-| Text button | caps, white disc, line | not filmed | not filmed |
-| Round plus | thin circle | not filmed | not filmed |
-| Tabs (ESG) | first underlined | not filmed | not filmed |
-| Menu | word, two dots | not filmed | overlay, 1.1 s |
+| Nav item | pale small caps | underline slides, preview | page |
+| Text button | caps, white disc | disc crosses to left | wipe, page |
+| Round plus | thin circle | fills white | paragraph unfolds |
+| ESG tabs | first underlined | underline grows | list swaps, 1 s |
+| Carousel dot | small dot | none seen | photos turn |
+| Menu | word, two dots | (see section 9) | overlay, 1.1 s |
+| News | word, count | ring | News page |
+| Up arrow | thin circle | none seen | back to top |
+| Rail ticks | short lines | none seen | none seen |
 | Sound | ring, flat line | ring pulls on, hand | wave runs: on |
+
+The text button at 30 a second (return 7:34.6 to 35.0): a second white
+disc grows left of the label while the right one shrinks to nothing, the
+label stepping right, in about 0.35 s. The round "read more" button under
+"We provide energy solutions" was hovered and pressed (6:52 to 6:58) and
+nothing unfolded; the same button in the sustainability block does unfold.
+The dots rotate the three photographs, the middle one grows, the caption
+fades and the partner logos change (poverty, women, education).
 
 Cursor: system arrow until about 31 s after the start, then a thin ring round
 it that trails by about 0.3 s when the pointer moves and settles on it at
@@ -247,8 +284,9 @@ rest. Over the peaks the ring shows two dots and the pointer a grab hand.
 
 Press and drag on the hero was tried once (273 to 275 s): the ring stayed on
 the grab hand and the view did not visibly turn. Hovering the division names
-is the real play (section 9). Three tabs (environmental, social, governance)
-and a three-dot photograph carousel exist; not yet clicked.
+is the real play (section 9). The three tabs (environmental, social,
+governance) and the three-dot photograph carousel answer a press as in
+section 11.
 
 ## 13. Pictures and film
 
@@ -267,7 +305,9 @@ press (heard on the
 track from 52.3 s, wave in the button), off again at about 545 s (flat line)
 and back on at 554.6 s. A continuous low bed with regular overtones, loudest
 under 1 kHz, peak -12 dB; measured on the track, not heard by a person. The
-phone recording is silent throughout (never switched on).
+first phone recording is silent; on the return visit the phone recording
+carries sound (peak -12 dB) after presses, and the tablet one is silent.
+Any first press on the page starts it.
 
 ## 15. Words
 
@@ -297,14 +337,31 @@ partner logos 2 x 2; footer offices stack and drop the link list. Thin grey
 headings on the dark foliage are hard to read. A news count badge sits by
 News; truncated paragraphs end in a round down-arrow button and a round
 up-arrow sits lower right. Over Arabia on the phone globe no office label
-showed. Not tried: the phone menu, any
-tap, the ESG tabs. No tablet look.
+showed. On the return visit: the menu (section 9); a tap on an ESG tab
+swaps its icons and list; scrolling up brings a white header card that
+covers the tabs. A real defect on the Contact page: every mail address
+reads as the literal words "[email protected]".
+
+Tablet (768 x 1024): the same hero and stacking; five ESG icons fit one
+row; the header card returns on scrolling up; the globe shows city labels
+(Copenhagen, Switzerland); footer offices in one narrow column.
 
 ## 18. Speed
 
 Blank from 2.0 s, header 3.9 s, picture 5.7 s (3.7 s from blank page) on an
-RTX 4090 and data-centre line. Menu fully open 1.1 s after the press. Frames
-a second and weight: not measured yet.
+RTX 4090 and data-centre line. Menu fully open 1.1 s after the press.
+
+| Figure (return visit) | Desktop | Phone |
+|---|---|---|
+| Frames a second | 60 | 60 |
+| First paint | 0.4 s | 0.7 s |
+| Network quiet | 3.5 s | 4.0 s |
+| Page height, px | 19015 | 16041 |
+| Requests / weight | 58 / 12.3 MB | 57 / 12.3 MB |
+
+Six 3D model files (globe 6.7 MB, sustainability 2.2, mountains 1.5, three
+under 0.13 MB) and one 110 KB light map. The phone loads the same weight as
+the desktop.
 
 ## 19. The owner's words
 
@@ -346,22 +403,25 @@ A cheaper version: a stock mountain photo, gradient cards, four icons.
   stands without WebGL, fewer chapters and a designed not-found page.
 - An idea to adapt, never a scene to copy.
 
-## Only a visit can answer
+## Second look
 
-1. Phone menu and taps; a tablet look.
-2. News, ESG, Privacy and Terms pages; the Trading page to its foot.
-3. Hover and press of: text buttons, round plus, ESG tabs, carousel dots,
-   News, up arrow, footer links.
-4. Frames a second at rest and in the heaviest chapter; weight.
+2026-12-23. Every sheet of every recording was opened, eight or fewer at a
+time. Sheets opened of made: desktop 207 of 207 sheets (first walk, menu,
+second visit, return); phone 50 of 50 sheets; tablet 5 of 5 sheets; hovers
+at 30 a second 6 of 6 sheets.
 
-## Where this stands
+Corrected: the five Fort Energy advantage blocks each have a round plus;
+the Maritime statement lies across the red hull; a change from division to
+division by the header takes about 8 s through cloud; a press and drag on
+the open picture starts the sound; the phone does play sound.
 
-Checker check-13, 23 December. Sheets seen of made (tools/sheets-seen.mjs):
-desktop walk 96 of 111, phone 32 of 32, menu recording 23 of 23, second
-desktop visit at one a second 38 of 38. Not marked studied.
+Closed by the return visit: phone menu and taps, tablet, News, ESG, Privacy,
+Terms, the Trading page to its foot, hover and press of the controls in
+section 11, frames and weight.
 
-- Open: the 15 walk sheets; the items under "Only a visit can answer".
-- The writer's branch (claude/w-sector-bar-study-j, 0cdee811) has a newer
-  text with its own return visit, not merged here. Merge the two first; its
-  claims were not checked.
-- Next: merge, open the 15 sheets, then one return visit.
+Unseen: the text of single news articles (only the list was opened); the
+Capital, Maritime and Fort Energy pages at phone and tablet width (the
+return visit's time went on the open list); Fort Energy's own domain
+(another site); the mail links (we send nothing); how it sounds to a person
+and how it runs on a real handset (measured on a cloud machine with an
+emulated screen).

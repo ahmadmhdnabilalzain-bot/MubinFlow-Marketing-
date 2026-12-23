@@ -5,15 +5,18 @@
 - Business and audience: data, agent and game products with a token; users,
   token holders, investors and partners
 - Source: the owner's reference list (rule 5af); studio credit as listed in
-  our bar file: Resn (not checked on an award page yet)
+  our bar file: Resn (no award page
+  opened)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
-- Status: second look unfinished; see "Where this stands" at the end.
+- Status: second look done, 2026-12-23 (see "Second look" at the end).
 - Store: zentry/ (desktop-walk.mp4, phone-walk.mp4, frames in
   *-study-j-zentry-frames.tar with its list frames.md)
 
 Times are minutes and seconds on desktop-walk.mp4 (475 s); "phone" times
 are on phone-walk.mp4 (50 s). The first 0.9 s is the previous page.
+"Return" times are the return visit's desktop recording (11 min 30 s, the
+same day, drawn 1920 wide); phone 390 wide, tablet 768 x 1024.
 
 ## 1. Page list
 
@@ -21,8 +24,13 @@ Home, About and Contact in the header; zTerminal, Radiant and Zigma lead to
 other sites (arrow marks). "Products" opens a full-screen dark layer;
 "Whitepaper" is a document link. Footer: Home, About, Contact, the five
 products (one greyed), Discord, X, YouTube, Medium, Media Kit, Privacy
-Policy. Visited: home, About to its stack chapter, Contact, the Products
-layer.
+Policy. Visited: home, About to its foot, Contact, the Products layer,
+the phone burger menu, Privacy Policy and a wrong address.
+
+The window title is "Zentry: Human-Agentic OS Where Life, AI, and Data
+Converge". Privacy is a violet page with a huge heading, effective date
+27/03/2024. A wrong address gives the framework's bare "500 This page is
+temporarily unavailable", with no header and no way back.
 
 ## 2. Arrival
 
@@ -70,7 +78,7 @@ Ch 4, products (1:28 to 1:50)
 - Large rounded panels one shade darker than the page: a full-width zData,
   zAI and zTerminal side by side, sliding at different speeds.
 - "Integrated apps" text fades in (1:41.7, about 0.4 s); Radiant and Zigma
-  panels carry white text on pale grey that cannot be read.
+  panels carry white text on pale grey that is unreadable.
 - No picture showed in any panel.
 
 Ch 5, "The symbiotic world powered by ZENT" (1:52 to 2:26)
@@ -97,10 +105,11 @@ Ch 8, partners (3:04 to 3:15)
   turns lime as you scroll, and its logo shows at the right.
 
 Ch 9, call and foot (3:17 to 3:28)
-- A black box with violet striped slabs and a stepped pale shape that covers
-  the middle of "Build the foundation for tomorrow's generation". It stayed
-  covered for over a minute of standing still. "Contact us" pill under it,
-  then a violet gradient footer.
+- A black box with violet striped slabs and a stepped pale shape that on the
+  first walk covered the middle of "Build the foundation for tomorrow's
+  civilization" for over a minute of standing still. On the return visit the
+  same heading stood clear (return 5:07 to 5:11), so the fault is not
+  constant. "Contact us" pill under it, then a violet gradient footer.
 
 Return (4:49 to 4:59): the whole page runs back up in under 10 s.
 
@@ -166,9 +175,14 @@ ch 7). The header turns dark or light to match. No user switch.
 - Scrolling down hides the header. A nudge up slides a black rounded bar with
   the whole header down in about 0.3 s. The bar also came down now and then
   in a slow downward scroll (6:16.8 to 6:21.5).
+- In the Products layer the wheel moves the choice one name at a time, the
+  names sliding up and the cards turning (return 1:33 to 1:54); zTerminal's
+  cluster of balls pulses on its own; the X gets a ring under the pointer.
 - Under the pointer the logo gets a thin outlined box and a hand.
 - The current page's link is ringed.
-- Phone: logo, "Products" pill, a two-line burger (not opened).
+- Phone: logo, "Products" pill, a two-line burger. It opens a violet sheet
+  with three huge numbered names (zTerminal with an arrow, About, Contact),
+  Media Kit at the foot and an X; the names swing in within a second.
 
 ## 10. Page changes
 
@@ -191,7 +205,13 @@ About: a violet slab with the Z mark rises, tilts level and fills the screen;
 "Our project: human-agentic operating system" with a glass orb on a starred
 card; "Our mission" in three centred lines; the ground fades to black for
 "Zentry stack", then three layers one at a time (zApp, zAI, zData), name left
-and paragraph right, on a ground that warms to dark violet.
+and paragraph right, on a ground that warms to dark violet. Below that
+(return 9:47 to 10:45): "New approach to intelligence", "Symbiotic reality
+for human & AI" and "Investments & partnerships", each a tilted violet card
+with its own 3D beside huge words; the same figures and partner list as
+home; two outlined boxes, "Join Zentry" and "Get in touch"; the footer.
+
+Footer to Privacy uses the same Z loader.
 
 Contact: huge "Contact us", a violet card covered in moving dot waves that
 levels as you scroll, then "Get in touch with us" and four numbered blocks
@@ -204,28 +224,40 @@ No form.
 |---|---|---|---|
 | Header link | white capitals, arrow | white pill | ringed on its page |
 | Logo | wordmark | thin box, hand | not shown |
-| Products, Whitepaper | pale pills | not shown | not shown |
-| Enter vault | black pill | not shown | not shown |
-| Partner name | pale | lime by scroll | not shown |
-| Contact us | outlined pill | not shown | not shown |
+| Products pill | pale pill | none seen | dark layer |
+| Whitepaper pill | pale pill | none seen | a document link |
+| Enter vault | black pill | none seen | leads out, unpressed |
+| Accordion row | grey small caps | hand | scrolls to that row |
+| Partner name | pale | lime by scroll | none seen |
+| Contact us | pale pill | pill skews | contact page |
+| Footer link | black on violet | black block | page |
+| Join / Get in touch | outlined box | turns lime, leans | page |
+
+At 30 a second: the footer link's black block, slightly askew, appears
+within one frame and the word turns violet (return 7:45.0). The box hover
+turns lime within one frame, then over about 0.15 s its lower edge leans
+into a slant and its pill turns black (10:34.6).
 
 System pointer only; no custom cursor. A thin outlined box showed at the top
 left while the pointer rested on the logo.
 
 ## 12. Play
 
-No drag or game seen. The pointer rested mid screen over the net and the
-glass ball through long stretches and nothing changed near it; it was not
-swept across them, so an answer to movement is still to be tried.
+No drag or game seen. On the return visit the pointer was set at several
+places over the net (0:25 to 0:46); the net went on folding by itself and no
+change followed the pointer in a way the eye could separate from that.
 
 ## 13. Pictures and film
 
 No photograph or film seen: all is type, flat shapes, partner logos and
-live-drawn 3D. The empty product panels may be meant to hold film.
+live-drawn 3D. The empty product panels stayed empty on the return visit at
+all three widths; the only product art is in the Products layer (game
+screens for Radiant, a drawn figure for Zigma).
 
 ## 14. Sound
 
-None: the track is silent but for its last second. No sound switch seen.
+None: the first track is silent but for its last second, and all four
+return recordings are silent throughout (peak -91 dB). No sound switch.
 
 ## 15. Words
 
@@ -252,14 +284,31 @@ Contact page gives four mail addresses.
   across the caption as two stray lines until about 34 s, on a blank pale
   screen. The second visit showed the same.
 - Panels stack, one column, fading up in about 0.5 s, empty.
-- The walk ends at the zAI panel (50 s): nothing below it was filmed.
-- Frame rate and tablet: not measured.
+- Return visit, to the foot: the card is again a thin empty outline; below
+  zAI come zTerminal, Radiant (white text unreadable), "The symbiotic world"
+  with its list, the mission, the figures stacked and staggered, the partner
+  list under a paragraph on "our partners", the call box, a two-column
+  footer. The header leaves on scroll.
+- Tablet (768 x 1024): the header does not fit (zTerminal is cut off at the
+  right edge and the wordmark touches the Products pill); body text crosses
+  the bright net; scrolling back up from the foot, the screen stays blank
+  lavender for about 10 s where sections should be.
 
 ## 18. Speed
 
-- On the recording machine (RTX 4090, data centre line): mark at 3.2 s, hero
-  at 8.5 to 9.75 s.
-- Frame rate and weight: not read.
+On the first walk's machine (RTX 4090, data-centre line): mark at 3.2 s,
+hero at 8.5 to 9.75 s.
+
+| Figure (return visit) | Desktop | Phone |
+|---|---|---|
+| Frames a second | 60 | 60 |
+| First paint | 0.3 s | 0.3 s |
+| Network quiet | 6.1 s | 6.0 s |
+| Page height, px | 18027 | 13011 |
+| Requests / weight | 174 / 6.1 MB | 143 / 5.0 MB |
+
+Script is 3.2 MB and fetched data 2.7 MB of the desktop weight; no 3D model
+or texture file is loaded, so the net and the objects are built in code.
 
 ## 19. The owner's words
 
@@ -267,7 +316,7 @@ Contact page gives four mail addresses.
 - "In front of and behind massive hero typography": seen behind the words;
   in front of them not seen.
 - "Real-time distortion shaders": the net deforms continuously; whether the
-  pointer drives it was not shown.
+  pointer drives it did not show.
 
 ## 20. Why it feels expensive
 
@@ -302,28 +351,23 @@ a card grid.
   [judgment]), and a still picture when 3D cannot run.
 - An idea to adapt, never a scene to copy.
 
-## Only a visit can answer
+## Second look
 
-1. Contact page, Products drop-down, burger menu, privacy, not-found, and a
-   real click on About.
-2. About below its second heading.
-3. Hover and press on header links, pills, "Enter vault", "Contact us",
-   partner names, footer links.
-4. Whether the net, ball or call box answer the pointer, and whether a move
-   of the pointer uncovers the call heading.
-5. Whether the product panels ever show a picture or film.
-6. Phone: the card again (to rule out a one-off), and everything below zAI.
-7. Tablet width.
-8. Frame rate, weight, and the start time on a second load.
-9. Whether any control starts sound.
+2026-12-23. Every sheet of every recording was opened, eight or fewer at a
+time. Sheets opened of made: desktop 192 of 192 sheets (first walk, second
+look, return); phone 27 of 27 sheets; tablet 4 of 4 sheets; hovers at 30 a
+second 4 of 4 sheets.
 
-## Where this stands
+Corrected: the call heading ends "civilization"; its cover is not constant;
+the empty panels hold at all widths; Contact us is a filled pale pill; About
+runs on well past the stack to two boxes and the footer.
 
-Checker check-13, 23 December. Sheets seen of made (tools/sheets-seen.mjs):
-desktop walk 158 of 158, phone 16 of 16. Not marked studied.
+Closed by the return visit: Contact, Products layer, burger menu, Privacy,
+wrong address, About to its foot, hover and press in section 11, phone to
+its foot, tablet, frames, weight and sound.
 
-- Open: everything under "Only a visit can answer". No return visit was
-  recorded. Hover, press and timed moments were not all redone at 30 a
-  second.
-- Next: the return visit, then close-ups, then the table and the mark.
-- Check the writer's branch for later changes before editing.
+Unseen: Enter vault under the pointer and pressed (the pointer stopped just
+beside the pill, and it leads off the site); the outside product sites,
+careers, whitepaper and social links (other sites); the mail links (we send
+nothing); the start time on a second load (each visit began cold); how it
+runs on a real handset (a cloud machine with an emulated screen).
