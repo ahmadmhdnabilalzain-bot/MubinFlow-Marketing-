@@ -21,17 +21,17 @@ measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 271 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 274 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4794 sources, 26509 KB.
+4795 sources, 26510 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 222 KB |
 | craft | 1694 | 10891 KB |
-| taste | 78 | 232 KB |
+| taste | 79 | 232 KB |
 | studies | 2697 | 13558 KB |
 | review-bar | 251 | 1322 KB |
 | order-steps | 45 | 284 KB |
@@ -46,7 +46,7 @@ Ingest journal: 271 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1786 sources (10621 KB) are common to every service and copied into this one;
-2471 (12923 KB) are shared with some services; 537 (2969 KB) are this
+2472 (12924 KB) are shared with some services; 537 (2969 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -66,8 +66,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 403 KB | 103165 |
-| review | 232 KB | 59360 |
+| make | 403 KB | 103201 |
+| review | 232 KB | 59396 |
 | plan | 194 KB | 49637 |
 | study | 542 KB | 138769 |
 | all | 188 KB | 48187 |
