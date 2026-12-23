@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2780,
-   "bytes": 14821871
+   "files": 2781,
+   "bytes": 14823625
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 242,
-   "bytes": 1319953
+   "files": 244,
+   "bytes": 1324086
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -737,27 +737,27 @@
   },
   "website/taste": {
    "files": 93,
-   "bytes": 297329
+   "bytes": 297461
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 405458
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238713
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137068
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238713
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137068
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
+     "08ab14362273dca2",
      "taste",
-     5878
+     6010
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42122,6 +42122,22 @@
        2558
       ]
      },
+     "sector-bars": {
+      "food-beverage-culinary.md": [
+       "Food, beverage and culinary: the minimum website",
+       "The owner's floor for this sector. No site of o...",
+       "b77b882cf9c61851",
+       "review-bar",
+       3917
+      ],
+      "index.md": [
+       "Sector floors for websites",
+       "The least a client's website must do in its sec...",
+       "808cac5a2c45e03f",
+       "review-bar",
+       216
+      ]
+     },
      "social": {
       "apple-airpods-pro.md": [
        "Apple: AirPods Pro product page (UAE)",
@@ -42590,9 +42606,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "cff05064aebd8f16",
+       "e3b13dd09037835d",
        "studies",
-       15531
+       15592
       ],
       "into-the-storm.md": [
        "Into the Storm",
@@ -42768,6 +42784,13 @@
        "dbfc501d9f2f776a",
        "taste",
        2995
+      ],
+      "umami-land.md": [
+       "Umami Land",
+       "https://www.lovethework.com/en/work/campaigns/u...",
+       "321d6a15904a752a",
+       "studies",
+       1693
       ],
       "varazdin-novogradnja.md": [
        "Varaždin Novogradnja",
