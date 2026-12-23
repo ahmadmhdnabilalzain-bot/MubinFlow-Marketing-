@@ -11,6 +11,7 @@ export function initMenu({ onLock }) {
     drawer.classList.remove("is-open");
     open.setAttribute("aria-expanded", "false");
     onLock(false);
+    clearTimeout(hide);
     hide = setTimeout(() => { drawer.hidden = true; }, 600);
     open.focus();
   };

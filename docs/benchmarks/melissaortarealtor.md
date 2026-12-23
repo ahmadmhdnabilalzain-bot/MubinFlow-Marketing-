@@ -11,8 +11,8 @@ creator-led, hook-and-tour reel.
 
 ## Account facts
 
-- Melissa Orta, Southwest Florida realtor (Lehigh Acres, LaBelle, Fort
-  Myers), "Ranked Top 1%", brokerage logo "MO Melissa Orta, Marzucco
+- [Realtor], Southwest Florida realtor (Lehigh Acres, LaBelle, Fort
+  Myers), "Ranked Top 1%", brokerage logo "MO [Realtor], Marzucco
   Real Estate". 55,376 followers, verified, 910 posts.
 - Pulled: 24 reels (3 older top performers from May to July 2026, and 21
   between 22 Oct and 10 Dec). Posts, carousels and highlights not pulled
@@ -33,7 +33,7 @@ creator-led, hook-and-tour reel.
   Lehigh price, a lip-sync to a hip-hop line, a bullet in a pipe CGI, a
   viral fight clip, a chair-hit meme, a masked-intruder skit, an
   optical-illusion about fake props, a Halloween witch. Then the pitch.
-- Shots: Melissa to camera in a black dress and heels, handheld or gimbal,
+- Shots: [Realtor] to camera in a black dress and heels, handheld or gimbal,
   walking into new-build homes; interior tour with whip pans; aerial
   drone for lots and shops; kitchen, bedroom, bath; end on a gold house-
   icon logo and brokerage wordmark.
@@ -50,7 +50,7 @@ creator-led, hook-and-tour reel.
   live American English speech, upbeat and promotional, in 23 of 24
   reels, with the track ducked under it. A male voice and a bullet
   explanation in one hook.
-- People: Melissa herself in every tour; friends and a family in the
+- People: [Realtor] herself in every tour; friends and a family in the
   non-property reels; comic characters in the skits.
 
 ## Copy

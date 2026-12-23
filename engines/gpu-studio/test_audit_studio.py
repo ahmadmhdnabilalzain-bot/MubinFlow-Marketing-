@@ -43,6 +43,14 @@ class AuditStudio(unittest.TestCase):
             blender_job._texture_fix(work, {"a.json": "[1, 2]"})
         self.assertEqual(json.loads((work / "a.json").read_text()), [1, 2])
 
+    def test_review_studio_a_list_file_cannot_climb_out(self):
+        work = Path(tempfile.mkdtemp())
+        (work / "a.json").write_text(json.dumps(["../up"]))
+        with mock.patch.dict(os.environ,
+                             {"STUDIO_TEXTURE_DIR": "/app/assets"}):
+            with self.assertRaises(ValueError):
+                blender_job._texture_fix(work, {"a.json": ""})
+
     def test_a_short_option_cannot_carry_a_path(self):
         for arg in ("-o/etc/x", "-o{work}/x"):
             with self.assertRaises(JobError):

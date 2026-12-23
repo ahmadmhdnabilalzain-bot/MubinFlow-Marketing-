@@ -43,7 +43,7 @@ Usage: 7351 in, 1097 out, 2387 thought tokens
   subtle sky contrast effect at 00:58.
 - motion_graphics_and_onscreen_type: 00:04 bold white Latin 'ISTANBUL' with
   yellow Arabic script 'اسطنبول' and white coordinates below; 00:07 yellow
-  spaced serif 'FILM BY ZOUHAIR BENGHANO'.
+  spaced serif 'FILM BY [Filmmaker]'.
 - captions_on_screen: Small, centered white serif subtitles at the bottom
   frame, timed to the voice-over from 00:08 to 00:40, in English.
 - music: Cinematic orchestral-electronic hybrid; slow ambient build

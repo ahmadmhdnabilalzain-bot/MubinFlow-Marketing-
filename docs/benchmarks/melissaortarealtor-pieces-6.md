@@ -8,7 +8,7 @@ not be told. Links point to the public post; nothing is copied.
 ## 2026-10-27 reel https://www.instagram.com/reel/De_5OSnOKKA/
 - Public numbers: 838 likes, 35 comments, 26587 public Instagram plays, 31 s
 - summary: A 30-second vertical real estate and local news reel hosted by
-  Melissa Orta announcing three new food and coffee developments in Lehigh: an
+  [Realtor] announcing three new food and coffee developments in Lehigh: an
   open Chick-fil-A, an upcoming 7 Brew, and a planned Chili's.
 - format and length: 9:16 vertical, 30 seconds (00:00-00:30).
 - hook first 2s: 00:00-00:02: A woman in a black polka-dot romper walks toward
@@ -29,7 +29,7 @@ not be told. Links point to the public post; nothing is copied.
   whites, and warm skin tones.
 - texture: Sharp, clean digital 4K-like real footage and drone video; no
   visible film grain, no CGI environments.
-- people as ai characters: One host (Melissa Orta): young woman with long dark
+- people as ai characters: One host ([Realtor]): young woman with long dark
   hair, wearing a black romper with white polka dots and black heels. Speaking
   directly to camera in four shots; AI would need to maintain her facial
   identity, dress pattern, hand gestures, walking gait, and exact lip-sync
@@ -45,7 +45,7 @@ not be told. Links point to the public post; nothing is copied.
 - effects: Speed ramps on aerial drone footage (00:15-00:20) and radial
   motion-blur transitions.
 - motion graphics and onscreen type: 00:03-00:04: Glowing pink-backed Chick-
-  fil-A logo pop-up. 00:27-00:30: Gold 'MO MELISSA ORTA' logo with house
+  fil-A logo pop-up. 00:27-00:30: Gold 'MO [Realtor]' logo with house
   outline above white 'MARZUCCO REAL ESTATE' wordmark. No maps or floor plans.
 - captions on screen: Burned-in English word-by-word animated captions in bold
   white and black sans-serif font, centered at upper-mid frame (00:00-00:27).
@@ -58,7 +58,7 @@ not be told. Links point to the public post; nothing is copied.
   clean mix balancing clear foreground voice over ducked music.
 - cuts per 10 seconds: 2.7
 - ending and call to action: 00:25-00:27: Host asks viewers 'Which one are you
-  most excited about?' followed by 00:27-00:30 branding card for Melissa Orta
+  most excited about?' followed by 00:27-00:30 branding card for [Realtor]
   / Marzucco Real Estate.
 - real filming or real product needed: Actual aerial drone footage and ground-
   level shots of the specific Lehigh streets, Chick-fil-A, Bealls plaza, and
@@ -111,7 +111,7 @@ not be told. Links point to the public post; nothing is copied.
   silhouettes (00:24-00:25); disappearance effects (00:05, 00:30).
 - motion graphics and onscreen type: Latin fonts only (no Arabic): clean white
   sans-serif paired with dripping Halloween display fonts; glowing yellow "MO
-  MELISSA ORTA" roof logo and white "MARZUCCO REAL ESTATE" text at
+  [Realtor]" roof logo and white "MARZUCCO REAL ESTATE" text at
   00:30-00:33. No maps or plans.
 - captions on screen: Burned-in English kinetic subtitles synchronized to
   speech in white and black sans-serif and Halloween fonts (00:01-00:29).
@@ -125,7 +125,7 @@ not be told. Links point to the public post; nothing is copied.
   clear dialogue and music.
 - cuts per 10 seconds: 6
 - ending and call to action: 00:28-00:33: Agent says "Now call me to make this
-  home yours," vanishes, and fades to "MO MELISSA ORTA MARZUCCO REAL ESTATE"
+  home yours," vanishes, and fades to "MO [Realtor] MARZUCCO REAL ESTATE"
   logo.
 - real filming or real product needed: Real footage of the actual property
   interior, exterior, and neighborhood aerials is required to accurately
@@ -170,7 +170,7 @@ not be told. Links point to the public post; nothing is copied.
   logo (00:23-00:26).
 - motion graphics and onscreen type: Latin kinetic type mixing bold sans-serif
   and script; Incoming call UI pill (00:03-00:04); animated gears
-  (00:04-00:05); gold MO MELISSA ORTA house logo and white MARZUCCO REAL
+  (00:04-00:05); gold MO [Realtor] house logo and white MARZUCCO REAL
   ESTATE logo (00:23-00:26).
 - captions on screen: Burned-in English subtitles synced to speech
   (00:00-00:23), white text with drop shadow, mixing bold sans-serif and
@@ -184,8 +184,8 @@ not be told. Links point to the public post; nothing is copied.
 - sound effects and mix: Clear foreground speech over low-volume background
   music, with subtle whoosh/UI sound effects on early graphics (00:00-00:05).
 - cuts per 10 seconds: 1.9
-- ending and call to action: Cut to black (00:23-00:26) displaying MO MELISSA
-  ORTA and MARZUCCO REAL ESTATE logos; no explicit verbal CTA.
+- ending and call to action: Cut to black (00:23-00:26) displaying MO [Realtor]
+  [Realtor] and MARZUCCO REAL ESTATE logos; no explicit verbal CTA.
 - real filming or real product needed: The specific realtor's authentic
   likeness, voice, and personal brand/brokerage logos.
 - why it works: Relatable industry critique paired with dynamic kinetic
@@ -198,7 +198,7 @@ not be told. Links point to the public post; nothing is copied.
 ## 2026-07-02 reel https://www.instagram.com/reel/DaSpfEIOiYv/
 - Public numbers: 23251 likes, 619 comments, 697886 public Instagram plays, 41
   s
-- summary: Real estate agent Melissa Orta rides an electric scooter, flying
+- summary: Real estate agent [Realtor] rides an electric scooter, flying
   into and through a modern white single-story home to showcase its finishes,
   garage-to-studio conversion potential, and proximity to Fort Myers.
 - format and length: 9:16 vertical, 41 seconds (00:00-00:40).
@@ -220,7 +220,7 @@ not be told. Links point to the public post; nothing is copied.
 - texture: Crisp digital video with motion blur on speed ramps, blended with
   smooth CGI/AI elements for the flying scooter and garage-to-studio
   transformation.
-- people as ai characters: One female realtor (Melissa Orta): long dark hair,
+- people as ai characters: One female realtor ([Realtor]): long dark hair,
   light blue sleeveless vest and trousers, white block-heel shoes; speaks on-
   camera with confident gestures. AI must maintain consistent facial features,
   outfit, scooter interaction, and accurate lip-sync across dynamic movement.
@@ -237,7 +237,7 @@ not be told. Links point to the public post; nothing is copied.
   garage-to-studio transformation (00:16-00:18), heavy speed ramps, and
   directional motion blur.
 - motion graphics and onscreen type: Latin sans-serif and serif captions;
-  00:39-00:40 gold 'MO MELISSA ORTA' logo and white 'MARZUCCO REAL ESTATE'
+  00:39-00:40 gold 'MO [Realtor]' logo and white 'MARZUCCO REAL ESTATE'
   wordmark fade in over aerial footage.
 - captions on screen: Burned-in centered English subtitles (00:04-00:20,
   00:29-00:37) mixing white sans-serif, yellow highlights, and thin italic
@@ -254,7 +254,7 @@ not be told. Links point to the public post; nothing is copied.
 - cuts per 10 seconds: 7
 - ending and call to action: 00:36-00:40: She says 'If you're ready to move
   in, then fly on over,' rides out the sliding glass doors, and ends on the
-  Melissa Orta / Marzucco Real Estate logo.
+  [Realtor] / Marzucco Real Estate logo.
 - real filming or real product needed: Actual property exterior/interior,
   neighborhood/highway drone footage, and the real realtor's likeness and
   voice are needed to accurately represent the listing.

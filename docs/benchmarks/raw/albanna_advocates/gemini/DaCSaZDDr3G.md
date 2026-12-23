@@ -48,8 +48,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: Not visible (single static image).
 
-**ending_and_call_to_action**: Footer with phone/WeChat/WhatsApp '+971 54 445
-  2993' and website 'www.albannaadvocates.com'.
+**ending_and_call_to_action**: Footer with phone/WeChat/WhatsApp '[phone]
+  ' and website 'www.albannaadvocates.com'.
 
 **what_it_does**: Advertises legal defense services in the UAE for Interpol Red
   Notices.

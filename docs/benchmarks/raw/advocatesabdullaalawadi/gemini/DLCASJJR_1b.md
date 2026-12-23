@@ -28,8 +28,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **effects**: Bottom blue gradient fade.
 
-**motion_graphics_and_onscreen_type**: Static white text and icons: 'ABDULLA
-  ALAWADI & ASSOCIATES', 'Call to find our more', '+971 56 166 6558', 'Follow
+**motion_graphics_and_onscreen_type**: Static white text and icons: '[Lawyer A]
+   & ASSOCIATES', 'Call to find our more', '[phone]', 'Follow
   us', 'www.abdullaalawadi.com'.
 
 **captions_or_subtitles_on_screen**: not visible
@@ -42,10 +42,10 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Call '+971 56 166 6558', visit
+**ending_and_call_to_action**: Call '[phone]', visit
   'www.abdullaalawadi.com', and follow social media.
 
-**what_it_does**: Promotes Abdulla Alawadi & Associates law firm and its contact
+**what_it_does**: Promotes [Lawyer A] & Associates law firm and its contact
   channels.
 
 **real_product_or_venue_needed**: Real law office library and actual legal team.

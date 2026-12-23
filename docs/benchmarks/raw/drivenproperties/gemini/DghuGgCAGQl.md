@@ -4,7 +4,7 @@ Piece: https://www.instagram.com/reel/DghuGgCAGQl/
 Model: gemini-4-hydrogen; status completed; id None
 Usage: 12879 in, 1179 out, 2308 thought tokens
 
-- summary: Interview-style promo featuring Yana Markos discussing real estate
+- summary: Interview-style promo featuring [Adviser] discussing real estate
   insights and how Property Monitor data supports her advisory work.
 - format_and_length: 9:16 vertical, 111 seconds (01:51).
 - hook_first_2s: Dark blue matrix-style falling characters with animated
@@ -25,7 +25,7 @@ Usage: 12879 in, 1179 out, 2308 thought tokens
   navy/teal for graphic cards.
 - texture: Crisp, sharp digital live-action footage with clean motion graphic
   overlays; no film grain.
-- people_as_ai_characters: Yana Markos (property consultant, light blue
+- people_as_ai_characters: [Adviser] (property consultant, light blue
   pleated shirt, beige trousers, blonde/brown hair, speaking): requires
   consistent facial features, natural hand gestures, lip-sync, and outfit
   continuity across seated, lounge, and meeting shots. Colleagues in meeting
@@ -61,7 +61,7 @@ Usage: 12879 in, 1179 out, 2308 thought tokens
   NUMBERS' animated logo on dark blue matrix background (01:48-01:51); no
   explicit verbal or text CTA.
 - real_filming_or_real_product_needed: Real Property Monitor UI/data screens
-  and authentic human testimonial/lip-sync from Yana Markos.
+  and authentic human testimonial/lip-sync from [Adviser].
 - why_it_works: Combines clean Q&A pacing with real UI proof and relatable
   expert advice, keeping viewer retention high.
 - one_short_quote: I've learnt that consistency is key.

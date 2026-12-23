@@ -6,7 +6,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **format_and_length**: Vertical 9:16 video, 01:07 (67 seconds).
 
 **hook_first_2s**: A man in a suit at a desk greets viewers: 'Hello everyone I
-  am Ibrahim Hanifeh'.
+  am [Lawyer C]'.
 
 **shots_each_type_framing_move**: 00:00-00:29: Medium shot, eye-level, static
   camera, man at desk. 00:29-01:07: Medium shot, slight side angle, static
@@ -32,7 +32,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **effects**: None visible.
 
 **motion_graphics_and_onscreen_type**: 01:06-01:07: Blue and white logo with
-  'ABDULLA ALAWADI & ASSOCIATES' and Arabic text.
+  '[Lawyer A] & ASSOCIATES' and Arabic text.
 
 **captions_or_subtitles_on_screen**: Centered white and cyan word-by-word
   captions, e.g., 'Hello everyone', 'DIFC courts are independent'.
@@ -49,7 +49,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **edit_pace_cuts_per_10s**: Very slow pace, 1 cut in 67 seconds (approx. 0.15
   cuts per 10s).
 
-**ending_and_call_to_action**: Invites viewers to contact Abdulla Alawadi &
+**ending_and_call_to_action**: Invites viewers to contact [Lawyer A] &
   Associates for DIFC court matters; displays firm logo.
 
 **what_it_does**: Explains the role of DIFC courts in the UAE and promotes the

@@ -14,6 +14,10 @@ export HF_HOME="$ROOT/hf"
 MODEL="Tongyi-MAI/Z-Image-Turbo"
 REVISION="f332072aa78be7aecdf3ee76d5c247082da564a6"
 
+# volumes set up before the marker named a revision hold this one
+FIRST_REVISION="f332072aa78be7aecdf3ee76d5c247082da564a6"
+MARK="$HF_HOME/.zimage-ok-$REVISION"
+
 log() { echo "[setup $(date +%H:%M:%S)] $*"; }
 
 make_dirs() {
@@ -39,7 +43,8 @@ install_blender() {
 }
 
 fetch_weights() {
-  if [ -f "$HF_HOME/.zimage-ok" ]; then
+  if [ -f "$MARK" ] || { [ "$REVISION" = "$FIRST_REVISION" ] \
+      && [ -f "$HF_HOME/.zimage-ok" ]; }; then
     log "Z-Image-Turbo weights present"; return 0
   fi
   log "downloading $MODEL (about 33 GB)"
@@ -49,7 +54,7 @@ snapshot_download("$MODEL", revision="$REVISION", cache_dir="$HF_HOME",
     allow_patterns=[
     "*.json", "*.txt", "*.safetensors"])
 PY
-  touch "$HF_HOME/.zimage-ok"
+  touch "$MARK"
 }
 
 main() {
@@ -57,7 +62,7 @@ main() {
   install_blender
   fetch_weights
   ln -sfn "$BLENDER_DIR" "$ROOT/blender"
-  date -u +%FT%TZ > "$ROOT/READY"
+  echo "$REVISION $(date -u +%FT%TZ)" > "$ROOT/READY"
   log "READY"
 }
 

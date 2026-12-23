@@ -42,10 +42,10 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Call '+971 56 166 6558' and visit
+**ending_and_call_to_action**: Call '[phone]' and visit
   'WWW.ABDULLAALAWADI.COM'.
 
-**what_it_does**: Promotes Abdulla Alawadi & Associates legal services for
+**what_it_does**: Promotes [Lawyer A] & Associates legal services for
   businesses.
 
 **real_product_or_venue_needed**: No, uses generic office props and a

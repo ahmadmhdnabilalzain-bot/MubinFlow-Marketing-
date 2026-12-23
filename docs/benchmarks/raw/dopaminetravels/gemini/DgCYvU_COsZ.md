@@ -89,8 +89,8 @@ not applicable
 
 ## ending_and_cta
 
-Slide 8: 'احجز رحلتك مع دوبامين' with a white WhatsApp button showing '+971
-4577 3380'.
+Slide 8: 'احجز رحلتك مع دوبامين' with a white WhatsApp button showing '[phone]
+'.
 
 ## ai_generation_notes
 

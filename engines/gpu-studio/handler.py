@@ -11,8 +11,8 @@ A `site-film` job (site_film.py) needs no weights: it runs Chromium
 from the image.
 
 Weights and Blender are read from the network volume at STUDIO_ROOT
-(/runpod-volume). If the READY marker is missing, setup.sh installs
-them there once.
+(/runpod-volume). READY names the model revision; setup.sh installs what a
+volume without it lacks.
 """
 import base64
 import concurrent.futures
@@ -28,7 +28,8 @@ from pathlib import Path
 
 import blender_job
 import site_film
-from studio_jobs import JobError, LICENCE, MODEL, validate
+from studio_jobs import (JobError, LICENCE, MODEL, REVISION,
+                         validate)
 
 ROOT = Path(os.environ.get("STUDIO_ROOT", "/runpod-volume"))
 HERE = Path(__file__).resolve().parent
@@ -40,13 +41,27 @@ UA = "mf-gpu-studio/1"
 BLENDER_BIN = ROOT / "blender" / "blender"
 
 
+# a READY that names no revision was written for this one
+FIRST_REVISION = "f332072aa78be7aecdf3ee76d5c247082da564a6"
+
+
+def is_ready(root):
+    """The volume holds the revision this image asks for."""
+    mark = root / "READY"
+    if not mark.exists():
+        return False
+    words = mark.read_text().split()
+    named = words[0] if words and len(words[0]) == 40 else FIRST_REVISION
+    return named == REVISION
+
+
 def check_ready(root=None):
     """A user job runs only on a volume that is already set up: it
     never installs, so it never bills for an install."""
     root = Path(root or ROOT)
     if not root.is_dir():
         raise RuntimeError(f"the network volume is not mounted at {root}")
-    if not (root / "READY").exists():
+    if not is_ready(root):
         raise RuntimeError("the studio volume is not set up (Blender and "
                            "the model are missing): the operator runs a "
                            'job {"kind": "setup"} once')
@@ -63,11 +78,11 @@ def run_setup(root=None, run=subprocess.run, allowed=None):
     root = Path(root or ROOT)
     if not root.is_dir():
         raise RuntimeError(f"the network volume is not mounted at {root}")
-    if (root / "READY").exists():
+    if is_ready(root):
         return {"ok": True, "kind": "setup", "already": True}
     with open(root / ".setup.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if (root / "READY").exists():
+        if is_ready(root):
             return {"ok": True, "kind": "setup", "already": True}
         r = run(["bash", str(HERE / "setup.sh")],
                 env={**os.environ, "STUDIO_ROOT": str(root)})
