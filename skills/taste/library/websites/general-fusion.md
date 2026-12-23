@@ -5,7 +5,7 @@
 - Seen: 2026-12-23, desktop 2560 x 1440 at 60 frames a second, phone and
   a 768-wide tablet
 - Store: kept general-fusion (desktop-walk.mp4 and the r16 desktop and
-  phone visit recordings)
+  phone and tablet visit recordings)
 - Silent: the desktop walk (105 s) and the phone walk have no sound.
 
 ## 1. Page list
@@ -72,17 +72,16 @@ View" switch and white hotspot dots sit on the machine:
 6. "Power Plant": the machine becomes a plant seen from above, with
    three cards (create steam, spin the turbines, power on the grid).
 
-Behaviour on a later visit: the page first showed a flat pink frame for
-about 2 s, and the title over the rod field held for about 14 s. Scrolling
-back runs the machine in reverse: the liquid wall, pistons and rods close
-again. Step 6 is an isometric plant with three cards and red arrows.
-White plus marks open small dark cards while pointed at or pressed: the
-mark turns red and the card closes after a few seconds. Cards met: fusion
-fuel, rotating chamber of pistons, liquid metal cavity, and (in blueprint
-view) plasma injector. The Blueprint View switch flashes inverted, then
-draws the machine as red hidden lines on black with new card text and a
-concept footnote; the label becomes Rendered View, and the switch back
-returns the render.
+Behaviour on a later visit: the title over the rod field held for about
+14 s. Scrolling back runs the machine in reverse: the liquid wall,
+pistons and rods close again. Step 6 is an isometric plant with three
+cards and red arrows. White plus marks open small dark cards while
+pointed at or pressed: the mark turns red and the card closes after a
+few seconds. Cards met: fusion fuel, rotating chamber of pistons, liquid
+metal cavity, and (in blueprint view) plasma injector. The Blueprint
+View switch flashes inverted, then draws the machine as red hidden lines
+on black with new card text and a concept footnote; the label becomes
+Rendered View, and the switch back returns the render.
 
 Research library: title and short line, one featured paper with a chart in
 a white card over a dark band, search field and topic filter, three
@@ -211,6 +210,17 @@ plant to city and swaps the card. LM26, the quote and the technology
 page stack in one column. At 768 wide the headline stays centred and
 "1 keV achieved!" still spans the width, with the red logo tab as menu.
 
+Tablet, filmed whole: the dark drawer holds a search field, 01 to 03 and
+the other links; a plus turns to a minus and lists the sub-pages. The home
+words later gather into a centred line over a caption and a card; then
+the plant and city slider, outlined LM26, stacked LM26 text, the quote and
+photographs, a sideways row of press cards and a stacked footer. The
+clean energy opportunity page: night city with blue lines under the title,
+a film player with a long disclaimer, a grey band of icon rows on demand,
+a pale band of icon rows on fusion's merits, a sun card, and barriers and
+answers set either side of a thin centre line. The machine story keeps
+its steps, plus marks and Blueprint View switch, with cards bottom left.
+
 ## 18. Speed
 
 Visit machine (RTX 5090, desktop): first picture 0.35 s, load event at
@@ -242,10 +252,10 @@ by scroll rather than live 3D.
 - Keep the accent colour for controls and headings only.
 - Put a frosted band where text must sit over busy film.
 
-Unseen: the clean energy opportunity, about, contact and legal pages (the
-short visit's time went to the machine story and six inner pages); single
-paper, article and profile pages; inner pages on phone and tablet; the
-newsletter and contact forms (nothing is sent).
+Unseen: the about, contact and legal pages (the short visits' time went
+to the machine story and inner pages); single paper, article and profile
+pages; inner pages on phone, and most of them on tablet; the newsletter
+and contact forms (nothing is sent).
 
 ## Second look
 
@@ -257,5 +267,4 @@ include the sound picture.
 - r16 phone visit: 13 of 13 sheets
 - r16 desktop visit: 10 of 10 sheets, where the machine story was found
 - r16 second desktop visit: 16 of 16 sheets (cards, switch, inner pages)
-
-No tablet recording is kept.
+- r16 tablet visit: 13 of 13 sheets (shared with Anduril)

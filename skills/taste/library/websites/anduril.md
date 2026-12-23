@@ -5,8 +5,8 @@
 - Seen: 2026-12-23, desktop 2560 x 1440 at 60 frames a second, phone and
   a 768-wide tablet
 - Store: kept anduril (desktop-walk.mp4, desktop-lattice.mp4, three
-  study-h2 desktop recordings, and the r16 desktop and phone visit
-  recordings)
+  study-h2 desktop recordings, and the r16 desktop, phone and tablet
+  visit recordings)
 - Silent: the main walk (213 s) and the phone walk have no sound at all.
 
 ## 1. Page list
@@ -228,6 +228,15 @@ viewer the title and text sit on top, arrows under them and the aircraft
 below; dragging turns it and the arrows fly the camera to each part.
 At 768 wide the tablet shows the phone layout.
 
+Tablet, filmed whole: the logo and two-line button, the typed headline
+over the hero film, then one column of film tiles, grey rows, news, the
+posters and a footer of four headings over the legal links. Opened over a
+light page the menu is a pale sheet: Search, the domains, Company, Work
+With Us, Equip the Edge, contact and social marks. Lattice Mesh stacks in
+one column with feature cards running off the side. The privacy notice is
+a plain white page: small label, large title, a rule, then numbered
+headings and bulleted text, no pictures.
+
 ## 18. Speed
 
 Visit machine (RTX 5090, desktop): first picture 0.64 s, load 0.61 s,
@@ -265,8 +274,9 @@ not-found pages draw a live dot terrain; no tactical map showed.
 Unseen: the gear store, job applications and contact forms (nothing is
 bought or sent); search results (nothing is typed into a form); what the
 leadership plus buttons open (not pressed); the Mission Autonomy, SDK and
-Partner Program pages and the legal pages (the short visit took one more
-Lattice page); product and article pages beyond the samples named above.
+Partner Program pages (the short visit took one more Lattice page);
+legal pages other than the privacy notice; product and article pages
+beyond the samples named above.
 
 ## Second look
 
@@ -282,5 +292,4 @@ include the sound picture.
 - study-h2-016 desktop: 15 of 15 sheets
 - r16 desktop visit: 9 of 9 sheets
 - r16 second desktop visit: 11 of 11 sheets (search, leadership, Mesh)
-
-No tablet recording is kept.
+- r16 tablet visit: 13 of 13 sheets (shared with General Fusion)
