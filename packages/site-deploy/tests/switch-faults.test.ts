@@ -93,3 +93,33 @@ describe("what the host shows is not what we wrote", () => {
     expect(host.disk.has(`${ROOT}/${first}/keep.txt`)).toBe(true);
   });
 });
+
+describe("a write of their file breaks off and the process with it", () => {
+  it.each([["publish", publish], ["way back", undefined]] as const)(
+    "%s: the next run puts their file right", async (op) => {
+      const was = theirs(host), open = order();
+      if (op === "way back") await publish(open(host), release("one"));
+      host.state.cut = { path: HTACCESS, bytes: 40 };
+      let dead = false;
+      const http: Http = async (r) => {
+        if (dead) throw new Error("stopped");
+        const res = await host.http(r);
+        if (host.state.cut === undefined) {
+          dead = true;
+          throw new Error("stopped");
+        }
+        return res;
+      };
+      const i = open(host, http);
+      const saved = i.save;
+      const stopped = { ...i, save: () => { if (!dead) saved(); } };
+      await (op === "way back" ? wayBack(stopped)
+        : publish(stopped, release("one")));
+      expect(rules().length).toBe(40);
+      const next = await publish(open(host), release("one"));
+      expect(next).toMatchObject({ code: expect.stringMatching(
+        /live|already/) });
+      expect(theirs(host)).toBe(was);
+      expect(await host.on("/")).toContain("<title>one</title>");
+    });
+});
