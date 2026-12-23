@@ -82,9 +82,13 @@ export async function cutFrames(bytes: Uint8Array, max: number,
   bins: { ffmpeg: string; ffprobe: string }): Promise<Cut[] | null> {
   const dir = mkdtempSync(path.join(tmpdir(), "viewer-"));
   const src = path.join(dir, "source");
-  writeFileSync(src, bytes);
-  const made = await cutInto(dir, src, bytes, max, bins);
-  if (!made) rmSync(dir, { recursive: true, force: true });
+  let made: Cut[] | null = null;
+  try {
+    writeFileSync(src, bytes);
+    made = await cutInto(dir, src, bytes, max, bins);
+  } finally {
+    if (!made) rmSync(dir, { recursive: true, force: true });
+  }
   return made;
 }
 /** Removes the folders these files were made in, with the client's
