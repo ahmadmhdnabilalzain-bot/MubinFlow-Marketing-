@@ -29,6 +29,10 @@ export function capAt(usd) {
 }
 
 export function graphql(query, variables) {
+  // a test once rented a real machine: the real RunPod is closed to them
+  if (process.env.NODE_TEST_CONTEXT) {
+    return Promise.reject(new Error('no real RunPod from a test'));
+  }
   return withUsage({ job: 'INT-site-visit', step: 'machine',
     role: 'visitor', service: 'website', root: ROOT() }, async () => {
     const r = await gatedFetch(API, { method: 'POST',
@@ -181,7 +185,7 @@ export async function rent({ lane, token, idleMs, gql = graphql,
       why.push(`${card}: none given`);
     } catch (e) {
       if (e instanceof Unsure) throw e;
-      why.push(`${card}: ${e.message.slice(0, 90)}`);
+      why.push(`${card}: ${e.message}`);
     }
   }
   throw new Error(`no machine rented (a card needs ${MIN_HOURS} h of `

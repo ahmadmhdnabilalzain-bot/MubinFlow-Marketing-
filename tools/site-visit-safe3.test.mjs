@@ -7,14 +7,15 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { lifetime, MAX_MS, VISIT_MS } from './lib/visit/agent/serve.mjs';
+import { COPY_MS, lifetime, MAX_MS, VISIT_MS }
+  from './lib/visit/agent/serve.mjs';
 import { copier } from './lib/visit/agent/copier.mjs';
 import { list, room } from './lib/visit/agent/shelf.mjs';
 import { loadState, saveState } from './lib/visit/client.mjs';
-import { CARDS, rent } from './lib/visit/rent.mjs';
+import { CARDS, graphql, rent } from './lib/visit/rent.mjs';
 import { store } from './lib/visit/keep-cli.mjs';
 import { settleGone } from './lib/visit/settle.mjs';
-import { start } from './site-visit.mjs';
+import { main, start } from './site-visit.mjs';
 import { run, standIn } from './lib/visit/standin.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'safe3-'));
@@ -176,4 +177,55 @@ test('a second stop is the same stop', async () => {
   assert.equal(a, b);
   await Promise.all([a, b]);
   assert.equal(added.length, 1);
+});
+
+test('a retried copy never keeps an idle machine alive', async () => {
+  let now = 0;
+  let calls = 0;
+  const c = copier({ dir: tmp, lane: 'a', unfetched: new Set(), ping: quick,
+    retryMs: 10, clock: () => now, upload: () => {
+      calls += 1;
+      return calls === 1 ? Promise.reject(new Error('gone'))
+        : new Promise(() => {}); // the retry hangs on a store that is gone
+    } });
+  c.use({});
+  c.add('rec-b.mp4');
+  await new Promise((r) => setTimeout(r, 60));
+  assert.equal(c.busy(), true);
+  assert.equal(c.holds(), false);
+  assert.match(source('main.mjs'), /recording:[^\n]*m\.copy\.holds\(\)/);
+});
+
+test('a first copy holds the machine, but not for ever', () => {
+  let now = 0;
+  const c = copier({ dir: tmp, lane: 'a', unfetched: new Set(), ping: quick,
+    clock: () => now, upload: () => new Promise(() => {}) });
+  c.use({});
+  c.add('rec-c.mp4');
+  assert.equal(c.holds(), true);
+  now = COPY_MS;
+  assert.equal(c.holds(), false);
+});
+
+test('a state another lane has just rewritten is not dropped', async () => {
+  saveState('swap', pod('old'));
+  await settleGone({ pods: async () => ({ pods: [] }), clock: () => 3600_000,
+    charge: async () => saveState('swap', { ...pod('new'), at: 3600_000 }) });
+  assert.equal(loadState('swap').id, 'new');
+});
+
+test('the real RunPod is closed to a test', async () => {
+  await assert.rejects(graphql('{ myself { id } }'), /from a test/);
+});
+
+test('start, keep and kept each settle the gone machines first', async () => {
+  for (const cmd of ['start', 'keep', 'kept']) {
+    const did = [];
+    const note = (n) => async () => { did.push(n); return {}; };
+    await main([cmd, '--lane', 'wire'], { settle: note('own'),
+      settleGone: note('gone'), start: note('start'),
+      keepCommand: note('keep') });
+    assert.ok(did.indexOf('gone') >= 0, cmd);
+    assert.ok(did.indexOf('gone') < did.length - 1, cmd);
+  }
 });

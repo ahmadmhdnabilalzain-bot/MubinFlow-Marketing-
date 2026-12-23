@@ -149,21 +149,22 @@ export async function link(lane, state, d = { store, call }) {
   }
 }
 
-export async function main(argv) {
+export async function main(argv,
+  d = { settle, settleGone, start, keepCommand }) {
   const { cmd, rest, lane, args } = parse(argv);
   if (cmd === 'help') return HELP;
   if (cmd === 'start') {
     const free = lock(lane);
     try {
-      await settle(lane);
-      await settleGone().catch(() => {});
-      return await start(lane, args);
+      await d.settle(lane);
+      await d.settleGone().catch(() => {});
+      return await d.start(lane, args);
     } finally { free(); }
   }
   if (cmd === 'stop') return stop(lane, undefined, args);
   if (cmd === 'keep' || cmd === 'kept') {
-    await settleGone().catch(() => {});
-    const r = await keepCommand(cmd, rest, lane, args);
+    await d.settleGone().catch(() => {});
+    const r = await d.keepCommand(cmd, rest, lane, args);
     if (r.failed?.length) process.exitCode = 1;
     return r;
   }

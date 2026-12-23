@@ -15,6 +15,10 @@ const saved = (clock) => (fs.existsSync(home())
   .map((s) => ({ ...s, state: loadState(s.slot) }))
   .filter(({ state }) => state.id && clock() - state.at >= YOUNG_MS);
 
+const holds = (slot, id) => {
+  try { return loadState(slot).id === id; } catch { return false; }
+};
+
 export async function settleGone(d = { pods, charge: chargeEnd,
   clock: Date.now }) {
   const old = saved(d.clock);
@@ -23,6 +27,7 @@ export async function settleGone(d = { pods, charge: chargeEnd,
   for (const { slot, state } of old) {
     if (listed.has(state.id)) continue;
     await d.charge(state);
-    dropState(slot);
+    // another lane may have rented anew in the meantime: keep that one
+    if (holds(slot, state.id)) dropState(slot);
   }
 }

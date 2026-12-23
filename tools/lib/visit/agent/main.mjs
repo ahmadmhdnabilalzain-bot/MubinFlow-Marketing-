@@ -97,7 +97,7 @@ m.endsAt = born + VISIT_MS;
 m.closing = () => Date.now() - born >= VISIT_MS - CLOSE_MS;
 const life = live({ clock: Date.now, terminate: endAll, born, maxMs: VISIT_MS,
   idleMs: Number(process.env.VISIT_IDLE_MS) || undefined,
-  recording: () => Boolean(m.rec.on()) || m.copy.busy(),
+  recording: () => Boolean(m.rec.on()) || m.copy.holds(),
   close: () => m.rec.stop().catch((e) => console.log(e.message)) });
 agent({ token: process.env.VISIT_TOKEN, run: runner(m), life, dir: DIR })
   .listen(8080, () => writeFileSync('/visit-up', ''));
