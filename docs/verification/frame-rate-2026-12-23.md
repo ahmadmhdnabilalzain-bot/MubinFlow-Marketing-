@@ -39,16 +39,18 @@ figure (`packages/delivery-profiles`).
 ## Second round: built pages, the governor, the class at delivery
 
 Run: `node --import tsx tools/live/frame-rate/pages.mjs <out>`, same
-container. Output as printed:
+container. Output, long lines wrapped:
 
-```json
+```text
 {
  "pageCheckHere": {
   "ok": false,
   "held": true,
   "faults": 1,
   "first": [
-   "not measured on a graphics card (renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)); the delivery is held"
+   "not measured on a graphics card (renderer: ANGLE (Google, Vulkan 1.3.0
+     (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)); the
+     delivery is held"
   ]
  },
  "pageCheckProbeReplaced": {
@@ -56,9 +58,12 @@ container. Output as printed:
   "held": false,
   "faults": 8,
   "first": [
-   "shaders.en.html on desktop, screen 1 of 6: 11.61 new frames a second from 0.19 s to 1.22 s; a page needs 30",
-   "shaders.en.html on desktop, screen 2 of 6: 12.38 new frames a second from 0.08 s to 1.13 s; a page needs 30",
-   "shaders.en.html on desktop, screen 3 of 6: 13.55 new frames a second from 0.16 s to 1.2 s; a page needs 30"
+   "shaders.en.html on desktop, screen 1 of 6: 11.61 new frames a second from
+     0.19 s to 1.22 s; a page needs 30",
+   "shaders.en.html on desktop, screen 2 of 6: 12.38 new frames a second from
+     0.08 s to 1.13 s; a page needs 30",
+   "shaders.en.html on desktop, screen 3 of 6: 13.55 new frames a second from
+     0.16 s to 1.2 s; a page needs 30"
   ]
  },
  "governor": {
@@ -73,7 +78,8 @@ container. Output as printed:
   "cinematic": [],
   "animation": [
    "24 frames a second written; animation takes at least 30",
-   "24 new frames a second from 0.08 s to 1.08 s (animation needs 30; repeated or dropped frames)"
+   "24 new frames a second from 0.08 s to 1.08 s (animation needs 30; repeated
+     or dropped frames)"
   ],
   "film": []
  }

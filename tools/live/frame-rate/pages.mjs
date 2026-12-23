@@ -34,7 +34,8 @@ await page.setContent('<body></body>');
 const { build } = createRequire(path.resolve(
   'packages/site-runtime/package.json'))('esbuild');
 const js = await build({ stdin: { contents: 'import {nextFrame, share} from '
-  + '"./tools/lib/governor.mjs"; window.gov = nextFrame; window.share = share;', resolveDir:
+  + '"./tools/lib/governor.mjs"; window.gov = nextFrame; '
+  + 'window.share = share;', resolveDir:
   process.cwd() }, bundle: true, write: false, format: 'iife' });
 await page.addScriptTag({ content: js.outputFiles[0].text });
 const rates = await page.evaluate(() => new Promise((done) => {
@@ -64,14 +65,15 @@ await browser.close();
 const film = path.join(out, 'film.mp4');
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i',
   'testsrc2=size=1080x1920:rate=24', '-f', 'lavfi', '-i', 'sine=r=48000',
-  '-t', '3', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', film]);
+  '-t', '3', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
+  film]);
 const classes = {};
 for (const rateClass of [undefined, 'cinematic', 'animation', 'film']) {
   const r = await profileCheck(() => '2026-12-23')({ client: 'demo',
     platform: 'instagram', kind: 'video', file: 'film.mp4', path: film,
     rateClass });
-  classes[rateClass ?? 'none'] = r.ok ? 'passes' : r.differences.filter((d) =>
-    /frame|class/.test(d));
+  classes[rateClass ?? 'none'] = r.ok ? 'passes'
+    : r.differences.filter((d) => /frame|class/.test(d));
 }
 console.log(JSON.stringify({ pageCheckHere: brief(real),
   pageCheckProbeReplaced: brief(measured), governor: rates,

@@ -18,6 +18,7 @@ import {
   type AdsRun, type AdsState,
   type AdsStep, type CreativeState,
 } from "./ads-core";
+import { changedReady } from "./ads-changed";
 import * as say from "./ads-order-texts";
 import { adsShownKey } from "./ads-preview";
 import { chosenHours } from "./answer-window";
@@ -233,7 +234,7 @@ async function creatives(r: AdsRun): Promise<Go> {
 async function sayChanged(r: AdsRun, c: CreativeState,
   hours: number | null): Promise<string> {
   const key = `preview/${Date.parse(c.shownAt)}`;
-  const words = say.changedReady(r.cfg.regulated ? null : hours);
+  const words = changedReady(r.cfg.regulated ? null : hours);
   await queueClientMessage(r.e, { client: r.client, kind: "stage",
     key: `ads/${r.order}/${key}`, at: r.at, ...words, link: r.s.link! });
   return `ads/${r.order}/${key}`;

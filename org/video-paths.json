@@ -377,6 +377,11 @@
    "why": "writes the contact sheet; a model reads the note, not frames"
   },
   {
+   "path": "tools/lib/visit/agent/recorder.mjs",
+   "status": "not-claude",
+   "why": "records a website visit on a rented machine; no model call"
+  },
+  {
    "path": "tools/lib/web-bake-blocks.mjs",
    "status": "not-claude",
    "why": "ffmpeg poster still at build time; no model call"
@@ -430,6 +435,11 @@
    "path": "tools/social-video-live.mjs",
    "status": "notes",
    "why": "live proof prints the sheet path; a model gets the note, not frames"
+  },
+  {
+   "path": "tools/visit-shots.mjs",
+   "status": "not-claude",
+   "why": "pictures of a website visit; no model call"
   }
  ]
 }

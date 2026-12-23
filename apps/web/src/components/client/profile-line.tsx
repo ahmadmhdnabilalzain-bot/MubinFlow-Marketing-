@@ -72,7 +72,7 @@ export function Line({ f, was, l, acts, names }: {
       <p dir="auto" className="app-t-small mt-0.5 break-words
         text-app-text-3">
         {f.products ? `${w(l, "both",
-          { names: andList(l, f.products) })} · ` : ""}
+          { names: andList(l, f.products) })}\u00a0·\u00a0` : ""}
         {from(l, f.source, f.at, names)}
         {f.also ? ` · ${w(l, "also", { n: String(f.also.length) })}`
           : ""}</p>

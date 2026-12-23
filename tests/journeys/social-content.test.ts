@@ -33,6 +33,7 @@ import {
   appHasRoute, isHeldLine, LANGS, signedPaid, Trail, wired, type Lang,
 } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+import { whyNotShown } from "./why-shown";
 import { sendMail } from "./mail";
 import {
   briefByChat, fileForm, studyByStep, useBookBrief,
@@ -100,7 +101,8 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     const previews = (await queuedMessages(rec, client))
       .filter((m) => m.kind === "preview");
     // the month is shown whole (4wm): one email for both pieces
-    expect(previews.length).toBe(1);
+    expect(previews.length, await whyNotShown(rec,
+      `${client}/${order.id}`)).toBe(1);
     for (const m of previews) {
       expect(m.link).toContain(`/client/month/${order.id}`);
       expect(appHasRoute(app, m.link!)).toBe(true);
@@ -321,7 +323,8 @@ describe("social content: one paid order from the form to the first set, "
     const kept = JSON.stringify([chat.answers, st.record]);
     say(`no price in the form answers or the study: ${
       !/price|fils|aed/i.test(kept)}`);
-    expect(previews).toHaveLength(1);
+    expect(previews, await whyNotShown(rec, `${client}/${order.id}`))
+      .toHaveLength(1);
     const made = await rec.get<{ pieces: unknown[] }>("social-order",
       `${client}/${order.id}`);
     expect(made!.pieces).toHaveLength(piecesForPackage(1, 31));

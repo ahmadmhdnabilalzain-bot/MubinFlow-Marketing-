@@ -3,7 +3,6 @@
 // outbox refuses them). The money is always the client's own, paid to
 // the platforms; our fee is never named here (prices are held). The
 // lines live in the gated store (group `ads-order`; LEDGER 4me).
-import { marketingClientLine } from "@payroll/contract";
 import { adsLine, AR_COMMA } from "./ads-lines";
 import { PLATFORM_NAMES } from "./platform-names";
 
@@ -19,16 +18,6 @@ export const linkAccounts = (links: string[]): Words => adsLine(
   { links: links.join(AR_COMMA) });
 
 export const payFirst = (): Words => L("payFirst");
-
-/** A changed ad, waiting for the client again. With hours, silence may
- * approve after them; with none, only the client's own answer does. */
-export function changedReady(hours: number | null): Words {
-  if (hours !== null) {
-    return marketingClientLine("piece.preview", { hours });
-  }
-  const step = adsLine("ads-core.owesCreatives");
-  return adsLine("order.remind", { step: step.en }, { step: step.ar });
-}
 
 export const silenceReminder = (by: string): Words =>
   L("silenceReminder", { by });

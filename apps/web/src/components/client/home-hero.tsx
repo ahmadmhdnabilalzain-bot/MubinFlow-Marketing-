@@ -5,7 +5,9 @@ import { cn } from "../../lib/cn";
 
 const STAGES = ["received", "in-progress", "delivered", "closed"] as const;
 export type HeroOrder = { tier: string; period: string; stage: string;
-  job: string | null };
+  job: string | null;
+  /** The step the client must take now, with its own action. */
+  action?: { href: string; label: string } | null };
 export type HeroWords = { hello: string; title: string; lead: string;
   orderTitle: string; stages: Record<string, string>; open: string;
   emptyTitle: string; emptyLead: string; emptyAction: string };
@@ -27,7 +29,7 @@ export function HomeHero({ w, order }: { w: HeroWords;
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h2 className="app-t-label !text-app-on-ink">{w.orderTitle}</h2>
         <p className="app-t-small !text-app-on-ink opacity-75" dir="auto">
-          {order.tier} · <bdi dir="ltr">{order.period}</bdi></p>
+          {order.tier}{"\u00a0·\u00a0"}<bdi>{order.period}</bdi></p>
       </div>
       <ol className="m-0 mt-3 grid list-none grid-cols-4 gap-1.5 p-0">
         {STAGES.map((s, i) => <li key={s}
@@ -39,10 +41,11 @@ export function HomeHero({ w, order }: { w: HeroWords;
             + "ar:text-[0.875rem] ar:leading-[1.7]", i === at
             ? "font-semibold" : "opacity-65")}>{w.stages[s]}</span></li>)}
       </ol>
-      {order.job ? <Button asChild className={
+      {order.action || order.job ? <Button asChild className={
         "mt-6 w-full bg-app-on-ink !text-app-ink hover:opacity-90 "
         + "sm:w-auto"}>
-        <Link href={`/client/job/${order.job}`}>{w.open}
+        <Link href={order.action?.href ?? `/client/job/${order.job}`}>
+          {order.action?.label ?? w.open}
           <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
       </Button> : null}
     </div> : <div className="relative mt-6 max-w-md">
