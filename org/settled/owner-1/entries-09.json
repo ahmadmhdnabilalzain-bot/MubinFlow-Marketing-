@@ -1,0 +1,338 @@
+[
+ [
+  "4lp",
+  "16 Dec",
+  "(no quote) Every council member carries the full websit..",
+  "W",
+  15,
+  "skills/web-developer/checklists/anti-patterns-2.md",
+  "test"
+ ],
+ [
+  "4lq",
+  "16 Dec",
+  "(no quote) The intake agent converses freely",
+  "all",
+  4,
+  "skills/sound-designer/uae.md",
+  "test"
+ ],
+ [
+  "4lr",
+  "16 Dec",
+  "if it's not needed, delete it. Why you're as..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ls",
+  "16 Dec",
+  "(no quote) New site and upgrade are two scenarios",
+  "W",
+  4,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4lt",
+  "16 Dec",
+  "(no quote) Payment is by order, so each order shows its..",
+  "-",
+  21,
+  "apps/web/src/app/checkout/[client]/page.tsx",
+  "test"
+ ],
+ [
+  "4lu",
+  "16 Dec",
+  "(no quote) Keep an existing brand; no logo, logo first",
+  "WL",
+  19,
+  "skills/client-onboarding/library/discovery/index.md",
+  "test"
+ ],
+ [
+  "4lv",
+  "16 Dec",
+  "(no quote) The chart matches the code exactly",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["4lw","16 Dec","(no quote) No per-website budget is set","-",0,"","test"],
+ [
+  "4lx",
+  "16 Dec",
+  "(no quote) The chart is a flowchart of the real paths",
+  "-",
+  7,
+  "packages/contract/src/marketing-intake-chat.ts",
+  "test"
+ ],
+ [
+  "4lz",
+  "16 Dec",
+  "Do you have a website?",
+  "W",
+  3,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4lz-a",
+  "16 Dec",
+  "(no quote) On an upgrade, ask for the logo file",
+  "WL",
+  1,
+  "packages/contract/src/marketing-site-survey.ts",
+  "test"
+ ],
+ [
+  "4ma",
+  "16 Dec",
+  "(no quote) Cache shared material; batch what is not live",
+  "-",
+  5,
+  "packages/engine/src/marketing/common.ts",
+  "part"
+ ],
+ [
+  "4mb",
+  "16 Dec",
+  "(no quote) Connecting the domain is one link for the cl..",
+  "W",
+  20,
+  "apps/web/src/server/job-delivery.ts",
+  "test"
+ ],
+ ["4md","16 Dec","dont put limits till we are done","-",0,"","test"],
+ [
+  "4me",
+  "16 Dec",
+  "there wont be an arabic reviewer. you have t..",
+  "all",
+  274,
+  "skills/arabic-editor/SKILL.md",
+  "test"
+ ],
+ [
+  "4mf",
+  "17 Dec",
+  "(no quote) Stripe connected; one legal name on every bill",
+  "-",
+  1,
+  "packages/pay-stripe/src/index.ts",
+  "test"
+ ],
+ [
+  "4mg",
+  "17 Dec",
+  "our minimum standard... a reference which we..",
+  "W",
+  42,
+  "skills/web-developer/library/floor/automotive.md",
+  "test"
+ ],
+ [
+  "4mh",
+  "2026-12-17",
+  "(no quote) The owner noted that the 47 floor sites",
+  "-",
+  16,
+  "skills/web-developer/library/floor/automotive.md",
+  "part"
+ ],
+ [
+  "4mi",
+  "2026-12-17",
+  "the references are not just for the pictures..",
+  "-",
+  19,
+  "skills/web-developer/library/floor/automotive.md",
+  "test"
+ ],
+ [
+  "4mj",
+  "2026-12-17",
+  "an agent studies them all and from that it c..",
+  "-",
+  16,
+  "packages/contract/src/marketing-council.ts",
+  "test"
+ ],
+ [
+  "4ml",
+  "2026-12-17",
+  "we cancelled the x5 api rule since ages",
+  "-",
+  58,
+  "skills/account-manager/frameworks/account-financials.md",
+  "test"
+ ],
+ [
+  "4mm",
+  "2026-12-17",
+  "i wont do the pricing now. i need to know th..",
+  "-",
+  1,
+  "packages/runner/src/floor-seats.ts",
+  "test"
+ ],
+ [
+  "4mn",
+  "2026-12-17",
+  "no need for that. check it with opus",
+  "-",
+  35,
+  "skills/arabic-editor/frameworks/gulf-dialect-by-placement.md",
+  "test"
+ ],
+ [
+  "4mq",
+  "2026-12-17",
+  "Do the runs only when you are 100% sure ther..",
+  "-",
+  20,
+  "packages/contract/src/marketing-council.ts",
+  "test"
+ ],
+ [
+  "4mr",
+  "2026-12-17",
+  "shouldnt the floor guidelines run happen bef..",
+  "-",
+  2,
+  "packages/contract/src/marketing-floor-guidelines.ts",
+  "test"
+ ],
+ [
+  "4ms",
+  "2026-12-17",
+  "the floor guidelines are not used only as a ..",
+  "W",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4mt",
+  "2026-12-17",
+  "i dont want us copying these websites which ..",
+  "WL",
+  10,
+  "skills/creative-director/SKILL.md",
+  "test"
+ ],
+ [
+  "4mu",
+  "2026-12-17",
+  "if the floor run can avoid gemini that would..",
+  "-",
+  4,
+  "packages/marketing/src/marketing/services/floor-guide-limits.ts",
+  "test"
+ ],
+ [
+  "4mv",
+  "2026-12-17",
+  "i have 10 usd left in the balance which i ju..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4mw",
+  "2026-12-17",
+  "Treat these reference websites as the minimu..",
+  "W",
+  6,
+  "skills/creative-director/SKILL.md",
+  "test"
+ ],
+ [
+  "4mx",
+  "2026-12-17",
+  "nothing i say stay in ledger only. it has to..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4my",
+  "2026-12-17",
+  "quotesdone technologies is a software develo..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ ["4mz","2026-12-17","stripe done","-",0,"","n/a"],
+ [
+  "4na",
+  "2026-12-17",
+  "through testing lest finish everything with ..",
+  "-",
+  18,
+  "packages/runner/src/council-members.ts",
+  "test"
+ ],
+ [
+  "4nb",
+  "2026-12-17",
+  "actually even after testing. lets keep it cl..",
+  "-",
+  6,
+  "skills/gemini/SKILL.md",
+  "test"
+ ],
+ [
+  "4nc",
+  "2026-12-17",
+  "and i think in some areas we can even use ha..",
+  "-",
+  2,
+  "packages/media-gen/src/prices-anthropic.ts",
+  "test"
+ ],
+ [
+  "4nd",
+  "2026-12-17",
+  "also i said clearly to remove caps and limit..",
+  "-",
+  6,
+  "apps/web/scripts/scene-chat-live-run.ts",
+  "test"
+ ],
+ [
+  "4ne",
+  "2026-12-17",
+  "my details should be hidden anyway cause it ..",
+  "-",
+  4,
+  "skills/web-developer/playbooks/host-and-domain-setup.md",
+  "test"
+ ],
+ [
+  "4nf",
+  "2026-12-17",
+  "the guide should be done clear enough so eve..",
+  "W",
+  3,
+  "packages/domain-connect/src/guide-plain-check.ts",
+  "test"
+ ],
+ [
+  "4ng",
+  "2026-12-17",
+  "how can we match this company in websites de..",
+  "W",
+  6,
+  "skills/web-developer/library/w1/our-effects-library.md",
+  "test"
+ ]
+]
