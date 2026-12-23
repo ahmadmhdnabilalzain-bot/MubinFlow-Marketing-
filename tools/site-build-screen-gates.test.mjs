@@ -62,6 +62,11 @@ test('a phone frame cut through its screen is refused', async () => {
     'block-size:300px;object-fit:cover;object-position:50% 0'));
   const f = (await faultsOf(['en/cut.html'])).get('en/cut.html');
   assert.match(f.join(), /phone frame of screen a-home is cut/);
+  // cut so far that its frame is no longer taller than wide
+  write('en/square.html', shot('a-home.png',
+    'block-size:220px;object-fit:cover'));
+  const sq = (await faultsOf(['en/square.html'])).get('en/square.html');
+  assert.match(sq.join(), /is cut/);
   write('en/held.html', '<div style="block-size:300px;overflow:hidden">'
     + `${shot('a-home.png')}</div>`);
   const h = (await faultsOf(['en/held.html'])).get('en/held.html');
