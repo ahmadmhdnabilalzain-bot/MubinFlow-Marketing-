@@ -82,3 +82,16 @@ client: taps approve on the old page -> refused (changed)
 client: approves the new version -> taken
 client: approves the budget -> taken
    meta ad "Warm bread today": approved; step running; starts start:meta start:tiktok
+
+
+D-E. A reconnect, and a create with no clear answer (2026-12-23). The real
+doors, run job and Google port; Google stands in; no real account was
+called. Source: packages/host-prod/tests/proof-ads-reconnect.test.ts
+
+D. Google Ads disconnected, then connected again
+client: disconnects Google Ads -> done; pauses sent 1
+daily run while disconnected: starts sent 0
+client: connects again; daily run: starts sent 1
+E. A Google create with no clear answer
+build, the answer is lost -> not built; creates sent 1
+build again -> takes campaign 9, paused; creates sent 1

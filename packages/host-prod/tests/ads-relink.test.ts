@@ -30,8 +30,8 @@ async function started(hold: object = {}) {
       totalAed: 3000, by: "o", at: g.h.time.iso(),
       how: "client-signed-in" } });
   script.status = "ENABLED";
-  const ports = { ...g.doors.ports, maySpend: async () =>
-    ({ ok: true as const }) };
+  const ports: typeof g.doors.ports = { ...g.doors.ports,
+    maySpend: async () => ({ ok: true }) };
   const day = async (p = ports) => {
     g.time.add(86_400_000);
     await adsRunJobs(env, p, CLIENT, g.h.time.iso());
