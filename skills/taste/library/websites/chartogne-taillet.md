@@ -24,7 +24,8 @@ takes-r17/: rec-...-001 desktop, -018 tablet and -023 phone.
 Age gate, title, village view, parcel map, plot views, a plot reading page,
 main menu (Plots, Wines, History, Contact), wines, history, contact, legal
 information, an own not-found page. Languages FR, EN, JP. Seen: all these;
-plot views for Les Barres, Les Oriseaux and Les Beaux Sens. The plot row
+plot views for Les Barres, Les Oriseaux, Les Beaux Sens, Le Chemin de
+Reims and Les Grands Champs. The plot row
 holds 14 numbered plots, from Les Barres to Les Heurtes Bises, then
 "Avize".
 
@@ -56,7 +57,9 @@ The engraved tiles behind the age sentence keep shifting; the text is still.
    "Merfy et Saint Thierry", an inset detail card on the right and the plot
    names in one row at the foot.
 3. Choosing a plot (87 to 90 s): its title assembles, the map turns and
-   zooms into engraved vine rows; a small solid block spins briefly.
+   zooms into engraved vine rows. A shield-shaped marker flies up, spins and
+   settles behind the title holding an old photograph of its own for the
+   plot (workers, a group among bare trees, two women, a tree).
 4. 95 to 97 s: the engraving fades to blank paper and colour dots bloom into
    a painted vineyard (0.8 s). This is the site's main moment.
 5. It then stays, leaves shimmering and drifting, the title scattering and
@@ -94,6 +97,11 @@ From the return visit:
   the title screen stuck for over 30 s; a reload cleared it.
 - "Discover" on a plot sometimes needs a second press some seconds later.
 - Legal information: a long plain reading page ending in "Discover plots".
+- Les Grands Champs on the phone: the same dot painting fills the upright
+  screen; its page adds a "Fermentation" section and heads the soil diagram
+  in French ("Sous-sol de la parcelle") on the English site.
+- On a plot page the "Map" label top right becomes "Wines" at the wine
+  section.
 - Not-found: an engraved farmhouse scene with "404, page not found".
 
 ## 4. Models and scenes
@@ -164,7 +172,7 @@ wheel turned the wines stepped in list order about every 2.2 s. A health
 warning line sits at the foot.
 Left alone for over 20 s, Sainte-Anne stayed: the wines do not advance by
 themselves. The plot views do: they move to the next plot while the
-progress line fills, about every 12 s on the tablet, and on the phone too.
+progress line fills, about every 9 s on the tablet and the phone.
 Sainte-Anne, Le Rosé, Orizeaux, Les Barres, Chemin de Reims, Les Couarres
 and Heurtebise were all shown.
 
@@ -173,8 +181,9 @@ pointer lights its parcel in red lines and shows the plot's name.
 
 ## 13. Pictures and film
 
-One old engraving of an abbey (history), a horse in autumn vines, a soil
-photograph, a barrel photograph, bottle cut-outs. No film.
+One old engraving of an abbey (history), old photographs in the plot
+shields, a horse in autumn vines, leaf, grape and soil photographs, barrel
+photographs, bottle cut-outs. History also has dark media frames.
 
 ## 14. Sound
 
@@ -222,7 +231,8 @@ in three lines, soil facts centred, the root drawing with layer names, "The
 wine's specificities" in red, text, "Aging", the sheet link and "Discover
 Plots". The same label overlap shows there.
 
-Tablet: the gate has the same composition; after Enter the plot view fills
+Tablet: the gate has the same composition; after Enter the village shows
+with a red compass ring marked N that drains away, then the plot view fills
 the screen with "Explore", "Discover", corner arrows and the progress line,
 and the tour advances by itself. The cookie notice was never accepted.
 
@@ -274,14 +284,27 @@ to buy.
 2026-12-23, by check-17, then r17. Main walks read at ten a second: desktop
 190 of 190 sheets, phone 23 of 23 sheets, with both sound pictures.
 
+Every other kept recording, cut at one picture a second (standing pictures
+dropped) and opened whole by r17:
+
+- 085 desktop: 5 of 5 sheets.
+- 090 desktop: 4 of 4 sheets.
+- 100 phone: 4 of 4 sheets.
+- rec-...-001 desktop: 17 of 17 sheets.
+- rec-...-018 tablet: 4 of 4 sheets.
+- rec-...-023 phone: 6 of 6 sheets.
+
+Corrected from the sheets: the plots seen, the shield markers and their
+photographs, the tour's pace, the tablet's compass ring, the phone plot
+page's French heading, the "Wines" label, the pictures on History.
+
 Tried on the last visit: a third plot and its page, the end links, the menu,
 wines left alone, history to its end, the phone plot page, and a tablet pass
-past the gate. Those notes come from live stills; of that visit's recordings
-a few tablet sheets were opened. Of the earlier return files (085, 090,
-100), 103 sheets in all, r17 sampled sixteen.
+past the gate.
 
 Unseen: the pages of the other eleven plots; they share one layout.
-Unseen: what the black frame on History holds; it stayed black on a press.
+Unseen: what plays in the dark frames on History; one showed two people
+tasting for a moment, then stayed black.
 Unseen: the tablet menu, map and reading pages; the tablet pass was kept
 short to spare machine credit.
 

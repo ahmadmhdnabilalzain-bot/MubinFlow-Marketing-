@@ -44,7 +44,8 @@ the bottle screen, a stockists line, the footer. Nothing else was found.
    "THE NOOTTURNO EXPERIENCE" draws stroke by stroke (35.3 to 36.9; about
    6 s on the phone), a white liquid rises from below, the menu box wipes in.
 5. A cookie notice (Accept, Decline) comes up bottom right a few seconds
-   after the gate on a first visit (070, 7 s).
+   after the gate on a first visit (070, 7 s). Decline removes it (073, 2 s)
+   and the sound bars and maker credits show bottom right.
 6. NO gives a charcoal screen with "Access denied" and one small line: a
    visitor needs to be of legal age. There is no way back on that screen.
 
@@ -177,16 +178,19 @@ wipe. The flood follows the scroll and reverses with it.
 
 - Scroll, both directions.
 - "Hold" prompts, pressed on the last visit:
-  - Hand, "Hold & move": dragging moves the hand and opens a red-lined slit
-    in the wall, shown in the inset panel too.
+  - Hand, "Hold & move": the closed hand opens into a reaching hand that
+    follows the drag, and bright red liquid bursts from the wall where the
+    fingers touch, in the inset panel too. It closes up in a few seconds.
   - "Hold & pour": the disc shrinks to a dot, the bottle tips level and a
     blue stream runs into the glass. Release stops it and tips it back.
-  - Fall, "Hold": blue drops burst around the figure; they clear after
-    release.
+  - "Hold" over the eyes and the fall: one disc, first shown on the eyes
+    close-up and kept into the fall. Held in the fall, blue drops burst
+    around the figure and clear after release.
 - Bottle screen: the pointer straightens and tilts the bottle. A press on a
   side name, or a drag of the bottle, changes the flavour and it stays:
   N.01 mint (green), N.02 orange (blue), N.03 marshmallow coffee (yellow).
-  The big name draws out and the next draws in.
+  The big name draws out and the next draws in. On desktop the big yellow
+  name is spelled "Marshmellow"; the small labels have "Marshmallow".
 
 ## 13. Pictures and film
 
@@ -241,7 +245,8 @@ credits, Legal) in a single column.
 
 Tablet (1024 by 1366): the same gate; after YES the same story with a
 slightly smaller name top left, the menu box with its flourish, and panels
-filling most of the width, through to the slogan card and glass.
+filling most of the width, through to the slogan card and glass. The
+"Hold & move", "Hold & pour" and "Hold" discs show there too.
 
 ## 18. Speed
 
@@ -285,22 +290,32 @@ header that covers captions, and a first-time gate of about 7 s.
 ## Second look
 
 2026-12-23, by check-17, then r17. Main walks read at ten a second: desktop
-175 of 175 sheets, phone 78 of 78 sheets, with both sound pictures. The
-return files 070, 073 and 078 were read by check-17 at one a second.
+175 of 175 sheets, phone 78 of 78 sheets, with both sound pictures.
+
+Every other kept recording, cut at one picture a second (standing pictures
+dropped) and opened whole by r17:
+
+- 070 desktop: 2 of 2 sheets.
+- 073 desktop: 8 of 8 sheets.
+- 078 desktop: 6 of 6 sheets.
+- rec-...-032 desktop: 20 of 20 sheets.
+- rec-...-059 tablet: 5 of 5 sheets.
+- rec-...-064 phone: 4 of 4 sheets.
+- rec-...-072 desktop: 10 of 10 sheets.
 
 Corrected from the sheets: the middle "menu item" (decoration), arrival
 times, type sizes, colour values, robe and eye timings, sound, the order
-after the story, the phone header fault.
+after the story, the phone header fault, what the hand hold does, where the
+last "Hold" starts, the holds on the tablet, the cookie Decline.
 
 Tried on the last visit: NO at the gate, an unknown address, /legal, the
 Legal link, the hand, pour and fall holds, a flavour by side name, drag and
 phone arrows, the phone sound switch and menu, the footer, a tablet pass and
-the page figures. Those notes come from live stills; of that visit's
-recordings the sheets around the pour and fall holds were opened.
+the page figures.
 
 Unseen: the Legal page's own text; it opens outside the recorded window.
-Unseen: the eyes "Hold", and any hold on the phone or tablet; the visit was
-kept short to spare machine credit.
+Unseen: a hold while the eyes still fill the screen, and any hold pressed on
+the phone or tablet; the visit was kept short to spare machine credit.
 
 ## Where this stands
 
