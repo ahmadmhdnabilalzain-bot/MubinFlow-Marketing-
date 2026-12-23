@@ -19,7 +19,9 @@ Times are on desktop-walk.mp4. The first 4 s is the recorder's blank page.
 
 One page: a story of six chapters and a closing block. Links out: Launch App
 (top right and in the sixth chapter), Telegram and X at the foot. No menu,
-no footer links, no legal page on the page. An unknown address: to check.
+no footer links, no legal page on the page. An unknown address
+(/zz-not-a-page) gives the browser's own "page can't be found" (HTTP 404) with
+a Reload button: no designed not-found page (j-054, 4:18).
 
 ## 2. Arrival
 
@@ -145,11 +147,13 @@ One page. Chapter changes: camera moves, mist, and the diamond wipe.
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Launch App (top) | frosted pill, white disc | to check | opens app |
-| Launch App (ch 6) | lime pill, dark disc | to check | opens app |
-| Telegram, X | lime pill | to check | leaves |
+| Launch App (top) | frosted pill | rolls to "Coming soon" | not pressed |
+| Launch App (ch 6) | lime pill, dark disc | to check | not pressed |
+| Telegram, X | lime pill | to check | not pressed |
 
-System pointer only; no custom cursor.
+The hover (j-054, 18.5 to 23 s): within 0.5 s "Launch App" slides up and
+"Coming soon" slides in; it rolls back when the pointer leaves. So the main
+action is not live yet. System pointer only; no custom cursor.
 
 ## 12. Play
 
@@ -172,7 +176,9 @@ the promise again with the button.
 
 ## 16. How it sells
 
-One action, "Launch App", visible on every screen and repeated at the end.
+One action, "Launch App", visible on every screen and repeated at the end,
+yet the top one answers a hover with "Coming soon": a launch page that sells
+the idea ahead of the product.
 The three audiences each get their benefit. No figures, price, audit badge,
 team or risk text was seen. No form.
 
@@ -188,8 +194,14 @@ team or risk text was seen. No form.
   about 5 s (32 to 37 s), rises 37.5 s with the sentence under it.
 - 43 to 44 s the camera moves, the words part; "Swap. Lend. Borrow." and the
   diamond draw 49 to 49.5 s. Still to 57 s.
-- This walk stops there, in chapter 2. The white "LOADING" screen after 57.8 s
-  is another site's recording, not this one.
+- Past chapter 2 (j-067, one frame a second): a flat lilac wash at 39 to
+  41 s, then the title, mark and sentence stacked over the river seen from
+  above (42 to 46 s); "Made for EVERyone" at the top and LPs with
+  icon and two lines near the foot (47 to 53 s), bright current in one
+  channel. Chapters 5 to 7 are
+  not seen on a phone.
+- The first walk stops there, in chapter 2. Its white "LOADING" screen
+  after 57.8 s is another site's recording, not this one.
 
 ## 18. Speed
 
