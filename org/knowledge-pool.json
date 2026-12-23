@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2798,
-   "bytes": 14991030
+   "bytes": 14991613
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42823,9 +42823,9 @@
       "pebble.md": [
        "Pebble",
        "phone, tablet. No 3D model and no sound",
-       "92aaa85477a14160",
+       "c7dcb5ef00aa2622",
        "studies",
-       7553
+       8136
       ],
       "pendereckis-garden.md": [
        "Penderecki's Garden",

@@ -184,3 +184,15 @@ cheaper version uses white and blue with icon rows.
 Recipe: a handful of 2 s films of real use, studio renders per option,
 one rounded type, a sand-and-one-accent palette, fade-up sequences and
 a sticky tab strip. Our makers could do all of it with client footage.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. Added:
+the not-found page is a bare "Not Found" line with no styled page; the build
+page's two orderable trims show both a cash price (189,000 and 159,000
+dollars) and a monthly figure; the offer strip on the phone says a new model
+year has arrived and few of the old remain. Read at about one picture every
+five seconds (desktop) and two (phone), no close-ups: reveal timings stand on
+the first reader's word.
+
+Unseen: the pages listed as not opened, the phone menu, the chat behind its
+human check.
