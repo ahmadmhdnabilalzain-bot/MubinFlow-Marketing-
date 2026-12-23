@@ -40,8 +40,19 @@ const no = (why: string, mend?: AdsMend): AdsBuildAnswer =>
   ({ ok: false, why, ...(mend ? { mend } : {}) });
 const plusDays = (day: string, n: number) => new Date(
   Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-const GOAL = { followers: "engagement", awareness: "awareness" } as
-  Record<string, string>;
+const GOAL = { followers: "engagement", awareness: "awareness",
+  visits: "traffic" } as Record<string, string>;
+
+/** The goal asked of the service and what it needs, or nothing: a goal
+ * is never turned into another. Leads need the client's instant form. */
+function goalOf(form: MarketingAdsForm, platform: AdsPlatform) {
+  const lead = form.goal === "enquiries" || form.goal === "bookings";
+  const to = form.destination;
+  if (lead) return platform === "meta" && to?.kind === "instant-form"
+    ? { goal: "lead_generation", leadGenFormId: to.formId } : undefined;
+  const goal = GOAL[form.goal];
+  return goal ? { goal } : undefined;
+}
 const CAP = { meta: 2000, tiktok: 100, x: 255, pinterest: 500 } as
   Record<string, number>;
 
@@ -55,35 +66,49 @@ export function bodyOf(c: AdsCreative, form: MarketingAdsForm): string {
 }
 
 /** What this platform needs beyond the words, or why it cannot be had. */
+type Parts = { why: string; mend: AdsMend; parts?: never;
+  file?: never; video?: never }
+  | { why?: never; mend?: never; parts: object; file?: string;
+    video?: boolean };
+
 async function partsOf(d: ZernioPortDeps, client: string,
-  form: MarketingAdsForm, c: AdsCreative) {
+  form: MarketingAdsForm, c: AdsCreative): Promise<Parts> {
   const b = await d.business(client);
-  const goal = GOAL[form.goal] ?? "traffic";
+  const made = goalOf(form, c.platform);
+  if (!made) return { mend: "goal" as const, why: `an ad for the goal `
+    + `"${form.goal}" cannot be made on ${c.platform}` };
+  const goal = made.goal;
   const needsFile = { meta: "image or film", tiktok: "film",
     pinterest: "image", x: "" }[c.platform as "x"];
   const fits = c.media && (c.platform !== "tiktok"
     || c.media.kind === "video") && (c.platform !== "pinterest"
     || c.media.kind === "image");
-  if (needsFile && !fits) return { why: `${c.platform} needs your own `
+  if (needsFile && !fits) return { mend: "media" as const, why: `${c.platform} needs your own `
     + `${needsFile} and none is stored` };
   if ((goal === "traffic" || c.platform === "meta") && !b.site) {
-    return { why: "there is no website address to send people to" };
+    return { mend: "site" as const,
+      why: "there is no website address to send people to" };
   }
-  const url = needsFile && c.media
-    ? await d.address(client, c.media.file) : undefined;
-  if (needsFile && !url) return { why: "the picture could not be shared" };
+  if (needsFile && !await d.address(client, c.media!.file)) {
+    return { mend: "other" as const, why: "the picture could not be "
+      + "shared" };
+  }
   const body = bodyOf(c, form);
   const cap = c.platform === "pinterest" ? 100 : 255;
-  if (c.platform !== "x" && b.name.length > cap) return { why: "your "
-    + "business name is too long to be the ad's headline" };
-  if (c.platform === "x" && [...body].length > 255) return { why:
-    "the words are too long for X" };
-  return { parts: { goal, body, ...(c.platform === "x" ? {}
+  if (c.platform !== "x" && b.name.length > cap) return {
+    mend: "long" as const,
+    why: "your business name is too long to be the ad's headline" };
+  if (c.platform === "x" && [...body].length > 255) return {
+    mend: "long" as const, why: "the words are too long for X" };
+  return { parts: { ...made, body, ...(c.platform === "x" ? {}
     : { headline: b.name }),
   ...(b.site ? { linkUrl: b.site } : {}),
   ...(c.platform === "meta" ? { callToAction: "LEARN_MORE" } : {}),
-  ...(url ? c.platform === "meta" && c.media!.kind === "video"
-    ? { video: { url } } : { imageUrl: url } : {}) } };
+  },
+  // the file's own name stands in what is remembered: its address is
+  // new at every call
+  ...(needsFile ? { file: c.media!.file,
+    video: c.platform === "meta" && c.media!.kind === "video" } : {}) };
 }
 
 async function follow(d: ZernioPortDeps, r: { status: number;
@@ -109,19 +134,30 @@ const post = (d: ZernioPortDeps, path: string, key: string,
 const UNKNOWN = "outcome unknown: the create got no clear answer";
 
 /** Sends once per body. A clean refusal frees the next, corrected, body;
- * an unclear answer keeps the order locked to the same one, which the
- * service answers with the same job. */
+ * an unclear answer keeps the order locked to the same one, which is
+ * sent again as it was and answered with the same job. */
 async function create(d: ZernioPortDeps, at: string, ref: string,
-  body: object): Promise<{ id: string } | { why: string; mend?: AdsMend }> {
+  body: object, share: () => Promise<object | undefined>):
+Promise<{ id: string } | { why: string; mend?: AdsMend; retry?: true }> {
   const hash = createHash("sha256").update(JSON.stringify(body))
     .digest("hex");
-  const held = await d.records.get<{ hash: string }>(SENT, at);
+  const held = await d.records.get<{ hash: string; sent?: object }>(SENT,
+    at);
   if (held?.hash && held.hash !== hash) return { why: UNKNOWN,
     mend: "unknown" };
-  await d.records.put(SENT, at, { hash });
+  const file = held?.sent ?? await share();
+  if (!file) return { why: "the picture could not be shared",
+    retry: true };
+  await d.records.put(SENT, at, { hash, sent: file });
   const r = await post(d, `ad-accounts/${encodeURIComponent(ref)}/ads`,
-    hash, body);
-  if (r.status >= 400 && r.status < 500 && r.status !== 429) {
+    hash, { ...body, ...file });
+  if (r.status === 429) {
+    await d.records.put(SENT, at, { hash: "" });
+    return { why: "the platform asked us to wait", retry: true };
+  }
+  // 408 and 409 say nothing of whether it was made
+  if (r.status >= 400 && r.status < 500 && r.status !== 408
+    && r.status !== 409) {
     await d.records.put(SENT, at, { hash: "" });
     return { why: `the platform refused the ad (${r.status})`,
       mend: "refused" };
@@ -149,15 +185,15 @@ Promise<AdsBuildAnswer> {
   if (!form || form.client !== client) return no("no ads form on the order");
   if (!c || !p.startDate) return no("there is no approved ad to build");
   if (!p.accountRef) return no("the ad account is not known: name it on "
-    + "the form", "refused");
+    + "the form", "account");
   const account = await d.account(client, x, p.accountRef);
-  if (!account) return no("the ad account could not be read");
+  if (!account) return no("the ad account could not be read", "account");
   if (account.currency !== "AED") return no("the ad account is not in "
     + "dirhams", "currency");
   if (account.timeZone && account.timeZone !== "Asia/Dubai") return no(
     "the ad account's time zone is not Dubai", "timezone");
   const made = await partsOf(d, client, form, c);
-  if (!made.parts) return no(made.why!, "words");
+  if (!made.parts) return no(made.why!, made.mend);
   const endDate = plusDays(p.startDate, p.days - 1);
   if (endDate < d.today()) return no("the days of the plan are over",
     "ended");
@@ -169,8 +205,14 @@ Promise<AdsBuildAnswer> {
       .digest("hex").substring(0, 8)}`,
     budgetAmount: p.dailyAed, budgetType: "daily", status: "PAUSED",
     countries: ["AE"], startDate: `${p.startDate}T00:00:00+04:00`,
-    endDate: `${endDate}T23:59:59+04:00` });
-  if (!("id" in sent)) return no(sent.why, sent.mend);
+    endDate: `${endDate}T23:59:59+04:00` }, async () => {
+    if (!made.file) return {};
+    const url = await d.address(client, made.file);
+    if (!url) return undefined;
+    return made.video ? { video: { url } } : { imageUrl: url };
+  });
+  if (!("id" in sent)) return { ...no(sent.why, sent.mend),
+    ...(sent.retry ? { retry: true } : {}) };
   await d.records.put(BUILT, `${client}/${sent.id}`,
     { order, platform: x, endDate } satisfies Record_);
   return { ok: true, built: { platform: x, campaignId: sent.id,

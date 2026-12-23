@@ -60,11 +60,16 @@ export function googlePlan(s: GadsSession, form: MarketingAdsForm,
     why: "the Google Ads account is not in dirhams", mend: "currency" };
   if (account.timeZone !== GULF) return { ok: false, why: TIME_ZONE,
     mend: "timezone" };
+  // a search ad sends people to the website: it makes no followers
+  // and installs no app
+  if (form.goal === "followers" || form.goal === "installs") return {
+    ok: false, mend: "goal", why: `a search ad cannot be made for the `
+      + `goal "${form.goal}"` };
   const w = words;
   if (!w) return { ok: false, why: "no approved search words are on the "
     + "order" };
   if (!site) return { ok: false, why: "there is no website address to "
-    + "send people to", mend: "words" };
+    + "send people to", mend: "site" };
   // Google refuses two campaigns or budgets of one name: each build
   // of another account, budget or day has a name of its own
   const tag = createHash("sha256").update([order, account.id, p.dailyAed,
@@ -73,8 +78,8 @@ export function googlePlan(s: GadsSession, form: MarketingAdsForm,
     negatives: [], campaign: { name: `MubinFlow - Marketing ${tag}`,
       dailyBudget: p.dailyAed, bidding: "MAXIMIZE_CLICKS",
       locations: [UAE], languages: [...new Set(form.languages
-        .map((l) => LANGUAGE[l]))], endDate: plusDays(startDay,
-        p.days - 1) },
+        .map((l) => LANGUAGE[l]))], startDate: startDay,
+      endDate: plusDays(startDay, p.days - 1) },
     adGroups: [{ name: "Searches", keywords: w.keywords.map((text) =>
       ({ text, match: "PHRASE" as const })), ads: [{
       headlines: w.headlines, descriptions: w.descriptions,
@@ -94,6 +99,8 @@ async function build(d: GadsPortDeps, client: string, order: string,
   if (!day) return no("the order has no stored start");
   const made = googlePlan(o.session, form, order, p, day,
     creatives[0]?.search, await d.site(client));
+  // Google takes no first day in the past: then it is today
+  if (made.ok && day < d.today()) made.plan.campaign.startDate = d.today();
   if (!made.ok) return no(made.why, made.mend);
   if (made.plan.campaign.endDate! < d.today()) return no("the days of the "
     + "plan are over", "ended");

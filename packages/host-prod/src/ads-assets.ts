@@ -18,7 +18,9 @@ export function clientAssets(h: ProdHost) {
     },
     /** The newest file of the kind the platform takes. */
     async media(client: string, platform: string) {
-      const files = [...((await intake(client))?.files ?? [])].reverse();
+      // media only: a licence scan or a document is never an ad
+      const files = [...((await intake(client))?.files ?? [])].reverse()
+        .filter((f) => f.ref.split("/")[1] === "media");
       const of = (re: RegExp) => files.find((f) => re.test(f.ref))?.ref;
       const film = of(VIDEO), image = of(IMAGE);
       if (platform === "tiktok") {
