@@ -4886,3 +4886,15 @@ The owner's words are in
   and timed by code. The accounts already paid for stay in our store as
   a help to find a moment, not as proof. This replaces 4or for websites;
   client films keep 4or until the owner says otherwise.
+- **5am** (2026-12-23) Owner, the order after the website study: "update
+  me once the study is done in a way that is really useful for the agents
+  fully"; "then give me the conflicts report"; "then confirm that weaker
+  stuff has been replaced"; "then we test it by upgrading my own website".
+  So four steps, each finished before the next is reported: (1) the study
+  counts as done when all his sites have passed the second look, the
+  wiring is joined, and agents given real briefs in each sector are shown
+  to open it and use it; (2) the full list of conflicts with the pool,
+  the study winning (5ah); (3) the weaker lines replaced, shown line by
+  line, with a check that fails when one comes back; (4) mubinflow.ae
+  upgraded through the coded flow, its opening shown to him first (5ad);
+  nothing goes live before he approves.

@@ -15,20 +15,20 @@ first. Nothing else moves but mends already begun; no social work at all.
   a hover or page change). The owner stopped Gemini here (5al); accounts
   it wrote are kept as a help only. Brief docs/briefs/w-sector-bar.md;
   list org/sector-bar.json; what a study holds: docs/briefs/attachments/
-  site-study-list.md. 26 of 54 written, 1 checked (Igloo).
+  site-study-list.md. 29 of 54 written, 0 checked.
 - Lanes claude/w-sector-bar-*: study-a gaming, automotive; -b tech,
   finance, energy; -c food, climate; -d real estate, luxury; -e health;
   -second-look the museums, then what is marked ready; it sets `studied`
   (5aj), or a cross check does. -wire binds it in code. Tool:
   claude/w-site-visitor, in its second review. Recordings of -a and -b
   were not in our store at 15:57Z: told to save them first.
-- He was asked to add USD 20 to RunPod; USD 16.42 left at 16:08Z.
-- Then the conflict lane (5ah): the study wins over the pool; every
-  conflict is corrected in the pool and listed for him.
-- Then ONE finished opening for mubinflow.ae (docs/briefs/w-site-3d.md):
-  brief, study, concept, media generated for the brief, build. He
-  accepts it before anything more is made. Never say "applied" without
-  that proof. Then docs/briefs/w-agency-parity.md, world bar (5ak).
+- RunPod credit: he adds it later; do not raise it again.
+- His order after it (5am), each finished before the next: 1) tell him
+  when the study is done AND agents in every sector are shown to use it;
+  2) the conflicts report (5ah, study wins); 3) confirm, line by line,
+  that weaker pool lines are replaced; 4) test it by upgrading
+  mubinflow.ae (docs/briefs/w-site-3d.md), opening first, nothing live
+  before he approves. Then docs/briefs/w-agency-parity.md (5ak).
 - Animation 30 to 60 frames, cinematic films 24 (5ai): claude/w-frame-rate.
 - Pull request 67: the journeys mends are joined at f9e130af46, with the
   live cursors, long-page review and logo fault mends; checks running.
@@ -82,7 +82,7 @@ repository. Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/briefs/lead-notes.md: commands, open points, ideas, what each
    unit owes, questions already answered (never ask those again).
-3. LEDGER.md, newest entries first (latest: 5ag to 5al).
+3. LEDGER.md, newest entries first (latest: 5ag to 5am).
 4. The chat, word for word (addresses, keys and ids removed), newest
    first: docs/history/chat-2026-12-23.md, -12-22, -12-21-evening,
    -12-20-21. Refreshed by `node tools/chat-record.mjs <session
