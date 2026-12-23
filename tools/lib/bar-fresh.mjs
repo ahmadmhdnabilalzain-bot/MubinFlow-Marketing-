@@ -4,6 +4,7 @@
 // paste: the site's address and read text, the client's own words about
 // their ambition, and the ask. No pack, no rule, no repository text.
 import fs from 'node:fs';
+import { keptAsk } from './bar-keep.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:page-layout'];
@@ -60,11 +61,12 @@ export async function freshConcepts(input, d = {}) {
     return claudeAsk(q);
   });
   const { withUsage } = await import('./usage.mjs');
-  const r = await withUsage({ actions: ACTIONS,
+  const kept = keptAsk(input.keep, (q) => withUsage({ actions: ACTIONS,
     job: input.job, step: 'bar-fresh',
     service: input.service,
-    role: 'generation-specialist' }, () => ask({ model,
-    system: FRESH_SYSTEM, task }));
+    role: 'generation-specialist' }, () => ask(q)),
+  (got) => !!String(got.text ?? '').trim());
+  const r = await kept({ model, system: FRESH_SYSTEM, task });
   return { text: r.text, costUsd: r.costUsd ?? 0, model: r.model ?? model,
     task, system: FRESH_SYSTEM };
 }

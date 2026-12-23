@@ -45,14 +45,15 @@ export function draftOf(built) {
 }
 
 /** Rebuilds `dir` (a build folder) in place; returns what it did. */
-export async function rebuild(dir, { origin, name, now }) {
+export async function rebuild(dir, { origin, name, now, onFile }) {
   const page = path.join(dir, 'index.html');
   const html = draftOf(fs.readFileSync(page, 'utf8'));
   const files = fs.existsSync(path.join(dir, 'assets'))
     ? fs.readdirSync(path.join(dir, 'assets'), { recursive: true })
       .filter((x) => fs.statSync(path.join(dir, 'assets', x)).isFile())
       .map((x) => `assets/${x}`) : [];
-  const built = await assemble(html, { dir, files });
+  const built = await assemble(html, { dir, files, onFile,
+    keep: path.join(dir, '..', 'paid-kept', 'shaders') });
   if (!built.ok) throw new Error(`assemble: ${built.faults.join('; ')}`);
   const out = bindForms(built.html).html;
   fs.writeFileSync(page, `${out}\n`);

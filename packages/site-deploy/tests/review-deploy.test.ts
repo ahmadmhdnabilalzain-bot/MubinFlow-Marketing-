@@ -19,6 +19,8 @@ describe("review-rollback: a host that has gone away", () => {
       ops: { list: down, read: down, write: down, remove: down } });
     await expect(host.rollback({ backup: { files: [], notes: [],
       limits: [] }, deployed: { id: "d", target: "live",
-      created: ["a.html"], url: "" } })).rejects.toThrow();
+      created: ["a.html"], url: "",
+      made: [{ path: "a.html", id: "/r/a.html", was: null }] } }))
+      .rejects.toThrow();
   });
 });

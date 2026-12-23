@@ -69,9 +69,13 @@ export function marketingSilenceNote(a: MarketingAction, p: {
     setting: "silenceApprovesAfterHours" };
 }
 
+/** Allowed by silence, and not stopped since. */
+const bySilence = (a: MarketingAction) => a.allowedBy.by === "silence-rule"
+  && (a.state === "stored" || a.state === "done");
+
 /** What a client reads on a piece that went out by silence. */
 export function marketingWentOutBecause(a: MarketingAction): string | null {
-  return a.allowedBy.by === "silence-rule"
+  return bySilence(a) && a.allowedBy.by === "silence-rule"
     ? `It went out because no answer came within ${a.allowedBy.hours} `
       + "hours (your silence setting)." : null;
 }
@@ -80,8 +84,7 @@ export function marketingWentOutBecause(a: MarketingAction): string | null {
  * client's screen shows beside it. */
 export async function marketingSilenceSent(r: Reads, client: string):
   Promise<{ action: string; platform: string | null; says: string }[]> {
-  const l = await r.list(client, "action", (a) =>
-    a.allowedBy.by === "silence-rule");
+  const l = await r.list(client, "action", bySilence);
   return l.ok ? l.records.map((x) => ({ action: x.record.id,
     platform: x.record.platform ?? null,
     says: marketingWentOutBecause(x.record)! })) : [];
@@ -118,10 +121,16 @@ async function one(ports: Ports, client: string, id: string,
     const v = marketingSilenceOnAction(marketingSilenceFacts(a,
       { persons: persons ?? [], now, regulated, window }));
     if (!v.approved) return marketingOk();
-    const put = await s.replace(client, "action", { ...a,
+    const next: MarketingAction = { ...a,
       state: a.state === "held" ? "stored" : a.state, allowedBy: {
         by: "silence-rule", setting: "silenceApprovesAfterHours",
-        hours: v.window } }, got.version);
+        hours: v.window } };
+    // Stamped only if the engine would then carry it out: a flag, an
+    // attention hold or a platform hold keeps the piece waiting.
+    const then = await marketingJudge(s, ports, client, [next], []);
+    if (!then.ok) return then;
+    if (!then.judged[0]!.answer.ok) return marketingOk();
+    const put = await s.replace(client, "action", next, got.version);
     if (!put.ok) return marketingActRefuse("store-failed", put.message);
     out = { action: id, hours: v.hoursWaited, window: v.window };
     return marketingOk();

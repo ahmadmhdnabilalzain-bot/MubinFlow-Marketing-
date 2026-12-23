@@ -2,6 +2,9 @@
 // screen with a bar, a percentage and a skip button. It never covers
 // the page (the content is already in the HTML and can be read), so
 // there is no curtain to wait behind.
+import { clientLine, shownLang }
+  from "../../../../../org/client-arabic/lines";
+
 export type Lang = "en" | "ar";
 export type Form = "full" | "phone" | "still";
 
@@ -88,6 +91,4 @@ export function mountShell(host: HTMLElement, o: ShellOptions): Shell {
     setTimeout(() => el.remove(), 220);
   };
   return { el, update, close };
-}import { clientLine, shownLang }
-  from "../../../../../org/client-arabic/lines";
-
+}

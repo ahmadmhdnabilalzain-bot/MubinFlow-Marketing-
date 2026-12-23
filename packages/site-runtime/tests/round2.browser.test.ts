@@ -69,7 +69,7 @@ describe("graphics memory", () => {
       </div><div id=f style="width:200px;height:100px"></div>
       <div><img id=i width=50 height=50></div>`);
     await p.evaluate(SPY);
-    const held = await p.evaluate(`(async () => {
+    const held = await p.evaluate<number[]>(`(async () => {
       const i = document.getElementById("i");
       const c = document.createElement("canvas");
       c.width = c.height = 4; i.src = c.toDataURL(); await i.decode();
@@ -79,7 +79,7 @@ describe("graphics memory", () => {
       const f = L.mountFluid(document.getElementById("f"), ${env});
       const before = ${HELD};
       bg.stop(); h.dispose(); f.stop();
-      return [before, ${HELD}]; })()`);
+      return [before, ${HELD}]; })()`) as number[];
     expect(held[0]).toBeGreaterThan(2);
     expect(held[1]).toBe(0);
     await p.context().close();

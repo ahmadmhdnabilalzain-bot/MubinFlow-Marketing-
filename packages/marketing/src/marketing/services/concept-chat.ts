@@ -9,6 +9,7 @@
 // only what was said back, one filing for each yes, and a turn that
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
+import { marketingUnread } from "./common";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
 } from "./chat-words";
@@ -139,6 +140,9 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       return marketingRefuse("empty", "say something");
     }
     const had = await store.get(client, "concept-chat", job);
+    if (marketingUnread(had)) {
+      return marketingRefuse("store-failed", "the chat cannot be read");
+    }
     const base: MarketingConceptChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
     const st: MarketingConceptChat = { ...base,

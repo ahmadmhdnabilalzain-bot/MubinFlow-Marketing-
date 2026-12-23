@@ -3,7 +3,7 @@
 import type { MarketingBlock, MarketingBlockCtx } from "./types";
 import { ICON_ORDER, esc, icon } from "./html";
 import { marketingContactForm } from "./contact";
-import { SAMPLE_LABEL, isSampleQuote } from "./sample-quotes";
+import { isSampleQuote, quoteMark } from "./sample-quotes";
 
 const COLS: MarketingBlock["controls"] = [{ kind: "range", key: "columns",
   label: "Columns", min: 2, max: 4, step: 1, default: 3 }];
@@ -35,13 +35,7 @@ const bento = (six: boolean) => (c: MarketingBlockCtx): string =>
 const initials = (n: string): string => n.replace(/\./g, "")
   .split(/\s+/).slice(0, 2).map((w) => [...w][0] ?? "").join("");
 
-type Quote = { text: string; name: string; role: string };
-
-/** Stars for the client's own quote; a sample one says what it is. */
-const mark = (sample: boolean, c: MarketingBlockCtx): string => sample
-  ? `<span class="mt-muted mt-sample">${esc(SAMPLE_LABEL[c.lang])}</span>`
-  : `<span class="mt-stars" aria-label="5 / 5">\u2605\u2605`
-    + `\u2605\u2605\u2605</span>`;
+type Quote = MarketingBlockCtx["t"]["quotes"][number];
 
 const quote = (c: MarketingBlockCtx, q: Quote, i = 1,
   big = false): string => {
@@ -49,7 +43,8 @@ const quote = (c: MarketingBlockCtx, q: Quote, i = 1,
   return `<figure class="mt-card mt-rise mt-quote${big ? " big" : ""}" `
     + `style="margin:0"${sample ? ` data-sample="testimonial"` : ""}>`
     + `<span class="mt-mark" aria-hidden="true">\u201c</span>`
-    + `${mark(sample, c)}<blockquote class="mt-q" style="margin:0">`
+    + `${quoteMark(q, sample, c.lang)}`
+    + `<blockquote class="mt-q" style="margin:0">`
     + `${esc(q.text)}</blockquote><figcaption class="mt-who">`
     + `<span class="mt-av" aria-hidden="true">${esc(initials(q.name))}`
     + `</span><span><b>${esc(q.name)}</b><br><span class="mt-muted">`
@@ -64,7 +59,8 @@ const wall = (c: MarketingBlockCtx): string =>
 
 const single = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap" style="max-width:760px">`
-  + `${quote(c, c.t.quotes[0] ?? { text: "", name: "", role: "" }, 0, true)}`
+  + `${quote(c, c.t.quotes[0]
+    ?? { text: "", name: "", role: "" }, 0, true)}`
   + `</div></section>`;
 
 type Plan = MarketingBlockCtx["t"]["plans"][0];

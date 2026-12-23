@@ -118,7 +118,15 @@ function floorShadow(THREE: T, doc: Document): import("three").Mesh {
 // bag leans a little towards it. The pointer is read on the event.
 function trackPointer(el: HTMLElement, aim: { x: number; y: number }):
   void {
+  const rest = { ...aim };
+  const calm = el.ownerDocument.defaultView
+    ?.matchMedia("(prefers-reduced-motion: reduce)");
+  // asked for while the page is open: the lamp goes back to rest
+  calm?.addEventListener("change", () => {
+    if (calm.matches) Object.assign(aim, rest);
+  });
   el.addEventListener("pointermove", (e) => {
+    if (calm?.matches) return;
     const b = el.getBoundingClientRect();
     aim.x = ((e.clientX - b.left) / b.width) * 2 - 1;
     aim.y = 1 - ((e.clientY - b.top) / b.height) * 2;

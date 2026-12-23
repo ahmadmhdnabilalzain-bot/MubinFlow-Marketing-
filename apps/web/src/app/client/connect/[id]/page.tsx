@@ -81,7 +81,8 @@ export default async function Connect({ params, searchParams }:
   const typed = v?.links.find((l) => l.platform === platform)?.url;
   const linked = v?.connections.find((c) => c.platform === platform
     && c.state === "linked");
-  const why = (await kit()).connect.why(platform);
+  const { connect } = await kit();
+  const why = connect.why(platform);
   const name = p(platform);
   return <div className="rise mx-auto max-w-md">
     <Link href="/client/setup?step=platforms" className={
@@ -111,9 +112,10 @@ export default async function Connect({ params, searchParams }:
     </Card> : why ? <p role="status" data-testid="not-available"
       className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
       {t("notAvailable")}</p>
-      : !typed ? <p role="status" data-testid="need-address"
+      : !typed || connect.unnamed(platform, typed) ? <p role="status"
+        data-testid="need-address"
         className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
-        {t("needAddress")}</p>
+        {t(typed ? "needName" : "needAddress")}</p>
         : <a href={withBase(`/client/connect/${platform}/go`)}
           data-testid="agree" className={
             "mt-4 flex min-h-12 items-center justify-center rounded-xl "

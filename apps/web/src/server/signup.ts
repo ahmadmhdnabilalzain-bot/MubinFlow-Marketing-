@@ -25,8 +25,8 @@ export async function signupWorld(): Promise<SignupWorld> {
       throw e;
     });
   const w = await mod.world(await kit());
-  // the keys named may still not open: then the stand-in was chosen
-  if (w.provider === "scripted" && standInRefused()) {
+  // the keys named may still not open: then no real provider was chosen
+  if (w.provider !== "stripe" && standInRefused()) {
     throw new ConfigError(NO_PAY_KEYS);
   }
   return w;

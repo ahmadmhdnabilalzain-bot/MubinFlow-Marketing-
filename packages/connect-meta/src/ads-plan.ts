@@ -28,7 +28,7 @@ const Base = {
   limit: money,
   /** Required: a category, or `NONE` alone. */
   specialAdCategories: z.array(z.enum(CATEGORIES)).min(1).max(7),
-  specialAdCategoryCountries: z.array(z.string().regex(/^[A-Z]{2}$/))
+  specialAdCategoryCountries: z.array(z.literal("AE"))
     .max(20).optional(),
   optimizationGoal: word, billingEvent: word,
 };
@@ -51,7 +51,7 @@ export type MetaSettings = z.infer<typeof MetaSettings>;
  * post and money: where, for how long, and under which category. */
 export const BoostMeta = z.strictObject({
   ...Base,
-  countries: z.array(z.string().regex(/^[A-Z]{2}$/)).min(1).max(20),
+  countries: z.array(z.literal("AE")).min(1).max(1),
   days: z.number().int().min(1).max(90),
   objective: z.enum(["awareness", "traffic", "engagement"]),
 });

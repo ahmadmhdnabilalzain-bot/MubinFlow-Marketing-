@@ -15,13 +15,16 @@ export const MAX_GROUPS = 10, MAX_CREATIVES = 50;
 const money = z.string().regex(/^\d{1,9}\.\d{2}$/);
 const id = z.string().regex(/^\d{1,30}$/);
 
+/** The UAE's location id (GeoNames 290557), LEDGER 4fq. */
+export const UAE_LOCATION = "290557";
+
 /** Settings of a TikTok plan; strict, so no status, budget or
  * schedule can be named here. */
 export const TikTokSettings = z.strictObject({
   /** The most the caller allows for budget and total. */
   limit: money, advertiserId: id,
-  /** TikTok's location ids, from its targeting search. */
-  locationIds: z.array(id).min(1).max(20),
+  /** TikTok's location ids: the UAE's and no other. */
+  locationIds: z.array(z.literal(UAE_LOCATION)).min(1).max(1),
   /** Each creative id of the plan to the TikTok post it promotes. */
   posts: z.record(z.string(), id),
   identityType: z.enum(["AUTH_CODE", "TT_USER", "BC_AUTH_TT"]),
@@ -37,7 +40,7 @@ type Settings = z.infer<typeof TikTokSettings>;
 type Spec = ReturnType<typeof MarketingCampaignSpec.parse>;
 type Goal = { campaign: Json; group: Json };
 export type Made = { spec: Spec; s: Settings; targets: Json[]; goal: Goal;
-  bid: Json };
+  bid: Json; widened: string[] };
 export const bad = (m: string) => marketingRefuse("invalid-input", m);
 const gone = (m: string) => marketingRefuse("operation-not-offered", m);
 const cents = (m: string) => Number(m.replace(".", ""));
@@ -55,13 +58,37 @@ const AGES: [string, number, number][] = [["AGE_18_24", 18, 24],
   ["AGE_25_34", 25, 34], ["AGE_35_44", 35, 44], ["AGE_45_54", 45, 54],
   ["AGE_55_100", 55, 100]];
 
+/** The bands a range of ages is sent as. */
+const bandsOf = (lo: number, hi: number) =>
+  AGES.filter(([, a1, a2]) => lo <= a2 && hi >= a1);
+const span = (lo: number, hi: number) =>
+  hi >= 100 ? `${lo} and over` : `${lo} to ${hi}`;
+
+/** What to say for each audience whose ages the bands widen. */
+export function widenedAges(list: MarketingAudienceSpec[]): string[] {
+  return list.flatMap((a) => {
+    const t = a.targeting;
+    if (t.ageMin === undefined && t.ageMax === undefined) return [];
+    const lo = t.ageMin ?? 18, hi = t.ageMax ?? 100;
+    const b = bandsOf(lo, hi);
+    const from = b[0]?.[1], to = b.at(-1)?.[2];
+    if (from === undefined || to === undefined
+      || (from === lo && to === hi)) return [];
+    return [`audience "${a.name}": ages ${span(lo, hi)} were widened to `
+      + `${span(from, to)}, the bands TikTok takes`];
+  });
+}
+
 /** The group's targeting, or why the audience does not fit. */
-function targetingOf(a: MarketingAudienceSpec, loc: string[]) {
+export function targetingOf(a: MarketingAudienceSpec, loc: string[]) {
   const t = a.targeting;
   if (a.source !== "targeting") return gone("Smart+ ad groups here "
     + `take a targeting audience, not a ${a.source}`);
   if (t.interests.length) return bad("an audience's interests need "
     + "TikTok interest ids this plan does not carry");
+  if (t.locations.length === 0 || t.locations.some((l) => l !== "AE")) {
+    return bad("a location is not the UAE; only the UAE (AE) is served");
+  }
   if ((t.ageMin ?? 18) < 18) return bad("ages under 18 are not "
     + "targeted");
   const spec: Json = { location_ids: loc, ...(t.languages.length
@@ -73,8 +100,8 @@ function targetingOf(a: MarketingAudienceSpec, loc: string[]) {
   }
   const lo = t.ageMin ?? 18, hi = t.ageMax ?? 100;
   return marketingOk({ spec: { ...spec,
-    targeting_optimization_mode: "MANUAL", age_groups: AGES
-      .filter(([, a1, a2]) => lo <= a2 && hi >= a1).map(([n]) => n) } });
+    targeting_optimization_mode: "MANUAL",
+    age_groups: bandsOf(lo, hi).map(([n]) => n) } });
 }
 
 /** Everything that can be refused without a request. */
@@ -102,7 +129,8 @@ Ans<{ made: Made }> {
     if (!t.ok) return t;
     targets.push(t.spec);
   }
-  return marketingOk({ made: { spec, s: s.value, targets, ...why } });
+  return marketingOk({ made: { spec, s: s.value, targets, ...why,
+    widened: widenedAges(auds.list) } });
 }
 
 const DAY_MS = 86_400_000, DUBAI_MS = 4 * 3_600_000;

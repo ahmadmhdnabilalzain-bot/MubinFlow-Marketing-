@@ -7,6 +7,7 @@
 // fresh best. The owner's judging hold applies exactly as in the floor
 // gate: assertJudgingOpen, then ensureReferences.
 import fs from 'node:fs';
+import { keptAsk } from './bar-keep.mjs';
 import { shuffler } from './floor-run.mjs';
 import { assertSees } from './seat-eyes.mjs';
 
@@ -145,11 +146,17 @@ export async function barJudge(input, d = {}) {
   // the judge sees the pixels of each concept (fix-seat-sees): blind
   // names, in the message after the cached system text
   const files = blindPictures(blind, key, input.pictures, input.visual);
-  const r = await withUsage({ actions: ACTIONS,
+  // only a ranking of the seat's own model that reads whole is kept
+  const whole = (got) => {
+    if (got.model && got.model !== model) return false;
+    try { return !!readRanks(got.text, blind); } catch { return false; }
+  };
+  const kept = keptAsk(input.keep, (q) => withUsage({ actions: ACTIONS,
     job: input.job, step: 'bar-judge',
     service: input.service,
-    role: JUDGE_SEAT }, () => ask({ model,
-    system: JUDGE_SYSTEM, task, ...(files.length ? { files } : {}) }));
+    role: JUDGE_SEAT }, () => ask(q)), whole);
+  const r = await kept({ model,
+    system: JUDGE_SYSTEM, task, ...(files.length ? { files } : {}) });
   if (r.model && r.model !== model) {
     throw new Error(`the judge seat is ${model}; answered by ${r.model}`);
   }

@@ -32,3 +32,15 @@ sign in: 200
 refresh, person in the directory: 200
 address is no longer the client's in the directory
 refresh, person no longer there: 401
+
+4. Follow-up, real code. Each upload line is its own process.
+== upload address over a restart (folder host)
+address issued, then the process ends
+other-shop sends: refused, this upload address has expired
+demo-bakery sends: taken
+demo-bakery sends: refused, this upload address has expired
+finish: kept 12 bytes
+== business step over a failed read (real set-up service)
+first save: true
+save while the profile cannot be read: false store-failed what is saved cannot be read: nothing was changed
+kept afterwards: Kept

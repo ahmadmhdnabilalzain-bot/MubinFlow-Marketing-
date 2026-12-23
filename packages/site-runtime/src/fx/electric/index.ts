@@ -1,6 +1,7 @@
 // Lightning, electric border and electric outline on a 2D canvas.
 // Two tiers: live, and still (one frozen frame, no timer at all).
 import { detectEnv } from "../../capabilities";
+import { watchSize } from "../../interact/resize";
 import { makeBolt, type Pt, type Seg } from "./bolt";
 import { borderPoints } from "./border";
 import { drawLoop, drawSegs, HAIRLINE, type Ctx2, type Look }
@@ -41,6 +42,7 @@ export interface Electric {
   pause(): void;             // no frames while off screen; live tier only
   resume(): void;
   stop(): void;
+  resize(): void;            // the size object changed: paint for it
 }
 export interface Size { width: number; height: number }
 type Env = { reducedMotion: boolean; saveData: boolean };
@@ -124,6 +126,11 @@ class Runner implements Electric {
     return true;
   }
   stop() { this.running = false; this.deps.caf(this.id); }
+  resize() {
+    [this.from, this.to] = ends(this.size, this.o);
+    this.segs = [];
+    if (this.tier === "still") this.still();
+  }
   pause() {
     if (!this.running || this.paused) return;
     this.paused = true; this.deps.caf(this.id);
@@ -133,7 +140,7 @@ class Runner implements Electric {
     this.paused = false; this.id = this.deps.raf(this.loop);
   }
   private still() {
-    this.frames = 1;
+    this.frames = 1; this.born = -1e9;
     if (this.o.kind !== "bolt") {
       return paintLoop(this.ctx, this.size, this.o, 0);
     }
@@ -164,26 +171,37 @@ export function createElectric(ctx: Ctx2, size: Size, opts: ElectricOpts,
   return new Runner(ctx, size, opts, electricTier(env), deps);
 }
 
+// The backing store at the screen's density, drawn in CSS pixels.
+function fit(canvas: HTMLCanvasElement, size: Size): CanvasRenderingContext2D {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(size.width * dpr);
+  canvas.height = Math.round(size.height * dpr);
+  const ctx = canvas.getContext("2d")!;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+
 // Wire it to a canvas: sizes the backing store and picks the tier.
 export function mountElectric(canvas: HTMLCanvasElement, opts: ElectricOpts,
   env: Env = detectEnv()): Electric {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const width = canvas.clientWidth || canvas.width;
-  const height = canvas.clientHeight || canvas.height;
-  canvas.width = Math.round(width * dpr);
-  canvas.height = Math.round(height * dpr);
-  const ctx = canvas.getContext("2d")!;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const e = createElectric(ctx, { width, height }, opts, env);
-  if (e.tier === "still" || typeof IntersectionObserver === "undefined") {
-    return e;
-  }
+  const size = { width: canvas.clientWidth || canvas.width,
+    height: canvas.clientHeight || canvas.height };
+  const e = createElectric(fit(canvas, size), size, opts, env);
+  // A canvas with no CSS size takes its box from the store just set;
+  // watching that one would grow it without end.
+  const unwatch = canvas.clientWidth !== size.width ? () => undefined :
+    watchSize(canvas, () => {
+      size.width = canvas.clientWidth; size.height = canvas.clientHeight;
+      fit(canvas, size);
+      e.resize();
+    });
   // Nothing is drawn, and no timer runs, while the canvas is off screen.
-  const io = new IntersectionObserver((es) => {
-    if (es.some((x) => x.isIntersecting)) e.resume(); else e.pause();
-  });
-  io.observe(canvas);
+  const io = e.tier === "still" || typeof IntersectionObserver === "undefined"
+    ? null : new IntersectionObserver((es) => {
+      if (es.some((x) => x.isIntersecting)) e.resume(); else e.pause();
+    });
+  io?.observe(canvas);
   const stop = e.stop.bind(e);
-  e.stop = () => { io.disconnect(); stop(); };
+  e.stop = () => { unwatch(); io?.disconnect(); stop(); };
   return e;
 }

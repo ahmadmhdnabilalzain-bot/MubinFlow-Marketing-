@@ -90,13 +90,18 @@ function formsOf(w: string): string {
 const whole = (body: string, flags: string) =>
   new RegExp(`(?<![${letter}])${body}(?![${letter}])`, flags);
 
+// "lil-hadith" alone is "to talk"; the Prophet's sayings are named so.
+const TO_TALK = new RegExp(`(?<![${letter}])[وف]?للحديث(?![${letter}])`
+  + "(?!\\s+(?:الشريف|النبوي|القدسي))", "gu");
+const spaces = (m: string) => " ".repeat(m.length);
+
 /** Blanks allowed phrases (same length, so spans keep their place). */
 function blank(text: string): string {
-  let out = text;
+  let out = text.replace(TO_TALK, spaces);
   for (const p of ALLOWED) {
     const body = p.startsWith("ال")
       ? `${CONJ}${ARTICLE}${esc(p.slice(2))}` : `${CONJ}[بلك]?${esc(p)}`;
-    out = out.replace(whole(body, "gu"), (m) => " ".repeat(m.length));
+    out = out.replace(whole(body, "gu"), spaces);
   }
   return out;
 }

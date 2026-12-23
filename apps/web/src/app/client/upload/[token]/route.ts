@@ -21,7 +21,7 @@ export async function PUT(req: NextRequest,
   const refused = await notGivenTo(token, who.client);
   if (refused) return refused;
   const r = await (await kit()).ports.files.receiveUpload(token,
-    req.body as unknown as AsyncIterable<Uint8Array>);
+    req.body as unknown as AsyncIterable<Uint8Array>, who.client);
   return r.ok ? new NextResponse(null, { status: 204 })
     : say(422, r.message);
 }

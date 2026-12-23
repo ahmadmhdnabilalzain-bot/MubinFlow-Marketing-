@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 98,
+  "count": 106,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -771,6 +771,39 @@
       ]
     },
     {
+      "id": "compare-table",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "compareTable",
+      "what": [
+        "Comparison table."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 900
+      },
+      "reducedMotion": [
+        "No motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Mirrors."
+        ]
+      },
+      "fallback": [
+        "The table."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "contact-bar",
       "package": "tools/web-runtime",
       "family": "section",
@@ -799,6 +832,39 @@
       },
       "fallback": [
         "The links where they are written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "contact-location",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "contactLocation",
+      "what": [
+        "Address and contact links."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 900
+      },
+      "reducedMotion": [
+        "No motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Mirrors."
+        ]
+      },
+      "fallback": [
+        "As written."
       ],
       "needs": [
         "none"
@@ -1531,6 +1597,39 @@
       ]
     },
     {
+      "id": "faq",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "faqList",
+      "what": [
+        "Questions that open."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 900
+      },
+      "reducedMotion": [
+        "No motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Mirrors."
+        ]
+      },
+      "fallback": [
+        "Works without script."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "feature-story",
       "package": "@payroll/marketing-scroll-kit",
       "family": "scroll",
@@ -1909,6 +2008,39 @@
       },
       "fallback": [
         "The card with its words on the base colour."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "hero",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "heroSection",
+      "what": [
+        "Page opening: headline, actions, picture."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 900
+      },
+      "reducedMotion": [
+        "No motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Mirrors."
+        ]
+      },
+      "fallback": [
+        "The words and links."
       ],
       "needs": [
         "none"
@@ -3421,6 +3553,72 @@
       "needs": [
         "model",
         "picture"
+      ]
+    },
+    {
+      "id": "price-table",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "priceTable",
+      "what": [
+        "The client's filed prices as plans."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 900
+      },
+      "reducedMotion": [
+        "No motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Mirrors."
+        ]
+      },
+      "fallback": [
+        "A list."
+      ],
+      "needs": [
+        "client-prices"
+      ]
+    },
+    {
+      "id": "process-steps",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "processSteps",
+      "what": [
+        "Numbered steps."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 900
+      },
+      "reducedMotion": [
+        "No motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Mirrors."
+        ]
+      },
+      "fallback": [
+        "A list."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -5531,6 +5729,39 @@
       ]
     },
     {
+      "id": "site-footer",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "siteFooter",
+      "what": [
+        "Footer columns."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 800
+      },
+      "reducedMotion": [
+        "No motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Mirrors."
+        ]
+      },
+      "fallback": [
+        "Stacked."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "site-form",
       "package": "@payroll/marketing-site-runtime",
       "family": "form",
@@ -5856,6 +6087,39 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "testimonials",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "testimonialCards",
+      "what": [
+        "The client's filed quotes."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 900
+      },
+      "reducedMotion": [
+        "No motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Mirrors."
+        ]
+      },
+      "fallback": [
+        "The quotes."
+      ],
+      "needs": [
+        "client-testimonials"
       ]
     },
     {

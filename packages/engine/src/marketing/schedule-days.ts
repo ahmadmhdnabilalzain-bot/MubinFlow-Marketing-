@@ -2,9 +2,13 @@
 // Source read (2026-12-10): `figures-alarms.ts` in this package, which
 // fixes the Gulf weekend as Saturday and Sunday; the `project-plan`
 // template, which counts tasks in working days and lets a plan remove
-// listed dates (holidays). No clock is read: every date comes in.
+// listed dates. UAE public holidays are never working days
+// (schedule-holidays.ts). No clock is read: every date comes in.
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
+import type { GulfAnnouncement } from "./gulf-calendar-moving";
+import { marketingPublicHoliday } from "./schedule-holidays";
+import type { MarketingPublicHoliday } from "./schedule-holidays";
 
 const DAY_MS = 86_400_000;
 
@@ -13,9 +17,14 @@ const DAY_MS = 86_400_000;
 export type MarketingCalendar = {
   weekend: readonly number[];
   holidays: readonly string[];
+  /** Holidays the client says it opens on: each keeps its day. */
+  opens?: readonly string[];
+  /** Official announcements of moon-sighted days, once made. */
+  announced?: readonly GulfAnnouncement[];
 };
 
-/** The Gulf calendar: Saturday and Sunday off, no dates removed. */
+/** The Gulf calendar: Saturday and Sunday off, no dates removed beyond
+ * the public holidays. */
 export const MARKETING_GULF_CALENDAR: MarketingCalendar =
   { weekend: [0, 6], holidays: [] };
 
@@ -36,15 +45,34 @@ export function marketingIsWorkingDay(date: string,
   cal: MarketingCalendar = MARKETING_GULF_CALENDAR): boolean {
   const t = marketingDayTime(date);
   if (t === null) return false;
-  return !cal.weekend.includes(new Date(t).getUTCDay())
-    && !cal.holidays.includes(date);
+  if (cal.weekend.includes(new Date(t).getUTCDay())) return false;
+  if (cal.opens?.includes(date)) return true;
+  return !cal.holidays.includes(date)
+    && marketingPublicHoliday(date, cal.announced) === null;
+}
+
+/** The public holidays that took a working day from `from` to `to`, both
+ * counted: not a weekend, and not a day the client opens. */
+export function marketingHolidaysWithin(from: string, to: string,
+  cal: MarketingCalendar = MARKETING_GULF_CALENDAR):
+  MarketingPublicHoliday[] {
+  const out: MarketingPublicHoliday[] = [];
+  const end = marketingDayTime(to);
+  for (let t = marketingDayTime(from); t !== null && end !== null
+    && t <= end; t += DAY_MS) {
+    const h = marketingPublicHoliday(text(t), cal.announced);
+    if (h && !cal.weekend.includes(new Date(t).getUTCDay())
+      && !cal.opens?.includes(h.date)) out.push(h);
+  }
+  return out;
 }
 
 /** The calendar is usable: it leaves at least one working weekday. */
 export function marketingCalendarOk(cal: MarketingCalendar): boolean {
   return cal.weekend.every((d) => Number.isInteger(d) && d >= 0 && d <= 6)
     && new Set(cal.weekend).size < 7
-    && cal.holidays.every((h) => marketingDayTime(h) !== null);
+    && [...cal.holidays, ...cal.opens ?? []]
+      .every((h) => marketingDayTime(h) !== null);
 }
 
 /** The date `n` working days from a working date (negative: back). A
