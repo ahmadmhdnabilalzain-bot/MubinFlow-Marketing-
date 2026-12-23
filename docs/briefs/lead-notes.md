@@ -204,3 +204,19 @@ two approval lines, lines listed by w-comments and w-positioning.
   normal monitor in shot 6, then the script page for the owner.
 - Marketing page: a row of finished posts is in; the month calendar and a
   stronger "what it covers" section are being made.
+
+## 23 December, 06:35Z
+
+- The account runs 19 cloud sessions at once. Join in a separate
+  worktree, test there, push once: each push restarts the server checks.
+- Vitest files that time out on a loaded machine are run again alone.
+  Never edit the joined tree while its tests run.
+- tools/lib/social-order-seams.mjs is split into social-order-*.mjs.
+- A test that measures speed reads processor time, not the clock.
+- Tests write to org/monitor/line-caps.json and lab/door-ab/gated.json:
+  restore both, never commit them.
+- A website rebuild from saved answers is free (tools/lead/replay.mjs).
+  The order itself would ask for its system unit again, because the task
+  text changed.
+- Never ask the owner again: founder and founding date (asked 06:21Z),
+  prices on the site (none), social accounts (on file).

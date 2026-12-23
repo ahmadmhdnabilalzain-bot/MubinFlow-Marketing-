@@ -6,38 +6,43 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 05:00Z (read this before the rest)
+## 23 December, 06:35Z (read this before the rest)
 
 The owner asked for a line by line audit of the whole repository, the
 fixes, and the running work carried on, with as many sessions as
 possible. State:
-- Joined today: w-buyer-fix (with w-profile-2), w-people-fix (with
-  w-social-cover and w-social-film), w-web-green.
-- Audit: brief docs/briefs/w-audit-line.md; one cloud worker a scope, on
-  `claude/w-audit-<scope>`: host, contract, engine, marketing-a, -b, -c,
-  studio, site-runtime, service, connect-a, connect-b, media, sites,
-  visuals, brand, web, infra, tools-site, tools-social, tools-make,
-  tools-core-a, tools-core-b. The account runs 19 at once; the rest
-  start when one ends (send the queued session one message). Reports are
-  the last message of each session, never a pushed file.
-- Carried on: brief docs/briefs/w-continue-23.md, on
-  `claude/w-cont-<unit>`: site (on the lead's machine), suite (cloud).
+- Audit: brief docs/briefs/w-audit-line.md, one cloud worker a scope on
+  `claude/w-audit-<scope>`. Joined: contract, engine, marketing-a, -b,
+  -c, connect-a, connect-b, studio, media, sites, site-runtime, visuals,
+  brand, web, service, infra, tools-site, tools-social, tools-make,
+  tools-core-a, tools-core-b. Still out: host (its walk runs again on
+  the new base). Reports are the last message of each session, never a
+  pushed file: they name weaknesses and this repository is public.
+- Second round: independent reviews with the open items of each report,
+  on `claude/w-round2-<unit>` (rules, reach running; the rest follow).
+  Suite: `claude/w-cont-suite`.
+- Website: the lift is joined; seven pages in both languages. A last
+  round runs on the lead's machine (branch claude/w-cont-site): own
+  screens for the home page, larger Marketing screens, whole phones on
+  Insurance Brokers, Arabic screens. The site check fails on 33 points,
+  28 of them the founder and the founding date: ASKED of the owner at
+  06:21Z, not answered yet. Nothing is deployed; the old site is live.
 - REFUSED by the owner on 23 December: "Its rejected. For me and the
   film also rejected", then "Yea social content is rejected" (4zs, 4zu).
   Every social piece so far (carousel, motion, film) is refused and none
   is reused. The set starts again from the ideas after w-guides-bind is
   joined and proven; he reads the words and script before any render.
-- Waiting for the owner: new dates for the older rules whose day passed
-  on 22 December (the ledger-map test is red until then).
-- The owner, 23 December: "Am quite sure the agent is not following the
-  pool standards." TRUE (4zt): no recorded call of order
-  mubinflow-social-1 opened its guide, and on the merged code the ideas,
-  buyer and stranger seats and the film script tool still name no
-  action. Being mended by w-guides-bind (brief of that name; local
-  branch on the lead's machine). No social piece is remade before it is
-  joined and proven live.
-- The pull request check runs on pull request 67, which replaces 66. It
-  had not run since 20 December; why is not known yet (audit: infra).
+- Guides (4zt): w-guides-bind (lead's machine) gives every call its
+  step's guides by code; live proof on an invented business is filed in
+  lab/w-guides-bind; the last checks run, then review and join.
+- The 23 rules whose day had passed are due on 31 December by the
+  owner's word (4zv). Due sooner and still open: 4wx, 4yj, 4yk (23rd);
+  4yu, 4zf, 4zg, 4zj, 4zm (24th); 4zs, 4zu (25th).
+- Pull request 67 replaces 66. Package, studio and device checks pass on
+  774f6d362; `quick` waits for the site facts above. GitHub had stopped
+  testing 66 on 20 December, most likely because of its size.
+- Still open for the owner: make this repository private (recommended:
+  it holds studied posts of real businesses).
 - Staging still deploys the former branch.
 
 ## START HERE (the lead on any account of the owner)
