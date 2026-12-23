@@ -131,7 +131,9 @@ async function read(c: CallContext, url: string,
 async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   h: Record<string, string>, a: Addr, join?: QueueJoin) {
   let r: HttpResponse;
-  try { r = await read(c, a.result, h); } catch { return unknownCharge(`${name}: ${a.id} done, result unread`); }
+  try { r = await read(c, a.result, h); } catch {
+    return unknownCharge(`${name}: ${a.id} done, result unread`);
+  }
   const j = json(r);
   const noun = s.noun ?? "film";
   const url = r.status === 200 && j ? s.fileUrl(j) : undefined;
