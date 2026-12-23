@@ -30,7 +30,7 @@ import {
   type AdsPorts, type AdsTotals,
 } from "./ads-ports";
 import {
-  countsLive, settle, switchBuilt, syncLaunched, want,
+  countsLive, over, settle, switchBuilt, syncLaunched, want,
 } from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
 
@@ -127,7 +127,12 @@ async function plan(r: AdsRun): Promise<Go> {
       && a.dailyAed === b.dailyAed && a.days === b.days;
   };
   for (const x of Object.keys(r.s.built) as AdsPlatform[]) {
-    if (same(x)) continue;
+    // the sum approved was the old plan's: a kept campaign waits too
+    if (same(x)) {
+      await want(r.e, r.client, r.order, r.s.built[x]!.campaignId,
+        (s) => { delete s.approval; });
+      continue;
+    }
     // never deleted: the old paused campaign is kept on the record
     (r.s.retired ??= []).push({ platform: x, campaignId:
       r.s.built[x]!.campaignId, plan: old.id, replacedBy: next.id,
@@ -213,6 +218,9 @@ async function acts(r: AdsRun): Promise<void> {
 async function rewrite(r: AdsRun) {
   for (const [id, c] of Object.entries(r.s.creatives)) {
     if (c.status !== "rewriting") continue;
+    // each try is a paid model call: after a few, the team writes it
+    const n = `rewrite/${id}/${c.rounds}`;
+    if ((r.s.failures[n] ?? 0) >= MAX_TRIES) continue;
     const key = `${r.client}/${r.order}/ads-rewrite/${id}/${c.rounds}`;
     try {
       if (!r.p.preview.rewrite) throw new Error("no writer is joined");
@@ -223,10 +231,15 @@ async function rewrite(r: AdsRun) {
       await clearMatter(r.e, key);
     } catch (e) {
       r.s.held[id] ??= ["the change asked for is not made yet"];
-      await fileMatter(r.e, key, { client: r.client, order: r.order,
-        kind: "ads-held", at: r.at, reasons: [`The client asked for a `
+      const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
+      const end = tries >= MAX_TRIES ? ` It failed ${tries} times and is `
+        + "not tried again: please write it." : "";
+      // a matter of its own: an open one keeps its first words
+      await fileMatter(r.e, end ? `${key}/end` : key, { client: r.client,
+        order: r.order, kind: "ads-held", at: r.at,
+        reasons: [`The client asked for a `
           + `change to an ad and it is not written: “${c.note}”. ${
-            (e as Error).message}`] });
+            (e as Error).message}${end}`] });
     }
   }
 }
@@ -459,7 +472,7 @@ async function launch(r: AdsRun): Promise<Go> {
   if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
   // what the start rests on is stored before anything that can spend
   await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
-  let all = true;
+  let all = true, there = false;
   for (const pp of p.platforms) {
     const built = r.s.built[pp.platform]!;
     await switchBuilt(r.e, r.client, r.order, built);
@@ -470,10 +483,12 @@ async function launch(r: AdsRun): Promise<Go> {
     if (s && (s.ran || countsLive(s))) {
       r.s.launched[pp.platform] ??= { at: s.ran ?? r.at };
     }
+    // paused in the account, or its days run: the switch has said so
+    if (s?.outside || (s && over(s))) { there = true; continue; }
     if (s?.observed === "live") continue;
     all = false;
     r.s.held[pp.platform] = [s?.refused?.why ?? "not started yet"];
-    if (s?.refused?.mend === "ended") {
+    if (s?.refused?.mend === "ended" && !s.ran) {
       await renew(r, pp.platform);
       return "wait";
     }
@@ -487,7 +502,7 @@ async function launch(r: AdsRun): Promise<Go> {
       idea: marketingToldCut(c.creative.text.en, 120),
       hook: marketingToldCut(
         c.creative.text.en.split(/(?<=[.!?])\s/)[0]!, 120) })));
-  await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
+  if (!there) await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
   r.s.step = "running";
   return "next";
 }

@@ -40,6 +40,7 @@ Promise<Partial<Record<AdsPlatform, AdsCampaignPort>>> {
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
   const d: ZernioPortDeps = { key, http, records: rec,
+    ms: () => h.time.ms(),
     today: () => new Date(h.time.ms() + 4 * HOUR).toISOString()
       .slice(0, 10),
     form: (order) => forms.read(order),

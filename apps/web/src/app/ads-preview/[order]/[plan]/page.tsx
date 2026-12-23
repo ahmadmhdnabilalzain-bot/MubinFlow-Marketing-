@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Card } from "../../../../components/ui/card";
 import { Button } from "../../../../components/ui/button";
 import { Badge } from "../../../../components/ui/badge";
+import { appLine } from "../../../../lib/app-lines";
 import { pageTitle } from "../../../../lib/page-title";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor } from "./door";
@@ -21,7 +22,8 @@ const said = (r: string | undefined) => SAID.find((x) => x === r);
 /** The ads plan the client signs in to open (LEDGER 4un, 4ry): the
  * budget, each ad in English and in Arabic, and the buttons. It is the
  * client's own budget paid to the platforms; no fee of ours is shown. */
-const EDIT_WHY = ["claim", "length", "made", "busy", "other"] as const;
+const EDIT_WHY: Record<string, string> = { claim: "editClaim",
+  length: "editLength", made: "editMade", busy: "editBusy" };
 
 export default async function AdsPreview({ params, searchParams }: {
   params: Promise<{ order: string; plan: string }>;
@@ -37,20 +39,22 @@ export default async function AdsPreview({ params, searchParams }: {
   const t = await getTranslations("me.adsPreview");
   const causes = await door!.causes(seat.client, order);
   const lang = await getLocale() === "ar" ? "ar" as const : "en" as const;
+  const held = (id: string) => appLine("ads-app", id, lang);
   const name = (p: string) => t(`name.${p}` as never);
   const ready = v.creatives.every((c) => c.status === "approved");
   return <div className="rise mx-auto grid max-w-2xl gap-4">
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
     {q.e === "edit" ? <p role="alert" data-testid="edit-failed"
-      className={`${SM} rounded-xl border p-3`}>{t("editFailed")}{" "}
-      {t(`editWhy.${EDIT_WHY.find((x) => x === q.why) ?? "other"}`)}</p> : q.e
+      className={`${SM} rounded-xl border p-3`}>{held("editFailed")}{" "}
+      {held(EDIT_WHY[q.why ?? ""] ?? "editOther")}</p> : q.e
       ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
       {q.e === "card" ? refusal("card-number-refused")
         : t(q.e === "role" ? "refused" : q.e === "too-long" ? "tooLong"
           : "failed")}</p> : told
       ? <p role="status" className={`${SM} rounded-xl border p-3`}>
-        {t(`said.${told}` as never)}</p> : q.r === "cause"
+        {told === "edited" ? held("edited")
+          : t(`said.${told}` as never)}</p> : q.r === "cause"
       ? <p role="status" dir="auto" data-testid="cause-saved"
         className={`${SM} rounded-xl border p-3`}>
         {causes.lines.saved[lang]}</p> : q.r === "lifted"
@@ -64,7 +68,7 @@ export default async function AdsPreview({ params, searchParams }: {
       <li key={p.platform}>{t("line", { p: name(p.platform),
         daily: p.dailyAed, days: p.days, total: p.totalAed })}</li>)}
     </ul>{v.plan.wholeUae ? <p className={`mt-2 ${SM}`}
-      data-testid="whole-uae">{t("reach")}</p> : null}</Card>
+      data-testid="whole-uae">{held("reach")}</p> : null}</Card>
     <h2 className="text-lg font-semibold">{t("adsHeading")}</h2>
     {v.creatives.map((c) => <Card key={c.id} data-testid={`ad-${c.id}`}>
       <p className="font-medium">{name(c.platform)}</p>

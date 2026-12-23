@@ -29,9 +29,11 @@ import { adsLine, AR_COMMA } from "./ads-lines";
 import { recordedNegative, recordedPraise } from "./ads-crisis-signals";
 import { causesBySubject, type CrisisCause } from "./ads-crisis-cause";
 import {
-  countsLive, settle, syncLaunched, want, wanted,
+  countsLive, over, settle, syncLaunched, want, wanted,
 } from "./ads-switch";
-import { alertNotStopped, liftedNotYet } from "./ads-mend-words";
+import {
+  alertNotStopped, liftedNotAll, liftedNotYet,
+} from "./ads-mend-words";
 import type { JobEnv, JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 
@@ -215,8 +217,9 @@ async function pauseSpend(c: Ctx, alarm: string,
 
 /** After the last alarm is lifted, what we paused starts again within
  * the money the client approved, and only if the spend gate agrees. */
-async function restart(c: Ctx): Promise<void> {
-  if (openOf(c.s).length > 0) return;
+async function restart(c: Ctx): Promise<boolean> {
+  let stays = false;
+  if (openOf(c.s).length > 0) return stays;
   // the lift is stored before anything starts
   await c.e.records.put(CRISIS, keyOf(c.client, c.order), c.s);
   for (const x of Object.keys(c.s.paused) as AdsPlatform[]) {
@@ -227,14 +230,19 @@ async function restart(c: Ctx): Promise<void> {
         (w) => { delete w.holds.crisis; });
       const w = await settle(c.e, c.p, c.client, c.order, built.campaignId,
         c.at);
-      // ended by the spend or the days: it stays ended
-      if (!w || wanted(w) === "ended") delete c.s.paused[x];
+      // ended by the spend or the days: it stays ended; one the client
+      // paused in their account stays paused
+      if (w && (w.outside || over(w))) stays = true;
+      if (!w || wanted(w) === "ended" || w.outside || over(w)) {
+        delete c.s.paused[x];
+      }
       else if (w.observed === "live") {
         delete c.s.paused[x];
         note(c.s, c.at, `started ${x} again after the client lifted it`);
       }
     } catch { /* this platform is tried again; the others go on */ }
   }
+  return stays;
 }
 
 async function raised(c: Ctx, found: SpikeAlarm[],
@@ -300,12 +308,12 @@ async function pass(c: Ctx, platforms: AdsPlatform[]): Promise<JobRan> {
     await tell(c, "ask-cause", adsLine("ads-crisis.askCause",
       { name: n.en }, { name: n.ar }));
   }
-  await restart(c);
+  const stays = await restart(c);
   // "your ads start again" is said only when they have
   const clear = openOf(c.s).length === 0;
   for (const a of done) await tell(c, `lifted/${a.key}/${c.at}`,
     clear && Object.keys(c.s.paused).length > 0 ? liftedNotYet()
-      : liftedWords(clear));
+      : clear && stays ? liftedNotAll() : liftedWords(clear));
   await c.e.records.put(CRISIS, keyOf(c.client, c.order), c.s);
   return { job, slot: c.at, state: openOf(c.s).length > 0
     ? "waiting-client" : "done" };

@@ -10,7 +10,8 @@ import {
   auth, jobRequest, pausedOk, readJob, ZERNIO_API, type Http, type Job,
 } from "@payroll/marketing-connect-zernio";
 import {
-  StartRefused, type AdsBuildAnswer, type AdsBuilt, type AdsCampaignPort,
+  AnswerLost, StartRefused, type AdsBuildAnswer, type AdsBuilt,
+  type AdsCampaignPort,
   type AdsCreative, type AdsMend, type AdsMoneyApproval,
   type AdsPlatform, type AdsPlatformPlan, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
@@ -21,11 +22,16 @@ import { ZERNIO_PLATFORM } from "./ads-run-door";
 export const ZERNIO_WRITERS = ["meta", "tiktok", "x",
   "pinterest"] as const;
 const BUILT = "ads-zernio-built", SENT = "ads-zernio-send";
+/** The service remembers a key for about a day: an unclear create is
+ * sent again only well inside that, never after. [judgment] */
+export const RESEND_HOURS = 12;
 
 export type ZernioAccount = { currency: string | null;
   timeZone: string | null };
 export type ZernioPortDeps = { key: string; http: Http;
   records: ServiceRecords; today(): string; wait?: () => Promise<void>;
+  /** Now, in milliseconds. */
+  ms?(): number;
   form(order: string): Promise<MarketingAdsForm | undefined>;
   account(client: string, platform: AdsPlatform, ref: string):
   Promise<ZernioAccount | undefined>;
@@ -132,6 +138,15 @@ const post = (d: ZernioPortDeps, path: string, key: string,
   .catch(() => ({ status: 0, body: null }));
 
 const UNKNOWN = "outcome unknown: the create got no clear answer";
+type Sent = { hash: string; sent?: object; first?: number };
+
+/** A 4xx that says it was not done; 408 and 409 say nothing of it. */
+const refusal = (status: number) => status >= 400 && status < 500
+  && status !== 408 && status !== 409;
+
+/** No clear answer to a change: it may or may not have been made. */
+const lost = (status: number, j: Job | null) => j
+  ? j.status === "queued" || j.status === "running" : !refusal(status);
 
 /** Sends once per body. A clean refusal frees the next, corrected, body;
  * an unclear answer keeps the order locked to the same one, which is
@@ -142,23 +157,30 @@ Promise<{ id: string } | { why: string; mend?: AdsMend; retry?: true }> {
   // the file counts by its own name, never by an address of it
   const hash = createHash("sha256").update(JSON.stringify([body, file]))
     .digest("hex");
-  const held = await d.records.get<{ hash: string; sent?: object }>(SENT,
-    at);
+  const held = await d.records.get<Sent>(SENT, at);
+  const now = d.ms?.() ?? Date.now();
   if (held?.hash && held.hash !== hash) return { why: UNKNOWN,
     mend: "unknown" };
+  // past the key's life a second send could make a second campaign. The
+  // service has no documented search by name, so a person looks it up.
+  if (held?.hash && !(now - (held.first ?? 0) < RESEND_HOURS * 36e5)) {
+    return { why: `${UNKNOWN}. It is not sent again: look in the ad `
+      + `account for “${(body as { name: string }).name}” before anything `
+      + "is made", mend: "unknown" };
+  }
   const address = held?.sent ?? await share();
   if (!address) return { why: "the picture could not be shared",
     retry: true };
-  await d.records.put(SENT, at, { hash, sent: address });
+  await d.records.put(SENT, at, { hash, sent: address,
+    first: held?.hash ? held.first ?? 0 : now } satisfies Sent);
   const r = await post(d, `ad-accounts/${encodeURIComponent(ref)}/ads`,
     hash, { ...body, ...address });
   if (r.status === 429) {
-    await d.records.put(SENT, at, { hash: "" });
+    // an earlier send that got no answer still counts
+    if (!held?.hash) await d.records.put(SENT, at, { hash: "" });
     return { why: "the platform asked us to wait", retry: true };
   }
-  // 408 and 409 say nothing of whether it was made
-  if (r.status >= 400 && r.status < 500 && r.status !== 408
-    && r.status !== 409) {
+  if (refusal(r.status)) {
     await d.records.put(SENT, at, { hash: "" });
     return { why: `the platform refused the ad (${r.status})`,
       mend: "refused" };
@@ -236,9 +258,11 @@ async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
     `active:${built.campaignId}:${intent}`, { status: "active", campaigns: [{
       platformCampaignId: built.campaignId,
       platform: ZERNIO_PLATFORM[x] }] });
-  const j = await follow(d, r);
-  if (!j || !pausedOk(j)) throw new Error(`${x}: the campaign was not `
-    + "started");
+  const j = await follow(d, r).catch(() => null);
+  if (!j || !pausedOk(j)) {
+    const why = `${x}: the campaign was not started`;
+    throw lost(r.status, j) ? new AnswerLost(why) : new Error(why);
+  }
   await d.records.put(BUILT, at, { ...made, running: true });
 }
 

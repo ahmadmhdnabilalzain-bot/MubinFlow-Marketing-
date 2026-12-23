@@ -6,8 +6,9 @@
 // order's or client's campaign id is refused, so the door cannot reach
 // past the order. Nothing here starts or raises anything: the only
 // change it can make is a pause.
-import type {
-  AdsPlatform, AdsRunPort, AdsSeen, AdsState,
+import {
+  AnswerLost, type AdsPlatform, type AdsRunPort, type AdsSeen,
+  type AdsState,
 } from "@payroll/marketing-worker-service";
 
 /** Zernio's names of the platforms (docs.zernio.com, `platform` of the
@@ -76,7 +77,9 @@ export function zernioRunDoor(z: ZernioRun, o: {
     },
     pause: async (client, order, x, campaignId, intent) => {
       await mine(client, order, x, campaignId);
-      if (!await z.pauseCampaign(campaignId, ZERNIO_PLATFORM[x], intent)) {
+      const done = await z.pauseCampaign(campaignId, ZERNIO_PLATFORM[x],
+        intent).catch((e: Error) => { throw new AnswerLost(e.message); });
+      if (!done) {
         throw new Error(`${x}: the campaign was not paused`);
       }
     },

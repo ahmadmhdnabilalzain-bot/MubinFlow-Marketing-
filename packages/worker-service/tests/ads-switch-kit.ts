@@ -15,7 +15,7 @@ export type Faults = { applyThenThrow?: AdsPlatform; refuse?: AdsPlatform;
 export function world(platforms: AdsPlatform[], f: Faults = {}) {
   const r = rig({ form: { ...FORM, platforms: platforms.map((p) =>
     ({ platform: p, adAccount: null })) }, writes: platforms });
-  const state = new Map<string, "paused" | "live">();
+  const state = new Map<string, "paused" | "live" | "ended">();
   const spent = new Map<string, number>(), daily = new Map<string, number>();
   const keys = new Set<string>();
   // the killer: the nth step throws, and every step after it, until the

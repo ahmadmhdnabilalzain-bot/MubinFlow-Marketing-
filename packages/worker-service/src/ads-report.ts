@@ -91,8 +91,8 @@ function delta(c: number | null, lang: "en" | "ar"): string {
 }
 
 function rowLine(r: Row, lang: "en" | "ar"): string {
-  if (r.missing) return `${NAMES[r.platform][lang]}: we could not read its `
-    + "figures, so they and its spend are not in this report.";
+  if (r.missing) return adsLine("ads-report.missing",
+    { name: NAMES[r.platform].en }, { name: NAMES[r.platform].ar })[lang];
   // a figure the platform does not give is left out, never shown as 0
   const bits = KEYS.filter((k) => r.now[k] !== undefined).map((k) => {
     const was = r.before?.[k];
@@ -112,6 +112,12 @@ export function reportWords(r: MonthReport): Words {
     ? adsLine("ads-report.gap") : { en: "", ar: "" };
   const v = { from: r.from, to: r.to, spent: n(r.spentAed),
     approved: n(r.approvedAed) };
+  // nothing read at all: no sum is said, for it would read as nothing
+  if (r.rows.length > 0 && r.rows.every((x) => x.missing)) {
+    const none = adsLine("ads-report.unreadAll", v);
+    return { en: `${none.en}${r.roi?.words.en ?? ""}`,
+      ar: `${none.ar}${r.roi?.words.ar ?? ""}` };
+  }
   return adsLine("ads-report.report",
     { ...v, lines: lines("en"), gap: gap.en, roi: r.roi?.words.en ?? "" },
     { ...v, lines: lines("ar"), gap: gap.ar, roi: r.roi?.words.ar ?? "" });

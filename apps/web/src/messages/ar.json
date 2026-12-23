@@ -694,8 +694,7 @@
       "disconnect": "فصل",
       "adsRightFigures": "قراءة ما أُنفق وما حققه.",
       "ended": "انتهى ربط حسابك في {p}. اربطه من جديد.",
-      "chooseAccount": "الحساب وكلمات الإعلان",
-      "notPaused": "Ads still run. Pause them in Google Ads, then disconnect."
+      "chooseAccount": "الحساب وكلمات الإعلان"
     },
     "adsPreview": {
       "title": "خطة إعلاناتكم",
@@ -728,27 +727,9 @@
       "said": {
         "ad": "وصلتنا موافقتكم على هذا الإعلان. تظهر هنا بعد حفظها.",
         "change": "وصلتنا ملاحظتكم. ستظهر هنا نسخة جديدة.",
-        "money": "وصلتنا موافقتكم على هذه الميزانية. تظهر هنا بعد حفظها.",
-        "edited": "Saved. Please approve them."
+        "money": "وصلتنا موافقتكم على هذه الميزانية. تظهر هنا بعد حفظها."
       },
-      "refused": "حسابكم لا يتيح ذلك. مالك الحساب هو من يردّ.",
-      "reach": "These ads reach the whole UAE.",
-      "searches": "Searches",
-      "headlines": "Headlines",
-      "descriptions": "Descriptions",
-      "editTitle": "Change the words yourself",
-      "english": "English",
-      "arabic": "Arabic",
-      "save": "Save my words",
-      "oneEach": "One on each line.",
-      "editFailed": "Not saved:",
-      "editWhy": {
-        "claim": "A claim we cannot make, or a word you told us never to use.",
-        "length": "Check the lengths and how many lines each box has.",
-        "made": "The campaign is already made, so the words stay.",
-        "busy": "We could not check the words just now. Please try again.",
-        "other": "Please check the words and try again."
-      }
+      "refused": "حسابكم لا يتيح ذلك. مالك الحساب هو من يردّ."
     },
     "chat": {
       "title": "موقعك: لنتحدث عنه",
@@ -1309,19 +1290,10 @@
     },
     "googleAds": {
       "back": "Google Ads",
-      "title": "Your Google Ads account",
       "which": "من أي حساب تُنشر الإعلانات؟",
       "save": "احفظ",
       "saved": "تم الحفظ.",
-      "error": "Not saved. Please try again.",
-      "none": "اربط Google Ads أولًا.",
-      "unread": "Some accounts could not be read, so none is chosen.",
-      "errors": {
-        "running": "Our ad runs in your other account. Change after it stops.",
-        "zone": "This account is not on Dubai time. Choose another.",
-        "currency": "This account is not billed in AED. Choose another.",
-        "account": "Your sign-in no longer reaches it. Connect again."
-      }
+      "none": "اربط Google Ads أولًا."
     }
   },
   "services": {

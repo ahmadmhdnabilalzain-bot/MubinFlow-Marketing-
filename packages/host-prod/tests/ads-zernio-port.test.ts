@@ -2,7 +2,8 @@
 // made paused in the client's account, started only on their approval,
 // a refusal freeing the corrected words, an unclear send staying locked.
 import { describe, expect, it } from "vitest";
-import { StartRefused } from "@payroll/marketing-worker-service";
+import { AnswerLost, StartRefused }
+  from "@payroll/marketing-worker-service";
 import type { Req } from "@payroll/marketing-connect-zernio";
 import { zernioCampaignPort, type ZernioPortDeps }
   from "../src/ads-zernio-port";
@@ -163,5 +164,74 @@ describe("a send that has to be tried again", () => {
     w.script.create = 202;
     expect(await build(w)).toMatchObject({ ok: true });
     expect(String(w.sent[1]!.body)).toBe(String(w.sent[0]!.body));
+  });
+});
+
+describe("an unclear create and the platform's memory of keys", () => {
+  const HOUR = 36e5;
+  const timed = () => {
+    const w = world();
+    const clock = { ms: Date.parse("2026-12-07T09:00:00Z") };
+    w.d.ms = () => clock.ms;
+    return { ...w, clock };
+  };
+  const build = (w: ReturnType<typeof world>) => zernioCampaignPort(w.d,
+    "meta").build(C, "o1", plan("meta"), ad("meta", image));
+  it("is not sent again once the key may be forgotten", async () => {
+    const w = timed();
+    w.script.create = 0;
+    await build(w);
+    w.script.create = 202;
+    w.clock.ms += 13 * HOUR;
+    const late = await build(w);
+    expect(late).toMatchObject({ ok: false, mend: "unknown" });
+    expect(late).toMatchObject({ why: expect.stringContaining(
+      "MubinFlow - Marketing o1 meta") });
+    expect(w.sent).toHaveLength(1);
+  });
+  it("keeps its first day of sending through a later 429", async () => {
+    const w = timed();
+    w.script.create = 0;
+    await build(w);
+    w.script.create = 429;
+    w.clock.ms += 11 * HOUR;
+    await build(w);
+    w.script.create = 202;
+    w.clock.ms += 2 * HOUR;
+    expect(await build(w)).toMatchObject({ ok: false, mend: "unknown" });
+    expect(w.sent).toHaveLength(2);
+  });
+  it("takes a 409 as unclear: corrected words are not sent", async () => {
+    const w = world();
+    w.script.create = 409;
+    expect(await build(w)).toMatchObject({ ok: false, mend: "unknown" });
+    w.script.create = 202;
+    expect(await zernioCampaignPort(w.d, "meta").build(C, "o1",
+      plan("meta"), ad("meta", { kind: "image", file: "a/new.jpg" })))
+      .toMatchObject({ ok: false, mend: "unknown" });
+    expect(w.sent).toHaveLength(1);
+  });
+  it("is told apart from a refused start", async () => {
+    const w = world();
+    const port = zernioCampaignPort(w.d, "meta");
+    const made = await port.build(C, "o1", plan("meta"), ad("meta", image));
+    if (!made.ok) throw new Error(made.why);
+    w.d.http = async () => { throw new Error("no answer"); };
+    await expect(port.start(C, "o1", made.built, approval))
+      .rejects.toThrow(AnswerLost);
+    w.d.http = async () => ({ status: 422, body: {} });
+    await expect(port.start(C, "o1", made.built, approval))
+      .rejects.not.toThrow(AnswerLost);
+  });
+});
+
+describe("another client's ads form", () => {
+  it("builds nothing", async () => {
+    const w = world();
+    w.d.form = async () => ({ ...(FORM as object), client: "other" }) as never;
+    expect(await zernioCampaignPort(w.d, "meta").build(C, "o1",
+      plan("meta"), ad("meta", image))).toMatchObject({ ok: false,
+      why: "no ads form on the order" });
+    expect(w.sent).toEqual([]);
   });
 });

@@ -1,7 +1,8 @@
 // What one ad shows beyond its two sentences: the picture or film it is
 // made with, a search ad's words, and the client's own change to them.
-import { getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { Button } from "../../../../components/ui/button";
+import { appLine } from "../../../../lib/app-lines";
 import { withBase } from "../../../../lib/base-path";
 import { editAd } from "./actions";
 import type { AdsView } from "./door";
@@ -14,7 +15,8 @@ const LISTS = [["keywords", "searches"], ["headlines", "headlines"],
 export async function AdWords({ client, order, plan, ad, open }: {
   client: string; order: string; plan: string; open: boolean;
   ad: AdsView["creatives"][number] }) {
-  const t = await getTranslations("me.adsPreview");
+  const lang = await getLocale() === "ar" ? "ar" as const : "en" as const;
+  const t = (id: string) => appLine("ads-app", id, lang);
   const src = ad.media ? withBase(`/api/file/${client}/${ad.media.file}`)
     : "";
   return <div className="mt-2 grid gap-2">

@@ -4,6 +4,7 @@
 // is taken out of Zernio's hands only when the `google-ads` connector is
 // on; otherwise every door is as it was.
 import { adsRead } from "@payroll/marketing-connect-google";
+import { marketingClientLine } from "@payroll/contract";
 import {
   ADS_ORDER_STATE, fileMatter, queueClientMessage, type AdsAccountsPort,
   type AdsPorts, type AdsRunPort, type AdsState,
@@ -31,11 +32,8 @@ async function tellTeam(d: GadsPortDeps, client: string, mark: string,
     { client, kind: "ads-held", reasons: [reason], at });
 }
 
-/** Said when we can no longer stop them. Held in English (4wa). */
-export const MAY_RUN = "We could not reach your Google Ads account, so "
-  + "your campaigns there may still run. In Google Ads, open Campaigns, "
-  + "choose each campaign whose name starts “MubinFlow - Marketing” and "
-  + "press Pause.";
+/** Said when we can no longer stop them. A held line (4wa). */
+export const MAY_RUN = marketingClientLine("ads-mend.mayRun").en;
 
 export function gadsPortDeps(h: ProdHost, gads: GadsDeps): GadsPortDeps {
   const rec = pgRecords(h.db, h.time.iso);

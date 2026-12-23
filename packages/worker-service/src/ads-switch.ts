@@ -8,11 +8,12 @@
 // pauses a campaign.
 import { randomUUID } from "node:crypto";
 import { queueClientMessage } from "./client-messages";
-import { mendWords, notPausedWords, notStartedWords }
-  from "./ads-mend-words";
+import {
+  daysOverWords, mendWords, notPausedWords, notRestartedWords, notStartedWords,
+} from "./ads-mend-words";
 import { clearMatter, fileMatter } from "./team-matter";
 import {
-  StartRefused, type AdsBuilt, type AdsMend, type AdsMoneyApproval,
+  AnswerLost, StartRefused, type AdsBuilt, type AdsMend, type AdsMoneyApproval,
   type AdsPlatform, type AdsPorts, type AdsSeen,
 } from "./ads-ports";
 import type { AdsState } from "./ads-core";
@@ -34,6 +35,10 @@ export type Switch = { client: string; order: string;
   starting?: string;
   /** When it first counted as live. */
   ran?: string;
+  /** We asked a pause and have not seen it live since. */
+  paused?: string;
+  /** Since when it has been paused in the account, and not by us. */
+  outside?: string;
   /** One call's intent: kept only while that call has no answer. */
   intent?: { do: "live" | "paused"; id: string };
   refused?: { mend: AdsMend; why: string };
@@ -50,6 +55,14 @@ export function wanted(s: Switch): Want {
 
 export const countsLive = (s: Switch) =>
   s.starting !== undefined || s.observed === "live";
+
+/** It ran and reads ended: its term is run, never started again. */
+export const over = (s: Switch) => s.ran !== undefined
+  && s.observed === "ended";
+
+/** It ran, we hold no pause on it, and the platform says paused. */
+const pausedThere = (s: Switch) => s.ran !== undefined
+  && s.paused === undefined && s.observed === "paused";
 
 export async function switches(records: ServiceRecords, client: string,
   order: string): Promise<Switch[]> {
@@ -113,8 +126,9 @@ async function call(e: JobEnv, p: Doors, s: Switch,
   to: "live" | "paused", at: string) {
   if (s.intent?.do !== to) s.intent = { do: to, id: randomUUID() };
   if (to === "live") s.starting ??= at;
+  else s.paused ??= at;
   await keep(e, s);
-  let done = false;
+  let done = false, lost = false;
   try {
     if (to === "live") {
       await p.writers[s.platform]!.start(s.client, s.order, s.built,
@@ -130,13 +144,15 @@ async function call(e: JobEnv, p: Doors, s: Switch,
       // refused before the platform was asked: nothing is starting
       s.refused = { mend: x.mend, why: x.message };
       delete s.starting;
-      delete s.intent;
     }
+    lost = x instanceof AnswerLost;
   }
   const seen = await read(p, s);
   // a platform with no live read: its own "done" is the answer
   observe(s, seen === "unknown" && done ? to : seen, at);
-  if (seen !== "unknown" || done) delete s.intent;
+  // a new key after a definite answer: the platform remembers the old
+  // one, and would answer it with the same failure for a day
+  if (seen !== "unknown" || done || !lost) delete s.intent;
 }
 
 /** Makes one campaign what is wanted of it, or says that it is not. */
@@ -149,7 +165,11 @@ Promise<Switch | undefined> {
   observe(s, await read(p, s), at);
   const goal = wanted(s);
   if (goal === "live") {
-    if (s.observed !== "live") {
+    if (s.observed === "live") {
+      delete s.paused;
+      delete s.outside;
+    } else if (pausedThere(s)) s.outside ??= at;
+    else if (!over(s)) {
       const may = await p.maySpend(client, order, "launch");
       if (!may.ok || !p.writers[s.platform]) { await keep(e, s); return s; }
       await call(e, p, s, "live", at);
@@ -164,24 +184,33 @@ Promise<Switch | undefined> {
 async function said(e: JobEnv, s: Switch, goal: Want, at: string) {
   const key = `${s.client}/${s.order}/ads-${s.platform}/switch-${
     s.built.campaignId}`;
-  const ok = goal === "live" ? s.observed === "live" : !countsLive(s);
+  const ok = goal === "live" ? s.observed === "live" || over(s)
+    : !countsLive(s);
   if (ok) {
     delete s.off;
     await clearMatter(e, key);
     return;
   }
-  const since = s.off ??= at;
-  const words = s.refused ? mendWords(s.platform, s.refused.mend)
-    : goal === "live" ? notStartedWords(s.platform)
-      : notPausedWords(s.platform);
+  const outside = goal === "live" ? s.outside : undefined;
+  const since = outside ?? (s.off ??= at);
+  // one that ran was approved: its days passing is said as that
+  const words = outside ? notRestartedWords(s.platform)
+    : s.ran && s.refused?.mend === "ended" ? daysOverWords(s.platform)
+    : s.refused ? mendWords(s.platform, s.refused.mend)
+      : goal === "live" ? notStartedWords(s.platform)
+        : notPausedWords(s.platform);
+  const why = outside ? "The campaign is paused in the client's own ad "
+    + "account and was not started again. Start it only if the client "
+    + "asks." : `A campaign should be ${goal} and is ${s.observed}. ${
+      s.refused?.why ?? ""}`.trim();
   await fileMatter(e, key, { client: s.client, order: s.order,
-    kind: "ads-held", at, reasons: [`A campaign should be ${goal} and is ${
-      s.observed}. ${s.refused?.why ?? ""}`.trim()] });
+    kind: "ads-held", at, reasons: [why] });
   // days that passed before anything ran: the machine says it itself,
   // as it plans new ones
   if (s.refused?.mend === "ended" && !s.ran) return;
+  const what = outside ? "outside" : goal;
   await queueClientMessage(e, { client: s.client, kind: "stage", at,
-    key: `ads/${s.order}/switch/${s.built.campaignId}/${goal}/${since}`,
+    key: `ads/${s.order}/switch/${s.built.campaignId}/${what}/${since}`,
     ...words });
 }
 

@@ -65,6 +65,9 @@ export type AdsMend = "words" | "uae" | "currency" | "timezone"
 export class StartRefused extends Error {
   constructor(readonly mend: AdsMend, why: string) { super(why); }
 }
+/** A start or a pause whose answer never came: the platform may or may
+ * not have done it, so the retry carries the same key. */
+export class AnswerLost extends Error {}
 export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
   /** The plan's first day and the connection's own name for the ad
    * account, given to the writer at the build. */

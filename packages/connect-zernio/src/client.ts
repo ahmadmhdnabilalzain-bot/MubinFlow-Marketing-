@@ -137,6 +137,12 @@ export function createZernio(o: { apiKey: string; http?: Http;
       intent: string = randomUUID()) {
       const r = await http(pauseRequest(o.apiKey, id, platform, intent));
       const j = await settle(r);
+      // false is a clear "not done"; no clear answer is an error
+      const refused = r.status >= 400 && r.status < 500
+        && r.status !== 408 && r.status !== 409;
+      if (!j && !refused) {
+        throw new Error(`no clear answer to the pause: ${r.status}`);
+      }
       return j !== null && pausedOk(j);
     },
     /** The status read from the network now. */
