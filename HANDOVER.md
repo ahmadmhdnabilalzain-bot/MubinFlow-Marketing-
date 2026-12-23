@@ -6,7 +6,7 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 18:15Z (read this before the rest)
+## 23 December, 18:35Z (read this before the rest)
 
 THE ORDER NOW (5ag): the study of the owner's 54 reference websites comes
 first. Nothing else moves but mends already begun; no social work at all.
@@ -18,13 +18,12 @@ first. Nothing else moves but mends already begun; no social work at all.
   site-study-list.md. 1 of 54 has passed its second look (Igloo); about
   20 more are written in full and wait for theirs. A site passes only
   when every sheet of its main and phone walks was opened.
-- Lanes claude/w-sector-bar-*: study-a2 gaming, -b2 tech, -c food, -f
-  climate, -h energy, -i luxury, -j finance; written and closed: -d real
-  estate, -e health, -g automotive. Checkers set `studied` (5aj):
-  -second-look health; -second-look-2 Hubtown, Rivian, Sea Shepherd;
-  -check-3 Lando, Messenger; -check-4 BBF, Primland, Casa Momo; -check-5
-  Cartier, Lightship. No checker yet: the rest. -wire binds it in code.
-  Tool joined: tools/site-visit.mjs (refuses sites that bar visitors).
+- Lanes claude/w-sector-bar-*. Writing: study-a2 Tracing Art, -b2
+  Terminal, -b3 Navigate and Autopilot, -f climate, -h ZettaJoule, -h2
+  Anduril, General Fusion, Hanwha, -j finance. Checking (they set
+  `studied`, 5aj): second-look M2, Vibrant; -2 Hubtown, Rivian, Sea
+  Shepherd; check-3 to -14, sites in docs/briefs/lead-notes.md, 18:35Z.
+  -wire binds the study in code. Tool: tools/site-visit.mjs.
 - RunPod credit: he adds it later; do not raise it again.
 - His order after it (5am), each finished before the next: 1) tell him
   when the study is done AND agents in every sector are shown to use it;
