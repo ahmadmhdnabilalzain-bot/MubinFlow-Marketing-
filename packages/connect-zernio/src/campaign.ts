@@ -26,7 +26,8 @@ export function campaignFault(p: CampaignPlan, a: CampaignApproval | undefined,
   linked: readonly LinkedAccount[], agencyAccountIds: readonly string[] = []):
   string | null {
   if (!OBJECTIVES.includes(p.objective)) return "unknown objective";
-  if (!(p.dailyAed > 0) || !Number.isInteger(p.days) || p.days < 1) {
+  if (!Number.isFinite(p.dailyAed) || !(p.dailyAed > 0)
+    || !Number.isInteger(p.days) || p.days < 1) {
     return "the budget is not a positive daily amount for whole days";
   }
   if (agencyAccountIds.includes(p.adAccountId)) {
@@ -39,6 +40,9 @@ export function campaignFault(p: CampaignPlan, a: CampaignApproval | undefined,
   if (a.campaignId !== p.id) return "the approval is for another campaign";
   if (a.adAccountId !== p.adAccountId) {
     return "the approval names another ad account";
+  }
+  if (!Number.isFinite(a.dailyAed) || !Number.isFinite(a.totalAed)) {
+    return "the approval holds no amount";
   }
   if (p.dailyAed > a.dailyAed || totalOf(p) > a.totalAed) {
     return "the plan spends more than the client approved";
@@ -149,11 +153,12 @@ export const campaignMetricsRequest = (key: string, campaignId: string,
     granularity: "day", fromDate: from, toDate: to })}` });
 
 /** A campaign's whole-range total (no `granularity`): `data[].metrics`.
- * Same docs page as above. */
+ * Same docs page: with no dates it reads only the last 90 days, so the
+ * range starts before any campaign of ours. */
 export const campaignTotalRequest = (key: string, campaignId: string):
 Req => ({ method: "GET", headers: auth(key), url:
   `${ZERNIO_API}/metrics/campaigns?${new URLSearchParams({ campaignId,
-    metrics: "spend,conversions" })}` });
+    metrics: "spend,conversions", fromDate: "2020-01-01" })}` });
 
 /** The spend so far in dirhams, or null (not AED, not a number). */
 export function readCampaignTotal(body: unknown, campaignId: string):
