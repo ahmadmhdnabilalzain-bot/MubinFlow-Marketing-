@@ -7,7 +7,8 @@ import { GULF_WEEKDAY_NAMES, gulfAddDays, gulfWeekday }
 import { gulfWeekendOn } from "./gulf-calendar-index";
 import { GulfAnnouncement, gulfMovingDates } from "./gulf-calendar-moving";
 import { gulfWorkingDays } from "./gulf-calendar-work";
-import { gulfDayIn, gulfFinding, gulfIndexFor, gulfRefuse, gulfVerdict,
+import { gulfAnnouncementFindings, gulfDayIn, gulfFinding, gulfIndexFor,
+  gulfRefuse, gulfVerdict,
   gulfWhy } from "./gulf-calendar-check";
 import type { GulfCheckAnswer, GulfFinding } from "./gulf-calendar-check";
 
@@ -25,8 +26,6 @@ const Input = z.strictObject({
     ramadan: z.looseObject({ startsAbout: IsoDate }),
     weekendRule: z.array(Day).min(1),
     daysRemoved: z.array(IsoDate),
-    announcements: z.array(GulfAnnouncement.omit({ country: true }))
-      .optional(),
     opens: z.array(IsoDate).optional(),
   }),
   dates: z.array(z.looseObject({ id: z.string(), start: IsoDate,
@@ -38,13 +37,9 @@ const Input = z.strictObject({
 export type GulfProjectPlanInput = z.input<typeof Input>;
 type Plan = z.infer<typeof Input>;
 
-const opened = (p: Plan, d: string) =>
-  p.calendar.opens?.includes(d) ?? false;
-
-/** The facts with the plan's own announcements beside any given. */
-const withAnnounced = (p: Plan): Plan => ({ ...p, announcements: [
-  ...p.announcements ?? [], ...(p.calendar.announcements ?? [])
-    .map((a) => ({ ...a, country: p.country }))] });
+// opening lifts a holiday, never a day the plan itself removes
+const opened = (p: Plan, d: string) => (p.calendar.opens?.includes(d)
+  ?? false) && !p.calendar.daysRemoved.includes(d);
 
 function weekFindings(c: GulfCountry, rule: readonly string[], on: string):
   GulfFinding[] {
@@ -160,7 +155,7 @@ export function gulfCheckProjectPlan(input: GulfProjectPlanInput):
   GulfCheckAnswer {
   const r = Input.safeParse(input);
   if (!r.success) return gulfRefuse("The project plan facts are not valid.");
-  const p = withAnnounced(r.data);
+  const p = r.data;
   if (p.planningWindow.end < p.planningWindow.start) {
     return gulfRefuse("The planning window ends before it starts.");
   }
@@ -172,7 +167,8 @@ export function gulfCheckProjectPlan(input: GulfProjectPlanInput):
   const ix = gulfIndexFor(p.country, all, p.announcements,
     p.calendar.daysRemoved);
   if (!ix.ok) return ix;
-  return gulfVerdict([...weekFindings(p.country, p.calendar.weekendRule,
+  return gulfVerdict([...gulfAnnouncementFindings(p.announcements),
+    ...weekFindings(p.country, p.calendar.weekendRule,
     p.planningWindow.start), ...holidayFindings(p, ix), ...ramadanFindings(p),
   ...taskFindings(p, ix), ...gapFindings(p)]);
 }

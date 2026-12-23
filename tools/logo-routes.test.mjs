@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   makeRoutes, markPool, OFFERED, routeProblems, SET_SIZE,
 } from './lib/logo-routes.mjs';
+import { standInSpec } from './lib/logo-standin-routes.mjs';
 
 const pick = (taken) => {
   const left = OFFERED.filter((l) => !taken.includes(l.id));
@@ -18,8 +19,9 @@ const ideas = ['saffron dawn over the dunes', 'a coffee cup as a lighthouse',
   'woven palm leaf craft heritage', 'bold monogram for a busy corner',
   'a quiet geometric tile garden'];
 
+const specced = (r) => ({ ...r, spec: standInSpec(r) });
 export const good = (taken = []) =>
-  Array.from({ length: SET_SIZE }, (_, i) => ({
+  Array.from({ length: SET_SIZE }, (_, i) => specced({
   name: `Route ${i}`, idea: ideas[i], story: `${ideas[i]} story number ${i}`,
   mark: pick(taken)[i],
   font: faces[i], layout: 'side',

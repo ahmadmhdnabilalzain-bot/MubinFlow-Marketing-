@@ -13,7 +13,8 @@
 //   node tools/pool.mjs ingest-generated    record what the generators
 //     [--dry-run]                           wrote (npm run gen calls it)
 //   node tools/pool.mjs ingest-redacted <commit> [--dry-run]
-//                                       redacted files, one batch
+//                                       redacted files, one batch; names
+//                                       in lab/private/redacted-names.txt
 //   node tools/pool.mjs report [--out file]  every service, one page
 //   node tools/pool.mjs report <service>|--all   docs/pool-report/ (4vo)
 //   node tools/pool.mjs fidelity [--write-known]  clauses a card drops
