@@ -2115,3 +2115,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5at: "yea so you need to figure out how to generate realistic stuff. search
   and find the exact steps"; "pro cinematic videos are never generated with a
   prompt only.
+- 5au: "i dont want my credits wasted for nothing. unless he is literally
+  auditing and explaining every single aspect of every video then there is no
+  point".

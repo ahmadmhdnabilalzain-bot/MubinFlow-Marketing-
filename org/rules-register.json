@@ -29659,6 +29659,30 @@
    "kinds": "all"
   },
   {
+   "id": "L-5au",
+   "source": {
+    "ledger": "5au",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i dont want my credits wasted for nothing. unless he is ",
+    "literally auditing and explaining every single aspect of ",
+    "every video then there is no point\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An audit of each shot, refused when a shot or an aspect is ",
+    "missing or its times disagree with the cuts measured by ",
+    "code."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

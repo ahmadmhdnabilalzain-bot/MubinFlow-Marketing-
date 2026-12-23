@@ -4947,3 +4947,9 @@ The owner's words are in
   before any request is written: story, look, storyboard, cast, clothes,
   places, props and a small test; the agents get that method in their
   calls, and a paid shot is refused while a part is missing.
+- **5au** (2026-12-23) Owner, on Google Flash watching his films: "i dont
+  want my credits wasted for nothing. unless he is literally auditing and
+  explaining every single aspect of every video then there is no point".
+  So no film is watched for a summary: a watch covers every shot and
+  every aspect, its times are checked against the measured cuts, and one
+  film's audit is shown to him before any other is paid for.
