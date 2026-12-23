@@ -167,9 +167,10 @@ A cheaper version would put cut-outs on a beach photograph.
 
 23 December 2026, checker check-11. `studied` not set.
 
-- Sheets: 63 made. 24 opened at full size (hero, two clips, two phone
-  films, the fan film); 39 only shrunk, three joined side by side (close
-  views, backstage, hand with phone). One of those is another client's
-  film and was left out of the store.
-- Open: the 39 at full size; thirty-a-second close-ups of the print trail,
+- Sheets: 63 made. tools/sheets-seen.mjs counts 8 of the 24 opened at
+  full size (hero 5, first clip 3). It does not count the other 16 (first
+  clip 2, second clip 5, phone films 6, fan film 3): treat what this study
+  says from them (phone, elephant, fan) as unchecked. 39 more were only
+  shrunk and joined; one of those films is another client's, not stored.
+- Open: those 16 and the 39 at full size; close-ups of the print trail,
   name rise and cross-fade; a second look by someone else.

@@ -185,7 +185,8 @@ grid of shades.
 
 23 December 2026, checker check-11. `studied` not set.
 
-- Sheets: 37 of 37 of the five films opened. No thirty-a-second close-ups.
+- Sheets (tools/sheets-seen.mjs): 37 of 37 of the five films seen; the
+  sound drawings were not opened. No thirty-a-second close-ups.
 - Open: close-ups of the cap, card turn and red cloud; a second look by
   someone else; no Sauvage or bottle project was found.
 - Next: the sector guide does not yet cite this study.

@@ -737,7 +737,7 @@
   },
   "website/taste": {
    "files": 108,
-   "bytes": 418540
+   "bytes": 418731
   },
   "logo-and-identity/taste": {
    "files": 144,
@@ -42494,16 +42494,16 @@
       "dior-dioriviera.md": [
        "Dioriviera (Christian Dior, collection world)",
        "NOT VISITED: the house's sites are barred to au...",
-       "2a06941722bc9a36",
+       "da3800a0782fb83e",
        "taste",
-       6777
+       6886
       ],
       "dior-rouge-dior.md": [
        "Rouge Dior (Christian Dior Parfums)",
        "NOT VISITED: the house's site is barred to auto...",
-       "725b2e421065428f",
+       "880a3e0dc7371783",
        "taste",
-       7744
+       7804
       ],
       "estheet.md": [
        "Estheet",
@@ -42767,9 +42767,9 @@
       "springs.md": [
        "Springs",
        "NOT VISITED: the site's robots file bars all au...",
-       "28772545d3dd3bbc",
+       "dd2b97f05ad99c94",
        "taste",
-       9923
+       9945
       ],
       "stanza27.md": [
        "Stanza27: A Developer's Odyssey",

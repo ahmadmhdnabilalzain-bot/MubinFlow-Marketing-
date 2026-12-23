@@ -215,7 +215,7 @@ map and a table of flats in another style.
 
 23 December 2026, checker check-11. `studied` not set.
 
-- Sheets: 24 of 24 of the six films opened; 4 of 4 close-up sheets at
-  thirty a second; the case page stills seen on 3 contact sheets.
+- Sheets (tools/sheets-seen.mjs): 24 of 24 of the six films seen; 4 of 4
+  close-up sheets at thirty a second; the case page stills seen on 3 contact sheets.
 - Open: live behaviour, hovers, menu, loader, phone in motion, sound.
 - Next: the lead decides how a study from case films counts.
