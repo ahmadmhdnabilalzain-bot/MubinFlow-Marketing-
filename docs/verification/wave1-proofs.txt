@@ -1,0 +1,26 @@
+W-WAVE1 unit proofs: live runs of the real code. Stand-ins only, no
+paid call, nothing sent.
+
+1. Logo order, dry: intake to delivery
+command: node --import tsx tools/logo-live-run.mjs --dry --out <dir>
+== before payment (nothing may run): payment:waiting-client -> next: payment
+== after payment: five routes: L1:routes:done, pick:waiting-client -> next: pick
+== the second set of five: L1:routes-more:done, pick:waiting-client -> next: pick
+== feedback: one route adjusted: L1:adjust:done, pick:waiting-client -> next: pick
+== inside the five minutes: no work starts: pick:waiting-client -> next: pick
+== pick locked: kit, gates, approval: L1:kit:done, L1:kit-gates:done, L1:approval:done, review:waiting-client -> next: review
+== revision and correction, kit rebuilt: L1:fix:done, L1:revise:done, L1:kit:2:done, L1:kit-gates:2:done, L1:approval:2:done, review:waiting-client -> next: review
+== accepted: delivery: L1:delivery:done -> next: done
+LIVE RUN COMPLETE
+zip listing: 305 files; gates.json logoBans: 0 faults
+  logo/app-icon.svg 498 bytes
+  logo/favicon.svg 456 bytes
+  logo/kit.json 472 bytes
+  logo/mark-only.svg 496 bytes
+  logo/og-image.png 18678 bytes
+  logo/stacked-ar-1024.png 32167 bytes
+  logo/stacked-ar.svg 6238 bytes
+  logo/stacked-en-1024.png 30546 bytes
+  logo/stacked-en.svg 3539 bytes
+  logo/wordmark-ar.svg 5345 bytes
+  logo/wordmark-en.svg 3002 bytes
