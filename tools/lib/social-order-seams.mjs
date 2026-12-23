@@ -355,7 +355,6 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       const was = cur;
       cur = await resume(c, o, 'mend', { cur, to, tries }, async () => gated(c,
         o, await door('social-repair', 'copywriter', c, o, async () => (anew
-        await door('social-repair', 'copywriter', c, o, async () => (anew
           ? agents.revise(b, was, to, catalogue)
           : agents.repair(b, was, to, catalogue)))));
       if (cur.design) cur = own({ ...cur,
