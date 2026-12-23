@@ -208,7 +208,7 @@ desert's near half is fields. The chip then reads 60 per cent.
 A chosen card's deck of the other two shows behind it, with "change
 selection". Cursor: system arrow, hand on clickable things. Hover of
 begin, explore, arrows and the top buttons was not held long enough on
-any recording to say; see "Second look".
+any recording to say; see "Where this stands".
 
 ## 12. Play
 
@@ -312,3 +312,22 @@ slabs on a flat ground, one fixed camera, a roll to swap worlds, parts
 that scale in from the ground for the change, masked letter reveals,
 quiz data in a list. The client supplies the facts, the choices and
 the action. No scene here is to be copied.
+
+## Where this stands
+
+Second look by check-12, 2026-12-23. Not marked `studied`.
+
+Sheets seen of made: main walk desktop 130 of 130 and phone 21 of 21
+(ten a second); return desktop 14 of 14 and tablet 2 of 2 (one a
+second). Close-ups at thirty a second: only part of them opened.
+
+Corrected: the healing does change one island (the earlier text said no
+morph was seen); hover, flip, hold, panels, settings, dashboard, share,
+rewards, not-found and timings.
+
+Still open: tablet beyond the title; drag and keys; hover and pressed
+states of begin, explore, arrows and top buttons; whether "enter
+without audio" is silent; frame rate; the kind of sound; type and
+libraries read from the page.
+
+Next step: one visit for those points, then `site-study-pass`.

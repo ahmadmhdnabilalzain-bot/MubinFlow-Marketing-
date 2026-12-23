@@ -259,3 +259,21 @@ renders; a filter grid; thumbnails on a looping depth path; photo
 wipes on scroll; a textured cube with one directional light and a slow
 turn; line art exported from the product drawings. The client supplies
 photographs, drawings, material samples and specifications.
+
+## Where this stands
+
+Second look by check-12, 2026-12-23. Not marked `studied`.
+
+Sheets seen of made: main walk desktop 97 of 97 and phone 6 of 6 (ten a
+second); return desktop 30 of 30, phone 4 of 4, tablet 1 of 1 (one a
+second). Close-ups at thirty a second: 5 of 9 opened.
+
+Corrected: About, Sustainability, Journal, not-found and the material
+cube were missing from the first text; page changes and pill hover.
+
+Still open: click on the cube's swatches and drag of the cube; timeline
+drag; phone menu; search typing; language switch; legal pages; products
+and product page on phone and tablet; hovers on dots, filter and "see
+products"; frame rate; the kind of sound.
+
+Next step: one visit for those points, then `site-study-pass`.

@@ -9,7 +9,7 @@
 - Sector: climate, sustainability and non-profit
 
 Times below are seconds in the desktop recording (233 s) unless "phone"
-(4.5 s) is named. All sheets were read at ten pictures a second.
+(4.5 s) is named. The writer read the sheets at ten a second; see "Where this stands".
 
 ## 1. Page list
 
@@ -181,3 +181,34 @@ button press did nothing, the return visit's did; a wait of
   budget.
 
 Still unseen: beyond the plane, header forms, not-found, tablet.
+
+## Where this stands
+
+Second look by check-12, 2026-12-23, broken off early. Not marked
+`studied`.
+
+Sheets seen of made: main walk desktop 24 of 111 (0 to 58.8 s); phone
+0 of 70; return recordings 0 (52 desktop sheets cut at one a second).
+
+Seen on those 24 sheets, and standing above the text where they differ:
+
+- OK turns black as the pointer reaches it (12.1); the notice fades
+  12.4 to 12.8 into the snow scene. Skip shows from about 14.4.
+- The plane grows from 12.8 to 19.3; the date and first line type in
+  19.3 to 20.4, a rule draws under it about 21.
+- Second line (8,500 ft, Chugach mountains) types 24.4 to 25.2; the
+  camera swings to straight down 25.6 to 26.8.
+- SOS does not rise: from 27.4 the letters come in larger than the
+  screen and shrink around the plane until about 30.5.
+- SOS fades 36 to 37; the helmeted face fades in from 37.4, the
+  mountain from about 39; the presenter chip about 40; the title's
+  letters appear in scattered order 40.9 to 42; the button grows from
+  a yellow line into a black bar with yellow letters, 42.3 to 42.8.
+- The title then holds with falling snow to at least 58.8.
+
+Still open: everything after 58.8 s, the whole phone walk and the whole
+return visit, then every point the text leaves as unseen (tablet,
+not-found, header links, the last chapter).
+
+Next step: fetch `into-the-storm/`, finish desktop sheet 25 on, phone,
+return, correct the text, then one visit.
