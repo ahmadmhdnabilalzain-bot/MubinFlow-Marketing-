@@ -282,3 +282,14 @@ f6299bbf6611 packages/site-runtime/tests/web-b-fluid.test.ts
 98314aefe3c8 packages/site-runtime/tests/web-b-hls.test.ts
 25d1e3dd0b2e packages/site-runtime/tests/web-b-keys-entry.ts
 0b2c7b4ae71c packages/site-runtime/tests/web-b-keys.browser.test.ts
+b6d12bb47f95 packages/site-runtime/tests/web-b-keys.test.ts
+0f9ced001e9a packages/site-runtime/tests/web-b-ktx2-entry.ts
+54b3138a897e packages/site-runtime/tests/web-b-ktx2.browser.test.ts
+ebe122f79714 packages/site-runtime/tests/web-b-ktx2.test.ts
+e207b08a359e packages/site-runtime/tests/web-b-loader-entry.ts
+5e0b05224310 packages/site-runtime/tests/web-b-loader.browser.test.ts
+52df3d77bcc5 packages/site-runtime/tests/web-b-loader.test.ts
+59097a7ca83f packages/site-runtime/tests/web-b-msdf.test.ts
+2deb079e37ca packages/site-runtime/tests/web-b-portal-entry.ts
+b4f3081500d0 packages/site-runtime/tests/web-b-portal.browser.test.ts
+951b93bb8fc1 packages/site-runtime/tests/web-b-portal.test.ts
