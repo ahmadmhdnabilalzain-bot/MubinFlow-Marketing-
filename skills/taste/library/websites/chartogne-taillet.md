@@ -11,8 +11,8 @@
 - Sector: food, beverage and culinary
 
 Times below are seconds in the desktop recording (512 s) unless "phone"
-(48 s) is named. All sheets were read at ten pictures a second; the pointer
-and a menu press at thirty.
+(48 s) is named. Sheets read at ten pictures a second: desktop 190 of 190
+sheets, phone 23 of 23 sheets.
 
 Recordings in the store: main walk chartogne-taillet-desktop.mp4 and phone
 walk chartogne-taillet-phone.mp4; the return visit is the study-c 085 and
@@ -58,13 +58,21 @@ The engraved tiles behind the age sentence keep shifting; the text is still.
    a painted vineyard (0.8 s). This is the site's main moment.
 5. It then stays, leaves shimmering and drifting, the title scattering and
    reforming now and then (seen for more than 60 s).
-6. Plot page (423 to 511 s): the painting bursts into dots and is gone
-   (1.4 s); "The plot's soil" with colour, moisture, exposure; long text; a
-   dark photograph of a bottle lying on the soil; a soil depth diagram with
-   named layers; a root drawn downward as one scrolls; "The wine's
-   specificities"; the bottle rising into view; a large pull quote; "Aging"
-   with a barrel photograph; "Maturation"; a technical sheet download;
-   "Discover plots".
+6. Plot page (423 to 511 s): pressing Discover tears the title apart and
+   blows the painting into dots flying past the camera, leaving cream (about
+   1.5 s). The page has a small plot name, a back mark top left, "Map" top
+   right, a native scrollbar and chapter marks I, II, III in a side column.
+   "The plot's soil" assembles (0.8 s) with soil colour, moisture and
+   exposure; long text in one column; area, grape, planting years and soil;
+   a full-width dark photograph of a bottle lying on soil, moving slower than
+   the page; a "soil level" diagram with named layers (Thanetian limestone
+   sands, Campanian chalk 0.5 m) behind which an engraved vine root draws
+   itself with the scroll; large red "The wine's specificities"; name, grape
+   and colour; the bottle rising with a soft shadow; two text columns; a
+   large pull quote; "Aging"; a barrel photograph with the plot name chalked
+   on it; "Maturation"; a small technical sheet link with a red download
+   mark; "Discover" over a large red "Plots" with a thin upright rule, and a
+   faint health warning at bottom left.
 
 From the return visit:
 
@@ -128,7 +136,7 @@ About 1.5 to 2.5 s. No hard cut and no sliding panel.
 | Enter | red word | square covers it, word stays | |
 | Menu word | black | turns red; old one returns | about 0.2 s |
 | Wine in list | grey | black, bottle and name change | 0.9 s |
-| History link "Discover" | with a line | hover not filmed | |
+| History link "Discover" | with a line | not tried | |
 
 ## 12. Play
 
@@ -136,9 +144,9 @@ Move and click the map, pick plots, pick wines, scroll the reading pages,
 download a technical sheet, switch language. The village can be dragged.
 
 Wines (225 to 260 s): the old bottle fades out (0.3 s), the next fades in and
-its name assembles; grape, planting and exposure sit beside it. The wines
-changed about every 2.2 s in list order; whether by themselves or under the
-pointer is not settled. A health warning line sits at the foot.
+its name assembles; grape, planting and exposure sit beside it. While the
+wheel turned the wines stepped in list order about every 2.2 s. A health
+warning line sits at the foot.
 Sainte-Anne, Le Rosé, Orizeaux, Les Barres, Chemin de Reims, Les Couarres
 and Heurtebise were all shown.
 
@@ -154,7 +162,9 @@ photograph, a barrel photograph, bottle cut-outs. No film.
 
 A note control top right. The desktop track has sound from 25 to 139 s and
 327 to 426 s (map and plot views) and is silent in the menu and reading
-pages; phone 22 to 45 s. It was not heard by the viewer and is not judged.
+pages; phone 22 to 45 s. From the sound picture: a low drone below 2 kHz with
+repeated pulses reaching 16 kHz, and a full-band hit near 95 s and 345 s,
+when a plot was chosen. Judged from the picture, not by ear.
 
 ## 15. Words
 
@@ -170,12 +180,18 @@ name and address in huge red letters, with email, Facebook and Instagram.
 
 ## 17. Phone
 
-Same gate (engraving moving, language switch at the foot), same title and
-village, taller. A red square stays near the top. Menu fills the screen with
-the four words, legal and social links, credit and languages. No sideways
-scroll was seen. 60 frames a second on the test machine.
-Wines and history on the phone are
-below.
+Walk (48 s): the gate with the age sentence in three spaced lines, red
+"Enter" over a short upright rule, languages and "Legal information" at the
+foot; the engraved blocks drift up the whole time. A red square appears over
+the logo (12 s) and stays for the rest of the walk. After Enter the letters
+drop out (1 s), the title builds in four lines with a filling line at the foot
+(23 to 25 s), the engraving arrives in square tiles over it (27 to 29 s), then
+"Map" and the sound note assemble top right. Tapping a parcel flashes it pale
+red and flies the camera (1.3 s). Tapping the menu word fades the engraving to
+white and builds the menu (about 1.7 s): "Close" upright at the left with a
+red third of the rule, logo, the four words from letter fragments, legal and
+social links, credit, languages. The walk opened no wine, history, contact or
+plot page. 60 frames a second on the test machine.
 
 
 Phone, second visit: the village drags; the menu closes by its upright
@@ -204,6 +220,7 @@ in a software browser. 60 frames a second on the RTX 4090.
 - Soil layers: found, named layers with depths.
 - Terroir map: found.
 - Harvest chapters: not found, on the second visit either.
+  The plot page's three chapters are soil, wine and ageing.
 
 ## 20. Why it feels expensive
 
