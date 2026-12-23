@@ -32,6 +32,9 @@ export const KINDS: Record<string, L> = {
     "تعذر إرسال استفسارات الموقع إلى العميل بالبريد"),
   "launch-stuck": l("A website could not be put live and is waiting",
     "تعذر نشر أحد المواقع وهو بالانتظار"),
+  "service-silent": l("The service that does the work has stopped "
+    + "answering. It must be restarted", "توقفت الخدمة التي تنجز العمل عن "
+    + "الاستجابة. يجب إعادة تشغيلها"),
   "host-backup-confirmed": l("The client confirmed their host's backup. "
     + "The launch goes on by itself", "أكد العميل وجود نسخة احتياطية عند "
     + "المستضيف. ويستمر النشر من تلقاء نفسه"),

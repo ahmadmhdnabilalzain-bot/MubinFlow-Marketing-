@@ -50,3 +50,24 @@ describe("the kept copies", () => {
     expect([...w.rows.keys()]).toEqual(["shop/J-2/k1"]);
   });
 });
+
+describe("the sweep", () => {
+  it("opens no copy, and one bad mark stops no other", async () => {
+    const rows = new Map<string, string>();
+    const read: string[] = [];
+    let at = Date.parse("2026-12-23T00:00:00Z");
+    const store = sealedBackups({ get: async (k) => (read.push(k),
+      rows.get(k)), put: async (k, v) => { rows.set(k, v); },
+      keys: async (p) => [...rows.keys()].filter((k) => k.startsWith(p)),
+      drop: async (k) => { rows.delete(k); } }, master,
+    () => new Date(at).toISOString());
+    for (const k of ["k1", "k2"]) await store.for("J-1").put("cafe", k, copy);
+    await store.for("J-1").retire("cafe", []);
+    rows.set("retired/cafe/J-1/k1", "not a date");
+    at += 31 * 86_400_000;
+    read.length = 0;
+    await expect(store.sweep()).rejects.toThrow(/retired/);
+    expect(rows.has("cafe/J-1/k2")).toBe(false);
+    expect(read.every((k) => k.startsWith("retired/"))).toBe(true);
+  });
+});

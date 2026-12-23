@@ -1,8 +1,9 @@
 // The copies of what a publish wrote over, sealed as a client's host
 // access is (./secrets). Kept, by the lead's decision: the copy that
 // undoes the live publish and the one before it; older ones are deleted
-// 30 days after a later publish went live, and all of them when a
-// client's data is deleted (`forgetClient`).
+// 30 days after a later publish went live. `forgetClient` deletes all
+// of a client's, but the product has no path that deletes a client's
+// data, so nothing calls it yet: whoever builds that path must.
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { Backup } from "@payroll/marketing-site-deploy";
 import { pgKeyValue } from "./kv";
@@ -16,9 +17,10 @@ export type BackupKeys = {
   keys(prefix: string): Promise<string[]>;
   drop(key: string): Promise<void>;
 };
-type Row = { iv: string; tag: string; data: string;
-  /** Set once a later publish went live without needing this one. */
-  retired?: string };
+type Row = { iv: string; tag: string; data: string };
+/** When a later publish went live without needing a copy: kept apart,
+ * so that the sweep never opens the copies themselves. */
+const RETIRED = "retired/";
 
 const toJson = (b: Backup) => JSON.stringify({ ...b, files: b.files.map(
   (f) => ({ path: f.path,
@@ -51,29 +53,35 @@ export function sealedBackups(kv: BackupKeys, master: Buffer,
       /** After a publish went live: all but `keep` start their 30 days. */
       async retire(client: string, keep: (string | undefined)[]) {
         for (const id of await kv.keys(`${client}/${job}/`)) {
-          const row = await read(id);
-          if (!row) continue;
-          const wanted = keep.includes(id.slice(id.lastIndexOf("/") + 1));
-          if (wanted === !row.retired) continue;
-          const { retired: _, ...rest } = row;
-          await kv.put(id, JSON.stringify(wanted ? rest
-            : { ...rest, retired: now() }));
+          const mark = `${RETIRED}${id}`;
+          if (keep.includes(id.slice(id.lastIndexOf("/") + 1))) {
+            await kv.drop(mark);
+          } else if (!await kv.get(mark)) await kv.put(mark, now());
         }
       },
     }),
+    /** Every mark is tried; those that failed are named at the end. */
     async sweep(): Promise<number> {
       let gone = 0;
-      for (const id of await kv.keys("")) {
-        const at = (await read(id))?.retired;
-        if (at && Date.parse(now()) - Date.parse(at) >= KEEP_AFTER_MS) {
-          await kv.drop(id);
+      const bad: string[] = [];
+      for (const mark of await kv.keys(RETIRED)) {
+        try {
+          const age = Date.parse(now())
+            - Date.parse((await kv.get(mark)) ?? "");
+          if (Number.isNaN(age)) bad.push(`${mark}: no date`);
+          if (!(age >= KEEP_AFTER_MS)) continue;
+          await kv.drop(mark.slice(RETIRED.length));
+          await kv.drop(mark);
           gone++;
-        }
+        } catch (e) { bad.push(`${mark}: ${(e as Error).message}`); }
       }
+      if (bad.length) throw new Error(bad.join("; "));
       return gone;
     },
     async forgetClient(client: string) {
-      for (const id of await kv.keys(`${client}/`)) await kv.drop(id);
+      for (const at of [`${client}/`, `${RETIRED}${client}/`]) {
+        for (const id of await kv.keys(at)) await kv.drop(id);
+      }
     },
   };
 }
