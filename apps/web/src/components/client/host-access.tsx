@@ -109,7 +109,8 @@ type Choice = keyof typeof HOST_NAMES;
 const WAITS: Record<string, string> = { "wrong-domain": "waits-domain",
   "rolled-back": "waits-back", "not-restored": "waits-not-restored",
   "no-earlier-version": "waits-first", "token-rejected": "waits-key",
-  "scope-too-narrow": "waits-key" };
+  "scope-too-narrow": "waits-key", "wrong-folder": "waits-folder",
+  "host-too-old": "waits-old" };
 
 /** Which host the card shows: the one just chosen or refused, else the
  * one whose key we hold, else the one the client named. */

@@ -38,4 +38,12 @@ describe("the team is told of a job's matter once", () => {
       await put("2");
       expect(await tellTeam(records, notify, "t")).toBe(1);
     });
+  it("does not announce again what was told before", async () => {
+    const records = memoryRecords();
+    await records.put("senior-queue", "k", { client: "cafe",
+      kind: "triage", status: "open", at: "1" });
+    await records.put("team-told", "k", { at: "0" });
+    const notify = { put: async () => ({ ok: true }) } as never;
+    expect(await tellTeam(records, notify, "t")).toBe(0);
+  });
 });

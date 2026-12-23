@@ -25,13 +25,13 @@ export type ServiceSettings = {
   /** Seconds after which a process's heartbeat counts as lost. */
   heartbeatSeconds: number;
   /** A turn running longer than this stops beating, so it shows. */
-  maxTickSeconds?: number;
+  maxTickSeconds: number;
 };
 
 export const SERVICE_DEFAULTS: Readonly<ServiceSettings> = {
   perClient: 6, inAll: 12, runsPerDay: MONTH_MAX_RUNS, runsPerTurn: 24,
   idleSeconds: 30, leaseSeconds: 60, retryMinutes: [15, 60, 240],
-  heartbeatSeconds: 120,
+  heartbeatSeconds: 120, maxTickSeconds: 7200,
 };
 
 /** The defaults with what was given put over them; a figure that is not

@@ -1482,6 +1482,16 @@
   "actionFailed": "That could not be done."
  },
   "host-access": {
+    "waits-old": [
+      "Your host runs a version too old for us to publish ",
+      "safely. Ask your host to update it, or use the zip and ",
+      "its guide. Nothing was changed."
+    ],
+    "waits-folder": [
+      "The folder you gave is not the one your domain is ",
+      "served from. Give us the right folder below. Nothing ",
+      "was changed."
+    ],
     "waits-other": "Publishing is waiting. Our team has been told.",
     "waits-key": [
       "Your host no longer accepts our key. Give us access ",

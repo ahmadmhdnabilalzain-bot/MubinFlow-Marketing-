@@ -68,4 +68,18 @@ describe("the team's matters", () => {
     const [m] = await e.records.list<{ reasons: string[] }>("senior-queue");
     expect(m!.value.reasons[0]).toContain(long);
   });
+  it("takes the newest reason, and opens anew when it got worse",
+    async () => {
+      const { e } = env();
+      const m = { client: "cafe", kind: "launch-stuck", at: AT,
+        reasons: ["the host did not answer"] };
+      await fileMatter(e, "k", m);
+      await fileMatter(e, "k", { ...m, at: "later", reasons: ["slow"] });
+      expect(await queue(e)).toMatchObject([{ at: AT,
+        reasons: ["slow"] }]);
+      await fileMatter(e, "k", { ...m, at: "worse", grave: true,
+        reasons: ["NOT restored"] });
+      expect(await queue(e)).toMatchObject([{ at: "worse",
+        reasons: ["NOT restored"] }]);
+    });
 });

@@ -179,7 +179,8 @@ function settle(s: LaunchState, code: string): void {
 }
 
 const PANEL: Record<string, string> = { cpanel: "cPanel, open "
-  + "Domains and point the domain at the folder you gave us", netlify: "Netlify, open your site, "
+  + "Domains and point the domain at the folder you gave us",
+  netlify: "Netlify, open your site, "
   + "then Domain management", vercel: "Vercel, open your project, then "
   + "Settings, Domains" };
 
