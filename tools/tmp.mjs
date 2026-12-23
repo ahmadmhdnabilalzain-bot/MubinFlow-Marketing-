@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Runs a test command with a temporary folder of its own and removes it
 // afterwards, so no test leaves folders behind, pass or fail. The exit
-// code is the command's. Usage: node tools/tmp.mjs <cmd> [args...]
+// code is the command's. Usage: node tools/tmp.mjs [--tsx] <cmd> [args...]
+// --tsx runs a node command with the TypeScript loader, for tests that
+// import package sources.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -31,10 +33,13 @@ export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
 
 if (process.argv[1]
   && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [cmd, ...args] = process.argv.slice(2);
+  const argv = process.argv.slice(2);
+  const tsx = argv[0] === '--tsx';
+  const [cmd, ...args] = tsx ? argv.slice(1) : argv;
   if (!cmd) {
-    console.error('usage: node tools/tmp.mjs <cmd> [args...]');
+    console.error('usage: node tools/tmp.mjs [--tsx] <cmd> [args...]');
     process.exit(2);
   }
-  process.exitCode = await withTmp(cmd, args);
+  process.exitCode = await withTmp(cmd,
+    tsx ? ['--import', 'tsx', ...args] : args);
 }
