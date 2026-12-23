@@ -13,7 +13,7 @@ export function makingDoors(k) {
     platform, jobsRoot, catalogue, motion, performanceOf, peopleDoor, metric,
     agents, jobOf, catFor, door, written, mem, briefOf, tagged, picture, dir,
     pictured, keep, asPiece, resume, sortOf, saidBefore, chooseIdea,
-    designed, vetted, madeFilm, fresh, samePicture, wished
+    designed, vetted, madeFilm, fresh, samePicture, wished, clientFiles
   } = k;
   const writeMonth = monthWriter({ saidBefore, performanceOf, metric, keep,
     mem, door, chooseIdea, sortOf, resume,
@@ -35,7 +35,7 @@ export function makingDoors(k) {
   const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
     keep, forPiece,
     written, asPiece, door, agents, briefOf, catalogue, motion,
-    samePicture, dir });
+    samePicture, dir, clientFiles });
   // one at a time, a video is its script until that is approved (4xa)
   const next = (c, o, w, id, person) => orSetAside(dir(c, o), () => (isFilm(w)
     ? scriptPiece(c, o, id, w, keep)

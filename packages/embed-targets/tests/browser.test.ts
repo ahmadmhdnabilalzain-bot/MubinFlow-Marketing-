@@ -264,7 +264,7 @@ describe.skipIf(!has)("a background can be stopped", () => {
     await p.waitForTimeout(400);
     return await frames(p) > a;
   };
-  it.each([["en", "Pause", "Play"], ["ar", "إيقاف", "تشغيل"]])(
+  it.each([["en", "Pause", "Play"], ["ar", "إيقاف مؤقت", "تشغيل"]])(
     "%s: a named 44px button stops and restarts it",
     async (lang, stop, go) => {
       const { ctx, page } = await started(false, lang);
