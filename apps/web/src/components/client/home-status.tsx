@@ -14,12 +14,18 @@ export type OneThing = { title: string; lead?: string | undefined;
 /** The home banner. One thing waiting is named, with its own action;
  * only several together read "something waits", and are counted. */
 export async function HomeStatus({ waiting, openQuestions, docs = null,
-  owed = [], one = null, client = "", step = null, waitingUs = false }:
+  owed = [], one = null, client = "", step = null, steps, closed = null,
+  waitingUs = false }:
   { waiting: number; openQuestions: number;
     docs?: { title: string; action: string } | null;
     owed?: OwedOrder[]; one?: OneThing | null; client?: string;
     /** The client's current step, with its page when it can be done. */
     step?: { title: React.ReactNode; href: string | null } | null;
+    /** How many steps a page takes now; `step` names the first. */
+    steps?: number;
+    /** The newest order was closed: said, with what to do. */
+    closed?: { title: string; go: { href: string; label: string } }
+      | null;
     /** An order is placed and we have not started on it. */
     waitingUs?: boolean }) {
   const a = await getTranslations("app.home");
@@ -35,7 +41,8 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     {appLine("app-home", id, lang, vars)}</span>;
   const { kind, things } = bannerOf({ pay: owed.length, asks: waiting,
     docs: Boolean(docs), questions: openQuestions,
-    step: Boolean(step), waitingUs });
+    step: Boolean(step), ...(steps ? { steps } : {}),
+    closed: Boolean(closed), waitingUs });
   const all = { href: "/client/waiting", label: a("needsAction") };
   const view = {
     several: () => ({ title: a("needsTitle"),
@@ -49,8 +56,10 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     one: () => ({ title: one?.title ?? w("otherTitle"),
       lead: one?.lead ?? w("lead"), go: one?.go ?? all }),
     step: () => ({ title: step!.title, lead: a("heroLead"),
-      go: step!.href ? { href: step!.href, label: a("needsAction") }
+      go: step!.href ? { href: step!.href, label: step!.title }
         : null }),
+    closed: () => ({ title: closed!.title, lead: null,
+      go: closed!.go }),
     "waiting-us": () => ({ title: a("orderTitle"),
       lead: held("not-started"), go: null }),
     ask: () => ({ title: q("title"), lead: q("lead"),
@@ -72,7 +81,12 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
         <Icon size={20} strokeWidth={1.75} /></span>
       <div className="min-w-0">
         <h2 className="app-t-h3 first-letter:uppercase">{view.title}</h2>
-        <p className="app-t-small mt-0.5">{view.lead}</p>
+        {view.lead ? <p className="app-t-small mt-0.5">{view.lead}</p>
+          : null}
+        {closed && kind !== "closed" ? <p className="app-t-small mt-1">
+          {closed.title}{" "}<Link className={"inline-flex min-h-11 "
+            + "items-center underline"} href={closed.go.href}>
+            {closed.go.label}</Link></p> : null}
         {kind === "several" && docs ? <p className="app-t-small mt-1">
           {docs.title}{" "}<Link className={"inline-flex min-h-11 "
             + "items-center underline"} href="/client/documents">

@@ -8,6 +8,7 @@ import './logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
+import { correctSheet } from './logo-correct.mjs';
 import { loadApprovals } from './approvals.mjs';
 import { FONTS, LAYOUTS, makeRoutes, one as routeOne } from
   './logo-routes.mjs';
@@ -119,7 +120,11 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
     },
     adjust: (_c, _o, said) => adjustRoute(st, ask, 'feedback.txt', said),
     revise: (_c, _o, said) => adjustRoute(st, ask, 'revision.txt', said),
-    async fix() {
+    async fix(_c, _o, said) {
+      if (said?.length) {
+        const r = await correctSheet(st, ask, said);
+        if (!r.ok) return r;
+      }
       const fixes = st.get('corrections.json', {});
       const sheet = { ...st.get('sheet.json'), ...fixes };
       st.put('sheet.json', sheet);

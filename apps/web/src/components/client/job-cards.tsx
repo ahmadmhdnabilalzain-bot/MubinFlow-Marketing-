@@ -1,6 +1,6 @@
 // The smaller cards of the client's job page: payment (only where
 // payments are on), the changes asked for, and the final approval.
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { MARKETING_REVISION_ROUNDS } from "@payroll/contract";
@@ -8,6 +8,7 @@ import type { JobView } from "../../server/data/mine-job";
 import type { Typed } from "../../server/job-typed";
 import { Badge, Card, CardHeader, Status, Textarea, Field, Button }
   from "../app";
+import { StepWords } from "./step-words";
 import { Submit } from "./submit";
 import { WordGuard } from "./word-guard";
 import { approveFinal, askChange, chooseMotionAction } from
@@ -19,22 +20,32 @@ const Hidden = ({ job }: { job: string }) =>
 
 /** Payment of the job's own order. Only shown where payments are on. */
 export async function JobPay({ v, client }: P) {
+  // a job that is over asks for nothing and promises no build
+  if (v.ended && !v.paid) return null;
   const t = await getTranslations("me.job");
+  const p = await getTranslations("payFirst");
+  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  const need = v.payable === false ? v.need : undefined;
   return <Card data-testid="pay">
     <CardHeader level={2} title={t("pay.title")} action={v.paid
       ? <span data-testid="paid"><Status tone="ok">{t("pay.paid")}
       </Status></span> : undefined} />
     {v.paid ? null : <>
-      <p className="app-t-body">{v.order ? t("pay.ask")
-        : t("pay.noOrder")}</p>
+      <p className="app-t-body">{!v.order ? t("pay.noOrder")
+        : need && p.has(need.code as never) ? p(need.code as never)
+          : t("pay.ask")}</p>
+      {need?.href ? <Button asChild className="mt-3 w-full sm:w-auto">
+        <Link data-testid="pay-first" href={need.href}>
+          <StepWords id="brief-confirm" line="step" lang={lang} /></Link>
+      </Button> : null}
       {v.order && v.payable !== false ? <Button asChild
         className="mt-3 w-full sm:w-auto">
         <Link data-testid="pay-link"
           href={`/checkout/${client}?order=${v.order}`}>
           {t("pay.link")}</Link></Button> : null}</>}
-    <p className="app-t-small mt-3" data-testid="build">
+    {v.ended ? null : <p className="app-t-small mt-3" data-testid="build">
       {v.gate.ok ? t("build.ready") : t(`build.${v.gate.code === "unpaid"
-        ? "unpaid" : "waiting"}` as never)}</p>
+        ? "unpaid" : "waiting"}` as never)}</p>}
   </Card>;
 }
 
@@ -98,7 +109,8 @@ export async function JobApproval({ v, job }: P) {
     && v.approval.fingerprint !== v.shown);
   const done = v.approval && !stale;
   // nothing is built yet, or the job is over: nothing to approve
-  if (!v.approval && (v.built === 0 || v.ended)) return null;
+  const unpaid = v.gate?.ok === false && v.gate.code === "unpaid";
+  if (!v.approval && (v.built === 0 || v.ended || unpaid)) return null;
   return <Card data-testid="approval">
     <CardHeader level={2} title={t("approve.title")}
       {...(done ? {} : { hint: a(stale ? "approveAgain"

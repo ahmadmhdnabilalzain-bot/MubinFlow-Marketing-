@@ -1,26 +1,44 @@
-// On "What waits for me": the payment and the website documents, so
-// the page lists everything the home counts.
+// On "What waits for me": the payment, the client's own steps and the
+// website documents, so the page lists everything the home counts.
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { orders as ordersRoute, type Orders }
   from "@payroll/marketing-client-api";
 import { Card } from "../ui/card";
-import { owedOrders, type OwedOrder } from "../../lib/home-waits";
+import { dueSteps, owedOrders, type DueStep, type OwedOrder }
+  from "../../lib/home-waits";
 import { readApi } from "../../server/api-call";
 import { siteDocsOf } from "../../server/client-docs";
-import { truthOf } from "../../server/data/order-truth";
+import { asksOf } from "../../server/data/mine-ask";
+import { truthOf, type OrderTruth } from "../../server/data/order-truth";
 import { paymentsOn } from "../../server/flags";
 import type { Seat } from "../../server/seat";
 import { docLine } from "./doc-words";
+import { StepWords } from "./step-words";
 
-export type More = { owed: OwedOrder[]; docs: boolean };
+export type More = { owed: OwedOrder[]; steps: DueStep[]; docs: boolean;
+  /** The orders could not be read: nothing can be said of them. */
+  unread: boolean; rows: Orders["orders"];
+  truth: Map<string, OrderTruth> };
 
+/** Whether the queue already asks for the brief's approval. */
+async function briefAsked(seat: Seat) {
+  const r = await asksOf(seat, seat.client!);
+  return r.ok && r.value.some((a) => a.type === "document"
+    && a.artifact === "client-brief");
+}
+
+/** What every order of the client waits for, not only the newest. */
 export async function moreWaiting(seat: Seat): Promise<More> {
   const r = await readApi<Orders>(ordersRoute, seat);
   const site = await siteDocsOf(seat, seat.client!);
   const rows = r.ok ? r.value.orders : [];
   const truth = await truthOf(seat, seat.client!, rows);
-  return { docs: site?.canApprove === true,
+  const stepOf = (id: string) => truth.get(id)?.step;
+  const asked = dueSteps(rows, stepOf).some((s) =>
+    s.href === "/client/brief") && await briefAsked(seat);
+  return { docs: site?.canApprove === true, unread: !r.ok, rows, truth,
+    steps: dueSteps(rows, stepOf, asked),
     owed: owedOrders(rows, paymentsOn(),
       (id) => truth.get(id)?.payable ?? false) };
 }
@@ -30,7 +48,9 @@ const go = "mt-3 inline-flex min-h-11 items-center font-medium "
 
 export async function OwedCards({ more, client }:
   { more: More; client: string }) {
-  if (!more.docs && more.owed.length === 0) return null;
+  if (!more.docs && more.owed.length + more.steps.length === 0) {
+    return null;
+  }
   const s = await getTranslations("me.plan.orderState");
   const p = await getTranslations("payFirst");
   const o = await getTranslations("me.orders");
@@ -42,6 +62,12 @@ export async function OwedCards({ more, client }:
       <p className="mt-1 text-sm">{p("waits")}</p>
       <Link className={go} href={`/checkout/${client}?order=${x.id}`}>
         {o("pay")}</Link></Card>)}
+    {more.steps.map((x) => <Card key={x.href} data-testid="due-step">
+      <h2 className="text-lg font-semibold">
+        <StepWords id={x.id} line={x.line} lang={lang} /></h2>
+      <Link className={go} href={x.href}>
+        <StepWords id={x.id} line={x.line} lang={lang} /></Link>
+    </Card>)}
     {more.docs ? <Card key="docs">
       <h2 className="text-lg font-semibold">
         {docLine("banner", lang).text}</h2>

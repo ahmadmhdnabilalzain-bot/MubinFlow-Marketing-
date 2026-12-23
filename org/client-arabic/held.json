@@ -138,6 +138,9 @@
    ]
   },
   "app-home": {
+   "orders-unread": [
+    "We could not read your orders just now."
+   ],
    "figure": [
     "Now {actual} per 30 days · target {low} to ",
     "{high} · plan since {date}"

@@ -97,9 +97,8 @@ export default async function Orders() {
           </div>
           {(k?.ended ?? o.stage) === "closed" ? <p className="app-t-small m-0"
             data-testid="order-closed-new">{a("closedNew")}</p> : null}
-          {pay && now.next !== "pay" ? <p className="m-0">
-            <Badge tone={PAY[o.state] ?? "neutral"}>
-            {s(o.state as never)}</Badge></p> : null}
+          {pay && o.state === "paid" ? <p className="m-0">
+            <Badge tone="ok">{s("paid")}</Badge></p> : null}
           {pay ? <details className="group">
             <summary className={"app-focus flex min-h-11 cursor-pointer "
               + "items-center app-t-label"}>{t("open")}</summary>

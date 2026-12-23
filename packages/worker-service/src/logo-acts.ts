@@ -10,6 +10,7 @@ import type { JobEnv } from "./jobs";
 import { logoLine, pickLockedLine } from "./logo-client";
 import { mayAsk, logoState } from "./logo-order";
 import type { LogoEvents } from "./logo-ports";
+import { workOf } from "./logo-standin";
 
 /** The pieces a change may be asked for, two rounds each. */
 export const LOGO_PIECES = ["logo", "business-cards", "signature",
@@ -36,6 +37,10 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
   if (a.kind === "pick") {
     const m = mayAsk(list, at, "pick");
     if (!m.ok) return refuse(m.code, m.message);
+    const work = await workOf(e.records, client, order);
+    if (!work.sets.some((s) => s.concepts.some((c) => c.id === a.concept))) {
+      return refuse("not-shown", "that concept was not shown for this order");
+    }
     const was = list.filter((x) => x.kind === "picked").length;
     await ev.add(client, order, { kind: "picked", concept: a.concept, at });
     if (was === 0) {

@@ -119,6 +119,8 @@ describe("a logo order, from the ideas to the files", () => {
     expect((await events()).at(-1)).toMatchObject({ kind: "feedback",
       text: "Warmer colours, please" });
     await run("adjust");
+    expect((await logoWorkOf(records, CLIENT, order)).heard).toEqual([
+      { step: "adjust", said: "Warmer colours, please" }]);
     // the five minutes pass
     const list = (await events()).map((e) => e.kind === "picked"
       ? { ...e, at: new Date(Date.now() - 360_000).toISOString() } : e);
@@ -138,6 +140,8 @@ describe("a logo order, from the ideas to the files", () => {
     expect((await events()).at(-1)).toMatchObject({
       kind: "revision-asked", text: "My phone number is wrong" });
     for (const s of ["fix", "kit", "kit-gates", "approval"]) await run(s);
+    expect((await logoWorkOf(records, CLIENT, order)).heard?.at(-1))
+      .toEqual({ step: "fix", said: "logo: My phone number is wrong" });
     await open("review");
     await page.getByRole("button", { name: "I accept these files" })
       .click();

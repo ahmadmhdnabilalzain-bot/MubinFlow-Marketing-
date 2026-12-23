@@ -5,13 +5,14 @@ import { Refusal } from "../../components/refusal";
 import { Badge, Status, type Tone } from "../../components/app";
 import { Tile } from "../../components/client/tile";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
-import { home as homeOf, orderNow, orders as ordersRoute, type Home,
-  type Orders } from "@payroll/marketing-client-api";
-import { owedOrders } from "../../lib/home-waits";
+import { home as homeOf, orderNow, type Home }
+  from "@payroll/marketing-client-api";
 import { FigureLine, figureRow } from
   "../../components/client/figure-line";
+import { isPayStep } from "../../lib/step-action";
 import { StepWords } from "../../components/client/step-words";
-import { truthOf } from "../../server/data/order-truth";
+import { moreWaiting } from "../../components/client/owed-cards";
+import { OrdersUnread } from "../../components/client/orders-unread";
 import { oneThing } from "../../components/client/one-thing";
 import { HomeHero } from "../../components/client/home-hero";
 import { HomeStatus } from "../../components/client/home-status";
@@ -25,7 +26,6 @@ import { paymentsOn } from "../../server/flags";
 import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import { adsShownFor } from "../../server/ads-figures";
-import { siteDocsOf } from "../../server/client-docs";
 import { docLine } from "../../components/client/doc-words";
 
 const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
@@ -49,25 +49,27 @@ export default async function ClientHome() {
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;
   const lang = locale === "ar" ? "ar" : "en";
-  const docs = (await siteDocsOf(seat, seat.client))?.canApprove === true
+  const more = await moreWaiting(seat);
+  const docs = more.docs
     ? { title: docLine("banner", lang).text,
       action: docLine("banner-action", lang).text } : null;
   const adsShown = await adsShownFor(seat, seat.client);
   const timeline = await timelineOfClient(seat, seat.client);
-  const os = await readApi<Orders>(ordersRoute, seat);
   // the API lists the newest order first
-  const latest = os.ok ? os.value.orders[0] : null;
-  const truth = await truthOf(seat, seat.client,
-    os.ok ? os.value.orders : []);
+  const { rows, truth, owed, steps, unread } = more;
+  const latest = rows[0];
   const payable = (id: string) => truth.get(id)?.payable ?? false;
-  const owed = os.ok ? owedOrders(os.value.orders, pay, payable) : [];
   const mine = latest ? truth.get(latest.id) : undefined;
-  const at = mine?.step;
+  // a step with no page yet is only named, for the newest order
+  const named = mine?.step && !mine.step.href
+    && !isPayStep(mine.step.id) ? mine.step : null;
+  const at = steps[0] ?? named;
   const step = at ? { href: at.href, title: <StepWords id={at.id}
     line={at.line} lang={lang} /> } : null;
+  const shut = !!latest && (mine?.ended ?? latest.stage) === "closed";
   const waitingUs = !!latest && latest.state !== "paid" && !mine?.ended
     && !payable(latest.id);
-  const onTiles = waiting + owed.length + (docs ? 1 : 0);
+  const onTiles = waiting + owed.length + steps.length + (docs ? 1 : 0);
   const one = onTiles === 1 && waiting === 1 ? await oneThing(seat) : null;
   const ps = await getTranslations("me.plan.orderState");
   const now = latest ? orderNow({ payment: latest.state, job: latest.job,
@@ -75,6 +77,8 @@ export default async function ClientHome() {
     payable: payable(latest.id) }) : null;
   const ao = await getTranslations("app.orders");
   const ord = await getTranslations("me.tier.name");
+  const closed = shut ? { title: ao("closedNew"),
+    go: { href: "/client/plan", label: tOrders("seePlan") } } : null;
   const stages = Object.fromEntries(["received", "in-progress",
     "delivered", "closed"].map((k) => [k, ao(`stage.${k}` as never)]));
   if (now?.next === "pay") {
@@ -87,19 +91,24 @@ export default async function ClientHome() {
     href: `/checkout/${seat.client}?order=${latest.id}` } : null,
   period: range(locale, latest.period.start, latest.period.end) } : null;
   return <div className="app-rise">
-    <HomeHero order={order} w={{ hello: t("hello", { name: first }),
-      title: t("title"), lead: a("heroLead"), orderTitle: a("orderTitle"),
-      stages, open: ao("openJob"), emptyTitle: a("noOrderTitle"),
-      emptyLead: a("noOrderLead"), emptyAction: tOrders("seePlan") }} />
-    <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
-      owed={owed} one={one} client={seat.client} step={step}
-      waitingUs={waitingUs} />
+    {unread ? <><h1 className="app-t-h1">{t("title")}</h1>
+      <OrdersUnread again="/client" /></>
+      : <HomeHero order={order} w={{ hello: t("hello", { name: first }),
+        title: t("title"), lead: a("heroLead"),
+        orderTitle: a("orderTitle"), stages, open: ao("openJob"),
+        emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
+        emptyAction: tOrders("seePlan") }} />}
+    {unread && waiting === 0 && !docs ? null
+      : <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
+        owed={owed} one={one} client={seat.client} step={step}
+        steps={steps.length} closed={closed} waitingUs={waitingUs} />}
     <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
     <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
         tone={onTiles > 0 ? "alert" : "quiet"}
-        badge={<Badge tone={onTiles > 0 ? "warn" : "neutral"}
-          className="figure">{n(onTiles)}</Badge>} />
+        {...(unread ? {} : { badge: <Badge
+          tone={onTiles > 0 ? "warn" : "neutral"}
+          className="figure">{n(onTiles)}</Badge> })} />
       <Tile href="/client/chat" Icon={CircleHelp}
         title={t("questions")} tone={open > 0 ? "alert" : "quiet"}
         badge={<Badge tone={open > 0 ? "warn" : "neutral"}

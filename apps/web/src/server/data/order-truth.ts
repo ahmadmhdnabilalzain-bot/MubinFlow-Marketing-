@@ -35,6 +35,23 @@ export async function payableNow(client: string, order: string,
   return (await w.flow.payState(client, order)).ok;
 }
 
+/** Why the checkout refuses a payment now, and where the client mends
+ * it; nothing when it would take one. */
+export async function payNeed(seat: Seat, client: string,
+  order: string): Promise<{ code: string; href: string | null } |
+  undefined> {
+  const w = await signupWorld();
+  const r = await w.flow.payState(client, order);
+  if (r.ok) return undefined;
+  if (r.code !== "brief-not-confirmed") {
+    return { code: r.code, href: null };
+  }
+  const brief = await briefOf(seat, client);
+  return { code: r.code,
+    href: brief.ok && brief.value.state === "ready" ? "/client/brief"
+      : chatOf("website") };
+}
+
 async function adsFacts(client: string, order: string) {
   const s = (await (await node()).adsRaw(client, order)).state;
   const plan = (s as { plan?: { id: string } } | undefined)?.plan?.id;
@@ -71,7 +88,7 @@ async function factsOf(seat: Seat, client: string, t: ClientTimeline,
 async function truthOfOne(seat: Seat, client: string, id: string,
   state: string, t: ClientTimeline | undefined): Promise<OrderTruth> {
   const payable = await payableNow(client, id, state);
-  if (!t || t.ended) {
+  if (!t || t.ended || state === "refunded") {
     return { ended: t?.ended, payable, step: null,
       ...(t ? { timeline: t } : {}) };
   }
