@@ -4,7 +4,8 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { kit } from "../../../server/host";
-import { clientOnly, say, sendTo } from "../../../server/uploads";
+import { clientOnly, giveTo, say, sendTo }
+  from "../../../server/uploads";
 
 export async function POST(req: NextRequest) {
   const who = await clientOnly();
@@ -18,6 +19,7 @@ export async function POST(req: NextRequest) {
     purpose: b.purpose === "model" ? "model" : "media", name: b.name,
     size: b.size, ttlSeconds: 900 });
   if (!a.ok) return say(422, a.message);
+  giveTo(a.url, who.client, a.expiresAt);
   return NextResponse.json({ ok: true, upload: a.upload, method: a.method,
     url: sendTo(a.url), headers: a.headers, expiresAt: a.expiresAt },
   { headers: { "cache-control": "no-store" } });

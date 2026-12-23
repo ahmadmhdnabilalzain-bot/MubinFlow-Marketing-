@@ -26,6 +26,25 @@ export async function clientOnly(): Promise<
   return { client: seat.client };
 }
 
+type Given = Map<string, { client: string; until: number }>;
+const slot = globalThis as unknown as { __mubinUploads?: Given };
+const given = () => slot.__mubinUploads ??= new Map();
+
+/** Remembers whom an address of this server's own sink was given to. */
+export function giveTo(url: string, client: string, expiresAt: string) {
+  if (!url.startsWith(SINK)) return;
+  const now = Date.now();
+  for (const [token, g] of given()) {
+    if (g.until < now) given().delete(token);
+  }
+  // kept past the store's own expiry, which is the one that refuses
+  given().set(url.slice(SINK.length), { client,
+    until: Math.max(now, Date.parse(expiresAt)) + 3_600_000 });
+}
+
+export const givenTo = (token: string, client: string) =>
+  given().get(token)?.client === client;
+
 /** The address the browser sends to: a signed address of the store is
  * kept as it is; the server's own sink is answered by this server. */
 export function sendTo(url: string): string {
