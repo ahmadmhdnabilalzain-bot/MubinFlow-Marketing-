@@ -79,13 +79,16 @@ async function findPod(s: PodSpec): Promise<Made | null> {
   }
 }
 
+/** A pod may be running that was not ended or could not be seen. */
+export class PodMayRun extends Error {}
+
 /** Looks for a pod a start may have left, before any other start. */
 async function lookFirst(s: PodSpec, why: string): Promise<Made | null> {
   await (s.sleep ?? pause)(3000);
   try {
     return await findPod(s);
   } catch (e) {
-    throw new Error(`start pod: ${why}; a pod named ${s.name} may be `
+    throw new PodMayRun(`start pod: ${why}; a pod named ${s.name} may be `
       + `running and could not be looked for (${(e as Error).message}): `
       + "check RunPod before starting it again");
   }
