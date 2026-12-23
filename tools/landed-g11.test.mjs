@@ -3,8 +3,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { runScriptTests } from './lib/script-test.mjs';
 
 const read = (p) => readFileSync(p, "utf8");
 const flat = (s) => s.replace(/\s+/g, " ");
@@ -94,8 +94,7 @@ test("4 the script runs and its test passes", () => {
   const tt = read(join(d, "check-culture-claims.test.mjs"));
   assert.ok((tt.match(/^test\(/gm) || []).length >= 2);
   assert.ok(/edge/.test(tt));
-  execFileSync("node", ["--test", join(d, "check-culture-claims.test.mjs")],
-    { stdio: "pipe" });
+  runScriptTests(join(d, "check-culture-claims.test.mjs"));
 });
 
 test("5 at least 30 questions: a third expert, 6 selection", () => {

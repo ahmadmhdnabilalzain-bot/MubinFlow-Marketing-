@@ -17,8 +17,10 @@ const gone = [
 ];
 
 test('foreign figures removed by the M16 sweep stay out', () => {
+  // a phrase may be wrapped differently when it comes back
+  const flat = (s) => s.replace(/\s+/g, ' ');
   for (const [f, s] of gone) {
-    assert.ok(!read(f).includes(s), `${f} still has: ${s}`);
+    assert.ok(!flat(read(f)).includes(flat(s)), `${f} still has: ${s}`);
   }
 });
 
