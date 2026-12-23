@@ -184,3 +184,16 @@ bbf850dd2135 tools/social-film-board.mjs
 48d95edb9cdb tools/social-film-live.mjs
 1b6e7b38ec7a tools/social-film-script.test.mjs
 c0999197993a tools/social-film.test.mjs
+5859a88930cf tools/social-genfilm-assemble.test.mjs
+68e3b7eeb4f8 tools/social-genfilm-craft.test.mjs
+f6d98de28482 tools/social-genfilm-extend.test.mjs
+b59c712d21de tools/social-genfilm-finish.test.mjs
+bfd3c2c01ea9 tools/social-genfilm-long.test.mjs
+a4783f38a971 tools/social-genfilm-look.test.mjs
+64255b6baf61 tools/social-genfilm-people.test.mjs
+592dd3b72e82 tools/social-genfilm-portrait.test.mjs
+53c5906f74b3 tools/social-genfilm-reach.test.mjs
+05f2a30f10d4 tools/social-genfilm-record.test.mjs
+6024794e7dfa tools/social-genfilm-refs.test.mjs
+ae28e4f59c6f tools/social-genfilm-refused.test.mjs
+15cd93286df1 tools/social-genfilm-takes.test.mjs
