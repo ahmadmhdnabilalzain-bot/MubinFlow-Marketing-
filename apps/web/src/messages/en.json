@@ -1443,7 +1443,7 @@
       "unknown-proof": "No such proof.",
       "bad-tier": "That tier cannot be ordered.",
       "already-paid": "This package is paid.",
-      "order-replaced": "You changed the dates. The earlier payment page is closed: pay for this order.",
+      "order-replaced": "Dates changed: old page closed. Pay this order.",
       "other": "Something did not work. Please try again.",
       "mobile-required": "Please give your mobile number.",
       "bad-mobile": "Please give a UAE mobile number, such as 050 123 4567.",

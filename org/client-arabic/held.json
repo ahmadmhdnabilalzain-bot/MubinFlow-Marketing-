@@ -10,8 +10,8 @@
  "lines": {
   "signup-error": {
    "order-replaced": [
-    "You changed the dates. The earlier payment pa",
-    "ge is closed: pay for this order."
+    "Dates changed: old page closed. Pay this o",
+    "rder."
    ]
   },
   "profile": {

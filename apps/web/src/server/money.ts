@@ -53,7 +53,8 @@ Promise<{ orders: OrderView[]; invoices: InvoiceView[] }> {
   const [orders, invoices] = await Promise.all([book.orders(client),
     book.invoices(client)]);
   return {
-    orders: orders.filter((o) => !o.replacedBy).map((o) => ({ id: o.id, period: o.period, tier: o.tier,
+    orders: orders.filter((o) => !o.replacedBy).map((o) => ({ id: o.id,
+      period: o.period, tier: o.tier,
       ...(o.service ? { service: o.service } : {}), state: o.state,
       netFils: o.netFils,
       grossFils: o.grossFils, creditFils: o.creditFils,

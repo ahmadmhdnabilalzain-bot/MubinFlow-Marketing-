@@ -22,13 +22,17 @@ const studyOrder = (state: "paid" | "awaiting-payment") => ({
   period: { start: "2026-12-06", end: "2026-12-06", days: 1 },
   lines: [{ kind: "study", quantity: 1, description: "Study",
     unitFils: 100, netFils: 100 }], netFils: 100, grossFils: 100,
-  creditFils: 0, state, notices: [], createdAt: "2026-12-06T08:00:00.000Z" });
+  creditFils: 0, state, notices: [],
+  createdAt: "2026-12-06T08:00:00.000Z" });
 
 async function order(r: Awaited<ReturnType<typeof m2aRig>>,
   o: Record<string, unknown>) {
   const w = await r.ports.store.create(CLIENT, "signup-order", o as never);
   if (!w.ok) throw new Error(w.message);
 }
+
+const STUDY =
+  /client-brief|research|competitor|assessment|recommendation|win-|cost-/;
 
 describe("no agent step runs for an unpaid period", () => {
   it("holds plans and reports, but not the free study", async () => {
@@ -37,8 +41,7 @@ describe("no agent step runs for an unpaid period", () => {
     expect(w.ok).toBe(true);
     if (!w.ok) return;
     for (const x of w.walk.ran) {
-      expect(x.artifact).toMatch(
-        /client-brief|research|competitor|assessment|recommendation|win-|cost-/);
+      expect(x.artifact).toMatch(STUDY);
     }
     expect(w.walk.stopped.some((s) => /payment/.test(s.why))
       || w.walk.ran.length > 0).toBe(true);

@@ -7,7 +7,8 @@ import {
   marketingPlanInForce, maySpend, type PeriodPayment, type SpendVerdict,
 } from "@payroll/engine/marketing";
 import {
-  MarketingCharge, MarketingPlanApproval, marketingPeriodKey, type MarketingPlanPeriod,
+  MarketingCharge, MarketingPlanApproval, marketingPeriodKey,
+  type MarketingPlanPeriod,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingKeyedId } from "./common";
