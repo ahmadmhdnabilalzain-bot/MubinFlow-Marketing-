@@ -8,7 +8,8 @@ import { at, C, ORDER, own, rig, START, type Rig } from "./ads-kit";
 import type { AdsPlan } from "../src/ads-ports";
 
 export const aed = (amount: string) => ({ amount, currency: "AED" });
-export const shop = (id: string, o: Partial<ShopProduct> = {}): ShopProduct => ({
+export const shop = (id: string,
+  o: Partial<ShopProduct> = {}): ShopProduct => ({
   id, handle: `item-${id}`, title: `Item ${id}`, available: true,
   image: { url: `https://shop.example/${id}.jpg` }, from: aed("25.00"),
   ...o });
