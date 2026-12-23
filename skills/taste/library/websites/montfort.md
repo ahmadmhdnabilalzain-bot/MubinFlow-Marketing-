@@ -8,8 +8,10 @@
   crediting that studio (May 2025, honours); the page was not opened.
 - Seen: 2026-12-23, live, desktop recorded at 2560 x 1440, 60 frames a
   second (the page is drawn about 1.33 x its own size). Main walk 303 s:
-  every sheet read. Menu and Trading page 62 s: every sheet read.
-- Status: not ready for the second look (see the list at the end).
+  every sheet read. Menu and Trading page 62 s: every sheet read. Phone
+  (520 x 1126) 93 s: every sheet read. A second desktop visit of 754 s:
+  every page of it, one picture a second, the moments timed below closer.
+- Status: second look under way; open points listed at the end.
 - Store: montfort/ (desktop-walk.mp4, desktop-menu-trading.mp4, frames in
   *-study-j-montfort-frames.tar with its list *-montfort-frames.md)
 
@@ -21,9 +23,13 @@ over header and wordmark (6.6 to 49 s) is the recorder's, not the site's.
 One long home page and a page per division (Trading, Capital, Maritime, Fort
 Energy) from the header or menu. Footer and menu also list Contact, ESG,
 Privacy Policy, Terms of Use; the header has a News button. Visited: home top
-to foot and back, menu, Trading page (first three screens), a bad address
-(283 s): a plain white page with the server's own small serif "not found"
-line; there is no designed not-found page.
+to foot and back, menu, Trading page (first screens to its wire barrels),
+Capital, Maritime and Fort Energy (each to its footer), Contact (from the
+footer link), and a bad address (283 s): a plain white page with the
+server's own small serif "not found" line, so no designed not-found page.
+Contact is a solid blue page (#2c638b): three office photographs, the three
+addresses with phone and mail, a media address, a helpline and compliance
+lines. No form anywhere.
 
 ## 2. Arrival
 
@@ -98,6 +104,22 @@ mark, rights line.
 Return (251.5 to 261 s; 8.5 s of scroll): every chapter plays back in
 reverse at speed (forest, orbit, sea and ship, cloud, peaks); the logo fades
 back in at 259.6 s; the header bar fades out at the top (260.6 to 260.9 s).
+
+Division pages (second visit, seconds on that recording). Each opens on its
+own mountain or place under its own light, with a crest and the name:
+- Capital: a green mountain over a still lake, warm sun haze. Scrolling
+  dives to the lake, then lands on a macro of grass and flowers that stays
+  behind the text to the footer.
+- Maritime: a rock island with surf and reflections under overcast. The
+  camera tips into the water; dark blue sea seen from above, then a red
+  tanker with its wake crosses diagonally behind three service blocks and a
+  long statement on shipping emissions.
+- Fort Energy: night; a peak drawn as streaks of blue light with rising
+  sparks over a black plain. Scrolling gives blue hologram tanks, a
+  refinery and ships over a grid floor, four advantage blocks and a link to
+  the division's own domain.
+Every division footer is the same white sheet; scrolling up brings the white
+header bar and reverses the camera.
 
 Trading page (menu recording): a second mountain at night, sun only on the
 ridge, a faint vertical aurora (page-trading-hero.jpg). Scrolling fades the
@@ -180,10 +202,20 @@ and dark switch.
   30.2 s).
 - Header hidden while scrolling down. On the first scroll up a white rounded
   bar holding it fades in within 0.3 s (251.45 to 251.75 s).
+- Hovering a division name previews it before any click (desktop): the home
+  logo fades out (0.3 s), the name slides sideways in very wide letters with
+  its neighbours either side, and in about 1.4 s the mountain turns grey,
+  thin vertical streaks of light fall through the cloud. Leaving reverses it
+  in about 2 s. Clicking floods the preview with the division's colours in
+  about 1.5 s. This is the site's signature answer to the visitor.
 - No language switch seen.
 
 ## 10. Page changes
 
+From a division name: see section 9 (the preview is the transition, no white
+screen). From the menu or a footer link: a white curtain. Footer to Contact
+(second visit, 717 s): the page washes to white in 0.5 s, then the blue
+page fades up in 0.3 s.
 Home to Trading (menu 31.0 s): fade to white in 0.3 s; white held 0.5 s; the
 mountain fades up through a grey veil (31.8 to 32.3 s); the title types in
 (32.2 to 33.0 s). About 2 s from click to words. Only the header carries over.
@@ -192,12 +224,12 @@ mountain fades up through a grey veil (31.8 to 32.3 s); the title types in
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Nav item | pale small caps | underline slides to it | page change |
+| Nav item | pale small caps | underline slides, mountain preview | page |
 | Text button | caps, white disc, line | not filmed | not filmed |
 | Round plus | thin circle | not filmed | not filmed |
 | Tabs (ESG) | first underlined | not filmed | not filmed |
 | Menu | word, two dots | not filmed | overlay, 1.1 s |
-| Sound | circle, flat line | a wave runs in it when on | not filmed |
+| Sound | ring, flat line | ring pulls on, hand | wave runs: on |
 
 Cursor: system arrow until about 31 s after the start, then a thin ring round
 it that trails by about 0.3 s when the pointer moves and settles on it at
@@ -206,9 +238,9 @@ rest. Over the peaks the ring shows two dots and the pointer a grab hand.
 ## 12. Play
 
 Press and drag on the hero was tried once (273 to 275 s): the ring stayed on
-the grab hand and the view did not visibly turn. The sound began at 273.8 s,
-so the gesture probably unlocked audio (inferred). Three tabs and a three-dot
-photograph carousel exist; not clicked.
+the grab hand and the view did not visibly turn. Hovering the division names
+is the real play (section 9). Three tabs (environmental, social, governance)
+and a three-dot photograph carousel exist; not yet clicked.
 
 ## 13. Pictures and film
 
@@ -219,10 +251,12 @@ in white. No film clip seen beyond the possible forest loop.
 
 ## 14. Sound
 
-Silent on arrival (walk 0 to 273.8 s). Then a continuous low bed with regular
-overtones, loudest under 1 kHz; it stops at 281.8 s. In the menu recording it
-runs 11.5 to 18.1 s and from 29.5 s. Measured on the track, peak -12 dB, not
-heard by a person.
+Silent on arrival (walk 0 to 273.8 s). Sound is a switch, the round button
+bottom right: on the second visit it turns on after the press (heard on the
+track from 52.3 s, wave in the button), off again at about 545 s (flat line)
+and back on at 554.6 s. A continuous low bed with regular overtones, loudest
+under 1 kHz, peak -12 dB; measured on the track, not heard by a person. The
+phone recording is silent throughout (never switched on).
 
 ## 15. Words
 
@@ -237,16 +271,26 @@ slogan on the first screen, no hard sell.
 Nothing is sold online. Proof: offices on a globe, the ship as the business,
 compliance text naming the authorities they follow, partner logos. Contact:
 footer offices with phone and mail (a full scroll away) or the menu's Contact
-link (two clicks). No form seen.
+link (two clicks), which leads to the blue Contact page: addresses, phone,
+mail, a helpline and no form, so a visitor writes from their own mail.
 
 ## 17. Phone
 
-Not seen: the phone recording was lost. No tablet look.
+The same 3D world, recomposed for portrait (not a still): peak fills the top,
+crest and name centred, "SWIPE DOWN" below. Header holds only the home name,
+News and Menu; the division names, rail and hand cursor are gone, and so is
+the hover preview. Headlines fill the width; division blocks stack on the
+left over the ship; the globe fills the screen and turns under the thumb;
+forest text goes to one column; photographs become a one-card swipe row;
+partner logos 2 x 2; footer offices stack and drop the link list. Thin grey
+headings on the dark foliage are hard to read. Not tried: the phone menu, any
+tap, the ESG tabs. No tablet look.
 
 ## 18. Speed
 
-Blank 3.7 s, picture 5.7 s on an RTX 4090 and data-centre line. Frames a
-second and weight: not measured.
+Blank from 2.0 s, header 3.9 s, picture 5.7 s (3.7 s from blank page) on an
+RTX 4090 and data-centre line. Menu fully open 1.1 s after the press. Frames
+a second and weight: not measured yet.
 
 ## 19. The owner's words
 
@@ -290,10 +334,8 @@ A cheaper version: a stock mountain photo, gradient cards, four icons.
 
 ## Only a visit can answer
 
-1. The phone walk (the recording was lost) and a tablet look.
-2. Capital, Maritime, Fort Energy, News, Contact, ESG, Privacy and Terms; the
-   rest of the Trading page to its foot.
+1. Phone menu and taps; a tablet look.
+2. News, ESG, Privacy and Terms pages; the Trading page to its foot.
 3. Hover and press of: text buttons, round plus, ESG tabs, carousel dots,
-   News, Menu, sound, up arrow, footer links, menu items; the contact step.
-4. Whether drag on the hero turns the view; what switches sound on.
-5. Frames a second at rest and in the heaviest chapter; weight.
+   News, up arrow, footer links.
+4. Frames a second at rest and in the heaviest chapter; weight.
