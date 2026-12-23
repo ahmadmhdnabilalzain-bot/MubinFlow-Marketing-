@@ -10,7 +10,8 @@ export const KIT = `#define T u_a
 #define B u_c[2]
 #define C u_c[3]
 #define LP (u_a/TAU)
-#define PX (2./u_res.y)
+float zm=1.;
+#define PX (2.*zm/u_res.y)
 float sat(float x){return clamp(x,0.,1.);}
 float ink(float d){return 1.-smoothstep(-PX,PX,d);}
 float soft(float d,float w){return 1.-smoothstep(-w,w,d);}
@@ -33,8 +34,24 @@ float s=pow(max(dot(n,h),0.),60.),f=pow(1.-z,3.);
 return base*(.18+.82*d)+key*(s*.9+f*.35);}
 `;
 
-const WRAP = `
-vec3 shade(vec2 p){if(S(12)>.5)p.x=-p.x;vec3 c=look(p);
+// The half-width (in picture units) a single scene needs. On a narrower
+// box, a phone above all, it is drawn smaller so that none of it is cut.
+export const FIT: Readonly<Record<string, number>> = {
+  "arch-threshold": 0.66, "lighthouse-sweep": 0.62, "prism-split": 0.75,
+  "candle-plaster": 0.56, "crystal-facet": 0.9, "lens-stack": 0.9,
+  "liquid-torus": 0.82, "steam-cup": 0.56, "swirl-pour": 0.95,
+  "point-globe": 1.0, "spice-mounds": 1.2, "iron-field": 0.75,
+  "knot-points": 0.8, "still-life": 1.15, "softbox-cylinder": 0.9,
+  "ribbon-torus": 0.98, "sun-arcs": 1.1, "flacon-turn": 0.55,
+  "water-glass": 0.55, "magnifier": 1.15, "pleat-fan": 1.3,
+  "drop-crown": 0.72, "slab-orbit": 0.74, "pillar-orbit": 1.0,
+  "pollen-macro": 1.0, "helix-points": 0.56,
+};
+
+// The 1e-5 keeps x off -0, where atan draws a one-pixel seam.
+const wrap = (fit: number) => `
+vec3 shade(vec2 p){if(S(12)>.5)p.x=-p.x;p.x+=1e-5;
+zm=max(1.,${fit.toFixed(2)}*u_res.y/u_res.x);vec3 c=look(p*zm);
 return c+(hs(gl_FragCoord.xy+7.)-.5)/160.;}`;
 
 export type Family = "light" | "glass" | "fabric" | "water"
@@ -67,4 +84,4 @@ export const techniqueOf = (o: OwnLook): MarketingTechnique => piece({
   labels: o.sliders.map((s) => s[0]), colours: o.colours,
   colourLabels: o.colourLabels, backdrop: 0,
   fallback: o.sliders.map((s) => s[3]), stillAt: o.stillAt ?? 2,
-  body: `${KIT}${o.body}${WRAP}` });
+  body: `${KIT}${o.body}${wrap(FIT[o.id] ?? 0)}` });

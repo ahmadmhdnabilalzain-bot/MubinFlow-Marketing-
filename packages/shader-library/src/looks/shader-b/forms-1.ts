@@ -47,25 +47,26 @@ float tx=1./max(abs(rd.x),1e-3),ty=rd.y<0.?.8/-rd.y:1.25/max(rd.y,1e-3);
 float t=min(tx,ty);vec3 q=rd*t;
 float L=S(0);float walk=LP*L*floor(1.+S(1)*3.)*step(.001,S(1));
 float z=q.z+walk;float cell=fract(z/L)-.5;
+float zl=(cell+.5)*L;float tn=max(2.,2.*floor(L*1.25))/L;
 vec3 c;float side=sign(q.x)*S(2);
 if(tx<ty){float x=cell*L;float y=q.y;
 float arch=y<.25?abs(x)-L*.34:length(vec2(x,y-.25))-L*.34;
 arch=max(arch,-y-.55);
 float lit=sat(.55+side*.45);
-c=mix(A,C,lit*.55)*(.8+.25*fbm(vec2(z*5.,y*7.)));
+c=mix(A,C,lit*.55)*(.8+.25*fbm(vec2(zl*5.,y*7.)));
 c*=.6+.4*lit;
 float reveal=soft(abs(arch-.04)-.04,.01);
 c=mix(c,B*(.45+.55*lit),reveal);
 vec3 out1=side>0.?mix(B,C,sat(y*1.6)):C*.28+A*.4;
 c=mix(c,out1,1.-smoothstep(-.008,.008,arch));}
-else if(rd.y<0.){vec2 tile=vec2(q.x*2.5,z*2.5);
+else if(rd.y<0.){vec2 tile=vec2(q.x*2.5,z*tn);
 float chk=mod(floor(tile.x)+floor(tile.y),2.);
-c=mix(C,B,.18+chk*.22)*(.85+.2*fbm(tile*3.));
+c=mix(C,B,.18+chk*.22)*(.85+.2*fbm(vec2(q.x*7.5,zl*7.)));
 float x=q.x*sign(S(2)+1e-3);
 float patch1=soft(abs(cell*L-(.9-x)*.35)-L*.26,.05)*sat((x+.7)*1.4);
 c=mix(c,B*(.9+.1*chk),patch1*sat(abs(S(2))*1.3));}
 else{float rib=soft(abs(cell)-.44,.02);
-c=mix(A,C,.2+.15*fbm(vec2(q.x*4.,z*4.)));
+c=mix(A,C,.2+.15*fbm(vec2(q.x*4.,zl*4.)));
 c=mix(C*.75,c,rib);}
 float fog=1.-exp(-max(q.z-2.,0.)*.16);
 return mix(c,B*.85,fog);}` }),

@@ -11,7 +11,11 @@ const SOURCES = [{ kind: 'ui-elements',
   field: 'styleFamily' },
 { kind: 'look',
   file: '../../packages/shader-library/src/look-catalogue.ts',
-  families: 'lookFamilies', pick: 'pickLooks', field: 'lookFamily' }];
+  families: 'lookFamilies', pick: 'pickLooks', field: 'lookFamily' },
+{ kind: 'backdrop',
+  file: '../../packages/shader-library/src/looks/shader-b/catalogue.ts',
+  families: 'backdropFamilies', pick: 'pickBackdrops',
+  field: 'backdropFamily' }];
 
 /** Register every listed catalogue once; returns the picker module. */
 export async function loadPicker() {

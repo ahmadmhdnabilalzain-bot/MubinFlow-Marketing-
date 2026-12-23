@@ -139,7 +139,7 @@ own({ id: "ribbon-torus", family: "light", name: "Lit ribbon",
 q.yz=rot(.95)*q.yz;q.xy=rot(sin(T)*S(2)*.4)*q.xy;
 float a=atan(q.y,q.x);
 vec2 v=vec2(length(q.xy)-.78,q.z);
-v=rot(a*floor(S(0))*.5+T*S(2))*v;
+v=rot(a*floor(S(0))*.5+T*floor(S(2)*2.+.5))*v;
 v=abs(v)-vec2(S(1),.035);
 return (length(max(v,0.))+min(max(v.x,v.y),0.)-.015)*.7;}
 vec3 look(vec2 p){

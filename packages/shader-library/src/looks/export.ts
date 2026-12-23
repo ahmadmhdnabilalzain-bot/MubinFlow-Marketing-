@@ -4,6 +4,7 @@
 // Shows the still first; draws live only with WebGL2, no reduced-motion
 // request and no low-power hint; pauses when hidden or off screen;
 // cleans up.
+import { PAUSE_JS, PAUSE_TS } from "./pause";
 import { LOOK_VERTEX, LOOP_SECONDS, marketingLookFragment } from "./glsl";
 import { marketingLookSchema, marketingLookNormalise,
   type MarketingLookSettings } from "./schema";
@@ -18,7 +19,8 @@ export type MarketingLookExported = { format: MarketingLookFormat;
 const pascal = (s: string): string => s.split(/[^a-z0-9]+/i)
   .map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("");
 
-const MOUNT = `function mfLook(box, cfg) {
+const MOUNT = `${PAUSE_JS}
+function mfLook(box, cfg) {
   if (typeof IntersectionObserver !== "function") return () => {};
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator, con = nav.connection || {};
@@ -67,8 +69,11 @@ const MOUNT = `function mfLook(box, cfg) {
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
-  const tick = (now) => { if (vis && seen) draw(now / 1000);
-    raf = requestAnimationFrame(tick); };
+  let held = false, clock = 0, last = 0;
+  const tick = (now) => { if (vis && seen && !held) {
+      clock += last ? Math.min(now - last, 100) : 0; draw(clock / 1000); }
+    last = now; raf = requestAnimationFrame(tick); };
+  const btn = mfPause(box, (h) => { held = h; });
   const mv = (e) => { const r = box.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width;
     my = 1 - (e.clientY - r.top) / r.height; };
@@ -80,17 +85,18 @@ const MOUNT = `function mfLook(box, cfg) {
   document.addEventListener("visibilitychange", vc);
   const q = matchMedia("(prefers-reduced-motion: reduce)");
   const calm = () => { if (!q.matches) return;
-    cancelAnimationFrame(raf); draw(cfg.still); };
+    cancelAnimationFrame(raf); btn.remove(); draw(cfg.still); };
   q.addEventListener?.("change", calm);
   raf = requestAnimationFrame(tick);
-  return () => { free(); io.disconnect();
+  return () => { free(); io.disconnect(); btn.remove();
     q.removeEventListener?.("change", calm);
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;
 
 
-const MOUNT_TS = `type MfCfg = { vs: string; fs: string; s: number[];
+const MOUNT_TS = `${PAUSE_TS}
+type MfCfg = { vs: string; fs: string; s: number[];
   c: number[]; b: number[]; n: number; g: number; e: number;
   speed: number; loop: number; still: number; maxDpr: number };
 type MfNav = Navigator & { deviceMemory?: number;
@@ -147,8 +153,11 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
-  const tick = (now: number) => { if (vis && seen) draw(now / 1000);
-    raf = requestAnimationFrame(tick); };
+  let held = false, clock = 0, last = 0;
+  const tick = (now: number) => { if (vis && seen && !held) {
+      clock += last ? Math.min(now - last, 100) : 0; draw(clock / 1000); }
+    last = now; raf = requestAnimationFrame(tick); };
+  const btn = mfPause(box, (h) => { held = h; });
   const mv = (e: PointerEvent) => { const r = box.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width;
     my = 1 - (e.clientY - r.top) / r.height; };
@@ -160,10 +169,10 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   document.addEventListener("visibilitychange", vc);
   const q = matchMedia("(prefers-reduced-motion: reduce)");
   const calm = () => { if (!q.matches) return;
-    cancelAnimationFrame(raf); draw(cfg.still); };
+    cancelAnimationFrame(raf); btn.remove(); draw(cfg.still); };
   q.addEventListener?.("change", calm);
   raf = requestAnimationFrame(tick);
-  return () => { free(); io.disconnect();
+  return () => { free(); io.disconnect(); btn.remove();
     q.removeEventListener?.("change", calm);
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };

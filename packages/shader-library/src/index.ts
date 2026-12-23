@@ -27,3 +27,5 @@ export { createPointerFeed, POINTER_MODES, HOLD_TOUCH_MS }
   from "./pointer";
 export type { PointerFeed, PointerMode, PointerSample } from "./pointer";
 export { marketingPointerPoint } from "./render";
+export { BACKDROP_CATALOGUE, backdropFamilies, pickBackdrops,
+  type BackdropEntry } from "./looks/shader-b/catalogue";

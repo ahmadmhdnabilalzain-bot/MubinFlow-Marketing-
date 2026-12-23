@@ -2,23 +2,28 @@
 import type { MarketingLookRow, MarketingTechnique } from "../types";
 import { techniqueOf, type OwnLook } from "./kit";
 import { FABRIC_1 } from "./fabric-1";
+import { FABRIC_3 } from "./fabric-3";
 import { FABRIC_2 } from "./fabric-2";
 import { FORMS_1 } from "./forms-1";
 import { GLASS_1 } from "./glass-1";
+import { GLASS_3 } from "./glass-3";
 import { GLASS_2 } from "./glass-2";
 import { LIGHT_1 } from "./light-1";
+import { LIGHT_3 } from "./light-3";
 import { LIGHT_2 } from "./light-2";
 import { PARTICLES_1 } from "./particles-1";
+import { PARTICLES_3 } from "./particles-3";
 import { PARTICLES_2 } from "./particles-2";
 import { WATER_1 } from "./water-1";
+import { WATER_3 } from "./water-3";
 import { WATER_2 } from "./water-2";
+import { WATER_4 } from "./water-4";
 
-export const SHADER_B: readonly OwnLook[] = [...LIGHT_1,
-  ...GLASS_1, ...FABRIC_1, ...WATER_1,
-  ...PARTICLES_1, ...LIGHT_2,
-  ...GLASS_2, ...FABRIC_2,
-  ...WATER_2,
-  ...PARTICLES_2, ...FORMS_1];
+export const SHADER_B: readonly OwnLook[] = [
+  ...LIGHT_1, ...LIGHT_3, ...GLASS_1, ...GLASS_3, ...FABRIC_1, ...FABRIC_3,
+  ...WATER_1, ...WATER_3, ...PARTICLES_1, ...PARTICLES_3, ...LIGHT_2,
+  ...GLASS_2, ...FABRIC_2, ...WATER_2, ...WATER_4, ...PARTICLES_2,
+  ...FORMS_1];
 
 export const SHADER_B_TECHNIQUES: readonly MarketingTechnique[] =
   SHADER_B.map(techniqueOf);

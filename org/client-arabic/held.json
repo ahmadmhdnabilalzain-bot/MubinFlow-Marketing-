@@ -1317,6 +1317,14 @@
    "failed": [
     "Your confirmation was not kept. Try again."
    ]
+  },
+  "shader-look": {
+   "pause": [
+    "Pause motion"
+   ],
+   "play": [
+    "Play motion"
+   ]
   }
  }
 }

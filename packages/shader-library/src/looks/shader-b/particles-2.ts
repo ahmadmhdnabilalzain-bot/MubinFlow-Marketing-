@@ -3,7 +3,7 @@ import { own, type OwnLook } from "./kit";
 
 export const PARTICLES_2: OwnLook[] = [
 own({ id: "hourglass-sand", family: "particles", name: "Sand timer",
-  about: "Sand running through an hourglass, the pile slowly rising.",
+  about: "Sand streaming steadily through a wooden hourglass.",
   use: "Limited offers, booking slots and time-keeping services.",
   avoid: "Where no time limit truly applies.",
   col: "#171a22 #e3b56a #cfe0ea #7a4e2c",
@@ -17,7 +17,7 @@ float W=(.025+.4*S(1)*smoothstep(0.,.55,ay)*(1.-smoothstep(.55,.82,ay)
 float inG=step(abs(p.x),W)*step(ay,.76);
 float g=150./S(0);vec2 cell=floor(p*g);float n=hs(cell);
 vec3 sand=A*(.68+.55*n);
-float t=LP;
+float t=.45;
 float top=.5-t*.34-.07*exp(-abs(p.x)*9.);
 float upper=step(.0,y)*step(y,top);
 float pile=-.76+.14+t*.34-abs(p.x)*.62;
@@ -96,12 +96,12 @@ vec3 c=BG*(1.+.45*exp(-dot(p-vec2(0,.6),p-vec2(0,.6))*.6));
 for(int k=0;k<3;k++){float f=float(k);
 float sc=(8.5-f*2.2)/S(2);
 vec2 g=p*sc+f*7.3;g.y+=LP*8.*(1.+f*.0);
-g.x+=sin(g.y*.45+f)*.5+sin(T+f)*.2;
+g.x+=sin(g.y*TAU/8.+f)*.5+sin(T+f)*.2;
 vec2 i=floor(g),q=fract(g)-.5;i.y=mod(i.y,8.);
 if(hs(i+f*11.)>S(0))continue;
 vec2 h=h2(i+f);q-=(h-.5)*.4;
 float kind=hs(i+9.);
-q=rot(h.x*6.3+T*(h.y<.5?1.:-1.)*S(1))*q;
+q=rot(h.x*6.3+T*(h.y<.5?1.:-1.)*floor(S(1)+.5))*q;
 float flip=cos(T*(2.+floor(h.y*3.))+h.x*20.);
 q.y/=max(abs(mix(1.,flip,S(1))),.1);
 float d=kind<.3?length(q)-.16:box(q,kind<.65?vec2(.24,.09):

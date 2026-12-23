@@ -203,6 +203,8 @@
   "search.title.store-no-product-schema",
   "search.title.store-offer-incomplete",
   "search.title.store-price-mismatch",
+  "shader-look.pause",
+  "shader-look.play",
   "site-forms.card",
   "site-forms.digest",
   "site-frame.faq",

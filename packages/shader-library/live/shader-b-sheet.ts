@@ -3,13 +3,15 @@
 // [--mirrored] [--out dir] [--wide]
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { shaderBRows } from "../src/looks/shader-b";
 import { openLooks } from "./looks-bundle";
 
 const args = process.argv.slice(2);
 const flag = (n: string) => args.includes(n);
 const at = args.indexOf("--out");
-const out = at >= 0 ? args[at + 1]! : path.resolve(__dirname,
+const here = path.dirname(fileURLToPath(import.meta.url));
+const out = at >= 0 ? args[at + 1]! : path.resolve(here,
   "../../../lab/w-library-parity/shader-b");
 const [from = 0, to = 999] = args.filter((a) => /^\d+$/.test(a))
   .map(Number);
