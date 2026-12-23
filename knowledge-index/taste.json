@@ -2842,6 +2842,16 @@
    [62,2,"Suits and does not suit"]
   ]},
   {"file":
+   "anduril.md",
+   "hash":"5e06ddf278",
+   "tags":[
+   "anduril","lattice","second","seen","film","list","look","opened"
+  ],"sections":[
+   [1,1,"Anduril"],
+   [10,2,"What was seen"],
+   [19,2,"Where this stands"]
+  ]},
+  {"file":
    "arcord.md",
    "hash":"73307342ac",
    "tags":[
@@ -2994,6 +3004,16 @@
    [54,2,"What a weak version does instead"],
    [59,2,"Lessons for our agent"],
    [69,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "general-fusion.md",
+   "hash":"df69e59559",
+   "tags":[
+   "second","look","opened","page","plasma","seen","sheets","stored"
+  ],"sections":[
+   [1,1,"General Fusion"],
+   [10,2,"What was seen"],
+   [17,2,"Where this stands"]
   ]},
   {"file":
    "gulf-aldar.md",
@@ -3163,6 +3183,16 @@
    [66,2,"Suits and does not suit"]
   ]},
   {"file":
+   "hanwha-ocean.md",
+   "hash":"03e1e36f5e",
+   "tags":[
+   "opens","page","fpso","orange","second","seen","sheet","vessel"
+  ],"sections":[
+   [1,1,"Hanwha Ocean"],
+   [13,2,"What was seen"],
+   [35,2,"Where this stands"]
+  ]},
+  {"file":
    "hodl-swiss.md",
    "hash":"fb4f2ccafd",
    "tags":[
@@ -3208,17 +3238,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"af8436be47",
+   "hash":"e401dead51",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [78,2,"Ten patterns that separate the top from the average"],
-   [130,2,"Gulf and Arabic pieces"],
-   [185,2,"Gulf government services"],
-   [218,2,"Not studied"],
-   [267,2,"Choosing"]
+   [81,2,"Ten patterns that separate the top from the average"],
+   [133,2,"Gulf and Arabic pieces"],
+   [188,2,"Gulf government services"],
+   [221,2,"Not studied"],
+   [270,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
@@ -3388,9 +3418,9 @@
   ]},
   {"file":
    "on-energy.md",
-   "hash":"510cbffd20",
+   "hash":"a4de44819b",
    "tags":[
-   "yellow","black","page","film","card","product","models","line"
+   "yellow","black","page","film","sheet","card","product","models"
   ],"sections":[
    [1,1,"ON.energy"],
    [17,2,"1. Page list"],
@@ -3413,7 +3443,8 @@
    [232,2,"18. Speed"],
    [241,2,"19. The owner's words"],
    [251,2,"20. Why it feels expensive"],
-   [262,2,"21. For our agents"]
+   [262,2,"21. For our agents"],
+   [285,2,"Where this stands"]
   ]},
   {"file":
    "one-grain.md",
@@ -3689,32 +3720,34 @@
   ]},
   {"file":
    "zettajoule.md",
-   "hash":"b2d221bb35",
+   "hash":"5a594b7182",
    "tags":[
-   "blue","page","seen","reactor","could","small","heat","pale"
+   "seen","reactor","blue","page","sheet","white","filmed","small"
   ],"sections":[
    [1,1,"ZettaJoule"],
-   [15,2,"1. Page list"],
-   [22,2,"2. Arrival"],
-   [29,2,"3. Shot list"],
-   [58,2,"4. Models and scenes"],
-   [64,2,"5. Materials, light, effects"],
-   [69,2,"6. Colour and theme"],
-   [75,2,"7. Type"],
-   [80,2,"8. Layout"],
-   [85,2,"9. Menu and moving about"],
-   [90,2,"10. Page changes"],
-   [96,2,"11. Buttons, links, cursor"],
-   [101,2,"12. Play"],
-   [105,2,"13. Pictures and film"],
-   [110,2,"14. Sound"],
-   [114,2,"15. Words"],
-   [119,2,"16. How it sells"],
-   [125,2,"17. Phone"],
-   [129,2,"18. Speed"],
-   [133,2,"19. The owner's words"],
-   [140,2,"20. Why it feels expensive"],
-   [146,2,"21. For our agents"]
+   [14,2,"1. Page list"],
+   [21,2,"2. Arrival"],
+   [28,2,"3. Shot list"],
+   [57,2,"4. Models and scenes"],
+   [63,2,"5. Materials, light, effects"],
+   [68,2,"6. Colour and theme"],
+   [74,2,"7. Type"],
+   [79,2,"8. Layout"],
+   [84,2,"9. Menu and moving about"],
+   [89,2,"10. Page changes"],
+   [95,2,"11. Buttons, links, cursor"],
+   [100,2,"12. Play"],
+   [104,2,"13. Pictures and film"],
+   [109,2,"14. Sound"],
+   [113,2,"15. Words"],
+   [118,2,"16. How it sells"],
+   [124,2,"17. Phone"],
+   [128,2,"18. Speed"],
+   [132,2,"19. The owner's words"],
+   [139,2,"20. Why it feels expensive"],
+   [145,2,"21. For our agents"],
+   [155,2,"Seen in the second visit (23 December, later)"],
+   [173,2,"Where this stands"]
   ]}
  ]}
 ]}

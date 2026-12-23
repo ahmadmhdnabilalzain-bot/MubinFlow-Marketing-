@@ -1,8 +1,7 @@
 # ZettaJoule
 
-DRAFT, not ready for the second look: home page only, part of the walk's
-sheets opened, no phone, no inner pages (no graphics machine could be
-rented: credit too low).
+DRAFT, not ready for the second look. The text below the line "Seen in the
+second visit" corrects the rest.
 
 - Link: https://zetta-joule.com/ (English and /ja Japanese)
 - Kind: company site of a small modular reactor developer
@@ -152,3 +151,30 @@ space. A cheaper version would use stock cooling towers.
 - A small client's site: one cutaway picture, three uses, one chart,
   contact in one tap.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Seen in the second visit (23 December, later)
+
+Stills only, not yet written into the 21 points. RTX 4090.
+
+- Pages seen: Technology, Solutions, Our Edge, Company, Team, News,
+  Contact (form with fields), Investors, not-found.
+- Technology: cutaway vessel that opens with scroll, key figures table
+  (30 MWth, up to 950 C, 30 x 30 m), white line drawing of the reactor on
+  black, a ring of TRISO fuel particles (the nearest thing to the owner's
+  "molecular" view), AI cards, a safety timeline, industry accordion, FAQ.
+- Arrival on an empty cache: the reactor area showed striped bars for
+  over 20 s once; a reload was clean.
+- Menu: no dropdowns; "Get in Touch" darkens on hover.
+- Phone: hero restacks, menu is a full white sheet, all chapters kept.
+- Speed: home 3.95 MB, 123 requests, first picture 0.67 s; Technology
+  9.8 MB, of it film 7.4 MB; 60 frames a second; no model file loaded on
+  either, so the reactor is pictures or film.
+
+## Where this stands
+
+Sheets opened: about 13 of 73 of the first walk; none of the new
+recordings' sheets (read by stills). Open: all other sheets, hover and
+loader timing, type and colour values, frames tar, the 21 points from the
+new material. Next step: cut sheets of desktop-pages and phone-walk, then
+rewrite the study in full.
+

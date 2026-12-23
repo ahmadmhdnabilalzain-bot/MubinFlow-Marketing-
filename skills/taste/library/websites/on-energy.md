@@ -281,3 +281,12 @@ and a spinning model that explains nothing.
   or three stills, four true facts, one quote, form in one tap, text of
   16 px or more, phone layout that keeps the product large.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Finished, marked ready for the second look. Sheets opened: walk recording
+38 of its 41 (the last one and two more belong to the next site or were
+not needed); phone walk 2 of 10 one-a-second sheets; the long page
+recording was read through stills taken at each step, not sheet by sheet.
+Open for the second look: phone sheets, Patents and Terms pages, the
+Careers link. Next step: second look.
