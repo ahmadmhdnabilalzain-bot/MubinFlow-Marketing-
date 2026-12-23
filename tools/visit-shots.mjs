@@ -8,6 +8,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export const PER_SHEET = 20;
 export const RATE = 10;
@@ -69,7 +70,7 @@ export function shots(file, o = {}) {
     sheets: fs.readdirSync(dir).filter((f) => /^sheet-/.test(f)).length };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const [file, ...rest] = process.argv.slice(2);
   const o = {};
   for (let i = 0; i < rest.length; i += 2) {

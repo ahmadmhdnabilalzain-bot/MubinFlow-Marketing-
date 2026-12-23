@@ -22,6 +22,7 @@ import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
   piecesForPackage, writeSocialForm,
 } from "../../packages/host-prod/src/social-form";
+import { whyNotShown } from "./why-shown";
 import { LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { openAsApp, payAndStart, signUp, world } from "./world";
 import { FORM, briefByChat, useBookBrief } from "./social-wire";
@@ -86,7 +87,8 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
   const sets = () => queuedMessages(rec, client);
   const previews = (await sets()).filter((m) => m.kind === "preview");
   // the month is shown whole (4wm): one email, every piece waiting
-  expect(previews).toHaveLength(1);
+  expect(previews, await whyNotShown(rec, `${client}/${order.id}`))
+    .toHaveLength(1);
   const first = await rec.get<{ pieces: { status: string }[] }>(
     "social-order", `${client}/${order.id}`);
   expect(first!.pieces.filter((x) => x.status === "waiting"))

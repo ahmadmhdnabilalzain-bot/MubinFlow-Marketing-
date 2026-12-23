@@ -27,16 +27,38 @@ export async function sha256(file) {
   return h.digest('hex');
 }
 
-const free = (dir) => {
-  const s = fs.statfsSync(dir);
-  return s.bavail * s.bsize;
-};
+/** A file's facts, or nothing when it has just gone. */
+const look = (p) => fs.statSync(p, { throwIfNoEntry: false });
+
+/** Bytes used under a folder, a file held twice counted once. */
+function used(dir, seen = new Set()) {
+  let total = 0;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) total += used(p, seen);
+    else {
+      const s = look(p);
+      if (!s) continue; // another lane's part, finished meanwhile
+      if (!seen.has(s.ino)) total += s.size;
+      seen.add(s.ino);
+    }
+  }
+  return total;
+}
+
+/** Room left: the volume's own size less what is on it, since a network
+ * disk may report the space of the whole cluster. */
+export function room(root, { gb = Number(process.env.VOLUME_GB) || 40 } = {}) {
+  const s = fs.statfsSync(root);
+  return Math.min(s.bavail * s.bsize, gb * 1e9 - used(root));
+}
 
 /** Writes a part at its place; a resent part overwrites itself. */
-export async function put(req, file, upload, offset, room = free) {
+export async function put(req, file, upload, offset,
+  left = (dir) => room(path.dirname(dir))) {
   const part = partOf(file, upload);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  if (room(path.dirname(file)) < SPARE) throw new Error('the store is full');
+  if (left(path.dirname(file)) < SPARE) throw new Error('the store is full');
   const at = Number(offset);
   const have = fs.existsSync(part) ? fs.statSync(part).size : 0;
   if (!(at >= 0 && at <= have)) throw new Error(`part out of order: ${have}`);
@@ -64,13 +86,24 @@ function claim(part, file) {
   return true;
 }
 
+/** A kept file of this content, so that it is held once. */
+function twin(file, sum) {
+  const root = path.dirname(path.dirname(file));
+  const row = list(root).find((r) => r.sha256 === sum);
+  return row ? path.join(root, row.site, row.name) : null;
+}
+
 export async function done(file, upload, bytes, sum) {
   const part = partOf(file, upload);
+  if (!fs.existsSync(part) && fs.existsSync(`${file}.sha256`)
+    && fs.readFileSync(`${file}.sha256`, 'utf8') === sum) {
+    return { bytes: fs.statSync(file).size, sha256: sum };
+  }
   const got = { bytes: fs.statSync(part).size, sha256: await sha256(part) };
   if (got.bytes !== Number(bytes) || got.sha256 !== sum) {
     throw new Error('it did not arrive whole: send it again');
   }
-  if (!claim(part, file) && await sha256(file) !== sum) {
+  if (!claim(twin(file, sum) ?? part, file) && await sha256(file) !== sum) {
     fs.rmSync(part);
     throw new Error(`${path.basename(file)} is already kept with other `
       + 'content: nothing was changed; rename your file');
@@ -91,9 +124,9 @@ export function list(root, site, all = false) {
       const f = path.join(root, s, n);
       const sum = fs.existsSync(`${f}.sha256`)
         ? fs.readFileSync(`${f}.sha256`, 'utf8') : null;
-      const { size, mtimeMs } = fs.statSync(f);
-      return { site: s, name: n, bytes: size, sha256: sum,
-        at: new Date(mtimeMs).toISOString() };
+      const stat = look(f);
+      return stat && { site: s, name: n, bytes: stat.size, sha256: sum,
+        at: new Date(stat.mtimeMs).toISOString() };
     })
-    .filter((r) => all || (r.sha256 && !/\.part-/.test(r.name))));
+    .filter((r) => r && (all || (r.sha256 && !/\.part-/.test(r.name)))));
 }

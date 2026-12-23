@@ -10,7 +10,7 @@ import { applyMode, BROWSER_SCALE, SCREEN } from './screen.mjs';
 import { proof, recorder } from './recorder.mjs';
 import { FPS, go, RENDERER } from './pageops.mjs';
 import { runner } from './commands.mjs';
-import { agent, CLOSE_MS, COPY_MS, live, MAX_MS } from './serve.mjs';
+import { agent, CLOSE_MS, COPY_MS, live, VISIT_MS } from './serve.mjs';
 import { copier } from './copier.mjs';
 import { sha256 } from './shelf.mjs';
 import { terminate } from './end.mjs';
@@ -92,11 +92,12 @@ browser();
 await sleep(6000);
 m.proof = await proof(m, LIGHT_URL).catch((e) => ({ refusal: e.message }));
 console.log('proof', JSON.stringify(m.proof));
-const born = Date.now();
-m.closing = () => Date.now() - born >= MAX_MS - CLOSE_MS;
-const life = live({ clock: Date.now, terminate: endAll,
+const born = Number(process.env.VISIT_BOOT_AT) || Date.now();
+m.endsAt = born + VISIT_MS;
+m.closing = () => Date.now() - born >= VISIT_MS - CLOSE_MS;
+const life = live({ clock: Date.now, terminate: endAll, born, maxMs: VISIT_MS,
   idleMs: Number(process.env.VISIT_IDLE_MS) || undefined,
-  recording: () => Boolean(m.rec.on()) || m.copy.busy(),
+  recording: () => Boolean(m.rec.on()) || m.copy.holds(),
   close: () => m.rec.stop().catch((e) => console.log(e.message)) });
 agent({ token: process.env.VISIT_TOKEN, run: runner(m), life, dir: DIR })
   .listen(8080, () => writeFileSync('/visit-up', ''));

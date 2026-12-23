@@ -4,17 +4,21 @@
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { call, dropState, fetchFile, health, loadState, outDir,
+import { call, dropState, fetchFile, health, loadState, lock, outDir,
   saveState } from './lib/visit/client.mjs';
 import { end, laneName, pods, rent } from './lib/visit/rent.mjs';
+import { billed, charge, chargeEnd } from './lib/visit/money.mjs';
+import { settleGone } from './lib/visit/settle.mjs';
 import { keepCommand, store } from './lib/visit/keep-cli.mjs';
+import { robotsRefusal } from './lib/visit/robots.mjs';
 
 export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   start [--replace]      rent a machine and wait until it draws (~4 min)
+        [--card a,b]     ask for these cards only
   stop [--discard]       end it; refused while a recording is not fetched
-                         (also: 20 idle minutes, 4 hours at most)
+                         (also: 20 idle minutes; 3 h 45 min at most)
   status                 mode, address, recording, money left
-  open <url>             go to a page
+  open <url>             go to a page (not where robots are barred)
   look [--full]          a picture now (points below are on this picture)
   move x y | hover x y | click x y | press x y [--ms 1500]
   drag x y x2 y2 [--ms]  | wheel dy [--ms] [--x n --y n]
@@ -52,12 +56,16 @@ export function parse(argv) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function start(lane, args, d = { rent, health, sleep,
-  terminate: end, clock: Date.now, link }) {
+  terminate: end, clock: Date.now, link, charge: chargeEnd }) {
+  let old = null;
+  try { old = loadState(lane); } catch { /* none */ }
   const token = randomBytes(32).toString('hex');
   const got = await d.rent({ lane, token, replace: Boolean(args.replace),
+    ...(args.card ? { cards: args.card.split(',') } : {}),
     may: (pod) => mayReplace(lane, pod, args),
     idleMs: args.idle && Number(args.idle) * 60_000 });
   const state = { ...got, token };
+  if (old) await d.charge?.(old); // it was replaced
   saveState(lane, state);
   const end = d.clock() + 12 * 60_000;
   while (d.clock() < end) {
@@ -74,6 +82,7 @@ export async function start(lane, args, d = { rent, health, sleep,
 
 async function end_(lane, state, d, why) {
   await d.terminate(state.id);
+  await d.charge?.(state);
   dropState(lane);
   throw new Error(why);
 }
@@ -94,7 +103,8 @@ export async function mayReplace(lane, pod, args, ask = call) {
   } catch { return false; }
 }
 
-export async function stop(lane, d = { pods, end, ask: call }, args = {}) {
+export async function stop(lane, d = { pods, end, ask: call, billed },
+  args = {}) {
   const state = loadState(lane);
   const hours = (Date.now() - state.at) / 3600_000;
   const me = await d.pods();
@@ -112,9 +122,21 @@ export async function stop(lane, d = { pods, end, ask: call }, args = {}) {
     }
     await d.end(state.id);
   }
+  const line = charge(state, { billed: await d.billed?.(state.id) });
   dropState(lane);
-  return { ended: state.card, minutes: Math.round(hours * 60),
+  return { ended: state.card, costUsd: line.costUsd,
+    minutes: Math.round(hours * 60),
     aboutUsd: Number((hours * state.usdPerHour).toFixed(2)) };
+}
+
+/** A machine of this lane that ended itself is charged from the bill. */
+export async function settle(lane, d = { pods, billed }) {
+  let state;
+  try { state = loadState(lane); } catch { return null; }
+  if ((await d.pods()).pods.some((p) => p.id === state.id)) return null;
+  const line = charge(state, { billed: await d.billed(state.id) });
+  dropState(lane);
+  return line;
 }
 
 /** Gives the new machine the lane's store, so takes copy themselves. */
@@ -128,20 +150,35 @@ export async function link(lane, state, d = { store, call }) {
   }
 }
 
-export async function main(argv) {
+export async function main(argv,
+  d = { settle, settleGone, start, keepCommand }) {
   const { cmd, rest, lane, args } = parse(argv);
   if (cmd === 'help') return HELP;
-  if (cmd === 'start') return start(lane, args);
+  if (cmd === 'start') {
+    const free = lock(lane);
+    try {
+      await d.settle(lane);
+      await d.settleGone().catch(() => {});
+      return await d.start(lane, args);
+    } finally { free(); }
+  }
   if (cmd === 'stop') return stop(lane, undefined, args);
   if (cmd === 'keep' || cmd === 'kept') {
-    return keepCommand(cmd, rest, lane, args);
+    await d.settleGone().catch(() => {});
+    const r = await d.keepCommand(cmd, rest, lane, args);
+    if (r.failed?.length) process.exitCode = 1;
+    return r;
   }
-  const state = loadState(lane);
+  const state = (d.state ?? loadState)(lane);
+  if (cmd === 'open' && args.url) {
+    const no = await (d.robots ?? robotsRefusal)(args.url);
+    if (no) throw new Error(no);
+  }
   if (cmd === 'fetch') {
     return { file: await fetchFile(state, rest[0],
       outDir(lane, args.out)) };
   }
-  const result = await call(state, cmd, args);
+  const result = await (d.call ?? call)(state, cmd, args);
   if (typeof result.picture === 'string') {
     return { ...result, file: await fetchFile(state, result.picture,
       outDir(lane, args.out)) };

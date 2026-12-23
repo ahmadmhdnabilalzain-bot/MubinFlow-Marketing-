@@ -31986,9 +31986,25 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:41",
+   "id": "docs/standards/knowledge-pack.md:39",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 41,
+   "line": 39,
+   "words": [
+    "250; a website study in `library/websites/` at most 500, ",
+    "because it is"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/knowledge-pack.md:42",
+   "file": "docs/standards/knowledge-pack.md",
+   "line": 42,
    "words": [
     "- Every line is at most 80 characters: prose, lists, ",
     "tables and code"
@@ -32002,9 +32018,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:45",
+   "id": "docs/standards/knowledge-pack.md:46",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 45,
+   "line": 46,
    "words": [
     "- File and directory names are lowercase kebab-case. A ",
     "name never starts"
@@ -32018,9 +32034,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:95",
+   "id": "docs/standards/knowledge-pack.md:96",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 95,
+   "line": 96,
    "words": [
     "release, and what it never does. The default, until a ",
     "client is given"
@@ -32034,28 +32050,12 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:112",
+   "id": "docs/standards/knowledge-pack.md:113",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 112,
+   "line": 113,
    "words": [
     "a paying client. At least two per pack, on different ",
     "fixture clients."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/knowledge-pack.md:130",
-   "file": "docs/standards/knowledge-pack.md",
-   "line": 130,
-   "words": [
-    "`evals/<pack-id>/questions.md`: factual questions an agent ",
-    "must answer"
    ],
    "kinds": "all",
    "check": "review",
@@ -32070,6 +32070,22 @@
    "file": "docs/standards/knowledge-pack.md",
    "line": 131,
    "words": [
+    "`evals/<pack-id>/questions.md`: factual questions an agent ",
+    "must answer"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/knowledge-pack.md:132",
+   "file": "docs/standards/knowledge-pack.md",
+   "line": 132,
+   "words": [
     "from the pack (the number is in `org/packs.json`, never ",
     "fewer than 15),"
    ],
@@ -32082,9 +32098,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:146",
+   "id": "docs/standards/knowledge-pack.md:147",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 146,
+   "line": 147,
    "words": [
     "`[unverified]`, never given a source id."
    ],
@@ -32097,28 +32113,12 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:162",
+   "id": "docs/standards/knowledge-pack.md:163",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 162,
+   "line": 163,
    "words": [
     "8. Write in your own words. Quote at most 25 words from ",
     "any source, in"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/knowledge-pack.md:183",
-   "file": "docs/standards/knowledge-pack.md",
-   "line": 183,
-   "words": [
-    "source backs. Every source is cited at least once in the ",
-    "pack. List"
    ],
    "kinds": "all",
    "check": "review",
@@ -32133,6 +32133,22 @@
    "file": "docs/standards/knowledge-pack.md",
    "line": 184,
    "words": [
+    "source backs. Every source is cited at least once in the ",
+    "pack. List"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/knowledge-pack.md:185",
+   "file": "docs/standards/knowledge-pack.md",
+   "line": 185,
+   "words": [
     "every source you verified: never drop one to save space."
    ],
    "kinds": "all",
@@ -32144,9 +32160,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:203",
+   "id": "docs/standards/knowledge-pack.md:204",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 203,
+   "line": 204,
    "words": [
     "- `scenarios.md`: at least eight scenarios, each under a ",
     "`## Scenario`"
@@ -32160,9 +32176,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:212",
+   "id": "docs/standards/knowledge-pack.md:213",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 212,
+   "line": 213,
    "words": [
     "of at least 2.5."
    ],
@@ -32175,9 +32191,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:221",
+   "id": "docs/standards/knowledge-pack.md:222",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 221,
+   "line": 222,
    "words": [
     "never links into another role pack: name the artifact id ",
     "instead."
@@ -39703,9 +39719,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42881",
+   "id": "org/knowledge-pool.json:42888",
    "file": "org/knowledge-pool.json",
-   "line": 42881,
+   "line": 42888,
    "words": [
     "\"Read when a thing is rising and you must decide...\","
    ],
@@ -39716,9 +39732,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42895",
+   "id": "org/knowledge-pool.json:42902",
    "file": "org/knowledge-pool.json",
-   "line": 42895,
+   "line": 42902,
    "words": [
     "\"Read when a thing is rising and you must say wh...\","
    ],
@@ -39729,9 +39745,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42986",
+   "id": "org/knowledge-pool.json:42993",
    "file": "org/knowledge-pool.json",
-   "line": 42986,
+   "line": 42993,
    "words": [
     "\"Read when a thing is rising and you must say ho...\","
    ],
@@ -39742,9 +39758,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43000",
+   "id": "org/knowledge-pool.json:43007",
    "file": "org/knowledge-pool.json",
-   "line": 43000,
+   "line": 43007,
    "words": [
     "\"Read when you must decide whether something is...\","
    ],
@@ -39755,9 +39771,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43517",
+   "id": "org/knowledge-pool.json:43524",
    "file": "org/knowledge-pool.json",
-   "line": 43517,
+   "line": 43524,
    "words": [
     "\"Retrieved 2026-12-06. Quotes are at most 25 words.\","
    ],
@@ -39768,9 +39784,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43638",
+   "id": "org/knowledge-pool.json:43645",
    "file": "org/knowledge-pool.json",
-   "line": 43638,
+   "line": 43645,
    "words": [
     "\"Retrieved 2026-12-10. Quotes are at most 25 words.\","
    ],
@@ -39781,9 +39797,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43966",
+   "id": "org/knowledge-pool.json:43973",
    "file": "org/knowledge-pool.json",
-   "line": 43966,
+   "line": 43973,
    "words": [
     "\"Read when one master edit must leave as 9:16, 4...\","
    ],
@@ -39794,9 +39810,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44036",
+   "id": "org/knowledge-pool.json:44043",
    "file": "org/knowledge-pool.json",
-   "line": 44036,
+   "line": 44043,
    "words": [
     "\"Read when editing a piece that must work with t...\","
    ],
@@ -39807,9 +39823,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44276",
+   "id": "org/knowledge-pool.json:44283",
    "file": "org/knowledge-pool.json",
-   "line": 44276,
+   "line": 44283,
    "words": [
     "\"Read when the agent must write a script and the...\","
    ],
@@ -39820,24 +39836,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44332",
+   "id": "org/knowledge-pool.json:44339",
    "file": "org/knowledge-pool.json",
-   "line": 44332,
+   "line": 44339,
    "words": [
     "\"Read when a plan hits a fork and the agent must...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:44348",
-   "file": "org/knowledge-pool.json",
-   "line": 44348,
-   "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39876,7 +39879,7 @@
    "file": "org/knowledge-pool.json",
    "line": 44369,
    "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand...\","
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39889,7 +39892,7 @@
    "file": "org/knowledge-pool.json",
    "line": 44376,
    "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand.\","
+    "\"Generated by `npm run gen`. Do not edit by hand...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39963,9 +39966,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44425",
+   "id": "org/knowledge-pool.json:44418",
    "file": "org/knowledge-pool.json",
-   "line": 44425,
+   "line": 44418,
    "words": [
     "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
@@ -40080,9 +40083,22 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44691",
+   "id": "org/knowledge-pool.json:44488",
    "file": "org/knowledge-pool.json",
-   "line": 44691,
+   "line": 44488,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:44698",
+   "file": "org/knowledge-pool.json",
+   "line": 44698,
    "words": [
     "\"Use to plan or build a site that must reach the...\","
    ],
@@ -40093,9 +40109,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44747",
+   "id": "org/knowledge-pool.json:44754",
    "file": "org/knowledge-pool.json",
-   "line": 44747,
+   "line": 44754,
    "words": [
     "\"Use when a page must produce sign-ups, leads or...\","
    ],
@@ -40106,9 +40122,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44836",
+   "id": "org/knowledge-pool.json:44843",
    "file": "org/knowledge-pool.json",
-   "line": 44836,
+   "line": 44843,
    "words": [
     "\"never-ship-may-bend.md\": ["
    ],
@@ -40119,9 +40135,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44837",
+   "id": "org/knowledge-pool.json:44844",
    "file": "org/knowledge-pool.json",
-   "line": 44837,
+   "line": 44844,
    "words": [
     "\"Never ship, and may bend for a reason\","
    ],
@@ -40132,9 +40148,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:45023",
+   "id": "org/knowledge-pool.json:45030",
    "file": "org/knowledge-pool.json",
-   "line": 45023,
+   "line": 45030,
    "words": [
     "\"Read when you must judge a site against the own...\","
    ],
@@ -40145,9 +40161,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:45029",
+   "id": "org/knowledge-pool.json:45036",
    "file": "org/knowledge-pool.json",
-   "line": 45029,
+   "line": 45036,
    "words": [
     "\"Showcase study: the sites we must beat\","
    ],
@@ -40158,9 +40174,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46273",
+   "id": "org/knowledge-pool.json:46280",
    "file": "org/knowledge-pool.json",
-   "line": 46273,
+   "line": 46280,
    "words": [
     "\"Use when a site needs real-time 3D and you must...\","
    ],
@@ -40171,9 +40187,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46442",
+   "id": "org/knowledge-pool.json:46449",
    "file": "org/knowledge-pool.json",
-   "line": 46442,
+   "line": 46449,
    "words": [
     "\"Scroll: native only, read and never taken over\","
    ],
@@ -40184,9 +40200,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46466",
+   "id": "org/knowledge-pool.json:46473",
    "file": "org/knowledge-pool.json",
-   "line": 46466,
+   "line": 46473,
    "words": [
     "\"Use when a 3D, scroll or motion-heavy page must...\","
    ],
@@ -40197,9 +40213,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46494",
+   "id": "org/knowledge-pool.json:46501",
    "file": "org/knowledge-pool.json",
-   "line": 46494,
+   "line": 46501,
    "words": [
     "\"Use for any site that must reach the level of t...\","
    ],
@@ -40210,9 +40226,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47022",
+   "id": "org/knowledge-pool.json:47029",
    "file": "org/knowledge-pool.json",
-   "line": 47022,
+   "line": 47029,
    "words": [
     "\"A three-page site where one 3D scene never relo...\","
    ],
@@ -40223,24 +40239,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47214",
+   "id": "org/knowledge-pool.json:47221",
    "file": "org/knowledge-pool.json",
-   "line": 47214,
+   "line": 47221,
    "words": [
     "\"Technique only, never copies. Each entry record...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:47439",
-   "file": "org/knowledge-pool.json",
-   "line": 47439,
-   "words": [
-    "\"The web never list (part 2: Motion, Copy, Tech,...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -40252,6 +40255,19 @@
    "id": "org/knowledge-pool.json:47446",
    "file": "org/knowledge-pool.json",
    "line": 47446,
+   "words": [
+    "\"The web never list (part 2: Motion, Copy, Tech,...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:47453",
+   "file": "org/knowledge-pool.json",
+   "line": 47453,
    "words": [
     "\"The web never list (part 1: Layout, Surface, Im...\","
    ],
@@ -53426,9 +53442,55 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/index.md:103",
+   "id": "skills/taste/library/websites/igloo-inc.md:49",
+   "file": "skills/taste/library/websites/igloo-inc.md",
+   "line": 49,
+   "words": [
+    "leaves through the top. Sound switch and logo never move."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/igloo-inc.md:218",
+   "file": "skills/taste/library/websites/igloo-inc.md",
+   "line": 218,
+   "words": [
+    "drops past it through cloud. It never goes inside. It does ",
+    "fly through"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/igloo-inc.md:249",
+   "file": "skills/taste/library/websites/igloo-inc.md",
+   "line": 249,
+   "words": [
+    "- Use it as an idea to adapt, never a scene to copy."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/index.md:104",
    "file": "skills/taste/library/websites/index.md",
-   "line": 103,
+   "line": 104,
    "words": [
     "skip, sound and motion switches. Three candidates never ",
     "got past their"
@@ -53442,9 +53504,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/index.md:260",
+   "id": "skills/taste/library/websites/index.md:261",
    "file": "skills/taste/library/websites/index.md",
-   "line": 260,
+   "line": 261,
    "words": [
     "Limits of the method: the tool reads and scrolls but never ",
     "clicks, so gated"
@@ -53458,9 +53520,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/index.md:266",
+   "id": "skills/taste/library/websites/index.md:267",
    "file": "skills/taste/library/websites/index.md",
-   "line": 266,
+   "line": 267,
    "words": [
     "- A site people must complete a task on (hospital, ",
     "authority, bank):"

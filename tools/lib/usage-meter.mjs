@@ -83,6 +83,9 @@ export function readRequest(url, method, body, meter) {
 }
 
 /** Whether the request spends money, by the provider's own routes. */
+const ENDS_ONLY =
+  /^\s*mutation\b[^{]*\{\s*podTerminate\s*\([^()]*\)\s*\}\s*$/;
+
 export function isPaid(r) {
   if (r.provider in { mailgun: 1, x: 1, scrapecreators: 1 }) {
     return vendorRow(r) !== null;
@@ -99,7 +102,9 @@ export function isPaid(r) {
     case "elevenlabs": return ELEVEN_PAID.test(r.path);
     case "higgsfield": return !/\/(cancel|estimate)\b/.test(r.path);
     case "runpod": return r.path.includes("graphql")
+      // ending a machine costs nothing and must never be refused
       ? JSON.stringify(r.json ?? "").includes("mutation")
+        && !ENDS_ONLY.test(r.json?.query ?? "")
       : !RUNPOD_FREE.test(r.path);
     default: return true;
   }

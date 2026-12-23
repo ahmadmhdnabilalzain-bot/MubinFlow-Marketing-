@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     exclude: [...configDefaults.exclude, ".claude/**"],
     include: ["tests/journeys/*.test.ts"],
+    setupFiles: ["tests/journeys/no-live-model.ts"],
     fileParallelism: false,
     testTimeout: 120_000,
     hookTimeout: 120_000,

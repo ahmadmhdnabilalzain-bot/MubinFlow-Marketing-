@@ -38,9 +38,9 @@ export const spot = (kind, site, name) => `/${kind}/${enc(site)}/${enc(name)}`;
 
 /** Uploads one file; the store checks it and never replaces another. */
 export async function upload(s, site, file, lane, fetchFn = fetch,
-  part = PART) {
+  part = PART, as) {
   const { size: bytes, mtimeMs } = fs.statSync(file);
-  const name = storeName(path.basename(file), lane, mtimeMs);
+  const name = as ?? storeName(path.basename(file), lane, mtimeMs);
   checkNames(site, name);
   const mine = await sum(file);
   const id = randomBytes(8).toString('hex');

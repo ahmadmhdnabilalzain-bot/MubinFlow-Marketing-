@@ -11,6 +11,7 @@ import {
   adsView, logoView, siteView, socialView, type ServiceView,
 } from "../../lib/service-timeline";
 import { loadServer } from "../load";
+import { endedFrom, type Ended } from "../../lib/ended";
 import type * as Node from "../service-timeline-node";
 import { paymentsOn } from "../flags";
 import { siteDocsOf } from "../client-docs";
@@ -143,6 +144,12 @@ export type ClientTimeline = { entries: TimelineEntry[];
   service?: Service | undefined;
   /** A change the client asked for is being made. */
   withUs?: boolean;
+  /** How it ended, from its records; unset while under way. */
+  ended?: Ended | undefined;
+  /** The order's payment is still to be made. */
+  owed?: boolean;
+  /** The order and job this is of: where its steps are taken. */
+  order?: string | undefined; job?: string | null;
   /** The order's half and the other half of a combined order. */
   half?: "logo" | "website"; also?: ClientTimeline };
 
@@ -194,12 +201,17 @@ async function timelineOf(seat: Seat, s: Store, client: string,
   const all = orderTimeline({ ...site,
     extra: [...own?.facts ?? [], ...docs?.facts ?? []] },
   job?.number ?? null);
-  return { entries: forPayments(all, paymentsOn()),
+  const passed = [...found.passed, ...own?.passed ?? [],
+    ...(service === "website" ? motionOf(client, job) : [])];
+  const ended = endedFrom(found.records.history ?? [],
+    [...passed, ...all.map((e) => e.step)]);
+  if (ended) passed.push("finished");
+  return { ended, entries: forPayments(all, paymentsOn()),
+    order: order?.id, job: job?.number ?? null,
+    owed: paymentsOn() && order !== undefined && !order.paidAt,
     website: service === "website", service,
     pay: paymentsOn() && order !== undefined,
-    passed: [...found.passed, ...own?.passed ?? [],
-      ...(service === "website" ? motionOf(client, job) : [])],
-    withUs: own?.withUs ?? false };
+    passed, withUs: own?.withUs ?? false };
 }
 
 /** A combined order stands on one brief: its website half takes the
@@ -243,4 +255,24 @@ Promise<Result<ClientTimeline>> {
   const one = await timelineOf(seat, s, client, job, order,
     jobs.value.length < 2);
   return yes(await halves(seat, s, client, jobs.value, one, order));
+}
+
+/** The timeline of each named order, with its job when it has one. */
+export async function timelinesByOrder(seat: Seat, client: string,
+  ids: readonly string[]): Promise<Map<string, ClientTimeline>> {
+  const out = new Map<string, ClientTimeline>();
+  if (ids.length === 0) return out;
+  const k = await seatFor(seat, client, ["client-owner", "client-member"]);
+  if (!k.ok) return out;
+  const jobs = await jobsOf(seat, client);
+  if (!jobs.ok) return out;
+  const s = k.value.ports.store;
+  for (const id of ids) {
+    const o = await s.get(client, "signup-order", id);
+    if (!o.ok) continue;
+    const job = jobs.value.find((j) => j.order === id);
+    out.set(id, await timelineOf(seat, s, client, job, o.record,
+      job?.number === jobs.value[0]?.number));
+  }
+  return out;
 }

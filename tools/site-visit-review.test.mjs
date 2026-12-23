@@ -133,9 +133,10 @@ test('S8: a lost answer takes the machine that started, not more', async () => {
 });
 
 test('the credit floor counts the machines already running', async () => {
-  assert.equal(spare({ clientBalance: 10, pods: [{ costPerHr: 1.5 }] }), 7);
+  assert.equal(spare({ clientBalance: 10, pods: [{ costPerHr: 1.5 }] }),
+    9.25);
   const c = cloud([{ id: 'x', name: 'other', costPerHr: 4.5 }],
-    { balance: 10 });
+    { balance: 2.5 });
   await assert.rejects(rent({ lane: 'a', token: 't', gql: c.gql,
     cap: () => {} }), /credit covers/);
 });
@@ -156,6 +157,7 @@ test('ending writes the cap first and is confirmed', async () => {
 test('stop ends the lane\'s own machine and no other', async () => {
   const ended = [];
   const d = (name) => ({ end: async (id) => ended.push(id),
+    billed: async () => null,
     ask: async () => ({ unfetched: [] }),
     pods: async () => ({ pods: [{ id: 'm', name }] }) });
   saveState('a', { id: 'm', at: 0, usdPerHour: 1 });

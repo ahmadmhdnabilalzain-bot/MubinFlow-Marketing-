@@ -19,6 +19,7 @@ import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
+import { noPicture } from "./no-picture";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
 
@@ -224,7 +225,7 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
       en: `${p.caption.en} (${req})`, ar: p.caption.ar } }) };
   // no picture model in a journey: its stand-ins are files (4sm)
   return (await socialOrderWiring({ arabicGate: standInArabic,
-  standIns: true, records: pgRecords(h.db, h.time.iso),
+  standIns: true, pictures: noPicture, records: pgRecords(h.db, h.time.iso),
     model: "sonnet", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), agents })).ports;
 }
