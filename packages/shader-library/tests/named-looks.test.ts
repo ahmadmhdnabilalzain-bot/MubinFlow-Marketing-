@@ -47,11 +47,27 @@ describe("named looks", () => {
 describe("the look catalogue", () => {
   it("lists the 36 looks by family and mood", async () => {
     const m = await import("../src/index");
-    expect(m.LOOK_CATALOGUE).toHaveLength(36);
-    expect(m.lookFamilies()).toEqual(["lines", "particles", "ripples",
-      "waves"]);
+    const { ROWS_A } = await import("../src/looks/shader-a");
+    const designs = new Set(ROWS_A.map((r) => `look.${r.id}`));
+    const named = m.LOOK_CATALOGUE.filter((e) => !designs.has(e.id));
+    expect(named).toHaveLength(36);
+    expect(m.LOOK_CATALOGUE).toHaveLength(36 + ROWS_A.length);
+    const own = [...new Set(named.map((e) => e.family))].sort();
+    expect(own).toEqual(["lines", "particles", "ripples", "waves"]);
     expect(m.pickLooks({ family: "waves" })).toHaveLength(9);
-    expect(m.pickLooks({ mood: "precise" }).every(
-      (e) => e.family === "lines")).toBe(true);
+    expect(m.pickLooks({ mood: "precise" })
+      .filter((e) => !designs.has(e.id))
+      .every((e) => e.family === "lines")).toBe(true);
   });
+  it("lists each design once, with when to use it and when not",
+    async () => {
+      const m = await import("../src/index");
+      const { SPECS_A } = await import("../src/looks/shader-a");
+      for (const s of SPECS_A) {
+        const hit = m.LOOK_CATALOGUE.filter((e) => e.id === `look.${s.id}`);
+        expect(hit, s.id).toHaveLength(1);
+        expect(hit[0]!.summary).toContain(`Use: ${s.use} Not: ${s.avoid}`);
+        expect(hit[0]!.tune).toContain("textSide");
+      }
+    });
 });

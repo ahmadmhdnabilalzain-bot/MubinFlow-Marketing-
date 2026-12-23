@@ -66,6 +66,14 @@ describe.skipIf(!has)("shader-a designs as used", () => {
       expect(await px(row, 5, { speed: 0 }, 80, 45)).toEqual(s0);
     }, 60_000);
   }
+  it("planted: a slider the body never reads changes nothing",
+    async () => {
+      // slot 3 is unused by the first design and has no label
+      const dead = { ...ROWS_A[0]!, ranges: [{ slot: 3, min: 0, max: 1,
+        step: 0.01, def: 0 }] };
+      const a = await px(dead, 2, {}, 80, 45);
+      expect(await px(dead, 2, { "": 1 }, 80, 45)).toEqual(a);
+    });
   it("planted: a white design under the words fails the check",
     async () => {
       const bad = { ...ROWS_A[0]!, colours: ["#ffffff", "#ffffff",
