@@ -47,32 +47,71 @@ export const ALLOWED: string[] = ALLOWED_RAW.map(norm);
 const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const letter = "\\p{L}\\p{M}";
 
+// What Arabic writes onto a word. Before it: "and" or "so", then a
+// preposition with or without the article ("lil" drops the alef). After
+// it: a pronoun, before which taa marbuta turns back into taa.
+const CONJ = "[وف]?";
+const ARTICLE = "(?:[بك]?ال|لل)";
+const PRON = "(?:هما|هم|هن|ها|ه|كما|كم|كن|ك|نا|ني|ي)";
+/** As above without "my", where it makes another word. */
+const PRON_NOT_MY = "(?:هما|هم|هن|ها|ه|كما|كم|كن|ك|نا)";
+// Words said with a pronoun in place of the article ("our homeland").
+const DROPS_ARTICLE = ["الوطن", "الشيخ", "النبي", "الرسول", "الشريعه"];
+const ALEF_MAQSURA = ["دعوي", "فتوي"];
+
+/** The word as a pattern, with the endings it may carry. */
+function endings(w: string): string {
+  const pron = w === "حرام" ? PRON_NOT_MY : PRON;
+  if (w.endsWith("ه")) return `${esc(w.slice(0, -1))}(?:ه|ت${pron})`;
+  if (w.endsWith("ء")) return `${esc(w.slice(0, -1))}(?:ء|[ءئؤ]${pron})`;
+  if (ALEF_MAQSURA.includes(w)) {
+    return `${esc(w.slice(0, -1))}(?:ي|[يا]${pron})`;
+  }
+  return `${esc(w)}${pron}?`;
+}
+
+/** Every written form of a listed word or phrase. */
+function formsOf(w: string): string {
+  // "lillah" is written without the article's alef
+  if (w === "الله") return `${CONJ}(?:[بت]?الله|لله)`;
+  if (w.startsWith("ال")) {
+    const rest = w.slice(2);
+    const full = `${CONJ}${ARTICLE}${esc(rest)}`;
+    if (!DROPS_ARTICLE.includes(w)) return full;
+    const owned = rest.endsWith("ه")
+      ? `${esc(rest.slice(0, -1))}ت${PRON_NOT_MY}`
+      : `${esc(rest)}${PRON_NOT_MY}`;
+    return `(?:${full}|${CONJ}[بلك]?${owned})`;
+  }
+  const verb = /^[يت]/.test(w) ? "س?" : "";
+  return `${CONJ}(?:${ARTICLE}|[بلك])?${verb}${endings(w)}`;
+}
+
+const whole = (body: string, flags: string) =>
+  new RegExp(`(?<![${letter}])${body}(?![${letter}])`, flags);
+
 /** Blanks allowed phrases (same length, so spans keep their place). */
 function blank(text: string): string {
   let out = text;
   for (const p of ALLOWED) {
-    const re = new RegExp(
-      `(?<![${letter}])[وفبلك]?${esc(p)}(?![${letter}])`, "gu");
-    out = out.replace(re, (m) => " ".repeat(m.length));
+    const body = p.startsWith("ال")
+      ? `${CONJ}${ARTICLE}${esc(p.slice(2))}` : `${CONJ}[بلك]?${esc(p)}`;
+    out = out.replace(whole(body, "gu"), (m) => " ".repeat(m.length));
   }
   return out;
 }
+
+const PATTERNS = (Object.keys(WORDS) as Risk[]).flatMap((risk) =>
+  WORDS[risk].map((w) => ({ risk, re: whole(formsOf(w), "u") })));
 
 /** Each hit is a word-list match, located by line and quoted. */
 export function riskHits(lines: string[]): RiskHit[] {
   const hits: RiskHit[] = [];
   lines.forEach((raw, i) => {
     const text = blank(norm(raw));
-    for (const risk of Object.keys(WORDS) as Risk[]) {
-      for (const w of WORDS[risk]) {
-        const pre = w.startsWith("ال") ? "[وفبلك]?" : "(?:[وفبلك]?ال)?";
-        const re = new RegExp(
-          `(?<![${letter}])${pre}${esc(w)}(?![${letter}])`, "u");
-        const m = re.exec(text);
-        if (m) {
-          hits.push({ risk, line: i + 1, span: m[0], by: "word-list" });
-        }
-      }
+    for (const { risk, re } of PATTERNS) {
+      const m = re.exec(text);
+      if (m) hits.push({ risk, line: i + 1, span: m[0], by: "word-list" });
     }
   });
   return hits;
