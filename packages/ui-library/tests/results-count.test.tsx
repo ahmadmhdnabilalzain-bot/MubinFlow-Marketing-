@@ -11,7 +11,8 @@ const AR = JSON.parse(readFileSync(join(__dirname,
 
 describe("the count of results", () => {
   it("takes each Arabic form by the number", () => {
-    expect([1, 2, 3, 10, 11, 99, 100, 103].map((n) => marketingResultKey("ar", n)))
+    const at = [1, 2, 3, 10, 11, 99, 100, 103];
+    expect(at.map((n) => marketingResultKey("ar", n)))
       .toEqual(["oneResult", "twoResults", "fewResults", "fewResults",
         "manyResults", "manyResults", "manyResults", "fewResults"]);
     for (const k of new Set(["oneResult", "twoResults", "fewResults",
