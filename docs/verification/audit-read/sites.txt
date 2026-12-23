@@ -261,3 +261,13 @@ bf5f94f9283f packages/site-runtime/tests/web-b-ar-entry.ts
 5fded2804fde packages/site-runtime/tests/web-b-atmos-entry.ts
 44a248373402 packages/site-runtime/tests/web-b-atmos.browser.test.ts
 dd7cfbaf3c40 packages/site-runtime/tests/web-b-atmos.test.ts
+51bb4a023396 packages/site-runtime/tests/web-b-audio-entry.ts
+f9b5bb690fbe packages/site-runtime/tests/web-b-audio-size.test.ts
+1f9301bb9859 packages/site-runtime/tests/web-b-audio.browser.test.ts
+13e716d8c3fc packages/site-runtime/tests/web-b-audio.test.ts
+2a898dbd4603 packages/site-runtime/tests/web-b-clip-entry.ts
+bf2d18a4491b packages/site-runtime/tests/web-b-clip.browser.test.ts
+27a73f35bab8 packages/site-runtime/tests/web-b-clip.test.ts
+45aa14e6e236 packages/site-runtime/tests/web-b-explode-entry.ts
+fa76e64e7ce9 packages/site-runtime/tests/web-b-explode-hover.browser.test.ts
+0ce0306b9d2e packages/site-runtime/tests/web-b-explode-hover.test.ts
