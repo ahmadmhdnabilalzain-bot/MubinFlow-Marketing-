@@ -5,9 +5,12 @@
 // not ready: the caller refuses, never passes. Pure reading.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { FALLBACK, ROW_OF } from './sector-bar-map.mjs';
 
-const REPO = path.resolve(import.meta.dirname, '..', '..');
+// not import.meta.dirname: the web app bundles this through the gateway
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..', '..');
 const DIR = 'skills/taste/library/sector-bars';
 let rootNow = REPO;
 
