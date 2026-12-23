@@ -80,3 +80,6 @@ After:
 
 After: the maker record keeps 5 sections, the reviewer reads the same 5,
 and a reviewer given fewer is refused (4vc).
+
+Re-run after merging the integration branch (3 sections changed, both
+indexes topped up): the floor test printed the same held-out numbers.
