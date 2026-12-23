@@ -3,6 +3,7 @@
 // headless Chromium at 1440 and 375 wide, normal and reduced motion.
 // No model call, no order, no spend. Numbers only; nothing is judged.
 //   node tools/live/web-parity-fx/prove.mjs <out-dir>
+import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -12,8 +13,7 @@ import { FILES, MOUNTS, mountOf, pageOf }
   from '../web-capc-wire/mounts.mjs';
 
 const out = path.resolve(process.argv[2] ?? 'lab/parity-fx/run');
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
+emptyDir(out);
 const say = (s) => process.stdout.write(`${s}\n`);
 const strike = mountOf('text-marks', { mode: 'mark', kind: 'strike' })
   .replace(/<p>.*<\/p>/, '<p>Single origin, <em>AED 85</em> AED 70 a bag.</p>');

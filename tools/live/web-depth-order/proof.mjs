@@ -3,6 +3,7 @@
 // with the block holding the order's own picture, opened in headless
 // Chromium at 390 and 1440 px. Numbers only; no look is judged (4tr).
 // Run: node --import tsx tools/live/web-depth-order/proof.mjs <out-dir>
+import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
@@ -12,7 +13,7 @@ import { SETS } from '../web-orders/sets.mjs';
 import { pictures } from '../web-orders/files.mjs';
 
 const out = path.resolve(process.argv[2] ?? 'lab/gap-depth-relight');
-fs.rmSync(out, { recursive: true, force: true });
+emptyDir(out);
 fs.mkdirSync(path.join(out, 'site/media'), { recursive: true });
 const say = (s) => process.stdout.write(`${s}\n`);
 const [card] = await pictures(out, 'majlis', 1);
