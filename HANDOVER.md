@@ -28,6 +28,15 @@ possible. State:
   The carousel is paused until he says which pieces he meant and why.
 - Waiting for the owner: new dates for the older rules whose day passed
   on 22 December (the ledger-map test is red until then).
+- The owner, 23 December: "Am quite sure the agent is not following the
+  pool standards." TRUE (4zt): no recorded call of order
+  mubinflow-social-1 opened its guide, and on the merged code the ideas,
+  buyer and stranger seats and the film script tool still name no
+  action. Being mended by w-guides-bind (brief of that name; local
+  branch on the lead's machine). No social piece is remade before it is
+  joined and proven live.
+- The pull request check runs again (it had not since 20 December: the
+  old request had fallen too far behind). Pull request 67 replaces 66.
 - Staging still deploys the former branch.
 
 ## START HERE (the lead on any account of the owner)
@@ -40,7 +49,7 @@ repository. Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/briefs/lead-notes.md: commands, open points, ideas, what each
    unit owes, questions already answered (never ask those again).
-3. LEDGER.md, newest entries first (latest: 4yx to 4zr).
+3. LEDGER.md, newest entries first (latest: 4yx to 4zt).
 4. The chat, word for word (addresses, keys and ids removed), newest
    first: docs/history/chat-2026-12-22.md, chat-2026-12-21-evening.md,
    chat-2026-12-20-21.md. The newest is refreshed at every handover
