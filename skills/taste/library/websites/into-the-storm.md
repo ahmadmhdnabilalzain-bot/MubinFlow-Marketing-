@@ -101,8 +101,8 @@ No page loads; the film is one continuous take with fades.
 | Item | Rest | Pointer or press | Time |
 |---|---|---|---|
 | OK | yellow | black on press | 0.1 s |
-| Start the mission | black, yellow text | fills yellow | 0.3 s |
-| Start the mission | yellow | squashes to a line on press | 0.5 s |
+| Start the mission | yellow, dark text | turns black, yellow text | 0.3 s |
+| Start the mission | black, pointer on | squashes to a line on press | 0.3 s |
 | Skip | small, with triangle | not filmed | |
 | Header links | small white | not filmed | |
 
@@ -181,3 +181,47 @@ button press did nothing, the return visit's did; a wait of
   budget.
 
 Still unseen: beyond the plane, header forms, not-found, tablet.
+
+## Return walk, checker's reading (0 to 4:33)
+
+Times are seconds in the return desktop recording.
+
+- Arrival: the page wipes up from the bottom (4.2 s). A ring turns bottom
+  left while the heading types in (5.3 to 7.3 s). OK grows from a line
+  (8.2 to 8.7 s); then one can act. OK pressed at 31 s wipes to black
+  (0.3 s), shrinks away, and the header fades in by 32.3 s. Sound starts
+  at 31.9 s.
+- Film: date tag 38.7 s; lines type in over about 1 s; the camera orbits
+  to straight down (44.4 to 46.5 s); SOS rises 46.9 to 48.8 s; face, then
+  mountain (56.7 to 58.7 s); title letters arrive out of order (59.8 to
+  62 s); the button opens from a yellow line at 61.6 s.
+- After the press (89.4 s): the title fades (1 s), a black helicopter
+  flies in from the top over the mountain, and spoken lines appear as
+  small centred subtitles with a small label under them. One unbroken
+  flight to 110 s, with a white-out around 103 to 106 s.
+- Deploy step: the scene darkens (110 s), thin frame lines draw round the
+  helicopter, a dashed line with a yellow arrow points down, a "deploy
+  the team" box types in, then day and hour tags in the frame corners
+  (111.6 s). It waits: rotor, hover sway and snow, nothing else, to at
+  least 4:33. The pointer becomes a small diamond (109 s).
+
+## Where this stands
+
+- Not marked. No "Second look" table yet; the site is not `studied`.
+- Sheets counted by `tools/sheets-seen.mjs` (ten a second):
+
+| Walk | Sheets made | Counted as seen |
+|---|---|---|
+| first desktop | 111 | 32 |
+| return desktop | 482 | 8 |
+| return phone | 69 | 0 |
+| first phone | 1 | 0 |
+
+  Return desktop sheets 9 to 120 were also shown, in lots of more than
+  eight, so they do not count. The lines above rest on them: check them.
+  First-desktop sheets 33 to 111 must be opened again.
+- Still open: the sheets above; all of the return walk after 4:33; the
+  phone walk; past the crashed plane; header forms (look, send nothing);
+  not-found; tablet; cloud volumes. No machine was rented.
+- Next step: fetch with `kept fetch`, cut with `tools/visit-shots.mjs`,
+  open at most eight sheets at a time, then one visit for the open items.
