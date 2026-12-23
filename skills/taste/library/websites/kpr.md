@@ -38,7 +38,9 @@ Kinds seen:
   viewer (trailer 0:41 with a play ring) and a column of file data.
 - Protocol: its own blue theme, tabs Vision, World, Characters, Portal,
   Union, a sphere drawn as a thin circle with waving lines, and the button
-  "Hold [spacebar] for K.A.I mode".
+  "Hold [spacebar] for K.A.I mode". Further down, numbered chapters
+  ("Chapter 01 Vision") with a line-drawn round emblem that keeps changing
+  shape over a painted cloud band.
 - About: one statement in huge capitals, then two tilted film cards.
 - Sign in: not a page but a panel (section 11).
 - Legal: Privacy Policy, Terms of Service, License in the footer. Privacy
@@ -168,7 +170,10 @@ bleed art elsewhere.
 - The two-line mark at top left opens a black panel from the left, about
   44% of the width; the page behind washes out to pale. Six names in huge
   capitals: the current one sits in a lime notched box with its page
-  number, a hovered one in a white box with its number.
+  number, a hovered one in a white box with its number, its letters
+  scrambling as the box arrives.
+- The language choice opens a small white list above "US-EN". The page
+  behind the open panel still scrolls, to the footer.
 - Below them: Connect, Buy on, language, year; a sound mark at the foot
   and a cross to close. Escape did not close it in the walk.
 - Phone: the panel fills the screen: "Discover", the six names, the current
@@ -180,7 +185,10 @@ bleed art elsewhere.
 ## 10. Page changes
 
 Chapters meet by notched, tilted sheets sliding over each other. To About:
-white loader, about 1.6 s (303.9 to 305.6 s).
+white loader, about 1.6 s (303.9 to 305.6 s). Journal, an article, Gallery,
+Media and Protocol each open through a short white loader with a small mark.
+In the Gallery, grey tiles stand for about a second before the portraits. On
+Media the floating files drift and move with the scroll.
 
 ## 11. Buttons, links, cursor
 
@@ -189,6 +197,7 @@ white loader, about 1.6 s (303.9 to 305.6 s).
 | Menu mark | two lines | a box draws round it | opens the panel |
 | Menu name | white capitals | white notched box | page opens |
 | Header name | small grey | bullet, rest dim | jump |
+| Journal card | white card | ground turns black | article page |
 | Portrait | flat tile | picture insets in tile | black panel |
 | Sign in | white notched tab | pointer only | panel, page dims |
 | Play ring | circle and triangle | ring stays | film fills screen |
