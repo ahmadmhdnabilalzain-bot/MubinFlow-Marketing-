@@ -40,8 +40,14 @@ describe("starting with payments on", () => {
   it("stops the server as it starts", async () => {
     for (const [k, v] of Object.entries(bad)) vi.stubEnv(k, v);
     vi.stubEnv("NEXT_RUNTIME", "nodejs");
+    const exit = vi.spyOn(process, "exit").mockImplementation((c) => {
+      throw new Error(`exit ${c}`); });
+    const said = vi.spyOn(console, "error").mockImplementation(() => {});
     const { register } = await import("../src/instrumentation");
-    await expect(register()).rejects.toThrow(/payment keys/);
+    await expect(register()).rejects.toThrow("exit 1");
+    expect(said).toHaveBeenCalledWith(expect.stringMatching(/payment keys/));
+    exit.mockRestore();
+    said.mockRestore();
   });
   it("opens no sign-up world on the stand-in provider", async () => {
     for (const [k, v] of Object.entries(bad)) vi.stubEnv(k, v);

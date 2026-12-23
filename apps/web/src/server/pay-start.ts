@@ -28,3 +28,12 @@ function keysNamed(env: Env): boolean {
 export const payStartRefusal = (env: Env = process.env) =>
   standInRefused(env) && env.MARKETING_SIGNUP === "scripted"
     && !keysNamed(env) ? NO_PAY_KEYS : null;
+
+/** Stops the process: a thrown error would leave Next listening and
+ * answering 500 to everything. */
+export function stopIfPayRefused(env: Env = process.env) {
+  const refusal = payStartRefusal(env);
+  if (!refusal) return;
+  console.error(refusal);
+  process.exit(1);
+}
