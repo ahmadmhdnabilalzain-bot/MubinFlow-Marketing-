@@ -39,7 +39,9 @@ Scroll does not move the page: a push with enough speed starts a timed
 change that runs on by itself for 3 to 9 s after the hand stops. One push
 of 900 wheel units in 0.6 s passed a chapter (once, after a reload, it did
 not; 1650 did); 300 sprang back; 500 passed from the second crystal. Some
-recordings also hold a half-way state for 3 to 6 s; why was not settled.
+recordings also hold a half-way state for 1 to 6 s (first change on
+desktop 6.1 to 8.6 s, ring passage on phone 176.3 to 179.4 s), and a short
+push can hold 3 s and spring back.
 Seconds below are from rec-walk-desktop.mp4; frame names are in the store.
 
 Ch 1, igloo (ch1-igloo-first/last.jpg)
@@ -73,9 +75,10 @@ Change to ring, about 3.5 s (change3-ring-assembling.jpg)
 Ch 4, ring (ch4-ring-first/last.jpg)
 - Camera: head on. It lights 1 to 2 s after it closes (once it stood unlit
   6 s until a further push), brightening as the camera creeps closer; a
-  triangle mesh glows in the opening and rays spill past the rim.
+  triangle mesh glows in the opening and rays spill past the rim. A broken
+  inner ring, the group's mark, stands in the opening.
 
-Change 4, dive, about 2 s (change4-dive.jpg)
+Change 4, dive, 2 to 3 s (change4-dive.jpg)
 - The camera accelerates through the opening; the ring passes the edges;
   a bright core remains and becomes beads.
 
@@ -101,7 +104,8 @@ the bright core seen from above, then returns.
 - Igloo: dozens of rounded blocks, arched entrance, light at the edges.
 - Crystals: faceted rough ice with frost patches and the brand object
   inside, seen through bent light.
-- Ring: thick segmented torus. Room: domed hall, ceiling light ring,
+- Ring: thick segmented torus with a broken inner ring as the mark. Room:
+  domed hall, ceiling light ring,
   stepped grooved plinth.
 - Contact objects: thousands of matte beads holding a shape.
 - Moving alone: blocks, crystals, penguin, faint drifting words behind.
@@ -218,10 +222,11 @@ three social links. Nothing was sent.
 - Same world composed for a tall screen: logo and manifesto in two top
   columns, scene in the middle, sound switch bottom left. "Scroll down to
   discover" shows as on desktop and fades on the first flick.
-- A single gentle swipe only turns the camera; two or more quick flicks
-  change chapter. All chapters and detail pages are present; detail text is
+- A single gentle swipe only turns the camera or smears the foot of the
+  picture and springs back; two or more quick flicks change chapter. All chapters and detail pages are present; detail text is
   larger and full width; a finger drag scrambles the letters it passes.
-  60 frames a second.
+  60 frames a second. A tap on a crystal opens its page: Close in corner
+  brackets top right, Summary, Discover, Visit.
 - Tablet 768 x 1024: the desktop composition narrowed, "Scroll down" kept,
   same chapters by flicks, 60 frames a second.
 
@@ -294,6 +299,12 @@ visit (rec2-*.mp4); walks and hovers re-checked at 10 to 30 a second.
 | Added | | idle loop, click smear, link rows |
 | Timings | ring, penguin, sound | corrected on full-size sheets |
 | Store | rec-contact kept | it is a copy of the slow scroll |
+| 3, 4 Ring | plain torus | holds the group's broken-ring mark |
+| 3 Dive | about 2 s | 2 to 3 s |
+| 17 Swipe | turns the camera | often smears and springs back |
+
+The main walk and the phone walk opened again in full, at most eight at
+once: desktop 42 of 42 sheets, phone 95 of 95 sheets.
 
 Still unseen: frame rate during a change; why a change sometimes holds
 half way; the links (not followed); the sound by ear; the tablet in motion
