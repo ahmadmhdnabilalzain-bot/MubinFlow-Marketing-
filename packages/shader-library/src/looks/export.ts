@@ -78,8 +78,13 @@ const MOUNT = `function mfLook(box, cfg) {
   io.observe(box);
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
+  const q = matchMedia("(prefers-reduced-motion: reduce)");
+  const calm = () => { if (!q.matches) return;
+    cancelAnimationFrame(raf); draw(cfg.still); };
+  q.addEventListener?.("change", calm);
   raf = requestAnimationFrame(tick);
   return () => { free(); io.disconnect();
+    q.removeEventListener?.("change", calm);
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;
@@ -153,8 +158,13 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   io.observe(box);
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
+  const q = matchMedia("(prefers-reduced-motion: reduce)");
+  const calm = () => { if (!q.matches) return;
+    cancelAnimationFrame(raf); draw(cfg.still); };
+  q.addEventListener?.("change", calm);
   raf = requestAnimationFrame(tick);
   return () => { free(); io.disconnect();
+    q.removeEventListener?.("change", calm);
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;

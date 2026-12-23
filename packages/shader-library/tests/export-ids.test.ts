@@ -38,3 +38,27 @@ describe.skipIf(!chromiumFound())("two exports on one page", () => {
     expect(per).toEqual([1, 1, 1]);
   }, 30_000);
 });
+
+describe.skipIf(!chromiumFound())("an export left running", () => {
+  it("stops when reduced motion is asked for", async () => {
+    const { browser, page } = await openPage(" ");
+    await page.evaluate(() => {
+      const proto = WebGL2RenderingContext.prototype;
+      const draw = proto.drawArrays;
+      const w = window as unknown as { draws: number };
+      w.draws = 0;
+      proto.drawArrays = function (...a) { w.draws++; draw.apply(this, a); };
+    });
+    await page.setContent(`<body>${html(LOOKS[0]!)}</body>`);
+    const draws = () => page.evaluate(
+      () => (window as unknown as { draws: number }).draws);
+    await page.waitForTimeout(400);
+    expect(await draws()).toBeGreaterThan(1);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForTimeout(200);
+    const after = await draws();
+    await page.waitForTimeout(400);
+    expect(await draws()).toBe(after);
+    await browser.close();
+  }, 30_000);
+});
