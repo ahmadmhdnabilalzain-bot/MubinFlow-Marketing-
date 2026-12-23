@@ -11,21 +11,24 @@
 - Store: kept star-atlas. Main site rec-055-desktop (144 s), Experience
   rec-074-desktop (287 s, first walk), inner pages rec-030-desktop, return
   visit 015-desktop (473 s, the whole flight) and 025-tablet, phone
-  rec-070, rec-094, rec-008 and rec-012. Times are on rec-074 unless
+  rec-070, rec-094, rec-008 and rec-012, last return 002-desktop (478 s,
+  saved as rec-20261223-213022-r4-002). Times are on rec-074 unless
   another is named.
 
 ## 1. Page list
 
 Main site: home, game pages (Galia Expanse, game modes, fleet, life in
 Galia, fleet command, holosim, labs), marketplace and play links.
-Experience: the flight, Roadmap (a floating gallery), News and info,
-Support and contact, Team and jobs, legal pages, PDF papers. Visited: both
-homes, the Galia page, Roadmap, News, Support, Team, the privacy policy.
-Not visited: the other game pages, the other legal pages. Not-found: the
-main site answers with the storage service's raw XML error on a white page;
-the Experience has its own: "Sorry, something went wrong", one line saying
-the content may have moved, "Error: 404" and one Return home button on the
-off-white ground.
+Experience: the flight, Roadmap (a floating gallery), News and info, Support
+and contact, Team and jobs, legal pages, PDF papers. Visited: both homes,
+the Galia page, Roadmap, News, Support, Team, the privacy policy, the terms
+of service (cream ground, revision date, a boxed arbitration notice,
+contents list). Holosim is a separate title screen on its own subdomain:
+blue vortex art, the name giant behind, one button that starts the game,
+legal links, no scroll. Not-found: the main site answers with the storage
+service's raw XML error on a white page; the Experience has its own: "Sorry,
+something went wrong", one line saying the content may have moved, "Error:
+404" and one Return home button on the off-white ground.
 
 ## 2. Arrival
 
@@ -67,8 +70,10 @@ and a light-year counter at bottom left track the way. Times below are on
    Scenes: a domed station, yellow over red over blue, from a speck to
    wider than the screen (2:55 to 3:01); five planets joined by thin red
    lines (3:03 to 3:07).
-3. A booming space economy (named on the rail). This walk jumped from the
-   rail straight to chapter 4, so its own title card was not seen.
+3. A booming space economy, "Be part of the intergalactic prosperity"
+   (002). Scenes: "Mining Town", asteroids of dots that open into a long
+   arc as the camera passes; "The Marketplace", a thin station, then a
+   planet growing beside it, then the station ringed Explore.
 4. Aboard your starship, "Equip your ship for deep space travel" (3:53).
    Scenes: a ship maker's long ringed hull (4:13 to 4:21); a figure in a
    suit for the crew quarters (4:23 to 4:38); one hangar ship, then three,
@@ -156,7 +161,9 @@ marks, the pointed one in orange; marks go back to plain on leaving.
 The third name is "A booming space economy"; the diamond repeats the
 fifth.
 A click on a name jumps there: the fourth chapter's title is up about 1 s
-after the click (3:52 on 015).
+after the click (3:52 on 015); chapters 2 and 3 and the end mark were
+tried on 002. On the faction scene the rail gives way to a short line with
+two diamonds.
 
 Menu: closed, a three-bar mark left of the logo; pointed at, a ring draws round
 it and it turns into a cross. Opening, from 4:42.3: a soft disc rushes from the
@@ -187,10 +194,14 @@ chapters join through empty rings.
 | Entry links | small caps | sky darkens round the disc | page |
 | Play now | white slab, arrows | arrows trade shades, hand | not pressed |
 | Menu mark | three bars | ring, becomes cross | menu |
-| Menu page | name and white star | ringed orange point | not pressed |
+| Menu page | name and white star | ringed orange point | loads page |
 | Rail mark | number in a diamond | chapter names open | jumps there |
-| Character "+" | thin circle | not read | one stays, ring orange |
-| Trailer link | caps and triangle | hand only | card |
+| Character "+" | thin circle | hand | one stays, ring orange |
+| Trailer link | caps and triangle | hand only | film |
+| End picture | still, play mark | hand | full-screen film |
+| Sound switch | small bars | hand | sound off, then on |
+| Roadmap filter | four small words | underline | set swaps, 1 s |
+| Roadmap picture | art, "+" caption | tilts to pointer | detail view |
 | End buttons | slab, and outline | arrows trade shades | not pressed |
 | Main site bar link | small mono | teal underline | page |
 | Main site bar title | small mono | row fills cyan | list stays open |
@@ -198,18 +209,31 @@ chapters join through empty rings.
 System cursor only. Economy figures count up when they come into view: first
 seen at about a fifth of their value, final about 2.4 s later (83.2 to
 85.6 s on 055). Closing the sign-up card removes it at once. Pressing a
-character's "+" (tablet) fades the other two, rings the circle twice in
-orange and writes the faction's name and one line under the figure.
+character's "+" fades the other two and rings the circle twice in orange;
+a second press brings the three back. On the tablet the name and line sit
+under the figure, on the desktop at the right: ONI Region (alien species),
+MUD Territory (humankind), Ustur Sector (androids).
 
 ## 12. Play
 
 Scroll drives the flight and back; scrolling up replays a scene in reverse
 order. The Galia page holds a film with the browser's own controls, four
 figures, three cards, five numbered first steps and six feature buttons.
-The rail gives a map and a count. The three "+" marks choose a
-faction. Dragging did not turn the view. Roadmap: scroll walks past
-pictures hung at depths; a four-item filter at the lower right (not used).
-A trailer plays in a small card.
+The rail gives a map and a count. The three "+" marks show a
+faction. Dragging did not turn the view.
+
+Roadmap (002): a loader of about 4 s, then pictures hung at depths, each
+with a ringed "+" and a two-line caption (a release and its status, a ship
+and its class), a progress line at left and four filters low right:
+Everything, Factions, NFT poster, Spaceships. A press underlines the word
+and swaps the set in about 1 s. The "+" itself does nothing visible. A
+press on a picture washes to a plum-navy view: title, a few paragraphs,
+status, an outward link, a round cross; the large picture loads in about
+2 s and Escape closes it. A pointer dragged over a picture tilts it in
+three dimensions.
+
+The trailer (end picture) darkens the screen, shows a spinner, then plays
+the cinematic full screen on black with a ringed cross top right.
 
 ## 13. Pictures and film
 
@@ -221,8 +245,10 @@ in the flight.
 
 Measured on the track, not heard by a person. Main site: silent. The
 Experience: silent until the click, then sound from that moment on, in a
-loop with a 0.2 s gap about every 63 s. Its switch by the foot "scroll"
-mark was noted on the first visit and not operated.
+loop with a 0.2 s gap about every 63 s. Its switch is the small bar mark
+left of the trailer link: on 002 a press left the track silent from 30.9
+s and a second press brought it back at 43.7 s. After the trailer was
+closed the track stayed silent through the menu and the Roadmap.
 
 ## 15. Words
 
@@ -316,8 +342,27 @@ universe of opportunities", "Explore and conquer"; 4, the ship maker and
 "The crew quarters"; 5, "Player character customisation", "Decide the
 future and direction of Star Atlas".
 
+## Second look
+
+By W-STUDY-CLOSE (lane r4), 2026-12-23.
+
+| Recording | Second look |
+|---|---|
+| Main walk 055, 074 | desktop 182 of 182 sheets |
+| Phone walk 070, 094, 008, 012 | phone 48 of 48 sheets |
+| Return visits 015, 025, 030 | 38 of 38 one-a-second sheets |
+| Return visit 002 | 24 of 24 one-a-second sheets |
+
+Tried on 002 and after it: the sound switch, rail jumps, chapter 3, the
+three faction marks, the end picture's film, the menu, the Roadmap's
+filters, detail view and tilt, the terms page, the Holosim title screen,
+frame rate at phone size (60).
+
+Unseen: the game itself and Play now (they start a game or a sign-up);
+the other game pages and legal pages and the PDF papers (not opened);
+what any form does (nothing is typed or sent); the main site at tablet
+size (the tablet walk was the flight only).
+
 ## Where this stands
 
-Second look by W-STUDY-CLOSE (lane r4), in progress. Main site 055: 63 of
-63 sheets seen at own size. Experience 074: 119 of 119. Phone walk (070,
-094, 008, 012): 48 of 48. Next the other recordings and the return visit.
+Second look finished; ready for the lead. Not marked.
