@@ -1,0 +1,24 @@
+Web app audit: live proof, 2026-12-23
+Branch claude/w-audit-web. Real code; scripted stand-ins for every
+model, e-mail and payment step. No paid call, no live service.
+
+Build
+  pnpm --filter @payroll/marketing-web build: passed.
+  tsc --noEmit in apps/web: passed.
+  node tools/check-lines.mjs: line length ok.
+
+Tests
+  apps/web unit and component tests: 160 files, 1195 passed.
+  apps/web browser tests (tests/e2e): 18 files, 94 passed, run in
+  batches.
+
+Walk in Chromium at 375 px on the development server
+  sign-up: e-mail code, business step, refused step keeps the words,
+    finishes at checkout.
+  opened and fit the phone width: client home, account, orders,
+    messages, documents, study, waiting, setup, profile, support, ads
+    order form.
+  support: a refused message keeps the topic, then is sent.
+  Arabic: account, home, support and orders, right to left, fit the
+    phone width.
+  page errors: 0.
