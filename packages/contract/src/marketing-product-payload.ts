@@ -123,8 +123,9 @@ export const MarketingAccountLimitPayload = z.strictObject({
   limit: Money,
 });
 
-/** The payload bodies this record adds, by their `type`. */
-export const MarketingPayloadBody = z.discriminatedUnion("type", [
+/** The bodies an agent may ask to have carried out. A send is not
+ * one: it is kept by `message_send` alone. */
+export const MarketingRequestPayloadBody = z.discriminatedUnion("type", [
   MarketingRemovePostPayload,
   MarketingModeratePayload,
   MarketingUpdateCampaignPayload,
@@ -136,6 +137,11 @@ export const MarketingPayloadBody = z.discriminatedUnion("type", [
   MarketingBoostPayload,
   MarketingActivatePayload,
   MarketingAccountLimitPayload,
+]);
+
+/** The payload bodies this record adds, by their `type`. */
+export const MarketingPayloadBody = z.discriminatedUnion("type", [
+  ...MarketingRequestPayloadBody.options,
   MarketingSendPayload,
 ]);
 export type MarketingPayloadBody = z.infer<typeof MarketingPayloadBody>;
