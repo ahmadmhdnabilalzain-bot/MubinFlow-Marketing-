@@ -71,20 +71,21 @@ Change to ring, about 3.5 s (change3-ring-assembling.jpg)
 - Curved ice segments rise from below, turn and lock into one ring.
 
 Ch 4, ring (ch4-ring-first/last.jpg)
-- Camera: head on. It creeps closer while the ring lights from within; a
-  triangle mesh glows across the opening, rays spill past the rim.
+- Camera: head on. The ring stands unlit 4 to 7 s, then lights from
+  within as the camera creeps closer; a triangle mesh glows in the opening
+  and rays spill past the rim.
 
-Change 4, dive, about 3 s (change4-dive.jpg)
+Change 4, dive, about 2 s (change4-dive.jpg)
 - The camera accelerates through the opening; the ring passes the edges;
   a bright core remains and becomes beads.
 
 Ch 5, contact room (ch5-room-overhead/level.jpg)
-- About 3 s: camera swings from straight above the plinth to eye level and
+- 1.5 to 2 s: camera swings from straight above the plinth to eye level and
   eases; beads gather into a penguin meanwhile.
-- By itself: the penguin turns without stopping; the ceiling ring glows.
+- By itself: the penguin turns, once in about 4 s; the ceiling ring glows.
 - Words: the three names fade in at the foot once the camera is level.
 
-Change back, about 6 s (change5-blocks-return.jpg)
+Change back, 2.5 to 6 s (change5-blocks-return.jpg)
 - The camera drops again; loose blocks fly in from all sides and lock into
   the dome; the manifesto decodes last.
 
@@ -154,10 +155,10 @@ OverpassIP: X), "Visit" with a website link; text fades out at the top.
 ## 10. Page changes
 
 Chapters: section 3. Opening a detail: the crystal swells and smears with
-red and cyan fringes for about 1.2 s, the page turns near black and the
-text decodes in about 0.6 s; the crystal stays as a faint shape. Close
-takes about 0.7 s: the crystal returns oversized and smeared, then shrinks
-into place.
+red and cyan fringes for about 0.8 s, the page turns near black and the
+text decodes in about 0.6 s; the crystal stays faint, the light behind
+drifts at rest. Close takes about 0.7 s: the crystal returns oversized and
+smeared, then shrinks into place.
 
 ## 11. Buttons, links, cursor
 
@@ -183,7 +184,7 @@ only: arrow, then hand.
   also show with no pointer (touch), whenever blocks are apart.
 - The contact carousel has three names, each a shape of beads: LinkedIn is
   the brand's penguin in headphones, "X / Twitter" an X, "Medium" an M.
-  The beads break and re-form within about 3 s. Arrows go both ways; the
+  The beads spray white and re-form in 1 to 2.5 s. Arrows go both ways; the
   neighbouring names show faint at each side.
 
 ## 13. Pictures and film
@@ -194,11 +195,10 @@ No photograph or film: all drawn live; social icons are letters.
 
 Off on a first visit; switch bottom left, on every chapter. A click on a
 carousel arrow also turned it on (seen twice), and the choice is still on
-after a reload; the phone walk, later in the same browser, showed On. The
-sound track is silent until it is on, then never stops. As heard by the
-watcher: continuous cold wind with a low synth drone; soft clicks and hums
-on pointer work; a whoosh or swell under each change; a small chime at the
-crystals. No voice, no melody.
+after a reload. Measured on the track, not heard by a person: silent until
+on, then continuous, most of it under 2 kHz, one 120 s loop with a 0.2 s
+gap; short high-band bursts come and go. What the sounds are (wind, music,
+effects) has not been verified by ear.
 
 ## 15. Words
 
@@ -280,8 +280,8 @@ brands as a logo grid.
 - Use it as an idea to adapt, never a scene to copy.
 ## Second look
 
-2026-12-23, second session: five recordings watched before reading, then a
-12-minute visit on an RTX 4090 (rec2-*.mp4).
+2026-12-23, second session: recordings watched before reading; a 12-minute
+visit (rec2-*.mp4); then every sheet of all 11 recordings at 10 a second.
 
 | Point | Was | Now |
 |---|---|---|
@@ -292,9 +292,9 @@ brands as a logo grid.
 | 7 Type | 13 to 14 px | about 17 to 18 px |
 | 2 Loader | dotted line | characters, retimed |
 | Added | | idle loop, click smear, link rows |
+| Timings | from one walk | every sheet of 11 recordings |
 | Store | rec-contact kept | it is a copy of the slow scroll |
 
 Still unseen: frame rate during a change; why a change sometimes holds
-half way; the links themselves (not followed); the sound by ear (only the
-watcher heard it); the tablet in motion (stills only); whether the phone
-starts with sound on in a fresh browser.
+half way; the links (not followed); the sound by ear; the tablet in motion
+(stills only); whether a fresh phone browser starts with sound off.
