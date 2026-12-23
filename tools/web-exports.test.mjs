@@ -24,7 +24,8 @@ const page = (props) => `<!doctype html><html lang="en" dir="ltr"><head>`
 
 test('the client\'s words read into format, width and frame rate', () => {
   assert.deepEqual(parseExports('WebM, 1920, 120 fps'), { format: 'webm',
-    width: 1920, fps: 120, words: 'WebM, 1920, 120 fps' });
+    width: 1920, fps: 60, words: 'WebM, 1920, 120 fps',
+    reason: 'a clip runs at 30 to 60 frames a second; made at 60' });
   const two = parseExports('mp4 and webm at full hd, 60 frames a second');
   assert.deepEqual([two.format, two.width, two.fps], ['both', 1920, 60]);
   assert.deepEqual(formatsOf(two), ['mp4', 'webm']);
@@ -52,7 +53,7 @@ test('an order holds its choice as the chat floor answer or a '
 
 test('the export file is named by its width and frame rate', () => {
   const e = parseExports('webm 4k 120 fps');
-  assert.equal(exportName('abc', e, 'webm'), 'scene-abc-1920w-120fps.webm');
+  assert.equal(exportName('abc', e, 'webm'), 'scene-abc-1920w-60fps.webm');
 });
 
 test('4K is not offered: any spelling is made at 1920, with the '
@@ -89,23 +90,23 @@ const probe = (f) => JSON.parse(spawnSync('ffprobe', ['-v', 'error',
 test('scene-sequence with an export choice files each format in '
   + 'handoff/exports, probed', { skip: !have }, async () => {
   const o = { dir: tmp(), files: [], exports: parseExports(
-    'mp4 and webm, 320 px wide, 12 fps') };
+    'mp4 and webm, 320 px wide, 60 fps') };
   const r = await assemble(page({ looks: ['jade-flute-glass-001',
     'ember-rays-011'], shotSeconds: 1, joinSeconds: 0.3, width: 320 }), o);
   assert.equal(r.ok, true, r.faults);
   const ex = r.baked[0].exports;
   assert.deepEqual(ex.map((x) => x.format), ['mp4', 'webm']);
   for (const x of ex) {
-    assert.match(x.file, /^handoff\/exports\/scene-.*-320w-12fps\./);
+    assert.match(x.file, /^handoff\/exports\/scene-.*-320w-60fps\./);
     const p = probe(path.join(o.dir, x.file));
     assert.equal(p.width, 320);
     assert.equal(Number(p.nb_read_frames), x.frames);
     assert.equal(p.codec_name, x.format === 'webm' ? 'vp9' : 'h264');
   }
-  // the page clip stays the page clip: MP4, 320 here, 24 fps
+  // the page clip stays the page clip: MP4, 320 here, 30 fps
   const clip = r.baked[0].files.find((f) => f.startsWith('baked/')
     && f.endsWith('.mp4'));
-  assert.equal(probe(path.join(o.dir, clip)).r_frame_rate, '24/1');
+  assert.equal(probe(path.join(o.dir, clip)).r_frame_rate, '30/1');
   assert.doesNotMatch(r.html, /handoff\/exports/);
 });
 
@@ -134,7 +135,7 @@ test('the build step tells the maker to place the scene clip when '
       concept: 'c1' }], intake: { file: intake(v) } } });
   const asked = await make({ exports: 'WebM, 1920, 120 fps' });
   assert.match(asked.plan.task, /own video file of a shader scene/);
-  assert.match(asked.plan.task, /webm, 1920 px wide, 120 frames/);
+  assert.match(asked.plan.task, /webm, 1920 px wide, 60 frames/);
   assert.match(asked.plan.task, /place the block scene-sequence/);
   const none = await make({});
   assert.doesNotMatch(none.plan.task, /own video file/);

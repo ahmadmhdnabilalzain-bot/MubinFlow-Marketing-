@@ -25,6 +25,10 @@ export const CLASSES = Object.freeze({
   film: { min: INSTAGRAM.fps.min, max: INSTAGRAM.fps.max, deliver: 30 },
 });
 
+/** What a maker may be asked to write, across the three classes. */
+export const MAKER_FPS = Object.freeze({ min: CLASSES.cinematic.min,
+  max: CLASSES.animation.max, deliver: CLASSES.animation.deliver });
+
 export function classOf(name) {
   const c = CLASSES[name];
   if (!c) throw new Error(`frame-rate class ${name}: name one of `

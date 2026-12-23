@@ -1,4 +1,8 @@
 // The checker: a file and a profile in, pass or each difference out.
+import { measureRate } from "../../../tools/lib/frame-measure.mjs";
+import {
+  limitsAge, type RateClass,
+} from "../../../tools/lib/frame-rate.mjs";
 import { measureFile, type Measured } from "./measure";
 import {
   containerRules, pixelRules, timeRules, type Finding,
@@ -16,6 +20,9 @@ export type CheckOptions = {
   maxAgeDays?: number;
   /** Measure loudness (decodes the sound). On unless false. */
   skipLoudness?: boolean;
+  /** The rule 5ai class of a video (frame rate); "film" when left
+   * out. */
+  rateClass?: RateClass;
 };
 
 export type Staleness = {
@@ -32,6 +39,8 @@ export type CheckResult = {
   /** What the profile asks and could not be measured in this file. */
   notMeasured: string[];
   stale: Staleness | null;
+  /** Told to the team; refuses nothing. */
+  warnings?: string[];
   measured: Measured;
 };
 
@@ -115,5 +124,24 @@ export function checkMeasured(m: Measured, p: DeliveryProfile,
  * a file is uploaded. */
 export async function checkFile(file: string, p: DeliveryProfile,
   opts: CheckOptions = {}): Promise<CheckResult> {
-  return checkMeasured(await measureFile(file), p, opts);
+  const measured = await measureFile(file);
+  const out = checkMeasured(measured, p, opts);
+  if (measured.kind !== "video" || p.kind !== "video") return out;
+  return withRate(out, file, p, opts);
+}
+
+const META = ["instagram", "meta-ads"];
+
+/** The frame-rate rule on a film, and how old Instagram's figures
+ * are (rule 5ai). A Meta ad also asks a fixed rate. */
+async function withRate(out: CheckResult, file: string,
+  p: DeliveryProfile, opts: CheckOptions): Promise<CheckResult> {
+  const v = await measureRate(opts.rateClass ?? "film", file);
+  const faults = [...v.faults];
+  if (p.platform === "meta-ads" && !v.constant) faults.push(
+    "Meta ads ask for a fixed frame rate; this one varies");
+  const old = META.includes(p.platform) ? limitsAge(opts.now) : "";
+  const differences = [...out.differences, ...faults];
+  return { ...out, differences, ok: differences.length === 0,
+    ...(old ? { warnings: [old] } : {}) };
 }

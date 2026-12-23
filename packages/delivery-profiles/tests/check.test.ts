@@ -37,9 +37,22 @@ describe("a film that meets its profile", () => {
 
 describe("a film that breaks a published figure", () => {
   it("is refused for a frame rate under the minimum", async () => {
-    const d = await diffs(reelFile("1080x1920", 24));
-    expect(d.join()).toContain("frame rate is 24 fps; the profile needs "
-      + "at least 30");
+    const d = await diffs(reelFile("1080x1920", 20));
+    expect(d.join()).toContain("frame rate is 20 fps; the profile needs "
+      + "at least 23");
+  });
+
+  it("holds the frame-rate class it is given (rule 5ai)", async () => {
+    const at24 = reelFile("1080x1920", 24);
+    expect(await diffs(at24)).toEqual([]);
+    for (const [rateClass, ok] of [["cinematic", true],
+      ["animation", false]] as const) {
+      const r = await checkFile(at24, reel, { ...NOW, rateClass });
+      expect(r.ok, rateClass).toBe(ok);
+    }
+    const old = await checkFile(at24, reel, { now: "2027-03-01" });
+    expect(old.warnings?.join()).toContain("read on 2026-12-23");
+    expect(old.ok).toBe(true);
   });
 
   it("is refused for a size under the minimum", async () => {

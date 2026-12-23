@@ -2,6 +2,7 @@
 // glb with PBR maps, front/side/back views, 12 second turntable loop,
 // budgets, catalogue. Usage:
 //   node tools/asset-3d.mjs build|render|catalogue|check|all [id ...]
+import { CLASSES } from './lib/frame-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +25,7 @@ import {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const MARKETING_ASSET_DIR = path.join(ROOT, 'lab', 'w-3d-assets');
 const HELD = path.join(MARKETING_ASSET_DIR, 'held');
-const LOOP = { seconds: 12, fps: 15, size: 480 };
+const LOOP = { seconds: 12, fps: CLASSES.animation.deliver, size: 480 };
 
 const heldPath = (id, f) => path.join(HELD, id, f);
 

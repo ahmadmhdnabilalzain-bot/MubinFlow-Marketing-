@@ -27,7 +27,8 @@ export const SOURCES: Record<string, Source> = {
     "https://creators.instagram.com/blog/best-camera-settings-"
     + "instagram-reels"),
   "ig-api": row("IG User Media", FBD + "instagram-platform/"
-    + "instagram-graph-api/reference/ig-user/media"),
+    + "instagram-graph-api/reference/ig-user/media", "platform",
+    "2026-12-23"),
   "fb-export": row("Settings for an edited video on Facebook",
     FBH + "1041366099316573"),
   "fb-photos": row("Photos and videos on Facebook",

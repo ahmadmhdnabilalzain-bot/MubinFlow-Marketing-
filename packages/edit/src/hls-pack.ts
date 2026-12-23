@@ -4,13 +4,14 @@
 // writes a poster (the floor when nothing can play) and a small
 // manifest the site runtime reads. Bandwidths are measured from the
 // segment files, never guessed. Only FFmpeg is used, as a program.
+import { CLASSES } from '../../../tools/lib/frame-rate.mjs';
 import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ff, ffmpeg, ratio } from "./ff";
 
 export const SEGMENT_SECONDS = 2;
-export const MAX_FPS = 30;
+export const MAX_FPS = CLASSES.film.deliver;
 export const MIN_SHORT_SIDE = 240;
 export const TOP_SHORT_SIDE = 720;
 const BITS_PER_PIXEL = 0.07;

@@ -4,6 +4,7 @@
 // embed-target (the files for the client's developer, kept in the
 // build's handoff folder). Each writes files into the build folder; the
 // page holds the clip or the client's words and links.
+import { CLASSES } from './frame-rate.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -76,7 +77,8 @@ export async function bakeSequence({ props, m, dir, exports }) {
     seconds: props.shotSeconds, tracks: track(0.3 + 0.2 * i, 0.9 - 0.1 * i),
     ...(i ? { into: { kind: props.join, seconds: props.joinSeconds } }
       : {}) }));
-  const spec = { shots, width: props.width, fps: 24, format: 'mp4',
+  const spec = { shots, width: props.width,
+    fps: CLASSES.animation.deliver, format: 'mp4',
     crf: 28 };
   const name = `baked/sequence-${hash(JSON.stringify(spec))}`;
   fs.mkdirSync(path.join(dir, 'baked'), { recursive: true });
