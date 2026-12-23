@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2798,
-   "bytes": 14990490
+   "bytes": 14991030
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42837,9 +42837,9 @@
       "polestar.md": [
        "Polestar",
        "phone, tablet. No 3D model and no sound",
-       "0e22a98e2268f691",
+       "2a91ab4fc1566cf0",
        "studies",
-       7205
+       7745
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",

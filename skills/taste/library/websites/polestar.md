@@ -24,7 +24,8 @@ login, fleet.
 
 No loader. White header by 1.4 s on the recording, the hero film of a
 black car on pale grey by 1.5 s, a cookie box in the middle at 3.0 s that
-dims the page (Save choices, Reject all, Accept all). The home sent no
+dims the page (Allow selected, Do not sell my data, Accept all, with
+performance and advertising switches already on). The home sent no
 pre-roll; with nobody touching it the hero loops: the car from behind
 turning slowly, then close shots of the headlight and roof (change at
 about 16 s).
@@ -178,3 +179,14 @@ A cheaper version adds gradients, badges and coloured buttons.
 
 Recipe: one consistent studio photo per model and paint, short road
 clips, one grotesque, a two-tone layout, a pause control on film.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. Corrected:
+the cookie box buttons in point 2. Added: the not-found page is a huge grey
+"404" behind a white car side view, with two lines and a "Return home" button.
+Read at about one picture every five seconds on the desktop and every two on
+the phone, no close-ups: hover and menu timings stand on the first reader's
+word.
+
+Unseen: the pages listed as not opened, 360 view, pressed states.
+
