@@ -16,3 +16,10 @@ PASS a second template renders
 PASS risk words with attachments: علاجنا، للشيخ، وبالقانون
 PASS 45 posts over 30 days: 30 days used, no two at one time
 PASS hashtags of a Sharjah client: #Noor #Sharjah #coldrooms #picture
+
+Follow-up items, same day, same rules:
+PASS ordinary fetch of this machine by name: refused: a local name
+PASS held values: no match inside a word; a grouped phone is caught
+PASS Arabic claim with a pronoun found; a privacy heading left alone
+PASS talk is not a risk word
+PASS a logo for "Noor & Sons" is made
