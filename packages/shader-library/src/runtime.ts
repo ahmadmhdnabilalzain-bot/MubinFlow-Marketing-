@@ -117,8 +117,14 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
       const next = es[es.length - 1]?.isIntersecting ?? inView;
       if (next !== inView) { inView = next; onVisible(); }
     }) : null;
+  const calm = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const turned = (): void => {
+    if (!calm?.matches || stopped || state.mode !== "shader") return;
+    cancelAnimationFrame(raf); state.reason = "reduced-motion"; still();
+  };
   if (choice.mode === "static") still();
   else {
+    calm?.addEventListener?.("change", turned);
     const host = canvas.parentElement;
     if (host && opts.pointer && opts.pointer !== "off")
       feed = createPointerFeed(host,
@@ -131,6 +137,7 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
     stopped = true; cancelAnimationFrame(raf);
     document.removeEventListener("visibilitychange", onVisible);
     watch?.disconnect();
+    calm?.removeEventListener?.("change", turned);
     feed?.dispose(); feed = null;
   };
   return {

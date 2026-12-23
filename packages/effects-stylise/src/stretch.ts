@@ -39,6 +39,8 @@ function mapper(d: StretchDirection, w: number, h: number):
 export function pixelStretch(src: MarketingRaster,
   o: StretchOptions = {}): StyliseResult {
   const k = { ...DEFAULTS, ...o };
+  // A band under one line, or not a whole one, would never move on.
+  k.band = Math.max(1, Math.round(k.band) || DEFAULTS.band);
   const out = copy(src), rand = rng(k.seed);
   const along = k.direction === 'right' || k.direction === 'left'
     ? src.width : src.height;
@@ -50,8 +52,8 @@ export function pixelStretch(src: MarketingRaster,
       const [x, y] = at(u, v0);
       const hit = luma(px(src, x, y)) > k.threshold !== k.dark;
       if (!hit || rand() > k.density) continue;
-      const len = Math.round((k.minLength + rand() * (k.maxLength
-        - k.minLength)) * along);
+      const len = Math.max(0, Math.round((k.minLength + rand()
+        * (k.maxLength - k.minLength)) * along));
       smear(src, out, at, u, v0, Math.min(len, along - u - 1), k.band,
         across);
       streaks++;

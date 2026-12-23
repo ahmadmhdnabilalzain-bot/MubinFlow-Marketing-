@@ -103,6 +103,11 @@ export const MARKETING_MOUNT = `function mfMount(el: any, C: any): () => void {
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   }
   function stop() { cancelAnimationFrame(raf); raf = 0; }
+  function lost(e: Event) {
+    if (dead) return;
+    e.preventDefault(); stop(); still("context-lost");
+  }
+  cv.addEventListener("webglcontextlost", lost);
   function go() {
     if (dead || raf || !seen || document.hidden) return;
     raf = requestAnimationFrame(tick);
@@ -144,6 +149,7 @@ export const MARKETING_MOUNT = `function mfMount(el: any, C: any): () => void {
     document.removeEventListener("visibilitychange", vis);
     if (io) io.disconnect();
     if (q.removeEventListener) q.removeEventListener("change", mq);
+    cv.removeEventListener("webglcontextlost", lost);
     var x = gl.getExtension("WEBGL_lose_context");
     if (x) x.loseContext();
     cv.remove();
