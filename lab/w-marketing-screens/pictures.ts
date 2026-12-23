@@ -1,9 +1,13 @@
-// Our own tea photographs, for the demo tea house.
+// Our own tea photographs, for the demo tea house: no picture of a
+// person, six different ones so a month does not repeat itself.
 import path from "node:path";
 
-const DIR = path.resolve(import.meta.dirname,
-  "../claude/w-kit-visual/pictures");
-const NAMES = ["tea-square", "tea-detail", "tea-wide"];
+const LAB = path.resolve(import.meta.dirname, "..");
+const KIT = "claude/w-kit-visual/pictures";
+const MAIL = "w-motion-email-visual/pics";
+const FILES = [`${KIT}/tea-square`, `${KIT}/tea-detail`,
+  `${KIT}/tea-wide`, `${MAIL}/tea-hero`, `${MAIL}/tea-pastry`,
+  `${MAIL}/tea-room`];
 
 export const picture = (n: number) =>
-  path.join(DIR, `${NAMES[(n - 1) % NAMES.length]}.jpg`);
+  path.join(LAB, `${FILES[(n - 1) % FILES.length]}.jpg`);

@@ -1,0 +1,55 @@
+/* A product page with a story: its last word is the same accent scene. */
+.pp-end{background:var(--accent);color:var(--accent-ink);border:0;
+padding-block:clamp(4rem,9vw,7rem);justify-content:center;
+flex-direction:column;text-align:center}
+.pp-end .pp-name{color:var(--accent-ink);font-size:clamp(1.75rem,4vw,3rem)}
+.pp-end .pp-live i{background:var(--accent-ink)}
+.pp-end .btn{background:var(--accent-ink);color:var(--paper);
+border-color:var(--accent-ink)}
+.pp-end :focus-visible{outline-color:var(--accent-ink)}
+.sty-own{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+align-items:center;overflow:clip;
+padding:clamp(2.5rem,6dvh,5rem) var(--edge) 5rem;
+background:radial-gradient(60% 55% at 72% 55%,
+color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%)}
+.sty-own::before{content:none}
+.sty-own h1{font-size:clamp(2.5rem,5vw,5rem);line-height:1.04;margin:0;
+text-wrap:balance}
+html[lang=ar] .sty-own h1{font-size:clamp(2.25rem,4.4vw,4.25rem);
+line-height:1.35}
+.sty-side{display:flex;flex-direction:column;align-items:flex-start;
+gap:1.25rem}
+.sty-side>*{margin:0}
+.sty-side .btn{text-align:center;justify-content:center;
+text-wrap:balance}
+/* finished work, set in depth: the piece being approved in front */
+.sty-collage{display:grid;grid-template-columns:5fr 7fr;gap:1rem;
+list-style:none;margin:0;padding:0;overflow:visible;mask-image:none}
+.sty-collage li{min-inline-size:0;align-self:center}
+.sty-collage li:first-child,
+.sty-collage li:nth-child(2):last-child{grid-row:span 2}
+@media(min-width:64rem){
+.sty-collage{perspective:1800px}
+.sty-collage li:first-child{transform:rotateY(8deg) translateZ(40px)}
+.sty-collage li:nth-child(2){transform:rotateY(-9deg)}
+.sty-collage li:nth-child(3){transform:rotateY(-9deg) translateX(-24px)}
+html[dir=rtl] .sty-collage li:first-child{transform:rotateY(-8deg)
+translateZ(40px)}
+html[dir=rtl] .sty-collage li:nth-child(n+2){transform:rotateY(9deg)}
+}
+@media(min-width:64rem){
+.sty-own .sty-set{padding-inline-end:3rem}
+.sty-detail{display:grid;grid-template-columns:1fr minmax(0,30rem);
+column-gap:5rem;align-items:center;max-inline-size:80rem;
+margin-inline:auto}
+.sty-detail .sty-words{display:block;margin:0}
+.sty-detail .sty-words h2{margin-block-end:2rem}
+.sty-detail>.sty-shot{margin:0;grid-column:2;grid-row:1;
+inline-size:100%}
+.sty-detail .sty-note{grid-column:2}
+.sty-own{grid-template-columns:5fr 7fr;column-gap:4rem;
+min-block-size:min(46rem,calc(100dvh - 5rem))}
+.sty-own .sty-desk{transform:perspective(1800px) rotateY(-9deg)}
+html[dir=rtl] .sty-own .sty-desk{transform:perspective(1800px)
+rotateY(9deg)}
+}

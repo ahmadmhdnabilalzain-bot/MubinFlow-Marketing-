@@ -11,6 +11,7 @@ import { hardenSite } from '../site-harden.mjs';
 import { wrapLines } from '../site-layer.mjs';
 import { renderPage } from './render.mjs';
 import { stageScript } from './stage.mjs';
+import { toldHome } from './story/styles.mjs';
 import { scriptOf, withScript } from './pages/script.mjs';
 import { NEEDS_FILE } from './pages/needs.mjs';
 import { kindOf } from './pages/kind.mjs';
@@ -38,7 +39,7 @@ async function writeOne(t, ctx, check) {
   // a composed page may carry one small script of its own; the staged
   // home adds its first screen's to it
   const own = [scriptOf(t.page, ctx), t.page.key === 'home' && ctx.first
-    ? stageScript : null].filter(Boolean).join('\n') || null;
+    && !toldHome(ctx) ? stageScript : null].filter(Boolean).join('\n') || null;
   const built = own ? withScript(html, ctx.out, runtime, own)
     : await assemble(html, { dir: ctx.out, files: ctx.files, runtime,
       ...(ctx.catalogueFile

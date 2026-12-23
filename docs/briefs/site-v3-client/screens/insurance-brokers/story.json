@@ -1,0 +1,249 @@
+{
+ "product": "MubinFlow - Insurance Brokers",
+ "cover": {
+  "desk": "broker-home",
+  "phones": [
+   "flow-3",
+   "flow-5"
+  ],
+  "own": {
+   "desk": "broker-renewals",
+   "phone": "broker-renewals-phone"
+  },
+  "about": "broker-insurance"
+ },
+ "flow": {
+  "answers": "How does a quote become a policy?",
+  "steps": [
+   "flow-1",
+   "flow-2",
+   "flow-3",
+   "flow-4",
+   "flow-5"
+  ],
+  "names": [
+   "stepAbout",
+   "stepPapers",
+   "stepQuotes",
+   "stepPay",
+   "stepPolicy"
+  ]
+ },
+ "thread": {
+  "answers": "What does your brokerage team work on?",
+  "screen": "broker-quotes",
+  "phone": "broker-quotes-phone"
+ },
+ "shelf": {
+  "answers": "What do your clients see?",
+  "screens": [
+   "side-cover",
+   "side-cards",
+   "side-members"
+  ]
+ },
+ "records": [
+  {
+   "id": "claim",
+   "views": [
+    {
+     "screen": "view-claim-broker",
+     "line": "broker-home",
+     "device": "desk",
+     "marks": {
+      "en": [
+       [
+        0.1875,
+        0.1235,
+        0.0768,
+        0.0238
+       ],
+       [
+        0.7636,
+        0.4695,
+        0.0466,
+        0.0354
+       ]
+      ],
+      "ar": [
+       [
+        0.7357,
+        0.1219,
+        0.0768,
+        0.0269
+       ],
+       [
+        0.213,
+        0.4933,
+        0.0466,
+        0.0311
+       ]
+      ]
+     }
+    },
+    {
+     "screen": "view-claim-client",
+     "line": "client-claims",
+     "device": "phone",
+     "marks": {
+      "en": [
+       [
+        0.0846,
+        0.5397,
+        0.8308,
+        0.0327
+       ],
+       [
+        0.2923,
+        0.6782,
+        0.1668,
+        0.0327
+       ]
+      ],
+      "ar": [
+       [
+        0.0846,
+        0.5202,
+        0.8308,
+        0.037
+       ],
+       [
+        0.5214,
+        0.675,
+        0.1668,
+        0.037
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "person",
+   "views": [
+    {
+     "screen": "view-person-broker",
+     "line": "broker-home",
+     "device": "desk",
+     "marks": {
+      "en": [
+       [
+        0.2365,
+        0.3561,
+        0.0537,
+        0.0274
+       ]
+      ],
+      "ar": [
+       [
+        0.7331,
+        0.3795,
+        0.0537,
+        0.0311
+       ]
+      ]
+     }
+    },
+    {
+     "screen": "view-person-client",
+     "line": "client-claims",
+     "device": "phone",
+     "marks": {
+      "en": [
+       [
+        0.1855,
+        0.141,
+        0.2453,
+        0.0423
+       ],
+       [
+        0.0846,
+        0.3103,
+        0.8308,
+        0.0327
+       ]
+      ],
+      "ar": [
+       [
+        0.1855,
+        0.1523,
+        0.2453,
+        0.0479
+       ],
+       [
+        0.0846,
+        0.3349,
+        0.8308,
+        0.037
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "company",
+   "views": [
+    {
+     "screen": "view-company-broker",
+     "line": "broker-home",
+     "device": "desk",
+     "marks": {
+      "en": [
+       [
+        0.2133,
+        0.4232,
+        0.6843,
+        0.0537
+       ],
+       [
+        0.2133,
+        0.5061,
+        0.6462,
+        0.0537
+       ]
+      ],
+      "ar": [
+       [
+        0.1024,
+        0.4558,
+        0.6843,
+        0.0605
+       ],
+       [
+        0.1406,
+        0.5455,
+        0.6462,
+        0.0605
+       ]
+      ]
+     }
+    },
+    {
+     "screen": "view-company-portal",
+     "line": "company-fleet",
+     "device": "phone",
+     "marks": {
+      "en": [
+       [
+        0.041,
+        0.3917,
+        0.9179,
+        0.0654
+       ]
+      ],
+      "ar": [
+       [
+        0.041,
+        0.4081,
+        0.9179,
+        0.0741
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "crops": {}
+}
