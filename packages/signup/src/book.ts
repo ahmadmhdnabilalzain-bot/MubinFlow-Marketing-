@@ -35,6 +35,10 @@ export interface Book {
   order(client: string, id: string): Promise<Order | null>;
   orders(client: string): Promise<Order[]>;
   saveOrder(o: Order): Promise<void>;
+  /** Gives the study order's credit to one order, or back (null). False
+   * when another order holds it: of two at once, one gets it. */
+  claimCredit(client: string, study: string, order: string,
+    free?: boolean): Promise<boolean>;
   /** Opens the job an order is (LEDGER 4lm step 1), once: a second
    * call for the same order gives the same job. Null when the client
    * has no folder yet. */
@@ -128,6 +132,20 @@ export function storeBook(store: MarketingStore,
         ? await store.replace(o.client, "signup-order", to, had.version)
         : await store.create(o.client, "signup-order", to);
       if (!r.ok) throw new Error(`order not kept: ${r.code}`);
+    },
+    async claimCredit(client, study, order, free) {
+      for (let i = 0; i < 5; i++) {
+        const had = await get(client, "signup-order", study);
+        const o = had?.record as Order | undefined;
+        if (!had || !o) return false;
+        if (o.creditedTo && o.creditedTo !== order) return false;
+        const { creditedTo: _was, ...rest } = o;
+        if (!free && o.creditedTo === order) return true;
+        const r = await store.replace(client, "signup-order",
+          free ? rest : { ...o, creditedTo: order }, had.version);
+        if (r.ok) return true;
+      }
+      return false;
     },
     async openJob(client, order, kind, title) {
       const had = await list(client, "job");

@@ -9,7 +9,7 @@ import { CLIENT, freshDb, hand, host } from "./kit";
 afterEach(() => { vi.unstubAllEnvs(); });
 
 describe("the scripted provider in production", () => {
-  it("takes no call-back signed with a secret anyone can read",
+  it("takes no call-back at all, however it is signed",
     async () => {
       vi.stubEnv("NODE_ENV", "production");
       const s = await signupOf(await host(await freshDb()));
@@ -17,13 +17,14 @@ describe("the scripted provider in production", () => {
         kind: "paid", session: "scripted-session-1", client: CLIENT,
         period: "o-1", amount: 100, currency: "AED" });
       expect(await s.callback(c.body, c.signature))
-        .toMatchObject({ ok: false, code: "bad-signature" });
-      // the host's own call-back still goes through
+        .toMatchObject({ ok: false, code: "not-connected" });
+      // the test provider is closed here, even to the host itself
       const own = s.callPending({ id: "evt-2", kind: "paid",
         session: "none", client: CLIENT, period: "o-1", amount: 100,
         currency: "AED" });
       expect(await s.callback(own.body, own.signature))
-        .toMatchObject({ ok: false, code: "unknown-session" });
+        .toMatchObject({ ok: false, code: "not-connected" });
+      expect(s.provider).toBe("none");
     });
 });
 
