@@ -83,9 +83,15 @@ test('the pre-check counts retakes and the music bed in the estimate',
 
 test('the proof doors leave no temp folder behind', async () => {
   const { clip, tone } = await import('./lib/genfilm-proof-doors.mjs');
-  const ours = () => fs.readdirSync(os.tmpdir()).filter((n) => /^(clip|tone)-/
-    .test(n)).length;
-  const before = ours();
-  clip({ secs: 1 }); tone(1);
-  assert.equal(ours(), before);
+  // a temp folder of its own: other test files make clips at the same time
+  const own = tmp();
+  const was = process.env.TMPDIR;
+  process.env.TMPDIR = own;
+  try {
+    clip({ secs: 1 }); tone(1);
+    assert.deepEqual(fs.readdirSync(own), []);
+  } finally {
+    if (was === undefined) delete process.env.TMPDIR;
+    else process.env.TMPDIR = was;
+  }
 });
