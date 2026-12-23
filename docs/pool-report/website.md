@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-79 commits touched the pool's map, scope, cards or door in the last day:
+80 commits touched the pool's map, scope, cards or door in the last day:
+- Wrap-up: where both studies stand; Messenger left unmarked
 - tracing-art: mend arrival, chapters, ledger, tablet, not-found from all
   sheets
 - star-atlas: mend flight, rail, ending, not-found and tablet from all sheets
@@ -18,13 +19,12 @@ token is counted as four characters unless a line says it was measured.
 - Lightship study at full depth: ready for the second look: lightship
 - Second look: Lando Norris checked against its recordings
 - Second look: BBF method note
-- Messenger study: keep our own limits out of the public file
 
-Ingest journal: 737 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 738 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4966 sources, 27953 KB.
+4966 sources, 27954 KB.
 
 | segment | sources | size |
 | --- | --- | --- |

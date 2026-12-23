@@ -252,11 +252,11 @@ on a large screen, and a camera that enters walls and the character.
 
 ## Second look
 
-23 December 2026, by a later checker (check-3). Stored recordings at ten a
-second: desktop walk 60 of 60 sheets, phone 16 of 16 and 19 of 19, all
-opened. Then one return visit (rec 017-desktop, 027-tablet of check-3). It
-replaces an earlier look made from a sample. The writer's later mends
-were merged in; where they differed, the frames of this look stand.
+23 December 2026, by a later checker (check-3). Sheets truly seen, counted
+by tools/sheets-seen.mjs: desktop 40 of 60, phone 16 of 16 and 0 of 19.
+The rest were asked for in large batches and may never have arrived. Then
+one return visit (rec 017-desktop, 027-tablet of check-3). The writer's
+later mends, made from all desktop and phone sheets, were merged in.
 
 | Point | Corrected or added |
 |---|---|
@@ -270,9 +270,12 @@ Unseen: a finished errand; what the sounds are, by ear.
 
 ## Where this stands
 
-Sheets seen of made: desktop 60 of 60, phone 16 of 16 and 19 of 19, opened
-by check-3 (the checker tool counts fewer for this session, because it
-reads only the session's recent record). Not marked studied. Open, from
+Sheets seen of made (tools/sheets-seen.mjs): desktop 40 of 60, phone 16 of
+16 and 0 of 19; the two sound pictures not seen. To open, at most eight at
+once: desktop sheets 041 to 060 and all of the second phone walk
+(rec-052). Claims in this study that rest on those stand on the writer's
+reading, not on a second look.
+Not marked studied. Open, from
 the lead: finish one errand to its reward and the list afterwards; walk
 with the list open (seen once, not timed); hover and press of the outfit
 button, its arrows and the ten gestures at thirty a second; the kinds of
