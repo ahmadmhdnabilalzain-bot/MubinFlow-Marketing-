@@ -85,3 +85,27 @@ test("a placeholder cannot carry any other edit in with it", () => {
     assert.equal(onlyRedacted(was, now), false, now);
   }
 });
+
+test("a name takes no neighbouring word with it", () => {
+  for (const [was, now] of [
+    // a day, a place and a sentence's first word beside the name
+    ["We met Sara Vale Monday.", "We met [Founder]."],
+    ["Sara Vale Dubai office", "[Founder] office"],
+    ["Then Ask Sara Vale today.", "Then [Founder] today."],
+    // across a sentence's end, and across a paragraph
+    ["by Sara Vale. Prices rise.", "by [Founder] rise."],
+    ["by Sara Vale\n\nPricing\n\nIt rose.", "by [Founder]\n\nIt rose."],
+    // a word the file also writes small is an ordinary word
+    ["Sara Vale Clinic. The clinic opens.", "[Founder]. The clinic opens."],
+  ]) {
+    assert.equal(onlyRedacted(was, now), false, was);
+  }
+});
+
+test("a name with initials, a title or particles still passes", () => {
+  for (const name of ["Sara Vale", "Dr. Sara A. Vale", "Omar bin Salem",
+    "Sara al Vale"]) {
+    assert.ok(onlyRedacted(`Ask ${name} first.`, "Ask [Founder] first."),
+      name);
+  }
+});
