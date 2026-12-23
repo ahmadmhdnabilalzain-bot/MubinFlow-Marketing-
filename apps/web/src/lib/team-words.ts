@@ -23,6 +23,8 @@ export const KINDS: Record<string, L> = {
   "form-flood": l("A website form is far busier than usual. Look whether "
     + "it is an attack", "نموذج في أحد المواقع يستقبل أكثر من المعتاد "
     + "بكثير. تحققوا إن كان هجومًا"),
+  "form-unsent": l("Website enquiries could not be e-mailed to a client",
+    "تعذر إرسال استفسارات الموقع إلى العميل بالبريد"),
   "host-backup-confirmed": l("The client confirmed their host's backup. "
     + "The site can be published", "أكد العميل وجود نسخة احتياطية عند "
     + "المستضيف. يمكن نشر الموقع"),

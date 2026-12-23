@@ -9,6 +9,10 @@
  ],
  "lines": {
   "site-forms": {
+   "full": [
+    "This form cannot take more messages today. Please try ",
+    "again tomorrow or contact the business another way."
+   ],
    "digest": [
     "{count} more enquiries from your website form"
    ],
