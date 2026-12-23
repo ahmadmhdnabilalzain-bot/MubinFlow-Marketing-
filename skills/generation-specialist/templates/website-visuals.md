@@ -55,7 +55,9 @@ One block per asset. Fields, in order:
   named next) | blender-exact-shape | graphic.
 - edit of: the asset id this is an edit of; only for route edit.
 - exact shape of: the real object that must keep its shape; only for
-  Blender (a client's product packshot).
+  Blender (a client's product packshot). Blender renders a model the
+  client supplied or one that was scanned or generated: it never builds
+  the object from shapes, and with no such model the route is edit.
 - prompt: the prompt, as data. For an edit, only what changes, and what
   must stay as it is. No clay layout copied into the picture model.
 - model: the model or tool as the host lists it, with its variant.

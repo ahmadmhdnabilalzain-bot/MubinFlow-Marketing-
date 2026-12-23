@@ -13105,6 +13105,23 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": [
+    "skills/generation-specialist/examples/najma-websit",
+    "e-visuals.md"
+   ],
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
