@@ -4976,3 +4976,7 @@ The owner's words are in
   the shape follows the platform, and where a maker's page or an earlier
   decision of his differs the guide's last part says which holds
   (`docs/briefs/attachments/owner-film-guide.md`).
+- **5ay** (2026-12-23) Owner, asked 4K or the current size: "yea no 4k.
+  1080p and 720p". Rule: films are made and delivered in 1080p and 720p
+  only; no 4K request, enlargement or export until he says so (4vz
+  stands, without its month).

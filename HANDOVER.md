@@ -23,7 +23,8 @@
 > weaker lines replaced, mubinflow.ae through the flow. After the film
 > method: Blender blocking of shots.
 > WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 dollars at most);
-> 4K on or off (off until he answers, 4vz). Nothing paid before a yes.
+> nothing paid before a yes. Sizes are settled: 1080p and 720p, no 4K
+> (5ay; the block in code is unit w-film-sizes).
 > Visited (36): Lando Norris, Messenger, Siena film (r3), Autopilot
 > (r12), Everswap, Oryzo (r10), Igloo, KPR (r9), Good Meat, Kombu (r18),
 > Sea Shepherd (r22), Penderecki's Garden, Benno's Light (r19), Hubtown,

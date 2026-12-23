@@ -1393,5 +1393,14 @@
    "docs/briefs/attachments/owner-film-guide.md"
   ],
   "why": "filed as a guide; not yet in the agents' calls or checks"
+ },
+ {
+  "id": "5ay",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-film-sizes.md"
+  ],
+  "why": "films in 1080p and 720p; the refusal in code is briefed"
  }
 ]
