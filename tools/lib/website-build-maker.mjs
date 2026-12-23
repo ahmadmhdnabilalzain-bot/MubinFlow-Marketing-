@@ -43,6 +43,7 @@ import { exportsOf, formatsOf } from './web-exports.mjs';
 import { hasSiteDocs } from './site-build/inputs.mjs';
 import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
+import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -214,7 +215,7 @@ export const differenceNote = (note) => (note ? '\n\nThe built page was '
  * system text, once, for every seat (4vc). The model
  * is the loop's: Sonnet drafts and adjusts, Opus reviews. */
 export function buildMaker(deps = {}) {
-  return async (ctx) => {
+  const make = async (ctx, paid) => {
     // the pre-make gate (4tp, 4tr): before any model call
     const gate = premake({ kind: 'website', madeBy: 'agent-flow',
       inputs: [], prompt: '', checklist: ctx.guidelines?.files ?? [] },
@@ -261,12 +262,13 @@ export function buildMaker(deps = {}) {
     const started = Date.now();
     // every call of the five-step loop (4ty) passes the gateway under
     // the job, the step named by the loop's step
-    const asked = (c) => withUsage({ actions: ACTIONS,
+    const metered = (c) => withUsage({ actions: ACTIONS,
       job: ctx.jobNumber,
       step: `website-build-${c.step}`, role: ROLE, service: 'website',
       root: deps.jobsRoot,
       spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ ...c,
       system: `${SYSTEM}\n\n${c.system}` }));
+    const asked = paid.ask(metered);
     let n = 0;
     // the Opus review sees the page at 390 and 1440 px (fix-seat-sees)
     const look = deps.look ?? (async ({ text }) => {
@@ -392,6 +394,9 @@ export function buildMaker(deps = {}) {
       orderFileVersion: ctx.order.orderVersion ?? 1 }],
     cost };
   };
+  // the whole-site build keeps its own seat answers (site-work)
+  return (ctx) => paidOnce(ctx.file, 'website-build',
+    (paid) => make(ctx, paid));
 }
 
 /** The build as the document the change chat and the client's review

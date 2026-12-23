@@ -1,0 +1,94 @@
+// What a maker has paid for and not yet filed, kept beside the order: a
+// draft answer and a rendered picture, each under the hash of what was
+// asked (the way the whole-site build keeps its seat answers). A held
+// review, a restart or a passing fault replays them; a finished make, or
+// an answer our own code refuses, clears them.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { dirOf } from './make-util.mjs';
+
+const sha = (v) => crypto.createHash('sha256').update(JSON.stringify(v))
+  .digest('hex').slice(0, 24);
+/** Set on what the model or picture seam itself threw. */
+const SEAM = Symbol('seam');
+const seam = async (job) => {
+  try { return await job(); } catch (e) {
+    if (e && typeof e === 'object') e[SEAM] = true;
+    throw e;
+  }
+};
+
+function store(orderFile, step) {
+  // found when used: a refusal before any call needs no order file
+  const folder = () => path.join(dirOf(orderFile), 'paid', step);
+  const at = (key, ext) => path.join(folder(), `${key}.${ext}`);
+  return {
+    read(key) {
+      return fs.existsSync(at(key, 'json'))
+        ? JSON.parse(fs.readFileSync(at(key, 'json'), 'utf8')) : null;
+    },
+    bytes: (key) => fs.readFileSync(at(key, 'bin')),
+    /** The record is written last: a half-written entry is not read. */
+    write(key, value, bytes) {
+      fs.mkdirSync(folder(), { recursive: true });
+      if (bytes) fs.writeFileSync(at(key, 'bin'), bytes);
+      fs.writeFileSync(`${at(key, 'json')}.tmp`, JSON.stringify(value));
+      fs.renameSync(`${at(key, 'json')}.tmp`, at(key, 'json'));
+    },
+    clear() {
+      if (!orderFile || !fs.existsSync(folder())) return;
+      for (const f of fs.readdirSync(folder())) {
+        fs.rmSync(path.join(folder(), f), { force: true });
+      }
+    },
+  };
+}
+
+/** The draft step of `ask` replayed when already answered. Review and
+ * adjust are asked afresh: an unreadable one must not be replayed. */
+const askOnce = (kept, seen) => (ask) => async (c) => {
+  if (c.step !== 'draft') return seam(() => ask(c));
+  const asked = sha(['ask', c.model, c.system, c.task]);
+  // the same words asked twice in one run are two answers, not one
+  seen.set(asked, (seen.get(asked) ?? 0) + 1);
+  const key = `${asked}-${seen.get(asked)}`;
+  const have = kept.read(key);
+  if (have) return have;
+  const r = await seam(() => ask(c));
+  kept.write(key, { text: r.text, model: r.model, costUsd: r.costUsd,
+    ...(r.callId ? { callId: r.callId } : {}) });
+  return r;
+};
+
+/** A render replayed when the same one was already paid for. `of`: what
+ * names it (the unit, the stage, the prompt, the model, the pictures). */
+const renderOnce = (kept) => async (of, render) => {
+  const key = sha(['render', of]);
+  const have = kept.read(key);
+  if (have) return { ...have, png: kept.bytes(key) };
+  const r = await seam(render);
+  const { png, ...rest } = r;
+  kept.write(key, rest, png);
+  return r;
+};
+
+export const refsKey = (refs) => refs.map((r) => sha(
+  Buffer.from(r.bytes).toString('base64')));
+
+/** Runs one maker over what it paid for before. `make({ ask, render })`
+ * returns the maker's result. */
+export async function paidOnce(orderFile, step, make) {
+  const kept = store(orderFile, step);
+  const tools = { ask: askOnce(kept, new Map()), render: renderOnce(kept) };
+  try {
+    const r = await make(tools);
+    // held: the drafts wait for the review; anything else is finished
+    if (!(r?.ok === false && r.code === 'not-connected')) kept.clear();
+    return r;
+  } catch (e) {
+    // our own refusal of an answer: the next run asks for a new one
+    if (!e?.[SEAM]) kept.clear();
+    throw e;
+  }
+}
