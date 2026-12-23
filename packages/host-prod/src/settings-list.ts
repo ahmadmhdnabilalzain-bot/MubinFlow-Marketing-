@@ -195,6 +195,8 @@ const WEB = rows("optional", [
   ["MARKETING_MAINTENANCE_RETRY_SECONDS", "retry hint in maintenance",
     "a default"],
   ["MF_VISUAL_EVIDENCE", "where visual evidence is read", "a default"],
+  ["HTTPS_PROXY", "outbound proxy of the web app's page reader",
+    "pages are read directly"],
 ]);
 
 export const SETTINGS: readonly Setting[] = [...ALWAYS, ...PRODUCTION,

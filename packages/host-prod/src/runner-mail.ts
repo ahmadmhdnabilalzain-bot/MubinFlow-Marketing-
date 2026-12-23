@@ -130,8 +130,10 @@ Promise<DrainOut> {
   const rows = await h.db.query("select o.key, o.value from host_kv o "
     + "where o.area = 'outbox' and not exists (select 1 from host_kv d "
     + "where d.area = 'mail-done' and d.key = o.key) order by "
-    + "o.updated_at, o.key limit $1", [LIMIT]);
+    + "o.updated_at, o.key");
+  // held and waiting rows take no place: the limit is on attempts
   for (const r of rows.rows) {
+    if (out.sent + out.failedTry >= LIMIT) break;
     await one(h, t, String(r.key), parse<Row>(r.value), out);
   }
   const c = await mailCounts(h.db);

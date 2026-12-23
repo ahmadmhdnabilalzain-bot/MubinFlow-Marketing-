@@ -12,12 +12,21 @@ type Store = { save(client: string, order: string, fields: unknown):
   Promise<Saved> };
 const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
 
+/** The most characters of typed words an address carries safely. */
+const CARRIED = 6000;
+
 /** What the client typed, carried back so a refused form is not
- * emptied; each value is kept short. */
+ * emptied. A value goes back whole or not at all: an empty box is seen,
+ * a cut address is not. */
 function keepTyped(u: URLSearchParams, f: FormData) {
+  let left = CARRIED;
   for (const [k, v] of f) {
-    if (k !== "order" && !k.startsWith("$") && typeof v === "string"
-      && v !== "") u.append(k, v.slice(0, 200));
+    if (k === "order" || k.startsWith("$") || typeof v !== "string"
+      || v === "") continue;
+    const size = new URLSearchParams([[k, v]]).toString().length;
+    if (size > left) continue;
+    left -= size;
+    u.append(k, v);
   }
 }
 
