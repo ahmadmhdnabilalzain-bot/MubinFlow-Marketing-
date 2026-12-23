@@ -1058,6 +1058,46 @@
       "recommendation": [
         "Ads follow 4yz: English alone unless the brief asks."
       ]
+    },
+    {
+      "id": "naming-rivals",
+      "question": "May a client's copy name a rival?",
+      "answer": [
+        "No. Name the category of alternative, never the",
+        "rival."
+      ],
+      "condition": [
+        "A client who asks for a named comparison is an owner",
+        "question, not a writer's choice."
+      ],
+      "authority": "LEDGER 4ze (owner, 2026-12-22)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "LEDGER.md",
+          "line": 4597,
+          "says": "no rival is named",
+          "becomes": "Stays"
+        },
+        {
+          "file": [
+            "skills/copywriter/frameworks/static-ad-copy-formats.md"
+          ],
+          "line": 32,
+          "says": "a brand if the comparison file is cleared",
+          "becomes": "Never a rival brand"
+        },
+        {
+          "file": [
+            "skills/compliance/comparative-and-endorsements.md"
+          ],
+          "line": 196,
+          "says": "hold and ask",
+          "becomes": "Refused; say the category"
+        }
+      ]
     }
   ]
 }
