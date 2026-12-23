@@ -22,7 +22,10 @@
   excellence, purpose, legacy). Visited, down and part of the way up.
 - Projects: a "how to use" card, then the map, a project list panel, one
   project panel and its picture viewer. Visited.
-- About: statement, facts, three figure cards, values, "work with us".
+- About: opens on "shape the future" over bright streaks of light, then a
+  one-line claim, a large statement about forty years in the city, a short
+  facts block (former name, chairman), three figure cards, values, "work with
+  us".
 - Contact: headline over the scene, then the form. Visited, not sent.
 - News: a grid of press items (picture, source, date, headline, a plus button),
   an article count above it, more rows load while scrolling. Careers: "build
@@ -81,6 +84,13 @@ fringes, about 0.9 s) and a plain camera move with the text fading out in about
    our projects. The bottom bar becomes web address and four social icons. A
    push back up dims the valley to the ridge line.
 
+Seen on the full pass of walk 2: in Purpose the camera keeps sliding along
+the ridges by itself, one small blue spark drifts down past the headline and
+leaves, and a lit ridge rises into the top of the frame. Going to Legacy the
+Purpose text fades (0.6 s), the camera clears the ridge onto the lit town
+(about 1 s), and the headline letters fill in from the middle outwards (about
+1.2 s) while the footer unscrambles into the web address.
+
 Headline subjects, in order: building the future of property; leading in
 development; a network of experts; building what others only imagine; shaping
 land with purpose; defining tomorrow's landscape. Share of the scroll: one push
@@ -130,7 +140,8 @@ pale panels sit on the dark world.
 A thin rounded frame with two cut corners is inset about 40 px. Logo top left;
 nav, login and menu top right; chapter rail at left middle; story text centred
 in the lower half; a bottom bar holds sound (left), scroll hint (centre) and
-chat (right). The middle and top are left to the scene.
+chat (right). On content pages a faint block in that bar widens with the
+scroll. The middle and top are left to the scene.
 
 ## 9. Menu and moving about
 - Header: five text links, login and a pale "menu" button stay on every page.
@@ -153,6 +164,14 @@ chat (right). The middle and top are left to the scene.
   (scroll, drag, click) with "enter the map". It showed on the first visit, not
   on a later one (rec-029 opened straight on the map).
 - Pages opened by address: black, the loader, then the scene.
+- Page openings after the loader: the headline rises from behind a mask (about
+  0.4 s); on about, streaks of light draw across (about 1 s); on contact,
+  square tiles open the dunes and cube (about 0.8 s).
+- Scrolling a content page: the headline rides up and out, the scene dims and
+  stays behind, the next block rises or unscrambles. On contact the form
+  fields slide up one at a time over the slowly tumbling cube.
+- On the phone, choosing "projects" in the menu showed the loader again (about
+  6 s).
 - List to project: a large panel with cut corners opens over the dimmed map and
   its title decodes. Viewer: fades up over the panel.
 
@@ -230,9 +249,16 @@ former name, chairman and floor area built, under construction and planned.
 - The bottom bar shows sound, "next" (and "previous" after the first chapter)
   and WhatsApp: the walk changed chapters with these buttons, through the same
   tiled swap. No swipe was tried.
+- Nothing advances by itself: the first chapter was held about 50 s with only
+  the cube turning and the water moving.
+- After a tap on next or previous the words fade (about 0.5 s), the camera
+  flies for about 1.5 s, and the new words come back only about 5 s after the
+  tap. Meanwhile the screen has no words and the bar has no buttons.
 - Menu is a full-height panel with centred large links, legal links and social
   icons below.
-- Map fills the screen with a zoom figure, "project list" and filters.
+- Map fills the screen with a zoom figure, "project list" and filters. It grows
+  out of a spot of light (about 1.5 s). At rest no pins or names showed, and no
+  how-to card.
 - Only the first two chapters, the menu and the map were filmed at phone size;
   the other chapters and pages were not.
 - 61 frames a second.
@@ -242,7 +268,8 @@ former name, chairman and floor area built, under construction and planned.
 ## 18. Speed
 First visit: about 64 s to the first scene (cold, RTX 4090, a fast data line).
 Later loads 8 to 12 s. At rest 60 frames a second on desktop, phone size and
-tablet size. Frame rate during changes: no stall seen on the recording; not
+tablet size. On the phone each chapter change left about 5 s without words
+(section 17). Frame rate during changes: no stall seen on the recording; not
 measured. Download size: not measured.
 
 ## 19. The owner's words
@@ -280,21 +307,26 @@ measured. Download size: not measured.
   registration numbers and figures.
 - A small client's site would do less: one scene that loads in under 5 s or a
   still of it at once, readable body text on a solid backing, free scrolling
-  instead of locked pushes, and a short project grid.
+  instead of locked pushes, words on screen within a second of any tap, and a
+  short project grid.
 - Never copy the cube, the canyon or the frame; make the symbol from the
   client's own business.
 ## Second look
 23 December 2026, by a second reader, from the stored recordings. Corrected:
-point 1: news, careers, about ending and not-found page described; point 2:
-loader figures timed on two visits; later loads 6 to 10 s; point 3: tiled swap
-(not a breaking cube), buttons and timings; point 4, 6, 7: cube mark, measured
-colours, decoding everywhere; point 9, 10: menu timing and closing, word hover,
-in-site change; point 11: button, row and map hovers added; "click to enable
-audio"; point 12, 16: project panel, count-up cards, form fields; point 14: an
-unsupported Gemini note removed; point 17: what the phone walk did and did not
-cover. How it was looked at: walk 2 to 1:35 sheet by sheet at 10 a second, after
-that every second or third sheet, changes and the menu again close up; the other
-recordings at one picture a second or slower. Unseen: phone size beyond the
-first two chapters and the map; sound button hover; login, terms, approvals,
-regulation, investor and FAQ pages; a click on a map block; swiping on the
-phone; download weight.
+points 1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 14, 16 and 17 on the first pass
+(pages, loader timings, tiled swap, decoding, menu, hovers, project panel,
+form, phone). Added on the full pass: the about page opening, the page
+openings and scrolling, Purpose and Legacy, the phone's waits and map.
+
+| Walk | Recording | Sheets made | Sheets opened |
+|---|---|---|---|
+| Main desktop | walk 2, 304.6 s | 127 | 127 |
+| Phone | hubtown-phone.mp4, 122.85 s | 43 | 43 |
+
+Sheets are ten pictures a second, standing pictures dropped to one a second.
+The word, row and button hovers were read again at 30 a second and match. The
+other recordings were read at one picture a second or slower.
+
+Unseen: phone size beyond the first two chapters and the map; sound button
+hover; login, terms, approvals, regulation, investor and FAQ pages; a click on
+a map block; swiping on the phone; download weight.

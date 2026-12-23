@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2804,
-   "bytes": 15047187
+   "bytes": 15048850
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42676,9 +42676,9 @@
       "hubtown.md": [
        "Hubtown",
        "drawn city map of its projects, and ordinary co...",
-       "6f5d34d1ebff759d",
+       "cd4f508bf292ace6",
        "studies",
-       16892
+       18555
       ],
       "igloo-inc.md": [
        "Igloo Inc.",
