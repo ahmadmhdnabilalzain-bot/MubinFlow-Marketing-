@@ -79,7 +79,7 @@ describe("graphics memory", () => {
       const f = L.mountFluid(document.getElementById("f"), ${env});
       const before = ${HELD};
       bg.stop(); h.dispose(); f.stop();
-      return [before, ${HELD}]; })()`);
+      return [before, ${HELD}]; })()`) as number[];
     expect(held[0]).toBeGreaterThan(2);
     expect(held[1]).toBe(0);
     await p.context().close();
