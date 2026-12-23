@@ -1,0 +1,313 @@
+# Pebble
+
+- Link: https://pebblelife.com/
+- Kind: an electric trailer maker: product pages and online order
+- Business and audience: buyers of an automated travel trailer
+- Source: the owner's reference list (rule 5af); maker not credited
+- Seen: 2026-12-23, live, RTX 4090: desktop (page drawn 2560 x 1440),
+  phone (520 x 1126 recorded), tablet (1024 x 1366). No sound drawn
+- Store: kept pebble: rec-20261223-172242 (desktop walk, 332 s),
+  rec-20261223-172830 (tablet, 18 s), rec-20261223-153040 (earlier
+  desktop walk, 231 s), rec-20261223-153042 (phone, 30 s); stills listed
+  in pebble-frames.txt: f- chapters, p- page kinds, b- panels, n- phone
+- Sector: automotive and mobility
+
+## 1. Page list
+
+| Page | What it is for |
+|---|---|
+| Home | promise, uses, owners, questions, price and order |
+| Automations, Power, Interior | product pages under one tab strip |
+| Exterior, Design, Technology | the same |
+| Safety, Specs | the same |
+| Community | owner stories and news |
+| Support | warranty, contacts, a form |
+| FAQ | 13 groups of questions |
+| Company | team, hiring |
+| Build and order | choose and price the trailer |
+| Book a tour | a panel over any page |
+| Not found | a plain line and the footer |
+
+Seen: all of these except Power and Design; also not opened: the
+experience pages, team, news, careers, press, login.
+
+## 2. Arrival
+
+No loader. The orange offer strip, header and headline paint at about
+1.5 s on the recording, with the film. A chat button arrives at about
+3 s, a cookie box at 6 to 9 s (Accept and Decline, equal). One can act
+at once. The hero film loops by itself in about 14.8 s with hard cuts.
+
+## 3. Shot list
+
+Home, one centred column about 72 percent wide.
+
+**1. Hero.** "The all-electric Pebble Flow" over "Expand your range",
+then a rounded film (f-hero). One loop, seconds from the start of each
+shot:
+
+| Shot | Picture | Seconds |
+|---|---|---|
+| 1 | drone over a lake road, white truck towing | 1.5 |
+| 2 | two boys on the bed inside, window open | 1.3 |
+| 3 | trailer and car among redwoods | 1.7 |
+| 4 | towing across pale desert, dust | 1.8 |
+| 5 | hands cooking on the counter | 1.7 |
+| 6 | a man folds a wall up into a desk | 1.0 |
+| 7 | bedroom; the window tints and the view fades out | 1.5 |
+| 8 | the dinette table sinks and becomes a bed | 1.2 |
+| 9 | night bed with low light | 1.0 |
+| 10 | campfire under string lights | 1.0 |
+
+**2. The film grows.** The first scroll widens the card to the full
+screen behind the headline; the headline turns white over it and fades
+as the page moves on.
+
+**3. Statement.** Two sentences on automation, setup and weeks of power,
+then "Explore the features" (coral) and "Build your Pebble" (white).
+
+**4. "Intelligent technology. Adventure made easy."** Three tall films
+side by side open into "Towing & propulsion", "Campsite automation",
+"Hitch autonomy" cards; a pointed card widens and shows its sentence
+while the others pale. Then "Explore all features".
+
+**5. "One space. Many lives."** Tabs (weekend escapes, off-grid living,
+backyard studio, work anywhere, emergency backup) over a wide card with
+words left and photo right; the next card waits pale at the edge; arrows.
+
+**6. Self-powered.** A split card: photo, "Self-Powered", battery and
+solar figures, a coral button.
+
+**7. "Real stories from further and wider".** Owner quotes with photo and
+name, arrows.
+
+**8. "Step inside. Feel at home."** A dusk interior film with white words
+and a coral button to see one in person.
+
+**9. "Have questions?"** Five question rows with plus marks, "View the
+full FAQs".
+
+**10. Close.** A tall slate-blue gradient card ("Now Delivering
+Nationwide", monthly figure, "Expand your range", two buttons) that runs
+into a dusk campfire photograph, which slides a little slower than the
+page. Footer.
+
+**Product pages.** One pattern: tab strip; half and half hero (monthly
+figure, headline, one paragraph, "Build your Pebble", a rounded photo or
+film); a numbered vertical line in the middle whose coral thread draws
+down as one reads, the number turning coral when reached, pictures
+alternating left and right; then page extras.
+- Automations: "Hassle free"; "Camping in seconds. Not hours."; hitching
+  with the app, a see-through film of the drive system with regenerative
+  braking, remote control seen from above.
+- Interior: "Modern. Airy."; "Your Pebble. Your way." two top-down floor
+  plans in two tall panels, dark olive and sand; a specification table.
+- Exterior: "Built for anywhere. Anytime."; a greige panel with a
+  rendered side view carrying orange dots for five systems; a gallery
+  with arrows; a specification table in three tabs.
+- Technology: "Easy today. Better tomorrow."; the app, an assistant,
+  updates, a surround-camera drawing.
+- Safety: "Confidence comes standard"; a cut-away render of the frame,
+  crash and weather testing, towing, hitching.
+- Specs: a side index of five sections beside white tables.
+
+**Community**: a couple photo, owner story rows each with a video
+button, a news grid with four filter tabs. **Company**: a window view, a
+team photo, hiring, the closing card. **Support**: "Here to keep you
+moving", warranty in two columns, a drone photo, three contact cards, a
+form. **Not found**: "Not Found / Could not find requested resource."
+
+## 4. Models and scenes
+
+No movable 3D model was seen. The order page shows a studio render of
+the trailer on a sand-to-grey sweep with one soft floor shadow; it stays
+still when nothing is pressed (watched 6 s close up) and is redrawn per
+paint and trim. Everything else is filmed or photographed; the drive and
+frame views are rendered films and stills.
+
+## 5. Materials, light, effects
+
+Warm daylight and dusk film; soft studio light on the render, glossy
+black glazing with soft reflections, satin paint. A frosted header and
+tab bar, rounded cards of one radius, pale neighbours in carousels. No
+grain, glow or particles.
+
+## 6. Colour and theme
+
+Read off the recording: page #eeebe5, offer strip #fd8d5a, dark sand
+cards #d6d2c5, white tables. Dark olive for type and second buttons,
+coral for order, tour and the offer strip, a slate-blue gradient on the
+closing card. The cookie box uses another amber. No theme switch.
+
+## 7. Type
+
+A rounded geometric grotesque for headings and body; a monospace for
+specification tables and the small label on the header buttons. Measured
+on a 1280 x 720 view: hero capitals about 7 percent of screen height,
+page headings about 5, body about 1.7. Medium weight, tight, centred on
+home, left on product pages. Headings fade up; letters do not move
+singly.
+
+## 8. Layout
+
+Centred column, half-and-half heroes, the numbered line down the middle,
+wide sand margins, cards with one corner radius. On the order page the
+picture holds the left two thirds and stays while the choices scroll.
+
+## 9. Menu and moving about
+
+Header: mark; Pebble Flow, Experience, Community; Support, Login; two
+stacked buttons "See it in person / Book a Tour" and "Shipping now /
+Order". No drop-down and no full-screen menu were seen on desktop. A word
+under the pointer gets a sand pill (0.2 s in, the last one fades as
+long). Product pages add the tab strip with a coral line under the open
+tab; on scroll the header and tabs become one frosted floating bar.
+Order pages have their own bar: price, "Order summary", section tabs
+whose coral line follows the scroll. Footer: newsletter (email, postal
+code, consent, a human check) beside link columns. No language switch.
+
+## 10. Page changes
+
+Plain loads. The old page goes, the new one paints in about 1 s, then
+words fade up in order: monthly figure, headline, paragraph, button,
+about 0.2 s apart, all in by 0.85 s. The order page opens with a circle
+that grows from the left until it is the whole picture panel (0.5 s).
+
+## 11. Buttons, links, cursor
+
+| What | At rest | Pointer over | Time |
+|---|---|---|---|
+| Header word | plain | sand pill | 0.2 s |
+| Coral button | coral, dark words | no change seen | |
+| Olive button | olive, white words | no change seen | |
+| Feature film card | narrow with a title | widens, shows text | - |
+| Trim card | white | hand | chosen: coral border draws round it |
+| Chat button | dark round pill | | changes its words by itself |
+
+System cursor. "Read more" links are underlined with a small arrow.
+
+## 12. Play
+
+- Carousels with arrows, use tabs, question rows.
+- Book a tour: a panel slides in from the right (0.2 s) over a dimmed
+  page: two demo sites, "We come to you", a live video tour.
+- Order page: three trims (one a future model), exterior paint, cushion
+  colour, floor plan, solar, awning, upgrades, accessories, finance or
+  cash, a summary. Choosing a trim or paint wipes the new colour across
+  the render from the roof outwards (about 0.25 s). Upgrades and
+  accessories show a small square close-up at the top right of the
+  picture as their list passes.
+- No turning of the trailer, no walk-through, no live hitching.
+
+## 13. Pictures and film
+
+People using the trailer (cooking, sleeping, children, campfire), warm
+evenings and hard desert light, drone views, top-down floor plans, app
+screens, a see-through technical film, small product shots of accessories
+on white, a team photo.
+
+## 14. Sound
+
+None drawn on any recording; no switch.
+
+## 15. Words
+
+Plain and short ("Hassle free", "Modern. Airy.", "Confidence comes
+standard"); benefit before figure; named owners quoted. Headlines two to
+six words. Order: promise, what it does, the uses, owners, questions,
+price and order.
+
+## 16. How it sells
+
+A monthly from-figure on every product hero and the closing card; "Order"
+and "Book a Tour" always in the header; delivery time on each trim in
+green; an order page ending in a summary with monthly figure, number of
+payments, rate and a refundable deposit (nothing ordered); FAQ;
+specifications; support lines by phone and email. Forms were read, not
+filled.
+
+## 17. Phone
+
+Recorded 30 s of the home page. Header: mark, "Order", menu button (the
+open menu was not filmed). Headline in two lines, hero film in a rounded
+card; the same growth to full width on scroll; features become three
+stacked cards with a film, title and paragraph each; use tabs scroll
+sideways over one card with arrows; then self-powered and owner stories.
+Chat button low right. Tablet: headline on one line over a tall film,
+then the statement, buttons and the drone film card.
+
+## 18. Speed
+
+Earlier lane, in our container: first paint 1.5 to 1.7 s, load 2.4 s;
+first load 10.2 MB desktop, 4.6 MB phone. Frames a second on the card
+were not measured.
+
+## 19. The owner's words
+
+- "Interactive 3D exterior and interior walk-through": not seen. Looked
+  on home, Interior, Exterior and the order page: films, photographs,
+  floor plans and a still render that changes with choices.
+- "Real-time automated hitching animation": not seen; hitching is shown
+  in film and words.
+
+## 20. Why it feels expensive
+
+1. One warm palette and one corner shape everywhere.
+2. The product lived in, at dusk, not parked.
+3. Ten short real shots in the first fifteen seconds.
+4. Numbered features that read like a good manual, with a thread that
+   follows the reader.
+5. Price, delivery time and order never hidden.
+
+A cheaper version uses white and blue, one stock clip and rows of icons.
+
+## 21. For our agents
+
+- State the price and monthly figure on the first screen of a product.
+- A tour and an order side by side suit a high-cost purchase.
+- Show one day of use as a run of short shots, not one long film.
+- Number the features, alternate picture and text, let a line track the
+  reading.
+- On an order page keep the picture still and let the choices scroll.
+
+For a small client: three tiers as cards, one render or photo per
+colour, a tour or visit panel, a plain form.
+
+Recipe: ten 1 to 2 s films of real use, studio renders of each option
+from one camera, one rounded type, sand with one accent, fade-up
+sequences, a sticky tab strip, a masked wipe between option renders. Our
+makers could do this with client footage and product renders.
+
+## Second look
+
+2026-12-23, by a checker who did not write the study.
+
+| Walk | Made | Seen |
+|---|---|---|
+| Desktop, ten a second | 106 | 42 |
+| Phone, ten a second | 13 | 0 |
+| Tablet, ten a second | 9 | 0 |
+| Earlier desktop walk, one a second | 12 | 0 |
+
+Close-ups: paint wipe, order picture at rest, tour panel, header hover,
+text fade-up.
+
+Corrected and added: the hero shot list; each product page and what is on
+it; the order page (opening circle, wipe, close-ups, own bar); the tour
+panel's timing; the header pill; the recordings' true names.
+
+## Where this stands
+
+Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 42 of 106,
+phone 0 of 13, tablet 0 of 9, earlier walk 0 of 12. `studied` stays
+null.
+
+**Treat this study as unverified.** The checker opened more than eight
+sheets at once, so most never arrived. The "Second look" text above,
+and what it says was corrected or added, may rest on pictures never
+seen. Check each line against the sheets before relying on it.
+
+Open: a full second look; no return visit was made (Power and Design
+pages, the open phone menu, frames a second).
+
+Next step: open all sheets, at most eight in one turn, then visit.
