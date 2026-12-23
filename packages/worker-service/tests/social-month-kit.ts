@@ -69,7 +69,8 @@ export function monthRig(o: Kit) {
   const mix = o.mix;
   const count = Object.values(mix).reduce((a, b) => a + b, 0);
   const facts: SocialFacts = { briefConfirmed: true, paid: o.paid ?? true,
-    regulated: o.regulated ?? false, count, business: "Kestrel Bakery", perPeriod: mix,
+    regulated: o.regulated ?? false, count, business: "Kestrel Bakery",
+    perPeriod: mix,
     paidAt: new Date(T0).toISOString(),
     ...(o.firstDay ? { firstDay: o.firstDay } : {}) };
   const acts: ClientAct[] = [];
