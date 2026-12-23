@@ -74,6 +74,16 @@ async function main() {
   process.env["MARKETING_BASE_PATH"] = "";
   const w = await jobWorld();
   const records = await jobs(folder);
+  // a website whose restore cannot finish, on the queue
+  process.env["MARKETING_ORDERS_DIR"] = folder;
+  fs.mkdirSync(path.join(folder, "demo-cafe"));
+  const order = path.join(folder, "demo-cafe", "order.json");
+  fs.writeFileSync(order, JSON.stringify({ jobNumber: "DEMO-5",
+    siteLaunch: { restore: { pending: true } } }));
+  const held = "demo-cafe/DEMO-5/launch";
+  await records.put("senior-queue", held, { client: "demo-cafe",
+    order: "DEMO-5", kind: "launch-stuck", status: "open", at: AT,
+    reasons: ["changed since we put our copy there: index.html"] });
   const sent: string[] = [];
   const notify = { put: async (c: string, n: { refersTo: string[] }) => {
     sent.push(`${c} ${n.refersTo.join(" ")}`);
@@ -129,6 +139,21 @@ async function main() {
   await p.locator("[data-testid=retire-lessons] button").click();
   await p.waitForURL(/r=ok/, { timeout: 120_000 });
   say("owner retired it at the desk: saved");
+  const item = `${URL_}/team/queue/item?id=${encodeURIComponent(held)}`;
+  for (const lang of ["en", "ar"]) {
+    const q = await open(390, 844);
+    await q.goto(`${item}&lang=${lang}`, { waitUntil: "networkidle",
+      timeout: 240_000 });
+    await q.screenshot({ fullPage: true, type: "jpeg", quality: 60,
+      path: path.join(out, `close-${lang}-phone.jpg`) });
+    await q.context().close();
+  }
+  await p.goto(`${item}&lang=en`, { waitUntil: "networkidle" });
+  await p.locator("[data-testid=close-restore] button").click();
+  await p.waitForURL(/r=ok/, { timeout: 120_000 });
+  say(`team closed a restore: asked on the order: ${Boolean(JSON.parse(
+    fs.readFileSync(order, "utf8")).siteLaunch.closeRestore)}; button `
+    + `left: ${await p.locator("[data-testid=close-restore]").count()}`);
   await browser.close();
   stop();
   process.exit(0);
