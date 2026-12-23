@@ -157,7 +157,8 @@ export async function marketingSetTask(store: MarketingStore,
   const r = await store.transaction(client, async (tx) => {
     const t = await tx.get(client, "task", id);
     if (!t.ok) return marketingRefuse("store-failed", t.message);
-    const { blockedReason: _r, blockedAt: _a, ...rest } = t.record;
+    const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
+      = t.record;
     const next = blocked === undefined ? { ...rest, state }
       : { ...rest, state, blockedReason: blocked.reason,
         blockedAt: blocked.at,

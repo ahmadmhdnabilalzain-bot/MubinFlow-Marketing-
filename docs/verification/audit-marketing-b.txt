@@ -1,0 +1,22 @@
+Audit, scope marketing-b: live scenario, run 2026-12-23.
+Real services on the in-memory host; model steps are stand-ins;
+no paid call, no message sent.
+
+ok  website job opened C-0042-J001
+ok  the same ask sent twice opens one round
+ok  web developer made the change
+ok  reviewer asked for more
+ok  made again
+ok  approved, round done, back with the client
+ok  job folder holds 10 entries
+ok  the running choice is the one ended
+ok  replies set to agents
+ok  replies set to client
+ok  replies set to agents
+ok  lead phone read as 0501234567
+ok  support entry filed sp-demo-bakery-0001
+ok  one decision filed and one answer queued
+scenario complete
+
+Package suite after the run: 272 files, 3041 tests passed.
+tsc --noEmit: clean. tools/check-lines.mjs: ok.

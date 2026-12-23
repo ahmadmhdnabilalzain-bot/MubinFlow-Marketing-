@@ -102,6 +102,8 @@ def _safe_arg(x):
         opt, value = x.split("=", 1)
         return bool(OPT_RE.match(opt)) and _path_ok(value) \
             and "{work}" not in opt
+    if x.startswith("-") and ("/" in x or "{work}" in x):
+        return False
     return _path_ok(x)
 
 

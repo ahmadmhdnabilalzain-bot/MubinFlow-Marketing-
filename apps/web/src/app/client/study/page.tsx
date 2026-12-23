@@ -4,6 +4,7 @@ import { Card, CardHeader } from "../../../components/app";
 import { num, pct } from "../../../lib/format";
 import { appLine } from "../../../lib/app-lines";
 import { pageTitle } from "../../../lib/page-title";
+import { AutoRefresh } from "../../../components/client/auto-refresh";
 import { ordersOf, studyOf, type StudyView }
   from "../../../server/data/social-form-write";
 import { requireClientPerson } from "../../../server/seat";
@@ -106,6 +107,7 @@ function Waiting({ lang }: { lang: L }) {
     + `@media (prefers-reduced-motion:reduce){.study-word{animation:none;`
     + `opacity:1;display:none}.study-word:first-child{display:block}}`;
   return <div role="status" aria-live="polite" data-testid="study-wait">
+    <AutoRefresh seconds={10} />
     <style>{css}</style>
     <h1 className="app-t-h1">{TITLE[lang]}</h1>
     <p className="relative mt-6 h-8 text-lg">

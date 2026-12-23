@@ -7,16 +7,17 @@ import { utcDay } from "./spend.mjs";
 const NONE = "(no service)";
 const keyOf = (s) => (Array.isArray(s) ? s.join("+") : s) ?? NONE;
 
-/** Sums the Claude calls of `rows` from `since` (a UTC day). Cache
+/** Sums the Claude calls of `rows` from `since` to `to` (UTC days). Cache
  * share = read / (read + write + uncached input); tokensIn already
  * counts the cached tokens, so uncached = tokensIn - read - write. */
-export function costTruth(rows, { since } = {}) {
+export function costTruth(rows, { since, to } = {}) {
   const t = { service: {}, order: {}, model: {}, noService: 0,
-    calls: 0, cost: 0 };
+    calls: 0, cost: 0, held: 0 };
   const claude = calls(rows).filter((r) => r.provider === "anthropic"
-    && (!since || utcDay(r.at) >= since));
+    && (!since || utcDay(r.at) >= since)
+    && (!to || utcDay(r.at) <= to));
   for (const r of claude) {
-    const { cost } = costOf(r);
+    const { cost, held } = costOf(r);
     const u = r.units ?? {};
     const read = r.cacheRead ?? u.cacheRead ?? 0;
     const write = r.cacheWrite ?? u.cacheWrite ?? 0;
@@ -29,7 +30,7 @@ export function costTruth(rows, { since } = {}) {
       o.calls += 1; o.cost += cost; o.read += read; o.write += write;
       o.input += input;
     }
-    t.calls += 1; t.cost += cost;
+    t.calls += 1; t.cost += cost; t.held += held;
   }
   return t;
 }
@@ -54,7 +55,8 @@ export function renderCost(t) {
         + tail);
     }
   }
-  out.push(`Claude total: ${t.calls} calls, USD ${t.cost.toFixed(4)}`);
+  out.push(`Claude total: ${t.calls} calls, USD ${t.cost.toFixed(4)} `
+    + `(held for unknown cost: USD ${t.held.toFixed(4)})`);
   out.push(`lines with no service (old lines): ${t.noService}`);
   return out.join("\n");
 }

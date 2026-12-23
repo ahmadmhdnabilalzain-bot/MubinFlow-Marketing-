@@ -49,10 +49,15 @@ Promise<Done<{ grant: MarketingHostGrant; provider: AssistedProvider }>> {
     client: i.client, jobNumber: i.job, domain: i.domain,
     provider: i.provider, method: "assisted-login", scope: ["records"],
     validForHours: MARKETING_LOGIN_HOURS }, d.now), secretRef: s.ref };
+  const had = await loadGrant(d.env, i.client, g.id);
   const saved = await saveGrant(d.env, g);
   if (!saved.ok) {
     await d.secrets.forget(i.client, s.ref, d.adapter);
     return no(saved.code, saved.message);
+  }
+  // a login given again replaces the first, which is destroyed
+  if (had?.secretRef) {
+    await d.secrets.forget(i.client, had.secretRef, d.adapter);
   }
   return { ok: true, grant: g, provider };
 }
@@ -66,7 +71,11 @@ export async function marketingEndLogin(d: LoginDeps, client: string,
   job: string, _why: EndWhy): Promise<Done> {
   const g = await loadGrant(d.env, client, loginGrantId(job));
   if (!g) return { ok: true };
-  if (g.secretRef) await d.secrets.forget(client, g.secretRef, d.adapter);
+  if (g.secretRef) {
+    const gone = await d.secrets.forget(client, g.secretRef, d.adapter);
+    // the handle is kept until the login is destroyed, to try again
+    if (!gone.ok) return no("forget-failed", "the login was not deleted");
+  }
   const { secretRef: _gone, ...rest } = marketingRevoke(g, d.now);
   const saved = await saveGrant(d.env, rest as MarketingHostGrant);
   return saved.ok ? { ok: true } : no(saved.code, saved.message);

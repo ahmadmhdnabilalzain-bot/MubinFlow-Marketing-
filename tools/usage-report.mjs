@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  gatedFetch, jobDir, mayBeCharged, readCap, readUsage,
+  gatedFetch, heldUsd, jobDir, mayBeCharged, readCap, readUsage,
 } from "./lib/usage.mjs";
 
 const num = (n) => Number(n.toFixed(6)).toString();
@@ -34,6 +34,7 @@ export function summarise(lines, capUsd) {
   const costUsd = lines.reduce((a, l) => a + (typeof l.costUsd
     === "number" ? l.costUsd : 0), 0);
   return { calls: lines.length, costUsd, unknown, capUsd,
+    held: heldUsd(lines),
     byStep: groupBy(lines, "step"), byRole: groupBy(lines, "role"),
     byProvider: groupBy(lines, "provider"),
     byModel: groupBy(lines, "model") };
@@ -109,7 +110,9 @@ export async function renderReport(a, lines, capUsd) {
   const s = summarise(lines, capUsd);
   const first = lines[0]?.at ?? "-", last = lines.at(-1)?.at ?? "-";
   const when = (t) => t.slice(0, 16).replace("T", " ");
-  const within = s.costUsd <= (capUsd ?? 0);
+  // no cap (4ys) is not a cap of nothing; a call that may have been
+  // charged counts at its estimate
+  const within = capUsd === null || s.held <= capUsd;
   return [
     "## Scope", "", `- Job: ${a.job}`, `- At: ${a.at}`,
     `- Step: ${a.at === "delivery" ? "delivery" : a.step}`,

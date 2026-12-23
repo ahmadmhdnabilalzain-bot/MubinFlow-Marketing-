@@ -66,7 +66,14 @@ const SOURCES: readonly string[] = [
     + "\\s+costs?\\b",
   "\\bcosts?\\s+(?:of|per)\\s+(?:generation|generating|a run|each run)\\b",
   "\\btokens?\\s+(?:used|spent|count)\\b",
-  "وكلاء|وقت (?:الآلة|المعالجة|الحوسبة)|تكلفة (?:التوليد|التشغيل)",
+  // agents said to be machines; a business's own agents are its own
+  "(?:وكلاء|وكلاؤ\\p{L}*|وكيل)\\s+(?:ال)?"
+    + "(?:ذكاء|ذكي\\p{L}*|آلي\\p{L}*|أتمتة|افتراضي\\p{L}*)",
+  // agents said to have done the work, before or after the verb
+  "وكلاء\\s+(?:الذين\\s+)?(?:عملوا|أنجزوا|نفذوا|كتبوا|أنتجوا)",
+  "(?:عمل|أنجز\\p{L}{0,3}|نفذ\\p{L}{0,3}|كتب\\p{L}{0,3})\\s+"
+    + "(?:ال)?وكلاء(?!\\s+(?:ال)?(?:عقار|سفر|توزيع|تأمين))",
+  "وقت (?:الآلة|المعالجة|الحوسبة)|تكلفة (?:التوليد|التشغيل)",
 ];
 /** How the work was made, which is the agency's own: how many agents
  * or runs, what it cost the agency, the time the machines took (4bn).

@@ -46,7 +46,7 @@ function doors() {
         : { ok: true }; },
     repair: async (_c, _o, p) => p,
     revise: async (_c, _o, p, req) => ({ ...p, caption: {
-      en: `${p.caption.en} (${req})`, ar: p.caption.ar } }),
+      ...p.caption, en: `${p.caption.en} (${req})` } }),
     acts: async () => acts.splice(0),
     settle: async (_c, _o, id) => { settled.push(id); },
     deliver: async () => { n.deliver++; return { ok: true,

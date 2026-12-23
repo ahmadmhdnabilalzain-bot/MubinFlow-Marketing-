@@ -5,7 +5,7 @@
 // library traps focus in the open dialog, Tab and Shift+Tab move,
 // Enter and Space act, Escape closes the panel.
 import * as CC from "vanilla-cookieconsent";
-import { decide, type Category } from "./state";
+import { decide, langOf, type Category } from "./state";
 import { TEXTS, type Lang, type Texts } from "./texts";
 import type { Store } from "./store";
 
@@ -40,8 +40,7 @@ export interface ConsentOptions { lang?: Lang; store: Store }
 /** Shows the banner until the visitor chooses; a stored choice is not
  * asked again. Returns `showPreferences` for a footer link. */
 export async function mountConsent(o: ConsentOptions): Promise<ConsentUi> {
-  const lang: Lang = o.lang ?? (document.documentElement.lang === "ar"
-    ? "ar" : "en");
+  const lang: Lang = o.lang ?? langOf(document.documentElement.lang);
   const sync = () => {
     const pick: Partial<Record<Category, boolean>> = {};
     for (const c of OPTIONAL) pick[c] = CC.acceptedCategory(c);
@@ -64,8 +63,13 @@ export async function mountConsent(o: ConsentOptions): Promise<ConsentUi> {
         ar: translation(TEXTS.ar) } },
     onFirstConsent: sync, onConsent: sync, onChange: sync,
   });
+  // A choice withdrawn in our store is withdrawn in the library's own
+  // record too, or the next page would read the old answer back.
+  const off = o.store.subscribe((s) => {
+    if (!s.decided) CC.acceptCategory([]);
+  });
   return {
     showPreferences: () => CC.showPreferences(),
-    dispose: () => { CC.reset(); },
+    dispose: () => { off(); CC.reset(); },
   };
 }

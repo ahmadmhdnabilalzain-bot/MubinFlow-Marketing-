@@ -3,7 +3,7 @@
 type Browser = import("playwright").Browser;
 
 export const LOOKS = [
-  { bg: "#f4f1e8", ink: "#24301f", accent: "#5c7a3a", art: 1,
+  { bg: "#f4f1e8", ink: "#24301f", accent: "#5c7a3a", art: 6,
     head: "Tea, without the hurry", cta: "See today's leaves" },
   { bg: "#1d2622", ink: "#eef0e6", accent: "#b7a266", art: 2,
     head: "One cup, poured slowly", cta: "Book a table" },

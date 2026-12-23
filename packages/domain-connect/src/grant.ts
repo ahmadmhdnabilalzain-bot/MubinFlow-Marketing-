@@ -76,11 +76,13 @@ const inside = (name: string, domain: string) => {
 
 function recordRefusal(c: ChangeRequest) {
   const type = (c.recordType ?? "").toUpperCase();
-  if (c.kind === "certificate") {
-    return type === "TXT" || type === "CNAME" || type === "CAA"
-      ? undefined : "a certificate step writes TXT, CNAME or CAA only";
+  const certificate = c.kind === "certificate";
+  if (certificate && !["TXT", "CNAME", "CAA"].includes(type)) {
+    return "a certificate step writes TXT, CNAME or CAA only";
   }
-  if (!SITE_TYPES.has(type)) return `${type || "no"} record type is not ours`;
+  if (!certificate && !SITE_TYPES.has(type)) {
+    return `${type || "no"} record type is not ours`;
+  }
   if (isMail({ type, name: c.name, content: c.value ?? "", ttl: 0 })) {
     return "mail records are never touched";
   }

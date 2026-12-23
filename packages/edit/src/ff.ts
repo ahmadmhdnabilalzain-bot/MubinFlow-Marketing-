@@ -25,6 +25,7 @@ function collect(cmd: string, args: string[]): Promise<Buffer> {
     const p = spawn(cmd, args);
     const chunks: Buffer[] = [];
     p.stdout.on("data", (c: Buffer) => chunks.push(c));
+    p.stderr.resume(); // unread warnings would stall the program
     p.on("error", reject);
     p.on("close", (code) => (code === 0
       ? resolve(Buffer.concat(chunks))

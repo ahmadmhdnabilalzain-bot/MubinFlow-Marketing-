@@ -32,7 +32,11 @@ export function checkUrl(item) {
   if (/_/.test(u.pathname)) {
     out.push(f('warn', url, 'underscore in path', 'use hyphens'));
   }
-  if (/[A-Z]/.test(decodeURI(u.pathname).replace(/%[0-9A-F]{2}/g, ''))) {
+  let path = u.pathname;
+  try { path = decodeURI(path); } catch {
+    out.push(f('error', url, 'broken percent escape', 'fix the string'));
+  }
+  if (/[A-Z]/.test(path.replace(/%[0-9A-F]{2}/g, ''))) {
     out.push(f('warn', url, 'upper case in path',
       'one case; redirect the rest'));
   }

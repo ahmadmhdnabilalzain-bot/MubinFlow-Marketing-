@@ -24,7 +24,9 @@ export function parseArgs(argv) {
 export function refusal({ branch, reason }) {
   if (!branch) return 'a branch name is required';
   if (!reason || !reason.trim()) return 'a non-empty --reason is required';
-  const bare = branch.replace(/^(refs\/heads\/|origin\/)/, '');
+  // git matches a partial ref too: heads/main deletes main
+  const bare = branch.replace(/^(refs\/)?(remotes\/)?(origin\/|heads\/)*/,
+    '');
   if (PROTECTED.includes(bare)) return `refusing to delete ${bare}`;
   return '';
 }

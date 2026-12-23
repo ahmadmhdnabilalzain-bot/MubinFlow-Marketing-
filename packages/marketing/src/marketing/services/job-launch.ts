@@ -63,6 +63,8 @@ export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
     const all = await tx.list(a.client, "job-adjustment",
       (x) => x.jobNumber === a.jobNumber);
     if (!all.ok) return all;
+    if (all.records.some((x) => !x.record.done)) return marketingRefuse(
+      "round-open", "the last change is not done yet");
     const round = all.records.reduce((m, x) =>
       Math.max(m, x.record.round), 0) + 1;
     if (round > MARKETING_REVISION_ROUNDS) return marketingRefuse(

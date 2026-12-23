@@ -37,6 +37,7 @@ async function approval(s: Ops, c: string, job: string,
   const out: string[] = [];
   const rounds = await s.list(c, "job-adjustment",
     (x) => x.jobNumber === job);
+  if (!rounds.ok) out.push("the change rounds cannot be read");
   const open = rounds.ok ? rounds.records.filter((r) => !r.record.done)
     : [];
   for (const r of open) {

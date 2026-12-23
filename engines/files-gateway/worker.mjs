@@ -66,7 +66,11 @@ async function handleSign(req, env, now) {
 
 async function handleObject(req, env, now) {
   const u = new URL(req.url);
-  const key = decodeURIComponent(u.pathname.slice(3));
+  let key;
+  try { key = decodeURIComponent(u.pathname.slice(3)); } catch {
+    return json({ error: "bad address" }, 400);
+  }
+  if (!env.SIGNING_KEY) return json({ error: "not configured" }, 503);
   const exp = Number(u.searchParams.get("exp"));
   const sig = u.searchParams.get("sig") ?? "";
   if (req.method !== "GET" && req.method !== "PUT") return json(
@@ -87,8 +91,10 @@ async function get(env, key) {
 }
 
 async function put(req, env, key) {
-  const len = Number(req.headers.get("content-length"));
-  if (!Number.isFinite(len) || len < 0) return json(
+  const given = req.headers.get("content-length");
+  const len = Number(given);
+  const chunked = given === null && req.headers.has("transfer-encoding");
+  if (chunked || !Number.isInteger(len) || len < 0) return json(
     { error: "content-length required" }, 411);
   if (len > MAX_BYTES) return json({ error: "too large" }, 413);
   await env.BUCKET.put(key, req.body);

@@ -17,7 +17,7 @@ import {
   marketingBillingRefuse, type MarketingBillingAnswer,
   type MarketingBillingEnv as Env,
 } from "./billing-types";
-import { ugcKey, type Ugc } from "./billing-ugc";
+import { ugcKey, ugcStrikes, type Ugc } from "./billing-ugc";
 import { MarketingUgcSweepIn } from "./ugc-input";
 
 type A<T extends object> = Promise<MarketingBillingAnswer<T>>;
@@ -94,9 +94,13 @@ export async function marketingUgcQuiet(e: Env, input: unknown):
     || !marketingUgcSilent({ acceptedAt: r.acceptedAt, now: now.instant })) {
     return marketingOk({ request: r, strike: null });
   }
-  const prior = await e.ports.store.list(l.client, "ugc-strike",
-    (s) => s.creator === r.creator);
-  const kind = marketingUgcStrike(prior.ok ? prior.records.length : 0);
+  const strikes = await ugcStrikes(e, r.creator);
+  if (!strikes) {
+    return marketingBillingRefuse("store-failed", "cannot read the strikes");
+  }
+  // a retry of this very silence is not counted against itself
+  const kind = marketingUgcStrike(strikes.filter((s) =>
+    s.client !== l.client || s.request !== r.id).length);
   const made = await e.ports.store.create(l.client, "ugc-strike",
     MarketingUgcStrike.parse({ creator: r.creator, request: r.id,
       client: l.client, kind, at: now.instant }));

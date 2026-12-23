@@ -38,7 +38,11 @@ async function make(): Promise<KitFiles> {
   return { kit, three };
 }
 
-export const kitFiles = (): Promise<KitFiles> => (cached ??= make());
+export const kitFiles = (): Promise<KitFiles> => (cached ??= make().catch(
+  (e: unknown) => {
+    cached = null;
+    throw e;
+  }));
 
 /** Font files the kit offers a scene at __kit/fonts/<name>. */
 export function kitFont(name: string): Buffer | null {

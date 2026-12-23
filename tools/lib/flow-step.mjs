@@ -8,10 +8,11 @@ export async function refusedBy(flow, argv) {
     if (line.startsWith('REFUSED ')) refused.push(line.slice(8));
     log(...a);
   };
-  process.exitCode = 0;
+  const was = process.exitCode;
   try { await flow.main(argv); } finally {
     console.log = log;
-    process.exitCode = 0;
+    // the step's refusals are returned; only the caller's own code stands
+    process.exitCode = was ?? 0;
   }
   return refused;
 }

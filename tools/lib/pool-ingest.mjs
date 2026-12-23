@@ -101,9 +101,12 @@ async function atPrior(root, j, ctx, place, opts) {
 
 /** The pool with the file in, and its measure. */
 async function apply(root, j, ctx, place, incoming, opts) {
-  const map = withRow(loadMap(root), place.target, opts.service,
-    opts.segment, root);
-  if (map !== loadMap(root)) j.write(MAP_FILE, render(map));
+  // judged by the map as the pool reads it, written to the map as kept:
+  // the rows byName derives stay out of the file
+  const raw = loadMap(root, true);
+  const map = withRow(raw, place.target, opts.service, opts.segment, root,
+    loadMap(root));
+  if (map !== raw) j.write(MAP_FILE, render(map));
   j.write(place.target, incoming);
   settle(root, j, ctx);
   return measure(root, ctx, opts);

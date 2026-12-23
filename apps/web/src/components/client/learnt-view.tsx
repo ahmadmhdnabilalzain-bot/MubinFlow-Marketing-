@@ -30,7 +30,7 @@ export function LearntView({ learnt, l, remove, confirm }: {
   learnt: { wishes: Wish[]; facts: Fact[] }; l: L; remove: Send;
   confirm: Send }) {
   const { wishes, facts } = learnt;
-  return <main data-testid="learnt" className={"app-scope mx-auto grid "
+  return <div data-testid="learnt" className={"app-scope mx-auto grid "
     + "max-w-3xl gap-4 px-4 pb-24 pt-6 md:px-8"}>
     <h1 className="app-t-h1">{w(l, "title")}</h1>
     <p className="app-t-lead">{w(l, "lead")}</p>
@@ -43,5 +43,5 @@ export function LearntView({ learnt, l, remove, confirm }: {
       {x.confirmed ? <Badge tone="ok">{w(l, "confirmed")}</Badge>
         : <Act id={x.id} action={confirm} label={w(l, "right")} />}
       <Act id={x.id} action={remove} label={w(l, "remove")} quiet /></Line>)}
-  </main>;
+  </div>;
 }

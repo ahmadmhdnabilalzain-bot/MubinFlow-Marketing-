@@ -1,0 +1,40 @@
+// An extra shader the GPU will not build, or a context the browser takes
+// away, leaves the gradient.
+import { describe, expect, it, vi } from "vitest";
+import { EXTRA_SHADERS } from "../src/index";
+import { extraMountShader } from "../src/mount";
+
+function rig(compiles: boolean) {
+  const on = new Map<string, (e: unknown) => void>();
+  const gl = new Proxy({} as Record<string, unknown>, {
+    get: (_t, k: string) => () => k === "getShaderParameter" ? compiles
+      : k === "getProgramParameter" ? true : {} });
+  const canvas = { style: {} as Record<string, string>, width: 0,
+    height: 0, clientWidth: 4, clientHeight: 4, getContext: () => gl,
+    addEventListener: (t: string, f: (e: unknown) => void) => on.set(t, f),
+    removeEventListener: () => {} };
+  return { canvas, on };
+}
+const id = EXTRA_SHADERS[0]!.id;
+const hints = { hardwareConcurrency: 8, reducedMotion: false };
+
+describe("extra shader fallbacks", () => {
+  it("shows the gradient when the shader will not build", () => {
+    const { canvas } = rig(false);
+    const m = extraMountShader(canvas as never, id, { hints });
+    expect(m.mode).toBe("gradient");
+    expect(m.reason).toBe("shader-failed");
+  });
+  it("shows the gradient when the context is lost", () => {
+    vi.stubGlobal("document", { addEventListener: () => {},
+      removeEventListener: () => {} });
+    vi.stubGlobal("requestAnimationFrame", () => 1);
+    vi.stubGlobal("cancelAnimationFrame", () => {});
+    const { canvas, on } = rig(true);
+    const m = extraMountShader(canvas as never, id, { hints });
+    on.get("webglcontextlost")!({ preventDefault: () => {} });
+    expect(m.reason).toBe("context-lost");
+    expect(canvas.style["background"]).toContain("gradient");
+    vi.unstubAllGlobals();
+  });
+});

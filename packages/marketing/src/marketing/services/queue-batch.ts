@@ -3,6 +3,7 @@
 import { MarketingBatch, type MarketingSigner } from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingGulfDay } from "./period-at";
 import { marketingAsked, marketingJudge } from "./queue-judge";
 import { marketingReleaseStep, type MarketingReleaseArgs }
   from "./queue-release";
@@ -16,8 +17,6 @@ type ReleaseGate = NonNullable<MarketingReleaseArgs["gate"]>;
 
 const OPEN = ["stored", "held"];
 
-const dayOf = (t: string) => t.slice(0, 10);
-
 /** The posts due in the window that wait for the client; runs inside
  * the caller's transaction. */
 export async function marketingBatchOpenStep(
@@ -25,8 +24,8 @@ export async function marketingBatchOpenStep(
     to: string; now: string; max: number },
 ): Promise<MarketingActAnswer<{ batch: MarketingBatch }>> {
   const l = await s.list(a.client, "action", (x) => x.payload.type
-    === "post" && OPEN.includes(x.state) && dayOf(x.dueAt) >= a.from
-    && dayOf(x.dueAt) <= a.to);
+    === "post" && OPEN.includes(x.state) && marketingGulfDay(x.dueAt) >= a.from
+    && marketingGulfDay(x.dueAt) <= a.to);
   const rels = await s.list(a.client, "release");
   if (!l.ok || !rels.ok) {
     return marketingActRefuse("store-failed", "cannot read");

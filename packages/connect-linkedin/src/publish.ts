@@ -9,7 +9,7 @@ import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { isPost, send, type Ans } from "./api";
 import * as up from "./assets";
 import type { LiCtx } from "./ctx";
-import type { Steps } from "./ledger";
+import { sendOnce, type Steps } from "./ledger";
 import { kindOfFile } from "./media";
 import { little, type Extra } from "./plan";
 import type { Session } from "./session";
@@ -20,13 +20,14 @@ const no = (m: string) => marketingRefuse("operation-not-offered", m);
 type Content = Record<string, unknown> | undefined;
 
 async function create(ctx: LiCtx, client: string, s: Session,
-  p: MarketingPost, x: Extra, content: Content): Ans<Done> {
-  const r = await send(ctx, client, s.token, { method: "POST",
+  p: MarketingPost, x: Extra, content: Content, st: Steps): Ans<Done> {
+  const r = await sendOnce(st, "post", () => send(ctx, client, s.token, {
+    method: "POST",
     path: "posts", json: { author: s.org, commentary: little(p.words!),
       visibility: "PUBLIC", distribution: { feedDistribution:
         "MAIN_FEED", targetEntities: [], thirdPartyDistributionChannels:
         [] }, ...(content ? { content } : {}), lifecycleState:
-        "PUBLISHED", isReshareDisabledByAuthor: x.noReshare } });
+        "PUBLISHED", isReshareDisabledByAuthor: x.noReshare } }));
   if (!r.ok) return r;
   const id = r.headers["x-restli-id"];
   if (!isPost(id)) return marketingRefuse("platform-error", "LinkedIn "
@@ -103,5 +104,5 @@ export async function liPublish(ctx: LiCtx, client: string, s: Session,
   if (!p.words) return bad("LinkedIn's Posts page requires commentary");
   const c = await content({ ctx, client, s, steps }, p, x);
   if (!c.ok) return c;
-  return create(ctx, client, s, p, x, c.content);
+  return create(ctx, client, s, p, x, c.content, steps);
 }

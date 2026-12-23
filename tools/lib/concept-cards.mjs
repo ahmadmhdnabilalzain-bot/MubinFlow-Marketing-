@@ -71,16 +71,18 @@ export const draftTokens = (sheet, seat) => estimateSeatTokens(
 async function writeOne(seat, sheet, round, d) {
   const call = () => d.ask({ model: seat.model, system: writerSystem(seat),
     task: writerTask(sheet, seat) });
+  let costUsd = 0;
   try {
     const r = await withUsage({ job: d.job, step: STEP_CARDS,
       role: seat.role, service: 'website', root: d.jobsRoot }, call);
+    costUsd = r.costUsd ?? 0;
     const cards = parseCards(r.text).map((c, i) => ({
       id: `card-${seat.tag}${round > 1 ? round : ''}-${i + 1}`,
       lens: seat.lens, planCallId: r.callId, ...c }));
     return { lens: seat.lens, model: r.model ?? seat.model, cards,
-      costUsd: r.costUsd ?? 0 };
+      costUsd };
   } catch (e) {
-    return { lens: seat.lens, model: seat.model, cards: [], costUsd: 0,
+    return { lens: seat.lens, model: seat.model, cards: [], costUsd,
       error: e.message };
   }
 }

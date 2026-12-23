@@ -37,6 +37,8 @@ function exec(python: string, args: string[], body: string,
     p.stderr.on("data", (d) => (err += d));
     p.on("error", reject);
     p.on("close", (code) => resolve({ code: code ?? 1, out, err }));
+    // The exit code says what happened; a closed pipe adds nothing.
+    p.stdin.on("error", () => {});
     p.stdin.end(body);
   });
 }

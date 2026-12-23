@@ -46,7 +46,10 @@ export function requestRefund(
   return ok(next);
 }
 
-/** Only the client owner approves; the door returns the whole total. */
+const paying = new WeakMap<OrderStore, Set<string>>();
+
+/** Only the client owner approves; the door returns the whole total.
+ * One refund of an order runs at a time. */
 export async function approveRefund(
   store: OrderStore, door: PayDoor, merchant: Merchant, id: string,
   approvedBy: "client-owner",
@@ -60,9 +63,17 @@ export async function approveRefund(
   if (approvedBy !== "client-owner") {
     return fail("not-client", "only the client owner approves a refund");
   }
-  const done = await door.refund(o.payRef, o.totalFils);
-  if (!done) return fail("door-refused", "the payment door did not refund");
-  const next: Order = { ...o, state: "refunded" };
-  store.put(next);
-  return ok(next);
+  const busy = paying.get(store) ?? new Set<string>();
+  paying.set(store, busy);
+  if (busy.has(id)) {
+    return fail("refund-running", "this refund is already being made");
+  }
+  busy.add(id);
+  try {
+    const done = await door.refund(o.payRef, o.totalFils);
+    if (!done) return fail("door-refused", "the payment door did not refund");
+    const next: Order = { ...o, state: "refunded" };
+    store.put(next);
+    return ok(next);
+  } finally { busy.delete(id); }
 }

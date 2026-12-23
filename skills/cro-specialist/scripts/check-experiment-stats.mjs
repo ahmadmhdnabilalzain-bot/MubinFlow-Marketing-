@@ -81,7 +81,8 @@ export function bayes(cA, nA, cB, nB, steps = 4000) {
     lossB += w * Math.max(0, mA * (1 - betaCdf(x, aA + 1, bA))
       - x * (1 - betaCdf(x, aA, bA)));
   }
-  lossA = Math.max(0, mB - mA) + lossB;
+  // E[(B-A)+] = E[B-A] + E[(A-B)+], whichever arm is ahead.
+  lossA = Math.max(0, mB - mA + lossB);
   return { pBbeatsA: win, lossChooseB: lossB, lossChooseA: lossA };
 }
 

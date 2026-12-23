@@ -3,6 +3,8 @@
 // Hochberg controls the share of false wins among the wins.
 // Usage: node multiple-tests.mjs 0.01 0.02 0.04 [--alpha 0.05]
 
+import { pathToFileURL } from 'node:url';
+
 export function adjust(pValues, alpha = 0.05) {
   const m = pValues.length;
   if (m === 0) return { m, holm: [], bh: [], error: 'no p-values' };
@@ -32,7 +34,7 @@ export function adjust(pValues, alpha = 0.05) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const args = process.argv.slice(2);
   const ai = args.indexOf('--alpha');
   const alpha = ai >= 0 ? Number(args.splice(ai, 2)[1]) : 0.05;

@@ -7,6 +7,7 @@
 // certification: a person with a proper tool checks any film that is
 // flagged or that shows fast flashing, strobes or saturated red.
 import { spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 export function luminance(yavg) {
   const v = Math.max(0, (yavg - 16) / 219);
@@ -39,13 +40,17 @@ export function screen(yavgSeries, fps = 25) {
 export function readYavg(file) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf',
     'scale=320:-1,signalstats,metadata=print:key=lavfi.signalstats.YAVG:'
-    + 'file=-', '-an', '-f', 'null', '-'], { encoding: 'utf8' });
+    + 'file=-', '-an', '-f', 'null', '-'],
+  { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
+  if (r.error || r.status !== 0) {
+    throw new Error('ffmpeg did not finish the film: no verdict');
+  }
   const m = [...r.stdout.matchAll(/YAVG=([0-9.]+)/g)];
   if (!m.length) throw new Error('ffmpeg returned no luma values');
   return m.map((x) => Number(x[1]));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const [file, fps] = process.argv.slice(2);
   if (!file) { console.error('usage: flash-screen.mjs film.mp4 [fps]');
     process.exit(2); }

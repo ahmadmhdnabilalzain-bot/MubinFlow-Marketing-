@@ -54,9 +54,12 @@ export class SiteWorkspace {
 
   /** Whether the url lies in a preview of this client and task. */
   ownsUrl(client: string, task: string, url: string): boolean {
-    const id = /^https?:\/\/[^/]+\/(pv_[0-9a-f]{24})\//.exec(url)?.[1];
+    // judged as a browser would open it, `..` and `%2e` resolved
+    if (!URL.canParse(url)) return false;
+    const at = new URL(url).href;
+    const id = /^https?:\/\/[^/]+\/(pv_[0-9a-f]{24})\//.exec(at)?.[1];
     const base = id ? this.resolvePreview(client, task, id) : null;
-    return base !== null && url.startsWith(base.baseUrl);
+    return base !== null && at.startsWith(new URL(base.baseUrl).href);
   }
 
   /** One act, after the previous act on the same workspace is done. */

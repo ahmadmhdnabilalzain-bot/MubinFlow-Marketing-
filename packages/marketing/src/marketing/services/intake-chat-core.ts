@@ -67,13 +67,24 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     return d.ports.store.get(r.client, "intake-chat",
       marketingChatKey(r.client, r.service));
   };
-  const save = (st: State) => d.ports.store.transaction(
-    st.client, (tx) => marketingKeepRecord(tx, st.client, "intake-chat",
-      st, marketingChatKey(st.client, st.service)));
-  async function keep(st: State) {
-    const w = await save(st);
-    return w.ok ? marketingOk({ state: st, say: lastSaid(st) })
-      : marketingRefuse("store-failed", w.message);
+  /** Writes the record only over the one this call read (`base`;
+   * null: there was none), so a slow call never undoes a newer one. */
+  const save = (st: State, base: State | null) =>
+    d.ports.store.transaction(st.client, async (tx) => {
+      const key = marketingChatKey(st.client, st.service);
+      const now = await tx.get(st.client, "intake-chat", key);
+      const same = now.ok
+        ? JSON.stringify(now.record) === JSON.stringify(base)
+        : base === null;
+      return same ? marketingKeepRecord(tx, st.client, "intake-chat", st, key)
+        : marketingRefuse("changed", "the chat moved on meanwhile; "
+          + "read it again and say it once more");
+    });
+  const failed = (w: { code: string; message: string }) => marketingRefuse(
+    w.code === "changed" ? "changed" : "store-failed", w.message);
+  async function keep(st: State, base: State | null) {
+    const w = await save(st, base);
+    return w.ok ? marketingOk({ state: st, say: lastSaid(st) }) : failed(w);
   }
 
   /** The reviewer's yes or no on the brief now, kept on the state. */
@@ -105,12 +116,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** Twice wrong about the files: held with the facts, a coded
    * refusal; what the agent said is never kept or shown. */
-  async function refuseFacts(cur: State, bad: string[]) {
+  async function refuseFacts(cur: State, bad: string[],
+    base: State | null) {
     const held = { ...cur, ready: false, notice: bad.join("; ")
       .slice(0, 1200) };
-    const w = await save(held);
-    return marketingRefuse("reply-out-of-step", w.ok ? "the reply "
-      + "does not match the files of the record" : w.message);
+    const w = await save(held, base);
+    return w.ok ? marketingRefuse("reply-out-of-step", "the reply does not "
+      + "match the files of the record") : failed(w);
   }
 
   /** The reply against the files' facts, then against the owner terms. */
@@ -174,7 +186,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** The turn passed every gate: kept, with the social answers. */
   async function close(r: Run, t: Turn, at: string,
-    before: MarketingSocialAnswers | undefined) {
+    before: MarketingSocialAnswers | undefined, base: State | null) {
     const next = { ...r.cur, turns: [...r.cur.turns,
       ...marketingWordTurns("agent" as const, t.say, at)] };
     delete (next as { notice?: string }).notice;
@@ -184,19 +196,19 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     }
     const product = await marketingProfileKeep(d.profile, next, r.was);
     await marketingProfileRemember(d.profile, next, t.remember);
-    return keep(product ? { ...next, product } : next);
+    return keep(product ? { ...next, product } : next, base);
   }
 
   /** No turn passed: the record is held, not ready, with the notice. */
-  async function hold(r: Run) {
+  async function hold(r: Run, base: State | null) {
     const held = { ...r.cur, ready: false, notice: (r.notice
       ?? "the agent gave no turn").slice(0, 1200) };
-    const w = await save(held);
-    return marketingRefuse("agent-refused", w.ok ? held.notice : w.message);
+    const w = await save(held, base);
+    return w.ok ? marketingRefuse("agent-refused", held.notice) : failed(w);
   }
 
   /** Runs the agent until a turn passes the gates, then keeps it. */
-  async function advance(st0: State) {
+  async function advance(st0: State, base: State | null) {
     const sw = await socialOf(st0);
     // the product may only now be named: what is known of it goes in
     const now = await stamp(d.ports);
@@ -218,11 +230,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         break;
       }
       const go = await gates(r, t, at, files);
-      if (go === "refuse") return refuseFacts(r.cur, r.bad);
+      if (go === "refuse") return refuseFacts(r.cur, r.bad, base);
       if (go === "stop") break;
-      if (go === "on") return close(r, t, at, sw);
+      if (go === "on") return close(r, t, at, sw, base);
     }
-    return hold(r);
+    return hold(r, base);
   }
 
   /** Every gate in turn; the first that stops the turn says so. */

@@ -15,6 +15,7 @@ import { upload } from "./upload";
 
 type Done = { platformPostId: string; status: "published";
   privacyStatus: string; scheduledFor?: string; coverSet: boolean;
+  coverProblem?: string;
   aiLabel: "sent" | "not-asked" };
 const no = (m: string) => marketingRefuse("operation-not-offered", m);
 const PROFILE = { "short-video": "youtube.short",
@@ -46,8 +47,8 @@ async function processed(ctx: YtCtx, client: string, token: string,
 
 async function cover(ctx: YtCtx, client: string, token: string,
   id: string, kind: keyof typeof PROFILE, file: string, steps: Steps):
-  Ans<object> {
-  if (steps.get("cover")) return marketingOk();
+  Ans<{ problem?: string }> {
+  if (steps.get("cover")) return marketingOk({});
   const b = await bytesOf(ctx, client, COVER[kind], "image", file);
   if (!b.ok) return b;
   if (kind === "short-video") {
@@ -57,9 +58,12 @@ async function cover(ctx: YtCtx, client: string, token: string,
   const r = await send(ctx, { client, platform: PLATFORM }, token, {
     method: "POST", url: `${HOST.thumb}/thumbnails/set`,
     query: { videoId: id }, bytes: { data: b.bytes, type: typeOf(file) } });
-  if (!r.ok) return r;
+  // The film is up: YouTube refusing the cover is said beside it, so
+  // nobody takes the publication for failed and uploads it again.
+  if (!r.ok) return r.message.startsWith("YouTube said:")
+    ? marketingOk({ problem: r.message }) : r;
   await steps.set("cover", "1");
-  return marketingOk();
+  return marketingOk({});
 }
 
 /** Publishes one film; resumes from the steps noted. */
@@ -95,15 +99,18 @@ async function publishFilm(ctx: YtCtx, client: string,
       type: typeOf(file), body: videoBody(x), steps,
       ...(x.notify === undefined ? {} : { notify: x.notify }) });
     if (!up.ok) return up;
+    let problem: string | undefined;
     if (x.cover) {
       const c = await cover(ctx, client, token, up.id, kind, x.cover,
         steps);
       if (!c.ok) return c;
+      problem = c.problem;
     }
     return marketingOk({ platformPostId: up.id,
       status: "published" as const, privacyStatus: x.privacy,
       ...(x.publishAt ? { scheduledFor: x.publishAt } : {}),
-      coverSet: Boolean(x.cover),
+      coverSet: Boolean(x.cover) && !problem,
+      ...(problem ? { coverProblem: problem } : {}),
       aiLabel: x.synthetic === undefined ? "not-asked" as const
         : "sent" as const });
   });

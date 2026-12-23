@@ -21,7 +21,8 @@ async function main() {
     const from = opt("since") ?? opt("from");
     const t = summarise(readSpend(), { from, to: opt("to") });
     console.log(render(t, rest.includes("--totals")));
-    console.log(renderCost(costTruth(readSpend(), { since: from })));
+    console.log(renderCost(costTruth(readSpend(),
+      { since: from, to: opt("to") })));
     // print only: the prompt cache's day (LEDGER 4vb), never a failure
     console.log(liveReport({ day: opt("to") }).text);
   } else if (cmd === "check") {

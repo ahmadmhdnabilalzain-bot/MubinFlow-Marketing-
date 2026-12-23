@@ -24,7 +24,8 @@ function asRequest(req, base) {
 function staticFile(root, url) {
   const p = decodeURIComponent(url.split('?')[0]);
   const f = path.join(root, p.endsWith('/') ? `${p}index.html` : p);
-  return f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile()
+  const inside = f.startsWith(root + path.sep);
+  return inside && fs.existsSync(f) && fs.statSync(f).isFile()
     ? f : null;
 }
 
@@ -32,7 +33,7 @@ export function serve({ port = 8787, site = '', relayPath = '/mf-presence',
   allowHosts = null } = {}) {
   const relay = createRelay({ path: relayPath, allowHosts });
   const root = site ? path.resolve(site) : '';
-  const server = http.createServer(async (req, res) => {
+  const answer = async (req, res) => {
     const base = `http://${req.headers.host ?? 'localhost'}`;
     if (req.url.split('?')[0] === relayPath) {
       const r = await relay.handle(asRequest(req, base));
@@ -48,6 +49,13 @@ export function serve({ port = 8787, site = '', relayPath = '/mf-presence',
     res.writeHead(200, { 'content-type': TYPES[path.extname(f)]
       ?? 'application/octet-stream' });
     fs.createReadStream(f).pipe(res);
+  };
+  // a request that cannot be read gets 400; the server stays up
+  const server = http.createServer((req, res) => {
+    answer(req, res).catch(() => {
+      if (!res.headersSent) res.writeHead(400);
+      res.end();
+    });
   });
   return new Promise((ok) => server.listen(port, () => ok({
     server, relay, port: server.address().port,

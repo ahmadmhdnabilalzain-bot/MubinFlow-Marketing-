@@ -274,7 +274,8 @@ export function createService(o: ServiceOptions) {
         log(`tick: ${String((x as Error)?.message ?? x)}`);
         return null;
       });
-      if (r && r.ran + r.silence.length + r.jobs.length > 0) continue;
+      // waiting orders report a job every tick: only new work hurries
+      if (r && r.ran + r.silence.length > 0) continue;
       await idle(settings.idleSeconds * 1000, signal);
     }
     await keep.beat(new Date().toISOString(), { state: "stopped",

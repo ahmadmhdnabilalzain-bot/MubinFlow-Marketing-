@@ -1,7 +1,8 @@
 // The files a publish sends: the whole site as it stands, with the
 // blog's pages laid over it. A host that takes a full deployment must
 // not lose the rest of the site, so the plan always carries it.
-import { hashOf, type SiteFile } from "@payroll/marketing-site-deploy";
+import { fingerprintOf, type SiteFile }
+  from "@payroll/marketing-site-deploy";
 import { type Answer, ok, refuse } from "./answer";
 import { renderFeed } from "./feed";
 import { isApproved } from "./review";
@@ -20,8 +21,12 @@ export type BlogPlan = {
 };
 
 /** The hash the site deploy checks the client's release against. */
-export const planHashOf = (files: readonly SiteFile[]): string =>
-  hashOf(files.map((f) => [f.path, f.bytes.length]));
+export const planHashOf = (files: readonly SiteFile[], form: Form = {}):
+  string => fingerprintOf(files, form.config ?? null, form.inbox ?? null);
+
+/** The site's form settings and inbox, released with the files. */
+export type Form = { config?: string | null;
+  inbox?: string | null | undefined };
 
 function postProblems(site: BlogSite, posts: readonly Post[]): string[] {
   const bad: string[] = [];
@@ -39,6 +44,7 @@ function postProblems(site: BlogSite, posts: readonly Post[]): string[] {
  * its present words. */
 export function planBlog(
   site: BlogSite, posts: readonly Post[], siteFiles: readonly SiteFile[],
+  form: Form = {},
 ): Answer<{ plan: BlogPlan }> {
   const bad = [...siteProblems(site), ...postProblems(site, posts)];
   if (bad.length) return refuse("blog-plan-invalid", bad.join("; "), "retry");
@@ -56,7 +62,8 @@ export function planBlog(
   const files = [...kept, ...blog];
   const pages = [indexPath(site), ...posts.map((p) => postPath(site, p.slug)),
     feedPath(site)];
-  return ok({ plan: { files, planHash: planHashOf(files), pages } });
+  return ok({ plan: { files, planHash: planHashOf(files, form),
+    pages } });
 }
 
 /** Where a blog page is wrong in its direction or language; empty when

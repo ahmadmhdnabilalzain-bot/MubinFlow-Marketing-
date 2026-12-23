@@ -1,0 +1,22 @@
+Scope tools-core-a: live run and checks, 2026-12-23 (UTC).
+Stand-in data only; no paid call, no deploy, no message sent.
+
+Live run, real tools:
+PASS lessons-export reads its input and writes --out
+PASS arabic-check with real hunspell flags the misspelt second line
+PASS sound status-success-01 rendered whole: 0.97 s (ffprobe 0.970 s)
+PASS css guard refuses an escaped address
+PASS css guard passes a plain design
+PASS a full signed intake passes the gate
+PASS a blank reference is refused
+
+New tests (node --import tsx --test tools/audit-*):
+# tests 18
+# pass 18
+# fail 0
+
+node tools/check-lines.mjs:
+line length ok (max 80)
+
+packages/worker-service: vitest client-memory: 5 passed;
+tsc --noEmit: clean.

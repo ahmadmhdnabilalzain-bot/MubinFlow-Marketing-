@@ -30,12 +30,13 @@ type Ops = Pick<MarketingStoreOps, "get" | "list" | "create">;
 
 /** Records an upload of the client as its bytes are written to the
  * order's folder: client-supplied, under `uploads/<name>`, with its
- * hash. Once: a standing record is kept. */
+ * hash. Once for the same bytes; a corrected file gets its own. */
 export async function marketingRecordUpload(s: Ops, i: { client: string;
   jobNumber: string; name: string; bytes: Uint8Array; at: string }) {
   const path = `uploads/${i.name}`;
   const had = await s.list(i.client, "asset-record", (x) =>
-    x.jobNumber === i.jobNumber && x.path === path);
+    x.jobNumber === i.jobNumber && x.path === path
+    && x.sha256 === sha256Of(i.bytes));
   if (had.ok && had.records.length) return marketingOk();
   const r = MarketingAssetRecord.safeParse({ client: i.client,
     jobNumber: i.jobNumber, path, origin: "client-supplied",

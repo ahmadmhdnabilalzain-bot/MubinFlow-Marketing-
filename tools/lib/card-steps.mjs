@@ -6,6 +6,9 @@
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
+import { parseCards } from './concept-cards.mjs';
+import { parseScores, rankSystem } from './concept-select.mjs';
+import { FRESH_SYSTEM, freshAnswers } from './fresh-eyes.mjs';
 import { cardPicturesStep } from './card-pictures.mjs';
 import { cardExpandStep } from './card-expand-step.mjs';
 import { cardConceptPicturesStep } from './card-concept-pictures.mjs';
@@ -25,6 +28,24 @@ const UNPAID = ['website-concept-pictures'];
 export const isCardStep = (order, step) => onCardPath(order)
   && step in STEPS;
 
+/** True when the step can read the answer to `q`. */
+function readable(q, text) {
+  try {
+    if (q.system === FRESH_SYSTEM) return Boolean(freshAnswers(text));
+    if (q.system === rankSystem) {
+      return Object.keys(parseScores(text)).length > 0;
+    }
+    return Boolean(parseCards(text));
+  } catch { return false; }
+}
+
+/** `ask`, with an unreadable answer marked so the journal drops it and
+ * the next run asks again. */
+const keptOnly = (ask) => async (q) => {
+  const r = await ask(q);
+  return readable(q, r.text) ? r : { ...r, ok: false };
+};
+
 /** The writers, the gates, the reader and the ranking. A short set is
  * held and shown to nobody. */
 async function cardsStep({ file, deps, jobNumber }) {
@@ -32,7 +53,7 @@ async function cardsStep({ file, deps, jobNumber }) {
   const dir = path.join(docsDir(file), 'journal', 'cards');
   const rec = await runCards(order, { models: deps.models,
     job: jobNumber, jobsRoot: deps.jobsRoot,
-    ask: journaled(dir, 'cards', deps.ask) });
+    ask: journaled(dir, 'cards', keptOnly(deps.ask)) });
   const body = { mode: deps.live ? 'paid' : 'rehearsal', ...rec,
     at: new Date().toISOString() };
   const doc = fileDoc(file, 'concept-cards', body);

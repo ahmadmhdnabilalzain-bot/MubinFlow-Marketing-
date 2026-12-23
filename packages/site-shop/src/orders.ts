@@ -28,8 +28,26 @@ function need(store: OrderStore, id: string): Result<Order> {
   return o ? ok(o) : fail("no-order", `order ${id} does not exist`);
 }
 
-/** Opens the hosted page and keeps the door's reference on the order. */
-export async function startPayment(
+const opening = new WeakMap<OrderStore,
+  Map<string, Promise<Result<{ url: string }>>>>();
+
+/** Opens the hosted page and keeps the door's reference on the order.
+ * One page per order: asked again, the open one is given back. */
+export function startPayment(
+  store: OrderStore, door: PayDoor, merchant: Merchant, id: string,
+  returnUrl: string,
+): Promise<Result<{ url: string }>> {
+  const busy = opening.get(store) ?? new Map();
+  opening.set(store, busy);
+  const running = busy.get(id);
+  if (running) return running;
+  const run = openOnce(store, door, merchant, id, returnUrl)
+    .finally(() => busy.delete(id));
+  busy.set(id, run);
+  return run;
+}
+
+async function openOnce(
   store: OrderStore, door: PayDoor, merchant: Merchant, id: string,
   returnUrl: string,
 ): Promise<Result<{ url: string }>> {
@@ -38,9 +56,20 @@ export async function startPayment(
   if (o.value.merchantRef !== merchant.accountRef) {
     return fail("not-client-account", "order and merchant do not match");
   }
+  const { payRef, payUrl, state } = o.value;
+  if (payRef && state === "awaiting-payment") {
+    let status;
+    try { status = await door.status(payRef); } catch {
+      return fail("door-down", "the payment page could not be checked");
+    }
+    if (status === "paid") {
+      return fail("already-paid", "this order has been paid");
+    }
+    if (status === "unpaid" && payUrl) return ok({ url: payUrl });
+  }
   const s = await openPayment(door, merchant, o.value, returnUrl);
   if (!s.ok) return s;
-  store.put({ ...o.value, payRef: s.value.ref });
+  store.put({ ...o.value, payRef: s.value.ref, payUrl: s.value.url });
   return ok({ url: s.value.url });
 }
 
@@ -53,7 +82,10 @@ export async function confirmPayment(
   const order = o.value;
   if (!order.payRef) return fail("not-started", "no payment was opened");
   if (order.state !== "awaiting-payment") return ok(order);
-  const status = await door.status(order.payRef);
+  let status;
+  try { status = await door.status(order.payRef); } catch {
+    return fail("door-down", "the payment could not be checked");
+  }
   if (status === "unpaid") return ok(order);
   const next: Order = status === "paid"
     ? { ...order, state: "paid", paidAt: now }
@@ -62,9 +94,16 @@ export async function confirmPayment(
   return ok(next);
 }
 
-/** Puts the stock back when an order is cancelled before payment. */
+const released = new WeakMap<Catalog, Set<string>>();
+
+/** Puts the stock back when an order is cancelled before payment,
+ * once for each order. */
 export function releaseStock(catalog: Catalog, order: Order): void {
   if (order.state !== "cancelled") return;
+  const done = released.get(catalog) ?? new Set<string>();
+  released.set(catalog, done);
+  if (done.has(order.id)) return;
+  done.add(order.id);
   for (const l of order.lines) {
     const p = catalog.products.get(l.productId);
     if (p) catalog.products.set(p.id, { ...p, stock: p.stock + l.qty });

@@ -15,14 +15,16 @@ export type ResultForbidden = { dimension?: string; pattern: RegExp;
   why: string };
 
 const COUNTRIES = "ksa|saudi|egypt|india|pakistan|qatar|kuwait|bahrain|"
-  + "oman|uk|usa|us|thanksgiving|fourth-of-july";
+  + "oman|uk|usa|thanksgiving|fourth-of-july";
 /** Owner rules in force that a trait label can break. */
 export const MARKETING_RESULT_OWNER_RULES: readonly ResultForbidden[] = [
   { pattern: new RegExp("(^|-)(compliant|compliance|certified|"
     + "certification|regulator|licensed)(-|$)"),
   why: "owner rule: no claim of compliance, certification or regulator "
     + "acceptance anywhere" },
-  { pattern: new RegExp(`(^|-)(${COUNTRIES})(-|$)`),
+  // "us" as a country, not as in "about-us"
+  { pattern: new RegExp(`(^|-)(${COUNTRIES})(-|$)|^us(-|$)|`
+    + "(^|-)(in|the)-us(-|$)"),
     why: "owner rule 4fq: UAE only; no other country's law, calendar, "
     + "regulator, market or dialect" },
 ];

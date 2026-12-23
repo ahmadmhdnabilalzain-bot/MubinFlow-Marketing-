@@ -30,6 +30,18 @@ function fuzzEn(src: string): string {
   return src.replace(/ /g, "\\s+").replace(/'/g, "['’]");
 }
 
+const AR_DIGIT = "[0-9\\u0660-\\u0669\\u06F0-\\u06F9]";
+
+/** An Arabic pattern also reads Arabic-Indic digits and signs. */
+const arFigures = (src: string): string => src
+  .replace(/\\d/g, AR_DIGIT).replace(/\\\./g, "[.\\u066B]")
+  .replace(/%/g, "[%\\u066A]");
+
+/** A plain term, its written digits read in the three digit sets. */
+const arTerm = (t: string): string => t.split(/([0-9])/).map((p, i) =>
+  i % 2 === 0 ? fuzzAr(esc(p)) : `[${p}${String.fromCharCode(
+    0x660 + Number(p), 0x6F0 + Number(p))}]`).join("");
+
 /** English plain terms, matched as whole words. */
 export function enTerms(list: string[]): RegExp {
   const body = list.map((t) => fuzzEn(esc(t))).join("|");
@@ -38,7 +50,7 @@ export function enTerms(list: string[]): RegExp {
 
 /** Arabic plain terms, with one attached prefix letter allowed. */
 export function arTerms(list: string[]): RegExp {
-  const body = list.map((t) => fuzzAr(esc(t))).join("|");
+  const body = list.map((t) => arFigures(arTerm(t))).join("|");
   return new RegExp(`${AR_B}(?:${body})${AR_A}`, "gu");
 }
 
@@ -49,7 +61,7 @@ export function enx(src: string): RegExp {
 
 /** Arabic shape written as a regex source. */
 export function arx(src: string): RegExp {
-  return new RegExp(fuzzAr(src), "gu");
+  return new RegExp(arFigures(fuzzAr(src)), "gu");
 }
 
 export function pat(re: RegExp, why: string): Pattern {

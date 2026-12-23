@@ -204,3 +204,38 @@ two approval lines, lines listed by w-comments and w-positioning.
   normal monitor in shot 6, then the script page for the owner.
 - Marketing page: a row of finished posts is in; the month calendar and a
   stronger "what it covers" section are being made.
+
+## 23 December, 06:35Z
+
+- The account runs 19 cloud sessions at once. Join in a separate
+  worktree, test there, push once: each push restarts the server checks.
+- Vitest files that time out on a loaded machine are run again alone.
+  Never edit the joined tree while its tests run.
+- tools/lib/social-order-seams.mjs is split into social-order-*.mjs.
+- A test that measures speed reads processor time, not the clock.
+- Tests write to org/monitor/line-caps.json and lab/door-ab/gated.json:
+  restore both, never commit them.
+- A website rebuild from saved answers is free (tools/lead/replay.mjs).
+  The order itself would ask for its system unit again, because the task
+  text changed.
+- Never ask the owner again: founder and founding date (answered, 4zw),
+  prices on the site (none), social accounts (on file), whether his
+  licence covers the work (settled earlier).
+
+## 23 December, 06:30Z
+
+- Did every website step use the pool? No, and he was told so. 228 calls
+  of 18 to 20 December carry no pool record; of 470 since then 390 had
+  rules and passages, 58 council calls rules only, 22 were picture
+  makers; none opened its own guide. Read it from the usage files of the
+  order, never from memory.
+- Before saying that something was followed, read the record of the call.
+- A rehearsal had filed three stand-in lines as his approvals in the
+  client profile: taken out; the rehearsal now works on a copy.
+- Fast mode is the owner's own switch (/fast); workers never use it.
+- The audit is done only when every file is read, no serious fault is
+  open and all checks are green (told to the owner at 06:36Z). Open
+  points of the host and tools-core-b reports still need a worker each.
+- A push of notes alone carries [skip ci] in its message: a newer push
+  cancels the running checks, and one every 30 minutes would never let
+  them end. Every push with code runs them in full.

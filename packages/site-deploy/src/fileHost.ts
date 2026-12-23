@@ -5,6 +5,7 @@
 import type {
   Backup, Deployed, HostAdapter, Probe, Restore, SiteFile, Target,
 } from "./adapter";
+import { HostError, PartialDeploy } from "./adapter";
 import type { HostType } from "./hosts";
 
 export type FileOps = {
@@ -33,6 +34,14 @@ async function walk(ops: FileOps, dir: string, out: string[], cap: number,
     if (p.endsWith(skip)) continue;
     if (name.endsWith("/")) await walk(ops, p, out, cap, skip);
     else out.push(p);
+  }
+}
+
+/** A file that was never written is already gone. */
+async function removeIfThere(ops: FileOps, path: string): Promise<void> {
+  try { await ops.remove(path); } catch (e) {
+    try { await ops.read(path); } catch { return; }
+    throw e;
   }
 }
 
@@ -66,14 +75,23 @@ export function fileHost(o: FileHostOptions): HostAdapter {
     },
     async deploy(files, target): Promise<Deployed> {
       const created: string[] = [];
+      // the guard goes first, and no file of the site replaces it
+      const guard = new Set(o.stagingGuard.map((f) => f.path));
       const all = target === "staging"
-        ? [...o.stagingGuard, ...files] : files;
+        ? [...o.stagingGuard, ...files.filter((f) => !guard.has(f.path))]
+        : files;
+      const made = () => ({ id: `${target}-${all.length}`, target,
+        created, url: "" });
       for (const f of all) {
-        await o.ops.write(pathOf(target, f.path), f.bytes);
         created.push(f.path);
+        try { await o.ops.write(pathOf(target, f.path), f.bytes); }
+        catch (e) {
+          throw new PartialDeploy(e instanceof HostError ? e.code
+            : "host-error", e instanceof Error ? e.message : "fault",
+          made());
+        }
       }
-      return { id: `${target}-${all.length}`, target,
-        created, url: "" };
+      return made();
     },
     async rollback(r: Restore): Promise<void> {
       const had = new Map(r.backup.files.map((f) => [f.path, f.bytes]));
@@ -81,7 +99,7 @@ export function fileHost(o: FileHostOptions): HostAdapter {
         const old = r.deployed.target === "live" ? had.get(p) : undefined;
         const path = pathOf(r.deployed.target, p);
         if (old) await o.ops.write(path, old);
-        else await o.ops.remove(path);
+        else await removeIfThere(o.ops, path);
       }
     },
   };

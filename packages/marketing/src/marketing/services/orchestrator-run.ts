@@ -163,6 +163,16 @@ export async function marketingTakeUp(p: Ports, d: Deps, client: string,
   return n;
 }
 
+/** Waits for every one of the runs, then throws the first failure: a
+ * walk never gives its lease back while a run of its batch goes on. */
+export async function marketingAll<T>(runs: readonly Promise<T>[]):
+  Promise<T[]> {
+  const ended = await Promise.allSettled(runs);
+  const bad = ended.find((x) => x.status === "rejected");
+  if (bad) throw bad.reason;
+  return ended.map((x) => (x as PromiseFulfilledResult<T>).value);
+}
+
 /** A step that may run now: its task, and whether it may spend. */
 export type MarketingReady = { step: MarketingStep; task: MarketingTask;
   paid: boolean };

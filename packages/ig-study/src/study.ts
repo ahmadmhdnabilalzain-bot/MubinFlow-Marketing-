@@ -25,12 +25,17 @@ export interface StudyOptions {
 
 export async function studyAccount(seams: Seams, o: StudyOptions):
 Promise<Account> {
+  // The handle names a folder under workDir.
+  if (!/^[A-Za-z0-9._]{1,30}$/.test(o.handle) || /^\.+$/.test(o.handle)) {
+    throw new Error("not an Instagram user name");
+  }
   const listing = await listPosts(seams.source, o.handle,
     { limit: o.limit ?? STUDY_LIMIT });
   const pieces = [];
   const dossiers: PieceDossier[] = [];
   const medians = accountMedians(listing.posts);
   for (const post of listing.posts) {
+    if (post.media.length === 0) continue; // nothing to study
     const dir = path.join(o.workDir, o.handle, dirName(post.id));
     const piece = await studyPiece(post, seams, dir);
     pieces.push(piece);

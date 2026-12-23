@@ -34,11 +34,19 @@ export async function readTemplates(ctx: Ctx, client: string,
     return marketingRefuse("invalid-input", "a template name is "
       + "lowercase letters, digits and underscores");
   }
-  const r = await call(ctx, client, a, { method: "GET",
-    path: `${a.businessAccountId}/message_templates`,
-    query: { fields: FIELDS, limit: 100, ...(name ? { name } : {}) } });
-  if (!r.ok) return r;
-  const data: Json[] = Array.isArray(r.json.data) ? r.json.data : [];
+  const data: Json[] = [];
+  let after: string | undefined;
+  do {
+    const r = await call(ctx, client, a, { method: "GET",
+      path: `${a.businessAccountId}/message_templates`,
+      query: { fields: FIELDS, limit: 100, ...(name ? { name } : {}),
+        ...(after ? { after } : {}) } });
+    if (!r.ok) return r;
+    if (Array.isArray(r.json.data)) data.push(...r.json.data);
+    const next = r.json.paging?.next
+      ? String(r.json.paging.cursors?.after ?? "") : "";
+    after = next && next !== after ? next : undefined;
+  } while (after);
   return marketingOk({ templates: data.map(shapeTemplate)
     .filter((t): t is TemplateState => t !== undefined) });
 }

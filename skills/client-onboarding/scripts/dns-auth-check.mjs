@@ -17,8 +17,9 @@ export function checkSpf(records) {
     out.push({ level: 'ERROR', msg: `${n} SPF records: merge to one` });
   }
   const terms = spf[0].trim().split(/\s+/).slice(1);
-  const lookups = terms.filter((t) => LOOKUP.test(t)).length;
-  const includes = terms.filter((t) => /^include:/i.test(t)).length;
+  const bare = terms.map((t) => t.replace(/^[+\-~?]/, ''));
+  const lookups = bare.filter((t) => LOOKUP.test(t)).length;
+  const includes = bare.filter((t) => /^include:/i.test(t)).length;
   if (includes > 10) {
     out.push({ level: 'ERROR', msg: `${includes} include tags: limit is 10` });
   }

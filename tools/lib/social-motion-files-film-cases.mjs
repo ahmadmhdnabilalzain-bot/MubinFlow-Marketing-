@@ -103,6 +103,9 @@ repair: async (_b, w, why, cat) => { repaired++; told.push(why[0]);
 seat: async () => ({ ok: true }), revise: async (_b, w) => w };
 const seams = socialSeams({ arabicGate: standInArabic,
   agents, base, platform: 'instagram',
+  // a recorded picture: the real maker reads every prompt for age (4zi)
+  // with a model, which this run has not
+  pictures: async () => ({ bytes: standInPng(64), standIn: true }),
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-t', catalogue: 'CAT',
   briefOf: async () => ({ business: 'K',
   offer: 'from 7 am to 3 pm', sector: 'dates', goals: 'g',

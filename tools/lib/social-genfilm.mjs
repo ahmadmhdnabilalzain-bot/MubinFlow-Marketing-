@@ -20,6 +20,7 @@ import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
 import { bedOf, beatCut, beatRecord, captioned }
   from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
+import { paidOnce } from './social-genfilm-paid.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
@@ -29,7 +30,9 @@ import { anchorsOf, extendCall, extensionRecord, settle }
 import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
-export async function makeGenFilm({ w, plate, id, dir, d, files }) {
+export async function makeGenFilm({ w, plate, id, dir, d: doors, files }) {
+  // what was paid for is taken up again, never bought twice
+  const d = paidOnce(doors, dir);
   if (isRestyle(w.film)) return restyleFilm({ film: w.film, files, plate,
     id, dir, d });
   const ex = await expandFilm(w.film);

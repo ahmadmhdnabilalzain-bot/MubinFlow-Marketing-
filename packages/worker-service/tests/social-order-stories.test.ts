@@ -35,7 +35,7 @@ function rig(count: number, kinds: SocialPiece["kind"][]) {
     senior: async () => ({ ok: true }),
     repair: async (_c, _o, p) => p,
     revise: async (_c, _o, p, q) => ({ ...p,
-      caption: { en: `${p.caption.en} ${q}`, ar: p.caption.ar } }),
+      caption: { ...p.caption, en: `${p.caption.en} ${q}` } }),
     acts: async () => acts.splice(0), settle: async () => {},
     deliver: async (_c, _o, ps) => { delivered.push([...ps]);
       return { ok: true, ref: "zips/x.zip", sha256: "a".repeat(64) }; } };

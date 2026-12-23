@@ -4,7 +4,8 @@
 // sign-in is on, which a production start refuses (config.ts). No
 // model is called and nothing is paid; a real order never reaches it.
 import {
-  MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
+  MARKETING_INTAKE_FIELDS, MARKETING_POSITIONING_FIELDS,
+  type MarketingIntakeService,
 } from "@payroll/contract";
 import type {
   MarketingIntakeAgent, MarketingIntakeReviewer,
@@ -12,11 +13,27 @@ import type {
 
 type Env = Record<string, string | undefined>;
 
+const ANSWERS: Record<string, string> = { site: "none",
+  notReady: "nothing" };
+
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
-  return [...f.required, ...f.optional].map((field) => ({ field,
-    value: field === "site" ? "none" : `answer for ${field}` }));
+  const all = new Set<string>([...f.required, ...f.optional,
+    ...MARKETING_POSITIONING_FIELDS]);
+  return [...all].map((field) => ({ field,
+    value: ANSWERS[field] ?? `answer for ${field}` }));
 };
+
+const DIFFERENCE = "Baked the same day";
+const line = (say: string, field: string) =>
+  ({ say, source: `client:${field}` });
+const POSITIONING = {
+  buyer: { who: "Families nearby", decides: "A parent",
+    wants: "A fresh cake", source: "client:buyer" },
+  today: [line("Supermarket cake", "today")],
+  cost: [line("It is dry by evening", "annoys")],
+  difference: [line(DIFFERENCE, "whyUs")],
+  proof: [line("Regular weekly orders", "proof")], notYet: [] };
 
 /** The agent asks once, then reads the brief back with its list. */
 function agent(): MarketingIntakeAgent {
@@ -24,8 +41,9 @@ function agent(): MarketingIntakeAgent {
     const service = i.state.service;
     const spoke = i.state.turns.some((t) => t.from === "client");
     if (!spoke) return { say: "Tell me about your business." };
-    return { say: `Send this? We deliver: Your ${service}, as agreed.`,
-      ready: true, floor: floorOf(service),
+    return { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
+      + "as agreed.", ready: true, floor: floorOf(service),
+      positioning: POSITIONING,
       sector: { words: "A home bakery", id: "food-drink" },
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" },

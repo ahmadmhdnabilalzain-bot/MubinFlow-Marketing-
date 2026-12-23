@@ -7,7 +7,7 @@
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
 import { isId, send, type Ans } from "./graph";
-import { sendOnce, type Steps } from "./ledger";
+import { outcomeUnknown, sendOnce, type Steps } from "./ledger";
 import type { Opened } from "./ads-account";
 import { creativeForm } from "./ads-creative";
 import { leadFormFields } from "./ads-leadform";
@@ -40,8 +40,8 @@ async function make(ctx: MetaCtx, client: string, o: Opened, st: Steps,
     { method: "POST", path: edge.includes("/") ? edge
       : `act_${o.acct}/${edge}`, form }));
   if (!r.ok) return r;
-  if (!isId(r.json.id)) return marketingRefuse("platform-error",
-    "Meta's answer to a create had no id");
+  // It may have been made: it is never made again blind.
+  if (!isId(r.json.id)) return outcomeUnknown();
   await st.set(step, r.json.id);
   return marketingOk({ id: r.json.id });
 }

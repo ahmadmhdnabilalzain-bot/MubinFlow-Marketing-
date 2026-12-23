@@ -105,16 +105,51 @@ async function runPod(o: RemoteOptions, ro: RenderOptions, id: string,
     env: { JOB_URL: jobUrl }, ...(o.gpus ? { gpus: o.gpus } : {}),
     ...(o.runpodBase ? { base: o.runpodBase } : {}),
     ...(o.http ? { http: o.http } : {}) });
+  let ran: Ran | Refused;
   try {
     const st = await waitFor(o, `jobs/${id}/out/status.json`, t0);
     const seconds = Math.round((now() - t0) / 1000);
     const remote = { podId: pod.id, gpu: pod.gpu, usdPerHour:
       pod.usdPerHour, seconds, costUsd: costOf(pod.usdPerHour, seconds) };
-    if (!st.ok) return refuse(`the pod failed: ${st.error ?? "no reason"
-      }`);
-    return await fetchResults(gw, ro, id, stills, remote);
-  } finally {
-    await terminatePod(pod.id, o.runpodBase, o.http);
+    ran = !st.ok ? refuse(`the pod failed: ${st.error ?? "no reason"}`)
+      : await again(o, () => fetchResults(gw, ro, id, stills, remote));
+  } catch (e) {
+    const left = await end(o, pod.id);
+    if (!left) throw e;
+    throw new Error(`${e instanceof Error ? e.message : String(e)}; ${left}`);
+  }
+  // A finished film is never thrown away because the pod would not end:
+  // the report says which pod is still running.
+  const left = await end(o, pod.id);
+  if (!left) return ran;
+  if (ran.ok) return { ...ran, remote: { ...ran.remote, notEnded: left } };
+  return refuse(`${ran.refusals[0]!.message}; ${left}`);
+}
+
+/** Ends the pod; the words to say where it would not end. */
+async function end(o: RemoteOptions, id: string): Promise<string | null> {
+  try {
+    await terminatePod(id, o.runpodBase, o.http, o.sleep);
+    return null;
+  } catch (e) {
+    const said = `pod ${id} was NOT ended and is still billed: end it by `
+      + `hand (${e instanceof Error ? e.message : String(e)})`;
+    console.error(said);
+    return said;
+  }
+}
+
+/** A read that may be made again: the pod's work is already paid. */
+async function again<T>(o: { sleep?: (ms: number) => Promise<void> },
+  read: () => Promise<T>): Promise<T> {
+  for (let i = 0; ; i++) {
+    try {
+      return await read();
+    } catch (e) {
+      if (i >= 3) throw e;
+      await (o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))))(
+        1000 * 2 ** i);
+    }
   }
 }
 
@@ -124,7 +159,7 @@ async function waitFor(o: RemoteOptions, key: string, t0: number):
   const sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
   const limit = (o.maxMinutes ?? MAX_POD_MINUTES - 5) * 60000;
   for (;;) {
-    const got = await o.gateway.get(key);
+    const got = await again(o, () => o.gateway.get(key));
     if (got) return JSON.parse(new TextDecoder().decode(got));
     if (now() - t0 > limit) return { ok: false, error: "time limit" };
     await sleep(o.pollMs ?? 5000);

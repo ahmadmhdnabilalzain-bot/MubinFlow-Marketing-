@@ -1,0 +1,89 @@
+// A written video and the standing wishes, checked before and after the
+// render; what is refused goes back to the writer in words.
+import fs from 'node:fs';
+import path from 'node:path';
+import { makeFilm, motionReasons } from './social-film.mjs';
+import { makeGenFilm } from './social-genfilm.mjs';
+import {
+  requiredScriptReasons
+} from '../../packages/engine/src/marketing/ad-script.ts';
+import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
+
+export function vettingDoors(k) {
+  const {
+    jobsRoot, catalogue, motion, genPorts, wishFaults, agents, jobOf,
+    clientFiles, catFor, door, dir, mem, briefOf, langsOf, gated, keep
+  } = k;
+  // a motion the studio would refuse goes back to the writer with the
+  // reasons (twice at most), before any picture or render is made
+  const vetted = async (c, o, w) => {
+    let cur = w;
+    for (let tries = 0; ; tries++) {
+      // a reel or story that carries `adScript` is checked on the script
+      // rules (W-AD-SCRIPTS) with the motion's; one that names a `shape`
+      // MUST carry it; both go back together
+      const why = [...(await motionReasons(cur, motion,
+        await clientFiles(c, o))).map((x) => `motion: ${x}`),
+        ...filmLanguageFaults(cur, await langsOf(c, o))
+          .map((x) => `motion: ${x}`),
+        ...strayArabic(cur, await langsOf(c, o)),
+        ...requiredScriptReasons(cur.shape, cur.adScript).map((x) =>
+          `script: ${x}`)];
+      if (!why.length) return cur;
+      if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
+        + `cannot be made as a video: ${why.join('; ')}`);
+      cur = await gated(c, o, await door('social-repair', 'copywriter',
+        c, o, async () => agents.repair(await briefOf(c, o), cur, why,
+          await catFor(c, o))));
+    }
+  };
+  const platePng = (c, o, id) => fs.readFileSync(path.join(dir(c, o),
+    `${id}.png`));
+  // a `film` ask is made by the generated film (soc-film): its doors
+  // are the real ones unless `genPorts(c, o, dir)` gives a test's own
+  const gen = (c, o) => async (a) => makeGenFilm({ ...a, d: genPorts
+    ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir) });
+  const realPorts = async (c, o, d) => (await import(
+    './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
+    dir: d, via: 'loop',
+    brief: { ...await briefOf(c, o), order: o } });
+  const filmOf = async (c, o, id, w, plate) => makeFilm({ w, id,
+    mp: motion, plate: plate ?? platePng(c, o, id), dir: dir(c, o),
+    gen: gen(c, o), files: await clientFiles(c, o) });
+  // a render the studio refuses (a contrast the page cannot show) goes
+  // back to the writer with the refusal in words, twice at most, like a
+  // motion refused before the render: the writer changes the colours
+  const madeFilm = async (c, o, id, w0, plate) => {
+    let w = w0;
+    for (let tries = 0; ; tries++) {
+      const film = await filmOf(c, o, id, w, plate);
+      if (!film?.error || tries === 2) return { w, film };
+      w = await vetted(c, o, await gated(c, o, await door('social-repair',
+        'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
+          w, [`motion: the studio refused the render: ${film.error}`],
+          await catFor(c, o)))));
+      await keep(c, o, id, w);
+    }
+  };
+  const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
+    catalogue });
+  // a written piece that breaks a standing wish goes back to the writer
+  // twice, then the order stops: the client never sees it (4zh)
+  const wished = async (c, o, w0) => {
+    let cur = w0;
+    for (let tries = 0; wishFaults; tries++) {
+      const why = await wishFaults(c, o, cur);
+      if (!why.length) return cur;
+      if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
+        + `breaks a standing wish: ${why.join('; ')}`);
+      cur = await gated(c, o, await door('social-repair', 'copywriter',
+        c, o, async () => agents.repair(await briefOf(c, o), cur, why,
+          await catFor(c, o))));
+    }
+    return cur;
+  };
+  return {
+    vetted, platePng, gen, realPorts, filmOf, madeFilm, fresh, samePicture,
+    wished
+  };
+}

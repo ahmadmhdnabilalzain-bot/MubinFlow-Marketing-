@@ -56,9 +56,9 @@ function seated(map, rel, service, segment, root) {
 /** The map with the row the file needs, or the same map when it needs
  * none. A row for a file that has a rule keeps what that rule says for
  * other services. Throws when the place cannot be had. */
-export function withRow(map, rel, service, segment, root) {
-  if (seated(map, rel, service, segment, root)) return map;
-  const old = ruleFor(map.sources ?? [], rel);
+export function withRow(map, rel, service, segment, root, as = map) {
+  if (seated(as, rel, service, segment, root)) return map;
+  const old = ruleFor(as.sources ?? [], rel);
   const row = service === "common" || !old
     ? { match: rel, services: service === "common" ? "all" : [service],
       segment }

@@ -3,11 +3,22 @@
 // client's own account, through the order's own function. A busy answer
 // puts the unit back for a later try; a refusal ends it, with the
 // reasons in the order's post record.
-import type {
-  Handler, PostPayload, Unit,
+import {
+  QUEUE_DEFAULTS, type Handler, type PostPayload, type Unit,
 } from "@payroll/marketing-queue";
 import type { JobEnv } from "./jobs";
 import { runPostUnit, type SchedulePorts } from "./schedule-order";
+import { postKey, POSTS, type PostResult } from "./schedule-core";
+
+/** The order is told of a send that used up its tries. */
+async function lastFailure(e: JobEnv, client: string, body: PostPayload,
+  at: string) {
+  const key = postKey({ client, order: body.order }, body.piece);
+  const had = await e.records.get<PostResult>(POSTS, key);
+  if (had?.state === "posted") return;
+  await e.records.put(POSTS, key, { state: "failed", at,
+    attempt: body.attempt, reasons: ["send-failed"] });
+}
 
 export function postHandler(e: JobEnv, p: SchedulePorts,
   now: () => string): Handler {
@@ -25,8 +36,13 @@ export function postHandler(e: JobEnv, p: SchedulePorts,
           used: [{ requests: 1 }] };
       } catch (x) {
         const cause = String((x as Error).message).slice(0, 300);
-        return { ok: false as const, cause,
-          retryable: cause.startsWith("busy") };
+        // a refusal is final; anything else is tried again (the send's
+        // key is the same, so it never posts twice)
+        const refused = cause.startsWith("post refused:");
+        if (!refused && u.attempts > QUEUE_DEFAULTS.retryMs.length) {
+          await lastFailure(e, u.client, body, now());
+        }
+        return { ok: false as const, cause, retryable: !refused };
       }
     },
   };

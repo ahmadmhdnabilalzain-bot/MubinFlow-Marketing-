@@ -28,8 +28,16 @@ export function milestonePoints(host: HTMLElement): Point[] {
 
 export function mountPathScrub(host: HTMLElement, env: Env,
   o: PathScrubProps = {}): Beam {
+  // the milestones and the line are measured from the mount itself
+  const position = host.style.position;
+  if (getComputedStyle(host).position === "static") {
+    host.style.position = "relative";
+  }
   const pts = milestonePoints(host);
-  if (pts.length < 2) throw new Error("path-scrub: needs two milestones");
+  if (pts.length < 2) {
+    host.style.position = position;
+    throw new Error("path-scrub: needs two milestones");
+  }
   const colour = o.colour && HEX.test(o.colour) ? o.colour : "#b8892e";
   const rtl = isRtl(host);
   const h = Math.max(host.scrollHeight, ...pts.map((p) => p[1] + 8));
@@ -54,5 +62,6 @@ export function mountPathScrub(host: HTMLElement, env: Env,
     beam.dispose();
     svg.remove();
     host.style.paddingInlineStart = had;
+    host.style.position = position;
   } };
 }

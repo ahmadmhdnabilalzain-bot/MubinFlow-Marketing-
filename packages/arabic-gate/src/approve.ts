@@ -209,10 +209,23 @@ export async function marketingArabicApproved(
       held = `${r.faults.length} fault(s) stand after ${n} rewrites`;
       break;
     }
-    const said = parseRewrite(await d.writer.ask(rewriteTask(lines,
-      r.faults)), lines, new Set(r.faults.map((f) => f.line)));
+    let reply: string;
+    try {
+      reply = await ask(d.writer, rewriteTask(lines, r.faults));
+    } catch (e) {
+      if (!(e instanceof SeatDown)) throw e;
+      held = e.message;
+      break;
+    }
+    const said = parseRewrite(reply, lines,
+      new Set(r.faults.map((f) => f.line)));
     const next = said?.map(led);
     if (!next) { held = "the writer answered in no readable form"; break; }
+    const gone = lines.filter((l, i) => hasArabic(l) && !hasArabic(next[i]!));
+    if (gone.length > 0) {
+      held = `the writer left no Arabic in ${gone.map((l) => l.id).join(", ")}`;
+      break;
+    }
     r.round.rewrittenBy = { seat: d.writer.seat,
       model: d.writer.model };
     const asked = r.round.reviews.flatMap((v) => v.faults);

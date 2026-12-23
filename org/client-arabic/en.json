@@ -1368,5 +1368,15 @@
       "Every figure here is what Google Search Console reported. ",
       "Nothing is estimated."
     ]
-  }
+  },
+ "site-story": {
+  "claim": "A claim",
+  "client": "A client",
+  "company": "A company",
+  "about": "About you",
+  "papers": "Documents",
+  "quotes": "Quotes",
+  "pay": "Payment",
+  "policy": "Policy"
+ }
 }

@@ -9,6 +9,7 @@
 import { stat, unlink } from "node:fs/promises";
 import { MarketingFileRef } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "./common";
+import { marketingCloseStream } from "./files-use";
 import type { MarketingClock } from "./clock";
 import {
   MARKETING_FILE_PURPOSES, marketingFileLimit, type MarketingByteStream,
@@ -137,8 +138,10 @@ export function marketingStreamFiles(b: FileBackend, clock: MarketingClock,
       && r.start >= 0 && r.end >= r.start;
     const o = ok ? (b.openRange ? await b.openRange(client, ref, r.start,
       r.end) : await b.open(client, ref)) : null;
-    if (!ok || (o && r.end >= o.size)) return no("that part is outside "
-      + "the file");
+    if (!ok || (o && r.end >= o.size)) {
+      if (o) await marketingCloseStream(o.stream);
+      return no("that part is outside the file");
+    }
     if (!o) return marketingRefuse("not-found", "no such file");
     if (b.openRange) return marketingOk({ stream: o.stream, size: o.size });
     async function* part() {
@@ -226,7 +229,11 @@ export function marketingStreamFiles(b: FileBackend, clock: MarketingClock,
     const bad = o.size > marketingFileLimit(p.purpose)
       ? marketingTooLarge(p.purpose, o.size)
       : marketingTypeWhy(p.purpose, p.ext, (await head(client, upload))!);
-    if (bad) { await b.drop(client, upload); return no(bad); }
+    if (bad) {
+      await marketingCloseStream(o.stream);
+      await b.drop(client, upload);
+      return no(bad);
+    }
     const m = marketingFileMeter(o.stream, marketingFileLimit(p.purpose));
     for await (const _piece of m.stream) { /* hashed as it passes */ }
     const r = m.result();

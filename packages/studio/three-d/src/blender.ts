@@ -29,6 +29,7 @@ export function runBlenderScript(py: string, file: string,
     let err = "";
     p.stderr.on("data", (d) => (err += d));
     p.stdout.on("data", () => undefined);
+    p.on("error", reject);
     p.on("close", (code) => code === 0 ? resolve()
       : reject(new Error(`blender exited ${code}: ${err.slice(-800)}`)));
   });

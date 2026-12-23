@@ -24,6 +24,9 @@ export async function JobHosting({ v, job, launched }: { v: JobView;
   const a = await getTranslations("app.job");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const next = v.next?.kind === "connect" ? v.next : null;
+  const was = v.hosting;
+  const hosts: string[] = !was || HOSTS.some((h) => h === was.host)
+    ? [...HOSTS] : [...HOSTS, was.host];
   return <Card data-testid="hosting">
     <CardHeader level={2} title={t("hosting.title")}
       hint={a("hostingLead")} action={<Badge tone="info">
@@ -45,12 +48,14 @@ export async function JobHosting({ v, job, launched }: { v: JobView;
     <form action={saveHosting} className="mt-4 grid gap-4">
       <Hidden job={job} />
       <Field id="host" label={t("hosting.host")}>
-        <Select name="host">{HOSTS.map((h) => <option key={h} value={h}>
-          {t(`host.${h}` as never)}</option>)}</Select></Field>
+        <Select name="host" defaultValue={was?.host ?? HOSTS[0]}>
+          {hosts.map((h) => <option key={h} value={h}>
+            {t(`host.${h}` as never)}</option>)}</Select></Field>
       <Field id="registrar" label={t("hosting.registrar")}>
-        <Input name="registrar" /></Field>
+        <Input name="registrar" defaultValue={was?.registrar ?? ""} /></Field>
       <Field id="domain" label={t("hosting.domain")}>
-        <Input name="domain" dir="ltr" /></Field>
+        <Input name="domain" dir="ltr"
+          defaultValue={was?.domain ?? ""} /></Field>
       <Submit className="w-full sm:w-auto sm:justify-self-start">
         {t("hosting.save")}</Submit>
     </form>

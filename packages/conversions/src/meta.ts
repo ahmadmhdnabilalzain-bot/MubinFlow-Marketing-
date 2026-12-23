@@ -63,7 +63,8 @@ export function metaRequest(
   events: ConversionEvent[], consent: Consent,
   o: { pixelId: string; version?: string; testCode?: string },
 ) {
-  const v = o.version ?? "v21.0";
+  // The Marketing API's current version (changelog, read 2026-12-23).
+  const v = o.version ?? "v25.0";
   return {
     url: `https://graph.facebook.com/${v}/${o.pixelId}/events`,
     body: strip({

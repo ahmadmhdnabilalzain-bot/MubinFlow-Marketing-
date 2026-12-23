@@ -44,8 +44,13 @@ export async function postFigures(ctx: GbpCtx, client: string,
         metric, options: ["AGGREGATED_TOTAL"] })), timeRange: {
         startTime: `${from}T00:00:00Z`,
         endTime: `${end.slice(0, 19)}Z` } } } });
-  if (!r.ok) return r;
-  return marketingOk(figuresOf(posts, r.json));
+  if (r.ok) return marketingOk(figuresOf(posts, r.json));
+  if (r.code === "rate-limited" || r.code === "token-lapsed") return r;
+  // Google's sunset table (read 2026-12-23) retired this call on
+  // 2023-02-20: a refusal leaves the rest of the results standing.
+  const f = figuresOf(posts, {});
+  return marketingOk({ posts: f.posts, notRead: [{ what: "post figures",
+    why: `Google no longer gives them: ${r.message}` }, ...f.notRead] });
 }
 
 function figuresOf(posts: Json[], json: Json) {

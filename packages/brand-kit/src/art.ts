@@ -4,7 +4,7 @@ import { type Cmd, flatten, place, union, bbox } from "./geometry";
 import { layout } from "./lockups";
 import { pickMaster, pickVector } from "./masters";
 import type { Layer } from "./raster";
-import { variantHex } from "./svg";
+import { variantHex, xmlText } from "./svg";
 import type { Identity, Variant } from "./types";
 
 const n = (v: number) => String(Math.round(v * 100) / 100);
@@ -42,5 +42,6 @@ export function squareSvg(title: string, side: number,
     `<path fill="${l.hex}" d="${toD(l.cmds)}"/>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ` +
     `${n(side)} ${n(side)}" width="${n(side)}" height="${n(side)}" ` +
-    `role="img"><title>${title}</title>\n${paths.join("\n")}\n</svg>\n`;
+    `role="img"><title>${xmlText(title)}</title>\n${paths.join("\n")}\n`
+    + "</svg>\n";
 }

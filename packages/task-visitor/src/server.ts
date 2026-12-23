@@ -2,7 +2,7 @@
 // kept, by visitor, so a goal can be "the form arrived here".
 import { createServer, type IncomingMessage } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import type { AddressInfo } from "node:net";
 import type { Post } from "./types";
 
@@ -17,10 +17,12 @@ export interface Served { url: string; posts: Post[];
   close: () => Promise<void> }
 
 async function pick(root: string, path: string): Promise<string | null> {
-  const clean = normalize(decodeURIComponent(path))
-    .replace(/^(\.\.[/\\])+/, "");
+  let decoded: string;
+  try { decoded = decodeURIComponent(path); } catch { return null; }
+  const clean = normalize(decoded).replace(/^(\.\.[/\\])+/, "");
   let file = join(root, clean);
-  if (!resolve(file).startsWith(root)) return null;
+  if (!resolve(file).startsWith(`${root}${sep}`)
+    && resolve(file) !== root) return null;
   try {
     if ((await stat(file)).isDirectory()) file = join(file, "index.html");
     await stat(file);

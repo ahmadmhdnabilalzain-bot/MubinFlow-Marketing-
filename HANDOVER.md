@@ -6,33 +6,53 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 05:00Z (read this before the rest)
+## 23 December, 06:38Z (read this before the rest)
 
 The owner asked for a line by line audit of the whole repository, the
 fixes, and the running work carried on, with as many sessions as
 possible. State:
-- Joined today: w-buyer-fix (with w-profile-2), w-people-fix (with
-  w-social-cover and w-social-film), w-web-green.
-- Audit: brief docs/briefs/w-audit-line.md; one cloud worker a scope, on
-  `claude/w-audit-<scope>`: host, contract, engine, marketing-a, -b, -c,
-  studio, site-runtime, service, connect-a, connect-b, media, sites,
-  visuals, brand, web, infra, tools-site, tools-social, tools-make,
-  tools-core-a, tools-core-b. The account runs 19 at once; the rest
-  start when one ends (send the queued session one message). Reports are
-  the last message of each session, never a pushed file.
-- Carried on: brief docs/briefs/w-continue-23.md, on
-  `claude/w-cont-<unit>`: site (on the lead's machine), suite (cloud).
-- REFUSED by the owner on 23 December, after the p3 script page and the
-  p2 key frames: "Its rejected. For me and the film also rejected". All
-  film work is stopped and the lead's yes to the p2 frames is withdrawn.
-  The carousel is paused until he says which pieces he meant and why.
-- Waiting for the owner: new dates for the older rules whose day passed
-  on 22 December (the ledger-map test is red until then).
+- Audit, first round: all 22 parts reported, about 317 errors mended (10
+  critical, 87 high). Host and one last commit of tools-core-b are still
+  to be joined. Unread: most of the visual packages, site tools, some
+  other tools, most old tests. Reports are the last message of each
+  session, never a pushed file (public repository).
+- Audit, second round: brief docs/briefs/w-audit-round2.md, open items in
+  each session's first message. Running, each on `claude/w-round2-<unit>`:
+  rules, reach, web, service, core, make, site-a, site-b, visuals-a,
+  visuals-b, brand, sites, media, connect-b, infra, ledger (rules due 23
+  and 24 December). Still to start: engine, social tests. Also running:
+  the full suite (claude/w-cont-suite).
+- Joining: scratchpad/join, merge, tools/lead/regen.sh, tests, one push.
+- Pool (4zt, 4zx): w-guides-bind runs on the lead's machine. The social
+  side is proven live (lab/w-guides-bind). It now adds the website: every
+  step recorded on our two orders must open the guides of its own work,
+  with a replay as the test.
+- Website: seven pages in both languages are built; NOT ready. Before 22
+  December, 20:41Z, no step could open its own guide, so words and design
+  are judged again with the guides and what fails is made again (4zx);
+  the concept he approved stays. A last round runs on the lead's machine
+  (claude/w-cont-site): own screens for the home page, larger Marketing
+  screens, whole phones, Arabic screens, founder and company facts. The
+  old site is live; nothing is deployed before he approves.
+- Founder and founding date are ANSWERED (4zw): Ahmad Alzain, founder of
+  QuotesDone Technologies; MubinFlow is its product; June 2026 from the
+  licence. Nothing else of the licence is filed or published.
+- REFUSED by the owner on 23 December (4zs, 4zu): every social piece so
+  far (carousel, motion, film); none is reused. The set starts again from
+  the ideas after w-guides-bind is joined; he reads the words and script
+  before any render.
+- The 23 late rules are due on 31 December (4zv).
+- Pull request 67 replaces 66. `quick` waits for the site's search facts;
+  watch the other three on the newest push.
+- This file, the lead's notes and the chat record are refreshed every 30
+  minutes by two hourly scheduled tasks (minutes 07 and 37). A new
+  session must create its own: they wake the old one.
+- Asked at 06:36Z, no answer yet: make this repository private.
 - Staging still deploys the former branch.
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-22T22:55Z (lead)
+Updated: 2026-12-23T06:38Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -40,12 +60,11 @@ repository. Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/briefs/lead-notes.md: commands, open points, ideas, what each
    unit owes, questions already answered (never ask those again).
-3. LEDGER.md, newest entries first (latest: 4yx to 4zr).
+3. LEDGER.md, newest entries first (latest: 4zr to 4zx).
 4. The chat, word for word (addresses, keys and ids removed), newest
-   first: docs/history/chat-2026-12-22.md, chat-2026-12-21-evening.md,
-   chat-2026-12-20-21.md. The newest is refreshed at every handover
-   push: `node tools/chat-record.mjs <session log.jsonl>
-   docs/history/chat-<date>.md --private <words file>`.
+   first: docs/history/chat-2026-12-23.md, -12-22, -12-21-evening,
+   -12-20-21. Refreshed by `node tools/chat-record.mjs <session
+   log.jsonl> docs/history/chat.md --private <words file>`.
 5. docs/history/handover-archive.md for older state.
 
 Every 30 minutes while work runs: refresh the chat record, bring this

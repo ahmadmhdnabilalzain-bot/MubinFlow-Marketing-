@@ -5,6 +5,10 @@ import type { Identity, Variant } from "./types";
 
 export const BLACK = "#000000", WHITE = "#FFFFFF";
 
+/** A name as XML text, so "&" or "<" cannot break the file. */
+export const xmlText = (s: string): string => s.replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 export function hexOf(id: Identity, colourId: string): string {
   const c = id.palette.find((p) => p.id === colourId);
   if (!c) throw new Error(`colour ${colourId} is not in the palette`);
@@ -39,6 +43,7 @@ export function lockupSvg(id: Identity, lk: Lockup, v: Variant): string {
   const w = n(lk.width), h = n(lk.height);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ` +
     `width="${w}" height="${h}" role="img">` +
-    `<title>${id.name} ${lk.name} (${v})</title>\n${paths.join("\n")}\n` +
+    `<title>${xmlText(id.name)} ${lk.name} (${v})</title>\n` +
+    `${paths.join("\n")}\n` +
     `</svg>\n`;
 }

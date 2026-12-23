@@ -19,7 +19,9 @@ export function parseEbur128(log: string): Loudness | null {
   const s = log.slice(i);
   const num = (re: RegExp) => {
     const m = re.exec(s);
-    return m ? Number(m[1]) : NaN;
+    if (!m) return NaN;
+    return m[1]!.endsWith("inf")
+      ? (m[1]!.startsWith("-") ? -Infinity : Infinity) : Number(m[1]);
   };
   const lufs = num(/I:\s+(-?[\d.]+|-?inf)\s+LUFS/);
   const tp = num(/Peak:\s+(-?[\d.]+|-?inf)\s+dBFS/);

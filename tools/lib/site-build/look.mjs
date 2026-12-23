@@ -97,7 +97,7 @@ async function redo(said, c, state, deps) {
     .systemJson) }, page)}\n\nYour design director saw the built page and `
     + `asks: ${said.say}\nAnswer with the whole new JSON.`;
   const r = await seatDesign({ unit: `page-${page.key}`, task,
-    check: (j) => planFaults(j, page, c.screenIds) }, deps);
+    check: (j) => planFaults(j, page, c.screenIds, c.filed) }, deps);
   state.cost += r.cost;
   return r.faults.length || r.held ? null : [page.key, r.json];
 }

@@ -1,10 +1,4 @@
 {
-  "bluf": [
-    "item 21: every H1 and H2 needs a 40 to 60 word answer block in",
-    "English and Arabic. That is new public copy: it is made by the",
-    "website-build step with the owner's approval, not hand-written",
-    "here (4lc, 4ss)."
-  ],
   "org-complete": [
     "item 47: Organization lacks foundingDate, founder and",
     "contactPoint. The owner has not given these facts; none is",
@@ -14,11 +8,6 @@
     "item 49: no Service or SoftwareApplication offer. No pricing model",
     "for MubinFlow - Marketing is released (ruling 6, 4ii); the owner",
     "releases it."
-  ],
-  "public-content": [
-    "item 99: one page per language. Contact, products and company",
-    "pages come with the website-build step; no link is shown to a page",
-    "not built (4kl)."
   ],
   "robots-bots": [
     "item 1: not on the hand-made site-v2 build; until the flow builds",

@@ -83,15 +83,21 @@ Promise<{ ok: true; audio: Uint8Array; estimate: number } | Failure> {
   ...(a.sourceLanguage ? { sourceLanguage: a.sourceLanguage } : {}) });
   if (!made.ok) return made;
   const estimate = dubEstimate("dubbing_v2", a.seconds, 1);
+  // Creating the project is already charged for one language, so every
+  // later failure carries that charge.
+  const spent = (f: Failure): Failure => ({ ...f,
+    charged: f.charged ?? { cost: estimate, costBasis: "by table" } });
   const lang = await addDubLanguage(c, made.projectId, a.language,
     a.cloningStrength);
-  if (!lang.ok) return lang;
+  if (!lang.ok) return spent(lang);
   const done = await pollDub(c, made.projectId, lang.languageId,
     a.polls, a.everyMs);
-  if (!done.ok) return done;
-  if (!done.audioUrl) return refuse("the dub finished with no audio file");
+  if (!done.ok) return spent(done);
+  if (!done.audioUrl) return spent(refuse("the dub finished with no "
+    + "audio file"));
   const file = await fetchDubFile(c, done.audioUrl, estimate);
-  return file.ok ? { ok: true, audio: file.bytes, estimate } : file;
+  return file.ok ? { ok: true, audio: file.bytes, estimate }
+    : spent(file);
 }
 
 export type DubRelipArgs = DubAudioArgs & { check: NoteCheck };

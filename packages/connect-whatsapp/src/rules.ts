@@ -9,10 +9,11 @@ import {
 
 const WEEK_MS = 7 * 86_400_000;
 
-/** Digits only, 8 to 15 of them; anything else is not a number. */
+/** 8 to 15 digits that start with the country code (never a 0), so
+ * one person has one spelling; anything else is not a number. */
 export function digitsOf(phone: string): string | undefined {
   const s = String(phone).replace(/[\s-]/g, "");
-  return /^\+?\d{8,15}$/.test(s) ? s.replace("+", "") : undefined;
+  return /^\+?[1-9]\d{7,14}$/.test(s) ? s.replace("+", "") : undefined;
 }
 
 const ms = (v?: string) => v ? Date.parse(v) : NaN;

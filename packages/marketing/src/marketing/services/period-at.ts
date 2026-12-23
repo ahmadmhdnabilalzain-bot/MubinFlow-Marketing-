@@ -11,6 +11,14 @@ import {
 } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 
+/** The day in Dubai (UTC+4, no summer time) of an instant; a day
+ * given as a day stays as it is. */
+export function marketingGulfDay(t: string): string {
+  const at = Date.parse(t);
+  return Number.isNaN(at) ? t.slice(0, 10)
+    : new Date(at + 4 * 3_600_000).toISOString().slice(0, 10);
+}
+
 // latest start first; of one start, the longer period
 const latestStart = (keys: string[]): string | null =>
   keys.sort((a, b) => b.slice(0, 10).localeCompare(a.slice(0, 10))

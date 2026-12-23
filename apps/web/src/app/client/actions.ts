@@ -5,6 +5,7 @@
 // service's own words.
 import { periodOf } from "../../lib/period";
 import { withoutBase } from "../../lib/base-path";
+import { safePath } from "../../lib/safe-path";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { POSTING } from "../../lib/platforms";
@@ -22,6 +23,10 @@ type Said = { ok: boolean; code?: string; message?: string };
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const list = (f: FormData, k: string) => f.getAll(k).map(String);
 
+/** The page to return to, never anywhere outside the application. */
+const local = (u: URL) =>
+  safePath(withoutBase(u.pathname), "/client") + u.search;
+
 function back(to: string, said: Said): never {
   const u = new URL(to, "http://x");
   u.searchParams.delete("r"); u.searchParams.delete("e");
@@ -32,7 +37,7 @@ function back(to: string, said: Said): never {
     // the service's own reason stays out of the address: the client
     // reads only the plain line of the code
   }
-  redirect(withoutBase(u.pathname) + u.search);
+  redirect(local(u));
 }
 
 async function seatOf() {
@@ -265,5 +270,5 @@ export async function sendHelp(f: FormData) {
   const u = new URL(to, "http://x");
   u.searchParams.set("help", r.ok ? (r.value.offers ? "assisted" : "sent")
     : "failed");
-  redirect(withoutBase(u.pathname) + u.search);
+  redirect(local(u));
 }

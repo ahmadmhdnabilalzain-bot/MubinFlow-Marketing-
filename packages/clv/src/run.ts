@@ -33,6 +33,8 @@ function exec(python: string, args: string[], body: string,
     p.stdout.on("data", (d) => (out += d));
     p.stderr.on("data", (d) => (err += d));
     p.on("error", reject);
+    // A job that exits early closes the pipe: its exit code says why.
+    p.stdin.on("error", () => {});
     p.on("close", (code) => resolve({ code: code ?? 1, out, err }));
     p.stdin.end(body);
   });

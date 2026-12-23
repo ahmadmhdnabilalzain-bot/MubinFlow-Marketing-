@@ -4,6 +4,10 @@
 import { marketingComponentName, MARKETING_MOUNT, marketingNumbersTs,
   marketingPiecesTs, type MarketingComponentModel } from "./export-react";
 
+/** A literal that cannot close the script block it sits in. */
+const js = (v: unknown): string =>
+  JSON.stringify(v).replace(/</g, "\\u003c");
+
 /** The Svelte component source for one preset. */
 export function marketingSvelteSource(m: MarketingComponentModel): string {
   const cname = marketingComponentName(m.name);
@@ -22,9 +26,9 @@ export function marketingSvelteSource(m: MarketingComponentModel): string {
   const STILL = ${JSON.stringify(grad)};
 
   /** The still shown first, instead of the gradient (a url). */
-  export let poster: string | null = ${JSON.stringify(m.poster)};
+  export let poster: string | null = ${js(m.poster)};
   /** Card pictures: a 2048 px square of 4 by 3 cells, same origin. */
-  export let atlas: string | null = ${JSON.stringify(m.atlas)};
+  export let atlas: string | null = ${js(m.atlas)};
   /** Page-scroll to shader scroll, in cards per screen height. */
   export let scrollRate = ${m.scrollRate};
   /** Widest pixel ratio drawn. */

@@ -40,6 +40,8 @@ async function oneCard(card, i, c) {
       image: journaled(dir, 'image', c.d.image),
       ask: journaled(dir, 'read', c.d.ask) });
     if (last.outcome === 'passed') return last;
+    // the next run of the step tries it again, with the same journal
+    if (last.unjudged) return last;
     writeAtomic(path.join(i.out, 'tries.json'), JSON.stringify({
       ...triesOf(i.out), [card.id]: n + 1 }));
   }

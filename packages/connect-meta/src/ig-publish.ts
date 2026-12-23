@@ -56,8 +56,12 @@ const unsafe = () => marketingRefuse("platform-error", "Meta's answer "
 async function container(c: Cx, name: string, file: string,
   form: Record<string, string | number | boolean>): Ans<{ id: string }> {
   const have = c.steps.get(name);
-  if (have) return marketingOk({ id: have });
   const kind = kindOfFile(file);
+  // A film's container counts only once its bytes have gone up.
+  const sent = `up:${name}`;
+  if (have && (kind !== "video" || c.steps.get(sent))) {
+    return marketingOk({ id: have });
+  }
   if (kind === "image" && !isJpeg(file)) return bad("Instagram takes "
     + `JPEG pictures only: ${file}`);
   if (kind === undefined) return bad(`the file ${file} is not a picture `
@@ -74,14 +78,18 @@ async function container(c: Cx, name: string, file: string,
     film = b; f.upload_type = "resumable";
   }
   try {
-    const r = await post(c, `${c.ig}/media`, f);
-    if (!r.ok) return r;
-    const id = idOf(r.json);
-    if (!id) return unsafe();
-    await c.steps.set(name, id);
+    let id = have;
+    if (!id) {
+      const r = await post(c, `${c.ig}/media`, f);
+      if (!r.ok) return r;
+      id = idOf(r.json);
+      if (!id) return unsafe();
+      await c.steps.set(name, id);
+    }
     if (film) {
       const u = await upload(c, id, film);
       if (!u.ok) return u;
+      await c.steps.set(sent, "1");
     }
     return marketingOk({ id });
   } finally { film?.done(); }

@@ -37,7 +37,7 @@ export default async function SignIn({ searchParams }:
         label: `${p.signer.name} · ${p.signer.role}` }));
     }
   } catch (e) {
-    problem = e instanceof ConfigError ? e.message : String(e);
+    problem = e instanceof ConfigError ? e.message : t("error.refused");
   }
   return <AuthFrame brand={brand} title={t("title")} lead={t("lead")}
     narrow>
