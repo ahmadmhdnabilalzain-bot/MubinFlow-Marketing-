@@ -19,6 +19,7 @@ describe("Vercel", () => {
         const ours = host.state.live;
         during(host);
         host.state.live = ours;
+        host.state.ready.set(ours, 100 + ++host.state.n);
       }
       return res;
     };
