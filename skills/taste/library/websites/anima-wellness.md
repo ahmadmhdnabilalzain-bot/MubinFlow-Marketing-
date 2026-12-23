@@ -235,18 +235,27 @@ boxes.
 Walk sheets opened, at ten pictures a second: desktop 80 of 80 sheets and
 phone 16 of 16 sheets (tools/sheets-seen.mjs, sound picture too).
 
-Return visit, one machine, 2026-12-23: a 92 s take of hover and press on
-the hero and header, a 5.5 min take of a wheel walk with hovers, drags and
-presses, and a tablet take (768 x 1024), each looked through at one picture
-every 2 s, closer at the "Read more" press. Frame rate and weight measured
-on desktop and phone. Tablet: the same rooms composed tall, words centred,
-cards three across, header links all shown, no menu button.
+Every kept recording past the two walks was cut at one picture a second
+(standing pictures dropped) and every sheet opened (tools/sheets-seen.mjs):
+
+- rec-052 desktop: 34 of 34 sheets
+- rec-095 phone: 7 of 7 sheets
+- r14-001 desktop (sound button, scroll cue): 5 of 5 sheets
+- r14-003 desktop (Book session): 4 of 4 sheets
+- r14-009 desktop (footer links): 3 of 3 sheets
+- r14-021 desktop (wheel walk, hovers, drags, presses): 17 of 17 sheets
+- r14-023 tablet (768 x 1024): 4 of 4 sheets
+
+Return visit, one machine, 2026-12-23: hover and press on the hero and
+header, a wheel walk with hovers, drags and presses, and a tablet take.
+Frame rate and weight measured on desktop and phone. Tablet: the same rooms
+composed tall, words centred, cards three across, header links all shown, no
+menu button.
 
 Second short visit, same day: Tab before any press, the sound button off, on
 and off, both parts of the scroll cue, the closing scene, the Instagram icon
-(opens instagram.com in the same tab, a template stub) and the privacy link.
-These takes were looked through at one picture every 3 s, with the sound track
-measured.
+(opens instagram.com in the same tab, a template stub) and the privacy link,
+with the sound track measured.
 
 ## Where this stands
 

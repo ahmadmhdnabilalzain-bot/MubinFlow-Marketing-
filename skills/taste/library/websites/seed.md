@@ -125,8 +125,9 @@ carry superscript marks. The footer words are a custom soft display form.
 
 ## 8. Layout
 
-Wide margins, a grid of four on card rows (four across on desktop and on
-the tablet, two on the phone), rounded cards (about 24 px), one block to a
+Wide margins, a grid of four on card rows (benefit cards four across on
+desktop and tablet, two on the phone; jars four across on desktop, two on
+tablet and phone), rounded cards (about 24 px), one block to a
 screen with much empty space. Product page: gallery left (a large film,
 then a two-by-two of stills and the facts table), narrow buy column right.
 
@@ -238,7 +239,9 @@ Price on the product page ($49.99 a month) with "Start Now" and a
 guarantee line; a sticky buy bar while reading; 4.8 from 16,219 reviews
 with a bar for each star; 25% bundle offer beside the price; the cart adds
 a free travel vial and two bundle offers; a quiz and a pop-up trade a
-discount for attention or an email. Two presses from the hero to the cart
+discount for attention or an email. On the return visit the product page
+showed $37.50 beside a struck $49.99 and a first-month code line, and the
+cart applied the code by itself. Two presses from the hero to the cart
 (shop link, then start). Checkout was not opened; nothing was sent.
 
 ## 17. Phone
@@ -253,7 +256,8 @@ discount for attention or an email. Two presses from the hero to the cart
   portrait with the person's name and years.
 - Footer stacked in two columns with the same closing words.
 - Tablet 768 x 1024 (two stills, look-183 and -184): the phone's header
-  and stacked hero, but the four benefit cards in one row.
+  and stacked hero, the four benefit cards in one row, the jars two by two
+  (tablet take).
 
 ## 18. Speed
 
@@ -304,13 +308,28 @@ walls of claims.
 Walk sheets opened, at ten pictures a second: desktop 126 of 126 sheets and
 phone 14 of 14 sheets (tools/sheets-seen.mjs, sound picture too).
 
+Every kept recording was also cut at one picture a second (standing pictures
+dropped) and every sheet opened (tools/sheets-seen.mjs):
+
+- desktop walk: 13 of 13 sheets
+- phone walk: 2 of 2 sheets
+- rec-119 desktop (home, product, article, science, not-found): 15 of 15
+  sheets
+- rec-171 phone: 2 of 2 sheets
+- rec-185 desktop (quiz start, shop all, sustainability, labs,
+  practitioners, privacy): 4 of 4 sheets
+- r14-025 desktop (quiz to the email screen): 3 of 3 sheets
+- r14-049 desktop (home page play): 4 of 4 sheets
+- r14-064 desktop (product page, gallery, cart): 3 of 3 sheets
+- r14-066 tablet: 2 of 2 sheets
+
 Return visit, one machine, 2026-12-23: the quiz walked to its email screen; a
 take of the home page (pause, drag, film sound button, story strip, footer); a
 take of the product page (gallery, accordions, cart, stepper); a tablet take
-(768 x 1024). Weight and frame rate measured on desktop and phone. These takes
-were looked through at one picture every 2 s, closer at the pause press.
-Tablet: menu button and cart pill, hero jar filling the width, jars two by
-two, member film with name and sound button.
+(768 x 1024). Weight and frame rate measured on desktop and phone.
+Tablet: menu button and cart pill, hero jar filling the width, benefit cards
+four across, jars two by two, the body film in a tall card, the bundle text
+above its picture, the member film with name and sound button.
 
 ## Where this stands
 
