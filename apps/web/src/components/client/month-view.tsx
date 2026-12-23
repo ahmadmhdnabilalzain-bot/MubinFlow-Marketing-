@@ -74,8 +74,9 @@ function Calendar({ month, l }: { month: Month; l: L }) {
     </ol></Card>;
 }
 
-function Post({ p, order, l, approve, comment }: { p: PieceState;
-  order: string; l: L; approve: (f: FormData) => Promise<void>;
+function Post({ p, order, l, approve, comment, said }: { p: PieceState;
+  order: string; l: L; said?: React.ReactNode;
+  approve: (f: FormData) => Promise<void>;
   comment: (f: FormData) => Promise<void> }) {
   const hidden = <><input type="hidden" name="order" value={order} />
     <input type="hidden" name="piece" value={p.id} /></>;
@@ -85,6 +86,7 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
       <h3 className="app-t-h3">{NAMES[p.platform] ?? p.platform}</h3>
       <Badge tone={TONE[p.status]}>{w(l, `status.${p.status}`)}</Badge>
     </div>
+    {said}
     <p className="app-t-small" data-testid="slot">{w(l, "at", {
       day: dayLabel(l, p.day), time: p.time ?? "" })}</p>
     {p.timeSource ? <p className="app-t-small" data-testid="time-source">
@@ -124,9 +126,12 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
   </Card>;
 }
 
+/** The note of the last act, beside the post it was about. */
+export type Said = { piece?: string | undefined; node: React.ReactNode };
+
 export function MonthView({ order, month, lang, at, approve, comment,
-  approveScript, editScript, pick }: {
-  order: string; month: Month; lang: L; note: string; at: string;
+  approveScript, editScript, pick, said }: {
+  order: string; month: Month; lang: L; at: string; said?: Said;
   approve: (f: FormData) => Promise<void>;
   comment: (f: FormData) => Promise<void>;
   approveScript: (f: FormData) => Promise<void>;
@@ -138,11 +143,14 @@ export function MonthView({ order, month, lang, at, approve, comment,
     day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
     hour12: false }).format(new Date(i));
   const m = month.making;
+  const here = (p: PieceState) => said?.piece === p.id;
+  const placed = month.pieces.some(here);
   return <main data-testid="month" data-now={at} className={"app-scope "
     + "mx-auto grid max-w-3xl gap-4 px-4 pb-24 pt-6 md:px-8"}>
     <h1 className="app-t-h1">{w(lang, "title")}</h1>
     {month.direction && !month.direction.chosen ? null
       : <p className="app-t-lead">{w(lang, "lead")}</p>}
+    {said && !placed ? said.node : null}
     {month.direction ? <DirectionPick d={month.direction} order={order}
       l={lang} pick={pick} /> : null}
     <p><a className="app-focus app-t-small underline"
@@ -152,7 +160,7 @@ export function MonthView({ order, month, lang, at, approve, comment,
       <p className="app-t-small mt-1">{w(lang, "deadline",
         { by: by(m.deadline) })}</p></Card> : null}
     <MonthPlan month={month} order={order} l={lang} at={at}
-      approve={approveScript} edit={editScript} />
+      approve={approveScript} edit={editScript} said={said} />
     {shown.length === 0
       ? month.direction && !month.direction.chosen ? null
         : <p data-testid="empty">{w(lang, "empty")}</p>
@@ -163,6 +171,7 @@ export function MonthView({ order, month, lang, at, approve, comment,
           {[...shown].sort((a, b) => (a.publishAt ?? a.day)
             .localeCompare(b.publishAt ?? b.day)).map((p) =>
             <Post key={p.id} p={p} order={order} l={lang}
+              said={here(p) ? said?.node : null}
               approve={approve} comment={comment} />)}</div></>}
   </main>;
 }

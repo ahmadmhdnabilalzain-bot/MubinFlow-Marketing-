@@ -8,6 +8,7 @@ import { MonthView } from "../../../../components/client/month-view";
 import { idParam } from "../../../../lib/params";
 import { monthOf } from "../../../../server/social-view";
 import { requireClientPerson } from "../../../../server/seat";
+import { Notice } from "../../../../components/client/notice";
 import {
   approveMonthPiece, approveScript, commentMonthPiece, editScript,
   pickDirection,
@@ -22,8 +23,10 @@ export default async function Month({ params, searchParams }: {
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const m = await monthOf(seat, seat.client, order);
   if (!m.ok) return <Refusal code={m.code} message={m.message} />;
+  const said = q["e"] || q["r"]
+    ? { piece: q["piece"], node: <Notice q={q} /> } : undefined;
   return <MonthView order={order} month={m.value} lang={lang}
-    note={q["e"] ? "e" : q["r"] ? "r" : ""} at={new Date().toISOString()}
+    {...(said ? { said } : {})} at={new Date().toISOString()}
     approve={approveMonthPiece} comment={commentMonthPiece}
     approveScript={approveScript} editScript={editScript}
     pick={pickDirection} />;

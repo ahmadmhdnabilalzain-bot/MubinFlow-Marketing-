@@ -49,9 +49,10 @@ function Script({ p, order, l, approve, edit }: { p: PieceState;
 }
 
 /** The plan: the posts not yet shown for review, with their scripts. */
-export function MonthPlan({ month, order, l, at, approve, edit }: {
+export function MonthPlan({ month, order, l, at, approve, edit, said }: {
   month: Month; order: string; l: L; at: string; approve: Send;
-  edit: Send }) {
+  edit: Send; said?: { piece?: string | undefined;
+    node: React.ReactNode } | undefined }) {
   const plan = month.pieces.filter((p) => !p.shownAt).sort((a, b) =>
     (a.publishAt ?? a.day).localeCompare(b.publishAt ?? b.day));
   if (plan.length === 0) return null;
@@ -66,9 +67,10 @@ export function MonthPlan({ month, order, l, at, approve, edit }: {
     {by ? <p role="status" className="app-t-small" data-testid="window">
       {w(l, "plan.window", { by })}</p> : null}
     <div className="grid gap-4 md:grid-cols-2">
-      {plan.map((p) => <Card key={p.id} className="grid gap-2"
-        data-testid="plan-piece">
+      {plan.map((p) => <Card key={p.id} id={`piece-${p.id}`}
+        className="grid gap-2" data-testid="plan-piece">
         <h3 className="app-t-h3">{p.platform}</h3>
+        {said?.piece === p.id ? said.node : null}
         <p className="app-t-small">{w(l, "at", { day: dayLabel(l, p.day),
           time: p.time ?? "" })}</p>
         {p.hook ? <p dir="auto" className="app-t-body font-medium">
