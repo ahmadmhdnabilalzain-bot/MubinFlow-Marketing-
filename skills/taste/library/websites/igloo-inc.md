@@ -9,7 +9,8 @@
 - Seen: 2026-12-23, live, on an RTX 4090; desktop 1920 x 1080 page drawn
   at 2560 x 1440 and recorded at 60 frames a second; tablet 768 x 1024;
   phone 390 x 844
-- Store: kept igloo-inc (rec-*.mp4, frame-*.jpg, sheet-*.jpg, files.md)
+- Store: kept igloo-inc (rec-*.mp4, frame-, ch-, change- and state-*.jpg,
+  sheet-*.jpg, files.md, files-2.md)
 
 ## 1. Page list
 
@@ -31,31 +32,54 @@ page. An unknown address and /privacy both show the home scene with status
 ## 3. Shot list
 
 Scroll does not move the page: a push with enough speed starts a timed
-change that finishes by itself. About 1650 px in 1.5 s passed every time;
-750 px spread over 4 s pulled at the fog and sprang back. Times from the
-recording; frames named in sheet-walk-*.jpg.
+change that runs on by itself for 3 to 9 s after the hand stops. About
+1650 px in 1.5 s passed every time; 750 px over 4 s pulled and sprang back.
+Seconds below are from rec-walk-desktop.mp4; frame names are in the store.
 
-1. Igloo. First: whole dome on a high three-quarter view, a third of the
-   width. A small push turns the camera a little and parts blocks. Blocks
-   breathe and drift by themselves; words hold in the two top corners.
-2. Change to crystals, about 4 s: colour fringes rise from below, cloud
-   fills the lower half, the camera drops so the igloo leaves through the
-   top and the first crystal rises from the bottom, then settles centred.
-3. Crystal 1 (penguin): holds; it floats and turns slowly; four labels
-   write themselves once it settles. Out by the top, about 2 s.
-4. Crystal 2 ("IP" badge): rises from below and settles; same labels.
-5. Ring, about 2.5 s to arrive: separate curved ice segments rise and close
-   into a thick ring with a broken-circle mark inside; it lights from
-   within over the next seconds. Holds head on.
-6. Dive, about 4 s: the camera goes straight through the ring into a bright
-   core, which becomes beads over a round plinth seen from above.
-7. Contact room, about 3 s to settle: the camera tilts from overhead to eye
-   level as beads gather into a penguin; it turns slowly and keeps turning.
-8. Back to the start, about 3 s: the camera drops again, blocks fly in
-   from all sides and rebuild the igloo.
+Ch 1, igloo (ch1-igloo-first/last.jpg)
+- Camera: high three-quarter, about 20 degrees down; dome a third of the
+  width, a little right of centre left empty above for words.
+- A small push turns it a few degrees and parts the blocks. Eases out.
+- By itself: blocks breathe in and out, markers drift. Words hold still.
 
-Shares (estimate, equal pushes): igloo 1/6, two crystals 2/6, ring and
-dive 2/6, room 1/6. Upward scroll in the contact room did not go back.
+Change 1, about 6 s (change1-cloud.jpg)
+- 0 to 2 s: rainbow fringes rise from the lower edge; words split into red
+  and cyan and fade; the picture smears into small square blocks.
+- 2 to 4 s: cloud fills the lower half; the camera drops and the igloo
+  leaves through the top. Sound switch and logo never move.
+- 4 to 6 s: the first crystal rises from the foot and eases to centre.
+
+Ch 2 and 3, crystals (ch2-*, ch3-*.jpg)
+- Camera: level, head on; subject about a quarter of the width.
+- By itself: a slow turn and float; blurred words and dots drift behind.
+- Words: leader lines and four labels decode in after it settles, about
+  1 s; they go first when the next change starts.
+- Change between them, about 2 to 4 s: the crystal leaves by the top and
+  the next rises from below, passing through clear mid grey.
+
+Change to ring, about 3.5 s (change3-ring-assembling.jpg)
+- Curved ice segments rise from below, turn and lock into one ring.
+
+Ch 4, ring (ch4-ring-first/last.jpg)
+- Camera: head on. It creeps closer while the ring lights from within; a
+  triangle mesh glows across the opening, rays spill past the rim.
+
+Change 4, dive, about 3 s (change4-dive.jpg)
+- The camera accelerates through the opening; the ring passes the edges;
+  a bright core remains and becomes beads.
+
+Ch 5, contact room (ch5-room-overhead/level.jpg)
+- About 3 s: camera swings from straight above the plinth to eye level and
+  eases; beads gather into a penguin meanwhile.
+- By itself: the penguin turns without stopping; the ceiling ring glows.
+- Words: the three names fade in at the foot once the camera is level.
+
+Change back, about 6 s (change5-blocks-return.jpg)
+- The camera drops again; loose blocks fly in from all sides and lock into
+  the dome; the manifesto decodes last.
+
+Shares (estimate, equal pushes): igloo 1/6, crystals 2/6, ring and dive
+2/6, room 1/6. An upward scroll in the contact room did not go back.
 
 ## 4. Models and scenes
 
@@ -74,9 +98,9 @@ dive 2/6, room 1/6. Upward scroll in the contact room did not go back.
 
 - Soft cold daylight, no hard shadow; light mostly from above and from
   inside objects. Inner glow is the strongest value on screen.
-- Ice: clear, wet-looking, bends what is behind it, thin colour fringes at
-  edges. Snow: matte.
-- Fog: heavy during changes, with rainbow fringes like thick glass.
+- Ice: clear, wet-looking, rough on frosted faces and smooth elsewhere,
+  bends what is behind it, thin colour fringes at edges. Snow: matte.
+- Changes: heavy fog, square-block smearing and red-cyan splitting.
 - Blur: background words and far shapes are soft; the subject is sharp.
 - Particles: beads; a fine dot grid behind the crystals.
 - No metal, no film grain seen.
@@ -115,22 +139,26 @@ Close returns to the same crystal.
 
 ## 11. Buttons, links, cursor
 
-| Control | At rest | Hover | After press |
+| Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Sound | icon, "Sound: Off" | hand cursor only | "On", icon |
-| Crystal | labels | hand cursor only | detail page |
-| Close | word in 4 corner brackets | hand cursor only | crystal |
-| Carousel | thin arrows, name | not tried | shape changes |
+| Sound | icon, "Sound: Off" | hand cursor | "On" at once |
+| Crystal | labels | hand cursor | detail in about 1 s |
+| Close | 4 corner brackets | hand cursor | back in about 1 s |
+| Carousel name | in brackets | no change seen | not followed |
+| Carousel arrow | thin line | no change seen | shape changes |
 | Social, website | text in [ ] | not tried | not followed |
 
-System cursor: arrow, then hand. No custom cursor.
+System cursor only: arrow, then hand. No control changed colour or size on
+hover (state-j*.jpg, frame-*-hover.jpg).
 
 ## 12. Play
 
 - Pointer over the igloo pushes blocks out and draws numbered markers
-  joined by thin lines. The watcher reports blocks closing again after.
-- Carousel arrows: beads re-shape into X, M and a bar (LinkedIn) as the
-  name changes, about 2 s.
+  joined by thin lines; they close again when it leaves.
+- A click right of centre in the contact room moves to the next name; the
+  beads break and re-form (person shape, X, M) in under 1 s at its start
+  and settle within about 3 s. After that click the switch read "On"
+  although it was not touched (seen once).
 
 ## 13. Pictures and film
 
@@ -169,10 +197,17 @@ of the story, five pushes away, as social links. Nothing was sent.
 
 ## 18. Speed
 
-First picture about 2.5 s after the grey screen (dome), ready about 7 s.
-60 frames a second at rest and after every change on desktop, tablet and
-phone (RTX 4090). Rates during a change: could not be read; the recording
-shows no visible stall. Download size: not measured.
+- Grey screen, then the first 3D picture about 2.5 s later; ready about 7 s.
+- 60 frames a second at rest and after every change on desktop, tablet and
+  phone. Rates during a change: could not be read; no stall visible.
+- Figures (empty cache, data-centre line): 92 requests, 14 960 KB, of which
+  scripts 420 KB and data 14 537 KB; page load event 96 ms (the shell
+  only); network quiet after 2.0 s desktop, 1.5 s phone.
+- 20 compressed models (Draco): the igloo 217 KB, ring pieces 40 KB, the
+  penguin 30 KB, terrain under 40 KB each.
+- 45 compressed textures (KTX2): a scroll data texture 1258 KB, normal maps
+  about 1100 KB, colour maps 500 to 820 KB.
+- Page height equals the screen: 1080 desktop, 844 phone.
 
 ## 19. The owner's words
 
