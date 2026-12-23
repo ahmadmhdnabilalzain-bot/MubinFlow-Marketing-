@@ -1,180 +1,255 @@
 # Floema
 
 - Link: https://floema.com/
-- Kind: a maker's catalogue: urban, golf and nature furniture and signage
-  in recycled materials
-- Business and audience: a Portuguese manufacturer; towns, golf courses,
-  architects
+- Kind: a maker's site and catalogue: urban, golf and nature furniture
+  and signage in recycled materials
+- Business and audience: a Portuguese manufacturer; towns, golf
+  courses, architects
 - Source: the owner's list; studio named as Burocratik by our search
-- Seen: 2026-12-23. RTX 4090, desktop and phone. Store: floema/
+- Seen: 2026-12-23, RTX 4090: desktop, phone, tablet
 - Sector: climate, sustainability and non-profit
 
-Times below are seconds in the desktop recording (243 s) unless "phone"
-(18 s) is named. All sheets were read at ten pictures a second. A cookie box
-covered the middle of the screen until 161 s, so the home scroll was seen
-around it.
+Times are from each recording's clock. Store folder `floema/`:
+A `-desktop.mp4` (main walk, 243 s), P `-phone.mp4` (18 s),
+C `...return-desktop.mp4` (586 s), Q `...return-phone.mp4`,
+T `...return-tablet.mp4`. Sizes are CSS px at 1920 wide.
 
 ## 1. Page list
 
-Home, Products (filters and grid), a product page (Disc marker), About,
-Sustainability, Journal, search, legal. Seen: home, products, one product.
-Not opened: About, Sustainability, Journal, search, legal, not-found.
+| page | what it is for |
+| --- | --- |
+| home | the range by collection, then company and categories |
+| Produtos | filters and a grid of 234 results |
+| product (Disc marker) | object, drawings, files, enquiry |
+| Sobre | the company: hero scene, film, timeline, method |
+| Sustentabilidade | the promise, a product in line, materials |
+| Jornal | articles with category filters |
+| not-found | a designed 404 with a way home |
+
+Search, language switch (PT) and legal pages: not yet opened.
 
 ## 2. Arrival
 
-No loader. A cream page with small photographs floating round one sentence,
-and a cookie box on top. After "Deny" (161 s, gone in 0.3 s) the sentence
-"Espaços pensados para viver e durar uma vida" is readable.
+No loader. A cream page with one sentence and small photographs flying
+outward round it, and a Cookiebot box in the middle. A: readable from
+the start, clear after "Deny" (gone in 0.2 s, A 161.0 to 161.2). The
+header then shows four pills, PT, and a round cookie button bottom
+left. C: sentence in by 2 s, box by 3 s.
 
 ## 3. Shot list
 
-First screen, nobody touching: 120 to 161 s (41 s, behind the box) and 162
-to 168 s clear; phone 0 to 2 s. The thumbnails drift outward from the centre
-without stopping, growing as they come near: it moves by itself.
+**Home hero** (A 0 to 3, 120 to 168). Flat photographs start small near
+the centre, grow and leave past the edges, fading in as they come.
+The loop repeats exactly every 10 s (A 133.7 = 143.7). It runs with
+nobody touching; the sentence holds still.
 
-Home, by scroll:
+**Home, by scroll** (A, desktop, about 15 screens):
 
-1. Thumbnails round the sentence.
-2. A dimmed town photograph rises over them; "01 Urban" chip, a three-line
-   claim, "see products" button; a catalogue download card bottom right.
-3. Four more chapters in turn (a coast, a walkway, a golf sign, a resort
-   sign): each new photograph wipes up over the last while the card changes
-   colour and name (Urban, Golf, rePlastic, Details).
-4. A cream band: a company line with two case photographs.
-5. Large product renders (a lounger, a bin unit) on cream.
-6. A leaf-shadow cream section: collection names with counts, each
-   assembling with a small tile (Urban 51, RePlastic 73, Golf 63, Nature 47).
-7. A deep green quote with a named person's portrait beside a coast photo.
+1. Hero sentence.
+2. A dimmed town film rises from below and covers it (about 2 s of
+   scroll): chip "01 Urban", three-line claim, "see products", a
+   catalogue card sliding in bottom right. People and cars move in it.
+3. Four more chapters wipe up over one another (grass field,
+   boardwalk, golf club, spa sign); the card changes colour and name
+   (Urban, rePlastic, Golf, Details) in about 0.5 s; a small counter
+   "0N made to last" on the left.
+4. Cream band: a statement, two news cards, two large renders.
+5. Collection names with counts, each sliding in a small tile (Urban
+   51, Nature 47, RePlastic 73, Golf 63, Details).
+6. Deep green band: yellow blocks wipe off a portrait and a cliff
+   photograph (0.8 s), a quote, a link to Sustainability.
 
-Home is about 15 screens on desktop.
+Scrolling back up gives the same chapters in reverse.
+
+**Sobre** (C 28 to 195). First frame: a giant wordmark behind a carved
+rock shaped like the logo's F, with grass, moss and snow, on cream,
+with soft leaf shadows. An owl flies in and perches on it (C 34 to
+36). Scrolling lifts the rock away (C 52 to 55). A centred line stays
+pinned while framed photographs and a product cut-out drift past at
+different speeds (C 60 to 127). Then a statement, a full-width film
+(forest, snow hills, walkers, waterfall, about 12 s of cuts), a yellow
+timeline of years, then three words (design, build, install) where the
+arrow moves to the next as photographs change (C 160 to 194).
+
+**Sustentabilidade** (C 195 on). A dark green screen: a yellow
+headline over products drawn in thin lines. Scrolling brings one
+e-bike charging post forward and turns it, drawn as line art, while
+three value statements pass, then a quote frames it, then the same
+post appears as a photograph with a product card. After that: a yellow
+quote from the manager and the material cube.
+
+**Product** (A 215 to 236). The object holds on the left half, text
+scrolls on the right; then two field photographs with parallax, a
+"same collection" grid and a yellow footer with a line drawing.
 
 ## 4. Models and scenes
 
-Product pictures are studio renders with one soft shadow. The hero
-thumbnails are flat pictures at different depths. The product page turns the
-object a little as the page scrolls.
+- The material cube: a real-time textured cube of recycled plastic
+  (dark, speckled), with an orange disc engraved with the name on one
+  face, turning by itself, about 12 s a turn, on a changing axis.
+- The Sobre rock: a detailed scene of stone, plants and snow with soft
+  daylight; whether it is real-time or film is not proven.
+- Line drawings of products that turn with the scroll.
+- Catalogue pictures and the product object: studio renders with one
+  soft shadow. The product page object stays still while scrolling.
+- Hero thumbnails: flat pictures at different depths.
 
 ## 5. Materials, light, effects
 
-Matte wood-plastic and metal under one soft side light; soft leaf shadows on
-the category section. No bloom, fog or reflections.
+The cube takes one light: as a face turns towards it the disc goes
+from dark ochre to pale tan and the stone grain appears (C 463, 495,
+558), the far faces fall near black. Matte, rough, no reflections.
+Elsewhere soft leaf and palm shadows lie on cream. No bloom, fog or
+grain.
 
 ## 6. Colour and theme
 
-Cream #f1eeea, black text, collection colours orange (Urban), green (Golf),
-blue (rePlastic), tan (Nature); deep green #062a2a; pale yellow #e9e77a for
-accents and footer.
+Cream #f1eeea with black text for reading pages; deep green #052b2a
+with pale yellow for Sustainability and the home quote; pale yellow
+#e9e77a for the timeline, the manager's quote, the cube and the
+footer. Collection colours: orange (Urban), green (Golf), blue
+(rePlastic), tan (Nature), grey (Details). A page's ground says which
+subject one is in.
 
 ## 7. Type
 
-A grotesque sans for almost all, Zimula listed for display. Measured on the
-frames at 1920 wide: hero sentence about 45 px, product name about 45 px,
-chapter claim about 30 px, filter labels and specs under 15 px. Computed 11
-to 64 px desktop, 11 to 33 px phone.
+A grotesque sans for nearly everything (the files list Zimula for
+display). Measured: hero sentence about 45, product name about 45,
+chapter claim about 30, filter labels and specs under 15. Computed 11
+to 64 desktop, 11 to 33 phone. Headings are centred, two or three
+lines; they fade up.
 
 ## 8. Layout
 
-Wide margins; navigation pills top right; a catalogue card fixed bottom
-right; product grid in cards of different heights; product page split, the
-object left and fixed, text right.
+Wide margins; pills top right; on home a catalogue card fixed bottom
+right. Product grid: four columns, cards of different heights, with
+case-study photo tiles among them. Product page: object left and
+fixed, text right. Sustainability: centred text over a centred
+drawing, statements alternating left and right.
 
 ## 9. Menu and moving about
 
-Pills: Products, About, Sustainability, Journal, then search and language.
-Phone: one pill with lines and a search glass. A small "back" chip top left
-on a product.
+Header: Produtos, Sobre, Sustentabilidade, Jornal pills, PT with a
+caret. Under the pointer a pill turns pale yellow and its edge joins
+the next one like a drop (A 178.37 to 178.43 of the hover, under
+0.1 s); on dark pages the pills are yellow. A product has a "back to
+products" chip top left. Phone: logo, PT and one pill with menu lines
+and a search glass. Phone menu and search: not yet opened. Footer:
+yellow, with line drawings.
 
 ## 10. Page changes
 
-Home to Products (180 to 181.2 s, 1.2 s): the old page slides down and away,
-cream, then title, filter tiles and cards fade up in turn. Products to
-product (214.8 to 215.5 s, 0.7 s): the product page pushes up from below.
+| change | what happens | seconds |
+| --- | --- | --- |
+| home to Produtos | a yellow line runs the top, the page | |
+| (A 179.6 to 182) | slides down off (0.3), tiles pop in | |
+| | one by one (0.3), cards rise | 2.4 |
+| Produtos to product | old page slides up, new builds | about 0.6 |
+| Sobre to Sustentab. | green covers at once, line runs, | |
+| (C 194.8 to 197) | headline then drawing fade in | 2 |
+| to Jornal (C 313) | the page slides down, new fades up | 0.6 |
 
 ## 11. Buttons, links, cursor
 
-| Item | Rest | Pointer or press | Time |
-|---|---|---|---|
-| Deny | text in box | box fades | 0.3 s |
-| Nav pill | white | pointer on it pinches its shape | 0.2 s |
-| Product card | cream | collection badge appears | under 0.2 s |
-| Specification rows | tinted bar | tints darker under pointer | 0.1 s |
-| Card colour dots | dots | hover not filmed | |
+| item | at rest | pointer or press | time |
+| --- | --- | --- | --- |
+| nav pill | white | pale yellow, joins | 0.1 s |
+| Deny | outline | box fades | 0.2 s |
+| product card | cream | its tag fills with colour | 0.2 s |
+| files and codes rows | tinted bar | a shade darker | 0.1 s |
+| filter button | floating pill | hover not filmed | |
+| "see products" | white pill | hover not filmed | |
+| timeline | years | a round "drag" cursor | |
+| colour dots | dots | hover not filmed | |
 
-The pointer is the system one.
+Elsewhere the system pointer.
 
 ## 12. Play
 
-Filter by collection and type; open a product; open references and files
-rows. No cube or material inspector was seen.
+Filter by collection or type; open a product; open references and
+files. The material cube turns by itself; the pointer was held over
+each of its three swatches (plastic, HPL, steel, C 456 to 511) and
+the list did not change: a click on a swatch has not yet been tried.
+A thin arc grows round its ring (C 492 to 520). The timeline offers a
+drag; not yet dragged.
 
 ## 13. Pictures and film
 
-Real installations in towns and nature, warm and unposed; renders for the
-catalogue; two large in-use photographs under each product.
+Real installations in towns and nature, warm and unposed; a nature
+film with walkers and weather; workshop photographs; studio renders
+for the catalogue; large in-use photographs under each product.
 
 ## 14. Sound
 
-None seen or offered. The sound report shows no control; not judged further.
+No switch is offered anywhere. C carries sound from 29 to 314 s (the
+Sobre and film part) and again from 447 to 574 s; A is silent but for
+its last second. What the sounds are was not heard.
 
 ## 15. Words
 
-Portuguese first with an English switch. Short lines: "made to live and last
-a lifetime", "Explore our collections, designed and produced in Portugal",
-and a quote on design, comfort and the planet. Then plain facts.
+Portuguese first. Short lines: spaces made to live and last a
+lifetime; designed and produced in Portugal; nature's lasting things
+inspire us. Then plain facts and named people's quotes.
 
 ## 16. How it sells
 
-A catalogue download per collection on every chapter. Per product: what it
-is, "request information", dimension drawings, sizes, materials, colours,
-specifications, advantages, file downloads (BIM, STL, DWG, data sheet), and
-"in the same collection". No price. One click from product to request.
+A catalogue download per collection on every home chapter. Per
+product: what it is, "request information" with a bookmark, drawings,
+dimensions, display options, colours, materials, specifications,
+advantages, commercial codes, BIM, STL, DWG and data sheet, and the
+same collection. No price. One click from product to request.
 
 ## 17. Phone
 
-Same order in one column: thumbnails and sentence, then tall photo chapters
-with the claim, a full-width button and the catalogue card. A yellow round
-cookie button bottom left. Products and product page were not filmed on the
-phone. 60 frames a second on the test machine.
-
-Tablet: not looked at.
+Same order in one column: flying thumbnails and sentence, tall photo
+chapters with full-width button and catalogue card. Sustainability
+stacked, the line drawing tall behind the statements, the cube smaller
+and still turning, with "saber mais". The 404 is stacked. Frame rate
+on the test machine 60. Tablet (T, 1024 wide): the quote band and the
+hero with flying photographs, laid out as the desktop in one column.
+Products and product page were not filmed on phone or tablet.
 
 ## 18. Speed
 
-First picture 1.1 s desktop, 0.5 s phone; load 3.2 s and 2.5 s (computed).
-
-### Figures
-
-- First load 18.6 MB desktop, 18.9 MB phone. No model files; 3 canvases.
-- Page height 16 527 px desktop, 15 752 phone.
+First picture 1.1 s desktop, 0.5 s phone; load 3.2 and 2.5 s. First
+load 18.6 MB desktop, 18.9 MB phone; no model files; 3 canvases; home
+16 527 px high (the writer's figures). Frames a second on the cube
+and Sobre scenes: not yet read.
 
 ## 19. The owner's words
 
-"Tactile 3D material cubes with PBR shaders to inspect recycled laminates
-under shifting light." Not found on home, products or one product page. The
-products are still renders, turned a little by scroll.
+"Tactile 3D material cubes with PBR shaders so architects can inspect
+recycled laminates under shifting light." Found: on Sustentabilidade,
+under the manager's quote (C 295 to 312 and 403 to 573): a rough,
+textured cube of recycled plastic turning under one light, its faces
+brightening and darkening, beside a list of plastic, HPL and steel.
+The visitor was not seen to turn it by hand.
 
 ## 20. Why it feels expensive
 
 1. One render light across hundreds of products.
-2. A colour per collection, carried by chips, cards and downloads.
-3. Real places beside studio shots.
-4. Professional files offered without friction.
-5. Calm space and one family of pills.
+2. A ground colour for each subject and a colour for each collection.
+3. A carved scene and an owl for the company page, not a team photo.
+4. One product drawn in line, turned by the scroll, then shown real.
+5. The material itself, in the round, under light.
+6. Professional files offered without friction.
 
-A cheap version would be mixed supplier photos in a table.
-
-Weak points: a large cookie box over the hero; small specification text;
+A cheap version: supplier photographs in a table and a PDF. Weak
+points: a large cookie box over the hero, small specification text,
 about 19 MB on first load.
 
 ## 21. For our agents
 
-- A maker with many products: one light, one background, one card.
+- A maker with many products: one light, one ground, one card.
+- Show the material as a turning block with a list of what it is.
+- Draw the product in line, then reveal the photograph of it in place.
 - Put the file a buyer needs on the product page.
 - A colour per product family ties the whole catalogue.
-- A small client: ten clean photographs or renders, filters, an enquiry
-  button and one download.
-- Recipe: product renders or cut-outs, a filter grid, drifting thumbnails in
-  CSS, photo wipes. The client supplies photos, drawings and specs.
+- Give the 404 a picture from the client's own world.
 
-Missing before this is complete: About, Sustainability, Journal, search,
-legal, not-found, tablet, phone product pages, hover on cards' dots.
+A small client: ten clean renders or photographs, filters, one
+material block, an enquiry button and one download. Recipe: product
+renders; a filter grid; thumbnails on a looping depth path; photo
+wipes on scroll; a textured cube with one directional light and a slow
+turn; line art exported from the product drawings. The client supplies
+photographs, drawings, material samples and specifications.
