@@ -14,7 +14,7 @@
 
 Home (scroll), Events, Eclipse Trio, Eclipse Classroom, Gallery, Where to
 observe, How to observe, Citizen science, Links, Contact, Data protection.
-Seen: home, classroom, trio. Not seen: the rest, and a not-found page.
+Seen: home, classroom, trio, gallery, where and how to observe. Not: rest.
 
 ## 2. Arrival
 
@@ -139,6 +139,16 @@ A cheaper version would be a government portal with tables.
 - A small client (a yearly fair): ring motif, three dates, map, calendar.
 - Recipe: CSS and SVG with one image; no 3D needed.
 
+## Return visit
+
+2026-12-23, desktop, file `rec-...-170616-...-023`.
+- Where to observe: a curved title round the lynx mascot, then large
+  pictures and rounded sheets: arrive early, the way back, protection.
+- How to observe: long safety text with photographs, glasses, pinholes.
+- Gallery: a disc that changes photograph, then a full-screen wall of
+  eclipse photos in columns that drift at different speeds.
+No orbit simulator is on any page opened.
+
 ## Second look
 
 | Item | Result |
@@ -148,4 +158,4 @@ A cheaper version would be a government portal with tables.
 | Corrected | arrival, shot list, menu hover, page change |
 | Note | the first two minutes of the recording are the government portal |
 | Not rechecked | phone, type sizes, colour values, section 18 figures |
-| Unseen | eight pages, any simulator, sound by ear, tablet, not-found |
+| Unseen | events, citizen science, links, contact, sound, tablet |

@@ -16,8 +16,8 @@ One long page with: a disclaimer, an introduction, the journey (chapters:
 Milky Way, a lump of ice, the atmosphere, a cloud, ARTIS from above, the
 pond, Volvox), a 3D park, and a full-screen menu to five areas (Aquarium,
 Rainforest, The park, Invisible, Stars). Links leave to artis.nl (tickets,
-plan your visit, today). Not seen: the five area screens and the park
-itself after "Into the park", any legal or not-found page.
+plan your visit, today). Seen on the return visit: the park. Not
+seen: the other four area screens, any legal or not-found page.
 
 ## 2. Arrival
 
@@ -112,8 +112,8 @@ System cursor; it changes to a hand on controls.
 
 ## 12. Play
 
-Scrolling; click to hear; pick a menu column; drag the park (offered by the
-keeper, not tried).
+Scrolling; click to hear; pick a menu column; drag and zoom the park,
+and open its pins (no pin opened).
 
 ## 13. Pictures and film
 
@@ -186,6 +186,17 @@ paragraph under each.
 
 Not on the pages seen: form, price, legal.
 
+## Return visit
+
+2026-12-23, desktop, file `rec-...-171035-...-027`.
+- Menu: the column under the pointer widens and brightens.
+- Choosing The park: green bars rise through the columns, a green screen
+  with the name, a flying flamingo and a per cent (about 6 s).
+- The park: the whole zoo from above in 3D, with houses, canals, trees,
+  animals that walk, and round pins. A badge is awarded on arrival. Drag
+  moves; the wheel comes down until single animals graze in their fields.
+  This is the richest scene on the site and the reason to stay.
+
 ## Second look
 
 | Item | Result |
@@ -194,4 +205,4 @@ Not on the pages seen: form, price, legal.
 | Frames read | desktop 441 s sampled every 3 s |
 | Corrected | loading screen; the rest of the story matches |
 | Not rechecked | phone, hover timings, type, sound, section 18 figures |
-| Unseen | the park, the five area screens, tablet, not-found |
+| Unseen | four other areas, a pin opened, tablet, not-found |

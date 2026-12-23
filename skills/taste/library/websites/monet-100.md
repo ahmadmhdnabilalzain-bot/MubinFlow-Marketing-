@@ -13,7 +13,8 @@
 
 Gate, intro film, gallery, painting page, Water Lilies view, all works,
 sources and museum links. Seen: gate, film, gallery, a painting, the lily
-painting, end screen. Not seen: all-works grid, not-found.
+painting, end screen; all works on the return visit.
+Not seen: not-found.
 
 ## 2. Arrival
 
@@ -146,6 +147,19 @@ A cheap version would be a carousel of paintings with captions.
 - Recipe: a simple corridor mesh, image planes, a mirror shader, a scroll
   camera. Client supplies the works and text.
 
+## Return visit
+
+2026-12-23, files `rec-...-170153-...-017` (desktop) and
+`rec-...-170409-...-020` (phone).
+- Hover on an open painting brings it to life: the water swells and the
+  boats move inside the frame, and stills again when the pointer leaves.
+  This is the best single effect on the site.
+- "All works": a large year, title, museum and the painter's age; framed
+  works fanned in 3D over a timeline ruler; a counter "No. 0007 of 1,247".
+  Scrolling runs through the years.
+- Phone: the gallery walk and the statements work, but in portrait the side
+  paintings sit almost off screen, so the corridor reads as empty.
+
 ## Second look
 
 | Item | Result |
@@ -154,5 +168,4 @@ A cheap version would be a carousel of paintings with captions.
 | Frames read | desktop and phone film, sampled through, 1 to 10 a second |
 | Corrected | arrival, film length, third statement, detail view |
 | Not rechecked | colour values, type sizes, section 18 figures |
-| Unseen | all works, the hover-life effect, gallery on the phone |
-| Also unseen | sound by ear, not-found, tablet |
+| Unseen | sound by ear, a painting opened on the phone, tablet, 404 |

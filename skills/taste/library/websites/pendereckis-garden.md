@@ -14,10 +14,9 @@ Times below are seconds in the desktop recording (172 s) unless "phone"
 
 Entry, seven rooms (Maestro's Manor, The Park, Music Salon, Amphitheatre,
 Labyrinth, Studio, Garden of Memory), pop-ups, privacy, accessibility.
-Seen: entry, the Manor title, the Park map and one photograph, the Music
-Salon, the Labyrinth, and the Park title on the phone. Not opened: the
-Amphitheatre, Studio, Garden of Memory, inside the Manor, privacy,
-accessibility, not-found. Each room has a number (01 to 07) by its name.
+Seen over two visits: entry, the Manor title and every room but the inside
+of the Manor. Not opened: that, privacy, accessibility, not-found. Each
+room has a number (01 to 07) by its name.
 
 ## 2. Arrival
 
@@ -175,6 +174,16 @@ on one map give no order to follow.
 - Recipe: phone photogrammetry to a point cloud, a point shader, marker data,
   lightbox. The client supplies the walk-through and recordings.
 
+## Return visit
+
+2026-12-23, desktop, file `rec-...-165447-...-003`. Three more rooms:
+- Amphitheatre: a dim avenue of clipped trees in points, one large marker
+  naming a string quartet and a date.
+- Studio: a question on plain ground (what would the music sound like in his
+  own park?), then a bright cloud of points that grows and brightens.
+- Garden of Memory: a horizontal row of dated cards (films, recordings with
+  running time, notes) drifting over the dim scene.
+
 ## Second look
 
 | Item | Result |
@@ -183,5 +192,4 @@ on one map give no order to follow.
 | Frames read | desktop and phone sheets, sampled through, 10 a second |
 | Corrected | Labyrinth and its game, room names, logo hover, lightbox |
 | Not rechecked | colour values, type sizes, section 18 figures |
-| Unseen | Amphitheatre, Studio, Memory, inside the Manor, drag, legal |
-| Also unseen | sound by ear, marker hover, not-found, tablet |
+| Unseen | inside the Manor, drag, legal, sound by ear, hover, tablet |

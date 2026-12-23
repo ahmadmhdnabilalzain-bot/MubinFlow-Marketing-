@@ -13,7 +13,7 @@
 Warning gate, title, chapter player, chapter index (six chapters), chapter
 content page (script, facts, photo carousel). Also a privacy and share
 link. Seen: gate, title, chapters 1 and 3 (opening), index, content of 3.
-Not seen: chapters 2, 4, 5, 6, the ending, legal and not-found pages.
+Chapters 4 and 6 on the return visit. Not seen: 2, 5, the end, legal, 404.
 
 ## 2. Arrival
 
@@ -165,6 +165,15 @@ A cheap version would be one long video player.
 - Recipe: cut-out film over textured fields, timed cross-fades, a card
   index, subtitles. Client supplies footage and photographs.
 
+## Return visit
+
+2026-12-23, desktop, file `rec-...-165842-...-010`.
+- Chapter 4: after the loading marquee, a parchment field that pans
+  sideways: a small black-and-white film inset of the man travels across,
+  then an archive photo with a caption, giant years and a drawn line.
+- Chapter 6: the man alone, large and centred, on the plum field, with no
+  archive beside him. The closing chapter strips everything away.
+
 ## Second look
 
 | Item | Result |
@@ -173,5 +182,5 @@ A cheap version would be one long video player.
 | Frames read | desktop 159.9 s and phone 7.7 s at 10 a second |
 | Corrected | fades, index, chapter change, content page, cursor, sound |
 | Not rechecked | type families, colour values, section 18 figures |
-| Unseen | chapters 2, 4 to 6, the end, Close, slider, language, tablet |
-| Unseen on phone | everything after the title card |
+| Unseen | chapters 2 and 5, the end, slider, language, sound by ear |
+| Unseen on phone | everything after the title card; tablet |
