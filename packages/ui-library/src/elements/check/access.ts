@@ -28,33 +28,30 @@ function reachInPage(rtl: boolean): Found {
 /** In the page: words cut off or pushed off the page at 200% text. */
 function textInPage(before: number[]): Found {
   const out: Found = {};
-  const own = (e: Element) => [...e.childNodes].some((n) => n.nodeType === 3
-    && n.textContent!.trim() !== "");
   let k = 0;
   document.querySelectorAll("[data-spec]").forEach((s) => {
     const bad = out[s.getAttribute("data-spec")!] = [] as string[];
     s.querySelectorAll<HTMLElement>("[data-sample] *").forEach((e) => {
       const was = before[k++] ?? 0;
+      const words = [...e.childNodes].filter((n) => n.nodeType === 3
+        && n.textContent!.trim() !== "");
       // kept for a screen reader only, or hidden from it
-      if (e.closest(".mf-sr,[aria-hidden=true],[inert],svg") || !own(e))
+      if (e.closest(".mf-sr,[aria-hidden=true],[inert],svg") || !words.length)
         return;
       const c = getComputedStyle(e), name = `${e.tagName}.${
         e.getAttribute("class") ?? ""} "${e.textContent!.trim().slice(0, 20)}"`;
       if (was && parseFloat(c.fontSize) < was * 1.3 && was < 32)
         bad.push(`text does not grow: ${name}`);
-      const clips = (v: string) => v === "hidden" || v === "clip";
       // the words themselves, not what a look parks outside the box
       const box = e.getBoundingClientRect(), r = document.createRange();
-      const spills = [...e.childNodes].filter((n) => n.nodeType === 3
-        && n.textContent!.trim() !== "").some((n) => {
+      const cutX = /hidden|clip/.test(c.overflowX);
+      const cutY = /hidden|clip/.test(c.overflowY);
+      if (words.some((n) => {
         r.selectNodeContents(n);
         return [...r.getClientRects()].some((t) =>
-          (clips(c.overflowX) && (t.right > box.right + 2
-            || t.left < box.left - 2))
-          || (clips(c.overflowY) && (t.bottom > box.bottom + 4
-            || t.top < box.top - 4)));
-      });
-      if (spills) bad.push(`text is cut off: ${name}`);
+          (cutX && (t.right > box.right + 2 || t.left < box.left - 2))
+          || (cutY && (t.bottom > box.bottom + 4 || t.top < box.top - 4)));
+      })) bad.push(`text is cut off: ${name}`);
       if (e.getBoundingClientRect().right > innerWidth + 1
         && !e.closest("[data-run],[data-still],[tabindex],.mf-command"))
         bad.push(`text leaves the page: ${name}`);
@@ -100,15 +97,14 @@ function ringInPage(): [string, string] | null {
   const e = document.activeElement as HTMLElement | null;
   const spec = e?.closest("[data-spec]")?.getAttribute("data-spec");
   if (!e || !spec) return null;
-  const shows = (n: Element | null, at?: string) => {
+  const up = e.parentElement;
+  const ok = ([[e], [e.nextElementSibling], [up], [up?.parentElement],
+    [e, "::after"], [e, "::before"], [e.nextElementSibling, "::before"]] as
+    [Element | null | undefined, string?][]).some(([n, at]) => {
     if (!n) return false;
     const c = getComputedStyle(n, at);
     return c.outlineStyle !== "none" && parseFloat(c.outlineWidth) > 0;
-  };
-  const near = [e, e.nextElementSibling, e.parentElement,
-    e.parentElement?.parentElement ?? null];
-  const ok = near.some((n) => shows(n)) || shows(e, "::after")
-    || shows(e, "::before") || shows(e.nextElementSibling, "::before");
+  });
   return [spec, ok ? "" : `no ring in forced colours: ${e.tagName}.${
     e.getAttribute("class") ?? ""}`];
 }

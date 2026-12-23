@@ -3,7 +3,8 @@ export const CSS_MENUS = `
 .mf-dd-btn .mf-icon{transition:transform var(--mf-fast) var(--mf-ease);}
 .mf-dd-btn[aria-expanded="true"] .mf-icon{transform:rotate(180deg);}
 .mf-dd-panel{position:absolute;inset-block-start:calc(100% + 8px);
-inset-inline-start:0;z-index:10;min-inline-size:min(19rem,calc(100vw - 32px));padding:8px;
+inset-inline-start:0;z-index:10;padding:8px;
+min-inline-size:min(19rem,calc(100vw - 32px));
 max-inline-size:calc(100vw - 32px);
 background:var(--mf-card-bg);border:1px solid var(--mf-hair);
 border-radius:var(--mf-r3);box-shadow:var(--mf-shadow-3),var(--mf-hl);}
