@@ -259,8 +259,11 @@ in white. No film clip seen beyond the possible forest loop.
 
 ## 14. Sound
 
-Silent on arrival (walk 0 to 273.8 s). Sound is a switch, the round button
-bottom right: on the second visit it turns on after the press (heard on the
+Silent on arrival (walk 0 to 273.8 s). It does not wait for its own button:
+in the main walk a press and drag on the open picture started it (the button
+line turns to a wave at about 275 s with the pointer far from it). The round
+button bottom right switches it: on the second visit it turns on after the
+press (heard on the
 track from 52.3 s, wave in the button), off again at about 545 s (flat line)
 and back on at 554.6 s. A continuous low bed with regular overtones, loudest
 under 1 kHz, peak -12 dB; measured on the track, not heard by a person. The
