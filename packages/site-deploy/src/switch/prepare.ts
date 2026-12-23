@@ -39,7 +39,8 @@ export async function prepare(i: Switching, r: Release):
   const forms = i.state.forms ?? {};
   const next = await folderFor(i, r.print);
   await fill(i.site, next.name, next.id, r.files);
-  const bad = await proofOf(i.http, `https://${i.domain}`, next.name, next.id, r.files)
+  const base = `https://${i.domain}`;
+  const bad = await proofOf(i.http, base, next.name, next.id, r.files)
     ?? await tellFaults(i.http, forms, next.name);
   if (bad) return { why: bad };
   const block = blockOf(next.name, r.redirects, redirecting(forms));

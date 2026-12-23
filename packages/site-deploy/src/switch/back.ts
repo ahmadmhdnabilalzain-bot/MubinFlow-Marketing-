@@ -7,9 +7,9 @@ import type { Outcome, Switching } from "./engine";
 
 const why = (e: unknown) => e instanceof Error ? e.message : "a fault";
 
-export const EMPTY: Outcome = { code: "stuck", held: true, why: "your .htaccess "
-  + "was emptied or cut short by a write of ours and could not be put "
-  + "back. The copy from before it is kept" };
+export const EMPTY: Outcome = { code: "stuck", held: true,
+  why: "your .htaccess was emptied or cut short by a write of ours and "
+    + "could not be put back. The copy from before it is kept" };
 
 export const inFile = (i: Switching, seen: Seen) =>
   i.state.folders?.find((f) => seen.names.includes(f.name));

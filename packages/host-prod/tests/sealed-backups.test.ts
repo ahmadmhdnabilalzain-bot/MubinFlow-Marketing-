@@ -42,6 +42,17 @@ describe("the kept copies", () => {
     expect(await job.get("cafe", "k1")).toBeUndefined();
     expect(await job.get("cafe", "k2")).toBeDefined();
   });
+  it("keep a copy that is put again after it was retired", async () => {
+    const w = world();
+    const job = w.store.for("J-1");
+    await job.put("cafe", "k1", copy);
+    await job.retire("cafe", []);
+    w.days(29);
+    await job.put("cafe", "k1", copy);
+    w.days(2);
+    expect(await w.store.sweep()).toBe(0);
+    expect(await job.get("cafe", "k1")).toBeDefined();
+  });
   it("all go with the client's data", async () => {
     const w = world();
     await w.store.for("J-1").put("cafe", "k1", copy);

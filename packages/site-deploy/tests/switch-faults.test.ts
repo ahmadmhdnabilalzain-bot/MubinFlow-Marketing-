@@ -95,7 +95,7 @@ describe("what the host shows is not what we wrote", () => {
 });
 
 describe("a write of their file breaks off and the process with it", () => {
-  it.each([["publish", publish], ["way back", undefined]] as const)(
+  it.each(["publish", "way back"] as const)(
     "%s: the next run puts their file right", async (op) => {
       const was = theirs(host), open = order();
       if (op === "way back") await publish(open(host), release("one"));

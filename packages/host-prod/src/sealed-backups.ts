@@ -43,8 +43,10 @@ export function sealedBackups(kv: BackupKeys, master: Buffer,
     /** The store of one job, as the launch takes it. */
     for: (job: string) => ({
       async put(client: string, key: string, b: Backup) {
-        await kv.put(`${client}/${job}/${key}`,
-          JSON.stringify(sealed.seal(client, toJson(b))));
+        const id = `${client}/${job}/${key}`;
+        await kv.put(id, JSON.stringify(sealed.seal(client, toJson(b))));
+        // put again, it is wanted again: an older retiring is dropped
+        await kv.drop(`${RETIRED}${id}`);
       },
       async get(client: string, key: string) {
         const row = await read(`${client}/${job}/${key}`);

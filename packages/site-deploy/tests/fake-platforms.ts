@@ -87,7 +87,8 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
         state: state.queued.has(id) ? "enqueued" : "ready" })));
     if (p[1] === "deploys") {
       return out(200, { state: state.queued.has(p[2]!) ? "enqueued"
-        : "ready", created_at: when(state.made.get(p[2]!)), title: state.titles.get(p[2]!) ?? "" });
+        : "ready", created_at: when(state.made.get(p[2]!)),
+        title: state.titles.get(p[2]!) ?? "" });
     }
     return out(200, { name: "s", custom_domain: state.domains[0] ?? null,
       domain_aliases: state.domains.slice(1),
