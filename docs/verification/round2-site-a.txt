@@ -113,3 +113,19 @@ ar: assembled 6 blocks, runtime 7188 gzip bytes
 - Last full run of the site-tool, pool and order-context tests: 843 tests,
   838 passed, 2 skipped (no toktx encoder here), 3 failed. The 3 are in
   files this unit did not change.
+
+7. Follow-up round: section blocks
+- Eight more blocks: hero, price-table, testimonials, process-steps, faq,
+  site-footer, contact-location, compare-table. Tested at 390, 768 and
+  1440 px, left to right and right to left, and without script.
+- A testimonial or a price places only when it is on the order's file,
+  word for word (intake fields "testimonials" and "prices").
+- Live run (tools/live/web-sections/prove.mjs), English and Arabic, all 14
+  section blocks on one page each: assembled, runtime 8502 gzip bytes, 14
+  of 14 mounted at 390, 768 and 1440 px, no script errors, no sideways
+  spill; bento 1, 2 and 4 columns; the contact bar fixed on the phone only.
+- Our own demo screens renamed from side-* to shelf-*; the order and the
+  build provenance of jobs/mubinflow-ae-site name none of them. The
+  rival-picture and evidence tests pass (22 of 22), and the 27 site and
+  story test files that read those screens pass (192 of 192).
+- The rival scan cuts a long description by rule to the client's own words.

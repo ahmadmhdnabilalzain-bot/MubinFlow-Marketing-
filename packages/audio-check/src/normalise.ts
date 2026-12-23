@@ -51,16 +51,21 @@ function tokens(text: string): string[] {
  * start and after "hundred", one unit after a ten, nothing else. */
 type Open = "any" | "unit" | "none";
 
+/** A word of the table only: not a name every object carries. */
+const numberOf = (table: Record<string, number>, word: string) =>
+  Object.hasOwn(table, word) ? table[word] : undefined;
+
 /** The number a word adds here and what may follow it, or nothing. */
 function enPart(t: string, open: Open): [number, Open] | undefined {
   const [ten, unit, ...more] = t.split("-");
   const pair = unit !== undefined && more.length === 0
-    && ten! in EN_TENS && (EN_UNITS[unit] ?? 99) < 10;
+    && Object.hasOwn(EN_TENS, ten!)
+    && (numberOf(EN_UNITS, unit) ?? 99) < 10;
   if (open === "any") {
     if (pair) return [EN_TENS[ten!]! + EN_UNITS[unit]!, "none"];
-    if (t in EN_TENS) return [EN_TENS[t]!, "unit"];
+    if (Object.hasOwn(EN_TENS, t)) return [EN_TENS[t]!, "unit"];
   }
-  const n = EN_UNITS[t];
+  const n = numberOf(EN_UNITS, t);
   if (n === undefined || open === "none") return undefined;
   return open === "unit" && (n < 1 || n > 9) ? undefined : [n, "none"];
 }
@@ -90,7 +95,8 @@ function joinEn(words: string[]): string[] {
 
 /** Arabic: "خمسة وعشرون", "مئة وخمسة" to digits. */
 function joinAr(words: string[]): string[] {
-  const value = (w: string) => AR_UNITS[w] ?? AR_TENS[w] ?? AR_HUND[w];
+  const value = (w: string) => numberOf(AR_UNITS, w)
+    ?? numberOf(AR_TENS, w) ?? numberOf(AR_HUND, w);
   const out: string[] = [];
   for (let i = 0; i < words.length; i++) {
     // The first word is read whole: "واحد" (one) itself starts with

@@ -2,6 +2,7 @@
 // each refusal is a sentence the model can act on.
 import { childCount } from '../fx/scroll-check.mjs';
 import { altFaults } from '../fx/checks.mjs';
+import { claimFaults } from './claims.mjs';
 
 const srcsOf = (inner) => [...inner.matchAll(
   /<img\b[^>]*\ssrc\s*=\s*("([^"]*)"|'([^']*)')/gi)]
@@ -62,5 +63,6 @@ const CHECKS = {
   },
 };
 
-export const sectionFaults = (d, inner, files) => CHECKS[d.id]
-  ?.(inner, files) ?? [];
+export const sectionFaults = (d, inner, files, onFile) => [
+  ...(CHECKS[d.id]?.(inner, files) ?? []),
+  ...claimFaults(d, inner, files, onFile)];

@@ -4,6 +4,7 @@
 // for every customer named and only those who gave it are written
 // to; a key makes the send act once. A send a person must release, or
 // one the flagger holds, waits in the release queue.
+import { marketingUnread } from "./common";
 import {
   MARKETING_ACTION_CLASSES, type MarketingAction,
   type MarketingMessageSendInput,
@@ -97,6 +98,10 @@ async function gated(env: MarketingToolEnv, i: Input,
   waits: Waits | undefined): Promise<MarketingToolAnswer> {
   const s = marketingSendOf(i);
   const had = await env.ports.store.get(i.client, "action", s.id);
+  if (marketingUnread(had)) {
+    return marketingToolNo("store-failed", "the send's record cannot be "
+      + "read: nothing was sent", "unavailable");
+  }
   const kept = had.ok ? had.record : undefined;
   if (kept?.state === "done") return already(kept);
   if (kept?.state === "refused") {

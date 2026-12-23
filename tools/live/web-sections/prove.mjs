@@ -1,4 +1,4 @@
-// The live proof of the section blocks: all six on one page each in
+// The live proof of the section blocks: all of them on one page each in
 // English and Arabic, built by the real assembler, opened in real
 // Chromium at 390, 768 and 1440 px. Prints what each did; with a folder
 // as the argument it also keeps a picture of each page.
@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 import { assemble } from '../../lib/web-assemble.mjs';
 import { closeKept, keep, launch } from '../../lib/web-browser-keep.mjs';
 import { serve } from '../parity-scroll/kit.mjs';
-import { FILES, IDS, INNER, pageOf, WORDS } from './kit.mjs';
+import { FILES, IDS, INNER, ON_FILE, pageOf, WORDS } from './kit.mjs';
 
 const { findChromium } = await import(
   '../../../packages/site-look/src/chromium.ts');
@@ -45,7 +45,8 @@ try {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sections-'));
     fs.mkdirSync(path.join(dir, 'assets'));
     await pictures(browser, dir);
-    const r = await assemble(whole(lang), { dir, files: FILES });
+    const r = await assemble(whole(lang), { dir, files: FILES,
+      onFile: ON_FILE });
     if (!r.ok) throw new Error(r.faults.join(' | '));
     console.log(`\n${lang}: assembled ${r.blocks.length} blocks, runtime `
       + `${r.runtime.gzip} gzip bytes`);

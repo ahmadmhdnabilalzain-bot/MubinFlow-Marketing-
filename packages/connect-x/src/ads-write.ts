@@ -52,16 +52,17 @@ const idOf = (j: Json) => /^[a-z0-9]{1,20}$/.test(String(j.data?.id))
 
 const UNKNOWN = "outcome unknown: look at the account";
 const unsure = (m: string) => m.startsWith("X gave no answer")
-  || m.startsWith("X answered, try again");
-/** Notes the write before it goes; a repeat that finds the note with
- * no answer sends nothing. Any answer of X's clears it. */
+  || m.startsWith("X answered, try again")
+  || m.startsWith("X's answer was not JSON");
+/** Notes the write before it goes; a repeat that finds the note sends
+ * nothing. Only a refusal that shows nothing was made clears it. */
 async function sendOnce(st: Steps, name: string,
   f: () => Ans<{ json: Json }>) {
   const k = `sending:${name}`;
   if (st.get(k) === "1") return marketingRefuse("platform-error", UNKNOWN);
   await st.set(k, "1");
   const r = await f();
-  if (r.ok || !unsure(r.message)) await st.set(k, "0");
+  if (!r.ok && !unsure(r.message)) await st.set(k, "0");
   return r;
 }
 

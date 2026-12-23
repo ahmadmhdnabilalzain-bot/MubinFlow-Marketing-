@@ -17,6 +17,12 @@ export function marketingKeyedId(...parts: string[]): string {
     + `8${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
+/** A read that failed, as apart from one that found nothing kept. A
+ * failed read is never taken for an empty answer (nothing saved may be
+ * written over on the strength of it). */
+export const marketingUnread = (r: { ok: boolean; code?: string }) =>
+  !r.ok && r.code !== "not-found";
+
 /** The who of an audit entry. */
 export type MarketingWho = MarketingAuditEntry["who"];
 

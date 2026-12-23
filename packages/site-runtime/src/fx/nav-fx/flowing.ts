@@ -4,6 +4,7 @@
 // a still highlight with no marquee. Keyboard focus enters from the top.
 import type { Env } from "../../capabilities";
 import { ensureStyle, isRtl, itemsOf, wireKeys } from "./common";
+import { watchMotion } from "../../interact/motion";
 
 export type Edge = "top" | "bottom";
 export type FlowMode = "flow" | "static";
@@ -84,12 +85,12 @@ function slide(over: HTMLElement, mode: FlowMode, from: number, to: number,
   }
 }
 
-function wireRow(row: HTMLElement, over: HTMLElement, mode: FlowMode,
+function wireRow(row: HTMLElement, over: HTMLElement, mode: () => FlowMode,
   on: (t: HTMLElement, n: string, f: EventListener) => void): void {
   const go = (edge: Edge, show: boolean) => {
     row.setAttribute("data-flow-edge", edge);
-    if (show) slide(over, mode, edgeOffset(edge), 0, true);
-    else slide(over, mode, 0, edgeOffset(edge), false);
+    if (show) slide(over, mode(), edgeOffset(edge), 0, true);
+    else slide(over, mode(), 0, edgeOffset(edge), false);
   };
   const edgeOf = (e: Event) => entryEdge((e as PointerEvent).clientY,
     row.getBoundingClientRect());
@@ -113,7 +114,20 @@ export function mountFlowing(root: HTMLElement, env: Env,
     row.classList.add("nf-flow-row");
     return overlay(row, mode, o.repeat ?? 2);
   });
-  rows.forEach((row, i) => wireRow(row, parts[i]!, mode, on));
+  let now = mode;
+  rows.forEach((row, i) => wireRow(row, parts[i]!, () => now, on));
+  if (mode === "flow") {
+    off.push(watchMotion(root.ownerDocument?.defaultView, (calm) => {
+      now = calm ? "static" : "flow";
+      for (const p of parts) {
+        const track = p.firstElementChild as HTMLElement;
+        track.style.animation = calm ? "none" : "";
+        if (!calm && marqueeReverse(isRtl(root))) {
+          track.style.animationDirection = "reverse";
+        }
+      }
+    }));
+  }
   return {
     mode,
     dispose() {

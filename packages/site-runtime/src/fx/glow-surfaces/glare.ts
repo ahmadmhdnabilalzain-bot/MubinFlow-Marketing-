@@ -2,6 +2,7 @@
 // pointer came in by. Only custom properties are written.
 import type { Env } from "../../capabilities";
 import type { Box } from "../../interact/math";
+import { watchMotion } from "../../interact/motion";
 import { spotlightLive, type GlowPoint, type Surface } from "./spotlight";
 
 export type Edge = "top" | "right" | "bottom" | "left";
@@ -47,8 +48,9 @@ export function mountGlare(el: HTMLElement, env: Env): Surface {
     for (const k of Object.keys(v)) el.style.setProperty(k, v[k]!);
   };
   set({ ...glareVars("top", false) });
+  let calm = false;
   const enter = (e: PointerEvent) => {
-    if (e.pointerType === "touch") return;
+    if (calm || e.pointerType === "touch") return;
     const edge = entryEdge({ x: e.clientX, y: e.clientY },
       el.getBoundingClientRect());
     el.style.setProperty("transition", "none");
@@ -57,10 +59,15 @@ export function mountGlare(el: HTMLElement, env: Env): Surface {
     el.style.removeProperty("transition");
     set({ ...glareVars(edge, true) });
   };
-  const leave = () => set({ "--glare-on": "0" });
+  const leave = () => { if (!calm) set({ "--glare-on": "0" }); };
   el.addEventListener("pointerenter", enter);
   el.addEventListener("pointerleave", leave);
+  const unwatch = watchMotion(el.ownerDocument?.defaultView, (on) => {
+    calm = on;
+    set(on ? { ...STILL_GLARE } : { ...glareVars("top", false) });
+  });
   return { live: true, dispose() {
+    unwatch();
     el.removeEventListener("pointerenter", enter);
     el.removeEventListener("pointerleave", leave);
     clear();

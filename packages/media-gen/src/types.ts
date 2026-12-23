@@ -178,7 +178,13 @@ export type Failure = {
   /** The call went out and no answer came, so whether money was
    * taken is not known. */
   chargeUnknown?: boolean;
+  /** The provider's job of an accepted call, to be looked up again. */
+  job?: PaidJob;
 };
+
+/** An accepted queue job: its id and the addresses of each step. */
+export type PaidJob = { id: string; status: string; result: string;
+  cancel: string };
 
 /** The request sheet's parts an adapter uses. */
 export type { Sheet } from "./sheet";

@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseConfig } from "./config";
+import { hostPayOpenRefusal, hostPayRefusal } from "./pay-start-check";
 import { checkSettings } from "./settings-check";
 // The rest of the host is loaded only by the commands that run it, so
 // `migrate` stays small enough for a 512 MB machine (W-STAGING).
@@ -24,6 +25,10 @@ const config = parsed.config;
 const settings = checkSettings(config, process.env);
 if (!settings.ok) { console.error(settings.message); process.exit(2); }
 if (cmd !== "migrate") console.warn(settings.message);
+// payments on in production: no start without Stripe to take the money
+const noPay = cmd === "migrate" ? null
+  : hostPayRefusal(config, process.env);
+if (noPay) { console.error(noPay); process.exit(2); }
 // say once, at start, whether the knowledge reranker is on (W-RETRIEVAL)
 if (cmd !== "migrate") {
   const { startupCheck } = await import(
@@ -65,6 +70,8 @@ const arabic = await startArabicTools();
 const built = await buildHost(config, { migrate: false });
 if (!built.ok) { console.error(built.message); process.exit(1); }
 const host = built.host;
+const shut = await hostPayOpenRefusal(host, process.env);
+if (shut) { console.error(shut); process.exit(1); }
 // every missing tool is said at start, by name, with what waits for it
 for (const service of TOOL_SERVICES) {
   const lacking = await toolsHold(host, service);

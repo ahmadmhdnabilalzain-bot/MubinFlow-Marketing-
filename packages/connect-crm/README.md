@@ -19,8 +19,11 @@ A 401 or 403 is `token-lapsed`.
 A Zoho value may instead be the grant, as JSON: `refreshToken`,
 `clientId`, `clientSecret` and `accountsUrl` (the data centre's
 `accounts.zoho.*`). The access token is then renewed five minutes
-before it ends and kept in memory only; a refusal to renew is
-`token-lapsed` in words that ask the client to connect again.
+before it ends and kept in memory only. Any refusal to renew that is
+not a 429 or a server fault is `token-lapsed` and asks for a person,
+with Zoho's own word. A grant that lacks a part is `not-connected`,
+naming it; a plain token Zoho no longer takes says that no refresh
+grant is sealed.
 
 ## What the pages say (read 2026-12-10)
 

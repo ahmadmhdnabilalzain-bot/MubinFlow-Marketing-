@@ -53,6 +53,20 @@ descriptions.
 Props (JSON):
 
 
+## compare-table
+
+Comparison table.
+
+**Package:** `tools/web-runtime`, `compareTable` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** The table.
+
+Props (JSON):
+
+
 ## contact-bar
 
 The call, WhatsApp and directions links in a bar at the foot of a
@@ -65,6 +79,48 @@ phone; in place on wider screens.
 **Right to left:** yes; Logical spacing; the links keep the page's
 order.
 **No-script fallback:** The links where they are written.
+
+Props (JSON):
+
+
+## contact-location
+
+Address and contact links.
+
+**Package:** `tools/web-runtime`, `contactLocation` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** As written.
+
+Props (JSON):
+
+
+## faq
+
+Questions that open.
+
+**Package:** `tools/web-runtime`, `faqList` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** Works without script.
+
+Props (JSON):
+
+
+## hero
+
+Page opening: headline, actions, picture.
+
+**Package:** `tools/web-runtime`, `heroSection` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** The words and links.
 
 Props (JSON):
 
@@ -84,6 +140,48 @@ marks today in the client's own table of hours.
 Props (JSON):
 
 
+## price-table
+
+The client's filed prices as plans.
+
+**Package:** `tools/web-runtime`, `priceTable` (mount)
+**Needs:** client-prices
+**Budget:** 900 bytes gzip
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** A list.
+
+Props (JSON):
+
+
+## process-steps
+
+Numbered steps.
+
+**Package:** `tools/web-runtime`, `processSteps` (mount)
+**Needs:** none
+**Budget:** 900 bytes gzip
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** A list.
+
+Props (JSON):
+
+
+## site-footer
+
+Footer columns.
+
+**Package:** `tools/web-runtime`, `siteFooter` (mount)
+**Needs:** none
+**Budget:** 800 bytes gzip
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** Stacked.
+
+Props (JSON):
+
+
 ## stat-count
 
 Numbers count up once when seen and end exactly as written, in Latin
@@ -95,5 +193,19 @@ or Arabic digits.
 **Reduced motion:** The numbers are shown as written, at once.
 **Right to left:** yes; Digits and signs keep their own order.
 **No-script fallback:** The numbers as written.
+
+Props (JSON):
+
+
+## testimonials
+
+The client's filed quotes.
+
+**Package:** `tools/web-runtime`, `testimonialCards` (mount)
+**Needs:** client-testimonials
+**Budget:** 900 bytes gzip
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** The quotes.
 
 Props (JSON):

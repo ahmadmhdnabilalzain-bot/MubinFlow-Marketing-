@@ -72,14 +72,15 @@ describe("flow figures", () => {
   };
   it("counts finished items and rework from the log", () => {
     const r = f();
-    expect(r.workingDays).toBe(10);
+    // 2 and 3 December are National Day: eight working days of ten.
+    expect(r.workingDays).toBe(8);
     expect(r.finished).toBe(11);
     expect(r.enteredReview).toBe(12);
     expect(r.reworked).toBe(2);
     expect(r.reworkRate).toBe(16.7);
     expect(r.firstPassYield).toBe(83.3);
     expect(r.firstAttemptShare).toBe(81.8);
-    expect(r.throughputPerWeek).toBe(5.5);
+    expect(r.throughputPerWeek).toBe(6.9);
   });
   it("gives lead and cycle figures only from ten items", () => {
     const r = f();

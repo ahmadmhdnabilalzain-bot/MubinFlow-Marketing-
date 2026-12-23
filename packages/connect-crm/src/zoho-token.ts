@@ -3,29 +3,38 @@
 // and `grant_type=refresh_token`. A client's sealed Zoho value may be
 // that grant, as JSON; the access token is then renewed before it ends
 // and kept in memory only. A plain value is used as the token it is.
-// The page shows no error answer: an answer with no token is read as a
-// refusal to renew, "Access Denied" or a 429 as "too often".
+// The page shows no error answer, so none is guessed at: any answer
+// with no token asks for a person; only HTTP 429 is read as a wait.
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
-import type { Ans, Json } from "./call";
+import { scrub, tidy, type Ans, type Json } from "./call";
 import type { CrmCtx } from "./ctx";
 
 const ACCOUNTS = new RegExp("^https://accounts\\.(zoho\\.(com|eu|in|jp|"
   + "com\\.au|com\\.cn)|zohocloud\\.ca)$");
 /** Renew this long before the end. */
 const EARLY_MS = 5 * 60_000;
-const AGAIN = "Zoho would not renew the connection to your CRM. Please "
-  + "connect Zoho CRM again.";
+const AGAIN = "Zoho would not renew the connection to your CRM. A person "
+  + "needs to check it and, if need be, connect Zoho CRM again.";
+const PARTS = ["refreshToken", "clientId", "clientSecret"] as const;
+/** Said when a plain token is refused: there is nothing to renew from. */
+export const NO_GRANT = "The Zoho token is no longer taken and no refresh "
+  + "grant is sealed for this client (refreshToken, clientId and "
+  + "clientSecret), so it cannot be renewed. Connect Zoho CRM again.";
 
 type Grant = { refreshToken: string; clientId: string;
   clientSecret: string; accountsUrl?: string };
 
-function grantOf(value: string): Grant | undefined {
+/** The grant a sealed value holds; nothing for a plain token. */
+function grantOf(value: string): Partial<Grant> | undefined {
+  if (!value.trimStart().startsWith("{")) return undefined;
   try {
-    const g = JSON.parse(value) as Partial<Grant>;
-    return g.refreshToken && g.clientId && g.clientSecret
-      ? g as Grant : undefined;
-  } catch { return undefined; }
+    return JSON.parse(value) as Partial<Grant>;
+  } catch { return {}; }
 }
+
+/** Zoho's own word for a refusal, if it gave one. */
+const theirs = (ctx: CrmCtx, error: unknown) =>
+  error ? `, ${scrub(tidy(error, 60), [...ctx.known])}` : "";
 
 async function ask(ctx: CrmCtx, g: Grant):
   Ans<{ access: string; seconds: number }> {
@@ -45,7 +54,7 @@ async function ask(ctx: CrmCtx, g: Grant):
     if (status < 400) return marketingRefuse("platform-error",
       "Zoho CRM gave no usable answer when renewing");
   }
-  if (status === 429 || body.error === "Access Denied") {
+  if (status === 429) {
     return marketingRefuse("rate-limited",
       "Zoho asked us to wait before renewing");
   }
@@ -54,14 +63,19 @@ async function ask(ctx: CrmCtx, g: Grant):
   const access = body.access_token, seconds = Number(body.expires_in);
   return typeof access === "string" && access.length >= 8
     ? marketingOk({ access, seconds: seconds > 0 ? seconds : 3600 })
-    : marketingRefuse("token-lapsed", AGAIN);
+    : marketingRefuse("token-lapsed", `${AGAIN} (Zoho answered HTTP ${
+      status}${theirs(ctx, body.error)})`);
 }
 
 /** The token to call Zoho with, from the client's sealed value. */
 export async function zohoKey(ctx: CrmCtx, client: string,
   value: string): Ans<{ key: string }> {
-  const g = grantOf(value);
-  if (!g) return marketingOk({ key: value });
+  const found = grantOf(value);
+  if (!found) return marketingOk({ key: value });
+  const lacks = PARTS.filter((p) => !found[p]);
+  if (lacks.length > 0) return marketingRefuse("not-connected", "the "
+    + `sealed Zoho grant lacks ${lacks.join(" and ")}`);
+  const g = found as Grant;
   [g.refreshToken, g.clientSecret].forEach((s) => ctx.known.add(s));
   const t = await ctx.o.clock.now();
   const now = t.ok ? Date.parse(t.instant) : Number.NaN;

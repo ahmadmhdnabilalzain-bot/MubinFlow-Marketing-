@@ -68,6 +68,14 @@ describe.skipIf(!has)("relight in a browser", () => {
       h] as const);
     expect(moved).toBeGreaterThan(0.2);
   });
+  it("keeps the caller's canvas through a resize and a lost context",
+    async () => {
+      const r = await page.evaluate(([W, H]) => (globalThis as unknown as {
+        LIVE: { follow: (...a: unknown[]) => Promise<object> } }).LIVE
+        .follow(W, H), [w, h] as const);
+      expect(r).toEqual({ wide: w, narrow: 24, again: w, mode: "still",
+        alpha: 128, kept: true, pixels: w });
+    });
   it("falls back to the photo when WebGL2 is missing", async () => {
     const r = await page.evaluate(() => (globalThis as unknown as {
       LIVE: { noGl: () => { mode: string } } }).LIVE.noGl());

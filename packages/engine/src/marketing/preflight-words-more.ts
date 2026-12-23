@@ -2,6 +2,7 @@
 // restricted sectors. Sources as in preflight-words.ts, plus S35 (TDRA
 // FAQs, retrieved 6 Dec 2026) for messages. The disclosure list only
 // recognises wording that is already clear; it never prescribes one.
+import { MARKETING_STUDY_SECTORS } from "@payroll/contract";
 import type { MarketingPreflightTerm as T } from "./preflight-common";
 
 const S12 = "S12 Cabinet Decision 66 of 2023 (price display)";
@@ -56,12 +57,25 @@ export const MARKETING_DISCLOSURES: readonly T[] = [
   en("advertisement", "disclosure", A33),
   en("sponsored", "disclosure", A33), en("paid partnership", "disclosure", A33),
   en("paid promotion", "disclosure", A33), en("paid ad", "disclosure", A33),
-  en("gifted", "disclosure", A33), en("in paid collaboration with",
-    "disclosure", A33), en("promotion", "disclosure", A33),
+  en("in paid collaboration with", "disclosure", A33),
   ar("إعلان", "disclosure", A33), ar("اعلان", "disclosure", A33),
   ar("إعلان مدفوع", "disclosure", A33), ar("برعاية", "disclosure", A33),
   ar("شراكة مدفوعة", "disclosure", A33), ar("ترويج مدفوع", "disclosure", A33),
-  ar("بالتعاون مع", "disclosure", A33), ar("هدية", "disclosure", A33),
+];
+
+/** Says the post is gifted: plain only where the return was a gift. */
+export const MARKETING_GIFTED_WORDS: readonly T[] = [
+  en("gifted", "disclosure", A33),
+];
+
+/** Words that may or may not tell a reader the post was paid for: a
+ * blind reader rules, and none of them passes by itself. */
+export const MARKETING_DOUBTFUL_DISCLOSURES: readonly T[] = [
+  en("gift", "disclosure", A33), en("promotion", "disclosure", A33),
+  en("collab", "disclosure", A33),
+  en("in collaboration with", "disclosure", A33),
+  ar("هدية", "disclosure", A33), ar("بالتعاون مع", "disclosure", A33),
+  ar("ترويج", "disclosure", A33),
 ];
 
 /** Sectors banned from promotion, in any wording. */
@@ -109,4 +123,19 @@ export const MARKETING_PERSON_SECTORS: readonly T[] = [
   ar("يانصيب", "gambling", A33_10), ar("سحب", "gambling", A33_10),
   ar("خسارة الوزن", "weight-loss", META_H),
   ar("انقاص الوزن", "weight-loss", META_H),
+];
+
+/** Other names a client record gives a sector that needs approval. */
+export const MARKETING_SECTOR_ALIASES: Readonly<Record<string, string>> = {
+  property: "real-estate", "food-drink": "food", restaurant: "food",
+  healthcare: "health", clinic: "health", banking: "finance",
+  insurance: "finance",
+};
+
+/** Sectors we know to need no prior approval. A sector on none of
+ * these lists is not known, and goes to a person. */
+export const MARKETING_OPEN_SECTORS: readonly string[] = [
+  ...MARKETING_STUDY_SECTORS, "retail", "beauty", "hospitality",
+  "professional", "professional-services", "trades", "trade",
+  "contracting", "technology",
 ];
