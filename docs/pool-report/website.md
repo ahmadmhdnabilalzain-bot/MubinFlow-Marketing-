@@ -24,7 +24,7 @@ token is counted as four characters unless a line says it was measured.
   audited, never a stop (4zn, 4zo); three-form proof
 - Join claude/w-chat-record: the chat kept in the repository, lead helpers
 
-Ingest journal: 626 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 624 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 

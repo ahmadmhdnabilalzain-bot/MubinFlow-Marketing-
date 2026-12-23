@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14716833
+   "bytes": 14716815
   },
   "logo-and-identity/studies": {
    "files": 2260,
-   "bytes": 11280481
+   "bytes": 11280463
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12943818
+   "bytes": 12943800
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13883392
+   "bytes": 13883374
   },
   "website/craft": {
    "files": 1737,
@@ -3603,9 +3603,9 @@
        "DItNpDdB7Sk.md": [
         "DItNpDdB7Sk (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "50033e99e8da8452",
+        "4d73beff6885b182",
         "studies",
-        1679
+        1672
        ],
        "DIxzvNaxYsp.md": [
         "DIxzvNaxYsp (second pass, full record)",
@@ -9802,9 +9802,9 @@
        "Cgo92isjbd8.md": [
         "Gemini answer: Cgo92isjbd8",
         "Piece: https://www.instagram.com/reel/Cgo92isjbd8/",
-        "f2467b3a4e4cbec7",
+        "a3e566debae797f8",
         "studies",
-        3682
+        3678
        ],
        "Chkg80HFKU4.md": [
         "Gemini answer: Chkg80HFKU4",
@@ -10450,9 +10450,9 @@
     "standard.md": [
      "The minimum standard from the 25 reference acco...",
      "The owner set 25 Instagram accounts as the mini...",
-     "775b327eea21ceaa",
+     "c3a96fa6b50c055e",
      "studies",
-     11723
+     11720
     ],
     "starbucksuae-pieces-2.md": [
      "Pieces: starbucksuae (part 2 of 8)",
@@ -10782,9 +10782,9 @@
     "zouhair_benghano-pieces-4.md": [
      "zouhair_benghano: piece records, part 4 of 5",
      "Each record is one pulled piece, watched or loo...",
-     "3833e85a1cec5bf1",
+     "bd6507b45f487078",
      "studies",
-     16999
+     16995
     ],
     "zouhair_benghano-pieces-5.md": [
      "zouhair_benghano: piece records, part 5 of 5",

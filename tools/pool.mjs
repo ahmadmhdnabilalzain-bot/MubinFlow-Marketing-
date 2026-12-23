@@ -12,6 +12,8 @@
 //     [--dry-run]                           new knowledge, cleanly (4uv)
 //   node tools/pool.mjs ingest-generated    record what the generators
 //     [--dry-run]                           wrote (npm run gen calls it)
+//   node tools/pool.mjs ingest-redacted <commit> [--dry-run]
+//                                       redacted files, one batch
 //   node tools/pool.mjs report [--out file]  every service, one page
 //   node tools/pool.mjs report <service>|--all   docs/pool-report/ (4vo)
 //   node tools/pool.mjs fidelity [--write-known]  clauses a card drops
@@ -54,7 +56,7 @@ async function run() {
       console.log(`  ${h.title} - ${h.summary}`);
     }
   } else if (["ingest", "baseline", "ingest-check",
-    "ingest-generated"].includes(cmd)) {
+    "ingest-generated", "ingest-redacted"].includes(cmd)) {
     await (await import("./lib/pool-ingest-cli.mjs")).run(cmd, rest);
   } else if (cmd === "fidelity") {
     (await import("./lib/card-fidelity-cli.mjs")).run(rest);

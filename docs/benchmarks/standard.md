@@ -117,7 +117,7 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 
 - Norm. A person speaks or presents to camera or in an interview in
   about 194 pieces (23 per cent): melissaortarealtor 17, zouhair_
-  [Filmmaker] 13, damasjewellery 12. A voice is present in 227 films: 114
+  benghano 13, damasjewellery 12. A voice is present in 227 films: 114
   male, 93 female, 38 Arabic or Gulf, 9 stated as synthetic, 19 on
   camera. The creators speak English or American English; Gulf Arabic
   is rare (25 films). Executives speak in one take (Driven).
