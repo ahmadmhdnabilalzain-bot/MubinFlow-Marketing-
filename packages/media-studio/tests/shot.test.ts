@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { expectRendered } from "./shape";
 import { CLIENT, SHOT, rig, skipReason, store } from "./kit";
+import { makeGlb } from "../../studio/three-d/tests/glb-fixture";
 
 const d = describe.skipIf(skipReason() !== null);
 
@@ -47,5 +48,20 @@ d("a shot on the studio", () => {
       route: "shot", source, mode: "stills", times: [0] });
     // blenderInstalled is not set: the Three.js engine is used.
     expect(r.ok).toBe(true);
+  }, 120_000);
+});
+
+d("a supplied model from the order's files", () => {
+  it("is shown with no folder given by the caller", async () => {
+    const { media, files } = rig({ shotAssets: undefined });
+    const put = await files.put(CLIENT, { purpose: "media",
+      extension: "glb", bytes: new Uint8Array(makeGlb()) });
+    if (!put.ok) throw new Error(put.message);
+    const shot = JSON.parse(SHOT);
+    shot.objects[0].model.file = put.ref;
+    const source = await store(files, "shot", JSON.stringify(shot));
+    const r = await media.renderPiece(CLIENT, { piece: "s1",
+      route: "shot", source, mode: "stills", times: [0] });
+    await expectRendered(files, r, "stills");
   }, 120_000);
 });

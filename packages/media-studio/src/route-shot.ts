@@ -8,7 +8,7 @@ import {
   type RenderOptions, type ShotInput, type ShotRenderer,
 } from "@payroll/marketing-studio-three-d";
 import { blenderWithModel, routeModel } from "./route-model";
-import { studioRoot } from "./studio-root";
+import { shotAssets } from "./shot-assets";
 import type { RouteInput, RouteMade, RouteRefused } from "./types";
 
 type Canvas = { width: number; height: number; fps: number;
@@ -16,12 +16,12 @@ type Canvas = { width: number; height: number; fps: number;
 const canvasOf = (s: ShotInput) => (s as unknown as { canvas: Canvas })
   .canvas;
 
-function engineOf(i: RouteInput): ShotRenderer {
+function engineOf(i: RouteInput, assets?: string): ShotRenderer {
   if (i.opts.shotEngine === "runpod-blender" && i.opts.runpodBlender) {
     return i.opts.runpodBlender;
   }
   return i.opts.blenderInstalled === true && i.opts.shotEngine === "blender"
-    ? blenderWithModel(textureDir(i.opts.shotAssets)) : threeRenderer;
+    ? blenderWithModel(assets) : threeRenderer;
 }
 
 /** A draft is half size and lightly sampled. */
@@ -32,14 +32,16 @@ function drafted(s: ShotInput): ShotInput {
     height: even(c.height) } } as ShotInput;
 }
 
-/** The models the 3D engine builds from shapes; a supplied GLB and
- * extruded type are the only subjects a shot may hold. */
-const SHAPED = ["bean", "sphere", "box", "can", "panel"];
+/** The models the 3D engine builds from shapes are refused. A supplied
+ * GLB, extruded type and a flat panel with a picture are what a shot may
+ * hold. */
+const SHAPED = ["bean", "sphere", "box", "can"];
 
 function shapedObjects(s: ShotInput): string | null {
   const objects = (s as unknown as { objects?: { id: string;
-    model: { kind: string } }[] }).objects ?? [];
-  const bad = objects.filter((o) => SHAPED.includes(o.model.kind));
+    model: { kind: string; image?: string } }[] }).objects ?? [];
+  const bad = objects.filter((o) => SHAPED.includes(o.model.kind)
+    || (o.model.kind === "panel" && !o.model.image));
   return bad.length ? bad.map((o) => `${o.id}: a ${o.model.kind} model is `
     + "refused, it is drawn from shapes").join("; ") + "; ask the picture "
     + "seat for a generated picture or film, or use a supplied GLB" : null;
@@ -64,20 +66,14 @@ function checkShot(i: RouteInput): ShotInput | string {
     : shot;
 }
 
-/** The folder the shot's models and fonts are looked up in. */
-function textureDir(own?: string): string | undefined {
-  if (own) return own;
-  const tex = path.join(studioRoot(), "three-d", "assets");
-  return fs.existsSync(tex) ? tex : undefined;
-}
-
 function opts(dir: string, extra: Partial<RenderOptions>,
-  own?: string): RenderOptions {
-  const tex = textureDir(own);
-  return { outDir: dir, ...(tex ? { textureDir: tex } : {}), ...extra };
+  assets?: string): RenderOptions {
+  return { outDir: dir, ...(assets ? { textureDir: assets } : {}),
+    ...extra };
 }
 
-async function stills(r: ShotRenderer, shot: ShotInput, i: RouteInput) {
+async function stills(r: ShotRenderer, shot: ShotInput, i: RouteInput,
+  assets?: string) {
   const c = canvasOf(shot);
   const frames: RouteMade["frames"] = [];
   let tracks: RenderOptions["tracks"];
@@ -87,8 +83,7 @@ async function stills(r: ShotRenderer, shot: ShotInput, i: RouteInput) {
     const dir = path.join(i.work, `shot-${frames.length}`);
     fs.mkdirSync(dir, { recursive: true });
     const res = await r.render(shot, opts(dir,
-      { from: n, to: n, ...(tracks ? { tracks } : {}) },
-      i.opts.shotAssets));
+      { from: n, to: n, ...(tracks ? { tracks } : {}) }, assets));
     tracks = res.tracks;
     frames.push({ path: res.files[0] as string,
       atMs: Math.round(t * 1000) });
@@ -101,20 +96,22 @@ export async function routeShot(i: RouteInput):
 Promise<RouteMade | RouteRefused> {
   const checked = checkShot(i);
   if (typeof checked === "string") return { ok: false, message: checked };
-  const r = engineOf(i);
+  const assets = await shotAssets(i.opts, i.client, checked, i.work);
+  const r = engineOf(i, assets);
   const av = await r.available();
   if (!av.ok) return { ok: false, message: `the ${r.name} engine is not `
     + `available: ${av.reason ?? "no reason given"}` };
   try {
     if (i.mode === "model") return await routeModel(r, checked, i.work);
     if (i.mode === "stills") {
-      return { ok: true, blocked: [], frames: await stills(r, checked, i) };
+      return { ok: true, blocked: [],
+        frames: await stills(r, checked, i, assets) };
     }
     const shot = i.mode === "draft" ? drafted(checked) : checked;
     const dir = path.join(i.work, "shot-film");
     fs.mkdirSync(dir, { recursive: true });
-    await r.render(shot, opts(dir, i.mode === "draft" ? { samples: 8 } : {},
-      i.opts.shotAssets));
+    const quick = i.mode === "draft" ? { samples: 8 } : {};
+    await r.render(shot, opts(dir, quick, assets));
     const film = path.join(i.work, "shot.mp4");
     await encode({ dir, out: film, fps: canvasOf(shot).fps });
     return { ok: true, blocked: [], frames: [], film };
