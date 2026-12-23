@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2794,
-   "bytes": 14955885
+   "bytes": 14956090
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 246,
-   "bytes": 1334310
+   "bytes": 1334820
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 92,
-   "bytes": 291451
+   "files": 96,
+   "bytes": 318858
   },
   "logo-and-identity/taste": {
-   "files": 145,
-   "bytes": 413863
+   "files": 146,
+   "bytes": 417904
   },
   "social-content/taste": {
-   "files": 81,
-   "bytes": 247118
+   "files": 82,
+   "bytes": 251159
   },
   "seo-geo/taste": {
-   "files": 45,
-   "bytes": 145473
+   "files": 46,
+   "bytes": 149514
   },
   "social-campaigns/taste": {
-   "files": 81,
-   "bytes": 247118
+   "files": 82,
+   "bytes": 251159
   },
   "ugc-photo-video/taste": {
-   "files": 45,
-   "bytes": 145473
+   "files": 46,
+   "bytes": 149514
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "08ab14362273dca2",
+     "ff1f40313f86e11f",
      "review-bar",
-     6010
+     6211
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42147,9 +42147,16 @@
       "index.md": [
        "Sector floors for websites",
        "The least a client's website must do in its sec...",
-       "4290398a6f1bf7a9",
+       "a27990eee40ebf30",
        "review-bar",
-       366
+       675
+      ],
+      "real-estate-architecture-hospitality.md": [
+       "Sector bar: real estate, architecture and hospi...",
+       "The least a website in this sector must have, t...",
+       "b1a8a9f866bf4230",
+       "taste",
+       3531
       ]
      },
      "social": {
@@ -42456,6 +42463,13 @@
        "taste",
        2791
       ],
+      "casa-momo.md": [
+       "Casa Momo",
+       "film, warm photography, large type, one object...",
+       "30e42c6b8d0c7658",
+       "taste",
+       8046
+      ],
       "cat-labs.md": [
        "Cat Labs",
        "and apps; independent makers",
@@ -42511,6 +42525,13 @@
        "7473abae04b5e647",
        "taste",
        2634
+      ],
+      "explore-primland.md": [
+       "Explore Primland (Primland Residences)",
+       "dawn opening and a terrain map one can fly into...",
+       "ee637bfb01abcbb5",
+       "taste",
+       9191
       ],
       "factura.md": [
        "Factura",
@@ -42641,9 +42662,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "746de77335b7dee9",
+       "bcbc36f745288f97",
        "studies",
-       16268
+       16473
       ],
       "into-the-storm.md": [
        "Into the Storm",
@@ -42854,6 +42875,13 @@
        "99ca84886fde6feb",
        "taste",
        2731
+      ],
+      "springs.md": [
+       "Springs",
+       "automated visitors, so it was left alone)",
+       "631b96b28eab03b7",
+       "taste",
+       6639
       ],
       "stanza27.md": [
        "Stanza27: A Developer's Odyssey",
