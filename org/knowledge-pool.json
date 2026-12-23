@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2794,
-   "bytes": 14957591
+   "files": 2795,
+   "bytes": 14966095
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 96,
-   "bytes": 318858
+   "files": 95,
+   "bytes": 310812
   },
   "logo-and-identity/taste": {
    "files": 146,
@@ -42466,9 +42466,9 @@
       "casa-momo.md": [
        "Casa Momo",
        "film, warm photography, large type, one object...",
-       "30e42c6b8d0c7658",
-       "taste",
-       8046
+       "8c0d5d68377b4571",
+       "studies",
+       8504
       ],
       "cat-labs.md": [
        "Cat Labs",

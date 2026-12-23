@@ -13498,6 +13498,17 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": "skills/taste/library/websites/casa-momo.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }

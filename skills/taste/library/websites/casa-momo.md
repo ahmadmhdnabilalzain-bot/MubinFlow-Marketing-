@@ -188,3 +188,12 @@ wide-angle pictures, star icons and many buttons.
 - A small client's site can use this almost whole in structure, with a
   faster intro and prices shown.
 - Never copy the name treatment's drawing or the sentences.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. Added:
+the loft cards carry area and guests but no parking tag; the not-found page
+says the page is gone or moved and offers links to home and the apartments.
+Read at one picture every two to three seconds (desktop and phone), no
+close-ups: intro, hover and pointer timings stand on the first reader's word.
+
+Unseen: imprint, terms, privacy, booking, the card-to-page change.
