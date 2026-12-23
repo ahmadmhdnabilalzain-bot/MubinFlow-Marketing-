@@ -187,3 +187,24 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium webkit
       - run: node tools/device-run.mjs
+  # every journey, sharded by vitest so that none can be left out
+  journeys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/checks-setup
+      - run: npm run pool
+      - run: >-
+          node tools/tmp.mjs npx vitest run -c vitest.journeys.config.ts
+          --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json
+          --outputFile=.check/journeys.json
+      - name: Every skipped journey test, with its reason
+        if: ${{ !cancelled() }}
+        run: node tools/journeys-skips.mjs .check/journeys.json
