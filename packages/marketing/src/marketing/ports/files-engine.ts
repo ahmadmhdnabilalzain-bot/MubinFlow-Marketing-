@@ -6,6 +6,7 @@
 // file is written under a pending name, measured and hashed as it
 // passes, and moved to its own name only when it is whole and within
 // its limit; a refused or failed file leaves nothing behind.
+import { createHash } from "node:crypto";
 import { stat, unlink } from "node:fs/promises";
 import { MarketingFileRef } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "./common";
@@ -48,7 +49,35 @@ export type FileBackend = {
    * database answers by `receiveUpload`). */
   sign?(client: string, ref: string, ttlSeconds: number, size: number):
   Promise<{ url: string; headers: Record<string, string> }>;
+  /** Where upload addresses in progress are kept, so that a restart or
+   * a second copy loses none; memory when absent. */
+  slots?: UploadSlots;
 };
+
+/** One address in progress: the name it writes to, and its end. */
+export type UploadSlot = { ref: string; until: number };
+
+/** The addresses of each client, under the hash of the token. */
+export type UploadSlots = {
+  keep(client: string, id: string, slot: UploadSlot): Promise<void>;
+  /** Takes it away and says what it was; one caller gets it. */
+  take(client: string, id: string): Promise<UploadSlot | null>;
+};
+
+const slotId = (token: string) =>
+  createHash("sha256").update(token).digest("hex");
+
+function memorySlots(): UploadSlots {
+  const held = new Map<string, UploadSlot>();
+  return {
+    keep: async (c, id, slot) => { held.set(`${c}/${id}`, slot); },
+    take: async (c, id) => {
+      const slot = held.get(`${c}/${id}`) ?? null;
+      held.delete(`${c}/${id}`);
+      return slot;
+    },
+  };
+}
 
 /** The seven calls the engine gives back. */
 export type FilesEngine = Pick<MarketingFiles, "putStream" | "putFile"
@@ -77,7 +106,7 @@ const hashOf = (ref: string) =>
  * server's own folder gives out for an upload. */
 export function marketingStreamFiles(b: FileBackend, clock: MarketingClock,
   local = "https://files.example.invalid/upload"): FilesEngine {
-  const slots = new Map<string, { ref: string; until: number }>();
+  const slots = b.slots ?? memorySlots();
   const settle = async (client: string, pending: string, purpose: string,
     ext: string, size: number, hash: string) => {
     const ref = `${client}/${purpose}/${hash}.${ext}`;
@@ -186,27 +215,30 @@ export function marketingStreamFiles(b: FileBackend, clock: MarketingClock,
         url: s.url, headers: s.headers, expiresAt });
     }
     const token = marketingToken();
-    slots.set(token, { ref, until });
+    await slots.keep(client, slotId(token), { ref, until });
     return marketingOk({ upload: ref, method: "PUT" as const,
       url: `${local}/${token}`, headers: {}, expiresAt });
   };
-  const receiveUpload: FilesEngine["receiveUpload"] = async (token, s) => {
-    const slot = slots.get(token);
-    const now = await clock.now();
+  const receiveUpload: FilesEngine["receiveUpload"] = async (token, s,
+    client) => {
     if (b.sign) return no("send the file to the address it was given");
-    if (!slot || !now.ok || Date.parse(now.instant) > slot.until) {
-      slots.delete(token);
+    const now = await clock.now();
+    if (!now.ok) return no("no clock");
+    // taken before the bytes are read: an address is used once
+    const id = slotId(token);
+    const slot = await slots.take(client, id);
+    if (!slot || Date.parse(now.instant) > slot.until) {
       return no("this upload address has expired");
     }
-    const client = slot.ref.split("/")[0]!;
     const p = marketingPendingParse(client, slot.ref)!;
     const m = marketingFileMeter(s, marketingFileLimit(p.purpose));
     try { await b.write(client, slot.ref, m.stream); } catch (e) {
       await b.drop(client, slot.ref);
+      // a send that broke off may be made again
+      await slots.keep(client, id, slot);
       return no(e instanceof MarketingTooLarge
         ? marketingTooLarge(p.purpose, e.size) : "the file did not arrive");
     }
-    slots.delete(token);
     return marketingOk();
   };
   const head = async (client: string, ref: string) => {

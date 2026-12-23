@@ -2,12 +2,12 @@
 // form (a reference is the client, the purpose and a hash of the bytes),
 // the bytes under `files/` at that path. A file is written whole, then
 // renamed into place, so a half-written file is never there to read.
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { mkdir, open, readFile, rename, stat, unlink }
+import { mkdir, open, readdir, readFile, rename, stat, unlink }
   from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { MarketingFileRef } from "@payroll/contract";
+import { MarketingClientId, MarketingFileRef } from "@payroll/contract";
 import {
   MARKETING_FILE_PURPOSES, marketingFileLimit,
   MARKETING_PUBLIC_PURPOSES, marketingGuard, marketingOk, marketingRefuse,
@@ -30,11 +30,40 @@ const hashFile = (path: string) => new Promise<string | null>((done) => {
     .on("end", () => done(h.digest("hex").slice(0, 24)));
 });
 
+/** Upload addresses in progress, a small file each, so that a restart
+ * loses none. A rename takes one: only one caller can. */
+function slotsOver(dir: string): NonNullable<FileBackend["slots"]> {
+  const folder = (client: string) => join(dir, client, "slot");
+  return {
+    keep: async (client, id, slot) => {
+      await mkdir(folder(client), { recursive: true });
+      for (const name of await readdir(folder(client))) {
+        const at = join(folder(client), name);
+        const st = await stat(at).catch(() => null);
+        if (st && Date.now() - st.mtimeMs > 86_400_000) {
+          await unlink(at).catch(() => {});
+        }
+      }
+      await writeWhole(join(folder(client), id), JSON.stringify(slot));
+    },
+    take: async (client, id) => {
+      if (!MarketingClientId.safeParse(client).success) return null;
+      const taken = join(folder(client), `${id}.${randomUUID()}`);
+      try { await rename(join(folder(client), id), taken); }
+      catch { return null; }
+      const slot = JSON.parse(await readFile(taken, "utf8"));
+      await unlink(taken).catch(() => {});
+      return slot;
+    },
+  };
+}
+
 /** The folder as a backend for the streaming calls: a stream is
  * written to its pending name in pieces, synced, and renamed. */
 function backendOver(dir: string): FileBackend {
   const where = (ref: string) => join(dir, ref);
   return {
+    slots: slotsOver(dir),
     write: async (_c, ref, s) => {
       await mkdir(dirname(where(ref)), { recursive: true });
       await marketingStreamToFile(s, where(ref));
