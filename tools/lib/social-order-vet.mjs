@@ -9,6 +9,7 @@ import {
 } from '../../packages/engine/src/marketing/ad-script.ts';
 import { sameScript } from './social-order-script.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
+import { keyNow } from './social-folder-owner.mjs';
 import { assertApproved } from './social-script-approval.mjs';
 import { assertWritten } from './social-writer-seat.mjs';
 
@@ -49,7 +50,7 @@ export function vettingDoors(k) {
   const realPorts = async (c, o, d) => (await import(
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
     dir: d, via: 'loop',
-    brief: { ...await briefOf(c, o), order: o } });
+    brief: { ...await briefOf(c, o), order: keyNow(o) } });
   // the one door to a video's voice and film
   const filmOf = async (c, o, id, w, plate) => {
     assertWritten(id, w);

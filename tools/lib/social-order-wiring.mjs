@@ -25,6 +25,7 @@ import { buyerGaps, drafter, positionedBrief }
   from './social-buyer-profile.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { dubaiDay, writeBrief } from './social-order-text.mjs';
+import { asClient, keyNow } from './social-folder-owner.mjs';
 import { withUsage } from './usage.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -100,22 +101,22 @@ export async function socialOrderWiring({ records, profile = records, model,
   const all = briefForAll(records, async (c, o) => briefWithProfile(
     profile, c, await briefWithBrand(records, c, o, await signed(c, o))),
   profile);
-  const jobName = (o) => `INT-social-${String(o).toLowerCase()
+  const jobName = (o) => `INT-social-${String(keyNow(o)).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
   const research = async (i) => runnerPositioningResearch({ root, model,
     session: doorSession(sdkSession(), { model, estimateUsd: 0.3 }),
     limits: { maxTurns: 24, maxSeconds: 300, maxCostMicros: 900_000 } })(i);
   // a paid draft is metered under the order's job like every seat
   const draftFor = (c, o, brief) => positioner ?? (given ? undefined
-    : async (asked) => {
+    : (asked) => asClient(jobsRoot, c, o, async () => {
       const job = jobName(o);
       fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
       writeBrief(jobsRoot, o, brief, dubaiDay());
-      return withUsage({ job, step: 'social-positioning', order: o,
+      return withUsage({ job, step: 'social-positioning', order: keyNow(o),
         role: 'marketing-strategist', service: 'social-content',
         root: jobsRoot }, () => drafter({ ask: claudeAsk, research,
         brief })(asked));
-    });
+    }));
   // who buys is known to every seat, drafted when nobody said (4zd)
   const briefOf = async (c, o) => {
     const brief = await all(c, o);

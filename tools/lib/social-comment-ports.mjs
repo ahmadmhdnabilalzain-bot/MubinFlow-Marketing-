@@ -14,7 +14,7 @@ import { makeDirections } from './social-directions.mjs';
 import { dubaiDay, writeBrief } from './social-order-text.mjs';
 import { withUsage } from './usage.mjs';
 import { refuseByWishes } from './wish-checks.mjs';
-import { claimFolders } from './social-folder-owner.mjs';
+import { asClient, claimJob, keyNow } from './social-folder-owner.mjs';
 
 /** The brief every writer, designer and judge reads: the client's
  * standing wishes and confirmed facts, and the direction they chose. */
@@ -39,16 +39,19 @@ const pieceFile = (base, c, o, id) => {
 export function commentPorts({ records, profile = records, ask, briefOf,
   base, jobsRoot, jobOf,
   model = loopModels(loopConfig()).draft }) {
-  const metered = async (client, role, step, o, fn) => {
+  const run = async (client, role, step, o, fn) => {
     const job = jobOf(o ?? 'comments');
-    if (o) claimFolders(jobsRoot, job, client, o);
+    if (o) claimJob(jobDir(jobsRoot, job), client);
     fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
     // the usage door reads the order's signed brief, as for every seat
     if (o) writeBrief(jobsRoot, o, await briefOf(client, o),
       dubaiDay());
-    return withUsage({ job, step, role, order: o,
+    return withUsage({ job, step, role, order: keyNow(o),
       service: 'social-content', root: jobsRoot }, fn);
   };
+  const metered = (client, role, step, o, fn) => (o
+    ? asClient(jobsRoot, client, o, () => run(client, role, step, o, fn))
+    : run(client, role, step, o, fn));
   const seat = (client, role, step, o) => (r) => metered(client, role,
     step, o, () => ask(r));
   const readOne = async (row) => {

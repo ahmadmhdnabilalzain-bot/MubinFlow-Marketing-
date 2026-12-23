@@ -3,6 +3,7 @@
 // gate every post's copy passes. Split from social-order-seams.mjs.
 import { gulfDay }
   from '../../packages/worker-service/src/social-calendar.ts';
+import { keyNow } from './social-folder-owner.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gateClientText } from './owner-terms-gate.mjs';
@@ -50,7 +51,8 @@ function setAside(file) {
  * signed-off document the door's briefOf accepts. A brief that changed
  * is taken up as its next version, the one before kept beside it. */
 export function writeBrief(jobsRoot, order, brief, date) {
-  const file = path.join(jobsRoot, order, 'docs', 'client-brief.json');
+  const file = path.join(jobsRoot, keyNow(order), 'docs',
+    'client-brief.json');
   const was = readJson(file);
   // a file that cannot be read is kept aside and said so, never written over
   if (!was && fs.existsSync(file)) setAside(file);

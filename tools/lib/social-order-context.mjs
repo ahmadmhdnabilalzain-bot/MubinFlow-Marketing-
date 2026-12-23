@@ -19,6 +19,7 @@ import { languagesOf } from './social-languages.mjs';
 import { layoutStep } from './social-layout-seam.mjs';
 import { makeTagged } from './social-order-form.mjs';
 import { root } from './social-order-kept.mjs';
+import { keyNow } from './social-folder-owner.mjs';
 
 export function contextDoors(k) {
   const {
@@ -38,11 +39,12 @@ export function contextDoors(k) {
   };
   const door = async (step, role, c, o, fn) => {
     if (ORDER_ID.test(o)) {
-      writeOrderId(jobDir(jobsRoot, jobOf(o)), o, 'social-content');
+      writeOrderId(jobDir(jobsRoot, jobOf(o)), keyNow(o),
+        'social-content');
     }
     writeBrief(jobsRoot, o, await plainBrief(c, o),
       dubaiDay());
-    return withUsage({ job: jobOf(o), step, role, order: o,
+    return withUsage({ job: jobOf(o), step, role, order: keyNow(o),
       service: 'social-content', root: jobsRoot }, fn);
   };
   const matrix = loadApprovals(root);
