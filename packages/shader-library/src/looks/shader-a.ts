@@ -1,6 +1,7 @@
 // Lane shader-a: every design, its technique, its one look row and the
 // entry the agents choose from.
 import { MACHINES_A } from "./shader-a-machines";
+import { MOTION_A } from "./shader-a-motion";
 import { PLACES_A } from "./shader-a-places";
 import { SOLIDS_A } from "./shader-a-solids";
 import { TILES_A } from "./shader-a-tiles";
@@ -8,6 +9,6 @@ import { rowA, techniqueA, type SpecA } from "./shader-a-spec";
 
 export const SPECS_A: readonly SpecA[] = [
   ...SOLIDS_A, ...PLACES_A, ...TILES_A,
-  ...MACHINES_A];
+  ...MACHINES_A, ...MOTION_A];
 export const TECHNIQUES_A = SPECS_A.map(techniqueA);
 export const ROWS_A = SPECS_A.map(rowA);
