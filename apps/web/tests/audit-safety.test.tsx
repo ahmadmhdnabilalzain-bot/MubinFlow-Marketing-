@@ -88,7 +88,7 @@ describe("the finishing page", () => {
 });
 
 describe("the scripted payment secret", () => {
-  it("is not the public default in production", async () => {
+  it("is made at random in production", async () => {
     const { paySecret } = await import("../src/server/pay-secret");
     const a = paySecret({ NODE_ENV: "production" });
     expect(a).not.toBe("scripted-secret");
