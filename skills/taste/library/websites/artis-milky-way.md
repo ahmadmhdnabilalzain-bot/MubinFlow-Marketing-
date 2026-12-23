@@ -196,6 +196,11 @@ Tablet (1024x1366): the first screen is the desktop one, larger in the
 column. The menu keeps five columns, and the giant letters A, R and S
 are cut off by their columns: a fault.
 
+A second fault, on desktop and tablet: an area opened from the menu before
+Continue is pressed keeps the disclaimer and its two buttons lying over the
+area's loader and over the park. A click anywhere on the first screen starts
+the reading again from the first word.
+
 ## 18. Speed
 
 First picture about 0.6 s, load 1.1 s (computed). The loader before the
