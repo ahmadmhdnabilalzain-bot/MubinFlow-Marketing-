@@ -2,8 +2,6 @@
 // owner's study, 5aj): it is studied from its studio's film and case
 // page. A lane once recorded such a site, so the tool asks, not the
 // brief. A refused robots file (401, 403) is a refusal too.
-const LONG = 200_000;
-
 /** The rules every visitor must follow (the `*` group). */
 function rulesForAll(text) {
   const rules = [];
@@ -51,8 +49,7 @@ export async function robotsRefusal(address, get = fetch) {
   } catch { return null; } // no answer is not a refusal
   const why = r.status === 401 || r.status === 403
     ? `answers ${r.status} to automated visitors`
-    : r.ok && barred((await r.text()).slice(0, LONG),
-      url.pathname + url.search)
+    : r.ok && barred(await r.text(), url.pathname + url.search)
       ? 'bars automated visitors in its robots file' : null;
   return why && `${url.hostname} ${why}: leave it alone and study its `
     + 'studio\'s film and case page';
