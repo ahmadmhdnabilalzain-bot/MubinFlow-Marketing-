@@ -156,7 +156,7 @@ export function narrowOf(v) {
 /** The blind bar test of these directions against a fresh model's five. */
 async function bar(deps, ctx, dirs) {
   const input = { job: ctx.job, service: 'website', siteUrl: ctx.siteUrl,
-    siteText: ctx.siteText, vision: ctx.vision };
+    siteText: ctx.siteText, vision: ctx.vision, keep: ctx.keep };
   const f = await freshConcepts(input, { ask: deps.ask });
   const v = await barJudge({ ...input, seed: ctx.seed ?? 1,
     strip: [ctx.job], sets: { ours: dirs.map(shownOf),

@@ -19,8 +19,9 @@ export async function wired(deps, order, run, job, file) {
     const had = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (had.fingerprint === fp) return { cfg, ctx, wire: had };
   }
-  const wire = await runWire({ ...deps, jobsRoot: deps.jobsRoot }, ctx,
-    cfg);
+  // the bar test's answers are kept beside the wire's own file
+  const wire = await runWire({ ...deps, jobsRoot: deps.jobsRoot },
+    { ...ctx, keep: path.join(path.dirname(file), 'bar-kept') }, cfg);
   if (wire.ok) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, json({ ...wire, fingerprint: fp }));
