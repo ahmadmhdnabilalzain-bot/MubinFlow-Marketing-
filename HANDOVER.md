@@ -35,8 +35,8 @@ possible. State:
   action. Being mended by w-guides-bind (brief of that name; local
   branch on the lead's machine). No social piece is remade before it is
   joined and proven live.
-- The pull request check runs again (it had not since 20 December: the
-  old request had fallen too far behind). Pull request 67 replaces 66.
+- The pull request check runs on pull request 67, which replaces 66. It
+  had not run since 20 December; why is not known yet (audit: infra).
 - Staging still deploys the former branch.
 
 ## START HERE (the lead on any account of the owner)
