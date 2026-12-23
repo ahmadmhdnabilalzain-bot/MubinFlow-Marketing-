@@ -23,17 +23,17 @@ token is counted as four characters unless a line says it was measured.
   own; research is async, bounded and remembered; bookkeeping never stops a
   call
 
-Ingest journal: 641 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 645 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4933 sources, 27687 KB.
+4933 sources, 27694 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 282 KB |
 | craft | 1737 | 11040 KB |
-| taste | 95 | 303 KB |
+| taste | 95 | 311 KB |
 | studies | 2766 | 14372 KB |
 | review-bar | 242 | 1289 KB |
 | order-steps | 61 | 400 KB |
@@ -48,7 +48,7 @@ Ingest journal: 641 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 760 (4598 KB) are this
+2386 (12463 KB) are shared with some services; 760 (4605 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
