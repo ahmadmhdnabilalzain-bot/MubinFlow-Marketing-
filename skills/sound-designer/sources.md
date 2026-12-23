@@ -1137,3 +1137,14 @@ figures stay from S17 and S18.
   462 MB; six synthetic demo reference voices. The codec it needs,
   neuphonic/neucodec (Apache-2.0), is a gated repository: a download
   needs a signed-in Hugging Face account that has accepted its terms.
+
+## S50002
+- title: ReelCue (idea source; rewritten in our words, no code copied)
+- publisher: bmz404 (GitHub), MIT licence, commit 6033d425f90f
+- url: https://github.com/bmz404/ReelCue
+- published: 2026
+- retrieved: 2026-12-23
+- tier: X
+- supports: sound bound to picture events, frozen approved stems,
+  comparing versions at equal loudness, and the split of failed checks,
+  remarks and checks not run

@@ -1315,11 +1315,10 @@
  },
  {
   "id": "5ap",
-  "class": "fact",
+  "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-three-video-sources.md"
-  ],
-  "why": "a one-time order, given out as one brief; its test follows"
+   "tools/three-video-sources.test.mjs"
+  ]
  }
 ]

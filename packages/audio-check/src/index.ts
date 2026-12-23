@@ -10,3 +10,5 @@ export { duck, duckFilter, type DuckOptions } from "./duck";
 export { SEPARATOR_MODEL, separate, type SeparateOptions,
   type Stems } from "./separate";
 export { checkVoiceFree, judgeVoice, type VoiceFree } from "./voicefree";
+export { changedStems, equalLoudness, freezeStems, type EqualLoudness,
+  type StemFiles, type StemLock } from "./stems";

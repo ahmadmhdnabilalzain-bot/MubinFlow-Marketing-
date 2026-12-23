@@ -1557,3 +1557,27 @@ pages refused automated access; every Adobe fact is tagged
   `[unverified]` the repositories were not readable from the build
   container, so no wording, number or code of theirs is used; every recipe
   is written for this studio from its own components
+
+## S50001
+- title: mg-styles-15: fifteen motion-graphics style prompts and a jury
+  sheet (idea source; rewritten in our words)
+- publisher: Vincentwei1021 (GitHub), MIT licence, commit e57d80ae94a0
+- url: https://github.com/Vincentwei1021/mg-styles-15
+- published: 2026
+- retrieved: 2026-12-23
+- tier: X
+- supports: fifteen style families, their recognising features, timing
+  and easing numbers, and the order of a jury's fix list
+
+## S50003
+- title: favstash film-styles library (idea source; rewritten in our
+  words)
+- publisher: alisadiq-ai (GitHub), Apache-2.0 licence, commit
+  77c11751f231; its style guides are partly adapted from LemoLab (MIT)
+- url: https://github.com/alisadiq-ai/favstash-ai-video-editing-skills
+- published: 2026
+- retrieved: 2026-12-23
+- tier: X
+- supports: the further business-fit style families (pictogram,
+  whiteboard, pop-up, risograph, tilt-shift, keynote, Swiss grid,
+  blueprint, data and map stories)

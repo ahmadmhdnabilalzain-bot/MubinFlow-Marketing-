@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1e5437b322",
+   "hash":"c43f4c51f7",
    "tags":[
-   "reads","sound","voice","frameworks","music","playbook","film",
+   "reads","sound","voice","music","frameworks","playbook","film",
    "arabic"
   ],"sections":[
    [15,1,"Sound Designer and Mixer"],
@@ -29,7 +29,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"87d4167e42",
+   "hash":"2e204dfa37",
    "tags":[
    "support","tier","https","published","publisher","retrieved","title",
    "audio"
@@ -147,7 +147,8 @@
    [1086,2,"S40302"],
    [1098,2,"S40303"],
    [1115,2,"S40304"],
-   [1129,2,"S40305"]
+   [1129,2,"S40305"],
+   [1141,2,"S50002"]
   ]},
   {"file":
    "tools.md",
@@ -1388,6 +1389,19 @@
    [35,2,"Decision points"],
    [43,2,"Choosing"],
    [57,2,"Failure modes"]
+  ]},
+  {"file":
+   "tie-sound-to-picture.md",
+   "hash":"9dc40d21c9",
+   "tags":[
+   "s50002","sound","approved","event","version","judgment","music",
+   "never"
+  ],"sections":[
+   [1,1,"Tie sound to picture and keep approved music"],
+   [9,2,"Tie each effect to a named event"],
+   [22,2,"Freeze what is approved"],
+   [31,2,"Compare versions at equal loudness"],
+   [37,2,"Report"]
   ]},
   {"file":
    "trending-sound-request.md",

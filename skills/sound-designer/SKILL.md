@@ -119,6 +119,7 @@ Playbooks (one per job):
   them, and for "sync", "hit on a reveal" or "motion blur" (then
   [beat grid and sync](frameworks/beat-grid-and-sync.md)).
 - [Music for the piece](playbooks/music-for-the-piece.md): read for music.
+- [Late cut, approved music](playbooks/tie-sound-to-picture.md): read then.
 - [Prompts before the quote](playbooks/prompts-before-quote.md):
   a social client's voice and music prompts, written before the quote.
 - [Work to the beat grid](playbooks/work-to-the-beat-grid.md):

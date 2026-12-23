@@ -999,3 +999,15 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: steps = 2^(steps - 1); per-object switch affects the
   object's own motion only; topology-changing modifiers cannot
   render deformation blur
+
+## S50003
+- title: favstash capture-style (idea source; rewritten in our words)
+- publisher: alisadiq-ai (GitHub), Apache-2.0 licence, commit
+  77c11751f231
+- url: https://github.com/alisadiq-ai/favstash-ai-video-editing-skills
+- published: 2026
+- retrieved: 2026-12-23
+- tier: X
+- supports: the split of measured figures from what is read, the list
+  of traits of an editing style, and the order of the style note; no
+  code or text is copied

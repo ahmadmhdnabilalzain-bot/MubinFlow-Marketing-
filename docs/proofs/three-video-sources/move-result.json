@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "event": "bed",
+      "v1": 0,
+      "v2": 0,
+      "movedS": 0,
+      "sameSound": true
+    },
+    {
+      "event": "click",
+      "v1": 0.4,
+      "v2": 0.4,
+      "movedS": 0,
+      "sameSound": true
+    },
+    {
+      "event": "tick",
+      "v1": 1.6,
+      "v2": 1.6,
+      "movedS": 0,
+      "sameSound": true
+    },
+    {
+      "event": "pop",
+      "v1": 3.4,
+      "v2": 3.9,
+      "movedS": 0.5,
+      "sameSound": true
+    },
+    {
+      "event": "hit",
+      "v1": 6.9,
+      "v2": 6.9,
+      "movedS": 0,
+      "sameSound": true
+    }
+  ],
+  "frozenBedChanged": [],
+  "gainDb": {
+    "a": 0,
+    "b": 0
+  },
+  "lufs": {
+    "v1": -14.2,
+    "v2": -14.2,
+    "v1Level": -14.2,
+    "v2Level": -14.2
+  },
+  "truePeakDb": [
+    -1.4,
+    -1.3
+  ]
+}

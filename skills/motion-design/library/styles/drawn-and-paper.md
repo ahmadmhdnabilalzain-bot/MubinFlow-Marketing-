@@ -1,0 +1,91 @@
+# Styles: hand-drawn, paper and print
+
+Read when the piece should look made by hand or printed.
+[Which style](index.md) says which to pick.
+
+## Line boil, frame by frame
+
+- Fits: craft, coffee, children's education, a maker's story.
+  Not for: medical precision, finance or legal. [judgment]
+- Recognised by: outlines that shimmer every two or three frames,
+  drawn smoke, sparks and speed lines, paper grain, slight
+  off-register fills. [S50001]
+- Build: in code, draw the same outline three or four times with small
+  seeded jitter and cycle them every two frames; multiply a grain at
+  10 to 15 per cent (`grain` in the studio). [S50001][judgment]
+- Timing: 24 fps feel: animate on twos, fast actions on ones, holds on
+  threes; a smear is one frame stretched 150 to 300 per cent. [S50001]
+- Faults: jitter from unseeded randomness, so the render differs each
+  time; boil on small text until unreadable. [judgment]
+- Arabic: boil the outline of the whole word as one shape; dots must
+  stay inside their place. [judgment]
+
+## Cut-paper collage
+
+- Fits: a magazine-like idea, culture events, book or food stories.
+  Not for: clinical, government-facing or premium-minimal work.
+  [judgment]
+- Recognised by: photo cutouts with a rough white edge, halftone,
+  torn paper strips, wrong scale on purpose, stop-motion steps.
+  [S50001]
+- Build: cutout layers (`cutout-in-scene`) with a white stroke of 2 to
+  4 px, `halftone` over photographs only; use only pictures the client
+  owns or a licence in the library covers. [S50001][judgment]
+- Timing: hold motion on a 12 fps grid inside a 30 fps file, jitter
+  plus or minus 2 px, a paper flip or a hand laying the next piece as
+  the join. [S50001]
+- Faults: smooth motion (reads as a slide deck); a cutout with a
+  ragged automatic mask. [judgment]
+- Arabic: a torn strip holds one whole line; do not scatter letters as
+  separate scraps. [judgment]
+
+## Marker and whiteboard explainer
+
+- Fits: explaining a process or a price model: insurance, fit-out,
+  IT services, training. Not for: a fashion or hospitality mood.
+  [judgment]
+- Recognised by: a plain board or paper, a few marker colours, strokes
+  drawn as the voice names them, one diagram that grows. [S50003]
+- Build: `write-on` for words and `gfx-stroke` or `flow-diagram` for
+  boxes and arrows; keep one camera over one large board. [judgment]
+- Timing: a stroke ends as its word is said; 10 to 18 frames for a box,
+  6 to 10 for an arrow head; hold a finished diagram 1 to 2 seconds.
+  [judgment]
+- Faults: a drawing hand that covers the words; a board that fills
+  and never clears. [judgment]
+- Arabic: strokes and arrows run right to left; the diagram's first
+  box sits on the right. [judgment]
+
+## Paper pop-up and cut layers
+
+- Fits: a new venue, a school open day, a real-estate teaser drawn as
+  a model. Not for: anything that must show the true finished unit.
+  [judgment]
+- Recognised by: flat layers that hinge up from a page with short
+  cast shadows, soft paper colours, one page turn as the join.
+  [S50003]
+- Build: rotate each layer on its bottom edge in three dimensions, or
+  scale vertically from the hinge; one light from the upper side.
+  [judgment]
+- Timing: a layer rises in 10 to 14 frames with one small overshoot,
+  the next starts 3 frames later; page turn 18 to 24 frames.
+  [judgment]
+- Faults: shadows that do not grow with the rise; layers crossing each
+  other. [judgment]
+- Arabic: the book opens from the other side and pages turn the other
+  way; check the hinge in the Arabic master. [judgment]
+
+## Risograph print
+
+- Fits: a community event, a cafe week, an art or book fair.
+  Not for: brand colours that must match exactly. [judgment]
+- Recognised by: two or three spot inks that overprint into a third,
+  grain, slight misregistration, big flat shapes. [S50003]
+- Build: draw each ink as a layer with multiply blending; offset the
+  second layer 2 to 4 px; add `grain`. [judgment]
+- Timing: stepped at 8 to 12 fps for holds, swaps of a layer as the
+  accent, no soft cross-fades. [judgment]
+- Faults: offset so large the type doubles; grain over small text.
+  [judgment]
+- Arabic: keep Arabic type on one ink only, so dots never split from
+  their letter. [judgment]
