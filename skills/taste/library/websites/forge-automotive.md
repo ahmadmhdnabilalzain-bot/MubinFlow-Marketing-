@@ -12,7 +12,9 @@
   rec-20261223-170806 (phone, 101 s), rec-20261223-170953 (tablet, 26 s);
   stills listed in forge-frames.txt: f- chapters, m- menu, p- page kinds,
   n- phone. kept forge-automotive: the earlier lane's three recordings
-  (rec-20261223-153021, -153025, -153026) and its accounts
+  (rec-20261223-153021, -153025, -153026) and its accounts. Lane r1's
+  last visit (RTX 5090): rec-20261223-212329-r1-009-desktop and
+  rec-20261223-213224-r1-027-tablet
 - Sector: automotive and mobility
 
 ## 1. Page list
@@ -25,12 +27,12 @@
 | Single build | one car: facts, a text, a video link, outdoor photos |
 | Stock | cars for sale, the same full screens, one priced |
 | Contact | ways to reach them, then the enquiry form, then the process |
-| Legal | Cookies, Privacy, Terms as tabs (only Cookies was opened) |
+| Legal | Cookies, Privacy, Terms as three tabs of one page |
 | Not found | a red rear and twin tailpipes, "Back home" |
 | Menu | the way between them |
 
 No about page is linked. A priced stock car has its own page (opened on the
-return visit). The "Play video" link was not opened.
+return visit), and so were the two other tabs and the film link.
 
 ## 2. Arrival
 
@@ -46,6 +48,9 @@ one from small and dim to full size, ending about 2.8 s after the click.
 The line under them rises out of a clip. Inner pages opened by address
 show the same gate with a single "Enter" (about 4 s to it). Pages reached
 from the menu or from inside a page have no gate.
+
+From the menu, "Legal" shows a gate of its own again (tagline words and
+a loading line, "Enter") before the Cookies tab.
 
 ## 3. Shot list
 
@@ -127,6 +132,16 @@ row; a large hero that moves slower than the page; a long centred serif
 paragraph with italic phrases; "> Play video"; then daylight photos of
 the finished car outdoors, full width and in pairs with thin black
 gutters; last "Next Build" very large with "Back to top" (p-build).
+
+**Film.** "Play video" sits under the build's text; under the pointer a
+grey fill. It opens a full-screen black player with the number and name
+top left and a cross top right; an embedded YouTube film starts at once
+and shows its controls on hover. The cross returns to the same place.
+
+**Legal.** Large tab name held left, numbered sections (01 ...) passing on
+the right, each fading in out of blur with a red-orange sweep across the
+letters; a "Last updated" date; a progress line at the foot. A click on
+another tab starts it from the top.
 
 **Stock car's page** (return visit, rec-20261223-185805). Number and price
 chips, the name in italic serif, one line, "Availability" and
@@ -290,15 +305,26 @@ three. Button edges still run. The menu opens the same way, with LinkedIn,
 Instagram and Facebook under the words; the page closes into a slot in the
 middle as it arrives (about 0.7 s). Nothing is pinned: the principles are a
 plain list, and each title still fills red-lead and empties again when
-scrolled back. The hairline stays. Tablet (26 s only): the desktop claim in
-two lines, principles stacked full width; its menu and pages were not
-filmed.
+scrolled back. The hairline stays.
+
+**Tablet** (1024 x 1366, two recordings). Gate as on the desktop (about
+3 s, then "Enter"); header is the phone button, the mark and three lines,
+with no "Navigate" word. Headline words fly in out of blur (about 1 s);
+principles stack full width. The menu shrinks the page to a card over the
+red diagonals (about 0.5 s) as the lines turn into a cross; Legal, Cookie
+settings and three social marks under the words. A tapped word gets the
+browser's blue box, then its page grows from a small card (about 0.8 s).
+Builds, Stock and Contact keep the desktop's order in one column: the
+light-flare wipe from car to car, a coming car's button greyed out,
+contact's four ways as full-width rows with two site buttons, the badges,
+then the form.
 
 ## 18. Speed
 
 The earlier lane, in our container: first paint 1.0 s, load 1.4 s, 0.7
-MB and 59 requests at first load. Frames a second on the card were not
-measured.
+MB and 59 requests at first load. On the RTX 5090 the home page held 60
+frames a second at rest at six places down its length, and 57 and 60 in
+two readings while scrolling.
 
 ## 19. The owner's words
 
@@ -356,7 +382,9 @@ builds' facts and the prices.
 | Earlier lane, one a second | 35 | 20 |
 
 Read again by lane r1: desktop 257 of 257 sheets, phone 31 of 31 sheets,
-tablet 8 of 8 sheets, return visit 37 of 37 sheets.
+tablet 8 of 8 sheets, return visit 37 of 37 sheets. Lane r1's own return:
+desktop 34 of 34 sheets at one a second, tablet 35 of 35 sheets at ten a
+second with the sound drawing (silent).
 
 Close-ups at thirty a second: gate link, menu open, menu word, page
 change from the menu, menu close, "Next Build", button, contact row,
@@ -373,9 +401,10 @@ upload and a message; the earlier recordings are in the store.
 ## Where this stands
 
 Sheets seen of made, by `tools/sheets-seen.mjs`, all read by lane r1:
-desktop 257 of 257, phone 31 of 31, tablet 8 of 8, return visit 37 of 37.
-The three short recordings of the first lane were not opened again.
-`studied` stays null.
+desktop 257 of 257 sheets, phone 31 of 31 sheets, tablet 8 of 8 sheets,
+return visit 37 of 37 sheets, last desktop return 34 of 34 sheets and
+tablet return 35 of 35 sheets. The first lane's three short recordings
+were not opened again. `studied` stays null.
 
-Open: the Privacy and Terms tabs, the "Play video" link, frames a second
-in the home's heaviest chapter, the tablet menu and pages.
+Unseen: what follows "Submit enquiry", because nothing is sent; the
+folding groups of the stock drawer below the ones named, left closed.
