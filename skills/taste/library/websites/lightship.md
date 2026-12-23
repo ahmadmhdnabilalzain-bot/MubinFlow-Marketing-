@@ -40,7 +40,9 @@ small black four-point star at the centre that turns, holds about 0.7 s,
 grows to fill the screen in 0.35 s and opens like an iris on the page:
 about 1.8 s from blank to picture (counted on 30 frames a second). On
 the home page the words "Born for Adventure." and "Built in America."
-arrive joined and slide apart to the two edges in about 1 s. The header
+arrive joined and slide apart to the two edges in about 1 s. On the AE.1
+page the card grows to full bleed first, then "Venture Farther" and "Than
+Ever Before" slide apart in about 0.6 s. The header
 starts transparent over the film (white mark and links); the frosted
 plate appears once the page is scrolled. One can scroll at once.
 
@@ -82,7 +84,8 @@ longer than one screen; motion follows the wheel.
   moves.
 - Newsletter band (cream, a meadow photograph), "Smarter Systems.
   Smoother Journeys." cards, "One Platform. Endless Possibilities."
-  (text left, photograph right), "Defined by you" (cream band with a
+  (text left, a looping campfire film right, moving while the page is
+  still), "Defined by you" (cream band with a
   faint plus grid, "Build and inquire"), four upgrade cards, a top view
   of the floor plan, "See every measurement, system, and spec" and "See
   full specs".
@@ -105,7 +108,7 @@ longer than one screen; motion follows the wheel.
 ### Specs
 
 - "The AE.1 by the Numbers"; a card holding a line drawing (front and
-  side, dimensions A to F) that darkens from white to black in 0.7 s.
+  side, dimensions A to F) that darkens from white to black in about 1.1 s.
 - Four tiles (77 kWh, 7650 lbs, up to 1.8 kW solar, home backup
   standard), "Main Specs" tables on cream, "Upgrade Options".
 - "Continuous software updates..." then a small photograph card that
@@ -124,7 +127,8 @@ longer than one screen; motion follows the wheel.
 ### Company
 
 - "We are optimists." and paragraphs in pale grey that darken line by
-  line with the scroll (scrubbed, about 3 s at our pace).
+  line with the scroll (scrubbed, about 3 s at our pace; it stands still
+  when the wheel does).
 - Small photographs floating at different speeds; a large team picture;
   "Leadership" (letters rise one by one) and four black and white
   portraits on cream; a red-orange quote card beside two photographs; a
@@ -216,6 +220,8 @@ while the grey over it clears: about 1.8 s. Some returns use a plain
 | 360 view | frosted pill | fills red-orange | |
 | FAQ row | plain | grey band | 0.1 s |
 | Add upgrade | pale, plus | dark teal pill | |
+| 360 view "Close" | black pill | red-orange | under 0.1 s |
+| Header "Inquire Now" | plain | underline drawn | about 0.2 s |
 
 The system cursor; a hand over controls and the 360 view. Pressed states
 and the pinned "Inquire now" hover: to be checked on the return visit.
@@ -229,8 +235,8 @@ The product stage, tabs Exterior | Interior | Floor Plan.
 - **Camp to Road**: hotspots and bar fade, then over about 1 s the lower
   body rises and the roof comes down behind it, the glass band goes dark
   and the new dots fade in: 1.4 s in all, camera still.
-- **Paint**: the bar dims while the new picture loads (about 1.5 s the
-  first time), then the body changes in one frame.
+- **Paint**: the bar dims while the new picture loads (about 1.4 s to brown,
+  3.5 s to white, each the first time), then the body changes in one frame.
 - **Feature panel**: a click on a dot slides a white sheet in from the
   right, a third of the width, in 0.35 s, the scene blurring heavily;
   the X fades in by 0.75 s. Picture, title, one paragraph and a
@@ -239,7 +245,8 @@ The product stage, tabs Exterior | Interior | Floor Plan.
   "Drag to explore" and Close. A drag turns the whole scene, trailer and
   rocks, through real views; releasing leaves it where it is.
 - **Interior**: a 0.2 s cross-fade to a render of the lounge with the
-  lake out of the door, two swatches (AlpineGrove, IndigoTide).
+  lake out of the door, two swatches (AlpineGrove, IndigoTide). A small
+  picture card followed the pointer over the lounge for about 2 s.
 - **Floor Plan**: after about 0.7 s a teal frame flashes and settles to
   cream in 0.3 s; a top view with six dots, the same panel behind each.
 
