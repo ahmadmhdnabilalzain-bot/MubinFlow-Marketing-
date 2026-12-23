@@ -32,6 +32,11 @@ export async function* decodeFrames(file: string, o: DecodeOptions):
     stdio: ['ignore', 'pipe', 'pipe'] });
   let err = '';
   p.stderr.on('data', (d) => { err += String(d); });
+  // A program that cannot start is an error to report, not a crash.
+  const ended = new Promise<number>((res) => {
+    p.on('close', (c) => res(c ?? 1));
+    p.on('error', (e) => { err += e.message; res(1); });
+  });
   const size = o.width * o.height * 4;
   let buf = Buffer.alloc(0), n = 0;
   try {
@@ -43,6 +48,10 @@ export async function* decodeFrames(file: string, o: DecodeOptions):
         n++;
       }
       if (o.limit !== undefined && n >= o.limit) break;
+    }
+    // Read to the end: a clip cut short by a fault is not a whole clip.
+    if ((o.limit === undefined || n < o.limit) && (await ended) !== 0) {
+      throw new VideoFxError(`ffmpeg could not decode: ${err.slice(-200)}`);
     }
   } finally {
     p.kill();

@@ -1,9 +1,9 @@
 // Designed FFmpeg transitions: xfade custom expressions with eased
 // progress, joined into one filter script for a run of clips.
 import { spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { z } from "zod";
 import { Easing, EASINGS, easeExpr } from "./ease";
 
@@ -118,12 +118,12 @@ export function renderTransitions(input: PlanInput, output: string):
   for (const c of p.clips) args.push("-i", c.path);
   args.push("-filter_complex_script", file, "-map", "[out]",
     "-pix_fmt", "yuv420p", output);
-  return new Promise((resolve, reject) => {
+  return new Promise<void>((resolve, reject) => {
     const f = spawn("ffmpeg", args);
     let err = "";
     f.stderr.on("data", (d) => (err += d));
     f.on("error", reject);
     f.on("close", (code) => code === 0 ? resolve()
       : reject(new Error(`ffmpeg failed: ${err.slice(-400)}`)));
-  });
+  }).finally(() => rmSync(dirname(file), { recursive: true, force: true }));
 }

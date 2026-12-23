@@ -39,7 +39,19 @@ export class VideoEncoder {
     }
     const ok = this.p.stdin?.write(Buffer.from(marketingToRgba8(r).buffer));
     this.frames++;
-    if (!ok) await new Promise((res) => this.p.stdin?.once('drain', res));
+    if (ok) return;
+    // An encoder that has died never drains: wait for either.
+    const drained = new Promise<true>((res) =>
+      this.p.stdin?.once('drain', () => res(true)));
+    if (await Promise.race([drained, this.done.then(() => false)])) return;
+    throw new VideoFxError('ffmpeg could not encode: '
+      + this.err.slice(-300));
+  }
+
+  /** Stops the encoder after a fault elsewhere. */
+  async abort(): Promise<void> {
+    this.p.kill();
+    await this.done;
   }
 
   async close(): Promise<void> {
