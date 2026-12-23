@@ -6,32 +6,35 @@ measured.
 
 ## What was upgraded (from git)
 
-62 commits touched the pool's map, scope, cards or door in the last day:
-- The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
-- Every study answers the full list, is kept and checked twice (LEDGER 5aj)
-  [skip ci]
-- Regenerate the pool reports and rule register; wrap long lines
-- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
-- The study wins over the pool (LEDGER 5ah) [skip ci]
-- The study of the owner's references comes first (LEDGER 5ag)
-- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
-- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
-- Regenerate the pool, register and gap index after the joins
-- Close the side door into the design library; mend the open check failures
-- Rebuild after the commerce join
-- Announcements come from the record, only the listed name is redacted
+42 commits touched the pool's map, scope, cards or door in the last day:
+- Block list back under its size cap; pool report current
+- Payments: production takes Stripe or nothing; web dates follow the UAE day
+- Shorter section lines in the maker's block list
+- Eight page sections; testimonials and prices only from the client's file
+- Six section blocks for business sites, on the client's own markup
+- Host joined; invoices in the UAE new year; typed words come back whole
+- Films' people meet the realism judge; map records and debt for the rules
+  closed
+- Rules 4zw and 4zx: the founder and company, and guides on every website step
+- Patched undici, ws and domutils; social set refused, late rules redated
+- Owner: film refused, seats must work from the pool; brief w-guides-bind
+- Adults read on every prompt; the cast is written fields; takes filed
+- Review findings mended, each with a test: guides never in a tool turn or an
+  answer; judges never lean; document steps open guides; seats declare their
+  own; research is async, bounded and remembered; bookkeeping never stops a
+  call
 
-Ingest journal: 268 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 273 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4793 sources, 26506 KB.
+4798 sources, 26522 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 222 KB |
 | craft | 1694 | 10891 KB |
-| taste | 77 | 229 KB |
+| taste | 82 | 245 KB |
 | studies | 2697 | 13558 KB |
 | review-bar | 251 | 1322 KB |
 | order-steps | 45 | 284 KB |
@@ -45,8 +48,8 @@ Ingest journal: 268 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10627 KB) are common to every service and copied into this one;
-2469 (12915 KB) are shared with some services; 537 (2969 KB) are this
+1787 sources (10624 KB) are common to every service and copied into this one;
+2474 (12933 KB) are shared with some services; 537 (2969 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -66,8 +69,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 403 KB | 103130 |
-| review | 232 KB | 59325 |
+| make | 404 KB | 103327 |
+| review | 233 KB | 59522 |
 | plan | 194 KB | 49637 |
 | study | 542 KB | 138769 |
 | all | 188 KB | 48187 |
