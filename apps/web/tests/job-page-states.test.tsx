@@ -86,11 +86,15 @@ describe("7: a payment the checkout refuses", () => {
 });
 
 describe("approval and a job with no order", () => {
-  it("asks no approval while the job is unpaid", async () => {
-    const h = await JobApproval({ v: view({}), job: "J",
-      client: "C-1" });
-    expect(h === null ? "" : await html(h)).not.toContain("<form");
-  });
+  it.each([[0, false], [1, true]])("unpaid with %i builds: asks %s",
+    async (built, asks) => {
+      // payment holds the build; a site that is built (our own has no
+      // paid order) must never be left without its approve button
+      const h = await JobApproval({ v: view({ built }), job: "J",
+        client: "C-1" });
+      expect((h === null ? "" : await html(h)).includes("<form"))
+        .toBe(asks);
+    });
   it("tells the progress there is no order", async () => {
     state.job = view({ order: undefined }) as never;
     const page = await JobPage({ params: Promise.resolve({ job: "J" }),
