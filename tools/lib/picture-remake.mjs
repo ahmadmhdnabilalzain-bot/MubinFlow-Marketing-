@@ -59,6 +59,24 @@ async function fileRemade(file, step, rec, flow, round = 2) {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
+/** The gateway refused the call (cap, hold): nothing was sent, so it says
+ * nothing about the model. */
+const notSent = (why) => /usage refused/.test(String(why?.message ?? why));
+const notYet = (step, why) => ({ ok: false, code: 'not-connected',
+  message: `${step}: the picture call was not sent: ${
+    String(why?.message ?? why)}` });
+
+/** `deps.make`, with a refusal returned as `{ refused }`. */
+async function makeOne(deps, ask) {
+  try {
+    const out = await deps.make(ask);
+    return out?.ok === false && notSent(out) ? { refused: out } : out;
+  } catch (e) {
+    if (notSent(e)) return { refused: e };
+    throw e;
+  }
+}
+
 async function remake({ file, step, order, made, flow, jobNumber, deps,
   sign }, points) {
   if (!deps.make) return otherWays({ file, step, flow, jobNumber, deps,
@@ -72,9 +90,14 @@ async function remake({ file, step, order, made, flow, jobNumber, deps,
   }
   writeOrderFile(file, { ...now,
     remakeTried: [...(now.remakeTried ?? []), step] });
-  const out = await deps.make({ step, order, file, jobNumber,
+  const out = await makeOne(deps, { step, order, file, jobNumber,
     guidelines: guidelinesOf(premakeConfig()),
     remake: { points, previous: made.files } });
+  if (out?.refused) {
+    writeOrderFile(file, { ...readOrder(file),
+      remakeTried: now.remakeTried ?? [] });
+    return notYet(step, out.refused);
+  }
   if (out?.ok === false) return out;
   const refused = await fileRemade(file, step, out.records[0], flow);
   return refused ?? { ok: false, code: 'not-connected', message: `${step}: `
@@ -90,9 +113,14 @@ async function withModel({ file, step, flow, jobNumber, deps }, model,
   writeOrderFile(file, { ...order, modelsTried: { ...order.modelsTried,
     [step]: [...order.modelsTried?.[step] ?? [], model] } });
   try {
-    const out = await deps.make({ step, order, file, jobNumber, model,
+    const out = await makeOne(deps, { step, order, file, jobNumber, model,
       guidelines: guidelinesOf(premakeConfig()),
       remake: { points, previous: [] } });
+    if (out?.refused) {
+      writeOrderFile(file, { ...readOrder(file),
+        modelsTried: order.modelsTried ?? {} });
+      return out;
+    }
     return out?.ok !== false && await fileRemade(file, step,
       out.records[0], flow, roundOf(order, step) + 1) === null;
   } catch (e) {
@@ -109,7 +137,9 @@ async function otherWays(ctx, points) {
   const left = () => (deps.make && !made?.composed
     ? otherModels().filter((m) => !tried().includes(m)) : []);
   for (let model = left()[0]; model; model = left()[0]) {
-    if (await withModel(ctx, model, points)) {
+    const got = await withModel(ctx, model, points);
+    if (got?.refused) return notYet(step, got.refused);
+    if (got) {
       return { ok: false, code: 'not-connected', message: `${step}: made `
         + `with ${model}, waits for the creative director's review` };
     }
