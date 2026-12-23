@@ -1,0 +1,14 @@
+W-AUDIT engine: live scenario, real engine code (4kg), 2026-12-23.
+A Dubai cafe's month; records are stand-ins, no paid call.
+
+passed  paid plan: 2 Arabic campaigns, keys c-3d2b5fea, c-dff66fcf
+passed  pre-flight holds an unproved Arabic customer figure
+passed  poisoning comment: level 2 alarm, automatic replies held
+passed  creator chat stored as: Visit on 2026-12-28? My number [hidden: contact stays in the app]
+passed  creator accepted 00:30 Friday Dubai: not silent by Tuesday
+passed  silent client: post goes out; with an attention hold it waits
+passed  launch plan: start 2026-12-24, go live 2026-12-31
+
+Engine tests: 153 files, 2874 passed (before: 148, 2829).
+Engine typecheck and line length: passed.
+packages/marketing: 265 files, 3018 passed.
