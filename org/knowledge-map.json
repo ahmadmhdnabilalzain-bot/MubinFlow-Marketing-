@@ -13236,6 +13236,17 @@
      "segment": "studies"
     }
    }
+  },
+  {
+   "match": "skills/taste/library/websites/into-the-storm.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }
