@@ -279,5 +279,6 @@ Sections 4 to 8 and 10, 13, 15, 19 to 21 were not rewritten and still
 rest on the writer's draft; inner-page type, layout and colour are not
 in them yet.
 Next step: cut the return recording, then one visit for the open list.
-The store also holds the writer's later recordings, not watched by this
-check: rec-20261223-183818-study-j-041-desktop.mp4. Watch them before any new visit.
+The store also holds the writer's later recording, not watched by this
+check: rec-20261223-183818-study-j-041-desktop.mp4. Watch it before any
+new visit.
