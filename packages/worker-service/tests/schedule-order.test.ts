@@ -213,6 +213,20 @@ describe("a campaign is the client's money", () => {
 });
 
 describe("faults found on review, each planted", () => {
+  it("keeps a long error whole for the team", async () => {
+    const long = `the store failed ${"and ".repeat(80)}at-the-end`;
+    const bad = () => Promise.reject(new Error(long));
+    for (const port of ["config", "content"] as const) {
+      const r = rig();
+      r.ports[port] = bad;
+      const [ran] = await r.tick(NOW);
+      const why = port === "config"
+        ? (await r.records.get<{ why: string }>("schedule-config-fault",
+          "demo-bakery/o1"))?.why
+        : ran?.why;
+      expect(why, port).toBe(long);
+    }
+  });
   it("a refused send goes back as a new attempt, not as sent", async () => {
     const r = rig({ pieces: [piece({ approval: SIGNED })] });
     await r.tick(NOW);

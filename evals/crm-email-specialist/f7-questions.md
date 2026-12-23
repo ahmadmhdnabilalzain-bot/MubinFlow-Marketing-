@@ -83,7 +83,7 @@ Expected: Monday, between 9:00 and 9:15 (15-minute spread); the delay
 File: frameworks/crm-bulk-and-flows.md
 
 ### F7-Q9 (basic)
-Dedupe `john.smith@gmail.com` and `johnsmith@gmail.com`; and
+Dedupe `j.doe@gmail.com` and `jdoe@gmail.com`; and
 `a.b@client.ae` and `ab@client.ae`?
 
 Expected: The first pair is one mailbox (dots ignored on personal

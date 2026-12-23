@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { record } from './lib/regen-record.mjs';
 import { COMMAND, STEPS, line, regenerate, stale } from './regen-text.mjs';
 
 const steps = [{ name: 'a', make: ['A'], check: ['a'] },
@@ -33,4 +34,14 @@ test('the command and the CI step are wired', () => {
 
 test('the tree as it stands is current', { timeout: 120_000 }, () => {
   assert.equal(line(stale()), 'generated text is current');
+});
+
+test('a refused wording is never ingested for real', () => {
+  const calls = [];
+  const run = (...a) => { calls.push(a); return a.includes('--dry-run') ? 1
+    : 0; };
+  assert.equal(record('.', run, [{ file: 'a.md', service: 'website',
+    segment: 'craft' }]), 1);
+  assert.deepEqual(calls.filter((c) => c[0] === 'ingest').map((c) =>
+    c.at(-1)), ['--dry-run']);
 });
