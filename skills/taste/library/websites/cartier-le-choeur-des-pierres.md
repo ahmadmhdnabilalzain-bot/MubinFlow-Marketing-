@@ -14,14 +14,17 @@
 - Store: kept cartier-le-choeur-des-pierres (desktop.mp4 and phone.mp4 of the
   first visit, frames.tar, rec-20261223-170344-study-i-008-desktop.mp4,
   tablet-choeur.jpg). "A" below is the first desktop recording, "B" the
-  second, "P" the phone.
+  second, "P" the phone. Return visit (RTX A6000): "R"
+  (rec-20261223-220241-r7-049-desktop.mp4), tablet
+  rec-20261223-221704-r7-064-tablet.mp4 and phone
+  rec-20261223-221907-r7-068-phone.mp4.
 
 ## 1. Page list
 
 One campaign address. Visited:
 
 - Chooser, Chapter I (five stones) and Chapter II (three stones). Names on
-  hover: II Stellara, Panthere Tunya, Etnara; I Panthere Kertia
+  hover: II Stellara, Panthere Tunya, Etnara; I Panthere Kentia
   (sapphire), Tesselia (ruby), Olorra (emerald), Haryma (yellow), Kinko
   (blue diamond: a soft grey halo, C 0:16 to 0:22).
 - Necklace pages: Stellara and Etnara (A), Panthere Tunya (B whole, P),
@@ -29,7 +32,11 @@ One campaign address. Visited:
 - A necklace page holds more than its own piece: under Tunya come two
   further pieces, Tutti Chaya and Fibria, and a braided ruby, emerald and
   turquoise necklace, each with words and photographs (B 2:40 to 5:39).
-- "Menu": the shop's own header slides down over the chooser.
+- "Menu": the campaign's own list of pieces, by chapter, in a panel from
+  the left (R 0:37). It names Panthere Kentia (Stratelia & Tetraya),
+  Tesselia, Olorra (Solenara, Tutti Kanya), Haryma and Kinko (Auralis,
+  Specula, Amberis & Keona, Tellura), then Panthere Tunya (Tutti Chaya,
+  Fibria) and the rest of Chapter II.
 - Not-found: the shop's page ("Sorry, something went wrong", a red ribbon
   picture, a link home), seen at a wrong address. No campaign one seen.
 - Legal: cookie box and the shop footer only; not opened.
@@ -38,7 +45,14 @@ One campaign address. Visited:
   drawing patches, one sentence, a close photo and a drawing sheet, then
   two further rings, "Auralis" and "Specula", each with name, sentence,
   photo and drawings. So the collection is not only necklaces.
-- Not visited: the pages of Kertia, Tesselia and Olorra.
+- Tesselia (R 1:00 to 4:14): a ruby ring, its drawing, macro, bench
+  photos, a red section and a model, ending at the Chapter I chooser.
+- Olorra (R 5:20 to 7:33): an emerald and turquoise necklace, then
+  Solenara and Tutti Kanya.
+- Panthere Kentia (R 7:45 to 10:34): a sapphire necklace, then Stratelia &
+  Tetraya, sapphire and emerald rings.
+- Kinko (R 11:02 to 13:06): the ring, Auralis, Specula, Amberis & Keona,
+  Tellura and a model, ending at the Chapter I chooser, held to 14:00.
 
 ## 2. Arrival
 
@@ -80,7 +94,7 @@ Dive (click to the whole necklace about 2.5 s; name by 3.7 s; A 1:15.5)
 
 Necklace page, in order (from B's full walk of Tunya and A's of Etnara)
 
-1. Opening: necklace flat on coloured paper with moving water light. A
+1. Opening: necklace (or ring) flat on coloured paper with moving water light. A
    soft white disc follows the pointer and shows the gouache design
    drawing under the jewel. Stays as long as nobody scrolls.
 2. Drawing: ragged white patches spread with the scroll until the screen
@@ -102,6 +116,12 @@ Necklace page, in order (from B's full walk of Tunya and A's of Etnara)
 7. End: after Tunya a wide photograph of a designer drawing (a still, B
    5:32 to 5:34 at ten a second) and after Etnara a pink-paper photograph
    slide away as the chooser rises.
+
+Down arrow (R): on hover the white disc travels to the arrow, stretching
+into a streak on the way, and settles round it (R 1:15 to 1:23). Press:
+on Tesselia the page scrolls to the drawing; on Olorra and Kentia soft
+white blots paint the drawing over the photograph (R 5:33 to 5:42, 7:58
+to 8:04).
 
 Scroll eases and settles about 1 s after the hand stops.
 
@@ -153,9 +173,14 @@ placed off-grid at different sizes, wide empty paper between.
 
 ## 9. Menu and moving about
 
-- "Menu" top left drops the shop header (eight items, search, account,
-  location, wishlist, bag) in about 0.25 s (A 5:42.65 to 5:42.9); a
-  panther's head then plays beside the logo for some seconds.
+- "Menu" top left slides the list of pieces in from the left and dims the
+  page (R 0:37, 5:09, 7:34, 10:54). On an entry the others fade to a ghost
+  and a photograph of that piece fills the rest of the screen (R 0:50 ruby
+  ring, 5:14 necklace, 10:59 ring); a press washes the colour over the
+  screen and opens its page in about 3 s.
+- The shop's header (menu, logo, bag) slides down in about 0.25 s when the
+  pointer goes to the top (A 5:42.65 to 5:42.9); a panther's head then
+  plays beside the logo for some seconds.
 - Chapter I and II buttons: the active one ringed, the other faint;
   "Choose another stone" rides with the cursor over the other.
 - On a necklace page a white X sits top right; scrolling to the end also
@@ -169,6 +194,8 @@ placed off-grid at different sizes, wide empty paper between.
 - Necklace back by X: the page fades to white in 0.5 s, the chooser fades
   in over 0.5 s (A 5:37 to 5:38).
 - Necklace back by scrolling: the chooser slides up from below.
+- From the menu: colour wash, then the piece (R 5:17 to 5:20). On the
+  phone X goes straight back to the chooser (R phone 0:37 to 0:38).
 - Chapter to chapter: the stones move across, about 2 s.
 
 ## 11. Buttons, links, cursor
@@ -178,9 +205,10 @@ placed off-grid at different sizes, wide empty paper between.
 | Stone | object | ink halo, label | dive |
 | Chapter I / II | thin circle | not seen changing | stones slide |
 | Sound | caps | hand | struck through when off |
-| Menu | two lines and word | not seen | shop header drops |
+| Menu | two lines and word | hand | list slides from left |
+| Menu entry | stone and name | others fade, photo | colour wash, page |
 | X | white square | black square, 0.35 s | fade to white |
-| Down arrow | thin ring | not tried | scrolls |
+| Down arrow | thin ring | white disc settles on it | scrolls or paints |
 
 Cursor on the chooser: a thin ring trailing the pointer with "Choose a stone"
 beside it, which eases behind the movement. Over a stone the label below the
@@ -228,21 +256,25 @@ is the offer and the story is the proof.
   chapter buttons stay at the right; "Sound" at the foot.
 - A tap on a stone shows the halo and the name, a second starts the dive;
   the dive and the page are the same, the text in one column.
-- Tablet 768 x 1024: the column layout with larger stones.
+- Tablet 768 x 1024: the column layout with larger stones; a tap on the
+  emerald opens the Tunya page, walked by swipes to the Fibria and braid
+  part, with serif lines sharpening as on desktop.
 - A flick scrolls the page; the menu becomes the shop's mobile header.
 - The phone's opening runs by itself from Chapter I to II (arrival above).
 
 ## 18. Speed
 
 Empty cache, data-centre line: first picture 0.45 s, load event 1.8 s, 123
-requests, 19 897 KB desktop and 19 960 KB phone. 60 frames a second at rest
+requests, 19 897 KB desktop and 19 960 KB phone. A second cold load on
+the return visit: first picture 0.41 s, load 2.4 s, 126 requests, 19 926 KB
+desktop; 0.43 s, 1.9 s, 136 requests, 21 370 KB phone.
+60 frames a second at rest
 on desktop and phone; the dive shows about 37 distinct frames a second.
 
 ## 19. The owner's words
 
 - "High-precision WebGL gemstone refraction": stones show depth, internal
-  folds and highlights; whether refraction is computed live or rendered
-  ahead could not be told from the frames.
+  folds and highlights.
 - "Caustics": the coloured pools under each stone, and moving water light.
 - "Spatial choreography": the dive into the stone, the chapter change and
   the lowering necklace.
@@ -288,7 +320,15 @@ W-STUDY-CLOSE, lane r7, 2026-12-23; `studied` stays unset.
 |---|---|
 | Main walks | desktop 97 of 97 sheets, phone 20 of 20 sheets |
 | B and C (one a second) | 36 of 36 sheets |
+| Return: desktop, tablet, phone | 35 of 35, 6 of 6, 3 of 3 sheets |
 
-Still to close on the return visit: the pages of Kertia, Tesselia and Olorra,
-a tablet walk of a page, the menu's hover, the down arrow, the foot of the
-Kinko page, and why the phone page went to white at P 53.5.
+Tried on the return visit: the menu and its hover, the pages of Panthere
+Kentia, Tesselia, Olorra and Kinko to their feet, the down arrow, a tablet
+walk and the phone's X.
+
+Unseen: the character of the music and effects, because only the level of
+the tracks was measured.
+Unseen: whether the refraction is computed live or rendered ahead, because
+frames cannot show it and the shader source was not read.
+Unseen: the cause of the white screen on the phone at P 53.5; on the return
+visit the X went straight to the chooser.
