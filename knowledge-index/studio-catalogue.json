@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1d5438a0a0",
+   "hash":"3980027874",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -28,14 +28,13 @@
    [409,3,"Warped type"],
    [415,3,"Stylise"],
    [429,3,"Map route and globe arcs"],
-   [436,3,"Particles"],
-   [443,3,"Filter-built transitions"],
-   [467,3,"Layered 2D character rig"],
-   [474,3,"Baked 2D physics"],
-   [480,3,"Flow diagram"],
-   [488,3,"Track pin"],
-   [495,3,"Layers made for the order"],
-   [516,3,"Reel summary"]
+   [434,3,"Particles"],
+   [441,3,"Filter-built transitions"],
+   [465,3,"Baked 2D physics"],
+   [471,3,"Flow diagram"],
+   [479,3,"Track pin"],
+   [486,3,"Layers made for the order"],
+   [503,3,"Reel summary"]
   ]},
   {"file":
    "brand.md",
@@ -106,13 +105,12 @@
   ]},
   {"file":
    "geo.md",
-   "hash":"82b2d99ab5",
+   "hash":"2b9e638191",
    "tags":[
-   "default","number","city","dubai","route","safe","width","abu-dhabi"
+   "default","route","number","city","abu-dhabi","dubai","safe","width"
   ],"sections":[
    [1,1,"Studio catalogue: Map route and globe arcs"],
-   [6,2,"geo-route"],
-   [54,2,"geo-globe"]
+   [6,2,"geo-route"]
   ]},
   {"file":
    "graphics-2.md",
@@ -175,15 +173,14 @@
   ]},
   {"file":
    "made.md",
-   "hash":"66a8c9321b",
+   "hash":"5e593f3dcc",
    "tags":[
-   "default","text","colour","number","order","picture","point","example"
+   "default","text","order","picture","point","source","label","number"
   ],"sections":[
    [1,1,"Studio catalogue: Layers made for the order"],
    [6,2,"liquid-flow"],
    [43,2,"scene-3d"],
-   [92,2,"pinned-label"],
-   [144,2,"puppet-figure"]
+   [91,2,"pinned-label"]
   ]},
   {"file":
    "particles.md",
@@ -238,16 +235,6 @@
    [159,2,"mask-reveal"]
   ]},
   {"file":
-   "puppet.md",
-   "hash":"c86beb4b1d",
-   "tags":[
-   "joints","layered","default","character","json","motion","number",
-   "safe"
-  ],"sections":[
-   [1,1,"Studio catalogue: Layered 2D character rig"],
-   [6,2,"puppet"]
-  ]},
-  {"file":
    "recipes-2.md",
    "hash":"4a29a26630",
    "tags":[
@@ -275,7 +262,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"9ac98a127b",
+   "hash":"8dc4a2916a",
    "tags":[
    "needs","line","word","text","frames","read","picture","marked"
   ],"sections":[
@@ -290,14 +277,13 @@
    [134,3,"data-race"],
    [139,3,"text-warp"],
    [143,3,"geo"],
-   [149,3,"particles"],
-   [153,3,"puppet"],
-   [157,3,"physics2d"],
-   [161,3,"diagram"],
-   [166,3,"track-pin"],
-   [171,3,"made"],
-   [186,3,"Steps of a motion (optional keys of motion, beside the …"],
-   [229,3,"The script of a spoken reel or story (optional key adSc…"]
+   [147,3,"particles"],
+   [151,3,"physics2d"],
+   [155,3,"diagram"],
+   [160,3,"track-pin"],
+   [165,3,"made"],
+   [176,3,"Steps of a motion (optional keys of motion, beside the …"],
+   [219,3,"The script of a spoken reel or story (optional key adSc…"]
   ]},
   {"file":
    "stylise.md",

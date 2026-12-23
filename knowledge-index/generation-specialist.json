@@ -199,9 +199,9 @@
   ]},
   {"file":
    "najma-website-visuals.md",
-   "hash":"92563071f2",
+   "hash":"abac43dbcd",
    "tags":[
-   "home-hero","edit","picture","asset","page","tooth","words","agree"
+   "home-hero","edit","picture","asset","page","model","tooth","words"
   ],"sections":[
    [1,1,"Website visuals (website-visuals)"],
    [13,2,"Base"],
@@ -1820,10 +1820,9 @@
   ]},
   {"file":
    "website-visuals.md",
-   "hash":"1f352cfd96",
+   "hash":"aac5558baf",
    "tags":[
-   "asset","picture","edit","page","prompts","reviews","client",
-   "creative-director"
+   "asset","picture","edit","page","client","prompts","reviews","route"
   ],"sections":[
    [1,1,"Template: website-visuals"]
   ]}

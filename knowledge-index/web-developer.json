@@ -2570,19 +2570,19 @@
   ]},
   {"file":
    "3d-object-craft.md",
-   "hash":"b4fbebf734",
+   "hash":"5d6cda71b2",
    "tags":[
-   "bevel","emblems","object","rounded","const","depth","covers",
-   "geometry"
+   "model","object","client's","flat","ground","picture","supplied",
+   "building"
   ],"sections":[
-   [1,1,"Object craft: lathe, tube, extrude, bevel, clearcoat"],
-   [8,2,"Technique"],
-   [14,2,"Who uses it"],
-   [20,2,"Minimal code"],
-   [65,2,"Rules"],
-   [85,2,"Failure it prevents"],
-   [93,2,"Phone version"],
-   [98,2,"Sources"]
+   [1,1,"Object craft: finish a supplied model"],
+   [8,2,"Objects are never drawn in code"],
+   [16,2,"Technique"],
+   [20,2,"Who uses it"],
+   [25,2,"Rules"],
+   [38,2,"Failure it prevents"],
+   [42,2,"Phone version"],
+   [46,2,"Sources"]
   ]},
   {"file":
    "3d-performance-tier.md",
@@ -2712,21 +2712,21 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"764250e9c3",
+   "hash":"daa358e220",
    "tags":[
-   "plan","picture","file","make","page","sound","layered","needs"
+   "picture","plan","model","page","generated","sound","file","layered"
   ],"sections":[
    [1,1,"Art ordering: how the page gets real art"],
-   [11,2,"The rule"],
-   [23,2,"Choose the route"],
-   [46,2,"Pictures, loops and textures: mediamake"],
-   [97,2,"Modelled 3D: Blender starter and mediarender"],
-   [117,2,"Sound"],
-   [132,2,"Bring each file into the site: siteworkspace act import"],
-   [156,2,"Check list before the art counts"],
-   [167,2,"Failure it prevents"],
-   [176,2,"Phone version"],
-   [183,2,"Layered art from one picture (read 21 Dec 2026)"]
+   [17,2,"The rule"],
+   [29,2,"Choose the route"],
+   [50,2,"Pictures, loops and textures: mediamake"],
+   [101,2,"Modelled 3D: supplied models only"],
+   [115,2,"Sound"],
+   [130,2,"Bring each file into the site: siteworkspace act import"],
+   [154,2,"Check list before the art counts"],
+   [165,2,"Failure it prevents"],
+   [174,2,"Phone version"],
+   [181,2,"Layered art from one picture (read 21 Dec 2026)"]
   ]},
   {"file":
    "cap-a11y.md",
@@ -2773,37 +2773,37 @@
   ]},
   {"file":
    "cap-blender-export.md",
-   "hash":"fe4c5fded1",
+   "hash":"694d3dc203",
    "tags":[
-   "model","bake","baked","lightmap","phone","draco","export","lantern"
+   "model","bake","baked","export","lightmap","phone","draco","lantern"
   ],"sections":[
    [1,1,"Bake, export, compress and load Blender products on the…"],
-   [9,2,"Technique"],
-   [20,2,"Who uses it"],
-   [28,2,"Pipeline"],
-   [60,2,"Code pattern"],
-   [84,2,"Measured"],
-   [114,2,"Failure it prevents"],
-   [123,2,"Phone version and reduced motion"],
-   [133,2,"Pitfalls"],
-   [157,2,"Sources"]
+   [15,2,"Technique"],
+   [26,2,"Who uses it"],
+   [34,2,"Pipeline"],
+   [66,2,"Code pattern"],
+   [90,2,"Measured"],
+   [120,2,"Failure it prevents"],
+   [129,2,"Phone version and reduced motion"],
+   [139,2,"Pitfalls"],
+   [163,2,"Sources"]
   ]},
   {"file":
    "cap-blender-model.md",
-   "hash":"435c8a97c9",
+   "hash":"98a8031ac1",
    "tags":[
-   "bevel","screen","objects","phone","label","poster","product","apply"
+   "bevel","objects","screen","phone","product","code","label","poster"
   ],"sections":[
    [1,1,"Script real product models in Blender (bpy), headless"],
-   [9,2,"Technique"],
-   [20,2,"Who uses it"],
-   [29,2,"Setup"],
-   [37,2,"Code pattern"],
-   [67,2,"Tuned values"],
-   [87,2,"Failure it prevents"],
-   [94,2,"Phone version and reduced motion"],
-   [102,2,"Pitfalls"],
-   [119,2,"Sources"]
+   [16,2,"Technique"],
+   [27,2,"Who uses it"],
+   [36,2,"Setup"],
+   [44,2,"Code pattern"],
+   [74,2,"Tuned values"],
+   [94,2,"Failure it prevents"],
+   [101,2,"Phone version and reduced motion"],
+   [109,2,"Pitfalls"],
+   [126,2,"Sources"]
   ]},
   {"file":
    "cap-camera.md",
@@ -2827,21 +2827,21 @@
   ]},
   {"file":
    "cap-depth.md",
-   "hash":"c9d9bd24b5",
+   "hash":"4e2d0411b7",
    "tags":[
-   "camera","depth","plates","rendered","light","moves","range","plate"
+   "depth","camera","plates","renders","light","moves","range","plate"
   ],"sections":[
    [1,1,"Real depth: layered plates, a camera in Z, and light th…"],
-   [9,2,"Choose the technique"],
-   [22,2,"1. Make the plates (do this before any code)"],
-   [50,2,"2. Camera through Z (stage.js in the starter)"],
-   [73,3,"Depth of field that follows the scroll"],
-   [82,2,"3. A lamp over a finished render (light.js)"],
-   [91,2,"Phone and low tier"],
-   [102,2,"Reduced motion"],
-   [108,2,"Text over the art"],
-   [114,2,"Pitfalls hit"],
-   [125,2,"Evidence and honest gap"]
+   [16,2,"Choose the technique"],
+   [29,2,"1. Make the plates (do this before any code)"],
+   [57,2,"2. Camera through Z (stage.js in the starter)"],
+   [80,3,"Depth of field that follows the scroll"],
+   [89,2,"3. A lamp over a finished render (light.js)"],
+   [98,2,"Phone and low tier"],
+   [109,2,"Reduced motion"],
+   [115,2,"Text over the art"],
+   [121,2,"Pitfalls hit"],
+   [132,2,"Evidence and honest gap"]
   ]},
   {"file":
    "cap-domgl.md",
@@ -3005,47 +3005,46 @@
   ]},
   {"file":
    "cap-perf.md",
-   "hash":"ae89557bf3",
+   "hash":"1d37109fc8",
    "tags":[
-   "canvas","poster","frames","pixels","tier","first","three",
-   "environment"
+   "canvas","poster","frames","pixels","tier","first","three","budget"
   ],"sections":[
    [1,1,"Performance and loading choreography for a heavy WebGL …"],
-   [5,2,"Technique"],
-   [28,2,"Evidence from the reference [S39216][S39218]"],
-   [36,2,"Measured (lab, not field)"],
-   [60,2,"Bake the environment"],
-   [92,2,"Behaviour proofs (checked in a real browser)"],
-   [105,2,"Code pattern"],
-   [129,2,"Tuned values"],
-   [142,2,"Canvas lifecycle, context loss, alternative"],
-   [167,2,"Phone and reduced motion"],
-   [175,2,"Pitfalls hit"],
-   [191,2,"Never-list and art check"],
-   [200,2,"Sources"]
+   [11,2,"Technique"],
+   [34,2,"Evidence from the reference [S39216][S39218]"],
+   [42,2,"Measured (lab, not field)"],
+   [66,2,"Bake the environment"],
+   [98,2,"Behaviour proofs (checked in a real browser)"],
+   [111,2,"Code pattern"],
+   [135,2,"Tuned values"],
+   [148,2,"Canvas lifecycle, context loss, alternative"],
+   [173,2,"Phone and reduced motion"],
+   [181,2,"Pitfalls hit"],
+   [197,2,"Never-list and art check"],
+   [206,2,"Sources"]
   ]},
   {"file":
    "cap-physics.md",
-   "hash":"f94f821b44",
+   "hash":"5f13f2b5b5",
    "tags":[
-   "bodies","step","cards","page","pile","every","motion","pointer"
+   "bodies","step","cards","pile","page","every","motion","physics"
   ],"sections":[
    [1,1,"Physics and tactile interaction: Rapier pile, pointer f…"],
-   [8,2,"Technique"],
-   [20,2,"Who uses it"],
-   [33,2,"Decision: main thread, not a worker"],
-   [47,2,"Minimal code"],
-   [82,2,"Pile you can throw"],
-   [109,2,"Pointer-repelled cluster"],
-   [130,2,"Magnetic buttons and custom cursor"],
-   [147,2,"Cards that fall into place"],
-   [168,2,"Weight without an engine (no physics library)"],
-   [202,2,"Settings that matter"],
-   [226,2,"Phone and low-tier versions"],
-   [244,2,"Pitfalls hit"],
-   [257,2,"Never-list check"],
-   [267,2,"Verify"],
-   [274,2,"Sources"]
+   [15,2,"Technique"],
+   [27,2,"Who uses it"],
+   [40,2,"Decision: main thread, not a worker"],
+   [54,2,"Minimal code"],
+   [89,2,"Pile you can throw"],
+   [116,2,"Pointer-repelled cluster"],
+   [137,2,"Magnetic buttons and custom cursor"],
+   [154,2,"Cards that fall into place"],
+   [175,2,"Weight without an engine (no physics library)"],
+   [209,2,"Settings that matter"],
+   [233,2,"Phone and low-tier versions"],
+   [251,2,"Pitfalls hit"],
+   [264,2,"Never-list check"],
+   [274,2,"Verify"],
+   [281,2,"Sources"]
   ]},
   {"file":
    "cap-scrollseq-webcodecs.md",
@@ -3183,7 +3182,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"5669dba107",
+   "hash":"c3ff567d45",
    "tags":[
    "read","starter","page","scroll","hero","motion","type","camera"
   ],"sections":[
@@ -3374,34 +3373,34 @@
   ]},
   {"file":
    "spatial-starter.md",
-   "hash":"09ff3dd6a7",
+   "hash":"c4d5b7dc68",
    "tags":[
-   "page","scene","first","another","build","less","motion","seed"
+   "page","scene","first","seed","still","another","budget","build"
   ],"sections":[
    [1,1,"Spatial starter: where every visual web build begins"],
-   [9,2,"When to use"],
-   [18,2,"How to start"],
-   [40,2,"Swap the subject"],
-   [64,2,"Performance budget"],
-   [90,2,"Failure it prevents"],
-   [97,2,"Phone version"]
+   [17,2,"When to use"],
+   [26,2,"How to start"],
+   [48,2,"Swap the subject"],
+   [72,2,"Performance budget"],
+   [98,2,"Failure it prevents"],
+   [105,2,"Phone version"]
   ]},
   {"file":
    "study-set-3d.md",
-   "hash":"1ed2974812",
+   "hash":"6de254a8c8",
    "tags":[
    "sound","shader","nearest","recipe","scroll","audio","authored",
    "agent"
   ],"sections":[
    [1,1,"Study set: shader, 3D, sound and engine sites"],
-   [10,3,"Stripe (https://stripe.com)"],
-   [35,3,"Max Milkin (https://www.maxmilkin.com)"],
-   [59,3,"Igloo Inc (https://igloo.inc)"],
-   [87,3,"Scale & Form (https://scfo.de)"],
-   [111,3,"Connected Earth (https://www.connected.earth)"],
-   [134,3,"Active Theory (https://activetheory.net)"],
-   [156,3,"Bruno Simon (https://bruno-simon.com)"],
-   [181,3,"Trionn (https://trionn.com)"]
+   [16,3,"Stripe (https://stripe.com)"],
+   [41,3,"Max Milkin (https://www.maxmilkin.com)"],
+   [65,3,"Igloo Inc (https://igloo.inc)"],
+   [93,3,"Scale & Form (https://scfo.de)"],
+   [117,3,"Connected Earth (https://www.connected.earth)"],
+   [140,3,"Active Theory (https://activetheory.net)"],
+   [162,3,"Bruno Simon (https://bruno-simon.com)"],
+   [187,3,"Trionn (https://trionn.com)"]
   ]},
   {"file":
    "study-set-art.md",
@@ -4951,17 +4950,17 @@
   ]},
   {"file":
    "site-workspace.md",
-   "hash":"0397f7452c",
+   "hash":"55017b2de6",
    "tags":[
-   "files","build","next","install","preview","answer","names","write"
+   "files","build","next","install","preview","names","answer","write"
   ],"sections":[
    [1,1,"siteworkspace: write, build and preview a site"],
    [15,2,"One call, one act"],
-   [36,2,"What a workspace holds"],
-   [52,2,"Install and build"],
-   [65,2,"import: only for the page's own art"],
-   [77,2,"Films: the 8 MB cap"],
-   [85,2,"Refusals"]
+   [38,2,"What a workspace holds"],
+   [54,2,"Install and build"],
+   [67,2,"import: only for the page's own art"],
+   [79,2,"Films: the 8 MB cap"],
+   [87,2,"Refusals"]
   ]},
   {"file":
    "web-capture.md",
@@ -6452,10 +6451,10 @@
  {"dir":"templates/cap-perf-starter","files":[
   {"file":
    "README.md",
-   "hash":"6bfad4fb49",
+   "hash":"6c4a75ee41",
    "tags":[
-   "first","scene","tier","poster","live","software","environment",
-   "frame"
+   "first","scene","tier","poster","live","public","software",
+   "environment"
   ],"sections":[
    [1,1,"Heavy 3D hero starter: poster first, budgeted, freed on…"],
    [7,2,"What it does"],
@@ -6650,9 +6649,9 @@
  {"dir":"templates/spatial-starter","files":[
   {"file":
    "README.md",
-   "hash":"8184f5c34d",
+   "hash":"59c594d3bf",
    "tags":[
-   "motion","scroll","copy","glyph","public","shots","fonts","lighting"
+   "motion","scroll","copy","public","shots","fonts","glyph","lighting"
   ],"sections":[
    [1,1,"Spatial starter"],
    [13,2,"Run"],
