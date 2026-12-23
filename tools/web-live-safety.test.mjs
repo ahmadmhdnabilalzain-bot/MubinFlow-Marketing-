@@ -21,13 +21,17 @@ test('a run takes a new or empty folder, and refuses one with files', () => {
   assert.ok(fs.existsSync(path.join(made, 'keep.txt')));
 });
 
-test('no live script deletes the folder named on the command line', () => {
-  const live = at('./live');
-  const bad = fs.readdirSync(live, { recursive: true }).map(String)
-    .filter((f) => f.endsWith('.mjs')).filter((f) => /rmSync\(out\b/
-      .test(fs.readFileSync(path.join(live, f), 'utf8')));
-  assert.deepEqual(bad, []);
-});
+test('no proof script deletes the folder named on the command line',
+  () => {
+    const scripts = [...fs.readdirSync(at('./live'), { recursive: true })
+      .map((f) => `live/${f}`), ...fs.readdirSync(at('./'))
+      .filter((f) => /^(web|floor|stage|preview|ui-|rival|leaders|horizonx)/
+        .test(f))].filter((f) => f.endsWith('.mjs')
+      && !f.endsWith('.test.mjs'));
+    const bad = scripts.filter((f) => /rmSync\(out\b/
+      .test(fs.readFileSync(at(`./${f}`), 'utf8')));
+    assert.deepEqual(bad, []);
+  });
 
 test('the stage proof ends by itself', { timeout: 200_000 }, () => {
   const r = spawnSync(process.execPath, ['--import', 'tsx',
