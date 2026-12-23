@@ -1282,5 +1282,14 @@
    "tools/visit-shots.test.mjs"
   ],
   "why": "the picture tool is tested; the visitor drops its old watch step"
+ },
+ {
+  "id": "5am",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "why": "the four steps follow the study, which is under way"
  }
 ]

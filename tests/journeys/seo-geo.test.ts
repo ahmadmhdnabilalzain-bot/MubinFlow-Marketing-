@@ -21,6 +21,9 @@ import {
   machinesOf, orderStarter, searchWiring, type Ask,
 } from "../../packages/host-prod/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
+import { clientTold } from "../../packages/worker-service/src/client-told";
+import { queueClientMessage }
+  from "../../packages/worker-service/src/client-messages";
 import { marketingChatKey } from "../../packages/contract/src";
 import { chatAct, noChatReviewer }
   from "../../apps/web/src/server/chat-run";
@@ -29,6 +32,7 @@ import { startSearchFromChat }
 import { stripePay } from "../../packages/pay-stripe/src";
 import { LANGS, signedPaid, Trail, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+import { sendMail } from "./mail";
 
 const approvals = JSON.parse(readFileSync(new URL(
   "../../org/approvals.json", import.meta.url), "utf8"));
@@ -195,14 +199,42 @@ describe("seo-geo client steps (SEO-10 to SEO-13)", () => {
       expect(said.map((m) => m.kind)).toEqual(["preview"]);
       expect(said[0]!.link).toContain("/client/messages?piece=");
     });
+  /** The order of a signed-up client, its mail queued in the product's
+   * outbox and sent by the runner's own steps; silence reads the send. */
+  const mailed = async (said: Said[], zips: string[]) => {
+    const w = await world();
+    const up = await signUp(w, "search-optimisation");
+    const records = pgRecords(w.db, w.h.time.iso);
+    const base = portsOf(said, zips);
+    const host = { ports: w.h.ports };
+    const ports: SearchPorts = { ...base,
+      tell: async (o, key, kind, line, when, link) => {
+        await base.tell!(o, key, kind, line, when, link);
+        await queueClientMessage({ host, records } as never, {
+          client: o.client, key, kind, at: when, ...line,
+          ...(link ? { link } : {}) });
+      },
+      heard: (o, key, shownAt, now) => clientTold(host.ports as never,
+        records, o.client, { base: key, keys: [key], shownAt, now }) };
+    const go = async (h: number, run: () => Promise<unknown>) => {
+      w.clock.set(Date.parse(at(h)));
+      await run();
+      await sendMail(w);
+    };
+    return { client: up.client, ports, go };
+  };
   it("SEO-11: one reminder at 24 h, approval by silence after 48 h",
     async () => {
       const said: Said[] = [];
       const zips: string[] = [];
-      const o = await start(said, zips);
-      await watchSilence(o, portsOf(said), at(25));
-      expect(said.map((m) => m.kind)).toEqual(["preview", "reminder"]);
-      await tick(o, portsOf(said, zips), at(49), rules);
+      const m = await mailed(said, zips);
+      const o = newOrder("S-2", m.client, "https://client.example/", false);
+      for (const [s, p] of [["brief"], ["readback", "yes"],
+        ["payment", "evt"]] as const) clientStep(o, s, p);
+      await m.go(0, () => tick(o, m.ports, T0, rules));
+      await m.go(25, () => watchSilence(o, m.ports, at(25)));
+      expect(said.map((x) => x.kind)).toEqual(["preview", "reminder"]);
+      await m.go(49, () => tick(o, m.ports, at(49), rules));
       expect(o.approvedBy).toBe("silence");
       expect(zips).toEqual(["search-pack.zip"]);
     });
