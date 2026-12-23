@@ -45,9 +45,12 @@ const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
 /** The picker call (LIB-11): the concept's family and mood ask every
  * registered catalogue (a kind joins by registering, not by an edit
  * here); the lines go into the maker's input as data, never a layout. */
-export async function pickLines(concept) {
+export async function pickLines(concept, order = {}) {
   const pick = await loadPicker();
-  const r = pick.pickForConcept(concept);
+  const trade = [order.sector, order.sectorWords].flat()
+    .filter((x) => typeof x === 'string').join(' ');
+  const r = pick.pickForConcept(concept, { trade: trade || undefined,
+    seed: order.orderId ?? order.client });
   return { ok: r.ok, message: r.message, text: pick.picksText(r) };
 }
 
@@ -84,7 +87,7 @@ function pictureMaker(step, deps) {
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: `${step}: the order holds no filed concept` };
-    const el = await pickLines(c);
+    const el = await pickLines(c, ctx.order);
     if (!el.ok) return { ok: false, code: 'failed',
       message: `${step}: ${el.message}` };
     const task = `Write the image prompt for ${BRIEF[step]}.\n\n`

@@ -25,6 +25,7 @@ import { fillFaults } from './web-fill.mjs';
 import { NOTES } from './web-notes.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { withoutUnfiled } from './web-claims.mjs';
+import { bakeDesign } from './web-design.mjs';
 
 export const RUNTIME = 'mf-runtime.js';
 /** Gzip bytes: the blocks' own declared budgets summed, and the whole
@@ -189,8 +190,13 @@ async function place(html, mounts, rows, ctx) {
   for (let i = mounts.length - 1; i >= 0; i -= 1) {
     const { d } = rows[i];
     const m = mounts[i];
-    const props = inPageLang(rows[i].props, d, m, html);
+    let props = inPageLang(rows[i].props, d, m, html);
     entries.add(d.id);
+    if (d.id === 'shader-extra' && props.design) {
+      const made = await bakeDesign(props, m.propsText);
+      if (made.faults) faults.push(...made.faults);
+      else props = made.props;
+    }
     if (d.id === 'particle-form') {
       try { shapes[i] = await shapeOf(props, ctx.shape); } catch (e) {
         faults.push(`${d.id}: the word or path cannot be shaped: ${e.message}`);

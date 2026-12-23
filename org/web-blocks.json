@@ -4567,7 +4567,9 @@
       "mount": "extraMountShader",
       "what": [
         "Full-frame WebGL2 shaders: metaballs, colour panels, dot",
-        "orbits, a pulsing border and faceted smoke."
+        "orbits, a pulsing border and faceted smoke; or, with",
+        "design, any design of the library's editor (ids from the",
+        "picker)."
       ],
       "props": {
         "type": "object",
@@ -4616,6 +4618,26 @@
             "type": "string",
             "default": "#7d8cff",
             "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "design": {
+            "type": "string",
+            "default": "",
+            "pattern": "^[a-z0-9-]*$"
+          },
+          "textSide": {
+            "type": "string",
+            "default": "auto",
+            "enum": [
+              "auto",
+              "left",
+              "right"
+            ]
+          },
+          "calm": {
+            "type": "number",
+            "default": 0.7,
+            "minimum": 0,
+            "maximum": 1
           }
         },
         "additionalProperties": false

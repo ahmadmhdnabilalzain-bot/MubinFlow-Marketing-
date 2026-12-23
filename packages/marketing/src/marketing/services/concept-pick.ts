@@ -6,7 +6,12 @@
 // `elementFamily`); the mood is the concept's `elementMood`. It hands a
 // maker elements to design with, never a layout, a page or a download.
 export type PickQuery = { family?: string | undefined;
-  mood?: string | undefined };
+  mood?: string | undefined } & PickFacts;
+/** What a ranking source may weigh beyond family and mood: the order's
+ * trade and number, and what the concept wishes. */
+export type PickFacts = { trade?: string | undefined;
+  seed?: string | undefined; tone?: string | undefined;
+  side?: string | undefined; motion?: string | undefined };
 export type PickEntry = { id: string; family: string; name: string;
   summary: string; mood: string[] };
 
@@ -46,7 +51,8 @@ export const askOf = (concept: unknown): ConceptAsk => {
 };
 
 export type PickResult =
-  | { ok: true; ask: ConceptAsk; picks: Record<string, PickEntry[]> }
+  | { ok: true; ask: ConceptAsk; picks: Record<string, PickEntry[]>;
+      page: number }
   | { ok: false; message: string };
 
 const known = (get: (s: CatalogueSource) => string[],
@@ -73,7 +79,9 @@ export function askGuide(): string {
     + ` and \`elementMood\` (one of ${v.moods.join(", ")}), chosen from `
     + "its brief, in lower case."
     + (extra.length === 0 ? "" : ` Where the order places a style system `
-      + `or a shader, it also names ${extra.join(" and ")}.`);
+      + `or a shader, it also names ${extra.join(" and ")}. It may add `
+      + "`lookTone` (light or dark), `lookMotion` (still or moving), "
+      + "`lookTrade` (words) and `libraryPage` for the next entries.");
 }
 
 /** Faults of a concept's fields, in words. `need`: the fields that must
@@ -102,7 +110,8 @@ export function askProblems(concept: unknown, at: string,
 /** Elements by family and mood for a concept, from every catalogue. An
  * unknown family or mood is refused in words, never guessed. A source
  * with its own field is asked only when the concept names that field. */
-export function pickForConcept(concept: unknown): PickResult {
+export function pickForConcept(concept: unknown,
+  facts: PickFacts = {}): PickResult {
   const ask = askOf(concept);
   if (SOURCES.size === 0) return { ok: false, message:
     "no element catalogue is registered, so nothing can be picked" };
@@ -115,25 +124,59 @@ export function pickForConcept(concept: unknown): PickResult {
   if (ask.mood && !v.moods.includes(ask.mood)) return { ok: false,
     message: `the concept asks for the mood "${ask.mood}", which no `
       + `catalogue holds; the moods are: ${v.moods.join(", ")}` };
+  const wish = wishes(concept, facts);
   const picks: Record<string, PickEntry[]> = {};
   for (const s of SOURCES.values()) {
     const f = fieldOf(s);
     if (f !== ELEMENT && !ask.by[f]) continue;
-    const hit = s.pick({ family: ask.by[f], mood: ask.mood });
+    const hit = s.pick({ family: ask.by[f], mood: ask.mood, ...wish });
     if (hit.length > 0) picks[s.kind] = hit;
   }
-  return { ok: true, ask, picks };
+  const asked = (concept as { libraryPage?: unknown } | null)?.libraryPage;
+  const page = Math.max(1, Math.floor(Number(asked)) || 1);
+  return { ok: true, ask, picks, page };
+}
+
+const word = (v: unknown) => (typeof v === "string" && v.trim()
+  ? v.trim().toLowerCase() : undefined);
+
+/** The order's facts and the concept's `look...` wishes, merged. */
+function wishes(concept: unknown, facts: PickFacts): PickFacts {
+  const c = (concept ?? {}) as Record<string, unknown>;
+  const trade = [facts.trade, word(c["lookTrade"])].filter(Boolean)
+    .join(" ");
+  const all: PickFacts = { seed: facts.seed, trade: trade || undefined,
+    tone: word(c["lookTone"]), side: word(c["lookSide"]),
+    motion: word(c["lookMotion"]) };
+  return Object.fromEntries(Object.entries(all)
+    .filter(([, v]) => v !== undefined));
 }
 
 const MAX_LINES = 6;
 
+/** One kind's page of lines; what is not shown is counted in words. */
+function pageLines(kind: string, list: PickEntry[],
+  page: number): string[] {
+  const from = (page - 1) * MAX_LINES;
+  const shown = list.slice(from, from + MAX_LINES);
+  const lines = shown.map((e) => `- ${kind}/${e.id} (${e.family}): `
+    + `${e.name}: ${e.summary}`);
+  if (list.length <= MAX_LINES) return lines;
+  const to = from + shown.length;
+  const range = shown.length ? `${from + 1} to ${to} shown`
+    : `none on page ${page}`;
+  const next = to < list.length
+    ? `; name libraryPage ${page + 1} for the next` : "";
+  return [...lines,
+    `(${list.length} ${kind} entries match; ${range}${next}.)`];
+}
+
 /** The picks as the lines a maker is given (names and summaries only),
- * the first few of each kind. */
+ * a page of each kind. */
 export function picksText(r: PickResult): string {
   if (!r.ok) return `[no elements picked: ${r.message}]`;
   const lines = Object.entries(r.picks).flatMap(([kind, list]) =>
-    list.slice(0, MAX_LINES).map((e) => `- ${kind}/${e.id} (${e.family}): `
-      + `${e.name}: ${e.summary}`));
+    pageLines(kind, list, r.page));
   return lines.length > 0 ? lines.join("\n")
     : "[no catalogue element matches this family and mood]";
 }

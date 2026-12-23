@@ -329,6 +329,9 @@ takes. A value outside a list is refused.
 - maxDpr:number=1.5
 - colour1:string="#2b3fff"
 - colour2:string="#7d8cff"
+- design:string=""
+- textSide:auto|left|right="auto"
+- calm:number=0.7
 
 ## shader-fabric
 

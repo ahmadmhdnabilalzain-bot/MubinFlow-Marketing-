@@ -386,7 +386,8 @@ and drawn as a 12 second seamless loop baked into an H.264 MP4 the page plays;
 its GLSL source is kept in the build. props: brief:string="Warm light moving
 across desert dunes at dusk", colours:array=[]. Budget: 82.5 KB gzip. RTL: yes.
 - shader-extra: Full-frame WebGL2 shaders: metaballs, colour panels, dot orbits,
-a pulsing border and faceted smoke. props: <7 props in
+a pulsing border and faceted smoke; or, with design, any design of the library's
+editor (ids from the picker). props: <10 props in
 skills/web-blocks/enums.md#shader-extra>. Budget: 36.5 KB gzip. RTL: yes.
 - shader-fabric: A full-frame WebGL2 fabric shader. props: <8 props in
 skills/web-blocks/enums.md#shader-fabric>. Budget: 31.0 KB gzip. RTL: yes.

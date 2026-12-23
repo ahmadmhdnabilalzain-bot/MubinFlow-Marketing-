@@ -76,7 +76,8 @@ Props (JSON):
 ## shader-extra
 
 Full-frame WebGL2 shaders: metaballs, colour panels, dot orbits, a
-pulsing border and faceted smoke.
+pulsing border and faceted smoke; or, with design, any design of the
+library's editor (ids from the picker).
 
 **Package:** `@payroll/marketing-shader-extra`, `extraMountShader`
 (mount)
@@ -100,6 +101,12 @@ Props (JSON):
   pixel. values: 1 to 3
 - `colour1` (string, default `#2b3fff`): Second palette colour
 - `colour2` (string, default `#7d8cff`): Third palette colour
+- `design` (string, default ``): A design id from the picker (look.<id>);
+  when set, shader, scale and intensity are not used
+- `textSide` (string, default `auto`): Designs: the calm side for the
+  words; auto follows the page's direction. values: auto, left, right
+- `calm` (number, default `0.7`): Designs: how calm it is kept behind the
+  words. values: 0 to 1
 
 ## shader-fabric
 

@@ -5,6 +5,7 @@ import { marketingShaderLookSettings, marketingShaderLooks }
   from "@src/shader-library/src/named-looks";
 import { extraMountShader } from "@src/shader-extra/src/mount";
 import { layer, type Adapter } from "./core";
+import { mountDesign } from "./design";
 
 const make = (mount: any): Adapter => (host, props, env) => {
   const { shader, look, pointer, ...rest } = props;
@@ -24,4 +25,8 @@ const make = (mount: any): Adapter => (host, props, env) => {
   return { dispose: () => { m.dispose?.(); delete (host as any).__mfShader; } };
 };
 export const shaderLib = make(marketingMountShader);
-export const shaderExtra = make(extraMountShader);
+const extra = make(extraMountShader);
+// with `design`, the block draws that design instead (baked by the build)
+export const shaderExtra: Adapter = (host, props, env, shape) =>
+  props.baked ? mountDesign(host, props.baked, env)
+    : extra(host, props, env, shape);

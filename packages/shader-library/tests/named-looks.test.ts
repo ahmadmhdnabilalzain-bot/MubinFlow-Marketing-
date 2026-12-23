@@ -47,11 +47,11 @@ describe("named looks", () => {
 describe("the look catalogue", () => {
   it("lists the 36 looks by family and mood", async () => {
     const m = await import("../src/index");
-    const { ROWS_A } = await import("../src/looks/shader-a");
-    const designs = new Set(ROWS_A.map((r) => `look.${r.id}`));
+    const looks = (await import("../src/looks/looks.json")).default;
+    const designs = new Set(looks.map((r) => `look.${r.id}`));
     const named = m.LOOK_CATALOGUE.filter((e) => !designs.has(e.id));
     expect(named).toHaveLength(36);
-    expect(m.LOOK_CATALOGUE).toHaveLength(36 + ROWS_A.length);
+    expect(m.LOOK_CATALOGUE).toHaveLength(36 + looks.length);
     const own = [...new Set(named.map((e) => e.family))].sort();
     expect(own).toEqual(["lines", "particles", "ripples", "waves"]);
     expect(m.pickLooks({ family: "waves" })).toHaveLength(9);
