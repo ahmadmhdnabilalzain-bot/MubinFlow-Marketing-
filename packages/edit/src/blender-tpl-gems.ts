@@ -3,7 +3,7 @@
 // refused before a render, and the render itself counts the stones
 // the lens can see by ray and refuses a frame that shows another
 // number.
-import { checkSize, runTemplate, type Common, type Refused,
+import { checkSize, DRAWN, runTemplate, type Common, type Refused,
   type TplRun } from "./blender-tpl-common";
 
 export const BAND_R_M = 0.0095;
@@ -49,6 +49,8 @@ export function gemsJob(p: GemsIn): { ok: true; job: object } | Refused {
       + `${r * 1000} mm do not fit ${arc} degrees without touching: `
       + "widen the arc or make them smaller" });
   }
+  // the band and its stones are built from shapes: no job is made
+  bad.push({ where: "template", message: DRAWN });
   if (bad.length) return { ok: false, refusals: bad };
   return { ok: true, job: { width: p.width, height: p.height,
     fps: p.fps, frames: Math.round(p.seconds * p.fps), out: p.out,

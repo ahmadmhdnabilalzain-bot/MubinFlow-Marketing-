@@ -26,7 +26,7 @@ import { KitRefused } from "./refs";
 import { signageFiles } from "./signage";
 import { socialFiles } from "./social";
 import { coverFiles } from "./covers";
-import { mockupFiles } from "./mockups";
+import { mockupPaths, MOCKUP_REFUSED } from "./mockups";
 import { coverPhotoFiles } from "./cover-photo";
 import type { Image } from "./raster";
 import { groundHex, layers } from "./svg";
@@ -34,7 +34,8 @@ import { type Identity, VARIANTS, type Variant } from "./types";
 import { WEBP_WIDTHS, encodeWebp, webpCheck } from "./webp";
 
 export type Pending = { path: string; reason: string; next: string };
-export type FullKit = Kit & { pending: Pending[] };
+/** `pictureSeat`: scenes the picture seat owes; none is drawn here. */
+export type FullKit = Kit & { pending: Pending[]; pictureSeat: Pending[] };
 
 const text = (path: string, s: string, checks: Check[] = []): Made =>
   ({ path, bytes: Buffer.from(s), checks });
@@ -134,10 +135,13 @@ export async function buildKitFull(raw: unknown,
   const pr = printFiles(id, lks, prof);
   const extra = [...vectorFiles(id, lks), ...jpgFiles(id, lks),
     ...await webpFiles(id, lks), ...web, ...appIconFiles(id),
-    ...socialFiles(id), ...coverFiles(id), ...mockupFiles(id),
+    ...socialFiles(id), ...coverFiles(id),
     ...(opts.photo ? coverPhotoFiles(id, opts.photo) : []),
     ...await vectorPrintFiles(id, lks), ...await signageFiles(id),
     ...pr.files, ...noteFiles(id, lks)];
+  // no scene is drawn: the picture seat photographs the mark on things
+  const pictureSeat = mockupPaths(id.slug).map((path) =>
+    ({ path, ...MOCKUP_REFUSED }));
   const failed = extra.flatMap((f) => f.checks).filter((c) => !c.ok);
   if (failed.length) {
     throw new KitRefused(failed.flatMap((c) => c.detail));
@@ -145,9 +149,10 @@ export async function buildKitFull(raw: unknown,
   const files = [...kit.files, ...extra];
   const checks = [...kit.checks, ...extra.flatMap((f) => f.checks)];
   const manifest = manifestOf(id, files, kit.kitChecks,
-    { pending: pr.pending, matrix: matrixPaths(id.slug,
+    { pending: pr.pending, pictureSeat, matrix: matrixPaths(id.slug,
       lks.map((l) => l.name)) });
-  return { ...kit, files, checks, manifest, pending: pr.pending };
+  return { ...kit, files, checks, manifest, pending: pr.pending,
+    pictureSeat };
 }
 
 function tryProfile(): PrintProfile | null {
