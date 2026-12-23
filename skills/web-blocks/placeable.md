@@ -159,14 +159,22 @@ order) alt=...>: that is its picture. Budget: 6.0 KB gzip. RTL: yes.
 moved by pointer, touch or keys. props: exactly two <img src alt width height>
 of the order, before then after, taken from the same view. Budget: 1.2 KB gzip.
 RTL: yes.
-- compare-table: Comparison table. props: <table> with <caption> <thead>
-<tbody>. Budget: 0.9 KB gzip. RTL: yes.
+- compare-table: Options set against each other row by row; the first column
+stays in view when a phone scrolls the table sideways. Use it when the buyer
+chooses between two or more packages or ways of doing something. props: a
+<table> with a <caption> naming what is compared, a <thead> of the options and
+<tbody> rows that start with <th>; any amount in it must be a filed price;
+compare the client's own options, never a named rival. Budget: 0.9 KB gzip. RTL:
+yes.
 - contact-bar: The call, WhatsApp and directions links in a bar at the foot of a
 phone; in place on wider screens. props: one to three <a> links the client gave:
 tel:, https://wa.me/, mailto: or a map link; short link words; place it once,
 high in the page. Budget: 0.9 KB gzip. RTL: yes.
-- contact-location: Address and contact links. props: <div><address></div><div>
-call or map <a></div>. Budget: 0.9 KB gzip. RTL: yes.
+- contact-location: Where the business is, beside the ways to reach it. Use it
+when visitors come to a shop, clinic or office, or need the address to trust it.
+props: a <div> with a heading and <address> as the client gave it, then a <div>
+of tel:, mailto:, https://wa.me/ or map <a> links; never a made-up address or
+number. Budget: 0.9 KB gzip. RTL: yes.
 - cursor-image: The mount's own pictures follow the pointer as a trail, or one
 picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
@@ -204,8 +212,10 @@ mount's text; keep the text light and short. Budget: 9.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on scroll,
 each with a label and an optional outline. props: <7 props in
 skills/web-blocks/enums.md#explode-product>. Budget: 10.0 KB gzip. RTL: yes.
-- faq: Questions that open. props: 2+ <details><summary>. Budget: 0.9 KB gzip.
-RTL: yes.
+- faq: Questions that open to their answers. Use it for what buyers ask before
+they decide: price basis, time, place, what to bring. props: a heading, then two
+or more <details>, each <summary>the question</summary> and <p>the answer</p>;
+answers only from what the client told us. Budget: 0.9 KB gzip. RTL: yes.
 - feature-story: A long scroll of features, each with its own picture beside its
 words; two to eight features, every picture a file of the order. props:
 reveal:scroll|none="scroll" children are <section data-feature=id> with <div
@@ -230,8 +240,13 @@ Budget: 21.0 KB gzip. RTL: yes.
 - glow-surfaces: A soft spotlight or a glare band that follows the pointer over
 a card; its strength is capped so the text stays legible. props: <5 props in
 skills/web-blocks/enums.md#glow-surfaces>. Budget: 2.5 KB gzip. RTL: yes.
-- hero: Page opening: headline, actions, picture. props: h2, line, <a>s, maybe
-one order <img>. Budget: 0.9 KB gzip. RTL: yes.
+- hero: The opening of a page: the headline, one line of support, the actions,
+and a picture of the order beside them when there is one. Use it once, at the
+very top of the page, to say what the business does and what to do next. props:
+one h1 or h2 (h2 when the page already has its h1), a short line in <p>, one to
+three <a> actions the client gave, and if wanted one <img alt width height> of a
+file of the order; place it first; no claim or figure the client did not give.
+Budget: 0.9 KB gzip. RTL: yes.
 - hls-film: An adaptive muted looping film that pauses off screen and keeps its
 poster as the floor. props: <5 props in skills/web-blocks/enums.md#hls-film>.
 Budget: 3.0 KB gzip. RTL: yes.
@@ -331,10 +346,17 @@ skills/web-blocks/enums.md#portal-scene>. Budget: 4.5 KB gzip. RTL: yes.
 - post-grade: Colour grade, dither, reflections, bloom and depth of field as one
 post chain on a scene. props: <5 props in
 skills/web-blocks/enums.md#post-grade>. Budget: 9.0 KB gzip. RTL: yes.
-- price-table: The client's filed prices as plans. props: filed only: <li
-data-plan><h3>item</h3><p data-price>. Budget: 0.9 KB gzip. RTL: yes.
-- process-steps: Numbered steps. props: <ol><li><h3><p>. Budget: 0.9 KB gzip.
-RTL: yes.
+- price-table: The client's own prices as plans side by side. Use it only when
+the client gave the prices to be shown; with none on file it is refused, so
+leave it off the page. props: only the client's filed prices, word for word: a
+heading, then <ul> of <li data-plan> with <h3>item as filed</h3> and <p
+data-price>price as filed</p>, and if wanted one <a> action; no other amount
+anywhere in it. Budget: 0.9 KB gzip. RTL: yes.
+- process-steps: How the work runs, as numbered steps, side by side when wide.
+Use it when the buyer needs to know what happens after they get in touch. props:
+a heading, then <ol> of two or more <li>, each with a short <h3> and one <p>;
+only steps the business really takes; no promised time the client did not give.
+Budget: 0.9 KB gzip. RTL: yes.
 - scene-events: Binds appear, scroll, hover, mouse move, stages, breakpoints and
 a pointer-scrubbed sequence to a scene's parameters. props:
 specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
@@ -391,8 +413,11 @@ skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
-- site-footer: Footer columns. props: on <footer>: note, <nav>, legal line.
-Budget: 0.8 KB gzip. RTL: yes.
+- site-footer: The foot of the page: a note about the business, its links and
+the legal line, in columns when wide. Use it once, last on the page. props:
+place it on a <footer>, once and last: a <div> with a short note, a <nav> of <a>
+links that exist on the site, and the legal line; a licence number only as the
+client gave it. Budget: 0.8 KB gzip. RTL: yes.
 - site-form: Makes the enquiry <form> inside it work: the runtime adds its
 submission id, open time and consent time. No script on the page. props:
 lang:en|ar="en". Budget: 0.5 KB gzip. RTL: yes.
@@ -419,8 +444,13 @@ an editable SVG. props: effect:guilloche | recursive-grid | mondrian | tracking
 | pixel-stretch="guilloche", options:object={} FALLBACK: the order's own picture
 as <img src="an order file" alt="client words">; the page gets the stylised
 picture. Budget: 64.5 KB gzip. RTL: yes.
-- testimonials: The client's filed quotes. props: filed only:
-<figure><blockquote><figcaption>. Budget: 0.9 KB gzip. RTL: yes.
+- testimonials: What the client's own customers said, as cards with their names.
+Use it only when the client filed testimonials and the person agreed; with none
+on file it is refused, so leave it off the page. props: only the client's filed
+testimonials, word for word: a heading with no figure in it, then one <figure>
+each with <blockquote><p>the words</p></blockquote> and <figcaption><cite>the
+name as filed</cite></figcaption>; nothing else in the mount. Budget: 0.9 KB
+gzip. RTL: yes.
 - text-cycle: The mount's own words settle from scrambled letters into the real
 text, once. props: duration:integer=900, order:start|random="start" the mount's
 own words settle from scrambled letters. Budget: 2.8 KB gzip. RTL: yes.

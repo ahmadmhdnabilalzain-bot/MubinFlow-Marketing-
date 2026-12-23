@@ -269,22 +269,19 @@ test('faq opens by keyboard; the table scrolls on a phone and keeps its '
   await t.context().close();
 });
 
-// the shared runtime's own WebGL probe is already flagged on every block;
-// a new section may add nothing to that
 const bans = async (id) => scanText('mf-runtime.js', fs.readFileSync(
   path.join((await build(id, 'en')).dir, 'mf-runtime.js'), 'utf8'))
   .map((f) => `${f.rule}: ${f.why}`);
 
-test('targets are 44px or more and the runtime adds no page-ban finding',
+test('targets are 44px or more and the runtime passes the page bans',
   { skip }, async () => {
-    const base = await bans('bento-grid');
     for (const id of IDS.slice(6)) {
       const pg = await open(id, 'en', 390);
       const small = await pg.locator('#blk a, #blk summary').evaluateAll(
         (l) => l.filter((e) => e.getBoundingClientRect().height < 44).length);
       assert.equal(small, 0, id);
       await pg.context().close();
-      assert.deepEqual(await bans(id), base, id);
+      assert.deepEqual(await bans(id), [], id);
     }
   });
 
