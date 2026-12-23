@@ -45,6 +45,7 @@ import { claimTextFaults } from './web-claims.mjs';
 import { hasSiteDocs } from './site-build/inputs.mjs';
 import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
+import { inBuild } from './site-build/swap.mjs';
 import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 
@@ -297,8 +298,8 @@ export function buildMaker(deps = {}) {
       id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });
-    const out = path.join(dirOf(ctx.file), 'build');
-    fs.mkdirSync(out, { recursive: true });
+    const final = path.join(dirOf(ctx.file), 'build');
+    return inBuild(final, ctx.order, async (out, keep) => {
     const file = path.join(out, 'index.html');
     const files = takeAssets(out, has.files);
     const full = task + fileNotes(files) + has.note;
@@ -381,12 +382,13 @@ export function buildMaker(deps = {}) {
       return { ok: false, code: 'failed', message: 'website-build: the '
         + `final site is not kept: ${last.join('; ')}` };
     }
-    const doc = await buildDoc(ctx, out, deps);
+    keep();
+    const doc = await buildDoc(ctx, final, deps);
     return { ...(doc ? { doc } : {}),
       records: [{ artifact: 'website-build', role: ROLE,
       kind: 'make', design: c.id, model: said.record.draftModel, round: 1,
       loop: said.record,
-      buildDir: path.relative(path.dirname(ctx.file), out),
+      buildDir: path.relative(path.dirname(ctx.file), final),
       ...(made.spec ? { origin: made.spec.origin } : {}),
       ...(hero ? { hero } : {}),
       layer: layer ? { files: layer.files, pages: layer.pages.length,
@@ -395,12 +397,14 @@ export function buildMaker(deps = {}) {
         b.exports ?? []) } : {}),
       ...(built?.runtime ? { assembled: { blocks: built.blocks,
         runtimeGzip: built.runtime.gzip, hash: built.runtime.hash } } : {}),
-      files: [path.relative(process.cwd(), file)], findings: 0,
+      files: [path.relative(process.cwd(), path.join(final, 'index.html'))],
+      findings: 0,
       points: [], returns: 0, decidedBy: null, done: true,
       started: uae(started), finished: uae(Date.now()),
       costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }],
     cost };
+    });
   };
   // the whole-site build keeps its own seat answers (site-work)
   return (ctx) => paidOnce(ctx.file, 'website-build',

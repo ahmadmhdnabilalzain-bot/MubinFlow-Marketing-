@@ -1,0 +1,109 @@
+// W-WAVE1: what a build owes the customer when something goes wrong: the
+// last good site stays, and a held review stops the spend.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { buildSite } from './lib/site-build/maker.mjs';
+import { asideBuild } from './lib/site-build/swap.mjs';
+import { siteStep } from './lib/site-build/step.mjs';
+import { setup } from './lib/site-build-setup.mjs';
+import { buildMaker } from './lib/website-build-maker.mjs';
+import { openGate } from './lib/pre-make.mjs';
+import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wave1-'));
+const read = (f) => fs.readFileSync(f, 'utf8');
+
+test('a refused rebuild leaves the last good build in place', async () => {
+  const dir = tmp();
+  const out = path.join(dir, 'build');
+  fs.mkdirSync(out);
+  fs.writeFileSync(path.join(out, 'index.html'), 'good');
+  const d = setup(dir);
+  const record = { artifact: 'website-build', buildDir: 'build' };
+  const r = await siteStep({ file: path.join(dir, 'order.json'),
+    order: { ...d.order, records: [record] } }, d.concept,
+  { name: 'MubinFlow', assets: [], harden: false }, { hero: () => null });
+  assert.equal(r.ok, false);
+  assert.equal(read(path.join(out, 'index.html')), 'good');
+  assert.equal(fs.existsSync(`${out}-next`), false);
+});
+
+test('a kept build takes the place whole; a refused one is set aside',
+  () => {
+    const out = path.join(tmp(), 'build');
+    fs.mkdirSync(out);
+    fs.writeFileSync(path.join(out, 'old.html'), 'old');
+    const no = asideBuild(out);
+    fs.writeFileSync(path.join(no.dir, 'index.html'), 'bad');
+    no.refuse();
+    assert.equal(read(path.join(out, 'old.html')), 'old');
+    assert.equal(read(path.join(`${out}-refused`, 'index.html')), 'bad');
+    const yes = asideBuild(out);
+    fs.writeFileSync(path.join(yes.dir, 'index.html'), 'new');
+    yes.keep();
+    assert.equal(read(path.join(out, 'index.html')), 'new');
+    assert.equal(fs.existsSync(path.join(out, 'old.html')), false);
+    for (const left of ['next', 'previous', 'refused']) {
+      assert.equal(fs.existsSync(`${out}-${left}`), false, left);
+    }
+  });
+
+test('a stop between the two renames never loses the good build', () => {
+  const out = path.join(tmp(), 'build');
+  fs.mkdirSync(`${out}-previous`);
+  fs.writeFileSync(path.join(`${out}-previous`, 'index.html'), 'good');
+  asideBuild(out).refuse();
+  assert.equal(read(path.join(out, 'index.html')), 'good');
+});
+
+test('a held design system stops the spend: no page is drafted',
+  async () => {
+    const log = [];
+    const r = await buildSite(setup(tmp(), { held: true, log }));
+    assert.equal(r.held, true);
+    assert.deepEqual(log.map((x) => x.unit), ['system']);
+  });
+
+test('a page held part way stops the pages not yet started', async () => {
+  const log = [];
+  const d = setup(tmp(), { log, heldUnit: (u) => u.startsWith('page-') });
+  const r = await buildSite(d);
+  assert.equal(r.held, true);
+  const pages = log.filter((x) => x.unit.startsWith('page-'));
+  // five pages are planned, four may be in flight at once
+  assert.equal(pages.length, 4, pages.map((x) => x.unit).join());
+});
+
+test('a system held in a repair round stops the build there', async () => {
+  const log = [];
+  const d = setup(tmp(), { log, qa: () => ['a fault every page has'],
+    heldUnit: (u, n) => u === 'system' && n > 1 });
+  const r = await buildSite(d);
+  assert.equal(r.held, true);
+  assert.equal(log.at(-1).unit, 'system');
+  assert.equal(log.filter((x) => x.unit === 'system').length, 2);
+});
+
+test('a refused one-page rebuild keeps the recorded page', async () => {
+  const dir = tmp();
+  const page = path.join(dir, 'build', 'index.html');
+  fs.mkdirSync(path.dirname(page));
+  fs.writeFileSync(page, 'good');
+  const concept = { id: 'c1', centralIdea: 'one idea', palette: ['112233'],
+    layout: ['hero'], heroTreatment: 'glass', lookAndFeel: 'calm' };
+  const order = { records: [{ artifact: 'website-concept',
+    files: ['c.json'] }, { artifact: 'website-build', buildDir: 'build' }],
+  picks: [{ concept: 'c1' }], spend: null };
+  const r = await buildMaker({ live: true, premake: openGate(),
+    jobsRoot: dir, loop: config(false), clip: async () => [],
+    qa: async () => [], read: () => ({ body: {
+      landingConcepts: [concept] } }),
+    ask: stepAsk(async () => ({ text: '<html><h1>a</h1><h1>b</h1>',
+      costUsd: 0 })) })({ order, jobNumber: 'J',
+    file: path.join(dir, 'order.json') });
+  assert.equal(r.ok, false);
+  assert.equal(read(page), 'good');
+});
