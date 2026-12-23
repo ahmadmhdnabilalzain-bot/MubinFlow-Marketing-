@@ -1,6 +1,8 @@
 # Polestar
 
-- Link: https://www.polestar.com/us/
+- Link: https://www.polestar.com/global/polestar-design-contest/,
+  https://www.polestar.com/global/concept-cars/ and, second,
+  https://www.polestar.com/us/
 - Kind: an electric car maker: model pages and online configuration
 - Business and audience: buyers of premium electric cars
 - Source: the owner's reference list (rule 5af); no maker given
@@ -10,31 +12,60 @@
   271 s), rec-20261223-153054 (phone, 28 s), rec-20261223-172920 (later
   desktop walk, 285 s), rec-20261223-173413 (tablet, 17 s); stills listed
   in polestar-frames.txt: f- chapters, p- page kinds, m- menu panels, n-
-  phone
+  phone; return visit 20261223 r6: -212213 desktop (contest, concept cars,
+  183 s), -212555 desktop (360 viewer, 94 s), -212851 phone menu (40 s)
 - Sector: automotive and mobility
 
 ## 1. Page list
 
+The owner listed this site for its design contest and concept cars, so
+they come first here; the sales site is second.
+
 | Page | What it is for |
 |---|---|
+| Design contest | 2024 podium, a film, how to enter the community, |
+| | past contests (2022-23, 2021, 2020) as "+" rows |
+| Concept cars | three concept cars as full-width stills, two articles |
 | Home | the offer and the ways in |
 | Model: Polestar 3, 4 coupe, 5 | film, renders, figures, offer |
 | Configure (4 coupe) | motor, colour, wheels, interior, packs, price |
 | Test drive | four numbered steps |
 | Offers, available cars | stock and finance |
-| About | statement, neon wordmark film, "purpose" columns,
-  milestones by year, a flat world map |
+| About | statement, neon wordmark film, "purpose" columns, |
+| | milestones by year, a flat world map |
 | Charging | two flat orange tiles, ruled questions, articles |
 | Legal | a grey panel of ethics, privacy, cookies, terms |
 | Not found | a car over a huge "404" |
 
-Footer and menu also list Polestar 1 and 2 pages, pre-owned, locations,
-ownership, support, news, careers, design contest, login and fleet; not
-opened on these recordings.
+No page seen shows a live 3D scene: the concept cars and Polestar 3 pages
+load no model or texture file. Broken on the visit day: the contest page's
+own footer link "Concept cars" lands on "Page not found" (the working
+address is /global/concept-cars/); the old about.polestar.com contest
+address redirects to the global home; guessed per-car addresses give 404.
+
+**Design contest, top to bottom.** A consent box (three switches, Save
+Choices, Reject All, Accept All) fades in over about 0.3 s and dims the
+page, and out in about 0.4 s. A grey placeholder, then the title "Polestar
+Design Contest" with "The 2024 podium / See the winners"; a wide film of
+hands over car sketches; "For designers, by designers" in two columns; a
+tilted wall of social posts; "Polestar Design Community" with a button to
+Instagram; "The 2024 contest" with a film of a toy-car package on black;
+"Previous contests" rows with "+" that turns to "x" under the pointer;
+a gold line arrow beside a grey contact box; the footer.
+
+**Concept cars.** Heading row "Concept cars" with one sentence at right,
+then three blocks, each a still about nine tenths of the view, name, two
+lines and a button at left, car at right: Formula 2030 (pale blue car in a
+peach studio with floor reflection), Precept (silver, rear three-quarter on
+a white floor, red light bar), Roadster (blue open car side on before a
+dark wall). Then two cards ("The importance of concept cars", a sketch;
+"Polestar 0 project"), a short paragraph and the footer. Scroll is one to
+one; left idle for about 45 s the pictures never move.
 
 ## 2. Arrival
 
-No loader. A white header and the offer words by 1.0 s on the recording,
+On the sales home: no loader. A white header and the offer words by
+1.0 s on the recording,
 the film of a black car on pale grey by 1.5 to 2 s, a consent dialog at
 1.1 to 3 s that dims the page to half. Its choices differed between the
 two visits (two or three switches, a reject or "do not sell" button, an
@@ -92,8 +123,15 @@ a model page took about 40 s.
 
 ## 4. Models and scenes
 
-No live 3D was seen. Cars are filmed or are studio renders; a swatch or
-box swaps the render. A "360" button is offered and was not turned.
+No live 3D on any page seen: the request logs of the concept cars and
+Polestar 3 pages hold no model or texture. Cars are films or studio
+renders, and a swatch swaps the render. The "360" button on the Polestar 3
+page blanks the stage for about 0.2 s, fades in the car on a slab by the
+sea, dims it for about 2 s under arrows and "Drag to rotate", then lets a
+round "< >" handle turn it: side to rear three-quarter in about 0.5 s. A
+swatch inside it (Snow to Midnight) blanks the stage about 0.6 s, shows a
+side view, then returns to the dragged angle. The turn is a set of
+rendered pictures.
 
 ## 5. Materials, light, effects
 
@@ -112,8 +150,9 @@ red only in lamps. No theme switch.
 
 ## 7. Type
 
-One grotesque, regular weight, tight (Polestar Unica per the earlier
-study, not verified). Measured on a 1280 x 720 view: action rows'
+One grotesque, regular weight, tight (the maker's own face; the
+family name was not read from the page's files). Measured on a
+1280 x 720 view: action rows'
 capitals about 6 percent of screen height, "Charging" about 7, hero
 headline about 3, body about 1.5, footnotes about 0.9 (hard to read).
 Left aligned throughout.
@@ -134,9 +173,15 @@ drops over about the top half (about 0.4 s), with up to three link
 columns and, for a model, its side render; moving to another word
 cross-fades words and car (0.2 to 0.3 s). Leaving, it fades and lifts
 in about 0.3 s. The other header words go pale.
+Phone: the menu button slides a full white sheet in from the right in
+about 0.4 s while the page dims; an "x" top right; large rows with
+chevrons in the lower half (Polestar 2, 3, 4; Pre-owned, Shopping tools,
+Ownership, More; location and account icons). A tapped row goes pale blue,
+the others grey, and a second sheet slides in (title, Discover, Test
+drive, Offers, shop cars, Configure, a back arrow low left).
 Model pages add a tab strip (name, Performance, Interior, Infotainment,
 Safety, Tech specs; an underline on the open one) with "Test drive" and
-"Buy". Phone and tablet: mark and a menu button (not opened).
+"Buy". Tablet: mark and a menu button.
 
 ## 10. Page changes
 
@@ -153,7 +198,9 @@ a silver car over a huge grey "404" and a black "Return Home".
 | Header word | plain | bold look, others pale | 0.2 s |
 | Test drive card | grey tile | hand, warmer tint | at once |
 | Chosen card | | orange border | about 1 s |
-| Footer link | plain | underline draws | not timed |
+| Footer link | plain | underline, grey on press | within 0.1 s |
+| 360 / Gallery | white pair | grey cursor dot, chosen one greys | at once |
+| Past contest row | "+" | turns to "x", underline | within 0.1 s |
 | Pause | ring that fills | hand | stops film |
 
 System cursor; a round question button low right.
@@ -169,7 +216,13 @@ about 2 s after a model is chosen), date, contact details; FAQ rows.
 
 ## 13. Pictures and film
 
-Cars on volcanic coast and mountain roads at dawn and dusk, extreme
+Concept cars are stills. The Polestar 3 page loops wheel, sunset and
+road films with a pause ring; its roof view is scrubbed by scroll, leader
+lines and captions fading in and out until the roof turns clear over the
+seats; lower, a dash render and two cabin films about 2.4 s each swap.
+The global home film: Polestar 4 SUV from behind on water, a white car
+blurring past on a runway, then side on over still water, about 10 s a
+round. Cars on volcanic coast and mountain roads at dawn and dusk, extreme
 close-ups of lamps and wheels, renders on plain grounds, cabin details,
 an overhead car park in hard sun.
 
@@ -208,17 +261,21 @@ columns. Nothing parallaxes; scroll is one to one.
 
 ## 18. Speed
 
-Earlier lane, in our container: first paint 0.4 to 0.7 s, load 0.9 to
-2 s; first load 2.2 MB desktop, 6.9 MB phone. Frames a second on the
-card were not measured.
+On the card (RTX 4090, page drawn 2560 x 1440): concept cars 61 frames a
+second, first picture 0.37 s, load 0.44 s, 36 requests, 1.4 MB desktop and
+1.5 MB phone. Polestar 3: 60 frames a second, load 0.94 s, 6.8 MB desktop
+(5.7 MB of it pictures) and 2.9 MB phone. An earlier lane in a container:
+home first paint 0.4 to 0.7 s, load 0.9 to 2 s, 2.2 MB desktop and 6.9 MB
+phone.
 
 ## 19. The owner's words
 
-- "Concept EVs in minimalist studio-lit WebGL environments": on the
-  sales site, studio-lit cars are film and renders; no live 3D was seen.
-  The Polestar 5 page and the Precept mention are the nearest.
-- "Interactive material and aerodynamic airflow shaders": not seen on
-  the sales site. The contest and concept pages were not visited.
+- "Concept EVs in minimalist studio-lit WebGL environments": the concept
+  cars are studio-lit, on plain grounds, as still pictures. No page seen
+  shows a live 3D scene.
+- "Interactive material and aerodynamic airflow shaders": none on the
+  pages opened. Material choice is a swatch that swaps renders; the aero
+  points are captions on a scrubbed roof view.
 
 ## 20. Why it feels expensive
 
@@ -245,24 +302,27 @@ menu panel, text rows that roll on hover, a pause control on film.
 
 ## Second look
 
-2026-12-23, by a later worker who opened every sheet of the walks:
-desktop 65 of 65 sheets, phone 11 of 11 sheets, tablet 7 of 7 sheets.
+2026-12-23, by a later worker who opened every sheet of the walks and of
+the return recordings: desktop 114 of 114 sheets, phone 22 of 22 sheets,
+tablet 7 of 7 sheets.
 
 Corrected: the hero loop's shot lengths; the menu timings; the About,
 charging, legal and not-found pages; the phone and tablet, which were
-given in outline; the retailer map on the test drive page. The later
-desktop walk was filmed with the consent dialog open until 188 s.
+given in outline; the retailer map on the test drive page. Added on the
+return visit: the design contest and concept cars, the 360 viewer, the
+phone menu, frames a second. The later desktop walk was filmed with the
+consent dialog open until 188 s.
 
 ## Where this stands
 
-Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 65 of 65
-sheets, phone 11 of 11 sheets, tablet 7 of 7 sheets. `studied` stays
-null.
+The return visit is done. `studied` stays null for the lead to set.
 
-Open: the return visit. The owner listed this site for its design
-contest and concept cars: film
-polestar.com/global/polestar-design-contest/ (with its years),
-about.polestar.com/polestar-design-contest/ and the concept cars'
-pages, put them first in the study and the sales site second; if no
-page shows a live 3D scene, say so plainly. Also the 360 button, the
-phone menu and frames a second.
+Unseen:
+
+- The 2024 winners page and the contents of the past-contest rows: the
+  rows and the "See the winners" link were not opened on the recordings.
+- Each concept car's own page behind "Discover": not opened.
+- Sound: the recordings draw none and no switch was on any page opened.
+- Sending any form (test drive, order, subscribe): nothing was sent.
+- Polestar 1 and 2, pre-owned, ownership and careers pages: listed in the
+  footer and menu, outside the owner's subject.
