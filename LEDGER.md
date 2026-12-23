@@ -4750,3 +4750,8 @@ The owner's words are in
   proven by a replay of the recorded steps; our own site's words and
   design are judged again by those guides, what fails is made again, and
   only then is he told that the site is ready.
+- **4zy** (2026-12-23) Owner, asked whether to make the repository
+  private: "Its ok leave it public". Rule: 4af stands and the question
+  is closed; no lead asks it again. What keeps it safe is the check:
+  no client names, figures, secrets or personal contact details in the
+  current files.

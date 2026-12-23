@@ -84,4 +84,18 @@ describe("the ads order form", () => {
     expect(out).toMatch(/<option value="sales" selected/);
     expect(out).toMatch(/<option value="grow" selected/);
   });
+
+  it("never gives a long address back cut", async () => {
+    const { saveAdsForm } = await import("../src/app/start/ads/actions");
+    const long = `https://bakery.example/enquire?tag=${"a".repeat(900)}`;
+    const back = async (o: Record<string, string>) => new URL((await went(
+      saveAdsForm(form({ order: "o1", budget: "lots", ...o }))))!,
+    "http://x").searchParams;
+    expect((await back({ "lead-link": long })).get("lead-link")).toBe(long);
+    // too much for an address: the box is empty, which is seen
+    const over = await back({ "lead-link": long + "b".repeat(9000),
+      "app-id": "700" });
+    expect(over.has("lead-link")).toBe(false);
+    expect(over.get("app-id")).toBe("700");
+  });
 });

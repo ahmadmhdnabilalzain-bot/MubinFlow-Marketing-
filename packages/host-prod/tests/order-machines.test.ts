@@ -372,7 +372,10 @@ describe("a signed paid event reaches each order machine", () => {
         intake?: unknown }>("logo-order-file", `${CLIENT}/${OID}`);
       expect(file?.intake).toEqual({ name: "Demo Bakery",
         sector: "food-drink", feelings: "warm, friendly",
-        uses: "Shop sign, boxes", direction: "refined-wordmark" });
+        uses: "Shop sign, boxes", direction: "refined-wordmark",
+        // 4zq: the client's one profile travels with the intake
+        facts: ["brand: warm, friendly", "business: Demo Bakery",
+          "answer: Shop sign, boxes"] });
       await h.close();
     }, 60_000);
   it("logo: with none wired, the host's own machine takes the payment "
