@@ -1262,6 +1262,12 @@
    "period-fixed": [
     "Your current period starts on {start} and runs for {days} days."
    ]
+  },
+  "connection": {
+   "lapsed": [
+    "Your {platform} connection has ended. Please open ",
+    "the app and connect {platform} again."
+   ]
   }
  }
 }
