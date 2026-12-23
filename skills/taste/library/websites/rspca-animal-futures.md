@@ -27,7 +27,7 @@ One page, no reloads; the states are its pages.
 | hotspot panel | the long text and links for Farm, Pet, Wildlife |
 | quiz | one question, two or three answers |
 | heal and reward | the island changes, then new cards |
-| card dashboard | 15 locked cards, five worlds of three |
+| card dashboard | 0 of 15 cards; two locked tiles per world |
 | share | a poster card, copy link, two social buttons |
 | settings | sounds on or off, low graphics |
 
@@ -84,7 +84,9 @@ the right, three hotspot tags pop, the blue hold disc grows. It then
 rests; only the island's small motion goes on.
 
 **Panel** (C 176 to 190). The camera moves in close on the island and a
-white card stands over the right third. Closing moves back.
+white card stands over the right third, with a heading, long text with
+links, arrows to the other two hotspots and its own small hold disc (C
+177 to 189). Closing moves back.
 
 **Heal** (C 219 to 236). After a right answer the text goes, the three
 animals peek in from the lower corners, and the island changes before
@@ -230,7 +232,8 @@ happiness bar rises (7 of 100 at the start on the phone, 9 after a
 heal), and a world's chip counts its completion. Phone: the hold is a
 real hold: the disc widens to the full screen over about 1.5 s of
 holding (P 52.8 to 54.2), then a blue sheet wipes up into the quiz.
-Desktop: the answer card fills as it is held, then "continue" lights.
+Desktop: the answer card tilts and a white disc fills it in about 3 s
+of holding (C 213 to 216), then "continue" lights.
 Drag and keys: not yet tried on a recording.
 
 ## 13. Pictures and film
@@ -338,9 +341,8 @@ and the bubble times.
 
 Sheets seen of made, counted by `tools/sheets-seen.mjs` (which takes
 no sheet opened with more than eight others): main walk desktop 130
-of 130 and phone 21 of 21, ten a second (the two sound pictures not
-opened); return desktop 7 of 14 and tablet 0 of 2, one a second.
-Sheets 8 to 14 and the tablet's two must be opened again. Close-ups:
+of 130 and phone 21 of 21, ten a second, and both sound pictures;
+return desktop 14 of 14 and tablet 2 of 2, one a second. Close-ups:
 only part of them opened.
 
 Corrected: the healing does change one island (the earlier text said no
