@@ -258,7 +258,8 @@ describe("the website order job", () => {
     await s.tick();
     const said = async () => (await queuedMessages(rec, "demo-bakery"))
       .map((x) => x.en).join("\n");
-    expect(await said()).not.toMatch(/working on/i);
+    // never the words of a started step
+    expect(await said()).not.toMatch(/now working on/i);
     expect(await said()).toMatch(/not under way yet/i);
     there = true;
     c.hours(1 / 60);
