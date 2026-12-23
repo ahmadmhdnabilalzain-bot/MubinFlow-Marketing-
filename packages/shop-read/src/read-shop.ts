@@ -96,7 +96,7 @@ export async function readShop(url: string, o: ShopOptions = {}):
   const social: SocialLink[] = uniqueSocial(pages.flatMap((x) =>
     socialOf(x.html, x.url)));
   if (found.capped) notes.push(`the read is partial: a page failed or `
-    + `the cap of ${o.pageLimit ?? MAX_PAGES} pages was reached`);
+    + `the safety cap of ${o.pageLimit ?? MAX_PAGES} pages was reached`);
   const brand = await brandOf(o.brand, [`${origin}/`, ...sample], notes);
   return { url, host: home.hostname,
     readAt: (o.now?.() ?? new Date()).toISOString(), method: found.method,
