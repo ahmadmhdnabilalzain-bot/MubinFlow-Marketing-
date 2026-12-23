@@ -1,10 +1,43 @@
 # Handover
 
-> STOP NOTICE (owner, 21 Dec 17:03Z): every session of the owner's OLD
-> account (lead session_01MHFn2q..., W-OWN-SITE-3, FIX-SUITE-3,
-> W-REPO-SURVEY-2) must stop now: run no paid step, no
-> website-concept, and push nothing more. The new lead
-> (session_01VEtrwk35GCShxK7z6Jiygu) owns every unit.
+> STOP NOTICE (23 Dec 05:00Z): the owner moved accounts again. The lead
+> is session_01MHFn2pK7NxxM1fZCnigm9g, on the integration branch
+> `claude/dazzling-meitner-68qe52`. The former lead
+> (session_01VEtrwk...) and its workers stop: run no paid step and push
+> nothing more; what they pushed by 00:08Z is taken over.
+
+## 23 December, 05:00Z (read this before the rest)
+
+The owner asked for a line by line audit of the whole repository, the
+fixes, and the running work carried on, with as many sessions as
+possible. State:
+- Joined today: w-buyer-fix (with w-profile-2), w-people-fix (with
+  w-social-cover and w-social-film), w-web-green.
+- Audit: brief docs/briefs/w-audit-line.md; one cloud worker a scope, on
+  `claude/w-audit-<scope>`: host, contract, engine, marketing-a, -b, -c,
+  studio, site-runtime, service, connect-a, connect-b, media, sites,
+  visuals, brand, web, infra, tools-site, tools-social, tools-make,
+  tools-core-a, tools-core-b. The account runs 19 at once; the rest
+  start when one ends (send the queued session one message). Reports are
+  the last message of each session, never a pushed file.
+- Carried on: brief docs/briefs/w-continue-23.md, on
+  `claude/w-cont-<unit>`: site (on the lead's machine), suite (cloud).
+- REFUSED by the owner on 23 December, after the p3 script page and the
+  p2 key frames: "Its rejected. For me and the film also rejected". All
+  film work is stopped and the lead's yes to the p2 frames is withdrawn.
+  The carousel is paused until he says which pieces he meant and why.
+- Waiting for the owner: new dates for the older rules whose day passed
+  on 22 December (the ledger-map test is red until then).
+- The owner, 23 December: "Am quite sure the agent is not following the
+  pool standards." TRUE (4zt): no recorded call of order
+  mubinflow-social-1 opened its guide, and on the merged code the ideas,
+  buyer and stranger seats and the film script tool still name no
+  action. Being mended by w-guides-bind (brief of that name; local
+  branch on the lead's machine). No social piece is remade before it is
+  joined and proven live.
+- The pull request check runs on pull request 67, which replaces 66. It
+  had not run since 20 December; why is not known yet (audit: infra).
+- Staging still deploys the former branch.
 
 ## START HERE (the lead on any account of the owner)
 
@@ -16,7 +49,7 @@ repository. Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/briefs/lead-notes.md: commands, open points, ideas, what each
    unit owes, questions already answered (never ask those again).
-3. LEDGER.md, newest entries first (latest: 4yx to 4zr).
+3. LEDGER.md, newest entries first (latest: 4yx to 4zt).
 4. The chat, word for word (addresses, keys and ids removed), newest
    first: docs/history/chat-2026-12-22.md, chat-2026-12-21-evening.md,
    chat-2026-12-20-21.md. The newest is refreshed at every handover
