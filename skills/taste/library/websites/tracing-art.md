@@ -9,67 +9,82 @@
   by Resn (credited on the page)
 - Sector: gaming, sport and entertainment (the owner files it here)
 - Seen: 2026-12-23, live, on an RTX 4090; desktop recorded at 2560 x 1440
-  at 60 frames a second, phone 390 x 844
+  at 60 frames a second, tablet 768 x 1024, phone 390 x 844
 - Store: kept tracing-art. Main walk rec-098-desktop (325 s), phone
-  rec-113 and rec-016-phone. Times are on the desktop walk.
+  rec-113 and rec-016-phone, return visit 030-desktop (153 s) and
+  036-tablet (58 s). Times are on rec-098 unless another is named.
 
 ## 1. Page list
 
 One long page: opening; the journey of one still life; "the World of the
 GPI" (artists as collectors, three pairs or families); the index as a map;
-closing line and credits. An "about" panel. Links go out to museum records,
-licences and the Provenance Index. No other pages of its own. The address
-/tracingart/no-such-page answers 403; its page was not filmed.
+closing line, resources and credits. An "about" panel. Links go out to
+museum records, licences and the Provenance Index. No other pages of its
+own. A wrong address (030, 2:20) shows the file store's raw XML "access
+denied" page: no design, no way back.
 
 ## 2. Arrival
 
-- 0 to about 4 s (to 5 s on the recording): white with the small "Getty"
-  wordmark in the centre.
-- The wordmark slides to the top and "Tracing ~ Art" appears, a ribbon of
-  about a hundred tiny artworks waving between the two words (0.4 s).
-- About 1.6 s of waving, then the words fade and the ribbon bursts into a
-  cloud that spreads across the screen (1.2 s).
-- The first sentence and a "Scroll down" pill fade in (0.4 s).
-One can read about 3.6 s after the title appears, 9 s on the recording.
+- 1.5 to 5.4 s: white with the small "Getty" wordmark in the centre.
+- 5.5 to 6.0 s: the wordmark rises to the top; "Tracing" and "Art" fade in
+  with a ribbon of tiny artworks unrolling between them.
+- 6.0 to 7.4 s: the ribbon waves like cloth.
+- 7.4 to 8.6 s: the words fade and the ribbon bursts into a cloud of
+  pictures and objects that spreads past the edges.
+- 8.7 to 9.8 s: a small line ("Millions of resources, spanning five
+  centuries"), the headline and a "Scroll down" pill fade in.
+- About 11.8 s: a hint pill, "Click on an artwork to learn more".
+One can read about 4 s after the title appears. On the phone the ribbon
+stands upright between the two words and the same steps follow.
 
 ## 3. Shot list
 
 The camera looks straight ahead at layers at different depths; scroll moves
-them at different speeds. Shares are of the recording's scroll time.
+them at different speeds. At rest the free pictures drift slowly and the
+cut-out objects turn. Shares are of the recording's scroll time.
 
-1. Opening sentence (to 0:45). Sentence held; pictures, a statue, carved
-   stones and pale empty cards drift round it, at rest very slowly.
-2. One painting, 1669 to 1940 (0:45 to 2:55, two fifths). The still life
-   is pinned upper centre with its caption; under it one sentence at a time
-   fades in and out; a year line fills left to right (1669, 1700, 1864,
-   1936, 1940). Other works rise past on both sides.
-3. The dive (3:00 to 3:30). The painting grows from a fifth of the width
-   to past the screen in 8 s of scroll; in the dark paint, four sentences
-   stand small at the left, the view sliding down the picture as they
-   change. It pulls back out to white.
-4. Artists (3:32 to 4:45). A two-line title in mixed italic; then three
-   stories, each on its own pale ground: giant names that grow and shrink
-   as the work passes between them; a portrait with its companions that
-   fold in behind it; a horse painting that names its owners around itself,
-   then fills the screen with a sentence in the sky, then shrinks back.
-5. The index (4:55 to 5:07). Thumbnails fly into rings around collectors'
-   names, merge into a disc, a list of museums appears beside it, then the
-   disc dissolves into a field of empty frames.
-6. End (5:08 on). Credits, then a closing sentence whose one word changes
-   by itself about every 2 s (geopolitical, economic, social, cultural,
-   interpersonal), with the wordmark below.
+1. Opening sentence (to 0:45). Headline held; pictures, a statue, a bowl,
+   a lamp, carved stones and pale empty cards round it.
+2. One painting, 1669 to 1944 (0:47 to 3:00, two fifths). The still life
+   rises and pins upper centre with its caption; under it one sentence at a
+   time cross-fades in about 1 s; a year line fills left to right (1669,
+   1700, 1864, 1936, 1940, 1944), the year rolling to the next. Other works
+   and faint objects rise past on both sides.
+3. The dive (3:00 to 3:30). The words fade and the painting grows from a
+   fifth of the width to past the screen in about 8 s of scroll; in the
+   dark paint, sentences stand small at the left and fade up slowly, the
+   view sliding down the picture as they change. At 3:31.4 it shrinks away
+   upward in 0.5 s into a white field.
+4. The World of the GPI (3:32 to 4:36). A title in mixed italic, two plain
+   sentences, then three stories, each on its own pale ground:
+   - Monet and Morisot: each name nine tenths of the width; as the work
+     passes, one name shrinks while the other grows (3:54 to 3:57).
+   - Caravaggio and Cesari, two pictures side by side between the names;
+     then a woman painter whose companion works slide behind the portrait
+     (4:20 to 4:22) and a drawing of the husband slides out beside it.
+   - A horse painting: its owners' names scroll past it left and right
+     (4:27 to 4:29); it then fills the screen in 0.5 s with a sentence in
+     the sky, pans, and shrinks back to a small card (4:34 to 4:36).
+5. The index (4:55 to 5:07). Specks fade in as rings of thumbnails round
+   named collectors; they merge into one disc (5:02); a list of museums
+   opens beside it; two figures are stated in sentences (nearly 40 percent,
+   about 1 percent); the disc moves right and dissolves into empty frames.
+6. End (5:08 on). A closing sentence whose one word changes by itself about
+   every 2 s (geopolitical, economic, social, cultural, interpersonal),
+   resource links, credits and the wordmark.
 
 ## 4. Models and scenes
 
-Flat reproductions and cut-out objects (goblet, statue, lamp, carving)
-placed in depth, with blank pale grey cards as further layers. The index
+Flat reproductions and cut-out objects (goblet, statue, lamp, bowl,
+teapot, carving) placed in depth, with blank pale grey cards as further
+  layers. The index
 is some hundreds of thumbnails moved as particles. No 3D model files.
 
 ## 5. Materials, light, effects
 
 No lighting, shadow or grain. Depth is made by size, speed and pale blank
-cards. Frosted blur behind the pop-up cards and the hint pills. Pictures
-fade by opacity near words.
+cards. Frosted blur behind the pop-up cards, the panel and the hint pills.
+Words and pictures change by opacity.
 
 ## 6. Colour and theme
 
@@ -103,10 +118,11 @@ right.
 
 ## 9. Menu and moving about
 
-The black square opens a rounded grey panel, top right: a heading, one
-paragraph about the index, two links, wordmark; a cross closes it (about
-0.3 s). No page menu, footer links or language switch. The year line and
-gauge show place. Scrolling up reverses.
+The black square opens a rounded grey panel by unrolling from the button in
+about 0.8 s: a heading, one paragraph about the index, two links, wordmark.
+A cross closes it, rolling back in 0.5 s. No page menu, footer links or
+language switch. The year line and the gauge at the right edge show place.
+Scrolling up reverses.
 
 ## 10. Page changes
 
@@ -117,9 +133,10 @@ None; all one page.
 | Control | At rest | Hover or tap | Done |
 |---|---|---|---|
 | Scroll down | grey pill | not seen | story moves |
-| Square button | black, two lines | not seen | panel, lines turn |
+| Square button | black, two lines | hand | panel unrolls |
 | Gauge | three marks | becomes "i" | panel |
-| Artwork | picture | hand; frosted record card | link, close |
+| Artwork | picture | hand; record card | link, close |
+| Stock-book thumb | small page, low right | grows open | ledger |
 | Underlined title | black, underline | not filmed | outward link |
 | Hint pill | "click (tap) an artwork" | none | fades |
 
@@ -127,9 +144,13 @@ System cursor only.
 
 ## 12. Play
 
-Scrolling drives everything. Tapping or clicking a floating work opens a
-frosted card with title, maker, date, credit and licence (seen on the phone
-several times). Nothing is dragged or turned.
+Scrolling drives everything. Clicking a floating work opens a small card,
+bottom right on desktop, with thumbnail, title, maker, date, credit and
+licence. Deep in the painting a thumbnail of a dealer's stock book waits at
+low right: opened, it covers the right two thirds with the ledger page, the
+one sale line lit and the rest dimmed, the source cited under it; a moment
+later the whole page shows undimmed (030, 1:45 to 2:19). Nothing is dragged.
+This is the story's best moment of proof.
 
 ## 13. Pictures and film
 
@@ -153,22 +174,24 @@ sentence.
 It sells a research tool. The index is linked in the story, in the panel
 and at the end of the argument. No price, contact or form.
 
-## 17. Phone
+## 17. Phone and tablet
 
-- The same story in one column; the title ribbon runs top to bottom between
-  the two words; headline smaller, centred; full-width hint pill.
-- The painting stays pinned with sentences under it; record cards open over
-  the picture on tap; the panel covers most of the screen.
-- Flicks move through it. Tablet: could not be seen (no rental credit for
-  another machine on the second visit).
+- Phone: the same story in one column; the title ribbon runs top to bottom;
+  headline smaller, centred, in four lines; full-width hint pill ("Tap on
+  an artwork"). The painting stays pinned upper centre with sentences under
+  it and the year line at the foot; record cards open over the lower half.
+  The about panel unrolls over most of the screen with a frosted ground.
+- Tablet (036, 768 x 1024): the phone layout at larger size, the ribbon
+  still upright, tap wording, the pinned painting about two fifths of the
+  width. No sideways scroll seen.
 
 ## 18. Speed
 
-- Wordmark about 1 s after the address, story ready about 9 s on the
-  recording; most of that wait is designed.
+- Wordmark about 1.5 s after the address, story ready about 10 s on the
+  recording; most of that wait is designed (the ribbon and burst).
 - 6.2 MB desktop, 4.7 MB phone, about 300 requests (3.6 MB data, 1.9 MB
   pictures). No 3D files; one canvas.
-- Frame rate: not measured on this site.
+- 60 frames a second at desktop, tablet and phone sizes (RTX 4090).
 - Page height 81 450 px desktop, 76 382 px phone, about 75 screens.
 
 ## 19. The owner's words
@@ -186,14 +209,19 @@ and at the end of the argument. No price, contact or form.
 3. A dive into real paint at full resolution.
 4. Names set as large as buildings, then small again.
 5. Every picture credited, and each one answers a tap.
+6. The ledger line lit on the page: the claim shown with its own evidence.
 A cheaper version is a timeline with thumbnails. Weak here: about 75
-screens to scroll, long stretches with nothing new, tiny captions.
+screens to scroll, long stretches with nothing new (a 30 s hold on the dark
+  paint), tiny
+captions and a raw error page at a wrong address.
 
 ## 21. For our agents
 
 - To tell a history: pin one item, give one sentence a screen, show a year
   line, and say what is not known.
 - Zoom into the real thing at the moment the words name its details.
+- Show the proof itself (a record, a certificate, a ledger) with the one
+  line that matters lit.
 - Show the whole collection once, as a cloud that sorts itself into groups.
 - Recipe: high-resolution pictures on flat planes at three or four depths,
   scroll mapped to depth with easing; a pinned hero; an image pyramid for

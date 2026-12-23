@@ -6,23 +6,19 @@ measured.
 
 ## What was upgraded (from git)
 
-42 commits touched the pool's map, scope, cards or door in the last day:
-- Block list back under its size cap; pool report current
-- Payments: production takes Stripe or nothing; web dates follow the UAE day
-- Shorter section lines in the maker's block list
-- Eight page sections; testimonials and prices only from the client's file
-- Six section blocks for business sites, on the client's own markup
-- Host joined; invoices in the UAE new year; typed words come back whole
-- Films' people meet the realism judge; map records and debt for the rules
-  closed
-- Rules 4zw and 4zx: the founder and company, and guides on every website step
-- Patched undici, ws and domutils; social set refused, late rules redated
-- Owner: film refused, seats must work from the pool; brief w-guides-bind
-- Adults read on every prompt; the cast is written fields; takes filed
-- Review findings mended, each with a test: guides never in a tool turn or an
-  answer; judges never lean; document steps open guides; seats declare their
-  own; research is async, bounded and remembered; bookkeeping never stops a
-  call
+75 commits touched the pool's map, scope, cards or door in the last day:
+- Merge fix: one sector floors line in the taste pack index
+- Second look: Sea Shepherd checked against its recordings
+- Second look: Rivian checked against its recordings
+- Second look: Messenger checked against its recordings
+- Lightship study at full depth: ready for the second look: lightship
+- Second look: Lando Norris checked against its recordings
+- Second look: BBF method note
+- Messenger study: keep our own limits out of the public file
+- Second look: BBF filed in the pool
+- Gaming, sports and entertainment sector floor, from the five studies
+- Second look: Hubtown corrected from the recordings; revisit still due
+- Sector bar study-f: the climate, sustainability and non-profit guide
 
 Ingest journal: 126 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 

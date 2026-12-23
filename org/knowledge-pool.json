@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2794,
-   "bytes": 14958092
+   "bytes": 14964900
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42704,9 +42704,9 @@
       "landonorris.md": [
        "Lando Norris",
        "3D helmet, three inner pages and a store elsewhere",
-       "aefed6464079309d",
+       "f13d78f6a20851b4",
        "studies",
-       18466
+       19210
       ],
       "lexis-world.md": [
        "Lexi's World",
@@ -42746,9 +42746,9 @@
       "messenger-abeto.md": [
        "Messenger (Abeto)",
        "with other visitors",
-       "9e2fbc42609bf7cc",
+       "c90ee8ac7a0f55ef",
        "studies",
-       11391
+       12296
       ],
       "monet-100.md": [
        "100 Years Without Monet",
@@ -42893,9 +42893,9 @@
       "star-atlas.md": [
        "Star Atlas",
        "a separate scroll flight in 3D (the \"Experien...",
-       "a8e187e49c39d538",
+       "2683001cfa6b3461",
        "studies",
-       10700
+       13963
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
@@ -42907,9 +42907,9 @@
       "tracing-art.md": [
        "Tracing Art",
        "set in depth, ending in a moving map of thousan...",
-       "feb8d6e108469e86",
+       "8dec5435a77230dd",
        "studies",
-       8771
+       10667
       ],
       "umami-land.md": [
        "Umami Land",

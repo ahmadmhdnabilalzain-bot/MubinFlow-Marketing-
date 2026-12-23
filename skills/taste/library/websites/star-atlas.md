@@ -7,11 +7,12 @@
 - Source: the owner's reference list (rule 5af); maker not credited
 - Sector: gaming, sport and entertainment
 - Seen: 2026-12-23, live, on an RTX 4090; desktop recorded at 2560 x 1440
-  at 60 frames a second, phone 390 x 844
+  at 60 frames a second, tablet 768 x 1024, phone 390 x 844
 - Store: kept star-atlas. Main site rec-055-desktop (144 s), Experience
-  rec-074-desktop (287 s, the main walk), inner pages rec-030-desktop,
-  phone rec-070, rec-094, rec-008 and rec-012. Times are on rec-074
-  unless another is named.
+  rec-074-desktop (287 s, first walk), inner pages rec-030-desktop, return
+  visit 015-desktop (473 s, the whole flight) and 025-tablet, phone
+  rec-070, rec-094, rec-008 and rec-012. Times are on rec-074 unless
+  another is named.
 
 ## 1. Page list
 
@@ -19,10 +20,12 @@ Main site: home, game pages (Galia Expanse, game modes, fleet, life in
 Galia, fleet command, holosim, labs), marketplace and play links.
 Experience: the flight, Roadmap (a floating gallery), News and info,
 Support and contact, Team and jobs, legal pages, PDF papers. Visited: both
-homes, the Galia page, Roadmap, News, Support, Team. Not visited: the other
-game pages, legal. Not-found: the main site answers with the storage
-service's raw XML error on a white page; the Experience answers 404 (its
-page was not filmed).
+homes, the Galia page, Roadmap, News, Support, Team, the privacy policy.
+Not visited: the other game pages, the other legal pages. Not-found: the
+main site answers with the storage service's raw XML error on a white page;
+the Experience has its own: "Sorry, something went wrong", one line saying
+the content may have moved, "Error: 404" and one Return home button on the
+off-white ground.
 
 ## 2. Arrival
 
@@ -32,7 +35,7 @@ the middle and has to be closed.
 
 Experience:
 - A flat pale page with the game's grey emblem and a thin loading line,
-  for 3 to 4 s; the sentence, mail field and cookie card come in around it.
+  for 3 to 6 s; the sentence, mail field and cookie card come in around it.
 - Then a white disc with a pink rim inside blue light streaks fills the
   screen, "click . enter" at its centre.
 - After the click: the text and card fade in 0.2 s, the disc holds 2 s,
@@ -42,27 +45,39 @@ About 4 s to the enter prompt, 7 s from click to reading.
 
 ## 3. Shot list
 
-Experience: the camera flies straight forward; scroll drives it, and it
-stops where the hand stops. Six diamond marks down the left show the
-chapter, a light-year counter climbs at bottom left. Shares of the flight
-are estimates from the recording's time.
+Experience: the camera flies straight forward; scroll drives it both ways
+and it stops where the hand stops. The end needs about three minutes of
+steady scrolling in the return visit, pauses included. Five numbered
+chapters, each opening on a small orange kicker, a centred title inside
+slowly turning dotted rings and a circled number; after each come one to
+three scenes of dots with a small block of words low left. The rail at left
+and a light-year counter at bottom left track the way. Times below are on
+015-desktop.
 
-1. Title (1/8). "A world vast beyond imagining" centred inside three
-   dotted rings that turn slowly. Scrolling blurs the words away letter by
-   letter in 2 s.
-2. Depths (1/6). A planet of coloured dots grows from the centre, red rim
-   left, blue right; words rise low and left of centre. The planet's edge
-   then fills the right half and passes.
-3. Technology (1/6). A small ship of dots, then it flies through the
-   camera, breaking into streaks; it holds as a pale blue cloud.
-4. Factions (1/6). Three worlds, one ringed in orange with a label; the
-   big one's rim sweeps past; then three rendered characters stand in a
-   circle with three round "+" marks (3:01 to 3:20).
-5. Home (1/8). A saucer station in yellow, red and blue dots far off grows
-   and passes below.
-6. Conquer (1/6). Planets joined by thin red lines, then empty rings; the
-   planets repeat.
-Between chapters there are up to 10 s of scroll with only rings.
+1. The future of reality, "A world vast beyond imagining" (1:02).
+   Scenes: a planet growing from the centre until only its rim is left
+   (2:23 to 2:28); a ship that breaks into two engine flames, then a long
+   hull flying through the camera (2:29 to 2:31); planets with one ringed
+   in orange and labelled Explore, then three characters (2:32 to 2:37).
+2. Experience space living, "Live and prosper among the stars" (2:38).
+   Scenes: a domed station, yellow over red over blue, from a speck to
+   wider than the screen (2:55 to 3:01); five planets joined by thin red
+   lines (3:03 to 3:07).
+3. A booming space economy (named on the rail). This walk jumped from the
+   rail straight to chapter 4, so its own title card was not seen.
+4. Aboard your starship, "Equip your ship for deep space travel" (3:53).
+   Scenes: a ship maker's long ringed hull (4:13 to 4:21); a figure in a
+   suit for the crew quarters (4:23 to 4:38); one hangar ship, then three,
+   the middle one ringed Explore (4:40 to 4:55).
+5. Your intergalactic future awaits, "Live the freedom of the metaverse"
+   (4:57). Scenes: a character of dots for customisation (5:05 to 5:13); a
+   tower station for the governance vote, small for 16 s, then filling the
+   screen (5:14 to 5:38); a second character, ringed Explore (5:40).
+End (5:48): the last character drifts up and left; centred under it "Your
+interstellar adventure awaits", the one-sentence description, Play now,
+Visit the gallery and a trailer picture with a play mark. It holds with no
+footer below.
+Between scenes there are often 5 to 15 s of scrolling over bare rings.
 
 Main site: one film behind the page, a cut every 1 to 3 s, about 39 s
 long and looping: a face close up, asteroid fight, gunfighters, a wreck
@@ -73,7 +88,8 @@ thumbnails, economy figures, a community banner, footer.
 ## 4. Models and scenes
 
 Experience: point clouds for planets, ship, station and debris (thousands
-of dots, two colours each); dotted rings; three characters as a lit
+of dots, two colours each): planets, ships, stations, a hangar, suited and
+horned figures; dotted rings; three characters as a lit
 cut-out with a soft floor shadow. 19 compressed meshes, a small eye model
 and 3 short videos, about 2.8 MB. Main site: film only, no 3D.
 
@@ -113,20 +129,29 @@ monospace for body, 11 to 14 px, faint over film. Words arrive from blur
 
 Flight: everything on the centre line or low left of centre, one small
 block at a time, very wide margins; logo top left, "Play now" top right,
-progress at left, counter and trailer link at the foot. Main site: a
+the chapter rail at left, counter and trailer link at the foot. Main site: a
 centred card, later moved to low left once the top bar arrives (about 54 s
 on rec-055), then boxed sections numbered 0001, 0002.
 
 ## 9. Menu and moving about
 
-Experience: closed, a three-bar mark left of the logo. Opening, from
-4:42.3: a soft disc rushes from the mark and darkens the screen in 0.5 s;
-five pages appear at different heights like points on orbits between 0.7
-and 1.2 s, papers listed low left, a mail field low right. The mark turns
-into a circled cross. Item hover: not filmed. Main site: a top bar (game,
-experience, news, contact, marketplace) that drops in after some seconds; a
-fixed "early access" strip at the foot. Phone: a burger opens a plain
-dark list.
+Rail: six small marks at left (five numbers and an end diamond). The mark
+of the current chapter is an orange diamond whose line lengthens with
+progress. Pointing at the rail opens the six chapter names beside the
+marks, the pointed one in orange; marks go back to plain on leaving.
+A click on a name jumps there: the fourth chapter's title is up about 1 s
+after the click (3:52 on 015).
+
+Menu: closed, a three-bar mark left of the logo; pointed at, a ring draws
+round it and it turns into a cross. Opening, from 4:42.3: a soft disc rushes
+from the mark and darkens the screen in 0.5 s; five pages (Experience,
+Roadmap, Team, News and info, Support) appear at different heights like
+points on orbits by 1.2 s, papers listed low left, a mail field low right,
+policy links and social marks at the foot. Pointing at a page turns its
+small star orange; nothing else moves. Closing returns to the same place in
+the flight. Main site: a top bar (game, experience, news, contact,
+marketplace) that drops in after some seconds; a fixed "early access" strip
+at the foot. Phone: a burger opens a plain dark list.
 
 ## 10. Page changes
 
@@ -137,22 +162,29 @@ has no page changes; chapters join through empty rings.
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Click . enter | small spaced caps | not seen | flight starts |
-| Play now | white slab, arrows | not filmed | not pressed |
-| Menu mark | three bars | not filmed | circled cross |
-| Trailer link | caps and triangle | blue text mark | not pressed |
-| Character "+" | thin circle | not filmed | not pressed |
+| Click . enter | small spaced caps | follows the pointer, hand | flight |
+| Entry links | small caps | sky darkens round the disc | page |
+| Play now | white slab, arrows | pointed at, not read | not pressed |
+| Menu mark | three bars | ring, becomes cross | menu |
+| Menu page | name and white star | star turns orange | not pressed |
+| Rail mark | number in a diamond | chapter names open | jumps there |
+| Character "+" | thin circle | not read | one stays, ring orange |
+| Trailer link | caps and triangle | pointed at, not read | card |
+| End buttons | slab, and outline | pointed at, not read | not pressed |
 | Main site CTA | cyan outline slab | not filmed | not sent |
 
 System cursor only. Economy figures count up from about a third of their
-value in 2 s when they come into view.
+value in 2 s when they come into view. Pressing a character's "+" (tablet)
+fades the other two, rings the circle twice in orange and writes the
+faction's name and one line under the figure.
 
 ## 12. Play
 
-Scroll drives the flight and back; progress marks show place. Dragging did
-not turn the view. Roadmap: scroll walks past pictures hung at depths; a
-four-item filter at the lower right (not used). A trailer plays in a small
-card.
+Scroll drives the flight and back; scrolling up replays a scene in reverse
+order. The rail gives a map and a count. The three "+" marks choose a
+faction. Dragging did not turn the view. Roadmap: scroll walks past
+pictures hung at depths; a four-item filter at the lower right (not used).
+A trailer plays in a small card.
 
 ## 13. Pictures and film
 
@@ -171,12 +203,16 @@ mark was noted on the first visit and not operated.
 
 Promises in short lines: a world vast beyond imagining; depths of the
 universe; which faction will you join; a universe of opportunities; explore
-and conquer. One title and one sentence a chapter. The main site talks of
+and conquer. A kicker and a title open a chapter; a two-line head and one short
+paragraph caption each scene. The end repeats what the thing is in one
+sentence beside the two actions. The main site talks of
 earning and shows money figures as its own claims.
 
 ## 16. How it sells
 
-Offer: play the game. "Play now" is top right on every Experience screen; a
+Offer: play the game. "Play now" is top right on every Experience screen
+and again at the end of the flight, beside the gallery link and the
+trailer; a
 mail field sits on the entry, in the menu and on the main site's first
 screen and foot strip. Proof on the main site: three traded and earned
 figures, a community banner. No price. Contact: a form asking name,
@@ -184,15 +220,21 @@ address, recipient, subject, message and a terms tick. Nothing sent. Weak:
 a staged test post first in the news, broken article pictures, "0 open
 positions" under a hiring call.
 
-## 17. Phone
+## 17. Phone and tablet
 
-- Experience: loader, enter disc, flight with the six marks and dotted
-  rings kept; counter dropped; the trailer card sits as a strip at the top;
-  a cookie card covers the lower third until accepted.
-- Main site: film behind a sign-up card that fills most of the screen;
-  burger menu with a plain list.
-- 60 frames a second. Tablet: could not be seen (no rental credit for
-  another machine on the second visit).
+- Phone, Experience: the pale loader (about 2 s after the tap away from the
+  film strip), then the blue light disc, "click . enter" about 2 s later;
+  after the tap the disc turns to paper in about 3 s and the title
+  sharpens. The six marks sit at left, three dotted arcs top and bottom, a
+  "scroll" arrow, sound bars and a play mark at the foot; the counter is
+  dropped. The trailer sits as a film strip across the top of the entry.
+  On the first visit a cookie card covered the lower third.
+- Tablet (025): the desktop page re-set for a tall screen: rings wider than
+  the screen, titles centred, scene words low left of centre, the faction
+  question moved above the figures, counter and trailer link kept.
+- Main site, phone: film behind a sign-up card that fills most of the
+  screen; burger menu with a plain list.
+- 60 frames a second on the phone size; the tablet recording is 60 too.
 
 ## 18. Speed
 
@@ -212,11 +254,12 @@ positions" under a hiring call.
 
 ## 20. Why it feels expensive
 
-1. A quiet pale journey against a loud genre.
+1. A quiet pale journey against a loud genre, with a clear end.
 2. One idea (coloured dots) for every body in space.
 3. An entry that is a physical passage: through the light and out on paper.
 4. A counter and chapter marks that make distance felt.
 5. The menu drawn as a small solar system.
+6. The flight ends on the offer itself, so the journey leads somewhere.
 A cheaper version puts stock space pictures behind text. Weak here: long
 empty stretches, faint body text, a sign-up over the first view, and neglect
 on inner pages.
@@ -224,7 +267,8 @@ on inner pages.
 ## 21. For our agents
 
 - A journey can be made from one cheap idea if camera and words are paced.
-- Show place and distance: marks and a count.
+- Show place and distance: marks and a count; let a mark jump there.
+- End a journey on the action, with the offer restated in one sentence.
 - Never open with a form over the offer; never publish test posts or broken
   pictures; give the not-found address a real page.
 - Recipe: point clouds sampled from simple models with a two-colour ramp;
