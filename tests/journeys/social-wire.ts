@@ -105,7 +105,7 @@ export async function studyByStep(w: World, client: string,
 
 const wrote = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
-  caption: { en: "Fresh bread, ready by 8 am.",
+  caption: { en: "Fresh bread, ready for your morning.",
     ar: "خبز طازج كل صباح" },
   // the writer is told to add them (4wm); the order refuses a piece
   // without them

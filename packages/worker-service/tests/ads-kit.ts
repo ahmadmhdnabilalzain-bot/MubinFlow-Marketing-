@@ -8,6 +8,7 @@ import { memoryRecords } from "../src/records";
 import { sending } from "./sender-kit";
 import type { JobEnv } from "../src/jobs";
 import { adsOrderJobs, openAdsOrder } from "../src/ads-order";
+import { adsShownKey } from "../src/ads-preview";
 import type {
   AdsAct, AdsBuilt, AdsConfig, AdsLinked, AdsPlan, AdsPlatform, AdsPorts,
 } from "../src/ads-ports";
@@ -58,7 +59,13 @@ export function rig(o: Opt = {}) {
       periodDays: 30 }) },
     accounts: { linked: async () => { log.push("linked"); return st.linked; },
       connectUrl: async (_c, _o, p) => `https://link.example/${p}` },
-    preview: { show: async (_c, _o, plan) => { st.shows++;
+    preview: { show: async (client, order, plan) => { st.shows++;
+      // as the real port does: the plan's own mail goes with the ads
+      await records.put("client-message",
+        `${client}/${adsShownKey(order, plan.id)}`, { client, kind:
+        "stage", key: adsShownKey(order, plan.id), at: START,
+        en: "Your ads plan is ready.", ar: "خطة إعلاناتك جاهزة.",
+        queued: true });
       return { link: `https://app.example/preview/${plan.id}`,
         creatives: plan.platforms.map((x) => ({ id: `cr-${x.platform}`,
           platform: x.platform,
