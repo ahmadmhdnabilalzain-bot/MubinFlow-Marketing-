@@ -736,28 +736,28 @@
    "bytes": 203416
   },
   "website/taste": {
-   "files": 100,
-   "bytes": 359767
+   "files": 102,
+   "bytes": 363744
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 405170
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238425
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 136780
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238425
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 136780
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
+     "8a758e6f31e1db14",
      "taste",
-     5878
+     6015
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42120,6 +42120,22 @@
        "0569d657a7e948e6",
        "taste",
        2558
+      ]
+     },
+     "sector-bars": {
+      "index.md": [
+       "Sector bars: the least a website must have, by...",
+       "Written from the studies in `../websites/` (rul...",
+       "9ea48f03ab0aef47",
+       "taste",
+       309
+      ],
+      "real-estate-architecture-hospitality.md": [
+       "Sector bar: real estate, architecture and hospi...",
+       "The least a website in this sector must have, t...",
+       "b1a8a9f866bf4230",
+       "taste",
+       3531
       ]
      },
      "social": {

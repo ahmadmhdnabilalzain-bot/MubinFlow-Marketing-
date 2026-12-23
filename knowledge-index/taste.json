@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fe97f29eb2",
+   "hash":"ff38e7f509",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -12,7 +12,7 @@
    [57,2,"Definition of done"],
    [66,2,"Router"],
    [97,2,"Studied library"],
-   [115,2,"Routing from agents"]
+   [117,2,"Routing from agents"]
   ]},
   {"file":
    "ai-tells.md",
@@ -2272,6 +2272,29 @@
    [45,2,"Where the top work goes further"],
    [53,2,"Lessons for our agent"],
    [59,2,"Suits and does not suit"]
+  ]}
+ ]},
+ {"dir":"library/sector-bars","files":[
+  {"file":
+   "index.md",
+   "hash":"8b0c166dfe",
+   "tags":[
+   "sector","guide","answers","bars","copy","estate","floor",
+   "hospitality"
+  ],"sections":[
+   [1,1,"Sector bars: the least a website must have, by sector"]
+  ]},
+  {"file":
+   "real-estate-architecture-hospitality.md",
+   "hash":"866bef7e20",
+   "tags":[
+   "scene","colours","page","facts","first","phone","screen","shows"
+  ],"sections":[
+   [1,1,"Sector bar: real estate, architecture and hospitality"],
+   [9,2,"Points a site must meet"],
+   [39,2,"Principles for a scene (never a scene to copy)"],
+   [52,2,"How it still sells"],
+   [58,2,"Typical weak versions"]
   ]}
  ]},
  {"dir":"library/social","files":[
