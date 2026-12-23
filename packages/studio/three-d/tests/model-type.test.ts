@@ -18,7 +18,7 @@ const model = (text: string, o: object = {}) => ({ kind: "text", text,
   font: /[\u0600-\u06ff]/.test(text) ? ARABIC : LATIN, licence: "OFL-1.1",
   source: "Noto fonts project", size: 10, depth: 3, bevel: 0.2, ...o });
 const shotWith = (m: object, secs = 2): ShotInput => ({ version: 1,
-  name: "type", seed: 3, canvas: { width: 360, height: 270, fps: 12,
+  name: "type", seed: 3, canvas: { width: 360, height: 270, fps: 24,
     seconds: secs },
   objects: [{ id: "t", model: m as never, position: [0, 0, 0],
     material: { baseColor: "#ffffff" }, physics: { mode: "none" } }],
