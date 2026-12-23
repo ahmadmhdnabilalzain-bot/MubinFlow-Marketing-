@@ -293,8 +293,30 @@ First phone recording (32 s, film only) and return (50 s):
   about 1 s.
 - Phone end screen: the flowers quotation alone, centred, with "Museums &
   sources", credit and "Back to the garden" in one row below.
-- Unseen: statements three and four on the phone: no phone walk scrolled
-  the gallery that far.
+- Third visit, phone (010, 259 s; seconds below are the recording's):
+  - Loader: a large pale counter rolls digit by digit beside "100 years
+    without Monet", whose last word runs off the right edge (a fault),
+    over a line drawing of a doorway that fills into the stone door.
+  - Statements three (about 101 to 118) and four (126 to 134) both show
+    on the phone, four set inside the arch. Near the camera the small
+    line under a headline gets hard to read against the painting.
+  - Arch (134 to 139): the painting grows to fill the screen; the header
+    stays on top of it, faint.
+  - At 139.4 a warm bloom opens into a curved, skylit room with a
+    panorama on the wall and a mirror floor; the header underline moves
+    to "Water Lilies". The room holds still; its text (label, two-line
+    headline, short paragraph, in the water) fades in at 147.6.
+  - 181: a large pink lily rises from the bottom edge over the text,
+    floats and turns; 188 to 189 it folds into a bud as the light warms.
+  - 190: the date of death, headline and paragraph set on the dimmed
+    room, one closing line under them; held while the walk rests.
+  - 207: the flowers quotation comes over the room, which dims to black
+    in about 1 s; 210 it scrolls away and the catalogue slides up.
+  - Catalogue: one framed work with its neighbour at the edge, year and
+    facts above, ruler below; a scroll runs the years and the ruler's
+    year label fades in and out above the dot while it rests.
+- Sound picture (010): silent until ENTER (27 s), then continuous; a 2 s
+  gap at 235.
 - Frame rate: 60 a second (from the figures of the first visit).
 - Tablet (1024 x 1366): the gate is the desktop stack with a smaller
   ring. In the gallery the two near frames fall outside the screen, so
@@ -366,6 +388,7 @@ second, at most eight pictures at a time, and counted with
 - Return visit, desktop (001): 106 of 106 sheets.
 - Return visit, tablet (016): 35 of 35 sheets.
 - Return visit, phone (021): 49 of 49 sheets.
+- Third visit, phone gallery (010): 130 of 130 sheets.
 
 Corrected earlier: a fourth statement was missing; an open painting keeps
 moving after the pointer leaves; the phone gallery was walked on the
@@ -384,5 +407,7 @@ closed, and the catalogue gave the same design again.
 Not marked as studied; the lead decides. The return visit tried the sound
 switch, the hovers, scrolling back, the not-found page, a catalogue frame
 and the phone and tablet looks. All its sheets are opened.
+The third visit walked the phone gallery to its end. All its sheets are
+opened.
 
 Unseen: the sound by ear: the brief allows no listening model.
