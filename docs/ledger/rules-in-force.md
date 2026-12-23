@@ -2112,3 +2112,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   agents create these.
 - 5as: "this is not about 480p or 4k. this is about how people are generated in
   a very realistic way also"; "average people wont even know this is AI".
+- 5at: "yea so you need to figure out how to generate realistic stuff. search
+  and find the exact steps"; "pro cinematic videos are never generated with a
+  prompt only.
