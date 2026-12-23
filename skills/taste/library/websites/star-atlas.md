@@ -84,7 +84,13 @@ footer below.
 Between scenes there are often 5 to 15 s of scrolling over bare rings.
 On 074 a scene's words fade in rising from below over about 1.4 s and
 fade out as the next scene loads; the scene itself arrives and leaves as
-dots, a planet shrinking to its rim and then to nothing.
+dots, a planet shrinking to its rim and then to nothing. The faction
+question fades in at the left beside an orange line that fills downward,
+three figures fade up with a floor shadow and three "+" circles, and the
+next chapter title arrives, still blurred, over the fading figures. In
+chapter 2 the station builds from a few flecks in about 3 s as the camera
+closes on it, then passes out of frame; thin lines draw from planet to
+planet as the scroll goes on.
 
 Main site: one film behind the page, a cut every 1 to 3 s, about 39 s
 long and looping: a face close up, asteroid fight, gunfighters, a wreck
@@ -307,5 +313,5 @@ future and direction of Star Atlas".
 ## Where this stands
 
 Second look by W-STUDY-CLOSE (lane r4), in progress. Main site 055: 63 of
-63 sheets seen at own size. Experience 074: 82 of 119 so far. Then the
-phone walk.
+63 sheets seen at own size. Experience 074: 119 of 119. Next the phone
+walk.
