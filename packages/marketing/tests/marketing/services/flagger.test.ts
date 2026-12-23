@@ -173,7 +173,13 @@ describe("a flag stands", () => {
 });
 
 describe("what a flag names", () => {
-  it("keeps the person of the never item", () => {
-    expect(MARKETING_ACTION_CLASSES.length).toBeGreaterThan(0);
+  it("keeps the person of the never item", async () => {
+    const k = await flaggerKit();
+    const person = async (flag: string) => (await k.flagger.flagFromHost({
+      client: k.client, subject: uid(5), subjectType: "action",
+      agent: "copywriter", flag }) as any).flags
+      .find((f: any) => f.id === flag).person;
+    expect(await person("edit-a-live-site-itself")).toBe("client");
+    expect(await person("promise-a-result")).toBe("no-one");
   });
 });

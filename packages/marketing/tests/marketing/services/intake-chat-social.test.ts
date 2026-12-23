@@ -210,5 +210,7 @@ describe("the social chat", () => {
 it("files the transcript when asked", () => {
   const f = process.env["GU_BRIEF_CHAT_TRANSCRIPT"];
   if (f) writeFileSync(f, transcript.join("\n") + "\n");
-  expect(true).toBe(true);
+  // The three clients above each file what was said and what was kept.
+  expect(transcript.filter((l) => l.startsWith("record: ")))
+    .toHaveLength(3);
 });

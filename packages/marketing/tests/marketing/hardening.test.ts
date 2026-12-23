@@ -62,7 +62,7 @@ describe("one key, calls at the same moment, one effect", () => {
       expect(retry.every((r) => r.ok)).toBe(true);
       expect(acted(h, "publish")).toBe(1);
     });
-  it("charges once for three calls, and refunds once for three",
+  it("charges once for three calls, and reads a reversal of it",
     async () => {
       const { host, client } = await rig();
       const p = host.ports.payments, b = host.capabilities.billing;

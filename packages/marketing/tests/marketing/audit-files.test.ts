@@ -36,6 +36,7 @@ describe("a file only looked at", () => {
     const r = rig();
     expect(await marketingFileThere(r.files, "demo", REF)).toBe(true);
     expect(await marketingFileSize(r.files, "demo", REF)).toBe(300_000);
+    expect(r.opened.length).toBeGreaterThan(0);
     expect(r.closed()).toBe(true);
   });
   it("closes the stream of a refused part", async () => {
@@ -43,6 +44,7 @@ describe("a file only looked at", () => {
     const a = await r.engine.readStream("demo", REF,
       { start: 0, end: 900_000 });
     expect(a.ok).toBe(false);
+    expect(r.opened.length).toBeGreaterThan(0);
     expect(r.closed()).toBe(true);
   });
 });
