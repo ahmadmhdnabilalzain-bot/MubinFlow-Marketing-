@@ -5,7 +5,8 @@
   film, warm photography, large type, one object scene
 - Business and audience: boutique apartments; travellers who book direct
 - Source: the owner's reference list (rule 5af). Lucas Roßmann,
-  Developer Award listing found by search; the footer credits the maker
+  Developer Award listing found by search; the footer credit reads
+  "Made with love by Navarre"
 - Seen: 23 December 2026, live, on an RTX 4090; desktop 1920 x 1080 page
   drawn at 2560 x 1440 and recorded at 60 frames a second; phone 390 x
   844; tablet 768 x 1024 (one picture). Sizes are page pixels at 1920 wide
@@ -21,34 +22,50 @@ availability" lead to booking and were not followed.
 
 ## 2. Arrival
 
-- t 1.5: a near-black olive screen.
-- t 2.5 to 3.5: "CASA MOMO" fades in at the centre.
-- t 3.75 to 4.5: the two words move apart to the sides.
-- t 5.25 to 6: a rounded window opens between them on film and grows to
-  full screen; the words settle top left and bottom right.
-- t 6.25: the line about the apartments, "book your stay" and the header
-  appear. About 4.5 s from dark to rest; no start button, no sound.
+Desktop, counted from the first white frame (t 1.4):
+
+- Dark olive by 1.6. "CASA" fades in 2.5 to 2.8, "MOMO" 2.7 to 3.2,
+  both tilted and settling.
+- The two words part to the sides 3.7 to 4.5.
+- A rounded window opens between them on film 5.4 to 6.0 and grows to
+  full screen; the words settle top left and bottom right, the header
+  comes with them.
+- The line about the apartments and "Book Now" rise 6.2 to 6.8. About
+  5.4 s from white to rest; no start button, no sound switch.
+- Phone: the same, words fading in from 1.6, parting 3.6 to 4.0, moving
+  up and down 4.6 to 5.2, a capsule window 5.2 to 5.9, ready at about
+  6.5 s.
 
 ## 3. Shot list
 
-1. Hero film, full screen, muted: a couple arriving by car, rooms, coffee
-   pouring, a window, a lamp, market fruit; hard cuts every 2 to 3 s.
-2. Dark sheet rises over it. A long sentence, about 64 px, zig-zagged
-   left and right, brightens word by word with the scroll.
-3. A rounded photograph widens to full width, with two tags naming the
-   apartment and room.
-4. "Apartments" with a count of nine; two columns of photographs with
-   name, floor area, guests and free parking.
-5. The host: large greeting, a portrait in a rounded frame, three short
-   paragraphs, a booking button.
-6. Pinned dark scene (t 130 to 175): chair, lamp, cushion, vase, jug,
-   plant, radio and picture as cut-out objects at different depths drift
-   toward the viewer as one scrolls; "Feel at home. Beautifully." rises
-   word by word; a faint line drawing of a window draws behind.
-7. Cream: "I believe..." statement brightening as before; photograph;
-   "my philosophy" in three colour blocks; a running "recent reviews"
-   line; review cards and three scores; locations with a building.
-8. Terracotta footer with the name running sideways at huge size.
+1. Hero film, full screen, muted: a car, a couple with cases, cushion
+   and green lamp, radio, sofa at a window, a lamp on books, a couple in
+   a bedroom (the longest, 3.1 s), coffee, market stalls, tomatoes. Hard
+   cuts every 1.1 to 3.1 s.
+2. A dark sheet rises over it. A sentence about 64 px, zig-zagged left
+   and right, brightens word by word with the scroll (about 0.3 s a
+   word).
+3. A photograph with a rounded top rises and widens to full width, the
+   radius going to square; two tags name apartment and room.
+4. "Apartments" with a count chip "9"; two columns of photographs of
+   uneven height. Name, m², guests and, on some, free parking rise in
+   under each card (0.3 s).
+5. The host: "Hi, I'm Moritz", a portrait in a rounded window that
+   squares off as it grows, three short paragraphs revealed line by
+   line, "Book Your Stay".
+6. Dark scene (t 130 to 185): a moment of empty dark, then chair, lamp,
+   cushion, vase, jug, plant, radio and picture as cut-outs at different
+   depths grow toward the viewer with the scroll and fade as they pass
+   (0.4 s). No rotation and no idle motion. "Feel at Home. Beautifully."
+   rises word by word over a faint line drawing of a window.
+7. The ground cross-fades dark to cream in 0.4 s and the header inverts:
+   "I believe..." brightening word by word; photograph; "My Philosophy"
+   in three colour blocks (Design dark, Warmth terracotta, Vintage pale)
+   rising one after another; a running "Recent Reviews" line; review
+   cards, then three figures that do not count up; "Locations" with a
+   tower building, rounded then square.
+8. Terracotta footer: three numbered columns, the name running right to
+   left at huge size (the same frame returns every 40 s), legal links.
 
 ## 4. Models and scenes
 
@@ -87,32 +104,46 @@ wide dark gaps. Header: name left; three links in a soft box and a cream
 
 ## 9. Menu and moving about
 
-Desktop has no menu button: the three links and "book now" stay in the
-header. Footer repeats pages, social links, email and phone. No language
-switch. Pages open with a short dark screen; no transition of their own
-was captured.
+Desktop has no menu button: three links in a soft box and "Book Now"
+stay in the header over dark and light grounds. Footer repeats pages,
+social links, email and phone. No language switch.
+
+Phone: header is the name and "Menu". A tap turns it into "Close", the
+page fades in about 0.3 s and four links (Apartments, About, Contact,
+Book Now) rise one after another from below a line; all settled about
+0.6 s after the tap (seen at thirty a second).
 
 ## 10. Page changes
 
-Between pages by address: a dark ground, then content. A card click was
-tried near the middle of the grid and did not navigate; the change from
-card to apartment page could not be seen.
+Between pages there is a plain dark ground with no header for about 1 s
+(longer for the apartment page, about 1.5 s), then the heading and the
+text rise line by line over 0.4 to 0.6 s and the header fades in last
+(about 0.4 s). No shared element carries across. A card click was tried
+near the middle of the grid and did not navigate.
 
 ## 11. Buttons, links, cursor
 
 | Control | At rest | Hover | After press |
 |---|---|---|---|
-| Book now | cream block, arrow | not measured | booking, not sent |
+| Book now | dark or cream block | label rolls up and a copy | booking, |
+| | with arrow | follows, 0.2 s; a soft | not sent |
+| | | disc grows on the arrow | |
+| Check availability | cream block | pale ring grows 0.4 s | booking |
+| Card | photo, name, facts | "Apartment Details" chip | page |
+| | | follows the pointer | |
+| Text link | plain words | line draws left to right | page or |
+| | | (0.4 s), and stays | mail |
 | Header link | small, soft box | not tried | page |
-| Card | photo, name, tags | "details" chip | apartment page |
-| Text link | underlined, large | not tried | page |
 
-The pointer is a small dot on the home page, following without trails.
+The pointer is a small pale dot on pages with a custom cursor; the chip
+grows from the dot in about 0.2 s and shrinks back to it on leaving.
 
 ## 12. Play
 
-Only scrolling. The apartment page lets photographs rise in turn over the
-apartment's huge name, with a caption and a count (1 to 7). No booking
+Only scrolling. The apartment page (Urban N°1) opens on the name large
+and centred, "Scroll to explore" and "Check availability" fixed at the
+foot; photographs rise in turn, left or right, over the name, each with
+a rounded top that squares off, a room caption and a count (1 to 7). No booking
 widget, map or gallery to drag was seen.
 
 ## 13. Pictures and film
@@ -134,25 +165,29 @@ sentence with email and phone inside it.
 
 ## 16. How it sells
 
-- Offer: nine apartments with size, guests and parking on each card.
+- Offer: nine apartments, 40 to 120 m², 2 to 6 guests, parking shown on
+  some.
 - Proof: verified review count and two platform scores, named quotes,
   the host's face and promise.
 - Price: none seen on the pages visited.
-- Contact: "book now" on every screen; email and phone in footer and on
-  contact; a "check availability" button that stays on apartment pages.
+- Contact: "book now" on every screen (desktop); email and phone in
+  footer and on contact, which is one sentence with both underlined; a
+  "check availability" button that stays on apartment pages.
 
 ## 17. Phone
 
 - Film full screen with the name split across top and bottom; header
-  becomes the name and "menu".
-- Menu: full dark screen, four large links with "book now".
-- Cards one across, tags beside each name. Same order of chapters.
-- 60 frames a second. Tablet 768 x 1024: first screen only was taken.
+  becomes the name and "Menu". Same order of chapters, cards one across.
+- Faults seen: card text slides under the fixed wordmark as one scrolls,
+  so words overlap; the host's text leaves a blank dark screen for about
+  2 s with only its button before it rises again.
+- Tablet 768 x 1024: first screen only was taken.
 
 ## 18. Speed
 
-About 4.5 s of intro by design; content ready behind it. 60 frames a
-second at phone size. Download size: not measured.
+About 5.4 s of intro by design. 60 frames a second at phone size. Every
+page change shows about a second of empty dark. Download size: not
+measured.
 
 ## 19. The owner's words
 
