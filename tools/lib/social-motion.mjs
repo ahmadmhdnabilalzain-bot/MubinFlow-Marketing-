@@ -117,7 +117,7 @@ export async function catalogueSummary() {
   const reg = await import(pkg('studio/src/registry.ts'));
   const { isOptional } = await import(pkg('studio/src/props.ts'));
   const by = new Map();
-  const { REFUSED_COMPONENTS } = await import('./pieces.mjs');
+  const { REFUSED_COMPONENTS } = await import('./own-pieces.mjs');
   for (const c of reg.COMPONENT_LIST) {
     if (REFUSED_COMPONENTS[c.meta.id]) continue;
     const given = SEAM_PROPS[c.meta.id] ?? [];

@@ -6,7 +6,7 @@ import type { PropSpec } from './props';
 import { isOptional } from './props';
 import { MARKETING_STUDIO_FONT_PAIR as FONTS } from './fonts';
 import { FAMILIES } from './families';
-import { REFUSED_COMPONENTS } from '../../../tools/lib/pieces.mjs';
+import { REFUSED_COMPONENTS } from '../../../tools/lib/own-pieces.mjs';
 import { DRAWN_SUBJECTS } from './drawn';
 import { skillIntro } from './catalogue-intro';
 import { kindSection, type Entry } from './catalogue-kinds';

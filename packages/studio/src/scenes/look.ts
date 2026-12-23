@@ -6,7 +6,8 @@ import path from 'node:path';
 import { codeFaults } from '../../../../tools/lib/code-look.mjs';
 import type { SceneRefusal } from './types';
 
-const TEXT = /\.(html?|[cm]?js|jsx|tsx?|css|svg|json|glsl|frag|vert|gltf|obj)$/i;
+const TEXT = new RegExp('\\.(html?|[cm]?js|jsx|tsx?|css|svg|json|glsl|'
+  + 'frag|vert|gltf|obj)$', 'i');
 
 function textFiles(dir: string, rel = ''): { path: string;
   text: string }[] {

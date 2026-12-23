@@ -3,7 +3,7 @@
 // so the seat doors (the writer's catalogue and the render routes) do
 // not offer them and refuse them by name.
 import { COMPONENT_SHOWS, REFUSED_COMPONENTS }
-  from '../../../tools/lib/pieces.mjs';
+  from '../../../tools/lib/own-pieces.mjs';
 
 export const DRAWN_WHY = "objects are never drawn in code: ask the "
   + "picture seat for a generated picture or film, or use the client's "
