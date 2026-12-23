@@ -36009,6 +36009,20 @@
    ]
   },
   {
+   "id": "packages/site-booking/src/recorded.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// the event is made, and the caller never hears so"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-booking/src/types.ts",
    "rules": 1,
    "kinds": "website",
@@ -40776,7 +40790,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/web-capture/tests/fixes.test.ts"
+    "packages/web-capture/tests/fixes.test.ts",
+    "packages/web-capture/tests/round2-robots.test.ts"
    ]
   },
   {
@@ -40801,11 +40816,9 @@
     "first screen and ⏎ // reported with what was visible, ",
     "never passed."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/web-capture/tests/round2-robots.test.ts"
    ]
   },
   {
