@@ -9,7 +9,8 @@ import { withBlock, type Redirect } from "./block";
 import { formFaults, formsOf, type Forms }
   from "./forms";
 import type { Root } from "./folder";
-import { liveFaults, look, ours, type Folder, type Seen } from "./look";
+import { checksOf, liveFaults, look, ours, UNCHECKABLE, type Checks,
+  type Folder, type Seen } from "./look";
 import { takeOver } from "./record";
 import { EMPTY, inFile, wayBack } from "./back";
 import { clearUp, prepare } from "./prepare";
@@ -32,6 +33,12 @@ export type SwitchState = {
   created?: boolean;
   /** Switched to, and the live address not yet read since. */
   unproved?: string;
+  /** What the unproved release is checked against. */
+  checks?: Checks;
+  /** It failed those checks: never recorded as live, only taken out. */
+  refused?: string;
+  /** A way back was about to write: to which release, "" for none. */
+  backing?: { to: string };
   /** How the four address forms answered before our block was there. */
   forms?: Forms };
 export type Copies = {
@@ -69,6 +76,8 @@ export async function publish(i: Switching, r: Release): Promise<Outcome> {
   let wrote = false;
   try {
     if (await mendHalf(i) === "lost") return EMPTY;
+    const left = await refusedStill(i);
+    if (left) return left;
     const seen = await look(i.site);
     if (seen.broken) return { code: "stuck", why: "the marks around our "
       + "block in your .htaccess are damaged" };
@@ -90,6 +99,9 @@ export async function publish(i: Switching, r: Release): Promise<Outcome> {
     const { next, block } = made;
     if (seen.bytes === null) i.state.created = true;
     i.state.unproved = next.name;
+    i.state.checks = checksOf(r.files, r.redirects);
+    delete i.state.refused;
+    delete i.state.backing;
     wrote = true;
     if (!await replace(i, next.name, (rest) => withBlock(block, rest))) {
       return { code: "nothing-changed", why: "your .htaccess "
@@ -118,12 +130,13 @@ export async function settle(i: Switching): Promise<Outcome | null> {
   const f = i.state.folders?.find((x) => x.name === name);
   if (!(await look(i.site)).names.includes(name) || !f) {
     delete i.state.unproved;
+    delete i.state.refused;
     i.save();
     return left;
   }
-  const bad = await liveFaults(following(i.http, i.domain), base(i), f.id,
-    [], i.random);
-  if (bad.length) return await wayBack(i);
+  const bad = i.state.refused ? [i.state.refused] : i.state.checks
+    ? await faults(i, f, i.state.checks) : [UNCHECKABLE];
+  if (bad.length) return await undo(i, f, bad.join("; "));
   delete i.state.unproved;
   i.state.history = [...(i.state.history ?? []).filter((n) => n !== name),
     name];
@@ -131,20 +144,44 @@ export async function settle(i: Switching): Promise<Outcome | null> {
   return { code: "live", name };
 }
 
+/** Everything a release is held against before it is said to be live. */
+async function faults(i: Switching, f: Folder, c: Checks) {
+  const bad = await liveFaults(following(i.http, i.domain), base(i), f.id,
+    c, i.random);
+  if (!bad.length && i.state.forms) bad.push(...await formFaults(i.http,
+    i.state.forms, i.domain, c.pages, i.random));
+  return bad;
+}
+
+/** A release that failed stays failed until it is taken out. */
+async function undo(i: Switching, f: Folder, failed: string):
+  Promise<Outcome> {
+  i.state.unproved = f.name;
+  i.state.refused = failed;
+  i.save();
+  const back = await wayBack(i);
+  if (!i.state.unproved) return { code: "put-back", why: failed,
+    ...("now" in back ? { now: back.now! } : {}) };
+  return { code: "stuck", held: true,
+    why: `${failed}; ${"why" in back ? back.why : ""}` };
+}
+
+/** A failed release still in their file is taken out before anything. */
+async function refusedStill(i: Switching): Promise<Outcome | null> {
+  const failed = i.state.refused;
+  const name = i.state.unproved;
+  if (!failed || !name) return null;
+  if (!(await look(i.site)).names.includes(name)) return null;
+  const f = i.state.folders?.find((x) => x.name === name)!;
+  const out = await undo(i, f, failed);
+  return out.code === "stuck" ? out : null;
+}
+
 /** Live is said only after the live address has been read. */
 async function proved(i: Switching, r: Release, f: Folder,
   code: "live" | "already"): Promise<Outcome> {
-  const bad = await liveFaults(following(i.http, i.domain), base(i), f.id,
-    r.files, i.random, r.redirects);
-  if (!bad.length && i.state.forms) bad.push(...await formFaults(i.http,
-    i.state.forms, i.domain, r.files, i.random));
-  if (bad.length) {
-    const back = await wayBack(i);
-    return back.code === "put-back" || back.code === "nothing-changed"
-      ? { code: "put-back", why: bad.join("; ") }
-      : { code: "stuck", why: `${bad.join("; ")}; ${"why" in back
-        ? back.why : ""}` };
-  }
+  const bad = await faults(i, f, checksOf(r.files, r.redirects));
+  if (bad.length) return await undo(i, f, bad.join("; "));
   delete i.state.unproved;
   if (i.state.history?.at(-1) !== f.name) {
     i.state.history = [...i.state.history ?? [], f.name];

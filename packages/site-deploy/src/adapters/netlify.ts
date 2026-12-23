@@ -114,16 +114,25 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
       await releases.promote(id);
       return id;
     },
+    async servedAt(id) {
+      const at = Date.parse(str((await get(`/deploys/${id}`))
+        ["published_at"]));
+      return Number.isNaN(at) ? undefined : at;
+    },
     // theirs that was published after ours was uploaded; one never
     // published has no `published_at` [unverified on a real account]
-    async newer(id, mark, since = id) {
+    async newer(id, mark, since = id, until) {
       const made = Date.parse(str((await get(`/deploys/${since}`))
         ["created_at"]));
       if (Number.isNaN(made)) throw new HostError("bad-answer",
         "Netlify did not say when our deploy was made");
+      // one of theirs published after ours was serving is a later choice
+      // of theirs, and so is going back to ours after it
+      const end = until ?? (await self.releases!.servedAt!(id)) ?? Infinity;
       return (await deploys())
         .filter((d) => str(d["id"]) !== id && str(d["title"]) !== mark
-          && Date.parse(str(d["published_at"])) >= made)
+          && Date.parse(str(d["published_at"])) >= made
+          && Date.parse(str(d["published_at"])) <= end)
         .sort((a, b) => Date.parse(str(b["published_at"]))
           - Date.parse(str(a["published_at"])))
         .map((d) => str(d["id"]));

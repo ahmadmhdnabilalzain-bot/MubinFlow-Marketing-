@@ -2,12 +2,12 @@
 // without www) behave after the switch as they did before, with our
 // pages at the end. Their redirect rules are never copied: a form that
 // redirects today is left to them, since our block steps aside from it.
-import type { SiteFile } from "../adapter";
 import type { Http } from "../http";
 import { sameDomain } from "../launch/domain";
 import { following } from "../launch/follow";
 import { fetched } from "./folder";
 import { shaOf } from "./hash";
+import type { Sent } from "./look";
 
 /** What one form answered: its status, and where it sent on to when
  * that is another form or another place. 0: no answer. */
@@ -70,10 +70,10 @@ export async function tellFaults(http: Http, forms: Forms, name: string):
 /** Each form must still answer as it did; one that showed a page shows
  * ours. */
 export async function formFaults(http: Http, forms: Forms, domain: string,
-  files: SiteFile[], fresh: () => string): Promise<string[]> {
+  sent: Sent[], fresh: () => string): Promise<string[]> {
   const now = await formsOf(http, domain);
-  const pages = files.filter((f) => f.path.endsWith("index.html"))
-    .map((f) => shaOf(f.bytes));
+  const pages = sent.filter((f) => f.path.endsWith("index.html"))
+    .map((f) => f.sha);
   const bad: string[] = [];
   for (const [form, was] of Object.entries(forms)) {
     const is = now[form]!;

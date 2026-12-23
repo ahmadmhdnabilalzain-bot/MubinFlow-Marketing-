@@ -148,15 +148,36 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
     // read and before our one call, so before ours was made
     async newer(id, mark, since = id) {
       const ours = Number((await deployment(since))["createdAt"] ?? 0);
-      const projectId = str((await project())["id"]);
+      // what became theirs to choose after ours was ready is left as it is
+      const end = Number((await deployment(id))["ready"] ?? Infinity);
+      const p = await callJson(o.http, { method: "GET", headers,
+        url: `${url(`/v9/projects/${encodeURIComponent(name)}`)
+        }&rollbackInfo=true` });
+      const projectId = str(p["id"]);
+      // an older one they promoted or rolled back to while ours was built
+      const asked = obj(p["lastAliasRequest"]);
+      const at = Number(asked["requestedAt"] ?? 0);
+      const to = str(asked["toDeploymentId"]);
+      const chosen = to && to !== id && at >= ours && at <= end
+        && !["failed", "skipped"].includes(str(asked["jobStatus"]))
+        ? [{ uid: to, at }] : [];
       const listed = arr((await callJson(o.http, { method: "GET", headers,
         url: `${url("/v7/deployments")}&${new URLSearchParams({ projectId,
           target: "production", state: "READY" })}` }))["deployments"]);
-      return listed.map(obj).filter((d) => str(d["uid"]) !== id
+      const built = listed.map(obj).filter((d) => str(d["uid"]) !== id
         && str(obj(d["meta"])["mfMark"]) !== mark
-        && Number(d["ready"] ?? 0) >= ours && served(d))
-        .sort((a, b) => Number(b["ready"]) - Number(a["ready"]))
-        .map((d) => str(d["uid"]));
+        && Number(d["ready"] ?? 0) >= ours && Number(d["ready"] ?? 0) <= end
+        && served(d))
+        .map((d) => ({ uid: str(d["uid"]), at: Number(d["ready"]) }));
+      return [...new Set([...chosen, ...built]
+        .sort((a, b) => b.at - a.at).map((d) => d.uid))];
+    },
+    // as after a rollback there: a new one is built and never served
+    async unfit() {
+      return (await project())["autoAssignCustomDomains"] === false
+        ? "Vercel no longer puts a new release on your domain by itself, "
+          + "as happens after a rollback there. It is turned on again in "
+          + "your Vercel project by promoting a release" : null;
     },
     /** The published promote call takes only a production deployment,
      * so the preview we checked is built again as one: one call. */

@@ -10,13 +10,20 @@ import { MARKER, type Redirect } from "./block";
 import type { Outcome } from "./engine";
 import { encoded, fetched } from "./folder";
 import { shaOf } from "./hash";
-import { liveFaults } from "./look";
+import { checksOf, liveFaults, UNCHECKABLE, type Checks }
+  from "./look";
 
 export type ReleaseState = {
   /** The one being made live: written before the call that does it. */
   pending?: { mark: string; print: string; before: string; id?: string;
     /** The upload that is being made live. */
     up?: string;
+    /** What it is checked against, whichever run does it. */
+    checks?: Checks;
+    /** It failed those checks: never live on record, only taken back. */
+    failed?: string;
+    /** When the host says ours began to serve, where it says so. */
+    until?: number | undefined;
     /** When the live release was last read before the call. */
     at?: number;
     /** Its pages could not be read before it went live. */
@@ -83,8 +90,13 @@ export async function publishRelease(i: Releasing, files: SiteFile[],
     const before = await host.current();
     const live = i.state.live;
     if (live?.print === print && live.id === before) {
-      return { code: "already", name: before };
+      const bad = await checked(i, live.mark, checksOf(files, redirects));
+      return bad.length ? { code: "nothing-changed", why: bad.join("; ") }
+        : { code: "already", name: before };
     }
+    const unfit = await host.unfit?.();
+    if (unfit) return { code: "nothing-changed",
+      host: "domains-not-assigned", why: unfit };
     const mark = i.random();
     const all = [...files, { path: MARKER,
       bytes: new TextEncoder().encode(mark) }];
@@ -97,6 +109,7 @@ export async function publishRelease(i: Releasing, files: SiteFile[],
     if (bad.length) return { code: "nothing-changed",
       why: `the upload does not serve as it was sent: ${bad.join(", ")}` };
     i.state.pending = { mark, print, before, up: up.id, at: i.now(),
+      checks: checksOf(files, redirects),
       ...(unread ? { unread } : {}) };
     i.save();
     // read again directly before the one call that goes live
@@ -107,22 +120,24 @@ export async function publishRelease(i: Releasing, files: SiteFile[],
         + "release went live while we prepared ours, so ours was not put "
         + "over it" };
     }
-    i.state.pending.id = await host.goLive(up.id, mark);
+    const made = await host.goLive(up.id, mark);
+    i.state.pending.id = made;
     i.save();
-    return await settleRelease(i, files, redirects);
+    i.state.pending.until = await host.servedAt?.(made);
+    i.save();
+    return await settleRelease(i);
   } catch (e) {
-    if (i.state.pending) return await afterCall(i, files, redirects, e);
+    if (i.state.pending) return await afterCall(i, e);
     return { code: "nothing-changed", why: why(e),
       ...(e instanceof HostError ? { host: e.code } : {}) };
   }
 }
 
 /** A call that went wrong: what is said comes from the host. */
-async function afterCall(i: Releasing, files: SiteFile[],
-  redirects: Redirect[], e: unknown): Promise<Outcome> {
+async function afterCall(i: Releasing, e: unknown): Promise<Outcome> {
   const code = e instanceof HostError ? { host: e.code } : {};
   try {
-    const out = await settleRelease(i, files, redirects);
+    const out = await settleRelease(i);
     return out.code === "nothing-changed"
       ? { ...out, why: `${out.why} (${why(e)})`, ...code } : out;
   } catch {
@@ -136,9 +151,23 @@ function kept(live: LiveRelease | undefined, id: string) {
   return live;
 }
 
-/** A release that may or may not have gone live: the host is asked. */
-export async function settleRelease(i: Releasing, files: SiteFile[] = [],
-  redirects: Redirect[] = []): Promise<Outcome> {
+const checked = (i: Releasing, mark: string, c: Checks) =>
+  liveFaults(following(i.http, i.domain), base(i), mark, c, i.random);
+
+/** A release that failed stays failed, and pending, until the host has
+ * taken it back. */
+async function undo(i: Releasing, p: NonNullable<ReleaseState["pending"]>,
+  id: string): Promise<Outcome> {
+  const back = await takeBack(i, { ...p, id });
+  if (back.code === "put-back") return { ...back, why: p.failed! };
+  const why = "why" in back ? back.why : "";
+  return { code: "stuck", held: true, why: `${p.failed}; ${why}`,
+    ...(back.code === "stuck" && back.host ? { host: back.host } : {}) };
+}
+
+/** A release that may or may not have gone live: the host is asked. It is
+ * recorded as live only after the full checks have passed on it. */
+export async function settleRelease(i: Releasing): Promise<Outcome> {
   const host = i.adapter.releases!;
   const p = i.state.pending!;
   const serving = async () => {
@@ -153,21 +182,23 @@ export async function settleRelease(i: Releasing, files: SiteFile[] = [],
     if (now !== p.before && now !== "" && back.code === "stuck") {
       return theirs(i, p.print, now, "is live, and ours is not");
     }
-    return back.code === "put-back" ? { code: "nothing-changed",
-      why: "the host did not put our release live" } : back;
+    if (back.code !== "put-back") return back;
+    return p.failed ? { ...back, why: p.failed }
+      : { code: "nothing-changed",
+        why: "the host did not put our release live" };
   }
   const id = await host.current();
+  if (p.failed) return undo(i, p, id);
   const gap = p.at === undefined ? undefined
     : Math.round((i.now() - p.at) / 1000);
-  const meanwhile = (await host.newer?.(id, p.mark, p.up) ?? [])
-    .filter((x) => x !== p.before);
+  const meanwhile = (await host.newer?.(id, p.mark, p.up, p.until)
+    ?? []).filter((x) => x !== p.before);
   if (meanwhile.length) return giveWay(i, p, meanwhile[0]!);
-  const bad = await liveFaults(following(i.http, i.domain), base(i), p.mark,
-    files, i.random, redirects);
+  const bad = p.checks ? await checked(i, p.mark, p.checks) : [UNCHECKABLE];
   if (bad.length) {
-    const back = await takeBack(i, { ...p, id });
-    return back.code === "put-back" ? { code: "put-back",
-      why: bad.join("; ") } : back;
+    p.failed = bad.join("; ");
+    i.save();
+    return undo(i, p, id);
   }
   i.state.live = { id, mark: p.mark, print: p.print, before: p.before,
     ...(gap === undefined ? {} : { gap }),

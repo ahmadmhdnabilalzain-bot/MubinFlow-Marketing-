@@ -106,6 +106,10 @@ export function resultOf(o: Outcome): Held | null {
   const { host } = o;
   if (o.code === "stuck") return refuse(host === "no-earlier-version"
     ? "no-earlier-version" : "not-restored", o.why, "triage");
+  // the host's own setting, not this build: a person turns it back on
+  if (host === "domains-not-assigned") {
+    return refuse(host, o.why, "triage");
+  }
   if (host === "moved") return refuse("another-release", o.why, "retry");
   if (host === "token-rejected" || host === "scope-too-narrow") {
     return refuse(host, o.why, "client");

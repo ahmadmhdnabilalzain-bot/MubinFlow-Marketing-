@@ -24,6 +24,8 @@ export async function wayBack(i: Switching): Promise<Outcome> {
 
 const gone = (i: Switching, keep: number) => {
   delete i.state.unproved;
+  delete i.state.refused;
+  delete i.state.backing;
   i.state.history = (i.state.history ?? []).slice(0, keep);
 };
 
@@ -37,7 +39,10 @@ export async function takeOut(i: Switching): Promise<Outcome> {
     if (seen.broken) return { code: "stuck", why: "the marks around our "
       + "block in your .htaccess are damaged, so it was left alone" };
     if (!seen.names.length) {
+      const ourWay = i.state.backing?.to === "";
       gone(i, 0);
+      if (ourWay) return { code: "put-back", now: "", why: "our lines were "
+        + "taken out by a way back that stopped part way" };
       return { code: mended ? "put-back" : "nothing-changed", now: "",
         why: "our lines are not in your .htaccess" };
     }
@@ -68,12 +73,17 @@ async function stepBack(i: Switching, on: Folder, to: string | undefined,
     : undefined;
   if (to && !block) return { code: "stuck", why: "the release before this "
     + "one can no longer be checked, so nothing was changed" };
+  // on the order before the write, so that a later ask can say what it did
+  i.state.backing = { to: to ?? "" };
+  i.save();
   // a file that held only our lines goes; theirs stays as it is now
   const switched = await replace(i, on.name, (rest) => block
     ? withBlock(new TextDecoder().decode(block), rest)
     : !rest.length && i.state.created ? null : rest);
-  if (!switched) return { code: "stuck",
-    why: "your .htaccess did not take the change" };
+  if (!switched) {
+    delete i.state.backing;
+    return { code: "stuck", why: "your .htaccess did not take the change" };
+  }
   gone(i, n);
   return { code: "put-back", now: to ?? "", why: to
     ? "the release before is live"

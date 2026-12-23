@@ -77,7 +77,8 @@ export const switchOver = (i: ElsewhereInput, files: SiteFile[],
     if (r.state.pending) {
       // theirs on top is never published over in the same run
       const was = await settleRelease(r);
-      if (was.code === "theirs-live") return was;
+      // nothing goes up over one that is not yet at a known end
+      if (was.code === "theirs-live" || r.state.pending) return was;
     }
     return publishRelease(r, files, print, redirects);
   }
@@ -149,6 +150,11 @@ function recorded(s: LaunchState, now: string) {
   if (earlier) s.previous = earlier;
 }
 
+/** Whether the order holds what a way back is made from. */
+const kept = (s: LaunchState) => s.place !== undefined && Boolean(
+  s.release?.live || s.release?.pending || s.switch?.history?.length
+  || s.switch?.unproved || s.switch?.backing);
+
 /** Undone when someone asks. */
 export async function rollbackElsewhere(i: BackInput):
   Promise<Answer<{ earlier: boolean }> | ReturnType<typeof stuck>> {
@@ -159,7 +165,14 @@ export async function rollbackElsewhere(i: BackInput):
   }
   if (!s.live && !s.switch?.unproved && !s.release?.pending) {
     return { ok: false, code: "nothing-to-roll-back", next: "retry",
-      message: "nothing published here can be undone" };
+      message: s.rolledBack ? "our release was already taken back, so "
+        + "there is nothing more to undo"
+        : "nothing published here can be undone" };
+  }
+  if (s.live && !kept(s)) {
+    return { ok: false, code: "unmatched-release", next: "triage",
+      message: "this release was recorded before we kept what a way back "
+        + "needs, so nothing was changed and the record stays as it is" };
   }
   const out = await onHost(i, async (a) => {
     // saved once, below, together with what is then recorded as live
@@ -183,6 +196,10 @@ function said(i: BackInput, out: Outcome) {
   if (out.code === "nothing-changed" && out.host) {
     return { ok: false as const, code: out.host, next: "client" as const,
       message: out.why };
+  }
+  // one that failed before this way back does not go up by itself after it
+  if (out.code === "put-back" && s.failed && !s.failed.code) {
+    s.failed = { ...s.failed, n: MOST };
   }
   const still = s.live?.deployId;
   const now = "now" in out ? out.now : undefined;

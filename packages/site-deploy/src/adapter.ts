@@ -80,8 +80,13 @@ export interface HostAdapter {
     /** The upload's files by the host's own list, with their SHA-1. */
     files?(id: string): Promise<{ path: string; sha1: string }[]>;
     /** Releases of someone else that were live and are newer than our
-     * upload, `since`, while ours, `id`, was on its way; newest first. */
-    newer?(id: string, mark: string, since?: string): Promise<string[]>;
+     * upload, `since`, while ours, `id`, was on its way; newest first.
+     * `until`: when ours began to serve, as read at the time. */
+    newer?(id: string, mark: string, since?: string, until?: number):
+      Promise<string[]>;
+    servedAt?(id: string): Promise<number | undefined>;
+    /** Why a new release would not reach the domain; null: it would. */
+    unfit?(): Promise<string | null>;
     promote(id: string): Promise<void>;
   };
   rollback(r: Restore): Promise<void>;
