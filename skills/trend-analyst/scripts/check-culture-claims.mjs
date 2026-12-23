@@ -2,6 +2,7 @@
 // carries a source id or [judgment]; no sweeping group claim; every
 // date has a source; generation claims name a base.
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from 'node:url';
 
 const SWEEP = new RegExp(
   "\\b(all|every|no|most)\\s+" +
@@ -30,7 +31,7 @@ export function checkClaims(claims) {
   return { ok: issues.length === 0, issues };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const file = process.argv[2];
   if (!file) {
     console.error("usage: check-culture-claims.mjs map.json");
