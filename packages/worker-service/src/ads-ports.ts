@@ -65,21 +65,27 @@ export class StartRefused extends Error {
   constructor(readonly mend: AdsMend, why: string) { super(why); }
 }
 export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
-  /** The plan's first day, given to the writer at the build. */
-  startDate?: string;
+  /** The plan's first day and the connection's own name for the ad
+   * account, given to the writer at the build. */
+  startDate?: string; accountRef?: string;
   dailyAed: number; days: number; totalAed: number };
 /** The proposed plan: the client's own monthly budget, split. The sum of
  * the platforms' totals never exceeds `monthlyAed`. */
 export type AdsPlan = { id: string; monthlyAed: number; totalAed: number;
   startDate: string; platforms: AdsPlatformPlan[];
   /** Sourced estimate ranges, never promises (`ads-forecast`). */
-  forecast?: AdsForecast };
+  forecast?: AdsForecast;
+  /** Fewer than all seven emirates were chosen, and a platform can only
+   * reach the whole UAE: the client is told before approving money. */
+  wholeUae?: boolean };
 
 /** What a seat sees of a creative (LEDGER 4or, 4vc): a still is a file
  * path to its picture; a video is the written description of the film
  * (Gemini Flash, with the figures code measured), never frames. */
 export type AdsPicture = { kind: "still"; file: string }
   | { kind: "video"; description: string };
+export type AdsSearchWords = { keywords: string[]; headlines: string[];
+  descriptions: string[] };
 /** One ad the client is shown. `picture` is what the campaign-build
  * seat looks at; a creative without it is refused by the seat. */
 export type AdsCreative = { id: string; platform: AdsPlatform;
@@ -87,6 +93,10 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   /** A spoken or shown video creative carries its script; the order
    * refuses one that fails the script check (`scriptReasons`). */
   script?: AdScript;
+  /** The client's own picture or film the ad is made with. */
+  media?: { kind: "image" | "video"; file: string };
+  /** A search ad's words: the client sees and approves every one. */
+  search?: AdsSearchWords;
   /** A creative that names a shape MUST carry a script of that shape. */
   shape?: string };
 export type AdsShown = { link: string; creatives: AdsCreative[] };
@@ -97,6 +107,9 @@ export type AdsAct = { id: string; at: string; by: string;
   signedInAs: string } & (
   | { kind: "approve-creative"; creative: string }
   | { kind: "revise"; creative: string; note: string }
+  /** The client's own change to the words, already gated at the door. */
+  | { kind: "edit"; creative: string; en: string; ar: string;
+    search?: AdsSearchWords }
   | { kind: "approve-money"; plan: string; totalAed: number });
 export type AdsRevision = { ok: true; round: number }
   | { ok: false; why: string };

@@ -1,7 +1,7 @@
 // The ads order when an account changes, when only the client can lift
 // a hold, and when a start comes too late.
 import { describe, expect, it } from "vitest";
-import { StartRefused } from "../src";
+import { adWordsWhy, StartRefused } from "../src";
 import { at, C, ORDER, own, rig, START, type Rig } from "./ads-kit";
 
 const state = async (r: Rig) => (await r.records.get<{ plan: { id: string;
@@ -70,4 +70,39 @@ describe("a start that comes too late", () => {
       expect((await state(r)).held["meta"]).toEqual(
         ["the last day has passed"]);
     });
+});
+
+describe("the client's own change to the words", () => {
+  const edit = (en: string) => ({ kind: "edit" as const, creative:
+    "cr-meta", en, ar: "خبز طازج كل يوم", at: at(1) });
+  const meta = async (r: Rig) => (await r.records.get<{ creatives:
+    Record<string, { status: string; creative: { text: { en: string } } }>
+  }>("ads-order", `${C}/${ORDER}`))!.creatives["cr-meta"]!;
+
+  it("replaces the words and asks for their approval again", async () => {
+    const r = rig();
+    await r.pay(); link(r); await r.tick(START);
+    r.act({ kind: "approve-creative", creative: "cr-meta" });
+    r.act(edit("Warm bread all day"));
+    await r.tick(at(2));
+    expect(await meta(r)).toMatchObject({ status: "shown",
+      creative: { text: { en: "Warm bread all day" } } });
+    expect(r.log.filter((l) => l.startsWith("build"))).toEqual([]);
+  });
+  it("is not taken once the campaign is made", async () => {
+    const r = rig();
+    await toBuild(r);
+    r.act({ ...edit("Warm bread all day"), at: at(3) });
+    await r.tick(at(4));
+    expect((await meta(r)).creative.text.en).toBe("Fresh bread");
+  });
+  it("passes the same checks as ours", () => {
+    const w = { en: "The best bread", ar: "خبز طازج" };
+    expect(adWordsWhy(w)).toContain("claim");
+    expect(adWordsWhy({ ...w, en: "Fresh bread" }, ["bread"]))
+      .toContain("never");
+    expect(adWordsWhy({ en: "Fresh", ar: "خبز", search: { keywords: ["a"],
+      headlines: ["one"], descriptions: ["x", "y"] } }))
+      .toContain("headlines");
+  });
 });

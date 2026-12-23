@@ -22,12 +22,15 @@ import {
   type AdsPorts, type AdsRunPort, type AdsState, type CreativeMaker,
   type JobEnv, type JobPorts, type ReplyDoor, type ReplyFacts, type ReplyModel,
   type ListenDeps, type CrisisDeps, guardReplies, guardSpend,
-  type CrisisLift,
+  type AdsSearchWords, type CrisisLift,
 } from "@payroll/marketing-worker-service";
 import type { Http } from "@payroll/marketing-connect-zernio";
 import type { ProdHost } from "./build";
 import { adsAccountsOver } from "./ads-accounts";
 import { withGoogleAds } from "./google-ads-doors";
+import { zernioWriters } from "./ads-zernio-doors";
+import { clientAssets } from "./ads-assets";
+import { editOver, type AdsEdit } from "./ads-edit";
 import { adsFormStore } from "./ads-form";
 import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
@@ -57,6 +60,8 @@ export type AdsSeams = { http?: Http;
   crisis?: CrisisDeps };
 
 export type AdsDoors = { ports: AdsPorts; watch: OrderWatch; step: Step;
+  /** The client's own change to an ad's words, through the gates. */
+  edit: AdsEdit;
   env: () => JobEnv;
   /** The ads jobs' own doors, for the worker's and the runner's job
    * ports: the order's, and each of the others that is joined. */
@@ -234,7 +239,9 @@ Promise<CreativeMaker> {
     { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD" })
     .catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
+  const assets = clientAssets(h);
   return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
+    media: assets.media,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
   h.time.iso);
 }
@@ -283,7 +290,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
       ?? { approved: [], never: [], regulated: true } }), facts), rec);
   const order = adsOrderPort(h);
   const google = withGoogleAds(h, { accounts: acc,
-    writers: { ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
+    writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
+      ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
       ...s.writers }, run: s.run ?? await runOver(h, s, rec) });
   const ports: AdsPorts = { order: holdOrders(h, "ads", order),
     accounts: google.accounts,
@@ -305,7 +313,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     ...(s.listen ? { adsListen: s.listen } : {}),
     ...(s.commerce ? { adsCommerce: s.commerce } : {}),
     adsCrisis: s.crisis ?? crisisDoors(h) };
-  return { ports, watch, env, step: repliesStep(h, ports), jobs };
+  const edit = editOver(h, rec, s.read);
+  return { ports, watch, env, step: repliesStep(h, ports), jobs, edit };
 }
 
 const KEPT = new WeakMap<ProdHost, Promise<AdsDoors>>();
@@ -331,6 +340,8 @@ export type AdsRecords = Parameters<typeof recordAdsAct>[0];
 export type AdsActInput = Pick<AdsAct, "kind"> & (
   | { kind: "approve-creative"; creative: string }
   | { kind: "revise"; creative: string; note: string }
+  | { kind: "edit"; creative: string; en: string; ar: string;
+    search?: AdsSearchWords }
   | { kind: "approve-money"; plan: string; totalAed: number });
 
 /** The client's act from the signed-in door: `signedInAs` is the
@@ -372,6 +383,8 @@ export async function viewOver(rec: AdsRecords, client: string,
   return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
     id: c.creative.id, platform: c.creative.platform,
     text: c.creative.text, status: c.status,
+    ...(c.creative.search ? { search: c.creative.search } : {}),
+    ...(c.creative.media ? { media: c.creative.media } : {}),
     left: Math.max(0, 2 - c.rounds) })),
   // the paused campaigns an earlier plan left: kept, never deleted
   retired: (s.retired ?? []).map((x) => ({ platform: x.platform,

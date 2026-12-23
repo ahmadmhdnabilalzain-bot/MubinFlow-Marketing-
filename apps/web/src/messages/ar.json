@@ -728,9 +728,20 @@
       "said": {
         "ad": "وصلتنا موافقتكم على هذا الإعلان. تظهر هنا بعد حفظها.",
         "change": "وصلتنا ملاحظتكم. ستظهر هنا نسخة جديدة.",
-        "money": "وصلتنا موافقتكم على هذه الميزانية. تظهر هنا بعد حفظها."
+        "money": "وصلتنا موافقتكم على هذه الميزانية. تظهر هنا بعد حفظها.",
+        "edited": "Saved. Please approve them."
       },
-      "refused": "حسابكم لا يتيح ذلك. مالك الحساب هو من يردّ."
+      "refused": "حسابكم لا يتيح ذلك. مالك الحساب هو من يردّ.",
+      "reach": "These ads reach the whole UAE.",
+      "searches": "Searches",
+      "headlines": "Headlines",
+      "descriptions": "Descriptions",
+      "editTitle": "Change the words yourself",
+      "english": "English",
+      "arabic": "Arabic",
+      "save": "Save my words",
+      "oneEach": "One on each line.",
+      "editFailed": "Not saved:"
     },
     "chat": {
       "title": "موقعك: لنتحدث عنه",
@@ -1291,16 +1302,11 @@
     },
     "googleAds": {
       "back": "Google Ads",
-      "title": "إعلانك في بحث Google",
+      "title": "Your Google Ads account",
       "which": "من أي حساب تُنشر الإعلانات؟",
-      "page": "الصفحة التي ينتقل إليها الناس",
-      "keywords": "عبارات البحث، عبارة في كل سطر",
-      "headlines": "ثلاثة عناوين أو أكثر، عنوان في كل سطر، حتى 30 حرفًا",
-      "descriptions": "على الأقل وصفان، وصف في كل سطر، حتى 90 حرفًا لكل منهما",
-      "wholeUae": "يمكن أن تظهر إعلاناتي في أي مكان في الإمارات.",
       "save": "احفظ",
       "saved": "تم الحفظ.",
-      "error": "تعذّر الحفظ. تحقق من عنوان الصفحة وطول كل سطر.",
+      "error": "Not saved. Please try again.",
       "none": "اربط Google Ads أولًا."
     }
   },

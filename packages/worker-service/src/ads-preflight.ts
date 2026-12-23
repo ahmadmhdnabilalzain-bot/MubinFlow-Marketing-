@@ -50,8 +50,10 @@ export const GATE = { key: "claims", question: "Does the ad promise "
   + "or use an unproven superlative such as best, first or guaranteed? "
   + "Say clear only if it has none of these; stop if it has any." };
 
-const material = (c: AdsCreative) =>
-  `English: ${c.text.en}\nArabic: ${c.text.ar}`;
+const material = (c: AdsCreative) => [
+  `English: ${c.text.en}`, `Arabic: ${c.text.ar}`,
+  ...Object.entries(c.search ?? {}).map(([k, v]) =>
+    `${k}: ${v.join(" | ")}`)].join("\n");
 
 async function readOne(read: PanelRead, c: AdsCreative,
   k: { key: string; question: string }) {

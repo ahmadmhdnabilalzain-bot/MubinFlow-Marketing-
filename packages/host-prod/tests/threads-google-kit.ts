@@ -104,10 +104,17 @@ export const connection = async (h: any, p: string) => {
 export const FORM = { platforms: [{ platform: "google", adAccount: null }],
   goal: "visits", emirates: ["dubai"], languages: ["english"],
   monthlyAdBudgetAed: 3000, tier: null };
-export const WORDS = { finalUrl: "https://bakery.example/",
-  keywords: ["fresh bread dubai"], headlines: ["Fresh bread",
-    "Baked at dawn", "Demo Bakery"], descriptions: ["Bread baked daily.",
-    "Come and see us."], wholeUae: false };
+export const SEARCH = { keywords: ["fresh bread dubai"], headlines:
+  ["Fresh bread", "Baked at dawn", "Demo Bakery"], descriptions:
+  ["Bread baked daily.", "Come and see us."] };
+export const AD = (search: object = SEARCH) => [{ id: "cr-google",
+  platform: "google" as const, text: { en: "Fresh bread daily",
+    ar: "خبز طازج كل يوم" }, search: search as typeof SEARCH }];
+/** The client's intake, with the page their ads send people to. */
+export const intake = (h: any) => h.ports.store.create(CLIENT, "intake",
+  { client: CLIENT, files: [], socialLinks: [], notesData: "",
+    website: "https://bakery.example/",
+    submittedAt: "2026-12-07T09:00:00.000Z" });
 export const PLAN = { platform: "google" as const, adAccountId: "2222222222",
   dailyAed: 100, days: 30, totalAed: 3000 };
 
@@ -120,11 +127,13 @@ export async function chosen(account = "2222222222") {
   await adsFormStore(h.db, h.time.iso).save(CLIENT, "o1", FORM);
   await rec.put(ADS_ORDER_STATE, `${CLIENT}/o1`,
     { plan: { startDate: "2026-12-08" }, built: {} });
-  const pick = (id: string, words: object = WORDS) => si.choose!(
-    h.capabilities.link, CLIENT, id, { ...words, wholeUae: true });
+  const made = await intake(h);
+  expect(made, JSON.stringify(made)).toMatchObject({ ok: true });
+  const pick = (id: string) => si.choose!(h.capabilities.link, CLIENT, id);
   await pick(account);
-  const build = (day = "2026-12-08") => doors.ports.writers.google!.build(
-    CLIENT, "o1", { ...PLAN, startDate: day }, []);
+  const build = (day = "2026-12-08", search?: object) =>
+    doors.ports.writers.google!.build(CLIENT, "o1",
+      { ...PLAN, startDate: day }, AD(search));
   const held = async (made: any) => rec.put(ADS_ORDER_STATE,
     `${CLIENT}/o1`, { plan: { startDate: "2026-12-08" },
       built: { google: made.built } });

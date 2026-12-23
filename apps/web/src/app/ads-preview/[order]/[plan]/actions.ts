@@ -50,3 +50,28 @@ export async function approveBudget(f: FormData) {
   return act(f, "money", (plan) => ({ kind: "approve-money", plan,
     totalAed: Number(text(f, "total")) }));
 }
+
+const lines = (f: FormData, k: string) => text(f, k).split(/\r?\n/)
+  .map((x) => x.trim()).filter(Boolean).slice(0, 60);
+
+/** The client's own words for one ad, through the same checks as ours. */
+export async function editAd(f: FormData) {
+  const order = text(f, "order"), plan = text(f, "plan");
+  const seat = await requireClientPerson();
+  const here = withoutBase(`/ads-preview/${encodeURIComponent(order)}/`
+    + encodeURIComponent(plan));
+  if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
+  if ([...f.values()].some((v) => String(v).length > 6000)) {
+    redirect(`${here}?e=too-long`);
+  }
+  const door = await adsDoor();
+  const r = door ? await door.edit({ client: seat.client,
+    name: seat.signer.name }, order, text(f, "creative"), {
+    en: text(f, "en"), ar: text(f, "ar"),
+    ...(f.has("headlines") ? { search: { keywords: lines(f, "keywords"),
+      headlines: lines(f, "headlines"),
+      descriptions: lines(f, "descriptions") } } : {}) })
+    : { ok: false as const, why: "" };
+  redirect(here + (r.ok ? "?r=edited"
+    : `?e=edit&why=${encodeURIComponent(r.why.slice(0, 200))}`));
+}

@@ -11,6 +11,7 @@ import {
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
 import { pgRecords } from "./kv";
+import { clientAssets } from "./ads-assets";
 import { openGads } from "./google-ads-session";
 import { readerOptions, type GadsDeps } from "./google-ads-reader";
 import {
@@ -28,7 +29,8 @@ export function gadsPortDeps(h: ProdHost, gads: GadsDeps): GadsPortDeps {
     startDay: async (c, o) => (await rec.get<AdsState>(ADS_ORDER_STATE,
       `${c}/${o}`))?.plan?.startDate,
     today: () => new Date(h.time.ms() + 4 * 36e5).toISOString()
-      .slice(0, 10) };
+      .slice(0, 10),
+    site: async (c) => (await clientAssets(h).business(c)).site };
 }
 
 /** A disconnect pauses the campaigns we made, while we still can. One
@@ -39,19 +41,6 @@ export function wireGoogleAds(h: ProdHost): void {
   const d = gadsPortDeps(h, gads);
   gads.running = async (client) => (await d.records.list<GadsBuiltRecord>(
     BUILT, `${client}/`)).some((x) => x.value.running);
-  // a campaign an order still holds: its words are already at Google
-  gads.built = async (client, customer) => {
-    for (const x of await d.records.list<GadsBuiltRecord>(BUILT,
-      `${client}/`)) {
-      if (x.value.customer !== customer) continue;
-      const st = await d.records.get<AdsState>(ADS_ORDER_STATE,
-        `${client}/${x.value.order}`);
-      if (st?.built.google?.campaignId === x.key.split("/").pop()) {
-        return true;
-      }
-    }
-    return false;
-  };
   gads.beforeUnlink = async (client) => {
     let running = 0;
     for (const x of await d.records.list<GadsBuiltRecord>(BUILT,

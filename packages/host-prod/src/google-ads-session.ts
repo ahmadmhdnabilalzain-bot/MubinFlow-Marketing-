@@ -1,6 +1,6 @@
 // The sealed record of one Google Ads link: the client's refresh token,
-// the ad accounts it reaches, the one the client chose and the words
-// they wrote for their search ads. One sealed value, so no token sits
+// the ad accounts it reaches and the one the client chose. One sealed
+// value, so no token sits
 // in a plain record and a disconnect forgets all of it.
 import {
   marketingOk, marketingRefuse, type MarketingAdapterCapability,
@@ -15,13 +15,8 @@ export type GadsAccount = { id: string; name: string; currency: string;
 export const GULF = "Asia/Dubai";
 export const TIME_ZONE = "this Google Ads account's time zone is not "
   + "Dubai (GMT+4), so its days would not match your budget";
-/** What the client wrote for their search ads. */
-export type GadsWords = { finalUrl: string; keywords: string[];
-  headlines: string[]; descriptions: string[];
-  /** Said by the client: the ads may show anywhere in the UAE. */
-  wholeUae: boolean };
 export type GadsSession = { v: 1; refresh: string;
-  accounts: GadsAccount[]; customer?: string; words?: GadsWords };
+  accounts: GadsAccount[]; customer?: string };
 
 export type SessionDeps = { store: MarketingStore;
   secrets: MarketingSecrets; adapter: MarketingAdapterCapability;

@@ -13,7 +13,8 @@ import { StartRefused, type AdsMend }
   from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
 import type {
-  AdsBuilt, AdsBuildAnswer, AdsCampaignPort, AdsMoneyApproval,
+  AdsBuilt, AdsBuildAnswer, AdsCampaignPort, AdsCreative,
+  AdsMoneyApproval, AdsSearchWords,
   AdsPlatformPlan, ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import { planFault } from "./ads-ports-meta";
@@ -30,13 +31,14 @@ export type GadsBuiltRecord = { order: string; customer: string;
 const UAE = "2784";
 const LANGUAGE = { english: "1000", "modern-standard-arabic": "1019",
   "emirati-arabic": "1019" } as const;
-const EMIRATES = 7;
 
 export type GadsPortDeps = { gads: GadsDeps; records: ServiceRecords;
   form(order: string): Promise<MarketingAdsForm | undefined>;
   startDay(client: string, order: string): Promise<string | undefined>;
   /** Today in the Gulf. */
-  today(): string };
+  today(): string;
+  /** The client's own website. */
+  site(client: string): Promise<string | undefined> };
 
 const no = (why: string, mend?: AdsMend): AdsBuildAnswer =>
   ({ ok: false, why, ...(mend ? { mend } : {}) });
@@ -45,7 +47,8 @@ const plusDays = (day: string, n: number) => new Date(
 
 /** Why this link and form cannot take the plan, or the plan itself. */
 export function googlePlan(s: GadsSession, form: MarketingAdsForm,
-  order: string, p: AdsPlatformPlan, startDay: string):
+  order: string, p: AdsPlatformPlan, startDay: string,
+  words: AdsSearchWords | undefined, site: string | undefined):
 { ok: true; plan: Plan } | { ok: false; why: string; mend?: AdsMend } {
   const account = s.accounts.find((a) => a.id === s.customer);
   if (!account || account.id !== p.adAccountId) return { ok: false,
@@ -54,12 +57,11 @@ export function googlePlan(s: GadsSession, form: MarketingAdsForm,
     why: "the Google Ads account is not in dirhams", mend: "currency" };
   if (account.timeZone !== GULF) return { ok: false, why: TIME_ZONE,
     mend: "timezone" };
-  const w = s.words;
-  if (!w) return { ok: false, why: "the client has not written the words "
-    + "of the search ad and the searches it shows for", mend: "words" };
-  if (new Set(form.emirates).size < EMIRATES && !w.wholeUae) return {
-    ok: false, why: "Google search ads reach the whole UAE here, and the "
-      + "client has not agreed to that", mend: "uae" };
+  const w = words;
+  if (!w) return { ok: false, why: "no approved search words are on the "
+    + "order" };
+  if (!site) return { ok: false, why: "there is no website address to "
+    + "send people to", mend: "words" };
   const key = createHash("sha256").update(order).digest("hex").slice(0, 8);
   return { ok: true, plan: { customer: account.id, currency: "AED",
     negatives: [], campaign: { name: `MubinFlow ${key}`,
@@ -70,11 +72,11 @@ export function googlePlan(s: GadsSession, form: MarketingAdsForm,
     adGroups: [{ name: "Searches", keywords: w.keywords.map((text) =>
       ({ text, match: "PHRASE" as const })), ads: [{
       headlines: w.headlines, descriptions: w.descriptions,
-      finalUrl: w.finalUrl }] }] } };
+      finalUrl: site }] }] } };
 }
 
 async function build(d: GadsPortDeps, client: string, order: string,
-  p: AdsPlatformPlan): Promise<AdsBuildAnswer> {
+  p: AdsPlatformPlan, creatives: AdsCreative[]): Promise<AdsBuildAnswer> {
   if (p.platform !== "google") return no("this door builds Google Ads");
   const fault = planFault(p);
   if (fault) return no(fault);
@@ -84,7 +86,8 @@ async function build(d: GadsPortDeps, client: string, order: string,
   if (!form || form.client !== client) return no("no ads form on the order");
   const day = p.startDate ?? await d.startDay(client, order);
   if (!day) return no("the order has no stored start");
-  const made = googlePlan(o.session, form, order, p, day);
+  const made = googlePlan(o.session, form, order, p, day,
+    creatives[0]?.search, await d.site(client));
   if (!made.ok) return no(made.why, made.mend);
   const writer = createAdsWriter({ ...readerOptions(d.gads, o.ref, client,
     true), store: d.gads.store, client });
@@ -139,7 +142,8 @@ async function start(d: GadsPortDeps, client: string, order: string,
 
 export function googleCampaignPort(d: GadsPortDeps): AdsCampaignPort {
   return {
-    build: (client, order, p) => build(d, client, order, p),
+    build: (client, order, p, creatives) =>
+      build(d, client, order, p, creatives),
     start: (client, order, built, approval) =>
       start(d, client, order, built, approval),
   };

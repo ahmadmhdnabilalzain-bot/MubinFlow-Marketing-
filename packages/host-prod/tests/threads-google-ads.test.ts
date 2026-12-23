@@ -10,7 +10,8 @@ import { ADS_ORDER_STATE, queuedMessages }
   from "@payroll/marketing-worker-service";
 import { CLIENT } from "./kit";
 import {
-  agreed, connection, FORM, of, PLAN, script, seen, signIn, WORDS, world,
+  AD, agreed, connection, FORM, intake, of, PLAN, script, seen, signIn,
+  world,
 } from "./threads-google-kit";
 
 describe("Threads on the host", () => {
@@ -89,19 +90,20 @@ describe("Google Ads on the host", () => {
     // nothing is linked for the order until the client chooses
     expect((await ports.accounts.linked(CLIENT, "o1"))
       .filter((a) => a.platform === "google")).toEqual([]);
-    expect(await si.choose!(h.capabilities.link, CLIENT, "3333333333",
-      WORDS)).toMatchObject({ ok: false });
-    expect(await si.choose!(h.capabilities.link, CLIENT, "2222222222",
-      WORDS)).toMatchObject({ ok: true });
+    expect(await si.choose!(h.capabilities.link, CLIENT, "3333333333"))
+      .toMatchObject({ ok: false });
+    expect(await si.choose!(h.capabilities.link, CLIENT, "2222222222"))
+      .toMatchObject({ ok: true });
     expect(await ports.accounts.linked(CLIENT, "o1")).toMatchObject([
       { platform: "google", accountId: "2222222222", owned: true }]);
     const writer = ports.writers.google!;
-    // Dubai only, and the whole UAE not agreed: nothing is built
-    expect(await writer.build(CLIENT, "o1", PLAN, [])).toMatchObject({
-      ok: false, why: expect.stringContaining("whole UAE") });
-    await si.choose!(h.capabilities.link, CLIENT, "2222222222",
-      { ...WORDS, wholeUae: true });
-    const made = await writer.build(CLIENT, "o1", PLAN, []);
+    // nothing is built without a page to send people to, or words
+    expect(await writer.build(CLIENT, "o1", PLAN, AD())).toMatchObject({
+      ok: false, mend: "words" });
+    await intake(h);
+    expect(await writer.build(CLIENT, "o1", PLAN, []))
+      .toMatchObject({ ok: false });
+    const made = await writer.build(CLIENT, "o1", PLAN, AD());
     expect(made).toMatchObject({ ok: true, built: { status: "paused",
       campaignId: "9", totalAed: 3000 } });
     const sent = seen.filter((x) => x.url.endsWith(":mutate"));

@@ -1,0 +1,33 @@
+// What an ad is made with that is the client's own: the business name,
+// the website they gave and one picture or film they handed over.
+import type { ProdHost } from "./build";
+
+const IMAGE = /\.(jpe?g|png)$/i, VIDEO = /\.(mp4|mov)$/i;
+
+export function clientAssets(h: ProdHost) {
+  const intake = async (client: string) => {
+    const r = await h.ports.store.get(client, "intake", client);
+    return r.ok ? r.record : undefined;
+  };
+  return {
+    async business(client: string) {
+      const p = await h.ports.store.get(client, "profile", client);
+      const site = (await intake(client))?.website;
+      return { name: p.ok ? p.record.names.en : client,
+        ...(site ? { site } : {}) };
+    },
+    /** The newest file of the kind the platform takes. */
+    async media(client: string, platform: string) {
+      const files = [...((await intake(client))?.files ?? [])].reverse();
+      const of = (re: RegExp) => files.find((f) => re.test(f.ref))?.ref;
+      const film = of(VIDEO), image = of(IMAGE);
+      if (platform === "tiktok") {
+        return film ? { kind: "video" as const, file: film } : undefined;
+      }
+      if (platform !== "meta" && platform !== "pinterest") return;
+      if (image) return { kind: "image" as const, file: image };
+      return platform === "meta" && film
+        ? { kind: "video" as const, file: film } : undefined;
+    },
+  };
+}

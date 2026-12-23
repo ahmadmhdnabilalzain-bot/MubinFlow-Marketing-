@@ -11,9 +11,7 @@ export type GadsDeps = SessionDeps & { app: AppRefs; http?: Http;
    * answers how many of them did not answer paused. */
   beforeUnlink?: (client: string) => Promise<number>;
   /** Whether a campaign of ours is switched on. */
-  running?: (client: string) => Promise<boolean>;
-  /** Whether an order holds a campaign built in this account. */
-  built?: (client: string, customer: string) => Promise<boolean> };
+  running?: (client: string) => Promise<boolean> };
 
 /** `refreshRef` is sealed for the client; the application's id and
  * secret for the operator, so one reader opens both. */

@@ -5,6 +5,7 @@
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
 import { mendWords } from "./ads-mend-words";
+import { adWordsWhy } from "./ads-words-gate";
 import { recordStops } from "./stops";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
@@ -21,7 +22,7 @@ import {
 } from "./ads-core";
 import * as say from "./ads-order-texts";
 import {
-  StartRefused, type AdsMend, type AdsPlan, type AdsPlatform,
+  StartRefused, type AdsAct, type AdsMend, type AdsPlan, type AdsPlatform,
   type AdsPorts, type AdsTotals,
 } from "./ads-ports";
 import type { JobEnv, JobRan } from "./jobs";
@@ -156,6 +157,8 @@ async function acts(r: AdsRun): Promise<void> {
     const c = "creative" in a ? r.s.creatives[a.creative] : undefined;
     if (a.kind === "approve-creative" && c) {
       Object.assign(c, { status: "approved", how: "client-signed-in" });
+    } else if (a.kind === "edit" && c) {
+      edit(r, c, a);
     } else if (a.kind === "revise" && c) {
       const v = await r.p.preview.revise(r.client, r.order, a.creative,
         a.note, a.id);
@@ -165,6 +168,18 @@ async function acts(r: AdsRun): Promise<void> {
       else r.s.held[a.creative] = [v.why];
     } else if (a.kind === "approve-money") money(r, a);
   }
+}
+
+/** New words drop the approval of the old ones. Once a campaign is made
+ * the words are at the platform and stay as they are. */
+function edit(r: AdsRun, c: AdsState["creatives"][string],
+  a: Extract<AdsAct, { kind: "edit" }>) {
+  const search = a.search ? { search: a.search } : {};
+  if (r.s.built[c.creative.platform] || r.s.money
+    || adWordsWhy({ en: a.en, ar: a.ar, ...search })) return;
+  c.creative = { ...c.creative, text: { en: a.en, ar: a.ar }, ...search };
+  Object.assign(c, { status: "shown", shownAt: a.at });
+  delete c.how;
 }
 
 function money(r: AdsRun, a: { by: string; at: string; plan: string;
@@ -247,7 +262,9 @@ async function build(r: AdsRun): Promise<Go> {
     if (!w) { r.s.held[pp.platform] = ["no campaign writer for this "
       + "platform yet"]; waiting = true; continue; }
     const a = await w.build(r.client, r.order, { ...pp,
-      startDate: r.s.plan!.startDate }, Object.values(
+      startDate: r.s.plan!.startDate, accountRef: r.s.linked.find((l) =>
+        l.platform === pp.platform && l.accountId === pp.adAccountId)
+        ?.adAccountId ?? "" }, Object.values(
       r.s.creatives).map((c) => c.creative).filter((c) =>
       c.platform === pp.platform));
     if (!a.ok) {

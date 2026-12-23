@@ -7,12 +7,13 @@ import { pageTitle } from "../../../../lib/page-title";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor } from "./door";
 import { approveAd, approveBudget, changeAd } from "./actions";
+import { AdWords } from "./words";
 import { WordGuard }
   from "../../../../components/client/word-guard";
 
 export const generateMetadata = pageTitle("adsPreview");
 const SM = "text-sm leading-relaxed";
-const SAID = ["ad", "change", "money"] as const;
+const SAID = ["ad", "change", "money", "edited"] as const;
 const said = (r: string | undefined) => SAID.find((x) => x === r);
 
 /** The ads plan the client signs in to open (LEDGER 4un, 4ry): the
@@ -20,7 +21,7 @@ const said = (r: string | undefined) => SAID.find((x) => x === r);
  * client's own budget paid to the platforms; no fee of ours is shown. */
 export default async function AdsPreview({ params, searchParams }: {
   params: Promise<{ order: string; plan: string }>;
-  searchParams: Promise<{ r?: string; e?: string }> }) {
+  searchParams: Promise<{ r?: string; e?: string; why?: string }> }) {
   const { order, plan } = await params;
   const q = await searchParams;
   const told = said(q.r);
@@ -34,7 +35,10 @@ export default async function AdsPreview({ params, searchParams }: {
   return <div className="rise mx-auto grid max-w-2xl gap-4">
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
-    {q.e ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
+    {q.e === "edit" ? <p role="alert" data-testid="edit-failed"
+      className={`${SM} rounded-xl border p-3`}>{t("editFailed")}{" "}
+      <bdi>{q.why}</bdi></p> : q.e
+      ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
       {t(q.e === "role" ? "refused" : q.e === "too-long" ? "tooLong"
         : "failed")}</p> : told
       ? <p role="status" className={`${SM} rounded-xl border p-3`}>
@@ -44,12 +48,15 @@ export default async function AdsPreview({ params, searchParams }: {
     </p><ul className={`mt-2 ${SM}`}>{v.plan.platforms.map((p) =>
       <li key={p.platform}>{t("line", { p: name(p.platform),
         daily: p.dailyAed, days: p.days, total: p.totalAed })}</li>)}
-    </ul></Card>
+    </ul>{v.plan.wholeUae ? <p className={`mt-2 ${SM}`}
+      data-testid="whole-uae">{t("reach")}</p> : null}</Card>
     <h2 className="text-lg font-semibold">{t("adsHeading")}</h2>
     {v.creatives.map((c) => <Card key={c.id} data-testid={`ad-${c.id}`}>
       <p className="font-medium">{name(c.platform)}</p>
       <p className={SM} lang="en" dir="ltr">{c.text.en}</p>
       <p className={SM} lang="ar" dir="rtl">{c.text.ar}</p>
+      <AdWords client={seat.client} order={order} plan={plan} ad={c}
+        open={!v.moneyAsked} />
       {c.status === "approved" ? <Badge tone="accent">{t("approved")}
       </Badge> : <div className="mt-3 grid gap-2">
         <form action={approveAd}><input type="hidden" name="order"

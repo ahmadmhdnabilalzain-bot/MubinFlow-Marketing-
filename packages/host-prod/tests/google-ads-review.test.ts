@@ -1,10 +1,11 @@
 // What a review found in the Google Ads path: figures from the built
-// account, what ends a link, corrected words, the plan's own days, words
-// after the build and the account's time zone.
+// account, what ends a link, corrected words, the plan's own days and the
+// account's time zone.
 import { describe, expect, it } from "vitest";
+import { creativesFrom } from "../src/ads-maker";
 import { CLIENT } from "./kit";
 import {
-  chosen, connection, of, script, seen, signIn, WORDS, world,
+  chosen, connection, of, script, seen, SEARCH, signIn, world,
 } from "./threads-google-kit";
 
 describe("figures come from the account the campaign runs in", () => {
@@ -52,9 +53,9 @@ describe("what the build and the start refuse", () => {
     script.refuseWords = true;
     expect(await g.build()).toMatchObject({ ok: false, mend: "refused" });
     script.refuseWords = false;
-    await g.pick("2222222222", { ...WORDS, headlines: ["New bread",
-      "Baked at dawn", "Demo Bakery"] });
-    expect(await g.build()).toMatchObject({ ok: true });
+    expect(await g.build("2026-12-08", { ...SEARCH, headlines:
+      ["New bread", "Baked at dawn", "Demo Bakery"] }))
+      .toMatchObject({ ok: true });
   });
   it("ends on the plan's own day and will not start after it", async () => {
     const g = await chosen();
@@ -63,20 +64,30 @@ describe("what the build and the start refuse", () => {
     g.time.add(60 * 86_400_000);
     await expect(g.start(made)).rejects.toThrow(/has passed/);
   });
-  it("says words cannot change once the campaign is made", async () => {
-    const g = await chosen();
-    await g.held(await g.build());
-    expect(await g.pick("2222222222", { ...WORDS, headlines: ["Other",
-      "Baked at dawn", "Demo Bakery"] })).toMatchObject({ ok: false,
-      message: expect.stringContaining("can no longer be changed") });
-  });
   it("refuses an account whose time zone is not Dubai", async () => {
     script.zone = "Europe/London";
     const { h } = await world();
     script.zone = "Europe/London";
     await (await signIn(h, "google-ads")).done();
     expect(await of(h, "google-ads").choose!(h.capabilities.link, CLIENT,
-      "2222222222", { ...WORDS, wholeUae: true })).toMatchObject({
+      "2222222222")).toMatchObject({
       ok: false, message: expect.stringContaining("time zone") });
+  });
+});
+
+describe("the copywriter's search words", () => {
+  const plan = { platforms: [{ platform: "google" }] } as never;
+  const answer = (headlines: string[]) => JSON.stringify({ ads: [{
+    platform: "google", en: "Fresh bread daily", ar: "خبز طازج كل يوم",
+    keywords: ["fresh bread dubai"], headlines,
+    descriptions: ["Bread baked daily.", "Come and see us."] }] });
+  it("stand on the ad and pass the gates", () => {
+    expect(creativesFrom(answer(["Fresh bread", "At dawn", "Demo"]), plan))
+      .toMatchObject({ ok: true, creatives: [{ search: { keywords:
+        ["fresh bread dubai"] } }] });
+    expect(creativesFrom(answer(["Best bread", "At dawn", "Demo"]), plan))
+      .toMatchObject({ ok: false, why: expect.stringContaining("claim") });
+    expect(creativesFrom(answer(["One"]), plan)).toMatchObject({
+      ok: false });
   });
 });

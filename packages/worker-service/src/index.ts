@@ -175,3 +175,7 @@ export {
 // A start refused for a reason the client is told (the writers).
 export { StartRefused } from "./ads-ports";
 export type { AdsMend } from "./ads-ports";
+export type { AdsSearchWords } from "./ads-ports";
+export { adWordsWhy } from "./ads-words-gate";
+export type { AdWords } from "./ads-words-gate";
+export { GATE } from "./ads-preflight";
