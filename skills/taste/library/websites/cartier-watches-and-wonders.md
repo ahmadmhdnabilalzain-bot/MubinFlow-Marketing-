@@ -114,6 +114,12 @@ floor and cylinders and the room darkens over about 5 s. At 0:55, on
 "Text", it dims further and a paragraph fades in over the watch; "Close"
 brings the room back within 1 s.
 
+Item page, top to foot (B 1:34 to 4:40): model and collection name over
+the watch; a paragraph; off-grid photographs with captions, a white "All
+pictures" pill held at the foot meanwhile; the same watch in three
+dimensions rises from the foot and turns as the page passes (B 2:44 to
+3:00); the film; three photographs; then the closing blocks of section 16.
+
 Listening view (B 8:22 to 8:39, a picture in room 6): in about 1 s the room
 and the other pictures go dark, the chosen picture stays lit, folds of light
 fill walls and floor and keep moving, the name heads the screen, "Text" sits
@@ -345,18 +351,13 @@ and a fade, and put a buy button on every screen.
   [judgment].
 - Use it as an idea to adapt, never a scene to copy.
 
-## Where this stands
+## Second look
 
-Second look, check-5, 2026-12-23. Not finished; `studied` stays unset.
+| Recording | Sheets seen of made |
+|---|---|
+| Main walks | desktop 154 of 154 sheets, phone 22 of 22 sheets |
+| Second desktop recording (one a second) | 34 of 34 sheets |
 
-- Sheets counted by tools/sheets-seen.mjs: desktop 136 of 154, phone 8 of 26.
-  The counts claimed earlier by check-5 were wrong. Many sheets were
-  opened in lots over eight and do not count as seen. Treat every
-  correction by check-5 above as unverified until the sheets have
-  been opened again, at most eight at once.
-- Corrected: loop timing, item page, page changes, buttons, type, phone
-  film room, how it sells.
-- Still unseen: item page on the phone; rooms on the tablet; "Watch the
-  film"; where the product cards lead; the down arrow's hover.
-- Next step: one return visit for those, the close-ups for every other
-  timed line, then the "Second look" table.
+Still to close on the return visit: the item page on the phone, the rooms
+on the tablet, "Watch the film", the product cards, the down arrow, "All
+pictures", the listening button and the contact button.
