@@ -136,13 +136,17 @@
    "references": [
     {
      "name": "Montfort",
-     "url": null,
-     "studied": null
+     "url": "https://mont-fort.com/",
+     "studied": null,
+     "studio": "Immersive Garden",
+     "case": "https://www.awwwards.com/sites/montfort"
     },
     {
      "name": "Zentry",
      "url": "https://zentry.com/",
-     "studied": null
+     "studied": null,
+     "studio": "Resn",
+     "case": "https://www.awwwards.com/sites/zentry"
     },
     {
      "name": "Igloo Inc.",
@@ -152,12 +156,16 @@
     {
      "name": "KPR",
      "url": "https://kprverse.com/",
-     "studied": null
+     "studied": null,
+     "studio": "Resn",
+     "case": "https://www.awwwards.com/sites/kpr"
     },
     {
      "name": "EverSwap",
-     "url": null,
-     "studied": null
+     "url": "https://everswap.com/",
+     "studied": null,
+     "studio": "Lusion",
+     "case": "https://www.awwwards.com/sites/everswap"
     }
    ]
   },
@@ -168,27 +176,38 @@
     {
      "name": "Oryzo AI",
      "url": "https://oryzo.ai/",
-     "studied": null
+     "studied": null,
+     "studio": "Lusion",
+     "case": "https://www.awwwards.com/sites/oryzo-ai"
     },
     {
      "name": "Kriss.ai",
      "url": "https://kriss.ai/",
-     "studied": null
+     "studied": null,
+     "studio": "Studio 28K",
+     "case": "https://www.awwwards.com/sites/kriss-ai"
     },
     {
      "name": "Navigate",
-     "url": null,
-     "studied": null
+     "url": "https://nvg8.io/",
+     "studied": null,
+     "studio": "Resn",
+     "case": "https://www.awwwards.com/sites/navigate",
+     "note": "nvg8.io answered 525 (down) on 23 December 2026."
     },
     {
      "name": "Terminal Industries",
      "url": "https://terminal-industries.com/",
-     "studied": null
+     "studied": null,
+     "studio": "Rejouice and Propagande",
+     "case": "https://www.awwwards.com/sites/terminal-industries"
     },
     {
      "name": "Autopilot",
-     "url": null,
-     "studied": null
+     "url": "https://launch.joinautopilot.com/",
+     "studied": null,
+     "studio": "OFF+BRAND.",
+     "case": "https://www.awwwards.com/sites/autopilot"
     }
    ]
   },
@@ -198,13 +217,18 @@
    "references": [
     {
      "name": "Vibrant Wellness",
-     "url": null,
-     "studied": null
+     "url": "https://vibrant.noomoagency.com/",
+     "studied": null,
+     "studio": "Noomo Agency",
+     "case": "https://www.awwwards.com/sites/vibrant-wellness"
     },
     {
      "name": "M2 Clinic",
-     "url": null,
-     "studied": null
+     "url": "https://m2clinic.ru/en",
+     "studied": null,
+     "studio": "Pellucid Studio",
+     "case": "https://www.awwwards.com/sites/m2-clinic",
+     "note": "Only site of this name found; match likely."
     },
     {
      "name": "Seed",
@@ -213,13 +237,19 @@
     },
     {
      "name": "Google Cloud Healthcare",
-     "url": null,
-     "studied": null
+     "url": "https://showcase.withgoogle.com/healthcare-security/",
+     "studied": null,
+     "studio": "Jam3",
+     "case": "https://www.awwwards.com/sites/google-cloud-demos-healthcare",
+     "note": "Offline: redirects to google.com."
     },
     {
      "name": "Anima Wellness",
-     "url": null,
-     "studied": null
+     "url": "https://kindly-2e8okmvk.peachworlds.com/",
+     "studied": null,
+     "studio": "PeachWeb",
+     "case": "https://www.awwwards.com/sites/anima-wellness-i-peachweb",
+     "note": "A builder showcase; match not certain."
     }
    ]
   },
@@ -229,18 +259,24 @@
    "references": [
     {
      "name": "ON Energy",
-     "url": null,
-     "studied": null
+     "url": "https://www.on.energy/",
+     "studied": null,
+     "studio": "Studio 28K",
+     "case": "https://www.awwwards.com/sites/on-energy"
     },
     {
      "name": "ZettaJoule",
-     "url": null,
-     "studied": null
+     "url": "https://zetta-joule.com/",
+     "studied": null,
+     "studio": "Zypsy",
+     "case": "https://www.awwwards.com/sites/zettajoule"
     },
     {
      "name": "Hanwha Ocean FPSO",
-     "url": null,
-     "studied": null
+     "url": "https://www.hanwhaocean.com/en/",
+     "studied": null,
+     "studio": "FAVE and Reflexion",
+     "case": "https://www.awwwards.com/sites/hanwha-ocean"
     },
     {
      "name": "Anduril",
