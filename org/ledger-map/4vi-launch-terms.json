@@ -1374,6 +1374,6 @@
   "evidence": [
    "tools/lib/social-genfilm.mjs"
   ],
-  "why": "one film model serves every shot; the choice per shot is not built"
+  "why": "one film model serves every shot; choice by kept results is not built"
  }
 ]

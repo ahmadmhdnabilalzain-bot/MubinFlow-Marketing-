@@ -1034,8 +1034,8 @@
   "grade": "partial",
   "unit": "w-film-method",
   "plan": [
-   "A face close-up goes to Happy Wan, any other shot to Muse Video 2;",
-   "a test fails when a shot leaves this with no written reason."
+   "The model of each shot is chosen from kept side-by-side results or a",
+   "small test of both; a test fails when a shot has neither on file."
   ],
   "files": [
    "tools/lib/social-genfilm.mjs"
