@@ -40,7 +40,7 @@ import { labOf } from './build-lab.mjs';
 import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
 import { exportsOf, formatsOf } from './web-exports.mjs';
-import { onFileOf } from './web-facts.mjs';
+import { claimsNote, onFileOf } from './web-facts.mjs';
 import { hasSiteDocs } from './site-build/inputs.mjs';
 import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
@@ -257,6 +257,7 @@ export function buildMaker(deps = {}) {
       + `${conceptText(c)}\n[END DATA]\n\nBanned patterns (the page `
       + `is checked against them):\n${BANS}`
       + `\n\n${ctx.guidelines?.text ?? ''}`
+      + `\n\n${claimsNote(onFileOf(ctx.order))}`
       + differenceNote(ctx.differences);
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: 'website-build: dry; live is off', plan: { task } };

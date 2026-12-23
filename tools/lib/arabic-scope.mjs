@@ -76,6 +76,11 @@ export const RULES = [
     'tools/lib/site-legal-offer.mjs'],
   'verb forms, headings and claim words the site text checks look for; '
     + 'never shown'),
+  M(['tools/lib/concept-rivals.mjs', 'tools/lib/web-facts.mjs',
+    'tools/lib/web-runtime/section/claims.mjs',
+    'tools/lib/web-claims.mjs'],
+  'joining words, currency words, agreement words and result words the '
+    + 'code matches in a client\'s text; never shown'),
   G('tools/lib/site-copy-fixed.mjs', 'the names of the two languages on '
     + 'the switch, each in its own script'),
   G('tools/lib/site-filed.mjs', 'the check that a filed line ends as a '

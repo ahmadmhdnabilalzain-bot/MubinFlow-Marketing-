@@ -107,6 +107,22 @@ const declared = (rows) => rows.reduce((n, r) => n + r.d.budget.gzipBytes, 0);
 
 const head = (html, add) => html.replace(/<\/head>/i, `${add}\n</head>`);
 
+const NEEDS_FILE = { testimonials: 'testimonials', 'price-table': 'prices' };
+
+/** A claims block of a client who filed nothing is taken off the page:
+ * the page is built without it, and none of its words go out. */
+function withoutUnfiled(html, onFile) {
+  const notes = [];
+  let out = html;
+  for (const m of parseMounts(html).reverse()) {
+    const need = NEEDS_FILE[m.id];
+    if (!need || m.broken || onFile?.[need]?.length) continue;
+    out = out.slice(0, m.start) + out.slice(m.end);
+    notes.push(`${m.id}: left off, the client filed no ${need}`);
+  }
+  return { html: out, notes };
+}
+
 /** Assembles the page. `ctx`: { dir, files, catalogueFile, limits,
  * shape, onFile } (files: paths of the order's files in the build folder;
  * onFile: the client's filed testimonials and prices, web-facts.mjs). */
@@ -120,8 +136,11 @@ export async function assemble(html, ctx) {
   const made = await bakeAll(html, ctx, cat);
   if (made.faults.length) return { ok: false, faults: made.faults };
   html = made.html;
+  const left = withoutUnfiled(html, ctx.onFile);
+  html = left.html;
+  const { notes } = left;
   const mounts = parseMounts(html);
-  if (!mounts.length) return { ok: true, html, baked: made.baked,
+  if (!mounts.length) return { ok: true, html, baked: made.baked, notes,
     blocks: made.baked.map((b) => b.id) };
   const rows = await checkAll(mounts, cat, ctx);
   const faults = rows.flatMap((r) => r.faults);
@@ -157,7 +176,7 @@ export async function assemble(html, ctx) {
     hash}"></script>`;
   const out = assembledFaults(head(done.html, tag), ctx.dir, lim, file);
   return out.length ? { ok: false, faults: out } : { ok: true,
-    html: head(done.html, tag), baked: made.baked,
+    html: head(done.html, tag), baked: made.baked, notes,
     blocks: [...new Set([...mounts.map((m) => m.id),
       ...made.baked.map((b) => b.id)])],
     runtime: { file, hash, gzip: zlib.gzipSync(code).length,
