@@ -61,7 +61,7 @@ export function site(lang: "en" | "ar"): SiteData {
       }).slice(0, 4) },
     blog: { site: { client: "test-client", name: "Test Client",
       baseUrl: "https://test-client.example", lang }, posts },
-    shop: { products: [
+    shop: { action: "/api/shop", products: [
       product("tea", "Saffron tea", "شاي الزعفران", 4500),
       product("gone", "Sold out", "نفد", 1000, 0)], policy },
   };

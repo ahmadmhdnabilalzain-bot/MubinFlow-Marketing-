@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:commerce",
+ "textHash": [
+  "127e23a65fdb219a99e13158198daa871e28ce80c92056ece6d9",
+  "f282310b381f"
+ ],
+ "lines": [
+  {
+   "id": "client.commerce.bookTitle",
+   "ar": "احجز موعدًا",
+   "en": "Book a time"
+  },
+  {
+   "id": "client.commerce.free",
+   "ar": "المواعيد المتاحة",
+   "en": "Free times"
+  },
+  {
+   "id": "client.commerce.noTimes",
+   "ar": "لا توجد مواعيد متاحة الآن.",
+   "en": "No free times just now."
+  },
+  {
+   "id": "client.commerce.nameLabel",
+   "ar": "الاسم الكامل",
+   "en": "Full name"
+  },
+  {
+   "id": "client.commerce.contact",
+   "ar": "الجوال أو البريد الإلكتروني",
+   "en": "Mobile or email"
+  },
+  {
+   "id": "client.commerce.take",
+   "ar": "احجز هذا الموعد",
+   "en": "Book this time"
+  },
+  {
+   "id": "client.commerce.move",
+   "ar": "انقل إلى هذا الموعد",
+   "en": "Move to this time"
+  },
+  {
+   "id": "client.commerce.cancelAsk",
+   "ar": "هل تريد إلغاء هذا الحجز؟",
+   "en": "Cancel this booking?"
+  },
+  {
+   "id": "client.commerce.cancelYes",
+   "ar": "إلغاء الحجز",
+   "en": "Cancel the booking"
+  },
+  {
+   "id": "client.commerce.payArrival",
+   "ar": "الدفع عند الوصول. لا يؤخذ أي مبلغ في هذه الصفحة.",
+   "en": [
+    "You pay on arrival. No payment is taken on this ",
+    "page."
+   ]
+  },
+  {
+   "id": "client.commerce.payDelivery",
+   "ar": "الدفع عند الاستلام. لا يؤخذ أي مبلغ في هذه الصفحة.",
+   "en": [
+    "You pay on delivery. No payment is taken on this ",
+    "page."
+   ]
+  },
+  {
+   "id": "client.commerce.shopTitle",
+   "ar": "متجرنا",
+   "en": "Our shop"
+  },
+  {
+   "id": "client.commerce.quantity",
+   "ar": "الكمية",
+   "en": "Quantity"
+  },
+  {
+   "id": "client.commerce.soldOut",
+   "ar": "نفدت الكمية",
+   "en": "Sold out"
+  },
+  {
+   "id": "client.commerce.order",
+   "ar": "أرسل الطلب",
+   "en": "Place the order"
+  },
+  {
+   "id": "client.commerce.placed",
+   "ar": "تم تسجيل طلبك. رقم الطلب: {id}",
+   "en": "Your order is placed. Order number: {id}"
+  },
+  {
+   "id": "client.commerce.orderTotal",
+   "ar": "المبلغ المطلوب: {total}",
+   "en": "Total to pay: {total}"
+  },
+  {
+   "id": "client.commerce.payNow",
+   "ar": "ادفع في الصفحة الآمنة",
+   "en": "Pay on the secure page"
+  },
+  {
+   "id": "client.commerce.paid",
+   "ar": "استلمنا دفعتك.",
+   "en": "Your payment is received."
+  },
+  {
+   "id": "client.commerce.unpaid",
+   "ar": "لم يُدفع هذا الطلب بعد.",
+   "en": "This order is not paid yet."
+  },
+  {
+   "id": "client.commerce.late",
+   "ar": "انتهت مهلة هذا الطلب، وسيُعاد إليك المبلغ.",
+   "en": [
+    "This order had expired. Your payment is being ",
+    "returned."
+   ]
+  },
+  {
+   "id": "client.commerce.lapsed",
+   "ar": "انتهت مهلة هذا الطلب. لم يؤخذ أي مبلغ.",
+   "en": "This order had expired. Nothing was taken."
+  },
+  {
+   "id": "client.commerce.taken",
+   "ar": "حُجز هذا الموعد للتو. اختر موعدًا آخر.",
+   "en": "That time was just taken. Choose another."
+  },
+  {
+   "id": "client.commerce.noStock",
+   "ar": "بعض المنتجات لم تعد متوفرة.",
+   "en": "An item is no longer available."
+  },
+  {
+   "id": "client.commerce.badForm",
+   "ar": "يرجى مراجعة البيانات وإرسالها مرة أخرى.",
+   "en": "Please check the details and send them again."
+  },
+  {
+   "id": "client.commerce.tooMany",
+   "ar": "محاولات كثيرة. يرجى الانتظار ثم المحاولة مرة أخرى.",
+   "en": "Too many tries. Please wait and try again."
+  },
+  {
+   "id": "client.commerce.closedPage",
+   "ar": "هذه الصفحة غير متاحة بعد.",
+   "en": "This page is not open yet."
+  },
+  {
+   "id": "client.commerce.back",
+   "ar": "رجوع",
+   "en": "Back"
+  }
+ ],
+ "date": "2026-12-23",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary afbab3710dd4",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.commerce.placed",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  }
+ ]
+}

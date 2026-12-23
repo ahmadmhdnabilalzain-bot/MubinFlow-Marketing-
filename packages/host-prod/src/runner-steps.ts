@@ -28,6 +28,7 @@ import {
 import { pgRecords } from "./kv";
 import { allOrderWatch } from "./order-watch";
 import { outboxChannel, queueTeamAlert } from "./runner-outbox";
+import { commerceSweep } from "./commerce-shop";
 import { serviceHost, serviceJobs } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";
 import type { MailTransport } from "./mail-transport";
@@ -273,6 +274,7 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     lessonsExportStep(h), siteBarStep(h, w),
     deliveryStep(h, w),
     mailStep(h, w),
+    { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },
     renewalStep(h), paymentsStep(h),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
       ...nd, ops: h.ports.store, clients: clientsOf(h) }) },

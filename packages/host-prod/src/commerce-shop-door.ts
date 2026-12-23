@@ -1,0 +1,61 @@
+// The public shop routes under /site/<client>/.
+import { randomUUID } from "node:crypto";
+import { money, type Cart } from "@payroll/marketing-site-shop";
+import type { ProdHost } from "./build";
+import { note, page, say, shopPage, type Ctx } from "./commerce-pages";
+import type { Saved } from "./commerce-settings";
+import {
+  doorOf, orderNow, orderState, shopStock, type CommerceDeps,
+} from "./commerce-shop";
+
+const ID = /^[0-9a-f-]{36}$/;
+
+const cartOf = (form: Record<string, string>): Cart => ({
+  lines: Object.entries(form).flatMap(([k, v]) =>
+    k.startsWith("qty_") && Number(v) > 0
+      ? [{ productId: k.slice(4), qty: Number(v) }] : []) });
+
+export async function shopFront(h: ProdHost, deps: CommerceDeps, c: Ctx,
+  client: string, s: Saved, add: string | null): Promise<Response> {
+  const left = await shopStock(h, deps, client, s);
+  return shopPage(c, s, { action: `${c.base}/shop/order`, order:
+    randomUUID(), online: !!doorOf(deps, client, s), add,
+  left: left.products });
+}
+
+/** The order's own page: what was placed and how it is paid. */
+export async function orderPage(h: ProdHost, deps: CommerceDeps, c: Ctx,
+  client: string, s: Saved, id: string, pay?: string): Promise<Response> {
+  const r = await orderState(h, deps, client, s, id);
+  if (!r.ok) {
+    return note(c, say(c, "shopTitle"), "closedPage", `${c.base}/shop`, 404);
+  }
+  const o = r.value;
+  const state = o.state === "cancelled" ? "lapsed"
+    : o.state === "refunded" || o.state === "refund-requested" ? "late"
+      : o.payment ? "payDelivery" : o.state === "awaiting-payment"
+        ? "unpaid" : "paid";
+  const link = pay && o.state === "awaiting-payment"
+    ? `<p><a href="${pay}">${say(c, "payNow")}</a></p>` : "";
+  return page(c, say(c, "shopTitle"), `<p>${say(c, "placed", { id: o.id })}`
+    + `</p><p>${say(c, "orderTotal", { total: money(o.totalFils, c.lang) })}`
+    + `</p><p role="status">${say(c, state)}</p>${link}`);
+}
+
+export async function shopPost(h: ProdHost, deps: CommerceDeps, c: Ctx,
+  client: string, s: Saved, form: Record<string, string>):
+Promise<Response> {
+  const at = `${c.base}/shop`, title = say(c, "shopTitle");
+  const long = Object.values(form).some((v) => v.length > 300);
+  if (!ID.test(form.order ?? "") || long) {
+    return note(c, title, "badForm", at, 400);
+  }
+  const r = await orderNow(h, deps, client, s, form.order!, cartOf(form),
+    form);
+  if (!r.ok) {
+    return note(c, title, r.code === "no-stock" ? "noStock" : "badForm", at,
+      409);
+  }
+  const pay = "pay" in r ? String(r.pay) : undefined;
+  return orderPage(h, deps, c, client, s, r.value.id, pay);
+}
