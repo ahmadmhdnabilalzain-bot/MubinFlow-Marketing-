@@ -3,7 +3,7 @@
 // `pilot page <folder>` builds the page only.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readDecisions } from "./decisions";
+import { readDecisions, sourcesOf } from "./decisions";
 import { drive } from "./driver";
 import { openPilot } from "./host";
 import { buildPage } from "./page";
@@ -19,8 +19,7 @@ async function run(folder: string) {
   const parallel = d.decisions.parallel
     ?? (Number.isInteger(fromEnv) && fromEnv >= 1 ? fromEnv : undefined);
   const o = await openPilot({ folder, root: ROOT, maxRuns,
-    sources: { ...(d.decisions.link ? { link: d.decisions.link } : {}),
-      ...d.decisions.sources },
+    sources: sourcesOf(d.decisions),
     ...(parallel === undefined ? {} : { parallel }),
     ...(process.env["MARKETING_PILOT_CLAUDE"] ? { claude:
       process.env["MARKETING_PILOT_CLAUDE"] } : {}) });
