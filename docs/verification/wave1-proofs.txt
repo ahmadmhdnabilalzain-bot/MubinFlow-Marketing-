@@ -43,3 +43,8 @@ org/pool-ingests.json
 skills/logo-designer/owner-terms.md
 tools/regen-text.mjs
 tools/lib/regen-record.mjs
+
+5. The browser tests start the app on a free port, or fail
+command: npx vitest run tests/e2e-launch.test.ts tests/e2e/client.test.ts tests/e2e/google-ads.test.ts (apps/web)
+launcher: 3 passed (stopped app, silent app, port already served)
+client browser test: 10 passed; google-ads browser test: 4 passed
