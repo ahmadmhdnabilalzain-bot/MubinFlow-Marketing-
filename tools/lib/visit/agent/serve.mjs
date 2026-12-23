@@ -15,7 +15,9 @@ export const allowed = (given, token) =>
   Boolean(token) && timingSafeEqual(digest(given), digest(token));
 
 /** A recording is closed this long before the 4 hours are up. */
-export const CLOSE_MS = 10 * 60_000;
+export const CLOSE_MS = 15 * 60_000;
+/** The longest an end waits for a copy to the store. */
+export const COPY_MS = 10 * 60_000;
 
 /** Ends the machine once, when it has been idle or alive too long. A
  * running recording is activity, and is closed before the limit. */
@@ -77,7 +79,7 @@ function sendFile(req, res, dir, name) {
 }
 
 /** The server. `run(name, args)` carries out a command. */
-export function agent({ token, run, life, dir, taken = () => {} }) {
+export function agent({ token, run, life, dir }) {
   return createServer(async (req, res) => {
     if (!allowed(req.headers['x-token'], token)) {
       return send(res, 403, { error: 'no' });
@@ -90,8 +92,6 @@ export function agent({ token, run, life, dir, taken = () => {} }) {
       }
       if (req.method === 'GET' && req.url.startsWith('/sum/')) {
         const f = path.join(dir, path.basename(req.url.slice(5)));
-        // the client asks for the sum once it holds the whole file
-        taken(path.basename(f));
         return send(res, 200, { sha256: await sha256(f) });
       }
       if (req.method === 'GET') return send(res, 200, { ready: true });

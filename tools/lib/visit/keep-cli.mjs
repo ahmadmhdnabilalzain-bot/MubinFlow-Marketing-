@@ -13,10 +13,12 @@ const slot = (lane) => `${lane}.store`;
 
 /** Whether the lane's machine is there and speaks as we do. One failed
  * check ends nothing: it may be in the middle of an upload. */
-async function answers(have, d) {
+async function answers(have, d, fresh) {
   for (let go = 0; go < 6; go++) {
     const h = await d.health(have);
-    if (h.ready) return h.store === STORE;
+    if (h.ready) {
+      return h.store === STORE && !(fresh && !(h.ageMin <= 10));
+    }
     await d.sleep(10_000);
   }
   return false;
@@ -24,10 +26,10 @@ async function answers(have, d) {
 
 /** The lane's store machine, rented if there is none that answers. */
 export async function store(lane, d = { rentKeeper, health, sleep,
-  terminate, clock: Date.now }) {
+  terminate, clock: Date.now }, { fresh = false } = {}) {
   let have = null;
   try { have = loadState(slot(lane)); } catch { /* none yet */ }
-  if (have && await answers(have, d)) return have;
+  if (have && await answers(have, d, fresh)) return have;
   const token = randomBytes(32).toString('hex');
   const got = { ...await d.rentKeeper({ lane, token,
     replaceId: have?.id }), token };

@@ -11,6 +11,7 @@ import { done, list, place, put } from './shelf.mjs';
 
 /** What this store speaks: an older one could overwrite. */
 export const STORE = 2;
+export const KEEP_MS = 5 * 3600_000;
 
 function get(req, res, file) {
   if (!fs.existsSync(file)) return send(res, 404, { error: 'no such file' });
@@ -30,7 +31,10 @@ async function answer(req, res, root) {
   const u = new URL(req.url, 'http://x');
   const seg = u.pathname.slice(1).split('/').map(decodeURIComponent);
   const [kind, site, name, ...more] = seg;
-  if (!kind) return send(res, 200, { ready: true, store: STORE });
+  if (!kind) {
+    return send(res, 200, { ready: true, store: STORE,
+      ageMin: Math.round(process.uptime() / 60) });
+  }
   if (kind === 'list') {
     return send(res, 200, list(root, site, u.searchParams.has('all')));
   }
@@ -64,7 +68,8 @@ export function keeper({ token, life, root }) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const life = live({ clock: Date.now, terminate,
+  // outlives the visit machines that copy their takes here
+  const life = live({ clock: Date.now, terminate, maxMs: KEEP_MS,
     idleMs: Number(process.env.VISIT_IDLE_MS) || undefined });
   keeper({ token: process.env.VISIT_TOKEN, life, root: '/workspace' })
     .listen(8080);

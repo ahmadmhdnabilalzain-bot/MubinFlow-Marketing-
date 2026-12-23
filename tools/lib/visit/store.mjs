@@ -36,7 +36,7 @@ export function keeperInput({ size, name, token, vol, idleMs, now }) {
     imageName: 'node:22-bookworm', containerDiskInGb: 10,
     networkVolumeId: vol.id, volumeMountPath: '/workspace',
     dataCenterId: vol.dataCenterId, ports: '8080/http',
-    terminateAfter: new Date(now + 4.25 * 3600_000).toISOString(),
+    terminateAfter: new Date(now + 5.25 * 3600_000).toISOString(),
     dockerArgs: 'bash -c "mkdir -p /opt/visit && echo $VISIT_BOOT '
       + '| base64 -d | tar xz -C /opt/visit && node /opt/visit/keeper.mjs"',
     env: Object.entries(env).map(([key, value]) => ({ key, value })) };
