@@ -21,13 +21,27 @@ export function parseArgs(argv) {
   return out;
 }
 
-export function refusal({ branch, reason }) {
+/** The branches the open pull requests to main come from: the one in
+ * use is the integration branch, whatever its name. A remote on this
+ * disk holds no pull requests. Throws when GitHub cannot be asked. */
+export function openHeads(cwd) {
+  const url = git(cwd, ['remote', 'get-url', 'origin']);
+  if (url.startsWith('file:') || fs.existsSync(path.resolve(cwd, url))) {
+    return [];
+  }
+  return execFileSync('gh', ['api',
+    'repos/{owner}/{repo}/pulls?state=open&base=main&per_page=100',
+    '--jq', '.[].head.ref'], { cwd, encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'] }).split('\n').filter(Boolean);
+}
+
+export function refusal({ branch, reason }, heads = []) {
   if (!branch) return 'a branch name is required';
   if (!reason || !reason.trim()) return 'a non-empty --reason is required';
   // git matches a partial ref too: heads/main deletes main
   const bare = branch.replace(/^(refs\/)?(remotes\/)?(origin\/|heads\/)*/,
     '');
-  if (PROTECTED.includes(bare)) return `refusing to delete ${bare}`;
+  if ([...PROTECTED, ...heads].includes(bare)) return `refusing to delete ${bare}`;
   return '';
 }
 
@@ -46,9 +60,18 @@ export function branchHead(cwd, branch) {
   return '';
 }
 
+function heldByPull(args, cwd) {
+  let heads;
+  try { heads = openHeads(cwd); } catch (e) {
+    return 'cannot tell which branch the open pull request to main comes '
+      + `from, so nothing is deleted: ${e.message.split('\n')[0]}`;
+  }
+  return refusal(args, heads);
+}
+
 export function run(argv, cwd = process.cwd()) {
   const args = parseArgs(argv);
-  const why = refusal(args);
+  const why = refusal(args) || heldByPull(args, cwd);
   if (why) return { code: 1, message: why };
   const { branch, reason, dryRun } = args;
   const head = branchHead(cwd, branch);
