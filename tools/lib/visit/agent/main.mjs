@@ -2,6 +2,7 @@
 // a clean environment (a visited page sees no key and no token), then
 // the server.
 import { execFile, spawn } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { pageChannel } from './cdp.mjs';
@@ -9,7 +10,9 @@ import { applyMode, BROWSER_SCALE, SCREEN } from './screen.mjs';
 import { proof, recorder } from './recorder.mjs';
 import { FPS, go, RENDERER } from './pageops.mjs';
 import { runner } from './commands.mjs';
-import { agent, lifetime } from './serve.mjs';
+import { agent, CLOSE_MS, COPY_MS, live, VISIT_MS } from './serve.mjs';
+import { copier } from './copier.mjs';
+import { sha256 } from './shelf.mjs';
 import { terminate } from './end.mjs';
 import { LIGHT } from './light.mjs';
 
@@ -44,11 +47,13 @@ function browser() {
   c.on('exit', () => setTimeout(browser, 1000));
 }
 
-const m = { mode: 'desktop', count: 0, dir: DIR, x, sleep, status: 0,
+const m = { mode: 'desktop', count: 0, unfetched: new Set(),
+  lane: process.env.VISIT_LANE || 'main', dir: DIR, x, sleep, status: 0,
   clock: Date.now, pointer: { x: 1280, y: 720 }, lightPage: LIGHT_URL,
   read: (f) => fs.readFile(f), size: async (f) => (await fs.stat(f)).size };
 
 function onEvent(method, p, send) {
+  if (m.net && method.startsWith('Network.')) m.net.push([method, p]);
   if (method === 'Network.responseReceived' && p.type === 'Document'
     && p.frameId === m.frame) m.status = p.response.status;
   if (method === 'Page.javascriptDialogOpening') {
@@ -70,6 +75,16 @@ Object.assign(m, page, { go: (url) => go(m, url),
   fps: () => page.evaluate(FPS),
   renderer: () => page.evaluate(RENDERER) });
 m.rec = recorder(m);
+m.hash = (name) => sha256(`${DIR}/${String(name).replaceAll('/', '')}`);
+m.copy = copier({ dir: DIR, lane: m.lane, unfetched: m.unfetched });
+
+/** Closes a take and lets its copy finish before the machine goes. */
+async function endAll(why) {
+  if (m.rec.on()) await m.rec.stop().catch((e) => console.log(e.message));
+  m.copy.retry();
+  await m.copy.wait(COPY_MS);
+  await terminate(why);
+}
 
 createServer((q, r) => r.writeHead(200, { 'content-type': 'text/html' })
   .end(LIGHT)).listen(9001, '127.0.0.1');
@@ -77,8 +92,12 @@ browser();
 await sleep(6000);
 m.proof = await proof(m, LIGHT_URL).catch((e) => ({ refusal: e.message }));
 console.log('proof', JSON.stringify(m.proof));
-const life = lifetime({ clock: Date.now, terminate,
-  idleMs: Number(process.env.VISIT_IDLE_MS) || undefined });
-setInterval(life.tick, 10_000);
+const born = Number(process.env.VISIT_BOOT_AT) || Date.now();
+m.endsAt = born + VISIT_MS;
+m.closing = () => Date.now() - born >= VISIT_MS - CLOSE_MS;
+const life = live({ clock: Date.now, terminate: endAll, born, maxMs: VISIT_MS,
+  idleMs: Number(process.env.VISIT_IDLE_MS) || undefined,
+  recording: () => Boolean(m.rec.on()) || m.copy.holds(),
+  close: () => m.rec.stop().catch((e) => console.log(e.message)) });
 agent({ token: process.env.VISIT_TOKEN, run: runner(m), life, dir: DIR })
-  .listen(8080);
+  .listen(8080, () => writeFileSync('/visit-up', ''));

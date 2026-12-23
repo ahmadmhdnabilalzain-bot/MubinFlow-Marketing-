@@ -6,6 +6,7 @@ import { clickRefusal, drawRefusal, IN_FIELD } from './guards.mjs';
 import { drag, glide, press, swipe, tap, wheel } from './hands.mjs';
 import { lookArgs, proof } from './recorder.mjs';
 import { open } from './pageops.mjs';
+import { figures } from './figures.mjs';
 
 const num = (v, name) => {
   if (!Number.isFinite(Number(v))) throw new Error(`${name} is no number`);
@@ -166,11 +167,31 @@ export const COMMANDS = {
   desktop: (m, a) => size(m,
     String(a.size) === '1080' ? 'desktop1080' : 'desktop'),
   record,
+  figures,
   fps: async (m) => ({ fps: await m.fps(), mode: m.mode }),
   gpu: async (m) => ({ renderer: await m.renderer(), card: (await m.x.run(
     'nvidia-smi', ['--query-gpu=name', '--format=csv,noheader'])).trim() }),
-  proof: async (m) => (m.proof = await proof(m, m.lightPage)),
+  proof: async (m) => {
+    if (m.rec.on()) throw new Error('stop the recording first');
+    m.proof = await proof(m, m.lightPage);
+    return m.proof;
+  },
+  taken: async (m, a) => {
+    if (a.name !== m.rec.on() && await m.hash(a.name) === a.sha256) {
+      m.unfetched.delete(a.name);
+    }
+    return { unfetched: [...m.unfetched] };
+  },
+  store: async (m, a) => {
+    m.copy.use({ id: String(a.id), token: String(a.token) });
+    return { copies: true };
+  },
   status: async (m) => ({ mode: m.mode, recording: m.rec.on(),
+    endsInMin: m.endsAt ? Math.round((m.endsAt - m.clock()) / 60_000) : null,
+    unfetched: [...(m.unfetched ?? [])],
+    stored: m.copy?.stored() ?? [], copying: m.copy?.busy() ?? false,
+    copyError: m.copy?.error() ?? null,
+    copyWaiting: m.copy?.waiting?.() ?? [],
     url: await m.evaluate('location.href') }),
 };
 

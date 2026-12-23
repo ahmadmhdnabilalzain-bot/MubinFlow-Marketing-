@@ -2,6 +2,7 @@
 // and the proof that the card really draws what a person would see.
 import { MODES, rect, SCREEN } from './screen.mjs';
 import { drawRefusal } from './guards.mjs';
+import { stamp } from './names.mjs';
 
 const grab = (size, x = 0, y = 0) => ['-f', 'x11grab', '-video_size',
   size, '-i', `:99+${x},${y}`];
@@ -47,20 +48,47 @@ export function recorder(m) {
   let now = null;
   async function start() {
     if (now) throw new Error(`already recording ${now.name}`);
-    const name = `rec-${String(m.count += 1).padStart(3, '0')}-${m.mode}`;
+    if (m.closing?.()) {
+      throw new Error('this machine is near its 4 hours: start another');
+    }
+    const n = String(m.count += 1).padStart(3, '0');
+    const name = `rec-${stamp(m.clock())}-${m.lane}-${n}-${m.mode}`;
     const file = `${m.dir}/${name}.mp4`;
     const child = m.x.spawn('ffmpeg', recordArgs(m.mode, file));
     now = { name: `${name}.mp4`, child, at: m.clock() };
+    // listed from its first frame: whatever happens, it is not forgotten
+    m.unfetched?.add(now.name);
+    const mine = now;
+    child.done.then(() => {
+      if (now !== mine || mine.stopping) return;
+      now = null;
+      m.copy?.add(mine.name);
+    });
     return { recording: now.name, size: rect(m.mode) };
   }
-  async function stop() {
-    if (!now) throw new Error('nothing is being recorded');
-    const { name, child, at } = now;
-    now = null;
+  /** A second stop while one is finalising is that same stop. */
+  function stop() {
+    if (!now) {
+      return Promise.reject(new Error('nothing is being recorded'));
+    }
+    now.stopping ??= finish(now);
+    return now.stopping;
+  }
+  async function finish({ name, child, at }) {
     child.stdin.write('q');
-    await child.done;
-    return { recording: name, seconds: Math.round((m.clock() - at) / 1000),
-      bytes: await m.size(`${m.dir}/${name}`) };
+    const code = await child.done;
+    now = null;
+    m.copy?.add(name);
+    const file = `${m.dir}/${name}`;
+    const seconds = Math.round(Number(await m.x.run('ffprobe', ['-v',
+      'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file])));
+    const asked = Math.round((m.clock() - at) / 1000);
+    if (code !== 0 || !(seconds > 0)) {
+      throw new Error(`${name}: the recorder failed (exit ${code}); `
+        + `${seconds || 0} of ${asked} s were written`);
+    }
+    return { recording: name, seconds, askedSeconds: asked,
+      bytes: await m.size(file) };
   }
   return { start, stop, on: () => now?.name ?? null };
 }

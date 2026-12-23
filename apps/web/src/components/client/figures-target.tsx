@@ -7,6 +7,7 @@ import { intlTag, isLocale } from "../../i18n/config";
 import { num } from "../../lib/format";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
+import { FigureLine } from "./figure-line";
 import { FiguresChart } from "./chart";
 
 const TONE = { ahead: "accent", "on-the-path": "accent", behind: "warn",
@@ -28,8 +29,11 @@ export async function TargetView({ c, operator }:
       <div className="min-w-0">
         <h3 className="text-lg font-semibold">{name}</h3>
         <p className="text-xs text-ink-2">{platform}</p></div>
-      <Badge tone={TONE[c.standing]}>{t(`standing.${c.standing}`)}</Badge>
+      {c.actual === null ? null
+        : <Badge tone={TONE[c.standing]}>
+          {t(`standing.${c.standing}`)}</Badge>}
     </div>
+    <FigureLine facts={c} locale={locale} />
     {c.standing === "not-read" ? null : <p className="mt-3 flex flex-wrap
       items-baseline gap-x-2">
       <span dir="ltr" className="text-4xl font-semibold tracking-tight"

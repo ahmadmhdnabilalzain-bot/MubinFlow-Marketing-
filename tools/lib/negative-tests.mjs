@@ -8,6 +8,12 @@ import { parse } from '@babel/parser';
 const NEG_ASSERT = new RegExp('^(doesNot(Match|Throw|Reject)'
   + '|not(Deep)?(Strict)?Equal|notDeepStrictEqual)$');
 const ABSENCE = /\.(includes|some|test|has)\(/;
+const EMPTY = /^\[\s*\]$/;
+
+/** Does `.matcher(arg)` say only that nothing is there? */
+const nothing = (name, arg) => name === 'toBeUndefined'
+  || (/^to(Strict)?Equal$/.test(name) && EMPTY.test(arg ?? ''))
+  || (name === 'toHaveLength' && arg === '0');
 
 /** 'negative', 'positive' or null for a node that is no assertion.
  * `of` gives a node's own source text. */
@@ -19,14 +25,19 @@ function kind(node, of) {
     ? of(node.callee.object) : '';
   if (/^expect(\.soft)?\(/.test(object)) {
     if (/\.not$/.test(object)) return 'negative';
-    const off = node.callee.property.name === 'toBe' && args[0] === 'false';
-    return off && ABSENCE.test(object) ? 'negative' : 'positive';
+    const name = node.callee.property.name;
+    const off = name === 'toBe' && args[0] === 'false';
+    return (off && ABSENCE.test(object)) || nothing(name, args[0])
+      ? 'negative' : 'positive';
   }
   const m = /^(?:assert|t\.assert)(?:\.strict)?(?:\.(\w+))?$/.exec(callee);
   if (m) {
     const name = m[1] ?? 'ok';
     if (NEG_ASSERT.test(name)) return 'negative';
     if (name === 'ok' && args[0]?.startsWith('!')) return 'negative';
+    if (/^(deep)?(Strict)?Equal$/i.test(name) && EMPTY.test(args[1] ?? '')) {
+      return 'negative';
+    }
     if (/equal/i.test(name) && args[1] === 'false'
       && ABSENCE.test(args[0])) return 'negative';
     return 'positive';

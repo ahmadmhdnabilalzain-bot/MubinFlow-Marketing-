@@ -86,6 +86,13 @@ const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
 grossFils: 96_000 };
 const ok = <T,>(value: T) => ({ ok: true as const, value });
 
+// what each order can do now is its own module's business
+vi.mock("../src/server/data/order-truth", () => ({
+  truthOf: async (_s: unknown, _c: string,
+    orders: { id: string; state: string }[]) => new Map(orders.map((o) =>
+    [o.id, { payable: o.state !== "paid", step: null }])),
+  payableNow: async (_c: string, _o: string, state: string) =>
+    state !== "paid" }));
 vi.mock("../src/server/data/mine-timeline", () => ({
   timelineOfClient: async () => ok({ website: true, pay: true,
     entries: [{ step: "paid", at: "2026-12-01T09:00:00.000Z",

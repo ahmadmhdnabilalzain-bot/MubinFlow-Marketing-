@@ -1,45 +1,162 @@
 {
+ "/client": [
+  "Done",
+  "NO",
+  "Noor",
+  "Notifications",
+  "Now"
+ ],
  "/client/account": [
+  "NO",
+  "Notifications",
   "Notifications are blocked in this browser. Allow them in the",
-  "Tell me when something needs me"
+  "Tell me when something needs me",
+  "TikTok posts"
+ ],
+ "/client/ads-figures": [
+  "NO",
+  "Notifications"
+ ],
+ "/client/brief": [
+  "NO",
+  "Notifications"
+ ],
+ "/client/chat": [
+  "NO",
+  "Notifications"
+ ],
+ "/client/connect/[id]": [
+  "Instagram",
+  "NO",
+  "Notifications"
+ ],
+ "/client/connect/google-ads-account": [
+  "NO",
+  "Notifications"
+ ],
+ "/client/connect/tiktok-ads-account": [
+  "NO",
+  "Notifications",
+  "TikTok"
  ],
  "/client/documents": [
+  "NO",
   "Nothing to approve yet",
+  "Notifications",
   "Your website documents appear here when they are ready"
  ],
  "/client/figures": [
   "Each figure beside the period before, per",
+  "NO",
   "No figures to compare yet",
-  "This period against the one before"
+  "Notifications",
+  "This period against the one before",
+  "days"
+ ],
+ "/client/finish/[job]": [
+  "NO",
+  "Notifications"
  ],
  "/client/job/[job]": [
   "Approve this version",
   "Ask for this change",
+  "Changes",
+  "Domain",
   "Final approval",
+  "Host",
+  "NO",
+  "Notifications",
+  "Payment",
+  "Registrar",
+  "Save",
   "The build can start",
   "The live site has not been checked yet",
   "This order is paid",
   "What should change",
   "Where is the site hosted"
  ],
+ "/client/job/[job]/concepts": [
+  "NO",
+  "Notifications"
+ ],
  "/client/learnt": [
+  "NO",
   "Nothing yet. When you tell us what you like, it appears here",
+  "Notifications",
   "We keep these for all your work. Remove any line that is not",
   "What we have learnt about how you like things"
  ],
+ "/client/logo/[order]": [
+  "NO",
+  "Notifications"
+ ],
+ "/client/messages": [
+  "NO",
+  "Notifications"
+ ],
+ "/client/month/[order]": [
+  "Also shared as",
+  "Approve",
+  "Calendar",
+  "Every post of your month is made and has its date and time.",
+  "Instagram",
+  "NO",
+  "Notifications",
+  "Posts",
+  "Send your change",
+  "Tap",
+  "Waiting for you",
+  "What should change",
+  "What we have learnt about how you like things",
+  "Your month",
+  "at",
+  "day to jump to its post",
+  "post or tell us what to change. Nothing is approved without",
+  "story"
+ ],
+ "/client/orders": [
+  "NO",
+  "Notifications"
+ ],
+ "/client/piece/[id]": [
+  "Fresh from the oven at seven. Come early, they go fast",
+  "Instagram",
+  "NO",
+  "Notifications"
+ ],
  "/client/plan": [
+  "AED",
+  "NO",
+  "Notifications",
   "Your website, full price"
+ ],
+ "/client/preview/[job]": [
+  "NO",
+  "Notifications"
  ],
  "/client/profile": [
   "Add something",
+  "Brand",
+  "Change",
+  "Change: Consistent and clean on Instagram posts",
+  "Change: Dermatology and aesthetics clinic, one branch",
+  "Change: No before-and-after images until consent forms exist",
+  "Change: No cure or guaranteed result",
+  "Change: No naming",
+  "Change: No paid ads before the advertisement licence number",
+  "Change: No price comparison with another clinic",
+  "Change: Paid search; Paid social; Content; Site fixes",
+  "Change: We run",
   "Consistent and clean on Instagram posts",
   "Dermatology and aesthetics clinic, one branch",
   "From the signed brief of job C-",
+  "NO",
   "No before-and-after images until consent forms exist",
   "No cure or guaranteed result",
   "No naming",
   "No paid ads before the advertisement licence number",
   "No price comparison with another clinic",
+  "Notifications",
   "Paid search; Paid social; Content; Site fixes",
   "The business",
   "We run",
@@ -48,31 +165,10 @@
   "Your business",
   "Your profile",
   "doctor reviews all medical content",
+  "patient",
   "skin clinic in Dubai: laser and facials",
+  "staff, three doctors; sells co",
   "staff, three doctors; sells consultations, laser hair remova"
- ],
- "/client/questions": [
-  "Advertising accounts",
-  "Analytics and tags",
-  "CRM and messaging platforms",
-  "Comments from the audience",
-  "Consider Arabic for content creation",
-  "Customer list and email",
-  "Messages kept on the platform",
-  "My WhatsApp",
-  "No, leave them out",
-  "Pages and profiles",
-  "Prices or special offers in the campaign",
-  "Search console",
-  "Store and product feed",
-  "The agency replies",
-  "The brand's own files",
-  "The emirate of my trade licence",
-  "The whole UAE",
-  "Website and domain",
-  "Where interested people are sent",
-  "Where to focus",
-  "Yes, show them"
  ],
  "/client/setup": [
   "Advertising accounts",
@@ -81,9 +177,12 @@
   "Comments from the audience",
   "Consider Arabic for content creation",
   "Customer list and email",
+  "Messages",
   "Messages kept on the platform",
   "My WhatsApp",
+  "NO",
   "No, leave them out",
+  "Notifications",
   "Pages and profiles",
   "Prices or special offers in the campaign",
   "Search console",
@@ -95,6 +194,23 @@
   "Website and domain",
   "Where interested people are sent",
   "Where to focus",
-  "Yes, show them"
+  "Yes, show them",
+  "reply"
+ ],
+ "/client/study": [
+  "NO",
+  "Notifications"
+ ],
+ "/client/tiktok": [
+  "NO",
+  "No TikTok post is waiting for your choices",
+  "Notifications",
+  "TikTok asks you to make these choices yourself for each post",
+  "TikTok posts",
+  "post only after you save its choices"
+ ],
+ "/client/waiting": [
+  "NO",
+  "Notifications"
  ]
 }

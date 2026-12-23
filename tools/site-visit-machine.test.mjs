@@ -88,7 +88,9 @@ function cloud({ balance = 20, free = CARDS, pods = [] } = {}) {
     }
     log.push([q.includes('Terminate') ? 'end' : 'rent', v.i]);
     if (q.includes('Terminate')) return {};
-    if (!free.includes(v.i.gpuTypeId)) throw new Error('none free');
+    if (!free.includes(v.i.gpuTypeId)) {
+      throw new Error('RunPod: There are no longer any instances available');
+    }
     return { podFindAndDeployOnDemand: { id: 'new', costPerHr: 0.9,
       vcpuCount: 16 } };
   };
@@ -99,7 +101,8 @@ test('renting: the card order, our own forgotten machine only', async () => {
   const pods = [{ id: 'old', name: 'mf-site-visit-a' },
     { id: 'b', name: 'mf-site-visit-b' }, { id: 'o', name: 'gpu-studio' }];
   const c = cloud({ pods, free: CARDS.slice(2) });
-  const r = await rent({ lane: 'a', token: 't', gql: c.gql, cap: () => {} });
+  const r = await rent({ lane: 'a', token: 't', gql: c.gql, cap: () => {},
+    replace: true, may: async () => true });
   assert.equal(r.card, CARDS[2]);
   assert.deepEqual(c.log.filter((l) => l[0] === 'end').map((l) => l[1]),
     [{ podId: 'old' }]);

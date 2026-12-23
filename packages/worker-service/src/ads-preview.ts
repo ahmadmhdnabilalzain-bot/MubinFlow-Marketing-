@@ -88,6 +88,10 @@ function planWords(plan: AdsPlan, cs: AdsCreative[]) {
 const roundWords = (ok: boolean, n: number) => adsLine(
   ok ? "ads-preview.roundOk" : "ads-preview.roundOut", { n });
 
+/** The key of the mail that shows a plan's ads to the client. */
+export const adsShownKey = (order: string, plan: string): string =>
+  `ads-preview/${order}/${plan}/shown`;
+
 export function adsPreviewOver(e: Env, make: CreativeMaker =
   standInCreatives, now: () => string = () => new Date().toISOString()):
   AdsPreviewPort {
@@ -107,8 +111,9 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
           creatives.length);
         await e.records.put(SHOWN, key, shown);
       }
-      await mail(client, `${order}/${plan.id}/shown`,
-        planWords(plan, shown.creatives), shown.link);
+      await queueClientMessage(e, { client,
+        key: adsShownKey(order, plan.id), kind: "stage", at: now(),
+        ...planWords(plan, shown.creatives), link: shown.link });
       return shown;
     },
     async acts(client, order) {

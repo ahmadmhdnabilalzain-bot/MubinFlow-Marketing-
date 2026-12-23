@@ -155,6 +155,16 @@ test("a refused file in a knowledge folder is kept, not lost", async () => {
     "lab/private/pool-ingest/extra.md.rejected"), "utf8"), REPLY);
 });
 
+test("a refused dry run leaves the author's file as it is", async () => {
+  const r = root();
+  put(r, "skills/a/reply.md", REPLY);
+  const out = await go(r, path.join(r, "skills/a/reply.md"), "website",
+    "craft", { dry: true });
+  assert.equal(out.ok, false);
+  assert.equal(fs.readFileSync(path.join(r, "skills/a/reply.md"), "utf8"),
+    REPLY);
+});
+
 test("a name that is not a service or segment is refused", async () => {
   const r = root();
   await assert.rejects(go(r, stage(CLEAN), "nowhere", "craft"),

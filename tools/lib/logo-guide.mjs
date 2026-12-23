@@ -7,6 +7,7 @@
 // printer, the stamp maker and the authority that issued the licence.
 import './logo-tsx.mjs';
 import { groupLine, groupList } from './group-line.mjs';
+import { SUGGESTED } from './logo-pantone.mjs';
 const H = await import(new URL(
   '../../packages/marketing/src/marketing/services/zip-guide-html.ts',
   import.meta.url).href);
@@ -93,7 +94,8 @@ export function guidePage(lang, name) {
     heading: t.h[i], items: items.map(H.esc), ordered: i === 2 }));
   return H.renderPage({ lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
     title: t.title(name), intro: t.intro, sections,
-    after: [`<p>${t.made}</p>`],
+    after: [`<p lang="en" dir="ltr">Pantone references in `
+      + `logo/print-colours.txt are ${SUGGESTED}.</p>`, `<p>${t.made}</p>`],
     nav: [{ href: lang === 'en' ? 'ar/index.html' : '../index.html',
       text: t.nav, lang: lang === 'en' ? 'ar' : 'en' }] });
 }

@@ -108,3 +108,22 @@ export async function forgetSendMarks(db: SqlRunner, before: string) {
     + "and not exists (select 1 from host_kv o where o.area = 'outbox' and "
     + "(m.key = o.key or starts_with(m.key, o.key || '/')))", [before]);
 }
+
+/** The service mail of an order or a booking, to its one address; the
+ * same id queues once. */
+export async function queueServiceMail(db: SqlRunner, id: string,
+  row: { client: string; to: string; subject: string; en: string;
+    ar: string; reason: "visitor-reply" | "commerce-news" },
+  at: string): Promise<void> {
+  await db.query("insert into host_kv values ('outbox', $1, $2, $3) on "
+    + "conflict (area, key) do nothing", [id, JSON.stringify(row), at]);
+}
+
+/** How many rows were queued for one address after `since`. */
+export async function mailsSince(db: SqlRunner, to: string,
+  since: string): Promise<number> {
+  const r = await db.query("select count(*) as n from host_kv where "
+    + "area = 'outbox' and updated_at > $1 and value::json->>'to' = $2",
+  [since, to]);
+  return Number(r.rows[0]?.n ?? 0);
+}
