@@ -212,3 +212,9 @@ A cheaper version uses flat stock photos, three icon columns and a form.
 - A small client's site instead: one portrait or product photo with two
   floating cards of real numbers, three steps, one button, proof.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Not marked ready. Stored walks seen at one a second (some desktop sheets
+skipped), two moments at ten. Open: menu and legal pages, not-found, tablet,
+phone menu, lower phone half, close hovers. Next: one return visit.

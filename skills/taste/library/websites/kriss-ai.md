@@ -236,3 +236,9 @@ list of features.
   with three tappable spots, each a short card, price line and a booking
   button that works, readable without 3D.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Not marked ready. No ten-a-second main walk: stored walks seen at one a
+second, a few moments at ten or thirty. Open: how rooms change on a phone,
+the phone menu. Next: a short phone swipe take, then the second look.

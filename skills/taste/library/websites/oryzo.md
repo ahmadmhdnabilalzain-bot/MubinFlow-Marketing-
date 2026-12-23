@@ -270,12 +270,9 @@ sent.
   and the card that grows into the room.
 
 ## 20. Why it feels expensive
-
-1. One object carried through every change; a cheap site swaps pictures.
-2. One warm light on everything, pictures included.
-3. A new trick each chapter on the same type and ground.
-4. Material detail that survives a macro.
-5. Words that pay the reader for reading; filler would sink it.
+One object carried through every change; one warm light on everything; a
+new trick each chapter on the same type and ground; material detail that
+survives a macro; words that pay the reader for reading.
 
 ## 21. For our agents
 
@@ -298,3 +295,6 @@ sent.
   enquiry button in the first screen, a readable page without 3D, and a
   light total weight [judgment]. No invented reviews or claims.
 - Use it as an idea to adapt, never a scene to copy.
+## Where this stands
+Marked ready, but ten-a-second sheets seen are few: reader walk 16 of 134,
+phone 4 of 54, first walk 0 of 316 (seen at one a second). Next: open them.

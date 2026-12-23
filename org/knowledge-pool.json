@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2772,
-   "bytes": 14768133
+   "bytes": 14769274
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -741,23 +741,23 @@
   },
   "logo-and-identity/taste": {
    "files": 143,
-   "bytes": 405471
+   "bytes": 405628
   },
   "social-content/taste": {
    "files": 79,
-   "bytes": 238726
+   "bytes": 238883
   },
   "seo-geo/taste": {
    "files": 43,
-   "bytes": 137081
+   "bytes": 137238
   },
   "social-campaigns/taste": {
    "files": 79,
-   "bytes": 238726
+   "bytes": 238883
   },
   "ugc-photo-video/taste": {
    "files": 43,
-   "bytes": 137081
+   "bytes": 137238
   }
  },
  "tree": {
@@ -42133,9 +42133,9 @@
       "tech-ai-saas.md": [
        "Sector bar: tech, AI and SaaS",
        "The least a website in this sector must do. Dra...",
-       "fc2252bd2c21be53",
+       "10c8f2e7d15618dc",
        "studies",
-       4002
+       4159
       ]
      },
      "social": {
@@ -42417,9 +42417,9 @@
       "autopilot.md": [
        "Autopilot",
        "story and a light sales page",
-       "cfae02685a9812fc",
+       "e4a57cefff19dc26",
        "studies",
-       8811
+       9052
       ],
       "breakpoint-club.md": [
        "Break Point tennis club",
@@ -42592,9 +42592,9 @@
       "kriss-ai.md": [
        "Kriss.ai",
        "3D clinic whose rooms are the product's uses",
-       "4c296f8e2e19df56",
+       "08aa0bd136bf66eb",
        "studies",
-       10750
+       10990
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -42648,9 +42648,9 @@
       "navigate.md": [
        "Navigate",
        "handshake failed, 525\")",
-       "16818de4a2bcb41f",
+       "9cb2b3ac0b7a8f7b",
        "studies",
-       3200
+       3371
       ],
       "nether.md": [
        "Nether Inc.",
@@ -42676,9 +42676,9 @@
       "oryzo.md": [
        "Oryzo AI",
        "brands its craft through a product that does no...",
-       "9793072fba23c4f5",
+       "8851f3bdd61edaa1",
        "studies",
-       14910
+       14996
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
@@ -42725,9 +42725,9 @@
       "terminal-industries.md": [
        "Terminal Industries",
        "plain sales page",
-       "be93296e7194eab0",
+       "150f30630d2da782",
        "studies",
-       9793
+       10039
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",

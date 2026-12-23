@@ -80,3 +80,8 @@ sign-up button that stays.
 
 - Suits: a consumer platform explaining an unfamiliar idea.
 - Does not suit: a sober business buyer; a product with no character.
+
+## Where this stands
+
+Not marked ready. No sheets seen by this session: no recording is stored.
+Open: everything. Next: film the studio's case film again and look at it.

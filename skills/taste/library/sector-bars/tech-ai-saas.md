@@ -88,3 +88,8 @@ the site back. [judgment]
 One subject rendered or filmed well, one change on scroll that shows the
 service at work, three claims, one proof, a price or a starting point,
 and a form of no more than a few fields. [judgment]
+
+## Where this stands
+
+Drawn from four studies not yet through the second look; Navigate is not
+counted. Next: check the points again after the second look.

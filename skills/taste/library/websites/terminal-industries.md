@@ -223,3 +223,9 @@ A cheaper version uses stock yard video and an icon grid.
   scroll to show what the service adds, then proof, price or calculator, a
   short form and answers.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Not marked ready. Stored walks seen at one a second (desktop sheets 1 to 17,
+phone all), a few moments at ten or thirty. Open: contact, market and demo
+pages, tablet, lower phone half, close hovers. Next: one return visit.
