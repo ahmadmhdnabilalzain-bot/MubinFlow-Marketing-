@@ -160,7 +160,10 @@ Header: mark; Pebble Flow, Experience, Community; Support, Login; two
 stacked buttons "See it in person / Book a Tour" and "Shipping now /
 Order". No drop-down and no full-screen menu were seen on desktop. A word
 under the pointer gets a sand pill (0.2 s in, the last one fades as
-long). Product pages add the tab strip with a coral line under the open
+long), "Login" and "Support" too. Phone and tablet:
+an orange offer strip, the mark, "Order" and a menu button; after the
+first scroll they float as one frosted pill. Product pages add the tab
+strip with a coral line under the open
 tab; on scroll the header and tabs become one frosted floating bar.
 Order pages have their own bar: price, "Order summary", section tabs
 whose coral line follows the scroll. Footer: newsletter (email, postal
@@ -178,8 +181,8 @@ that grows from the left until it is the whole picture panel (0.5 s).
 | What | At rest | Pointer over | Time |
 |---|---|---|---|
 | Header word | plain | sand pill | 0.2 s |
-| Coral button | coral, dark words | no change seen | |
-| Olive button | olive, white words | no change seen | |
+| Header "Order" | coral | a light sheen sweeps across | 0.3 s |
+| Header "Book a Tour" | sand | darkens; back with a soft sweep | 0.2 s |
 | Feature film card | narrow with a title | widens, shows text | - |
 | Trim card | white | hand | chosen: coral border draws round it |
 | Chat button | dark round pill | | changes its words by itself |
@@ -190,7 +193,10 @@ System cursor. "Read more" links are underlined with a small arrow.
 
 - Carousels with arrows, use tabs, question rows.
 - Book a tour: a panel slides in from the right (0.2 s) over a dimmed
-  page: two demo sites, "We come to you", a live video tour.
+  page while the film behind keeps playing: two demo sites, "We come to
+  you", a live video tour, picture cards, a cross.
+- Chat: a pill that swaps its two labels about every 3 s; a click opens
+  an assistant panel that first asks for a human check (not solved).
 - Order page: three trims (one a future model), exterior paint, cushion
   colour, floor plan, solar, awning, upgrades, accessories, finance or
   cash, a summary. Choosing a trim or paint wipes the new colour across
@@ -228,13 +234,18 @@ filled.
 
 ## 17. Phone
 
-Recorded 30 s of the home page. Header: mark, "Order", menu button (the
-open menu was not filmed). Headline in two lines, hero film in a rounded
-card; the same growth to full width on scroll; features become three
-stacked cards with a film, title and paragraph each; use tabs scroll
-sideways over one card with arrows; then self-powered and owner stories.
-Chat button low right. Tablet: headline on one line over a tall film,
-then the statement, buttons and the drone film card.
+Recorded 30 s of the home page. Header: offer strip, mark, "Order",
+menu button (the open menu was not filmed). Headline in two lines, hero
+film in a tall rounded card; the same growth to full bleed on scroll,
+the headline white over it; the statement and two stacked buttons fade
+in (0.3 s); features become three stacked cards with a film, title and
+paragraph each under a heading that holds for the first card; use tabs
+scroll sideways over one card with arrows; then the self-powered card
+(picture, title, words, button in turn, 0.6 s) and owner stories. No
+tap was made. Chat button low right. Tablet: headline on one line over
+a tall film, then the same growth, the statement, buttons and the first
+feature film, which fills nearly the whole screen and looks soft there,
+enlarged past its size.
 
 ## 18. Speed
 
