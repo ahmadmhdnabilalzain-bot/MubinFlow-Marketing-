@@ -14,7 +14,7 @@ export const LIMITS = {
   minCrf: 12, maxCrf: 40, maxTotalFrames: 3600,
   // Megapixels drawn a second (width x height x fps): 3840x2160 at
   // 60 fps (498) fits.
-  maxMegapixelsPerSecond: 1000,
+  maxMegapixelsPerSecond: 500,
   // Longest side of one picture, still or frame.
   minSide: 2, maxSide: 8192,
 };

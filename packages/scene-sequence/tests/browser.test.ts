@@ -27,7 +27,7 @@ describe.skipIf(!has)("real looks in a sequence", () => {
   it("two shots and a fade: right frame count, frames not flat",
     async () => {
       const f = path.join(dir, "real.mp4");
-      const spec = { width: 480, fps: 12, format: "mp4" as const, shots: [
+      const spec = { width: 480, fps: 30, format: "mp4" as const, shots: [
         { look: "jade-flute-glass-001", seconds: 1.5 },
         { look: "ember-rays-011", seconds: 1.5,
           into: { kind: "fade" as const, seconds: 0.5 } }] };
@@ -41,7 +41,7 @@ describe.skipIf(!has)("real looks in a sequence", () => {
     }, 120_000);
 
   it("refuses an unknown look before drawing", async () => {
-    await expect(renderSequence({ width: 480, fps: 12, format: "mp4",
+    await expect(renderSequence({ width: 480, fps: 30, format: "mp4",
       shots: [{ look: "no-such-look", seconds: 1 }] },
     path.join(dir, "x.mp4"), source, { hasLook }))
       .rejects.toThrow(/no such look/);

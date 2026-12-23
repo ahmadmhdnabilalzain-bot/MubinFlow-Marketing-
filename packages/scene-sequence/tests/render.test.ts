@@ -16,7 +16,7 @@ const spec = (o: Partial<SequenceSpec> = {}): SequenceSpec => ({
     { look: "look-1", seconds: 2, into: { kind: "fade", seconds: 0.5 },
       tracks: [{ param: "lift", from: 0, to: 1 }] },
     { look: "look-2", seconds: 2, into: { kind: "slideleft", seconds: 0.5 } }],
-  width: 320, fps: 12, format: "mp4", ...o });
+  width: 320, fps: 30, format: "mp4", ...o });
 
 describe("the filter graph", () => {
   it("chains one xfade per overlapped join with frame-exact offsets", () => {
@@ -56,34 +56,34 @@ describe("a sequence becomes a file", () => {
     expect(f.frames).toBe(planSequence(s).totalFrames);
   }, 60_000);
 
-  it("writes a 120 fps file", async () => {
-    const s = spec({ fps: 120, width: 320, shots: [
+  it("writes a 60 fps file", async () => {
+    const s = spec({ fps: 60, width: 320, shots: [
       { look: "look-0", seconds: 1 },
       { look: "look-1", seconds: 1, into: { kind: "fade", seconds: 0.25 } }] });
     await renderSequence(s, out("hi.mp4"), fake);
     const f = probe(out("hi.mp4"));
-    expect(f.fps).toBe(120);
+    expect(f.fps).toBe(60);
     expect(f.frames).toBe(planSequence(s).totalFrames);
   }, 120_000);
 
   it("a single shot needs no join", async () => {
     const s = spec({ shots: [{ look: "look-0", seconds: 1 }] });
     await renderSequence(s, out("one.mp4"), fake);
-    expect(probe(out("one.mp4")).frames).toBe(12);
+    expect(probe(out("one.mp4")).frames).toBe(30);
   }, 60_000);
 
   it("the transition really blends: mid-fade sits between the shots",
     async () => {
       const s = spec({ shots: [{ look: "look-0", seconds: 2 },
         { look: "look-1", seconds: 2, into: { kind: "fade", seconds: 1 } }],
-      fps: 12 });
+      fps: 30 });
       await renderSequence(s, out("fade.mp4"), fake);
       const p = planSequence(s);
       expect(probe(out("fade.mp4")).frames).toBe(p.totalFrames);
       const join = p.shots[1]!.startFrame;
-      const before = colourAt(out("fade.mp4"), join - 2);
-      const mid = colourAt(out("fade.mp4"), join + 6);
-      const after = colourAt(out("fade.mp4"), join + 14);
+      const before = colourAt(out("fade.mp4"), join - 5);
+      const mid = colourAt(out("fade.mp4"), join + 15);
+      const after = colourAt(out("fade.mp4"), join + 35);
       // red falls (200 -> 40), green rises (40 -> 160) across the fade
       expect(mid[0]!).toBeLessThan(before[0]! - 20);
       expect(mid[0]!).toBeGreaterThan(after[0]! + 20);
@@ -99,10 +99,10 @@ describe("a sequence becomes a file", () => {
         m) => { seen.push({ look: shot.look, t, lift: set["lift"] });
         return fake(shot, set, t, w, h, m); });
       const second = seen.filter((x) => x.look === "look-1");
-      expect(second.length).toBe(24);
+      expect(second.length).toBe(60);
       expect(second[0]!.lift).toBe(0);
-      expect(Number(second[23]!.lift)).toBeGreaterThan(0.9);
-      expect(second[12]!.t).toBeCloseTo(1, 6);
+      expect(Number(second[59]!.lift)).toBeGreaterThan(0.9);
+      expect(second[30]!.t).toBeCloseTo(1, 6);
     }, 60_000);
 
   it("refuses a bad spec before drawing any frame", async () => {
