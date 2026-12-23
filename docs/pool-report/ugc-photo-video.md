@@ -6,23 +6,19 @@ measured.
 
 ## What was upgraded (from git)
 
-42 commits touched the pool's map, scope, cards or door in the last day:
-- Block list back under its size cap; pool report current
-- Payments: production takes Stripe or nothing; web dates follow the UAE day
-- Shorter section lines in the maker's block list
-- Eight page sections; testimonials and prices only from the client's file
-- Six section blocks for business sites, on the client's own markup
-- Host joined; invoices in the UAE new year; typed words come back whole
-- Films' people meet the realism judge; map records and debt for the rules
-  closed
-- Rules 4zw and 4zx: the founder and company, and guides on every website step
-- Patched undici, ws and domutils; social set refused, late rules redated
-- Owner: film refused, seats must work from the pool; brief w-guides-bind
-- Adults read on every prompt; the cast is written fields; takes filed
-- Review findings mended, each with a test: guides never in a tool turn or an
-  answer; judges never lean; document steps open guides; seats declare their
-  own; research is async, bounded and remembered; bookkeeping never stops a
-  call
+34 commits touched the pool's map, scope, cards or door in the last day:
+- Ingest starter notes; regenerate
+- Guide: a packshot renders a supplied model, never a built one
+- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
+- Guides, generated catalogues and bundle inputs for the object rule
+- The study wins over the pool (LEDGER 5ah) [skip ci]
+- The study of the owner's references comes first (LEDGER 5ag)
+- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
+- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
+- Regenerate the pool, register and gap index after the joins
+- Close the side door into the design library; mend the open check failures
+- Rebuild after the commerce join
+- Leave the address list out of the pool
 
 Ingest journal: 121 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 

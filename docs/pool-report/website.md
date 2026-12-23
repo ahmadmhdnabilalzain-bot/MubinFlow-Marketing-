@@ -5,36 +5,32 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-42 commits touched the pool's map, scope, cards or door in the last day:
-- Block list back under its size cap; pool report current
-- Payments: production takes Stripe or nothing; web dates follow the UAE day
-- Shorter section lines in the maker's block list
-- Eight page sections; testimonials and prices only from the client's file
-- Six section blocks for business sites, on the client's own markup
-- Host joined; invoices in the UAE new year; typed words come back whole
-- Films' people meet the realism judge; map records and debt for the rules
-  closed
-- Rules 4zw and 4zx: the founder and company, and guides on every website step
-- Patched undici, ws and domutils; social set refused, late rules redated
-- Owner: film refused, seats must work from the pool; brief w-guides-bind
-- Adults read on every prompt; the cast is written fields; takes filed
-- Review findings mended, each with a test: guides never in a tool turn or an
-  answer; judges never lean; document steps open guides; seats declare their
-  own; research is async, bounded and remembered; bookkeeping never stops a
-  call
+34 commits touched the pool's map, scope, cards or door in the last day:
+- Ingest starter notes; regenerate
+- Guide: a packshot renders a supplied model, never a built one
+- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
+- Guides, generated catalogues and bundle inputs for the object rule
+- The study wins over the pool (LEDGER 5ah) [skip ci]
+- The study of the owner's references comes first (LEDGER 5ag)
+- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
+- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
+- Regenerate the pool, register and gap index after the joins
+- Close the side door into the design library; mend the open check failures
+- Rebuild after the commerce join
+- Leave the address list out of the pool
 
-Ingest journal: 640 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 666 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4931 sources, 27673 KB.
+4931 sources, 27674 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 32 | 280 KB |
-| craft | 1736 | 11037 KB |
+| rules | 32 | 281 KB |
+| craft | 1738 | 11049 KB |
 | taste | 94 | 297 KB |
-| studies | 2766 | 14370 KB |
+| studies | 2764 | 14358 KB |
 | review-bar | 242 | 1289 KB |
 | order-steps | 61 | 400 KB |
 
@@ -48,7 +44,7 @@ Ingest journal: 640 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-2385 (12458 KB) are shared with some services; 759 (4589 KB) are this
+2384 (12451 KB) are shared with some services; 760 (4596 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,11 +64,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 470 KB | 120244 |
-| review | 290 KB | 74163 |
-| plan | 254 KB | 65080 |
-| study | 608 KB | 155579 |
-| all | 247 KB | 63163 |
+| make | 470 KB | 120404 |
+| review | 290 KB | 74248 |
+| plan | 255 KB | 65165 |
+| study | 608 KB | 155588 |
+| all | 247 KB | 63248 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +99,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 389076 | 97269 |
+| stable door prefix (cached) | 389416 | 97354 |
 | pack list after it | 462 | 116 |
 
 By size, 93.4 per cent of a call is the stable prefix, which a warm call reads
