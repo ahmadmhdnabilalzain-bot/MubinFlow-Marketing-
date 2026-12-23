@@ -9,6 +9,9 @@ import { spawnClaude } from "./lib/claude-spawn.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["client-question"];
+
 export const MODEL = "claude-sonnet-5-6";
 /** What a call is expected to cost, USD, by kind (the first runs). */
 export const EXPECTED = { agent: 0.08, agentFirst: 0.7, client: 0.03,
@@ -68,7 +71,8 @@ const BACK = "\n\nYour reply was refused by a house rule before the "
 function doorTry(ctx, system, task, query) {
   return withUsage(ctx, () => gatedCommand({ provider: "anthropic", model:
     MODEL, query, estimateUsd: 0.7 }, async (k) => {
-    const j = await plainRun(withKnowledge(system, k), task);
+    const j = await plainRun(withKnowledge(system, k),
+      [k.guides, task].filter(Boolean).join("\n\n"));
     const u = j.usage ?? {};
     return { costUsd: j.total_cost_usd ?? 0, text: j.result.trim(),
       kind: "agent", requestId: j.session_id, units: { tokensIn:
@@ -87,7 +91,8 @@ function doorTry(ctx, system, task, query) {
  * is sent back with the faults, as the app does, up to twice; the
  * breaches ride on the answer. A transport failure is tried again. */
 export async function doorAsk(system, task, step, query, gate) {
-  const ctx = { job: "INT-w-briefing", step, role: "social-media-manager",
+  const ctx = { actions: ACTIONS, job: "INT-w-briefing", step,
+    role: "social-media-manager",
     service: "social-content", gate };
   const breaches = []; let ask = task; let cost = 0;
   for (let i = 1; ; i += 1) {

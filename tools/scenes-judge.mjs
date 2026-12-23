@@ -15,6 +15,9 @@ import { ensureReferences } from './lib/ensure-references.mjs';
 import { readHeld } from './lib/references.mjs';
 import { shootScenes } from './lib/scenes/shoot.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:picture-place'];
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 const DIR = path.join(ROOT, 'lab', 'w-gap-props');
@@ -74,7 +77,8 @@ export async function main(argv) {
   const d = { shuffle: fl.shuffler(a.seed === undefined ? undefined
     : Number(a.seed)), now: () => new Date().toISOString(),
   judge: fl.checkedSeat(async ({ task, files }) => {
-    const r = await usage.withUsage({ job: JOB, step: 'scene-judge',
+    const r = await usage.withUsage({ actions: ACTIONS,
+      job: JOB, step: 'scene-judge',
       role: 'creative-director' }, () => claudeAsk({ model: seat, system,
       task, files }));
     fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`

@@ -11,6 +11,9 @@ import { runPanel } from "./panel";
 import { table } from "./report";
 import type { Goal } from "./types";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["judge:page-layout"];
+
 const a = process.argv.slice(2);
 const flag = (n: string) => a.indexOf(n) >= 0
   ? a[a.indexOf(n) + 1] : undefined;
@@ -49,7 +52,8 @@ async function main() {
   const secs = num("--seconds");
   const r = await runPanel({
     session: doorSession(sdkSession(
-      process.env["MARKETING_RUNNER_CLAUDE"]), { estimateUsd: 0.2 }),
+      process.env["MARKETING_RUNNER_CLAUDE"]), { estimateUsd: 0.2,
+      actions: ACTIONS }),
     model: flag("--model") ?? "sonnet", out,
     task: { words, goal: g, ...(flag("--start")
       ? { startPath: flag("--start")! } : {}) },

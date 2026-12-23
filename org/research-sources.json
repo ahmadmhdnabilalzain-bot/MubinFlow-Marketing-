@@ -1,0 +1,38 @@
+{
+ "note": [
+  "Where the research step reads when a guide is missing (LEDGER 4zo):",
+  "the maker's or a standards body's own pages, by action family. The",
+  "audit step checks a guide against a page it was not written from."
+ ],
+ "families": {
+  "picture": [
+   {"join": ["https://docs.cloud.google.com/vertex-ai/generative-ai/docs/i",
+    "mage/img-gen-prompt-guide"]},
+   "https://deepmind.google/models/gemini-image/prompt-guide/"
+  ],
+  "film": [
+   {"join": ["https://docs.cloud.google.com/vertex-ai/generative-ai/docs/v",
+    "ideo/video-gen-prompt-guide"]},
+   "https://deepmind.google/models/veo/prompt-guide/"
+  ],
+  "sound": [
+   {"join": ["https://elevenlabs.io/docs/overview/capabilities/text-to-speech/",
+    "best-practices"]},
+   "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+   "https://docs.cloud.google.com/text-to-speech/docs/ssml"
+  ],
+  "words": [
+   "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",
+   "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+  ],
+  "page": [
+   "https://web.dev/learn/design",
+   "https://www.w3.org/WAI/tips/designing/"
+  ],
+  "search": [
+   {"join": ["https://developers.google.com/search/docs/fundamentals/",
+    "creating-helpful-content"]},
+   "https://developers.google.com/search/docs/appearance/title-link"
+  ]
+ }
+}

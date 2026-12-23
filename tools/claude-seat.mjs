@@ -25,6 +25,9 @@ import {
 } from "./lib/owner-terms-gate.mjs";
 import { generateWith, HELD_NOTE } from "./lib/gen-loop-ports.mjs";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["arabic-wording"];
+
 /** What one call is held at against the cap, by model: about twice the
  * cost seen in the first run (Opus 0.065, Sonnet 0.03 a call). */
 export const ESTIMATE_USD = { opus: 0.15, sonnet: 0.06, haiku: 0.02 };
@@ -78,7 +81,8 @@ async function oneCall(a, { model, system, task, step }) {
   // `--answers lines`: the gate's writer returns LINE records
   const answers = a.answers;
   const alias = aliasOf(model);
-  const r = await withUsage({ job: a.job, step: step ?? a.step,
+  const r = await withUsage({ actions: ACTIONS,
+    job: a.job, step: step ?? a.step,
     role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
     provider: "anthropic", model, query: task, answers,
     stepKind: step?.endsWith("-review") ? "review" : "make",
@@ -116,7 +120,8 @@ async function generated(a, system, task, d = {}) {
   // the work's own word ("support") is no service: the call names one
   const service = a.service ?? process.env.MF_USAGE_SERVICE
     ?? cfg.workServices?.[a.work];
-  const r = await generateWith({ id: `${a.job}:${a.step}`, kind: "text",
+  const r = await generateWith({ actions: ACTIONS,
+    id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,
     step: `${a.step}-${c.step}` }),
   { config: d.config ?? cfg });

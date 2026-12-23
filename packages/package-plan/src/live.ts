@@ -9,6 +9,9 @@ import type { Beat, WriteRequest, Written, Writer } from "./types";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
 import { generateWith } from "../../../tools/lib/gen-loop-ports.mjs";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["film-script", "carousel", "headline-hook"];
+
 export const KEY_NAME = "MARKETING_CLAUDE_API_KEY";
 export const API_URL = "https://api.anthropic.com/v1/messages";
 export const API_VERSION = "2026-10-21";
@@ -104,7 +107,8 @@ export function liveWriter(o: LiveWriterOptions): Writer {
     for (let n = 0; n <= MAX_RETRIES; n++) {
       // a plan is a generation (LEDGER 4ty): the five-step loop; held
       // (4ts) it stops at the draft and nothing is final
-      const r = await generateWith({ id: `${req.id}:plan:${n}`,
+      const r = await generateWith({ actions: ACTIONS,
+        id: `${req.id}:plan:${n}`,
         kind: "social", service: "social",
         task: prompt(req, o.direction, faults) }, (c) => ask(o,
         `${c.system}\n\n${c.task}`, c.model), { config: o.loop?.config });

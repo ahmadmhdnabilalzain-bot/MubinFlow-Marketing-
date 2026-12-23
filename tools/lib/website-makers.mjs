@@ -32,6 +32,9 @@ import { JUDGE } from './judge-seat.mjs';
 import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
 import { CARDS, cardDeps } from './card-deps.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['picture-place', 'picture-product'];
+
 const list = (v) => (Array.isArray(v) ? v : []);
 export { conceptOf };
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -108,7 +111,8 @@ function pictureMaker(step, deps) {
     // model renders it, Opus reviews the render, Sonnet adjusts the
     // prompt, the final is rendered from it
     let pics = 0;
-    const made = (asked, id) => generateWith({ id:
+    const made = (asked, id) => generateWith({ actions: ACTIONS,
+      id:
       `${ctx.jobNumber}:${id}`, kind: 'picture', service: 'website',
     madeBy: 'gateway', premakeConfig: deps.premake, task: asked },
     (q) => meter(() => ask({ ...q, system: `${SYSTEM}\n\n${q.system}` }),

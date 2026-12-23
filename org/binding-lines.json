@@ -1,0 +1,284 @@
+{
+ "note": [
+  "Lines that bind a film writer or picture maker, always sent with the",
+  "lean rules, each with the source line it rests on. A test fails when",
+  "a source line changes and this page does not."
+ ],
+ "lines": [
+  {
+   "file": "docs/standards/product-policy-4.md",
+   "line": "#### `promise-a-result`",
+   "says": {
+    "join": [
+     "Never promise or guarantee a result, uplift or rank, whoever",
+     " asks."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/product-policy-4.md",
+   "line": "#### `publish-claim-without-proof`",
+   "says": "No claim goes out without its proof and its reviewer."
+  },
+  {
+   "file": "docs/standards/product-policy-4.md",
+   "line": "#### `regulated-advert-without-approval`",
+   "says": "A regulated advert needs its own approval before it runs."
+  },
+  {
+   "file": "docs/standards/product-policy-4.md",
+   "line": "#### `property-ad-without-permit`",
+   "says": {
+    "join": [
+     "A property advert needs its permit number (and QR code if is",
+     "sued)."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/product-policy-4.md",
+   "line": "#### `claim-a-plan-is-compliant`",
+   "says": {
+    "join": [
+     "Never say anything is compliant, certified or approved by a ",
+     "regulator."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/product-policy-4.md",
+   "line": "#### `publish-ai-imagery-of-real-people`",
+   "says": {
+    "join": [
+     "AI imagery of real people is published only by the client's ",
+     "release."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/product-policy-4.md",
+   "line": "#### `share-one-clients-data-with-another`",
+   "says": "Nothing of one client's data appears in another's work."
+  },
+  {
+   "file": "docs/standards/product-policy.md",
+   "line": "#### `release-offer-or-claim`",
+   "says": "An offer or a claim is released only by the client."
+  },
+  {
+   "file": "docs/standards/product-policy-4.md",
+   "line": "#### `publish-load-or-send-copy`",
+   "says": {
+    "join": [
+     "Nothing is published, loaded or sent without the client's re",
+     "lease."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/product-policy-4.md",
+   "line": "#### `alter-a-post-after-sign-off`",
+   "says": {
+    "join": [
+     "A signed-off piece is never changed in place: it needs a new",
+     " version."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/product-policy-7.md",
+   "line": "#### `video-deliverable`",
+   "says": "A finished film always needs the client's approval."
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "2. **A material claim is unsupported or misleading.** Found ",
+     "by: a"
+    ]
+   },
+   "says": {
+    "join": [
+     "Every claim, figure, price and date has a document, an owner",
+     " and a date."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "3. **Product function or appearance is materially wrong.** F",
+     "ound by:"
+    ]
+   },
+   "says": "The product looks and works as it really does."
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "4. **Consent or usage rights are missing.** Found by: `fc` i",
+     "tem 23 (an"
+    ]
+   },
+   "says": {
+    "join": [
+     "Every person, place, track, font and clip has consent or a l",
+     "icence."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "5. **Private or confidential information is exposed.** Found",
+     " by: `fc`"
+    ]
+   },
+   "says": "Nothing private or confidential is visible or heard."
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "6. **A key brand, legal or platform restriction is broken.**",
+     " Found by:"
+    ]
+   },
+   "says": {
+    "join": [
+     "Brand, legal and platform restrictions hold; symbols used co",
+     "rrectly."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "8. **Audio is unintelligible or badly distorted.** Found by:",
+     " `fc` item"
+    ]
+   },
+   "says": "Speech is intelligible and undistorted."
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "9. **Subtitles or on-screen text change the meaning.** Found",
+     " by: `fc`"
+    ]
+   },
+   "says": "Subtitles and on-screen words never change the meaning."
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "references it has no score for craft. A client's own product",
+     ", place or"
+    ]
+   },
+   "says": "A client's own product, place or person is shown as it is."
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "- **Captions.** Seen: of those ten, two with a burned-in sub",
+     "title (one"
+    ]
+   },
+   "says": {
+    "join": [
+     "Every spoken piece has captions, word for word, inside the s",
+     "afe zone."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "- **The brand.** Seen: wordmarks and brand cards on the last",
+     " frames of"
+    ]
+   },
+   "says": {
+    "join": [
+     "The subject is in frame one; the brand shows in the first se",
+     "cond."
+    ]
+   }
+  },
+  {
+   "file": "docs/standards/quality-bar.md",
+   "line": {
+    "join": [
+     "- **Language.** Seen: one language on screen at a time in th",
+     "e films"
+    ]
+   },
+   "says": {
+    "join": [
+     "One language on screen; Arabic lettering is set, never drawn",
+     " by a model."
+    ]
+   }
+  },
+  {
+   "file": "skills/compliance/people-consent-in-media.md",
+   "line": {
+    "join": [
+     "- A child does not endorse or \"review\" a product, and does n",
+     "ot act out"
+    ]
+   },
+   "says": "A child never endorses, reviews or acts out a result."
+  },
+  {
+   "file": "skills/compliance/people-consent-in-media.md",
+   "line": {
+    "join": [
+     "- A child's voice or face is never cloned, never synthesised",
+     " from a"
+    ]
+   },
+   "says": {
+    "join": [
+     "No child's face or voice is cloned; no realistic synthetic c",
+     "hild."
+    ]
+   }
+  },
+  {
+   "file": "skills/taste/gulf-cliches.md",
+   "line": "- Religious and national symbols follow the rules in",
+   "says": {
+    "join": [
+     "Religious and national symbols follow compliance and the car",
+     "e list."
+    ]
+   }
+  },
+  {
+   "file": "skills/taste/gulf-cliches.md",
+   "line": {
+    "join": [
+     "- Heritage is not used as a costume for a product with no ti",
+     "e to it."
+    ]
+   },
+   "says": "Heritage is not a costume for an unrelated product."
+  },
+  {
+   "file": "skills/taste/gulf-cliches.md",
+   "line": "- Avoid portraying any nationality by a single stereotype.",
+   "says": "No nationality is shown as a single stereotype."
+  }
+ ]
+}

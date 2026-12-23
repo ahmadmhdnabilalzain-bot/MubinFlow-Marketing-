@@ -39,6 +39,7 @@ import { openSources, type OpenedSources, type PilotSources }
   from "./real";
 import { taskSink } from "./sinks";
 
+
 /** What a viewer that calls a provider needs of the host: the secrets
  * and the adapter capability to open its key. */
 export type ViewerHost = { secrets: MarketingSecrets;
@@ -193,7 +194,8 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
   const viewer = pick(o.viewer, base.viewer, () => createFrameViewer({
     files: base.files, clock,
       session: o.viewerSession ?? doorSession(sdkSession(o.claude),
-        { estimateUsd: 0.12 }),
+        { estimateUsd: 0.12,
+          actions: ["judge:film-shot"] }),
       model: defaultViewerModel(o.root),
       sink: { event: (e: ViewerEvent) => noteViewer(o.folder, e) } }));
   const site = pick(o.site, base.site, () =>

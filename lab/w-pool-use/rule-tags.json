@@ -1,0 +1,48 @@
+{
+ "note": [
+  "PROPOSAL for form (c) of the proof only: which actions each block of",
+  "the door's rule text binds. No seat loses a rule from this file.",
+  "First matching row wins; a block no row matches binds every action."
+ ],
+ "groups": {
+  "page": ["web-copy", "page-layout", "colour-type", "diagram-icon",
+   "app-screen"],
+  "words": ["film-script", "voice-over", "caption", "carousel",
+   "headline-hook", "web-copy", "ad-copy", "article-answer",
+   "client-message", "report", "arabic-wording", "alt-titles"],
+  "media": ["picture-person", "picture-place", "picture-product",
+   "picture-edit", "picture-layers", "film-shot", "talking-person",
+   "motion-script", "app-screen"],
+  "search": ["keyword-research", "article-answer", "blog-brief",
+   "alt-titles"],
+  "process": ["client-question", "client-message", "report", "strategy"]
+ },
+ "rows": [
+  ["docs/standards/product-policy", ["process"]],
+  ["docs/standards/quality-bar", ["media"]],
+  ["docs/standards/ui-bans", ["page", "media"]],
+  ["docs/standards/seo-geo", ["search", "web-copy"]],
+  ["^seo-geo-rubric", ["search"]],
+  ["skills/(ai-search|seo-specialist)/", ["search"]],
+  ["skills/taste/slop-picture-film", ["media", "film-script"]],
+  ["skills/taste/slop-design-sound", ["page", "media", "music-sound",
+   "logo-mark"]],
+  ["skills/taste/slop-english", ["words"]],
+  ["skills/taste/slop-arabic", ["arabic-wording"]],
+  ["skills/taste/gulf-cliches", ["words", "media", "logo-mark"]],
+  ["ambition-copy", ["words"]],
+  ["skills/copywriter/uae", ["words"]],
+  ["rv-s2-works-with-marks", ["page"]],
+  ["skills/web-blocks|skills/(web-developer|website-guide)/",
+   ["page-layout"]],
+  ["skills/studio-catalogue", ["motion-script", "carousel"]],
+  ["skills/social-design", ["carousel", "page-layout"]],
+  ["briefing-", ["client-question"]],
+  ["skills/(social-media-manager|marketing-strategist)/", ["strategy",
+   "caption", "carousel"]],
+  ["skills/(video-production|zernio)/", ["film-shot"]],
+  ["hand-offs|scope-and-rounds|decision-maker|creative-director-matrix",
+   ["process"]],
+  ["skills/client-onboarding", ["process"]]
+ ]
+}

@@ -25,6 +25,9 @@ import { jobDir } from './social-pictures.mjs';
 import { writeBrief } from './social-order-text.mjs';
 import { withUsage } from './usage.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['caption', 'headline-hook', 'carousel', 'film-script'];
+
 const root = path.resolve(import.meta.dirname, '../..');
 
 /** The brief with the client's brand colours, when they are on file. */
@@ -69,7 +72,8 @@ export async function socialOrderWiring({ records, profile = records, model,
     runnerPositioningResearch } = await import(runner);
   const { recordsPorts } = await import(store);
   const runnerAgents = given ?? runnerSocialAgents({ root,
-    session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
+    session: doorSession(sdkSession(), { model, estimateUsd: 0.12,
+      actions: ACTIONS }),
     model, limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } }, undefined, guidesOfPiece);
   // the writer is a generation (4ty): it runs the five-step loop; the

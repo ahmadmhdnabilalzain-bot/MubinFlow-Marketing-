@@ -37594,6 +37594,142 @@
    ]
   },
   {
+   "id": "org/actions.json:60",
+   "file": "org/actions.json",
+   "line": 60,
+   "words": [
+    "\"why\": \"a place must read as that place\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:85",
+   "file": "org/actions.json",
+   "line": 85,
+   "words": [
+    "\"why\": \"the client's product must stay true\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:170",
+   "file": "org/actions.json",
+   "line": 170,
+   "words": [
+    "\"why\": \"the owner: a scenario must open storyline and ",
+    "hooks (4zn)\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:187",
+   "file": "org/actions.json",
+   "line": 187,
+   "words": [
+    "\"What the first seconds must do\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:298",
+   "file": "org/actions.json",
+   "line": 298,
+   "words": [
+    "\"What a first line must do\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:375",
+   "file": "org/actions.json",
+   "line": 375,
+   "words": [
+    "\"why\": \"a mark lasts for years and must work small\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:403",
+   "file": "org/actions.json",
+   "line": 403,
+   "words": [
+    "\"why\": \"a figure must say one thing truly\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:415",
+   "file": "org/actions.json",
+   "line": 415,
+   "words": [
+    "\"why\": \"a screen in a frame must be real\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:562",
+   "file": "org/actions.json",
+   "line": 562,
+   "words": [
+    "\"why\": \"a report must say what happened and what next\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/approvals.json:4",
    "file": "org/approvals.json",
    "line": 4,
@@ -37635,6 +37771,118 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/marketing/zip-kit.ts"
+   ]
+  },
+  {
+   "id": "org/binding-lines.json:13",
+   "file": "org/binding-lines.json",
+   "line": 13,
+   "words": [
+    "\"Never promise or guarantee a result, uplift or rank, ",
+    "whoever\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/binding-lines.json:43",
+   "file": "org/binding-lines.json",
+   "line": 43,
+   "words": [
+    "\"Never say anything is compliant, certified or approved by ",
+    "a \","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/binding-lines.json:83",
+   "file": "org/binding-lines.json",
+   "line": 83,
+   "words": [
+    "\"A signed-off piece is never changed in place: it needs a ",
+    "new\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/binding-lines.json:176",
+   "file": "org/binding-lines.json",
+   "line": 176,
+   "words": [
+    "\"says\": \"Subtitles and on-screen words never change the ",
+    "meaning.\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/binding-lines.json:228",
+   "file": "org/binding-lines.json",
+   "line": 228,
+   "words": [
+    "\"One language on screen; Arabic lettering is set, never ",
+    "drawn\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/binding-lines.json:241",
+   "file": "org/binding-lines.json",
+   "line": 241,
+   "words": [
+    "\"says\": \"A child never endorses, reviews or acts out a ",
+    "result.\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/binding-lines.json:247",
+   "file": "org/binding-lines.json",
+   "line": 247,
+   "words": [
+    "\"- A child's voice or face is never cloned, never ",
+    "synthesised\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -38426,9 +38674,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:257",
+   "id": "org/gen-loop-skip.json:264",
    "file": "org/gen-loop-skip.json",
-   "line": 257,
+   "line": 264,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -38515,9 +38763,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3516",
+   "id": "org/knowledge-map.json:3548",
    "file": "org/knowledge-map.json",
-   "line": 3516,
+   "line": 3548,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38530,9 +38778,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3520",
+   "id": "org/knowledge-map.json:3552",
    "file": "org/knowledge-map.json",
-   "line": 3520,
+   "line": 3552,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38545,9 +38793,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3524",
+   "id": "org/knowledge-map.json:3556",
    "file": "org/knowledge-map.json",
-   "line": 3524,
+   "line": 3556,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38560,9 +38808,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3528",
+   "id": "org/knowledge-map.json:3560",
    "file": "org/knowledge-map.json",
-   "line": 3528,
+   "line": 3560,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""

@@ -15,6 +15,12 @@ import { SHEET_MODEL, type SheetAsk }
   from "../../../../tools/lib/document-sheet.mjs";
 import { withUsage } from "../../../../tools/lib/usage.mjs";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["client-message", "client-question"];
+// the delivered scene and the concepts are page work, talked over
+const SCENE = ["client-message", "page-layout"];
+const CONCEPT = ["client-message", "page-layout", "colour-type"];
+
 /** The limits of one chat turn. `maxCostMicros` is what a turn is
  * expected to cost, never a limit (LEDGER 4ui): the measured cold
  * opening of a chat is USD 0.47 to 0.59 (docs/verification/w-briefs-*);
@@ -27,23 +33,34 @@ export function runnerChatPeople(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   const stats = newStats();
   const cfg = { root, session: chatSession(doorSession(sdkSession(),
-    { model, estimateUsd: 0.12 })), model,
+    { model, estimateUsd: 0.12,
+      actions: ACTIONS })), model,
     limits: CHAT_LIMITS };
   return { stats, agent: runnerIntakeAgent(cfg, stats),
     reviewer: runnerIntakeReviewer(cfg, stats),
     reader: createIntakeReader({ see: sdkSee(model) }).reader };
 }
 
+// the knowledge pool of the service the document came in through
+const POOLS: [RegExp, string][] = [[/^logo/, "logo-and-identity"],
+  [/social/, "social-content"], [/^search/, "seo-geo"],
+  [/^paid/, "social-campaigns"]];
+
 /** The two seats of a document's fact sheet (4zq). */
-export const runnerSheetAsk: SheetAsk = async ({ role, system, task }) =>
-  withUsage({ role, step: "fact-sheet" }, () => claudeAsk({
+export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
+  service: from }) => {
+  const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
+    ?? "website";
+  return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
     model: SHEET_MODEL, system, task }));
+};
 
 /** The account manager as the adjustment chat's agent. */
 export function runnerAdjustAgentOf(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   return runnerAdjustAgent({ root, session: chatSession(
-    doorSession(sdkSession(), { model, estimateUsd: 0.12 })), model,
+    doorSession(sdkSession(), { model, estimateUsd: 0.12,
+      actions: ACTIONS })), model,
     limits: CHAT_LIMITS });
 }
 
@@ -51,7 +68,8 @@ export function runnerAdjustAgentOf(model: string,
 export function runnerSceneAgentOf(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   return runnerSceneAgent({ root, session: chatSession(
-    doorSession(sdkSession(), { model, estimateUsd: 0.12 })), model,
+    doorSession(sdkSession(), { model, estimateUsd: 0.12,
+      actions: SCENE })), model,
     limits: CHAT_LIMITS });
 }
 
@@ -60,6 +78,7 @@ export function runnerConceptAgentOf(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   // through the knowledge door (LEDGER 4sk): packs and rules go in
   return runnerConceptAgent({ root, session: chatSession(
-    doorSession(sdkSession(), { model, estimateUsd: 0.12 })), model,
+    doorSession(sdkSession(), { model, estimateUsd: 0.12,
+      actions: CONCEPT })), model,
     limits: CHAT_LIMITS });
 }

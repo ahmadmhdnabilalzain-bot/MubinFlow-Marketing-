@@ -139,6 +139,7 @@ export * from "./marketing-counted-group";
 export * from "./marketing-dossier";
 export * from "./marketing-dossier-intake";
 export * from "./marketing-dossier-ops";
+export * from "./marketing-dossier-own";
 export * from "./marketing-dossier-read";
 export * from "./marketing-dossier-words";
 export * from "./marketing-entry";

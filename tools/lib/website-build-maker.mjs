@@ -45,6 +45,15 @@ import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = [
+  'page-layout',
+  'web-copy',
+  'headline-hook',
+  'colour-type',
+  'diagram-icon',
+];
+
 /** Builds of one page before it is given up: the loop's bound. */
 const ROUNDS = 3;
 const PICTURE_FAULT = /\bpicture: /;
@@ -252,7 +261,8 @@ export function buildMaker(deps = {}) {
     const started = Date.now();
     // every call of the five-step loop (4ty) passes the gateway under
     // the job, the step named by the loop's step
-    const asked = (c) => withUsage({ job: ctx.jobNumber,
+    const asked = (c) => withUsage({ actions: ACTIONS,
+      job: ctx.jobNumber,
       step: `website-build-${c.step}`, role: ROLE, service: 'website',
       root: deps.jobsRoot,
       spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ ...c,
@@ -266,7 +276,8 @@ export function buildMaker(deps = {}) {
     });
     // the shader-author-loop bake writes its shader through this port:
     // one metered Sonnet call under the order, apart from the draft's
-    const shaderModel = async (req) => (await withUsage({ job:
+    const shaderModel = async (req) => (await withUsage({ actions: ACTIONS,
+      job:
       ctx.jobNumber, step: 'website-build-shader-author', role: ROLE,
     service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
     () => (deps.shaderAsk ?? claudeAsk)({ step: 'draft', model:
@@ -275,7 +286,8 @@ export function buildMaker(deps = {}) {
     }))).text;
     const qa = (f) => (deps.qa ?? siteQaFaults)(f,
       { handlers: deps.handlers ?? [FORM_HANDLER], ...QA_STANDINS });
-    const gen = (t) => generateWith({ id: `${ctx.jobNumber}:website-build:`
+    const gen = (t) => generateWith({ actions: ACTIONS,
+      id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });
     const out = path.join(dirOf(ctx.file), 'build');

@@ -24,6 +24,9 @@ import { paidBy, payPort, signedEvent } from './lib/logo-pay.mjs';
 import { LIB } from './lib/logo-lib.mjs';
 import { cleanMarks } from './lib/logo-ban-cliche.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['logo-mark', 'colour-type'];
+
 export async function main() {
   const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`);
     return i < 0 ? d : process.argv[i + 1]; };
@@ -92,7 +95,8 @@ export async function main() {
   // While the review is held (4ts) the draft is not a set of routes.
   let n = 0;
   const loopAsk = async (task) => {
-    const r = await generateWith({ id: `${JOB}:logo-routes:${n += 1}`,
+    const r = await generateWith({ actions: ACTIONS,
+      id: `${JOB}:logo-routes:${n += 1}`,
       kind: 'logo', service: 'logo-and-identity', task }, (c) =>
     withUsage({ job: JOB, step: `logo-routes-${c.step}`,
       role: 'logo-designer' }, async () => {
