@@ -35,7 +35,14 @@ export type Env = Awaited<ReturnType<typeof fakeEnv>>;
 export function seam(env: Env, pods: (r: Request) => Promise<Response>,
   now: () => number = Date.now): typeof fetch {
   return (async (input: RequestInfo | URL, init?: RequestInit) => {
-    const r = new Request(input, init);
+    const made = new Request(input, init);
+    // on the wire fetch always states the length of a body it holds;
+    // a Request object does not, and the gateway requires it
+    if (made.body && !made.headers.has("content-length")) {
+      made.headers.set("content-length", String(
+        (await made.clone().arrayBuffer()).byteLength));
+    }
+    const r = made;
     if (r.url.startsWith(BASE)) return worker.fetch(r, env, undefined,
       now);
     return pods(r);

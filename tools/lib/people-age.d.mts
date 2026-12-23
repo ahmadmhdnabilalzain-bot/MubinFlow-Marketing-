@@ -6,5 +6,6 @@ export class AgeRefused extends Error {
   constructor(why: string);
 }
 export function adultsOnly(text: string): void;
+export function removalOnly(text: string): boolean;
 export function castAge(character: { sheet?: string; age?: number },
   scene?: string): number | null;

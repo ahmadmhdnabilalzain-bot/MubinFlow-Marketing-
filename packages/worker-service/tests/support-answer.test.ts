@@ -80,6 +80,7 @@ describe("the seat's draft", () => {
       const s = SUPPORT_SYSTEM("account-manager", "client-comms");
       expect(s).toContain("thirty days of silence");
       expect(s).toContain("Never write the letters AI");
+      expect(s).toContain("never mention VAT");
     });
 });
 

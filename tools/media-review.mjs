@@ -71,8 +71,8 @@ function frameworkPath(role, name) {
 
 /** The files of a kit, from skills/<role>/review-kits.md: the `- path`
  * lines under the `## <name>` heading. Paths are relative to skills/. */
-export function kitFiles(role, name) {
-  const list = path.join(ROOT, "skills", role, "review-kits.md");
+export function kitFiles(role, name, root = ROOT) {
+  const list = path.join(root, "skills", role, "review-kits.md");
   if (!fs.existsSync(list)) throw new Error(`no review kits for ${role}`);
   const kits = {};
   let cur = null;
@@ -92,8 +92,9 @@ export function kitFiles(role, name) {
 /** The system text and the list of files in it. The role's SKILL.md
  * comes first, then the business read, the kit and the frameworks;
  * a file named twice is sent once. */
-export function buildSystem(role, { frameworks = [], kit, business } = {}) {
-  const skill = path.join(ROOT, "skills", role, "SKILL.md");
+export function buildSystem(role,
+  { frameworks = [], kit, business, root = ROOT } = {}) {
+  const skill = path.join(root, "skills", role, "SKILL.md");
   if (!fs.existsSync(skill)) throw new Error(`no pack for role ${role}`);
   const items = [{ head: "", file: skill }];
   if (business) {
@@ -102,8 +103,8 @@ export function buildSystem(role, { frameworks = [], kit, business } = {}) {
     }
     items.push({ head: "Business read", file: business });
   }
-  for (const rel of kit ? kitFiles(role, kit) : []) {
-    const p = path.join(ROOT, "skills", rel);
+  for (const rel of kit ? kitFiles(role, kit, root) : []) {
+    const p = path.join(root, "skills", rel);
     if (!fs.existsSync(p)) throw new Error(`kit file missing: ${rel}`);
     items.push({ head: "File", file: p });
   }
@@ -118,7 +119,7 @@ export function buildSystem(role, { frameworks = [], kit, business } = {}) {
     const abs = path.resolve(file);
     if (seen.has(abs)) continue;
     seen.add(abs);
-    const shown = path.relative(ROOT, abs);
+    const shown = path.relative(root, abs);
     sent.push(shown);
     const text = fs.readFileSync(abs, "utf8");
     const title = head.startsWith("Framework") ? head

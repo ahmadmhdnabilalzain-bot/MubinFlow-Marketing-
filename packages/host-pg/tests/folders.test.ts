@@ -16,6 +16,7 @@ describe("folders on the database host", () => {
       const whole = await pgClientFolder(host.ports.store, got.client);
       const job = await pgJobFolder(host.ports.store, got.client, got.job);
       expect(whole).toEqual(want.files);
+      expect(job.length).toBeGreaterThan(0);
       expect(job.every((f) => whole.some((w) => w.path === f.path)))
         .toBe(true);
     });

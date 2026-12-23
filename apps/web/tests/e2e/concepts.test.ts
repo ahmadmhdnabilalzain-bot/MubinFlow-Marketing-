@@ -17,7 +17,7 @@ beforeAll(async () => {
   await payOrder(w.kit, w.orderId);
   const folder = process.env["MARKETING_RUN_FOLDER"]!;
   await w.kit.close();
-  app = await startApp(folder, 3171);
+  app = await startApp(folder, 3172);
   browser = await chromium.launch();
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });

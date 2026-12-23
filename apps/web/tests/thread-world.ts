@@ -92,7 +92,7 @@ export async function seedSiteLive(w: W, after: string) {
   await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
   const port = (server.address() as AddressInfo).port;
   const kept = new Map<string, string>();
-  const report = await runScheduler({
+  try { return await runScheduler({
     env: { store, now: () => new Date(Date.parse(after) + 86_400_000)
       .toISOString() },
     records: { get: async <T>(c: string, k: string) => {
@@ -113,6 +113,5 @@ export async function seedSiteLive(w: W, after: string) {
         body: new Uint8Array(await res.arrayBuffer()) };
     },
     resolver: { a: async () => ["198.51.100.7"], cname: async () => [] } });
-  server.close();
-  return report;
+  } finally { server.close(); }
 }

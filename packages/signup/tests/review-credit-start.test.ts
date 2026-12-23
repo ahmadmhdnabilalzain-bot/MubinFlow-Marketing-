@@ -2,7 +2,7 @@
 // taken: it has that payment on record and its work starts, once.
 import { describe, expect, it } from "vitest";
 import { createFlow } from "../src";
-import { creditSettler } from "../src/by-credit";
+import { settleCovered } from "../src/by-credit";
 import { payByEvent, PERIOD, signedUp, world } from "./kit";
 
 describe("an order covered whole by the study credit", () => {
@@ -37,7 +37,7 @@ describe("an order covered whole by the study credit", () => {
     const { client } = await signedUp(w);
     const s = await w.flow.startStudy(client);
     if (!s.ok || !s.order) throw new Error("no study order");
-    const said = await creditSettler({ book: w.book, now: w.now,
+    const said = await settleCovered({ book: w.book, now: w.now,
       supplier: w.supplier } as never)(client, s.order.id);
     expect(said).toMatchObject({ ok: false, code: "not-covered" });
     expect((await w.book.order(client, s.order.id))?.state)
