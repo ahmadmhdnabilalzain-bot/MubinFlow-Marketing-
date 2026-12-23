@@ -139,7 +139,6 @@ export async function runBound(step, ctx) {
     : { ok: true };
   const r = await fileMade(step, made, ctx);
   if (r.ok) passThrough(file, step);
-  else forgetPaid(file, step);
   return r;
 }
 
@@ -175,9 +174,13 @@ export async function fileMade(step, made, ctx) {
         : ['step', ctx.file, recFile, ...(docFile ? ['--doc', docFile]
           : [])];
       const r = await fileThrough(ctx.flow, argv);
-      if (r.refused) return fail('failed', `${step} was refused by the `
-        + `flow: ${r.lines.filter((l) => l.startsWith('REFUSED'))
-          .join('; ') || 'no reason given'}`);
+      if (r.refused) {
+        // what our own flow refused is asked afresh, whoever filed it
+        forgetPaid(ctx.file, step);
+        return fail('failed', `${step} was refused by the flow: ${r.lines
+          .filter((l) => l.startsWith('REFUSED')).join('; ')
+          || 'no reason given'}`);
+      }
     }
     return { ok: true, ...(made.doc ? { doc: made.doc } : {}) };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }

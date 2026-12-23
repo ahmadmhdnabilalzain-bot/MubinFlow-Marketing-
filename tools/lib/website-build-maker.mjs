@@ -300,7 +300,7 @@ export function buildMaker(deps = {}) {
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });
     const final = path.join(dirOf(ctx.file), 'build');
-    return inBuild(final, ctx.order, async (out, keep) => {
+    return inBuild(final, ctx, async (out, keep) => {
     const file = path.join(out, 'index.html');
     const files = takeAssets(out, has.files);
     const full = task + fileNotes(files) + has.note;

@@ -133,7 +133,7 @@ export async function siteStep(ctx, concept, deps, gates) {
   const out = path.join(dirOf(ctx.file), 'build');
   const started = Date.now();
   // refused pages are set aside to troubleshoot, never left in `build`
-  const r = await inBuild(out, ctx.order, async (dir, keep) => {
+  const r = await inBuild(out, ctx, async (dir, keep) => {
     const built = await buildInto(dir, ctx, concept, deps, gates, brand);
     if (built.ok) {
       built.leftOut = leaveOut(dir);
