@@ -260,11 +260,19 @@ Owed before this is complete: one story page (no second rental: the credit
 was below what the tool requires). Not seen, and why: legal texts (the link
 did not open), Process and Purpose on the phone.
 
+## Second look
+
+| Date | Corrected | Stays unseen |
+|---|---|---|
+| 2026-12-23 | claim and card detail; ring and planet cycles; | listed |
+| | other pages; menu times; Eat play button | below |
+
 ## Where this stands
 
 Second look, 2026-12-23. `studied` stays unset until the return visit.
 
-- Sheets opened of made: desktop walk 81 of 81, phone walk 6 of 6. Return
+- Counted with tools/sheets-seen.mjs, the sound picture included: desktop
+  82 of 82 sheets, phone 7 of 7 sheets. Return
   files 038, 046, 053 (desktop) and 063 (phone) read at one picture a
   second; close-ups cut at thirty for menu, page change, arrow, words, play.
 - Still open (visit): one story page; the legal texts; Process and Purpose

@@ -239,11 +239,19 @@ Faults a visitor meets: the cart does not load and the blog link is broken.
 Not seen, and why: two of the four flavour pages (same layout), the inner
 pages on the phone and tablet, sound (the site has none to switch).
 
+## Second look
+
+| Date | Corrected | Stays unseen |
+|---|---|---|
+| 2026-12-23 | hover and press states; inner pages that move | listed |
+| | on their own; menu and change times; colours | below |
+
 ## Where this stands
 
 Second look, 2026-12-23. `studied` stays unset until the return visit.
 
-- Sheets opened of made: desktop walk 61 of 61, phone walk 13 of 13. Return
+- Counted with tools/sheets-seen.mjs, the sound picture included: desktop
+  62 of 62 sheets, phone 14 of 14 sheets. Return
   files 005, 012, 019, 026, 030 read at one picture a second; close-ups cut
   at thirty for change, page change, add to cart, menu, footer, cart, swipe.
 - Still open (visit): inner pages on phone and tablet; the other two flavour
