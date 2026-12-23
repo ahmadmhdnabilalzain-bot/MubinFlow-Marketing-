@@ -58,19 +58,25 @@ const done = (i: Switching) => {
 
 /** A write of ours that broke off is put right from what was kept. Only
  * the one write not yet read back can have broken off: at any other
- * time a short file is the client's own. */
-export async function mendHalf(i: Switching): Promise<boolean> {
-  if (!i.state.pending) return false;
+ * time a short file is the client's own. An empty one may be either, so
+ * it is left as it is and said. */
+export async function mendHalf(i: Switching):
+  Promise<"mended" | "empty" | null> {
+  if (!i.state.pending) return null;
   const copy = await i.copies.get(`${i.state.pending}-write`);
   const part = (p: string) => copy?.find((f) => f.path === p)?.bytes ?? null;
   const now = await readFile(i.site, HTACCESS);
   const sent = part("sent"), before = part("before");
   const broke = now !== null && sent !== null && halfOf(now, sent)
     && !same(now, before);
-  if (broke) await putHtaccess(i.site, before);
+  if (broke && now.length) await putHtaccess(i.site, before);
   done(i);
-  return broke;
+  return !broke ? null : now.length ? "mended" : "empty";
 }
+
+const EMPTY: Outcome = { code: "stuck", why: "your .htaccess is empty "
+  + "after a write of ours that was cut off. We did not guess: the copy "
+  + "from before it is kept" };
 
 /** The one write: `plan` of the file as it is now. Planned again when
  * it changed under our hand. True when it reads as planned. */
@@ -126,7 +132,7 @@ export async function clearUp(i: Switching): Promise<void> {
 
 export async function publish(i: Switching, r: Release): Promise<Outcome> {
   try {
-    await mendHalf(i);
+    if (await mendHalf(i) === "empty") return EMPTY;
     const seen = await look(i.site);
     if (seen.broken) return { code: "stuck", why: "the marks around our "
       + "block in your .htaccess are damaged" };
@@ -143,8 +149,10 @@ export async function publish(i: Switching, r: Release): Promise<Outcome> {
     await i.copies.put(next.name, [{ path: "block",
       bytes: new TextEncoder().encode(block) }]);
     if (seen.bytes === null) i.state.created = true;
-    if (!await replace(i, next.name, (rest) => withBlock(block, rest))) return { code: "nothing-changed", why: "your .htaccess "
-      + "kept changing, or did not take our lines" };
+    if (!await replace(i, next.name, (rest) => withBlock(block, rest))) {
+      return { code: "nothing-changed", why: "your .htaccess "
+        + "kept changing, or did not take our lines" };
+    }
     return await proved(i, r, next, "live");
   } catch (e) {
     return await afterFault(i, r, e);
@@ -195,6 +203,7 @@ async function afterFault(i: Switching, r: Release, e: unknown):
 export async function wayBack(i: Switching): Promise<Outcome> {
   try {
     const mended = await mendHalf(i);
+    if (mended === "empty") return EMPTY;
     const seen = await look(i.site);
     if (seen.broken) return { code: "stuck", why: "the marks around our "
       + "block in your .htaccess are damaged, so it was left alone" };
