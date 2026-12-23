@@ -28,7 +28,9 @@ export function recordedCalendar(seed: Span[] = []) {
       if (failNext > 0) {
         failNext--; return { ok: false, reason: "calendar unreachable" };
       }
-      const id = `ev-${++n}`;
+      const twin = [...events].find(([, x]) => x.ref === e.ref
+        && x.start === e.start && x.end === e.end)?.[0];
+      const id = twin ?? `ev-${++n}`;
       events.set(id, e);
       // the event is made, and the caller never hears so
       if (loseNext > 0) {
@@ -38,8 +40,8 @@ export function recordedCalendar(seed: Span[] = []) {
     },
     async remove(id) {
       calls.push({ op: "remove", detail: id });
-      return events.delete(id) ? { ok: true }
-        : { ok: false, reason: "no such event" };
+      events.delete(id);
+      return { ok: true };
     },
   };
   return {

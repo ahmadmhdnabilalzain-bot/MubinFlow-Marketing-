@@ -8,6 +8,7 @@ export * from "./checkout";
 export * from "./card-guard";
 export * from "./payment";
 export * from "./orders";
+export * from "./expiry";
 export * from "./stock";
 export * from "./store";
 export * from "./refund";

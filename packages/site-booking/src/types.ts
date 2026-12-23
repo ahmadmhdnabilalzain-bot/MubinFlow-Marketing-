@@ -24,7 +24,10 @@ export interface CalendarEvent {
   title: string; start: number; end: number; ref: string;
 }
 
-/** The client's own calendar. The package never owns one. */
+/** The client's own calendar. The package never owns one. A connector
+ * keeps our `ref` on the event and hands it back from `busy`; `create`
+ * asked again for one `ref` and time gives the same event, and `remove`
+ * of an event already gone answers ok. */
 /** A busy time as the calendar tells it. For an event we made, `ref`
  * is our own booking's id and `id` the calendar's id for it, so a
  * write whose reply was lost is found again. */
@@ -42,6 +45,8 @@ export interface Booking {
   id: string; token: string; start: number; end: number;
   name: string; contact: string; lang: Lang;
   status: BookingStatus; calendarId?: string;
+  /** Events of an earlier time the calendar has not yet let go. */
+  stale?: string[];
 }
 
 /** A named hold: the booking is kept, not confirmed, and says why. */

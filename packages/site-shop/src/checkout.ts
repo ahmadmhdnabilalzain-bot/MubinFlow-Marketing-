@@ -102,6 +102,8 @@ async function keep(
 export async function placeOrder(args: {
   id: string; cart: Cart; catalog: Catalog; policy: Policy;
   buyer: Buyer; now: string; store: OrderStore;
+  /** No online payment: paid when the goods arrive. */
+  payment?: "on-delivery";
 }): Promise<Result<Order>> {
   const { id, cart, catalog, policy, buyer, now, store } = args;
   if (cart.lines.length === 0) return fail("empty-cart", "the cart is empty");
@@ -127,7 +129,8 @@ export async function placeOrder(args: {
   const deliveryFils = policy.delivery[buyer.emirate]!.fils;
   const kept = await keep(store, { id, lines, deliveryFils,
     totalFils: goods + deliveryFils, buyer,
-    merchantRef: policy.merchant.accountRef,
+    merchantRef: args.payment ?? policy.merchant.accountRef,
+    ...(args.payment ? { payment: args.payment } : {}),
     state: "awaiting-payment", placedAt: now }, by, take);
   return kept.ok ? asAsked(kept.value, cart, buyer) : kept;
 }
