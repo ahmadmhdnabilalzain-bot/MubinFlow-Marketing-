@@ -39,32 +39,20 @@ export const SECTION_BLOCKS = [
   'The arrows jump to the next card without sliding.',
   'The row starts on the right and the arrows swap sides.',
   'The cards stacked, in order.'),
-  block('hero', 'heroSection', 'The opening of a page: headline, line, '
-    + 'actions, and a picture of the order beside them when there is one.',
-  900, 'It adds no motion.', 'The words start on the right.',
-  'The headline, words and links in order.'),
-  block('price-table', 'priceTable', 'The client\'s own prices as plans '
-    + 'side by side; refused unless each price is on file.', 900,
-  'It adds no motion.', 'Plans start on the right.',
-  'The plans as a list.', ['client-prices']),
-  block('testimonials', 'testimonialCards', 'The client\'s own quotes as '
-    + 'cards; refused unless each is on file word for word.', 900,
-  'It adds no motion.', 'Cards start on the right.',
-  'The quotes and names in order.', ['client-testimonials']),
-  block('process-steps', 'processSteps', 'How the work runs: numbered '
-    + 'steps, side by side when wide.', 900, 'It adds no motion.',
-  'Step one is on the right.', 'A numbered list.'),
-  block('faq', 'faqList', 'Questions that open to their answers.', 900,
-  'It adds no motion.', 'The marker sits at the far end of each line.',
-  'The questions open and close without script.'),
-  block('site-footer', 'siteFooter', 'The foot of the page: a note, links '
-    + 'and the legal line in columns.', 800, 'It adds no motion.',
-  'Columns start on the right.', 'The same content stacked.'),
-  block('contact-location', 'contactLocation', 'The address beside call, '
-    + 'mail and map links.', 900, 'It adds no motion.',
-  'The address starts on the right.', 'The address and links as written.'),
-  block('compare-table', 'compareTable', 'A comparison table that keeps '
-    + 'its first column in view when it scrolls sideways on a phone.', 900,
-  'It adds no motion.', 'The first column is on the right.',
-  'The table as written.'),
+  block('hero', 'heroSection', 'Page opening: headline, actions, picture.',
+  900, 'No motion.', 'Mirrors.', 'The words and links.'),
+  block('price-table', 'priceTable', 'The client\'s filed prices as plans.',
+  900, 'No motion.', 'Mirrors.', 'A list.', ['client-prices']),
+  block('testimonials', 'testimonialCards', 'The client\'s filed quotes.',
+  900, 'No motion.', 'Mirrors.', 'The quotes.', ['client-testimonials']),
+  block('process-steps', 'processSteps', 'Numbered steps.', 900,
+  'No motion.', 'Mirrors.', 'A list.'),
+  block('faq', 'faqList', 'Questions that open.', 900, 'No motion.',
+  'Mirrors.', 'Works without script.'),
+  block('site-footer', 'siteFooter', 'Footer columns.', 800, 'No motion.',
+  'Mirrors.', 'Stacked.'),
+  block('contact-location', 'contactLocation', 'Address and contact links.',
+  900, 'No motion.', 'Mirrors.', 'As written.'),
+  block('compare-table', 'compareTable', 'Comparison table.', 900,
+  'No motion.', 'Mirrors.', 'The table.'),
 ];

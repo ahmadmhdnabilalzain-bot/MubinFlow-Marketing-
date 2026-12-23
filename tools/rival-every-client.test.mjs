@@ -2,6 +2,7 @@
 // this client's own kind of service; a scan made for another client or
 // an earlier service is redone and never read; the client is never their
 // own rival. The research port is a stand-in: no network, no paid call.
+import { serviceWords } from './lib/concept-rivals.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -90,4 +91,22 @@ test('4yg, 4yj: the concept sheet shows the rivals of the order\'s data',
     assert.match(t, /- gems: Fine work since 1990/);
     assert.doesNotMatch(conceptSheet({ ...order, sectorWords: 'bakery' })
       .text, /gems|## Rivals/);
+  });
+
+test('a long description is shortened by rule, never swapped for an id',
+  () => {
+    const long = 'Family dental clinic for children and adults, open late, '
+      + 'with braces, implants and whitening in Deira and Sharjah';
+    const words = serviceWords({ sector: 'health-clinics',
+      sectorWords: long });
+    assert.equal(words, 'Family dental clinic for children and adults');
+    const run = serviceWords({ sector: 'health-clinics', sectorWords:
+      'we make handmade oud perfumes incense burners and gift boxes for '
+      + 'weddings and the Eid season' });
+    assert.ok(run.split(' ').length <= 12);
+    assert.ok(run.startsWith('we make handmade oud perfumes'), run);
+    assert.doesNotMatch(run, /(and|for|the|with|in|of)$/);
+    assert.doesNotMatch(run, /health clinics/);
+    // no words at all: nothing is searched, and the scan says why
+    assert.equal(serviceWords({ sector: 'health-clinics' }), '');
   });
