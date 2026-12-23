@@ -177,12 +177,18 @@ must search for them.
 
 ## 17. Phone
 
-- Same planet and town framed tall. The title letters fill the width and
-  Begin is large; speech box nearly half the width with bigger text.
+- Same planet and town framed tall. The title letters fill the width, three
+  blocks a row, Begin below; speech box four fifths of the width.
+- Title left alone (26 s on rec-049): the planet turns and, every few
+  seconds, one letter block flips over in place in about 0.9 s.
+- After Begin: button tumbles 0.5 s, letters slide off, white slant wipe,
+  envelope about 5 s, slant wipe onto the street in 1.4 s.
+- Speech types as on desktop; side buttons pop in one after another in
+  0.3 s once it ends.
 - Walking: a white dot with a pale ring appears under the finger and works
-  as a stick.
-- The same four side buttons. Camera can end up inside the character's
-  back, filling the screen (34 to 36 s of rec-052).
+  as a stick; she runs, mounts kerbs and turns into alleys.
+- After a long walk the camera moved into her back over 1.5 s and stayed
+  there, hair and strap filling the screen (33 to 37 s on rec-052).
 - 60 frames a second.
 - Tablet 768 x 1024: the same world framed tall, title letters two thirds
   of the width, speech box nearly full width, the same four side buttons;
