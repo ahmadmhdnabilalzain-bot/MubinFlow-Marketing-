@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2777,
-   "bytes": 14810576
+   "bytes": 14812472
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42767,9 +42767,9 @@
       "tracing-art.md": [
        "Tracing Art",
        "set in depth, ending in a moving map of thousan...",
-       "feb8d6e108469e86",
+       "8dec5435a77230dd",
        "studies",
-       8771
+       10667
       ],
       "varazdin-novogradnja.md": [
        "Varaždin Novogradnja",
