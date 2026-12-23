@@ -1,0 +1,139 @@
+// Paid work still open at a provider, one small file a job, kept until
+// its result is collected: an answer that is lost, or a process that is
+// killed, leaves the provider's job id here, and the next run collects
+// that job instead of buying it again. Frames already paid for are kept
+// beside them.
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { crc32 } from 'node:zlib';
+
+/** How long a submit with no answer (so no job id) holds its work. */
+export const UNKNOWN_HOLD_MS = 24 * 3_600_000;
+const FRAME_KEEP_MS = 7 * 24 * 3_600_000;
+
+export const paidJobsDir = (env = process.env) => env.MARKETING_PAID_JOBS
+  || path.join(os.homedir(), '.mubinflow', 'paid-jobs');
+
+export const jobKey = (...parts) => createHash('sha256')
+  .update(JSON.stringify(parts)).digest('hex').slice(0, 32);
+
+export function alive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === 'EPERM';
+  }
+}
+
+/** Written whole or not at all. */
+export function saveWhole(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const part = `${file}.${process.pid}.part`;
+  fs.writeFileSync(part, data, { mode: 0o600 });
+  fs.renameSync(part, file);
+}
+
+function read(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+const busy = new Set();
+const NONE = { rec: null, held: false, put() {}, drop() {}, done() {} };
+
+/** Takes the record of one piece of work. While this process or another
+ * live one is on it, a second identical call gets an empty claim (two
+ * takes of one prompt are two purchases, not one). Call `done` last. */
+export function claim(dir, key) {
+  if (!dir) return NONE;
+  const file = path.join(dir, `${key}.json`);
+  const rec = read(file);
+  const theirs = rec && rec.pid !== process.pid && alive(rec.pid);
+  if (busy.has(file) || theirs) return NONE;
+  busy.add(file);
+  return {
+    rec,
+    held: true,
+    put: (next) => saveWhole(file, JSON.stringify(
+      { at: Date.now(), ...next, pid: process.pid })),
+    drop: () => fs.rmSync(file, { force: true }),
+    done: () => busy.delete(file),
+  };
+}
+
+/** Whether a record says a submit went out and nothing came back. */
+export const heldUnknown = (rec, now = Date.now()) =>
+  !!rec?.unknown && now - rec.at < UNKNOWN_HOLD_MS;
+
+export const unknownWords = (dir, key) => 'an earlier submit of this work '
+  + 'got no answer, so it may have been bought and cannot be looked up by '
+  + 'id: it is not bought again. Check the provider console, then remove '
+  + `${path.join(dir, `${key}.json`)}`;
+
+/** Every record of a kind, with the key it is filed under. */
+export function openJobs(dir, kind) {
+  if (!dir || !fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((n) => n.endsWith('.json'))
+    .map((n) => ({ key: n.slice(0, -5), ...read(path.join(dir, n)) }))
+    .filter((r) => r.kind === kind);
+}
+
+/** A PNG with every chunk present, each with its right check sum. */
+export function wholePng(buf) {
+  if (!buf || buf.length < 45) return false;
+  if (buf.readUInt32BE(0) !== 0x89504e47) return false;
+  for (let at = 8; at + 12 <= buf.length;) {
+    const end = at + 8 + buf.readUInt32BE(at);
+    if (end + 4 > buf.length) return false;
+    if (crc32(buf.subarray(at + 4, end)) !== buf.readUInt32BE(end)) {
+      return false;
+    }
+    if (buf.toString('latin1', at + 4, at + 8) === 'IEND') return true;
+    at = end + 4;
+  }
+  return false;
+}
+
+/** A kept frame and what came with it, or null when none is whole. */
+export function keptFrame(dir, key) {
+  if (!dir) return null;
+  const file = path.join(dir, 'frames', `${key}.png`);
+  if (!fs.existsSync(file)) return null;
+  const png = fs.readFileSync(file);
+  const meta = read(`${file}.json`);
+  return wholePng(png) && meta ? { png, meta } : null;
+}
+
+/** Keeps a frame just paid for; old ones go. */
+export function keepFrame(dir, key, png, meta) {
+  if (!dir) return;
+  const file = path.join(dir, 'frames', `${key}.png`);
+  saveWhole(`${file}.json`, JSON.stringify(meta));
+  saveWhole(file, png);
+  const root = path.dirname(file);
+  for (const n of fs.readdirSync(root)) {
+    try {
+      const p = path.join(root, n);
+      if (Date.now() - fs.statSync(p).mtimeMs > FRAME_KEEP_MS) {
+        fs.rmSync(p, { force: true });
+      }
+    } catch { /* another run removed it */ }
+  }
+}
+
+/** Whether a submit that failed this way may still have been taken: it
+ * went out and nothing sure came back. A refusal (ours or a 4xx) and a
+ * connection never made were not. */
+export function mayHaveBeenTaken(e) {
+  const words = `${e?.name ?? ''} ${e?.message ?? e} ${e?.cause?.code ?? ''}`;
+  if (/ECONNREFUSED|ENOTFOUND|EAI_AGAIN/.test(words)) return false;
+  const lost = /time(d)? ?out|abort|socket|hang up|reset|terminated/i;
+  return lost.test(words)
+    || /fetch failed|network|HTTP 5\d\d|no answer/i.test(words);
+}

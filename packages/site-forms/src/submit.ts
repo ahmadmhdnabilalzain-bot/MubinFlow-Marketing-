@@ -10,6 +10,7 @@
 // is an upsert on the email, so a second try makes no second contact.
 import { marketingHolds } from "@payroll/marketing/capability";
 import type { MarketingClock } from "@payroll/marketing/marketing";
+import { hasCard } from "./card";
 import { judgeSpam } from "./guard";
 import { refuse, type Doors, type SubmitAnswer } from "./answer";
 import { handOver } from "./hand-over";
@@ -36,6 +37,9 @@ async function handle(spec: FormSpec, d: Doors, raw: unknown):
   const s = r.s;
   if (s.formId !== spec.id || !spec.languages.includes(s.lang)) {
     return refuse("wrong-form", "wrong-form", lang);
+  }
+  if ([s.name, s.email, s.phone, s.message].some((v) => v && hasCard(v))) {
+    return refuse("card-number", "card", s.lang);
   }
   const now = await nowMs(d.clock);
   if (now === undefined) return refuse("platform-error", "held", s.lang,

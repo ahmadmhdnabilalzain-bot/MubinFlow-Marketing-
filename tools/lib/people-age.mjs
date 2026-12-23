@@ -80,6 +80,36 @@ export function youngWord(text) {
   return hit?.[0] ?? agesIn(t).find((n) => n < MIN_AGE)?.toString();
 }
 
+// An instruction that only takes someone out of a picture. It is anchored
+// at both ends: anything added, changed or taken off a person, or a second
+// instruction, does not match and goes on to the word net.
+const OUT = '(?:(?:please|kindly|can you|could you) )*'
+  + '(?:remove|erase|delete|take out|clone out|paint out|get rid of) ';
+const WHOM = '(?:(?:the|that|this|a|an|both|all) )?'
+  + '(?:(?:two|three|2|3|other|second|small|little|young) )*'
+  + '(?:child(?:ren)?|kids?|boys?|girls?|bab(?:y|ies)|toddlers?|teenagers?)';
+const PART_OF = '(?:background|back|photo(?:graph)?|picture|image|shot|'
+  + 'frame|corner|left|right|side|edge)';
+const WHERE = '(?: (?:who is |that is )?'
+  + '(?:standing|sitting|playing|walking|running))?'
+  + '(?: (?:from|in|at|on|of) (?:(?:the|this|my|a) )?'
+  + `(?:(?:far|top|bottom|left|right) )?${PART_OF})*`;
+const REST = '(?:[,.;]? (?:and )?(?:keep|leave) (?:everything else|the rest)'
+  + '(?: (?:the same|unchanged|as it is|untouched))?)?';
+const REMOVAL = new RegExp(`^${OUT}${WHOM}${WHERE}${REST}[.!]?$`, 'i');
+const AR_REMOVAL = new RegExp('^(?:(?:من فضلك|رجاء|لو سمحت) )?'
+  + '(?:احذف|أزل|ازل|امسح|شيل|إزالة|ازالة) '
+  + '(?:الطفل|الطفلة|الطفلين|الأطفال|الاطفال|الولد|البنت)'
+  + '(?: (?:الصغير|الصغيرة|الصغار))?'
+  + '(?: (?:من|في) (?:الخلفية|الصورة|خلفية الصورة))?[.!]?$');
+
+/** Whether the words ask only to remove a person from a picture. Such an
+ * edit makes nobody, so it is let through where a picture is given. */
+export function removalOnly(text) {
+  const t = plain(text).replace(/\s+/g, ' ').trim();
+  return REMOVAL.test(t) || AR_REMOVAL.test(t);
+}
+
 /** A refusal for age: the order goes on by another way (adult-shot). */
 export class AgeRefused extends Error {
   constructor(why) {
