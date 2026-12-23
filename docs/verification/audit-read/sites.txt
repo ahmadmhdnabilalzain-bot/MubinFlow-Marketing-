@@ -250,3 +250,14 @@ caae5d6dda3d packages/site-runtime/tests/shaders-browser.test.ts
 97241bb52c74 packages/site-runtime/tests/step-down.test.ts
 2d0720d66c35 packages/site-runtime/tests/three-kit.test.ts
 375b26d980a2 packages/site-runtime/tests/tokens.test.ts
+ec88a5cc8e88 packages/site-runtime/tests/units.test.ts
+f2285b1d7d3b packages/site-runtime/tests/web-b-alpha-entry.ts
+6f6e196f4fec packages/site-runtime/tests/web-b-alpha-review.test.ts
+5a6da63c9db9 packages/site-runtime/tests/web-b-alpha.browser.test.ts
+2594270680a7 packages/site-runtime/tests/web-b-alpha.test.ts
+bf5f94f9283f packages/site-runtime/tests/web-b-ar-entry.ts
+42c90b8b1eb7 packages/site-runtime/tests/web-b-ar.browser.test.ts
+4670a645f623 packages/site-runtime/tests/web-b-ar.test.ts
+5fded2804fde packages/site-runtime/tests/web-b-atmos-entry.ts
+44a248373402 packages/site-runtime/tests/web-b-atmos.browser.test.ts
+dd7cfbaf3c40 packages/site-runtime/tests/web-b-atmos.test.ts

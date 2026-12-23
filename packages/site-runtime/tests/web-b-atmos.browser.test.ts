@@ -118,7 +118,7 @@ describe("smoke ribbons on a real GPU", () => {
   it("a phone draws fewer ribbons, and still draws them", async () => {
     const d = await call<R>("ribbons", false, "desk");
     const p = await call<R>("ribbons", false, "phone");
-    expect(p.count).toBeLessThan(d.count + 1);
+    expect(p.count).toBeLessThan(d.count);
     expect(p.coverageA).toBeGreaterThan(500);
     proof["ribbonsPhone"] = p;
   });
