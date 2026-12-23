@@ -17,7 +17,7 @@ when it is missing).
 
 Pinned: onnxruntime==1.29.0 tokenizers==0.21.4 numpy==2.5.3
 Models: see MODELS below (bge-reranker-base, then MiniLM as the
-fallback), pinned revisions, 8-bit onnx, fetched once, not vendored.
+fallback), pinned revisions and hashes (model_pins.py), 8-bit onnx, fetched once, not vendored.
 """
 import json
 import os
@@ -26,29 +26,26 @@ import time
 
 import numpy as np
 import onnxruntime as ort
-from huggingface_hub import hf_hub_download
 from tokenizers import Tokenizer
+
+from model_pins import fetch
 
 # The model: bge-reranker-base (multilingual, 8-bit onnx, about 280 MB)
 # first; MiniLM (English, 23 MB) when the first is missing or will not
 # load. The model in use is reported on the ready line, never silently.
 MODELS = [
-    ("Xenova/bge-reranker-base", "280bcc27a84e0b898c251e06fddb25171bd9b101",
-     "onnx/model_quantized.onnx", 192),
+    ("Xenova/bge-reranker-base", "onnx/model_quantized.onnx", 192),
     ("cross-encoder/ms-marco-MiniLM-L-6-v2",
-     "233902d25c440f23af6f7d6e94d2946bac0bee0a",
      "onnx/model_quint8_avx2.onnx", 128),
 ]
 MAXLEN = 256  # replaced by the loaded model's length
 
 
-def load_one(repo, rev, file):
-    tok = Tokenizer.from_file(hf_hub_download(repo, "tokenizer.json",
-                                              revision=rev))
+def load_one(repo, file):
+    tok = Tokenizer.from_file(fetch(repo, "tokenizer.json"))
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 4
-    sess = ort.InferenceSession(hf_hub_download(repo, file, revision=rev),
-                                opts, providers=["CPUExecutionProvider"])
+    sess = ort.InferenceSession(fetch(repo, file), opts, providers=["CPUExecutionProvider"])
     return tok, sess
 
 
@@ -56,11 +53,11 @@ def load(prefer=None):
     """(tokenizer, session, model name, why-not-the-first or "")."""
     global MAXLEN
     why = ""
-    for i, (repo, rev, file, width) in enumerate(MODELS):
+    for i, (repo, file, width) in enumerate(MODELS):
         if prefer and prefer not in repo:
             continue
         try:
-            tok, sess = load_one(repo, rev, file)
+            tok, sess = load_one(repo, file)
             MAXLEN = width
             return tok, sess, repo, why
         except Exception as e:  # the next model, with the reason kept
@@ -108,8 +105,8 @@ def main():
     if "--serve" in sys.argv:
         return serve()
     if "--prefetch" in sys.argv:
-        for repo, rev, file, _ in MODELS:
-            load_one(repo, rev, file)
+        for repo, file, _ in MODELS:
+            load_one(repo, file)
         return None
     if "--check" in sys.argv:
         _, _, model, why = load()

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { enqueue, setLimits, workRound } from "@payroll/marketing-queue";
 import { watchPass } from "@payroll/marketing-watch";
 import { startHealth } from "../src";
+import { partBook } from "../src/parts";
+import { searchPart } from "../src/search-part";
 import { CLIENT, freshDb, host } from "./kit";
 
 const HOUR = 3_600_000;
@@ -70,4 +72,16 @@ describe("a health address for each process", () => {
       .toBe(404);
     await s.close(); await h.close();
   });
+});
+
+describe("the knowledge search in the health answer", () => {
+  it("says degraded, with the reason, when the search is not whole",
+    async () => {
+      const book = partBook();
+      searchPart(book, { ok: false, note: "words only, no index" });
+      expect(book.find("knowledge-search")).toMatchObject({
+        state: "not-connected", note: "words only, no index" });
+      searchPart(book, { ok: true, note: "whole" });
+      expect(book.report("now").parts.at(-1)!.state).toBe("on");
+    });
 });
