@@ -48,7 +48,9 @@ export type Kit = { mix: Mix; firstDay?: string; paid?: boolean;
   /** The order id, when it matters. */
   order?: string;
   /** Makes the writer's checks on an edited script fail. */
-  badScript?: (text: string) => string[]; };
+  badScript?: (text: string) => string[];
+  regulated?: boolean;
+};
 
 const isVid = (p: SocialPiece) => p.kind === "reel";
 
@@ -67,7 +69,7 @@ export function monthRig(o: Kit) {
   const mix = o.mix;
   const count = Object.values(mix).reduce((a, b) => a + b, 0);
   const facts: SocialFacts = { briefConfirmed: true, paid: o.paid ?? true,
-    regulated: false, count, business: "Kestrel Bakery", perPeriod: mix,
+    regulated: o.regulated ?? false, count, business: "Kestrel Bakery", perPeriod: mix,
     paidAt: new Date(T0).toISOString(),
     ...(o.firstDay ? { firstDay: o.firstDay } : {}) };
   const acts: ClientAct[] = [];
