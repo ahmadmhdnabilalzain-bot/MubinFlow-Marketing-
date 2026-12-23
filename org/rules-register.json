@@ -29382,6 +29382,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ai",
+   "source": {
+    "ledger": "5ai",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all animation in general must be 30 fps at least with max ",
+    "at 60 fps\""
+   ],
+   "applies": [
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One rate rule for every maker, measured at delivery, and ",
+    "every guide that teaches a lower rate corrected."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
