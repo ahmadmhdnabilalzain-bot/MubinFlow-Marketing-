@@ -190,3 +190,15 @@ Weak points: very small body text; scrambled headings delay reading.
 | Added | three pages; the menu picture seen again |
 | Not rechecked | the ten-a-second timings, phone, type |
 | Unseen | five pages, the opening on the phone, sound, tablet, 404 |
+
+## Where this stands
+
+Not marked as studied. check-7 did not correct the text above. Sheets that
+`tools/sheets-seen.mjs` counts as seen: desktop walk 49 of 74 sheets, phone
+0 of 6 sheets, return walk 24 of 37 sheets; close-ups 7 of 12 sheets. Treat
+no statement as rechecked until the rest have been opened.
+
+Next step: cut the sheets again from the store, open desktop 49 to 73, all
+phone, return 25 to 36 and the sound pictures, correct the study, then one
+visit for the pages never opened (Events, Citizen science, Interesting
+links, Contact, Data protection, not-found) and the tablet.

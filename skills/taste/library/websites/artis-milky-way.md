@@ -11,7 +11,7 @@
 - Sector: museums, culture and education
 
 Times below are seconds in the desktop recording (442 s) unless "phone"
-(76 s) is named. All sheets were read at ten pictures a second.
+(75 s) is named. Return walk (70 s) times are marked "return".
 
 ## 1. Page list
 
@@ -19,13 +19,16 @@ One long page: a disclaimer, an introduction, a loader, the journey (Milky
 Way, a lump of ice, the atmosphere, a cloud, ARTIS from above, the pond,
 Volvox) and a menu to five areas (Aquarium, Rainforest, The park, Invisible,
 Stars). Links leave to artis.nl. Seen: all of the above, and the 3D park on
-the return visit. Not seen: four area screens, legal, not-found.
+the return visit. The four other area screens, any legal page and the
+not-found page were not tried.
 
 ## 2. Arrival
 
 1. Dark starfield, a disclaimer (unofficial concept by Onform), a white
    "Continue" pill and a ticket link, complete in the first frame.
-2. Words turn from grey to white one at a time as a voice reads.
+2. Words turn from grey to white one at a time as a voice reads (about
+   13 s for the disclaimer on the phone). On the desktop a yellow tip in
+   two languages points at the NL/EN switch at 10 s.
 3. 17.2 s: Continue pressed; the text fades out (0.5 s) and the introduction
    fades in (0.4 s), read the same way until 38 s.
 4. 38.2 s: "Start the journey" appears.
@@ -60,8 +63,9 @@ Nothing moves. In the journey every scene keeps turning or drifting.
    organism sits bottom right.
 9. 352 s: a badge ("The fall") pops over the sphere and flies to the progress
    ring top right (354 s).
-10. 421 to 441 s: the caption fades and the sphere shrinks; no park appeared
-    before the recording ended. What started this could not be told.
+10. 421 s to the end: an input, not shown in the pictures, fades the card
+    and pulls the camera back; the sphere halves in about 2 s and holds,
+    with only the micrograph's label left. No park appears in this walk.
 
 The desktop page is 17 928 px high (16.6 screens).
 
@@ -118,15 +122,20 @@ middle and fades once they move.
 | Continue pressed | pill | fades with the text | 0.5 s |
 | Start the journey | absent | fades in when the voice ends | 0.5 s |
 | Menu disc | yellow | white with cross | 0.3 s |
-| Into the park | white pill | not filmed pressed for certain | |
+| Into the park | white pill | tints; no change in the 11 s after | |
+| Area column in menu | dim photo | widens about 1.6 times | 0.3 s |
+| Area column pressed | wide | green screen wipes in | 0.9 s |
+| Park pin | round icon | not tried | |
 | Scroll hint | hidden | appears when idle, fades | 0.3 s |
 
 System cursor.
 
 ## 12. Play
 
-Scroll, read or listen, open the menu. The keeper's text offers dragging
-round the park and clicking animals; see the return visit.
+Scroll, read or listen, open the menu. In the park: drag to pan and wheel to
+come closer, both seen working; pins multiply as the camera nears, and small
+animals walk by themselves. Clicking an animal or a pin, which the keeper
+offers, was not tried.
 
 ## 13. Pictures and film
 
@@ -135,9 +144,12 @@ one real micrograph beside the rendered cell.
 
 ## 14. Sound
 
-A toggle top right. The desktop track has sound from 12 to 38 s (the voice
-reading), is silent from 38 to 141 s, and runs from 156 s to the end. It was
-not heard by the viewer; its content is not judged.
+A toggle top right; pressing it was not tried. Desktop: a voice from 12 to
+38 s, silence until 141 s, then the voice in bursts over a wide wash under
+the sky, fire and cloud (about 200 to 305 s) and a steady tonal bed from
+322 s. Return: short ticks, then a birdsong-like park ambience from about
+9 s and a two-note chime with the badge (about 20 s). Phone: the voice from
+0 to 13 s and 34 to 57 s. Kinds are told from levels and spectrograms.
 
 ## 15. Words
 
@@ -153,11 +165,15 @@ the park"; the menu carries tickets, plan your visit and today. No price.
 
 ## 17. Phone
 
-Disclaimer and introduction stacked in one column with the same word-by-word
-lighting, a full pill button, ticket link; menu as five stacked photo rows.
-The journey itself was not filmed on the phone.
+One column at full width with no sideways overflow: disclaimer, Continue
+pressed at 34 s (fade 0.4 s), introduction lit word by word to 58 s, "Start
+the journey" fades in (0.4 s). The menu press at 71 s turns the button into
+a cross; photo tiles slide in from alternate sides for about 1 s and the
+other header pills leave. It ends as five full-width photo rows, the initial
+of each name large, then the journey button, ticket, visit and today links.
+The journey and the park on the phone were not tried, nor was touch there.
 
-Tablet: not looked at.
+Tablet: not tried.
 
 ## 18. Speed
 
@@ -166,6 +182,8 @@ journey took about 14 s on the test machine. 60 frames a second.
 
 ### Figures
 
+- The park's loader on the return: about 10 s from the press to the park,
+  standing at 88 per cent for 5 of them.
 - First load 11 MB desktop, 3.1 MB phone. No model files; 2 canvases.
 - Page height 17 928 px desktop, 13 927 px phone.
 
@@ -204,21 +222,44 @@ scene; long waits with nothing moving on the introduction.
 
 2026-12-23, desktop, file `rec-...-171035-...-027`.
 
-- Menu: the column under the pointer widens and brightens.
-- Choosing The park: green bars rise through the columns, then a green screen
-  with the name, a flying flamingo and a per cent (about 6 s).
-- The park: the whole zoo from above in 3D, with houses, canals and trees,
-  animals that walk, and round pins. A badge is awarded on arrival. Drag
-  moves; the wheel comes down until single animals graze in their fields.
-  This is the richest scene on the site and the reason to stay.
+- Menu (open at the start): at 1.5 s the column under the pointer widens and
+  brightens.
+- Pressing The park at 8 s: names fade, the giant letters fall, the columns
+  wipe out as a green screen comes in (8.8 to 9.3 s) with the name, a flying
+  flamingo and a per cent bottom right; 100 at 17.8 s.
+- 18.1 to 18.6 s: cross-fade to the whole zoo from above in 3D, toy-like,
+  blurred at the far edges, with canals, roofs, trees and paths. The NL/EN
+  switch returns; a hint bottom right says to come closer.
+- 18.8 s: a gate medallion named The park pops in the centre with rays; map
+  pins appear (19.1 to 19.6 s); at 20.3 s it spins to the top right and
+  becomes a yellow pill.
+- 27 to 35 s: drags pan. 35 to 45 s: the wheel comes down in steps to single
+  lawns. From 45 s nobody touches it and only the animals move.
 
 ## Second look
 
-| Item | Result |
-| --- | --- |
-| Date | 2026-12-23 |
-| Frames read | first desktop visit sampled every 3 s; the return visit |
-| Added | the park, the menu hover and the area loading screen |
-| Not rechecked | the ten-a-second timings, type, sound |
-| Unseen | four area screens, a pin opened, the journey on the phone |
-| Also unseen | tablet, not-found |
+23 December 2026, by a later checker (check-7), at ten pictures a second,
+counted with `tools/sheets-seen.mjs`. Sheets opened: desktop 171 of 171
+sheets, phone 18 of 18 sheets, return walk 33 of 33 sheets.
+
+| Point | Corrected or added |
+|---|---|
+| 3 | the pull-back at the end of the desktop walk |
+| 11, 12 | menu column hover and press; Into the park; pan and zoom |
+| 14 | what the sound is, from levels and spectrograms |
+| 17 | the phone menu's motion; what the phone walk never reaches |
+| 18 | the park loader takes about 10 s, not 6 |
+
+## Where this stands
+
+Not marked as studied. All sheets of the three walks were seen. Still open,
+each needing a new visit:
+
+- four area screens, legal and not-found pages: not tried;
+- the sound switch, the NL choice, a pin or animal clicked: not tried;
+- the journey on the phone and a tablet look: not tried;
+- hovers and presses at thirty pictures a second: not timed;
+- phone frame rate and type sizes read from the page: not measured.
+
+Next step: one visit for the list above, then run
+`tools/site-study-pass.mjs` on this file.

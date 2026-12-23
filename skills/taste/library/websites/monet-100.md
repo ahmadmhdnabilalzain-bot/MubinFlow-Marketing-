@@ -328,3 +328,15 @@ painting keeps moving after the pointer leaves; the phone gallery was
 walked on the return visit; times, colours and type sizes measured.
 Unseen: the sound by ear, a painting or All works on the phone, tablet,
 not-found, desktop frame rate, header hovers other than All works.
+
+## Where this stands
+
+Not marked as studied. The counts above are the checker's own tally. They
+were not verified by `tools/sheets-seen.mjs` (the sheets were deleted before
+that tool arrived), so some may never have arrived: cut the sheets again
+from the store and open them. Still open: sound switch, Close and Esc,
+scrolling back, not-found, tablet, header hovers, phone painting and All
+works, frame rate in the heaviest chapter.
+
+Next step: recut and reread the sheets, one visit for the open points, then
+run `tools/site-study-pass.mjs` on this file.
