@@ -2126,3 +2126,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5ax: both are our film agents' method, the shape follows the platform, and
   where a maker's page or an earlier decision of his differs the guide's last
   part says which holds (`docs/briefs/attachments/owner-film-guide.md`).
+- 5ay: films are made and delivered in 1080p and 720p only; no 4K request,
+  enlargement or export until he says so (4vz stands, without its month).

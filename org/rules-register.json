@@ -29754,6 +29754,28 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5ay",
+   "source": {
+    "ledger": "5ay",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea no 4k. 1080p and 720p\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One list of allowed film sizes, read by request, ",
+    "enlargement and export; a 4K film is refused before ",
+    "anything is spent, with tests."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
