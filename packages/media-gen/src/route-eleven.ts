@@ -8,7 +8,7 @@
 import {
   marketingOk, marketingRefuse, type MarketingFiles,
 } from "@payroll/marketing/marketing";
-import { refuse } from "./answer";
+import { noPlan, refuse } from "./answer";
 import { changeVoice, isolateVoice, type ChangeArgs } from "./eleven-convert";
 import { addDubLanguage, createDub, dubEstimate, fetchDubFile, pollDub }
   from "./eleven-dub";
@@ -31,7 +31,9 @@ const failed = (f: Failure) => ({ ...f });
 const bad = (m: string) => failed(refuse(m));
 
 /** A recording in Files, by reference, and how long it is. */
-export type RecordingRef = { ref: string; seconds: number };
+export type RecordingRef = { ref: string; seconds: number;
+  /** The plan call this render is made for (4tz). */
+  planId: string };
 
 async function recording(f: MarketingFiles, client: string,
   r: RecordingRef) {
@@ -51,18 +53,20 @@ const minutes = (s: number) => Math.ceil(s / 60);
 /** The ElevenLabs tools, bound to the host's options. */
 export function elevenTools(o: GeneratingMediaOptions) {
   const run = async <T extends { ok: true }>(client: string, tool: string,
-    call: (c: ReturnType<typeof callContext>) => Promise<T | Failure>) => {
+    planId: string, call: (c: ReturnType<typeof callContext>) => Promise<T | Failure>) => {
+    const unplanned = noPlan(planId);
+    if (unplanned) return failed(unplanned);
     const g = await routeGuard(o, client, "elevenlabs", ELEVEN_PRICES);
     if (!g.ok) return g;
-    const out = await call(callContext(o, client, g.key));
+    const out = await call(callContext(o, client, g.key, planId));
     return { g, out, tool };
   };
   return {
     /** Long text said in parts, with voice settings and dictionaries. */
-    async speak(client: string, a: LongArgs) {
+    async speak(client: string, a: LongArgs & { planId: string }) {
       const probe = checkSpeak({ ...a, text: "x" });
       if (probe) return failed(probe);
-      const r = await run(client, "speak",
+      const r = await run(client, "speak", a.planId,
         (c) => speakLong(c, a));
       if (!("out" in r)) return r;
       if (!r.out.ok) return failed(r.out);
@@ -88,7 +92,7 @@ export function elevenTools(o: GeneratingMediaOptions) {
     async isolate(client: string, a: RecordingRef) {
       const rec = await recording(o.files, client, a);
       if (!rec.ok) return rec;
-      const r = await run(client, "isolate",
+      const r = await run(client, "isolate", a.planId,
         (c) => isolateVoice(c, rec));
       if (!("out" in r)) return r;
       if (!r.out.ok) return failed(r.out);
@@ -102,7 +106,7 @@ export function elevenTools(o: GeneratingMediaOptions) {
     async change(client: string, a: RecordingRef, v: ChangeArgs) {
       const rec = await recording(o.files, client, a);
       if (!rec.ok) return rec;
-      const r = await run(client, "change",
+      const r = await run(client, "change", a.planId,
         (c) => changeVoice(c, rec, v));
       if (!("out" in r)) return r;
       if (!r.out.ok) return failed(r.out);
@@ -125,6 +129,8 @@ export type DubJob = RecordingRef & { languages: string[];
 async function dubbed(o: GeneratingMediaOptions, client: string,
   a: DubJob) {
   if (a.languages.length === 0) return bad("a dub names a language");
+  const unplanned = noPlan(a.planId);
+  if (unplanned) return failed(unplanned);
   const model = a.model ?? "dubbing_v2";
   // A language named twice is bought once.
   const languages = [...new Set(a.languages)];
@@ -132,7 +138,7 @@ async function dubbed(o: GeneratingMediaOptions, client: string,
   if (!rec.ok) return rec;
   const g = await routeGuard(o, client, "elevenlabs", ELEVEN_MORE_PRICES);
   if (!g.ok) return g;
-  const c = callContext(o, client, g.key);
+  const c = callContext(o, client, g.key, a.planId);
   const p = await createDub(c, { source: rec, seconds: a.seconds, model,
     ...(a.sourceLanguage ? { sourceLanguage: a.sourceLanguage } : {}),
     ...(a.keyterms ? { keyterms: a.keyterms } : {}) });
