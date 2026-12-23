@@ -52,6 +52,8 @@ const ONLY_WHEN: Record<string, string> = {
 export function stepsToCome(entries: readonly TimelineEntry[],
   o: { website: boolean; pay: boolean; service?: Service | undefined;
     withUs?: boolean | undefined;
+    /** The order's payment is owed: nothing after it is next. */
+    owed?: boolean | undefined;
     passed?: readonly string[] | undefined }): FlowStep[] {
   const done = new Set<string>([...entries.map((e) => e.step),
     ...o.passed ?? []]);
@@ -68,8 +70,12 @@ export function stepsToCome(entries: readonly TimelineEntry[],
   if (done.has("accept-stale")) done.delete("logo-accepted");
   if (done.has("ideas-stale")) done.delete("logo-shown");
   if (done.has("launch-partial")) done.delete("ads-live");
-  const reached = service === "website" && newSetAwaited(entries)
+  const shown = service === "website" && newSetAwaited(entries)
     ? flow.findIndex((s) => s.id === "concept-preview") - 1
     : flow.reduce((m, s, i) => done.has(s.done) ? i : m, -1);
+  // nothing after payment is the client's step while it is owed
+  const pays = flow.findIndex((s) => s.done === "paid");
+  const reached = o.owed && pays >= 0 && !done.has("paid")
+    ? Math.min(shown, pays - 1) : shown;
   return flow.slice(reached + 1);
 }

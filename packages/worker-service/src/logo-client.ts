@@ -24,8 +24,8 @@ export const logoLine = (id: string, vars: Record<string,
   string | number> = {}) => marketingClientLine(`logo.msg.${id}`, vars);
 
 /** The page of one piece the client signs in to open. */
-export const logoPieceLink = (order: string, piece: string) =>
-  `/client/chat?piece=${order}/${piece}`;
+export const logoPieceLink = (order: string, _piece: string) =>
+  `/client/logo/${order}`;
 export const logoDeliveryLink = (order: string) =>
   `/client/messages/download/${encodeURIComponent(order)}/1`;
 

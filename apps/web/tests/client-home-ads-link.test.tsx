@@ -35,6 +35,13 @@ vi.mock("../src/server/seat", () => ({
   requireClientPerson: async () => ({ client: "C-0042", person: "p-1",
     role: "client-owner", reader: "client" as const }),
 }));
+// what each order can do now is its own module's business
+vi.mock("../src/server/data/order-truth", () => ({
+  truthOf: async (_s: unknown, _c: string,
+    orders: { id: string; state: string }[]) => new Map(orders.map((o) =>
+    [o.id, { payable: o.state !== "paid", step: null }])),
+  payableNow: async (_c: string, _o: string, state: string) =>
+    state !== "paid" }));
 vi.mock("../src/server/data/mine-timeline", () => ({
   timelineOfClient: async () => ({ ok: true,
     value: { entries: [], website: false, pay: false } }) }));

@@ -129,7 +129,7 @@ describe("a logo order's records", () => {
     const tick = async (h: number) => { now = at(h);
       await logoJobs(env, row("logo-order"), C, now, "Asia/Dubai"); };
     await tick(3);
-    await logoAct(env, ev, C, "L1", { kind: "pick", concept: "r-1" },
+    await logoAct(env, ev, C, "L1", { kind: "pick", concept: "c1-1" },
       at(4));
     await tick(5);
     await logoAct(env, ev, C, "L1", { kind: "accept" }, at(6));

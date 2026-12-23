@@ -10,6 +10,8 @@ import { conceptsOf, moreConcepts, pickConcept } from
 import { conceptChatOf, sayConcepts } from
   "./data/mine-concept-chat";
 import { moneyOf } from "./data/mine-money";
+import { truthOf } from "./data/order-truth";
+import { paymentsOn } from "./flags";
 import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
 import { runChat, viewChat } from "./chat";
@@ -28,8 +30,12 @@ const w = <A extends unknown[], R>(f: (s: Seat, ...a: A) => R) =>
 
 const orderRows = async (s: Seat, c: string) => {
   const r = await moneyOf(s, c);
-  return r.ok ? { ok: true as const, value: r.value.orders.map((o) => ({
-    id: o.id, tier: o.tier, state: o.state, period: o.period })) } : r;
+  if (!r.ok) return r;
+  const truth = await truthOf(s, c, r.value.orders);
+  return { ok: true as const, value: r.value.orders.map((o) => ({
+    id: o.id, tier: o.tier, state: o.state, period: o.period,
+    paymentsOn: paymentsOn(), payable: truth.get(o.id)?.payable,
+    ended: truth.get(o.id)?.ended })) };
 };
 
 /** The ports of the client API over this process's host. */

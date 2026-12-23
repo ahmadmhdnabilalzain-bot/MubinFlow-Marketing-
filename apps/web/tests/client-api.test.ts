@@ -144,7 +144,7 @@ describe("every endpoint, with a bearer token", () => {
       const list = await call("GET", "/orders", { token: body.accessToken });
       expect(list.body.orders).toHaveLength(1);
       expect(list.body.orders[0]).toMatchObject({ id: w.orderId,
-        job: w.job, stage: "in-progress" });
+        job: w.job, stage: "received", state: "awaiting-payment" });
       const one = await call("GET", `/orders/${w.orderId}`,
         { token: body.accessToken });
       expect(one.status).toBe(200);
