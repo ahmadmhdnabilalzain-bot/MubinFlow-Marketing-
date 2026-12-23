@@ -58,7 +58,13 @@ export function orderStore(dir) {
     add: async (_c, _o, e) => put('events.json', [...await list(), e]) } };
 }
 
-const parseJson = (t) => JSON.parse(/\{[\s\S]*\}/.exec(t)[0]);
+/** The route in a reply, or null. */
+const routeIn = (text) => {
+  try {
+    const r = JSON.parse(/\{[\s\S]*\}/.exec(text)[0]).route;
+    return r && typeof r === 'object' ? r : null;
+  } catch { return null; }
+};
 
 /** The client's own pictures, when the order has them (JPEG files). */
 export function picturesOf(st) {
@@ -171,9 +177,10 @@ async function adjustRoute(st, ask, file) {
   for (let n = 0; n < 3; n++) {
     const more = notes.length ? `\nFix these problems:\n${notes.join('\n')}`
       : '';
-    const r = parseJson(await ask(task + more));
-    const next = { ...now, ...r.route, mark: now.mark };
-    notes = routeOne(next, 0, st.get('sheet.json').sector);
+    const route = routeIn(await ask(task + more));
+    const next = { ...now, ...route, mark: now.mark };
+    notes = route ? routeOne(next, 0, st.get('sheet.json').sector)
+      : ['the reply holds no route as JSON'];
     if (notes.length === 0) {
       st.put('overrides.json', { ...o, [base.id]: strip(next) });
       return { ok: true };
