@@ -1,9 +1,8 @@
 // Linking: the client's token is checked with Threads (who it belongs
 // to: `GET /me`), sealed at once, and the connection kept. The pages
 // read show no call that lists a token's permissions, so none is
-// checked: Threads refuses a call a permission does not cover. The
-// refresh of a long-lived token was not read, so `refresh` is not
-// offered; a lapsed token is linked again.
+// checked: Threads refuses a call a permission does not cover.
+// `refresh` renews the token (`refresh.ts`).
 import { MarketingConnection, marketingData } from "@payroll/contract";
 import {
   marketingHolds, marketingIsPlainText, marketingOk, marketingRefuse,
@@ -12,6 +11,7 @@ import {
 import { send, isId, nowMs, type Ans } from "./call";
 import type { ThreadsCtx } from "./ctx";
 import { capabilityRecords } from "./pages";
+import { refresh } from "./refresh";
 import {
   forgetSecret, openSession, sealSession, type Session,
 } from "./session";
@@ -69,7 +69,7 @@ async function link(ctx: ThreadsCtx, client: string, i: any) {
   const who = await whoIs(ctx, client, i.credential);
   if (!who.ok) return who;
   const s: Session = { v: 1, user: i.credential, id: who.id,
-    name: who.name };
+    name: who.name, since: await nowMs(ctx) ?? 0 };
   ctx.known.add(s.user);
   const sealed = await sealSession(ctx, client, s);
   if (!sealed.ok) return sealed;
@@ -101,9 +101,10 @@ export function threadsLinks(ctx: ThreadsCtx): Links {
     link: ((cap: unknown, client: string, i: unknown) =>
       marketingHolds(cap, "link") ? link(ctx, client, i)
         : Promise.resolve(only())) as Links["link"],
-    refresh: (async () => marketingRefuse("operation-not-offered",
-      "the refresh of a Threads token was not read in the pages; "
-      + "link again")) as Links["refresh"],
+    refresh: ((cap: unknown, client: string, platform: string) =>
+      !marketingHolds(cap, "link") ? Promise.resolve(only())
+        : platform !== "threads" ? Promise.resolve(bad("platform"))
+          : refresh(ctx, client)) as Links["refresh"],
     unlink: ((cap: unknown, client: string) =>
       marketingHolds(cap, "link") ? unlink(ctx, client)
         : Promise.resolve(only())) as Links["unlink"],
