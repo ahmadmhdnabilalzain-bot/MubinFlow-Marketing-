@@ -6,20 +6,25 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 08:55Z (read this before the rest)
+## 23 December, 09:30Z (read this before the rest)
 
 The owner's order of work today (5aa, 5ab): FIRST finish the audit and
 give him one plan of all fixes and upgrades; then everything else, the
 whole app ready for customers. He stays awake; no due date is moved.
-- Audit, rounds one and two: all parts reported, about 317 errors mended
-  in round one. Round two is joined up to 08:52Z. Still at work: social
-  (one held video must not fail the month), infra, sites, site-a, rules,
-  suite. Reports are the last message of each session, never a file.
-- Audit, last part (5ab): the files no worker had read, mostly tests:
-  13 units, 3,826 files, brief docs/briefs/w-audit-finish.md, progress
-  `node tools/audit-read.mjs status`, branches claude/w-audit-finish-*.
-  Done and joined: sites, marketing-a, marketing-b (669 files, no
-  product fault, weak tests mended). The other ten run.
+- Audit, rounds one and two: joined, but for the end of social (one held
+  video must not fail the month). Reports are the last message of each
+  session, never a file.
+- Audit, last part (5ab): files no worker had read, 3,826 in 13 units,
+  brief docs/briefs/w-audit-finish.md, `node tools/audit-read.mjs
+  status`. 2,720 read and joined. Still reading or mending: host, web,
+  tools-b, social (branches claude/w-audit-finish-*).
+- First group of fixes, started 09:22Z after the owner asked for more
+  sessions: brief docs/briefs/w-wave1.md, branches claude/w-wave1-*:
+  screens, posts, renders, commerce, forms, reach, silence, paid-work;
+  site-build waits for a free place (then one message to it). The item
+  lists are in the session messages, never in a file.
+- Pull request 67: the suite session (claude/w-cont-suite) has the job of
+  making every check green.
 - The plan: a first version went to the owner at 08:36Z; the full one
   follows when the last file is read. It names weaknesses, so it is
   never filed here (public); it is in the lead's scratchpad and the chat.
@@ -58,7 +63,7 @@ whole app ready for customers. He stays awake; no due date is moved.
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T08:55Z (lead)
+Updated: 2026-12-23T09:30Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this

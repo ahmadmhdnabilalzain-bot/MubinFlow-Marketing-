@@ -33,11 +33,14 @@ const files = execSync('git ls-files "*.ts" "*.tsx" "*.mjs"',
 
 test('no file that reads the gated store sets dir from the language', () => {
   const bad = [];
+  let readers = 0;
   for (const f of files) {
     const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
     if (!/client-arabic\/lines/.test(s)) continue;
+    readers += 1;
     if (DIRECT.test(s) && !/shown(Lang|Dir)/.test(s)) bad.push(f);
   }
+  assert.ok(readers > 0, 'the scan saw no reader of the store');
   assert.deepEqual(bad, [], 'use shownLang or shownDir from '
     + 'org/client-arabic/lines so dir follows whether Arabic is shown');
 });

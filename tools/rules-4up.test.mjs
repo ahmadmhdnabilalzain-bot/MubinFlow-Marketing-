@@ -30,7 +30,7 @@ export const handoverProblems = (text) => {
   return n > MAX_HANDOVER ? [`HANDOVER.md has ${n} lines`] : [];
 };
 
-test('4up: CLAUDE.md says 20 sessions, 15 to 20 minutes, brief only', () => {
+test('4up: CLAUDE.md says 30 sessions, 15 to 20 minutes, brief only', () => {
   assert.deepEqual(claudeProblems(read('CLAUDE.md')), []);
 });
 

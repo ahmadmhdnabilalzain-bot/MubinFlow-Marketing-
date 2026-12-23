@@ -127,22 +127,25 @@ test('planted primitives: a box and a sphere are counted as primitives', () => {
   assert.match(primitiveProblems([box]).join(), /vertices/);
 });
 
+const CHECKLIST = [/Guideline checklist \(4tn\)/, /made-by path/i,
+  /touches its base/i, /ui-bans/, /screenshot sheet/i];
+const lacking = (text) => CHECKLIST.filter((re) => !re.test(text));
+
 test('every library brief carries the 4tn checklist', () => {
   const dir = path.join(root, 'docs/briefs');
   const briefs = fs.readdirSync(dir).filter((f) => /^w-lib-.*\.md$/.test(f));
   assert.ok(briefs.length > 0);
   for (const f of briefs) {
     const t = fs.readFileSync(path.join(dir, f), 'utf8');
-    for (const re of [/Guideline checklist \(4tn\)/, /made-by path/i,
-      /touches its base/i, /ui-bans/, /screenshot sheet/i]) {
-      assert.match(t, re, `${f}: ${re}`);
-    }
+    assert.deepEqual(lacking(t), [], f);
   }
 });
 
 test('planted brief: one without the checklist is caught', () => {
   const t = '# Brief\nNo checklist here.';
-  assert.doesNotMatch(t, /Guideline checklist \(4tn\)/);
+  assert.equal(lacking(t).length, CHECKLIST.length);
+  assert.equal(lacking(`${t} Guideline checklist (4tn), ui-bans`).length,
+    CHECKLIST.length - 2);
 });
 
 test('the real catalogue is structurally sound', () => {

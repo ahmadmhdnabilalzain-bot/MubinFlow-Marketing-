@@ -81,11 +81,13 @@ const sources = (d) => fs.existsSync(d)
 test('no call of theirs runs without a limit', () => {
   const root = path.join(import.meta.dirname, '..', 'packages');
   const bare = [];
+  let calls = 0;
   for (const p of PACKAGES) {
     for (const file of [...sources(path.join(root, p, 'src')),
       ...sources(path.join(root, p, 'scripts'))]) {
       const text = fs.readFileSync(file, 'utf8');
       for (const m of text.matchAll(CALL)) {
+        calls += 1;
         const call = text.slice(m.index, text.indexOf(';', m.index));
         if (!/ffLimit\(|timeoutMs/.test(call)) {
           bare.push(`${path.relative(root, file)}: ${call.slice(0, 40)}`);
@@ -99,5 +101,6 @@ test('no call of theirs runs without a limit', () => {
       }
     }
   }
+  assert.ok(calls > 0, 'no call of ffmpeg or ffprobe was seen');
   assert.deepEqual(bare, []);
 });

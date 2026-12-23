@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { uaeToday } from './uae-today.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
 import { inboxOf } from './launch-print.mjs';
@@ -187,7 +188,7 @@ export async function watchLaunch({ file, jobNumber, deps }) {
     + 'are deleted at 7 days' : '',
   said.ready ? '' : `form not ready: ${(said.missing ?? []).join(', ')}`]
     .filter(Boolean).join('; ');
-  const day = new Date(now).toISOString().slice(0, 10);
+  const day = uaeToday(now);
   if (bad && watch?.told !== day) await deps.tell(order.client, jobNumber,
     `${up.url}: ${bad}`);
   keep(file, { watch: { at: new Date(now).toISOString(),

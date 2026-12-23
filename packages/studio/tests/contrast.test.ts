@@ -95,6 +95,8 @@ describe.skipIf(reason !== null)('contrast behind the ink', () => {
                 }
               }
             }
+            // No measured ink would leave every check above unrun.
+            expect(worst.length, 'no ink was measured').toBeGreaterThan(0);
             console.log(`${picture} ${pl.name}: worst ${Math.min(
               ...worst).toFixed(2)}`);
           }, 120_000);

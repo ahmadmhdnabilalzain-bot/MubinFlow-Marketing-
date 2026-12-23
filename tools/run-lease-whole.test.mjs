@@ -12,12 +12,13 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })
       : [path.join(dir, e.name)]));
 
 test('every open lease in a tool can be renewed', () => {
-  const lacks = walk('tools').filter((f) => /\.mjs$/.test(f)
-    && !f.endsWith('run-lease-whole.test.mjs')).filter((f) => {
-    const text = fs.readFileSync(f, 'utf8');
-    return /acquireRunLease:/.test(text) && !/renewRunLease:/.test(text);
-  });
-  assert.deepEqual(lacks, []);
+  const lenders = walk('tools').filter((f) => /\.mjs$/.test(f)
+    && !f.endsWith('run-lease-whole.test.mjs'))
+    .map((f) => [f, fs.readFileSync(f, 'utf8')])
+    .filter(([, text]) => /acquireRunLease:/.test(text));
+  assert.ok(lenders.length > 0, 'no tool that lends a lease was found');
+  assert.deepEqual(lenders.filter(([, text]) => !/renewRunLease:/.test(text))
+    .map(([f]) => f), []);
 });
 
 test('a run started by hand does not sit out the retry wait', async () => {
