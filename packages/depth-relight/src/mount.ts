@@ -57,6 +57,18 @@ function still(canvas: HTMLCanvasElement, image: MarketingRaster): Relight {
     setSettings: none, stop: none };
 }
 
+/** A canvas that went to WebGL takes no 2D context: a new one takes
+ * its place, with its attributes, and the old context is let go. */
+function replaced(canvas: HTMLCanvasElement,
+  gl: WebGL2RenderingContext): HTMLCanvasElement {
+  const next = document.createElement("canvas");
+  for (const a of Array.from(canvas.attributes))
+    next.setAttribute(a.name, a.value);
+  canvas.replaceWith(next);
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return next;
+}
+
 /** Draws `image` lit by its `depth` map; `depth` has the image's size. */
 export function mountRelight(canvas: HTMLCanvasElement,
   image: MarketingRaster, depth: DepthMap,
@@ -65,12 +77,14 @@ Relight {
   const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true,
     premultipliedAlpha: false });
   if (!gl) return still(canvas, image);
+  let prog: WebGLProgram;
+  try { prog = compile(gl); }
+  catch { return still(replaced(canvas, gl), image); }
   // Sized to the picture first, so an unstyled canvas measures as it.
   canvas.width = image.width; canvas.height = image.height;
   const size = backingSize(image,
     { width: canvas.clientWidth, height: canvas.clientHeight });
   canvas.width = size.width; canvas.height = size.height;
-  const prog = compile(gl);
   gl.useProgram(prog); gl.viewport(0, 0, size.width, size.height);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);

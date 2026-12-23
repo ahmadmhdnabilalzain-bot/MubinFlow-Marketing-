@@ -118,6 +118,10 @@ export class GlFeedback {
     this.setSource(null);
     this.reset();
   }
+  /** Lets the context go, and with it every buffer and program. */
+  dispose(): void {
+    this.gl.getExtension("WEBGL_lose_context")?.loseContext();
+  }
   reset(): void {
     const gl = this.gl;
     for (const fb of this.f) {
