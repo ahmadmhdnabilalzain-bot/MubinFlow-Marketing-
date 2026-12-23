@@ -86,6 +86,13 @@ test('planted: another file writes the outbox', () => {
   assert.match(outboxProblems(f).join(), /stray.ts/);
 });
 
+test('planted: a website enquiry goes to another address', () => {
+  const p = 'packages/host-prod/src/form-receiver.ts';
+  const f = { ...files, [p]: files[p].replace('to: note.to',
+    'to: input.to') };
+  assert.match(outboxProblems(f).join(), /form-receiver.ts/);
+});
+
 test('planted: a message goes to someone else than its named address '
   + 'or the client', () => {
   const p = 'packages/marketing/src/marketing/services/client-send.ts';

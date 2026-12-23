@@ -40,6 +40,10 @@ async function askViewer(file) {
   return JSON.parse(text);
 }
 
-/** `{ youngest, seen }` of one shot file, under the order's usage. */
-export const watchPeople = (file, usage) => withUsage(
-  { service: 'social-content', ...usage }, () => askViewer(file));
+/** `{ youngest, seen }` of one shot file, under the order's usage,
+ * which names the service the call is filed under (4tz). */
+export async function watchPeople(file, usage) {
+  if (!usage?.service) throw new Error('watchPeople needs the service '
+    + 'its call is filed under');
+  return withUsage(usage, () => askViewer(file));
+}

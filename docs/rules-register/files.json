@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "all",
    "words": [
-    "list (words first, refused words never reused, one held ",
-    "piece never ⏎ never filed here (public); it is in the ",
-    "lead's scratchpad and the chat."
+    "3,826 of 3,826. The audit is closed only when every ",
+    "serious fault is ⏎ 10:27Z. It names weaknesses, so it is ",
+    "never filed here (public); it is"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26997,6 +26997,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/form-overflow.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Only the hard ceiling refuses, and that is told to the ",
+    "team too."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/form-flood.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/form-receiver.ts",
    "rules": 3,
    "kinds": "all",
@@ -27006,6 +27019,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/form-flood.test.ts",
     "packages/host-prod/tests/form-receiver.test.ts"
    ]
   },
@@ -27118,6 +27132,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/form-flood.test.ts",
     "packages/host-prod/tests/form-receiver.test.ts"
    ]
   },
@@ -27291,8 +27306,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/form-receiver.test.ts",
-    "packages/host-prod/tests/tick-lease.test.ts"
+    "packages/host-prod/tests/form-flood.test.ts",
+    "packages/host-prod/tests/form-receiver.test.ts"
    ]
   },
   {
@@ -27585,6 +27600,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/form-flood.test.ts",
     "packages/host-prod/tests/team-queue.test.ts"
    ]
   },

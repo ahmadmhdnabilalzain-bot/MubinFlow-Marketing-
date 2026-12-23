@@ -348,7 +348,7 @@ function toLine(c, r, e, o) {
     ...(e.expectTokensIn ? { expectedTokensIn: e.expectTokensIn } : {}),
     outcome: o.outcome, status: o.status ?? null, callId: o.callId,
     requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
-    ...(o.reason ? { reason: String(o.reason).slice(0, 300) } : {}),
+    ...(o.reason ? { reason: String(o.reason) } : {}),
     ...(o.door ?? {}),
   };
 }
@@ -661,7 +661,7 @@ export function bookEnd(requestId, end) {
     // a failed job that ran is still charged, so it is held as charged
     status: end.ok ? line.status : 500,
     costUsd: end.costUsd ?? line.costUsd,
-    ...(end.reason ? { reason: String(end.reason).slice(0, 300) } : {}) };
+    ...(end.reason ? { reason: String(end.reason) } : {}) };
   fs.appendFileSync(path.join(dir, USAGE_FILE),
     `${JSON.stringify(next)}\n`);
   return true;
