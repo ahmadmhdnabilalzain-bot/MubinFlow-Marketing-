@@ -80,7 +80,9 @@ worker-service   pnpm test
 contract         pnpm test
   Test Files 178 passed (178)  Tests 3941 passed (3941)
   typecheck: exit 0
-apps/web         @WEB@
+apps/web         pnpm test
+  Test Files 220 passed (220)  Tests 1538 passed (1538)
+  typecheck: exit 0
 node --test tools/site-launch*.test.mjs   # pass 21  # fail 0
 node scripts/plant-faults.mjs      32 planted, 0 survived
 node tools/check-lines.mjs         line length ok (max 80)
