@@ -1312,5 +1312,14 @@
    "tools/site-study-pass.test.mjs"
   ],
   "why": "a test fails when the dropped site is back on the list"
+ },
+ {
+  "id": "5ap",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "docs/briefs/w-three-video-sources.md"
+  ],
+  "why": "a one-time order, given out as one brief; its test follows"
  }
 ]

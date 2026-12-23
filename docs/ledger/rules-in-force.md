@@ -2101,3 +2101,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   continue directly with what we are doing and all...
 - 5ao: Owner, asked whether "Into the Storm" (a rescue documentary, not a
   climate site) stays among his reference websites: "Drop it from the list".
+- 5ap: "fine install what is needed only and skip the rest", naming "favstash /
+  ReelCue / mg-styles-15", "of course if they are commercial free", and "i am
+  just trying to add more tools to the pool".

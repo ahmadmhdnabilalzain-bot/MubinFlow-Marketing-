@@ -486,7 +486,7 @@ two approval lines, lines listed by w-comments and w-positioning.
   tried on ordinary devices (a laptop without a graphics card, an
   ordinary phone), not only on the graphics machines.
 - He asked how useful 13 public video repositories are. Read, not run,
-  nothing installed. Worth borrowing after the study, in our own words
+  nothing installed. Worth taking in, in our own words
   and with the source named: Vincentwei1021/mg-styles-15 (styles and
   jury sheet), bmz404/ReelCue (sound locked to the picture, sound
   checks), alisadiq-ai/favstash (reading the style of a film). Second
@@ -494,3 +494,6 @@ two approval lines, lines listed by w-comments and w-positioning.
   0xS4N4TG/papercut-explainer. Skip the other seven; the four that let
   Claude watch films break 4ox (no film frames to Claude).
   Remotion needs a paid licence above a company size; HyperFrames not.
+- His answer (5ap): the three are taken in now, for the pool, only what
+  we lack and only what is free for commercial use. One worker:
+  docs/briefs/w-three-video-sources.md. The other ten are skipped.
