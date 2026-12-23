@@ -198,9 +198,9 @@ export default async function SocialStart({ searchParams }:
         : <Card className="mt-6"><form action={sendSocialForm}
           className="grid gap-6" data-testid="social-form">
           <input type="hidden" name="order" value={order} />
-          {e ? <p role="alert" className="app-t-small text-app-bad"
-            data-testid="error">{w(e)} {e.endsWith("handle") ? at : ""}</p>
-            : null}
+          {e && !own.includes(e) ? <p role="alert"
+            className="app-t-small text-app-bad" data-testid="error">
+            {w(e)} {e.endsWith("handle") ? at : ""}</p> : null}
           <fieldset className="grid gap-3"><legend className="app-t-h3">
             {w("platforms")}</legend>
             {POSTING.map((p) => <div key={p}
