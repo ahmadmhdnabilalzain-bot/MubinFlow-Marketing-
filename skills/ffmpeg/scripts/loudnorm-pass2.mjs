@@ -16,6 +16,12 @@ export function parseMeasurement(text) {
   return m;
 }
 
+// One shell word per argument, whatever the file is called.
+function word(a) {
+  if (/^[\w./+-]+$/.test(a)) return a;
+  if (/^[\w./+:=-]+$/.test(a)) return `"${a}"`;
+  return `'${a.replace(/'/g, "'\\''")}'`;
+}
 export function buildPass2(measure, target, files) {
   const t = { I: -14, TP: -1, LRA: 11, ...target };
   const num = (k) => Number(measure[k]);
@@ -51,8 +57,7 @@ export function buildPass2(measure, target, files) {
   const args = ['-i', files.in, '-af', filter, '-c:v', 'copy',
     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', files.out];
   return { filter, args, warnings,
-    command: ['ffmpeg', ...args.map((a) => (/[:=]/.test(a) ? `"${a}"` : a))]
-      .join(' ') };
+    command: ['ffmpeg', ...args.map(word)].join(' ') };
 }
 
 if (process.argv[1] && process.argv[1].endsWith('loudnorm-pass2.mjs')) {
