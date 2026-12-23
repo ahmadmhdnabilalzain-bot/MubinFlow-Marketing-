@@ -239,6 +239,12 @@ async function main() {
   say(`logo now: ${cp.disk.get(`${ROOT}/logo.png`)}`);
   say(await tick());
   await shoot("", "host-access", "access-live");
+  // what the client reads when a later launch waits on them
+  const order = read();
+  fs.writeFileSync(file, JSON.stringify({ ...order, siteLaunch: {
+    ...order.siteLaunch, problem: { code: "wrong-domain" } } }));
+  await shoot("", "host-access", "waits");
+  fs.writeFileSync(file, JSON.stringify(order));
   say(`key in the order file: ${fs.readFileSync(file, "utf8")
     .includes(TOKEN)}; in anything printed: ${logged.join("")
     .includes(TOKEN)}`);

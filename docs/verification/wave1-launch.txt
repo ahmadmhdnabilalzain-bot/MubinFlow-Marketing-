@@ -60,3 +60,12 @@ owner moved: demo-cafe · DEMO-4 · 2027-01-05 · the month cannot be made in 24
   hours
 owner lessons: demo-cafe · Do keep captions short. · no gain in two months
 owner retired it at the desk: saved
+
+Run 3: the three hosts and the way back
+  packages/site-deploy/tests/launch-safety.test.ts and
+  tools/site-launch-hosts.test.mjs, against stand-ins that refuse any
+  call the hosts' published specifications do not have. A publish stopped
+  part way is restored from the kept copy; a good one is rolled back when
+  asked; a site that does not serve the domain is not written to; the
+  client's own .htaccess is kept; a confirmation counts only for the
+  files as they stand; enquiries go to the approved inbox.
