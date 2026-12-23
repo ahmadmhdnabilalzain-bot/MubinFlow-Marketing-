@@ -2,6 +2,7 @@
 // a clean environment (a visited page sees no key and no token), then
 // the server.
 import { execFile, spawn } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { pageChannel } from './cdp.mjs';
@@ -9,7 +10,7 @@ import { applyMode, BROWSER_SCALE, SCREEN } from './screen.mjs';
 import { proof, recorder } from './recorder.mjs';
 import { FPS, go, RENDERER } from './pageops.mjs';
 import { runner } from './commands.mjs';
-import { agent, lifetime } from './serve.mjs';
+import { agent, CLOSE_MS, live, MAX_MS } from './serve.mjs';
 import { terminate } from './end.mjs';
 import { LIGHT } from './light.mjs';
 
@@ -79,8 +80,11 @@ browser();
 await sleep(6000);
 m.proof = await proof(m, LIGHT_URL).catch((e) => ({ refusal: e.message }));
 console.log('proof', JSON.stringify(m.proof));
-const life = lifetime({ clock: Date.now, terminate,
-  idleMs: Number(process.env.VISIT_IDLE_MS) || undefined });
-setInterval(life.tick, 10_000);
+const born = Date.now();
+m.closing = () => Date.now() - born >= MAX_MS - CLOSE_MS;
+const life = live({ clock: Date.now, terminate,
+  idleMs: Number(process.env.VISIT_IDLE_MS) || undefined,
+  recording: () => Boolean(m.rec.on()),
+  close: () => m.rec.stop().catch((e) => console.log(e.message)) });
 agent({ token: process.env.VISIT_TOKEN, run: runner(m), life, dir: DIR })
-  .listen(8080);
+  .listen(8080, () => writeFileSync('/visit-up', ''));

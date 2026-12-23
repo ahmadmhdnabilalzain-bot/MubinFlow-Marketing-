@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { allowed, lifetime } from './serve.mjs';
+import { allowed, live } from './serve.mjs';
 import { terminate } from './end.mjs';
 import { done, list, place, put } from './shelf.mjs';
 
@@ -64,9 +64,8 @@ export function keeper({ token, life, root }) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const life = lifetime({ clock: Date.now, terminate,
+  const life = live({ clock: Date.now, terminate,
     idleMs: Number(process.env.VISIT_IDLE_MS) || undefined });
-  setInterval(life.tick, 10_000);
   keeper({ token: process.env.VISIT_TOKEN, life, root: '/workspace' })
     .listen(8080);
 }

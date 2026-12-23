@@ -26,10 +26,11 @@ export function standIn(over = {}) {
     log, page, clock: () => now, sleep: async (ms) => { now += ms; },
     advance: (ms) => { now += ms; },
     x: { run: async (cmd, args) => { log.push([cmd, ...args]);
+      if (cmd === 'ffprobe') return `${page.seconds ?? 5}\n`;
       return cmd === 'nvidia-smi' ? 'NVIDIA GeForce RTX 4090\n' : ''; },
     spawn: (cmd, args) => { log.push(['spawn', cmd, ...args]);
       const stdin = { text: '', write(s) { this.text += s; } };
-      return { stdin, done: Promise.resolve(0) }; } },
+      return { stdin, done: Promise.resolve(page.exit ?? 0) }; } },
     send: async (method, params) => { log.push([method, params]); },
     evaluate: async (js) => {
       if (js === RENDERER) return page.renderer;

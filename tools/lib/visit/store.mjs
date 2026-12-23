@@ -1,8 +1,8 @@
 // The study store: one private network volume of our own and, while a
 // lane needs it, a cheap CPU machine that holds it. No other volume and
 // no other machine is ever touched.
-import { bundle, capAt, graphql, laneName, pods, terminate, API } from
-  './rent.mjs';
+import { API, bundle, capAt, clear, found, graphql, laneName,
+  pods } from './rent.mjs';
 
 export const VOLUME = 'mf-site-study';
 export const VOLUME_GB = 40;
@@ -18,12 +18,14 @@ const volumes = async (gql) => (await gql(
   .sort((a, b) => a.id.localeCompare(b.id));
 
 /** Our volume, made once. Two lanes at once take the same first one. */
-export async function volume(gql = graphql) {
+export async function volume(gql = graphql,
+  wait = (ms) => new Promise((r) => setTimeout(r, ms))) {
   const have = await volumes(gql);
   if (have.length) return have[0];
   await gql('mutation($i:CreateNetworkVolumeInput!){'
     + 'createNetworkVolume(input:$i){id}}', { i: { name: VOLUME,
     size: VOLUME_GB, dataCenterId: DATA_CENTRE } });
+  await wait(3000);
   return (await volumes(gql))[0];
 }
 
@@ -41,20 +43,22 @@ export function keeperInput({ size, name, token, vol, idleMs, now }) {
 }
 
 export async function rentKeeper({ lane, token, idleMs, gql = graphql,
-  now = Date.now(), cap = capAt }) {
+  now = Date.now(), cap = capAt, replaceId, replace = false, wait }) {
   const name = KEEPER + laneName(lane).replace(/^mf-site-visit-/, '');
   const me = await pods(gql);
   cap(me.clientBalance);
-  for (const p of me.pods.filter((q) => q.name === name)) {
-    await terminate(p.id, gql);
-  }
-  const vol = await volume(gql);
+  await clear(name, me, { replace, replaceId, gql });
+  const vol = await volume(gql, wait);
   const why = [];
   for (const size of CPU_SIZES) {
     try {
       const d = await gql('mutation($i:deployCpuPodInput!){'
         + 'deployCpuPod(input:$i){id costPerHr}}', { i: keeperInput(
-        { size, name, token, vol, idleMs, now }) });
+        { size, name, token, vol, idleMs, now }) })
+        .catch(async (e) => {
+          const p = await found(name, gql, me.pods);
+          return p ? { deployCpuPod: p } : Promise.reject(e);
+        });
       if (d.deployCpuPod?.id) return { id: d.deployCpuPod.id, card: size,
         usdPerHour: d.deployCpuPod.costPerHr, at: now };
     } catch (e) { why.push(`${size}: ${e.message.slice(0, 120)}`); }

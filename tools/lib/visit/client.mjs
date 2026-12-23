@@ -1,5 +1,6 @@
 // Talking to the machine. Its address and token live only in a file of
 // this user's home, never in the repository and never in a log.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -66,6 +67,16 @@ export async function call(s, cmd, args = {}, fetchFn = fetch) {
   return j.result;
 }
 
+/** The machine's own sum of the file, against what arrived. */
+async function checkSum(s, name, file, fetchFn) {
+  const r = await fetchFn(`${address(s)}/sum/${name}`,
+    { headers: headers(s) });
+  const { sha256 } = await r.json();
+  const mine = createHash('sha256').update(fs.readFileSync(file))
+    .digest('hex');
+  if (sha256 !== mine) throw new Error(`${name} came different`);
+}
+
 /** Fetches a file of the machine, taking up where a broken one stopped. */
 export async function fetchFile(s, name, dir, fetchFn = fetch) {
   const kept = path.join(dir, path.basename(name));
@@ -87,6 +98,7 @@ export async function fetchFile(s, name, dir, fetchFn = fetch) {
     } catch { /* cut off: asked again from here */ }
   }
   if (have < whole) throw new Error(`${name} came only in part`);
+  await checkSum(s, path.basename(name), file, fetchFn);
   fs.renameSync(file, kept);
   return kept;
 }

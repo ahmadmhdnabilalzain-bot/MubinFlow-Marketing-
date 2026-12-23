@@ -81,27 +81,62 @@ async function deploy(gql, input) {
   return d.podFindAndDeployOnDemand;
 }
 
+/** Ends one of ours and waits to see it gone. */
+export async function end(id, gql = graphql, cap = capAt,
+  wait = (ms) => new Promise((r) => setTimeout(r, ms))) {
+  cap((await pods(gql)).clientBalance);
+  for (let go = 0; go < 4; go++) {
+    await terminate(id, gql);
+    if (!(await pods(gql)).pods.some((p) => p.id === id)) return;
+    await wait(5000);
+  }
+  throw new Error('the machine is still listed: end it on runpod.io');
+}
+
+/** A machine of this name already there is ended only when asked. */
+export async function clear(name, me, { replace, replaceId, gql }) {
+  for (const p of me.pods.filter((q) => q.name === name)) {
+    if (!replace && p.id !== replaceId) {
+      throw new Error(`${name} is already running (another session, or `
+        + 'a lost state): use another --lane, or add --replace');
+    }
+    await terminate(p.id, gql);
+  }
+}
+
+/** After an answer that says nothing certain: did a new machine start?
+ * One that was there `before` is never taken for it. */
+export async function found(name, gql, before) {
+  const p = (await pods(gql)).pods.find((q) => q.name === name
+    && !before.some((b) => b.id === q.id));
+  return p ? { id: p.id, costPerHr: p.costPerHr } : null;
+}
+
+/** Credit left once the machines already running have their two hours. */
+export const spare = (me) => me.clientBalance - MIN_HOURS
+  * me.pods.reduce((a, p) => a + (p.costPerHr ?? 0), 0);
+
 /** Ends a forgotten machine of this lane, then rents the first card of
  * the list that is free and that the credit covers for two hours. */
 export async function rent({ lane, token, idleMs, gql = graphql,
-  now = Date.now(), cards = CARDS, cap = capAt }) {
+  now = Date.now(), cards = CARDS, cap = capAt, replace = false }) {
   const name = laneName(lane);
   const me = await pods(gql);
   cap(me.clientBalance);
-  for (const p of me.pods.filter((q) => q.name === name)) {
-    await terminate(p.id, gql);
-  }
+  await clear(name, me, { replace, gql });
   const usd = await price(gql);
   const why = [];
   for (const card of cards) {
-    const hours = me.clientBalance / usd[card];
+    const hours = spare(me) / usd[card];
     if (!(hours >= MIN_HOURS)) {
       why.push(`${card}: the credit covers ${(hours || 0).toFixed(1)} h`);
       continue;
     }
     try {
       const p = await deploy(gql,
-        deployInput({ card, name, token, idleMs, now }));
+        deployInput({ card, name, token, idleMs, now }))
+        .catch(async (e) => await found(name, gql, me.pods)
+          ?? Promise.reject(e));
       if (p?.id) return { id: p.id, card, usdPerHour: p.costPerHr,
         cores: p.vcpuCount, balance: me.clientBalance, at: now };
       why.push(`${card}: none given`);

@@ -63,8 +63,13 @@ export async function ask(part, usage, fetchFn = geminiFetch) {
       'user-agent': 'mubinflow-site-visit' }, body });
     const raw = await res.text();
     if (!res.ok) throw new Error(`gemini ${res.status}: ${raw.slice(0, 200)}`);
-    return (JSON.parse(raw).candidates?.[0]?.content?.parts ?? [])
-      .map((p) => p.text ?? '').join('');
+    const c = JSON.parse(raw).candidates?.[0];
+    const text = (c?.content?.parts ?? []).map((p) => p.text ?? '').join('');
+    if (c?.finishReason !== 'STOP' || !text.trim()) {
+      throw new Error(`gemini gave no whole account `
+        + `(${c?.finishReason ?? 'refused'}): nothing is filed`);
+    }
+    return text;
   });
 }
 
@@ -75,6 +80,12 @@ const stamp = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:`
 export async function watch(file, { asker = ask } = {}) {
   const dir = `${file.replace(/\.mp4$/, '')}-watch`;
   fs.mkdirSync(dir, { recursive: true });
+  // nothing of an earlier run may be taken for this one
+  for (const f of fs.readdirSync(dir)) {
+    if (/^(part|half|cut)-\d+\.(mp4|jpg)$|^account\.md$/.test(f)) {
+      fs.rmSync(path.join(dir, f));
+    }
+  }
   const cuts = frames(file, dir);
   const parts = cutParts(file, dir);
   const usage = { job: 'INT-site-visit', step: 'watch', role: MOTION_ROLE,

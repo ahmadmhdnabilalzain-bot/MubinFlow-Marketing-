@@ -36,8 +36,8 @@ function cloud({ volumes = [...OTHERS], pods = [] } = {}) {
 
 test('our volume is made once and no other is touched', async () => {
   const c = cloud();
-  assert.equal((await volume(c.gql)).name, VOLUME);
-  await volume(c.gql);
+  assert.equal((await volume(c.gql, async () => {})).name, VOLUME);
+  await volume(c.gql, async () => {});
   assert.deepEqual(c.log.map((l) => l[0]), ['createNetworkVolume']);
   assert.equal(c.log[0][1].size, 40);
 });
@@ -47,7 +47,7 @@ test('the store machine: CPU, our volume, idle end, own name', async () => {
     { id: 'x', name: 'mf-site-study-keep-b' }, { id: 'y', name: 'gpu' }];
   const c = cloud({ pods });
   const r = await rentKeeper({ lane: 'a', token: 't', gql: c.gql,
-    cap: () => {} });
+    cap: () => {}, replaceId: 'old', wait: async () => {} });
   assert.equal(r.id, 'k');
   assert.deepEqual(c.log[0], ['podTerminate', { podId: 'old' }]);
   const i = c.log.at(-1)[1];

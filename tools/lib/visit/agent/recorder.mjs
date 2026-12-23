@@ -48,6 +48,9 @@ export function recorder(m) {
   let now = null;
   async function start() {
     if (now) throw new Error(`already recording ${now.name}`);
+    if (m.closing?.()) {
+      throw new Error('this machine is near its 4 hours: start another');
+    }
     const n = String(m.count += 1).padStart(3, '0');
     const name = `rec-${stamp(m.clock())}-${m.lane}-${n}-${m.mode}`;
     const file = `${m.dir}/${name}.mp4`;
@@ -60,9 +63,17 @@ export function recorder(m) {
     const { name, child, at } = now;
     now = null;
     child.stdin.write('q');
-    await child.done;
-    return { recording: name, seconds: Math.round((m.clock() - at) / 1000),
-      bytes: await m.size(`${m.dir}/${name}`) };
+    const code = await child.done;
+    const file = `${m.dir}/${name}`;
+    const seconds = Math.round(Number(await m.x.run('ffprobe', ['-v',
+      'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file])));
+    const asked = Math.round((m.clock() - at) / 1000);
+    if (code !== 0 || !(seconds > 0)) {
+      throw new Error(`${name}: the recorder failed (exit ${code}); `
+        + `${seconds || 0} of ${asked} s were written`);
+    }
+    return { recording: name, seconds, askedSeconds: asked,
+      bytes: await m.size(file) };
   }
   return { start, stop, on: () => now?.name ?? null };
 }

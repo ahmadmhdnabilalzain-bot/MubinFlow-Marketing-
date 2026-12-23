@@ -5,7 +5,7 @@ import { dropState, health, loadState, outDir, saveState } from
   './client.mjs';
 import { rentKeeper } from './store.mjs';
 import { STORE } from './agent/keeper.mjs';
-import { terminate } from './rent.mjs';
+import { end, terminate } from './rent.mjs';
 import { fetchKept, listKept, upload } from './kept.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,7 +29,8 @@ export async function store(lane, d = { rentKeeper, health, sleep,
   try { have = loadState(slot(lane)); } catch { /* none yet */ }
   if (have && await answers(have, d)) return have;
   const token = randomBytes(32).toString('hex');
-  const got = { ...await d.rentKeeper({ lane, token }), token };
+  const got = { ...await d.rentKeeper({ lane, token,
+    replaceId: have?.id }), token };
   saveState(slot(lane), got);
   for (const end = d.clock() + 8 * 60_000; d.clock() < end;) {
     if ((await d.health(got)).ready) return got;
@@ -50,10 +51,10 @@ export async function keep(s, site, files, lane,
   return { kept, readBack: `${site}/${small.name}` };
 }
 
-export async function keepCommand(cmd, rest, lane, args) {
+export async function keepCommand(cmd, rest, lane, args, stopper = end) {
   if (cmd === 'kept' && rest[0] === 'stop') {
     const s = loadState(slot(lane));
-    await terminate(s.id);
+    await stopper(s.id);
     dropState(slot(lane));
     return { ended: s.card, volume: 'stays' };
   }
