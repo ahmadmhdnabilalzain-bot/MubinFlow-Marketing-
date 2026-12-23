@@ -1,5 +1,7 @@
 # Playbook: run a comment crisis
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 Comments on one post or page rise to three times the normal hourly rate

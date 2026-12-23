@@ -1,5 +1,7 @@
 # Out-of-hours route: night cover for every platform
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Verified: 2026-12-10
 
 ## When to use

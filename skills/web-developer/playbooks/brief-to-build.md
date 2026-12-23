@@ -171,15 +171,14 @@ one exists; risks with a mitigation. Claims that need the client's
 proof are listed apart and stay off the page until supplied. A fact
 without a source is an assumption.
 
-Build on staging, closed to search and behind a password, a section
-at a time. Each new section is cut from the same materials and has
-one job; a section with no job is cut, not decorated. Words in both
-languages come from the copywriter, and every Arabic line is read by
-the automated readers (OCR read-back, glyph shaping, three-reader panel). Media
-is asked for on one
-sheet (purpose, section, source and licence, deadline, fallback);
-models follow the [3D asset rules](../frameworks/3d-asset-rules.md).
-Platform choice: [build choice](../frameworks/build-choice.md).
+Build on staging, closed to search and behind a password, a section at a time.
+Each new section is cut from the same materials and has one job; a section with
+no job is cut, not decorated. Words in both languages come from the copywriter,
+and every Arabic line is read by the automated readers (OCR read-back, glyph
+shaping, the Arabic gate (4me)). Media is asked for on one sheet (purpose,
+section, source and licence, deadline, fallback); models follow the [3D asset
+rules](../frameworks/3d-asset-rules.md). Platform choice: [build
+choice](../frameworks/build-choice.md).
 
 ## 8. Render and look at eight widths
 
@@ -207,11 +206,11 @@ owner approves go-live; the client releases (release level, LEDGER 4a); then
 
 ## Revision
 
-The price includes one revision round. Feedback must be specific
+The price includes two revision rounds. Feedback must be specific
 points on the delivered work, inside the signed brief. The account
 manager checks it before the round starts and asks for any vague
-point to be made exact. A new direction or a changed brief is a
-change order, paid before work starts. [judgment on the check; the
+point to be made exact. A new direction after the pick is refused: the pick is
+locked (4rk), paid before work starts. [judgment on the check; the
 terms are the owner's]
 
 ## Worked example: Wadi Falcon Tours (fictional)

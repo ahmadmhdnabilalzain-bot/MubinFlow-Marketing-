@@ -43,7 +43,7 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 - [ ] Automated scan clean for the six common failure types.
 - [ ] Whole page usable by keyboard; focus visible and not hidden.
 - [ ] Contrast 4.5:1 text, 3:1 large text and controls.
-- [ ] Targets at least 24 by 24 CSS px; form labels visible.
+- [ ] Targets at least 44 by 44 CSS px, 8 px apart; labels visible.
 - [ ] Every item that moves by itself over five seconds beside other
       content has a keyboard-reachable pause, stop or hide control
       (WCAG 2.2.2; [pre-launch QA](../playbooks/pre-launch-qa.md) step 7).
@@ -104,7 +104,7 @@ risk written in the `qa-report`. Never name a person as an owner.
       before the change is saved and every non-web record is intact.
 - [ ] SSL valid, HTTP redirects to HTTPS, no mixed content.
 - [ ] Arabic and right-to-left pass on a phone; each Arabic line in a
-      scene passed `packages/arabic-check` and the three-reader panel
+      scene passed `packages/arabic-check` and the Arabic gate (4me)
       (`packages/reader-panel`): checked by automated readers.
 - [ ] Fallbacks shown: no WebGL, slow phone, reduced motion.
 - [ ] No registrar ownership, contact, transfer or authorisation-code

@@ -1,0 +1,97 @@
+W-ARABIC-GATE: report and open items (tools tier, LEDGER 4vq)
+
+Spend on INT-arabic-gate: USD 14.24 of the USD 15 cap (spend/2026-12-20
+.jsonl: 127 calls, Sonnet 5.5 USD 7.24, Opus 5.5 USD 7.00; the tools
+tier costs nothing). No Anthropic API key or batch route. The seat tier
+opened under the owner's arabic-gate scope (4vr); the cap is spent, so
+the groups below marked "tools only" wait for the cap to be raised.
+
+STATUS (both tiers, gated.json): ads, delay, guide-check, guide-dns,
+guide-namecheap, guide-netlify, guide-squarespace, guide-start,
+guide-vercel, hosting, live, order, outside, piece, refusal, rounds, zip.
+Tools tier passes, seat tier not yet passed (tools only): guide-godaddy,
+guide-cloudflare, guide-cloudflare-pages, guide-github-pages, guide-ae,
+guide-hostinger, guide-porkbun, guide-https, guide-cpanel, and `search`
+(its tools record is filed; no seat run), `logo` (tools record filed:
+28 lines, 4 findings cleared), and the new groups `social` (42 lines,
+16 findings cleared; from org/social-client-lines.json), `ads-order` (9
+lines, 5) and `schedule-order` (12 lines, 5), extracted by
+tools/arabic-extract-groups.mjs from the Words functions of
+ads-order-texts.ts and schedule-order-texts.ts (the code is not moved; a
+test keeps the groups equal to it; their tanwin was fixed in the code).
+Text of the nine guides was
+fixed at source for the seat's findings (screen labels in « », a
+right-to-left mark before a line that starts in Latin letters, a few
+terms), so their seat run is the next step.
+
+arabic-bypass.test.mjs passes: rules were added for the files named
+(issuer.ts as a fixed legal name, the others queued or matching) and the
+queue document regenerated. origin/claude/w-m-arabic has no merge base
+with this branch (older parallel history); nothing was taken from it:
+its scope rules and queue are older than the ones here.
+
+
+1. Groups gated by the tools tier (26): rounds, zip, live, hosting,
+   outside, delay, refusal, order, piece, ads (arrived with the lead's
+   merge; two lines reworded: the budget sentence) and the 16 guide groups
+   (guide-start, -godaddy, -namecheap, -cloudflare, -squarespace,
+   -hostinger, -porkbun, -ae, -netlify, -vercel, -cloudflare-pages,
+   -github-pages, -cpanel, -dns, -https, -check). `search` and `logo`
+   are left as briefed (FIX-SEO-LAUNCH, FIX-LOGO-LAUNCH).
+   Each record is org/client-arabic/records/client_<group>.json (tier
+   "tools": the text hash, each tool's version, every finding and the
+   reason it was cleared). gated.json is written by
+   `node tools/arabic-gate.mjs gated` (and by each passing run).
+   Set-up: tools/arabic-tools-setup.sh (pinned versions).
+   Dialect check: CAMeL's region model; a line passes when it reads as
+   Modern Standard or Gulf Arabic (4fq, UAE only). The older --dialect
+   mode (anything but Modern Standard is a finding) is unchanged.
+
+2. Fixed at the source (text changed):
+   - tanwin written on the letter before the alif (أولًا, not أولاً)
+     in every gated group: about 100 words in 17 files.
+   - hosting.link-up: "ويرشدك الدليل خطوة بعد خطوة في ذلك."
+   - outside.line: "بوصفه طلبًا جديدًا" (was كطلب, a calque).
+   - order.parked: "راسلنا" (was ردّ علينا).
+   - order.step.approve and order.step.launch: "يُرجى مراجعة ... " and
+     "يُرجى تأكيد ..." (the model read the bare imperatives as Nile
+     and Levant Arabic).
+   - four guides: "ينتهي باللاحقة `x`" (was بـ with a tatweel, which
+     CAMeL does not know).
+   Findings cleared with a named reason: tools/arabic-tools-cleared.json
+   (51 entries; each names the tool, the exact words and the start of
+   the message; correct Arabic a dictionary lacks, such as نطاقات,
+   خوادم, المتصفح, أيقونة, or a rule that misfires, such as the
+   as-ka rule on كلمة). An entry never clears a new word.
+
+3. apps/web words outside org/client-arabic that a client reads in
+   Arabic (all are on the queued list, docs/verification/
+   arabic-gate-queue.md; none is under a gated group's sources, so
+   none is gated here). Plan: each goes into org/client-arabic/ as
+   its own group, then `arabic-gate run client:<group> --tier tools`.
+     apps/web/src/app/start/seo/words.ts      54 strings  -> `search`
+       (FIX-SEO-LAUNCH owns it; gate it with that group)
+     apps/web/src/app/start/ads/page.tsx      40 strings  -> `ads` group
+     apps/web/src/app/start/social/page.tsx   41 strings  -> `social`
+     apps/web/src/app/client/study/page.tsx   25 strings  -> `study`
+     apps/web/src/app/gallery/copy.ts         85 strings  -> `gallery`
+     apps/web/src/app/client/setup/page.tsx    4 strings  -> `setup`
+     apps/web/src/app/client/finish/[job]/page.tsx  3     -> `finish`
+     apps/web/src/app/client/orders/page.tsx   1 string   -> `order`
+     apps/web/src/app/owner/layout.tsx         1 string   -> owner
+     apps/web/src/app/owner/reports/page.tsx   1 string   -> owner
+     apps/web/src/components/lang-switch.tsx   1 string   -> `switch`
+     apps/web/src/components/app/language-switch.tsx 1    -> `switch`
+     apps/web/src/lib/pwa.ts                   2 strings  -> `pwa`
+   Not on the queued list (new since it was written; the bypass test
+   fails on it): apps/web/src/server/issuer.ts (the invoice issuer,
+   4vk). Plan: a group `invoice` in org/client-arabic/.
+   The seat-tier records of apps/web/src/messages/ stay as they are.
+
+4. Failing before this work, not caused by it, for the lead:
+   tools/arabic-bypass.test.mjs fails two of five tests on the
+   integration branch: files with Arabic that no rule covers
+   (apps/web/src/server/issuer.ts, packages/contract/src/
+   marketing-ads-form.ts, packages/finish-editor/src/controls.ts and
+   others) and a file not in the queue document
+   (apps/web/src/app/client/finish/[job]/page.tsx).

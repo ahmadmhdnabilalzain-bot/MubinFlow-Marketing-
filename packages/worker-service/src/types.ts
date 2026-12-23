@@ -36,6 +36,9 @@ export interface ServiceHost {
   /** The clients whose agent runs are still in the queue, which a tick
    * leaves alone until they end; absent when the host cannot say. */
   busy?(): Promise<string[]>;
+  /** Told each turn whether a client's work could be read: why not,
+   * or null. A client never read is never walked, so it is alerted. */
+  unreadable?(client: string, why: string | null): Promise<void>;
   /** Runs what the action worker has due, for every client; absent
    * when the host has no worker. */
   runDue?(): Promise<
@@ -44,7 +47,10 @@ export interface ServiceHost {
 
 /** The result of a job that came by the clock. */
 export type JobResult =
-  | { ok: true; note?: string }
+  | { ok: true; note?: string;
+    /** The step was made without a picture, every one being refused:
+     * the client is told once. */
+    composed?: true }
   | { ok: false; code: "not-connected" | "failed"; message: string };
 
 /** What the clock's jobs need of the rest of the product. Each is a
@@ -64,8 +70,96 @@ export interface JobPorts {
    * none is named), each ready that many hours after it went out. */
   readPost(client: string, post: string, mark?: "1h" | "24h" | "72h"
     | "7d"): Promise<JobResult>;
+  /** The corrective steps due for a client on a Gulf day (the pacing
+   * watch); absent: none is watched. */
+  pacing?(client: string, today: string):
+  Promise<{ records: import("@payroll/engine/marketing")
+    .PeriodPacingRecord[]; channels: import("@payroll/engine/marketing")
+    .ChannelFigures[] }>;
   /** Starts the weekly trend watch of a client. */
   startTrendWatch(client: string, week: string): Promise<JobResult>;
   /** Refreshes the study of the rivals for a quarter. */
   refreshRivals(client: string, quarter: string): Promise<JobResult>;
+  /** Moves an approved month's working files to storage (disk-clean.ts
+   * `diskCleanJob`); absent: the job reports "not connected". */
+  cleanDisk?(client: string, slot: string): Promise<JobResult>;
+  /** One more try of a job that gave up, by another route; null when
+   * the job has none. Absent: no job has one. */
+  alternativeRoute?(client: string, job: string, slot: string):
+  Promise<JobResult | null>;
+  /** The operations mail: a record of a stop, never a question that
+   * holds an order; absent: the stop is only recorded. */
+  /** Reads the client's comments where no social order is joined. */
+  comments?: import("./social-order-types").SocialOrderPorts["comments"];
+  /** What the client has said so far, as one short mark: it changes
+   * when they answer. Absent: only new code counts as a change. */
+  clientAnswered?(client: string): Promise<string>;
+  tellOperations?(a: { id: string; subject: string; text: string }):
+  Promise<void>;
+  /** The website orders of a client; absent: none are run. */
+  websiteOrders?: WebsiteOrderPorts;
+  /** The logo orders of a client (logo-ports.ts); absent: none. */
+  logoOrders?: WebsiteOrderPorts;
+  /** The logo order's events, for the client's own steps (mails,
+   * reminder, silence, delivery); absent: none are told. */
+  logoClient?: { events: import("./logo-ports").LogoEvents };
+  /** The search orders' adapters and approval rules; absent: none run. */
+  searchOrders?: import("./search-jobs").SearchJobPorts;
+  /** The social content orders of a client; absent: none are run. */
+  socialOrders?: import("./social-order-types").SocialOrderPorts;
+  /** The scheduling and campaigns orders of a client (LEDGER 4rw);
+   * absent: none are run. */
+  scheduleOrders?: import("./schedule-order").SchedulePorts;
+  /** The account's best hours, read daily from Zernio (LEDGER 4wm);
+   * absent: the calendar keeps its starting hours. */
+  insightsSync?: import("./social-insights").InsightsPorts;
+  /** The ads management orders (LEDGER 4un): the machine, the daily
+   * run and the month's report read these doors; absent: none run. */
+  adsOrders?: import("./ads-ports").AdsPorts;
+  /** The ads order's weekly listening digest door (collector, setup,
+   * labeller); absent: no digest. */
+  adsListen?: import("./ads-listen").ListenDeps;
+  /** The ads order's catalogue ads doors (shop feed, platform door);
+   * absent: none. */
+  adsCommerce?: Omit<import("./ads-commerce").CommerceDeps, "ports">;
+  /** The ads order's comment crisis watch doors; absent: none. */
+  adsCrisis?: import("./ads-crisis").CrisisDeps;
+}
+
+/** Where a website order stands, as the order's own records say. */
+export type OrderState = {
+  /** The step the order is at (the flow's own name for it). */
+  step: string;
+  /** Steps still to come before the next one the client must take, in
+   * order (the lifecycle's order); absent: the step alone. */
+  ahead?: string[];
+  /** The order is finished. */
+  done?: boolean;
+  /** The order waits for this time, not for the client (the five
+   * minutes in which a pick may be changed, LEDGER 4rn). */
+  until?: string;
+  /** The made step that waits for its judge (`ready-to-judge`), and
+   * which picture of it this is (2: remade once). */
+  of?: string;
+  round?: number;
+  /** The site documents due for the client's one approval, as
+   * `artifact=version,...`. */
+  documents?: string;
+};
+
+/** The website flow's functions, as the job needs them. The real one
+ * is made over the flow's own functions (tools/lib); tests stand in. */
+export interface WebsiteOrderPorts {
+  /** The creative director's judge of a made picture step (4kp);
+   * absent: such a step waits until one is connected. */
+  judge?(client: string, order: string, step: string):
+  Promise<JobResult>;
+  orders(client: string): Promise<string[]>;
+  state(client: string, order: string): Promise<OrderState>;
+  /** Asks the spend rule before a paid step; a refusal holds it. */
+  maySpend(client: string, order: string, step: string):
+  Promise<{ ok: true } | { ok: false; reason: string }>;
+  /** Runs the step through the flow's function and records it. */
+  run(client: string, order: string, step: string, at: string):
+  Promise<JobResult>;
 }

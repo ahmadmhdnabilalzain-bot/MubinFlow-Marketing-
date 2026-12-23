@@ -3,7 +3,7 @@
 // mark's circle), the animated mark and the masked word reveal.
 import { anim, fadeOut, type Anim } from "../runtime";
 import { esc, type BrandTokens } from "../tokens";
-import type { Common } from "./util";
+import { urlName, type Common } from "./util";
 
 export type Part = { html: string; css: string; anims: Anim[] };
 
@@ -60,7 +60,7 @@ export function markAnims(sel: string, at: number, shapes = 4): Anim[] {
 export function plate(t: BrandTokens, i: Common, duration: number): Part {
   const img = i.image
     ? `<div class="bg" id="bg" style="background-image:url('assets/` +
-      `${esc(i.image.split("/").pop()!)}')"></div><div class="scrim">` +
+      `${urlName(i.image)}')"></div><div class="scrim">` +
       `</div>` : "";
   const anims: Anim[] = [
     anim("#r1", 0, 1.4, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1 },

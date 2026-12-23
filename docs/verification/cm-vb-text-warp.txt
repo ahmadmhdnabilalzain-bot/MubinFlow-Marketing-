@@ -1,0 +1,82 @@
+cm-vb-text-warp (video-b, closes t08): warped type, 2026-12-20
+
+What was built
+  packages/studio/src/families/text-warp/
+    field.ts      the warp field (arc, wave, flag, bulge) and the pixel move
+    text-warp.ts  the component "text-warp"
+    cases.ts      eight rendered cases: four kinds, English and Arabic
+    index.ts      the family "text-warp"
+  packages/studio/tests/families/text-warp/
+    warp.test.ts, component.test.ts, rendered.test.ts
+  packages/studio/src/index.ts: one export line at the end.
+  Not done here, by the brief: the family is not yet listed in
+  src/families/index.ts, and tests/families.test.ts still names eight
+  folders. The lead applies both (see "Registration" below).
+
+How it keeps Arabic joined
+  Each whole line is drawn by one fillText on a scratch canvas, then the
+  finished pixels are moved by the field. No letter or word is ever
+  drawn alone (the test records every fillText call and compares it with
+  the whole line).
+
+Tests (packages/studio, `npx vitest run tests/families/text-warp`)
+  Before the change: the three files cannot import the module: fail.
+  After: 46 pass without a browser (warp 0 equals flat pixel for pixel
+  for all four kinds, field shapes, determinism, safe zone for en and ar
+  at y 0, 0.5 and 1 and for all kinds, Arabic one run, refusals), and 3
+  rendered ones pass once the family is listed (amount 0 gives the same
+  frame for every kind; a bent frame differs from the flat one in both
+  languages, 8 cases).
+  tests/rendered.test.ts, with the family listed, runs the eight new
+  cases through the standard five checks (element in every frame, text
+  inside the safe zone at rest, contrast 4.5, centred, same frame twice
+  byte-identical): 40 of 40 pass.
+
+Live proof (real renderer, Chromium, FFmpeg; no model or fal step)
+  lab/cap-map/video-b/cm-vb-text-warp/
+    make.mjs                  writes the four compositions
+    en-arc, ar-arc, en-wave, ar-wave .json and .mp4
+      1080 by 1920, 30 fps, 60 frames each, H.264
+      EN "Dubai after dark", AR "دبي تنبض بالحياة", size 130,
+      amount 0.8, eased in over 20 frames, wave travelling
+    *-frames.png              frames 0, 20, 40, 59 of each clip
+    *-f0.png, *-f59.png       lossless frames 0 and 59
+    proof.mts, proof.out.txt  lossless check, output:
+      frame 0 of every clip equals the same clip at amount 0, byte for
+      byte (4 of 4 true); frame 59 differs from it (4 of 4).
+  Found by the proof: a flat block drawn in a smaller canvas differed in
+  80 pixels from the same block in a larger one (Chromium rasterises by
+  canvas size), so the box is now sized for the strongest amount of the
+  kind and never changes with the amount.
+
+Whole package, on 2026-12-20
+  As pushed (family not listed): 1382 pass, 2 skipped (the new rendered
+  file, for want of the listing), 1 fails: tests/families.test.ts "are the
+  eight folders", because the new folder exists. With the two registration
+  lines and the test list applied: 77 files, 1427 tests, all pass.
+  tsc --noEmit (both configs), tools/check-lines.mjs and
+  tools/pool.mjs ingest-check pass.
+
+Spend
+  USD 0.00: no fal or other paid call was made.
+
+Row closed (the lead closes it): t08.
+
+Registration (the lead's lines)
+  src/families/index.ts: import { family as textWarp } from './text-warp';
+  and add textWarp to FAMILIES.
+  tests/families.test.ts: the list and the title say eight folders; add
+  'text-warp' (nine). Without these the one failing test in the package
+  is "are the eight folders", because the new folder is not listed.
+  Then `npm run gen` for the catalogue.
+
+Re-run with the family registered (2026-12-20, fix-studio-families)
+  src/families/index.ts now lists text-warp; tests/families.test.ts lists
+  the twelve folders; the catalogue was regenerated (npm run gen).
+  From packages/studio:
+  npx tsx ../../lab/cap-map/video-b/cm-vb-text-warp/proof.mts
+  Output (lab/cap-map/video-b/cm-vb-text-warp/proof.out.txt):
+  en-arc, ar-arc, en-wave, ar-wave: frame 0 equals the flat frame: true;
+  frame 59 equals the flat frame: false (the text is bent at the end).
+  The four mp4 and png files were rewritten byte for byte as committed.
+  Spend: USD 0.00. Look not judged.

@@ -1,0 +1,15 @@
+FIX-FOLLOWUPS-1 live proof (4kg), run 2026-12-20
+
+== item 1: signup scripts/live-period.ts, re-choice after a page exists ==
+8 page open: {"session":"scripted-session-1","state":"awaiting-payment"}
+8 other tier while open: payment-page-open: A payment page is open for this period. Cancel it before you change the plan or the period.
+8 session kept: true
+8 other tier after the page failed: ok, gross 20000
+
+== item 4: one order unpaid then paid (host-prod tests/live-study-after-pay.test.ts) ==
+1 form filed, order unpaid: true
+2 study units while unpaid: []
+3 verified payment taken; study units: ["study:00000000-0000-4000-8000-0000000000a1"]
+
+== counts before -> after (vitest, tests) ==
+signup 92 -> 94; engine 2790 (1 load flake) -> 2791 all pass; connect-google 128+3skip -> 129+3skip; connect-snapchat 78+2skip -> 84+2skip; host-prod 237 pass +2 failing before and after (social-ports, date-dependent, not touched) -> 240 pass + same 2; apps/web 854 pass + 1 failing (no-mark-paid, fails on the base too) -> 857 pass + same 1

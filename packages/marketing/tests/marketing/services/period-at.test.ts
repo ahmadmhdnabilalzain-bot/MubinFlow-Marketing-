@@ -15,7 +15,7 @@ const order = (client: string, start: string, end: string, days: number) =>
   ({ id: `${client}-${start}-${days}d`, client, tier: "standard",
     period: { start, end, days }, lines: [{ kind: "service", quantity: 1,
       description: "x", unitFils: 100, netFils: 100 }], netFils: 100,
-    vat: { rateBp: 0, amountFils: 0 }, grossFils: 100, creditFils: 0,
+    grossFils: 100, creditFils: 0,
     state: "awaiting-payment", notices: [],
     createdAt: "2026-12-06T09:00:00Z" });
 
@@ -87,6 +87,20 @@ describe("the set-up budget step has no month to fall back on", () => {
         "2027-03-01-45d");
       expect(b.ok && b.record.budgets.contentCreating).toBe("900.00");
     });
+  it("opens the stated days after a step that filed under today alone",
+    async () => {
+      const r = await bare();
+      const c: any = await r.setup.saveContentChoice({ session: r.owner,
+        client: r.client, choice: { mode: "boxes", kinds: ["image"] } });
+      expect(c.ok).toBe(true);
+      const o: any = await r.setup.saveBudgets({ session: r.owner,
+        client: r.client, contentCreating: "900.00", start: "2027-03-01",
+        days: 45 });
+      expect(o.ok).toBe(true);
+      const l = await r.store.list(r.client, "period-budget");
+      expect(l.records.map((x: any) => x.record.period))
+        .toEqual(["2027-03-01-45d"]);
+    });
   it("says so when there is no period and no days", async () => {
     const r = await bare();
     const o: any = await r.setup.saveBudgets({ session: r.owner,
@@ -96,4 +110,19 @@ describe("the set-up budget step has no month to fall back on", () => {
     const l = await r.store.list(r.client, "period-budget");
     expect(l.records).toHaveLength(0);
   });
+});
+
+describe("a budget from before the period was asked", () => {
+  it("reads a budget row saved with no period as 30 days from its date",
+    async () => {
+      const r = await bare();
+      const made = await r.store.create(r.client, "period-budget", {
+        client: r.client, period: "2026-12-01-1d",
+        enteredAt: "2026-12-01T09:00:00.000Z", budgets: {
+          contentCreating: "900.00", boostingAndOthers: "0.00" } });
+      expect(made.ok).toBe(true);
+      const at = (d: string) => marketingPeriodAt(r.store, r.client, d);
+      expect(await at("2026-12-30")).toBe("2026-12-01-1d");
+      expect(await at("2026-12-31")).toBeNull();
+    });
 });

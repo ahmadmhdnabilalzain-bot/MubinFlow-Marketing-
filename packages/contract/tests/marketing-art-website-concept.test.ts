@@ -68,8 +68,8 @@ describe("a concept is a whole page design (LEDGER 4lj, 4ll)", () => {
     expect(first(at(0, "pagePicture", { target: "hero scene",
       prompt: "a hero" }))).toBe(`${L}.0.pagePicture.target`);
   });
-  it("needs a layout of sections in order, and a palette in HEX", () => {
-    expect(first(at(0, "layout", ["Hero"]))).toBe(`${L}.0.layout`);
+  it("takes a one-section layout; a palette stays in HEX", () => {
+    expect(first(at(0, "layout", ["Hero"]))).toBe("");
     expect(first(at(0, "palette", ["brown", "tan"])))
       .toBe(`${L}.0.palette.0`);
   });
@@ -157,9 +157,9 @@ describe("a round can be stored before five are approved (E)", () => {
     expect(first(fewer(good, 4))).toBe(L);
     expect(first(fewer(good, 0))).toBe(L);
   });
-  it("needs exactly five once awaiting the owner's go, and the bench", () => {
-    const own = (g: object) => withPath(review, "body.conceptReview",
-      { job: "agency-only", awaitingGo: true, ...g });
+  it("needs exactly five and the bench once signed off (own site)", () => {
+    const own = (g: object) => withPath(good, "body.conceptReview",
+      { job: "agency-only", ...g });
     expect(first(fewer(own({ bench: "bench.json" }), 4))).toBe(L);
     expect(first(own({}))).toBe("body.conceptReview.bench");
     expect(ok(own({ bench: "bench.json" }))).toBe(true);
@@ -187,36 +187,18 @@ describe("the concept is built from the brief and the website study", () => {
   });
 });
 
-const FP = "7746eb63a07fd";
-const own = (go: object | undefined) => withPath(good, "body.conceptReview",
-  { job: "agency-only", bench: "bench.json",
-    ...(go ? { ownerGo: go } : {}) });
-const go = (o: object = {}) => ({ sheet: "sheets/five.pdf",
-  set: ["bean-path", "drum-glow", "quoz-map", "cup-layers", "sack-skyline"],
-  fingerprint: FP, by: { name: "The owner", role: "owner" },
-  date: "2026-12-19", ...o });
+const own = () => withPath(good, "body.conceptReview",
+  { job: "agency-only", bench: "bench.json" });
 
-describe("who sees the five concepts (LEDGER 4ld)", () => {
-  it("our own site: the owner's go is on the five, and a go is needed", () => {
-    expect(MarketingWebsiteConcept.safeParse(own(go())).success).toBe(true);
-    expect(firstIssuePath(MarketingWebsiteConcept, own(undefined)))
-      .toBe("body.conceptReview");
+describe("who sees the five concepts (LEDGER 4ld, 4qp)", () => {
+  it("our own site: no person's go is asked, the sign-off stands", () => {
+    expect(MarketingWebsiteConcept.safeParse(own()).success).toBe(true);
   });
-  it("our own site: a go on another set is refused", () => {
-    expect(firstIssuePath(MarketingWebsiteConcept, own(go({ set: ["bean-path",
-      "drum-glow", "quoz-map", "cup-layers", "roast-clock"] }))))
-      .toBe("body.conceptReview.ownerGo.set");
-  });
-  it("our own site: a concept changed after the go needs a new go", () => {
-    const changed = withPath(own(go()),
-      "body.landingConcepts.0.pagePicture",
+  it("our own site: a concept changed after sign-off is not a go case", () => {
+    const changed = withPath(own(), "body.landingConcepts.0.pagePicture",
       { target: "full landing page", prompt: "a different prompt" });
     expect(firstIssuePath(MarketingWebsiteConcept, changed))
-      .toBe("body.conceptReview.ownerGo.fingerprint");
-  });
-  it("only the owner gives the go", () => {
-    expect(firstIssuePath(MarketingWebsiteConcept, own(go({ by: { name: "x",
-      role: "client" } })))).toBe("body.conceptReview.ownerGo.by.role");
+      .not.toMatch(/ownerGo/);
   });
   it("a client job needs no go and shows nothing to the client", () => {
     expect(MarketingWebsiteConcept.safeParse(good).success).toBe(true);

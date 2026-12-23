@@ -1,0 +1,12 @@
+Audit, scope marketing-a: one run of the real code on the in-memory
+host; model turns and the payment provider are stand-ins.
+
+budget read true
+plan first / retry ["charge-pending",true,"succeeded"]
+plan in force {"ok":true,"inForce":true,"approval":"00000000-0000-4000-8000-0000000009a1"}
+quiet creator: client 1, client 2, then again ["warning","ban","creator-banned"]
+change to another concept after the lock "agent-refused"
+combo yes after a question "concept"
+due for period 2026-12-20-30d "2027-01-18"
+records after a corrected upload 2
+two replies at once ["kept","changed"]

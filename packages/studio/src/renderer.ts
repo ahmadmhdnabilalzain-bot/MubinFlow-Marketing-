@@ -52,17 +52,42 @@ export interface OpenOptions {
   draft?: number;
   /** Capture with Playwright's own screenshot (the reference path). */
   reference?: boolean;
+  /** Transparent: the page background is clear and frames keep their
+   * alpha. One sample per frame (no blur) and no finish chain, since
+   * both flatten alpha. */
+  transparent?: boolean;
+}
+
+const CLEAR = 'html,body,#root{background:transparent !important;}';
+
+const faults = new WeakMap<Page, () => void>();
+
+/** Keeps the first error a page throws; the returned check raises it.
+ * Throwing from the event itself would end the whole process. */
+export function pageFaults(page: Pick<Page, 'on'>): () => void {
+  let first: Error | null = null;
+  page.on('pageerror', (e) => { first ??= e; });
+  return () => { if (first) throw first; };
 }
 
 async function openPage(
   browser: Browser, pre: Prepared, url: string, scale: number,
+  transparent = false,
 ): Promise<Page> {
   const { width, height } = pre.composition.canvas;
   const page = await browser.newPage({ viewport: { width, height },
     deviceScaleFactor: scale });
-  page.on('pageerror', (e) => { throw e; });
+  const check = pageFaults(page);
+  faults.set(page, check);
   await page.goto(url);
+  if (transparent) {
+    await page.addStyleTag({ content: CLEAR });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setDefaultBackgroundColorOverride',
+      { color: { r: 0, g: 0, b: 0, a: 0 } });
+  }
   await page.evaluate(() => window.__studio.ready());
+  check();
   return page;
 }
 
@@ -74,6 +99,7 @@ class PageRenderer implements MarketingStudioRenderer {
     private shooters: Shooter[],
     private pre: Prepared,
     private draft: number | null,
+    private transparent = false,
   ) {}
 
   /** An output frame: the blurred, downscaled picture, then the finish
@@ -81,8 +107,14 @@ class PageRenderer implements MarketingStudioRenderer {
    * plain picture at its own size. */
   private async frame(lane: number, f: number): Promise<Buffer> {
     const shooter = this.shooters[lane] as Shooter;
-    if (this.draft !== null) return shooter.shot(f);
+    const check = faults.get(this.pages[lane] as Page) as () => void;
+    if (this.draft !== null || this.transparent) {
+      const shot = await shooter.shot(f);
+      check();
+      return shot;
+    }
     const blurred = await this.blurred(shooter, f);
+    check();
     const t = Date.now();
     const done = finishFrame(this.pre.composition, f, blurred);
     stepTimes.finish += Date.now() - t;
@@ -118,28 +150,32 @@ class PageRenderer implements MarketingStudioRenderer {
       { workers: this.pages.length });
   }
 
-  async layout(frame: number): Promise<TextBox[]> {
+  /** The first page, moved to a frame; a page error is raised. */
+  private async at(frame: number): Promise<Page> {
     const page = this.pages[0] as Page;
     await page.evaluate((f) => window.__studio.seek(f), frame);
+    faults.get(page)?.();
+    return page;
+  }
+
+  async layout(frame: number): Promise<TextBox[]> {
+    const page = await this.at(frame);
     return page.evaluate(PROBE_JS) as Promise<TextBox[]>;
   }
 
   async ink(frame: number): Promise<InkBox[]> {
-    const page = this.pages[0] as Page;
-    await page.evaluate((f) => window.__studio.seek(f), frame);
+    const page = await this.at(frame);
     return page.evaluate(() => window.__studio.ink());
   }
 
   async background(frame: number): Promise<Buffer> {
-    const page = this.pages[0] as Page;
-    await page.evaluate((f) => window.__studio.seek(f), frame);
+    const page = await this.at(frame);
     await page.evaluate(() => window.__studio.hideInk(true));
     return page.screenshot({ type: 'png', animations: 'disabled' });
   }
 
   async census(frame: number): Promise<Record<string, number>> {
-    const page = this.pages[0] as Page;
-    await page.evaluate((f) => window.__studio.seek(f), frame);
+    const page = await this.at(frame);
     return page.evaluate(() => window.__studio.census());
   }
 
@@ -168,11 +204,17 @@ export async function openRenderer(
   // A draft is captured at full size and shrunk by the encoder: a
   // fractional capture scale is not bit-stable under load.
   const scale = opts.draft === undefined ? pre.composition.render.scale : 1;
-  const pages = await Promise.all(Array.from({ length: workers },
-    () => openPage(browser, pre, url, scale)));
-  const shooters = await Promise.all(pages.map((p) => (opts.reference
-    ? playwrightShooter(p)
-    : cdpShooter(p, pre.composition.canvas, scale))));
-  return new PageRenderer(browser, pages, shooters, pre,
-    opts.draft ?? null);
+  try {
+    const pages = await Promise.all(Array.from({ length: workers },
+      () => openPage(browser, pre, url, scale, opts.transparent)));
+    const shooters = await Promise.all(pages.map((p) => (opts.reference
+      ? playwrightShooter(p)
+      : cdpShooter(p, pre.composition.canvas, scale))));
+    return new PageRenderer(browser, pages, shooters, pre,
+      opts.draft ?? null, opts.transparent === true);
+  } catch (e) {
+    // a page that will not open must not leave the browser running
+    await browser.close().catch(() => undefined);
+    throw e;
+  }
 }

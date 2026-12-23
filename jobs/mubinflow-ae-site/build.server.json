@@ -1,0 +1,42 @@
+{
+ "form": {
+  "id": "contact",
+  "client": "mubinflow-ae-site",
+  "business": {
+   "en": "MubinFlow",
+   "ar": "MubinFlow"
+  },
+  "languages": [
+   "en",
+   "ar"
+  ],
+  "action": "/api/forms/contact",
+  "phone": "off",
+  "message": "required",
+  "destination": "inbox",
+  "consentText": {
+   "ar": "أوافق على استخدام بياناتي للرد على هذا الطلب، وعلى أنه قد تجري معالجتها خارج دولة الإمارات العربية المتحدة، كما هو مبيّن في إشعار الخصوصية.",
+   "en": "I agree that my details are used to answer this request and that they may be processed outside the UAE, as the Privacy page says."
+  }
+ },
+ "events": {
+  "contact_request_sent": [
+   "product",
+   "language"
+  ],
+  "marketing_start_clicked": [
+   "language"
+  ]
+ },
+ "values": {
+  "language": [
+   "en",
+   "ar"
+  ],
+  "product": [
+   "insurance-brokers",
+   "marketing",
+   "privacy-request"
+  ]
+ }
+}

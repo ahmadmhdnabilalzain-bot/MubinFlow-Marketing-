@@ -5,6 +5,7 @@
 // never approved by silence: the agency's recommendation, a budget, the
 // plan, any document that is not a piece, and any piece of a client
 // whose public pieces a person must release.
+import { MARKETING_SILENCE_DOCUMENTS } from "@payroll/contract";
 import { marketingIsPieceDocument } from "./gates";
 
 /** The fixed windows of LEDGER 4ft (settled against 4hf by 4le): the
@@ -15,7 +16,11 @@ import { marketingIsPieceDocument } from "./gates";
 export const MARKETING_PREVIEW_LEAD_HOURS = 120;
 export const MARKETING_FIRST_WINDOW_HOURS = 48;
 export const MARKETING_REVISION_HOURS = 24;
-export const MARKETING_FINAL_WINDOW_HOURS = 24;
+export const MARKETING_FINAL_WINDOW_HOURS = 48;
+/** LEDGER 4ry: one reminder goes out after this many hours of silence;
+ * 48 hours of silence approve the piece. The final preview's own 24 h
+ * window of 4ft is replaced by the same 48. */
+export const MARKETING_REMINDER_HOURS = 24;
 /** The preview a client is answering. */
 export type MarketingPreviewStage = "first" | "final";
 /** The shortest window a stage allows; a client may only lengthen. */
@@ -105,7 +110,8 @@ export function marketingSilenceVerdict(f: MarketingSilenceFacts):
 }
 
 function verdict(f: MarketingSilenceFacts): MarketingSilenceVerdict {
-  if (f.planScreen === true || !marketingIsPieceDocument(f.artifact)) {
+  if (f.planScreen === true || !(marketingIsPieceDocument(f.artifact)
+    || MARKETING_SILENCE_DOCUMENTS.includes(f.artifact))) {
     return no("not-a-piece");
   }
   if (f.regulated !== false) return no("person-releases");

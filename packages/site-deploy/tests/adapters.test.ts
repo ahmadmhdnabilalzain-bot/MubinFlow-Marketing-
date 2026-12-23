@@ -52,7 +52,8 @@ describe("vercel", () => {
 describe("netlify", () => {
   it("uploads only the files it is asked for, as a draft first", async () => {
     const { http, seen } = scripted(
-      on("GET", "/deploys?per_page=1", reply(200, [{ id: "d_old" }])),
+      on("GET", "/sites/site-demo",
+        reply(200, { published_deploy: { id: "d_old" } })),
       on("POST", "/restore", reply(200, {})),
       on("POST", "/sites/site-demo/deploys", (r) => reply(200, {
         id: "d_new", deploy_ssl_url: "https://d--demo.example",
@@ -122,7 +123,11 @@ describe("wordpress", () => {
     });
   it("deploys as draft on staging and publish live; rolls back", async () => {
     const { http, seen } = scripted(
-      on("GET", "pages?slug=home", reply(200, [{ id: 7 }])),
+      on("GET", "pages?slug=mf-staging-home", reply(200, [])),
+      on("POST", "/pages", reply(201, { id: 9, link: "https://x/s" })),
+      // as WordPress answers with context=edit: the page's own words
+      on("GET", "pages?slug=home", reply(200,
+        [{ id: 7, status: "publish", content: { raw: "<p>old</p>" } }])),
       on("PUT", "pages/7", reply(200, { id: 7, link: "https://x/home" })));
     const r = await withHost(opts(http), hostRef("wordpress"), async (a) => {
       const s = await a.deploy([file("home.html", "<p>new</p>")], "staging");
@@ -134,9 +139,11 @@ describe("wordpress", () => {
     });
     ok(r);
     const puts = seen.filter((x) => x.method === "PUT");
-    expect(JSON.parse(String(puts[0]?.body))["status"]).toBe("draft");
-    expect(JSON.parse(String(puts[1]?.body))["status"]).toBe("publish");
-    expect(JSON.parse(String(puts[2]?.body))["content"]).toBe("<p>old</p>");
+    const posted = seen.find((x) => x.method === "POST");
+    expect(JSON.parse(String(posted?.body))).toMatchObject(
+      { slug: "mf-staging-home", status: "draft" });
+    expect(JSON.parse(String(puts[0]?.body))["status"]).toBe("publish");
+    expect(JSON.parse(String(puts[1]?.body))["content"]).toBe("<p>old</p>");
     expect(seen[0]?.headers["authorization"]).toMatch(/^Basic /);
     expect(seen[0]?.url).not.toContain(KEY);
   });
@@ -234,11 +241,16 @@ describe("cpanel", () => {
       expect(String(seen.at(-1)?.body)).toContain("content=new");
       expect(seen.every((x) => !x.url.includes(KEY))).toBe(true);
     });
-  it("refuses a binary file with a second route", async () => {
-    const { http } = scripted();
+  // round trip over real HTTP: cpanel-binary.test.ts
+  it("sends a binary file as an upload, not as text", async () => {
+    const { http, seen } = scripted(on("GET", "Fileman/list_files",
+      reply(200, { status: 1, data: [] })),
+    on("POST", "Fileman/upload_files",
+      reply(200, { status: 1, data: { succeeded: 1, failed: 0 } })));
     const r = await withHost(opts(http), hostRef("cpanel"), (a) =>
       a.deploy([{ path: "a.png", bytes: new Uint8Array([0xff, 0xfe, 0x00]) }],
         "live"));
-    expect(r).toMatchObject({ ok: false, next: "second-route" });
+    ok(r);
+    expect(seen.at(-1)?.body).toBeInstanceOf(FormData);
   });
 });

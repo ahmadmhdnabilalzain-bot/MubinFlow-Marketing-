@@ -11,9 +11,8 @@ import { marketingFixture } from "@payroll/marketing/marketing";
 import { runWorker } from "../../queue/src";
 import { freshDb, host } from "../../host-prod/tests/kit";
 import {
-  hostServices, serviceHost, serviceJobs,
+  BUILD_DONE, hostServices, serviceHost, serviceJobs,
 } from "../../host-prod/src";
-import { releaseBudgetHeld } from "../../host-prod/src/budget";
 import { createService } from "../src";
 import { readWork } from "../src/work";
 import { memoryRecords } from "../src/records";
@@ -64,7 +63,8 @@ describe.skipIf(!ON)("thirty clients at once", () => {
     const reports: Awaited<ReturnType<
       ReturnType<typeof createService>["tick"]>>[] = [];
     const services = Array.from({ length: PROCS }, (_, i) => createService({
-      host: serviceHost(h), jobs: serviceJobs(h), records: memoryRecords(),
+      host: serviceHost(h, BUILD_DONE), jobs: serviceJobs(h),
+      records: memoryRecords(),
       owner: `proc-${i}`, settings: { idleSeconds: 1 },
       log: () => undefined }));
     const loops = services.flatMap((s, i) => [
@@ -72,9 +72,6 @@ describe.skipIf(!ON)("thirty clients at once", () => {
         id: `worker-${i}`, slots: SLOTS, idleMs: 100,
         budgetFallback: h.config.queue.dailyBudgetMicros,
         settings: h.queue.settings }, stop.signal),
-      (async () => { while (!stop.signal.aborted) {
-        await releaseBudgetHeld(h);
-        await new Promise((f) => setTimeout(f, 1000)); } })(),
       (async () => { while (!stop.signal.aborted) {
         reports.push(await s.tick());
         await new Promise((f) => setTimeout(f, 500)); } })()]);
@@ -161,6 +158,7 @@ describe.skipIf(!ON)("thirty clients at once", () => {
       JSON.stringify(out, null, 1));
     console.log(JSON.stringify(out, null, 1));
     expect(counters.twice).toEqual([]);
+    expect(got.size).toBe(N);
     await h.close();
   }, (MAX_MIN + 5) * 60_000);
 });

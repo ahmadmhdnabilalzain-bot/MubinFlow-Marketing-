@@ -1,0 +1,70 @@
+[
+  {
+    "id": "4up",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-4up.test.mjs",
+      "CLAUDE.md"
+    ],
+    "fix": "Replaces the counts of 4fn, 4sq and the 5 minutes of 4bz"
+  },
+  {
+    "id": "4uq",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-4up.test.mjs"
+    ],
+    "fix": "Briefs added from 2026-12-20 name lean-rules.md"
+  },
+  {
+    "id": "4ur",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/pool-audit-full.test.mjs",
+      "tools/cache-check.test.mjs",
+      "tools/pool-exam.test.mjs",
+      "tools/model-door.test.mjs",
+      "test: the rules prefix is byte-identical for every agent and call"
+    ],
+    "why": "owner rule, built by unit FIX-MAP"
+  },
+  {
+    "id": "4us",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-debt2-pool.test.mjs",
+      "test: 4us: no tracked file holds an Anthropic API key",
+      "test: 4us: only chooseSession reaches the metered interface",
+      "packages/queue/tests/metered.test.ts"
+    ],
+    "why": "owner rule, built by unit W-CACHE"
+  },
+  {
+    "id": "4ut",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/pool-audit-full.test.mjs: planted: a knowledge file in no rule",
+      "tools/pool-audit-full.test.mjs: planted: a hand-edited copy",
+      "tools/pool-cache.test.mjs: a call carries the same bytes and hash cold",
+      "tools/knowledge-pool.test.mjs: planted: a changed source makes its"
+    ]
+  },
+  {
+    "id": "4uv",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/pool-ingest.test.mjs",
+      "tools/pool-ingest-generated.test.mjs",
+      "tools/rules-debt2-pool.test.mjs",
+      "test: the check: no baseline passes; outside change fails",
+      "test: 4uv: the ingest check is a step of npm run check"
+    ],
+    "why": "owner rule, built by unit W-INGEST"
+  }
+]

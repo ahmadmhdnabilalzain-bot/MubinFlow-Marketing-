@@ -1,7 +1,7 @@
 # Service route lines
 
 Use when an inquiry for a standalone service is costed (LEDGER 4dw,
-4ea). One block per route. Units, prices and dates come from the
+4qr). One block per route. Units, prices and dates come from the
 [rate card](rate-card.md); this file only says which lines a route has.
 The price is the work the owner's fixed price, with the
 one sold revision round costed and priced apart
@@ -22,7 +22,7 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
   ([pass rate](retries-and-rejects.md)).
 - Files: vector and raster exports by the agency's own tools, zero
   paid cost; one line saying "exports: none paid".
-- Round: one revision, costed as a smaller run of the same agents and
+- Round: two revision rounds, costed as a smaller run of the same agents and
   half the stills; shown apart.
 
 ## Website design and build
@@ -33,7 +33,7 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
   page type; 3D or rendered scenes add GPU time at the rate card.
 - Staging and checks on the agency's own tools; the client's domain,
   host, gateway and shop are the client's own, never a line.
-- Round: one revision on the delivered pages, costed apart.
+- Round: two revision rounds on the delivered pages, costed apart.
 
 ## Company profile and business kit
 - Claude runs: Business Kit Designer (profile, kit), Copywriter and
@@ -43,7 +43,7 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
   edition only where the picture changes.
 - Print files by the agency's own tools; printing and paper are a
   line kept apart ([apart](pass-through-lines.md)).
-- Round: one revision on the delivered pages and items, costed apart.
+- Round: two revision rounds on the delivered pages and items, costed apart.
 
 ## Scheduling (posting a client's content, LEDGER 4gq)
 - Access: one connected account per platform, posting rights only;
@@ -57,18 +57,17 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 - No generation, no files, no content: the client's content is
   checked by the Quality Reviewer inside the content step, not here.
 - Month rule: the line repeats each month; the sheet is one month.
-- The price is the owner's fixed AED 800 a month (LEDGER 4ho). The
-  sheet shows the margin and flags a cost over AED 400. A dear sheet
-  says why: the account band, the account count, the number of pieces.
-  The price does not move.
-- Worked month: [scheduling, four a week](
+- No price of its own: scheduling is inside the content package
+  (LEDGER 4ul). The sheet shows the cost and flags a dear one. A dear
+  sheet says why: the account band, the account count, the number of
+  pieces.
+- Worked month: [scheduling, 16 pieces](
   ../examples/scheduling-four-times-a-week.md).
 
 ## Campaigns (LEDGER 4gr)
 - Lines: the model and API costs of the profile audit, the build, the
-  launch, optimisation and reporting. Price: the owner's fixed AED
-  3,000 a month for paid ads management (4hq), no VAT charged; the
-  lines are our cost, shown with the margin. Content the campaigns use
+  launch, optimisation and reporting. Price: not set, quoted (4un, 4uo),
+  no VAT charged; the lines are our cost. Content the campaigns use
   is costed as content. Ad spend is the client's own, on its own ad
   account and card, and is never on the agency's invoice or sheet.
 

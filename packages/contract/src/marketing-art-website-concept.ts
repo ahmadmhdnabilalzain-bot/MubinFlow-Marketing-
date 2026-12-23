@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { Lang, text } from "./primitives";
+import { MarketingStepId } from "./marketing-product-ids";
 import {
   marketingProse,
   marketingSection,
@@ -9,10 +10,9 @@ import { marketingArtifact } from "./marketing-envelope";
 import { MarketingBrandKept } from "./marketing-brand-source";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import {
-  MarketingConceptComment,
+  MarketingConceptComment, MarketingEarlierConcept,
   MarketingWrittenConcept,
   MarketingConceptReview,
-  checkConceptReview,
   checkConceptLoop,
 } from "./marketing-landing-concepts";
 
@@ -74,12 +74,20 @@ export const MarketingWebsiteConceptBody = z.strictObject({
   theIdea: Idea,
   business: Business,
   sourcesRead: marketingTable(SourceRead, { min: 3 }),
-  lessonsShown: z.array(text(1, 40)).max(5),
+  lessonsShown: z.array(text(1, 40)),
   /** The brand every concept keeps, from the signed intake (4lu). */
   brand: MarketingBrandKept.optional(),
   landingConcepts: marketingTable(MarketingWrittenConcept, { min: 1 }),
   conceptComments: marketingTable(MarketingConceptComment),
+  /** The set the client turned down, when it asked for another five
+   * (LEDGER 4rf); the new five must differ from it. */
+  // bound: rule: 4rf, only the set just refused
+  earlierSets: z.array(z.array(MarketingEarlierConcept)).max(1)
+    .optional(),
   conceptReview: MarketingConceptReview,
+  /** The concept card the owner picked (LEDGER 4yg): the document then
+   * holds that one concept, not five. */
+  cardPick: z.strictObject({ id: MarketingStepId }).optional(),
   // The site-wide sections come from the chosen concept, after it is
   // chosen (LEDGER 4ll): they are written when the concept is signed.
   pageMap: marketingTable(Page, { min: 1 }).optional(),
@@ -96,16 +104,13 @@ export const MarketingWebsiteConcept = marketingArtifact(
 ).superRefine((doc, ctx) => {
   const signed = ["signed-off", "released"].includes(doc.envelope.status);
   const rv = doc.body.conceptReview;
-  const whole = signed || (rv.job === "agency-only"
-    && rv.awaitingGo === true);
+  const whole = signed;
   checkConceptLoop(doc.body.landingConcepts, doc.body.conceptComments,
-    whole, ["landingConcepts"], ctx, doc.body.brand);
-  checkConceptReview(doc.body.landingConcepts, rv, signed,
-    ["conceptReview"], ctx);
+    whole, ["landingConcepts"], ctx, doc.body.brand, doc.body.cardPick?.id);
   if (whole && rv.job === "agency-only" && rv.bench === undefined) {
     ctx.addIssue({ code: "custom", path: ["body", "conceptReview", "bench"],
       message: "the five are judged blind beside the owner's five before "
-        + "the owner sees them" });
+        + "the creative director signs them off" });
   }
   if (signed) {
     for (const k of ["pageMap", "lookAndMotion", "toneAndArabic",
@@ -137,6 +142,7 @@ export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
   "Lessons shown": "lessonsShown",
   "Landing concepts": "landingConcepts",
   "Concept comments": "conceptComments",
+  "Earlier sets": "earlierSets",
   "Concept review": "conceptReview",
   "Page map": "pageMap",
   "Look and motion": "lookAndMotion",
@@ -145,4 +151,5 @@ export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand"] as const;
+export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand",
+  "earlierSets", "cardPick"] as const;

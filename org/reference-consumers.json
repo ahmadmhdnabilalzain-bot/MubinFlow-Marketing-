@@ -16,6 +16,18 @@
  ],
  "consumers": [
   {
+   "path": "tools/social-film-board.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "writeScript",
+    "board("
+   ]
+  },
+  {
    "path": "tools/floor-gate.mjs",
    "export": "floorVerdict",
    "needs": [
@@ -68,6 +80,17 @@
   },
   {
    "path": "tools/cursors-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/logo-live-run.mjs",
    "export": "main",
    "needs": [
     "pack"
@@ -132,7 +155,7 @@
    ],
    "call": "ensureReferences",
    "before": [
-    "withUsage"
+    "seat"
    ]
   },
   {
@@ -238,7 +261,7 @@
    ],
    "call": "marketingEnsureReferences",
    "before": [
-    "env.store.transaction"
+    "onJob("
    ]
   },
   {
@@ -399,6 +422,11 @@
  ],
  "exempt": [
   {
+   "path": "tools/social-briefing-ask.mjs",
+   "export": "doorAsk",
+   "why": "briefing chat is words; no visual piece made or judged"
+  },
+  {
    "path": "packages/marketing/src/marketing/services/queue-judge.ts",
    "export": "marketingJudge",
    "why": "judges release actions against engine rules; no piece, no picture"
@@ -407,6 +435,11 @@
    "path": "tools/motion-notes.mjs",
    "export": "main",
    "why": "describes video for judges; judges nothing, makes no piece (4or)"
+  },
+  {
+   "path": "tools/seat-sees-website-live.mjs",
+   "export": "(script)",
+   "why": "a live proof run: delivers nothing (4ny)"
   }
  ]
 }

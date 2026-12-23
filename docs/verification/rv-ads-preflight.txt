@@ -1,0 +1,32 @@
+rv-ads-preflight: live run, 20 December 2026
+Real code path: preflightMaker -> adsPreviewOver -> the ads order step
+(adsOrderJobs, the paid order, one tick). Readers: the reader panel's
+own blindCheck, answered by a recorded stand-in session (4sm); no real
+model, account or platform was called (4uo). Three ads on one platform,
+a UAE bakery case, English and Arabic wording. The ads are not judged
+as good (4tr); only their words are read.
+
+maker order before the readers: a1, a2, a3
+order step: 
+[{"job":"ads-order:o1","slot":"creatives","state":"waiting-client"}]
+ads the order holds, in order: a3, a1, a2
+statuses: shown, shown, shown
+reader calls: 12 (4 blind questions an ad)
+campaign starts: 0 (none: the client has not approved money)
+  a3: score 3/3, place 1, held false, no: none
+  a1: score 2/3, place 2, held false, no: clear
+  a2: score 3/3, place -, held true, no: claims
+client mail (en): Before any money is spent, automated readers looked at your 
+ads. Within each platform the ads are shown best first. An ad that makes a 
+claim we would not run, such as a promise of results, is shown last; we 
+suggest asking us to change it. This is advice, not a promise of results: the 
+readers are automated, and only your own figures will show what works. You 
+decide which ads to approve.
+client mail (ar): قبل صرف أي مبلغ، قرأت إعلاناتكم 
+قارئات آلية. تُعرض الإعلانات في كل منصة من 
+الأفضل إلى الأقل. الإعلان الذي يتضمن 
+ادعاءً لا نقبل نشره، مثل وعد بنتائج، يُعرض 
+أخيراً، ونقترح أن تطلبوا منا تغييره. هذه 
+نصيحة وليست وعداً بنتائج: القارئات آليات، 
+وأرقامكم أنتم وحدها تبيّن ما ينفع. القرار 
+لكم في أي الإعلانات توافقون عليه.

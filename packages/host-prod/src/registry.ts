@@ -16,6 +16,9 @@ export const OWNER: Record<string, ConnectorId> = {
   instagram: "meta", facebook: "meta", "meta-ads": "meta",
   tiktok: "tiktok", youtube: "youtube", linkedin: "linkedin",
   x: "x", snapchat: "snapchat", "google-business-profile": "gbp",
+  "tiktok-ads": "tiktok", "linkedin-ads": "linkedin",
+  "snapchat-ads": "snapchat", threads: "threads",
+  "google-ads": "google-ads",
 };
 
 type Where = (a: unknown[]) => unknown;

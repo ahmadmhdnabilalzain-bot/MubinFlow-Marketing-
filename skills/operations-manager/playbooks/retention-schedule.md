@@ -26,7 +26,7 @@ the proof of removal. A deletion list for each client that leaves.
   overrides it. Tax and invoice records follow the tax rules [S79]
   and the accountant's advice [unverified].
 - Isolation is code: each client's rows are seen only by that client's
-  session (`packages/queue/src/isolation.ts`). The schedule says how
+  session (`packages/queue/src/isolation.ts`). The periods say how
   long a row stays; the code keeps rows apart while it does. No code
   yet erases or exports a client; erasure is a list carried out by the
   tool owner.

@@ -29,35 +29,29 @@ for the line; until it arrives the film is costed at 1080p and the
 sheet says so.
 
 ## The 4K line
-- No 4K Seedance 2.5 rate is on the card: its tiers are 480p, 720p
-  and 1080p [S2][S12]. The 2.0 and Kling 3 families list 4K but only
-  from-prices [S2].
-- The provider publishes no rate for this tier, so the line is an
-  estimate, not a reading: four times the 1080p rate (a 4K frame has
-  four times the pixels), USD 2.6072, tagged `[unverified]` and
-  named as an estimate on the sheet. This is not the unreadable-page
-  case ([refresh](../playbooks/refresh-rate-card.md)).
-- The host's estimate endpoint is authoritative [S11]; the sheet
-  carries the tag until someone with the account reads it.
-- 4K applies to the pieces for the network that keeps it, not to the
+- No 4K video rate is on the card: Happy Wan stops at 1080p and Muse
+  Video 2.0 at 720p (the model facts, 2026-12-20). A written ask for
+  4K video therefore goes back to the Account Manager with the
+  answer: the film is delivered at 1080p. No 4K video line is costed.
+- 4K applies to pictures only, where Nano Banana 3 lists 4K (USD
+  0.133 an image on fal), for the network that keeps it, not to the
   month; the coverage ratios and the 0.9 apply as on any film.
 
-Worked, a 30-second film for YouTube at 4K (storyboard: three hero,
-one people, two plates shots): generated 5 x (3 x 3 + 4 + 2 x 2)
-= 85 s; billed 85 / 0.9 = 94.44 s. At 1080p: x 0.6518 = USD 61.56.
-At 4K: x 2.6072 = USD 246.24 `[unverified]`. A film is USD 70.23 at
-1080p and 254.90 at 4K, all lines in.
+Worked, a 30-second film (storyboard: three hero, one people, two
+plates shots): generated 5 x (3 x 3 + 4 + 2 x 2) = 85 s; billed
+85 / 0.9 = 94.44 s. At 1080p, Happy Wan: x 0.20 = USD 18.89. A film
+is USD 27.56 with all lines in; there is no 4K row.
 
 ## A landscape version of a vertical master
 One piece, one generation (LEDGER 4df). A 16:9 cut from a 9:16
 master needs a model to extend the picture sideways.
-- Seedance 2.5's edit and extend endpoints keep the source framing
-  [S19], so they do not make the landscape cut.
+- The edit and extend endpoints keep the source framing, so they do
+  not make the landscape cut.
 - No video outpaint rate is published. Estimate it per output
-  second at the 1080p rate, USD 0.6518, divided by 0.9, tagged
-  `[unverified]` and named as an estimate.
+  second at the Happy Wan 1080p rate, USD 0.20, divided by 0.9,
+  tagged `[unverified]` and named as an estimate.
 - Seconds are the output seconds of the landscape cut, one line a
-  piece. A cut of 45 seconds: 45 x 0.6518 / 0.9 = USD 32.59.
+  piece. A cut of 45 seconds: 45 x 0.20 / 0.9 = USD 10.00.
 - A plain crop or re-trim by the agency's tools is a zero line:
   "resizes: none paid".
 - Coverage ratios do not apply: an outpaint is a pass on a made
@@ -66,9 +60,8 @@ master needs a model to extend the picture sideways.
   and name the Account Manager who will confirm the host's price.
 
 ## Still pictures
-A 2K still is the card's picture (2 credits). A 4K still is not on
-the card for GPT Image 2.6; price a still the client asks for at 4K
-by the same rule, tagged, and ask the account for its estimate.
+A still is Nano Banana 3 through fal, priced at 4K on the card (USD
+0.133). A still at another size is priced by the same rule, tagged.
 
 ## Failure modes
 - Pricing 4K from a phone call, then discovering no written line.

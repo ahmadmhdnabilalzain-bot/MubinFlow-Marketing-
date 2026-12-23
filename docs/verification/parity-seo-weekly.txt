@@ -1,0 +1,49 @@
+parity-seo-weekly free proof, run 2026-12-21: made-up bakery, monthly order through the order job on fakes; four weeks of fixture Search Console facts (week 3 no data, week 4 no position). Nothing sent, nothing paid. Arabic shows the English until the group search-weekly passes its gate (4me).
+command: cd packages/worker-service && npx tsx scripts/search-weekly-proof.ts
+
+tick 2026-12-27: no weekly note due
+tick 2026-12-28: weekly-1
+tick 2027-01-04: weekly-2
+tick 2027-01-11: weekly-3
+tick 2027-01-18: weekly-4
+tick 2027-01-18: no weekly note due
+
+--- search/S1/weekly/1 (stage) EN ---
+Your search update: week 1 of 4, 2026-12-21 to 2026-12-27
+Google Search Console, 2026-12-21 to 2026-12-27: 14 clicks, 410 impressions, average position 9.2.
+Every figure here is what Google Search Console reported. Nothing is estimated.
+--- AR ---
+Your search update: week 1 of 4, 2026-12-21 to 2026-12-27
+Google Search Console, 2026-12-21 to 2026-12-27: 14 clicks, 410 impressions, average position 9.2.
+Every figure here is what Google Search Console reported. Nothing is estimated.
+
+--- search/S1/weekly/2 (stage) EN ---
+Your search update: week 2 of 4, 2026-12-28 to 2027-01-03
+Google Search Console, 2026-12-28 to 2027-01-03: 19 clicks, 520 impressions, average position 8.7.
+The week before, Google Search Console, 2026-12-21 to 2026-12-27: 14 clicks, 410 impressions, average position 9.2.
+Every figure here is what Google Search Console reported. Nothing is estimated.
+--- AR ---
+Your search update: week 2 of 4, 2026-12-28 to 2027-01-03
+Google Search Console, 2026-12-28 to 2027-01-03: 19 clicks, 520 impressions, average position 8.7.
+The week before, Google Search Console, 2026-12-21 to 2026-12-27: 14 clicks, 410 impressions, average position 9.2.
+Every figure here is what Google Search Console reported. Nothing is estimated.
+
+--- search/S1/weekly/3 (stage) EN ---
+Your search update: week 3 of 4, 2027-01-04 to 2027-01-10
+Google Search Console, 2027-01-04 to 2027-01-10: your site has not shown in any search this week.
+The week before, Google Search Console, 2026-12-28 to 2027-01-03: 19 clicks, 520 impressions, average position 8.7.
+Every figure here is what Google Search Console reported. Nothing is estimated.
+--- AR ---
+Your search update: week 3 of 4, 2027-01-04 to 2027-01-10
+Google Search Console, 2027-01-04 to 2027-01-10: your site has not shown in any search this week.
+The week before, Google Search Console, 2026-12-28 to 2027-01-03: 19 clicks, 520 impressions, average position 8.7.
+Every figure here is what Google Search Console reported. Nothing is estimated.
+
+--- search/S1/weekly/4 (stage) EN ---
+Your search update: week 4 of 4, 2027-01-11 to 2027-01-17
+Google Search Console, 2027-01-11 to 2027-01-17: 27 clicks, 700 impressions. No average position was reported.
+Every figure here is what Google Search Console reported. Nothing is estimated.
+--- AR ---
+Your search update: week 4 of 4, 2027-01-11 to 2027-01-17
+Google Search Console, 2027-01-11 to 2027-01-17: 27 clicks, 700 impressions. No average position was reported.
+Every figure here is what Google Search Console reported. Nothing is estimated.

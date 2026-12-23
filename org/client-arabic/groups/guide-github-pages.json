@@ -1,0 +1,90 @@
+{
+  "en": {
+    "title": "GitHub Pages: publish your website and add your domain",
+    "intro": [
+      "GitHub Pages publishes the website files stored in a GitHub ",
+      "repository. Anyone can read a Pages site, so use it only for a ",
+      "website meant to be public. On a free account the repository must ",
+      "be public."
+    ],
+    "s1": [
+      "Create a GitHub account, select the plus icon, choose `New ",
+      "repository`, type a name, choose public and select `Create ",
+      "repository`."
+    ],
+    "s2": [
+      "In the repository select `Add file`, then `Upload files`, and ",
+      "drag in your website files and folders, without `guide` and ",
+      "`README.txt`. Select `Commit changes`."
+    ],
+    "s3": [
+      "Open the repository `Settings`, then `Pages`, and choose the ",
+      "publishing source: the branch that holds your files."
+    ],
+    "s4": [
+      "Under `Custom domain` type your domain name and select `Save`. Do ",
+      "this before you change anything at your DNS provider."
+    ],
+    "s5": [
+      "At your DNS provider add four `A` records for the main name: ",
+      "`185.199.108.153`, `185.199.109.153`, `185.199.110.153` and ",
+      "`185.199.111.153`."
+    ],
+    "s6": [
+      "Add a `CNAME` record for `www` that points to `<user>.github.io`, ",
+      "without the repository name."
+    ],
+    "s7": "Wait up to 24 hours. Then, under `Pages`, select `Enforce HTTPS`.",
+    "n1": [
+      "A browser upload takes up to 100 files at a time and each file up ",
+      "to 25 MiB."
+    ],
+    "n2": [
+      "Adding the domain name to GitHub before the DNS records stops ",
+      "someone else publishing a site under your name."
+    ]
+  },
+  "ar": {
+    "title": "‏GitHub Pages: نشر موقعك وإضافة اسم نطاقك",
+    "intro": [
+      "تنشر GitHub Pages ملفات الموقع المحفوظة في مستودع على GitHub. ",
+      "ويستطيع أي شخص قراءة موقع Pages، فلا تستخدمها إلا لموقع مخصص ",
+      "للعموم. وفي الحساب المجاني يجب أن يكون المستودع عامًا."
+    ],
+    "s1": [
+      "أنشئ حسابًا على GitHub، واختر أيقونة الزائد، ثم «New ",
+      "repository»، واكتب اسمًا، واختر مستودعًا عامًا، ثم اختر «Create ",
+      "repository»."
+    ],
+    "s2": [
+      "في المستودع اختر «Add file» ثم «Upload files»، واسحب ملفات ",
+      "موقعك ومجلداته دون `guide` و`README.txt`. ثم اختر «Commit ",
+      "changes»."
+    ],
+    "s3": [
+      "افتح «Settings» للمستودع ثم «Pages»، واختر مصدر النشر: الفرع ",
+      "الذي يضم ملفاتك."
+    ],
+    "s4": [
+      "ضمن «Custom domain» اكتب اسم نطاقك واختر «Save». افعل ذلك قبل ",
+      "تغيير أي شيء لدى مزوّد DNS."
+    ],
+    "s5": [
+      "لدى مزوّد DNS أضف أربعة سجلات `A` للاسم الرئيس: `185.199.108.153` ",
+      "و`185.199.109.153` و`185.199.110.153` و`185.199.111.153`."
+    ],
+    "s6": [
+      "أضف سجل `CNAME` للعنوان `www` يشير إلى `<user>.github.io` دون اسم ",
+      "المستودع."
+    ],
+    "s7": "انتظر حتى 24 ساعة. ثم اختر «Enforce HTTPS» ضمن «Pages».",
+    "n1": [
+      "يقبل الرفع من المتصفح حتى 100 ملف في المرة الواحدة، ولا يتجاوز ",
+      "حجم كل ملف 25 ميغابايت."
+    ],
+    "n2": [
+      "إضافة اسم النطاق إلى GitHub قبل سجلات DNS تمنع غيرك من نشر موقع ",
+      "باسمك."
+    ]
+  }
+}

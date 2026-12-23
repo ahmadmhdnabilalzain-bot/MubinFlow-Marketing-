@@ -1,5 +1,10 @@
 # What the agency recommends (`agency-recommendation`)
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-06
 - Author: `account-manager`
@@ -135,9 +140,9 @@
   logo package 1,500 once: the logo, three business card drafts (you
   pick one) and a company stamp in blue and black as vector files for
   a stamp maker (printing and making the stamp are not included);
-  website 2,000 once. Hosting is your choice: you host, or we host on
-  Cloudflare for AED 500 a year (a site that needs the Pro plan is
-  quoted apart). Ask which. WhatsApp and email marketing are not
+  website 2,000 once. We never host a site: with a host you connect it
+  there; with none yet you get the site as a zip and we connect it
+  when you have one (4qt). WhatsApp and email marketing are not
   offered now.
 - Work that makes no piece (set up, a claims sheet) is
   priced by the operator's price screen, in each tier. The sums are

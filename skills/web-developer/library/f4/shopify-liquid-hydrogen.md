@@ -118,7 +118,7 @@ Storefront API"; the choice from "Choosing".
 - Hydrogen or another headless front end: fits a brand with a
   development team, a rich 3D or editorial front end, very high
   traffic. Misfit: a merchant who edits the site daily and has no
-  developer on retainer.
+  developer on call.
 - App instead of code: fits a commodity need (reviews, back-in-stock);
   vet weight and data use first.
 

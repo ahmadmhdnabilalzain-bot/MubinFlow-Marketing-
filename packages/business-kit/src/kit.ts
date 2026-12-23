@@ -17,12 +17,15 @@ import { type Logo, letterheadDocx, profileDocx } from "./docx-out";
 import { docxCheck, pdfCheck, pptxCheck, signatureCheck, vcardCheck }
   from "./file-checks";
 import { type View, viewOf } from "./gate";
-import { type Made, cardQr, cards, letterheads } from "./kit-print";
+import { type Made, cardQr, cardRecs, cards, letterheads } from
+  "./kit-print";
+import type { Rec } from "./print";
 import { profilePages, profilePdf } from "./profile-pdf";
-import { installGuide, signature } from "./signature";
+import { installGuide, sigRecs, signature } from "./signature";
+import type { SurfRec } from "./surface-rec";
 import { KitRefused, type DataSheet, type Lang, parseSheet } from "./types";
 import { vcard } from "./vcard";
-import { cardPage, nfcRecord } from "./card-page";
+import { cardPage, cardRecOf, nfcRecord } from "./card-page";
 import { cardPageCheck } from "./card-check";
 import { readZip, textOf } from "./zip";
 import { mm } from "./page";
@@ -37,7 +40,9 @@ export type Input = { identity: unknown; sheet: unknown;
    *  CSS; "classic" keeps the outline writer. */
   writer?: Writer; forms?: FormRequest[];
   /** A JPEG for the deck's title slide and the profile's cover. */
-  photo?: Buffer };
+  photo?: Buffer;
+  /** A second JPEG, the strip at the foot of the profile page. */
+  detail?: Buffer };
 export type BusinessKit = { files: Made[]; checks: Check[];
   manifest: string; held: string[]; arabic: ArabicLine[] };
 
@@ -139,6 +144,30 @@ async function cardFiles(id: Identity, en: View, ar: View, inp: Input,
     await cards(id, front, back, plan, notes))];
 }
 
+/** The records of every card face of a signed sheet, front then back
+ * for each person (LEDGER 4tb): what the card gates read. */
+export function cardRecords(id: Identity, sheet: DataSheet):
+  { front: Rec; back: Rec }[] {
+  const vs = views(sheet, ["en", "ar"], []);
+  const en = vs.find((v) => v.lang === "en")!;
+  const ar = vs.find((v) => v.lang === "ar")!;
+  return cardRecs(id, en, ar, cardQr(en));
+}
+
+/** The records of the digital card pages and the email signatures of a
+ * signed sheet, one entry per person: English then Arabic (LEDGER 4tb;
+ * the card gates read them). */
+export function surfaceRecords(id: Identity, sheet: DataSheet):
+  { digital: SurfRec[][]; signature: SurfRec[][] } {
+  const vs = views(sheet, ["en", "ar"], []);
+  const en = vs.find((v) => v.lang === "en")!;
+  const ar = vs.find((v) => v.lang === "ar")!;
+  return { digital: en.people.map((_, i) => [cardRecOf(id, en, i),
+    cardRecOf(id, ar, i)]),
+  signature: en.people.map((_, i) => sigRecs(id, en, ar, i,
+    sheet.logoUrl)) };
+}
+
 /** Every file of the kit, by the writer asked for. */
 async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
   inp: Input, held: string[], notes: string[]): Promise<Made[]> {
@@ -157,7 +186,8 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
       undefined : logoFor(id, v.lang), inp.photo));
     if (!useHtml) files.push(await classicProfile(id, v, date));
   }
-  if (useHtml) files.push(...await htmlProfiles(id, vs, held, date, inp.photo),
+  if (useHtml) files.push(...await htmlProfiles(id, vs, held, date,
+    inp.photo, inp.detail),
     ...await htmlLetterheads(id, vs, held, date));
   else files.push(...await letterheads(id, vs, notes));
   if (en) files.push(...contactFiles(id, en, ar, sheet, held));

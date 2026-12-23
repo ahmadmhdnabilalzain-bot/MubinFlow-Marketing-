@@ -14,20 +14,28 @@ import { PRESET_NAMES, type PresetName } from "../src/presets";
 const BRAND = ["#101820", "#ff2d2d", "#2dff5a", "#2d6bff", "#ffee2d"];
 const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
 /** sha256 (16 hex) of the HTML before this unit, with and without a
- * poster and atlas, joined by a NUL (see the report for how). */
+ * poster and atlas, joined by a NUL (see the report for how). The pins
+ * of 17 presets moved in follow-ups 3B: every smoothstep with reversed
+ * edges was rewritten as 1.-smoothstep(e1,e0,x), same picture (mean
+ * pixel difference under 0.0001 of 255), new text. All moved again with the
+ * line by line audit: the snippet stays still once it has gone back to
+ * its still, and lets its WebGL context go; and again when each export
+ * got its own id, so two on one page stay two; and again when a lost
+ * context began to bring the still back; and again when each live
+ * export got its pause button. */
 const HTML_BEFORE: Record<string, string> = {
-  grain: "e8717a4c92d23531", mesh: "fb72ad11fc0fd971",
-  noise: "fcd65f3ba3b4a4ad", orb: "51a967475504d4ea",
-  blob: "a1471208e217bc1d", glass: "0437ffdd63516d72",
-  gallery: "591392c670f37c10", tunnel: "2a54d07127d82d6a",
-  chroma: "5976923214244c8e", film: "3bd3574838c3b28d",
-  tilt: "d41f1de18a4a88c5", beams: "f57ac890860b292a",
-  marquee: "9c877d5d67a273d3", wobble: "d4cb2b86b5928944",
-  carousel: "c32c4a3cae428b81",
+  grain: "8407ea3488f7c059", mesh: "97bbfe1e38641f17",
+  noise: "c3920dfdaead7ef7", orb: "55e46bdbb9938f0b",
+  blob: "f1e9f5eca8e933a8", glass: "e27fd81997ae3898",
+  gallery: "d4be5d5f395ef1a4", tunnel: "26e30c22408ebdb2",
+  chroma: "49aa7fe48be3b4f0", film: "ff4a91279e11d33b",
+  tilt: "de07b3c8416bc871", beams: "404c57ee8ac3c60e",
+  marquee: "1d7457571be3b211", wobble: "1d204085e098d5e7",
+  carousel: "6f63a2280c24286e",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "33747de0002905c4", sculpt: "758e414e253cf203",
-  glow: "becc7ef5e325b893", star: "deb8874aecdce9a3",
+  helix: "f01ae091b2d89365", sculpt: "dbcb3c55f8e65560",
+  glow: "e9202645325900c6", star: "b6c7e626da5915e3",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });

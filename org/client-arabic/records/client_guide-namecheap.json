@@ -1,0 +1,524 @@
+{
+ "version": 1,
+ "subject": "client:guide-namecheap",
+ "textHash": [
+  "a3577087ce9483080c0e09b68001ae0e18503c1ae9a11ec6cf85",
+  "e1e13b637a9e"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-namecheap.title",
+   "ar": "‏Namecheap: توجيه اسم النطاق إلى موقعك الإلكتروني",
+   "en": "Namecheap: point your domain name to your website"
+  },
+  {
+   "id": "client.guide-namecheap.intro",
+   "ar": [
+    "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلًا لدى ",
+    "Namecheap ويستخدم خوادم الأسماء الخاصة بها ",
+    "(«BasicDNS» أو «PremiumDNS» أو «FreeDNS»)."
+   ],
+   "en": [
+    "Use this page when your domain name is registered ",
+    "with Namecheap and uses its own name servers ",
+    "(`BasicDNS`, `PremiumDNS` or `FreeDNS`)."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s1",
+   "ar": "سجّل الدخول إلى حسابك لدى Namecheap.",
+   "en": "Sign in to your Namecheap account."
+  },
+  {
+   "id": "client.guide-namecheap.s2",
+   "ar": [
+    "اختر «Domain List» من القائمة اليسرى، ثم اختر ",
+    "«Manage» بجانب اسم النطاق."
+   ],
+   "en": [
+    "Choose `Domain List` in the left menu, then select ",
+    "`Manage` next to your domain name."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s3",
+   "ar": [
+    "افتح التبويب «Advanced DNS» وابحث عن القسم «Host ",
+    "records»."
+   ],
+   "en": [
+    "Open the `Advanced DNS` tab and find the `Host ",
+    "records` section."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s4",
+   "ar": "احذف أي سجل للمضيف نفسه يتعارض مع السجل الجديد.",
+   "en": [
+    "Remove any record for the same host that conflicts ",
+    "with the new one."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s5",
+   "ar": [
+    "اختر «Add New Record». اختر «A Record» وأدخل `@` في ",
+    "خانة «Host» والعنوان الذي زوّدتك به جهة الاستضافة ",
+    "في خانة «Value»."
+   ],
+   "en": [
+    "Select `Add New Record`. Choose `A Record`, enter ",
+    "`@` as the `Host` and the address from your host as ",
+    "the value."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s6",
+   "ar": [
+    "اختر «Add New Record» مرة أخرى. اختر «CNAME Record» ",
+    "وأدخل `www` في خانة «Host» والاسم الذي زوّدتك به ",
+    "جهة الاستضافة في خانة «Value»."
+   ],
+   "en": [
+    "Select `Add New Record` again. Choose `CNAME ",
+    "Record`, enter `www` as the `Host` and the name ",
+    "your host gave you as the value."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s7",
+   "ar": "اختر أيقونة «Save changes» الخضراء.",
+   "en": "Select the green `Save changes` icon."
+  },
+  {
+   "id": "client.guide-namecheap.s8",
+   "ar": "انتظر؛ تستغرق السجلات الجديدة عادةً نحو 30 دقيقة.",
+   "en": "Wait. New records normally take about 30 minutes."
+  },
+  {
+   "id": "client.guide-namecheap.n1",
+   "ar": [
+    "تنصح Namecheap بعدم إنشاء سجل `CNAME` للاسم الرئيس ",
+    "المجرد لأنه قد يعطّل البريد الإلكتروني. استخدم سجل ",
+    "`A` للاسم الرئيس وسجل `CNAME` للعنوان `www`."
+   ],
+   "en": [
+    "Namecheap advises against a `CNAME` record on the ",
+    "bare domain name, because it can disturb email. Use ",
+    "the `A` record for the bare name and the `CNAME` ",
+    "record for `www`."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.n2",
+   "ar": [
+    "إذا كان اسم نطاقك يستخدم خوادم أسماء أخرى فعدّل ",
+    "السجلات لدى الشركة التي تعود إليها خوادم الأسماء ",
+    "تلك."
+   ],
+   "en": [
+    "If your domain name uses other name servers, edit ",
+    "the records at the company those name servers ",
+    "belong to."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:30:16.227Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "a1bdbfafd6ebfe82f2364dcbb10dcc07156485695ec5d280226f",
+    "34f634785656"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.guide-namecheap.title",
+     "excerpt": "Namecheap:",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏Namecheap:",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.intro",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.s7",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "30b4ea75f351b9ea48092689b83b8b99c561862be82c83c9f2e2",
+    "c1f1457c18bc"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.intro",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.s7",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"خوادم\" is the standard plural of خادم, written ",
+        "correctly. The lexicon simply lacks this technical ",
+        "use."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"أيقونة\" is the accepted standard spelling, in use ",
+        "for decades and approved by the Arabic Language ",
+        "Academy. The lexicon's إيقونة is a variant, not a ",
+        "correction."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": "\"خوادم\" is correctly spelled and used (see F1)."
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"خوادم\" is correctly spelled and used (see F1). ",
+        "This is the second occurrence in the same line."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:28:33.261Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-namecheap.intro",
+       "fault": [
+        "the screen labels of the name-server options are in ",
+        "backticks, not « » as the house rule requires."
+       ],
+       "fix": [
+        "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلًا لدى ",
+        "Namecheap ويستخدم خوادم الأسماء الخاصة بها ",
+        "(«BasicDNS» أو «PremiumDNS» أو «FreeDNS»)."
+       ]
+      },
+      {
+       "line": "client.guide-namecheap.s2",
+       "fault": "the screen labels are in backticks, not « ».",
+       "fix": [
+        "اختر «Domain List» من القائمة اليسرى، ثم اختر ",
+        "«Manage» بجانب اسم النطاق."
+       ]
+      },
+      {
+       "line": "client.guide-namecheap.s3",
+       "fault": [
+        "the tab and section labels are in backticks, not « ",
+        "»."
+       ],
+       "fix": [
+        "افتح التبويب «Advanced DNS» وابحث عن القسم «Host ",
+        "records»."
+       ]
+      },
+      {
+       "line": "client.guide-namecheap.s5",
+       "fault": [
+        "the screen labels are in backticks, not « ». The ",
+        "field name \"Value\" is also translated as «القيمة», ",
+        "which the house rule forbids."
+       ],
+       "fix": [
+        "اختر «Add New Record». اختر «A Record» وأدخل `@` في ",
+        "خانة «Host» والعنوان الذي زوّدتك به جهة الاستضافة ",
+        "في خانة «Value»."
+       ]
+      },
+      {
+       "line": "client.guide-namecheap.s6",
+       "fault": [
+        "the screen labels are in backticks, not « ». The ",
+        "field name \"Value\" is also translated as «القيمة», ",
+        "which the house rule forbids."
+       ],
+       "fix": [
+        "اختر «Add New Record» مرة أخرى. اختر «CNAME Record» ",
+        "وأدخل `www` في خانة «Host» والاسم الذي زوّدتك به ",
+        "جهة الاستضافة في خانة «Value»."
+       ]
+      },
+      {
+       "line": "client.guide-namecheap.s7",
+       "fault": "the button label is in backticks, not « ».",
+       "fix": "اختر أيقونة «Save changes» الخضراء."
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "this is the correct broken plural of خادم and the ",
+        "standard Modern Standard Arabic term in computing ",
+        "(خوادم الأسماء). The lexicon simply lacks the word."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "أيقونة is the established, widely attested spelling ",
+        "in Modern Standard Arabic and in software ",
+        "interfaces. إيقونة is a variant, not a correction."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "this is the correct plural of خادم and standard ",
+        "technical usage. The lexicon simply lacks the word."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "this is the same word as F3 in the same line. It is ",
+        "correct Modern Standard Arabic."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:29:01.236Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "a3577087ce9483080c0e09b68001ae0e18503c1ae9a11ec6cf85",
+    "e1e13b637a9e"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.intro",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.s7",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-namecheap.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«خوادم» is the standard plural of «خادم» (server) ",
+        "in Modern Standard Arabic, and «خوادم الأسماء» is ",
+        "the usual rendering of \"name servers\". The lexicon ",
+        "simply lacks the word."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«أيقونة» is the accepted standard spelling, used by ",
+        "the Arabic language academies. The suggested ",
+        "«إيقونة» is a variant, not a correction."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": "same word and same reasoning as F1."
+      },
+      {
+       "ref": "F4",
+       "because": "duplicate of F3; the word is correct."
+      }
+     ],
+     "at": "2026-12-20T20:29:51.747Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«خوادم» is the standard plural of «خادم» (server) ",
+        "in Modern Standard Arabic technical usage, and ",
+        "«خوادم الأسماء» is the established term for name ",
+        "servers. The lexicon is simply missing the word."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«أيقونة» with hamza on alif is the common, accepted ",
+        "spelling of icon in modern Arabic. «إيقونة» is a ",
+        "variant spelling, not a correction, so this is a ",
+        "preference."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«خوادم» is the standard plural of «خادم», the same ",
+        "word as F1."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«خوادم» is the standard plural of «خادم», the same ",
+        "word as F1; this is a repeat flag on the same line."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:30:16.227Z"
+    }
+   ]
+  }
+ ]
+}

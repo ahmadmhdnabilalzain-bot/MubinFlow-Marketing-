@@ -7,6 +7,8 @@ import {
 } from './make-rules.mjs';
 import { makeTodo, sharedOf } from './make-text.mjs';
 import { producedFaults } from './make-facts.mjs';
+import { carriedFaults } from './read-carry.mjs';
+import { readAmbitionFaults } from './ambition-gate.mjs';
 import { signedBriefVersion } from './read-brief.mjs';
 import {
   MAX_RUNS, dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
@@ -30,7 +32,8 @@ function readRun(w, base, deps, fix, last, asked) {
  * council's S1..S5) or the content (the record, the agent's tools). */
 function readFaults(w, base, text) {
   const t = text.trim();
-  return { content: producedFaults(w.m, base.order, t),
+  return { content: [...producedFaults(w.m, base.order, t),
+    ...carriedFaults(base.order, t), ...readAmbitionFaults(t)],
     shape: readShapeProblems(t, w.m.marketingStatementsOfRead(t)) };
 }
 
@@ -47,7 +50,7 @@ async function writeRead(w, fileName, base, deps, back) {
   if (bad.content.length + bad.shape.length > 0) {
     const first = r;
     r = await readRun(w, base, deps, [...bad.content, ...bad.shape],
-      r.text.trim().slice(0, 6000), back?.words);
+      r.text.trim(), back?.words);
     if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
     r.costUsd = (r.costUsd ?? 0) + (first.costUsd ?? 0);
     bad = readFaults(w, base, r.text);
@@ -89,7 +92,7 @@ async function reviewRead(w, order, got, base, deps) {
     extra: makeTodo('read-review') }), deps);
   if (!r.ok) return refuse([`make-run-failed: ${READ_SIGNER}: ${r.why}`]);
   if (verdictOf(r.text) === 'approved') return { signed: r };
-  return { words: r.text.trim().slice(0, 600), run: r };
+  return { words: r.text.trim(), run: r };
 }
 
 /** Writer and reviewer in turn: a read the account manager returns is
@@ -107,7 +110,7 @@ async function readSigned(w, fileName, order, base, deps) {
     spent.push(got.run, review.signed ?? review.run);
     if (review.signed) return { got, review: review.signed,
       costUsd: sum(spent) };
-    back = { words: review.words, last: got.text.slice(0, 6000) };
+    back = { words: review.words, last: got.text };
   }
   return refuse([`make-read-returned: ${READ_SIGNER} did not sign the `
     + `read after ${MAX_RUNS / 2} versions: ${back.words}`]);
@@ -124,6 +127,7 @@ export async function makeRead(w, fileName, order, base, deps) {
   fs.renameSync(got.draft, target);
   order.businessRead = { file: rel(target), version: 1,
     briefVersion: signedBriefVersion(order),
+    amendmentsSeen: (order.amendments ?? []).length,
     writtenBy: READ_WRITER, signedBy: READ_SIGNER, costUsd };
   await logEvent(w, { kind: 'agent', id: READ_SIGNER }, 'sign-off',
     'business-read', 'business-read-v1', `${READ_SIGNER} signed the `
@@ -131,5 +135,25 @@ export async function makeRead(w, fileName, order, base, deps) {
   deps.write(fileName, order);
   console.log(`RECORDED business-read by ${READ_WRITER}, signed by `
     + `${READ_SIGNER} (USD ${costUsd.toFixed(4)})`);
+  await askOpenFields(fileName, base, deps);
+}
+
+/** The read's open fields that wait on the client become client
+ * questions at once (never fatal: the read stands either way). A
+ * scripted session (a trial) makes no live translation call. */
+async function askOpenFields(fileName, base, deps) {
+  if (!deps.ask && !deps.translate && deps.session) return;
+  try {
+    const m = await import('./client-flow-commands.mjs');
+    const ask = deps.ask ?? m.liveAsk(base.job);
+    const r = await m.questionsFromOrderRead(fileName, { read: deps.read,
+      write: deps.write, translate: deps.translate ?? m.translatorOf(ask) });
+    console.log(r.problems ? `NOTE client questions not queued: ${
+      r.problems.join('; ')}` : `QUESTIONS ${r.filed.length} open field(s) `
+      + 'of the read queued for the client');
+  } catch (e) {
+    console.log(`NOTE client questions not queued: ${
+      String(e.message)}`);
+  }
 }
 

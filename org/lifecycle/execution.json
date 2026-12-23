@@ -55,7 +55,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "trend-watch": {
       "needs": [{ "artifact": "research-dossier", "status": "signed-off" }],
@@ -81,7 +81,7 @@
       "cadence": "quarterly",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "engagement-log": {
       "needs": [{ "artifact": "community-rules", "status": "signed-off" }],
@@ -130,10 +130,11 @@
         { "artifact": "keyword-map", "status": "signed-off" },
         { "artifact": "usage-report", "status": "signed-off" }
       ],
-      "cadence": "monthly",
+      "cadence": "once",
       "clientApproval": "none",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "agent",
+      "releaseSeat": "performance-lead"
     },
     "paid-media-plan": {
       "needs": [
@@ -158,7 +159,7 @@
       "cadence": "quarterly",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "campaign-build": {
       "needs": [
@@ -190,7 +191,8 @@
       "perCampaignStart": true,
       "clientApproval": "none",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "agent",
+      "releaseSeat": "performance-lead"
     },
     "cro-audit": {
       "needs": [
@@ -248,7 +250,7 @@
       "perCampaignStart": true,
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "landing-page-build": {
       "needs": [
@@ -276,7 +278,7 @@
       "cadence": "per-campaign",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "qa-report": {
       "needs": [
@@ -308,7 +310,7 @@
       "cadence": "quarterly",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "email-campaign": {
       "needs": [
@@ -344,7 +346,7 @@
       "clientApproval": "unless-standing",
       "waivedBy": ["approved-message-flow"],
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     }
   }
 }

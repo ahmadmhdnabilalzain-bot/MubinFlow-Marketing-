@@ -1,0 +1,118 @@
+{
+ "version": 1,
+ "subject": "client:live",
+ "textHash": [
+  "89730b356350c7e7637f76431fb0223561b069e0483f1b908eea",
+  "fcb90c24e599"
+ ],
+ "lines": [
+  {
+   "id": "client.live.live",
+   "ar": "موقعك الإلكتروني متاح الآن على {domain}.",
+   "en": "Your website is live at {domain}."
+  },
+  {
+   "id": "client.live.waiting",
+   "ar": [
+    "ما زلنا ننتظر أن يرتبط {domain} بموقعك. نواصل الفحص ",
+    "وسنخبرك فور أن يصبح الموقع متاحًا."
+   ],
+   "en": [
+    "We are still waiting for {domain} to point at your ",
+    "site. We keep checking and will tell you when it is ",
+    "live."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:26:22.430Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "538846234618bd2a367018cf6fa282aa2d7f1262a56fc1f26956",
+    "a501eade20d9"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.live.waiting",
+       "fault": [
+        "the nearest masculine noun is {domain}, but the ",
+        "thing that goes live is the site (الموقع)."
+       ],
+       "fix": [
+        "ما زلنا ننتظر أن يرتبط {domain} بموقعك. نواصل الفحص ",
+        "وسنخبرك فور أن يصبح الموقع متاحًا."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-20T20:25:29.618Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "89730b356350c7e7637f76431fb0223561b069e0483f1b908eea",
+    "fcb90c24e599"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:26:04.507Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:26:22.430Z"
+    }
+   ]
+  }
+ ]
+}

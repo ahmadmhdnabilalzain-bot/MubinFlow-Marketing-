@@ -1,0 +1,17 @@
+ok   sending off: the form refuses 503
+ok   sending off: nothing sent
+ok   no limiter: the form refuses 503
+ok   delivered 200 {"ok":true,"notice":"Thank you. We have your message.","receipt":{"formId":"contact","
+ok   to the address from the setting inbox@demo.example
+ok   no held copy once delivered
+ok   go-live test: not ready before the hourly run
+ok   go-live test: ready after it {"handler":"mf-form-server","ready":true}
+ok   the fourth send from one connection is refused 200,200,429,429
+ok   another connection is not
+ok   the held copy is encrypted
+ok   its key is outside the database
+ok   provider down: taken and held [{"id":"form-inbox-contact-proof-inbox-9","at":1797944880130,"tries":1,"note":"8vOCyl6kVAczDBKH.nz7E45CB6PWsIYBwx19lUo37bPZcc19QA7NULcez/rgGrRsvCNrGb2Gva5qI1rvqiEkJIiAaXmU3vvYGJu6Te21b+ZZuZFf0dQNB99m5gx9A6JMegxNbjJUoXt0vmCkzfJUqB8fJiog/3OwmXXINxptBqsZYSCJIgUSH3SNVufb33oc5WwkOtUKXmOafqSd8B22zCAK1SX5FfcFGv38sZ6rwtq9V3nB0SUuNrWE3Oprc7CpOv7vaNCgofPuh7TUFqXmd2iyq6ZJPHPAZPWZT7VEUD8LazdCLz9Z/zoJZqtlPwoa7zILtKU7VsVnwx4qoMM08Amds0z0ncN7NOrvomRzcd+KIc5QEZjw1Hrk5FsNRinCYbckN0xLbLhRF4PkOdLyREsmVOJt2FmtXWFly8XwsvyVkiI4GW80GQu3eiCp7l4tiOHqtUp4jhlBnuk4br8a0Tc0rKYk7jSurU8l/tWQwo6EU+sAfKaQ2/yxQYci1HD3Ve4PHRBoe38eL8SJuv+B6BY/YGDSJIlIqf4LH/D+J3RYZxQ+izNJP/1M6XUycgFwmLv1RPbEEVgfpk2AjWZGNb0zvXFhpZjxqGzGNFfckYq3WtvbxhjTyYGN9WtIlXtV1ROY2g7hYw28aBX5mc3B+UL/+3JzYZmeW4sdqSHpvq5VhWuaBfSOEnNlM+4qXE6Ib844u60al19R6mmEsfE0DmCPRxGcNXE+PbOcKSnXcx0U=","warned":0}]
+ok   the scheduled run delivers it and deletes the copy 1 []
+ok   the key is gone with it
+ok   the mail carries the message New enquiry from your website form contact
+all passed

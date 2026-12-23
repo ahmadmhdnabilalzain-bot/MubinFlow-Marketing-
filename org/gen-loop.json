@@ -1,0 +1,354 @@
+{
+ "note": [
+  "The generation loop (LEDGER 4ty): every generation, of any kind,",
+  "runs five steps in tools/lib/gen-loop.mjs `generate(job)`: pool,",
+  "draft on Sonnet, review on Opus, adjust on Sonnet, final.",
+  "'reviewHold.held' is the one switch of 4ts: while true, step 3 is",
+  "held and nothing becomes final. The lead flips it, and only on the",
+  "owner's word. 'routes' lists every file that makes a generation",
+  "call; a scan test fails on one that is not listed."
+ ],
+ "version": 1,
+ "models": {
+  "draft": "claude-sonnet-5-6",
+  "review": "claude-opus-5-6"
+ },
+ "reviewHold": {
+  "held": true,
+  "rule": "4ts",
+  "flippedBy": "the lead, on the owner's word",
+  "since": "2026-12-20",
+  "lifts": [
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "client-brief",
+    "version": 9,
+    "agent": "account-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4ym",
+    "words": "Okay, fine, but what's the point if the account manager"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-concept",
+    "version": 31,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-concept",
+    "version": 32,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-concept",
+    "version": 33,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-concept",
+    "version": 34,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-brief",
+    "version": 4,
+    "agent": "operations-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-brief",
+    "version": 1,
+    "agent": "operations-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-brief",
+    "version": 2,
+    "agent": "operations-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-brief",
+    "version": 3,
+    "agent": "operations-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "measurement-plan",
+    "version": 1,
+    "agent": "account-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "measurement-plan",
+    "version": 2,
+    "agent": "account-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "arabic-brand-sheet",
+    "version": 1,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "arabic-brand-sheet",
+    "version": 2,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-copy",
+    "version": 1,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-copy",
+    "version": 2,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-copy",
+    "version": 3,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-copy",
+    "version": 4,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifacts": [
+     "website-visuals",
+     "website-design",
+     "website-motion",
+     "website-build"
+    ],
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-social-1",
+    "pieces": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ],
+    "lifted_by": "owner",
+    "date": "2026-12-22",
+    "ledger": "4yv",
+    "words": "Yes to both"
+   }
+  ]
+ },
+ "kinds": [
+  "text",
+  "picture",
+  "film",
+  "voice",
+  "sound",
+  "3d",
+  "website",
+  "logo",
+  "social",
+  "seo",
+  "campaign"
+ ],
+ "mediaKinds": [
+  "picture",
+  "film",
+  "voice",
+  "sound",
+  "3d"
+ ],
+ "testStubPool": {
+  "support": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "logo": [
+   {
+    "id": "bans",
+    "files": [
+     "docs/standards/logo-bans.md"
+    ]
+   }
+  ],
+  "website": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "social": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "seo": [
+   {
+    "id": "bans",
+    "files": [
+     "docs/standards/seo-geo-bans.md"
+    ]
+   }
+  ],
+  "campaign": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "media": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "default": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ]
+ },
+ "workServices": {
+  "reply": "website",
+  "logo-making": "logo-and-identity",
+  "logo-brief": "logo-and-identity",
+  "picture-making": "social-content",
+  "social-post": "social-content",
+  "website-copy": "website",
+  "caption": "social-content"
+ },
+ "stubNote": [
+  "Stand-in for W-POOL's segments (LEDGER 4tt-4tx); retired",
+  "when tools/lib/knowledge-pool.mjs lands."
+ ],
+ "sessionPassThrough": [
+  "^review-decision",
+  "^council-record",
+  "^qa-report",
+  "^assessment-",
+  "^disclosure-record",
+  "^request-routing",
+  "log$",
+  "^usage-report",
+  "judg",
+  "score",
+  "rank",
+  "floor",
+  "pair",
+  "verdict",
+  "picture-fit",
+  "read-back",
+  "approval",
+  "gate",
+  "review"
+ ],
+ "sessionPassThroughNote": [
+  "Joined with | into one pattern, tested on the step."
+ ],
+ "sessionReadTools": [
+  "^(read|glob|grep|knowledge_search)$",
+  "_(read|list|get|search|survey|look|speed|check|capture|math)$"
+ ],
+ "sessionReadToolsNote": [
+  "Tools that only read go to the host while a run is",
+  "recorded; every other tool is held until the final."
+ ],
+ "sessionPassThroughKinds": [
+  "sign-off"
+ ]
+}

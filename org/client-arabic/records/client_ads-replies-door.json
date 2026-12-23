@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "subject": "client:ads-replies-door",
+ "textHash": [
+  "498c6fcd91f281f0df34a9f723bda3faf220ef3fac7b35a65d23",
+  "68c6dc57c22a"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-replies-door.heldOne",
+   "ar": [
+    "هناك رسالة على إعلاناتكم تحتاج إلى ردكم الشخصي. لم ",
+    "نرد عليها. يرجى قراءتها والرد بكلماتكم."
+   ],
+   "en": [
+    "A message on your ads needs your own answer. We did ",
+    "not reply to it. Please read it and answer in your ",
+    "own words."
+   ]
+  },
+  {
+   "id": "client.ads-replies-door.heldMany",
+   "ar": [
+    "هناك رسائل على إعلاناتكم تحتاج إلى ردكم الشخصي، ",
+    "وعددها {n}. لم نرد عليها. يرجى قراءتها والرد ",
+    "بكلماتكم."
+   ],
+   "en": [
+    "{n} messages on your ads need your own answer. We ",
+    "did not reply to them. Please read them and answer ",
+    "in your own words."
+   ]
+  },
+  {
+   "id": "client.ads-replies-door.address",
+   "ar": "عنواننا: {address}",
+   "en": "Our address: {address}"
+  },
+  {
+   "id": "client.ads-replies-door.hours",
+   "ar": "ساعات عملنا: {hours}",
+   "en": "Our hours: {hours}"
+  }
+ ],
+ "date": "2026-12-21T02:55:33.511Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "4957fab319f1d9e90d8260e74a38aaa3a37d088a6099178e6fe1",
+    "bf82c69ad151"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:54:59.621Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.ads-replies-door.heldMany",
+       "fault": [
+        "The counted noun does not agree with every value of ",
+        "{n}. \"{n} رسائل\" is correct only for 3 to 10. For 2 ",
+        "it should be \"رسالتان\", and for 11 and above it ",
+        "should be the singular \"رسالة\". Readers will notice ",
+        "lines such as \"15 رسائل\" or \"2 رسائل\"."
+       ],
+       "fix": [
+        "هناك رسائل على إعلاناتكم تحتاج إلى ردكم الشخصي، ",
+        "وعددها {n}. لم نرد عليها. يرجى قراءتها والرد ",
+        "بكلماتكم."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-21T02:55:10.789Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "498c6fcd91f281f0df34a9f723bda3faf220ef3fac7b35a65d23",
+    "68c6dc57c22a"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:55:27.564Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:55:33.511Z"
+    }
+   ]
+  }
+ ]
+}

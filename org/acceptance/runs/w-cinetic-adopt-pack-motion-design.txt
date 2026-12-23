@@ -1,0 +1,25 @@
+filed: 2026-12-21
+cmd: node tools/validate-pack.mjs skills/motion-design
+PASS frontmatter
+PASS files
+PASS length
+PASS router
+PASS links
+PASS structure
+PASS sources
+PASS citations
+PASS placeholders
+PASS evals
+PASS frame
+PASS words
+PASS examples
+Summary
+  files: 83
+  lines: 16543
+  sources: 156 (P 125, S 17, X 14)
+  [judgment] tags: 416
+  [unverified] tags: 20
+  deferred links: 0
+  examples that are not artifacts: 0
+RESULT: PASS
+exit: 0

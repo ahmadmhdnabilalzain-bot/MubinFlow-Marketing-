@@ -19,6 +19,7 @@ import { marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
+import { boundedText } from "./marketing-bounds";
 
 const EventName = z.string().regex(/^[a-z][a-z0-9_]*$/);
 
@@ -26,7 +27,7 @@ const BaselineFigure = z.strictObject({
   figure: text(1, 160),
   source: text(1, 160),
   window: z.strictObject({ from: IsoDate, to: IsoDate }),
-  value: MarketingMeasure,
+  value: marketingKnown(MarketingMeasure),
 });
 
 const Fault = z.strictObject({
@@ -102,7 +103,7 @@ const UtmRules = marketingSection({
 
 const Source = z.strictObject({
   source: text(1, 120),
-  accountId: marketingKnown(text(1, 120)),
+  accountId: marketingKnown(boundedText(1, 120, "id")),
   route: z.enum(["export", "api"]),
   method: text(1, 80),
   refresh: text(1, 60),
@@ -150,7 +151,7 @@ const BuildTask = z.strictObject({
 /** The body of the measurement plan, one key per template section. */
 export const MarketingMeasurementPlanBody = z.strictObject({
   baselineAudit: BaselineAudit,
-  decisions: marketingTable(Decision, { min: 3, max: 5 }),
+  decisions: marketingTable(Decision, { min: 1 }),
   kpiMap: marketingTable(Kpi, { min: 1 }),
   growthTargets: GrowthTargets,
   events: Events,

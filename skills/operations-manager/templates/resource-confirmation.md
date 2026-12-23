@@ -32,7 +32,7 @@ decision other than "hold".
 ## Hours
 Scope summary (one paragraph). Table: role, hours per week in month 1,
 month 2, month 3. Overrun ratio used and where it came from. Cost to
-serve in AED per month for months 1 and 3, the retainer in AED, and the
+serve in AED per month for months 1 and 3, the package in AED, and the
 margin (%) each month. Internal only.
 
 ## Tools

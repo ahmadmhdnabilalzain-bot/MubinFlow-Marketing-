@@ -11,8 +11,8 @@ shoot or a real-world service.
 ## Three sources
 Each piece takes exactly one; settle it before the brief is signed.
 1. **The client's own** photos and videos, if they pass the check.
-2. **AI-made from the client's material**: the website, the menu, the
-   existing photos, the logo. Use when nothing real is needed, or
+2. **Made by smart tools from the client's material**: the website, the
+   menu, the existing photos, the logo. Use when nothing real is needed, or
    the client's own is thin.
 3. **A shoot**: when the piece needs the real venue, real people or
    the real product, and the client has none that passes.
@@ -64,7 +64,7 @@ added at their own price."
 - One source for every piece.
 - Assuming AI-made content when the client's material is thin.
 - Using a photo the client has no right to.
-- Promising the free revision covers a reshoot: it never does.
+- Promising the two revision rounds cover a reshoot: it never does.
 
 ## Choosing
 

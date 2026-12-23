@@ -6,13 +6,17 @@ import {
   MARKETING_LIFECYCLE, MarketingAgentRun, MarketingTask,
 } from "@payroll/contract";
 import { withUsage } from "../../../tools/lib/usage.mjs";
+import { documentActions, judging } from "../../../tools/lib/actions.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
   type MarketingClock, type MarketingRunner,
 } from "@payroll/marketing/marketing";
-import { Budget } from "./budget";
+import { lifecycleOf } from "../../../tools/lib/gen-loop-lifecycle.mjs";
+import { Budget, costFlag } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
+import { scopeFor } from "../../../tools/lib/knowledge-meta.mjs";
+import { resolve } from "../../../tools/lib/pool-packs.mjs";
 import { packsInScope } from "./pack-scope";
 import { PackAccess } from "./packs";
 import { stepPreload, type ArtifactInfo } from "./preload";
@@ -51,6 +55,21 @@ export type RunnerConfig = {
    * (LEDGER 4on). Unset or empty, a run is refused: no fallback. */
   services?: readonly string[]
     | ((t: MarketingTask) => Promise<readonly string[]>);
+  /** The services whose pool the call carries (LEDGER 4tz), when they
+   * are not the job's: a council sitting, which may open every pack,
+   * carries the rules once and the pool of the service in question
+   * only. Unset, the job's services. `[]` is refused by the door. */
+  doorServices?: readonly string[];
+  /** The generation loop's config (a test's own); else org/gen-loop.json. */
+  loop?: unknown;
+  /** The order's job number and run folder of this step, by which an
+   * owner's one-step lift of the hold is matched (4ym). Unset, held. */
+  liftStep?: { jobNumber: string; runsDir: string };
+  /** Text put before the first message of every run (the pool segments
+   * of the job, LEDGER 4ty, 4tz): not in the cached system prefix. */
+  preamble?: string;
+  /** Told the loop record of each run (LEDGER 4ty). */
+  onLoop?: (record: unknown) => void;
 };
 
 const sharedBlock = (text?: string): string => text
@@ -62,7 +81,6 @@ const EPOCH = "1970-01-01T00:00:00.000Z";
 function overLimit(e: SessionEnd, l: RunLimits, secs: number):
   string | undefined {
   if (e.turns > l.maxTurns) return `more than ${l.maxTurns} turns`;
-  if (e.costMicros > l.maxCostMicros) return "past the cost limit";
   if (secs > l.maxSeconds) return `past ${l.maxSeconds} seconds`;
   return undefined;
 }
@@ -90,7 +108,6 @@ function why(e: SessionEnd, l: RunLimits, secs: number, ok: boolean,
   const over = overLimit(e, l, secs);
   if (over) return `limit: ${over}`;
   if (e.reason === "max-turns") return `limit: ${l.maxTurns} turns`;
-  if (e.reason === "max-cost") return "limit: cost";
   if (e.reason === "aborted") return `limit: ${l.maxSeconds} seconds`;
   if (e.reason === "error") return `model session: ${e.error ?? "failed"}`;
   return ok ? undefined : "the run did not finish";
@@ -122,37 +139,95 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
         return marketingRefuse("unavailable", "the agent's file cannot "
           + "be read");
       }
+      let services: readonly string[] = [];
       try {
-        const services = typeof cfg.services === "function"
+        services = typeof cfg.services === "function"
           ? await cfg.services(t) : cfg.services ?? [];
         agent = { ...agent, packs: packsInScope(cfg.root, agent.id,
           agent.packs, services) };
       } catch (e) {
-        return marketingRefuse("unavailable", "the job's services do not "
+        // a service the job names but the map does not know is a failed
+        // run with its reason, not a unit retried every minute for ever
+        // (LEDGER 4tz); a job that names none waits, as it always did
+        return marketingRefuse(services.length ? "pool-refused"
+          : "unavailable", "the job's services do not "
           + `give the agent its packs: ${e instanceof Error ? e.message
             : "failed"}`);
       }
-      return marketingOk({ run: await one(cfg, stamp, agent, t, tools) });
+      // the lifecycle form of the loop (LEDGER 4ty): the pool segments
+      // join the shared block, a maker runs on Sonnet, a signer on Opus,
+      // and while the owner's hold (4ua) stands no sign-off runs
+      let lc: ReturnType<typeof lifecycleOf>;
+      try {
+        lc = lifecycleOf({ kind: t.step, artifact: t.artifact,
+          agent: t.agent, version: t.version,
+          jobNumber: cfg.liftStep?.jobNumber ?? t.jobNumber ?? t.id,
+          runsDir: cfg.liftStep?.runsDir },
+        { loop: cfg.loop }, [...services]);
+      } catch (e) {
+        // not "unavailable": the unit would be retried every minute for
+        // ever; a refused pool is a failed run, with its reason (4tz)
+        return marketingRefuse("pool-refused", e instanceof Error
+          ? e.message : "the pool refused the job");
+      }
+      if (lc.held) {
+        return marketingRefuse("unavailable", "review held (4ua): the "
+          + "document waits for its review, nothing is signed off");
+      }
+      agent = { ...agent, model: lc.modelFor(agent.model) };
+      const run = await one({ ...cfg, preamble: lc.block }, stamp, agent, t,
+        tools, services);
+      cfg.onLoop?.(lc.record({ ok: run.state === "done",
+        model: run.model }));
+      return marketingOk({ run });
     },
   };
   return marketingGuard(port, "unavailable");
 }
 
+// One rerank score cache a job: its maker and its reviewers share it.
+const ORDER_CACHES = new Map<string, Map<string, number>>();
+function orderCache(job: string): Map<string, number> {
+  if (!ORDER_CACHES.has(job) && ORDER_CACHES.size >= 50) {
+    ORDER_CACHES.delete(ORDER_CACHES.keys().next().value as string);
+  }
+  const c = ORDER_CACHES.get(job) ?? new Map<string, number>();
+  ORDER_CACHES.set(job, c);
+  return c;
+}
+
+/** The search filter a task gives: its job's pool services, the
+ * segments of its step kind, and the channel and asset kind its
+ * artifact names. */
+function scopeOf(services: readonly string[], t: MarketingTask) {
+  return scopeFor({ services: resolve([...services]),
+    artifact: t.artifact, step: t.step });
+}
+
 async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   agent: AgentFile, t: MarketingTask,
-  host: Parameters<MarketingRunner["run"]>[1]["tools"]):
-  Promise<MarketingAgentRun> {
+  host: Parameters<MarketingRunner["run"]>[1]["tools"],
+  services: readonly string[] = []): Promise<MarketingAgentRun> {
   const startedAt = await stamp();
   const t0 = Date.now();
   let chain: Promise<unknown> = Promise.resolve();
+  let lost = false;
   const record = (e: RunEvent) => {
-    chain = chain.then(() => cfg.sink.event(scrub(e))).catch(() => {});
+    chain = chain.then(() => cfg.sink.event(scrub(e))).catch(() => {
+      lost = true;
+    });
   };
   const packs = new PackAccess(agent.packs, agent.body);
-  const know = new Knowledge(cfg.root, agent.packs, agent.body);
+  const know = new Knowledge(cfg.root, agent.packs, agent.body,
+    orderCache(t.jobNumber ?? t.id));
+  know.setScope(scopeOf(services, t));
+  know.setStepContext({ artifact: t.artifact,
+    name: artifactInfo(cfg.root, t.artifact)?.name ?? "", step: t.step,
+    sector: t.sector ?? "" });
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
-  const first = buildFirstMessage(cfg.root, t, stepPreload(know, t,
-    artifactInfo(cfg.root, t.artifact)));
+  const first = `${cfg.preamble ? `${cfg.preamble}\n\n` : ""}${
+    buildFirstMessage(cfg.root, t, stepPreload(know, t,
+      artifactInfo(cfg.root, t.artifact)))}`;
   const only = toolNamesFor(cfg.root, agent.id, t);
   const tools = sessionTools(agent, only);
   const native = nativeTools(agent);
@@ -170,27 +245,28 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   }, cfg.limits.maxSeconds * 1000);
   const inner = makeDispatch({ agent, packs, knowledge: know, host, record,
     only, now: () => new Date().toISOString() });
-  // between turns: what the next turn would cost is checked before the
-  // model is asked again
+  // between turns: what the next turn carries is noted; no money cap
+  // stops a Claude run (LEDGER 4ui)
   const dispatch: typeof inner = async (name, input) => {
     const reply = await inner(name, input);
     budget.carry(reply.text.length);
-    if (!stop && budget.wouldPass()) { stop = budget.why(); ctl.abort(); }
     return reply;
   };
   let end: SessionEnd;
   try {
-    if (budget.wouldPass()) {
-      stop = budget.why();
-      throw new Error(stop);
-    }
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
-      role: t.agent, root: cfg.jobsRoot }, () => session.run({
+      role: t.agent, root: cfg.jobsRoot,
+      services: [...(cfg.doorServices ?? services)],
+      kind: t.step,
+      // a document step opens what its artifact opens (4zn)
+      actions: documentActions(t.artifact, {
+        judge: judging({ stepKind: t.step, step: t.step }) }),
+    }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
       ...(marketingBatchable(t.artifact, tools.length, native.length)
-        ? { batch: true as const } : {}),
+        ? { batch: true as const, runKey: t.id } : {}),
       emit: (e) => {
         if (e.kind === "message") {
           record({ kind: "message", at: new Date().toISOString(),
@@ -212,7 +288,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
           if (e.turns > cfg.limits.maxTurns) {
             stop ??= `limit: ${cfg.limits.maxTurns} turns`;
             ctl.abort();
-          } else if (e.costMicros > cfg.limits.maxCostMicros) ctl.abort();
+          }
         }
       } }));
   } catch (e) {
@@ -226,17 +302,28 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     budget.spentMicros()), usage: end.usage };
   const reason = why(end, cfg.limits, secs, end.reason === "finished", stop);
   const endedAt = await stamp();
+  const flag = costFlag(budget.expectedMicros(), end.costMicros, end.turns,
+    end.usage, end.cacheWriteTokens ?? 0);
   record({ kind: "end", at: endedAt, state: reason ? "failed" : "done",
+    ...(Number.isFinite(budget.expectedMicros())
+      ? { expectedCostMicros: budget.expectedMicros() } : {}),
+    ...(flag ? { costFlag: flag } : {}),
     reason: reason ?? "finished", turns: end.turns, usage: end.usage,
     costMicros: end.costMicros, cacheReadTokens: end.usage.cachedTokens,
     cacheWriteTokens: end.cacheWriteTokens ?? 0,
     ...(end.batch ? { batch: true as const } : {}),
     packFilesRead: packs.filesRead(), knowledgeHits: know.filesHit(),
+    knowledgeSections: know.sectionsHit(),
+    ...(know.rerank ? { knowledgeRerank: know.rerank } : {}),
+    ...(know.dense ? { knowledgeDense: know.dense } : {}),
     seconds: secs });
   await chain;
+  if (!lost) await end.recorded?.().catch(() => {});
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,
     task: t.id, agent: t.agent, model: agent.model.slice(0, 80),
-    state: reason ? "failed" : "done", usage: end.usage,
+    state: reason ? "failed" : "done", usage: { inputTokens:
+      end.usage.inputTokens, outputTokens: end.usage.outputTokens,
+      cachedTokens: end.usage.cachedTokens },
     actualCost: end.costMicros, startedAt, endedAt,
     ...(reason ? { errorData: scrubText(reason).replace(/[^\x20-\x7e]/g,
       "?").slice(0, 400) } : {}) });

@@ -1,0 +1,144 @@
+W-WIRE-ADS: live proof of the wired ads service (same day, 2026-12-20)
+Recorded doors only (4uo): no ad account, no spend, nobody contacted.
+Run: WALK_OUT=<file> npx vitest run -c vitest.journeys.config.ts \
+  tests/journeys/ads-launch.test.ts tests/journeys/social-campaigns.test.ts \
+  tests/journeys/order-steps.test.ts
+Test Files  3 passed (3)
+Tests  31 passed | 2 skipped (33)
+(ads-launch: English and Arabic walks; social-campaigns and order-steps
+ take one full ads order through the order step on the production door.)
+
+THE WALK AS IT NOW READS (ads-launch, Arabic run's file)
+-----
+[en] sign-up: client demo-bakery-ea4f42 chose paid-social, order
+demo-bakery-ea4f42-2026-12-20-31d
+[en] form: refused outside the UAE and a nil budget; kept 3 platforms, AED
+4500 a month to the platforms, dubai,sharjah
+[en] brief-chat: 7 turns, ready true
+[en] paid: Your payment is received. We are setting up your ads service now
+and will ask you to link your own ad accounts.
+[en] unit:
+{"state":"done","result":{"started":"demo-bakery-ea4f42-2026-12-20-31d"}}
+[en] link: To start, link your own ad accounts with one tap each:
+https://connect.example.test/meta, https://connect.example.test/tiktok,
+https://connect.example.test/google. We never ask for a password.
+[en] preview: Your ads plan is ready to see. Budget: AED 4500 in all, from
+2026-12-22: Meta up to AED 50 a day for 30 days (AED 1500); TikTok up to AED
+50 a day for 30 days (AED 1500); Google up to AED 50 a day for 30 days (AED
+1500). Your ads: Meta: “Fresh and made for you. Order today” | Meta:
+“Guaranteed best bread in Dubai” | TikTok: “Fresh and made for you.
+Order today” | Google: “Fresh and made for you. Order today”. Sign in
+and open the link to approve an ad or tell us what to change. It is your own
+budget, paid to the platforms; nothing is spent until you approve it.
+[en] preflight: Before any money is spent, automated readers looked at your
+ads. Within each platform the ads are shown best first. An ad that makes a
+claim we would not run, such as a promise of results, is shown last; we
+suggest asking us to change it. This is advice, not a promise of results: the
+readers are automated, and only your own figures will show what works. You
+decide which ads to approve.
+[en] revision: We are changing this ad as you asked (change 1 of 2).
+[en] money-asked: Your campaigns are built and paused. To start them, sign in
+and approve AED 4500 in all, up to AED 50 a day at most per platform. It is
+your own budget, paid to the platforms. Nothing is spent until you approve.
+[en] launched: Your campaigns have started within the AED 4500 you approved.
+They pause by themselves at that amount.
+[en] figures: 72 hours: 1 new client message(s); day 8: 0 more; day 10: 1
+more (WLA-03)
+[en] report: Your first month of ads is complete (2026-12-22 to 2027-01-20).
+Spent AED 1,050 of the AED 4,500 you approved. This month beside the 30 days
+before we started: Facebook and Instagram: 2,900 people reached (before 800;
+up 263%), 118 clicks (before 30; up 292%), 7 results (before 3; up 130%).
+TikTok: 2,900 people reached (before 800; up 263%), 118 clicks (before 30; up
+292%), 7 results (before 3; up 130%). Google: 2,900 people reached (before
+800; up 263%), 118 clicks (before 30; up 292%), 7 results (before 3; up
+130%). These are the figures each platform reports.
+[en] period: report 2026-12-22 to 2027-01-20; the plan began 2026-12-22 for
+30 days (WLA-04)
+[en] renewal: order demo-bakery-ea4f42-2027-02-04-28d; form carried over: yes
+(WLA-05)
+[en] renewal-link: To start, link your own ad accounts with one tap each:
+https://connect.example.test/meta, https://connect.example.test/tiktok,
+https://connect.example.test/google. We never ask for a password.
+[ar] sign-up: client demo-bakery-ba63a9 chose paid-social, order
+demo-bakery-ba63a9-2026-12-20-31d
+[ar] form: refused outside the UAE and a nil budget; kept 3 platforms, AED
+4500 a month to the platforms, dubai,sharjah
+[ar] brief-chat: 7 turns, ready true
+[ar] paid: وصلنا دفعكم. نجهّز الآن خدمة
+إعلاناتكم وسنطلب منكم ربط حساباتكم
+الإعلانية الخاصة.
+[ar] unit:
+{"state":"done","result":{"started":"demo-bakery-ba63a9-2026-12-20-31d"}}
+[ar] link: للبدء، اربطوا حساباتكم الإعلانية
+الخاصة بنقرة واحدة لكل حساب:
+https://connect.example.test/meta، https://connect.example.test/tiktok،
+https://connect.example.test/google. لا نطلب كلمة مرور
+أبداً.
+[ar] preview: خطة إعلاناتكم جاهزة للمعاينة.
+الميزانية 4500 درهماً إجمالاً ابتداءً من
+2026-12-22: ميتا بحد أقصى 50 درهماً يومياً لمدة 30
+يوماً (1500 درهماً)؛ تيك توك بحد أقصى 50
+درهماً يومياً لمدة 30 يوماً (1500 درهماً)؛
+غوغل بحد أقصى 50 درهماً يومياً لمدة 30 يوماً
+(1500 درهماً). إعلاناتكم: ميتا: “طازج ومصنوع
+لكم. اطلبوا اليوم” | ميتا: “أفضل خبز مضمون
+في دبي” | تيك توك: “طازج ومصنوع لكم. اطلبوا
+اليوم” | غوغل: “طازج ومصنوع لكم. اطلبوا
+اليوم”. ادخلوا وافتحوا الرابط للموافقة
+على إعلان أو إخبارنا بما نغيّره. الميزانية
+ميزانيتكم الخاصة وتُدفع للمنصات، ولن
+يُصرف شيء قبل موافقتكم.
+[ar] preflight: قبل صرف أي مبلغ، قرأت إعلاناتكم
+قارئات آلية. تُعرض الإعلانات في كل منصة من
+الأفضل إلى الأقل. الإعلان الذي يتضمن
+ادعاءً لا نقبل نشره، مثل وعد بنتائج، يُعرض
+أخيراً، ونقترح أن تطلبوا منا تغييره. هذه
+نصيحة وليست وعداً بنتائج: القارئات آليات،
+وأرقامكم أنتم وحدها تبيّن ما ينفع. القرار
+لكم في أي الإعلانات توافقون عليه.
+[ar] revision: نعدّل هذا الإعلان كما طلبتم
+(التعديل 1 من 2).
+[ar] money-asked: حملاتكم جاهزة ومتوقفة. لبدئها
+ادخلوا ووافقوا على 4500 درهماً إجمالاً،
+وبحد أقصى 50 درهماً يومياً لكل منصة. هذه
+ميزانيتكم الخاصة وتُدفع للمنصات. لن يُصرف
+شيء قبل موافقتكم.
+[ar] launched: بدأت حملاتكم ضمن 4500 درهماً التي
+وافقتم عليها. تتوقف تلقائياً عند هذا
+المبلغ.
+[ar] figures: 72 hours: 1 new client message(s); day 8: 0 more; day 10: 1
+more (WLA-03)
+[ar] report: اكتمل شهركم الأول من الإعلانات
+(2026-12-22 إلى 2027-01-20). صُرف 1,050 درهماً من 4,500
+درهماً التي وافقتم عليها. هذا الشهر مقابل
+الثلاثين يوماً قبل أن نبدأ: فيسبوك
+وإنستغرام: 2,900 وصلنا إلى (قبل 800; ارتفاع 263%)،
+118 نقرات (قبل 30; ارتفاع 292%)، 7 نتائج (قبل 3;
+ارتفاع 130%). تيك توك: 2,900 وصلنا إلى (قبل 800;
+ارتفاع 263%)، 118 نقرات (قبل 30; ارتفاع 292%)، 7
+نتائج (قبل 3; ارتفاع 130%). جوجل: 2,900 وصلنا إلى
+(قبل 800; ارتفاع 263%)، 118 نقرات (قبل 30; ارتفاع
+292%)، 7 نتائج (قبل 3; ارتفاع 130%). هذه الأرقام
+كما تعلنها كل منصة.
+[ar] period: report 2026-12-22 to 2027-01-20; the plan began 2026-12-22 for
+30 days (WLA-04)
+[ar] renewal: order demo-bakery-ba63a9-2027-02-04-28d; form carried over: yes
+(WLA-05)
+[ar] renewal-link: للبدء، اربطوا حساباتكم
+الإعلانية الخاصة بنقرة واحدة لكل حساب:
+https://connect.example.test/meta، https://connect.example.test/tiktok،
+https://connect.example.test/google. لا نطلب كلمة مرور
+أبداً.
+UNIT AND TYPE CHECKS (this branch)
+-----------------------------------------------------------------------
+worker-service vitest: 474 passed, 1 failed (tests/ads-preflight.test.ts
+  "runs through the order step", FIX-GREEN's; fails the same on the base)
+host-prod vitest: 285 passed, 3 failed (review-ads-wire "the goal
+  awareness / followers / visits": "the order has no stored start"; the
+  same three fail on the base), 3 skipped
+signup vitest: 101 passed; contract vitest: all passed after the form
+  fixtures were given a goal or destination that fits
+apps/web ads-form vitest: 6 passed
+new tests: worker-service tests/wire-ads.test.ts (14), host-prod
+  tests/wire-ads.test.ts (20); each failed before the change
+node tools/check-lines.mjs: line length ok (max 80)

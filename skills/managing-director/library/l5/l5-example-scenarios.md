@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14
 
-An invented Abu Dhabi agency with five clients (AED 190,000 a month
+An invented Abu Dhabi agency with five clients (AED 190,000 per period
 billed), AED 125,000 fixed cost, 8 percent variable cost, AED 9,000 a
 month in model and tool cost, AED 240,000 cash, and a floor of 1.5
 months of fixed cost plus model cost (AED 201,000). Plan file:
@@ -36,8 +36,8 @@ only when collections catch up. A 40 percent rise in model cost does
 not move the floor: model cost is small here.
 
 Actions agreed: cap any client at 30 percent of billings (A is 37, so
-two new retainers are the priority); invoice 50 percent on signing
-for new work; open an overdraft line of one month's fixed cost before
+two new packages are the priority); invoice the full amount in advance for new
+work (no deposit); open an overdraft line of one month's fixed cost before
 it is needed; scorecard line "receivables over 45 days". The model
 price case needs a vendor-switch rule only if model cost passes 10
 percent of fixed cost.

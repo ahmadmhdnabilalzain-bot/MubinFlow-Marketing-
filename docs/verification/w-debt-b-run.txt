@@ -1,0 +1,97 @@
+filed: 2026-12-22
+# W-DEBT-B runs. 4sl with the real gap files:
+held: website, logo, social-content, seo-geo, social-campaigns
+live key: refused
+test key: allowed
+# 4v, 4wr, 4sl tests
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+ Test Files  5 passed | 1 skipped (6)
+      Tests  33 passed | 1 skipped (34)
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+not ok 31 - 4mx: the real ledger, map and debt list agree
+    +   'debt 4qh: due 2026-12-21 passed'
+    0: 'debt 4qh: due 2026-12-21 passed'
+# pass 65
+# fail 1
+line length ok (max 80)
+
+## Second batch, 2026-12-22 (stand-ins, no paid call)
+ok 1 - the fingerprint is taken when the output is filed
+ok 2 - a changed file is a hand edit and is not signed off
+ok 3 - a removed file counts too, and the mark stays
+ok 4 - the agent making it again is signed off
+ok 5 - a status change of the envelope is not a hand edit
+ok 6 - after the lift an unlisted run is still refused
+ok 7 - an entry missing any of the four fields opens nothing
+ok 8 - the list lifts nothing: a held run stays held
+ok 9 - a scoped run needs its scope on the list
+ok 10 - the real list is whole, and its one website order is ours
+ok 11 - only the dry runs with a fake seat set the hold override
+ok 12 - 4ok: the real hold file is held, with both ledger items
+ok 13 - 4ok: with no override the real run is held
+ok 14 - 4ok: an unreadable hold file counts as held
+ok 15 - 4ok: ensureReferences throws when held
+ok 16 - 4ok: picture-fit throws when held, before any model call
+ok 17 - 4ok: with an open fixture the gate does not throw
+ok 18 - 4ok: ensureReferences keeps its gate call
+ok 19 - 4oq: real hold file lists the rules it needs
+ok 20 - 4oq: held:false with an unproven need stays held, names it
+ok 21 - 4oq: a need absent from the map counts as unproven
+ok 22 - 4oq: every need enforced and an owner lift recorded is open
+ok 23 - 4ol: every need enforced but no liftedBy stays held
+ok 24 - 4ol: a liftedBy naming no LEDGER item, or one with no owner quote, stays held
+ok 25 - 4ol: the real hold file is not lifted by map grades alone
+ok 26 - 4oq: held:false with no needs list stays held
+ok 27 - allow: shipped hold is held; every allow entry is the owner's and named in the ledger
+ok 28 - allow: allow empty refuses every order, names the order
+ok 29 - allow: allow A judges A, refuses B and a run with no order
+ok 30 - allow: an order only the environment names is not an order
+ok 31 - allow: a malformed allow entry opens nothing
+ok 32 - allow: allow does not open a file that is not held
+ok 33 - allow: ensureReferences and picture-fit follow allow
+ok 34 - allow: open-hold-for-tests still opens judging
+ok 35 - 4qp: held:true opens for any order once every need is enforced and the owner lift is recorded
+ok 36 - 4qp: held:true stays held while a need is unproven or empty
+ok 37 - 4va: the real hold file keeps held and adds the exam scope
+ok 38 - 4va: the exam scope opens the judge and the review
+ok 39 - 4va: it opens nothing outside withScope
+ok 40 - 4va: no env var or flag names a scope
+ok 41 - 4va: an entry whose ledger item does not quote the owner opens nothing
+ok 42 - 4va: an invalid entry opens nothing
+ok 43 - 4va: an unknown scope opens nothing, even with an entry
+ok 44 - 4va: an unreadable hold file opens no scope
+ok 45 - 4va: the gen-loop review stays held under the exam scope
+ok 46 - 4va: withScope is called by the four scoped tools only
+ok 47 - 4va: planted break: no ledger quote check opens the scope, and this suite sees it
+ok 48 - 4va: planted break: a scope check that ignores the scope opens outside withScope, and this suite sees it
+ok 49 - 4va: planted break: an unknown scope name opens once the known list is dropped, and this suite sees it
+ok 50 - the cases ran
+ok 51 - one call writes one piece for one day
+ok 52 - the comments so far reach the writer
+ok 53 - the piece is kept and the senior seat can read it
+ok 54 - the cases ran
+ok 55 - a post that passes is read once, never repaired
+ok 56 - planted: a returned post is repaired once and read twice, by one seat
+ok 57 - planted: a post that breaks the brand term is refused at every exit of the writer (4sv, post-copy gate)
+ok 58 - hashtags: a banned tag is repaired by the writer, or the order stops in words (4wm)
+# pass 58
+# fail 0
+## Hand-edit stamp on a copy of the real order
+records 20 stamped 19 marked 0
+website-brief next make and sign-off pass; marked 0
+measurement-plan next make and sign-off pass; marked 0
+website-concept next make and sign-off pass; marked 0
+HAND EDIT website-brief: docs/website-brief.json
+edited: marked 1
+restored: marked 0
+## 4wt floor run, 2026-12-22
+ok 1 - exact asks do not fall (whole pipeline)
+not ok 2 - held-out hard asks of set 2: top-3 recall of at least 85% # TODO th
+  error: 'recall at 3 is 0.7169811320754716'
+# pass 1
+# fail 0
+# todo 1

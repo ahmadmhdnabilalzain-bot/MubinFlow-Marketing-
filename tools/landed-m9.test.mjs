@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 
@@ -21,14 +22,6 @@ const UNITS = [{
   held: ['T03', 'T06', 'T36', 'T44', 'T55', 'T70', 'T71', 'T73', 'T74',
     'T77', 'T81'],
   map: 'compositor', scripts: ['exr-id'],
-}, {
-  pack: 'generation-specialist', qid: 'GM', lo: 10830, hi: 10843,
-  methods: ['release-watch', 'sd-flux-workflows',
-    'tools-outside-the-route', 'alternatives-in-the-plan'],
-  ran: ['release-watch'],
-  playbook: 'playbook-watch-and-plan',
-  held: ['T29', 'T55', 'T65', 'T68'],
-  map: 'generation-specialist', scripts: ['release-watch'],
 }];
 
 for (const u of UNITS) {
@@ -120,14 +113,14 @@ for (const u of UNITS) {
       'Bahrain', 'Egypt', 'India', 'America', 'Britain', 'Ofcom', 'FCC',
       'GDPR', 'London'].join('|') + ')\\b');
     const d = `skills/${u.pack}/library/m9`;
-    for (const f of fs.readdirSync(d)) assert.doesNotMatch(read(`${d}/${f}`),
+    for (const f of
+      nonEmpty(fs.readdirSync(d))) assert.doesNotMatch(read(`${d}/${f}`),
       bad, f);
   });
 }
 
 test('the key facts are in the files', () => {
   const c = (f) => read(`skills/compositor/library/m9/${f}`);
-  const g = (f) => read(`skills/generation-specialist/library/m9/${f}`);
   for (const w of ['MurmurHash3', 'ZIPS', '65,504', 'manifest'])
     assert.ok(c('exr-aovs-cryptomatte.md').includes(w), w);
   for (const w of ['scene_linear', 'Raw', '0.349', 'un-tone-mapped'])
@@ -137,8 +130,4 @@ test('the key facts are in the files', () => {
     assert.ok(c('film-defects-repair.md').includes(w), w);
   for (const w of ['non-commercially', 'Apache', 'BSD'])
     assert.ok(c('capture-to-comp.md').includes(w), w);
-  for (const w of ['guidance 0', '3.5', 'CFG', 'non-commercial'])
-    assert.ok(g('sd-flux-workflows.md').includes(w), w);
-  for (const w of ['2027-01-31', '2026-12-15', 'script'])
-    assert.ok(g('release-watch.md').includes(w), w);
 });

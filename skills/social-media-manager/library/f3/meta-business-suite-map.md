@@ -57,8 +57,8 @@ All from Meta's business help. [S5307][S5308][S5309]
 ## Business Suite daily use
 
 - **Planner and inbox**: one place for Page and Instagram posts and
-  messages; the agency's scheduler may still be used under the
-  [scheduling service](../../playbooks/scheduling-service.md).
+  messages; the agency's scheduler publishes under the content service
+  ([scheduling](../../playbooks/scheduling-service.md)).
 - **Insights**: for per-metric meaning see the
   [metrics file](../../frameworks/social-metrics.md); this file adds no number.
 - **Sign-off**: a post is approved by the client outside the tool,

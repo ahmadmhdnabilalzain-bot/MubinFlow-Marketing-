@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The delivery end on the command line (LEDGER 4lo, 4lc): hosting,
 // adjustments, approval and the live check call the packages' own
 // functions, and the website launch stays refused until all three
@@ -13,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import {
   evidenceFile, verdictFile, visualVerdictFile,
 } from './lib/floor-testkit.mjs';
+import { goodFiles, today, writeSite } from './lib/seo-geo-fixture.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools', 'visual-flow.mjs');
@@ -20,7 +22,8 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'delivery-cli-'));
 const order = path.join(tmp, 'order.json');
 const run = (args) => {
   const r = spawnSync(process.execPath, ['--import', 'tsx', tool, ...args],
-    { cwd: root, encoding: 'utf8' });
+    { cwd: root, encoding: 'utf8',
+      env: { ...process.env, SEO_GEO_VITALS: 'off' } });
   return r.stdout + r.stderr;
 };
 const put = (name, v) => {
@@ -47,7 +50,9 @@ test('our own site opens a job; launch lists every open record', () => {
   fs.writeFileSync(brief, '# the lead\'s written brief');
   run(['init', order, '--job', 'agency-only', '--stand-in', brief,
     '--sector', 'consultancy', '--client', 'ownsite', '--signed', SIGNED]);
-  const rec = put('rec.json', { role: 'web-developer', kind: 'make' });
+  const rec = put('rec.json', { role: 'web-developer', kind: 'make',
+    buildDir: path.relative(tmp, writeSite(goodFiles(today()))),
+    origin: 'https://example.test' });
   assert.match(run(['build', order, rec, '--doc', buildDoc()]),
     /FILED the build as .*website-build.*v2/);
   const out = run(['launch', order]);
@@ -60,7 +65,11 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
   const none = run(['hosting', order, put('h1.json',
     { host: 'none-yet', registrar: '', dnsHolder: 'unknown' })]);
   assert.match(none, /RECORDED hosting none-yet/);
-  assert.match(none, /STEP Pick a registrar/);
+  // 4rz, 4qt: no host or domain is chosen or sold by us; the client is
+  // pointed to the guides in the zip.
+  assert.match(none, /STEP Your zip holds a guide folder: open guide\/index/);
+  assert.match(none, /GUIDE guide\/index\.html in the zip/);
+  assert.doesNotMatch(none, /Pick a registrar|we host|buy from us/i);
   assert.match(run(['hosting', order, put('h2.json', { host: 'cloudflare',
     registrar: 'Cloudflare', dnsHolder: 'cloudflare' })]),
   /REFUSED name the domain/);
@@ -68,7 +77,9 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
   assert.match(run(['hosting', order, put('h3.json', { host: 'cloudflare',
     registrar: 'Cloudflare', domain: 'mubinflow.example',
     dnsHolder: 'cloudflare' })]),
-  /RECORDED hosting cloudflare\nNEXT no guide yet: give --ip and --cname/);
+  new RegExp('RECORDED hosting cloudflare\\nGUIDE guide/cloudflare\\.html '
+    + 'in the zip[^\\n]*\\nNEXT to fill the provider guide[^\\n]*'
+    + '--ip and --cname'));
   assert.doesNotMatch(run(['launch', order]), /no hosting|no domain/);
 });
 
@@ -113,4 +124,12 @@ test('a failed live check is filed and keeps the launch refused', () => {
   assert.match(out, /NOT LIVE nowhere.invalid/);
   assert.match(out, /RECORDED the live check/);
   assert.match(run(['launch', order]), /OPEN the live check of .* failed/);
+});
+
+test('the approve command binds to what stands, as the job page does', () => {
+  const build = JSON.parse(fs.readFileSync(order, 'utf8')).records
+    .filter((r) => r.artifact === 'website-build').at(-1).buildDir;
+  fs.appendFileSync(path.join(tmp, build, 'index.html'), '<!-- new -->');
+  assert.match(run(['launch', order]),
+    /OPEN the site or its contact form changed since the client approved/);
 });

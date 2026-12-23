@@ -8,6 +8,8 @@ import { measureSpan } from "./look";
 import { draftEngine, type Env as BaseEnv, type FinishingEngine }
   from "./finishing";
 import type { Change } from "./review";
+import { keyCoverage, MIN_SCREEN, type Key } from "./key";
+import { noiseFloor } from "./clean";
 import { distance } from "./stats";
 import { videoTrack, type Timeline } from "./timeline";
 
@@ -75,3 +77,30 @@ export const localGrade = (t: Timeline, e: Env, clip: string,
   mask: Mask, grade: GradeIn): Promise<Change> =>
   eng(e).change(t, e, clip,
     { local: { mask, grade: gradeSchema.parse(grade) } });
+
+/** Takes hum and hiss down in a clip's voice; strength 1 to 10. The
+ * noise floor is measured from the clip's own pauses. */
+export async function clean(t: Timeline, e: Env, clip: string,
+  strength = 4) {
+  const c = clipOf(t, clip);
+  const floorDb = await noiseFloor(srcFile(t, e, clip), c.in,
+    c.out - c.in);
+  return { floorDb, change: await eng(e).change(t, e, clip,
+    { audio: { ...c.audio, clean: { strength, floorDb } } }) };
+}
+
+/** Keys a clip's screen colour out over a flat colour. Refused when
+ * the screen colour is not a real share of the frame: a key on a
+ * plain background would eat the subject. */
+export async function keyClip(t: Timeline, e: Env, clip: string,
+  key: Key) {
+  const c = clipOf(t, clip);
+  const mid = c.in + (c.out - c.in) / 2;
+  const coverage = await keyCoverage(srcFile(t, e, clip), mid, key);
+  if (coverage < MIN_SCREEN) {
+    throw new Error(`no screen: only ${(coverage * 100).toFixed(1)}% of `
+      + `the frame is ${key.colour} (at least ${MIN_SCREEN * 100}% is `
+      + "needed); shoot on a plain screen or name its colour");
+  }
+  return { coverage, change: await eng(e).change(t, e, clip, { key }) };
+}

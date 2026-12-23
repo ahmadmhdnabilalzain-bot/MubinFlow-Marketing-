@@ -2,11 +2,16 @@
 // UAE order opened through `init`, and scripted model sessions that
 // act through the real tool host and the real product store, so that
 // nothing is paid and every gate is the real one.
+import { plantBrief } from './brief-fixture.mjs';
+import './gate-testkit.mjs';
+import './gen-loop-open-testkit.mjs';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { init } from './visual-flow-init.mjs';
+import { payOrder } from './paid-order.fixture.mjs';
 import { EXISTING_BRAND, signedIntake } from './intake-testkit.mjs';
+import { confirmedReadBack } from './readback-testkit.mjs';
+import { tempDir } from './cards-test-kit.mjs';
 
 export const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 export const write = (p, v) => fs.writeFileSync(p,
@@ -32,15 +37,16 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 /** A folder for one test: the order, its intake, the jobs root. */
 export function workdir(name) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `make-${name}-`));
+  const dir = tempDir(`make-${name}-`);
   const jobs = path.join(dir, 'jobs');
   fs.mkdirSync(path.join(jobs, 'internal', 'INT-make-test'),
     { recursive: true });
+  plantBrief(jobs, 'demo-bakery-site');
   return { dir, jobs, job: 'INT-make-test' };
 }
 
 /** A fictional UAE bakery's order, opened as `init` opens one. */
-export function openOrder(dir, change = {}, opts = {}) {
+export function openOrder(dir, change = {}, { unpaid, ...opts } = {}) {
   const intake = path.join(dir, 'intake.json');
   const base = signedIntake();
   write(intake, signedIntake({ brandSource: EXISTING_BRAND,
@@ -57,6 +63,11 @@ export function openOrder(dir, change = {}, opts = {}) {
   const order = path.join(dir, 'order.json');
   init(order, { intake, job: 'client', client: 'demo-bakery',
     'order-id': 'demo-bakery-site', ...opts });
+  // the client confirms the read-back page, as the real flow does
+  confirmedReadBack(order);
+  // LEDGER 4re: concept work needs a paid order; the verified event is
+  // stood for by the fixture, as in every tool test (4qx)
+  if (!unpaid) payOrder(order);
   return order;
 }
 
@@ -105,6 +116,7 @@ export function assessInput(order) {
 
 /** What a maker's session does: submits `input` and says so. */
 export const submits = (input) => session(async (r) => {
+  await call(r, 'artifact_check', input);
   const out = await call(r, 'artifact_submit', input);
   if (out.ok !== true) throw new Error(`the host refused it: ${
     out.message ?? out.raw}`);
@@ -113,7 +125,8 @@ export const submits = (input) => session(async (r) => {
 
 /** A signer's session: reads the document to the end of every part
  * the host asks for, then passes (or returns) it. */
-export function signs(client, artifact, decision = 'pass', version = 1) {
+export function signs(client, artifact, decision = 'pass', version = 1,
+  held = []) {
   return session(async (r) => {
     const ref = { artifact, version };
     const out = await call(r, 'artifact_read', { client, artifact });
@@ -135,13 +148,18 @@ export function signs(client, artifact, decision = 'pass', version = 1) {
       }
     }
     await call(r, 'signoff_decide', { client, ref, kind: 'sign-off',
-      decision, openItems: decision === 'pass' ? []
+      decision, openItems: decision === 'pass' ? held.map((point) => ({
+        item: 'Carry on after the sign-off', owner: 'client-onboarding',
+        point, due: today() }))
         : [{ item: 'Say who is asked', owner: 'client-onboarding' }] });
   });
 }
 
 /** The business read as a strategist's answer: `n` statements. */
-export const readText = (n = 5) => ['Category: bakery and gifting, '
+export const readText = (n = 5) => ['Ambition: the bakery Dubai asks '
+  + 'for first when a gift must impress, with a site that sells like a '
+  + 'flagship and looks like a gallery.',
+'Category: bakery and gifting, '
   + 'Dubai. Sold: custom cakes and pastry boxes for events and offices. '
   + 'To whom: families and office managers. Money: orders by WhatsApp. '
   + 'Leaders: three Dubai patisseries present photography first.',

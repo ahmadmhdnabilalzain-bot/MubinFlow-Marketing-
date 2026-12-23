@@ -1,0 +1,46 @@
+Round 2, unit web: live runs of the real code. Made-up client only,
+scripted providers, nothing sent, nothing paid.
+
+1. Running app (development): bodies sent to it.
+15 MB film sent: 204
+bytes kept: 15728640 of 15728640
+2 MB form post to /support: 413
+2 MB post to the API: 413
+
+2. Built app (next build, next start).
+--- production start, payments on, scripted sign-up, no keys
+server exit code 1
+Payments are on and no payment keys are set.
+--- the same with payments off
+GET /sign-in -> 200
+2 MB post /support -> 413
+2 MB chunked post /support -> 411
+2 MB post API -> 413
+2 MB post /client/setup (files page, no sign-in) -> 307
+2 MB put upload sink, no sign-in -> 401
+
+3. Real Store, Files port and client API.
+== saved answers (real Store)
+save one: {"ok":true,"saved":["notesData"]}
+save while the read fails: false store-failed
+kept afterwards: "Answer whyUs: Baked daily"
+== upload address (real route and Files port)
+another client sends to it: 403
+its own client sends: 204
+== token refresh (real client API and directory)
+sign in: 200
+refresh, person in the directory: 200
+address is no longer the client's in the directory
+refresh, person no longer there: 401
+
+4. Follow-up, real code. Each upload line is its own process.
+== upload address over a restart (folder host)
+address issued, then the process ends
+other-shop sends: refused, this upload address has expired
+demo-bakery sends: taken
+demo-bakery sends: refused, this upload address has expired
+finish: kept 12 bytes
+== business step over a failed read (real set-up service)
+first save: true
+save while the profile cannot be read: false store-failed what is saved cannot be read: nothing was changed
+kept afterwards: Kept

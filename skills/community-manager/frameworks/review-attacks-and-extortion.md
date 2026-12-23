@@ -1,5 +1,7 @@
 # Review attacks and extortion: flags, evidence and the demand
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when a Business Profile gets a sudden run of one-star ratings with

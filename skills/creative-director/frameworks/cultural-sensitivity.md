@@ -23,7 +23,7 @@ of a public pull-down in the Gulf [judgment].
 - Prior approval from the relevant authority is needed for sectors
   including real estate, health and medical, financial services,
   education and food [S29].
-- Press reports say the National Media Authority treats AI-made images
+- Press reports say the National Media Authority treats smart-made images
   of national symbols or public figures without prior approval as a
   breach, and reserves the Emirati kandura in promotional content for
   Emirati citizens [S30]. Confirm the current rule on the official
@@ -49,7 +49,7 @@ wait on a person of its own.
 - Images of rulers and leaders: never used without written permission.
   A request goes to the managing director and, by the client, to its
   counsel before any concept work; until permission is on file, no concept,
-  mock-up or AI image shows a ruler. No official page on commercial
+  mock-up or smart image shows a ruler. No official page on commercial
   use was found, so this is the pack's own hard rule [judgment].
 
 ## Religion
@@ -111,9 +111,9 @@ wait on a person of its own.
   nationalities across a campaign, never as props.
 - Avoid shorthand: the maid, the labourer, the sheikh. Show
   professionals, families and customers in ordinary roles.
-- Language: Modern Standard Arabic for institutional tone, Khaleeji for warmth;
-  mixed English-Arabic only if the audience speaks that way. All Arabic passes
-  the attested-usage check.
+- Language: formal Arabic (Modern Standard) by default; a dialect only
+  when the client asks for it (4rh). Arabic goes through the Arabic
+  gate (4me).
 - Accessibility: show disability without pity; caption video.
 
 ## Review procedure

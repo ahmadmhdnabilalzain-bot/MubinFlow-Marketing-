@@ -1,0 +1,20 @@
+{
+  "unit": "FIX-PROPOSAL-COST",
+  "branch": "claude/fix-proposal-cost",
+  "sha": "e9a02f54",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, pool audit --full",
+      "output": "org/acceptance/runs/batch-0725-tests.txt"
+    }
+  ],
+  "live": "docs/verification/fix-proposal-cost.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [],
+  "status": "done"
+}

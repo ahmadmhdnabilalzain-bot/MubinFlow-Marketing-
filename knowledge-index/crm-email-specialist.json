@@ -603,7 +603,7 @@
   ]},
   {"file":
    "crm-bulk-and-flows.md",
-   "hash":"119a4e9d3e",
+   "hash":"a23d08f82f",
    "tags":[
    "flows","delay","list","pages","records","import","contact","profiles"
   ],"sections":[
@@ -618,7 +618,7 @@
   ]},
   {"file":
    "crm-data-model.md",
-   "hash":"3d0e09140c",
+   "hash":"13a0c9f9cb",
    "tags":[
    "contacts","email","company","rule","deal","name","date","match"
   ],"sections":[
@@ -631,9 +631,9 @@
    [61,2,"Failure modes"],
    [68,2,"Vendor behaviour, read 2026-12-14 [S15102]"],
    [80,2,"Zoho CRM duplicates, read 2026-12-14 [S16205]"],
-   [94,2,"Salesforce duplicate rules, read 2026-12-14 [S16206]"],
-   [122,2,"Choosing"],
-   [136,2,"Traps"]
+   [95,2,"Salesforce duplicate rules, read 2026-12-14 [S16206]"],
+   [123,2,"Choosing"],
+   [137,2,"Traps"]
   ]},
   {"file":
    "crm-platforms-uae.md",

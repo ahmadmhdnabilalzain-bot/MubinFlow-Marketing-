@@ -109,7 +109,9 @@ describe("charge (rule 9)", () => {
     const refund = { amount: "100.00", at: "2026-12-07T09:00:00Z",
       by: OP, reason: "Service ended", creditNote: "CN-2026-1" };
     expect(issuePath(MarketingCharge,
-      withPath(product("charge"), "refunds", [refund]))).not.toBe(null);
+      withPath(product("charge"), "refunds", [refund]))).toBe("");
+    // the same charge without the list is taken: the list is what fails
+    expect(issuePath(MarketingCharge, product("charge"))).toBe(null);
   });
   it("refuses a refunded state on a charge", () => {
     expect(issuePath(MarketingCharge,

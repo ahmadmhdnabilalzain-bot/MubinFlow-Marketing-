@@ -1,0 +1,171 @@
+W-LAUNCH-ADS: the printed walk of one social-campaigns client
+Test: tests/journeys/ads-launch.test.ts (kit: ads-launch-kit.ts)
+Run:  WALK_OUT=<file> npx vitest run -c vitest.journeys.config.ts \
+      tests/journeys/ads-launch.test.ts
+Result: 2 passed (English, Arabic). Ad platforms, creative maker and
+readers are recorded stand-ins; no account, no spend, nobody contacted.
+Everything else is the production door: host-prod machines, the real
+store, the signed Stripe event, the order watch and the jobs table.
+
+THE WALK (what the client saw, step by step)
+-----------------------------------------------------------------------
+[en] sign-up: client demo-bakery-7bf4b5 chose paid-social, order demo-
+    bakery-7bf4b5-2026-12-20-31d
+[en] form: refused outside the UAE and a nil budget; kept 3 platforms, AED
+    4500 a month to the platforms, dubai,sharjah
+[en] brief-chat: 7 turns, ready true
+[en] paid: Your payment is received. We are setting up your ads service now
+    and will ask you to link your own ad accounts.
+[en] unit: {"state":"done","result":{"started":"demo-
+    bakery-7bf4b5-2026-12-20-31d"}}
+[en] link: To start, link your own ad accounts with one tap each:
+    https://connect.example.test/meta, https://connect.example.test/tiktok,
+    https://connect.example.test/google. We never ask for a password.
+[en] preview: Your ads plan is ready to see. Budget: AED 4500 in all, from
+    2026-12-22: Meta up to AED 50 a day for 30 days (AED 1500); TikTok up to
+    AED 50 a day for 30 days (AED 1500); Google up to AED 50 a day for 30 days
+    (AED 1500). Your ads: Meta: Fresh and made for you. Order today | Meta:
+    Guaranteed best bread in Dubai | TikTok: Fresh and made for you. Order
+    today | Google: Fresh and made for you. Order today. Sign in and open the
+    link to approve an ad or tell us what to change. It is your own budget,
+    paid to the platforms; nothing is spent until you approve it.
+[en] preflight: Before any money is spent, automated readers looked at your
+    ads. Within each platform the ads are shown best first. An ad that makes a
+    claim we would not run, such as a promise of results, is shown last; we
+    suggest asking us to change it. This is advice, not a promise of results:
+    the readers are automated, and only your own figures will show what works.
+    You decide which ads to approve.
+[en] revision: We are changing this ad as you asked (change 1 of 2).
+[en] money-asked: Your campaigns are built and paused. To start them, sign in
+    and approve AED 4500 in all, up to AED 50 a day at most per platform. It
+    is your own budget, paid to the platforms. Nothing is spent until you
+    approve.
+[en] launched: Your campaigns have started within the AED 4500 you approved.
+    They pause by themselves at that amount.
+[en] figures: 72 hours: 0 new client message(s); day 8: 0 more (WLA-03)
+[en] report: Your first month of ads is complete (2026-12-20 to 2027-01-19).
+    Spent AED 1,050 of the AED 4,500 you approved. This month beside the 30
+    days before we started: Facebook and Instagram: 2,900 people reached
+    (before 800; up 263%), 118 clicks (before 30; up 292%), 7 results (before
+    3; up 130%). TikTok: 2,900 people reached (before 800; up 263%), 118
+    clicks (before 30; up 292%), 7 results (before 3; up 130%). Google: 2,900
+    people reached (before 800; up 263%), 118 clicks (before 30; up 292%), 7
+    results (before 3; up 130%). These are the figures each platform reports.
+[en] period: report 2026-12-20 to 2027-01-19; the plan began 2026-12-22 for 30
+    days (WLA-04)
+[en] renewal: order demo-bakery-7bf4b5-2027-02-04-28d; form carried over: no
+    (WLA-05)
+[en] renewal-no-form: held: no ads form on the order; client messages about
+    it: 1, none asks for the form (WLA-06)
+[en] renewal-link: To start, link your own ad accounts with one tap each:
+    https://connect.example.test/meta, https://connect.example.test/tiktok,
+    https://connect.example.test/google. We never ask for a password.
+[ar] sign-up: client demo-bakery-a06ade chose paid-social, order demo-
+    bakery-a06ade-2026-12-20-31d
+[ar] form: refused outside the UAE and a nil budget; kept 3 platforms, AED
+    4500 a month to the platforms, dubai,sharjah
+[ar] brief-chat: 7 turns, ready true
+[ar] paid: وصلنا دفعكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ربط حساباتكم
+    الإعلانية الخاصة.
+[ar] unit: {"state":"done","result":{"started":"demo-
+    bakery-a06ade-2026-12-20-31d"}}
+[ar] link: للبدء، اربطوا حساباتكم الإعلانية الخاصة بنقرة واحدة لكل حساب:
+    https://connect.example.test/meta، https://connect.example.test/tiktok،
+    https://connect.example.test/google. لا نطلب كلمة مرور أبداً.
+[ar] preview: خطة إعلاناتكم جاهزة للمعاينة. الميزانية 4500 درهماً إجمالاً
+    ابتداءً من 2026-12-22: ميتا بحد أقصى 50 درهماً يومياً لمدة 30 يوماً (1500
+    درهماً)؛ تيك توك بحد أقصى 50 درهماً يومياً لمدة 30 يوماً (1500 درهماً)؛
+    غوغل بحد أقصى 50 درهماً يومياً لمدة 30 يوماً (1500 درهماً). إعلاناتكم:
+    ميتا: طازج ومصنوع لكم. اطلبوا اليوم | ميتا: أفضل خبز مضمون في دبي | تيك
+    توك: طازج ومصنوع لكم. اطلبوا اليوم | غوغل: طازج ومصنوع لكم. اطلبوا اليوم.
+    ادخلوا وافتحوا الرابط للموافقة على إعلان أو إخبارنا بما نغيّره. الميزانية
+    ميزانيتكم الخاصة وتُدفع للمنصات، ولن يُصرف شيء قبل موافقتكم.
+[ar] preflight: قبل صرف أي مبلغ، قرأت إعلاناتكم قارئات آلية. تُعرض الإعلانات
+    في كل منصة من الأفضل إلى الأقل. الإعلان الذي يتضمن ادعاءً لا نقبل نشره،
+    مثل وعد بنتائج، يُعرض أخيراً، ونقترح أن تطلبوا منا تغييره. هذه نصيحة وليست
+    وعداً بنتائج: القارئات آليات، وأرقامكم أنتم وحدها تبيّن ما ينفع. القرار
+    لكم في أي الإعلانات توافقون عليه.
+[ar] revision: نعدّل هذا الإعلان كما طلبتم (التعديل 1 من 2).
+[ar] money-asked: حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على 4500 درهماً
+    إجمالاً، وبحد أقصى 50 درهماً يومياً لكل منصة. هذه ميزانيتكم الخاصة وتُدفع
+    للمنصات. لن يُصرف شيء قبل موافقتكم.
+[ar] launched: بدأت حملاتكم ضمن 4500 درهماً التي وافقتم عليها. تتوقف تلقائياً
+    عند هذا المبلغ.
+[ar] figures: 72 hours: 0 new client message(s); day 8: 0 more (WLA-03)
+[ar] report: اكتمل شهركم الأول من الإعلانات (2026-12-20 إلى 2027-01-19). صُرف
+    1,050 درهماً من 4,500 درهماً التي وافقتم عليها. هذا الشهر مقابل الثلاثين
+    يوماً قبل أن نبدأ: فيسبوك وإنستغرام: 2,900 وصلنا إلى (قبل 800; ارتفاع
+    263%)، 118 نقرات (قبل 30; ارتفاع 292%)، 7 نتائج (قبل 3; ارتفاع 130%). تيك
+    توك: 2,900 وصلنا إلى (قبل 800; ارتفاع 263%)، 118 نقرات (قبل 30; ارتفاع
+    292%)، 7 نتائج (قبل 3; ارتفاع 130%). جوجل: 2,900 وصلنا إلى (قبل 800;
+    ارتفاع 263%)، 118 نقرات (قبل 30; ارتفاع 292%)، 7 نتائج (قبل 3; ارتفاع
+    130%). هذه الأرقام كما تعلنها كل منصة.
+[ar] period: report 2026-12-20 to 2027-01-19; the plan began 2026-12-22 for 30
+    days (WLA-04)
+[ar] renewal: order demo-bakery-a06ade-2027-02-04-28d; form carried over: no
+    (WLA-05)
+[ar] renewal-no-form: held: no ads form on the order; client messages about
+    it: 1, none asks for the form (WLA-06)
+[ar] renewal-link: للبدء، اربطوا حساباتكم الإعلانية الخاصة بنقرة واحدة لكل
+    حساب: https://connect.example.test/meta،
+    https://connect.example.test/tiktok، https://connect.example.test/google.
+    لا نطلب كلمة مرور أبداً.
+
+BREAKS FOUND (file:line as at this commit)
+-----------------------------------------------------------------------
+ID      Break                                          Status
+WLA-01  The production door has no creative maker and no preflight:
+        packages/host-prod/src/ads-doors.ts:153 passes s.creatives, and
+        with none packages/worker-service/src/ads-preview.ts:97 falls
+        back to standInCreatives, the same canned line for every
+        client. preflightMaker (ads-preflight.ts:137) is called by no
+        production code, so the readers never look at a real client's
+        ads. The walk joins both by seam.   LEFT FOR LEAD (launch
+        blocker unless the owner accepts canned ads)
+WLA-02  preflightMaker is not exported from packages/worker-service/
+        src/index.ts; the walk imports it by file path.
+                                         LEFT FOR LEAD (export)
+WLA-03  The client hears nothing between the start and the month's
+        report except an 80 per cent warning or a pause
+        (ads-run.ts:136). There is no 72-hour or weekly figures
+        message. The weekly listening digest adsListenJobs
+        (ads-listen.ts:240) is not in ADS_JOBS (ads-jobs.ts:19-24) and
+        nothing calls it. The daily spend IS read and kept (proved at
+        72 hours: four days stored).        LEFT FOR LEAD
+WLA-04  The report window is the order's period (2026-12-20 to
+        2027-01-19, ads-doors.ts:48 periodOf) while the plan begins on
+        the day after the first tick (ads-order.ts:78, 2026-12-22) and
+        runs 30 days: the last two days of spend fall outside the
+        report. Plan and period should share one start.
+                                         LEFT FOR LEAD
+WLA-05  A renewal is a new order with no ads form: the content
+        service carries its package forward (signup/src/book.ts:63
+        withPackage), the ads form is keyed by order and carries
+        nothing (host-prod/src/ads-form.ts:37).   LEFT FOR LEAD
+WLA-06  An ads order can be paid with no form, and the client is then
+        told only that we will ask them to link accounts
+        (ads-order-texts.ts:7) while the machine holds the order by
+        name (ads-order.ts:231) and tells no one. Checkout should
+        refuse an unfilled form, or the hold should ask for it.
+                                         LEFT FOR LEAD
+WLA-07  Low: an account that is not the client's raises an error
+        (ads-order.ts:48) and the client is told only at the third
+        retry (ads-order.ts:261); nothing is started or spent.
+                                         NOTED, NO ACTION
+WLA-08  Journey stand-in: the Stripe stand-in returned one session id
+        for every checkout, so a second order could not be paid.
+        Optional world({ freshSessions }) added in tests/journeys/
+        world.ts, back-compatible.               FIXED
+
+NOT PROVEN BY THIS WALK
+-----------------------------------------------------------------------
+- The brief chat ends ready but still open; the signed brief the order
+  needs is the journey's own stand-in (world.ts confirmBrief), as in
+  every journey, so the chat-to-signed-brief link is not walked.
+- The plan approval and its paid charge are the lifecycle's stand-in
+  record (as in ads-drive.ts); the lifecycle itself is not walked.
+- Arabic is read from the Arabic text of each message; the mail
+  carries both languages, so the two walks differ in the form's
+  languages and the text asserted, not in a stored language choice.
+- Pre-existing, not mine: tests/journeys/website.test.ts (ar) fails on
+  open row WEB-AR with or without this change.

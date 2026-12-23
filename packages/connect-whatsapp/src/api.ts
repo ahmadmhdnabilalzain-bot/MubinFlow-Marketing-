@@ -3,6 +3,8 @@
 // scrubbed from every message. Meta's refusals come back in its own
 // words under this package's codes. A write is sent once here.
 // Pages read 2026-12-07 (see README).
+import { MARKETING_META_GRAPH_VERSION } from
+  "@payroll/contract/meta-graph-version";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer,
 } from "@payroll/marketing/marketing";
@@ -21,7 +23,7 @@ export type Json = Record<string, any>;
 
 export const GRAPH = "https://graph.facebook.com";
 /** The version the pages read on 2026-12-07 show in their examples. */
-export const VERSION = "v27.0";
+export const VERSION = MARKETING_META_GRAPH_VERSION;
 export const TOKEN_PURPOSE = "platform-token";
 /** Error codes the error-codes page ties to rate and throughput. */
 const THROTTLE = new Set([4, 80007, 130429, 131056]);
@@ -112,7 +114,10 @@ export async function call(ctx: Ctx, client: string, a: WaAccount,
       const hold = now + HOLD_MS;
       if (res.status === 429 || /"code":\s*(4|80007|130429|131056)\b/
         .test(dec(res.body))) ctx.blocked.set(client, hold);
-      return refusal(ctx, res.status, res.body, hold);
+      const no = refusal(ctx, res.status, res.body, hold);
+      // A server error on a write may follow one that took.
+      return res.status >= 500 && r.method !== "GET" && !no.ok
+        ? marketingRefuse("outcome-unknown", no.message) : no;
     }
     return marketingOk({ json: JSON.parse(dec(res.body)) as Json });
   } catch (e) {

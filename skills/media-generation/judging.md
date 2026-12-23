@@ -58,7 +58,7 @@ the sheet.
 1. Delivered as asked: size, ratio, length, resolution.
 2. No text, lettering, logo, watermark or subtitle where none was
    asked (frames). Portrait video can show subtitles even when not
-   asked [S23]. Frames are sampled: a clean sample does not prove the
+   asked. Frames are sampled: a clean sample does not prove the
    frames between; say so.
 3. Product identity in the sampled frames (a hard rule: a frame in
    which the product's shape, label or colour is wrong is a failed
@@ -127,6 +127,17 @@ it; where it is a viewer or panel item the marker says so.
   last frames suit the neighbouring shots; the viewer or the reader panel for
   rhythm.
 
+## People and movement: the performance signs
+
+When the clip holds a person, a body in motion or a hand on a product,
+check the signs in
+[performance-failures.md](../video-editing/performance-failures.md)
+(dead eyes, rubber limbs, floating feet, extra fingers, foot slide,
+label warp). The maker wrote the shot from the same file
+([performance-prompts.md](../video-editing/performance-prompts.md)).
+A sign the samples cannot show and no report confirms is
+`not checked`, never a pass.
+
 ## Step 3: the verdict
 
 - Accept: all gates pass; checks pass or fail only in ways editing
@@ -162,6 +173,47 @@ Check, input used, what it showed, verdict.
 5. A music file with true peak over the limit: gate fail, however
    good it sounds; and a file only too quiet passes the gate and is
    levelled in the edit.
+
+## Nano Banana 3 pictures: the review checks
+
+The maker and the reviewer read this list (4vc). Each check names its
+source; "reported" findings come from a third party's test, so the
+check is a look, not a proof. The requests they test are in
+still-requests.md. A failed check names the one change of attempt 2.
+
+1. Size and ratio: measure the file. Four of twelve poster takes came
+   back portrait with 16:9 set [S17633] (reported).
+2. Words: read every word at full zoom. Fail on any added text: a
+   made-up nutrition panel, credits block, stray print terms
+   [S17633] (reported). Fail on any Arabic or any word the request did
+   not ask for (4qg). Fail a changed typeface or colour treatment.
+3. Edit drift: compare with the original outside the edit; a keep
+   clause and a mask lower it but do not remove it [S17630] (official) [S17633]
+   (reported). Where pixels must not move, the original is
+   composited back.
+4. Chain length: more than two hops from the master fails unless the
+   likeness, wall colour and texture were re-checked [S17630] (official)
+   [S17633] (reported).
+5. Set check: lay frames side by side; one face, one product, one
+   palette. Reference detail: tick each reference's identifying detail (count
+   of parts, stripe, notch). Small details slip at 14 [S17633] (reported).
+6. Product and label: print, shape and finish against the client's
+   photograph; a redrawn pack may drift (4qf).
+7. Colour: sample the pixels against the HEX asked for; no tolerance
+   is published. The grade is the colour of record.
+8. Transparency: decode the alpha; view on a dark and a light backing;
+   look for halos, filled holes and opaque glass [S17632] (reported) [S17633]
+   (reported). A soft shadow is present only if it was asked.
+9. Layers and cutouts: each layer at the original position and size;
+   no enlarged, centred cutout [S17630] (official). Shadows may be lost
+   when layers are stacked again [S17632] (reported).
+10. People: plastic skin, pasted look, hands, extra people
+   [S17630] (official) [S17633] (reported). Dress and setting are for
+   the Gulf reader.
+11. Light: phantom light sources, a crisp hard-flash shadow that did
+   not arrive [S17630] (official) [S17633] (reported).
+12. Content credentials and watermark are kept, never stripped
+   [S17630] (official).
 
 ## Failure modes
 

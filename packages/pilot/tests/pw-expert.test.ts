@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { marketingVisualKindOf } from "@payroll/contract";
 import { marketingIsPieceDocument } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import type { Decisions } from "../src/decisions";
@@ -8,6 +9,9 @@ import { readEntered } from "../src/ledger";
 import { seedClient } from "../src/seed";
 import { planned } from
   "../../marketing/tests/marketing/services/w1-kit";
+import { marketingFileVisualVerdict } from "../../marketing/src/marketing";
+import { evidenceOf, visualVerdictOf } from
+  "../../marketing/tests/marketing/floor-kit";
 import { buildPage } from "../src/page";
 import { CLIENT, ROOT, answerAll, decisionsOf, scripted, tempRun }
   from "./kit";
@@ -29,6 +33,30 @@ async function plannedPilot(folder: string, d: Decisions) {
   return o.pilot;
 }
 
+/** The floor's verdict of a piece, as the judge files it (LEDGER 4nt):
+ * the pilot has no picture judge, so a passing one is filed for each
+ * visual piece that waits, and the pictures are in the evidence. */
+async function judged(pilot: Awaited<ReturnType<typeof plannedPilot>>,
+  waiting: readonly { artifact: string; version: number;
+    key?: string | undefined }[], done: Set<string>) {
+  let filed = 0;
+  for (const w of waiting) {
+    const kind = marketingVisualKindOf(w.artifact);
+    const id = `${w.artifact}/${w.key ?? ""}/${w.version}`;
+    if (kind === null || w.key === undefined || done.has(id)) continue;
+    const evidence = evidenceOf(kind);
+    (pilot.ports as { visualEvidence?: unknown }).visualEvidence = evidence;
+    const r = await marketingFileVisualVerdict({ store: pilot.ports.store,
+      now: () => "2026-12-17T09:00:00.000Z", evidence },
+    visualVerdictOf({ client: CLIENT, kind, subject: w.key,
+      version: String(w.version), ours: 9, evidence }));
+    if (!r.ok) throw new Error(String((r as { message?: string }).message));
+    done.add(id);
+    filed += 1;
+  }
+  return filed;
+}
+
 /** The owner answers the plan and the documents before the pieces; a
  * piece is left to the rule, or to nobody. */
 async function run(folder: string, first: Decisions["decisions"]) {
@@ -37,12 +65,14 @@ async function run(folder: string, first: Decisions["decisions"]) {
     choices: { settings } }));
   let have = first;
   let stop: Stop | undefined;
+  const done = new Set<string>();
   for (let i = 0; i < 14; i += 1) {
     stop = await drive(pilot, decisionsOf({ decisions: have,
       choices: { settings } }));
     const more = answerAll(stop.waiting.filter((s) =>
       !marketingIsPieceDocument(s.artifact)), have);
-    if (more.length === have.length) break;
+    const fresh = await judged(pilot, stop.waiting, done);
+    if (more.length === have.length && fresh === 0) break;
     have = more;
   }
   const docs = await pilot.ports.store.list(CLIENT, "document");

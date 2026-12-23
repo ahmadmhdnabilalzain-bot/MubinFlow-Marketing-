@@ -4,6 +4,7 @@
 import { z } from "zod";
 import { Money } from "./primitives";
 import { MarketingFileRef, marketingData } from "./marketing-product-ids";
+import { MARKETING_PATH_CHARS } from "./marketing-bounds";
 
 /** The parts of the intake an agent may ask for, one at a time. */
 export const MarketingIntakePart = z.enum([
@@ -18,7 +19,8 @@ export const MarketingIntakeReadInput = z.strictObject({
   part: MarketingIntakePart.optional(),
   /** With part "files": which paper, by name, and which part of its
    * text (from 1); without them each paper's first part and fields. */
-  file: z.string().min(1).max(200).optional(),
+  // bound: path
+  file: z.string().min(1).max(MARKETING_PATH_CHARS).optional(),
   n: z.number().int().min(1).max(200).optional(),
   budget: Money.optional(),
   days: z.number().int().min(1).max(366).optional(),
@@ -100,6 +102,7 @@ export function marketingRenderPathOk(p: string): boolean {
 export const MarketingRenderFile = z.strictObject({
   path: z.string().refine(marketingRenderPathOk,
     { message: "a path of plain segments inside the scene" }),
+  // bound: security: code run in a sandbox
   text: z.string().max(L.maxFileChars),
 });
 
@@ -158,10 +161,16 @@ function checkTimes(v: Draw, ctx: Ctx) {
 export const MarketingMediaRenderInput = z.strictObject({
   piece: MarketingPieceKey,
   route: MarketingRenderRoute,
+  // bound: security: code run in a sandbox
   source: z.string().min(1).max(L.maxFileChars),
   files: z.array(MarketingRenderFile).optional(),
   mode: MarketingRenderMode,
   times: z.array(z.number().min(0).max(L.maxSeconds)).optional(),
+  /** The size asked, in pixels and frames a second. The piece is made
+   * at the smallest size its destinations show, never above this. */
+  size: z.strictObject({ width: z.number().int().min(1).max(8192),
+    height: z.number().int().min(1).max(8192),
+    frameRate: z.number().positive().max(240).optional() }).optional(),
 }).superRefine((v, ctx) => {
   checkFiles(v, ctx);
   checkModel(v, ctx);
@@ -192,11 +201,13 @@ export type MarketingModelFacts = z.infer<typeof MarketingModelFacts>;
 export const MarketingRenderMeasures = z.strictObject({
   model: MarketingModelFacts.optional(),
   framesWritten: z.number().int().min(0),
+  // bound: guard: timestamps one sample returns
   jumpsAtMs: z.array(ms).max(200),
   sizeBytes: z.number().int().min(0).optional(),
   frameRate: z.number().positive().optional(),
   lengthMs: ms.optional(),
   loudnessLufs: z.number().min(-70).max(0).optional(),
+  // bound: guard: the blocked requests one capture lists
   blockedData: z.array(marketingData(300)).max(20),
 });
 export type MarketingRenderMeasures =
@@ -207,6 +218,7 @@ export const MarketingRenderOutput = z.strictObject({
   file: MarketingFileRef.optional(),
   contactSheet: MarketingFileRef.optional(),
   frames: z.array(z.strictObject({ ref: MarketingFileRef, atMs: ms }))
+    // bound: guard: stills one call writes to disk
     .max(L.maxStills),
   measures: MarketingRenderMeasures,
 });

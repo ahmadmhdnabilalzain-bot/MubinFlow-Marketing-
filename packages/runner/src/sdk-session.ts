@@ -5,11 +5,14 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { query, type Options } from "@anthropic-ai/claude-agent-sdk";
+import {
+  query, type Options, type SDKUserMessage,
+} from "@anthropic-ai/claude-agent-sdk";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   CallToolRequestSchema, ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import { CACHE_ENV, sdkSystem } from "../../../tools/lib/prompt-cache.mjs";
 import { cleanEnv } from "./env";
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest, ToolReply,
@@ -30,10 +33,29 @@ function content(r: ToolReply) {
   return out;
 }
 
+/** The first message: text alone, or text and the pictures the seat
+ * must see (image blocks after the text, so the system text is kept
+ * stable for the cache). A picture that cannot be read fails the run. */
+export function promptOf(r: SessionRequest):
+  string | AsyncIterable<SDKUserMessage> {
+  if (!r.firstImages?.length) return r.first;
+  const blocks: Msg[] = [{ type: "text", text: r.first }];
+  for (const i of r.firstImages) {
+    blocks.push({ type: "text", text: `[${path.basename(i.path)}]` },
+      { type: "image", source: { type: "base64", media_type: i.mediaType,
+        data: readFileSync(i.path).toString("base64") } });
+  }
+  const msg = { type: "user", parent_tool_use_id: null,
+    session_id: "", message: { role: "user", content: blocks } } as
+    unknown as SDKUserMessage;
+  return (async function* () { yield msg; })();
+}
+
 function usageOf(u: Record<string, number> | undefined): RunUsage {
   return { inputTokens: u?.["input_tokens"] ?? 0,
     outputTokens: u?.["output_tokens"] ?? 0,
-    cachedTokens: u?.["cache_read_input_tokens"] ?? 0 };
+    cachedTokens: u?.["cache_read_input_tokens"] ?? 0,
+    cacheWriteTokens: u?.["cache_creation_input_tokens"] ?? 0 };
 }
 
 /** An in-process tool server that shows the model each tool's JSON
@@ -71,16 +93,14 @@ function options(r: SessionRequest, seen: string[]): Options {
   const ctl = new AbortController();
   r.signal.addEventListener("abort", () => ctl.abort());
   const nat = r.native.map((n) => NATIVE[n]);
-  return { model: r.model, systemPrompt: r.system, cwd: mkdtempSync(
+  return { model: r.model, systemPrompt: sdkSystem(r.system), cwd: mkdtempSync(
     path.join(tmpdir(), "runner-")), tools: nat,
   mcpServers: { [SERVER]: server }, strictMcpConfig: true,
   allowedTools: [...nat, ...r.tools.map((t) => `mcp__${SERVER}__${t.name}`)],
   permissionMode: "dontAsk", settingSources: [], persistSession: false,
   skills: [], agents: {}, settings: { disableBundledSkills: true },
   maxTurns: r.limits.maxTurns,
-  // no money limit when none is set (LEDGER 4nd)
-  ...(Number.isFinite(r.limits.maxCostMicros)
-    ? { maxBudgetUsd: r.limits.maxCostMicros / 1e6 } : {}),
+  // no money limit on a Claude run (LEDGER 4ui)
   abortController: ctl };
 }
 
@@ -120,9 +140,10 @@ export class Follow {
     this.paid.set(id, { ...usageOf(u), inputTokens:
       (u?.["input_tokens"] ?? 0) + (u?.["cache_creation_input_tokens"] ?? 0) });
     const all = [...this.paid.values()];
-    const sum = (k: keyof RunUsage) => all.reduce((a, x) => a + x[k], 0);
+    const sum = (k: keyof RunUsage) => all.reduce((a, x) => a + (x[k] ?? 0), 0);
     return { inputTokens: sum("inputTokens"),
-      outputTokens: sum("outputTokens"), cachedTokens: sum("cachedTokens") };
+      outputTokens: sum("outputTokens"), cachedTokens: sum("cachedTokens"),
+      cacheWriteTokens: sum("cacheWriteTokens") };
   }
 
   private call(b: Msg): void {
@@ -168,7 +189,7 @@ export class Follow {
     const sub = msg["subtype"] as string;
     const reason = sub === "success" ? "finished"
       : sub === "error_max_turns" ? "max-turns"
-        : sub === "error_max_budget_usd" ? "max-cost" : "error";
+        : "error";
     this.end = { reason, turns: msg["num_turns"] ?? this.turns,
       costMicros: Math.round((msg["total_cost_usd"] ?? 0) * 1e6),
       usage: usageOf(msg["usage"]),
@@ -185,9 +206,10 @@ export function sdkSession(exe?: string,
     const f = new Follow(r, seen);
     const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
     const env = cleanEnv(process.env, { HOME: home,
-      CLAUDE_CONFIG_DIR: home, ...extraEnv });
-    const q = query({ prompt: r.first, options: {
-      ...options(r, seen), env,
+      CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv });
+    const o = options(r, seen);
+    const q = query({ prompt: promptOf(r), options: {
+      ...o, env,
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
     try {
       for await (const m of q) {
@@ -203,7 +225,9 @@ export function sdkSession(exe?: string,
       f.end = { ...f.end, reason: r.signal.aborted ? "aborted" : "error",
         error: e instanceof Error ? e.message : "failed" };
     }
-    rmSync(home, { recursive: true, force: true });
+    for (const d of [home, o.cwd!]) {
+      rmSync(d, { recursive: true, force: true });
+    }
     return f.end;
   } };
 }

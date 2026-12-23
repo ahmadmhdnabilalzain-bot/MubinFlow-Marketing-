@@ -8,13 +8,16 @@ import { chromium, type Browser, type Page }
 import { findChromium } from '../browser';
 import { fault, sec, SceneFault } from './fault';
 import { Guard, ORIGIN } from './guard';
+import { checkSpec } from './limits';
 import type { SceneLimits, VideoSpec } from './types';
 
 const ARGS = ['--no-sandbox', '--font-render-hinting=none',
   '--disable-lcd-text', '--force-color-profile=srgb',
   '--disable-gpu-vsync', '--hide-scrollbars', '--use-gl=angle',
   '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-  '--ignore-gpu-blocklist'];
+  '--ignore-gpu-blocklist',
+  '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
+  '--host-resolver-rules=MAP * ~NOTFOUND'];
 
 /** Runs inside the page: the seek of the contract. */
 const SEEK = async ([t, meta]: readonly [number, FrameMeta | null])
@@ -183,6 +186,10 @@ export async function openSession(o: OpenOptions): Promise<Session> {
       { width: 1920, height: 1080 });
     const v = probe.video;
     await probe.state.page.context().close();
+    // Before the pool: no page is opened at a size over the limit.
+    const over = checkSpec(v, v.fps ?? 30, o.limits)
+      .find((r) => r.code === 'limit-side');
+    if (over) throw new SceneFault(over);
     const size = { width: Math.round(v.w), height: Math.round(v.h) };
     const pages: PageState[] = [];
     for (let i = 0; i < o.workers; i++) {

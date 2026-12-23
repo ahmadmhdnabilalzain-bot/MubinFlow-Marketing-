@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Re-judges the effects that lost the beat check after their imagery
 // was lifted (LEDGER 4ns, 4nt): ours is shot from the demo page, the
 // rival's pictures are the held ones of the earlier round, and the
@@ -13,6 +14,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { readHeld } from './lib/references.mjs';
 import { verdictCounts } from './lib/verdict-void.mjs';
+
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:picture-place'];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -113,7 +117,8 @@ export async function main(argv) {
       const d = { shuffle: shuffler(round * 7 + r), now: () =>
         new Date().toISOString(),
       judge: checkedSeat(async ({ task, files }) => {
-        const x = await usage.withUsage({ job: JOB, step: 'imagery-judge',
+        const x = await usage.withUsage({ actions: ACTIONS,
+          job: JOB, step: 'imagery-judge',
           role: 'creative-director' }, () => claudeAsk({ model: seat,
           system, task, files }));
         fs.appendFileSync(answers, `--- ${x.model}, USD ${x.costUsd}\n`

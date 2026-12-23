@@ -22,11 +22,11 @@ File: `time-zones-gulf.md`
 
 ### Q3
 Which five scope areas can a Connect link ask for, and which does the
-scheduling service ask for?
+content service ask for?
 
 Expected answer: posting, analytics, comments, messaging, ads. The
-service asks for posting only, adding analytics only if the client
-said yes to the report.
+content service asks for posting and read-only analytics; comments and
+messaging belong to the ads management service (LEDGER 4uo).
 File: `scopes-and-access.md`
 
 ### Q4
@@ -76,12 +76,12 @@ Expected answer: three connected accounts.
 File: `pricing-and-cost.md`
 
 ### Q10
-What does the agency price of a five-account client come to when the
+What does the cost of a five-account client come to when the
 workspace already has 5 accounts?
 
 Expected answer: positions 6 to 10 at $6 is $30, AED 110 of cost; the price is
-the owner's fixed AED 800, so the cost is far under half the price (AED 400) and
-no flag is raised.
+the owner's package price (AED 5,000 or 8,000 a month), so the cost is far
+under half the smaller price (AED 2,500) and no flag is raised.
 File: `pricing-and-cost.md`
 
 ### Q11

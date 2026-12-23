@@ -4,7 +4,9 @@
 // read 2026-12-10: ffmpeg-filters docs (lut3d, hqdn3d, vidstabdetect,
 // vidstabtransform) and the ffmpeg-formats rawvideo output.
 import { execFile } from "node:child_process";
+import { resolve } from "node:path";
 import { promisify } from "node:util";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const exec = promisify(execFile);
 const BIG = { maxBuffer: 1 << 29 };
@@ -17,7 +19,8 @@ export type Raw = { w: number; h: number; frames: Buffer[] };
 /** Runs ffmpeg; returns null when it worked, else its last words. */
 export async function ff(args: string[]): Promise<string | null> {
   try {
-    await exec("ffmpeg", ["-v", "error", "-y", ...args], BIG);
+    const all = ["-v", "error", "-y", ...args];
+    await exec("ffmpeg", all, { ...BIG, ...ffLimit("ffmpeg", all) });
     return null;
   } catch (e) {
     const text = String((e as { stderr?: unknown }).stderr ?? e);
@@ -28,7 +31,8 @@ export async function ff(args: string[]): Promise<string | null> {
 /** True when this ffmpeg build has the named filter. */
 export async function hasFilter(name: string): Promise<boolean> {
   try {
-    const r = await exec("ffmpeg", ["-hide_banner", "-filters"], BIG);
+    const r = await exec("ffmpeg", ["-hide_banner", "-filters"],
+      { ...BIG, ...ffLimit("ffmpeg") });
     return new RegExp(`\\s${name}\\s`).test(String(r.stdout));
   } catch {
     return false;
@@ -41,7 +45,7 @@ export async function sizeOf(file: string):
   try {
     const r = await exec("ffprobe", ["-v", "error", "-select_streams",
       "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0",
-      file], BIG);
+      resolve(file)], { ...BIG, ...ffLimit("ffprobe") });
     const [w, h] = String(r.stdout).trim().split(",").map(Number);
     return w && h ? { w, h } : null;
   } catch {
@@ -60,10 +64,11 @@ export async function rawFrames(file: string, fmt: "gray" | "rgb24",
   const w = even(Math.min(width, src.w));
   const h = even(src.h * w / src.w);
   try {
-    const r = await exec("ffmpeg", ["-v", "error", "-i", file, "-vf",
+    const args = ["-v", "error", "-i", file, "-vf",
       `scale=${w}:${h}:flags=bicubic,format=${fmt}`, "-frames:v",
-      String(max), "-f", "rawvideo", "-pix_fmt", fmt, "-"],
-    { encoding: "buffer", maxBuffer: 1 << 30 });
+      String(max), "-f", "rawvideo", "-pix_fmt", fmt, "-"];
+    const r = await exec("ffmpeg", args, { encoding: "buffer",
+      maxBuffer: 1 << 30, ...ffLimit("ffmpeg", args) });
     const all = r.stdout as Buffer;
     const size = w * h * (fmt === "gray" ? 1 : 3);
     const frames: Buffer[] = [];

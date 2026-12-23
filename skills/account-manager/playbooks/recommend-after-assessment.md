@@ -1,5 +1,10 @@
 # Playbook: the agency recommends, after assessing a client
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-14
 
 **Trigger**: `cost-model` is signed for a client whose `client-brief`
@@ -28,15 +33,15 @@ this path.
 
 ## Social-media quote: two packages from one plan
 
-The calendar was planned once, for the 24-piece month. You do not
-re-plan. You offer two packages, each per week, a month being four
-weeks, at fixed prices (plain AED, no VAT is charged, LEDGER 4io):
+The calendar was planned once, for the 30-piece month. You do not
+re-plan. You offer two packages, counted per month, at fixed prices
+(plain AED, no VAT is charged, LEDGER 4io, 4wn):
 
-- **Package 1, AED 5,000 a month, 16 pieces**: each week a static
-  post, a carousel, a motion-graphics reel and a cinematic reel.
-- **Package 2, AED 8,000 a month, 24 pieces**: each week a static
-  post, a carousel, two motion-graphics reels and two cinematic
-  reels.
+- **Package 1, AED 5,000 per period, 16 pieces**: 4 static posts, 4
+  carousels, 4 motion-graphics reels and 4 cinematic reels.
+- **Package 2, AED 8,000 per period, 30 pieces**: 6 static posts, 8
+  carousels and 16 videos. The client picks the videos; the default
+  is 8 motion-graphics reels and 8 cinematic reels.
 
 Package 1 is a list of piece ids taken from the same calendar rows,
 so nothing is re-planned. The price is not worked out per client:
@@ -116,7 +121,7 @@ receives.
     be chosen until its prices are stated.
     Done when you hold an answer for each sum, dated.
 11. **Plan the tiers.** For a social-media client the tiers are the
-    two packages above (16 and 24 pieces), picked from the one
+    two packages above (16 and 30 pieces), picked from the one
     calendar. For other services: `lean`, `standard`, `ambitious`:
     a monthly
     sum for content and a monthly sum for boosting; which programme
@@ -145,10 +150,11 @@ receives.
     client's yes (4hr; ad spend apart, 4hn); logo package 1,500
     once: the logo, three business card drafts (the client picks one)
     and the company stamp in blue and black as vector files; printing
-    and making the stamp are not included; website 2,000 once. Ask
-    for the website the hosting choice: the client hosts, or we host
-    on Cloudflare for AED 500 a year (Pro plan quoted apart).
-    WhatsApp and email marketing are not offered now.
+    and making the stamp are not included; website 2,000 once. We
+    never host a site: say that a client with a host has it connected
+    there, and one with none yet gets the site as a zip and we connect
+    it when they have one (4qt). WhatsApp and email marketing are not
+    offered now.
     Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier

@@ -2,7 +2,8 @@
 // component or a Svelte component. Each carries the fragment shader and
 // the baked numbers of the chosen settings; no library, no request.
 // Shows the still first; draws live only with WebGL2, no reduced-motion
-// request and no low-power hint; pauses when hidden; cleans up.
+// request and no low-power hint; pauses when hidden or off screen;
+// cleans up.
 import { LOOK_VERTEX, LOOP_SECONDS, marketingLookFragment } from "./glsl";
 import { marketingLookSchema, marketingLookNormalise,
   type MarketingLookSettings } from "./schema";
@@ -18,6 +19,7 @@ const pascal = (s: string): string => s.split(/[^a-z0-9]+/i)
   .map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("");
 
 const MOUNT = `function mfLook(box, cfg) {
+  if (typeof IntersectionObserver !== "function") return () => {};
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator, con = nav.connection || {};
   const low = con.saveData || (nav.deviceMemory && nav.deviceMemory <= 2)
@@ -34,7 +36,8 @@ const MOUNT = `function mfLook(box, cfg) {
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return () => {};
   gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]),
     gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "p");
@@ -44,9 +47,9 @@ const MOUNT = `function mfLook(box, cfg) {
   gl.uniform1fv(u("u_s"), cfg.s); gl.uniform3fv(u("u_c"), cfg.c);
   gl.uniform3f(u("u_b"), ...cfg.b); gl.uniform1f(u("u_n"), cfg.n);
   gl.uniform1f(u("u_g"), cfg.g); gl.uniform1f(u("u_e"), cfg.e);
-  let mx = .5, my = .5, raf = 0, vis = true;
+  let mx = .5, my = .5, raf = 0, vis = true, seen = true;
   const draw = (t) => {
-    const dpr = Math.min(cfg.maxDpr, devicePixelRatio || 1);
+    const dpr = Math.min(cfg.maxDpr, devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(box.clientWidth * dpr));
     const h = Math.max(1, Math.round(box.clientHeight * dpr));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -55,18 +58,33 @@ const MOUNT = `function mfLook(box, cfg) {
     gl.uniform1f(u("u_a"), t * cfg.speed / cfg.loop * Math.PI * 2);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
+  const lost = (e) => { e.preventDefault(); cancelAnimationFrame(raf);
+    cv.remove(); };
+  const free = () => { cancelAnimationFrame(raf); cv.remove();
+    cv.removeEventListener("webglcontextlost", lost);
+    gl.deleteBuffer(buf); gl.deleteProgram(pr);
+    gl.getExtension("WEBGL_lose_context")?.loseContext(); };
+  cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
-  if (rm || low) { draw(cfg.still); return () => cv.remove(); }
-  const tick = (now) => { if (vis) draw(now / 1000);
+  if (rm || low) { draw(cfg.still); return free; }
+  const tick = (now) => { if (vis && seen) draw(now / 1000);
     raf = requestAnimationFrame(tick); };
   const mv = (e) => { const r = box.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width;
     my = 1 - (e.clientY - r.top) / r.height; };
   const vc = () => { vis = document.visibilityState !== "hidden"; };
+  const io = new IntersectionObserver((es) => {
+    seen = es[es.length - 1].isIntersecting; });
+  io.observe(box);
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
+  const q = matchMedia("(prefers-reduced-motion: reduce)");
+  const calm = () => { if (!q.matches) return;
+    cancelAnimationFrame(raf); draw(cfg.still); };
+  q.addEventListener?.("change", calm);
   raf = requestAnimationFrame(tick);
-  return () => { cancelAnimationFrame(raf); cv.remove();
+  return () => { free(); io.disconnect();
+    q.removeEventListener?.("change", calm);
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;
@@ -79,6 +97,7 @@ type MfNav = Navigator & { deviceMemory?: number;
   connection?: { saveData?: boolean } };
 
 function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
+  if (typeof IntersectionObserver !== "function") return () => {};
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator as MfNav, con = nav.connection ?? {};
   const low = con.saveData || (nav.deviceMemory && nav.deviceMemory <= 2)
@@ -96,7 +115,8 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return () => {};
   gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]),
     gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "p");
@@ -107,9 +127,9 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   gl.uniform3f(u("u_b"), cfg.b[0]!, cfg.b[1]!, cfg.b[2]!);
   gl.uniform1f(u("u_n"), cfg.n); gl.uniform1f(u("u_g"), cfg.g);
   gl.uniform1f(u("u_e"), cfg.e);
-  let mx = .5, my = .5, raf = 0, vis = true;
+  let mx = .5, my = .5, raf = 0, vis = true, seen = true;
   const draw = (t: number) => {
-    const dpr = Math.min(cfg.maxDpr, devicePixelRatio || 1);
+    const dpr = Math.min(cfg.maxDpr, devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(box.clientWidth * dpr));
     const h = Math.max(1, Math.round(box.clientHeight * dpr));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -118,18 +138,33 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
     gl.uniform1f(u("u_a"), t * cfg.speed / cfg.loop * Math.PI * 2);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
+  const lost = (e: Event) => { e.preventDefault();
+    cancelAnimationFrame(raf); cv.remove(); };
+  const free = () => { cancelAnimationFrame(raf); cv.remove();
+    cv.removeEventListener("webglcontextlost", lost);
+    gl.deleteBuffer(buf); gl.deleteProgram(pr);
+    gl.getExtension("WEBGL_lose_context")?.loseContext(); };
+  cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
-  if (rm || low) { draw(cfg.still); return () => cv.remove(); }
-  const tick = (now: number) => { if (vis) draw(now / 1000);
+  if (rm || low) { draw(cfg.still); return free; }
+  const tick = (now: number) => { if (vis && seen) draw(now / 1000);
     raf = requestAnimationFrame(tick); };
   const mv = (e: PointerEvent) => { const r = box.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width;
     my = 1 - (e.clientY - r.top) / r.height; };
   const vc = () => { vis = document.visibilityState !== "hidden"; };
+  const io = new IntersectionObserver((es) => {
+    seen = es[es.length - 1]!.isIntersecting; });
+  io.observe(box);
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
+  const q = matchMedia("(prefers-reduced-motion: reduce)");
+  const calm = () => { if (!q.matches) return;
+    cancelAnimationFrame(raf); draw(cfg.still); };
+  q.addEventListener?.("change", calm);
   raf = requestAnimationFrame(tick);
-  return () => { cancelAnimationFrame(raf); cv.remove();
+  return () => { free(); io.disconnect();
+    q.removeEventListener?.("change", calm);
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;
@@ -149,24 +184,48 @@ function config(row: MarketingLookRow, v: MarketingLookSettings): string {
     loop: ${LOOP_SECONDS}, still: ${t.stillAt}, maxDpr: 1.5 }`;
 }
 
+/** A short, repeatable mark of some text (FNV-1a), so two exports on
+ * one page do not share an id. */
+const mark = (s: string): string => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++)
+    h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36);
+};
+
+/** The snippet: the box, then a script that takes the box just before
+ * it, so a copy pasted twice still draws in both. */
+function snippet(row: MarketingLookRow, about: string, grad: string,
+  cfg: string): string {
+  const id = `mf-look-${row.id}-${mark(cfg + grad)}`;
+  return `<!-- ${row.name}: ${about} -->
+<div id="${id}" style="position:relative;overflow:hidden;width:100%;
+height:100%;min-height:320px;background:${grad}"></div>
+<script>
+${MOUNT}
+(function () {
+  var s = document.currentScript, p = s && s.previousElementSibling;
+  mfLook(p && p.id === "${id}" ? p : document.getElementById("${id}"),
+    ${cfg});
+})();
+</script>
+`;
+}
+
 export function marketingLookExport(row: MarketingLookRow,
   v: MarketingLookSettings, format: MarketingLookFormat):
   MarketingLookExported {
   const t = marketingTechniqueById(row.tech);
   const name = pascal(row.name) || "Look";
-  const grad = `linear-gradient(160deg, ${row.colours.join(", ")})`;
+  // The fallback wears the chosen colours, not the look's own.
+  const chosen = marketingLookNormalise(marketingLookSchema(row, t), v);
+  const grad = `linear-gradient(160deg, ${row.colours.map(
+    (c, i) => String(chosen[`colour${i}`] ?? c)).join(", ")})`;
   const cfg = config(row, v);
   let code: string, file: string;
   if (format === "html") {
     file = `${row.id}.html`;
-    code = `<!-- ${row.name}: ${t.about} -->
-<div id="mf-look" style="position:relative;overflow:hidden;width:100%;
-height:100%;min-height:320px;background:${grad}"></div>
-<script>
-${MOUNT}
-mfLook(document.getElementById("mf-look"), ${cfg});
-</script>
-`;
+    code = snippet(row, t.about, grad, cfg);
   } else if (format === "react") {
     file = `${name}.tsx`;
     code = `// ${row.name}: ${t.about}

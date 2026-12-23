@@ -8,9 +8,18 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOOGLE_HOSTS } from "./gemini-door.mjs";
 import {
+  VENDOR_HOSTS, vendorActual, vendorEstimate, vendorRow,
+} from "./usage-vendors.mjs";
+import {
+  anthropicActual, anthropicBatchActual, anthropicBatchSubmitted,
+  anthropicEstimate, BATCH_CREATE, BATCH_RESULTS,
+} from "./usage-anthropic.mjs";
+import {
   interactionAnswer, interactionImage, interactionIn, interactionModel,
   isInteractionsCreate, tableModel,
 } from "./usage-interactions.mjs";
+import { nb3Tokens }
+  from "../../packages/media-gen/src/nb3-rule.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const PRICE_FILE = "tools/lib/usage-prices.json";
@@ -25,11 +34,14 @@ export const PAID_HOSTS = {
   "api.higgsfield.ai": "higgsfield",
   "api.runpod.ai": "runpod", "api.runpod.io": "runpod",
   "rest.runpod.io": "runpod",
+  "api.anthropic.com": "anthropic",
+  ...VENDOR_HOSTS,
 };
 /** What a call with no price row is estimated at, in micros. */
 export const FALLBACK_MICROS = {
   google: 50_000, elevenlabs: 500_000, fal: 1_000_000,
   higgsfield: 500_000, runpod: 10_000, anthropic: 400_000 };
+const VENDOR_HOSTS_BY_NAME = { mailgun: 1, x: 1, scrapecreators: 1 };
 const GOOGLE_PAID = new RegExp(":(generateContent|streamGenerateContent"
   + "|predict|predictLongRunning|embedContent|batchEmbedContents)$");
 const ELEVEN_PAID = new RegExp("/(text-to-speech|text-to-dialogue|"
@@ -56,7 +68,7 @@ export { usd };
 
 /** The request as the meter reads it: the host's provider, the path,
  * and the body as text and as JSON (null when it is not JSON). */
-export function readRequest(url, method, body) {
+export function readRequest(url, method, body, meter) {
   const u = new URL(url);
   const provider = PAID_HOSTS[u.hostname];
   if (!provider) return null;
@@ -67,11 +79,22 @@ export function readRequest(url, method, body) {
     try { json = JSON.parse(body); } catch { json = null; }
   }
   return { provider, method: method.toUpperCase(), path: u.pathname,
-    json, bytes };
+    json, bytes, ...(meter ? { meter } : {}) };
 }
 
 /** Whether the request spends money, by the provider's own routes. */
+const ENDS_ONLY =
+  /^\s*mutation\b[^{]*\{\s*podTerminate\s*\([^()]*\)\s*\}\s*$/;
+
 export function isPaid(r) {
+  if (r.provider in { mailgun: 1, x: 1, scrapecreators: 1 }) {
+    return vendorRow(r) !== null;
+  }
+  if (r.provider === "anthropic") {
+    return r.method === "POST" ? r.path === "/v1/messages"
+      || BATCH_CREATE.test(r.path)
+      : r.method === "GET" && BATCH_RESULTS.test(r.path);
+  }
   if (r.method !== "POST") return false;
   switch (r.provider) {
     case "google": return isInteractionsCreate(r)
@@ -79,7 +102,9 @@ export function isPaid(r) {
     case "elevenlabs": return ELEVEN_PAID.test(r.path);
     case "higgsfield": return !/\/(cancel|estimate)\b/.test(r.path);
     case "runpod": return r.path.includes("graphql")
+      // ending a machine costs nothing and must never be refused
       ? JSON.stringify(r.json ?? "").includes("mutation")
+        && !ENDS_ONLY.test(r.json?.query ?? "")
       : !RUNPOD_FREE.test(r.path);
     default: return true;
   }
@@ -87,15 +112,23 @@ export function isPaid(r) {
 
 /** The model a request names. */
 export function modelOf(r) {
+  if (r.provider === "anthropic") {
+    if (BATCH_CREATE.test(r.path)) {
+      return r.json?.requests?.[0]?.params?.model ?? "unknown";
+    }
+    return BATCH_RESULTS.test(r.path) ? "batch" : r.json?.model ?? "unknown";
+  }
   if (r.provider === "google") {
     if (isInteractionsCreate(r)) return interactionModel(r);
     return /\/models\/([^/:]+)/.exec(r.path)?.[1] ?? "unknown";
   }
   if (r.provider === "elevenlabs") {
     if (/speech-to-text/.test(r.path)) return "scribe_v3";
+    if (isDub(r)) return r.meter?.model ?? "dubbing_v2";
     return r.json?.model_id ?? r.path.split("/").filter(Boolean)[1]
       ?? "unknown";
   }
+  if (r.provider in VENDOR_HOSTS_BY_NAME) return r.provider;
   const parts = r.path.split("/").filter(Boolean);
   if (r.provider === "runpod") return parts.slice(-2, -1)[0] ?? "runpod";
   return parts.join("/").replace(/\/requests\/.*$/, "") || "unknown";
@@ -176,8 +209,24 @@ function scribeEstimate(r) {
     units: { seconds: secs }, rows: [row], basis: "estimate" };
 }
 
+const isDub = (r) => /\/dubbing\//.test(r.path);
+
+/** Dubbing is by the minute of the film and the language. The request
+ * holds neither, so the caller says them: `languages` is what this call
+ * buys (the first one is in the project's charge). */
+function dubEstimate(r, model) {
+  const row = `elevenlabs/${model}`;
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  const seconds = r.meter?.seconds ?? 60;
+  const languages = r.meter?.languages ?? 1;
+  return { micros: p.micros * Math.ceil(seconds / 60) * languages,
+    units: { seconds, languages }, rows: [row], basis: "estimate" };
+}
+
 function elevenEstimate(r, model) {
   if (/speech-to-text/.test(r.path)) return scribeEstimate(r);
+  if (isDub(r)) return dubEstimate(r, model);
   const j = r.json ?? {};
   if (typeof j.text === "string") {
     const row = `elevenlabs/${model}`;
@@ -224,13 +273,49 @@ function falScribeEstimate(r, row) {
     rows: [row], basis: "estimate" };
 }
 
+/** Speech and dubbing on fal (packages/media-gen fal-speech.ts): speech
+ * by the character of the body's text; a dub by the second of film. The
+ * body holds the film as a data address, so its seconds are not known
+ * here: the caller says them, else the 30 s the media path takes is filed
+ * (a figure, never "unknown"). */
+function falVoiceEstimate(r, model) {
+  const row = `fal/${model}`;
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  if (/dubbing/.test(model)) {
+    const secs = r.meter?.seconds ?? 30;
+    return { micros: p.micros * secs, units: { seconds: secs },
+      rows: [row], basis: "estimate" };
+  }
+  const n = String(r.json?.text ?? "").length;
+  return { micros: p.micros * n, units: { characters: n },
+    rows: [row], basis: "estimate" };
+}
+
+/** Nano Banana 3 by the planner's own rule (media-gen nb3-rule): image
+ * tokens by size, the text allowance, the prompt and pictures sent in. */
+function nb3Estimate(j, model) {
+  const t = nb3Tokens(model, j);
+  const rows = ["out-image", "out-text", "in"].map((k) =>
+    `fal/google/nano-banana-3:${k}`);
+  if (!t || rows.some((r) => !priceRow(r))) return { micros: null,
+    units: {}, rows: [], basis: "no-row" };
+  const micros = [t.out, t.text, t.input].reduce((sum, n, i) =>
+    sum + n * priceRow(rows[i]).micros, 0);
+  return { micros, units: { images: t.out, tokensIn: t.input,
+    tokensOut: t.text }, rows, basis: "estimate" };
+}
+
 /** A fal call: the endpoint names the model; film is by the second
- * (Happy Wan at the body's tier, 1080p if none), a picture by its 1K
- * image tokens and the number asked. */
+ * (Happy Wan at the body's tier, 1080p if none), a picture by the
+ * image tokens of the size asked and the number asked. */
 function falEstimate(r, model) {
   const j = r.json ?? {};
   if (/speech-to-text/.test(model)) {
     return falScribeEstimate(r, `fal/${model}`);
+  }
+  if (/^fal-ai\/elevenlabs\/(tts|dubbing)/.test(model)) {
+    return falVoiceEstimate(r, model);
   }
   if (/^meta\/muse-video-2\//.test(model)) {
     return perUnitEstimate(r, "fal/muse-video-2:second", 5);
@@ -239,12 +324,19 @@ function falEstimate(r, model) {
     return perUnitEstimate(r, `fal/alibaba/happy-wan:${
       j.resolution ?? "1080p"}`, 5);
   }
-  if (/^google\/nano-banana-3/.test(model)) {
-    const row = "fal/google/nano-banana-3:out-image";
-    const n = (Number(j.num_images) || 1) * 1120;
+  // only 3.1 has rows; another Flux, or a size with none, is "no-row"
+  if (model.startsWith("blackforestlabs/flux-3.1/")) {
+    return perUnitEstimate(r, `fal/blackforestlabs/flux-3.1:${
+      j.resolution ?? "1k"}`, 1);
+  }
+  if (/^meta\/muse-image-2/.test(model)) {
+    const row = "fal/meta/muse-image-2:image";
+    const n = Number(j.num_images) || 1;
+    if (!priceRow(row)) return perUnitEstimate(r, row, 1);
     return { micros: priceRow(row).micros * n, units: { images: n },
       rows: [row], basis: "estimate" };
   }
+  if (/^google\/nano-banana-3/.test(model)) return nb3Estimate(j, model);
   return perUnitEstimate(r, `fal/${model}`, 5);
 }
 
@@ -267,6 +359,11 @@ export function estimateCall(r) {
   if (r.provider === "google") e = googleEstimate(r, model);
   else if (r.provider === "elevenlabs") e = elevenEstimate(r, model);
   else if (r.provider === "fal") e = falEstimate(r, model);
+  else if (r.provider === "anthropic") {
+    e = anthropicEstimate(r, model, priceRow);
+  } else if (r.provider in VENDOR_HOSTS_BY_NAME) {
+    e = vendorEstimate(r, priceRow);
+  }
   else if (r.provider === "higgsfield") {
     e = perUnitEstimate(r, `higgsfield/${model}`, 5);
   } else e = runpodEstimate(r);
@@ -326,10 +423,19 @@ export function readAnswer(r, e, status, headers, body) {
   const requestId = headers["x-request-id"] ?? headers["request-id"]
     ?? j?.responseId ?? j?.request_id ?? j?.id ?? null;
   if (!ok) return { micros: null, units: e.units, requestId };
+  const read = vendorActual(r, e, j);
+  if (read) return { ...read, requestId };
   if (r.provider === "google") {
     const a = isInteractionsCreate(r)
       ? interactionAnswer(e, j, priceRow, rowModel)
       : googleActual(r, e, j);
+    return { ...(a ?? { micros: null, units: e.units }), requestId };
+  }
+  if (r.provider === "anthropic") {
+    const a = BATCH_RESULTS.test(r.path)
+      ? anthropicBatchActual(Buffer.from(body).toString("utf8"), priceRow)
+      : BATCH_CREATE.test(r.path) ? anthropicBatchSubmitted(j)
+        : anthropicActual(e, j, priceRow);
     return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "elevenlabs") {

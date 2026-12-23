@@ -1,0 +1,223 @@
+W-LAUNCH-LOGO: the launch walk of the logo-and-identity service
+Run: npx vitest run -c vitest.journeys.config.ts \
+  tests/journeys/logo-launch.test.ts   (LOGO_LAUNCH_OUT keeps this story)
+Door: host-prod machines, the real store, a signed Stripe event, the real
+order watch and runJobs. Stood in: the makers and the judging seat (4tr,
+4ts), the intake agent's turns, Stripe's checkout HTTP. USD 0, nothing
+published, nobody contacted. Test prices only (4vi).
+
+=== THE WALK, as printed (English client, then Arabic client) ===
+
+[en] sign-up code mailed to the client; service logo-identity chosen; order demo-bakery-3dc67c-2026-12-20-45d
+[en] logo form signed: name "Demo Bakery", sector food-drink, feelings "warm, friendly, a little playful", uses "Shop sign, boxes, Instagram", direction refined-wordmark
+[en] order total before the payment ask: AED 2,958.21 on 4 lines (picture post on instagram; reel on instagram, 15 seconds; Boosting of published pieces; SEO, GEO, AEO, AIO and SXO)
+[en] paid by a signed event, AED 1,500.00 on 1 line; the production door: {"state":"done","result":{"started":"demo-bakery-3dc67c-2026-12-20-45d"}}
+[en] client sees (after payment, preview): "Logo concept 1.1 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/c1-1
+[en] client sees (after payment, preview): "Logo concept 1.2 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/c1-2
+[en] client sees (after payment, preview): "Logo concept 1.3 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/c1-3
+[en] client sees (after payment, preview): "Logo concept 1.4 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/c1-4
+[en] client sees (after payment, preview): "Logo concept 1.5 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/c1-5
+[en] client sees (after payment, stage): "Your turn: please choose the logo concept you like best. We carry on within a day of your "
+[en] client sees (after payment, stage): "We are now working on your logo concepts. Expect it by 2026-12-08."
+[en] +4 min pick window open: pick:waiting-client
+[en] picked c1-1, changed to c1-2 at +3; a third pick at +8 is locked
+[en] +9 min kit, gates, approval: kit:done, kit-gates:done, approval:done, review:waiting-client
+[en] client sees (kit shown, preview): "Business card draft 1 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/card-1
+[en] client sees (kit shown, preview): "Business card draft 2 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/card-2
+[en] client sees (kit shown, preview): "Business card draft 3 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/card-3
+[en] client sees (kit shown, stage): "You can change your pick for 5 minutes. After that it is locked and we start on your kit."
+[en] client sees (kit shown, stage): "We are now working on the final check of your kit. Expect it by 2026-12-10."
+[en] client sees (kit shown, stage): "We are now working on your logo, business cards, signature and stamp. Expect it by 2026-12"
+[en] client sees (kit shown, stage): "We are now working on the checks on your kit. Expect it by 2026-12-11."
+[en] client sees (kit shown, stage): "Your turn: please approve your logo kit, or tell us what to change. We carry on within a d"
+[en] +12 min the change made, the kit rebuilt: revise:done, kit:done, kit-gates:done, approval:done, review:waiting-client
+[en] client sees (after the change, preview): "Business card draft 1 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/card-1
+[en] client sees (after the change, preview): "Business card draft 2 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/card-2
+[en] client sees (after the change, preview): "Business card draft 3 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/card-3
+[en] client sees (after the change, stage): "We are making the change you asked for. You will get the new version to look at."
+[en] client sees (after the change, stage): "We are now working on the change you asked for. Expect it by 2026-12-10."
+[en] +1512 min reminder due after 24 hours: 2026-12-08:not-connected, 2026-Q4:not-connected, review:waiting-client
+[en] +1632 min delivery: 2026-12-08:not-connected, 2026-Q4:not-connected, delivery:done
+[en] client sees (delivered, stage): "Your logo kit is ready to download. It holds your logo, business cards, email signature, s" -> /client/messages/download/demo-bakery-3dc67c-2026-12-20-45d/1
+[en] client sees (delivered, reminder): "Your logo kit is waiting for you. Open it to approve it or tell us what to change. If we h" -> /client/chat?piece=demo-bakery-3dc67c-2026-12-20-45d/kit
+[en] client sees (delivered, stage): "We are now working on the zip with your guides. Expect it by 2026-12-09."
+[en] client sees (delivered, stage): "Your logo kit is complete. Thank you for working with us."
+[en] reminder to a client with regulated=true: "Your logo kit is waiting for you. Open it to approve it or tell us what to change. If we hear nothing, we will treat it as approved at the 48-hour mark."
+[en] download: logo-kit.zip, 534c3248a77a; files: logo/logo.txt, business-cards/card-1.txt, business-cards/card-2.txt, business-cards/card-3.txt, signature/signature.txt, stamp/round-blue.svg, stamp/round-black.svg, stamp/rect-blue.svg, stamp/rect-black.svg, README.txt, guide/index.html, guide/godaddy.html, guide/namecheap.html, guide/cloudflare.html, guide/squarespace.html, guide/hostinger.html, guide/porkbun.html, guide/ae.html, guide/netlify.html, guide/vercel.html, guide/cloudflare-pages.html, guide/github-pages.html, guide/cpanel.html, guide/dns.html, guide/https.html, guide/check.html, guide/ar/index.html, guide/ar/godaddy.html, guide/ar/namecheap.html, guide/ar/cloudflare.html, guide/ar/squarespace.html, guide/ar/hostinger.html, guide/ar/porkbun.html, guide/ar/ae.html, guide/ar/netlify.html, guide/ar/vercel.html, guide/ar/cloudflare-pages.html, guide/ar/github-pages.html, guide/ar/cpanel.html, guide/ar/dns.html, guide/ar/https.html, guide/ar/check.html
+[en] README.txt (what each is for):
+Your logo kit
+
+logo/            your logo. Use it on your sign, packaging, website
+                 and social pages.
+business-cards/  your business card drafts. Give them to a printer.
+signature/       your email signature. Paste it into your email
+                 settings.
+stamp/           artwork for your company stamp, round and
+                 rectangular, in blue and in black. Give it to your
+                 own stamp maker; it is not an official stamp.
+guide/           how to point your domain and set up hosting.
+
+----
+
+حقيبة شعارك
+
+logo/            شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك.
+business-cards/  مسودات بطاقات العمل. سلّمها إلى المطبعة.
+signature/       توقيع بريدك الإلكتروني. الصقه في إعدادات بريدك.
+stamp/           تصميم ختم شركتك، دائري ومستطيل، بالأزرق وبالأسود.
+                 سلّمه إلى صانع الأختام الذي تختاره؛ وهو ليس ختمًا
+                 رسميًا.
+guide/           كيفية ربط نطاقك وإعداد الاستضافة.
+
+[en] events: intake > brief-confirmed > paid > routes > picked > picked > kit > kit-gates > approved > revision-asked > revision-made > kit > kit-gates > approved > accepted > delivered
+
+[ar] sign-up code mailed to the client; service logo-identity chosen; order demo-bakery-4fe7c2-2026-12-20-45d
+[ar] logo form signed: name "مخبز ديمو", sector food-drink, feelings "دافئ وودود ومرح قليلًا", uses "لافتة المحل والعلب وإنستغرام", direction refined-wordmark
+[ar] order total before the payment ask: AED 2,958.21 on 4 lines (picture post on instagram; reel on instagram, 15 seconds; Boosting of published pieces; SEO, GEO, AEO, AIO and SXO)
+[ar] paid by a signed event, AED 1,500.00 on 1 line; the production door: {"state":"done","result":{"started":"demo-bakery-4fe7c2-2026-12-20-45d"}}
+[ar] client sees (after payment, preview): "Logo concept 1.1 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/c1-1
+[ar] client sees (after payment, preview): "Logo concept 1.2 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/c1-2
+[ar] client sees (after payment, preview): "Logo concept 1.3 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/c1-3
+[ar] client sees (after payment, preview): "Logo concept 1.4 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/c1-4
+[ar] client sees (after payment, preview): "Logo concept 1.5 is ready to look at. Open it to pick it, or tell us what you would change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/c1-5
+[ar] client sees (after payment, stage): "Your turn: please choose the logo concept you like best. We carry on within a day of your "
+[ar] client sees (after payment, stage): "We are now working on your logo concepts. Expect it by 2026-12-08."
+[ar] +4 min pick window open: pick:waiting-client
+[ar] picked c1-1, changed to c1-2 at +3; a third pick at +8 is locked
+[ar] +9 min kit, gates, approval: kit:done, kit-gates:done, approval:done, review:waiting-client
+[ar] client sees (kit shown, preview): "Business card draft 1 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/card-1
+[ar] client sees (kit shown, preview): "Business card draft 2 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/card-2
+[ar] client sees (kit shown, preview): "Business card draft 3 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/card-3
+[ar] client sees (kit shown, stage): "You can change your pick for 5 minutes. After that it is locked and we start on your kit."
+[ar] client sees (kit shown, stage): "We are now working on the final check of your kit. Expect it by 2026-12-10."
+[ar] client sees (kit shown, stage): "We are now working on your logo, business cards, signature and stamp. Expect it by 2026-12"
+[ar] client sees (kit shown, stage): "We are now working on the checks on your kit. Expect it by 2026-12-11."
+[ar] client sees (kit shown, stage): "Your turn: please approve your logo kit, or tell us what to change. We carry on within a d"
+[ar] +12 min the change made, the kit rebuilt: revise:done, kit:done, kit-gates:done, approval:done, review:waiting-client
+[ar] client sees (after the change, preview): "Business card draft 1 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/card-1
+[ar] client sees (after the change, preview): "Business card draft 2 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/card-2
+[ar] client sees (after the change, preview): "Business card draft 3 is ready to look at. Open it to approve it or tell us what to change" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/card-3
+[ar] client sees (after the change, stage): "We are making the change you asked for. You will get the new version to look at."
+[ar] client sees (after the change, stage): "We are now working on the change you asked for. Expect it by 2026-12-10."
+[ar] +1512 min reminder due after 24 hours: 2026-12-08:not-connected, 2026-Q4:not-connected, review:waiting-client
+[ar] +1632 min delivery: 2026-12-08:not-connected, 2026-Q4:not-connected, delivery:done
+[ar] client sees (delivered, stage): "Your logo kit is ready to download. It holds your logo, business cards, email signature, s" -> /client/messages/download/demo-bakery-4fe7c2-2026-12-20-45d/1
+[ar] client sees (delivered, reminder): "Your logo kit is waiting for you. Open it to approve it or tell us what to change. If we h" -> /client/chat?piece=demo-bakery-4fe7c2-2026-12-20-45d/kit
+[ar] client sees (delivered, stage): "We are now working on the zip with your guides. Expect it by 2026-12-09."
+[ar] client sees (delivered, stage): "Your logo kit is complete. Thank you for working with us."
+[ar] reminder to a client with regulated=true: "Your logo kit is waiting for you. Open it to approve it or tell us what to change. If we hear nothing, we will treat it as approved at the 48-hour mark."
+[ar] download: logo-kit.zip, 534c3248a77a; files: logo/logo.txt, business-cards/card-1.txt, business-cards/card-2.txt, business-cards/card-3.txt, signature/signature.txt, stamp/round-blue.svg, stamp/round-black.svg, stamp/rect-blue.svg, stamp/rect-black.svg, README.txt, guide/index.html, guide/godaddy.html, guide/namecheap.html, guide/cloudflare.html, guide/squarespace.html, guide/hostinger.html, guide/porkbun.html, guide/ae.html, guide/netlify.html, guide/vercel.html, guide/cloudflare-pages.html, guide/github-pages.html, guide/cpanel.html, guide/dns.html, guide/https.html, guide/check.html, guide/ar/index.html, guide/ar/godaddy.html, guide/ar/namecheap.html, guide/ar/cloudflare.html, guide/ar/squarespace.html, guide/ar/hostinger.html, guide/ar/porkbun.html, guide/ar/ae.html, guide/ar/netlify.html, guide/ar/vercel.html, guide/ar/cloudflare-pages.html, guide/ar/github-pages.html, guide/ar/cpanel.html, guide/ar/dns.html, guide/ar/https.html, guide/ar/check.html
+[ar] README.txt (what each is for):
+Your logo kit
+
+logo/            your logo. Use it on your sign, packaging, website
+                 and social pages.
+business-cards/  your business card drafts. Give them to a printer.
+signature/       your email signature. Paste it into your email
+                 settings.
+stamp/           artwork for your company stamp, round and
+                 rectangular, in blue and in black. Give it to your
+                 own stamp maker; it is not an official stamp.
+guide/           how to point your domain and set up hosting.
+
+----
+
+حقيبة شعارك
+
+logo/            شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك.
+business-cards/  مسودات بطاقات العمل. سلّمها إلى المطبعة.
+signature/       توقيع بريدك الإلكتروني. الصقه في إعدادات بريدك.
+stamp/           تصميم ختم شركتك، دائري ومستطيل، بالأزرق وبالأسود.
+                 سلّمه إلى صانع الأختام الذي تختاره؛ وهو ليس ختمًا
+                 رسميًا.
+guide/           كيفية ربط نطاقك وإعداد الاستضافة.
+
+[ar] events: intake > brief-confirmed > paid > routes > picked > picked > kit > kit-gates > approved > revision-asked > revision-made > kit > kit-gates > approved > accepted > delivered
+[ar] BREAK LOGO-AR 24 client lines read in English: no Arabic group has a gate record (0 gated)
+
+=== BREAKS FOUND ===
+
+id       what broke                                   state
+-------  -------------------------------------------  ----------------
+B1       logo-run.test failed: two changes asked on   FIXED
+         the logo before the machine ran left one
+         revision pending after "revise" made both,
+         so the order never rebuilt the kit and never
+         reached delivery.
+         Cause: logo-ports.ts eventsAfter recorded one
+         revision-made / fixed for any number asked.
+         Fix: one event per pending ask.
+         (packages/worker-service/src/logo-ports.ts)
+B2       The download link in the delivery mail        FIXED
+         (/client/messages/download/<order>/1) found
+         no file: the logo delivery kept the zip only
+         as base64 in its own record; the web download
+         reads the kept file and the order's delivery
+         row. Fix: the host keeps the zip file (same
+         layout as zip-store) and files the delivery
+         row. (logo-standin.ts, host-prod/src/logo-zip.ts,
+         host-prod/src/logo-wiring.ts)
+B3       The kit said nothing of what each file is     FIXED
+         for. Fix: README.txt in the zip, English and
+         Arabic, naming each folder and its use; the
+         stamp is described as artwork for the client's
+         own stamp maker, not an official stamp.
+         (logo-readme.ts, logo-standin.ts)
+B4       Every client line reads in English for an     LEFT FOR LEAD
+         Arabic client: org/client-arabic/gated.json   (row LOGO-AR)
+         lists no group (no Arabic gate record, 4me).
+         The AR walk records it and passes; it fails
+         once any group is gated while a logo line is
+         still English. Needs the gate run for the
+         logo group: tools/arabic-gate.mjs run client:logo
+B5       The reminder tells a regulated client "we     LEFT FOR LEAD
+         will treat it as approved at the 48-hour
+         mark", but silence never approves a regulated
+         client (logo-client.ts:67, default regulated
+         = true). Needs a second line (en and ar) in
+         org/client-arabic/en.json and ar.json
+         (logo "msg.reminder", en.json:625) and a
+         choice in packages/worker-service/src/
+         logo-client.ts (~line 75): out of my files.
+B6       The logo form (name, sector, feelings, uses)  LEFT FOR LEAD
+         has no page: apps/web/src/app/start/logo does
+         not exist; the form is the staged intake chat
+         (org/intake/logo-identity.json), whose answers
+         land only in the signed intake. The order file
+         (logo-store.ts LogoFile) keeps only the
+         business name, and the stand-in makers read
+         none of the answers. The real makers
+         (tools/lib/logo-run.mjs) must be fed from the
+         signed intake when the pause lifts (4tr).
+B7       Before the payment ask the order shows the    LEFT FOR LEAD
+         tier's lines (picture posts, reel, boosting,
+         SEO: AED 2,958.21); at the ask it becomes one
+         line, AED 1,500.00 (test price). The client
+         sees the wrong total on the orders page until
+         paying. Source: packages/signup/src/flow.ts
+         choose / tiers (order lines are the tier's,
+         not the service's), out of my files.
+B8       The delivered files are text stand-ins        BY DESIGN (4tr)
+         (logo/logo.txt, business-cards/card-N.txt,
+         signature.txt), not logo sets, cards or
+         signatures: visual making is paused. The four
+         stamp files are real SVG. The real builders
+         (packages/business-kit) make cards, signature
+         and vCard and are not yet joined to the order.
+B9       The intake chat refuses to be ready without   NOTE
+         the licence for a client treated as regulated
+         (the default): the journey gives one. The
+         set's own file lists licence as optional
+         (org/intake/logo-identity.json).
+B10      The date lines ("Expect it by 2026-12-08")    NOTE
+         run from the test clock (7 December), not the
+         order's start (20 December); a clock artifact
+         of the world helper, not of the code.
+
+=== CHECKS ===
+journeys: logo-launch (en, ar), logo-run, logo: 7 tests pass.
+worker-service: vitest 439 pass, 1 fail (ads-preflight, fails on the
+base too, not mine); tsc --noEmit clean.
+host-prod: vitest 257 pass, 1 fail (ads-doors, fails on the base too);
+tsc --noEmit clean.
+check-lines ok.

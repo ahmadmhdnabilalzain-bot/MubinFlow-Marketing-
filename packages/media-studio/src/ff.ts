@@ -3,13 +3,14 @@
 // nothing to measure.
 import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const exec = promisify(execFile);
 const BIG = { maxBuffer: 1 << 28 };
 
 /** Runs a program; stdout and stderr come back as text. */
 export async function ff(cmd: string, args: string[]) {
-  const r = await exec(cmd, args, BIG);
+  const r = await exec(cmd, args, { ...BIG, ...ffLimit(cmd, args) });
   return { out: String(r.stdout), err: String(r.stderr) };
 }
 
@@ -59,10 +60,12 @@ export async function ebu(file: string, pan?: string): Promise<Ebu | null> {
 export function thumbs(file: string, w: number, h: number):
 Promise<Uint8Array[]> {
   return new Promise((resolve, reject) => {
-    const p = spawn("ffmpeg", ["-v", "error", "-i", file, "-an", "-vf",
-      `scale=${w}:${h}:flags=area,format=gray`, "-f", "rawvideo", "-"]);
+    const args = ["-v", "error", "-i", file, "-an", "-vf",
+      `scale=${w}:${h}:flags=area,format=gray`, "-f", "rawvideo", "-"];
+    const p = spawn("ffmpeg", args, ffLimit("ffmpeg", args));
     const chunks: Buffer[] = [];
     p.stdout.on("data", (c: Buffer) => chunks.push(c));
+    p.stderr.resume(); // unread warnings would stall the program
     p.on("error", reject);
     p.on("close", (code) => {
       if (code !== 0) return reject(new Error("ffmpeg could not scan"));
@@ -78,10 +81,12 @@ Promise<Uint8Array[]> {
 export async function frameAt(file: string, seconds: number):
 Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    const p = spawn("ffmpeg", ["-v", "error", "-ss", String(seconds), "-i",
-      file, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"]);
+    const args = ["-v", "error", "-ss", String(seconds), "-i", file,
+      "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"];
+    const p = spawn("ffmpeg", args, ffLimit("ffmpeg", args));
     const chunks: Buffer[] = [];
     p.stdout.on("data", (c: Buffer) => chunks.push(c));
+    p.stderr.resume(); // unread warnings would stall the program
     p.on("error", reject);
     p.on("close", (code) => {
       const b = Buffer.concat(chunks);

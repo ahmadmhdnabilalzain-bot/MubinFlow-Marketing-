@@ -1,0 +1,98 @@
+// The words of the team's queue, in both languages. Team screens only:
+// no client reads them.
+import { l, type Lang, type L } from "../owner/model";
+
+export const KINDS: Record<string, L> = {
+  "piece-held": l("A post is held and the client is waiting for it",
+    "منشور محجوز والعميل بانتظاره"),
+  "piece-left": l("A post went out with a remark still open",
+    "مضى منشور وما زالت عليه ملاحظة"),
+  "month-late": l("A month of posts is running late",
+    "محتوى الشهر متأخر"),
+  "video-late": l("A video with an approved script is not made yet",
+    "فيديو بنص معتمد لم يُنجز بعد"),
+  "campaign-unconfirmed": l("A campaign start has no recorded answer. "
+    + "Check the platform before anything is sent again",
+    "أُرسل بدء حملة ولا رد مسجلاً. راجعوا المنصة قبل أي إرسال جديد"),
+  "piece-not-posted": l("An approved piece did not become a post",
+    "قطعة معتمدة لم تتحول إلى منشور"),
+  "issue-reply": l("A website client was asked what the issue is. "
+    + "Read their answer", "سُئل عميل الموقع عن المشكلة. اقرأوا رده"),
+  "comment-unread": l("A client's comment could not be read",
+    "تعذرت قراءة تعليق من العميل"),
+  triage: l("A job gave up or ran slow. Read what was recorded",
+    "مهمة توقفت أو تأخرت. اقرأوا ما سُجل"),
+  "schedule-config-fault": l("The settings of a scheduling order cannot "
+    + "be read, so nothing is planned for it",
+    "تتعذر قراءة إعدادات طلب جدولة، فلا يُخطط له شيء"),
+  "form-flood": l("A website form is far busier than usual. Look whether "
+    + "it is an attack", "نموذج في أحد المواقع يستقبل أكثر من المعتاد "
+    + "بكثير. تحققوا إن كان هجومًا"),
+  "form-unsent": l("Website enquiries could not be e-mailed to a client",
+    "تعذر إرسال استفسارات الموقع إلى العميل بالبريد"),
+  "host-backup-confirmed": l("The client confirmed their host's backup. "
+    + "The launch goes on by itself", "أكد العميل وجود نسخة احتياطية عند "
+    + "المستضيف. ويستمر النشر من تلقاء نفسه"),
+  "silence-setting-unread": l("The client's answer time could not be "
+    + "read, so nothing is approved by silence", "تعذرت قراءة مهلة رد "
+    + "العميل، فلا يُعتمد شيء بالسكوت"),
+  "idea-not-picked": l("A campaign idea is not picked, so nothing is "
+    + "being made", "لم تُختر فكرة الحملة، فلا يُنجز شيء"),
+  "client-not-told": l("A message to a client has not been sent, so "
+    + "nothing is approved by silence", "لم تُرسل رسالة إلى العميل، فلا "
+    + "يُعتمد شيء بالسكوت"),
+};
+export const kindWords = (kind: string, lang: Lang): string =>
+  KINDS[kind]?.[lang] ?? kind;
+
+export const WORDS = {
+  title: l("Team queue", "قائمة الفريق"),
+  lead: l("What is waiting for one of us, the longest first.",
+    "ما ينتظر أحدنا، الأقدم أولاً."),
+  open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),
+  client: l("Client", "العميل"), all: l("All clients", "كل العملاء"),
+  apply: l("Show", "عرض"), order: l("Order", "الطلب"),
+  piece: l("Piece", "القطعة"), recorded: l("What was recorded",
+    "ما سُجل"), view: l("Open the piece or order", "فتح القطعة أو الطلب"),
+  owner: l("Open the order on the dashboard", "فتح الطلب في اللوحة"),
+  back: l("Back to the queue", "العودة إلى القائمة"),
+  take: l("Take it", "أتولاها"), giveBack: l("Give it back", "أتركها"),
+  note: l("What you did", "ما الذي فعلته"),
+  done: l("Mark done", "تمت"), history: l("History", "السجل"),
+  none: l("Nothing is waiting.", "لا شيء بانتظاركم."),
+  noneClosed: l("Nothing closed yet.", "لا شيء مغلقاً بعد."),
+  failed: l("The queue cannot be read just now. Reload the page.",
+    "تتعذر قراءة القائمة الآن. أعيدوا تحميل الصفحة."),
+  gone: l("That item is not on the queue.", "هذا البند ليس في القائمة."),
+  comment: l("The client's words", "كلمات العميل"),
+  caption: l("Caption", "النص"), platform: l("Platform", "المنصة"),
+  day: l("Day", "اليوم"),
+};
+
+export const STATES: Record<string, L> = {
+  open: l("Not taken", "لم يتولها أحد"), taken: l("Taken", "قيد المتابعة"),
+  done: l("Done", "تمت"), released: l("Cleared by itself", "انتهت تلقائياً"),
+};
+export const ACTS: Record<string, L> = {
+  taken: l("took it", "تولاها"), "given-back": l("gave it back", "تركها"),
+  done: l("marked it done", "أنهاها"),
+};
+export const REFUSED: Record<string, L> = {
+  taken: l("A colleague has this one.", "يتولاها أحد الزملاء."),
+  done: l("This one is already closed.", "هذا البند مغلق."),
+  "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
+  "note-long": l("Your note is over 500 letters. Shorten it.",
+    "ملاحظتكم تزيد على 500 حرف. اختصروها."),
+  "not-found": WORDS.gone,
+  failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
+};
+
+/** How long ago, in whole days, hours or minutes. */
+export function ago(at: string, now: number, lang: Lang): string {
+  const min = Math.max(0, Math.floor((now - Date.parse(at)) / 60_000));
+  const f = new Intl.RelativeTimeFormat(lang === "ar"
+    ? "ar-AE-u-nu-latn" : "en-GB");
+  return min >= 1440 ? f.format(-Math.floor(min / 1440), "day")
+    : min >= 60 ? f.format(-Math.floor(min / 60), "hour")
+      : f.format(-min, "minute");
+}

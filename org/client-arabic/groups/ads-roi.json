@@ -1,0 +1,109 @@
+{
+  "en": {
+    "placeOther": "other places",
+    "purchaseOne": "{n} purchase",
+    "purchaseMany": "{n} purchases",
+    "enquiryOne": "{n} enquiry",
+    "enquiryMany": "{n} enquiries",
+    "datesBetween": "between {from} and {to}",
+    "recordedOne": "Your records show {a} {dates}.",
+    "recordedTwo": "Your records show {a} and {b} {dates}.",
+    "valueLine": "The purchases are recorded at AED {value} in all.",
+    "otherCurrency": "{count} in another currency are left out of that.",
+    "sourcesOne": [
+      "The platforms showed {shown} result; your records show ",
+      "{counted}. They count differently, so we do not add them."
+    ],
+    "sourcesMany": [
+      "The platforms showed {shown} results; your records ",
+      "show {counted}. They count differently, so we do not add them."
+    ],
+    "shareFew": [
+      "There are too few recorded customer paths to share the ",
+      "credit between places."
+    ],
+    "shareMore": "{place}: about {low}% to {high}%;",
+    "shareLast": "{place}: about {low}% to {high}%",
+    "shareList": [
+      "Our estimate of where your customers met you on the way ",
+      "to a sale or enquiry, shared by six common methods and shown as ",
+      "a range: {list}. This shows the places along the way, not what ",
+      "caused the sale or enquiry."
+    ],
+    "fewResults": [
+      "There are too few results to tell from chance. We will ",
+      "look again after next month's figures."
+    ],
+    "cannotSay": "We cannot say how much of this came from the ads.",
+    "leftOne": [
+      "{n} record was left out: not valid, outside this month or ",
+      "repeated."
+    ],
+    "leftMany": [
+      "{n} records were left out: not valid, outside this month ",
+      "or repeated."
+    ],
+    "none": [
+      "Sales and enquiries are not measurable yet: no valid record ",
+      "of them was found for this month. To make it measurable, you ",
+      "will record each sale and enquiry, and how each customer heard ",
+      "of you, from {from}; we will read it after four weeks."
+    ]
+  },
+  "ar": {
+    "placeOther": "أماكن أخرى",
+    "purchaseOne": "عملية شراء ({n})",
+    "purchaseMany": "عمليات شراء عددها {n}",
+    "enquiryOne": "استفسار ({n})",
+    "enquiryMany": "استفسارات عددها {n}",
+    "datesBetween": "بين {from} و{to}",
+    "recordedOne": "تُظهر سجلاتكم {a} {dates}.",
+    "recordedTwo": "تُظهر سجلاتكم {a} و{b} {dates}.",
+    "valueLine": [
+      "القيمة الإجمالية للمشتريات المسجلة بالدرهم الإماراتي: ",
+      "{value}."
+    ],
+    "otherCurrency": [
+      "لا تدخل في هذا المبلغ عمليات الشراء بعملة أخرى، وعددها ",
+      "{count}."
+    ],
+    "sourcesOne": [
+      "عدد النتائج التي أظهرتها المنصات {shown}، وعدد ما تُظهره ",
+      "سجلاتكم {counted}. تحتسب كل جهة بطريقتها، لذلك لا نجمع ",
+      "بينهما."
+    ],
+    "sourcesMany": [
+      "عدد النتائج التي أظهرتها المنصات {shown}، وعدد ما تُظهره ",
+      "سجلاتكم {counted}. تحتسب كل جهة بطريقتها، لذلك لا نجمع ",
+      "بينهما."
+    ],
+    "shareFew": [
+      "عدد مسارات العملاء المسجلة قليل جدًّا لتوزيع الفضل ",
+      "بين الأماكن."
+    ],
+    "shareMore": "{place}: نحو {low}% إلى {high}%؛",
+    "shareLast": "{place}: نحو {low}% إلى {high}%",
+    "shareList": [
+      "هذا تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى ",
+      "الشراء أو الاستفسار. حُسب وفق 6 طرق شائعة وعُرض في صورة ",
+      "نطاق: {list}. وهو يبيّن الأماكن في الطريق، لا ما تسبب في ",
+      "الشراء أو الاستفسار."
+    ],
+    "fewResults": [
+      "النتائج قليلة جدًّا فلا نستطيع تمييزها عن المصادفة. ",
+      "سننظر فيها مرة أخرى بعد أرقام الشهر القادم."
+    ],
+    "cannotSay": "لا نستطيع القول كم جاء من هذا من الإعلانات.",
+    "leftOne": "تُرك سجل ({n}): غير صالح أو خارج هذا الشهر أو مكرر.",
+    "leftMany": [
+      "تُركت سجلات عددها {n}: غير صالحة أو خارج هذا الشهر ",
+      "أو مكررة."
+    ],
+    "none": [
+      "المبيعات والاستفسارات غير قابلة للقياس بعد: لم نجد سجلًّا ",
+      "صالحًا لها لهذا الشهر. لجعلها قابلة للقياس، ستسجلون كل عملية ",
+      "بيع واستفسار وكيف عرفكم كل عميل، ابتداءً من {from}؛ وسنقرأ ",
+      "ذلك بعد أربعة أسابيع."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+Round 2, unit visuals-b: live run of the real code
+Headless Chromium with software WebGL, 2026-12-23. No paid call.
+
+page runtime, frames drawn (in view, away, back): {"inView":31,"away":0,"back":3
+0,"afterContextLost":0,"canvasesLeft":0,"stillShown":true}
+html export with the same effect twice, canvases per box: [1,1,1]
+extra shader, frames (in view, away, after reduced motion): {"inView":30,"away":
+0,"calm":0,"mode":"still"}
+mockup studio, textures after 1 and 40 paints, then put away: {"first":5,"later"
+:5,"contextLost":true}
+cloth of 720 by 900 running 12 s: {"before":"live","after":"still","framesDrawn"
+:25,"canvas":[864,1080]}
+
+Follow-up, site runtime: real Chromium (SwiftShader), the shipped source
+bundled into a page (tests/round2-page.browser.test.ts, 14 cases).
+- A box resized from 400x240 to 200x400: the retro background canvas
+  takes the new shape, live and still. The electric canvas, the hanging
+  badge and the marquee follow their boxes too.
+- A screen video paused before its first frame stays usable and plays
+  when seen again. The hero's fallback video pauses off screen, resumes,
+  and is removed on destroy.
+- Reduced motion switched on while the page is open: spotlight, glare,
+  dock, flowing menu, cursor, tilt, image trail, burn-through and text
+  shader all go still.
+Package run: 1292 passed, 2 skipped. No paid call was made.
+
+Follow-up, relight and pointer: depth-relight 63 passed and proof-cafe
+105 passed, both with browser cases for the resize, lost context and
+reduced-motion behaviour.
+
+Spend stops removed (scripted provider answers, nothing bought):
+- The image source run went through with a USD 1 cap file left behind
+  and USD 5 already on the job's ledger, removed the file, saved the
+  picture and printed the total.
+- The texture proof's port bought 30 stand-in images past a dollar
+  already spent; each call added its line to the ledger.
+- The media port has no price ceiling unless a caller sets one.
+The judging hold and the pre-make checklist were opened by their test
+switches inside these tests only.
+Package runs: image-effects 184 passed; scene-kit 110 passed, 6 skipped.

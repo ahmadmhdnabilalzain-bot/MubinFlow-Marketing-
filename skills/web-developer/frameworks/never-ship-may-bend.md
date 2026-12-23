@@ -72,7 +72,7 @@ not handed on, whatever its merit.
     have not passed. A second script used
     as
     texture must be correct and mean something (`m-mode.md`). The
-    OCR read-back, the shaping check and the three-reader panel all
+    OCR read-back, the shaping check and the Arabic gate (4me) all
     pass it.
 12. **Another maker's work**: a studied site's composition, artwork,
     title art, film, model or words. `wf-flipcards.md` and
@@ -106,8 +106,8 @@ it.
   (`colors-la-garriga.md`); the cost is named to the client first.
 - **3D only with a job.** Bend for a small object that also says
   something (`cat-labs.md`). Ornament with no meaning stays out.
-- **No loader.** Bend when the wait carries the story and can be
-  skipped (`monet-100.md`, `kvart-cafe.md`).
+- **No preloader, ever.** Not a bend: no counter, curtain or mark
+  stands before the content on any site we build.
 - **Sections in the usual order** (promise, proof, offer, action).
   Bend when the product is quick to try and becomes the home page
   (`airtix.md`), with one line before it that says what is different.
@@ -174,7 +174,7 @@ risk note before anything ships. It holds:
    rewriting history.
 5. **Support scope**: who supports what, until when, and what is
    outside (for example "fixes to the animation until day 14; a
-   redesign is a change order").
+   redesign is a new order").
 6. **A closing line**: "this record does not protect: ..." naming the
    loss it cannot cover (lost sales while the page is down, a
    visitor's bad first visit, a client's own brand harm).
@@ -196,7 +196,7 @@ add-to-cart falls 15% against the last week or any frame passes 100 ms.
 Refused lines: "it was tested"; "it is safe on every phone"; "the
 agency approved it".
 Support: fixes and rollback until 2026-12-27; new motion or a redesign
-is a change order.
+is a new order.
 This record does not protect: sales lost while the page is slow, a
 buyer's first bad visit, or the client's own brand harm.
 ```

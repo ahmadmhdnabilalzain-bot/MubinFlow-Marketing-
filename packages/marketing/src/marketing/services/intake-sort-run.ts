@@ -1,9 +1,11 @@
 // Sorts the notes a client wrote and keeps the result on the intake
 // record, beside the notes themselves. The notes are never changed.
 import { marketingOk, marketingRefuse } from "../ports";
-import { marketingDoor, marketingNow } from "./common";
+import { marketingDoor, marketingNow, marketingUnread,
+} from "./common";
 import { MarketingIntakeGapsIn } from "./intake-input";
-import { marketingSortNotes } from "./intake-sort";
+import { MARKETING_SORT_MAX, marketingSortNotes }
+  from "./intake-sort";
 import {
   MARKETING_INTAKE_ROLES, type MarketingIntakeAnswer,
   type MarketingIntakePorts, type MarketingIntakeSettings,
@@ -26,9 +28,12 @@ export async function marketingIntakeSort(
   const screen = s.screen ?? (async () => false);
   const done = await ports.store.transaction(i.client, async (tx) => {
     const held = await tx.get(i.client, "intake", i.client);
+    if (marketingUnread(held)) {
+      return marketingRefuse("store-failed", "the intake cannot be read");
+    }
     if (!held.ok) return marketingRefuse("no-intake", "no intake is stored");
-    const sorted = await marketingSortNotes({ sorter: s.sorter!, screen },
-      i.client, held.record.notesData);
+    const sorted = await marketingSortNotes({ sorter: s.sorter!, screen,
+      atMost: MARKETING_SORT_MAX }, i.client, held.record.notesData);
     const w = await tx.replace(i.client, "intake",
       { ...held.record, sorted, submittedAt: now.instant }, held.version);
     return w.ok ? marketingOk({ count: sorted.length,

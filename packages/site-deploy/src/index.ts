@@ -7,11 +7,13 @@ export type {
   Backup, Deployed, HostAdapter, Probe, Restore, SiteFile, Target,
 } from "./adapter";
 export { HostError } from "./adapter";
-export { HOSTS, HOST_PURPOSE, HOST_TYPES, isHostType } from "./hosts";
+export { HOSTS, HOST_PURPOSE, HOST_TYPES, isHostType, LAUNCH_HOSTS }
+  from "./hosts";
+export type { LaunchHost } from "./hosts";
 export type { HostFacts, HostType } from "./hosts";
 export { buildAccessRequest } from "./request";
 export type { AccessRequest } from "./request";
-export { answerArgs } from "./form";
+export { answerArgs, publicHost } from "./form";
 export type { FormAnswer } from "./form";
 export { scrub, withHost } from "./credential";
 export type { DeployOptions, HostRef } from "./credential";
@@ -21,17 +23,22 @@ export {
   checkStaging, protectedStagingFiles, testModesOk,
 } from "./staging";
 export {
-  applyPlan, isMail, mailDiff, planChanges, planPartHash, restoreZone,
+  applyPlan, isMail, mailDiff, planChanges, planPartHash,
   snapshot,
 } from "./dns";
 export type { Change, DnsProvider, DnsRecord, Plan, Snapshot } from "./dns";
 export { cloudflareDns } from "./cloudflare-dns";
 export { NEVER_TOUCHED, registrarSteps } from "./registrar";
-export { checkRelease, hashOf } from "./release";
+export { checkRelease, fingerprintOf, hashOf, inboxPrint }
+  from "./release";
 export type { ReleaseRecord } from "./release";
 export {
   freeChecks, goLive, PRE_LAUNCH, preLaunchGate, smokeTest,
 } from "./golive";
+export {
+  atRisk, confirmHostBackup, hostBackupGate, hostBackups, hostKey,
+} from "./host-backup";
+export type { BackupConfirm } from "./host-backup";
 export {
   buildHandover, checkRemoval, deleteDue, forgetAccess,
 } from "./handover";
@@ -50,7 +57,38 @@ export { recordProblems, systemResolver } from "./resolve-check";
 export type { Expected, Resolver } from "./resolve-check";
 export { liveCheck } from "./live-check";
 export {
-  readBuild, readBuildOf, writeBuild, type BuildFolder,
+  publishBuild, readBuild, readBuildFiles, readBuildFilesOf, readBuildOf,
+  writeBuild, type BuildFolder,
 } from "./build-folder";
 export { marketingCheckLiveAndFile, type FileLiveInput } from "./live-file";
+export {
+  liveNotice, liveRetryIn, LIVE_RETRY_MS, runAutoLiveCheck,
+} from "./live-auto";
+export type { AutoLiveDeps, LiveNotice } from "./live-auto";
 export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
+export { checkLaunchAccess, LAUNCH_RIGHTS } from "./launch/access";
+export { checkHostAccess, hostFacts } from "./launch/host-check";
+export { goLiveElsewhere, type ElsewhereInput } from "./launch/elsewhere";
+export type { AccessCheck, LaunchRight } from "./launch/access";
+export { runScheduler } from "./scheduler";
+export { provisionForm, type FormFacts } from "./form-provision";
+export { deployForm, planForm, type FormDeploy } from "./form-deploy";
+export { formActions, formServerFaults, FORM_SERVER }
+  from "./form-server";
+export type {
+  LiveState, SchedulerDeps, SchedulerRecords, SchedulerReport,
+} from "./scheduler";
+export {
+  CLOSE_AFTER_MS, ISSUE_AFTER_MS, REMIND_EVERY_MS, SENIOR_SEAT,
+  runOrderRules,
+  type OrderFacts, type OrderRuleState, type OrderWatch,
+} from "./scheduler-orders";
+export { storeOrderWatch, type StepSaid } from "./scheduler-orders-store";
+export { combineWatches, keptOrderWatch, type KeptOrder } from
+  "./scheduler-orders-multi";
+export { flowOrderWatch, type FlowOrders } from "./scheduler-flow";
+export { localFormIds, receiverAction, receiverFiles }
+  from "./receiver-build";
+export type { Receiver } from "./receiver-build";
+export { readPost, split } from "./site-post";
+export { serverTimes } from "./adapters/cloudflare-form";

@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"acbc9e8d8e",
+   "hash":"fe97f29eb2",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
    [17,1,"Taste (shared pack)"],
    [26,2,"How to use it"],
    [36,2,"Operating principles"],
-   [56,2,"Definition of done"],
-   [65,2,"Router"],
-   [96,2,"Studied library"],
-   [114,2,"Routing from agents"]
+   [57,2,"Definition of done"],
+   [66,2,"Router"],
+   [97,2,"Studied library"],
+   [115,2,"Routing from agents"]
   ]},
   {"file":
    "ai-tells.md",
@@ -166,7 +166,7 @@
   ]},
   {"file":
    "routine.md",
-   "hash":"8e5591c137",
+   "hash":"fa5b8e4300",
    "tags":[
    "done","route","steps","benchmark","three","tells","idea","never"
   ],"sections":[
@@ -174,15 +174,15 @@
    [6,2,"0. Visual work: references first (LEDGER 4nt)"],
    [15,2,"1. Benchmark (15 minutes of work, not of prose)"],
    [22,2,"2. Many routes"],
-   [28,2,"3. Kill the first obvious route"],
-   [34,2,"4. Score each route against the benchmark"],
-   [40,2,"5. Push the best"],
-   [47,2,"6. Make it, then strip the slop"],
-   [52,2,"7. Cold re-read (never the author)"],
-   [59,2,"8. Score and hand off"],
-   [65,2,"When the routine is too heavy"],
-   [70,2,"Failure modes"],
-   [80,2,"Choosing"]
+   [30,2,"3. Kill the first obvious route"],
+   [36,2,"4. Score each route against the benchmark"],
+   [42,2,"5. Push the best"],
+   [49,2,"6. Make it, then strip the slop"],
+   [54,2,"7. Cold re-read (never the author)"],
+   [61,2,"8. Score and hand off"],
+   [67,2,"When the routine is too heavy"],
+   [72,2,"Failure modes"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "score-sheet.md",
@@ -200,65 +200,65 @@
   ]},
   {"file":
    "slop-arabic.md",
-   "hash":"1affca3e35",
+   "hash":"9a00010d7f",
    "tags":[
-   "tells","arabic","check","words","attested-usage","gulf","line",
-   "brief"
+   "tells","arabic","check","words","attested-usage","gulf","lines",
+   "briefed"
   ],"sections":[
    [1,1,"Arabic writing slop"],
-   [10,2,"Register"],
-   [22,2,"Calques and translated idioms"],
-   [34,2,"Over-vowelling and diacritics"],
-   [41,2,"Rhythm and shape"],
-   [50,2,"Typography and mixing scripts"],
-   [58,2,"Cultural check"],
-   [65,2,"The attested-usage note"],
-   [74,2,"Failure modes"],
-   [84,2,"Choosing"]
+   [11,2,"Register"],
+   [23,2,"Calques and translated idioms"],
+   [35,2,"Over-vowelling and diacritics"],
+   [42,2,"Rhythm and shape"],
+   [51,2,"Typography and mixing scripts"],
+   [59,2,"Cultural check"],
+   [66,2,"The attested-usage note"],
+   [75,2,"Failure modes"],
+   [85,2,"Choosing"]
   ]},
   {"file":
    "slop-design-sound.md",
-   "hash":"8d1a4eb1e4",
+   "hash":"b781364964",
    "tags":[
    "tell","voice","every","music","arabic","cards","check","design"
   ],"sections":[
    [1,1,"Design and sound slop"],
-   [3,2,"Design"],
-   [35,2,"Sound, music and voice"],
-   [54,2,"Failure modes"],
-   [61,2,"Choosing"]
+   [6,2,"Design"],
+   [38,2,"Sound, music and voice"],
+   [57,2,"Failure modes"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "slop-english.md",
-   "hash":"4794cb367d",
+   "hash":"8f4cf822ae",
    "tags":[
-   "tell","every","list","name","line","reader","editing","fact"
+   "tell","list","every","name","line","reader","editing","fact"
   ],"sections":[
    [1,1,"English writing slop"],
-   [9,2,"Staging instead of stating"],
-   [23,2,"Rhythm by rule"],
-   [36,2,"Inflation and borrowed authority"],
-   [54,2,"Formatting by rule"],
-   [62,2,"Leftovers"],
-   [72,2,"Wrong reader"],
-   [77,2,"Brand voice check"],
-   [83,2,"When not to edit"],
-   [88,2,"Failure modes"],
-   [95,2,"Choosing"]
+   [12,2,"Staging instead of stating"],
+   [26,2,"Rhythm by rule"],
+   [39,2,"Inflation and borrowed authority"],
+   [57,2,"Formatting by rule"],
+   [65,2,"Leftovers"],
+   [75,2,"Wrong reader"],
+   [80,2,"Brand voice check"],
+   [86,2,"When not to edit"],
+   [91,2,"Failure modes"],
+   [98,2,"Choosing"]
   ]},
   {"file":
    "slop-picture-film.md",
-   "hash":"77226f2034",
+   "hash":"645423c48d",
    "tags":[
-   "tells","frame","every","hands","method","models","first","grade"
+   "tells","frame","method","every","hands","models","first","grade"
   ],"sections":[
    [1,1,"Picture and film slop"],
-   [9,2,"Stills"],
-   [32,2,"Clips"],
-   [46,2,"Edit and grade"],
-   [55,2,"Review method"],
-   [65,2,"Failure modes"],
-   [73,2,"Choosing"]
+   [10,2,"Stills"],
+   [33,2,"Clips"],
+   [47,2,"Edit and grade"],
+   [56,2,"Review method"],
+   [66,2,"Failure modes"],
+   [74,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -519,7 +519,7 @@
   ]},
   {"file":
    "gulf-foundry.md",
-   "hash":"97f0c3a7b8",
+   "hash":"b9b2c0e18f",
    "tags":[
    "mark","beside","idea","name","suits","cards","foundry","page"
   ],"sections":[
@@ -595,7 +595,7 @@
   ]},
   {"file":
    "gulf-simply-brazilian.md",
-   "hash":"78695070d7",
+   "hash":"57301b270c",
    "tags":[
    "back","colour","cards","patterns","yellow","suits","coffee","origin"
   ],"sections":[
@@ -702,7 +702,7 @@
   ]},
   {"file":
    "helvetimart.md",
-   "hash":"d290e087b2",
+   "hash":"7360584558",
    "tags":[
    "tiles","black","colour","flags","line","suits","branches","cards"
   ],"sections":[
@@ -732,7 +732,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0a5be84272",
+   "hash":"e48631097d",
    "tags":[
    "cards","page","scripts","arabic","names","seen","average",
    "restaurant"
@@ -742,8 +742,8 @@
    [23,2,"The pieces"],
    [78,2,"Ten patterns that separate the top from the average"],
    [130,2,"By business category"],
-   [152,2,"What the Gulf and Arabic pieces do well"],
-   [177,2,"Gulf-made cards"],
+   [152,2,"What the UAE and Arabic pieces do well"],
+   [177,2,"Dubai-made cards"],
    [235,2,"Not captured, or captured and not studied"],
    [259,2,"Choosing"]
   ]},
@@ -765,7 +765,7 @@
   ]},
   {"file":
    "little-italy-amman.md",
-   "hash":"2d320cce6c",
+   "hash":"cdc6544ad5",
    "tags":[
    "seals","crest","navy","restaurant","script","blind","cards","paper"
   ],"sections":[
@@ -1240,7 +1240,7 @@
   ]},
   {"file":
    "culture-pass-club.md",
-   "hash":"47c8870adc",
+   "hash":"1e6dccee05",
    "tags":[
    "frames","gold","monogram","page","pattern","pictures","small",
    "stroke"
@@ -1348,7 +1348,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"4eecf66eb8",
+   "hash":"f5d3992f3f",
    "tags":[
    "pentagram","same","arabic","mark","page","media","morcos",
    "mastercard"
@@ -1356,7 +1356,7 @@
    [1,1,"Logos and identities: studied library"],
    [11,2,"The pieces"],
    [56,2,"Ten patterns that separate the top from the average"],
-   [94,2,"What the Gulf and Arabic pieces do well"],
+   [94,2,"What the UAE and Arabic pieces do well"],
    [118,2,"Captures that failed, and why"],
    [139,2,"Choosing"]
   ]},
@@ -1392,7 +1392,7 @@
   ]},
   {"file":
    "m7.md",
-   "hash":"d34f4b6ff3",
+   "hash":"65d55bd020",
    "tags":[
    "mark","gaps","name","parts","seven","suits","white","blocks"
   ],"sections":[
@@ -1590,7 +1590,7 @@
   ]},
   {"file":
    "perfume-palace.md",
-   "hash":"c0b07b6fd5",
+   "hash":"98cb7c518b",
    "tags":[
    "name","perfume","wordmark","scent","gold","house","suits","brand"
   ],"sections":[
@@ -1829,7 +1829,7 @@
   ]},
   {"file":
    "blacksun-rightmove.md",
-   "hash":"bfc57eed53",
+   "hash":"c937f168e9",
    "tags":[
    "page","look","report","accents","business","charts","data","mint"
   ],"sections":[
@@ -2014,7 +2014,7 @@
   ]},
   {"file":
    "park-st-george.md",
-   "hash":"6c48337e30",
+   "hash":"fe142d06c3",
    "tags":[
    "plans","page","print","tint","flat","paper","stock","suits"
   ],"sections":[
@@ -2214,7 +2214,7 @@
   ]},
   {"file":
    "so-3dd-book.md",
-   "hash":"6aaa8593e0",
+   "hash":"3a1e93f4e5",
    "tags":[
    "white","models","works","book","clients","company","cover","profile"
   ],"sections":[
@@ -2229,7 +2229,7 @@
   ]},
   {"file":
    "so-bombardier-above.md",
-   "hash":"8e07f6838b",
+   "hash":"f0b0a7ee83",
    "tags":[
    "book","feeling","page","suits","word","clients","cover","debossed"
   ],"sections":[
@@ -2244,9 +2244,9 @@
   ]},
   {"file":
    "so-trafalgar-one.md",
-   "hash":"0db63a5018",
+   "hash":"35148b99f0",
    "tags":[
-   "page","clock","feature","property","single","suits","agents",
+   "page","property","clock","feature","single","suits","agents",
    "brochure"
   ],"sections":[
    [1,1,"Trafalgar One penthouse brochure (SO Creative)"],
@@ -3178,18 +3178,47 @@
    [64,2,"Suits and does not suit"]
   ]},
   {"file":
+   "igloo-inc.md",
+   "hash":"f25ffdefbf",
+   "tags":[
+   "change","crystals","camera","igloo","page","ring","words","lights"
+  ],"sections":[
+   [1,1,"Igloo Inc."],
+   [15,2,"1. Page list"],
+   [22,2,"2. Arrival"],
+   [32,2,"3. Shot list"],
+   [84,2,"4. Models and scenes"],
+   [97,2,"5. Materials, light, effects"],
+   [108,2,"6. Colour and theme"],
+   [115,2,"7. Type"],
+   [123,2,"8. Layout"],
+   [129,2,"9. Menu and moving about"],
+   [134,2,"10. Page changes"],
+   [140,2,"11. Buttons, links, cursor"],
+   [154,2,"12. Play"],
+   [163,2,"13. Pictures and film"],
+   [167,2,"14. Sound"],
+   [174,2,"15. Words"],
+   [181,2,"16. How it sells"],
+   [187,2,"17. Phone"],
+   [198,2,"18. Speed"],
+   [212,2,"19. The owner's words"],
+   [223,2,"20. Why it feels expensive"],
+   [233,2,"21. For our agents"]
+  ]},
+  {"file":
    "index.md",
-   "hash":"a63da644bf",
+   "hash":"491787704b",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [75,2,"Ten patterns that separate the top from the average"],
-   [127,2,"Gulf and Arabic pieces"],
-   [182,2,"Gulf government services"],
-   [215,2,"Not studied"],
-   [264,2,"Choosing"]
+   [76,2,"Ten patterns that separate the top from the average"],
+   [128,2,"Gulf and Arabic pieces"],
+   [183,2,"Gulf government services"],
+   [216,2,"Not studied"],
+   [265,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
@@ -3283,7 +3312,7 @@
   ]},
   {"file":
    "made-good.md",
-   "hash":"6f9fa1a2f9",
+   "hash":"ba1f54747b",
    "tags":[
    "house","stage","photographs","building","colour","duration",
    "finished","home"

@@ -9,6 +9,12 @@
 // The endpoint id and the key are the host's; nothing here reads the
 // environment. Costs are not computed here: the host's money check
 // runs before this is called.
+import {
+  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
+  scope, unknownWords, type Claim,
+} from "../../../tools/lib/paid-jobs.mjs";
+import { bookEnd } from "../../../tools/lib/usage.mjs";
+import { fetchHttp, withTimeout } from "./http";
 import type { Http } from "./types";
 
 const BASE = "https://api.runpod.ai/v2";
@@ -24,14 +30,26 @@ export type FilmCode = "not-configured" | "too-big" | "refused"
   | "failed";
 export type FilmAnswer =
   | { ok: true; video: Uint8Array; frames: Uint8Array[];
-    renderer: string; gpu: boolean; seconds: number }
+    renderer: string; gpu: boolean; seconds: number;
+    /** Call once the film is stored: the job's record is then let go. */
+    stored?: () => void }
   | { ok: false; code: FilmCode; message: string };
 export type FilmDeps = {
   endpointId?: string | undefined; key?: string | undefined; http: Http;
   sleep?: (ms: number) => Promise<void>;
   /** Most milliseconds to wait for the film; 600,000 if unset. */
   maxWaitMs?: number;
+  /** Most milliseconds for one call; 120,000 if unset. */
+  requestMs?: number;
+  /** Where open jobs are recorded; the home folder if unset and `http`
+   * is the real one. */
+  jobs?: string | undefined;
+  /** Whose film it is: one client never collects another's. */
+  client?: string;
 };
+
+/** RunPod keeps a finished job's answer for a short time only. */
+const KEPT_MS = 2 * 3_600_000;
 
 const no = (code: FilmCode, message: string): FilmAnswer =>
   ({ ok: false, code, message });
@@ -106,14 +124,22 @@ async function waitFor(d: FilmDeps, key: string, base: string,
         + `(${(e as Error).message})`, key));
     }
     const j = json(r.body);
-    if (r.status >= 400 || !j) return no("failed",
-      `runpod film ${id}: status answered HTTP ${r.status}`);
+    // any other bad answer leaves the job to be looked up again
+    if (r.status >= 400 && r.status !== 404) return no("failed",
+      `runpod film ${id}: status unreadable (HTTP ${r.status})`);
+    if (r.status === 404) return no("failed",
+      `runpod film ${id}: status answered HTTP 404`);
+    // an answer that cannot be read says nothing about the job
+    if (!j) return no("failed",
+      `runpod film ${id}: status unreadable (no answer in it)`);
     if (END.includes(j.status)) return j;
     if (spent >= (d.maxWaitMs ?? 600_000)) {
-      await d.http({ method: "POST", url: `${base}/cancel/${id}`,
+      const c = await d.http({ method: "POST", url: `${base}/cancel/${id}`,
         headers: head(key) }).catch(() => undefined);
-      return no("failed", `runpod film ${id} did not finish in time `
-        + "and was cancelled; the time it ran may be charged");
+      return no("failed", c && c.status < 300 ? `runpod film ${id} did not `
+        + "finish in time and was cancelled; the time it ran may be charged"
+        : `runpod film ${id}: status unreadable (not finished, and not `
+          + "cancelled)");
     }
     await sleep(gap); spent += gap; gap = Math.min(gap * 2, 8000);
   }
@@ -135,30 +161,74 @@ function answerOf(s: any, id: string, key: string): FilmAnswer {
   return no(codeOf(words), `runpod film ${id} ended ${s.status}: ${words}`);
 }
 
-/** Films a built site or a public page on the GPU studio. */
+/** Submits the film once; its job id, or why there is none. */
+async function submit(deps: FilmDeps, key: string, base: string,
+  input: object, open: Claim): Promise<{ id: string } | FilmAnswer> {
+  let sub;
+  // noted before it is sent: a run killed now does not buy it again
+  open.put({ unknown: true });
+  try {
+    sub = await deps.http({ method: "POST", url: `${base}/run`,
+      headers: head(key), body: JSON.stringify({ input,
+        policy: { executionTimeout: 600_000, ttl: 1_800_000 } }) });
+  } catch (e) {
+    if (!mayHaveBeenTaken(e)) open.drop();
+    return no("failed", scrub("runpod film: the submit went out and no "
+      + `answer came; it may have been accepted (${
+        (e as Error)?.message ?? e})`, key));
+  }
+  if (sub.status === 401 || sub.status === 403) {
+    open.drop();
+    return no("refused", "runpod did not accept the key");
+  }
+  const j = json(sub.body);
+  if (sub.status > 299 || !j?.id) {
+    if (sub.status >= 300 && sub.status < 500) open.drop();
+    return no("failed",
+      `runpod film: the submit answered HTTP ${sub.status}`);
+  }
+  open.put({ id: String(j.id), keepMs: KEPT_MS });
+  return { id: String(j.id) };
+}
+
+/** Films a built site or a public page on the GPU studio. A film
+ * already sent for this ask is collected, not bought again. */
 export async function filmSite(ask: FilmAsk, deps: FilmDeps):
 Promise<FilmAnswer> {
   if (!deps.endpointId || !deps.key) return no("not-configured",
     "the GPU studio endpoint or key is not set");
   const problem = askProblem(ask);
   if (problem) return problem;
+  const d = { ...deps,
+    http: withTimeout(deps.http, deps.requestMs ?? 120_000) };
+  const jobs = deps.jobs
+    ?? (deps.http === fetchHttp ? paidJobsDir() : undefined);
   const base = `${BASE}/${deps.endpointId}`;
-  let sub;
+  const input = filmInput(ask);
+  const key = jobs ? jobKey("film", scope(deps.client), deps.endpointId,
+    input) : "";
+  const open = claim(jobs, key);
+  if (open.busy) return no("failed", inProgress("runpod film: this film"));
   try {
-    sub = await deps.http({ method: "POST", url: `${base}/run`,
-      headers: head(deps.key), body: JSON.stringify({
-        input: filmInput(ask), policy: { executionTimeout: 600_000,
-          ttl: 1_800_000 } }) });
-  } catch (e) {
-    return no("failed", scrub("runpod film: the submit went out and no "
-      + `answer came; it may have been accepted (${
-        (e as Error)?.message ?? e})`, deps.key));
+    if (heldUnknown(open.rec)) {
+      return no("failed", `runpod film: ${unknownWords(jobs!, key)}`);
+    }
+    const sent = open.rec?.id ? { id: open.rec.id }
+      : await submit(d, deps.key, base, input, open);
+    if ("ok" in sent) return sent;
+    const done = await waitFor(d, deps.key, base, sent.id);
+    // unreadable is left open; an end or a cancel closes the record
+    if ("ok" in done) {
+      if (done.ok || !/status unreadable/.test(done.message)) open.drop();
+      return done;
+    }
+    const out = answerOf(done, sent.id, deps.key);
+    bookEnd(sent.id, { ok: out.ok,
+      ...(out.ok ? {} : { reason: out.message }) });
+    if (out.ok) return { ...out, stored: () => open.drop() };
+    open.drop();
+    return out;
+  } finally {
+    open.done();
   }
-  if (sub.status === 401 || sub.status === 403) return no("refused",
-    "runpod did not accept the key");
-  const j = json(sub.body);
-  if (sub.status > 299 || !j?.id) return no("failed",
-    `runpod film: the submit answered HTTP ${sub.status}`);
-  const done = await waitFor(deps, deps.key, base, String(j.id));
-  return "ok" in done ? done : answerOf(done, String(j.id), deps.key);
 }

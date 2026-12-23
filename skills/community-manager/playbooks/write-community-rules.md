@@ -1,5 +1,7 @@
 # Playbook: write the community rules
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 A new client, a quarterly review, a level 3 or 4 incident, or a change
@@ -71,7 +73,7 @@ C (client decides); method and a ten-comment table in
    time, then the care route.
 4. A customer's own phone or order detail posted publicly: hide by
    rule, ask for it in private.
-5. Arabic: the automated check and the reader panel; write the
+5. Arabic: the automated check and the Arabic gate (4me); write the
    residual risk in the rules and raise it in writing. Nothing waits
    for a named reader.
 

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4177345f6a",
+   "hash":"6f6979f20c",
    "tags":[
    "read","playbooks","plan","frameworks","client","tasks","manager",
    "dates"
@@ -217,7 +217,7 @@
   ]},
   {"file":
    "daleel-project-plan.md",
-   "hash":"65407e7769",
+   "hash":"92729a75a0",
    "tags":[
    "account-manager","client","build","days","performance-lead","plan",
    "operations-manager","sign-off"
@@ -312,7 +312,7 @@
   ]},
   {"file":
    "tamar-service-plan.md",
-   "hash":"27bb003574",
+   "hash":"6e656681dc",
    "tags":[
    "client","paid","file","plan","mark","owner","price","print"
   ],"sections":[
@@ -327,7 +327,7 @@
   ]},
   {"file":
    "tamar-service-update.md",
-   "hash":"75ac92ea69",
+   "hash":"38e3da81a8",
    "tags":[
    "route","client","routes","items","logo","next","open","update"
   ],"sections":[
@@ -338,7 +338,7 @@
    [26,2,"Needed from you"],
    [30,2,"Approvals waiting"],
    [34,2,"Rounds"],
-   [38,2,"Change orders"],
+   [38,2,"New orders"],
    [42,2,"Open items"],
    [48,2,"Hand-off"]
   ]}
@@ -346,7 +346,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "budget-and-commercials.md",
-   "hash":"ca9b15e419",
+   "hash":"6bfd6dc5dd",
    "tags":[
    "days","costs","cent","forecast","planned","manager","budget","spend"
   ],"sections":[
@@ -401,9 +401,9 @@
   ]},
   {"file":
    "delivery-metrics.md",
-   "hash":"7d774a5485",
+   "hash":"451750bdff",
    "tags":[
-   "item","cent","weekly","finished","count","on-time","rework","time"
+   "item","cent","weekly","count","finished","on-time","rework","time"
   ],"sections":[
    [1,1,"Delivery metrics"],
    [3,2,"When to use it"],
@@ -455,7 +455,7 @@
   ]},
   {"file":
    "estimation-norms.md",
-   "hash":"a7bf2d0e92",
+   "hash":"6df034b56c",
    "tags":[
    "working","days","estimate","times","approval","norms","plan","client"
   ],"sections":[
@@ -629,7 +629,7 @@
   ]},
   {"file":
    "work-breakdown.md",
-   "hash":"fefdf33499",
+   "hash":"20f006ccef",
    "tags":[
    "tasks","work","owner","agents","approval","client","output",
    "breakdown"
@@ -647,7 +647,7 @@
  {"dir":"library/g10","files":[
   {"file":
    "agile-for-marketing.md",
-   "hash":"7a56d20c3e",
+   "hash":"0daacd917b",
    "tags":[
    "sprints","items","planning","work","points","weekly","fixed","goal"
   ],"sections":[
@@ -656,7 +656,7 @@
    [28,2,"Writing a backlog item"],
    [50,2,"Sizing"],
    [70,2,"The sprint goal"],
-   [83,2,"Cadence for a retainer"],
+   [83,2,"Cadence for a package"],
    [95,2,"Choosing"]
   ]},
   {"file":
@@ -787,21 +787,21 @@
   ]},
   {"file":
    "production-coordination.md",
-   "hash":"6d0d54c137",
+   "hash":"c7f8565c50",
    "tags":[
    "shoots","permits","plan","call","location","minutes","shot","sheets"
   ],"sections":[
    [1,1,"Production coordination: shoots, call sheets and wrap"],
    [5,2,"Trigger"],
    [13,2,"Steps"],
-   [50,2,"Day arithmetic, a worked example"],
-   [60,2,"Wrap report fields"],
-   [70,2,"Quality gate"],
-   [80,2,"Choosing"]
+   [51,2,"Day arithmetic, a worked example"],
+   [61,2,"Wrap report fields"],
+   [71,2,"Quality gate"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "project-charter.md",
-   "hash":"c2a7de5b52",
+   "hash":"b59ff66299",
    "tags":[
    "benefits","project","date","charter","plan","client's","named",
    "owner"
@@ -817,7 +817,7 @@
   ]},
   {"file":
    "project-closure.md",
-   "hash":"b9788ad2f8",
+   "hash":"0c68c0c307",
    "tags":[
    "records","closure","date","final","project","accepted","list",
    "signed"
@@ -831,7 +831,7 @@
   ]},
   {"file":
    "quality-plan.md",
-   "hash":"53676213a5",
+   "hash":"30b5a8520b",
    "tags":[
    "fault","checks","gate","plan","found","claim","client","launch"
   ],"sections":[
@@ -957,9 +957,9 @@
   ]},
   {"file":
    "fujairah-change-batch.md",
-   "hash":"1355699b91",
+   "hash":"3f6092f871",
    "tags":[
-   "item","noura","change","owner's","first","paid","poster","shop"
+   "item","noura","first","paid","poster","shop","written","agency's"
   ],"sections":[
    [1,1,"Example: a Fujairah batch of four requests (invented)"],
    [21,2,"The reply"]
@@ -975,19 +975,19 @@
   ]},
   {"file":
    "rak-launch-date-cannot-hold.md",
-   "hash":"afc351a60c",
+   "hash":"46e614517d",
    "tags":[
    "days","april","preview","cost","date","film","hold","opens"
   ],"sections":[
    [1,1,"Example: Ras Al Khaimah launch, a date that cannot hold…"],
    [8,2,"Step 1: back-plan and compare"],
    [16,2,"Step 2: preview rule"],
-   [24,2,"Step 3: options, priced"],
-   [37,2,"Verdict first"]
+   [25,2,"Step 3: options, priced"],
+   [38,2,"Verdict first"]
   ]},
   {"file":
    "retainer-turnaround-clause.md",
-   "hash":"e2f8b32b0b",
+   "hash":"aeb15622a1",
    "tags":[
    "item","days","working","client","clock","commit","stopped","while"
   ],"sections":[
@@ -1011,9 +1011,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "assign-and-brief.md",
-   "hash":"ed128b029b",
+   "hash":"481efd9571",
    "tags":[
-   "brief","task","owner","signed","change","agent","email","signer"
+   "brief","task","owner","signed","agent","email","change","signer"
   ],"sections":[
    [1,1,"Assign and brief"],
    [3,2,"Trigger"],
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "change-control.md",
-   "hash":"ab368b0cf5",
+   "hash":"44090e6292",
    "tags":[
    "change","date","costed","client","request","work","buffer","signed"
   ],"sections":[
@@ -1043,11 +1043,11 @@
    [64,2,"Decision points"],
    [81,2,"Who may instruct, which document wins, ambiguous reques…"],
    [112,2,"Approval matrix"],
-   [130,2,"Quality gate"],
-   [135,2,"Output"],
-   [141,2,"Failure modes"],
-   [149,2,"Effort"],
-   [154,2,"Choosing"]
+   [129,2,"Quality gate"],
+   [134,2,"Output"],
+   [140,2,"Failure modes"],
+   [148,2,"Effort"],
+   [153,2,"Choosing"]
   ]},
   {"file":
    "client-input-chasing.md",
@@ -1070,10 +1070,10 @@
   ]},
   {"file":
    "consolidate-feedback.md",
-   "hash":"6249fd998e",
+   "hash":"0d587f75dc",
    "tags":[
-   "rounds","versions","brief","change","comments","revision","account",
-   "batch"
+   "rounds","versions","brief","comments","account","batch","client",
+   "date"
   ],"sections":[
    [1,1,"Consolidating feedback, rounds and versions"],
    [11,2,"Principles"],
@@ -1106,7 +1106,7 @@
   ]},
   {"file":
    "estimate-and-schedule.md",
-   "hash":"8a58d7f700",
+   "hash":"7f4a069e20",
    "tags":[
    "date","task","days","work","done","buffers","path","plan"
   ],"sections":[
@@ -1159,7 +1159,7 @@
   ]},
   {"file":
    "meeting-kickoff.md",
-   "hash":"c4c9e0129d",
+   "hash":"e807253a8c",
    "tags":[
    "round","date","meeting","needs","first","work","client","dissent"
   ],"sections":[
@@ -1182,7 +1182,7 @@
   ]},
   {"file":
    "meeting-wip.md",
-   "hash":"3acec4dbc9",
+   "hash":"afe11a79a2",
    "tags":[
    "weekly","owner","meeting","items","round","amber","client","close"
   ],"sections":[
@@ -1331,7 +1331,7 @@
   ]},
   {"file":
    "run-cadence.md",
-   "hash":"fc1f1490ac",
+   "hash":"1e05338e98",
    "tags":[
    "week","tasks","client","report","hours","items","forecast",
    "status-report"
@@ -1351,19 +1351,19 @@
   ]},
   {"file":
    "scope-and-acceptance.md",
-   "hash":"52581061b7",
+   "hash":"b8bb5711e4",
    "tags":[
-   "acceptance","baseline","client","scope","reviewed","accepts",
+   "acceptance","client","baseline","scope","reviewed","accepts",
    "against","assumptions"
   ],"sections":[
    [1,1,"Scope, requirements and acceptance"],
    [18,2,"1. Elicit before you plan"],
    [36,2,"2. The baseline"],
    [54,2,"3. Acceptance criteria that can be tested"],
-   [77,2,"4. Holding the line"],
-   [90,2,"Common failures and how to catch them"],
-   [101,2,"Worked example (Tharwa Advisory)"],
-   [116,2,"Choosing"]
+   [78,2,"4. Holding the line"],
+   [91,2,"Common failures and how to catch them"],
+   [102,2,"Worked example (Tharwa Advisory)"],
+   [117,2,"Choosing"]
   ]},
   {"file":
    "stakeholder-map-and-contact-report.md",
@@ -1399,7 +1399,7 @@
   ]},
   {"file":
    "tender-costing.md",
-   "hash":"58f81d7dc2",
+   "hash":"e1cfcd3813",
    "tags":[
    "costing","days","work","managing","director","price","client",
    "contingency"
@@ -1428,15 +1428,15 @@
   ]},
   {"file":
    "project-plan.md",
-   "hash":"7ba03a938a",
+   "hash":"a2621009b8",
    "tags":[
-   "yyyy-mm-dd","dates","agent","task","client","days","plan","start"
+   "yyyy-mm-dd","dates","agent","client","task","days","plan","working"
   ],"sections":[
    [1,1,"Template: project-plan"]
   ]},
   {"file":
    "service-plan.md",
-   "hash":"9b3850fc7f",
+   "hash":"d111cfe43d",
    "tags":[
    "yyyy-mm-dd","client","date","next","items","paid","counts","name"
   ],"sections":[
@@ -1444,7 +1444,7 @@
   ]},
   {"file":
    "service-update.md",
-   "hash":"0a5a7e25f3",
+   "hash":"b02915e8e6",
    "tags":[
    "yyyy-mm-dd","client","item","date","next","open","service-update",
    "least"

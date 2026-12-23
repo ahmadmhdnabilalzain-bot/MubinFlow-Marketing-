@@ -1,0 +1,100 @@
+capc-bg-liquid live proof, 2026-12-21 (LEDGER 4vy, 4kg)
+Real module, headless Chromium with software WebGL2. No fal, no model call. Nothing judged (4tr).
+
+desktop-1440 (1440 wide), motion on:
+  ok   metaballs mode live (ready)
+  ok   ferro mode live (ready)
+  ok   metal-en mode live (ready)
+  ok   metal-ar mode live (ready)
+  ok   metaballs drew 92 frames
+  ok   metaballs not black: 41.7% lit, range 242
+  ok   metaballs moves with the pointer: 19.69/255
+  ok   ferro drew 46 frames
+  ok   ferro not black: 38.8% lit, range 239
+  ok   ferro moves with the pointer: 4.68/255
+  ok   metal-en drew 93 frames
+  ok   metal-en not black: 100.0% lit, range 173
+  ok   metal-en moves with the pointer: 1.37/255
+  ok   metal-en frame 576x325 matches mask 576x324 (within 1 px)
+  ok   metal-en mask has 3142 inner samples
+  ok   metal-en outside the mask is clear: 1 of 31891 touched
+  ok   metal-en inside the mask is painted: 100.0%
+  ok   metal-ar drew 140 frames
+  ok   metal-ar not black: 100.0% lit, range 173
+  ok   metal-ar moves with the pointer: 1.16/255
+  ok   metal-ar frame 576x325 matches mask 576x324 (within 1 px)
+  ok   metal-ar mask has 2871 inner samples
+  ok   metal-ar outside the mask is clear: 0 of 33648 touched
+  ok   metal-ar inside the mask is painted: 100.0%
+  ok   no page errors (0)
+
+phone-375 (375 wide), motion on:
+  ok   metaballs mode live (ready)
+  ok   ferro mode live (ready)
+  ok   metal-en mode live (ready)
+  ok   metal-ar mode live (ready)
+  ok   metaballs drew 80 frames
+  ok   metaballs not black: 36.2% lit, range 240
+  ok   metaballs moves with the pointer: 7.02/255
+  ok   ferro drew 77 frames
+  ok   ferro not black: 55.8% lit, range 236
+  ok   ferro moves with the pointer: 3.69/255
+  ok   metal-en drew 151 frames
+  ok   metal-en not black: 100.0% lit, range 161
+  ok   metal-en moves with the pointer: 0.97/255
+  ok   metal-en frame 343x293 matches mask 343x292 (within 1 px)
+  ok   metal-en mask has 497 inner samples
+  ok   metal-en outside the mask is clear: 0 of 17119 touched
+  ok   metal-en inside the mask is painted: 100.0%
+  ok   metal-ar drew 74 frames
+  ok   metal-ar not black: 100.0% lit, range 161
+  ok   metal-ar moves with the pointer: 0.75/255
+  ok   metal-ar frame 343x293 matches mask 343x292 (within 1 px)
+  ok   metal-ar mask has 553 inner samples
+  ok   metal-ar outside the mask is clear: 0 of 17863 touched
+  ok   metal-ar inside the mask is painted: 100.0%
+  ok   no page errors (0)
+
+reduced-1440 (1440 wide), reduced motion:
+  ok   metaballs is the still tier, 0 frames
+  ok   ferro is the still tier, 0 frames
+  ok   metal-en is the still tier, 0 frames
+  ok   metal-ar is the still tier, 0 frames
+  ok   metaballs poster not black: 30.0% lit
+  ok   ferro poster not black: 24.0% lit
+  ok   metal-en poster not black: 100.0% lit
+  ok   metal-en poster has paint, range 182
+  ok   metal-ar poster not black: 100.0% lit
+  ok   metal-ar poster has paint, range 182
+
+reduced-375 (375 wide), reduced motion:
+  ok   metaballs is the still tier, 0 frames
+  ok   ferro is the still tier, 0 frames
+  ok   metal-en is the still tier, 0 frames
+  ok   metal-ar is the still tier, 0 frames
+  ok   metaballs poster not black: 17.9% lit
+  ok   ferro poster not black: 25.5% lit
+  ok   metal-en poster not black: 100.0% lit
+  ok   metal-en poster has paint, range 174
+  ok   metal-ar poster not black: 100.0% lit
+  ok   metal-ar poster has paint, range 161
+
+spend: USD 0.00 (no fal call, no model call)
+RESULT: every check passed
+
+Tests (packages/site-runtime, src/fx/bg-liquid, 6 files, 30 tests):
+  before the change (module files removed): 6 of 6 files fail to load
+  after: 6 files, 30 tests pass (pointer force bounded, mask to logo or
+  word, poster frame for the still tier, no black frames, loop, seed,
+  Chromium mount live and reduced motion)
+Whole package: 64 files pass; 1 test fails, tests/post-chain.test.ts,
+  which fails the same way on the base. tsc --noEmit passes; the node
+  tsconfig reports 2 errors in tests/web-b-alpha-review.test.ts, also on
+  the base. check-lines and pool ingest-check pass.
+Files: packages/site-runtime/src/fx/bg-liquid (sim, metaballs, ferro,
+  metal-paint, poster, gl, live, index), lab/cap-map/web-c/bg-liquid
+  (page, entry, build, prove, harness, two vector-kit wordmarks, out/).
+Reuse: scenes/math (clamp, damp, rng), capabilities (Env, pixelRatioCap),
+  shaders/fallback (tierFor), brand-kit colour, vector-kit wordmark. The
+  full-screen liquid looks in shader-library and shader-extra stay as they
+  are: none takes a mask, a pointer force or a poster frame.

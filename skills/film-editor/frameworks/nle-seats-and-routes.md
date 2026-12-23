@@ -64,7 +64,7 @@ an application you cannot open. Control names per application are in the
 ## DaVinci Resolve
 
 - Senior use: cut and Edit pages, Fusion, Color and Fairlight in one
-  project; Studio's AI tools; the free version for grading and conform.
+  project; Studio's smart tools; the free version for grading and conform.
 - Facts read [S23]: Studio costs USD 295 once; the free version works with
   8-bit formats up to 60 fps and UHD 3840 x 2160 and includes multi-user
   collaboration and HDR grading; Studio adds 10-bit up to 120 fps and
@@ -121,7 +121,7 @@ an application you cannot open. Control names per application are in the
 | Client's own editor must open the cut | EDL or OTIO, plus reference |
 | Mac turnaround, same day | FCPXML to a person with Final Cut |
 | Grade at UHD, 8-bit | free Resolve, person's hands |
-| Grade above that, or AI tools | Studio holder, outside the agency |
+| Grade above that, or smart tools | Studio holder, outside the agency |
 | Titles with live templates | After Effects person (see AE file) |
 | Nothing leaves the agency | the suite and `film_finish` |
 

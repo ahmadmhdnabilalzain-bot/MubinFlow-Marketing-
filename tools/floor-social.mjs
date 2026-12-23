@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'social-content';
 // The social floor gate (LEDGER 4mg, 4nt): our feed pictures beside the
 // social rivals' own feed pictures, judged blind by the creative
 // director's seat (Claude, metered through the usage gateway).
@@ -28,7 +29,13 @@ import { evidenceNow, referencesOf } from './lib/visual-floor.mjs';
 import { splitRefused } from './lib/refused.mjs';
 import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import { judgeCd, readBrief, readPiece } from './lib/cd-judge.mjs';
+import { orderAsk } from './lib/order-context.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:caption', 'judge:carousel'];
+
+// the service the pool prefix of these judge calls names (4vc)
+const SERVICE = 'social-content';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 
@@ -43,7 +50,7 @@ export function parseArgs(argv) {
         to.push(argv[++i]);
       }
     } else if (['--job', '--subject', '--out', '--seed', '--runs',
-      '--business', '--kind', '--lang', '--piece', '--brief']
+      '--business', '--kind', '--lang', '--piece', '--brief', '--order']
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
@@ -84,10 +91,11 @@ async function once(a, i, seat, claudeAsk) {
   const { buildSystem } = await import('./media-review.mjs');
   const order = panel(a, shuffler(a.seed === undefined ? undefined
     : Number(a.seed) + i));
-  const r = await withUsage({ job: a.job, step: 'floor-social',
-    role: 'creative-director' }, () => claudeAsk({ model: seat,
-    system: buildSystem('creative-director').text, task: taskOf(order),
-    files: order.flatMap((e) => e.files) }));
+  const r = await withUsage({ actions: ACTIONS,
+    job: a.job, step: 'floor-social',
+    role: 'creative-director', service: SERVICE }, () => claudeAsk({
+    model: seat, system: buildSystem('creative-director').text,
+    task: taskOf(order), files: order.flatMap((e) => e.files) }));
   if (r.model !== seat) throw new Error(`seat ${seat}, got ${r.model}`);
   fs.appendFileSync(`${a.out}.answers.txt`, `--- run ${i + 1}\n${r.text}\n`);
   const j = parseScores(r.text, 'ABCD'.slice(0, order.length).split(''));
@@ -108,14 +116,17 @@ export async function main(argv) {
     + `(${r.date}, ${r.reason})`);
   await ensureReferences({ pack: ['creative-director'],
     guidelines: true, evidence: true, pictures: reach });
-  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
+  const claudeAsk = orderAsk(raw, a.order);
   const seat = seatModel();
   const { withUsage } = await import('./lib/usage.mjs');
   const { buildSystem } = await import('./media-review.mjs');
   const fit = await pictureFit({ business: a.business, copy: a.copy,
     files: a.ours, copies: a.copy,
-    ask: async (task, f) => (await withUsage({ job: a.job,
-      step: 'picture-fit', role: 'creative-director' }, () => claudeAsk({
+    ask: async (task, f) => (await withUsage({ actions: ACTIONS,
+      job: a.job,
+      step: 'picture-fit', role: 'creative-director',
+      service: SERVICE }, () => claudeAsk({
       model: seat, system: buildSystem('creative-director').text, task,
       files: stillFiles([f]).files }))).text });
   if (misfits(fit).length) {
@@ -136,8 +147,10 @@ export async function main(argv) {
   const cd = await judgeCd({ kind: a.kind, lang: a.lang, judge: seat,
     piece: readPiece(a.piece), brief: readBrief(a.brief),
     runs: Number(a.runs ?? 1), files: stillFiles(a.ours).files,
-    ask: async (task, files) => (await withUsage({ job: a.job,
-      step: 'cd-judge', role: 'creative-director' }, () => claudeAsk({
+    ask: async (task, files) => (await withUsage({ actions: ACTIONS,
+      job: a.job,
+      step: 'cd-judge', role: 'creative-director',
+      service: SERVICE }, () => claudeAsk({
       model: seat, system: buildSystem('creative-director').text, task,
       files }))) });
   const floor = aggregate(runs);

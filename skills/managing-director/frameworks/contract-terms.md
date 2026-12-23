@@ -1,15 +1,15 @@
-# Contract terms: MSA structure, change orders, termination
+# Contract terms: MSA structure, new orders, termination
 
 Verified: 2026-12-13. Read when drafting or reviewing a master services
-agreement (MSA), a statement of work (SOW), a change order, an exit or a
+agreement (MSA), a statement of work (SOW), a new order, an exit or a
 handover. The agency's standing rules bind every option here: payment in
-advance is final, one revision round, fixed term and no auto-renewal
-(4ea); price is the owner's fixed price and no discount (4ml); nothing goes
+advance is final, two revision rounds, fixed term and no auto-renewal
+(4qr); price is the owner's fixed price and no discount (4ml); nothing goes
 to the owner (4gi). Where a rule below would breach one of those, the
 standing rule wins and the clause is redrafted, never dropped silently.
 
 Map: for the structure of the paper, read "Structure" and "Choosing a
-contract structure"; for extra work, "Change orders"; for ending the
+contract structure"; for extra work, "New orders"; for ending the
 deal, "Termination and handover"; for what the new civil law changes,
 "What the 2026 civil law changes".
 
@@ -66,9 +66,9 @@ does. Starting point, in this order:
    terms; otherwise MSA wins. Silence breeds disputes.
 3. Services and deliverables as counted nouns ([proposal anatomy](
    proposal-and-sow-anatomy.md)). Uncounted work is unlimited.
-4. Fees, payment in advance, VAT shown apart, currency AED.
+4. Fees, payment in advance, no tax line (4ru), currency AED.
 5. Client duties: access, approvals within stated days, one named
-   approver, a single feedback round that is clear and workable (4ea).
+   approver, a single feedback round that is clear and workable (4qr).
    Late client input moves dates one for one and does not stop fees.
 6. Intellectual property and AI output ([IP and AI output](
    ip-and-ai-output-rights.md)).
@@ -82,7 +82,7 @@ does. Starting point, in this order:
 
 When to depart: a single-service order under about AED 5,000 uses the
 one-page variant in the proposal template, with the same six
-non-negotiables: scope count, payment in advance, one revision, IP
+non-negotiables: scope count, payment in advance, two revision rounds, IP
 position, liability limit, forum. Trap: a long MSA signed with a small
 client who cannot read it. Under the standard-form rule a court may
 read it against the agency [S5801]; the short plain page protects more.
@@ -96,14 +96,14 @@ alternatives do not fit.
   Fits: no repeat work expected. Misfit: any client likely to return;
   each new paper reopens every term.
 - **MSA plus SOWs**: a client buying two or more services or any
-  retainer. Fits: terms agreed once, work added fast. Misfit: a
+  package. Fits: terms agreed once, work added fast. Misfit: a
   first-time client who will not sign a long paper before a small job;
   start with one SOW and offer the MSA at the second order.
-- **Retainer SOW (fixed term, counted monthly deliverables)**: steady
+- **Package SOW (fixed term, counted monthly deliverables)**: steady
   content, reporting, community work. Fits: predictable load. Misfit:
-  uncertain scope; a retainer with uncounted work becomes a free-for-all.
+  uncertain scope; a package with uncounted work becomes a free-for-all.
 - **Project SOW with milestones**: build work with an end (website,
-  campaign, film). Fits: fee tied to dated deliverables, change orders
+  campaign, film). Fits: fee tied to dated deliverables, new orders
   clean. Misfit: ongoing management.
 - **Framework agreement with call-off orders**: a large buyer with a
   procurement team that wants a rate schedule and orders as needed. The
@@ -115,42 +115,42 @@ alternatives do not fit.
 
 Why not the others, in one line each, goes into the deal memo.
 
-## Change orders
+## New orders
 
 Rule: any work outside the counted scope, or a change to the signed
-brief, is a change order. It is quoted from the owner's price, rounded up
-to AED 10, and paid before work starts (4ch, 4ea).
+brief, is a new order. It is quoted from the owner's price, rounded up
+to AED 10, and paid before work starts (4ch, 4qr).
 
 Starting point, six steps:
 
 1. Name the trigger in the client's words and quote it back: "A new
    direction for the hero film".
-2. Classify: revision inside the one free round (clear, workable,
+2. Classify: revision inside the two rounds (clear, workable,
    inside the brief), or change (rework, new direction, new deliverable,
    new language, new platform, a deadline cut).
 3. Re-cost: the costing analyst issues a new sheet for the change only.
-4. Send: scope, price with VAT apart, effect on dates, the payment
+4. Send: scope, price with no tax line, effect on dates, the payment
    instruction, a one-line "work starts on payment".
 5. Approval: the named approver replies in writing; a missing reply is not
    approval, though the new civil law lets conduct and custom show
    consent [S5801], so never start unpaid work that could be read as
    agreed.
-6. Log it; the monthly review counts change orders per client.
+6. Log it; the monthly review counts new orders per client.
 
 When to depart: a change that costs less than AED 10 in sheet terms is
 absorbed and logged; say so, so it does not set a habit. Trap: the
 "quick favour" that becomes the baseline. A favour done twice is scope
-in the client's mind; the third request gets a change order.
+in the client's mind; the third request gets a new order.
 
-Choosing: a **change order** fits any new output; an **amended SOW**
+Choosing: a **new order** fits any new output; an **amended SOW**
 fits a change of term, price basis or parties; a **new SOW** fits a new
-service line. A change order misfits a dispute about whether work was
+service line. A new order misfits a dispute about whether work was
 in scope: settle that first from the SOW's counts.
 
 ## Termination and handover
 
 The agency's rule is a fixed term, no cancellation, no auto-renewal,
-and no refund of work in progress (4ea). That shapes every clause:
+and no refund of work in progress (4qr). That shapes every clause:
 
 - **No termination for convenience** by either side. A mutual exit is
   still a cancellation right, so decline it in one sentence and offer
@@ -163,7 +163,7 @@ and no refund of work in progress (4ea). That shapes every clause:
   earned for work done. Federal Decree-Law 51 of 2023 governs
   insolvency; ask the adviser about set-off. [unverified]
 - **Force majeure and hardship**: define events, the notice day, and
-  that paid-for work not yet done is rescheduled, not refunded (4ea).
+  that paid-for work not yet done is rescheduled, not refunded (4qr).
   Where a law gives the client a right, the law prevails `[judgment]`.
 - **Survival**: confidentiality, IP, payment, liability limit, dispute
   clause survive the end.
@@ -175,7 +175,7 @@ and no refund of work in progress (4ea). That shapes every clause:
   about fees: the client's accounts are never hostage, and the agency
   never accepts accounts it would have to hold in its name.
 
-Trap: a client who asks to "pause" the retainer. A pause is a change to
+Trap: a client who asks to "pause" the package. A pause is a change to
 the term: sign an amended SOW with new dates and a new sheet, or the
 fixed term runs on and fees stay due.
 

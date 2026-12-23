@@ -1,5 +1,10 @@
 # Playbook: price and package services
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).
 
@@ -7,7 +12,7 @@ Trigger: a new catalogue item, a proposal that needs a price, an annual
 price review, or a client asking for a discount.
 
 Inputs: the Costing Analyst's cost sheet for the exact package,
-client brief and baseline, `proposal` draft; `change-order` when the
+client brief and baseline, `proposal` draft; `request-routing` when the
 Account Manager asks you to sign off a change to scope, price or dates.
 
 The price rule (4ml): a price is never cost times a number. You quote
@@ -39,16 +44,17 @@ your own. Models and failure modes:
    incremental contribution, expect resistance and offer fewer pieces
    (a new sheet), not a lower price. [judgment]
 6. **Choose the model.** Use the table in [pricing models](
-   ../frameworks/pricing-models.md); default to a retainer with a
+   ../frameworks/pricing-models.md); default to a package with a
    three-period minimum.
 7. **Offer the two social-media packages** at their fixed prices
-   (LEDGER 4hi, 4hj): package 1, 16 pieces in the period, AED 5,000; package
-   2, 24 pieces, AED 8,000; no VAT charged. You do not work out a price
+   (LEDGER 4hi, 4hj, 4wn): package 1, 16 pieces in the period, AED
+   5,000; package 2, 30 pieces (the client picks the videos), AED
+   8,000; no VAT charged. You do not work out a price
    per client for these; a discount or a change to the fixed price is
    the owner's. Done when the
    client sees pieces and counts only, never a model, provider or
    tool.
-8. **Set payment terms.** Monthly in advance for retainers; 50% at start
+8. **Set payment terms.** Monthly in advance for packages; 50% at start
    for projects under AED 60,000; milestones above. [judgment]
 9. **Add the change clause.** A new sheet when a rate or the package
    changes, priced at the owner's fixed price and paid in advance. [judgment]
@@ -116,14 +122,14 @@ sheet and its date, the owner's fixed price, concentration after the win,
 capacity check, gate scores, pitch hours. Fictional example: a sheet
 total of AED 3,700 gives a fee of AED 18,500; concentration 6%.
 
-## Sign off a change-order
+## Sign off a request-routing
 
 Run the gate in [quality governance](../frameworks/quality-governance.md):
 the new sheet at the revised scope, no matching of a
 competitor, extra work
 counted and priced by the owner, media kept off the fee and with the
 client, dates and capacity confirmed, liability and terms unchanged. Your
-Sign-off line goes on the `change-order`; each defect is an Open items
+Sign-off line goes on the `request-routing`; each defect is an Open items
 row. The Account Manager then prepares it for release to the client; a
 price or contract term is never automatic.
 
@@ -142,9 +148,7 @@ the agency cannot stand behind.
 3. **Cash by period**: fee plus media plus anything at cost, for each
    of the first three periods, against the budget. Show what remains
    for creators or extras at cost.
-4. **Round**: the owner's fixed price. Show VAT at 5% on its
-   own line only if the client is registered or has asked; do not
-   assume it.
+4. **Round**: the owner's fixed price, with no tax line (4ru).
 5. **Media**: ads run from an account in the client's name and are
    paid direct. Never the agency's card.
 6. **Start**: hold the start until a signed contract and any licence
@@ -196,7 +200,7 @@ by the cost-sheet check, not the author.
 ## Output
 
 Priced `proposal` (fee section), updated price list (the owner's fixed price);
-Sign-off on any `change-order`.
+Sign-off on any `request-routing`.
 
 ## Failure modes
 
@@ -229,7 +233,7 @@ price whichever shape you choose (4cl, 4gq) [judgment].
   (4hq), its cost lines shown for the margin; the client's ad spend stays on the
   client's card and never enters the sheet. Mixing them overstates the cost.
 - Near alternative: a quote built line by line. Why not: it invites
-  haggling over lines; a package fixes counts and a change order moves
+  haggling over lines; a package fixes counts and a new order moves
   them.
 - Trap: a package with no count of revisions or pieces. Without a
   count, the first request beyond it becomes an argument.

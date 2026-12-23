@@ -6,8 +6,10 @@ import type { MarketingMeeting, MarketingTask } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
 import type { MarketingWalk } from "./orchestrator";
 import {
-  countRuns, marketingExecuteStep, type MarketingReady,
+  countRuns, marketingAll, marketingExecuteStep, marketingStepPaid,
+  stepGate, type MarketingReady,
 } from "./orchestrator-run";
+import { marketingResumePaid } from "./pay-period";
 import { marketingSetTask } from "./orchestrator-tasks";
 import type { MarketingWalkEnv } from "./orchestrator-walk";
 import { MARKETING_PARALLEL_DEFAULT, marketingParallelOf }
@@ -44,7 +46,13 @@ async function waiting(e: MarketingWalkEnv, client: string,
   if (!t.ok) return [];
   const retries = e.options.retries ?? 1;
   const out: MarketingTask[] = [];
+  const gate = stepGate(e.ports, e.deps, "meeting-notes");
   for (const { record: x } of t.records) {
+    if (gate && await marketingResumePaid(e.ports.store, client, x.id,
+      period, gate)) {
+      out.push({ ...x, state: "queued" });
+      continue;
+    }
     if (x.state === "queued") { out.push(x); continue; }
     if (x.state !== "failed") continue;
     const runs = await e.ports.store.list(client, "agent-run",
@@ -90,10 +98,11 @@ export async function marketingMeetingTurn(e: MarketingWalkEnv,
   for (const t of todo.slice(0, most)) {
     if (await countRuns(e.ports, client, period) + batchOf.length
       >= limit) { bound = true; break; }
-    batchOf.push(ready(t));
+    if (await marketingStepPaid(e.ports, e.deps, t, period, w,
+      now.instant)) batchOf.push(ready(t));
   }
   if (bound) { w.boundReached = true; await tellBound(e, client, period); }
-  await Promise.all(batchOf.map((r) => marketingExecuteStep(e.ports,
+  await marketingAll(batchOf.map((r) => marketingExecuteStep(e.ports,
     e.deps, r, w, batch)));
   return batchOf.length > 0 && !bound ? "went" : bound ? "bound" : "none";
 }

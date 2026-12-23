@@ -1,0 +1,15 @@
+Unit fix-gen-price: live run of node tools/pool.mjs audit --full,
+counts only (no item lists), run on 2026-12-20 after build-pool twice.
+
+Before (lead commit 5fe736571):
+check 4 contradictions: FAIL 1982 (426 distinct items over 6 services)
+check 3 scoping: FAIL 2872
+check 2 duplication: FAIL 6
+check 7 owner rules: FAIL 2095
+
+After:
+check 4 contradictions: PASS 0 (every service 0)
+check 3 scoping: FAIL 2857
+check 2 duplication: FAIL 6
+check 7 owner rules: FAIL 2095
+check 1, 5, 6: PASS 0

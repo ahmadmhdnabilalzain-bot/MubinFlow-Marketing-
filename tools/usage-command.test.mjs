@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // A paid call made by the Claude command line goes through the gateway
 // too (LEDGER 4mn): cap checked first, a line in usage.jsonl either way.
 import assert from "node:assert/strict";
@@ -88,8 +89,9 @@ test("the pending line is on disk before the command runs (4mm)",
 
 test("a stopped run leaves its pending line behind (4mm)", async () => {
   // run() never answers: the process is killed mid-call
-  as(() => gatedCommand(spec, () => new Promise(() => {})));
-  await new Promise((r) => setTimeout(r, 50));
+  // the run says it was reached: no clock is waited on
+  await new Promise((reached) => { void as(() => gatedCommand(spec, () => {
+    reached(); return new Promise(() => {}); })); });
   const left = readUsage(dir);
   assert.equal(left.length, 1);
   assert.equal(left[0].outcome, "pending");

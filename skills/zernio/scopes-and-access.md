@@ -5,8 +5,9 @@ Verified: 2026-12-13
 ## When to read
 
 Before building any Connect link, and when a client asks "what can
-you do on my account?". The scheduling service asks for posting
-rights only (LEDGER 4gq); this file says how to ask for exactly that.
+you do on my account?". The content service asks for posting
+rights and read-only numbers (LEDGER 4ul); this file says how to ask
+for exactly that.
 
 ## Map
 
@@ -31,7 +32,7 @@ the areas used: `posting`, `analytics`, `comments`, `messaging`,
 A `posting`-only account cannot read analytics or the inbox. Adding
 an area means connecting again [S2].
 
-## Posting only (the scheduling service)
+## Posting only (the content creation and scheduling service)
 
 - Link: `GET /v1/connect/{platform}?profileId=...&scopes=posting`
   plus `welcome=true` and the agency's brand [S2].
@@ -40,10 +41,11 @@ an area means connecting again [S2].
   month grid, not as a surprise [S2].
 - Consequence 2: no analytics, so no own-hours method after four
   weeks. Ask for `scopes=posting,analytics` when the client has
-  said yes to the monthly report; analytics is read-only data and
+  said yes to the monthly check; analytics is read-only data and
   does not widen posting [judgment].
-- Consequence 3: no comment or message replies until the client says
-  yes (LEDGER 4hr); then the link adds `comments` and `messaging`.
+- Consequence 3: no comment or message replies on this service, ever.
+  They belong to the ads management service (LEDGER 4uo), whose link
+  adds `comments` and `messaging`.
 - Rejected platforms: Bluesky, Telegram, Discord, Snapchat and
   WhatsApp refuse `scopes`; their consent screen cannot be reduced
   [S2]. Snapchat connects with its fixed screen; state that to the
@@ -65,8 +67,8 @@ an area means connecting again [S2].
 `scopes=read` expands to analytics, comments_read and messaging_read
 and never posts, replies or sends [S2].
 
-- Use for the campaigns package's "insights before we started"
-  baseline on an account the agency does not yet post to.
+- Use for the ads management service's "insights before we started"
+  baseline on an account the agency does not yet manage.
 - A write answers `403` `account_read_only`, with
   `details.requiredScope` naming the area [S2][S11].
 - Where a platform cannot split read from write (Meta comments and

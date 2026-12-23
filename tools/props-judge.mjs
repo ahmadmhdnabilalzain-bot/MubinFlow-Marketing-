@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Judges one of our 3D props beside its HorizonX capture (LEDGER 4oa,
 // 4nt, 4oe): the two pictures go blind and in a random order to the
 // floor judge's seat (Claude, org/runtime.json, metered, no cap: 4nd,
@@ -16,6 +17,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { readHeld } from './lib/references.mjs';
+
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:picture-product'];
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -188,7 +192,8 @@ export async function main(argv) {
   fs.mkdirSync(dir, { recursive: true });
   const answers = path.join(dir, `${a.id}--r${a.round}.answers.txt`);
   const ask = fl.checkedSeat(async ({ task, files }) => {
-    const r = await usage.withUsage({ job: JOB, step: 'props-judge',
+    const r = await usage.withUsage({ actions: ACTIONS,
+      job: JOB, step: 'props-judge',
       role: 'creative-director' }, () => claudeAsk({ model: seat, system,
       task, files }));
     fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`

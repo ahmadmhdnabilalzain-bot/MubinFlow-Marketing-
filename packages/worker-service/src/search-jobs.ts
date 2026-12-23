@@ -1,0 +1,240 @@
+// The search order as a job of the clock (LEDGER 4rw, 4qp): each tick
+// it takes every open search order of a client as far as it goes, with
+// the real adapters of the host, keeps the order in the service's own
+// records, and queues one plain message when the order reaches a client
+// step, starts work, or is whole. No step waits on a person of ours.
+import {
+  changeMark, restMinutes, tellDelay, tellStillTrying, unchanged,
+} from "./stops";
+import { timePhrase } from "./step-times";
+import { marketingClientLine } from "@payroll/contract";
+import { queueClientMessage } from "./client-messages";
+import { clientTold } from "./client-told";
+import { lessonsNote } from "./result-lessons-job";
+import { withOrderLock } from "./order-lock";
+import {
+  barLinesFor, fileChannelFigures, fileHandOver, openClientRecord,
+} from "./client-memory";
+import { jobFailed, type JobEnv, type JobRan } from "./jobs";
+import type { JobRow } from "./jobs-table";
+import type { ServiceRecords } from "./records";
+import { clientApprove, clientComment, type CommentAnswer }
+  from "./search-client";
+import { fixAct } from "./search-fix-step";
+import { runWeekly, weeksDue } from "./search-weekly";
+import {
+  clientStep, newOrder, nextStep, tick, type Rules, type SearchBrief,
+  type SearchOrder, type SearchPorts, release,
+} from "./search-order";
+
+const COLLECTION = "search-order";
+
+/** What the host gives the job: the adapters and the approval rules. */
+export type SearchJobPorts = SearchPorts & { rules: Rules };
+
+const keyOf = (client: string, id: string) => `${client}/${id}`;
+
+/** Starts an order (the chat calls this when the client chooses the
+ * service); the same id is never started twice. */
+export async function startSearchOrder(records: ServiceRecords,
+  client: string, id: string, site: string, monthly: boolean,
+  brief?: SearchBrief): Promise<SearchOrder> {
+  const had = await records.get<SearchOrder>(COLLECTION, keyOf(client, id));
+  if (had) return had;
+  const o = newOrder(id, client, site, monthly, brief);
+  await records.put(COLLECTION, keyOf(client, id), o);
+  await openClientRecord(records, client);
+  return o;
+}
+
+/** A step of the client's own, kept on the record (the chat and the
+ * payment event call this). */
+export async function recordClientStep(records: ServiceRecords,
+  client: string, id: string, step: string, proof?: string) {
+  return withOrderLock(records, lockOf(client, id), async () => {
+    const o = await records.get<SearchOrder>(COLLECTION, keyOf(client, id));
+    if (!o) return { ok: false as const, why: "no such order" };
+    const r = clientStep(o, step, proof);
+    if (r.ok) await records.put(COLLECTION, keyOf(client, id), o);
+    return r;
+  });
+}
+
+const lockOf = (client: string, id: string) =>
+  `search/${keyOf(client, id)}`;
+
+/** The outbox as the machine's `tell` door. */
+const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
+  o, key, kind, line, at, link) => {
+  await queueClientMessage(e, { client: o.client, key, kind, at, ...line,
+    ...(link ? { link } : {}) });
+};
+
+const heard = (e: JobEnv): NonNullable<SearchPorts["heard"]> => (
+  o, key, shownAt, now) => clientTold(e.host.ports, e.records, o.client,
+  { base: key, keys: [key], shownAt, now });
+
+/** Client memory for a search order: the hand-over joins the record, and
+ * the month's report states the bar (its figures come from the
+ * order's own Search Console read, filed first; English only, the
+ * Arabic being held). */
+const memory = (e: JobEnv): Pick<SearchPorts, "handedOver"
+  | "barLine"> => ({
+  handedOver: async (o, at) => {
+    await fileHandOver(e.records, o.client, [{ id: `${o.id}/handover`,
+      date: at.slice(0, 10), channel: "search", format: "change-set",
+      idea: `search changes for ${o.site}`, hook: "the search pack" }]);
+  },
+  barLine: async (o, at) => {
+    const c = o.facts?.searchConsole as Record<string, unknown> | undefined;
+    const m: Record<string, number> = {};
+    for (const k of ["clicks", "impressions"]) {
+      if (typeof c?.[k] === "number") m[k] = c[k] as number;
+    }
+    if (Object.keys(m).length > 0) {
+      await fileChannelFigures(e.records, o.client, at.slice(0, 7),
+        "search", m);
+    }
+    const lines = await barLinesFor(e.records, o.client, at.slice(0, 7));
+    // the month's results teach the agents (4wl); never fails the report
+    await lessonsNote(e, o.client, "search", at.slice(0, 7), at,
+      ["search"]);
+    return lines.length ? `Against last period: ${lines.join("; ")}.` : "";
+  } });
+
+/** The client's act on the preview: approve it, or send comments (the
+ * client app calls this; two rounds, then a new set is offered). */
+export async function recordClientAct(e: JobEnv,
+  client: string, id: string, at: string, act: { kind: "approve" }
+    | { kind: "comment"; text: string }
+    | { kind: "fix"; answer: "yes" | "no" | "rollback"; by?: string }):
+  Promise<{ ok: true } | { ok: false; message: string }> {
+  return withOrderLock(e.records, lockOf(client, id), () =>
+    clientActs(e, client, id, at, act));
+}
+
+async function clientActs(e: JobEnv, client: string, id: string,
+  at: string, act: Parameters<typeof recordClientAct>[4]):
+  Promise<{ ok: true } | { ok: false; message: string }> {
+  const o = await e.records.get<SearchOrder>(COLLECTION, keyOf(client, id));
+  if (!o) return { ok: false, message: "no such order" };
+  const ports = { tell: outbox(e) };
+  let r: { ok: true } | CommentAnswer | { ok: false; why: string };
+  if (act.kind === "approve") r = clientApprove(o);
+  else if (act.kind === "fix") {
+    r = await fixAct(o, ports, at, act.answer, act.by);
+  } else r = await clientComment(o, ports, act.text, at);
+  await e.records.put(COLLECTION, keyOf(client, id), o);
+  if (r.ok) return { ok: true };
+  return { ok: false, message: "message" in r ? r.message : r.why };
+}
+
+const words = (id: string) => marketingClientLine(`search.${id}`);
+
+async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
+  const w = words(id);
+  await queueClientMessage(e, { client: o.client,
+    key: `search/${o.id}/${id}`, kind: "stage", at, en: w.en, ar: w.ar });
+}
+
+async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
+  at: string, out: JobRan[]) {
+  const was = o.done.length;
+  const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
+    ...memory(e) }, at,
+    p.rules);
+  const rec = (state: JobRan["state"], slot: string) =>
+    out.push({ job: `search-order:${o.id}`, slot, state });
+  // the preview mail already tells the client what to do
+  const fix = (id: string) => id.startsWith("fix-");
+  if (r.waitingFor && r.waitingFor !== "client-approval"
+    && !fix(r.waitingFor)) {
+    await say(e, o, `msg.${r.waitingFor}`, at);
+  }
+  else if (o.done.slice(was).some((id) => !fix(id))) {
+    await say(e, o, "msg.working", at);
+  }
+  if (!nextStep(o)) await say(e, o, "msg.done", at);
+  if (o.done.length > was) delete o.stops;
+  if (o.stuck) {
+    o.stuckAt = at;
+    o.mark = await changeMark(e, o.client);
+  }
+  await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  if (o.stuck) {
+    // the step alone names the slot; the whole reason is the why
+    out.push({ job: `search-order:${o.id}`, slot: o.stuck.split(":")[0]!,
+      state: "gave-up", why: o.stuck });
+    await tellStop(e, o, at);
+  }
+  else if (r.waitingFor) rec("waiting-client", r.waitingFor);
+  else rec("done", nextStep(o)?.id ?? "whole");
+}
+
+/** The weekly notes of a monthly order that are due (S18): made from
+ * what was read, queued once each, kept on the order. */
+async function weekly(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
+  at: string, out: JobRan[]) {
+  const made = await runWeekly(o, { tell: outbox(e), ...(p.week
+    ? { week: p.week } : {}) }, at);
+  if (made.length === 0) return;
+  await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  for (const n of made) out.push({ job: `search-order:${o.id}`,
+    slot: `weekly-${n}`, state: "done" });
+}
+
+/** The first stop says when we try again; a later one that we still
+ * are. */
+async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
+  const key = `delay/search/${o.id}`;
+  if (o.stops) {
+    return tellStillTrying(e, o.client, `${key}/still`, at,
+      marketingClientLine("delay.work").en);
+  }
+  await tellDelay(e, o.client, key, at, "delay.message-time",
+    { what: marketingClientLine("delay.work").en,
+      time: timePhrase(restMinutes(0)) });
+}
+
+/** A stuck order rests, then has one more try by itself. */
+async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
+  at: string): Promise<boolean> {
+  // an order stuck before this rule starts its rest now
+  const since = o.stuckAt ?? (o.stuckAt = at);
+  const due = Date.parse(since) + restMinutes(o.stops ?? 0) * 60_000;
+  let go = Date.parse(at) >= due;
+  // after a week of rest, only a change is worth paying for again
+  if (go && await unchanged(e, o.client,
+    { failures: (o.stops ?? 0) + 3, mark: o.mark ?? "" })) {
+    go = false;
+    o.stuckAt = at;
+  }
+  if (go) release(o, p.rules);
+  await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  return go;
+}
+
+/** Takes each open search order of a client forward as far as it goes. */
+export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
+  at: string): Promise<JobRan[]> {
+  const p = e.ports.searchOrders;
+  if (!p) return [];
+  const out: JobRan[] = [];
+  for (const { key, value } of await e.records.list<SearchOrder>(
+    COLLECTION)) {
+    if (value.client !== client) continue;
+    try {
+      await withOrderLock(e.records, lockOf(client, value.id), async () => {
+        // read again, now that no act can change it under us
+        const o = await e.records.get<SearchOrder>(COLLECTION, key)
+          ?? value;
+        if (o.stuck && !await rested(e, p, o, at)) return;
+        if (nextStep(o)) await one(e, p, o, at, out);
+        if (weeksDue(o, at).length > 0) await weekly(e, p, o, at, out);
+      });
+    } catch (x) {
+      out.push(jobFailed(`search-order:${value.id}`, client, at, x));
+    }
+  }
+  return out;
+}

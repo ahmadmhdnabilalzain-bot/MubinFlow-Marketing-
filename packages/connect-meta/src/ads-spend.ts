@@ -64,7 +64,9 @@ export async function readSpend(ctx: MetaCtx, client: string,
     "spend,account_currency,campaign_id,date_start", from, to);
   if (!r.ok) return r;
   const known = await ctx.o.store.list(client, "platform-campaign");
-  const ours = new Map((known.ok ? known.records : []).map((x) =>
+  if (!known.ok) return marketingRefuse("platform-error",
+    "our campaigns could not be listed, so no spend was mapped");
+  const ours = new Map(known.records.map((x) =>
     [x.record.platformCampaignIdData, x.record.id]));
   const spend: object[] = [], unmapped: object[] = [];
   const seen = new Set<string>();

@@ -2,6 +2,7 @@
 // does today. The timeline is checked, its clips conformed, its sound
 // mixed, and the studio renders the film; the same timeline and the
 // same files make the same bytes.
+import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { marketingStudioRender, marketingStudioValidate }
@@ -9,6 +10,7 @@ import { marketingStudioRender, marketingStudioValidate }
 import { composition, lay } from "./compose";
 import { conformClip } from "./conform";
 import { ffmpeg } from "./ff";
+import { sha256File } from "./hash-file";
 import { layout, totalFrames } from "./layout";
 import { mixSound } from "./mix";
 import { gateRender } from "./render-gate";
@@ -85,14 +87,14 @@ async function pool<T>(n: number, jobs: (() => Promise<T>)[]) {
 
 /** The half-size copy: the draft. */
 async function halve(film: string, out: string) {
-  await ffmpeg(["-i", film, "-vf", "scale=trunc(iw/4)*2:trunc(ih/4)*2",
+  await ffmpeg(["-i", film, "-vf", chain("scale=trunc(iw/4)*2:trunc(ih/4)*2",
+    END_709),
     "-c:v", "libx264", "-crf", "23", "-pix_fmt", "yuv420p", "-movflags",
     "+faststart", "-c:a", "copy", out]);
 }
 
 async function sha(file: string) {
-  const { createHash } = await import("node:crypto");
-  return createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  return sha256File(file);
 }
 
 export type RenderOptions = { base: string; work: string; mode: Mode;

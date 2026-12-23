@@ -1,0 +1,77 @@
+{
+ "version": 1,
+ "subject": "client:rounds",
+ "textHash": [
+  "d22a66278cb2529ec72594b9220d73079eaef96085e40f54487b",
+  "6e259c871c32"
+ ],
+ "lines": [
+  {
+   "id": "client.rounds.included",
+   "ar": "تشمل خدمتك جولتين من التعديلات.",
+   "en": "Two rounds of changes are included."
+  },
+  {
+   "id": "client.rounds.used",
+   "ar": [
+    "تم استخدام جولتَي التعديلات المشمولتين، لذلك لا ",
+    "يمكننا قبول جولة تعديل أخرى على هذا الطلب. شكرًا ",
+    "لتفهمك."
+   ],
+   "en": [
+    "Both included rounds of changes are used, so we ",
+    "cannot take another change round on this order. ",
+    "Thank you for your understanding."
+   ]
+  },
+  {
+   "id": "client.rounds.round",
+   "ar": "الجولة {n} من {total}",
+   "en": "Round {n} of {total}"
+  }
+ ],
+ "date": "2026-12-20T20:25:52.656Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "d22a66278cb2529ec72594b9220d73079eaef96085e40f54487b",
+    "6e259c871c32"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:25:32.897Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:25:52.656Z"
+    }
+   ]
+  }
+ ]
+}

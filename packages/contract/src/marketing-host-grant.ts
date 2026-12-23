@@ -6,6 +6,7 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId, MarketingSecretRef } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
+import { boundedText } from "./marketing-bounds";
 
 /** The route the client used, simplest first. The last but one is the
  * client doing it by guide; `assisted-login` is the backup (LEDGER
@@ -29,12 +30,13 @@ const later = (a: string, b: string) => Date.parse(a) <= Date.parse(b);
  * `secretRef` is set when the client's token is sealed: a pointer into
  * the Secrets port, never the token itself. */
 export const MarketingHostGrant = z.strictObject({
-  id: text(1, 80),
+  id: boundedText(1, 80, "id"),
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  domain: text(3, 253),
-  provider: text(1, 120),
+  domain: boundedText(3, 253, "standard"),
+  provider: boundedText(1, 120, "id"),
   method: MarketingGrantMethod,
+  // bound: security: a grant names only the three scopes
   scope: z.array(MarketingGrantScope).min(1).max(3),
   grantedAt: Timestamp,
   /** When the grant ends; absent only when `openEnded` is true. */
@@ -43,7 +45,8 @@ export const MarketingHostGrant = z.strictObject({
   revokedAt: Timestamp.optional(),
   /** Where the client's token is sealed, while the grant is held. */
   secretRef: MarketingSecretRef.optional(),
-  by: z.strictObject({ kind: z.literal("client"), id: text(1, 80) }),
+  by: z.strictObject({ kind: z.literal("client"), id: boundedText(1, 80,
+    "id") }),
 }).superRefine((g, ctx) => {
   const bad = (path: string, message: string) =>
     ctx.addIssue({ code: "custom", path: [path], message });
@@ -71,16 +74,21 @@ export type MarketingDnsChangeKind = z.infer<typeof MarketingDnsChangeKind>;
  * was refused. Key: the job, the grant and the line's `seq`. Lines
  * are only ever added. */
 export const MarketingDnsChange = z.strictObject({
-  grant: text(1, 80),
+  grant: boundedText(1, 80, "id"),
   jobNumber: MarketingJobNumber,
   seq: z.number().int().min(1),
   at: Timestamp,
   kind: MarketingDnsChangeKind,
   /** The scope this kind of change needs. */
   scope: MarketingGrantScope,
-  recordType: text(1, 16).optional(),
+  recordType: boundedText(1, 16, "id").optional(),
   name: text(1, 253),
   value: text(1, 600).optional(),
+  /** What was at the name before the change, to put it back; null
+   * when there was no record. */
+  before: z.strictObject({ content: text(1, 600),
+    ttl: z.number().int().min(1), proxied: z.boolean() })
+    .nullable().optional(),
   accepted: z.boolean(),
   /** Why a change was refused; absent when accepted. */
   refusal: text(1, 300).optional(),

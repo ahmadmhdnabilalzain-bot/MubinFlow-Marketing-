@@ -172,6 +172,15 @@ describe("days left", () => {
     expect(marketingDaysLeft({ date: "2026-12-06", period: "2026-12" }))
       .toMatchObject({ ok: false, code: "bad-date" });
   });
+  it("refuses a day that is not on the calendar", () => {
+    for (const date of ["2026-02-30", "2026-13-01", "2026-04-31",
+      "2027-02-29", "2026-00-10"]) {
+      expect(marketingDaysLeft({ date, period: "2026-12-01-31d" }))
+        .toMatchObject({ ok: false, code: "bad-date" });
+    }
+    expect(marketingDaysLeft({ date: "2028-02-29", period: "2028-02-01-29d" }))
+      .toMatchObject({ ok: true });
+  });
 });
 
 describe("sum of money", () => {

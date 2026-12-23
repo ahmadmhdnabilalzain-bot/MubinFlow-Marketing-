@@ -16,6 +16,9 @@
     object-position: 70% 60%; display: block; }
   canvas.stage { opacity: 0; transition: opacity .6s; }
   canvas.stage.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    canvas.stage { transition: none; }
+  }
 </style>
 </head>
 <body>

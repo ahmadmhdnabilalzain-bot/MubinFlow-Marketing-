@@ -8,6 +8,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { isUuid, type Ans } from "./api";
 import { TOKEN_PURPOSE, type SnapCtx } from "./ctx";
+import { alone } from "./lease";
 import { tokenCall } from "./token";
 
 /** What a link seals. `v` lets a later form be told from this one. */
@@ -23,6 +24,15 @@ export async function nowMs(ctx: SnapCtx): Promise<number> {
   return Number.isNaN(ms) ? 0 : ms;
 }
 
+/** The time, or nothing when the clock gives none. */
+export async function clockMs(ctx: SnapCtx): Promise<number | undefined> {
+  const t = await ctx.o.clock.now();
+  const ms = t.ok ? Date.parse(t.instant) : NaN;
+  return Number.isNaN(ms) ? undefined : ms;
+}
+export const noClock = () => marketingRefuse("platform-error",
+  "the clock gave no time, so nothing was changed");
+
 /** Seals a session for a client; returns the secret reference. */
 export async function sealSession(ctx: SnapCtx, client: string,
   s: Session): Ans<{ ref: string }> {
@@ -32,7 +42,7 @@ export async function sealSession(ctx: SnapCtx, client: string,
     : marketingRefuse("invalid-input", "the credential was not accepted");
 }
 
-type Opened = { session: Session; version: number; ref: string;
+export type Opened = { session: Session; version: number; ref: string;
   record: any };
 
 /** Opens the session of a live link; says why it cannot. */
@@ -75,12 +85,16 @@ export async function renewNow(ctx: SnapCtx, client: string, o: Opened):
   Ans<Opened> {
   if (!o.session.refresh) return marketingRefuse("token-lapsed",
     "the access token has lapsed and no refresh token was given");
+  // The time first: a refresh token is spent by the call, so the new
+  // expiry must not wait on a clock that may fail after it.
+  const at = await clockMs(ctx);
+  if (at === undefined) return noClock();
   const t = await tokenCall(ctx, client, { grant_type: "refresh_token",
     refresh_token: o.session.refresh });
   if (!t.ok) return t;
   const session: Session = { ...o.session, access: t.access,
     refresh: t.refresh ?? o.session.refresh,
-    expiresAt: (await nowMs(ctx)) + t.seconds * 1000 };
+    expiresAt: at + t.seconds * 1000 };
   const sealed = await sealSession(ctx, client, session);
   if (!sealed.ok) return sealed;
   const w = await ctx.o.store.replace(client, "connection",
@@ -96,17 +110,44 @@ export async function renewNow(ctx: SnapCtx, client: string, o: Opened):
       secretRef: sealed.ref } });
 }
 
-/** The session, renewed first if the access token is about to lapse. */
+const fresh = async (ctx: SnapCtx, o: Opened) => {
+  const at = await clockMs(ctx);
+  return at === undefined ? undefined
+    : o.session.expiresAt - at > SOON_MS;
+};
+
+/** Runs `f` as the one renewal of this client's token: a call that
+ * finds one running waits for it and then reads the link again. */
+export async function renewing(ctx: SnapCtx, client: string,
+  f: () => Ans<Opened>): Ans<Opened> {
+  const id = `refresh\n${client}`;
+  const run = ctx.flying.get(id) as Promise<Awaited<Ans<Opened>>>
+    | undefined;
+  if (run) {
+    const j = await run;
+    return j.ok ? openSession(ctx, client) : j;
+  }
+  const job = alone(ctx, client, () => clockMs(ctx), f);
+  ctx.flying.set(id, job);
+  try { return await job; } finally { ctx.flying.delete(id); }
+}
+
+/** The session, renewed first if the access token is about to lapse.
+ * The link is read again once the renew lock is held, or after joining
+ * the renewal that holds it: what was read before may carry a refresh
+ * token that a renewal has since spent. */
 export async function liveSession(ctx: SnapCtx, client: string):
   Ans<Opened> {
   const o = await openSession(ctx, client);
   if (!o.ok) return o;
-  if (o.session.expiresAt - (await nowMs(ctx)) > SOON_MS) return o;
-  const id = `refresh\n${client}`;
-  const run = ctx.flying.get(id) as Promise<Awaited<Ans<Opened>>>
-    | undefined;
-  if (run) return run;
-  const job = renewNow(ctx, client, o);
-  ctx.flying.set(id, job);
-  try { return await job; } finally { ctx.flying.delete(id); }
+  const f = await fresh(ctx, o);
+  if (f === undefined) return noClock();
+  if (f) return o;
+  return renewing(ctx, client, async () => {
+    const again = await openSession(ctx, client);
+    if (!again.ok) return again;
+    const g = await fresh(ctx, again);
+    if (g === undefined) return noClock();
+    return g ? again : renewNow(ctx, client, again);
+  });
 }

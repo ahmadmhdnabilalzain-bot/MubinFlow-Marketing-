@@ -1,0 +1,24 @@
+{
+  "unit": "w-cinetic-adopt",
+  "branch": "claude/w-cinetic-adopt",
+  "sha": "e73b78cb2",
+  "date": "2026-12-21",
+  "ledger": [
+    "4uv",
+    "4kg"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --test tools/pace-review.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/w-cinetic-adopt-checks.txt"
+    }
+  ],
+  "live": "docs/verification/cinetic-adopt.txt",
+  "visual": "none: review tools, no picture made",
+  "review": "lead read the diff; tools are own code, MIT notice filed",
+  "gaps": [
+    "pace thresholds are judgment constants: tune on real films"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps"
+}

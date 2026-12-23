@@ -1,0 +1,52 @@
+[
+  {
+    "id": "lead",
+    "en": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place.",
+    "ar": "يجمع MubinFlow - Insurance Brokers جميع جوانب أعمال وساطة التأمين في صورة واحدة. ويغطي MubinFlow - Marketing احتياجات التسويق في شركتكم من مكان واحد."
+  },
+  {
+    "id": "live",
+    "en": "Live",
+    "ar": "متاح"
+  },
+  {
+    "id": "demo",
+    "en": "Example: demo with fictional data",
+    "ar": "مثال: عرض توضيحي ببيانات تجريبية"
+  },
+  {
+    "id": "action-1",
+    "en": "Book a MubinFlow - Insurance Brokers demo",
+    "ar": "احجزوا عرضًا توضيحيًا لنظام MubinFlow - Insurance Brokers"
+  },
+  {
+    "id": "action-2",
+    "en": "Start MubinFlow - Marketing",
+    "ar": "ابدؤوا استخدام MubinFlow - Marketing"
+  },
+  {
+    "id": "menu-1",
+    "en": "Home",
+    "ar": "الرئيسية"
+  },
+  {
+    "id": "menu-2",
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  {
+    "id": "menu-3",
+    "en": "Marketing",
+    "ar": "التسويق"
+  },
+  {
+    "id": "menu-4",
+    "en": "About",
+    "ar": "من نحن"
+  },
+  {
+    "id": "menu-5",
+    "en": "Contact",
+    "ar": "تواصلوا معنا"
+  }
+]

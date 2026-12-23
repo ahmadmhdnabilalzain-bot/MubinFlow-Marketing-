@@ -1,0 +1,26 @@
+{
+  "unit": "W-CONCEPT-WIRE",
+  "branch": "claude/w-concept-wire",
+  "sha": "cb9485dd",
+  "date": "2026-12-21",
+  "ledger": [
+    "4qo",
+    "4qh",
+    "4vu",
+    "4vc"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --test tools/make-concept*.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/w-concept-wire-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/w-concept-wire-tests.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks, read report and diff; merged",
+  "gaps": [
+    "live run and director-led A/B need a paid run"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps"
+}

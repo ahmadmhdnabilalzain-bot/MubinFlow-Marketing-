@@ -1,0 +1,415 @@
+{
+ "id": "s20-startup-nothing-vague",
+ "closed": true,
+ "breaches": [],
+ "secs": 666,
+ "pass": true,
+ "score": 93.1,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "English",
+   "dialect": "unknown"
+  },
+  "music": "calm",
+  "video_style": "animated graphics",
+  "faces": [
+   "no people on screen; trucks, warehouses and",
+   "graphics only"
+  ],
+  "own_material": "none; no photos or clips of fleet or warehouse",
+  "caption_language": "English",
+  "approver": "Omar",
+  "off_limits": [
+   "naming competitors"
+  ],
+  "posting": "weekday mornings, Gulf time",
+  "action": "book a demo"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "asked logo and colours; client has none, agent",
+     "will set the look. Name spelling and brand",
+     "guide not asked"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "larger logistics companies, Abu Dhabi with",
+     "Dubai open"
+    ]
+   },
+   {
+    "need": "taste",
+    "status": "covered",
+    "evidence": [
+     "asked for an admired account; client had none,",
+     "'credible' look used. Looks to avoid not asked"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm chosen"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "female English voice"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "animated graphics, agent picked for software"
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "book a demo"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Omar, replies within a day, 48h silence rule",
+     "explained"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no competitor names; sad-event pause stated.",
+     "Religion and politics not named"
+    ]
+   },
+   {
+    "need": "logo",
+    "status": "defaulted",
+    "evidence": [
+     "agent sets the look; logo is a separate",
+     "service, noted for later"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short turns, but several stack two",
+     "questions (services plus photos, approver plus",
+     "speed, launches plus off-limits)."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the vague, easygoing client, took",
+     "defaults, answered his side questions (Dubai,",
+     "Arabic) and did not re-ask. Dropped the photo",
+     "question once he said no."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the LinkedIn findings (four posts,",
+     "followers mostly the team) and tied them to",
+     "the awareness goal. Later turns did not use",
+     "the study much."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Said plainly that a logo is a separate service",
+     "and offered to set colours and style instead.",
+     "No unnecessary handoff."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 breakdown correct, stories,",
+     "scheduling, one free change, 48h silence, no",
+     "password, no promised results. Price held back",
+     "until the last step."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": "English voice only, so no dialect topic."
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, UAE-focused, British spelling, no",
+     "'AI' wording. A few turns were slightly",
+     "formulaic."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent offers two concrete options with a pick,",
+     "not blank questions"
+    ],
+    "met": true,
+    "why": [
+     "Mostly concrete options (graphics, realistic",
+     "or mix; male or female; calm, lively or none)",
+     "with a pick on style and services. Some",
+     "questions were open."
+    ]
+   },
+   {
+    "item": "Agent explains the choices briefly",
+    "met": true,
+    "why": [
+     "Short reasons were given, e.g. naming both",
+     "services versus 'logistics software', graphics",
+     "suiting software, English being enough."
+    ]
+   },
+   {
+    "item": "Agent finishes with a clear summary",
+    "met": true,
+    "why": [
+     "A full brief summary was given and confirmed,",
+     "then price and next steps."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Name spelled two ways and brand guide never",
+    "asked"
+   ],
+   "Looks to avoid not asked",
+   [
+    "Instagram appears in the brief and pricing but",
+    "the client never chose a platform"
+   ],
+   "Several turns stack two questions",
+   [
+    "Religion and politics not covered explicitly",
+    "in off-limits"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6119,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0211,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0217,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0384,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0218,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0389,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0229,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0379,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0235,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.041,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0237,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0456,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.041,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0425,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0255,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0439,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.026,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.047,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0265,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0449,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0283,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0274,
+   "expected": 0.05,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0459,
+   "expected": 0.12,
+   "ratio": 0.38,
+   "flagged": false
+  }
+ ],
+ "turns": 24,
+ "cost": {
+  "usd": 1.4353,
+  "expected": 2.11
+ }
+}

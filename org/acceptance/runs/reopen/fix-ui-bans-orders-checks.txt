@@ -1,0 +1,25 @@
+filed: 2026-12-21
+checks re-run for fix-ui-bans-orders
+
+$ (.) node --test tools/ui-bans-vendored-three.test.mjs tools/touch-icon.test.
+  mjs tools/web-orders.test.mjs
+exit 0
+# tests 15
+# pass 15
+# fail 0
+# skipped 0
+
+$ (packages/site-runtime) npx vitest run three-kit image-trail void
+exit 0
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+
+$ (packages/sdf-solids) npx vitest run palette
+exit 0
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+$ (packages/shader-library) npx vitest run dpr-cap
+exit 0
+ Test Files  1 passed (1)
+      Tests  2 passed (2)

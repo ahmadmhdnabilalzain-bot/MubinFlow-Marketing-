@@ -41,6 +41,7 @@ export type MarketingAgentId = z.infer<typeof MarketingAgentId>;
 
 /** The id of one hand-off artifact in the catalogue. */
 export const MarketingArtifactId = z.enum([
+  "proposal-draft",
   "proposal",
   "security-questionnaire-answers",
   "client-brief",
@@ -71,7 +72,7 @@ export const MarketingArtifactId = z.enum([
   "status-report",
   "task-log",
   "work-request",
-  "change-order",
+  "request-routing",
   "brand-guidelines",
   "creative-direction",
   "creative-brief",
@@ -104,6 +105,8 @@ export const MarketingArtifactId = z.enum([
   "qa-report",
   "website-brief",
   "website-concept",
+  "concept-cards",
+  "card-preview",
   "concept-preview",
   "website-copy",
   "website-concept-pictures",
@@ -160,6 +163,12 @@ export const MarketingApprovalWhen = z.enum([
   "major",
 ]);
 export type MarketingApprovalWhen = z.infer<typeof MarketingApprovalWhen>;
+
+/** The client act that closes a record no seat signs. */
+export const MarketingSettledBy = z.enum([
+  "client-pick",
+]);
+export type MarketingSettledBy = z.infer<typeof MarketingSettledBy>;
 
 /** The agents: title, group and place in the org chart. */
 export const MARKETING_AGENTS = [
@@ -420,8 +429,19 @@ export const MARKETING_AGENTS = [
 /** The catalogue of artifacts: who makes, reads, reviews, signs. */
 export const MARKETING_ARTIFACTS = [
   {
+    id: "proposal-draft",
+    name: "Proposal draft: scope of work only, no prices or figures",
+    stage: "onboarding",
+    producer: "managing-director",
+    inProduct: false,
+    consumers: ["client-onboarding", "account-manager"],
+    reviewers: [],
+    signOff: null,
+    approval: null,
+  },
+  {
     id: "proposal",
-    name: "Proposal with pricing and scope of work",
+    name: "Costed proposal with pricing and scope of work",
     stage: "onboarding",
     producer: "managing-director",
     inProduct: false,
@@ -824,8 +844,8 @@ export const MARKETING_ARTIFACTS = [
     approval: null,
   },
   {
-    id: "change-order",
-    name: "Change to scope, price or dates, for approval",
+    id: "request-routing",
+    name: "Where a request goes: scope and dates, no price",
     stage: "planning",
     producer: "account-manager",
     inProduct: true,
@@ -1312,6 +1332,30 @@ export const MARKETING_ARTIFACTS = [
     ],
     reviewers: ["marketing-strategist"],
     signOff: "creative-director",
+    approval: null,
+  },
+  {
+    id: "concept-cards",
+    name: "Concept cards: the written cards and the five shown",
+    stage: "production",
+    producer: "creative-director",
+    inProduct: true,
+    consumers: ["generation-specialist", "account-manager"],
+    reviewers: [],
+    signOff: null,
+    settledBy: "client-pick",
+    approval: null,
+  },
+  {
+    id: "card-preview",
+    name: "Card previews: the first screen of each shown card",
+    stage: "production",
+    producer: "generation-specialist",
+    inProduct: true,
+    consumers: ["creative-director", "account-manager"],
+    reviewers: [],
+    signOff: null,
+    settledBy: "client-pick",
     approval: null,
   },
   {
@@ -1883,6 +1927,7 @@ export const MARKETING_RULES = {
 
 /** The contract stage file that holds each artifact's schema. */
 export const MARKETING_STAGE_FILE = {
+  "proposal-draft": "onboarding",
   proposal: "onboarding",
   "security-questionnaire-answers": "onboarding",
   "client-brief": "onboarding",
@@ -1913,7 +1958,7 @@ export const MARKETING_STAGE_FILE = {
   "status-report": "planning",
   "task-log": "planning",
   "work-request": "planning",
-  "change-order": "planning",
+  "request-routing": "planning",
   "brand-guidelines": "production",
   "creative-direction": "production",
   "creative-brief": "production",
@@ -1946,6 +1991,8 @@ export const MARKETING_STAGE_FILE = {
   "qa-report": "convert",
   "website-brief": "strategy",
   "website-concept": "production",
+  "concept-cards": "production",
+  "card-preview": "production",
   "concept-preview": "production",
   "website-copy": "production",
   "website-concept-pictures": "production",

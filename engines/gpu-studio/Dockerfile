@@ -32,6 +32,13 @@ RUN pip install --no-cache-dir "playwright==1.63.0" \
     && playwright install --with-deps chromium \
     && rm -rf /var/lib/apt/lists/*
 
+# The knowledge reranker (W-RETRIEVAL): pinned runtime, and the model
+# fetched now so a run never downloads it. NOT built by the unit that
+# wrote these lines: the lead builds the image.
+COPY tools/rerank-requirements.txt tools/rerank.py /opt/rerank/
+RUN pip install --no-cache-dir -r /opt/rerank/rerank-requirements.txt \
+    && python3 /opt/rerank/rerank.py --prefetch
+
 WORKDIR /app
 COPY engines/gpu-studio/studio_jobs.py engines/gpu-studio/zimage.py \
      engines/gpu-studio/blender_job.py engines/gpu-studio/handler.py \

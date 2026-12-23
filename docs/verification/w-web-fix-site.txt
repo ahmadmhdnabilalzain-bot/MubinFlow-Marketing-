@@ -1,0 +1,121 @@
+W-WEB-FIX-SITE: verification
+============================================================
+
+What was run, on 21 December 2026, with no model call and no spend.
+
+1. The six builds of lab/cap/web-orders (fx, hero, ktx2, media, stage,
+   ui) were rebuilt in place with the build's own steps and no model:
+     node --import tsx tools/web-rebuild-lab.mjs
+   Each page the seat drafted is recovered from its built page (the
+   recorded plans hold no draft), then the assembler, the form binding,
+   the technical layer and the new site hardening run on it. A second
+   run changes nothing (tools/web-rebuild.test.mjs).
+2. The site QA gate (tools/lib/site-qa.mjs, with its file checks in
+   tools/lib/site-qa-files.mjs) read every built page at 390 and
+   1440 px. The gate is the new one: 44 px targets 8 px apart,
+   contrast, no loading screen, a pause control, pictures, fonts,
+   icons and headers.
+3. Lighthouse 12 (installed outside the repository) read each site
+   three times, mobile profile, headless Chromium with a software
+   GL. The folder is served with its own _headers file applied. The
+   median of three is filed. The software GL makes timing figures on
+   pages that draw WebGL noisy: the largest-paint time of one page
+   moves between about one and five seconds from run to run on the
+   same files, so each run is listed.
+
+Site QA gate, faults per site (both widths counted)
+------------------------------------------------------------
+site    old gate (24 px) before  new gate: before -> after
+fx      0                        10 -> 0
+hero    4                        6 -> 0
+ktx2    0                        12 -> 0
+media   4                        10 -> 0
+stage   0                        12 -> 0
+ui      0                        2 -> 0
+
+Faults the new gate found in the committed builds, by kind:
+  fx     motion 2, picture 8
+  hero   control covered 4, motion 2
+  ktx2   control too small 6, motion 2, picture 4
+  media  control too small 6, motion 2, picture 2
+  stage  motion 2, picture 4, targets too close 6
+  ui     motion 2
+
+Lighthouse, median of three runs (before -> after)
+------------------------------------------------------------
+site   perf      a11y      best-practices seo            console err  CLS       
+fx     99 -> 89  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+hero   70 -> 51  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+ktx2   75 -> 54  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+media  83 -> 81  99 -> 99  93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+stage  70 -> 48  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+ui     86 -> 68  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+
+site   FCP ms           LCP ms (median; runs)      TBT ms              
+fx     800 -> 1742      1846 -> 2264  [1846, 1746, 1857] -> [2314, 2160, 2264] 105 -> 361          
+hero   614 -> 1052      641 -> 5164  [641, 4530, 609] -> [5164, 5191, 5147] 13871 -> 8182       
+ktx2   620 -> 902       1202 -> 5317  [1202, 5138, 1201] -> [7055, 1352, 5317] 1128 -> 1332        
+media  630 -> 902       4585 -> 4936  [4585, 4621, 4537] -> [4933, 5027, 4936] 114 -> 112          
+stage  612 -> 903       1575 -> 5689  [1615, 1566, 1575] -> [5808, 5689, 1353] 165986 -> 165654    
+ui     793 -> 1202      1599 -> 2512  [1624, 1599, 1594] -> [2808, 2503, 2512] 553 -> 2543         
+
+The pause control and the 44 px targets are read by the gate, not by
+Lighthouse; its accessibility scores did not move (100, media 99).
+Fonts: only the 400 weight of Inter is preloaded; the other weights load
+on use with font-display swap. This changed no timing figure above.
+Best-practices rose from 93 to 100 on every site: the favicon request
+that answered 404 and the touch icon the page policy blocked are gone.
+
+What each site carries now
+------------------------------------------------------------
+fx     runtime 27748 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       56 <picture> elements, 24 AVIF and WebP files
+hero   runtime 182565 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       0 <picture> elements, 0 AVIF and WebP files
+ktx2   runtime 196311 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       6 <picture> elements, 6 AVIF and WebP files
+media  runtime 173139 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       12 <picture> elements, 12 AVIF and WebP files
+stage  runtime 226913 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       30 <picture> elements, 6 AVIF and WebP files
+ui     runtime 61476 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       0 <picture> elements, 0 AVIF and WebP files
+
+Every site folder also holds: _headers and .htaccess (HSTS, nosniff,
+Referrer-Policy, Permissions-Policy, X-Frame-Options DENY, the enforced
+page policy with frame-ancestors 'none'; hashed fonts and pictures
+cached a year as immutable, HTML five minutes); favicon.ico, icon-192,
+icon-512, a maskable icon, the apple-touch-icon and site.webmanifest;
+Inter, Latin subset (IBM Plex Sans Arabic added on an Arabic page; SIL OFL licence beside them), three
+weights; the one script is still the hashed runtime.
+
+Tests added (each fails on the code before the fix)
+------------------------------------------------------------
+  tools/web-fix-site-form.test.mjs   item 1: form, one script, runtime
+  tools/web-fix-site.test.mjs        items 2 to 10
+  tools/web-rebuild.test.mjs         the rebuild is repeatable
+  tools/site-qa.test.mjs             the 44 px floor and the 8 px gap
+  tools/web-b-adapters.test.mjs      no loader block on a page
+
+GPU measure of the fonts and the largest-paint time
+------------------------------------------------------------
+Not measurable: headless Chromium on the cloud GPU (an NVIDIA L4, driver
+595) fell back to SwiftShader on every flag set tried (the probe is in
+lab/gpu-lighthouse/probe-result.json), so Lighthouse was not run there.
+The software-GL figures above are the worst case: a page that draws
+WebGL holds the main thread for about five seconds, which delays the
+largest-paint time and the total blocking time and is not what a visitor
+with a GPU meets.
+
+What does not depend on GPU timing, and stays:
+  - the fonts are self-hosted WOFF2, Inter on every site and IBM Plex
+    Sans Arabic only on an Arabic page, three weights, font-display swap
+    (a requirement of the build, and smaller than before);
+  - only the 400 weight of the first-paint face is preloaded;
+  - best-practices 100 (no console error, no blocked icon, no 404);
+  - pictures as AVIF and WebP with srcset and sizes, lazy only below the
+    fold; hashed fonts and pictures cached a year;
+  - the stage runtime, 229 KB before the scene layers were made optional,
+    is 26 KB gzip now.
+The figures that do depend on GPU timing (largest paint, blocking time,
+the performance score of the pages that draw) are not claimed.

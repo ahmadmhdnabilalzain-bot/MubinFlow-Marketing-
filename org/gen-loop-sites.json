@@ -1,0 +1,191 @@
+{
+ "note": [
+  "Generation sites (LEDGER 4ty): routes (call generate) and open",
+  "(not yet routed: each names what is needed; the list may only",
+  "shrink). Files that make no generation are in gen-loop-skip.json.",
+  "A scan test fails on a file in none of the lists."
+ ],
+ "routes": [
+  {
+   "files": [
+    "tools/lib/app-look/seat.mjs"
+   ],
+   "kind": "website",
+   "why": "the client app's own look: directions, system, screens (4wx)"
+  },
+  {
+   "files": [
+    "tools/lib/social-direct.mjs",
+    "tools/social-film-board.mjs"
+   ],
+   "kind": "text",
+   "why": "a piece's pictures directed again; the reel's script"
+  },
+    {
+      "why": "the website documents' writer seats (W-SITE-DOCS)",
+      "files": [
+        "tools/lib/site-build/step.mjs",
+        "tools/lib/site-seat.mjs"
+      ]
+    },
+  {
+   "files": [
+    "tools/claude-seat.mjs"
+   ],
+   "kind": "text",
+   "why": "a seat's own drafting (--work)"
+  },
+  {
+   "files": [
+    "tools/lib/social-pictures.mjs"
+   ],
+   "kind": "picture",
+   "why": "social content pictures"
+  },
+  {
+   "files": [
+    "tools/lib/website-build-maker.mjs"
+   ],
+   "kind": "website",
+   "why": "website build page"
+  },
+  {
+   "files": [
+    "tools/lib/social-layout-agent.mjs"
+   ],
+   "kind": "social",
+   "why": "the design of one social piece, as a document"
+  },
+  {
+   "files": [
+    "tools/profile-pictures.mjs"
+   ],
+   "kind": "picture",
+   "why": "profile pictures"
+  },
+  {
+   "files": [
+    "tools/logo-live-run.mjs"
+   ],
+   "kind": "logo",
+   "why": "logo routes (text plan)"
+  },
+  {
+   "files": [
+    "tools/lib/website-makers.mjs"
+   ],
+   "kind": "picture",
+   "why": "website picture makers"
+  },
+  {
+   "files": [
+    "apps/web/scripts/w-briefs-run.ts",
+    "apps/web/src/server/chat-people.ts"
+   ],
+   "kind": "text",
+   "why": "client chat: loop, not held, review off (4ua); w-briefs too"
+  },
+  {
+   "files": [
+    "tools/lib/social-order-wiring.mjs"
+   ],
+   "kind": "text",
+   "why": "social writer on the loop"
+  },
+  {
+   "files": [
+    "packages/host-prod/src/model-ask.ts"
+   ],
+   "kind": "text",
+   "why": "search and ads seat text: askOf runs generateWith"
+  },
+  {
+   "files": [
+    "tools/lib/make-host.mjs"
+   ],
+   "kind": "text",
+   "why": "document lifecycle steps (order flows)"
+  },
+  {
+   "files": [
+    "tools/lib/make-preview.mjs"
+   ],
+   "kind": "picture",
+   "why": "concept previews: writer, render, CD judge as review"
+  },
+  {
+   "files": [
+    "packages/runner/src/runner.ts"
+   ],
+   "kind": "text",
+   "why": "createRunner: the lifecycle loop of every runner step"
+  },
+  {
+   "files": [
+    "packages/package-plan/src/live.ts"
+   ],
+   "kind": "social",
+   "why": "plans of the package: the loop"
+  },
+  {
+   "files": [
+    "tools/lib/asset-3d/photo-model.mjs"
+   ],
+   "kind": "3d",
+   "why": "3D from a picture: the loop"
+  },
+  {
+   "files": [
+    "tools/lib/client-flow-commands.mjs"
+   ],
+   "kind": "text",
+   "why": "talks to the client: the loop, not held"
+  },
+  {
+   "files": [
+    "tools/lib/people-take.mjs"
+   ],
+   "kind": "picture",
+   "why": "people frames: the loop, Nano Banana 3 render"
+  },
+  {
+   "files": [
+    "tools/lib/social-genfilm-ports.mjs"
+   ],
+   "kind": "film",
+   "why": "generated film shots: the loop, or the proof path"
+  }
+ ],
+ "open": [
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "packages/image-effects/live/sources.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/app-art.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/card-art.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/template-art.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/effects-imagery.mjs"
+   ]
+  }
+ ]
+}

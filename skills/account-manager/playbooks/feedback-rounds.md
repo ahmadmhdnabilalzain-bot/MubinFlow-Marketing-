@@ -10,8 +10,8 @@ edited file, or silence past the approval service level.
 Artifact ids consumed: the deliverable under review (its Open items),
 `client-brief` (Brand and assets), `creative-direction`, `brand-guidelines`.
 
-The deliverable version, the brief and the approved earlier decisions, the
-one free revision in the scope, all feedback received from every client
+The deliverable version, the brief and the approved earlier decisions, the two
+rounds in the scope, all feedback received from every client
 contact, the stakeholder map.
 
 ## Steps
@@ -30,7 +30,7 @@ contact, the stakeholder map.
    preference within the brief), contradiction (against the brief or strategy),
    out of scope (new work). Done when every item has exactly one label.
 5. **Decide the response per class.** Fixes: do, no round counted. Changes: do
-   and count the free revision. Contradictions: push back with the brief and the
+   and count a counted round. Contradictions: push back with the brief and the
    evidence, offer a test. Out of scope: go to
    [Scope and change control](scope-change.md).
 6. **Brief the specialist** with the interpreted list, not the client's words,
@@ -45,8 +45,8 @@ contact, the stakeholder map.
 
 ## Decision points
 
-- Round count: one free revision with clear, workable feedback is included;
-  the next round is a change order, paid first (4ea). State it once, kindly,
+- Round count: two rounds with clear, workable feedback is included;
+  a third round is refused plainly (4qr). State it once, kindly,
   before starting it, with the owner's fixed price.
 - Taste versus brief: if a request follows the brief, do it; if it contradicts
   the brief, ask whether the brief changed. Offer a one-variant test where data
@@ -56,27 +56,28 @@ contact, the stakeholder map.
 - Feedback contradicts earlier written approval: show the approval, ask what
   changed; treat the answer as a change request.
 - Client is silent past the SLA: chase on day 2 (message), day 4 (call), day 6
-  (message to the approver's delegate). Never publish or proceed on silence
-  unless the contract says deemed approval.
+  (message to the approver's delegate). Never publish or proceed on silence,
+  except a content piece after 48 hours (4ry), and never for a regulated
+  client.
 - Legal, medical or regulated claim feedback: stop and route to the owner of the
   claim (see [compliance](../../compliance/SKILL.md)).
 
-## The free revision, and what comes after
+## A counted round, and what comes after
 
-Say this at kick-off and again in the first brief, in writing (4ea):
-1. Each piece has **one free revision**, on clear, workable feedback:
+Say this at kick-off and again in the first brief, in writing (4qr):
+1. Each piece has **two rounds**, on clear, workable feedback:
    wording, colour, order, a swap of an image, a correction.
-2. A **rework or a new direction** (a new idea, a new structure) is a
-   [change order](scope-change.md): price from the owner's price, paid
-   first, work starts after payment. A **reshoot** is never in the free
-   revision: it is a change order priced from the costing desk's
-   field-work line (shooter's price + 20%, not cost times a number), paid first
-   ([present the plan](present-the-plan-and-field-work.md)).
+2. A **new direction after the pick** (a new idea, a new structure) is refused:
+   the pick is locked 5 minutes after it is made (4rk, 4rn). A **reshoot** is
+   never in a counted round ([present the
+   plan](present-the-plan-and-field-work.md)). A third round is refused plainly;
+   fact corrections (phone, staff, hours) never use a round (4rl).
 3. Feedback that is not clear or workable is sent back with the questions
-   that would make it so; it does not use the free revision.
+   that would make it so; it does not use a counted round.
 4. Keep a table of piece and revision used, and show it with every round.
-5. Say it kindly: "Your package covers one revision for each piece. A new
-   direction is a change order; I will send it for your approval, and work
+5. Say it kindly: "Your package covers two revision rounds for each piece. A new
+   direction after the pick is refused: the pick is locked (4rk); I will send it
+   for your approval, and work
    starts when it is paid."
 
 ## Two ideas, one day
@@ -130,7 +131,7 @@ person; the approval or next-round note goes on the artifact's header.
 
 - Relaying feedback word for word. Detect: the specialist asks "what do they
   mean?". Fix: step 3.
-- Endless rounds. Detect: a second round with no change order. Fix: count aloud
+- Endless rounds. Detect: a second round with no new order. Fix: count aloud
   and in writing.
 - Death by committee. Detect: contradictory comments from several people. Fix:
   step 2.
@@ -146,7 +147,7 @@ Consolidate and interpret 20 to 40 minutes per round; response same day.
 ## Choosing
 
 - Within the rounds in the contract: apply and log.
-- Beyond the rounds: change order at the cost sheet price.
+- Beyond the rounds: new order at the cost sheet price.
 - Contradictory feedback: [translate](../frameworks/feedback-translation.md)
   and return one reconciled list.
 - Client silent past the approval level: one reminder, then the

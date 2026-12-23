@@ -117,7 +117,7 @@ the rule is:
 
 ## Failure modes
 
-- A US or UK clinic's copy reused for a UAE facility.
+- Another country's clinic copy reused for a UAE facility.
 - "Free zone, so no rules" (the media rules still apply).
 - A placeholder number left in the live copy.
 - Arabic with a different claim from the English.

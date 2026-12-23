@@ -7,8 +7,11 @@
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
-import { MarketingJobBy, MarketingJobNumber }
-  from "./marketing-product-job";
+import {
+  MARKETING_REVISION_ROUNDS, MarketingJobBy, MarketingJobNumber,
+} from "./marketing-product-job";
+import { MARKETING_RUNAWAY_ITEMS, MARKETING_PATH_CHARS, boundedText }
+  from "./marketing-bounds";
 
 /** Where the client says the site is hosted. */
 export const MARKETING_HOST_ANSWERS = ["cloudflare", "uae-registrar",
@@ -34,7 +37,7 @@ export const MarketingJobHosting = z.strictObject({
   host: MarketingHostAnswer,
   registrar: text(1, 120),
   /** The client's domain; absent while the host is `none-yet`. */
-  domain: text(3, 253).optional(),
+  domain: boundedText(3, 253, "standard").optional(),
   dnsHolder: MarketingDnsHolder,
   at: Timestamp,
   by: MarketingJobBy,
@@ -46,11 +49,15 @@ export type MarketingJobHosting = z.infer<typeof MarketingJobHosting>;
 export const MarketingAdjustmentRound = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  round: z.number().int().min(1),
+  /** At most the rounds the order includes (LEDGER 4qr): a third
+   * round cannot be stored. */
+  round: z.number().int().min(1).max(MARKETING_REVISION_ROUNDS),
+  /** The rounds included, written with the round. */
+  of: z.literal(MARKETING_REVISION_ROUNDS).optional(),
   request: text(1, 600),
   askedAt: Timestamp,
-  /** The paid change order this round was opened by (LEDGER 4ea); a
-   * round with none is the free revision. */
+  /** The paid new order this round was opened by (LEDGER 4ea); a
+   * round with none is an included round. */
   paidBy: text(1, 100).optional(),
   change: text(1, 600).optional(),
   done: z.boolean(),
@@ -77,6 +84,10 @@ export const MarketingFinalApproval = z.strictObject({
   version: z.number().int().min(1),
   approvedBy: z.strictObject({ name: text(1, 80), role: text(1, 120) }),
   at: Timestamp,
+  /** What the approve button's page showed: the hash of the built files,
+   * the form's settings and its inbox; and of the inbox alone. */
+  fingerprint: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+  inbox: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   /** Where the approval was given: the chat message or the form. */
   proof: text(1, 300),
 });
@@ -87,15 +98,16 @@ export type MarketingFinalApproval = z.infer<typeof MarketingFinalApproval>;
 export const MarketingLiveCheck = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  domain: text(3, 253),
+  domain: boundedText(3, 253, "standard"),
   /** The version of the website-build that was served. */
   version: z.number().int().min(1),
   at: Timestamp,
   https: z.boolean(),
   dnsPointsAtHost: z.boolean(),
-  pages: z.array(z.strictObject({ path: text(1, 200),
+  pages: z.array(z.strictObject({ path: boundedText(1, MARKETING_PATH_CHARS,
+    "path"),
     status: z.number().int().min(0).max(599),
-    matchesBuild: z.boolean() })).max(500),
+    matchesBuild: z.boolean() })).max(MARKETING_RUNAWAY_ITEMS),
   passed: z.boolean(),
 }).superRefine((c, ctx) => {
   const all = c.https && c.dnsPointsAtHost && c.pages.length > 0

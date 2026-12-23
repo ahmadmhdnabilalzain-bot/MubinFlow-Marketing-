@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The floor gate (LEDGER 4mg, 4mw): our picture or page beside live
 // captures of three floor sites of its sector, judged blind by the
 // creative director's seat (Claude Opus, the model of org/runtime.json;
@@ -12,8 +13,10 @@
 //     --subject v<n> --sector "..." --round 1 --ours-url <http://...>
 //     (a page served on this machine; or --ours-dir <capture folder>)
 //     --out verdict.json [--seed n]
+//     [--order order.json]  (its shared context goes to the judge, 4px)
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the
 // cap. Exit code 3 when the work goes back or is held, 0 when it passes.
+import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,8 +26,16 @@ import {
 } from './lib/floor-run.mjs';
 import { layoutGate } from './lib/floor-layout-gate.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { cachedCaptureDir, pruneCache } from './lib/capture-cache.mjs';
+
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout'];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+/** The judge, given the order's shared context first (LEDGER 4px). */
+export const withContext = (judge, context) => (!context ? judge
+  : (r) => judge({ ...r, task: `${context}\n\n${r.task}` }));
 
 export function parseArgs(argv) {
   const a = { ours: [] };
@@ -35,7 +46,7 @@ export function parseArgs(argv) {
         a.ours.push(argv[++i]);
       }
     } else if (['--kind', '--job', '--subject', '--sector', '--round',
-      '--ours-url', '--ours-dir', '--out', '--seed'].includes(k)) {
+      '--ours-url', '--ours-dir', '--out', '--seed', '--order'].includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
@@ -63,13 +74,25 @@ async function oursOf(a, tmp, cap) {
   return { ours: await cap(a['ours-url'], dir, true), dir };
 }
 
-/** Captures a page into `out`, with a film, and reads it. */
-async function capturePage(url, out, local) {
+/** Captures a page into `out` (with a film unless `video` is false),
+ * and reads it. */
+async function capturePage(url, out, local, video = true) {
   const { capture } = await import('../packages/web-capture/src/index.ts');
-  const r = await capture(url, { out, video: true,
+  const r = await capture(url, { out, video,
     ...(local ? { allowLocal: true } : {}) });
   if (!r.ok) throw new Error(`capture of ${url}: ${r.status}: ${r.why}`);
   return captureFiles(out);
+}
+
+/** A floor site's capture, once a day however many judgements ask: a
+ * film only for a kind whose judge reads frames (not 'pictures'). */
+async function referenceCapture(url, kind, cap, at) {
+  const video = kind !== 'pictures';
+  const day = at.slice(0, 10);
+  pruneCache(root, day);
+  const dir = await cachedCaptureDir({ root, url, video, day,
+    make: (out) => cap(url, out, false, video) });
+  return captureFiles(dir);
 }
 
 /** Writes the verdict and says what it is; exit code 3 unless it passed. */
@@ -94,6 +117,7 @@ function finish(a, v) {
  * `capturePage(url, out)`, `judge({ task, files })` and `ensure()`. The
  * verdict is returned; the answers are filed beside `a.out`. */
 export async function floorVerdict(a, d = {}) {
+  if (a.judgeBy === 'owner') throw new Error(`floor judge: ${OWNER_ONLY}`);
   if (d.ensure) await d.ensure();
   else await ensureReferences({ pack: ['creative-director'],
     guidelines: true });
@@ -117,9 +141,9 @@ export async function floorVerdict(a, d = {}) {
       if (g.verdict) return g.verdict;
       ours.notes = [...(ours.notes ?? []), g.note];
     }
-    let n = 0;
     const judge = d.judge ?? (async ({ task, files }) => {
-      const r = await withUsage({ job: a.job, step: 'floor-gate',
+      const r = await withUsage({ actions: ACTIONS,
+        job: a.job, step: 'floor-gate',
         role: 'creative-director' }, () => claudeAsk({ model: seat,
         system, task, files }));
       // Every answer is filed beside the verdict, as the judge said it.
@@ -129,8 +153,8 @@ export async function floorVerdict(a, d = {}) {
     });
     const deps = { shuffle: shuffler(a.seed === undefined ? undefined
       : Number(a.seed)), now,
-    capture: (url) => cap(url, path.join(tmp, `site-${n++}`)),
-    judge: checkedSeat(judge, seat) };
+    capture: (url) => referenceCapture(url, a.kind, cap, now()),
+    judge: checkedSeat(withContext(judge, a.context), seat) };
     return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
       ...(a.concept ? { concept: a.concept } : {}),
@@ -142,6 +166,11 @@ export async function floorVerdict(a, d = {}) {
 
 export async function main(argv) {
   const a = parseArgs(argv);
+  if (a.order) {
+    const { orderContext } = await import('./lib/order-context.mjs');
+    a.context = orderContext(JSON.parse(
+      fs.readFileSync(a.order, 'utf8')));
+  }
   finish(a, await floorVerdict(a));
 }
 

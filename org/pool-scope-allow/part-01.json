@@ -1,0 +1,284 @@
+{
+  "allow": [
+    {
+      "dir": "docs/standards",
+      "file": "hand-offs.md",
+      "text": [
+        "before they are scheduled: posts whose words"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "docs/standards",
+      "file": "product-policy-2.md",
+      "text": [
+        "#### `pause-own-social-schedule-and-replies`",
+        "Pause own post schedule and replies when a s"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "unrelated: feed, playlist, code or calendar schedule"
+    },
+    {
+      "dir": "docs/standards",
+      "file": "quality-bar.md",
+      "text": [
+        "Code (the studio, HTML5 Canvas, SVG, Three.j"
+      ],
+      "services": ["logo-and-identity"],
+      "reason": "code route or ban naming a web term, not a web build"
+    },
+    {
+      "dir": "docs/standards",
+      "file": "skill-matrix-community-manager.md",
+      "text": [
+        "# Skill matrix: the community manager",
+        "- Mastery: knows what is not the community m",
+        "- Measured by: the connector tests: connect-"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "docs/standards",
+      "file": "skill-matrix-project-manager.md",
+      "text": [
+        "starts; the schedule code does not read the"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "unrelated: feed, playlist, code or calendar schedule"
+    },
+    {
+      "dir": "skills/account-manager/playbooks",
+      "file": "escalation-talks.md",
+      "text": [
+        "siblings, and preserve evidence. Do not repl"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/account-manager/playbooks",
+      "file": "recommend-after-assessment.md",
+      "text": [
+        "a month with daily replies to comments and d"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "states the 4uo split: replies are the ads service's"
+    },
+    {
+      "dir": "skills/account-manager/playbooks",
+      "file": "standalone-service-orders.md",
+      "text": [
+        "business kit, each on its own; social media",
+        "our invoice. Scheduling posts the client's c"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "names the service in the catalogue or onboarding"
+    },
+    {
+      "dir": "skills/arabic-editor/playbooks",
+      "file": "review-replies-and-community.md",
+      "text": [
+        "drafts Arabic replies to comments, messages"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/business-kit-designer/frameworks",
+      "file": "brochure-library-built-environment.md",
+      "text": [
+        "- Grid: A4 to A3 spread, one hero image acro"
+      ],
+      "services": ["logo-and-identity"],
+      "reason": "hero image or film of a print, ad or creative piece"
+    },
+    {
+      "dir": "skills/client-onboarding/frameworks",
+      "file": "question-banks.md",
+      "text": [
+        "Social media content creation and scheduling"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "names the service in the catalogue or onboarding"
+    },
+    {
+      "dir": "skills/client-onboarding/frameworks",
+      "file": "question-banks.md",
+      "text": [
+        "each ad; the reply sheet for comments and DM"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/client-onboarding/frameworks",
+      "file": "scope-and-rounds.md",
+      "text": [
+        "(4 or 7 pieces a week, each also a story, sc"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "names the service in the catalogue or onboarding"
+    },
+    {
+      "dir": "skills/client-onboarding/frameworks",
+      "file": "scope-and-rounds.md",
+      "text": [
+        "platform; it runs the campaigns and answers"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "states the 4uo split: replies are the ads service's"
+    },
+    {
+      "dir": "skills/client-onboarding/playbooks",
+      "file": "collect-access-assets.md",
+      "text": [
+        "The ads management service includes daily re"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "states the 4uo split: replies are the ads service's"
+    },
+    {
+      "dir": "skills/client-onboarding/playbooks",
+      "file": "collect-access-assets.md",
+      "text": [
+        "community manager works inside. One question",
+        "1. Their yes: \"May we reply to comments and",
+        "community manager. Meta Connect then asks fo"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/community-manager/frameworks",
+      "file": "incident-run-sheet.md",
+      "text": [
+        "- +10 (Action: Social Media Manager: hold ev",
+        "Hold-list, in this order: scheduled posts fo"
+      ],
+      "services": ["social-campaigns"],
+      "reason": "stop rule: hold scheduled posts in a crisis"
+    },
+    {
+      "dir": "skills/community-manager/frameworks",
+      "file": "incident-run-sheet.md",
+      "text": [
+        "- The scheduled post goes out at 22:00 into"
+      ],
+      "services": ["social-campaigns"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/compliance",
+      "file": "data-breach-communications.md",
+      "text": [
+        "1. Stop the spread. Pause scheduled posts, a"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "stop rule: hold scheduled posts in a crisis"
+    },
+    {
+      "dir": "skills/compliance",
+      "file": "free-delivery-and-dated-claims.md",
+      "text": [
+        "- A hero video with a 3 December roast date"
+      ],
+      "services": ["logo-and-identity"],
+      "reason": "hero image or film of a print, ad or creative piece"
+    },
+    {
+      "dir": "skills/compliance",
+      "file": "ip-and-likeness.md",
+      "text": [
+        "a hero image."
+      ],
+      "services": ["logo-and-identity"],
+      "reason": "hero image or film of a print, ad or creative piece"
+    }
+  ]
+}

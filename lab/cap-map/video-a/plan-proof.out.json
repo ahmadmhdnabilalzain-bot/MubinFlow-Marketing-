@@ -1,0 +1,78 @@
+{
+ "shotTable": "| id | scene | size | angle | move | seconds | cast | action | line | caption |\n|---|---|---|---|---|---|---|---|---|---|\n| s1-1 | s1 | wide | eye-level | pan | 3 |  | Establishing view of SOUQ STALL, day |  |  |\n| s1-2 | s1 | medium | eye-level | static | 4 | Mariam | Mariam arranges a tray of Khalas dates on the counter. |  |  |\n| s1-3 | s1 | close-up | eye-level | static | 2 | Omar | Omar speaks, curious | Omar: Which are the sweetest? |  |\n| s1-4 | s1 | over-shoulder | eye-level | static | 3.5 | Mariam | Mariam speaks, smiling | Mariam: These. My family has grown them for years. |  |\n| s2-1 | s2 | wide | eye-level | crane | 3 |  | Establishing view of MARINA PROMENADE, outdoors, dusk |  |  |\n| s2-2 | s2 | medium | eye-level | track | 4.5 | Omar | Omar walks along the water holding a small box of dates. |  |  |",
+ "runSeconds": 20,
+ "film": {
+  "ok": true,
+  "shots": 6
+ },
+ "batch": {
+  "jobs": 8,
+  "waves": 5,
+  "stages": [
+   "frame",
+   "video"
+  ]
+ },
+ "ops": [
+  {
+   "model": "muse_video_2_0",
+   "fn": "text-to-video",
+   "ok": true,
+   "cost": 800000
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "image-to-video",
+   "ok": true,
+   "cost": 800000
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "reference-to-video",
+   "ok": true,
+   "cost": 800000
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "continue-video",
+   "ok": true,
+   "cost": 800000
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "video-to-video",
+   "ok": true,
+   "cost": 800000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "image-to-video",
+   "ok": true,
+   "cost": 2000000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "reference-to-video",
+   "ok": true,
+   "cost": 2000000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "extend-video",
+   "ok": true,
+   "cost": 2000000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "edit-video",
+   "ok": true,
+   "cost": 1000000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "reference-to-video",
+   "ok": true,
+   "cost": 2000000
+  }
+ ]
+}

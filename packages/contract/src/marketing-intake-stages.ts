@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
+import { boundedData } from "./marketing-product-ids";
 
 /** Every service that has an order conversation: the one a client may
  * order, those listed as coming at sign-up, and the social and paid
@@ -34,6 +35,13 @@ export const MARKETING_INTAKE_ASSET_KINDS = ["copy", "photos", "logo"] as const;
  * the sector is a separate record, LEDGER 4ph, 4pi), and the ones asked
  * but may stay empty. `site`: the answer sets the scenario and runs the
  * survey. `brandSource`: the logo, colours and fonts are recorded. */
+/** The questions that carry who buys and why the client is stronger
+ * (LEDGER 4zd, 4ze). The chat will not hand over without them; a signed
+ * intake is not refused for lacking them, so one signed before the
+ * questions existed still stands. */
+export const MARKETING_CHAT_ASKED = ["buyer", "today", "annoys", "proof",
+  "notReady"] as const;
+
 export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
   site: boolean; brandSource: boolean;
   required: readonly string[]; optional: readonly string[];
@@ -42,83 +50,85 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "pages", "numbers", "language", "tools",
-              "editor", "launch", "licence"],
-    optional: ["traffic"] },
+              "editor", "launch"],
+    optional: [...MARKETING_CHAT_ASKED, "traffic", "licence"] },
   "email-and-messaging": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "list", "flows", "language",
-              "platform", "domain", "launch", "licence"],
-    optional: [] },
+              "platform", "domain", "launch"],
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "logo-identity": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "names", "usages", "language", "approver",
-              "files", "launch", "licence"],
-    optional: ["avoid"] },
+              "files", "launch"],
+    optional: [...MARKETING_CHAT_ASKED, "avoid", "oldmark",
+              "licence"] },
   "organic-social": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "audience",
-              "whyUs", "feel", "channels", "cadence", "language",
-              "community", "access", "approvals", "launch",
-              "licence"],
-    optional: [] },
+              "whyUs", "feel", "channels", "cadence",
+              "language",
+              "community", "access", "approvals", "launch"],
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "paid-search": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "services", "campaigns", "budget", "areas",
-              "landing", "tracking", "launch", "licence"],
-    optional: [] },
+              "landing", "tracking", "launch"],
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "paid-social": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "budget", "audience",
-              "language", "destination", "access", "launch",
-              "licence"],
-    optional: [] },
+              "language", "destination", "access", "launch"],
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "paid": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "budget", "audience",
-              "language", "tracking", "access", "launch",
-              "licence"],
-    optional: [] },
+              "language", "tracking", "access", "launch"],
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "search-keywords": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "services", "areas", "language", "site",
               "launch", "spellings"],
-    optional: ["tools"] },
+    optional: [...MARKETING_CHAT_ASKED, "tools"] },
   "search-optimisation": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "site", "priorities", "locations",
-              "language", "access", "developer", "launch",
-              "licence"],
-    optional: [] },
+              "language", "access", "developer", "launch"],
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "website": {
     site: true, brandSource: true,
     required: ["contact", "site", "offer", "action",
               "whyUs", "feel", "pages", "tools", "language",
-              "domain", "launch", "enquiries", "licence"],
-    optional: ["traffic", "maintainer"] },
+              "domain", "launch", "enquiries"],
+    optional: [...MARKETING_CHAT_ASKED, "exports", "testimonials", "prices",
+              "traffic", "maintainer", "licence"] },
 };
 
-const Lines = z.array(marketingData(200)).min(1).max(8);
+const Lines = z.array(marketingData(200)).min(1);
 const Pair = z.strictObject({ en: Lines, ar: Lines });
 const Source = z.union([marketingData(200),
+  // bound: path: a pack file and its heading
   z.array(marketingData(100)).length(2)]);
 
 /** One question of a set. */
 export const MarketingIntakeQuestion = z.strictObject({
-  id: marketingData(40),
+  id: boundedData(40, "id"),
   field: marketingData(40).optional(),
   records: z.enum(MARKETING_INTAKE_RECORDS).optional(),
   required: z.boolean(), askLast: z.boolean().optional(),
   alsoFills: z.array(marketingData(40)).optional(),
+  /** Asked, and required, only of a client in one of these sectors. */
+  requiredFor: z.array(marketingData(40)).min(1).optional(),
   source: Source,
   choices: z.array(z.strictObject({ en: marketingData(120),
-    ar: marketingData(120) })).length(3).optional(),
+    ar: marketingData(120) })).min(2).optional(),
   en: Lines, ar: Lines,
 }).refine((q) => (q.field === undefined) !== (q.records === undefined),
   { message: "a question has a field or records, not both" });
@@ -133,12 +143,14 @@ export const MarketingIntakeSet = z.strictObject({
   stages: z.array(z.strictObject({
     id: z.enum(MARKETING_INTAKE_STAGES),
     title: z.strictObject({ en: marketingData(80), ar: marketingData(80) }),
-    questions: z.array(MarketingIntakeQuestion).min(1) })).length(5),
+    questions: z.array(MarketingIntakeQuestion).min(1) }))
+    // bound: rule 4pj: one entry for each of the five stages
+    .length(MARKETING_INTAKE_STAGES.length),
   guardrails: z.strictObject({
     /** Offered when the client names no reference sites. */
-    directions: z.array(z.strictObject({ id: marketingData(40),
-      en: Lines, ar: Lines })).length(3),
-    assetKinds: z.array(z.enum(MARKETING_INTAKE_ASSET_KINDS)).length(3),
+    directions: z.array(z.strictObject({ id: boundedData(40, "id"),
+      en: Lines, ar: Lines })).min(1),
+    assetKinds: z.array(z.enum(MARKETING_INTAKE_ASSET_KINDS)).min(1),
     /** What the client types to confirm the deliverable list. */
     confirmWords: z.array(marketingData(40)).min(1) }),
 });
@@ -153,7 +165,7 @@ export const MARKETING_HANDLE_PLATFORMS = ["instagram", "tiktok",
  * address the client typed, or an account handle on a platform. A
  * handle stays a handle and is never turned into a web address. */
 export const MarketingBenchmark = z.union([
-  z.strictObject({ url: marketingData(400), like: marketingData(300) }),
+  z.strictObject({ url: boundedData(400, "url"), like: marketingData(300) }),
   z.strictObject({ handle: z.string().regex(/^@[\w.]{1,60}$/),
     platform: z.enum(MARKETING_HANDLE_PLATFORMS),
     like: marketingData(300) }),
@@ -169,7 +181,7 @@ export type MarketingAssetsMissing = z.infer<typeof MarketingAssetsMissing>;
 /** The deliverable list the client confirms by typing the word: the
  * hash is of the lines, so a changed list is a different one. */
 export const MarketingDeliverables = z.strictObject({
-  list: z.array(marketingData(300)).min(1).max(30),
+  list: z.array(marketingData(300)).min(1),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
   confirmedSha256: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   confirmedAt: Timestamp.optional() });

@@ -6,7 +6,7 @@ agencies will pitch in eight weeks; by Thursday 2027-09-23 he wants
 20 per cent off the fee from November; 30 per cent of the fee at risk
 against 900 showroom appointments a month; a notice period for the
 client; all intellectual property assigned; a live dashboard plus a
-weekly meeting. We bill AED 48,000 a month, the owner's fixed price, for 170
+weekly meeting. We bill AED 48,000 per period, the owner's fixed price, for 170
 hours; sheet cost AED 9,600. The account is 24 per
 cent of agency revenue. Method: [roster review](../playbooks/roster-review.md).
 
@@ -52,8 +52,7 @@ a dispute route. Never a bare discount.
 No notice period or cancellation right is offered or traded; payment in
 advance is final. The client owns commissioned
 creative; the agency keeps templates and tools under a licence.
-Reporting: live view plus a monthly call, or weekly as a change
-order at the owner's fixed price.
+Reporting: live view plus a monthly call, or weekly as a new order.
 
 ## Evidence page
 

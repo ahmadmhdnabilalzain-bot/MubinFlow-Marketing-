@@ -11,6 +11,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = process.env.U07_ROOT
   || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+// HANDOVER.md plus its archive (4up moved older sections out).
+const readHand = () => read('HANDOVER.md') + '\n'
+  + read('docs/history/handover-archive.md');
 const has = (p) => fs.existsSync(path.join(ROOT, p));
 const AGENTS = JSON.parse(read('org/org.json')).agents.map((a) => a.id);
 
@@ -113,17 +116,17 @@ export function indexProblems(rows, agents) {
 }
 
 test('4fc 4fi: the index holds every role once, as handed in', () => {
-  const rows = examRows(read('HANDOVER.md'));
+  const rows = examRows(readHand());
   assert.deepEqual(indexProblems(rows, AGENTS), []);
   assert.equal(rows.length, AGENTS.length);
-  const said = /Handed in: (\d+) of (\d+)/.exec(read('HANDOVER.md'));
+  const said = /Handed in: (\d+) of (\d+)/.exec(readHand());
   const n = rows.filter((r) => r.status === 'handed in').length;
   assert.deepEqual([Number(said[1]), Number(said[2])],
     [n, AGENTS.length]);
 });
 
 test('4fd: each written screen has 50 questions, 60 for content', () => {
-  const rows = examRows(read('HANDOVER.md'));
+  const rows = examRows(readHand());
   const content = rows.find((r) => r.agent === CONTENT_AGENT);
   assert.ok(content.of >= 60);
   assert.ok(rows.every((r) => r.of >= 50));
@@ -174,7 +177,7 @@ test('4fh 4fi: an answer file or a results folder is caught', () => {
 });
 
 test('4fh: the index says the answers stay in the private repo', () => {
-  const t = read('HANDOVER.md').replace(/\s+/g, ' ');
+  const t = readHand().replace(/\s+/g, ' ');
   assert.match(t, /private repo `mubinflow-exams`/);
   assert.match(t, /Nothing from the results enters this repo/);
 });

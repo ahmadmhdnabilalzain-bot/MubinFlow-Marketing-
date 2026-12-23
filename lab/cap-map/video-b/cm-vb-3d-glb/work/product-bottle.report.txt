@@ -1,0 +1,9 @@
+product-bottle (desktop) within budget
+  ok   triangles           1248 / 150000
+  ok   drawCalls              3 / 60
+  ok   textureBytes      0.0 KB / 65536.0 KB
+  ok   fileBytes        28.5 KB / 3072.0 KB
+  - dedup, instance repeats, prune, weld
+  - geometry: none
+  licences:
+  MIT procedural:made-in-code

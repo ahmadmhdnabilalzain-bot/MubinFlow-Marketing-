@@ -6,8 +6,8 @@
 // otherwise. The cap of sends per recipient per week is the caller's;
 // 3 a week is the pack's figure for engaged contacts, the default.
 import { z } from "zod";
-import { marketingGulfDate, marketingRefuse }
-  from "@payroll/marketing/marketing";
+import { marketingGulfDate } from "@payroll/marketing/clock";
+import { marketingRefuse } from "@payroll/marketing/common";
 
 const HM = /^([01]\d|2[0-3]):[0-5]\d$/;
 export const Hours = z.strictObject({

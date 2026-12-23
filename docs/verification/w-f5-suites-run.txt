@@ -1,0 +1,33 @@
+W-F5 suites, 2026-12-20T09:02:58Z, branch claude/w-f-notify with the latest keen merged
+
+== node --test tools/*.test.mjs, mine vs keen (clean worktree of the same keen)
+keen: 13 failing; mine: 13 failing; only mine: none; only keen: none
+the failing tests (same on both):
+1a: every brief but the listed old ones carries the three
+4dd: no course file, digest or long quotation is in the repo
+4me: no client-facing Arabic in code bypasses the gate
+4me: the queued list is the one the queue document names
+4px: every file that asks Claude is an order call site that builds its input from the order context, or says why not
+4tc: the build maker gives every build the technical layer
+4td: the list holds only drafting, each with a ledger and why
+4tm: a page that calls the products CRM or ERP is refused
+live (stand-ins): one make record, the png written, then held
+planted: only claude-seat and ensure-references know seatWork
+planted: only tests open the gate in code (4tr)
+the build maker: dry calls nothing; live keeps a checked page
+the engine holds a made step: no message, no second run
+
+== apps/web full vitest (run before the last two keen merges)
+ Test Files  10 failed | 75 passed (85)
+      Tests  26 failed | 738 passed | 2 skipped (766)
+      1  FAIL  tests/client-visual.test.ts
+      7  FAIL  tests/e2e/client.test.ts
+      1  FAIL  tests/e2e/concepts.test.ts
+      6  FAIL  tests/e2e/journeys.test.ts
+      1  FAIL  tests/e2e/production.test.ts [ tests/e2e/production.test.ts ]
+      1  FAIL  tests/e2e/sign-orders.test.ts
+      1  FAIL  tests/e2e/signup-fee.test.ts
+      4  FAIL  tests/e2e/signup.test.ts
+      3  FAIL  tests/flags-off.test.tsx
+      2  FAIL  tests/message-keys.test.ts
+checked against a clean keen worktree: client-visual, flags-off, e2e/concepts, e2e/signup, e2e/signup-fee fail the same there; message-keys passes after the merge; e2e/sign-orders is flaky (the phone case sometimes meets 'We could not find that page' on the first visit: 3 passes of 6 runs on this branch, 1 of 1 on keen).

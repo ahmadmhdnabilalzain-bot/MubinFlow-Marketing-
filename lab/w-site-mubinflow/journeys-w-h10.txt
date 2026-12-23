@@ -1,0 +1,27 @@
+# npm run journeys on keen + W-H10 head, 2026-12-20T07:44:33Z: 11 failed, 22 passed; every failure is a named open row:
+# LOGO-06 x2, SEO-07 x2, CAM-06 x2, SOC-07 x2, SOC-10 x2 (previews-by-email), WEB-AR x1 (website, Arabic). Website (en) passes.
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+MissingStep: journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (en; reached: si
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (ar; reached: si
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is 
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is 
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (e
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (a
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine i
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine i
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (en; reached: nothing)
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (ar; reached: nothing)
+     55|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey website: first missing step "client-lines-in-arabic" (open row WEB-AR): the walk is whole but its Arabic is not (ar; reached: sign-up > readback-confirm > payment-verified-event > concepts-after-payment; also: payment: the Arabic line is served in English (row WEB-AR); pick: the
+     55|     throw new MissingStep(this.journey, step, row,
+ Test Files  5 failed | 2 passed (7)
+      Tests  11 failed | 22 passed (33)

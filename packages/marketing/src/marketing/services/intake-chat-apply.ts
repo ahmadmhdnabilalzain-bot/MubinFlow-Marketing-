@@ -14,13 +14,27 @@ import {
 } from "@payroll/contract";
 import {
   marketingChatAddress, marketingChatClean, marketingChatKeep,
-  marketingChatScenario,
+  marketingChatMissing, marketingChatScenario,
 } from "./intake-chat-fields";
 import { marketingIntakeKnown } from "./intake-chat-sets";
+import {
+  marketingPositioningTaken, marketingPositioningUnshown,
+} from "./intake-chat-positioning";
 import {
   marketingScopeAssets, marketingScopeBenchmarks, marketingScopeDirection,
   marketingScopeList, marketingScopeMissing, marketingScopeReadBack,
 } from "./intake-chat-scope";
+
+import { marketingWords } from "./chat-words";
+/** What the chat record holds of one field (the contract's ceilings):
+ * a longer one is sent back to the agent, never cut. */
+const VALUE_HELD = 600;
+const HEADING_HELD = 60;
+const SECTION_HELD = 2000;
+const SECTOR_HELD = 300;
+const tooLong = (what: string, max: number) =>
+  `${what} is longer than ${max} characters: say it in ${max} or less, `
+  + "or split it, and leave nothing out";
 
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
@@ -29,6 +43,9 @@ export type MarketingIntakeAgentTurn = {
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
   floor?: { field: string; value: string }[] | undefined;
+  /** What the client just said of their business, or what they will not
+   * have, that no field holds: kept in their profile (4zq). */
+  remember?: string[] | undefined;
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
   benchmarks?: { url?: string | undefined; handle?: string | undefined;
@@ -50,14 +67,27 @@ export type MarketingIntakeAgentTurn = {
   /** The client said it has no logo (needed for brand none on an
    * upgrade). */
   noLogo?: boolean | undefined;
+  /** Who buys and why the client is stronger (LEDGER 4zd): each line
+   * sourced `client:<field>` or a research finding's source. */
+  positioning?: unknown;
   /** The agent holds that the brief is enough to be reviewed. */
   ready?: boolean | undefined;
 };
 
 /** LEDGER 4me: a reply in Arabic passes the engine's checks before it
  * is sent; what it breaks goes back to the agent as the notice. */
-const arabicFaults = (say: string) => marketingArabicChatFaults(say)
+const arabicFaults = (say: string, v?: "msa" | "gulf") =>
+  (arabicShare(say) < 0.5 ? [] : marketingArabicChatFaults(say, v))
   .map((f) => `Arabic in your reply: ${f}`);
+
+/** The share of a reply's letters that are Arabic: a reply in English
+ * that only quotes an Arabic name is not an Arabic reply, and its Latin
+ * commas are right. */
+const arabicShare = (say: string): number => {
+  const letters = say.match(/\p{L}/gu)?.length ?? 0;
+  const arabic = say.match(/[\u0621-\u064A]/g)?.length ?? 0;
+  return letters === 0 ? 0 : arabic / letters;
+};
 
 const spoke = (st: MarketingIntakeChatState) =>
   st.turns.some((t) => t.from === "client");
@@ -70,12 +100,14 @@ function floorOf(st: MarketingIntakeChatState,
   const siteKept = MARKETING_INTAKE_FIELDS[st.service].site;
   for (const f of t.floor ?? []) {
     const known = marketingIntakeKnown(st.service).includes(f.field);
-    const v = marketingChatClean(f.value, 600);
+    const v = marketingWords(f.value);
     if (!spoke(st)) problems.push("nothing is recorded before the client "
       + "speaks");
     else if (!known) problems.push(`"${f.field}" is not a field of the `
       + "questions; write it in the brief");
     else if (v === "") problems.push(`"${f.field}" has no value`);
+    else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
+      VALUE_HELD));
     else if (f.field === "site" && siteKept) {
       const a = v.toLowerCase() === "none" ? "none"
         : marketingChatAddress(v);
@@ -94,15 +126,18 @@ function floorOf(st: MarketingIntakeChatState,
 function briefOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn) {
   const brief = { ...st.brief };
+  const problems: string[] = [];
   let changed = false;
   for (const b of t.brief ?? []) {
-    const h = marketingChatClean(b.heading, 60);
-    const x = marketingChatKeep(b.text, 2000);
+    const h = marketingWords(b.heading);
+    const x = marketingChatKeep(b.text);
     if (h === "" || x === "") continue;
-    if (brief[h] !== x) { brief[h] = x; changed = true; }
+    if (h.length > HEADING_HELD) {
+      problems.push(tooLong("a heading of the brief", HEADING_HELD));
+    } else if (x.length > SECTION_HELD) {
+      problems.push(tooLong(`the brief's "${h}"`, SECTION_HELD));
+    } else if (brief[h] !== x) { brief[h] = x; changed = true; }
   }
-  const problems = Object.keys(brief).length > 60
-    ? ["at most 60 headings in the brief"] : [];
   return { brief, changed, problems };
 }
 
@@ -121,13 +156,16 @@ function sectorOf(st: MarketingIntakeChatState,
       + "record `sector` with the client's own words; nothing else is "
       + "taken before it"] } : none;
   }
-  const words = marketingChatClean(t.sector.words, 300);
+  const words = marketingWords(t.sector.words);
   const id = MarketingSector.safeParse(t.sector.id);
   const problems: string[] = [];
   if (!spoke(st)) problems.push("nothing is recorded before the client "
     + "speaks");
   if (words === "") problems.push("sector: the client's own words are "
     + "kept with it");
+  if (words.length > SECTOR_HELD) {
+    problems.push(tooLong("sector words", SECTOR_HELD));
+  }
   if (!id.success) problems.push("sector: a kebab-case id that is not "
     + "`general`; a business outside our list gets a new id");
   if (problems.length > 0 || !id.success) return { ...none, problems };
@@ -178,20 +216,29 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const early = siteFirst(st, f.floor, t);
   const sec = sectorOf(st, t);
   const s = scopeOf(st, t, spoke(st));
-  const problems = [...(marketingChatClean(t.say, 4000) === ""
-    ? ["say is empty"] : []), ...arabicFaults(t.say), ...f.problems,
+  const pos = marketingPositioningTaken({ ...st, floor: f.floor },
+    t.positioning);
+  const written = pos.value ?? st.positioning;
+  const problems = [...(marketingWords(t.say) === ""
+    ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
+  ...f.problems,
   ...b.problems, ...bs.problems, ...sec.problems, ...early,
-  ...s.problems,
+  ...s.problems, ...pos.problems,
+  ...(t.ready === true ? unshown(t.say, written) : []),
   ...(t.ready === true && !marketingScopeReadBack(t.say, s.deliverables)
     ? [`ready: set \`deliverables\` and read the exact list back to the `
       + "client in `say`, line by line, in the same words (not shown: "
-      + `${marketingScopeMissing(t.say, s.deliverables).slice(0, 3)
-        .join(" | ").slice(0, 200)})`] : [])];
+      + `${marketingScopeMissing(t.say, s.deliverables)
+        .join(" | ")})`] : [])];
   if (problems.length > 0) return { ok: false, problems };
   const scenario = marketingChatScenario({ floor: f.floor,
     service: st.service });
   const none = scenario === "new";
+  const answered = new Set((t.floor ?? []).map((x) => x.field));
+  const left = Object.fromEntries(Object.entries(st.prefilled ?? {})
+    .filter(([k]) => !answered.has(k)));
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
+    prefilled: left,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",
@@ -204,10 +251,59 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     ...(t.noLogo === true && spoke(st) ? { noLogoConfirmedAt: at }
       : st.noLogoConfirmedAt ? { noLogoConfirmedAt: st.noLogoConfirmedAt }
         : {}),
-    briefVersion: st.briefVersion + (b.changed || s.changed ? 1 : 0),
+    ...(written ? { positioning: written } : {}),
+    briefVersion: st.briefVersion + (b.changed || s.changed
+      || changedPositioning(st, pos.value) ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
-  return { ok: true, state: next, site: f.site,
+  const kept = withSettle(next);
+  return { ok: true, state: kept, site: f.site,
     wantsReview: t.ready === true };
+}
+
+/** The client approves what it reads: the difference is read back. */
+function unshown(say: string,
+  p: MarketingIntakeChatState["positioning"]): string[] {
+  const left = marketingPositioningUnshown(say, p);
+  return left.length === 0 ? [] : ["ready: show the client in `say`, "
+    + "in the same words, each line of why it is the stronger choice "
+    + `(not shown: ${left.join(" | ").slice(0, 200)})`];
+}
+
+const changedPositioning = (st: MarketingIntakeChatState,
+  p: MarketingIntakeChatState["positioning"]) => p !== undefined
+  && JSON.stringify(p) !== JSON.stringify(st.positioning);
+
+const SETTLE = new RegExp("still\\s+(to\\s+)?(settle|open|confirm)|to\\s+"
+  + "settle|open\\s+(points|questions|items)|outstanding|unanswered|not"
+  + "\\s+yet\\s+(answered|settled)|to\\s+be\\s+(answered|settled|"
+  + "confirmed)", "i");
+
+/** What the client has not answered yet, from the state itself. */
+function owedOf(st: MarketingIntakeChatState): string[] {
+  const out = [...marketingChatMissing(st),
+    ...Object.keys(st.prefilled ?? {}).map((k) => `${k} (to confirm)`)];
+  if (st.assetsMissing === undefined) out.push("assets");
+  if (st.benchmarks.length === 0 && st.directionPicked === undefined) {
+    out.push("references");
+  }
+  if (st.deliverables === undefined) out.push("deliverables");
+  return [...new Set(out)];
+}
+
+/** The brief's "Still to settle" is the system's, never the agent's: it
+ * lists only what the state shows unanswered, and is gone when nothing
+ * is (the agent's own section of that kind is dropped). */
+function withSettle(st: MarketingIntakeChatState):
+MarketingIntakeChatState {
+  const brief = Object.fromEntries(Object.entries(st.brief)
+    .filter(([h]) => !SETTLE.test(h)));
+  const owed = owedOf(st);
+  if (owed.length > 0 && Object.keys(brief).length > 0) {
+    brief["Still to settle"] = `Not yet answered: ${
+    owed.join(", ")}.`;
+  }
+  const same = JSON.stringify(brief) === JSON.stringify(st.brief);
+  return same ? st : { ...st, brief, briefVersion: st.briefVersion + 1 };
 }
 
 /** The three guardrails of a turn, taken together. */

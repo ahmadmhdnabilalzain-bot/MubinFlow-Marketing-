@@ -18,8 +18,8 @@ float rim=pow(h,2.);
 vec3 irid=.5+.5*cos(TAU*((ph-u_a)/TAU*.5+vec3(0.,.33,.67)));
 vec3 c=mix(u_c[0],u_c[1],rim);
 c=mix(c,c*irid*1.5,S(4)*.4);
-c*=S(0)*smoothstep(2.4,.1,r);
-return mix(u_b*.2,c,smoothstep(2.2,.2,r));}` });
+c*=S(0)*(1.-smoothstep(.1,2.4,r));
+return mix(u_b*.2,c,(1.-smoothstep(.2,2.2,r)));}` });
 
 export const WARP = piece({ id: "light-warp", name: "Light warp",
   about: "Strands of light pinched through a narrow waist.",
@@ -88,7 +88,7 @@ export const GRAINS = piece({ id: "melting-grains", name: "Melting grains",
 vec2 q=p/S(0);
 float sx=.4*sin(q.y*2.2+u_a)+.18*sin(q.y*4.4-u_a*2.);
 float n=fl(q*2.,vec2(0.,.5))-.5;
-float m=smoothstep(.45,.1,abs(q.x-sx)+n*.35);
+float m=(1.-smoothstep(.1,.45,abs(q.x-sx)+n*.35));
 float sz=u_res.y/(S(1)*.95);
 vec2 g=gl_FragCoord.xy/sz;vec2 id=floor(g),f=fract(g)-.5;
 vec2 j=(vec2(hs(id),hs(id+3.))-.5)*.35;
@@ -99,7 +99,7 @@ vec2 nn=c/rad;float z=sqrt(max(1.-dot(nn,nn),0.));
 float lit=dot(normalize(vec3(nn,z)),normalize(vec3(-.5,.6,.7)))*.5+.5;
 lit=pow(lit,1.6);
 vec3 col=mix(u_c[1]*.45,u_c[2],lit)*(.35+.9*lit)*S(2);
-float sph=smoothstep(rad,rad-.1,r)*keep;
+float sph=(1.-smoothstep(rad-.1,rad,r))*keep;
 vec3 bg=u_b+u_c[1]*m*.1+u_b*fl(q*3.,vec2(.2,.2));
 return mix(bg,col,sph);}` });
 
@@ -152,10 +152,11 @@ float dens=S(0)*.12;
 vec2 g=u*dens;vec2 id=floor(g),f=fract(g)-.5;
 vec2 j=vec2(hs(id),hs(id+7.))-.5;
 float r=length(f-j*.6);
-float dot_=smoothstep(S(3)*.09,0.,r);
+float dot_=(1.-smoothstep(0.,S(3)*.09,r));
 float wire=exp(-pow(abs(fract(g.x)-.5)-.5,2.)*0.)*0.;
 float fil=pow(.5+.5*sin(u.x*dens*3.14+u.y*2.+u_a),20.)*S(4)*.35;
-float grid=(smoothstep(.04,0.,abs(f.x))+smoothstep(.04,0.,abs(f.y)))*S(5)*.12;
+float grid=((1.-smoothstep(0.,.04,abs(f.x)))
++(1.-smoothstep(0.,.04,abs(f.y))))*S(5)*.12;
 vec3 c=u_c[1]*dot_*(.5+.5*hs(id+3.));
 c+=u_c[2]*(fil+grid)*exp(-dot(q,q)*.4);
 return u_b+c;}` });

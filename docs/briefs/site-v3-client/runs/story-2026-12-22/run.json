@@ -1,0 +1,16 @@
+{
+ "what": "free replay of the site order through the coded flow, demo data only",
+ "pages": "pages-1440.webp",
+ "lab": {
+  "lcpMs": 500,
+  "cls": 0,
+  "weightKb": 712,
+  "method": "Chromium lab load of the home page on the build machine"
+ },
+ "siteTests": {
+  "pass": 230,
+  "fail": 0
+ },
+ "keyboard": "the record switch is reached by Tab and moved by the arrow keys",
+ "paidSpend": 0
+}

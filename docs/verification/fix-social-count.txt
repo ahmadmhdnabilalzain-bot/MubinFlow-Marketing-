@@ -1,0 +1,12 @@
+fix-social-count: live run of the host clock (social-order job)
+over one paid order each: no form, package 1, package 2.
+The order asked for 45 days; the gate makes a month in full
+(LEDGER 4uo): 2026-12-20 to 2027-01-19, 31 days.
+
+no form : period 31 days, pieces made 8   (floor(2*31/7), 4ci)
+package 1: period 31 days, pieces made 17 (floor(4*31/7))
+package 2: period 31 days, pieces made 31 (floor(7*31/7))
+
+Cause: commit 8adccc99 (merged by 69b00130, w-review-signup-intake)
+made social orders a month in full whatever days the page sent, so
+the test's 45 days (12 / 25 / 45 pieces) was stale; the code is right.

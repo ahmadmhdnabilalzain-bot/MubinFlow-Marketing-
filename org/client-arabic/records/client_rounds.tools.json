@@ -1,0 +1,60 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:rounds",
+ "textHash": [
+  "d22a66278cb2529ec72594b9220d73079eaef96085e40f54487b",
+  "6e259c871c32"
+ ],
+ "lines": [
+  {
+   "id": "client.rounds.included",
+   "ar": "تشمل خدمتك جولتين من التعديلات.",
+   "en": "Two rounds of changes are included."
+  },
+  {
+   "id": "client.rounds.used",
+   "ar": [
+    "تم استخدام جولتَي التعديلات المشمولتين، لذلك لا ",
+    "يمكننا قبول جولة تعديل أخرى على هذا الطلب. شكرًا ",
+    "لتفهمك."
+   ],
+   "en": [
+    "Both included rounds of changes are used, so we ",
+    "cannot take another change round on this order. ",
+    "Thank you for your understanding."
+   ]
+  },
+  {
+   "id": "client.rounds.round",
+   "ar": "الجولة {n} من {total}",
+   "en": "Round {n} of {total}"
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

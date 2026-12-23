@@ -54,7 +54,7 @@ over-servicing of small ones.
 
 - Allocate by direct cost: fits agencies with mixed work. Why not by
   revenue: punishes success.
-- Allocate by hours: fits time-driven retainers. Why not for
+- Allocate by hours: fits time-driven packages. Why not for
   production-heavy work: tool and licence cost is not time.
 - Margin before shared cost only: fits a fast scan; why not for
   pricing: it ignores overhead and prices too low.

@@ -1,0 +1,5 @@
+filed: 2026-12-21
+
+$ node tools/check-ui-bans.mjs packages/site-audit/src
+exit 0
+ui-bans: 29 files, 0 breaches, 0 new, 0 stale

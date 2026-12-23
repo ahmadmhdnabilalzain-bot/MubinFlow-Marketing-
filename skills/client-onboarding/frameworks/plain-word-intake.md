@@ -1,5 +1,10 @@
 # Plain-word intake: clients who are not marketers
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Use when the client is a business owner, not a marketer (most are,
 LEDGER 4fy). Do not use to skip a number the work cannot start
 without: those are still asked once ([discovery](
@@ -54,17 +59,20 @@ A wrong-looking request that is clear still wins; say the risk once.
 The packages are not offered at intake. For a social-media client the
 two packages are shown in the quote, after the study (the account
 manager's recommendation). If the client asks at intake, name them in
-plain words: package 1, 16 pieces a month (each week a static post, a
-carousel, a motion-graphics reel and a cinematic reel), AED 5,000;
-package 2, 24 pieces (each week a post, a carousel, two motion-graphics
-reels and two cinematic reels), AED 8,000; both a month, no VAT is charged.
+plain words: package 1, 16 pieces a month (4 static posts, 4
+carousels, 4 motion reels and 4 cinematic reels), AED 5,000; package
+2, 30 pieces a month (6 static posts, 8 carousels and 16 videos, 8
+motion and 8 cinematic unless he picks otherwise), AED 8,000; both
+billed monthly and paid in full in advance, no VAT is charged. Every
+piece is also shared as a story. The ads management service is a
+separate service with its own form; its price is quoted, never given
+at intake.
 Then say the quote follows the study. Do not send a menu of formats or
 a price table beyond those two lines, and do not recommend one before
 the study. Say in one line what the client gets: "Each piece is made
-for you in Arabic and English, ready to use." And the no-posting line:
-"You download the zip and post it; we do not post." Posting is the
-scheduling service, offered as its own yes or no. Never discount or
-change a package price: that is the owner's decision.
+for you in Arabic and English, ready to use." And the posting line:
+"We schedule and publish it through your connected accounts." Never
+discount or change a package price: that is the owner's decision.
 
 ## The plan is what is costed
 The plan you chose, or the client asked for, is the plan the costing

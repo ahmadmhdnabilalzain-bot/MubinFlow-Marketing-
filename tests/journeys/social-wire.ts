@@ -1,0 +1,133 @@
+// The content order's joined front, for the social journey (gu-soc-wire):
+// the client's form filed through the host's own writer, the briefing
+// chat run for real over the production store with the form record as
+// its social port (the agent's turns are recorded stand-ins, 4sm), and
+// the profile study run as the order's step over the ig-study package
+// (recorded pages stand in for Instagram). The form keeps no price (4vf:
+// the order's package names it); the service replies to no one and runs
+// no ad (4uo).
+import { standInArabic } from "../../tools/lib/social-arabic.mjs";
+import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
+import { recordedSource } from "../../packages/ig-study/src";
+import { NOW, rig } from "../../packages/ig-study/tests/kit";
+import { pgRecords } from "../../packages/host-prod/src/kv";
+import {
+  readSocialForm, socialChatPort, writeSocialForm,
+} from "../../packages/host-prod/src/social-form";
+import { briefOfBook } from "../../packages/host-prod/src/social-ports";
+import { igStudyPorts } from "../../packages/host-prod/src/study-ports";
+import {
+  readStudy, studyStep,
+} from "../../packages/host-prod/src/study-record";
+import { noPicture } from "./no-picture";
+import type { World } from "./world";
+import { withPositioning } from
+"../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
+
+const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
+  { field: "offer", value: "Custom cakes for families in Dubai" },
+  { field: "goal", value: "More cake orders from Instagram" },
+  { field: "audience", value: "Families and offices in Dubai" },
+  { field: "whyUs", value: "Baked the same morning, own kitchen" },
+  { field: "feel", value: "warm, friendly, a little playful" },
+  { field: "channels", value: "Instagram @rivala" },
+  { field: "cadence", value: "Four a week" },
+  { field: "language", value: "English and Arabic" },
+  { field: "community", value: "Noor answers, 9 to 9" },
+  { field: "access", value: "Admin login held, partner access agreed" },
+  { field: "approvals", value: "Noor approves within a day" },
+  { field: "launch", value: "Sunday 3 January" },
+  { field: "licence", value: "Trade licence number shown as given" }];
+const LIST = ["4 posts a week", "stories for every piece"];
+const SECTOR = { words: "A home bakery selling custom cakes.",
+  id: "food-drink" };
+
+/** The form as the client's page files it; the Instagram handle is the
+ * page the recorded reader holds. */
+export const FORM = { platforms: [{ platform: "instagram",
+  handle: "@rivala" }, { platform: "tiktok", handle: "demobakery" }],
+goal: "orders", package: 1 };
+
+/** The client files the form, once; a second filing is refused. */
+export async function fileForm(w: World, client: string, order: string) {
+  const rec = pgRecords(w.db, w.h.time.iso);
+  const first = await writeSocialForm(rec, client, order, FORM);
+  const again = await writeSocialForm(rec, client, order, FORM);
+  return { first, again, rec };
+}
+
+/** The briefing chat, for real, with the form record as its port: the
+ * answers land on the order's form. Returns the answers kept. */
+export async function briefByChat(w: World, client: string,
+  order: string) {
+  const rec = pgRecords(w.db, w.h.time.iso);
+  const turns = [{ say: "What do you do?" },
+    { say: "Photos, music or a voice?", sector: SECTOR },
+    { say: "Anything else I should know?", social: {
+      material: ["shop photos"], music: "calm", voiceover: { voice:
+        "female", language: "Arabic", dialect: "Emirati" } } },
+    { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
+      floor: FLOOR, brief: [{ heading: "The business",
+        text: "A home bakery in Dubai." }], deliverables: LIST,
+      benchmarks: [{ handle: "@flourandfig", platform: "instagram",
+        like: "warm close photos" }],
+      assets: { copy: false, photos: true, logo: true },
+      sector: SECTOR, ready: true, social: { nothingElse: true } }];
+  let n = 0;
+  const chat = marketingIntakeChat({ ports: w.h.ports as never,
+    agent: async () => withPositioning(
+      turns[Math.min(n++, turns.length - 1)] as never, {}, false),
+    reviewer: async () => ({ enough: true, gaps: [] }),
+    social: socialChatPort(rec) });
+  const ref = `${client}/organic-social`;
+  const st = await chat.start({ client, order, service: "organic-social" });
+  const said = [];
+  for (const w2 of ["We bake cakes.", "Our own photos, calm music, an "
+    + "Emirati woman's voice. I like @flourandfig.", "Nothing else."]) {
+    said.push(await chat.reply(ref, w2));
+  }
+  return { st, said, answers: (await readSocialForm(rec, client, order))
+    ?.answers };
+}
+
+/** The study step, as the queue's handler runs it, over recorded
+ * pages; the report is read back from the record. */
+export async function studyByStep(w: World, client: string,
+  order: string) {
+  const t = rig();
+  const seams = { ...t.seams, source: recordedSource(
+    t.fx.posts.slice(0, 4), 4) };
+  const rec = pgRecords(w.db, w.h.time.iso);
+  const step = studyStep(rec, igStudyPorts(seams, { workDir: t.work,
+    limit: 4, now: () => NOW }), w.h.time.iso);
+  const done = await step(client, order);
+  return { done, record: await readStudy(rec, client, order) };
+}
+
+const wrote = { kind: "post" as const, platform: "instagram",
+  day: "2026-12-28", picture: "Loaves on marble in morning light",
+  caption: { en: "Fresh bread, ready for your morning.",
+    ar: "خبز طازج كل صباح" },
+  // the writer is told to add them (4wm); the order refuses a piece
+  // without them
+  hashtags: ["#UAE", "#Dubai"] };
+
+/** The production reader of the brief (the signed client-brief
+ * document, as `socialOf` passes it) in place of a hand-over record:
+ * only the writer and the seats are scripted. */
+export async function useBookBrief(w: World) {
+  const { socialOrderWiring } = await import(
+    "../../tools/lib/social-order-wiring.mjs") as { socialOrderWiring:
+    (o: object) => Promise<{ ports: NonNullable<
+      typeof w.wiring.social> }> };
+  const agents = { write: async (_b: unknown, days: string[]) =>
+    days.map((day) => ({ ...wrote, day })),
+  seat: async () => ({ ok: true }), repair: async (_b: unknown,
+    p: object) => p, revise: async (_b: unknown, p: object) => p };
+  // no picture model in a journey: its stand-ins are files (4sm)
+  w.wiring.social = (await socialOrderWiring({ arabicGate: standInArabic,
+  standIns: true, pictures: noPicture, records: pgRecords(w.db,
+    w.h.time.iso), model: "sonnet", base: `${w.ordersDir}/social`,
+  jobsRoot: `${w.ordersDir}/jobs`, agents, briefOf: briefOfBook(w.h) }))
+    .ports;
+}

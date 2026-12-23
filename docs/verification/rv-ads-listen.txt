@@ -1,0 +1,38 @@
+rv-ads-listen: live proof, 2026-12-20
+What: a fixture week (Mon 7 to Sun 13 December 2026) of public mentions,
+in English and Arabic, through the real order step (`adsListenJobs` on
+the real order records, queue and client-message outbox of the ads kit).
+Stand-ins (4sm, 4uo): the collector door and the sentiment labeller are
+recorded; the sentiment tool was scored by the real `testSentiment` on a
+200-post hand-made fixture and the searches by the real `testQuery`.
+ScrapeCreators and every platform are NOT called. The replies door is
+trapped: any call to it would throw (calls counted below).
+Run: npx tsx proof.mts from packages/worker-service (script kept out of
+the repository; fixture data as in tests/ads-listen.test.ts).
+
+sentiment tool verdict: pass accuracy 0.825
+
+tick 2026-12-14T06:00:00.000Z -> [{"job":"ads-listen:o1","slot":"2026-12-07","state":"done"}]
+
+tick 2026-12-14T15:00:00.000Z -> []
+
+searches issued:
+  read Demo Bakery [en] "Demo Bakery" 2026-12-07..2026-12-13
+  read Demo Bakery [ar] "مخبز المثال" 2026-12-07..2026-12-13
+  read Rival Cafe [en] "Rival Cafe" 2026-12-07..2026-12-13
+  read Rival Cafe [ar] "Rival Cafe عربي" 2026-12-07..2026-12-13
+  read Rival Bakehouse [en] "Rival Bakehouse" 2026-12-07..2026-12-13
+  read Rival Bakehouse [ar] "Rival Bakehouse عربي" 2026-12-07..2026-12-13
+
+record: counted 10 reposts 1 dropped(non-public) 1 mix {"ar":5,"en":5}
+share: Demo Bakery 0.6 (reposts 1); Rival Cafe 0.3 (reposts 0); Rival Bakehouse 0.1 (reposts 0)
+base: {"n":10,"queryVersion":"Demo Bakery:v1,Rival Bakehouse:v1,Rival Cafe:v1","from":"2026-12-07","to":"2026-12-13","source":"recorded collector","mix":{"ar":5,"en":5}}
+
+DIGEST EN:
+Your weekly listening digest (2026-12-07 to 2026-12-13). We found 10 public mentions across your brand and the rivals you named (5 English, 5 Arabic). Share of voice over 10 public posts: Demo Bakery 60%, Rival Cafe 30%, Rival Bakehouse 10%. Feeling in Demo Bakery's mentions: 2 positive, 2 negative, 2 neutral. These are public mentions we could find, not every mention.
+
+DIGEST AR:
+ملخص الاستماع الأسبوعي (2026-12-07 إلى 2026-12-13). عدد الإشارات العامة لعلامتكم ولمنافسيكم الذين سمّيتموهم: 10 (5 بالإنجليزية، 5 بالعربية). حصة الحضور، محسوبة على المنشورات العامة وعددها 10: Demo Bakery 60%، Rival Cafe 30%، Rival Bakehouse 10%. المشاعر في الإشارات إلى Demo Bakery: 2 إيجابي، 2 سلبي، 2 محايد. هذه إشارات عامة استطعنا إيجادها، وليست كل ما قيل.
+
+client messages queued with this digest: 1
+replies-door calls: 0

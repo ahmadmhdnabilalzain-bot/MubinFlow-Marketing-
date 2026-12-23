@@ -1,0 +1,143 @@
+fix-rows-3: rows closed by the merged rival and ads units, 2026-12-20
+
+== workflow gaps, before (HEAD): node tools/workflow-gaps.mjs --check ==
+FAIL SOC-09: code name is not in packages/worker-service/src/social-order.ts: vetted
+website            open   6  proven  13
+logo               open   2  proven  15
+social-content     open   6  proven  19
+seo-geo            open   2  proven  16
+social-campaigns   open  17  proven  11
+support            open   2  proven   5
+dashboard          open   0  proven   5
+site               open   1  proven   6
+all                open  36  proven  90
+exit 1
+
+== workflow gaps, after ==
+website            open   6  proven  13
+logo               open   2  proven  15
+social-content     open   6  proven  19
+seo-geo            open   2  proven  16
+social-campaigns   open   6  proven  22
+support            open   2  proven   5
+dashboard          open   0  proven   5
+site               open   1  proven   6
+all                open  25  proven 101
+exit 0
+
+Workflow rows closed (11), all on the recorded doors (4uo, 4sm):
+  CAM-06 CAM-11 CAM-13 CAM-15 (unit now gu-ads-wire): registration seen in
+    packages/host-prod/src/runner-wiring.ts:206-207 (adsMachine, watches:
+    [ads.watch]); watch built at packages/host-prod/src/ads-doors.ts:160;
+    proof docs/verification/gu-ads-wire.txt (payment, rounds, money, start).
+  CAM-08 CAM-10 CAM-12 CAM-17 CAM-19 CAM-21 CAM-22: their "live wire (gu-ads-
+    wire, not merged)" is in the code: metaInputsOf and actAds in ads-doors.ts
+    (lines 103, 193), rows ads-order/ads-run/ads-close/ads-report in
+    packages/worker-service/src/ads-jobs.ts:20-23, the reply step
+    (repliesStep) and consent wording en/ar (apps/web messages adsConsent).
+Workflow rows left open, with why:
+  CAM-16: close and first report are shown live; the renewal notice at the
+    month end is not in the code and the 24-hour reminder is not run in the
+    ads proof.
+  CAM-20: only the pause is proven; no step decides a budget change or a
+    creative swap.
+Also repaired: SOC-09 pointed at social-order.ts:vetted, now
+  social-order-make.ts:vetted (the function moved; the check was failing at
+  HEAD). The row stays open (held 4sm).
+
+== rival gaps, before (docs/plan/rival-gaps.md at HEAD) ==
+# Rival gaps (generated)
+
+Made by `node tools/rival-gaps-index.mjs`; do not edit by hand.
+A service launches only with no open or building row (LEDGER 4sl).
+
+- **website**: 145 rows
+  - open 86, building 13
+  - closed 34, excepted 12
+  - gate: refuses
+- **logo**: 63 rows
+  - open 36, building 0
+  - closed 22, excepted 5
+  - gate: refuses
+- **social-content**: 112 rows
+  - open 56, building 28
+  - closed 28, excepted 0
+  - gate: refuses
+- **seo-geo**: 35 rows
+  - open 1, building 21
+  - closed 13, excepted 0
+  - gate: refuses
+- **social-campaigns**: 128 rows
+  - open 29, building 93
+  - closed 0, excepted 6
+  - gate: refuses
+
+== rival gaps, after: node tools/rival-gaps-index.mjs --check ==
+exit 0
+# Rival gaps (generated)
+
+Made by `node tools/rival-gaps-index.mjs`; do not edit by hand.
+A service launches only with no open or building row (LEDGER 4sl).
+
+- **website**: 145 rows
+  - open 70, building 13
+  - closed 50, excepted 12
+  - gate: refuses
+- **logo**: 63 rows
+  - open 36, building 0
+  - closed 22, excepted 5
+  - gate: refuses
+- **social-content**: 112 rows
+  - open 56, building 3
+  - closed 53, excepted 0
+  - gate: refuses
+- **seo-geo**: 35 rows
+  - open 0, building 16
+  - closed 19, excepted 0
+  - gate: refuses
+- **social-campaigns**: 128 rows
+  - open 27, building 93
+  - closed 2, excepted 6
+  - gate: refuses
+
+Rival rows closed (49): website 16 (tuner 2, finish 1, mockup video 1,
+  tablet check 2, story playbook 2, index views 1, forms 2, shop 2, booking
+  1, blog 1, svg3d 1); social-content 7 period-report rows (rv-roi-content)
+  and 18 front rows (14 experience, 4 approval-before-publish, rv-front-
+  walk); seo-geo 6 (rv-seo-walk 4, rv-seo-fixes 2); social-campaigns 2
+  (jellyfish preflight, vaynermedia commerce).
+Rival rows left, with why:
+  website unicorn-studio.cap12 (scene chat): the proof says nothing is wired
+    into a host route; grep finds no caller outside the service.
+  website 13 experience rows: rv-front-walk finding F1 (the concept preview
+    viewer never draws; tile route still imports the constant from a client
+    file) is not fixed in the code.
+  social-campaigns 14 experience rows: the walk found no ads plan page and no
+    signed-in act door; both now exist (gu-ads-wire) but the screens were
+    not walked again, so no proof of the screen.
+  social-campaigns social-listening 5 rows and crisis 1 row: no registration
+    in the code (ads-listen.ts, ads-crisis.ts are used by no host file).
+    Gap text now says so.
+  seotechexperts.work stays building: mention tracking needs live asks (4sm).
+  social-campaigns roi-attribution 3 and dashboard 1: units rv-ads-roi and
+    rv-ads-dashboard have no proof file yet.
+  website unicorn-studio.cap13 (model upload): no proof file, source file
+    absent.
+Closed with a note in the row: preflight and commerce are not yet joined to
+  the host jobs table (no caller of preflightMaker or adsCommerceJobs);
+  forms, shop, booking and blog are not yet attached to a built site
+  (rv-site-wire, not merged).
+Stale test noted, not touched (code is out of scope): tests/journeys/
+  front-walk-machines.test.ts lines 110-121 assert that the ads plan link
+  has no page and no signed-in door writes an act; both are now false after
+  gu-ads-wire, so it is expected to fail until updated (not run here).
+
+== checks ==
+# tests 41
+# pass 41
+# fail 0
+line length ok (max 80)
+npm run check: every step before "spend" passes (lines, names, ui-bans, org,
+  external skills, seo-geo); "node tools/spend.mjs check" fails with 82 usage
+  lines without a spend line under lab/pool-exam, also at HEAD without this
+  unit's changes (not touched here).

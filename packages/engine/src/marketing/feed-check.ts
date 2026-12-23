@@ -6,6 +6,7 @@
 // for the currency of the target country). Image sizes are not in a
 // feed: the caller passes what it measured, and an image not
 // measured is reported as such, never passed.
+import { MARKETING_RUNAWAY_ITEMS } from "@payroll/contract";
 import { z } from "zod";
 import { amRead, amRefuse } from "./admath-input";
 import type { MarketingAdMathRefusal } from "./admath-input";
@@ -19,14 +20,17 @@ const Size = z.strictObject({ width: z.number().int().positive(),
   height: z.number().int().positive(),
   bytes: z.number().int().positive().optional() });
 const Input = z.strictObject({
+  // bound: guard: one feed read in memory
   text: z.string().min(1).max(5_000_000),
   format: z.enum(["csv", "tsv", "xml"]).optional(),
-  targets: z.array(z.enum(MARKETING_FEED_TARGETS)).min(1).max(2)
+  targets: z.array(z.enum(MARKETING_FEED_TARGETS))
+    .min(1).max(MARKETING_RUNAWAY_ITEMS)
     .default(["google", "meta"]),
   country: z.enum(["AE"]).optional(),
   /** Measured size of each image, keyed by its URL. */
   images: z.record(z.string(), Size).optional(),
-  /** The day of the check, YYYY-MM-DD, for the dated image rule. */
+  /** The day of the check, YYYY-MM-DD, for the dated image rule; with
+   * none passed, today in the UAE. */
   today: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
 /** What a feed check takes. */
@@ -118,6 +122,9 @@ function enums(c: Ctx): void {
   }
 }
 
+const uaeToday = () =>
+  new Date(Date.now() + 4 * 3_600_000).toISOString().slice(0, 10);
+
 function image(c: Ctx, input: z.infer<typeof Input>): void {
   const u = c.f.image_link ?? "";
   if (u === "" || !/^https?:\/\//.test(u)) return;
@@ -128,7 +135,7 @@ function image(c: Ctx, input: z.infer<typeof Input>): void {
     return;
   }
   const from = c.rule.imageFrom;
-  const live = from === null || (input.today ?? "") >= from;
+  const live = from === null || (input.today ?? uaeToday()) >= from;
   if (Math.min(s.width, s.height) < c.rule.imageMin) {
     add(c, "image_link", "image-small", `the image is ${s.width} by `
       + `${s.height}; the minimum is ${c.rule.imageMin} by `

@@ -1,0 +1,109 @@
+cm-vb-track (closes t28): point and planar tracker, and a pin that rides it
+Run on 2026-12-20 through the real code: a made clip, the video-tools
+tracker (OpenCV Lucas-Kanade, Python job plus TypeScript wrapper), the
+stored pin file, the studio track-pin component rendered by the studio
+renderer over the clip. No model step, no fal call: spend is USD 0.
+
+What was built
+- packages/video-tools/py/track.py: point and plane modes. Corner
+  features in the start region are followed frame to frame; each follow
+  is tracked back and dropped if it does not come home (1 px). A point
+  is the median shift of the features that agree; a plane is the
+  homography (RANSAC) of start positions to current ones, applied to the
+  start quad and checked for a sane shape. Too few features, or a folded
+  plane, is LOST from that frame on: the frame carries a reason and no
+  position, and the track is never picked up again.
+- packages/video-tools/src/track.ts: trackClip (never throws for a lost
+  track; the result says lostAt and a verdict), schema checks that a
+  lost frame has no position and that a lost track stays lost, and
+  pinFile (the stored track a pin reads: one [x, y] or null a frame).
+  One export line added at the end of src/index.ts.
+- packages/studio/src/families/track-pin/ (index, pin, cases): the label
+  that rides a stored track. It hides on a lost frame (no hold, no
+  smoothing), keeps its text inside the safe zone, reads right to left
+  for Arabic, and refuses in words a clip that runs into a lost frame,
+  past the end of the track, or onto a track made on another picture
+  shape. No plate behind the text (LEDGER 4ai): colour is text and dot.
+- Tests: py/tests/test_track.py (+ track_media.py), tests/track.test.ts,
+  packages/studio/tests/families/track-pin/pin.test.ts.
+- lab/cap-map/video-b/cm-vb-track/ make_clip.py, run.mts, out/.
+- Not registered: src/families/index.ts is the lead's. The family needs
+  its line there to be reachable ("track-pin", title "Track pin").
+
+Tests (before the change: the three new test files cannot import their
+module, nothing runs; after: all pass)
+- py: 5 pass. A textured square moving on a curve with sub-pixel steps
+  is followed to under 1 px in all 60 frames; a covered span makes the
+  track lost at the first covered frame, with a reason and no x or y,
+  and it stays lost after the cover lifts; a plane follows a growing
+  square with every corner within 2 px; a flat region and bad numbers
+  are refused in words. Whole py folder without test_job.py: 10 pass, 3
+  skip (face models absent). test_job.py needs librosa, which this
+  container lacks; it fails to import on the base too.
+- video-tools vitest: 3 new tests (made clip, within 1 px; lost frame
+  reported with no position and null in the pin file; flat region and a
+  3-corner plane refused in words). Whole package: 41 pass, 12 skip.
+- studio track-pin: 10 pass (stored track read or refused in words;
+  dot on the stored point every frame at 1080 and at 540 wide; trackFrom;
+  lost frames draw nothing, never held; clip into a lost frame refused;
+  label inside the safe zone at all four corners; Arabic rtl and ink).
+- tests/rendered.test.ts with the family listed (temporary line, not
+  committed): the 2 pin cases pass all checks (10 of 10 selected).
+  First run failed 2 checks: cases needed the start flag (a pin is not
+  centred), fixed. Before that, tests/layout-check.test.ts (4ai) caught a
+  plate colour prop I had added; the prop is removed.
+- Whole studio package with the family listed temporarily: see the line
+  "studio" at the foot of this file.
+- tsc --noEmit: video-tools (both tsconfigs) and studio (both) clean.
+- node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check: ok.
+
+Live proof (lab/cap-map/video-b/cm-vb-track/out/, run.log is the log)
+  point: 60 frames, verdict pass, found 60, worst error 0.151 px, mean 0.046 px
+  plane: verdict pass, found 60, centre worst error 0.410 px
+  covered clip: verdict held for machine check, lostAt 40, found 40 of 60; the
+      track is lost from frame 40: too few features survive
+  covered clip pinned: refused
+    clip "pin" (track-pin): property "track": clip frame 40 has no point: the
+        track was lost there; shorten the clip or track again
+  en: rendered 60 frames, 125814 bytes, 5.456s
+  en: dot found in 60 of 60 frames, worst distance to the true centre 1.26 px
+      of 1080 (the clip is 540 wide: 0.63 px of the clip)
+  ar: rendered 60 frames, 123647 bytes, 5.344s
+  ar: dot found in 60 of 60 frames, worst distance to the true centre 1.35 px
+      of 1080 (the clip is 540 wide: 0.68 px of the clip)
+- The clip is made by make_clip.py: a 120 x 70 textured patch drives a
+  curve across 540 x 960 for 60 frames; the true centre of every frame is
+  in truth.json. The tracker never sees it.
+- pin-en.mp4 and pin-ar.mp4 are the clip with the label pinned (1080 x
+  1920, 30 fps); pin-*-sheet.png are contact sheets of 7 frames. The dot
+  check renders the same pin in magenta and takes the centroid of the
+  dot's pixels against the true centre: within about 1.4 px of 1080 in
+  all 60 frames in both languages.
+- A lost track was not pinned: the covered clip (cover over frames 40 to
+  49) is lost from frame 40, and composing a pin from it is refused in
+  words, naming clip frame 40.
+
+Known limits, stated
+- The contrast check measures the picture behind the label, as for every
+  text clip; the white label on the made clip's flat grey passes at 4.5.
+- Tracking needs texture: a region with fewer than 3 corners (point) or
+  8 (plane) is refused. The tracker does not re-find a lost point.
+- A plane's pin is by its centre; the quad per frame is in the track
+  file for a later warp.
+- The track file is in the clip's own pixels; the pin scales by canvas
+  width, so the footage must fill the canvas at the same shape (checked).
+- Row ids closed: t28 (the lead closes the rows).
+
+studio: whole package with the family listed temporarily: 1451 pass, 2 skip,
+1 fail: tests/families.test.ts "are the eight folders", which reads the
+folders of src/families and finds track-pin; only the lead's registration
+line settles it. Not caused by the unit's code.
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- pin en: 6 frames sampled, 6 distinct, drawn in 6/6; ink 1 (1 inside safe); rest frame twice identical
+- pin ar: 6 frames sampled, 6 distinct, drawn in 6/6; ink 1 (1 inside safe); rest frame twice identical
+Spend: USD 0.

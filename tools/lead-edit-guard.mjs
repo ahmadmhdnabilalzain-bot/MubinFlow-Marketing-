@@ -1,8 +1,10 @@
 // LEDGER 4bw: the lead builds nothing; workers do, in sub-sessions.
 // A PreToolUse hook (.claude/settings.json) runs this on every Edit,
 // Write and NotebookEdit. A session on a named branch that is not a
-// worker branch (claude/w-*) is the lead: it may edit LEDGER.md,
-// HANDOVER.md and briefs only. A worker is told apart by its branch
+// worker branch (claude/w-*, claude/gu-*,
+// claude/fix-*, claude/cap-*, claude/rows-*, claude/gap-*) is the
+// lead: it may edit LEDGER.md, HANDOVER.md and briefs only. A
+// worker is told apart by its branch
 // or by MF_ROLE=worker; a detached head is never the lead. A call made
 // inside a subagent carries `agent_id` in the hook input: the lead's
 // in-session subagents are workers, whatever branch they share. A
@@ -10,11 +12,12 @@
 // caught.
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export const LEAD_MAY_EDIT = [
   /^LEDGER\.md$/, /^HANDOVER\.md$/, /^docs\/briefs\/[^/]+\.md$/,
 ];
-export const WORKER_BRANCH = /^claude\/w-/;
+export const WORKER_BRANCH = /^claude\/(w|gu|gs|fix|cap|rows|gap)-/;
 
 /** The refusal for an edit of `file`, or null when it is allowed. */
 export function leadEditRefusal({ file, root, branch, role, agentId }) {
@@ -53,7 +56,7 @@ async function main() {
   return 0;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   main().then((c) => process.exit(c), (e) => {
     console.error(e.message); process.exit(2);
   });

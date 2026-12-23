@@ -99,8 +99,9 @@ test("Router names the playbook for each task", () => {
 });
 
 test("owner lines are corrected", () => {
-  has("owner-terms.md", "on the agency", "4gg free revision");
-  has("frameworks/accept-rows.md", "on the agency", "4gg free revision");
+  has("owner-terms.md", "two revision rounds", "4qr rounds");
+  has("frameworks/accept-rows.md",
+    "two for a website, a logo or a social piece", "4qr rounds");
   has("playbooks/write-a-refusal.md", "nearest workable route", "4gi");
 });
 
@@ -112,16 +113,15 @@ const STALE = [
   /inside the one free revision/i, /price includes one revision/i,
 ];
 
+// lines that forbid the old wording, taken out before the scan
+const ALLOWED = /never "accept with a note"|(no|without a) revision line/gi;
+
 test("stale phrases are gone from the whole pack", () => {
   for (const f of mdFiles(ROOT)) {
     const t = readFileSync(f, "utf8").replace(/\s+/g, " ")
-      .replace(/never "accept with a note"/gi, "");
+      .replace(ALLOWED, "");
     for (const re of STALE) {
-      if (re.test(t)) {
-        const ok = /no revision line|without a revision line/i.test(t) &&
-          re.source.startsWith("revision");
-        assert.ok(ok, `${f} still has a stale phrase: ${re}`);
-      }
+      assert.ok(!re.test(t), `${f} still has a stale phrase: ${re}`);
     }
   }
 });

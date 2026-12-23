@@ -1,0 +1,81 @@
+Fix-once (LEDGER 4vd): one key, one plan, in every connector ledger
+==================================================================
+Run on 2026-12-20, branch claude/fix-once. Scripted platform doors
+only; no live account, credential or person was touched.
+
+Bug: while a call ran under a key, a later call with the same key
+was handed the running call's answer without its plan being
+compared. Fix: the running call's shape is kept in a WeakMap and a
+different shape gets idempotency-conflict.
+
+Per package: before = suite before this unit; after = whole suite
+now (all files). Two tests were added in each fixed package:
+  unit  - once() with two plans at once under one key
+  door  - the package's own publish/write/send door, two plans
+          at once under one key: one made, one refused, and the
+          platform sees the writes of ONE call only.
+Both fail on the unfixed source (2 failed | 1 passed) and pass after.
+
+--- connect-crm
+new tests on unfixed source:  Tests 2 failed | 1 passed (3)
+suite after:  Test Files 7 passed (7) /  Tests 44 passed (44)
+tsc --noEmit: clean
+tsc node: clean
+--- connect-email
+new tests on unfixed source:  Tests 2 failed | 1 passed (3)
+suite after:  Test Files 4 passed | 1 skipped (5) /  Tests 38 passed | 1 skipped (39)
+tsc --noEmit: clean
+tsc node: clean
+--- connect-gbp
+new tests on unfixed source:  Tests 2 failed | 1 passed (3)
+suite after:  Test Files 7 passed | 1 skipped (8) /  Tests 77 passed | 1 skipped (78)
+tsc --noEmit: clean
+tsc node: clean
+--- connect-threads
+new tests on unfixed source:  Tests 2 failed | 1 passed (3)
+suite after:  Test Files 3 passed (3) /  Tests 24 passed (24)
+tsc --noEmit: clean
+tsc node: clean
+--- connect-youtube
+new tests on unfixed source:  Tests 2 failed | 1 passed (3)
+suite after:  Test Files 9 passed | 2 skipped (11) /  Tests 77 passed | 2 skipped (79)
+tsc --noEmit: clean
+tsc node: clean
+--- connect-pinterest
+new tests on unfixed source:  Tests 2 failed | 1 passed (3)
+suite after:  Test Files 5 passed | 1 skipped (6) /  Tests 74 passed | 1 skipped (75)
+tsc --noEmit: clean
+tsc node: clean
+--- connect-tiktok
+new tests on unfixed source:  Tests 2 failed | 1 passed (3)
+suite after:  Test Files 12 passed | 1 skipped (13) /  Tests 132 passed | 1 skipped (133)
+tsc --noEmit: clean
+tsc node: clean
+--- connect-x
+new tests on unfixed source:  Tests 2 failed | 1 passed (3)
+suite after:  Test Files 6 passed | 1 skipped (7) /  Tests 62 passed | 1 skipped (63)
+tsc --noEmit: clean
+tsc node: clean
+--- connect-meta
+suite after:  Test Files 22 passed | 3 skipped (25) /  Tests 219 passed | 13 skipped (232)
+tsc --noEmit: clean
+tsc node: clean
+--- connect-whatsapp
+suite after:  Test Files 3 passed | 1 skipped (4) /  Tests 25 passed | 1 skipped (26)
+tsc --noEmit: clean
+tsc node: clean
+
+line length ok (max 80)
+
+Packages without the bug (stated reasons)
+-----------------------------------------
+connect-meta: ledger.ts `once` already keeps `{ shape, job }` for each
+  running call and answers another shape with idempotency-conflict.
+  Two regression tests added (unit; the door is the same code); both
+  pass on the source as found. Suite 217 -> 219.
+connect-whatsapp: once.ts keeps no in-flight map. `openKey` asks the
+  ledger's `open`, which stores the first shape atomically and returns
+  the shape that holds; a different shape is refused at once, whether
+  the first call is running or done. One regression test (three
+  openKey calls at once: two plans and a repeat) passes on the source
+  as found. Suite 24 -> 25.

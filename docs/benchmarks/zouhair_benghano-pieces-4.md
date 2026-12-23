@@ -84,7 +84,7 @@ not be told. Links point to the public post; nothing is copied.
 
 ## 2022-09-23 reel https://www.instagram.com/reel/Ci3IilJoppZ/
 - Public numbers: 7194 likes, 41 comments, 100681 public Instagram plays, 21 s
-- summary: A 20-second square music video promo for Ali Ssamid's 'El
+- summary: A 20-second square music video promo for [Singer]'s 'El
   Marocchino', cutting between coastal road shots with a black Lamborghini
   Urus and beachside scenes with Moroccan flags and jerseys.
 - format and length: 1:1 square, 20 seconds (00:00-00:20).
@@ -124,8 +124,8 @@ not be told. Links point to the public post; nothing is copied.
   at 00:19.
 - effects: Slow motion on sand pouring (00:00, 00:07) and flag waving (00:08).
 - motion graphics and onscreen type: Static Latin overlay throughout: red 'EL
-  MAROCCHINO' with a green Moroccan star in the 'O', white 'ALI SSAMID' at
-  top; white 'OUT NOW', 'DIRECTED BY ZOUHAIR BENGHANO', and red/white
+  MAROCCHINO' with a green Moroccan star in the 'O', white '[Singer]' at
+  top; white 'OUT NOW', 'DIRECTED BY [Filmmaker]', and red/white
   production logos ('AK', 'DL', 'YALL') at bottom.
 - captions on screen: Not visible (no burned-in lyric subtitles).
 - music: Upbeat Moroccan-Spanish hip-hop/trap track with rhythmic percussion
@@ -148,7 +148,7 @@ not be told. Links point to the public post; nothing is copied.
 ## 2022-08-22 reel https://www.instagram.com/reel/Chkg80HFKU4/
 - Public numbers: 8687 likes, 69 comments, 166141 public Instagram plays, 45 s
 - summary: A 44-second vertical promotional teaser for the music video
-  'Campeones' by Ali Ssamid and Tiw Tiw, framing a 16:9 widescreen montage of
+  'Campeones' by [Singer] and Tiw Tiw, framing a 16:9 widescreen montage of
   Moroccan street bike culture, crowd celebrations, and youth drama between
   static title and release banners.
 - format and length: 9:16 vertical wrapper with 16:9 center video; 44 seconds
@@ -189,7 +189,7 @@ not be told. Links point to the public post; nothing is copied.
   red and blue smoke flares.
 - motion graphics and onscreen type: Static top/bottom vertical overlay
   featuring distressed blue brush lettering ('CAMPEONES'), sans-serif credits
-  ('ALI SSAMID - TIW TIW', 'DIRECTED BY ZOUHAIR BENCHAMOU', 'PROD BY SALMI
+  ('[Singer] - TIW TIW', 'DIRECTED BY [Filmmaker] BENCHAMOU', 'PROD BY SALMI
   LEMAGICIEN'), 'DISPONIBLE MAINTENANT', and four white Arabic/Latin logos.
 - captions on screen: Not visible.
 - music: Original upbeat Moroccan pop-rap track ('Campeones', ~105 BPM); cuts
@@ -215,7 +215,7 @@ not be told. Links point to the public post; nothing is copied.
 - Public numbers: 11316 likes, 131 comments, 179141 public Instagram plays, 28
   s
 - summary: A 27-second vertical split-screen music video promo for the rap
-  track 'SOLOLO' by Ali Ssamid, featuring a central widescreen video framed by
+  track 'SOLOLO' by [Singer], featuring a central widescreen video framed by
   static top and bottom title banners.
 - format and length: 9:16 vertical split-screen (16:9 active video in center),
   27 seconds (00:00-00:27).
@@ -251,8 +251,8 @@ not be told. Links point to the public post; nothing is copied.
 - effects: Speed ramps (00:12-00:13, 00:22), selective red color tint (00:01),
   intentional defocus (00:17-00:18).
 - motion graphics and onscreen type: Static top and bottom overlays in bold
-  sans-serif Latin type: 'DIRECTED BY ZOUHAIR BENGHANO' (top), 'SOLOLO', 'ALI
-  SSAMID', 'DESIGNER TAREK REZZOUG' (bottom over lightning graphic).
+  sans-serif Latin type: 'DIRECTED BY [Filmmaker]' (top), 'SOLOLO', '[Singer]
+  ', 'DESIGNER [Designer]' (bottom over lightning graphic).
 - captions on screen: None.
 - music: Mid-tempo Moroccan trap/rap beat with heavy 808 bass, crisp hi-hats,
   and atmospheric synth; cuts land on beat drops and snare hits.

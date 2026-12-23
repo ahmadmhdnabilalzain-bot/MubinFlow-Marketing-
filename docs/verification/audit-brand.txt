@@ -1,0 +1,14 @@
+Audit, scope brand: live scenario, 2026-12-23.
+Real code, made-up UAE client, recorded connector and search.
+Nothing was sent, posted or paid for.
+
+PASS business kit for "Noor & Sons": 21 files, 55 checks, none failing
+PASS invoice lines 0.1x0.45 + 1.5x2.01 with 5% VAT: 
+{"sub":3.07,"tax":0.15,"total":3.22}
+PASS figure check: ٥٠ accepted for 50 AED, ٥٠٠ refused
+PASS Arabic-digit return claim refused: claim-finance
+PASS outlined wordmark draws 205 as written inside Arabic
+PASS logo SVG: self-contained accepted, outside reference refused
+PASS same piece id scheduled once in each of two periods (recorded 
+connector): 2027-01-05 19:30; 2027-02-05 19:30
+PASS rival search leaves the client's own site out (recorded search)

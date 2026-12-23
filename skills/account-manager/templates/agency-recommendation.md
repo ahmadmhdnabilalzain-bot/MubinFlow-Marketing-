@@ -6,7 +6,7 @@ the managing-director; then the client reads it, chooses a package
 and accepts (the one acceptance). Built from the signed
 `client-brief`, `research-dossier`, `cost-model`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
-`Built from`. A social-media client is offered two packages (16 and 24
+`Built from`. A social-media client is offered two packages (16 and 30
 pieces, AED 5,000 and 8,000 a period, no VAT charged), taken from the one
 planned calendar. Read
 by the client: plain words. No result is guaranteed.
@@ -82,15 +82,15 @@ by the client: plain words. No result is guaranteed.
     and its own period price in AED, never inside the content sum.
     Fixed prices (LEDGER 4ho to 4hv), plain AED, no VAT: SEO (search
     engine optimisation) and GEO (generative engine optimisation,
-    being named and cited in AI answers) 1,500 a period; scheduling
+    being named and cited in smart answers) 1,500 a period; scheduling
     800; paid ads management 3,000 a period with daily replies to
     comments and direct messages on the client's yes (4hr), ad spend
     apart; logo package 1,500 once: the logo, three
     business card drafts (the client picks one) and the company stamp
     in blue and black as vector files for a stamp maker; printing and
-    making the stamp are not included; website 2,000 once. Ask the
-    hosting choice: the client hosts, or we host on Cloudflare for
-    AED 500 a year (a site that needs the Pro plan is quoted apart).
+    making the stamp are not included; website 2,000 once. We never
+    host a site: a client with a host has it connected there; one with
+    none yet gets the site as a zip and we connect it later (4qt).
     Email and WhatsApp marketing are not offered now.
   - Other work: work that makes no piece (set up, a claims sheet) is
     priced by the operator's price screen; the sum is not forced to

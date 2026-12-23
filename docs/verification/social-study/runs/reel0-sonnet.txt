@@ -1,0 +1,86 @@
+# Reel study: restaurant B, Jumeirah public beach kiosk branch, New Year campaign
+
+**Basis:** 12 stills, one every 2 seconds, so frame n sits at (n−1)×2 s. I cannot hear the film, so I say nothing about sound beyond that.
+
+## Length
+About 22–24 s. The last frame is at 22 s, and the exact end is not visible from stills.
+
+## Hook (0–3 s)
+- **0 s:** A smiling staff member in a navy jacket and a "HAPPY NEW YEAR" tiara holds a woven basket toward the camera. Fairy lights and fireworks sparkle behind her. The text reads "Celebrate" / "New beginning". The second line is semi-transparent, so the text is mid-animation.
+- **2 s:** A daytime wide shot of the kiosk with the UAE flag. The text is "With the warmth" / "Emirati hospitali…", cut off mid-animation.
+- **Assessment:** The hook is a warm, human, festive face with a mood line. It makes no offer or promise, and there is no question or surprise. I can only judge the frames at 0 s and 2 s, not what happens between them.
+
+## On-screen text (overlays, exact)
+| Time | Text |
+|---|---|
+| 0 s | "Celebrate" / "New beginning" (second line partly faded) |
+| 2 s | "With the warmth" / "Emirati hospitali…" (mid-animation, clipped) |
+| 4 s | "With the warmth of" / "Emirati hospitality" |
+| 6 s | None |
+| 8 s | "Make your" / "NEW YEAR 2027" |
+| 10 s | "extra special" / "with us" |
+| 12 s | None |
+| 14 s | "restaurant B" / "Jumeirah public beach" / "Kiosk branch" (with a red pin icon) |
+| 16 s | Same three lines |
+| 18 s | Same three lines |
+| 20 s | None |
+| 22 s | None as overlay; logo end card (see below) |
+
+Read together, the overlays form one sentence: "Celebrate New beginning With the warmth of Emirati hospitality Make your NEW YEAR 2027 extra special with us".
+
+**Text inside the scenes (not overlays):**
+- 18 s: a drone-light countdown reading "23:53:46".
+- 20 s: a drone-light message reading "…PY NEW YEAR". The first letters are hidden, so it presumably says "HAPPY NEW YEAR".
+- 2 s: a "2026" sign on the kiosk's white drapes.
+- 22 s: the end card logo reads "RESTAURANT B" with Arabic script beneath it. A small "Since …" line is too small for me to read reliably.
+
+## Language and sound
+- **Speech or song:** I cannot hear the film, so I cannot say whether there is music, voice or neither, or what language it is in.
+- **Written language:** English for all overlays. Arabic appears only in the logo and on signage.
+
+## Captions
+No speech-style captions are confirmed. The text is animated title cards, burned into the video, that tell a message. I cannot tell whether they transcribe any spoken audio.
+
+## Pacing
+- At least 11 cuts or scene changes across 12 frames. Every sampled frame is a different shot or layout, and cuts between frames could be hidden.
+- Average shot length is about 2 s or less.
+- The 10 s frame uses a three-panel stacked layout: the Burj Al Arab with fireworks, a group of staff and guests with raised arms, and the beach promenade.
+
+## What the film shows, in order
+1. 0 s: Staff member in a New Year tiara holding a basket, at night with lights.
+2. 2 s: Daytime wide shot of the kiosk, flag and white drapes.
+3. 4 s: Night terrace with white wicker chairs, umbrellas, hanging planters and palms.
+4. 6 s: A staff member places a New Year tiara on a seated girl.
+5. 8 s: A man photographs two smiling women at a table.
+6. 10 s: Three stacked clips: fireworks over the Burj Al Arab, a group cheering with raised arms, and the promenade.
+7. 12 s: A staff member with a tiara talks to a young girl who wears a silver party headband.
+8. 14 s: Staff member with a couple. The woman holds a heart-shaped item. The location text appears.
+9. 16 s: Palm-lined promenade at night.
+10. 18 s: Crowd filming a drone show with the "23:53:46" countdown, and the Burj Al Arab.
+11. 20 s: Drone "HAPPY NEW YEAR" in the sky over the crowd.
+12. 22 s: White end card with the logo only.
+
+## Weaknesses
+- **Hook:** There is no offer, question or reason to stay. The first line, "Celebrate New beginning", is awkward English.
+- **Year conflict:** The overlay says "NEW YEAR 2027", but the kiosk sign at 2 s reads "2026". The drone footage is a midnight countdown, so the footage may be from a past event. I cannot confirm that from the stills.
+- **Late branding:** The business name and location do not appear until about 14 s.
+- **No call to action:** I see no offer, booking route, handle or price anywhere.
+- **End card:** A small logo on an empty white screen. It does not tell the viewer what to do.
+- **Legibility:** White text sits over bright sky, clouds and fireworks at 0 s and 2 s, which weakens contrast.
+- **Quality:** The drone-show frame at 20 s looks softer and shakier than the rest, and the footage looks like a mix of sources.
+- **Consent:** Guests and children are identifiable. I cannot tell whether permission was obtained.
+- **Product:** The only food or drink visible is the table items at 6–8 s. The menu is not the focus.
+
+## The bar we must beat
+- **Warm opening:** A smiling, costumed staff member and a festive mood in the first frame.
+- **Strong visuals:** A Burj Al Arab fireworks and drone-show payoff in the closing seconds.
+- **Variety:** About 11 or more scene changes in about 22 s, mixing staff, guests, kids, setting and event.
+- **Storyline:** A clear sequence of staff welcome, guests celebrating and the midnight moment.
+- **Local feel:** The "Emirati hospitality" claim is paired with Jumeirah beach scenes.
+
+Our version needs to:
+- open on a concrete hook or offer, not a mood line;
+- put the brand and location up front and keep them readable;
+- have correct, consistent dates;
+- have a clear call to action and a handle or booking route;
+- end on more than a bare logo.

@@ -1,8 +1,10 @@
 // media_render in `model` mode: a GLB from a shot, for the web
 // developer's landing page build. Counts and limits come from the
 // exporter's facts; nothing is trusted that the file does not carry.
+import { MARKETING_LOOP_GUARD } from
+  "../../../src/marketing/services/loop-guards";
 import { describe, expect, it } from "vitest";
-import { MARKETING_RENDER_LIMITS, MarketingMediaRenderInput }
+import { MarketingMediaRenderInput }
   from "@payroll/contract";
 import { said } from "./m2a-kit";
 import { ask, scene, t9Rig, type T9Options } from "./t9-kit";
@@ -28,17 +30,14 @@ describe("media_render: model mode", () => {
     expect(a.output.frames).toEqual([]);
     expect(a.output.measures.model).toMatchObject(
       { triangles: 12000, materials: 2, bytes: 90000 });
-    expect(a.output.left.model).toBe(2);
+    expect(a.output.left.model)
+      .toBe(MARKETING_LOOP_GUARD.renders.model - 1);
   });
-  it("is limited to three a task, nine a piece", async () => {
-    expect(MARKETING_RENDER_LIMITS.perTask.model).toBe(3);
-    expect(MARKETING_RENDER_LIMITS.perPiece.model).toBe(9);
+  it("renders past the old three a task (4za)", async () => {
     const { host } = await web();
-    for (let i = 0; i < 3; i += 1) {
+    for (let i = 0; i < 5; i += 1) {
       expect(ask(await host.call("media_render", model())).ok).toBe(true);
     }
-    expect(said(ask(await host.call("media_render", model()))))
-      .toMatch(/^over-quota/);
   });
   it("refuses a model over 500,000 triangles, in words", async () => {
     const { r, host } = await web({ media: { model: {
@@ -60,14 +59,14 @@ describe("media_render: model mode", () => {
   });
   it("counts a refused model against the bound, as any render",
     async () => {
-      const { host } = await web({ media: { model: {
+      const { r, host } = await web({ media: { model: {
         triangles: 600_000 } } });
       for (let i = 0; i < 3; i += 1) {
         expect(said(ask(await host.call("media_render", model()))))
           .toMatch(/^render-refused/);
       }
-      expect(said(ask(await host.call("media_render", model()))))
-        .toMatch(/^over-quota/);
+      const jobs = await r.ports.store.list("demo-bakery", "media-job");
+      expect((jobs as any).records).toHaveLength(3);
     });
   it("is refused for any route but the shot, and with times", async () => {
     const { r, host } = await web();

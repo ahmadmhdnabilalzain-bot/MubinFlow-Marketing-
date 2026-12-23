@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "subject": "client:outside",
+ "textHash": [
+  "f9d05094e7f03ef2325ceadc6ae2946a80c56cab98a84cb91084",
+  "25c312dc6f14"
+ ],
+ "lines": [
+  {
+   "id": "client.outside.line",
+   "ar": "هذا خارج نطاق طلبك؛ ويمكن إضافته بوصفه طلبًا جديدًا.",
+   "en": [
+    "This is outside your order; it can be added as a ",
+    "new order."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:23:22.566Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "f9d05094e7f03ef2325ceadc6ae2946a80c56cab98a84cb91084",
+    "25c312dc6f14"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:23:06.227Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:23:22.565Z"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+rv-mockup-video: live run, 20 December 2026
+Closes: website horizonx.cap04 (a mockup clip, 1080p).
+
+What ran (the real code path, the real tools):
+- The studio page in headless Chromium (software WebGL, Three.js), the
+  "device" model, frame 16:9, turn 31, the "orbit" keyframe preset,
+  3 s at 30 fps, through marketingClip (packages/mockup-studio/src/
+  video.ts) into marketingExportVideo and ffmpeg (H.264, no audio).
+- Order folder: sample-cafe-2026-12-20-45d (a sample order, no client).
+- No model or image service: the picture is code-drawn only (4tr).
+
+Result of marketingClip:
+{"file":"/tmp/live-orders/sample-cafe-2026-12-20-45d/mockups/device-orbit.mp4","frames":90,"renderSeconds":21.599}
+{"width":1920,"height":1080,"fps":30,"codec":"h264","seconds":3,"bytes":460443,"audio":false}
+
+Independent ffprobe of the delivered file:
+codec_name=h264
+width=1920
+height=1080
+pix_fmt=yuv420p
+avg_frame_rate=30/1
+nb_frames=90
+duration=3.000000
+size=460443
+
+Delivered path (inside the order's folder only; nothing else written
+under the orders root):
+  <root>/sample-cafe-2026-12-20-45d/mockups/device-orbit.mp4
+Budget: 3 to 15 s, 30 or 60 fps, 1080 short edge, 1920 long edge,
+30 MB at most. The clip is probed before delivery; a refusal leaves no
+file (tests/video.test.ts: length, rate, size, order id, name, no
+overwrite, staging removed).
+Nothing here judges the picture good (4tr).

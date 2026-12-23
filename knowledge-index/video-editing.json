@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d10c0e1f70",
+   "hash":"763308c8b1",
    "tags":[
-   "read","check","editing","input","sheet","sound","report","arabic"
+   "read","check","editing","input","sheet","sound","cutting","files"
   ],"sections":[
    [14,1,"Video editing"],
    [27,2,"What the agent makes and what it cannot do"],
@@ -282,6 +282,18 @@
    [179,2,"Choosing"]
   ]},
   {"file":
+   "edit-bench-steps.md",
+   "hash":"5c12a23018",
+   "tags":[
+   "clip","measured","seconds","colour","edit","freeze","join","kind"
+  ],"sections":[
+   [1,1,"Edit bench steps"],
+   [10,2,"freeze"],
+   [24,2,"join"],
+   [41,2,"clean"],
+   [56,2,"key"]
+  ]},
+  {"file":
    "export-and-delivery.md",
    "hash":"2ff483f13c",
    "tags":[
@@ -299,6 +311,20 @@
    [161,2,"Validating the exported file"],
    [186,2,"Failure modes"],
    [200,2,"Choosing"]
+  ]},
+  {"file":
+   "export-review.md",
+   "hash":"34e3d6ccf7",
+   "tags":[
+   "frame","file","read","check","tool","done","colour","film"
+  ],"sections":[
+   [1,1,"Reviewing a delivered file"],
+   [16,2,"The command"],
+   [29,2,"What --web asks for"],
+   [44,2,"Steps"],
+   [59,2,"Reading the report"],
+   [82,2,"Failure modes"],
+   [96,2,"UAE"]
   ]},
   {"file":
    "feedback-notes.md",
@@ -510,6 +536,89 @@
    [105,2,"Choosing"]
   ]},
   {"file":
+   "pace-review.md",
+   "hash":"22c0f6fcb9",
+   "tags":[
+   "read","quiet","seconds","frames","change","check","frame","tool"
+  ],"sections":[
+   [1,1,"Pace review of a rough cut"],
+   [16,2,"The measure"],
+   [37,2,"Steps"],
+   [52,2,"Reading a flagged passage"],
+   [70,2,"Plan the busy and the quiet together"],
+   [89,2,"Three clocks"],
+   [107,2,"UAE: two languages in one cut"],
+   [117,2,"Failure modes"]
+  ]},
+  {"file":
+   "performance-action.md",
+   "hash":"1a98a86765",
+   "tags":[
+   "moves","frames","beats","hand","second","action","body","product"
+  ],"sections":[
+   [1,1,"Action beats and body physics for generated movement"],
+   [11,2,"What is allowed in client work"],
+   [21,2,"The four beats of every action"],
+   [43,2,"Reaction and reflex timing"],
+   [56,2,"Weight, speed and ground"],
+   [78,2,"Dance and choreography"],
+   [92,2,"Product action"],
+   [105,2,"Safe framing for movement"]
+  ]},
+  {"file":
+   "performance-faces.md",
+   "hash":"dd871a4965",
+   "tags":[
+   "steps","breath","eyes","blink","face","smile","brow","head"
+  ],"sections":[
+   [1,1,"Face, gaze, blink and breath for generated people"],
+   [11,2,"The rule behind every cue"],
+   [29,2,"The ladder: five steps for any emotion"],
+   [42,2,"Emotions: face cues at three steps"],
+   [46,3,"Joy and warmth (customers, owners, family)"],
+   [55,3,"Gratitude and trust"],
+   [62,3,"Relief"],
+   [68,3,"Pride (a finished job, a first sale)"],
+   [76,3,"Worry and nerves (the problem the product solves)"],
+   [84,3,"Sadness and disappointment"],
+   [92,3,"Anger and irritation (keep it controlled)"],
+   [100,3,"Surprise and delight"],
+   [107,2,"Gaze"],
+   [119,2,"Blink"],
+   [128,2,"Breath"],
+   [138,2,"Micro-expressions"],
+   [146,2,"Modest dress and the UAE"]
+  ]},
+  {"file":
+   "performance-failures.md",
+   "hash":"fe9ac906fe",
+   "tags":[
+   "checks","frame","frames","shot","faces","names","signs","first"
+  ],"sections":[
+   [1,1,"Performance failure signs: the review checks for genera…"],
+   [12,2,"Faces"],
+   [33,2,"Bodies and hands"],
+   [58,2,"Props, cloth and world"],
+   [71,2,"Cultural and policy checks (UAE)"],
+   [80,2,"How to score"]
+  ]},
+  {"file":
+   "performance-prompts.md",
+   "hash":"b6e18a1110",
+   "tags":[
+   "shot","action","words","camera","builder","faces","performance",
+   "beats"
+  ],"sections":[
+   [1,1,"Saying performance in a prompt: Muse Video 2.0 and Happ…"],
+   [11,2,"Two models, one habit"],
+   [25,2,"The performance line"],
+   [41,2,"The action line"],
+   [57,2,"What Meta adds for Muse (official)"],
+   [64,2,"Which model for which job"],
+   [72,2,"Sound for performance"],
+   [79,2,"What the builder flags (review checks)"]
+  ]},
+  {"file":
    "problem-solving.md",
    "hash":"394328c809",
    "tags":[
@@ -533,6 +642,18 @@
    [183,2,"Choosing"]
   ]},
   {"file":
+   "reframe-and-beat-cuts.md",
+   "hash":"ac8a54a849",
+   "tags":[
+   "crops","beat","subject","order","read","cutting","frame","seconds"
+  ],"sections":[
+   [1,1,"Reframing a master edit and cutting on the beat"],
+   [9,2,"Reframe: the subject decides the crop"],
+   [31,2,"What fails and how to see it"],
+   [41,2,"Beats: cut where the music lands"],
+   [56,2,"Hand-off to a human editor"]
+  ]},
+  {"file":
    "rhythm-by-format.md",
    "hash":"c19a56b386",
    "tags":[
@@ -551,28 +672,28 @@
   ]},
   {"file":
    "scoring-sheet.md",
-   "hash":"949a8b914e",
+   "hash":"b6e8d13367",
    "tags":[
    "line","inputs","scoring","first","score","notes","viewer-or-check",
    "anchors"
   ],"sections":[
    [1,1,"Scoring sheet for a finished cut"],
    [11,2,"Rules"],
-   [44,2,"The lines"],
-   [46,3,"1. Hook"],
-   [59,3,"2. Story"],
-   [66,3,"3. Pacing"],
-   [75,3,"4. Clarity of the one message"],
-   [82,3,"5. Picture"],
-   [89,3,"6. Colour"],
-   [97,3,"7. Sound"],
-   [105,3,"8. Titles and captions"],
-   [114,3,"9. Fit to the brand"],
-   [120,3,"10. Fit to the platform and its viewer"],
-   [127,3,"11. Technical quality"],
-   [135,2,"Recording"],
-   [141,2,"Failure modes"],
-   [148,2,"Choosing"]
+   [45,2,"The lines"],
+   [47,3,"1. Hook"],
+   [60,3,"2. Story"],
+   [67,3,"3. Pacing"],
+   [76,3,"4. Clarity of the one message"],
+   [83,3,"5. Picture"],
+   [90,3,"6. Colour"],
+   [98,3,"7. Sound"],
+   [106,3,"8. Titles and captions"],
+   [115,3,"9. Fit to the brand"],
+   [121,3,"10. Fit to the platform and its viewer"],
+   [128,3,"11. Technical quality"],
+   [136,2,"Recording"],
+   [142,2,"Failure modes"],
+   [149,2,"Choosing"]
   ]},
   {"file":
    "sound-design.md",
@@ -614,7 +735,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"e240699622",
+   "hash":"588972a959",
    "tags":[
    "supports","published","https","publisher","retrieved","tier","title",
    "loudness"
@@ -686,7 +807,12 @@
    [601,2,"S17659"],
    [611,2,"S17660"],
    [621,2,"S17661"],
-   [631,2,"S17662"]
+   [631,2,"S17662"],
+   [640,2,"S17818"],
+   [651,2,"S17831"],
+   [661,2,"S17832"],
+   [671,2,"S17833"],
+   [681,2,"S17834"]
   ]},
   {"file":
    "storytelling.md",

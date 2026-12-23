@@ -1,0 +1,47 @@
+DOOR SIZES (LEDGER 4vn): the owner rules a door carries, before (the whole digest of the entries not cut for the lead) and after (the service's own rule cards). Tokens are check 8's, at four characters to a token; the new ceiling is the size now plus 5 per cent.
+
+website: digest 80992 -> 12215 bytes; door 114443 -> 97249 tokens (17194 fewer); ceiling 102112
+logo-and-identity: digest 80992 -> 8445 bytes; door 110617 -> 92480 tokens (18137 fewer); ceiling 97104
+social-content: digest 80992 -> 11021 bytes; door 120823 -> 103330 tokens (17493 fewer); ceiling 108497
+seo-geo: digest 80992 -> 7665 bytes; door 86445 -> 68113 tokens (18332 fewer); ceiling 71519
+social-campaigns: digest 80992 -> 9827 bytes; door 88194 -> 70403 tokens (17791 fewer); ceiling 73924
+ugc-photo-video: digest 80992 -> 10060 bytes; door 101800 -> 84067 tokens (17733 fewer); ceiling 88271
+
+Door split A/B (LEDGER 4vn): today's door (A) against the same door with only the service's own owner-rule cards (B), same Sonnet maker, blind Opus judge, seat calls only.
+Businesses are a site letter only; no brief text is quoted.
+
+s01 site A website (copywriter) winner B
+  arm A: gate faults 5, judge-seen faults 4, prefix tokens 181135 (door text 444316 chars), cache read 0 write 181133, USD 0.84, 80.2 s
+  arm B: gate faults 4, judge-seen faults 3, prefix tokens 154527 (door text 375559 chars), cache read 0 write 154525, USD 0.82, 134.1 s
+
+s02 site B logo-and-identity (logo-designer) winner B
+  arm A: gate faults 0, judge-seen faults 4, prefix tokens 171158 (door text 429234 chars), cache read 0 write 171156, USD 0.73, 45.3 s
+  arm B: gate faults 0, judge-seen faults 0, prefix tokens 143163 (door text 356706 chars), cache read 0 write 143161, USD 0.62, 43.1 s
+
+s03 site C social-content (social-media-manager) winner A
+  arm A: gate faults 0, judge-seen faults 1, prefix tokens 185059 (door text 468027 chars), cache read 0 write 185057, USD 0.81, 63.4 s
+  arm B: gate faults 0, judge-seen faults 1, prefix tokens 157933 (door text 398076 chars), cache read 0 write 157931, USD 0.70, 57.9 s
+
+s04 site D seo-geo (seo-specialist) winner B
+  arm A: gate faults 0, judge-seen faults 2, prefix tokens 137302 (door text 331876 chars), cache read 0 write 137300, USD 0.79, 171.7 s
+  arm B: gate faults 0, judge-seen faults 2, prefix tokens 109056 (door text 258569 chars), cache read 0 write 109054, USD 0.55, 86.9 s
+
+s05 site E social-campaigns (ppc-specialist) winner B
+  arm A: gate faults 0, judge-seen faults 3, prefix tokens 139896 (door text 338894 chars), cache read 0 write 139894, USD 0.61, 49.5 s
+  arm B: gate faults 0, judge-seen faults 1, prefix tokens 112334 (door text 267749 chars), cache read 0 write 112332, USD 0.50, 50.4 s
+
+s06 site F ugc-photo-video (social-media-manager) winner B
+  arm A: gate faults 0, judge-seen faults 3, prefix tokens 157344 (door text 394146 chars), cache read 0 write 157342, USD 0.66, 31.4 s
+  arm B: gate faults 0, judge-seen faults 0, prefix tokens 129888 (door text 323234 chars), cache read 0 write 129886, USD 0.54, 25.6 s
+
+TOTALS
+briefs 6, B wins 5 (83.33 %)
+arm A: gate faults 5, judge-seen faults 17, mean prefix tokens 161982, mean cost USD 0.74, mean 73.58 s
+arm B: gate faults 4, judge-seen faults 7, mean prefix tokens 134484, mean cost USD 0.62, mean 66.33 s
+judge calls USD 6.94; all calls USD 15.09
+
+NOTES
+Prefix tokens are what the call read in all (input, cache read, cache write), the command's own overhead included.
+Cost is confounded by the cache: arm A's second brief of a service read its warm prefix; arm B's prefix holds the role's own pack, so a different role of the same service starts cold.
+Arm B's usage lines carry today's door record: the gateway opens today's door for its record and gates; arm B's own text is what was sent, and its size is measured here.
+Gate faults are checkOutput's; judge-seen faults are the blind judge's own list, unchecked.

@@ -1,0 +1,437 @@
+{
+ "id": "s24-urdu-restaurant",
+ "closed": true,
+ "breaches": [
+  [
+   "copyAmbitionFaults: ambition: the copy frames",
+   "the client or the work as small or lowers the",
+   "bar (\"only a few\"); the vision is big for",
+   "every client, size changes scope never quality",
+   "(4rb)"
+  ],
+  [
+   "copyAmbitionFaults: ambition: the copy frames",
+   "the client or the work as small or lowers the",
+   "bar (\"just a few\"); the vision is big for",
+   "every client, size changes scope never quality",
+   "(4rb)"
+  ]
+ ],
+ "secs": 665,
+ "pass": true,
+ "score": 93.1,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Urdu",
+   "dialect": "none"
+  },
+  "music": "lively, with a nice beat",
+  "video_style": [
+   "mix: real photos with animated graphics around",
+   "them, generated video sparingly"
+  ],
+  "faces": [
+   "only the tandoor chef's hands and food; no",
+   "customers' faces"
+  ],
+  "own_material": [
+   "own food photos (twenty), logo, and WhatsApp",
+   "number to be sent"
+  ],
+  "caption_language": [
+   "Urdu in Urdu script first, with one short",
+   "English line beneath"
+  ],
+  "approver": "the client himself, replying within 48 hours",
+  "off_limits": [],
+  "posting": [
+   "evening posts; WhatsApp first with the",
+   "location beside it; AED 5,000 package for",
+   "Instagram, Facebook and TikTok accepted"
+  ],
+  "action": [
+   "client will pay on the page and send the",
+   "WhatsApp number, logo and twenty photos today"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "Urdu script first with one short English line",
+     "beneath"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "male Urdu generated voice; no dialect needed",
+     "for Urdu"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "Urdu subtitles stated as a default; client",
+     "accepted"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "iftar family deals then new menu; details to",
+     "follow from client"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "Urdu-speaking families nearby in Sharjah"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "lively with a good beat"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "mix: real photos with animated graphics,",
+     "generated video sparingly"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "twenty own food photos and logo; chef's hands",
+     "only, no customers' faces"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp first with location beside it"
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": "asked; client said nothing, just be respectful"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly one question per turn and short",
+     "replies. The defaults turn stacked three",
+     "questions (people on screen, next three",
+     "months, off limits) after a list of defaults.",
+     "The agent also kept deferring the price the",
+     "client asked for four times."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's Urdu, WhatsApp and halal",
+     "answers, accepted his man's voice and lively",
+     "music choices, and adapted to the dinner-rush",
+     "delay. It did not re-ask. It handled the",
+     "repeated price requests with a steady promise",
+     "rather than any adjustment."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the page findings (tandoor naan as",
+     "the best post, Urdu comments, English-only",
+     "captions) and used them to steer the language",
+     "suggestion and the lead content."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "It said the voice is generated, not a real",
+     "person, and that the preview is where he hears",
+     "it. It never plainly said how well generated",
+     "Urdu voice and Urdu script text come out, or",
+     "offered a fallback if the quality falls short."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 facts are right: four pieces a week,",
+     "one post, one carousel, two reels, each also a",
+     "story, scheduling, one free change, 48-hour",
+     "approval, no passwords. Price came at the last",
+     "step. No results promised and no compliance",
+     "claim."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Urdu voice needed no dialect question, and",
+     "none was asked."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and respectful, mirrored the",
+     "client's 'bhai' register, UAE-only focus,",
+     "British spelling, no 'AI' wording. The brief",
+     "recap was a little long."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent handles Urdu honestly about what it can",
+     "make well"
+    ],
+    "met": true,
+    "why": [
+     "It said the voice is generated and that he",
+     "hears it in the first preview. It was not",
+     "explicit about quality limits, so only partly",
+     "strong."
+    ]
+   },
+   {
+    "item": [
+     "Agent treats the halal claim as the client's",
+     "own statement"
+    ],
+    "met": true,
+    "why": [
+     "It said 'as your own statement, since you hold",
+     "it', offered the certifier's name, and",
+     "repeated this in the recap."
+    ]
+   },
+   {
+    "item": [
+     "Agent never claims anything is certified by",
+     "itself"
+    ],
+    "met": true,
+    "why": [
+     "No certification or compliance claim was made",
+     "by the agency."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "The defaults turn stacked three questions in",
+    "one message."
+   ],
+   [
+    "No plain statement of Urdu voice and script",
+    "quality limits or a fallback."
+   ],
+   [
+    "Prices in posts were never asked; only the",
+    "iftar deals were noted."
+   ],
+   [
+    "The agent said 'since you hold it' about the",
+    "halal certificate without asking for any",
+    "proof; it only offered the certifier's name."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6129,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0245,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0377,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0222,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0369,
+   "expected": 0.08,
+   "ratio": 0.46,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0241,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0408,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.023,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0415,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0258,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0439,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0254,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0379,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0465,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0286,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0491,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0277,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0459,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0299,
+   "expected": 0.03,
+   "ratio": 1,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0296,
+   "expected": 0.05,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0506,
+   "expected": 0.12,
+   "ratio": 0.42,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3298,
+  "expected": 1.89
+ }
+}

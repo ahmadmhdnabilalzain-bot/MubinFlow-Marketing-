@@ -26,7 +26,7 @@ person who checked it.
 
 - [ ] Both editions exist where text shows; the choice of edition type
   is recorded.
-- [ ] Every Arabic line is `[AU pending]` or has its attested-usage result.
+- [ ] Every Arabic line has passed the Arabic gate (4me).
 - [ ] The `packages/arabic-check` read-back report is saved and passes
   for every Arabic page and card face at actual size.
 - [ ] No Arabic is tracked; no kashida sits in a name or a heading; the
@@ -54,5 +54,5 @@ person who checked it.
   client's own steps (printing, stamp, signage approval, sending).
 - [ ] The print spec per item is in the note; quantity and price are the
   printer's.
-- [ ] Revision count and any change order are recorded.
+- [ ] Revision count and any new order are recorded.
 - [ ] No file is addressed to the client's customers or sent by us.

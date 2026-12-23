@@ -13,7 +13,7 @@
         "version": 2
       },
       {
-        "artifact": "proposal",
+        "artifact": "proposal-draft",
         "version": 1
       },
       {
@@ -148,7 +148,7 @@
       "scopeLine": "12 Instagram posts and 4 reels a month",
       "source": "proposal, Scope of work",
       "useByThisRequest": "4 posts and 2 reels",
-      "changeOrder": "none"
+      "requestRouting": "none"
     },
     "constraints": {
       "deliveryDate": "2026-10-27",

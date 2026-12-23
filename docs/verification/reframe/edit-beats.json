@@ -1,0 +1,45 @@
+{
+ "bed": "pulse-120",
+ "method": "packages/edit beatGrid (ffmpeg onsets, local)",
+ "bpm": 120,
+ "firstBeat": 0,
+ "confidence": 22.272,
+ "beats": [
+  0,
+  0.5,
+  1,
+  1.5,
+  2,
+  2.5,
+  3,
+  3.5,
+  4,
+  4.5,
+  5,
+  5.5
+ ],
+ "every": 4,
+ "offered": [
+  2,
+  4
+ ],
+ "within": 0.12,
+ "snapped": [
+  {
+   "asked": 1.04,
+   "at": 1,
+   "shift": -0.04
+  },
+  {
+   "asked": 3.93,
+   "at": 4,
+   "shift": 0.07
+  }
+ ],
+ "unsnapped": [
+  {
+   "asked": 2.3,
+   "reason": "the nearest beat, 2.5s, is 0.2s away (more than 0.12s)"
+  }
+ ]
+}

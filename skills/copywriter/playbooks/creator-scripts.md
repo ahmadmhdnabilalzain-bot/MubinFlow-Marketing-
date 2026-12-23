@@ -81,9 +81,9 @@ that feels natural to TikTok, using its styles and features. [S87]
     uses unless it is a must-say. Done when each remaining line either
     appears in their sample or they have changed it.
 11. **State approvals and rounds in the creator brief.** Name the
-    approver and the lead time. One round of changes is included,
-    on clear workable feedback (`LEDGER.md` 4ea); a second is a change
-    order. The round covers the client's facts and claims and the
+    approver and the lead time. Two rounds of changes are included, on clear
+    workable feedback (`LEDGER.md` 4qr); a third is refused plainly. The round
+    covers the client's facts and claims and the
     creator's voice. The client may change facts and claims only, not the
     creator's tone. The creator may decline a line that is not
     true for them or that they would not say; a declined must-say
@@ -178,11 +178,10 @@ winning hook with a second creator before calling it a pattern
   other language for them; write the captions in it.
 
 ## Worked example: Rimal Roastery, 25-second reel (fictional)
-
-Creator: Noura (fictional), home brewer, Khaleeji Arabic, posts in
-Arabic with English product words. Must-says: the label and "ad"
-(compliance rules), and the roast-to-door promise, which Omar confirms
-as five days. Level A.
+ Creator: Noura (fictional), home brewer, posts in Arabic (MSA) with English
+product words in Latin letters. Must-says: the label and "ad" (compliance
+rules), and the roast-to-door promise, which Omar confirms as five days. Level
+A.
 
 - Hook (confession): "ما كنت أصدّق إن القهوة تفرق... لين شفت التاريخ على
   الكيس." (I did not believe coffee made a difference, until I saw the
@@ -247,3 +246,35 @@ date read before acting.
 Platform pages read today, the decision rules, traps and the
 Choosing section are in [creator scripts: platforms and choosing](
 ../library/d22/creator-scripts-choosing.md).
+
+## Paid creator scripts: what the 2026-12-21 reading adds
+
+Read with [ad script craft](../frameworks/ad-script-craft.md); the same
+fields and check apply to a creator script.
+
+- **Structured spontaneity.** Every beat is planned and the delivery
+  sounds unplanned; a script with no plan makes the creator ramble, bury
+  the hook or drop the ask [R].
+- **Lock the structure and the key messages, free the wording.** Tell
+  the creator what the hook must say, not the exact words; new creators
+  get the full script with a note to change the wording into their own
+  [R][V].
+- **Two takes.** Ask for one take as written and one in the creator's
+  own words; judge delivery first, accuracy second, because accuracy can
+  be edited and a wooden read cannot [R].
+- **Write for this creator's speech.** A script in slang the creator
+  does not use sounds forced; carry a flexibility note [R].
+- **Honest result only.** A creator or an AI presenter says no result
+  they did not have, and no personal use they did not make [X].
+- **Pictures.** A visual change every 5 to 8 seconds in a long talk to
+  camera; the brief names the places, the angles and the product shots
+  needed [R].
+- **Brief contents.** The labelled script with timings, the lines that
+  must stay (usually the hook and the ask), one tone reference, the
+  place and angle, the ratio, and the disclosure wording [R].
+- **Beats for a testimonial**: first reaction, why I tried it, the
+  demonstration, the honest result, the recommendation [V].
+- Sources: `[G]` owner-supplied guide, 2026-12-21; `[R]`
+  https://www.retiplex.com/blog/ugc-ad-script-guide; `[V]`
+  https://creativeclaw.co/blog/video-scripts-examples/; `[X]`
+  https://www.arcads.ai/blog/how-to-write-a-video-ad-script

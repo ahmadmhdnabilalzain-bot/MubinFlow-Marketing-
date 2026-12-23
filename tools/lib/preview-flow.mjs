@@ -1,12 +1,15 @@
 // The concept preview in the flow (LEDGER 4qe): what the order holds
-// of it, what `show` and `go` read, and `make <order> concept-preview`.
+// of it, what the sign-off reads, and `make <order> concept-preview`.
 // Every concept the website-concept step files gets a coded page,
 // captured on desktop and phone and judged by the floor gate before
-// anyone sees it. No preview, no owner-go; the owner picks only from
-// previews that passed; a held concept is never listed with a capture.
+// anyone sees it. No preview, no sign-off; the creative director signs
+// off only with previews that passed; a held concept is never listed
+// with a capture.
+import { cardPickOf, cardPictureProblems } from './card-pick.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { ownerJudges } from './judge-by.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { readText } from './read-text.mjs';
 import { dirOf, json, rel, uae } from './make-util.mjs';
@@ -62,7 +65,8 @@ export function headlinesOf(c) {
 export function previewLines(doc, concepts = []) {
   const rows = list(doc?.body?.previews);
   const ok = rows.filter((p) => p.outcome === 'passed');
-  const held = rows.filter((p) => p.outcome !== 'passed');
+  const wait = rows.filter((p) => p.outcome === 'awaiting-owner');
+  const held = rows.filter((p) => p.outcome === 'held');
   const by = (id) => list(concepts).find((c) => c.id === id);
   return ['Previews that passed the floor gate (one image each, English '
     + 'only; the Arabic headlines are the text beside it):',
@@ -74,6 +78,10 @@ export function previewLines(doc, concepts = []) {
         .join(' | ')}`] : [])];
   }),
   ...(ok.length === 0 ? ['  none'] : []), '',
+  ...(wait.length === 0 ? [] : ['Awaiting the owner (no model judged them; '
+    + 'hard checks ran):', ...wait.map((p) => `  ${p.concept}: ${p.headline}`
+    + `\n    image: ${p.image}\n    checks: ${list(p.hardChecks).join(' | ')}`),
+  '']),
   ...(held.length === 0 ? [] : ['Held, not shown:',
     ...held.map((p) => `  ${p.concept}: ${p.headline}: ${
       list(p.reasons).join('; ')}`)])];
@@ -86,23 +94,26 @@ export function lastPrompt(text) {
   return (parts.at(-1) ?? '').trim();
 }
 
-/** Why `go` is refused on the previews: none stands, or a chosen
- * concept's preview did not pass. `chosen`: the ids named, if any. */
-export function goPreviewProblems(order, body, chosen, read = readText) {
+/** Why the creative director's sign-off of the concept is refused on
+ * the previews: none stands, or none of the five passed the floor gate
+ * (a concept whose preview was held is not carried forward). */
+export function signoffPreviewProblems(order, body, read = readText) {
+  // card path (4yg): the picture the owner picked is the preview
+  if (cardPickOf(order)) return cardPictureProblems(order);
   if (!previewStands(order, body, read)) {
-    return ['go: no concept preview stands for these five; run make '
-      + 'concept-preview (LEDGER 4qe: no preview, no go)'];
+    return ['sign-off: no concept preview stands for these five; run make '
+      + 'concept-preview (LEDGER 4qe: no preview, no sign-off)'];
   }
-  const ok = passedIds(previewOf(order, read).doc);
-  const five = approved(body).map((c) => c.id);
-  const want = chosen.length > 0 ? chosen : five;
-  if (chosen.length === 0 && ok.length < five.length) {
-    return ['go: not every preview passed; name the concepts chosen '
-      + `from the passed ones (--concept ${ok.join(',') || 'none'})`];
+  const doc = previewOf(order, read).doc;
+  const rows = list(doc?.body?.previews);
+  // judgeBy owner (4xe, 4xl): the creative director signs off the seen
+  // concepts; the owner's pick comes after, so awaiting-owner stands
+  if (ownerJudges(order)) {
+    return rows.some((p) => p.outcome !== 'held') ? [] : ['sign-off: every '
+      + 'preview was held; the concepts go back before the owner sees them'];
   }
-  return want.filter((id) => !ok.includes(id)).map((id) => `go: the `
-    + `preview of ${id} did not pass the floor gate (or there is none); `
-    + 'the owner picks only from previews that passed');
+  return passedIds(doc).length > 0 ? [] : ['sign-off: no preview passed '
+    + 'the floor gate; the concepts go back before any picture call'];
 }
 
 /** The record of the made previews. */

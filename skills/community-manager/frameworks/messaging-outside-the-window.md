@@ -1,5 +1,7 @@
 # Messaging after the window: Messenger and Instagram options
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Read 2026-12-14. Facts below are dated; read the page again on the day.
 
 ## When to use

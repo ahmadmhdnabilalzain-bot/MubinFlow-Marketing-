@@ -53,10 +53,13 @@ export const sheetSchema = z.object({
     expiry: fact.optional() }).strict().optional(),
   trn: fact.optional(),
   address: bothFact,
+  /** A shop or clinic that people visit: only then may a card, a
+   * card page or a signature show the street address (card ban 43). */
+  store: z.boolean().default(false),
   phones: z.array(text).min(1),
   whatsapp: text.optional(),
   email: z.string().email(),
-  web: z.string().url().optional(),
+  web: z.string().url().regex(/^https?:\/\//i).optional(),
   social: z.array(z.object({ network: text, handle: text }).strict())
     .default([]),
   hours: both.optional(),
@@ -90,7 +93,9 @@ export function parseSheet(raw: unknown): DataSheet {
 
 /** Every reason, named; nothing was made and nothing was spent. */
 export class KitRefused extends Error {
-  constructor(public reasons: string[]) {
+  reasons: string[];
+  constructor(reasons: string[]) {
     super(`business kit refused: ${reasons.join("; ")}`);
+    this.reasons = reasons;
   }
 }

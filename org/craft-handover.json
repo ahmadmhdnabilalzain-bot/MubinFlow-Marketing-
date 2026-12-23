@@ -1,0 +1,443 @@
+{
+ "reason": {
+  "picture-write": "a brief that reads as a photograph or a film still",
+  "picture-edit": "a change that keeps the person and the light",
+  "picture-judge": "the tells a viewer notices, judged on accept rows",
+  "film-write": "the live-action sheet and the maker's own wording",
+  "film-judge": "faults that only show in motion and sound",
+  "people": "added whenever a person is in frame: casting, skin, light"
+ },
+ "note": [
+  "What a seat is handed before it writes, edits or judges a picture",
+  "or a film shot (LEDGER 4zi): sections of the pool's guides, by kind",
+  "of work, then the page of the maker that renders. A heading is a",
+  "## or ### line; none means the whole file. tools/craft-handover",
+  ".test.mjs fails on a missing section, a call site without its pages",
+  "and a prompting guide that is neither here nor in notRead."
+ ],
+ "works": {
+  "picture-write": [
+   [
+    "skills/generation-specialist/frameworks/picture-prompt-anatomy.md",
+    "What it wants",
+    "The scene",
+    "When the standard prompt is wrong"
+   ],
+   [
+    "skills/generation-specialist/playbooks/picture-prompt.md",
+    "Steps",
+    "Quality gate",
+    "Failure modes"
+   ],
+   [
+    "skills/generation-specialist/frameworks/picture-lessons.md",
+    "1. Campaign style lock for still sets",
+    "Choosing"
+   ],
+   ["MAKER"],
+   [
+    "skills/media-generation/still-requests.md",
+    "Camera, lens and light words models respond to",
+    "Camera, lens and light",
+    "Photoreal skin and materials"
+   ],
+   [
+    "docs/standards/ui-bans-2.md",
+    "E. Artwork, illustration and media (zero tolerance)"
+   ]
+  ],
+  "picture-edit": [
+   [
+    "skills/media-generation/still-requests.md",
+    "Editing and inpainting",
+    "Reference images"
+   ],
+   ["MAKER"],
+   ["skills/media-generation/photographed-people.md", "Character sheet first"],
+   [
+    "skills/graphic-designer/playbooks/ai-images.md",
+    "Repair route for a flawed picture"
+   ]
+  ],
+  "picture-judge": [
+   [
+    "skills/media-generation/judging.md",
+    "Nano Banana 3 pictures: the review checks"
+   ],
+   [
+    "docs/standards/ui-bans-2.md",
+    "C. Anything that looks machine-made: avoid all of it"
+   ],
+   ["skills/taste/slop-picture-film.md", "Stills", "Review method"],
+   [
+    "skills/generation-specialist/frameworks/fault-causes-pictures.md",
+    "S1 Smoothing of skin and surfaces (19)",
+    "S2 Hands, fingers, joins on bodies (12)",
+    "S4 Seams, mixed media, light that does not match (20, the most common)"
+   ]
+  ],
+  "film-write": [
+   [
+    "skills/generation-specialist/frameworks/prompt-method.md",
+    "Layer 1: intent",
+    "Layer 2: beats"
+   ],
+   [
+    "skills/media-generation/video-from-image.md",
+    "Request anatomy",
+    "People and movement"
+   ],
+   [
+    "skills/video-editing/performance-prompts.md",
+    "The performance line",
+    "The action line",
+    "Sound for performance"
+   ],
+   [
+    "skills/generation-specialist/frameworks/camera-and-motion-words.md",
+    "What to write, and why"
+   ],
+   ["MAKER"],
+   [
+    "skills/media-generation/muse-prompting.md",
+    "Writing the prompt",
+    "Sound",
+    "People, props and continuity",
+    "Realism habits"
+   ],
+   [
+    "skills/media-generation/photographed-people.md",
+    "Kinds of picture",
+    "Character sheet first"
+   ],
+   [
+    "skills/media-generation/video-from-text.md",
+    "The anatomy",
+    "People and movement"
+   ],
+   [
+    "skills/media-generation/choosing-models.md",
+    "Step 3: what each family does badly"
+   ]
+  ],
+  "film-judge": [
+   [
+    "skills/media-generation/judging.md",
+    "People and movement: the performance signs",
+    "Defect list: input or marker"
+   ],
+   ["skills/taste/slop-picture-film.md", "Clips"],
+   ["skills/video-editing/performance-failures.md"],
+   [
+    "skills/generation-specialist/frameworks/fault-causes-film.md",
+    "V3 Weightless or rigid motion (14)",
+    "V8 Hands and fingers (4)"
+   ]
+  ]
+ },
+ "people": {
+  "write": [
+   ["skills/media-generation/photographed-people.md"],
+   [
+    "skills/media-generation/references-consistency.md",
+    "Rules",
+    "Quality of a reference (check before attaching)"
+   ],
+   [
+    "skills/generation-specialist/playbooks/references-and-consistency.md",
+    "Steps",
+    "Quality gate"
+   ],
+   [
+    "skills/generation-specialist/checklists/before-submit.md",
+    "The request",
+    "References"
+   ],
+   [
+    "skills/creative-director/library/j1/photo-direction.md",
+    "Method: the shot brief in six calls"
+   ],
+   [
+    "skills/generation-specialist/frameworks/emirates-dress-settings.md",
+    "The principle",
+    "Dress: what to write",
+    "Skin, hair and faces"
+   ],
+   ["skills/video-production/photography.md", "By subject"]
+  ],
+  "judge": [
+   [
+    "skills/media-generation/photographed-people.md",
+    "Tells that mark a picture as made"
+   ],
+   [
+    "skills/generation-specialist/frameworks/accept-rows.md",
+    "What makes a row good"
+   ],
+   [
+    "skills/generation-specialist/frameworks/fault-catalogue.md",
+    "Bodies",
+    "Scene and light"
+   ]
+  ]
+ },
+ "makers": [
+  [
+   "flux.?3",
+   [["docs/benchmarks/makers/picture-flux-3-1.md", "Writing"]]
+  ],
+  [
+   "muse.?image",
+   [["docs/benchmarks/makers/picture-muse-image-2.md", "Writing"]]
+  ],
+  [
+   "nano.?banana",
+   [
+    [
+     "docs/benchmarks/makers/picture-nano-banana-3.md",
+     "Edit and reference rules",
+     "Text and Arabic"
+    ],
+    [
+     "skills/media-generation/still-requests.md",
+     "Order and shape of the request"
+    ],
+    [
+     "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+     "Edits and references"
+    ]
+   ]
+  ],
+  [
+   "gpt.?image",
+   [
+    [
+     "docs/benchmarks/makers/picture-gpt-image-2-6.md",
+     "Edit and reference rules",
+     "Text and Arabic"
+    ]
+   ]
+  ],
+  [
+   "seedream",
+   [
+    [
+     "docs/benchmarks/makers/picture-seedream-5-5.md",
+     "Request fields",
+     "Text and Arabic"
+    ]
+   ]
+  ],
+  ["soul", [["docs/benchmarks/makers/picture-soul.md"]]],
+  [
+   "muse.?video",
+   [
+    [
+     "skills/video-editing/performance-prompts.md",
+     "What Meta adds for Muse (official)",
+     "Which model for which job"
+    ],
+    ["docs/benchmarks/makers/video-muse.md", "Reference-to-video"]
+   ]
+  ],
+  [
+   "wan|happy",
+   [
+    [
+     "docs/benchmarks/makers/video-alibaba.md",
+     "Happy Wan (`happywan`, `happywan-prime`, `happywan-prime-us`)"
+    ]
+   ]
+  ],
+  ["kling", [["docs/benchmarks/makers/video-kling.md"]]],
+  ["veo|omni", [["docs/benchmarks/makers/video-google.md"]]],
+  ["minimax|h3", [["docs/benchmarks/makers/video-minimax.md"]]],
+  ["grok", [["docs/benchmarks/makers/video-grok.md"]]],
+  ["flux", [["docs/benchmarks/makers/video-flux.md"]]]
+ ],
+ "pictureModels": {
+  "cast": {"model": "nano_banana_3",
+   "reason": "the only model the casting views were proved on"},
+  "people": {"model": "muse_image_2",
+   "coversPixels": 2400000,
+   "larger": "nano_banana_3",
+   "largerSizes": [["2K", 4200000], ["4K", 16700000]],
+   "reason": "first in 6 of 6 unlabelled scenes; larger finals need 2K",
+   "judged": ["lab/w-real-people/scene1-sheet.jpg",
+    "lab/w-real-people/scenes-ab.jpg", "lab/w-real-people/scenes-cde.jpg"]},
+  "place": {"model": "nano_banana_3", "reason": "not yet compared"},
+  "product": {"model": "nano_banana_3", "reason": "not yet compared"},
+  "layers": {"model": "nano_banana_3",
+   "reason": "4zm: parts lifted out in layers"}
+ },
+ "defaultModel": {"picture": "nano_banana_3", "film": "muse_video_2_0"},
+ "notRead": [
+  {
+   "why": "not about making a picture: print layout and accessibility",
+   "files": [
+    "skills/graphic-designer/library/f1/photo-direction.md"
+   ]
+  },
+  {
+   "why": "index, sources or a worked example: not a guide",
+   "files": [
+    "docs/benchmarks/makers/picture-index.md",
+    "docs/benchmarks/makers/video-index.md",
+    "skills/generation-specialist/examples/tin-photo-request.md",
+    "skills/generation-specialist/frameworks/craft-camera-colour-index.md",
+    "skills/media-generation/SKILL.md",
+    "skills/media-generation/sources.md"
+   ]
+  },
+  {
+   "why": "words and calendar: no words are generated in a picture (4qg)",
+   "files": [
+    "skills/ai-search/arabic-prompt-sets.md",
+    "skills/generation-specialist/frameworks/arabic-in-images.md",
+    "skills/generation-specialist/frameworks/gulf-method-pictures.md",
+    "skills/generation-specialist/frameworks/gulf-method.md",
+    "skills/generation-specialist/frameworks/provenance-text-in-post.md",
+    "skills/generation-specialist/frameworks/ramadan-back-schedule.md"
+   ]
+  },
+  {
+   "why": "finishing, compositing or colour work on made footage, not a prompt",
+   "files": [
+    "skills/colourist/frameworks/photosensitivity-flash-tests.md",
+    "skills/compositor/frameworks/light-shadow-reflection.md",
+    "skills/compositor/playbooks/relight-a-shot.md",
+    "skills/film-producer/frameworks/camera-specs-and-flicker.md",
+    "skills/generation-specialist/checklists/camera-colour-review.md",
+    "skills/generation-specialist/frameworks/craft-colour-and-looks.md",
+    "skills/generation-specialist/frameworks/craft-cutting-rhythm.md",
+    "skills/generation-specialist/playbooks/match-generated-to-live.md",
+    "skills/generation-specialist/playbooks/match-reencoded-delivery.md",
+    "skills/media-generation/cgi-compositing-and-plates.md",
+    "skills/media-generation/cgi-product-shots.md",
+    "skills/media-generation/cgi-simulation-looks.md",
+    "skills/media-generation/cgi-vfx-method.md",
+    "skills/media-generation/cgi-vfx-review-bar.md",
+    "skills/media-generation/cgi-vfx-uae-briefs.md"
+   ]
+  },
+  {
+   "why": "not a media guide: data, rights, search or page overlays",
+   "files": [
+    "skills/cro-specialist/frameworks/prompts-and-overlays.md",
+    "skills/google-data/places-details-photos.md"
+   ]
+  },
+  {
+   "why": "sound and voice work: no picture or film prompt",
+   "files": [
+    "skills/elevenlabs/prompting-and-audio-tags.md",
+    "skills/generation-specialist/frameworks/gulf-method-voice-calendar.md",
+    "skills/generation-specialist/frameworks/makers-finish-voice-sync.md",
+    "skills/generation-specialist/frameworks/sound-method-arabic-voice.md",
+    "skills/generation-specialist/frameworks/sound-method-beats-and-timing.md",
+    "skills/generation-specialist/frameworks/sound-method-loudness.md",
+    "skills/generation-specialist/frameworks/sound-method.md",
+    "skills/media-generation/sound-and-music.md",
+    "skills/media-generation/sound-finish.md",
+    "skills/media-generation/voice-arabic.md",
+    "skills/media-generation/voice.md",
+    "skills/sound-designer/frameworks/sound-prompt-patterns-by-model.md"
+   ]
+  },
+  {
+   "why": "narrower craft (subject, series, edit): no site yet",
+   "files": [
+    "skills/film-producer/frameworks/camera-and-lens-language.md",
+    "skills/film-producer/frameworks/light-design.md",
+    "skills/generation-specialist/frameworks/ai-production-chain.md",
+    "skills/generation-specialist/frameworks/craft-camera-moves-by-model.md",
+    "skills/generation-specialist/frameworks/craft-continuity.md",
+    "skills/generation-specialist/frameworks/craft-light-setups.md",
+    "skills/generation-specialist/frameworks/craft-shot-size-and-lens.md",
+    "skills/generation-specialist/frameworks/cut-cues-and-carry-over.md",
+    "skills/generation-specialist/frameworks/fault-causes.md",
+    "skills/generation-specialist/frameworks/makers-finish.md",
+    "skills/generation-specialist/frameworks/makers-picture.md",
+    "skills/generation-specialist/frameworks/makers-video.md",
+    "skills/generation-specialist/frameworks/prompt-method-2.md",
+    "skills/generation-specialist/frameworks/recipe-happy-wan.md",
+    "skills/generation-specialist/frameworks/recipes-cars-fashion.md",
+    "skills/generation-specialist/frameworks/recipes-food-and-interiors.md",
+    "skills/generation-specialist/frameworks/recipes-fragrance.md",
+    "skills/generation-specialist/frameworks/reference-roles.md",
+    "skills/generation-specialist/playbooks/aerial-drone-and-time-lapse.md",
+    "skills/generation-specialist/playbooks/ai-characters-across-shots.md",
+    "skills/generation-specialist/playbooks/batch-variants-and-localisation.md",
+    "skills/generation-specialist/playbooks/blender-scene-then-render.md",
+    "skills/generation-specialist/playbooks/composite-or-generate.md",
+    "skills/generation-specialist/playbooks/crowd-people-and-contact.md",
+    "skills/generation-specialist/playbooks/design-a-shot.md",
+    "skills/generation-specialist/playbooks/film-from-a-still.md",
+    "skills/generation-specialist/playbooks/film-from-words.md",
+    "skills/generation-specialist/playbooks/layered-poster.md",
+    "skills/generation-specialist/playbooks/make-a-full-film.md",
+    "skills/generation-specialist/playbooks/mascot-held-across-clips.md",
+    "skills/generation-specialist/playbooks/people-and-consent.md",
+    "skills/generation-specialist/playbooks/place-same-room-and-walkthrough.md",
+    "skills/generation-specialist/playbooks/product-and-place-fidelity.md",
+    "skills/generation-specialist/playbooks/series-identity-drift.md",
+    "skills/generation-specialist/playbooks/speech-to-camera.md",
+    "skills/generation-specialist/playbooks/trailer-plates.md",
+    "skills/generation-specialist/playbooks/website-pictures-from-concept.md",
+    "skills/graphic-designer/frameworks/photo.md",
+    "skills/graphic-designer/playbooks/image-prompts-before-the-quote.md",
+    "skills/media-generation/never-in-a-request.md",
+    "skills/media-generation/product-fidelity.md",
+    "skills/media-generation/reference-method.md",
+    "skills/media-generation/shot-library-places.md",
+    "skills/media-generation/shot-library-products.md",
+    "skills/media-generation/transformations.md",
+    "skills/media-generation/worked-decisions.md",
+    "skills/social-media-manager/frameworks/ai-prompt-cards-social.md",
+    "skills/social-media-manager/playbooks/on-camera-direction.md",
+    "skills/sound-designer/playbooks/prompts-before-quote.md",
+    "skills/video-editing/performance-action.md",
+    "skills/video-editing/performance-faces.md"
+   ]
+  },
+  {
+   "why": "planning, cost, routing: settled before a prompt",
+   "files": [
+    "skills/generation-specialist/frameworks/automation-and-release-gate.md",
+    "skills/generation-specialist/frameworks/model-facts.md",
+    "skills/generation-specialist/playbooks/after-a-refusal.md",
+    "skills/generation-specialist/playbooks/audit-first-attempt.md",
+    "skills/generation-specialist/playbooks/bulk-programme.md",
+    "skills/generation-specialist/playbooks/choose-the-model.md",
+    "skills/generation-specialist/playbooks/client-in-the-room.md",
+    "skills/generation-specialist/playbooks/confirm-before-paid.md",
+    "skills/generation-specialist/playbooks/photo-request-and-clock.md",
+    "skills/generation-specialist/playbooks/plan-a-month-in-one-run.md",
+    "skills/generation-specialist/playbooks/queues-and-limits.md",
+    "skills/generation-specialist/playbooks/read-the-tool-first.md",
+    "skills/generation-specialist/playbooks/settings-and-cost.md",
+    "skills/generation-specialist/playbooks/shot-plan-from-reports.md",
+    "skills/generation-specialist/playbooks/small-budget-film.md",
+    "skills/generation-specialist/playbooks/stall-plan-no-photographs.md",
+    "skills/generation-specialist/playbooks/write-the-generation-plan.md",
+    "skills/graphic-designer/frameworks/photo-release.md",
+    "skills/media-generation/attempt-budget.md",
+    "skills/media-generation/fallbacks.md",
+    "skills/media-generation/model-parameters.md",
+    "skills/media-generation/preflight.md",
+    "skills/media-generation/request-sheet.md",
+    "skills/media-generation/route-decision.md",
+    "skills/media-generation/scoring-sheet.md",
+    "skills/media-generation/second-attempt.md"
+   ]
+  },
+  {
+   "why": "written for a filmed or lit shoot, not for a model",
+   "files": [
+    "skills/video-production/camera-movement-and-lenses.md",
+    "skills/video-production/light-numbers.md",
+    "skills/video-production/light.md"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # Comments on a collab post and during a Live
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Read 2026-12-14. Check the page again on the day: Meta changes these.
 
 ## When to use

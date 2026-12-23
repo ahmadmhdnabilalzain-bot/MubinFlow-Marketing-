@@ -41,8 +41,8 @@ cannot quote its timings; ours are our own.
   fog that dissolves distant stations, a ground colour per page.
 - Entrance choreography: words rise out of a clip, one by one; rules
   draw in; small print follows. The exit reverses it, faster.
-- Only transform, opacity and clip are animated. Lenis smooths scroll
-  and is off for reduced motion. No GSAP.
+- Only transform, opacity and clip are animated. Scroll stays native.
+  No GSAP.
 
 ## Which router
 
@@ -127,9 +127,9 @@ Order below: VT, Astro, own router, Next (measured on our own builds).
 
 - Phone (375 wide): `lite` tier, picture shifted up so the model sits
   above the headline, nav drops to a second row, the year column goes.
-- Reduced motion: transitions are neutralised in CSS and in
-  `shared/motion.js` (`enter` and `leave` return at once); Lenis is not
-  started; the scene draws one frame per route and snaps its camera.
+- Reduced motion: transitions are neutralised in CSS and in `shared/motion.js`
+  (`enter` and `leave` return at once); the scene draws one frame per route and
+  snaps its camera.
 - No WebGL: the poster render sits behind the page; text and
   transitions work unchanged.
 

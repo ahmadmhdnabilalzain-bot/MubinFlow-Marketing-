@@ -1,0 +1,68 @@
+capc-gallery-fx: masonry reflow, FLIP expand, accordion panels (closes CP05)
+Run: 21 December 2026, headless Chromium, the real mountGalleryFx
+(masonry, expand, panels) bundled by esbuild from our own source, a local
+server with twelve UAE pictures that load 250 ms late. No model step, no
+fal call: spend USD 0.00 (no spend lines to file).
+
+Reuse check: packages/site-runtime and packages/ui-motion hold no
+masonry, FLIP or accordion code (grep for flip, masonry, accordion found
+only unrelated lines), so the three modules are new. ui-library
+gallery-grid (the dialog gallery) is the markup this sits beside.
+
+Code: packages/site-runtime/src/fx/gallery-fx/{index,masonry,expand,
+panels,reserve}.ts. One export line added at the end of
+packages/site-runtime/src/index.ts (fxGalleryFx); no registration.
+Tests: src/fx/gallery-fx/gallery-fx.test.ts (12, node) and
+gallery-fx.browser.test.ts (14, Chromium).
+Page and proof scripts: scripts/gallery-fx-{site,entry}.ts,
+scripts/proof-capc-gallery-fx.ts.
+Outputs: lab/cap-map/web-c/gallery-fx/ (index.html, expand.html,
+panels.html, bundle, run.log, numbers.json, frames: made files, not
+judged).
+
+Before: both test files fail on the base (module ./index not found; the
+node file errors on import, the 14 browser tests do not run). A second
+control: with reserve() made a no-op the layout-shift tests fail (3).
+After: 12 of 12 and 14 of 14 pass (26 in all).
+Whole package: 60 files pass, 1 skipped (as on the base), 644 tests pass,
+2 skipped, 1 fails: tests/post-chain.test.ts "builds the same passes in
+the same order" (fails the same on the base; not fixed). tsc --noEmit
+passes for src; tsconfig.node.json shows 2 errors in
+tests/web-b-alpha-review.test.ts lines 51 and 58, the same on the base
+(not fixed). check-lines and pool ingest-check pass.
+
+What each test named in the unit proves
+- Reflow keeps focus: focus a caption's button, narrow the window 1440
+  to 700, items move (transforms change), the same button keeps focus,
+  DOM order is unchanged.
+- Expand uses FLIP and returns focus: opening plays a transform
+  animation of the form translate(...) scale(...); Escape closes and
+  focus is back on the opening button. With reduced motion there are 0
+  animations and focus still returns.
+- Images keep alt text: the dialog picture carries the same alt; every
+  gallery picture has alt text; the page behind is inert while open.
+- No layout shift above 0.02: PerformanceObserver layout-shift total per
+  mode at 1440 and 375, pictures arriving 250 ms late (6 tests); the
+  proof run reads 0.0000 for every case.
+- RTL column order: pure test (columns mirror, x positions sum to the
+  width) and a Chromium test (first item at the right edge).
+- Also: captions stay inside their items, no two items overlap, panels
+  keep one body shown, arrows mirror in RTL.
+
+Live run log (docs copy of lab/cap-map/web-c/gallery-fx/run.log):
+masonry-1440: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+masonry-375: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+masonry-1440-reduced: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+expand-1440: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+expand: dialog picture alt "Al Quoz studio, Dubai"; focus after Escape on "Al Quoz studio, Dubai"
+expand-375: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+expand-1440-reduced: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+panels-1440: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+panels: after opening the third, 1 panel body is shown
+panels-375: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+panels-1440-reduced: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+masonry-1440-rtl: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+panels-1440-rtl: 12 images, 12 with alt text, layout shift 0.0000, page errors 0
+
+Row ids for the lead to close: CP05 (the plan's gallery-fx row).
+Left open: registration in the catalogue waits for capc-wire.

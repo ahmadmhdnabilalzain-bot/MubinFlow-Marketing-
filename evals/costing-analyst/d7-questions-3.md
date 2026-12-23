@@ -6,7 +6,7 @@ selection (given a brief, which approach, why not the others).
 ### D7-Q61 (expert)
 May a hybrid shoot sheet carry a contingency line?
 
-Expected: No: an overrun is a change order; only a shoot budget kept apart may.
+Expected: No: an overrun is a new order; only a shoot budget kept apart may.
 
 File: frameworks/hybrid-shoot-and-quotes.md
 
@@ -76,7 +76,7 @@ File: frameworks/uae-benchmarks.md
 ### D7-Q71 (expert)
 How is a placement written?
 
-Expected: "Inside AED X to Y" with figures and units.
+Expected: "Inside X to Y" as an index with figures and units.
 
 File: frameworks/uae-benchmarks.md
 
@@ -163,7 +163,7 @@ in advance.
 File: playbooks/estimate-from-an-inquiry.md
 
 ### D7-Q83 (expert)
-Work trends past the estimate: when is a change order raised?
+Work trends past the estimate: when is a new order raised?
 
 Expected: Before the work is done, costed the same way and priced by the owner.
 

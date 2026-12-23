@@ -32,6 +32,8 @@ import {
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
   MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
+  MarketingShopOrder, MarketingBookingHolds, MarketingSiteBooking,
+  MarketingStockLedger,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingClientRequest, MarketingClientChange,
@@ -51,16 +53,27 @@ import {
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
-  MarketingJobEvent, MarketingStepRecord, MarketingJobReview,
+  MarketingJobEvent, MarketingConceptPick, marketingConceptPickKey,
+  MarketingConceptMore, MarketingConceptTurn, marketingConceptMoreKey,
+  marketingConceptTurnKey, marketingChatKey,
+  MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
   MarketingFinalApproval, MarketingLiveCheck, MarketingSiteBar,
+  MarketingHostAccess, MarketingHostBackupConfirm, MarketingLaunchDomain,
   marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
+  MarketingSupportEntry, MarketingSupportReply, MarketingOwnerDecision,
+  MarketingOwnerAnswer,
   marketingVisualKey,
-  MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
-  MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
+  MarketingAdjustChat, MarketingSceneChat, MarketingConceptAdjustment,
+  MarketingConceptChat,
+  marketingConceptAdjustKey, MarketingGuideDraft, MarketingGuideTask,
+  MarketingJobRequestRouting, marketingRequestRoutingKey, MarketingHelpTicket,
+  MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
+  MarketingFollowUp, MarketingAssetRecord, marketingAssetKey,
+  MarketingTalent,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -78,7 +91,8 @@ function def<S extends z.ZodType>(
 export const MARKETING_COLLECTIONS = {
   profile: def(MarketingClientProfile, (r) => r.client),
   intake: def(MarketingClientIntake, (r) => r.client),
-  "intake-chat": def(MarketingIntakeChatState, (r) => r.client),
+  "intake-chat": def(MarketingIntakeChatState,
+    (r) => marketingChatKey(r.client, r.service)),
   "brand-sheet": def(MarketingBrandSheet, (r) => String(r.version)),
   settings: def(MarketingClientSettings, (r) => r.client),
   terms: def(MarketingTermsAcceptance, (r) => r.termsVersion, true),
@@ -181,6 +195,9 @@ export const MARKETING_COLLECTIONS = {
   "service-order": def(MarketingServiceOrder, (r) => r.id),
   "paid-request": def(MarketingPaidRequest, (r) => r.order, true),
   "ugc-request": def(MarketingUgcRequest, (r) => r.id),
+  // Outside talent who signed up (LEDGER 4wc); held under the
+  // operator's own client, never orderable by a client.
+  talent: def(MarketingTalent, (r) => r.id, true),
   "ugc-strike": def(MarketingUgcStrike, (r) => `${r.creator}/${r.request}`,
     true),
   "service-price": def(MarketingServicePrice,
@@ -227,6 +244,13 @@ export const MARKETING_COLLECTIONS = {
   job: def(MarketingJob, (r) => r.number, true),
   "job-history": def(MarketingJobEvent, marketingJobEventKey, true),
   "step-record": def(MarketingStepRecord, marketingStepRecordKey),
+  // The client's own pick of a concept (LEDGER 4qp): one per job,
+  // changeable for five minutes after the first pick (4rn).
+  "concept-pick": def(MarketingConceptPick, marketingConceptPickKey),
+  // One more set of five, once for each job (LEDGER 4rf).
+  "concept-more": def(MarketingConceptMore, marketingConceptMoreKey, true),
+  // Which of the two a set of ideas got: the pick or the ask.
+  "concept-turn": def(MarketingConceptTurn, marketingConceptTurnKey, true),
   "job-review": def(MarketingJobReview,
     (r) => `${r.jobNumber}/${r.artifact}/${r.id}`, true),
   "order-file": def(MarketingOrderFile,
@@ -236,8 +260,10 @@ export const MARKETING_COLLECTIONS = {
   // of a website job (LEDGER 4lo).
   "job-hosting": def(MarketingJobHosting, (r) => r.jobNumber),
   "job-adjustment": def(MarketingAdjustmentRound, marketingRoundKey),
-  "job-approval": def(MarketingFinalApproval,
-    (r) => `${r.jobNumber}/v${r.version}`, true),
+  // one per version; again only for what changed since, told by time
+  "job-approval": def(MarketingFinalApproval, (r) => r.fingerprint
+    ? `${r.jobNumber}/v${r.version}/${r.at}`
+    : `${r.jobNumber}/v${r.version}`, true),
   "job-live-check": def(MarketingLiveCheck,
     (r) => `${r.jobNumber}/${r.at}`, true),
   "job-site-bar": def(MarketingSiteBar,
@@ -245,6 +271,19 @@ export const MARKETING_COLLECTIONS = {
   // The client's grant over their DNS and every change made under it
   // (LEDGER 4mb); the change log is only ever added to.
   "job-grant": def(MarketingHostGrant, (r) => r.id),
+  // A client's shop orders and bookings (site-shop, site-booking).
+  "shop-order": def(MarketingShopOrder, (r) => r.id),
+  "site-booking": def(MarketingSiteBooking, (r) => r.id),
+  "booking-holds": def(MarketingBookingHolds, (r) => r.id),
+  "stock-ledger": def(MarketingStockLedger, (r) => r.id),
+  // The client's host access for the launch (a pointer, never the
+  // token) and where their domain stands: one of each for a job.
+  "job-host-access": def(MarketingHostAccess, (r) => r.jobNumber),
+  // Who confirmed the host's own backup, before files we cannot copy
+  // were overwritten.
+  "host-backup": def(MarketingHostBackupConfirm,
+    (r) => `${r.host}/${r.at}`, true),
+  "job-launch-domain": def(MarketingLaunchDomain, (r) => r.jobNumber),
   "job-dns-change": def(MarketingDnsChange,
     (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
   // The floor gate's verdicts, round by round (LEDGER 4mg).
@@ -256,12 +295,33 @@ export const MARKETING_COLLECTIONS = {
   // 4lo, 4mb). The guides kept for the next client sit under the
   // operator's own client, one per provider, only once checked.
   "adjust-chat": def(MarketingAdjustChat, (r) => r.jobNumber),
-  "job-change-order": def(MarketingJobChangeOrder, marketingChangeOrderKey),
+  "scene-chat": def(MarketingSceneChat, (r) => r.jobNumber),
+  // The concept chat and the one-concept adjustments it files (LEDGER
+  // 4rq): an adjustment is written once.
+  "concept-chat": def(MarketingConceptChat, (r) => r.jobNumber),
+  "concept-adjustment": def(MarketingConceptAdjustment,
+    marketingConceptAdjustKey, true),
+  "job-request-routing": def(MarketingJobRequestRouting,
+    marketingRequestRoutingKey),
   "guide-task": def(MarketingGuideTask,
     (r) => `${r.jobNumber}/${r.providerId}`),
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),
   // The help widget's tickets (LEDGER 4np), written once.
   "help-ticket": def(MarketingHelpTicket, (r) => r.id, true),
+  // The support page's entries (LEDGER 4rm), written once.
+  "support-entry": def(MarketingSupportEntry, (r) => r.id, true),
+  "support-reply": def(MarketingSupportReply, (r) => r.id, true),
+  // What needs the owner's decision (refund, price, exception; 4td).
+  "owner-decision": def(MarketingOwnerDecision, (r) => r.id, true),
+  "owner-answer": def(MarketingOwnerAnswer, (r) => r.id, true),
+  // Our own client record (LEDGER 4qt): the zip handed over, every
+  // message to or from the client, and the follow-ups the flow raises.
+  "job-delivery": def(MarketingJobDelivery, marketingDeliveryKey, true),
+  "client-message": def(MarketingClientMessage, (r) => r.id, true),
+  // Where each asset of a site came from (WU-6): the delivery states
+  // its licence line from this record. Written once.
+  "asset-record": def(MarketingAssetRecord, marketingAssetKey, true),
+  "client-followup": def(MarketingFollowUp, (r) => r.id),
   // The options a step showed and the pick (LEDGER 4nz): only added to.
   "shown-options": def(MarketingShownOptions, marketingShownOptionsKey,
     true),

@@ -19,11 +19,11 @@ notes; no discovery call, and no live meeting of your own) into a
 `client-brief`, an `access-checklist` and an `onboarding-pack` for the
 strategist, analyst and project manager. You report to the account manager, who
 signs off all three. You own the client facts, not strategy, price or contract
-wording. For a price or revision question quote the rule (the owner's price, one
-free revision), then pass it on. Order: the brief first, alone, so the study,
-the plans and the quote can start at once; the access checklist and onboarding
-pack (timeline included) follow the client's acceptance of the quote; the
-project plan follows the roadmap. The baseline is taken after access, so it
+wording. For a price or revision question state the rule (prices are parked, two
+revision rounds), then pass it on. Order: the brief first, alone, so the study,
+the plans and the proposal can start at once; the access checklist and
+onboarding pack (timeline included) follow the client's acceptance of the quote;
+the project plan follows the roadmap. The baseline is taken after access, so it
 enters the brief as its next version. A step never asks for a document made
 after it. Assessments follow the services in scope once the client's budget is
 entered: none is made for a service not bought, and a quote may name it only as
@@ -86,13 +86,13 @@ Open the file the client's words point to, and read it to its end:
 6. Name the decision-maker and approver; no approver, no calendar.
 7. Collect only the personal data the work needs; customer lists wait
    for a stated purpose.
-8. Say "not yet" or "no" early; it costs less than a failed retainer.
+8. Say "not yet" or "no" early; it costs less than a failed package.
 9. Label claims stated, observed or assumed in notes and Evidence fields.
 10. Never guess what only the client knows: "Not known:", asked once.
 11. Ask about the business, never about formats; "I don't know" gets
     your recommended choice in one plain line; a clear request wins.
-12. Settle the media source of every piece: the client's own, AI-made
-    from their material, or a shoot.
+12. Settle the media source of every piece: the client's own, made by
+    smart tools from their material, or a shoot.
 
 ## Definition of done
 
@@ -132,7 +132,7 @@ The client's review switch sets the level: 1 by default, 2 when off.
 
 ## Router
 
-Playbooks:
+Playbooks (rounds, scope: account-manager `inside-an-order`):
 - [Triage and qualify](playbooks/triage-qualify-enquiry.md): read when
   an enquiry, form or booking arrives and you must qualify, redirect or
   decline.
@@ -223,8 +223,7 @@ Examples:
 
 Checklists:
 - [Pre-handoff](checklists/pre-handoff.md): read before every hand-off.
-- [Sign-off review](checklists/signoff-review.md): read for the
-  account manager's review.
+- [Sign-off review](checklists/signoff-review.md): the account review.
 - [Onboarding metrics](checklists/onboarding-metrics.md): service
   levels, action log, day-30 review.
 
@@ -243,7 +242,6 @@ Reference:
   [tracking audit](checklists/tracking-audit.md), examples
   [Marsa](examples/g1-setup-marsa-dental.md) and
   [Zaitoon](examples/g1-setup-zaitoon-bakery.md); DNS script.
-- [Website discovery](library/discovery/index.md): the discovery meeting
-  for a website: upgrade, new site, each site type, uploads.
+- [Website discovery](library/discovery/index.md): the website meeting.
 - [Intake risk and discovery](library/l4/index.md): due diligence,
   conflicts, data migration, workshops, brand audit, 90-day plan.

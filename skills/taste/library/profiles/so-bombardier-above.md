@@ -3,7 +3,7 @@
 - Link:
   https://www.socreative.co.uk/portfolio/custom-coffee-table-book-luxury-brand/
 - Kind: 180-page brand book in a presentation box, given to
-  clients at aircraft handover. Studio: SO Creative, London.
+  clients at aircraft handover. Studio: SO Creative.
 - Business and audience: a business-jet maker; private owners,
   corporate clients and prospects.
 - Seen: 2026-12-11, studio portfolio page, desktop capture.
@@ -17,7 +17,7 @@
   and a small debossed gold plaque repeating the cover.
 - Spreads: a fine front-on line drawing of a jet across two
   white pages; a black-and-white hangar photograph with the
-  aircraft under a row of lights; a jet on a mountain runway.
+  aircraft under a row of lights; a jet on a mountain airstrip.
 - One page is gloss laminated to imitate polished wood veneer,
   with an inlaid pattern band across it.
 - Chapter openers are full-bleed colour: a deep teal spread

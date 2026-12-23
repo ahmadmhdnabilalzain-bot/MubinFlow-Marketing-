@@ -9,6 +9,9 @@ export const STEPS = [[60, 'counsel letter'], [30, 'formal letter'],
   [21, 'sponsor call'], [14, 'statement'], [7, 'call'], [1, 'reminder'],
   [0, 'due today']];
 
+// The UAE is UTC+4 all year.
+export const dubaiDay = (now = Date.now()) =>
+  new Date(now + 4 * 3600000).toISOString().slice(0, 10);
 export function ageInvoice(inv, today) {
   const due = Date.parse(inv.due);
   const issued = Date.parse(inv.issued);
@@ -16,10 +19,8 @@ export function ageInvoice(inv, today) {
     return { ref: inv.ref, error: 'bad dates' };
   }
   const late = Math.floor((Date.parse(today) - due) / DAY);
-  const sinceIssue = Math.floor((Date.parse(today) - issued) / DAY);
   const step = late < 0 ? 'not due' : STEPS.find(([d]) => late >= d)[1];
-  return { ref: inv.ref, amount: inv.amount, late: Math.max(late, 0), step,
-    vatReliefAsk: sinceIssue > 180 };
+  return { ref: inv.ref, amount: inv.amount, late: Math.max(late, 0), step };
 }
 
 export function parse(text) {
@@ -31,12 +32,11 @@ export function parse(text) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [file, today = new Date().toISOString().slice(0, 10)] =
+  const [file, today = dubaiDay()] =
     process.argv.slice(2);
   for (const inv of parse(fs.readFileSync(file, 'utf8'))) {
     const r = ageInvoice(inv, today);
     console.log(r.error ? `${r.ref}: ${r.error}` :
-      `${r.ref} AED ${r.amount} ${r.late} days late: ${r.step}` +
-      (r.vatReliefAsk ? ' (ask the tax adviser about bad debt relief)' : ''));
+      `${r.ref} AED ${r.amount} ${r.late} days late: ${r.step}`);
   }
 }

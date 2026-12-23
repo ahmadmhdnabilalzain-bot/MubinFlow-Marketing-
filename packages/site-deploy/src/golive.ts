@@ -3,21 +3,28 @@
 // test, watch, and a rollback the moment a check fails.
 import { type Answer, ok, refuse } from "./answer";
 import {
-  type Backup, type Deployed, type HostAdapter, HostError, type SiteFile,
+  type Backup, type Deployed, type HostAdapter, HostError, PartialDeploy,
+  type SiteFile,
 } from "./adapter";
 import { type BackupRecord, isFresh } from "./backup";
 import { type DeployOptions, type HostRef, withHost } from "./credential";
 import { type Http, text } from "./http";
 import { type BuildFolder, writeBuild } from "./build-folder";
-import { checkRelease, hashOf, type ReleaseRecord } from "./release";
+import { formActions, formServerFaults } from "./form-server";
+import { type BackupConfirm, hostBackupGate } from "./host-backup";
+import { checkRelease, fingerprintOf, type ReleaseRecord } from "./release";
 
+// "seo-geo" is the owner's SEO and GEO blacklist as gates (4tc): the
+// caller runs tools/check-seo-geo.mjs over the built files and passes
+// the result with its evidence; a site that fails a gate is not sent.
 export const PRE_LAUNCH = ["staging", "speed", "links", "forms",
-  "payments-test", "mail", "ssl", "arabic-rtl", "phones"] as const;
+  "payments-test", "mail", "ssl", "arabic-rtl", "phones",
+  "seo-geo"] as const;
 export type CheckId = (typeof PRE_LAUNCH)[number];
 export type PreLaunch = Partial<Record<CheckId,
   { pass: boolean; evidence: string }>>;
 
-/** The site must work fully at first launch (4dy): all nine checks
+/** The site must work fully at first launch (4dy): all ten checks
  * passed, each with its evidence. */
 export function preLaunchGate(r: PreLaunch): Answer {
   const missing = PRE_LAUNCH.filter((c) => !r[c]);
@@ -53,11 +60,27 @@ export async function smokeTest(http: Http, s: Smoke): Promise<string[]> {
 
 export type GoLiveInput = {
   host: HostRef; files: SiteFile[]; backup: Backup;
+  /** The form's server settings released with the files; null: none. */
+  config: string | null;
+  /** The inbox its form mails to, released with them. */
+  inbox?: string | null;
   record: BackupRecord; release: ReleaseRecord | undefined;
   preLaunch: PreLaunch; stagingProved: boolean; smoke: Smoke;
   now: number;
+  /** People's confirmations of the host's own backup, needed when the
+   * publish overwrites files the restore point could not copy. */
+  hostBackups?: BackupConfirm[];
+  /** Where the site's server part answers before the switch; needed
+   * when the build has a form. */
+  formServer?: string;
+  /** The launch's secret: with it the server part says why it is not
+   * ready. */
+  formKey?: string;
   /** Where the live check finds the built files (LEDGER 4lo). */
   build?: BuildFolder;
+  /** Reads the new version back on the live address; a fault named
+   * here puts the old one back, as a failed smoke test does. */
+  readBack?: () => Promise<string[]>;
   watch?: { minutes: number; everyMinutes: number;
     sleep: (ms: number) => Promise<void> };
 };
@@ -65,14 +88,30 @@ export type Live = {
   url: string; deployId: string; notify: string[];
 };
 
+/** The build says what it still lacks (an app address, a form inbox):
+ * a site with anything on that list never goes live. */
+function missingFrom(files: SiteFile[]): string[] {
+  const f = files.find((x) => x.path === "golive-needs.json");
+  if (!f) return [];
+  try {
+    const list: unknown = JSON.parse(new TextDecoder().decode(f.bytes))
+      .missing;
+    return Array.isArray(list) ? list.map(String)
+      : ["golive-needs.json holds no list"];
+  } catch { return ["golive-needs.json cannot be read"]; }
+}
+
 /** Free checks only; no write. */
 export function freeChecks(i: GoLiveInput): Answer {
   const g = preLaunchGate(i.preLaunch);
   if (!g.ok) return g;
+  const needs = missingFrom(i.files);
+  if (needs.length) return refuse("not-connected",
+    `the site still lacks: ${needs.join("; ")}`, "client");
   if (!i.stagingProved) return refuse("staging-not-proved", "staging was "
     + "not read as a visitor and a crawler would", "retry");
   const r = checkRelease(i.release, "publish-page-or-site-change",
-    hashOf(i.files.map((f) => [f.path, f.bytes.length])));
+    fingerprintOf(i.files, i.config, i.inbox ?? null));
   if (!r.ok) return r;
   if (!isFresh(i.record, i.now)) return refuse("restore-point-stale",
     "retake the live restore point: it must be under an hour old", "retry");
@@ -80,7 +119,7 @@ export function freeChecks(i: GoLiveInput): Answer {
     return refuse("rehearsal-invalid", "the restore rehearsal is void",
       "retry");
   }
-  return ok({});
+  return hostBackupGate(i);
 }
 
 async function watchLive(i: GoLiveInput, http: Http): Promise<string[]> {
@@ -95,16 +134,28 @@ async function watchLive(i: GoLiveInput, http: Http): Promise<string[]> {
 }
 
 /** Puts the site back; a failure of the rollback itself goes to the
- * operator with both reasons (4ea: never a dead end). */
+ * triage seat with both reasons (4ea: never a dead end). */
 async function putBack(
   a: HostAdapter, i: GoLiveInput, d: Deployed, bad: string[],
 ): Promise<never> {
   let tail = "";
   try { await a.rollback({ deployed: d, backup: i.backup }); } catch (e) {
     tail = `; the rollback itself failed (${e instanceof Error
-      ? e.message : "fault"}): the operator restores from the backup`;
+      ? e.message : "fault"}): the triage seat restores from the backup`;
   }
   throw new HostError("rolled-back", `${bad.join("; ")}${tail}`);
+}
+
+/** A site with a form is not switched until its own handler answers. */
+async function formCheck(http: Http, i: GoLiveInput, forms: string[]):
+  Promise<Answer> {
+  if (!forms.length) return ok({});
+  if (!i.formServer) return refuse("not-connected", "the site has a form "
+    + "and no address of its server part was given", "client");
+  const bad = await formServerFaults(http, i.formServer, forms,
+    i.formKey);
+  return bad.length ? refuse("not-connected", bad.join("; "), "retry")
+    : ok({});
 }
 
 export async function goLive(
@@ -112,10 +163,20 @@ export async function goLive(
 ): Promise<Answer<Live>> {
   const free = freeChecks(i);
   if (!free.ok) return free;
+  const forms = formActions(i.files);
+  const served = await formCheck(o.http, i, forms);
+  if (!served.ok) return served;
   return withHost(o, i.host, async (a) => {
-    const d = await a.deploy(i.files, "live");
+    let d: Deployed;
+    try { d = await a.deploy(i.files, "live"); } catch (e) {
+      if (!(e instanceof PartialDeploy)) throw e;
+      return putBack(a, i, e.deployed,
+        [`the deploy stopped part way: ${e.message}`]);
+    }
     const bad = [...await smokeTest(o.http, i.smoke),
-      ...await watchLive(i, o.http)];
+      // the live address must reach the same handler
+      ...await formServerFaults(o.http, i.smoke.base, forms, i.formKey),
+      ...await watchLive(i, o.http), ...await i.readBack?.() ?? []];
     if (bad.length) return putBack(a, i, d, bad);
     if (i.build) writeBuild(i.build, i.files);
     return { url: d.url, deployId: d.id,

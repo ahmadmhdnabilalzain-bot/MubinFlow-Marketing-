@@ -2,6 +2,7 @@
 // before the concept, a binding pick, the client's choice of motion, and
 // payment before the build. Each rule here fails when it is broken.
 import './lib/open-hold-for-tests.mjs';
+import { receiveEvent } from './payment-event.fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
+import { goodFiles, today, writeSite } from './lib/seo-geo-fixture.mjs';
 import { intakeProblems } from './lib/intake-gate.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, jobConditions,
@@ -147,7 +149,7 @@ test('payment gates the build, our own site only by its stand-in', () => {
 
 function flow(args, doc) {
   const r = spawnSync('node', [tool, ...args], { encoding: 'utf8',
-    cwd: root });
+    cwd: root, env: { ...process.env, SEO_GEO_VITALS: 'off' } });
   return (r.stdout + r.stderr).trim();
 }
 
@@ -155,8 +157,10 @@ test('the flow tool refuses the build until paid, then records it', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wiring-'));
   const order = path.join(tmp, 'order.json');
   const rec = path.join(tmp, 'rec.json');
-  fs.writeFileSync(rec, JSON.stringify({ role: 'web-developer',
-    kind: 'make' }));
+  const site = writeSite(goodFiles(today()));
+  const record = { role: 'web-developer', kind: 'make',
+    buildDir: path.relative(tmp, site), origin: 'https://example.test' };
+  fs.writeFileSync(rec, JSON.stringify(record));
   const signed = ['website-copy', 'website-visuals', 'website-design',
     'measurement-plan', 'website-brief', 'website-motion-choice'];
   const intake = path.join(tmp, 'intake.json');
@@ -167,10 +171,23 @@ test('the flow tool refuses the build until paid, then records it', () => {
     '--intake', intake]);
   assert.match(flow(['build', order, rec]),
     /REFUSED website-build: order o-1 is not paid/);
-  flow(['paid', order, '--order', 'bolt-site']);
+  receiveEvent(order, 'bolt-site');
   assert.match(flow(['build', order, rec]), /REFUSED website-build: order/,
     'another order paid does not release this build');
-  flow(['paid', order]);
+  receiveEvent(order);
+  // 4tc: a build that fails an SEO and GEO gate is refused, and so is
+  // a record that names no folder to check
+  const bad = writeSite({ ...goodFiles(today()), 'robots.txt':
+    'User-agent: *\nDisallow: /\n' });
+  fs.writeFileSync(rec, JSON.stringify({ ...record,
+    buildDir: path.relative(tmp, bad) }));
+  assert.match(flow(['build', order, rec]),
+    /REFUSED website-build: SEO and GEO gate robots-bots/);
+  fs.writeFileSync(rec, JSON.stringify({ role: 'web-developer',
+    kind: 'make' }));
+  assert.match(flow(['build', order, rec]),
+    /REFUSED website-build: the record names no buildDir/);
+  fs.writeFileSync(rec, JSON.stringify(record));
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   flow(['init', order, '--signed', signed.join(','), '--job',
     'agency-only', '--stand-in', brief, '--sector', 'consultancy']);

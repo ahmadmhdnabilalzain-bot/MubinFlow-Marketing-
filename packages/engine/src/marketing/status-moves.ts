@@ -7,6 +7,7 @@ import {
   MarketingSection,
   MarketingVerdict,
   text,
+  MARKETING_RUNAWAY_ITEMS,
 } from "@payroll/contract";
 import type { MarketingStandingRelease } from "@payroll/contract";
 
@@ -28,18 +29,22 @@ const MOVES = [
   z.strictObject({ kind: z.literal("review"), by,
     verdict: MarketingVerdict.optional(), date,
     note: text(1, 500).optional(),
-    points: z.array(MarketingPoint).max(30).optional(),
-    closes: z.array(MarketingPointClose).max(30).optional(),
-    touches: z.array(MarketingSection).max(30).optional() }),
+    points: z.array(MarketingPoint).max(MARKETING_RUNAWAY_ITEMS).optional(),
+    closes: z.array(MarketingPointClose).max(MARKETING_RUNAWAY_ITEMS).optional(
+      ),
+    touches: z.array(MarketingSection).max(MARKETING_RUNAWAY_ITEMS).optional(
+      ) }),
   z.strictObject({ kind: z.literal("sign-off"), by, date,
-    recorded: z.array(z.string()).max(300).optional() }),
+    recorded: z.array(z.string()).max(MARKETING_RUNAWAY_ITEMS).optional() }),
   z.strictObject({ kind: z.literal("return"), by, date,
-    items: z.array(text(1, 300)).max(30).optional() }),
+    items: z.array(text(1, 300)).max(MARKETING_RUNAWAY_ITEMS).optional() }),
   z.strictObject({ kind: z.literal("approve"), by, date }),
   z.strictObject({ kind: z.literal("client-approve"),
     ...ClientApproval.shape }),
   z.strictObject({ kind: z.literal("client-return"),
     name: text(1, 80), role: text(1, 120), date }),
+  z.strictObject({ kind: z.literal("source-corrected"), by, date,
+    reason: text(1, 300) }),
   z.strictObject({ kind: z.literal("release"), by: text(1, 80), date,
     level: z.union([z.literal(0), z.literal(1), z.literal(2)]),
     standingRelease: text(1, 120).optional(),

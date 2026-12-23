@@ -1,0 +1,20 @@
+{
+  "unit": "W-H3",
+  "branch": "claude/w-h-engine",
+  "sha": "4873a4c8",
+  "date": "2026-12-21",
+  "ledger": [
+    "4kg"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --import tsx --test ...",
+      "output": "org/acceptance/runs/reopen/w-h3-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/reopen/w-h3-live.txt",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [],
+  "status": "done"
+}

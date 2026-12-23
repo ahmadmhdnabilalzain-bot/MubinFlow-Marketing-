@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The template beat check (LEDGER 4oa, 4nt): each of our templates
 // (packages/page-templates) is shot at 1440x900 and 390x844 and judged
 // blind, by the floor judge's seat (Claude, org/runtime.json, metered),
@@ -42,7 +43,7 @@ async function shootOurs(pair, dir) {
   const { launch } = await import(
     '../packages/page-templates/live/browser.ts');
   const html = marketingTemplateRender(pair.template,
-    { settings: pair.settings ?? {} }).html;
+    { preview: true, settings: pair.settings ?? {} }).html;
   const b = await launch();
   const out = [];
   try {

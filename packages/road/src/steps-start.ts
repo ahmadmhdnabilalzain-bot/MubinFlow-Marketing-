@@ -10,7 +10,7 @@ export async function signUp(r: Road) {
     .toBe(true);
   const c = await s.flow.complete({
     mobile: "0500000001",
-    email: "owner@example.test",
+    email: "owner@example.test", proof: p.proof,
     business: "Rimal Cafe", terms: s.texts.terms.version,
     privacy: s.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
@@ -34,7 +34,8 @@ export async function setUp(r: Road) {
     await set.saveContentChoice({ ...base, choice: { mode: "boxes",
       kinds: ["image", "short-video"] } }),
     await set.saveBudgets({ ...base, contentCreating: "800.00",
-      boostingAndOthers: "400.00", days: 30 }),
+      boostingAndOthers: "400.00", start: r.period.slice(0, 10),
+      days: 30 }),
     await set.savePlatforms({ ...base, platforms: [
       { platform: "instagram", url: "https://instagram.example/rimal" },
       { platform: "x", url: "https://x.example/rimal" }] }),
@@ -49,11 +50,14 @@ export async function setUp(r: Road) {
 /** Links a platform through the connector's own sign-in. */
 export async function linkBySignIn(r: Road, platform: "x" | "tiktok") {
   const si = (r.w.h.built.signIn as Record<string, any>)[platform];
+  // the sign-in is bound to the seat that starts it
+  const seat = "seat-owner-1";
   const a = await si.address(r.client, { redirectUri:
-    `https://app.example.test/connect/${platform}` });
+    `https://app.example.test/client/connect/${platform}/return`, seat });
   expect(a.ok, JSON.stringify(a)).toBe(true);
   const done = await si.complete(r.w.h.capabilities.link, r.client, {
-    state: a.state, code: "CODE-123456", accountLabelData: "Rimal",
+    state: a.state, code: "CODE-123456", accountLabelData: "Rimal", seat,
+    expectedHandle: "rimalcafe",
     consents: [{ wording: "Allow posting and reading my figures.",
       givenAt: r.w.time.iso() }] });
   expect(done.ok, JSON.stringify(done)).toBe(true);

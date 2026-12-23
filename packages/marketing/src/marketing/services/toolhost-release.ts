@@ -2,6 +2,9 @@
 // judged it, calls the flagger, and says what the action waits for. It
 // carries nothing out; the action worker does, when the engine says so.
 import {
+  marketingPolicyApplies, marketingPolicyDoor, marketingWordsOf,
+} from "./policy-door";
+import {
   MARKETING_ACTION_CLASSES,
   type MarketingActionClassId, type MarketingReleaseRequestInput,
   type MarketingAction,
@@ -71,7 +74,7 @@ async function heldPlatforms(tx: MarketingStoreOps, client: string,
 
 /** What a held action waits for: the person its class names, where the
  * class has a person cell; else the basis the class itself allows. */
-function heldBasis(action: string): Basis {
+export function heldBasis(action: string): Basis {
   const c = MARKETING_ACTION_CLASSES.find((x) => x.id === action);
   const cells = [c?.level0, c?.level1, c?.level2] as string[];
   if (cells.includes("person")) {
@@ -122,12 +125,23 @@ async function store(env: MarketingToolEnv, i: Input) {
     if (!d.ok && !marketingAsksPerson(d.code)) {
       return marketingRefuse("action-refused", `${d.code}: ${d.message}`);
     }
-    const id = marketingKeyedId("action", run.client, i.action,
-      p.built.ref, p.built.platform ?? "-",
-      i.scheduledFor ?? p.built.dueAt ?? "asap");
+    const policy = await releasePolicy(env, tx, i, p.built, v.view);
+    if (policy.kind === "barred") {
+      return marketingRefuse("action-refused", `policy: ${policy.why}`);
+    }
+    const id = await actionId(tx, run.client, i, p.built);
     const now = await ports.clock.now();
-    const a = actionOf(env, i, p.built, d, id,
+    let a = actionOf(env, i, p.built, d, id,
       now.ok ? Date.parse(now.instant) : 0);
+    if (policy.kind === "hold") {
+      // held for the person its class names; where none may be asked,
+      // it cannot go
+      const basis = heldBasis(i.action);
+      if (basis.by !== "awaiting") {
+        return marketingRefuse("action-refused", `policy: ${policy.why}`);
+      }
+      a = { ...a, allowedBy: basis, state: "held" };
+    }
     if (p.built.body !== undefined) {
       const kept = await tx.create(run.client, "payload", { client:
         run.client, ref: { type: p.built.type, ref: p.built.ref,
@@ -142,6 +156,38 @@ async function store(env: MarketingToolEnv, i: Input) {
     }
     return marketingOk({ id, replay: !w.ok, view: v.view, built: p.built });
   });
+}
+
+/** The policy gate over the words the action would show: its own
+ * body, else the document it names. */
+async function releasePolicy(env: MarketingToolEnv, tx: MarketingStoreOps,
+  i: Input, b: MarketingBuilt, v: MarketingView) {
+  if (!marketingPolicyApplies(i.action)) return { kind: "pass" as const };
+  const g = b.body === undefined && i.ref !== undefined
+    ? await marketingFindDoc(tx, env.run.client, i.ref, env.run.step)
+    : null;
+  return marketingPolicyDoor(tx, env.run.client,
+    marketingWordsOf(b.body ?? g?.record.body), v.today);
+}
+
+/** The id of the action a request makes: the same request, the same id.
+ * A campaign switched on, then paused, is switched on by a new one. */
+async function actionId(tx: MarketingStoreOps, client: string, i: Input,
+  b: MarketingBuilt): Promise<string> {
+  const parts = ["action", client, i.action, b.ref, b.platform ?? "-",
+    i.scheduledFor ?? b.dueAt ?? "asap"];
+  let id = marketingKeyedId(...parts);
+  if (b.type !== "activate" || b.item === undefined) return id;
+  const c = await tx.get(client, "platform-campaign", b.item.id);
+  for (let n = 2; ; n++) {
+    const had = await tx.get(client, "action", id);
+    if (!had.ok || had.record.state !== "done") return id;
+    const next = marketingKeyedId(...parts, String(n));
+    const later = await tx.get(client, "action", next);
+    // the last one ran: only a campaign off again asks for another
+    if (!later.ok && !(c.ok && c.record.state === "paused")) return id;
+    id = next;
+  }
 }
 
 async function gateOf(env: MarketingToolEnv, tx: MarketingStoreOps,
@@ -180,30 +226,51 @@ export async function marketingToolRelease(env: MarketingToolEnv,
   }
   const flagged = await env.flagger.flagAction({ client: run.client,
     action: r.id });
-  const flags = flagged.ok && "flags" in flagged
+  if (!flagged.ok) return unflagged(env, r.id);
+  const flags = "flags" in flagged
     ? flagged.flags.map((f) => f.id as string) : [];
-  if (!flagged.ok) return marketingToolNo("facts-unreadable",
-    "the flags cannot be read");
   const after = await holdIfFlagged(env, r.id, flags.length > 0);
   const level = r.view.level;
-  const held = flags.length > 0 || after === "held";
+  const held = flags.length > 0 || after.state === "held";
   return marketingOk({ output: { action: r.id, replay: r.replay,
-    state: after, level,
+    state: after.state, level,
     waitsFor: held ? "a-person" : "nothing", flags,
-    shown: await showIfShown(env, i, r.id) } });
+    shown: maySend(after, flags.length > 0)
+      && await showIfShown(env, i, r.id) } });
 }
+
+/** Flags that cannot be read count as flags: the action waits for a
+ * person and the operator is told. */
+async function unflagged(env: MarketingToolEnv, id: string) {
+  await holdIfFlagged(env, id, true);
+  await env.ports.notify.put(env.run.client, { to: { kind: "operator" },
+    kind: "operator-advice", refersTo: [id],
+    idempotencyKey: `unflagged-${id}` });
+  return marketingToolNo("facts-unreadable", "the flags cannot be read; "
+    + "the action is held for a person");
+}
+
+type After = { state: string; by?: string };
+
+/** Whether the client may be shown the document: not while the action is
+ * held or stopped, and a flagged one only once a person released it. */
+const maySend = (a: After, flagged: boolean) =>
+  !["held", "refused", "cancelled", "failed"].includes(a.state)
+  && (!flagged || a.by === "person");
 
 /** A flagged action that was stored is held: a person decides it. */
 async function holdIfFlagged(env: MarketingToolEnv, id: string,
-  flagged: boolean): Promise<string> {
+  flagged: boolean): Promise<After> {
   const { store } = env.ports;
   const a = await store.get(env.run.client, "action", id);
-  if (!a.ok) return "stored";
-  if (!flagged || a.record.state !== "stored") return a.record.state;
+  if (!a.ok) return { state: "stored" };
+  const as = { state: a.record.state, by: a.record.allowedBy.by };
+  // a person's own release stands: it is not held again
+  if (!flagged || as.state !== "stored" || as.by === "person") return as;
   const next = { ...a.record, state: "held" as const,
     allowedBy: heldBasis(a.record.classId) };
   const w = await store.replace(env.run.client, "action", next, a.version);
-  return w.ok ? "held" : a.record.state;
+  return w.ok ? { state: "held", by: next.allowedBy.by } : as;
 }
 
 async function showIfShown(env: MarketingToolEnv, i: Input,

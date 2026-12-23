@@ -9,6 +9,12 @@
   "its own role pack (LEDGER 4on). Service ids are org/services.json."
  ],
  "packs": {
+  "_blender-bridge": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
   "_bridge": [
    "organic-social",
    "paid",
@@ -31,6 +37,69 @@
    "paid",
    "website"
   ],
+  "blender-animation": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-asset-qa": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-camera-framing": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-compositing": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-core": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-export": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-geometry-nodes": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-lighting-lookdev": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-rendering": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-simulation": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-video-editing": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
   "business-kit-designer": [
    "logo-identity"
   ],
@@ -41,7 +110,7 @@
    "website"
   ],
   "community-manager": [
-   "organic-social"
+   "paid-social"
   ],
   "compliance": "all",
   "compositor": [
@@ -54,6 +123,11 @@
   "creative-director": "all",
   "crm-email-specialist": [
    "email-and-messaging"
+  ],
+  "cro": [
+   "conversion",
+   "paid",
+   "website"
   ],
   "cro-specialist": [
    "conversion",
@@ -117,11 +191,6 @@
   ],
   "graphic-designer": "all",
   "gulf-reader": "all",
-  "higgsfield": [
-   "organic-social",
-   "paid",
-   "website"
-  ],
   "industry-playbooks": "all",
   "judge-standards": "all",
   "logo-designer": [
@@ -175,6 +244,10 @@
   ],
   "project-manager": "all",
   "quality-reviewer": "all",
+  "risk-assessment": [
+   "agency-only",
+   "website"
+  ],
   "scrapecreators": [
    "organic-social",
    "paid"
@@ -183,6 +256,9 @@
    "search-optimisation",
    "search-keywords",
    "website"
+  ],
+  "social-design": [
+   "organic-social"
   ],
   "social-listening": [
    "organic-social"
@@ -199,6 +275,11 @@
    "organic-social",
    "paid",
    "website"
+  ],
+  "status-report": [
+   "agency-only",
+   "paid",
+   "search-optimisation"
   ],
   "studio-catalogue": [
    "organic-social",
@@ -225,6 +306,9 @@
    "paid",
    "website"
   ],
+  "web-blocks": [
+   "website"
+  ],
   "web-developer": [
    "website"
   ],
@@ -235,7 +319,8 @@
    "website"
   ],
   "zernio": [
-   "organic-social"
+   "organic-social",
+   "paid-social"
   ]
  }
 }

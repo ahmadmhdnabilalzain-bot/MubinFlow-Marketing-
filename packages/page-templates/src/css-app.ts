@@ -4,9 +4,10 @@ export const CSS_APP = `
 background:var(--paper)}
 .mt-side{background:var(--ink);color:var(--paper);padding:20px;
 display:grid;align-content:start;gap:6px}
-.mt-side a{display:flex;gap:10px;align-items:center;padding:10px 12px;
+.mt-side a,.mt-side .mt-link{display:flex;gap:10px;align-items:center;
+padding:10px 12px;
 border-radius:calc(var(--r)*.6);text-decoration:none;opacity:.85}
-.mt-side a[aria-current]{background:color-mix(in srgb,var(--paper) 16%,
+.mt-side [aria-current]{background:color-mix(in srgb,var(--paper) 16%,
 transparent);opacity:1}
 .mt-main{padding:calc(24px*var(--d));display:grid;gap:var(--g);
 align-content:start;min-width:0}
@@ -89,7 +90,7 @@ border:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 .mt-phone{border:0;border-radius:0;width:100%;min-height:100vh}
 .mt-dash{grid-template-columns:1fr}
 .mt-side b{white-space:nowrap;margin-inline-end:12px}
-.mt-side a{white-space:nowrap}
+.mt-side a,.mt-side .mt-link{white-space:nowrap}
 .mt-side{display:flex;overflow-x:auto}
 .mt-kpis{grid-template-columns:1fr 1fr}
 .mt-panels{grid-template-columns:1fr}}

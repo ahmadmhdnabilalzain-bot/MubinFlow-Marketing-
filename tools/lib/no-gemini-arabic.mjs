@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const SKIP = new Set(['node_modules', '.cache', 'dist', '.git']);
 export const SECOND_SEAT = 'arabic-second';
-export const SECOND_MODEL = 'claude-opus-5-5';
+export const SECOND_MODEL = 'claude-opus-5-6';
 /** A seat of the Arabic work: named for Arabic, or for the readers. */
 const ARABIC_SEAT = /arabic|gulf-reader/i;
 const SECOND = /^arabic-second/;
@@ -54,9 +54,14 @@ const ENDPOINT = new RegExp(['generativelanguage', 'mf-gemini-relay',
   'mf-google-relay', '\\bGEMINI_V1BETA\\b', '\\bGOOGLE_BASE\\b',
   '\\bgoogleUrl\\('].join('|'));
 /** A request sent without the door: a bare fetch, or the HTTP seam. */
-const BARE = /(^|[^\w.])fetch\(|\bgatedFetch\(|\.http\(|\bgatedHttp\(/;
+const BARE = new RegExp('(^|[^\\w.])fetch\\(|\\bglobalThis\\.fetch\\('
+  + '|\\bgatedFetch\\(|\\.http\\(|\\bgatedHttp\\(');
 const DOOR_IMPORT = /from\s+['"][^'"]*gemini-door(\.m?js)?['"]/;
 const DOOR_FILE = /(^|\/)gemini-door\.(mjs|ts)$|^tools\/lib\/no-gemini/;
+
+// a comment opens after a space or punctuation, never inside a word of
+// a string such as 'image/*', '*/*' or 'skills/*.md'
+const opensComment = (before) => before === '' || /[\s({\[,;=]$/.test(before);
 
 /** The code of a source text with its comments blanked, line by line
  * (the line numbers stay). Comments and docs never count. */
@@ -68,7 +73,9 @@ export function codeLines(text) {
     for (let i = 0; i < raw.length; i++) {
       if (inBlock) {
         if (raw.startsWith('*/', i)) { inBlock = false; i++; }
-      } else if (raw.startsWith('/*', i)) { inBlock = true; i++; }
+      } else if (raw.startsWith('/*', i) && opensComment(line)) {
+        inBlock = true; i++;
+      }
       else if (raw.startsWith('//', i) && !/:$/.test(line)) break;
       else line += raw[i];
     }
@@ -153,6 +160,11 @@ export function packFileProblems(root = '.') {
   for (const d of ['skills', 'agents', 'org']) {
     for (const f of walk(path.join(root, d))) {
       if (!/\.(md|json)$/.test(f)) continue;
+      // the register of owner rules lists test names and ledger quotes
+      if (/org\/rules-register\.json$/.test(f)) continue;
+      // the ledger map names the tests that enforce each rule, and a
+      // test is called after what it checks (no-gemini-arabic)
+      if (/org\/ledger-map\//.test(f)) continue;
       const hit = packProblems(fs.readFileSync(f, 'utf8'));
       for (const h of hit) out.push(`${path.relative(root, f)}: ${h}`);
     }

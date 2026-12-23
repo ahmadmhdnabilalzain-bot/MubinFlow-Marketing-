@@ -1,9 +1,11 @@
 // The command: run a pack's scenarios through its agent and judge
 // them, or lay result files side by side. Live runs need
 // MARKETING_EVAL_LIVE=1 and an output folder outside the repository.
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { sdkSession } from "@payroll/marketing-runner";
+import { doorSession, sdkSession } from "@payroll/marketing-runner";
+import { assessedRecord } from "./assessed";
 import { readResults, table } from "./report";
 import { refuseInside, writeResult } from "./result";
 import { runEval, type EvalOptions } from "./run";
@@ -44,11 +46,20 @@ async function run(pack: string, o: Map<string, string>) {
   const out = o.get("out") ?? "";
   if (!out) throw new Error("--out <folder outside the repository>");
   refuseInside(out, ROOT);
-  const session = sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]);
+  const session = doorSession(sdkSession(
+    process.env["MARKETING_RUNNER_CLAUDE"]), { estimateUsd: 0.2 });
   const r = await runEval({ root: ROOT, pack, agentSession: session,
     judgeSession: session, ...extra(o) });
   console.log(writeResult(out, ROOT, r));
   console.log(table([r]));
+  if (o.has("assessed")) {
+    const a = assessedRecord(r);
+    if (!a.ok) { console.log(`not assessed: ${a.reason}`); return; }
+    const dir = path.join(ROOT, "lab", "assessed");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, a.record.file), a.record.text);
+    console.log(`assessed: lab/assessed/${a.record.file}`);
+  }
 }
 
 async function pair(pack: string, o: Map<string, string>) {
@@ -59,7 +70,8 @@ async function pair(pack: string, o: Map<string, string>) {
   const out = o.get("out") ?? "";
   if (!out) throw new Error("--out <folder outside the repository>");
   refuseInside(out, ROOT);
-  const s = sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]);
+  const s = doorSession(sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]),
+    { estimateUsd: 0.2 });
   const x = extra(o);
   const r = await runPairwise({ root: ROOT, pack, packSession: s,
     bareSession: s, judgeSession: s, ...x,

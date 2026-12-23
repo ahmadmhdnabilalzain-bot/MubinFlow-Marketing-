@@ -1,8 +1,9 @@
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { MarketingArt } from "../art";
-import { useMarketing } from "../context";
 import { MarketingActions, MarketingField, MarketingHeading }
   from "../primitives";
+import { MarketingSendStatus, useMarketingFormSend, type MarketingSend }
+  from "../send";
 import type { MarketingAction } from "../types";
 
 type HeroBase = { eyebrow?: string; title: string; lede?: string;
@@ -52,19 +53,13 @@ export function MarketingHeroSplit(p: MarketingHeroSplitProps) {
 
 export type MarketingHeroLeadProps = HeroBase & {
   formLabel: string; fieldLabel: string; submitLabel: string;
-  action?: string; onSubmit?: (email: string) => void };
+  action?: string; onSubmit?: MarketingSend<string> };
 
 /** Headline beside a one-field sign-up. */
 export function MarketingHeroLead(p: MarketingHeroLeadProps) {
   const hid = `${useId()}-t`;
-  const { t } = useMarketing();
-  const [sent, setSent] = useState(false);
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    if (!p.onSubmit) return;
-    e.preventDefault();
-    p.onSubmit(String(new FormData(e.currentTarget).get("email")));
-    setSent(true);
-  };
+  const { state, submit } = useMarketingFormSend(p.onSubmit, p.action,
+    (d) => String(d.get("email")));
   return (
     <section className="mf-hero mf-hero-split" aria-labelledby={hid}>
       <Copy {...p} hid={hid} />
@@ -72,9 +67,10 @@ export function MarketingHeroLead(p: MarketingHeroLeadProps) {
         action={p.action ?? "#"} method="post" onSubmit={submit}>
         <MarketingField label={p.fieldLabel} name="email" type="email"
           required autoComplete="email" icon="mail" />
-        <button className="mf-btn mf-btn-primary" type="submit">
+        <button className="mf-btn mf-btn-primary" type="submit"
+          aria-busy={state === "busy"}>
           {p.submitLabel}</button>
-        <p role="status" className="mf-hint">{sent ? t.sent : ""}</p>
+        <MarketingSendStatus state={state} />
       </form>
     </section>
   );

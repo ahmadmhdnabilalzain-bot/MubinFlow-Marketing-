@@ -4,6 +4,7 @@
 // naming both texts; such wording with no terms on record holds with
 // "terms needed". Terms carry their source and the day they were read.
 // Arabic wording is marked for the attested-usage check (LEDGER 4cx).
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import { z } from "zod";
 import { marketingPreflightDate, marketingPreflightScan }
   from "./preflight-common";
@@ -22,8 +23,8 @@ const ar = (term: string, topic: string): T =>
 export const MarketingTermsRecord = z.strictObject({
   kind: z.enum(["refund", "returns", "delivery", "warranty"]),
   /** The words of the terms, as the client states them. */
-  text: z.string().min(1).max(600),
-  source: z.string().min(1).max(200),
+  text: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
+  source: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   recordedOn: marketingPreflightDate,
   /** Refund or returns only for faulty goods. */
   faultyOnly: z.boolean().optional(),
@@ -103,7 +104,7 @@ const quote = (s: string) => `"${s}"`;
 const num = (s: string | undefined) => (s === undefined ? undefined
   : Number(s));
 
-const DAYS = "(\\d+)(?:\\s*(?:to)?\\s*(\\d+))?\\s+"
+const DAYS = "(\\d+)(?:\\s*(?:to|~)?\\s*(\\d+))?\\s+"
   + "(?:business |working )?days?";
 const D_A = new RegExp(`(?:deliver\\w*|shipp?\\w*|arriv\\w*)\\s+`
   + `(?:within|in)\\s+${DAYS}`);

@@ -1,14 +1,14 @@
 import type { MarketingCopy } from "./types";
 
 export const CLINIC_EN: MarketingCopy = {
-  brand: "Noor Dental", city: "Dubai",
+  brand: "Example Dental", city: "Dubai",
   nav: ["Care", "Team", "Prices", "Visit"],
   eyebrow: "Dental care in Dubai",
   title: "A calm visit, a clear price, a smile you keep",
   lead: "Check-ups, whitening and braces in Jumeirah, with the price "
     + "agreed before we start.",
   cta: "Book a visit", cta2: "See prices",
-  proof: "Rated 4.9 by 1,200 patients",
+  proof: "Sample: your own proof goes here",
   features: [
     { title: "Same-week slots", text: "Most patients are seen within "
       + "five working days." },
@@ -23,20 +23,22 @@ export const CLINIC_EN: MarketingCopy = {
     { title: "Open late", text: "Evening clinics until nine on "
       + "weekdays." },
   ],
-  stats: [{ value: "12 yrs", label: "in Jumeirah" },
-    { value: "1,200", label: "five-star reviews" },
-    { value: "5 days", label: "to your first slot" },
-    { value: "0", label: "surprise bills" }],
-  quotes: [
-    { text: "I walked in nervous and walked out booked for "
-      + "the whole family.", name: "Mariam A.", role: "Parent" },
-    { text: "The plan came with the price on one page. "
-      + "No pressure at all.", name: "Omar K.", role: "Engineer" },
-    { text: "Whitening done in an hour, and it still looks natural.",
-      name: "Layla S.", role: "Teacher" }],
+  stats: [{ value: "12",
+      label: "Example: years open" },
+    { value: "3",
+      label: "Example: steps to treatment" },
+    { value: "5 days",
+      label: "Example: to a first slot" },
+    { value: "AED",
+      label: "Example: prices shown in" }],
+  quotes: [{ text: "Your client's own words go here, with their permission.",
+      name: "Client name", role: "Example quote" },
+    { text: "A second client's words go here, with their permission.",
+      name: "Client name", role: "Example quote" },
+    { text: "A third client's words go here, with their permission.",
+      name: "Client name", role: "Example quote" }],
   faq: [
-    { q: "Do you accept insurance?", a: "Yes. We bill the main "
-      + "UAE insurers directly and give you a receipt." },
+    { q: "Do you accept insurance?", a: "Say here which insurers you bill." },
     { q: "How long is a first visit?", a: "About 40 minutes, with "
       + "a scan and a written plan." },
     { q: "Do you treat children?", a: "Yes, from age three, "
@@ -64,14 +66,14 @@ export const CLINIC_EN: MarketingCopy = {
 };
 
 export const CLINIC_AR: MarketingCopy = {
-  brand: "نور لطب الأسنان", city: "دبي",
+  brand: "عيادة المثال للأسنان", city: "دبي",
   nav: ["العناية", "الفريق", "الأسعار", "الزيارة"],
   eyebrow: "عناية بالأسنان في دبي",
   title: "زيارة هادئة وسعر واضح وابتسامة تدوم",
   lead: "فحوصات وتبييض وتقويم في جميرا، مع الاتفاق على السعر "
     + "قبل أن نبدأ.",
   cta: "احجز زيارة", cta2: "اطلع على الأسعار",
-  proof: "تقييم ٤٫٩ من ١٬٢٠٠ مريض",
+  proof: "مثال: ضع دليلك هنا",
   features: [
     { title: "مواعيد في الأسبوع نفسه", text: "نستقبل معظم المرضى "
       + "خلال خمسة أيام عمل." },
@@ -86,20 +88,22 @@ export const CLINIC_AR: MarketingCopy = {
     { title: "نعمل مساءً", text: "عيادات مسائية حتى التاسعة "
       + "في أيام الأسبوع." },
   ],
-  stats: [{ value: "١٢ سنة", label: "في جميرا" },
-    { value: "١٬٢٠٠", label: "تقييم بخمس نجوم" },
-    { value: "٥ أيام", label: "حتى أول موعد" },
-    { value: "٠", label: "فواتير مفاجئة" }],
-  quotes: [
-    { text: "دخلت قلقة وخرجت وقد حجزت لجميع أفراد العائلة.",
-      name: "مريم ع.", role: "أم" },
-    { text: "جاءت الخطة والسعر في ورقة واحدة، بلا أي ضغط.",
-      name: "عمر ك.", role: "مهندس" },
-    { text: "تبييض في ساعة واحدة، والنتيجة طبيعية.",
-      name: "ليلى س.", role: "معلمة" }],
+  stats: [{ value: "١٢",
+      label: "مثال: سنوات العمل" },
+    { value: "٣",
+      label: "مثال: خطوات حتى العلاج" },
+    { value: "٥ أيام",
+      label: "مثال: حتى أول موعد" },
+    { value: "د.إ",
+      label: "مثال: عملة الأسعار" }],
+  quotes: [{ text: "هنا تُكتب كلمات عميلك بإذنه.",
+      name: "اسم العميل", role: "رأي توضيحي" },
+    { text: "هنا كلمات عميل ثانٍ بإذنه.",
+      name: "اسم العميل", role: "رأي توضيحي" },
+    { text: "هنا كلمات عميل ثالث بإذنه.",
+      name: "اسم العميل", role: "رأي توضيحي" }],
   faq: [
-    { q: "هل تقبلون التأمين؟", a: "نعم، نحاسب أبرز شركات التأمين "
-      + "في الإمارات مباشرة ونعطيك إيصالاً." },
+    { q: "هل تقبلون التأمين؟", a: "اذكر هنا شركات التأمين التي تتعامل معها." },
     { q: "كم تستغرق الزيارة الأولى؟", a: "نحو أربعين دقيقة، تشمل "
       + "مسحاً رقمياً وخطة مكتوبة." },
     { q: "هل تعالجون الأطفال؟", a: "نعم، من سن ثلاث سنوات، "

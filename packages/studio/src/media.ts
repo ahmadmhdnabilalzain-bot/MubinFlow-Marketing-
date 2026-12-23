@@ -1,6 +1,7 @@
 // FFmpeg and ffprobe helpers. Both are run as programs; nothing here
 // is a dependency in the licence sense.
 import { execFile, spawn } from 'node:child_process';
+import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
@@ -21,7 +22,7 @@ export async function probe(file: string): Promise<Probe> {
   const out = await run('ffprobe', ['-v', 'error', '-select_streams', 'v:0',
     '-count_frames', '-show_entries',
     'stream=width,height,avg_frame_rate,nb_read_frames', '-of', 'json',
-    file]);
+    resolve(file)]);
   const s = JSON.parse(out).streams?.[0];
   if (!s) throw new Error(`no video stream in ${file}`);
   const [a, b] = String(s.avg_frame_rate).split('/').map(Number);
@@ -41,6 +42,8 @@ export async function grayBytes(
     const chunks: Buffer[] = [];
     p.stdout.on('data', (c: Buffer) => chunks.push(c));
     p.on('error', reject);
+    // A dead ffmpeg breaks the pipe; its exit code says why.
+    p.stdin.on('error', () => undefined);
     p.on('close', (code) => (code === 0
       ? resolve(new Uint8Array(Buffer.concat(chunks)))
       : reject(new Error(`ffmpeg failed on ${file}`))));

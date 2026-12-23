@@ -139,16 +139,32 @@ LEDGER 4a).
 - [Media management](media-management.md): read for ingest, naming, backups.
 - [Conform and interchange](conform-and-interchange.md): read for rates, relink.
 - [Export and delivery](export-and-delivery.md): read when exporting.
+- [Reframe and beat cuts](reframe-and-beat-cuts.md): read for 9:16, 4:5,
+  1:1 crops, cuts on the beat and the editor hand-off.
 - [Problem-solving](problem-solving.md): read when footage or pace is weak.
 - [Diagnosis: picture](diagnosis-picture.md): read for picture and file faults.
 - [Diagnosis: sound](diagnosis-sound.md): read for sound faults.
 - [Worked decisions](worked-decisions.md): read for models 1 to 5.
 - [More worked decisions](worked-decisions-2.md): read for models 6 to 10.
+- [Edit bench steps](edit-bench-steps.md): read to freeze, join, clean a
+  voice or key a screen on our own bench.
 - [Tool map](tool-map.md): read when the client's own editor works in a
   named application.
 - [Pro Tools and Audition](daw-control-names.md): read when the sound
   step must be written for Audition or Pro Tools.
+- [Pace review](pace-review.md): read when a cut feels slow or two cuts
+  are compared.
+- [Reviewing a delivered file](export-review.md): read before a render
+  goes to sign-off.
 - [Final check](final-check.md): read before any edit goes to sign-off.
+- [Faces and breath](performance-faces.md): read for emotion cues,
+  gaze, blink and breath in a generated person.
+- [Action and physics](performance-action.md): read for action beats,
+  weight, reflex timing and dance counts.
+- [Performance in a prompt](performance-prompts.md): read to write
+  the performance lines for Muse and Happy Wan.
+- [Performance failures](performance-failures.md): read to review a
+  generated person or movement.
 - [Sources](sources.md): read when a fact needs its source.
 - [Open tools depth](library/h9/index.md): Python audio and image
   measures, two check playbooks; read to measure by script.

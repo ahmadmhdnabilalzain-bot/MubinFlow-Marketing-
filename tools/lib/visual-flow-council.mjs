@@ -4,6 +4,7 @@
 // becomes the order's `council-record`, through the same gates as any
 // step. A refused council records nothing, so `website-concept` cannot
 // start without a real council run.
+import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,10 +15,14 @@ import {
 import { resumable } from './council-resume.mjs';
 import { amendedSuite, comingNamed } from './visual-flow-amend.mjs';
 import { isCountedGroup } from './counted-group.mjs';
+import { orderContext } from './order-context.mjs';
+import { leadersContext } from './leaders-context.mjs';
 import {
   heldUsd, jobDir, readCap, readUsage,
 } from './usage.mjs';
 import { isUncapped } from './claude-uncapped.mjs';
+import { councilAgain, keepSuperseded, withoutCouncil } from
+  './council-redo.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -33,8 +38,8 @@ const uae = (ms) => new Date(ms + 4 * 3600_000).toISOString()
  * else each section of the brief is one the concepts may carry. */
 export function statementsOf(brief) {
   const rows = Object.entries(brief ?? {});
-  return rows.slice(0, 12).map(([k, v], i) => ({ id: `S${i + 1}`,
-    text: `${k}: ${text(v)}`.slice(0, 590) }));
+  return rows.map(([k, v], i) => ({ id: `S${i + 1}`,
+    text: `${k}: ${text(v)}` }));
 }
 
 /** The brief's sections that record the current site (a rework reads
@@ -61,7 +66,7 @@ export async function scopeOf(order, opts, signed, brief, screens) {
     ...(products.length > 1 ? { family: { products,
       screenOf: Array.isArray(screens) ? {} : screens.screenOf ?? {} } }
       : {}),
-    ...(rework ? { rework: { oldCopy: old.slice(0, 800) } } : {}) };
+    ...(rework ? { rework: { oldCopy: old } } : {}) };
 }
 
 /** The lines of a current site's copy from a file: the string
@@ -71,8 +76,7 @@ export function oldCopyLines(src) {
   const lit = [...src.matchAll(/"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'/g)]
     .map((m) => m[1] ?? m[2]);
   const flat = (lit.length > 20 ? lit.join(' ') : src).replace(/\s+/g, ' ');
-  return flat.split(/(?<=[.!?])\s+/).filter((x) => x.split(' ').length >= 4)
-    .map((x) => x.slice(0, 390));
+  return flat.split(/(?<=[.!?])\s+/).filter((x) => x.split(' ').length >= 4);
 }
 
 /** Where the floor guidelines are read from: the repository, or
@@ -94,10 +98,22 @@ function comingNamesOf(lines, named) {
         + 'ask the client for the names (mistake am-13)');
     }
     const list = /coming soon\s*:\s*(.+)$/i.exec(l)?.[1];
+    // only the "(coming soon)" or "- coming soon" tail goes; a hyphen
+    // inside a name ("MubinFlow - Legal") stays
     names.push(...(list ? list.split(/,|;|\band\b/) : [l.replace(
-      /\s*[(\-].*$/, '')]).map((n) => n.trim()).filter(Boolean));
+      /\s*[(\-\u2013]*\s*coming soon.*$/i, '')]).map((n) => n.trim())
+      .filter(Boolean));
   }
   return names;
+}
+
+/** The products one hero-stock row names: "MubinFlow - A, B, C" is
+ * three products, each with the row's prefix; a single name is itself. */
+export function splitProducts(row) {
+  const parts = row.split(/,\s*/).map((p) => p.trim()).filter(Boolean);
+  const pre = /^(.+? - )/.exec(parts[0] ?? '')?.[1];
+  return parts.map((p) => (pre && !p.includes(' - ') ? `${pre}${p}` : p))
+    .map((p) => p.slice(0, 60));
 }
 
 /** The suite as the order's signed client brief records it: the hero
@@ -114,11 +130,12 @@ export function suiteRecordOf(order) {
   const stock = body.offerAndSalesProcess?.heroStock;
   if (!Array.isArray(stock) || stock.length === 0) return undefined;
   const name = (x) => String(x.product).trim().slice(0, 60);
+  const names = (x) => splitProducts(String(x.product));
   const lines = body.snapshot?.serviceLines ?? body.serviceLines ?? [];
   const named = comingNamed(order);
   const { live, next, coming } = amendedSuite({
-    live: stock.filter((x) => x.inStock === true).map(name),
-    next: stock.filter((x) => x.inStock === false).map(name),
+    live: stock.filter((x) => x.inStock === true).flatMap(names),
+    next: stock.filter((x) => x.inStock === false).flatMap(names),
     coming: comingNamesOf(lines, named) }, order);
   return live.length === 0 ? undefined : { live, next, coming,
     ...(coming.length > 0 ? { comingCount: coming.length } : {}) };
@@ -144,9 +161,11 @@ export async function councilInput(order, opts) {
   const own5 = said.length >= 5 ? said : own ? statementsFromText(brief)
     : statementsOf(signed.brief);
   return { job: opts['job-number'] ?? (own ? 'INT-council' : ''),
-    brief: brief.slice(0, 60_000),
+    brief,
+    orderContext: `${leadersContext()}${orderContext(order,
+      { rework: Boolean(scope.rework) })}`,
     ...(signed?.websiteStudy && !scope.rework ? { websiteStudy: text(
-      signed.websiteStudy).slice(0, 30_000) } : {}),
+      signed.websiteStudy) } : {}),
     statements: own5, ...scope,
     ...(suiteRecordOf(order) ? { suiteRecord: suiteRecordOf(order) } : {}),
     core: marketingReadCouncilCore(root, { sector: sector.slice(0, 2000),
@@ -174,8 +193,8 @@ export async function floorReady(order, rootDir = floorRootOf()) {
 /** For a stand-in brief (a text file): its paragraphs are statements. */
 function statementsFromText(t) {
   const ps = t.split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim())
-    .filter((p) => p.length > 20).slice(0, 12);
-  return ps.map((p, i) => ({ id: `S${i + 1}`, text: p.slice(0, 590) }));
+    .filter((p) => p.length > 20);
+  return ps.map((p, i) => ({ id: `S${i + 1}`, text: p }));
 }
 
 /** The step record of a run (the document comes after, from the
@@ -239,14 +258,17 @@ function preflight(input, members, opts, council, fail) {
  * members (the configured list, or a module path in opts.members) and
  * runCouncil (for a test). Returns the run. */
 export async function councilCommand(file, opts, deps) {
-  const order = deps.read(file);
+  let order = deps.read(file);
   const fail = (list) => {
     for (const b of list) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
   };
   if (!order.intake) return fail(['no intake on the order: the council '
     + 'reads the signed intake or the recorded stand-in brief']);
-  if (order.records.some((r) => r.artifact === 'council-record')) {
+  const again = councilAgain(order, opts);
+  const old = again ? withoutCouncil(order) : undefined;
+  if (again) order = old.order;
+  else if (order.records.some((r) => r.artifact === 'council-record')) {
     return fail(['the council has already run for this order']);
   }
   const input = await councilInput(order, opts);
@@ -290,7 +312,8 @@ export async function councilCommand(file, opts, deps) {
   if (resume) members = resume.members;
   const run = await (deps.runCouncil ?? council.marketingRunCouncil)(input,
     members, { rng: seededRng(orderHash(input)),
-      repair: opts['no-repair'] === undefined });
+      repair: opts['no-repair'] === undefined,
+      ownerJudged: ownerJudges(order) });
   if (resume) {
     console.log(`resumed ${resume.stats.hits} answers, asked ${
       resume.stats.asked}`);
@@ -311,6 +334,10 @@ export async function councilCommand(file, opts, deps) {
       + `record step (${run.seats.length} scripted members, USD 0)`);
     return run;
   }
+  if (again) {
+    keepSuperseded(path.join(path.dirname(file), 'superseded'), old.gone);
+  }
+  order.councilAmendments = (order.amendments ?? []).length;
   order.records.push(rec);
   // the code's gate (councilProblems) is the council-record's sign-off,
   // and the concept step reads the run it was made from (LEDGER 4lc)

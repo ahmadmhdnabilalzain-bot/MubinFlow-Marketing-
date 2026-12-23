@@ -1,0 +1,161 @@
+{
+  "note": [
+    "The knowledge door (LEDGER 4sk). Every model call of an agent",
+    "names a role; the door resolves it to a roster agent, loads the",
+    "agent's packs (agents/<id>/agent.md 'skills') and the rule modules",
+    "bound to it, and refuses the call if any is missing or empty.",
+    "A module with 'check' also judges the agent's output before it is",
+    "'inline' modules are put into the call whole.",
+    "Every module goes to every agent (LEDGER 4su).",
+    "uncheckedSeats: a blind judge's reasons are never client copy, so",
+    "the output checks do not read them; it still gets every rule."
+  ],
+  "version": 1,
+  "aliases": {
+    "arabic-seat": "arabic-editor",
+    "media-generation": "generation-specialist",
+    "intake": "client-onboarding",
+    "motion-notes": "film-editor",
+    "ai-visibility": "marketing-analyst",
+    "judge": "creative-director"
+  },
+  "uncheckedSeats": [
+    "judge"
+  ],
+  "modules": [
+    {
+      "id": "mistakes-of-agents",
+      "files": [
+        "org/mistakes-of-agents.json"
+      ],
+      "roles": "*",
+      "inline": "all-mistakes"
+    },
+    {
+      "id": "ui-bans",
+      "files": [
+        "docs/standards/ui-bans.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "ui-bans-2",
+      "files": [
+        "docs/standards/ui-bans-2.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "ui-bans-3",
+      "files": [
+        "docs/standards/ui-bans-3.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "logo-bans",
+      "files": [
+        "docs/standards/logo-bans.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "card-bans",
+      "files": [
+        "docs/standards/card-bans.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "seo-geo-bans",
+      "files": [
+        "docs/standards/seo-geo-bans.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "seo-geo-rubric",
+      "files": [
+        "skills/seo-specialist/checklists/seo-geo-rubric.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "ui-bans-judge",
+      "files": [
+        "docs/standards/ui-bans-judge.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "review-bar",
+      "files": [
+        "skills/creative-director/checklists/review-bar.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "ambition-copy",
+      "files": [
+        "docs/standards/ambition-copy.md"
+      ],
+      "roles": "*",
+      "check": {
+        "file": "tools/lib/ambition-gate.mjs",
+        "fn": "copyAmbitionFaults"
+      },
+      "checkRoles": [
+        "copywriter",
+        "creative-director",
+        "marketing-strategist",
+        "social-media-manager"
+      ]
+    },
+    {
+      "id": "briefing-gate",
+      "files": [
+        "tools/lib/briefing-gate.mjs"
+      ],
+      "roles": "*",
+      "check": {
+        "file": "tools/lib/briefing-gate.mjs",
+        "fn": "briefingFaults"
+      },
+      "checkRoles": [
+        "social-media-manager"
+      ]
+    },
+    {
+      "id": "seo-geo-answer-blocks",
+      "files": [
+        "docs/standards/seo-geo-answer-blocks.md"
+      ],
+      "roles": "*",
+      "inline": "whole",
+      "check": {
+        "file": "tools/lib/answer-block-gate.mjs",
+        "fn": "answerBlockFaults"
+      },
+      "checkRoles": [
+        "copywriter"
+      ]
+    }
+  ],
+  "expectedStandards": [
+    "docs/standards/ui-bans.md",
+    "docs/standards/ui-bans-2.md",
+    "docs/standards/ui-bans-3.md",
+    "docs/standards/logo-bans.md",
+    "docs/standards/seo-geo-bans.md",
+    "docs/standards/card-bans.md"
+  ]
+}

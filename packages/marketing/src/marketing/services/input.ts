@@ -10,7 +10,7 @@ import {
   MarketingFileRef, MarketingMediaKind, MarketingMediaStep,
   MarketingStandingReleaseRecordId, MarketingStepId, MarketingUsdMicros,
   marketingLooksLikeCardNumber,
-  MarketingPeriod,
+  MarketingPeriod, MarketingPlatformId, MarketingJobSizing,
 } from "@payroll/contract";
 import { z } from "zod";
 
@@ -93,10 +93,20 @@ export const MarketingPlanStateIn = z.object({ client, period });
  * job.component. */
 export const MarketingStartIn = z.object({
   client, piece: id, step: MarketingStepId, releaseId: id.optional(),
+  /** Where the piece will show (4i). When given, the right size on the
+   * job must be the one the stored ceilings of these places work out. */
+  destinations: z.array(z.object({ platform: MarketingPlatformId,
+    placement: z.string().min(1).max(80) })).min(1).optional(),
   job: z.object({ id, step: MarketingMediaStep, component: free(80),
     kind: MarketingMediaKind, provider: slug, model: modelId,
     requestSheet: MarketingFileRef,
     asked: z.record(z.string(), z.unknown()),
     rightSize: z.record(z.string(), z.unknown()),
-    estimate: MarketingUsdMicros, createdAt: when }),
+    estimate: MarketingUsdMicros, createdAt: when,
+    /** How the size was worked out by kind of output (4i). When given,
+     * the right size on the job must be the one its destinations'
+     * stated ceilings work out from the size asked. */
+    sizing: MarketingJobSizing.optional(),
+    /** The task that made the job, for the bounds on a task. */
+    task: id.optional() }),
 });

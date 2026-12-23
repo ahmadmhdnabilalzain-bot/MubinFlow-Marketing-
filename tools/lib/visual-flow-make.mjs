@@ -4,15 +4,22 @@
 // themselves, through the package runner against a product store kept
 // beside the order file, and filed on the order the way `step` files a
 // record. The client's approval is only ever a typed confirming word.
+import { onCardPath } from './card-path.mjs';
+import { reportBarFaults } from './client-memory-hooks.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
+import { receiptFaults } from './social-receipt.mjs';
+import { premake } from './pre-make.mjs';
 import { gateProblems } from './step-gates.mjs';
 import { doneProblems } from './step-loop.mjs';
 import {
   READ, READ_SIGNER, READ_WRITER, arabicKept, filedVersion, makeProblems,
 } from './make-rules.mjs';
-import { makeTodo, returnedOf, sharedOf } from './make-text.mjs';
+import {
+  CHECK_FIRST, makeTodo, returnedOf, sharedOf,
+} from './make-text.mjs';
+import { gateBrief } from './gate-rules.mjs';
 import { makeRead } from './make-read.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { signoffCommand } from './make-signoff.mjs';
@@ -20,10 +27,15 @@ import {
   MAX_RUNS, dirOf, docOf, json, logEvent, openMakeHost, outOfStep,
   refuse, rel, runStep, specOf, uae,
 } from './make-util.mjs';
-import { briefFaults, producedFaults } from './make-facts.mjs';
+import { gateFaults } from './gate-rules.mjs';
 import { makeConcept } from './make-concept-run.mjs';
 import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
+import { guidelinesOf } from './website-steps.mjs';
+import { escalation, heldWhy } from './make-escalate.mjs';
+import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
+import { signedWithSources, unmetLines } from './need-sources.mjs';
+import { documentMark, trailOf } from './approval-gate.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -52,6 +64,21 @@ function nextOf(doc, life) {
     kind: 'submit', version: e.version } : null;
 }
 
+/** A maker's task for a made document (am-40): its own words and the
+ * check-first rule, which every maker the host holds to a clean check
+ * is told. The gates themselves go in the shared material (`gated`):
+ * the task's words are cut at 2000 characters, and what is cut is the
+ * reviewers' words that the revision is for. */
+export const docTodo = (artifact) => {
+  const t = makeTodo(artifact);
+  return t.includes(CHECK_FIRST) ? t : t + CHECK_FIRST;
+};
+
+/** The shared material of a made document's step with the gates its
+ * maker meets, printed from the gate code (am-39). */
+export const gated = (shared, artifact, order) => `${shared}\n\n${
+  gateBrief(artifact, { order }, 'maker')}`;
+
 /** One run of the document's loop; the store's state after it. */
 export async function runOne(w, artifact, life, next, doc, base, deps) {
   const back = next.fix ? { openItems: [], back: { status:
@@ -63,9 +90,11 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
       ({ artifact: n, version: 1 })) : [{ artifact, version: next.version }]);
   const { fix: _fix, builtFrom: _b, extra: _x, shared: _s, ...step } = next;
   const r = await runStep(w, specOf(w, base, { ...step, artifact,
-    ...(next.shared ? { shared: next.shared } : {}),
+    shared: next.extra === undefined && next.kind !== 'sign-off'
+      ? gated(next.shared ?? base.shared, artifact, base.order)
+      : next.shared ?? base.shared,
     builtFrom: from, returned: back, extra: next.kind === 'sign-off'
-      ? undefined : next.extra ?? makeTodo(artifact) }), deps);
+      ? undefined : next.extra ?? docTodo(artifact) }), deps);
   const after = await docOf(w, artifact);
   return { role: next.agent, kind: next.kind, ...r,
     version: after?.record.envelope.version,
@@ -73,8 +102,7 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
 }
 
 const stood = (artifact, at, life, runs) => ({ runs, why: at
-  === 'changes-requested' ? `make-returned: ${life.signer} returned `
-  + `${artifact} after ${runs.length} runs; a person decides now`
+  === 'changes-requested' ? heldWhy(artifact, life.signer, runs.length)
   : `make-not-signed: ${artifact} stands at ${at} in the product store`
   + (at === 'draft' ? ' (kept as a draft, not put in review)' : '') });
 
@@ -88,19 +116,33 @@ export const currentOf = (doc, life) => doc && doc.record.envelope.version
  * store's own state decides each (a made document is not made again,
  * so a run that stopped early is carried on, and a document the signer
  * returned is revised by its maker and signed again). */
-async function makeDoc(w, artifact, life, base, deps) {
+export async function makeDoc(w, artifact, first, base, deps) {
   const runs = [];
+  const escalations = [];
+  let life = { ...first, artifact };
   let revised = false;
+  let returns = 0;
+  // the maker's `artifact_check` runs the gates applied below (am-40)
+  w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
+    order: base.order, body }));
   for (;;) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
-    if (at === 'signed-off') return { doc, runs };
+    if (at === 'signed-off') return { doc, runs, escalations };
     let next = nextOf(doc, life);
+    const up = next?.kind === 'sign-off'
+      && escalation(deps.root, life, returns);
+    if (up?.signer) {
+      life = { ...life, signer: up.signer };
+      escalations.push(up.filed);
+      returns = 0;
+      next = nextOf(doc, life);
+    }
     if (next?.kind === 'sign-off') {
       // LEDGER 4pt (am-4, am-5): the signer sees no document that is
       // out of step with the record or speaks of the agent's tools
-      const bad = [...producedFaults(w.m, base.order, doc.record.body),
-        ...briefFaults(artifact, doc.record.body)];
+      const bad = gateFaults(artifact, { m: w.m, order: base.order,
+        body: doc.record.body });
       if (bad.length > 0 && revised) return outOfStep(artifact, bad, runs);
       if (bad.length > 0) {
         revised = true;
@@ -113,6 +155,15 @@ async function makeDoc(w, artifact, life, base, deps) {
     }
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);
+    // a lifted review is one review: a return is reported, not reworked
+    if (r.loop?.ownerLift && r.status === 'changes-requested') {
+      return { runs, why: `make-lift-spent: ${next.agent} returned `
+        + `${artifact}; the owner's lift (${r.loop.ownerLift.ledger}) `
+        + 'covers one review' };
+    }
+    if (next.kind === 'sign-off' && r.status === 'changes-requested') {
+      returns += 1;
+    }
     if (!r.ok) return { runs, why: `make-run-failed: ${next.agent}: `
       + `${r.why}` };
   }
@@ -120,6 +171,9 @@ async function makeDoc(w, artifact, life, base, deps) {
 
 /** The step records of a made document: one for each run, a signer's
  * return as `changes-asked` and the last as `approved`. */
+/** A run's time; now, when it names none. */
+const timeOf = (at) => uae(at ? Date.parse(at) : Date.now());
+
 function recordsOf(order, artifact, runs, files) {
   let round = 0;
   let returns = 0;
@@ -129,27 +183,43 @@ function recordsOf(order, artifact, runs, files) {
     const back = sign && r.status !== 'signed-off';
     const rec = { artifact, role: r.role, kind: sign ? 'sign-off' : 'make',
       model: r.model ?? 'unknown', round, files, findings: 0,
-      points: [], returns, decidedBy: null, done: true,
-      started: uae(Date.parse(r.run?.startedAt ?? Date.now())),
-      finished: uae(Date.parse(r.run?.endedAt ?? Date.now())),
+      points: [], returns, decidedBy: sign ? r.role : null, done: true,
+      started: timeOf(r.run?.startedAt),
+      finished: timeOf(r.run?.endedAt),
       costUsd: r.costUsd ?? 0, orderFileVersion: order.orderVersion ?? 1,
-      ...(sign ? { verdict: back ? 'changes-asked' : 'approved' } : {}) };
+      ...(sign ? { verdict: back ? 'changes-asked' : 'approved' } : {}),
+      ...(r.loop?.ownerLift ? { ownerLift: r.loop.ownerLift } : {}) };
     if (back) returns += 1;
     return rec;
   });
+}
+
+/** The director's sign-off of a made document its review approved: the
+ * make loop's own sign-off record (LEDGER 4ld). */
+export function directorSignOff(order, made, { version, model }) {
+  const [rec] = recordsOf(order, made.artifact, [{ role: made.role,
+    kind: 'sign-off', status: 'signed-off', model }], made.files);
+  return { ...rec, round: made.round, version,
+    reviewFile: made.reviewFile, reviewFiles: made.reviewFiles };
 }
 
 /** Why the records are refused as `step` would refuse them. */
 export function recordProblems(order, recs, agents) {
   return recs.flatMap((r) => [...gateProblems(r, { agents,
     orderVersion: order.orderVersion, businessRead: order.businessRead,
-    businessVersion: order.businessRead?.version }), ...doneProblems(r)]);
+    businessVersion: order.businessRead?.version,
+    cardPicked: Boolean(order.ownerPick?.card) }), ...doneProblems(r)]);
 }
 
 /** Puts the made document and its records on the order; the client's
  * approval, where the row asks for it, leaves the artifact awaiting. */
 function filed(order, artifact, made, life, recs, docFile) {
   order.records.push(...recs);
+  const at = uae(Date.now());
+  order.approvals = [...(order.approvals ?? []), ...(made.escalations ?? [])
+    .map((e) => ({ ...e, at })), ...recs.filter((r) => r.kind === 'sign-off'
+    && r.verdict === 'approved').map((r) => trailOf(artifact, r.role, at,
+      documentMark(order, artifact)))];
   if (life.row.clientApproval === 'none') {
     order.signed.push(artifact);
     return 'signed';
@@ -160,10 +230,13 @@ function filed(order, artifact, made, life, recs, docFile) {
   return 'awaiting';
 }
 
+/** The version a run saved; the first, when a resumed make had none. */
+export const refOf = (artifact, run) => `${artifact}-v${run?.version ?? 1}`;
+
 /** Writes the history of the runs in the store's job log. */
 export async function logRuns(w, artifact, recs, runs) {
   for (const [i, r] of recs.entries()) {
-    const ref = `${artifact}-v${runs[i].version ?? 1}`;
+    const ref = refOf(artifact, runs[i]);
     await logEvent(w, { kind: 'agent', id: r.role },
       r.kind === 'make' ? 'version-saved' : 'sign-off', artifact, ref,
       `${r.role} ${r.kind === 'make' ? 'made' : r.verdict === 'approved'
@@ -190,6 +263,7 @@ export async function supersede(w, fileName, order, artifact, docFile) {
   order.records = order.records.filter((r) => r.artifact !== artifact);
   order.awaiting = (order.awaiting ?? []).filter((a) =>
     a.artifact !== artifact);
+  order.signed = (order.signed ?? []).filter((a) => a !== artifact);
   order.remakes = [...(order.remakes ?? []), { at, artifact,
     version: wait?.version ?? 1, doc: rel(`${stem}.doc.json`),
     records: rel(`${stem}.records.json`) }];
@@ -199,12 +273,28 @@ export async function supersede(w, fileName, order, artifact, docFile) {
     + rel(`${stem}.doc.json`));
 }
 
+/** The monthly report states the bar to beat (client memory). */
+export const reportBarProblems = (order, artifact, body) => artifact
+  === 'client-report' ? reportBarFaults(order, JSON.stringify(body ?? ''),
+    order.clientRecord?.reportPeriod ?? new Date().toISOString()
+      .slice(0, 7)) : [];
+
+// a page or design whose calls opened no guide is not shown (4zt)
+function unguided(w, artifact, docFile, deps) {
+  const at = deps.jobsRoot && w.usageJob
+    && jobDir(deps.jobsRoot, w.usageJob);
+  return at ? receiptFaults({ dir: at, keepIn: path.dirname(docFile),
+    artifact }) : [];
+}
+
 /** Files the made document and its records on the order (the same
  * gates `step` applies), the history, and says what is next. */
-async function file(w, fileName, order, artifact, made, life, deps) {
+export async function file(w, fileName, order, artifact, made, life, deps) {
   const docFile = path.join(dirOf(fileName), 'docs', `${artifact}.json`);
   const recs = recordsOf(order, artifact, made.runs, [rel(docFile)]);
-  const bad = recordProblems(order, recs, deps.agents);
+  const bad = [...recordProblems(order, recs, deps.agents),
+    ...reportBarProblems(order, artifact, made.doc.record.body),
+    ...unguided(w, artifact, docFile, deps)];
   if (bad.length > 0) return refuse(bad.map((b) => `make-gate: ${b}`));
   fs.mkdirSync(path.dirname(docFile), { recursive: true });
   await supersede(w, fileName, order, artifact, docFile);
@@ -234,17 +324,30 @@ function baseOf(order, opts, deps, artifact) {
 
 /** `make <order> <artifact> --job-number n [--name-ar a] [--model m]`. */
 export async function makeCommand(fileName, artifact, opts, deps) {
+  // the pre-make gate (4tp, 4tr): before the order is read or a model asked
+  const gate = premake({ kind: artifact, madeBy: 'agent-flow', inputs: [],
+    prompt: '', checklist: guidelinesOf(deps.premake).files },
+  { config: deps.premake });
+  if (gate.length) return refuse(gate.map((r) => `${r.rule}: ${r.why}`));
   const order = deps.read(fileName);
   const life = lifeOf(artifact, order, deps);
   const jobsRoot = opts['jobs-root'] ?? process.env.MF_JOBS_ROOT;
   const folder = jobsRoot && opts['job-number']
     ? jobDir(jobsRoot, opts['job-number']) : null;
+  // a card order's pictures are filled by code: no maker, no call
+  if (artifact === 'website-concept-pictures' && onCardPath(order)) {
+    return makeCardPictures(fileName);
+  }
   const council = artifact === 'website-concept'
     ? await councilOf(order, opts) : undefined;
   const bad = makeProblems(order, artifact, { row: life?.row,
     needs: life?.needs ?? [], jobNumber: opts['job-number'],
-    jobFolder: folder, opts, file: fileName, signed: council?.signed,
-    extra: council?.problems });
+    jobFolder: folder, opts, file: fileName, signed: council?.signed
+      ?? (SITE_DOCS.includes(artifact)
+        ? signedWithSources(order, life?.needs ?? [], life?.row)
+        : undefined),
+    extra: council?.problems ?? (SITE_DOCS.includes(artifact)
+      ? unmetLines(order, artifact, life?.needs ?? []) : undefined) });
   if (bad.length > 0) return refuse(bad);
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
     ar: opts['name-ar'] ?? order.names?.ar };
@@ -266,10 +369,22 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     if (artifact === 'concept-preview') {
       return await makePreview(w, fileName, order, life, { ...d, opts });
     }
+    if (SITE_DOCS.includes(artifact)) {
+      return await makeSiteDoc(w, fileName, order, { ...life, artifact },
+        base, d, { makeDoc, file, supersede });
+    }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);
     await file(w, fileName, order, artifact, made, life, d);
   } finally { await w.close(); }
+}
+
+async function makeCardPictures(file) {
+  const { fillCardPictures } = await import('./card-concept-pictures.mjs');
+  const r = await fillCardPictures(file);
+  if (!r.ok) return refuse([r.message]);
+  console.log(`MADE ${file}: website-concept-pictures from the picked `
+    + 'card, USD 0');
 }
 
 /** The dispatch of `make` and `signoff` from the flow tool. */

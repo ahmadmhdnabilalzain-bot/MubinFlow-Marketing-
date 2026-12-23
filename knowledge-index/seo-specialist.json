@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"609bf382fb",
+   "hash":"db40057991",
    "tags":[
    "read","playbooks","frameworks","page","site","indexing","links",
    "audits"
@@ -17,11 +17,20 @@
    [108,2,"Acting alone"],
    [131,2,"Router"],
    [132,3,"Playbooks"],
-   [179,3,"Frameworks"],
-   [223,3,"Templates"],
-   [229,3,"Examples"],
-   [235,3,"Checklists"],
+   [181,3,"Frameworks"],
+   [224,3,"Templates"],
+   [230,3,"Examples"],
+   [236,3,"Checklists"],
    [244,3,"Reference"]
+  ]},
+  {"file":
+   "owner-terms.md",
+   "hash":"a9d3d98064",
+   "tags":[
+   "round","client","hours","never","terms","owner","leave","payment"
+  ],"sections":[
+   [1,1,"Owner terms for a client push"],
+   [12,2,"The terms"]
   ]},
   {"file":
    "sources.md",
@@ -365,7 +374,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"e1aa46611b",
+   "hash":"ac59d297b7",
    "tags":[
    "read","search","pages","site","data","agent","console","links"
   ],"sections":[
@@ -435,6 +444,18 @@
    [28,2,"Fit to the client"],
    [36,2,"Executability"],
    [44,2,"Honesty"]
+  ]},
+  {"file":
+   "seo-geo-rubric.md",
+   "hash":"a40910e350",
+   "tags":[
+   "client","page","plan","arabic","gates","site","buyer","checks"
+  ],"sections":[
+   [1,1,"SEO and GEO blacklist: what code cannot see (LEDGER 4tc)"],
+   [18,2,"On the page: taste and strategy"],
+   [67,2,"Arabic craft"],
+   [76,2,"Off the site: draft and plan only (ruling 4)"],
+   [112,2,"How a judge records it"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -530,60 +551,60 @@
  {"dir":"frameworks","files":[
   {"file":
    "ai-overviews-ai-mode.md",
-   "hash":"1963279cb4",
+   "hash":"f533d87b1c",
    "tags":[
    "page","answers","linked","query","search","site","s46130","generated"
   ],"sections":[
    [1,1,"Framework: AIO, being in Google's own generated answers"],
    [17,2,"How Google picks sources"],
    [48,2,"What can be influenced and what cannot"],
-   [64,2,"Method (in order)"],
-   [96,2,"Measurement"],
-   [118,2,"Decisions a senior makes"],
-   [132,2,"Choosing"],
-   [143,2,"Failure modes"],
-   [152,2,"Worked mini-example: Daleel Home Care"]
+   [65,2,"Method (in order)"],
+   [97,2,"Measurement"],
+   [119,2,"Decisions a senior makes"],
+   [133,2,"Choosing"],
+   [144,2,"Failure modes"],
+   [153,2,"Worked mini-example: Daleel Home Care"]
   ]},
   {"file":
    "answer-engine-optimisation.md",
-   "hash":"3282a10b02",
+   "hash":"0a6b138cf9",
    "tags":[
    "page","answer","question","blocks","arabic","word","query","date"
   ],"sections":[
    [1,1,"Framework: AEO, being the direct answer"],
    [18,2,"What can and cannot be done"],
-   [35,2,"Question research (in order)"],
-   [57,2,"Answer formats by question type"],
-   [70,2,"The answer block"],
-   [86,2,"Structured answers"],
-   [96,2,"Voice and assistant answers"],
-   [108,2,"Arabic and English"],
-   [121,2,"Measuring"],
-   [133,2,"Decisions a senior makes"],
-   [146,2,"Choosing"],
-   [157,2,"Failure modes"],
-   [169,2,"Worked mini-example: Sahaab Skin Clinic"]
+   [37,2,"Question research (in order)"],
+   [59,2,"Answer formats by question type"],
+   [72,2,"The answer block"],
+   [88,2,"Structured answers"],
+   [98,2,"Voice and assistant answers"],
+   [110,2,"Arabic and English"],
+   [123,2,"Measuring"],
+   [135,2,"Decisions a senior makes"],
+   [148,2,"Choosing"],
+   [159,2,"Failure modes"],
+   [171,2,"Worked mini-example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "arabic-english-search-craft.md",
-   "hash":"24e87676b2",
+   "hash":"abccb36a01",
    "tags":[
    "arabic","pages","claims","search","results","briefs","word","console"
   ],"sections":[
    [1,1,"Framework: Arabic and English search craft"],
    [8,2,"Rules"],
-   [29,2,"Data route (no Arabic volume is exact)"],
-   [38,2,"Attested-usage step (every Arabic brief and page)"],
-   [53,2,"Facts re-read 2026-12-14"],
-   [68,2,"Advanced methods"],
-   [86,2,"Choosing"],
-   [99,2,"Failure modes"],
-   [107,2,"Worked mini-example: Sahaab Skin Clinic"],
-   [114,2,"Two Arabic markets, kept as separate rows"],
-   [128,2,"Regulated services: the claims list"],
-   [154,2,"Thin pair pages: merge by rule"],
-   [170,2,"The first 30 days, with the compliance wait"],
-   [193,2,"Brief to the Arabic writer: one regulated page"]
+   [30,2,"Data route (no Arabic volume is exact)"],
+   [39,2,"Attested-usage step (every Arabic brief and page)"],
+   [54,2,"Facts re-read 2026-12-14"],
+   [69,2,"Advanced methods"],
+   [88,2,"Choosing"],
+   [101,2,"Failure modes"],
+   [109,2,"Worked mini-example: Sahaab Skin Clinic"],
+   [116,2,"Two Arabic markets, kept as separate rows"],
+   [130,2,"Regulated services: the claims list"],
+   [156,2,"Thin pair pages: merge by rule"],
+   [172,2,"The first 30 days, with the compliance wait"],
+   [195,2,"Brief to the Arabic writer: one regulated page"]
   ]},
   {"file":
    "architecture-linking.md",
@@ -603,7 +624,7 @@
   ]},
   {"file":
    "b2b-software-site-seo.md",
-   "hash":"b98cfaae39",
+   "hash":"8e5c43b4ff",
    "tags":[
    "page","software","searches","arabic","demo","firm","product","client"
   ],"sections":[
@@ -613,8 +634,8 @@
    [59,2,"Comparison and alternative pages"],
    [70,2,"Structured data that is true"],
    [87,2,"AI search for a software firm"],
-   [102,2,"Measuring"],
-   [113,2,"Example (invented)"]
+   [103,2,"Measuring"],
+   [114,2,"Example (invented)"]
   ]},
   {"file":
    "clusters-eeat.md",
@@ -732,23 +753,23 @@
   ]},
   {"file":
    "geo-aeo-strategy.md",
-   "hash":"afdc7d567a",
+   "hash":"bae99d8338",
    "tags":[
    "page","prompt","answers","fact","ai-search","arabic","cited","client"
   ],"sections":[
    [1,1,"Framework: GEO strategy and method"],
    [26,2,"The position a senior takes"],
-   [41,2,"Method (in order)"],
-   [99,2,"The fact sheet and the re-run"],
-   [129,2,"Answer formats and other surfaces"],
-   [144,2,"Decisions a senior makes"],
-   [168,2,"Arabic and the UAE"],
-   [177,2,"Tools and how this agent gets the result"],
-   [190,2,"Facts re-read 2026-12-14"],
-   [205,2,"Advanced methods"],
-   [223,2,"Choosing"],
-   [236,2,"Failure modes"],
-   [246,2,"Worked mini-example: Sahaab Skin Clinic"]
+   [42,2,"Method (in order)"],
+   [100,2,"The fact sheet and the re-run"],
+   [130,2,"Answer formats and other surfaces"],
+   [145,2,"Decisions a senior makes"],
+   [171,2,"Arabic and the UAE"],
+   [180,2,"Tools and how this agent gets the result"],
+   [193,2,"Facts re-read 2026-12-14"],
+   [208,2,"Advanced methods"],
+   [226,2,"Choosing"],
+   [239,2,"Failure modes"],
+   [249,2,"Worked mini-example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "google-updates-december-2026.md",
@@ -806,21 +827,21 @@
   ]},
   {"file":
    "kpis-share-of-search.md",
-   "hash":"72e0df8997",
+   "hash":"38f327edd5",
    "tags":[
-   "share","brand","search","non-brand","clicks","leads","page","queries"
+   "share","brand","search","report","non-brand","clicks","leads","page"
   ],"sections":[
    [1,1,"Framework: KPIs and share of search"],
-   [8,2,"The SEO KPIs under the strategy's KPI tree"],
-   [36,2,"Brand versus non-brand"],
-   [43,2,"Share of search"],
-   [67,2,"Impression share floors (paid data beside organic)"],
-   [83,2,"Targets"],
-   [88,2,"Failure modes"],
-   [95,2,"Data rules read from the vendors, 2026-12-14"],
-   [114,2,"Advanced methods"],
-   [131,2,"Choosing"],
-   [144,2,"More traps"]
+   [13,2,"The SEO KPIs under the strategy's KPI tree"],
+   [41,2,"Brand versus non-brand"],
+   [48,2,"Share of search"],
+   [72,2,"Impression share floors (paid data beside organic)"],
+   [88,2,"Targets"],
+   [93,2,"Failure modes"],
+   [100,2,"Data rules read from the vendors, 2026-12-14"],
+   [119,2,"Advanced methods"],
+   [136,2,"Choosing"],
+   [149,2,"More traps"]
   ]},
   {"file":
    "link-quality-spam.md",
@@ -906,7 +927,7 @@
   ]},
   {"file":
    "programmatic-seo-guardrails.md",
-   "hash":"d1dbc17270",
+   "hash":"3105884698",
    "tags":[
    "pages","data","index","content","build","read","s111","search"
   ],"sections":[
@@ -945,22 +966,21 @@
   ]},
   {"file":
    "scope-under-a-cut.md",
-   "hash":"daa8d24959",
+   "hash":"1ffd6b788c",
    "tags":[
-   "floor","pages","hours","indexing","revenue","cent","keeps",
-   "monitoring"
+   "floor","pages","hours","indexing","revenue","price","cent","client"
   ],"sections":[
    [1,1,"Framework: scope under a cut"],
-   [9,2,"Why a floor"],
-   [17,2,"Method"],
-   [43,2,"Output"],
-   [49,2,"Worked case (fictional)"],
-   [61,2,"Sizing the floor: a worked sum"],
-   [76,2,"Settings that fix the timing"],
-   [87,2,"Advanced methods"],
-   [103,2,"Choosing"],
-   [116,2,"More traps"],
-   [122,2,"Failure modes"]
+   [14,2,"Why a floor"],
+   [22,2,"Method"],
+   [48,2,"Output"],
+   [54,2,"Worked case (fictional)"],
+   [66,2,"Sizing the floor: a worked sum"],
+   [81,2,"Settings that fix the timing"],
+   [92,2,"Advanced methods"],
+   [108,2,"Choosing"],
+   [121,2,"More traps"],
+   [127,2,"Failure modes"]
   ]},
   {"file":
    "search-console-reports.md",
@@ -1077,24 +1097,32 @@
   ]},
   {"file":
    "structured-data.md",
-   "hash":"b6ffd5dd2a",
+   "hash":"117da82732",
    "tags":[
-   "page","markup","product","results","type","lists","opening","hours"
+   "page","markup","product","lists","type","opening","results","hours"
   ],"sections":[
    [1,1,"Framework: structured data"],
    [9,2,"Rules"],
    [21,2,"Which types earn what (as of the verified date)"],
    [59,2,"Opening hours past midnight"],
    [75,2,"What no longer earns anything"],
-   [95,2,"What Google supports today"],
-   [105,2,"Choosing the markup"],
-   [122,2,"Procedure for a template"],
-   [133,2,"Failure modes"],
-   [142,2,"Worked mini-example"]
+   [94,2,"What Google supports today"],
+   [104,2,"Choosing the markup"],
+   [121,2,"Procedure for a template"],
+   [132,2,"Failure modes"],
+   [141,2,"Worked mini-example"]
+  ]},
+  {"file":
+   "the-bar-to-beat.md",
+   "hash":"49c60585d9",
+   "tags":[
+   "rivals","never","work","holds","rows","above","capability","every"
+  ],"sections":[
+   [1,1,"The bar to beat (LEDGER 4nj, 4nt, 4mw)"]
   ]},
   {"file":
    "titles-media.md",
-   "hash":"8790616cfe",
+   "hash":"3b95cb5272",
    "tags":[
    "title","page","arabic","width","video","brand","characters","google"
   ],"sections":[
@@ -1132,29 +1160,50 @@
   ]},
   {"file":
    "zero-click-ai.md",
-   "hash":"7399c954a0",
+   "hash":"1bbc43ecf6",
    "tags":[
    "page","clicks","informational","answers","impressions","searches",
    "brief","forecast"
   ],"sections":[
    [1,1,"Framework: zero-click results and AI answers"],
    [15,2,"What the evidence says"],
-   [39,2,"What changes in practice"],
-   [52,2,"Controls and risks"],
-   [60,2,"What to do for a client"],
-   [73,2,"Worked mini-example"],
-   [83,2,"Choosing the response"],
-   [98,2,"Measuring it on the client's own data, read 2026-12-14"],
-   [114,2,"Advanced methods"],
-   [131,2,"More Choosing"]
+   [40,2,"What changes in practice"],
+   [53,2,"Controls and risks"],
+   [61,2,"What to do for a client"],
+   [74,2,"Worked mini-example"],
+   [84,2,"Choosing the response"],
+   [99,2,"Measuring it on the client's own data, read 2026-12-14"],
+   [115,2,"Advanced methods"],
+   [132,2,"More Choosing"]
   ]}
  ]},
  {"dir":"library/d21","files":[
   {"file":
-   "index.md",
-   "hash":"f0d000ed60",
+   "case-study-evidence.md",
+   "hash":"5161f9995a",
    "tags":[
-   "files","methods","read","brief","depth","fits","migration","playbook"
+   "page","figure","case","claim","consent","date","results","change"
+  ],"sections":[
+   [1,1,"Playbook: case studies and the evidence rules"],
+   [11,2,"Why the rules come before the page"],
+   [18,2,"The evidence rules"],
+   [48,2,"Steps"],
+   [63,2,"Mistakes to avoid"]
+  ]},
+  {"file":
+   "case-study-template.md",
+   "hash":"555585cf71",
+   "tags":[
+   "yyyy-mm-dd","case-study","page","results","sector","change","checked",
+   "consented"
+  ],"sections":[
+   [1,1,"Case-study page template"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"477ca9828b",
+   "tags":[
+   "read","files","methods","brief","depth","fits","migration","page"
   ],"sections":[
    [1,1,"Depth additions: index (unit D21)"]
   ]},
@@ -1180,6 +1229,20 @@
    [28,2,"Advanced methods"],
    [46,2,"Choosing"],
    [62,2,"More traps"]
+  ]},
+  {"file":
+   "reviews-capture-display.md",
+   "hash":"e1437ef886",
+   "tags":[
+   "reviews","links","page","date","playbook","average","awards",
+   "capture"
+  ],"sections":[
+   [1,1,"Playbook: reviews and proof, capture and display"],
+   [10,2,"What we hold and what we cannot"],
+   [16,2,"Capture"],
+   [31,2,"Display on a site"],
+   [45,2,"Our own proof wall, when it exists"],
+   [52,2,"Mistakes to avoid"]
   ]}
  ]},
  {"dir":"library/examples","files":[
@@ -1434,7 +1497,7 @@
   ]},
   {"file":
    "rank-tracking-design.md",
-   "hash":"9869729f29",
+   "hash":"9d568ebd95",
    "tags":[
    "positions","search","terms","console","report","grids","rows",
    "sample"
@@ -1634,7 +1697,7 @@
   ]},
   {"file":
    "python-for-seo.md",
-   "hash":"1d2a540106",
+   "hash":"281c986f27",
    "tags":[
    "rows","query","python","traps","exports","console","date","join"
   ],"sections":[
@@ -1863,9 +1926,9 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"a37f9bff13",
+   "hash":"9faf109d19",
    "tags":[
-   "pages","first","client","days","done","links","change","hours"
+   "pages","first","days","done","links","change","client","hours"
   ],"sections":[
    [1,1,"Playbook: first 90 days on a new client"],
    [14,2,"Days 1 to 14: access, baseline, safety"],
@@ -1878,7 +1941,7 @@
    [120,2,"Decision points"],
    [130,2,"Failure modes"],
    [139,2,"Effort"],
-   [144,2,"Hour-budget plans by spend tier"],
+   [144,2,"Hour-budget plans by size of order"],
    [172,2,"Triage: from 140 issues to 5"]
   ]},
   {"file":
@@ -2021,7 +2084,7 @@
   ]},
   {"file":
    "local-seo.md",
-   "hash":"1344a835b7",
+   "hash":"1620c89451",
    "tags":[
    "review","profile","address","name","local","pages","business",
    "location"
@@ -2103,23 +2166,22 @@
   ]},
   {"file":
    "monitoring-report.md",
-   "hash":"052f97016c",
+   "hash":"03e951b1d7",
    "tags":[
-   "report","weekly","clicks","monthly","pages","alerts","brief",
-   "changed"
+   "report","clicks","week","pages","alerts","brief","changed","check"
   ],"sections":[
    [1,1,"Playbook: monitoring and the ranking report"],
    [10,2,"Setup (once)"],
    [24,2,"Weekly (30 minutes)"],
-   [32,2,"Monthly report (steps)"],
+   [32,2,"Report (steps)"],
    [57,2,"Decision points"],
    [69,2,"Tone for the client"],
    [75,2,"Failure modes"],
    [81,2,"Effort"],
-   [87,2,"Settings read 2026-12-14"],
-   [101,2,"Advanced methods"],
-   [117,2,"More Choosing"],
-   [124,2,"Choosing the cadence"]
+   [88,2,"Settings read 2026-12-14"],
+   [102,2,"Advanced methods"],
+   [118,2,"More Choosing"],
+   [125,2,"Choosing the cadence"]
   ]},
   {"file":
    "multilingual-seo.md",
@@ -2181,7 +2243,7 @@
   ]},
   {"file":
    "read-site-audit.md",
-   "hash":"a481429fc7",
+   "hash":"5ccaea09a0",
    "tags":[
    "pages","read","finds","audit","search","template","click","console"
   ],"sections":[
@@ -2199,7 +2261,7 @@
   ]},
   {"file":
    "revenue-attribution-forecast.md",
-   "hash":"19e9d74494",
+   "hash":"89b4ac6f84",
    "tags":[
    "leads","revenue","month","clicks","events","organic","report",
    "search"
@@ -2408,9 +2470,9 @@
   ]},
   {"file":
    "ranking-report.md",
-   "hash":"8a5e14c8d3",
+   "hash":"6124567278",
    "tags":[
-   "client","reads","date","last","monthly","report","change","changes"
+   "client","reads","date","last","report","change","changes","lines"
   ],"sections":[
    [1,1,"Template: ranking-report"]
   ]},

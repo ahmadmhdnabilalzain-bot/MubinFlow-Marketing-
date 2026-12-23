@@ -28,9 +28,9 @@ keep the quote's validity and lapse date. Fewer than three readable:
 no line, and the quotation waits.
 
 ## Rules
-- At cost and outside the total: the price is the owner's fixed price plus these
-  at cost, shown separately in the proposal.
-- By default a package uses the agency's own services (Higgsfield,
+- At cost and outside the total: these lines are shown apart from
+  the sheet total, at cost.
+- By default a package uses the agency's own services (fal,
   ElevenLabs and the like), so it has no licence line. Add one only
   when the client asks for something that needs a licence. Done when
   the sheet says "none" or names the request that needs it.
@@ -44,24 +44,24 @@ no line, and the quotation waits.
 
 ## Worked
 A client asks for a licensed song in a film: Account Manager gets the
-licence quote, AED 1,800; the sheet lists it at AED 1,800 apart. The
-Seedance and voice lines are unchanged.
+licence quote (invented figure, USD 490); the sheet lists it at that
+figure apart. The film and voice lines are unchanged.
 A filming permit (invented figure): the authority's page, read today,
-lists AED 1,000; the line is AED 1,000 apart, issuer and date named.
-Printing 50 flyers (invented): three dated quotes, AED 900, 1,100 and
-1,000; the line is AED 1,100 apart, the higher end, nothing added.
+lists USD 270; the line is USD 270 apart, issuer and date named.
+Printing 50 flyers (invented): three dated quotes, USD 245, 300 and
+272; the line is USD 300 apart, the higher end, nothing added.
 
 ## Wrong lines to correct
 - "Talent at cost", "crew at cost", "voice-over at cost": rewrite as a
   field-work line with its three sources (worked: a 2-day crew quote
-  of AED 38,000 plus sources of 41,000 and 36,500 gives 41,000, the
-  higher end, not 38,000).
+  of USD 10,300 plus sources of 11,200 and 9,900 gives 11,200, the
+  higher end, not 10,300).
 - A permit or music licence the client asked for stays at the
   issuer's figure; a fine is never a line. Printing is not "at the
   printer's quote": it takes three dated sources.
 
 ## When the standard move is wrong
-Ad spend in the package fee (a managed-spend retainer): refused. The
+Ad spend in the package fee (a managed-spend package): refused. The
 client pays the platform direct (4gr); the fee holds none of it.
 
 Guidance for marketers, not legal advice; check the primary source and note the

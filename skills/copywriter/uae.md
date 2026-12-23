@@ -11,9 +11,10 @@ the copywriter's craft and points to the home for the rest.
 
 ## Language
 
-1. Write both languages as separate pieces; Arabic is read by Emiratis,
-   other Arabs and many expatriates, English by everyone else. Pick the
-   register per [Arabic craft](frameworks/arabic-craft.md).
+1. Write each language of the order as a separate piece (a website keeps
+   its own rule). Arabic is read by Emiratis, other Arabs and many
+   expatriates, English by everyone else. Pick the register per
+   [Arabic craft](frameworks/arabic-craft.md).
 2. Arabic is required in some consumer-facing material (invoices,
    e-commerce product information); the rule and its limits are in
    `consumer-protection.md` of the compliance pack. For a client
@@ -93,7 +94,7 @@ pack; this file does not carry its own. Consequences for copy:
 1. Check every theme and sector against that list before you draft.
 2. No religious texts or sacred phrases as decoration or sales hooks.
 3. No jokes about religion, nationality, tribe or sect; test humour through the
-   attested-usage check.
+   Arabic gate (4me).
 4. No images or wording that disrespect modesty norms; keep skincare
    and fitness tone factual.
 5. Label every ad. The agency's rule [judgment]: put "Ad" or "إعلان"

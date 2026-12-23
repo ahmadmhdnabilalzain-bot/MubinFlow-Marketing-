@@ -1,0 +1,42 @@
+site-booking live run, 20 December 2026, recorded calendar door
+free slots on Mon 21 Dec: 16
+
+== 1. Mariam books 09:00 (English)
+ok bk-1 2026-12-21T09:00:00+04:00 confirmed
+[en/ltr] Your booking is confirmed
+Hello Mariam,
+
+Your booking is confirmed for Monday 21 December 2026, 09:00 - 09:30 UAE time (UTC+4)
+
+Need a different time?
+Change: https://clinic.example/booking/tok1/change
+Cancel: https://clinic.example/booking/tok1/cancel
+
+== 2. Khalid books 10:30 (Arabic)
+ok bk-2 2026-12-21T10:30:00+04:00 confirmed
+[ar/rtl] تم تأكيد حجزك
+مرحباً خالد،
+
+تم تأكيد حجزك يوم الاثنين 21 ديسمبر 2026، 10:30 - 11:00 بتوقيت الإمارات (UTC+4)
+
+هل تحتاج إلى موعد آخر؟
+تغيير الموعد: https://clinic.example/booking/tok2/change
+إلغاء الموعد: https://clinic.example/booking/tok2/cancel
+
+== 3. Sara books 14:00 (English)
+ok bk-3 2026-12-21T14:00:00+04:00 confirmed
+[en/ltr] Your booking is confirmed
+Hello Sara,
+
+Your booking is confirmed for Monday 21 December 2026, 14:00 - 14:30 UAE time (UTC+4)
+
+Need a different time?
+Change: https://clinic.example/booking/tok3/change
+Cancel: https://clinic.example/booking/tok3/cancel
+
+== 4. Omar asks for 09:00 again: the clash
+refused: clash
+
+free slots now: 13 (was 16)
+calendar writes: bk-1, bk-2, bk-3
+events on the calendar: 3

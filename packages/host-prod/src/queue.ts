@@ -11,7 +11,8 @@ import { queuedFinishJobs } from "./finish-jobs";
 import {
   marketingFinishAct, marketingFlagger, marketingScriptedClassifier,
   type FinishPayload,
-  marketingToolHost, marketingRefuse, marketingOk,
+  marketingSendPass, marketingToolHost, marketingMeter, marketingRefuse,
+  marketingOk,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
 import {
@@ -25,8 +26,9 @@ import {
 } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
-import { DEFAULT_KINDS, type HostConfig } from "./config";
+import { DEFAULT_KINDS, lendMax, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
+import { loggedAll } from "./error-log";
 import { withJobCap } from "./job-usage";
 import type { KindBounds } from "./health";
 import type { PartBook } from "./parts";
@@ -41,8 +43,11 @@ export function kindTable(c: HostConfig) {
   const bounds: KindBounds = Object.fromEntries(kinds.map((k) =>
     [k.kind, { personFacing: k.priority >= PRIORITY.person,
       boundMs: k.priority >= PRIORITY.person ? 10 * MIN : 6 * HOUR }]));
+  const lend = c.queue.lendClient ?? lendMax(c.queue.slots);
   const settings: QueueSettings = { ...QUEUE_DEFAULTS,
-    leaseMs: c.queue.leaseMs, kinds: Object.fromEntries(kinds.map((k) =>
+    leaseMs: c.queue.leaseMs,
+    ...(lend > 0 ? { lendClient: lend } : {}),
+    kinds: Object.fromEntries(kinds.map((k) =>
       [k.kind, k.perClient])) };
   return { kinds, bounds, settings };
 }
@@ -62,6 +67,11 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   time?: unknown;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
   callback?: (body: string, sig: string) => Promise<{ ok: boolean }>;
+  startOrder?: (client: string, order: string) =>
+  Promise<{ ok: boolean; message?: string }>;
+  /** The profile study step of a content order (see `Work.study`). */
+  study?: (client: string, order: string) =>
+  Promise<{ ok: boolean; message?: string }>;
   /** The real parts the tools reach: brand kit, senders, finishing,
    * the speed test. */
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
@@ -84,18 +94,22 @@ function door(d: QueueDeps, prio: Record<string, number>) {
   };
 }
 
+const flaggerOf = (d: QueueDeps) => marketingFlagger({ ...d.ports,
+  classifier: marketingScriptedClassifier(() => undefined) });
+
 /** The tool host an agent run works through. */
 function toolsOf(d: QueueDeps) {
   const clock = d.ports.clock;
-  const flagger = marketingFlagger({ ...d.ports,
-    classifier: marketingScriptedClassifier(() => undefined) });
+  const flagger = flaggerOf(d);
   const pricing = async () => {
     const day = await clock.localDate();
     const r = day.ok ? await d.ports.rates.rateOn(day.date) : null;
     return r?.ok ? { rate: r.rate } : null;
   };
+  // every render is an attempt the meter counts and sizes (4k, 4i)
+  const meter = marketingMeter(d.ports, d.settings);
   const host = marketingToolHost(d.ports, flagger, { ...d.tools,
-    pricing });
+    pricing, meter });
   // The pictures a tool makes reach the model as images (`site_look`,
   // `site_check`, `web_capture`, `media_render`, `media_make`).
   return withPictures(host, d.ports.files, d.picturesDir
@@ -162,12 +176,17 @@ export function buildQueue(d: QueueDeps) {
   const inner = toolsOf(finish ? { ...d, tools: { ...d.tools,
     finish: finish.host } } : d), tools = tracked(inner);
   const iso = () => new Date(d.now()).toISOString();
-  const handlers: Record<string, Handler> = kindHandlers({ ports: d.ports,
+  const handlers: Record<string, Handler> = loggedAll(kindHandlers({
+    sends: marketingSendPass({ ports: d.ports, flagger: flaggerOf(d),
+      messages: d.tools?.parts?.messages }),
+    ports: d.ports,
     cap: d.cap, now: iso, agent: agentOf(d, inner), alerts: d.alerts,
     figures: { store: d.ports.store, read: (c, i) =>
       d.ports.connector.read(c, i), now: async () => iso() },
     ...(finish ? { finish: finish.act } : {}),
-    ...(d.callback ? { callback: d.callback } : {}) });
+    ...(d.callback ? { callback: d.callback } : {}),
+    ...(d.startOrder ? { startOrder: d.startOrder } : {}),
+    ...(d.study ? { study: d.study } : {}) }), iso);
   const model = d.config.vendors.model;
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
     runner: queuedRunner(d.db, push, d.now, { tools: RUN,

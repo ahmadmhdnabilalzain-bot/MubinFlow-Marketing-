@@ -5,7 +5,7 @@
 - Author: `client-onboarding`
 - Status: released
 - Built from: the intake record and the set-up, with the client's
-  answers; `proposal` v1, as the clinic came by one
+  answers; `proposal-draft` v1, as the clinic came by one
 - Sign-off: `account-manager`, 2026-12-07
 - Client approval: Faisal, operations manager, 2026-12-08, email
   thread "Brief v1: facts"
@@ -67,7 +67,7 @@ trusts.
 ## 5. Budget
 - Media budget per month: AED 25,000.
 - VAT basis: Not known: Faisal confirms by 2026-12-09.
-- Agency fee per month: AED 12,000, per the proposal.
+- Agency fee per period: AED 12,000, per the proposal.
 - Who pays the platforms: client card, on the client's accounts.
 - Results the media buys at the ceiling: 25,000 / 260 = 96 booked
   consultations a month.

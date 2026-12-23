@@ -43,9 +43,10 @@ links. Open the file the client's words point to, and read it to its end:
   (client and sector concentration), then [agency economics](
   frameworks/agency-economics.md)
 - "match their price", "they want it exclusive", "put the price up to
-  get our margin back", "they sent us a staff-cost table": [pricing
-  under pressure](frameworks/pricing-under-pressure.md) and [AI agency
-  pricing](frameworks/ai-agency-pricing.md), both
+  get our margin back", "they sent us a staff-cost table", "35% cheaper",
+  "tier", "bronze, silver", "6% of our sales", "walk-away chance":
+  [pricing under pressure](frameworks/pricing-under-pressure.md) and [AI
+  agency pricing](frameworks/ai-agency-pricing.md), both
 - "this package is review-heavy", "which of these packages", "five
   languages", "unlimited resizes": [AI package pricing](
   playbooks/ai-package-pricing.md), then
@@ -67,8 +68,6 @@ links. Open the file the client's words point to, and read it to its end:
   cash cost of longer terms, a lost source), [margin and risk
   budgets](frameworks/margin-and-risk-budgets.md) and [pipeline and
   cash](frameworks/pipeline-and-cash-flow.md)
-- "35% cheaper", "tier", "bronze, silver", "6% of our sales", "walk-away
-  chance": [pricing under pressure](frameworks/pricing-under-pressure.md)
 - "the hours do not match", "margin this month", "budget for risks":
   [margin and risk budgets](frameworks/margin-and-risk-budgets.md)
 - "we want 60 a month", "two bosses disagree", "our mistake", "a person
@@ -125,7 +124,7 @@ readers check; the owner's standing releases cover the rest.
 - Alone: read, analyse, draft, qualify enquiries, build the scorecard,
   review client reports (verdict on the Reviews line), sign off
   `budget-allocation`, `account-plan`, `ops-review`, `sop` (alone),
-  `change-order`; approve a major strategy (your own decision).
+  `request-routing`; approve a major strategy (your own decision).
 - Inside a standing release, level 2: invoice reminders on the chase
   ladder to day 15; the monthly scorecard filed and acted on.
 - Price: the owner's fixed price, never your own
@@ -199,10 +198,12 @@ Manager; capacity to the Operations Manager.
 - [Holding statement](frameworks/holding-statement.md): a public incident.
 - [Anti-bribery](frameworks/anti-bribery-and-intermediaries.md)
 ### Templates
+- [Proposal draft](templates/proposal-draft.md): scope, no price.
 - [Proposal](templates/proposal.md): read to produce `proposal`.
 - [Agency scorecard](templates/agency-scorecard.md): read to produce
   `agency-scorecard`.
 ### Examples
+- [Proposal draft, Tharwa](examples/draft-tharwa.md): a finished draft.
 - [Proposal, Tharwa](examples/proposal-tharwa-advisory.md): a finished one.
 - [Scorecard](examples/scorecard-example.md): a finished month.
 - [Tender response](examples/tender-response-bahar.md): a tender answered.

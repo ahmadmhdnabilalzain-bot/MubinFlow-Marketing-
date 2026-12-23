@@ -34,10 +34,8 @@ const no = (code: "refused" | "failed", message: string): FinishAnswer =>
 
 async function local(files: MarketingFiles, client: string, ref: string,
   to: string): Promise<string | null> {
-  const f = await files.read(client, ref);
-  if (!f.ok) return f.message;
-  fs.writeFileSync(to, f.bytes);
-  return null;
+  const f = await files.readToFile(client, ref, to);
+  return f.ok ? null : f.message;
 }
 
 type One = z.infer<typeof Sheet>["pictures"][number];
@@ -100,9 +98,8 @@ q: FinishRequest): Promise<FinishAnswer> {
         : ` (slide ${x.slide + 1})`}: ${x.why}`).join("; "));
     const stored: NonNullable<FinishOutput["pictures"]> = [];
     for (const f of r.files) {
-      const put = await o.files.put(q.client, { purpose: "media",
-        extension: f.file.split(".").pop()!,
-        bytes: new Uint8Array(fs.readFileSync(f.file)) });
+      const put = await o.files.putFile(q.client, { purpose: "media",
+        extension: f.file.split(".").pop()!, path: f.file });
       if (!put.ok) return no("failed", "a file could not be stored");
       stored.push({ profile: f.profile, slide: f.slide, ref: put.ref,
         ratio: f.ratio, width: f.width, height: f.height, from: f.from,

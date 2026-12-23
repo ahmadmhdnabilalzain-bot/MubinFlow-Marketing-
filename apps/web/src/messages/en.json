@@ -1,12 +1,14 @@
 {
   "shell": {
     "brand": "MubinFlow - Marketing",
+    "brandShort": "MubinFlow",
     "language": "Change language",
     "signOut": "Sign out",
-    "brandLine": "Your marketing team, working while you run the business.",
-    "point1": "Posts, reels and ads made for your business and your city",
-    "point2": "You approve every piece before it goes out",
-    "point3": "Plain figures, in English and Arabic"
+    "brandLine": "Everything your business needs to be found and chosen.",
+    "point1": "Your website, brand and marketing, built as one",
+    "point2": "Every step shown to you in plain words",
+    "point3": "In English and Arabic, made for the UAE",
+    "account": "Account"
   },
   "signIn": {
     "title": "Sign in",
@@ -23,7 +25,8 @@
       "bad-email": "Please write an e-mail address.",
       "unknown-person": "That address is not on an account.",
       "code-failed": "The code could not be sent. Please try again.",
-      "bad-code": "That code is not right or has run out. Ask for a new one."
+      "bad-code": "That code is not right or has run out. Ask for a new one.",
+      "too-many": "Too many tries. Please wait a few minutes and try again."
     },
     "notConnected": "Sign-in is not yet connected. Please come back soon.",
     "emailTitle": "Sign in by e-mail",
@@ -43,26 +46,43 @@
   },
   "refusal": {
     "not-signed-in": "Please sign in again.",
-    "not-this-client": "This client is not yours to open.",
-    "wrong-role": "Your role does not allow this.",
-    "not-permitted": "This is not for you to open.",
+    "not-this-client": "That account is not yours to open.",
+    "wrong-role": "Your account cannot do this.",
+    "not-permitted": "That is not open to you.",
     "not-found": "We could not find that.",
-    "other": "This was refused.",
-    "hash-changed": "This changed after you saw it. Please look again.",
+    "too-long": "Too long to keep. Please shorten it and send it again.",
+    "too-many": "No more files fit this chat. Send the rest to support.",
+    "other": "That did not go through. Try again, or ask us for help.",
+    "final-check": "Our final checks are running. Please approve shortly.",
+    "hash-changed": "This changed since you looked. Please look again.",
     "action-closed": "This is already closed.",
-    "not-asked": "This is not asked of you.",
-    "wrong-person": "This is for another person.",
-    "bad-input": "Something is missing or not in the right form.",
-    "card-number-refused": "A card number cannot be entered here.",
-    "newer-version": "A newer version exists. Please look again.",
-    "document-not-ready": "This document is not ready yet.",
+    "not-asked": "We are not waiting on you for this.",
+    "wrong-person": "This is for someone else on your team.",
+    "bad-days": "Write the number of days: a whole number, at least 1.",
+    "bad-input": "Something is missing or not right. Please check it.",
+    "invalid-input": "Something is missing or not right. Please check it.",
+    "card-number-refused": "We saw a card number; it was not kept. Remove it.",
+    "newer-version": "There is a newer version. Please have another look.",
+    "document-not-ready": "This is not ready yet. We will tell you when it is.",
     "withdrawn": "This was withdrawn.",
     "expired": "This has expired.",
-    "not-in-force": "This is not in force.",
-    "store-failed": "It could not be kept. Please try again.",
-    "audit-failed": "It could not be recorded. Please try again.",
-    "facts-missing": "Something this needs is not there yet.",
-    "rule-refused": "A rule of the service does not allow this."
+    "not-in-force": "This is not active.",
+    "store-failed": "We could not save that. Please try again.",
+    "audit-failed": "We could not save that. Please try again.",
+    "facts-missing": "We need a little more from you first.",
+    "rule-refused": "We cannot do that as asked. Ask us and we will help.",
+    "agent-refused": "We could not take that in. Please say it again, briefly.",
+    "no-chat": "The chat is not open right now. Please try again shortly.",
+    "no-clock": "We cannot do that now. Please try again shortly.",
+    "not-ready": "This is not ready yet.",
+    "upload-refused": "We could not take that file. Please try another.",
+    "not-confirmed": "Please confirm first.",
+    "unpaid": "This order is not paid yet.",
+    "closed": "This is closed.",
+    "exists": "This is already there.",
+    "revision-used": "Your two revision rounds are used. Ask us for a new set.",
+    "approve-again": "This page was old. Check your site, then approve.",
+    "internal-error": "Something went wrong on our side. Please try again soon."
   },
   "operator": {
     "clients": "Clients",
@@ -150,22 +170,10 @@
       "firstShot": "First shot",
       "changes": "Changes"
     },
-    "job": {
-      "title": "Live check",
-      "domain": "Domain",
-      "pointsAt": "Address the domain points at",
-      "build": "Build folder",
-      "version": "Version of the build",
-      "run": "Check the live site",
-      "result": {
-        "passed": "Passed and filed.",
-        "failed": "Did not pass; filed."
-      }
-    },
-    "changeOrders": {
-      "title": "Change orders",
+    "requestRoutings": {
+      "title": "New orders",
       "lead": "Each waits for your price, then the client's payment.",
-      "none": "No change order is waiting.",
+      "none": "No new order is waiting.",
       "state": {
         "awaiting-quote": "Waiting for your price",
         "quoted": "Quoted: waiting for the client's payment"
@@ -179,7 +187,78 @@
     "tiers": "Tiers",
     "name": "Name",
     "notes": "Notes",
-    "sources": "Sources"
+    "sources": "Sources",
+    "access": "Access",
+    "action": "Action",
+    "advisedAgainst": "Advised Against",
+    "ask": "Ask",
+    "assumed": "Assumed",
+    "baseline": "Baseline",
+    "basis": "Basis",
+    "because": "Because",
+    "boostingForPeriod": "Boosting For Period",
+    "by": "By",
+    "claimsWeWillNotMake": "Claims We Will Not Make",
+    "connection": "Connection",
+    "contentForPeriod": "Content For Period",
+    "d30": "D30",
+    "d60": "D60",
+    "d90": "D90",
+    "diagnosis": "Diagnosis",
+    "digest": "Digest",
+    "discipline": "Discipline",
+    "dossierFindings": "Dossier Findings",
+    "fromFirstDay": "From First Day",
+    "high": "High",
+    "holds": "Holds",
+    "id": "Id",
+    "kind": "Kind",
+    "leavesOut": "Leaves Out",
+    "lengthSeconds": "Length Seconds",
+    "low": "Low",
+    "measure": "Measure",
+    "measuredBy": "Measured By",
+    "measures": "Measures",
+    "needsFromClient": "Needs From Client",
+    "noBasisYet": "No Basis Yet",
+    "noReading": "No Reading",
+    "notApplicable": "Not Applicable",
+    "notDoing": "Not Doing",
+    "openQuestions": "Open Questions",
+    "otherWork": "Other Work",
+    "owner": "Owner",
+    "paidPart": "Paid Part",
+    "perWeek": "Per Week",
+    "plan": "Plan",
+    "platform": "Platform",
+    "point": "Point",
+    "presents": "Presents",
+    "priceEach": "Price Each",
+    "priceForPeriod": "Price For Period",
+    "productToday": "Product Today",
+    "programme": "Programme",
+    "readBy": "Read By",
+    "reading": "Reading",
+    "reason": "Reason",
+    "service": "Service",
+    "services": "Services",
+    "spanDays": "Span Days",
+    "sumBuys": "Sum Buys",
+    "targets": "Targets",
+    "thing": "Thing",
+    "threeThings": "Three Things",
+    "tier": "Tier",
+    "unit": "Unit",
+    "unpaidPart": "Unpaid Part",
+    "unspent": "Unspent",
+    "value": "Value",
+    "version": "Version",
+    "waitsForAccess": "Waits For Access",
+    "what": "What",
+    "whatWeSaw": "What We Saw",
+    "why": "Why",
+    "window": "Window",
+    "workId": "Work Id"
   },
   "me": {
     "kept": "Kept.",
@@ -188,7 +267,11 @@
       "home": "Home",
       "waiting": "Waiting",
       "figures": "Figures",
-      "setup": "Set-up"
+      "setup": "Set-up",
+      "orders": "Orders",
+      "chat": "Chat",
+      "messages": "Messages",
+      "account": "Account"
     },
     "home": {
       "title": "Your work",
@@ -196,7 +279,10 @@
       "waiting": "What waits for me",
       "setup": "Set-up steps done",
       "figures": "My figures",
+      "adsFigures": "Ads figures",
       "questions": "Questions for me",
+      "planFree": "My plan",
+      "ordersFree": "My orders",
       "plan": "My plan and prices",
       "orders": "Orders and invoices",
       "hello": "Welcome, {name}",
@@ -249,6 +335,13 @@
       "fileKept": "{n} kept",
       "notes": "Anything else we should know",
       "notesHint": "Your words are read as information, never as orders.",
+      "film": {
+        "title": "Films, sound and pictures to work from",
+        "choose": "Choose a film, sound or picture to send",
+        "hint": "Up to 2 GB each. It goes straight to storage.",
+        "sending": "Sending {name}: {pct}%",
+        "done": "{name} is kept ({size})."
+      },
       "fileTypes": "Text, Markdown and CSV are read now; others are kept out.",
       "foundLead": "Found on your site: is each yours? Untick or correct.",
       "foundOnSite": "Found on your site",
@@ -260,7 +353,9 @@
         "x": "X",
         "linkedin": "LinkedIn",
         "snapchat": "Snapchat",
-        "google-business-profile": "Google Business Profile"
+        "google-business-profile": "Google Business Profile",
+        "threads": "Threads",
+        "google-ads": "Google Ads"
       },
       "addressHint": "https://… the account's address",
       "address": "Address of the {p} account",
@@ -296,9 +391,10 @@
       "silenceTitle": "When does silence count as approval?",
       "silenceHours": "After {n, plural, one {# hour} other {# hours}}",
       "silenceNever": "Never: I approve each piece",
-      "silenceNote": "24 hours if you change nothing.",
+      "silenceNote": "48 hours if you change nothing.",
       "connected": "Connected",
-      "linkedBadge": "linked"
+      "linkedBadge": "linked",
+      "soon": "Coming soon"
     },
     "waiting": {
       "title": "What waits for me",
@@ -311,6 +407,11 @@
       "read": "Read it",
       "open": "Open the preview",
       "otherTitle": "An approval waits for you",
+      "sendEmail": "An email to your customers",
+      "sendWhatsapp": "A WhatsApp message to your customers",
+      "sendPeople": "Named to receive it: {n}",
+      "sendFailed": "This was not sent: {why}",
+      "sendNo": "Do not send",
       "nothingLead": "Anything that needs your word shows here first."
     },
     "ask": {
@@ -368,6 +469,32 @@
         "public": "Published",
         "failed": "Did not go out",
         "removed": "Taken down"
+      }
+    },
+    "adsFigures": {
+      "title": "Your ads figures",
+      "lead": "Spend against your limit, and results, for each platform.",
+      "none": "No month of ads has been reported yet",
+      "noneLead": "Your figures show here once the first month is complete.",
+      "month": "{from} to {to}",
+      "total": "Spent AED {spent} of the AED {limit} you approved.",
+      "platformCol": "Platform",
+      "spendCol": "Spent",
+      "resultsCol": "Results",
+      "of": "of AED {limit}",
+      "noLimit": "no limit recorded",
+      "before": "Before we started: {n}",
+      "noBefore": "No earlier figures: none shown",
+      "paused": "Paused at its limit",
+      "source": "The figures each platform reports. Read only.",
+      "platform": {
+        "meta": "Facebook and Instagram",
+        "tiktok": "TikTok",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "linkedin": "LinkedIn",
+        "x": "X",
+        "pinterest": "Pinterest"
       }
     },
     "figures": {
@@ -447,6 +574,20 @@
         "shares": "Shares",
         "saves": "Saves"
       },
+      "compare": {
+        "title": "This period against the one before",
+        "lead": "Each figure beside the period before, per 30 days.",
+        "none": "No figures to compare yet.",
+        "before": "against {before} before",
+        "rose": "Up {change} ({pct}%)",
+        "fell": "Down {change} ({pct}%)",
+        "level": "About level",
+        "not-compared": "Not compared",
+        "tooFew": "Not compared: {now} and {before} days read; {min} needed."
+      },
+      "pacing": {
+        "title": "Behind the previous period: what we added"
+      },
       "lowLine": "Low line of the path",
       "highLine": "High line of the path",
       "noBaseline": "No first reading yet, so no path is drawn.",
@@ -519,6 +660,17 @@
       "stepsLead": "A target, not a promise. You started at {start} a month.",
       "stepsPath": "Path: day 30 {a}–{b}, day 60 {c}–{d}, day 90 {e}–{f}."
     },
+    "adsRead": {
+      "link": "Link your TikTok ads account",
+      "line": "So we can read the ad spend and results of your account.",
+      "title": "Link your TikTok ads account",
+      "what": "We read your ad spend and results. You sign in on TikTok.",
+      "never": "This link only reads. It makes and changes no ads.",
+      "number": "Your TikTok advertiser account number",
+      "digits": "Give the number only, digits with no spaces.",
+      "use": "Use this number",
+      "failed": "The sign-in did not finish. Check the number and try again."
+    },
     "connect": {
       "back": "Platforms",
       "title": "Connect {p}",
@@ -527,17 +679,62 @@
       "posts": "We publish the posts you have approved.",
       "never": "We never post anything you have not approved.",
       "consent": "You sign in on {p} and say yes there. End it any time.",
+      "adsConsent": "You sign in on {p}. We never ask for your password.",
+      "adsWhat": "We ask for the right to do only these things:",
+      "adsRightAds": "Run the ads you approve.",
+      "adsRightReads": "Read the comments on your ads.",
+      "adsRightMessages": "Read and answer messages about them.",
+      "adsEnd": "End it any time.",
       "agree": "I agree: go to {p}",
       "needAddress": "First give this account's address in the step, and save.",
+      "needName": "That address names no account. Save your page's address.",
       "notAvailable": "This connection is not on yet. We will say when it is.",
       "linked": "Connected",
       "lapses": "Needs renewing by {on}",
-      "disconnect": "Disconnect"
+      "disconnect": "Disconnect",
+      "adsRightFigures": "Read what was spent and what it brought.",
+      "ended": "Your {p} connection has ended. Connect it again.",
+      "chooseAccount": "Account and words of the ad"
+    },
+    "adsPreview": {
+      "title": "Your ads plan",
+      "lead": "This is your own ad budget, paid to the platforms.",
+      "leadNote": "Nothing is spent until you approve it.",
+      "budget": "Budget: AED {total} in all, from {start}.",
+      "line": "{p}: up to AED {daily} a day for {days} days (AED {total}).",
+      "adsHeading": "Your ads",
+      "approve": "Approve this ad",
+      "approved": "Approved",
+      "note": "What should change?",
+      "change": "Ask for a change",
+      "left": "Changes left for this ad: {n}.",
+      "none": "This ad has had its two changes. We will make a new one.",
+      "moneyHeading": "Your budget",
+      "approveMoney": "Approve AED {total}",
+      "moneyDone": "You approved this budget. Thank you.",
+      "moneyWait": "You can approve the budget once every ad is ready.",
+      "name": {
+        "meta": "Facebook and Instagram",
+        "tiktok": "TikTok",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "linkedin": "LinkedIn",
+        "x": "X",
+        "pinterest": "Pinterest"
+      },
+      "tooLong": "That is too long. Please shorten it and send it again.",
+      "failed": "We could not record that. Please try again.",
+      "said": {
+        "ad": "We have your approval of this ad. It shows here once saved.",
+        "change": "We have your note. A new version will show here.",
+        "money": "Your budget approval is received. It shows here once saved."
+      },
+      "refused": "Your account cannot do this. The account owner answers."
     },
     "chat": {
       "title": "Your website: let us talk it through",
       "lead": "A few questions, one at a time.",
-      "begin": "Your website order is ready. Start the chat when you like.",
+      "begin": "Your {name} order is ready. Start the chat when you like.",
       "start": "Start the chat",
       "noOrder": "Pick the website service at checkout; the chat opens here.",
       "say": "Your answer",
@@ -547,10 +744,11 @@
       "agent": "Onboarding agent",
       "you": "You",
       "attach": "Attach photos or files",
-      "confirm": "Yes, this is right: confirm",
-      "confirmWord": "Type Confirmed to confirm the list above",
-      "handOver": "Send to the design team",
-      "done": "Thank you. Your answers are with the design team.",
+      "approve": "Approve the list above",
+      "confirm": "Send",
+      "confirmWord": "Or type yes, or say what to change",
+      "handOver": "Send my answers",
+      "done": "Thank you. Your answers are in, and work has started.",
       "noOrderTitle": "Your website chat opens here"
     },
     "questions": {
@@ -573,8 +771,6 @@
     },
     "money": {
       "each": "{n} at {price} each",
-      "net": "Before VAT",
-      "vat": "VAT",
       "credit": "Study fee already paid",
       "total": "Total",
       "seoNote": "SEO: Ranking in",
@@ -621,6 +817,8 @@
       }
     },
     "orders": {
+      "titleFree": "Your orders",
+      "leadFree": "Your own orders and what each one covers.",
       "title": "Orders and invoices",
       "lead": "Your own orders, what is paid, and the invoice for each.",
       "orders": "Orders",
@@ -652,13 +850,13 @@
       "box": "What to change",
       "boxHint": "What part should we change?",
       "sendMinor": "Send the change",
-      "minorUsed": "The small change is used. More needs a change order.",
+      "minorUsed": "The small change is used. More needs a new order.",
       "full": "Ask for a full rework",
       "fullLeft": "{n} left of {of} pieces in this package",
       "fullBox": "What is the new idea?",
       "fullHint": "Say the new idea, or what new footage you want.",
       "sendFull": "Ask for a full rework",
-      "fullUsed": "No full rework is left here. More needs a change order."
+      "fullUsed": "No full rework is left here. More needs a new order."
     },
     "job": {
       "saved": "Saved.",
@@ -737,7 +935,7 @@
         "agent": "Account manager"
       },
       "change": {
-        "title": "Change order {n}",
+        "title": "New order {n}",
         "awaiting-quote": "Waiting for the price of this change.",
         "quoted": "The price is AED {price}. Pay it and your change starts.",
         "paid": "Paid. Start your change below.",
@@ -746,6 +944,63 @@
         "pay": "Pay for this change",
         "start": "I have paid: start my change"
       }
+    },
+    "jobProgress": {
+      "title": "Where your site is",
+      "done": "done",
+      "stage": {
+        "paid": "Paid",
+        "designing": "Designing",
+        "building": "Building",
+        "checking": "Checking",
+        "ready": "Ready for you",
+        "live": "Live"
+      },
+      "note": {
+        "paid": "Your order is paid. Thank you.",
+        "designing": "We are planning the pages, words and pictures.",
+        "building": "We are building your site now.",
+        "checking": "We are testing your site on phones and computers.",
+        "ready": "Your site is ready. Look at it, then ask for changes.",
+        "live": "Your site is live."
+      },
+      "staging": {
+        "title": "Your site on a private link",
+        "lead": "Only you can open this copy. It is not your live site.",
+        "open": "Open your site in a new tab",
+        "phone": "Phone",
+        "desktop": "Computer",
+        "english": "English",
+        "arabic": "Arabic",
+        "frame": "Preview of your site",
+        "note": "You may be asked for the review login. Or open the link."
+      },
+      "quality": {
+        "title": "Quality check",
+        "lead": "What we tested before showing you your site.",
+        "check": {
+          "devices": "Looks right on phones, tablets and computers",
+          "arabic": "Arabic and English pages read in the right direction",
+          "forms": "Forms send and reach us",
+          "speed": "Pages load quickly",
+          "links": "Links, phone and WhatsApp buttons work",
+          "mail": "Email records are set up",
+          "access": "Works with a keyboard, zoom and screen readers"
+        }
+      },
+      "count": "{done} of {total} steps done",
+      "leftMinutes": "About {n} minutes left",
+      "leftHours": "About {h} hours {m} minutes left",
+      "slower": "Taking a little longer than usual. We are on it.",
+      "doing": {
+        "paid": "Waiting for your payment",
+        "designing": "Designing your pages, words and pictures",
+        "building": "Building your site",
+        "checking": "Testing your site on phones and computers",
+        "ready": "Your site is ready",
+        "live": "Your site is live"
+      },
+      "yourTurn": "It is your turn. We carry on the moment you reply."
     },
     "help": {
       "open": "Need help?",
@@ -757,6 +1012,10 @@
       "sent": "Thank you. We have your message and a person will answer.",
       "assisted": "You can also ask us to connect it: see hosting.",
       "failed": "We could not send that. Please try again."
+    },
+    "agent": {
+      "sent": "Thank you. The help agent will answer you here.",
+      "stopped": "Stopped: the help agent is checking. Login kept 24 hours."
     },
     "assisted": {
       "title": "Three ways to connect your domain",
@@ -783,6 +1042,265 @@
       "promise2": "We lock it away for 24 hours at most.",
       "promise3": "We delete it as soon as your site is checked live.",
       "promise4": "We only open the pages for your domain."
+    },
+    "account": {
+      "title": "Your account",
+      "lead": "Your places, language and sign-out.",
+      "places": "More places",
+      "signOut": "Sign out",
+      "language": "Language",
+      "who": "Signed in as {name}"
+    },
+    "thread": {
+      "title": "Messages",
+      "lead": "Everything we send you and everything you say, in one place.",
+      "newCount": "{n, plural, one {# new} other {# new}}",
+      "allRead": "You are up to date.",
+      "emptyTitle": "No messages yet",
+      "empty": "Your chat, delivery and reminders appear here.",
+      "kind": {
+        "intake": "Order chat",
+        "adjust": "Changes to your website",
+        "delivery": "Delivery",
+        "reminder": "Reminder",
+        "siteLive": "Your website",
+        "siteWaiting": "Your website"
+      },
+      "from": {
+        "agent": "Agent",
+        "you": "You",
+        "system": "MubinFlow"
+      },
+      "job": "Order {job}",
+      "new": "New",
+      "download": "Download your website",
+      "downloadMeta": "{name}, {size}",
+      "say": "Your message",
+      "send": "Send",
+      "sendIntake": "Reply in the chat",
+      "sendAdjust": "Ask for a change to {job}",
+      "noReply": "Nothing takes a reply now. We write when you are needed.",
+      "thread": "Your messages"
+    },
+    "messages": {
+      "title": "Your messages",
+      "empty": "No messages yet.",
+      "open": "Read it",
+      "back": "All messages",
+      "previewTitle": "Your change set",
+      "intro": "What we found on {site}, most important first.",
+      "preparing": "We are still preparing it. We will message you soon.",
+      "approvedByClient": "You approved it.",
+      "approvedBySilence": "Approved after {hours} hours of silence.",
+      "silence": "No reply in {hours} hours: we approve it.",
+      "approve": "Approve the change set",
+      "comment": "Your comment",
+      "commentHint": "What should we change?",
+      "send": "Send for revision",
+      "commentsOpen": "Send comments (two revision rounds)",
+      "revisionUsed": "Your two revision rounds are used.",
+      "where": "Seen at",
+      "none": "Nothing found here.",
+      "level": {
+        "high": "High impact",
+        "medium": "Medium impact",
+        "low": "Low impact"
+      },
+      "section": {
+        "technical": "Technical",
+        "onpage": "On the page",
+        "local": "Local search",
+        "geo": "Answers from smart assistants"
+      },
+      "kinds": {
+        "preview": "Ready to read",
+        "reminder": "Reminder",
+        "stage": "Update"
+      },
+      "state": {
+        "preparing": "Preparing",
+        "waiting": "Waiting for you",
+        "approved": "Approved"
+      }
+    },
+    "launch": {
+      "access": {
+        "title": "Access to your Cloudflare account",
+        "lead": {
+          "1": "Your website goes into your own Cloudflare account.",
+          "2": "To put it there and update it, we need one access",
+          "3": "key with four permissions and nothing more."
+        },
+        "guideTitle": "How to make the access key",
+        "guide": {
+          "signIn": "Sign in to your own account at dash.cloudflare.com.",
+          "accountId": {
+            "1": "Open Workers & Pages once. Your Account ID",
+            "2": "is there, under Account Details. Copy it."
+          },
+          "tokens": {
+            "1": "Open My Profile, then API Tokens. Choose",
+            "2": "Create Token, then Create Custom Token."
+          },
+          "permissions": "Add these four permissions, exactly as written:",
+          "resources": {
+            "1": "Under Account Resources,",
+            "2": "include your own account only."
+          },
+          "copy": {
+            "1": "Create the token and copy it. Cloudflare",
+            "2": "shows it only once. Paste it below."
+          }
+        },
+        "endDate": {
+          "1": "If you set an end date on the token, we",
+          "2": "cannot update your website after that date."
+        },
+        "accountId": "Account ID",
+        "accountIdHint": "32 letters and numbers.",
+        "token": "Access token",
+        "tokenHint": "Paste it here only. It is not shown again.",
+        "safe": {
+          "1": "We keep the token encrypted, and this page never shows",
+          "2": "it. Never send it by chat or email. Before we accept",
+          "3": "it, we check that it opens each of the four parts."
+        },
+        "send": "Check and save access",
+        "held": "Access is held",
+        "givenOn": "Given on {date}.",
+        "replace": "Replace the access",
+        "remove": "Remove access",
+        "removeWarn": {
+          "1": "Your website stays online, but we cannot update it or go back",
+          "2": "to an earlier version until you give access again. Also delete",
+          "3": "the token in Cloudflare, under My Profile, API Tokens."
+        },
+        "removeConfirm": "Yes, remove access",
+        "removedOn": "Access removed on {date}.",
+        "ownerOnly": "Only the account owner can give or remove this access.",
+        "outcome": {
+          "saved": "Access checked and saved.",
+          "removed": "Access removed. We no longer hold the token.",
+          "account-id": {
+            "1": "That is not an Account ID. It is 32 letters and",
+            "2": "numbers, under Account Details in Workers & Pages."
+          },
+          "token-missing": "Paste the access token, with no spaces.",
+          "token-rejected": {
+            "1": "Cloudflare did not accept the token. It may have expired,",
+            "2": "or only part of it was copied. Nothing was changed."
+          },
+          "scope-too-narrow": {
+            "1": "The token is missing a permission. Add {rights} with",
+            "2": "Edit, then paste the token again. Nothing was changed."
+          },
+          "nothing-opens": {
+            "1": "The token opens none of the four parts of this account.",
+            "2": "Check the Account ID, that the token includes your",
+            "3": "account, and the four permissions. Nothing was changed."
+          },
+          "not-found": {
+            "1": "Cloudflare does not know that Account ID for this",
+            "2": "token. Check both and try again. Nothing was changed."
+          },
+          "rate-limited": {
+            "1": "Cloudflare asked us to wait. Try again",
+            "2": "a little later. Nothing was changed."
+          },
+          "host-error": {
+            "1": "Cloudflare had a problem just now.",
+            "2": "Try again. Nothing was changed."
+          },
+          "not-held": "No access is held.",
+          "other": {
+            "1": "We could not do that, and nothing was",
+            "2": "changed. Try again, or ask us for help."
+          }
+        }
+      },
+      "domain": {
+        "title": "Your domain",
+        "beforeApproval": {
+          "1": "After you approve your website, we set it up in your",
+          "2": "account. The steps for your domain then appear here."
+        },
+        "needAccess": {
+          "1": "Give access above first. We cannot",
+          "2": "set up your website without it."
+        },
+        "preparing": {
+          "1": "Your approval is in. The steps for your domain appear",
+          "2": "here once your website is set up in your account."
+        },
+        "state": {
+          "waiting": "Waiting for your record",
+          "seen": "Record seen",
+          "live": "Website live"
+        },
+        "done": "done",
+        "current": "now",
+        "next": {
+          "waiting": {
+            "1": "Make the changes below where you manage your domain. We",
+            "2": "check again by ourselves, so there is nothing to press. A",
+            "3": "change at a domain provider can take a while to be seen."
+          },
+          "seen": {
+            "1": "We can see your record. The website is not",
+            "2": "live yet: we call it live only after we have",
+            "3": "put it on your address and read it there."
+          },
+          "live": "Your website is live at your own address."
+        },
+        "signIn": {
+          "1": "Sign in to your {registrar} account yourself,",
+          "2": "open your domain and then its DNS settings."
+        },
+        "writeDown": "Write down what is there now before you change anything.",
+        "record": "Add or change this record:",
+        "type": "Type",
+        "name": "Name",
+        "value": "Value",
+        "nameHint": "Some providers want only www in the Name box.",
+        "forward": "Forward {bare} to the address below.",
+        "forwardTo": "Forward to",
+        "apexDns": {
+          "1": "{host} without www needs its DNS at Cloudflare.",
+          "2": "Add the domain to your Cloudflare account."
+        },
+        "apexCopy": {
+          "1": "Before you change name servers, copy every record you",
+          "2": "have now to Cloudflare, the mail records above all."
+        },
+        "apexRecord": "Then add this record at Cloudflare:",
+        "mail": {
+          "1": "Leave the mail records (MX, SPF, DKIM, DMARC) as they",
+          "2": "are, and do not turn on Email Routing: it replaces them."
+        },
+        "never": {
+          "1": "Do not change the owner, contacts or transfer settings.",
+          "2": "Never send us your registrar password or code."
+        },
+        "used": "The record used",
+        "checked": "Last checked: {time}",
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Select and copy"
+      }
+    },
+    "googleAds": {
+      "back": "Google Ads",
+      "title": "Your Google search ad",
+      "which": "Which account should the ads run from?",
+      "page": "The page people go to",
+      "keywords": "Searches to show for, one on each line",
+      "headlines": "3 headlines or more, one a line, 30 letters at most",
+      "descriptions": "2 descriptions or more, one a line, 90 letters at most",
+      "wholeUae": "My ads may show anywhere in the UAE.",
+      "save": "Save",
+      "saved": "Saved.",
+      "error": "Not saved. Check the page address and each line's length.",
+      "none": "Connect Google Ads first."
     }
   },
   "services": {
@@ -791,6 +1309,11 @@
     "profile": "Company Profile & Business Kit"
   },
   "signup": {
+    "change": {
+      "title": "You have an unpaid order",
+      "own": "Change its dates",
+      "more": "Keep it, and add another"
+    },
     "brand": "MubinFlow - Marketing",
     "email": {
       "title": "Start with your e-mail",
@@ -822,8 +1345,6 @@
       "paid": "Paid. Your work has opened.",
       "invoices": "Invoices",
       "total": "Total (AED)",
-      "vat": "VAT {rate}%",
-      "net": "Net (AED)",
       "held": "Work that spends is on hold until this package is paid.",
       "start": "The day your plan starts",
       "days": "How many days it runs",
@@ -831,7 +1352,7 @@
         "lean": "Lean",
         "standard": "Standard",
         "ambitious": "Ambitious",
-        "change": "Change order"
+        "change": "New order"
       },
       "line": {
         "content": "Content",
@@ -845,7 +1366,8 @@
           "email-and-messaging": "Email and messaging: coming soon",
           "conversion": "Conversion: coming soon",
           "logo-identity": "Logo and identity: coming soon"
-        }
+        },
+        "pick": "Which service is this order for?"
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
       "study": {
@@ -903,14 +1425,12 @@
       "title": "New clients' orders",
       "lead": "Orders from sign-up, newest period first.",
       "none": "No orders yet.",
-      "markPaid": "Mark paid",
       "state": {
         "awaiting-payment": "Awaiting payment",
         "payment-failed": "Payment failed",
         "paid": "Paid"
       },
       "taxNote": "Passed on at cost: tax treatment to be confirmed.",
-      "by": "Marked paid by the operator",
       "studyFee": "Study fee: {fee} before the study starts.",
       "studyFeeNone": "No study fee: the study starts at sign-up.",
       "margin": {
@@ -944,9 +1464,13 @@
       "wrong-code": "That code is not right.",
       "expired": "The code has expired. Ask for a new one.",
       "too-many-tries": "Too many tries. Ask for a new code.",
+      "too-many": "Too many tries. Please wait a few minutes.",
       "unknown-proof": "No such proof.",
+      "bad-period": "Give the day the plan starts and how many days it runs.",
+      "past-start": "The plan cannot start before today.",
       "bad-tier": "That tier cannot be ordered.",
       "already-paid": "This package is paid.",
+      "order-replaced": "Dates changed: old page closed. Pay this order.",
       "other": "Something did not work. Please try again.",
       "mobile-required": "Please give your mobile number.",
       "bad-mobile": "Please give a UAE mobile number, such as 050 123 4567.",
@@ -958,9 +1482,9 @@
       "record_1": "The chat is kept as the record of what you selected.",
       "record_2": "It cannot be changed after you pay.",
       "record_3": "We check our delivery against it.",
-      "revision_1": "The price includes one minor revision.",
+      "revision_1": "The price includes two revision rounds.",
       "revision_2": "Your feedback must be clear: name the points to change.",
-      "change_1": "Anything more is a paid change order.",
+      "change_1": "Anything more is a paid new order.",
       "change_2": "You pay for it before the work starts.",
       "money_1": "Payments are not refunded.",
       "money_2": "We give no credits.",
@@ -1115,13 +1639,6 @@
     "off": "This cannot be done right now. Please try again later."
   },
   "titles": {
-    "operator": "Clients",
-    "operatorOrders": "Orders",
-    "operatorCosts": "Costs",
-    "operatorStanding": "Standing",
-    "operatorStandingClient": "Client figures",
-    "operatorHealth": "Health",
-    "operatorHealthClient": "Health of a client",
     "invoicesClient": "Invoices",
     "signUp": "Sign up",
     "unsubscribeId": "Unsubscribe",
@@ -1130,16 +1647,20 @@
     "checkoutHostedSession": "Payment page",
     "clientOrders": "Orders and invoices",
     "clientJob": "Your website job",
-    "operatorJob": "Live check of a site",
     "clientPlan": "Your plan",
     "clientConnectId": "Connect",
+    "clientAdsAccount": "TikTok ads account",
+    "adsPreview": "Your ads plan",
     "clientFigures": "My figures",
+    "clientAdsFigures": "Your ads figures",
     "clientWaiting": "What waits for me",
     "clientChat": "Chat about your website",
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
-    "operatorFirstShot": "First shot",
-    "operatorChanges": "Orders for change"
+    "clientStudy": "Your page study",
+    "clientAccount": "Your account",
+    "support": "Support",
+    "clientMessages": "Your messages"
   },
   "firstShot": {
     "title": "First shot",
@@ -1181,6 +1702,352 @@
       "title": "We could not find that page",
       "lead": "The link may be old. Your work is one tap away.",
       "home": "Back to my work"
+    }
+  },
+  "payFirst": {
+    "title": "Payment opens the design work",
+    "why": "You pay the full amount once, after you confirm the brief.",
+    "opens": "No concept is made for you before it is paid.",
+    "ready": "Your brief is confirmed. Pay in full to open the work.",
+    "action": "Pay the full amount",
+    "waits": "Nothing after payment starts until it is paid.",
+    "brief-not-confirmed": "Confirm your brief first. Then we ask for payment.",
+    "payments-off": "Payment is not open yet. Your order waits here.",
+    "no-price": "The price is not set yet. Your order waits here."
+  },
+  "appConcepts": {
+    "title": "Choose your direction",
+    "lead": "Five ideas for your website, each drawn as a full page.",
+    "concept": "Idea {n}",
+    "likeLabel": "What do you like about it? (optional)",
+    "likeHint": "The colours, the feeling, the layout...",
+    "pick": "Pick this one",
+    "rounds": "Two rounds of changes are included after you choose.",
+    "picked": "Your pick",
+    "yourWords": "You said",
+    "next": "We are building your website from this idea.",
+    "noneTitle": "Your ideas are not ready yet",
+    "none": "We are still drawing your ideas. They appear here soon.",
+    "errAlready": "You already picked an idea for this order.",
+    "errOther": "That pick was not saved. Choose one idea and try again.",
+    "more": "None of these: show me five new ones",
+    "moreTitle": "None of these feel right?",
+    "moreNote": "We draw one more set of five. It is not a change round.",
+    "moreWhy": "What was missing? (optional)",
+    "askedTitle": "Five new ideas are on the way",
+    "asked": "We are drawing them now. They appear here when ready.",
+    "errUnpaid": "Your ideas start once the order is paid.",
+    "errAsked": "You already asked for a new set on this order.",
+    "locked": "Your concept is locked. Changes stay within it.",
+    "errLocked": "Your concept is locked. Changes stay within it.",
+    "errChat": "The chat is not available just now. Please try again soon."
+  },
+  "appBrief": {
+    "title": "Your brief",
+    "lead": "This is what we understood. Check it, then approve.",
+    "make": "What we will make",
+    "pages": "Pages",
+    "languages": "Languages",
+    "vision": "Your vision",
+    "drafting": "Still being written",
+    "ready": "Ready for you to approve",
+    "approved": "Approved",
+    "approve": "Approve",
+    "change": "Change something",
+    "toChat": "Go to the chat",
+    "noneTitle": "No brief yet",
+    "none": "Start the chat and we will write your brief together.",
+    "err": "That could not be approved now. Open the chat and try again."
+  },
+  "app": {
+    "skip": "Skip to the content",
+    "home": {
+      "needsTitle": "Something waits for you",
+      "needsLead": "Your work moves on as soon as you have looked at it.",
+      "needsAction": "See what waits",
+      "clearTitle": "You are all caught up",
+      "clearLead": "Nothing needs you now. We will tell you when it does.",
+      "places": "Jump to",
+      "orderTitle": "Where your order is",
+      "noOrderTitle": "Your first order starts here",
+      "noOrderLead": "Choose a plan and work begins. You approve every piece.",
+      "heroLead": "Here is your work at a glance."
+    },
+    "orders": {
+      "period": "Period",
+      "included": "Included",
+      "listLabel": "Your orders",
+      "invoiceLabel": "Your invoices",
+      "stage": {
+        "received": "Received",
+        "in-progress": "In progress",
+        "delivered": "Delivered",
+        "closed": "Closed"
+      },
+      "openJob": "See progress",
+      "closedNew": "Closed: no reply for 30 days. Please place a new order."
+    },
+    "account": {
+      "profile": "Your profile",
+      "role": {
+        "client-owner": "Owner",
+        "client-member": "Member"
+      },
+      "settings": "Settings",
+      "languageHint": "English and Arabic are always one tap away."
+    },
+    "job": {
+      "back": "Back to your orders",
+      "roundsNone": "You have not asked for a change yet.",
+      "approveLead": "Approve only once you have seen your site and like it.",
+      "hostingLead": "Only tailors your guide. We never sell domains or host.",
+      "changesLead": "Write what should change, in your own words.",
+      "adjustLead": "Talk to your account manager about the build.",
+      "saving": "Working…",
+      "sections": "Your site, step by step",
+      "kind": {
+        "website": "Your website"
+      },
+      "roundsIncluded": "Two change rounds included. Fixing a fact is free.",
+      "round": "Round {n} of {total}",
+      "roundsLeft": "Rounds left: {left} of {total}",
+      "motionTitle": "Movement on your site",
+      "motionLead": "Choose how your site moves. Static is ready first.",
+      "motionStatic": "Static",
+      "motion3d": "3D",
+      "motionAnimated": "Animated",
+      "motionSave": "Save my choice",
+      "motionNotOffered": "Only static is offered for now.",
+      "motionOwnerOnly": "Only the account owner chooses the motion. Ask them.",
+      "motionChosen": "You chose: {motion}.",
+      "roundsUsedUp": "Both rounds are used.",
+      "hostingTag": "Guidance only",
+      "guideInZip": "Your step-by-step guide is in your site's zip: {name}.",
+      "previewTrouble": "Preview blank? Open it in a new tab.",
+      "heroKicker": "Your site now",
+      "previewTitle": "Your site, as visitors will see it",
+      "approveAgain": "Your site changed. Please check and approve again."
+    },
+    "auth": {
+      "step": "Step {n} of {total}",
+      "otherEmail": "Use a different e-mail address",
+      "private": "Private space: only you and your account manager see it.",
+      "signUpLead": "New here? Make your account in three short steps.",
+      "haveAccount": "Already have an account?",
+      "needAccount": "New here?",
+      "goSignUp": "Make an account",
+      "goSignIn": "Sign in",
+      "choose": "Choose a person"
+    }
+  },
+  "appServiceChat": {
+    "soonTitle": "Not open to order yet",
+    "soon": "{name} is not open to order yet. We will tell you when it is.",
+    "nav": "Your services"
+  },
+  "appConceptChat": {
+    "title": "Talk to us about the ideas",
+    "lead": "Not sure yet? Tell us what you feel and we shape one idea.",
+    "agent": "Account manager",
+    "you": "You",
+    "pending": "We said back one change. Say yes if it is right.",
+    "say": "Your message",
+    "send": "Send"
+  },
+  "support": {
+    "title": "Support",
+    "lead": "Common questions, and a form for a complaint or related matter.",
+    "back": "Back",
+    "faqTitle": "Common questions",
+    "startOther": "Start another service:",
+    "formTitle": "Write to us",
+    "formLead": "Tell us what happened. We reply by email.",
+    "topic": "What is it about?",
+    "topicPick": "Choose one",
+    "topics": {
+      "complaint": "A complaint",
+      "payment": "Payment",
+      "delivery": "Delivery",
+      "account": "My account",
+      "other": "Something else"
+    },
+    "order": "Which order? (optional)",
+    "orderNone": "Not about one order",
+    "email": "Your email",
+    "emailHint": "We reply to this address.",
+    "emailSaved": "This is the email you signed in with.",
+    "message": "Your message",
+    "messageHint": "Say what happened and what you would like us to do.",
+    "send": "Send",
+    "sentTitle": "We have your message",
+    "sentBody": "We will reply by email. No need to send it again.",
+    "error": {
+      "bad-input": "Choose a topic and write your message, then try again.",
+      "bad-email": "Give an email address we can reply to.",
+      "too-many": "Too many messages just now. Please try again soon.",
+      "other": "We could not send that. Please try again."
+    },
+    "faq": {
+      "pay": {
+        "q": "When do I pay?",
+        "a1": "You pay first: once, in full, in advance.",
+        "a2": "It comes after we have all we need from you,",
+        "a3": "and before we make any concept. We use Stripe only."
+      },
+      "concepts": {
+        "q": "What do I get to choose from?",
+        "a1": "Five concepts that truly differ in idea, story,",
+        "a2": "structure and look, not only in colour or font.",
+        "a3": "They arrive within minutes of your payment.",
+        "a4": "If none fits, we make one more set of five."
+      },
+      "third": {
+        "q": "What if I like none of the second set?",
+        "a1": "There is no third set. Instead, we work with you",
+        "a2": "in the chat to adjust one of the concepts."
+      },
+      "locked": {
+        "q": "Can I change the concept after I pick it?",
+        "a1": "No. Your pick is final the moment you make it, because",
+        "a2": "work on that concept starts at once. You still have your",
+        "a3": "rounds of changes to refine it."
+      },
+      "rounds": {
+        "q": "How many rounds of changes do I get?",
+        "a1": "Two rounds of changes, to refine the work",
+        "a2": "in the direction you picked."
+      },
+      "facts": {
+        "q": "Can I correct my own details?",
+        "a1": "Yes, at any time. A new phone number, address,",
+        "a2": "staff name, price or opening hours is updated",
+        "a3": "on request, and never counts as a round."
+      },
+      "inside": {
+        "q": "Can I add pages or another language?",
+        "a1": "Yes. New pages and extra languages are in your order.",
+        "a2": "A logo, social posts or any other service",
+        "a3": "has its own chat. You can start it from the links below."
+      },
+      "languages": {
+        "q": "Will my website be in Arabic too?",
+        "a1": "Yes. Every website comes in English and Arabic.",
+        "a2": "A third language counts as an extra language."
+      },
+      "delivery": {
+        "q": "Where will my website live?",
+        "a1": "We deliver a zip file with plain instructions",
+        "a2": "and set-up guides for common domain registrars",
+        "a3": "and hosts. We do not sell domains or host your site.",
+        "a4": "When you have a host, we help you link it up."
+      },
+      "posts": {
+        "q": "When is a social post approved?",
+        "a1": "We email you a preview link when it is ready.",
+        "a2": "Sign in to approve it or comment: two revision rounds.",
+        "a3": "With no reply, it is approved after forty-eight hours.",
+        "a4": "A website is never approved by silence."
+      },
+      "reminders": {
+        "q": "Will you remind me?",
+        "a1": "Yes. When we are waiting for you, we send one",
+        "a2": "reminder by email every day, to the address",
+        "a3": "you signed up with."
+      },
+      "silence": {
+        "q": "What if I go quiet after paying?",
+        "a1": "After thirty days without a reply, the order is closed.",
+        "a2": "There is no refund. You start a new order",
+        "a3": "if you still want the work."
+      },
+      "refund": {
+        "q": "Can I get a refund or a credit?",
+        "a1": "No. We give no credits and no refunds, because the",
+        "a2": "cost of making your work is spent once we begin.",
+        "a3": "Your chat keeps what you chose and asked for, and",
+        "a4": "we deliver that."
+      },
+      "signin": {
+        "q": "How do I sign in?",
+        "a1": "With a one-time code that we send to your email.",
+        "a2": "There are no passwords."
+      }
+    }
+  },
+  "orderConfirm": {
+    "title": "Confirm what we will build",
+    "lead": {
+      "sign-brief": "Read the brief again, then type the confirming word.",
+      "confirm-readback": "This is the page we read back. Is it right?",
+      "readback-pending": "Your brief is signed. We are writing the page now.",
+      "none": "Nothing is waiting for your word."
+    },
+    "briefTitle": "Your brief, version {version}",
+    "briefBody": "Signing it says this is what you want built.",
+    "pageTitle": "What we will build",
+    "wordLabel": "Your confirming word",
+    "signBrief": "Sign the brief",
+    "confirmPage": "Confirm this page",
+    "done": "Thank you. Your word is recorded.",
+    "errWord": "That is not the confirming word. Nothing was signed.",
+    "errNotReady": "That step is not ready for your word yet.",
+    "empty": {
+      "readback-pending": {
+        "title": "We are writing the page",
+        "body": "It will appear here, ready for your word."
+      },
+      "none": {
+        "title": "Nothing to confirm",
+        "body": "When something needs your word, it is here."
+      },
+      "sign-brief": {
+        "title": "-",
+        "body": "-"
+      },
+      "confirm-readback": {
+        "title": "-",
+        "body": "-"
+      }
+    },
+    "changes": "What changed since you last read it",
+    "open": "Still open",
+    "listTitle": "Orders waiting for your word",
+    "noOrders": "No orders found.",
+    "state": {
+      "sign-brief": "Sign the brief",
+      "confirm-readback": "Confirm the page",
+      "readback-pending": "We are writing the page",
+      "none": "Nothing to do"
+    },
+    "fullBrief": "The whole brief",
+    "inEnglish": "The brief is written in English."
+  },
+  "decide": {
+    "title": "Decisions for the owner",
+    "lead": "What the last specialist could not settle: money or an exception.",
+    "none": "Nothing is waiting for you.",
+    "open": "Waiting",
+    "wrote": "What they wrote",
+    "told": "What the client was told",
+    "wordLabel": "Your decision, typed",
+    "wordHint": "Type approve, decline or reply. A reply needs both texts.",
+    "replyEn": "Your reply in English",
+    "replyAr": "Your reply in Arabic",
+    "send": "Send my decision",
+    "done": "Sent. The client has your answer.",
+    "errWord": "Type approve, decline or reply.",
+    "errOther": "That could not be sent. A reply needs both languages.",
+    "topic": {
+      "complaint": "A complaint",
+      "payment": "Payment",
+      "delivery": "Delivery",
+      "account": "Account",
+      "other": "Something else"
+    },
+    "answered": {
+      "approve": "Approved",
+      "decline": "Declined",
+      "reply": "Replied"
     }
   }
 }

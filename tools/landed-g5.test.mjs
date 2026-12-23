@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { runScriptTests } from './lib/script-test.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
@@ -65,8 +65,7 @@ test("4 script and its test pass", () => {
   const t = read(`${PACK}/scripts/budget-check.test.mjs`);
   assert.ok((t.match(/^test\(/gm) || []).length >= 2);
   assert.match(t, /edge/);
-  execFileSync("node", ["--test", `${PACK}/scripts/budget-check.test.mjs`],
-    { stdio: "pipe" });
+  runScriptTests(`${PACK}/scripts/budget-check.test.mjs`);
 });
 
 test("5 at least 30 questions, a third expert, 6 selection", () => {

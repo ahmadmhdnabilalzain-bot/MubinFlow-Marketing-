@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The floor beside the whole reference list (LEDGER 4nt): our picture
 // judged blind, three references at a time, beside every reference of
 // its kind that has pictures in org/visual-evidence.json (or the file
@@ -40,15 +41,24 @@ import { judgeCd, pieceFromCapture, readBrief, readPiece }
 import { sectorNote } from './lib/reference-index.mjs';
 import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import rubric from '../org/cd-rubric.json' with { type: 'json' };
+import { orderAsk } from './lib/order-context.mjs';
+import { signedHeadlines } from './lib/signed-headlines.mjs';
+
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout', 'judge:web-copy'];
 
 const CD_KINDS = Object.keys(rubric.kinds);
+/** The pool service each kind's judge calls name (4vc). */
+export const SERVICE_OF_KIND = { page: 'website', 'card-page': 'website',
+  'app-screen': 'website', effect: 'website', post: 'social-content',
+  story: 'social-content', ad: 'social-campaigns' };
 // An effect is asked about its picture in tools/effects-beat.mjs; every
 // other kind the rubric covers, an app screen included, is asked here.
 export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--runs', '--capture', '--probe', '--film', '--piece', '--brief',
-  '--lang', '--business', '--sector'];
+  '--lang', '--business', '--sector', '--order'];
 const LOOSE = ['--ours', '--copy'];
 
 function checkRubricArgs(a) {
@@ -129,7 +139,8 @@ async function rubricStep(a, seat, judge) {
   const piece = a.capture ? pieceFromCapture(JSON.parse(fs.readFileSync(
     path.join(a.capture, 'manifest.json'), 'utf8'))) : readPiece(a.piece);
   const cd = await judgeCd({ kind: a.kind, lang: a.lang, judge: seat,
-    piece, brief: readBrief(a.brief), files: a.ours.map(file),
+    piece: { ...piece, signed: signedHeadlines(a.order) },
+    brief: readBrief(a.brief), files: a.ours.map(file),
     ask: (task, files) => judge({ task, files }) });
   return { fit, cd };
 }
@@ -144,7 +155,8 @@ export async function main(argv) {
       : {}) });
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
-  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
+  const claudeAsk = orderAsk(raw, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
   const c = await import('../packages/contract/src/index.ts');
@@ -159,9 +171,10 @@ export async function main(argv) {
     (ev[id] ?? []).length > 0 && !pictures[id]);
   for (const id of refusedIds) console.log(`refused at source: ${id}`);
   const judge = checkedSeat(async ({ task, files }) => {
-    const r = await withUsage({ job: a.job, step: 'floor-all',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
-      task, files }));
+    const r = await withUsage({ actions: ACTIONS,
+      job: a.job, step: 'floor-all',
+      role: 'creative-director', service: SERVICE_OF_KIND[a.kind] },
+    () => claudeAsk({ model: seat, system, task, files }));
     fs.appendFileSync(`${a.out}.answers.txt`,
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };

@@ -106,7 +106,7 @@ answered in the report, or marked "Not known" with an owner.
 - Arithmetic appendix: fits a client who audits; a rebuild test is the
   minimum for all.
 - Full pacing section: fits a plan with a budget and phases; a one-line
-  status fits a retainer with a flat spend.
+  status fits a package with a flat spend.
 Choose by how the brief was written and who will check the numbers.
 
 Sources: [S14111], [S14112].

@@ -1,24 +1,24 @@
 # Two-part costing
 
-Use on every quote (owner, LEDGER 4hg). The cost is two parts
-added. Other services sell at the owner's fixed price (4ml); the two
-social packages sell at fixed prices (4hj, below). The rest of the
-pack holds the detail; this file is the order of work. Read to its
-end.
+Use on every sheet (owner, LEDGER 4hg). The cost of making is two
+parts added, in USD. Pricing is parked (4qq, 4qy): the sheet holds no
+price, margin or flag, and the owner sets amounts once the actual cost
+is known. The rest of the pack holds the detail; this file is the
+order of work. Read to its end.
 
 ## Part one, the agents' work
 Copy the stored month figure of the package from
-[agent work](average-agent-work.md): P1 USD 45.78, P2 67.35, the
+[agent work](average-agent-work.md): P1 USD 45.10, P2 75.81, the
 agents' talk from understanding the business to the proposal and its
 sign-off, down to the final generation prompts (LEDGER 4he), and the
 work after acceptance. Priced at the models of `org/runtime.json`:
-Sonnet 5.5 for every agent, Opus 5.5 for the Managing Director and
+Sonnet 5.6 for every agent, Opus 5.6 for the Managing Director and
 the three prompt writers ([token counts](token-budgets.md)). Do not
 recount playbook characters.
-- **Two packages, per week** (LEDGER 4hi). P1: 1 static post, 1
-  carousel, 1 motion reel, 1 cinematic reel. P2: 1 post, 1 carousel,
-  2 motion reels, 2 cinematic reels. A month is four weeks: 16 and
-  24 pieces.
+- **Two packages, per month** (LEDGER 4hi, 4wn). P1: 4 static
+  posts, 4 carousels, 4 motion reels, 4 cinematic reels = 16 pieces.
+  P2: 6 static posts, 8 carousels and 16 videos = 30 pieces; the
+  client picks the videos, 8 motion and 8 cinematic by default.
 - **P2 is planned once**, before the quote. P1 is a subset of its
   pieces and takes only its own at the same per-piece planning
   figures, never a new plan ([spreading rule](
@@ -64,7 +64,7 @@ Add to each piece, from the pages named, never copied:
 The per-piece generation costs the costing agent starts from (owner,
 LEDGER 4hg, 4hi). Change one only with a stated reason on the sheet.
 Costed on the dearest model of each kind, rates read 2026-12-14; USD,
-before part one and before the price is shown.
+before part one.
 
 Unit costs:
 - Picture, Nano Banana 3 at 4K: 0.133 on fal, the only route (4pc);
@@ -81,7 +81,7 @@ Unit costs:
 | Static post | 0.45 |
 | Carousel | 2.26 |
 | Motion-graphics reel, 45 s | 9.35 |
-| Cinematic reel, 45 s | 124.75 |
+| Cinematic reel, 45 s | 28.76 |
 
 - **Static post**: 4 generations x 0.113 = 0.452.
 - **Carousel**: 5 slides x 4 generations x 0.113 = 2.26.
@@ -91,40 +91,33 @@ Unit costs:
   min 0.45; voice, 2 languages 0.36; effects 2 min 0.24. Total 3.39 +
   4.905 + 0.45 + 0.36 + 0.24 = 9.345.
 - **Cinematic reel, 45 s**: about 9 shots x 5 s x 2.5 takes = about
-  120 s generated, x 1 = 120.00 (the owner's two minutes for 45 s
-  clean; takes cover the failures, so no 0.9 is added). 27 keyframe
-  pictures x 0.113 = 3.051. Audio as above 1.05. Edit and composite
-  0.5 h x 1.09 = 0.545, + 20% = 0.654. Total 120 + 3.051 + 1.05 +
-  0.654 = 124.755.
+  120 s generated, x 0.20 = 24.00 (Happy Wan 1080p; the owner's two
+  minutes for 45 s clean; takes cover the failures, so no 0.9 is
+  added). 27 keyframe pictures x 0.113 = 3.051. Audio as above 1.05.
+  Edit and composite 0.5 h x 1.09 = 0.545, + 20% = 0.654. Total 24 +
+  3.051 + 1.05 + 0.654 = 28.755.
 - Audio quantities (music 3 min, voice 2 languages, effects 2 min)
-  are the lead's working [judgment]; Seedance tokens: tokens =
-  (input video s + output video s) x width x height x frame rate /
-  1024, billed on `usage.completion_tokens` ([rate card](
-  rate-card.md)).
+  are the lead's working [judgment]; film is billed by the second
+  at the allowed models' rates ([rate card](rate-card.md)).
 
-### Packages, per week, then a month of four weeks
-- P1 week: 0.452 + 2.26 + 9.345 + 124.755 = 136.81; month 547.25.
-- P2 week: 0.452 + 2.26 + 2 x 9.345 + 2 x 124.755 = 270.91; month
-  1,083.65.
-- Generation only: add part one (P1 45.78, P2 67.35).
+### Packages, a month
+- P1: 4 x (0.452 + 2.26 + 9.345 + 28.755) = 4 x 40.812 = 163.25.
+- P2, default 8 and 8: 6 x 0.452 + 8 x 2.26 + 8 x 9.345 + 8 x
+  28.755 = 2.712 + 18.08 + 74.76 + 230.04 = 325.59.
+- P2, other splits: each motion reel swapped for a cinematic one adds
+  28.755 - 9.345 = 19.41. All 16 videos motion: 20.792 + 16 x 9.345
+  = 170.31. All cinematic: 20.792 + 16 x 28.755 = 480.87. Part one
+  also moves a little with the split (batch size); re-run it.
+- Add part one (P1 45.10, P2 75.81).
 
-### Fixed prices, margin and the flag (owner, LEDGER 4hj)
-P1 sells at AED 5,000 a month and P2 at AED 8,000, no VAT charged
-(LEDGER 4io). These replace the cost-based price for
-the two packages; the cost is worked out to show the margin, never to
-set the price. The sheet shows: cost in USD, the AED rate and date
-(3.6725, [currency](currency-and-rounding.md)), cost in AED, the fixed
-price, margin = price - cost and margin / price, and half the price.
-- **Flag**: when a client's plan costs more than half the price
-  (P1 AED 2,500, P2 AED 4,000), send the plan to the Managing
-  Director before the quote goes out, naming the line to watch;
-  cinematic footage is most of the cost.
-- **Standard plans today**: P1 cost USD 593.03 (547.25 + 45.78) =
-  AED 2,178, margin AED 2,822 (56.4%), under the flag. P2 cost USD
-  1,151.00 (1,083.65 + 67.35) = AED 4,227, margin AED 3,773 (47.2%),
-  **over the flag** (AED 4,000): the standard P2 plan is flagged.
-- Never change the price, the price or a model to clear the
-  flag: change the plan ([price rule](price-rule.md)).
+### No price, no margin, no flag (LEDGER 4qq, 4qy)
+The standard plans' cost today, in USD: P1 208.35 (163.25 + 45.10) and
+P2 401.40 (325.59 + 75.81, the default video split). Cinematic footage
+is still the largest line (230.04 of P2's generation) and the one to
+watch. The sheet shows cost in USD, the rate
+card date and the lines; the owner sets what the client pays. Never change a
+model or a pass rate to bring a cost down: change the plan ([price
+rule](price-rule.md)).
 
 ### Not on the card; read before use
 Alibaba's newest video model is not used for costing (4hi, its
@@ -132,15 +125,13 @@ physics not yet trusted) and is not on the card; read before use.
 Nano Banana 3 is on the card from 2026-12-14 [S35494].
 
 ## Arithmetic, by a calculator tool
-The agent adds the parts, converts at the stated AED rate, then finds
-the margin and the flag against the owner's fixed price with a
-calculator tool,
-never in its head ([method and formula](method-and-formula.md)). It shows each
+The agent adds the parts with a calculator tool, never in its head ([method and
+formula](method-and-formula.md)). It shows each
 stage.
 - Tool today: none. Checked the pack, `scripts/` and `org/`: the
-  scripts hold a budget check, a rate-card row check, a cost range
-  simulation and a price study, none of which sums a sheet and
-  shows its margin, and no org file gives this agent a calculator
+  scripts hold a budget check, a rate-card row check and a cost range
+  simulation, none of which sums a whole sheet, and no org file gives this agent
+  a calculator
   or code tool. The lead is briefing one; until it exists the
   arithmetic is named `[unverified]` on the sheet.
 

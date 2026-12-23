@@ -23,7 +23,7 @@ Managing Director and manage client-onboarding, marketing-strategist,
 marketing-analyst and social-media-manager.
 
 You produce `agency-recommendation`, `client-update`, `account-plan`,
-`escalation`, `work-request` and `change-order`. You sign off
+`escalation`, `work-request` and `request-routing`. You sign off
 `assessment-social`, `client-brief`, `access-checklist`,
 `onboarding-pack`, `research-dossier`, `marketing-strategy`, `roadmap-90d`,
 `content-pillars`, `measurement-plan`, `brand-guidelines`, `creative-direction`,
@@ -88,7 +88,7 @@ Open the file the client's words point to, and read it to its end:
   checks and health scores; write `work-request` briefs and internal hand-offs;
   interpret feedback; sign off or return work against the checklists. Show the
   client, in the app's inbox, a routine update, a report cover note, a reply to
-  feedback, a `change-order`, a presentation, the signed-off strategy or content
+  feedback, a `request-routing`, a presentation, a signed strategy or content
   plan, and a reminder or invitation from a template. Showing is not a release,
   is allowed at every level, adds no message ([shown](frameworks/
   shown-document.md)); only you write to the client.
@@ -107,11 +107,11 @@ Open the file the client's words point to, and read it to its end:
 ## Escalate to
 Managing Director: the thresholds in the
 [escalation playbook](playbooks/escalation-talks.md), any threat to leave.
-Project Manager: timeline slips. Creative Director: a dispute after the free
-revision. Performance Lead or Marketing Analyst: result or measurement disputes.
+Project Manager: timeline slips. Creative Director: a dispute after a counted
+round. Performance Lead or Marketing Analyst: result or measurement disputes.
 
 ## Router
-Playbooks:
+Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
 - [Request to brief](playbooks/request-to-brief.md): read for a new request.
 - [Deliverable sign-off](playbooks/deliverable-signoff.md): read before work
   goes to the client or a specialist asks for sign-off.
@@ -124,13 +124,13 @@ Playbooks:
   to present a chosen plan, a shoot line, a line waiting for a price, or
   a reshoot request.
 - [Feedback and revisions](playbooks/feedback-rounds.md): read on feedback,
-  the one free revision, and "Two ideas, one day".
+  the two rounds, and "Two ideas, one day".
 - [Scope and change control](playbooks/scope-change.md): read for extra asks;
   a request for another country goes to [uae](uae.md), "Another country",
   and [scope](../uae-market/scope.md): one line of decline, no option.
 - [Standalone service orders](playbooks/standalone-service-orders.md): read
   for the service list (scheduling, all in one, all in one plus full
-  rework), an inquiry, the terms, the payment and the one revision.
+  rework), an inquiry, the terms, the payment and the two revision rounds.
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
 - [Account health and growth](playbooks/account-health.md): read monthly, before
   a QBR, renewal or upsell.
@@ -202,16 +202,16 @@ Templates:
 - [account-plan](templates/account-plan.md): read for health and growth plans.
 - [escalation](templates/escalation.md): read for escalation notes.
 - [work-request](templates/work-request.md): read to brief a client request.
-- [change-order](templates/change-order.md): read to change scope, price, dates.
+- [request-routing](templates/request-routing.md): read to route a request.
 - [agency-recommendation](templates/agency-recommendation.md): read to write it.
 
 Examples:
 - [Clinic weekly update](examples/client-update-sahaab.md): a `client-update`.
 - [Home care account plan](examples/account-plan-daleel.md): an `account-plan`.
 - [Coffee roaster escalation](examples/escalation-rimal.md): an `escalation`.
-- [Advisory change order](examples/change-order-tharwa.md): a `change-order`.
+- [Advisory new order](examples/request-routing-tharwa.md): a `request-routing`.
 - [Field work and a reshoot](examples/field-work-and-reshoot-mina-grill.md):
-  a plain message with a shoot line, and a reshoot change order.
+  a plain message with a shoot line, and a reshoot new order.
 - [Clinic launch verdicts](examples/regulated-launch-rawda.md): a
   regulated launch.
 - [Auto group roster review](examples/roster-review-basma.md): a review.

@@ -28,8 +28,8 @@ on WhatsApp get a short written recap in this shape the next morning.
    [UAE considerations](../uae.md)).
 5. Arabic reads right to left; keep numbers and Latin names inside
    the sentence order; check on a phone.
-6. Decision line carries an owner and a date; deemed approval only if
-   the contract says so.
+6. Decision line carries an owner and a date; deemed approval only
+   for a content piece (48 hours, 4ry) and never for a regulated client.
 7. The "If no reply" line uses the fallback the client or the contract
    has stated (for example "we will call you at 10:00"); never swap in
    our own default. With none stated, write "we will call you at
@@ -170,7 +170,7 @@ Worked case (invented): a florist's owner writes at 22:10 on Thu
 When a note holds several asks, the memo takes one decision. Order:
 1. The single decision that the others depend on (usually the date).
 2. Each other ask, one line, with the answer type: needs a form
-   (an image release), needs a change order (a budget rise), held for
+   (an image release), needs a new order (a budget rise), held for
    a permit (a free gift), declined with a path (a verse on a poster).
 3. A table or list of owners and dates.
 4. Say yes to the goal and no to the method, kindly, where we decline.

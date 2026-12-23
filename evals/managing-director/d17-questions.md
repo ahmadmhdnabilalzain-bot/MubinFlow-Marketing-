@@ -73,7 +73,7 @@ packaging.md.
 ### QD17-ma12 [expert]
 Q: Why does a package need counts of pieces and revisions?
 Key: Without counts the first request beyond it becomes an argument; a
-change order moves a count. File: playbooks/pricing-and-packaging.md.
+new order moves a count. File: playbooks/pricing-and-packaging.md.
 
 ### QD17-ma13 [selection]
 Q: A client is angry about a late report but nothing breaks a limit. Who

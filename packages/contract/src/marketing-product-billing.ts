@@ -16,6 +16,7 @@ import {
   MarketingUsdMicros,
   marketingSameMoney,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 type Ctx = z.RefinementCtx;
 const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
@@ -39,7 +40,7 @@ export const MarketingPlanApproval = z.strictObject({
   charge: MarketingId.optional(),
   /** The posts the month's package holds (9, 17 or 30): the full
    * reworks of the month count this, not the posts due. */
-  packageSize: z.number().int().min(1).max(120).optional(),
+  packageSize: z.number().int().min(1).optional(),
 }).superRefine((p, ctx) => {
   if (!p.documents.some((d) => d.artifact === "budget-allocation")) {
     fail(ctx, ["documents"],
@@ -92,6 +93,16 @@ const ChargeFor = z.discriminatedUnion("kind", [
     kind: z.literal("plan"),
     planApproval: MarketingId,
     contentCreatingBudget: Money,
+    /** The approval as the client gave it, kept with the claim so
+     * that whoever settles the charge puts the plan in force. */
+    approval: z.strictObject({
+      period: MarketingPeriod,
+      approvedBy: MarketingSigner,
+      approvedAt: Timestamp,
+      budgets: MarketingBudgets,
+      documents: z.array(MarketingRef).min(1),
+      standingReleases: z.array(MarketingStandingReleaseRecordId),
+    }).optional(),
   }),
   z.strictObject({
     kind: z.literal("top-up"),
@@ -102,7 +113,7 @@ const ChargeFor = z.discriminatedUnion("kind", [
     kind: z.literal("service"),
     order: MarketingId,
     serviceAmount: Money,
-    /** Set when the charge is a change order of that order. */
+    /** Set when the charge is a new order of that order. */
     change: MarketingId.optional(),
   }),
 ]);
@@ -115,7 +126,7 @@ const ChargeFor = z.discriminatedUnion("kind", [
 export const MarketingCharge = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
-  providerRef: text(1, 120),
+  providerRef: boundedText(1, 120, "id"),
   amount: MarketingPositiveMoney,
   state: z.enum(["pending", "succeeded", "failed"]),
   for: ChargeFor,
@@ -155,7 +166,7 @@ export const MarketingTopUp = z.strictObject({
 export type MarketingTopUp = z.infer<typeof MarketingTopUp>;
 
 const Funding = z.strictObject({
-  provider: text(1, 60),
+  provider: boundedText(1, 60, "id"),
   estimated: MarketingUsdMicros,
   secondAttemptRoom: MarketingUsdMicros,
   mustHold: MarketingUsdMicros,

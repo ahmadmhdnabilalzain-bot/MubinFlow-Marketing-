@@ -8,8 +8,13 @@ import path from "node:path";
 import {
   query, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
-import { cleanEnv } from "@payroll/marketing-runner";
-import type { See, SeeRequest } from "./types";
+import { randomUUID } from "node:crypto";
+import { cleanEnv, knowledgeMessage, knowledgeSystem }
+  from "@payroll/marketing-runner";
+import { CACHE_ENV, claudeUnits, sdkSystem }
+  from "../../../tools/lib/prompt-cache.mjs";
+import { gatedCommand } from "../../../tools/lib/usage.mjs";
+import type { See, SeeReply, SeeRequest } from "./types";
 
 type Block = Record<string, unknown>;
 
@@ -40,22 +45,33 @@ function mainModel(use: unknown, fallback: string): string {
 }
 
 /** The model that sees, over the signed-in client. */
-export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
-  return async (r) => {
+export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
+  // through the knowledge door (LEDGER 4sk): the call names its job, step
+  // and role with `withUsage`; its rules and brief go into the system
+  return (r) => gatedCommand({ provider: "anthropic", model,
+    query: r.prompt, estimateUsd: 0.15 }, async (k) => {
+    const got = await seeOnce({ ...r,
+      system: knowledgeSystem(r.system, k),
+      prompt: knowledgeMessage(r.prompt, k) });
+    return { costUsd: got.costMicros / 1_000_000, requestId: randomUUID(),
+      ...got };
+  });
+  async function seeOnce(r: SeeRequest):
+  Promise<SeeReply & { units: Record<string, number> }> {
     const home = mkdtempSync(path.join(tmpdir(), "reader-home-"));
     const abort = new AbortController();
     r.signal.addEventListener("abort", () => abort.abort());
     let text = ""; let cost = 0; let used = model;
+    let units = claudeUnits({});
     try {
       const q = query({ prompt: once(r), options: { model,
-        systemPrompt: r.system, tools: [], maxTurns: 1,
+        systemPrompt: sdkSystem(r.system), tools: [], maxTurns: 1,
         permissionMode: "dontAsk", settingSources: [],
         persistSession: false, skills: [], agents: {}, cwd: home,
-        maxBudgetUsd: r.maxCostMicros / 1_000_000,
         abortController: abort,
         settings: { disableBundledSkills: true },
         env: cleanEnv(process.env, { HOME: home,
-          CLAUDE_CONFIG_DIR: home }),
+          CLAUDE_CONFIG_DIR: home, ...CACHE_ENV }),
         ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
       for await (const m of q) {
         const x = m as Record<string, any>;
@@ -64,10 +80,11 @@ export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
         used = mainModel(x["modelUsage"], model);
         if (x["subtype"] !== "success") throw new Error(x["subtype"]);
         text = String(x["result"] ?? "");
+        units = claudeUnits(x["usage"]);
       }
     } finally {
       rmSync(home, { recursive: true, force: true });
     }
-    return { text, model: used, costMicros: cost };
-  };
+    return { text, model: used, costMicros: cost, units };
+  }
 }

@@ -1,0 +1,268 @@
+{
+ "key": "71e0f435ce2cd6c8af343d5addee5df3a2d43db8c4c93327c7e37a880880179d",
+ "doc": {
+  "v": 1,
+  "face": "sans",
+  "frames": [
+   {
+    "ground": "dark",
+    "picture": {
+     "source": "photo",
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350
+     },
+     "crop": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "radius": 0,
+     "scrim": "top"
+    },
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 76,
+      "w": 936,
+      "h": 464
+     },
+     "valign": "top",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "kicker",
+       "size": 30,
+       "weight": 500,
+       "tone": "light",
+       "gap": 0
+      },
+      {
+       "slot": "headline",
+       "size": 92,
+       "weight": 700,
+       "tone": "light",
+       "gap": 16
+      },
+      {
+       "slot": "support",
+       "size": 36,
+       "weight": 400,
+       "tone": "light",
+       "gap": 16
+      }
+     ]
+    },
+    "mark": {
+     "corner": "bottom-start",
+     "size": 32
+    }
+   },
+   {
+    "ground": "dark",
+    "picture": {
+     "source": "screen:broker-home",
+     "box": {
+      "x": 72,
+      "y": 477,
+      "w": 936,
+      "h": 601
+     },
+     "crop": [
+      0,
+      0.4375,
+      1,
+      0.1972
+     ],
+     "radius": 24
+    },
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 76,
+      "w": 936,
+      "h": 368
+     },
+     "valign": "top",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "headline",
+       "size": 80,
+       "weight": 700,
+       "tone": "auto",
+       "gap": 0
+      },
+      {
+       "slot": "support",
+       "size": 36,
+       "weight": 400,
+       "tone": "muted",
+       "gap": 28
+      }
+     ]
+    },
+    "mark": {
+     "corner": "bottom-start",
+     "size": 32
+    }
+   },
+   {
+    "ground": "panel",
+    "picture": {
+     "source": "screen:client-home",
+     "box": {
+      "x": 72,
+      "y": 477,
+      "w": 936,
+      "h": 601
+     },
+     "crop": [
+      0,
+      0.1495,
+      1,
+      0.1972
+     ],
+     "radius": 24
+    },
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 76,
+      "w": 936,
+      "h": 368
+     },
+     "valign": "top",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "headline",
+       "size": 80,
+       "weight": 700,
+       "tone": "auto",
+       "gap": 0
+      },
+      {
+       "slot": "support",
+       "size": 36,
+       "weight": 400,
+       "tone": "muted",
+       "gap": 28
+      }
+     ]
+    },
+    "mark": {
+     "corner": "bottom-start",
+     "size": 32
+    }
+   },
+   {
+    "ground": "dark",
+    "picture": {
+     "source": "screen:broker-commission",
+     "box": {
+      "x": 72,
+      "y": 477,
+      "w": 936,
+      "h": 601
+     },
+     "crop": [
+      0,
+      0.3065,
+      1,
+      0.1972
+     ],
+     "radius": 24
+    },
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 76,
+      "w": 936,
+      "h": 368
+     },
+     "valign": "top",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "headline",
+       "size": 80,
+       "weight": 700,
+       "tone": "auto",
+       "gap": 0
+      },
+      {
+       "slot": "support",
+       "size": 36,
+       "weight": 400,
+       "tone": "muted",
+       "gap": 28
+      }
+     ]
+    },
+    "mark": {
+     "corner": "bottom-start",
+     "size": 32
+    }
+   },
+   {
+    "ground": "dark",
+    "picture": {
+     "source": "photo",
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350
+     },
+     "crop": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "radius": 0,
+     "scrim": "top"
+    },
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 76,
+      "w": 936,
+      "h": 464
+     },
+     "valign": "top",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "headline",
+       "size": 100,
+       "weight": 700,
+       "tone": "light",
+       "gap": 0
+      },
+      {
+       "slot": "support",
+       "size": 36,
+       "weight": 400,
+       "tone": "light",
+       "gap": 28
+      }
+     ]
+    },
+    "mark": {
+     "corner": "bottom-start",
+     "size": 32
+    }
+   }
+  ]
+ }
+}

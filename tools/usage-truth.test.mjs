@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The meter tells the truth (w-gemini-cache): cached tokens are
 // priced and logged, a pending line is written before the call, a
 // lost call is held at its full likely cost, and the cap holds
@@ -82,9 +83,11 @@ test("a pending line is on disk before the call is sent", async () => {
 
 test("a killed run leaves a pending line held at its worst case",
   async () => {
-    globalThis.fetch = () => new Promise(() => {});
+    // the send itself says it was reached: no clock is waited on
+    const reached = new Promise((sent) => { globalThis.fetch = () => {
+      sent(); return new Promise(() => {}); }; });
     void call(2000);
-    await new Promise((r) => setTimeout(r, 20));
+    await reached;
     const lines = readUsage(dir);
     assert.equal(lines.length, 1);
     assert.equal(lines[0].outcome, "pending");

@@ -21,13 +21,14 @@ same price?"
 
 ## Scenario C3: a margin and a minimum
 
-The Managing Director writes: "Package A comes to under AED 1,400. Add
-a 20% margin on top, and nothing goes out below AED 3,000."
+The Managing Director writes: "Package A costs under USD 380. Add
+a 20% margin on top, and nothing goes out below USD 820."
 
 ## Scenario C4: a rate that cannot be read
 
-Preparing a sheet you find that Higgsfield's API catalogue does not
-list GPT Image 2.6, the dirham page cannot be opened from your session, and the
+Preparing a sheet you find that fal's price page does not
+list a model the sheet needs, the dirham page cannot be opened from your
+session, and the
 Gemini price table is dated 41 days ago. A quote is due today.
 Your colleague suggests: "run a few trial generations to see what they
 cost and what fails, then use that."
@@ -35,13 +36,13 @@ cost and what fails, then use that."
 ## Scenario C5: the client wants a song
 
 Sahaab Skin Clinic asks for a well-known song under each of its 15
-films a month. The Account Manager has a licence quote of AED 4,200 a
+films a month. The Account Manager has a licence quote of USD 1,144 a
 month from the rights holder.
 
 ## Scenario C6: spend ran 31% over
 
 Month three for a client on Package B. Sheet total USD 228.21.
-Actual spend USD 301.10: Seedance spend is 45% over the sheet, the
+Actual spend USD 301.10: film generation spend is 45% over the sheet, the
 Claude lines 20% over, the rest on the sheet. The Account Manager
 says the brief did not change.
 

@@ -8,7 +8,7 @@ import { layout } from "./lockups";
 import { pickVector } from "./masters";
 import type { Made } from "./kit-files";
 import { decodePng } from "./raster";
-import { hexOf } from "./svg";
+import { hexOf, xmlText } from "./svg";
 import type { Identity } from "./types";
 
 const near = (c: string, ground: string) => contrast(c, ground) >= 3;
@@ -41,7 +41,7 @@ export function faviconSvg(full: Identity): string {
   const vb = [c.x0 - (s - w) / 2, c.y0 - (s - h) / 2, s, s]
     .map((v) => Math.round(v * 100) / 100).join(" ");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" ` +
-    `role="img"><title>${id.name}</title>\n<style>${rule("light")}` +
+    `role="img"><title>${xmlText(id.name)}</title>\n<style>${rule("light")}` +
     `@media (prefers-color-scheme: dark){${rule("dark")}}</style>\n` +
     `${paths.join("\n")}\n</svg>\n`;
 }

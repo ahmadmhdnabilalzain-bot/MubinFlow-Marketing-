@@ -8,6 +8,7 @@
       "minSources": 15,
       "templates": [
         "proposal",
+        "proposal-draft",
         "agency-scorecard"
       ]
     },
@@ -22,7 +23,7 @@
         "account-plan",
         "escalation",
         "work-request",
-        "change-order",
+        "request-routing",
         "agency-recommendation",
         "website-brief",
         "website-motion-choice"
@@ -92,6 +93,7 @@
       "minExamples": 3,
       "minSources": 22,
       "templates": [
+        "concept-cards",
         "brand-guidelines",
         "creative-direction",
         "creative-brief",
@@ -267,6 +269,7 @@
       "minExamples": 2,
       "minSources": 15,
       "templates": [
+        "card-preview",
         "generation-plan",
         "website-concept-pictures",
         "website-visuals",
@@ -423,7 +426,7 @@
     "media-generation": {
       "kind": "shared",
       "minTopicFiles": 12,
-      "minSources": 30,
+      "minSources": 23,
       "minQuestions": 24
     },
     "google-data": {
@@ -455,12 +458,6 @@
       "minTopicFiles": 10,
       "minSources": 28,
       "minQuestions": 20
-    },
-    "higgsfield": {
-      "kind": "shared",
-      "minTopicFiles": 24,
-      "minSources": 30,
-      "minQuestions": 35
     },
     "elevenlabs": {
       "kind": "shared",

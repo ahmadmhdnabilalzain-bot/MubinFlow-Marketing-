@@ -22,6 +22,32 @@
    "lifted_by": "owner",
    "date": "2026-12-18",
    "ledger": "4pq"
+  },
+  {
+   "order": "mubinflow-social-1",
+   "lifted_by": "owner",
+   "date": "2026-12-22",
+   "ledger": "4yv"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "pool-exam",
+   "lifted_by": "owner",
+   "date": "2026-12-20",
+   "ledger": "4va"
+  },
+  {
+   "scope": "door-ab",
+   "lifted_by": "owner",
+   "date": "2026-12-20",
+   "ledger": "4vh"
+  },
+  {
+   "scope": "arabic-gate",
+   "lifted_by": "owner",
+   "date": "2026-12-20",
+   "ledger": "4vr"
   }
  ],
  "since": "2026-12-18",

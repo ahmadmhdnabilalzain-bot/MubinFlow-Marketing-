@@ -1,8 +1,8 @@
 # Template: logo-routes
 
 Artifact id `logo-routes`. Producer: Logo Designer. Sign-off: `creative-
-director`. Three marks built, two shown, each on the test sheet, for the client
-to choose from.
+director`. Five routes built and shown, each on the test sheet, for
+the client to choose from.
 
 ```
 # Logo routes (`logo-routes`)
@@ -19,10 +19,10 @@ to choose from.
 - What the category search found and what the routes avoid because of it
 
 ## Built and dropped
-- The three marks built (names), the one dropped, and why
+- The five marks built (names), any dropped, and why
 
 ## Routes
-- The two shown routes, recommended first; each: name, idea in one
+- The five routes, recommended first; each: name, idea in one
   sentence, construction, Arabic and Latin pairing, colours (hex,
   contrast ratio of at least 4.5 to 1), size tests at 16, 24, 32 and
   80 pixels, the other test-sheet views (one colour, reversed,
@@ -35,8 +35,8 @@ to choose from.
   ([check plan](../frameworks/check-plan.md))
 
 ## Choice
-- The route the client chose (or none yet), and whether the one
-  revision round is used
+- The route the client chose (or none yet), and whether the two revision rounds
+  are used
 
 ## Open items
 | Item | Owner | Due |

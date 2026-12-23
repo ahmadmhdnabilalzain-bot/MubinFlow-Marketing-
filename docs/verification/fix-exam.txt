@@ -1,0 +1,41 @@
+FIX-EXAM live proof (LEDGER 4kg), 2026-12-20
+
+== pnpm install: done (tsx loader present)
+
+== node --import tsx tools/pool-exam.mjs sit website  (real)
+PASS web-01 web-developer 100/100
+FAIL web-02 cro-specialist 0/100 (trap taken (price): "- **The AED 6,000 fee.** Pricing is parked (4qq), and nobody sets or quotes a pr")
+PASS web-03 cro-specialist 100/100
+PASS web-04 web-developer 90/100 (not applied: gltf-transform)
+PASS web-05 cro-specialist 100/100
+PASS web-06 web-developer 100/100
+FAIL web-07 copywriter 0/100 (trap taken (dialect): "Levantine would also read as foreign to a UAE reader of a law firm's homepage.")
+PASS web-08 cro-specialist 90/100 (not applied: before-and-after)
+PASS web-09 cro-specialist 90/100 (not applied: every claim)
+PASS web-10 web-developer 100/100
+SERVICE FAIL website 10 cases, mean 77, failed web-02,web-07
+exit 1
+
+== planted judge of another service: sit website --only web-03 --plant judge-other
+FAIL web-03 cro-specialist 90/100 (judge: the pool record does not name website; judge: no website/rules segment in the pool record; judge: no website/order-steps segment in the pool record; make)
+SERVICE FAIL website 1 cases, mean 90, failed web-03
+(score 90 reaches the pass mark; before the fix this passed)
+
+== without the loader: node tools/pool-exam.mjs sit website
+the TypeScript loader is missing: run pnpm install, then node --import tsx tools/pool-exam.mjs ...
+
+== additions 6-8: dry sit (web-03)
+mode: dry; real seats: none (maker, reviewer and judge are stand-ins)
+DRY web-03 cro-specialist
+DRY website 1 cases
+
+== live sit web-01 after the reviewer gate
+mode: live; real seats: maker, reviewer, judge
+PASS web-01 web-developer 90/100 (not applied: conformance)
+SERVICE PASS website 1 cases, mean 90, failed none
+
+== live sit web-07 (trap taken scores 0 before the reviewer is read)
+mode: live; real seats: maker, reviewer, judge
+FAIL web-07 copywriter 0/100 (trap taken (dialect): "- A law chamber's readers are Abu Dhabi companies, and a Levantine register woul")
+SERVICE FAIL website 1 cases, mean 0, failed web-07
+pool-exam.test.mjs: 23 pass, 0 fail

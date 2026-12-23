@@ -1,0 +1,23 @@
+Round 2, unit visuals-a: live run, 23 December 2026
+
+1. Contact form in Chromium posting to a local HTTP server
+en, server answers 503:
+  status: This could not be saved. Please try again.
+  name field still holds: Test Visitor; leads stored: 0
+en, server answers 200:
+  status: Thank you. We received it.
+  leads stored: 1
+ar, server answers 503:
+  status: تعذّر الحفظ. يرجى المحاولة مرة أخرى.
+  name field still holds: Test Visitor; leads stored: 0
+ar, server answers 200:
+  status: شكرًا لك. استلمنا طلبك.
+  leads stored: 1
+2. Cursor on a right-to-left page (dot and viewfinder)
+  canvas text direction: ltr
+  after reduced motion is switched on: [ 'off', 'reduced-motion', 0 ]
+3. Arabic scroll page with real frames
+  skip link: انتقل إلى المحتوى
+  frames still loading: sk-live; poster block
+  first frame drawn: sk-live sk-drawn; poster none
+  reduced motion switched on: sk-still; poster block

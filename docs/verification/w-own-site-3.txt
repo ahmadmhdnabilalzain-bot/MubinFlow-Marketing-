@@ -1,0 +1,34 @@
+W-OWN-SITE-3: verification
+
+Capture: the floor-capture ReferenceError no longer reproduces (name shim
+in place); tools/browser-fn.test.mjs (3 pass) captures a local fixture
+page under the run's tsx loader; granola.ai captured live.
+
+judgeBy "owner" (4xe, 4xl): order.json carries it. Off for that order:
+floor judge, picture judge seat, blind bench, distinctness judge, blind
+bar test. On: the creative director's review and send-back, all code
+gates. Tests: own-site-owner-judge (8), own-site-owner-director (2),
+make-concept-council-rule (4), suite-record-hyphen, ambition-sentence,
+preview-door-words. owner-answer command records pick/reject/change.
+
+Flow run (live, through tools/visual-flow.mjs, MF_JOBS_ROOT=jobs):
+- website-concept: 10 attempts; 9 refused by the flow's own gates (copy
+  ambition x3, council fields unlisted, suite facts from a record bug,
+  etc.); attempt 10 filed (USD 5.53). CD review ran, one send-back.
+- concept-preview: run 8 (NODE_USE_ENV_PROXY=1): 5 concepts
+  awaiting-owner, 5 prompt calls, 5 image calls, 0 judge calls, USD 0.76.
+  Pictures: jobs/mubinflow-ae-site/docs/concept-preview/council-N/
+  preview.png (N 1-5), prompt.txt beside each, record
+  docs/concept-preview.json, log lab/w-site-mubinflow/preview/run8.txt.
+  Hard check per concept: prompt gate no fault. No picture was judged.
+- CD sign-off of website-concept: NOT done (a hand-written approval
+  record was refused by the harness; the coded path for the seat's
+  sign-off is needed).
+
+Spend (spend/2026-12-21.jsonl, job INT-mubinflow-ae-site): about USD
+35.5 before the cap was raised to 42: concept-create 2.05, concept-edit
+1.65, website-concept 24.22, concept-preview 6.85 + 0.76 (runs 5 to 8).
+
+Timings: website-concept attempt about 25 to 27 min wall (CD create pass
+~10 min, each CD review 3 to 6 min, revision ~10 min); concept-preview
+run ~2 min.

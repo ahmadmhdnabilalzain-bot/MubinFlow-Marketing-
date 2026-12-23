@@ -3,19 +3,17 @@
 Verified: 2026-12-14
 
 ## Trigger
-
-Any piece that carries Arabic is about to be passed or handed over:
-a caption, advert, page text, voice script, title, subtitle file,
-card or sheet. There is no native Gulf Arabic reviewer (ledger 4hz),
-so this gate stands in for one. It never says a native speaker read
-the piece; the client sees "checked by automated readers".
+ Any piece that carries Arabic is about to be passed or handed over: a caption,
+advert, page text, voice script, title, subtitle file, card or sheet. No person
+reads the Arabic. The gate is the check, with the Claude Opus second check
+(4mn); it never says a person read the piece.
 
 ## Inputs
 
 - The final Arabic as plain text, and the rendered file if it has one.
 - The brief's English intent and the signed-off brand sheet.
-- The reader panel's result (`packages/reader-panel`), which already
-  holds the three blind Claude readers and the drift call.
+- The gate record filed beside the text, with the Claude Opus second
+  check (4mn).
 
 ## The five steps
 
@@ -44,30 +42,21 @@ allows it (a bidi mark a mixed line needs, a decorative tatweel).
 Who: the Arabic editor runs `scripts/dialect-markers.mjs <file>`.
 
 The table is short on purpose: every row cites a dictionary label, and
-a word with no citable label is not in it. A marker found in Gulf
-copy blocks; a Gulf marker is counted as support, never required, and
-still needs the sheet's leave ([placement](
-../frameworks/gulf-dialect-by-placement.md)).
+a word with no citable label is not in it. A dialect marker found in
+copy blocks unless the client asked for a dialect (4rh; [placement](
+../frameworks/gulf-dialect-by-placement.md)). Markers of other
+countries' speech are held in `tools/lib/dialect-markers.mjs` and
+block always.
 
 | Word | Variety | Source |
 |---|---|---|
-| ده | Egyptian, "this" (m.) | [S39001] |
-| دي | Egyptian, "this" (f.) | [S39002] |
-| عايز | Egyptian, "wanting" | [S39003] |
-| بتاع | Egyptian, "of" | [S39004] |
-| دلوقتي | Egyptian, "now" | [S39005] |
-| هلق | Levantine, "now" | [S39006] |
-| هيك | Levantine, "so, thus" | [S39007] |
-| كتير | "very": Egyptian and Levantine (warns) | [S39008] |
 | وايد | Gulf, "very, many" (support) | [S39009] |
 | الحين | Gulf, "now" (support) | [S39010] |
 | مب | Emirati negator (support) | [S15602] |
-
-Not in the table, because no source was read for it: إزيك, شو بدك and
-other Levantine or Egyptian words. The editor adds a row only with a
-source in `sources.md`. شو is not a marker here: it is also heard in
-the UAE (gulf-reader pack, `emirati-markers`).
-A word on no table stays `unsure` with the attested-usage check.
+ Not in the table, because no source was read for it: any other word. The editor
+adds a row only with a source in `sources.md`. شو is not a marker here: it is
+also heard in the UAE (gulf-reader pack, `emirati-markers`). A word on no table
+stays `unsure` with the Arabic gate (4me).
 
 Dialect models are not used: Lahja (MARBERT) is non-commercial,
 the CAMeL-Lab NADI model is unstable on short Gulf lines, and neither
@@ -82,7 +71,7 @@ register.
 ### 3. Second check by Claude Opus (playbook)
 
 Who: the system sends the Arabic to Claude Opus (the `arabic-second`
-seat of `org/runtime.json`, `claude-opus-5-5`); the Arabic editor
+seat of `org/runtime.json`, `claude-opus-5-6`); the Arabic editor
 records the answer. Claude Sonnet wrote it and Opus checks it.
 Gemini never touches Arabic (`LEDGER.md` 4mn): no Arabic text,
 speech or lettering goes to a Gemini model. No agent holds a key;

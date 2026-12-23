@@ -1,0 +1,10 @@
+Line audit, scope sites: live scenario, 23 December 2026.
+Real code of site-booking, site-shop, site-deploy and site-blog.
+Calendar, payment door, DNS host and web host are stand-ins: no
+live service was called and nothing was sent.
+
+ok   booking moved half an hour, one calendar event 2026-12-28T10:30:00+04:00
+ok   a negative count from the browser is refused 
+ok   one payment page and one refund for one order total 10500 fils
+ok   a DNS change stopped part way is put back change-failed
+ok   an Arabic blog post goes live on the released hash https://demo.vercel.exam

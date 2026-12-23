@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 An invented Sharjah studio measures hours from client message to
-first reply on its retainer inbox. The agreed limit is 48 hours.
+first reply on its package inbox. The agreed limit is 48 hours.
 Twelve weekly medians from a quiet quarter form the baseline; seven
 new weeks follow. Data file (`data.json`):
 

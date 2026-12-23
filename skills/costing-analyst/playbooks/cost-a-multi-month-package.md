@@ -18,12 +18,11 @@ The brief period by period; the written spec lines (sizes, 4K); the
 3. Cost each period on its own sheet: posts at their classes, the
    month lines, the rival reads, any render
    ([GPU](../frameworks/gpu-render-lines.md)), any landscape cut.
-4. Each period's price is the owner's fixed price, not worked from the
-   cost. Never round a line, never round the three periods again.
-5. The package figure is the sum of the period prices. A single sheet
-   rounded once on the summed cost differs by up to AED 10 for the period;
-   show it as a note for the Managing Director, say which is used (the
-   sum: the client pays each period's price) and why.
+4. Never round a line, never round the three periods again.
+5. The package figure is the sum of the period costs. A single sheet
+   built once on the summed cost can differ by a few cents; show it as
+   a note for the Managing Director, say which is used (the sum) and
+   why.
 6. Show for each period the price if all posts are pictures and if all
    are films.
 7. Phasing is the three period prices. The client sees counts and
@@ -69,7 +68,6 @@ About an hour for three periods; a change of mix, ten minutes a period.
 - Fits: two or more periods whose mix changes (launch, campaign,
   season). Does not fit: a steady period repeated; one sheet times the
   periods is fine when each period is the same.
-- Round each period, sum the periods: the client pays each period's
-  price. Near alternative, round once on the summed cost: up to AED 10
-  a period cheaper; shown as a note, not used.
+- Cost each period, sum the periods. Near alternative, one sheet on
+  the summed cost: a few cents apart; shown as a note, not used.
 - A period 30 days after the card is re-read before issue; name which.

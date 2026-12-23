@@ -1,88 +1,62 @@
 VERDICT: approved
 
-I checked the two points left open in review 2 against the concepts as
-corrected. I also checked that the revision did not undo the fifteen
-points already fixed. I judged against the signed brief, the suite
-record, the business read and the kept brand. Both open points are now
-fixed. The fifteen earlier fixes still hold. The revision introduced no
-new fault and breaks no signed fact. The council need not re-sit.
+Both open changes are made, and the revision introduces no new fault. All
+eleven points from the first review are now closed on concept `card-s-3`.
 
-## Points open after review 2
+## The two points left open
 
-4. **council-1 message: fixed.** The message now reads "MubinFlow speaks
-   to UAE owners and managers in Modern Standard Arabic, with English its
-   equal." This is the wording review 2 asked for. It no longer claims
-   anything about every page, so the carried-over Privacy and Terms, the
-   client's product descriptions and the client's later edits are not
-   vouched for. The Arabic-first idea stays.
-17. **sourcesRead version: fixed.** The client-brief entry now cites the
-    brief by what the record proves: signed off and client-confirmed on
-    2026-12-18 (Status: Confirmed, nothing open). The "client-brief v4"
-    label is gone. The unsupported counter note is gone.
-    - Hand-off, not a fault in this document: the business read's Source
-      line still says "client-brief v2". Its owner updates it to the same
-      wording, as review 2 recorded.
+**A. Marketing screens, origin and label (first review, point 6): fixed.**
 
-## Points fixed in review 2, still holding
+- `sourcesRead`, client-brief entry: it now says the Marketing screens were
+  recorded on the order after the brief. That agrees with the order's record.
+- `sourcesRead`, product-screen-inventory entry: the open item is gone. The
+  screens are stated as real screens of the live app, demo with fictional
+  data.
+- `productAndWork`: the condition is removed, and both products carry the same
+  label.
+- `layout`, line 4: the demo label covers both products' screens.
+- `heroTreatment`: each group has its Live mark and its label. The front
+  screens, equal height and reading order are kept.
+- `pagePicture.prompt`: the label sits beside each group on the first screen,
+  and again in the Marketing section.
 
-1. **Marketing reading as live: fixed.** Every early Start Marketing
-   carries the bilingual Not live yet note. In council-1 to council-4 it
-   is in the hero. In council-5 it is in the expanded dock. The header
-   buttons stay bare.
-2. **Outlined button and focus colours: fixed.** All five name the text,
-   border, ground and focus ring.
-3. **council-1 Arabic marks and actions: fixed.**
-5. **council-1 Arabic headline: fixed.** It carries the full sense.
-6. **council-1 company lines: fixed.** They are used as given.
-7. **council-1 scroll scrub: fixed.** It follows the screenshot's own
-   direction and never mirrors it.
-8. **council-2 labels: fixed.** They are 13px, sentence case, in both
-   scripts.
-9. **council-3 subline: fixed.**
-10. **council-3 ledger: fixed.** It is typeset sentences with no marks,
-    on its own band, never next to a screen.
-11. **council-4 centralIdea: fixed.** It closes on the two actions on
-    empty ground.
-12. **council-4 hero line: fixed.**
-13. **council-4 Arabic edition: fixed.** The Arabic editor's approval
-    stays an open item.
-14. **council-5 first screen: fixed.** A tall centred crop rises from the
-    dock, distinct from the other four.
-15. **council-5 subline: fixed.**
-16. **council-5 selector and scroll: fixed.** The visitor's choice holds,
-    and scroll label changes are not announced.
+**B. The dash device in the picture (second review): fixed.**
 
-## Signed facts, re-checked for this revision
+- `pagePicture.prompt` now asks for a #5B6471 hairline leading to each heading.
+  This matches the dash rule in `lookAndFeel`, so the picture carries the
+  device that makes the page ours.
 
-- **Product names and statuses: match the suite record in all five.**
-  The Live mark is on MubinFlow for Insurance Brokers alone. MubinFlow
-  Marketing is Not live yet. The six named products show Coming soon
-  with no action.
-- **Footer lines: word for word in all five prompts.** There is no TRN.
-- **Brand:**
-  - Only the seven kept colours are used, with no pure white.
-  - The logo is a kept wordmark file.
-- **Pages and form:** The pages are the six signed pages. The only form
-  is on Contact, and it opens with the product preselected.
-- **Assets:**
-  - No Marketing screenshot is used. Marketing uses a made picture.
-  - Supplied screens are placed unaltered and tagged Example data.
-  - No prices, figures, customers or "AI" wording appear.
+## Points fixed earlier
 
-## Next step
+- Points 1 to 5 and 7 to 11 were fixed by the last review. This revision undoes
+  none of them.
+- The `corrections` entries for `heroTreatment` and `layout` match the new
+  wording.
 
-Hold the five for the client's go, as conceptReview records. Two items
-stay open, and neither blocks this sign-off:
+## Signed facts
 
-- The Arabic editor approves the Arabic notes, headlines and marks
-  before build.
-- The business read's owner aligns its Source line.
+- Both product names and their Live status match the suite record.
+- MubinFlow - Insurance Brokers leads to Contact with the product chosen.
+  MubinFlow - Marketing opens the client app.
+- The changed fields add no price, figure, promise, rival or further product.
+- The kept palette and official logo files are respected. The paper wordmark is
+  placed afterwards and never redrawn.
+
+## Why it passes
+
+The page opens on the working software of two complete sector systems, at equal
+scale, with one named action for each. It then tours both products, repeats
+their actions and closes on the maker and licence lines. The dash of the shared
+wordmark ties the sections together. This is a whole page design, true to the
+owner's picked card and to the scale of the company.
+
+I ask for no further change to this document.
 
 ---
 
 Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
-Model: claude-opus-5-5
-Tokens: 73546 in, 2710 out, 0 thinking
-Cost: USD 0.5823
+Model: claude-opus-5-6
+Tokens: 209329 in, 1990 out, 0 thinking
+Cost: USD 0.4049

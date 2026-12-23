@@ -1,0 +1,221 @@
+filed: 2026-12-21
+TAP version 13
+# Subtest: a dialogue with a speaker is made through the order
+ok 1 - a dialogue with a speaker is made through the order
+  ---
+  duration_ms: 5.184202
+  type: 'test'
+  ...
+# Subtest: a dialogue with no speaker plans no call, as before
+ok 2 - a dialogue with no speaker plans no call, as before
+  ---
+  duration_ms: 0.349884
+  type: 'test'
+  ...
+# Subtest: a speaker that cannot be used is refused before any call
+ok 3 - a speaker that cannot be used is refused before any call
+  ---
+  duration_ms: 0.292454
+  type: 'test'
+  ...
+# Subtest: the voice is carried to the speaking shot, not a silent one
+ok 4 - the voice is carried to the speaking shot, not a silent one
+  ---
+  duration_ms: 1.422542
+  type: 'test'
+  ...
+# Subtest: a dub kept without a re-timed mouth is recorded as such
+ok 5 - a dub kept without a re-timed mouth is recorded as such
+  ---
+  duration_ms: 3.226729
+  type: 'test'
+  ...
+# Subtest: layDub puts the dub under the picture with ffmpeg
+ok 6 - layDub puts the dub under the picture with ffmpeg
+  ---
+  duration_ms: 201.286218
+  type: 'test'
+  ...
+# Subtest: website: the file is valid and covers every rival and aspect
+ok 7 - website: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 9.03886
+  type: 'test'
+  ...
+# Subtest: logo: the file is valid and covers every rival and aspect
+ok 8 - logo: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 0.682975
+  type: 'test'
+  ...
+# Subtest: social-content: the file is valid and covers every rival and aspect
+ok 9 - social-content: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 1.580595
+  type: 'test'
+  ...
+# Subtest: seo-geo: the file is valid and covers every rival and aspect
+ok 10 - seo-geo: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 0.433562
+  type: 'test'
+  ...
+# Subtest: social-campaigns: the file is valid and covers every rival and aspect
+ok 11 - social-campaigns: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 2.077681
+  type: 'test'
+  ...
+# Subtest: the rivals include the filed sources and the 4iq and 4ip picks
+ok 12 - the rivals include the filed sources and the 4iq and 4ip picks
+  ---
+  duration_ms: 0.409186
+  type: 'test'
+  ...
+# Subtest: the gate refuses a service with an open row
+ok 13 - the gate refuses a service with an open row
+  ---
+  duration_ms: 9.316694
+  type: 'test'
+  ...
+# Subtest: the gate opens when every row is closed with proof
+ok 14 - the gate opens when every row is closed with proof
+  ---
+  duration_ms: 3.053889
+  type: 'test'
+  ...
+# Subtest: planted: one open row blocks an otherwise closed service
+ok 15 - planted: one open row blocks an otherwise closed service
+  ---
+  duration_ms: 0.877388
+  type: 'test'
+  ...
+# Subtest: planted: a missing aspect for a rival is named
+ok 16 - planted: a missing aspect for a rival is named
+  ---
+  duration_ms: 1.131003
+  type: 'test'
+  ...
+# Subtest: planted: closed without proof, or with a missing file
+ok 17 - planted: closed without proof, or with a missing file
+  ---
+  duration_ms: 2.261572
+  type: 'test'
+  ...
+# Subtest: planted: an exception must name 4so and a listed kind
+ok 18 - planted: an exception must name 4so and a listed kind
+  ---
+  duration_ms: 13.198489
+  type: 'test'
+  ...
+# Subtest: planted: an exception status without an exception, and back
+ok 19 - planted: an exception status without an exception, and back
+  ---
+  duration_ms: 13.960935
+  type: 'test'
+  ...
+# Subtest: planted: unknown rival, bad aspect, duplicate id, empty gap
+ok 20 - planted: unknown rival, bad aspect, duplicate id, empty gap
+  ---
+  duration_ms: 1.653277
+  type: 'test'
+  ...
+# Subtest: planted: both or neither of aspect and capability
+ok 21 - planted: both or neither of aspect and capability
+  ---
+  duration_ms: 0.862211
+  type: 'test'
+  ...
+# Subtest: text may be a list of lines; a list of non-text is refused
+ok 22 - text may be a list of lines; a list of non-text is refused
+  ---
+  duration_ms: 3.577534
+  type: 'test'
+  ...
+# Subtest: 4ti: no assistant or Figma app row is open or building
+ok 23 - 4ti: no assistant or Figma app row is open or building
+  ---
+  duration_ms: 3.599265
+  type: 'test'
+  ...
+# Subtest: planted 4ti: an open app row fails; the exception passes
+ok 24 - planted 4ti: an open app row fails; the exception passes
+  ---
+  duration_ms: 6.991109
+  type: 'test'
+  ...
+# Subtest: 4tj: no template row is open or building
+ok 25 - 4tj: no template row is open or building
+  ---
+  duration_ms: 1.64407
+  type: 'test'
+  ...
+# Subtest: planted 4tj: an open template row, or a wrong ledger, fails
+ok 26 - planted 4tj: an open template row, or a wrong ledger, fails
+  ---
+  duration_ms: 8.955994
+  type: 'test'
+  ...
+# Subtest: 4tk: no skipped row is open or building
+ok 27 - 4tk: no skipped row is open or building
+  ---
+  duration_ms: 1.81903
+  type: 'test'
+  ...
+# Subtest: planted 4tk: each skipped kind, and a client newsletter
+ok 28 - planted 4tk: each skipped kind, and a client newsletter
+  ---
+  duration_ms: 4.093724
+  type: 'test'
+  ...
+# Subtest: planted 4ti: other rows are not taken for apps
+ok 29 - planted 4ti: other rows are not taken for apps
+  ---
+  duration_ms: 0.149468
+  type: 'test'
+  ...
+# Subtest: docs/plan/rival-gaps.md is the generated index
+ok 30 - docs/plan/rival-gaps.md is the generated index
+  ---
+  duration_ms: 5.069081
+  type: 'test'
+  ...
+# Subtest: 4ue: the four owner exceptions pass, on those ids only
+ok 31 - 4ue: the four owner exceptions pass, on those ids only
+  ---
+  duration_ms: 1.753636
+  type: 'test'
+  ...
+# Subtest: planted 4ue: the ground on any other row is refused
+ok 32 - planted 4ue: the ground on any other row is refused
+  ---
+  duration_ms: 2.352889
+  type: 'test'
+  ...
+# Subtest: planted 4ue: a wrong kind on a listed id is refused
+ok 33 - planted 4ue: a wrong kind on a listed id is refused
+  ---
+  duration_ms: 2.258646
+  type: 'test'
+  ...
+# Subtest: 4wb: a self-serve exception passes, another kind is refused
+ok 34 - 4wb: a self-serve exception passes, another kind is refused
+  ---
+  duration_ms: 1.362439
+  type: 'test'
+  ...
+# Subtest: 4wd: app-edits and studio-meetings pass, others are refused
+ok 35 - 4wd: app-edits and studio-meetings pass, others are refused
+  ---
+  duration_ms: 1.125466
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 278.637873

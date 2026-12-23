@@ -126,7 +126,11 @@ export function marketingDaysLeft(input: { date: string; period: string }):
   { ok: true; days: number } | Refused {
   const p = marketingPeriodOf(input.period);
   const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.date);
-  if (!p || !d || Number.isNaN(Date.parse(input.date))) {
+  const at = d && Date.parse(input.date);
+  // Date.parse rolls "2026-02-30" over to March: only a date that
+  // survives the round trip is on the calendar
+  if (!p || !d || at === null || Number.isNaN(at)
+    || new Date(at as number).toISOString().slice(0, 10) !== input.date) {
     return marketingRefuse("bad-date", "A date or a period is not valid.");
   }
   return { ok: true, days: marketingDaysBetween(input.date, p.end) };

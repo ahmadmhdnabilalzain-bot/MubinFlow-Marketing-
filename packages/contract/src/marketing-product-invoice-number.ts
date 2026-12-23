@@ -1,5 +1,6 @@
 // The number an invoice carries, kept so that two charges can never
 // share one.
+import { marketingDubaiDay } from "./marketing-period";
 import { z } from "zod";
 import { Timestamp } from "./primitives";
 import { MarketingId } from "./marketing-id";
@@ -41,6 +42,6 @@ export const MarketingInvoiceNumber = z.strictObject({
   charge: MarketingId,
   client: MarketingClientId,
   issuedAt: Timestamp,
-}).refine((n) => n.issuedAt.slice(0, 4) === String(n.year),
+}).refine((n) => Number(marketingDubaiDay(n.issuedAt).slice(0, 4)) === n.year,
   { message: "the year is the year it was issued", path: ["year"] });
 export type MarketingInvoiceNumber = z.infer<typeof MarketingInvoiceNumber>;

@@ -51,8 +51,28 @@ export function briefProblems(text) {
   if (!/report|send_message/i.test(text)) out.push('no report target');
   return out;
 }
-const briefs = () => fs.readdirSync(path.join(ROOT, 'docs/briefs'))
-  .filter((n) => n.endsWith('.md'));
+// Only the files of the folder are briefs: a subfolder such as
+// attachments/ holds material for a brief, not a brief, and the lead's
+// own notes are sent to no worker.
+export const briefFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true })
+  .filter((e) => e.isFile() && e.name.endsWith('.md')
+    && e.name !== 'lead-notes.md').map((e) => e.name);
+const briefs = () => briefFiles(path.join(ROOT, 'docs/briefs'));
+
+test('1a: attachments are not briefs; a real brief missing a part fails',
+  () => {
+    const dir = tmp();
+    fs.mkdirSync(path.join(dir, 'attachments'));
+    fs.writeFileSync(path.join(dir, 'attachments', 'note.md'), 'no role\n');
+    fs.writeFileSync(path.join(dir, 'good.md'),
+      'ROLE: WORKER\nBranch x. Report to lead.\n');
+    fs.writeFileSync(path.join(dir, 'bad.md'),
+      'ROLE: WORKER\nBranch x. Nothing else.\n');
+    assert.deepEqual(briefFiles(dir).sort(), ['bad.md', 'good.md']);
+    const bad = briefFiles(dir).filter((n) => briefProblems(
+      fs.readFileSync(path.join(dir, n), 'utf8')).length > 0);
+    assert.deepEqual(bad, ['bad.md']);
+  });
 
 test('1a: a brief lacking ROLE, branch or report target fails', () => {
   const ok = 'ROLE: WORKER\nBranch x. Report to lead.';
@@ -212,8 +232,11 @@ export function scraperProblems({ tools, deps, uses }) {
 const facts = () => {
   const names = ORG.flatMap((id) => [...agentHead(id).matchAll(
     /type: custom\n\s+name: (\w+)/g)].map((m) => m[1]));
-  const pkgs = fs.readdirSync(path.join(ROOT, 'packages')).map((p) =>
-    json(`packages/${p}/package.json`));
+  // a folder with no package.json (a package dropped from the tree whose
+  // ignored node_modules stayed behind) is not a package
+  const pkgs = fs.readdirSync(path.join(ROOT, 'packages')).filter((p) =>
+    fs.existsSync(path.join(ROOT, 'packages', p, 'package.json')))
+    .map((p) => json(`packages/${p}/package.json`));
   const deps = pkgs.flatMap((p) => Object.keys({ ...p.dependencies,
     ...p.devDependencies }));
   const src = ['packages', 'apps'].flatMap((d) => srcFiles(
@@ -268,7 +291,7 @@ test('4bx: each cleared provider adapter has a pack an agent holds', () => {
     ['adapter-newco.ts: unknown']);
   assert.deepEqual(adapterProblems(['sync-x.ts'], {}, []),
     ['sync: adapter with no clearance record']);
-  for (const p of ['blender', 'higgsfield', 'elevenlabs', 'gemini',
+  for (const p of ['blender', 'elevenlabs', 'gemini',
     'google-data', 'scrapecreators']) {
     assert.ok(holders(p).length > 0, `${p} held by an agent`);
   }
@@ -341,15 +364,16 @@ test('4gm: packs pin the one-click Connect route', () => {
     /Connect button/);
 });
 
-// 4gl: the content package is a zip, the agency says plainly it does
-// not post, and no account is connected for it.
-test('4gl: the content package is a zip the agency does not post', () => {
+// 4gl, replaced by 4ul and 4un in the packs: the content service posts
+// through the client's connected accounts; the zip is the fallback for an
+// item that cannot be connected. The agent text follows 4un.
+test('4gl: the content hand-off is a fallback zip (packs, 4ul)', () => {
   const play = rd('skills/social-media-manager/playbooks/'
     + 'content-package-handoff.md').replace(/\s+/g, ' ');
-  assert.match(play, /does not post/);
+  assert.match(play, /connected accounts/);
   assert.match(play, /Zip it as one file and attach it to the client's/);
-  assert.match(rd('agents/social-media-manager/agent.md'),
-    /content package \(a zip; the agency does not post\)/);
+  assert.match(rd('agents/social-media-manager/agent.md').replace(/\s+/g,
+    ' '), /Social is two services: content creation and scheduling/);
   const route = json('org/services.json').routes.find(
     (r) => r.id === 'content');
   assert.ok(route && !route.services.includes('paid'));
@@ -424,15 +448,16 @@ test('4je: a role pack names only tools its agent may call', () => {
   assert.deepEqual(callerProblems('copywriter', plant, table), []);
 });
 
-// 4gj, 4gk: each service is sold on its own, intake is by straight
-// questions, property is served again with its permits (4hb). A route
+// 4gj, 4gk: each service is sold on its own, intake is a conversation
+// (4lq), property is served again with its permits (4hb). A route
 // for UGC and one for SEO alone cannot be added in owned files
 // (ROUTE_IDS and SERVICE_IDS are in tools/lib).
-const OWNER_LINES = [/Intake is by straight questions/,
-  /\[4gi\]/, /\[4gh\]/, /\[4gk, 4hb\]/, /\[4gl, 4gm, 4gq\]/,
-  /Clinics, finance, food and\s+education give one sector document/];
+const OWNER_LINES = [/Intake is a conversation/,
+  /\[4gi, 4qp, 4qz\]/, /\(4gh\)/, /\[4gk, 4hb\]/, /\[4uk, 4ul, 4un,\s4uo\]/,
+  /Clinics, finance, food and education give one sector document/];
 export function ownerLineProblems(text) {
-  return OWNER_LINES.filter((re) => !re.test(text)).map(String);
+  const flat = text.replace(/\s+/g, ' ');
+  return OWNER_LINES.filter((re) => !re.test(flat)).map(String);
 }
 
 test('4gj 4gk: services on their own, straight questions, sectors', () => {

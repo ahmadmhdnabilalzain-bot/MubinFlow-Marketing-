@@ -1,0 +1,211 @@
+// The website-order job's port over the flow's own records and
+// functions (packages/worker-service WebsiteOrderPorts). State comes
+// from `nextStep` and the order file; a step is run by calling the
+// flow's `main` in this process (no shell, no copy of its logic). Paid
+// steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
+  siteApproval } from './site-approval.mjs';
+import { requeueUnapproved } from './site-requeue.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { stateOf } from './website-state.mjs';
+import { allowance, BOUND, JUDGE, judgeStep, runBound }
+  from './website-steps.mjs';
+import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
+import { takeAdjustments } from './concept-adjust-bridge.mjs';
+import { takePictureAsks } from './picture-again.mjs';
+import { isCardStep, runCardStep } from './card-steps.mjs';
+import { MATCH } from './build-match-key.mjs';
+import { buildMatchStep } from './build-match-step.mjs';
+import { CARDS } from './card-deps.mjs';
+import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
+import { siteLaunchStep, watchLaunch } from './site-launch-step.mjs';
+import { launchView } from './site-launch-view.mjs';
+
+export { stateOf };
+/** The job number a model call is metered under: the order's own, else
+ * the internal job folder that sits beside the order's folder. */
+export function jobNumberOf(file, id) {
+  const o = readJson(file);
+  if (o.jobNumber) return o.jobNumber;
+  const jobs = path.resolve(path.dirname(file), '..', '..');
+  const inner = `INT-${id}`;
+  return fs.existsSync(path.join(path.dirname(file), 'internal', inner))
+    || fs.existsSync(path.join(jobs, 'internal', inner)) ? inner : id;
+}
+const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+
+/** The products a step needs that nothing else makes, in order: those
+ * the order does not hold yet. The copy comes after the brand sheet it
+ * needs; the build's documents are made before the design. */
+const SITE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet',
+  'website-copy'];
+const held = (o, a) => (SITE_APPROVED.includes(a)
+  ? buildable(o, a) : o.signed?.includes(a));
+const missing = (o) => SITE.filter((a) => !held(o, a));
+// a card order holds no council: its first later step makes the read
+const readFirst = (o) => (o.businessRead ? [] : ['business-read']);
+const PRE = {
+  'council-record': readFirst,
+  'website-visuals': readFirst,
+  'website-design': missing,
+  'website-build': missing,
+};
+
+/** What the client's page needs when documents wait for approval: one
+ * step for all that wait, never one each. */
+function approvalNeed(order) {
+  const { due, blocked } = siteApproval(order);
+  if (due.length === 0) return [];
+  const names = due.map((d) => `${d.artifact} v${d.version}`).join(', ');
+  if (blocked.length > 0) {
+    return [`the one approval opens when ${blocked.join(', ')} also wait; `
+      + `now waiting: ${names}`];
+  }
+  return [`one client approval is due: show ${names} on the client's page `
+    + 'with one Approve and typed word, which runs '
+    + `\`signoff <order> ${SITE_APPROVAL} --typed <word> `
+    + `--versions ${due.map((d) => `${d.artifact}=${d.version}`)
+      .join(',')}\``];
+}
+
+/** Where the order stands, with the documents the client's one approval
+ * is due for, once all of them wait. */
+function standing(order) {
+  const { due, blocked } = siteApproval(order);
+  // on our own site they are read in the finished site: nothing is due yet
+  const documents = due.length > 0 && blocked.length === 0
+    && !due.every((d) => readInSite(order, d.artifact))
+    ? due.map((d) => `${d.artifact}=${d.version}`).join(',') : null;
+  return { ...stateOf(order), ...(documents ? { documents } : {}) };
+}
+
+/** Makes each missing product once, by the flow's own `make`. A wait
+ * (held review, client approval) stops the step cleanly; the others are
+ * still made where their needs stand, and a product that needs a waiting
+ * one waits with it. */
+export async function makePre(flow, file, step, jobNumber) {
+  const waiting = [];
+  const failed = [];
+  // what only our seats signed goes back to the client, or is made again
+  if (PRE[step] === missing) requeueUnapproved(file);
+  for (const pre of PRE[step]?.(readJson(file)) ?? []) {
+    process.exitCode = 0;
+    await flow.main(['make', file, pre, '--job-number', jobNumber]);
+    const order = readJson(file);
+    const wait = order.waits?.[pre]
+      ?? (order.awaiting?.some((a) => a.artifact === pre)
+        ? "waits for the client's approval on their page" : null);
+    if (wait) waiting.push(`${pre}: ${wait}`);
+    else if (process.exitCode) failed.push(`${pre} was refused by the flow`);
+  }
+  process.exitCode = 0;
+  if (waiting.length > 0) {
+    return { ok: false, code: 'not-connected',
+      message: [...waiting, ...approvalNeed(readJson(file)),
+        ...failed].join(' | ') };
+  }
+  return failed.length === 0 ? null
+    : { ok: false, code: 'failed', message: failed.join(' | ') };
+}
+
+const ARGV = {
+  'council-record': (f) => ['council', f],
+  'website-concept': (f, n) => ['make', f, 'website-concept',
+    '--job-number', n],
+  'concept-preview': (f, n) => ['make', f, 'concept-preview',
+    '--job-number', n],
+};
+
+/** The port over one order file per id (`files`: id -> path). */
+export function websiteOrderPort(client, files, flow, dry = false,
+  makers = {}, picks = null) {
+  /** The client's pick joins the order at its lock, never before
+   * (LEDGER 4rn): the time it locks while it waits, else null. */
+  const lockPick = async (c, id) => {
+    if (!picks) return null;
+    const rec = await picks.read(c, jobNumberOf(files[id], id));
+    // no order waits on a clock for its pick (LEDGER 4xm, 4yc): the
+    // pick counts at once, whatever lock time an older record carries
+    const at = rec ? rec.lockedAt : picks.now();
+    const r = takeLockedPick(files[id], rec, at);
+    return r.status === 'waiting' ? r.until : null;
+  };
+  /** The client's agreed concept adjustments join the order through
+   * `amend` (LEDGER 4rq); after the lock only the picked concept's. */
+  const takeAdjusts = async (c, id) => {
+    if (picks?.changeAsks) {
+      takePictureAsks(files[id], await picks.changeAsks(c,
+        jobNumberOf(files[id], id)));
+    }
+    if (!picks?.adjustments) return;
+    const list = await picks.adjustments(c, jobNumberOf(files[id], id));
+    const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
+    await takeAdjustments(files[id], list, locked);
+  };
+  /** The client's approval and hosting choice join the order file
+   * (WL-10), once the build stands. */
+  const takeActs = async (c, id) => {
+    if (!picks?.acts || !readJson(files[id]).signed?.includes(
+      'website-build')) return;
+    takeClientActs(files[id], await picks.acts(c,
+      jobNumberOf(files[id], id)));
+  };
+  /** Where the domain stands goes back to the client's page. */
+  const reportDomain = async (c, id) => {
+    const view = launchView(readJson(files[id]));
+    if (view) await picks?.report?.(c, jobNumberOf(files[id], id), view);
+  };
+  return {
+    orders: async () => Object.keys(files),
+    state: async (c, id) => {
+      const waiting = await lockPick(c, id);
+      await takeAdjusts(c, id);
+      await takeActs(c, id);
+      await watchLaunch({ file: files[id], deps: makers[LAUNCH],
+        jobNumber: jobNumberOf(files[id], id) });
+      await reportDomain(c, id);
+      return waiting ? { step: 'pick-lock', until: waiting }
+        : standing(readJson(files[id]));
+    },
+    maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
+    judge: async (c, id, step) => (dry
+      ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
+      : judgeStep({ file: files[id], step, flow,
+        deps: makers[JUDGE] && { ...makers[JUDGE], make: makers[step] },
+        jobNumber: jobNumberOf(files[id], id) })),
+    run: async (c, id, step) => {
+      if (dry) return { ok: true, note: `dry: ${step} not run` };
+      const jobNumber = jobNumberOf(files[id], id);
+      if (LAUNCH_STEPS.includes(step)) {
+        const done = await siteLaunchStep({ file: files[id], step,
+          jobNumber, deps: makers[LAUNCH] });
+        await reportDomain(c, id);
+        return done;
+      }
+      if (isCardStep(readJson(files[id]), step)) {
+        return runCardStep(step, { file: files[id], deps: makers[CARDS],
+          jobNumber, flow });
+      }
+      // the built pages against the approved picture (4qh)
+      if (step === 'build-match') {
+        return buildMatchStep({ file: files[id], flow, jobNumber,
+          deps: makers[MATCH], maker: makers['website-build'] });
+      }
+      // what a step reads is made first, once, by the flow's own `make`
+      // (the seats' runner): the business read before the council
+      // (WL-5), the signed website documents before the design (WL-16)
+      const stop = await makePre(flow, files[id], step, jobNumber);
+      if (stop) return stop;
+      if (BOUND.includes(step)) return runBound(step, { file: files[id],
+        flow, makers, jobNumber });
+      const argv = ARGV[step]?.(files[id], jobNumber);
+      if (!argv) return { ok: false, code: 'failed',
+        message: `no flow function is bound to ${step}` };
+      process.exitCode = 0;
+      await flow.main(argv);
+      return process.exitCode ? { ok: false, code: 'failed',
+        message: `${step} was refused by the flow` } : { ok: true };
+    },
+  };
+}

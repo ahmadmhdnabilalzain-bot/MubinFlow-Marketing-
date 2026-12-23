@@ -8,7 +8,7 @@ import {
   type MarketingConnectorCode,
 } from "@payroll/marketing/marketing";
 import type { TtCtx } from "./ctx";
-import { openSession } from "./session";
+import { openAds } from "./ads-link";
 import { entriesOf, type SpendEntry } from "./spend-join-map";
 import type { AdSpendInput, createTikTokAdSpend } from "./ads-read";
 
@@ -25,7 +25,8 @@ export const ADS_GRANT = ADS_GRANTS[0];
 export const NO_ADS = "this link does not include ad reporting; "
   + "reconnect with ad access";
 
-type Ans = Promise<MarketingAnswer<{ spend: SpendEntry[] },
+type Ans = Promise<MarketingAnswer<{ spend: SpendEntry[];
+  notRead: { what: string; why: string }[] },
   MarketingConnectorCode>>;
 type Asked = { platform?: string; from?: string; to?: string;
   advertiserId?: string; account?: string };
@@ -34,20 +35,24 @@ export function tiktokReadSpend(ctx: TtCtx,
   reader: ReturnType<typeof createTikTokAdSpend>) {
   return async (client: string, input: unknown): Ans => {
     const i = (input ?? {}) as Asked;
-    if (i.platform !== "tiktok") return marketingRefuse("invalid-input",
-      "platform");
-    const o = await openSession(ctx, client);
+    if (i.platform !== "tiktok-ads" && i.platform !== "tiktok") {
+      return marketingRefuse("invalid-input", "platform");
+    }
+    const o = await openAds(ctx, client);
     if (!o.ok) return o;
     const held = o.session.scopes;
     if (held && !ADS_GRANTS.some((g) => held.includes(g))) {
       return marketingRefuse("not-permitted", NO_ADS);
     }
     const r = await reader.readAdSpend(client, { from: i.from,
-      to: i.to, advertiserId: i.advertiserId ?? i.account } as
+      to: i.to, advertiserId: i.advertiserId ?? i.account
+        ?? o.session.advertisers?.[0] } as
       AdSpendInput);
     if (!r.ok) return r;
     const e = entriesOf(r.read.rows);
-    return e.ok ? marketingOk({ spend: e.spend })
+    // What the reader could not read goes with the figures.
+    return e.ok ? marketingOk({ spend: e.spend,
+      notRead: r.read.notRead })
       : marketingRefuse("platform-error", e.why);
   };
 }

@@ -11,9 +11,8 @@ Each item passes or fails on evidence in the sheet.
 - [ ] Claude lines use the model in `org/runtime.json` or say which.
 - [ ] Generations are at 1 / 0.9 of the published unit price; text
       runs are counted from playbook steps; no retry factor or
-      revision allowance; an extra round is a change order, paid
-      first, on its own line.
-- [ ] No line, row or allowance for the one free revision: it is on
+      revision allowance; a third round is refused plainly.
+- [ ] No line, row or allowance for the two rounds: it is on
       the agency, covered by the fixed price (LEDGER 4gg). A free-revision
       line on the sheet is a fail.
 - [ ] One generation a piece; each paid resize is its own line; a
@@ -57,14 +56,14 @@ Each item passes or fails on evidence in the sheet.
       the plan costed is the one the agent chose or the client asked.
 - [ ] A shoot is the shooter's price + 20%, never cost times a number; before
       the sign-up the shooter's price is the higher end of three named,
-      dated UAE sources. A quote far from AED 2,000 (venue) or AED
-      4,000 (product set) is flagged and explained, not forced.
+      dated UAE sources. A quote far from the two earlier ones is
+      flagged and explained, not forced.
 - [ ] Every other real-world service is its own line at the higher
       end of three named, dated sources: no cost times a number, no margin.
 - [ ] A price that cannot be read leaves the quotation waiting, with
       what is missing named; no guessed figure.
 - [ ] The shoot has a booking date before the first piece that uses
-      it; a reshoot is a change order, paid first.
+      it; a reshoot is a new order, paid first.
 - [ ] No licence line unless the client asked for one.
 - [ ] The all-pictures and all-films prices are shown.
 - [ ] No client name, figure or secret from a real client.

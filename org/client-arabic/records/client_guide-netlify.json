@@ -1,0 +1,299 @@
+{
+ "version": 1,
+ "subject": "client:guide-netlify",
+ "textHash": [
+  "b10b3dbca5edd6543afab00dececd82c1d13756d13a6ea1dd32c",
+  "0efd2d4abf8d"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-netlify.title",
+   "ar": "‏Netlify: نشر موقعك وإضافة اسم نطاقك",
+   "en": [
+    "Netlify: publish your website and add your domain ",
+    "name"
+   ]
+  },
+  {
+   "id": "client.guide-netlify.intro",
+   "ar": [
+    "تستطيع Netlify نشر مجلد موقعك بالسحب والإفلات. ",
+    "وتمنح الموقع فورًا عنوانًا مجانيًا ينتهي باللاحقة ",
+    "`netlify.app`، ثم يمكنك إضافة اسم نطاقك الخاص."
+   ],
+   "en": [
+    "Netlify can publish your website folder by drag and ",
+    "drop. It gives the site a free address ending in ",
+    "`netlify.app` at once. You can then add your own ",
+    "domain name."
+   ]
+  },
+  {
+   "id": "client.guide-netlify.s1",
+   "ar": [
+    "فُكَّ ضغط الملف الذي تسلّمته. أنشئ مجلدًا جديدًا ",
+    "وانسخ إليه كل ملف ومجلد باستثناء `guide` ",
+    "و`README.txt`."
+   ],
+   "en": [
+    "Unzip your delivery. Make a new folder and copy ",
+    "into it every file and folder except `guide` and ",
+    "`README.txt`."
+   ]
+  },
+  {
+   "id": "client.guide-netlify.s2",
+   "ar": [
+    "سجّل الدخول إلى Netlify وافتح صفحة النشر «Drag and ",
+    "Drop». اسحب مجلدك الجديد وأفلته في منطقة «Deploy»."
+   ],
+   "en": [
+    "Sign in to Netlify and open its `Drag and Drop` ",
+    "publisher page. Drag your new folder into the ",
+    "`Deploy` zone."
+   ]
+  },
+  {
+   "id": "client.guide-netlify.s3",
+   "ar": [
+    "يصبح موقعك متاحًا على عنوان من Netlify. افتحه وتحقق ",
+    "من الصفحات."
+   ],
+   "en": [
+    "Your website goes live on a Netlify address. Open ",
+    "it and check the pages."
+   ]
+  },
+  {
+   "id": "client.guide-netlify.s4",
+   "ar": "افتح «Domain management» وأضف اسم نطاقك إلى الموقع.",
+   "en": [
+    "Open `Domain management` and add your domain name ",
+    "to the site."
+   ]
+  },
+  {
+   "id": "client.guide-netlify.s5",
+   "ar": [
+    "للعنوان `www` أضف سجل `CNAME` لدى مزوّد DNS الخاص ",
+    "بك، بحيث يكون المضيف `www` ويشير إلى عنوانك على ",
+    "Netlify، مثل `brave-curie-12345.netlify.app`."
+   ],
+   "en": [
+    "For `www`, add a `CNAME` record at your DNS ",
+    "provider with `www` as the host, pointing to your ",
+    "Netlify address, for example ",
+    "`brave-curie-12345.netlify.app`."
+   ]
+  },
+  {
+   "id": "client.guide-netlify.s6",
+   "ar": [
+    "للاسم الرئيس أضف سجل `ALIAS` أو `ANAME` أو `CNAME` ",
+    "المسطّح يشير إلى `apex-loadbalancer.netlify.com`. ",
+    "وإن لم يوفّر مزوّد DNS لديك أيًّا منها فاستخدم ",
+    "تفاصيل سجل `A` التي تعرضها Netlify ضمن «Pending DNS ",
+    "verification»."
+   ],
+   "en": [
+    "For the main name, add an `ALIAS`, `ANAME` or ",
+    "flattened `CNAME` record pointing to ",
+    "`apex-loadbalancer.netlify.com`. If your DNS ",
+    "provider offers none of these, use the `A` record ",
+    "details that Netlify shows under `Pending DNS ",
+    "verification`."
+   ]
+  },
+  {
+   "id": "client.guide-netlify.s7",
+   "ar": "احفظ. وقد يستغرق انتشار الإعدادات يومًا كاملًا.",
+   "en": [
+    "Save. It may take a full day for the settings to ",
+    "spread."
+   ]
+  },
+  {
+   "id": "client.guide-netlify.n1",
+   "ar": [
+    "لنشر تحديث لاحقًا اسحب المجلد الجديد وأفلته في ",
+    "منطقة «Deploy» مرة أخرى."
+   ],
+   "en": [
+    "To publish an update later, drag the new folder ",
+    "into the `Deploy` zone again."
+   ]
+  },
+  {
+   "id": "client.guide-netlify.n2",
+   "ar": [
+    "تصدر Netlify شهادة مجانية لاسم نطاقك من تلقاء ",
+    "نفسها. وتجد التفاصيل في صفحة HTTPS."
+   ],
+   "en": [
+    "Netlify issues a free certificate for your domain ",
+    "name by itself. The HTTPS page has the details."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:33:28.452Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "2b5d0cc630a22cb11a30d1712cf7841cad8cb5991b28889da444",
+    "b42da635a4a7"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.guide-netlify.title",
+     "excerpt": "Netlify:",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏Netlify:",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "d471e5004efad12110591e5ed26e57a0179262ab7f80114a486f",
+    "d909dde41bf4"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-netlify.s2",
+       "fault": [
+        "the screen labels `Drag and Drop` and `Deploy` are ",
+        "in backticks, not « » as the house rule requires."
+       ],
+       "fix": [
+        "سجّل الدخول إلى Netlify وافتح صفحة النشر «Drag and ",
+        "Drop». اسحب مجلدك الجديد وأفلته في منطقة «Deploy»."
+       ]
+      },
+      {
+       "line": "client.guide-netlify.s4",
+       "fault": [
+        "the screen label `Domain management` is in ",
+        "backticks, not « »."
+       ],
+       "fix": "افتح «Domain management» وأضف اسم نطاقك إلى الموقع."
+      },
+      {
+       "line": "client.guide-netlify.s6",
+       "fault": [
+        "the screen label `Pending DNS verification` is in ",
+        "backticks, not « ». The record types and the ",
+        "address stay in backticks, as they are code and not ",
+        "screen labels."
+       ],
+       "fix": [
+        "للاسم الرئيس أضف سجل `ALIAS` أو `ANAME` أو `CNAME` ",
+        "المسطّح يشير إلى `apex-loadbalancer.netlify.com`. ",
+        "وإن لم يوفّر مزوّد DNS لديك أيًّا منها فاستخدم ",
+        "تفاصيل سجل `A` التي تعرضها Netlify ضمن «Pending DNS ",
+        "verification»."
+       ]
+      },
+      {
+       "line": "client.guide-netlify.n1",
+       "fault": "the screen label `Deploy` is in backticks, not « ».",
+       "fix": [
+        "لنشر تحديث لاحقًا اسحب المجلد الجديد وأفلته في ",
+        "منطقة «Deploy» مرة أخرى."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-20T20:32:24.919Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "b10b3dbca5edd6543afab00dececd82c1d13756d13a6ea1dd32c",
+    "0efd2d4abf8d"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:33:06.072Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:33:28.452Z"
+    }
+   ]
+  }
+ ]
+}

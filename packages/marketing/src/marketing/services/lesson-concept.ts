@@ -16,6 +16,7 @@ import { marketingTemplateRule } from "./lesson-match";
 import { marketingLessonKey, type MarketingLessonStore }
   from "./lesson-store";
 import { marketingShownByDocument } from "./shown-options";
+import { marketingToldCut } from "./told-cut";
 
 const ART = "website-concept";
 const WRITER = "creative-director";
@@ -58,7 +59,10 @@ export function marketingOwnerDrop(
     throw new Error(`not concepts of this job: ${missing.join(", ")}`);
   }
   if (reason.trim() === "") throw new Error("the owner's reason is needed");
-  const why = reason.slice(0, 300);
+  if (reason.length > 300) {
+    throw new Error("the reason is 300 characters or less: shorten it");
+  }
+  const why = reason;
   const before = marketingShownByDocument("website-concept",
     { landingConcepts: list }, order);
   return {
@@ -133,7 +137,7 @@ export function marketingPictureLessons(store: MarketingLessonStore,
   for (const t of turnedDown) {
     const key = marketingLessonKey({ roles: ["generation-specialist"],
       artifacts: [art], ground: "taste" });
-    const quote = `${t.concept}: ${t.why}`.slice(0, 300);
+    const quote = marketingToldCut(`${t.concept}: ${t.why}`, 300);
     const open = store.open(client, key);
     if (open) {
       const r = store.replace({ ...open, quotes: [...(open.quotes ?? []),

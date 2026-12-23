@@ -5,9 +5,12 @@
 // agent from the provider's own help pages and checked by a second
 // agent; only a checked guide is kept for the next client.
 import { z } from "zod";
-import { Timestamp, text } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, Timestamp, text }
+  from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
+import { MARKETING_RUNAWAY_ITEMS, MARKETING_URL_CHARS, boundedText }
+  from "./marketing-bounds";
 
 const Say = z.strictObject({ from: z.enum(["client", "agent"]),
   text: text(1, 4000), at: Timestamp });
@@ -18,21 +21,36 @@ const Say = z.strictObject({ from: z.enum(["client", "agent"]),
 export const MarketingAdjustChat = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  turns: z.array(Say).max(400),
+  turns: z.array(Say).max(MARKETING_RUNAWAY_ITEMS),
   pending: z.strictObject({ request: text(1, 600), at: Timestamp,
-    /** A revision, or a change order (LEDGER 4ea). */
-    route: z.enum(["revision", "change-order"]).default("revision"),
+    /** A revision, or a new order (LEDGER 4ea). */
+    route: z.enum(["revision", "request-routing"]).default("revision"),
     reason: text(1, 200).optional() }).optional(),
   notice: text(1, 1200).optional(),
 });
 export type MarketingAdjustChat = z.infer<typeof MarketingAdjustChat>;
 
-const Both = z.strictObject({ en: text(1, 2000), ar: z.string().max(2000) });
+/** The scene chat (LEDGER 4rl): the client moves the delivered scene by
+ * words. Key: the job. `pending` is the change last said back, with the
+ * settings the host checked, until the client confirms. */
+export const MarketingSceneChat = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  turns: z.array(Say).max(MARKETING_RUNAWAY_ITEMS),
+  pending: z.strictObject({ request: text(1, 600), at: Timestamp,
+    // bound: id: the changed field keys and values
+    changes: z.record(z.string().max(60), z.union([z.string().max(60),
+      z.number().finite(), z.boolean()])) }).optional(),
+});
+export type MarketingSceneChat = z.infer<typeof MarketingSceneChat>;
+
+const Both = z.strictObject({ en: text(1, 2000), ar: z.string()
+  .max(MARKETING_RUNAWAY_CHARS) });
 
 /** One step of a built guide: its words, the picture it needs and the
  * cited help page it comes from. */
 export const MarketingGuideStepDraft = z.strictObject({
-  id: text(1, 60), each: z.literal(true).optional(), text: Both,
+  id: boundedText(1, 60, "id"), each: z.literal(true).optional(), text: Both,
   screen: text(1, 400), source: z.number().int().min(0),
 });
 /** A guide as an agent drafts it. `checked` is set only by the host,
@@ -40,10 +58,12 @@ export const MarketingGuideStepDraft = z.strictObject({
 export const MarketingGuideDraft = z.strictObject({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}$/),
   provider: Both, checked: z.boolean(), read: text(10, 10),
-  sources: z.array(z.strictObject({ url: text(10, 600),
-    about: text(1, 200) })).max(12),
-  root: Both, steps: z.array(MarketingGuideStepDraft).max(40),
-  nameServers: z.array(text(3, 253)).max(8),
+  sources: z.array(z.strictObject({ url: boundedText(10, MARKETING_URL_CHARS,
+    "url"),
+    about: text(1, 200) })),
+  root: Both, steps: z.array(MarketingGuideStepDraft),
+  nameServers: z.array(boundedText(3, 253, "standard"))
+    .max(MARKETING_RUNAWAY_ITEMS),
   /** Built by the tool, not written by hand. */
   built: z.literal(true).optional(),
   /** Its Arabic passed the Arabic gate (LEDGER 4me). */
@@ -55,8 +75,8 @@ export type MarketingGuideDraft = z.infer<typeof MarketingGuideDraft>;
 export const MarketingGuideCheck = z.strictObject({
   round: z.number().int().min(1).max(2), by: text(1, 60),
   passed: z.boolean(),
-  steps: z.array(z.strictObject({ id: text(1, 60), ok: z.boolean(),
-    note: text(1, 400) })).max(40),
+  steps: z.array(z.strictObject({ id: boundedText(1, 60, "id"), ok: z.boolean(),
+    note: text(1, 400) })),
   at: Timestamp,
 });
 export type MarketingGuideCheck = z.infer<typeof MarketingGuideCheck>;
@@ -70,33 +90,34 @@ export const MARKETING_GUIDE_TASK_STATES = ["drafting", "checked",
 export const MarketingGuideTask = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  provider: text(1, 80), providerId: z.string()
+  provider: boundedText(1, 80, "id"), providerId: z.string()
     .regex(/^[a-z0-9][a-z0-9-]{0,40}$/),
-  domain: text(3, 253),
+  domain: boundedText(3, 253, "standard"),
   state: z.enum(MARKETING_GUIDE_TASK_STATES),
   rounds: z.number().int().min(0).max(2),
   draft: MarketingGuideDraft.optional(),
+  // bound: rule: 4qr, two revision rounds
   checks: z.array(MarketingGuideCheck).max(2),
   openedAt: Timestamp, closedAt: Timestamp.optional(),
   heldBecause: text(1, 600).optional(),
 });
 export type MarketingGuideTask = z.infer<typeof MarketingGuideTask>;
 
-export const MARKETING_CHANGE_ORDER_STATES = ["awaiting-quote", "quoted",
+export const MARKETING_REQUEST_ROUTING_STATES = ["awaiting-quote", "quoted",
   "paid", "used"] as const;
 
-/** A change asked for beyond the one free revision, or that is not a
+/** A change asked for beyond the two revision rounds, or that is not a
  * revision (LEDGER 4ea): quoted, paid, and only then does a round
  * open. Key: job and number. */
-export const MarketingJobChangeOrder = z.strictObject({
+export const MarketingJobRequestRouting = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
   n: z.number().int().min(1),
   request: text(1, 600),
   reason: z.enum(["second-adjustment", "not-a-revision"]),
-  state: z.enum(MARKETING_CHANGE_ORDER_STATES),
+  state: z.enum(MARKETING_REQUEST_ROUTING_STATES),
   askedAt: Timestamp,
-  /** The price the owner set for this change order, in fils (LEDGER
+  /** The price the owner set for this new order, in fils (LEDGER
    * 4mm: the owner decides each; nothing is priced by a formula). */
   ownerPriceFils: z.number().int().min(1).optional(),
   priceSetBy: text(1, 80).optional(),
@@ -110,7 +131,8 @@ export const MarketingJobChangeOrder = z.strictObject({
   /** The round it opened. */
   round: z.number().int().min(1).optional(),
 });
-export type MarketingJobChangeOrder = z.infer<typeof MarketingJobChangeOrder>;
-export const marketingChangeOrderKey = (r:
+export type MarketingJobRequestRouting =
+  z.infer<typeof MarketingJobRequestRouting>;
+export const marketingRequestRoutingKey = (r:
 { jobNumber: string; n: number }) =>
   `${r.jobNumber}/${String(r.n).padStart(3, "0")}`;

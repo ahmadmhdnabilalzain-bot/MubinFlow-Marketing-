@@ -1,0 +1,30 @@
+{
+  "en": {
+    "new-year": "New Year",
+    "national-day": "National Day (Eid Al Etihad)",
+    "flag-day": "Flag Day",
+    "commemoration-day": "Commemoration Day",
+    "ramadan-start": "Ramadan begins",
+    "ramadan-end": "Last day of Ramadan",
+    "eid-al-fitr": "Eid al-Fitr",
+    "arafat-day": "Arafat Day",
+    "eid-al-adha": "Eid al-Adha",
+    "hijri-new-year": "Hijri New Year",
+    "prophets-birthday": "Prophet's birthday",
+    "ae-week": "United Arab Emirates"
+  },
+  "ar": {
+    "new-year": "رأس السنة الميلادية",
+    "national-day": "اليوم الوطني (عيد الاتحاد)",
+    "flag-day": "يوم العلم",
+    "commemoration-day": "يوم الشهيد",
+    "ramadan-start": "بداية شهر رمضان",
+    "ramadan-end": "آخر يوم من رمضان",
+    "eid-al-fitr": "عيد الفطر",
+    "arafat-day": "يوم عرفة",
+    "eid-al-adha": "عيد الأضحى",
+    "hijri-new-year": "رأس السنة الهجرية",
+    "prophets-birthday": "المولد النبوي الشريف",
+    "ae-week": "الإمارات العربية المتحدة"
+  }
+}

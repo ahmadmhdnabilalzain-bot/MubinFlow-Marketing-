@@ -25,13 +25,13 @@ Caption line: "⚖️ COMPLEX COMMERCIAL DISPUTES REQUIRE STRATEGIC LEGAL REPRE"
 - Transitions: not visible
 - Effects: Background blur, drop shadows on badges, and white gradient overlay.
 - Motion graphics, type: Static text: 'ARBITRATION & COMPLEX DISPUTES', 'EXPERT
-  REPRESENTATION', 'Suhail Rana'.
+  REPRESENTATION', '[Lawyer E]'.
 - On-screen captions: not visible
 - Music: not visible
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Call/WhatsApp '+971 54 445 2993', 'www.albannaadvocates.com',
+- Ending, CTA: Call/WhatsApp '[phone]', 'www.albannaadvocates.com',
   'DUBAI, UAE'.
 - What it does: Promotes international arbitration and litigation legal services
   in Dubai.
@@ -74,8 +74,9 @@ Caption line: "⚖️ FACING CRIMINAL CHARGES IN THE UAE? YOUR FREEDOM, REPUTAT"
 - Edit pace: not visible
 - Ending, CTA: Red banner 'FACING CRIMINAL CHARGES? GET PROFESSIONAL LEGAL
   SUPPORT' with phone, website, and Dubai location.
-- What it does: Advertises criminal defense legal services in the UAE by Ibrahim
-  Al Banna Advocates & Legal Consultants.
+- What it does: Advertises criminal defense legal services in the UAE by [Lawyer
+  B]
+   Advocates & Legal Consultants.
 - Real product or venue: No physical product; requires an advocate portrait and
   Dubai skyline imagery.
 
@@ -141,7 +142,7 @@ Caption line: "⚖️ FACING A DISPUTE IN THE DIFC COURTS? KNOW YOUR LEGAL OPTI"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Bottom bar: 'CALL / WHATSAPP +971 54 445 2993', website, 'DUBAI,
+- Ending, CTA: Bottom bar: 'CALL / WHATSAPP [phone]', website, 'DUBAI,
   UAE'
 - What it does: Promotes legal representation services for DIFC Courts and Small
   Claims Tribunal
@@ -216,8 +217,8 @@ Caption line: "⚖️ FACING A DISPUTE BEFORE THE DIFC COURTS? GET PROFESSIONAL"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Bottom bar: 'CALL / WHATSAPP +971 54 445 2993',
+- Ending, CTA: Bottom bar: 'CALL / WHATSAPP [phone]',
   'www.albannaadvocates.com', 'DUBAI, UAE'
 - What it does: Promotes DIFC Courts legal representation and dispute services
-  by Ibrahim Al Banna Advocates
+  by [Lawyer B] Advocates
 - Real product or venue: Dubai DIFC skyline photo, wooden gavel, and law book

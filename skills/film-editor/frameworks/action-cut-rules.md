@@ -8,7 +8,7 @@ hero film's one big scene. The steps are in
 [cut an action sequence](../playbooks/cut-an-action-sequence.md). The
 worked example, with every time, is
 [the reference cut](../examples/reference-the-fall-cut.md), measured in
-`docs/benchmarks/higgsfield/reference-the-fall-edit.md` [S88]. Its
+the reference-edit benchmark in `docs/benchmarks/` [S88]. Its
 numbers are one film's, an idea of how good a cut can be, not a
 standard (4gx). They fit a spectacle sequence close to it: action,
 no dialogue, under a minute. A product launch, a brand story, a demo
@@ -113,8 +113,8 @@ driver.
 
 ## Methods from other rows that the reference lacks
 
-From the already-measured Higgsfield rows (`docs/benchmarks/higgsfield-
-samples-film.md` and `higgsfield/samples-*`); none was re-run.
+From the already-measured sample rows in `docs/benchmarks/` (film
+samples); none was re-run.
 
 - Cutaway insert (OT01, 9 of 10): a one-second shot of a hand or a
   display between close-ups tells time or place. Use it when the

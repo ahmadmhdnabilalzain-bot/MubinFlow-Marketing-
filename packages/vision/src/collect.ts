@@ -29,11 +29,10 @@ const READERS: Record<string, (o: Obj) => Source[]> = {
   web_capture: (o) => list(o["files"]).map((f) => ({
     ref: str(obj(f)["id"]) ?? "", ...(str(obj(f)["name"]) ? { name:
       str(obj(f)["name"])! } : {}), strict: false })),
-  media_render: (o) => [
-    ...(str(o["contactSheet"]) ? [{ ref: str(o["contactSheet"])!,
-      strict: false }] : []),
-    ...list(o["frames"]).map((f) => ({ ref: str(obj(f)["ref"]) ?? "",
-      strict: false }))],
+  // 4ox: frames and the contact sheet are cut from a film, so a model
+  // is shown neither; only a rendered picture file is (never a film).
+  media_render: (o) => str(o["file"]) ? [{ ref: str(o["file"])!,
+    strict: false }] : [],
   media_make: (o) => str(o["file"]) ? [{ ref: str(o["file"])!,
     strict: false }] : [],
 };

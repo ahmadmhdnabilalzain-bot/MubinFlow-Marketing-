@@ -12,7 +12,7 @@
 
 Home maintenance in Abu Dhabi and Al Ain. Services: Google Ads, Business Profile
 management, landing pages, WhatsApp lead handling. Start date: 2025-09-01. Term:
-12 months. Fee: AED 14,500 a month. Media budget: AED 18,000 a month. Renewal
+12 months. Fee: AED 14,500 per period. Media budget: AED 18,000 a month. Renewal
 date: 2026-08-31. Team: `account-manager`, `performance-lead`, `web-developer`.
 The client says: "We want the phone to ring and the dispatcher not to drown."
 
@@ -45,8 +45,8 @@ relationship. Churn signal: single thread, noted 2026-04-20.
 
 Invoiced AED 116,000 (8 months at AED 14,500); paid AED 116,000; overdue days
 0. Hours worked 6 percent over the cost sheet. Extra hours: 9 a month (Urdu
-page tweaks), to go to a change order at the owner's price, paid first. Pending
-change orders: none.
+page tweaks), to go to a new order, paid first. Pending
+new orders: none.
 
 ## Growth
 
@@ -59,13 +59,13 @@ change orders: none.
   4.1 against 4.6 in Abu Dhabi. Goal metric case: rating to 4.4. Contribution:
   Not known: the bookings lift is measured after 60 days, by `marketing-analyst`
   on 2026-07-12. Working: Not known: it follows that measurement. Cost: AED
-  7,500 (AED 2,500 a month for three months). Probability: medium. Raise:
+  7,500 (AED 2,500 per period for three periods). Probability: medium. Raise:
   2026-05-12.
 - Urdu and Hindi page variants. Trigger: three extra requests. Goal metric
   case: bookings from Urdu and Hindi speakers. Contribution: Not known: needs
   call tracking by language, set up by `marketing-analyst` by 2026-06-30.
-  Working: Not known: it follows that tracking. Cost: AED 3,800 as a change
-  order. Probability: low. Raise: 2026-06-01.
+  Working: Not known: it follows that tracking. Cost: AED 3,800 as a new order.
+  Probability: low. Raise: 2026-06-01.
 - Stop rule check: the primary goal is at 85 percent of target and health is 74,
   so growth offers go ahead; below 90 percent of target or below 60 health a
   diagnostic is the only offer.

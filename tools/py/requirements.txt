@@ -1,0 +1,6 @@
+# Pinned for tools/py: captions_write.py (the speech-to-text job is
+# packages/captions/py, with its own pins; pysubs2 is MIT) and
+# track_subject.py (OpenCV is Apache-2.0).
+pysubs2==1.9.1
+# for track_subject.py (the reframe step); same pin as the video tools
+opencv-python-headless==5.1.0.95

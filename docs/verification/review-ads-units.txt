@@ -1,0 +1,35 @@
+REVIEW ads-units (w-review): bug list and live proof
+Scope: ads-preview, ads-run, ads-report, ads-replies, ads-reply-rules (worker-service); ads-ports-meta (host-prod).
+
+BUGS (each has a failing test first, then the fix)
+1 ads-run act(): a pause that throws stopped the pass; other platforms over their total stayed live and the read days were not saved. Fixed: per-platform try, retried at once (no read stamp), state retrying/gave-up.
+2 ads-run adsRunJobs(): one order throwing stopped the client's other orders. Fixed: per-order catch.
+3 ads-run one(): an order started in part (step launch, one platform live) was never read. Fixed: any launched campaign with an approval is watched.
+4 ads-run stop(): paused was recorded before the client message. Now recorded after.
+5 ads-reply-rules unsafeReply(): figure check was a substring test (5 passed inside an approved 50). Fixed: whole numbers.
+6 ads-reply-rules CLAIMS: licence (noun), approval, certificate, regulated, ترخيص, نضمن were not caught; free offers (free, مجاني) not judged. Fixed.
+7 ads-reply-rules complaints: "سيئة", "رديء" not held, so "thanks but the service is bad" got a thank-you. Fixed.
+8 ads-replies runReplies(): a failed record after a public write brought a second write; a door that threw stopped the pass and the other platforms. Fixed: marked sending before the write; door errors hold that message.
+9 ads-preview revise(): the same act counted as a second round after a crash. Fixed: the act id is kept (ads-order passes it).
+10 ads-preview show(): the piece count was written after the shown record; a failure between left revisions with one piece. Written first now.
+11 ads-preview acts(): sorted as text; an offset time sorted wrongly. Sorted by instant.
+12 ads-preview recordAdsAct(): two acts written together lost one. Queued per order.
+13 ads-report: report recorded before the client message; a failed message was never retried. Fixed: told flag, message retried until queued. One order throwing no longer stops the others.
+14 ads-ports-meta build(): a start day that is not a date threw RangeError after the audience was kept. Refused with a reason first.
+
+== live scenario: daily run, meta pause refused on days 4 and 5 ==
+approved total AED 3000
+day 1 meta pause refused=false job=done paused=none calls=[]
+day 2 meta pause refused=false job=done paused=none calls=[]
+day 3 meta pause refused=false job=done paused=none calls=[]
+day 4 meta pause refused=true job=retrying paused=tiktok calls=[pause:tiktok]
+day 5 meta pause refused=true job=retrying paused=tiktok calls=[]
+day 6 meta pause refused=false job=done paused=tiktok,meta calls=[pause:meta]
+
+== worker-service ads tests (verbose) ==
+ Test Files  8 passed (8)
+      Tests  105 passed (105)
+== host-prod meta tests ==
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+== counts: worker-service 308 -> 335 passed; host-prod 237 -> 238 passed (2 failures in social-ports.test.ts exist before and after; not in scope)

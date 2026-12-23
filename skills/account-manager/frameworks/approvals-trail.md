@@ -17,9 +17,10 @@ Agree these at kickoff and put them in the `onboarding-pack` [judgment]:
 - Medical, legal or regulated claims: the reviewer's window agreed in advance,
   usually 3 to 5 working days; build the time into the plan.
 - Silence: day 2 reminder, day 4 call, day 6 escalate to the approver's
-  delegate. If the contract has a deemed-approval clause (silence after the
-  window means approval), use it only for low-risk content, with a warning the
-  day before. For anything public or regulated, silence is not approval.
+  delegate. A content piece is approved by 48 hours of silence after the
+  preview link is emailed (4ry), with the reminder sent. Never for a
+  client in a regulated sector, and never for a brief, a website, a
+  logo or payment: there silence is not approval.
 - The clock: a deadline slips by the number of days the client is late; say so
   in the reminder and record it.
 
@@ -52,7 +53,7 @@ March, 18:00."
 - Keep a chat approval by screenshot and by copying the text into the tool.
   Electronic documents and signatures have legal recognition in the UAE, but the
   strength of a casual message as proof is uncertain; for contracts, fees and
-  change orders use email or a signature tool [S34]. Guidance for marketers, not
+  new orders use email or a signature tool [S34]. Guidance for marketers, not
   legal advice; check the primary source and note the date read before acting.
 - Never go live on an unlogged approval.
 - If an approver changes their mind after approving, log it as a new change
@@ -79,8 +80,8 @@ Dr Reem replies "yes". You attach both messages to the ticket.
   a deputy; unanimity is not the default.
 - Regulated claims: the client's permit holder approves in writing;
   our silence-deemed rule does not apply to claims.
-- Deemed approval clause in the contract: use it only after a reminder
-  and only for non-claim items.
+- Deemed approval: only the 48-hour content rule (4ry), after a reminder,
+  for non-claim items and never for a regulated client.
 - Approval given by voice: write it back within an hour and ask for
   a "yes" in writing.
 

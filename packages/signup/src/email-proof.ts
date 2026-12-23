@@ -2,6 +2,7 @@
 // read back. The real provider sits behind this port in an adapter;
 // `scriptedProof` is the one tests and the demo use. It sends nothing:
 // it keeps the codes where a test can read them.
+import { randomBytes, randomInt } from "node:crypto";
 import { refuse, type R } from "./result";
 
 export type ProofCode = "bad-email" | "unknown-proof" | "expired"
@@ -27,16 +28,14 @@ type Held = { email: string; code: string; at: number; tries: number };
 export function scriptedProof(now: () => number, ttlMs = 600_000) {
   const held = new Map<string, Held>();
   const sent: { email: string; code: string; proof: string }[] = [];
-  let n = 0;
   const port: EmailProof = {
     async start(raw) {
       const email = normalEmail(raw);
       if (!looksLikeEmail(email)) {
         return refuse("bad-email", "That is not an e-mail address.");
       }
-      n += 1;
-      const proof = `proof-${n}`;
-      const code = String(100_000 + (n * 7919) % 900_000);
+      const proof = `proof-${randomBytes(16).toString("base64url")}`;
+      const code = String(randomInt(100_000, 1_000_000));
       held.set(proof, { email, code, at: now(), tries: 0 });
       sent.push({ email, code, proof });
       return { ok: true, proof };

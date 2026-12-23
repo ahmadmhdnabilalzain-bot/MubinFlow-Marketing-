@@ -9,9 +9,6 @@ set; streaming sends an event with `event_type: "error"` [S14].
 
 ## Codes and the move
 
-- `invalid_request` 400: fix the request. For Omni: duration over 15 s,
-  two frames with a duration over 10 s, aspect ratio not 16:9 or 9:16,
-  a start offset past the film's end [S14][S1][S4].
 - `failed_precondition` 400: billing or a prerequisite is missing [S14].
 - `parameter_unknown` 400: remove the field [S14].
 - `authentication` 401: key missing or wrong. A 401 can also appear on a
@@ -38,8 +35,8 @@ set; streaming sends an event with `event_type: "error"` [S14].
 `image_recitation`, `image_other`, `content_blocked`: change the input
 and try again; do not retry the same input [S14]. A `BlockedReason.OTHER`
 may mean the terms are breached or the content is unsupported [S10].
-`language` means an unsupported language blocked the request: which is
-why no prompt holds Arabic (`arabic-and-gulf.md`) [S14][S1].
+`language` means an unsupported language blocked the request; no Arabic
+goes to Gemini ([boundaries](boundaries.md)) [S14][S1].
 `recitation` is cured by a more unique prompt [S10]. `no_image`: the
 model made no image [S14].
 
@@ -49,20 +46,11 @@ model made no image [S14].
 - Exponential backoff with jitter: 1 s, 2 s, 4 s, 8 s; set a maximum
   count [S10]. The official Python SDK retries up to four times,
   starting near 1 s and capping at 60 s [S10].
-- Paid media calls are different: a lost connection after the call
-  went out may still have been billed. Do not resend a paid generation
-  blindly; read the stored interaction by id first if one exists,
-  otherwise count it as one attempt and report an unknown charge
-  [judgment]. The product's engine does the same (`adapters-today.md`).
 
 ## A call returned but is empty or wrong
 
 1. No `model_output` step: read `status`; `incomplete` means cut by a
    token limit [S17].
-2. A film but not the one asked for (cuts, wrong length): the prompt
-   did not say "single continuous shot" or the duration was set
-   (`omni-prompting.md`) [S1].
-3. A large film absent: use `uri` delivery (`omni-generate.md`) [S1].
 
 ## Added from the troubleshooting page (read 2026-12-14) [S14621]
 

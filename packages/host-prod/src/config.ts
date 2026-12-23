@@ -8,7 +8,7 @@ import { WorkspaceConfigSchema } from "./workspace-config";
 
 /** The seven platform connectors, by the name of their package. */
 export const CONNECTORS = ["meta", "tiktok", "youtube", "gbp",
-  "linkedin", "snapchat", "x"] as const;
+  "linkedin", "snapchat", "x", "threads", "google-ads"] as const;
 export type ConnectorId = (typeof CONNECTORS)[number];
 
 /** A name for a secret: lower-case words, as the vault keeps them. */
@@ -26,6 +26,9 @@ const App = z.strictObject({
 const Platform = Switch.extend({
   /** The operator's application (id and secret) for sign-in. */
   app: App,
+  /** TikTok only: the advertising (API for Business) application, for
+   * its own sign-in. */
+  adsApp: App,
   /** Looks a file up against its delivery profile before any upload. */
   checkFiles: z.boolean().default(true),
 });
@@ -103,18 +106,20 @@ export const HostConfigSchema = z.strictObject({
     google: Vendor.default({ on: false }),
     stripe: Switch.extend({ keySecret: Name.optional(),
       webhookSecret: Name.optional() }).default({ on: false }),
-    /** Telr's hosted page (the UAE route); `test` unless `live` is
-     * written here in so many words. It wins over Stripe when on. */
-    telr: Switch.extend({ storeSecret: Name.optional(),
-      authSecret: Name.optional(), webhookSecret: Name.optional(),
-      mode: z.enum(["test", "live"]).default("test"),
-      webhookUrl: z.url().refine((u) => new URL(u).protocol === "https:",
-        { message: "https" }).optional() }).default({ on: false,
-      mode: "test" }),
+    /** The scheduling and campaigns service's connector (LEDGER 4rw):
+     * the agency's one key, by the name of its secret. `live` is off
+     * until the owner turns it on: while off, nothing that posts or
+     * spends is sent. `agencyAccountIds` are accounts of ours that must
+     * never be a target. */
+    zernio: Switch.extend({ keySecret: Name.optional(),
+      live: z.boolean().default(false),
+      agencyAccountIds: z.array(z.string().min(1)).default([]) })
+      .default({ on: false, live: false, agencyAccountIds: [] }),
   }).default({ model: { on: false, tier: "start",
     name: "claude-fable-5-2" }, media: {},
   publicProvider: { on: false }, google: { on: false },
-  stripe: { on: false }, telr: { on: false, mode: "test" } }),
+  stripe: { on: false },
+  zernio: { on: false, live: false, agencyAccountIds: [] } }),
   /** Site set-up: host access and integration keys are the client's,
    * sealed by the secure form; the operator names only the login of
    * the protected staging copy. */
@@ -128,7 +133,17 @@ export const HostConfigSchema = z.strictObject({
     /** What one agent run reserves of the day's budget before it starts
      * (its ceiling); data, to follow the model's measured cost. */
     runCeilingMicros: z.number().int().min(1).default(5_000_000),
-    slots: z.number().int().min(1).max(64).default(4),
+    /** Units one process runs at once. A unit waiting for a vendor
+     * holds its place, so this follows the vendors' in-flight limits
+     * (docs/plan/capacity.md): 16 a process, two processes for 50
+     * clients. */
+    slots: z.number().int().min(1).max(64).default(16),
+    /** Where nothing else waits within its caps, one client may run
+     * this many units at once: a big order uses idle slots and gives
+     * them back at once. Unset: three quarters of `slots`. 0: the caps
+     * are hard. Over three quarters of `slots` is refused, so that a
+     * new client never waits for a lent place. */
+    lendClient: z.number().int().min(0).max(64).optional(),
     idleMs: z.number().int().min(50).default(2000),
     /** How long a caller waits for a run to leave the queue before it
      * records "not started" (the run stays queued). */
@@ -137,7 +152,7 @@ export const HostConfigSchema = z.strictObject({
      * for them; a later pass keeps what they made. Off: a walk waits. */
     background: z.boolean().default(false),
   }).default({ leaseMs: 120_000, dailyBudgetMicros: 20_000_000,
-    runCeilingMicros: 5_000_000, slots: 4, idleMs: 2000,
+    runCeilingMicros: 5_000_000, slots: 16, idleMs: 2000,
     runWaitMs: 30 * 60_000, background: false }),
   notifier: z.discriminatedUnion("kind", [
     z.strictObject({ kind: z.literal("off") }),
@@ -182,8 +197,15 @@ export const DEFAULT_KINDS: readonly z.infer<typeof KindRow>[] = [
   { kind: "alert-pass", priority: 3, perClient: 1 },
   { kind: "grant-renewal", priority: 3, perClient: 2 },
   { kind: "payment-callback", priority: 6, perClient: 2 },
-  { kind: "finish-act", priority: 3, perClient: 2 },
+  { kind: "website-order-start", priority: 6, perClient: 2 },
+  // pictures, takes and joins of one order go side by side (W-CAPACITY)
+  { kind: "finish-act", priority: 3, perClient: 6 },
+  { kind: "profile-study", priority: 3, perClient: 2 },
+  { kind: "social-post", priority: 6, perClient: 2 },
 ];
+
+/** Most a client may be lent: three quarters of the slots. */
+export const lendMax = (slots: number): number => Math.floor(slots * 0.75);
 
 /** Checks a configuration; says plainly what is wrong. */
 export function parseConfig(raw: unknown):
@@ -191,6 +213,12 @@ export function parseConfig(raw: unknown):
   const r = HostConfigSchema.safeParse(raw);
   if (!r.success) return { ok: false, message: r.error.issues.map((i) =>
     `${i.path.join(".") || "config"}: ${i.message}`).join("; ") };
+  const q = r.data.queue;
+  if ((q.lendClient ?? 0) > lendMax(q.slots)) {
+    return { ok: false, message: `queue.lendClient: ${q.lendClient} is `
+      + `over three quarters of the ${q.slots} slots; a new client would `
+      + "wait for a lent place" };
+  }
   const names = new Set(Object.keys(r.data.secrets));
   const used = usedSecrets(r.data).filter((n) => !names.has(n));
   if (used.length > 0) return { ok: false, message: "a secret is named "
@@ -204,7 +232,8 @@ export function usedSecrets(c: HostConfig): string[] {
   const out: (string | undefined)[] = [];
   for (const id of CONNECTORS) {
     const p = c.connectors[id];
-    if (p?.on) out.push(p.app?.idSecret, p.app?.secretSecret);
+    if (p?.on) out.push(p.app?.idSecret, p.app?.secretSecret,
+      p.adsApp?.idSecret, p.adsApp?.secretSecret);
   }
   if (c.email.on) out.push(c.email.keySecret);
   if (c.whatsapp.on) out.push(c.whatsapp.tokenSecret,
@@ -212,8 +241,7 @@ export function usedSecrets(c: HostConfig): string[] {
   for (const x of [v.model, v.publicProvider, v.google,
     ...Object.values(v.media)]) if (x?.on) out.push(x.keySecret);
   if (v.stripe.on) out.push(v.stripe.keySecret, v.stripe.webhookSecret);
-  if (v.telr.on) out.push(v.telr.storeSecret, v.telr.authSecret,
-    v.telr.webhookSecret);
+  if (v.zernio.on) out.push(v.zernio.keySecret);
   if (c.site.on) out.push(c.site.reviewUserSecret,
     c.site.reviewPassSecret);
   if (c.objects.kind === "s3") out.push(c.objects.keyIdSecret,

@@ -1,0 +1,172 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import {
+  MARKETING_INTAKE_FIELDS, MARKETING_SIGNUP_SERVICES,
+  type MarketingIntakeService,
+} from "@payroll/contract";
+import {
+  marketingMemoryHost, type MarketingIntakeAgent,
+  type MarketingIntakeReviewer,
+} from "@payroll/marketing/marketing";
+import {
+  chatAct, chatView, type ChatPeople,
+} from "../src/server/chat-run";
+import { SERVICE_HOOKS, startServiceOrder } from
+  "../src/server/service-hooks";
+import { SERVICE_CHATS } from "../src/lib/service-chats";
+import { CLIENT, jobWorld } from "./job-world";
+import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
+
+// LEDGER 4rw, 4rk, 4ri: the five services launch together, each with
+// its own chat and its own order machine started from the signed
+// intake. The sign-up takes each of the five; one client holds one chat
+// for each service; a hook that is not built says so, in the history.
+type W = Awaited<ReturnType<typeof jobWorld>>;
+let w: W;
+beforeAll(async () => { w = await jobWorld(); }, 120_000);
+afterAll(async () => { await w?.kit.close(); });
+
+const LAUNCH = SERVICE_CHATS.filter((s) => s.launch);
+const GUARD = (service: MarketingIntakeService) => ({
+  sector: { words: "A home bakery", id: "food-drink" },
+  benchmarks: [{ url: "https://example.com/", like: "calm" }],
+  assets: { copy: true, photos: false, logo: false },
+  deliverables: [`Your ${service}, as agreed`] });
+const floorOf = (service: MarketingIntakeService) => {
+  const f = MARKETING_INTAKE_FIELDS[service];
+  return [...f.required, ...f.optional].map((field) => ({ field,
+    value: field === "site" ? "none"
+      : field === "notReady" ? "nothing" : `answer for ${field}` }));
+};
+const peopleFor = (service: MarketingIntakeService): ChatPeople => {
+  let n = 0;
+  return { reviewer: (async () => ({ enough: true, gaps: [] })) as
+    MarketingIntakeReviewer,
+  agent: (async () => n++ < 1 ? { say: "Tell me about it." }
+    : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
+      + "as agreed.", positioning: POSITIONING,
+      ready: true, floor: floorOf(service),
+      brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
+      brandSource: { kind: "none" }, ...GUARD(service) }) as
+    MarketingIntakeAgent };
+};
+
+describe("sign-up takes each of the five services", () => {
+  it("lists exactly the launching services' intake sets", () => {
+    expect(LAUNCH.map((s) => s.intake).sort()).toEqual(
+      [...MARKETING_SIGNUP_SERVICES].sort());
+  });
+  it("opens an order and a job for each, named by the service",
+    async () => {
+      const jobs: string[] = [];
+      for (const [i, s] of MARKETING_SIGNUP_SERVICES.entries()) {
+        const day = `2027-0${i + 2}-01`;
+        const r = await w.w.flow.choose(CLIENT, "lean",
+          { start: day, days: 30 }, s);
+        expect(r.ok, `${s}: ${r.ok ? "" : r.message}`).toBe(true);
+        if (r.ok) jobs.push(r.job ?? "");
+      }
+      expect(jobs.every(Boolean)).toBe(true);
+      const list = await w.kit.ports.store.list(CLIENT, "job");
+      const kinds = list.ok ? list.records.map((x) => x.record.kind) : [];
+      for (const s of MARKETING_SIGNUP_SERVICES) {
+        expect(kinds).toContain(s);
+      }
+    });
+  it("still refuses a service that is coming, and an unknown one",
+    async () => {
+      const a = await w.w.flow.choose(CLIENT, "lean",
+        { start: "2027-09-01", days: 30 }, "conversion");
+      expect(a).toMatchObject({ ok: false, code: "service-coming" });
+      const b = await w.w.flow.choose(CLIENT, "lean",
+        { start: "2027-09-01", days: 30 }, "nonsense");
+      expect(b).toMatchObject({ ok: false, code: "bad-service" });
+    });
+});
+
+describe("one chat for each service", () => {
+  it("keeps the chats of one client apart", async () => {
+    const ports = marketingMemoryHost({
+      start: "2026-12-16T09:00:00.000Z" }).ports;
+    for (const s of MARKETING_SIGNUP_SERVICES) {
+      const r = await chatAct(ports, peopleFor(s), { kind: "start",
+        client: "demo-bakery", order: `o-${s}`, service: s });
+      expect(r.ok, `${s}: ${r.message}`).toBe(true);
+    }
+    for (const s of MARKETING_SIGNUP_SERVICES) {
+      const v = await chatView(ports, "demo-bakery", s);
+      expect(v).toMatchObject({ service: s, order: `o-${s}` });
+    }
+    const again = await chatAct(ports, peopleFor("logo-identity"),
+      { kind: "start", client: "demo-bakery", order: "o-2",
+        service: "logo-identity" });
+    expect(again).toMatchObject({ ok: false, code: "exists" });
+    await chatAct(ports, peopleFor("organic-social"), { kind: "reply",
+      client: "demo-bakery", text: "hello", service: "organic-social" });
+    expect((await chatView(ports, "demo-bakery", "organic-social"))?.turns
+      .length).toBeGreaterThan(
+      (await chatView(ports, "demo-bakery", "logo-identity"))!.turns.length);
+  });
+});
+
+describe("the signed intake starts the order machine (4rw)", () => {
+  it("has a named hook for every service, built or said to be pending",
+    () => {
+      expect(Object.keys(SERVICE_HOOKS).sort()).toEqual(
+        [...MARKETING_SIGNUP_SERVICES].sort());
+    });
+  it("hand-over of a signed intake starts its service's machine",
+    async () => {
+      const s = "search-optimisation";
+      const ports = w.kit.ports;
+      const jobs = await ports.store.list(CLIENT, "job",
+        (j) => j.kind === s);
+      const job = jobs.ok ? jobs.records[0]!.record : null;
+      expect(job).not.toBeNull();
+      const p = peopleFor(s);
+      const st = await chatAct(ports, p, { kind: "start",
+        client: CLIENT, order: job!.order ?? "o", service: s });
+      const rp = await chatAct(ports, p, { kind: "reply",
+        client: CLIENT, text: "all, I like example.com", service: s });
+      const cf = await chatAct(ports, p, { kind: "confirm",
+        client: CLIENT, text: "Confirmed", service: s });
+      expect([st.ok, rp.ok, cf.ok], JSON.stringify([st, rp, cf]))
+        .toEqual([true, true, true]);
+      const done = await chatAct(ports, p, { kind: "hand-over",
+        client: CLIENT, service: s });
+      expect(done).toMatchObject({ ok: true, machine: "search-order" });
+      const h = await ports.store.list(CLIENT, "job-history",
+        (e) => e.jobNumber === job!.number && e.step === "order-machine");
+      expect(h.ok && h.records.map((x) => x.record.ref))
+        .toEqual(["search-order"]);
+    });
+  it("starts each once and writes it in the job's history", async () => {
+    const at = new Date().toISOString();
+    const jobs = await w.kit.ports.store.list(CLIENT, "job");
+    if (!jobs.ok) throw new Error("no jobs");
+    const byKind = new Map(jobs.records.map((j) => [j.record.kind,
+      j.record.number]));
+    const out: Record<string, unknown> = {};
+    for (const s of MARKETING_SIGNUP_SERVICES) {
+      const job = byKind.get(s)!;
+      const base = { ports: w.kit.ports, client: CLIENT, order: `o-${s}`,
+        job, service: s, at, site: "https://example.com/" };
+      out[s] = await startServiceOrder(base);
+      const twice = await startServiceOrder(base);
+      expect(twice).toMatchObject({ ok: true, machine: "already" });
+      const h = await w.kit.ports.store.list(CLIENT, "job-history",
+        (e) => e.jobNumber === job && e.step === "order-machine");
+      expect(h.ok && h.records).toHaveLength(1);
+    }
+    // started at hand-over above: found, not started again
+    expect(out["search-optimisation"]).toMatchObject({ ok: true,
+      machine: "already" });
+    expect(out["organic-social"]).toMatchObject({ ok: true,
+      machine: "social-order" });
+    expect(out["website"]).toMatchObject({ ok: true,
+      machine: "website-order" });
+    expect(out["logo-identity"]).toMatchObject({ ok: false,
+      code: "hook-pending", machine: "logo-order" });
+    expect(out["paid-social"]).toMatchObject({ ok: false,
+      code: "hook-pending", machine: "campaigns-order" });
+  });
+});

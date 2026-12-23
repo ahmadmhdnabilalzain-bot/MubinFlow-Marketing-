@@ -23,23 +23,31 @@ const cfg = { endpoint: "https://s3.example.invalid", region: "eu-west-1",
   bucket: "demo-bucket", prefix: "marketing/",
   now: () => new Date("2026-12-06T09:00:00.000Z") };
 
-async function hostOver(http: ReturnType<typeof scriptedS3>["http"],
+async function hostOver(s: ReturnType<typeof scriptedS3>,
   k: KeySource = keys) {
-  const blobs = objectBlobs({ ...cfg, keys: k, http });
+  const blobs = objectBlobs({ ...cfg, keys: k, http: s.http,
+    stream: s.stream });
   const r = await openPgHost(await freshDb(), { blobs });
   if (!r.ok) throw new Error(r.message);
   return r.host;
 }
 
 filesContract(async () => {
-  const host = await hostOver(scriptedS3().http);
-  return { files: host.ports.files, clock: host.ports.clock };
+  const s = scriptedS3();
+  const host = await hostOver(s);
+  // The browser sends to the signed address: straight to the store.
+  const send = async (a: { url: string }, bytes: Uint8Array) => {
+    expect(a.url).toContain("X-Amz-Signature=");
+    expect(a.url).not.toContain(KEYS.secretAccessKey);
+    s.objects.set(new URL(a.url).pathname, bytes);
+  };
+  return { files: host.ports.files, clock: host.ports.clock, send };
 });
 
 describe("the object form", () => {
   it("signs every request, with the key in a header only", async () => {
     const s = scriptedS3();
-    const host = await hostOver(s.http);
+    const host = await hostOver(s);
     const put = await host.ports.files.put("demo-bakery", { purpose:
       "logo", bytes: new Uint8Array([1, 2, 3]), extension: "png" });
     expect(put.ok).toBe(true);
@@ -57,7 +65,10 @@ describe("the object form", () => {
       expect(r.path.startsWith("/demo-bucket/marketing/demo-bakery/"))
         .toBe(true);
     }
-    expect(JSON.stringify(s.seen.map((r) => r.body)).length).toBeGreaterThan(0);
+    const sent = Buffer.from(s.seen[0]!.body ?? []).toString();
+    expect(sent.length).toBeGreaterThan(0);
+    expect(sent).not.toContain(KEYS.accessKeyId);
+    expect(sent).not.toContain(KEYS.secretAccessKey);
   });
   it("derives the signing key as the public page does", () => {
     // The worked example of the signing-key steps (IAM, 2015-08-30).
@@ -94,7 +105,7 @@ describe("the object form", () => {
   it("refuses with the missing secret's name when there is no key",
     async () => {
       const s = scriptedS3();
-      const host = await hostOver(s.http, async () =>
+      const host = await hostOver(s, async () =>
         ({ missing: "object-store-key" }));
       const r = await host.ports.files.put("demo-bakery", { purpose:
         "logo", bytes: new Uint8Array([1]) });
@@ -107,7 +118,7 @@ describe("the object form", () => {
     async () => {
       const s = scriptedS3(() => ({ status: 403, body: new TextEncoder()
         .encode(`<Error>bad AWSAccessKeyId ${KEYS.accessKeyId}</Error>`) }));
-      const host = await hostOver(s.http);
+      const host = await hostOver(s);
       const r: any = await host.ports.files.put("demo-bakery", { purpose:
         "logo", bytes: new Uint8Array([1]) });
       expect(r.ok).toBe(false);

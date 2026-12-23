@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // A judgement from the creative director's Claude (Opus, the model of
 // org/runtime.json; LEDGER 4na, 4nb), for a role. Pictures go as
 // images, a film as a few stills; sound cannot be heard by Claude.
@@ -6,7 +7,7 @@
 //     [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
 //     [--refs r1 r2 r3 ...] --out review.md
-// Kit picture also needs --refs: 3 to 5 reference hero shots of
+// Kit picture also needs --refs: at least 3 reference hero shots of
 // high-end software products. Each picture in --media is judged side
 // by side with them and gets "premium" or "not premium"; "not
 // premium", or no verdict, returns the work (exit code 3).
@@ -26,10 +27,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
+import { orderAsk } from "./lib/order-context.mjs";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { readHeld } from "./lib/references.mjs";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
 import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
+import { seatRecordHolds } from "./lib/past-seats.mjs";
+
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["judge:picture-person", "judge:film-shot"];
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -45,7 +51,7 @@ export function parseArgs(argv) {
     } else if (k === "--frameworks") {
       a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
     } else if (["--role", "--task", "--out", "--kit", "--business",
-      "--job", "--step"]
+      "--job", "--step", "--order"]
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
@@ -65,8 +71,8 @@ function frameworkPath(role, name) {
 
 /** The files of a kit, from skills/<role>/review-kits.md: the `- path`
  * lines under the `## <name>` heading. Paths are relative to skills/. */
-export function kitFiles(role, name) {
-  const list = path.join(ROOT, "skills", role, "review-kits.md");
+export function kitFiles(role, name, root = ROOT) {
+  const list = path.join(root, "skills", role, "review-kits.md");
   if (!fs.existsSync(list)) throw new Error(`no review kits for ${role}`);
   const kits = {};
   let cur = null;
@@ -86,8 +92,9 @@ export function kitFiles(role, name) {
 /** The system text and the list of files in it. The role's SKILL.md
  * comes first, then the business read, the kit and the frameworks;
  * a file named twice is sent once. */
-export function buildSystem(role, { frameworks = [], kit, business } = {}) {
-  const skill = path.join(ROOT, "skills", role, "SKILL.md");
+export function buildSystem(role,
+  { frameworks = [], kit, business, root = ROOT } = {}) {
+  const skill = path.join(root, "skills", role, "SKILL.md");
   if (!fs.existsSync(skill)) throw new Error(`no pack for role ${role}`);
   const items = [{ head: "", file: skill }];
   if (business) {
@@ -96,8 +103,8 @@ export function buildSystem(role, { frameworks = [], kit, business } = {}) {
     }
     items.push({ head: "Business read", file: business });
   }
-  for (const rel of kit ? kitFiles(role, kit) : []) {
-    const p = path.join(ROOT, "skills", rel);
+  for (const rel of kit ? kitFiles(role, kit, root) : []) {
+    const p = path.join(root, "skills", rel);
     if (!fs.existsSync(p)) throw new Error(`kit file missing: ${rel}`);
     items.push({ head: "File", file: p });
   }
@@ -112,7 +119,7 @@ export function buildSystem(role, { frameworks = [], kit, business } = {}) {
     const abs = path.resolve(file);
     if (seen.has(abs)) continue;
     seen.add(abs);
-    const shown = path.relative(ROOT, abs);
+    const shown = path.relative(root, abs);
     sent.push(shown);
     const text = fs.readFileSync(abs, "utf8");
     const title = head.startsWith("Framework") ? head
@@ -128,17 +135,17 @@ export function systemText(role, frameworks, extra = {}) {
 }
 
 export const PREMIUM_MIN = 3;
-export const PREMIUM_MAX = 5;
 
-/** Kit picture needs 3 to 5 reference hero shots; others need none. */
+/** Kit picture needs reference hero shots, three at least to compare
+ * with; no number above breaks anything (4za). Others need none. */
 export function checkPremium(kit, refs = []) {
   if (kit !== "picture") {
     if (refs.length) throw new Error("--refs belongs to kit picture");
     return false;
   }
-  if (refs.length < PREMIUM_MIN || refs.length > PREMIUM_MAX) {
-    throw new Error(`kit picture needs ${PREMIUM_MIN} to ${PREMIUM_MAX} `
-      + `reference hero shots (--refs), got ${refs.length}`);
+  if (refs.length < PREMIUM_MIN) {
+    throw new Error(`kit picture needs at least ${PREMIUM_MIN} reference `
+      + `hero shots (--refs), got ${refs.length}`);
   }
   return true;
 }
@@ -228,10 +235,13 @@ export function judgementProblems(rec, read) {
   if (!rec.reviewFile) return [`${at} has no media-review file`];
   const text = read(rec.reviewFile);
   if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
-  const model = new RegExp(`^Model: ${REVIEW_MODEL}\\s*$`, 'm');
-  return model.test(text) && /^Cost: USD /m
-    .test(text) ? [] : [`${at}: ${rec.reviewFile} is not a `
-    + `${REVIEW_MODEL} review with its cost`];
+  // the footer's line is the last: the body may say "Model:" itself
+  const by = [...text.matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1] ?? '';
+  const holds = by !== '' && seatRecordHolds(by, 'creative-director',
+    REVIEW_MODEL);
+  return holds && /^Cost: USD /m.test(text) ? []
+    : [`${at}: ${rec.reviewFile} is not a ${REVIEW_MODEL} review `
+      + 'with its cost'];
 }
 
 /** What the judge is sent, as repository pictures and outside files. */
@@ -261,8 +271,10 @@ export async function main() {
       path.resolve(process.cwd(), f))) }));
   let c;
   try {
-    c = await withUsage({ job: a.job, step: a.step, role: a.role },
-      () => claudeAsk({ model: REVIEW_MODEL, system, task, files }));
+    c = await withUsage({ actions: ACTIONS,
+      job: a.job, step: a.step, role: a.role },
+      () => orderAsk(claudeAsk, a.order)({ model: REVIEW_MODEL, system,
+        task, files }));
   } catch (e) {
     const why = lastRefusal();
     console.error(why ? `refused: usage refused: ${why} (not sent)`

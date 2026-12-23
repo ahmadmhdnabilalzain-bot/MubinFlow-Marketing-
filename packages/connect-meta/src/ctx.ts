@@ -1,5 +1,7 @@
 // What the connector holds: the ports it works through, the seam, and
 // the memory of when a platform said to come back.
+import { MARKETING_META_GRAPH_VERSION } from
+  "@payroll/contract/meta-graph-version";
 import type {
   MarketingAdapterCapability, MarketingClock, MarketingFiles,
   MarketingSecrets, MarketingStore,
@@ -30,7 +32,8 @@ export type MetaOptions = {
    * unset; a host gives a durable one whose `claim` is atomic. */
   ledger?: MetaLedger;
   /** Bytes of a file, and a short-lived public address for it. */
-  files?: Pick<MarketingFiles, "read" | "publicAddress">;
+  files?: Pick<MarketingFiles, "read" | "publicAddress"> & Partial<
+  Pick<MarketingFiles, "readToFile">>;
   /** Seconds a file's public address lasts; 1 hour if unset. */
   addressTtlSeconds?: number;
   /** Most bytes of a file by platform and kind, over the defaults. */
@@ -55,7 +58,9 @@ export type MetaOptions = {
 /** What a checker is asked, and answers. */
 export type FileCheck = (i: {
   client: string; platform: "instagram" | "facebook"; kind: string;
-  file: string; bytes: Uint8Array;
+  file: string; bytes?: Uint8Array;
+  /** A film is checked where it lies on disk, never held whole. */
+  path?: string;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;
 
 export type MetaCtx = {
@@ -78,8 +83,8 @@ export const SLOW_GAP_MS = 2000;
 /** Key that holds every call of the application. */
 export const APP_KEY = "*";
 
-/** The version the pages read on 2026-12-06 call the latest. */
-export const GRAPH_VERSION = "v27.0";
+/** The product's one Meta Graph API version. */
+export const GRAPH_VERSION = MARKETING_META_GRAPH_VERSION;
 export const GRAPH_HOST = "https://graph.facebook.com";
 /** The purpose the application's id and secret are sealed under. */
 export const APP_PURPOSE = "platform-app";

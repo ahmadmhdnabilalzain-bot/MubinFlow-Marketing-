@@ -1,0 +1,69 @@
+FIX-MAP live proof, 2026-12-20 (audit count lines only)
+
+BEFORE (base 5fe736571, after two builds)
+check 2 duplication website: FAIL 1
+check 2 duplication: FAIL 6
+check 3 scoping website: FAIL 509
+check 3 scoping: FAIL 2872
+check 6 staleness: PASS 0
+check 7 owner rules website: FAIL 349
+check 7 owner rules: FAIL 2095
+check 8 door size: INFO website 102654 tokens; logo-and-identity 109601 tokens; social-content 105568 tokens; seo-geo 82415 tokens; social-campaigns 84410 tokens; ugc-photo-video 100978 tokens
+
+AFTER (this branch, one build)
+check 2 duplication website: PASS 0
+check 2 duplication logo-and-identity: PASS 0
+check 2 duplication social-content: PASS 0
+check 2 duplication seo-geo: PASS 0
+check 2 duplication social-campaigns: PASS 0
+check 2 duplication ugc-photo-video: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping website: FAIL 17
+check 3 scoping logo-and-identity: FAIL 40
+check 3 scoping social-content: FAIL 9
+check 3 scoping seo-geo: FAIL 17
+check 3 scoping social-campaigns: FAIL 12
+check 3 scoping ugc-photo-video: FAIL 17
+check 3 scoping: FAIL 112
+check 6 staleness: PASS 0
+check 7 owner rules website: PASS 0
+check 7 owner rules logo-and-identity: PASS 0
+check 7 owner rules social-content: PASS 0
+check 7 owner rules seo-geo: PASS 0
+check 7 owner rules social-campaigns: PASS 0
+check 7 owner rules ugc-photo-video: PASS 0
+check 7 owner rules: PASS 0
+check 8 door size: INFO website 101034 tokens; logo-and-identity 102127 tokens; social-content 110006 tokens; seo-geo 77431 tokens; social-campaigns 76575 tokens; ugc-photo-video 93422 tokens
+
+One run of build-pool from the old digest and index: wrote the map,
+the index and 22433 copies; the next --check printed: knowledge pool is current.
+
+A/B: 12 seat calls, new pool against base pool, blind, opus judge (score 1-10)
+call service role newScore baseScore
+0 website web-developer 8 6
+1 website copywriter 7 6
+2 website web-developer 5 8
+3 website creative-director 8 7
+4 logo-and-identity logo-designer 6 8
+5 logo-and-identity logo-designer 6 8
+6 logo-and-identity creative-director 6 7
+7 logo-and-identity account-manager 6 8
+8 social-content social-media-manager 6 7
+9 social-content copywriter 7 6
+10 social-content social-media-manager 7 8
+11 social-content social-media-manager 4 3
+mean new 6.33 base 6.83
+NOISE: base pool sampled twice, same judge: call secondSample firstSample
+0 8 6
+1 6 7
+2 6 8
+3 7 8
+4 7 8
+5 8 7
+6 8 7
+7 7 7
+8 6 7
+9 6 7
+10 8 7
+11 3 4
+mean second 6.67 first 6.92 (12 calls)

@@ -1,0 +1,333 @@
+{
+ "version": 1,
+ "subject": "client:ads",
+ "textHash": [
+  "4daee38435eae13e6ae47f66317311e7913361a71551849b433a",
+  "60adc2dd383a"
+ ],
+ "lines": [
+  {
+   "id": "client.ads.figures.first",
+   "ar": [
+    "صُرف حتى الآن {spent} درهمًا ({pct}%) من الميزانية ",
+    "التي وافقتم عليها، وقدرها {total} درهمًا، خلال ",
+    "{days} أيام. تتوقف الحملات تلقائيًا عند هذا المبلغ ",
+    "ولا يُصرف شيء فوقه. الأرقام أعلاه كما تعلنها ",
+    "المنصات."
+   ],
+   "en": [
+    "Your ads have spent AED {spent} of the AED {total} ",
+    "you approved ({pct}%), over {days} days. They pause ",
+    "by themselves at that amount; nothing goes beyond ",
+    "it. These are the figures the platforms report."
+   ]
+  },
+  {
+   "id": "client.ads.figures.week",
+   "ar": [
+    "أرقام إعلاناتكم الأسبوعية: صُرف {week} درهمًا في ",
+    "آخر {span} أيام، و{spent} درهمًا ({pct}%) من ",
+    "الميزانية التي وافقتم عليها، وقدرها {total} درهمًا ",
+    "إجمالًا. تتوقف الحملات تلقائيًا عند هذا المبلغ ولا ",
+    "يُصرف شيء فوقه. الأرقام أعلاه كما تعلنها المنصات."
+   ],
+   "en": [
+    "Your weekly ads figures: AED {week} spent in the ",
+    "last {span} days, AED {spent} of the AED {total} ",
+    "you approved in all ({pct}%). They pause by ",
+    "themselves at that amount; nothing goes beyond it. ",
+    "These are the figures the platforms report."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:29:53.455Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "8f54363e63cc0d59021bf34488f5b9ad1045ad3979a926ed51df",
+    "ee465b4f34a2"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.ads.figures.first",
+       "excerpt": "هذه الأرقام",
+       "message": "agreement: number does not agree",
+       "ref": "F1"
+      },
+      {
+       "source": "camel",
+       "line": "client.ads.figures.week",
+       "excerpt": "هذه الأرقام",
+       "message": "agreement: number does not agree",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"هذه الأرقام\" is correct. The plural of a non-human ",
+        "noun takes the feminine singular demonstrative ",
+        "\"هذه\", and the following \"كما تعلنها المنصات\" ",
+        "agrees too."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "Same as F1. \"هذه الأرقام\" agrees correctly, so the ",
+        "checker's flag is a false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:27:39.512Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.ads.figures.first",
+       "fault": [
+        "صُرف حتى الآن {spent} درهمًا ({pct}%) من الميزانية ",
+        "التي وافقتم عليها، وقدرها {total} درهمًا (عدد ",
+        "الأيام: {days}). تتوقف الحملات تلقائيًا عند هذا ",
+        "المبلغ ولا يُصرف شيء فوقه. هذه الأرقام كما تعلنها ",
+        "المنصات."
+       ]
+      },
+      {
+       "line": "client.ads.figures.week",
+       "fault": [
+        "أرقام إعلاناتكم الأسبوعية: صُرف {week} درهمًا في ",
+        "الفترة الأخيرة (عدد الأيام: {span})، و{spent} ",
+        "درهمًا ({pct}%) من الميزانية التي وافقتم عليها، ",
+        "وقدرها {total} درهمًا إجمالًا. تتوقف الحملات ",
+        "تلقائيًا عند هذا المبلغ ولا يُصرف شيء فوقه. هذه ",
+        "الأرقام كما تعلنها المنصات. CLEAR F1 ",
+        "[client.ads.figures.first] «الأرقام» is a plural of ",
+        "a non-human noun, and such plurals take a feminine ",
+        "singular demonstrative. «هذه الأرقام» is therefore ",
+        "correct. CLEAR F2 [client.ads.figures.week] The ",
+        "same rule applies here, so «هذه الأرقام» is correct."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-20T20:28:13.301Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "e26b5991422aea2f1a2da10a835baf8619620afa0a22b2fe0068",
+    "399a5f40cf53"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.ads.figures.first",
+     "excerpt": [
+      "صُرف حتى الآن {spent} درهمًا ({pct}%) من الميزانية ",
+      "التي وافقتم عليها، وقدرها {total} درهمًا (عدد ",
+      "الأيام: {days}). تتوقف الحملات تلقائيًا عند هذا ",
+      "المبلغ ولا يُصرف شيء فوقه. هذه الأرقام كما تعلنها ",
+      "المنصات."
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: ايام الايام."
+     ],
+     "ref": "F1"
+    },
+    {
+     "source": "engine",
+     "line": "client.ads.figures.week",
+     "excerpt": [
+      "أرقام إعلاناتكم الأسبوعية: صُرف {week} درهمًا في ",
+      "الفترة الأخيرة (عدد الأيام: {span})، و{spent} ",
+      "درهمًا ({pct}%) من الميزانية التي وافقتم عليها، ",
+      "وقدرها {total} درهمًا إجمالًا. تتوقف الحملات ",
+      "تلقائيًا عند هذا المبلغ ولا يُصرف شيء فوقه. هذه ",
+      "الأرقام كما تعلنها المنصات."
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: ايام الايام."
+     ],
+     "ref": "F2"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads.figures.week",
+       "excerpt": "الفترة",
+       "message": [
+        "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+        "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+        "نبيين"
+       ],
+       "fix": "المدّة",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.ads.figures.first",
+       "excerpt": "هذه الأرقام",
+       "message": "agreement: number does not agree",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.ads.figures.week",
+       "excerpt": "هذه الأرقام",
+       "message": "agreement: number does not agree",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "4daee38435eae13e6ae47f66317311e7913361a71551849b433a",
+    "60adc2dd383a"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.ads.figures.first",
+       "excerpt": "الأرقام أعلاه",
+       "message": [
+        "agreement: plural noun with a masculine singular ",
+        "adjective"
+       ],
+       "ref": "F1"
+      },
+      {
+       "source": "camel",
+       "line": "client.ads.figures.week",
+       "excerpt": "الأرقام أعلاه",
+       "message": [
+        "agreement: plural noun with a masculine singular ",
+        "adjective"
+       ],
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«أعلاه» is an invariable adverb meaning \"above\", ",
+        "not an adjective, so it takes no plural agreement. ",
+        "«الأرقام أعلاه» is correct standard usage, and the ",
+        "checker's finding is a false positive."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "the same applies here. «الأرقام أعلاه» is correct, ",
+        "so the flag is a false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:29:20.348Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "not an agreement fault. «أعلاه» is the adverb أعلى ",
+        "with an attached pronoun, meaning \"above it\". It is ",
+        "not an adjective, so it takes no gender or number ",
+        "agreement. \"الأرقام أعلاه\" is the standard Modern ",
+        "Standard Arabic phrase for \"the figures above\"."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "same as F1. «أعلاه» is an adverb, not an adjective ",
+        "describing «الأرقام», so nothing needs to agree."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:29:53.455Z"
+    }
+   ]
+  }
+ ]
+}

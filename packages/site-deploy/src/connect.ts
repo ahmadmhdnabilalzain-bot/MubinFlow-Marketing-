@@ -35,8 +35,9 @@ export type ConnectPath = {
   dns: DnsPath; asks: Ask[];
   /** True when no adapter fits: DNS records are all we can set. */
   fallback: boolean; notes: string[];
-  /** The client buys a domain and host themselves; we never buy. */
-  clientBuys: boolean; clientSteps: string[];
+  /** No host yet (LEDGER 4qt): the site is handed over as a zip, and
+   * the order is closed on our side. We never host and never buy. */
+  zip: boolean; zipSteps: string[];
 };
 
 const FILE_HOST: Record<HostAnswer, HostType | null> = {
@@ -73,22 +74,23 @@ const RECORDS_ASK: Ask = {
   fields: [], where: "your registrar's DNS settings",
   via: "client-hand" };
 
-const BUY_STEPS = [
-  "Choose a domain name and a host; we recommend options in the chat.",
-  "Buy the domain and the hosting yourself, in your own account.",
-  "Tell us the domain and the host, then give access as asked.",
-  "We never buy anything for you and never hold your payment."];
+const ZIP_STEPS = [
+  "We give you the finished website as a zip file, with a note in "
+  + "English and Arabic saying what is inside.",
+  "This is your website. The guide folder shows, step by step, how to "
+  + "put it online with your own domain name and hosting. For any "
+  + "question, contact support.",
+  "We never host your site, never buy anything for you and never "
+  + "hold your payment."];
 
-/** No domain or host yet (LEDGER 4lo): the client buys; we give the
- * steps. Spending by us is the owner's decision, so none is coded. */
+/** No host yet (LEDGER 4qt): the site goes out as a zip and the order
+ * closes on our side. Nothing waits on the client getting a host; when
+ * they have one, the same hosting answer connects it. */
 function noneYet(h: HostingAnswer): ConnectPath {
-  return { host: h.host, hostType: null, dns: dnsPath(h),
-    asks: [{ what: "a domain and a host that you buy yourself",
-      fields: [], where: "your chosen registrar and host",
-      via: "client-hand" }],
-    fallback: true, clientBuys: true, clientSteps: BUY_STEPS,
-    notes: ["the site cannot launch until a domain and host are "
-      + "recorded"] };
+  return { host: h.host, hostType: null, dns: dnsPath(h), asks: [],
+    fallback: true, zip: true, zipSteps: ZIP_STEPS,
+    notes: ["delivered as a zip; a follow-up reminds the client to "
+      + "send the host when they have one"] };
 }
 
 /** The connect path for one hosting answer; a pure choice, no call. */
@@ -111,5 +113,5 @@ export function connectPath(h: HostingAnswer): ConnectPath {
       + "check that they resolve");
   }
   return { host: h.host, hostType, dns, asks, notes,
-    fallback: hostType === null, clientBuys: false, clientSteps: [] };
+    fallback: hostType === null, zip: false, zipSteps: [] };
 }

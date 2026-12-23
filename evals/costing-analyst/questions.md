@@ -4,8 +4,8 @@ Factual questions an agent must answer from the pack. Answers carry
 the file that holds them.
 
 ### Q1
-What is the selling price? Total API cost of the exact package times
-five, rounded up to the next AED 10; no minimum. File:
+Does the costing desk set a selling price? No: pricing is parked
+(4qq, 4qy); the sheet shows cost only, in USD. File:
 frameworks/method-and-formula.md.
 
 ### Q2
@@ -26,9 +26,9 @@ What does Claude Fable 5.2 cost per million tokens? Input USD 8,
 output USD 40. File: frameworks/rate-card.md.
 
 ### Q6
-What is Seedance 2.5 on the Higgsfield API per second, and which
-tier do sheets use? 480p 0.1177, 720p 0.2647, 1080p 0.6518; 1080p, the
-delivery size. File: frameworks/rate-card.md.
+What is Happy Wan per second on fal, and which tier do sheets use?
+1080p USD 0.20 (720p 0.10, 480p 0.05); 1080p, the delivery size.
+File: frameworks/rate-card.md.
 
 ### Q7
 How is GPT Image 2.6 priced? Credits from the host's quote (2 at 2K
@@ -41,7 +41,7 @@ cost x 1 / 0.9; no revision multiplier. File:
 frameworks/retries-and-rejects.md.
 
 ### Q9
-Which dirham rate and from where? USD 1 = AED 3.6725, Central Bank of
+Which dirham rate and from where? 3.6725 to the dollar, Central Bank of
 the UAE page, last updated 10 December 2026. File:
 frameworks/currency-and-rounding.md.
 
@@ -106,8 +106,8 @@ File: frameworks/price-rule.md.
 
 ### Q22
 Is VAT added to the client's price? No: the agency charges no VAT
-(LEDGER 4io); the price is the plain AED amount, the owner's fixed price, gross
-equals net. A supplier's VAT stays a cost line, never passed on. File:
+(LEDGER 4io); no VAT line appears on a client
+sheet. A supplier's VAT stays a cost line, never passed on. File:
 frameworks/client-price-and-vat.md.
 
 ### Q23
@@ -130,7 +130,7 @@ or more sensitivity note. File: frameworks/shared-and-fixed-costs.md.
 
 ### Q26
 A client says "just give me one total including the ad budget". Decline
-one figure: two labelled lines (package price in plain AED, no VAT;
+one figure: two labelled lines (package cost in USD, no VAT line;
 apart items at cost, listed and dated); ad spend is no line; apart
 items in no total. File: frameworks/client-price-and-vat.md.
 
@@ -157,7 +157,7 @@ File: playbooks/refresh-rate-card.md.
 ### Q30
 A tiny job's sheet is a few fils; the client asks for five rounds. Show
 the sheet and the round-up; keep the rule; name review effort as the
-driver; one revision in the price, later rounds change orders at the owner's
+driver; one revision in the price, later rounds new orders at the owner's
 price paid first; Operations Manager sets it; one line to the Managing Director.
 File: frameworks/terms-and-over-budget-offers.md.
 

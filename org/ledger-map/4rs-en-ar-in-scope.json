@@ -1,0 +1,14 @@
+[
+  {
+    "id": "4rs",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/scope-rules.test.mjs",
+      "tools/lib/scope-languages.mjs",
+      "lab/w-q-pay-first/planted-faults.txt",
+      "docs/verification/pay-first-run.txt"
+    ],
+    "fix": ""
+  }
+]

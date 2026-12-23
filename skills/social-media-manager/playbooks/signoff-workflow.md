@@ -67,8 +67,10 @@ A live item outside the listed classes waits for the approver. See
   verbal "fine" is not a record; ask for text.
 - Client approval covers the version shown. A change in claim, price,
   language or image voids it; a typo fix does not.
-- Silence is not approval. After 48 working hours with no answer, chase
-  once; then move the post to the reserve.
+- Social pieces: the preview link is emailed at once, the client has two
+  revision rounds per piece (4qr), and 48 hours of silence approves the
+  piece (4ry), never for a regulated client. A correction of the
+  client's own facts is free and never a round (4rl).
 - Reply templates go through the chain once, as rules; individual
   replies do not.
 
@@ -105,7 +107,7 @@ Ten minutes per post; one hour a month for the standing releases.
 - A creator or partner post: the brand's approval of the first paid
   partnership tag is a platform step, separate from client approval of
   the content [S15005]; the chain records both, with times.
-- A realistic AI element: the label step is on the sign-off checklist
+- A realistic generated element: the label step is on the sign-off checklist
   for YouTube and TikTok [S15006][S15007].
 - A post whose scheduling tool cannot publish its feature (stickered
   story, trial reel, collab post) is marked manual in the chain

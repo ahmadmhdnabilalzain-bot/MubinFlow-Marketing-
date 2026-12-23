@@ -10,7 +10,8 @@ asset or a reference.
 ## Inputs
 
 The `production-plan` rights rows, consent forms on file, the
-`creative-brief`, `compliance` guidance. The shared rules on consent and AI
+`creative-brief`, `compliance` guidance. The shared rules on consent and
+generated content
 labels: [video-production](../../video-production/SKILL.md);
 [compliance](../../compliance/SKILL.md). This file says what changes for a
 generator.
@@ -31,12 +32,14 @@ generator.
    that person's consent exists (4gi). Done when the reply holds the
    reason and the route.
 3. Class (a): written consent on file for the use: this piece, these
-   channels, this period, face and voice separately, AI generation named.
+   channels, this period, face and voice separately, generation by a model
+   named.
    No consent: not used as a reference and not generated. Done when each
    consent has its id in `references` or the asset is held. A real person's
    photograph as a reference is a likeness: it follows the same rule as
-   a trained character [S23].
-4. Class (b): an invented person is allowed; the plan marks it "AI person",
+   a trained character [judgment].
+4. Class (b): an invented person is allowed; the plan marks it "generated
+   person",
    `compliance` clears it (labelling and sector rules), and the face is
    anchored so the same person returns in each shot ([references and
    consistency](references-and-consistency.md)). Done when the clearance is
@@ -47,7 +50,7 @@ generator.
    result at or near its flag goes to a second reader of another
    model family before any decision; one reading is not a finding.
    A re-make after a failed agency check is the agency's cost, not a
-   change order. Also flag weak light or low resolution in a client's
+   new order. Also flag weak light or low resolution in a client's
    photograph before it is used as a reference. Done when two
    readers agree or the shot is changed.
 6. Check dress, setting and gesture against the Emirates frame
@@ -55,7 +58,8 @@ generator.
    Done when each is described in plain, specific terms.
 7. Provenance: keep content credentials and watermarks; Google's models mark
    every output with C2PA and SynthID [S3]; never remove or hide a mark.
-   Whether and how a published piece is labelled as AI is `compliance`'s and
+   Whether and how a published piece is labelled as generated is `compliance`'s
+   and
    the platform's call.
 8. Write accept rows for people: the count of people as written; the dress
    as specified; no one resembles a real person; anatomy; the faces of
@@ -69,7 +73,7 @@ Verified: 2026-12-11. A rule for the file, not legal advice;
 1. A chat message or voice note ("yes, use my face and voice") is a
    pointer to ask, not the record. The record is the written form: this
    piece, these channels, this period, face and voice as separate lines,
-   AI generation named, how to withdraw, signed and dated by the
+   generation by a model named, how to withdraw, signed and dated by the
    person, kept with its id. The client's authorised user releases.
    Done when the plan names the form id; a chat message is quoted
    only as the start of the request.
@@ -84,7 +88,7 @@ Verified: 2026-12-11. A rule for the file, not legal advice;
    and `compliance`. It is not animated, aged, made to speak or placed
    in a scene. A shot with no person (the place, the hands of an invented
    adult) is the substitute.
-4. Children: no AI child is made. The beat is told by two adult hands
+4. Children: no generated child is made. The beat is told by two adult hands
    or an empty chair and a bowl; the Director chooses.
 5. Face and voice are two grants; a signed face with no voice line
    means no cloned voice. A grant for one film is not a grant for a
@@ -98,8 +102,8 @@ Verified: 2026-12-11. A rule for the file, not legal advice;
   per film.
 - Person who has died: no animation or speech; use a shot with no
   person.
-- Child: no AI child; use adult hands or an empty chair.
-Near alternative: an actor or a stock model released for the use; fits
+- Child: no generated child; use adult hands or an empty chair.
+Near alternative: an actor released for the use; fits
 when the brief needs a real face and no consent exists.
 
 ## Decision points

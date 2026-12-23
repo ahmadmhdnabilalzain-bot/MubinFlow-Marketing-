@@ -1,0 +1,170 @@
+/* A product page: flat screens on a plain ground, hairlines between
+   sections. --s mirrors the turn a screen arrives with. */
+.pp-hero,.pp-scene,.pp-end{--s:1;--lit:#5b6471;position:relative}
+html[dir=rtl] :is(.pp-hero,.pp-scene){--s:-1}
+.pp-panel{position:relative;margin:0;border-radius:16px;padding:8px;
+border:1px solid var(--lit);background:#232b36;
+box-shadow:0 32px 64px -24px rgb(10 14 20/.72)}
+.pp-panel img{display:block;inline-size:100%;block-size:auto;
+object-fit:cover;object-position:0 0;border-radius:8px}
+/* a screen captured in Arabic starts at the other side */
+.pp-panel img.pp-rtl{object-position:100% 0}
+.pp-panel picture{display:contents}
+.pp-clean picture:has(>source[media]) img{mask-image:none}
+.pp-name{font-size:1rem;font-weight:600;margin:0 0 1.25rem}
+.sec .pp-name,.pp-name{color:var(--ink)}
+.pp-live{display:inline-flex;align-items:center;gap:.4rem;font-weight:500;
+margin-inline-start:.75rem}
+.pp-live i{inline-size:8px;block-size:8px;border-radius:99px;
+background:var(--accent)}
+p.pp-demo{display:inline-block;justify-self:start;color:var(--muted);
+border:1px solid var(--line);padding:.05rem .55rem;border-radius:8px;
+margin:0}
+:where(:root:not(:lang(ar))) p.pp-demo{font-size:.8rem}
+:where(:lang(ar)) p.pp-demo{font-size:1rem}
+.pp-hero{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);
+gap:2rem;padding:2rem var(--edge) 4rem}
+.pp-hero h1{font-size:clamp(2.25rem,4.4vw,4.25rem);max-inline-size:11em;
+margin-block-end:1.5rem}
+html[lang=ar] .pp-hero h1{font-size:clamp(2.1rem,4vw,3.9rem);
+line-height:1.3}
+.pp-hero .lede,.pp-scene .pp-say p{
+color:var(--body);font-size:1.125rem}
+.pp-hero .lede{margin:0}
+.pp-hero .acts{margin-block-start:2rem}
+.pp-desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:1rem;align-content:center}
+.pp-desk>:is(.pp-wall,.pp-demo){grid-column:1/-1}
+/* the two under it are one size, each whole inside its frame */
+.pp-desk .pp-front img{aspect-ratio:16/10;object-fit:contain;
+object-position:50% 0;background:#f4f6f8}
+.pp-scene{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+padding:5rem var(--edge);overflow:clip;
+border-block-start:1px solid var(--line)}
+.pp-scene h2{font-size:clamp(2rem,3.4vw,3rem);margin:0}
+.pp-scene .pp-say p{margin:1.5rem 0 0}
+.pp-stand{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;
+align-content:start;perspective:1600px}
+.pp-from-wall{--turn:calc(var(--s,1)*-13deg);--lift:-64px}
+.pp-from-a{--turn:calc(var(--s,1)*9deg);--lift:-48px}
+.pp-from-b{--turn:calc(var(--s,1)*-10deg);--lift:-48px}
+/* one line of the grid: the name at its start, the action at its end */
+.pp-end{display:flex;flex-wrap:wrap;align-items:center;
+justify-content:space-between;gap:1.5rem;padding:4rem var(--edge);
+border-block-start:1px solid var(--line)}
+.pp-end .pp-name{margin:0;font-size:1.25rem}
+.pp-end .acts{margin:0}
+/* phone: heading, button, picture; a long lead comes after it */
+@media(max-width:63.99rem){
+.pp-hero{display:flex;flex-direction:column;gap:0}
+.pp-say{display:contents}
+.pp-hero .pp-name{order:1}
+.pp-hero h1{order:2}
+.pp-hero .lede{order:3}
+.pp-hero .acts{order:4;margin:1.5rem 0 2rem}
+.pp-hero :is(.pp-desk,.pp-app){order:5}
+.pp-hero :is(.pp-desk,.pp-app)>.pp-demo{margin-block-start:.5rem}
+.pp-hero.pp-long h1{margin:0}
+.pp-hero.pp-long .lede{order:6;margin-block-start:2rem}
+}
+@media(max-width:40rem){
+.pp-desk .pp-front{display:none}
+/* a phone twin is shown whole, in its own shape */
+.pp-panel.pp-phone img{aspect-ratio:auto}
+.pp-faq summary{padding-block:.75rem;font-size:1.125rem}
+.pp-end .pp-name{font-size:1rem}
+.pp-scene .pp-say h2{font-size:1.75rem}
+}
+@media(min-width:64rem){
+.pp-hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+column-gap:4rem;align-items:center;padding:3rem var(--edge) 4rem;
+min-block-size:min(52rem,calc(100dvh - 4.5rem))}
+.pp-desk{inline-size:100%;max-inline-size:100dvh;justify-self:end}
+.pp-scene{grid-template-columns:repeat(12,minmax(0,1fr));
+column-gap:2rem;align-items:center;padding:8rem var(--edge)}
+.pp-scene>*{grid-column:1/-1}
+/* words above on the grid, the screen the full width under them */
+.pp-full{row-gap:4rem}
+.pp-full>.pp-say{display:grid;grid-template-columns:repeat(12,
+minmax(0,1fr));column-gap:2rem;align-items:start}
+.pp-say h2{grid-column:1/6;grid-row:1/span 4}
+.pp-full .pp-say>:not(h2),
+:is(.pp-pair,.pp-trio) .pp-say>:not(h2){grid-column:7/-1;
+margin-block-start:0}
+/* the screen runs off the far edge of the page */
+.pp-bleed>.pp-say{grid-column:1/5}
+.pp-bleed>.pp-stand{grid-column:5/-1;
+margin-inline-end:calc(-1*var(--edge))}
+.pp-bleed .pp-panel{border-inline-end:0;padding-inline-end:0;
+border-start-end-radius:0;border-end-end-radius:0}
+.pp-bleed .pp-panel img{border-start-end-radius:0;
+border-end-end-radius:0}
+.pp-side>.pp-say{grid-column:1/5}
+.pp-side>.pp-stand{grid-column:5/-1}
+/* two screens, the second set lower */
+.pp-pair,.pp-trio{row-gap:4rem}
+:is(.pp-pair,.pp-trio)>.pp-say{display:grid;grid-template-columns:repeat(12,
+minmax(0,1fr));column-gap:2rem;align-items:start}
+.pp-pair>.pp-stand{grid-template-columns:repeat(12,minmax(0,1fr));
+column-gap:2rem;align-items:start}
+.pp-pair .pp-shot{grid-column:1/7;grid-row:1}
+.pp-pair .pp-extra{grid-column:7/-1;margin-block-start:8rem}
+.pp-pair .pp-demo{grid-column:1/7;grid-row:2}
+/* three screens, one for each who reads them, the middle one set lower */
+/* never narrower than their text can be read: two where three will not
+   stand */
+.pp-row{display:grid;gap:1.5rem;align-items:start;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,25.75rem),1fr))}
+.pp-row .pp-mobile{inline-size:100%;max-inline-size:30rem}
+.pp-trio .pp-shot:nth-child(2){margin-block-start:4rem}
+}
+/* a phone screen stands at a phone's size, beside its words */
+.pp-mobile{max-inline-size:28rem;inline-size:100%;justify-self:center}
+.pp-square{max-inline-size:46rem;inline-size:100%;justify-self:center}
+@media(min-width:48rem){
+.pp-scene.pp-phones{grid-template-columns:minmax(0,1fr) minmax(0,27rem);
+column-gap:2rem;align-items:center}
+.pp-phones>.pp-say{display:block;grid-column:1;grid-row:1}
+.pp-phones>.pp-stand{grid-column:2;grid-row:1;justify-items:center}
+.pp-scene.pp-phones.pp-flip{grid-template-columns:minmax(0,27rem)
+minmax(0,1fr)}
+.pp-flip>.pp-say{grid-column:2}
+.pp-flip>.pp-stand{grid-column:1}
+}
+@media(min-width:64rem){
+.pp-scene.pp-phones{column-gap:6rem}
+.pp-phones>.pp-say{justify-self:center;max-inline-size:34rem}
+}
+/* a tablet swipes the three, so they do not stack down the page */
+@media(min-width:40.0625rem) and (max-width:63.99rem){
+.pp-row{display:flex;gap:1rem;overflow-x:auto;align-items:flex-start;
+scroll-snap-type:x mandatory}
+.pp-row>*{flex:0 0 27rem;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+/* the home page's turn (stage.css), from the home's own step in */
+.pp-shot{--away:16%;animation:forward linear both;animation-timeline:view();
+animation-range:entry 0% cover 40%}
+}}
+/* questions on shared hairlines: two columns when four or more */
+.pp-faq{display:grid;column-gap:2rem;padding:5rem var(--edge);
+border-block-start:1px solid var(--line)}
+.pp-faq details{border-block-start:1px solid var(--line)}
+.pp-faq details:last-of-type{border-block-end:1px solid var(--line)}
+.pp-faq summary{cursor:pointer;display:flex;align-items:center;
+justify-content:space-between;gap:1rem;min-height:88px;font-size:1.25rem;
+font-weight:600;line-height:1.6;list-style:none}
+.pp-faq .q{min-inline-size:0;overflow-wrap:anywhere}
+/* a flex button drops the space around an isolated Latin name */
+.pp-faq summary::-webkit-details-marker{display:none}
+.pp-faq summary::after{content:'+';color:var(--muted);font-weight:400}
+.pp-faq details[open] summary::after{content:'−'}
+.pp-faq p{margin:0 0 1.5rem;max-inline-size:70ch;
+color:var(--body)}
+:where(:lang(ar)) .pp-faq p{line-height:1.8}
+@media(min-width:64rem){
+.pp-faq:has(details:nth-of-type(4)){grid-template-columns:1fr 1fr}
+.pp-faq:has(details:nth-of-type(4)) details:nth-last-of-type(2){
+border-block-end:1px solid var(--line)}
+}

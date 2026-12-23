@@ -1,0 +1,32 @@
+rerank: {"used":true}
+runner scope for the task: {"service":["social-content"],"segment":["craft","taste","studies","rules"],"channel":"instagram","kind":"reel"}
+order dry-order-1: social-content, step social-calendar (make), channel instagram, asset reel
+ask: how long can I reply privately to a comment on our reel and what window applies to messages
+
+1. social-media-manager/frameworks/api-limits.md#API and automation limits by platform > Limits by platform (read first) > Comments and messages
+   label: social-content | social media manager | social-media-manager | API and automation limits by platform > Limits by platform (read first) > Comments and messages | a framework on how to make the work | craft
+   score 0.03
+2. zernio/rate-limits-and-caps.md#Rate limits and posting caps > Where the comment limits sit
+   label: social-content social-campaigns | zernio | account-manager community-manager costing-analyst | Rate limits and posting caps > Where the comment limits sit | a note on how to make the work | craft
+   score 0.02
+3. zernio/comments-api.md#Comments: reading, replying, and the comment-received e… > Rate limits
+   label: social-content social-campaigns | zernio | account-manager community-manager costing-analyst | Comments: reading, replying, and the comment-received e… > Rate limits | a note on how to make the work | craft
+   score 0.03
+4. social-media-manager/frameworks/response-matrix.md#Response matrix: who answers what > Worked mini-example
+   label: social-content | social media manager | social-media-manager | Response matrix: who answers what > Worked mini-example | a framework on how to make the work | craft
+   score 0.02
+5. zernio/comments-api.md#Comments: reading, replying, and the comment-received e… > Traps
+   label: social-content social-campaigns | zernio | account-manager community-manager costing-analyst | Comments: reading, replying, and the comment-received e… > Traps | a note on how to make the work | craft
+   score 0.02
+
+maker record keeps 5 sections:
+  662db504e4 social-media-manager/frameworks/api-limits.md#API and automation limits by platform > Limits by platform (read first) > Comments and messages
+  3ae8279a2f zernio/rate-limits-and-caps.md#Rate limits and posting caps > Where the comment limits sit
+  58a9a5c782 zernio/comments-api.md#Comments: reading, replying, and the comment-received e… > Rate limits
+  48e2b0a23a social-media-manager/frameworks/response-matrix.md#Response matrix: who answers what > Worked mini-example
+  db8dee49ae zernio/comments-api.md#Comments: reading, replying, and the comment-received e… > Traps
+
+reviewer block: 4824 characters, holding 5 of the maker's sections
+reviewer read the same: problems []
+done with the same sections: []
+reviewer read fewer: ["social-calendar: the reviewer did not read the same sections as the maker (4vc)"]

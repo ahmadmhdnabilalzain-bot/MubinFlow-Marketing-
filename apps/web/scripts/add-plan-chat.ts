@@ -7,6 +7,7 @@ import { marketingIntakeChat } from "@payroll/marketing/marketing";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
 import { kit as hostKit } from "../src/server/host";
+import { uaeDayAt } from "../src/lib/uae-day";
 import { world } from "../src/server/signup-world";
 import { CLIENT } from "../../../packages/pilot/tests/kit";
 
@@ -37,9 +38,12 @@ async function main() {
     envelope: { ...fx.envelope, client: CLIENT, version: 1,
       artifact: "agency-recommendation", status: "signed-off" },
     body: fx.body } as never);
-  if (!d.ok) throw new Error(`recommendation: ${d.message}`);
+  // the demo run may hold the recommendation already: keep its one
+  if (!d.ok && d.code !== "exists") {
+    throw new Error(`recommendation: ${d.message}`);
+  }
   const w = await world(kit);
-  const start = new Date().toISOString().slice(0, 10);
+  const start = uaeDayAt(); // the order gate counts days in the UAE
   const c = await w.flow.choose(CLIENT, "standard", { start, days: 45 },
     "website");
   if (!c.ok) throw new Error(c.message);

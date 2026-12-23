@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stage proof</title><style>body{margin:0;font:16px system-ui;background:#f2e8dc}.pic{display:block;width:100%;height:auto}.b{position:relative;min-height:120px;margin:0 0 16px}.vis{opacity:var(--mf-amount,1);transform:translateY(calc((1 - var(--mf-amount,1)) * 24px))}.knob{width:calc(var(--mf-v-glow,.5) * 100%);height:8px;background:#c9803a}</style><meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; script-src 'sha256-Be5cIA5nGgS8/xR2vh/f2ptAO8byMZeCn2Y16WGhxAw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; base-uri 'none'; form-action 'self'">
+<script src="mf-runtime.js" defer
+ integrity="sha256-Be5cIA5nGgS8/xR2vh/f2ptAO8byMZeCn2Y16WGhxAw="></script>
+</head><body><h1>Marsa Roasters</h1><div class="b" data-mf-block="env-scene"
+ data-mf-at="0"
+ data-mf-props='{"family":"coast","time":"dusk","accent":"#2b3fff","seed":1}'><h2>Dubai coast</h2><p>A coast at dusk behind this text.</p></div>
+<div class="b" data-mf-block="scene-events"
+ data-mf-at="1"
+ data-mf-props='{"specs":[{"kind":"scrollInView","param":"amount","from":0,"to":1,"duration":400}]}'><div class="vis"><h2>Appears on scroll</h2><p>This block fades in as it enters the screen.</p></div></div>
+<div class="b" data-mf-block="scene-variables"
+ data-mf-at="2"
+ data-mf-props='{"variant":"","variables":[{"name":"glow","kind":"number","min":0,"max":1,"default":0.5}]}'><div class="knob"></div><input type="range" data-mf-set="glow" min="0" max="1" step="0.1" value="0.5"><p>Glow control.</p></div>
+<div style="height:1400px">spacer</div></body></html>

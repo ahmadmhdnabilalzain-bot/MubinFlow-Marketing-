@@ -1,0 +1,754 @@
+{
+ "OTIO_SCHEMA": "Timeline.1",
+ "name": "edit master",
+ "global_start_time": {
+  "OTIO_SCHEMA": "RationalTime.1",
+  "rate": 30,
+  "value": 0
+ },
+ "tracks": {
+  "OTIO_SCHEMA": "Stack.1",
+  "name": "tracks",
+  "metadata": {},
+  "children": [
+   {
+    "OTIO_SCHEMA": "Track.1",
+    "name": "V1",
+    "kind": "Video",
+    "children": [
+     {
+      "OTIO_SCHEMA": "Clip.1",
+      "name": "cut-1",
+      "source_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 30
+       }
+      },
+      "media_reference": {
+       "OTIO_SCHEMA": "ExternalReference.1",
+       "target_url": "master.mp4",
+       "metadata": {}
+      },
+      "effects": [],
+      "metadata": {
+       "mubinflow": {
+        "clip": {
+         "id": "cut-1",
+         "kind": "clip",
+         "source": "master",
+         "in": 0,
+         "out": 1,
+         "speed": 100,
+         "reverse": false,
+         "audio": {
+          "gainDb": 0,
+          "fadeIn": 0,
+          "fadeOut": 0,
+          "mute": false
+         }
+        },
+        "cdl": null
+       }
+      }
+     },
+     {
+      "OTIO_SCHEMA": "Clip.1",
+      "name": "cut-2",
+      "source_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 30
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 90
+       }
+      },
+      "media_reference": {
+       "OTIO_SCHEMA": "ExternalReference.1",
+       "target_url": "master.mp4",
+       "metadata": {}
+      },
+      "effects": [],
+      "metadata": {
+       "mubinflow": {
+        "clip": {
+         "id": "cut-2",
+         "kind": "clip",
+         "source": "master",
+         "in": 1,
+         "out": 4,
+         "speed": 100,
+         "reverse": false,
+         "audio": {
+          "gainDb": 0,
+          "fadeIn": 0,
+          "fadeOut": 0,
+          "mute": false
+         }
+        },
+        "cdl": null
+       }
+      }
+     },
+     {
+      "OTIO_SCHEMA": "Clip.1",
+      "name": "cut-3",
+      "source_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 120
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 60
+       }
+      },
+      "media_reference": {
+       "OTIO_SCHEMA": "ExternalReference.1",
+       "target_url": "master.mp4",
+       "metadata": {}
+      },
+      "effects": [],
+      "metadata": {
+       "mubinflow": {
+        "clip": {
+         "id": "cut-3",
+         "kind": "clip",
+         "source": "master",
+         "in": 4,
+         "out": 6,
+         "speed": 100,
+         "reverse": false,
+         "audio": {
+          "gainDb": 0,
+          "fadeIn": 0,
+          "fadeOut": 0,
+          "mute": false
+         }
+        },
+        "cdl": null
+       }
+      }
+     }
+    ],
+    "metadata": {},
+    "markers": [
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 15
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 30
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 45
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 60
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 75
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 90
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 105
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 120
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 135
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 150
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "beat",
+      "color": "GREEN",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 165
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "cut offer",
+      "color": "YELLOW",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 60
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     },
+     {
+      "OTIO_SCHEMA": "Marker.2",
+      "name": "cut offer",
+      "color": "YELLOW",
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 120
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       }
+      },
+      "metadata": {}
+     }
+    ]
+   },
+   {
+    "OTIO_SCHEMA": "Track.1",
+    "name": "A1",
+    "kind": "Audio",
+    "metadata": {},
+    "children": [
+     {
+      "OTIO_SCHEMA": "Clip.1",
+      "name": "pulse-120",
+      "source_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 0
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 180
+       }
+      },
+      "media_reference": {
+       "OTIO_SCHEMA": "ExternalReference.1",
+       "target_url": "pulse-120.mp3",
+       "metadata": {}
+      },
+      "effects": [],
+      "metadata": {}
+     }
+    ]
+   }
+  ]
+ },
+ "metadata": {
+  "mubinflow": {
+   "timeline": {
+    "version": 1,
+    "title": "edit master",
+    "canvas": {
+     "width": 1280,
+     "height": 720,
+     "fps": 30
+    },
+    "sources": [
+     {
+      "id": "master",
+      "path": "master.mp4"
+     }
+    ],
+    "tracks": [
+     {
+      "id": "v1",
+      "kind": "video",
+      "items": [
+       {
+        "id": "cut-1",
+        "kind": "clip",
+        "source": "master",
+        "in": 0,
+        "out": 1,
+        "speed": 100,
+        "reverse": false,
+        "audio": {
+         "gainDb": 0,
+         "fadeIn": 0,
+         "fadeOut": 0,
+         "mute": false
+        }
+       },
+       {
+        "id": "cut-2",
+        "kind": "clip",
+        "source": "master",
+        "in": 1,
+        "out": 4,
+        "speed": 100,
+        "reverse": false,
+        "audio": {
+         "gainDb": 0,
+         "fadeIn": 0,
+         "fadeOut": 0,
+         "mute": false
+        }
+       },
+       {
+        "id": "cut-3",
+        "kind": "clip",
+        "source": "master",
+        "in": 4,
+        "out": 6,
+        "speed": 100,
+        "reverse": false,
+        "audio": {
+         "gainDb": 0,
+         "fadeIn": 0,
+         "fadeOut": 0,
+         "mute": false
+        }
+       }
+      ]
+     }
+    ],
+    "layers": [],
+    "finish": [],
+    "decisions": []
+   },
+   "look": null,
+   "grade": null,
+   "notCarriedByOtio": [
+    "grade",
+    "look",
+    "masks",
+    "repairs",
+    "titles",
+    "sound levels",
+    "ramps"
+   ],
+   "handoff": {
+    "crops": [
+     {
+      "ratio": "9:16",
+      "file": "edit-9x16.mp4",
+      "crop": {
+       "w": 404,
+       "h": 720
+      },
+      "path": [
+       {
+        "t": 0,
+        "x": 38,
+        "y": 0
+       },
+       {
+        "t": 0.5,
+        "x": 91,
+        "y": 0
+       },
+       {
+        "t": 1,
+        "x": 164,
+        "y": 0
+       },
+       {
+        "t": 1.5,
+        "x": 238,
+        "y": 0
+       },
+       {
+        "t": 2,
+        "x": 312,
+        "y": 0
+       },
+       {
+        "t": 2.5,
+        "x": 381,
+        "y": 0
+       },
+       {
+        "t": 3,
+        "x": 446,
+        "y": 0
+       },
+       {
+        "t": 3.5,
+        "x": 513,
+        "y": 0
+       },
+       {
+        "t": 4,
+        "x": 582,
+        "y": 0
+       },
+       {
+        "t": 4.5,
+        "x": 652,
+        "y": 0
+       },
+       {
+        "t": 5,
+        "x": 721,
+        "y": 0
+       },
+       {
+        "t": 5.5,
+        "x": 792,
+        "y": 0
+       }
+      ]
+     },
+     {
+      "ratio": "4:5",
+      "file": "edit-4x5.mp4",
+      "crop": {
+       "w": 576,
+       "h": 720
+      },
+      "path": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0
+       },
+       {
+        "t": 0.5,
+        "x": 11,
+        "y": 0
+       },
+       {
+        "t": 1,
+        "x": 78,
+        "y": 0
+       },
+       {
+        "t": 1.5,
+        "x": 152,
+        "y": 0
+       },
+       {
+        "t": 2,
+        "x": 226,
+        "y": 0
+       },
+       {
+        "t": 2.5,
+        "x": 295,
+        "y": 0
+       },
+       {
+        "t": 3,
+        "x": 360,
+        "y": 0
+       },
+       {
+        "t": 3.5,
+        "x": 427,
+        "y": 0
+       },
+       {
+        "t": 4,
+        "x": 496,
+        "y": 0
+       },
+       {
+        "t": 4.5,
+        "x": 566,
+        "y": 0
+       },
+       {
+        "t": 5,
+        "x": 635,
+        "y": 0
+       },
+       {
+        "t": 5.5,
+        "x": 698,
+        "y": 0
+       }
+      ]
+     },
+     {
+      "ratio": "1:1",
+      "file": "edit-1x1.mp4",
+      "crop": {
+       "w": 720,
+       "h": 720
+      },
+      "path": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0
+       },
+       {
+        "t": 0.5,
+        "x": 0,
+        "y": 0
+       },
+       {
+        "t": 1,
+        "x": 11,
+        "y": 0
+       },
+       {
+        "t": 1.5,
+        "x": 80,
+        "y": 0
+       },
+       {
+        "t": 2,
+        "x": 154,
+        "y": 0
+       },
+       {
+        "t": 2.5,
+        "x": 223,
+        "y": 0
+       },
+       {
+        "t": 3,
+        "x": 288,
+        "y": 0
+       },
+       {
+        "t": 3.5,
+        "x": 355,
+        "y": 0
+       },
+       {
+        "t": 4,
+        "x": 424,
+        "y": 0
+       },
+       {
+        "t": 4.5,
+        "x": 494,
+        "y": 0
+       },
+       {
+        "t": 5,
+        "x": 554,
+        "y": 0
+       },
+       {
+        "t": 5.5,
+        "x": 560,
+        "y": 0
+       }
+      ]
+     }
+    ],
+    "note": "the master edit; crop paths are keyframes every half second (x, y of the crop corner in master pixels)"
+   }
+  }
+ }
+}

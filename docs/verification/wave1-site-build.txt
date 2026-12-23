@@ -1,0 +1,46 @@
+W-WAVE1, unit site-build: live run of the real code, 23 December 2026.
+Stand-in seats and a stand-in order; real builder, real Chromium gates.
+No paid call, nothing sent, nothing under jobs/ changed.
+
+1. a stand-in site built: true pages 12 folder 67fba0da62f0
+   a rebuild that is refused: false | folder 67fba0da62f0 | build-next
+   left: false
+2,3. a rule planted on the built home page, English and Arabic, and the
+   real browser gate (faults per page, hidden or cut words only):
+   untouched        en:0 ar:0
+   far indent       en:2 ar:2
+   no scale         en:2 ar:2
+   clear ink        en:2 ar:2
+   box too low      en:2 ar:2
+   The pages filed under jobs/mubinflow-ae-site/build were also read,
+   not changed: no hidden or cut words reported on any of them.
+4. review held: asked system | held true | cost 1
+5. drafts bought: before filing 1 | after filing 2
+   Arabic gate calls, lines per call, with a stop after the first:
+   2,1,1
+6. vitals server: bad address 404 | next request 200
+   rename: a="assets/new.png" b="old-assets/a.png"
+   the three SEO gates on the filed pages: brand-hub [], faq-present [],
+   offer-schema [].
+8. width against the filed faces: precision en 1 | DejaVu Sans Bold
+   1.186
+   900 generated headlines of 40 to 60 letters at 1440x900 in DejaVu
+   Sans Bold: 242 took five lines with the earlier rule, 9 with this
+   one, the same 9 as in Inter.
+
+Unused pictures (run on a stand-in build and on a temporary copy of the
+filed pages of our own site):
+   stand-in: left out 110 files; 7330849 -> 1753497 bytes
+   stand-in: pages 11, requests that failed 0, broken-links gate 0
+   copy of our filed site: left out 238 files; 39625743 -> 8657094
+   bytes, assets/website-visuals-card-s-3.png among them
+   copy of our filed site: pages 15, requests that failed 0,
+   broken-links gate 0
+
+Phone button: held to two lines at 360 and 390 px, English and Arabic,
+in the shipped faces and in DejaVu Sans Bold (test run: 10 passed).
+
+After the independent review, same day:
+   word check: good cases, our section blocks, 19 effect blocks, the
+   filed pages of our own site (16) and the shader demo pages (16) read
+   with no report; planted cases reported in English and Arabic.

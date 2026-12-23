@@ -1,10 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { marketingCloseStep, marketingStartJobStep }
   from "@payroll/marketing/marketing";
-import { jobAct, jobLiveCheck, jobOf } from "../src/server/data/mine-job";
-import { connectCloudflare, runLiveCheck } from "../src/server/job-delivery";
+import { jobAct, jobOf } from "../src/server/data/mine-job";
+import { autoLiveCheck, connectCloudflare } from "../src/server/job-delivery";
 import { cfWorld } from "../../../packages/domain-connect/tests/cf-kit";
 import type { HostingDeps } from "@payroll/marketing-domain-connect";
+import { payByEvent } from "./pay-by-event";
 import { CLIENT, jobWorld } from "./job-world";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
@@ -46,7 +47,7 @@ describe("payment releases the build of its own order", () => {
     expect((await view()).gate.ok).toBe(false);
   });
   it("is released when its own order is paid", async () => {
-    await w.w.flow.markPaid(CLIENT, w.orderId, "operator-own");
+    await payByEvent(w.w, CLIENT, w.orderId);
     const v = await view();
     expect(v.paid).toBe(true);
     expect(v.gate.ok).toBe(true);
@@ -111,15 +112,14 @@ describe("hosting, changes, approval and the live check", () => {
     const first = await marketingCloseStep(env, k, agent, "approved");
     expect(first.ok ? "" : first.message).toContain("not approved");
   });
-  it("the live check is the operator's, and a client may not run it",
-    async () => {
-      const no = await jobLiveCheck(w.owner, CLIENT, w.job,
-        form({ build: "none" }));
-      expect(no.ok).toBe(false);
-      const bad = await runLiveCheck(w.kit, CLIENT, w.job,
-        form({ build: "../x" }));
-      expect(bad.ok).toBe(false);
-    });
+  it("4qz: the live check is the system's: with no domain or no built "
+    + "site it waits and tries again", async () => {
+    const none = await autoLiveCheck(w.kit, CLIENT, "C-9999-J009");
+    expect(none).toMatchObject({ ok: false, code: "no-hosting" });
+    const r = await autoLiveCheck(w.kit, CLIENT, w.job);
+    expect(r).toMatchObject({ ok: false, code: "no-build" });
+    expect(!r.ok && "retryInMs" in r && r.retryInMs).toBeGreaterThan(0);
+  });
 });
 
 describe("connecting the domain (LEDGER 4mb)", () => {

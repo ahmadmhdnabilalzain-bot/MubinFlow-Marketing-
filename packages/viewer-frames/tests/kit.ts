@@ -60,3 +60,11 @@ export function still(): Uint8Array {
     "testsrc=size=320x240:rate=1:duration=1", "-frames:v", "1", out]);
   return readFileSync(out);
 }
+
+export async function stillRig() {
+  const files = marketingMemoryFiles(clock);
+  const put = await files.put("demo-cafe", { purpose: "media",
+    bytes: still(), extension: "jpg" });
+  if (!put.ok) throw new Error(put.message);
+  return { files, file: put.ref };
+}

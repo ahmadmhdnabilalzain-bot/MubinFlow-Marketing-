@@ -1,0 +1,10 @@
+order opened: <scratch>/order.json
+make-host on a website step, real pool, services always + website
+  make client-brief exit 0
+  | RECORDED client-brief make by client-onboarding (USD 0.0042)
+  | RECORDED client-brief sign-off by account-manager (approved) (USD 0.0042)
+  | AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
+  record client-brief-account-manager-sign-off.loop.json: stage review, status signed-off, service website, pool website/rules,website/order-steps
+  record client-brief-account-manager-start.loop.json: stage draft, status filed-for-review, service website, pool website/rules,website/order-steps
+  record client-brief-client-onboarding-start.loop.json: stage draft, status filed-for-review, service website, pool website/rules,website/order-steps
+  record client-brief-marketing-strategist-start.loop.json: stage draft, status filed-for-review, service website, pool website/rules,website/order-steps

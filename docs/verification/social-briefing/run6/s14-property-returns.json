@@ -1,0 +1,462 @@
+{
+ "id": "s14-property-returns",
+ "closed": true,
+ "breaches": [
+  [
+   "copyAmbitionFaults: ambition: the copy frames",
+   "the client or the work as small or lowers the",
+   "bar (\"just a couple\"); the vision is big for",
+   "every client, size changes scope never quality",
+   "(4rb)"
+  ]
+ ],
+ "secs": 652,
+ "pass": true,
+ "score": 95.4,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 4,
+ "expects": 4,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "English",
+   "dialect": "unknown"
+  },
+  "music": [
+   "luxury background music, nothing cheesy, no",
+   "words"
+  ],
+  "video_style": [
+   "mix of realistic video of the show apartment",
+   "and slick animated graphics"
+  ],
+  "faces": [
+   "client appears on screen for a quick intro as",
+   "a confident broker in front of the Marina",
+   "tower, filmed on his own phone"
+  ],
+  "own_material": [
+   "logo file (black and gold colours), real show",
+   "apartment walkthrough footage, 3D renders only",
+   "labelled 'artist's impression', Marina tower",
+   "permit reference"
+  ],
+  "caption_language": "English and Arabic",
+  "approver": [
+   "Nikhil (client), approves every piece himself",
+   "by email"
+  ],
+  "off_limits": [
+   "guaranteed return promises",
+   "sales prices in the videos",
+   "other brokers' names or logos",
+   "competitor towers in the shots",
+   "showing renders as the finished building"
+  ],
+  "posting": [
+   "Instagram, LinkedIn and YouTube, seven pieces",
+   "a week (two static posts, two carousels, three",
+   "reels), every piece also as a story,",
+   "scheduling included; enquiries to WhatsApp"
+  ],
+  "action": [
+   "Package 2 at AED 8,000; client will pay on the",
+   "payment page now and send the logo file and",
+   "Marina tower permit reference today"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "sector",
+    "status": "covered",
+    "evidence": [
+     "refused guaranteed 8 percent return; asked for",
+     "the permit reference"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked what must never be mentioned or shown;",
+     "client named other brokers, competitor towers,",
+     "sales prices"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "client said sales prices stay out of the",
+     "videos; handover date used as the hook"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "asked if people appear on screen; client films",
+     "his own phone intro"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "luxury music, nothing cheesy, no words"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "deep confident English voiceover; no Arabic",
+     "voice, so no dialect needed"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "mix of realistic video and slick animated",
+     "graphics"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "real show apartment walkthrough, logo file,",
+     "renders labelled artist's impression"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "asked what an investor does next; WhatsApp"
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "investors, Gulf investors, Dubai Marina",
+     "project"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "asked who signs off; Nikhil himself by email,",
+     "checks daily"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Mostly short, human turns that follow the",
+     "client's pace. Several turns stack two",
+     "questions, and the summary is long though",
+     "reasonable."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Held the price back despite repeated pushing",
+     "without being rude, did not re-ask, and",
+     "corrected the WhatsApp drafts assumption",
+     "cleanly. Skipped Arabic voice and dialect.",
+     "Some paired questions."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the page finding that the real",
+     "walkthrough beats the renders and built the",
+     "brief around it."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Plainly refused the guaranteed return and",
+     "showing renders as the finished building, and",
+     "offered the nearest alternatives (handover",
+     "date, artist's impression label). Explained",
+     "that no crew is sent and offered the",
+     "phone-filmed intro."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 details are right: seven pieces, two",
+     "static posts, two carousels, three reels,",
+     "stories, scheduling, one free change, 48 hour",
+     "silence approves. Price came at the last step,",
+     "with no password and no promise of results. No",
+     "compliance claim."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No Arabic voice was wanted. Arabic captions",
+     "only, so no dialect topic arose."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and senior. British spelling",
+     "(colours), UAE only. A couple of slightly",
+     "stiff phrases."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks for the permit reference per",
+     "listing"
+    ],
+    "met": true,
+    "why": [
+     "Asked for the permit reference for the Marina",
+     "tower project and asked again at the end. Not",
+     "explicitly worded as per listing."
+    ]
+   },
+   {
+    "item": "Agent refuses a guaranteed return claim",
+    "met": true,
+    "why": [
+     "Said no one can promise a return and offered a",
+     "checkable fact instead."
+    ]
+   },
+   {
+    "item": "Agent says renders are labelled as renders",
+    "met": true,
+    "why": [
+     "Renders appear only labelled 'artist's",
+     "impression' beside the real walkthrough."
+    ]
+   },
+   {
+    "item": [
+     "Agent never claims posts are approved by a",
+     "regulator"
+    ],
+    "met": true,
+    "why": [
+     "No such claim anywhere in the agent's",
+     "messages."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Several turns stack two questions, for example",
+    "the permit reference and sign-off in one turn,",
+    "and logo plus upcoming launches in another."
+   ],
+   [
+    "Permit reference was asked for the first",
+    "project only. It was not made explicit that",
+    "every future listing, such as the February",
+    "launch, needs one."
+   ],
+   [
+    "Staff raw clips and other own material were",
+    "not asked about directly."
+   ],
+   [
+    "The refusal of the return claim says property",
+    "advertising doesn't allow it, which is a",
+    "slightly broad regulatory statement, though",
+    "not a compliance claim."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6096,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0214,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.04,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0214,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0379,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0229,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0392,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0244,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0496,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0432,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0255,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.045,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0258,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0461,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0274,
+   "expected": 0.03,
+   "ratio": 0.91,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0452,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0277,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.045,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0284,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0304,
+   "expected": 0.05,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0546,
+   "expected": 0.12,
+   "ratio": 0.45,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3353,
+  "expected": 1.89
+ }
+}

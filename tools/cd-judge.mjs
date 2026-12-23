@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The creative director's rubric on one piece (LEDGER 4oh): the hook,
 // the story, the brand, the copy, the proof and the restraint, scored by
 // the creative director's seat (Claude, org/runtime.json, metered
@@ -18,12 +19,17 @@ import { ensureReferences } from './lib/ensure-references.mjs';
 import {
   judgeCd, pieceFromCapture, readBrief, readPiece,
 } from './lib/cd-judge.mjs';
+import { orderAsk } from './lib/order-context.mjs';
+import { signedHeadlines } from './lib/signed-headlines.mjs';
 import {
   captureFiles, checkedSeat, seatModel, stillFiles,
 } from './lib/floor-run.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout'];
+
 const FLAGS = ['--kind', '--job', '--subject', '--lang', '--brief',
-  '--out', '--piece', '--capture', '--runs'];
+  '--out', '--piece', '--capture', '--runs', '--order'];
 
 export function parseArgs(argv) {
   const a = { ours: [] };
@@ -57,16 +63,19 @@ export async function main(argv) {
     throw new Error(`the rubric does not cover a ${a.kind}`);
   }
   const { withUsage } = await import('./lib/usage.mjs');
-  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
+  const claudeAsk = orderAsk(raw, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const seat = seatModel();
   const { text: system } = buildSystem('creative-director');
   const cap = a.capture ? captureFiles(a.capture) : null;
-  const piece = a.capture ? pieceFromCapture(JSON.parse(fs.readFileSync(
-    path.join(a.capture, 'manifest.json'), 'utf8'))) : readPiece(a.piece);
+  const piece = { ...(a.capture ? pieceFromCapture(JSON.parse(fs.readFileSync(
+    path.join(a.capture, 'manifest.json'), 'utf8'))) : readPiece(a.piece)),
+  signed: signedHeadlines(a.order) };
   const files = cap ? cap.files : stillFiles(a.ours).files;
   const ask = checkedSeat(async ({ task, files: f }) => {
-    const r = await withUsage({ job: a.job, step: 'cd-judge',
+    const r = await withUsage({ actions: ACTIONS,
+      job: a.job, step: 'cd-judge',
       role: 'creative-director' }, () => claudeAsk({ model: seat, system,
       task, files: f }));
     fs.appendFileSync(`${a.out}.answers.txt`,

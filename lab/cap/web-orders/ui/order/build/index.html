@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunes Cycles | Bike service and Friday desert rides, Dubai</title>
+<meta name="description" content="Dunes Cycles is a bicycle workshop in Al Quoz,
+Dubai. Book a bike service or build, or take a place on a Friday desert ride
+from the workshop in Al Quoz.">
+<style>
+:root{
+  --ink:#1B2225;
+  --paper:#EEE9DF;
+  --accent:#D9822B;
+  --muted:#4A5357;
+  --hair:rgba(27,34,37,.12);
+  --hair-light:rgba(238,233,223,.14);
+  --font: Inter,IBM Plex Sans Arabic,-apple-system,system-ui,Segoe
+UI,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:18px;
+  line-height:1.6;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:var(--accent);color:var(--ink)}
+img{max-inline-size:100%;block-size:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.on-ink :focus-visible{outline-color:var(--accent)}
+.visually-hidden{
+  position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
+}
+.skip{
+  position:absolute;inset-inline-start:16px;inset-block-start:-80px;
+  background:var(--accent);color:var(--ink);padding:12px 16px;z-index:10;
+  font-weight:600;
+}
+.skip:focus{inset-block-start:16px}
+
+/* header and hero share the ink ground */
+.on-ink{background:var(--ink);color:var(--paper)}
+.site-header{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:16px 32px;
+  padding-block:16px;
+  padding-inline:max(24px,env(safe-area-inset-left))
+max(24px,env(safe-area-inset-right));
+  max-inline-size:1280px;margin-inline:auto;
+}
+.wordmark{
+  font-size:20px;font-weight:600;letter-spacing:-.01em;text-decoration:none;
+  min-block-size:48px;display:inline-flex;align-items:center;
+}
+.site-header nav
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+.site-header nav a{
+  display:inline-flex;align-items:center;min-block-size:48px;
+  text-decoration:none;font-size:16px;
+}
+.site-header nav a:hover{color:var(--accent)}
+
+.hero-wrap{background:var(--ink)}
+.hero{
+  position:relative;
+  min-block-size:min(100dvh,720px);
+  display:flex;align-items:center;
+  padding-block:64px;
+  padding-inline:max(24px,env(safe-area-inset-left))
+max(24px,env(safe-area-inset-right));
+  max-inline-size:1280px;margin-inline:auto;
+}
+.hero-copy{max-inline-size:44rem;position:relative}
+.eyebrow{
+  margin:0 0 24px;font-size:14px;font-weight:500;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--accent);
+}
+h1,h2,h3{text-wrap:balance;font-weight:600;margin:0}
+h1{
+  font-size:clamp(44px,8vw,96px);line-height:1.02;letter-spacing:-.035em;
+  margin-block-end:32px;
+}
+.hero p.answer{font-size:19px;max-inline-size:36rem;margin:0 0
+40px;color:var(--paper)}
+.actions{display:flex;flex-wrap:wrap;gap:16px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-block-size:48px;padding:12px
+24px;font:inherit;font-size:16px;font-weight:600;
+  text-decoration:none;cursor:pointer;border:0;border-radius:8px;
+}
+.btn-primary{background:var(--accent);color:var(--ink)}
+.btn-primary:hover{background:var(--paper)}
+.btn-primary:active{transform:scale(.985)}
+.btn-secondary{background:transparent;color:var(--paper);box-shadow:inset 0 0 0
+1px rgba(238,233,223,.45)}
+.btn-secondary:hover{background:rgba(238,233,223,.1)}
+.btn-secondary:active{transform:scale(.985)}
+.proof{margin:48px 0
+0;font-size:15px;color:var(--paper);opacity:.85;max-inline-size:36rem}
+
+/* sections */
+main section.band{
+  padding-block:96px;
+  padding-inline:max(24px,env(safe-area-inset-left))
+max(24px,env(safe-area-inset-right));
+}
+.band-inner{
+  max-inline-size:1280px;margin-inline:auto;
+  display:grid;gap:48px;grid-template-columns:minmax(0,1fr);
+}
+@media (min-width:900px){
+  .band-inner{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+  .band-inner.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .band-inner.flip .band-lead{order:2}
+}
+main section.band + section.band{border-block-start:.5px solid var(--hair)}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;letter-spacing:-.025em;margin-block-end:24px}
+.band-lead p{margin:0;max-inline-size:34rem}
+.block-area{min-inline-size:0}
+
+.steps{margin:0 0 40px;padding:0;list-style:none;counter-reset:s}
+.steps li{
+  counter-increment:s;padding-block:16px;border-block-end:.5px solid
+var(--hair);
+  display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;
+}
+.steps li::before{content:counter(s);font-weight:600;color:var(--muted)}
+.steps strong{display:block;font-weight:600}
+.steps span{color:var(--muted)}
+
+.tension-label{display:block;font-weight:600;margin-block-end:8px}
+input[type=range]{
+  inline-size:100%;min-block-size:44px;accent-color:var(--accent);margin:0;
+}
+.tension-line{
+  margin:16px 0 0;font-size:20px;font-weight:500;
+  opacity:calc(.7 + var(--mf-v-tension,40) * .003);
+}
+
+.status{margin-block-end:40px}
+.status p{margin:0}
+.ride-card h3{font-size:24px;letter-spacing:-.015em;margin-block-end:8px}
+.ride-card p{margin:0 0 16px;max-inline-size:32rem;color:var(--muted)}
+.ride-card button{
+  min-block-size:48px;padding:12px 24px;font:inherit;font-weight:600;
+ 
+background:var(--ink);color:var(--paper);border:0;border-radius:8px;cursor:pointer;
+}
+.ride-card button:hover{background:var(--accent);color:var(--ink)}
+
+dl.offer{margin:0;display:grid;gap:24px}
+dl.offer div{padding-block-end:24px;border-block-end:.5px solid var(--hair)}
+dl.offer
+dt{font-weight:600;font-size:22px;letter-spacing:-.01em;margin-block-end:8px}
+dl.offer dd{margin:0;color:var(--muted);max-inline-size:34rem}
+.after{margin-block-start:40px}
+
+footer.site-footer{
+  padding-block:48px;
+  padding-inline:max(24px,env(safe-area-inset-left))
+max(24px,env(safe-area-inset-right));
+  border-block-start:.5px solid var(--hair);
+}
+.footer-inner{
+  max-inline-size:1280px;margin-inline:auto;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;
+  font-size:15px;color:var(--muted);
+}
+.footer-inner p{margin:0}
+.footer-inner
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+.footer-inner a{display:inline-flex;align-items:center;min-block-size:44px}
+
+@media (max-width:480px){
+  body{font-size:17px}
+  .hero{padding-block:48px}
+  main section.band{padding-block:64px}
+}
+@media (prefers-reduced-motion:reduce){
+ 
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; script-src
+'sha256-bXaLSaHFXXtAuurYOYBow1jwRrD9v+D7iXgJJZLcf+Y='; style-src
+'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src
+'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src
+'self'; base-uri 'none'; form-action 'self'">
+<script src="mf-runtime.js" defer
+ integrity="sha256-bXaLSaHFXXtAuurYOYBow1jwRrD9v+D7iXgJJZLcf+Y="></script>
+<link rel="canonical" href="https://dunes-cycles.example/">
+<link rel="apple-touch-icon"
+href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dunes Cycles">
+<meta property="og:locale" content="en_AE">
+<meta property="og:url" content="https://dunes-cycles.example/">
+<meta property="og:title" content="Dunes Cycles | Bike service and Friday desert
+rides, Dubai">
+<meta property="og:description" content="Bicycle workshop, Al Quoz">
+<meta property="og:image"
+content="https://dunes-cycles.example/dunes-cycles-hero-picture.png">
+<meta property="og:image:alt" content="Dunes Cycles hero picture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dunes Cycles | Bike service and Friday
+desert rides, Dubai">
+<meta name="twitter:description" content="Bicycle workshop, Al Quoz">
+<meta name="twitter:image"
+content="https://dunes-cycles.example/dunes-cycles-hero-picture.png">
+<script
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dunes-cycles.example/#organization","name":"Dunes\u0020Cycles","url":"https://dunes-cycles.example","brand":{"@id":"https://dunes-cycles.example/#brand"}},{"@type":"Brand","@id":"https://dunes-cycles.example/#brand","name":"Dunes\u0020Cycles"},{"@type":"WebSite","@id":"https://dunes-cycles.example/#website","name":"Dunes\u0020Cycles","url":"https://dunes-cycles.example/","inLanguage":["en"],"publisher":{"@id":"https://dunes-cycles.example/#organization"}},{"@type":"WebPage","@id":"https://dunes-cycles.example/#webpage","url":"https://dunes-cycles.example/","name":"Dunes\u0020Cycles\u0020|\u0020Bike\u0020service\u0020and\u0020Friday\u0020desert\u0020rides,\u0020Dubai","description":"Bicycle\u0020workshop,\u0020Al\u0020Quoz","inLanguage":"en","isPartOf":{"@id":"https://dunes-cycles.example/#website"},"publisher":{"@id":"https://dunes-cycles.example/#organization"}}]}</script>
+<!-- mf-harden:start -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#eee9df">
+<link rel="preload" href="/fonts/inter-latin-400.8909904a.woff2" as="font"
+type="font/woff2" crossorigin>
+<style data-mf-harden>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;font-synthesis:none;src:url(/fonts/inter-latin-400.8909904a.woff2)
+format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;font-synthesis:none;src:url(/fonts/inter-latin-500.f3779f1e.woff2)
+format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;font-synthesis:none;src:url(/fonts/inter-latin-600.f9a06e79.woff2)
+format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<!-- mf-harden:end -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div data-mf-block="site-utils"
+ data-mf-at="0"
+ data-mf-props='{"mode":"progress","colour":"#D9822B","height":3,"radius":28}'><span
+class="visually-hidden">Reading progress</span></div>
+
+<div class="on-ink">
+<header class="site-header">
+  <a class="wordmark" href="#main">Dunes Cycles</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#ride">Friday ride</a></li>
+      <li><a href="#workshop">Workshop</a></li>
+    </ul>
+  </nav>
+</header>
+</div>
+
+<main id="main">
+  <div class="hero-wrap on-ink">
+    <div class="hero" data-mf-block="shader-extra"
+ data-mf-at="1"
+ data-mf-props='{"shader":"grid-dot-orbit","speed":0.6,"scale":1,"intensity":0.7,"maxDpr":1.5,"colour1":"#D9822B","colour2":"#1B2225"}'>
+      <div class="hero-copy">
+        <p class="eyebrow">Bicycle workshop, Al Quoz</p>
+        <h1>We tune bikes for the dunes.</h1>
+        <p class="answer">Dunes Cycles is a bicycle workshop in Al Quoz, Dubai.
+We service and build bikes by hand and tune each one for sand and heat. Riders
+come from homes and offices across Dubai, Sharjah and Abu Dhabi. Book a service,
+or take a place on a Friday desert ride.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#service">Book a bike service</a>
+          <a class="btn btn-secondary" href="#ride">Join the Friday ride</a>
+        </div>
+        <p class="proof">Workshop in Al Quoz. Services and builds. Friday desert
+rides.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="band" id="service" aria-labelledby="service-h">
+    <div class="band-inner">
+      <div class="band-lead">
+        <h2 id="service-h">What happens when I book a bike service?</h2>
+        <p>Every service at Dunes Cycles follows the same four steps: check-in,
+strip, tune and test ride. We look at the whole bike first, then adjust what
+needs adjusting. Move the slider below to try a spoke tension setting for
+yourself, and watch the line change.</p>
+      </div>
+      <div class="block-area">
+        <div data-mf-block="scene-variables"
+ data-mf-at="2"
+ data-mf-props='{"variant":"","variants":[],"drives":"","map":[],"source":"none","sourceVariable":"","period":8,"variables":[{"name":"tension","kind":"number","min":0,"max":100,"default":40}]}'>
+          <ol class="steps">
+            <li><div><strong>Check-in</strong><span>We ask how and where you
+ride.</span></div></li>
+            <li><div><strong>Strip</strong><span>Drivetrain, brakes and wheels
+come apart for a proper look.</span></div></li>
+            <li><div><strong>Tune</strong><span>Gears, brakes and spokes are set
+to the way you ride.</span></div></li>
+            <li><div><strong>Test ride</strong><span>The bike is ridden before
+it goes back to you.</span></div></li>
+          </ol>
+          <label class="tension-label" for="tension">Spoke tension</label>
+          <input id="tension" type="range" min="0" max="100" step="5" value="40"
+data-mf-set="tension">
+          <p class="tension-line">Set the tension to suit your ride.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ride" aria-labelledby="ride-h">
+    <div class="band-inner flip">
+      <div class="band-lead">
+        <h2 id="ride-h">Where does the Friday desert ride start?</h2>
+        <p>Dunes Cycles runs desert rides on Fridays and organises each one from
+its Al Quoz workshop in Dubai. Each ride is a group on bikes tuned for sand. The
+status below shows when the next ride is being prepared, and the card beneath it
+is optional.</p>
+      </div>
+      <div class="block-area">
+        <div class="status">
+          <div data-mf-block="ui-motion-piece"
+ data-mf-at="3"
+ data-mf-props='{"id":"loader-ring","lang":"en","label":"Preparing\u0020the\u0020Friday\u0020ride","accent":"#D9822B","still":false}'>
+            <p>Preparing the Friday ride</p>
+          </div>
+        </div>
+        <div class="ride-card" data-mf-block="webcam-grid"
+ data-mf-at="4"
+ data-mf-props='{"lang":"en"}'>
+          <h3>Friday ride card</h3>
+          <p>See your own frame as a grid of squares. The camera is only used
+when you press the button.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="workshop" aria-labelledby="workshop-h">
+    <div class="band-inner">
+      <div class="band-lead">
+        <h2 id="workshop-h">Who builds and services bikes in Al Quoz?</h2>
+        <p>Dunes Cycles is a bicycle workshop in Al Quoz, Dubai, that services
+and builds bikes for residents and offices in Dubai, Sharjah and Abu Dhabi.
+Bring a bike for service, or ask for a build made around how and where you ride.
+The work is warm, exact and quiet.</p>
+      </div>
+      <div class="block-area">
+        <dl class="offer">
+          <div>
+            <dt>Service</dt>
+            <dd>Check-in, strip, tune and test ride for the bike you already
+have.</dd>
+          </div>
+          <div>
+            <dt>Build</dt>
+            <dd>A bike put together from parts chosen for your route, your
+weight and the sand.</dd>
+          </div>
+        </dl>
+        <p class="after"><a class="btn btn-primary" href="#ride">Join the Friday
+ride</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Dunes Cycles, bicycle workshop, Al Quoz, Dubai.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#service">Service</a></li>
+        <li><a href="#ride">Friday ride</a></li>
+        <li><a href="#workshop">Workshop</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,24 +1,29 @@
 # Playbook: scope, estimate and prioritise a web project
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. No price, fee,
+> quote or discount is stated or hinted at; the amount is set later by
+> the owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Decision rule: estimate in hours as a range, show the base and each
-overhead. Price is the fixed AED 2,000 (4ho), else the owner's fixed price, no
-discount; hours are only a delivery plan.
+overhead. Hours are only a delivery plan; no price is stated (4qq).
 
 Map: sizing from "A sizing scale"; overheads and contingency from step
 5 and "Contingency base and price against cost"; a fixed launch date
 from "A flagship build calendar"; changes from "Change requests".
 
-**Fixed price and full scope (LEDGER 4ho)**: a website sells at AED 2,000,
-with no VAT charged, never cost times a number. The estimate lists, in both
+**Full scope (LEDGER 4ho)**: a website is one order of full scope, with
+no VAT and never cost times a number. The estimate lists, in both
 languages: every page written well, terms and privacy pages (the client's
-adviser reads them; no claim of compliance), at least three client rounds
-of changes, configuration (DNS, redirects, caching and proxy on
+adviser reads them; no claim of compliance), two client revision rounds,
+configuration (DNS, redirects, caching and proxy on
 Cloudflare), security (headers, forms, bot protection), protected logins if
-any, phone testing, launch checks and hand-over. **Hosting is the client's
-choice**: the client hosts, or the agency hosts on Cloudflare for AED 500
-a year on the lean plan (4hs). A site that needs the Pro plan is quoted
-on its own line, never at AED 500. The domain is the client's cost. Ask
-it at the scope step and record the answer.
+any, phone testing, launch checks and hand-over. **We never host (4qt)**: a
+client with no host gets the finished site as a zip with plain EN/AR
+instructions, and the order is delivered and closed; once the client has a host,
+we help link it up. Our own client record keeps the history and raises the
+follow-up (for example "no host yet"). The domain and the host are the client's
+cost. Ask which the client has at the scope step and record the answer.
 
 Verified: 2026-12-13
 
@@ -30,8 +35,8 @@ operations-manager; the agent invents no figures).
 **Output**: scope in three bands (MVP, next, later), an estimate with
 a range and assumptions, risks, and the acceptance list.
 
-The agent estimates effort and gives a range. Price is the cost
-the owner's fixed price, with no discount (4ml); hours are only a delivery plan.
+The agent estimates effort and gives a range. Hours are only a delivery
+plan; no price is stated (4qq, 4ml).
 Contracts and deadlines are the operations-manager's and the owner's.
 [judgment]
 
@@ -52,8 +57,8 @@ Contracts and deadlines are the operations-manager's and the owner's.
    25% (the higher end when access, content or approvals are
    uncertain). [judgment] Each percentage is of the sized build
    hours; see "Contingency base and price against cost" below.
-6. **State assumptions** (access ready, copy final, one free
-   revision on clear feedback, no new integrations) and what a change costs.
+6. **State assumptions** (access ready, copy final, two rounds on clear
+   feedback, no new integrations) and what a change costs.
 7. **Find the bottlenecks** (below) and the date by which each must be
    cleared.
 8. **Present three options** if the budget is tight (A: landing page;
@@ -110,7 +115,8 @@ Monday, so working days are days 1 to 5, 8 to 12, 15 to 19 and 22 to
 | 18 (day 24) | release |
 
 Check: 13 + 5 = 18; the gate leaves 5 working days. If the brief
-cannot fit, cut the scene first, never the QA.
+cannot fit, make the scene cheaper first (poster, late load), never
+the QA.
 
 ## Contingency base and price against cost
 
@@ -126,20 +132,17 @@ change request. [judgment]
    the hours as a reserve line, not spread through items.
 3. **Total hours** = base plus overheads. Low case uses the low end of
    each range, high case the high end.
-4. **Price is the owner's fixed price; hours are only a delivery plan.** The
-   price is the owner's fixed price in AED, with no
-   discount (4ch); one free revision, then a change order (4ea). Hours
-   size the delivery plan and the contingency reserve; they are never
-   multiplied by a rate or a margin to make a price. If a brief gives
-   hours or people costs, quote the owner's fixed price, name the gap, raise it
-   with the operations-manager.
+4. **No price; hours are only a delivery plan.** Two rounds, then a new
+   order (4qr). Hours size the delivery plan and the contingency
+   reserve; they are never multiplied by a rate or a margin to make a
+   price. If a brief gives hours or people costs, state no price, name
+   the gap and raise it with the operations-manager.
 
 Invented worked case: base 120 hours. Low case: meetings 18, QA 24,
 management 12, contingency 18, so 72 more and 192 hours in all. High
 case: 24, 30, 18, 30, so 102 more and 222 in all. These are the
-delivery plan: 192 to 222 hours. The price is the owner's fixed price for
-the stated scope, whatever the hours; if the sheet says AED 4,000 the
-price is AED 20,000 (invented). The hours do not change it.
+delivery plan: 192 to 222 hours. The hours do not change what the
+client pays, and no price is stated.
 
 ## The usual bottlenecks
 
@@ -164,7 +167,7 @@ the scores. [judgment]
 
 Write each as: request, effect on time and cost, effect on the launch
 date, decision needed. Never absorb a change silently; the
-operations-manager signs any new price or date.
+operations-manager signs any new date.
 
 ## How this agent gets the result
 
@@ -181,9 +184,9 @@ operations-manager signs any new price or date.
   whole plan. Not worth the overhead on a five-section page.
 - **MVP, next, later bands**: any scope above a landing page; cut to
   the smallest page that does the one job first.
-- **Change request as a priced add-on** versus **absorbed**: absorb only
+- **Change request as a new order** versus **absorbed**: absorb only
   what sits inside the signed acceptance list and costs under the
-  contingency line; price the rest and ask the operations-manager.
+  contingency line; the rest is a new order (4qr, 4qy).
 - Decide by how fixed the date and the acceptance list are: both fixed
   means gate day and contingency; both loose means ranges and bands.
   [judgment]
@@ -201,6 +204,6 @@ Goal: from direct orders to subscriptions. Option A (Shopify theme
 tune, subscription app vetted, tracking, 40 to 60 hours); Option B
 (A plus Arabic store, 70 to 100); Option C (B plus a custom product
 configurator, 120 to 170). Assumptions: logins and photography ready,
-one free revision. Bottleneck: Arabic copy. Recommendation: B; the
+two rounds. Bottleneck: Arabic copy. Recommendation: B; the
 configurator goes to "later" until the subscription app shows 30 days
 of conversion data.

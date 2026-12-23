@@ -14,7 +14,7 @@ the platforms the client uses, the client's approved copy.
 ## Steps
 
 1. List the platforms and what each needs: profile picture (circle-safe),
-   cover or banner, post and story templates in both languages, highlight
+   cover or banner, post and story templates in the order's languages, highlight
    covers. Sizes come from the
    [platform specs](../../platform-specs/SKILL.md); do not restate them.
    Done when each asset has a size read from the specs on the day.
@@ -38,7 +38,7 @@ the platforms the client uses, the client's approved copy.
    drafts. Done when the hand-off note says so.
 8. Arabic text on images passes the attested-usage check; set text in
    live type where the platform allows, in images only where required.
-   Done when each line is `[AU pending]` or cleared.
+   Done when each line has passed the Arabic gate (4me).
 9. Export names follow the agency naming rule; save a PNG at each size
    and the source. Done when the pack opens on a phone.
 

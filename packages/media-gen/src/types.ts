@@ -37,11 +37,17 @@ export type EstimateEnv = {
 
 /** One HTTP call, as the adapters make it. The seam is a function so
  * that a test scripts the provider and a live run uses `fetch`. */
+export type Meter = { seconds: number; languages?: number;
+  model?: string };
 export type HttpRequest = {
   method: "GET" | "POST" | "PUT"; url: string;
   headers: Record<string, string>; body?: string;
   /** Raw bytes, for an upload; sent instead of `body`. */
   bytes?: Uint8Array;
+  /** What the usage log cannot read from the request; never sent. */
+  meter?: Meter;
+  /** Aborts the call when its time is up. */
+  signal?: AbortSignal;
 };
 /** What came back: status, lower-case headers and the raw bytes. */
 export type HttpResponse = {
@@ -112,10 +118,22 @@ export type GeneratingMediaOptions = {
   jobGuard?: import("./job-join").JobGuard;
   /** Waits between status reads; real time if unset. */
   sleep?: (ms: number) => Promise<void>;
+  /** Where open paid jobs are recorded; the home folder if unset and
+   * the calls go out for real (no `http` given). */
+  jobs?: string;
 };
 
 /** What an adapter is given for one call. */
 export type CallContext = {
+  /** Where jobs still open at a provider are recorded
+   * (tools/lib/paid-jobs.mjs); none without it. */
+  jobs?: string;
+  /** Which piece of work this call is; a wanted second take of the same
+   * words has another. */
+  work?: string;
+  /** The id of the pool-carrying plan call that wrote the prompt of this
+   * render; a render with none is refused (LEDGER 4tz). */
+  planId?: string;
   /** Joins a queued film to the fault and callback parts. */
   join?: import("./job-join").QueueJoin;
   client: string; key: string; http: Http; timeoutMs: number;
@@ -142,6 +160,8 @@ export type MadeImage = { bytes: Uint8Array; mime: string;
 
 /** What a provider made, before it is stored. */
 export type Made = {
+  /** Called once the files are stored (see queue-film.ts). */
+  stored?: () => void;
   bytes: Uint8Array; extension: string; model: string;
   /** Every picture, in the provider's order, when a call made more
    * than one (layer 0 first for a layer split). `bytes` is the first. */
@@ -171,7 +191,13 @@ export type Failure = {
   /** The call went out and no answer came, so whether money was
    * taken is not known. */
   chargeUnknown?: boolean;
+  /** The provider's job of an accepted call, to be looked up again. */
+  job?: PaidJob;
 };
+
+/** An accepted queue job: its id and the addresses of each step. */
+export type PaidJob = { id: string; status: string; result: string;
+  cancel: string };
 
 /** The request sheet's parts an adapter uses. */
 export type { Sheet } from "./sheet";

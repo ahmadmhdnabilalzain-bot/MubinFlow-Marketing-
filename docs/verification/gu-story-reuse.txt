@@ -1,0 +1,13 @@
+gu-story-reuse live run, 2026-12-20 (SOC-21, LEDGER 4ul)
+Real socialOrderJobs, recorded maker (4sm), paid order of 4 pieces.
+
+first set, package of 4 pieces:
+ p1 post     "Fresh bread 1" -> p1-story story "Fresh bread 1" files p1.png
+ p2 reel     "Fresh bread 2" -> p2-story story "Fresh bread 2" files p2.png
+ p3 carousel "Fresh bread 3" -> p3-story story "Fresh bread 3" files p3.png
+ p4 post     "Fresh bread 4" -> p4-story story "Fresh bread 4" files p4.png
+pieces 4, stories 4
+delivered to the zip: p1(post) p2(reel) p3(carousel) p4(post) p1-story(story) p2-story(story) p3-story(story) p4-story(story)
+
+Journey tests/journeys/social-content.test.ts: 6 passed.
+Unit tests: packages/worker-service social-order*.test.ts: 24 passed.

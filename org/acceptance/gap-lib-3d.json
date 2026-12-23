@@ -1,0 +1,25 @@
+{
+  "unit": "GAP-LIB-3D",
+  "branch": "claude/gap-lib-3d",
+  "sha": "6f116f02",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --test tools/env-scene-library.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/gap-lib-3d-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/reopen/gap-lib-3d-live.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "ui-bans: 6 unjudged finding(s) on env-scenes sources"
+  ],
+  "status": "reopened",
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/gap-lib-3d-uibans.txt"
+}

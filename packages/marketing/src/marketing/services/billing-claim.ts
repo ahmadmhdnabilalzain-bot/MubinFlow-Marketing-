@@ -11,6 +11,7 @@ import {
 } from "../ports";
 import { marketingNow, marketingTellOperator } from "./common";
 import { marketingInvoiceFor } from "./billing-invoice";
+import { marketingBindSavedPlan } from "./billing-plan-bind";
 import {
   marketingApprovalOf, type MarketingBillingEnv,
 } from "./billing-types";
@@ -40,8 +41,11 @@ async function apply(e: MarketingBillingEnv, o: MarketingClaimOwner,
     if (!cur.ok) return cur;
     if (cur.record.state !== "pending") return marketingOk();
     const next = MarketingCharge.parse({ ...cur.record, ...change });
-    if (bindIt) {
-      const b = await o.bind(s, held.id, change.state);
+    // the saved approval wins: whoever settles, its plan is in force
+    const saved = change.state === "succeeded"
+      ? marketingBindSavedPlan(s, o.client, next) : null;
+    if (saved || bindIt) {
+      const b = await (saved ?? o.bind(s, held.id, change.state));
       if (!b.ok && b.code !== "exists") return b;
     }
     const w = await s.replace(o.client, "charge", next, cur.version);

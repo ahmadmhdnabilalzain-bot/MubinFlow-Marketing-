@@ -1,0 +1,61 @@
+gs-film-finish proof, 2026-12-21: rows video-a.promise.parity-t23-assembly
+and video-a.asteria.dub-relip.
+cmd: node --import tsx tools/genfilm-assemble-proof.mjs small
+Real tools: ffmpeg (join, trim, hold, burn), the beat grid of
+packages/edit, the cut finder, faster-whisper (model small), pysubs2,
+the edit package's colour match and loudness normaliser.
+Stood in, because each is a paid call: the shots (lavfi clips), the voice
+(local espeak-ng), the music bed (the CC0 bed tools/assets/beds/pulse-96
+.mp3 looped to the length asked), and the dub with its mouth re-timing
+(a replay of the recorded Muse video-to-video call of 2026-12-20,
+lab/cap-map/video-a/va-dub-relip/relip-second-call.mp4). No live paid
+dub plus re-timing has completed; nothing here says the mouth follows
+the new sound, and no call was made by eye.
+
+FILM (4 shots, 6 + 4 + 4 + 4 s asked, film.beat and film.captions true)
+film: 1080x1920, 17.833 s, 535 frames, aac.
+cuts fitted to the bed's beats (96 bpm, beat confidence 18.0), shot ->
+  from, to (s), move, miss of the nearest beat:
+  s1 6.000 -> 6.267 hold 0.267 s, 17 ms
+  s2 10.267 -> 10.000 trim 0.267 s, 0 ms
+  s3 14.000 -> 13.767 trim 0.233 s, 17 ms
+  3 of 3 cuts within 40 ms (bar: 90 per cent); the move is half a beat at
+  most. The spoken shot is only ever held, never trimmed.
+second reading, the cuts found in the joined film by the scene score:
+  found 6.300, 10.033, 13.833 s; 1 of 3 within 40 ms. The finder reports
+  the frame after the cut once the colour match has joined the looks, so
+  it reads late by one to three frames; the bar is read on the fitted cut
+  (the join is frame exact).
+captions: faster-whisper heard 17 words; 3 cues; ratio 9:16; ASS by pysubs2
+  1.9.1; burned with the film's own sound copied (aac kept).
+  Reading faults recorded, not hidden: caption 2 20.2 characters a second
+  (limit 20), caption 3 22.8 (limit 20) and up 0.83 s (least 0.83).
+  p1-captions.srt: "Fresh Bread comes out of the oven at 7." / "Come by
+  this morning," / "and bring a friend."
+loudness of the joined film: -24.3 -> -15.8 LUFS (range -14 +- 2), true peak
+  -0.4 dBTP after the normaliser (the working limit is -1; seen, not mine
+  to change here).
+music bed: laid, stand-in cost USD 0.0025; film spend USD 0.9041 (stand-in).
+seat text: Finish: ... 3 of 3 cuts sit within 40 ms of a beat (96 bpm).
+  Captions burned in (en, 3 cues from 17 words).
+
+DUB (film.dub "ar", spoken shot asked 5 s, voice 5 s)
+shot made 6 s (never under 4 s, the least media-gen relipLimits allows);
+re-timing door replayed the recording: retimed true, cost USD 0.96
+(recorded), p1-s1-ar.mp4 is the first file joined.
+In the real door a film under the model's least is refused before the dub
+is paid for (m.relipFilmCheck), where it was refused after.
+
+TESTS
+node --test tools/social-genfilm-assemble.test.mjs: 14 pass. Without the
+change the new tests fail (no beat, captions or dub-minimum code).
+node --test tools/social-genfilm*.test.mjs gap-video-voice review-film
+film-*: 121 pass. packages/runner social-agents: 25 pass; tsc --noEmit
+passes. check-lines passes.
+KNOWN: node tools/pool.mjs ingest-check reports LEDGER.md changed with
+docs/ledger/rules-in-force.md stale; it fails on the lead branch without
+this unit's files too.
+
+ROWS: video-a.promise.parity-t23-assembly closed-with-proof;
+video-a.asteria.dub-relip closed-with-proof on the recorded stand-in only
+(the lead may prefer to reopen it until a live paid run completes).

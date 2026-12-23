@@ -2,6 +2,7 @@
 // it goes, nothing but a read goes out, and the weight, the count and
 // the console's errors are kept. A page that tries to leave the
 // client's own site ends the look, and then nothing more is sent.
+import { NAME_SHIM } from "./name-shim.mjs";
 import type {
   BrowserContext, CDPSession, Page,
 } from "playwright-core";
@@ -29,11 +30,14 @@ export type Net = {
  * script: a submit is stopped in the page, and a send is refused on
  * the wire as well. `__name` is a helper some transpilers add to the
  * functions that are run in the page; the page has none, so it is set. */
-const NO_SUBMIT = `window.__name = window.__name || ((f) => f);
+const NO_SUBMIT = `${NAME_SHIM}
 document.addEventListener("submit", (e) =>
   e.preventDefault(), true);
 HTMLFormElement.prototype.submit = () => undefined;
-HTMLFormElement.prototype.requestSubmit = () => undefined;`;
+HTMLFormElement.prototype.requestSubmit = () => undefined;
+navigator.sendBeacon = () => true;
+window.open = () => null;
+window.SharedWorker = undefined;`;
 
 function end(net: Net, why: string) {
   if (net.stop !== null) return;
@@ -52,7 +56,7 @@ async function decide(net: Net, guard: Guard, cdp: CDPSession,
   let why: string | null = null;
   if (skipMedia && e.resourceType === "Media") {
     why = "video and audio left unloaded";
-  } else if (!["GET", "HEAD"].includes(e.request.method)) {
+  } else if (!READS.includes(e.request.method)) {
     why = `${e.request.method} not sent`;
   } else {
     why = await guard.request(e.request.url, page);
@@ -66,6 +70,27 @@ async function decide(net: Net, guard: Guard, cdp: CDPSession,
   await done.catch(() => undefined);
 }
 
+const READS = ["GET", "HEAD"];
+
+/** The protocol's watch below sees the page and no other. This one is
+ * the whole window's: a frame of another site or a worker sends nothing
+ * either, and a window the page opens loads nothing at all, so no script
+ * of it ever runs. Such a window is left to close with the look: closing
+ * it at once lets go of requests still held here. */
+async function readOnly(context: BrowserContext, page: Page, net: Net) {
+  await context.route("**/*", async (route) => {
+    const request = route.request();
+    let own = false; // a new window has no frame yet, and `frame` throws
+    try { own = request.frame().page() === page; } catch { own = false; }
+    const why = !own ? "a new window loads nothing"
+      : READS.includes(request.method()) ? null
+        : `${request.method()} not sent`;
+    if (why === null) return route.fallback();
+    net.blocked.push(why);
+    await route.abort("blockedbyclient").catch(() => undefined);
+  });
+}
+
 /** Starts watching a context and its page. */
 export async function watch(context: BrowserContext, page: Page,
   guard: Guard, opts: WatchOptions = {}): Promise<Net> {
@@ -74,6 +99,7 @@ export async function watch(context: BrowserContext, page: Page,
     console: [], blocked: [], refused: new Map(), stop: null,
     onStop: undefined };
   await context.addInitScript(NO_SUBMIT);
+  await readOnly(context, page, net);
   const cdp = await context.newCDPSession(page);
   const tree = await cdp.send("Page.getFrameTree");
   cdp.on("Fetch.requestPaused", (e) => { void decide(net, guard, cdp,

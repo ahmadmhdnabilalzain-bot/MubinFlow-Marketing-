@@ -1,6 +1,6 @@
 # Example: a QBR and a satisfaction check (Daleel Home Care)
 
-Invented client, invented figures. Daleel Home Care, a retainer client
+Invented client, invented figures. Daleel Home Care, a package client
 for 14 months. Uses [QBR](qbr.md), [satisfaction](client-satisfaction.md)
 and [numbers storytelling](numbers-storytelling.md); the template is
 [QBR template](qbr-template.md).

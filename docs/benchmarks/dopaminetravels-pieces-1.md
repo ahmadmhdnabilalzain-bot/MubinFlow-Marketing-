@@ -121,7 +121,7 @@ as seen; judged as AI characters in the account file. Newest first.
   throughout.
 - Edit pace: Approximately 3 to 4 cuts per 10 seconds.
 - Ending, CTA: White end-card featuring Dopamine Travel logo, orange 'احجز
-  الآن' button, dopaminetravel.com, and WhatsApp +971 4577 3380.
+  الآن' button, dopaminetravel.com, and WhatsApp [phone].
 - Generation notes: AI struggles with accurate Arabic typography, specific
   real-world landmarks (Helsinki Cathedral, Santa Claus Village), and exact
   brand logo/contact details.

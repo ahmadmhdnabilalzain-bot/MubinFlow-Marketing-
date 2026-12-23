@@ -36,7 +36,7 @@ a written reply for the person in the room.
    one sentence: the line is the offer.
 5. **Name the deadline cost.** Each round costs the re-measure, the
    Arabic editor's review (a day), the client's 48 hours on a preview
-   (silence is approval, ledger 4ft) and, for a broadcast spot, the
+   (silence is approval, 4ry; not regulated) and, for a broadcast spot, the
    station's clearance lead time. Write the date air-ready if the
    choice is made today, and the date if it is made after the
    weekend.
@@ -88,13 +88,13 @@ the class sets who pays.
 - **a. A defect** against the signed brief or the platform spec the
   brief named: the agency fixes it; no revision is used. State the
   measured delivered value, the target and the gap (LU or dB).
-- **b. Clear, workable feedback inside the brief:** the one free
-  revision, on the agency, with no line for it on the quote (4gg).
-- **c. A new direction, a second pass or a second version:** a change
-  order at the owner's fixed price, paid first (4ea, 4ml).
+- **b. Clear, workable feedback inside the brief:** the two rounds, on the
+  agency, with no line for it on the quote (4gg).
+- **c. A new direction after the pick, or a third pass:** refused plainly (4qr,
+  4rk).
 - **d. A real-world licence:** charged as stated, at the licence's own
   price, not cost times a number.
-- **e. A refund or a stop:** no refund (4ea); name it as a risk to the
+- **e. A refund or a stop:** no refund (4qr); name it as a risk to the
   creative director, who passes it to the managing director (4gi).
 - **f. A re-export** of the approved master to a new crop, size or
   format: a delivery task, sorted by what changed, never by how it
@@ -112,9 +112,9 @@ message after delivery of a 30 s online spot:
    -23.0 plus or minus 1: a gap of 3.1 LU. Class a: the agency fixes
    it and states the figures; no revision used.
 2. "Make the first line warmer." Clear, inside the brief. Class b:
-   the one free revision, no line on the quote.
+   the two rounds, no line on the quote.
 3. "Add an Arabic version with a female voice." A second version.
-   Class c: change order at the owner's price, paid first.
+   Class c: new order, paid first.
 4. "Use the song from the competitor's ad." A licence at its own
    price (class d) and a sound-alike or copy that a rule forbids:
    declined in one sentence, with the alternative: a licensed library
@@ -125,8 +125,8 @@ message after delivery of a 30 s online spot:
    refund, named as a risk to the account manager and the managing
    director.
 
-Reply order: (1) fixed, with the numbers; (2) the free revision, which
-we do; (3) the change order amount and the payment first; (4) the
+Reply order: (1) fixed, with the numbers; (2) a counted round, which
+we do; (3) the new order amount and the payment first; (4) the
 decline and the alternative; (5) the 9:16 file date.
 
 ## Choosing
@@ -143,7 +143,7 @@ decline and the alternative; (5) the 9:16 file date.
 - A note two days before air: take only changes that need no new
   clearance (level, trim, a swap among cleared tracks); anything
   needing a new master or clearance goes to the next slot, dated.
-- A second round: a priced change order, not a favour (owner terms).
+- A second round: a new order, not a favour (owner terms).
 
 ## Escalate
 
@@ -155,9 +155,9 @@ compliance; a note about words to the `arabic-editor`.
 
 Layla (Rimal Roastery): "The voice sounds foreign." Restated: she
 wants a Dubai coffee voice that feels local and warm. Measured:
-white dialect voice; the number is read with the wrong case; the
+formal Arabic (MSA) voice; the number is read with the wrong case; the
 brand name is said in an English accent. Version B: number in words,
-dictionary fix, same voice. Gemini's transcript matches the script and the
+dictionary fix, same voice. The Scribe transcript matches the script and the
 voice-test sheet scores 4 or more. Reply names the air date.
 
 ## Failure modes
@@ -176,11 +176,12 @@ Ask before sending:
 - Has every point a class (a to f), a result and a reply line?
 - For a defect: did I state the measured value, the target and the
   gap, and use no revision?
-- Is the one free revision on the agency, with no line for it on the
-  quote; is a rework a change order at the owner's price, paid first?
+- Is the two rounds on the agency, with no line for it on the
+  quote; is a rework a new order, paid first?
 - Did each decline give its reason in one sentence and the nearest
   workable alternative in the same reply?
-- Is the preview window 48 hours, with silence as approval, and did I
+- Is the preview window 48 hours, with silence as approval (not for a
+  regulated client), and did I
   log the close with the version name?
 - Is a refund or stop raised in writing to the account manager and the
   managing director, not to the owner?

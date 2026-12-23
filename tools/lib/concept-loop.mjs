@@ -1,6 +1,6 @@
 // The concept loop (LEDGER 4kz, 4ll). Written, reviewed, fixed or
 // replaced until five are approved. A stored round may hold fewer than
-// five approved (E); a whole set (awaiting the owner's go, or signed off)
+// five approved (E); a whole set (made for sign-off, or signed off)
 // has eight written and exactly five approved. Each approved concept is
 // a whole page design, true to the fixed facts and the suite, and the
 // five differ. Build rules are not checked here: they belong to the
@@ -35,20 +35,23 @@ function approvedProblems(c, comments, job, kept, suite) {
 /** Why the concepts of a document do not hold; [] when they do.
  * `whole`: the set is complete (awaiting the go, or signed off). */
 export function conceptLoopProblems(body, { whole = true, job, brand,
-  suite } = {}) {
+  suite, counts = { written: WRITTEN_MIN, approved: COUNT } } = {}) {
   const all = list(body?.landingConcepts);
   const comments = list(body?.conceptComments);
   const approved = all.filter((c) => c.status === 'approved');
   const out = [];
-  if (whole && all.length < WRITTEN_MIN) {
-    out.push(`concepts: ${all.length} written, at least ${WRITTEN_MIN}`);
+  if (whole && all.length < counts.written) {
+    out.push(`concepts: ${all.length} written, at least ${counts.written}`);
   }
-  if (whole && approved.length !== COUNT) {
-    out.push(`concepts: ${approved.length} approved, ${COUNT} needed`);
+  if (whole && approved.length !== counts.approved) {
+    out.push(`concepts: ${approved.length} approved, ${counts.approved} `
+      + 'needed');
   }
   for (const c of approved) {
     out.push(...approvedProblems(c, comments, job, brand, suite));
   }
   out.push(...breadthProblems(approved));
-  return whole ? out : out.filter((p) => !/strategy statements/.test(p));
+  // one concept (the card path) cannot carry several statements
+  return whole && counts.approved > 1 ? out
+    : out.filter((p) => !/strategy statements/.test(p));
 }

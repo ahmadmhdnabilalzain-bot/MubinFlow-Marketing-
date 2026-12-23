@@ -17,21 +17,35 @@ export type RunEvent =
      * run: the proof that the stable prefix is reused (usage.cachedTokens
      * is the same read figure). */
     cacheReadTokens: number; cacheWriteTokens: number;
+    /** What the run was expected to cost, and, when it cost over half
+     * more, why (LEDGER 4ui): nothing stops the run on its cost. */
+    expectedCostMicros?: number; costFlag?: string;
     /** The run went through the batch endpoint, at its half price
      * (LEDGER 4ma): the cost line says so. */
     batch?: true;
-    packFilesRead: string[]; knowledgeHits: string[]; seconds: number };
+    packFilesRead: string[]; knowledgeHits: string[];
+    /** The sections the run's searches returned (4vc). */
+    knowledgeSections?: { id: string; sha: string }[];
+    /** Whether the searches were reranked; the warning when not. */
+    knowledgeRerank?: { used: boolean; warning?: string };
+    knowledgeDense?: { used: boolean; warning?: string };
+    seconds: number };
 
 /** Where a run is recorded. The runner writes no file itself. */
 export type RunSink = { event(e: RunEvent): void | Promise<void> };
 
-/** The caller's limits for one run; a run past one ends as failed. */
+/** The caller's limits for one run; a run past the turns or the time
+ * ends as failed. `maxCostMicros` is not a limit (LEDGER 4ui): no money
+ * cap stops a Claude run; it is the cost the run is expected to have,
+ * and a run over it by half is flagged in its end record. */
 export type RunLimits = {
   maxTurns: number; maxSeconds: number; maxCostMicros: number;
 };
 
 export type RunUsage = {
   inputTokens: number; outputTokens: number; cachedTokens: number;
+  /** What this run wrote to the prompt cache (counted in inputTokens). */
+  cacheWriteTokens?: number;
 };
 
 /** One tool the model may call: its name, words and input schema. */
@@ -57,23 +71,31 @@ export type SessionEvent =
  * model's tool call reaches anything: it refuses what is not listed. */
 export type SessionRequest = {
   system: string; first: string; model: string;
+  /** Pictures that ride in the first message, after the system text
+   * (the cache boundary): what a seat that judges a visual must see. */
+  firstImages?: ToolReply["images"];
   tools: SessionTool[]; native: ("web_search" | "web_fetch")[];
   limits: RunLimits; signal: AbortSignal;
   /** A step with no live answer to wait for, and a single request:
    * the session may send it through the batch endpoint (LEDGER 4ma). */
   batch?: true;
+  /** The run, the same after a restart: a sent batch is kept by it. */
+  runKey?: string;
   dispatch(name: string, input: unknown): Promise<ToolReply>;
   emit(e: SessionEvent): void;
 };
 
 /** How a session ended. */
 export type SessionEnd = {
-  reason: "finished" | "max-turns" | "max-cost" | "aborted" | "error";
+  reason: "finished" | "max-turns" | "aborted" | "error";
   turns: number; usage: RunUsage; costMicros: number; error?: string;
   /** Tokens written to the prompt cache, where the session knows. */
   cacheWriteTokens?: number;
   /** The session sent the run through the batch endpoint. */
   batch?: true;
+  /** Called once this end is recorded: what was kept for a restart is
+   * forgotten. */
+  recorded?: () => Promise<void>;
 };
 
 /** The model session, behind one small interface. */

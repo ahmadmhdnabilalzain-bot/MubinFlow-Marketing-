@@ -385,3 +385,134 @@ steps, by family. Open the file of the family you need.
 - [recipe-bilingual-line](recipes-2.md#recipe-bilingual-line): Recipe A1: the
   same line in English and Arabic, the leader first and the second 6 frames
   later, one size.
+
+### Write-on
+
+- [write-on](write-on.md#write-on): One word or short line is written on: its
+  edge is drawn shape after shape from the side it is read from (left for
+  English, right for Arabic), then filled; the last frame is the plain word.
+
+### Path and shape morph
+
+- [path-morph](path-morph.md#path-morph): One closed outline turns into
+  another, such as a logo mark into a circle and back. Both are resampled to
+  the same number of points and matched at the start, so the in-between shapes
+  stay clean.
+
+### Data race
+
+- [data-bar-race](data-race.md#data-bar-race): A ranking that changes over
+  steps: rows grow and overtake one another on a single fixed scale, each row
+  in its own slot (no two bars overlap), the step title above. Arabic reads
+  right to left, bars growing from the right.
+
+### Warped type
+
+- [text-warp](text-warp.md#text-warp): A hero line bent along an arc, a
+  travelling wave, a flag pinned where reading starts, or a bulge. The line is
+  drawn whole and then moved, so Arabic stays joined; it eases in from flat.
+
+### Stylise
+
+- [halftone](stylise.md#halftone-finish): Prints the frame as a screen of
+  round dots on paper, bigger where the picture is darker: a newsprint or
+  poster look that holds on moving footage.
+- [dither](stylise.md#dither-finish): Cuts the frame to a few tones and breaks
+  the steps up with a Bayer screen or Atkinson error spread: a chunky,
+  early-screen look, in two inks or in colour.
+- [posterise](stylise.md#posterise-finish): Cuts the frame to a few flat
+  tones: a screen-print or cel look with the colours kept, or in tone only.
+- [ink-edge](stylise.md#ink-edge-finish): Draws ink outlines along the edges
+  of the picture, and can flatten the tones under them: a cel or comic-panel
+  look.
+
+### Map route and globe arcs
+
+- [geo-route](geo.md#geo-route): A route drawn from one UAE city to another on
+  a flat map, with a dot at its head and both city names in English or Arabic.
+- [geo-globe](geo.md#geo-globe): A globe over the UAE with arcs drawn between
+  its cities, each arc ending on its city, the globe turning slowly.
+
+### Particles
+
+- [particles](particles.md#particles): Confetti that bursts and falls, dust
+  that drifts and glints, or sparks that fly and die, drawn on one canvas over
+  the picture. Seeded: the same seed is the same frames. The count never
+  passes the cap; clamp keeps every particle inside the safe zone.
+
+### Filter-built transitions
+
+- [ripple](joins-fx.md#ripple-join): The picture ripples like water seen
+  through a surface: both clips are bent by the same seeded noise, the bend
+  swells to a peak mid-window and settles, and the new clip fades in behind
+  it. Good for a pool, a fountain, a sea view or a reflection leading to the
+  next place.
+- [liquid](joins-fx.md#liquid-join): The next picture spills over the frame
+  through a soft liquid edge, like paint or water running in, while both
+  pictures bend slightly. A luxury, hospitality or beauty change of scene that
+  wants softness with motion.
+- [slices](joins-fx.md#slices-join): The next picture is drawn in through bars
+  that open in turn, one from each side, like blinds: a quick, graphic change
+  that suits a list, a menu, a set of units or a run of products. Hard edges,
+  no blur.
+- [iris](joins-fx.md#iris-join): A camera-lens aperture: the next picture
+  opens through a many-bladed shape on a point you choose (the product, the
+  door, the logo), or the old picture closes into it. It may turn as it goes.
+  A classic, clean change of scene.
+- [checker](joins-fx.md#checker-join): The next picture grows in as a grid of
+  squares, each opening from its own centre: in a wave across the frame, or as
+  a checkerboard that fills one colour of squares and then the other. A crisp,
+  playful change for retail, tech and product moments.
+
+### Layered 2D character rig
+
+- [puppet](puppet.md#puppet): A flat character made of layers on joints: a
+  hand waves, a head nods, a cloth tail swings and settles. The rig is JSON
+  (joints with pivots and limits, layers hung on joints); the layers may be
+  drawn shapes or pictures from the composition.
+
+### Baked 2D physics
+
+- [physics2d](physics2d.md#physics2d): Icons drop from above the frame, land,
+  bounce and stack on the floor of the canvas. The fall is worked out once,
+  frame by frame, and played back, so every render matches.
+
+### Flow diagram
+
+- [flow-diagram](diagram.md#flow-diagram): The steps of a process as boxes
+  shown one after another, each joined to the next by a line that draws and
+  then carries moving dots. Boxes sit on a snake grid so a line is always one
+  short run through a gap and never crosses a label. Arabic mirrors the grid
+  and reads right to left.
+
+### Track pin
+
+- [track-pin](track-pin.md#track-pin): A label that rides a stored track over
+  footage, such as a place name on a moving car or a price tag on a product in
+  the hand. It follows the track frame by frame and hides where the track was
+  lost.
+
+### Layers made for the order
+
+- [liquid-flow](made.md#liquid-flow): Moving liquid behind or over the
+  picture: a pool of liquid metal, a film of oil, a lava lamp or ink drifting
+  in water. The order draws the liquid with a real shader before the film is
+  rendered and this plays it; it loops without a seam.
+- [scene-3d](made.md#scene-3d): A lit 3D object over the picture, filmed by a
+  moving camera: a model (bottle, sculpture or block) or a line of extruded
+  type, with the camera orbiting, pushing in or flying a curved path through
+  keys. The order renders the shot with the 3D engine and this plays the
+  frames with their alpha.
+- [pinned-label](made.md#pinned-label): A label pinned to a point of the
+  picture while the camera moves over it: the order makes a short clip of the
+  plate with the camera drifting, follows your point through that clip with
+  the tracker, and the label rides the track. Where the tracker loses the
+  point the label is hidden, never held.
+- [puppet-figure](made.md#puppet-figure): A flat character built from five
+  layers on joints (body, head, arm, forearm and a cloth tail) painted in
+  colours you choose: it waves, nods, and the tail swings and settles. The
+  order builds the rig; you give colours and the motion.
+
+### Reel summary
+
+- [reel-summary](reel-summary.md): reel and story pieces of the pools.

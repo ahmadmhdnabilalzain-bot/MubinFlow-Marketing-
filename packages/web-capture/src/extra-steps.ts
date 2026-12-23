@@ -2,7 +2,10 @@
 // vision reading. Each stands apart so that the main run stays short.
 import { mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { allowed, parseRobots } from "../../site-look/src/audit-robots";
+import { safeFetch, TooManyRedirects }
+  from "@payroll/marketing-web-read";
+import { allowed, readStatus, robotsFor, UNREACHABLE }
+  from "../../site-look/src/audit-robots";
 import type { Gate } from "./gate";
 import { dismissConsent } from "./inpage-layout";
 import { sizeOf, openScene, type Locked, type SizeName } from "./scene";
@@ -14,21 +17,38 @@ export async function robotsVerdict(l: Locked, o: CaptureOptions,
   url: string, hosts: string[], gate: Gate, ms: number):
   Promise<string | null> {
   const u = new URL(url);
-  let text = "";
+  let got = { status: 0, text: "" };
   try {
     const sc = await openScene(l, o, new URL("/robots.txt", u).href,
       "desktop", hosts, gate, ms);
     try {
-      if (sc.status >= 500) return "robots.txt could not be read "
-        + `(it answered ${sc.status}); nothing is captured`;
-      text = sc.status === 200 ? await sc.page.evaluate(
-        () => document.body.innerText) : "";
+      got = { status: sc.status, text: sc.status === 200
+        ? await sc.page.evaluate(() => document.body.innerText) : "" };
     } finally { await sc.context.close().catch(() => undefined); }
-  } catch { return null; }
-  const ok = allowed(parseRobots(text), "mubinflow-capture",
+  } catch {
+    // as web-read does: a plain fetch, which follows its redirects
+    got = await plainRobots(u, o);
+  }
+  if (readStatus(got.status) === "unreachable-all-disallowed") {
+    return `${UNREACHABLE} (it answered ${got.status || "nothing"})`;
+  }
+  const ok = allowed(robotsFor(got.status, got.text), "mubinflow-capture",
     u.pathname + u.search);
   return ok ? null : "robots.txt does not allow this page for a "
     + "visitor like this one";
+}
+
+/** robots.txt asked for without the browser; status 0 is no answer. */
+async function plainRobots(u: URL, o: CaptureOptions) {
+  try {
+    const r = await safeFetch(new URL("/robots.txt", u).href, {
+      maxBytes: 512 * 1024, accept: "text/plain",
+      ...(o.allowLocal ? { allowLocal: true, gapMs: 0 } : {}) });
+    return { status: r.status, text: r.body.toString("utf8") };
+  } catch (e) {
+    // more than five redirects counts as no file (RFC 9309)
+    return { status: e instanceof TooManyRedirects ? 404 : 0, text: "" };
+  }
 }
 
 /** A short recording of a slow scroll from top to bottom. */

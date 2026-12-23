@@ -25,8 +25,8 @@ one-line choice; the media source per piece; the costing desk's lines
 6. Say when the shoot is booked: before the first piece that needs it,
    and the date the client confirms. Done when the date is in the
    message.
-7. Explain the free revision in plain words: one round on clear
-   feedback; a reshoot is never in it. Done when the example is given.
+7. Explain a counted round in plain words: two rounds on clear
+   feedback (4qr); a reshoot is never in it. Done when the example is given.
 8. If a line waits for a price, say which line, why and the date
    expected; send the rest as ready. Done when no line is guessed.
 9. Say what happens if they change their mind: a new plan and a
@@ -36,8 +36,8 @@ one-line choice; the media source per piece; the costing desk's lines
 
 ## Decision points
 - Client wants a redo of shot work: separate an edit or retouch (inside
-  the free revision) from a reshoot (a change order).
-- Reshoot: write the [change order](../templates/change-order.md):
+  a counted round) from a reshoot (a new order).
+- Reshoot: write the [new order](../templates/request-routing.md):
   the request, the change (new day, new look, new items), the price
   from the costing desk's field-work line, options, and the date.
   Work starts after payment.
@@ -51,14 +51,14 @@ the reshoot rule stated; the checklist
 [client-facing pages](../checklists/client-facing-pages.md) passes.
 
 ## Output
-The client message, and a change order when a reshoot is asked.
+The client message, and a new order when a reshoot is asked.
 
 ## Failure modes
 Jargon; a shooter's price shown; a reshoot absorbed as a favour; a
 guessed line to avoid a wait; no date for the shoot.
 
 ## Effort
-About 20 minutes; 30 with a change order.
+About 20 minutes; 30 with a new order.
 
 ## Choosing
 
@@ -66,4 +66,4 @@ About 20 minutes; 30 with a change order.
 - Shoot or field work in the quote: show what is shot, who, where, and
   the redo rule before approval.
 - Redo of shot work asked: separate agency fault from taste; the first
-  is ours, the second is a change order.
+  is ours, the second is a new order.

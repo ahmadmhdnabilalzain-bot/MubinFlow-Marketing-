@@ -7,15 +7,11 @@ is decided once, in the `arabic-brand-sheet`; this file says what that
 decision means for the ear. Facts about the language in the UAE are in
 [uae-market](../../uae-market/SKILL.md).
 
-## The three registers
+## The registers
 
 - **Standard Arabic (MSA)**: the written language, heard in news and
   formal speech. Understood everywhere; reads as formal and slightly
   distant in a retail advert. [judgment]
-- **White dialect**: a plain, light register between the two, keeping
-  grammar and vocabulary that most Arab speakers understand without
-  local colour. The shared pack names it as the default until the brand
-  sheet says otherwise. [judgment]
 - **Emirati**: the local spoken variety of the UAE, a Gulf (Khaleeji)
   dialect. [S15] An Emirati line sounds close and trusted to a local
   listener. [judgment]
@@ -39,11 +35,11 @@ decision means for the ear. Facts about the language in the UAE are in
 
 1. Take the register from the signed `arabic-brand-sheet`. Done when
    you can quote its line.
-2. No sheet line for speech: use the white dialect and say so in the
-   `sound-pass`. A Gulf line only when the client sheet allows it
-   and the voice test passes. [judgment]
-3. Retail, food, home services, a local audience: Gulf or white; a
-   bank, a clinic, a government link: standard or white. [judgment]
+2. No sheet line for speech: use formal Arabic (MSA) and say so in the
+   `sound-pass`. A dialect only when the client asked for it (4rh) and
+   the voice test passes. [judgment]
+3. A dialect is never chosen from the sector; the client's request
+   decides. [judgment]
 4. A brief that names another country is outside the agency's scope:
    say so and pass it to the account manager.
 
@@ -86,7 +82,7 @@ decision means for the ear. Facts about the language in the UAE are in
 
 ## Mini-example
 
-A home-care spot for Abu Dhabi households. The sheet says white dialect
+A home-care spot for Abu Dhabi households. The sheet says formal Arabic (MSA)
 with one Gulf greeting, confirmed by the client's reader. The voice is a
 Gulf-sample voice at stability 0.6; the number line is written in words;
 the brand name is aliased. Four takes were compared by the Arabic

@@ -37,22 +37,24 @@ const START = { replies: null, arabicCheck: true } as const;
 async function replyRules(s: MarketingStoreOps, o: MarketingPlanOptions,
   client: string, today: string, replies: "client" | "agents"):
   Promise<Said> {
-  const recs = await s.list(client, "standing-release",
-    (r) => r.kind === "reply-rules" && r.status === "active");
+  const held = await s.list(client, "standing-release");
   const sw = await s.get(client, "switch", client);
   const plans = await s.list(client, "plan-approval");
-  if (!recs.ok || !sw.ok || !plans.ok) {
+  if (!held.ok || !sw.ok || !plans.ok) {
     return marketingActRefuse("facts-missing", "records cannot be read");
   }
-  if (replies === "client") return end(s, client, recs.records);
+  const active = held.records.filter((r) => r.record.kind === "reply-rules"
+    && r.record.status === "active");
+  if (replies === "client") return end(s, client, active);
   const plan = plans.records.map((x) => x.record)
     .sort((a, b) => b.period.localeCompare(a.period))[0];
-  if (recs.records.length > 0 || !sw.record.planApproved || !plan) {
+  if (active.length > 0 || !sw.record.planApproved || !plan) {
     return marketingOk({ already: true });
   }
   const stated = await marketingStatedOf(s, plan, o.stated);
   const made = marketingStandingFromPlan({ approval: plan, replies,
     level: sw.record.level, releasedOn: today,
+    existing: held.records.map((r) => r.record),
     ...(stated ? { stated } : {}) });
   const rec = made.ok ? made.create.find((r) => r.kind === "reply-rules")
     : undefined;

@@ -90,7 +90,7 @@ not applicable
 ## ending_and_cta
 
 Slide 5 shows family walking in airport with text 'احجزوا سفرتكم مع دوبامين'
-and WhatsApp number '+971 4577 3380'.
+and WhatsApp number '[phone]'.
 
 ## ai_generation_notes
 

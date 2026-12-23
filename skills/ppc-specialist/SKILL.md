@@ -100,7 +100,7 @@ The client's switch sets the level (1 by default, 2 when off). The release
 Price is the owner's fixed price, in AED (4ml). To keep a client who threatens
 to leave, never offer a fee review, discount, free work, refund or credit: it
 buys one renewal and teaches that threats work. Offer evidence: a written read
-of what the spend did, the next three actions with dates, the one free revision,
+of what the spend did, the next three actions with dates, the two rounds,
 the tracking fix list. Fee requests go unchanged to the account manager
 ([case](playbooks/post-campaign-review.md)).
 
@@ -119,6 +119,7 @@ brand Search. Unsure of an account: audit; no access: assess outside.
 
 ## Router
 Client words: "they will not renew", "cancel the contract", "fee too
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 high", "discount or we leave", "give us a credit": Keeping a client.
 "also in Riyadh", "same plan for another country", "GCC", "split across
 countries": A foreign part. "created_at_utc", "the times look off",

@@ -4,13 +4,29 @@
 // gateway (tools/lib/usage.mjs, `gatedCommand`): it needs a job number
 // and a step, is refused past the job's cap, and adds a line to the
 // job's usage.jsonl with the model and the cost the command reports.
-//   node tools/claude-seat.mjs --model claude-opus-5-5 --system s.md
+//   node tools/claude-seat.mjs --model claude-opus-5-6 --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
-import { spawnClaude } from "./lib/claude-spawn.mjs";
+import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
+export { LEAN };
 import fs from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
-import { gatedCommand, withUsage } from "./lib/usage.mjs";
+import { seatWorkProblem } from "./lib/seat-work.mjs";
+import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
+import { estimateSeatTokens, estimateSeatUsd } from
+  "./lib/seat-cost.mjs";
+import { withKnowledge, withPassages } from "./lib/model-door.mjs";
+import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
+import { withScope } from "./lib/judging-hold.mjs";
+import { loopConfig } from "./lib/gen-loop-config.mjs";
+import {
+  gateClientText, OwnerTermsRefusal,
+} from "./lib/owner-terms-gate.mjs";
+import { generateWith, HELD_NOTE } from "./lib/gen-loop-ports.mjs";
+
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["arabic-wording"];
 
 /** What one call is held at against the cap, by model: about twice the
  * cost seen in the first run (Opus 0.065, Sonnet 0.03 a call). */
@@ -32,11 +48,17 @@ export function parse(argv) {
   return a;
 }
 
+/** The command's arguments for one call. */
+export function claudeArgs(alias, system) {
+  const args = ["-p", "--model", alias, "--output-format", "json",
+    "--tools", "", "--no-session-persistence"];
+  if (system) args.push("--system-prompt", system);
+  return args;
+}
+
 function claude(alias, system, task) {
   return new Promise((resolve, reject) => {
-    const args = ["-p", "--model", alias, "--output-format", "json",
-      "--tools", "", "--no-session-persistence"];
-    if (system) args.push("--system-prompt", system);
+    const args = claudeArgs(alias, system);
     const p = spawnClaude(args);
     let out = ""; let err = "";
     p.stdout.on("data", (d) => (out += d));
@@ -48,30 +70,145 @@ function claude(alias, system, task) {
   });
 }
 
-export async function main(argv) {
-  const a = parse(argv);
-  await ensureReferences({ files: [a.task, ...(a.system ? [a.system]
-    : [])] });
-  const alias = aliasOf(a.model);
-  const system = a.system ? fs.readFileSync(a.system, "utf8") : "";
-  const task = fs.readFileSync(a.task, "utf8");
-  const r = await withUsage({ job: a.job, step: a.step,
-    role: a.role ?? "arabic-seat" }, () => gatedCommand({
-    provider: "anthropic", model: a.model,
-    estimateUsd: ESTIMATE_USD[alias] }, async () => {
-    const j = JSON.parse(await claude(alias, system, task));
+/** The door's prefix and whether the API's cache holds it now. */
+const warmth = (k, model) => ({ prefix: k.prefix,
+  warm: isWarm(k.prefix, Date.now(), model) });
+
+/** One metered call through the usage gateway. No cap holds it
+ * (LEDGER 4ui): its expected and actual cost are logged, and a call
+ * over its expectation is flagged. */
+async function oneCall(a, { model, system, task, step }) {
+  // `--answers lines`: the gate's writer returns LINE records
+  const answers = a.answers;
+  const alias = aliasOf(model);
+  const r = await withUsage({ actions: ACTIONS,
+    job: a.job, step: step ?? a.step,
+    role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
+    provider: "anthropic", model, query: task, answers,
+    stepKind: step?.endsWith("-review") ? "review" : "make",
+    // what the door packed decides it, so a run's budget is kept honest
+    estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
+      task, 0, warmth(k, model)),
+    expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
+      task) }, async (k) => {
+    const full = withKnowledge(system, k);
+    const j = JSON.parse(await claude(alias, full,
+      withPassages(task, k)));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
+    markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});
-    if (!served.some((m) => m.startsWith(a.model.replace(/\[.*$/, "")))) {
-      throw new Error(`asked for ${a.model}, served by ${served.join()}`);
-    }
+    const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
+    if (!at) throw new Error(`asked for ${model}, served by ${served}`);
     return { costUsd: j.total_cost_usd ?? 0, requestId: j.session_id,
       units: { tokensIn: j.usage?.input_tokens
         + (j.usage?.cache_creation_input_tokens ?? 0)
         + (j.usage?.cache_read_input_tokens ?? 0),
-      tokensOut: j.usage?.output_tokens }, text: j.result };
+      tokensOut: j.usage?.output_tokens,
+      cacheRead: j.usage?.cache_read_input_tokens ?? 0,
+      cacheWrite: j.usage?.cache_creation_input_tokens ?? 0 },
+    text: j.result, model: at };
   }));
+  return r;
+}
+
+/** A seat's own drafting (`--work`) is a generation: it runs the
+ * five-step loop (LEDGER 4ty), every call through `oneCall`. The
+ * draft is written to `--out`; the loop record to `<out>.loop.json`.
+ * While the review is held (4ts) the draft is not final. */
+async function generated(a, system, task, d = {}) {
+  const cfg = loopConfig(d.root);
+  // the work's own word ("support") is no service: the call names one
+  const service = a.service ?? process.env.MF_USAGE_SERVICE
+    ?? cfg.workServices?.[a.work];
+  const r = await generateWith({ actions: ACTIONS,
+    id: `${a.job}:${a.step}`, kind: "text",
+    service, task }, (c) => oneCall(a, { ...c,
+    step: `${a.step}-${c.step}` }),
+  { config: d.config ?? cfg });
+  fs.writeFileSync(`${a.out}.loop.json`, JSON.stringify(r.record, null, 1));
+  return r;
+}
+
+/** Why a seat's draft may not be shown, or null. A reply is client-
+ * facing: it must keep the owner terms (tools/lib/owner-terms-gate.mjs). */
+export function draftRefusal(work, text) {
+  if (work !== "reply") return null;
+  try { gateClientText(text, "reply"); return null; } catch (e) {
+    if (e instanceof OwnerTermsRefusal) return e.message;
+    throw e;
+  }
+}
+
+/** Writes a draft to `--out`; a refused draft is never written: the
+ * out file is removed and only the refusal is kept beside it. */
+export function showDraft(a, text) {
+  const why = draftRefusal(a.work, text);
+  if (!why) { fs.writeFileSync(a.out, text); return; }
+  fs.rmSync(a.out, { force: true });
+  fs.writeFileSync(`${a.out}.refused.txt`, `${why}\n`);
+  throw new Error(why);
+}
+
+/** The whole draft belongs to the filed run: with `--job` set, the
+ * draft (and the loop record) is also written into the job's folder,
+ * `drafts/<step>.md`, next to the usage lines that priced it. */
+export function fileDraft(a, text, record, env = process.env) {
+  if (!a.job || !env.MF_JOBS_ROOT) return null;
+  const dir = jobDir(env.MF_JOBS_ROOT, a.job);
+  if (!dir) return null;
+  const to = path.join(dir, "drafts");
+  fs.mkdirSync(to, { recursive: true });
+  const f = path.join(to, `${a.step ?? "draft"}.md`);
+  fs.writeFileSync(f, text);
+  if (record) fs.writeFileSync(`${f}.loop.json`, JSON.stringify(record,
+    null, 1));
+  return f;
+}
+
+/** The one job the owner's arabic-gate scope covers (4vr). The scope
+ * does not cross a process, so the seat that the gate starts enters it
+ * itself, for this job only; every other job stays held. */
+export const ARABIC_GATE_JOB = "INT-arabic-gate";
+
+/** Whether a call is the gate's own: its job, a gate step, and no
+ * `--work` drafting. The job is a flag, so the step and the kind of
+ * call are held to the scope too: any other call of that job stays held. */
+export const inGateScope = (a) => a.job === ARABIC_GATE_JOB
+  && !a.work && /^gate-/.test(a.step ?? "");
+
+export async function main(argv, d = {}) {
+  const a = parse(argv);
+  // the references the files name, before any call is made (4ny); for
+  // the gate's own call they are checked inside its scope (4vr)
+  const refs = () => ensureReferences({ files: [a.task, ...(a.system
+    ? [a.system] : [])] }, a.work ? { seatWork: true } : {});
+  if (!inGateScope(a)) { await refs(); return seat(a, d); }
+  return withScope("arabic-gate", async () => {
+    await refs();
+    return seat(a, d);
+  });
+}
+
+async function seat(a, d) {
+  // `--work reply` names a seat's own drafting (LEDGER 4td), not
+  // judging: only a step org/seat-work.json names passes the hold.
+  if (a.work) {
+    const why = seatWorkProblem(a.work, a.step);
+    if (why) throw new Error(`seat work refused: ${why}`);
+  }
+  const system = a.system ? fs.readFileSync(a.system, "utf8") : "";
+  const task = fs.readFileSync(a.task, "utf8");
+  if (a.work) {
+    const r = await generated(a, system, task, d);
+    showDraft(a, r.held ? r.draft : r.content);
+    fileDraft(a, r.held ? r.draft : r.content, r.record);
+    console.log(`wrote ${a.out}; ${r.held ? HELD_NOTE : "final"}; cost `
+      + `USD ${r.costUsd.toFixed(4)}`);
+    return;
+  }
+  const r = await oneCall(a, { model: a.model, system, task });
   fs.writeFileSync(a.out, r.text);
+  fileDraft(a, r.text);
   console.log(`wrote ${a.out}; cost USD ${r.costUsd.toFixed(4)}`);
 }
 

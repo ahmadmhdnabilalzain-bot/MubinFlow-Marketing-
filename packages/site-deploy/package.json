@@ -4,16 +4,21 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./launch": "./src/launch/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@payroll/marketing": "workspace:*"
+    "@payroll/contract": "workspace:*",
+    "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-site-forms": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "22.20.7"
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "miniflare": "^4.20260730.0"
   }
 }

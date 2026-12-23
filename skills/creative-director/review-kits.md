@@ -38,7 +38,7 @@ Concepts, territories and prompts, before anything is made. About
 
 ## picture
 
-Stills and AI pictures: finished or near-final. About 26k tokens.
+Stills and smart pictures: finished or near-final. About 26k tokens.
 
 - creative-director/SKILL.md
 - industry-playbooks/know-the-business.md

@@ -18,7 +18,7 @@ describe("proposing and deciding", () => {
     const t = await x.r.ports.audit.list(CLIENT);
     expect(t.ok && t.entries.length).toBeGreaterThanOrEqual(2);
   });
-  it("refuses a rule over 300 characters or not starting Do",
+  it("takes a long rule; refuses one not starting Do (rule 4za)",
     async () => {
       const x = await rig();
       const h = await x.as("creative-director", "review");
@@ -26,7 +26,7 @@ describe("proposing and deciding", () => {
         rule: "Do " + "a".repeat(300) }) as never));
       const bare = ASK(await h.call("lesson_propose", propose({
         rule: "Always state the budget." }) as never));
-      expect(long.ok).toBe(false);
+      expect(long.ok, long.message).toBe(true);
       expect(bare.ok).toBe(false);
     });
   it("refuses a rule that quotes client words of 25 or more",
@@ -147,9 +147,17 @@ describe("proposing and deciding", () => {
       const about = ASK(await h.call("lesson_propose", propose({
         trigger: "client-amend", roles: ["account-manager"],
         evidence: "other" }) as never));
-      const w = await x.as("creative-director", "review");
-      await w.call("lesson_propose", propose() as never);
       expect(about.ok).toBe(true);
+      // Proposed by another, but about the decider's own role.
+      const w = await x.as("creative-director", "review");
+      const other = ASK(await w.call("lesson_propose", propose({
+        roles: ["account-manager"], evidence: "third",
+        ground: "fact" }) as never));
+      expect(other.ok, other.message).toBe(true);
+      expect(other.output.id).not.toBe(about.output.id);
+      const b = ASK(await h.call("lesson_decide", { client: CLIENT,
+        id: other.output.id, decision: "approve", reason: "me" }));
+      expect(b.message).toMatch(/about its own role/);
     });
   it("refuses an agency lesson decided by anyone but operations",
     async () => {

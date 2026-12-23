@@ -1,0 +1,20 @@
+{
+  "name": "@payroll/marketing-text-presets",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "prove": "tsx scripts/prove.ts"
+  },
+  "dependencies": {
+    "@payroll/marketing-motion-html": "workspace:*",
+    "@payroll/marketing-site-runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}

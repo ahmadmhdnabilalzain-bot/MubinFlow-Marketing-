@@ -39,6 +39,10 @@ export function phoneDigits(s?: string, cc = "971"): string {
   if (!d) return "";
   if (d.startsWith("00")) d = d.slice(2);
   else if (d.startsWith("0")) d = cc + d.slice(1);
+  // A UAE mobile typed without its zero or its country code.
+  else if (cc === "971" && /^5\d{8}$/.test(d)) d = cc + d;
+  // "+971 (0)50": the trunk zero is not part of the number.
+  if (d.startsWith(`${cc}0`)) d = cc + d.slice(cc.length + 1);
   return d.length >= 8 ? d : "";
 }
 

@@ -46,7 +46,7 @@ fails and is re-made; a render is deterministic, and its failures
 - The voice, music, the read of the cut and the Claude runs for a
   rendered shot are priced as for any film, on delivered seconds.
 - A client revision that re-renders frames is a revision block or a
-  change order priced like the first render, never inside the total.
+  new order priced like the first render, never inside the total.
 - Two full re-renders for notes triple a render; the sheet sells one
   round, apart.
 
@@ -62,7 +62,7 @@ fails and is re-made; a render is deterministic, and its failures
    mistake, so the sheet says the job is stopped at the end.
 
 ## Failure modes
-- Pricing the render at a per-post rate or as Seedance seconds.
+- Pricing the render at a per-post rate or as generated film seconds.
 - Applying 1 / 0.9 to GPU time.
 - Taking the average test frame, not the slowest.
 - Forgetting that the boot is billed, then finding a 20% miss.

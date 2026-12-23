@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,
+viewport-fit=cover">
+<title>Marsa Roasters | Single-origin coffee, roasted Thursday</title>
+<meta name="description" content="Marsa Roasters roasts single-origin coffee
+every Thursday in Al Quoz, Dubai. Take the monthly bag, or book a Saturday
+cupping seat at our roastery.">
+<meta name="theme-color" content="#1F1A17">
+<meta property="og:title" content="Marsa Roasters | Single-origin coffee,
+roasted Thursday">
+<meta property="og:description" content="Single-origin coffee roasted every
+Thursday in Al Quoz, Dubai. Take the monthly bag or book a Saturday cupping
+seat.">
+<meta property="og:type" content="website">
+<meta property="og:image"
+content="assets/marsa-roasters-copper-coffee-bean.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png"
+href="assets/marsa-roasters-copper-coffee-bean.png">
+<link rel="apple-touch-icon"
+href="assets/marsa-roasters-copper-coffee-bean.png">
+<style>
+:root{
+  --ink:#1F1A17;
+  --paper:#F2E8DC;
+  --copper:#C9803A;
+  --muted-dark:#4A3F37;
+  --muted-light:#CDC2B5;
+  --hair-light:rgba(242,232,220,.14);
+  --hair-dark:rgba(31,26,23,.14);
+  --font:"Inter","Inter Display","Helvetica Neue","Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-block-start:24px}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--font);
+  font-size:1.0625rem;
+  line-height:1.65;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--copper);color:var(--ink)}
+img{display:block;max-inline-size:100%;block-size:auto}
+a{color:inherit}
+h1,h2{font-weight:600;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid
+var(--copper);outline-offset:4px;border-radius:4px}
+.on-light :focus-visible{outline-color:var(--ink)}
+.wrap{inline-size:min(100% - 48px,72rem);margin-inline:auto}
+
+/* header */
+.site-header{background:var(--ink);border-block-end:.5px solid
+var(--hair-light);padding-block:16px;padding-inline:max(0px,env(safe-area-inset-left))
+max(0px,env(safe-area-inset-right))}
+.site-header
+.wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;min-block-size:48px}
+.wordmark{font-size:1.25rem;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--paper);display:inline-flex;align-items:center;min-block-size:44px}
+.site-nav{display:flex;gap:8px;flex-wrap:wrap}
+.site-nav
+a{display:inline-flex;align-items:center;min-block-size:44px;padding-inline:12px;text-decoration:none;color:var(--muted-light);border-radius:8px;font-size:.9375rem;font-weight:500;transition:color
+150ms ease-out,background-color 150ms ease-out}
+.site-nav a:hover{color:var(--paper);background:rgba(242,232,220,.06)}
+
+/* blocks */
+.blk{position:relative;isolation:isolate;overflow:hidden}
+.blk>*{position:relative;z-index:1}
+
+/* hero */
+.hero{background:var(--ink);min-block-size:min(100dvh,56rem);display:flex;align-items:center;padding-block:96px}
+.hero .wrap{display:grid;gap:32px}
+.hero
+h1{font-size:clamp(2.75rem,8vw,6.5rem);line-height:1.02;letter-spacing:-.03em;max-inline-size:14ch}
+.lead{font-size:1.1875rem;line-height:1.6;max-inline-size:60ch;color:var(--paper)}
+.actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:48px;padding-inline:24px;border-radius:8px;font-weight:600;font-size:1rem;text-decoration:none;transition:background-color
+150ms ease-out,transform 150ms ease-out,color 150ms ease-out}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--copper);color:var(--ink)}
+.btn-primary:hover{background:#D9944F}
+.btn-quiet{color:var(--paper);border:1px solid rgba(242,232,220,.38)}
+.btn-quiet:hover{background:rgba(242,232,220,.08)}
+.on-light .btn-quiet{color:var(--ink);border-color:rgba(31,26,23,.4)}
+.on-light .btn-quiet:hover{background:rgba(31,26,23,.06)}
+.proof{font-size:.9375rem;color:var(--muted-light);max-inline-size:62ch}
+
+/* sections */
+.section{padding-block:96px}
+.section
+h2{font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.1;letter-spacing:-.02em}
+.section .answer{font-size:1.125rem;line-height:1.7;max-inline-size:62ch}
+.split{display:grid;gap:32px;align-items:start}
+@media (min-width:56rem){
+  .split{grid-template-columns:5fr 7fr;gap:64px}
+}
+.on-light{background:var(--paper);color:var(--ink)}
+.on-light .answer{color:var(--ink)}
+.on-light .note{color:var(--muted-dark)}
+.roast{background:var(--ink);color:var(--paper)}
+.note{font-size:.9375rem;color:var(--muted-light);max-inline-size:62ch;margin-block-start:16px}
+.stack{display:grid;gap:24px;align-content:start}
+.bean{inline-size:min(100%,22.5rem);border-radius:16px;margin-block-start:8px}
+.rule-top{border-block-start:.5px solid var(--hair-dark)}
+
+/* footer */
+.site-footer{background:var(--ink);color:var(--paper);padding-inline:max(0px,env(safe-area-inset-left))
+max(0px,env(safe-area-inset-right));padding-block-end:max(32px,env(safe-area-inset-bottom))}
+.foot-form{min-block-size:15rem;display:flex;align-items:center;padding-block:48px}
+.foot-word{font-size:clamp(4rem,16vw,10rem);line-height:1;font-weight:600;letter-spacing:-.04em;color:var(--paper)}
+.foot-row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block-start:32px;border-block-start:.5px
+solid var(--hair-light);align-items:center}
+.foot-row p{color:var(--muted-light);font-size:.9375rem}
+.foot-nav{display:flex;gap:8px;flex-wrap:wrap}
+.foot-nav
+a{display:inline-flex;align-items:center;min-block-size:44px;padding-inline:12px;color:var(--muted-light);text-decoration:none;font-size:.9375rem;font-weight:500;border-radius:8px;transition:color
+150ms ease-out}
+.foot-nav a:hover{color:var(--paper)}
+
+@media (max-width:40rem){
+  .hero{padding-block:64px}
+  .section{padding-block:64px}
+  .actions .btn{inline-size:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .btn:active{transform:none}
+}
+</style>
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; script-src
+'sha256-eVjzxbmmbrhIO+WuE7UUiu3HXmImosfMMzwkylTeVD0='; style-src
+'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src
+'self' blob: data:; font-src 'self' data:; worker-src blob:; base-uri 'none';
+form-action 'self'">
+<script src="mf-runtime.js" defer
+ integrity="sha256-eVjzxbmmbrhIO+WuE7UUiu3HXmImosfMMzwkylTeVD0="></script>
+<link rel="canonical" href="https://marsa-roasters.example/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marsa Roasters">
+<meta property="og:locale" content="en_AE">
+<meta property="og:url" content="https://marsa-roasters.example/">
+<meta property="og:title" content="Marsa Roasters | Single-origin coffee,
+roasted Thursday">
+<meta property="og:description" content="Marsa Roasters is a single-origin
+coffee roastery in Al Quoz, Dubai. We roast every Thursday and ship fresh, so
+each bag reaches homes and offices in">
+<meta property="og:image"
+content="https://marsa-roasters.exampleassets/marsa-roasters-copper-coffee-bean.png">
+<meta property="og:image:alt" content="A copper-toned roasted coffee bean, the
+Marsa Roasters mark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marsa Roasters | Single-origin coffee,
+roasted Thursday">
+<meta name="twitter:description" content="Marsa Roasters is a single-origin
+coffee roastery in Al Quoz, Dubai. We roast every Thursday and ship fresh, so
+each bag reaches homes and offices in">
+<meta name="twitter:image"
+content="https://marsa-roasters.exampleassets/marsa-roasters-copper-coffee-bean.png">
+<script
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://marsa-roasters.example/#organization","name":"Marsa\u0020Roasters","url":"https://marsa-roasters.example","brand":{"@id":"https://marsa-roasters.example/#brand"}},{"@type":"Brand","@id":"https://marsa-roasters.example/#brand","name":"Marsa\u0020Roasters"},{"@type":"WebSite","@id":"https://marsa-roasters.example/#website","name":"Marsa\u0020Roasters","url":"https://marsa-roasters.example/","inLanguage":["en"],"publisher":{"@id":"https://marsa-roasters.example/#organization"}},{"@type":"WebPage","@id":"https://marsa-roasters.example/#webpage","url":"https://marsa-roasters.example/","name":"Marsa\u0020Roasters\u0020|\u0020Single-origin\u0020coffee,\u0020roasted\u0020Thursday","description":"Marsa\u0020Roasters\u0020is\u0020a\u0020single-origin\u0020coffee\u0020roastery\u0020in\u0020Al\u0020Quoz,\u0020Dubai.\u0020We\u0020roast\u0020every\u0020Thursday\u0020and\u0020ship\u0020fresh,\u0020so\u0020each\u0020bag\u0020reaches\u0020homes\u0020and\u0020offices\u0020in","inLanguage":"en","isPartOf":{"@id":"https://marsa-roasters.example/#website"},"publisher":{"@id":"https://marsa-roasters.example/#organization"}}]}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Marsa Roasters</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#roast">The roast</a>
+      <a href="#subscription">Monthly bag</a>
+      <a href="#cupping">Cupping</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="blk hero" data-mf-block="shader-sky"
+ data-mf-at="0"
+ data-mf-props='{"shader":"dawn-sky","speed":0.5,"scale":1,"intensity":0.55,"maxDpr":1.5,"colour1":"#1F1A17","colour2":"#C9803A"}'>
+    <div class="wrap">
+      <h1>Roasted Thursday. Shipped fresh.</h1>
+      <p class="lead">Marsa Roasters is a single-origin coffee roastery in Al
+Quoz, Dubai. We roast every Thursday and ship fresh, so each bag reaches homes
+and offices in Dubai and Abu Dhabi at its best. Take the monthly bag, or book a
+Saturday cupping seat at the roastery.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#subscription">Start the monthly
+bag</a>
+        <a class="btn btn-quiet" href="#cupping">Book a cupping seat</a>
+      </div>
+      <p class="proof">Roasted every Thursday in Al Quoz, Dubai. Delivered
+across Dubai and Abu Dhabi, or collected at the roastery door.</p>
+    </div>
+  </div>
+
+  <section class="roast" id="roast" aria-labelledby="roast-title">
+    <div class="blk section" data-mf-block="fluid-ink"
+ data-mf-at="1"
+ data-mf-props='{"sim":192,"dye":768,"ink":"#C9803A","base":"#1F1A17","force":0.8}'>
+      <div class="wrap split">
+        <h2 id="roast-title">How is Marsa coffee roasted?</h2>
+        <div class="stack">
+          <p class="answer">Marsa Roasters roasts single-origin beans every
+Thursday in Al Quoz, Dubai. Each origin is roasted on its own, so its character
+stays clear in the cup. Bags are packed after roasting and shipped fresh, or
+collected at the roastery door by customers who prefer to pick up.</p>
+          <p class="note">Warm, precise and calm: one roast day, one origin at a
+time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-light" id="subscription"
+aria-labelledby="sub-title">
+    <div class="wrap split">
+      <div class="stack">
+        <h2 id="sub-title">How does the monthly subscription work?</h2>
+        <img class="bean" src="assets/marsa-roasters-copper-coffee-bean.png"
+width="640" height="640" alt="A copper-toned roasted coffee bean, the Marsa
+Roasters mark" loading="lazy">
+      </div>
+      <div class="stack">
+        <p class="answer">The monthly subscription brings a bag of freshly
+roasted Marsa single-origin coffee to Dubai and Abu Dhabi, month after month. It
+suits home coffee drinkers who want a steady supply and offices that run on good
+coffee. Start it from the button below.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#subscription">Start the monthly
+bag</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-light rule-top" id="cupping"
+aria-labelledby="cup-title">
+    <div class="wrap split">
+      <h2 id="cup-title">When is the Saturday cupping?</h2>
+      <div class="stack">
+        <p class="answer">Marsa Roasters hosts a cupping on Saturdays at the
+roastery in Al Quoz, Dubai. Guests taste the week's Thursday roasts side by side
+and compare origins closely. Book a seat ahead of the day to keep your place at
+the table.</p>
+        <div class="actions">
+          <a class="btn btn-quiet" href="#cupping">Book a cupping seat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="blk foot-form" data-mf-block="particle-form"
+ data-mf-at="2"
+ data-mf-props='{"word":"Marsa","colour":"#F2E8DC","size":1.5,"radius":60,"push":1,"start":"scattered","seed":1,"label":"Marsa"}'>
+    <div class="wrap">
+      <p class="foot-word">Marsa</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-row">
+      <p>Marsa Roasters, Al Quoz, Dubai. Roasted every Thursday.</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#roast">The roast</a>
+        <a href="#subscription">Monthly bag</a>
+        <a href="#cupping">Cupping</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

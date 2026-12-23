@@ -47,9 +47,9 @@ The kit list, the client's audience, the printer's binding options,
    check the conversion with the client. Done when no unrequested Hijri
    date appears.
 10. Send every Arabic line to the automated readers for wording
-    (ledger 4cx, 4er): blind reads, a back-translation, and each
+    (ledger 4er, 4me): blind reads, a back-translation, and each
     dialect word, idiom or slogan found in real UAE use or replaced.
-    Mark each line `[AU pending]` until it passes. Done when the sheet
+    Arabic goes through the Arabic gate (4me). Done when the sheet
     of results is attached and the hand-off says "checked by automated
     readers", never that a person or a native speaker checked it.
 

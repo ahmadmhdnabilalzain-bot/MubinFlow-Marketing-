@@ -13,6 +13,19 @@ import {
   reworkStatementProblems,
 } from "./council-family";
 import type { MarketingCouncilMember } from "./council-types";
+import { marketingClientLine } from "@payroll/contract";
+
+/** A refusal in two voices: the precise reason for the record, and
+ * the plain line the client may read, in both languages. */
+export type MarketingSplit = { readonly id: string;
+  readonly internal: string;
+  readonly client: { readonly en: string; readonly ar: string } };
+
+type CouncilLine = "core-hash" | "statements-few" | "cheap-seat" | "scope"
+  | "members-few" | "models-few" | "brand";
+/** The client line is read from the gated store (LEDGER 4me). */
+const say = (id: CouncilLine, internal: string): MarketingSplit =>
+  ({ id, internal, client: marketingClientLine(`refusal.council.${id}`) });
 
 /** Models that are a cheap seat: not allowed on a client job (LEDGER 4db). */
 const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;
@@ -31,35 +44,48 @@ export function brandProblem(i: MarketingCouncilInput): string | undefined {
 }
 
 /** Every problem the input and the seats alone decide, in the order
- * the council meets them; [] when the run may start. */
-export function councilPreflight(i: MarketingCouncilInput,
-  members: readonly MarketingCouncilMember[]): string[] {
-  const out: string[] = [];
+ * the council meets them, each in both voices; [] when the run may
+ * start. Only `client` ever goes to a client. */
+export function councilPreflightSplit(i: MarketingCouncilInput,
+  members: readonly MarketingCouncilMember[]): MarketingSplit[] {
+  const out: MarketingSplit[] = [];
   if (!coreHolds(i.core)) {
-    out.push("the core's hash is not the hash of its text");
+    out.push(say("core-hash",
+      "the core's hash is not the hash of its text"));
   }
   if (i.statements.length < MARKETING_COUNCIL_PICKS) {
-    out.push(`${i.statements.length} strategy statements: the five `
-      + "share none, so at least five are needed");
+    out.push(say("statements-few", `${i.statements.length} strategy `
+      + "statements: the five share none, so at least five are needed"));
   }
   const cheap = members.filter((m) => CHEAP.test(m.model));
   if (CLIENT_JOB.test(i.job) && cheap.length > 0) {
-    out.push(`a client job takes no cheap seat (LEDGER 4db): `
-      + cheap.map((m) => `${m.id} on ${m.model}`).join(", "));
+    out.push(say("cheap-seat", `a client job takes no cheap seat `
+      + `(LEDGER 4db): ${cheap.map((m) => `${m.id} on ${m.model}`)
+        .join(", ")}`));
   }
   const scope = [...familyStatementProblems(i), ...familyScreenProblems(i),
     ...reworkStatementProblems(i), ...reworkPacketProblems(i)];
-  if (scope.length > 0) out.push(`the brief's scope: ${scope.join("; ")}`);
+  if (scope.length > 0) {
+    out.push(say("scope", `the brief's scope: ${scope.join("; ")}`));
+  }
   if (members.length < MARKETING_COUNCIL_MEMBERS_MIN) {
-    out.push(`after the call to sit only ${members.length} members are `
-      + `left, at least ${MARKETING_COUNCIL_MEMBERS_MIN} are needed`);
+    out.push(say("members-few", `after the call to sit only `
+      + `${members.length} members are left, at least `
+      + `${MARKETING_COUNCIL_MEMBERS_MIN} are needed`));
   }
   if (new Set(members.map((m) => m.model)).size
     < MARKETING_COUNCIL_MODELS_MIN) {
-    out.push("after the call to sit the members left are of one model, "
-      + `at least ${MARKETING_COUNCIL_MODELS_MIN} are needed`);
+    out.push(say("models-few", "after the call to sit the members left "
+      + "are of one model, at least "
+      + `${MARKETING_COUNCIL_MODELS_MIN} are needed`));
   }
   const brand = brandProblem(i);
-  if (brand !== undefined) out.push(brand);
+  if (brand !== undefined) out.push(say("brand", brand));
   return out;
+}
+
+/** The same problems as the precise sentences, for the record. */
+export function councilPreflight(i: MarketingCouncilInput,
+  members: readonly MarketingCouncilMember[]): string[] {
+  return councilPreflightSplit(i, members).map((p) => p.internal);
 }

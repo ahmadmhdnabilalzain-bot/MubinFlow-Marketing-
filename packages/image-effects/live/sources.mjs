@@ -1,7 +1,7 @@
-// The three source pictures the effects are judged on (brief w-gap,
-// USD 1 at most for the unit): our own, from Higgsfield (Soul) through the
-// metered gateway, job INT-image-fx. Written to
-// lab/w-gap-image-fx/src/*.jpg. Needs ffmpeg.
+// The source pictures the effects are judged on (brief w-gap): our own,
+// from Higgsfield (Soul) through the metered gateway, job INT-image-fx.
+// Written to lab/w-gap-image-fx/src/*.jpg. Needs ffmpeg. No money cap
+// stops a run (LEDGER 4ys): each call is logged and the total printed.
 //   node --import tsx packages/image-effects/live/sources.mjs [--redo]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,6 +57,10 @@ export const SOURCES = [
     + 'summer light.'],
 ];
 
+// no money limit before launch, in the owner's words (LEDGER 4ys)
+export const NO_CAP = { cap: 'none', until: 'order-finished', by: 'owner',
+  said: 'dont put limits on cost' };
+
 const API = 'https://api.higgsfield.ai';
 const MODEL = 'higgsfield-ai/soul/v2/standard';
 
@@ -64,7 +68,9 @@ async function make(subject, ratio, gatedFetch, withUsage) {
   // The proxy swaps the dummy key for the real one.
   const key = { authorization: 'Key dummy:dummy' };
   const call = (url, init) => withUsage({ job: 'INT-image-fx',
-    step: 'source', role: 'media-generation' }, () => gatedFetch(url,
+    step: 'source', service: 'website', role: 'media-generation',
+    spend: NO_CAP },
+  () => gatedFetch(url,
     { ...init, headers: { ...key, ...init.headers } }));
   const r = await call(`${API}/${MODEL}`, { method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -84,31 +90,36 @@ async function make(subject, ratio, gatedFetch, withUsage) {
   throw new Error('job timed out');
 }
 
-export async function main(argv) {
+export async function main(argv, out = OUT) {
   const { ensureReferences } = await import(
     '../../../tools/lib/ensure-references.mjs');
   await ensureReferences({ pack: ['media-generation'] });
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-gap-image-fx/jobs');
-  fs.mkdirSync(OUT, { recursive: true });
+  fs.mkdirSync(out, { recursive: true });
   const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',
     'INT-image-fx');
-  const { writeCap, withUsage, gatedFetch } = await import(
-    '../../../tools/lib/usage.mjs');
-  writeCap(dir, 1);
+  const { setCap, withUsage, gatedFetch, readUsage, spentUsd } =
+    await import('../../../tools/lib/usage.mjs');
+  setCap(dir, null); // a cap file left behind would still refuse
   const only = argv.filter((a) => !a.startsWith('--'));
-  for (const [name, ratio, subject] of SOURCES) {
-    if (only.length && !only.includes(name)) continue;
-    const file = path.join(OUT, `${name}.jpg`);
-    if (fs.existsSync(file) && !argv.includes('--redo')) continue;
-    const url = await make(subject, ratio, gatedFetch, withUsage);
-    if (!url) throw new Error(`${name}: no picture came back`);
-    const raw = path.join(OUT, `${name}.raw`);
-    fs.writeFileSync(raw, Buffer.from(await (await gatedFetch(url, {}))
-      .arrayBuffer()));
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-vf',
-      'scale=582:-2', '-q:v', '3', file], { stdio: 'inherit' });
-    fs.rmSync(raw);
-    console.log(`${name} written`);
+  try {
+    for (const [name, ratio, subject] of SOURCES) {
+      if (only.length && !only.includes(name)) continue;
+      const file = path.join(out, `${name}.jpg`);
+      if (fs.existsSync(file) && !argv.includes('--redo')) continue;
+      const url = await make(subject, ratio, gatedFetch, withUsage);
+      if (!url) throw new Error(`${name}: no picture came back`);
+      const raw = path.join(out, `${name}.raw`);
+      fs.writeFileSync(raw, Buffer.from(await (await gatedFetch(url, {}))
+        .arrayBuffer()));
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-vf',
+        'scale=582:-2', '-q:v', '3', file], { stdio: 'inherit' });
+      fs.rmSync(raw);
+      console.log(`${name} written`);
+    }
+  } finally {
+    console.log(`spent USD ${spentUsd(readUsage(dir)).toFixed(4)} `
+      + 'on this job so far');
   }
 }
 

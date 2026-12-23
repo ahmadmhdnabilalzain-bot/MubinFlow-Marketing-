@@ -4,12 +4,14 @@
 // client's files and says whether the GPU drew them. Nothing here
 // throws: every failure becomes a note and a FAIL `film-gpu`, so the
 // checks already made are never lost. What the port answers is data.
+import { MARKETING_LOOP_GUARD } from "./loop-guards";
 import {
   MARKETING_FILM_CHECK_ID, MARKETING_FILM_LIMITS, marketingSiteAddressCheck,
   type MarketingSiteCheck, type MarketingSiteCheckFilm,
 } from "@payroll/contract";
 import type { MarketingFilmPort } from "../ports";
 import type { MarketingToolEnv } from "./toolhost-types";
+import { marketingToldCut } from "./told-cut";
 
 const PURPOSE = "evidence";
 // eslint-disable-next-line no-control-regex
@@ -73,7 +75,8 @@ function referenceJobs(refs: string[], notes: string[]): Job[] {
 
 async function keepFilm(env: MarketingToolEnv, j: Job,
   m: { video: Uint8Array; frames: Uint8Array[]; renderer: string;
-    gpu: boolean }, notes: string[]): Promise<MarketingSiteCheckFilm | null> {
+    gpu: boolean; stored?: () => void }, notes: string[]):
+  Promise<MarketingSiteCheckFilm | null> {
   const { client } = env.run;
   const put = (bytes: Uint8Array, extension: string) =>
     env.ports.files.put(client, { purpose: PURPOSE, bytes, extension });
@@ -83,6 +86,7 @@ async function keepFilm(env: MarketingToolEnv, j: Job,
       + say(v.message, 120));
     return null;
   }
+  m.stored?.();
   const stills = await Promise.all(m.frames.map((f) => put(f, "jpeg")));
   const frames = stills.flatMap((s) => s.ok ? [s.ref] : []);
   if (frames.length < stills.length) notes.push(`${stills.length
@@ -124,7 +128,7 @@ function verdict(films: MarketingSiteCheckFilm[],
       films.length < asked ? `${films.length} of ${asked} films made`
         : ""].filter(Boolean).join("; ");
   return { id: MARKETING_FILM_CHECK_ID, status: ok ? "PASS" : "FAIL",
-    evidence: evidence.slice(0, 600), never: [] };
+    evidence: marketingToldCut(evidence, 600), never: [] };
 }
 
 /** Films the page and the references. `allowed` is false when the task
@@ -134,7 +138,7 @@ export async function marketingFilmStage(env: MarketingToolEnv,
   allowed: boolean): Promise<FilmStage> {
   if (!port) return noFilm("films not made: no film studio is configured");
   if (!allowed) return noFilm("films not made: this task has used its "
-    + `${MARKETING_FILM_LIMITS.perTask} films`);
+    + `${env.opts.films ?? MARKETING_LOOP_GUARD.films} films`);
   const notes: string[] = [];
   try {
     const jobs = [...await pageJobs(port, env, p, notes),

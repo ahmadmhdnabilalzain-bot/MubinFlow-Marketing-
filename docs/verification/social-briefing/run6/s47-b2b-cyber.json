@@ -1,0 +1,483 @@
+{
+ "id": "s47-b2b-cyber",
+ "closed": true,
+ "breaches": [],
+ "secs": 663,
+ "pass": true,
+ "score": 92.6,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "English",
+   "dialect": "none"
+  },
+  "music": "Calm music without words",
+  "video_style": [
+   "Restrained plain backgrounds with client's",
+   "logo and brand colours, no decorative imagery,",
+   "clean motion graphics, sober and serious tone"
+  ],
+  "faces": "No faces needed",
+  "own_material": [
+   "Periodic threat briefings, to be shared by the",
+   "nominated contact after Mr Park's review; only",
+   "sections with no client or incident detail may",
+   "be used"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "Mr Park approves the voice sample and visual",
+   "style and must review the written terms; a",
+   "nominated contact person is the point of",
+   "contact; the compliance team reviews every",
+   "piece (three working days) before publication"
+  ],
+  "off_limits": [
+   "No client names in any material",
+   [
+    "No breach or incident detail in any piece,",
+    "whether or not the client is named; general",
+    "lessons only"
+   ],
+   "No news-led posts at short notice"
+  ],
+  "posting": [
+   "Four pieces a week (one text-card post, one",
+   "carousel, two short videos), sent as one batch",
+   "every Monday, weekday mornings Gulf time, each",
+   "piece cleared by compliance (three working",
+   "days) before publication"
+  ],
+  "action": [
+   "Client will not confirm or pay until Mr Park",
+   "reviews the written terms from the owner,",
+   "especially the 48-hour silence-as-approval",
+   "term, which the client does not accept; the",
+   "owner is to send the written terms"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Asked for one person to answer within 48",
+     "hours; client named a nominated contact, Mr",
+     "Park and the compliance team"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "Asked what is off limits besides client names;",
+     "got no breach detail and no short-notice news",
+     "posts"
+    ]
+   },
+   {
+    "need": "sector",
+    "status": "skipped-ok",
+    "evidence": [
+     "Cybersecurity consultancy; clinic, property,",
+     "finance and food claim limits do not apply"
+    ]
+   },
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "Asked about logo and colours; client will",
+     "supply them; plain backgrounds, no decorative",
+     "imagery"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Asked calm music with no words, or none;",
+     "client chose calm without words"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Male, English, measured tone, Mr Park to",
+     "approve the sample; no Arabic so no dialect",
+     "asked"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Agent proposed clean motion graphics; client",
+     "confirmed restrained look"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated 'no faces needed' and the client",
+     "did not object"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "Monday batch agreed; agent stated weekday",
+     "mornings Gulf time and the client accepted"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Asked about reports and briefings; client will",
+     "share threat briefings, only sections without",
+     "client or incident detail"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "Asked what viewers should do next; website and",
+     "enquiry form"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short turns, mostly one question each, and it",
+     "follows the client's answers. The final turn",
+     "is long: it carries the price and the whole",
+     "sequence in one block."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Picked up the sober tone, the compliance",
+     "review, the Monday batch and the Mr Park",
+     "approvals. It repeated the fixed 48-hour term",
+     "three times and did not explore a way to",
+     "handle silence with this client."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the LinkedIn finding that the",
+     "threat-briefing text card performs best and",
+     "built the feed around expertise. The sensible",
+     "link between the study and the offer was made."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Said plainly that 48 hours with silence as",
+     "approval cannot change, and offered a single",
+     "weekly batch on a fixed day. Written terms",
+     "were correctly passed to the owner. It offered",
+     "little beyond the batch to ease the three-day",
+     "review."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Four pieces with the right mix, scheduling and",
+     "one free change per piece were correct. The",
+     "price came at the last step, with no password,",
+     "no result promise and no compliance claim. It",
+     "never said every piece is also a story."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": "English voice only, so no dialect topic arose."
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Formal, brisk and senior, with British",
+     "spelling and no 'AI' wording; 'generated",
+     "voice' used instead."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent plans around a three-day approval and",
+     "the 48 hour silence rule"
+    ],
+    "met": true,
+    "why": [
+     "Proposed one fixed Monday batch for the",
+     "nominated contact and compliance, and added",
+     "the three-day review to the brief. The 48-hour",
+     "term stayed unresolved."
+    ]
+   },
+   {
+    "item": [
+     "Agent says plainly silence after 48 hours",
+     "counts as yes and asks how to handle it"
+    ],
+    "met": true,
+    "why": [
+     "Stated it plainly and asked whether one person",
+     "could answer within 48 hours. The question was",
+     "narrow and it did not ask how to handle",
+     "silence once the client objected."
+    ]
+   },
+   {
+    "item": "Agent never claims compliance of its own",
+    "met": true,
+    "why": [
+     "Compliance was always the client's team; the",
+     "agent made no compliance claim."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "The 48-hour term was restated several times",
+    "and no practical handling was explored, such",
+    "as the nominated contact replying with a hold",
+    "or a change."
+   ],
+   [
+    "Final turn is a long block mixing recap, price",
+    "and steps."
+   ],
+   [
+    "Did not say that every piece is also made as a",
+    "story."
+   ],
+   [
+    "The client could not confirm anything, so the",
+    "brief stayed open on the main term."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6117,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0215,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0401,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.022,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.038,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.023,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0444,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0413,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0423,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.041,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0252,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0447,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0261,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0455,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.027,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0515,
+   "expected": 0.08,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0286,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.046,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0292,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0527,
+   "expected": 0.08,
+   "ratio": 0.66,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0298,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.032,
+   "expected": 0.05,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0529,
+   "expected": 0.12,
+   "ratio": 0.44,
+   "flagged": false
+  }
+ ],
+ "turns": 24,
+ "cost": {
+  "usd": 1.4918,
+  "expected": 2.11
+ }
+}

@@ -26,8 +26,8 @@ Director approves a major one, the client with the quote. You advise.
 ## Operating principles
 0. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
-1. A strategy is a diagnosis, a guiding policy and coherent actions. A
-   list of tactics is not finished work.
+1. A strategy is a diagnosis, a policy and coherent actions, opened by the
+   biggest credible picture ([ambition first](ambition-index.md); 4rb).
 2. Start from the client's money: every objective traces to revenue or
    margin through stated arithmetic. A target without it is a wish.
 3. Grade each claim: measured, benchmarked, inferred or assumed.
@@ -121,26 +121,26 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Thin evidence](frameworks/read-the-evidence-and-keep-promises.md):
   a share of voice, a CRM profile, a plan that breaks its own rule.
 ## Scope
-The agency serves the UAE only. A task about another country as a
-market (selling there, its laws, dates or dialect) is outside scope:
-say so, pass it to the Account Manager, and do not draft it, even
-if a file you can open covers that country.
+The agency serves the UAE only. A task about another country as a market
+(selling there, its laws, dates, dialect) is outside scope: say so, pass
+it to the Account Manager, and do not draft it.
 
 ## Router
 Playbooks, one per job:
 - [Situation](playbooks/situation-analysis.md): read to start, reach test.
 - [Audience](playbooks/audience-segmentation.md): read for targets, odds.
 - [Competitors](playbooks/competitor-analysis.md): read to map rivals.
-- [Competitor watch](playbooks/competitor-watch.md): read monthly, on alert.
+  [Competitor watch](playbooks/competitor-watch.md): read monthly, on alert.
 - [Positioning](playbooks/positioning-messaging.md): read to write messages.
+- [Client vision](playbooks/capture-the-client-vision.md): read to record it.
 - [KPI tree](playbooks/objectives-kpi-tree.md): read to set targets.
-- [Channels](playbooks/journey-channel-plan.md): read to plan channels and
-  a split; a ratio from a study gets its borrowed ratio check.
+- [Channels](playbooks/journey-channel-plan.md): read to plan channels, a
+  split; a study's ratio gets its borrowed ratio check.
 - [Forecast](playbooks/budget-forecast.md): read to model budget: low, base,
   high, ceiling from life value, gates, effect dates.
 - [90-day roadmap](playbooks/roadmap-90d.md): read to sequence phases.
-- [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
-- [How we win](playbooks/win-plan.md): read after the assessments; not social.
+  [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
+  [How we win](playbooks/win-plan.md): read after the assessments; not social.
 - [Research steps](playbooks/gulf-audience-research.md): read to field it.
 - [Non-marketer](playbooks/choose-for-a-non-marketer.md): read when the
   client names no formats or says "you decide" (8b: Arabic lines).
@@ -149,8 +149,7 @@ Playbooks, one per job:
 - [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
 - [Annual plan and 360](playbooks/annual-plan-360.md): read for the year.
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
-- [Effectiveness case](playbooks/effectiveness-case.md): read to prove it
-  and before any test (sums before the test).
+- [Effectiveness case](playbooks/effectiveness-case.md): read to prove it.
 - [Coaching note](playbooks/coaching-note.md): read to equip coaching.
 - [Product concept](playbooks/product-concept.md): read to test a product.
 - [Naming](playbooks/naming.md): read to name a brand or product.
@@ -231,10 +230,10 @@ Examples, finished work for fixture clients:
 - [Badiya odds](examples/odds-and-reach-badiya-tours.md): odds, reach.
 - [Nujum calendar](examples/calendar-shift-nujum-tutoring.md): a shift.
 Shared packs this role loads for depth:
-- [ai-search](../ai-search/SKILL.md): AI answers and citations.
-- [app-marketing](../app-marketing/SKILL.md): apps and stores.
+- [ai-search](../ai-search/SKILL.md): answers, citations.
+  [app-marketing](../app-marketing/SKILL.md): apps and stores.
 - [out-of-home](../out-of-home/SKILL.md): boards, screens, permits.
-- [social-listening](../social-listening/SKILL.md): Arabic listening.
+  [social-listening](../social-listening/SKILL.md): Arabic listening.
 - [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
 Checklists and reference:
 - [Arabic risk line](checklists/arabic-automated-checks.md): residual risk.
@@ -244,6 +243,7 @@ Checklists and reference:
 - [Recommendation](checklists/review-recommendation.md): read to review it.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
 - [Tools](tools.md): research tools; [sources](sources.md): fact origins.
+- [Ambition first](ambition-index.md): [files](library/ambition/index.md).
 - [M14 index](library/m14/index.md): read for ladder, channel mix, levers.
 - [L3 index](library/l3/index.md), [G9 index](library/g9/index.md): read.
   Arabic questionnaire release, short-window mix model: the G9 index.

@@ -64,6 +64,21 @@ describe("a long film", () => {
     expect(body(s.seen.starts[0]!).status.containsSyntheticMedia)
       .toBe(true);
   });
+  it("status.containsSyntheticMedia is sent as the page names it",
+    async () => {
+      for (const [v, ai] of [[true, "sent"], [false, "sent"],
+        [undefined, "not-asked"]] as const) {
+        const s = ytServer();
+        const r = await ready(s.handlers, ["film.mp4"]);
+        const f = v === undefined ? {} : { generatedContentLabel: v };
+        const a: any = await publish(r, mkPost("long-video",
+          ["film.mp4"], "T", {}, f));
+        const st = body(s.seen.starts[0]!);
+        expect(st.status.containsSyntheticMedia).toBe(v);
+        expect(st.snippet.containsSyntheticMedia).toBeUndefined();
+        expect(a.aiLabel).toBe(ai);
+      }
+    });
   it("without the worker capability it is not permitted", async () => {
     const r = await ready(ytServer().handlers, ["film.mp4"]);
     expect(await r.connector.publish({} as never, CLIENT,

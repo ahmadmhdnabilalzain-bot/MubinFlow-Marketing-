@@ -50,8 +50,8 @@ https://www.instagram.com/p/DXWnOHgDxPh/
 - Sound effects and mix: not visible
 - Edit pace: not visible
 - Ending and CTA: Slide 4 ends with the 'Digital Dunes' logo, 'Ready to Make
-  Mouths Water ?', and a 'Book Your Shoot' CTA with phone number '+971 56 111
-  6651'.
+  Mouths Water ?', and a 'Book Your Shoot' CTA with phone number '[phone]
+  '.
 - Aspect: 4:5
 - Language: Written English; spoken: not visible.
 - Cuts: about 4.

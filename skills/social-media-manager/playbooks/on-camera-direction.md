@@ -21,7 +21,7 @@ client's own lead or the creator).
   disclosure apply (see [permits](../checklists/creator-and-shoot-permits.md)).
 - A generated presenter: only if the app's tools allow it, labelled,
   never as a real doctor, patient or staff member (see
-  [AI-accelerated production](../frameworks/ai-production.md)).
+  [smart production](../frameworks/ai-production.md)).
 
 ## The founder on camera
 
@@ -32,7 +32,7 @@ client's own lead or the creator).
 - Capture first: a voice note answering the point in their own words,
   then edit it into three beats; do not hand over a written script
   [judgment]. Gulf founders often speak a Khaleeji mix with English
-  business words: keep it, caption in both languages, and have the
+  business words: keep it, caption in the order's languages, and have the
   Arabic checked for attested usage; never write formal Arabic for a
   founder to read [judgment]. Mixed-language lines are fine if that is
   how the audience talks.
@@ -98,7 +98,7 @@ cut before the Creative Director signs; no outcome promises.
 
 ## Platform and consent facts (read 2026-12-14)
 
-- A realistic AI face or voice of a person is labelled on YouTube and
+- A realistic generated face or voice of a person is labelled on YouTube and
   TikTok [S15006][S15007]; a regulated person (doctor, adviser) is
   never synthesised.
 - A creator on camera: the paid partnership label and the brand's

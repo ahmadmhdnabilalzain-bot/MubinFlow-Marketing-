@@ -10,6 +10,7 @@ import {
   MarketingClientId, MarketingPositiveMoney, MarketingSigner,
   marketingData,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** `open`: held, no creator yet. `accepted`: a creator holds it and
  * the payment is taken. `reopened`: the creator went quiet; open to the
@@ -20,8 +21,8 @@ export type MarketingUgcState = z.infer<typeof MarketingUgcState>;
 
 const Hold = z.strictObject({
   /** The provider's own reference for the hold. */
-  providerRef: text(1, 120),
-  idempotencyKey: text(8, 120),
+  providerRef: boundedText(1, 120, "id"),
+  idempotencyKey: boundedText(8, 120, "id"),
   heldAt: Timestamp,
   /** The last day the provider keeps the hold. */
   holdEnds: Timestamp,
@@ -38,13 +39,13 @@ export const MarketingUgcRequest = z.strictObject({
   state: MarketingUgcState,
   postedAt: Timestamp,
   /** Whole days from a posting to its deadline; kept for a reopening. */
-  deadlineDays: z.number().int().min(1).max(30),
+  deadlineDays: z.number().int().min(1),
   deadline: Timestamp,
   hold: Hold,
   creator: text(1, 80).optional(),
   acceptedAt: Timestamp.optional(),
   /** The creators who went quiet on this request. */
-  silent: z.array(text(1, 80)).max(50).default([]),
+  silent: z.array(text(1, 80)).default([]),
   /** Set when the deadline passed with the payment taken: the operator
    * finds a creator; the job stays open until delivered (LEDGER 4ea). */
   escalated: z.boolean().default(false),

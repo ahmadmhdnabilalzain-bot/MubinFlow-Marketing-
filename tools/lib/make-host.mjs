@@ -4,14 +4,22 @@
 // package runner that runs one agent step against both. Nothing here
 // judges: it runs the producing role's agent and reads what the host
 // kept. Run under tsx; the packages' TypeScript loads on first use.
+import { documentActions, judging } from './actions.mjs';
+import { guideless } from './guideless.mjs';
+import { creditsOfIntake } from './maker-credit.mjs';
+import { intakeFile } from './need-sources.mjs';
+import { inScope } from './scope-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import { randomUUID } from 'node:crypto';
+import { withKnowledge, withPassages } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
+import { runUnits } from './prompt-cache.mjs';
 import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
+import { lifecycleOf } from './gen-loop-lifecycle.mjs';
 import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
 
 register();
@@ -42,7 +50,7 @@ async function openJob(m, env, order, at) {
   const o = await m.marketingOpenJob(env, { client, kind: 'website',
     title: `${client} website`, ...(order.orderId
       ? { order: order.orderId } : {}),
-    by: { kind: 'person', id: 'lead' } });
+    by: { kind: 'system', id: 'order-open' } });
   if (!o.ok) throw new Error(o.message);
   return o.job.number;
 }
@@ -72,10 +80,36 @@ export async function openMakeHost(file, order) {
     site: sl.createSiteLook({ files: host.ports.files }) };
   const flagger = m.marketingFlagger({ ...ports,
     classifier: m.marketingScriptedClassifier(() => undefined) });
-  return { m, e, host, env, store: env.store, client, job,
-    clock, tools: m.marketingToolHost(ports, flagger, {}),
+  // the gates `make` applies after a run, by artifact: the agent's
+  // `artifact_check` runs them on a draft (am-40); a step registers its own.
+  // MAKE_TEST_UNCHECKED=1 (tests only) stands in a maker that never
+  // checks, to prove the host's own gates still judge what it files.
+  const gates = new Map();
+  const stepGates = (artifact, body) => gates.get(artifact)?.(body) ?? [];
+  return { m, e, host, env, store: env.store, client, job, gates,
+    clock, tools: m.marketingToolHost(ports, flagger, { stepGates,
+      checkFirst: checkFirstOf(process.env),
+      signedCredits: signedCreditsOf(order) }),
     close: () => host.close() };
 }
+
+/** A written (stand-in) brief is not a signed intake: it has no
+ * footer, so no sentence is set aside for it. */
+function signedCreditsOf(order) {
+  try {
+    return creditsOfIntake(intakeFile(order));
+  } catch (e) {
+    if (e instanceof SyntaxError) return [];
+    throw e;
+  }
+}
+
+/** Whether a for-review submit needs a clean `artifact_check` (am-40).
+ * Only a test run (node's own test runner sets NODE_TEST_CONTEXT) may
+ * turn it off with MAKE_TEST_UNCHECKED=1: a real run never does, even
+ * with the variable left in the shell. */
+export const checkFirstOf = (vars) => !(vars.MAKE_TEST_UNCHECKED === '1'
+  && vars.NODE_TEST_CONTEXT);
 
 /** The document of an artifact's version, with the store's version
  * of the record; undefined when none is kept. Without a version, the
@@ -90,7 +124,7 @@ export async function docOf(w, artifact, version) {
 
 /** The task of a step, made in the store (or taken again after a run
  * that did not finish) and set running. */
-async function taskOf(w, spec, step) {
+export async function taskOf(w, spec, step) {
   const { m, store, client } = w;
   const id = m.marketingTaskId(client, step);
   const task = { id, client, agent: spec.agent,
@@ -128,22 +162,33 @@ function sinkOf(dir, spec, events) {
  * the order, also for a job of our own (INT-). `deps.model`: a trial
  * runs every agent on one model (workers run Sonnet, LEDGER 4ge); only
  * Claude is ever named (LEDGER 4na). */
-function metered(inner, spec, deps) {
+function metered(inner, spec, deps, lc) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
+    service: spec.service,
     step: spec.name ?? spec.artifact, role: spec.agent,
-    root: deps.jobsRoot },
+    root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief',
+    actions: documentActions(spec.artifact,
+      { judge: judging({ stepKind: spec.kind, step: spec.name }) }) },
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      estimateUsd: estimateUsdOf(limits) }, async () => {
-      const end = await inner.run({ ...r, model });
-      return { costUsd: end.costMicros / 1e6, units: {},
+      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
+    async (k) => {
+      const end = await guideless(inner).run({ ...r, model,
+        system: withKnowledge(r.system, k),
+        first: withPassages(r.first, k) });
+      return { costUsd: end.costMicros == null ? null
+        : end.costMicros / 1e6, units: unitsOf(end),
+        followed: end.followed,
         requestId: randomUUID(), answer: end };
     });
     return got.answer;
   }) };
 }
+
+/** What a run's usage line records, with the cache figures. */
+const unitsOf = (end) => runUnits(end.usage);
 
 /** Runs one agent step: `spec` { agent, kind ('start'|'sign-off'|
  * 'submit'), artifact, version, name, todo, builtFrom, period, shared,
@@ -155,6 +200,15 @@ export async function runStep(w, spec, deps = {}) {
     pkg('runner/src/index.ts'));
   const step = { kind: spec.kind, artifact: spec.artifact,
     version: spec.version, by: spec.agent };
+  let lc;
+  try { lc = lifecycleOf(spec, deps, SERVICES); } catch (e) {
+    // a refused pool is a failed step with its reason (LEDGER 4tz)
+    return { ok: false, events: [], text: '', costUsd: 0,
+      why: `pool-refused: ${e.message}` };
+  }
+  if (lc.held) return { ok: false, held: true, events: [], text: '',
+    costUsd: 0, why: 'review held (4ua): the document waits for its '
+      + 'review, nothing is signed off' };
   const task = await taskOf(w, spec, step);
   const events = [];
   const sink = sinkOf(spec.runsDir, spec, events);
@@ -162,11 +216,13 @@ export async function runStep(w, spec, deps = {}) {
     ?? sdkSession(process.env.MARKETING_RUNNER_CLAUDE);
   // every paid call is metered under the order's job number (LEDGER
   // 4la), also a job of our own (INT-): a task names a store job only
-  const session = metered(inner, spec, deps);
+  const session = metered(inner, spec, deps, lc);
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
     ...(spec.shared ? { shared: spec.shared } : {}),
+    liftStep: { jobNumber: spec.jobNumber, runsDir: spec.runsDir },
+    ...(deps.loop ? { loop: deps.loop } : {}),
     ...(deps.jobsRoot ? { jobsRoot: deps.jobsRoot } : {}) });
   const tools = w.tools.forRun({ client: w.client, agent: spec.agent,
     task, step });
@@ -181,7 +237,9 @@ export async function runStep(w, spec, deps = {}) {
   const costUsd = run.actualCost / 1e6;
   // the model that answered: a trial's own, else the agent file's
   out.model = deps.model ?? run.model;
-  return run.state === 'done' ? { ...out, ok: true, run, costUsd }
+  const done = run.state === 'done';
+  out.loop = lc.write(spec.runsDir, { ...out, ok: done });
+  return done ? { ...out, ok: true, run, costUsd }
     : { ...out, ok: false, run, costUsd,
       why: `the run ${run.state}: ${run.errorData ?? 'no reason given'}` };
 }
@@ -208,7 +266,7 @@ export async function approveDoc(w, artifact, version, who,
 /** One entry in the job's history (the store's own log). */
 export function logEvent(w, by, kind, step, ref, what) {
   return w.m.marketingLogEvent(w.env, { client: w.client, job: w.job,
-    by, kind, step, ref, what: what.slice(0, 280) });
+    by, kind, step, ref, what });
 }
 
 /** A check of the word a client typed: the confirming word of the
@@ -234,10 +292,10 @@ async function seedAccount(m, store, order, at) {
   const studied = order.intake?.kind === 'chat';
   const put = (c, r) => store.create(client, c, r);
   await put('profile', { ...profile, names: order.names,
-    sector: String(order.sector ?? 'website client').slice(0, 120),
+    sector: String(order.sector ?? 'website client'),
     regulated: { ...profile.regulated, verdict: 'not-regulated',
       value: false }, cameBy: studied ? 'self-serve' : 'proposal',
-    languages: order.languages ?? ['en', 'ar'], links: [] });
+    languages: inScope(order.languages), links: [] });
   await put('switch', { ...f('switch'), pauses: [] });
   await put('settings', f('client-settings'));
   await put('content-choice', f('content-choice'));

@@ -2,10 +2,12 @@
 // buys beside it.
 import { getLocale, getTranslations } from "next-intl/server";
 import { decideDocument } from "../../app/client/actions";
-import { aed } from "../../lib/format";
+import { aed, DOT } from
+  "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import type { Tier } from "../../server/data/mine-types";
 import type { PricedTier } from "../../server/data/mine-money";
+import { paymentsOn } from "../../server/flags";
 import { PricedLines } from "./priced";
 import { Button } from "../ui/button";
 
@@ -31,21 +33,22 @@ export async function Tiers({ tiers, priced, d }: { tiers: Tier[];
       "rounded-2xl border border-line bg-card p-4"
     }>
       <h3 className="text-base font-semibold">{t(`name.${x.tier}`)}</h3>
-      <p className="mt-1 text-sm text-ink-2">{t("sums", {
+      {paymentsOn() ? <p className="mt-1 text-sm text-ink-2">{t("sums", {
         content: aed(locale, Number(x.contentForPeriod)),
-        boost: aed(locale, Number(x.boostingForPeriod)) })}</p>
+        boost: aed(locale, Number(x.boostingForPeriod)) })}</p> : null}
       <ul className="mt-3 list-disc ps-5 text-sm">
         {buysOf(x).map((b) => <li key={b.kind}>{t("buys", { n: b.perWeek,
           kind: k(b.kind as never) })}</li>)}
       </ul>
-      {priced.find((p) => p.tier === x.tier) ? <details className="mt-3"
+      {paymentsOn() && priced.find((p) => p.tier === x.tier) ? <details
+        className="mt-3"
         open data-testid={`lines-${x.tier}`}>
         <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">
           {t("lines")}</summary>
         <PricedLines s={priced.find((p) => p.tier === x.tier)!} />
       </details> : null}
       {x.leavesOut.length > 0 ? <p className="mt-2 text-xs text-ink-2">
-        {t("leaves")} <span dir="auto">{x.leavesOut.join(" · ")}</span>
+        {t("leaves")} <span dir="auto">{x.leavesOut.join(DOT)}</span>
       </p> : null}
       {form(x.tier, x.tier === "standard", t("choose",
         { name: t(`name.${x.tier}`) }))}

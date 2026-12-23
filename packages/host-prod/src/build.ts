@@ -9,23 +9,29 @@ import {
 import {
   connectPg, objectBlobs, openPgHost, type PgHost, type SqlRunner,
 } from "@payroll/marketing-host-pg";
+import { pgSessionStore } from "./sessions";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
-import { buildKit, writeKit } from "@payroll/marketing-brand-kit";
+import { buildKitFull, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
-import { chooseSession } from "@payroll/marketing-queue";
-import { sdkSession, type ModelSession } from "@payroll/marketing-runner";
+import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
+import { chooseSession, pgBatchKeep } from "@payroll/marketing-queue";
+import {
+  doorSession, sdkSession, type ModelSession,
+} from "@payroll/marketing-runner";
 import {
   kvBook, webhookNotifier, scriptedNotifier, type AlertBook, type Notifier,
 } from "@payroll/marketing-watch";
 import { buildConnectors, type Built } from "./connectors";
+import { wireGoogleAds } from "./google-ads-doors";
 import { profileCheck } from "./check";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
+import { searchPart } from "./search-part";
 import { healthPort } from "./health";
-import { pgKeyValue } from "./kv";
+import { pgKeyValue, pgRecords } from "./kv";
 import { operatorService, type OperatorService } from "./operator";
 import { ledgerService } from "./ledger";
 import { migrateAll } from "./migrate";
-import { partBook, type PartReport } from "./parts";
+import { partBook, type PartReport, type PartState } from "./parts";
 import {
   resyncPlatform, withCapabilities, type LimitOf,
 } from "./capabilities";
@@ -44,7 +50,9 @@ import { termsCell, type TermsCell } from "./terms";
 import { buildEngines, type Finishing, type FinishingDeps }
   from "./finishing";
 import { buildQueue, kindTable, type HostQueue } from "./queue";
+import { studyStep } from "./study-record";
 import { PAY, TOKEN, sealVault, type Vault } from "./vault";
+
 
 /** What a caller may hand in besides the configuration: tests give
  * scripted seams, the real host gives none. */
@@ -64,6 +72,8 @@ export type HostDeps = {
   Promise<{ ok: boolean }>;
   /** The agents' model session when no metered key is stored. */
   session?: ModelSession;
+  /** What the knowledge search has on this machine (search-part.ts). */
+  search?: import("./search-part").SearchState;
   /** Seams for the finishing engines (a Resolve session, a Python). */
   finishing?: FinishingDeps;
   /** The repository root that holds `agents/` and `skills/`. */
@@ -71,12 +81,18 @@ export type HostDeps = {
   /** The one clock of the host, in milliseconds (the machine's if
    * unset): every part takes its time from it and from nothing else. */
   now?: () => number;
+  /** The ports that read a client's Instagram page and make the
+   * report (the host's own reader behind `igStudyPorts`); without
+   * them the order's study step ends as "not connected". */
+  study?: import("./study-order").StudyPorts<any, any>;
 };
 
 export type ProdHost = Omit<PgHost, "close"> & {
   config: HostConfig; db: SqlRunner; pg: PgHost; ports: MarketingPorts;
   vault: Vault; built: Built; finishing: Finishing;
   operator: OperatorService;
+  /** Counts tries for the doors that have a limit (support). */
+  tries: ReturnType<typeof marketingPgTries>;
   /** The service terms in force (set by the operator). */
   terms: TermsCell;
   /** What site set-up is given: the deploy options, the purposes. */
@@ -86,9 +102,13 @@ export type ProdHost = Omit<PgHost, "close"> & {
   /** The sign-up service gives the applier of payment call-backs. */
   useCallback(fn: (body: string, signature: string) =>
     Promise<{ ok: boolean }>): void;
+  /** The order runner (LEDGER 4rp): takes a paid website order forward
+   * at once; the kind `website-order-start` calls it. */
+  useStartOrder(fn: (client: string, order: string) =>
+    Promise<{ ok: boolean; message?: string }>): void;
   /** Opens a client for the walk; sign-up's completion calls it. */
   openClient(client: string, by: unknown): ReturnType<typeof openClient>;
-  brandKit: { build: typeof buildKit;
+  brandKit: { build: typeof buildKitFull;
     write: typeof writeKit };
   vault2?: never; vendors: Vendors; queue: HostQueue;
   /** The model session the agents and the release gate read with. */
@@ -97,13 +117,15 @@ export type ProdHost = Omit<PgHost, "close"> & {
     ReturnType<typeof healthPort> };
   /** Every part, on, off or not connected, and why. */
   report(): PartReport;
+  /** Sets one part of the report after the host is built (what the
+   * runner's wiring finds out: a folder unset, mail with no provider). */
+  setPart(id: string, state: PartState, note: string): void;
   close(): Promise<void>;
 };
 
 const purposeOf = (c: HostConfig) => {
   const pay = new Set([c.vendors.stripe.keySecret,
-    c.vendors.stripe.webhookSecret, c.vendors.telr.storeSecret,
-    c.vendors.telr.authSecret, c.vendors.telr.webhookSecret]);
+    c.vendors.stripe.webhookSecret]);
   return (n: string) => pay.has(n) ? PAY : TOKEN;
 };
 
@@ -166,7 +188,7 @@ Promise<MarketingAnswer<{ host: ProdHost }, "unusable">> {
         : s3.keyIdSecret };
     } }) : undefined;
   const r = await openPgHost(db, { clock: time.port,
-    ...(blobs ? { blobs } : {}) });
+    sessions: pgSessionStore(db), ...(blobs ? { blobs } : {}) });
   if (!r.ok) return r;
   const limit = { fn: (async () => undefined) as LimitOf };
   const ctx = { ...d, time, limit };
@@ -217,8 +239,12 @@ async function parties(c: HostConfig, d: Ctx, db: SqlRunner,
 
 /** The agents' model: metered when its key is stored. */
 async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
-  parts: Parts) {
-  const m = await chooseSession(vendors.metered, d.session ?? sdkSession());
+  parts: Parts, db: SqlRunner) {
+  // a sent batch's id is kept in the database, over a restart
+  vendors.metered.batch = { ...vendors.metered.batch,
+    keep: pgBatchKeep(db) };
+  const m = await chooseSession(vendors.metered, d.session
+    ?? doorSession(sdkSession(), { estimateUsd: 0.12 }));
   if (m.mode === "metered") parts.on("vendor:model", m.why);
   else if (c.vendors.model.on) parts.notConnected("vendor:model", m.why);
   else parts.off("vendor:model", m.why);
@@ -247,11 +273,15 @@ Promise<ProdHost> {
     vendors);
   const { close: _c, ...rest } = pg;
   const host = { ...rest, ports, config, db, pg, vault, built, vendors,
+    tries: marketingPgTries(db),
     time: d.time,
-    ...inner, report: () => parts.report(d.time.iso()), close: async () => {
+    ...inner, report: () => parts.report(d.time.iso()),
+    setPart: (id: string, state: PartState, note: string) =>
+      parts.set(id, state, note), close: async () => {
       await pg.close(); if (!d.db) await db.close();
     } } as ProdHost;
   host.openClient = (client, by) => openClient(host, client, by);
+  wireGoogleAds(host);
   return host;
 }
 
@@ -261,7 +291,9 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   vendors: Vendors) {
   const cb: { fn?: (b: string, s: string) => Promise<{ ok: boolean }> } =
     { ...(d.callback ? { fn: d.callback } : {}) };
-  const model = await modelOf(config, d, vendors, parts);
+  const so: { fn?: (c: string, o: string) =>
+    Promise<{ ok: boolean; message?: string }> } = {};
+  const model = await modelOf(config, d, vendors, parts, db);
   const finishing = buildEngines(config, parts, d.finishing);
   parts.on("brand-kit", "built by code from a signed identity");
   const alerts = { book: kvBook(pgKeyValue(db, "alerts", d.time.iso)),
@@ -303,6 +335,11 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
+    ...(d.study ? { study: studyStep(pgRecords(db, d.time.iso), d.study,
+      d.time.iso) } : {}),
+    startOrder: (c, o) => so.fn ? so.fn(c, o) : Promise.resolve({
+      ok: true, message: "no order runner is joined: the next tick "
+        + "takes the order" }),
     callback: (b, s) => cb.fn ? cb.fn(b, s) : Promise.resolve({
       ok: false, message: "no sign-up service applies call-backs" }) });
   await queue.init();
@@ -311,10 +348,12 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");
   parts.on("health", "the queue's tables and the cost records");
+  searchPart(parts, d.search);
   return { finishing, operator, alerts, queue, terms, site,
     session: model.session,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },
-    brandKit: { build: buildKit, write: writeKit } };
+    useStartOrder: (fn: NonNullable<typeof so.fn>) => { so.fn = fn; },
+    brandKit: { build: buildKitFull, write: writeKit } };
 }
 
 export { DEFAULT_KINDS };

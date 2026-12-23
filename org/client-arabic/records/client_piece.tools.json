@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:piece",
+ "textHash": [
+  "501184cd1b7558105a6c29a7cb674d5b8838c10e7f4e100b2c58",
+  "d5069f52bd12"
+ ],
+ "lines": [
+  {
+   "id": "client.piece.preview",
+   "ar": [
+    "مادة جديدة جاهزة. سجّل الدخول لمعاينتها ثم اعتمدها ",
+    "أو أرسل ملاحظاتك. لك جولتا تعديل لكل مادة. إن لم ",
+    "نسمع منك خلال {hours} ساعة نعتمدها."
+   ],
+   "en": [
+    "A new piece is ready. Sign in to see it, then ",
+    "approve it or send your comments. You have two ",
+    "revision rounds on each piece. If we hear nothing ",
+    "in {hours} hours, we approve it."
+   ]
+  },
+  {
+   "id": "client.piece.reminder",
+   "ar": [
+    "تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو ",
+    "إرسال ملاحظاتك. بعد {hours} ساعة من الصمت نعتمدها."
+   ],
+   "en": [
+    "A reminder: a piece is waiting for you. Sign in to ",
+    "approve it or send your comments. After {hours} ",
+    "hours of silence we approve it."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

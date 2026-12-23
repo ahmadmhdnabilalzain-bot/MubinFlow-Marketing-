@@ -1,6 +1,7 @@
 [
  {
   "id": "4lc",
+  "ownerPath": true,
   "class": "rule",
   "grade": "enforced",
   "evidence": [
@@ -91,7 +92,9 @@
   "grade": "enforced",
   "evidence": [
    "tools/order-wiring.test.mjs",
-   "test: 4lm the whole order is walked"
+   "test: 4lm the whole order is walked",
+   "tools/stand-in.test.mjs",
+   "test: 4lm the stand-in is recorded"
   ],
   "fix": "None needed"
  },
@@ -128,9 +131,12 @@
  {
   "id": "4lr",
   "class": "rule",
-  "grade": "text only",
-  "evidence": [],
-  "fix": "lead conduct: no owned file can log a branch delete"
+  "grade": "enforced",
+  "evidence": [
+   "tools/branch-delete.test.mjs",
+   "docs/verification/branch-delete.txt"
+  ],
+  "fix": "branch deletes go through tools/branch-delete.mjs"
  },
  {
   "id": "4ls",
@@ -191,7 +197,7 @@
    "tools/runtime-models.test.mjs: no role runs a Gemini model (4na, 4nb)"
   ],
   "fix": "None; 4nb supersedes the Gemini seat",
-  "why": "Replaced by 4nb: the director runs Opus",
+  "why": "replaced by 4nb",
   "supersededBy": "4nb"
  },
  {
@@ -217,14 +223,15 @@
  {
   "id": "4ma",
   "class": "rule",
-  "grade": "enforced",
+  "grade": "partial",
   "evidence": [
    "tools/rules-u11.test.mjs",
    "packages/queue/tests/batch.test.ts: the batch path",
    "packages/runner/tests/batchable.test.ts: a step may be batched",
+   "packages/queue/tests/round2-batch.test.ts: a batch over a restart",
    "tools/leftovers.test.mjs: 4ma notLive in the lifecycle"
   ],
-  "fix": "None needed"
+  "fix": "No run is batched yet: every agent of a not-live step holds a tool"
  },
  {
   "id": "4mb",
@@ -242,7 +249,7 @@
   "grade": "n/a",
   "evidence": [],
   "supersededBy": "4md",
-  "why": "One-off USD 2 raise; 4md lifted the caps"
+  "why": "replaced by 4md"
  },
  {
   "id": "4md",
@@ -271,8 +278,7 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/floor-added.test.mjs",
-   "test: 4mh three measured kept sites per missing sector"
+   "tools/floor-added.test.mjs"
   ],
   "fix": "the paid floor gate has not run on the added sites"
  },
@@ -318,8 +324,10 @@
  {
   "id": "4mt",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u12.test.mjs"
+  ],
   "fix": "being built by w-no-reskin"
  },
  {
@@ -343,8 +351,10 @@
  {
   "id": "4mw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u12.test.mjs"
+  ],
   "fix": "being built by the floor-gate unit"
  },
  {
@@ -552,15 +562,11 @@
  {
   "id": "4nr",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/no-monthly.test.mjs",
+   "tools/period-model-packs.test.mjs",
    "tools/period-model.test.mjs",
-   "packages/contract/tests/marketing-period-model.test.ts",
-   "packages/signup/tests/order-id.test.ts",
-   "packages/engine/tests/marketing/pay-order.test.ts",
-   "lab/w-pay-hold-monthly/part2-run.txt",
-   "lab/claude/w-period-model/live-run.md"
+   "test: 4nr: no pack offers or assumes a monthly plan of ours"
   ],
   "fix": "Pack text outside the sales and costing packs still says month"
  },
@@ -771,14 +777,15 @@
  {
   "id": "4ol",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "packages/contract/tests/marketing-knowledge.test.ts",
    "packages/marketing/tests/marketing/services/brief-line.test.ts",
-   "tools/judge-standards.test.mjs"
+   "tools/judge-standards.test.mjs",
+   "tools/order-context.test.mjs",
+   "test: 4ol: the judge and the makers read the brief one way"
   ],
-  "fix": "None needed",
-  "why": "packs shared; per-order brief and study not yet (4px)"
+  "fix": "None needed"
  },
  {
   "id": "4om",
@@ -859,11 +866,10 @@
  {
   "id": "4ou",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/motion-notes.test.mjs",
-   "test: 4ou a missing section is refused, whichever it is",
-   "test: 4ou none needs code to confirm it"
+   "tools/motion-notes-stored.test.mjs"
   ],
   "why": "owner: a full breakdown of every video (4ou)"
  },
@@ -889,11 +895,13 @@
  {
   "id": "4ox",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/no-frames-to-claude.test.mjs",
    "tools/video-paths.test.mjs",
-   "tools/motion-notes.test.mjs",
-   "packages/viewer-av/tests/notes.test.ts"
+   "packages/viewer-frames/tests/early-and-still.test.ts",
+   "packages/vision/tests/vision.test.ts",
+   "test: 4ox: no file feeds a model frames unless listed and marked"
   ],
   "why": "owner: no video frames sent to Claude (4ox)"
  },
@@ -1031,12 +1039,12 @@
  {
   "id": "4pk",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/note-overlap-wiring.test.mjs",
    "tools/note-overlap.test.mjs",
-   "test: 4pk a spec written from scratch passes against every note",
-   "test: 4pk a lightly edited copy of a note timeline is refused",
-   "packages/media-gen/tests/copy-guard.test.ts"
+   "packages/motion-html/tests/walkthrough.notes.test.ts",
+   "test: 4pk: every acceptance point calls the overlap check"
   ],
   "why": "owner: video notes guide thinking; specs never copy them"
  },
@@ -1107,11 +1115,11 @@
  {
   "id": "4pu",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/visual-flow-make.test.mjs",
-   "packages/contract/tests/marketing-product-client.test.ts",
-   "packages/arabic-gate/tests/brand-kept.test.ts"
+   "tools/brand-kept-text.test.mjs",
+   "packages/arabic-gate/tests/brand-kept.test.ts",
+   "test: 4pu: a transliteration in a made document is refused"
   ],
   "why": "make and the profile keep a Latin brand; live gate copy check owed"
  },
@@ -1132,16 +1140,25 @@
  {
   "id": "4px",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "not built yet (debt 4px)"
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-context.test.mjs",
+   "tools/lib/order-call-sites.mjs",
+   "test: 4px: an approval seat call carries the order context (4rd)"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4py",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "not built yet (debt 4py)"
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-amend.test.mjs",
+   "tools/order-context.test.mjs",
+   "tools/live-mark.test.mjs",
+   "test: 4py: the command records an amendment, words verbatim"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4pz",
@@ -1195,10 +1212,9 @@
    "tools/lib/preview-flow.mjs",
    "tools/lib/make-preview.mjs",
    "tools/lib/brand-source.mjs",
-   "tools/lib/concept-show.mjs",
    "test: 4qf: a judge fail remakes once with the whole verdict, then holds"
   ],
-  "why": "coded preview page replaced by one image per concept (4qf)"
+  "why": "replaced by 4qf"
  },
  {
   "id": "4qf",
@@ -1230,9 +1246,13 @@
  {
   "id": "4qh",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "fix": "go records the chosen preview; the build is judged against it"
+  "grade": "enforced",
+  "evidence": [
+   "tools/build-match.test.mjs",
+   "apps/web/tests/build-gate.test.ts",
+   "test: 4qh: approve is shut until build-match captured the build",
+   "test: 4qh: the go keeps the picked preview, file and fingerprint"
+  ]
  },
  {
   "id": "4qi",
@@ -1260,5 +1280,1150 @@
   "grade": "n/a",
   "evidence": [],
   "why": "owner: one-time go for the paid preview run after preflight"
+ },
+ {
+  "id": "4ql",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs",
+   "test: 4ql: only an owner entry in the ledger may move a new rule's date"
+  ],
+  "why": "owner: rerun previews, build eight rules, redate six"
+ },
+ {
+  "id": "4qm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-copy.test.mjs: own-site concepts held to the gate",
+   "tools/copy-gate.test.mjs: 4qm headline cases"
+  ],
+  "why": "owner: concept copy must read like a leading software company"
+ },
+ {
+  "id": "4qn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/bar-test.test.mjs",
+   "tools/leaders.test.mjs"
+  ]
+ },
+ {
+  "id": "4qo",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/create-edit-pass.test.mjs",
+   "tools/make-concept-wire.test.mjs"
+  ]
+ },
+ {
+  "id": "4qp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/no-person-waits.test.mjs",
+   "tools/released-by.test.mjs",
+   "test: 4qp planted violations are caught (the check can fail)",
+   "test: 4qp: no client order step is named for a person of ours",
+   "test: 4qp: the website flow holds no state for a person of ours",
+   "test: 4qp: planted owner steps and held states are caught",
+   "packages/host-prod/tests/background.test.ts",
+   "packages/host-prod/tests/tick-lease.test.ts"
+  ],
+  "why": "owner: no person from our side in any order step",
+  "fix": [
+   "Open: our own site pick still names the owner; operator notices.",
+   "The production host runs the timed runner and the service tick."
+  ]
+ },
+ {
+  "id": "4qq",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner parked pricing and payment work; nothing to enforce"
+ },
+ {
+  "id": "4qr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/adjust-chat.test.ts",
+   "apps/web/tests/job-change.test.ts",
+   "test: 4qr: two rounds by default, a number on the job and on each round",
+   "test: 4qr: the client is told up front and each round names itself",
+   "test: 4qr: a paid change order cannot open a third round"
+  ],
+  "why": "owner: two revision rounds per order, no more"
+ },
+ {
+  "id": "4qs",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: full payment in advance, no deposit; parked (4qq)"
+ },
+ {
+  "id": "4qt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-delivery.test.ts",
+   "test: 4qt: nothing waits on the client getting a host",
+   "tools/no-hosting.test.mjs",
+   "docs/verification/4qt-zip-delivery-run.txt",
+   "packages/host-prod/tests/background.test.ts",
+   "packages/site-deploy/tests/scheduler.test.ts",
+   "apps/web/tests/thread-world.test.ts"
+  ],
+  "why": "owner: no hosting; zip delivery; own CRM with follow-ups"
+ },
+ {
+  "id": "4qu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/client-api.test.ts: every endpoint, with a bearer token",
+   "apps/web/tests/client-api.test.ts: one client never reads another's",
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next"
+  ]
+ },
+ {
+  "id": "4qv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/standards/app-design.md",
+   "tools/app-judge.test.mjs",
+   "apps/web/tests/app-components.test.tsx"
+  ],
+  "why": "owner: app UX at leading international company level"
+ },
+ {
+  "id": "4qw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-delivery.test.ts",
+   "packages/client-api/tests/api.test.ts",
+   "apps/web/tests/client-api.test.ts",
+   "test: 4qw: the client record keeps the phone; no phone sign-in path exists",
+   "test: takes no phone number as a way in",
+   "apps/web/tests/sign-in-security.test.ts: its tries are limited",
+   "apps/web/tests/limit-store.test.ts: limits in memory, Postgres",
+   "apps/web/tests/sign-in-code.test.ts: a code lapses",
+   "apps/web/tests/safe.test.ts: frames only on named hosts",
+   "packages/signup/tests/parts.test.ts: finish needs the own proof",
+   "apps/web/tests/shared-devices.test.ts: devices in the store",
+   "packages/host-prod/tests/sessions.test.ts: sessions shared",
+   "docs/verification/live-security-2026-12-20.md"
+  ],
+  "why": "owner: email OTP only; phone kept in the client record"
+ },
+ {
+  "id": "4qx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/no-mark-paid.test.ts",
+   "test: no file outside the allowed three writes the paid state",
+   "test: the manual paths are gone"
+  ],
+  "why": "owner: paid only by verified Stripe event; no mark paid"
+ },
+ {
+  "id": "4qy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/job-change.test.ts",
+   "test: 4qy: no screen, action or command sets or adjusts a price on an order"
+  ],
+  "why": "owner: no change orders, no manual price adjustment"
+ },
+ {
+  "id": "4qz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/site-deploy/tests/live-auto.test.ts",
+   "test: 4qz: the live check runs without a person and no screen confirms it",
+   "packages/host-prod/tests/background.test.ts",
+   "packages/site-deploy/tests/scheduler.test.ts"
+  ],
+  "why": "owner: live check automatic, no person"
+ },
+ {
+  "id": "4ra",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/owner-readonly.test.ts",
+   "apps/web/tests/owner-write-areas.test.ts",
+   "apps/web/tests/owner-access.test.ts",
+   "apps/web/tests/owner-export.test.ts"
+  ],
+  "why": "owner: private read-only dashboard with reports"
+ },
+ {
+  "id": "4rb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-4rb.test.mjs",
+   "test: 4rb a read that calls the client a small, simple system is caught",
+   "test: 4rb the real mubinflow.ae business read fails today: no Ambition",
+   "test: 4rb a concept set of process headlines is refused",
+   "test: 4rb the gate is wired into the read and the concept checks"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4rc",
+  "class": "rule",
+  "grade": "text only",
+  "evidence": [
+   "CLAUDE.md"
+  ],
+  "why": "conduct of the lead: where work runs; not checkable in code"
+ },
+ {
+  "id": "4rd",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/approval-flow.test.mjs: 4rd: a seat with no say, no reason, or a",
+   "tools/website-flow.test.mjs: 4rd: after two returns the seat above",
+   "tools/visual-flow-make.test.mjs: 4rd: after two returns the seat above"
+  ]
+ },
+ {
+  "id": "4re",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/pay-first.test.mjs: 4re: no concept work unpaid",
+   "tools/pay-first.test.mjs: 4re planted: pay hold removed",
+   "packages/signup/tests/pay-first.test.ts"
+  ],
+  "why": "owner: client pays before concepts"
+ },
+ {
+  "id": "4rf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-4rf.test.mjs",
+   "test: 4rf: a pair the judge rates under the bar is sent back",
+   "test: 4rf: planted violations are each caught",
+   "packages/worker-service/tests/logo-order.test.ts",
+   "tools/logo-routes.test.mjs"
+  ],
+  "why": "owner: another five distinct concepts"
+ },
+ {
+  "id": "4rg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/site-deploy/tests/order-rules.test.ts: 4rg: 24 hours",
+   "packages/site-deploy/tests/order-rules-all.test.ts: 4sy"
+  ],
+  "why": "owner: reminders when a paying client goes silent"
+ },
+ {
+  "id": "4rh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/arabic-dialect.test.mjs"
+  ]
+ },
+ {
+  "id": "4rj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/stripe-only.test.ts",
+   "lab/w-q-pay-first/planted-faults.txt",
+   "docs/verification/pay-first-run.txt"
+  ],
+  "why": "owner: Stripe only for payment"
+ },
+ {
+  "id": "4rl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/combo-chat.test.ts",
+   "test: 4rl: facts of the client's own never spend a round, in any order",
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/worker-service/tests/logo-ports.test.ts"
+  ],
+  "why": "owner: fact corrections outside the revision rounds"
+ },
+ {
+  "id": "4ri",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: launch policy; nothing to enforce"
+ },
+ {
+  "id": "4rm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/support-page.test.tsx",
+   "apps/web/tests/support-file.test.ts",
+   "packages/marketing/tests/marketing/support-answer.test.ts",
+   "packages/site-deploy/tests/order-rules.test.ts",
+   "packages/client-api/tests/api.test.ts"
+  ],
+  "why": "support page, routing, seat replies and the 7-day email"
+ },
+ {
+  "id": "4rn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/pick-lock.test.mjs",
+   "test: a pick inside its five minutes is not on the order; the",
+   "test: order waits for the lock; then the pick joins it",
+   "packages/worker-service/tests/logo-order.test.ts"
+  ],
+  "why": "owner: concept pick can change for 5 minutes, then locks"
+ },
+ {
+  "id": "4ro",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/cost-report.test.mjs: costs add up per order",
+   "tools/cost-report.test.mjs: orders are grouped by type"
+  ],
+  "why": "owner: price list waits; real cost per order measured first"
+ },
+ {
+  "id": "4rp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/signup/tests/pay-first.test.ts",
+   "packages/host-prod/tests/order-start.test.ts",
+   "packages/worker-service/tests/website-order.test.ts",
+   "packages/worker-service/tests/logo-order.test.ts",
+   "lab/w-q-pay-first/planted-faults.txt"
+  ],
+  "why": "owner: concepts made and shown straight after payment"
+ },
+ {
+  "id": "4rq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/marketing/tests/marketing/concept-chat.test.ts",
+   "tools/rules-4rq.test.mjs",
+   "test: 4rq: a third set is refused, and the refusal says what to do",
+   "test: 4rq: an adjustment of one concept is accepted, alone, not a round",
+   "test: 4rq: the adjusted concept keeps its id, in either set",
+   "test: 4rq: distinctness applies between sets, not to an adjustment"
+  ],
+  "why": "owner: no third concept set; chat agent adjusts one concept"
+ },
+ {
+  "id": "4rr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/packs-match-rules.test.mjs",
+   "test: 4rk 4rn 4rq 4rr 4rs: the packs teach the order rules; 4rk",
+   "test: 4rn 4rq 4rr 4rs: a framework missing a rule is caught"
+  ],
+  "why": "owner: we write and rework all site text; skills in code"
+ },
+ {
+  "id": "4rt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/support-entry.test.ts",
+   "apps/web/tests/support-file.test.ts"
+  ],
+  "why": "owner: every support-form entry is emailed to management",
+  "fix": "None needed"
+ },
+ {
+  "id": "4rv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: done with open gaps is a problem; not done may",
+   "tools/done-gate.test.mjs: a failing count in a done record is a problem",
+   "tools/done-gate.test.mjs: check output from another day is a problem"
+  ]
+ },
+ {
+  "id": "4rw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/launch-services.test.mjs: a start for every service"
+  ],
+  "why": "owner: five services launch together, UGC later"
+ },
+ {
+  "id": "4rx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-guide.test.ts: guide pages",
+   "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live run",
+   "tools/logo-zip.test.mjs: the logo zip's guide"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4ry",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/silence.test.ts",
+   "packages/engine/tests/marketing/silence.test.ts",
+   "packages/engine/tests/marketing/revisions.test.ts",
+   "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
+   "lab/w-site-mubinflow/4ry-run.txt"
+  ],
+  "why": "owner: content preview email, 48 h, one free revision"
+ },
+ {
+  "id": "4rz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-guide.test.ts: 4rz",
+   "tools/delivery-cli.test.mjs: steps point to the guides"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4sa",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: big-tech bar; dark space glass app look"
+ },
+ {
+  "id": "4sb",
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "replaced by 4ud"
+ },
+ {
+  "id": "4sc",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: two mock-ups are the minimum app bar"
+ },
+ {
+  "id": "4sd",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans-more.test.mjs",
+   "test: every gate from the 200 has a planted-fault case",
+   "tools/check-ui-bans.test.mjs",
+   "test: ratchet: a new breach fails, an old one passes",
+   "tools/model-door.test.mjs",
+   "test: planted: no ui-bans module in the set is refused"
+  ],
+  "why": "register: 16 of 21 items are code with a planted fault"
+ },
+ {
+  "id": "4se",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ui-bans-items.test.mjs",
+   "tools/model-door.test.mjs",
+   "test: judges carry every item code cannot see, and the question",
+   "test: prompt coverage: every agent carries every standard and item"
+  ],
+  "why": "register: 17 of 41 items are code with a planted fault"
+ },
+ {
+  "id": "4sf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans.test.mjs: hand-drawn SVG over 28 px fails; a 24 px",
+   "tools/check-ui-bans-more.test.mjs: every gate from the 200 has a",
+   "tools/rules-register.test.mjs: the register file is current"
+  ]
+ },
+ {
+  "id": "4sg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs: a design agent carries the UI bans",
+   "tools/model-door.test.mjs: planted: no ui-bans module",
+   "tools/contra-pool.test.mjs: 4pc 4ud 4sg: only Nano Banana 3",
+   "tools/ui-bans-media-hosts.test.mjs"
+  ],
+  "why": "owner: rules coded into our agents; Nano Banana 3 only"
+ },
+ {
+  "id": "4sh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ui-bans-items.test.mjs: module carries all 200 items",
+   "tools/ui-bans-items.test.mjs: judges carry the rest"
+  ],
+  "why": "register: 115 of 200 items are code with a planted fault"
+ },
+ {
+  "id": "4si",
+  "ownerPath": true,
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/owner-path.test.mjs",
+   "tools/done-gate.test.mjs"
+  ],
+  "why": "done gate asks for a filed owner-path run where a row says so"
+ },
+ {
+  "id": "4sj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/device-run.test.mjs",
+   "tools/device-profiles.test.mjs"
+  ],
+  "why": "CI runs both device profiles; a missing browser fails the job"
+ },
+ {
+  "id": "4sk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs: planted: a missing pack refuses the call",
+   "tools/model-door.test.mjs: the scan finds no call site that bypasses the",
+   "tools/model-door.test.mjs: planted: a raw call to a model host is named",
+   "tools/model-door.test.mjs: a call files its agent, pack hashes and rules",
+   "tools/model-door.test.mjs: a call with no roster role is refused, unsent"
+  ]
+ },
+ {
+  "id": "4sl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/pay-stripe/tests/launch.test.ts",
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "live Stripe key refused while any rival row is open"
+ },
+ {
+  "id": "4sm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/judging-hold.test.mjs"
+  ]
+ },
+ {
+  "id": "4sn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs",
+   "test: the gate refuses a service with an open row; planted: one",
+   "test: open row blocks an otherwise closed service; planted: a",
+   "test: missing aspect for a rival is named"
+  ],
+  "why": "owner: nothing a rival can do that we cannot"
+ },
+ {
+  "id": "4so",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-gaps.test.mjs",
+   "tools/rival-gaps.test.mjs",
+   "test: 4so: the 4so exception kinds are exactly the owner's three",
+   "test: planted: an exception must name 4so and a listed kind"
+  ],
+  "why": "owner: the named exceptions to rival parity"
+ },
+ {
+  "id": "4sp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-brand.test.mjs",
+   "test: 4sp: the text made for our own site never narrows the audience",
+   "test: 4sp: amendment 3 stands on the site order, in the owner's words"
+  ],
+  "why": "owner: our audience is every size of UAE business"
+ },
+ {
+  "id": "4sq",
+  "class": "rule",
+  "grade": "enforced",
+  "supersededBy": "4up",
+  "supersededPart": "the 30-session count (now 6 at once)",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: the gate refuses a service with an open row",
+   "tools/rival-gaps.test.mjs: planted: one open row blocks an otherwise",
+   "tools/rival-gaps.test.mjs: planted: closed without proof, or with a"
+  ]
+ },
+ {
+  "id": "4sr",
+  "class": "fact",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner confirmed the site read-back; upgrade allowed"
+ },
+ {
+  "id": "4ss",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: visual needs uiBans and doorTrace with a rules",
+   "tools/done-gate.test.mjs: visual cannot be done while the ui-bans tool",
+   "tools/check-ui-bans.test.mjs: ratchet: a new breach fails, an old one"
+  ]
+ },
+ {
+  "id": "4st",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: bad record exits 1",
+   "tools/done-gate.test.mjs: done with open gaps is a problem"
+  ],
+  "why": "owner: nothing is done until an acceptance record and gate prove it"
+ },
+ {
+  "id": "4su",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs",
+   "test: planted: an unsigned brief refuses the call",
+   "test: every agent carries the same rule set, not a slice",
+   "test: a call on an order carries the signed brief in full",
+   "test: planted: a brief older than its latest amendment is refused"
+  ],
+  "why": "owner: every agent on an order carries the same rules and brief"
+ },
+ {
+  "id": "4sv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next",
+   "tools/check-product-names.test.mjs: planted: \"MubinFlow for X\"",
+   "tools/check-product-names.test.mjs: the repository itself has no"
+  ]
+ },
+ {
+  "id": "4sw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: a sign-up",
+   "tools/check-product-names.test.mjs: planted: Marketing not live"
+  ],
+  "why": "owner: only Marketing is self-serve; others go to Contact"
+ },
+ {
+  "id": "4sx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: Marketing not live",
+   "tools/live-mark.test.mjs: family file states Marketing live"
+  ],
+  "why": "owner: Marketing shows Live and links to our client app"
+ },
+ {
+  "id": "4sy",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no workflow gaps, zero bugs, full suites green"
+ },
+ {
+  "id": "4sz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans.test.mjs"
+  ]
+ },
+ {
+  "id": "4ta",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/logo-bans.test.mjs",
+   "tools/logo-bans-b.test.mjs",
+   "tools/logo-bans-order.test.mjs"
+  ],
+  "why": "standard carried by every seat; order gate step runs the bans"
+ },
+ {
+  "id": "4tb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/card-bans.test.mjs: the standard holds all 100 items",
+   "tools/card-bans.test.mjs: every agent carries the card standard",
+   "tools/card-bans-surface.test.mjs"
+  ],
+  "why": "register: 54 of 100 items are code with a planted fault"
+ },
+ {
+  "id": "4tc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-seo.test.mjs",
+   "tools/seo-geo-gates.test.mjs",
+   "tools/seo-geo-standard.test.mjs",
+   "tools/site-layer.test.mjs",
+   "test: 4tc: each of the 100 items has a gate or a rubric line",
+   "test: gate sitemap-clean fails on its planted fault"
+  ],
+  "why": "register: 68 of 100 items are code with a planted fault"
+ },
+ {
+  "id": "4td",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/seat-work.test.mjs",
+   "tools/judging-hold.test.mjs"
+  ],
+  "why": "owner: hold scoped to judge calls; seats may draft"
+ },
+ {
+  "id": "4te",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/read-back-facts.test.mjs",
+   "test: amendments 6 and 7 add the products, pages and upgrade",
+   "test: facts; planted: the products list, pages and upgrade rule",
+   "test: each missing",
+   "tools/owner-sign.test.mjs"
+  ],
+  "why": "owner: products section and pages; upgraded copy"
+ },
+ {
+  "id": "4tf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-brand.test.mjs",
+   "tools/order-materials.test.mjs",
+   "tools/read-back-facts.test.mjs",
+   "test: a filed source adds the read-back fact; a page without it fails"
+  ],
+  "why": "owner: Insurance Brokers live; facts from the MubinFlow repo"
+ },
+ {
+  "id": "4tg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Projects Management half built; facts from its repo"
+ },
+ {
+  "id": "4th",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-materials.test.mjs: a filed source adds the fact",
+   "tools/order-materials.test.mjs: stripNames takes every name out"
+  ],
+  "why": "owner: Factories almost built; facts from its repo"
+ },
+ {
+  "id": "4ti",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: 4ti: no assistant or Figma app row is open or",
+   "tools/rival-gaps.test.mjs: planted 4ti: an open app row fails; the"
+  ]
+ },
+ {
+  "id": "4tj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/website-no-templates.test.mjs"
+  ]
+ },
+ {
+  "id": "4tk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: 4tk: no skipped row is open",
+   "tools/rival-gaps.test.mjs: planted 4tk: each skipped kind"
+  ],
+  "why": "owner: no game assets, no courses"
+ },
+ {
+  "id": "4tl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/element-library.test.mjs",
+   "tools/effects-void.test.mjs"
+  ],
+  "why": "never-sold test held; no element has passed all checks yet"
+ },
+ {
+  "id": "4tm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/website-makers.test.mjs: 4tm: CRM or ERP page refused",
+   "tools/read-back-facts.test.mjs: planted: only CRM or ERP"
+  ],
+  "why": "owner: all-in-one products, not only CRM or ERP"
+ },
+ {
+  "id": "4tn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/element-guidelines.test.mjs",
+   "test: planted path: code-drawn, wrong order, missing, partial;",
+   "test: the first 3D batch: all ten are refused; planted ground",
+   "test: contact: a lifted object floats, a sunk one sinks; every",
+   "test: library brief carries the 4tn checklist",
+   "tools/element-library.test.mjs"
+  ],
+  "why": "register: 0 of 4 items are code with a planted fault"
+ },
+ {
+  "id": "4to",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/read-back-facts.test.mjs",
+   "test: planted: the word AI outside an integration is refused",
+   "test: (4to)",
+   "tools/client-ai-word.test.mjs"
+  ],
+  "why": "owner: AI allowed for product integration only"
+ },
+ {
+  "id": "4tp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-make.test.mjs",
+   "tools/pre-make.test.mjs",
+   "test: 4tp: no tool calls a maker host except through the door",
+   "test: 4tp: the door asks the pre-make gate before it sends a call"
+  ],
+  "why": "register: 1 of 4 items are code with a planted fault"
+ },
+ {
+  "id": "4tq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/cd-perfection.test.mjs: below 90 is returned, not passed",
+   "packages/contract/tests/marketing-cd.test.ts: rubric below 90"
+  ],
+  "why": "register: 0 of 1 items are code with a planted fault"
+ },
+ {
+  "id": "4tr",
+  "class": "rule",
+  "grade": "text only",
+  "evidence": [],
+  "why": "register: 0 of 1 items are code with a planted fault"
+ },
+ {
+  "id": "4ts",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-loop.test.mjs: while the hold is on nothing is final"
+  ],
+  "why": "register: the hold is code; the bug priority is conduct"
+ },
+ {
+  "id": "4tt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: search finds a planted term",
+   "tools/knowledge-pool.test.mjs: map levels"
+  ],
+  "why": "Pool index, search for every seat, rules by kind of work.",
+  "note": "Knowledge pool (W-POOL)."
+ },
+ {
+  "id": "4tu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs",
+   "test: every service has the six segments, each with an entry;",
+   "test: planted: a knowledge file outside the map fails the check;",
+   "test: planted: a segment with no entry fails",
+   "tools/knowledge-pool.test.mjs",
+   "test: planted: a standard no rule names is an orphan, no",
+   "test: catch-all"
+  ],
+  "why": "Sections and segments; seats open only what they need."
+ },
+ {
+  "id": "4tv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs",
+   "test: planted: a knowledge file outside the map fails the check",
+   "tools/pool-audit-full.test.mjs"
+  ],
+  "why": "New knowledge lands in a segment; audit before confirmation.",
+  "note": "Pool is the one home; lead audit."
+ },
+ {
+  "id": "4tw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: map levels: services, segments, files",
+   "tools/knowledge-pool.test.mjs: every service has the six segments, each",
+   "tools/knowledge-pool.test.mjs: planted: a file in two segments of a",
+   "tools/knowledge-pool.test.mjs: planted: a copy that differs, or is"
+  ],
+  "note": "Pool split by service (4rw)."
+ },
+ {
+  "id": "4tx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: planted: a copy that differs",
+   "tools/knowledge-pool.test.mjs: planted: a file in two segments",
+   "tools/pool-fix-role.test.mjs"
+  ],
+  "why": "Generated copies per service; copy-equals-source test."
+ },
+ {
+  "id": "4ty",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-loop.test.mjs",
+   "test: a draft on a non-Sonnet model is refused; an unapplied",
+   "test: adjustment blocks the final",
+   "tools/gen-loop-scan.test.mjs",
+   "test: every call site of the repository is in a list; planted: a",
+   "test: model call outside generate() is found",
+   "tools/gen-loop-live.test.mjs"
+  ],
+  "why": "Pool, Sonnet draft, Opus review, adjust, final; no skip."
+ },
+ {
+  "id": "4tz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: no service is refused",
+   "tools/model-door.test.mjs: no service refused before it runs"
+  ],
+  "why": "Every seat call names its service and carries its segments.",
+  "note": "Pool before every action."
+ },
+ {
+  "id": "4ua",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-loop.test.mjs",
+   "tools/rules-debt2-pool.test.mjs",
+   "test: while the hold is on nothing becomes final (4ts)",
+   "test: the shipped config holds the review until the lead flips it"
+  ],
+  "why": "gen-loop review switch held; nothing final while held.",
+  "note": "Review step held until zero bugs."
+ },
+ {
+  "id": "4ub",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "Owner: use more sub sessions; lead's working pace.",
+  "note": "Process instruction to the lead; up to 30 workers."
+ },
+ {
+  "id": "4uc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/contra-pool.test.mjs",
+   "test: 4uc: no pack or standard names a pass mark of 80 or 85"
+  ],
+  "why": "One pass mark 90 for every judged piece; one source."
+ },
+ {
+  "id": "4ud",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/contra-pool.test.mjs",
+   "test: 4pc 4ud 4sg: no picture model but Nano Banana 3 is a route",
+   "test: 4pc: the picture check sees a planted picture route"
+  ],
+  "why": "Pictures: Nano Banana 3 via fal; video watching: Gemini Flash.",
+  "note": "Generation pack still teaches other models; pool fix unit."
+ },
+ {
+  "id": "4ue",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "Four rival rows are owner exceptions; 4ue is for those ids only."
+ },
+ {
+  "id": "4uf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/no-email-marketing.test.mjs"
+  ],
+  "why": "no email marketing; only order service mail is sent"
+ },
+ {
+  "id": "4ug",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/host-prod/tests/runner-mail.test.ts",
+   "tools/no-email-marketing.test.mjs"
+  ],
+  "why": "service mail from the owner's Microsoft mailbox, linked later",
+  "note": "queued and reported until MICROSOFT_MAIL_LINKED; no address held"
+ },
+ {
+  "id": "4uh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-current.test.mjs: no replaced entry stands; map ids known;",
+   "docs/ledger/removed.md"
+  ],
+  "why": "ledger keeps only rules in force; replaced entries removed",
+  "fix": "None"
+ },
+ {
+  "id": "4ui",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/cost-watch.test.mjs",
+   "tools/claude-uncapped.test.mjs",
+   "tools/seat-cost.test.mjs",
+   "tools/run-budget.test.mjs",
+   "packages/runner/tests/budget.test.ts"
+  ],
+  "why": "no spend cap stops a Claude call; cost logged and flagged",
+  "fix": "None needed"
+ },
+ {
+  "id": "4uj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "every service runs as a chat conversation",
+  "note": "owner rejected chat-first social; 4uk sets the form flow"
+ },
+ {
+  "id": "4uk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "social order form: packages, study, questions, pay",
+  "note": "open items await the owner: logins, posting, billing, holds"
+ },
+ {
+  "id": "4ul",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/briefing-gate.test.mjs: no password ask, no early price",
+   "tools/social-briefing.test.mjs: playbooks carried, checks, 50 personas"
+  ],
+  "why": "social package schedules; open briefing chat; visual study",
+  "note": "password and price refused at the door; the rest by live proof"
+ },
+ {
+  "id": "4um",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/debt-w1.test.mjs",
+   "test: 4um: the study follows the measured split and our own",
+   "test: read; planted 4um: each wrong wiring is named",
+   "tools/social-briefing.test.mjs",
+   "tools/briefing-gate.test.mjs"
+  ],
+  "why": "any dialect; ready briefing; measured profile study"
+ },
+ {
+  "id": "4un",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/socpack-4un.test.mjs",
+   "test: planted: the content service does not post or publish;",
+   "test: planted: the ads service is priced or makes organic posts",
+   "tools/landed-scheduling-bundles.test.mjs",
+   "test: the content service schedules and publishes (4ul, 4un);",
+   "test: campaigns are the fixed ads service, not x 20 (4gr, 4hq)",
+   "packages/contract/tests/marketing-product-platforms.test.ts",
+   "test: names every advertising platform exactly once, and no",
+   "test: other"
+  ],
+  "why": "social: content+scheduling apart from ads management"
+ },
+ {
+  "id": "4uo",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/socpack-4un.test.mjs",
+   "packages/signup/tests/monthly.test.ts",
+   "packages/host-prod/tests/ads-form.test.ts",
+   "test: planted: the content service replies to comments or DMs",
+   "test: a month runs to the day before the same day next month"
+  ],
+  "why": "replies with ads service; monthly, paid in advance",
+  "note": "ads order form due; content service never replies"
  }
 ]

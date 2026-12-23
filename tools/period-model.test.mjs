@@ -35,16 +35,44 @@ export const KEY = /\bmonth\s*:|\.month\b/;
 
 // Reviewed lines that are about a calendar month, not our plan.
 export const CALENDAR = {
+  'packages/road/src/scripts.ts':
+    'the sample calendar\'s slot ids and dates move to the month the '
+    + 'period starts in (a test package; no plan or price is keyed)',
   'packages/contract/src/marketing-art-content-calendar.ts':
     'the content calendar document names the calendar month it spans',
   'packages/engine/src/marketing/plan-triggers.ts':
     'a calendar slot id names the month it falls in; read against the '
     + 'period it may touch',
+  'packages/engine/src/marketing/pacing-watch.ts':
+    'channel figures are filed by the calendar month they were read in '
+    + '(a reporting key, not a plan or a price)',
+  'packages/worker-service/src/ads-report.ts':
+    'the ads report is of a calendar month; its channel figures are '
+    + 'filed under that month (a reporting key, not a plan)',
+  'packages/worker-service/src/result-lessons-job.ts':
+    'the lessons a calendar month of results teaches (a reading key, '
+    + 'not a plan or a price)',
+  'packages/worker-service/src/schedule-campaign.ts':
+    'the month of the campaign start names the results the lessons '
+    + 'note reads (a reading key, not a plan)',
+  'packages/worker-service/src/search-jobs.ts':
+    'search channel figures are filed under the calendar month they '
+    + 'were read in (a reporting key, not a plan)',
 };
 // A banned name that is about the client's own figure, not our plan.
 export const CLIENT_FIGURE = {
   'packages/contract/src/marketing-art-budget-allocation.ts':
     'the client\'s own goal in conversions a month: a client metric',
+};
+// Owner rule 4uo (later than 4nr): both social services bill monthly,
+// paid in advance. These exact files carry that reviewed month key.
+export const MONTHLY_SOCIAL = {
+  'packages/signup/src/period.ts':
+    '4uo: PeriodChoice month for the monthly social services',
+  'packages/signup/src/flow.ts':
+    '4uo: passes the month choice through for social billing',
+  'apps/web/src/app/start/social/page.tsx':
+    '4uo: the social page says a month, paid in advance',
 };
 // Only the sale side is held to the `month:` key rule.
 export const SALE = ['packages/signup/src', 'packages/piece-post/src',
@@ -83,7 +111,8 @@ export function faults(file, text) {
     if (SLICE.test(line) && !/gulf-calendar|publishing/.test(file)) {
       out.push(['slice', i + 1, line]);
     }
-    if (sale && KEY.test(line) && !/month:\s*Mon/.test(line)) {
+    if (sale && !(file in MONTHLY_SOCIAL) && KEY.test(line)
+      && !/month:\s*Mon/.test(line)) {
       out.push(['key', i + 1, line]);
     }
   });
@@ -119,12 +148,26 @@ test('4nr: the scan catches a planted fault of each kind', () => {
     ['slice', 'packages/marketing/src/marketing/services/x.ts',
       'const period = day.date.slice(0, 7);'],
     ['slice', sale, 'const month = () => d.now().toISOString().slice(0,7);'],
-    ['key', sale, 'const order = { ...draft, id, client, month: month() };'],
+    ['key', 'packages/signup/src/order.ts',
+      'const order = { ...draft, id, client, month: month() };'],
     ['key', 'apps/web/src/app/x/page.tsx', 'return <p>{order.month}</p>;'],
   ];
   for (const [rule, file, line] of cases) {
     assert.ok(faults(file, line).some((f) => f[0] === rule),
       `${rule} not caught: ${line}`);
+  }
+});
+
+test('4nr/4uo: a month key passes only in the listed social files', () => {
+  const line = 'return { start, month: true };';
+  for (const f of Object.keys(MONTHLY_SOCIAL)) {
+    assert.deepEqual(faults(f, line), [], `${f} is listed`);
+  }
+  for (const f of ['packages/signup/src/order.ts',
+    'packages/signup/src/period-other.ts',
+    'apps/web/src/app/start/web/page.tsx']) {
+    assert.ok(faults(f, line).some((x) => x[0] === 'key'),
+      `${f} must still fail`);
   }
 });
 

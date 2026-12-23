@@ -18,7 +18,7 @@ one, its balance.
 ## How the record is made
 
 Every paid call of the agency (Gemini and Nano Banana through the two
-relays, ElevenLabs, fal, Higgsfield, Runpod) goes through the metered
+relays, ElevenLabs, fal, Runpod) goes through the metered
 gateway `tools/lib/usage.mjs`. Nobody logs spend by hand. The gateway:
 
 - refuses a paid call with no job number or no step;

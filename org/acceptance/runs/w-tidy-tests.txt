@@ -1,0 +1,10 @@
+filed: 2026-12-20
+cmd: node --test tools/ledger-map.test.mjs tools/rules-4up.test.mjs tools/rules-u01.test.mjs tools/rules-u08.test.mjs
+exit: 0
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

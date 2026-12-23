@@ -8,9 +8,13 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
+import { MARKETING_LOOP_GUARD } from "./loop-guards";
 import { marketingKeyedId } from "./common";
 import { marketingPieceIdFor, marketingSlotKindIn } from "./piece-id";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
+import {
+  marketingRenderMeter, marketingRenderSizing, type MarketingRenderSizing,
+} from "./toolhost-render-size";
 
 type Mode = MarketingRenderMode;
 // The kind of a piece is read from its slot in the released calendar,
@@ -36,29 +40,31 @@ const isMode = (stepId: string, mode: Mode) =>
 export type MarketingRenderLeft = Record<Mode, number>;
 
 function bound(env: MarketingToolEnv): MarketingRenderLeft {
-  return { ...MARKETING_RENDER_LIMITS.perTask, ...env.opts.renders };
+  return { ...MARKETING_LOOP_GUARD.renders, ...env.opts.renders };
 }
 
-// A model is its own kind, and its file is a GLB.
-const FORMAT = { stills: "png", draft: "mp4", final: "mp4",
-  model: "glb" } as const;
+/** The same over every task of one piece. */
+function pieceBound(env: MarketingToolEnv): MarketingRenderLeft {
+  return { ...MARKETING_LOOP_GUARD.pieceRenders, ...env.opts.pieceRenders };
+}
+
+// A model is its own kind.
 const KIND_OF = { stills: "image", draft: "video", final: "video",
   model: "model" } as const;
 
-/** The job as first written: queued, before the service is asked. */
+/** The job as the meter starts it: queued, before the service is
+ * asked. It is made at the right size of its destinations (4i). */
 function queued(env: MarketingToolEnv, i: MarketingMediaRenderInput,
-  n: number, source: string, at: string, piece: string) {
+  n: number, source: string, at: string, sized: MarketingRenderSizing) {
   const { run } = env;
-  const profile = { format: FORMAT[i.mode] };
   const stepId = marketingRenderStep(i.mode, n);
   return { id: marketingKeyedId("render", run.client, i.piece, stepId),
-  client: run.client, piece,
-  step: "render" as const, stepId,
-  component: i.route, kind: KIND_OF[i.mode], provider: "studio",
-  model: `studio-${i.route}`,
-  requestSheet: source, asked: profile, rightSize: profile, attempt: 1,
-  task: run.task.id, estimate: 0, state: "queued" as const,
-  createdAt: at };
+    step: "render" as const, stepId,
+    component: i.route, kind: KIND_OF[i.mode], provider: "studio",
+    model: `studio-${i.route}`, requestSheet: source,
+    asked: sized.profile, rightSize: sized.profile,
+    ...(sized.sizing ? { sizing: sized.sizing } : {}),
+    task: run.task.id, estimate: 0, createdAt: at };
 }
 
 const PENDING = (client: string) => `${client}/request-sheet/pending.json`;
@@ -115,7 +121,7 @@ async function countsOf(tx: MarketingStoreOps, env: MarketingToolEnv,
 function refusedFor(env: MarketingToolEnv, mode: Mode, c: Counts):
   string | null {
   const limit = bound(env)[mode];
-  const piece = MARKETING_RENDER_LIMITS.perPiece[mode];
+  const piece = pieceBound(env)[mode];
   const failed = env.opts.failedRenders
     ?? MARKETING_RENDER_LIMITS.failedPerTask;
   const why = c.failed >= failed ? `${c.failed} renders of this task `
@@ -133,11 +139,13 @@ function refusedFor(env: MarketingToolEnv, mode: Mode, c: Counts):
 export async function marketingRenderReserve(env: MarketingToolEnv,
   i: MarketingMediaRenderInput, at: string):
   Promise<{ ok: true; job: { id: string; n: number };
+    size?: MarketingRenderSizing["profile"];
     left: MarketingRenderLeft } | ReturnType<typeof marketingToolNo>> {
   const { run, ports } = env;
   await marketingRenderSweep(env, i.piece);
   const id = await pieceIdOf(env, ports.store, i.piece);
   let out: { job: { id: string; n: number };
+    size?: MarketingRenderSizing["profile"];
     left: MarketingRenderLeft } | null = null;
   const r = await ports.store.transaction(run.client, async (tx) => {
     const c = await countsOf(tx, env, id, i.mode);
@@ -149,20 +157,33 @@ export async function marketingRenderReserve(env: MarketingToolEnv,
         + "deliverable or escalate with reason other; do not ask again.");
     }
     const n = c.counts.next;
-    const job = queued(env, i, n, PENDING(run.client), at, id);
+    const sized = await marketingRenderSizing(tx, run.client, i);
+    const job = queued(env, i, n, PENDING(run.client), at, sized);
     const p = await declare(env, tx, id, job.stepId, i.piece);
     if (!p.ok) return p;
-    const w = await tx.create(run.client, "media-job", job);
-    if (!w.ok) return w;
-    out = { job: { id: job.id, n }, left: await left(tx, env, id) };
+    // the meter counts the attempt and checks the size in this same
+    // transaction (4k, 4i): two calls at once still cannot both pass
+    const w = await marketingRenderMeter(env).startAttemptIn(tx,
+      { client: run.client, piece: id, step: job.stepId,
+        job: { ...job, id: job.id, step: "render" } } as never);
+    if (!w.ok) return marketingRefuse(w.code as never, w.message);
+    out = { job: { id: job.id, n }, size: sized.profile,
+      left: await left(tx, env, id) };
     return marketingOk();
   });
   if (r.ok && out) return marketingOk(out as NonNullable<typeof out>);
   if (r.ok) return marketingToolNo("store-failed", "no job was made");
-  return r.code === "over-quota" ? marketingToolNo("over-quota", r.message)
-    : r.code === "not-ready" ? marketingToolNo("not-ready", r.message)
-      : marketingToolNo("store-failed", r.message);
+  const reason = REASON[r.code as string];
+  return reason ? marketingToolNo(reason, r.message)
+    : marketingToolNo("store-failed", r.message);
 }
+
+/** How the meter's and the ledger's refusals read as a tool's. */
+const REASON: Record<string, "over-quota" | "not-ready" | "over-size"> = {
+  "over-quota": "over-quota", "not-ready": "not-ready",
+  "third-attempt": "over-quota", "unpaid-calls": "over-quota",
+  "past-ceiling": "over-quota", "too-large": "over-size",
+  "job-in-flight": "not-ready" };
 
 async function text(tx: MarketingStoreOps, env: MarketingToolEnv,
   id: string): Promise<string> {
@@ -182,7 +203,7 @@ async function left(tx: MarketingStoreOps, env: MarketingToolEnv,
   const n = (m: Mode) => Math.max(0, Math.min(b[m]
     - rows.filter((j) => isMode(j.stepId, m)
       && j.task === env.run.task.id).length,
-  MARKETING_RENDER_LIMITS.perPiece[m]
+  pieceBound(env)[m]
     - rows.filter((j) => isMode(j.stepId, m)).length));
   return { stills: n("stills"), draft: n("draft"), final: n("final"),
     model: n("model") };

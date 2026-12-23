@@ -40,7 +40,9 @@ export function MarketingDropdownMenu(p: MarketingDropdownProps) {
     links()[(to + links().length) % links().length]?.focus();
   };
   return (
-    <div ref={box} className="mf-dropdown" onKeyDown={key}>
+    <div ref={box} className="mf-dropdown" onKeyDown={key}
+      onBlur={(e) => { if (e.relatedTarget
+        && !box.current?.contains(e.relatedTarget)) setOpen(false); }}>
       <button ref={btn} type="button" className="mf-btn mf-dd-btn"
         aria-expanded={open} aria-controls={lid}
         onClick={() => setOpen(!open)}>
@@ -100,6 +102,7 @@ export type MarketingCommandProps = { label: string; placeholder: string;
  *  and Up move from the field through the links. */
 export function MarketingCommandPalette(p: MarketingCommandProps) {
   const id = useId();
+  const { t } = useMarketing();
   const [q, setQ] = useState("");
   const box = useRef<HTMLDivElement>(null);
   const shown = p.groups.map((g) => ({ ...g, items: g.items.filter((i) =>
@@ -126,7 +129,7 @@ export function MarketingCommandPalette(p: MarketingCommandProps) {
           onChange={(e) => setQ(e.target.value)} />
       </div>
       <p role="status" className="mf-sr">{count === 0 ? p.empty
-        : `${count}`}</p>
+        : t.results(count)}</p>
       {count === 0 ? <p className="mf-muted mf-cmd-empty">{p.empty}</p>
         : shown.map((g) => (
           <div key={g.heading} className="mf-cmd-group">

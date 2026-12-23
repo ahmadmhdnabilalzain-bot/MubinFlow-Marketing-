@@ -4,6 +4,10 @@ export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { PackAccess } from "./packs";
 export { sdkSession } from "./sdk-session";
+export {
+  doorSession, knowledgeSystem, knowledgeMessage,
+  type DoorSessionSpec,
+} from "./door-session";
 export type * from "./types";
 export {
   modelSorter, readKinds, sdkAsk, sorterPrompt, type AskModel,
@@ -28,9 +32,19 @@ export {
 export {
   marketingFloorSeats, type MarketingFloorSeatsConfig,
 } from "./floor-seats";
+export {
+  chatSession, loopSession, type ChatSessionOptions, type LoopSessionOptions,
+} from "./loop-session";
 export { runnerAdjustAgent } from "./adjust-agent";
+export { runnerSceneAgent } from "./scene-agent";
+export { runnerConceptAgent } from "./concept-agent";
 export {
   runnerGuideChecker, runnerGuideDrafter,
   type GuideDraftInput, type GuidePageText,
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";
+export { runnerPositioningResearch } from "./positioning-seat";
+export {
+  runnerSocialAgents, type FilmFacts, type Motion, type SeatAnswer,
+  type SocialBrief, type WrittenPiece,
+} from "./social-agents";

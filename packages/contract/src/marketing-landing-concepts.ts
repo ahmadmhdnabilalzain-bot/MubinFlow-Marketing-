@@ -12,6 +12,7 @@ import { marketingProse } from "./marketing-fields";
 import { MarketingStepId, marketingData } from "./marketing-product-ids";
 import { marketingConceptBrandProblems } from "./marketing-brand-source";
 import type { MarketingBrandKept } from "./marketing-brand-source";
+import { boundedText } from "./marketing-bounds";
 
 /** Five approved concepts for the landing page (LEDGER 4ku). */
 export const MARKETING_CONCEPT_COUNT = 5;
@@ -33,8 +34,8 @@ export const MarketingLandingConcept = z.strictObject({
   id: MarketingStepId,
   centralIdea: text(1, 300),
   headline: text(1, 200),
-  layout: z.array(text(1, 80)).min(3).max(20),
-  palette: z.array(Hex).min(2).max(8),
+  layout: z.array(text(1, 80)).min(1),
+  palette: z.array(Hex).min(2),
   /** The recorded logo the concept keeps (LEDGER 4lu). */
   logo: text(1, 200).optional(),
 });
@@ -43,10 +44,10 @@ export type MarketingLandingConcept = z.infer<typeof MarketingLandingConcept>;
 /** How the suite is shown (LEDGER 4lk): the live products and the coming
  * ones, by name. A concept that covers one product is refused. */
 const Suite = z.strictObject({
-  live: z.array(text(1, 60)).min(1).max(8),
-  next: z.array(text(1, 60)).max(4).default([]),
-  coming: z.array(text(1, 60)).max(12),
-  comingCount: z.number().int().min(1).max(20).optional(),
+  live: z.array(text(1, 60)).min(1),
+  next: z.array(text(1, 60)).default([]),
+  coming: z.array(text(1, 60)),
+  comingCount: z.number().int().min(1).optional(),
   how: text(1, 400),
 }).refine((s) => s.live.length + s.next.length >= 2, {
   path: ["live"], message: "a concept that covers one product is "
@@ -61,6 +62,30 @@ export const MarketingConceptCorrection = z.strictObject({
   rule: text(1, 400),
 });
 
+/** What makes a concept totally different from the other four (LEDGER
+ * 4rf): its idea, story, structure, visual world, hero device and
+ * palette family. The values are checked by the flow's distinctness gate
+ * (tools/lib/concept-distinct.mjs). */
+export const MarketingConceptDistinct = z.strictObject({
+  name: text(1, 80),
+  idea: text(1, 300),
+  story: text(1, 400),
+  structure: text(1, 40),
+  visualWorld: text(1, 40),
+  heroDevice: text(1, 40),
+  paletteFamily: text(1, 40),
+  differsFrom: text(1, 300),
+});
+
+/** A concept of a set the client turned down, kept to compare the next
+ * set with it (LEDGER 4rf: one more set of five). */
+export const MarketingEarlierConcept = z.strictObject({
+  id: MarketingStepId,
+  headline: text(1, 200),
+  centralIdea: text(1, 300),
+  distinct: MarketingConceptDistinct,
+});
+
 /** A concept as written, reviewed and judged for fit. On our own site a
  * concept the owner drops after seeing the five is `dropped` and is
  * replaced through the loop; it stays in the record like a rejected one
@@ -72,9 +97,16 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   lookAndFeel: text(1, 400),
   type: z.strictObject({ families: text(1, 200), scale: text(1, 200) }),
   heroTreatment: text(1, 400),
+  /** The library family and mood the makers draw elements from
+   * (LIB-11); checked against the catalogues by the concept gates. */
+  elementFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
+  elementMood: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
+  /** Named where the order places a style system or a shader. */
+  styleFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
+  lookFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
   suite: Suite,
   productAndWork: text(1, 400),
-  screenIds: z.array(text(1, 80)).max(6),
+  screenIds: z.array(boundedText(1, 80, "id")),
   /** Recorded only: no floor at the idea stage (LEDGER 4ll, 4lm). */
   shows: z.enum(MARKETING_PRODUCT_SHOWS).optional(),
   motion: text(1, 400),
@@ -87,7 +119,12 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   fit: z.enum(["fit", "not fit"]),
   fitBy: z.literal("creative-director"),
   /** Listed by the maker for each field it changed (am-14). */
-  corrections: z.array(MarketingConceptCorrection).max(20).optional(),
+  corrections: z.array(MarketingConceptCorrection).optional(),
+  /** The concept's angle, and the sector pattern it builds on (4xt). */
+  angle: marketingProse(300).optional(),
+  sectorPattern: marketingProse(120).optional(),
+  /** How it differs from the other four (LEDGER 4rf). */
+  distinct: MarketingConceptDistinct.optional(),
 });
 export type MarketingWrittenConcept = z.infer<typeof MarketingWrittenConcept>;
 
@@ -202,8 +239,10 @@ export function checkConceptBreadth(approved: MarketingWrittenConcept[],
  * five approved. The idea stage checks no build rule. */
 export function checkConceptLoop(list: MarketingWrittenConcept[],
   comments: MarketingConceptComment[], whole: boolean, at: Path,
-  ctx: Ctx, kept?: MarketingBrandKept) {
-  if (whole && list.length < MARKETING_CONCEPTS_WRITTEN_MIN) {
+  ctx: Ctx, kept?: MarketingBrandKept, picked?: string) {
+  // the card path (4yg): the picked card alone, not five of eight
+  const five = whole && picked === undefined;
+  if (five && list.length < MARKETING_CONCEPTS_WRITTEN_MIN) {
     fail(ctx, at, `at least ${MARKETING_CONCEPTS_WRITTEN_MIN} concepts are `
       + `written, not ${list.length}`);
   }
@@ -214,9 +253,13 @@ export function checkConceptLoop(list: MarketingWrittenConcept[],
     checkOne(c, i, at, comments, ctx);
   });
   const approved = list.filter((c) => c.status === "approved");
-  if (whole) checkFiveDistinct(approved, at, ctx);
+  if (five) checkFiveDistinct(approved, at, ctx);
   else checkDesignsDistinct(approved, at, ctx);
-  checkConceptBreadth(approved, at, ctx, whole);
+  if (picked !== undefined && whole
+    && approved.map((c) => c.id).join() !== picked) {
+    fail(ctx, at, `exactly the picked concept ${picked} is approved`);
+  }
+  checkConceptBreadth(approved, at, ctx, five);
   if (kept !== undefined) {
     list.forEach((c, i) => {
       if (c.status !== "approved") return;
@@ -274,49 +317,29 @@ export const MarketingOwnerGo = z.strictObject({
    * preview image, the concept's own fingerprint and the last image
    * prompt, as the reference of every later step. */
   previews: z.array(z.strictObject({ concept: MarketingStepId,
-    image: text(1, 200), fingerprint: text(1, 40),
+    image: text(1, 200), fingerprint: boundedText(1, 40, "id"),
     prompt: text(1, 4000) })).optional(),
-  fingerprint: text(1, 40),
+  fingerprint: boundedText(1, 40, "id"),
   by: z.strictObject({ name: text(1, 80), role: z.literal("owner") }),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 export type MarketingOwnerGo = z.infer<typeof MarketingOwnerGo>;
 
-/** Who sees the five concepts (LEDGER 4ld). Our own site: the owner sees
- * them and gives a go. A client job: the client never sees or approves a
- * concept; the creative director's approval is final and generation
- * follows it. The client sees the pictures afterwards. */
+/** Who sees the five concepts (LEDGER 4ld, 4qp). Our own site and a
+ * client job alike: no person of ours sees or approves a concept; the
+ * creative director's sign-off is final and generation follows it. The
+ * client sees the pictures afterwards. `awaitingGo` and `ownerGo` are
+ * kept so files written before 4qp still read; nothing requires or
+ * reads them. */
 export const MarketingConceptReview = z.discriminatedUnion("job", [
   z.strictObject({ job: z.literal("agency-only"),
     awaitingGo: z.boolean().optional(),
     bench: text(1, 200).optional(),
+    /** The blind pairwise distinctness judge's file (LEDGER 4rf). */
+    distinct: text(1, 200).optional(),
     ownerGo: MarketingOwnerGo.optional() }),
   z.strictObject({ job: z.literal("client"),
-    shownToClient: z.literal(false) }),
+    shownToClient: z.literal(false),
+    distinct: text(1, 200).optional() }),
 ]);
 export type MarketingConceptReview = z.infer<typeof MarketingConceptReview>;
-
-/** On our own site the go is on the five approved and on no other set,
- * and no concept changed after it; a signed concept has the go before any
- * picture. A client job needs no go and shows no concept to the client. */
-export function checkConceptReview(list: MarketingWrittenConcept[],
-  review: MarketingConceptReview, signed: boolean, at: Path, ctx: Ctx) {
-  if (review.job === "client") return;
-  const go = review.ownerGo;
-  if (go === undefined) {
-    if (signed) {
-      fail(ctx, at, "no picture call before the owner's go on the five");
-    }
-    return;
-  }
-  const ids = list.filter((c) => c.status === "approved").map((c) => c.id)
-    .sort();
-  if (ids.join() !== [...go.set].sort().join()) {
-    fail(ctx, [...at, "ownerGo", "set"], "the go is on the five approved "
-      + "concepts and on no other set");
-  }
-  if (go.fingerprint !== marketingConceptFingerprint(list)) {
-    fail(ctx, [...at, "ownerGo", "fingerprint"], "a concept changed after "
-      + "the go: the owner sees the set again and gives a new go");
-  }
-}

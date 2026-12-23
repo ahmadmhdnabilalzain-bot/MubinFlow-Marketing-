@@ -1,0 +1,84 @@
+{
+  "en": {
+    "title": "Vercel: publish your website and add your domain name",
+    "intro": [
+      "The Vercel pages we read publish a folder from your computer with ",
+      "its command line tool. Vercel gives the site a free address ",
+      "ending in `vercel.app`. If typing commands is not comfortable, ",
+      "Netlify or Cloudflare Pages offer drag and drop."
+    ],
+    "s1": [
+      "Unzip your delivery. Make a new folder and copy into it every ",
+      "file and folder except `guide` and `README.txt`."
+    ],
+    "s2": [
+      "Install the Vercel command line tool, open a command window in ",
+      "that folder and run `vercel`. Sign in when asked."
+    ],
+    "s3": [
+      "Vercel publishes the files without a build step and prints a live ",
+      "address. Open it and check the pages."
+    ],
+    "s4": [
+      "In the Vercel dashboard open your project, then `Settings`, then ",
+      "`Domains`. Select `Add Existing` and type your domain name."
+    ],
+    "s5": [
+      "If you add the bare domain name, Vercel suggests adding the `www` ",
+      "name as well. Accept it."
+    ],
+    "s6": [
+      "Vercel shows the DNS records it recommends for the main name and ",
+      "for `www`. Add exactly those at the company that holds your DNS ",
+      "records."
+    ],
+    "s7": [
+      "Wait until the domain shows as valid. Vercel then issues the ",
+      "certificate by itself."
+    ],
+    "n1": "On a Hobby team a project can hold up to 50 custom domains.",
+    "n2": [
+      "Vercel can only issue the certificate once the DNS records have ",
+      "been added and have spread."
+    ]
+  },
+  "ar": {
+    "title": "‏Vercel: نشر موقعك وإضافة اسم نطاقك",
+    "intro": [
+      "تنشر صفحات Vercel التي قرأناها مجلدًا من حاسوبك بأداة سطر ",
+      "الأوامر الخاصة بها، وتمنح الموقع عنوانًا مجانيًا ينتهي باللاحقة ",
+      "`vercel.app`. وإن لم تكن مرتاحًا لكتابة الأوامر فتتيح Netlify ",
+      "أو Cloudflare Pages السحب والإفلات."
+    ],
+    "s1": [
+      "فُكَّ ضغط الملف الذي تسلّمته. أنشئ مجلدًا جديدًا وانسخ إليه كل ",
+      "ملف ومجلد باستثناء `guide` و`README.txt`."
+    ],
+    "s2": [
+      "ثبّت أداة سطر أوامر Vercel، وافتح نافذة أوامر في ذلك المجلد ثم ",
+      "شغّل `vercel`. وسجّل الدخول عند الطلب."
+    ],
+    "s3": [
+      "تنشر Vercel الملفات دون خطوة بناء وتعرض عنوانًا مباشرًا. افتحه ",
+      "وتحقق من الصفحات."
+    ],
+    "s4": [
+      "في لوحة تحكم Vercel افتح مشروعك، ثم «Settings»، ثم «Domains». ",
+      "اختر «Add Existing» واكتب اسم نطاقك."
+    ],
+    "s5": [
+      "إذا أضفت اسم النطاق المجرد فتقترح Vercel إضافة الاسم `www` أيضًا. ",
+      "اقبل الاقتراح."
+    ],
+    "s6": [
+      "تعرض Vercel سجلات DNS التي توصي بها للاسم الرئيس وللعنوان `www`. ",
+      "أضف هذه السجلات كما هي لدى الجهة التي تحتفظ بسجلات DNS الخاصة بك."
+    ],
+    "s7": [
+      "انتظر حتى يظهر النطاق صالحًا. وبعدها تصدر Vercel الشهادة من تلقاء ",
+      "نفسها."
+    ],
+    "n1": "في فريق Hobby يمكن أن يضم المشروع حتى 50 نطاقًا مخصصًا.",
+    "n2": "لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها."
+  }
+}

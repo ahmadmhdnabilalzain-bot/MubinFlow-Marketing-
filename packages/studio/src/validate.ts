@@ -5,6 +5,7 @@ import { COMPONENTS, componentOf } from './registry';
 import { resolveProps, schemaOf, type ComponentDef } from './component';
 import { compositionSchema, type Composition } from './schema';
 import { checkScene } from './validate-scene';
+import { finishGaps } from './finish-gaps';
 import { checkSources } from './validate-sources';
 
 export interface Refusal {
@@ -172,10 +173,14 @@ function checkRest(c: Composition): Refusal[] {
   return out;
 }
 
-export function validateComposition(raw: unknown): Validation {
+/** `finished`: also refuse a piece with no motion blur or no depth of
+ * field (4ae). Off for drafts and tests of single features. */
+export function validateComposition(raw: unknown,
+  opts: { finished?: boolean } = {}): Validation {
   const top = topLevel(raw);
   if (Array.isArray(top)) return { ok: false, refusals: top };
-  const refusals = [...checkClips(top), ...checkRest(top), ...checkScene(top)];
+  const refusals = [...checkClips(top), ...checkRest(top), ...checkScene(top),
+    ...(opts.finished ? finishGaps(top) : [])];
   if (refusals.length === 0) refusals.push(...checkClearance(top));
   return refusals.length
     ? { ok: false, refusals } : { ok: true, composition: top };

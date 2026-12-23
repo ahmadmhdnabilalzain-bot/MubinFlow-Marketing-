@@ -108,8 +108,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 ### W04. Accessibility
 
-- Mastery: WCAG 2.2 AA met by construction: contrast, focus, names, keyboard
-  order, reduced motion, Arabic reading order.
+- Mastery: built to the WCAG 2.2 AA criteria, reported by criterion:
+  contrast, focus, names, keyboard order, reduced motion, Arabic order.
 - Proof task: build a three-page site, then drive it by keyboard only and walk
   the accessibility tree.
 - Measured by: an axe-core run (MPL-2.0, run only, not bundled) in site-judge,
@@ -253,8 +253,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   dark, exported once and used by every component.
 - Proof task: from two brand colours produce the full token set and a
   ten-component sheet that uses only tokens.
-- Measured by: a test that every pair meets AA; a scan for any raw value in the
-  component CSS.
+- Measured by: a test that every pair reaches the AA contrast ratio; a
+  scan for any raw value in the component CSS.
 - Pass line: zero failing pairs; zero raw colour, size or space values outside
   the token file.
 - State: partly built
@@ -317,7 +317,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   the brief and loaded with swap and size-adjust.
 - Measured by: site-judge (layout shift, font bytes); the sheet's type heading.
 - Pass line: CLS under 0.05 from fonts; fonts under 150 KB per language; line
-  measure 45 to 75 characters at desktop.
+  measure 60 to 75 characters at desktop.
 - State: partly built
 - Taught in: frameworks/style-materials.md (type),
   frameworks/media-and-fonts.md, frameworks/brand-and-art-direction.md
@@ -372,7 +372,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Measured by: site-judge in both languages; a reader-panel pass; a test for
   physical left and right in CSS.
 - Pass line: zero physical left or right in layout CSS; no clipped or
-  overlapping text in Arabic at three widths; the three-reader panel passes.
+  overlapping text in Arabic at three widths; the three-Arabic gate (4me)
+  passes.
 - State: partly built
 - Taught in: playbooks/bilingual-rtl-pages.md,
   frameworks/scene-fallbacks-and-rtl.md, frameworks/studied-sites.md (Gulf and
@@ -460,7 +461,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 - Mastery: catalogue, cart and checkout for a website, with local payment, tax
   and delivery.
-- Proof task: a five-product shop taking a test payment through Telr or Stripe
+- Proof task: a five-product shop taking a test payment through Stripe
   and sending an order email.
 - Measured by: a test order end to end; the sheet's detail.
 - Pass line: 1 test order completes; totals, tax and delivery match hand
@@ -468,7 +469,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - State: partly built
 - Taught in: frameworks/gulf-commerce.md, playbooks/shopify-store-setup.md,
   playbooks/woocommerce-setup.md
-- Backed by: packages/pay-telr/package.json, packages/pay-stripe/package.json,
+- Backed by: packages/pay-stripe/package.json,
   skills/web-developer/frameworks/gulf-commerce.md,
   skills/web-developer/playbooks/shopify-store-setup.md,
   packages/connect-shopify/src/cart.ts
@@ -672,7 +673,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   test.
 - Measured by: the sheet's concept heading; a link and depth check on the
   sitemap.
-- Pass line: every page within 3 clicks; one job per page; no dead end.
+- Pass line: every page within 2 clicks (stricter owner list); one job a
+  page; no dead end.
 - State: not built
 - Taught in: playbooks/ux-architecture.md, playbooks/no-dead-ends.md,
   playbooks/brief-to-build.md

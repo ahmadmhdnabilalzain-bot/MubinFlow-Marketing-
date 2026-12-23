@@ -10,8 +10,10 @@ import { enterPiece } from "./pieces";
 import { WORDS, type Road } from "./road";
 import { walk } from "./steps-study";
 
-/** The period after the one the client is in: same days, next start. */
-const nextPeriod = (key: string) => marketingPeriodShift(key, 1)!;
+/** The next period the client can order: thirty days from today in
+ * Dubai, since a day that is over is never ordered. */
+const nextPeriod = (at: string) => `${new Date(Date.parse(at)
+  + 4 * 3_600_000).toISOString().slice(0, 10)}-30d`;
 
 /** One more picture post, asked of the client and released at once. */
 async function dailyPost(r: Road, k: number) {
@@ -40,7 +42,7 @@ async function answerFresh(r: Road) {
     !a.answer && !a.escalatedAt && a.kind === "post-behind");
   for (const x of al.records) {
     const am = await asAgent(w, client, "account-manager", "client-report",
-      "2026-12");
+      r.period);
     const a: any = await am.call("alarm_answer", { client,
       kind: x.record.kind, subject: x.record.subject,
       answer: { kind: "reason", words: WHY } });
@@ -52,7 +54,7 @@ async function answerFresh(r: Road) {
 export async function thirtyDays(r: Road) {
   const { w, client } = r;
   const svc = openService(w);
-  await enterTargets(w, client, "2026-12", "2026-12-07");
+  await enterTargets(w, client, r.period, "2026-12-07");
   // the service ticked twice for silence: those days were read then
   const early: any = await w.ports.store.list(client, "daily-reading");
   const pre = early.records.filter((x: any) => x.record.platform
@@ -134,7 +136,7 @@ export async function answerAlarm(r: Road) {
   expect(up).toHaveLength(1);
   expect(up[0].record.kind).toBe("week-behind");
   const om = await asAgent(w, client, "operations-manager",
-    "client-report", "2026-12");
+    "client-report", r.period);
   const x = up[0].record;
   const a: any = await om.call("alarm_answer", { client, kind: x.kind,
     subject: x.subject, answer: { kind: "reason", words: "The week ran low "
@@ -150,7 +152,7 @@ export async function answerAlarm(r: Road) {
 export async function learningNote(r: Road) {
   const { w, client } = r;
   const an = await asAgent(w, client, "marketing-analyst",
-    "performance-report", "2026-12");
+    "performance-report", r.period);
   const a: any = await an.call("learning_note", { client,
     week: "2026-W51" });
   expect(a.ok, JSON.stringify(a)).toBe(true);
@@ -168,11 +170,14 @@ export async function learningNote(r: Road) {
 
 export async function nextCalendar(r: Road) {
   const { w, client } = r;
-  r.period = nextPeriod(r.period);
-  expect(r.period).toBe("2026-12-31-30d");
+  const first = r.period;
+  r.period = nextPeriod(w.time.iso());
+  const start = r.period.slice(0, 10);
+  // not before the first period has run its thirty days
+  expect(start >= marketingPeriodShift(first, 1)!.slice(0, 10)).toBe(true);
   const budget = await w.services.setup.saveBudgets({ session: r.session,
     client, contentCreating: "800.00", boostingAndOthers: "400.00",
-    start: "2026-12-31", days: 30 });
+    start, days: 30 });
   expect(budget, JSON.stringify(budget)).toMatchObject({ ok: true });
   const before = w.said.length;
   await walk(r);
@@ -204,7 +209,7 @@ export async function nextCalendar(r: Road) {
 export async function nextInvoice(r: Road) {
   const { s, w } = r;
   const c = await s.flow.choose(r.client, "standard",
-    { start: "2026-12-31", days: 30 });
+    { start: r.period.slice(0, 10), days: 30 });
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   expect(marketingPeriodKey(c.order.period)).toBe(r.period);
   const p: any = await s.flow.pay(r.client, c.order.id, {

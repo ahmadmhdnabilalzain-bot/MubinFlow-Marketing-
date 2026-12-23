@@ -52,11 +52,14 @@ export function patchProblems(rec) {
 
 /** Every start gate of a step record (4kh, 4jz, 4ka, 4it, 4ik); the
  * judgement gate (4kc) is in tools/media-review.mjs. [] when it holds.
- * ctx: { orderVersion, businessRead, businessVersion, agents }. */
+ * ctx: { orderVersion, businessRead, businessVersion, agents,
+ * cardPicked }. */
 export function gateProblems(rec, ctx) {
   return [...orderFileProblems(rec.artifact, rec, ctx.orderVersion),
-    ...businessReadProblems(rec.artifact, ctx.businessRead,
-      ctx.businessVersion),
+    // a picked card is written from its card and brief, with no read
+    ...(ctx.cardPicked && rec.artifact === 'website-concept' ? []
+      : businessReadProblems(rec.artifact, ctx.businessRead,
+        ctx.businessVersion)),
     ...recommendProblems(rec, ctx.agents), ...patchProblems(rec),
     ...list(rec.ownerQuestions).flatMap((q) =>
       ownerQuestionProblems({ to: 'owner', ...q }))];

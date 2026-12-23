@@ -8,6 +8,7 @@ import {
   type MarketingIntakeVerdict,
 } from "../../../src/marketing";
 import { t9Rig } from "./t9-kit";
+import { withPositioning } from "./intake-positioning-fixture";
 import { ORIGIN, worldAnswers, worldPages } from "../site-world";
 
 export const CLIENT = "demo-bakery";
@@ -35,7 +36,8 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     seen.push(i);
     const s = steps[Math.min(n++, steps.length - 1)];
     if (!s) throw new Error("no script");
-    const t = s(i);
+    const t = withPositioning(s(i), i.state.floor,
+      i.state.positioning !== undefined);
     const spoke = i.state.turns.some((x) => x.from === "client");
     return first && spoke && i.state.sector === undefined
       && t.sector === undefined ? { ...t, sector: SECTOR } : t;

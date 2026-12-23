@@ -2,6 +2,8 @@
 // call to action and footers.
 import type { MarketingBlock, MarketingBlockCtx } from "./types";
 import { ICON_ORDER, esc, icon } from "./html";
+import { marketingContactForm } from "./contact";
+import { isSampleQuote, quoteMark } from "./sample-quotes";
 
 const COLS: MarketingBlock["controls"] = [{ kind: "range", key: "columns",
   label: "Columns", min: 2, max: 4, step: 1, default: 3 }];
@@ -33,28 +35,39 @@ const bento = (six: boolean) => (c: MarketingBlockCtx): string =>
 const initials = (n: string): string => n.replace(/\./g, "")
   .split(/\s+/).slice(0, 2).map((w) => [...w][0] ?? "").join("");
 
-type Quote = { text: string; name: string; role: string };
+type Quote = MarketingBlockCtx["t"]["quotes"][number];
 
-const quote = (q: Quote, i = 1, big = false): string =>
-  `<figure class="mt-card mt-rise mt-quote${big ? " big" : ""}" `
-  + `style="margin:0"><span class="mt-mark" aria-hidden="true">\u201c`
-  + `</span><span class="mt-stars" aria-label="5 / 5">\u2605\u2605`
-  + `\u2605\u2605\u2605</span><blockquote class="mt-q" style="margin:0">`
-  + `${esc(q.text)}</blockquote><figcaption class="mt-who">`
-  + `<span class="mt-av" aria-hidden="true">${esc(initials(q.name))}`
-  + `</span><span><b>${esc(q.name)}</b><br><span class="mt-muted">`
-  + `${esc(q.role)}</span></span></figcaption></figure>`;
+const quote = (c: MarketingBlockCtx, q: Quote, i = 1,
+  big = false): string => {
+  const sample = isSampleQuote(q.text);
+  return `<figure class="mt-card mt-rise mt-quote${big ? " big" : ""}" `
+    + `style="margin:0"${sample ? ` data-sample="testimonial"` : ""}>`
+    + `<span class="mt-mark" aria-hidden="true">\u201c</span>`
+    + `${quoteMark(q, sample, c.lang)}`
+    + `<blockquote class="mt-q" style="margin:0">`
+    + `${esc(q.text)}</blockquote><figcaption class="mt-who">`
+    + `<span class="mt-av" aria-hidden="true">${esc(initials(q.name))}`
+    + `</span><span><b>${esc(q.name)}</b><br><span class="mt-muted">`
+    + `${esc(q.role)}</span></span></figcaption></figure>`;
+};
 
-const wall = (c: MarketingBlockCtx): string =>
-  `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.quotes)}`
+/** The quotes this page may carry: a preview shows the samples, marked;
+ * a published page carries only the client's own. */
+const shown = (c: MarketingBlockCtx): readonly Quote[] => c.preview
+  ? c.t.quotes : c.t.quotes.filter((q) => !isSampleQuote(q.text));
+
+const wall = (c: MarketingBlockCtx): string => shown(c).length === 0 ? ""
+  : `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.quotes)}`
   + `</h2><div class="mt-wall">`
-  + `${c.t.quotes.map((q, i) => quote(q, i, i === 0)).join("")}`
+  + `${shown(c).map((q, i) => quote(c, q, i, i === 0)).join("")}`
   + `</div></div></section>`;
 
-const single = (c: MarketingBlockCtx): string =>
-  `<section class="mt-sec"><div class="mt-wrap" style="max-width:760px">`
-  + `${quote(c.t.quotes[0] ?? { text: "", name: "", role: "" }, 0, true)}`
-  + `</div></section>`;
+const single = (c: MarketingBlockCtx): string => {
+  const q = shown(c)[0];
+  return q === undefined ? "" : `<section class="mt-sec"><div `
+    + `class="mt-wrap" style="max-width:760px">${quote(c, q, 0, true)}`
+    + `</div></section>`;
+};
 
 type Plan = MarketingBlockCtx["t"]["plans"][0];
 
@@ -91,14 +104,7 @@ const contact = (c: MarketingBlockCtx): string =>
   + `<div><h2>${esc(c.t.cta)}</h2><p class="mt-muted" style="margin-top:`
   + `12px">${esc(c.t.lead)}</p><ul class="mt-tick">${c.t.features
     .slice(0, 3).map((f) => `<li>${esc(f.title)}</li>`).join("")}</ul>`
-  + `</div><form class="mt-form" `
-  + `onsubmit="return false"><label>${esc(c.t.form.name)}<input `
-  + `name="name" autocomplete="name"></label><label>`
-  + `${esc(c.t.form.email)}<input name="email" type="email" `
-  + `autocomplete="email"></label><label>${esc(c.t.form.message)}`
-  + `<textarea name="message" rows="4"></textarea></label><button `
-  + `class="mt-btn pri" type="submit">${esc(c.t.form.send)}</button>`
-  + `</form></div></section>`;
+  + `</div>${marketingContactForm(c)}</div></section>`;
 
 const cta = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap"><div class="mt-cta">`
@@ -110,7 +116,8 @@ const footer = (c: MarketingBlockCtx): string =>
     esc(c.t.brand)}</b><p style="opacity:.75;margin-top:8px">`
   + `${esc(c.t.city)}</p></div>${c.t.footer.map((f) =>
     `<div><b>${esc(f.head)}</b>${f.links.map((l) =>
-      `<a href="#">${esc(l)}</a>`).join("")}</div>`).join("")}</div>`
+      `<span class="mt-link">${esc(l)}</span>`).join("")}</div>`)
+    .join("")}</div>`
   + `<div class="mt-wrap"><small>${esc(c.t.proof)}`
   + `</small></div></footer>`;
 

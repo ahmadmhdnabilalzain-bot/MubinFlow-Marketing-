@@ -2,7 +2,7 @@
 // request a second to a host, robots.txt asked first for our agent,
 // public addresses only (judged at every redirect hop), bytes capped.
 // Nothing is sent but a read: no forms, no log-in, no purchase.
-import { allowed as robotsAllowed, parseRobots, type Robots }
+import { allowed as robotsAllowed, robotsFor, type Robots }
   from "../../site-look/src/audit-robots";
 import { pace } from "../../web-read/src/pace";
 import { judge } from "../../web-read/src/safe";
@@ -35,14 +35,15 @@ export class Fetcher {
     let p = this.cache.get(origin);
     if (p === undefined) {
       p = this.rawGet(`${origin}/robots.txt`, "GET", 512 * 1024)
-        .then((r): RobotsInfo => {
-          const ok = r.status >= 200 && r.status < 300;
-          const barred = r.status >= 500;
-          return { status: r.status, text: ok ? r.body : null,
-            robots: parseRobots(barred ? "User-agent: *\nDisallow: /"
-              : ok ? r.body : "") };
-        }, (): RobotsInfo => ({ status: 0, text: null,
-          robots: parseRobots("User-agent: *\nDisallow: /") }));
+        .then((r): RobotsInfo => ({ status: r.status,
+          text: r.status >= 200 && r.status < 300 ? r.body : null,
+          robots: robotsFor(r.status, r.body) }),
+        (e: Error): RobotsInfo => {
+          // redirects without end count as no file (RFC 9309)
+          const status = e instanceof RedirectLoop
+            || e.message === "too many redirects" ? 404 : 0;
+          return { status, text: null, robots: robotsFor(status, "") };
+        });
       this.cache.set(origin, p);
     }
     return p;
@@ -106,10 +107,19 @@ async function finish(url: string, here: string, res: Response,
   if (method === "GET" && (type === "" || TEXTY.test(type))) {
     const buf = await take(res, max);
     bytes = buf.length;
-    body = buf.toString("utf8");
+    body = decode(buf, type);
   } else await res.body?.cancel();
   return { url, finalUrl: here, status: res.status, chain, type, body,
     bytes, headers };
+}
+
+/** The text in the character set the page names, else UTF-8. */
+function decode(buf: Buffer, type: string): string {
+  const named = /charset=["']?([\w-]+)/i.exec(type)?.[1]
+    ?? /<meta[^>]+charset=["']?([\w-]+)/i.exec(
+      buf.subarray(0, 2048).toString("latin1"))?.[1];
+  try { return new TextDecoder(named ?? "utf-8").decode(buf); }
+  catch { return buf.toString("utf8"); } // a set we do not know
 }
 
 /** The body up to `max` bytes; the rest is not read. */

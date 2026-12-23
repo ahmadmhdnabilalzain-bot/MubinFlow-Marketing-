@@ -1,17 +1,18 @@
 # Worked example: the price of the out-of-scope hours (Sharjah retail)
 
-Invented client, invented figures. Use it with step 6 of "Price the
-change" in
-[scope and change orders](../playbooks/scope-and-change-orders.md).
+Parked under 4qq and 4qy (pricing is parked; no new orders): this is a record of
+a cost method; its output is never shown to a client and never becomes a price.
+Invented client, invented figures. Read it with "Measure the change" in
+[scope and new orders](../playbooks/scope-and-new-orders.md).
 
 **Case.** A Sharjah homeware retailer buys social content: 12 posts a
-month, one free revision each. In November the log shows 96 hours. The
+month, two revision rounds each. In November the log shows 96 hours. The
 loaded hourly cost is AED 140. The account manager asks "what did the
 extra work cost, and what should the order say".
 
 ## Step 1. Label every hour against the signed scope
 
-- 50 hours, in scope: 12 posts, one revision each (clause 2.1).
+- 50 hours, in scope: 12 posts, two revision rounds each (clause 2.1).
 - 16 hours, in scope but over volume: posts 13 to 17 (clause 2.1 caps
   the month at 12).
 - 30 hours, out of scope: Arabic and English versions of every post
@@ -23,7 +24,7 @@ Each of the 96 hours has one label and one scope line. About a third
 ## Step 2. Cost sheet and the owner's price
 
 Out-of-scope cost = 30 x AED 140 + AED 450 of freelance Arabic
-proofing = AED 4,650. The price of a change order is the owner's (4ea,
+proofing = AED 4,650. The price of a new order is the owner's (4qr,
 4ml): the owner sets AED 14,000 for the out-of-scope hours. The cost is
 shown with the margin and is never the base of the price.
 
@@ -49,8 +50,8 @@ contrast only: AED 6890 of cost was worked unpaid
 ## What goes to the account manager
 
 The price of the order is the owner's AED 19,000 (AED 14,000 for the
-out-of-scope hours and AED 5,000 for the over-volume hours), as a change
-order for the account manager to carry to the client, paid first, with
+out-of-scope hours and AED 5,000 for the over-volume hours), as a new order for
+the account manager to carry to the client, paid first, with
 no discount. The AED 6,890 of cost is the contrast: what the agency
 carried with no order. It never sets the price. Without the owner's
 price there is no order: "no price: the owner sets it". Hold any new

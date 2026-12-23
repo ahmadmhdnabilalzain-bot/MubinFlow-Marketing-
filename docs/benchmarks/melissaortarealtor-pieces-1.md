@@ -7,7 +7,7 @@ not be told. Links point to the public post; nothing is copied.
 
 ## 2026-12-10 reel https://www.instagram.com/reel/DgxWOs2Npse/
 - Public numbers: 131 likes, 11 comments, 4453 public Instagram plays, 25 s
-- summary: Short real estate reel featuring realtor Melissa Orta offering
+- summary: Short real estate reel featuring realtor [Realtor] offering
   negotiation and builder-incentive help for buyers in Lehigh Acres, mixing
   talking-head clips with a fast property tour.
 - format and length: 9:16 vertical, 24 seconds (00:00-00:24).
@@ -41,7 +41,7 @@ not be told. Links point to the public post; nothing is copied.
 - motion graphics and onscreen type: Bold sans-serif Latin text; 00:00-00:07
   kinetic stacked words in black and white; 00:13-00:16 "$260,000",
   "$275,000", "$300,000" over 3D house cards; 00:22-00:24 glowing gold "MO
-  MELISSA ORTA" and white "MARZUCCO REAL ESTATE" logos.
+  [Realtor]" and white "MARZUCCO REAL ESTATE" logos.
 - captions on screen: Burned-in Spanish subtitles; 00:00-00:07 large kinetic
   black and white display type; 00:10-00:21 smaller clean white sans-serif
   centered at lower third, synced word-by-word.
@@ -56,11 +56,11 @@ not be told. Links point to the public post; nothing is copied.
   00:08-00:17 tour and 00:22-00:24 outro.
 - cuts per 10 seconds: 3.8
 - ending and call to action: 00:18-00:21 realtor says "Comenta casa" to find a
-  dream home; 00:22-00:24 ends on "MO MELISSA ORTA / MARZUCCO REAL ESTATE"
+  dream home; 00:22-00:24 ends on "MO [Realtor] / MARZUCCO REAL ESTATE"
   logo card.
 - real filming or real product needed: Real footage of the specific Lehigh
-  Acres properties, exact builder floor plans, and the actual realtor Melissa
-  Orta for authentic local representation.
+  Acres properties, exact builder floor plans, and the actual realtor [Realtor]
+  [Realtor] for authentic local representation.
 - why it works: Pairs a direct location hook with fast, beat-synced property
   visuals and concrete price tiers ($260k-$300k) to build urgency and drive
   comment engagement.
@@ -165,7 +165,7 @@ not be told. Links point to the public post; nothing is copied.
 - effects: Speed ramps with directional motion blur between shots; dark
   vignette fade at 00:40 for logo overlay.
 - motion graphics and onscreen type: Latin sans-serif text; green circular
-  phone icon pop-up at 00:39; gold 'MO MELISSA ORTA' logo and white 'MARZUCCO
+  phone icon pop-up at 00:39; gold 'MO [Realtor]' logo and white 'MARZUCCO
   REAL ESTATE' wordmark at 00:40-00:43.
 - captions on screen: Burned-in English subtitles in bold white sans-serif,
   centered, popping in word-by-word or in short phrases during spoken segments
@@ -180,7 +180,7 @@ not be told. Links point to the public post; nothing is copied.
   whooshes on speed-ramp transitions, and music ducked under clear dialogue.
 - cuts per 10 seconds: 3.5
 - ending and call to action: 00:39-00:43: Agent says 'Call me for more
-  information' with a green phone icon, followed by 'MO MELISSA ORTA' and
+  information' with a green phone icon, followed by 'MO [Realtor]' and
   'MARZUCCO REAL ESTATE' logos.
 - real filming or real product needed: Real property interiors/exterior and
   the actual realtor's likeness for authentic real estate representation.

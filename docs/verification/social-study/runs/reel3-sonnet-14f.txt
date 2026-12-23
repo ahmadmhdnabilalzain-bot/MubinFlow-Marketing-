@@ -1,0 +1,63 @@
+# Reel study: restaurant B, UAE National Day mascot reel
+
+**Limits:** I have 14 still frames, one every 2 seconds, so frame N sits at roughly (N-1)×2 seconds. I cannot hear the film. Anything between frames, including exact cut points, is unverified.
+
+## Length
+About 26 to 28 seconds (14 frames at 2-second spacing, the last at 26s).
+
+## Hook (0 to 3s)
+- **0s:** A costumed mascot in a red patterned dress, black shawl and gold face mask stands in the arched doorway of the restaurant B. One hand is raised to its head.
+- **2s:** The shot cuts to a UAE flag on a pole against a blue sky, with the restaurant sign at the bottom right.
+- There is no overlay text, no face to camera and no stated promise in the hook. It relies on the mascot's look and the flag.
+
+## On-screen text
+No overlay text appears until the end card. Quoted exactly as seen:
+- **24s:** "Celebrating th…" in dark brown serif. It is cut off mid-animation, so I cannot read the full line. The third visible word looks like "s" or "sr" partly rendered, and I will not guess it.
+- **24s:** "Happy UAE National Day" followed by a heart emoji, in light grey-beige sans-serif.
+- **26s:** The circular restaurant B logo. Its main wording reads "RESTAURANT B" with Arabic script below. A smaller line, possibly a "Since" year, is too small for me to read.
+
+Text that is part of the scene, not an overlay:
+- **0s:** The sign reads "restaurant B" and "Restaurant & Cafe", with Arabic script above and below.
+- **4s to 8s:** The same name and logo appear on the walls.
+- **4s:** A small tag on the basket is unreadable.
+
+## Sound
+I cannot hear the film, so I cannot say whether there is music, voice or neither. The language of any speech or song is unknown. No lip-sync or on-camera speaker is visible: the mascot's face is fixed, and the guests are shown waving, high-fiving or posing.
+
+## Captions
+No burned-in speech captions appear in frames 1 to 12. The only text is the end card at 24s. Captions could exist between sampled frames, but I see no sign of them.
+
+## Pacing
+Every sampled frame shows a different shot, so there are at least 13 changes in about 26 seconds, roughly one shot per 2 seconds or faster. I cannot give an exact cut count. The last two frames are a text card and a logo card on plain white.
+
+## What the film shows, in order
+1. **0s:** The mascot in the restaurant B doorway, hand at its head.
+2. **2s:** A UAE flag on a pole against the sky.
+3. **4s:** The mascot waves in the courtyard, holding a woven basket of small red and green items.
+4. **6s:** The mascot walks beside a smiling woman in a red, white and green dress who carries a basket.
+5. **8s:** The mascot waves in front of the building, which has a wind tower and a thatched roofline.
+6. **10s:** Indoors, the mascot makes a heart shape with its hands beside a man in white kandura and ghutra and a seated girl.
+7. **12s:** The mascot makes a heart with its hands in the thatched-ceiling dining room, with guests at tables.
+8. **14s:** The mascot high-fives a girl in a floral outfit, with a UAE flag behind and dishes on the table.
+9. **16s:** The mascot stands with a girl in a green dress, waving.
+10. **18s:** The mascot high-fives a toddler seated in a white chair, with a flag behind.
+11. **20s:** The mascot is hugged or surrounded by boys in white kandura and a girl in a floral dress.
+12. **22s:** A group pose with the mascot, women in UAE-colour dresses, children and a boy in grey, with a basket on the floor.
+13. **24s:** A white card with "Celebrating th…" and "Happy UAE National Day" with a heart.
+14. **26s:** The logo on white.
+
+## Weaknesses
+- The hook has no text, no hook line and no promise. The flag shot at 2s is atmosphere, not content.
+- The only message comes at 24s, near the end. The sentence appears truncated or mid-animation in the sampled frame.
+- The end-card text is pale grey-beige on white, so contrast is low.
+- There is no call to action, handle, location, offer or booking prompt visible. The logo is the only branding at the end.
+- Food and drink are barely shown. Dishes appear only incidentally at the tables, and no product is featured.
+- I cannot confirm that the audio, captions or language make the reel accessible. If it is silent or has no captions, the message is carried by one late card.
+
+## The bar we must beat
+- A 26 to 28 second National Day reel with about 13 or more shots, so roughly one new shot every 2 seconds.
+- A recognisable mascot used as a consistent character.
+- Real guest interaction: heart gestures, high-fives, a toddler, families and a group photo.
+- Strong UAE colours and flags, a real venue and a branded end card.
+
+To beat it, we need a text hook in the first second, a readable greeting earlier than 24s, visible food or an experience, and a clear call to action. The audio and captions must also be confirmed, since I could not assess them.

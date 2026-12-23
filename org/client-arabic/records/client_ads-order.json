@@ -1,0 +1,309 @@
+{
+ "version": 1,
+ "subject": "client:ads-order",
+ "textHash": [
+  "a4baf49805835731de5c1dbd41402762b421174d0962522716fd",
+  "93841ac036bb"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-order.held",
+   "ar": [
+    "لم نتمكن من إتمام خطوة في إعداد إعلاناتكم ونعمل على ",
+    "إصلاحها. لن يُصرف شيء يتجاوز ما وافقتم عليه."
+   ],
+   "en": [
+    "We could not finish a step of your ads set-up and ",
+    "are fixing it. Nothing is spent beyond what you ",
+    "approved."
+   ]
+  },
+  {
+   "id": "client.ads-order.launched",
+   "ar": [
+    "بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ",
+    "{total} درهم. تتوقف تلقائيًا عند هذا المبلغ."
+   ],
+   "en": [
+    "Your campaigns have started within the AED {total} ",
+    "you approved. They pause by themselves at that ",
+    "amount."
+   ]
+  },
+  {
+   "id": "client.ads-order.linkAccounts",
+   "ar": [
+    "للبدء، اربطوا حساباتكم الإعلانية الخاصة بنقرة واحدة ",
+    "لكل حساب: {links}. لا نطلب كلمة مرور أبدًا."
+   ],
+   "en": [
+    "To start, link your own ad accounts with one tap ",
+    "each: {links}. We never ask for a password."
+   ]
+  },
+  {
+   "id": "client.ads-order.moneyAsk",
+   "ar": [
+    "حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا ",
+    "على {total} درهم إجمالًا، وبحد أقصى {daily} درهم ",
+    "يوميًا لكل منصة. هذه ميزانيتكم الخاصة وتُدفع ",
+    "للمنصات. لن يُصرف شيء قبل موافقتكم."
+   ],
+   "en": [
+    "Your campaigns are built and paused. To start them, ",
+    "sign in and approve AED {total} in all, up to AED ",
+    "{daily} a day at most per platform. It is your own ",
+    "budget, paid to the platforms. Nothing is spent ",
+    "until you approve."
+   ]
+  },
+  {
+   "id": "client.ads-order.needForm",
+   "ar": [
+    "استلمنا دفعتكم، لكن نموذج إعلاناتكم لم يُملأ بعد. ",
+    "يرجى ملؤه حتى نتمكن من بدء خدمة إعلاناتكم."
+   ],
+   "en": [
+    "Your payment is received, but your ads form is not ",
+    "filled in yet. Please fill it in, so we can start ",
+    "your ads service."
+   ]
+  },
+  {
+   "id": "client.ads-order.notYours",
+   "ar": [
+    "حساب إعلانات {platform} الذي ربطتموه ليس حسابًا ",
+    "خاصًا بكم، لذلك لم نستخدمه ولم يبدأ أو يُصرف شيء. ",
+    "يرجى ربط حساب إعلانات يخصكم."
+   ],
+   "en": [
+    "The {platform} ad account you linked is not one of ",
+    "your own, so we have not used it and nothing is ",
+    "started or spent. Please link an ad account that ",
+    "belongs to you."
+   ]
+  },
+  {
+   "id": "client.ads-order.paidAndStarting",
+   "ar": [
+    "استلمنا دفعتكم. نجهّز الآن خدمة إعلاناتكم وسنطلب ",
+    "منكم ربط حساباتكم الإعلانية الخاصة."
+   ],
+   "en": [
+    "Your payment is received. We are setting up your ",
+    "ads service now and will ask you to link your own ",
+    "ad accounts."
+   ]
+  },
+  {
+   "id": "client.ads-order.payFirst",
+   "ar": [
+    "تبدأ خدمة الإعلانات بعد إتمام الدفع. لن يبدأ شيء ",
+    "ولن يُصرف شيء قبل ذلك."
+   ],
+   "en": [
+    "Your ads service starts once the payment is made. ",
+    "Nothing is started or spent before then."
+   ]
+  },
+  {
+   "id": "client.ads-order.silenceReminder",
+   "ar": [
+    "إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد ",
+    "الصياغة كما عُرضت. أما المبلغ فلا يُعتمد بهذه ",
+    "الطريقة أبدًا: أنتم من توافقون عليه."
+   ],
+   "en": [
+    "Your ads wait for you. If we hear nothing by {by} ",
+    "the wording goes ahead as shown. The money is never ",
+    "approved this way: you approve it yourself."
+   ]
+  }
+ ],
+ "date": "2026-12-21T00:16:08.221Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "a4baf49805835731de5c1dbd41402762b421174d0962522716fd",
+    "93841ac036bb"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.linkAccounts",
+       "excerpt": "نطلب كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"نطلب كلمة\", \"نطلب كلمتة\", ",
+        "\"نطلب لمة\", \"نطلب لمتة\"\n        \"نطلب بصفة لمة\"\n\n   ",
+        "   "
+       ],
+       "fix": "نطلب كلمة",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.notYours",
+       "excerpt": "ربطتموه",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ربطتماه",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.silenceReminder",
+       "excerpt": "من توافقون",
+       "message": [
+        "grammar_0000_jar_plural: :انتبه لحرف الجر فالجمع ",
+        "المذكر السالم  يُجَرّ بالياء\n        \"من توافقين\"\n  ",
+        "    "
+       ],
+       "fix": "من توافقين",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.ads-order.linkAccounts",
+       "excerpt": "اربطوا",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F2",
+       "because": [
+        "the past-tense verb ربط, with the plural-addressee ",
+        "ending تم and the object pronoun ـه. The Hunspell ",
+        "flag is a dictionary gap, not an error. CLEAR F3 ",
+        "[client.ads-order.silenceReminder] \"من توافقون\" is ",
+        "correct. \"توافقون\" is the verb in the predicate of ",
+        "the relative clause \"أنتم من توافقون عليه\", so it ",
+        "takes the indicative ـون. There is no preposition ",
+        "governing it, so the ـين form suggested by the ",
+        "checker would be wrong. CLEAR F4 ",
+        "[client.ads-order.linkAccounts] \"اربطوا\" is the ",
+        "correct imperative plural of ربط, with the silent ",
+        "alif after the waw. The lexicon simply lacks the ",
+        "imperative form."
+       ]
+      },
+      {
+       "ref": "F1",
+       "because": [
+        "\"كلمة مرور\" is a plain noun phrase meaning ",
+        "\"password\", and \"نطلب\" is a verb. The \"as\" (الكاف) ",
+        "rule does not apply here, so this is a false ",
+        "positive."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"ربطتموه\" is the correct perfect-tense form: ربط + ",
+        "تم (you, plural) + ه (it). The checker suggests the ",
+        "dual form \"ربطتماه\", which would be wrong for ",
+        "plural \"you\". The spell-checker simply lacks the ",
+        "word."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"أنتم من توافقون عليه\" has \"من\" as a relative ",
+        "pronoun and \"توافقون\" as a verb in the relative ",
+        "clause. It is not a noun after a preposition, so it ",
+        "does not take the oblique case (ين). The nominative ",
+        "form is correct, and the rule that fired does not ",
+        "apply."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"اربطوا\" is the standard plural imperative of the ",
+        "verb ربط (to link), spelled correctly with the ",
+        "silent alif after the waw. The CAMeL lexicon gap is ",
+        "a tool limitation, not a language error."
+       ]
+      }
+     ],
+     "at": "2026-12-21T00:15:42.606Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«لا نطلب كلمة مرور» is a plain verb followed by its ",
+        "object, «كلمة مرور» (password). There is no ",
+        "comparative kaf in it; the checker split «كلمة» ",
+        "into ك + لمة."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«ربطتموه» is the correct spelling. It is the plural ",
+        "past form «ربطتم» with the waw restored before the ",
+        "object pronoun, and it agrees with the plural ",
+        "address used throughout. The suggested «ربطتماه» is ",
+        "the dual form, which would be wrong here."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«من» in «أنتم من توافقون عليه» is the relative ",
+        "pronoun \"who\", not the preposition \"from\". No ",
+        "genitive case is involved. «توافقون» is the correct ",
+        "present-tense form agreeing with «أنتم», and ",
+        "«توافقين» would be feminine singular."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«اربطوا» is the standard plural imperative of ",
+        "«ربط». The final alif is correct, and it matches ",
+        "«سجّلوا» and «وافقوا» in the other lines. The ",
+        "checker's lexicon is missing this form."
+       ]
+      }
+     ],
+     "at": "2026-12-21T00:16:08.221Z"
+    }
+   ]
+  }
+ ]
+}

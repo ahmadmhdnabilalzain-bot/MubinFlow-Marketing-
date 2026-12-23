@@ -1,7 +1,8 @@
 // The metered gateway (LEDGER 4la): every paid call of the agency goes
 // through `gatedFetch` (or `gatedHttp`, the same for the media-gen
-// seam). A paid call needs a job number and a step; it is refused when
-// it would take the job past its cap; and each call, whether it
+// seam). A paid call needs a job number and a step; an internal job with
+// no order is refused when it would take it past its cap, work on an
+// order never is (4ys); and each call, whether it
 // worked or not, adds one line to the job folder's usage.jsonl. The
 // file is only ever appended to. Before a paid call is sent a
 // "pending" line is written (write-ahead); the answer's line closes
@@ -20,11 +21,25 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
+import { actionContext, shaped, stripAnswer, takeFollowed }
+  from "./actions.mjs";
+import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
+  from "./action-gaps.mjs";
+import { actionsFor } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
+import { assertPremake } from "./pre-make.mjs";
+import { isRender, planProblem } from "./render-plan.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
+import { withFlag } from "./cost-flag.mjs";
+import { heldReason } from "./usage-vendors.mjs";
+import { assertClaude, recordSpend, withTruth } from "./spend.mjs";
 import {
-  capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
-  usd,
+  assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
+} from "./model-door.mjs";
+import { answerFaults } from './door-lines.mjs';
+import {
+  capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
+  readAnswer, readRequest, usd,
 } from "./usage-meter.mjs";
 
 export const USAGE_FILE = "usage.jsonl";
@@ -47,8 +62,21 @@ export class UsageRefusal extends Error {
  * may report it as an unknown charge; the words are here). */
 export const lastRefusal = () => refusal;
 
-/** Runs `fn` with a caller: { job, step, role, root?, dir? }. */
-export const withUsage = (ctx, fn) => store.run(ctx, fn);
+/** What a call inside a job keeps from the call around it. */
+const JOB_KEYS = ["root", "dir", "service", "order", "spend"];
+
+/** Runs `fn` with a caller: { job, step, role, root?, dir? }. A call made
+ * inside the same job inherits where its records are, its service and
+ * its order, so no maker deep in an order can lose them (22 December: a
+ * picture was refused for want of a root). Another job inherits none. */
+export function withUsage(ctx, fn) {
+  const outer = store.getStore();
+  const kept = outer?.job && (ctx.job ?? outer.job) === outer.job
+    ? Object.fromEntries(["job", ...JOB_KEYS]
+      .filter((k) => outer[k] !== undefined).map((k) => [k, outer[k]]))
+    : {};
+  return store.run({ ...kept, ...defined(ctx) }, fn);
+}
 
 /** The keys of `o` that hold a value: a caller that names no job (or
  * no root) leaves the environment's, it does not blank it. */
@@ -60,7 +88,8 @@ export function usageContext() {
   const e = process.env;
   return { job: e.MF_USAGE_JOB, step: e.MF_USAGE_STEP,
     role: e.MF_USAGE_ROLE, root: e.MF_JOBS_ROOT,
-    order: e.MF_USAGE_ORDER, ...defined(store.getStore()) };
+    service: e.MF_USAGE_SERVICE, order: e.MF_USAGE_ORDER,
+    ...defined(store.getStore()) };
 }
 
 /** The job folder of a job number under a jobs root, or null. */
@@ -95,8 +124,12 @@ export function readUsage(dir) {
   const raw = readUsageRaw(dir);
   const closed = new Set(raw.filter((l) => l.outcome !== "pending"
     && l.callId).map((l) => l.callId));
-  return raw.filter((l) => l.outcome !== "pending"
-    || !closed.has(l.callId));
+  // a later word on an ended job replaces the line of its call
+  const fixed = new Map(raw.filter((l) => l.corrects)
+    .map((l) => [l.callId, l]));
+  return raw.filter((l) => (l.outcome !== "pending"
+    || !closed.has(l.callId))
+    && (!fixed.has(l.callId) || fixed.get(l.callId) === l));
 }
 
 /** The job's cap in USD, or null when its order file holds none. */
@@ -136,9 +169,24 @@ export function readOrderId(dir) {
   return typeof id === "string" && ORDER_ID.test(id) ? id : null;
 }
 
+/** The service(s) a job folder's order names, or undefined (4tz). */
+export function readService(dir) {
+  const f = path.join(dir, ORDER_FILE);
+  if (!fs.existsSync(f)) return undefined;
+  const o = JSON.parse(fs.readFileSync(f, "utf8"));
+  return o.services ?? o.service;
+}
+
+/** The service(s) of a job's order, from the order's own record
+ * (undefined when none: the door then refuses the call). */
+export function serviceOfJob(root, job) {
+  const dir = root ? jobDir(root, job) : null;
+  return dir ? readService(dir) : undefined;
+}
+
 /** Records the job's order. A job belongs to one order: a second,
  * different id is refused. */
-export function writeOrderId(dir, orderId) {
+export function writeOrderId(dir, orderId, service) {
   if (!ORDER_ID.test(orderId ?? "")) fail(`"${orderId}" is not an `
     + "order id (lower-case letters, digits and hyphens)");
   const have = readOrderId(dir);
@@ -146,7 +194,7 @@ export function writeOrderId(dir, orderId) {
     + `order ${have}; it cannot also belong to ${orderId}`);
   fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
   fs.writeFileSync(path.join(dir, ORDER_FILE),
-    `${JSON.stringify({ orderId })}\n`);
+    `${JSON.stringify({ orderId, ...(service ? { service } : {}) })}\n`);
 }
 
 function fail(msg) {
@@ -185,7 +233,7 @@ export function recordCap(dir) {
 }
 
 /** What is held against the cap: Claude's spend is metered and
- * reported but not held while Claude runs uncapped (LEDGER 4nd). */
+ * reported but never held (LEDGER 4ui). */
 export const heldUsd = (lines) => spentUsd(lines.filter((l) =>
   !isUncapped(l.provider)));
 
@@ -196,6 +244,13 @@ export const noCapRule = (sp) => sp?.cap === "none"
   && [sp.by, sp.said].every((v) => typeof v === "string"
     && v.trim().length > 0);
 
+/** Sets a job's cap, or takes it away where the owner's no-cap rule
+ * stands (`capUsd` null): a cap left behind would still refuse. */
+export function setCap(dir, capUsd) {
+  if (capUsd === null) fs.rmSync(path.join(dir, CAP_FILE), { force: true });
+  else writeCap(dir, capUsd);
+}
+
 /** The cap a job is held to: cap.json, else a number the order's spend
  * rule gives; null when none (a no-cap rule is not a cap). */
 function capOf(c, dir) {
@@ -205,10 +260,41 @@ function capOf(c, dir) {
   return typeof n === "number" && n > 0 ? n : null;
 }
 
+/** A run's own budget: a caller that sets one (`budgetUsd` in
+ * `withUsage`, or MF_RUN_BUDGET_USD) asks the gateway to keep a live run
+ * inside it, for every provider but Claude: no budget stops or refuses a
+ * Claude call (LEDGER 4ui; the spend is watched, not capped). The call
+ * is refused before it starts when what the job has spent, with this
+ * call's estimate, would cross it. */
+function budgetOf(c, provider) {
+  if (isUncapped(provider)) return null; // LEDGER 4ui: no budget on Claude
+  const n = Number(c.budgetUsd ?? process.env.MF_RUN_BUDGET_USD);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+function budgetReason(c, dir, next, provider) {
+  const budget = budgetOf(c, provider);
+  if (budget === null) return null;
+  const spent = spentUsd(readUsage(dir));
+  return spent + next > budget + 1e-9
+    ? `job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
+      + `USD ${spent.toFixed(4)} is spent and the run's budget is USD `
+      + `${budget.toFixed(4)}` : null;
+}
+
+/** Work on an order: the call names one, the job folder holds one, or
+ * the job is a client's. No money figure stops it (4ys): its spend is
+ * recorded and reported. An internal job with no order (a proof, an
+ * experiment) keeps the ceiling it was given. */
+const orderWork = (c, dir) => Boolean(c.order || readOrderId(dir))
+  || /^C-\d{4}-J/.test(c.job ?? '');
+
 /** The reason a paid call to `provider` of up to `next` USD is refused
  * by the cap, or null. Sends nothing, writes nothing. */
 function capReason(c, dir, provider, next) {
-  if (isUncapped(provider)) return null; // LEDGER 4nd: no cap for Claude
+  if (orderWork(c, dir)) return null; // 4ys: no figure stops an order
+  const run = budgetReason(c, dir, next, provider);
+  if (run) return run;
+  if (isUncapped(provider)) return null; // LEDGER 4ui: no cap for Claude
   const cap = readCap(dir);
   const rec = recordCap(dir);
   if (rec !== null && rec !== cap) return `job ${c.job}: the order record `
@@ -241,18 +327,115 @@ export function capRefusal(ctx, provider, nextUsd = 0) {
   return capReason(c, f.dir, provider, nextUsd);
 }
 
+// a reported cost in micro dollars; one not reported stays unknown,
+// never USD 0: the line says "unknown" and the estimate is held
+const microsOf = (cost) => Number.isFinite(cost)
+  ? Math.round(cost * 1e6) : null;
+const reported = (cost) => ({ micros: microsOf(cost),
+  ...Number.isFinite(cost) ? { basis: "reported" } : {} });
+
 function toLine(c, r, e, o) {
   return {
     at: nowUae(), job: c.job, order: o.order ?? null, step: c.step,
     role: c.role ?? "unknown",
-    provider: r.provider, model: e.model, units: o.units ?? e.units,
-    kind: kindOf({ provider: r.provider, model: e.model }),
+    provider: r.provider, model: o.model ?? e.model,
+    units: o.units ?? e.units,
+    kind: kindOf({ provider: r.provider, model: o.model ?? e.model }),
     priceTable: PRICE_FILE, priceRows: o.rows ?? e.rows,
     costUsd: o.micros == null ? "unknown" : usd(o.micros),
     estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,
+    ...(e.expectTokensIn ? { expectedTokensIn: e.expectTokensIn } : {}),
     outcome: o.outcome, status: o.status ?? null, callId: o.callId,
     requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
+    ...(o.reason ? { reason: String(o.reason) } : {}),
+    ...(o.door ?? {}),
   };
+}
+
+/** The knowledge door (LEDGER 4sk): what a call of this caller's role
+ * carries, or a refusal that is logged and thrown. */
+function doorOf(c, dir) {
+  const a = actionContext();
+  const declared = [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])];
+  const order = c.order ?? readOrderId(dir) ?? undefined;
+  // a call that names no action is given its step's (4zt)
+  const { actions, step: byStep } = isFilling() ? { actions: declared }
+    : actionsFor(declared, { step: c.step, askStep: c.askStep,
+      role: c.role, order, stepKind: c.stepKind });
+  try {
+    const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
+      service: c.services ?? c.service ?? readService(dir),
+      query: c.query, gate: c.gate, order, byStep,
+      stepKind: byStep ? (byStep.judge ? "review" : "make") : c.stepKind,
+      preBrief: c.preBrief, kind: c.kind ?? a.kind,
+      actionText: c.actionText ?? c.query,
+      renderModel: c.renderModel ?? a.model, filling: isFilling(),
+      actions });
+    if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "
+      + "no pool record");
+    // the receipt of a piece reads this off the line (social-receipt)
+    if (a.pieceId && k.pool.guides) k.pool.guides = { ...k.pool.guides,
+      piece: a.pieceId };
+    return k;
+  } catch (err) {
+    if (err instanceof DoorRefusal) {
+      fs.appendFileSync(path.join(dir, "door-refusals.jsonl"),
+        `${JSON.stringify({ at: nowUae(), job: c.job, step: c.step,
+          role: c.role ?? null, why: err.message })}\n`);
+      fail(`job ${c.job ?? "none"}: ${err.message}`);
+    }
+    throw err;
+  }
+}
+
+/** A guide that is missing does not stop the call (4zo): the nearest
+ * guides, or a provisional one from research, go with it, and the gap is
+ * kept for the audit step. */
+async function withGapsFilled(k, c) {
+  if (!k.gaps?.length || isFilling()) return k;
+  const dir = gapDir(process.env, c.root);
+  // a step in no row has its guides already: recorded, never researched
+  const unlisted = k.gaps.filter((g) => g.undeclared).map((g) => ({
+    action: g.action, why: g.why, used: "nearest" }));
+  for (const g of unlisted) {
+    keepGap(dir, { action: g.action, missing: g.why, used: g.used });
+  }
+  const lacking = k.gaps.filter((g) => !g.undeclared);
+  const got = lacking.length ? await fillGaps(lacking, {
+    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk })
+    : { block: "", record: [] };
+  k.pool.guides = { ...k.pool.guides, gaps: [...unlisted, ...got.record] };
+  return { ...k, guides: [k.guides, got.block].filter(Boolean)
+    .join("\n\n") };
+}
+
+/** The research and check seats: metered like any call. */
+async function seatAsk(q) {
+  const { claudeAsk } = await import("./claude-ask.mjs");
+  return (await claudeAsk({ ...q, step: "guide-gap" })).text;
+}
+
+/** A review's notes judge work, they are not client copy: the copy's
+ * size-word check (copyAmbitionFaults, 4rb) does not apply to them;
+ * every other check does. */
+export const reviewFaults = (c, faults) => c.stepKind !== 'review'
+  ? faults : faults.filter((f) => !f.startsWith('copyAmbitionFaults:'));
+
+/** Judges an answer's text against the rules the call carried; a
+ * breach is filed and thrown, so it is sent back before anyone sees
+ * it. */
+async function judged(dir, c, r, e, k, a, callId, order) {
+  const text = typeof a?.text === "string" ? a.text
+    : typeof a?.answer?.text === "string" ? a.answer.text : null;
+  if (text === null) return;
+  const faults = reviewFaults(c, await answerFaults(c, text,
+    (t) => checkOutput(k, t)));
+  if (faults.length === 0) return;
+  append(dir, toLine(c, r, e, { ...reported(a.costUsd),
+    units: a.units, requestId: a.requestId, order,
+    callId, outcome: "breach", status: 200, door: { ...recordOf(k),
+      breach: faults } }));
+  throw new RuleBreach(k.agent, faults, text);
 }
 
 /** What a call that went wrong cost, as far as can be told: a 5xx,
@@ -264,9 +447,23 @@ function lost(e, r, status) {
     basis: "likely-full" } : { micros: null };
 }
 
+/** Appends a line. A closing line of a Claude call over its expected
+ * cost carries a `flag` with the reasons (LEDGER 4ui); nothing refuses. */
 function append(dir, line) {
+  let out = line;
+  if (line.provider === "anthropic") {
+    const c = usageContext();
+    out = withTruth(line, c.services ?? c.service ?? readService(dir));
+    assertClaude(out); // before any line is written (cost truth)
+  }
+  if (line.provider === "anthropic" && line.outcome !== "pending") {
+    const before = readUsage(dir).filter((l) => l.step === line.step
+      && l.job === line.job && l.callId !== line.callId).length;
+    out = withFlag(out, before);
+  }
   fs.appendFileSync(path.join(dir, USAGE_FILE),
-    `${JSON.stringify(line)}\n`);
+    `${JSON.stringify(out)}\n`);
+  recordSpend(out, usageContext()); // the repository's spend ledger
 }
 
 /** The model a request names: in its path, or in its body. */
@@ -279,7 +476,71 @@ function failed(err, e, r) {
   const words = `${err?.name} ${err?.message}`;
   const outcome = /abort/i.test(words) ? "aborted"
     : /time(d)? ?out/i.test(words) ? "timeout" : "unknown";
-  return { ...lost(e, r), outcome };
+  return { ...lost(e, r), outcome, reason: words };
+}
+
+const PLATFORM_FETCH = globalThis.fetch;
+
+/** Why a fal call cannot work from here, or null. Node's fetch skips
+ * the proxy unless NODE_USE_ENV_PROXY=1, and the proxy is what adds the
+ * fal key: without it the call goes out with a dummy key and fails.
+ * A stubbed fetch (a test) is left alone. */
+export function proxyProblem(provider, env = process.env,
+  f = globalThis.fetch) {
+  const proxied = env.HTTPS_PROXY || env.https_proxy;
+  if (provider !== "fal" || !proxied || f !== PLATFORM_FETCH
+    || env.NODE_USE_ENV_PROXY === "1") return null;
+  return "fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use "
+    + "the proxy, so the proxy cannot add the fal key); set it and run "
+    + "the tool again";
+}
+
+/** The prompt text of a picture or film request body. */
+function promptOf(j) {
+  if (typeof j?.prompt === "string") return j.prompt;
+  const parts = (j?.contents ?? []).flatMap((x) => x.parts ?? []);
+  return parts.map((p) => p.text ?? "").join("\n");
+}
+
+/** Providers whose calls are an agent's thinking: they pass the door. */
+const DOOR_PROVIDERS = new Set(["anthropic", "google"]);
+
+/** The words of a request: its messages or parts and its system. */
+const wordsOf = (j) => [j?.system, j?.messages, j?.contents,
+  j?.requests].filter(Boolean).map((x) => typeof x === "string" ? x
+  : JSON.stringify(x)).join("\n");
+
+/** A provider's JSON answer without the guides line, and the line. */
+export function withoutGuides(buf) {
+  try {
+    const j = JSON.parse(buf.toString("utf8"));
+    const parts = j.content ?? j.candidates?.[0]?.content?.parts ?? [];
+    const said = [];
+    for (const p of parts.filter((x) => typeof x.text === "string")) {
+      const got = takeFollowed(p.text);
+      p.text = got.text;
+      if (got.followed) said.push(got.followed);
+    }
+    if (!said.length) return { buf, followed: null };
+    // an empty text block must not go back to the model in a tool turn
+    const full = (x) => x.text !== "";
+    if (j.content) j.content = j.content.filter(full);
+    else parts.splice(0, parts.length, ...parts.filter(full));
+    return { followed: said.join("; "), empty: parts.length === 0
+      || j.content?.length === 0, buf: Buffer.from(JSON.stringify(j)) };
+  } catch { return { buf, followed: null }; }
+}
+
+/** The text a model answered, from the provider's JSON; null if none. */
+function textOfAnswer(provider, buf) {
+  try {
+    const j = JSON.parse(Buffer.from(buf).toString("utf8"));
+    const parts = provider === "anthropic"
+      ? (j.content ?? []).map((b) => b.text)
+      : (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text);
+    const t = parts.filter((x) => typeof x === "string").join("\n");
+    return t === "" ? null : t;
+  } catch { return null; }
 }
 
 /** `fetch`, with the paid calls metered. A call to any other address
@@ -288,42 +549,129 @@ export async function gatedFetch(url, init = {}) {
   const href = String(url instanceof Request ? url.url : url);
   const method = init.method ?? (url instanceof Request ? url.method
     : "GET");
-  const r = readRequest(href, method, bodyOf(init));
+  const r = readRequest(href, method, bodyOf(init), init.meter);
   if (!r) return fetch(url, init);
+  const held = heldReason(r);
+  if (held) fail(held);
   const c = usageContext();
   const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
     provider: r.provider, model: modelOf(r), body: bodyOf(init),
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);
+  // the pre-make gate (4tp, 4tr): before any call, so nothing is spent
+  const kind = kindOf({ provider: r.provider,
+    model: meterModelOf(r) });
+  if (kind === "pictures" || kind === "video") {
+    assertPremake({ kind, madeBy: "gateway", inputs: [],
+      prompt: promptOf(r.json), checklist: c.checklist },
+    { config: c.premake });
+  }
+  const noProxy = proxyProblem(r.provider);
+  if (noProxy) fail(noProxy);
   const dir = folder(c);
+  // a render names the pool-carrying plan call that made its prompt
+  const render = isRender(r);
+  if (render) {
+    const why = planProblem(c.planId, readUsage(dir));
+    if (why) fail(`job ${c.job ?? "none"}: ${why} (4tz)`);
+  }
+  // only a call that SENDS text can carry the pool: reading a batch's
+  // results sends none, and its line files no pool (W-DOOR)
+  const sends = r.method === "POST";
+  const words = sends ? wordsOf(r.json) : "";
+  const k = DOOR_PROVIDERS.has(r.provider) && sends
+    ? await withGapsFilled(doorOf({ ...c,
+      actionText: c.actionText ?? words }, dir), c) : null;
+  const put = k ? inject(r.provider, bodyOf(init), k)
+    : { delivered: false };
+  // a call that cannot carry the pool is refused, never sent; a picture
+  // or film model is the one listed exception (LEDGER 4tz)
+  if (k && !put.delivered && !put.exempt) {
+    fail(`job ${c.job ?? "none"}: the call cannot carry the pool: `
+      + `${put.why ?? "it was not delivered"}`);
+  }
+  // the cap is held on the request as made, before the door's text
+  if (put.delivered) init = { ...init, body: put.body };
+  const door = render ? { planId: c.planId } : !k ? undefined
+    : put.delivered ? { ...recordOf(k), delivered: true }
+      : { delivered: false, exempt: put.exempt };
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
-  const callId = crypto.randomUUID();
+  let callId = crypto.randomUUID();
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
-    callId, basis: "pending" }));
-  let res;
-  try { res = await fetch(url, init); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId }));
-    throw err;
+    callId, basis: "pending", door }));
+  let res, buf, a, good, cut;
+  // the guides line alone is no answer: asked once more, both counted,
+  // and the second answer is treated as the first
+  for (let asks = 0; ; asks += 1) {
+    try {
+      res = await fetch(url, init);
+      buf = Buffer.from(await res.arrayBuffer());
+    } catch (err) {
+      append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
+        door }));
+      throw err;
+    }
+    const headers = Object.fromEntries([...res.headers]
+      .map(([k, v]) => [k.toLowerCase(), v]));
+    a = readAnswer(r, e, res.status, headers, buf);
+    good = res.status >= 200 && res.status < 300;
+    cut = k && good ? withoutGuides(buf) : { buf };
+    if (!cut.empty || asks > 0) break;
+    append(dir, toLine(c, r, e, { ...a, status: res.status, order,
+      callId, door, outcome: "ok" }));
+    checkCap(c, dir, e, r.provider);
+    callId = crypto.randomUUID();
+    append(dir, toLine(c, r, e, { micros: null, outcome: "pending",
+      order, callId, basis: "pending", door }));
   }
-  const buf = Buffer.from(await res.arrayBuffer());
   const headers = Object.fromEntries([...res.headers]
     .map(([k, v]) => [k.toLowerCase(), v]));
-  const a = readAnswer(r, e, res.status, headers, buf);
-  const good = res.status >= 200 && res.status < 300;
+  if (k && good) {
+    buf = cut.buf;
+    if (cut.followed && door?.pool) door.pool = { ...door.pool,
+      guides: { ...door.pool.guides, followed: shaped(cut.followed) } };
+    const costUsd = a.micros == null ? null : a.micros / 1e6;
+    await judged(dir, c, r, e, k, { ...a, costUsd,
+      text: textOfAnswer(r.provider, buf) }, callId, order);
+  }
   append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
-    outcome: good ? "ok" : "error",
-    ...(good ? {} : lost(e, r, res.status)) }));
+    door, outcome: good ? "ok" : "error",
+    ...(good ? {} : { ...lost(e, r, res.status),
+      reason: `HTTP ${res.status} ${buf.toString("utf8", 0, 200)}` }) }));
   return new Response(buf, { status: res.status, headers: res.headers });
+}
+
+/** A job or machine that was paid for by an earlier call has ended: the
+ * call's line now says how, what it cost and, if it failed, why. No line
+ * of that provider job: nothing is written. */
+export function bookEnd(requestId, end) {
+  const { dir } = folderOf(usageContext());
+  if (!dir) return false;
+  const line = readUsage(dir).filter((l) => l.requestId === requestId
+    && l.outcome !== "pending").at(-1);
+  if (!line) return false;
+  const next = { ...line, at: nowUae(), corrects: true,
+    outcome: end.ok ? "ok" : "error",
+    // a failed job that ran is still charged, so it is held as charged
+    status: end.ok ? line.status : 500,
+    costUsd: end.costUsd ?? line.costUsd,
+    ...(end.reason ? { reason: String(end.reason) } : {}) };
+  fs.appendFileSync(path.join(dir, USAGE_FILE),
+    `${JSON.stringify(next)}\n`);
+  recordSpend(next, usageContext());
+  return true;
 }
 
 /** The same gateway for the Http seam of packages/media-gen. */
 export async function gatedHttp(r) {
   const res = await gatedFetch(r.url, { method: r.method,
-    headers: r.headers, ...(r.bytes ? { body: r.bytes }
+    headers: r.headers, ...(r.meter ? { meter: r.meter } : {}),
+    ...(r.signal ? { signal: r.signal } : {}),
+    ...(r.bytes ? { body: r.bytes }
       : r.body === undefined ? {} : { body: r.body }) });
   const headers = {};
   res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
@@ -331,33 +679,71 @@ export async function gatedHttp(r) {
     body: new Uint8Array(await res.arrayBuffer()) };
 }
 
+/** One run of a command seat; an answer that is the guides line alone is
+ * asked once more, and costs what both cost. */
+async function asked(run, k) {
+  const a = await run(k);
+  const at = typeof a?.text === "string" ? a : a?.answer;
+  if (typeof at?.text !== "string" || !at.text.includes("<guides>")
+    || takeFollowed(at.text).text !== "") return a;
+  const b = await run(k);
+  const both = [a.costUsd, b.costUsd].every(Number.isFinite);
+  return { ...b, costUsd: both ? a.costUsd + b.costUsd : null };
+}
+
 /** A paid call that is not an HTTP request of ours (the Claude command
  * line, which holds the credential itself): the same gateway as
- * `gatedFetch`. `spec` is { provider, model, estimateUsd }; `run` makes
+ * `gatedFetch`. `spec` is { provider, model, estimateUsd }, the
+ * estimate a number or a function of what the door packed; `run` makes
  * the call and returns { costUsd, units?, requestId? }. The cap is
  * checked on the estimate before `run`; a pending line is written
  * first (write-ahead, like `gatedFetch`), so a run that is stopped
  * still leaves the record of the call; the answer line closes it,
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
-  const c = usageContext();
+  // `query` is the task's words: the door retrieves passages for them
+  const c = { ...usageContext(), ...defined({ query: spec.query,
+    stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
+    actions: spec.actions && [...(usageContext().actions ?? []),
+      ...spec.actions], actionText: spec.actionText }) };
+  if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
+  const k = await withGapsFilled(doorOf(c, dir), c);
+  // the estimate may depend on what the door packed into the call
+  const est = typeof spec.estimateUsd === "function"
+    ? spec.estimateUsd(k) : spec.estimateUsd;
+  const norm = typeof spec.expectTokensIn === "function"
+    ? spec.expectTokensIn(k) : spec.expectTokensIn;
   const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
-    micros: Math.round(spec.estimateUsd * 1e6) };
+    micros: Math.round(est * 1e6),
+    ...(norm > 0 ? { expectTokensIn: Math.round(norm) } : {}) };
   const r = { provider: spec.provider };
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   const callId = crypto.randomUUID();
+  const door = { ...recordOf(k), delivered: true };
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
-    callId, basis: "pending" }));
+    callId, basis: "pending", door }));
   let a;
-  try { a = await run(); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId }));
+  try { a = await asked(run, k); } catch (err) {
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
+      door }));
     throw err;
   }
-  append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
-    units: a.units, requestId: a.requestId, basis: "reported", order,
-    callId, outcome: "ok", status: 200 }));
-  return a;
+  // the guides the seat says it followed, off the answer and onto the
+  // call's record (4zn)
+  const followed = shaped(stripAnswer(a) ?? a?.followed);
+  if (followed) door.pool = { ...door.pool,
+    guides: { ...door.pool.guides, followed } };
+  if (followed && k.gaps?.length && !isFilling()) {
+    keepResults(gapDir(process.env, c.root), k.gaps, followed);
+  }
+  await judged(dir, c, r, e, k, a, callId, order);
+  append(dir, toLine(c, r, e, { ...reported(a.costUsd),
+    units: a.units, requestId: a.requestId, order,
+    callId, outcome: "ok", status: 200, door }));
+  // the call's id goes back to the caller: a render names it as its plan
+  return a && typeof a === "object" && !Array.isArray(a)
+    ? Object.assign(a, { callId }) : a;
 }

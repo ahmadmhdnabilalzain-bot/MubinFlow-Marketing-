@@ -160,6 +160,7 @@ function lifecycleRow(stage, a, id) {
   if (a.waivedBy !== undefined) row.waivedBy = a.waivedBy;
   row.release = a.release;
   if (a.releasedBy !== undefined) row.releasedBy = a.releasedBy;
+  if (a.releaseSeat !== undefined) row.releaseSeat = a.releaseSeat;
   row.feeds = list(a.feeds);
   return row;
 }
@@ -173,6 +174,12 @@ function pieceConstants(stages) {
     constant('MARKETING_PIECE_DECLARES', p.declares),
     '/** The conditions the language of a slot declares of its piece. */',
     constant('MARKETING_PIECE_LANGUAGES', p.languages),
+    '/** Documents that are not a slot\'s piece but that the client',
+    ' * approves by the same preview, reminder and silence rule (LEDGER',
+    ' * 4ry, 4sy): the search order\'s change set. They start no slot. */',
+    'export const MARKETING_SILENCE_DOCUMENTS: readonly string[] =',
+    '  ["seo-change-set"];',
+    '',
     '/** The documents a slot of each kind starts, in order of work. */',
     constant('MARKETING_PIECE_DOCUMENTS', p.documents),
     '/** Documents that start only where a slot declares one of these. */',

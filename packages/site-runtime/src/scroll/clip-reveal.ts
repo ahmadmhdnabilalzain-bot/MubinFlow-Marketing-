@@ -31,7 +31,10 @@ export function mountClipReveal(root: ParentNode, env: Env,
     // The layout box is measured, not painted: a clipped box has no
     // visible area for IntersectionObserver.
     if (r.width === 0 && r.height === 0) return false;
-    const vis = Math.min(r.bottom, h * 0.9) - Math.max(r.top, 0);
+    // at the end of the page nothing scrolls further up: the whole
+    // screen counts, or the last items would stay clipped for ever
+    const end = scrollY + h >= document.documentElement.scrollHeight - 2;
+    const vis = Math.min(r.bottom, end ? h : h * 0.9) - Math.max(r.top, 0);
     return vis >= Math.min(r.height, h) * 0.15 && vis > 0;
   };
   const reveal = (e: HTMLElement) => {

@@ -1,5 +1,7 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
-  test: { testTimeout: 60000, hookTimeout: 60000 },
+  test: {
+    exclude: [...configDefaults.exclude, ".claude/**"],
+    testTimeout: 60000, hookTimeout: 60000 },
 });

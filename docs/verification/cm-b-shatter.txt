@@ -1,0 +1,62 @@
+cm-b-shatter: shards that burst as the page scrolls (closes I08)
+Run: 20 December 2026, headless Chromium (software GL), real three.js,
+the real mountShatter on a tall page. The object is made in code: a
+hexagonal prism, cut offline by asset-pipe's fracture into 40 Voronoi
+shards and written as one glb (136396 bytes; lab/cap-map/web-b/
+cm-b-shatter/shards.glb). No model step, no fal call: spend USD 0.00
+(no spend lines to file).
+
+Code: packages/asset-pipe/src/fracture.ts (+ one export line),
+packages/site-runtime/src/web-b/shatter/{index,shader}.ts (+ one
+export line), scripts/make-shatter-glb.ts.
+Tests: asset-pipe src/fracture.test.ts (12, node); site-runtime
+tests/web-b-shatter.test.ts (12, node) and tests/web-b-shatter.browser.
+test.ts (5, Chromium; page script tests/web-b-shatter-entry.ts).
+Outputs: lab/cap-map/web-b/cm-b-shatter/ (numbers.json, shards.glb,
+stop-0, 25, 50, 75, 100, hold, back and burst pictures).
+
+Before: all three test files fail on the base (module ./fracture and
+../src/web-b/shatter not found, 0 tests ran). After: 12 of 12, 12 of
+12 and 5 of 5 pass; whole asset-pipe package 5 files, 33 tests pass
+(3 skipped, as before); whole site-runtime package 34 files, 378
+tests pass (2 skipped, as before); tsc --noEmit passes for both
+packages, both configs; check-lines and pool ingest-check pass.
+
+1. Shards are watertight: every directed edge of every shard of a box
+   (24 shards) and a prism (24 shards) is met once with its reverse
+   once; 64 shards of a box stay closed. A solid with a face removed
+   is reported open, so the check can fail.
+2. Total volume kept: shard volumes sum to the whole within 1e-9
+   (box 24 units cubed, hexagonal prism exact).
+3. Same seed gives the same shards; another seed does not. Cut faces
+   are flagged inner (second material), original faces outer.
+4. Count capped by tier: a file of 80 shards moves 48 groups on a
+   full tier and 16 on a phone; a request above the cap is held to
+   it. No shard is lost: 60 shards on a 16 cap all keep a group, all
+   16 groups used, the extras riding with the nearest kept shard.
+5. Scroll sets the burst: the burst is a pure function of scroll (no
+   clock), is zero up to 10 per cent of the scroll, never decreases,
+   later shards start later, and is complete at the end. The vertex
+   shader carries the same constants and attributes.
+6. Reduced motion shows the whole object: plan form "still", burst 0
+   for any scroll (0.3, 1, 5, NaN); poses are identity. No WebGL,
+   data saver, low memory and a single shard keep the poster.
+7. Live: scroll stops 0, 25, 50, 75, 100 per cent, 800 x 600. Pixels
+   differing from the background, widest ink span in px:
+   stop 0: 16367 / 140    25: 20966 / 172    50: 69834 / 370
+   75: 106149 / 552       100: 109222 / 588
+   Every pair of the five frames differs by 10331 to 127096 pixels.
+   Scroll 0 and 8 per cent are identical (0 pixels differ): the
+   object is whole through the hold. Scrolling out and back to 30
+   per cent reproduces the frame (0 differing).
+8. Live tiers: the prism of 40 shards shows data-shatter-groups 40;
+   with phone settings 16; a second file of 60 shards on desktop 48.
+   Reduced motion: progress stays 0.000 after scrolling 1500 px,
+   object 138 px wide.
+
+Rows closed: I08 (named for the lead to close; no row file edited).
+Left open: the fracture cuts convex solids only (box, prism, or a
+hull); a non-convex object is cut by its hull or in convex parts. The
+burst is proved on a made prism, not a model from a tool. Shards fall
+by a fixed rule, with no collisions or floor. The shard sound named in
+the rival's row belongs to cm-b-audio. No picture is judged.

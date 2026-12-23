@@ -1,0 +1,44 @@
+FIX-AR live run (LEDGER 4kg), 2026-12-20.
+Case: one English and Arabic Instagram caption pair for a fictional
+UAE perfume shop (Amber Lane Perfumes, Dubai Marina). No dialect was
+asked for.
+What is real: the seat command (tools/claude-seat.mjs), the metered
+usage gateway (job INT-pool-fix-ar, cap USD 0.50), Claude Sonnet 5.5
+for the draft, and the generation loop under the shipped review hold
+(4ts). The system text is skills/copywriter/SKILL.md plus
+skills/copywriter/frameworks/arabic-craft.md as edited by this unit.
+The seat-work list (org/seat-work.json) names no caption step, so the
+run uses its one open drafting lane (work reply, step prefix support-)
+with service social; a caption row there is for the lead to add.
+Command: NODE_USE_ENV_PROXY=1 node --import tsx go.mjs <dir>, where
+go.mjs sets MF_JOBS_ROOT, writes the 0.50 cap and calls main() of
+tools/claude-seat.mjs with --model claude-sonnet-5-5 --role copywriter
+--work reply --step support-caption-perfume --service social.
+Result line: wrote out.md; review held (4ts); cost USD 0.2318
+Loop steps: pool done, draft done, review held, adjust held, final
+held. Spend USD 0.2318 of the USD 0.50 cap.
+==================================================================
+DRAFT (not final; the review is held)
+==================================================================
+EN:
+Oud and amber, together in a new collection. Amber Lane launches it this Thursday at our shop in Dubai Marina. Visit us and try each scent on your skin before you choose.
+#AmberLane #OudAndAmber
+
+AR:
+العود والعنبر معًا في تشكيلة جديدة. تُطلق Amber Lane مجموعتها الجديدة يوم الخميس في متجرنا في دبي مارينا. زورونا وجرّبوا كل عطر على بشرتكم قبل أن تختاروا.
+#AmberLane #OudAndAmber
+
+GLOSS:
+Oud and amber together in a new collection. Amber Lane launches its new collection on Thursday at our shop in Dubai Marina. Visit us and try each scent on your skin before you choose. (Written in standard Arabic with no dialect. The brand name and both hashtags stay in Latin letters.)
+
+==================================================================
+CHECKS READ BY THE RUN'S OWNER
+==================================================================
+- Arabic is formal Modern Standard Arabic: pronouns and verbs are
+  standard (تُطلق, زورونا, جرّبوا, تختاروا); no spoken-Arabic word.
+- dialectIn(arabic) from tools/lib/dialect-markers.mjs returns [] (no
+  dialect marker found).
+- The brand name stays Latin in the Arabic line: "Amber Lane" appears
+  in Latin letters; no Arabic-letter spelling of it appears (4pu).
+- The draft is not shipped: the Arabic gate (4me) record is not filed,
+  so the Arabic is not shown to any client.

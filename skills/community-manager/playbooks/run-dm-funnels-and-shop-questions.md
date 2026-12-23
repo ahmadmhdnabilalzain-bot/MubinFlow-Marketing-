@@ -1,5 +1,7 @@
 # Playbook: DM funnels, keyword triggers and shop questions
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 A post or ad says "comment WORD and we send the link", a person asks a
@@ -13,9 +15,10 @@ Specialist owns the flow build and the lead system.
 ## Live replies come first
 
 A person who writes to the account is answered when the message
-arrives, not through a funnel. Read the thread, answer inside 15
-minutes from the client-confirmed reply sheet in the language used
-(Gulf Arabic or English), and log it ([live flow](triage-the-shift.md)).
+arrives, not through a funnel. Read the thread, answer inside the
+reply window ([operating principles](../SKILL.md#operating-principles))
+from the client-confirmed reply sheet in the language used (formal
+Arabic or English), and log it ([live flow](triage-the-shift.md)).
 A complaint, refund, health or legal question, a price or offer the
 client did not confirm, anger or abuse is not answered: it goes to the
 client and the Account Manager. WhatsApp is not answered here. The

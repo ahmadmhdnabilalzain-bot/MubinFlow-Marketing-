@@ -2,7 +2,7 @@
 
 ## Trigger
 
-A client says they are leaving, pauses the retainer, or the paid term
+A client says they are leaving, pauses the package, or the paid term
 ends (there is no notice period and no auto-renewal). Also when the health score
 shows a leave signal and the
 managing-director agent decides to prepare a close ([account
@@ -24,7 +24,7 @@ our own order of work [judgment].
 ## Inputs
 
 The signed contract and scope, the client's message and its date, the
-`engagement-log`, open `work-request` and `change-order` items, the
+`engagement-log`, open `work-request` and `request-routing` items, the
 latest `client-report`, the month position (see
 `packages/engine/src/marketing/money-views.ts`), the access list from
 onboarding, and the licence record for assets
@@ -48,7 +48,7 @@ onboarding, and the licence record for assets
    date, say you will close cleanly. Never argue or sell in this
    message. Make no retention offer and no discount (4ch). Done when the
    reply is logged.
-3. **List open work.** Each live piece, request and change order with
+3. **List open work.** Each live piece, request and new order with
    status: finished, finishing before the end date, stopped. For each
    stopped piece say what is owed and what the client keeps. Done when
    no item is "in progress" without a decision.
@@ -111,7 +111,7 @@ onboarding, and the licence record for assets
   [commercial basics](../frameworks/commercial-basics.md); never hold
   access, files or data back as leverage.
 - The client wants the agency to keep running the ads for a short
-  period: that is a change order, not part of the close.
+  period: that is a new order, not part of the close.
 
 ## Failure modes
 

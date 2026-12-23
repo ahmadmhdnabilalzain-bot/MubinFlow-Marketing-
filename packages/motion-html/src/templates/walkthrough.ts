@@ -68,8 +68,8 @@ function words(p: Plan): { html: string; anims: Anim[] } {
 /** Plan a walkthrough from a spec and the brand; the spec is checked
  * against every rule of sheet A and refused when it breaks one. */
 export function walkthroughPlan(t: BrandTokens,
-  input: WalkthroughInput, sizes?: Map<string, Size>,
-  notes?: NoteCheck): Plan {
+  input: WalkthroughInput, sizes: Map<string, Size> | undefined,
+  notes: NoteCheck): Plan {
   const spec = input as { screens?: { id: string; file: string }[] };
   const found = sizes ?? new Map((spec.screens ?? []).map((s) =>
     [s.id, imageSize(s.file)] as const));
@@ -78,7 +78,8 @@ export function walkthroughPlan(t: BrandTokens,
 }
 
 export function walkthrough(t: BrandTokens, input: WalkthroughInput,
-  sizes?: Map<string, Size>, notes?: NoteCheck): WalkthroughPiece {
+  sizes: Map<string, Size> | undefined,
+  notes: NoteCheck): WalkthroughPiece {
   const p = walkthroughPlan(t, input, sizes, notes);
   const parts = [deviceFrame(p), screenFlow(p), calloutLayer(p),
     cursorLayer(p, t.colours.ink)];

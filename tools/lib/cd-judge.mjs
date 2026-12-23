@@ -4,6 +4,7 @@
 // itself: the judge is told the counts and may not change them). The
 // model call is given in by the tool that judges, never made here.
 import fs from 'node:fs';
+import { judgeText } from './ui-bans.mjs';
 import { register } from 'tsx/esm/api';
 
 // The contract is TypeScript: load it whether or not the tool was
@@ -54,10 +55,9 @@ export function pieceFromCapture(manifest) {
   const head = top.find((s) => s.heading?.trim());
   if (!head) throw new Error('the capture has no heading above the fold');
   const ctas = [...new Set(v.sections.flatMap((s) => s.buttons))]
-    .slice(0, 20);
+;
   const copy = v.sections.flatMap((s) => [s.heading, s.text])
-    .map((t) => (t ?? '').trim()).filter(Boolean)
-    .map((t) => t.slice(0, 1200)).slice(0, 60);
+    .map((t) => (t ?? '').trim()).filter(Boolean);
   return { headline: head.heading, ctas, copy,
     focal: c.marketingCdFocal(v) };
 }
@@ -86,6 +86,9 @@ export function cdTask({ kind, lang, piece, brief, aspects }) {
     + `${JSON.stringify(counts.passive)}; focal points above the fold `
     + `${counts.focal ?? 'not counted (no layout)'}; numbers not in the `
     + `brief ${JSON.stringify(counts.invented)}.`,
+  'Banned patterns (LEDGER 4se, 4sh); a breach sets template.yes to '
+    + 'true and is named in its reason: ' + judgeText(['visual', 'copy',
+      'picture']),
   'Score each aspect from 0 to 10 as a senior creative director would, '
     + 'never as a beginner. Judge only what you see and read. A claim '
     + 'the brief does not hold scores nothing.', ...asked,
@@ -102,14 +105,15 @@ export function cdTask({ kind, lang, piece, brief, aspects }) {
 export const faultsOf = (piece, brief, template) => ({ template,
   headline: piece.headline, ctas: piece.ctas, copy: piece.copy,
   brief: [...brief.facts, ...brief.results], focal: piece.focal?.count
-    ?? null, hasResult: brief.results.length > 0 });
+    ?? null, hasResult: brief.results.length > 0,
+  ...(piece.signed?.length ? { signed: piece.signed } : {}) });
 
-/** One line of the judge's words, cut to what the contract holds. */
-const text = (v, at, max = 500) => {
+/** One line of the judge's words, whole. */
+const text = (v, at) => {
   if (typeof v !== 'string' || !v.trim()) {
     throw new Error(`rubric: ${at} is missing`);
   }
-  return v.replace(/\s+/g, ' ').trim().slice(0, max);
+  return v.replace(/\s+/g, ' ').trim();
 };
 
 /** The judge's answer as scores, critiques, template and notes; throws
@@ -129,16 +133,16 @@ export function parseCd(answer, aspects) {
     const k = j.critique?.[a] ?? {};
     critique[a] = { visual: text(k.visual, `${a}.visual`),
       copy: text(k.copy, `${a}.copy`),
-      critique: text(k.critique, `${a}.critique`, 800) };
+      critique: text(k.critique, `${a}.critique`) };
   }
   if (typeof j.template?.yes !== 'boolean') {
     throw new Error('rubric: template.yes is missing');
   }
   return { scores, critique, template: { yes: j.template.yes,
-    reason: text(j.template.reason, 'template.reason', 300) },
-  notes: { concept: text(j.notes?.concept, 'notes.concept', 600),
-    copy: text(j.notes?.copy, 'notes.copy', 600),
-    art: text(j.notes?.art, 'notes.art', 600) } };
+    reason: text(j.template.reason, 'template.reason') },
+  notes: { concept: text(j.notes?.concept, 'notes.concept'),
+    copy: text(j.notes?.copy, 'notes.copy'),
+    art: text(j.notes?.art, 'notes.art') } };
 }
 
 export function median(xs) {
@@ -173,11 +177,12 @@ export function buildCd({ kind, lang, judge, costUsd, piece, brief,
   const counts = c.marketingCdCount(f);
   const all = c.marketingCdAspectsOf(kind);
   const math = c.marketingCdMath(kind, f.hasResult, r.scores, counts,
-    r.template.yes);
+    r.template.yes, c.marketingCdSigned(piece.headline, piece.signed));
   return c.MarketingCdVerdict.parse({ kind, lang, judge, runs: runs.length,
     costUsd, piece: { headline: piece.headline, ctas: piece.ctas,
       copy: piece.copy, facts: brief.facts, results: brief.results,
-      focal: piece.focal ?? null },
+      focal: piece.focal ?? null,
+      ...(piece.signed?.length ? { signedHeadlines: piece.signed } : {}) },
     critique: all.map((a) => aspects.includes(a) ? { aspect: a,
       score: r.scores[a], ...r.critique[a] } : { aspect: a, score: null,
       visual: 'not applicable', copy: 'not applicable',

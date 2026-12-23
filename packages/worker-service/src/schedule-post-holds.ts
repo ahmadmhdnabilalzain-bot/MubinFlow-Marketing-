@@ -1,0 +1,37 @@
+// A hold is not a try: the post is judged before it is queued, waits while
+// the cause stands, and goes on by itself once it clears. The client is
+// told once for each cause and the team has the matter.
+import { tell, type ContentPiece, type Run } from "./schedule-core";
+import { clearMatter, fileMatter } from "./schedule-post-matter";
+import { postHolds } from "./schedule-post-release";
+import * as say from "./schedule-order-texts";
+
+export const heldWhy = (why: string[]) => why.includes("send-failed")
+  ? "we could not send it yet"
+  : why.includes("client-paused")
+    ? "your account is paused, and it goes once the pause ends"
+    : why.includes("tiktok-choices-missing")
+    ? "your TikTok choices for it are missing"
+    : "it did not pass our checks";
+
+/** Whether the post waits; said and filed when it does. */
+export async function heldBeforeQueue(r: Run, x: ContentPiece):
+  Promise<boolean> {
+  let why: string[];
+  try {
+    why = await postHolds(r.e, { client: r.client, order: r.order,
+      piece: x.id, platform: x.platform, words: x.caption,
+      fingerprint: x.fingerprint, how: r.s.approvals[x.id]!.how, at: r.at });
+  } catch {
+    return true; // a read failed: judged again at the next tick
+  }
+  if (why.length === 0) {
+    await clearMatter(r.e, r.client, r.order, x.id, r.at);
+    return false;
+  }
+  r.s.held[x.id] = why;
+  await fileMatter(r.e, r.client, r.order, x.id, why.join(", "), r.at);
+  await tell(r, `held/${x.id}/${why.join("-")}`,
+    say.held(x.id, heldWhy(why)));
+  return true;
+}

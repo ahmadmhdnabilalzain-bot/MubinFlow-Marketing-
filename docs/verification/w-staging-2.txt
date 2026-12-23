@@ -1,0 +1,49 @@
+filed: 2026-12-21
+W-STAGING-2: staging sign-in and deploy, 2026-12-21 (UTC)
+
+Deploy: the staging web service now deploys the integration branch
+(claude/magical-wright-yhgtbn, commit 8ba28ad2b). The build on Render
+passed and the deploy went live at 13:49Z (about 23 minutes to build).
+
+1. Sign-in page   GET /marketing/sign-in -> 200
+   The text "Sign-in is not yet connected" is gone. The page shows
+   "Sign in by e-mail / We send a code to your address / E-mail
+   address / Send me a code". No e-mail was sent, no account made.
+
+2. Health         GET /marketing/health -> 200
+   {"ok":true,"maintenance":false}
+   Real path: /marketing/health (the app is served under the base path
+   /marketing). /health answers 307 to it. It was 404 before: the old
+   deployed commit had no health route.
+
+3. Memory, one request to each main page (Render metrics API,
+   1-minute samples, new instance, limit 2048 MiB):
+   13:50Z 399.8 MiB (just started)
+   13:51Z 540.8 MiB (after the requests below)
+   13:52Z 546.2 MiB
+   Requests (status, time): / 200 0.45s; /sign-in 200 0.41s;
+   /sign-up 200 2.9s; /start 200 0.83s; /support 200 0.29s;
+   /robots.txt 200; /health 200. /join and /gallery are 404 (no such
+   page at those paths). Signed-in pages were not requested.
+   The previous instance (old commit) idled at about 310 MiB.
+
+Round 2 (14:42Z), start script and heap cap
+- The web start script now adds --import=tsx to NODE_OPTIONS and keeps
+  what the host gives it (test: apps/web/tests/start-script.test.ts;
+  it failed on the old script, passes now).
+- The service's NODE_OPTIONS is now --max-old-space-size=768 (a cap for
+  each Node process; two processes of about 550 MB fit inside 2048 MB).
+- The start line in the Render log reads:
+  NODE_OPTIONS="$NODE_OPTIONS --import=tsx" next start -p 10000
+- Deploy of commit b8054ce3b (this branch: the integration branch plus
+  the start-script change) went live 14:42Z. An earlier deploy of
+  7ab35cd48 failed to build: the new test did not type-check under
+  next build. Fixed in b8054ce3b; a local next build passes.
+- Health /marketing/health -> 200. Sign-in page shows the e-mail form.
+  /marketing/sign-up 200, /support 200 (/ and /start redirect).
+- Memory, new instance after one request to each page: 539 MiB, then
+  544 MiB (limit 2048 MiB). The previous instance sat at 569 MiB.
+- Supabase auth site URL and redirect allow-list: not read. The
+  Supabase management API answers 401 here (no token) and the
+  connected Supabase tools have no auth-settings read. Nothing was
+  changed there.

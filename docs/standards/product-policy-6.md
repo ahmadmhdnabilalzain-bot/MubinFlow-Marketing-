@@ -23,7 +23,7 @@ When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
 #### `came-by-proposal`
-Row: client-brief needs proposal (draft).
+Row: client-brief needs proposal-draft (draft).
 When: the client came by a proposal.
 Holds when in scope: the client's profile says so.
 
@@ -104,7 +104,7 @@ When: the client runs that channel.
 Holds when in scope: email-and-messaging.
 
 #### `service-sold-alone`
-Row: change-order needs service-plan (signed-off).
+Row: request-routing needs service-plan (signed-off).
 When: the client bought one service alone.
 Holds when in scope: standalone.
 

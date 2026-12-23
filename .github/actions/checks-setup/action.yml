@@ -1,0 +1,36 @@
+# What the checks need on a fresh runner, shared by every job that runs
+# a part of `npm run check`. Check out with fetch-depth: 0 first.
+name: checks setup
+description: Node, system and Python packages, Chromium
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: pnpm
+    - shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          ffmpeg hunspell hunspell-ar espeak-ng
+    - name: Python packages of the caption and reframe tools
+      shell: bash
+      run: >-
+        python3 -m pip install --break-system-packages
+        -r tools/py/requirements.txt
+    - shell: bash
+      run: pnpm install --frozen-lockfile
+    - shell: bash
+      run: pnpm exec playwright install --with-deps chromium
+    - name: Point the browser tests at that Chromium
+      shell: bash
+      run: |
+        at=$(node -e "console.log(require('playwright').chromium.executablePath())")
+        echo "MARKETING_SITE_CHROMIUM=$at" >> "$GITHUB_ENV"
+        echo "MARKETING_STUDIO_CHROMIUM=$at" >> "$GITHUB_ENV"
+    # the tool tests render through the studio; they use its fonts only,
+    # so eleven jobs do not each ask the picture host for its media
+    - shell: bash
+      run: pnpm --filter @payroll/marketing-studio assets --fonts

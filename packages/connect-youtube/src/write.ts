@@ -10,9 +10,12 @@ import {
 import { send, isId, type Ans } from "./call";
 import { commentOf, moderateOn, replyTo, waiting } from "./comments";
 import { HOST, PLATFORM, type YtCtx } from "./ctx";
-import { once } from "./ledger";
+import { once, sendOnce } from "./ledger";
 import { ytPublish } from "./publish";
 import { authed } from "./session";
+
+/** The states a post holds once it is cleared to go out. */
+const APPROVED: readonly string[] = ["ready", "scheduled", "publishing"];
 
 type Writes = Pick<MarketingConnector, "publish" | "removePost" | "reply"
   | "moderate" | "listConversations">;
@@ -35,6 +38,9 @@ async function publish(ctx: YtCtx, client: string,
   const post = p.value;
   if (post.client !== client) return marketingRefuse("client-mismatch",
     "that post belongs to another client");
+  if (!APPROVED.includes(post.state)) return marketingRefuse(
+    "not-permitted", `a post in state "${post.state}" is not approved, `
+    + "so it is not published");
   if (post.platform !== PLATFORM) return marketingRefuse(
     "operation-not-offered", `${post.platform} is not published to here`);
   if (post.words !== undefined && !marketingIsPlainText(post.words)) {
@@ -80,8 +86,9 @@ async function talk(ctx: YtCtx, client: string, i: {
     reply ? i.conversationId : i.commentId);
   if (!c.ok) return c;
   return once(ctx, client, i.idempotencyKey, reply ? "reply" : "moderate",
-    i, () => authed(ctx, client, async (token) => reply
-      ? replyTo(ctx, client, token, c.comment, String(i.words))
+    i, (steps) => authed(ctx, client, async (token) => reply
+      ? sendOnce(steps, "reply", "YouTube said:", () => replyTo(ctx,
+        client, token, c.comment, String(i.words)))
       : moderateOn(ctx, client, token, c.comment, i.action as "hide")));
 }
 

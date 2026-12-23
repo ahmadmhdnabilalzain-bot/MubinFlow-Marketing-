@@ -6,6 +6,7 @@ import { z } from "zod";
 import { text } from "./primitives";
 import { MarketingMakeKey } from "./marketing-tools-make";
 import { MarketingPieceKey } from "./marketing-tools-media";
+import { boundedText } from "./marketing-bounds";
 
 /** The roles that may call each act. A pass is its own agent's. */
 export const MARKETING_FINISH_CALLERS = {
@@ -29,7 +30,7 @@ export const MARKETING_FINISH_LIMITS = { timesMax: 12,
   timeMax: 600 } as const;
 
 /** A stored file of the client: `client/purpose/name.ext`. */
-const Ref = text(1, 160);
+const Ref = boundedText(1, 160, "id");
 
 /** The timeline is data in a stored file; the act is a job that
  * answers at once, and `wait` has the job's result. */
@@ -40,13 +41,14 @@ export const MarketingFilmFinishInput = z.strictObject({
   piece: MarketingPieceKey,
   key: MarketingMakeKey.optional(),
   timeline: Ref.optional(),
-  profile: text(1, 80).optional(),
+  profile: boundedText(1, 80, "id").optional(),
   /** `export-picture`: the placements (delivery profiles) to write. */
-  profiles: z.array(text(1, 80)).min(1).max(8).optional(),
+  // bound: guard: files one export call renders
+  profiles: z.array(boundedText(1, 80, "id")).min(1).max(8).optional(),
   draft: z.boolean().optional(),
   times: z.array(z.number().min(0).max(MARKETING_FINISH_LIMITS.timeMax))
     .max(MARKETING_FINISH_LIMITS.timesMax).optional(),
-  job: text(1, 80).optional(),
+  job: boundedText(1, 80, "id").optional(),
 }).superRefine((v, ctx) => {
   const bad = (path: string, message: string) =>
     ctx.addIssue({ code: "custom", path: [path], message });

@@ -1,0 +1,70 @@
+FIX-SOCIAL-ORDER: live proof and counts (LEDGER 4kg, 4vd)
+
+Live run: packages/host-prod/tests/live-fix-social-order.test.ts, one
+social order through the real job machine (runJobs), the host's
+database as the record store, the real order watch and the
+scheduler's real order rules (runOrderRules). Only the makers, the
+senior seat and the client's acts are stood in. Run with
+LIVE_OUT=<file> to write the story below.
+
+== day 0: brief confirmed, not paid
+2026-12-01T08:00:00.000Z unpaid: step=payment since=2026-12-01T08:00:00.000Z made=false pieces= ran=not-connected,done,not-connected,waiting-client
+== day 31: paid. The first set is made; the seat is down midway (a crash)
+2027-01-01T08:00:00.000Z paid, crash midway: step=paid since=2027-01-01T08:00:00.000Z made=false pieces=p1:waiting,p2:held,p3:held ran=not-connected,done,not-connected,retrying
+made after the crash: makeSet calls=1, pieces kept=p1/passed,p2/todo,p3/todo
+== retry: nothing is made twice
+2027-01-01T11:00:00.000Z retry: step=paid since=2027-01-01T08:00:00.000Z made=true pieces=p1:waiting,p2:held,p3:waiting ran=not-connected,not-connected,done
+makeSet calls=1 (must be 1), seat calls=6
+== the client reopens the brief the day after paying: the order waits on them again; the old payment wait date must not close it
+2027-01-01T12:00:00.000Z RULES brief reopened, day 31: [] closed=false
+== a double comment on one piece in one tick
+2027-01-01T13:00:00.000Z double act: step=paid since=2027-01-01T08:00:00.000Z made=true pieces=p1:waiting,p2:held,p3:waiting ran=not-connected,not-connected
+client was told: p1/busy/a2
+== the held piece: the agency is told, the seat is asked again each day, then it is released
+agency queue: {"client":"demo-bakery","order":"o1","piece":"p2","seat":"account-manager","kind":"piece-held","status":"open","reasons":["tone is off for the brand"],"at":"2027-01-01T11:00:00.000Z","by":{"kind":"system","id":"social-order"}}
+2027-01-02T14:00:00.000Z day +1: step=paid since=2027-01-01T08:00:00.000Z made=true pieces=p1:waiting,p2:held,p3:waiting ran=not-connected,not-connected
+2027-01-03T15:00:00.000Z day +2: step=paid since=2027-01-01T08:00:00.000Z made=true pieces=p1:approved,p2:waiting,p3:approved ran=not-connected,not-connected
+2027-01-04T16:00:00.000Z day +3: step=paid since=2027-01-01T08:00:00.000Z made=true pieces=p1:approved,p2:waiting,p3:approved ran=not-connected,done,not-connected
+queue after release: {"client":"demo-bakery","order":"o1","piece":"p2","seat":"account-manager","kind":"piece-held","status":"released","reasons":["tone is off for the brand"],"at":"2027-01-01T11:00:00.000Z","by":{"kind":"system","id":"social-order"},"releasedAt":"2027-01-03T15:00:00.000Z"}
+== 31 days in progress, brief confirmed: never closed
+2027-02-04T16:00:00.000Z RULES day 31 in progress: [] closed=false
+== silence for 31 days after payment with the brief reopened: the close still works, and the job's later save cannot undo it
+2027-02-04T16:00:00.000Z RULES 30 days of silence: ["o1: closed"] closed=true
+close marker: {"client":"demo-bakery","order":"o1","at":"2027-02-04T16:00:00.000Z"}
+2027-02-04T17:00:00.000Z tick after the close: step=paid since=2027-01-01T08:00:00.000Z made=true pieces=p1:approved,p2:waiting,p3:approved ran=not-connected,done,not-connected
+senior seat calls after the close: 0
+
+What the run shows, item by item
+1. Paid after 31 days of waiting: the record moves to step "paid" with
+   the day of payment as `since`; the brief reopened the next day did
+   not close the order (rules: closed=false).
+2. After 30 days of silence the close works; the once-only close
+   record exists and the job's tick after it saved the record with
+   closed kept and called the senior seat 0 times.
+3. Double act (comment then approve) on p1 in one tick: both settled,
+   the client was told (p1/busy/a2), the revision was made once.
+4. p2 was returned by the seat: held, the agency's queue has the
+   reasons, the seat is asked again once a day, p2 was released on the
+   second recheck and its queue item marked released.
+5. The seat went down midway: pieces were kept as made (p1 passed,
+   p2 and p3 still to judge); the retry called makeSet 0 more times.
+6, 7. Tests only (apps/web ads-form-own-order, marketing
+   renewal-notify-fails); not part of the order story.
+
+Counts before -> after (vitest, this session)
+  worker-service  308 passed, 1 skipped -> 316 passed, 1 skipped
+  host-prod       224 passed, 1 failed*, 3 skipped -> 228 passed,
+                  3 skipped
+  marketing       2846 passed -> 2848 passed
+  apps/web        non-e2e files: 776 passed, 7 failed in one full run
+                  (before: no full run finished; e2e files fail at
+                  once for want of a browser and server, excluded).
+                  3 of the 7 fail on the untouched tree too
+                  (client-numbers study page, message-keys,
+                  no-mark-paid naming ads-core.ts and ads-order.ts,
+                  files of the ads units); the other 4 (connect x2,
+                  sign-orders x2) timed out under load and pass alone,
+                  with ads-form and ads-form-own-order: 22 passed.
+  tsc --noEmit clean in all four; tools/check-lines.mjs ok.
+  * before: tests/parts.test.ts (brand kit) timed out at 64 s while four
+    suites ran at once; it passed in the later run. Not touched.

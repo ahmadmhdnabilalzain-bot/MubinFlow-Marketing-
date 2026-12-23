@@ -1,8 +1,9 @@
+// 4ox-allowed: a still picture only; a film gives null, never frames.
 // A still picture as the part a model can read (LEDGER 4na, 4nb). A
 // film is read through its motion note (notes.ts), never as frames.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { cutFrames } from "@payroll/marketing-viewer-frames";
+import { cutFrames, dropFiles } from "@payroll/marketing-viewer-frames";
 import type { Part } from "./claude";
 
 const STILLS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
@@ -23,6 +24,7 @@ Promise<Part[] | null> {
   const cuts = await cutFrames(new Uint8Array(await readFile(file)), 1,
     BINS);
   if (!cuts) return null;
+  dropFiles(cuts); // the bytes are held; the copies on disk are not needed
   return cuts.flatMap((k, i) => [{ type: "text" as const,
     text: `${label}: frame ${i + 1} of ${cuts.length}` },
   { type: "image" as const, mime_type: "image/jpeg",

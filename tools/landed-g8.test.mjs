@@ -42,7 +42,9 @@ test('1 every topic has a file at the bar: rule, trap, Choosing', () => {
 test('1 sources S6300 to S6329 are listed and cited', () => {
   const src = read('sources.md');
   const body = TOPICS.map((n) => read(`${G8}${n}.md`)).join('\n');
+  // S6323 (VAT bad-debt relief) is retired: no VAT is charged (4ru)
   for (let id = 6300; id <= 6329; id++) {
+    if (id === 6323) continue;
     assert.ok(src.includes(`## S${id}\n`), `S${id} missing from sources.md`);
     assert.ok(body.includes(`[S${id}]`), `S${id} is never cited`);
   }
@@ -59,7 +61,7 @@ test('2 what was run is said, and the claims match the scripts', () => {
   const b = ageInvoice({ ref: 'INV-090', amount: 5000,
     issued: '2026-01-01', due: '2026-01-31' }, '2026-12-13');
   assert.equal(b.late, 316);
-  assert.equal(b.vatReliefAsk, true);
+  assert.equal(b.step, 'counsel letter');
   const q = read(`${G8}g8-qbr-daleel.md`);
   assert.ok(q.includes('score=40'));
   assert.equal(npsScore([10, 9, 9, 8, 6]).score, 40);

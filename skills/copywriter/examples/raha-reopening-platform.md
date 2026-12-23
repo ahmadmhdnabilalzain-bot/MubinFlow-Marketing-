@@ -110,7 +110,7 @@ never the whole length x pace.
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
-Every Arabic hook below is `[AU pending]` (4cx).
+Every Arabic hook below goes through the Arabic gate (4me).
 
 - `raha_platform_v1`, `raha_board_1_en_v1`
   - Case of: `creative-brief` v1.

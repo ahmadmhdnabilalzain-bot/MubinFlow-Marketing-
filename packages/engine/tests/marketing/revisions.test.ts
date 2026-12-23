@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   classifyByRules, classifyRequest, decideRevision, maySpend,
-  previewsShown, reworkAllowance, revisionsLeft,
+  previewsShown, reworkAllowance, revisionsLeft, REVISION_ROUNDS,
+  roundsOf,
   type Classifier, type RevisionState,
 } from "../../src/marketing";
 
@@ -18,12 +19,26 @@ describe("the full-rework allowance", () => {
 });
 
 describe("minor revisions", () => {
-  it("allows one per piece and refuses the second", () => {
-    const s = state(9, [{ piece: "p1", kind: "minor" }]);
-    expect(decideRevision(s, "p2", "minor").ok).toBe(true);
+  it("4qr: two revision rounds per piece; the third is declined "
+    + "politely and a new piece is offered", () => {
+    const one = state(9, [{ piece: "p1", kind: "minor" }]);
+    expect(decideRevision(one, "p1", "minor").ok).toBe(true);
+    expect(decideRevision(one, "p2", "minor").ok).toBe(true);
+    const s = state(9, [{ piece: "p1", kind: "minor" },
+      { piece: "p1", kind: "minor" }]);
     const r = decideRevision(s, "p1", "minor");
-    expect(r).toMatchObject({ ok: false, reason: "minor-used",
-      changeOrder: true });
+    expect(r).toMatchObject({ ok: false, reason: "revision-used",
+      requestRouting: true, offer: "new-piece" });
+    expect(decideRevision(s, "p1", "full")).toMatchObject({ ok: false,
+      reason: "revision-used", offer: "new-piece" });
+    expect(r.ok === false && r.message).toMatch(/two revision rounds/);
+    expect(REVISION_ROUNDS).toBe(2);
+  });
+  it("4qr: a flag from an older record counts as one round", () => {
+    expect(roundsOf(true)).toBe(1);
+    expect(roundsOf(false)).toBe(0);
+    expect(roundsOf(2)).toBe(2);
+    expect(roundsOf(undefined)).toBe(0);
   });
 });
 
@@ -37,10 +52,11 @@ describe("full reworks", () => {
     expect(decideRevision(state(9, used), "c", "full")).toMatchObject(
       { ok: false, reason: "rework-quota" });
   });
-  it("is once per piece", () => {
+  it("is once per piece, and a rework is one of the two rounds", () => {
     const s = state(30, [{ piece: "a", kind: "full" }]);
     expect(decideRevision(s, "a", "full")).toMatchObject(
       { ok: false, reason: "rework-used" });
+    expect(decideRevision(s, "a", "minor").ok).toBe(true);
   });
   it("counts what is left for the buttons", () => {
     const s = state(9, [{ piece: "a", kind: "full" },
@@ -48,7 +64,7 @@ describe("full reworks", () => {
     expect(revisionsLeft(s, "a")).toEqual(
       { minor: 0, full: 0, fullForPeriod: 1 });
     expect(revisionsLeft(s, "b")).toEqual(
-      { minor: 1, full: 1, fullForPeriod: 1 });
+      { minor: 2, full: 1, fullForPeriod: 1 });
   });
 });
 

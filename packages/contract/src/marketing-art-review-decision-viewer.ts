@@ -42,7 +42,7 @@ export const MarketingReviewOnViewerRow = z.strictObject({
   reason: marketingProse(500),
 });
 export const MarketingReviewOnViewer =
-  marketingTable(MarketingReviewOnViewerRow, { max: 3 });
+  marketingTable(MarketingReviewOnViewerRow);
 
 type Ctx = z.RefinementCtx;
 type Read = z.infer<typeof MarketingReviewPlatformRead>;

@@ -7,6 +7,9 @@ import { execFileSync } from 'node:child_process';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, ROOT), 'utf8');
+// HANDOVER.md plus its archive (4up moved older sections out).
+const readHand = () => read('HANDOVER.md') + '\n'
+  + read('docs/history/handover-archive.md');
 const tracked = () => execFileSync('git', ['ls-files', '-z'],
   { cwd: ROOT, maxBuffer: 1 << 26 }).toString().split('\0')
   .filter(Boolean);
@@ -85,6 +88,18 @@ test('4aq: the scan catches n8n, a scoped tool and a pip name', () => {
 // ---- 4bb: the repository is set up properly ----
 // A quick check runs on every pull request; the lead merges once it
 // passes (LEDGER 4bb). The check must also hold no secret (3c, 4ag).
+/** A script runs when a step runs it, or every part it is made of. The
+ * tools tests may run as the legs of tools/test-leg.mjs. */
+function covered(name, ran, scripts) {
+  if (ran.includes(`npm run ${name}`)) return true;
+  if (name === 'test:tools') {
+    return ran.some((r) => r.startsWith('node tools/test-leg.mjs '));
+  }
+  const parts = (scripts[name] ?? '').split(' && ');
+  return parts.every((p) => /^npm (run \S+|test)$/.test(p)
+    && covered(p === 'npm test' ? 'test' : p.slice(8), ran, scripts));
+}
+
 export function ciProblems(yml, scripts) {
   const out = [];
   const on = /^on:\s*\n((?:[ ]{2}.*\n?)*)/m.exec(yml)?.[1] ?? '';
@@ -97,11 +112,17 @@ export function ciProblems(yml, scripts) {
   if (!/permissions:\s*\n\s+contents: read/.test(yml)) {
     out.push('permissions are not read-only');
   }
+  // the commands a step runs, whether written there or in a matrix
+  const ran = [...yml.matchAll(/^\s*(?:- )?(?:run|command): (.+)$/gm)]
+    .flatMap((m) => m[1].split(' && '));
   for (const run of ['pnpm install --frozen-lockfile', 'npm run check:a',
     'npm run check:b', 'npm run gen:check', 'npm run typecheck',
     'npm run test:core']) {
-    if (!yml.includes(`- run: ${run}`)) out.push(`CI does not run ${run}`);
     const name = /^npm run (\S+)/.exec(run)?.[1];
+    // the set-up lives in the composite action when the jobs share it
+    const there = name ? covered(name, ran, scripts) : yml.includes(run)
+      || yml.includes('uses: ./.github/actions/checks-setup');
+    if (!there) out.push(`CI does not run ${run}`);
     if (name && !(name in scripts)) out.push(`script ${name} is gone`);
   }
   return out;
@@ -161,11 +182,10 @@ export function phasesOf(md) {
   return out;
 }
 
-// Holes found on 2026-12-17 in docs/plan/phases.md, which this unit
-// does not own. Each is reported to the lead; the check fails if a
-// hole is closed without removing it here, or a new one opens.
-export const KNOWN_NO_PROOF = ['Phase 6'];
-export const KNOWN_NO_NEEDS = ['Phase 2', 'Phase 5'];
+// The holes of 2026-12-17 (Phase 6 proof, Phase 2 and 5 needs) are
+// closed; a phase may no longer be listed here.
+export const KNOWN_NO_PROOF = [];
+export const KNOWN_NO_NEEDS = [];
 
 export function phaseProblems(md, handover) {
   const out = [];
@@ -196,12 +216,12 @@ export function phaseProblems(md, handover) {
 
 test('4bd: every phase has a proof on the example client', () => {
   assert.deepEqual(phaseProblems(read('docs/plan/phases.md'),
-    read('HANDOVER.md')), []);
+    readHand()), []);
 });
 
 test('4bd, 4bj, 4bk: the phase check fails when the plan is cut', () => {
   const md = read('docs/plan/phases.md');
-  const hand = read('HANDOVER.md');
+  const hand = readHand();
   const has = (m, h, needle) => assert.ok(phaseProblems(m, h)
     .some((p) => p.includes(needle)), needle);
   has(md.replace(/^## Phase 3\b/m, '## Part 3'), hand,
@@ -212,8 +232,29 @@ test('4bd, 4bj, 4bk: the phase check fails when the plan is cut', () => {
     'One film of 20 to 30 seconds for a stranger'), hand, 'Phase 4: the');
   has(md.replace('**Needs from the owner.** A Higgsfield key',
     '**Wants.** A Higgsfield key'), hand, 'Phase 3: no Needs');
-  has(md.replace(/\*\*Proof\.\*\*/g, '**Proof.**')
-    .replace('## Order of work', '**Proof.** The owner\'s company.\n\n## '
-    + 'Order of work'), hand, 'has a Proof now');
+  has(md.replace('**Proof.** The owner\'s company moved onto',
+    '**Result.** The owner\'s company moved onto'), hand,
+  'Phase 6: no Proof');
+  has(md.replace('**Needs from the owner.** The model provider\'s key,',
+    '**Wants.** The model provider\'s key,'), hand, 'Phase 2: no Needs');
   has(md, '', 'does not say which phases are accepted');
+});
+
+test('4bj: every phase proof names the owner\'s company, none a name',
+  () => {
+    const ph = phasesOf(read('docs/plan/phases.md'));
+    for (const n of Object.keys(ph)) {
+      assert.match(ph[n], /\*\*Proof\.\*\*[^]*?owner's\s+company/, n);
+    }
+    assert.equal(Object.keys(ph).length, 6);
+  });
+
+test('4bk: every phase lists what waits on a key, and builds on', () => {
+  const ph = phasesOf(read('docs/plan/phases.md'));
+  for (const [n, body] of Object.entries(ph)) {
+    assert.match(body, /\*\*Needs from the owner\.\*\*/, n);
+  }
+  const bad = phaseProblems(read('docs/plan/phases.md').replace(
+    /\*\*Needs from the owner\.\*\*/g, '**Wants.**'), readHand());
+  assert.equal(bad.filter((p) => p.endsWith('no Needs')).length, 6);
 });

@@ -1,6 +1,7 @@
 // mf-files: a signed-address gateway in front of one private R2
 // bucket. POST /sign (bearer token) returns an address; GET and PUT
-// /o/<key>?exp=&sig= check the signature and stream the object.
+// /o/<key>?exp=&sig= check the signature and stream the object. POST
+// /delete (bearer token) removes one.
 const enc = new TextEncoder();
 const MAX_TTL = 7200;
 const MAX_BYTES = 4 * 1024 ** 3;
@@ -39,7 +40,8 @@ async function same(a, b) {
   return d === 0;
 }
 
-async function handleSign(req, env, now) {
+/** The refusal of a call without the token, or null. */
+async function barred(req, env) {
   if (!env.TOKEN_SHA256 || !env.SIGNING_KEY) return json(
     { error: "not configured" }, 503);
   const given = (req.headers.get("authorization") ?? "")
@@ -47,6 +49,24 @@ async function handleSign(req, env, now) {
   if (!given || !(await same(await sha256(given), env.TOKEN_SHA256)))
     return json(
     { error: "unauthorised" }, 401);
+  return null;
+}
+
+async function handleDelete(req, env) {
+  const no = await barred(req, env);
+  if (no) return no;
+  let b;
+  try { b = await req.json(); } catch {
+    return json({ error: "bad json" }, 400);
+  }
+  if (!keyOk(b?.key)) return json({ error: "bad key" }, 400);
+  await env.BUCKET.delete(b.key);
+  return json({ ok: true, key: b.key });
+}
+
+async function handleSign(req, env, now) {
+  const no = await barred(req, env);
+  if (no) return no;
   let b;
   try { b = await req.json(); } catch {
     return json({ error: "bad json" }, 400);
@@ -66,7 +86,11 @@ async function handleSign(req, env, now) {
 
 async function handleObject(req, env, now) {
   const u = new URL(req.url);
-  const key = decodeURIComponent(u.pathname.slice(3));
+  let key;
+  try { key = decodeURIComponent(u.pathname.slice(3)); } catch {
+    return json({ error: "bad address" }, 400);
+  }
+  if (!env.SIGNING_KEY) return json({ error: "not configured" }, 503);
   const exp = Number(u.searchParams.get("exp"));
   const sig = u.searchParams.get("sig") ?? "";
   if (req.method !== "GET" && req.method !== "PUT") return json(
@@ -87,8 +111,12 @@ async function get(env, key) {
 }
 
 async function put(req, env, key) {
-  const len = Number(req.headers.get("content-length"));
-  if (!Number.isFinite(len) || len < 0) return json(
+  const given = req.headers.get("content-length");
+  const len = Number(given);
+  // no length with a body: an unsized stream, chunked or HTTP/2
+  const unsized = given === null
+    && (!!req.body || req.headers.has("transfer-encoding"));
+  if (unsized || !Number.isInteger(len) || len < 0) return json(
     { error: "content-length required" }, 411);
   if (len > MAX_BYTES) return json({ error: "too large" }, 413);
   await env.BUCKET.put(key, req.body);
@@ -100,6 +128,8 @@ export default {
     const p = new URL(req.url).pathname;
     if (p === "/sign" && req.method === "POST")
       return handleSign(req, env, now);
+    if (p === "/delete" && req.method === "POST")
+      return handleDelete(req, env);
     if (p.startsWith("/o/")) return handleObject(req, env, now);
     return json({ error: "not found" }, 404);
   },

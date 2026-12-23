@@ -43,6 +43,21 @@ async function runs(tx: Q, now: number) {
   lastHour: { finished: n(h.rows[0]?.f), failed: n(h.rows[0]?.bad) } };
 }
 
+/** The scheduling orders held for a reason of their own (no social
+ * form): the service files one `schedule-hold` record for each, and
+ * clears it when the cause is gone. */
+async function heldOrders(tx: Q) {
+  const r = await tx.query("select key, value from host_kv where area = "
+    + "'svc/schedule-hold' order by key");
+  return r.rows.flatMap((x) => {
+    const v = JSON.parse(String(x.value)) as { why: string; since: string;
+      cleared?: string };
+    const [client, ...rest] = String(x.key).split("/");
+    return v.cleared ? [] : [{ client: client!, unit:
+      `schedule-order:${rest.join("/")}`, why: v.why, since: v.since }];
+  });
+}
+
 async function failures(tx: Q, now: number) {
   const r = await tx.query("select id, client, kind, finished_ms, "
     + "last_cause from queue_units where state = 'failed' and "
@@ -79,22 +94,13 @@ async function costs(tx: Q, now: number, fallback: number) {
     + "client_budgets b on b.client = s.client where s.day = $1 order "
     + "by s.client", [gulfDay(now)]);
   const aed = (m: unknown) => n(m) / 1e6 * AED_PER_USD;
-  const held = (await tx.query("select distinct u.client, b.daily_micros "
-    + "d from queue_units u left join client_budgets b on b.client = "
-    + "u.client where u.state = 'held' and u.held_reason like "
-    + "'budget:%'")).rows;
-  const cap = new Map(held.map((x) => [String(x.client),
-    n(x.d ?? fallback)]));
   const rows = new Map(r.rows.map((x) => [String(x.client), x]));
-  const names = [...new Set([...rows.keys(), ...cap.keys()])].sort();
+  const names = [...rows.keys()].sort();
   const byClient = names.map((name) => {
     const x = rows.get(name);
-    const budget = x?.d === null || x?.d === undefined
-      ? cap.get(name) ?? null : n(x.d);
-    const used = n(x?.spent) + n(x?.reserved);
-    // a client with a unit held for the budget reads as its whole day
-    return { name, spentAed: aed(cap.has(name) ? budget : used),
-      budgetAed: budget === null ? null : aed(budget) };
+    const budget = n(x?.d ?? fallback);
+    return { name, spentAed: aed(n(x?.spent) + n(x?.reserved)),
+      budgetAed: aed(budget) };
   });
   const all = r.rows.reduce((a, x) => a + aed(x.spent), 0);
   return { byClient, byVendor: [{ name: "model", spentAed: all,
@@ -132,10 +138,12 @@ export function healthPort(db: SqlRunner, bounds: KindBounds,
     try {
       const snapshot = await run(async (tx): Promise<HealthSnapshot> => {
         const q = await runs(tx, now);
+        const ho = await heldOrders(tx);
+        q.runs.held += ho.length;
         const c = await costs(tx, now,
           o.fallbackMicros ?? 20_000_000);
         return { at, queue: await queueRows(tx, bounds), ...q,
-          failures: await failures(tx, now),
+          failures: await failures(tx, now), heldOrders: ho,
           vendors: await vendors(tx, now), costByClient: c.byClient,
           costByVendor: c.byVendor, grants: await grants(tx),
           reads: await reads(tx, now) };

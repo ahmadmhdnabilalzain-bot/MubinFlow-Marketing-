@@ -35,7 +35,7 @@ describe("imagery and device", () => {
   it.each(Object.entries(all("/tmp/a.jpg")))("uses a picture in %s",
     (_n, p) => {
       expect(p.assets).toEqual(["/tmp/a.jpg"]);
-      expect(p.html).toContain("assets/a.jpg");
+      expect(p.html).toMatch(/assets\/a-[0-9a-f]{8}\.jpg/);
     });
 
   it("draws the ring device and pushes the picture in", () => {

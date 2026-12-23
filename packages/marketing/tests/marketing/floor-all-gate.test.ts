@@ -156,12 +156,12 @@ describe("a visual piece's approval and release need a pass", () => {
         marketingApproveDocument(tx, { ...args("design-deliverable",
           "p1"), visualEvidence: w.env.evidence }));
       // no such document is stored: the floor gate let it by
-      expect(why(r)).not.toContain("passing verdict");
+      expect(why(r)).toBe("no such document");
     });
   it("asks nothing of a document that is no visual piece", async () => {
     const w = await world();
     const r = await inTx(w, (tx) =>
       marketingApproveDocument(tx, args("proposal", "p1")));
-    expect(why(r)).not.toContain("passing verdict");
+    expect(why(r)).toBe("no such document");
   });
 });

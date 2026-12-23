@@ -33,7 +33,8 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
 describe("MARKETING_TOOLS", () => {
   it("names the tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
-      "ad_build", "ad_math", "alarm_answer", "artifact_read",
+      "ad_build", "ad_math", "alarm_answer", "artifact_check",
+      "artifact_patch", "artifact_read",
       "artifact_submit", "brand_kit", "comment_moderate", "consult",
       "consult_answer", "escalate", "film_finish", "hour_to_post",
       "intake_read", "learning_note", "lesson_decide", "lesson_list",
@@ -220,8 +221,17 @@ describe("signoff_decide", () => {
     expect(at(MarketingSignoffDecideInput, { ...good,
       decision: "return", openItems: [{ item: "x", owner: "Faisal" }] }))
       .toMatch(/^openItems\.0\.owner/);
-    expect(at(MarketingSignoffDecideInput, { ...good, kind: "release" }))
+    expect(at(MarketingSignoffDecideInput, { ...good, kind: "nonsense" }))
       .toBe("kind");
+  });
+  it("4qp: a seat releases with a pass, never with a return", () => {
+    expect(MarketingSignoffDecideInput.safeParse({ ...good,
+      kind: "release" }).success).toBe(true);
+    expect(at(MarketingSignoffDecideInput, { ...good, kind: "release",
+      decision: "return", openItems: [] })).toMatch(/^(decision|openItems)/);
+    const bad = MarketingSignoffDecideInput.safeParse({ ...good,
+      kind: "release", decision: "return", openItems: [] });
+    expect(bad.success).toBe(false);
   });
 });
 
@@ -417,12 +427,16 @@ describe("platform_read", () => {
     ["a 41-character platform",
       { ...good, platform: "a".repeat(41) }, "platform"],
     ["an empty about", { ...good, about: "" }, "about"],
-    ["a 201-character about",
-      { ...good, about: "a".repeat(201) }, "about"],
     ["a non-text param", { ...good, params: { n: 5 } }, "params.n"],
     ["an extra key", { ...good, agent: "copywriter" }, ""],
   ])("rejects %s", (_n, v, p) => {
     expect(at(MarketingPlatformReadInput, v)).toBe(p);
+  });
+  it.each([
+    ["a long about",
+      { ...good, about: "a".repeat(900) }, "about"],
+  ])("takes %s: no limit (4za)", (_n, v, p) => {
+    expect(at(MarketingPlatformReadInput, v)).toBe("");
   });
   it("accepts a platform of 2 and of 40 characters", () => {
     expect(issues(MarketingPlatformReadInput, { ...good, platform: "ab" }))

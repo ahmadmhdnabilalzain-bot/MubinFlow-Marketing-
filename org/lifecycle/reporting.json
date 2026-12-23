@@ -56,7 +56,7 @@
           "version": "v1"
         }
       ],
-      "cadence": "monthly",
+      "cadence": "once",
       "clientApproval": "none",
       "release": true,
       "releasedBy": "show",

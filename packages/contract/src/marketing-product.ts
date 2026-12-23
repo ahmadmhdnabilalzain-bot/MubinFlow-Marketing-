@@ -49,7 +49,7 @@ export const MARKETING_SERVICES = [
       "status-report",
       "task-log",
       "work-request",
-      "change-order",
+      "request-routing",
       "brand-guidelines",
       "creative-direction",
       "creative-brief",
@@ -118,8 +118,7 @@ export const MARKETING_SERVICES = [
   {
     id: "search-optimisation",
     name: "SEO, GEO, AEO, AIO and SXO",
-    available: false,
-    nameAr: "SEO وGEO وAEO وAIO وSXO",
+    available: true,
     description: [
       ["SEO: Ranking in Google search results."],
       ["GEO: Being named in the answers that chat", "assistants give."],
@@ -128,16 +127,6 @@ export const MARKETING_SERVICES = [
       [
         "SXO: The page people land on answers them and",
         "leads them to get in touch.",
-      ],
-    ],
-    descriptionAr: [
-      ["SEO: الظهور في نتائج بحث Google."],
-      ["GEO: أن يُذكر اسمك في الإجابات التي تقدمها", "المساعدات الذكية."],
-      ["AEO: أن تظهر إجابتك مباشرة عندما يطرح الناس", "سؤالهم."],
-      ["AIO: الظهور في الملخص الذي يعرضه Google أعلى", "نتائجه."],
-      [
-        "SXO: أن تجيب الصفحة التي يصل إليها الزائر عن",
-        "سؤاله وتقوده إلى التواصل.",
       ],
     ],
     artifacts: [
@@ -187,6 +176,8 @@ export const MARKETING_SERVICES = [
       "website-brief",
       "website-concept",
       "concept-preview",
+      "concept-cards",
+      "card-preview",
       "council-record",
       "website-concept-pictures",
       "website-motion-choice",
@@ -204,6 +195,7 @@ export const MARKETING_SERVICES = [
     available: false,
     artifacts: [
       "proposal",
+      "proposal-draft",
       "cost-model",
       "security-questionnaire-answers",
       "resource-confirmation",
@@ -216,12 +208,12 @@ export const MARKETING_SERVICES = [
   {
     id: "logo-identity",
     name: "Logo and identity",
-    available: false,
+    available: true,
     artifacts: ["logo-brief", "logo-routes", "business-kit"],
   },
   {
     id: "standalone",
-    name: "One service sold alone",
+    name: "One service ordered on its own",
     available: false,
     artifacts: ["service-plan", "service-update"],
   },
@@ -257,7 +249,6 @@ export const MARKETING_ROUTES = [
     id: "logo",
     name: "Logo & Brand Identity",
     available: true,
-    nameAr: "الشعار والهوية البصرية",
     approvers: ["account-manager", "creative-director", "managing-director"],
     lead: "logo-designer",
     services: ["always", "logo-identity", "standalone"],
@@ -315,7 +306,6 @@ export const MARKETING_ROUTES = [
     id: "website",
     name: "Website Design & Build",
     available: false,
-    nameAr: "تصميم وبناء المواقع",
     approvers: ["account-manager", "creative-director", "managing-director"],
     lead: "web-developer",
     services: ["always", "standalone"],
@@ -364,7 +354,6 @@ export const MARKETING_ROUTES = [
     id: "profile",
     name: "Company Profile & Business Kit",
     available: false,
-    nameAr: "ملف الشركة وأدوات الأعمال",
     approvers: ["account-manager", "creative-director", "managing-director"],
     services: ["always", "standalone"],
     skips: [
@@ -612,7 +601,7 @@ export const MARKETING_SCREENS = {
     person: "client",
     verb: "approve",
     gesture: "Approve a change to scope, price or dates.",
-    documents: [{ artifact: "change-order", when: "always" }],
+    documents: [{ artifact: "request-routing", when: "always" }],
   },
   library: {
     person: "client",
@@ -657,7 +646,7 @@ export const MARKETING_SCREENS = {
   concepts: {
     person: "client",
     verb: "choose",
-    gesture: "Choose a logo route; one free revision.",
+    gesture: "Choose a logo route; two revision rounds.",
     documents: [{ artifact: "logo-routes", when: "in-scope" }],
   },
   handover: {

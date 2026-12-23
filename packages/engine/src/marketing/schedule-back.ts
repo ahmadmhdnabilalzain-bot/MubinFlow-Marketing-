@@ -6,8 +6,10 @@
 // their slack. Pure: the calendar and the due date come in.
 import {
   MARKETING_GULF_CALENDAR, marketingAddWorkingDays, marketingCalendarOk,
-  marketingDayTime, marketingLastWorkingDay, marketingScheduleRefuse,
+  marketingDayTime, marketingHolidaysWithin, marketingLastWorkingDay,
+  marketingScheduleRefuse,
 } from "./schedule-days";
+import type { MarketingPublicHoliday } from "./schedule-holidays";
 import type {
   MarketingCalendar, MarketingScheduleRefusal,
 } from "./schedule-days";
@@ -26,6 +28,8 @@ export type MarketingBackPlan = {
   ok: true; startBy: string; dueOn: string; totalWorkingDays: number;
   placed: MarketingPlaced[]; critical: string[];
   chains: string[][]; nearCritical: { tasks: string[]; slackDays: number };
+  /** Holidays left out of the plan; an estimate is not yet announced. */
+  publicHolidays: MarketingPublicHoliday[];
 };
 
 const last = (t: MarketingTimed, key: "ef" | "lf") =>
@@ -65,15 +69,21 @@ export function marketingBackSchedule(input: {
   const anchor = marketingLastWorkingDay(input.due, cal)!;
   const day = (off: number) => marketingAddWorkingDays(anchor,
     off - Math.max(r.length - 1, 0), cal)!;
-  const placed = r.timed.map((t): MarketingPlaced => ({
-    id: t.id, start: day(t.es), end: day(last(t, "ef")), float: t.float,
-    latestStart: day(t.ls), latestEnd: day(last(t, "lf")),
-    critical: t.float === 0 && t.days > 0 }));
+  const placed = r.timed.map((t): MarketingPlaced => {
+    // a milestone falls on the day its work ends, not the day after
+    const from = (at: number, to: number) => t.days === 0 ? to : at;
+    return { id: t.id, start: day(from(t.es, last(t, "ef"))),
+      end: day(last(t, "ef")), float: t.float,
+      latestStart: day(from(t.ls, last(t, "lf"))),
+      latestEnd: day(last(t, "lf")),
+      critical: t.float === 0 && t.days > 0 };
+  });
   const critical = placed.filter((p) => p.critical).map((p) => p.id);
   const near = input.nearBy ?? 2;
   const nearList = r.timed.filter(
     (t) => t.float > 0 && t.float <= near && t.days > 0);
   return { ok: true, startBy: day(0), dueOn: anchor,
+    publicHolidays: marketingHolidaysWithin(day(0), input.due, cal),
     totalWorkingDays: r.length, placed, critical,
     chains: chainsOf(input.tasks, new Set(critical)),
     nearCritical: { tasks: nearList.map((t) => t.id),

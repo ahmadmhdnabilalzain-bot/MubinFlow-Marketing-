@@ -14,7 +14,7 @@ grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));}
 .mf-foot-h{font-size:.8125rem;font-weight:700;letter-spacing:.04em;
 text-transform:uppercase;color:var(--mf-fg-2);margin-block-end:6px;}
 .mf-root[lang="ar"] .mf-foot-h{letter-spacing:0;text-transform:none;
-font-size:.9375rem;}
+font-size:1rem;}
 .mf-footer a{display:inline-flex;align-items:center;
 min-block-size:var(--mf-target);min-inline-size:var(--mf-target);
 font-size:.9375rem;text-decoration:none;}

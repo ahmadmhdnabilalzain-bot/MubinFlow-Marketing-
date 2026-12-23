@@ -1,15 +1,18 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
-import { num } from "../../../lib/format";
+import { DOT, num, range } from "../../../lib/format";
+import { uaeDayAt } from "../../../lib/uae-day";
 import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
+import { SERVICE_CHATS, serviceChat } from
+  "../../../lib/service-chats";
 import Link from "next/link";
-import { Button } from "../../../components/ui/button";
 import {
   Card, Frame, Problem,
 } from "../../../components/signup/frame";
 import { Progress, Questions, StudyFee } from
   "../../../components/signup/study";
 import { askLabel } from "../../../lib/ask-label";
+import { PayStep } from "../../../components/signup/pay-step";
 import { SeoGeoNote } from "../../../components/client/seo-geo-note";
 import { lineNamer } from "../../../lib/line-text";
 import { waitingFor } from "../../../server/data/waiting";
@@ -17,6 +20,20 @@ import { signupWorld } from "../../../server/signup";
 import { seatForClient } from "../../../server/signup-seat";
 import { chooseTier, startPayment } from "./actions";
 import { pageTitle } from "../../../lib/page-title";
+
+/** The order that stands for the one asked for. */
+function newestOf(all: { id: string; replacedBy?: string | undefined }[],
+  id: string | undefined): string | undefined {
+  let at = id;
+  const seen = new Set<string>();
+  while (at !== undefined && !seen.has(at)) {
+    seen.add(at);
+    const next = all.find((o) => o.id === at)?.replacedBy;
+    if (next === undefined) break;
+    at = next;
+  }
+  return at;
+}
 
 export const generateMetadata = pageTitle("checkoutClient");
 
@@ -28,10 +45,15 @@ export default async function Checkout({ params, searchParams }: {
   const q = await searchParams;
   const w = await signupWorld();
   const t = await getTranslations("signup.checkout");
+  const change = await getTranslations("signup.change");
   const a = await w.book.account(client);
-  const all = await w.book.orders(client);
+  const every = await w.book.orders(client);
+  // an order another one replaced is never offered for payment: a link
+  // to it shows the order that took its place
+  const all = every.filter((o) => o.replacedBy === undefined);
+  const asked = newestOf(every, q.order);
   // a job asks for payment of its own order by id (LEDGER 4lt)
-  const order = all.find((o) => o.id === q.order && o.tier !== "study")
+  const order = all.find((o) => o.id === asked && o.tier !== "study")
     ?? all.filter((o) => o.tier !== "study" && o.tier !== "change").at(-1);
   const study = all.find((o) => o.tier === "study");
   const fee = await w.studyFee();
@@ -40,14 +62,20 @@ export default async function Checkout({ params, searchParams }: {
   const asks = started.ok ? await waitingFor(seat, client) : null;
   const names = await w.flow.tierNames(client);
   const gate = await w.spend(client);
+  const paying = order ? await w.flow.payState(client, order.id)
+    : { ok: false as const, code: "no-order" };
   const aed = (f: number) => w.fromFils(f);
   const raw = await getLocale();
+  const chosen = serviceChat(q["service"] ?? "website")?.intake
+    ?? "website";
   const locale = isLocale(raw) ? raw : "en";
   const name = await lineNamer();
   return <Frame title={a?.business ? t("title", { business: a.business })
       : t("titleNoName")}
     lead={t("lead")}>
     {q.error ? <Problem code={q.error} /> : null}
+    {asked !== undefined && asked !== q.order
+      ? <Problem code="order-replaced" /> : null}
     {w.provider === "stripe" ? <p className="text-xs text-ink-3"
       data-testid="provider">{t("provider.stripe")}</p> : null}
     {order?.notices.map((n, i) => <p key={i} role="status"
@@ -62,7 +90,7 @@ export default async function Checkout({ params, searchParams }: {
       <input type="hidden" name="client" value={client} />
       <label className="grid gap-1 text-sm">{t("start")}
         <input type="date" name="start" required dir="ltr"
-          defaultValue={new Date().toISOString().slice(0, 10)}
+          defaultValue={uaeDayAt()} min={uaeDayAt()}
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
       <label className="grid gap-1 text-sm">{t("days")}
@@ -70,12 +98,25 @@ export default async function Checkout({ params, searchParams }: {
           step={1} inputMode="numeric" dir="ltr"
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" name="service" value="website" />
-        {t("service.website")}</label>
+      <fieldset className="grid gap-1 text-sm" data-testid="services">
+        <legend>{t("service.pick")}</legend>
+        {SERVICE_CHATS.filter((x) => x.launch && x.intake).map((x) =>
+          <label key={x.id} className="flex min-h-11 items-center gap-2">
+            <input type="radio" name="service" value={x.intake!}
+              defaultChecked={x.intake === chosen} />
+            {x.name[locale === "ar" ? "ar" : "en"]}</label>)}
+      </fieldset>
       {MARKETING_SIGNUP_COMING.map((s) => <p key={s} data-testid="coming"
         className="text-sm text-ink-3">{t(`service.coming.${s}` as never)}
       </p>)}
+      {order && order.state !== "paid" ? <fieldset
+        className="grid gap-1 text-sm" data-testid="changes">
+        <legend>{change("title")}</legend>
+        {[["own", order.id], ["more", "new"]].map(([k, v]) => <label
+          key={k} className="flex min-h-11 items-center gap-2">
+          <input type="radio" name="changes" value={v} required />
+          {change(k as "own" | "more")}</label>)}
+      </fieldset> : null}
       {names.map((n) => <button key={n} name="tier" value={n}
         className={"min-h-11 rounded-xl border border-line px-3 "
           + "text-start hover:bg-wash"}>{t(`tier.${n}` as never)}
@@ -83,8 +124,8 @@ export default async function Checkout({ params, searchParams }: {
     </form>}</Card>
     {order ? <Card data-testid="order">
       <h2 className="text-lg font-semibold">
-        {t(`tier.${order.tier}` as never)} ·{" "}
-        <span dir="ltr">{order.period.start} → {order.period.end}</span>
+        {t(`tier.${order.tier}` as never)}{DOT}
+        <span>{range(locale, order.period.start, order.period.end)}</span>
         </h2>
       <table className="mt-3 w-full text-sm"><tbody>
         {order.lines.map((l, i) => <tr key={i}
@@ -95,14 +136,6 @@ export default async function Checkout({ params, searchParams }: {
             {num(locale, l.quantity)} × {aed(l.unitFils)}
           </td>
           <td className="text-end" dir="ltr">{aed(l.netFils)}</td></tr>)}
-        {order.vat.rateBp > 0 ? <>
-          <tr className="border-t border-line"><td colSpan={2}>
-            {t("net")}</td><td className="text-end" dir="ltr">
-            {aed(order.netFils)}</td></tr>
-          <tr><td colSpan={2}>
-            {t("vat", { rate: num(locale, order.vat.rateBp / 100) })}</td>
-          <td className="text-end" dir="ltr" data-testid="vat">
-            {aed(order.vat.amountFils)}</td></tr></> : null}
         <tr className="border-t border-line font-semibold">
           <td colSpan={2}>{t("total")}</td>
           <td className="text-end" dir="ltr" data-testid="gross">
@@ -110,10 +143,8 @@ export default async function Checkout({ params, searchParams }: {
       {order.state === "paid" ? <p className="mt-3" role="status">
         {t("paid")} <Link className="underline"
           href={`/invoices/${client}`}>{t("invoices")}</Link></p>
-        : <form action={startPayment} className="mt-3">
-          <input type="hidden" name="client" value={client} />
-          <input type="hidden" name="order" value={order.id} />
-          <Button type="submit">{t("pay")}</Button></form>}
+        : <PayStep client={client} order={order.id} action={startPayment}
+          waiting={paying.ok ? null : paying.code} />}
       {!gate.ok ? <p className="mt-2 text-xs text-ink-3"
         data-testid="gate">{t("held")}</p> : null}
     </Card> : null}

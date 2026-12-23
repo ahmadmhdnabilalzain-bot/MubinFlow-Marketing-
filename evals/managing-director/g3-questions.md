@@ -240,7 +240,7 @@ File: `frameworks/liability-and-insurance.md`
 
 ### Q24
 Level: selection
-A client owes AED 33,000 on an unpaid change order, 40 days late, with a
+A client owes AED 33,000 on an unpaid new order, 40 days late, with a
 signed approval email. Which route?
 
 Expected answer: Chase ladder to day 21 demand with five days, then payment

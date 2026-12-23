@@ -74,18 +74,19 @@ test("an unknown kit, a missing business read: refused", () => {
 });
 
 test("a kit that names a missing file is refused", () => {
-  // The tool reads packs under the repository; use a temporary pack.
-  const pack = path.join(import.meta.dirname, "..", "skills",
-    "zz-kit-test");
+  // a temporary root: a pack made in the repository would be read by
+  // other tests that walk skills/ at the same time
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "kit-"));
+  const pack = path.join(root, "skills", "zz-kit-test");
   fs.mkdirSync(pack, { recursive: true });
   try {
     fs.writeFileSync(path.join(pack, "SKILL.md"), "# T\n");
     fs.writeFileSync(path.join(pack, "review-kits.md"),
       "## bad\n\n- zz-kit-test/gone.md\n");
-    assert.throws(() => buildSystem("zz-kit-test", { kit: "bad" }),
+    assert.throws(() => buildSystem("zz-kit-test", { kit: "bad", root }),
       /kit file missing: zz-kit-test\/gone\.md/);
   } finally {
-    fs.rmSync(pack, { recursive: true, force: true });
+    fs.rmSync(root, { recursive: true, force: true });
   }
 });
 
@@ -118,10 +119,10 @@ test("parseArgs reads --refs apart from --media", () => {
 });
 
 test("kit picture needs 3 to 5 reference shots", () => {
-  assert.throws(() => checkPremium("picture", []), /needs 3 to 5/);
+  assert.throws(() => checkPremium("picture", []), /needs at least 3/);
   assert.throws(() => checkPremium("picture", ["a", "b"]), /got 2/);
-  assert.throws(() => checkPremium("picture", "abcdef".split("")),
-    /got 6/);
+  // no ceiling: nothing breaks with more to compare against (4za)
+  assert.equal(checkPremium("picture", "abcdef".split("")), true);
   assert.equal(checkPremium("picture", ["a", "b", "c"]), true);
   assert.equal(checkPremium("picture", "abcde".split("")), true);
   assert.equal(checkPremium("web", []), false);

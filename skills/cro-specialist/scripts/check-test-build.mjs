@@ -4,6 +4,7 @@
 // build.json [--json]
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { chiSqP } from './check-experiment-stats.mjs';
 
 const f = (severity, check, reason, fix) => ({ severity, check, reason, fix });
 
@@ -14,30 +15,13 @@ export function sizePerArm(rate, relLift) {
   return Math.ceil(2 * (1.96 + 0.8416) ** 2 * pbar * (1 - pbar) / d ** 2);
 }
 
-function gammaQ(a, x) { // upper regularised gamma by series / fraction
-  if (x <= 0) return 1;
-  let sum = 1 / a, term = sum;
-  for (let n = 1; n < 500; n++) { term *= x / (a + n); sum += term; }
-  const lg = a * Math.log(x) - x - lgamma(a);
-  return Math.max(0, 1 - sum * Math.exp(lg));
-}
-function lgamma(z) {
-  const c = [76.18009172947146, -86.50532032941677, 24.01409824083091,
-    -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
-  let y = z, x = z, tmp = x + 5.5;
-  tmp -= (x + 0.5) * Math.log(tmp);
-  let ser = 1.000000000190015;
-  for (const k of c) ser += k / ++y;
-  return -tmp + Math.log(2.5066282746310005 * ser / x);
-}
-
 export function srmP(observed, split) {
   const total = observed.reduce((a, b) => a + b, 0);
   const chi = observed.reduce((s, o, i) => {
     const e = total * split[i];
     return s + (o - e) ** 2 / e;
   }, 0);
-  return gammaQ((observed.length - 1) / 2, chi / 2);
+  return chiSqP(chi, observed.length - 1);
 }
 
 function traffic(b, out) {

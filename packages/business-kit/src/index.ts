@@ -1,5 +1,5 @@
-export { buildBusinessKit, writeBusinessKit, type BusinessKit,
-  type Input, type Writer } from "./kit";
+export { buildBusinessKit, cardRecords, surfaceRecords, writeBusinessKit,
+  type BusinessKit, type Input, type Writer } from "./kit";
 export { KitRefused, parseSheet, sheetSchema, type DataSheet, type Lang,
   type Sector, type Status } from "./types";
 export { viewOf, sheetGaps, type View } from "./gate";
@@ -17,3 +17,4 @@ export { renderForm, formArabicLines, FORM_KINDS, FORM_LANGS, FORM_LABELS,
   MAX_ROWS, parseForm, totals, type FormInput, type FormData, type FormKind,
   type FormLang } from "./forms";
 export { cardPage, nfcRecord, NTAG215_BYTES } from "./card-page";
+export type { Rec, RecBox, RecLine } from "./print";

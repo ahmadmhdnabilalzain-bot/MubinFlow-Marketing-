@@ -1,0 +1,24 @@
+[1440-dark] live flags [true,true,true,true,true,true,true,true,true] reducedMotion=false
+[1440-dark] spotlight vars ["75.0%","35.0%","1"]
+[1440-dark] beam gradient length 77; angle 70.998deg -> 124.998deg; radius 4px 28px 16px
+[1440-dark] glare pixel sum rest 6138207 -> mid-sweep 7167529 (changed)
+[1440-dark] glare vars ["270deg","130%","1"]
+[1440-dark] measured worst text contrast on glow 11.61
+[1440-light] live flags [true,true,true,true,true,true,true,true,true] reducedMotion=false
+[1440-light] spotlight vars ["75.0%","35.0%","1"]
+[1440-light] beam gradient length 72; angle 71deg -> 125.996deg; radius 4px 28px 16px
+[1440-light] glare pixel sum rest 45212794 -> mid-sweep 43978034 (changed)
+[1440-light] glare vars ["270deg","130%","1"]
+[1440-light] measured worst text contrast on glow 12.37
+[375-dark] live flags [true,true,true,true,true,true,true,true,true] reducedMotion=false
+[375-dark] spotlight vars ["75.0%","35.0%","1"]
+[375-dark] beam gradient length 72; angle 70deg -> 124.992deg; radius 4px 28px 16px
+[375-dark] glare pixel sum rest 5632431 -> mid-sweep 6541538 (changed)
+[375-dark] glare vars ["270deg","130%","1"]
+[375-dark] measured worst text contrast on glow 11.61
+[1440-reduced] live flags [false,false,false,false,false,false,false,false,false] reducedMotion=true
+[1440-reduced] spotlight vars ["30.0%","20.0%","1"]
+[1440-reduced] beam gradient length 72; angle 45deg -> 45deg; radius 4px 28px 16px
+[1440-reduced] glare pixel sum rest 6388002 -> mid-sweep 6388002 (unchanged)
+[1440-reduced] glare vars ["135deg","10%","0.5"]
+[1440-reduced] measured worst text contrast on glow 8.10

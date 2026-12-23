@@ -28,6 +28,11 @@ async function redirect(ctx: Ctx, client: string, e: Entry): Ans<object> {
   const f = await find(ctx, client, from);
   if (!f.ok) return f;
   if (!f.found) return marketingOk();
+  const a = e.after as { to: string; code: number };
+  if (f.found.to !== a.to || f.found.code !== a.code) {
+    return marketingRefuse("changed-since", `the redirect from ${from} `
+      + "has changed since we wrote it; it is left as it is");
+  }
   const w = await remove(ctx, client, f.found.id);
   const g = await find(ctx, client, from);
   if (g.ok && !g.found) return marketingOk();

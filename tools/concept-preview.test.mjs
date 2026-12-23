@@ -4,6 +4,7 @@
 // the creative director's seat judges it against the reference list and
 // the concept. The writer, the image call and the judge are fakes:
 // nothing is paid and no network is reached.
+import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,11 +14,13 @@ import { register } from 'tsx/esm/api';
 import {
   conceptText, promptFaults, writerTask,
 } from './lib/preview-prompt.mjs';
+import { targetOf } from './lib/preview-prompt.mjs';
 import { previewOne } from './lib/preview-run.mjs';
 import { preflightOne } from './lib/preview-preflight.mjs';
 import { makeImage, wordmarkPng, wordmarkFile } from './lib/preview-image.mjs';
+import { preflightAll } from './lib/preview-preflight.mjs';
 import {
-  goPreviewProblems, headlinesOf, lastPrompt, previewLines,
+  signoffPreviewProblems, headlinesOf, lastPrompt, previewLines,
 } from './lib/preview-flow.mjs';
 import { estimate, readPrices } from './lib/preview-cost.mjs';
 import { UsageRefusal } from './lib/usage.mjs';
@@ -45,7 +48,7 @@ test('4qj: each compliance or certification word is a fault, before '
     'COMPLIANT'];
   for (const w of words) {
     assert.ok(faults(prompt(`A badge reading ${w} here.`))
-      .some((f) => /4qj/.test(f)), w);
+      .some((f) => /no claim of compliance/.test(f)), w);
   }
 });
 
@@ -107,26 +110,30 @@ async () => {
   assert.ok(row.reasons.length > 0);
 });
 
+// The title is the one org/ledger-map names; it now remakes twice, in
+// plain words (three rounds), as the run's audit asked.
 test('4qf: a judge fail remakes once with the whole verdict, then '
   + 'holds', async () => {
-  const s = seams({ verdicts: [verdict('back'), verdict('held', 2)] });
+  const s = seams({ verdicts: [verdict('back'), verdict('back', 2),
+    verdict('held', 3)] });
   const f = facts({}, { m });
   const row = await previewOne(concept(), f, s.d);
   assert.equal(row.outcome, 'held');
-  assert.equal(row.rounds, 2);
-  assert.equal(s.calls.image, 2);
-  assert.equal(s.calls.floor, 2);
-  assert.match(s.calls.tasks[1], /The judge sent the image back/);
-  assert.match(s.calls.tasks[1], /"criterion":"type"/);
+  assert.equal(row.rounds, 3);
+  assert.equal(s.calls.image, 3);
+  assert.equal(s.calls.floor, 3);
+  assert.match(s.calls.tasks[1], /fell short of the reference list on type/);
+  assert.doesNotMatch(s.calls.tasks[1], /"criterion":"type"/);
   assert.match(row.reasons.join(' '), /fell short .* on type/);
   assert.equal(row.image, undefined, 'a held concept shows no image');
   const dir = path.join(f.docs, 'concept-preview', 'council-1');
   const log = JSON.parse(fs.readFileSync(path.join(dir, 'verdict.json'),
     'utf8'));
-  assert.deepEqual(log.map((x) => x.round), [1, 2]);
+  assert.deepEqual(log.map((x) => x.round), [1, 2, 3]);
   const said = fs.readFileSync(path.join(dir, 'prompt.txt'), 'utf8');
   assert.match(said, /=== round 1, attempt 1 ===/);
   assert.match(said, /=== round 2, attempt 1 ===/);
+  assert.match(said, /=== round 3, attempt 1 ===/);
 });
 
 test('4qf: a fail then a pass is passed after one remake, with the '
@@ -153,7 +160,7 @@ test('4qh: a mismatch the judge marks is a fail with its reason, and '
   const s = seams({ verdicts: [miss, verdict('pass', 2)] });
   const row = await run(s);
   assert.equal(row.outcome, 'passed');
-  assert.match(s.calls.tasks[1], /"point":"hero"/);
+  assert.match(s.calls.tasks[1], /does not match its concept on hero/);
   assert.match(s.calls.judged[0].concept, /Palette: #C9A227 #10151C/);
   assert.match(s.calls.judged[0].concept, /Layout, the header then the hero/);
   const only = seams({ verdicts: [miss] });
@@ -330,7 +337,8 @@ test('4qf: runFalOp runs from a tool with the gateway context: submit, '
       images: [{ url: FILE }] }));
     return { status: 200, headers: {}, body: new Uint8Array(PNG) };
   };
-  const got = await makeImage({ prompt: prompt(), refs: [{ label:
+  const got = await makeImage({ planId: 'plan-1',
+    prompt: prompt(), refs: [{ label:
     'wordmark', bytes: PNG }] }, { http, check: { notes: [], sections: [] } });
   assert.ok(got.png.equals(PNG));
   const post = seen.filter((x) => x.method === 'POST');
@@ -340,11 +348,9 @@ test('4qf: runFalOp runs from a tool with the gateway context: submit, '
   assert.equal(post[0].headers.authorization, 'Key x');
 });
 
-test('4qf: go refuses every concept while no preview stands', () => {
+test('4qf: the sign-off is refused while no preview stands', () => {
   const body = { landingConcepts: [{ ...concept(), status: 'approved' }] };
-  assert.match(goPreviewProblems({ records: [] }, body, [])[0],
-    /no concept preview stands/);
-  assert.match(goPreviewProblems({ records: [] }, body, ['council-1'])[0],
+  assert.match(signoffPreviewProblems({ records: [] }, body)[0],
     /no concept preview stands/);
 });
 
@@ -395,13 +401,15 @@ test('am-33: a call the gateway refused is held as "usage refused", '
   + 'never as a submit that went out', async () => {
   const http = async () => { throw new UsageRefusal('job INT-x: its order '
     + 'file holds no cap (order-file/cap.json)'); };
-  await assert.rejects(makeImage({ prompt: prompt(), refs: [{ label: 'w',
+  await assert.rejects(makeImage({ planId: 'plan-1',
+    prompt: prompt(), refs: [{ label: 'w',
     bytes: PNG }] }, { check: { notes: [], sections: [] }, http }),
   (e) => /usage refused: job INT-x: its order file holds no cap/
     .test(e.message) && /nothing was sent/.test(e.message)
     && !/submit went out/.test(e.message));
   const lost = async () => { throw new Error('socket hang up'); };
-  await assert.rejects(makeImage({ prompt: prompt(), refs: [{ label: 'w',
+  await assert.rejects(makeImage({ planId: 'plan-1',
+    prompt: prompt(), refs: [{ label: 'w',
     bytes: PNG }] }, { check: { notes: [], sections: [] }, http: lost }),
   /the submit went out and no answer came/);
 });
@@ -418,4 +426,37 @@ test('am-34: the estimate prices the writer on the real task, its '
     * 1000 + r['anthropic/claude-opus-5-5:out'].micros * 1500) / 1e6);
   assert.ok(big.writer > small.writer);
   assert.equal(big.worst, 5 * 2 * (2 * big.writer + big.image + big.judge));
+});
+
+test('am-37: the writer is asked for 90% of the limit, the gate keeps '
+  + 'the limit, and a length refusal says how much to cut', () => {
+  const t = writerTask({ concept: concept(), shared: 's', context: 'c',
+    refs: [], limit: 4000, fix: [] });
+  assert.equal(targetOf(4000), 3600);
+  assert.match(t, /within 3600 characters/);
+  assert.deepEqual(faults('x'.repeat(4000)).filter((f) => /limit is/
+    .test(f)), []);
+  const over = faults(prompt('y'.repeat(4100))).find((f) => /limit is/
+    .test(f));
+  assert.match(over, /the limit is 4000: cut at least \d+ characters/);
+  const n = Number(/cut at least (\d+)/.exec(over)[1]);
+  assert.equal(prompt('y'.repeat(4100)).length - n, 3600);
+});
+
+test('am-38: the preflight prints the capture path and holds the '
+  + 'concept when the floor capture of a local page fails', async () => {
+  const lines = [];
+  const log = console.log;
+  console.log = (...a) => lines.push(a.join(' '));
+  const i = facts({}, { wordmark: undefined, opts: { 'screens-dir':
+    fs.mkdtempSync(path.join(os.tmpdir(), 'sc-')) } });
+  try {
+    await preflightAll([concept()], i, async () => []);
+    await preflightAll([concept()], i, async () => ['the floor capture '
+      + 'path failed on a local page (am-38): ReferenceError: __name22']);
+  } finally { console.log = log; }
+  assert.ok(lines.includes('  capture path: ok'));
+  assert.ok(lines.some((l) => /capture path: the floor capture path/
+    .test(l)));
+  assert.ok(lines.some((l) => /^ {2}\S+: .*__name22/.test(l)));
 });

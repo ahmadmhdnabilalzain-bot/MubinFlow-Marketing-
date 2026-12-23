@@ -1,0 +1,119 @@
+/* The home page's words below its first screen, on one grid: a hairline
+opens each section, and each section has its own composition of type. */
+.st-flow>*,.st-end{--rule:#5b6471;--gap:3rem;position:relative;
+padding:var(--gap) var(--edge)}
+.st-flow>*::before,.st-end::before{content:"";position:absolute;
+inset-block-start:0;inset-inline:var(--edge);block-size:1px;
+background:var(--rule)}
+.st-flow h2{font-size:clamp(2rem,4.6vw,4.5rem);margin:0;max-inline-size:16em}
+html[lang=ar] .st-flow h2{line-height:1.35}
+.st-big{font-size:clamp(1.6rem,3.2vw,3rem);line-height:1.6;
+color:var(--ink);max-inline-size:30ch;margin:0;text-wrap:balance;
+font-variant-numeric:normal}
+:where(:root:not(:lang(ar))) .st-big{line-height:1.25}
+.st-what ul{list-style:none;padding:0;margin:3rem 0 0;display:flex;
+flex-wrap:wrap;gap:1rem 3rem}
+.st-what li a{display:inline-block;min-height:44px;color:var(--ink);
+font-size:clamp(1.25rem,2vw,1.8rem);font-weight:600;text-decoration:none}
+/* what it is: the answer set large, the company beside it, then a ruled
+line per product */
+.st-company{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem}
+.st-story{display:grid;gap:2rem;align-items:start}
+.st-story p{margin:0;max-inline-size:52ch}
+.st-story .st-big{max-inline-size:30em;text-wrap:pretty;
+font-size:clamp(1.35rem,2.5vw,2.4rem)}
+:where(:root:not(:lang(ar))) .st-story .st-big{line-height:1.35;
+letter-spacing:-.01em}
+.st-story p:not(.st-big){color:var(--muted)}
+.st-company ul{margin:1.5rem 0 0;display:block}
+.st-company li{display:grid;gap:.5rem 3rem;padding-block:1.5rem;
+border-block-start:1px solid var(--rule)}
+.st-company li:last-child{padding-block-end:0}
+.st-company li h3{margin:0;font-size:clamp(1.25rem,2vw,1.8rem)}
+.st-company li p{margin:0;max-inline-size:62ch;color:var(--muted)}
+/* what sets them apart: the heading beside three ruled statements */
+.st-words-only{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+align-items:start}
+.st-words-only p{margin:0;max-inline-size:none;
+font-size:clamp(1.3rem,2.3vw,2.2rem);color:var(--ink)}
+:where(:root:not(:lang(ar))) .st-words-only p{line-height:1.4}
+:where(:lang(ar)) .st-words-only p{line-height:1.8}
+.st-words-only p span{display:block;padding-block:1.75rem;
+border-block-start:1px solid var(--rule);text-wrap:pretty}
+.st-words-only p span:first-child{font-size:1.5em;font-weight:600;
+padding-block-start:0;border:0;text-wrap:balance}
+:where(:root:not(:lang(ar))) .st-words-only p span:first-child{
+line-height:1.3}
+.st-words-only p span:nth-child(2){color:var(--muted)}
+.st-words-only p span:last-child{padding-block-end:0}
+/* the products: a row each; a paragraph's runs stand in their rows */
+.st-two{display:grid;grid-template-columns:minmax(0,1fr);
+margin-block-start:3.5rem}
+.st-two>p{display:contents}
+.st-two .st-intro{grid-column:1/-1;margin-block-end:2rem;
+font-size:clamp(1.25rem,2vw,1.8rem);color:var(--ink)}
+.st-say{color:var(--ink);font-size:clamp(1.15rem,1.5vw,1.4rem);
+max-inline-size:34em;text-wrap:pretty}
+.st-places .st-who{order:1;padding-block:2rem 1rem;
+border-block-start:1px solid var(--rule)}
+.st-places .st-who a{display:inline-block;min-height:44px;color:var(--ink);
+text-decoration:none}
+.st-places .st-who .st-name{font-size:clamp(1.35rem,2.2vw,2.1rem);
+display:block;margin:0}
+.st-places .st-who .st-live{display:flex;margin:.5rem 0 0}
+.st-places .st-say-1,.st-places .st-say-2{order:2}
+.st-places .st-act{order:3;padding-block:1.25rem 2rem}
+.st-places .st-who-2{order:4}
+.st-places .st-say-2{order:5}
+.st-places .st-act-2{order:6}
+.st-places .btn{min-height:52px}
+/* two ways in: what each says, its button under it */
+.st-paths .st-say{font-size:clamp(1.4rem,2.4vw,2.3rem);max-inline-size:22em;
+padding-block:2rem 1.5rem;border-block-start:1px solid var(--rule)}
+:where(:root:not(:lang(ar))) .st-paths .st-say{line-height:1.4}
+.st-paths .st-say-1{order:1}
+.st-paths .st-under-1{order:2;padding-block-end:2.5rem}
+.st-paths .st-say-2{order:3}
+.st-paths .st-under-2{order:4}
+.st-paths .btn{min-height:56px}
+/* the two questions and the closing line are one closing scene: one rule
+above it, none inside, and its buttons once at the foot */
+.st-flow>.st-paths,.st-end{--gap:2rem}
+.st-flow>.st-paths::before,.st-end::before{content:none}
+.st-flow>.st-places{padding-block-end:1rem}
+.st-end{display:flex;flex-direction:column;align-items:flex-start;gap:3rem}
+.st-end .st-big{font-size:clamp(2.2rem,6vw,6rem);max-inline-size:14em;
+font-weight:600}
+:where(:root:not(:lang(ar))) .st-end .st-big{line-height:1.08;
+letter-spacing:-.025em}
+html[lang=ar] .st-end .st-big{line-height:1.6}
+.st-end .acts{margin:0;gap:1rem}
+.st-end .btn{min-height:56px;font-size:1.125rem}
+@media(min-width:64rem){
+.st-flow>*,.st-end{--gap:4rem}
+.st-company,.st-words-only{column-gap:3rem;
+grid-template-columns:repeat(12,minmax(0,1fr))}
+.st-company>*{grid-column:1/-1}
+.st-company h2{margin-block-end:1.5rem}
+.st-story{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:3rem}
+.st-story .st-big{grid-column:1/9}
+.st-story p:not(.st-big){grid-column:9/-1;padding-block-start:.5rem}
+.st-company li{grid-template-columns:repeat(12,minmax(0,1fr))}
+.st-company li h3{grid-column:1/6}
+.st-company li p{grid-column:6/-1}
+.st-words-only h2{grid-column:1/5;position:sticky;inset-block-start:4rem;
+font-size:clamp(2rem,3.8vw,3.8rem)}
+.st-words-only .st-copy{grid-column:5/-1}
+.st-places .st-two{grid-template-columns:repeat(12,minmax(0,1fr));
+column-gap:1.5rem;align-items:start}
+.st-places .st-who,.st-places .st-say-1,.st-places .st-say-2,
+.st-places .st-act{box-sizing:border-box;align-self:stretch;
+padding-block:2.5rem;border-block-start:1px solid var(--rule)}
+.st-places .st-who{grid-column:1/5}
+.st-places .st-say-1,.st-places .st-say-2{grid-column:5/-1}
+.st-paths .st-two{grid-template-columns:1fr 1fr;column-gap:3rem}
+.st-paths .st-say{padding-block-start:2.5rem}
+.st-paths .st-say-2{order:2}
+.st-paths .st-under-1{order:3;padding:0}
+.st-end .btn{white-space:nowrap}
+}

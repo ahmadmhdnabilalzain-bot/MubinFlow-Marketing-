@@ -4,7 +4,7 @@
 // each; SPF and DKIM are judged from those. DMARC is not among
 // Mailgun's records, so it is read from DNS through the host's
 // resolver. Nothing counts as ready unless it is shown to be.
-import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
+import { marketingOk, marketingRefuse } from "@payroll/marketing/common";
 import type { EmailCtx } from "./ctx";
 import { call, isDomain, openKey, type Ans, type Json } from "./mailgun";
 
@@ -48,9 +48,10 @@ export function dmarcOf(txt: string[]): Part {
 async function dmarc(ctx: EmailCtx, domain: string): Promise<Part> {
   if (!ctx.o.dns) return { status: "not-checked",
     detail: "no resolver was given" };
-  const names = [domain, domain.split(".").slice(1).join(".")]
-    .filter((d, i) => d.split(".").length >= 2 && (i === 0
-      || domain.split(".").length > 2));
+  // Up one label, never to a UAE registry's own name such as co.ae.
+  const up = domain.split(".").slice(1).join(".");
+  const names = [domain, ...(up.includes(".")
+    && !/^(co|net|org|gov|ac|sch|mil)\.ae$/.test(up) ? [up] : [])];
   try {
     for (const n of names) {
       const p = dmarcOf(await ctx.o.dns(`_dmarc.${n}`));

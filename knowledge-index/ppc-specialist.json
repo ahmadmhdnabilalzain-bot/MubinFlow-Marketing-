@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7f1fa130e3",
+   "hash":"8c5f47974f",
    "tags":[
    "frameworks","read","playbooks","builds","plans","tests","meta","lead"
   ],"sections":[
@@ -16,6 +16,15 @@
    [107,2,"A foreign part inside a UAE brief"],
    [114,2,"Choosing a path"],
    [120,2,"Router"]
+  ]},
+  {"file":
+   "owner-terms.md",
+   "hash":"a9d3d98064",
+   "tags":[
+   "round","client","hours","never","terms","owner","leave","payment"
+  ],"sections":[
+   [1,1,"Owner terms for a client push"],
+   [12,2,"The terms"]
   ]},
   {"file":
    "sources.md",
@@ -1728,7 +1737,7 @@
   ]},
   {"file":
    "google-settings-audit.md",
-   "hash":"d419bc7094",
+   "hash":"f347d61799",
    "tags":[
    "audit","account","settings","assets","campaign","client","hand-in",
    "lead"
@@ -1938,9 +1947,10 @@
   ]},
   {"file":
    "example-noor-scorecard.md",
-   "hash":"0dd39cddd9",
+   "hash":"c2edbbb497",
    "tags":[
-   "test","agency","ceiling","days","lead","month","scorecard","against"
+   "test","agency","ceiling","days","lead","scorecard","against",
+   "evidence"
   ],"sections":[
    [1,1,"Worked example: Noor Interiors, Abu Dhabi (invented)"],
    [24,2,"Choosing, here"],
@@ -2209,7 +2219,7 @@
   ]},
   {"file":
    "google-ads-pmax-demand-gen-build.md",
-   "hash":"f5e05f5333",
+   "hash":"9185dcdea1",
    "tags":[
    "search","demand","conversion","video","brand","youtube","assets",
    "default"
@@ -2579,23 +2589,24 @@
   ]},
   {"file":
    "small-budget.md",
-   "hash":"91b29f7405",
+   "hash":"90de4d97b3",
    "tags":[
    "enquiry","click","monthly","jobs","spend","conversion","cost",
-   "method"
+   "budget"
   ],"sections":[
    [1,1,"Playbook: a very small monthly budget"],
    [5,2,"Trigger"],
    [11,2,"1. One channel, a measured step"],
-   [19,2,"2. Spend and reserve"],
-   [26,2,"3. Build"],
-   [35,2,"4. Bid method"],
-   [45,2,"5. Arithmetic"],
-   [72,2,"6. What to refuse, in plain words"],
-   [82,2,"7. Read dates and rules"],
-   [91,2,"8. Needed before the first dirham"],
-   [97,2,"Traps"],
-   [104,2,"Choosing"]
+   [19,2,"The plan's first lines"],
+   [28,2,"2. Spend and reserve"],
+   [35,2,"3. Build"],
+   [45,2,"4. Bid method"],
+   [55,2,"5. Arithmetic"],
+   [82,2,"6. What to refuse, in plain words"],
+   [92,2,"7. Read dates and rules"],
+   [101,2,"8. Needed before the first dirham"],
+   [107,2,"Traps"],
+   [114,2,"Choosing"]
   ]},
   {"file":
    "snapchat-campaign-build.md",
@@ -2760,20 +2771,21 @@
   ]},
   {"file":
    "whatsapp-lead-forms.md",
-   "hash":"b762ca2444",
+   "hash":"8aeec18c23",
    "tags":[
-   "form","leads","reply","whatsapp","window","judgment","answers","chat"
+   "form","reply","leads","whatsapp","window","judgment","answers","chat"
   ],"sections":[
    [1,1,"Playbook: click-to-WhatsApp and lead-form campaigns"],
    [5,2,"Trigger"],
-   [10,2,"Inputs"],
-   [16,2,"Steps"],
-   [63,2,"Decision points"],
-   [82,2,"Quality gate"],
-   [87,2,"Output"],
-   [91,2,"Failure modes"],
-   [110,2,"Spend guardrail"],
-   [115,2,"Effort"]
+   [10,2,"Reply templates: Arabic and dialect"],
+   [20,2,"Inputs"],
+   [26,2,"Steps"],
+   [73,2,"Decision points"],
+   [92,2,"Quality gate"],
+   [97,2,"Output"],
+   [101,2,"Failure modes"],
+   [120,2,"Spend guardrail"],
+   [125,2,"Effort"]
   ]}
  ]},
  {"dir":"templates","files":[

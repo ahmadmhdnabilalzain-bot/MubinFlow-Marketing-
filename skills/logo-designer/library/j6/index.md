@@ -26,7 +26,7 @@ and a "Choosing" part: what each option fits, what it does not and why
 - [Refresh, evolve or replace](refresh-or-replace.md): five reasons,
   the audit, a UAE case.
 - [Co-brand and merger marks](co-brand-marks.md): lead, weight, order.
-- [Fees and scope](fees.md): models, scope line, VAT.
+- [Scope of an order](fees.md): the scope line, what is excluded.
 
 ## Systems (frameworks)
 
@@ -37,20 +37,20 @@ and a "Choosing" part: what each option fits, what it does not and why
 
 ## Playbooks
 
-- [Brief to three routes](choose-and-sketch-routes.md)
+- [Brief to five routes](choose-and-sketch-routes.md)
 - [Build a responsive family](build-a-responsive-family.md)
 - [Audit a mark](run-a-refresh-audit.md)
 
 ## Script and evals
 
 - `scripts/logo-checks.mjs` (tests beside it): `ladder`, `contrast`,
-  `safezone`, `fee`.
+  `safezone`.
 - Questions with keys: `evals/logo-designer/j6-questions.md`.
 - Sources: S8200 to S8220 in [sources](../../sources.md).
 
 ## What was run here, 14 Dec 2026
 
-The script's four checks and its eight tests ran; contrast of the
+The script's three checks and its tests ran; contrast of the
 sample green on white and on a dark ground was computed (12.2 and
 1.47); an SVG with a dark-mode media query was opened in Chromium and its
 fill read back in both schemes. Not run: pencil sketching, a

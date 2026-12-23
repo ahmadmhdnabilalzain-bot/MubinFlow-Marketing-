@@ -1,0 +1,24 @@
+{
+  "unit": "W-T2",
+  "branch": "claude/w-t2-door",
+  "sha": "8261172e",
+  "date": "2026-12-21",
+  "ledger": [
+    "4sk",
+    "4sm"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --test tools/model-door.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/w-t2-checks.txt"
+    }
+  ],
+  "live": "lab/w-t2-door/live-trace.jsonl",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "output judge held (4oj): needs a paid judged run"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps"
+}

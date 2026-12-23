@@ -2,210 +2,605 @@
  "currency": "USD",
  "unit": "micros",
  "rows": {
+  "anthropic/claude-haiku-5-5:batch-in": {
+   "micros": 0.05,
+   "unit": "batch input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-haiku-5-5:batch-out": {
+   "micros": 0.25,
+   "unit": "batch output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-haiku-5-5:cache-read": {
+   "micros": 0.01,
+   "unit": "cache read token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-haiku-5-5:cache-write-1h": {
+   "micros": 0.2,
+   "unit": "cache write token, 1 hour",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-haiku-5-5:cache-write-5m": {
+   "micros": 0.125,
+   "unit": "cache write token, 5 minutes",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
   "anthropic/claude-haiku-5-5:in": {
    "micros": 0.1,
    "unit": "input token",
-   "readAt": "2026-12-14"
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
   },
   "anthropic/claude-haiku-5-5:out": {
    "micros": 0.5,
    "unit": "output token",
-   "readAt": "2026-12-14"
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-5:batch-in": {
+   "micros": 2,
+   "unit": "batch input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-5:batch-out": {
+   "micros": 10,
+   "unit": "batch output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-5:cache-read": {
+   "micros": 0.4,
+   "unit": "cache read token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-5:cache-write-1h": {
+   "micros": 8,
+   "unit": "cache write token, 1 hour",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-5:cache-write-5m": {
+   "micros": 5,
+   "unit": "cache write token, 5 minutes",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
   },
   "anthropic/claude-opus-5-5:in": {
    "micros": 4,
    "unit": "input token",
-   "readAt": "2026-12-14"
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
   },
   "anthropic/claude-opus-5-5:out": {
    "micros": 20,
    "unit": "output token",
-   "readAt": "2026-12-14"
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:batch-in": {
+   "micros": 2,
+   "unit": "batch input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:batch-out": {
+   "micros": 10,
+   "unit": "batch output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:cache-read": {
+   "micros": 0.2,
+   "unit": "cache read token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:cache-write-1h": {
+   "micros": 8,
+   "unit": "cache write token, 1 hour",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:cache-write-5m": {
+   "micros": 5,
+   "unit": "cache write token, 5 minutes",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:in": {
+   "micros": 4,
+   "unit": "input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:out": {
+   "micros": 20,
+   "unit": "output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-5:batch-in": {
+   "micros": 1,
+   "unit": "batch input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-5:batch-out": {
+   "micros": 5,
+   "unit": "batch output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-5:cache-read": {
+   "micros": 0.2,
+   "unit": "cache read token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-5:cache-write-1h": {
+   "micros": 4,
+   "unit": "cache write token, 1 hour",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-5:cache-write-5m": {
+   "micros": 2.5,
+   "unit": "cache write token, 5 minutes",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
   },
   "anthropic/claude-sonnet-5-5:in": {
    "micros": 2,
    "unit": "input token",
-   "readAt": "2026-12-14"
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
   },
   "anthropic/claude-sonnet-5-5:out": {
    "micros": 10,
    "unit": "output token",
-   "readAt": "2026-12-14"
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:batch-in": {
+   "micros": 1,
+   "unit": "batch input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:batch-out": {
+   "micros": 5,
+   "unit": "batch output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:cache-read": {
+   "micros": 0.1,
+   "unit": "cache read token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:cache-write-1h": {
+   "micros": 4,
+   "unit": "cache write token, 1 hour",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:cache-write-5m": {
+   "micros": 2.5,
+   "unit": "cache write token, 5 minutes",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:in": {
+   "micros": 2,
+   "unit": "input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:out": {
+   "micros": 10,
+   "unit": "output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/web_search:request": {
+   "micros": 10000,
+   "unit": "search",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
   },
   "elevenlabs/dubbing_v1": {
    "micros": 500000,
    "unit": "minute",
-   "readAt": "2026-12-11"
+   "readAt": "2026-12-11",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "elevenlabs/dubbing_v1_watermark": {
    "micros": 330000,
    "unit": "minute",
-   "readAt": "2026-12-11"
+   "readAt": "2026-12-11",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "elevenlabs/dubbing_v2": {
    "micros": 2200000,
    "unit": "minute",
-   "readAt": "2026-12-11"
+   "readAt": "2026-12-11",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "elevenlabs/eleven_text_to_sound_v3": {
    "micros": 120000,
    "unit": "minute",
-   "readAt": "2026-12-06"
+   "readAt": "2026-12-06",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "elevenlabs/eleven_v4": {
    "micros": 80,
    "unit": "character",
-   "readAt": "2026-12-06"
+   "readAt": "2026-12-06",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "elevenlabs/eleven_v4_turbo": {
    "micros": 40,
    "unit": "character",
-   "readAt": "2026-12-06"
+   "readAt": "2026-12-06",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "elevenlabs/music": {
    "micros": 150000,
    "unit": "minute",
-   "readAt": "2026-12-06"
+   "readAt": "2026-12-06",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "elevenlabs/scribe_v3": {
    "micros": 55.55555555555556,
    "unit": "second of audio",
-   "readAt": "2026-12-10"
+   "readAt": "2026-12-10",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "elevenlabs/voice_changer": {
    "micros": 120000,
    "unit": "minute",
-   "readAt": "2026-12-11"
+   "readAt": "2026-12-11",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "elevenlabs/voice_isolation": {
    "micros": 120000,
    "unit": "minute",
-   "readAt": "2026-12-11"
+   "readAt": "2026-12-11",
+   "source": "https://elevenlabs.io/pricing/api"
   },
   "fal/alibaba/happy-wan:1080p": {
    "micros": 200000,
    "unit": "second of film",
-   "readAt": "2026-12-18"
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/alibaba/happy-wan/text-to-video"
   },
   "fal/alibaba/happy-wan:480p": {
    "micros": 50000,
    "unit": "second of film",
-   "readAt": "2026-12-18"
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/alibaba/happy-wan/text-to-video"
   },
   "fal/alibaba/happy-wan:720p": {
    "micros": 100000,
    "unit": "second of film",
-   "readAt": "2026-12-18"
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/alibaba/happy-wan/text-to-video"
+  },
+  "fal/blackforestlabs/flux-3.1:1k": {
+   "micros": 30000,
+   "unit": "picture",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image"
+  },
+  "fal/blackforestlabs/flux-3.1:2k": {
+   "micros": 60000,
+   "unit": "picture",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image"
+  },
+  "fal/blackforestlabs/flux-3.1:4k": {
+   "micros": 280000,
+   "unit": "picture",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image"
+  },
+  "fal/fal-ai/elevenlabs/dubbing": {
+   "micros": 10000,
+   "unit": "second of film",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/fal-ai/elevenlabs/dubbing"
   },
   "fal/fal-ai/elevenlabs/speech-to-text/scribe-v2": {
    "micros": 134,
    "unit": "second",
-   "readAt": "2026-12-18"
+   "readAt": "2026-12-18",
+   "source": [
+    "https://fal.ai/models/fal-ai/elevenlabs/speech-to-text/scrib",
+    "e-v2"
+   ]
+  },
+  "fal/fal-ai/elevenlabs/tts/eleven-v3": {
+   "micros": 100,
+   "unit": "character",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3"
+  },
+  "fal/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d": {
+   "micros": 375000,
+   "unit": "generation (Normal, one image)",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d"
   },
   "fal/google/nano-banana-3:in": {
    "micros": 1.764,
    "unit": "input token",
-   "readAt": "2026-12-18"
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/google/nano-banana-3"
   },
   "fal/google/nano-banana-3:out-image": {
    "micros": 35.294,
    "unit": "image token",
-   "readAt": "2026-12-18"
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/google/nano-banana-3"
   },
   "fal/google/nano-banana-3:out-text": {
    "micros": 8.82,
    "unit": "text or reasoning token",
-   "readAt": "2026-12-18"
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/google/nano-banana-3"
+  },
+  "fal/meta/muse-image-2:image": {
+   "micros": 10000,
+   "unit": "picture",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/meta/muse-image-2"
   },
   "fal/muse-video-2:second": {
    "micros": 80000,
    "unit": "second of film",
-   "readAt": "2026-12-18"
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/meta/muse-video-2/text-to-video"
   },
   "google/gemini-3.8-flash:cached": {
    "micros": 0.15,
    "unit": "cached input token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
   },
   "google/gemini-3.8-flash:in": {
    "micros": 1.5,
    "unit": "input token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
   },
   "google/gemini-3.8-flash:out": {
    "micros": 7.5,
    "unit": "output token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
   },
   "google/gemini-4-carbon:cached": {
    "micros": 0.2,
    "unit": "cached input token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": "https://aistudio.google.com/docs/pricing#gemini-4-carbon"
   },
   "google/gemini-4-carbon:in": {
    "micros": 4,
    "unit": "input token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": "https://aistudio.google.com/docs/pricing#gemini-4-carbon"
   },
   "google/gemini-4-carbon:out": {
    "micros": 20,
    "unit": "output token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": "https://aistudio.google.com/docs/pricing#gemini-4-carbon"
   },
   "google/gemini-4-neon:cached": {
    "micros": 0.15,
    "unit": "cached input token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": "https://aistudio.google.com/docs/pricing#gemini-4-neon"
   },
   "google/gemini-4-neon:in": {
    "micros": 3,
    "unit": "input token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": "https://aistudio.google.com/docs/pricing#gemini-4-neon"
   },
   "google/gemini-4-neon:out": {
    "micros": 15,
    "unit": "output token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": "https://aistudio.google.com/docs/pricing#gemini-4-neon"
   },
   "google/gemini-nano-banana-3:in": {
    "micros": 1.5,
    "unit": "input token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": [
+    "https://aistudio.google.com/docs/pricing#gemini-nano-banana-",
+    "3"
+   ]
   },
   "google/gemini-nano-banana-3:out-image": {
    "micros": 30,
    "unit": "image token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": [
+    "https://aistudio.google.com/docs/pricing#gemini-nano-banana-",
+    "3"
+   ]
   },
   "google/gemini-nano-banana-3:out-text": {
    "micros": 7.5,
    "unit": "text or thinking token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": [
+    "https://aistudio.google.com/docs/pricing#gemini-nano-banana-",
+    "3"
+   ]
   },
   "google/nano-banana-3:in": {
    "micros": 1.5,
    "unit": "input token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": [
+    "https://aistudio.google.com/docs/pricing#gemini-nano-banana-",
+    "3"
+   ]
   },
   "google/nano-banana-3:out-image": {
    "micros": 30,
    "unit": "image token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": [
+    "https://aistudio.google.com/docs/pricing#gemini-nano-banana-",
+    "3"
+   ]
   },
   "google/nano-banana-3:out-text": {
    "micros": 7.5,
    "unit": "text or thinking token",
-   "readAt": "2026-12-16"
+   "readAt": "2026-12-16",
+   "source": [
+    "https://aistudio.google.com/docs/pricing#gemini-nano-banana-",
+    "3"
+   ]
+  },
+  "mailgun/basic-10k:email": {
+   "micros": 1500,
+   "unit": "email at full use of the plan",
+   "readAt": "2026-12-20",
+   "source": "https://www.mailgun.com/pricing/"
+  },
+  "mailgun/foundation-50k:email": {
+   "micros": 700,
+   "unit": "email at full use of the plan",
+   "readAt": "2026-12-20",
+   "source": "https://www.mailgun.com/pricing/"
+  },
+  "mailgun/scale-100k:email": {
+   "micros": 900,
+   "unit": "email at full use of the plan",
+   "readAt": "2026-12-20",
+   "source": "https://www.mailgun.com/pricing/"
   },
   "runpod/serverless:gpu-24gb-pro-second": {
    "micros": 372.22222222222223,
    "unit": "second of a 24 GB PRO serverless GPU (RTX 4090 class)",
-   "readAt": "2026-12-14"
+   "readAt": "2026-12-14",
+   "source": "https://www.runpod.io/pricing"
   },
   "runpod/serverless:gpu-24gb-second": {
    "micros": 208.33333333333334,
    "unit": "second of a 24 GB serverless GPU (L4, A5000, 3090)",
-   "readAt": "2026-12-10"
+   "readAt": "2026-12-10",
+   "source": "https://www.runpod.io/pricing"
+  },
+  "s3/get:request": {
+   "micros": 0.4,
+   "unit": "request",
+   "readAt": "2026-12-20",
+   "source": "https://aws.amazon.com/s3/pricing/"
+  },
+  "s3/put-copy-post-list:request": {
+   "micros": 5,
+   "unit": "request",
+   "readAt": "2026-12-20",
+   "source": "https://aws.amazon.com/s3/pricing/"
+  },
+  "s3/standard:gb-month": {
+   "micros": 23000,
+   "unit": "GB a month, first 50 TB",
+   "readAt": "2026-12-20",
+   "source": "https://aws.amazon.com/s3/pricing/"
+  },
+  "stripe/ae-card-domestic:share": {
+   "micros": 29000,
+   "unit": "millionths of the sale (2.9%), UAE domestic cards",
+   "readAt": "2026-12-20",
+   "source": "https://stripe.com/en-ae/pricing"
+  },
+  "whatsapp/ae:authentication": {
+   "micros": 15700,
+   "unit": "message (authentication), United Arab Emirates",
+   "readAt": "2026-12-20",
+   "source": [
+    "https://developers.facebook.com/documentation/business-messa",
+    "ging/whatsapp/pricing"
+   ]
+  },
+  "whatsapp/ae:authentication-international": {
+   "micros": 51000,
+   "unit": "message (authentication, international), United Arab Emirates",
+   "readAt": "2026-12-20",
+   "source": [
+    "https://developers.facebook.com/documentation/business-messa",
+    "ging/whatsapp/pricing"
+   ]
+  },
+  "whatsapp/ae:marketing": {
+   "micros": 57600,
+   "unit": "message (marketing), United Arab Emirates",
+   "readAt": "2026-12-20",
+   "source": [
+    "https://developers.facebook.com/documentation/business-messa",
+    "ging/whatsapp/pricing"
+   ]
+  },
+  "whatsapp/ae:service": {
+   "micros": 15700,
+   "unit": "message (service, as the sheet lists it), United Arab Emirates",
+   "readAt": "2026-12-20",
+   "source": [
+    "https://developers.facebook.com/documentation/business-messa",
+    "ging/whatsapp/pricing"
+   ]
+  },
+  "whatsapp/ae:utility": {
+   "micros": 15700,
+   "unit": "message (utility), United Arab Emirates",
+   "readAt": "2026-12-20",
+   "source": [
+    "https://developers.facebook.com/documentation/business-messa",
+    "ging/whatsapp/pricing"
+   ]
+  },
+  "x/dm-create": {
+   "micros": 15000,
+   "unit": "direct message created",
+   "readAt": "2026-12-20",
+   "source": "https://docs.x.com/x-api/getting-started/pricing"
+  },
+  "x/post-create": {
+   "micros": 15000,
+   "unit": "post created",
+   "readAt": "2026-12-20",
+   "source": "https://docs.x.com/x-api/getting-started/pricing"
+  },
+  "x/post-create-url": {
+   "micros": 200000,
+   "unit": "post created with a URL",
+   "readAt": "2026-12-20",
+   "source": "https://docs.x.com/x-api/getting-started/pricing"
+  },
+  "x/post-read": {
+   "micros": 5000,
+   "unit": "post read",
+   "readAt": "2026-12-20",
+   "source": "https://docs.x.com/x-api/getting-started/pricing"
   }
  }
 }

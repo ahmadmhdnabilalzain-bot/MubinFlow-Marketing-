@@ -9,7 +9,7 @@ import type {
   MarketingMoveFacts,
 } from "../../src/marketing/status";
 import {
-  approvalOf, DAY0, entries, envelope, releasable, TODAY,
+  approvalOf, DAY0, entries, envelope, releasable, releaserOf, TODAY,
 } from "./helpers";
 import type { Entry } from "./helpers";
 
@@ -87,8 +87,46 @@ const factsArb = (e: Entry): fc.Arbitrary<MarketingMoveFacts> => fc.record({
   newerSignedOff: fc.boolean(),
 });
 
+/** The moves of the proper path, in order, for one artifact. */
+function proper(e: Entry): MarketingMove[] {
+  const date = "2026-12-02";
+  const by = (kind: string, who: string | null | undefined, o = {}) =>
+    who ? [{ kind, by: who, date, ...o }] : [];
+  return [{ kind: "submit", by: e.producer },
+    ...e.reviewers.flatMap((r) => by("review", r, { verdict: "agree" })),
+    ...by("sign-off", e.signOff), ...by("approve", e.approval?.by),
+    { kind: "client-approve", name: "Faisal", role: "Owner", date,
+      proof: "Email" },
+    { kind: "release", by: releaserOf(e), date, level: 1 },
+    { kind: "release", by: releaserOf(e), date, level: 1, clientApproval:
+      { name: "Faisal", role: "Owner", date, proof: "Email" } },
+  ] as MarketingMove[];
+}
+
 describe.each(entries.map((e) => [e.id, e] as const))("%s", (_id, e) => {
   const schema = marketingArtifact(e.id, z.unknown());
+  // random moves seldom reach release: the proper path, whole and with
+  // one move left out, puts every gate to the test for every artifact
+  it("releases on the proper path only with every gate held", () => {
+    const facts: MarketingMoveFacts = { today: TODAY, major: true,
+      requiredReviewers: [...e.reviewers], newerSignedOff: false };
+    const moves = proper(e);
+    let released = 0;
+    for (let gone = -1; gone < moves.length; gone++) {
+      let env = envelope(e);
+      for (const m of moves.filter((_, i) => i !== gone)) {
+        const r = marketingApplyMove(env, m, facts);
+        if (r.ok) env = r.envelope;
+      }
+      if (env.status !== "released") continue;
+      released += 1;
+      gatesHold(e, facts, env);
+    }
+    // a document released by being shown takes no release move
+    const byMove = releasable(e)
+      && marketingLifecycleRow(e.id)?.releasedBy !== "show";
+    expect(released > 0).toBe(byMove);
+  });
   it("never reaches released without every gate, and stays valid", () => {
     fc.assert(fc.property(factsArb(e), fc.array(moveArb(e), { maxLength: 14 }),
       (facts, moves) => {
@@ -143,7 +181,7 @@ describe("the walk to release", () => {
         proof: "P" });
     }
     const own = e.signOff === null && approvalOf(e.id) !== "none";
-    moves.push({ kind: "release", by: "Layla", date: D, level: 1,
+    moves.push({ kind: "release", by: releaserOf(e), date: D, level: 1,
       ...(own ? { clientApproval: { name: "F", role: "R", date: D,
         proof: "P" } } : {}) });
     let env = envelope(e);

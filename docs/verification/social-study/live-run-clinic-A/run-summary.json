@@ -1,0 +1,39 @@
+{
+ "profile": "clinic-A",
+ "followers": 74600,
+ "posts": 6,
+ "sonnet": {
+  "costUsd": 0.17083,
+  "estimateUsd": 0.723376,
+  "tokensIn": 171837
+ },
+ "gemini": {
+  "model": "google/gemini-3-flash-preview (fal router)",
+  "calls": 27,
+  "reportedCostUsd": 0.2062
+ },
+ "watch": [
+  {
+   "step": "watch reel0",
+   "problems": [
+    "typography: needs baked or overlay",
+    "typography: needs baked or overlay"
+   ]
+  },
+  {
+   "step": "watch reel2",
+   "problems": [
+    "not the JSON asked for (Unexpected token 'S', \"Sure! Here\"..",
+    "not the JSON asked for (Unexpected token 'S', \"Sure. Here\".."
+   ]
+  },
+  {
+   "step": "watch reel3",
+   "problems": [
+    "423 words; a video of 34.04 s needs 600",
+    "503 words; a video of 34.04 s needs 600"
+   ]
+  }
+ ],
+ "gatewayLines": 56
+}

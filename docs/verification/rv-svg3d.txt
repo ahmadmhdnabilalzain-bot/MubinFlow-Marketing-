@@ -1,0 +1,51 @@
+rv-svg3d live run (LEDGER 4kg), 2026-12-20
+Real tool, real code path, one real mark: the MubinFlow wordmark
+(own brand file, 9 letters of font outline, curves and holes).
+No quality claim (4tr): the checks below are numbers, not a verdict.
+
+$ node tools/svg-to-3d.mjs site-v2/public/brand/mubinflow-wordmark-ink.svg --out word-upright.glb --size 0.6
+wrote word-upright.glb
+{
+  "shapes": 1,
+  "points": 211,
+  "triangles": 822,
+  "pose": "upright",
+  "extent": [
+    0.6600000262260437,
+    0.12048459053039551,
+    0.10000000149011612
+  ],
+  "notes": [],
+  "bytes": 42980,
+  "vertices": 430,
+  "parts": 2
+}
+
+$ node check.mjs word-upright.glb   (glb-check.mjs + model-metrics.mjs)
+bytes 42980; parts 2; triangles 822
+groundGap(glb-check) 0.0000 mm
+finishProblems []
+groundReport gap 0 sunk 0 floating [] separateBase true
+size m 0.660,0.120,0.100
+
+$ node tools/svg-to-3d.mjs <same mark> --pose flat --depth 0.03 --size 0.6
+wrote word-flat.glb
+{
+  "shapes": 1,
+bytes 41344; parts 1; triangles 810
+groundGap(glb-check) 0.0000 mm
+finishProblems []
+groundReport gap 0 sunk 0 floating [] separateBase false
+size m 0.600,0.030,0.084
+
+Refusals, in plain words (nothing is written):
+$ node tools/svg-to-3d.mjs text.svg --out text.glb
+refused: the mark holds <text>, which cannot be extruded; turn it into plain shapes first
+exit 1
+$ node tools/svg-to-3d.mjs dot.svg --out dot.glb
+refused: piece shape-2 of the mark does not touch the base; lay the mark flat (--pose flat) or join the pieces
+exit 1
+$ node tools/svg-to-3d.mjs line.svg --out line.glb
+refused: the mark holds no filled shape to extrude; draw it with filled shapes, not outlines
+exit 1
+files written: word-flat.glb word-upright.glb (refused marks wrote none)

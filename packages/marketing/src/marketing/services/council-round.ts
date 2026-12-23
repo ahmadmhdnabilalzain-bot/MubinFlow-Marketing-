@@ -8,6 +8,10 @@ import {
   type MarketingCouncilSeat,
 } from "@payroll/contract";
 import { seenBy } from "./council-arabic";
+import {
+  applyFieldAnswers, FIELD_ROUNDS, FIELD_TRIES, fieldIssues, fieldPrompt,
+  jsonOf,
+} from "./council-fields";
 import { withRepair } from "./council-repair";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
@@ -16,7 +20,7 @@ import type {
 
 type Seat = Omit<MarketingCouncilSeat, "core" | "cited">;
 
-/** The run's failure budget is spent (LEDGER 4mq): it stops here, and
+/** A seat's failure budget is spent (LEDGER 4mq): the run stops here, and
  * the answers filed so far are kept for a run again. */
 export class Hold extends Error {}
 
@@ -28,12 +32,16 @@ export type CouncilRun = {
   arabic: boolean;
   /** A slip in shape or reading is asked once more. */
   repair: boolean;
-  /** Slips used: a 5xx retry, a repair turn or a failed ask counts one. */
+  /** Slips used: a 5xx retry, a repair turn or a failed ask counts one.
+   * The budget is each seat's own; `slips` is the run's total. */
   slips: number;
+  seatSlips: Map<string, number>;
   seats: Map<string, Seat>;
   /** The seat and phase pairs whose one free repair is spent: the
    * first repair of a seat in a phase costs the run no slip. */
   repaired: Set<string>;
+  /** The seats already replaced by a fresh member (once each). */
+  renewed: Set<string>;
   /** Each repair turn: the seat, the round, the problem, whether it held. */
   repairs: MarketingCouncilRepair[];
   /** The core hash each member has said back, and the pack files each
@@ -51,8 +59,8 @@ export function startRun(members: MarketingCouncilMember[],
   return { members, now, acked: new Map(), read: new Map(),
     rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(), arabic: false,
-    repair: o.repair !== false, slips: 0,
-    repairs: [], repaired: new Set(),
+    repair: o.repair !== false, slips: 0, seatSlips: new Map(),
+    repairs: [], repaired: new Set(), renewed: new Set(),
     phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0, bench: 0 },
     seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
       model: m.model, ms: 0, costUsd: 0, failures: [] }])) };
@@ -81,24 +89,31 @@ const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
   else signal.addEventListener("abort", stop, { once: true });
 });
 
-/** Counts one slip against the run's budget; false when it is spent. */
-export function take(r: CouncilRun): boolean {
+const slipsOf = (r: CouncilRun, id: string) => r.seatSlips.get(id) ?? 0;
+
+/** Counts one slip against the seat's budget; false when it is spent. */
+export function take(r: CouncilRun, id: string): boolean {
   r.slips += 1;
-  return r.slips <= MARKETING_COUNCIL_FAILURES_MAX;
+  r.seatSlips.set(id, slipsOf(r, id) + 1);
+  return slipsOf(r, id) <= MARKETING_COUNCIL_FAILURES_MAX;
 }
 
-/** A seat's own retry after a 5xx: a slip, if the budget has one left.
+/** A seat's own retry after a 5xx: a slip, if its budget has one left.
  * A refused retry costs nothing unless the ask then fails. */
-function retryAllowed(r: CouncilRun): boolean {
-  if (r.slips >= MARKETING_COUNCIL_FAILURES_MAX) return false;
-  r.slips += 1;
-  return true;
+function retryAllowed(r: CouncilRun, id: string): boolean {
+  if (slipsOf(r, id) >= MARKETING_COUNCIL_FAILURES_MAX) return false;
+  return take(r, id);
 }
 
-const held = (r: CouncilRun) => new Hold(`the failure budget of ${
-  MARKETING_COUNCIL_FAILURES_MAX} is spent (${r.slips} slips: retries, `
-  + "repairs or failed asks): the run is held; its answers are filed and "
-  + "a run again pays only for what is missing");
+/** Whether any seat has spent more than its budget. */
+export const budgetSpent = (r: CouncilRun) => [...r.seatSlips.values()]
+  .some((n) => n > MARKETING_COUNCIL_FAILURES_MAX);
+
+const held = (r: CouncilRun, id: string) => new Hold(`the failure budget `
+  + `of ${MARKETING_COUNCIL_FAILURES_MAX} is spent for seat ${id} `
+  + `(${slipsOf(r, id)} slips: retries, repairs or failed asks): the run `
+  + "is held; its answers are filed and a run again pays only for what "
+  + "is missing");
 
 type Reader<T> = (m: MarketingCouncilMember,
   a: MarketingCouncilAnswer) => T;
@@ -113,7 +128,8 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
   const ask = async (prompt: string) => {
     const seen = seenBy(member, r.arabic, system, prompt);
     const a = await Promise.race([member.ask({ phase, ...seen,
-      signal: r.ctl.signal, retry: () => retryAllowed(r) }),
+      signal: r.ctl.signal,
+      retry: () => retryAllowed(r, member.id) }),
     late(r.ctl.signal)]);
     spend(r, member.id, a);
     const files = r.read.get(member.id) ?? new Set<string>();
@@ -122,18 +138,95 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
     return a;
   };
   const a = await ask(text).catch((e: unknown) => {
-    if (!r.ctl.signal.aborted && !take(r)) throw held(r);
+    // the door's refusal of a draft (a rule breach) is asked once more
+    // with the exact sentence, before it counts as a member failure
+    if (breached(e) && r.repair && !r.ctl.signal.aborted) {
+      return refusedOnce(r, member, phase, e, (p) => ask(withRepair(text, p)));
+    }
+    if (!r.ctl.signal.aborted && !take(r, member.id)) {
+      throw held(r, member.id);
+    }
     throw e;
   });
   let value: T;
   try {
     value = read(member, a);
   } catch (first) {
+    const fixed = await fieldRepaired(r, member, phase, first, a, ask, read);
+    if (fixed !== undefined) return fixed.value;
     return repaired(r, member, phase, first, (p) => ask(withRepair(text, p)),
       read);
   }
   a.confirm?.();
   return value;
+}
+
+/** Field-level repair: only the too-long fields go back, up to three
+ * tries each; the answer is patched. undefined when the fault is not
+ * of that kind; throws when a field is still wrong after its tries. */
+async function fieldRepaired<T>(r: CouncilRun,
+  member: MarketingCouncilMember, phase: MarketingCouncilPhase,
+  first: unknown, a: MarketingCouncilAnswer,
+  ask: (p: string) => Promise<MarketingCouncilAnswer>,
+  read: Reader<T>): Promise<{ value: T } | undefined> {
+  let err = first;
+  let issues = fieldIssues(first instanceof Error ? first.message : "");
+  const doc = jsonOf(a.text);
+  if (!r.repair || r.ctl.signal.aborted || issues.length === 0 || !doc) {
+    return undefined;
+  }
+  const tries = new Map<string, number>();
+  const note = { seat: member.id, phase, problem:
+    (err as Error).message.slice(0, 600) };
+  for (let n = 0; n < FIELD_ROUNDS && issues.length > 0; n += 1) {
+    if (issues.some((i) => (tries.get(i.path) ?? 0) >= FIELD_TRIES)) break;
+    issues.forEach((i) => tries.set(i.path, (tries.get(i.path) ?? 0) + 1));
+    const b = await ask(fieldPrompt(doc, issues));
+    const got = jsonOf(b.text) ?? {};
+    applyFieldAnswers(doc, got, issues);
+    const text = JSON.stringify(doc);
+    try {
+      const value = read(member, { ...a, text });
+      a.confirm?.(text);
+      r.repairs.push({ ...note, fixed: true });
+      return { value };
+    } catch (e) {
+      err = e;
+      issues = fieldIssues(e instanceof Error ? e.message : "");
+    }
+  }
+  r.repairs.push({ ...note, fixed: false });
+  throw err;
+}
+
+const breached = (e: unknown): e is Error => e instanceof Error
+  && /^rule breach by /.test(e.message);
+
+/** The one repair of a door refusal; a second refusal is the member's
+ * failure and a slip, as a plain failed ask is. */
+async function refusedOnce(r: CouncilRun, member: MarketingCouncilMember,
+  phase: MarketingCouncilPhase, first: Error,
+  again: (problem: string) => Promise<MarketingCouncilAnswer>):
+  Promise<MarketingCouncilAnswer> {
+  const note = { seat: member.id, phase,
+    problem: first.message.slice(0, 600) };
+  let err: unknown = first;
+  for (let n = 0; n < 3; n += 1) {
+    try {
+      const b = await again(err instanceof Error ? err.message
+        : first.message);
+      r.repairs.push({ ...note, fixed: true });
+      return b;
+    } catch (e) {
+      err = e;
+      if (!breached(e)) break;
+    }
+  }
+  r.repairs.push({ ...note, fixed: false });
+  if (!r.ctl.signal.aborted && !take(r, member.id)) {
+    throw held(r, member.id);
+  }
+  throw err;
 }
 
 /** The one repair turn: the seat is asked again with the problem. */
@@ -146,7 +239,7 @@ async function repaired<T>(r: CouncilRun, member: MarketingCouncilMember,
   r.repaired.add(`${member.id}|${phase}`);
   // a seat's first repair in a phase costs the run no slip (LEDGER 4mq:
   // a fault costs one call, never the run); a later one is a slip
-  if (!free && !take(r)) throw held(r);
+  if (!free && !take(r, member.id)) throw held(r, member.id);
   const problem = first instanceof Error ? first.message : "no answer";
   const note = { seat: member.id, phase, problem: problem.slice(0, 600) };
   let value: T;
@@ -161,6 +254,32 @@ async function repaired<T>(r: CouncilRun, member: MarketingCouncilMember,
   b.confirm?.();
   r.repairs.push({ ...note, fixed: true });
   return value;
+}
+
+/** A dropped member is replaced once by a fresh member of the same seat,
+ * before the council is refused for too few (LEDGER 4xx). */
+async function replaced<T>(r: CouncilRun, member: MarketingCouncilMember,
+  phase: MarketingCouncilPhase, why: string, system: string,
+  prompt: (m: MarketingCouncilMember) => string, read: Reader<T>):
+  Promise<{ member: MarketingCouncilMember; value: T } | null> {
+  if (r.renewed.has(member.id) || !member.renew || r.ctl.signal.aborted) {
+    return null;
+  }
+  r.renewed.add(member.id);
+  const fresh = member.renew();
+  const note = { seat: member.id, phase, problem: `replaced by a fresh `
+    + `member of the same seat after: ${why.slice(0, 400)}` };
+  try {
+    const value = await answered(r, fresh, phase, system, prompt(fresh),
+      read);
+    r.members = r.members.map((m) => (m.id === member.id ? fresh : m));
+    r.repairs.push({ ...note, fixed: true });
+    return { member: fresh, value };
+  } catch (e) {
+    if (e instanceof Hold) throw e;
+    r.repairs.push({ ...note, fixed: false });
+    return null;
+  }
 }
 
 /** Asks every member that has not failed; each answer is read by
@@ -182,8 +301,11 @@ export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
         prompt(member), read) };
     } catch (e) {
       if (e instanceof Hold) throw e;
-      failed(r, member.id, phase, e instanceof Error ? e.message
-        : "no answer");
+      const why = e instanceof Error ? e.message : "no answer";
+      const fresh = await replaced(r, member, phase, why, system, prompt,
+        read);
+      if (fresh) return fresh;
+      failed(r, member.id, phase, why);
       return null;
     } finally {
       const s = r.seats.get(member.id);

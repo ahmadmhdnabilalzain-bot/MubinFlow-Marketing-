@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:client-questions",
+ "textHash": [
+  "55a21e5708159c84dccfe7ccc813b1115080ccc9b7ded0af74a6",
+  "9fe2ffd2debf"
+ ],
+ "lines": [
+  {
+   "id": "client.client-questions.ask",
+   "ar": "لدينا سؤال عن طلبكم: {q}",
+   "en": "Question about your order: {q}"
+  },
+  {
+   "id": "client.client-questions.why",
+   "ar": "سبب السؤال: {q}",
+   "en": "Why we ask: {q}"
+  },
+  {
+   "id": "client.client-questions.blocking",
+   "ar": "\nيتوقف جزء من عملنا على إجابتكم.",
+   "en": "\nSome of our work waits for your answer."
+  },
+  {
+   "id": "client.client-questions.reminder",
+   "ar": "تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم.\n",
+   "en": "Gentle reminder, still waiting for you.\n"
+  },
+  {
+   "id": "client.client-questions.tapChoice",
+   "ar": "اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم بكلماتكم.",
+   "en": "Tap one answer, or reply in your own words."
+  },
+  {
+   "id": "client.client-questions.tapFree",
+   "ar": "اكتبوا ردكم بكلماتكم.",
+   "en": "Reply in your own words."
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

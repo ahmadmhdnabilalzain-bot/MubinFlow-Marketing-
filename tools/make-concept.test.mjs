@@ -10,7 +10,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { nextStep } from './lib/brand-source.mjs';
 import { suiteProblems } from './lib/concept-facts.mjs';
-import { goCommand, showCommand } from './lib/concept-show.mjs';
 import { conceptFingerprint } from './lib/step-loop.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
 import {
@@ -26,6 +25,10 @@ import {
   councilRun, makerSession, scriptedAsk,
 } from './lib/concept-testkit.mjs';
 import { previewed } from './lib/preview-flowkit.mjs';
+
+// These tests stand in a maker that submits faults unchecked, to prove the
+// host's own gates still judge it (am-40: a real one checks first).
+process.env.MAKE_TEST_UNCHECKED = '1';
 
 test('am-12: the five carry the kept palette and the logo by ground',
   async () => {
@@ -57,16 +60,15 @@ test('next walks the chain from what the order records', () => {
   const doc = (v) => () => ({ body: { conceptReview: v } });
   const made = { ...council, records: [...council.records,
     { artifact: 'website-concept', files: ['d.json'] }] };
-  const wait = nextStep(made, true, doc({ job: 'agency-only',
-    awaitingGo: true }));
+  const wait = nextStep(made, true, doc({ job: 'agency-only' }));
   assert.equal(wait.step, 'concept-preview', '4qe: the previews first');
   const shown = { ...made, records: [...made.records,
     { artifact: 'concept-preview' }] };
-  assert.equal(nextStep(shown, true, doc({ job: 'agency-only',
-    awaitingGo: true })).step, 'owner-go');
-  assert.equal(nextStep(made, true, doc({ job: 'agency-only' })).step,
-    'website-concept');
-  const gone = { ...shown, ownerGo: true, signed: ['website-concept'] };
+  assert.equal(nextStep(shown, true, doc({ job: 'agency-only' })).step,
+    'website-concept', '4qp: the director signs off, no person\'s go');
+  assert.equal(nextStep({ ...made, job: 'client' }, true,
+    doc({ job: 'client', shownToClient: false })).step, 'website-concept');
+  const gone = { ...shown, signed: ['website-concept'] };
   assert.equal(nextStep(gone, true).step, 'website-concept-pictures');
   assert.equal(nextStep({ ...gone, signed: ['website-concept',
     'website-concept-pictures'] }, true).step, 'website-visuals');
@@ -203,10 +205,9 @@ test('am-15: maker start and review carry the brief, deliverables '
   }
   assert.match(task, /against the signed client brief/);
   for (const t of [task, start]) {
-    assert.match(t, /LATEST: Start goes to Contact/, 'the talk, tail kept');
-    assert.ok(t.length < 120_000);
+    assert.match(t, /LATEST: Start goes to Contact/);
+    assert.ok(t.includes('old '.repeat(6000)), 'the talk goes whole');
   }
-  assert.doesNotMatch(task, /(old ){5000}/, 'the old part is cut');
   const none = mk(null);
   assert.doesNotMatch(makerShared('S', none, [], 0, 'b', 'n'),
     /blue banner/);
@@ -226,8 +227,8 @@ test('no council run, no concept', async () => {
   write(w.file, { ...read(w.file), councilRun: saved });
 });
 
-test('a document that changes a council concept is revised once, then '
-  + 'refused; nothing is filed', async () => {
+test('a document that changes a council concept is revised three times, '
+  + 'then refused; nothing is filed', async () => {
   const w = await prepare('twist');
   const kept = await keptOf();
   const twist = (b) => {
@@ -238,7 +239,7 @@ test('a document that changes a council concept is revised once, then '
   const { ask, seen } = scriptedAsk();
   const again = versioned(good(w, kept, twist));
   const r = await make(w, {}, inOrder(makerSession(again),
-    makerSession(again)), ask);
+    makerSession(again), makerSession(again), makerSession(again)), ask);
   assert.equal(r.code, 1, r.out);
   assert.match(r.out, /make-out-of-step: .*headline is not the council's/);
   assert.equal(read(w.file).records.filter((x) =>
@@ -270,14 +271,14 @@ test('a gate fault is revised once and the document then stands, '
   const r = await make(w, {}, inOrder(makerSession(input),
     makerSession(input)), ask);
   assert.equal(r.code, 0, r.out);
-  assert.match(r.out, /AWAITING the owner's go/);
+  assert.match(r.out, /AWAITING the creative director's sign-off/);
   const order = read(w.file);
   const rec = order.records.find((x) => x.artifact === 'website-concept');
   assert.equal(rec.returns, 1);
   assert.ok(order.signed.includes('council-record'));
   assert.ok(!order.signed.includes('website-concept'));
   const doc = read(rec.files[0]);
-  assert.equal(doc.body.conceptReview.awaitingGo, true);
+  assert.equal(doc.body.conceptReview.awaitingGo, undefined);
   assert.equal(doc.body.conceptReview.ownerGo, undefined);
   const five = doc.body.landingConcepts.filter((c) =>
     c.status === 'approved');
@@ -292,7 +293,7 @@ test('a gate fault is revised once and the document then stands, '
   assert.match(usage, /"step":"website-concept"/);
   assert.match(usage, /"step":"concept-bench"/);
   const review = fs.readFileSync(rec.reviewFile, 'utf8');
-  assert.match(review, /^Model: claude-opus-5-5$/m);
+  assert.match(review, /^Model: claude-opus-5-6$/m);
   assert.equal(nextStep(order, true, (f) => read(f)).step,
     'concept-preview', '4qe: the previews come before the go');
 });
@@ -329,61 +330,28 @@ test('a document that speaks of the agent\'s tools is returned once',
     assert.match(r.out, /it says .*artifact_submit/);
   });
 
-test('show then go: the go needs the owner, the sheet shown and the '
-  + 'same five; picture steps wait for it', async () => {
-  const w = await prepare('go');
+test('the picture steps wait for the director\'s sign-off, which '
+  + 'needs a standing preview (4qp: no person\'s go)', async () => {
+  const w = await prepare('signoff');
   const one = versioned(good(w, await keptOf()));
   const made = await make(w, {}, inOrder(makerSession(one)),
     scriptedAsk().ask);
   assert.equal(made.code, 0, made.out);
-  const file = w.file;
-  const deps = { read, write, needsOf, refusals };
-  const pv = await previewed(w);
-  assert.equal(pv.code, 0, pv.out);
-  const quiet = (fn) => {
-    const out = [];
-    const log = console.log;
-    console.log = (...a) => out.push(a.join(' '));
-    process.exitCode = 0;
-    try { fn(); } finally { console.log = log; }
-    const code = process.exitCode;
-    process.exitCode = 0;
-    return { out: out.join('\n'), code };
-  };
-  const said = { by: 'Ahmad', said: 'Go ahead with the five.' };
-  const early = quiet(() => goCommand(file, said, deps));
-  assert.match(early.out, /the owner has not been shown these five/);
-  const noOne = quiet(() => goCommand(file, { by: 'Ahmad' }, deps));
-  assert.match(noOne.out, /--said/);
-  const shown = quiet(() => showCommand(file, deps));
-  assert.match(shown.out, /Fingerprint: [0-9a-f]+/);
-  assert.match(shown.out, /1\. The velvet harbour way/);
-  const lead = quiet(() => goCommand(file, { said: 'ok' }, deps));
-  assert.match(lead.out, /--by/);
-  const picture = refusals(read(file), { artifact:
-    'website-concept-pictures', role: 'generation-specialist', kind:
-    'make', orderFileVersion: 1 }, undefined, [], 'generation-specialist');
-  assert.ok(picture.some((p) => /no picture call before the owner/
+  const order0 = read(w.file);
+  const picture = refusals(order0, { artifact: 'website-concept-pictures',
+    role: 'generation-specialist', kind: 'make', orderFileVersion: 1 },
+  undefined, [], 'generation-specialist');
+  assert.ok(picture.some((p) => /no picture call before the creative/
     .test(p)));
-  const go = quiet(() => goCommand(file, said, deps));
-  assert.equal(go.code, 0, go.out);
-  const order = read(file);
-  assert.ok(order.ownerGo, '4qh: the go is on the order');
-  assert.equal(order.ownerGo.chosen.length, 5);
-  assert.ok(order.signed.includes('website-concept'));
-  const doc = read(order.records.at(-1).files[0]);
-  const g = doc.body.conceptReview.ownerGo;
-  assert.equal(g.by.role, 'owner');
-  assert.equal(g.fingerprint, conceptFingerprint(doc.body
-    .landingConcepts));
-  assert.equal(g.set.length, 5);
-  assert.equal(nextStep(order, true, (f) => read(f)).step,
-    'website-concept-pictures');
-  assert.match(quiet(() => goCommand(file, said, deps)).out,
-    /already given the go/);
-  const changed = structuredClone(doc.body);
-  changed.landingConcepts[0].headline = 'Changed after the go';
-  const { needs, producer, row } = needsOf('website-concept', order);
-  assert.ok(refusals(order, { ...order.records.at(-1) }, { body: changed },
-    needs, producer, row).some((p) => /changed after the go/.test(p)));
+  const rec = order0.records.findLast((r) =>
+    r.artifact === 'website-concept');
+  const doc = { body: read(rec.files[0]).body };
+  const sign = { ...rec, kind: 'sign-off', verdict: 'approved' };
+  const { needs, producer, row } = needsOf('website-concept', order0);
+  assert.ok(refusals(order0, sign, doc, needs, producer, row).some((p) =>
+    /no concept preview stands/.test(p)));
+  assert.equal((await previewed(w)).code, 0);
+  const order = read(w.file);
+  assert.ok(!refusals(order, sign, doc, needs, producer, row).some((p) =>
+    /preview/.test(p)));
 });

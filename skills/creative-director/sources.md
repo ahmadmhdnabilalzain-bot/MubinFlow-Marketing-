@@ -494,14 +494,7 @@
 - tier: P
 - supports: authorisation duration options 7, 30, 60, 365 days
 
-## S64
-- title: MENA Effie Awards announces 2022 winners
-- publisher: Arab News
-- url: https://www.arabnews.com/node/2203876
-- published: 2022-11
-- retrieved: 2026-12-10
-- tier: S
-- supports: UAE Government Media Office Warm Winter grand prix, 2022
+
 ## S65
 - title: UAE's Warm Winter charity drive raises 11 million dollars
 - publisher: Gulf News
@@ -585,15 +578,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: regional awards since 2007; 2026 ceremony 8 October 2026
-## S75
-- title: Effectiveness Awards and Effectiveness pages
-- publisher: Institute of Practitioners in Advertising (IPA)
-- url: https://ipa.co.uk/awards-events/effectiveness-awards/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: IPA Effectiveness Awards and Accreditation exist; entry
-  rules not read
 
 ## S76
 - title: About the Meta Ad Library
@@ -1092,6 +1076,10 @@
 - tier: P
 - supports: MIT licensed whiteboard; export to PNG and SVG; open .excalidraw
   JSON file
+
+
+
+
 ## S11430
 - title: About and pricing
 - publisher: Are.na
@@ -1101,34 +1089,6 @@
 - tier: P
 - supports: Guest free up to 200 blocks; Premium 7 USD a month or 70 USD a
   year with unlimited blocks
-## S11431
-- title: License information and Terms of Use
-- publisher: Adobe Stock
-- url: https://stock.adobe.com/license-terms
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Standard licence: up to 500,000 copies; viewer cap for broadcast
-  and ads; no stand-alone distribution; transfer to a client; higher
-  tiers for more
-## S11432
-- title: CC0 1.0 Universal deed
-- publisher: Creative Commons
-- url: https://creativecommons.org/publicdomain/zero/1.0/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: public domain dedication; commercial use without asking; trade
-  mark, patent and others' rights not affected
-## S11433
-- title: Can I use images of landmarks and notable buildings?
-- publisher: Unsplash Help Center
-- url: https://help.unsplash.com/en/articles/2612326-unsplash-license
-- published: 2025-08-08
-- retrieved: 2026-12-14
-- tier: P
-- supports: the user must ensure a use does not infringe trade marks or
-  copyright such as a building's design
 ## S11434
 - title: Voice and Tone, Mailchimp Content Style Guide
 - publisher: Mailchimp
@@ -1604,3 +1564,12 @@
 - retrieved: 2026-12-16
 - tier: P
 - supports: bevelling edges, segments, limiting a bevel by angle
+
+## S17630
+- title: The ultimate Nano Banana prompting guide (Nano Banana 3 edition)
+- publisher: Google Cloud blog
+- url: https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: prompt order, HEX colours, sizes, layers

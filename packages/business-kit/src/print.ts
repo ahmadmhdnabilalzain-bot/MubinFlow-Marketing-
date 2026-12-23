@@ -6,22 +6,59 @@
 import { spawnSync } from "node:child_process";
 import { type Identity, type PrintJob, bundledProfile, buildPage,
   makePrintPdf } from "@payroll/marketing-brand-kit";
-import { type Tokens, onGround, tokensOf } from "./design";
+import { type Face, type Tokens, onGround, tokensOf } from "./design";
 import { deviceItems } from "./look";
 import { contrast } from "@payroll/marketing-brand-kit";
 import type { View } from "./gate";
 import { label } from "./labels";
-import { type Page, lockupItems, mm, pageOps, rect } from
+import { MM, type Page, lockupItems, mm, pageOps, rect } from
   "./page";
+import { bbox_ } from "./page-geom";
 import { type Qr, qrCmds } from "./qr";
-import { type Item, setLine, wrap } from "./typeset";
+import { type Anchor, type Item, setLine, wrap } from "./typeset";
 
 export const BLEED = 3, SAFE = 5;
-export const CARD: [number, number] = [85, 55];
+/** The UAE business card: 90 x 50 mm trim, 3 mm bleed, 5 mm safe. */
+export const CARD: [number, number] = [90, 50];
 export const A4MM: [number, number] = [210, 297];
 
+/** One line of type of a card face, in millimetres (y down; `baselineMm`
+ * is the baseline). The card gates (LEDGER 4tb) read these records. */
+export type RecLine = { role: "name" | "title" | "detail"; text: string;
+  sizePt: number; anchor: Anchor; xMm: number; baselineMm: number;
+  widthMm: number; hex: string; font: "heading" | "body";
+  /** Letter spacing in em (the generator sets none) and underline. */
+  tracking: number; underline: boolean };
+export type RecBox = { role: "logo" | "qr" | "plate" | "band" | "rule"
+  | "pattern"; xMm: number; yMm: number; wMm: number; hMm: number;
+  hex?: string };
+/** What a card face is made of: the lines, the boxes, the ground. */
+export type Rec = { face: "front" | "back"; dir: "ltr" | "rtl";
+  lang: string; trimMm: [number, number]; ground: string;
+  lines: RecLine[]; boxes: RecBox[];
+  /** CMYK percent of every colour of the face (a plain conversion: the
+   * printer proofs it), the art as vector paths, and any alpha. */
+  cmyk: Record<string, number[]>; vector: boolean; alpha: boolean };
+
+/** C, M, Y, K percent of a #rrggbb colour (plain conversion). */
+export function cmykOf(hex: string): number[] {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)
+    / 255);
+  const k = 1 - Math.max(r!, g!, b!);
+  if (k >= 1) return [0, 0, 0, 100];
+  return [...[r!, g!, b!].map((v) => (1 - v - k) / (1 - k) * 100), k * 100]
+    .map((v) => Math.round(v));
+}
+
 export type Piece = { page: Page; art: Item[]; trim: [number, number];
-  minTypePt: number };
+  minTypePt: number; rec?: Rec };
+
+const inMm = (items: Item[]): { x: number; y: number; w: number;
+  h: number } => {
+  const b = bbox_(items.flatMap((i) => i.cmds));
+  return b ? { x: b.x0 / MM, y: b.y0 / MM, w: (b.x1 - b.x0) / MM,
+    h: (b.y1 - b.y0) / MM } : { x: 0, y: 0, w: 0, h: 0 };
+};
 
 const bgFor = (hex: string, tw: number, th: number): Item =>
   rect(-mm(BLEED), -mm(BLEED), mm(tw + 2 * BLEED), mm(th + 2 * BLEED),
@@ -29,70 +66,109 @@ const bgFor = (hex: string, tw: number, th: number): Item =>
 const clipOf = (tw: number, th: number): [number, number, number, number] =>
   [-mm(BLEED), -mm(BLEED), mm(tw + 2 * BLEED), mm(th + 2 * BLEED)];
 
-function qrItem(q: Qr, x: number, y: number, side: number): Item {
-  return { cmds: qrCmds(q, x, y, side), hex: "#000000" };
+function qrItem(q: Qr, x: number, y: number, side: number, hex: string):
+  Item {
+  return { cmds: qrCmds(q, x, y, side), hex };
 }
 
 export type CardOpts = { qr?: Qr; qrSideMm?: number;
   face?: "front" | "back" };
 
+/** Sets a line and records it (millimetres) for the card gates. */
+function put(rec: Rec, role: RecLine["role"], face: Face, heading: Face,
+  text: string, size: number, hex: string, x: number, y: number, a: Anchor,
+  dir: "ltr" | "rtl"): Item[] {
+  const items = setLine(face, text, size, hex, x, y, a, dir);
+  rec.lines.push({ role, text, sizePt: size, anchor: a, xMm: x / MM,
+    baselineMm: y / MM, widthMm: inMm(items).w, hex, font: face === heading
+      ? "heading" : "body", tracking: 0, underline: false });
+  return items;
+}
+
+/** Moves items sideways so their ink starts exactly on the reading edge
+ * `x` (the left for LTR, the right for RTL): one axis for logo and type
+ * (item 9). */
+function flushTo(items: Item[], x: number, rtl: boolean): Item[] {
+  const b = bbox_(items.flatMap((i) => i.cmds));
+  if (!b) return items;
+  const d = rtl ? x - b.x1 : x - b.x0;
+  return items.map((i) => ({ hex: i.hex, cmds: i.cmds.map((c) => c.t === "Z"
+    ? c : c.t === "C" ? { ...c, x: c.x + d, x1: c.x1 + d, x2: c.x2 + d }
+      : c.t === "Q" ? { ...c, x: c.x + d, x1: c.x1 + d }
+        : { ...c, x: c.x + d }) }));
+}
+
+const boxOf = (role: RecBox["role"], b: ReturnType<typeof inMm>,
+  hex?: string): RecBox => ({ role, xMm: b.x, yMm: b.y, wMm: b.w, hMm: b.h,
+  ...(hex ? { hex } : {}) });
+
 function contactLines(t: Tokens, v: View, i: number, x: number,
-  room: number, colour: string): Item[] {
-  const p = v.people[i]!, a = v.dir === "rtl" ? "right" : "left";
-  const rows = [p.phone ?? v.phones[0]!, p.email ?? v.email, v.web ?? ""];
+  room: number, colour: string, rec: Rec): Item[] {
+  const p = v.people[i]!, a: Anchor = v.dir === "rtl" ? "right" : "left";
+  const size = v.dir === "rtl" ? 7.5 : 7;
+  // the address as a person says it: no https:// or www. (item 51)
+  const web = (v.web ?? "").replace(/^https?:\/\//i, "")
+    .replace(/^www\./i, "").replace(/\/$/, "");
+  const rows = [p.phone ?? v.phones[0]!, p.email ?? v.email, web];
   const out: Item[] = [];
-  let y = mm(38);
+  let y = mm(32.5);
   for (const r of rows.filter(Boolean)) {
-    for (const ln of wrap(t.body, r, 7, room)) {
-      out.push(...setLine(t.body, ln, 7, colour, x, y, a, v.dir));
+    for (const ln of wrap(t.body, r, size, room)) {
+      out.push(...put(rec, "detail", t.body, t.heading, ln, size, colour, x,
+        y, a, v.dir));
       y += 9;
     }
   }
   return out;
 }
 
-/** One face of a card: 85 x 55 mm, trim coordinates in points. The
- * front is the main colour with the brand device and the reversed
- * lockup; the back is paper, with the QR clear of the pattern. */
+/** One face of a card: 90 x 50 mm, trim coordinates in points. The
+ * front is the main colour with the reversed lockup; the back is paper,
+ * with the QR clear of the type. No band, rule, border or pattern is
+ * drawn (the card bans, LEDGER 4tb), and the face records what it is
+ * made of (`rec`) for the card gates. */
 export function cardFace(id: Identity, v: View, i: number,
   o: CardOpts = {}): Piece {
   const t = tokensOf(id), [tw, th] = CARD, rtl = v.dir === "rtl";
   const p = v.people[i]!, m = mm(7), W = mm(tw);
-  const x = rtl ? W - m : m, a = rtl ? "right" : "left";
+  const x = rtl ? W - m : m, a: Anchor = rtl ? "right" : "left";
   const dark = (o.face ?? (o.qr ? "back" : "front")) === "front";
-  const light = onGround(t, t.primary);
-  const fg = dark ? light : t.ink, nameC = dark ? light : t.primary;
-  const titleC = dark && contrast(t.accent, t.primary) >= 3 ? t.accent : fg;
+  // two colours on both faces (LEDGER 4tb 76, 87): the ink (the brand
+  // primary when it holds 7:1 on the paper, else the deep ink) and the
+  // paper; the front turns them over, the back keeps them
+  const ink = contrast(t.primary, t.paper) >= 7 ? t.primary : t.ink;
+  const ground = dark ? ink : t.paper, fg = dark ? t.paper : ink;
+  const rec: Rec = { face: dark ? "front" : "back", dir: v.dir,
+    lang: v.lang, trimMm: [tw, th], ground, lines: [], boxes: [],
+    cmyk: {}, vector: true, alpha: false };
   const art: Item[] = [], plate: Item[] = [];
-  art.push(...lockupItems(id, v.lang, x, m, mm(9), dark ? light : undefined,
-    rtl).items);
-  const big = dark ? 13 : 11;
-  art.push(...setLine(t.heading, p.name, big, nameC, x, mm(25), a, v.dir));
-  art.push(...setLine(t.body, p.title, 7.5, titleC, x, mm(30.5), a, v.dir));
-  if (dark) {
-    const rx = rtl ? W - m - mm(10) : m;
-    art.push(rect(rx, mm(34), mm(10), 0.9, t.accent));
-  }
-  const room = mm(tw) - 2 * m - (o.qr ? mm(o.qrSideMm ?? 20) + mm(3) : 0);
-  art.push(...contactLines(t, v, i, x, room, fg));
+  const lock = flushTo(lockupItems(id, v.lang, x, mm(6), mm(7.5), fg, rtl,
+    true).items, x, rtl);
+  art.push(...lock);
+  rec.boxes.push(boxOf("logo", inMm(lock)));
+  art.push(...put(rec, "name", t.heading, t.heading, p.name, 12, fg, x,
+    mm(21), a, v.dir));
+  art.push(...put(rec, "title", t.body, t.heading, p.title, rtl ? 8 : 7.5,
+    fg, x, mm(26), a, v.dir));
+  const room = mm(tw) - 2 * m - (o.qr ? mm(o.qrSideMm ?? 14) + mm(3) : 0);
+  art.push(...contactLines(t, v, i, x, room, fg, rec));
   if (o.qr) {
-    const side = mm(o.qrSideMm ?? 20);
+    const side = mm(o.qrSideMm ?? 14);
     const qx = rtl ? m : W - m - side;
-    const qy = mm(th) - m - side + mm(2), q = mm(2.5);
-    plate.push(rect(qx - q, qy - q, side + 2 * q, side + 2 * q, t.paper));
-    art.push(qrItem(o.qr, qx, qy, side));
+    const qy = mm(th) - m - side, q = mm(2.5);
+    const pl = rect(qx - q, qy - q, side + 2 * q, side + 2 * q, t.paper);
+    plate.push(pl);
+    art.push(qrItem(o.qr, qx, qy, side, ink));
+    rec.boxes.push(boxOf("qr", { x: qx / MM, y: qy / MM, w: side / MM,
+      h: side / MM }, ink));
   }
-  const ground = dark ? t.primary : t.paper, b = mm(BLEED);
-  const deco = dark ? deviceItems(id, "crop", rtl ? -b : W * 0.45, -b,
-    W * 0.55 + b, mm(th) + 2 * b, ground, 0.17, 1.3) :
-    deviceItems(id, "crop", rtl ? W / 2 : -b,
-    -b, W / 2 + b, mm(th) + 2 * b, ground, 0.1);
-  const band = dark ? rect(-b, mm(th - 1.2), mm(tw) + 2 * b, mm(1.2) + b,
-    t.accent) : rect(-b, mm(th - 2), mm(tw + 2 * BLEED), mm(2 + BLEED),
-    t.primary);
-  const page: Page = { w: W, h: mm(th), items: [bgFor(ground, tw, th), band,
-    ...plate, ...art], deco, clip: clipOf(tw, th) };
-  return { page, art, trim: CARD, minTypePt: 7 };
+  for (const h of new Set([ground, ...rec.lines.map((l) => l.hex),
+    ...rec.boxes.flatMap((b) => (b.hex ? [b.hex] : []))])) {
+    rec.cmyk[h] = cmykOf(h);
+  }
+  const page: Page = { w: W, h: mm(th), items: [bgFor(ground, tw, th),
+    ...plate, ...art], clip: clipOf(tw, th) };
+  return { page, art, trim: CARD, minTypePt: 7, rec };
 }
 
 /** A4 letterhead: mark at the top, one details line at the foot. */

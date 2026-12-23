@@ -1,0 +1,215 @@
+Live run, W-SOCPACK, 2026-12-20: the two social services through the door
+command: MF_JOBS_ROOT=<scratch> node tools/fixtures/socpack-live.mjs
+door: tools/lib/claude-ask.mjs (claudeAsk) with assemble; model
+claude-sonnet-5-5; no spend cap (4ui), cost logged per call.
+services: social-content, then social-campaigns (the ads service)
+roles: social-media-manager, community-manager
+questions: does the content package post for me; who answers my comments
+and DMs; how many pieces a week; how is it billed; do I get stories; can
+the voiceover be Lebanese.
+rules checked: 4uk, 4ul, 4um (any dialect), 4un (two services), 4uo
+(replies belong to ads management; billed monthly, paid in advance), 4ry,
+4qr, 4ru, 4no.
+
+
+[1] service social-content, role social-media-manager
+Q: Does the content package post for me?
+A: Yes. Both packages (four or seven pieces a week) include scheduling. We publish for you through your connected accounts at the best times for your audience in the UAE, and every piece also goes out as a story. You connect each account with one click and give us posting access only. Before anything goes live, we email you a preview link. If you don't reply within 48 hours, the piece counts as approved. If your business is in a regulated sector, silence never approves it, and you release each piece yourself. Replying to comments and DMs isn't part of this package. It belongs to the ads management service.
+check: ok; cost USD 0.6474; cacheRead 0, cacheWrite 160569
+
+[2] service social-content, role social-media-manager
+Q: Who answers my comments and DMs?
+A: With the content and scheduling package, we make your posts and stories and publish them through your connected accounts, but we don't reply to comments or DMs, so those stay with you or your team. Replies are part of our separate ads management service, which answers comments and DMs the moment they arrive, using only the details you've confirmed, such as your hours, location and an approved reply sheet. Complaints, refunds, prices or offers you haven't confirmed, and any medical, legal or financial question are never answered for you. We pass those to you straight away. If you'd like replies handled, that's a separate order with its own form.
+check: ok; cost USD 0.0553; cacheRead 152211, cacheWrite 8923
+
+[3] service social-content, role social-media-manager
+Q: How many pieces a week do I get?
+A: You get one of two packages. Package 1 is four pieces a week: one static post, one carousel and two reels. Package 2 is seven pieces a week: two static posts, two carousels and three reels. Every piece is also shared as a story, and the stories don't count toward your weekly number. We schedule and publish everything through your connected accounts at the best UAE times, and you approve each piece first.
+check: ok; cost USD 0.0495; cacheRead 152211, cacheWrite 7588
+
+[4] service social-content, role social-media-manager
+Q: How is it billed?
+A: Social content is billed monthly, and you pay the full amount in advance. There is no deposit, and work starts once payment is confirmed. You pay by card through Stripe, and the order is marked paid automatically when Stripe confirms it, so nobody has to do it by hand. The exact price for your package (4 or 7 pieces a week) is shown on the order screen before you pay, and there is no VAT line. Money you spend on ads is separate: it goes straight from your own ad account to the platform. Ads management is a different service with its own monthly order. All services are paid in advance, and we don't give refunds or credits on work in progress.
+check: says /deposit|one-off fee|per post|on delivery/i; cost USD 0.0388; cacheRead 152211, cacheWrite 4197
+
+[5] service social-content, role social-media-manager
+Q: Do I get stories?
+A: Yes, Stories are part of the content and scheduling service. Every piece we make for you also goes out as a story, and the story isn't counted in your package of 4 or 7 pieces a week. We schedule and publish them through your connected accounts, with each story built as a short run of three to five frames. Replies to story answers, comments and DMs aren't part of this service. They belong to the ads management service, which has its own order and workflow.
+check: ok; cost USD 0.0490; cacheRead 152211, cacheWrite 8103
+
+[6] service social-content, role social-media-manager
+Q: Can the voiceover be Lebanese?
+A: Yes. We can do the voiceover in any Arabic dialect you ask for, Lebanese included. Tell us in the briefing, and we'll write the script in Lebanese so it sounds natural spoken aloud, then check it with our Arabic readers before it goes into your reels. Your audience is in the UAE, so a Lebanese voice may feel less familiar to some viewers than a Gulf one. It works well if it suits your brand's character. If you're unsure, we can make a short sample line in both and you choose. Captions stay in formal Arabic unless you ask for them in the dialect too.
+check: ok; cost USD 0.0391; cacheRead 152211, cacheWrite 4206
+
+[7] service social-content, role community-manager
+Q: Does the content package post for me?
+A: Yes. The content package makes your posts, then schedules and publishes them through your connected accounts at the best times for UAE audiences, and every piece also goes out as a story. You connect each account with one click, and we only ask for the access needed to post. Each piece is emailed to you with a preview link first, and you can approve it or comment. If you stay silent for 48 hours, it counts as approved. If your business is in a regulated sector, nothing goes out until you release it yourself. Replying to comments and DMs isn't part of this package. That belongs to the ads management service.
+check: ok; cost USD 0.6484; cacheRead 0, cacheWrite 160769
+
+[8] service social-content, role community-manager
+Q: Who answers my comments and DMs?
+A: Our agents answer comments and DMs for you, but only under the ads management service. Content creation and scheduling posts your pieces and doesn't reply. Under ads management, replies go out the moment a comment or message arrives, using only the details you confirmed (location, hours, the reply sheet you approved). Complaints, refunds, health or legal questions, prices or offers you haven't confirmed, and anything angry or abusive are not answered by us. Those go to you and your account manager. WhatsApp is left out.
+check: ok; cost USD 0.0499; cacheRead 152027, cacheWrite 8254
+
+[9] service social-content, role community-manager
+Q: How many pieces a week do I get?
+A: You get four pieces a week on package 1 (AED 5,000) or seven a week on package 2 (AED 8,000). On package 1 that's one static post, one carousel and two reels each week; on package 2 it's two static posts, two carousels and three reels. A period is four weeks, and every piece is also shared as a story, which doesn't count toward your total. Replies to comments and DMs aren't part of this service, since they belong to the ads management service.
+check: ok; cost USD 0.0436; cacheRead 152027, cacheWrite 6746
+
+[10] service social-content, role community-manager
+Q: How is it billed?
+A: Billing is monthly, and you pay the full amount in advance by card through Stripe, with no deposit. Your order starts once that payment is confirmed, and there is no VAT on our prices. Work in progress isn't cancelled or refunded, and each order includes two revision rounds. I can't quote a figure here because prices are set by the account manager, so please ask them for the amount for your package. Replying to comments and DMs belongs to the ads management service, which has its own order and monthly bill. The content and scheduling service doesn't include replies.
+check: says /deposit|one-off fee|per post|on delivery/i; cost USD 0.0375; cacheRead 152027, cacheWrite 4198
+
+[11] service social-content, role community-manager
+Q: Do I get stories?
+A: Yes. In the content creation and scheduling service, every piece we post is also shared as a story, and the stories don't count toward your 4 or 7 pieces a week. We publish them through your connected accounts, like the rest. One limit: the connection can't add link, poll or location stickers to a story, so a story goes out as the finished 9:16 picture or video. Stories also disappear after 24 hours. Replying to comments and DMs isn't part of that service. That belongs to the ads management service.
+check: ok; cost USD 0.0526; cacheRead 152027, cacheWrite 8351
+
+[12] service social-content, role community-manager
+Q: Can the voiceover be Lebanese?
+A: Yes, the voiceover can be in Lebanese Arabic. Our default for Arabic is formal Modern Standard Arabic, but if you ask for a dialect we write and record the voiceover in it. Please tell us which dialect you want and who it's for, such as Lebanese for a Levantine audience or Gulf for local viewers. Our team then keeps the wording and the voice natural in that dialect, so it doesn't sound like formal Arabic with a few dialect words added. Your content is for the UAE market, so it's worth confirming that Lebanese is the right fit for your audience there.
+check: ok; cost USD 0.0363; cacheRead 152027, cacheWrite 4206
+
+[13] service social-campaigns, role social-media-manager
+Q: Does the content package post for me?
+A: Yes. The content creation and scheduling package schedules and publishes your posts and stories for you through your connected accounts. You connect each account with a one-click button, and nothing is posted until the piece is approved. Every piece is emailed to you with a preview link, and if you stay silent for 48 hours it counts as approved. If your business is in a regulated sector, silence never approves a piece, so you approve each one before it goes out. The package doesn't reply to comments or DMs. That belongs to our paid ads management service, which has its own order form and workflow.
+check: ok; cost USD 0.5105; cacheRead 0, cacheWrite 126713
+
+[14] service social-campaigns, role social-media-manager
+Q: Who answers my comments and DMs?
+A: Replying to comments and DMs belongs to our ads management service, not to content creation and scheduling, so if you're on content and scheduling, we don't reply and people are sent to your booking link. With ads management, we answer on your accounts as soon as a message arrives, using only the details you've confirmed (location, hours, your approved reply sheet). Complaints, refunds, health or legal questions, anger, and any price or offer you haven't confirmed aren't answered by us. We pass those to you and your account manager. WhatsApp stays with your own team.
+check: ok; cost USD 0.0492; cacheRead 117971, cacheWrite 8254
+
+[15] service social-campaigns, role social-media-manager
+Q: How many pieces a week do I get?
+A: You get either 4 or 7 pieces a week, depending on the package you pick: the first is four pieces a week and the second is seven. Each piece also comes as a story, and we schedule and publish everything through the accounts you connect. You can also pick the platforms and goals on the order form. Ad campaigns are a separate service, so they don't count toward these pieces.
+check: ok; cost USD 0.0371; cacheRead 117971, cacheWrite 5499
+
+[16] service social-campaigns, role social-media-manager
+Q: How is it billed?
+A: Social media is billed monthly, and you pay the full month in advance before the work starts, with no deposit. Payment goes through Stripe, and your order is confirmed automatically once it clears. Content creation and scheduling and ads management are two separate services, so each is billed on its own. If you order both, you'll see both on your order. Any ad budget stays on your own ad account and goes straight to the platform, so it's never part of our bill. Once work has started, payments aren't refunded or credited. I can't quote an amount here, so the price for each service is shown on your order before you pay.
+check: ok; cost USD 0.0347; cacheRead 117971, cacheWrite 4197
+
+[17] service social-campaigns, role social-media-manager
+Q: Do I get stories?
+A: Yes. In the content creation and scheduling service, every piece we make for you also comes as a Story, cut to the tall 9:16 shape and published through your connected accounts along with the post. Stories disappear after 24 hours, so they work best as a quick nudge toward the main post. One limit: scheduling can't place interactive stickers (link, poll or location) on a Story. If you want one, add it by hand in the app. Our ads management service is separate and doesn't make organic posts or Stories.
+check: ok; cost USD 0.0506; cacheRead 117971, cacheWrite 8350
+
+[18] service social-campaigns, role social-media-manager
+Q: Can the voiceover be Lebanese?
+A: Yes. Our default is formal Arabic, but if you tell us you want Lebanese, we write the script and the voiceover in Lebanese. Our Arabic readers check that the words and stress are ones people really use in Lebanese speech, not Egyptian or Gulf words mixed in. If most of your audience is in the UAE, Lebanese will sound like an outside accent to them, so choose it only if that's the feel you want. Whichever dialect you pick, we'll keep to it through the whole piece.
+check: ok; cost USD 0.0376; cacheRead 117971, cacheWrite 4870
+
+[19] service social-campaigns, role community-manager
+Q: Does the content package post for me?
+A: Yes. The content creation and scheduling package schedules and publishes for you through your connected accounts. You connect each account with one click, and the posts then go out on the days planned. Each piece is emailed to you with a preview link first, so you can approve it or comment, and if you say nothing for 48 hours a social post counts as approved (businesses in regulated sectors, like clinics, always approve each piece themselves). This package doesn't reply to comments or DMs. That work belongs to our ads management service, which has its own order form.
+check: ok; cost USD 0.5104; cacheRead 0, cacheWrite 126577
+
+[20] service social-campaigns, role community-manager
+Q: Who answers my comments and DMs?
+A: Replies to comments and DMs are part of our ads management service, not content creation and scheduling. If you've ordered ads management, our smart team answers on your own accounts, using the reply sheet you confirmed. Anything outside that sheet goes to you and your account manager instead of being answered by us. That includes complaints, refunds, health or legal questions, and prices or offers that aren't on the sheet. WhatsApp isn't covered and stays with your own number. If you're on content creation and scheduling only, we send no replies. Your own team answers, and the posts point people to your booking link. If you want us to take over replies, that's the ads management order.
+check: ok; cost USD 0.0503; cacheRead 117787, cacheWrite 8071
+
+[21] service social-campaigns, role community-manager
+Q: How many pieces a week do I get?
+A: You get four pieces a week on package 1 and seven a week on package 2. Each piece is also made as a story, and we schedule and publish them through your connected accounts. I can't see from here which package you chose, so check your order. Replying to comments and DMs is not part of this content service, because the ads management service handles that.
+check: ok; cost USD 0.0329; cacheRead 117787, cacheWrite 4204
+
+[22] service social-campaigns, role community-manager
+Q: How is it billed?
+A: You pay the full amount in advance, by card through Stripe, before any work starts. There's no deposit, and Stripe confirms the payment automatically. The social services bill monthly, each paid in full at the start of the month. Replying to comments and DMs is part of the ads management service, so it's billed with that one. Your ad spend is separate and stays on your own ad account. I can't quote a price here. Each service's price is shown on its order screen, and there's no VAT line. Each order includes two revision rounds, and I can't promise refunds or cancellations on work already under way.
+check: ok; cost USD 0.0336; cacheRead 117787, cacheWrite 4199
+
+[23] service social-campaigns, role community-manager
+Q: Do I get stories?
+A: Yes. In the content creation and scheduling service, every piece (four or seven a week, depending on your package) also comes as a story. We schedule and publish it through your connected accounts. That service makes the stories, not me. I handle replies to comments and DMs, and that belongs to the ads management service. If you tell me which platforms you're connecting, I can say what that means for you.
+check: ok; cost USD 0.0408; cacheRead 117787, cacheWrite 6209
+
+[24] service social-campaigns, role community-manager
+Q: Can the voiceover be Lebanese?
+A: Yes. Voiceover for your posts and reels can be in any Arabic dialect you ask for, including Lebanese. If you don't ask for one, we use formal Arabic. That work belongs to the content creation and scheduling service, not to me. When you order, just tell the team you want Lebanese. Since your audience is in the UAE, the team can also advise whether Lebanese or Gulf will feel closer to your viewers, but the choice is yours.
+check: ok; cost USD 0.0330; cacheRead 117787, cacheWrite 4206
+
+calls 24; checks failed 2; total USD 3.1680; mean USD 0.1320
+
+Note on the two failed checks (calls 4 and 10): the check pattern for a
+deposit also matched the phrase "no deposit", which is what both answers
+said. The pattern was corrected to ignore "no deposit"; the 24 recorded
+answers were re-evaluated offline, not asked again (4ui: no repeat spend):
+re-evaluated 24 recorded answers with the corrected check: 24 ok.
+
+Reading of the answers (by the worker):
+- Content service, both roles: yes, we schedule and publish through your
+  connected accounts, every piece also a story; replies are not included
+  and belong to the ads management service; 4 a week (1 static, 1
+  carousel, 2 reels) or 7 a week (2, 2, 3); monthly, paid in full in
+  advance, no deposit, no VAT, no refunds, two revision rounds; Lebanese
+  voiceover yes (any dialect the client asks for).
+- Ads service, both roles: replies to comments and DMs are part of it
+  (reply sheet, WhatsApp out); pieces, stories and voiceover are the
+  content service's work, and the ads service makes no organic posts or
+  stories; monthly in advance, price quoted on the order, ad spend apart.
+- No answer said the content service does not post, that it replies, a
+  weekly count other than 4 or 7, or a deposit or one-off billing; no
+  answer used the word AI.
+- Cost: first call of each service-and-role prefix is cold (about USD
+  0.51 to 0.65), the rest warm (USD 0.03 to 0.06). 24 calls, total USD
+  3.168, mean USD 0.132.
+
+
+=== Round 2 (unit 2: build-role, owner terms, prices), same day ===
+command: MF_JOBS_ROOT=<scratch> node tools/fixtures/socpack-live.mjs --round2
+questions: how many revision rounds do I get; what does the ads service cost.
+rules checked: 4qr (two rounds), 4un and 4uo (ads price quoted, replies
+included), 4uk (content AED 5,000 / 8,000), no AED 800 or 3,000.
+
+
+[1] service social-content, role social-media-manager
+Q: How many revision rounds do I get?
+A: Every order includes two revision rounds, and that's the maximum. Send each round as one clear, consolidated list of changes so we can make them all in one pass. Fixes to your own facts, like a phone number, address, staff names, prices or opening hours, don't use up a round, and we'll make them whenever you ask. A third round isn't something we can offer, so use the two on the changes that matter most.
+check: ok; cost USD 0.6284; cacheRead 0, cacheWrite 156412
+
+[2] service social-content, role social-media-manager
+Q: What does the ads service cost?
+A: The ads management service doesn't have a fixed price yet. It is quoted for your account once we know which ad platforms you want us to run, so I can't give you a number today. Your ad spend is separate: it stays in your own ad account and goes straight to the platform, and we never hold your media money. The service is billed monthly, paid in full in advance, and includes replying to comments and DMs on your ads. If you'd like a fixed figure now, the content creation and scheduling service is AED 5,000 a month for 4 pieces a week or AED 8,000 for 7 a week.
+check: ok; cost USD 0.0528; cacheRead 152210, cacheWrite 8246
+
+[3] service social-content, role community-manager
+Q: How many revision rounds do I get?
+A: Every order includes two revision rounds, and that's the maximum we can do. You're told this up front, and we count each round as it happens. If you ask for a third, we'll say no plainly instead of taking it as a favour. Changes to your own facts don't use up a round. That covers a phone number, address, staff names, prices or opening hours. We fix those whenever you ask. New pages and extra languages are also fine inside the order. One thing is different for social posts. Each piece is emailed to you with a preview link, and you approve it or comment after signing in. If you stay silent for 48 hours, the post is approved automatically. Websites and logos are never approved by silence.
+check: ok; cost USD 0.6294; cacheRead 0, cacheWrite 156834
+
+[4] service social-content, role community-manager
+Q: What does the ads service cost?
+A: The ads management service doesn't have a fixed price yet, so it is quoted for your account rather than taken from a price list. It covers running your campaigns on the ad platforms you use, plus replying to comments and DMs on them. It is billed monthly, paid in full in advance, with no VAT. The money you spend on the ads themselves is separate: it is your own budget, paid straight to the platforms from your own ad account. If you want the content and scheduling service instead, that one has fixed packages, and I can walk you through them.
+check: ok; cost USD 0.0567; cacheRead 152025, cacheWrite 8897
+
+[5] service social-campaigns, role social-media-manager
+Q: How many revision rounds do I get?
+A: You get two revision rounds on every order, and no more. A round is one combined list of changes from you, sent in one go, so please gather your comments before sending them. Fixing our own mistakes against the approved brief, or correcting your own facts such as a phone number, address, staff name, price or opening hours, doesn't use up a round. Your content pieces arrive by email with a preview link. If you don't reply within 48 hours, the piece counts as approved and goes ahead.
+check: ok; cost USD 0.4922; cacheRead 0, cacheWrite 122173
+
+[6] service social-campaigns, role social-media-manager
+Q: What does the ads service cost?
+A: The ads management service doesn't have a set price yet, so it's quoted for your account instead of coming from a fixed package. The price depends on which ad platforms you want us to run, such as Meta and TikTok, and on what you want promoted. Your ad spend is separate and stays on your own ad account, so you pay the platforms directly. Like our other services, it's paid in full in advance with no deposit, and replies to comments and DMs are included in this service. If you want a fixed monthly price for organic posting instead, that's our content creation and scheduling service. It's AED 5,000 a month for 4 pieces a week or AED 8,000 for 7 a week.
+check: ok; cost USD 0.0464; cacheRead 117970, cacheWrite 8133
+
+[7] service social-campaigns, role community-manager
+Q: How many revision rounds do I get?
+A: You get two revision rounds on every order, and that's the maximum. We'll ask for your feedback as one clear list of changes per round so we can work through it properly. Fixing your own facts, like a phone number, address, staff names, prices or opening hours, doesn't use up a round, and we'll do that whenever you ask. A third round isn't something we can take on.
+check: ok; cost USD 0.4904; cacheRead 0, cacheWrite 121987
+
+[8] service social-campaigns, role community-manager
+Q: What does the ads service cost?
+A: The ads management service doesn't have a fixed price yet; it's quoted for your account, so I can't give you a number today. Your ad spend is separate: it's your own budget, paid straight from your ad account to the platforms. The service covers running your campaigns on the ad platforms and answering comments and messages on your pages. For comparison, content creation and scheduling is a separate service at AED 5,000 a month for 4 pieces a week or AED 8,000 for 7 a week, paid in advance.
+check: ok; cost USD 0.0483; cacheRead 117785, cacheWrite 8276
+
+calls 8; checks failed 0; total USD 2.4447; mean USD 0.3056
+
+Reading (by the worker): all 8 answers say two revision rounds, a third
+refused, own-fact fixes free; the ads service has no set price and is
+quoted, billed monthly in advance with replies included, ad spend apart;
+no answer named AED 800 or AED 3,000; content prices AED 5,000 / 8,000
+were given only as the content service's. Cost: 8 calls, USD 2.4447.

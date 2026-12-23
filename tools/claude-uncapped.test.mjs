@@ -1,6 +1,8 @@
-// LEDGER 4nd: until the build is finished Claude runs with no money cap
-// and no cost ceiling; Google (Gemini) stays capped; spend is still
-// metered. These fail if a Claude call path takes a ceiling again.
+process.env.MF_USAGE_SERVICE ??= 'website';
+// LEDGER 4ui: Claude runs with no money cap and no cost ceiling, ever;
+// Google (Gemini) stays capped; spend is metered and a call over its
+// expected cost is flagged. These fail if a Claude call path takes a
+// ceiling again.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -24,7 +26,7 @@ const rig = () => {
   fs.mkdirSync(dir, { recursive: true });
   writeCap(dir, 1);
   return { r, dir, as: (fn) => withUsage({ job: 'INT-test', step: 's',
-    role: 'x', root: r }, fn) };
+    role: 'copywriter', root: r }, fn) };
 };
 const claude = { provider: 'anthropic', model: 'claude-opus-5-5',
   estimateUsd: 5 };
@@ -72,18 +74,23 @@ test('a council of Claude seats alone is not refused for a cap', () => {
 });
 
 test('no Claude call path passes a cost ceiling', () => {
-  // the council seat: the runner's limit and the SDK's budget
+  // the council seat: no SDK budget, no cost stop
   const seat = read('packages/runner/src/council-member.ts');
-  assert.match(seat,
-    /CLAUDE_UNCAPPED_DURING_BUILD\s*\?\s*\{\}\s*:\s*\{\s*maxBudgetUsd/);
-  assert.match(seat, /maxCostMicros: askLimitMicros\(/);
-  assert.doesNotMatch(seat, /maxCostMicros: Math\.round/);
+  assert.doesNotMatch(seat, /maxBudgetUsd/);
   // the floor step: no maxCostUsd on a Claude call
   const floor = read(
     'packages/marketing/src/marketing/services/floor-guide.ts');
   assert.match(floor,
     /marketingUncapped\(q\.m\.vendor\) \? \{\}\s*: \{ maxCostUsd: usd \}/);
-  // the SDK is given a budget only when a limit is set
-  const sdk = read('packages/runner/src/sdk-session.ts');
-  assert.match(sdk, /Number\.isFinite\(r\.limits\.maxCostMicros\)/);
+  // no SDK, runner, queue or reader code stops a run for its cost
+  for (const f of ['packages/runner/src/sdk-session.ts',
+    'packages/intake-reader/src/sdk-see.ts']) {
+    assert.doesNotMatch(read(f), /maxBudgetUsd\s*:/, f);
+  }
+  const runner = read('packages/runner/src/runner.ts');
+  assert.doesNotMatch(runner, /wouldPass|past the cost limit/);
+  assert.doesNotMatch(read('packages/queue/src/metered-session.ts'),
+    /fin\("max-cost"/);
+  assert.doesNotMatch(read('tools/lib/seat-cost.mjs'),
+    /seatCostProblem|seatCapUsd|callCapUsd/);
 });

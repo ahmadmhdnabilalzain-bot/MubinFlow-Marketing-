@@ -1,0 +1,4 @@
+oud: nano_banana_3 generate, one 1K picture, USD 0.0573 (planned price), fal id 01a2961f-c895-7371-abb7-aec35cbd5d95
+dallah: nano_banana_3 generate, one 1K picture, USD 0.0573 (planned price), fal id 01a2961f-f1ba-78b3-8351-f35e0e785faa
+dates: nano_banana_3 generate, one 1K picture, USD 0.0573 (planned price), fal id 01a29620-1fe7-7d80-a0e1-bc035e0c5231
+abaya: nano_banana_3 generate, one 1K picture, USD 0.0573 (planned price), fal id 01a29620-4bcf-7ed2-b33c-70811865e5d3

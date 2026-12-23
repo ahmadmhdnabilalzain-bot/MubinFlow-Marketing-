@@ -39,7 +39,7 @@ describe("the form", () => {
   it("refuses each missing piece and names it", () => {
     const refusals = [
       [good({ hostType: "godaddy-vps" as never }), "unknown-host",
-        "operator"],
+        "triage"],
       [good({ submittedBy: "client-member" }), "owner-must-submit",
         "client"],
       [good({ ownerTick: false }), "ownership-not-confirmed", "client"],

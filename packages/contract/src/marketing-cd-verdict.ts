@@ -9,6 +9,7 @@ import { text } from "./primitives";
 import {
   MARKETING_CD_ASPECTS, MARKETING_CD_FROM, MARKETING_CD_KINDS,
   marketingCdAspectsOf, marketingCdCount, marketingCdMath,
+  marketingCdSigned,
   marketingCdScored, type MarketingCdAspect, type MarketingCdFaults,
 } from "./marketing-cd";
 
@@ -22,12 +23,14 @@ const Taken = z.strictObject({ id: z.enum(["template", "buzzword",
  * applicable. `focal` is from the capture's layout data, null where
  * there is none. */
 const Piece = z.strictObject({ headline: text(1, 300),
-  ctas: z.array(text(1, 80)).max(20), copy: z.array(text(1, 1200)).max(60),
-  facts: z.array(text(1, 1200)).max(60),
-  results: z.array(text(1, 600)).max(30),
+  ctas: z.array(text(1, 80)), copy: z.array(text(1, 1200)),
+  facts: z.array(text(1, 1200)),
+  results: z.array(text(1, 600)),
   focal: z.strictObject({ count: z.number().int().min(0),
     headline: z.number().int().min(0), pictures: z.number().int().min(0),
-    action: z.number().int().min(0) }).nullable() });
+    action: z.number().int().min(0) }).nullable(),
+  /** The owner-approved headlines of the order: those may be long. */
+  signedHeadlines: z.array(text(1, 300)).optional() });
 type PieceT = z.infer<typeof Piece>;
 
 /** One verdict of the rubric, over `runs` calls of the judge (the score
@@ -38,7 +41,7 @@ export const MarketingCdVerdict = z.strictObject({
   runs: z.number().int().min(1), costUsd: z.number().min(0), piece: Piece,
   critique: z.array(z.strictObject({ aspect: Aspect,
     score: Score.nullable(), visual: text(1, 500), copy: text(1, 500),
-    critique: text(1, 800) })).max(6),
+    critique: text(1, 800) })),
   template: z.strictObject({ yes: z.boolean(), reason: text(1, 300) }),
   counts: z.strictObject({ headlineWords: z.number().int().min(0),
     buzzwords: z.array(z.string()), passive: z.array(z.string()),
@@ -61,7 +64,8 @@ export type MarketingCdVerdict = z.infer<typeof MarketingCdVerdict>;
 export const marketingCdFaultsOf = (p: PieceT, template: boolean):
   MarketingCdFaults => ({ template, headline: p.headline, ctas: p.ctas,
   copy: p.copy, brief: [...p.facts, ...p.results],
-  focal: p.focal?.count ?? null, hasResult: p.results.length > 0 });
+  focal: p.focal?.count ?? null, hasResult: p.results.length > 0,
+  ...(p.signedHeadlines ? { signed: p.signedHeadlines } : {}) });
 
 const same = (a: unknown, b: unknown) =>
   JSON.stringify(a) === JSON.stringify(b);
@@ -95,7 +99,7 @@ export function marketingCdFigureProblems(v: Pick<MarketingCdVerdict,
   if (!same(counts, v.counts)) out.push("the counts are not what the "
     + "piece's words and layout give");
   const math = marketingCdMath(v.kind, faults.hasResult, scores, counts,
-    v.template.yes);
+    v.template.yes, marketingCdSigned(v.piece.headline, faults.signed));
   if (!same(math, v.math)) out.push("the score math does not follow from "
     + "the scores and the counts");
   if (v.pass !== math.pass) out.push("pass does not follow from the "

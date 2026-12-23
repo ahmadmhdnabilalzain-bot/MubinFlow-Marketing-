@@ -4,13 +4,11 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-     "tools/skill-matrix.test.mjs",
-     "tools/landed-blender-mastery.test.mjs",
-     "tools/skill-matrix.test.mjs: 4gt"
+      "tools/skill-matrix.test.mjs 4gt ratchet"
     ],
     "fix": [
-     "No new built row without a dated lab run; 99 built rows still",
-     "have none and the number may only fall."
+      "No new built row without a dated lab run; 99 built rows still",
+      "have none and the number may only fall."
     ]
   },
   {
@@ -39,25 +37,22 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-     "tools/check-external-skills.mjs",
-     "org/external-deny.json",
-     "tools/check-external-skills.test.mjs: 4gw"
+      "tools/check-external-skills.mjs",
+      "org/external-deny.json",
+      "tools/check-external-skills.test.mjs: 4gw"
     ],
     "fix": "check:a fails a pack line naming a session skill"
   },
   {
     "id": "4gx",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-     "tools/landed-f3.test.mjs",
-     "tools/landed-f1.test.mjs",
-     "tools/landed-blender-mastery.test.mjs",
-     "tools/rules-u03.test.mjs: 4gx"
-    ],
-    "fix": [
-     "Fit and misfit lines: motion catalogue 17 and Blender 46 files",
-     "still lack them; the numbers may only fall."
+      "tools/rules-u03.test.mjs",
+      "test: 4gx: the motion catalogue: no new file lacks a fit and",
+      "test: misfit line; 4gx: the Blender genres: no new file lacks a",
+      "test: fit and misfit line; 4gx: a technique with no misfit line",
+      "test: is found"
     ]
   },
   {
@@ -109,19 +104,17 @@
     "id": "4hd",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4hf",
     "evidence": [],
     "fix": "None"
   },
   {
     "id": "4he",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "docs/plan/quote-flow-design.md",
       "tools/rivals.test.mjs"
-    ],
-    "fix": "Stored study tested; proposal prerequisites open (cycle)"
+    ]
   },
   {
     "id": "4hf",
@@ -144,7 +137,7 @@
     "id": "4hh",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4hi",
     "evidence": [],
     "fix": "None"
   },
@@ -173,7 +166,7 @@
     "id": "4hk",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4hj",
     "evidence": [],
     "fix": "None"
   },
@@ -304,15 +297,15 @@
     "id": "4hx",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4hy",
     "evidence": [],
     "fix": "None"
   },
   {
     "id": "4hy",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "editable card template; in force, see 4hz",
     "evidence": [],
     "fix": "None"
   },
@@ -330,7 +323,7 @@
     "id": "4ia",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4ic",
     "evidence": [],
     "fix": "None"
   },
@@ -368,7 +361,7 @@
     "id": "4ie",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4ir",
     "evidence": [],
     "fix": "None"
   },
@@ -388,7 +381,7 @@
     "id": "4ig",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4ih",
     "evidence": [],
     "fix": "None"
   },
@@ -420,7 +413,7 @@
     "id": "4ij",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4ik",
     "evidence": [],
     "fix": "None"
   },
@@ -543,9 +536,9 @@
   },
   {
     "id": "4iu",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "no round limit; in force, restated by 4iv",
     "evidence": [],
     "fix": "None"
   },
@@ -708,7 +701,7 @@
     "id": "4jk",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4sg",
     "evidence": [],
     "fix": "None"
   },
@@ -724,7 +717,7 @@
     "id": "4jm",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "replaced by 4kt",
     "evidence": [],
     "fix": "None"
   },
@@ -740,17 +733,17 @@
   },
   {
     "id": "4jo",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "plan first; kept as process, see 4kz",
     "evidence": [],
     "fix": "None"
   },
   {
     "id": "4jp",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "concept first; kept as process, see 4kz",
     "evidence": [],
     "fix": "None"
   },
@@ -777,7 +770,7 @@
     "id": "4js",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "replaced by 4ks",
     "evidence": [],
     "fix": "None"
   },
@@ -828,7 +821,7 @@
     "id": "4jx",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "replaced by 4ks",
     "evidence": [],
     "fix": "None"
   },
@@ -896,7 +889,7 @@
     "id": "4kd",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "replaced by 4ks",
     "evidence": [],
     "fix": "None"
   },
@@ -997,15 +990,15 @@
     "id": "4kn",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "replaced by 4ku",
     "evidence": [],
     "fix": "None"
   },
   {
     "id": "4ko",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "R1 picture base; 4ks relies on it",
     "evidence": [],
     "fix": "None"
   },
@@ -1049,7 +1042,7 @@
     "id": "4kt",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "replaced by 4ku",
     "evidence": [],
     "fix": "None"
   },

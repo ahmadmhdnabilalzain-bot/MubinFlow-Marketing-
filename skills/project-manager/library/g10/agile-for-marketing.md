@@ -80,7 +80,7 @@ absorb a change, and keep the rest for the unplanned [judgment].
 A change inside a sprint that moves the goal is a new sprint, not an
 edit; one that leaves the goal alone changes the items only.
 
-## Cadence for a retainer
+## Cadence for a package
 
 | Rhythm | Length | Fits |
 |-|-|-|

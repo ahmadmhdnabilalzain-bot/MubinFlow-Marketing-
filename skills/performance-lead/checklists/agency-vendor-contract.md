@@ -20,7 +20,7 @@ Marks: `[M]` must be settled before signing; the rest are notes.
   agency as an admin, so an exit is clean [judgment].
 - [M] Scope in plain words: channels, deliverables, rounds of
   revision, reports, meetings, response times, languages (Arabic
-  and English), what is out of scope and how a change order is priced
+  and English), what is out of scope and how a new order is priced
   and signed.
 - Named people or roles; replacement rules.
 
@@ -31,7 +31,7 @@ agencies. Our own fee is not negotiated here (4ch); a client's
 performance-fee request goes to the account manager unchanged
 ([our fee](../SKILL.md#our-fee)).
 
-- [M] The other party's fee model written: retainer, percentage of
+- [M] The other party's fee model written: package, percentage of
   media, project fee, performance fee. A percentage of spend gives
   an incentive to raise spend; pair it with caps and the guardrails
   in this pack. A performance fee names the counted outcome (qualified leads or
@@ -77,7 +77,7 @@ performance-fee request goes to the account manager unchanged
   the UAE is named.
 - Security: who holds logins, two-step verification on, access
   removed on exit within a stated time.
-- Use of AI tools: what is allowed, what client data may enter,
+- Use of smart tools: what is allowed, what client data may enter,
   checked by automated readers before anything public (compliance
   pack: AI generated content and third-party tools).
 - Subcontractors named, with the same terms.

@@ -7,7 +7,7 @@ through its own shooters is priced on the
 
 ## Two kinds of second
 - **Plates**: seconds the production house shoots and hands over.
-  The agency does not generate them: no Seedance line, no coverage
+  The agency does not generate them: no film-generation line, no coverage
   ratio, no 0.9.
 - **Generated**: seconds the agency makes (a sky, a second vessel, a
   skyline behind the boat). Price these at their class ratio and
@@ -16,7 +16,7 @@ A 40-second film of 25 plate seconds and 15 generated is costed on 15
 generated seconds, not 40, and its shots are only the generated ones.
 
 ## Lines of the hybrid film
-- Seedance on the generated shots, as above.
+- Happy Wan on the generated shots, as above.
 - Start stills for the generated shots only (one a shot).
 - Claude film run, once: the grade and the edit of the whole film
   are counted once, with the Colourist run when it passes 30 s.
@@ -45,7 +45,7 @@ sit outside the total, never multiplied. Each line carries:
 
 ## No contingency line
 A hidden or labelled contingency is a margin by another name. An
-overrun on a supplier's quote is a change order against that quote,
+overrun on a supplier's quote is a new order against that quote,
 raised before the work, at the supplier's new figure. The cost sheet
 and the proposal carry no allowance for it (4ch). The P80 range
 ([simulation](../library/m5/cost-simulation.md)) appears only as

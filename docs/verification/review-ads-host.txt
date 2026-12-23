@@ -1,0 +1,41 @@
+LEDGER 4kg review proof, w-review ads-host (recorded ad doors, no network, no real account)
+Scope: ads-ports/core/order/order-texts, host-prod ads-accounts/ads-form, connect-zernio accounts,
+contract marketing-ads-form, apps/web start/ads and client/connect/[id].
+
+BUGS (each has a failing test in review-ads-host.test.ts of its package; fixed at the cause):
+1. worker-service ads-order.ts creatives(): a preview door that returns no creatives left
+   `open` empty, `every` was vacuously true, so the order built campaigns and asked for money
+   with nothing shown. Now a plan platform without a creative throws (retry, nothing built).
+2. ads-order.ts acts(): "approval only after the ask" compared ISO text. An offset time before
+   the ask (13:00+04:00 = 09:00Z vs ask 10:00Z) and an unreadable time both counted, so an
+   approval given before the client saw the money could start campaigns. Now instants; an
+   unreadable time never counts.
+3. ads-order.ts one()/failed(): a step's hold and failure count were never cleared when the step
+   later passed, so three transient failures weeks apart gave up the order and a stale hold
+   made a plain wait read as "held". Cleared on pass; the "another client signed in" note is
+   cleared each pass.
+4. ads-core.ts makePlan(): budget below the platform count gave a platform dailyAed 1 with
+   totalAed 0 (a daily limit with no total nobody approved). A zero-share platform is left out.
+5. contract marketing-ads-form.ts: a budget typed in Arabic numerals (5000 in Arabic digits,
+   or with the Arabic thousands mark) was refused as not a number. Now read as the same whole
+   dirhams.
+6. apps/web start/ads/actions.ts: the order id came from a hidden field and was never checked,
+   so a client could file a form under another client's (or a made-up) order id and lock the
+   real client out (first save claims the order). Now the order must be one of the seat's own.
+7. host-prod ads-accounts.ts + apps/web connect/[id]/return: the ads connect sent the client
+   back to /client/connect/zernio/return, which answered 404 (not a posting platform), and a
+   trailing slash on app.origin gave a double slash. Return route now sends the client on;
+   the address is built from the origin alone.
+
+TESTS (before -> after): worker-service 248 -> 254; contract 3746 -> 3749; host-prod 209 -> 210
+(+3 skipped); apps/web ads tests 6 -> 8 plus full run (see report); connect-zernio 40 -> 40.
+tsc --noEmit clean in all five; tools/check-lines.mjs ok.
+
+LIVE RUN (worker-service, tests/ads-kit rig, order o1, meta + tiktok, AED 3001):
+h00 paid, linked                               ["creatives/waiting-client"]
+h01 creatives approved -> built paused         ["money/waiting-client"]
+h02 early offset approval                      ["money/waiting-client"]
+starts so far                                  []
+h03 signed-in approval after the ask           ["running/done"]
+starts                                         ["start:meta","start:tiktok"]
+held / failures at the end                     {"held":{},"failures":{},"total":3000}

@@ -1,0 +1,25 @@
+{
+  "unit": "GAP-WEB-REACH",
+  "branch": "claude/gap-web-reach",
+  "sha": "4197f97e",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --test tools/web-corner-controls.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/gap-web-reach-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/reopen/gap-web-reach-live.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "2 ui-bans findings inside @google/model-viewer (lead to rule)"
+  ],
+  "status": "reopened",
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/gap-web-reach-uibans.txt"
+}

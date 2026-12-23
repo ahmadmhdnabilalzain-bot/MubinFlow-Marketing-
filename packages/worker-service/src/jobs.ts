@@ -1,8 +1,23 @@
 // Runs the jobs that come by the clock for one client. A job is held by
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
-// growing wait, and the third failure is reported to the operator.
-import { marketingKeyedId } from "@payroll/marketing/marketing";
+// growing wait, and the third failure goes to the auto-triage seat.
+import {
+  changeMark, recordStops, restMinutes, tellStillTrying, unchanged,
+} from "./stops";
+import { triage, wordsOf } from "./triage";
+import { logError } from "./error-log";
+import { approvedPieces } from "./approved-job";
+import { recordPacing, weeklyPacing } from "./pacing-steps";
+import { localOf } from "./clock-time";
+import { fileChannelFigures } from "./client-memory";
+import { logoJobs } from "./logo-ports";
+import { scheduleJobs } from "./schedule-order";
+import { ADS_JOBS } from "./ads-jobs";
+import { socialOrderJobs } from "./social-order";
+import { insightsJobs } from "./social-insights";
+import { orderJobs } from "./website-order";
+import { searchJobs } from "./search-jobs";
 import {
   dueSlot, JOBS, postReadyAt, yesterdayOf, type JobRow,
 } from "./jobs-table";
@@ -16,35 +31,66 @@ export type JobState = {
   job: string; client: string; slot: string; failures: number;
   doneSlot?: string; nextTryAt?: string; lastRunAt?: string;
   lastError?: string; lastOk?: string; reported?: boolean;
+  /** What stood when a stopped job last failed (stops.ts). */
+  mark?: string;
   state: "done" | "retrying" | "not-connected" | "gave-up";
 };
 
 /** What a pass over the jobs did, for the heartbeat. */
-export type JobRan = { job: string; slot: string; state: JobState["state"] };
+export type JobRan = { job: string; slot: string;
+  state: JobState["state"] | "waiting-client" | "waiting-time" | "held"
+    | "parked";
+  /** Why, when it gave up. */
+  why?: string };
 
 export type JobEnv = {
   host: ServiceHost; ports: JobPorts; records: ServiceRecords;
   settings: ServiceSettings; owner: string;
 };
 
-const key = (client: string, slot: string) => `${client}/${slot}`;
+export const key = (client: string, slot: string) => `${client}/${slot}`;
 
 async function attempt(e: JobEnv, row: JobRow, client: string,
   slot: string, at: string, zone: string): Promise<JobResult> {
   try {
     if (row.id === "read-day") return await eachPlatform(e, client, at,
       zone);
+    if (row.id === "pacing-watch") return await pacingWatch(e, client, at,
+      zone);
+    if (row.id === "pacing-week") {
+      await weeklyPacing(e, client, slot, at);
+      return { ok: true };
+    }
     if (row.id === "trend-watch") {
       return await e.ports.startTrendWatch(client, slot);
     }
     if (row.id === "rival-study") {
       return await e.ports.refreshRivals(client, slot);
     }
+    if (row.id === "disk-clean") {
+      return e.ports.cleanDisk ? await e.ports.cleanDisk(client, slot)
+        : { ok: false, code: "not-connected", message: "the pod's disk "
+          + "has no storage connected" };
+    }
     return { ok: false, code: "failed", message: `no reader for ${row.id}` };
   } catch (x) {
     return { ok: false, code: "failed", message: String(
       (x as Error)?.message ?? x).slice(0, 300) };
   }
+}
+
+async function pacingWatch(e: JobEnv, client: string, at: string,
+  zone: string): Promise<JobResult> {
+  if (!e.ports.pacing) return { ok: true, note: "no pacing watch wired" };
+  const today = localOf(at, zone).date;
+  const read = await e.ports.pacing(client, today);
+  // one source: the record's figures are the dashboard's own days
+  for (const c of read.channels) {
+    await fileChannelFigures(e.records, client, c.period, c.channel,
+      c.metrics);
+  }
+  const n = await recordPacing(e, client, read.records, at);
+  return { ok: true, note: `${n} corrective step(s) added` };
 }
 
 async function eachPlatform(e: JobEnv, client: string, at: string,
@@ -67,13 +113,17 @@ async function eachPlatform(e: JobEnv, client: string, at: string,
     message: bad.join("; ").slice(0, 300) };
 }
 
-/** The state after a result: done, waiting to retry, or given up. */
+/** The state after a result: done, waiting to retry, or given up. An
+ * order's step (`again`) is never closed by giving up: it rests and is
+ * tried again, or the order would wait for a person for good. */
 function settle(e: JobEnv, was: JobState | undefined, base: JobState,
-  r: JobResult, at: string): JobState {
+  r: JobResult, at: string, again: boolean): JobState {
   if (r.ok) return { ...base, failures: 0, doneSlot: base.slot,
     lastOk: at, state: "done" };
   if (r.code === "not-connected") {
-    const wait = e.settings.retryMinutes[0]!;
+    // a tool of ours that is missing may be back at any moment
+    const wait = r.message.startsWith("missing-tool") ? 0.5
+      : e.settings.retryMinutes[0]!;
     return { ...base, failures: was?.failures ?? 0, lastError:
       `not connected: ${r.message}`, nextTryAt: after(at, wait),
     state: "not-connected" };
@@ -81,35 +131,62 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
   const failures = (was?.slot === base.slot ? was.failures : 0) + 1;
   const wait = e.settings.retryMinutes[Math.min(failures - 1,
     e.settings.retryMinutes.length - 1)]!;
-  return failures >= 3
-    ? { ...base, failures, doneSlot: base.slot, lastError: r.message,
-      state: "gave-up" }
-    : { ...base, failures, lastError: r.message,
+  if (failures >= 3) return { ...base, failures, lastError: r.message,
+    state: "gave-up", ...(again ? { nextTryAt:
+      after(at, restMinutes(failures - 3)) } : { doneSlot: base.slot }) };
+  return { ...base, failures, lastError: r.message,
       nextTryAt: after(at, wait), state: "retrying" };
 }
 
 const after = (at: string, minutes: number) =>
   new Date(Date.parse(at) + minutes * 60_000).toISOString();
 
-async function report(e: JobEnv, client: string, s: JobState) {
-  const id = marketingKeyedId("job-failed", client, s.job, s.slot);
-  await e.host.ports.notify.put(client, { to: { kind: "operator" },
-    kind: "operator-advice", refersTo: [id],
-    idempotencyKey: marketingKeyedId("tell-job", id) });
+/** The third failure is triaged; the fourth tells the client that we
+ * are still trying. Later ones add nothing the client has not heard. */
+async function report(e: JobEnv, client: string, s: JobState,
+  at: string) {
+  if (s.failures === 3) await triage(e, client, s, at);
+  else if (s.failures === 4) {
+    await tellStillTrying(e, client, `delay/${s.job}/${s.slot}/still`, at,
+      wordsOf(s.job).en);
+  }
+}
+
+/** Keeps the job's lease while it works: a made step can take far
+ * longer than the lease, and a lapsed one is taken by another runner. */
+function renewing(e: JobEnv, client: string, purpose: string) {
+  const ttlSeconds = e.settings.leaseSeconds;
+  // a renewal that fails, or throws, never ends the work it keeps
+  const renew = async () => e.host.ports.store.renewRunLease(e.host.run,
+    client, { owner: e.owner, ttlSeconds, purpose });
+  return setInterval(() => { void renew().catch(() => undefined); },
+    ttlSeconds * 1000 / 3);
 }
 
 /** Runs one job's slot under its lease; null when it is not due, or
- * another process holds it. */
-async function runSlot(e: JobEnv, row: JobRow, client: string,
+ * another process holds it. `free`: the slot spends nothing. */
+export async function runSlot(e: JobEnv, row: JobRow, client: string,
   slot: string, name: string, at: string, zone: string, work?: () =>
-  Promise<JobResult>): Promise<JobRan | null> {
+  Promise<JobResult>, free?: boolean): Promise<JobRan | null> {
   const was = await e.records.get<JobState>("job-state", key(client, name));
   if (was?.doneSlot === slot) return null;
-  if (was?.nextTryAt !== undefined && was.nextTryAt > at) return null;
+  // a new slot (a newer build) does not sit out the old one's rest
+  const rests = was?.state !== "gave-up" || was.slot === slot;
+  if (rests && was?.nextTryAt !== undefined && was.nextTryAt > at) {
+    return null;
+  }
+  if (!free && was?.state === "gave-up" && was.slot === slot
+    && await unchanged(e, client, was)) {
+    // asked again in a week, at no cost
+    await e.records.put("job-state", key(client, name),
+      { ...was, nextTryAt: after(at, restMinutes(Infinity)) });
+    return null;
+  }
   const lease = await e.host.ports.store.acquireRunLease(e.host.run,
     client, { owner: e.owner, ttlSeconds: e.settings.leaseSeconds,
       purpose: `job-${row.id}` });
   if (!lease.ok) return null;
+  const beat = renewing(e, client, `job-${row.id}`);
   try {
     const again = await e.records.get<JobState>("job-state",
       key(client, name));
@@ -119,11 +196,14 @@ async function runSlot(e: JobEnv, row: JobRow, client: string,
       : await attempt(e, row, client, slot, at, zone);
     const next = settle(e, again, { job: name, client, slot,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
-    r, at);
+    r, at, row.every === "order");
+    if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
-    if (next.state === "gave-up") await report(e, client, next);
-    return { job: name, slot, state: next.state };
+    if (next.state === "gave-up") await report(e, client, next, at);
+    return { job: name, slot, state: next.state,
+      ...(next.state === "gave-up" ? { why: next.lastError } : {}) };
   } finally {
+    clearInterval(beat);
     await e.host.ports.store.releaseRunLease(e.host.run, client,
       { owner: e.owner, purpose: `job-${row.id}` });
   }
@@ -149,6 +229,15 @@ async function postJobs(e: JobEnv, row: JobRow, client: string, at: string,
   return out;
 }
 
+/** One job or order that threw: logged and reported, and tried again on
+ * the next pass. The others go on. */
+export function jobFailed(job: string, client: string, at: string,
+  x: unknown): JobRan {
+  logError(x, { client, job, ts: at });
+  return { job, slot: "error", state: "retrying",
+    why: String((x as Error)?.message ?? x).slice(0, 200) };
+}
+
 /** Every job of the table that is due for one client now. */
 export async function runJobs(e: JobEnv, client: string, at: string):
   Promise<JobRan[]> {
@@ -156,14 +245,34 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   const out: JobRan[] = [];
   for (const row of JOBS) {
     if (row.every === "tick") continue;
-    if (row.every === "after-post") {
-      out.push(...await postJobs(e, row, client, at, zone));
-      continue;
-    }
-    const slot = dueSlot(row, at, zone);
-    if (slot === null) continue;
-    const ran = await runSlot(e, row, client, slot, row.id, at, zone);
-    if (ran) out.push(ran);
+    try {
+      await runRow(e, row, client, at, zone, out);
+    } catch (x) { out.push(jobFailed(row.id, client, at, x)); }
   }
+  await approvedPieces(e, client, at, out);
   return out;
+}
+
+async function runRow(e: JobEnv, row: JobRow, client: string, at: string,
+  zone: string, out: JobRan[]): Promise<void> {
+  if (row.every === "order") {
+    const run = row.id === "logo-order" ? logoJobs
+      : row.id === "search-order" ? searchJobs
+        : row.id === "social-order" ? socialOrderJobs
+          : row.id === "social-insights" ? insightsJobs
+            : row.id === "schedule-order" ? scheduleJobs
+            : ADS_JOBS[row.id] ?? orderJobs;
+    const ran = await run(e, row, client, at, zone);
+    await recordStops(e, client, ran, at);
+    out.push(...ran);
+    return;
+  }
+  if (row.every === "after-post") {
+    out.push(...await postJobs(e, row, client, at, zone));
+    return;
+  }
+  const slot = dueSlot(row, at, zone);
+  if (slot === null) return;
+  const ran = await runSlot(e, row, client, slot, row.id, at, zone);
+  if (ran) out.push(ran);
 }

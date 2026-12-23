@@ -1,6 +1,8 @@
 // Logo checks a senior runs by hand: which form of a responsive family
-// fits a width, contrast of a variant on its ground, the adaptive-icon
-// safe zone, and a fee quote with VAT. Pure functions; CLI at the end.
+// fits a width, contrast of a variant on its ground, and the
+// adaptive-icon safe zone. Pure functions; CLI at the end.
+import { pathToFileURL } from 'node:url';
+
 const FORMS = [
   { name: 'optical-small', max: 32 },
   { name: 'symbol', max: 64 },
@@ -41,15 +43,6 @@ export function safezone(logoDp) {
     clipped: !inside };
 }
 
-export function fee({ hours, rate, expenses = 0, vat = 0.05, deposit = 0.5 }) {
-  if (!(hours > 0) || !(rate > 0)) throw new Error('hours and rate > 0');
-  const net = Math.round((hours * rate + expenses) * 100) / 100;
-  const tax = Math.round(net * vat * 100) / 100;
-  const gross = Math.round((net + tax) * 100) / 100;
-  return { net, vat: tax, gross,
-    deposit: Math.round(gross * deposit * 100) / 100 };
-}
-
 export function run(argv) {
   const [cmd, ...a] = argv;
   if (cmd === 'ladder') {
@@ -57,14 +50,10 @@ export function run(argv) {
   }
   if (cmd === 'contrast') return contrast(a[0], a[1]);
   if (cmd === 'safezone') return safezone(Number(a[0]));
-  if (cmd === 'fee') {
-    return fee({ hours: Number(a[0]), rate: Number(a[1]),
-      expenses: Number(a[2] || 0) });
-  }
-  throw new Error('commands: ladder, contrast, safezone, fee');
+  throw new Error('commands: ladder, contrast, safezone');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   try { console.log(JSON.stringify(run(process.argv.slice(2)))); }
   catch (e) { console.error(e.message); process.exit(1); }
 }

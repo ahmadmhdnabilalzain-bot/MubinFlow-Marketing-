@@ -1,0 +1,62 @@
+f-takes proof, 2026-12-21: free run, fake doors, ffmpeg lavfi clips, no fal call.
+cmd: node --import tsx tools/genfilm-proof-b.mjs takes
+ladder: the real nextStep of packages/media-gen takes-ladder.
+take 1 of s1 is a real 8 s clip where 4 s were asked (measured by ffprobe).
+
+film ask: spoken shot s1 (4 s asked), silent shot s2, retry:true
+calls: animatic portrait speech shot shot shot join
+shot prompts:
+  4 s: ...She greets the camera at the counter Image 1 is the speaker: A woman in her thirties in a plain abaya at a bakery counte
+  4 s: ...She greets the camera at the counter The shot runs for its whole length. Image 1 is the speaker: A woman in her thirties
+  3 s: ...A tray of loaves slides onto the counter Vertical film, natural light, steady camera, no text on screen.
+shots: [
+ {
+  "id": "s1",
+  "spoken": true,
+  "voice": "v-en-1",
+  "start": "speaker",
+  "fn": "reference-to-video",
+  "seconds": 4,
+  "file": "p1-s1.mp4",
+  "costUsd": 0.4,
+  "takes": [
+   {
+    "attempt": 1,
+    "file": "p1-s1-take1.mp4",
+    "flaws": [
+     "length"
+    ],
+    "costUsd": 0.2,
+    "kept": false
+   },
+   {
+    "attempt": 2,
+    "file": "p1-s1-take2.mp4",
+    "flaws": [],
+    "costUsd": 0.2,
+    "kept": true
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "spoken": false,
+  "start": "last-frame",
+  "fn": "image-to-video",
+  "seconds": 3,
+  "file": "p1-s2.mp4",
+  "costUsd": 0.15000000000000002,
+  "takes": [
+   {
+    "attempt": 1,
+    "file": "p1-s2.mp4",
+    "flaws": [],
+    "costUsd": 0.15000000000000002,
+    "kept": true
+   }
+  ]
+ }
+]
+files kept: p1-animatic.mp4 p1-plate.png p1-s1-last.png p1-s1-take1.mp4 p1-s1-take2.mp4 p1-s1.mp4 p1-s2-last.png p1-s2.mp4 p1-speaker.png p1-voice.mp3 p1.mp4
+more (zip): ["p1-s1-take1.mp4","p1-s1-take2.mp4"]
+spend USD: 0.55

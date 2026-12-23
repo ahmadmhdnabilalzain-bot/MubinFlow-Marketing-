@@ -82,6 +82,8 @@ export type Steps = {
 };
 
 type Result = MarketingAnswer<Record<string, unknown>, Code>;
+/** The shape each running call was started with. */
+const shapes = new WeakMap<Promise<unknown>, string>();
 /** Refusals that left the platform untouched, or whose outcome is not
  * known (no answer): a repeat with the key may try again. An answer
  * of LinkedIn's own ("LinkedIn said:") is final. */
@@ -97,13 +99,16 @@ const repeatable = (r: { code: Code; message: string }) =>
 export async function once(ctx: LiCtx, client: string, key: string,
   op: string, input: unknown, act: (s: Steps) => Promise<Result>):
   Promise<Result & { replayed?: boolean }> {
-  const id = `${client}\n${key}`;
+  const id = `${client}\n${key}`, shape = shapeOf(op, input);
   const running = ctx.flying.get(id);
   if (running) {
+    if (shapes.get(running) !== shape) return marketingRefuse(
+      "idempotency-conflict", "that key was used for something else");
     const r = await running as Result;
     return r.ok ? { ...r, replayed: true } : r;
   }
   const job = run(ctx, client, key, op, input, act);
+  shapes.set(job, shape);
   ctx.flying.set(id, job);
   try { return await job; } finally { ctx.flying.delete(id); }
 }
@@ -184,4 +189,24 @@ async function run(ctx: LiCtx, client: string, key: string, op: string,
   delete e.until;
   await ctx.ledger.put(client, key, e);
   return r.ok ? { ...r, replayed: false } : r;
+}
+
+const UNSURE = ["LinkedIn gave no answer", "LinkedIn answered, try again",
+  "LinkedIn's answer was not JSON", "outcome unknown"];
+export const unknownOutcome = () => marketingRefuse("platform-error",
+  "outcome unknown: look at the account");
+
+/** Notes a write before it goes; a repeat that finds the note with no
+ * answer sends nothing. An answer that may follow a write (none, or a
+ * server error) keeps the note. */
+export async function sendOnce<T extends { ok: boolean }>(st: Steps,
+  name: string, f: () => Promise<T>):
+  Promise<T | ReturnType<typeof unknownOutcome>> {
+  const k = `sending:${name}`;
+  if (st.get(k) === "1") return unknownOutcome();
+  await st.set(k, "1");
+  const r = await f();
+  const said = (r as { message?: string }).message ?? "";
+  if (r.ok || !UNSURE.some((u) => said.startsWith(u))) await st.set(k, "0");
+  return r;
 }

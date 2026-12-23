@@ -23,7 +23,7 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    nearest AED 10. Do not add or remove margin. Done when the figure
    and the sheet date sit in the internal note.
 4. **Write the package**: pieces by kind and count, approval
-   definition (one free revision, on the agency, never quoted as a
+   definition (two rounds, on the agency, never quoted as a
    line), lapse rule. Done when each piece type
    is counted and no model, provider or tool is named.
 5. **List apart** permits, third-party licences and printing, at cost
@@ -61,7 +61,7 @@ Ask "which of these packages loses money?" and run all three.
 | Starter, 12 | 420 | 2,100 | 310 | 730 | 0 |
 | Growth, 20 | 960 | 4,800 | 700 | 1,660 | 0 |
 | Bilingual, 20 | 1,350 | 6,750 | 7,100 | 8,450 | 1,700 |
-The Bilingual package is review-heavy: gap AED 1,700 a month, AED 85 a
+The Bilingual package is review-heavy: gap AED 1,700 per period, AED 85 a
 piece. Reply: Starter and Growth hold at their prices; for Bilingual
 ask the Costing Analyst for a new sheet at 14 pieces (a smaller
 package), priced at its own fixed price. No fee for checks, no higher
@@ -120,7 +120,7 @@ of "approved" [S15504].
 
 - Cutting the price to win: it leaves no margin for rework.
 - Pricing per draft: drafts cost the same as final pieces.
-- "Approved" undefined: define who approves, in what time, and what a
-  second round costs.
+- "Approved" undefined: define who approves, in what time, and that a third
+  round is refused plainly.
 - A bonus on a number the client controls (their own price cut).
 - An old sheet: re-run after any model or tool change.

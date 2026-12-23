@@ -1,0 +1,1566 @@
+{
+  "rounds": {
+    "included": "Two rounds of changes are included.",
+    "used": [
+      "Both included rounds of changes are used, so we cannot take ",
+      "another change round on this order. Thank you for your ",
+      "understanding."
+    ],
+    "round": "Round {n} of {total}"
+  },
+  "zip": {
+    "line": [
+      "This is your website. The guide folder shows, step by step, how ",
+      "to put it online with your own domain name and hosting. For any ",
+      "question, contact support."
+    ],
+    "inside": "What is inside:",
+    "index": "index.html and the pages: your website, ready to upload",
+    "assets": "assets/: the pictures, fonts and scripts the pages use",
+    "readme": "README.txt: this note",
+    "guide": [
+      "guide/index.html: how to put your website online, step by step, ",
+      "with any domain name provider and host"
+    ],
+    "upload": [
+      "To put it online, upload every file except the guide folder and ",
+      "this note to your host, keeping the folders as they are. Open ",
+      "guide/index.html first: it shows you how."
+    ],
+    "delivery": [
+      "Your website {name} is finished. Download it from your order ",
+      "page. {line}"
+    ],
+    "reminder": [
+      "It has been {days} days since we delivered your website ",
+      "({name}). When you have your own domain name and hosting, the ",
+      "guide in your zip shows every step. For any question, contact ",
+      "support. There is nothing else to do until then."
+    ]
+  },
+  "live": {
+    "live": "Your website is live at {domain}.",
+    "waiting": [
+      "We are still waiting for {domain} to point at your site. We ",
+      "keep checking and will tell you when it is live."
+    ]
+  },
+  "hosting": {
+    "access-title": "Give us access to your hosting",
+    "zip": [
+      "We deliver your finished website as a zip file, with a note ",
+      "in English and Arabic."
+    ],
+    "link-up": [
+      "Your zip holds a guide folder: open guide/index.html. You buy ",
+      "your own domain name and hosting from the provider you choose, ",
+      "and the guide takes you through it step by step."
+    ]
+  },
+  "outside": {
+    "line": "This is outside your order; it can be added as a new order."
+  },
+  "delay": {
+    "website": "your website",
+    "report": "your results report",
+    "work": "your marketing work",
+    "message": [
+      "There is a short delay with {what}. We are on it and expect ",
+      "to be back on track by {by}."
+    ]
+  },
+  "refusal": {
+    "council.core-hash": [
+      "We are checking your brief once more before we begin."
+    ],
+    "council.statements-few": "We need a few more ideas before we start.",
+    "council.cheap-seat": [
+      "We are lining up our strongest team. It starts shortly."
+    ],
+    "council.scope": [
+      "One part of the brief needs a small fix. We will sort it."
+    ],
+    "council.members-few": [
+      "Your work is waiting for the full team. It starts shortly."
+    ],
+    "council.models-few": [
+      "We are lining up the right experts. It starts shortly."
+    ],
+    "council.brand": "We need to confirm your logo and colours first.",
+    "send.clean-original": [
+      "Until you pay and approve, you see a marked preview."
+    ],
+    "send.not-paid": "Your order is not paid yet. The final file follows.",
+    "send.not-approved": [
+      "Please approve the picture first. Then you get the file."
+    ],
+    "signoff.signed": "This is already approved. Thank you.",
+    "signoff.not-awaiting": [
+      "This is not waiting for your approval right now."
+    ],
+    "signoff.no-word": "To approve, please type the confirming word.",
+    "signoff.wrong-word": [
+      "That is not the confirming word. Please try again."
+    ],
+    "signoff.self-signed": "Only you can approve this."
+  },
+  "order": {
+    "step.intake": "tell us about your business in the short chat",
+    "step.logo-job": "approve your logo",
+    "step.pick": "choose the website concept you like best",
+    "step.website-motion-choice": "choose how much movement the site has",
+    "step.brief-confirm": "read your brief and confirm it",
+    "step.payment": "pay in full, so the design work can start",
+    "step.approve": "check the site and give your final approval",
+    "step.hosting": "tell us where the site should go, so we can hand it over",
+    "step.launch": "confirm the date you want the site to go live",
+    "auto.floor-guidelines": "the design groundwork",
+    "auto.council-record": "the design direction",
+    "auto.website-concept": "your website concepts",
+    "auto.concept-preview": "the concept previews",
+    "auto.website-concept-pictures": "the concept pictures",
+    "auto.website-visuals": "your site visuals",
+    "auto.website-design": "your site design",
+    "auto.website-motion": "the movement on your site",
+    "auto.website-build": "your website",
+    "ask-default": "take the next step",
+    "what-default": "your website",
+    "working": "We are now working on {what}. Expect it by {by}.",
+    "needs-you": [
+      "Your turn: please {step}. We carry on within a day of your ",
+      "reply, and expect to finish by {by}."
+    ],
+    "remind": "A friendly reminder: we are waiting for you to {step}.",
+    "remind-second": [
+      "A friendly reminder (our second): we are waiting for you to ",
+      "{step}."
+    ],
+    "parked": [
+      "We have paused your website order because we have not heard ",
+      "from you. Reply whenever you are ready and we will pick up ",
+      "where we left off."
+    ],
+    "finished": "Your website is complete. Thank you for working with us.",
+    "pick-locked": [
+      "You picked your concept. You can change it for five minutes ",
+      "(until {time} UTC); then we start building."
+    ]
+  },
+  "piece": {
+    "preview": [
+      "A new piece is ready. Sign in to see it, then approve it or ",
+      "send your comments. You have two revision rounds on each piece. If ",
+      "we hear nothing in {hours} hours, we approve it."
+    ],
+    "reminder": [
+      "A reminder: a piece is waiting for you. Sign in to approve ",
+      "it or send your comments. After {hours} hours of silence we ",
+      "approve it."
+    ]
+  },
+  "search": {
+    "title.home-unreachable": "The home page could not be read",
+    "fix.home-unreachable": [
+      "Restore the home page; nothing else can be ",
+      "judged until it loads."
+    ],
+    "title.page-error": "Pages that return an error",
+    "fix.page-error": [
+      "Restore each page, or redirect it to the page ",
+      "that replaced it."
+    ],
+    "title.broken-link": "Internal links that lead nowhere",
+    "fix.broken-link": [
+      "Fix or remove each link, or redirect the old ",
+      "address."
+    ],
+    "title.redirect-chain": [
+      "Redirect chains of two or more hops"
+    ],
+    "fix.redirect-chain": [
+      "Link straight to the final address; make old ",
+      "addresses redirect once."
+    ],
+    "title.redirect-loop": "Redirects that loop forever",
+    "fix.redirect-loop": [
+      "Break the loop: each old address must end at ",
+      "one live page."
+    ],
+    "title.redirect-temporary": [
+      "Temporary redirects (302, 303, 307)"
+    ],
+    "fix.redirect-temporary": [
+      "Use a 301 or 308 where the move is permanent."
+    ],
+    "title.soft-404": "Missing pages that answer 200",
+    "fix.soft-404": [
+      "Return a real 404 or 410, or restore or ",
+      "redirect the page."
+    ],
+    "title.soft-404-probe": "Any address answers 200",
+    "fix.soft-404-probe": [
+      "Make unknown addresses return 404; the server ",
+      "hides every error."
+    ],
+    "title.orphan-page": [
+      "Pages in the sitemap no page links to"
+    ],
+    "fix.orphan-page": [
+      "Link to each from a page that fits, or drop ",
+      "it from the sitemap."
+    ],
+    "title.no-https-redirect": [
+      "The http address does not move to https"
+    ],
+    "fix.no-https-redirect": [
+      "Redirect every http address to its https twin ",
+      "with a 301."
+    ],
+    "title.robots-blocks-all": "robots.txt blocks every crawler",
+    "fix.robots-blocks-all": [
+      "Remove the blanket Disallow unless the site ",
+      "is meant to be hidden."
+    ],
+    "title.robots-unreachable": "robots.txt could not be read",
+    "fix.robots-unreachable": [
+      "Make /robots.txt answer 200 or 404; a server ",
+      "error bars crawlers."
+    ],
+    "title.robots-missing": "No robots.txt",
+    "fix.robots-missing": [
+      "Add a robots.txt that names the sitemap."
+    ],
+    "title.sitemap-missing": "No sitemap found",
+    "fix.sitemap-missing": [
+      "Publish /sitemap.xml and name it in ",
+      "robots.txt."
+    ],
+    "title.sitemap-problems": "The sitemap has faults",
+    "fix.sitemap-problems": [
+      "Fix the entries named so the sitemap follows ",
+      "the protocol."
+    ],
+    "title.sitemap-bad-urls": "Sitemap pages that fail or move",
+    "fix.sitemap-bad-urls": [
+      "List only live, final, indexable addresses in ",
+      "the sitemap."
+    ],
+    "title.title-missing": "Pages with no title",
+    "fix.title-missing": [
+      "Give every page a unique title that names ",
+      "what it is."
+    ],
+    "title.title-length": "Titles too short or too long",
+    "fix.title-length": [
+      "Keep titles between about 20 and 65 ",
+      "characters."
+    ],
+    "title.title-duplicate": "Pages that share a title",
+    "fix.title-duplicate": [
+      "Write a distinct title for each page."
+    ],
+    "title.desc-missing": "Pages with no meta description",
+    "fix.desc-missing": [
+      "Write a description of about 70 to 160 ",
+      "characters for each page."
+    ],
+    "title.desc-length": "Descriptions too short or too long",
+    "fix.desc-length": [
+      "Keep descriptions between about 70 and 160 ",
+      "characters."
+    ],
+    "title.desc-duplicate": "Pages that share a description",
+    "fix.desc-duplicate": [
+      "Write a distinct description for each page."
+    ],
+    "title.h1-missing": "Pages with no h1",
+    "fix.h1-missing": [
+      "Give each page one h1 that states its ",
+      "subject."
+    ],
+    "title.h1-multiple": "Pages with more than one h1",
+    "fix.h1-multiple": [
+      "Keep one h1 per page; use h2 and below for ",
+      "the rest."
+    ],
+    "title.canonical-missing": "Pages with no canonical link",
+    "fix.canonical-missing": [
+      "Add a self-referencing canonical link to each ",
+      "page."
+    ],
+    "title.canonical-offsite": "Canonical points to another site",
+    "fix.canonical-offsite": [
+      "Point the canonical at this site unless the ",
+      "page is a copy."
+    ],
+    "title.canonical-elsewhere": "Canonical points to another page",
+    "fix.canonical-elsewhere": [
+      "Check that each of these pages is meant to ",
+      "defer to its canonical."
+    ],
+    "title.noindex-home": [
+      "The home page tells search engines to skip it"
+    ],
+    "fix.noindex-home": "Remove noindex from the home page.",
+    "title.noindex": [
+      "Pages that tell search engines to skip them"
+    ],
+    "fix.noindex": [
+      "Remove noindex from pages that should be ",
+      "found."
+    ],
+    "title.no-structured-data": [
+      "No structured data on the home page"
+    ],
+    "fix.no-structured-data": [
+      "Add JSON-LD (Organization or LocalBusiness) ",
+      "to the home page."
+    ],
+    "title.jsonld-invalid": [
+      "Structured data that does not parse"
+    ],
+    "fix.jsonld-invalid": [
+      "Fix the JSON so the block can be read."
+    ],
+    "title.jsonld-issues": [
+      "Structured data missing required fields"
+    ],
+    "fix.jsonld-issues": [
+      "Add the fields named for each type."
+    ],
+    "title.hreflang-missing": "Arabic and English pages not tied",
+    "fix.hreflang-missing": [
+      "Add hreflang links between each English page ",
+      "and its Arabic twin."
+    ],
+    "title.hreflang-faults": "hreflang links with faults",
+    "fix.hreflang-faults": [
+      "Each version must list itself and all others, ",
+      "with full addresses."
+    ],
+    "title.hreflang-no-return": "hreflang with no link back",
+    "fix.hreflang-no-return": [
+      "Make each language version link back to the ",
+      "page that links to it."
+    ],
+    "title.hreflang-language-code": "hreflang codes that are wrong",
+    "fix.hreflang-language-code": [
+      "Use a two-letter language, then an optional ",
+      "region: en, ar-AE."
+    ],
+    "title.hreflang-no-x-default": [
+      "English and Arabic with no x-default"
+    ],
+    "fix.hreflang-no-x-default": [
+      "Add an x-default alternate naming the page ",
+      "for everyone else."
+    ],
+    "title.hreflang-lang-mismatch": [
+      "hreflang says one language, the page another"
+    ],
+    "fix.hreflang-lang-mismatch": [
+      "Make the html lang match the hreflang code."
+    ],
+    "title.viewport-missing": "Pages with no viewport meta",
+    "fix.viewport-missing": [
+      "Add <meta name=\"viewport\" ",
+      "content=\"width=device-width, ",
+      "initial-scale=1\">."
+    ],
+    "title.lang-missing": [
+      "Pages with no lang on the html element"
+    ],
+    "fix.lang-missing": [
+      "Set lang on html (en or ar) on every page."
+    ],
+    "title.mixed-content-active": "Scripts or styles loaded over http",
+    "fix.mixed-content-active": [
+      "Load every script, style and frame over ",
+      "https."
+    ],
+    "title.mixed-content": "Images or media loaded over http",
+    "fix.mixed-content": [
+      "Load every image and media file over https."
+    ],
+    "title.image-alt-missing": "Images with no alt attribute",
+    "fix.image-alt-missing": [
+      "Describe each meaningful image; use alt=\"\" ",
+      "for pure decoration."
+    ],
+    "title.image-no-size": "Images with no width and height",
+    "fix.image-no-size": [
+      "Set width and height so the page does not ",
+      "jump as images load."
+    ],
+    "title.image-heavy": "Images over 300 KB",
+    "fix.image-heavy": [
+      "Resize and compress; serve WebP or AVIF."
+    ],
+    "title.image-broken": "Images that do not load",
+    "fix.image-broken": "Fix or remove each image address.",
+    "title.no-contact-route": "No way to get in touch on home",
+    "fix.no-contact-route": [
+      "Put a phone number, WhatsApp link, email or ",
+      "form on the home page."
+    ],
+    "title.lcp-slow": [
+      "Slow Largest Contentful Paint on a phone"
+    ],
+    "fix.lcp-slow": [
+      "Find what is largest above the fold and make ",
+      "it load first."
+    ],
+    "title.cls-high": "Layout shifts while loading",
+    "fix.cls-high": [
+      "Reserve space for images, fonts and banners ",
+      "before they load."
+    ],
+    "title.inp-slow": "Slow response to taps and clicks",
+    "fix.inp-slow": [
+      "Break up long scripts; defer what is not ",
+      "needed at first paint."
+    ],
+    "title.page-heavy": "Heavy pages",
+    "fix.page-heavy": [
+      "Cut what is loaded: images, scripts, fonts ",
+      "and video."
+    ],
+    "title.fps-low": "Choppy scrolling",
+    "fix.fps-low": [
+      "Look for heavy effects and large paints ",
+      "(software rendering here)."
+    ],
+    "title.console-errors": "Script errors in the console",
+    "fix.console-errors": "Fix the errors named.",
+    "title.phone-overflow": "The phone page scrolls sideways",
+    "fix.phone-overflow": [
+      "Find the element wider than the screen and ",
+      "constrain it."
+    ],
+    "title.browser-failed": "A page could not be measured",
+    "fix.browser-failed": [
+      "Check the page loads for a visitor with ",
+      "scripts on."
+    ],
+    "title.arabic-missing": "No Arabic pages found",
+    "fix.arabic-missing": [
+      "Plan Arabic pages for the main journeys; have ",
+      "a person write them."
+    ],
+    "title.arabic-unlinked": [
+      "Arabic pages exist but are not linked"
+    ],
+    "fix.arabic-unlinked": [
+      "Add a visible language switch on every page ",
+      "to its twin."
+    ],
+    "title.arabic-lang": "Arabic pages not marked lang=ar",
+    "fix.arabic-lang": [
+      "Set lang=\"ar\" on the html element of Arabic ",
+      "pages."
+    ],
+    "title.arabic-dir": [
+      "Arabic pages not set to right to left"
+    ],
+    "fix.arabic-dir": [
+      "Set dir=\"rtl\" on the html element of Arabic ",
+      "pages."
+    ],
+    "title.arabic-mirror": [
+      "Arabic layout does not look mirrored"
+    ],
+    "fix.arabic-mirror": [
+      "Check the layout in right-to-left; fix ",
+      "elements that stay left."
+    ],
+    "title.arabic-digits": [
+      "Arabic pages mix two kinds of digits"
+    ],
+    "fix.arabic-digits": [
+      "Choose one digit style for the Arabic pages ",
+      "and apply it throughout."
+    ],
+    "title.arabic-unread": [
+      "The Arabic has not been read by a machine ",
+      "reader"
+    ],
+    "fix.arabic-unread": [
+      "Run the Arabic check and the reader panel ",
+      "over these pages."
+    ],
+    "title.ai-robots-unreachable": [
+      "robots.txt cannot be read, so smart-search crawlers ",
+      "stay out"
+    ],
+    "fix.ai-robots-unreachable": [
+      "Make /robots.txt answer 200 or 404 so answer ",
+      "engines may read the site."
+    ],
+    "title.ai-crawler-blocked": "A smart-search crawler is blocked",
+    "fix.ai-crawler-blocked": [
+      "Let the crawlers that fetch pages for answers ",
+      "read the public pages."
+    ],
+    "title.ai-crawler-partly": [
+      "A smart-search crawler is blocked on some pages"
+    ],
+    "fix.ai-crawler-partly": [
+      "Open the pages that should be quoted to the ",
+      "crawlers that fetch for answers."
+    ],
+    "title.ai-h1": "Pages without exactly one h1",
+    "fix.ai-h1": [
+      "Give each page one h1 that says what the page ",
+      "is about."
+    ],
+    "title.ai-thin-html": [
+      "Pages with very little text in the served ",
+      "HTML"
+    ],
+    "fix.ai-thin-html": [
+      "Put the main text in the HTML itself, not ",
+      "only in scripts."
+    ],
+    "title.ai-answer-first": [
+      "The first paragraph is too long to quote"
+    ],
+    "fix.ai-answer-first": [
+      "Open with a short direct answer of under 70 ",
+      "words."
+    ],
+    "title.ai-no-list": "No list or table on the page",
+    "fix.ai-no-list": [
+      "Set facts in a list or a table so they are ",
+      "easy to lift."
+    ],
+    "title.ai-lang": "No language set on the page",
+    "fix.ai-lang": [
+      "Set lang on the html element (en or ar)."
+    ],
+    "title.ai-dir": [
+      "An Arabic page without right to left"
+    ],
+    "fix.ai-dir": [
+      "Set dir=rtl on the html element of Arabic ",
+      "pages."
+    ],
+    "title.ai-no-jsonld": [
+      "The business is not stated in structured data"
+    ],
+    "fix.ai-no-jsonld": [
+      "Add JSON-LD that names the business, its ",
+      "address and its services."
+    ],
+    "title.ai-canonical": "No canonical link on the page",
+    "fix.ai-canonical": "Add a canonical link to each page.",
+    "title.ai-no-date": "No date on the page",
+    "fix.ai-no-date": [
+      "Show and mark up the date a page was last ",
+      "changed."
+    ],
+    "sec.technical": "Technical health",
+    "sec.onpage": "On-page search",
+    "sec.local": [
+      "Local search in the UAE (English and Arabic)"
+    ],
+    "sec.geo": "Visibility in smart answer engines",
+    "level.high": "High",
+    "level.medium": "Medium",
+    "level.low": "Low",
+    "owner.seo-specialist": "Search specialist",
+    "owner.web-developer": "Web developer",
+    "owner.cro-specialist": "Conversion specialist",
+    "owner.arabic-editor": "Arabic editor",
+    "set.title": [
+      "Your search and smart-answer visibility change set"
+    ],
+    "set.lead": [
+      "Each change below is written for your site, ",
+      "ranked by impact, with where it was seen."
+    ],
+    "guide.title": "How to apply the changes",
+    "guide.intro": [
+      "We guide you; we do not host your site or ",
+      "sell domains. Give each change to whoever ",
+      "manages your site, in this order."
+    ],
+    "guide.step": [
+      "Apply the change, then open the page to check ",
+      "it."
+    ],
+    "guide.verify": [
+      "When you are done, tell us in the chat and we ",
+      "read the site again."
+    ],
+    "report.title": [
+      "Search and smart-answer visibility report"
+    ],
+    "pack.readme": [
+      "Everything in this pack, and how to use it."
+    ],
+    "msg.brief": [
+      "Tell us about your site and what you want ",
+      "from search."
+    ],
+    "msg.readback": [
+      "Read our summary of your brief and confirm ",
+      "it."
+    ],
+    "msg.payment": [
+      "Pay to start the audit of your site."
+    ],
+    "msg.working": [
+      "We are reading your site and writing your ",
+      "changes."
+    ],
+    "msg.done": [
+      "Your changes and guide are ready in your ",
+      "pack."
+    ],
+    "msg.preview": [
+      "Your change set is ready to read. Sign in to see it, then ",
+      "approve it or send your comments. You have two revision rounds. ",
+      "If we hear nothing in {hours} hours, we approve it."
+    ],
+    "msg.reminder": [
+      "A reminder: your change set is waiting for you. Sign in to ",
+      "approve it or send your comments. After {hours} hours of ",
+      "silence we approve it."
+    ],
+    "msg.silence": [
+      "We heard nothing in {hours} hours, so your change set is ",
+      "approved and your pack is being prepared."
+    ],
+    "msg.revising": [
+      "We are changing your change set as you asked. You will see it ",
+      "again to approve."
+    ],
+    "msg.revision-used": [
+      "Your two revision rounds are used. We would be glad to make you a ",
+      "new change set instead."
+    ],
+    "msg.delivery": [
+      "Your pack is ready: the change set, the guide and the set-up ",
+      "steps for your domain and host, in English and Arabic."
+    ],
+    "form.title": "Set up your search work",
+    "form.lead": [
+      "Tell us your site, your sector, where you serve and what you ",
+      "want. We check your site and write the fixes for your ",
+      "approval."
+    ],
+    "form.site": "Your site address",
+    "form.sector": "Your sector",
+    "form.areas": "Where you serve (up to five)",
+    "form.goals": "What you want (up to three)",
+    "form.send": "Save",
+    "form.done": "Saved",
+    "form.doneBody": [
+      "We have your choices. The site check starts once payment is ",
+      "received."
+    ],
+    "form.price": "Your price",
+    "form.month": "a month, paid in advance",
+    "form.pay": "Pay now",
+    "form.payWait": "You can pay once your brief is confirmed.",
+    "form.none": "There is no search order to set up yet.",
+    "form.err.bad-site": "Give the address of your public site.",
+    "form.err.bad-sector": "Choose your sector.",
+    "form.err.no-area": "Choose at least one area.",
+    "form.err.bad-area": "Choose up to five of the areas offered.",
+    "form.err.no-goal": "Choose at least one goal.",
+    "form.err.bad-goal": "Choose up to three of the goals offered.",
+    "form.err.already-filed": "This order is already set up.",
+    "form.err.too-many": "Too many tries. Please wait a little.",
+    "form.err.other": "This could not be saved. Please try again.",
+    "form.sector.food": "Food and drink",
+    "form.sector.retail": "Retail and online shops",
+    "form.sector.health": "Health and clinics",
+    "form.sector.beauty": "Beauty and wellness",
+    "form.sector.property": "Property",
+    "form.sector.education": "Education",
+    "form.sector.hospitality": "Hotels and tourism",
+    "form.sector.automotive": "Cars and workshops",
+    "form.sector.professional": "Professional services",
+    "form.sector.trades": "Home and trade services",
+    "form.sector.technology": "Technology",
+    "form.sector.other": "Something else",
+    "form.area.dubai": "Dubai",
+    "form.area.abu-dhabi": "Abu Dhabi",
+    "form.area.sharjah": "Sharjah",
+    "form.area.ajman": "Ajman",
+    "form.area.umm-al-quwain": "Umm Al Quwain",
+    "form.area.ras-al-khaimah": "Ras Al Khaimah",
+    "form.area.fujairah": "Fujairah",
+    "form.area.al-ain": "Al Ain",
+    "form.area.dubai-marina": "Dubai Marina",
+    "form.area.downtown-dubai": "Downtown Dubai",
+    "form.area.business-bay": "Business Bay",
+    "form.area.jumeirah": "Jumeirah",
+    "form.area.yas-island": "Yas Island",
+    "form.goal.calls": "More phone calls",
+    "form.goal.enquiries": "More enquiries",
+    "form.goal.bookings": "More bookings",
+    "form.goal.orders": "More online orders",
+    "form.goal.footfall": "More visitors to my shop",
+    "form.goal.ai-answers": "Be named in smart assistant answers",
+    "pages.title": "Pages to write",
+    "pages.lead": [
+      "New pages your site needs for the sector, areas and goals you ",
+      "gave us."
+    ],
+    "pages.area.title": "{sector} in {area}",
+    "pages.area.fix": [
+      "Write one page for customers in {area}. Say what you offer, ",
+      "the districts you reach, your address or service area and your ",
+      "opening hours, in English and Arabic."
+    ],
+    "pages.goal.calls.title": "A page that gets the phone ringing",
+    "pages.goal.calls.fix": [
+      "Put your phone number, a call button and your opening hours at ",
+      "the top, with the three questions callers ask first."
+    ],
+    "pages.goal.enquiries.title": "A page that brings enquiries",
+    "pages.goal.enquiries.fix": [
+      "Add a short enquiry form that says when you reply, and answer ",
+      "the questions people ask before they write."
+    ],
+    "pages.goal.bookings.title": "A page that takes bookings",
+    "pages.goal.bookings.fix": [
+      "Show your services, their prices and the free times, with one ",
+      "clear button to book."
+    ],
+    "pages.goal.orders.title": "A page that takes orders",
+    "pages.goal.orders.fix": [
+      "Show what can be ordered, its price, your delivery areas and ",
+      "times, with one clear button to order."
+    ],
+    "pages.goal.footfall.title": "A page that brings people to your shop",
+    "pages.goal.footfall.fix": [
+      "Show your address, a map, your opening hours, where to park ",
+      "and the nearest landmark."
+    ],
+    "pages.goal.ai-answers.title": "A questions and answers page",
+    "pages.goal.ai-answers.fix": [
+      "Answer the ten questions customers ask most. Start each answer ",
+      "with a plain sentence that a smart assistant can quote, and name ",
+      "your business in it."
+    ],
+    "report.gsc.read": [
+      "Google Search Console, {from} to {to}: {clicks} clicks, ",
+      "{impressions} impressions, average position {position}."
+    ],
+    "report.gsc.empty": [
+      "Google Search Console, {from} to {to}: your site has not shown ",
+      "in any search yet."
+    ],
+    "report.gsc.none": [
+      "Google Search Console is not connected, so there are no ",
+      "clicks, impressions or positions to show. Connect it in your ",
+      "account and next month's report will include them."
+    ],
+    "report.gsc.failed": [
+      "Google Search Console is connected but could not be read this ",
+      "month, so no figures are shown. We will try again next month."
+    ],
+    "report.ai.line": [
+      "We put {asked} of your agreed questions to a smart assistant; it ",
+      "named your business in {named}."
+    ],
+    "report.ai.none": "No smart assistant check was made this month.",
+    "report.ai.failed": [
+      "The smart assistant check could not be made this month, so no result ",
+      "is shown."
+    ]
+  },
+  "logo": {
+    "msg.concept": [
+      "Logo concept {n} is ready to look at. Open it to pick ",
+      "it, or tell us what you would change."
+    ],
+    "msg.card": [
+      "Business card draft {n} is ready to look at. Open it to ",
+      "approve it or tell us what to change."
+    ],
+    "msg.reminder": [
+      "Your logo kit is waiting for you. Open it to approve it ",
+      "or tell us what to change. If we hear nothing, we will treat it ",
+      "as approved at the {hours}-hour mark."
+    ],
+    "msg.reminder-regulated": [
+      "Your logo kit is waiting for you. Open it to approve it ",
+      "or tell us what to change. We will not treat silence as ",
+      "approval: your kit waits for your answer."
+    ],
+    "msg.silence": [
+      "We heard nothing for {hours} hours, so we have treated your ",
+      "logo kit as approved and will deliver it now."
+    ],
+    "msg.revising": [
+      "We are making the change you asked for. You will get the ",
+      "new version to look at."
+    ],
+    "msg.revision-used": [
+      "Your two revision rounds for this piece are used. Another change ",
+      "would be a new piece: tell us if you want one."
+    ],
+    "msg.pick-locked": [
+      "You can change your pick for {minutes} minutes. After ",
+      "that it is locked and we start on your kit."
+    ],
+    "msg.delivery": [
+      "Your logo kit is ready to download. It holds your logo, ",
+      "business cards, email signature, stamp artwork and guides for ",
+      "your domain registrar and host."
+    ],
+    "msg.working": [
+      "We are now working on {what}. Expect it by {by}."
+    ],
+    "msg.needs-you": [
+      "Your turn: please {step}. We carry on within a day of ",
+      "your reply, and expect to finish by {by}."
+    ],
+    "msg.finished": [
+      "Your logo kit is complete. Thank you for working with us."
+    ],
+    "ask.default": [
+      "take the next step"
+    ],
+    "ask.intake": [
+      "tell us about your business in the short chat"
+    ],
+    "ask.brief-confirm": [
+      "read your brief and confirm it"
+    ],
+    "ask.payment": [
+      "pay in full, so the design work can start"
+    ],
+    "ask.pick": [
+      "choose the logo concept you like best"
+    ],
+    "ask.review": [
+      "approve your logo kit, or tell us what to change"
+    ],
+    "auto.default": [
+      "your logo kit"
+    ],
+    "auto.routes": [
+      "your logo concepts"
+    ],
+    "auto.routes-more": [
+      "five more logo concepts"
+    ],
+    "auto.adjust": [
+      "the change to the concept you chose"
+    ],
+    "auto.revise": [
+      "the change you asked for"
+    ],
+    "auto.fix": [
+      "the correction to your details"
+    ],
+    "auto.kit": [
+      "your logo, business cards, signature and stamp"
+    ],
+    "auto.kit-gates": [
+      "the checks on your kit"
+    ],
+    "auto.approval": [
+      "the final check of your kit"
+    ],
+    "auto.delivery": [
+      "the zip with your guides"
+    ]
+  },
+  "ads": {
+    "figures.first": [
+      "Your ads have spent AED {spent} of the AED {total} you approved ",
+      "({pct}%), over {days} days. They pause by themselves at that ",
+      "amount; nothing goes beyond it. These are the figures the ",
+      "platforms report."
+    ],
+    "figures.week": [
+      "Your weekly ads figures: AED {week} spent in the last {span} ",
+      "days, AED {spent} of the AED {total} you approved in all ({pct}%). ",
+      "They pause by themselves at that amount; nothing goes beyond it. ",
+      "These are the figures the platforms report."
+    ]
+  },
+  "micro": {
+    "style": "Style",
+    "maximumLength": "Maximum length",
+    "showCounter": "Show counter",
+    "layout": "Layout",
+    "speedMs": "Speed (ms)",
+    "placement": "Placement",
+    "delayMs": "Delay (ms)",
+    "pagesBesideCurrent": "Pages beside current",
+    "showFirstAndLast": "Show first and last",
+    "separator": "Separator",
+    "itemsBeforeCollapsing": "Items before collapsing",
+    "allowSeveralOpen": "Allow several open",
+    "firstItemOpen": "First item open",
+    "width": "Width",
+    "closeOnBackdropClick": "Close on backdrop click",
+    "size": "Size",
+    "showOnOff": "Show On / Off",
+    "cornerRadius": "Corner radius",
+    "mixedState": "Mixed state",
+    "minimum": "Minimum",
+    "maximum": "Maximum",
+    "step": "Step",
+    "handleSize": "Handle size",
+    "showValue": "Show value",
+    "switch": "Switch",
+    "checkbox": "Checkbox",
+    "range": "Range",
+    "stepper": "Stepper",
+    "tooltip": "Tooltip",
+    "input": "Input",
+    "selector": "Selector",
+    "pagination": "Pagination",
+    "breadcrumb": "Breadcrumb",
+    "accordion": "Accordion",
+    "modal": "Modal"
+  },
+  "motion": {
+    "dotsLoader": "Dots loader",
+    "barLoader": "Bar loader",
+    "ringLoader": "Ring loader",
+    "thinkingState": "Thinking state",
+    "assistantPill": "Assistant pill",
+    "orb": "Orb",
+    "glowCard": "Glow card",
+    "animatedChartBars": "Animated chart bars",
+    "loading": "Loading",
+    "thinking": "Thinking",
+    "askTheAssistant": "Ask the assistant",
+    "weeklyReport": "Weekly report",
+    "campaignsLive": "3 campaigns live",
+    "enquiries": "Enquiries",
+    "day.sat": "Sat",
+    "day.sun": "Sun",
+    "day.mon": "Mon",
+    "day.tue": "Tue",
+    "day.wed": "Wed"
+  },
+  "micro-words": {
+    "on": "On",
+    "off": "Off",
+    "close": "Close",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page",
+    "increase": "Increase",
+    "decrease": "Decrease",
+    "pagination": "Pagination",
+    "breadcrumb": "Breadcrumb",
+    "showPath": "Show full path",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "site-words": {
+    "ar-button": "View in your space",
+    "ar-hint": "Drag to turn the model",
+    "ar-loading": "Loading the 3D view",
+    "ar-failed": "The 3D view could not load",
+    "sound-on": "Sound on",
+    "sound-off": "Sound off",
+    "play-film": "Play film",
+    "loader-busy": "Loading",
+    "loader-skip": "Skip",
+    "loader-done": "Loaded",
+    "percent-arabic": "%"
+  },
+  "combo": {
+    "concept": [
+      "Your logo and your website share one idea. Choose the ",
+      "concept you like: it is used for both."
+    ],
+    "fixed": [
+      "Your concept is set: {headline}. Your logo and your website ",
+      "both follow it."
+    ],
+    "roundsUsedLogo": [
+      "The changes for your logo are used. Your website keeps its ",
+      "own changes."
+    ],
+    "roundsUsedSite": [
+      "The changes for your website are used. Your logo keeps its ",
+      "own changes."
+    ]
+  },
+  "platforms": {
+    "meta": "Facebook and Instagram",
+    "tiktok": "TikTok",
+    "google": "Google",
+    "snapchat": "Snapchat",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "pinterest": "Pinterest",
+    "ads": "your {name} ads",
+    "adsAll": "your ads and pages"
+  },
+  "site-empty": {
+    "blogNone": "There are no posts yet. New posts will appear here.",
+    "cartNone": "Your cart is empty."
+  },
+  "handover": {
+    "originNeeded": [
+      "Your website is built and ready. Before we hand it over we ",
+      "need the web address (domain name) it will use, for example ",
+      "yourname.ae: it is written into the files that search ",
+      "engines read. Please add it on your order page and we will ",
+      "hand the site over straight after."
+    ],
+    "originInvalid": [
+      "The address \"{domain}\" does not look like a domain name ",
+      "(for example yourname.ae). Please correct it on your order ",
+      "page and we will hand the site over straight after."
+    ]
+  },
+  "finish-controls": {
+    "exposure": "Brightness",
+    "contrast": "Contrast",
+    "saturation": "Colour strength",
+    "warmth": "Warmth"
+  },
+  "site-forms": {
+    "name": "Full name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "message": "Your message",
+    "send": "Send",
+    "trap": "Leave this empty",
+    "consent": [
+      "I agree that {business} may use my name, email address and phone ",
+      "number to reply to this enquiry and follow it up. I can ask them ",
+      "to stop at any time."
+    ],
+    "received": "Thank you. We have your message.",
+    "noConsent": "Please tick the box to agree before sending.",
+    "invalid": [
+      "Some details are missing or not valid. Please check them and ",
+      "send again."
+    ],
+    "spam": "We could not accept this message.",
+    "held": [
+      "We could not pass your message on just now. Please send it again ",
+      "in a few minutes."
+    ],
+    "wrongForm": "This form is not available."
+  },
+  "site-booking": {
+    "sun": "Sunday",
+    "mon": "Monday",
+    "tue": "Tuesday",
+    "wed": "Wednesday",
+    "thu": "Thursday",
+    "fri": "Friday",
+    "sat": "Saturday",
+    "jan": "January",
+    "feb": "February",
+    "mar": "March",
+    "apr": "April",
+    "may": "May",
+    "jun": "June",
+    "jul": "July",
+    "aug": "August",
+    "sep": "September",
+    "oct": "October",
+    "nov": "November",
+    "dec": "December",
+    "when": "{day}, {span} UAE time (UTC+4)",
+    "hello": "Hello {name},",
+    "confirmedSubject": "Your booking is confirmed",
+    "confirmedLead": "Your booking is confirmed for",
+    "confirmedLinks": "Need a different time?",
+    "changedSubject": "Your booking has moved",
+    "changedLead": "Your booking has moved to",
+    "changedLinks": "Need another change?",
+    "cancelledSubject": "Your booking is cancelled",
+    "cancelledLead": "Your booking is cancelled. It was set for",
+    "heldSubject": "We have your request",
+    "heldLead": "We hold this time for you, and will confirm it shortly:",
+    "heldLinks": "You can already change or cancel it:",
+    "change": "Change",
+    "cancel": "Cancel"
+  },
+  "site-blog": {
+    "blog": "Blog"
+  },
+  "site-shop": {
+    "add": "Add to cart",
+    "total": "Total",
+    "name": "Full name",
+    "phone": "UAE mobile",
+    "emirate": "Emirate",
+    "address": "Delivery address",
+    "pay": "Pay on the secure page",
+    "refund": "Refund policy",
+    "delivery": "Delivery",
+    "cart": "Your cart",
+    "aed": "AED",
+    "abu-dhabi": "Abu Dhabi",
+    "dubai": "Dubai",
+    "sharjah": "Sharjah",
+    "ajman": "Ajman",
+    "umm-al-quwain": "Umm Al Quwain",
+    "ras-al-khaimah": "Ras Al Khaimah",
+    "fujairah": "Fujairah"
+  },
+  "fx-globe": {
+    "label": "Map of the UAE with pins and arcs between its emirates"
+  },
+  "fx-tactile": {
+    "digits": "0123456789",
+    "holdHint": "Hold Enter or press and hold for {s} seconds",
+    "holdDone": "Confirmed",
+    "holdCancel": "Cancelled, hold for longer",
+    "slideHint": "Use the arrow keys to slide to the end",
+    "slideDone": "Confirmed",
+    "switchOn": "On",
+    "switchOff": "Off",
+    "scrubHint": "Drag, use the arrow keys, or type a number"
+  },
+  "fx-webcam": {
+    "on": "Turn on camera",
+    "off": "Turn off camera",
+    "again": "Take another",
+    "note": "Your picture stays on this device. Nothing is recorded or sent.",
+    "label": "Your camera picture drawn as a grid of squares",
+    "stillLabel": "A sample picture drawn as a grid of squares",
+    "idle": "Showing a sample picture. The camera is off.",
+    "asking": "Waiting for your answer in the browser...",
+    "live": "The camera is on.",
+    "snapshot": "One picture taken. The camera is off.",
+    "denied": "The camera was not allowed. Showing a sample picture.",
+    "unavailable": "No camera is available. Showing a sample picture."
+  },
+  "consent": {
+    "title": "Your choice about cookies",
+    "description": [
+      "We use cookies the site needs to work. With ",
+      "your agreement we also measure visits and ",
+      "show relevant adverts. Nothing else runs ",
+      "until you choose."
+    ],
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "manage": "Manage choices",
+    "prefsTitle": "Cookie choices",
+    "save": "Save my choices",
+    "close": "Close",
+    "accept": "Accept all",
+    "necessary.title": "Needed for the site",
+    "necessary.description": [
+      "Keeps the site working and remembers this ",
+      "choice. Always on."
+    ],
+    "analytics.title": "Measuring visits",
+    "analytics.description": [
+      "Counts visits and pages so we can improve ",
+      "the site."
+    ],
+    "marketing.title": "Adverts",
+    "marketing.description": [
+      "Lets us measure our adverts and show you ",
+      "relevant ones, including by sending sign-up ",
+      "and purchase events to advertising ",
+      "platforms."
+    ],
+    "preferences.title": "Your settings",
+    "preferences.description": "Remembers choices such as language."
+  },
+  "editor-words": {
+    "title": "Live editor",
+    "preset": "Effect",
+    "language": "Language",
+    "section": "Edit as a page section",
+    "panel": "Settings",
+    "preview": "Live preview",
+    "exported": "Goes into the export",
+    "previewOnly": "Preview only",
+    "copy": "Copy export",
+    "copied": "Copied",
+    "export": "Export",
+    "code": "Exported code",
+    "reset": "Reset",
+    "on": "On",
+    "off": "Off",
+    "colour": "Colour",
+    "scrollRate": "Scroll rate",
+    "maxDpr": "Sharpness",
+    "budget": "Slow-device guard",
+    "atlas": "Card pictures",
+    "titleText": "Headline",
+    "lead": "Lead line",
+    "layout": "Layout",
+    "dark": "Dark page",
+    "paused": "Pause preview",
+    "time": "Time (seconds)",
+    "pointerX": "Pointer, across",
+    "pointerY": "Pointer, up",
+    "band": "Band",
+    "side": "Side",
+    "full": "Full",
+    "size": "Size",
+    "noWebgl": "This browser cannot draw the preview.",
+    "langArabic": "Arabic"
+  },
+  "ui-count": {
+    "oneResult": "1 result",
+    "twoResults": "2 results",
+    "fewResults": "{n} results",
+    "manyResults": "{n} results"
+  },
+  "ui-words": {
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "play": "Play",
+    "pause": "Pause",
+    "skip": "Skip to content",
+    "mostChosen": "Most chosen",
+    "required": "required",
+    "sent": "Thank you. We received it.",
+    "dismiss": "Dismiss",
+    "breadcrumb": "Breadcrumb",
+    "pages": "Pages",
+    "page": "Page",
+    "slide": "Slide",
+    "of": "of",
+    "zoom": "View larger",
+    "compare": "Compare before and after",
+    "accept": "Accept",
+    "decline": "Decline",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "ends": "Offer ends in",
+    "language": "Language",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "stepOf": "Step",
+    "total": "Total",
+    "before": "Before",
+    "after": "After",
+    "oneDay": "for 1 day",
+    "twoDays": "for 2 days",
+    "fewDays": "for {n} days",
+    "manyDays": "for {n} days"
+  },
+  "element-words": {
+    "switchLabel": "Show the index as",
+    "listLabel": "Index",
+    "view.vertical": "List",
+    "view.horizontal": "Row",
+    "view.grid": "Grid"
+  },
+  "notices": {
+    "conceptsReadyTitle": "Your concepts are ready",
+    "conceptsReadyBody": "Have a look and pick the one you like.",
+    "questionWaitingTitle": "We need one answer from you",
+    "questionWaitingBody": "A question is waiting so your work can go on.",
+    "briefToApproveTitle": "Your brief is ready to approve",
+    "briefToApproveBody": "Read it and confirm, and we will begin.",
+    "roundDoneTitle": "Your round of changes is done",
+    "roundDoneBody": "See what changed and tell us if it is right.",
+    "siteLiveTitle": "Your website is live",
+    "siteLiveBody": "It is now public. Take a look.",
+    "reminderTitle": "A small reminder",
+    "reminderBody": "Something is still waiting for you.",
+    "issueAskedTitle": "Tell us what is not right",
+    "issueAskedBody": "We would like to hear exactly what the issue is.",
+    "newMessageTitle": "You have a new message",
+    "newMessageBody": "Your team has written to you.",
+    "uiAsk": "Tell me when something needs me",
+    "uiOn": "Notifications are on",
+    "uiOff": "Turn on notifications",
+    "uiWait": "Turning on...",
+    "uiDenied": [
+      "Notifications are blocked in this browser. Allow them in ",
+      "the site settings."
+    ],
+    "uiUnsupported": "This browser cannot show notifications.",
+    "uiBell": "Notifications",
+    "uiNone": "Nothing new.",
+    "uiRead": "Mark all read",
+    "uiUnread": "{n} unread"
+  },
+  "search-fix": {
+    "offer": [
+      "We can make {count} small changes to your WordPress ",
+      "site for you: page titles and descriptions. Sign in to ",
+      "see each one as it is now and as it will be, then say ",
+      "yes or no. Nothing is changed until you say yes."
+    ],
+    "applied": [
+      "Your changes are made on your site. You can put them ",
+      "back from the same page whenever you like."
+    ],
+    "rolledBack": [
+      "One change did not go through, so we put back what we ",
+      "had changed. Your site is as it was. The changes stay ",
+      "in your pack for your developer."
+    ],
+    "check": [
+      "A change did not go through and we could not put ",
+      "everything back. Please check your site; the page lists ",
+      "what was written."
+    ],
+    "declined": [
+      "You said no, so nothing on your site was changed. The ",
+      "changes stay in your pack for your developer."
+    ],
+    "undone": "The changes are put back. Your site is as it was before.",
+    "title": "Changes we can make on your site",
+    "intro": [
+      "Each change is shown as it is now and as it will be. We ",
+      "write nothing to your site before you say yes."
+    ],
+    "now": "Now",
+    "will": "Will be",
+    "yes": "Yes, make these changes",
+    "no": "No, leave my site as it is",
+    "undo": "Put the changes back",
+    "left": "{count} more items stay in your pack for your developer.",
+    "state.offered": "Waiting for your answer",
+    "state.yes": "Making your changes",
+    "state.applied": "Made on your site",
+    "state.declined": "Not made",
+    "state.rolledBack": "Put back",
+    "state.check": "Please check your site",
+    "state.rollbackAsked": "Putting the changes back"
+  },
+  "search-weekly": {
+    "title": [
+      "Your search update: week {n} of {weeks}, {from} to {to}"
+    ],
+    "gsc.read": [
+      "Google Search Console, {from} to {to}: {clicks} clicks, ",
+      "{impressions} impressions, average position {position}."
+    ],
+    "gsc.readNoPosition": [
+      "Google Search Console, {from} to {to}: {clicks} clicks, ",
+      "{impressions} impressions. No average position was reported."
+    ],
+    "gsc.empty": [
+      "Google Search Console, {from} to {to}: your site has not ",
+      "shown in any search this week."
+    ],
+    "gsc.none": [
+      "No search figures were recorded this week, because Google ",
+      "Search Console is not connected. Connect it in your account and ",
+      "next week's update will include them."
+    ],
+    "gsc.failed": [
+      "Google Search Console is connected but could not be read ",
+      "this week, so no figures are shown. We will try again next week."
+    ],
+    "before.read": [
+      "The week before, Google Search Console, {from} to {to}: ",
+      "{clicks} clicks, {impressions} impressions, average position ",
+      "{position}."
+    ],
+    "before.readNoPosition": [
+      "The week before, Google Search Console, {from} to {to}: ",
+      "{clicks} clicks, {impressions} impressions."
+    ],
+    "source": [
+      "Every figure here is what Google Search Console reported. ",
+      "Nothing is estimated."
+    ]
+  },
+ "site-story": {
+  "claim": "A claim",
+  "client": "A client",
+  "company": "A company",
+  "about": "About you",
+  "papers": "Documents",
+  "quotes": "Quotes",
+  "pay": "Payment",
+  "policy": "Policy"
+ },
+ "commerce": {
+  "confirmAsk": "Confirm your request",
+  "confirmYes": "Confirm",
+  "confirmedThanks": "Thank you. It is confirmed.",
+  "confirmNote": [
+   "Held for 24 hours. Confirm with the link in your ",
+   "mail, or wait for our call."
+  ],
+  "byShop": "The shop cancelled this order. Nothing was taken.",
+  "vatIncluded": "Prices include VAT.",
+  "vatNone": "No VAT is charged.",
+  "passed": "That booking has passed.",
+  "email": "Email (optional)",
+  "bookTitle": "Book a time",
+  "free": "Free times",
+  "noTimes": "No free times just now.",
+  "nameLabel": "Full name",
+  "contact": "Mobile or email",
+  "take": "Book this time",
+  "move": "Move to this time",
+  "cancelAsk": "Cancel this booking?",
+  "cancelYes": "Cancel the booking",
+  "payArrival": "You pay on arrival. No payment is taken on this page.",
+  "payDelivery": "You pay on delivery. No payment is taken on this page.",
+  "shopTitle": "Our shop",
+  "quantity": "Quantity",
+  "soldOut": "Sold out",
+  "order": "Place the order",
+  "placed": "Your order is placed. Order number: {id}",
+  "orderTotal": "Total to pay: {total}",
+  "payNow": "Pay on the secure page",
+  "paid": "Your payment is received.",
+  "unpaid": "This order is not paid yet.",
+  "late": "This order had expired. Your payment is being returned.",
+  "lapsed": "This order had expired. Nothing was taken.",
+  "taken": "That time was just taken. Choose another.",
+  "noStock": "An item is no longer available.",
+  "badForm": "Please check the details and send them again.",
+  "tooMany": "Too many tries. Please wait and try again.",
+  "closedPage": "This page is not open yet.",
+  "back": "Back"
+ },
+ "commerce-owner": {
+  "callThem": "Not confirmed. Call them to confirm.",
+  "confirm": "Confirm",
+  "noOrigin": [
+   "Your public pages are closed until we set the app ",
+   "address."
+  ],
+  "vatLabel": "Your prices",
+  "vatIncludedChoice": "Include VAT",
+  "vatNoneChoice": "I charge no VAT",
+  "bookings": "Bookings",
+  "noBookings": "No bookings yet.",
+  "orders": "Orders",
+  "noOrders": "No orders yet.",
+  "settings": "Booking page and shop",
+  "links": "Your public pages",
+  "confirmed": "Confirmed",
+  "held": "Waiting",
+  "cancelled": "Cancelled",
+  "awaiting-payment": "Not paid yet",
+  "onDelivery": "Pay on delivery",
+  "paidState": "Paid",
+  "fulfilled": "Delivered",
+  "refunded": "Refunded",
+  "refund-requested": "Refund due",
+  "markDelivered": "Mark as delivered",
+  "cancelOrder": "Cancel the order",
+  "serviceEn": "What is booked, in English",
+  "serviceAr": "What is booked, in Arabic",
+  "minutes": "Minutes for one booking",
+  "days": "Opening hours",
+  "from": "From",
+  "to": "To",
+  "closed": "Closed dates",
+  "seller": "Shop name",
+  "products": "Products",
+  "productEn": "Name in English",
+  "productAr": "Name in Arabic",
+  "price": "Price in AED",
+  "stock": "All you hold",
+  "stockNote": [
+   "Stock is every unit you hold, counting those in orders not ",
+   "yet marked delivered. Type the new figure after you count or",
+   " restock."
+  ],
+  "fees": "Delivery fee in AED",
+  "refundEn": "Refund rule in English",
+  "refundAr": "Refund rule in Arabic",
+  "refundDays": "Days to ask for a refund",
+  "save": "Save",
+  "saved": "Saved.",
+  "notSaved": "Not saved. Please check: {field}",
+  "actionFailed": "That could not be done."
+ },
+  "host-access": {
+    "title": "Access to your hosting",
+    "lead": [
+      "We put your website live on your own hosting. Choose where ",
+      "it is hosted and give us one key."
+    ],
+    "choose": "Where is your website hosted?",
+    "notOffered": [
+      "We cannot yet put a site live over SFTP or FTP, or into ",
+      "WordPress. For those, use the zip and its guide."
+    ],
+    "cpanel1": [
+      "Sign in to cPanel and open Security, then Manage API ",
+      "Tokens."
+    ],
+    "cpanel2": "Create a token with an end date and copy it.",
+    "cpanel3": [
+      "Write your server name, your cPanel user name and the ",
+      "folder your site is served from."
+    ],
+    "netlify1": [
+      "In Netlify open User settings, Applications, then Personal ",
+      "access tokens."
+    ],
+    "netlify2": "Create a token with an end date and copy it.",
+    "netlify3": "Copy the Site ID from your site's Site configuration page.",
+    "vercel1": "In Vercel open Account Settings, then Tokens.",
+    "vercel2": [
+      "Create a token for your one team, with an end date, and ",
+      "copy it."
+    ],
+    "vercel3": "Copy your Team ID and the name of the project.",
+    "host": "Server name",
+    "cpanelUser": "cPanel user name",
+    "docroot": "Folder, such as /public_html",
+    "siteId": "Site ID",
+    "teamId": "Team ID",
+    "projectName": "Project name",
+    "token": "Access key",
+    "tick": "I own this account or I am authorised to give this access.",
+    "safe": [
+      "We keep the key encrypted and never show it. We check that ",
+      "it opens your site before we accept it."
+    ],
+    "send": "Check and save access",
+    "held": "Access is held for your {host} hosting.",
+    "replace": "Replace the access",
+    "remove": "Remove access",
+    "removeWarn": [
+      "Your website stays online, but we cannot update it until ",
+      "you give access again. Delete the key at your host too."
+    ],
+    "removeConfirm": "Yes, remove access",
+    "ownerOnly": "Only the account owner can give or remove this access.",
+    "live": "Your website is live at {host}.",
+    "saved": "Access checked and saved.",
+    "removed": "Access removed. We no longer hold the key.",
+    "token-missing": "Paste the access key, with no spaces.",
+    "token-rejected": "Your host did not accept the key. Nothing was changed.",
+    "scope-too-narrow": "The key lacks a permission. Nothing was changed.",
+    "not-found": [
+      "Your host does not know that site, project or folder. ",
+      "Nothing was changed."
+    ],
+    "rate-limited": "Your host asked us to wait. Try again a little later.",
+    "host-error": [
+      "We could not reach your host. Try again. Nothing was ",
+      "changed."
+    ],
+    "bad-address": "The server name must be your host's public address.",
+    "bad-folder": "The folder must be a folder path, such as /public_html.",
+    "fields-missing": "Fill in every field.",
+    "secret-in-fact": [
+      "A field holds something that looks like a key. Put the key ",
+      "in the key box only."
+    ],
+    "ownership-not-confirmed": [
+      "Tick the box to say the account ",
+      "is yours to give."
+    ],
+    "other": "We could not do that and nothing was changed. Try again."
+  }
+}

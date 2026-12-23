@@ -1,6 +1,6 @@
 # Playbook: monitoring and the ranking report
 
-Trigger: monthly (report), weekly (light monitoring), and after every
+Trigger: each order's report, light monitoring while it runs, and after every
 release or update. Inputs: `optimisation-plan`, `measurement-plan`, `qa-report`,
 Search Console, analytics, rank tracker, change log, `seo-change-set` decision
 rules. Output: `ranking-report` ([template](../templates/ranking-report.md)).
@@ -29,7 +29,7 @@ Verified: 2026-12-14.
    ([update dates](traffic-drop-diagnosis.md)). [S33]
 3. Log anything that changed on the site, including the client's edits.
 
-## Monthly report (steps)
+## Report (steps)
 
 1. Pull data for the full calendar month and the same month last year;
    exports saved. Done when the numbers reconcile with the dashboard.
@@ -80,7 +80,8 @@ unexplained.
 
 ## Effort
 
-Monthly report 3 to 6 hours; weekly monitoring 30 minutes [judgment].
+A report for an order 3 to 6 hours; weekly monitoring 30 minutes
+[judgment].
 
 
 
@@ -123,7 +124,7 @@ Monthly report 3 to 6 hours; weekly monitoring 30 minutes [judgment].
 
 ## Choosing the cadence
 
-- Brief: small client, one language. Monthly report, light weekly
+- Brief: small client, one language. One report per order, light
   alert check. Why not weekly reports: noise.
 - Brief: retailer in a peak season. Weekly during the window, daily
   indexing and 5xx alerts around a release.

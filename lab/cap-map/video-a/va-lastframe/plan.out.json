@@ -1,0 +1,34 @@
+{
+ "clip": "lab/cap-map/video-a/shot1-speaks.mp4",
+ "first": {
+  "path": "lab/cap-map/video-a/va-lastframe/first.png",
+  "timeS": 0
+ },
+ "last": {
+  "path": "lab/cap-map/video-a/va-lastframe/last.png",
+  "timeS": 4.041667
+ },
+ "png": "89504e470d0a1a0a",
+ "bytes": 903218,
+ "plan": {
+  "endpoint": "alibaba/happy-wan/image-to-video",
+  "model": "happy_wan",
+  "fn": "image-to-video",
+  "cost": 1000000,
+  "body": {
+   "prompt": "The woman at the date stall lifts a date and smiles at the visitor, the same stall, the same light.",
+   "duration": 5,
+   "start_image_url": "data:image/png;base64,iVBORw0K... (903218 bytes)"
+  },
+  "uploads": [
+   {
+    "field": "start_image_url",
+    "label": "last frame of shot 1",
+    "kind": "image",
+    "mime": "image/png",
+    "bytes": 903218,
+    "sha256": "7426de38e3a3f1e67c949cc27b4af7717ae8fa301ad290f0052f790b826c904f"
+   }
+  ]
+ }
+}

@@ -1,6 +1,7 @@
 // The composition route: the studio's own components. The studio
 // renders a whole film from a composition file; stills and a draft are
 // taken from that film, so nothing here changes what the studio makes.
+import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -43,13 +44,15 @@ function outside(c: Comp, file: string): string[] {
     ? [`${p}: a file outside the studio's folders is not read`] : []);
 }
 
-/** The refusal of a composition, in the studio's words, or null. */
+/** The refusal of a composition, in the studio's words, or null. A
+ * final is the delivery: it must also be a finished piece, with motion
+ * blur and depth of field (LEDGER 4ae). A draft and stills are not. */
 function refusal(source: string, file: string, i: RouteInput) {
   let raw: unknown;
   try { raw = JSON.parse(source); } catch {
     return "the composition is not valid JSON";
   }
-  const v = marketingStudioValidate(raw);
+  const v = marketingStudioValidate(raw, { finished: i.mode === "final" });
   if (!v.ok) return v.refusals.map((r) => `${r.where}: ${r.message}`)
     .join("; ");
   const c = raw as Comp;
@@ -66,7 +69,8 @@ function refusal(source: string, file: string, i: RouteInput) {
 /** Cuts a half-size, 30-frame copy: the draft. */
 async function halve(final: string, out: string) {
   await ff("ffmpeg", ["-v", "error", "-y", "-i", final, "-vf",
-    "scale=trunc(iw/4)*2:trunc(ih/4)*2,fps=30", "-c:v", "libx264", "-crf",
+    chain("scale=trunc(iw/4)*2:trunc(ih/4)*2,fps=30", END_709), "-c:v",
+      "libx264", "-crf",
     "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "copy",
     out]);
 }
@@ -86,7 +90,8 @@ Promise<RouteMade | RouteRefused> {
   const film = path.join(i.work, "composition.mp4");
   if (i.mode === "stills") return stillsOf(file, source, i);
   try {
-    await marketingStudioRender(file, film, i.opts.workers);
+    await marketingStudioRender(file, film, { finished: i.mode === "final",
+      ...(i.opts.workers === undefined ? {} : { workers: i.opts.workers }) });
   } catch (e) {
     return { ok: false, message: String((e as Error).message).slice(0, 500) };
   }

@@ -1,0 +1,93 @@
+GU-ADS-RUN live run: a month of recorded daily figures through the real ads machine (paid, linked, approved, built paused, started), then the daily run and the month's report, once a day at 11:00 Gulf. Platform doors are recorded stand-ins (4uo).
+
+== meta and tiktok, steady spend ==
+platforms meta, tiktok; approved total AED 3000; started 2026-12-01 (Gulf)
+2026-12-01 job=done reads=2 spent=95
+2026-12-02 job=done reads=4 spent=192
+2026-12-03 job=done reads=4 spent=291
+2026-12-04 job=done reads=4 spent=386
+2026-12-05 job=done reads=4 spent=483
+2026-12-06 job=done reads=4 spent=582
+2026-12-07 job=done reads=4 spent=677
+2026-12-08 job=done reads=4 spent=774
+2026-12-09 job=done reads=4 spent=873
+2026-12-10 job=done reads=4 spent=988
+2026-12-11 job=done reads=4 spent=1085
+2026-12-12 job=done reads=4 spent=1184
+2026-12-13 job=done reads=4 spent=1279
+2026-12-14 job=done reads=4 spent=1376
+2026-12-15 job=done reads=4 spent=1475
+2026-12-16 job=done reads=4 spent=1570
+2026-12-17 job=done reads=4 spent=1667
+2026-12-18 job=done reads=4 spent=1766
+2026-12-19 job=done reads=4 spent=1861
+2026-12-20 job=done reads=4 spent=1958
+2026-12-21 job=done reads=4 spent=2057
+2026-12-22 job=done reads=4 spent=2152
+2026-12-23 job=done reads=4 spent=2249
+2026-12-24 job=done reads=4 spent=2348
+2026-12-25 job=done reads=4 spent=2443
+2026-12-26 job=done reads=4 spent=2540
+2026-12-27 job=done reads=4 spent=2639
+2026-12-28 job=done reads=4 spent=2734
+2026-12-29 job=done reads=4 spent=2831
+2026-12-30 job=done reads=4 spent=2930 PAUSE meta
+2026-12-31 job=done reads=2 spent=2977 PAUSE tiktok
+-- messages to the client (English) --
+* Your campaigns have started within the AED 3000 you approved. They pause by themselves at that amount.
+* Your campaigns are built and paused. To start them, sign in and approve AED 3000 in all, up to AED 50 a day at most per platform. It is your own budget, paid to the platforms. Nothing is spent until you approve.
+* Your payment is received. We are setting up your ads service now and will ask you to link your own ad accounts.
+* Your Facebook and Instagram ads have paused: they spent AED 1520 of the AED 1500 you approved. Nothing more is spent.
+* Your TikTok ads have finished their 30 days and are paused. They spent AED 1457 of the AED 1500 set.
+* Your first month of ads is complete (2026-12-01 to 2026-12-30). Spent AED 2,930 of the AED 3,000 you approved. This month beside the 30 days before we started: Facebook and Instagram: 4,300 people reached (before 900; up 378%), 205 clicks (before 36; up 469%), 11 results (before 3; up 267%). TikTok: 4,300 people reached (before 900; up 378%), 205 clicks (before 36; up 469%), 11 results (before 3; up 267%). These are the figures each platform reports.
+* Your ads have spent AED 2443 of the AED 3000 you approved. They pause by themselves at that amount; nothing goes beyond it.
+-- the same report in Arabic --
+* اكتمل شهركم الأول من الإعلانات (2026-12-01 إلى 2026-12-30). صُرف 2,930 درهماً من 3,000 درهماً التي وافقتم عليها. هذا الشهر مقابل الثلاثين يوماً قبل أن نبدأ: فيسبوك وإنستغرام: 4,300 وصلنا إلى (قبل 900; ارتفاع 378%)، 205 نقرات (قبل 36; ارتفاع 469%)، 11 نتائج (قبل 3; ارتفاع 267%). تيك توك: 4,300 وصلنا إلى (قبل 900; ارتفاع 378%)، 205 نقرات (قبل 36; ارتفاع 469%)، 11 نتائج (قبل 3; ارتفاع 267%). هذه الأرقام كما تعلنها كل منصة.
+-- report record --
+{ "client": "demo-bakery", "order": "o1", "from": "2026-12-01", "to": "2026-12-30", "before": { "from": "2026-11-01", "to": "2026-11-30" }, "rows": [ { "platform": "meta", "before": { "spendAed": 0, "reach": 900, "clicks": 36, "results": 3 }, "now": { "spendAed": 1520, "reach": 4300, "clicks": 205, "results": 11 }, "change": { "reach": 378, "clicks": 469, "results": 267 } }, { "platform": "tiktok", "before": { "spendAed": 0, "reach": 900, "clicks": 36, "results": 3 }, "now": { "spendAed": 1410, "reach": 4300, "clicks": 205, "results": 11 }, "change": { "reach": 378, "clicks": 469, "results": 267 } } ], "spentAed": 2930, "approvedAed": 3000, "pausedAt": [ "meta", "tiktok" ], "madeAt": "2026-12-31T07:00:00.000Z" }
+
+== meta and pinterest, pinterest overspends its day ==
+platforms meta, pinterest; approved total AED 3000; started 2026-12-01 (Gulf)
+2026-12-01 job=done reads=2 spent=107
+2026-12-02 job=done reads=4 spent=214
+2026-12-03 job=done reads=4 spent=321
+2026-12-04 job=done reads=4 spent=428
+2026-12-05 job=done reads=4 spent=535
+2026-12-06 job=done reads=4 spent=642
+2026-12-07 job=done reads=4 spent=749
+2026-12-08 job=done reads=4 spent=856
+2026-12-09 job=done reads=4 spent=963
+2026-12-10 job=done reads=4 spent=1070
+2026-12-11 job=done reads=4 spent=1177
+2026-12-12 job=done reads=4 spent=1284
+2026-12-13 job=done reads=4 spent=1391
+2026-12-14 job=done reads=4 spent=1498
+2026-12-15 job=done reads=4 spent=1605
+2026-12-16 job=done reads=4 spent=1712
+2026-12-17 job=done reads=4 spent=1819
+2026-12-18 job=done reads=4 spent=1926
+2026-12-19 job=done reads=4 spent=2033
+2026-12-20 job=done reads=4 spent=2140
+2026-12-21 job=done reads=4 spent=2247
+2026-12-22 job=done reads=4 spent=2354
+2026-12-23 job=done reads=4 spent=2461
+2026-12-24 job=done reads=4 spent=2568
+2026-12-25 job=done reads=4 spent=2675 PAUSE pinterest
+2026-12-26 job=done reads=2 spent=2724
+2026-12-27 job=done reads=2 spent=2773
+2026-12-28 job=done reads=2 spent=2822
+2026-12-29 job=done reads=2 spent=2871
+2026-12-30 job=done reads=2 spent=2920
+2026-12-31 job=done reads=2 spent=2969 PAUSE meta
+-- messages to the client (English) --
+* Your campaigns have started within the AED 3000 you approved. They pause by themselves at that amount.
+* Your campaigns are built and paused. To start them, sign in and approve AED 3000 in all, up to AED 50 a day at most per platform. It is your own budget, paid to the platforms. Nothing is spent until you approve.
+* Your payment is received. We are setting up your ads service now and will ask you to link your own ad accounts.
+* Your Facebook and Instagram ads have paused: they spent AED 1519 of the AED 1500 you approved. Nothing more is spent.
+* Your Pinterest ads have paused: they spent AED 1450 of the AED 1500 you approved. Nothing more is spent. This platform cannot hold a total by itself, so we stop it when one more day could pass the amount.
+* Your first month of ads is complete (2026-12-01 to 2026-12-30). Spent AED 2,920 of the AED 3,000 you approved. This month beside the 30 days before we started: Facebook and Instagram: 4,300 people reached (before 900; up 378%), 205 clicks (before 36; up 469%), 11 results (before 3; up 267%). Pinterest: 4,300 people reached (before 900; up 378%), 205 clicks (before 36; up 469%), 11 results (before 3; up 267%). These are the figures each platform reports.
+* Your ads have spent AED 2461 of the AED 3000 you approved. They pause by themselves at that amount; nothing goes beyond it.
+-- the same report in Arabic --
+* اكتمل شهركم الأول من الإعلانات (2026-12-01 إلى 2026-12-30). صُرف 2,920 درهماً من 3,000 درهماً التي وافقتم عليها. هذا الشهر مقابل الثلاثين يوماً قبل أن نبدأ: فيسبوك وإنستغرام: 4,300 وصلنا إلى (قبل 900; ارتفاع 378%)، 205 نقرات (قبل 36; ارتفاع 469%)، 11 نتائج (قبل 3; ارتفاع 267%). بنترست: 4,300 وصلنا إلى (قبل 900; ارتفاع 378%)، 205 نقرات (قبل 36; ارتفاع 469%)، 11 نتائج (قبل 3; ارتفاع 267%). هذه الأرقام كما تعلنها كل منصة.
+-- report record --
+{ "client": "demo-bakery", "order": "o1", "from": "2026-12-01", "to": "2026-12-30", "before": { "from": "2026-11-01", "to": "2026-11-30" }, "rows": [ { "platform": "meta", "before": { "spendAed": 0, "reach": 900, "clicks": 36, "results": 3 }, "now": { "spendAed": 1470, "reach": 4300, "clicks": 205, "results": 11 }, "change": { "reach": 378, "clicks": 469, "results": 267 } }, { "platform": "pinterest", "before": { "spendAed": 0, "reach": 900, "clicks": 36, "results": 3 }, "now": { "spendAed": 1450, "reach": 4300, "clicks": 205, "results": 11 }, "change": { "reach": 378, "clicks": 469, "results": 267 } } ], "spentAed": 2920, "approvedAed": 3000, "pausedAt": [ "pinterest", "meta" ], "madeAt": "2026-12-31T07:00:00.000Z" }

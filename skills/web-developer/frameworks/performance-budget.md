@@ -15,7 +15,9 @@ for a rich page, "Where a rich 3D or motion page spends its budget".
 
 - Core Web Vitals "good": LCP 2.5 s or less, INP 200 ms or less, CLS
   0.1 or less, each at the 75th percentile of real page loads, mobile
-  and desktop assessed separately. A page passes when all three do.
+  and desktop assessed separately. A page passes when all three do. That
+  is Google's floor; our bar is LCP within 1 s unthrottled and pages
+  under 2 MB (judge floor). [judgment]
   [S1][S2]
 - LCP above 4.0 s is "poor". [S3] INP above 500 ms is "poor". [S2]
 - Lighthouse weights (version 10 listing): total blocking time 30%,
@@ -44,9 +46,13 @@ numbers are starting points for a paid landing page on mobile
 | Video on the first screen | poster only | poster only |
 | Total requests | 30 | 60 |
 | Hero image | 100 KB | 150 KB |
-| Fonts | 60 KB | 100 KB |
+| Fonts (WOFF2, one cap) | 150 KB | 150 KB |
 | Third-party requests | 5 | 12 |
 | Total transfer | 500 KB | 1.5 MB |
+
+Page-level sum [judgment]: the weights of everything on a page add up;
+the blocks on one page together stay inside the JavaScript rows above
+(100 KB first, 250 KB in all), not each inside its own budget alone.
 
 The public starting point for the critical path is under 170 KB of
 compressed, minified resources, written for a 3G baseline; treat it as

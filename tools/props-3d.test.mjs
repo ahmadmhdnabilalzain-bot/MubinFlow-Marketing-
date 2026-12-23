@@ -18,7 +18,7 @@ import {
 import { BUILDERS } from './lib/asset-3d/props/builders.mjs';
 import { RULES, classify } from './lib/asset-3d/props/classify.mjs';
 import { buildItem, sha256 } from './lib/asset-3d/pipeline.mjs';
-import { MARKETING_PROPS_DIR } from './props-3d.mjs';
+import { MARKETING_PROPS_DIR, sheetArgs, sheetSize } from './props-3d.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rows = JSON.parse(fs.readFileSync(
@@ -36,6 +36,7 @@ test('every prop row of the catalogue has a spec, and no spec is made up',
   () => {
     const slugs = new Set(Object.values(rows).filter(isProp)
       .map((r) => r.slug));
+    assert.ok(slugs.size > 0, 'no prop row was read from the catalogue');
     assert.deepEqual([...slugs].filter((i) => !ids.has(i)), []);
     const all = new Set(Object.values(rows).map((r) => r.slug));
     assert.deepEqual([...ids].filter((i) => !all.has(i)), []);
@@ -118,5 +119,17 @@ test('the filed glb hash is what the code builds today (sample)', async () => {
   for (const id of ['oak-barrel', 'sofa-02', 'rock-07', 'pipe-wrench']) {
     const b = await buildItem(MARKETING_PROPS.find((p) => p.id === id));
     assert.equal(sha256(b.glb), s[id].glb, `${id}: run catalogue again`);
+  }
+});
+
+test('a sheet of one picture asks for no grid; a sheet size of none is '
+  + 'refused', () => {
+  assert.ok(!sheetArgs(['a.jpg'], 1, 300, 'o.jpg')
+    .includes('-filter_complex'));
+  assert.match(sheetArgs(['a.jpg', 'b.jpg'], 2, 300, 'o.jpg').join(' '),
+    /xstack=inputs=2:layout=0_0\|300_0/);
+  assert.equal(sheetSize('6'), 6);
+  for (const w of ['0', undefined, 'x', '1.5']) {
+    assert.throws(() => sheetSize(w), /how many/);
   }
 });

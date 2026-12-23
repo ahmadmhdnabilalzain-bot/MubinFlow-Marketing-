@@ -4,7 +4,7 @@
 - Version: v1, 2026-10-22
 - Author: `account-manager`
 - Status: in review
-- Built from: `client-brief` v2, `proposal` v1, `roadmap-90d` v2
+- Built from: `client-brief` v2, `proposal-draft` v1, `roadmap-90d` v2
 
 ## Request
 
@@ -36,7 +36,7 @@ known: `marketing-analyst` reads the last lot's first-month orders by
 ## Scope check
 
 Result: in scope. Scope line: "12 Instagram posts and 4 reels a month". Source:
-proposal, Scope of work. Use by this request: 4 posts and 2 reels. Change order:
+proposal, Scope of work. Use by this request: 4 posts and 2 reels. New order:
 none.
 
 ## Constraints

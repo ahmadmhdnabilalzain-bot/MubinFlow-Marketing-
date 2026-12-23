@@ -34,7 +34,7 @@ tower, where a wrong landmark is a false picture of a real place.
 ## Steps
 
 1. Choose the source of the shot, in this order: the client's own drone
-   footage; licensed footage (route `a2-*.md` in `docs/benchmarks/routes`);
+   footage;
    a generated shot from a still made from the client's plates; a
    generated shot of an invented place that the line does not name.
    Done when the shot row names its source.
@@ -64,10 +64,10 @@ tower, where a wrong landmark is a false picture of a real place.
 ## Decision points
 
 - The client wants the real skyline moving from a point they have no
-  plate for: no. Ask for the plate or use licensed footage.
+  plate for: no. Ask for the plate.
 - The facade pull-back: start from a still of the facade from the
   client's pictures so signage and balconies are true; Arabic signage
-  is composited ([Arabic text test](arabic-text-model-test.md)).
+  is composited ([Arabic text test](../frameworks/arabic-in-images.md)).
 - A second model for a hard move: choose by
   [choose the model](choose-the-model.md); the start still is the
   anchor for both.

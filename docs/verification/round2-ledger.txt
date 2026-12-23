@@ -1,0 +1,44 @@
+Live run of 2026-12-23: real code, stand-in models, nothing paid.
+
+## 4zf 4zg: our signed site copy, page by page
+/: holds
+/insurance-brokers: holds
+/marketing: holds
+/about: holds
+/contact: holds
+/privacy: holds
+/terms: holds
+
+## 4zf 4zg: a planted line
+"Odoo": another brand is never named in our public work
+"choose your modules": our offer is one complete system, never modules
+"no more paperwork": no work is said to vanish: say less of it, as much as possible
+"replace your staff": say the need for a team, never a promise about people's jobs
+
+## 4zg: what the website writer is told of Marketing
+One marketing manager is enough, instead of a full marketing team in the company
+A company of any sector uses it directly
+
+## 4yu: the order as the flow opens it
+{"oneByOne":true,"ownOrder":true,"count":3,"perPeriod":{"carousel":1,"motion":1,"cinematic":1},"goals":"brand awareness"}
+
+## 4yk: designs held, theirs from the filed study, ours placeable
+template: ours 0, theirs 163
+section: ours 16, theirs 74
+component: ours 92, theirs 141
+shader: ours 251, theirs 475
+
+## 4wx: app visuals
+every one is as listed; none made by an order yet
+
+## 4zj: a real film file, a stand-in judge saying no
+shot s1 looks made: skin like wax (LEDGER 4zj), so the film is not shown
+
+## 4zj: run 1 of one film
+shot s1 looks made: pores and uneven skin tone (LEDGER 4zj), so the film is not shown
+bought: s1: a baker lifts a tray. Camera: slow push-in, about 1 metre over 3 seconds, until the subject fills the frame. Lens: 35 mm lens, natural depth. Light: soft window light. Vertical film, no text on screen.
+  s2: a tray of loaves. Camera: slow push-in, about 1 metre over 3 seconds, until the subject fills the frame. Lens: 35 mm lens, natural depth. Light: soft window light. Vertical film, no text on screen.
+
+## 4zj: run 2 of one film
+film made
+bought: s1: a baker lifts a tray. Camera: slow push-in, about 1 metre over 3 seconds, until the subject fills the frame. Lens: 35 mm lens, natural depth. Light: soft window light. pores and uneven skin tone Vertical film, no text on screen.

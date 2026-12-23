@@ -2,7 +2,8 @@
 // a typed operation checked against fal's own schema (fal-schemas.json,
 // read from fal's OpenAPI), priced from the table, and runnable through
 // the queue. No call is made to fal.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
 import list from "../../../org/gen-models.json";
 import {
   FAL_ENDPOINTS, falCost, falEndpoint, falFunctions, falParamCount,
@@ -41,10 +42,10 @@ const minFor = (model: string, fn: string) => model === "happy_wan"
 const MODELS = [...list.picture, ...list.video];
 
 describe("the functions each model has on fal", () => {
-  it("holds the endpoints of the allow-list, 8 + 5 + 5, each in the "
+  it("holds the endpoints of the allow-list, 8 + 2 + 2 + 5 + 5, each in the "
     + "schemas read from fal", () => {
     const n = MODELS.map((m) => m.functions.length);
-    expect(n).toEqual([8, 5, 5]);
+    expect(n).toEqual([8, 2, 2, 5, 5]);
     for (const m of MODELS) {
       for (const f of m.functions) {
         expect(FAL_ENDPOINTS[f.endpoint]?.model, f.endpoint).toBe(m.id);
@@ -177,11 +178,15 @@ describe("what each function costs, from fal's table", () => {
 });
 
 describe("running an operation", () => {
+  // the pre-make gate is open for these fakes, injected in code (4tr)
+  beforeAll(() => injectGate(openGate()));
+
   it("sends one submit to the endpoint and returns every file", async () => {
     const s = falQueue("image", (i) => new Uint8Array([137, 80, i]), 3);
     const r = await rig({ http: s.http });
     const op: any = planFalOp("nano_banana_3", "layers", MIN.layers!, CK);
-    const out: any = await runFalOp({ client: CLIENT, key: "id:secret",
+    const out: any = await runFalOp({ client: CLIENT, planId: "plan-call-1",
+      key: "id:secret",
       http: s.http, timeoutMs: 60_000, filmDelivery: "inline",
       sleep: async () => {}, ceilings: {}, references: [] } as any, op);
     expect(out.ok).toBe(true);

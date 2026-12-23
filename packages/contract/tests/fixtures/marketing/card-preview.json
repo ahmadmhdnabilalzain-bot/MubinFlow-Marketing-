@@ -1,0 +1,57 @@
+{
+  "_from": "skills/generation-specialist/examples/zahra-card-preview.md",
+  "envelope": {
+    "artifact": "card-preview",
+    "client": "Zahra Home Furnishing (fictional)",
+    "version": 1,
+    "date": "2026-12-10",
+    "author": "generation-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "concept-cards",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [],
+    "handOff": [
+      {
+        "to": "creative-director",
+        "next": "writes out the picked card"
+      },
+      {
+        "to": "account-manager",
+        "next": "shows the pictures to the client"
+      }
+    ]
+  },
+  "body": {
+    "passed": 2,
+    "total": 2,
+    "costUsd": 0.6,
+    "cards": [
+      {
+        "card": "card-p-1",
+        "headline": "Rooms that feel settled",
+        "outcome": "passed",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.3,
+        "seconds": 40,
+        "image": "cards/card-p-1.png"
+      },
+      {
+        "card": "card-s-1",
+        "headline": "Furniture, priced in full",
+        "outcome": "passed",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.3,
+        "seconds": 40,
+        "image": "cards/card-s-1.png"
+      }
+    ],
+    "at": "2026-12-10T08:05:00.000Z"
+  }
+}

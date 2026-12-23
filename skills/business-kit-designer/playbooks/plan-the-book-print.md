@@ -13,7 +13,8 @@ printer's written ones; the figures below are method.
 
 The printer's written sheet (trim, stock, leaf thickness, signature
 size, lead time, working days, proof step), the quote lines, the budget
-and whether it includes VAT, the event date, the language editions.
+and the basis it is stated on (the printer's), the event date, the
+language editions.
 
 ## Steps
 
@@ -58,18 +59,17 @@ and whether it includes VAT, the event date, the language editions.
    run for the event with the full run after, the printer's written
    express or shortened-proof terms, a later event handout. Done when
    the choices are in the message and none is taken for them.
-7. Budget arithmetic. Budget before VAT = budget with VAT / 1.05 (VAT
-   in the UAE is 5 per cent; the printer's VAT is the supplier's, a cost
-   in the print quote and not a VAT line of the agency's price; the
-   client's tax adviser confirms treatment).
+7. Budget arithmetic. Read the printer's prices and the client's budget
+   on one basis, as the printer's sheet states it; ask the client once
+   which basis the budget is on and write it down. Add no tax line of
+   our own: nothing here is a price of ours.
    Line cost = per-copy price x copies; add one-off items such as a die
-   once. Room = budget before VAT - base book. Test each finish alone,
-   then every pair, then all. Show every total, and VAT-inclusive
-   totals for the client. A finish list that passes alone but fails
-   as a pair is a choice, not a plan. Done when the table shows pass
-   or fail for each combination tried.
+   once. Room = budget - base book. Test each finish alone, then
+   every pair, then all. Show every total. A finish list that passes
+   alone but fails as a pair is a choice, not a plan. Done when the
+   table shows pass or fail for each combination tried.
 8. Reprint reserve. Hold back a part of the room for one reprint or a
-   correction, for example 4 per cent of the budget before VAT
+   correction, for example 4 per cent of the budget
    [judgment]; ask the printer in writing for its overs and unders
    tolerance, because the delivered count can differ from the ordered.
    Done when the reserve is a line in the table.
@@ -101,7 +101,7 @@ and whether it includes VAT, the event date, the language editions.
 ## Quality gate
 
 Page plan whole per direction; block figure shown; three dates and
-slack; budget table with every combination, VAT both ways, reserve;
+slack; budget table with every combination, reserve;
 proof type named; nothing sent to the printer by us.
 
 ## Output
@@ -111,7 +111,7 @@ Page and signature plan, date plan, spend table, in `design-deliverable`.
 ## Failure modes
 
 - Counting the approval day as production day one; the book is a day late.
-- Adding VAT to a budget that already includes it.
+- Adding charges to a budget stated on the printer's basis.
 - A foil quote for a two-script spine that closes the Arabic joins.
 
 ## Effort

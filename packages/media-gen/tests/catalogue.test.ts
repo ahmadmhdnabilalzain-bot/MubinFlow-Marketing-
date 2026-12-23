@@ -1,8 +1,10 @@
 // The catalogue holds the two video models of LEDGER 4pa and picks
 // between them by what a shot needs.
 import { describe, expect, it } from "vitest";
-import { CATALOGUE, chooseForFilm, chooseForShot }
-  from "../src/catalogue-index";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { CATALOGUE, GATED_FLAGS, catalogueRow, chooseForFilm,
+  chooseForShot, flagProblems } from "../src/catalogue-index";
 import { genModelIds } from "../src";
 
 const price = (_m: string) => 100;
@@ -34,10 +36,8 @@ describe("catalogue", () => {
     expect(c.swap).toMatchObject({ from: "muse_video_2_0",
       to: "happy_wan" });
   });
-  it("skips a model with no rate or over the ceiling", () => {
-    const c: any = chooseForShot({ ...base, ceiling: 50 }, price);
-    expect(c.ok).toBe(false);
-    expect(c.message).toContain("over the 50 ceiling");
+  it("skips a model with no rate; no cost figure stops a shot (4ys)", () => {
+    expect(chooseForShot(base, () => 1_000_000).ok).toBe(true);
     const d: any = chooseForShot(base, (m) => m === "happy_wan" ? 100
       : null);
     expect(d.model).toBe("happy_wan");
@@ -61,6 +61,35 @@ describe("catalogue", () => {
     expect(chooseForFilm([{ ...base, needs: ["time-travel"] }], price).ok)
       .toBe(false);
     expect(chooseForFilm([{ ...base, ratio: "2.39:1" }], price).ok)
+      .toBe(false);
+  });
+  it("gives every gated flag a source and a proof file", () => {
+    const root = resolve(__dirname, "../../..");
+    for (const row of CATALOGUE) {
+      expect(flagProblems(row), row.id).toEqual([]);
+      for (const f of GATED_FLAGS.filter((g) => row.can.includes(g))) {
+        const p = row.proofs?.[f];
+        expect(p?.source, `${row.id} ${f}`).toMatch(/^https:\/\//);
+        expect(existsSync(resolve(root, p?.proof ?? "none")),
+          `${row.id} ${f} proof`).toBe(true);
+      }
+    }
+  });
+  it("lists multi-shot and motion-transfer on Happy Wan only", () => {
+    const wan = catalogueRow("happy_wan");
+    expect(wan?.can).toEqual(expect.arrayContaining(["multi-shot",
+      "motion-transfer"]));
+    expect(catalogueRow("muse_video_2_0")?.can).not.toContain("multi-shot");
+    expect(chooseForShot({ ...base, needs: ["multi-shot"] }, price))
+      .toMatchObject({ ok: true, model: "happy_wan" });
+  });
+  it("refuses a flag with no proof, and lip-sync until proved", () => {
+    const row = { ...CATALOGUE[1]!, proofs: {} };
+    expect(flagProblems(row).join(" ")).toContain("multi-shot");
+    const lip = { ...CATALOGUE[1]!, can: [...CATALOGUE[1]!.can,
+      "lip-sync" as const] };
+    expect(flagProblems(lip).join(" ")).toContain("lip-sync");
+    expect(CATALOGUE.some((r) => r.can.includes("lip-sync")))
       .toBe(false);
   });
 });

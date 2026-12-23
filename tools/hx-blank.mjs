@@ -9,6 +9,7 @@ import path from 'node:path';
 import { refsDir } from './lib/references.mjs';
 import { judgeFile, BLANK_SHARE, SPINNER_PX, TOLERANCE }
   from './lib/stage-blank.mjs';
+import { pathToFileURL } from 'node:url';
 
 const PARTS = ['d', 'd2', 'd3'];
 const KINDS = ['desktop', 'phone'];
@@ -100,6 +101,6 @@ function main(argv) {
   return 2;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   process.exitCode = main(process.argv.slice(2));
 }

@@ -90,23 +90,6 @@ Brief: a price is spoken to camera. Route A or B? Why?
 Expected answer: Route A, voice first; every price, name or figure is checked by
 transcript. File: `playbooks/speech-to-camera.md`.
 
-### GD64 (core)
-How many samples per item does the test run?
-
-Expected answer: Five. File: `playbooks/arabic-text-model-test.md`.
-
-### GD65 (expert)
-What are the six checks per sample?
-
-Expected answer: Letters, joining, dots and marks, direction, surroundings,
-edges. File: `playbooks/arabic-text-model-test.md`.
-
-### GD66 (selection)
-Brief: a client wants drawn Arabic. Test or lay the type? Why?
-
-Expected answer: Lay the type in layout; run the test only if the client
-insists. File: `playbooks/arabic-text-model-test.md`.
-
 ### GD67 (core)
 What comes before any shot?
 

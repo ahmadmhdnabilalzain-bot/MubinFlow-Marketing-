@@ -51,23 +51,23 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 <nav><span>Studio</span><span>Work</span><span>Contact</span></nav>
 <main class="hero side">
 <div class="stage">
-<div id="mf-fx-orb" class="mf-fx" data-fx="still"
+<div id="mf-fx-orb-k47h44" class="mf-fx" data-fx="still"
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/orb.jpg'),
 radial-gradient(circle at 20% 25%,
 #232b36 0%,
 transparent 60%),
 radial-gradient(circle at 40% 75%,
-#f7c948 0%,
+#786630 0%,
 transparent 60%),
 radial-gradient(circle at 60% 25%,
-#aeb7c4 0%,
+#676e78 0%,
 transparent 60%),
 radial-gradient(circle at 80% 75%,
-#f4f6f8 0%,
+#6b6f74 0%,
 transparent 60%),
 #10151c"></div>
-<script>(function(){var C={id:"mf-fx-orb",
+<script>(function(){var C={id:"mf-fx-orb-k47h44",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
 "}"
@@ -92,101 +92,103 @@ fs:[
 "){if(float(i)==m)a=u_c[i];}return a;}\nfloat lum(vec3 c){",
 "return dot(c,vec3(.299,.587,.114));}\nfloat on(float m,fl",
 "oat i){\nreturn mod(floor(m/exp2(i)),2.);}\nfloat bx(vec2 ",
-"q,vec2 c,vec2 e){vec2 d=abs(q-c)-e;\nreturn smoothstep(.0",
-"5,-.05,max(d.x,d.y));}\nfloat seg(vec2 q,float m){\nfloat ",
-"s=on(m,0.)*bx(q,vec2(0.,.86),vec2(.34,.07))\n+on(m,1.)*bx",
-"(q,vec2(.42,.43),vec2(.07,.36))\n+on(m,2.)*bx(q,vec2(.42,",
-"-.43),vec2(.07,.36))\n+on(m,3.)*bx(q,vec2(0.,-.86),vec2(.",
-"34,.07))\n+on(m,4.)*bx(q,vec2(-.42,-.43),vec2(.07,.36))\n+",
-"on(m,5.)*bx(q,vec2(-.42,.43),vec2(.07,.36))\n+on(m,6.)*bx",
-"(q,vec2(0.,0.),vec2(.34,.07));\nreturn min(s,1.);}\nfloat ",
-"mask(float d){\nreturn d<.5?63.:d<1.5?6.:d<2.5?91.:d<3.5?",
-"79.:d<4.5?102.:d<5.5?109.\n:d<6.5?125.:d<7.5?7.:d<8.5?127",
-".:111.;}\nfloat digit(float v,float i){\nfloat f=floor(fra",
-"ct(v)*24.);\nfloat d=i<.5?floor(v/600.):i<1.5?floor(v/60.",
-")\n:i<3.5?floor(mod(v,60.)/10.):i<4.5?floor(v)\n:i<6.5?flo",
-"or(f/10.):f;\nreturn mask(mod(d,10.));}\nfloat hud(vec2 q)",
-"{\nfloat i=floor(q.x/.07+4.);\nif(i<0.||i>7.||abs(q.y)>.05",
-")return 0.;\nvec2 u=(q-vec2((i-3.5)*.07,0.))/.04;\nif(abs(",
-"abs(i-3.5)-1.5)<.1){\nfloat dd=min(length(u-vec2(0.,.5)),",
-"length(u+vec2(0.,.5)));\nreturn smoothstep(.22,.14,dd)*(.",
-"4+.6*step(fract(u_time),.5));}\nreturn seg(u,digit(u_time",
-",i));}\nvec2 rot(vec2 q,float a){float c=cos(a),s=sin(a);",
-"\nreturn vec2(c*q.x-s*q.y,s*q.x+c*q.y);}\nvec3 ringc(vec2 ",
-"pp,float Rr,float ca,float ph,float sp,float k,float fr)",
-"{\nvec2 q=rot(pp,ph);vec2 ab=vec2(Rr,Rr*ca);\nfloat e=leng",
-"th(q/ab);\nvec2 gq=q/(ab*ab);\nfloat gl=length(gq)/max(e,.",
-"001);\nfloat ds=(e-1.)/max(gl,.001);\nfloat nf=smoothstep(",
-".02,-.02,q.y);\nfloat hf=mix(1.-nf,nf,fr);\nfloat an=atan(",
-"q.y/ab.y,q.x/ab.x);\nfloat th=u_time*sp+k;\nfloat tr=exp(-",
-"mod(th-an,6.2832)*1.5);\nvec3 ac=pal(2.),lt=pal(u_n-1.);\n",
-"float w=.0115,s=ds/w;\nfloat al=smoothstep(1.,.8,abs(s));",
-"\nvec3 nn=vec3(rot(normalize(gq+.00001),-ph)*s,sqrt(max(1",
-".-s*s,0.)));\nvec3 L=normalize(vec3(-.5,.6,.6));\nfloat df",
-"=max(dot(nn,L),0.);\nfloat sp2=pow(max(dot(reflect(-L,nn)",
-",vec3(0.,0.,1.)),0.),22.);\nvec3 c=(ac*(.2+1.*df)*(.7+1.2",
-"*tr)+lt*sp2*1.1)*al*hf*(.5+.5*hf);\nc+=ac*.3*tr*exp(-abs(",
-"ds)*60.)*hf;\nvec2 bp=vec2(cos(th)*ab.x,sin(th)*ab.y);\nfl",
-"oat bd=length(q-bp);\nfloat bf=smoothstep(.15,-.15,sin(th",
-"));\nvec3 bc=mix(ac,lt,.7)*(smoothstep(.022,.008,bd)*1.6\n",
-"+.45*exp(-bd*22.));\nreturn c+bc*mix(1.-bf,bf,fr);}\nvoid ",
-"main(){\nfloat mn=min(u_res.x,u_res.y);\nvec2 ar=u_res/mn;",
-"\nvec2 p0=(gl_FragCoord.xy*2.-u_res)/mn;\nfloat por=step(1",
-".2,ar.y);\nfloat R=mix(.46,.56,por);\nvec2 c=vec2(0.,mix(.",
-"17,.32,por));\nvec2 pp=p0-(u_mouse-.5)*.16-c;\nfloat r=len",
-"gth(pp),t=u_time*.3;\nvec3 g=u_c[0],ac=pal(2.),mt=pal(3.)",
-",lt=pal(u_n-1.);\nfloat z=sqrt(max(1.-(r*r)/(R*R),0.));\nv",
-"ec3 n=normalize(vec3(pp/R,z));\nfloat a=t*.6;\nvec3 m=vec3",
-"(n.x*cos(a)+n.z*sin(a),n.y,-n.x*sin(a)+n.z*cos(a));\nvec2",
-" q=m.xy*1.7+m.z*vec2(.6,.35);\nfor(int i=0;i<4;i++){q+=.5",
-"5*vec2(sin(q.y*1.9+t*1.3+float(i)),\ncos(q.x*1.7-t+float(",
-"i)*1.7));}\nfloat e=fbm(q+t*.5);\nfloat rr=length(m.xy);\nv",
-"ec2 dr=m.xy/(rr+.0001);\nvec2 rq=dr*2.2+vec2(rr*2.4-t*1.6",
-",rr*.9+t*.3);\nrq+=.5*vec2(fbm(q+t),fbm(q-t));\nfloat v1=1",
-".-abs(2.*fbm(rq)-1.);\nfloat v2=1.-abs(2.*fbm(q*1.5-t*.7)",
-"-1.);\nfloat v=max(v1*smoothstep(.0,.35,rr),v2*.8);\nfloat",
-" v3=1.-abs(2.*fbm(q*2.4+vec2(t,-t))-1.);\nfloat v4=1.-abs",
-"(2.*fbm(q*5.2+vec2(-t,t*.7))-1.);\nfloat f1=.9*pow(v,12.)",
-"+1.2*pow(v,30.)+.8*pow(v3,16.)+.5*pow(v4,20.);\nvec3 haze",
-"=ramp(clamp(e*1.3-.1,0.,1.));\nfloat fr=pow(1.-z,2.6);\nfl",
-"oat sh=.35+.65*smoothstep(-.35,.85,dot(n,normalize(vec3(",
-"-.5,.55,.6))));\nvec3 core=mix(g*.3,haze*.3,.4+.6*smooths",
-"tep(.0,.8,z))*sh;\ncore*=1.-.75*fr;\ncore+=mix(ac,lt,.35+.",
-"4*f1)*f1*(.8+1.2*z);\ncore+=mix(ac,lt,.5)*exp(-pow(r/R*2.",
-"4,2.));\ncore+=ac*exp(-pow(r/R*1.2,2.))*.25;\nfloat lon=at",
-"an(m.x,m.z)*6./6.2832,lat=asin(clamp(m.y,-1.,1.))*5./1.5",
-"708;\nfloat gr=max(smoothstep(.05,.0,abs(fract(lon)-.5)-.",
-"45),\nsmoothstep(.05,.0,abs(fract(lat)-.5)-.45));\ncore+=m",
-"t*gr*.1*smoothstep(.0,.5,z);\ncore+=mix(ac,lt,.4)*pow(fr,",
-"1.5);\ncore+=lt*smoothstep(.05,.0,abs(r-R*.995))*.5*(.5+.",
-"5*n.y);\ncore+=lt*pow(max(dot(n,normalize(vec3(-.45,.6,.6",
-"5))),0.),40.)*.35;\nfloat edge=smoothstep(R,R-.008,r);\nfl",
-"oat halo=exp(-max(r-R,0.)*3.6)*(1.-edge);\nvec3 col=g*(1.",
-"-.18*length(p0))+mix(ac,lt,.25)*halo*.6;\ncol+=(ringc(pp,",
-"R*1.2,.34,t*.5+.4,.9,.0,0.)\n+ringc(pp,R*1.34,.2,-t*.4+2.",
-"2,-.7,2.,0.)\n+ringc(pp,R*1.48,.5,t*.3+4.,.55,4.,0.))*(1.",
-"-edge);\ncol=mix(col,core,edge);\ncol+=ringc(pp,R*1.2,.34,",
-"t*.5+.4,.9,.0,1.)\n+ringc(pp,R*1.34,.2,-t*.4+2.2,-.7,2.,1",
-".)\n+ringc(pp,R*1.48,.5,t*.3+4.,.55,4.,1.);\ncol=1.-exp(-c",
-"ol*1.1);\ncol=pow(col,vec3(1.12));\nfloat D=min(R*1.7,ar.x",
-"-.07),ang=atan(pp.y,pp.x);\nfloat k=ang/6.2832*96.,ti=flo",
-"or(k);\nfloat mj=1.-step(.5,mod(ti,8.));\nfloat nz=vn(vec2",
-"(ti*.45,u_time*1.1));\nfloat tk=smoothstep(.2,.1,abs(frac",
-"t(k)-.5))\n*step(D-.014-.06*nz*nz-.012*mj,r)*step(r,D);\nf",
-"loat lit=exp(-mod(u_time*.5-ang,6.2832)*1.1);\ncol+=mix(m",
-"t*.5,ac*1.3,min(lit+nz*nz,1.))*(tk*(.5+.5*mj)\n+smoothste",
-"p(.004,.001,abs(r-D))*.35);\nvec2 b=abs(p0)-ar+.07;\ncol+=",
-"mt*.7*max(smoothstep(.005,.002,abs(b.y))*step(-.12,b.x)\n",
-"*step(b.x,.005),smoothstep(.005,.002,abs(b.x))*step(-.12",
-",b.y)\n*step(b.y,.005));\nfloat hy=max(c.y-D-.17,-ar.y+.14",
-");\ncol+=mix(lt,ac,.35)*hud(p0-vec2(0.,hy))*.85;\nvec2 rq2",
-"=p0-vec2(0.,hy-.09);\nfloat rk=floor(rq2.x/.014+.5);\nfloa",
-"t rl=step(abs(rk),20.)*smoothstep(.003,.0012,abs(rq2.x-r",
-"k*.014))\n*step(abs(rq2.y+.005*step(.5,mod(rk,5.))),.012+",
-".012*(1.-step(.5,\nmod(rk,5.))));\nfloat notch=smoothstep(",
-".01,.003,abs(rq2.x-(fract(u_time*.1)*2.-1.)*.28))\n*step(",
-"abs(rq2.y),.03);\ncol+=mt*.55*rl+ac*1.4*notch;\ncol+=(h(gl",
-"_FragCoord.xy+t)-.5)*.02;\ngl_FragColor=vec4(col,1.);}"
+"q,vec2 c,vec2 e){vec2 d=abs(q-c)-e;\nreturn (1.-smoothste",
+"p(-.05,.05,max(d.x,d.y)));}\nfloat seg(vec2 q,float m){\nf",
+"loat s=on(m,0.)*bx(q,vec2(0.,.86),vec2(.34,.07))\n+on(m,1",
+".)*bx(q,vec2(.42,.43),vec2(.07,.36))\n+on(m,2.)*bx(q,vec2",
+"(.42,-.43),vec2(.07,.36))\n+on(m,3.)*bx(q,vec2(0.,-.86),v",
+"ec2(.34,.07))\n+on(m,4.)*bx(q,vec2(-.42,-.43),vec2(.07,.3",
+"6))\n+on(m,5.)*bx(q,vec2(-.42,.43),vec2(.07,.36))\n+on(m,6",
+".)*bx(q,vec2(0.,0.),vec2(.34,.07));\nreturn min(s,1.);}\nf",
+"loat mask(float d){\nreturn d<.5?63.:d<1.5?6.:d<2.5?91.:d",
+"<3.5?79.:d<4.5?102.:d<5.5?109.\n:d<6.5?125.:d<7.5?7.:d<8.",
+"5?127.:111.;}\nfloat digit(float v,float i){\nfloat f=floo",
+"r(fract(v)*24.);\nfloat d=i<.5?floor(v/600.):i<1.5?floor(",
+"v/60.)\n:i<3.5?floor(mod(v,60.)/10.):i<4.5?floor(v)\n:i<6.",
+"5?floor(f/10.):f;\nreturn mask(mod(d,10.));}\nfloat hud(ve",
+"c2 q){\nfloat i=floor(q.x/.07+4.);\nif(i<0.||i>7.||abs(q.y",
+")>.05)return 0.;\nvec2 u=(q-vec2((i-3.5)*.07,0.))/.04;\nif",
+"(abs(abs(i-3.5)-1.5)<.1){\nfloat dd=min(length(u-vec2(0.,",
+".5)),length(u+vec2(0.,.5)));\nreturn (1.-smoothstep(.14,.",
+"22,dd))*(.4+.6*step(fract(u_time),.5));}\nreturn seg(u,di",
+"git(u_time,i));}\nvec2 rot(vec2 q,float a){float c=cos(a)",
+",s=sin(a);\nreturn vec2(c*q.x-s*q.y,s*q.x+c*q.y);}\nvec3 r",
+"ingc(vec2 pp,float Rr,float ca,float ph,float sp,float k",
+",float fr){\nvec2 q=rot(pp,ph);vec2 ab=vec2(Rr,Rr*ca);\nfl",
+"oat e=length(q/ab);\nvec2 gq=q/(ab*ab);\nfloat gl=length(g",
+"q)/max(e,.001);\nfloat ds=(e-1.)/max(gl,.001);\nfloat nf=(",
+"1.-smoothstep(-.02,.02,q.y));\nfloat hf=mix(1.-nf,nf,fr);",
+"\nfloat an=atan(q.y/ab.y,q.x/ab.x);\nfloat th=u_time*sp+k;",
+"\nfloat tr=exp(-mod(th-an,6.2832)*1.5);\nvec3 ac=pal(2.),l",
+"t=pal(u_n-1.);\nfloat w=.0115,s=ds/w;\nfloat al=(1.-smooth",
+"step(.8,1.,abs(s)));\nvec3 nn=vec3(rot(normalize(gq+.0000",
+"1),-ph)*s,sqrt(max(1.-s*s,0.)));\nvec3 L=normalize(vec3(-",
+".5,.6,.6));\nfloat df=max(dot(nn,L),0.);\nfloat sp2=pow(ma",
+"x(dot(reflect(-L,nn),vec3(0.,0.,1.)),0.),22.);\nvec3 c=(a",
+"c*(.2+1.*df)*(.7+1.2*tr)+lt*sp2*1.1)*al*hf*(.5+.5*hf);\nc",
+"+=ac*.3*tr*exp(-abs(ds)*60.)*hf;\nvec2 bp=vec2(cos(th)*ab",
+".x,sin(th)*ab.y);\nfloat bd=length(q-bp);\nfloat bf=(1.-sm",
+"oothstep(-.15,.15,sin(th)));\nvec3 bc=mix(ac,lt,.7)*((1.-",
+"smoothstep(.008,.022,bd))*1.6\n+.45*exp(-bd*22.));\nreturn",
+" c+bc*mix(1.-bf,bf,fr);}\nvoid main(){\nfloat mn=min(u_res",
+".x,u_res.y);\nvec2 ar=u_res/mn;\nvec2 p0=(gl_FragCoord.xy*",
+"2.-u_res)/mn;\nfloat por=step(1.2,ar.y);\nfloat R=mix(.46,",
+".56,por);\nvec2 c=vec2(0.,mix(.17,.32,por));\nvec2 pp=p0-(",
+"u_mouse-.5)*.16-c;\nfloat r=length(pp),t=u_time*.3;\nvec3 ",
+"g=u_c[0],ac=pal(2.),mt=pal(3.),lt=pal(u_n-1.);\nfloat z=s",
+"qrt(max(1.-(r*r)/(R*R),0.));\nvec3 n=normalize(vec3(pp/R,",
+"z));\nfloat a=t*.6;\nvec3 m=vec3(n.x*cos(a)+n.z*sin(a),n.y",
+",-n.x*sin(a)+n.z*cos(a));\nvec2 q=m.xy*1.7+m.z*vec2(.6,.3",
+"5);\nfor(int i=0;i<4;i++){q+=.55*vec2(sin(q.y*1.9+t*1.3+f",
+"loat(i)),\ncos(q.x*1.7-t+float(i)*1.7));}\nfloat e=fbm(q+t",
+"*.5);\nfloat rr=length(m.xy);\nvec2 dr=m.xy/(rr+.0001);\nve",
+"c2 rq=dr*2.2+vec2(rr*2.4-t*1.6,rr*.9+t*.3);\nrq+=.5*vec2(",
+"fbm(q+t),fbm(q-t));\nfloat v1=1.-abs(2.*fbm(rq)-1.);\nfloa",
+"t v2=1.-abs(2.*fbm(q*1.5-t*.7)-1.);\nfloat v=max(v1*smoot",
+"hstep(.0,.35,rr),v2*.8);\nfloat v3=1.-abs(2.*fbm(q*2.4+ve",
+"c2(t,-t))-1.);\nfloat v4=1.-abs(2.*fbm(q*5.2+vec2(-t,t*.7",
+"))-1.);\nfloat f1=.9*pow(v,12.)+1.2*pow(v,30.)+.8*pow(v3,",
+"16.)+.5*pow(v4,20.);\nvec3 haze=ramp(clamp(e*1.3-.1,0.,1.",
+"));\nfloat fr=pow(1.-z,2.6);\nfloat sh=.35+.65*smoothstep(",
+"-.35,.85,dot(n,normalize(vec3(-.5,.55,.6))));\nvec3 core=",
+"mix(g*.3,haze*.3,.4+.6*smoothstep(.0,.8,z))*sh;\ncore*=1.",
+"-.75*fr;\ncore+=mix(ac,lt,.35+.4*f1)*f1*(.8+1.2*z);\ncore+",
+"=mix(ac,lt,.5)*exp(-pow(r/R*2.4,2.));\ncore+=ac*exp(-pow(",
+"r/R*1.2,2.))*.25;\nfloat lon=atan(m.x,m.z)*6./6.2832,lat=",
+"asin(clamp(m.y,-1.,1.))*5./1.5708;\nfloat gr=max((1.-smoo",
+"thstep(.0,.05,abs(fract(lon)-.5)-.45)),\n(1.-smoothstep(.",
+"0,.05,abs(fract(lat)-.5)-.45)));\ncore+=mt*gr*.1*smoothst",
+"ep(.0,.5,z);\ncore+=mix(ac,lt,.4)*pow(fr,1.5);\ncore+=lt*(",
+"1.-smoothstep(.0,.05,abs(r-R*.995)))*.5*(.5+.5*n.y);\ncor",
+"e+=lt*pow(max(dot(n,normalize(vec3(-.45,.6,.65))),0.),40",
+".)*.35;\nfloat edge=(1.-smoothstep(R-.008,R,r));\nfloat ha",
+"lo=exp(-max(r-R,0.)*3.6)*(1.-edge);\nvec3 col=g*(1.-.18*l",
+"ength(p0))+mix(ac,lt,.25)*halo*.6;\ncol+=(ringc(pp,R*1.2,",
+".34,t*.5+.4,.9,.0,0.)\n+ringc(pp,R*1.34,.2,-t*.4+2.2,-.7,",
+"2.,0.)\n+ringc(pp,R*1.48,.5,t*.3+4.,.55,4.,0.))*(1.-edge)",
+";\ncol=mix(col,core,edge);\ncol+=ringc(pp,R*1.2,.34,t*.5+.",
+"4,.9,.0,1.)\n+ringc(pp,R*1.34,.2,-t*.4+2.2,-.7,2.,1.)\n+ri",
+"ngc(pp,R*1.48,.5,t*.3+4.,.55,4.,1.);\ncol=1.-exp(-col*1.1",
+");\ncol=pow(col,vec3(1.12));\nfloat D=min(R*1.7,ar.x-.07),",
+"ang=atan(pp.y,pp.x);\nfloat k=ang/6.2832*96.,ti=floor(k);",
+"\nfloat mj=1.-step(.5,mod(ti,8.));\nfloat nz=vn(vec2(ti*.4",
+"5,u_time*1.1));\nfloat tk=(1.-smoothstep(.1,.2,abs(fract(",
+"k)-.5)))\n*step(D-.014-.06*nz*nz-.012*mj,r)*step(r,D);\nfl",
+"oat lit=exp(-mod(u_time*.5-ang,6.2832)*1.1);\ncol+=mix(mt",
+"*.5,ac*1.3,min(lit+nz*nz,1.))*(tk*(.5+.5*mj)\n+(1.-smooth",
+"step(.001,.004,abs(r-D)))*.35);\nvec2 b=abs(p0)-ar+.07;\nc",
+"ol+=mt*.7*max((1.-smoothstep(.002,.005,abs(b.y)))*step(-",
+".12,b.x)\n*step(b.x,.005),(1.-smoothstep(.002,.005,abs(b.",
+"x)))*step(-.12,b.y)\n*step(b.y,.005));\nfloat hy=max(c.y-D",
+"-.17,-ar.y+.14);\ncol+=mix(lt,ac,.35)*hud(p0-vec2(0.,hy))",
+"*.85;\nvec2 rq2=p0-vec2(0.,hy-.09);\nfloat rk=floor(rq2.x/",
+".014+.5);\nfloat rl=step(abs(rk),20.)*(1.-smoothstep(.001",
+"2,.003,abs(rq2.x-rk*.014)))\n*step(abs(rq2.y+.005*step(.5",
+",mod(rk,5.))),.012+.012*(1.-step(.5,\nmod(rk,5.))));\nfloa",
+"t notch=(1.-smoothstep(.003,.01,abs(rq2.x-(fract(u_time*",
+".1)*2.-1.)*.28)))\n*step(abs(rq2.y),.03);\ncol+=mt*.55*rl+",
+"ac*1.4*notch;\ncol+=(h(gl_FragCoord.xy+t)-.5)*.02;\ngl_Fra",
+"gColor=vec4(col,1.);}"
 ].join(""),
 cols:[
 0.0627,0.0824,0.1098,0.1373,0.1686,0.2118,0.9686,0.7882,
@@ -195,11 +197,44 @@ cols:[
 ],
 n:5,scrollRate:0.6,maxDpr:1.5,
 budget:true,force:false,
-atlas:null},el=document.getElementById(C.id);
+atlas:null},s=document.currentScript,
+p=s&&s.previousElementSibling,
+el=p&&p.id===C.id?p:document.getElementById(C.id);
 if(!el)return;
-function still(why){el.setAttribute("data-fx","still");
+var dead=0,held=false,unpress=null;
+function mfStop(el,set){
+if(!el.closest)return function(){};
+if(el.closest("[data-mf-block]")){var r=document.documentElement;
+var t=function(){set(r.hasAttribute("data-mf-paused"));};
+var o=new MutationObserver(t);
+o.observe(r,{attributeFilter:["data-mf-paused"]});t();
+return function(){o.disconnect();};}
+var a=el.closest("[lang]"),w=/^ar/i.test(a?a.getAttribute("lang"):"")?
+["إيقاف مؤقت","تشغيل"]:
+["Pause","Play"];
+var i=["<svg width=\"20\" height=\"20\" fill=\"currentColor\"><p"
++"ath d=\"M5 4h3v12H5zm7 0h3v12h-3z\"/></svg>",
+"<svg width=\"20\" height=\"20\" fill=\"currentColor\"><p"
++"ath d=\"M6 4l10 6-10 6z\"/></svg>"];
+var b=document.createElement("button"),p=false;b.type="button";
+b.setAttribute("data-mf-stop","");
+b.style.cssText=
+"width:44px;height:44px;padding:0;border-radius:50%"
++";cursor:pointer;color:var(--mf-fg,var(--fg,CanvasT"
++"ext));background:color-mix(in srgb,var(--mf-bg,var"
++"(--bg,Canvas)) 70%,transparent);border:1px solid c"
++"olor-mix(in srgb,currentColor 45%,transparent);pos"
++"ition:absolute;top:8px;inset-inline-end:8px;z-inde"
++"x:2147483000;";
+var d=function(){var v=w[+p];b.innerHTML=i[+p];b.title=v;
+b.setAttribute("aria-label",v);};
+b.onclick=function(){p=!p;d();set(p);};
+d();el.appendChild(b);return function(){b.remove();};}
+function still(why){dead=1;el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");
-if(c)c.remove();}
+if(c)c.remove();
+if(unpress)unpress();var x=gl&&gl.getExtension("WEBGL_lose_context");
+if(x)x.loseContext();}
 var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
 var cv=document.createElement("canvas"),gl=null;
 try{gl=cv.getContext("webgl",{antialias:false,
@@ -234,6 +269,8 @@ var uT=U("u_time"),uR=U("u_res"),uM=U("u_mouse"),uS=U("u_scroll");
 cv.setAttribute("aria-hidden","true");
 cv.style.cssText="position:absolute;inset:0;width:100%;height:100%";
 el.appendChild(cv);el.setAttribute("data-fx","live");
+unpress=mfStop(el,function(on){held=on;last=0;
+if(on)stop();else go();});
 var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
 var t0=performance.now();
 el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
@@ -243,7 +280,10 @@ var w=Math.max(1,Math.round(el.clientWidth*d)),
 h=Math.max(1,Math.round(el.clientHeight*d));
 if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
 function stop(){cancelAnimationFrame(raf);raf=0;}
-function go(){if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(tick);}
+cv.addEventListener("webglcontextlost",function(e){
+if(dead)return;e.preventDefault();stop();still("context-lost");});
+function go(){if(!dead&&!raf&&!held&&seen&&!document.hidden)
+raf=requestAnimationFrame(tick);}
 function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
 gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);
 gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);
@@ -265,8 +305,6 @@ go();})();</script>
 <div class="copy">
 <h1>Energy you can feel.</h1>
 <p>A live orb in your brand colours. It follows the pointer.</p>
-<div class="btns"><a href="#">Start a project</a>
-<a href="#">See the work</a></div>
 </div>
 </main>
 <div class="tag">Plasma orb</div>

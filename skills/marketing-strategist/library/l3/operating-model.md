@@ -21,7 +21,7 @@ scale; and write the choice with its cost.
    [judgment]
 3. **Cost view.** Rule: compare a year of the in-house version (salary
    with allowances and visa and insurance costs at the client's own
-   rates, tools, management time) with the agency retainer plus
+   rates, tools, management time) with the agency package plus
    client management time. Depart: under about three jobs of work, an
    agency is cheaper than a hire at most firms. [judgment] The client's
    finance owner supplies the cost figures; none are held here.

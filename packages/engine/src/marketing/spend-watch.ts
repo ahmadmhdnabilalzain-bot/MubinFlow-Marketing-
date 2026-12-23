@@ -105,7 +105,9 @@ export function spendWithinMonthly(monthly: number, month: string,
   { ok: true; left: number } | MarketingRefusal<"over-monthly-figure"> {
   const spent = sumDays(rows.filter((r) => r.date.startsWith(month))).spend;
   const left = minor(monthly) - spent;
-  if (!(monthly > 0) || ask < 0 || minor(ask) > left) {
+  // a figure that is not a number allows nothing
+  if (!Number.isFinite(left) || !Number.isFinite(ask) || !(monthly > 0)
+    || ask < 0 || minor(ask) > left) {
     return marketingRefuse("over-monthly-figure",
       `${fmt(spent)} spent of the client's ${fmt(minor(monthly))} for `
       + `${month}; ${fmt(minor(ask))} more is refused.`);

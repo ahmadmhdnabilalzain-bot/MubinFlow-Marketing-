@@ -1,0 +1,15 @@
+{
+ "plan": {
+  "endpoint": "meta/muse-video-2/video-to-video",
+  "usdMillionths": 723200,
+  "fields": [
+   "video_urls",
+   "reference_audio_urls"
+  ]
+ },
+ "run": {
+  "id": "01a29550-692b-7e73-b84e-3455d93f5a4e",
+  "usdMillionths": 723200,
+  "bytes": 4303539
+ }
+}

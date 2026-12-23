@@ -1,0 +1,121 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { loadApprovals } from './lib/approvals.mjs';
+import { approve } from './lib/approval-run.mjs';
+import { parseAnswer, seatAsk, taskOf } from './lib/approval-seats.mjs';
+
+const root = new URL('..', import.meta.url).pathname;
+const matrix = loadApprovals(root);
+const agents = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'))
+  .agents.map((a) => a.id);
+const A = 'website-concept';
+
+/** A scripted ask: answers by seat and kind, in order. */
+const script = (plan, seen = []) => async (i) => {
+  seen.push(`${i.kind}:${i.seat}`);
+  const q = plan[`${i.kind}:${i.seat}`];
+  assert.ok(q?.length, `no answer left for ${i.kind}:${i.seat}`);
+  return q.shift();
+};
+const v = (verdict, extra = {}) => ({ verdict, reasons: [verdict], ...extra });
+const st = (stance) => ({ stance, reasons: [stance] });
+
+test('4rd: a seat sends it back with reasons, then approves', async () => {
+  const sent = [];
+  const r = await approve({ artifact: A, matrix, agents,
+    rework: async (a, reasons, seat) => sent.push({ a, reasons, seat }),
+    ask: script({ 'review:creative-director': [
+      v('return', { reasons: ['the story is thin'] }), v('approve')] }) });
+  assert.equal(r.status, 'signed-off');
+  assert.equal(r.by, 'creative-director');
+  assert.deepEqual(sent, [{ a: A, reasons: ['the story is thin'],
+    seat: 'creative-director' }]);
+  assert.deepEqual(r.records.map((x) => x.kind), ['return', 'approval']);
+  assert.ok(r.records.every((x) => x.decidedBy === 'creative-director'));
+});
+
+test('4rd: a consult is filed with the answer, then it decides', async () => {
+  const r = await approve({ artifact: A, matrix, agents, ask: script({
+    'review:creative-director': [
+      v('consult', { consult: { seat: 'copywriter', question: 'tone?' } }),
+      v('approve')],
+    'consult:copywriter': [st('approve')] }) });
+  assert.equal(r.status, 'signed-off');
+  const c = r.records.find((x) => x.kind === 'consult');
+  assert.equal(c.seat, 'copywriter');
+  assert.equal(c.question, 'tone?');
+  const ap = r.records.at(-1);
+  assert.equal(ap.consults[0].seat, 'copywriter');
+});
+
+test('4rd: a consult of a seat outside the matter is refused', async () => {
+  await assert.rejects(approve({ artifact: A, matrix, agents,
+    ask: script({ 'review:creative-director': [v('consult',
+      { consult: { seat: 'ppc-specialist', question: 'x' } })] }) }),
+  /may not consult/);
+});
+
+test('4rd: a disagreement escalates to the next senior seat', async () => {
+  const seen = [];
+  const r = await approve({ artifact: A, matrix, agents,
+    ask: script({
+      'review:creative-director': [
+        v('consult', { consult: { seat: 'copywriter', question: 'ok?' } }),
+        v('approve')],
+      'consult:copywriter': [st('return')],
+      'review:managing-director': [v('approve')] }, seen) });
+  assert.equal(r.status, 'signed-off');
+  assert.equal(r.by, 'managing-director');
+  const kinds = r.records.map((x) => `${x.kind}:${x.seat}`);
+  assert.ok(kinds.includes('escalation:creative-director'));
+  const up = r.records.find((x) => x.kind === 'escalation');
+  assert.equal(up.to, 'managing-director');
+  assert.match(up.reasons[0], /disagreement with copywriter/);
+  assert.equal(seen.at(-1), 'review:managing-director');
+});
+
+test('4rd: doubt escalates; two returns escalate', async () => {
+  const d = await approve({ artifact: A, matrix, agents, ask: script({
+    'review:creative-director': [v('doubt')],
+    'review:managing-director': [v('approve')] }) });
+  assert.equal(d.by, 'managing-director');
+  const t = await approve({ artifact: A, matrix, agents, ask: script({
+    'review:creative-director': [v('return'), v('return')],
+    'review:managing-director': [v('approve')] }) });
+  assert.equal(t.by, 'managing-director');
+  assert.equal(t.records.filter((x) => x.kind === 'return').length, 2);
+  assert.match(t.records.find((x) => x.kind === 'escalation').reasons[0],
+    /2 returns/);
+});
+
+test('4rd: the final seat decides; two returns hold it', async () => {
+  const r = await approve({ artifact: 'budget-allocation', matrix, agents,
+    ask: script({ 'review:managing-director': [v('doubt'), v('return'),
+      v('return')] }) });
+  assert.equal(r.status, 'held');
+  assert.equal(r.by, 'managing-director');
+  assert.ok(r.records.every((x) => agents.includes(x.decidedBy)));
+});
+
+test('4rd: an unknown verdict or stance is refused', async () => {
+  await assert.rejects(approve({ artifact: A, matrix, agents,
+    ask: async () => ({ verdict: 'shrug' }) }), /not allowed/);
+});
+
+test('4rd: the seat call checks the model and parses the answer', async () => {
+  const call = async () => ({ model: 'claude-opus-5-6', costUsd: 0.01,
+    text: 'sure {"verdict":"approve","reasons":["ok"]}' });
+  const ask = seatAsk({ root, docOf: () => 'doc', call });
+  const r = await ask({ kind: 'review', seat: 'creative-director',
+    artifact: A, positions: [] });
+  assert.equal(r.verdict, 'approve');
+  const wrong = seatAsk({ root, docOf: () => 'doc',
+    call: async () => ({ model: 'claude-haiku-5-5', text: '{}' }) });
+  await assert.rejects(wrong({ kind: 'review', seat: 'creative-director',
+    artifact: A }), /answered by/);
+  assert.throws(() => parseAnswer('no json'), /no JSON/);
+  assert.match(taskOf({ kind: 'consult', seat: 'copywriter',
+    asker: 'creative-director', question: 'tone?', positions: [] }, 'd'),
+  /tone\?/);
+});

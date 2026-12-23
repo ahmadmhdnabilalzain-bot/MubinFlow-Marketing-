@@ -1,5 +1,7 @@
 # Engagement log (`engagement-log`)
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2027-05-09
 - Author: `community-manager`

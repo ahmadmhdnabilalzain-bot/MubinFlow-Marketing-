@@ -18,8 +18,10 @@ export type Code = MarketingConnectorCode;
 export type Ans<T extends object> = Promise<MarketingAnswer<T, Code>>;
 export type Json = Record<string, any>;
 
-/** Error codes the rate-limit page lists as throttling. */
-const THROTTLE = new Set([4, 17, 32, 341, 613]);
+/** Error codes the rate-limit page lists as throttling, the business
+ * use case ones of ads included (read 2026-12-23). */
+const THROTTLE = new Set([4, 17, 32, 341, 613, 80000, 80001, 80002,
+  80003, 80004, 80005, 80006, 80008, 80009, 80014]);
 /** Error codes and subcodes the error page ties to a token. */
 const TOKEN = new Set([102, 190]);
 const TOKEN_SUB = new Set([458, 459, 460, 463, 464, 467, 492]);
@@ -128,6 +130,8 @@ export type Send = {
   form?: Record<string, string | number | boolean>;
   /** Raw bytes and their content type, for an upload. */
   bytes?: { data: Uint8Array; type: string };
+  /** A file on disk sent as the body, in pieces, with its type. */
+  file?: { path: string; size: number; type: string };
   /** Another host (an upload host) and the word before the token. */
   host?: string; scheme?: "Bearer" | "OAuth";
   /** A whole address, for an upload host (its path is checked by the
@@ -155,14 +159,15 @@ export async function send(ctx: MetaCtx, w: Who, token: string, c: Send,
   const form = c.form ? new URLSearchParams(Object.entries(c.form)
     .map(([k, v]) => [k, String(v)])).toString() : undefined;
   const body = c.bytes?.data ?? (form ? enc(form) : undefined);
-  const type = c.bytes?.type ?? (form ? "application/x-www-form-urlencoded"
-    : undefined);
+  const type = c.bytes?.type ?? c.file?.type ?? (form
+    ? "application/x-www-form-urlencoded" : undefined);
   let res: HttpResponse;
   try {
     if (ctx.slow) await (ctx.o.sleep ?? sleep)(SLOW_GAP_MS);
     res = await ctx.http({ method: c.method, url,
       ...(c.timeoutMs ? { timeoutMs: c.timeoutMs } : {}), maxBytes:
       ctx.o.maxBytes ?? DEFAULT_MAX_BYTES, ...(body ? { body } : {}),
+    ...(c.file ? { file: { path: c.file.path, size: c.file.size } } : {}),
     headers: { ...(token ? { authorization:
       `${c.scheme ?? "Bearer"} ${token}` } : {}),
     accept: "application/json", ...(type ? { "content-type": type } : {}),
@@ -176,7 +181,9 @@ export async function send(ctx: MetaCtx, w: Who, token: string, c: Send,
   try {
     return marketingOk({ json: JSON.parse(dec(res.body)) as Json });
   } catch {
-    return marketingRefuse("platform-error", "Meta's answer was not JSON");
+    // A write may have taken: it is treated as no answer at all.
+    return marketingRefuse("platform-error",
+      "Meta gave no answer that can be read: it was not JSON");
   }
 }
 

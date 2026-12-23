@@ -49,7 +49,7 @@ appointment" as the measure.
 ## Catalogue
 
 Three tiers: a paid diagnostic (AED 6,000 to 9,000, two weeks), a core
-retainer (paid media, tracking, monthly report) and a growth retainer
+package (paid media, tracking, monthly report) and a growth package
 (core plus search content, Arabic and English social, email). Projects
 only for repeatable work: tracking set-up and a landing-page sprint.
 
@@ -58,13 +58,13 @@ shown to buyers); it is sold only inside the package all in one plus
 full rework, itemised on its own fixed price. Removals: website builds
 move to a fixed-scope landing-page sprint priced from a new sheet,
 so full site builds are declined or partnered; social content is
-sold as the two fixed-price packages (16 pieces AED 5,000, 24 pieces
-AED 8,000, no VAT charged), with one free revision; other AI-assisted
+sold as the two fixed-price packages (16 pieces AED 5,000, 30 pieces
+AED 8,000, no VAT charged), with two rounds; other AI-assisted
 packages are costed where the approval rate supports it ([AI package
 pricing](../playbooks/ai-package-pricing.md)).
 
 Check: every item has counts, price, hours and an owner; capacity
-covers twice the core retainer's volume; the Account Manager explains
+covers twice the core package's volume; the Account Manager explains
 each in two sentences. Twelve priced items for 14 clients is at the
 limit; cut to nine.
 

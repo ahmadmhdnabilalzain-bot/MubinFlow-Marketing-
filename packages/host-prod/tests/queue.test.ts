@@ -28,7 +28,8 @@ describe("the table of kinds is data", () => {
     expect(Object.keys(k).sort()).toEqual(["agent-run", "alarm-pass",
       "alert-pass", "daily-read", "due-action", "finish-act",
       "grant-renewal",
-      "payment-callback", "post-read"]);
+      "payment-callback", "post-read", "profile-study", "social-post",
+      "website-order-start"]);
     expect(k["due-action"]!.priority).toBe(PRIORITY.person);
     expect(h.queue.settings.kinds["agent-run"]).toBe(6);
     await expect(h.queue.enqueue({ client: "demo-bakery",

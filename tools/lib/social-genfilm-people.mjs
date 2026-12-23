@@ -1,0 +1,87 @@
+// People in a generated film against the owner's bar (LEDGER 4zj, 4ox):
+// the video viewer writes what each shot shows of its people, and a
+// judge seat weighs those words against the same bar as a picture. No
+// frame is cut for any model. A shot that looks made never reaches the
+// client; the judge sees shots before captions and screens are laid on.
+import { meteredAsk } from './people-read.mjs';
+import { ADULTS, adultsSeen, BAR } from './people-judge.mjs';
+import { judged } from './people-shoot.mjs';
+import { watchPeople } from './motion-people.mjs';
+
+const unread = (why) => Object.assign(new Error(`${why}, so nobody looked `
+  + 'at the shot'), { unreadable: true });
+
+const TASK = (seen) => `${BAR}You did not see the film. A viewer who did `
+  + 'wrote down what its people look like; it judged nothing. Would a person '
+  + 'scrolling take these people for real? Answer no only for a tell a '
+  + 'viewer would notice (waxy or embossed skin, dead eyes, painted hair, '
+  + 'wrong anatomy, a second copy of a person, warping, lips off the sound, '
+  + 'garbled words). Answer one JSON object only: {"believed":true|false,'
+  + '"tells":[{"where","tell"}],"change":"the words to add to the prompt so '
+  + 'the next take has none of them"}.\n\nWHAT WAS SEEN:\n'
+  + seen.map((x) => `- ${x}`).join('\n');
+
+async function described(watch, file) {
+  const got = await watch(file);
+  if (got?.youngest === 'nobody') return got;
+  if (typeof got?.youngest !== 'number' || !Array.isArray(got.seen)
+    || !got.seen.some((x) => String(x).trim())) {
+    throw unread('the viewer described no person');
+  }
+  return got;
+}
+
+async function verdict(ask, model, seen) {
+  const r = await ask({ step: 'judge', model, task: TASK(seen), files: [] });
+  let a;
+  try { a = JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]); } catch {
+    throw unread('the judge gave no answer to read');
+  }
+  if (typeof a.believed !== 'boolean') throw unread('the judge gave no '
+    + 'verdict');
+  return a;
+}
+
+/** The port: `{ believed, change }` of one shot. `watch(file)` is the
+ * video viewer; `ask` the judge seat, on `model`. */
+export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
+  const got = await judged((f) => described(watch, f), file);
+  if (got.youngest === 'nobody') return { believed: true };
+  const a = await judged((s) => verdict(ask, model, s), got.seen);
+  if (!adultsSeen(got)) return { believed: false, change: ADULTS };
+  return { believed: a.believed, change: a.change || (a.tells ?? [])
+    .map((t) => `${t.where}: ${t.tell}`).join('; ') };
+};
+
+/** The real viewer and judge seat of an order. */
+export function filmJudges({ job, dir }) {
+  const seat = meteredAsk(job);
+  return { watch: (file) => watchPeople(file, { job, dir,
+    step: 'social-film-people', role: 'motion-notes',
+    service: 'social-content' }),
+  async ask(call) {
+    const { loopConfig, loopModels } = await import(
+      './gen-loop-config.mjs');
+    return seat({ ...call, model: loopModels(loopConfig()).review });
+  } };
+}
+
+/** '' when every shot passes, else why the film is stopped. Every shot
+ * is looked at, and the store is told which were refused. A refused
+ * extension that holds its source takes the source shot with it. */
+export async function shotsLookMade(made, d) {
+  if (!d.looksReal) return '';
+  const ok = [], no = [], why = [];
+  for (const [i, s] of made.entries()) {
+    if (s.absorbed || d.refusals?.passed(s.file)) continue;
+    const v = await d.looksReal(s.file, s.seconds);
+    if (v.believed) { ok.push(s); continue; }
+    const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
+    no.push(...also.map((x) => ({ id: x.id, scene: x.scene,
+      why: v.change ?? '' })));
+    why.push(`shot ${s.id} looks made: ${v.change ?? ''}`);
+  }
+  d.refusals?.judged({ ok, no });
+  return why.length ? `${why.join('; ')} (LEDGER 4zj), so the film is not `
+    + 'shown' : '';
+}

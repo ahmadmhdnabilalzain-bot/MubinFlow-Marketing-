@@ -1,11 +1,13 @@
 // What the proofs share: a run folder outside the repository, a
 // made-up client's decisions file, and a scripted stand-in for the
 // model that goes through the real runner and the real tool host.
+import "../../../tools/lib/gen-loop-open-testkit.mjs";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { MarketingTask } from "@payroll/contract";
+import type { MarketingClock } from "@payroll/marketing/marketing";
 import type { ModelSession } from "@payroll/marketing-runner";
 import { scriptOf } from
   "../../marketing/tests/marketing/services/m2a-kit";
@@ -20,6 +22,19 @@ export const CLIENT = "demo-bakery";
 
 export const tempRun = () =>
   mkdtempSync(path.join(tmpdir(), "pilot-test-"));
+
+/** The real time of day, on a day inside the made-up period: moved by
+ * whole days, so that two processes agree and no test depends on
+ * today's date. */
+export function pinnedClock(start = "2026-12-07T09:00:00.000Z"):
+MarketingClock {
+  const day = 86_400_000;
+  const off = Math.round((Date.parse(start) - Date.now()) / day) * day;
+  const at = (more = 0) => new Date(Date.now() + off + more);
+  return { now: async () => ({ ok: true, instant: at().toISOString() }),
+    localDate: async () => ({ ok: true,
+      date: at(4 * 3_600_000).toISOString().slice(0, 10) }) };
+}
 
 const money = (fils: number) => `${Math.floor(fils / 100)}.${
   String(fils % 100).padStart(2, "0")}`;

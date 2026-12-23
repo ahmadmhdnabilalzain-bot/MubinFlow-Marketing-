@@ -44,7 +44,12 @@ reader will look for it.
    Done when the look is one line a model can obey.
 3. Design coverage scene by scene
    ([design coverage](design-coverage.md)). Done when each scene has a
-   master, its singles and its inserts, each with a reason.
+   master, its singles and its inserts, each with a reason. Name the
+   craft lines the coverage uses from the [craft index](
+   ../../generation-specialist/frameworks/craft-camera-colour-index.md)
+   in one line, "Craft lines used:", for example CAM-SZ-1, CAM-SZ-2,
+   CAM-MV-1, CAM-LT-1, CAM-CT-2, CAM-CR-1, CAM-CL-3. A reviewer cites
+   a line by its id when a shot breaks it.
 4. Choose a route for each part and write the reason. Routes are drawn
    in code, filmed by a person, generated, supplied by the client. The
    model for a generated part comes from the `media-generation` pack
@@ -98,8 +103,8 @@ reader will look for it.
 ## Decision points
 
 - Average under the sheet's bar, or a line at 3 or below: the plan is
-  returned to you; fix that line first. The pass mark is 90 for the
-  leading piece and 85 otherwise, and the recorded score is the
+  returned to you; fix that line first. The pass mark is 90 for every
+  piece, and the recorded score is the
   `creative-director`'s, not yours.
 - The host gives no estimate: stop and ask; do not guess one.
 - Steps sum above the estimate: cut a class's shots or ask the
@@ -152,7 +157,7 @@ a day for a campaign's pieces planned together.
 ## Choosing
 
 - **Return to you** fits an average under the bar or a line at 3 or
-  below; **sign off** fits 90 for the leading piece and 85 for the rest.
+  below; **sign off** fits a score of 90 or more, for every piece.
 - **Cut a class's shots or change the estimate** fits steps above the
   estimate; trimming attempts below a class's need is rejected because it
   moves the cost into rework.

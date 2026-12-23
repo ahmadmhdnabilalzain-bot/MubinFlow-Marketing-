@@ -24,9 +24,8 @@ framework.
    are licensed as stated; no generated picture is in the mark; no
    claim of registrability or uniqueness. Done when the line is in the
    guidelines and the hand-over message.
-4. Add the editable masters note: SVG and PDF open in Illustrator and
-   Affinity; a native Illustrator file is not written and can be
-   made on request with a paid tool, quoted separately [S12][S13].
+4. Add the editable masters note: the SVG, EPS and PDF masters open
+   in Illustrator and Affinity [S12][S13].
 5. Write the trade mark note (trade mark hand-over framework): a
    one-page "before you register" for the client's own step. Done
    when it ends with the not-legal-advice line.
@@ -34,29 +33,39 @@ framework.
    and dates, never described as a native or a person's check.
 7. Request `hand-over-logo-files` with `release_request`, naming the
    `ref` of the file set; the message lists what is in the folder,
-   what the one revision covered, and how to ask for more (change
-   order). Prepared, stopped: a person releases. Done when the
-   client confirms receipt and opens a file.
+   what the two revision rounds covered, and how to ask for more
+   (new order). Prepared, stopped: the senior agent on the org chart
+   releases it (4qp). Done when the client confirms receipt and opens
+   a file.
 8. Close the job record and send the `service-update` closing line.
    Done when the record shows delivered and the revision used.
 
 ## Logo package: after the client confirms the logo
 
-The AED 1,500 logo package is the logo, three business card drafts and
-the company stamp, at one price. The logo comes first. Once the client
-confirms the logo and the files below are handed over, the job passes
-to the business kit designer (`business-kit-designer`) for the cards
-and the stamp. Say this in the hand-over message, with what the client
-must give next: the details for the cards, a copy of the trade licence
-for the stamp. Printing and making the physical stamp are not included.
+The logo package is the logo plus the full identity (fonts, colours
+and a short guide), business cards, email signatures and the company
+stamp (4hm, 4ht, 4hu, 4rw). The logo comes first. Once the client
+confirms the logo and the files are handed over, the job passes to
+the business kit designer (`business-kit-designer`) for the cards,
+the email signatures and the stamp. Say this in the hand-over
+message, with what the client must give next:
 
-Logo hand-over files, each present once:
-- Print formats: PDF and SVG vector masters, and print-ready CMYK PDF.
-- Screen formats: PNG at the sizes in the matrix, SVG, and favicon.
-- Each in full colour, one colour (black and white), and reversed
-  (for dark grounds).
-- A one-page guide with the colour codes (HEX, RGB, CMYK) and the
-  fonts, from the short guidelines.
+- the details for the cards, one name or more: name, title, phone,
+  email, website; an address only for a shop or clinic;
+- the details for each email signature: name, title, phone, website
+  and the mail program in use;
+- a copy of the trade licence, for the stamp only. The licence is
+  taken for the invoice (4gh); the company stamp is the one thing
+  that also needs it (4hw): no licence, no stamp.
+
+The cards are three business card drafts, one chosen. Printing and
+making the physical stamp are not included.
+
+The files, each present once, are listed in the
+[file matrix](../frameworks/file-matrix.md); do not restate the list
+here. The one-page guide carries the colour codes (HEX, RGB, CMYK),
+the nearest Pantone reference for each colour, labelled "confirm on
+the swatch book", and the fonts, from the short guidelines.
 
 ## Decision points
 

@@ -4,6 +4,7 @@
 // page's verdict is also filed on the job, where the client's final
 // approval reads it; a picture's stays on the order, where the sign-off
 // and the send read it. Run with `node --import tsx`.
+import { OWNER_ONLY, ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import { deliveryCommand } from './delivery-dispatch.mjs';
 
@@ -16,6 +17,7 @@ const refuse = (problems) => {
 export async function floorCommand(file, verdictFile, opts) {
   const c = await import(pkg('contract/src/index.ts'));
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (ownerJudges(order)) return refuse([`floor gate: ${OWNER_ONLY}`]);
   const v = JSON.parse(fs.readFileSync(verdictFile, 'utf8'));
   const ok = c.MarketingFloorVerdict.safeParse(v);
   if (!ok.success) {

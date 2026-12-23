@@ -1,0 +1,34 @@
+{
+  "note": [
+    "Door prefix ceiling, tokens a service, counted offline by",
+    "tools/lib/token-count.mjs (cl100k_base, gpt-tokenizer, MIT).",
+    "Lead reviews a raise."
+  ],
+  "ceilings": {
+    "website": 110039,
+    "logo-and-identity": 97118,
+    "social-content": 117814,
+    "seo-geo": 75636,
+    "social-campaigns": 79323,
+    "ugc-photo-video": 93596
+  },
+  "raised": [
+    {
+      "date": "2026-12-23",
+      "by": "lead",
+      "rule": "4yi",
+      "services": [
+        "website",
+        "social-content",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video"
+      ],
+      "why": [
+        "The rules, bans and guides an agent must read grew by 2 to",
+        "3 per cent since 21 December. Nothing an agent reads is cut for",
+        "size; the ceiling is the measured size plus 5 per cent."
+      ]
+    }
+  ]
+}

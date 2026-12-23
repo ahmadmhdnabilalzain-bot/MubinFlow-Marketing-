@@ -10,11 +10,13 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import {
-  fetchHttp, goLive, hashOf, PRE_LAUNCH, systemResolver, withTimeout,
+  fetchHttp, fingerprintOf, goLive, PRE_LAUNCH, systemResolver, withTimeout,
 } from "@payroll/marketing-site-deploy";
 import { marketingLaunchProblems } from "@payroll/marketing/marketing";
-import { jobAct, jobLiveCheck, jobOf } from "../src/server/data/mine-job";
+import { jobAct, jobOf } from "../src/server/data/mine-job";
+import { autoLiveCheck } from "../src/server/job-delivery";
 import { buildName } from "../src/server/job-delivery";
+import { payByEvent } from "../tests/pay-by-event";
 import { CLIENT, jobWorld } from "../tests/job-world";
 import {
   file, hostRef, on, opts, reply, scripted,
@@ -43,7 +45,7 @@ async function main() {
   const w = await jobWorld();
   log("1 the pick opened the job, named by the order", {
     job: w.job, order: w.orderId });
-  await w.w.flow.markPaid(CLIENT, w.orderId, "operator-own");
+  await payByEvent(w.w, CLIENT, w.orderId);
   const hosted = await jobAct(w.owner, CLIENT, w.job, "saveHosting",
     form({ host: "cloudflare", registrar: "Cloudflare", domain }));
   const v = await jobOf(w.owner, CLIENT, w.job);
@@ -68,16 +70,16 @@ async function main() {
   on("POST", "/promote/", reply(200, {})),
   (r: { url: string }) => r.url.startsWith("https://demobakery.example")
     ? reply(200, "Demo Bakery") : undefined);
+  const sent = files.map((f) => file(f.path, "")).map((f, i) => (
+    { ...f, bytes: files[i]?.bytes ?? f.bytes }));
   const live = await goLive(opts(host.http), { host: hostRef("vercel"),
-    files: files.map((f) => file(f.path, "")).map((f, i) => (
-      { ...f, bytes: files[i]?.bytes ?? f.bytes })),
+    files: sent, config: null,
     backup: { files: [], notes: [], limits: [], liveRef: "dpl_old" },
     record: { takenAt: new Date(Date.now() - 600_000).toISOString(),
       hash: "h", fileCount: 0, limits: [], liveRef: "dpl_old",
       rehearsal: { state: "platform-rollback" } },
     release: { classId: "publish-page-or-site-change", by: "client-owner",
-      at: "t", planHash: hashOf(files.map((f) => [f.path,
-        f.bytes.length])) },
+      at: "t", planHash: fingerprintOf(sent, null) },
     preLaunch: pre, stagingProved: true, now: Date.now(),
     smoke: { base: "https://demobakery.example", pages: ["/"],
       marker: "Demo Bakery" },
@@ -86,8 +88,7 @@ async function main() {
     { ok: live.ok, folder: buildName(w.job) });
   log("5 the client says done: what is still wrong, or ready",
     await jobAct(w.owner, CLIENT, w.job, "checkConnected", form({})));
-  const op = await jobLiveCheck(w.operator, CLIENT, w.job, form({
-    domain: standIn, "points-at": ips[0] ?? "", version: "1" }));
+  const op = await autoLiveCheck(w.kit, CLIENT, w.job);
   log("6 live check read the folder the deploy wrote", op);
   log("7 launch problems", await marketingLaunchProblems(
     w.kit.ports.store, CLIENT, w.job));

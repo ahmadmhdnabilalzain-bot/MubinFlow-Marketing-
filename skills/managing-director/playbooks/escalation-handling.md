@@ -194,11 +194,11 @@ scheduled item and will send you the revised plan today."
 Note: "As discussed, the post is unpublished (11:20). Fourteen items
 re-checked; five changed. Posting after sunset only until Eid."
 
-Case B: Dubai gym prospect sent an offer of AED 4,000 a month where the
+Case B: Dubai gym prospect sent an offer of AED 4,000 per period where the
 owner's price is AED 6,200 (sheet AED 1,240 of cost).
 1. Call the same day. Script: "This is the managing director. The
    offer you received was our mistake. The price for that scope is
-   AED 6,200 a month. I can offer the same scope with fewer
+   AED 6,200 per period. I can offer the same scope with fewer
    languages on a new sheet, or the full scope at AED 6,200."
 2. Never say "the agent had no authority".
 3. Note: both options in writing, valid seven days. Agent's limit
@@ -232,7 +232,7 @@ or any level), the same hour:
 ### Credit rule
 
 A large service failure caused by the agency's own process earns a
-credit up to 25% of one month's fee, once (AED 64,000 a month gives AED
+credit up to 25% of one period's price, once (AED 64,000 per period gives AED
 16,000). A demand up to the contract cap is settled by you on the record,
 not conceded in the first hours and not accepted in writing before the
 root cause is known.

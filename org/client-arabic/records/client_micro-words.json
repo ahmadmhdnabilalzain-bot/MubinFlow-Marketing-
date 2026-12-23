@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "subject": "client:micro-words",
+ "textHash": [
+  "a85caf7c7531b615ccdb4d9d4f6de23d36ad78756c3e99c34ce2",
+  "f7be538773cf"
+ ],
+ "lines": [
+  {
+   "id": "client.micro-words.on",
+   "ar": "مفعّل",
+   "en": "On"
+  },
+  {
+   "id": "client.micro-words.off",
+   "ar": "متوقف",
+   "en": "Off"
+  },
+  {
+   "id": "client.micro-words.close",
+   "ar": "إغلاق",
+   "en": "Close"
+  },
+  {
+   "id": "client.micro-words.previous",
+   "ar": "الصفحة السابقة",
+   "en": "Previous page"
+  },
+  {
+   "id": "client.micro-words.next",
+   "ar": "الصفحة التالية",
+   "en": "Next page"
+  },
+  {
+   "id": "client.micro-words.page",
+   "ar": "صفحة",
+   "en": "Page"
+  },
+  {
+   "id": "client.micro-words.increase",
+   "ar": "زيادة",
+   "en": "Increase"
+  },
+  {
+   "id": "client.micro-words.decrease",
+   "ar": "إنقاص",
+   "en": "Decrease"
+  },
+  {
+   "id": "client.micro-words.pagination",
+   "ar": "التنقل بين الصفحات",
+   "en": "Pagination"
+  },
+  {
+   "id": "client.micro-words.breadcrumb",
+   "ar": "مسار التنقل",
+   "en": "Breadcrumb"
+  },
+  {
+   "id": "client.micro-words.showPath",
+   "ar": "إظهار المسار كاملًا",
+   "en": "Show full path"
+  },
+  {
+   "id": "client.micro-words.cancel",
+   "ar": "إلغاء",
+   "en": "Cancel"
+  },
+  {
+   "id": "client.micro-words.confirm",
+   "ar": "تأكيد",
+   "en": "Confirm"
+  }
+ ],
+ "date": "2026-12-21T05:06:51.024Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "184a1800d6205c0a0d0edabafe59aac5d50105907163a0c9564a",
+    "75b6be8fa405"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.micro-words.showPath",
+       "excerpt": "كاملاً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"كاملًا\"\n      "
+       ],
+       "fix": "كاملًا",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.micro-words.showPath",
+       "fault": [
+        "F1 was neither cleared nor put right: ",
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"كاملًا\"\n      "
+       ],
+       "fix": "كاملًا"
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-21T05:06:25.942Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "a85caf7c7531b615ccdb4d9d4f6de23d36ad78756c3e99c34ce2",
+    "f7be538773cf"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:06:43.794Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:06:51.024Z"
+    }
+   ]
+  }
+ ]
+}

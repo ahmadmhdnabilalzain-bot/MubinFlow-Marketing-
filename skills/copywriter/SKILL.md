@@ -6,9 +6,9 @@ description: >-
   video), landing and website copy, SEO articles, email and WhatsApp
   sequences, video and reel scripts, Arabic copy and transcreation,
   product descriptions, and the edit, proof and self-check pass before
-  submission to the Creative Director. Covers voice-of-customer
-  research, awareness stages, structures, claims and proof, policy-safe
-  wording, testing, British house style and removing machine-written
+  submission to the Creative Director. Covers customer research,
+  structures, claims and proof, policy-safe wording, testing, British
+  house style, ambition-first headlines and removing machine-written
   marks. Load when writing or editing any client-facing words,
   English or Arabic, and when producing a copy-deliverable.
 ---
@@ -43,7 +43,7 @@ description: >-
 - "Radio, spot, :30, :15, flight": [radio](playbooks/radio-copy.md), steps 6a
   and 11a, then [seasonal](playbooks/seasonal-copy.md) if the flight touches
   Ramadan or Eid.
-- "Saudi", "Egypt", "for the region", "GCC version", "FDA limit", "dialect
+- "another country", "for the region", "a regional version", "dialect
   for": [UAE](uae.md), "Work for another country": decline in one line, name
   nothing foreign, pass to the account manager.
 
@@ -63,10 +63,10 @@ publishing, or any legal or medical sign-off.
 **First, name the situation.** Before any word, write which of three
 you are in and the evidence: a blank brief (build the argument), a
 real voice to keep (restore it, do not replace it), or a point edit
-(change only what was asked). It sets how much you may change; see
-[the opening situation](frameworks/opening-situation.md). On a blank
-brief, also write the default line and move off it for a reason from
-this client ([defaults](../taste/defaults.md)).
+(change only what was asked); see [the opening situation](
+frameworks/opening-situation.md). On a blank brief, write the biggest
+credible picture of the client first and the rule checks after ([ambition
+first](ambition-index.md); 4rb: size never lowers the bar).
 
 **Last, read against the AI tells.** The final edit of every piece,
 after all others, is a read against [ai-tells](../taste/ai-tells.md), English
@@ -124,24 +124,25 @@ in the final `task_update` note. A `done` carries a `ref` only to what you
 made. Not heard or seen: "not checked".
 
 ## Router
-Playbooks:
+Playbooks ([site text we write](frameworks/site-text-we-write.md)):
 - [Brand voice](playbooks/brand-voice-and-messaging.md): read for a voice
   guide. [Captions](playbooks/social-captions.md): social captions.
 - [Paid ads](playbooks/paid-ad-copy.md): read when writing ads, variant
   matrix, price with a condition, offers and VAT.
   [Landing pages](playbooks/landing-page-copy.md): page copy, figures,
   number runs, ad promise check.
+- [Company hero](playbooks/first-screen-company-site.md): company-site hero.
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO
   brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences,
   promises checked against operations.
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video
   scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
-- [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
+  [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
   [Long form](playbooks/long-form-and-podcast-scripts.md): long video, podcast.
   [Radio](playbooks/radio-copy.md): :30 and :15 spots, route, flight.
   [Products](playbooks/product-descriptions.md): store copy.
-- [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day, week.
-- [Names and taglines](playbooks/names-and-taglines.md): naming jobs.
+- [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day.
+  [Names and taglines](playbooks/names-and-taglines.md): naming jobs.
   [Press](playbooks/press-and-announcements.md): releases, announcements.
 - [Brand platform and film](playbooks/brand-platform-and-launch-film.md):
   read for a campaign platform, boards, a launch film, long copy.
@@ -157,18 +158,19 @@ Playbooks:
 - [Website order](../industry-playbooks/website-order.md): read first on
   a website order. [Copy run](playbooks/website-order-copy-run.md): deck.
 - [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any
-  Arabic, and when short on time.
-  [Edit and check](playbooks/edit-proof-self-check.md): before
+  Arabic. [Edit and check](playbooks/edit-proof-self-check.md): before
   submitting. [Assess a client](playbooks/assess-new-client.md): new one.
 Frameworks:
 - [Opening situation](frameworks/opening-situation.md): read before the
   first word of any job: blank brief, real voice, or point edit.
+- [Ad scripts](frameworks/ad-script-craft.md): a spoken ad or reel.
+  [Fields](frameworks/ad-script-fields.md),
+  [starters](frameworks/hook-starter-bank.md).
 - [Customer voice](frameworks/voice-of-customer.md): read when mining
   wording. [Awareness](frameworks/awareness-stages.md): the opening.
 - [Structures](frameworks/copy-structures.md): read to choose PAS, AIDA,
   BAB. [Headlines](frameworks/headlines-hooks-ctas.md): a line or CTA.
-- [Claims](frameworks/specificity-proof-claims.md): read when a draft
-  claims, or quotes an average or median.
+- [Claims](frameworks/specificity-proof-claims.md): a draft claims or quotes.
   [Claim research](frameworks/claim-research.md): source one.
 - [Static ad copy](frameworks/static-ad-copy-formats.md): read to write
   statics, offers, review cards and founder notes.
@@ -176,10 +178,8 @@ Frameworks:
   for fake scarcity, fake reviews or invented reasons.
 - [Screen writing](frameworks/writing-for-screen.md): read for voice-over.
   [Kit patterns](frameworks/copy-patterns-at-scale.md): modular kits.
-- [Website kit](frameworks/website-copy-kit.md): read for a value line, first
-  screen, cards, CTA ladder.
-- [Website system copy](frameworks/website-system-copy.md): read for form
-  errors, a not-found page, cookie notice, titles, alt text.
+- [Website kit](frameworks/website-copy-kit.md): value line, first screen, CTAs.
+- [System copy](frameworks/website-system-copy.md): errors, 404, cookies, alt.
 - Website: [t](templates/website-copy.md) [e](examples/bayan-website-copy.md)
 - [Readability](frameworks/readability-scanning-microcopy.md): read for
   pages and forms. [Persuasion](frameworks/persuasion-and-manipulation.md):
@@ -227,16 +227,17 @@ Template, examples, checklists:
   [offer and VAT](examples/furniture-offer-vat.md),
   [implied defects](examples/optician-implied-defects.md),
   [promise check](examples/gym-promise-check.md),
-  [radio route](examples/car-wash-radio.md).
+  [radio route](examples/car-wash-radio.md); [owner terms](owner-terms.md).
 - [Pre-handoff](checklists/pre-handoff.md): every submission.
   [Claims check](checklists/claims-and-policy.md): defect hunt, two languages.
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
   [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
   [Text hygiene](checklists/arabic-text-hygiene.md): "NFC", "zero hits".
   [SMS test](checklists/sms-send-test.md): "test handset", "STOP".
+- [Ambition first](ambition-index.md): [files](library/ambition/index.md).
 - [Offer, proof, price, strategy](g2-index.md): [files](library/g2/index.md).
 - [Site, language, practice](l8-index.md): [files](library/l8/index.md);
-  [depth extensions](library/d22/index.md): second files of long playbooks.
+  [depth](library/d22/index.md): second files of long playbooks.
 Reference: [UAE](uae.md) (language, calendar, price wording),
 [Tools](tools.md) (checkers, copy fields), [Sources](sources.md) (trace a tag).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
@@ -245,6 +246,5 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [industry](../industry-playbooks/SKILL.md), [video](../video-editing/SKILL.md),
 [media](../media-generation/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
-clichés, benchmark and score sheet; [defaults](../taste/defaults.md) before a
-direction, [ai-tells](../taste/ai-tells.md) for the final pass.
+Load [taste](../taste/SKILL.md) to make or check work (slop lists, score
+sheet): [defaults](../taste/defaults.md), [ai-tells](../taste/ai-tells.md).

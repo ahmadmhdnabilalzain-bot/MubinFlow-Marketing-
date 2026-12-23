@@ -1,0 +1,25 @@
+W-LEAN live proof, 20 December 2026 (4up)
+
+== real repository: node --test tools/rules-4up.test.mjs
+ok 1 - 4up: CLAUDE.md says 6 sessions, 15 to 20 minutes, brief only
+ok 2 - 4up: a CLAUDE.md with the rule removed or old is refused
+ok 3 - 4up: HANDOVER.md holds the current state only (250 lines)
+ok 4 - 4uq: every new w- brief mentions lean-rules.md
+# pass 4
+# fail 0
+
+== planted copy: CLAUDE.md says 'up to 30'
+not ok 1 - 4up: CLAUDE.md says 6 sessions, 15 to 20 minutes, brief only
+    +   'missing /up to 6 \\(4up\\)/',
+    +   'found /up to 30\\b/'
+    0: 'missing /up to 6 \\(4up\\)/'
+    1: 'found /up to 30\\b/'
+ok 2 - 4up: a CLAUDE.md with the rule removed or old is refused
+ok 3 - 4up: HANDOVER.md holds the current state only (250 lines)
+ok 4 - 4uq: every new w- brief mentions lean-rules.md
+# pass 3
+# fail 1
+
+== restored
+# pass 4
+# fail 0

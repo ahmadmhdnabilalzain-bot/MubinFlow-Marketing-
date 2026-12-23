@@ -30,7 +30,16 @@ export type AskOther = {
   why: string;
 };
 
-export type Ask = AskDoc | AskPiece | AskOther;
+/** A message to the client's customers, held for their word. */
+export type AskSend = {
+  type: "send"; action: string; hash: string; why: string;
+  channel: "email" | "whatsapp"; subject?: string; words: string;
+  people: number;
+  /** Why it did not go, once released: nothing left to press. */
+  failed?: string;
+};
+
+export type Ask = AskDoc | AskPiece | AskOther | AskSend;
 
 /** One kind of content and how many of it a tier buys each week. */
 export type Tier = {
@@ -58,6 +67,9 @@ export type SetupView = {
     lapsesOn?: string }[];
   content: { mode: "boxes" | "experts" | null; kinds: string[] };
   budgets: { contentCreating: string; boostingAndOthers: string };
+  /** The period the budget is for, when the client has one; else the
+   * form asks for it, starting from today (UAE date). */
+  fixed: { start: string; days: number } | null; today: string;
   replies: "client" | "agents" | null; silence: number | null;
   /** The five choices and the Arabic box, as saved (`LEDGER.md` 4br). */
   choices: Partial<Record<"offers" | "leads" | "focus" | "messages"

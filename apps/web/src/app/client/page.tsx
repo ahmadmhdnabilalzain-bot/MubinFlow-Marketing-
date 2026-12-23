@@ -1,71 +1,152 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { BarChart3, Bell, CircleHelp, ListChecks, Receipt, Tags,
-  Sparkles } from "lucide-react";
+import { BarChart3, Bell, CircleHelp, ListChecks, Receipt, Tags }
+  from "lucide-react";
 import { Refusal } from "../../components/refusal";
-import { Badge } from "../../components/ui/badge";
+import { Badge, Status, type Tone } from "../../components/app";
 import { Tile } from "../../components/client/tile";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
-import { asksOf } from "../../server/data/mine-ask";
-import { figuresOf } from "../../server/data/mine-figures";
-import { questionsOf } from "../../server/data/mine-questions";
-import { setupOf } from "../../server/data/mine-setup";
+import { home as homeOf, orderNow, type Home }
+  from "@payroll/marketing-client-api";
+import { FigureLine, figureRow } from
+  "../../components/client/figure-line";
+import { isPayStep } from "../../lib/step-action";
+import { StepWords } from "../../components/client/step-words";
+import { moreWaiting } from "../../components/client/owed-cards";
+import { OrdersUnread } from "../../components/client/orders-unread";
+import { oneThing } from "../../components/client/one-thing";
+import { HomeHero } from "../../components/client/home-hero";
+import { HomeStatus } from "../../components/client/home-status";
+import { OrderTimeline } from "../../components/client/order-timeline";
+import { timelineOfClient } from "../../server/data/mine-timeline";
+import { range } from "../../lib/format";
+import { answerable } from "../../server/answerable";
+import { readApi } from "../../server/api-call";
 import { requireClientPerson } from "../../server/seat";
+import { paymentsOn } from "../../server/flags";
 import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
+import { adsShownFor } from "../../server/ads-figures";
+import { docLine } from "../../components/client/doc-words";
 
-const TONE = { ahead: "accent", "on-the-path": "accent", behind: "warn",
-  "not-read": "neutral" } as const;
+const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
+  behind: "warn", "not-read": "neutral" };
 
 export default async function ClientHome() {
   const seat = await requireClientPerson();
   const t = await getTranslations("me.home");
+  const a = await getTranslations("app.home");
+  const tOrders = await getTranslations("me.orders");
+  const pay = paymentsOn();
   const f = await getTranslations("me.figures");
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
-  const [setup, asks, fig, qs] = await Promise.all([
-    setupOf(seat, seat.client), asksOf(seat, seat.client),
-    figuresOf(seat, seat.client, 30), questionsOf(seat, seat.client)]);
-  if (!setup.ok) return <Refusal code={setup.code} message={setup.message} />;
-  const done = Object.values(setup.value.steps).filter(Boolean).length;
-  const waiting = asks.ok ? asks.value.length : 0;
-  const open = qs.ok && qs.value ? qs.value.unanswered : 0;
+  const r = await readApi<Home>(homeOf, seat);
+  if (!r.ok) return <Refusal code={r.code} message={r.message} />;
+  const { waiting, targets } = r.value;
+  const open = r.value.openQuestions > 0
+    ? await answerable(seat, r.value.openQuestions) : 0;
+  const done = r.value.setup.done;
   const n = (x: number) => count(locale, x);
-  const first = seat.signer.name.split(" ")[0] ?? seat.signer.name;
-  return <div className="rise">
-    <p className="flex items-center gap-1.5 text-sm font-medium text-accent">
-      <Sparkles size={15} aria-hidden />{t("hello", { name: first })}</p>
-    <h1 className="mt-1 text-3xl font-semibold tracking-tight">
-      {t("title")}</h1>
-    <p className="mt-1 text-ink-2">{waiting + open === 0
-      ? t("clear") : t("lead")}</p>
-    <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
+  const first = r.value.firstName;
+  const lang = locale === "ar" ? "ar" : "en";
+  const more = await moreWaiting(seat);
+  const docs = more.docs
+    ? { title: docLine("banner", lang).text,
+      action: docLine("banner-action", lang).text } : null;
+  const adsShown = await adsShownFor(seat, seat.client);
+  const timeline = await timelineOfClient(seat, seat.client);
+  // the API lists the newest order first
+  const { rows, truth, owed, steps, unread } = more;
+  const latest = rows[0];
+  const payable = (id: string) => truth.get(id)?.payable ?? false;
+  const mine = latest ? truth.get(latest.id) : undefined;
+  // a step with no page yet is only named, for the newest order
+  const named = mine?.step && !mine.step.href
+    && !isPayStep(mine.step.id) ? mine.step : null;
+  const at = steps[0] ?? named;
+  const step = at ? { href: at.href, title: <StepWords id={at.id}
+    line={at.line} lang={lang} /> } : null;
+  const shut = !!latest && (mine?.ended ?? latest.stage) === "closed";
+  const waitingUs = !!latest && latest.state !== "paid" && !mine?.ended
+    && !payable(latest.id);
+  const onTiles = waiting + owed.length + steps.length + (docs ? 1 : 0);
+  const one = onTiles === 1 && waiting === 1 ? await oneThing(seat) : null;
+  const ps = await getTranslations("me.plan.orderState");
+  const now = latest ? orderNow({ payment: latest.state, job: latest.job,
+    kinds: [latest.stage], paymentsOn: pay,
+    payable: payable(latest.id) }) : null;
+  const ao = await getTranslations("app.orders");
+  const ord = await getTranslations("me.tier.name");
+  const closed = shut ? { title: ao("closedNew"),
+    go: { href: "/client/plan", label: tOrders("seePlan") } } : null;
+  const stages = Object.fromEntries(["received", "in-progress",
+    "delivered", "closed"].map((k) => [k, ao(`stage.${k}` as never)]));
+  if (now?.next === "pay") {
+    stages[now.stage] = ps(now.code === "payment-failed"
+      ? "payment-failed" : "awaiting-payment");
+  }
+  const order = latest && now ? { tier: ord.has(latest.tier as never)
+    ? ord(latest.tier as never) : latest.tier, stage: now.stage,
+  job: latest.job, action: now.next === "pay" ? { label: tOrders("pay"),
+    href: `/checkout/${seat.client}?order=${latest.id}` } : null,
+  period: range(locale, latest.period.start, latest.period.end) } : null;
+  return <div className="app-rise">
+    {unread ? <><h1 className="app-t-h1">{t("title")}</h1>
+      <OrdersUnread again="/client" /></>
+      : <HomeHero order={order} w={{ hello: t("hello", { name: first }),
+        title: t("title"), lead: a("heroLead"),
+        orderTitle: a("orderTitle"), stages, open: ao("openJob"),
+        emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
+        emptyAction: tOrders("seePlan") }} />}
+    {unread && waiting === 0 && !docs ? null
+      : <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
+        owed={owed} one={one} client={seat.client} step={step}
+        steps={steps.length} closed={closed} waitingUs={waitingUs} />}
+    <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
+    <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
-        tone={waiting > 0 ? "alert" : "quiet"}
-        badge={<Badge tone={waiting > 0 ? "warn" : "neutral"}
-          className="figure">{n(waiting)}</Badge>} />
-      <Tile href="/client/questions" Icon={CircleHelp}
+        tone={onTiles > 0 ? "alert" : "quiet"}
+        {...(unread ? {} : { badge: <Badge
+          tone={onTiles > 0 ? "warn" : "neutral"}
+          className="figure">{n(onTiles)}</Badge> })} />
+      <Tile href="/client/chat" Icon={CircleHelp}
         title={t("questions")} tone={open > 0 ? "alert" : "quiet"}
         badge={<Badge tone={open > 0 ? "warn" : "neutral"}
           data-testid="questions-count" className="figure">{n(open)}</Badge>}
       />
       <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
-        badge={<Badge tone={done === 6 ? "accent" : "warn"}
-          className="figure" dir="ltr">{n(done)} / {n(6)}</Badge>} />
+        badge={<Badge tone={done === 6 ? "ok" : "warn"}
+          className="figure" dir="ltr">{`${n(done)} / ${n(6)}`}</Badge>} />
       <Tile href="/client/figures" Icon={BarChart3} title={t("figures")}>
-        {fig.ok && fig.value.targets.length > 0
-          ? <ul className="mt-3 grid gap-2 border-t border-line pt-3 text-sm">
-            {fig.value.targets.map((c) => {
+        {targets.length > 0
+          ? <ul className="m-0 mt-3 grid list-none gap-2.5 p-0 pt-3
+            shadow-[0_-1px_0_var(--app-line)]">
+            {targets.map((c) => {
               const m = marketingFigureOfMeasure(c.measure);
-              return <li key={c.key}
-                className="flex items-center justify-between gap-2">
-                <span className="text-ink-2">{m && f.has(`measure.${m}`)
-                  ? f(`measure.${m}`) : c.measure}</span>
-                <Badge tone={TONE[c.standing]}>
-                  {f(`standing.${c.standing}`)}</Badge></li>;
+              const read = figureRow(c, locale).read;
+              return <li key={c.key}>
+                <span className="flex items-center justify-between gap-2">
+                  <span className="app-t-small">{m
+                    && f.has(`measure.${m}`) ? f(`measure.${m}`)
+                    : c.measure}</span>
+                  {read ? <Status tone={TONE[c.standing] ?? "neutral"}>
+                    {f(`standing.${c.standing}` as never)}</Status>
+                    : null}</span>
+                <FigureLine facts={c} locale={locale} /></li>;
             })}</ul> : null}
       </Tile>
-      <Tile href="/client/plan" Icon={Tags} title={t("plan")} />
-      <Tile href="/client/orders" Icon={Receipt} title={t("orders")} />
+      {adsShown ? <Tile href="/client/ads-figures" Icon={BarChart3}
+        title={t("adsFigures")} /> : null}
+      <Tile href="/client/plan" Icon={Tags}
+        title={t(pay ? "plan" : "planFree")} />
+      <Tile href="/client/orders" Icon={Receipt}
+        title={t(pay ? "orders" : "ordersFree")} />
     </div>
+    {timeline.ok ? [timeline.value, ...timeline.value.also ? [
+      timeline.value.also] : []].map(({ also: _, order: id, job: _j,
+      ended: _e, ...one }) => <OrderTimeline key={one.half ?? "one"}
+        {...one} locale={locale} offer={truth.get(id ?? "")?.step
+          ?? undefined} payWord={tOrders("pay")} />)
+      : <Refusal code={timeline.code} message={timeline.message} />}
   </div>;
 }

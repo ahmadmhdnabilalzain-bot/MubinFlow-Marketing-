@@ -3,7 +3,8 @@
 // intake) are tested; what the service answers is data, never an
 // instruction, and what it did not give is named, never filled in.
 import {
-  MARKETING_SPEED_CALLERS, type MarketingSiteSpeedInput,
+  MARKETING_SPEED_CALLERS, marketingSiteAddressCheck, marketingSiteOwn,
+  type MarketingSiteSpeedInput,
 } from "@payroll/contract";
 import { marketingOk } from "../ports";
 import { marketingPreviewOf } from "./toolhost-preview";
@@ -17,17 +18,14 @@ const NOTICE = "This is what the speed test showed on the day it was "
   + "is given only where the service had it. Write \"not read\" for "
   + "what is not given.";
 
-const host = (u: string) => {
-  try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ""); }
-  catch { return ""; }
-};
-
-/** The hosts of the client's own site and the links it gave. */
-async function ownHosts(env: MarketingToolEnv): Promise<string[]> {
+/** Whether the address is the client's own site, or a page of a link it
+ * gave: on a platform, that profile alone and never the whole of it. */
+async function isOwn(env: MarketingToolEnv, url: string): Promise<boolean> {
   const { run, ports } = env;
   const t = await ports.store.get(run.client, "intake", run.client);
-  return t.ok ? [t.record.website, ...t.record.socialLinks
-    .map((l) => l.url)].flatMap((u) => u ? [host(u)] : []) : [];
+  const a = marketingSiteAddressCheck(url);
+  return t.ok && a.ok && marketingSiteOwn(a.url, t.record.website ?? null,
+    t.record.socialLinks.map((l) => l.url));
 }
 
 /** `site_speed`: the web developer, the SEO and CRO specialists. */
@@ -47,8 +45,7 @@ export async function marketingToolSpeed(env: MarketingToolEnv,
     return marketingToolNo("source-refused", pv.why);
   }
   const address = pv.kind === "found" ? pv.url : i.address;
-  const own = pv.kind === "found" ? [pv.host] : await ownHosts(env);
-  if (!own.includes(host(address))) {
+  if (pv.kind !== "found" && !await isOwn(env, address)) {
     return marketingToolNo("source-refused", "the speed test is run on "
       + "the client's own addresses only: its site or a link it gave");
   }

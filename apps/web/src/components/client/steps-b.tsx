@@ -1,8 +1,9 @@
 // Set-up steps four to six: the content, the two sums, the people.
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import {
   saveBudgets, saveContent, savePeople,
 } from "../../app/client/actions";
+import { appLine } from "../../lib/app-lines";
 import type { SetupView } from "../../server/data/mine-types";
 import { Button } from "../ui/button";
 import { Field, Input, Tick } from "./form";
@@ -28,11 +29,32 @@ export async function Content({ v }: { v: SetupView }) {
   </form>;
 }
 
+/** The period the sums are for: asked for until the client has one. */
+async function Period({ v }: { v: SetupView }) {
+  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  const say = (k: string, vars = {}) => appLine("app-setup", k, lang, vars);
+  if (v.fixed) {
+    return <section data-testid="budget-period">
+      <p className="text-sm" dir="auto">{say("period-fixed", v.fixed)}</p>
+    </section>;
+  }
+  return <section data-testid="budget-period"
+    className="grid gap-4 sm:grid-cols-2">
+    <Field label={<span dir="auto">{say("start-label")}</span>}>
+      <Input type="date" name="start" defaultValue={v.today} /></Field>
+    <Field label={<span dir="auto">{say("days-label")}</span>}
+      hint={<span dir="auto">{say("days-hint")}</span>}>
+      <Input name="days" inputMode="numeric" defaultValue="30"
+        pattern="\d{1,3}" /></Field>
+  </section>;
+}
+
 export async function Budgets({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");
   const shown = (s: string) => s === "0.00" ? "" : s;
   return <form action={saveBudgets} className="grid gap-4">
     <p className="text-sm text-ink-2">{t("budgetsLead")}</p>
+    <Period v={v} />
     <Field label={t("contentSum")} hint={t("contentSumHint")}>
       <Input name="content" inputMode="decimal" placeholder="AED"
         defaultValue={shown(v.budgets.contentCreating)}
@@ -46,7 +68,7 @@ export async function Budgets({ v }: { v: SetupView }) {
   </form>;
 }
 
-const SILENCE = ["12", "24", "48", "72", "never"] as const;
+const SILENCE = ["48", "72", "168", "never"] as const;
 
 export async function People({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");

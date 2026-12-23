@@ -2,72 +2,59 @@ ROLE: WORKER
 
 Standards: docs/standards/judge-standards.md
 
-# Brief: close one gap unit from the audit
+# W-GAP-UNIT: build one slice of the open gaps (LEDGER 4vy)
 
-Report to the lead: session_013JoX2eddMELLGbc2YcgGe7 (send_message).
-The unit and branch are given in your start message. Branch from
-`claude/keen-hawking-l3f8cw` and push only to the branch named.
-Open no pull request. Time limit: 4 hours.
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
 
-## Goal and done-when
+Your slice is in your kickoff message. It names the rows (ids in
+org/rival-gaps/<service>.json) or the ledger debt id, the plan
+section to follow, and what "done" means for that slice.
 
-Your unit is a section of `docs/audit/gap-units.md` (`### Uxx`).
-Do the following:
+## What closing means (owner, LEDGER 4vy)
 
-1. **Rows.** For each row in the unit, read the LEDGER entry and any
-   later entry named in `docs/audit/gap-reconcile.md`. The later
-   entry wins.
-2. **Change.** Change only the files the unit lists. If another file
-   must change, stop and report to the lead first. A file used by
-   another unit is off limits (the units file says which files
-   belong to which unit).
-3. **Proof.** For every row, write the proof test the unit names. It
-   must fail when the rule is broken. Plant the fault, run the test,
-   record the failure output, remove the fault and see it pass.
-   File these runs in `lab/gaps/<unit>/proofs.md`.
-4. **Live scenario.** Run the unit's live scenario the same day
-   (LEDGER 4kg): the real tool or app and a realistic case. File the
-   output in `lab/gaps/<unit>/`.
-5. **Ledger map.** Update the unit's rows in `org/ledger-map/*.json`
-   to grade "enforced", with the evidence (file and test name).
+A gap is closed only when the technique is built, an order can reach
+it through the coded flow, and a test plus a free proof (a render,
+a capture or a scripted run) shows it working. Reading a rival is
+not building. Judging comes later, once everything is merged and
+green: do not run judged or paid seats.
 
-## Decisions already made
+## Done when
 
-- The ledger is the source of truth. Code follows it.
-- Agents decide the content of the work. Code enforces the gates
-  (order, approvals, no skipped step, spend recorded and capped) and
-  the rules that must never break (LEDGER 4lc).
-- Our own site goes through the same flow as a client (4ky, 4lc).
-- Site copy uses no "AI" (4kl). Make no compliance, certification or
-  regulator claims. UAE only (4fq). Use British spelling.
-- No paid call, unless the unit's live scenario needs one. Make it
-  through the metered gateway (`tools/lib/usage.mjs`, 4la) under an
-  internal job with a cap of 0.20 USD.
+1. The technique or fix exists in the files the plan section names
+   (read any earlier branch it points to first and reuse it).
+2. Each test you add fails without your change and passes with it.
+3. A free proof is run today and filed under docs/verification/
+   with its output (path named in your report).
+4. Only the slice's rows move: closed-with-proof with proof paths,
+   or stay open with the exact reason in `gap`. Never another row.
+5. Tests of the touched packages, tsc --noEmit for them,
+   check-lines, `node tools/pool.mjs ingest-check` and
+   `node --test tools/rival-gaps.test.mjs`: all pass. A failure that
+   also fails on the base is named, not fixed.
 
-## If the brief is wrong
+## Rules quoted for you
 
-If a row cannot be closed as written, stop that row and say why in
-your report. Examples: the rule is unclear, it needs an owner
-decision, or the file is missing. Do not guess and do not ask the
-owner.
+- No real client orders and no end-to-end order runs (4wg).
+- No paid model runs and no judged seats; free renders and stubs
+  only. No Anthropic API key or batch route (4us).
+- Design bans (4sd, 4se, 4sf; docs/standards/ui-bans.md) are never
+  weakened, skipped or allow-listed. Make the work comply instead.
+- Video only by the two models of 4pa; pictures only Nano Banana 3
+  (4pc). No other model.
+- No price anywhere (4ro). UAE only (4fq). British spelling. No
+  compliance claims. No rival's name, look or branding in the product.
+- Workers never call a visual good (4tr).
+- New knowledge enters the pool only through ingest (4uv).
 
-## Checks
+## Scope
 
-- `pnpm install --frozen-lockfile`
-- `pnpm -r typecheck`
-- `npx vitest run` in each package you changed (for apps/web, add
-  `--exclude "tests/e2e/**"`)
-- `node --test tools/*.test.mjs`
-- `npm run -s check:a`
-- `npm run -s gen:check` (fix with `npm run gen`)
-- `node tools/check-lines.mjs`
-- `node tools/validate-pack.mjs skills/<id>` for each pack you changed
+Only the files the slice and its plan section need, plus the slice's
+rows. Never LEDGER.md, HANDOVER.md, docs/briefs, org/ledger-*. No
+sub-sessions; contact nobody. If the slice is impossible as written,
+stop and report why.
 
-## Report
-
-For each row:
-- its new grade;
-- the test that proves it and the failure it caught;
-- the live scenario result;
-- any row left open, with the reason;
-- the checks you ran.
+Merge origin/claude/magical-wright-yhgtbn before you start and before
+you push. Branch: the one in your kickoff; push there only; no pull
+request. Time limit 150 minutes. Report to
+session_01MHFn2qZfGw49HcEZ9PSRiG with send_message: files, tests,
+counts, proof path, rows closed and rows left with the reason.

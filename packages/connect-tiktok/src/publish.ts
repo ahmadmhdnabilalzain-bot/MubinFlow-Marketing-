@@ -8,7 +8,7 @@ import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { send, isPublishId, type Ans, type Json } from "./api";
 import type { TtCtx } from "./ctx";
 import type { Steps } from "./ledger";
-import { addressOf, bytesOf, chunkPlan } from "./media";
+import { addressOf, chunkPlan, filmOf } from "./media";
 import type { Plan } from "./plan";
 import type { Session } from "./session";
 import { isUploadUrl, keepAddress, sendFilm } from "./upload";
@@ -80,43 +80,68 @@ function photoInit(p: Plan, urls: string[]) {
 }
 
 type Started = { publishId: string };
+/** How a refusal begins when TikTok may still have taken the call. */
+const UNSURE = ["TikTok gave no answer", "TikTok failed",
+  "TikTok's answer was not JSON"];
+const unknownInit = () => marketingRefuse("platform-error",
+  "outcome unknown: look at the account");
 
-/** Starts the post (once) and sends a film's bytes where needed. */
+type Film = { path: string; size: number; done: () => void };
+
+/** Starts the post (once) and sends a film from disk, chunk by chunk,
+ * where needed; the film's local copy is removed after. */
 async function start(ctx: TtCtx, client: string, s: Session, p: Plan,
   steps: Steps): Ans<Started> {
   const known = steps.get("publishId");
   const video = p.media === "video";
-  const kind = video ? "video" : "image";
-  let urls: string[] = [], bytes: Uint8Array | undefined;
+  const urls: string[] = [];
+  let film: Film | undefined;
   if (video && p.transfer === "upload") {
-    const b = await bytesOf(ctx, client, kind, p.files[0]!);
+    const b = await filmOf(ctx, client, p.files[0]!);
     if (!b.ok) return b;
-    bytes = b.bytes;
+    film = b;
   } else if (!known) {
     for (const f of p.files) {
-      const a = await addressOf(ctx, client, kind, f);
+      const a = await addressOf(ctx, client, video ? "video" : "image", f);
       if (!a.ok) return a;
       urls.push(a.url);
     }
   }
-  const plan = bytes ? chunkPlan(bytes.length, ctx.o.chunkBytes
+  try { return await begin(ctx, client, s, p, steps, urls, film); }
+  finally { film?.done(); }
+}
+
+async function begin(ctx: TtCtx, client: string, s: Session, p: Plan,
+  steps: Steps, urls: string[], film: Film | undefined): Ans<Started> {
+  const known = steps.get("publishId");
+  const video = p.media === "video";
+  const plan = film ? chunkPlan(film.size, ctx.o.chunkBytes
     ?? 32_000_000) : undefined;
   if (typeof plan === "string") return marketingRefuse("invalid-input",
     plan);
   if (!known) {
-    const source = bytes && plan ? { source: "FILE_UPLOAD",
-      video_size: bytes.length, chunk_size: plan.chunk,
+    const source = film && plan ? { source: "FILE_UPLOAD",
+      video_size: film.size, chunk_size: plan.chunk,
       total_chunk_count: plan.count } : { source: "PULL_FROM_URL",
       video_url: urls[0] };
     const init = video ? filmInit(p, source) : photoInit(p, urls);
+    // A pull or a photo post publishes on its own once taken: with no
+    // answer it is never started again. An upload sends nothing yet.
+    if (!film && steps.get("init") === "1") return unknownInit();
+    if (!film) await steps.set("init", "1");
     const r = await send(ctx, { client }, s.access, { method: "POST",
       ...init });
-    if (!r.ok) return r;
+    if (!r.ok) {
+      if (!film && !UNSURE.some((u) => r.message.startsWith(u))) {
+        await steps.set("init", "0");
+      }
+      return r;
+    }
     const id = r.json.data?.publish_id;
-    if (!isPublishId(id)) return marketingRefuse("platform-error",
-      "TikTok gave no usable publish id");
+    if (!isPublishId(id)) return film ? marketingRefuse("platform-error",
+      "TikTok gave no usable publish id") : unknownInit();
     await steps.set("publishId", id);
-    if (bytes) {
+    if (film) {
       const url = r.json.data?.upload_url;
       if (!isUploadUrl(url)) return marketingRefuse("platform-error",
         "TikTok gave no usable upload address");
@@ -124,9 +149,8 @@ async function start(ctx: TtCtx, client: string, s: Session, p: Plan,
       if (!kept.ok) return kept;
     }
   }
-  if (bytes && plan) {
-    const up = await sendFilm(ctx, client, bytes, p.files[0]!, plan,
-      steps);
+  if (film && plan) {
+    const up = await sendFilm(ctx, client, film, p.files[0]!, plan, steps);
     if (!up.ok) return up;
   }
   return marketingOk({ publishId: steps.get("publishId")! });
@@ -172,6 +196,16 @@ async function settle(ctx: TtCtx, client: string, s: Session, p: Plan,
     + `publish id ${id}; repeat the call with the same key to look again`);
 }
 
+/** Where the AI label stands (the pages, read 2026-12-20): a direct
+ * film and either photo mode carry `is_aigc`; the draft-film page has
+ * no such field, so the holder must label that draft in TikTok. */
+export function aiLabelOf(p: Plan): "sent" | "holder-must-label"
+  | "not-asked" {
+  if (!p.aigc) return "not-asked";
+  return p.media === "video" && p.mode !== "direct"
+    ? "holder-must-label" : "sent";
+}
+
 /** Publishes one post. */
 export async function tiktokPublish(ctx: TtCtx, client: string,
   s: Session, _post: MarketingPost, p: Plan, steps: Steps):
@@ -185,5 +219,6 @@ export async function tiktokPublish(ctx: TtCtx, client: string,
   const st = await start(ctx, client, s, p, steps);
   if (!st.ok) return st;
   const out = await settle(ctx, client, s, p, st.publishId);
-  return out.ok ? marketingOk({ ...out, ...creatorNote }) : out;
+  return out.ok ? marketingOk({ ...out, ...creatorNote,
+    aiLabel: aiLabelOf(p) }) : out;
 }

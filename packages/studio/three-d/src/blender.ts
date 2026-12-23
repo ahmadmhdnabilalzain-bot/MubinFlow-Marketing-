@@ -29,6 +29,7 @@ export function runBlenderScript(py: string, file: string,
     let err = "";
     p.stderr.on("data", (d) => (err += d));
     p.stdout.on("data", () => undefined);
+    p.on("error", reject);
     p.on("close", (code) => code === 0 ? resolve()
       : reject(new Error(`blender exited ${code}: ${err.slice(-800)}`)));
   });
@@ -46,7 +47,7 @@ export const blenderRenderer: ShotRenderer = {
     if (!py) throw new Error((await this.available()).reason);
     const shot = validateShot(input);
     mkdirSync(o.outDir, { recursive: true });
-    const c = compileShot(shot);
+    const c = compileShot(shot, { assetDir: o.textureDir });
     const jobFile = path.join(o.outDir, "job.json");
     writeFileSync(jobFile, JSON.stringify({ ...c,
       textureDir: path.resolve(o.textureDir ?? ".") }));

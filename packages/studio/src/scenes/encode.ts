@@ -2,6 +2,7 @@
 // colour tags for BT.709 set explicitly, in chunks: each chunk is its
 // own ffmpeg run, joined by stream copy, so a long film never rests on
 // one process.
+import { TAG_709 } from '../../../../tools/lib/rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -16,7 +17,8 @@ export interface EncodeSpec {
 }
 
 const FILTER = 'scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=bicubic+accurate_rnd'
-  + '+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv420p';
+  + '+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv420p,'
+  + TAG_709;
 
 export const COLOUR_TAGS = ['-colorspace', 'bt709', '-color_primaries',
   'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
@@ -33,6 +35,7 @@ function start(spec: EncodeSpec, out: string): ChildProcess {
 export class ChunkEncoder {
   private chunks: string[] = [];
   private cur: ChildProcess | null = null;
+  private procs: ChildProcess[] = [];
   private done: Promise<void>[] = [];
   private count = 0;
   constructor(private spec: EncodeSpec, private dir: string) {}
@@ -42,8 +45,15 @@ export class ChunkEncoder {
     this.chunks.push(file);
     const p = start(this.spec, file);
     p.stdin?.on('error', () => undefined);
-    this.done.push(new Promise<void>((res, rej) => p.on('close', (c) => (
-      c === 0 ? res() : rej(new Error('ffmpeg encode failed'))))));
+    const ended = new Promise<void>((res, rej) => {
+      const fail = () => rej(new Error('ffmpeg encode failed'));
+      p.on('error', fail);
+      p.on('close', (c) => (c === 0 ? res() : fail()));
+    });
+    // Read by push and finish; marked handled until then.
+    ended.catch(() => undefined);
+    this.done.push(ended);
+    this.procs.push(p);
     this.cur = p;
   }
 
@@ -54,7 +64,18 @@ export class ChunkEncoder {
     }
     this.count += 1;
     const stdin = (this.cur as ChildProcess).stdin as NodeJS.WritableStream;
-    if (!stdin.write(png)) await new Promise((r) => stdin.once('drain', r));
+    if (!stdin.write(png)) {
+      // A dead ffmpeg never drains: its end is awaited as well.
+      const drained = new Promise<void>((r) => stdin.once('drain', r));
+      await Promise.race([drained, this.done[this.done.length - 1]]);
+    }
+  }
+
+  /** Stops every ffmpeg still running and removes the chunks. */
+  async abort(): Promise<void> {
+    this.procs.forEach((p) => { p.kill('SIGKILL'); });
+    await Promise.allSettled(this.done);
+    this.chunks.forEach((c) => fs.rmSync(c, { force: true }));
   }
 
   /** Ends the last chunk and joins all of them into `out`. */

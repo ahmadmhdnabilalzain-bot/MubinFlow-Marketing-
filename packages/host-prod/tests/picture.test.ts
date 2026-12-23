@@ -10,7 +10,7 @@ import {
   marketingTodoOf,
 } from "@payroll/marketing/marketing";
 import { measureFile } from "@payroll/marketing-delivery-profiles";
-import { COMPOSITION } from "../../media-studio/tests/kit";
+import { COMPOSITION, skipReason } from "../../media-studio/tests/kit";
 import { document } from "../../marketing/tests/marketing/services/people-kit";
 import { workRound } from "@payroll/marketing-queue";
 import { freshDb, host } from "./kit";
@@ -89,7 +89,9 @@ async function designer(h: H, key: string) {
 }
 
 describe("film_finish export-picture on the built host", () => {
-  it("makes a file for each slot's platform and the posts wait",
+  // needs the studio assets (`pnpm assets` in packages/studio)
+  it.skipIf(skipReason() !== null)(
+    "makes a file for each slot's platform and the posts wait",
     async () => {
       const h = await host(await freshDb(), { shotDeps: { gateOpen: () => true,
         brief: () => "brief-1" } });
@@ -104,41 +106,45 @@ describe("film_finish export-picture on the built host", () => {
           if (n === 0) await new Promise((f) => setTimeout(f, 20));
         }
       })();
-      await signedSlots(h);
-      const posts: string[] = [];
-      for (const s of SLOTS) {
-        const t = await designer(h, s.key);
-        const call = async (x: object) => (await t.call("film_finish" as
-          never, { client: C, piece: s.key, ...x } as never)) as any;
-        const a = await call({ act: "export-picture", key: "key-pic-" +
-          s.platform, timeline: await sheet(h, s.key),
-        profiles: [s.profile] });
-        expect(a.ok, a.message).toBe(true);
-        const w = await call({ act: "wait", job: a.output.job });
-        expect(w.output.state, w.output.why).toBe("done");
-        const f = w.output.pictures[0];
-        const b: any = await h.ports.files.read(C, f.ref);
-        const m = await measureFile(await toDisk(b.bytes));
-        expect([m.format, m.width, m.height]).toEqual(["jpg", f.width,
-          f.height]);
-        expect(f.from).toBe("re-rendered");
-        const acts = await marketingActsOf(h.ports.store, C,
-          marketingPieceIdOf(C, s.key, "slot"));
-        expect(acts.map((x) => [x.act, x.profile, x.outcome])).toEqual([[
-          "export-picture", s.profile, "done"]]);
-        posts.push(f.ref);
+      // a failed assert still stops the worker
+      try {
+        await signedSlots(h);
+        const posts: string[] = [];
+        for (const s of SLOTS) {
+          const t = await designer(h, s.key);
+          const call = async (x: object) => (await t.call("film_finish" as
+            never, { client: C, piece: s.key, ...x } as never)) as any;
+          const a = await call({ act: "export-picture", key: "key-pic-" +
+            s.platform, timeline: await sheet(h, s.key),
+          profiles: [s.profile] });
+          expect(a.ok, a.message).toBe(true);
+          const w = await call({ act: "wait", job: a.output.job });
+          expect(w.output.state, w.output.why).toBe("done");
+          const f = w.output.pictures[0];
+          const b: any = await h.ports.files.read(C, f.ref);
+          const m = await measureFile(await toDisk(b.bytes));
+          expect([m.format, m.width, m.height]).toEqual(["jpg", f.width,
+            f.height]);
+          expect(f.from).toBe("re-rendered");
+          const acts = await marketingActsOf(h.ports.store, C,
+            marketingPieceIdOf(C, s.key, "slot"));
+          expect(acts.map((x) => [x.act, x.profile, x.outcome])).toEqual([[
+            "export-picture", s.profile, "done"]]);
+          posts.push(f.ref);
+        }
+        const made = await marketingMakePosts(h.ports.store, C);
+        const mine = made.filter((x) => posts.length && SLOTS.some((s) =>
+          x.slot.replace(/_/g, "-") === s.key));
+        expect(mine.map((x) => [x.platform, x.why])).toEqual([
+          ["instagram", undefined], ["linkedin", undefined]]);
+        const held = ((await h.ports.store.list(C, "action")) as any).records
+          .map((r: any) => r.record).filter((a: any) =>
+            a.state === "held" && a.allowedBy.by === "awaiting");
+        expect(held.map((a: any) => a.platform).sort()).toEqual(
+          ["instagram", "linkedin"]);
+      } finally {
+        stop.v = true; await loop;
       }
-      const made = await marketingMakePosts(h.ports.store, C);
-      const mine = made.filter((x) => posts.length && SLOTS.some((s) =>
-        x.slot.replace(/_/g, "-") === s.key));
-      expect(mine.map((x) => [x.platform, x.why])).toEqual([
-        ["instagram", undefined], ["linkedin", undefined]]);
-      const held = ((await h.ports.store.list(C, "action")) as any).records
-        .map((r: any) => r.record).filter((a: any) =>
-          a.state === "held" && a.allowedBy.by === "awaiting");
-      expect(held.map((a: any) => a.platform).sort()).toEqual(
-        ["instagram", "linkedin"]);
-      stop.v = true; await loop;
     }, 240_000);
 });
 

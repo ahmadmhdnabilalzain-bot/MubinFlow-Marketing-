@@ -1,0 +1,373 @@
+{
+ "version": 1,
+ "subject": "client:guide-cpanel",
+ "textHash": [
+  "1b106cf7c86a033d83f00971540cf713717e6c637505e5f178fe",
+  "9446410cef5d"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-cpanel.title",
+   "ar": "استضافة cPanel المشتركة: رفع موقعك",
+   "en": "cPanel shared hosting: upload your website"
+  },
+  {
+   "id": "client.guide-cpanel.intro",
+   "ar": [
+    "تستخدم كثير من خطط الاستضافة المشتركة لوحة cPanel. ",
+    "وتزوّدك جهة الاستضافة بعنوان cPanel واسم المستخدم ",
+    "وكلمة المرور. ويمكنك الرفع بأداة «File Manager» أو ",
+    "ببروتوكول FTP."
+   ],
+   "en": [
+    "Many shared hosting plans use cPanel. Your host ",
+    "gives you the address of cPanel and your user name ",
+    "and password. You can upload with File Manager or ",
+    "with FTP."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s1",
+   "ar": [
+    "أنشئ ملف ضغط (zip) يضم ملفات موقعك ومجلداته فقط، ",
+    "واستثنِ المجلد `guide` والملف `README.txt`."
+   ],
+   "en": [
+    "Make a zip file of your website files and folders ",
+    "only. Leave out the `guide` folder and `README.txt`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s2",
+   "ar": [
+    "سجّل الدخول إلى cPanel وافتح «File Manager» ضمن ",
+    "«Files»."
+   ],
+   "en": [
+    "Sign in to cPanel and open `File Manager` under ",
+    "`Files`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s3",
+   "ar": [
+    "افتح المجلد الجذري لاسم نطاقك (document root)، وهو ",
+    "عادةً `public_html`."
+   ],
+   "en": [
+    "Open the document root of your domain name, ",
+    "normally `public_html`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s4",
+   "ar": [
+    "اختر «Upload» من شريط الأدوات وارفع ملف الضغط بسحبه ",
+    "وإفلاته أو باستخدام «Select File»."
+   ],
+   "en": [
+    "Select `Upload` in the toolbar and upload your zip ",
+    "file by dragging it in or with `Select File`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s5",
+   "ar": [
+    "اختر ملف الضغط المرفوع وانقر «Extract» في شريط ",
+    "الأدوات. ويجب أن تستقر الملفات مباشرة داخل المجلد ",
+    "الجذري."
+   ],
+   "en": [
+    "Select the uploaded zip file and click `Extract` in ",
+    "the toolbar. The files must sit directly in the ",
+    "document root."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s6",
+   "ar": [
+    "للرفع عبر FTP بدلًا من ذلك افتح «FTP Accounts» في ",
+    "cPanel، واكتب اسم مستخدم، واختر اسم النطاق، وعيّن ",
+    "كلمة مرور، ثم اختر «Create FTP Account»."
+   ],
+   "en": [
+    "To use FTP instead, open `FTP Accounts` in cPanel, ",
+    "type a user name, choose the domain name, set a ",
+    "password and select `Create FTP Account`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s7",
+   "ar": [
+    "في برنامج FTP مثل FileZilla اتصل باسم المستخدم ",
+    "وكلمة المرور اللذين أنشأتهما، واسم المضيف الذي ",
+    "تزوّدك به جهة الاستضافة، وارفع ملفاتك إلى المجلد ",
+    "الجذري."
+   ],
+   "en": [
+    "In an FTP program such as FileZilla, connect with ",
+    "that user name and password and the host name your ",
+    "host gives you, and upload your files into the ",
+    "document root."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s8",
+   "ar": "افتح اسم نطاقك في المتصفح وتحقق من الصفحات.",
+   "en": [
+    "Open your domain name in a browser and check the ",
+    "pages."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.n1",
+   "ar": [
+    "لا تستطيع أداة «File Manager» رفع مجلد، بل ملفات ",
+    "فقط؛ لذلك ارفع ملف الضغط ثم استخرجه."
+   ],
+   "en": [
+    "File Manager cannot upload a folder, only files, so ",
+    "upload the zip file and extract it."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.n2",
+   "ar": [
+    "إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم «File ",
+    "Manager»."
+   ],
+   "en": [
+    "If your host has not turned FTP on for your ",
+    "account, use File Manager."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.n3",
+   "ar": [
+    "إذا كانت خوادم أسماء نطاقك تشير إلى جهة الاستضافة ",
+    "فتُعدَّل سجلات DNS في «Zone Editor» داخل cPanel، ",
+    "وإلا فعدّلها لدى شركة التسجيل."
+   ],
+   "en": [
+    "If your name servers point to your host, DNS ",
+    "records are edited in `Zone Editor` in cPanel. ",
+    "Otherwise edit them at your registrar."
+   ]
+  }
+ ],
+ "date": "2026-12-21T05:15:33.702Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "1b106cf7c86a033d83f00971540cf713717e6c637505e5f178fe",
+    "9446410cef5d"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s5",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s6",
+       "excerpt": "وعيّن كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"وعيّن كلمة\", \"وعيّن ",
+        "كلمتة\", \"وعيّن لمة\", \"وعيّن لمتة\"\n        \"وعيّن ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "وعيّن كلمة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s7",
+       "excerpt": "اللذين",
+       "message": [
+        "AR_SIMPLE_REPLACE: ف \"اللذين\" اسم موصول للمثنى، ",
+        "و\"الذين\" اسم موصول لجمع الذكور"
+       ],
+       "fix": "الذين",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.n1",
+       "excerpt": "لا تستطيع",
+       "message": [
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تستطع\"\n\n  ",
+        "    "
+       ],
+       "fix": "لا تستطع",
+       "ref": "F4"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-cpanel.s8",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-cpanel.n3",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«مباشرة» as an adverb (\"directly\") is standard ",
+        "Modern Standard Arabic, and the checker's objection ",
+        "is a purist preference, not an error a reader would ",
+        "notice."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«وعيّن كلمة مرور» is an imperative verb with its ",
+        "object, correct and idiomatic. The checker's ",
+        "\"as\"-calque rule does not apply, and its own ",
+        "suggestion is identical to the text."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«اللذين» is correct. It is the dual genitive ",
+        "relative pronoun, agreeing with the pair «اسم ",
+        "المستخدم وكلمة المرور» after the preposition «بـ», ",
+        "with masculine agreement for a mixed-gender pair, ",
+        "and «أنشأتهما» agrees with it."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«لا تستطيع» is a negative statement (\"the tool ",
+        "cannot\"), not a prohibition. The jussive rule for ",
+        "«لا» of prohibition does not apply, and the ",
+        "indicative is correct."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«المتصفح» (browser) is an ordinary, correct MSA ",
+        "word. The checker's lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«خوادم» (servers) is the correct broken plural of ",
+        "«خادم» and the standard term in the UAE technology ",
+        "vocabulary. The checker's lexicon simply lacks it."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:15:15.930Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«مباشرة» is an adverb meaning \"directly\" (the files ",
+        "sit straight in the root folder). It does not mean ",
+        "\"intent\", so the checker's suggestion «قاصدًا» does ",
+        "not apply."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«وعيّن كلمة مرور» holds no comparative kāf. «كلمة» ",
+        "is an ordinary noun, and the suggestion repeats the ",
+        "same words."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«اللذين» is the correct dual relative pronoun. It ",
+        "refers to the two things the reader created, «اسم ",
+        "المستخدم» and «كلمة المرور». «الذين» would be wrong ",
+        "here."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "this «لا» negates; it does not forbid. The sentence ",
+        "states a limit of the tool, so the indicative ",
+        "«تستطيع» is correct. The jussive «تستطع» would ",
+        "wrongly turn it into a command."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«المتصفح» is the settled standard word for ",
+        "\"browser\". The lexicon simply has a gap."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«خوادم» is the standard plural of «خادم» (server). ",
+        "The lexicon simply has a gap."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:15:33.701Z"
+    }
+   ]
+  }
+ ]
+}

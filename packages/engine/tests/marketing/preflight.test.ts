@@ -46,7 +46,7 @@ describe("the claims gate", () => {
     expect(r.findings[0]!.place!.excerpt).toBe("the best");
   });
   it("clears a claim with live evidence and holds an expired one", () => {
-    const ev = (expiresOn: string) => [{ wording: "best coffee",
+    const ev = (expiresOn: string) => [{ wording: "best coffee in Dubai",
       topic: "superlative", source: "2026 survey", checkedBy: "Sam",
       expiresOn }];
     const text = "The best coffee in Dubai";

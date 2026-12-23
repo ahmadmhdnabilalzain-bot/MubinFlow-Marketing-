@@ -17,7 +17,7 @@ const COST = 'skills/costing-analyst/';
 
 const WANT = {
   'social-package-1': 5000, 'social-package-2': 8000, 'seo-geo': 1500,
-  scheduling: 800, 'paid-ads': 3000, 'logo-identity': 1500,
+  'logo-identity': 1500,
   website: 2000, hosting: 500, 'extra-card-name': 10,
 };
 
@@ -74,7 +74,7 @@ test('every priced service has a full-scope cost list (4hm)', () => {
 test('the pack no longer pins x 20 for campaigns (4gr)', () => {
   const skill = read(`${COST}SKILL.md`);
   assert.doesNotMatch(skill, /campaign work is cost x 20/i);
-  assert.match(skill, /AED 3,000 for the period/);
+  assert.match(skill, /price not set, quoted/);
   const t = read('tools/landed-scheduling-bundles.test.mjs');
   assert.doesNotMatch(t, /campaigns are x 20, not x 5/);
 });

@@ -1,0 +1,43 @@
+Infrastructure scope: live run with the real code, 23 December 2026
+===================================================================
+
+All inputs are invented. No paid call, no deploy, no message to anyone.
+
+Home page, built with `npm run build`, served locally, real Chromium
+-------------------------------------------------------------------
+For /en/ and /ar/:
+- animation frames stay at 60 a second after eight tab-change events
+- menu opened, closed and opened again at once: still shown a second
+  later
+- no page errors
+
+Real ffmpeg, run from a folder named "my work ملف"
+--------------------------------------------------
+- flash screen on a two-second strobe: FLAG, 19 changes, exit 1
+- flash screen on a ten-minute film: 15000 of 15000 frames read, pass
+- loudness pass 2 on "strobe film (1).mp4": printed command ran and
+  wrote "out (final).mp4"
+
+Command-line checks
+-------------------
+- contact import, one person on three rows with one opt-out: all three
+  removed, the other contact kept
+- invoice ageing dated by the Dubai day: 53 days late, formal letter
+- SPF with eleven "+include" tags: both limits reported
+- 60000 against 50000 visits on an even split: sample ratio error
+- marketing model: three cases and swings printed
+- replay count with an unreadable expiry: counted as expired
+- web address check: one broken escape reported, the other URL read
+- Gulf "wuddi": warning only, not blocking
+- booking slots at 01:00 on a Friday in Dubai: 28, 29, 30 December
+
+File gateway, real handler behind a local HTTP server, memory bucket
+--------------------------------------------------------------------
+- signed PUT then GET: 200, 200, same bytes
+- chunked PUT: 411
+- address with a broken escape: 400
+
+GPU handler with a stand-in for Blender
+---------------------------------------
+- a good job returns its file and leaves no work folder
+- a failed job reports an error and leaves no work folder

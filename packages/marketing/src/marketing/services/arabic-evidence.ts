@@ -7,6 +7,7 @@ import {
 import type { MarketingArabicProblem } from "@payroll/engine/marketing";
 import type { MarketingArabicFacts } from "./arabic-facts";
 import { marketingKeyedId } from "./common";
+import { marketingToldCut } from "./told-cut";
 
 type Result = Check["result"];
 type Draft = Pick<Check, "subject" | "check" | "checker" | "result"
@@ -31,7 +32,7 @@ function evidence(ps: MarketingArabicProblem[], prefix: string,
       + `${x.scriptWord ?? ""}|${x.transcriptWord ?? ""}`).join("; ");
     return d ? `${p.what} (${d})` : p.what;
   }).join(" ");
-  return text.slice(0, 2000);
+  return marketingToldCut(text, 2000);
 }
 
 /** The checks made, from the facts and the engine's problems. */

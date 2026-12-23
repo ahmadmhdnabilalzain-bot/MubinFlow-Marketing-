@@ -40,6 +40,7 @@ export const MARKETING_STATUS_CODES = [
   "not-a-person",
   "not-releasable",
   "released-by-show",
+  "released-by-unknown",
   "not-shown",
   "no-showing-class",
   "already-superseded",

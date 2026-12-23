@@ -50,8 +50,11 @@ describe("the signed link of the viewer", () => {
 function sample(): Buffer {
   const cv = createCanvas(160, 90);
   const ctx = cv.getContext("2d");
-  ctx.fillStyle = "#335577";
-  ctx.fillRect(0, 0, 160, 90);
+  // every cell its own shade, so no two honest tiles can be alike
+  for (let i = 0; i < 12; i++) {
+    ctx.fillStyle = `hsl(${i * 30}, 70%, ${30 + i * 3}%)`;
+    ctx.fillRect((i % 4) * 40, Math.floor(i / 4) * 30, 40, 30);
+  }
   return cv.toBuffer("image/jpeg", 80);
 }
 
@@ -60,15 +63,15 @@ describe("the tiles", () => {
     const jpeg = sample();
     const l = await layoutOf(jpeg);
     expect([l.width, l.height]).toEqual([160, 90]);
-    const sizes = new Set<number>();
+    const cut = new Set<string>();
     for (let i = 0; i < TILE_COLS * TILE_ROWS; i++) {
       const t = await tileOf(jpeg, i);
       expect(t).not.toBeNull();
       expect(t!.equals(jpeg)).toBe(false);
       expect(t!.length).toBeLessThan(jpeg.length);
-      sizes.add(t!.length);
+      cut.add(t!.toString("base64"));
     }
-    expect(sizes.size).toBeGreaterThan(0);
+    expect(cut.size).toBe(TILE_COLS * TILE_ROWS);
   });
   it("refuse a tile out of range", async () => {
     for (const i of [-1, 12, 1.5, Number.NaN]) {

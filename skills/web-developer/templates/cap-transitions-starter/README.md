@@ -2,7 +2,7 @@
 
 A three-page site where one 3D scene never reloads: a page change moves
 the camera to the next station while the headline words rise out and in.
-Built with Vite, three.js, Motion and Lenis. No GSAP.
+Built with Vite, three.js and Motion. No GSAP; native scroll.
 
 Edit `src/config.js` for pages, colours and which model stands at each
 station (a folder in `public/models` holding `<name>.gltf`). Pages are

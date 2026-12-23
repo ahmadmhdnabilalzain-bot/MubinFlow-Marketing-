@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
@@ -135,7 +136,7 @@ test('8 one router item per pack, at the end, links every file', () => {
 
 test('9 index files link every file of the unit', () => {
   const md = rd(...MD, 'g3-index.md');
-  for (const f of MD_ALL.filter((x) => x.at(-1) !== 'g3-index.md')) {
+  for (const f of nonEmpty(MD_ALL.filter((x) => x.at(-1) !== 'g3-index.md'))) {
     assert.ok(md.includes(f.slice(2).join('/')), f.at(-1));
   }
   const ca = rd(...CA, 'g3-index.md');

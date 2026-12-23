@@ -61,7 +61,7 @@ Leaver (same day, ideally at the last working hour):
    login fails.
 2. Remove from every client asset and rotate any shared secret [S20].
    Done when each asset's user list was re-read after removal.
-3. Reassign ownership of files, automations and scheduled posts.
+3. Reassign ownership of files, automations and anything queued.
    Done when none is owned by the leaver.
 4. Return or wipe devices; remove from the password manager.
 5. Record in the access log. Done when the monthly review finds no
@@ -141,10 +141,10 @@ week, including a weekend or a public holiday):
 Worked case (invented). A freelancer who is sole admin of a client's
 page stops answering on a Friday at 18:00. The weekend follows. Plan:
 18:30 close our side (sessions, tokens, rotate the shared secrets, list
-the scheduler posts on their token); 19:00 write the asset list; the
+the automated jobs on their token); 19:00 write the asset list; the
 Account Manager asks the client's owner to press Connect in the
 app; the scheduler is reconnected on a new token only when a
-second admin exists, so scheduled posts get a manual weekend check by a
+second admin exists, so queued items get a manual weekend check by a
 named person. The handover message to the freelancer goes after 19:00.
 Monday is not the start of this plan; it is the review of it.
 

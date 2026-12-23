@@ -1,0 +1,711 @@
+{
+ "version": 1,
+ "subject": "client:intake-search-keywords",
+ "textHash": [
+  "0d432a7cc14ea7fccdc46114850e8a7ceb8de60d754ff7369411",
+  "c7d669256f38"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-search-keywords.name",
+   "ar": "الكلمات المفتاحية للبحث",
+   "en": "Search keywords"
+  },
+  {
+   "id": "client.intake-search-keywords.stage.business-goal",
+   "ar": "النشاط والهدف",
+   "en": "Business and goal"
+  },
+  {
+   "id": "client.intake-search-keywords.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.goal",
+   "ar": [
+    "ماذا يجب أن يفعل من يبحث عنك بعد ذلك: الاتصال، ",
+    "الحجز، الشراء أم القراءة، وما أهم عمليات البحث لديك؟"
+   ],
+   "en": [
+    "What should people searching for you do next: call, ",
+    "book, buy or read, and which searches matter most?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.whyUs",
+   "ar": [
+    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+    "اذكرهما إن أمكن."
+   ],
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors? Name them if you can."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.stage.taste-references",
+   "ar": "الذوق والمراجع",
+   "en": "Taste and references"
+  },
+  {
+   "id": "client.intake-search-keywords.q.references",
+   "ar": [
+    "اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك ",
+    "أو تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ",
+    "ألا يحضرك موقع؟ قل: اعرض عليّ ثلاثة اتجاهات."
+   ],
+   "en": [
+    "Name two or three sites that show up well in search ",
+    "for your field, or that you admire, and tell me ",
+    "what you like about each. No sites in mind? Say: ",
+    "show me three directions."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.feel",
+   "ar": "أي نوع من عمليات البحث نبدأ به أولًا؟",
+   "en": "Which kind of search should we go after first?"
+  },
+  {
+   "id": "client.intake-search-keywords.q.feel.c0",
+   "ar": "مشترون مستعدون للشراء",
+   "en": "buyers ready to act"
+  },
+  {
+   "id": "client.intake-search-keywords.q.feel.c1",
+   "ar": "أسئلة يطرحها الناس في أثناء المقارنة",
+   "en": "questions people ask while they compare"
+  },
+  {
+   "id": "client.intake-search-keywords.q.feel.c2",
+   "ar": "عمليات البحث القريبة مني والمحلية",
+   "en": "near-me and local searches"
+  },
+  {
+   "id": "client.intake-search-keywords.q.assets",
+   "ar": [
+    "هل لديك قائمة بالكلمات المفتاحية وصفحات خدمات وشعار ",
+    "للاستخدام، أم سنبدأ من الصفر؟"
+   ],
+   "en": [
+    "Do you already have a keyword list, service pages ",
+    "and a logo to use, or are we starting from scratch?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.stage.scope",
+   "ar": "النطاق",
+   "en": "Scope"
+  },
+  {
+   "id": "client.intake-search-keywords.q.services",
+   "ar": [
+    "اذكر منتجاتك أو خدماتك الرئيسية، وأي مصطلحات أو ",
+    "علامات تجارية يجب ألا نستهدفها أبدًا."
+   ],
+   "en": [
+    "List your main products or services, and any terms ",
+    "or brands we must never target."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.areas",
+   "ar": [
+    "ما الإمارات أو المناطق المهمة، وهل تخدم مكانًا ",
+    "واحدًا أم عدة أماكن؟"
+   ],
+   "en": [
+    "Which emirates or areas matter, and do you serve ",
+    "one place or several?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.language",
+   "ar": [
+    "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
+    "كلتاهما؟ تُكتب العربية بالفصحى المعاصرة."
+   ],
+   "en": [
+    "Which language should the work be in: English, ",
+    "Arabic or both? Arabic is written in Modern ",
+    "Standard Arabic."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «موافقة» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.stage.technical-launch",
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-search-keywords.q.site",
+   "ar": [
+    "ما عنوان موقعك، وهل لديك أداة Search Console ",
+    "والتحليلات مفعّلة؟"
+   ],
+   "en": [
+    "What is your website address, and do you have ",
+    "Search Console and analytics set up?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.tools",
+   "ar": [
+    "ما الأدوات أو التقارير التي تستخدمها حاليًا للكلمات ",
+    "المفتاحية؟"
+   ],
+   "en": [
+    "Which tools or reports do you already use for ",
+    "keywords?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.launch",
+   "ar": "في أي تاريخ تحتاج إلى خريطة الكلمات المفتاحية؟",
+   "en": "By what date do you need the keyword map?"
+  },
+  {
+   "id": "client.intake-search-keywords.stage.local-details",
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-search-keywords.q.spellings",
+   "ar": [
+    "هل يكتب مشتروك اسمك أو خدماتك بأكثر من صيغة ",
+    "بالعربية أو الإنجليزية؟ اذكر ما تعرفه منها."
+   ],
+   "en": [
+    "Do your buyers spell your name or services in ",
+    "several ways in Arabic or English? List the ones ",
+    "you know."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.dir.buyer-intent-first",
+   "ar": "نية الشراء أولًا: عمليات بحث تنتهي بمكالمة أو بيع.",
+   "en": [
+    "Buyer-intent first: searches that end in a call or ",
+    "a sale."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-keywords.dir.questions-and-topi",
+    "cs"
+   ],
+   "ar": [
+    "الأسئلة والموضوعات: ما يسأل عنه الناس قبل أن ",
+    "يختاروا."
+   ],
+   "en": [
+    "Questions and topics: what people ask before they ",
+    "choose."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.dir.near-me-local",
+   "ar": [
+    "القريب مني والمحلي: أسماء المناطق وساعات العمل ",
+    "والخرائط."
+   ],
+   "en": "Near-me and local: area names, opening hours, maps."
+  }
+ ],
+ "date": "2026-12-21T05:11:40.619Z",
+ "verdict": "held",
+ "heldBecause": "7 fault(s) stand after 2 rewrites",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "392d9b67028d7ceed65a77ad8e79d9b3f6f4bf9f941743c77bde",
+    "43c48e76d075"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-keywords.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-keywords.q.feel.c1",
+       "excerpt": "أثناء",
+       "message": [
+        "collo_0086_fi_athnaa: \n        ويفضل أن يقال:\n      ",
+        "  \"في أثناء\"\n        \"خلال\"\n        لأن \"أثناء\" ",
+        "ليست ظرفًا ولا مضافة إلى ما تكسب منه الظرفية، ولهذا ",
+        "يجب أن تقترن بحرف الجر، أما خلال فهي ظرفية. جاء في ",
+        "القرآن ﴿فجاسوا خلال الديار﴾[17:5].\n      "
+       ],
+       "fix": "في أثناء",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.name",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.feel.c2",
+       "excerpt": "البحث القريبة",
+       "message": "agreement: gender does not agree",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.assets",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.tools",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.launch",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F7"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«رقم» here means a telephone number. The homophone ",
+        "rule (رَقَم, a valley side) does not apply, and the ",
+        "line matches the English."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«أثناء» without «في» is standard modern usage and ",
+        "acceptable in MSA. The checker's suggestion is a ",
+        "style preference, not an error a reader would ",
+        "notice."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«الكلمات المفتاحية» is the established MSA term for ",
+        "keywords. The lexicon gap is not a real fault."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«عمليات البحث» is a non-human plural, so the ",
+        "feminine singular adjectives «القريبة والمحلية» ",
+        "agree with it correctly."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«المفتاحية» is the correct and established term. ",
+        "The lexicon gap is not a fault."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«المفتاحية» is the correct and established term. ",
+        "The lexicon gap is not a fault."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "«المفتاحية» is the correct and established term. ",
+        "The lexicon gap is not a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:10:13.710Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.intake-search-keywords.q.references",
+       "fault": [
+        "اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك ",
+        "أو تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ",
+        "ألا يحضرك موقع؟ قل: اعرض عليّ ثلاثة اتجاهات. CLEAR ",
+        "F1 [client.intake-search-keywords.q.contact] \"رقم\" ",
+        "here means a phone number, its standard Modern ",
+        "Standard Arabic sense. The tool's homophone rule ",
+        "does not apply. CLEAR F2 [client.intake-search-keywo",
+        "rds.q.feel.c1] \"أثناء\" without \"في\" is widely ",
+        "accepted in Modern Standard Arabic. The tool's ",
+        "suggestion is a style preference, not an error. ",
+        "CLEAR F3 [client.intake-search-keywords.name] ",
+        "\"الكلمات المفتاحية\" is the established Modern ",
+        "Standard Arabic term for keywords. It is a gap in ",
+        "the lexicon, not a spelling fault. CLEAR F4 ",
+        "[client.intake-search-keywords.q.feel.c2] \"القريبة\" ",
+        "agrees with \"عمليات\" (feminine plural, not human), ",
+        "not with \"البحث\". The agreement is correct. CLEAR ",
+        "F5 [client.intake-search-keywords.q.assets] ",
+        "\"المفتاحية\" is the established term, the same as ",
+        "F3. CLEAR F6 [client.intake-search-keywords.q.tools]",
+        " \"المفتاحية\" is the established term, the same as ",
+        "F3. CLEAR F7 [client.intake-search-keywords.q.launch",
+        "] \"المفتاحية\" is the established term, the same as ",
+        "F3."
+       ]
+      },
+      {
+       "line": "client.intake-search-keywords.q.feel.c2",
+       "fault": "عمليات البحث عمّا هو قريب مني والبحث المحلي"
+      },
+      {
+       "line": "client.intake-search-keywords.dir.near-me-local",
+       "fault": [
+        "\"القريب والمحلي\" does not tell the reader the ",
+        "direction means \"near-me\" searches."
+       ],
+       "fix": [
+        "البحث عمّا هو قريب مني والبحث المحلي: أسماء المناطق ",
+        "وساعات العمل والخرائط. CLEAR F1 ",
+        "[client.intake-search-keywords.q.contact] \"رقم\" is ",
+        "the standard Modern Standard Arabic word for a ",
+        "phone number. The homophone note does not apply ",
+        "here, and adding a vowel mark is not needed. CLEAR ",
+        "F2 [client.intake-search-keywords.q.feel.c1] ",
+        "\"أثناء\" without \"في\" is in wide accepted use in ",
+        "modern written Arabic. The checker's suggestion is ",
+        "a style preference, not an error. CLEAR F3 ",
+        "[client.intake-search-keywords.name] \"المفتاحية\" is ",
+        "the established Modern Standard Arabic term in ",
+        "\"الكلمات المفتاحية\" (keywords). It is missing from ",
+        "the checker's lexicon, but it is not misspelled. ",
+        "CLEAR F4 [client.intake-search-keywords.q.feel.c2] ",
+        "\"القريبة\" agrees with \"عمليات\", a non-human plural, ",
+        "which takes a feminine singular adjective. The ",
+        "grammar is correct. The meaning fault on this line ",
+        "is reported separately above. CLEAR F5 ",
+        "[client.intake-search-keywords.q.assets] ",
+        "\"المفتاحية\" is the established standard term (see ",
+        "F3). CLEAR F6 [client.intake-search-keywords.q.tools",
+        "] \"المفتاحية\" is the established standard term (see ",
+        "F3). CLEAR F7 [client.intake-search-keywords.q.launc",
+        "h] \"المفتاحية\" is the established standard term ",
+        "(see F3)."
+       ]
+      },
+      {
+       "line": "client.intake-search-keywords.q.contact",
+       "fault": [
+        "F1 was neither cleared nor put right: ",
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم"
+      },
+      {
+       "line": "client.intake-search-keywords.q.feel.c1",
+       "fault": [
+        "F2 was neither cleared nor put right: ",
+        "collo_0086_fi_athnaa: \n        ويفضل أن يقال:\n      ",
+        "  \"في أثناء\"\n        \"خلال\"\n        لأن \"أثناء\" ",
+        "ليست ظرفًا ولا مضافة إلى ما تكسب منه الظرفية، ولهذا ",
+        "يجب أن تقترن بحرف الجر، أما خلال فهي ظرفية. جاء في ",
+        "القرآن ﴿فجاسوا خلال الديار﴾[17:5].\n      "
+       ],
+       "fix": "في أثناء"
+      },
+      {
+       "line": "client.intake-search-keywords.name",
+       "fault": [
+        "F3 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.intake-search-keywords.q.assets",
+       "fault": [
+        "F5 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.intake-search-keywords.q.tools",
+       "fault": [
+        "F6 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.intake-search-keywords.q.launch",
+       "fault": [
+        "F7 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-21T05:10:58.286Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "bf3f8d2f7dfbc493fd8dfe239f20511bbb73f4378fbd0c0976ef",
+    "34241f812d6c"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.intake-search-keywords.q.references",
+     "excerpt": [
+      "اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك ",
+      "أو تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ",
+      "ألا يحضرك موقع؟ قل: اعرض عليّ ثلاثة اتجاهات."
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: ولا. A word that ",
+      "must not differ differs: شيء الا."
+     ],
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-keywords.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-keywords.q.feel.c1",
+       "excerpt": "أثناء",
+       "message": [
+        "collo_0086_fi_athnaa: \n        ويفضل أن يقال:\n      ",
+        "  \"في أثناء\"\n        \"خلال\"\n        لأن \"أثناء\" ",
+        "ليست ظرفًا ولا مضافة إلى ما تكسب منه الظرفية، ولهذا ",
+        "يجب أن تقترن بحرف الجر، أما خلال فهي ظرفية. جاء في ",
+        "القرآن ﴿فجاسوا خلال الديار﴾[17:5].\n      "
+       ],
+       "fix": "في أثناء",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.name",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.feel.c2",
+       "excerpt": "البحث القريبة",
+       "message": "agreement: gender does not agree",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.assets",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.tools",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F7"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.launch",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F8"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "0d432a7cc14ea7fccdc46114850e8a7ceb8de60d754ff7369411",
+    "c7d669256f38"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.intake-search-keywords.q.references",
+     "excerpt": [
+      "اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك ",
+      "أو تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ",
+      "ألا يحضرك موقع؟ قل: اعرض عليّ ثلاثة اتجاهات."
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: ولا. A word that ",
+      "must not differ differs: شيء الا."
+     ],
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-keywords.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.name",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.feel.c2",
+       "excerpt": "البحث القريبة",
+       "message": "agreement: gender does not agree",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.assets",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.tools",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      },
+      {
+       "source": "camel",
+       "line": "client.intake-search-keywords.q.launch",
+       "excerpt": "المفتاحية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F7"
+      }
+     ]
+    }
+   ],
+   "reviews": []
+  }
+ ]
+}

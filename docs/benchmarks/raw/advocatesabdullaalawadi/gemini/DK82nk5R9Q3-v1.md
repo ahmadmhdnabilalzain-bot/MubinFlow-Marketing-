@@ -13,7 +13,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "grade_and_texture": "Deep blue gradient overlay on top, warm wood tones below,
   subtle background grain, clean corporate finish.",
  "product_or_subject": "Legal information about missing a court hearing in the
-  UAE for Abdulla Alawadi & Associates.",
+  UAE for [Lawyer A] & Associates.",
  "people": "Models portraying a female speaker in a suit, a man and woman seated
   at a courtroom desk, and blurred background figures.",
  "motion_graphics": "Static overlays including top logo, blue gradient fade,

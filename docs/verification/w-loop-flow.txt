@@ -1,0 +1,35 @@
+W-LOOP lifecycle live scenario (LEDGER 4ty, 4kg, 4ua), 2026-12-20, USD 0.
+Command: node --import tsx tools/fixtures/gen-loop-flow-scenario.mjs
+Real: the make command, tool host, store, runner, gateway, pool stub.
+Scripted: the model sessions (no model call). Part B opens the review
+hold in a test config only; org/gen-loop.json still says held.
+----------------------------------------------------------------------
+PART A: the shipped hold (4ua)
+order opened: /tmp/make-loop-flow-6VlJ6n/order.json
+held
+  make client-brief exit 1
+  | REFUSED make-run-failed: account-manager: review held (4ua): the document waits for its review, nothing is signed off
+  record client-brief-account-manager-start.loop.json: stage draft, status filed-for-review, pool always/bar,website/bar
+  record client-brief-client-onboarding-start.loop.json: stage draft, status filed-for-review, pool always/bar,website/bar
+  record client-brief-marketing-strategist-start.loop.json: stage draft, status filed-for-review, pool always/bar,website/bar
+  signed-off records: 0
+
+PART B: hold open in a test config only
+order opened: /tmp/make-loop-flow-34Tn1i/order.json
+open
+  make client-brief exit 0
+  | RECORDED client-brief make by client-onboarding (USD 0.0042)
+  | RECORDED client-brief sign-off by account-manager (approved) (USD 0.0042)
+  | AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
+  record client-brief-account-manager-sign-off.loop.json: stage review, status signed-off, pool always/bar,website/bar
+  record client-brief-account-manager-start.loop.json: stage draft, status filed-for-review, pool always/bar,website/bar
+  record client-brief-client-onboarding-start.loop.json: stage draft, status filed-for-review, pool always/bar,website/bar
+  record client-brief-marketing-strategist-start.loop.json: stage draft, status filed-for-review, pool always/bar,website/bar
+  signed-off records: 1
+----------------------------------------------------------------------
+Full node --test tools/*.test.mjs, this branch (keen 43756704c+ merged):
+4385 tests, 4379 pass, 5 fail. The 5 reds are keen content, none in the
+loop's files: 4px (tools/social-order-live.mjs not listed), the Gemini
+pack wording, the client string "AI", the generation-specialist matrix
+(missing skills/generation-specialist/packages/media-gen/src/matte.ts),
+and one older red. 58 loop tests pass.

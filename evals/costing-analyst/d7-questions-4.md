@@ -34,7 +34,7 @@ File: playbooks/monthly-variance-check.md
 ### D7-Q95 (expert)
 What is compared in one basis?
 
-Expected: Sheet lines and actuals, USD with AED beside it.
+Expected: Sheet lines and actuals, USD.
 
 File: playbooks/monthly-variance-check.md
 
@@ -141,7 +141,7 @@ File: library/g5/production-budget-structure.md
 ### D7-Q110 (expert)
 Trap with contingency?
 
-Expected: Spending it on a client change; a change is a change order.
+Expected: Spending it on a client change; a change is a new order.
 
 File: library/g5/production-budget-structure.md
 

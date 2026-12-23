@@ -125,6 +125,13 @@ test('holdsWhen is agent, plan or known services only', () => {
 // LEDGER 4dz: the three standalone services and their Arabic names, as
 // the owner agreed them. The contract is generated from the data.
 const DATA = JSON.parse(fs.readFileSync('org/services.json', 'utf8'));
+// The Arabic of the names is filed in the gated store (4me).
+const STORE = JSON.parse(fs.readFileSync(
+  'org/client-arabic/groups/services.json', 'utf8'));
+const stored = (lang, key) => {
+  const v = STORE[lang][key];
+  return Array.isArray(v) ? v.join('') : v;
+};
 const CONTRACT = fs.readFileSync(
   'packages/contract/src/marketing-product.ts', 'utf8');
 const NAMES_4DZ = [
@@ -138,7 +145,9 @@ test('4dz: the three service names and Arabic match the ledger', () => {
   for (const [id, en, ar] of NAMES_4DZ) {
     const route = DATA.routes.find((r) => r.id === id);
     assert.equal(route?.name, en, `route ${id} name`);
-    assert.equal(route?.nameAr, ar, `route ${id} Arabic name`);
+    assert.equal(route?.nameAr, undefined, `route ${id} holds no Arabic`);
+    assert.equal(stored('ar', `${id}.name`), ar, `route ${id} Arabic name`);
+    assert.equal(stored('en', `${id}.name`), en, `route ${id} English`);
     assert.ok(CONTRACT.includes(`name: "${en}"`), `contract ${en}`);
   }
 });
@@ -187,8 +196,10 @@ const FIVE = ['SEO', 'GEO', 'AEO', 'AIO', 'SXO'];
 
 test('4lg: the search service names all five parts in both languages', () => {
   const s = DATA.services.find((x) => x.id === 'search-optimisation');
+  const key = (l) => Array.from({ length: s.description.length },
+    (_, i) => [stored(l, `${s.id}.d${i}`)]);
   for (const [name, lines] of [[s.name, s.description],
-    [s.nameAr, s.descriptionAr]]) {
+    [stored('ar', `${s.id}.name`), key('ar')]]) {
     for (const part of FIVE) {
       assert.ok(name.includes(part), `name lacks ${part}: ${name}`);
       assert.ok(lines.map((l) => l.join(' ')).some((l) =>

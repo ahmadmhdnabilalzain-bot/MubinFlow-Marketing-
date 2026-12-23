@@ -92,6 +92,48 @@ describe("film", () => {
   });
 });
 
+describe("the AI label, as the pages (read 2026-12-20) give it", () => {
+  const label = (post: any) => { post.platformFields
+    .generatedContentLabel = true; return post; };
+  it("a direct film: is_aigc in post_info", async () => {
+    const srv = server();
+    const x = await ready(srv);
+    const a = await go(x, label(mkPost("short-video", ["film.mp4"], "x")));
+    expect(srv.seen.inits[0]!.body.post_info.is_aigc).toBe(true);
+    expect(srv.seen.inits[0]!.body.is_aigc).toBeUndefined();
+    expect(a.aiLabel).toBe("sent");
+  });
+  it("a photo: is_aigc at the top of the body, both modes",
+    async () => {
+      for (const mode of ["direct", "inbox"]) {
+        const srv = server();
+        const x = await ready(srv);
+        const a = await go(x, label(mkPost("image", ["a.jpg"], "x",
+          { mode })));
+        expect(srv.seen.inits[0]!.body.is_aigc).toBe(true);
+        expect(srv.seen.inits[0]!.body.post_info.is_aigc).toBeUndefined();
+        expect(a.aiLabel).toBe("sent");
+      }
+    });
+  it("a draft film has no field: said so, nothing invented",
+    async () => {
+      const srv = server();
+      const x = await ready(srv);
+      const a = await go(x, label(mkPost("short-video", ["film.mp4"],
+        "x", { mode: "inbox" })));
+      expect(JSON.stringify(srv.seen.inits[0]!.body)).not
+        .toContain("aigc");
+      expect(a.aiLabel).toBe("holder-must-label");
+    });
+  it("no label asked: none sent", async () => {
+    const srv = server();
+    const x = await ready(srv);
+    const a = await go(x, mkPost("short-video", ["film.mp4"], "x"));
+    expect(JSON.stringify(srv.seen.inits[0]!.body)).not.toContain("aigc");
+    expect(a.aiLabel).toBe("not-asked");
+  });
+});
+
 describe("photos", () => {
   it("one photo, pulled, with title and description", async () => {
     const srv = server();

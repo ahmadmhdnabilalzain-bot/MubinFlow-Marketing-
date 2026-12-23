@@ -1,5 +1,7 @@
 # Playbook: test a keyword filter before it goes live
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 A new or changed Hidden Words list, blocked-word list, AutoMod rule or

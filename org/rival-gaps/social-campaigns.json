@@ -1,0 +1,4252 @@
+{
+ "note": [
+  "Rival gaps of social-campaigns, now the ads management service",
+  "(LEDGER 4un, 4uo): no form yet. Scheduling rows moved to",
+  "social-content.json. Judging is held (4sm). Rows closed with proof",
+  "are the ads techniques an order reaches; the rest are held by an",
+  "owner ruling or wait on a named unit."
+ ],
+ "service": "social-campaigns",
+ "rows": [
+  {
+   "id": "social-campaigns.feedbird.work",
+   "rival": "feedbird",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "paid: ad creative (static and video); platforms:",
+     "Instagram, TikTok, Facebook, LinkedIn, YouTube,",
+     "Pinterest"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field paid, platforms",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.feedbird.speed",
+   "rival": "feedbird",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "turnaround: full batch in about a week",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field turnaround",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.feedbird.experience",
+   "rival": "feedbird",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "approval: dashboard review, two revision rounds, then",
+     "publish"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field approval",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.feedbird.arabic",
+   "rival": "feedbird",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field none stated",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.feedbird.after-sale",
+   "rival": "feedbird",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "reporting: monthly review call; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field reporting, community",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.feedbird.delivery",
+   "rival": "feedbird",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "posts per month: 10 at entry; add-ons by service;",
+     "approval: dashboard review, two revision rounds, then",
+     "publish"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.feedbird.price",
+   "rival": "feedbird",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "Social posts from USD 99 a month for 10 posts; Short-",
+     "form video and email design from USD 149; Ad creative",
+     "and SEO blogs from USD 99; No contract; 14-day refund of",
+     "the first month"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field plans",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Social from $99 a month for 10 posts; video and email from",
+     "  $149; ads and SEO blogs from $99; managed ads $499. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.mixbloom.work",
+   "rival": "mixbloom",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": [
+     "paid: none stated; platforms: Facebook, Instagram, X,",
+     "LinkedIn, TikTok, YouTube, Google Business"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field paid, platforms",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.mixbloom.speed",
+   "rival": "mixbloom",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field turnaround",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.mixbloom.experience",
+   "rival": "mixbloom",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": [
+     "approval: white-label approval dashboard, unlimited",
+     "revisions"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field approval",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.mixbloom.arabic",
+   "rival": "mixbloom",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field none stated",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.mixbloom.after-sale",
+   "rival": "mixbloom",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "reporting: white-label dashboard; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field reporting, community",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.mixbloom.delivery",
+   "rival": "mixbloom",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": [
+     "posts per month: 8, 12 or 16 by plan; approval: white-",
+     "label approval dashboard, unlimited revisions"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.mixbloom.price",
+   "rival": "mixbloom",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": [
+     "Starter 8, mid 12, Scale 16 posts a month, per client;",
+     "Prices not in the page text read"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field plans",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  Per client per month by post count; amounts not shown in the",
+     "  page text read. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.work",
+   "rival": "lyfemarketing",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "paid: social advertising; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field paid, platforms",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.speed",
+   "rival": "lyfemarketing",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field turnaround",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.experience",
+   "rival": "lyfemarketing",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field approval",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.arabic",
+   "rival": "lyfemarketing",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field none stated",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.after-sale",
+   "rival": "lyfemarketing",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field reporting,",
+     "community",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.delivery",
+   "rival": "lyfemarketing",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field postsPerMonth,",
+     "approval",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.price",
+   "rival": "lyfemarketing",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": [
+     "Social media marketing USD 750 to 7,000 a month (their",
+     "guide); Social advertising USD 650 to 2,500 a month;",
+     "Short video management USD 1,350 to 1,500 a month"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field plans",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  No price on the page read. UAE service: none stated on the",
+     "  page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.work",
+   "rival": "99dollarsocial",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": [
+     "paid: from USD 397 a month plus setup; platforms:",
+     "Instagram, Facebook, LinkedIn, X, Pinterest, TikTok,",
+     "YouTube, Google Business"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field paid, platforms",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.speed",
+   "rival": "99dollarsocial",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "turnaround: first posts in 7 to 10 business days",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field turnaround",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.experience",
+   "rival": "99dollarsocial",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "approval: approve, edit or comment in one place",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field approval",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.arabic",
+   "rival": "99dollarsocial",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field none stated",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.after-sale",
+   "rival": "99dollarsocial",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field reporting,",
+     "community",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.delivery",
+   "rival": "99dollarsocial",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": [
+     "posts per month: 10 to 30 by plan; approval: approve,",
+     "edit or comment in one place"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field postsPerMonth,",
+     "approval",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.price",
+   "rival": "99dollarsocial",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": [
+     "Plans from USD 99 a month for 10 posts; channels USD 10",
+     "each; Videos USD 99, 189, 269; stories USD 49, 89, 129;",
+     "Carousels USD 5 each; blogs from USD 49; emails from USD",
+     "149; Instagram growth add-on USD 129; 14-day money back"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field plans",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  From $99 a month; 4 videos $99, 8 $189, 12 $269; 2 emails",
+     "  $149. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.superside.work",
+   "rival": "superside",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": [
+     "paid: ad concepts, performance analytics; platforms: not",
+     "itemised"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field paid, platforms",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.superside.speed",
+   "rival": "superside",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": [
+     "turnaround: live in days; fixed price per task shown",
+     "first"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field turnaround",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.superside.experience",
+   "rival": "superside",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "approval: brief, create, review and measure in one app",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field approval",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.superside.arabic",
+   "rival": "superside",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field none stated",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.superside.after-sale",
+   "rival": "superside",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": [
+     "reporting: performance analytics in the app; community:",
+     "none stated"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field reporting, community",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.superside.delivery",
+   "rival": "superside",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": [
+     "posts per month: not stated; by task; approval: brief,",
+     "create, review and measure in one app"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.superside.price",
+   "rival": "superside",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": [
+     "Pro from USD 499 a month, self-serve; Teams from USD",
+     "6,000 a month; Enterprise and fixed-scope projects on",
+     "quote"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field plans",
+     "re-read 2026-12-20: https://superside.com",
+     "  Fixed price per plan; no amount on the page read. UAE",
+     "  service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.vaynermedia.work",
+   "rival": "vaynermedia",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": [
+     "paid: media planning and buying; platforms: social-",
+     "first, not itemised"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field paid, platforms",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.vaynermedia.speed",
+   "rival": "vaynermedia",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field turnaround",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.vaynermedia.experience",
+   "rival": "vaynermedia",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field approval",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.arabic",
+   "rival": "vaynermedia",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field none stated",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.after-sale",
+   "rival": "vaynermedia",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": [
+     "reporting: analytics beyond dashboards; community: none",
+     "stated"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field reporting, community",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.vaynermedia.delivery",
+   "rival": "vaynermedia",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.vaynermedia.price",
+   "rival": "vaynermedia",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": [
+     "Creative, media, strategy, integrated, consulting;",
+     "Commerce including live shopping; influencer and talent"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field plans",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.wearesocial.work",
+   "rival": "wearesocial",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "paid: not stated; platforms: social-first",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field paid, platforms",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.wearesocial.speed",
+   "rival": "wearesocial",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field turnaround",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.wearesocial.experience",
+   "rival": "wearesocial",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field approval",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.wearesocial.arabic",
+   "rival": "wearesocial",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field none stated",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.wearesocial.after-sale",
+   "rival": "wearesocial",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field reporting, community",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.wearesocial.delivery",
+   "rival": "wearesocial",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.wearesocial.price",
+   "rival": "wearesocial",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "Socially-led creative and influencer marketing",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field plans",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.jellyfish.work",
+   "rival": "jellyfish",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": [
+     "paid: media with predictive plans and bidding;",
+     "platforms: not itemised"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field paid, platforms",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.jellyfish.speed",
+   "rival": "jellyfish",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "turnaround: assets 55% faster (their figure)",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field turnaround",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.jellyfish.experience",
+   "rival": "jellyfish",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "approval: preflight testing before launch",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field approval",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.jellyfish.arabic",
+   "rival": "jellyfish",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field none stated",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.jellyfish.after-sale",
+   "rival": "jellyfish",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": [
+     "reporting: data and platform tooling; community: none",
+     "stated"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field reporting, community",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.jellyfish.delivery",
+   "rival": "jellyfish",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": [
+     "posts per month: not stated; approval: preflight testing",
+     "before launch"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.jellyfish.price",
+   "rival": "jellyfish",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "AI studios, preflight creative testing, media and data",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field plans",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.monks.work",
+   "rival": "monks",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "paid: media service line; platforms: social-first",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field paid, platforms",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.monks.speed",
+   "rival": "monks",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field turnaround",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.monks.experience",
+   "rival": "monks",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field approval",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.monks.arabic",
+   "rival": "monks",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field none stated",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.monks.after-sale",
+   "rival": "monks",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "reporting: data service line; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field reporting, community",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.monks.delivery",
+   "rival": "monks",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.monks.price",
+   "rival": "monks",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "Social end to end experiences; content studio; AI",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field plans",
+     "re-read 2026-12-20: https://monks.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.whalar.work",
+   "rival": "whalar",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "paid: not stated; platforms: TikTok and others",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field paid, platforms",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.whalar.speed",
+   "rival": "whalar",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field turnaround",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.whalar.experience",
+   "rival": "whalar",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field approval",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.whalar.arabic",
+   "rival": "whalar",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field none stated",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.whalar.after-sale",
+   "rival": "whalar",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": [
+     "reporting: measurement and analytics team; community:",
+     "community study"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field reporting, community",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.whalar.delivery",
+   "rival": "whalar",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.whalar.price",
+   "rival": "whalar",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "Creator campaigns built on communities and culture",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field plans",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.viralnation.work",
+   "rival": "viralnation",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "paid: paid social; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field paid, platforms",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.viralnation.speed",
+   "rival": "viralnation",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field turnaround",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.viralnation.experience",
+   "rival": "viralnation",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field approval",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.viralnation.arabic",
+   "rival": "viralnation",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field none stated",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.viralnation.after-sale",
+   "rival": "viralnation",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": [
+     "reporting: measurement and attribution; community:",
+     "community management"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field reporting, community",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.viralnation.delivery",
+   "rival": "viralnation",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.viralnation.price",
+   "rival": "viralnation",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": [
+     "Nine service lines: influencer, creative, experiential,",
+     "community,; paid, measurement, AI discovery, consulting,",
+     "talent"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field plans",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.work",
+   "rival": "ignitesocialmedia",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "paid: ad buying; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field paid,",
+     "platforms",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.speed",
+   "rival": "ignitesocialmedia",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field turnaround",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.experience",
+   "rival": "ignitesocialmedia",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field approval",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.arabic",
+   "rival": "ignitesocialmedia",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field none stated",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.after-sale",
+   "rival": "ignitesocialmedia",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": [
+     "reporting: custom reports and ROI; community: monitoring",
+     "and moderation"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field reporting,",
+     "community",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.delivery",
+   "rival": "ignitesocialmedia",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field",
+     "postsPerMonth, approval",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.price",
+   "rival": "ignitesocialmedia",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": [
+     "Twelve service lines incl. crisis, promotions,",
+     "consulting"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field plans",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.ogilvy.work",
+   "rival": "ogilvy",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "paid: not stated; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field paid, platforms",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.ogilvy.speed",
+   "rival": "ogilvy",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field turnaround",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.ogilvy.experience",
+   "rival": "ogilvy",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field approval",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.ogilvy.arabic",
+   "rival": "ogilvy",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field none stated",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.ogilvy.after-sale",
+   "rival": "ogilvy",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field reporting, community",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.ogilvy.delivery",
+   "rival": "ogilvy",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.ogilvy.price",
+   "rival": "ogilvy",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": [
+     "Global creative, PR and social; social commerce",
+     "experiences"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field plans",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.edelman.work",
+   "rival": "edelman",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "paid: not stated; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field paid, platforms",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "owner:4sm",
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
+  },
+  {
+   "id": "social-campaigns.edelman.speed",
+   "rival": "edelman",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field turnaround",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.edelman.experience",
+   "rival": "edelman",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field approval",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
+   "unit": "rv-front-walk",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
+  },
+  {
+   "id": "social-campaigns.edelman.arabic",
+   "rival": "edelman",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field none stated",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "owner:4me",
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
+  },
+  {
+   "id": "social-campaigns.edelman.after-sale",
+   "rival": "edelman",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field reporting, community",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
+   ],
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
+   "unit": "owner:human-call",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.edelman.delivery",
+   "rival": "edelman",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field postsPerMonth, approval",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.edelman.price",
+   "rival": "edelman",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "Communications, trust research, case-led campaigns",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field plans",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
+   },
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "owner:4ro",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
+  },
+  {
+   "id": "social-campaigns.feedbird.cap-paid-campaigns",
+   "rival": "feedbird",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "paid: ad creative (static and video)",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field paid",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.cap-paid-campaigns",
+   "rival": "lyfemarketing",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "paid: social advertising",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field paid",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.cap-paid-campaigns",
+   "rival": "99dollarsocial",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "paid: paid, from USD 397 a month plus setup",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field paid",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.superside.cap-paid-campaigns",
+   "rival": "superside",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "paid: ad concepts, performance analytics",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field paid",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-paid-campaigns",
+   "rival": "vaynermedia",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "paid: media planning and buying",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field paid",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.jellyfish.cap-paid-campaigns",
+   "rival": "jellyfish",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "paid: media with predictive plans and bidding",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field paid",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.monks.cap-paid-campaigns",
+   "rival": "monks",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "paid: media service line",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field paid",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-paid-campaigns",
+   "rival": "viralnation",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "paid: paid social",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field paid",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-paid-campaigns",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "paid: ad buying",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field paid",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "owner:4uo",
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-roi-attribution",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-roi-attribution",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "custom reports and ROI",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field reporting",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The month's report adds the client's own recorded sales and",
+    "enquiries and the places they met us, in the honest results",
+    "wording (packages/worker-service/src/ads-roi.ts): both counts",
+    "side by side and never added, an estimate with a range, and",
+    "\"not measurable yet\" where nothing is recorded."
+   ],
+   "gap": [
+    "Closed 2026-12-20: a month of recorded figures through the",
+    "jobs table (rv-ads-roi); test",
+    "packages/worker-service/tests/ads-roi.test.ts. The client's own",
+    "records are a recorded stand-in until the first live account",
+    "(4uo)."
+   ],
+   "unit": "rv-ads-roi",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-roi.txt"
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-roi-attribution",
+   "rival": "viralnation",
+   "capability": "cap-roi-attribution",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "measurement and attribution",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field reporting",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The month's report adds the client's own recorded sales and",
+    "enquiries and the places they met us, in the honest results",
+    "wording (packages/worker-service/src/ads-roi.ts): both counts",
+    "side by side and never added, an estimate with a range, and",
+    "\"not measurable yet\" where nothing is recorded."
+   ],
+   "gap": [
+    "Closed 2026-12-20: a month of recorded figures through the",
+    "jobs table (rv-ads-roi); test",
+    "packages/worker-service/tests/ads-roi.test.ts. The client's own",
+    "records are a recorded stand-in until the first live account",
+    "(4uo)."
+   ],
+   "unit": "rv-ads-roi",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-roi.txt"
+  },
+  {
+   "id": "social-campaigns.superside.cap-roi-attribution",
+   "rival": "superside",
+   "capability": "cap-roi-attribution",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "performance analytics",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field reporting",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The month's report adds the client's own recorded sales and",
+    "enquiries and the places they met us, in the honest results",
+    "wording (packages/worker-service/src/ads-roi.ts): both counts",
+    "side by side and never added, an estimate with a range, and",
+    "\"not measurable yet\" where nothing is recorded."
+   ],
+   "gap": [
+    "Closed 2026-12-20: a month of recorded figures through the",
+    "jobs table (rv-ads-roi); test",
+    "packages/worker-service/tests/ads-roi.test.ts. The client's own",
+    "records are a recorded stand-in until the first live account",
+    "(4uo)."
+   ],
+   "unit": "rv-ads-roi",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-roi.txt"
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-community-management",
+   "rival": "viralnation",
+   "capability": "cap-community-management",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "community management",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field community",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Comments and messages are read through the order and answered",
+    "inside the approved facts; money, price and never-list questions",
+    "are held and the client is told (ads-replies.ts, registered on the",
+    "host runner)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: recorded Meta inbox through the real step",
+    "(gu-ads-replies, gu-ads-wire); tests ads-replies,",
+    "ads-decisions-replies, wire-ads pass. Reply model is a recorded",
+    "stand-in (4sm)."
+   ],
+   "unit": "gu-ads-replies",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-ads-replies.txt"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-community-management",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-community-management",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "monitoring and moderation",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field community",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "Comments and messages are read through the order and answered",
+    "inside the approved facts; money, price and never-list questions",
+    "are held and the client is told (ads-replies.ts, registered on the",
+    "host runner)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: recorded Meta inbox through the real step",
+    "(gu-ads-replies, gu-ads-wire); tests ads-replies,",
+    "ads-decisions-replies, wire-ads pass. Reply model is a recorded",
+    "stand-in (4sm)."
+   ],
+   "unit": "gu-ads-replies",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-ads-replies.txt"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-social-listening",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "social listening",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field listening",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
+   ],
+   "unit": "rv-ads-listen",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-social-listening",
+   "rival": "vaynermedia",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "analytics: sentiment and social signals",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field listening",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
+   ],
+   "unit": "rv-ads-listen",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
+  },
+  {
+   "id": "social-campaigns.whalar.cap-social-listening",
+   "rival": "whalar",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "culture and community listening",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field listening",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
+   ],
+   "unit": "rv-ads-listen",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-social-listening",
+   "rival": "viralnation",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "SocialAI signals",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field listening",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
+   ],
+   "unit": "rv-ads-listen",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
+  },
+  {
+   "id": "social-campaigns.superside.cap-social-listening",
+   "rival": "superside",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "competitor insights",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field listening",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
+   ],
+   "unit": "rv-ads-listen",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
+  },
+  {
+   "id": "social-campaigns.feedbird.cap-creators-influencers",
+   "rival": "feedbird",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "UGC videos by vetted creators",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field creators",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-creators-influencers",
+   "rival": "vaynermedia",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "influencer and talent",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field creators",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.wearesocial.cap-creators-influencers",
+   "rival": "wearesocial",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "influencer marketing",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field creators",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.whalar.cap-creators-influencers",
+   "rival": "whalar",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "creator partnerships and co-creation",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field creators",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-creators-influencers",
+   "rival": "viralnation",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "influencer marketing, talent",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field creators",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-creators-influencers",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "influencer programmes",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field creators",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-crisis-management",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-crisis-management",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "crisis service line",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field plans",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A watch on a started order's comments holds automatic replies and",
+    "ads on a spike, tells the client, and resumes only on the client's",
+    "own signed-in lift (ads-crisis.ts, registered in ads-jobs.ts and",
+    "the jobs table)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: recorded spike through the order step",
+    "(rv-ads-crisis); registered job; test ads-crisis passes."
+   ],
+   "unit": "rv-ads-crisis",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-crisis.txt"
+  },
+  {
+   "id": "social-campaigns.mixbloom.cap-white-label-dashboard",
+   "rival": "mixbloom",
+   "capability": "cap-white-label-dashboard",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "white-label approval dashboard, per client",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field approval",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The client signs in and sees, per platform, what was spent of",
+    "the limit approved and the results the platform reports, in the",
+    "app's own look, read only, in English and Arabic",
+    "(apps/web/src/app/client/ads-figures/page.tsx). Our clients are",
+    "the businesses themselves, so there is no white-label view."
+   ],
+   "gap": [
+    "Closed 2026-12-20: the page on a recorded month made by the",
+    "report job (rv-ads-dashboard); test",
+    "apps/web/tests/ads-figures.test.ts. Not yet linked from the",
+    "client home, and no real platform account read (4uo)."
+   ],
+   "unit": "rv-ads-dashboard",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-dashboard.txt"
+  },
+  {
+   "id": "social-campaigns.jellyfish.cap-preflight-testing",
+   "rival": "jellyfish",
+   "capability": "cap-preflight-testing",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "preflight testing before launch",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field approval",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "Before spend, automated readers rank each platform's ads and an ad",
+    "with a claim we would not run is shown last: advice, not a promise",
+    "of results (packages/worker-service/src/ads-preflight.ts)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: three ads through the order step with a",
+    "recorded reader session (rv-ads-preflight); test",
+    "packages/worker-service/tests/ads-preflight.test.ts. Not yet",
+    "joined to the host jobs table."
+   ],
+   "unit": "rv-ads-preflight",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-preflight.txt"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-social-commerce",
+   "rival": "vaynermedia",
+   "capability": "cap-social-commerce",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "commerce including live shopping",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field plans",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A shop's feed becomes a catalogue ad plan, paused, inside the",
+    "approved budget; products with no usable price are left out",
+    "(packages/worker-service/src/ads-commerce.ts)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: one shop feed through the order step on a",
+    "recorded door (rv-ads-commerce); test",
+    "packages/worker-service/tests/ads-commerce.test.ts. Not yet joined",
+    "to the host jobs table."
+   ],
+   "unit": "rv-ads-commerce",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-commerce.txt"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.cap-growth-addon",
+   "rival": "99dollarsocial",
+   "capability": "cap-growth-addon",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "Instagram growth add-on USD 129",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field plans",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": "Not built; no follower-buying (never).",
+   "gap": "Needs a lawful growth method, decided with the owner.",
+   "unit": "owner:lawful-growth",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Needs a lawful growth method decided with the owner."
+   ]
+  },
+  {
+   "id": "social-campaigns.jellyfish.cap-forecast",
+   "rival": "jellyfish",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": [
+     "Media with predictive plans and bidding."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md.",
+     "org/social-rivals.json, field paid."
+    ]
+   },
+   "ours": [
+    "ads-forecast.ts: the plan carries a forecast (sourced",
+    "estimate ranges from the pack's rates; a share under a",
+    "platform's own minimum is refused and named; a pause rule)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: makePlan adds the forecast to every",
+    "plan the ads order shows; every figure an estimate with its",
+    "source line; test packages/worker-service/tests/",
+    "ads-forecast.test.ts. The daily run does not yet apply the",
+    "pause rule (pauseCheck): left to the lead."
+   ],
+   "unit": "parity-ads-forecast",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-ads-forecast.txt",
+   "test": "packages/worker-service/tests/ads-forecast.test.ts"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-live-shopping",
+   "rival": "vaynermedia",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": [
+     "Commerce including live shopping shows."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/social-matrix.json",
+     "row social-commerce."
+    ]
+   },
+   "ours": [
+    "Shop feed built (rv-ads-commerce); playbook",
+    "live-selling-show.md is advice only; no code hosts a",
+    "stream."
+   ],
+   "gap": [
+    "MISSING (C13). Scope decision for the lead: a show is run",
+    "on the platform by the client; a run sheet file may be",
+    "enough."
+   ],
+   "unit": "parity-ads-live-shopping",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Scope call: run sheet or hosted show (lead)."
+   ]
+  },
+  {
+   "id": "social-campaigns.ogilvy.cap-earned-pr",
+   "rival": "ogilvy",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": [
+     "Earned media and public relations."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/social-matrix.json",
+     "row earned-media-pr."
+    ]
+   },
+   "ours": [
+    "No public relations agent among the 31."
+   ],
+   "gap": [
+    "MISSING (C16). Contacts real press: OWNER decision on",
+    "scope and contact, no unit until then."
+   ],
+   "unit": "parity-earned-pr",
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Contacts real press: owner call on scope."
+   ]
+  }
+ ]
+}

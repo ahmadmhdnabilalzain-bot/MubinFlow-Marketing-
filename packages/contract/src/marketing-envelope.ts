@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import { MarketingOwner, MarketingRef } from "./marketing-fields";
 import { MARKETING_ARABIC_REVIEWERS } from "./marketing-product-review";
+import { marketingSeatsAbove } from "./marketing-seats";
 import {
   MarketingLedgerPoint, MarketingPoint, MarketingPointAnswer,
   MarketingPointClose, MarketingPointId, MarketingSection,
@@ -33,12 +34,12 @@ const Review = z.strictObject({
   date: IsoDate,
   note: text(1, 500).optional(),
   /** The points this review raises; the verdict follows from them. */
-  points: z.array(MarketingPoint).max(30).optional(),
+  points: z.array(MarketingPoint).optional(),
   /** How it closed its own earlier blocking points. */
-  closes: z.array(MarketingPointClose).max(30).optional(),
+  closes: z.array(MarketingPointClose).optional(),
   /** The sections its department rests on: a later version that
    * changes none of them does not ask it again. */
-  touches: z.array(MarketingSection).max(30).optional(),
+  touches: z.array(MarketingSection).optional(),
   /** The version this review was carried over from, when it was. */
   carried: z.number().int().min(1).optional(),
 });
@@ -102,15 +103,15 @@ export const MarketingEnvelope = z.strictObject({
   handOff: z.array(HandOff),
   /** The maker's answer to each open blocking point of the version
    * before; the host refuses a version that leaves one unanswered. */
-  answers: z.array(MarketingPointAnswer).max(60).optional(),
+  answers: z.array(MarketingPointAnswer).optional(),
   /** Every point of the document so far; the host keeps it. */
-  ledger: z.array(MarketingLedgerPoint).max(300).optional(),
+  ledger: z.array(MarketingLedgerPoint).optional(),
   /** How many times the document has been returned; the host counts. */
-  returns: z.number().int().min(0).max(20).optional(),
+  returns: z.number().int().min(0).optional(),
   /** The open items (a point of another document) that this fix pass
    * answers; a second or later version of a grade, sound or composite
    * pass names at least one, and no other document has the field. */
-  fixes: z.array(Fix).min(1).max(30).optional(),
+  fixes: z.array(Fix).min(1).optional(),
   /** The brief fields that carry an assumed value (not the client's)
    * and that this document rests on. A provisional document is never
    * client-approved or released as final; the host re-opens it when an
@@ -118,13 +119,13 @@ export const MarketingEnvelope = z.strictObject({
   provisional: z.array(z.strictObject({
     field: text(1, 120),
     basis: text(1, 300),
-  })).min(1).max(40).optional(),
+  })).min(1).optional(),
   /** The conditions of the route or the brief that the maker found
    * true and acted on, each as a sentence. Not an open item and not a
    * hand-off: it records what the document assumes of the case. */
-  conditions: z.array(text(1, 300)).min(1).max(20).optional(),
+  conditions: z.array(text(1, 300)).min(1).optional(),
   /** The sections this version changed against the one before. */
-  changed: z.array(MarketingSection).max(100).optional(),
+  changed: z.array(MarketingSection).optional(),
 });
 export type MarketingEnvelope = z.infer<typeof MarketingEnvelope>;
 
@@ -145,12 +146,19 @@ function checkSignOff(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   const signer = e.signOff;
   if (env.signOff && signer === null) {
     fail(ctx, ["signOff"], `${e.id} has no sign-off in the catalogue`);
-  } else if (env.signOff && env.signOff.by !== signer) {
-    fail(ctx, ["signOff", "by"], `${e.id} is signed off by ${signer}`);
+  } else if (env.signOff && env.signOff.by !== signer
+    && !(marketingSeatsAbove(signer).includes(env.signOff.by)
+      && (env.returns ?? 0) >= 2)) {
+    fail(ctx, ["signOff", "by"], `${e.id} is signed off by ${signer}, or `
+      + "after two returns by the seat above (LEDGER 4rd)");
   }
   const needs = env.status === "signed-off" || env.status === "released";
   if (needs && signer !== null && !env.signOff) {
     fail(ctx, ["signOff"], `status ${env.status} needs the sign-off`);
+  }
+  if ("settledBy" in e && needs && !env.clientApproval) {
+    fail(ctx, ["clientApproval"],
+      `${e.id} is closed by the client's pick, with its proof`);
   }
 }
 

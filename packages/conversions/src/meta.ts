@@ -1,5 +1,7 @@
 // Meta Conversions API: one event as the platform specifies it.
 // The event id equals the browser pixel's eventID so Meta keeps one.
+import { MARKETING_META_GRAPH_VERSION } from
+  "@payroll/contract/meta-graph-version";
 import {
   alpha, country, dobCompact, hashed, name, phoneDigits, postcode,
   email, type Contact,
@@ -63,7 +65,7 @@ export function metaRequest(
   events: ConversionEvent[], consent: Consent,
   o: { pixelId: string; version?: string; testCode?: string },
 ) {
-  const v = o.version ?? "v21.0";
+  const v = o.version ?? MARKETING_META_GRAPH_VERSION;
   return {
     url: `https://graph.facebook.com/${v}/${o.pixelId}/events`,
     body: strip({

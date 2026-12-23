@@ -1,0 +1,87 @@
+W-WAVE1 forms: live runs of the real code. Mail, cPanel and
+WordPress are stand-ins; no paid call, nothing sent to anyone.
+
+== Item 1: a delivered page on one address posts to the receiver
+== on another, in Chromium (real database engine, recording mail)
+delivered form action: http://127.0.0.1:34405/forms/mf-live-1/contact
+receiver POST /forms/mf-live-1/contact -> 200
+visitor is told: Thank you. We have your message. | state: sent
+card typed, visitor is told: Please do not send a card number here. Remove it and send again. We never ask for card details.
+enquiries kept: 1
+drain: {"sent":1,"failedTry":0,"gaveUp":0,"held":0,"busy":0,"queued":0,"failed":0}
+mailed to: owner@demo.example | subject: New enquiry from your website form contact
+A visitor sent this enquiry.
+Name: Amal Haddad
+Email: amal@customers.example
+Message: Do you deliver to Sharjah?
+Consent ticked at 2026-12-07T09:00:00.000Z; received 2026-12-07T09:00:00.000Z.
+(consent wording line left out: reworded after this run)
+tidy: {"removed":1,"requeued":0} | copies left: 0
+receiver POST /forms/mf-live-1/contact -> 503
+database down, visitor is told: We could not pass your message on just now. Please send it again in a few minutes.
+
+== Items 2, 3, 7: form block and contact script, in a browser
+ok 1 - a send carries how long it took, never a clock time
+ok 2 - after a held send the next one is a new send
+ok 3 - after another refusal the send keeps its id
+ok 4 - a send that times out is repeated with the same id
+ok 5 - a card number in a field is never sent
+ok 6 - a timed-out send keeps its id, a held one gets a new one
+ok 7 - a page left open for two days still sends
+ok 8 - a card number never leaves the page
+# pass 8
+# fail 0
+
+== Item 4: the consent line a page's own Arabic brings
+<span lang="ar" dir="rtl">أوافق على الرد على استفساري.</span>
+
+== Item 5: in-page links of every template; the sample clinic
+ ✓ tests/links.test.ts > in-page links > go to something on the page, in both languages 33ms
+      Tests  1 passed (1)
+ ✓ tests/booking.test.ts > booking form > shows an error per empty field and focuses the first 198ms
+ ✓ tests/booking.test.ts > booking form > clears an error once the field is fixed 133ms
+ ✓ tests/booking.test.ts > booking form > rejects a bad mobile and an out-of-range day 226ms
+ ✓ tests/booking.test.ts > booking form > goes through sending to success with a reference 3568ms
+ ✓ tests/booking.test.ts > booking form > shows a failure, keeps the answers and retries 2841ms
+ ✓ tests/booking.test.ts > booking form > keeps answers after a failure when the person goes back 2849ms
+ ✓ tests/booking.test.ts > booking form > works in Arabic with the same checks 1576ms
+      Tests  7 passed (7)
+dead '#' links left in site-shaders: 0
+
+== Item 6: WordPress names and a page in windows-1256
+ ✓ tests/wordpress-slug.test.ts > a WordPress page by its file name > never takes another page for a name with a space or comma 3ms
+ ✓ tests/wordpress-slug.test.ts > a WordPress page by its file name > finds the page the name stands for 0ms
+ ✓ tests/cpanel-binary.test.ts > a cPanel upload > sends pictures and fonts unharmed 26ms
+ ✓ tests/cpanel-binary.test.ts > a cPanel upload > says so when the host does not take the file 8ms
+ ✓ tests/cpanel-binary.test.ts > a cPanel upload > never writes back a mangled copy of a picture 16ms
+ ✓ tests/cpanel-binary.test.ts > a page that is not UTF-8 > is put back with its own letters 8ms
+      Tests  6 passed (6)
+
+== Older iPhones: no script we ship holds a regular expression lookbehind
+== (node --test tools/visitor-scripts.test.mjs: 3 of 3 pass; the built
+== web app's browser files hold none either)
+== Receiver limits (host-prod tests): the sender's address is the one our
+== proxy added. Past 30 an hour or 100 a day for a site, enquiries are
+== kept, thanked and mailed in hourly digests of a limited size, and the team queue gets
+== one matter. Only past 2,000 a day is a send refused, and that is filed.
+== One address, or one IPv6 /64, may send a site 50 a day (UAE day).
+ ✓ tests/form-flood.test.ts > a busy form > loses none of 150 enquiries in a day 2632ms
+ ✓ tests/form-flood.test.ts > a busy form > keeps a flood of 5,000 out of the inbox and refuses only past the hard ceiling, telling the team 16250ms
+      Tests  2 passed (2)
+
+== Forms under strain (host-prod tests: the real receiver, sender and
+== database engine, a recording mail stand-in)
+ ✓ tests/form-guard.test.ts > one source > never takes more than its share of a site's day 2831ms
+ ✓ tests/form-guard.test.ts > one source > is a whole IPv6 /64 259ms
+ ✓ tests/form-guard.test.ts > one source > starts again with the UAE day 297ms
+ ✓ tests/form-guard.test.ts > one source > stays limited however many others come 37ms
+ ✓ tests/form-guard.test.ts > a digest > is split by size and count, and loses nothing 2507ms
+ ✓ tests/form-guard.test.ts > a digest > cannot be given a false entry by what a visitor writes 250ms
+ ✓ tests/form-guard.test.ts > a digest > is not sent twice for a resend, and another site is not hushed 261ms
+ ✓ tests/form-guard.test.ts > mail that failed > is not sent again when it may have gone 151ms
+ ✓ tests/form-guard.test.ts > mail that failed > is tried for a few rounds only, one alert for a site a day 419ms
+ ✓ tests/form-guard.test.ts > mail that failed > goes to the client's new address after a change 79ms
+ ✓ tests/form-guard.test.ts > mail that failed > leaves no old send marks behind 88ms
+ ✓ tests/form-guard.test.ts > a form that cannot send > is held at delivery and reported not ready 68ms
+ ✓ tests/form-guard.test.ts > a form that cannot send > thanks the visitor even when the team cannot be told 163ms
+      Tests  13 passed (13)

@@ -61,7 +61,7 @@ contrast.
   `weflash-studio.md` (two-path action), `ventra-marketing.md`,
   `arcord.md`, `likuid-studio.md`, `stanza27.md`.
 - **Event, exhibition, venue, story**: `the-great-harvest.md` (the
-  poster is the door), `monet-100.md` (the loader is the story),
+  poster is the door), `monet-100.md` (mood from light),
   `one-grain.md`, `colors-la-garriga.md`, `estheet.md`, `nether.md`.
 - **Contrast pieces, to see the average**: `wf-samples.md`, and the
   weak-version paragraph of every file.
@@ -210,9 +210,8 @@ this file and the studies answer "whether" and "why".
 - **Pattern 2 (a 3D object with a job), or a picture**: 3D only when
   the object selects, explains or builds; otherwise a picture or a
   short loop is lighter and loads faster on UAE mobile networks.
-- **Pattern 6 (designed waiting), or none**: none for almost every
-  client site; a loader only when the first meaningful screen cannot
-  appear sooner, and then skippable.
+- **Pattern 6 (designed waiting), or none**: none, always; no
+  preloader on any site we build. Make the heavy part cheaper.
 - **Studies versus UAE evidence**: until a `gulf-*` study shows the
   decision, treat a foreign study as transfer and say so in the
   rationale. [judgment]

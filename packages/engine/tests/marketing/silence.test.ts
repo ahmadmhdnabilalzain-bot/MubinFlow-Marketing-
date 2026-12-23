@@ -3,9 +3,11 @@ import fc from "fast-check";
 import {
   marketingIsSilenceProof, marketingSilenceProof, marketingSilenceVerdict,
   MARKETING_FINAL_WINDOW_HOURS, MARKETING_FIRST_WINDOW_HOURS,
+  MARKETING_REMINDER_HOURS,
   MARKETING_PREVIEW_LEAD_HOURS, MARKETING_REVISION_HOURS,
   MARKETING_SILENCE_MAX_HOURS, type MarketingSilenceFacts,
 } from "../../src/marketing/silence";
+import { marketingIsPieceDocument } from "../../src/marketing/gates";
 
 const T0 = Date.parse("2026-12-06T08:00:00Z");
 const at = (h: number) => new Date(T0 + h * 3_600_000).toISOString();
@@ -18,10 +20,10 @@ const NOT_PIECES = ["agency-recommendation", "period-budget",
   "budget-allocation", "marketing-strategy", "content-calendar"];
 
 describe("silence approves a piece", () => {
-  it("holds the owner's windows: 5 days, 48 h, 24 h, 24 h (4ft)", () => {
+  it("4ry: 5 days, 48 h, a 24 h revision, 48 h on the final (4ft)", () => {
     expect([MARKETING_PREVIEW_LEAD_HOURS, MARKETING_FIRST_WINDOW_HOURS,
-      MARKETING_REVISION_HOURS, MARKETING_FINAL_WINDOW_HOURS])
-      .toEqual([120, 48, 24, 24]);
+      MARKETING_REVISION_HOURS, MARKETING_FINAL_WINDOW_HOURS,
+      MARKETING_REMINDER_HOURS]).toEqual([120, 48, 24, 48, 24]);
   });
 
   it("the first preview: after 48 h, not at it", () => {
@@ -31,12 +33,14 @@ describe("silence approves a piece", () => {
       .toEqual({ approved: true, window: 48, hoursWaited: 48.5 });
   });
 
-  it("the final preview: after 24 h, not at it", () => {
+  it("4ry: the final preview has 48 h too, not the 24 h of 4ft", () => {
     const f = { stage: "final" as const };
-    expect(marketingSilenceVerdict(base({ ...f, now: at(24) })))
+    expect(marketingSilenceVerdict(base({ ...f, now: at(30) })))
       .toMatchObject({ approved: false, why: "not-yet" });
-    expect(marketingSilenceVerdict(base({ ...f, now: at(24.5) })))
-      .toEqual({ approved: true, window: 24, hoursWaited: 24.5 });
+    expect(marketingSilenceVerdict(base({ ...f, now: at(48) })))
+      .toMatchObject({ approved: false, why: "not-yet" });
+    expect(marketingSilenceVerdict(base({ ...f, now: at(48.5) })))
+      .toEqual({ approved: true, window: 48, hoursWaited: 48.5 });
   });
 
   it("a client may lengthen a window, never shorten it", () => {
@@ -140,5 +144,24 @@ describe("silence approves a piece", () => {
       .toBe(true);
     expect(marketingIsSilenceProof("Sam approved it")).toBe(false);
     expect(marketingIsSilenceProof(undefined)).toBe(false);
+  });
+});
+
+describe("the search change set (LEDGER 4ry, 4sy)", () => {
+  const f = { artifact: "seo-change-set", step: "client-approve" as const,
+    shownAt: "2026-12-20T08:00:00Z", regulated: false };
+  it("is approved by silence after the window, like a piece", () => {
+    expect(marketingSilenceVerdict({ ...f, now: "2026-12-22T08:00:00Z" })
+      .approved).toBe(false);
+    expect(marketingSilenceVerdict({ ...f, now: "2026-12-22T09:00:00Z" }))
+      .toMatchObject({ approved: true, window: 48 });
+  });
+  it("is never approved by silence for a regulated client", () => {
+    expect(marketingSilenceVerdict({ ...f, regulated: true,
+      now: "2027-01-30T08:00:00Z" })).toMatchObject({ approved: false,
+      why: "person-releases" });
+  });
+  it("starts no calendar slot: it is not a slot document", () => {
+    expect(marketingIsPieceDocument("seo-change-set")).toBe(false);
   });
 });

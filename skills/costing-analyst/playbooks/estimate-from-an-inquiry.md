@@ -25,8 +25,8 @@ as data); the route's scope variables
    ([route lines](../frameworks/service-route-lines.md)), with the order
    header: route, rounds sold (one), the apart lines. Done when every
    line is dated as in any sheet.
-4. Cost any extra revision round as its own block: it is a change
-   order, paid first. Done when the
+4. Cost any extra revision round as its own block: it is a new order, paid
+   first. Done when the
    round has its own total.
 5. Price: the owner's fixed price of the route (website 2,000, logo
    1,500); a route not in the table has no price: the owner sets it.
@@ -44,7 +44,7 @@ as data); the route's scope variables
 ## Decision points
 - Reference links not readable: price from the brief and say so.
 - The client asks for less: change the scope, never the price.
-- Work trends past the estimate: raise a change order before the work
+- Work trends past the estimate: raise a new order before the work
   is done, never after, costed the same way and priced by the owner.
 
 ## Quality gate
@@ -61,16 +61,16 @@ A guessed page count; a missing rounds line; provider fees added;
 a stale rate; an estimate changed after the client has seen it.
 
 ## Effort
-About thirty minutes for a new inquiry, ten for a change order.
+About thirty minutes for a new inquiry, ten for a new order.
 
 ## Choosing
 - Fits: a standalone service paid in full before work starts, with
-  every scope variable known. Does not fit: a monthly package
+  every scope variable known. Does not fit: a package per period
   ([estimate a package](estimate-a-package.md)) or a client who has
   not given counts (ask; do not price).
 - Near alternative, a quoted range from a thin inquiry: refused; a
   range is a different class of estimate
   ([classes](../library/m5/estimate-classes.md)) and the price is a
   single figure the client pays.
-- Change order against re-estimate: work already past the estimate is
-  a change order raised before the work is done, never a new total.
+- New order against re-estimate: work already past the estimate is
+  a new order raised before the work is done, never a new total.

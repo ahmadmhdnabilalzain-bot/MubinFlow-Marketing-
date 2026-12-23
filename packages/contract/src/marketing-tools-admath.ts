@@ -23,6 +23,7 @@ export const MarketingAdMathCalc = z.enum(MARKETING_ADMATH_CALCS);
 export const MarketingAdMathInput = z.strictObject({
   client: MarketingClientId,
   calc: MarketingAdMathCalc,
+  // bound: id: figure names
   figures: z.record(z.string().max(60), z.unknown())
     .refine((f) => Object.keys(f).length <= 40, "at most 40 figures"),
 });

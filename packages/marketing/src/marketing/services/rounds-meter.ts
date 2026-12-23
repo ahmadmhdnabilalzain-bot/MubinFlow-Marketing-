@@ -2,9 +2,9 @@
 // signed proposal. Used: the returns the host already counts on each
 // document's envelope, for each piece (artifact and key). On a return
 // the account manager gets an alarm at 80 per cent and at the limit;
-// past the limit the next maker task waits on a signed change order,
-// each of which pays for one further round. Nothing here is written by
-// an agent: the host raises the alarms and holds the step.
+// past the limit the next maker task is refused: there is no further
+// round and nothing buys one (LEDGER 4qr, 4qy). Nothing here is written
+// by an agent: the host raises the alarms and holds the step.
 import {
   marketingAlarmKey, type MarketingAlarmKind, type MarketingStoredDocument,
 } from "@payroll/contract";
@@ -12,16 +12,15 @@ import {
   marketingAlarmWords, marketingAnswerBy, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingPorts, MarketingStoreOps } from "../ports";
+import { marketingToldCut } from "./told-cut";
 
 type Doc = MarketingStoredDocument;
 const SIGNED = ["signed-off", "released"];
-const NOT_PIECES = ["proposal", "change-order"];
+const NOT_PIECES = ["proposal", "request-routing"];
 
 /** One piece's rounds. */
 export type MarketingRoundsRow = {
   artifact: string; key?: string; used: number; sold: number;
-  /** Signed change orders that each pay for one further round. */
-  extra: number;
   state: "ok" | "near" | "limit" | "held";
 };
 
@@ -42,8 +41,6 @@ export function marketingRoundsRows(docs: readonly Doc[]):
   MarketingRoundsRow[] {
   const sold = marketingRoundsSold(docs);
   if (sold === null) return [];
-  const extra = docs.filter((d) => d.envelope.artifact === "change-order"
-    && SIGNED.includes(d.envelope.status)).length;
   const top = new Map<string, Doc>();
   for (const d of docs) {
     if (NOT_PIECES.includes(d.envelope.artifact)) continue;
@@ -54,11 +51,10 @@ export function marketingRoundsRows(docs: readonly Doc[]):
   return [...top.values()].flatMap((d) => {
     const used = d.envelope.returns ?? 0;
     if (used === 0) return [];
-    const state = used > sold + extra ? "held"
-      : used >= sold + extra ? "limit"
-        : used * 5 >= sold * 4 && extra === 0 ? "near" : "ok";
+    const state = used > sold ? "held" : used >= sold ? "limit"
+      : used * 5 >= sold * 4 ? "near" : "ok";
     return [{ artifact: d.envelope.artifact,
-      ...(d.key === undefined ? {} : { key: d.key }), used, sold, extra,
+      ...(d.key === undefined ? {} : { key: d.key }), used, sold,
       state } satisfies MarketingRoundsRow];
   });
 }
@@ -81,10 +77,9 @@ export function marketingRoundsHold(docs: readonly Doc[],
 function alarmFor(r: MarketingRoundsRow):
   { kind: MarketingAlarmKind; figures: string; what: string } | null {
   if (r.state === "ok") return null;
-  const figures = `${subjectOf(r)}: ${r.used} of ${r.sold + r.extra} `
-    + "rounds used. A further round needs a signed change-order; the "
-    + "operations manager gives the evidence for it.";
-  const what = `${r.used} of ${r.sold + r.extra} rounds used`;
+  const figures = `${subjectOf(r)}: ${r.used} of ${r.sold} `
+    + "rounds used. There is no further round; new scope is a new order.";
+  const what = `${r.used} of ${r.sold} rounds used`;
   return { kind: r.state === "near" ? "rounds-near" : "rounds-limit",
     figures, what };
 }
@@ -104,8 +99,9 @@ export async function marketingRoundsOnReturn(
   if (row === undefined || a === null) return [];
   const alarm = { client, kind: a.kind, subject: subjectOf(row),
     raisedAt: now.instant, answerBy: marketingAnswerBy(now.instant),
-    figures: a.figures.slice(0, 400),
-    clientWords: marketingAlarmWords(a.kind, a.what).slice(0, 400),
+    figures: marketingToldCut(a.figures, 400),
+    clientWords: marketingToldCut(
+      marketingAlarmWords(a.kind, a.what), 400),
     owner: "account-manager" };
   if (marketingAlarmKey(alarm).length === 0) return [];
   const w = await ops.create(client, "alarm", alarm);

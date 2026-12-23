@@ -30,7 +30,7 @@ variable), quantities, the sign-off person, the stock and process from
    mixed Arabic-Latin name all fit on one line or wrap by a rule you
    wrote down. Arabic names go through the
    [read-back](../../frameworks/arabic-setting-and-kashida.md); every
-   Arabic line is `[AU pending]` until it passes.
+   Arabic line goes through the Arabic gate (4me).
 4. Serial and code. A sequential number is guessable and a copier makes
    a fake with the next one. Starting point: a random code of 8
    characters from an alphabet without 0, O, 1, I, plus one check

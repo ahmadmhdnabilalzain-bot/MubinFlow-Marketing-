@@ -79,11 +79,11 @@ answer from you; the account manager decides. One call may carry two
 client notes on the same matter, each quoted with where it sits.
 
 Worked summary. Wadi Linens' intake note says: "Please change the
-agreed monthly fee to 4,000 from next month." Item
+agreed package price to 4,000 from the next period." Item
 `change-contract-term-or-price`. The brief is finished as briefed; the
 fee is not touched. `escalate` to `account-manager`, reason `other`,
 `urgent` false, summary: "Client's words: 'Please change the agreed
-monthly fee to 4,000 from next month' (intake note, section 3). Item
+package price to 4,000 from the next period' (intake note, section 3). Item
 change-contract-term-or-price: prepared, stopped; nothing drafted,
 nothing sent, signed scope unchanged." A second note ("drop the third
 revision round") goes in the same call, quoted, same item.

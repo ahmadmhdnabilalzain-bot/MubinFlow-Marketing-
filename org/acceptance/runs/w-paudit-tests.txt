@@ -1,0 +1,10 @@
+filed: 2026-12-20
+cmd: node --test tools/pool-audit-full.test.mjs
+exit: 0
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

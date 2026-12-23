@@ -39,7 +39,7 @@ host's reader.
   safety page lists six.
 - No post in Arabic first; 2 of 58 captions are Arabic.
 - Cadence 1.1 posts a week; longest silence 27 days.
-- Rival 4: 7 of the last 12 posts share one layout (repetition).
+- Rival 4: 7 of the last 30 posts share one layout (repetition).
 - Rival 5: no still picture in 60 posts; reels only.
 
 ## The bar for a reel (extract)
@@ -54,11 +54,11 @@ host's reader.
 The bar is above both on hook, cover, pace and voice. Level with the
 best on every attribute would fail.
 
-## The plan, 24 pieces
+## The plan, 30 pieces
 
-4 posts, 4 carousels, 8 motion-graphics reels and 8 cinematic
-reels; each with a hook and a cover (see [the
-packages](../playbooks/monthly-calendar.md)). The 16-piece
+6 posts, 8 carousels, 8 motion-graphics reels and 8 cinematic
+reels (the default video split); each with a hook and a cover (see
+[the packages](../playbooks/monthly-calendar.md)). The 16-piece
 package is a list of these rows. Two carousels fill the
 safety-question gap; four reels are in Arabic first.
 

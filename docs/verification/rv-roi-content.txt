@@ -1,0 +1,45 @@
+rv-roi-content live run, 2026-12-20 (4kg)
+Real code path: scheduleOrderJobs ticks the schedule job through the
+jobs table; the period report is made once, 48 hours after the last
+day (Gulf midnight). Figures are recorded Zernio totals, the stand-in
+(4sm); no real account, person or price. Case: a small bakery,
+December period of 30 days, before-period totals recorded for November.
+
+=== A. client has not reported enquiries ===
+2026-12-01: job done; reports queued: 0
+2026-12-08: job done; reports queued: 0
+2026-12-15: job done; reports queued: 0
+2026-12-22: job done; reports queued: 0
+2026-12-29: job done; reports queued: 0
+2027-01-01: job done; reports queued: 0
+2027-01-02: job done; reports queued: 1
+2027-01-03: job done; reports queued: 1
+
+key: schedule/o1/report/2026-12-01
+EN: Your report for 2026-12-01 to 2026-12-30. What we posted: 12 posts. What the platforms recorded: reach changed by 50 per cent against the period before we started, to 900; 40 engagements; 7 link clicks. Enquiries: not measurable yet. We only know the enquiries you tell us about; send us the number you counted and we will add it. These are counts of activity, not money earned, and they cannot show that a post caused an enquiry.
+AR: تقريركم عن الفترة من 2026-12-01 إلى 2026-12-30. ما نشرناه: عدد المنشورات 12. ما سجّلته المنصات: تغيّر الوصول بنسبة 50 بالمئة مقارنة بالفترة التي سبقت بدايتنا، ليبلغ 900؛ عدد التفاعلات: 40؛ عدد النقرات على الروابط: 7. الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ما تخبروننا به؛ أرسلوا لنا العدد الذي سجلتموه ونضيفه. هذه أعداد للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشوراً بعينه جلب استفساراً.
+stored report record: {"from":"2026-12-01","to":"2026-12-30","before":{"posts":4,"reach":600,"impressions":0,"engagements":25,"clicks":3,"followers":8},"after":{"posts":12,"reach":900,"impressions":0,"engagements":40,"clicks":7,"followers":10},"change":50,"reported":{},"at":"2027-01-02T06:00:00Z"}
+
+=== B. client reported 5 enquiries before the report ===
+2026-12-01: job done; reports queued: 0
+2026-12-08: job done; reports queued: 0
+2026-12-15: job done; reports queued: 0
+2026-12-22: job done; reports queued: 0
+2026-12-29: job done; reports queued: 0
+2027-01-01: job done; reports queued: 0
+2027-01-01: the client tells us 5 enquiries
+2027-01-02: job done; reports queued: 1
+2027-01-03: job done; reports queued: 1
+
+key: schedule/o1/report/2026-12-01
+EN: Your report for 2026-12-01 to 2026-12-30. What we posted: 12 posts. What the platforms recorded: reach changed by 50 per cent against the period before we started, to 900; 40 engagements; 7 link clicks. What you told us: 5 enquiries. These are counts of activity, not money earned, and they cannot show that a post caused an enquiry.
+AR: تقريركم عن الفترة من 2026-12-01 إلى 2026-12-30. ما نشرناه: عدد المنشورات 12. ما سجّلته المنصات: تغيّر الوصول بنسبة 50 بالمئة مقارنة بالفترة التي سبقت بدايتنا، ليبلغ 900؛ عدد التفاعلات: 40؛ عدد النقرات على الروابط: 7. ما أخبرتمونا به: عدد الاستفسارات 5. هذه أعداد للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشوراً بعينه جلب استفساراً.
+stored report record: {"from":"2026-12-01","to":"2026-12-30","before":{"posts":4,"reach":600,"impressions":0,"engagements":25,"clicks":3,"followers":8},"after":{"posts":12,"reach":900,"impressions":0,"engagements":40,"clicks":7,"followers":10},"change":50,"reported":{"enquiries":5,"at":"2027-01-01T08:00:00Z"},"at":"2027-01-02T06:00:00Z"}
+
+--- checks, same day ---
+worker-service vitest (all files): 40 passed, 1 skipped; 322 tests
+tsc --noEmit (both configs): clean
+node tools/check-lines.mjs: line length ok (max 80)
+
+Finding: the report is made once. Enquiries the client tells us after
+it goes out do not reach that report (see the unit report).

@@ -14,7 +14,7 @@ not how large it is. No margin of your own; no minimum price (4cl).
 
 | Model | Use when | How it fails |
 |---|---|---|
-| Retainer | work is ongoing | scope creep, silent drift |
+| Package | work is ongoing | scope creep, silent drift |
 | Project | one outcome, clear end | estimate overrun |
 | Time and materials | scope unknown | client fears open bill |
 | Performance | clean, owned result | metric gaming, thin base |
@@ -22,14 +22,14 @@ not how large it is. No margin of your own; no minimum price (4cl).
 | Hybrid | base plus bonus | complexity, disputes |
 
 Practitioner surveys disagree on how common each is: about 60% use
-retainers in one survey, with a majority citing retainers as the main
+packages in one survey, with a majority citing packages as the main
 model in others, depending on sample and wording; treat any single
 share as a guide only [S2][S7]. [judgment]
 
 For services produced by agents, packages, cost per approved piece and
 results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
 
-## Retainer
+## Package
 
 - Default for ongoing work. Fix deliverable counts, response times and
   report dates; include a monthly hours ceiling as a check, not as a
@@ -38,7 +38,7 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
   sheet monthly; the Operations Manager flags 20% over, and a new
   sheet follows. [judgment]
 - Fixed term of three months at least, no auto-renewal; a renewal is a
-  new agreement (4ea).
+  new agreement (4qr).
 
 ## Project
 
@@ -65,7 +65,7 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
   contribution: [measurement](../../measurement/SKILL.md). [judgment]
 - Needs a baseline and an agreed way to measure the increment.
 - A few agencies get most revenue this way; most hybrids start from a
-  retainer and add a value bonus after six months of data.
+  package and add a value bonus after six months of data.
 
 ## Price increases
 
@@ -89,7 +89,7 @@ for the next renewal, so none is given.
 
 ## Worked mini-example
 
-Fictional: Rimal Roastery asks for a retainer of AED 8,000 for the
+Fictional: Rimal Roastery asks for a package of AED 8,000 for the
 full scope, and the owner's fixed price gives AED 11,000. Offer a smaller
 scope (no film, one report) costed by a new sheet at AED 8,000 or
 less, or the full scope at AED 11,000 with a three-month term; do not
@@ -100,10 +100,10 @@ accept the full scope at AED 8,000.
 The amount is fixed by the owner's fixed price; the model chooses how it
 is billed and who carries the risk. Pick by the brief [judgment].
 
-- **Ongoing work, same shape monthly**: Retainer. Why not the others: Project
+- **Ongoing work, same shape monthly**: Package. Why not the others: Project
   fees restart the sale each month.
 - **One outcome, a known end, stable scope**: Project. Why not the others: A
-  retainer invites drift with no end date.
+  package invites drift with no end date.
 - **Scope unknown, discovery first**: T&M for a capped discovery, then a
   project. Why not the others: A fixed fee prices a guess.
 - **Result owned and measurable in the client's own system**: Base plus capped
@@ -111,7 +111,7 @@ is billed and who carries the risk. Pick by the brief [judgment].
 - **Result worth far more than the work**: Hybrid, value bonus after six
   months of data. Why not the others: Value-only has no baseline yet.
 
-- Retainer fits a content calendar or a monthly report. It does not fit
+- Package fits a content calendar or a monthly report. It does not fit
   a launch with a fixed end: use a project.
 - Performance fits a booked job in the client's CRM. It does not fit
   regulated sectors or a thin base of sales: the bonus then pays for

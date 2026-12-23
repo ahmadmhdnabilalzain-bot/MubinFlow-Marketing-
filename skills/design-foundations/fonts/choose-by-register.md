@@ -11,44 +11,41 @@ Verified: 2026-12-14
 
 ## Registers
 
-Each line: Arabic face and Latin face from the catalogue ([Arabic sans](
-catalogue-arabic-sans.md), [Arabic display](
-catalogue-arabic-display-serif.md), [Latin sans](catalogue-latin-sans.md),
-[Latin serif](catalogue-latin-serif-display.md)), then the number to
-set. All are OFL 1.1 [S3], re-read 2026-12-14 [S20700]
-([read](google-fonts-read.md)). Picks are judgment from rendering
-[judgment].
+The family is fixed by the owner's font rule
+(`docs/standards/ui-bans-2.md`, A5): Inter Display for English headings
+of 20 px and above; Inter for body and labels; IBM Plex Sans Arabic for
+Arabic; Roboto only for a government client that must follow the UAE
+government design system. All are OFL 1.1 [S3], re-read 2026-12-14
+[S20700] ([read](google-fonts-read.md)). A register changes weight,
+tracking, leading and size, never the family. Numbers are judgment from
+rendering [judgment].
 
-- **Luxury, jewellery, fashion**: Arabic Amiri, El Messiri (headings) with
-  Noto Naskh Arabic for body; Latin Playfair Display, Cormorant Garamond
-  or Bodoni Moda at 36 px and up. Body in a quiet sans. Tracking
-  +0.08 em on capital labels. Leading 1.7 body.
-- **Restaurant, café, food**: Arabic Aref Ruqaa or Rakkas for the
-  restaurant name, Alexandria or Cairo for the menu; Latin Fraunces or
-  Playfair for the name, DM Sans for menu text. Menu prices set in
-  tabular figures.
-- **Tech, SaaS, fintech**: Arabic Noto Kufi Arabic (headings), Cairo or
-  IBM Plex Sans Arabic (UI); Latin Inter, Manrope or Space Grotesk.
-  Mono for figures: JetBrains Mono or IBM Plex Mono.
-- **Government-style and public services**: Arabic Noto Sans Arabic,
-  Mada, Tajawal; Latin Public Sans or Source Sans 3. Body 18 px,
-  leading 1.6, 3 sizes only, no decorative faces. The GOV.UK system
-  sets default page width 1020 px [S53].
-- **Playful, kids, snacks**: Arabic Lemonada, Reem Kufi Fun, Baloo
-  Bhaijaan 2 or Playpen Sans Arabic; Latin Nunito Sans, Righteous or
-  Pacifico for a logo word. Body 18 px minimum, leading 1.7.
-- **Editorial, magazine, long reading**: Arabic Noto Naskh Arabic or
-  Scheherazade New; Latin Source Serif 4, Newsreader or Literata. Body 18
-  to 20 px, measure 60 to 66 characters (Latin), 55 to 75 (Arabic).
-- **Health and education**: Arabic Readex Pro or Almarai; Latin Lexend
-  or Figtree. Body 18 px, contrast 7:1 where space allows.
-- **Real estate and lifestyle**: Arabic Alexandria or Fustat; Latin
-  Plus Jakarta Sans or Instrument Sans; a serif only for headings.
-- **Automotive, sport, delivery**: Arabic Changa, Kufam or Noto Kufi;
-  Latin Barlow, Oswald or Bebas Neue (capitals only).
-- **Retail and e-commerce**: Arabic Cairo or Rubik; Latin Poppins, DM
-  Sans or Inter. Prices in tabular figures; sale banners may use Lalezar
-  and Anton for one line.
+- **Luxury, jewellery, fashion**: Inter Display weight 300 to 400 at 36
+  px and up, tracking -0.02 em; capital labels +0.08 em. Arabic: IBM Plex
+  Sans Arabic weight 400, no tracking. Leading 1.7 body. [judgment]
+- **Restaurant, cafe, food**: Inter Display weight 500 for the name,
+  Inter 400 for menu text; prices in tabular figures. Arabic: IBM Plex
+  Sans Arabic 500 for the name, 400 for the menu.
+- **Tech, SaaS, fintech**: Inter Display 500 to 600, tracking -0.03 em at
+  40 px and up; Inter 400 body; tabular figures for every number.
+  Arabic: IBM Plex Sans Arabic 500 for headings, 400 for UI. [judgment]
+- **Government-style and public services** (the UAE government design
+  system): Roboto only if the client must follow it; body 18 px, leading
+  1.6, three sizes only. Arabic: IBM Plex Sans Arabic.
+- **Playful, kids, snacks**: Inter Display 700 with a rounder feel from
+  size and space, not from another family; body 18 px minimum, leading
+  1.7. [judgment]
+- **Editorial, magazine, long reading**: Inter 400 body at 18 to 20 px,
+  measure 60 to 75 characters (both scripts); Inter Display
+  for titles. Arabic body IBM Plex Sans Arabic 400.
+- **Health and education**: Inter 400 body 18 px, contrast 7:1 where
+  space allows; Arabic IBM Plex Sans Arabic 400. [judgment]
+- **Real estate and lifestyle**: Inter Display 300 to 500 at large
+  sizes, generous space; Arabic IBM Plex Sans Arabic.
+- **Automotive, sport, delivery**: Inter Display 600 to 700 in sentence
+  case; Arabic IBM Plex Sans Arabic 600. [judgment]
+- **Retail and e-commerce**: Inter 400 to 500; prices in tabular
+  figures; Arabic IBM Plex Sans Arabic.
 
 ## Tests
 
@@ -81,28 +78,18 @@ set. All are OFL 1.1 [S3], re-read 2026-12-14 [S20700]
 
 ## Choosing
 
-When the register list and the brief disagree, the brief wins; use the
-list for the first candidate only. [judgment]
+When the register list and the brief disagree, the brief wins on weight,
+size and tone; the family stays as the font rule says. [judgment]
 
-- One family that carries both scripts (Noto Sans and Noto Sans Arabic,
-  IBM Plex Sans and IBM Plex Sans Arabic, Readex Pro, Cairo): fits
-  product UI, forms and anything bilingual where one voice is
-  wanted, and it halves the file budget. Does not fit a luxury or
-  editorial brief, whose character needs a serif or display face.
-- Two chosen faces (Arabic body and a Latin that matches its cap
-  height): fits brand sites and campaigns. Needs the alef-to-cap
-  test in [pairing](../type/arabic-latin-pairing.md); does not fit a
-  project with no time to test both scripts.
-- A display face for the name and a quiet sans for text: fits a
-  restaurant, retail or luxury client. Keep the display face to four
-  words or fewer; text in it fails.
-- The client's own font: use it when they own the licence for web and
-  app. If they hold only a print licence, propose the nearest
-  catalogue match and show both on a phone before they choose.
+- One pair for every page: Inter and IBM Plex Sans Arabic, which carry
+  both scripts in one voice and keep the file budget small.
+- The client's own font: use it only where the owner's font rule allows
+  or the client owns the web and app licence and asks for it; show both
+  on a phone before they choose.
 - Variable against static files: variable fits a family used in three
   or more weights; static files fit one or two weights and are
   smaller. Measure the WOFF2 bytes before choosing.
 
 Phone check for every pick: render the price, the phone number and the
-longest Arabic word at 360 px; if the face cannot hold 16 px body there
-with a readable counter, pick the next face.
+longest Arabic word at 360 px; Arabic body is 16 px or larger with line
+height 1.6 and no tracking.

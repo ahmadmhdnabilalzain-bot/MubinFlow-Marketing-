@@ -5,7 +5,11 @@ HA1; `LEDGER.md` 4dv, 4dy; flow in `docs/benchmarks/service-routes/
 host-access-flow.md`). The client buys and pays for host and domain
 and gives us access through the secure form; the agent sets the site
 up on protected staging, goes live only with the client owner's
-release, and hands back with revoke advice.
+release, and hands back with revoke advice. We never host a client's
+site (`LEDGER.md` 4qt): this package works only on a host the client
+already has, and its staging is a preview, not a live host. A client
+with no host yet gets the site as a zip (`connect.ts`, none-yet), and
+the order closes on our side; this package runs when they get a host.
 
 ## The steps, and where each lives
 
@@ -42,11 +46,11 @@ benchmarks/web-hosting/`.
 
 ## Right first time (4eb) and no dead ends (4ea)
 
-`goLive` runs every free check first (all nine pre-launch checks with
+`goLive` runs every free check first (all ten pre-launch checks with
 evidence, staging read as a visitor, the owner's release for this
 exact file set, a restore point under an hour old) and writes nothing
 if one fails. Every refusal carries `next`: `retry`, `second-route`,
-`operator` or `client`; none ends in "undeliverable".
+`triage` (the automatic triage seat) or `client`; none ends in "undeliverable".
 
 ## What is never done
 

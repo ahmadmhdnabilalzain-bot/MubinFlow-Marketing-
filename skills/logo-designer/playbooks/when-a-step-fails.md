@@ -4,7 +4,7 @@
 
 Any step in this pack cannot finish: a check fails twice, a tool
 refuses, a client does not reply, a route will not pass. No failure
-ends in "cannot deliver" (`LEDGER.md` 4ea).
+ends in "cannot deliver" (`LEDGER.md` 4qr).
 
 ## Inputs
 
@@ -61,8 +61,8 @@ Minutes to write; the fix sets the rest.
 - Retry once with a stated cause: fits a tool refusal or a timeout.
   Near alternative, retry until it works: why not, a paid call then
   becomes waste.
-- Second route: fits a mark that fails size or shelf tests after one
-  repair; build the third route kept in the file.
+- Replacement route: fits a mark that fails size or shelf tests after
+  one repair; build the next pick from the concept list.
 - Hold with a date: fits a client who does not reply; the Account
   Manager sends the reminder.
 - Replace the font: fits a licence that forbids logo use; re-run the

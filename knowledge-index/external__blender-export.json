@@ -1,0 +1,97 @@
+{"pack":"external/blender-export","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"8d0c9debfc",
+   "tags":[
+   "skills","file","read","scripts","name","references","agents",
+   "blender"
+  ],"sections":[
+   [1,1,"Provenance: blender-export"],
+   [18,2,"Vetting"],
+   [39,2,"What was changed, and why"],
+   [43,2,"Where our pack wins"],
+   [51,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"a4f4328348",
+   "tags":[
+   "export","object","blend","checks","animated","delivery","file",
+   "inspect"
+  ],"sections":[
+   [10,1,"Export and verify a delivery"],
+   [16,2,"Select the destination"],
+   [26,2,"Scope the export"],
+   [39,2,"Preserve animation and material data"],
+   [47,2,"Verify the artifact"]
+  ]}
+ ]},
+ {"dir":"references","files":[
+  {"file":
+   "godot-web.md",
+   "hash":"87521416be",
+   "tags":[
+   "compression","gltf","blender","godot","mesh","export","meshopt",
+   "import"
+  ],"sections":[
+   [1,1,"Godot 4.x and Web (glTF 2.0)"],
+   [3,2,"glTF basics (presets godot, web, gltf)"],
+   [9,2,"Godot 4 import"],
+   [16,2,"Web (three.js, Babylon.js, model-viewer, R3F)"]
+  ]},
+  {"file":
+   "roblox.md",
+   "hash":"dd6c5b3eab",
+   "tags":[
+   "roblox","cage","scale","blender","docs","mesh","parts","bodies"
+  ],"sections":[
+   [1,1,"Roblox asset handoff"],
+   [5,2,"Units and export"],
+   [13,2,"Mesh rules (all MeshParts)"],
+   [19,2,"Textures / SurfaceAppearance"],
+   [25,2,"Rigging (any skinned mesh)"],
+   [29,2,"Avatar character bodies (R15)"],
+   [40,2,"Accessories and layered clothing"]
+  ]},
+  {"file":
+   "unity.md",
+   "hash":"23c798f39e",
+   "tags":[
+   "unity","root","bones","hips","import","packed","smoothing",
+   "transform"
+  ],"sections":[
+   [1,1,"Unity (2022 LTS / Unity 6)"],
+   [3,2,"FBX settings (presets unity, unityskeletal)"],
+   [8,2,"Humanoid (Mecanim) rigs"],
+   [14,2,"Animation clips"],
+   [18,2,"Materials"],
+   [24,2,"Other"]
+  ]},
+  {"file":
+   "unreal.md",
+   "hash":"b6ea9c16fa",
+   "tags":[
+   "bone","meshes","root","imports","armature","skeletal","asset","name"
+  ],"sections":[
+   [1,1,"Unreal Engine 5.x"],
+   [3,2,"FBX settings (presets unreal, unrealskeletal)"],
+   [9,2,"Skeleton conventions"],
+   [14,2,"Static meshes"],
+   [20,2,"Nanite (static, UE 5.0+; skinned meshes experimental in…"],
+   [25,2,"Materials and textures"],
+   [29,2,"Animation"]
+  ]},
+  {"file":
+   "verify-delivery.md",
+   "hash":"0dfc142185",
+   "tags":[
+   "check","source","frame","export","file","importing","morphs","skin"
+  ],"sections":[
+   [1,1,"Verify the delivered file"],
+   [5,2,"Choose a comparison"],
+   [21,2,"Compare motion"],
+   [34,2,"Interpret the result"]
+  ]}
+ ]}
+]}

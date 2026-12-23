@@ -1,5 +1,7 @@
 // The state one walk of the road shares: the world, the sign-up
 // service, the vendors' scripts, the client, and the account.
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { freshDb } from "../../host-prod/tests/kit";
 import { accountBook } from "./account";
 import {
@@ -9,7 +11,8 @@ import type { HostConfigInput } from "@payroll/marketing-host-prod";
 import { openWorld, ROAD_CONFIG, ROAD_WITH_META } from "./world";
 
 export const START = "2026-12-07T05:00:00.000Z";
-export const PERIOD = "2026-12-01-30d";
+/** An order is for a period that has not begun: the day of sign-up. */
+export const PERIOD = "2026-12-07-30d";
 
 /** The 72-hour reach of each post in the order they went out: the
  * first is the approved picture, then twelve daily posts, the eighth
@@ -25,9 +28,26 @@ export const WORDS = ["New today at the shop", "New today at the shop",
   "Question for you today: which cake next",
   "Question for you today: which drink next", "New today at the shop"];
 
+/** The application's origin: each connector's one return address is
+ * derived from it. */
+const APP = { origin: "https://app.example.test" };
+
 export type Person = { userId: string; name: string; role: string };
 
+/** The film's source footage: fetched, never committed. Without it the
+ * film editor's render is refused and the walk fails much later, on a
+ * count of documents. */
+const FOOTAGE = new URL("../../studio/assets/standin/scene.webm",
+  import.meta.url);
+
+export function needFootage(file: URL = FOOTAGE) {
+  if (existsSync(fileURLToPath(file))) return;
+  throw new Error("the road needs the studio's test media: run "
+    + "pnpm --filter @payroll/marketing-studio assets");
+}
+
 export async function openRoad(config: HostConfigInput = ROAD_CONFIG) {
+  needFootage();
   const db = await freshDb();
   const clock = { followers: 120, metaMs: 0 };
   const x = scriptedXVendor(() => clock.followers);
@@ -41,20 +61,20 @@ export async function openRoad(config: HostConfigInput = ROAD_CONFIG) {
     now: () => clock.metaMs });
   const http = () => ({ x: x.http, tiktok: tiktok.http,
     stripe: stripe.http, meta: meta.http });
-  const w = await openWorld({ db, start: START, config,
-    http: http() });
+  const w = await openWorld({ db, start: START,
+    config: { ...config, app: APP }, http: http() });
   const r = { db, w, s: await w.services.signup(), acct: accountBook(), clock,
     x, stripe, tiktok, meta, period: PERIOD, client: "", owner: undefined as
       Person | undefined, session: "", waiting: [] as any[],
-    pieces: [] as any[], answered: [] as string[],
+    pieces: [] as any[], answered: [] as string[], floored: [] as string[],
     refs: { picture: "", film: "" },
     /** The operator turns Meta on: a second host over the same
      * database, the same clock. */
     async reopenWithMeta() {
       const at = r.w.time.iso();
       await r.w.stop();
-      r.w = await openWorld({ db, start: at, config: ROAD_WITH_META,
-        http: http() });
+      r.w = await openWorld({ db, start: at,
+        config: { ...ROAD_WITH_META, app: APP }, http: http() });
       r.s = await r.w.services.signup();
       r.session = r.w.signIn(r.owner!, r.client);
     },

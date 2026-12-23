@@ -8,6 +8,9 @@ import { createHash } from "node:crypto";
 import type {
   MarketingLinkCapability,
 } from "@payroll/marketing/marketing";
+import {
+  advertiserNumber, linkedinPage, namesNobody, tiktokHandle,
+} from "./connect-names";
 
 export type Said = { ok: false; code: string; message: string };
 export type Went = { ok: true; url: string } | Said;
@@ -16,6 +19,13 @@ export type Done = { ok: true } | Said;
 /** What the client is asked to agree to, kept with the link. */
 export const CONSENT = "I allow the agency to read this account's "
   + "figures and to publish the posts I have approved.";
+/** For advertising: reading, and nothing else. */
+export const ADS_CONSENT = "I allow the agency to read this advertising "
+  + "account's spend and results.";
+/** The one advertising platform with a sign-in of its own, and the name
+ * its return address carries. */
+export const ADS_ACCOUNT = "tiktok-ads";
+const ADS_RETURN = "tiktok-ads-account";
 
 export interface ConnectDriver {
   /** The address to send the client to, or why not. */
@@ -31,7 +41,21 @@ export interface ConnectDriver {
   returnId(platform: string): string;
   /** Why this platform cannot be signed in here, or null. */
   why(platform: string): string | null;
+  /** Google Ads: the client's choice of account and their words. */
+  gads?: GadsChoice;
+  /** The typed address does not name the account the sign-in needs. */
+  unnamed(platform: string, typed?: string): boolean;
 }
+
+export type GadsWordsIn = { finalUrl: string; keywords: string[];
+  headlines: string[]; descriptions: string[]; wholeUae: boolean };
+export type GadsView = { accounts: { id: string; name: string;
+  currency: string }[]; customer?: string; words?: GadsWordsIn };
+export type GadsChoice = {
+  view(client: string): Promise<({ ok: true } & GadsView) | Said>;
+  choose(client: string, customer: string, words: GadsWordsIn):
+  Promise<Done>;
+};
 
 type Raw = { ok: boolean; code?: string; message?: string;
   url?: string };
@@ -58,17 +82,53 @@ export const seatOf = (session: string) => createHash("sha256")
 const fail = (r: Raw): Said => ({ ok: false, code: r.code ?? "other",
   message: String(r.message ?? "refused").slice(0, 300) });
 
-/** What each connector's `complete` is given beyond the common part. */
+/** What each connector's `complete` is given beyond the common part.
+ * The seat goes to every one: those that bind it check it. */
 function extras(id: string, platform: string, a: { session: string;
   typed?: string }): Record<string, unknown> {
-  const h = handleOf(a.typed);
-  if (id === "meta") return { seat: seatOf(a.session), ...(h
-    ? platform === "facebook" ? { expectedPage: h }
-      : { expectedHandle: h } : {}) };
-  if (id === "tiktok" || id === "snapchat") {
-    return h ? { expectedHandle: h } : {};
+  const seat = seatOf(a.session), typed = a.typed ?? "";
+  if (id === "linkedin") {
+    const page = linkedinPage(typed);
+    return { seat, ...(page ? { expectedOrganization: page } : {}) };
   }
-  return {};
+  const h = id === "tiktok" ? tiktokHandle(typed) : handleOf(a.typed);
+  if (id === "meta") return { seat, ...(h ? platform === "facebook"
+    ? { expectedPage: h } : { expectedHandle: h } : {}) };
+  if (id === "tiktok" || id === "snapchat") {
+    return { seat, ...(h ? { expectedHandle: h } : {}) };
+  }
+  return { seat };
+}
+
+/** A state sent out carries a mark of the session that asked for it,
+ * so that no other session finishes the sign-in, whichever the
+ * connector. */
+const mark = (session: string, state: string) => createHash("sha256")
+  .update(`bind:${session}:${state}`).digest("hex").slice(0, 32);
+
+function bound(url: string, session: string): string {
+  const u = new URL(url);
+  const state = u.searchParams.get("state");
+  if (state) {
+    u.searchParams.set("state", `${state}.${mark(session, state)}`);
+  }
+  return u.toString();
+}
+
+/** The connector's own state, if this session asked for it. */
+function unbound(state: string, session: string): string | undefined {
+  const at = state.lastIndexOf(".");
+  const own = state.slice(0, at);
+  return at > 0 && state.slice(at + 1) === mark(session, own)
+    ? own : undefined;
+}
+
+/** What the advertising sign-in's `complete` is given: the account the
+ * client typed, the code if one came, and that the link only reads. */
+function adsGiven(a: { session: string; typed?: string; code?: string }) {
+  return { seat: seatOf(a.session), readOnly: true,
+    advertiserId: advertiserNumber(a.typed ?? "") ?? "",
+    ...(a.code ? { authCode: a.code } : {}) };
 }
 
 /** The driver over a host's sign-in halves. `signIns` and `owner` come
@@ -80,8 +140,9 @@ export function connectDriver(o: { signIns: Partial<Record<string,
   why?: (id: string) => string | null }): ConnectDriver {
   const of = (platform: string) => {
     const id = o.owner[platform];
-    const si = id ? o.signIns[id] as SignIn | undefined : undefined;
-    return { id, si };
+    const all = id ? o.signIns[id] as SignIn & { ads?: SignIn }
+      | undefined : undefined;
+    return { id, si: platform === ADS_ACCOUNT ? all?.ads : all };
   };
   const refuse = (platform: string, id: string | undefined): Said => ({
     ok: false, code: "not-connected", message: id
@@ -89,25 +150,38 @@ export function connectDriver(o: { signIns: Partial<Record<string,
         ? ` (${o.why(id)})` : ""}`
       : `not connected: no connector serves ${platform}` });
   return {
-    returnId: (p) => o.owner[p] ?? p,
+    gads: gadsChoice(o.signIns["google-ads"], o.cap,
+      () => refuse("google-ads", "google-ads")),
+    returnId: (p) => p === ADS_ACCOUNT ? ADS_RETURN : o.owner[p] ?? p,
     why: (p) => { const { id, si } = of(p);
       return si ? null : refuse(p, id).message; },
+    unnamed: namesNobody,
     async address(a) {
       const { id, si } = of(a.platform);
       if (!si || !id) return refuse(a.platform, id);
+      if (namesNobody(a.platform, a.typed)) return { ok: false,
+        code: "bad-input", message: "the address does not name the "
+          + "account" };
       const r = await si.address(a.client, { platform: a.platform,
         redirectUri: a.redirectUri, seat: seatOf(a.session) });
-      return r.ok && r.url ? { ok: true, url: r.url } : fail(r);
+      return r.ok && r.url
+        ? { ok: true, url: bound(r.url, a.session) } : fail(r);
     },
     async complete(a) {
       const { id, si } = of(a.platform);
       if (!si || !id) return refuse(a.platform, id);
-      const r = await si.complete(o.cap, a.client, { state: a.state,
-        ...(a.code ? { code: a.code } : {}),
-        ...(a.error ? { error: a.error } : {}),
+      const state = unbound(a.state, a.session);
+      if (!state) return { ok: false, code: "invalid-input",
+        message: "this sign-in was not started in this session" };
+      const ads = a.platform === ADS_ACCOUNT;
+      const r = await si.complete(o.cap, a.client, { state,
         accountLabelData: (a.typed ?? a.platform).slice(0, 200),
-        consents: [{ wording: CONSENT, givenAt: o.now() }],
-        ...extras(id, a.platform, a) });
+        consents: [{ wording: ads ? ADS_CONSENT : CONSENT,
+          givenAt: o.now() }],
+        ...(ads ? adsGiven(a) : {
+          ...(a.code ? { code: a.code } : {}),
+          ...(a.error ? { error: a.error } : {}),
+          ...extras(id, a.platform, a) }) });
       return r.ok ? { ok: true } : fail(r);
     },
     async unlink(a) {
@@ -117,10 +191,30 @@ export function connectDriver(o: { signIns: Partial<Record<string,
   };
 }
 
+function gadsChoice(signIn: unknown, cap: MarketingLinkCapability,
+  off: () => Said): GadsChoice {
+  const g = signIn as { accounts(c: string): Promise<Raw>;
+    choose(cap: unknown, c: string, id: string, w: GadsWordsIn):
+    Promise<Raw> } | undefined;
+  return {
+    async view(client) {
+      if (!g) return off();
+      const r = await g.accounts(client);
+      return r.ok ? r as unknown as { ok: true } & GadsView : fail(r);
+    },
+    async choose(client, customer, words) {
+      if (!g) return off();
+      const r = await g.choose(cap, client, customer, words);
+      return r.ok ? { ok: true } : fail(r);
+    },
+  };
+}
+
 /** A host with no platform sign-in says so, by name. */
 export const noConnect = (why: string): ConnectDriver => ({
   returnId: (p) => p,
   why: () => why,
+  unnamed: () => false,
   address: async () => ({ ok: false, code: "not-connected",
     message: why }),
   complete: async () => ({ ok: false, code: "not-connected",
@@ -145,8 +239,10 @@ export function scriptedConnect(o: { link: Link;
     Map<string, { client: string; platform: string; seat: string }> };
   const held = (g.__mubinConnect ??= new Map());
   return {
+    gads: scriptedGads(),
     returnId: (p) => p,
     why: () => null,
+    unnamed: () => false,
     async address(a) {
       const state = `scripted-${held.size + 1}-${seatOf(a.client)}`
         .slice(0, 60);
@@ -174,6 +270,29 @@ export function scriptedConnect(o: { link: Link;
     async unlink(a) {
       const r = await o.unlink(a.client, a.platform);
       return r.ok ? { ok: true } : fail(r);
+    },
+  };
+}
+
+/** Two made-up accounts for a scripted run; the choice is kept in this
+ * process only, and words are checked as the form asks for them. */
+function scriptedGads(): GadsChoice {
+  const g = globalThis as unknown as { __mubinGads?:
+    Map<string, { customer: string; words: GadsWordsIn }> };
+  const kept = (g.__mubinGads ??= new Map());
+  return {
+    view: async (client) => ({ ok: true, accounts: [
+      { id: "1234567890", name: "Demo Bakery", currency: "AED" },
+      { id: "2345678901", name: "Demo Bakery events", currency: "AED" }],
+    ...kept.get(client) }),
+    async choose(client, customer, words) {
+      if (!words.finalUrl.startsWith("https://")
+        || words.headlines.length < 3 || words.descriptions.length < 2
+        || !words.keywords.length) {
+        return { ok: false, code: "invalid-input", message: "words" };
+      }
+      kept.set(client, { customer, words });
+      return { ok: true };
     },
   };
 }

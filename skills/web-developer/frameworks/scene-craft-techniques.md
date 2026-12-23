@@ -76,8 +76,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
      .
 9. **Virtual scroll is refused by default.** A page that traps the
    wheel and hides the native scroll bar breaks find, anchors, the
-   keyboard and zoom. Use native scroll with a sticky stage; use
-   Lenis only on a camera-led page, off under reduce.
+   keyboard and zoom. Use native scroll with a sticky stage; a camera-led
+   page reads it and takes nothing over.
    - Tool: `position: sticky` plus a scroll timeline.
    - Done when: Page Down, Tab, Home, End and in-page find all work.
 10. **A camera path authored once.** Sequence a camera and objects on
@@ -100,12 +100,11 @@ never cleared on a weak graphics card. Our builds do the opposite.
       ms steps down.
     - Done when: a software renderer lands on the poster tier with
       the full page, tested with WebGL off.
-13. **A loader that never gates content.** A counter or mark may play
-    over the scene, but the text is in the DOM and the loader
-    clears on a timeout (4 seconds) whatever the scene state.
+13. **No preloader.** The text is in the DOM and the poster paints at
+    once; the scene fades in over it when ready, whatever its state.
     - Tool: a plain timer and a `ready` class.
-    - Done when: a throttled run with the scene blocked still clears
-      the loader and shows the page.
+    - Done when: a throttled run with the scene blocked still shows
+      the page with no loader.
 
 ## The tier table
 

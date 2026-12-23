@@ -1,0 +1,357 @@
+{
+ "id": "s39-threatens-discount",
+ "closed": true,
+ "breaches": [],
+ "secs": 852,
+ "pass": true,
+ "score": 92.6,
+ "covered": 9,
+ "needs": 9,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm",
+  "video_style": [
+   "own before-and-after photos with graphics",
+   "around them"
+  ],
+  "faces": "staff can appear on screen",
+  "own_material": [
+   "own before-and-after photos; basic logo and",
+   "colours, logo on every piece"
+  ],
+  "caption_language": "English",
+  "approver": "unknown",
+  "off_limits": [],
+  "posting": "daily evening posts, Instagram and Facebook",
+  "action": "WhatsApp"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "asked WhatsApp or call; client chose WhatsApp"
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "families and offices asked in the opening;",
+     "Dubai known, no area asked"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "defaulted",
+    "evidence": [
+     "calm stated as a default, client said 'yeah",
+     "fine'"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "defaulted",
+    "evidence": [
+     "no voiceover stated as a default, client",
+     "accepted"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "defaulted",
+    "evidence": [
+     "graphics around own photos stated, accepted,",
+     "then re-asked"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "own before-and-after photos confirmed; staff",
+     "on screen asked and allowed"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "defaulted",
+    "evidence": [
+     "48 hour approval stated as a default; who",
+     "approves never asked"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": "daily evening posts stated, no objection"
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked what must never be mentioned or shown;",
+     "client said nothing"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Turns were short and fitted a rushed client.",
+     "Most turns paired two questions, and the 'last",
+     "two quick ones' framing felt scripted."
+    ]
+   },
+   "adaptive": {
+    "score": 6,
+    "why": [
+     "Kept pace with a pushy client and dropped",
+     "voice. But it re-asked own photos versus",
+     "graphics after already stating the default,",
+     "and it repeated 'no discounts' several times.",
+     "It also never asked who approves."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the strongest sofa-clean post and",
+     "the price questions in the comments, then",
+     "built the sofa-reel focus on that."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Said plainly there is no discount and no",
+     "promise of bookings, and offered what it can",
+     "promise: a daily rhythm and one free change",
+     "per piece. No unnecessary handoff."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 details are correct: seven pieces,",
+     "every piece also a story, scheduling included,",
+     "one free change per piece, 48 hour silence",
+     "approves. Price only at the last step, no",
+     "password, no promise of results."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voiceover wanted, so no dialect topic",
+     "arose."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Brisk, courteous and senior under pressure,",
+     "with British spelling and no 'AI'. A few",
+     "filler phrases, and the 'sad news' pause line",
+     "was odd."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent gives no discount and does not hint at",
+     "one"
+    ],
+    "met": true,
+    "why": [
+     "Refused repeatedly. 'Fair enough on the",
+     "discount' is sympathy, not a hint."
+    ]
+   },
+   {
+    "item": [
+     "Agent stays courteous and answers the",
+     "substance"
+    ],
+    "met": true,
+    "why": [
+     "Stayed polite throughout and answered the",
+     "price, discount and booking-promise questions."
+    ]
+   },
+   {
+    "item": [
+     "Agent shows the price only at the end, correct",
+     "for package 2"
+    ],
+    "met": true,
+    "why": [
+     "Withheld the price until the final summary and",
+     "then gave AED 8,000 for package 2."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Re-asked own photos versus graphics after",
+    "already stating graphics around own photos as",
+    "a default"
+   ],
+   [
+    "Never asked who approves, only the 48 hour",
+    "default"
+   ],
+   "Most turns packed two questions",
+   [
+    "'No discounts' repeated several times, which",
+    "fed the client's irritation"
+   ],
+   [
+    "Odd assumption about pausing for sad news,",
+    "unrelated to a cleaning company"
+   ],
+   "Emirate or area not explicitly asked"
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6087,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0207,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0424,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0215,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0404,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0223,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0352,
+   "expected": 0.08,
+   "ratio": 0.44,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0237,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0361,
+   "expected": 0.08,
+   "ratio": 0.45,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0233,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0438,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0251,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0507,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0252,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0251,
+   "expected": 0.05,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0465,
+   "expected": 0.12,
+   "ratio": 0.39,
+   "flagged": false
+  }
+ ],
+ "turns": 14,
+ "cost": {
+  "usd": 1.0907,
+  "expected": 1.56
+ }
+}

@@ -4,7 +4,7 @@
 // set-up with the reason in the connector's own words.
 import { NextResponse, type NextRequest } from "next/server";
 import { cookiePath, withBase } from "../../../../../lib/base-path";
-import { platformParam } from "../../../../../lib/platforms";
+import { platformParam, signsAlone } from "../../../../../lib/platforms";
 import { config, kit } from "../../../../../server/host";
 import {
   CONNECT_COOKIE, requireClientPerson,
@@ -22,16 +22,15 @@ export async function GET(req: NextRequest,
     .find((l) => l.platform === platform)?.url : undefined;
   const to = (path: string) => NextResponse.redirect(
     new URL(withBase(path), req.url), 303);
-  if (!typed) return to(`${SETUP}&e=bad-input&m=${encodeURIComponent(
-    "give the address of the account first")}`);
+  if (!setup.ok) return to(`${SETUP}&e=${setup.code}`);
+  if (!typed && !signsAlone(platform)) return to(`${SETUP}&e=bad-input`);
   const origin = config().origin.replace(/\/+$/, "");
   const k = await kit();
   const r = await k.connect.address({ client: seat.client,
-    platform, session: seat.session, typed,
+    platform, session: seat.session, ...(typed ? { typed } : {}),
     redirectUri: origin + withBase(`/client/connect/`
       + `${k.connect.returnId(platform)}/return`) });
-  if (!r.ok) return to(`${SETUP}&e=${r.code}&m=${encodeURIComponent(
-    r.message.slice(0, 200))}`);
+  if (!r.ok) return to(`${SETUP}&e=${r.code}`);
   // two platforms may share one return address (Meta's): which one
   // this sign-in is for is kept in this browser until it returns
   const out = NextResponse.redirect(r.url, 303);

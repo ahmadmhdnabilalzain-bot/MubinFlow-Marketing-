@@ -1,0 +1,50 @@
+// One take through the five-step loop (LEDGER 4ty): draft (small),
+// review, adjust, final.
+import { unbanned } from './people-brief.mjs';
+import { ROLES } from './people-cast.mjs';
+import { meteredAsk } from './people-read.mjs';
+import { enlarge } from './people-size.mjs';
+import { renderPeople, SIZES } from './people-render.mjs';
+
+/** The seat's call, metered under the job. */
+export const seatOf = (job, d) => meteredAsk(job, d.ask);
+
+// Meta tags references @Image1; the others count them in words
+const tagged = (role, model) => (model === 'muse_image_2' && role
+  ? role.replace('Image 1', '@Image1').replace('image 2', '@Image2')
+  : role);
+
+export async function takeOf(o, { task, uploads, people = true,
+  role = ROLES, sizes = SIZES }) {
+  const { generateWith } = await import('./gen-loop-ports.mjs');
+  const { job, dir, ratio, d, model } = o;
+  let sent;
+  let refused;
+  const render = async ({ plan, stage, planId }) => {
+    const words = unbanned(plan);
+    const head = tagged(role, model);
+    const prompt = head && uploads.length ? `${head}${words}` : words;
+    // a final takes the size its largest use asks (people-size.mjs)
+    const size = stage === 'final' ? o.finalSize ?? sizes.final
+      : sizes[stage];
+    sent = { prompt, size, model, planId };
+    const got = await renderPeople({ model, size, prompt,
+      ratio, uploads, step: `social-people-${stage}`,
+      planId: planId ?? o.planId, job, dir, d })
+      .catch((e) => { if (e.underAge) refused = e; throw e; });
+    return { content: got.bytes, files: [{ name: 'picture.png',
+      bytes: got.bytes }], note: 'the picture', costUsd: got.costUsd,
+    model, route: 'fal' };
+  };
+  const r = await generateWith({ id: `${job}:people`, kind: 'picture',
+    service: 'social', madeBy: 'gateway', premakeConfig: d.premake, task,
+    people, model, edit: uploads.length > 0, planCheck: d.planCheck },
+  seatOf(job, d), { config: d.config, render })
+    .catch((e) => { throw refused ?? e; });
+  if (refused) throw refused;
+  if (r.held) throw new Error('review held (4ts): the frame is a stand-in');
+  const big = o.enlarge && { bytes: enlarge(r.content, o.enlarge),
+    enlarged: { ...o.enlarge, from: sent.size, by: 'lanczos' } };
+  return { ...sent, bytes: r.content, costUsd: r.costUsd,
+    loop: r.record, ...big };
+}

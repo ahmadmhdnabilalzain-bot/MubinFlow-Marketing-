@@ -8,13 +8,15 @@ import type { MarketingPost } from "@payroll/contract";
 import { send, type Ans } from "./call";
 import { HOST, PLATFORM, type YtCtx } from "./ctx";
 import type { Steps } from "./ledger";
-import { bytesOf, kindOfFile, typeOf } from "./media";
+import { bytesOf, filmOf, kindOfFile, typeOf } from "./media";
 import { extrasOf, videoBody, type Extra } from "./plan";
 import { authed } from "./session";
 import { upload } from "./upload";
 
 type Done = { platformPostId: string; status: "published";
-  privacyStatus: string; scheduledFor?: string; coverSet: boolean };
+  privacyStatus: string; scheduledFor?: string; coverSet: boolean;
+  coverProblem?: string;
+  aiLabel: "sent" | "not-asked" };
 const no = (m: string) => marketingRefuse("operation-not-offered", m);
 const PROFILE = { "short-video": "youtube.short",
   "long-video": "youtube.long-film" } as const;
@@ -45,8 +47,8 @@ async function processed(ctx: YtCtx, client: string, token: string,
 
 async function cover(ctx: YtCtx, client: string, token: string,
   id: string, kind: keyof typeof PROFILE, file: string, steps: Steps):
-  Ans<object> {
-  if (steps.get("cover")) return marketingOk();
+  Ans<{ problem?: string }> {
+  if (steps.get("cover")) return marketingOk({});
   const b = await bytesOf(ctx, client, COVER[kind], "image", file);
   if (!b.ok) return b;
   if (kind === "short-video") {
@@ -56,9 +58,19 @@ async function cover(ctx: YtCtx, client: string, token: string,
   const r = await send(ctx, { client, platform: PLATFORM }, token, {
     method: "POST", url: `${HOST.thumb}/thumbnails/set`,
     query: { videoId: id }, bytes: { data: b.bytes, type: typeOf(file) } });
-  if (!r.ok) return r;
+  // Asked to wait: the key is left open, so a repeat after the wait
+  // sets the cover alone (the film's steps are kept).
+  if (!r.ok && r.code === "rate-limited") return marketingRefuse(
+    "rate-limited", `the film is up (${id}), its cover is not set yet; `
+    + `repeat the call with its key to set it. ${r.message}`);
+  // The film is up: YouTube refusing the cover is said beside it, so
+  // nobody takes the publication for failed and uploads it again.
+  // A token that ran out is renewed and the cover sent again.
+  if (!r.ok) return r.code !== "token-lapsed"
+    && r.message.startsWith("YouTube said:")
+    ? marketingOk({ problem: r.message }) : r;
   await steps.set("cover", "1");
-  return marketingOk();
+  return marketingOk({});
 }
 
 /** Publishes one film; resumes from the steps noted. */
@@ -76,25 +88,37 @@ export async function ytPublish(ctx: YtCtx, client: string,
   if (typeof x === "string") return marketingRefuse("invalid-input",
     `platform field ${x}`);
   // Files are read and checked before the first request is sent.
-  const film = await bytesOf(ctx, client, PROFILE[kind], "video", file);
+  const film = await filmOf(ctx, client, PROFILE[kind], file);
   if (!film.ok) return film;
+  try { return await publishFilm(ctx, client, kind, file, x, film, steps); }
+  finally { film.done(); }
+}
+
+async function publishFilm(ctx: YtCtx, client: string,
+  kind: "short-video" | "long-video", file: string, x: Extra,
+  film: { path: string; size: number }, steps: Steps): Ans<Done> {
   if (x.cover) {
     const c = await bytesOf(ctx, client, COVER[kind], "image", x.cover);
     if (!c.ok) return c;
   }
   return authed(ctx, client, async (token) => {
-    const up = await upload(ctx, { client, token, bytes: film.bytes,
+    const up = await upload(ctx, { client, token, file: film,
       type: typeOf(file), body: videoBody(x), steps,
       ...(x.notify === undefined ? {} : { notify: x.notify }) });
     if (!up.ok) return up;
+    let problem: string | undefined;
     if (x.cover) {
       const c = await cover(ctx, client, token, up.id, kind, x.cover,
         steps);
       if (!c.ok) return c;
+      problem = c.problem;
     }
     return marketingOk({ platformPostId: up.id,
       status: "published" as const, privacyStatus: x.privacy,
       ...(x.publishAt ? { scheduledFor: x.publishAt } : {}),
-      coverSet: Boolean(x.cover) });
+      coverSet: Boolean(x.cover) && !problem,
+      ...(problem ? { coverProblem: problem } : {}),
+      aiLabel: x.synthetic === undefined ? "not-asked" as const
+        : "sent" as const });
   });
 }

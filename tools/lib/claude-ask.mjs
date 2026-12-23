@@ -12,7 +12,38 @@ import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
+import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
+import { isWarm, markWarm } from "./prefix-warmth.mjs";
+import { claudeUnits } from "./prompt-cache.mjs";
+import { estimateSeatTokens, estimateSeatUsd } from
+  "./seat-cost.mjs";
+
+/** [major, minor] of a model id; a date suffix is not a minor. */
+const release = (m) => /^claude-[a-z]+-(\d+)(?:-(\d{1,2})(?!\d))?/.exec(m)
+  ?.slice(1).map((n) => Number(n ?? 0));
+const notOlder = (a, b) => !!a && !!b && (a[0] - b[0] || a[1] - b[1]) >= 0;
+
+// a release id: family, version, maybe a date and a window suffix
+const RELEASE = /^claude-[a-z]+-\d+(-\d{1,2})?(-\d{8})?(\[[^\]]*\])?$/;
+const sameId = (m, want) => {
+  const id = m.replace(/\[[^\]]*\]$/, '');
+  return id === want || id.replace(/-\d{8}$/, '') === want;
+};
+
+/** The model that answered a call for `model`: the same id (maybe dated
+ * or with a window suffix), or a newer release of the same family (a 5.6
+ * asked, a 5.7 of that family served), which the provider may do without
+ * notice. A namesake, an older release or another family is not
+ * accepted. The usage line records the id. */
+export function servedAs(model, served) {
+  const want = String(model).replace(/\[.*$/, '');
+  const exact = served.find((m) => sameId(m, want));
+  if (exact) return exact;
+  const fam = /^(claude-[a-z]+)-/.exec(want)?.[1];
+  return fam ? served.find((m) => m.startsWith(`${fam}-`) && RELEASE.test(m)
+    && notOlder(release(m), release(want))) : undefined;
+}
 
 /** What one call is held at against the cap, by model (the first runs:
  * Opus 0.065, Sonnet 0.03 a call, doubled; pictures add to it). */
@@ -50,7 +81,8 @@ function run(alias, system, content) {
       "--no-session-persistence",
       // the judge reads what it is sent, not the machine's plugins
       // (they added about 300 thousand tokens to every call)
-      "--disable-slash-commands", "--strict-mcp-config"];
+      "--disable-slash-commands", "--strict-mcp-config",
+      "--setting-sources", "local"];
     if (system) args.push("--system-prompt", system);
     const p = spawnClaude(args);
     let out = ""; let err = "";
@@ -69,23 +101,35 @@ function run(alias, system, content) {
   });
 }
 
+/** The door's prefix and whether the API's cache holds it now. */
+const warmth = (k, model) => ({ prefix: k.prefix,
+  warm: isWarm(k.prefix, Date.now(), model) });
+
 /** One call: { text, costUsd, model }. Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it. */
-export async function claudeAsk({ model, system = "", task, files = [] }) {
+export async function claudeAsk({ model, system = "", task, files = [],
+  step, actions }) {
   const alias = aliasOf(model);
-  const content = contentOf(task, files);
-  return gatedCommand({ provider: "anthropic", model,
-    estimateUsd: ESTIMATE_USD[alias] }, async () => {
-    const j = await run(alias, system, content);
+  return gatedCommand({ provider: "anthropic", model, query: task,
+    actions, actionText: `${system}\n${task}`,
+    stepKind: step === "review" ? "review" : "make", askStep: step,
+    estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
+      task, files.length, warmth(k, model)),
+    expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
+      task, files.length) }, async (k) => {
+    const full = withKnowledge(system, k);
+    // no cap holds a call (LEDGER 4ui): its cost is logged against the
+    // estimate and a call over it is flagged
+    const content = contentOf(withPassages(task, k), files);
+    const j = await run(alias, full, content);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
+    markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});
-    const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
+    const at = servedAs(model, served);
     if (!at) throw new Error(`asked for ${model}, served by ${served}`);
-    const u = j.usage ?? {};
-    return { text: j.result, costUsd: j.total_cost_usd ?? 0, model: at,
-      requestId: j.session_id, units: { tokensIn: (u.input_tokens ?? 0)
-        + (u.cache_creation_input_tokens ?? 0)
-        + (u.cache_read_input_tokens ?? 0),
-      tokensOut: u.output_tokens ?? 0 } };
+    return { text: j.result, costUsd: j.total_cost_usd ?? null, model: at,
+      requestId: j.session_id, units: { ...claudeUnits(j.usage),
+        // the pictures the call carried, for the usage line (fix-seat-sees)
+        images: content.filter((b) => b.type === 'image').length } };
   });
 }

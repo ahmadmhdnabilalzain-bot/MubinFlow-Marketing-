@@ -47,7 +47,7 @@ export function biz(path: string[], query: Record<string, string
 
 /** What one call is made of. A body is JSON, a form or raw bytes. */
 export type Send = {
-  method: "GET" | "POST" | "DELETE"; url: string; json?: unknown;
+  method: "GET" | "POST" | "PUT" | "DELETE"; url: string; json?: unknown;
   form?: Record<string, string>; bytes?: { data: Uint8Array; type: string };
 };
 
@@ -128,6 +128,11 @@ export async function send(ctx: SnapCtx, w: Who, token: string, c: Send,
     said(res, secrets));
   if (res.status === 404) return marketingRefuse("not-found",
     said(res, secrets));
+  // A server error may follow a write that took: a repeat with the
+  // key may go, but a write is never sent blindly again.
+  if ([500, 502, 503, 504].includes(res.status)) return marketingRefuse(
+    "platform-error", `Snapchat answered, try again: ${said(res, secrets)
+      .replace(/^Snapchat said: /, "")}`);
   if (res.status >= 400) return marketingRefuse("platform-error",
     said(res, secrets));
   return parsed(res, secrets);

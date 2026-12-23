@@ -3,10 +3,15 @@
 // must hold before the agent runs, and what the client's sign-off is.
 // Pure: each rule returns coded reasons for a refusal, [] when it
 // stands. Nothing here runs a model and nothing here writes.
+import { ownerJudges } from './judge-by.mjs';
+import fs from 'node:fs';
+import { holdProblems } from './order-holds.mjs';
 import { businessReadProblems } from './business-read.mjs';
 import { staleReadProblems } from './read-brief.mjs';
 import { startProblems } from './step-loop.mjs';
 import { sectorReadyProblems } from './reference-index.mjs';
+import { internalOf, split } from './client-lines.mjs';
+import { SITE_APPROVED } from './site-approval.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -20,7 +25,8 @@ export const READ_SIGNER = 'account-manager';
 
 /** The artifacts this command makes, in the order a job needs them. */
 export const MAKEABLE = [READ, 'client-brief', 'assessment-website',
-  'website-concept', 'concept-preview'];
+  'website-concept', 'concept-preview', 'website-brief',
+  'measurement-plan', 'arabic-brand-sheet', 'website-copy'];
 
 /** The statements of a read the council works from (at least five). */
 export const READ_STATEMENTS = 5;
@@ -47,6 +53,10 @@ export function artifactProblems(artifact, row) {
  * read is then kept in the order's superseded folder. */
 export function readExistsProblems(order) {
   if (!order.businessRead?.file) return [];
+  // an amendment the read has not seen (4py): the owner or client
+  // changed the vision, so the read is written again to carry it
+  if (list(order.amendments).length > (order.businessRead.amendmentsSeen
+    ?? 0)) return [];
   const council = list(order.records).some((r) =>
     r.artifact === 'council-record') || list(order.signed)
     .includes('council-record');
@@ -65,23 +75,58 @@ export function readExistsProblems(order) {
  * website-concept document (LEDGER 4qe). */
 export function previewStartProblems(order, artifact) {
   if (artifact !== 'concept-preview') return [];
-  return list(order.records).some((r) => r.artifact === 'website-concept')
-    ? [] : ['make-needs: concept-preview needs the filed website-concept'];
+  if (!list(order.records).some((r) => r.artifact === 'website-concept')) {
+    return ['make-needs: concept-preview needs the filed website-concept'];
+  }
+  // LEDGER 4xu: written concepts first; no picture until the owner picks
+  return ownerJudges(order) && list(order.ownerPick?.ids).length === 0
+    ? ['make-needs: the owner has not picked which concepts to make '
+      + '(4xu): no picture until owner-pick records the pick'] : [];
 }
 
 /** The version an artifact was filed at on the order, or 0 when it
  * was not filed: an unsigned one is made again after it (am-4's remake);
  * a signed one is not (`awaiting` holds the version, else version 1). */
 export function filedVersion(order, artifact) {
+  // a signed brief made again starts after the version that was signed
+  if (artifact === 'client-brief' && briefAmended(order)) {
+    return briefEnvelope(order).version ?? 1;
+  }
   const wait = list(order.awaiting).find((a) => a.artifact === artifact);
+  // returned by the client: that version is still its maker's to revise,
+  // with the note; it is not passed over for a new one
+  const back = list(order.docChanges).findLast((c) => c.artifact
+    === artifact);
+  if (!wait && back && !list(order.signed).includes(artifact)) {
+    return back.version - 1;
+  }
   const have = list(order.records).some((r) => r.artifact === artifact);
   return wait ? wait.version ?? 1 : have ? 1 : 0;
+}
+
+/** The envelope of the filed client brief ({} when unreadable). */
+function briefEnvelope(order) {
+  const f = list(order.records).find((r) => r.artifact === 'client-brief'
+    && r.files?.[0])?.files[0];
+  try {
+    return JSON.parse(fs.readFileSync(f, 'utf8')).envelope ?? {};
+  } catch { return {}; }
+}
+
+/** True when an amendment is dated after the filed client brief. */
+export function briefAmended(order) {
+  const date = briefEnvelope(order).date ?? '';
+  return date !== '' && list(order.amendments).some((a) =>
+    String(a.date ?? '') > date);
 }
 
 /** Why an artifact already made for the order is not made again: only
  * one signed off (by the client too) stays; an unsigned one is remade,
  * the old document and records kept in the order's superseded folder. */
 export function existsProblems(order, artifact) {
+  // a signed brief older than an amendment is made again (a new
+  // version, signed by the client again): LEDGER 4py, 4te
+  if (artifact === 'client-brief' && briefAmended(order)) return [];
   // a preview is made again while its concept is not yet signed
   if (artifact === 'concept-preview' && !list(order.signed)
     .includes('website-concept')) return [];
@@ -131,13 +176,17 @@ export function makeProblems(order, artifact, ctx) {
     out.push(`make-no-job-folder: job ${ctx.jobNumber} has no folder `
       + 'under MF_JOBS_ROOT; its usage cannot be metered');
   }
-  out.push(...nameProblems(order, ctx.opts ?? {}),
+  out.push(...holdProblems(order, artifact),
+    ...nameProblems(order, ctx.opts ?? {}),
     ...modelProblems(ctx.opts?.model));
   if (artifact === READ) return [...out, ...readExistsProblems(order)];
-  const read = businessReadProblems(artifact, order.businessRead,
-    order.businessRead?.version).map((p) => `make-no-read: ${p}`);
+  // a card pick is written from its card and brief, not a business read
+  const picked = Boolean(order.ownerPick?.card);
+  const read = picked ? [] : businessReadProblems(artifact,
+    order.businessRead, order.businessRead?.version)
+    .map((p) => `make-no-read: ${p}`);
   const sector = sectorReadyProblems(order);
-  const stale = artifact === 'website-concept'
+  const stale = artifact === 'website-concept' && !picked
     ? staleReadProblems(order, ctx.file) : [];
   return [...out, ...existsProblems(order, artifact), ...read, ...stale,
     ...previewStartProblems(order, artifact),
@@ -172,30 +221,40 @@ const NOT_CLIENT = ['lead', 'operator', 'agent'];
 /** Why the client's sign-off is refused: the artifact waits for it,
  * and only the typed confirming word signs (the rule of the intake's
  * confirm, org/intake `confirmWords`). `ctx`: { isWord, agents,
- * ownSite }. */
-export function signoffProblems(order, artifact, typed, by, ctx) {
+ * ownSite }. Each problem is in two voices: `internal` for the record,
+ * `client` for the client. */
+export function signoffProblemLines(order, artifact, typed, by, ctx) {
   const out = [];
   const waits = list(order.awaiting).some((a) => a.artifact === artifact);
-  if (list(order.signed).includes(artifact)) {
-    return [`signoff-signed: ${artifact} is already signed off`];
+  // a website document a seat signed still takes the client's own word
+  if (list(order.signed).includes(artifact)
+    && !(waits && SITE_APPROVED.includes(artifact))) {
+    return [split('signoff', 'signed',
+      `signoff-signed: ${artifact} is already signed off`)];
   }
   if (!waits) {
-    out.push(`signoff-not-awaiting: ${artifact} is not waiting for the `
-      + 'client\'s sign-off');
+    out.push(split('signoff', 'not-awaiting', `signoff-not-awaiting: ` +
+      `${artifact} is not waiting for the client's sign-off`));
   }
   if (typeof typed !== 'string' || typed.trim() === '') {
-    out.push('signoff-no-word: the client signs by typing the confirming '
-      + 'word (--typed <word>); nothing else signs');
+    out.push(split('signoff', 'no-word', 'signoff-no-word: the client ' +
+      'signs by typing the confirming word (--typed <word>); nothing ' +
+      'else signs'));
   } else if (!ctx.isWord(typed)) {
-    out.push(`signoff-wrong-word: "${typed}" is not the confirming word `
-      + 'of the intake');
+    out.push(split('signoff', 'wrong-word', `signoff-wrong-word: ` +
+      `"${typed}" is not the confirming word of the intake`));
   }
   const who = String(by ?? 'client').toLowerCase();
   const own = who === 'owner' && ctx.ownSite;
   if (ctx.agents.includes(who) || NOT_CLIENT.includes(who)
     || (who === 'owner' && !own)) {
-    out.push(`signoff-self-signed: "${by}" is not the client; an agent, `
-      + 'the lead or the operator never signs for the client');
+    out.push(split('signoff', 'self-signed', `signoff-self-signed: ` +
+      `"${by}" is not the client; an agent, the lead or the operator ` +
+      'never signs for the client'));
   }
   return out;
 }
+
+/** The same problems as the precise sentences. */
+export const signoffProblems = (...a) =>
+  internalOf(signoffProblemLines(...a));

@@ -2,8 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { runScriptTests } from './lib/script-test.mjs';
 
 const read = (p) => readFileSync(p, "utf8");
 const flat = (s) => s.replace(/\s+/g, " ");
@@ -46,12 +46,18 @@ test("1 every method and playbook is at the bar, with sources", () => {
     assert.ok(t.split(" ").length < 1900);
   }
   const all = METHODS.map((n) => read(join(LIB, `${n}.md`))).join("\n");
-  assert.ok(/\[S98\d\d\]/.test(all));
+  const cited = [...new Set(all.match(/S98\d\d/g))];
+  assert.ok(cited.length >= 8, `${cited.length} cited`);
   const src = read("skills/trend-analyst/sources.md");
   const part = src.slice(src.indexOf("## S9800"));
   const ids = [...part.matchAll(/^## S(98\d\d)$/gm)];
   assert.ok(ids.length >= 8, `${ids.length} sources`);
-  assert.ok(!/retrieved: (?!2026-12-14)/.test(part));
+  const defined = new Set(ids.map((m) => `S${m[1]}`));
+  assert.deepEqual(cited.filter((c) => !defined.has(c)), [],
+    'a method cites a source that is not filed');
+  const blocks = part.split(/^## (?=S98)/m).slice(1);
+  assert.deepEqual(blocks.filter((b) => !/retrieved: 2026-12-14/.test(b))
+    .map((b) => b.slice(0, 5)), [], 'a source has no date of reading');
 });
 
 test("2 what was and was not run is stated", () => {
@@ -82,8 +88,7 @@ test("4 the script runs and its test passes", () => {
   const tt = read(join(d, "check-trend-signal.test.mjs"));
   assert.ok((tt.match(/^test\(/gm) || []).length >= 2);
   assert.ok(/edge/.test(tt));
-  execFileSync("node", ["--test", join(d, "check-trend-signal.test.mjs")],
-    { stdio: "pipe" });
+  runScriptTests(join(d, "check-trend-signal.test.mjs"));
 });
 
 test("5 at least 30 questions: a third expert, 6 selection", () => {

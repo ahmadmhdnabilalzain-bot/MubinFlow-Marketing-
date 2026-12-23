@@ -1,137 +1,151 @@
 VERDICT: changes-asked
 
-The five approved concepts (council-1 to council-5) are whole pages, header
-to footer. Each has its own statement, headline and supplied screen. All
-product names and statuses match the suite record. Live is on MubinFlow for
-Insurance Brokers only, Not live yet is on MubinFlow Marketing, and the six
-named products carry Coming soon with no action. The footer lines are word
-for word, no prices appear, no Marketing screenshot is used, and every
-picture is a made picture. Each concept keeps its council idea.
+The picked idea is right and stays as it is. The page around it is
+unfinished: it runs from first screen to footer with nothing between them.
+There are eleven points, all on concept `card-s-3`.
 
-The faults below are all ones the maker can correct. None needs the council
-re-sat. Each names its concept, field and rule.
+## What holds
 
-## Across all five approved concepts
+- `headline`, `message`, `leadBelief` and `centralIdea` are the owner's
+  card. I ask for no change to them.
+- Product names, Live status, both actions and their targets match the suite
+  record and Amendments 4, 5, 11 and 12.
+- There are no prices, result promises, compliance claims or rival names. The
+  footer lines are as signed.
+- The text colour pairs are legible and stay within the kept palette.
 
-1. **heroTreatment and pagePicture.prompt** (S2, business read 7). In every
-   first screen, the yellow Start Marketing sits beside a screen tagged
-   "Live · MubinFlow for Insurance Brokers". In council-5 the dock defaults
-   to MubinFlow Marketing under that screen. A visitor can read Marketing
-   as the live product shown.
-   - Fix: wherever Start Marketing appears before its own row, add a short
-     line in both scripts beside it, such as "Not live yet · opens a
-     request to our team".
-   - The Arabic editor approves the Arabic.
-   - The header button may stay bare.
-2. **lookAndFeel and pagePicture.prompt** (WCAG 1.4.3, 1.4.11, 2.4.7). The
-   outlined "Book a demo, MubinFlow for Insurance Brokers" names no text or
-   border colour on its ground. Name both, with the border at least 3:1.
-   - Dark concepts: #F4F6F8 on the ground, and so on.
-   - Council-2: #232B36 on #F4F6F8.
-   - Council-1, 3, 4 and 5 also name no focus ring. Name one, at 3:1 or
-     more on each ground they use. Council-2 already names one.
+## Changes asked
 
-## council-1 (S5, Arabic first)
+1. **`layout`: this is a first screen, not a whole page.**
+   - Three of its six lines repeat parts of the first screen. The footer comes
+     next.
+   - `corrections` shows the Products line was taken out, yet
+     `pagePicture.prompt` still draws a Products row. `distinct.structure`
+     promises a product tour that no section delivers.
+   - Write the page in order, giving each section one job:
+     - First screen.
+     - What MubinFlow is: a complete system for each sector, where most
+       business software sells separate modules (Amendment 12).
+     - MubinFlow - Insurance Brokers tour, using its four listed screens.
+     - MubinFlow - Marketing tour, using its two listed screens.
+     - Products row, with each product's name, Live mark and own action.
+     - Closing section with both named actions.
+     - Footer.
+   - Take product facts only from the filed materials.
+   - Rule: 4lj, whole landing page; Amendment 12.
 
-3. **pagePicture.prompt** (S5). The Arabic page still sets some marks and
-   actions in English only: the pinned "Live · ..." mark, "Book a demo,
-   MubinFlow for Insurance Brokers" (twice) and "Not live yet". This breaks
-   suite.how's "status in both scripts".
-   - Fix: set them in Arabic, with the Latin names as recorded. The Arabic
-     editor approves.
-4. **message** (S4, S7; business read, "client's team updates text after
-   launch").
-   - The line "Every MubinFlow page we write is first composed in Modern
-     Standard Arabic" is a process claim. No one can keep it true once the
-     client's team edits text, and the two product descriptions come from
-     the client.
-   - Fix: restate it as what the visitor gets, for example that MubinFlow
-     speaks Modern Standard Arabic and English as equals. The idea is kept.
-5. **headline** (S5). The Arabic half, "بالعربية أولاً", carries only
-   "Arabic first". It drops "English its equal", which was the point of the
-   correction. Give the Arabic line the full sense, approved by the Arabic
-   editor.
-6. **layout** (S7). Item 4 says "Maker and DET licence line ... in both
-   scripts". The prompt says "as in the footer". Use the lines as given. An
-   Arabic version needs client approval, so state that or drop "in both
-   scripts".
-7. **productAndWork** (S2, honest picture). "A scroll scrub reads its rows
-   right to left" applies RTL to a supplied screen whose own direction is
-   not recorded. The scrub must follow the screenshot's own reading
-   direction.
+2. **`layout`, header: the routes are incomplete.**
+   - "Products" has no stated target, and nothing leads to the signed
+     MubinFlow - Insurance Brokers page.
+   - State where Products goes: the Products page of Amendment 6, or the
+     Products row on Home. Link the Insurance Brokers card to its own page.
+   - Marketing keeps its own page and header link.
+   - Rule: signed page list; Amendment 6.
 
-## council-2 (S2, Live means live)
+3. **`layout`, header: name the logo file for the dark ground.**
+   - The `logo` field holds the ink wordmark, which would vanish on #10151C.
+     That field is fixed, so leave it.
+   - Write `mubinflow-wordmark-paper.svg` into the header line.
+   - In `pagePicture.prompt`, leave clear space for the wordmark and place the
+     official file afterwards, so the picture model never redraws it.
+   - Rule: kept brand; official logo files.
 
-8. **type.scale** (names exactly as the suite record). "Latin labels 12px
-   caps" turns "MubinFlow for Insurance Brokers" in the tags into capitals.
-   Set labels that carry product names in sentence case. Raise them to 13px
-   to match the Arabic labels.
+4. **`heroTreatment`: the composition is unresolved.**
+   - Two screen groups of equal height compete with a ten-word headline
+     between them. At 80 px, that headline breaks into a tall, narrow stack.
+   - Give the column widths, the headline's line breaks at 1440 px, and the
+     reading order: headline, screens, actions.
+   - Name the front screen of each group and keep it readable, with the others
+     behind it.
+   - Both products stay in view at equal height, as picked.
+   - Rule: review bar, restraint and focal points; banned pattern 8.
 
-## council-3 (S4, the ledger)
+5. **`heroTreatment`, `layout`, `pagePicture.prompt`: the demo label is
+   missing.**
+   - `productAndWork` promises the tag "Example: demo with fictional data".
+     None of these three fields carries it.
+   - Set it beside the Insurance Brokers screens, outside the image, wherever
+     they appear.
+   - Rule: signed brief, screens show fictional demo data; honest picture.
 
-9. **heroTreatment and pagePicture.prompt** (S1). The first screen is
-   "Approved." plus the control line. Nothing there says what MubinFlow is,
-   who it is for, or that it works in Arabic and English. The message has
-   it, but the hero does not. Add the subline, as council-1 and council-2
-   now do.
-10. **productAndWork, layout and pagePicture.prompt** (S2, S4; no interface
-    drawn).
-    - The ledger is drawn as mono rows with Approved marks, directly under
-      the MubinFlow for Insurance Brokers screen. That reads as a feature
-      of the live app, and nothing on record shows the app has it. It also
-      reads as a mock product interface.
-    - Fix: set the ledger as typeset statements of the promise, in plain
-      words with no UI marks. Keep it on its own band, captioned as how
-      MubinFlow works with the owner. Do not place it adjoining a supplied
-      screen.
-    - The idea of "a page that signs itself line by line" is kept.
+6. **`sourcesRead` and `productAndWork`: record where the Marketing screens
+   came from.**
+   - Signed brief v9 says there are no Marketing screenshots. The concept
+     rests on two, citing the screen inventory and the owner's pick.
+   - Add their source and date to the inventory entry, and say whether they
+     hold example data. If they do, label them as in point 5.
+   - Rule: every asset claim agrees with the record.
 
-## council-4 (S6, restraint)
+7. **`motion`: it covers one product and names an unlisted screen.**
+   - "Company overview" is not in `screenIds`, which is fixed. Use
+     `broker-home`, `company-fleet`, `company-medical` and `client-claims`.
+   - MubinFlow - Marketing has no movement at all. Bring its content calendar
+     and concepts screens forward in their own turn.
+   - State the reduced-motion view, the phone behaviour and the mirrored
+     direction in Arabic. Keep native scroll, with words and actions usable
+     at once.
+   - Say what is learned from horizonx.so for scrolling and UI, as technique
+     only.
+   - Rule: 4xr, whole offer; Amendments 8 and 12; motion bans 103 and 107.
 
-11. **centralIdea** (agrees with layout). It still says "the last section
-    shows only the fleet screen and one button". The corrected layout and
-    prompt close on two actions with no screen. Align the centralIdea to
-    the closing as now drawn.
-12. **heroTreatment and pagePicture.prompt** (S1). "One line" under "Quiet
-    by design." is unnamed. Name it: MubinFlow business systems for UAE
-    companies, in Arabic and English.
-13. **heroTreatment** (S5). Council-4 is the only approved concept that
-    says nothing about its Arabic edition. State it: mirrored, light from
-    the right, the Arabic headline composed rather than translated, and the
-    Arabic editor approves.
+8. **`lookAndFeel` and `pagePicture.prompt`: yellow is doing two jobs.**
+   - #F7C948 colours both status words and the main button, so the accent no
+     longer points to the action.
+   - Make the Live mark a 4 px #F7C948 dot with words in #F4F6F8 on #10151C.
+     Keep the yellow fill for the button.
+   - Rule: UI bans, status badges; one accent for the point that matters.
 
-## council-5 (S3, the dock)
+9. **`lookAndFeel`: the setting is the software category's default.**
+   - Floating screens in a dark room over a glossy floor could belong to any
+     software maker. Only the screens make it ours.
+   - Keep the picked scene and add one ownable device that runs through every
+     section. One candidate is the shared wordmark with the name after the
+     dash changing between products.
+   - Give #232B36, #434C59 and #5B6471 their roles as surfaces and hairlines.
+     State the spacing between sections.
+   - Rule: review bar, brand distinctiveness; taste defaults.
 
-14. **heroTreatment, layout and pagePicture.prompt** (five differ in first
-    screen; conceptComments, council-3 point).
-    - The comment marked done says "council-5 a tall crop above the dock".
-      The concept still sets the headline left and the screen right, which
-      is the same first screen as council-2 (and council-1's English
-      mirror).
-    - Fix: make the change the comment records.
-15. **heroTreatment and pagePicture.prompt** (S1). "Start where you stand"
-    and "a short line" do not say what MubinFlow is. Name the subline as in
-    item 12.
-16. **centralIdea and motion** (WCAG 3.2.2; the buyer is in control).
-    "Each section changes the preselected product" lets scroll overwrite a
-    choice the visitor made in the selector.
-    - Fix: state that scroll sets the selector only until the visitor
-      chooses, and their choice then holds.
-    - Label changes are not announced on every scroll.
+10. **`type` and `layout`: Arabic and phone are not designed.**
+    - Arabic has a display line height but no display size or weight. There is
+      no phone display size and no section heading size in either script.
+    - Add them, keeping Arabic tracking at 0 and line height at 1.3.
+    - In `layout`, describe the right-to-left first screen: which side each
+      product takes, and the Arabic lead, action labels and Live marks in
+      Modern Standard Arabic.
+    - Give the phone order too, since both groups cannot sit side by side
+      there.
+    - Rule: brief, English and Arabic of equal standing, full right-to-left.
 
-## Record
+11. **`pagePicture.prompt`: it contradicts itself and leaves gaps.**
+    - It asks for a headline, buttons, tags and footer text, then ends with
+      "no lettering inside the render". Limit that ban to the screen surfaces.
+    - "A lead of two lines" gives no words, so the model will invent some.
+      Supply the `message` word for word, and the exact card text.
+    - The floor would reflect empty panels, then real screens are placed above
+      them. Build each reflection from the placed file, or ask only for soft
+      light on the floor.
+    - Ask for front-facing surfaces, so the files sit unaltered and
+      undistorted.
+    - Add every section from point 1, so the target "full landing page" is
+      true.
+    - Rule: 4lj; screens exactly as supplied; no invented text.
 
-17. **sourcesRead** (cite the signed version). It cites "client-brief v4".
-    The business read cites "client-brief v2". Name the version actually
-    signed and confirmed on 2026-12-18 in both places.
+## Staying inside the gates
 
-After these changes, I re-check only these seventeen points.
+- Leave the four idea fields, `statement`, `screenIds`, `status`, `logo`, `id`
+  and `palette` untouched.
+- List every other field that differs from the card in `corrections`, with
+  `field`, `was`, `now` and `rule`. The present `layout` entry must describe
+  the full new layout.
+- Keep each action naming its product. Give each product feature to that
+  product by name.
+- Show only the two live products, with no roadmap and no count of others.
 
 ---
 
 Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
-Model: claude-opus-5-5
-Tokens: 60148 in, 13768 out, 0 thinking
-Cost: USD 0.7565
+Model: claude-opus-5-6
+Tokens: 200831 in, 7252 out, 0 thinking
+Cost: USD 0.6304

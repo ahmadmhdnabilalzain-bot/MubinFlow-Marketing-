@@ -1,0 +1,51 @@
+Dry run of the effects craft, slice cgi-vfx
+date: 2026-12-21
+flow: filmRefusal -> planShots -> looksOf (craft lines) -> shots, on fake doors (tools/lib/genfilm-fakes.mjs)
+pack rule ids found: 135
+
+== cafe in Dubai: cardamom latte reel (12 s)
+refusal: none
+shot 1 (5 s): asked: A thin stream of coffee pours into a glass cup on a marble counter, small ripples spread, warm light from the left, the cup keeps its pattern
+  added by the look step: move, lens
+  prompt sent to the (fake) door: A thin stream of coffee pours into a glass cup on a marble counter, small ripples spread, warm light from the left, the cup keeps its pattern. Camera: slow push-in, about 1 metre over 5 seconds, until the subject fills the frame. Lens: 35 mm lens, natural depth. Vertical film, no text on screen.
+  craft lines named: M2 M6 M9 S1 S2 S5 S6
+  every line is in the pack: yes
+shot 2 (4 s): asked: The same cup on the marble counter, still, with thin steam rising, a slow push-in
+  added by the look step: lens, light
+  prompt sent to the (fake) door: The same cup on the marble counter, still, with thin steam rising, a slow push-in. Lens: 85 mm lens, shallow depth. Light: soft window light. Vertical film, no text on screen.
+  craft lines named: C1 M3 M6 S12 S13 S14
+  every line is in the pack: yes
+shot 3 (3 s): asked: Plain marble counter with clean empty space for the title, soft window light
+  added by the look step: move, lens
+  prompt sent to the (fake) door: Plain marble counter with clean empty space for the title, soft window light. Camera: slow push-in, about 1 metre over 3 seconds, until the subject fills the frame. Lens: 35 mm lens, natural depth. Vertical film, no text on screen.
+  craft lines named: (none: no effect asked)
+calls on fake doors: animatic, shot, lastFrame, shot, lastFrame, shot, lastFrame, join, probe
+model calls: 0; spend: 0 (fake doors)
+
+== real estate in Dubai: tower launch film (18 s)
+refusal: none
+shot 1 (4 s): asked: The photograph of the empty plot at golden hour, with the site hoarding removed, a slow push-in
+  added by the look step: lens
+  prompt sent to the (fake) door: The photograph of the empty plot at golden hour, with the site hoarding removed, a slow push-in. Lens: 35 mm lens, natural depth. Vertical film, no text on screen.
+  craft lines named: C20 C21 C23 C24 C26 M14
+  every line is in the pack: yes
+shot 2 (6 s): asked: The plot picture extended upward with warm sky and a soft skyline in haze, a slow slide to the right
+  added by the look step: move, lens, light
+  prompt sent to the (fake) door: The plot picture extended upward with warm sky and a soft skyline in haze, a slow slide to the right. Camera: slow push-in, about 1 metre over 6 seconds, until the subject fills the frame. Lens: 24 mm lens, deep focus. Light: soft window light. Vertical film, no text on screen.
+  craft lines named: C20 C21 C23 C24 C26 M14 S14
+  every line is in the pack: yes
+shot 3 (5 s): asked: The developer's render of the tower in low warm sun, a slow push-in, space left for the impression label
+  added by the look step: lens
+  prompt sent to the (fake) door: The developer's render of the tower in low warm sun, a slow push-in, space left for the impression label. Lens: 35 mm lens, natural depth. Vertical film, no text on screen.
+  craft lines named: C26 M14
+  every line is in the pack: yes
+calls on fake doors: animatic, shot, lastFrame, shot, lastFrame, shot, lastFrame, join, probe
+model calls: 0; spend: 0 (fake doors)
+
+== refused: two effects in one shot
+refusal: shot 1: M6: a shot carries one effect, and the scene holds pour and steam and particles: keep the strongest, move the other to its own shot or plate
+refused before any call: yes
+
+== refused: a promised result
+refusal: shot 1: M13: an effect adds atmosphere and never shows or promises a result: take out the proof, the cure or the before and after
+refused before any call: yes

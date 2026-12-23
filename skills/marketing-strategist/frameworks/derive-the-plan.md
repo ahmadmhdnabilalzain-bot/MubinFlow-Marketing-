@@ -44,7 +44,7 @@ memory. Each piece is made once and published on every active platform in
 its size (ledger 4df); a paid resize is its own costing line.
 
 ## The mix
-A monthly package of N pieces, split by goal [judgment]:
+A package of N pieces for a period, split by goal [judgment]:
 - Known-ness (new brand): 50% pictures, 20% carousels, 20% reels, 10%
   stories.
 - Orders or walk-ins: 40% pictures of the product, 20% offers, 20%
@@ -57,7 +57,7 @@ Each piece takes one source (intake rule): the client's own, AI-made
 from their material, or a shoot. Pick per piece: a hero piece with the
 real venue or product needs the client's own (if it passes) or a
 shoot; a menu list or an offer card can be AI-made. A shoot goes
-first in the calendar. A reshoot is never in the free revision.
+first in the calendar. A reshoot is never in a counted round.
 
 ## Calendar
 A shoot is booked before the first piece that needs it, so order the

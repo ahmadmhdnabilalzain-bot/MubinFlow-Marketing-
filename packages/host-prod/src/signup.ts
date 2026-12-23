@@ -7,48 +7,77 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadTexts, maySpendOn, mayStudy, scriptedPay, scriptedProof,
-  showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
-  type Supplier,
+  applyPayEvent, buildPdf, createFlow, ensureInvoice, finishPaid,
+  fromFils, handleCallback,
+  invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
+  scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
+  storeTiers, studyProgress, supplierOf, uaeDay,
+  type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
+import { livePayOnly } from "@payroll/marketing-pay-stripe";
+// one switch for the host and the web server
+import { paymentsOn } from "../../../apps/web/src/server/flags";
 import type { ProdHost } from "./build";
+import { adsFormGate } from "./ads-checkout";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
 
-/** The issuer of invoices: placeholders until the operator supplies. */
-export const PLACEHOLDER_SUPPLIER: Supplier = { issuer: "operator-own",
-  tradeName: "Operator trade name (placeholder)",
-  address: "Operator address (placeholder)",
-  contact: "contact@operator.example (placeholder)",
-  taxNumber: "000000000000000", placeholder: true };
-
 export type SignupOptions = { supplier?: Supplier; textsDir?: string;
-  now?: () => Date; payHook?: string };
+  now?: () => Date; payHook?: string; pricesFile?: string;
+  paymentsOn?: () => boolean };
 
 /** The sign-up world over a host. */
 export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
-  const supplier = o.supplier ?? PLACEHOLDER_SUPPLIER;
+  const supplier = o.supplier ?? supplierOf(process.env);
   const now = o.now ?? (() => new Date(h.time.ms()));
   const proof = scriptedProof(h.time.ms);
   const scripted = scriptedPay(o.payHook ?? "scripted-secret");
-  const chosen = await h.vendors.pay(scripted.port);
+  const chosen = livePayOnly(await h.vendors.pay(scripted.port),
+    process.env);
   const book = storeBook(h.ports.store, h.capabilities.billing);
   const studyFee = storeStudyFee(h.ports.store, supplier.issuer);
   const texts = loadTexts(o.textsDir ?? path.join(ROOT, "packages",
     "signup", "texts"));
+  const prices = loadPriceTable(o.pricesFile ?? process.env[
+    "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "packages", "signup",
+    "texts", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
-    supplier, texts, now, vatBp: AGENCY_VAT_BP, studyFee,
+    supplier, texts, now, studyFee, prices,
+    briefConfirmed: storeBriefConfirmed(h.ports.store),
+    planned: async (c) => {
+      const l = await h.ports.store.list(c, "period-budget");
+      return l.ok ? l.records.map((r) => r.record).sort((a, b) =>
+        b.enteredAt.localeCompare(a.enteredAt))[0]?.period : undefined;
+    },
+    ...adsFormGate(h),
+    paymentsOn: o.paymentsOn ?? (() => paymentsOn()),
+    onPaid: (order) => onPaid(order),
     tiers: storeTiers(h.ports.store, now) });
-  const callback = (body: string, sig: string) => handleCallback({
-    book, pay: chosen.port, supplier, now }, body, sig);
+  // LEDGER 4rp: the verified payment puts a unit that starts the order
+  // at once, so the concept run waits for no tick and no person
+  const onPaid = async (order: { client: string; id: string; service?:
+    string | undefined }) => {
+    if (order.service === undefined) return;
+    await h.queue.enqueue({ client: order.client,
+      kind: "website-order-start", key: `order:${order.id}`,
+      payload: { order: order.id } });
+  };
+  const paidWorld = { book, pay: chosen.port, supplier, now, onPaid };
+  const callback = (body: string, sig: string) =>
+    handleCallback(paidWorld, body, sig);
   h.useCallback(callback);
   return { flow, book, proof, texts, now, showAed, fromFils,
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call, studyFee, callback,
+    /** For the runner's pass: the provider's paid pages, one of them
+     * taken as its call-back would be, and a hand-over not yet done. */
+    paidSince: chosen.port.paidSince,
+    applyPaid: (e: PayEvent) => applyPayEvent(paidWorld, e),
+    finishPaid: (client: string, id: string) =>
+      finishPaid(paidWorld, client, id),
     spend: (client: string) => maySpendOn(book, h.ports.store, client,
-      now().toISOString().slice(0, 10)),
+      uaeDay(now())),
     study: async (client: string) =>
       mayStudy(book, client, await studyFee()),
     progress: (client: string) => studyProgress(h.ports.store, client),

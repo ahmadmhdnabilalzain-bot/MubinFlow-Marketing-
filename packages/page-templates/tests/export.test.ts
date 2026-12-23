@@ -12,15 +12,16 @@ import { MARKETING_TEMPLATES, MARKETING_VITE_VERSIONS,
 
 const text = (html: string): string => html.replace(/<style[\s\S]*?<\/style>/g,
   "").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")
-  .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
+  .replace(/&#(39|x27);/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 
 const dir = fs.mkdtempSync(path.join(__dirname, "tmp-"));
 afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
 
 async function load(id: string, lang: "en" | "ar") {
-  const files = marketingTemplateExport(id, { settings: { lang } },
-    "react");
+  const files = marketingTemplateExport(id,
+    { preview: true, settings: { lang } }, "react");
+  const send = files.find((f) => f.path === "send.js")!.text;
   const tsx = files.find((f) => f.path === "Template.tsx")!.text;
   const behave = files.find((f) => f.path === "behave.ts")!.text;
   const sub = path.join(dir, `${id}-${lang}`);
@@ -29,8 +30,10 @@ async function load(id: string, lang: "en" | "ar") {
     format: "esm" })).code.replace('import "./template.css";', "");
   fs.writeFileSync(path.join(sub, "Template.mjs"),
     js.replace('"./behave"', '"./behave.mjs"'));
+  fs.writeFileSync(path.join(sub, "send.mjs"), send);
   fs.writeFileSync(path.join(sub, "behave.mjs"),
-    (await transform(behave, { loader: "ts", format: "esm" })).code);
+    (await transform(behave, { loader: "ts", format: "esm" })).code
+      .replace('"./send"', '"./send.mjs"'));
   return (await import(path.join(sub, "Template.mjs"))).default;
 }
 
@@ -41,7 +44,7 @@ describe("react export", () => {
         const Template = await load(t.id, lang);
         const jsx = text(renderToStaticMarkup(createElement(Template)));
         const html = text(marketingTemplateRender(t.id,
-          { settings: { lang } }).body);
+          { preview: true, settings: { lang } }).body);
         expect(jsx).toBe(html);
       }
     });
@@ -66,7 +69,8 @@ describe("jsx conversion", () => {
 });
 
 describe("vite export", () => {
-  const files = marketingTemplateExport("store-front", {}, "vite");
+  const files = marketingTemplateExport("store-front",
+    { preview: true }, "vite");
   const by = (p: string) => files.find((f) => f.path === p)!;
   it("is a whole project", () => {
     for (const p of ["package.json", "tsconfig.json", "index.html",
@@ -93,7 +97,8 @@ describe("vite export", () => {
     expect(by("src/main.tsx").text).toContain("./Template");
   });
   it("the html export holds the picture inline, no network", () => {
-    const h = marketingTemplateExport("store-front")[0]!.text;
+    const h = marketingTemplateExport("store-front",
+      { preview: true })[0]!.text;
     expect(h).toContain("--art:url(data:image/jpeg;base64,");
     expect(h).not.toMatch(/https?:\/\//);
   });

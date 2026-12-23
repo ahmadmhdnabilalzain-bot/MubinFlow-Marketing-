@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { marketingPeriodOrderId, MarketingOrderId } from "@payroll/contract";
-import { signedUp, world } from "./kit";
+import { payByEvent, signedUp, world } from "./kit";
 
 // LEDGER 4lt, 4nr: every sale has an order id; a plan is one order for
 // the period the client chose; the payment page and invoice carry it.
@@ -26,9 +26,9 @@ describe("an order id on every sale", () => {
   it("puts the order id on the invoice of a paid order", async () => {
     const w = world();
     const { client, order } = await signedUp(w);
-    const r = await w.flow.markPaid(client, order.id, "operator-1");
-    if (!r.ok) throw new Error(r.message);
-    const inv = await w.book.invoice(client, r.invoice);
+    await payByEvent(w, client, order.id);
+    const paid = await w.book.order(client, order.id);
+    const inv = await w.book.invoice(client, paid!.invoice!);
     expect(inv?.order).toBe(order.id);
   });
 });

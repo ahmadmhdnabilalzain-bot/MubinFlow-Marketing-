@@ -1,0 +1,21 @@
+{
+  "en": {
+    "ask": "Question about your order: {q}",
+    "why": "Why we ask: {q}",
+    "blocking": "\nSome of our work waits for your answer.",
+    "reminder": "Gentle reminder, still waiting for you.\n",
+    "tapChoice": "Tap one answer, or reply in your own words.",
+    "tapFree": "Reply in your own words."
+  },
+  "ar": {
+    "ask": "لدينا سؤال عن طلبكم: {q}",
+    "why": "سبب السؤال: {q}",
+    "blocking": "\nيتوقف جزء من عملنا على إجابتكم.",
+    "reminder": "تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم.\n",
+    "tapChoice": [
+      "اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم ",
+      "بكلماتكم."
+    ],
+    "tapFree": "اكتبوا ردكم بكلماتكم."
+  }
+}

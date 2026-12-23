@@ -5,7 +5,7 @@ import {
   MARKETING_REPORT_CALLERS, type MarketingSpendWatchInput,
 } from "@payroll/contract";
 import { spendWatchStored } from "@payroll/engine/marketing";
-import { marketingOk } from "../ports";
+import { marketingGulfDate, marketingOk } from "../ports";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -35,7 +35,7 @@ export async function marketingToolSpendWatch(env: MarketingToolEnv,
       + "neither, so no spend was judged");
   }
   const done = await spendWatchStored(run.client, i.plans, i.rows,
-    now.instant.slice(0, 10), now.instant, env.opts.spend);
+    marketingGulfDate(now.instant), now.instant, env.opts.spend);
   if (!done.ok) return marketingToolNo("not-usable", done.message);
   const alarms = done.alarms;
   return marketingOk({ output: { raised: alarms.length, alarms,

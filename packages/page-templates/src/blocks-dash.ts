@@ -9,9 +9,10 @@ const GLYPH: Record<string, string> = { chart: "clock", box: "box" };
 const shell = (c: MarketingBlockCtx, body: string): string =>
   `<div class="mt-dash"><aside class="mt-side"><b style="margin-bottom:`
   + `10px">${esc(c.t.brand)}</b>${c.t.nav.concat(c.t.footer[0]?.head
-    ?? "").map((n, i) => `<a href="#"${i === 0 ? " aria-current=page"
-    : ""}>${icon(GLYPH[SIDE[i] ?? ""] ?? SIDE[i] ?? "star")}`
-    + `${esc(n)}</a>`).join("")}</aside><main class="mt-main">`
+    ?? "").map((n, i) => `<span class="mt-link"${i === 0
+    ? " aria-current=page" : ""}>${icon(GLYPH[SIDE[i] ?? ""]
+      ?? SIDE[i] ?? "star")}`
+    + `${esc(n)}</span>`).join("")}</aside><main class="mt-main">`
   + `<div style="display:flex;justify-content:space-between;`
   + `align-items:center;flex-wrap:wrap;gap:12px"><h2>${esc(c.t.city)}`
   + `</h2><div class="mt-tabs" role="group">${c.t.nav.slice(0, 3)

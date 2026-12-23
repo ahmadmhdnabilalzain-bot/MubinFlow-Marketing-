@@ -73,7 +73,7 @@ What the Managing Director leads on, with the playbook for the craft:
    gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`) ([Arabic and UAE
    leadership](arabic-and-uae-leadership.md)).
-6. **Fee shape.** Retainer with a production budget; avoid volume-based
+6. **Fee shape.** Package with a production budget; avoid volume-based
    fees; margin 55% or more is realistic because senior time is
    heavy; price it that way. [judgment]
 

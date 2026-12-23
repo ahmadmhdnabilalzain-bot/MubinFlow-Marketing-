@@ -6,7 +6,9 @@
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { reserveBudget, settleBudget, DEFAULT_DAILY_MICROS } from
   "./budget";
-import { complete, fail, heartbeat, hold, putBack } from "./lease";
+import {
+  alertOnce, complete, fail, heartbeat, hold, putBack, taken,
+} from "./lease";
 import { refund, reserve, slowDown, type Reserved, type Want } from
   "./limits";
 import { gulfDay, QUEUE_DEFAULTS, type Clock, type QueueSettings, type
@@ -33,6 +35,10 @@ export type RunContext = {
 export interface Handler {
   plan(u: Unit): Plan;
   run(u: Unit, ctx: RunContext): Promise<Outcome>;
+  /** Told when the queue ends a unit as failed, whether its run said
+   * so or its worker went silent too often: the one place that can
+   * still write the unit's result for whoever waits on it. */
+  gaveUp?(u: Unit, cause: string): Promise<void>;
 }
 
 /** The payment gate's answer for a unit that would spend. */
@@ -42,6 +48,8 @@ export type ExecDeps = {
   /** Asked before any unit that spends; unpaid holds it with the
    * reason. Unset: every unit runs (tests of other things). */
   maySpend?: (u: Unit) => Promise<SpendAnswer>;
+  /** Told when a unit fails for good, with the cause, to alert. */
+  onStopped?: (u: Unit, cause: string) => Promise<void>;
   db: SqlRunner; now: Clock; handlers: Record<string, Handler>;
   settings?: QueueSettings; budgetFallback?: number;
   /** Starts a heartbeat for a unit; returns the way to stop it. */
@@ -81,7 +89,10 @@ export async function execute(d: ExecDeps, u: Unit): Promise<Executed> {
   const s = d.settings ?? QUEUE_DEFAULTS;
   const h = d.handlers[u.kind];
   if (!h) {
-    await fail(d.db, d.now, u, `no handler for ${u.kind}`, false, s);
+    const cause = `no handler for ${u.kind}`;
+    if (await fail(d.db, d.now, u, cause, false, s)) {
+      await stopped(d, u, cause);
+    }
     return "failed";
   }
   const plan = h.plan(u), day = gulfDay(d.now());
@@ -94,17 +105,16 @@ export async function execute(d: ExecDeps, u: Unit): Promise<Executed> {
     }
   }
   const fb = d.budgetFallback ?? DEFAULT_DAILY_MICROS;
-  if (plan.costCeilingMicros > 0 && !await reserveBudget(d.db, u.client,
-    day, plan.costCeilingMicros, fb)) {
-    await hold(d.db, u, "budget: the client's day is spent; waits for "
-      + "the operator");
-    return "held";
+  if (plan.costCeilingMicros > 0) {
+    await reserveBudget(d.db, u.client, day, plan.costCeilingMicros, fb);
   }
   const free = () => plan.costCeilingMicros > 0 ? settleBudget(d.db,
     u.client, day, plan.costCeilingMicros, 0) : Promise.resolve();
   const t = await takeAll(d, plan.needs);
   if (t.refused) {
-    await giveBack(d, t.got, t.got.map(() => ({})));
+    // nothing was used: what was taken before the refusal goes back whole
+    await giveBack(d, t.got, t.got.map((g) => Object.fromEntries(
+      Object.keys(g.n.want).map((dim) => [dim, 0]))));
     await free();
     if (t.refused.impossible) {
       await hold(d.db, u, `limit: ${t.refused.why}`);
@@ -113,12 +123,12 @@ export async function execute(d: ExecDeps, u: Unit): Promise<Executed> {
     await putBack(d.db, u, t.refused.atMs, `limit: ${t.refused.why}`);
     return "put-back";
   }
-  return finish(d, u, h, plan, t.got, s);
+  return finish(d, u, h, plan, t.got, s, day);
 }
 
 async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
-  got: { n: Need; r: { sec: number } }[], s: QueueSettings):
-Promise<Executed> {
+  got: { n: Need; r: { sec: number } }[], s: QueueSettings,
+  day: string): Promise<Executed> {
   const stop = d.beat?.(u);
   const ctx: RunContext = { more: (n) => reserve(d.db, d.now, n.vendor,
     n.keyId, n.want) };
@@ -131,9 +141,9 @@ Promise<Executed> {
   const used = out.ok ? out.used : undefined;
   await giveBack(d, got, used);
   if (plan.costCeilingMicros > 0) {
-    await settleBudget(d.db, u.client, gulfDay(d.now()),
-      plan.costCeilingMicros, Math.min(out.costMicros ?? 0,
-        plan.costCeilingMicros));
+    // the day it was reserved on; the real cost, over the figure too (4ys)
+    await settleBudget(d.db, u.client, day, plan.costCeilingMicros,
+      out.costMicros ?? 0);
   }
   if (!out.ok && out.slowDown) {
     const w = out.slowDown;
@@ -145,8 +155,23 @@ Promise<Executed> {
   const ok = await fail(d.db, d.now, u, out.cause, out.retryable ?? false,
     s);
   if (!ok) return "lost";
-  return out.retryable && u.attempts <= s.retryMs.length ? "retry"
-    : "failed";
+  if (out.retryable && u.attempts <= s.retryMs.length) return "retry";
+  await stopped(d, u, out.cause);
+  return "failed";
+}
+
+/** A unit ended as failed: its handler writes what it must, and the
+ * alert is filed, once. Neither undoes the unit's end when it fails; an end
+ * the handler could not take, or that no handler here is for, stays untold
+ * and a later claim tells it. */
+export async function stopped(d: ExecDeps, u: Unit, cause: string) {
+  const h = d.handlers[u.kind];
+  const took = h !== undefined && await Promise.resolve(h.gaveUp?.(u, cause))
+    .then(() => true, () => false);
+  if (took) await taken(d.db, u.id).catch(() => undefined);
+  if (await alertOnce(d.db, u.id).catch(() => true)) {
+    await d.onStopped?.(u, cause).catch(() => undefined);
+  }
 }
 
 /** A heartbeat on the real clock, a third of a lease apart. */

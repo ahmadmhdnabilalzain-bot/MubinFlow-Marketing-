@@ -1,25 +1,14 @@
-import { useId, useState, type FormEvent } from "react";
+import { useId } from "react";
 import { MarketingIcon } from "../icons";
-import { useMarketing } from "../context";
 import { MarketingField, MarketingSection } from "../primitives";
+import { MarketingSendStatus, useMarketingFormSend, type MarketingSend }
+  from "../send";
 
-type Submit = (data: Record<string, string>) => void;
 type FormBase = { title: string; lede?: string; submitLabel: string;
-  action?: string; onSubmit?: Submit };
+  action?: string; onSubmit?: MarketingSend<Record<string, string>> };
 
-/** Handles submit: with a handler it stays on the page and says thanks;
- *  without one the browser posts to `action`. */
-function useSubmit(on?: Submit) {
-  const [sent, setSent] = useState(false);
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    if (!on) return;
-    e.preventDefault();
-    on(Object.fromEntries([...new FormData(e.currentTarget)]
-      .map(([k, v]) => [k, String(v)])));
-    setSent(true);
-  };
-  return { sent, submit };
-}
+const fields = (d: FormData) => Object.fromEntries([...d]
+  .map(([k, v]) => [k, String(v)]));
 
 const head = (p: FormBase) => ({ title: p.title,
   ...(p.lede ? { lede: p.lede } : {}) });
@@ -30,8 +19,8 @@ export type MarketingContactLabels = { name: string; email: string;
 /** Name, email, phone, message: the four fields most enquiries need. */
 export function MarketingContactForm(p: FormBase & {
   labels: MarketingContactLabels }) {
-  const { t } = useMarketing();
-  const { sent, submit } = useSubmit(p.onSubmit);
+  const { state, submit } = useMarketingFormSend(p.onSubmit, p.action,
+    fields);
   return (
     <MarketingSection {...head(p)}>
       <form className="mf-card mf-form" action={p.action ?? "#"}
@@ -44,9 +33,10 @@ export function MarketingContactForm(p: FormBase & {
           autoComplete="tel" icon="phone" />
         <MarketingField label={p.labels.message} name="message" textarea
           required />
-        <button className="mf-btn mf-btn-primary" type="submit">
+        <button className="mf-btn mf-btn-primary" type="submit"
+          aria-busy={state === "busy"}>
           {p.submitLabel}</button>
-        <p role="status" className="mf-hint">{sent ? t.sent : ""}</p>
+        <MarketingSendStatus state={state} />
       </form>
     </MarketingSection>
   );
@@ -55,19 +45,20 @@ export function MarketingContactForm(p: FormBase & {
 /** One email field and a button, with a promise beneath. */
 export function MarketingNewsletterForm(p: FormBase & {
   fieldLabel: string; promise: string }) {
-  const { t } = useMarketing();
-  const { sent, submit } = useSubmit(p.onSubmit);
+  const { state, submit } = useMarketingFormSend(p.onSubmit, p.action,
+    fields);
   return (
     <MarketingSection {...head(p)} className="mf-news">
       <form className="mf-inline-form" action={p.action ?? "#"}
         method="post" onSubmit={submit}>
         <MarketingField label={p.fieldLabel} name="email" type="email"
           required autoComplete="email" icon="mail" />
-        <button className="mf-btn mf-btn-primary" type="submit">
+        <button className="mf-btn mf-btn-primary" type="submit"
+          aria-busy={state === "busy"}>
           {p.submitLabel}</button>
       </form>
       <p className="mf-hint">{p.promise}</p>
-      <p role="status" className="mf-hint">{sent ? t.sent : ""}</p>
+      <MarketingSendStatus state={state} />
     </MarketingSection>
   );
 }
@@ -78,8 +69,8 @@ export type MarketingQuoteLabels = { service: string; budget: string;
 /** Pick a service, a budget band, add details, leave an email. */
 export function MarketingQuoteForm(p: FormBase & {
   labels: MarketingQuoteLabels; services: string[]; budgets: string[] }) {
-  const { t } = useMarketing();
-  const { sent, submit } = useSubmit(p.onSubmit);
+  const { state, submit } = useMarketingFormSend(p.onSubmit, p.action,
+    fields);
   return (
     <MarketingSection {...head(p)}>
       <form className="mf-card mf-form" action={p.action ?? "#"}
@@ -97,9 +88,10 @@ export function MarketingQuoteForm(p: FormBase & {
         <MarketingField label={p.labels.details} name="details" textarea />
         <MarketingField label={p.labels.email} name="email" type="email"
           required autoComplete="email" icon="mail" />
-        <button className="mf-btn mf-btn-primary" type="submit">
+        <button className="mf-btn mf-btn-primary" type="submit"
+          aria-busy={state === "busy"}>
           {p.submitLabel}</button>
-        <p role="status" className="mf-hint">{sent ? t.sent : ""}</p>
+        <MarketingSendStatus state={state} />
       </form>
     </MarketingSection>
   );

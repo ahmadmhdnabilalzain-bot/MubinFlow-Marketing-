@@ -15,6 +15,41 @@
  ],
  "sites": [
   {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "cardPickCommand",
+   "keeps": "keepCardShown",
+   "shows": "the concept cards and the owner's pick"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "keepCardShown",
+   "keeps": "keepShown",
+   "shows": "the concept cards and the pick, for both seams"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "takeCardPick",
+   "keeps": "keepCardShown",
+   "shows": "the concept cards and the client's app pick"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-set.mjs",
+   "export": "withCardPick",
+   "keeps": "keepShown",
+   "shows": "the picked card among the pictures"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "owner-pick.mjs",
+   "export": "ownerPickCommand",
+   "keeps": "keepShown",
+   "shows": "the approved concepts and the ones named"
+  },
+  {
    "dir": "packages/marketing/src/marketing/services",
    "file": "toolhost-docs-submit.ts",
    "export": "marketingToolSubmit",
@@ -62,9 +97,157 @@
    "export": "motion",
    "keeps": "keepShown",
    "shows": "static, 3d or animated, and the choice"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "pick-lock.mjs",
+   "export": "takeLockedPick",
+   "keeps": "keepShown",
+   "shows": "the client's pick, put on the order at once (4yc)"
   }
  ],
  "exempt": [
+  {
+   "dir": "tools/lib",
+   "file": "logo-standin-routes.mjs",
+   "export": "PICKED_MARK",
+   "why": "the mark a stand-in answer names in tests; shows nothing"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "social-view.ts",
+   "export": "chooseDirection",
+   "why": [
+    "files the client's tap; the order job keeps the three ideas and",
+    "the pick in shown-options (social-direction.ts)"
+   ]
+  },
+  {
+   "dir": "tools/lib",
+   "file": "visual-flow-args.mjs",
+   "export": "optionsOf",
+   "why": "parses the flags of a command; shows and drops no option"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-order-picture.mjs",
+   "export": "dropsSlides",
+   "why": "refuses a change that loses slides; writes nothing, drops no option"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "cardPickProblems",
+   "why": "checks a pick; writes nothing and drops no card"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "cardPickRecord",
+   "why": "builds the pick's record; keepCardShown keeps the set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-preview-command.mjs",
+   "export": "shownCards",
+   "why": "reads the kept cards to draw them; takes no pick"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-expand.mjs",
+   "export": "pickedCard",
+   "why": "reads the one picked card; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-set.mjs",
+   "export": "cardPickOf",
+   "why": "reads the recorded pick; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-set.mjs",
+   "export": "pickedIdOf",
+   "why": "reads the recorded pick's id; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-set.mjs",
+   "export": "repickFaults",
+   "why": "refuses a second pick; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "owner-pick.mjs",
+   "export": "ownerPickedIds",
+   "why": "reads which concepts to make; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "owner-pick.mjs",
+   "export": "ownerPickProblems",
+   "why": "checks a pick; writes nothing"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "arabic-headlines.mjs",
+   "export": "pickOf",
+   "why": [
+    "reads the pick already kept on the order, for the Arabic",
+    "headline gate; shows no set and takes no pick"
+   ]
+  },
+  {
+   "dir": "tools/lib",
+   "file": "site-approval.mjs",
+   "export": "staleShown",
+   "why": "compares the versions a page showed with those waiting; no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "pick-catalogues.mjs",
+   "export": "loadPicker",
+   "why": "registers the library catalogues for makers; no client sees them"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "website-makers.mjs",
+   "export": "pickLines",
+   "why": "words library picks for a writer prompt; never shown to a client"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "concept-pick.ts",
+   "export": "pickForConcept",
+   "why": "hands a maker library elements to design with; no client sees them"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "concept-pick.ts",
+   "export": "picksText",
+   "why": "words the maker's picks for a writer prompt; never shown to a client"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "client-store.mjs",
+   "export": "groupShown",
+   "why": "whether a text group has passed for Arabic; no option set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-wire.mjs",
+   "export": "shownOf",
+   "why": "formats a direction for the blind judge; the filed set is kept"
+  },
+  {
+   "dir": "tools",
+   "file": "pick-host.mjs",
+   "export": "pickHost",
+   "why": [
+    "a host pick for the lead's own use; no client or owner is",
+    "shown a set of options, so there is nothing to keep"
+   ]
+  },
   {
    "dir": "packages/marketing/src/marketing/services",
    "file": "council-gates.ts",
@@ -352,6 +535,132 @@
    "file": "types.ts",
    "export": "VARIANTS",
    "why": "the colour variants of a drawn mark; not options shown"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "pick-lock.mjs",
+   "export": "lockedPick",
+   "why": "makes the order's pick from a locked record; shows nothing"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "pick-lock.mjs",
+   "export": "storePicks",
+   "why": "reads the filed pick record; shows nothing"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "ads-figures.ts",
+   "export": "adsShownFor",
+   "why": "a yes or no: whether the ads service shows; offers no choice"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "ads-figures-node.ts",
+   "export": "adsShownOf",
+   "why": "a yes or no: whether the ads service shows; offers no choice"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "recipe-check.mjs",
+   "export": "optionsOf",
+   "why": "reads option names from a recipe call; no client choice"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-fidelity.mjs",
+   "export": "droppedClauses",
+   "why": "finds rule clauses a card drops; shows no set to anyone"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-fidelity.mjs",
+   "export": "repoDrops",
+   "why": "finds rule clauses a card drops; shows no set to anyone"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "social-view.ts",
+   "export": "chooseFirstDay",
+   "why": "takes a day the client typed; no set of options is shown"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "social-view.ts",
+   "export": "chooseSplit",
+   "why": "takes two numbers the client typed; no set of options is shown"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "social-view-node.ts",
+   "export": "chooseFirstDay",
+   "why": "takes a day the client typed; no set of options is shown"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "social-view-node.ts",
+   "export": "chooseSplit",
+   "why": "takes two numbers the client typed; no set of options is shown"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-motion-files.mjs",
+   "export": "pickFile",
+   "why": "finds an order file by its id; no set of options is shown"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "intake-chat-positioning.ts",
+   "export": "marketingResearchShown",
+   "why": "hands the findings to the chat agent; no pick is taken"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "intake-chat-positioning.ts",
+   "export": "marketingPositioningUnshown",
+   "why": "checks the reply holds the difference; no set is shown"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "intake-chat-profile.ts",
+   "export": "marketingProfileShown",
+   "why": "the profile text an agent reads; shows no option set"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "switches-expert.ts",
+   "export": "marketingLiveChoice",
+   "why": [
+    "finds the running 'let the expert decide' consent;",
+    "shows and drops no option"
+   ]
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-ideas-first.mjs",
+   "export": "chosenLine",
+   "why": "words the chosen idea for the writer; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-ideas-first.mjs",
+   "export": "pickOf",
+   "why": "reads the number a judge named; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-ideas-first.mjs",
+   "export": "ideaChooser",
+   "why": [
+    "the agents' own choice, no client sees it; onChoice hands",
+    "every idea on to be filed (social-order-ideas)"
+   ]
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "build-gate.ts",
+   "export": "shownLaunch",
+   "why": "reads the one built site up for approval; no option set"
   }
  ]
 }

@@ -12,7 +12,7 @@ import {
   marketingCloseStep, marketingFolderTree, type MarketingJobEnv,
 } from "../../packages/marketing/src/marketing/index";
 import {
-  AGENCY_VAT_BP, createFlow, loadTexts, scriptedPay, scriptedProof,
+  createFlow, loadTexts, scriptedPay, scriptedProof,
   storeBook, storeStudyFee, storeTiers,
 } from "../../packages/signup/src";
 import { openFileHost, writeClientFolder } from "../../packages/host-file/src";
@@ -41,7 +41,7 @@ async function init(h: Awaited<ReturnType<typeof host>>) {
   const texts = loadTexts(join(HERE, "../../packages/signup/texts"));
   const flow = createFlow({ book: storeBook(h.ports.store,
     h.capabilities.billing), proof: proof.port, pay: scriptedPay().port,
-  supplier, texts, now: clock, vatBp: AGENCY_VAT_BP, strictJobs: true,
+  supplier, texts, now: clock, strictJobs: true,
   tiers: storeTiers(h.ports.store, clock),
   studyFee: storeStudyFee(h.ports.store, supplier.issuer) });
   const email = "client-zero@example.test";

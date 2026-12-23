@@ -1,0 +1,42 @@
+{
+  "project": {
+    "before": 15.25,
+    "after": 3.76171875,
+    "steps": [
+      "splat",
+      "advect-velocity",
+      "divergence",
+      "pressure",
+      "project",
+      "advect-dye"
+    ]
+  },
+  "advect": {
+    "x0": 0.25,
+    "x1": 0.36294277729959246,
+    "m0": 12.352411985397339,
+    "m1": 9.329283058643341
+  },
+  "live": {
+    "frames": 114,
+    "aBytes": 1456,
+    "bBytes": 20062,
+    "cBytes": 18410,
+    "ab": true,
+    "bc": true
+  },
+  "still": {
+    "frames": [
+      1,
+      1
+    ],
+    "bytes": 6114
+  },
+  "fallback": {
+    "mode": "fallback",
+    "why": "no half-float render target",
+    "shader": "fluid-gradient",
+    "canvases": 1,
+    "bg": "linear-gradient("
+  }
+}

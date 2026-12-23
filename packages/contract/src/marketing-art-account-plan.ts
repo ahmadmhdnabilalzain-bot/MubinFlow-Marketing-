@@ -43,7 +43,7 @@ const Health = marketingSection({
   lastTotals: marketingTable(z.strictObject({
     total: z.number().int().min(0).max(100),
     date: IsoDate,
-  }), { min: 3, max: 3 }),
+  }), { min: 1 }),
   weakest: Dimension,
   churnSignals: marketingTable(z.strictObject({
     signal: text(1, 200),
@@ -136,9 +136,9 @@ export const MarketingAccountPlanBody = z.strictObject({
     overdueDays: z.number().int().min(0),
     // Hours worked as a percent of the hours on the cost sheet.
     hoursAgainstSheet: z.number().min(0),
-    // Extra hours go on a change order at the owner's price, paid first.
+    // Extra hours go on a new order at the owner's price, paid first.
     extraHoursPerMonth: z.number().min(0),
-    pendingChangeOrders: z.array(text(1, 40)),
+    pendingRequestRoutings: z.array(text(1, 40)),
   }),
   growth: marketingSection({
     opportunities: marketingTable(Opportunity),

@@ -134,11 +134,11 @@ test('a headline of eight words fails a piece scored 10', async () => {
 test('a real result makes proof applicable and scored', async () => {
   const aspects = aspectsAsked('post', ['r']);
   const v = await judgeCd({ kind: 'post', lang: 'en', judge: 'seat',
-    files: [], ask: ask([answer(8, aspects)]),
+    files: [], ask: ask([answer(9, aspects)]),
     brief: brief({ results: ['Rated 4.8 on Google'] }),
     piece: piece() });
   assert.equal(v.math.rows.length, 6);
-  assert.equal(v.math.total, 80);
+  assert.equal(v.math.total, 90);
   assert.equal(v.pass, true);
 });
 

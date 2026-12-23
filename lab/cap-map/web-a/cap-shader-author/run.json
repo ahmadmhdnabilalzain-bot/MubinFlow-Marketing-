@@ -1,0 +1,90 @@
+{
+ "stamp": "2026-12-20T22:39:12.577Z",
+ "spendUsd": 0,
+ "fps": 12,
+ "loopSeconds": 12,
+ "rows": [
+  {
+   "brief": "dubai-dunes-haze",
+   "ok": true,
+   "attempts": [
+    {
+     "n": 1,
+     "refusals": []
+    }
+   ],
+   "inspect": {
+    "spread": 0.1584178303128104,
+    "motion": 0.021573393246187365,
+    "seam": 0.00143883896151053,
+    "step": 0.00354522966594045,
+    "ms": 4.199999999953434
+   },
+   "video": {
+    "frames": 144,
+    "size": "480x270",
+    "codec": "h264",
+    "seconds": 12
+   }
+  },
+  {
+   "brief": "gold-souk-shimmer",
+   "ok": true,
+   "attempts": [
+    {
+     "n": 1,
+     "refusals": []
+    }
+   ],
+   "inspect": {
+    "spread": 0.2518263888529302,
+    "motion": 0.2607559458968773,
+    "seam": 0.05726529593318809,
+    "step": 0.05740411673928831,
+    "ms": 5.300000000046566
+   },
+   "video": {
+    "frames": 144,
+    "size": "480x270",
+    "codec": "h264",
+    "seconds": 12
+   }
+  },
+  {
+   "brief": "mashrabiya-light",
+   "ok": true,
+   "attempts": [
+    {
+     "n": 1,
+     "refusals": [
+      {
+       "code": "blank",
+       "message": "the picture is flat (spread 0.000); draw something"
+      },
+      {
+       "code": "static",
+       "message": "nothing moves over the loop (change 0.0000); animate it with u_a"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "refusals": []
+    }
+   ],
+   "inspect": {
+    "spread": 0.08598404208282895,
+    "motion": 0.04082788671023965,
+    "seam": 0.0065721677559912855,
+    "step": 0.006989197530864198,
+    "ms": 1.599999999976717
+   },
+   "video": {
+    "frames": 144,
+    "size": "480x270",
+    "codec": "h264",
+    "seconds": 12
+   }
+  }
+ ]
+}

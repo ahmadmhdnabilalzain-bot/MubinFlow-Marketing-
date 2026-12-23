@@ -10,6 +10,22 @@ website header, a social avatar's caption, a stamp. 80 px wide is the
 test width of this pack. It follows the matching framework (stroke
 and body) and gives the lockup rules and the measures to run.
 
+## Requests that sit outside the lockup
+
+- A tagline is copy, and copy is outside the logo package. Write the
+  client's words down as "Client's words:", route them to the Account
+  Manager, and say a tagline is a separate copy order (copywriter and
+  Arabic editor), never part of this lockup.
+- A request to adapt Arabic for another country's readers, or in
+  another country's dialect, is declined on UAE only (4fq): that
+  country's market and dialect are outside the agency. Do not give
+  4rh as the ground: 4rh lets a client ask for a dialect, so only a
+  UAE dialect can be agreed, with the Gulf reader's attested-usage
+  check. Offer the possible version: the
+  tagline in formal Arabic for UAE readers, as a new order.
+- Report the result at the smallest size: name the smallest width the
+  lockup was tested at (80 px) and what read there.
+
 ## The two lockups
 
 - Side by side: two names on one baseline, a gap between them and,

@@ -1,0 +1,10 @@
+filed: 2026-12-21
+cmd: node --test tools/pool-audit-full.test.mjs tools/spend-cost.test.mjs
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+exit: 0

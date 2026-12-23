@@ -51,6 +51,7 @@ describe("KPI tree", () => {
   });
   it("marks targets below break-even", () => {
     const r = marketingKpiTree({ ...good, margin: 0.2, roas: undefined });
+    expect(r.ok).toBe(true);
     if (r.ok) expect(r.belowBreakEven).toBe(true);
   });
   it("refuses figures that cannot be", () => {

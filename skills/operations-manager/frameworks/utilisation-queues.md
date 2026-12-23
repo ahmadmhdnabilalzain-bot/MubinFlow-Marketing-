@@ -46,7 +46,7 @@ not a forecast.
 ## Which hours is the percentage of?
 
 A percentage is a ratio, and the ratio has two hour counts. When the
-bottom count is a shared pool (retainer hours plus project hours, one
+bottom count is a shared pool (package hours plus project hours, one
 person on two accounts, one person split between a team and a rota),
 two bases are usually possible. State the base beside the figure.
 Rule: when two bases are possible, print both, say which one you use
@@ -59,7 +59,7 @@ meetings and admin); hours of one account only; hours of the pool.
 Use available hours for load (it is what can be worked), and say so.
 
 Worked case (invented numbers). A coordinator has 30 contracted hours a
-week, shared between account A (a retainer of 12 hours) and account B
+week, shared between account A (a package of 12 hours) and account B
 (projects). Planned hands-on work: 27.6 hours, of which 10 on A and
 17.6 on B. Meetings, leave and admin take 4 hours this week.
 

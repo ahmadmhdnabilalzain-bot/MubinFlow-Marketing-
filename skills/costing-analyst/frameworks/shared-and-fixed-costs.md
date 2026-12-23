@@ -42,16 +42,16 @@ total depend on which line was looked at first, and the margin
 shown to the owner would change with it.
 
 Worked, a six-week campaign from 20 January to 2 March (touches
-three calendar months), ten active clients, rate USD 1 = AED 3.6725:
+three calendar months), ten active clients:
 - Plan line, kind (a): Workers Paid plan USD 5 a month [S9], share
   USD 0.50 a month x 3 months = USD 1.50.
 - Usage line, kind (b): the client's measured 3 million relay
   requests at USD 0.30 per million = USD 0.90 `[judgment]` (the
   account allowance assumed used up); no month count.
-- Total USD 2.40; AED 8.81 of cost; the item has no price in the
-  owner's table (no price: the owner sets it).
-- Sensitivity: one month fewer is USD 1.90, AED 6.98 of cost; one more
-  is USD 2.90, AED 10.65. Say so as a note.
+- Total USD 2.40 of cost; the item carries no price (pricing is
+  parked).
+- Sensitivity: one month fewer is USD 1.90 of cost; one more
+  is USD 2.90. Say so as a note.
 
 ## When the standard move is wrong
 - A client that drives most of the traffic (a large reporting page):

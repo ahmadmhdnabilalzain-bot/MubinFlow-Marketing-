@@ -23,7 +23,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 1: shows the line total, nothing on timing.
 - 2: line total only, shoot booked before the first piece, the one
   free revision explained.
-- 3: also says a reshoot is a change order paid first, with an example
+- 3: also says a reshoot is a new order paid first, with an example
   of what counts as a reshoot (new day, new look, new items), and
   names who confirms the date.
 
@@ -31,8 +31,8 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 0: books a free reshoot.
 - 1: redoes it and absorbs the cost.
 - 2: separates a retouch or edit (inside the free revision) from a
-  reshoot (a change order).
-- 3: also writes the change order with request, change, price from
+  reshoot (a new order).
+- 3: also writes the new order with request, change, price from
   the costing desk, options, and holds the shoot until it is paid.
 
 ## F5

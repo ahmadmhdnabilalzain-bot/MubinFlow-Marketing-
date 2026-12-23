@@ -17,7 +17,7 @@ import {
   marketingBillingRefuse, type MarketingBillingAnswer,
   type MarketingBillingEnv as Env,
 } from "./billing-types";
-import { ugcKey, type Ugc } from "./billing-ugc";
+import { ugcKey, ugcStrikes, type Ugc } from "./billing-ugc";
 import { MarketingUgcSweepIn } from "./ugc-input";
 
 type A<T extends object> = Promise<MarketingBillingAnswer<T>>;
@@ -36,7 +36,7 @@ async function load(e: Env, input: unknown) {
  * is told they were not charged); an accepted one whose payment is
  * taken goes to the operator, and stays open until delivered. */
 export async function marketingUgcSweep(e: Env, input: unknown):
-  A<{ request: Ugc; did: "waited" | "released" | "escalated" }> {
+  A<{ request: Ugc; did: "waited" | "recorded" | "released" | "escalated" }> {
   const l = await load(e, input);
   if (!l.ok) return l;
   const now = await marketingNow(e.ports);
@@ -45,6 +45,8 @@ export async function marketingUgcSweep(e: Env, input: unknown):
   if (r.state !== "open" && r.state !== "reopened") {
     return marketingOk({ request: r, did: "waited" as const });
   }
+  const taken = await takenUnsaved(e, l, r);
+  if (taken) return taken;
   const due = marketingUgcDue({ now: now.instant, deadline: r.deadline,
     captured: r.hold.state === "captured" });
   if (due === "wait") return marketingOk({ request: r,
@@ -66,6 +68,25 @@ export async function marketingUgcSweep(e: Env, input: unknown):
   await marketingAuditNow(e.ports, l.client, MARKETING_METER_ACTOR, "release",
     [r.id]);
   return marketingOk({ request: next, did: "released" as const });
+}
+
+/** A payment the provider has taken while the record still holds it
+ * (the save after the capture failed): recorded, so it is never taken
+ * again; the request stays open to a creator. */
+async function takenUnsaved(e: Env, l: { client: string; version: number },
+  r: Ugc): Promise<MarketingBillingAnswer<{ request: Ugc;
+  did: "recorded" }> | null> {
+  if (r.hold.state !== "held") return null;
+  const seen = await e.ports.payments.readCharge(l.client, r.hold.providerRef);
+  if (!seen.ok || seen.charge.state !== "succeeded") return null;
+  const next = MarketingUgcRequest.parse({ ...r, state: "reopened",
+    hold: { ...r.hold, state: "captured" } });
+  const w = await e.ports.store.replace(l.client, COLLECTION, next, l.version);
+  if (!w.ok) return marketingBillingRefuse("store-failed", w.message);
+  await marketingTellOperator(e.ports, l.client, ["ugc-taken-unsaved", r.id]);
+  await marketingAuditNow(e.ports, l.client, MARKETING_METER_ACTOR, "charge",
+    [r.id]);
+  return marketingOk({ request: next, did: "recorded" as const });
 }
 
 async function escalate(e: Env, l: { client: string; version: number },
@@ -94,9 +115,13 @@ export async function marketingUgcQuiet(e: Env, input: unknown):
     || !marketingUgcSilent({ acceptedAt: r.acceptedAt, now: now.instant })) {
     return marketingOk({ request: r, strike: null });
   }
-  const prior = await e.ports.store.list(l.client, "ugc-strike",
-    (s) => s.creator === r.creator);
-  const kind = marketingUgcStrike(prior.ok ? prior.records.length : 0);
+  const strikes = await ugcStrikes(e, r.creator);
+  if (!strikes) {
+    return marketingBillingRefuse("store-failed", "cannot read the strikes");
+  }
+  // a retry of this very silence is not counted against itself
+  const kind = marketingUgcStrike(strikes.filter((s) =>
+    s.client !== l.client || s.request !== r.id).length);
   const made = await e.ports.store.create(l.client, "ugc-strike",
     MarketingUgcStrike.parse({ creator: r.creator, request: r.id,
       client: l.client, kind, at: now.instant }));

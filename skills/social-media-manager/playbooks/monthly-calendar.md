@@ -1,15 +1,13 @@
-# Playbook: build the monthly content calendar
+# Playbook: build the content calendar for an order
 
 ## Trigger
 
-Once, before the quote, for the 24-piece package of a new
-social-media client: the calendar is planned for the largest package
-and the 16-piece package is a list of its piece ids (a month
-is four weeks; the mix is in the Account Manager's recommendation
-playbook). It runs when the `marketing-strategy`, `content-pillars`
-and `brand-guidelines` are signed, and nothing is generated for it.
-After acceptance it runs again twenty working days before each later
-month, or when a campaign is added. Output: `content-calendar`,
+Once per order for a social-media client: the calendar is planned
+for the package ordered (4 or 7 pieces a week, 4uk; work is per
+order, 4nr). It runs when the `marketing-strategy`,
+`content-pillars` and `brand-guidelines` are signed, and nothing is
+generated for it. A later order, or a campaign added, runs it again.
+Output: `content-calendar`,
 reviewed by the Creative Director and signed off by the Account
 Manager; no other reviewer.
 
@@ -20,7 +18,7 @@ when a campaign runs, the stored top five of the client's category
 (`org/category-rivals.json`) and the client's `competitor-watch`,
 the client's angle log (kept by the Marketing Strategist), the
 `learning-log`,
-platform strategy, last month's `social-report` (none for a new
+platform strategy, the previous order's `social-report` (none for a new
 client: say so),
 approved offers and events, `copy-deliverable` and
 `design-deliverable` capacity, the UAE calendar.
@@ -30,7 +28,8 @@ approved offers and events, `copy-deliverable` and
 1. List fixed dates: client events, offers, launches, public holidays,
    religious and national moments (see the [UAE file](../uae.md)).
    Done when each has a decision: post, adapt, or stay silent.
-2. Read last month's report and the [angle log](../frameworks/angle-log.md);
+2. Read the previous order's report and the [angle
+  log](../frameworks/angle-log.md);
    take the three best and three worst posts, the series verdicts and
    the angles won, lost and rested. Done when keep, change and drop
    lists exist and the log version is noted.
@@ -77,23 +76,24 @@ approved offers and events, `copy-deliverable` and
     video work from the calendar rows: each series is briefed once,
     as a recipe, then per episode.
 
-## The two packages: 16 and 24 pieces
+## The two packages: 4 and 7 pieces a week
 
-A package client buys a count, and the calendar fills it exactly.
-Choose from the account's sizing; never plan more than it gives. A
-month is four weeks. Plan the 24-piece month once; package 1 is a
-subset of its rows, never planned again.
+A package client buys a weekly count (LEDGER 4uk), and the calendar
+fills it exactly. Choose from the account's sizing; never plan more
+than it gives. A period is four weeks. Plan the 7-a-week period once;
+package 1 is a subset of its rows, never planned again.
 
-| Package | Each week | Pieces | Posts | Carousels | Motion | Cinematic |
-|---|---|---|---|---|---|---|
-| 1 | post, carousel, motion reel, cinematic reel | 16 | 4 | 4 | 4 | 4 |
-| 2 | post, carousel, 2 motion reels, 2 cinematic | 24 | 4 | 4 | 8 | 8 |
+| Package | Each week | Pieces a week | Static | Carousels | Reels |
+|---|---|---|---|---|---|
+| 1 (AED 5,000) | 1 static, 1 carousel, 2 reels | 4 | 1 | 1 | 2 |
+| 2 (AED 8,000) | 2 static, 2 carousels, 3 reels | 7 | 2 | 2 | 3 |
 
-A reel is motion graphics or cinematic generated footage, as the
-package says. Mark each row with the package that holds it (package 2
-only, or both), keeping package 1's weekly mix.
-Each row of the sum equals the package count. Stories and replies are
-extra and are not counted in the package.
+A reel is motion graphics, realistic footage or a mix, as the client
+chose in the briefing. Mark each row with the package that holds it
+(package 2 only, or both), keeping package 1's weekly mix. Each row of
+the sum equals the package count. Every piece, posts included, is also
+shared as a story; the story is not counted in the package. Replies to
+comments and DMs belong to the ads management service, not here.
 
 1. Start from the [social study](social-study.md) and the stored
    category list: fill the gaps they found; the bar for each type is
@@ -133,7 +133,7 @@ For analysis and drafting prompts see
 [prompt cards](../frameworks/ai-prompt-cards-social.md). For client
 staff who write, see [staff authors](../frameworks/staff-authored-content.md).
 
-## The first month
+## The first order
 
 A new client's first calendar is not empty while foundations are
 built. Fill it, from week one, with posts that make no claim needing
@@ -141,7 +141,7 @@ proof and need no access: the business and its people, how the work
 is done, answers to questions customers ask, the craft. Posts that
 carry a result, a before-and-after, an endorsement or a regulated
 claim wait for their proof or approval, and the calendar names which.
-State what a strong month one looks like in the readable measures
+State what a strong first order looks like in the readable measures
 (posts published, replies answered, followers gained, enquiries the
 client reports), as targets with their basis, never as a promise.
 
@@ -178,7 +178,7 @@ post has an Arabic caption checked by automated readers.
 
 ## Effort
 
-One to two days a month per client.
+One to two days per order.
 
 ## Advanced method: the calendar stress read
 
@@ -191,7 +191,7 @@ banked or live, and mark the dates that move with the moon.
 
 ## Traps
 
-- A calendar built without last month's report.
+- A calendar built without the previous order's report.
 - Fixed dates copied from last year.
 - Two posts with the same promise in one week.
 - A slot with no owner or no asset status.
@@ -199,7 +199,7 @@ banked or live, and mark the dates that move with the moon.
 
 ## Choosing (additional)
 
-- A month with a campaign: the campaign's idea first, then pillars.
+- An order with a campaign: the campaign's idea first, then pillars.
   Not pillars first.
-- A month with no campaign: one idea for the month. Not a filler.
+- An order with no campaign: one idea for the order. Not a filler.
 - A tight team: fewer slots, same quality. Not more with less review.

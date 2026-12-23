@@ -1,0 +1,68 @@
+
+=== day 0: nothing is due but the first live check (site down) (simulated 2026-12-01T09:00Z) ===
+demo-bakery: reminders=[] live=[] sent=[] held=[] problems=0
+demo-florist: reminders=[] live=[{"job":"C-0008-J001","ran":true,"passed":false}] sent=[] held=[] problems=0
+outbox now holds 0 message(s)
+
+=== day 0 again: a second run does nothing twice (simulated 2026-12-01T09:00Z) ===
+demo-bakery: reminders=[] live=[] sent=[] held=[] problems=0
+demo-florist: reminders=[] live=[{"job":"C-0008-J001","ran":false,"passed":false,"why":"not due"}] sent=[] held=[] problems=0
+outbox now holds 0 message(s)
+
+=== day 31: the 30-day reminder is due (simulated 2027-01-01T09:00Z) ===
+demo-bakery: reminders=["C-0007-J001/no-host-yet/reminder-30"] live=[] sent=["C-0007-J001/no-host-yet/reminder-30"] held=[] problems=0
+demo-florist: reminders=[] live=[{"job":"C-0008-J001","ran":true,"passed":false}] sent=[] held=[] problems=0
+outbox now holds 1 message(s)
+
+=== day 31 again: nothing is sent twice (simulated 2027-01-01T09:00Z) ===
+demo-bakery: reminders=[] live=[] sent=[] held=[] problems=0
+demo-florist: reminders=[] live=[{"job":"C-0008-J001","ran":false,"passed":false,"why":"not due"}] sent=[] held=[] problems=0
+outbox now holds 1 message(s)
+
+=== day 91: the 90-day reminder is due (simulated 2027-03-02T09:00Z) ===
+demo-bakery: reminders=["C-0007-J001/no-host-yet/reminder-90"] live=[] sent=["C-0007-J001/no-host-yet/reminder-90"] held=[] problems=0
+demo-florist: reminders=[] live=[{"job":"C-0008-J001","ran":true,"passed":false}] sent=[] held=[] problems=0
+outbox now holds 2 message(s)
+
+=== site is up: the live check passes, the client is told once (simulated 2027-03-06T09:00Z) ===
+demo-bakery: reminders=[] live=[] sent=[] held=[] problems=0
+demo-florist: reminders=[] live=[{"job":"C-0008-J001","ran":true,"passed":true}] sent=["C-0008-J001/live"] held=[] problems=0
+outbox now holds 3 message(s)
+
+=== site is up, again: no check, no second message (simulated 2027-03-06T09:00Z) ===
+demo-bakery: reminders=[] live=[] sent=[] held=[] problems=0
+demo-florist: reminders=[] live=[{"job":"C-0008-J001","ran":false,"passed":true,"why":"live"}] sent=[] held=[] problems=0
+outbox now holds 3 message(s)
+
+=== OUTBOX (development transport; nothing was sent) ===
+--- C-0007-J001/no-host-yet/reminder-30.txt
+To: owner@demobakery.example
+Subject: A note from your marketing team
+
+It has been 30 days since we delivered your website (C-0007-J001). Whenever you have a host, tell us and we will help you connect it. There is nothing else to do until then.
+
+It has been 30 days since we delivered your website (C-0007-J001). Whenever you have a host, tell us and we will help you connect it. There is nothing else to do until then.
+
+--- C-0007-J001/no-host-yet/reminder-90.txt
+To: owner@demobakery.example
+Subject: A note from your marketing team
+
+It has been 90 days since we delivered your website (C-0007-J001). Whenever you have a host, tell us and we will help you connect it. There is nothing else to do until then.
+
+It has been 90 days since we delivered your website (C-0007-J001). Whenever you have a host, tell us and we will help you connect it. There is nothing else to do until then.
+
+--- C-0008-J001/live.txt
+To: owner@demoflorist.example
+Subject: A note from your marketing team
+
+Your website is live at demoflorist.example.
+
+Your website is live at demoflorist.example.
+
+=== ACTORS FILED (job history, every client) ===
+2 x follow-up by system:follow-up-tick
+3 x follow-up by system:scheduler
+4 x live-check by system:live-check
+2 x opened by system:scenario
+no person actor was filed
+exit 0

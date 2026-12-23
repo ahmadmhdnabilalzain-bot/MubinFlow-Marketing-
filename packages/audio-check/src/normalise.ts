@@ -47,28 +47,47 @@ function tokens(text: string): string[] {
     .filter((t) => t.length > 0);
 }
 
-/** English: "twenty five" and "one hundred and five" to digits. */
+/** What may still be added to a number said in words: anything at the
+ * start and after "hundred", one unit after a ten, nothing else. */
+type Open = "any" | "unit" | "none";
+
+/** A word of the table only: not a name every object carries. */
+const numberOf = (table: Record<string, number>, word: string) =>
+  Object.hasOwn(table, word) ? table[word] : undefined;
+
+/** The number a word adds here and what may follow it, or nothing. */
+function enPart(t: string, open: Open): [number, Open] | undefined {
+  const [ten, unit, ...more] = t.split("-");
+  const pair = unit !== undefined && more.length === 0
+    && Object.hasOwn(EN_TENS, ten!)
+    && (numberOf(EN_UNITS, unit) ?? 99) < 10;
+  if (open === "any") {
+    if (pair) return [EN_TENS[ten!]! + EN_UNITS[unit]!, "none"];
+    if (Object.hasOwn(EN_TENS, t)) return [EN_TENS[t]!, "unit"];
+  }
+  const n = numberOf(EN_UNITS, t);
+  if (n === undefined || open === "none") return undefined;
+  return open === "unit" && (n < 1 || n > 9) ? undefined : [n, "none"];
+}
+
+/** English: "twenty five" and "one hundred and five" to digits. Digits
+ * said one by one stay apart. */
 function joinEn(words: string[]): string[] {
   const out: string[] = [];
   for (let i = 0; i < words.length; i++) {
-    const w = words[i]!;
-    if (!(w in EN_UNITS) && !(w in EN_TENS)) { out.push(w); continue; }
     let total = 0;
+    let open: Open = "any";
     let j = i;
-    let seen = false;
     for (; j < words.length; j++) {
       const t = words[j]!;
-      const hyph = t.split("-");
-      if (hyph.length === 2 && hyph[0]! in EN_TENS && hyph[1]! in EN_UNITS) {
-        total += EN_TENS[hyph[0]!]! + EN_UNITS[hyph[1]!]!; seen = true;
-      } else if (t in EN_TENS) { total += EN_TENS[t]!; seen = true; }
-      else if (t in EN_UNITS) { total += EN_UNITS[t]!; seen = true; }
-      else if (t === "hundred" && seen) { total *= 100; }
-      else if (t === "and" && seen && words[j + 1] !== undefined
-        && (words[j + 1]! in EN_UNITS || words[j + 1]! in EN_TENS)
-        && total >= 100) { /* skip */ }
-      else break;
+      const part = enPart(t, open);
+      if (part) { total += part[0]; open = part[1]; }
+      else if (t === "hundred" && j > i && total > 0 && total < 100) {
+        total *= 100; open = "any";
+      } else if (!(t === "and" && total >= 100 && open === "any"
+        && enPart(words[j + 1] ?? "", "any"))) break;
     }
+    if (j === i) { out.push(words[i]!); continue; }
     out.push(String(total)); i = j - 1;
   }
   return out;
@@ -76,20 +95,20 @@ function joinEn(words: string[]): string[] {
 
 /** Arabic: "خمسة وعشرون", "مئة وخمسة" to digits. */
 function joinAr(words: string[]): string[] {
-  const num = (w: string) => {
-    const b = w.startsWith("و") ? w.slice(1) : w;
-    return AR_UNITS[b] ?? AR_TENS[b] ?? AR_HUND[b];
-  };
+  const value = (w: string) => numberOf(AR_UNITS, w)
+    ?? numberOf(AR_TENS, w) ?? numberOf(AR_HUND, w);
   const out: string[] = [];
   for (let i = 0; i < words.length; i++) {
-    const first = words[i]!;
-    if (AR_UNITS[first] === undefined && AR_TENS[first] === undefined
-      && AR_HUND[first] === undefined) { out.push(first); continue; }
-    let total = 0;
-    let j = i;
+    // The first word is read whole: "واحد" (one) itself starts with
+    // the letter that means "and".
+    const first = value(words[i]!);
+    if (first === undefined) { out.push(words[i]!); continue; }
+    let total = first;
+    let j = i + 1;
     for (; j < words.length; j++) {
-      const n = num(words[j]!);
-      if (n === undefined || (j > i && !words[j]!.startsWith("و"))) break;
+      const w = words[j]!;
+      const n = w.startsWith("و") ? value(w.slice(1)) : undefined;
+      if (n === undefined) break;
       total += n;
     }
     out.push(String(total)); i = j - 1;

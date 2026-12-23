@@ -1,0 +1,26 @@
+rv-scene-chat live run (same day as the commit)
+What ran: marketingSceneChat (the real service), the site editor's real
+schema for the `beams` preset (read only), the real job store and the
+real round recording (marketingAdjustmentAsked), a delivered website
+build, and the recorded model stand-in as the agent (4sm). Nothing is
+wired into the host route yet (host files belong to gu-ads-wire); the
+request goes through the service's reply() as the route's adjustSay
+would call it. Three client requests, plus the confirmation:
+
+client: Make the glow deeper green and slow it down, it is too busy
+agent: I will set the first colour to #0b6e4f and the speed to 0.4. Shall I go ahead? Two rounds of changes are included.
+result: {}
+rounds recorded: 0
+client: yes please
+agent: Done, I have passed it on. Round 1 of 2.
+result: {"round":1}
+rounds recorded: 1
+client: Can you swap the headline for our new slogan?
+agent: This chat moves only the colour, speed and density of the scene. I cannot change that here. هذه المحادثة تغيّر لون المشهد وسرعته وكثافته فقط، ولا يمكنني تغيير هذا الطلب هنا.
+result: {"outside":true}
+rounds recorded: 1
+client: Our phone number is now 04 555 0100
+agent: The phone number is now 04 555 0100.
+result: {"fact":"phone number 04 555 0100"}
+rounds recorded: 1
+round 1 request: Scene: colour0 to #0b6e4f, scrollRate to 0.4

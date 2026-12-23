@@ -4,180 +4,329 @@
   "Each text is an array of lines, joined by a space (the",
   "80-column rule). The contract mirrors the stage and field",
   "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from."
+  "differ. `source` is the pack file the question came from.",
+  "The Arabic is kept in the gated store:",
+  "org/client-arabic/groups/intake-search-optimisation.json."
  ],
  "service": "search-optimisation",
- "name": { "en": "SEO, GEO, AEO, AIO and SXO",
-   "ar": "SEO وGEO وAEO وAIO وSXO" },
- "needs": {"site": false, "brandSource": false},
+ "name": {
+  "en": "SEO, GEO, AEO, AIO and SXO"
+ },
+ "needs": {
+  "site": false,
+  "brandSource": false
+ },
  "stages": [
-  { "id": "business-goal",
-    "title": { "en": "Business and goal",
-      "ar": "النشاط والهدف" },
-    "questions": [
-    { "id": "contact",
-      "field": "contact", "required": true,
-      "source": "seo-specialist/playbooks/first-90-days.md",
-      "en": ["What is your name, and what is the best number or email",
-            "to reach you on?"],
-      "ar": ["ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"] },
-    { "id": "offer",
-      "field": "offer", "required": true,
-      "source": "seo-specialist/playbooks/first-90-days.md",
-      "en": ["In one plain sentence, what do you sell and who is your",
-            "ideal buyer?"],
-      "ar": ["في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي",
-            "لديك؟"] },
-    { "id": "goal",
-      "field": "goal", "required": true,
-      "source": "seo-specialist/playbooks/first-90-days.md",
-      "en": ["What should better search and AI-answer visibility bring",
-            "you: calls, bookings, sales or trust, and how many per",
-            "month today?"],
-      "ar": ["ما الذي تريد أن يحققه تحسين الظهور في البحث وفي إجابات",
-            "الذكاء الاصطناعي: مكالمات، حجوزات، مبيعات أم ثقة، وكم",
-            "عددها شهريًا اليوم؟"] },
-    { "id": "whyUs",
-      "field": "whyUs", "required": true,
-      "source": "seo-specialist/playbooks/assess-from-outside.md",
-      "en": ["Why do your best customers choose you over your top two",
-            "competitors? Name them if you can."],
-      "ar": ["لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟",
-            "اذكرهما إن أمكن."] }
-    ] },
-  { "id": "taste-references",
-    "title": { "en": "Taste and references",
-      "ar": "الذوق والمراجع" },
-    "questions": [
-    { "id": "references",
-      "records": "benchmarks", "required": true,
-      "source": "seo-specialist/playbooks/competitive-gap-analysis.md",
-      "en": ["Name two or three sites that rank or get cited well in",
-            "your field, or that you admire, and tell me what you",
-            "like about each."],
-      "ar": ["اذكر موقعين أو ثلاثة تحتل مراتب جيدة أو يُستشهد بها في",
-            "مجالك أو تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في كل",
-            "منها."] },
-    { "id": "feel",
-      "field": "feel", "required": true,
-      "source": "ai-search/content-that-gets-cited.md",
-      "choices": [
-        { "en": "local visibility: maps, reviews and area pages",
-          "ar": "الظهور المحلي: الخرائط والتقييمات وصفحات المناطق" },
-        { "en": "authority guides and direct answers",
-          "ar": "أدلة موثوقة وإجابات مباشرة" },
-        { "en": "service and product pages that convert",
-          "ar": "صفحات خدمات ومنتجات تحقق التحويل" }],
-      "en": ["Which route should we lean on first?"],
-      "ar": ["أي مسار نعتمد عليه أولًا؟"] },
-    { "id": "assets",
-      "records": "assets", "required": true,
-      "source": "seo-specialist/playbooks/content-gap-brief.md",
-      "en": ["Do you already have page copy, case studies, reviews,",
-            "photos and a logo we can use, or must they be written or",
-            "made?"],
-      "ar": ["هل لديك نصوص صفحات ودراسات حالة وتقييمات وصور وشعار",
-            "يمكننا استخدامها، أم يجب كتابتها أو إنشاؤها؟"] }
-    ] },
-  { "id": "scope",
-    "title": { "en": "Scope",
-      "ar": "النطاق" },
-    "questions": [
-    { "id": "site",
-      "field": "site", "required": true,
-      "source": "seo-specialist/playbooks/read-site-audit.md",
-      "en": ["What is your website address? Say none if you have no",
-            "site yet."],
-      "ar": ["ما عنوان موقعك الإلكتروني؟ اكتب لا يوجد إن لم يكن لديك",
-            "موقع بعد."] },
-    { "id": "priorities",
-      "field": "priorities", "required": true,
-      "source": "seo-specialist/playbooks/on-page-change-set.md",
-      "en": ["Which services, products or pages matter most to rank,",
-            "and which can wait?"],
-      "ar": ["ما الخدمات أو المنتجات أو الصفحات الأهم للظهور، وما التي",
-            "يمكن تأجيلها؟"] },
-    { "id": "locations",
-      "field": "locations", "required": true,
-      "source": "seo-specialist/playbooks/local-seo-multi-location.md",
-      "en": ["How many branches or areas do you serve, and do you have",
-            "a Google Business Profile for each?"],
-      "ar": ["كم عدد فروعك أو المناطق التي تخدمها، وهل لكل منها ملف",
-            "نشاط تجاري على غوغل؟"] },
-    { "id": "language",
-      "field": "language", "required": true,
-      "source": "seo-specialist/playbooks/multilingual-seo.md",
-      "en": ["Which language should the work be in: English, Arabic or",
-            "both? Arabic is written in Modern Standard Arabic."],
-      "ar": ["بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟",
-            "تُكتب العربية بالفصحى المعاصرة."] },
-    { "id": "deliverables",
-      "records": "deliverables", "required": true, "askLast": true,
-      "source": "seo-specialist/playbooks/first-90-days.md",
-      "en": ["Here is the exact list of what we will deliver. Please",
-            "read it and type Confirmed."],
-      "ar": ["هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم",
-            "كتابة: تم التأكيد."] }
-    ] },
-  { "id": "technical-launch",
-    "title": { "en": "Technical and launch",
-      "ar": "الجوانب التقنية والإطلاق" },
-    "questions": [
-    { "id": "access",
-      "field": "access", "required": true,
-      "source": "seo-specialist/playbooks/search-console-settings.md",
-      "en": ["Who can give us Search Console, analytics and website",
-            "editor access?"],
-      "ar": ["من يستطيع منحنا صلاحية سيرش كونسول والتحليلات ومحرر",
-            "الموقع؟"] },
-    { "id": "developer",
-      "field": "developer", "required": true,
-      "source": "seo-specialist/playbooks/migration-protection.md",
-      "en": ["Who changes your website (an agency, a developer or",
-            "you), and are any redesigns or moves planned?"],
-      "ar": ["من يعدّل موقعك (وكالة أم مطوّر أم أنت)، وهل هناك تصميم",
-            "جديد أو نقل مخطط له؟"] },
-    { "id": "launch",
-      "field": "launch", "required": true,
-      "source": "seo-specialist/playbooks/first-90-days.md",
-      "en": ["By what date should the work begin?"],
-      "ar": ["في أي تاريخ يجب أن يبدأ العمل؟"] }
-    ] },
-  { "id": "local-details",
-    "title": { "en": "Local details",
-      "ar": "التفاصيل المحلية" },
-    "questions": [
-    { "id": "licence",
-      "field": "licence", "required": true,
-      "source": "seo-specialist/playbooks/local-seo.md",
-      "en": ["Does your sector need a licence, permit or approval",
-            "number shown on your pages (for example a trade licence",
-            "or a sector permit)? We only show what you give us and",
-            "never claim compliance."],
-      "ar": ["هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على",
-            "صفحاتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما",
-            "تزوّدنا به ولا ندّعي الامتثال."] }
-    ] }
+  {
+   "id": "business-goal",
+   "title": {
+    "en": "Business and goal"
+   },
+   "questions": [
+    {
+     "id": "contact",
+     "field": "contact",
+     "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "What is your name, and what is the best number or email",
+      "to reach you on?"
+     ]
+    },
+    {
+     "id": "offer",
+     "field": "offer",
+     "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "In one plain sentence, what do you sell and who is your",
+      "ideal buyer?"
+     ]
+    },
+    {
+     "id": "goal",
+     "field": "goal",
+     "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "What should better search and smart-answer visibility bring",
+      "you: calls, bookings, sales or trust, and how many per",
+      "month today?"
+     ]
+    },
+    {
+     "id": "whyUs",
+     "field": "whyUs",
+     "required": true,
+     "source": "seo-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "Why do your best customers choose you over your top two",
+      "competitors? Name them if you can."
+     ]
+    },
+    {
+     "id": "buyer",
+     "field": "buyer",
+     "required": false,
+     "source": "seo-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "Who buys from you, exactly: what kind of person or company,",
+      "and who decides? A few words or a voice note is enough."
+     ]
+    },
+    {
+     "id": "today",
+     "field": "today",
+     "required": false,
+     "source": "seo-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "Before they come to you, what do those buyers use or do",
+      "today?"
+     ]
+    },
+    {
+     "id": "annoys",
+     "field": "annoys",
+     "required": false,
+     "source": "seo-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "What annoys them about doing it that way?"
+     ]
+    },
+    {
+     "id": "proof",
+     "field": "proof",
+     "required": false,
+     "source": "seo-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "What can you show for it? A review, a photo, a number or",
+      "a finished job is enough."
+     ]
+    },
+    {
+     "id": "notReady",
+     "field": "notReady",
+     "required": false,
+     "source": "seo-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "Is anything not ready yet that we must not talk about?",
+      "Say nothing if all is ready."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taste-references",
+   "title": {
+    "en": "Taste and references"
+   },
+   "questions": [
+    {
+     "id": "references",
+     "records": "benchmarks",
+     "required": true,
+     "source": "seo-specialist/playbooks/competitive-gap-analysis.md",
+     "en": [
+      "Name two or three sites that rank or get cited well in",
+      "your field, or that you admire, and tell me what you",
+      "like about each.",
+      "No sites in mind? Say: show me three directions."
+     ]
+    },
+    {
+     "id": "feel",
+     "field": "feel",
+     "required": true,
+     "source": "ai-search/content-that-gets-cited.md",
+     "choices": [
+      {
+       "en": "local visibility: maps, reviews and area pages"
+      },
+      {
+       "en": "authority guides and direct answers"
+      },
+      {
+       "en": "service and product pages that convert"
+      }
+     ],
+     "en": [
+      "Which route should we lean on first?"
+     ]
+    },
+    {
+     "id": "assets",
+     "records": "assets",
+     "required": true,
+     "source": "seo-specialist/playbooks/content-gap-brief.md",
+     "en": [
+      "Do you already have page copy, case studies, reviews,",
+      "photos and a logo we can use, or must they be written or",
+      "made?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "title": {
+    "en": "Scope"
+   },
+   "questions": [
+    {
+     "id": "site",
+     "field": "site",
+     "required": true,
+     "source": "seo-specialist/playbooks/read-site-audit.md",
+     "en": [
+      "What is your website address? Say none if you have no",
+      "site yet."
+     ]
+    },
+    {
+     "id": "priorities",
+     "field": "priorities",
+     "required": true,
+     "source": "seo-specialist/playbooks/on-page-change-set.md",
+     "en": [
+      "Which services, products or pages matter most to rank,",
+      "and which can wait?"
+     ]
+    },
+    {
+     "id": "locations",
+     "field": "locations",
+     "required": true,
+     "source": "seo-specialist/playbooks/local-seo-multi-location.md",
+     "en": [
+      "How many branches or areas do you serve, and do you have",
+      "a Google Business Profile for each?"
+     ]
+    },
+    {
+     "id": "language",
+     "field": "language",
+     "required": true,
+     "source": "seo-specialist/playbooks/multilingual-seo.md",
+     "en": [
+      "Which language should the work be in: English, Arabic or",
+      "both? Arabic is written in Modern Standard Arabic."
+     ]
+    },
+    {
+     "id": "deliverables",
+     "records": "deliverables",
+     "required": true,
+     "askLast": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "Here is the exact list of what we will deliver. Please",
+      "read it, then press Approve or say yes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technical-launch",
+   "title": {
+    "en": "Technical and launch"
+   },
+   "questions": [
+    {
+     "id": "access",
+     "field": "access",
+     "required": true,
+     "source": "seo-specialist/playbooks/search-console-settings.md",
+     "en": [
+      "Who can give us Search Console, analytics and website",
+      "editor access?"
+     ]
+    },
+    {
+     "id": "developer",
+     "field": "developer",
+     "required": true,
+     "source": "seo-specialist/playbooks/migration-protection.md",
+     "en": [
+      "Who changes your website (an agency, a developer or",
+      "you), and are any redesigns or moves planned?"
+     ]
+    },
+    {
+     "id": "launch",
+     "field": "launch",
+     "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "By what date should the work begin?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "local-details",
+   "title": {
+    "en": "Local details"
+   },
+   "questions": [
+    {
+     "id": "licence",
+     "field": "licence",
+     "required": false,
+     "requiredFor": [
+      "health",
+      "property",
+      "finance",
+      "law",
+      "education",
+      "construction",
+      "hotels-hospitality",
+      "travel-tourism",
+      "food-drink",
+      "beauty-salons",
+      "fitness-wellness"
+     ],
+     "source": "seo-specialist/playbooks/local-seo.md",
+     "en": [
+      "Does your sector need a licence, permit or approval",
+      "number shown on your pages (for example a trade licence",
+      "or a sector permit)? We only show what you give us and",
+      "never claim compliance."
+     ]
+    }
+   ]
+  }
  ],
  "guardrails": {
   "directions": [
-   { "id": "local-visibility-first",
-     "en": ["Local visibility first: maps, reviews and area",
-            "pages."],
-     "ar": ["الظهور المحلي أولًا: الخرائط والتقييمات وصفحات",
-            "المناطق."] },
-   { "id": "authority-and-answers",
-     "en": ["Authority and answers: guides that search and AI",
-            "assistants cite."],
-     "ar": ["الموثوقية والإجابات: أدلة تستشهد بها محركات البحث",
-            "والمساعدات الذكية."] },
-   { "id": "service-pages-first",
-     "en": ["Service pages first: fix the pages that earn the",
-            "enquiry."],
-     "ar": ["صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب",
-            "الاستفسارات."] }
+   {
+    "id": "local-visibility-first",
+    "en": [
+     "Local visibility first: maps, reviews and area",
+     "pages."
+    ]
+   },
+   {
+    "id": "authority-and-answers",
+    "en": [
+     "Authority and answers: guides that search and smart",
+     "assistants cite."
+    ]
+   },
+   {
+    "id": "service-pages-first",
+    "en": [
+     "Service pages first: fix the pages that earn the",
+     "enquiry."
+    ]
+   }
   ],
-  "assetKinds": ["copy", "photos", "logo"],
-  "confirmWords": ["Confirmed", "تم التأكيد"]
+  "assetKinds": [
+   "copy",
+   "photos",
+   "logo"
+  ],
+  "confirmWords": [
+   "Confirmed"
+  ]
  }
 }

@@ -89,10 +89,8 @@ client's authorised user or the managing director.
 - Compliance: read `skills/compliance`; write the risk; the client's
   legal adviser decides the claim (likeness, AI disclosure, music
   rights).
-- The reader panel is a run of model readers (editor, Gulf reader,
-  back-translation): never a recruited or paid panel and never a
-  person; its limit is that it can miss dialect nuance, so risky
-  wording is avoided and the risk is written down.
+- Arabic goes through the Arabic gate (4me): a Claude Opus second check, never a
+  person. Risky wording is avoided and the risk is written down.
 
 ## Router
 Playbooks (one per job):
@@ -170,8 +168,8 @@ Frameworks:
 - [Effects vocabulary](frameworks/effects-vocabulary.md):
   read for effect types and prompts.
   Meanings and brand packs (tap, success, swipe, logo in calm,
-  crisp, warm or bold) are there too; a person listens to tap,
-  success and logo before a pack reaches a client.
+  crisp, warm or bold) are there too; the pack is checked by
+  measured figures before it reaches a client.
 - [Music and licensing](frameworks/music-and-licensing.md):
   read for music routes and rights.
 - [Beat grid and sync](frameworks/beat-grid-and-sync.md): read for tempo
@@ -180,15 +178,21 @@ Frameworks:
   read for the numbers of the mix, "loudness tolerance", "QC", "LFE in
   the meter" and "BS.1770 revision".
 - [Broadcast loudness documents](frameworks/broadcast-loudness-documents.md):
-  read for EBU R 128 supplements, dialogue loudness, 73 dBC room
-  matching, dialnorm and the re-broadcast peak ceiling.
+  read for the delivery spec rule, channel weights, dialnorm and
+  the re-broadcast peak ceiling.
 - [Immersive files](frameworks/immersive-iamf-and-adm.md):
   read for IAMF profiles and fields, BW64, chna, ADM and the
   "cartesian" coordinate flag.
 - [Phone playback](frameworks/phone-playback.md): read for phone listening.
-- Open-weight Gulf voice candidate (Audar Flash): see
-  [the Gulf voice shortlist](frameworks/gulf-voice-shortlist.md); not
-  cleared until the owner's blind test (`lab/voice-ab`).
+- Short ads: [effects SFX](frameworks/sfx-whooshes-risers-impacts.md),
+  [spot kits, KIT](frameworks/foley-and-spot-kits-uae.md),
+  [music and beat, MUS](frameworks/music-bed-and-cut-to-beat.md),
+  [mix, MIX](frameworks/ad-mix-recipes-and-ducking.md),
+  [loudness, LUD](frameworks/platform-loudness-and-sound-off.md),
+  [prompts, PRM](frameworks/sound-prompt-patterns-by-model.md),
+  [review bar](checklists/sound-craft-review-bar.md); cite the ids.
+- Gulf voice candidate: see [the shortlist](frameworks/gulf-voice-shortlist.md);
+  not cleared until the owner's blind test (`lab/voice-ab`).
 - [Generated audio faults](frameworks/generated-audio-faults.md):
   read to name a fault and its cure.
   Before any generated voice, effect or music is used, run the
@@ -221,8 +225,7 @@ Templates, checklists, examples:
   read for a cinema cue sheet by frame.
 - [Live failure example](examples/live-failure-incident-example.md):
   read for an incident plan with gain arithmetic.
-- [Peak ledger example](examples/peak-ledger-showroom.md):
-  read for a client gain note worked on a table of three spots.
+- [Peak ledger example](examples/peak-ledger-showroom.md): a gain note.
 - [Worked decisions](examples/worked-decisions.md): read for judgement calls.
 
 Role files:

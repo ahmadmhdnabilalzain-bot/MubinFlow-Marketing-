@@ -3,6 +3,8 @@
 // a scene heading (`INT. SHOP - DAY`), `Cast: A, B`, `> action` (or
 // `△ action`), `NAME: (note) line`, `[caption]`; other lines are action.
 
+import { refuseYoungPerson } from "./adults";
+
 export type Beat =
   | { kind: "action"; text: string }
   | { kind: "line"; who: string; text: string; note?: string }
@@ -73,7 +75,10 @@ export function readScript(text: string): ScriptOut {
       else if (k === "character") {
         const p = /^([^:(]+?)\s*(?:\(([^)]*)\))?\s*(?::\s*(.*))?$/.exec(v);
         const bio = [p?.[2], p?.[3]].filter(Boolean).join(", ");
-        doc.people.push({ name: (p?.[1] ?? v).trim(), bio });
+        const name = (p?.[1] ?? v).trim();
+        const young = refuseYoungPerson(name, p?.[2], bio);
+        if (young) return { ok: false, message: young.message };
+        doc.people.push({ name, bio });
       } else {
         if (!cur) return { ok: false, message: `${at} is before a scene` };
         addCast(cur, v.split(/[,،]/));

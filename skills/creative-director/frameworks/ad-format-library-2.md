@@ -19,10 +19,10 @@ Continues [formats 1 to 11](ad-format-library.md).
     magazine or shelf scene. Flag: a mock-up must not pass as real
     news or a real outlet; label it or avoid it
     ([rejections](ad-rejections.md)).
-16. **Illustration, 3D, AI-generated.** One visual metaphor for the
-    problem in one consistent style. Flag: AI people and scenes need
+16. **Illustration, 3D, smart-made.** One visual metaphor for the
+    problem in one consistent style. Flag: smart people and scenes need
     the label rules in `compliance` and the AI file in this pack
-    ([AI assets](ai-asset-direction.md)).
+    ([smart assets](ai-asset-direction.md)).
 17. **App or product demo.** Screenshot the one screen that delivers
     the result in a device frame, with the outcome as the caption.
 18. **Product in action, unboxing, texture.** Tight, well-lit, slow
@@ -94,7 +94,7 @@ Run before the client sees the work. A flag means a named check:
   same light, typical result; regulator approval for clinics.
 - 12 and 13 Reviews and press: source file and permission.
 - 15 Mock-up: label; never a real masthead.
-- 16 AI-generated: label rule, no AI imagery of real people.
+- 16 smart-made: label rule, no smart imagery of real people.
 - 20 Offer: reference price true, dates real, stock stated.
 - Any format showing a person: people-consent file in `compliance`.
 

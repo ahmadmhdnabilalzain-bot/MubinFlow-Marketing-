@@ -12,10 +12,10 @@ import {
   marketingDayPeriodKey, marketingPeriodFrom, marketingPeriodKey,
 } from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
-import { marketingPeriodAt } from "./period-at";
+import { marketingBudgetPeriodFor } from "./period-at";
 import {
   marketingDoor, marketingKeyedId, marketingRefuseInternal,
-  marketingSafely,
+  marketingSafely, marketingUnread,
 } from "./common";
 import { marketingAuditSigner, marketingSeat, marketingTx,
 } from "./queue-seat";
@@ -71,8 +71,13 @@ async function step(p: Ports, client: string, session: string, what: string,
   const day = await p.clock.localDate();
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
-  const period = await marketingPeriodAt(p.store, client, day.date)
-    ?? startWith(day.date);
+  const held = await marketingBudgetPeriodFor(p.store, client, day.date);
+  // a day alone is where a step filed before the client chose a period:
+  // a period the client states now replaces it
+  const stated = startWith(day.date);
+  const today = marketingDayPeriodKey(day.date);
+  const period = held === null || (held.endsWith("-1d") && stated !== null
+    && (held === today || !stated.endsWith("-1d"))) ? stated : held;
   if (period === null) return marketingActRefuse("facts-missing",
     "choose the period of the plan first: its start and its days");
   const tx = await marketingTx(p.store, client, async (s) => {
@@ -87,9 +92,13 @@ async function step(p: Ports, client: string, session: string, what: string,
   return a.ok ? marketingOk({ already: false }) : a;
 }
 
+const unread = { ok: false as const,
+  message: "what is saved cannot be read: nothing was changed" };
+
 const put = async (s: MarketingStoreOps, client: string, c: any,
   key: string, rec: object) => {
   const got = await s.get(client, c, key);
+  if (marketingUnread(got)) return got as never;
   return got.ok ? s.replace(client, c, rec as never, got.version)
     : s.create(client, c, rec as never);
 };
@@ -100,6 +109,7 @@ async function business(p: Ports, input: unknown): Promise<Said> {
   const i = d.value;
   return step(p, i.client, i.session, "business", async (s, now, period) => {
     const held = await s.get(i.client, "profile", i.client);
+    if (marketingUnread(held)) return unread;
     // an answer on the sector is the licence's to give; until then it
     // is unsure, and the client's own word is the source
     const regulated = held.ok ? held.record.regulated
@@ -116,8 +126,10 @@ async function business(p: Ports, input: unknown): Promise<Said> {
     const w = await put(s, i.client, "profile", i.client, rec.data);
     if (!w.ok) return { ok: false, message: w.message };
     if (i.where === undefined) return { ok: true };
+    const intake = await s.get(i.client, "intake", i.client);
+    if (marketingUnread(intake)) return unread;
     const n = await put(s, i.client, "intake", i.client,
-      noted(await s.get(i.client, "intake", i.client), i, now));
+      noted(intake, i, now));
     return n.ok ? { ok: true } : { ok: false, message: n.message };
   });
 }
@@ -153,19 +165,25 @@ async function budgets(p: Ports, input: unknown): Promise<Said> {
   if (i.contentCreating === undefined && i.boostingAndOthers === undefined) {
     return marketingOk({ already: true });
   }
+  const today = await p.clock.localDate();
+  if (!today.ok) return marketingActRefuse("no-clock", today.message);
+  const stated = i.days === undefined ? null
+    : marketingPeriodFrom(i.start ?? today.date, i.days);
+  if (stated && stated.end < today.date) {
+    return marketingActRefuse("facts-missing", "that period has already "
+      + "ended: choose a later start or more days");
+  }
   return step(p, i.client, i.session, "budgets", async (s, now, period) => {
     const w = await put(s, i.client, "period-budget", period, {
       client: i.client, period, enteredAt: now,
       budgets: { contentCreating: i.contentCreating ?? "0.00",
         boostingAndOthers: i.boostingAndOthers ?? "0.00" },
-      ...(i.days === undefined ? {} : { days: i.days }) });
+      // the days are kept only with the period they were stated for
+      ...(i.days === undefined || !period.endsWith(`-${i.days}d`) ? {}
+        : { days: i.days }) });
     return w.ok ? marketingSetupRescope(s, i.client, period)
       : { ok: false, message: w.message };
-  }, (day) => {
-    const own = i.days === undefined ? null
-      : marketingPeriodFrom(i.start ?? day, i.days);
-    return own ? marketingPeriodKey(own) : null;
-  });
+  }, () => stated ? marketingPeriodKey(stated) : null);
 }
 
 async function platforms(p: Ports, input: unknown): Promise<Said> {
@@ -174,6 +192,7 @@ async function platforms(p: Ports, input: unknown): Promise<Said> {
   const i = d.value;
   return step(p, i.client, i.session, "platforms", async (s, now, period) => {
     const held = await s.get(i.client, "intake", i.client);
+    if (marketingUnread(held)) return unread;
     const base = held.ok ? held.record : MarketingClientIntake.parse({
       client: i.client, files: [], socialLinks: [], notesData: "",
       submittedAt: now });
@@ -190,6 +209,7 @@ async function silence(p: Ports, input: unknown): Promise<Said> {
   const i = d.value;
   return step(p, i.client, i.session, "silence", async (s, now) => {
     const held = await s.get(i.client, "settings", i.client);
+    if (marketingUnread(held)) return unread;
     const cur: MarketingClientSettings = held.ok ? held.record
       : { client: i.client, replies: null, arabicCheck: true,
         changedAt: now };
@@ -205,6 +225,7 @@ async function choices(p: Ports, input: unknown): Promise<Said> {
   const { session, client, ...picked } = d.value;
   return step(p, client, session, "choices", async (s, now) => {
     const held = await s.get(client, "settings", client);
+    if (marketingUnread(held)) return unread;
     const cur: MarketingClientSettings = held.ok ? held.record
       : { client, replies: null, arabicCheck: true, changedAt: now };
     const w = await put(s, client, "settings", client, { ...cur, ...picked,

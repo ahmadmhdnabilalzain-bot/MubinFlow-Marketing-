@@ -3,7 +3,7 @@
 // kind. A handler that finds a part not connected ends the unit as
 // done with that note: a part that is off is a state, not a failure.
 import {
-  marketingWorker, type FinishJob, type FinishPayload,
+  marketingSendPass, marketingWorker, type FinishJob, type FinishPayload,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
 import type { MarketingTask } from "@payroll/contract";
@@ -13,12 +13,15 @@ import { watchPass, type AlertBook, type HealthPort, type Notifier }
 import {
   escalateAlarms, figuresJobs, type FigureDeps, type JobResult,
 } from "@payroll/marketing-worker-service";
+import { lapseIfDead } from "./threads-renew";
 
 /** What the handlers are built over. */
 export type Work = {
   ports: MarketingPorts; cap: MarketingCapabilities;
   figures: FigureDeps; now: () => string;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
+  /** Carries out the sends a person released. */
+  sends: ReturnType<typeof marketingSendPass>;
   /** The runner that really runs an agent, and its plan. */
   agent: Handler;
   /** Runs a queued act of finishing (`film_finish`); absent where the
@@ -26,6 +29,16 @@ export type Work = {
   finish?: (p: FinishPayload) => Promise<FinishJob>;
   /** The payment call-back, applied once; absent with no payments. */
   callback?: (body: string, signature: string) =>
+  Promise<{ ok: boolean; code?: string; message?: string }>;
+  /** LEDGER 4rp: takes a paid website order forward at once (the
+   * worker's `orderNow`); absent, the kind ends as "not connected" and
+   * the clock's tick takes the order on. */
+  startOrder?: (client: string, order: string) =>
+  Promise<{ ok: boolean; message?: string }>;
+  /** The content order's profile study (LEDGER 4um): reads the pages
+   * of an order and keeps the report; absent, the kind ends as "not
+   * connected" (the host has no reader for pages). */
+  study?: (client: string, order: string) =>
   Promise<{ ok: boolean; message?: string }>;
 };
 
@@ -66,6 +79,7 @@ export function kindHandlers(w: Work): Record<string, Handler> {
     "agent-run": w.agent,
     "due-action": job(async (u) => {
       const r = await worker.runClient({ client: u.client });
+      await w.sends.runClient(u.client);
       return r.ok ? { ok: true, result: { ran: r.results.length } }
         : { ok: false, retryable: true, cause: `worker: ${r.code}` };
     }),
@@ -85,6 +99,8 @@ export function kindHandlers(w: Work): Record<string, Handler> {
     "grant-renewal": job(async (u) => {
       const r = await w.ports.connector.refresh(w.cap.link, u.client,
         pay(u).platform as never);
+      if (!r.ok) await lapseIfDead(w.ports.store, u.client,
+        pay(u).platform, r.code, w.now());
       return r.ok ? { ok: true, result: { renewed: pay(u).platform } }
         : r.code === "not-linked"
           ? { ok: true, result: { notConnected: r.message } }
@@ -92,12 +108,34 @@ export function kindHandlers(w: Work): Record<string, Handler> {
             cause: `renew: ${r.code}` };
     }),
     "finish-act": finishHandler(w.finish),
+    "website-order-start": job(async (u) => {
+      if (!w.startOrder) return { ok: true, result: { notConnected:
+        "no order runner on this host: the next tick takes it" } };
+      const r = await w.startOrder(u.client, pay(u).order!);
+      if (r.ok && r.message) return { ok: true,
+        result: { notConnected: r.message } };
+      return r.ok ? { ok: true, result: { started: pay(u).order } }
+        : { ok: false, retryable: true, cause: `start: ${r.message}` };
+    }),
+    "profile-study": job(async (u) => {
+      if (!w.study) return { ok: true, result: { notConnected:
+        "no page reader on this host: the study waits" } };
+      const order = pay(u).order;
+      if (!order) return { ok: false, retryable: false,
+        cause: "study: no order in the unit" };
+      const r = await w.study(u.client, order);
+      return r.ok ? { ok: true, result: r.message
+        ? { notConnected: r.message } : { studied: order } }
+        : { ok: false, retryable: true, cause: `study: ${r.message}` };
+    }),
     "payment-callback": job(async (u) => {
       if (!w.callback) return { ok: true,
         result: { notConnected: "payments: no provider" } };
       const r = await w.callback(pay(u).body!, pay(u).signature!);
       return r.ok ? { ok: true, result: { applied: true } }
-        : { ok: false, retryable: false, cause: `pay: ${r.message}` };
+        // a provider not readable just now is asked again
+        : { ok: false, retryable: r.code === "not-connected",
+          cause: `pay: ${r.message}` };
     }),
   };
 }

@@ -266,7 +266,8 @@ export function marketingDue(input: MarketingDueInput): MarketingDueAnswer {
     newTotal: p.spend?.actions.find((x) => x.id === a.id)?.newTotal,
     record: a.allowedBy.by
       === "standing" ? p.records?.find((r) => r.id
-        === (a.allowedBy as { record: string }).record) : undefined }));
+        === (a.allowedBy as { record: string }).record
+        && r.client === a.client) : undefined }));
   for (const it of turns(due, p.lastServed)) {
     const why = replyBlock(p, it) ?? platformBlock(p, it, run)
       ?? recordBlock(it, today, run)

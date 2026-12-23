@@ -113,6 +113,16 @@ import {
   MarketingWebsiteCopy,
 } from "./marketing-art-website-copy";
 import {
+  MARKETING_CONCEPT_CARDS_HEADER,
+  MARKETING_CONCEPT_CARDS_SECTIONS,
+  MarketingConceptCardsDoc,
+} from "./marketing-art-concept-cards";
+import {
+  MARKETING_CARD_PREVIEW_HEADER,
+  MARKETING_CARD_PREVIEW_SECTIONS,
+  MarketingCardPreview,
+} from "./marketing-art-card-preview";
+import {
   MARKETING_CONCEPT_PREVIEW_HEADER,
   MARKETING_CONCEPT_PREVIEW_SECTIONS,
   MarketingConceptPreview,
@@ -233,6 +243,16 @@ export const MARKETING_STAGE_PRODUCTION = {
     schema: MarketingVideoDeliverable,
     sections: MARKETING_VIDEO_DELIVERABLE_SECTIONS,
     header: MARKETING_VIDEO_DELIVERABLE_HEADER,
+  },
+  "concept-cards": {
+    schema: MarketingConceptCardsDoc,
+    sections: MARKETING_CONCEPT_CARDS_SECTIONS,
+    header: MARKETING_CONCEPT_CARDS_HEADER,
+  },
+  "card-preview": {
+    schema: MarketingCardPreview,
+    sections: MARKETING_CARD_PREVIEW_SECTIONS,
+    header: MARKETING_CARD_PREVIEW_HEADER,
   },
   "concept-preview": {
     schema: MarketingConceptPreview,

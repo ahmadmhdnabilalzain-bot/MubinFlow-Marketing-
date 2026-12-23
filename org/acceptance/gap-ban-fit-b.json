@@ -1,0 +1,26 @@
+{
+  "unit": "GAP-BAN-FIT-B",
+  "branch": "claude/gap-ban-fit-b",
+  "sha": "1e1355e4",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy",
+    "4sd",
+    "4sf"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --test tools/web-gap-ban-fit-b.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/gap-ban-fit-b-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/reopen/gap-ban-fit-b-live.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [
+    "no door trace (only a model run through the door files one)"
+  ],
+  "status": "reopened",
+  "reason": "no model-call trace; owner kept the check",
+  "uiBans": "org/acceptance/runs/reopen/gap-ban-fit-b-uibans.txt"
+}

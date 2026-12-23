@@ -9,7 +9,16 @@ import { input, three } from "./council-kit";
 const OP = "operator-own", C = "rimal-cafe";
 const by = { kind: "agent", id: "creative-director" } as const;
 
-async function world() {
+const ORDER = `${C}-2026-12-01-31d`;
+const order = (state: "paid" | "awaiting-payment") => ({ id: ORDER,
+  client: C, period: { start: "2026-12-01", end: "2026-12-31", days: 31 },
+  tier: "website", lines: [{ kind: "service", description: "Website",
+    quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
+  grossFils: 100, creditFils: 0,
+  state, notices: [], createdAt: "2026-12-16T08:00:00.000Z" });
+
+/** A job on its own order; paid unless `state` says otherwise. */
+async function world(state: "paid" | "awaiting-payment" = "paid") {
   const store = marketingMemoryStore();
   let t = 0;
   const now = () => new Date(Date.UTC(2026, 11, 16, 9, 0, t++))
@@ -19,8 +28,9 @@ async function world() {
     at: now() });
   await store.create(C, "client-file", { client: C, number: "C-0042",
     strict: true, createdAt: now() });
+  await store.create(C, "signup-order", order(state) as never);
   const j = await marketingOpenJob(env, { client: C, kind: "website",
-    title: "Site", by });
+    title: "Site", order: ORDER, by });
   const job = j.ok ? j.job.number : "";
   return { env, store, job };
 }
@@ -58,5 +68,32 @@ describe("the council step on the host", () => {
     const r = await marketingRunCouncilStep(w.env, by, { client: C,
       jobNumber: w.job, input, members: three(), briefVersion: 1 });
     expect(r.ok ? "" : r.code).toBe("wrong-job");
+  });
+  it("4re: refuses on an unpaid order and runs nothing", async () => {
+    const w = await world("awaiting-payment");
+    let ran = false;
+    const r = await marketingRunCouncilStep(w.env, by, { client: C,
+      jobNumber: w.job, input: { ...input, job: w.job },
+      members: three(), briefVersion: 1,
+      run: async () => { ran = true; throw new Error("must not run"); } });
+    expect(r.ok ? "" : r.code).toBe("unpaid");
+    expect(ran).toBe(false);
+    expect(await docs(w)).toHaveLength(0);
+  });
+  it("4re: refuses on a job with no order at all", async () => {
+    const store = marketingMemoryStore();
+    const now = () => "2026-12-16T09:00:00.000Z";
+    const env: MarketingJobEnv = { store, now };
+    await store.create(OP, "client-number", { client: OP, n: 42,
+      owner: C, at: now() });
+    await store.create(C, "client-file", { client: C, number: "C-0042",
+      strict: true, createdAt: now() });
+    const j = await marketingOpenJob(env, { client: C, kind: "website",
+      title: "Site", by });
+    const job = j.ok ? j.job.number : "";
+    const r = await marketingRunCouncilStep(env, by, { client: C,
+      jobNumber: job, input: { ...input, job }, members: three(),
+      briefVersion: 1 });
+    expect(r.ok ? "" : r.code).toBe("unpaid");
   });
 });

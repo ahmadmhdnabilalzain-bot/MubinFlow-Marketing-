@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:logo",
+ "textHash": [
+  "8a082eeadfa1f5fa1eccc17502083badb3e328dbe492f5054e5b",
+  "871b865fb1af"
+ ],
+ "lines": [
+  {
+   "id": "client.logo.msg.concept",
+   "ar": [
+    "مفهوم الشعار {n} جاهز للاطّلاع. افتحه لاختياره أو ",
+    "أخبرنا بما تودّ تغييره."
+   ],
+   "en": [
+    "Logo concept {n} is ready to look at. Open it to ",
+    "pick it, or tell us what you would change."
+   ]
+  },
+  {
+   "id": "client.logo.msg.card",
+   "ar": [
+    "مسوّدة بطاقة العمل {n} جاهزة للاطّلاع. افتحها ",
+    "لاعتمادها أو أخبرنا بما نغيّره."
+   ],
+   "en": [
+    "Business card draft {n} is ready to look at. Open ",
+    "it to approve it or tell us what to change."
+   ]
+  },
+  {
+   "id": "client.logo.msg.reminder",
+   "ar": [
+    "حقيبة شعارك بانتظارك. افتحها لاعتمادها أو أخبرنا ",
+    "بما نغيّره. إن لم نسمع منك شيئًا فسنعدّها معتمدة ",
+    "عند بلوغ {hours} ساعة."
+   ],
+   "en": [
+    "Your logo kit is waiting for you. Open it to ",
+    "approve it or tell us what to change. If we hear ",
+    "nothing, we will treat it as approved at the ",
+    "{hours}-hour mark."
+   ]
+  },
+  {
+   "id": "client.logo.msg.reminder-regulated",
+   "ar": [
+    "حقيبة شعارك بانتظارك. افتحها لاعتمادها أو أخبرنا ",
+    "بما نغيّره. لن نعدّ سكوتك موافقة: حقيبتك تنتظر ",
+    "جوابك."
+   ],
+   "en": [
+    "Your logo kit is waiting for you. Open it to ",
+    "approve it or tell us what to change. We will not ",
+    "treat silence as approval: your kit waits for your ",
+    "answer."
+   ]
+  },
+  {
+   "id": "client.logo.msg.silence",
+   "ar": [
+    "لم نسمع منك شيئًا طوال {hours} ساعة، فعددنا حقيبة ",
+    "شعارك معتمدة وسنسلّمها الآن."
+   ],
+   "en": [
+    "We heard nothing for {hours} hours, so we have ",
+    "treated your logo kit as approved and will deliver ",
+    "it now."
+   ]
+  },
+  {
+   "id": "client.logo.msg.revising",
+   "ar": [
+    "نعمل الآن على التعديل الذي طلبته، وسنرسل لك النسخة ",
+    "الجديدة لتطّلع عليها."
+   ],
+   "en": [
+    "We are making the change you asked for. You will ",
+    "get the new version to look at."
+   ]
+  },
+  {
+   "id": "client.logo.msg.revision-used",
+   "ar": [
+    "استُخدمت جولتا التعديل لهذه القطعة. أي تعديل آخر ",
+    "يُعدّ قطعة جديدة: أخبرنا إن رغبت بها."
+   ],
+   "en": [
+    "Your two revision rounds for this piece are used. ",
+    "Another change would be a new piece: tell us if you ",
+    "want one."
+   ]
+  },
+  {
+   "id": "client.logo.msg.pick-locked",
+   "ar": [
+    "يمكنك تغيير اختيارك خلال {minutes} دقائق. بعدها ",
+    "يُقفل الاختيار ونبدأ العمل على حقيبتك."
+   ],
+   "en": [
+    "You can change your pick for {minutes} minutes. ",
+    "After that it is locked and we start on your kit."
+   ]
+  },
+  {
+   "id": "client.logo.msg.delivery",
+   "ar": [
+    "حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل ",
+    "وتوقيع البريد الإلكتروني وملف الختم وأدلّةً لمسجّل ",
+    "النطاق ومزوّد الاستضافة."
+   ],
+   "en": [
+    "Your logo kit is ready to download. It holds your ",
+    "logo, business cards, email signature, stamp ",
+    "artwork and guides for your domain registrar and ",
+    "host."
+   ]
+  },
+  {
+   "id": "client.logo.msg.working",
+   "ar": "نعمل الآن على {what}. توقّع أن يصلك ذلك بحلول {by}.",
+   "en": "We are now working on {what}. Expect it by {by}."
+  },
+  {
+   "id": "client.logo.msg.needs-you",
+   "ar": [
+    "دورك الآن: يرجى {step}. نواصل العمل خلال يوم من ",
+    "ردّك ونتوقع الانتهاء بحلول {by}."
+   ],
+   "en": [
+    "Your turn: please {step}. We carry on within a day ",
+    "of your reply, and expect to finish by {by}."
+   ]
+  },
+  {
+   "id": "client.logo.msg.finished",
+   "ar": "حقيبة شعارك مكتملة. شكرًا لتعاملك معنا.",
+   "en": [
+    "Your logo kit is complete. Thank you for working ",
+    "with us."
+   ]
+  },
+  {
+   "id": "client.logo.ask.default",
+   "ar": "اتخاذ الخطوة التالية",
+   "en": "take the next step"
+  },
+  {
+   "id": "client.logo.ask.intake",
+   "ar": "إخبارنا عن نشاطك في المحادثة القصيرة",
+   "en": "tell us about your business in the short chat"
+  },
+  {
+   "id": "client.logo.ask.brief-confirm",
+   "ar": "قراءة ملخص طلبك وتأكيده",
+   "en": "read your brief and confirm it"
+  },
+  {
+   "id": "client.logo.ask.payment",
+   "ar": "الدفع كاملًا ليبدأ العمل على التصميم",
+   "en": "pay in full, so the design work can start"
+  },
+  {
+   "id": "client.logo.ask.pick",
+   "ar": "اختيار مفهوم الشعار الذي يعجبك أكثر",
+   "en": "choose the logo concept you like best"
+  },
+  {
+   "id": "client.logo.ask.review",
+   "ar": "اعتماد حقيبة شعارك أو إخبارنا بما نغيّره",
+   "en": "approve your logo kit, or tell us what to change"
+  },
+  {
+   "id": "client.logo.auto.default",
+   "ar": "حقيبة شعارك",
+   "en": "your logo kit"
+  },
+  {
+   "id": "client.logo.auto.routes",
+   "ar": "مفاهيم شعارك",
+   "en": "your logo concepts"
+  },
+  {
+   "id": "client.logo.auto.routes-more",
+   "ar": "خمسة مفاهيم إضافية للشعار",
+   "en": "five more logo concepts"
+  },
+  {
+   "id": "client.logo.auto.adjust",
+   "ar": "تعديل المفهوم الذي اخترته",
+   "en": "the change to the concept you chose"
+  },
+  {
+   "id": "client.logo.auto.revise",
+   "ar": "التعديل الذي طلبته",
+   "en": "the change you asked for"
+  },
+  {
+   "id": "client.logo.auto.fix",
+   "ar": "تصحيح بياناتك",
+   "en": "the correction to your details"
+  },
+  {
+   "id": "client.logo.auto.kit",
+   "ar": "شعارك وبطاقات العمل والتوقيع والختم",
+   "en": "your logo, business cards, signature and stamp"
+  },
+  {
+   "id": "client.logo.auto.kit-gates",
+   "ar": "فحوصات حقيبتك",
+   "en": "the checks on your kit"
+  },
+  {
+   "id": "client.logo.auto.approval",
+   "ar": "الفحص الأخير لحقيبتك",
+   "en": "the final check of your kit"
+  },
+  {
+   "id": "client.logo.auto.delivery",
+   "ar": "الملف المضغوط الذي يضم أدلتك",
+   "en": "the zip with your guides"
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 4
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.logo.msg.concept",
+   "excerpt": "جاهز",
+   "message": [
+    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+    "أي ذو جهاز"
+   ],
+   "fix": "مُعدّ",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.logo.msg.card",
+   "excerpt": "مسوّدة بطاقة العمل",
+   "message": [
+    "syntax_125_mobtadaa_nakira_4: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب ببيت ",
+    "العالم\" تصبح \"ببيت العالم كتاب\" : \"بطاقة العمل ",
+    "مسوّدة\""
+   ],
+   "fix": "بطاقة العمل مسوّدة",
+   "clearedBecause": "misfire: a heading phrase, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.logo.ask.pick",
+   "excerpt": "الشعار الذي",
+   "message": "gender_0011_allati: هل تقصد \"الشعار التي\"?",
+   "fix": "الشعار التي",
+   "clearedBecause": "correct: الذي follows a masculine noun"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.logo.auto.kit-gates",
+   "excerpt": "فحوصات",
+   "message": "AR_SIMPLE_REPLACE: قل \"فحوص\"",
+   "fix": "فحوص",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  }
+ ]
+}

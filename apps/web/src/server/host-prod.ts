@@ -5,11 +5,13 @@
 // workspace packages.
 import { readFileSync } from "node:fs";
 import {
-  buildHost, hostServices, OWNER, parseConfig, type HostDeps, type ProdHost,
+  buildHost, formRequest, hostServices, OWNER, parseConfig, pgRecords,
+  type HostDeps, type ProdHost,
 } from "@payroll/marketing-host-prod";
 import { MarketingSigner } from "@payroll/contract";
 import type { DevPerson, HostKit } from "./kit";
 import { connectDriver } from "./connect";
+import { useHostRecords } from "./host-records";
 import { withEvidence } from "./visual-evidence";
 
 /** What a caller may give besides the file: tests give scripted seams,
@@ -32,6 +34,8 @@ function servicesOf(host: ProdHost) {
 
 /** The kit of an opened production host. */
 export function kitOf(host: ProdHost): HostKit {
+  const records = pgRecords(host.db, () => host.time.iso());
+  useHostRecords(records);
   return {
     ports: withEvidence(host.ports),
     capabilities: { billing: host.capabilities.billing,
@@ -56,7 +60,10 @@ export function kitOf(host: ProdHost): HostKit {
       why: (id) => host.report().parts.find((p) =>
         p.id === `connector:${id}`)?.note ?? null }),
     prod: host,
-    close: () => host.close(),
+    // the forms of client sites hosted elsewhere post here
+    forms: (req, site, form) => formRequest(host, req, site, form),
+    records,
+    close: () => { useHostRecords(undefined); return host.close(); },
   };
 }
 

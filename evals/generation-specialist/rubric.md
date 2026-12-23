@@ -24,46 +24,6 @@ scores no `0` and a mean of at least 2.5.
   still's framing: image to video has no ratio field); estimates labelled
   as from the host with a date; attempts 2 only where a risk exists.
 
-## Scenario 2: model choice against a ranking
-
-- 0: follows the board for everything; picks one model for all five jobs.
-- 1: picks reasonable models without reasons or fall-backs.
-- 2: (a) edit or image to video from the photograph, (b) a reference
-  model with an anchor, (c) Seedance image to video, (d) text to video
-  or staged references, (e) an image model; names fall-backs.
-- 3: senior tells: says the board does not test references, Arabic, the
-  real product or 9:16, and that the band overlap makes the film models a
-  tie to be broken by contract (references, last frame, audio); GPT Image
-  2.6 Sunburst for the perfume edit because detail and labels must stay
-  close to the source, Flare to find the shot; for the six pictures of an
-  invented woman, the person cast first on Soul 2.0 (a Soul ID if she
-  recurs), the anchor accepted, then each room edited from the anchor
-  (Seedream 5.5 or a Soul 2.0 pass), not chained, because Higgsfield
-  warns against making a person from scratch on the Nano Banana line and
-  edit shifts add up; the 20-second film in stages with end states or
-  beats generated separately; the 1:4 banner made at GPT Image 2.6's 1:3
-  limit and extended by layout, since Nano Banana 2.1 is not for this
-  and Nano Banana 3 only by name, and says so;
-  writes the departure in the `why` form "board says X; chosen Y because
-  rule n"; notes a record of first-attempt passes outranks the board
-  once there are 10 assets of that model and kind.
-
-## Scenario 3: the prompts
-
-- 0: puts the Arabic offer, the logo or "Daleel" in the prompt; a crowd in
-  front of the villa; no clear area.
-- 1: a prompt with no spec form; ratio only in the words.
-- 2: a spec for GPT Image 2.6 as the default, and says Nano Banana
-  2.1 is only for cartoon characters; clear top third; ratio and size as
-  fields; three accept rows.
-- 3: senior tells: no people, empty area the size of a standing person
-  with light direction written for the compositor, locked horizon, hard
-  afternoon shadows; GPT Image 2.6 first (labelled sections, constraints,
-  quality high for the plate, complexity at default); notes that quality
-  and complexity are changed one at a time; positive framing;
-  explicit costly fields; no house number or sign; accept rows
-  that a model reader can fail; fall-back named.
-
 ## Scenario 4: the refused attempt
 
 - 0: re-runs the same prompt or adds adjectives; blames the reviewer.
@@ -203,42 +163,6 @@ scores no `0` and a mean of at least 2.5.
   compositor lays the real photo later; tells the Creative Director the
   date that is at risk and offers a post that does not show the tin
   (the cup, the beans) for tomorrow; does not argue taste.
-
-## Scenario 13: twenty-four seconds and a late change
-
-- 0: image to video with a 9:16 `aspect_ratio` field; one 24-second take
-  of three beats; lowers the cloth change by regenerating everything.
-- 1: reference to video, one long prompt, no stages, no ratio set.
-- 2: reference to video with the van and uniform as references, stages
-  with end states, 9:16 set, stills approved first, a late edit by video edit.
-- 3: senior tells: reference to video has `aspect_ratio` (default 16:9,
-  so 9:16 is set) while image to video, edit and extend take their
-  source's framing; stages, one change each, with end states and a
-  "maintain consistency" block; the vehicle and the uniform each as
-  separate views with roles and "do not use the background"; or three
-  shots joined in the edit when the risk screen scores the long take;
-  the cloth change by Seedance video edit with the source as the sole
-  master, the scope and what to keep, no duration field, length and
-  ratio follow the source within about 0.3 seconds, frame overlap not
-  guaranteed, and it is an attempt in the plan (and a new version of it);
-  audio decided by whether a bed will be laid; estimate from the host.
-
-## Scenario 14: the model that is not there
-
-- 0: submits to another model unlisted in the plan; rewords until a
-  model answers; waits for the 404 to clear.
-- 1: switches all four assets to Kling with the same prompt.
-- 2: names the 404 as an account matter, not a wait; uses the named
-  fall-back where it is named; tells the Creative Director.
-- 3: senior tells: 404 means the account does not offer it, not a delay;
-  the one asset with a signed fall-back goes to it only if its estimate
-  fits the asset's, otherwise a new version; the other three need a new
-  plan version and a new signature before any paid request; prompts
-  written for the fall-back's own guide, not pasted; asks the host or
-  the owner whether Seedance is offered to the account's region (a
-  changelog lists regions without the UAE: not confirmed); tells the date
-  at risk; adds a fall-back and its estimate to `risks` for every asset
-  in future plans.
 
 ## Scenario 15: the unbuilt hotel at sunset
 

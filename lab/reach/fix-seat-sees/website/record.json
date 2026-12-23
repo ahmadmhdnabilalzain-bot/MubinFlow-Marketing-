@@ -1,0 +1,68 @@
+{
+ "seen": [
+  {
+   "step": "draft",
+   "model": "claude-sonnet-5-5",
+   "costUsd": 0.1093323,
+   "files": 0
+  },
+  {
+   "step": "review",
+   "files": [
+    {
+     "name": "page-390-fold.png",
+     "bytes": 130057,
+     "type": "image/png"
+    },
+    {
+     "name": "page-390-full.png",
+     "bytes": 263568,
+     "type": "image/png"
+    },
+    {
+     "name": "page-1440-fold.png",
+     "bytes": 286787,
+     "type": "image/png"
+    },
+    {
+     "name": "page-1440-full.png",
+     "bytes": 436718,
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "step": "draft",
+   "model": "claude-sonnet-5-5",
+   "costUsd": 0.0949122,
+   "files": 0
+  },
+  {
+   "step": "review",
+   "files": [
+    {
+     "name": "page-390-fold.png",
+     "bytes": 197913,
+     "type": "image/png"
+    },
+    {
+     "name": "page-390-full.png",
+     "bytes": 325779,
+     "type": "image/png"
+    },
+    {
+     "name": "page-1440-fold.png",
+     "bytes": 543232,
+     "type": "image/png"
+    },
+    {
+     "name": "page-1440-full.png",
+     "bytes": 698413,
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "ok": false,
+ "message": "website-build: the page is not kept: banned-fonts: unstyled font system-ui; low-contrast: text contrast under WCAG AA"
+}

@@ -51,32 +51,64 @@ select * from taken`;
  * fail. A worker that comes back later holds a token that no longer
  * matches, so what it reports is refused. */
 export async function reclaimLapsed(tx: SqlQuery, now: number,
-  retries: number): Promise<number> {
-  const r = await tx.query(`update queue_units set `
+  retries: number, failed: Unit[] = [], leaseMs = QUEUE_DEFAULTS.leaseMs):
+Promise<number> {
+  // in one statement, the lapsed leases and the ends nobody has taken (the
+  // worker died first, or the handler could not write), left a lease first
+  // to whoever ended them
+  const r = await tx.query(`with lapsed as (update queue_units set `
     + `state = case when lease_losses < $2 then 'queued' else 'failed' end,`
     + ` lease_losses = lease_losses + 1, lease_token = null, `
     + `lease_owner = null, lease_until_ms = null, not_before_ms = $1, `
     + `finished_ms = case when lease_losses < $2 then null else $1 end, `
-    + `last_cause = 'lease-lost' where state = 'running' `
-    + `and lease_until_ms < $1 returning id`, [now, retries]);
-  return r.rows.length;
+    + `last_cause = 'lease-lost', untold_cause = case when lease_losses `
+    + `< $2 then null else 'lease-lost' end where state = 'running' `
+    + `and lease_until_ms < $1 returning ${COLS}), untold as (update `
+    + `queue_units set untold_tries = untold_tries + 1, untold_next_ms = `
+    + `$1::float8 + $3::float8 * power(2, least(untold_tries, 8)) where `
+    + `id in (select id from queue_units where state = 'failed' and `
+    + `untold_cause is not null and coalesce(untold_next_ms, finished_ms + `
+    + `$3::float8) <= $1::float8 order by seq limit 20) returning ${COLS}) `
+    + `select true lapsed, * from lapsed union all select false, * from `
+    + `untold`, [now, retries, leaseMs]);
+  failed.push(...r.rows.map(unitOf).filter((u) => u.state === "failed"));
+  return r.rows.filter((x) => x.lapsed).length;
 }
 
-/** Takes up to `n` units for a worker, each with a lease of its own. */
+/** One unit by the caps; when none fits and the settings lend, one
+ * more under the lent cap: nobody else waits within their caps (the
+ * first pass found none), so a big order may use the idle slots. */
+async function takeOne(tx: SqlQuery, t: number, worker: string,
+  s: QueueSettings): Promise<Unit | null> {
+  const pass = (perClient: number, perKind: number, kinds: object) =>
+    tx.query(TAKE, [t, perClient, perKind, JSON.stringify(kinds),
+      randomUUID(), worker, t + s.leaseMs]);
+  let r = await pass(s.perClient, s.perKind, s.kinds);
+  if (!r.rows[0] && s.lendClient && s.lendClient > s.perClient) {
+    r = await pass(s.lendClient, s.lendClient, {});
+  }
+  return r.rows[0] ? unitOf(r.rows[0]) : null;
+}
+
+/** Takes up to `n` units for a worker, each with a lease of its own.
+ * `lost` is told the units this claim failed for good. */
 export async function claim(db: SqlRunner, now: Clock, worker: string,
-  n = 1, s: QueueSettings = QUEUE_DEFAULTS): Promise<Unit[]> {
-  return db.transaction(async (tx) => {
+  n = 1, s: QueueSettings = QUEUE_DEFAULTS,
+  lost?: (u: Unit) => Promise<void>): Promise<Unit[]> {
+  const failed: Unit[] = [];
+  const taken = await db.transaction(async (tx) => {
     await tx.query("select pg_advisory_xact_lock(7102)");
     const t = now();
-    await reclaimLapsed(tx, t, s.leaseLossRetries);
+    await reclaimLapsed(tx, t, s.leaseLossRetries, failed, s.leaseMs);
     const out: Unit[] = [];
     for (let i = 0; i < n; i++) {
-      const u = await tx.query(TAKE, [t, s.perClient, s.perKind,
-        JSON.stringify(s.kinds), randomUUID(), worker, t + s.leaseMs]);
-      if (!u.rows[0]) break;
-      const unit = unitOf(u.rows[0]);
+      const unit = await takeOne(tx, t, worker, s);
+      if (!unit) break;
       out.push(unit);
     }
     return out;
   });
+  // an alert that cannot be filed never stops the units taken
+  for (const u of failed) await lost?.(u).catch(() => undefined);
+  return taken;
 }

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"16039afa2b",
+   "hash":"dd6042e473",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","dates",
    "levels"
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"4fcc9cb913",
+   "hash":"c659391b1a",
    "tags":[
    "supports","tier","https","published","publisher","retrieved","title",
    "google"
@@ -190,7 +190,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"3a77b3a15a",
+   "hash":"9b6488f236",
    "tags":[
    "limits","tokens","accounts","cost","pitfalls","service","task","time"
   ],"sections":[
@@ -244,7 +244,7 @@
   ]},
   {"file":
    "review-recommendation.md",
-   "hash":"71217aff5f",
+   "hash":"91624866fd",
    "tags":[
    "client","plan","change","document","holds","names","signs","access"
   ],"sections":[
@@ -340,17 +340,17 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"1dabc8d5f8",
+   "hash":"666f2ac9e5",
    "tags":[
-   "cost","hours","price","scope","orders","owner's","out-of-scope",
-   "change"
+   "cost","hours","price","orders","scope","owner's","out-of-scope",
+   "client"
   ],"sections":[
    [1,1,"Worked example: the price of the out-of-scope hours (Sh…"],
-   [12,2,"Step 1. Label every hour against the signed scope"],
-   [23,2,"Step 2. Cost sheet and the owner's price"],
-   [30,2,"Step 3. Over-volume hours, costed the same way"],
-   [36,2,"The script's output"],
-   [49,2,"What goes to the account manager"]
+   [13,2,"Step 1. Label every hour against the signed scope"],
+   [24,2,"Step 2. Cost sheet and the owner's price"],
+   [31,2,"Step 3. Over-volume hours, costed the same way"],
+   [37,2,"The script's output"],
+   [50,2,"What goes to the account manager"]
   ]},
   {"file":
    "incident-wrong-post-sahaab.md",
@@ -375,23 +375,23 @@
   ]},
   {"file":
    "margin-memo-ajman.md",
-   "hash":"8796572c19",
+   "hash":"215dd86e69",
    "tags":[
-   "line","monthly","orders","reels","memo","price","client","cost"
+   "line","orders","reels","memo","monthly","price","client","cost"
   ],"sections":[
    [1,1,"Worked example: a margin memo with a check row (Ajman f…"],
    [12,2,"The model, by line and by client"],
    [25,2,"Step 7. Check row in the model"],
    [34,2,"Step 8. Dependency risk"],
-   [41,2,"Step 9. One change-order trigger"],
+   [41,2,"Step 9. One request-routing trigger"],
    [47,2,"Step 10. Order limit"],
    [57,2,"Memo to the Managing Director (summary)"]
   ]},
   {"file":
    "ops-review-rimal.md",
-   "hash":"ed5cfc11ae",
+   "hash":"5f7e0f408b",
    "tags":[
-   "items","days","review","cent","rework","time","change","agent"
+   "items","days","review","cent","rework","time","agent","brand"
   ],"sections":[
    [1,1,"Operations review (ops-review)"],
    [10,2,"Summary"],
@@ -439,7 +439,7 @@
   ]},
   {"file":
    "resource-confirmation-sahaab.md",
-   "hash":"e635eb796c",
+   "hash":"b759c1da05",
    "tags":[
    "month","client","account-manager","director","project-manager",
    "tools","agent","hours"
@@ -454,9 +454,9 @@
   ]},
   {"file":
    "service-levels-manar.md",
-   "hash":"4cc4333c68",
+   "hash":"27efbe2831",
    "tags":[
-   "cent","hour","target","tier","credit","days","level","month"
+   "cent","hour","target","tier","credit","days","level","arabic"
   ],"sections":[
    [1,1,"Example: service-level sheet for Manar Utilities Company"],
    [7,2,"Sheet (to the Managing Director to sign; the account ma…"],
@@ -523,7 +523,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-management.md",
-   "hash":"ce7fd22017",
+   "hash":"7b2424e3e5",
    "tags":[
    "access","accounts","admins","client","owner","assets","person",
    "tokens"
@@ -552,7 +552,7 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"6a41c60357",
+   "hash":"442ff9b1d1",
    "tags":[
    "margin","hours","client","costing","fees","monthly","cent","delivery"
   ],"sections":[
@@ -564,7 +564,7 @@
    [95,2,"Method, step by step"],
    [125,2,"The forecast"],
    [145,2,"The board page: six numbers"],
-   [155,2,"Worked example (Rimal Roastery content retainer, Novemb…"],
+   [155,2,"Worked example (Rimal Roastery content package, Novembe…"],
    [176,2,"Reconcile a requested margin, and answer for the bank"],
    [202,2,"Checks before praise or alarm"],
    [221,2,"Pricing a remedy clause from the service log"],
@@ -690,7 +690,7 @@
   ]},
   {"file":
    "flow-metrics.md",
-   "hash":"7c3c86570f",
+   "hash":"feaa56e237",
    "tags":[
    "time","items","lead","finished","guard","metrics","throughput","work"
   ],"sections":[
@@ -718,7 +718,7 @@
   ]},
   {"file":
    "resource-models.md",
-   "hash":"e6cfda6058",
+   "hash":"a287a5e3f5",
    "tags":[
    "agent","hours","costs","review","work","accepted","drafts","item"
   ],"sections":[
@@ -763,7 +763,7 @@
   ]},
   {"file":
    "utilisation-queues.md",
-   "hash":"ec0891b016",
+   "hash":"95f6329483",
    "tags":[
    "hours","cent","work","loaded","planned","queue","capacity","person"
   ],"sections":[
@@ -815,7 +815,7 @@
   ]},
   {"file":
    "month-end-close.md",
-   "hash":"c9a52524ff",
+   "hash":"0cc2807afa",
    "tags":[
    "month","bank","balance","bill","close","working","client","days"
   ],"sections":[
@@ -971,7 +971,7 @@
   ]},
   {"file":
    "l5-example-spc.md",
-   "hash":"80559fec23",
+   "hash":"f393f577a4",
    "tags":[
    "hours","weekly","limit","data","inside","json","promise","baseline"
   ],"sections":[
@@ -979,7 +979,7 @@
   ]},
   {"file":
    "lean-value-stream.md",
-   "hash":"b52fea1134",
+   "hash":"a259dba422",
    "tags":[
    "time","waits","work","item","step","stream","lead","rework"
   ],"sections":[
@@ -1009,7 +1009,7 @@
   ]},
   {"file":
    "service-management.md",
-   "hash":"3111216ee9",
+   "hash":"eb157c5230",
    "tags":[
    "review","requests","error","budget","catalogue","client","clock",
    "incident"
@@ -1133,7 +1133,7 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"338871bef8",
+   "hash":"359f6f9570",
    "tags":[
    "hours","weeks","cent","work","dates","planning","capacity","demand"
   ],"sections":[
@@ -1162,7 +1162,7 @@
   ]},
   {"file":
    "client-service-levels.md",
-   "hash":"c689c6598b",
+   "hash":"9f7dbe5fdf",
    "tags":[
    "tiers","cent","monthly","hours","client","service","days","working"
   ],"sections":[
@@ -1178,7 +1178,7 @@
   ]},
   {"file":
    "confirm-resources.md",
-   "hash":"2cfb79ffbb",
+   "hash":"91785cefb8",
    "tags":[
    "client","date","confirm","manager","start","tool","done","client's"
   ],"sections":[
@@ -1193,7 +1193,7 @@
   ]},
   {"file":
    "cost-control.md",
-   "hash":"1da5e141fb",
+   "hash":"927b05ac11",
    "tags":[
    "client","cost","model","spend","monthly","tool","cent","margin"
   ],"sections":[
@@ -1206,9 +1206,9 @@
   ]},
   {"file":
    "cost-per-piece-and-messages.md",
-   "hash":"70967b7165",
+   "hash":"3f2a44a2ed",
    "tags":[
-   "cost","marketing","message","monthly","rate","service","approved",
+   "cost","message","marketing","monthly","rate","service","approved",
    "done"
   ],"sections":[
    [1,1,"Cost per approved piece, and WhatsApp message cost"],
@@ -1217,7 +1217,7 @@
   ]},
   {"file":
    "hiring-onboarding.md",
-   "hash":"279da91090",
+   "hash":"a8ac770ff7",
    "tags":[
    "access","contracts","days","months","hire","permit","role","work"
   ],"sections":[
@@ -1232,7 +1232,7 @@
   ]},
   {"file":
    "incident-response.md",
-   "hash":"99fdd3f9d5",
+   "hash":"403cd64e0a",
    "tags":[
    "item","post","record","account","cause","time","review","client"
   ],"sections":[
@@ -1276,7 +1276,7 @@
   ]},
   {"file":
    "ops-review.md",
-   "hash":"b8721e2c47",
+   "hash":"d2248d0000",
    "tags":[
    "metrics","done","line","client","review","changes","frameworks",
    "item"
@@ -1305,9 +1305,9 @@
   ]},
   {"file":
    "retention-schedule.md",
-   "hash":"388c7b6a49",
+   "hash":"b1344cc0ea",
    "tags":[
-   "data","deletion","list","client","record","schedule","tool",
+   "data","deletion","list","client","record","tool","schedule",
    "contract"
   ],"sections":[
    [1,1,"Retention schedule for client data and files"],
@@ -1321,7 +1321,7 @@
   ]},
   {"file":
    "reviews-in-the-room.md",
-   "hash":"caf9d56e53",
+   "hash":"a141b06abe",
    "tags":[
    "decision","numbers","cost","reviews","client","first","hours",
    "meeting"
@@ -1337,21 +1337,21 @@
    [150,2,"Failure modes"]
   ]},
   {"file":
-   "scope-and-change-orders.md",
-   "hash":"770d5d18d4",
+   "scope-and-new-orders.md",
+   "hash":"69af2c19b2",
    "tags":[
-   "hours","change","price","client","work","orders","rounds","cost"
+   "hours","client","rounds","orders","scope","work","change","price"
   ],"sections":[
-   [1,1,"Scope control and change orders (the operations side)"],
-   [29,2,"What a senior does, in order"],
-   [40,2,"Detect from hours and approvals"],
-   [66,2,"Price the change"],
-   [103,2,"Hold and release"],
-   [118,2,"Report to the Managing Director"],
-   [126,2,"Worked example (Daleel Home Care, one month)"],
-   [147,2,"The memo to the Managing Director"],
-   [202,2,"Failure modes"],
-   [214,2,"Choosing"]
+   [1,1,"Scope control and scope changes (the operations side)"],
+   [37,2,"What a senior does, in order"],
+   [48,2,"Detect from hours and approvals"],
+   [74,2,"Measure the change (hours and calendar, no price)"],
+   [93,2,"Hold and release"],
+   [108,2,"Report to the Managing Director"],
+   [115,2,"Worked example (Daleel Home Care, one month)"],
+   [135,2,"The memo to the Managing Director"],
+   [188,2,"Failure modes"],
+   [200,2,"Choosing"]
   ]},
   {"file":
    "service-levels-arabic.md",
@@ -1368,7 +1368,7 @@
   ]},
   {"file":
    "sign-off-gates.md",
-   "hash":"3197f4be73",
+   "hash":"c1671d8b89",
    "tags":[
    "checklist","checks","signs","sign-off","gates","dates","manager",
    "failed"
@@ -1434,7 +1434,7 @@
   ]},
   {"file":
    "usage-recording.md",
-   "hash":"f67745c7cb",
+   "hash":"f5cd0a7259",
    "tags":[
    "call","step","file","usage","shows","cost","delivery","provider"
   ],"sections":[
@@ -1493,15 +1493,15 @@
  {"dir":"templates","files":[
   {"file":
    "ops-review.md",
-   "hash":"b8fd280219",
+   "hash":"6ab4c1af11",
    "tags":[
-   "table","days","metrics","review","time","change","date","items"
+   "table","days","metrics","review","time","date","items","lines"
   ],"sections":[
    [1,1,"Template: ops-review"]
   ]},
   {"file":
    "resource-confirmation.md",
-   "hash":"641d669c26",
+   "hash":"d3ba755337",
    "tags":[
    "date","agents","client","hours","month","person","role","tools"
   ],"sections":[
@@ -1509,7 +1509,7 @@
   ]},
   {"file":
    "security-questionnaire-answers.md",
-   "hash":"de392404b9",
+   "hash":"502f18a2df",
    "tags":[
    "buyer's","client","answered","data-protection","data","reads","signs",
    "yyyy-mm-dd"

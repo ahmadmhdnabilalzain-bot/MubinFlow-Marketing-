@@ -27,7 +27,7 @@
         "status-report",
         "task-log",
         "work-request",
-        "change-order",
+        "request-routing",
         "brand-guidelines",
         "creative-direction",
         "creative-brief",
@@ -96,7 +96,6 @@
     {
       "id": "search-optimisation",
       "name": "SEO, GEO, AEO, AIO and SXO",
-      "nameAr": "SEO وGEO وAEO وAIO وSXO",
       "description": [
         [
           "SEO: Ranking in Google search results."
@@ -118,28 +117,7 @@
           "leads them to get in touch."
         ]
       ],
-      "descriptionAr": [
-        [
-          "SEO: الظهور في نتائج بحث Google."
-        ],
-        [
-          "GEO: أن يُذكر اسمك في الإجابات التي تقدمها",
-          "المساعدات الذكية."
-        ],
-        [
-          "AEO: أن تظهر إجابتك مباشرة عندما يطرح الناس",
-          "سؤالهم."
-        ],
-        [
-          "AIO: الظهور في الملخص الذي يعرضه Google أعلى",
-          "نتائجه."
-        ],
-        [
-          "SXO: أن تجيب الصفحة التي يصل إليها الزائر عن",
-          "سؤاله وتقوده إلى التواصل."
-        ]
-      ],
-      "available": false,
+      "available": true,
       "artifacts": [
         "assessment-search",
         "seo-audit",
@@ -192,6 +170,8 @@
         "website-brief",
         "website-concept",
         "concept-preview",
+        "concept-cards",
+        "card-preview",
         "council-record",
         "website-concept-pictures",
         "website-motion-choice",
@@ -209,6 +189,7 @@
       "available": false,
       "artifacts": [
         "proposal",
+        "proposal-draft",
         "cost-model",
         "security-questionnaire-answers",
         "resource-confirmation",
@@ -221,7 +202,7 @@
     {
       "id": "logo-identity",
       "name": "Logo and identity",
-      "available": false,
+      "available": true,
       "artifacts": [
         "logo-brief",
         "logo-routes",
@@ -230,7 +211,7 @@
     },
     {
       "id": "standalone",
-      "name": "One service sold alone",
+      "name": "One service ordered on its own",
       "available": false,
       "artifacts": [
         "service-plan",
@@ -268,7 +249,6 @@
     {
       "id": "logo",
       "name": "Logo & Brand Identity",
-      "nameAr": "الشعار والهوية البصرية",
       "approvers": [
         "account-manager",
         "creative-director",
@@ -336,7 +316,6 @@
     {
       "id": "website",
       "name": "Website Design & Build",
-      "nameAr": "تصميم وبناء المواقع",
       "approvers": [
         "account-manager",
         "creative-director",
@@ -397,7 +376,6 @@
     {
       "id": "profile",
       "name": "Company Profile & Business Kit",
-      "nameAr": "ملف الشركة وأدوات الأعمال",
       "approvers": [
         "account-manager",
         "creative-director",

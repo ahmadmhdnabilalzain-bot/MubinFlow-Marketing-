@@ -14,7 +14,7 @@ async function newClient(w: W, name = "Rimal Cafe") {
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
   const c = await w.flow.complete({
     mobile: "0500000001",
-    email: "o@example.test",
+    email: "o@example.test", proof: s.proof,
     business: name, terms: w.texts.terms.version,
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
@@ -58,7 +58,7 @@ describe("a study fee of AED 250.00", () => {
       const s = await w.flow.startStudy(client);
       if (!s.ok || !s.order) throw new Error("no study order");
       expect(s.order.netFils).toBe(25_000);
-      expect(s.order.vat.amountFils).toBe(0);
+      expect("vat" in s.order).toBe(false);
       expect(s.order.grossFils).toBe(25_000);
       expect(await mayStudy(w.book, client, 25_000))
         .toMatchObject({ ok: false, code: "unpaid" });

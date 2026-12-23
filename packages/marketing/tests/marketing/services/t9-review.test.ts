@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingToolHost } from "../../../src/marketing";
+import { marketingRenderDrop }
+  from "../../../src/marketing/services/toolhost-render-ledger";
 import { said, submission } from "./m2a-kit";
 import { ask, maker, scene, t9Rig, type T9Rig } from "./t9-kit";
 
@@ -104,8 +106,24 @@ describe("media_render: what is stored and counted", () => {
     const { host } = await maker(r);
     await host.call("media_render", scene());
     await host.call("media_render", scene());
-    expect((await jobs(r)).every((j: any) => j.state === "refused"))
-      .toBe(true);
+    const [one, two] = await jobs(r);
+    const f: any = await r.ports.files.put("demo-bakery", { purpose: "other",
+      bytes: new TextEncoder().encode("shared"), extension: "json" });
+    const env = { ports: r.ports, run: { client: "demo-bakery" } } as never;
+    const point = async (id: string, ref: string) => {
+      const g: any = await r.ports.store.get("demo-bakery", "media-job", id);
+      await r.ports.store.replace("demo-bakery", "media-job",
+        { ...g.record, requestSheet: ref }, g.version);
+    };
+    const there = async () => (await r.ports.files.read("demo-bakery",
+      f.ref)).ok;
+    await point(one.id, f.ref);
+    await point(two.id, f.ref);
+    await marketingRenderDrop(env, one, f.ref);
+    expect(await there()).toBe(true);
+    await point(two.id, "demo-bakery/other/else.json");
+    await marketingRenderDrop(env, one, f.ref);
+    expect(await there()).toBe(false);
   });
   it("cuts off a renderer that always fails", async () => {
     const r = await t9Rig({ media: { badShape: true }, failedRenders: 3 });
@@ -120,7 +138,7 @@ describe("media_render: what is stored and counted", () => {
   });
   it("has a bound per piece above the per-task bounds", async () => {
     const r = await t9Rig({ renders: { stills: 100, draft: 100,
-      final: 100 } });
+      final: 100 }, pieceRenders: { draft: 12 } });
     for (let t = 0; t < 7; t += 1) {
       const { host } = await r.run(t % 2 ? "film-editor" : "graphic-designer",
         t % 2 ? "video-deliverable" : "design-deliverable", "k1",

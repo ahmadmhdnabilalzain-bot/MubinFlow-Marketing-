@@ -3,13 +3,13 @@
 ## Trigger
 
 After the client approved a profile or kit item, a fact changes, the
-client asks for the one included revision, or asks for more.
+client asks for the two included rounds, or asks for more.
 
 ## Inputs
 
 The signed data sheet and its version, the job record, the client's
-message, the terms they accepted (one free revision of clear, workable
-feedback; more is a change order).
+message, the terms they accepted (two rounds of clear, workable
+feedback; more is a new order).
 
 ## Steps
 
@@ -27,9 +27,9 @@ feedback; more is a change order).
    feedback is clear and listed as numbered points.
 4. Apply the revision once, to all affected items, and note what moved.
    Done when each numbered point has a result against it.
-5. Second revision or more: it is a change order, a second charge by
-   the same path, estimated by the costing analyst. Done when the client
-   has accepted the change order before work starts.
+5. A request beyond the two revision rounds (4qr): it is a new order,
+   paid in advance through the account manager. Done when the client
+   has accepted the new order before work starts.
 6. Printed items already ordered: warn that a change after a run
    costs a reprint at the client's expense; the printer's quote is the
    price. Done when the client has acknowledged it.
@@ -72,8 +72,8 @@ An hour per change of fact; half a day per revision round.
 ## Choosing
 
 - New version of the sheet: a change of fact. Misfit: counting it as
-  the free revision.
-- One free revision for clear, workable feedback: a style change.
+  a counted round.
+- Two rounds for clear, workable feedback: a style change.
   Misfit: contradictory feedback, which goes back for a choice.
 - Ask the client's authorised person to stop the run: a file already at
   the printer. Misfit: contacting the printer ourselves.

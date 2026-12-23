@@ -1,59 +1,74 @@
 {
   "artifact": "concept-preview",
   "body": {
-    "fingerprint": "6ee556939b290",
+    "fingerprint": "6560bf9b30102",
     "previews": [
       {
         "concept": "council-1",
-        "headline": "Arabic first, English its equal / بالعربية أولاً، وبالإنجليزية على قدم المساواة",
-        "outcome": "held",
-        "rounds": 1,
-        "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "headline": "One platform. A system for every sector.",
+        "image": "docs/concept-preview/council-1/preview.png",
+        "prompt": "docs/concept-preview/council-1/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
-        "costUsd": 0
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.199
       },
       {
         "concept": "council-2",
-        "headline": "Live means live",
-        "outcome": "held",
-        "rounds": 1,
-        "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "headline": "Every part of your company, one system.",
+        "image": "docs/concept-preview/council-2/preview.png",
+        "prompt": "docs/concept-preview/council-2/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
-        "costUsd": 0
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.2005
       },
       {
         "concept": "council-3",
-        "headline": "Approved.",
-        "outcome": "held",
-        "rounds": 1,
-        "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "headline": "Your clients, your team, one platform.",
+        "image": "docs/concept-preview/council-3/preview.png",
+        "prompt": "docs/concept-preview/council-3/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
-        "costUsd": 0
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.1928
       },
       {
         "concept": "council-4",
-        "headline": "Quiet by design.",
-        "outcome": "held",
-        "rounds": 1,
-        "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "headline": "All-in-one systems where work arrives ready.",
+        "image": "docs/concept-preview/council-4/preview.png",
+        "prompt": "docs/concept-preview/council-4/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
-        "costUsd": 0
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.1915
       },
       {
         "concept": "council-5",
-        "headline": "Start where you stand",
-        "outcome": "held",
-        "rounds": 1,
-        "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "headline": "Marketing you approve, piece by piece.",
+        "image": "docs/concept-preview/council-5/preview.png",
+        "prompt": "docs/concept-preview/council-5/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
-        "costUsd": 0
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.1922
       }
     ],
-    "costUsd": 0
+    "costUsd": 0.7612
   }
 }

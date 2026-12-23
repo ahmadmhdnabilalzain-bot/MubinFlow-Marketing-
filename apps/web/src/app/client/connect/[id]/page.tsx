@@ -1,22 +1,82 @@
 import { getTranslations } from "next-intl/server";
 import { withBase } from "../../../../lib/base-path";
 import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Badge } from "../../../../components/ui/badge";
 import { Card } from "../../../../components/ui/card";
-import { platformParam } from "../../../../lib/platforms";
+import { platformParam, signsAlone } from "../../../../lib/platforms";
 import { kit } from "../../../../server/host";
 import { requireClientPerson } from "../../../../server/seat";
 import { setupOf } from "../../../../server/data/mine-setup";
 import { disconnectPlatform } from "../../actions";
 import { Button } from "../../../../components/ui/button";
 import { pageTitle } from "../../../../lib/page-title";
+import { ADS_PLATFORMS } from "@payroll/contract";
+import { loadServer } from "../../../../server/load";
+
+const ADS_DOOR = "../../../../packages/host-prod/src/ads-accounts.ts";
+type AdsDoor = { adsAccountsOver(h: unknown): Promise<
+  { off: string } | { buttons(c: string, o: string):
+  Promise<{ platform: string; url: string }[]> }> };
+
+/** The ads connect button of this platform for the order in the
+ * address: only where the client ticked it, with the ads, comments and
+ * messages rights; none when it is not ticked or the door is off. */
+async function adsButton(platform: string, order: string | undefined,
+  client: string): Promise<string | null> {
+  const prod = (await kit()).prod;
+  if (!order || !prod) return null;
+  try {
+    const m = await loadServer<AdsDoor>(ADS_DOOR);
+    const door = await m.adsAccountsOver(prod);
+    if ("off" in door) return null;
+    const all = await door.buttons(client, order);
+    return all.find((b) => b.platform === platform)?.url ?? null;
+  } catch { return null; }
+}
+
+/** The page of one ticked ads platform: the rights asked (ads, comments
+ * and messages), then one button to the platform's own sign-in. No
+ * password is asked here. A platform not ticked has no button. */
+async function adsPage(id: string, order: string | undefined) {
+  const seat = await requireClientPerson();
+  // Google Ads signs in here, not at the other service, when it is on
+  if (id === "google" && !(await kit()).connect.why("google-ads")) {
+    redirect("/client/connect/google-ads");
+  }
+  const t = await getTranslations("me.connect");
+  const url = await adsButton(id, order, seat.client);
+  if (!url) return notFound();
+  return <div className="rise mx-auto max-w-md">
+    <h1 className="text-3xl font-semibold tracking-tight">
+      {t("title", { p: id })}</h1>
+    <Card className="mt-4"><p className="text-sm" data-testid="consent">
+      {t("adsConsent", { p: id })}</p>
+    <p className="mt-2 text-sm">{t("adsWhat")}</p>
+    <ul className="mt-1 list-disc ps-5 text-sm text-ink-2">
+      <li>{t("adsRightAds")}</li><li>{t("adsRightReads")}</li>
+      <li>{t("adsRightMessages")}</li></ul>
+    <p className="mt-2 text-sm">{t("adsEnd")}</p></Card>
+    <a href={url} data-testid="agree-ads" className={
+      "mt-4 flex min-h-12 items-center justify-center rounded-xl "
+      + "bg-accent px-4 font-medium text-accent-ink"
+    }>{t("agree", { p: id })}</a>
+  </div>;
+}
 
 export const generateMetadata = pageTitle("clientConnectId");
 
-export default async function Connect({ params }:
-  { params: Promise<{ id: string }> }) {
-  const platform = platformParam((await params).id);
+export default async function Connect({ params, searchParams }:
+  { params: Promise<{ id: string }>;
+    searchParams?: Promise<{ order?: string }> }) {
+  const raw = (await params).id;
+  const order = (await searchParams)?.order;
+  // an ads platform of the ads order's form: its own page, one button
+  if ((ADS_PLATFORMS as readonly string[]).includes(raw)) {
+    return adsPage(raw, order);
+  }
+  const platform = platformParam(raw);
   const seat = await requireClientPerson();
   const t = await getTranslations("me.connect");
   const p = await getTranslations("me.setup.platform");
@@ -25,8 +85,11 @@ export default async function Connect({ params }:
   const typed = v?.links.find((l) => l.platform === platform)?.url;
   const linked = v?.connections.find((c) => c.platform === platform
     && c.state === "linked");
-  const why = (await kit()).connect.why(platform);
+  const { connect } = await kit();
+  const why = connect.why(platform);
   const name = p(platform);
+  const lapsed = v?.connections.some((c) => c.platform === platform
+    && c.state === "lapsed");
   return <div className="rise mx-auto max-w-md">
     <Link href="/client/setup?step=platforms" className={
       "mb-4 inline-flex min-h-11 items-center gap-1 text-sm text-ink-2"
@@ -38,16 +101,26 @@ export default async function Connect({ params }:
       <p className="flex items-center gap-2 font-medium">
         <ShieldCheck aria-hidden className="text-accent" />{t("what")}</p>
       <ul className="mt-2 list-disc ps-5 text-sm text-ink-2">
-        <li>{t("reads")}</li><li>{t("posts")}</li><li>{t("never")}</li>
+        {platform === "google-ads" ? <>
+          <li>{t("adsRightAds")}</li><li>{t("adsRightFigures")}</li></>
+          : <><li>{t("reads")}</li><li>{t("posts")}</li>
+            <li>{t("never")}</li></>}
       </ul>
       <p className="mt-3 text-sm" data-testid="consent">
         {t("consent", { p: name })}</p>
     </Card>
+    {lapsed ? <p role="alert" data-testid="lapsed"
+      className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
+      {t("ended", { p: name })}</p> : null}
     {linked ? <Card className="mt-4" data-testid="linked">
       <Badge tone="accent">{t("linked")}</Badge>
       <p dir="ltr" className="mt-2 text-sm">{linked.label}</p>
       {linked.lapsesOn ? <p className="text-xs text-ink-3">
         {t("lapses", { on: linked.lapsesOn })}</p> : null}
+      {platform === "google-ads" ? <Link data-testid="gads-account"
+        href="/client/connect/google-ads-account" className={
+          "mt-2 inline-flex min-h-11 items-center text-sm font-medium"}>
+        {t("chooseAccount")}</Link> : null}
       <form action={disconnectPlatform} className="mt-3">
         <input type="hidden" name="platform" value={platform} />
         <Button type="submit" variant="outline" size="sm">
@@ -55,9 +128,11 @@ export default async function Connect({ params }:
     </Card> : why ? <p role="status" data-testid="not-available"
       className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
       {t("notAvailable")}</p>
-      : !typed ? <p role="status" data-testid="need-address"
+      : !signsAlone(platform)
+        && (!typed || connect.unnamed(platform, typed)) ? <p role="status"
+        data-testid="need-address"
         className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
-        {t("needAddress")}</p>
+        {t(typed ? "needName" : "needAddress")}</p>
         : <a href={withBase(`/client/connect/${platform}/go`)}
           data-testid="agree" className={
             "mt-4 flex min-h-12 items-center justify-center rounded-xl "

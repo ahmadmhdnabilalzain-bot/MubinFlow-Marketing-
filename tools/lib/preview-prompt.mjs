@@ -13,8 +13,14 @@ import path from 'node:path';
 import { signedProblems, SIGNED_NOTE } from './concept-signed.mjs';
 import { producedFaults } from './make-facts.mjs';
 import { DESIGN_NOTE, NAMES_NOTE } from './make-concept.mjs';
+import { factsRules } from './preview-facts.mjs';
 
 export const WRITER = 'generation-specialist';
+/** The judge's seat (LEDGER 4qf): it reads each image. */
+export const JUDGE = 'creative-director';
+/** The length the writer is asked for: 90% of the hard limit, so a
+ * small overshoot still stands (am-37); the gate keeps the hard limit. */
+export const targetOf = (limit) => Math.floor(limit * 0.9);
 /** Arabic, Supplement, Extended-A, Presentation Forms A and B. */
 export const ARABIC = new RegExp('[\\u0600-\\u06FF\\u0750-\\u077F'
   + '\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]');
@@ -30,18 +36,20 @@ export function writerModel(root) {
   return m;
 }
 
+/** The writer's rules; %BAR%, %NAV% and %STATUS% are filled from the
+ * order's own facts (preview-facts), never from a client's name. */
 const RULES = [
   'Answer with the image prompt alone: plain text, no title, no '
   + 'commentary, no code fence.',
   'The image is the concept\'s FIRST SCREEN as a landscape 16:9 desktop '
   + 'shot, not the whole page: the page sits inside a browser window '
-  + '(traffic-light dots, an address bar reading mubinflow.ae) or on a '
+  + '(traffic-light dots, %BAR%) or on a '
   + 'desktop monitor on a calm desk, on a quiet ground, in studio light '
   + 'with depth and a soft glow in the concept\'s accent colour. Show '
   + 'the header and the hero only; no later section and no footer.',
   'The header has the wordmark at the left, five or six short menu '
-  + 'items and one or two buttons at the right. The hero is at the '
-  + 'left: a small label pill, a large two- or three-line headline, one '
+  + 'items (%NAV%) and one or two buttons at the right. The hero is '
+  + 'at the left: a small label pill, a large two- or three-line headline, one '
   + 'lead sentence, a filled main button and an outlined second button, '
   + 'and one short proof line under them. At the right is one large '
   + 'rendered 3D centrepiece that stands for the concept\'s idea (glass, '
@@ -51,10 +59,10 @@ const RULES = [
   + 'in the concept\'s `layout` order.',
   'The headline is the concept\'s English headline word for word. The '
   + 'main button, menu items, label pill, proof line and card labels use '
-  + 'only what the signed facts give (product names, Live / Coming '
-  + 'soon, the contact page); never a figure or status the facts do not '
-  + 'give. Make no claim of compliance, certification or regulator '
-  + 'acceptance anywhere (LEDGER 4qj).',
+  + 'only what the signed facts give (product names, the contact page; '
+  + '%STATUS%); never a figure or status the facts do not give. Make no '
+  + 'claim of compliance, certification or regulator acceptance '
+  + 'anywhere.',
   'For the first screen give the concept\'s layout, its colours as hex '
   + 'values written #RRGGBB (name every colour of the palette, and each '
   + 'text colour with the ground it sits on), its type (the families '
@@ -77,19 +85,26 @@ const RULES = [
   + 'or invented.',
   'Our own words never use the word "AI". State no figure, claim, '
   + 'product, status or page that the signed facts do not give.',
-  'Keep the prompt within %LIMIT% characters.',
+  'Keep the prompt within %LIMIT% characters; shorter is better.',
 ];
 
 /** The task for one concept. `i`: { concept, shared, context, refs
- * (labels), limit, fix (reasons from the gates or the judge) }. */
+ * (labels), limit, fix (reasons from the gates or the judge), pf (the
+ * order's own address, menu and status words) }. */
 export function writerTask(i) {
   const draft = i.concept.pagePicture?.prompt;
-  const rules = RULES.join('\n- ').replace('%LIMIT%', String(i.limit));
+  const f = factsRules(i.pf);
+  const rules = RULES.join('\n- ').replace('%LIMIT%',
+    String(targetOf(i.limit))).replace('%BAR%', f.bar)
+    .replace('%NAV%', f.nav).replace('%STATUS%', f.st);
   const palette = (i.concept.palette ?? []).map((h) => `#${h}`).join(' ');
   const back = i.fix?.length ? `\n\nYour last prompt went back. Fix every `
     + `one of these and answer with the whole prompt again:\n${
-      i.fix.map((f, n) => `${n + 1}. ${f}`).join('\n')}` : '';
-  return `Write the image prompt of one landing concept (LEDGER 4qf).\n- ${
+      i.fix.map((x, n) => `${n + 1}. ${x}`).join('\n')}` : '';
+  return `Write the image prompt of one landing concept. The prompt never `
+    + 'uses the banned words, not even to forbid them: no neon, no pure '
+    + 'black or #000, no stock source, no emoji; say the wanted colour '
+    + `and light instead.\n- ${
     rules}\n\nPalette hex values to name: ${palette}\nReference images, `
     + `in order: ${i.refs.join('; ') || 'none'}\n\n${NAMES_NOTE} `
     + `${SIGNED_NOTE} ${DESIGN_NOTE}\n\n${i.shared}\n\n${i.context}\n\n`
@@ -131,6 +146,21 @@ function pseudoConcept(c, prompt) {
     suite: { how: '' }, pagePicture: { prompt: '' } };
 }
 
+/** The picture door's word bans (4sd), asked here so a fault is a
+ * revision and not a lost concept: the image prompt never holds them,
+ * even to forbid them (code refuses the whole prompt). */
+export const banFaults = (p) => [
+  [/\bneon\b|glow(?:ing)? (?:purple|cyan|magenta)/i, 'the word neon or a '
+    + 'purple, cyan or magenta glow (4sd)'],
+  [/#0{3}\b|#0{6}\b|pure black/i, 'pure black or #000 (4sd)'],
+  [/stock (?:photo|image)|shutterstock|getty|unsplash|adobe stock/i,
+    'a stock picture source (4sd)'],
+  [/\p{Extended_Pictographic}/u, 'an emoji (4sd)']]
+  .filter(([re]) => re.test(p)).map(([, w]) => `the prompt holds ${w}; `
+    + 'the picture door refuses it even in a "no ..." sentence: say what '
+    + 'you want instead (the deep ink ground, a cool light, a flat paper '
+    + 'surface)');
+
 /** Every fault of a prompt, in plain words; [] when it stands. `i`:
  * { prompt, concept, order, suite, m, limit }. */
 export function promptFaults(i) {
@@ -139,14 +169,15 @@ export function promptFaults(i) {
   if (p.trim() === '') return ['the prompt is empty'];
   const a = p.match(new RegExp(ARABIC.source, 'g'));
   if (a) out.push(`the prompt holds ${a.length} Arabic letter(s) `
-    + `("${a.slice(0, 6).join('')}"); no Arabic goes into an image prompt `
-    + '(LEDGER 4qg): write the English page');
+    + `("${a.slice(0, 6).join('')}"); no Arabic goes into an image prompt; `
+    + 'write the English page');
   if (AI_WORD.test(p)) out.push('the prompt says "AI"; our own words '
-    + 'never use the word (LEDGER 4kl)');
+    + 'never use the word');
+  out.push(...banFaults(p));
   const claim = p.match(CLAIM_WORD);
   if (claim) out.push(`the prompt says "${claim[0]}"; no claim of `
     + 'compliance, certification or regulator acceptance appears '
-    + 'anywhere (LEDGER 4qj)');
+    + 'anywhere');
   const up = p.toUpperCase();
   const lost = (i.concept.palette ?? []).filter((h) => !new RegExp(
     `(?<![0-9A-F])${h.toUpperCase()}(?![0-9A-F])`).test(up));
@@ -158,6 +189,7 @@ export function promptFaults(i) {
     .map((x) => x.replace(/^concept [^:]+: /, '')));
   out.push(...producedFaults(i.m, i.order, p));
   if (p.length > i.limit) out.push(`the prompt is ${p.length} characters; `
-    + `the limit is ${i.limit}`);
+    + `the limit is ${i.limit}: cut at least ${p.length - targetOf(
+      i.limit)} characters`);
   return out;
 }

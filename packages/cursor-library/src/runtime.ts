@@ -32,6 +32,8 @@ export type MarketingCursorMounted = {
 };
 
 const HOVER = "a,button,[data-cursor]";
+/** Nothing goes on moving by itself for longer than this. */
+const REST_S = 4.5;
 
 export function marketingCursorOffReason(h: MarketingCursorHints):
   string | null {
@@ -79,8 +81,11 @@ export function marketingMountCursorDef(stage: HTMLElement,
   }
   const cv = document.createElement("canvas");
   cv.setAttribute("aria-hidden", "true");
+  // Labels are placed from their left edge, also on a right-to-left page.
+  cv.setAttribute("dir", "ltr");
   cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;"
     + "pointer-events:none;z-index:2147483000";
+  const placed = stage.style.position;
   if (getComputedStyle(stage).position === "static")
     stage.style.position = "relative";
   stage.append(cv);
@@ -93,7 +98,7 @@ export function marketingMountCursorDef(stage: HTMLElement,
   let inst = make();
   const budget = new FrameBudget(opts.budget);
   const native = stage.style.cursor;
-  let raf = 0, stopped = false, hidden = false;
+  let raf = 0, stopped = false, hidden = false, touched = 0;
   const sel = opts.hoverSelector ?? HOVER;
   const pos = (e: PointerEvent): [number, number] => {
     const r = stage.getBoundingClientRect();
@@ -106,11 +111,13 @@ export function marketingMountCursorDef(stage: HTMLElement,
   const now = (): number => performance.now() / 1000;
   const move = (e: PointerEvent): void => {
     if (e.pointerType === "touch") return;
-    tr.move(...pos(e), now()); tr.setHover(hoverOf(stage, e, sel));
+    touched = now();
+    tr.move(...pos(e), touched); tr.setHover(hoverOf(stage, e, sel));
     wake();
   };
   const down = (e: PointerEvent): void => {
-    if (e.pointerType !== "touch") { tr.press(...pos(e), now()); wake(); }
+    if (e.pointerType === "touch") return;
+    touched = now(); tr.press(...pos(e), touched); wake();
   };
   const up = (): void => tr.release();
   const leave = (): void => { tr.leave(); tr.setHover(null); };
@@ -136,13 +143,34 @@ export function marketingMountCursorDef(stage: HTMLElement,
       state.mode = "off"; state.reason = "slow";
       g.clearRect(0, 0, cv.width, cv.height); give(); return;
     }
+    // a still or departed pointer: what moves on its own comes to rest
+    if (ms / 1000 - touched >= REST_S) return;
     if (f.inside || inst.alive?.() === true) wake();
   };
   const wake = (): void => {
     if (!raf && !stopped && !hidden && !document.hidden)
       raf = requestAnimationFrame(tick);
   };
-  const vis = (): void => { budget.setHidden(document.hidden); wake(); };
+  const vis = (): void => {
+    budget.setHidden(document.hidden);
+    // a frame already asked for is not drawn once the page is hidden
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    wake();
+  };
+  // a new box or pixel ratio while the pointer rests: drawn again once
+  const boxed = typeof ResizeObserver === "function"
+    ? new ResizeObserver(() => wake()) : null;
+  boxed?.observe(stage);
+  globalThis.addEventListener?.("resize", wake);
+  // Less motion asked for while the page is open: the cursor goes.
+  const calm = opts.hints?.reducedMotion === undefined
+    ? globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") : null;
+  const settle = (): void => {
+    if (!calm?.matches || hidden || stopped) return;
+    cancelAnimationFrame(raf); state.mode = "off";
+    state.reason = "reduced-motion"; cv.remove(); give();
+  };
+  calm?.addEventListener?.("change", settle);
   on("pointermove", move); on("pointerdown", down);
   on("pointerup", up); on("pointerleave", leave);
   document.addEventListener("visibilitychange", vis);
@@ -152,11 +180,17 @@ export function marketingMountCursorDef(stage: HTMLElement,
     get frames() { return state.frames; },
     update(next) {
       s = marketingCursorNormalise(schema, next);
+      // Given up for good: nothing is put back on the page.
+      if (hidden || stopped) return;
       inst.dispose?.(); inst = make(); wake();
     },
     stop() {
       stopped = true; cancelAnimationFrame(raf); cv.remove(); showNative();
-      inst.dispose?.();
+      boxed?.disconnect();
+      globalThis.removeEventListener?.("resize", wake);
+      if (!hidden) inst.dispose?.();
+      stage.style.position = placed;
+      calm?.removeEventListener?.("change", settle);
       off("pointermove", move); off("pointerdown", down);
       off("pointerup", up); off("pointerleave", leave);
       document.removeEventListener("visibilitychange", vis);

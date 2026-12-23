@@ -24,30 +24,30 @@ first two follow.
 3. **Scope**: deliverables as nouns with counts and frequency ("8
    short videos a month", not "social content").
 4. **Assumptions**: facts the price depends on (access provided within
-   five working days, one free revision in three days).
+   five working days, two rounds in three days).
 5. **Exclusions**: named things that look included but are not (media
    spend, stock licences, translation beyond English and Arabic,
    photography, platform fees).
 6. **Timeline**: start, first deliverable, first report; dates, not
    weeks, once access is granted.
-7. **Fees and billing**: fee, billing date, payment term, VAT shown
-   separately, currency, late-payment position.
+7. **Fees and billing**: fee, billing date, payment term, no tax
+   line (4ru), currency, late-payment position.
 8. **Change control**: how extra work is raised, priced and approved;
-   extra work is a change order, the owner's price, paid first; who can approve
+   extra work is a new order, the owner's price, paid first; who can approve
    on the client side.
 9. **Governance**: named contacts, meeting rhythm, reporting date,
    escalation route, and the AI-use statement from
    [AI-operated agency](ai-operated-agency.md).
 10. **Terms**: fixed term, no auto-renewal, payment in advance final
-    (4ea), ownership of accounts and content, confidentiality,
+    (4qr), ownership of accounts and content, confidentiality,
     liability limit, governing law and forum, data protection.
 
 ## Rules that decide margin
 
 - Every deliverable has a count. An uncounted deliverable is unlimited.
-- One free revision with clear, workable feedback (4ea). A rework or a
-  new direction is a change order.
-- A change order is quoted from a new sheet, the owner's price, and paid first
+- Two rounds with clear, workable feedback (4qr). A new direction after the pick
+  is refused: the pick is locked (4rk).
+- A new order is quoted from a new sheet, the owner's price, and paid first
   before work starts.
 - Media spend is never in the fee line and is never held by the agency
   ([media money](media-money-and-transparency.md)).
@@ -60,7 +60,7 @@ first two follow.
 - The client owns its accounts, pixels, domains, creative made for it
   and the audience data; the agency licenses its templates and tools.
   State that ad accounts are in the client's name from day one.
-- Term and exit (4ea): a fixed term, no auto-renewal; payment in
+- Term and exit (4qr): a fixed term, no auto-renewal; payment in
   advance is final and there is no cancellation. A renewal is a new
   agreement. For a project, payment is by milestone with the final
   instalment on delivery. A clause that lets a party end early is not a
@@ -76,7 +76,7 @@ on any draft that carries a way out:
 
 1. **Read every clause that lets any party end early**, however mutual
    and however long the notice (30, 60 or 90 days; "for convenience";
-   "either party may end"). Each is a cancellation right (4ea). Done
+   "either party may end"). Each is a cancellation right (4qr). Done
    when each is listed with its clause number and notice period.
 2. **Ask who can use it.** A client above the concentration cap
    ([agency economics](agency-economics.md)) leaving at will is the
@@ -91,7 +91,7 @@ on any draft that carries a way out:
 5. **End with what the memo cannot judge as law**, each point tagged
    [unverified]; counsel reads the final words.
 
-Worked (invented): an Abu Dhabi logistics client, AED 38,000 a month,
+Worked (invented): an Abu Dhabi logistics client, AED 38,000 per period,
 31% of agency fees (cap 25%). Draft clause table:
 
 | Cl. | Reading | Reply |
@@ -179,10 +179,10 @@ client type.
 
 ## Worked mini-example
 
-A retainer of AED 9,000 a month includes "twelve LinkedIn posts, one
+A package of AED 9,000 per period includes "twelve LinkedIn posts, one
 monthly report, one 45-minute call". Assumption: briefs by the 25th.
 Exclusion: paid media, design of a new brand identity. A request for
-two extra carousels is a change order from a new sheet, the owner's price,
+two extra carousels is a new order from a new sheet, the owner's price,
 paid first and approved by the named client contact before work starts.
 
 ## Failure modes
@@ -206,7 +206,7 @@ Pick the document by the buyer [judgment].
 - A short proposal (result, scope, counts, price, terms) fits a small
   buyer who decides alone. It does not fit procurement.
 - A full statement of work fits a project with deliverables,
-  acceptance and change control. Does not fit a retainer: write a
+  acceptance and change control. Does not fit a package: write a
   service schedule instead.
 - Near alternative: a deck. Why not: it holds no terms; send the
   paper with it.

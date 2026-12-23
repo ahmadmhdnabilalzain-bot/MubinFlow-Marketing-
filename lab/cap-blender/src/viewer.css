@@ -1,6 +1,6 @@
 .poster { position: fixed; inset: 0; width: 100%; height: 100%;
   object-fit: cover; z-index: 0; }
-.split { position: fixed; top: 0; bottom: 0; width: 44px; margin-left: -22px;
+.split { position: fixed; top: 0; bottom: 0; width: 44px; margin-inline-start: -22px;
   z-index: 3; cursor: ew-resize; touch-action: none; }
 .split i { position: absolute; left: 21px; top: 0; bottom: 0; width: 2px;
   background: var(--ink); opacity: .55; }

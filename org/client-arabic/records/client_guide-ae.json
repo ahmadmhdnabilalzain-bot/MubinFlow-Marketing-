@@ -1,0 +1,1124 @@
+{
+ "version": 1,
+ "subject": "client:guide-ae",
+ "textHash": [
+  "6d8611c5ec5f43ddf8d510242f5daa59a7a31564f38e07d195d7",
+  "c4a7b5397c4b"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-ae.title",
+   "ar": "أسماء النطاقات `.ae`: توجيه اسم النطاق إلى موقعك",
+   "en": [
+    ".ae domain names: point your domain name to your ",
+    "website"
+   ]
+  },
+  {
+   "id": "client.guide-ae.intro",
+   "ar": [
+    "تُشترى الأسماء المنتهية باللاحقة `.ae` عبر شركات ",
+    "تسجيل معتمدة لدى سجل النطاقات في دولة الإمارات. ",
+    "والخطوات واحدة أيًّا كانت شركة التسجيل المعتمدة ",
+    "التي تستخدمها."
+   ],
+   "en": [
+    "Names ending in `.ae` are bought through registrars ",
+    "that the UAE registry accredits. The steps are the ",
+    "same whichever accredited registrar you use."
+   ]
+  },
+  {
+   "id": "client.guide-ae.s1",
+   "ar": [
+    "حدّد شركة التسجيل لديك. وإن لم تكن لديك شركة بعد، ",
+    "فتنشر الهيئة العامة لتنظيم قطاع الاتصالات والحكومة ",
+    "الرقمية (TDRA) قائمة بالشركات المعتمدة في صفحات ",
+    "`aeDA`. وتُظهر القائمة الإماراتية التي قرأناها (آخر ",
+    "تحديث 20/08/2025) du، وEtisalat، وBUZINESSWARE، ",
+    "وGate Hills، وHost Arabia، وAEserver، وفيها تبويبات ",
+    "أخرى لحماة العلامات التجارية والشركات الدولية. ",
+    "والقائمة ليست توصية."
+   ],
+   "en": [
+    "Find your registrar. If you have none yet, the TDRA ",
+    "publishes a list of accredited registrars on its ",
+    "`aeDA` pages. The UAE list we read (last updated ",
+    "20/08/2025) shows du, Etisalat, BUZINESSWARE, Gate ",
+    "Hills, Host Arabia and AEserver, and it has further ",
+    "tabs for brand protectors and international ",
+    "registrars. The list is not a recommendation."
+   ]
+  },
+  {
+   "id": "client.guide-ae.s2",
+   "ar": [
+    "سجّل الدخول إلى منطقة العملاء لدى شركة التسجيل ",
+    "وافتح قائمة أسماء نطاقاتك."
+   ],
+   "en": [
+    "Sign in to your registrar's client area and open ",
+    "the list of your domain names."
+   ]
+  },
+  {
+   "id": "client.guide-ae.s3",
+   "ar": [
+    "افتح اسم نطاقك `.ae` وابحث عن موضع تعديل سجلات DNS ",
+    "الخاصة به. ويتوقف ذلك على الجهة التي تشير إليها ",
+    "خوادم الأسماء: أداة «DNS Management» لدى شركة ",
+    "التسجيل، أو «Zone Editor» في cPanel لدى جهة ",
+    "الاستضافة، أو مزوّد آخر مثل Cloudflare."
+   ],
+   "en": [
+    "Open your `.ae` domain name and find where its DNS ",
+    "records are edited. It depends on where your name ",
+    "servers point: the registrar's `DNS Management`, ",
+    "your host's `Zone Editor` in cPanel, or another ",
+    "provider such as Cloudflare."
+   ]
+  },
+  {
+   "id": "client.guide-ae.s4",
+   "ar": [
+    "إذا سألتك شركة التسجيل عن إنشاء DNS لاسم النطاق ",
+    "فأكّد ذلك؛ إذ لا يعمل أي سجل قبل ذلك."
+   ],
+   "en": [
+    "If the registrar asks whether to create DNS for the ",
+    "domain name, confirm. No record works until that is ",
+    "done."
+   ]
+  },
+  {
+   "id": "client.guide-ae.s5",
+   "ar": [
+    "أضف سجل `A` للاسم الرئيس وسجل `CNAME` للعنوان `www` ",
+    "بالقيم التي زوّدتك بها جهة الاستضافة، ثم احفظ."
+   ],
+   "en": [
+    "Add the `A` record for the main name and the ",
+    "`CNAME` record for `www` with the values from your ",
+    "host, then save."
+   ]
+  },
+  {
+   "id": "client.guide-ae.s6",
+   "ar": [
+    "انتظر قليلًا؛ فقد ذكرت صفحة المساعدة لدى إحدى شركات ",
+    "التسجيل التي اطلعنا عليها أن التغييرات تسري عادةً ",
+    "خلال ساعتين تقريبًا."
+   ],
+   "en": [
+    "Wait. At one registrar whose help page we read, ",
+    "changes usually work within a couple of hours."
+   ]
+  },
+  {
+   "id": "client.guide-ae.n1",
+   "ar": [
+    "قد يؤدي تعديل سجل `A` أو `MX` الخاطئ أو حذفه إلى ",
+    "توقف موقعك أو بريدك الإلكتروني. وإن لم تكن متأكدًا ",
+    "فاطلب من دعم شركة التسجيل أن يضيف السجلات نيابةً ",
+    "عنك."
+   ],
+   "en": [
+    "Editing or deleting the wrong `A` or `MX` record ",
+    "can take your website or email offline. If you are ",
+    "not sure, ask your registrar's support to add the ",
+    "records for you."
+   ]
+  },
+  {
+   "id": "client.guide-ae.n2",
+   "ar": [
+    "لكل شركة تسجيل شاشاتها الخاصة. فإن لم تكن شركتك ",
+    "مذكورة هنا فابحث عن «DNS» أو «DNS Management» أو ",
+    "«Zone Editor» في إعدادات اسم النطاق."
+   ],
+   "en": [
+    "Each registrar has its own screens. If yours is not ",
+    "shown here, look for `DNS`, `DNS Management` or ",
+    "`Zone Editor` in the settings of the domain name."
+   ]
+  }
+ ],
+ "date": "2026-12-20T22:25:31.111Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "416a7160d822e26b212b24be491bd913b451e69a4128a151b117",
+    "135971942302"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.title",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.intro",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s2",
+       "excerpt": "نطاقاتك",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "نطافاتك",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s5",
+       "excerpt": "بالقيم التي",
+       "message": "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?\n      ",
+       "fix": "بالقيم الذي",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s6",
+       "excerpt": "التسجيل التي",
+       "message": "gender_0010_alladhi: هل تقصد \"التسجيل الذي\"?\n      ",
+       "fix": "التسجيل الذي",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.n1",
+       "excerpt": "متأكدًا",
+       "message": [
+        "word_use_0005_muta2akid: يفضل أن يقال:\n        ",
+        "\"متحقِّقا\"\n        \"متيقِّنا\"\nمتيقن أو متحقق بدلا ",
+        "من متأكد"
+       ],
+       "fix": "متحقِّقا",
+       "ref": "F6"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-ae.title",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F7"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.intro",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F8"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.intro",
+       "excerpt": "التسجيل المعتمدة",
+       "message": "agreement: gender does not agree",
+       "ref": "F9"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.s2",
+       "excerpt": "نطاقاتك",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F10"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.s3",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F11"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-ae.s3",
+       "fault": [
+        "`DNS Management` is a menu or tool name shown on ",
+        "the provider's screen, so it must sit inside « » ",
+        "like «Zone Editor» in the same line. It is in ",
+        "backticks, and the line is inconsistent."
+       ],
+       "fix": [
+        "افتح اسم نطاقك `.ae` وابحث عن موضع تعديل سجلات DNS ",
+        "الخاصة به. ويتوقف ذلك على الجهة التي تشير إليها ",
+        "خوادم الأسماء: أداة «DNS Management» لدى شركة ",
+        "التسجيل، أو «Zone Editor» في cPanel لدى جهة ",
+        "الاستضافة، أو مزوّد آخر مثل Cloudflare."
+       ]
+      },
+      {
+       "line": "client.guide-ae.n2",
+       "fault": [
+        "`DNS` and `DNS Management` are screen labels ",
+        "written in backticks instead of « », while «Zone ",
+        "Editor» in the same line is correct."
+       ],
+       "fix": [
+        "لكل شركة تسجيل شاشاتها الخاصة. فإن لم تكن شركتك ",
+        "مذكورة هنا فابحث عن «DNS» أو «DNS Management» أو ",
+        "«Zone Editor» في إعدادات اسم النطاق."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "النطاقات is correct standard Arabic, and the ",
+        "Hunspell dictionary simply lacks it."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": "same word, correct."
+      },
+      {
+       "ref": "F3",
+       "because": "نطاقاتك is correct, with the same dictionary gap."
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "التي correctly refers to the plural non-human ",
+        "\"القيم\", so the suggested «الذي» would be wrong."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "التي correctly refers to the plural \"شركات التسجيل\" ",
+        "in \"إحدى شركات التسجيل التي\", so the suggested ",
+        "«الذي» would be wrong."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "متأكدًا is standard and acceptable. The suggestion ",
+        "is a style preference, not an error."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": "the lexicon gap; النطاقات is correct."
+      },
+      {
+       "ref": "F8",
+       "because": "same word, correct."
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"المعتمدة\" agrees with the feminine \"شركة\", so the ",
+        "gender flag is a false positive."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": "نطاقاتك is correct."
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "خوادم is the correct plural of خادم, and the ",
+        "lexicon simply lacks it."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:22:15.564Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "8f3982ff4b56bd3d59d3d98c74cd31fb4aba3e13d4e9463a4c4b",
+    "98b23fc6cf05"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.title",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.intro",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s2",
+       "excerpt": "نطاقاتك",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "نطافاتك",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s5",
+       "excerpt": "بالقيم التي",
+       "message": "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?\n      ",
+       "fix": "بالقيم الذي",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s6",
+       "excerpt": "التسجيل التي",
+       "message": "gender_0010_alladhi: هل تقصد \"التسجيل الذي\"?\n      ",
+       "fix": "التسجيل الذي",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.n1",
+       "excerpt": "متأكدًا",
+       "message": [
+        "word_use_0005_muta2akid: يفضل أن يقال:\n        ",
+        "\"متحقِّقا\"\n        \"متيقِّنا\"\nمتيقن أو متحقق بدلا ",
+        "من متأكد"
+       ],
+       "fix": "متحقِّقا",
+       "ref": "F6"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-ae.title",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F7"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.intro",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F8"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.intro",
+       "excerpt": "التسجيل المعتمدة",
+       "message": "agreement: gender does not agree",
+       "ref": "F9"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.s2",
+       "excerpt": "نطاقاتك",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F10"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.s3",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F11"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"النطاقات\" is correctly spelled, and the ",
+        "spellchecker simply lacks the word."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": "same as F1; the word is a correct plural."
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"نطاقاتك\" is a correct plural with a pronoun ",
+        "suffix, and the checker's suggestion is wrong."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"القيم\" is a non-human plural, which takes the ",
+        "feminine singular \"التي\", so the line is correct."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"شركات التسجيل التي\" is a non-human plural followed ",
+        "by feminine \"التي\", which is correct."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"متأكدًا\" is standard, accepted usage in Modern ",
+        "Standard Arabic, and the checker's suggestion is ",
+        "only a stylistic preference."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "same as F1; the lexicon lacks the word, and ",
+        "\"النطاقات\" is not an error."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": "same as F1."
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"المعتمدة\" modifies the feminine \"شركة\", not ",
+        "\"التسجيل\", so it agrees."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": "same as F3."
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "\"خوادم\" is a correct plural of \"خادم\", and the ",
+        "lexicon simply lacks it."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:22:59.514Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-ae.s1",
+       "fault": [
+        "حدّد شركة التسجيل لديك. وإن لم تكن لديك شركة بعد، ",
+        "فتنشر الهيئة العامة لتنظيم قطاع الاتصالات والحكومة ",
+        "الرقمية (TDRA) قائمة بالشركات المعتمدة في صفحات ",
+        "`aeDA`. وتُظهر القائمة الإماراتية التي قرأناها (آخر ",
+        "تحديث 20/08/2025) du، وEtisalat، وBUZINESSWARE، ",
+        "وGate Hills، وHost Arabia، وAEserver، وفيها تبويبات ",
+        "أخرى لحماة العلامات التجارية والشركات الدولية. ",
+        "والقائمة ليست توصية."
+       ]
+      },
+      {
+       "line": "client.guide-ae.n1",
+       "fault": [
+        "the subject of the verb is \"دعم\" (support), which ",
+        "is masculine, but the verb is the feminine \"تضيف\"."
+       ],
+       "fix": [
+        "قد يؤدي تعديل سجل `A` أو `MX` الخاطئ أو حذفه إلى ",
+        "توقف موقعك أو بريدك الإلكتروني. وإن لم تكن متأكدًا ",
+        "فاطلب من دعم شركة التسجيل أن يضيف السجلات نيابةً ",
+        "عنك. CLEAR F1 \"النطاقات\" is the correct spelling ",
+        "and the standard term for domains. The suggestion ",
+        "\"النطافات\" is a dictionary gap, not a fix. CLEAR F2 ",
+        "Same as F1. CLEAR F3 \"نطاقاتك\" is correctly spelled ",
+        "(النطاق plus the plural and the possessive). This ",
+        "is the same dictionary gap. CLEAR F4 \"القيم\" is a ",
+        "plural of a non-human noun, so it takes the ",
+        "feminine singular \"التي\". The suggestion \"الذي\" ",
+        "would be wrong. CLEAR F5 \"التي\" refers to \"إحدى ",
+        "شركات\", which is feminine, so \"التي\" is correct. ",
+        "The suggestion \"الذي\" would be wrong. CLEAR F6 ",
+        "\"متأكدًا\" is accepted in current Modern Standard ",
+        "Arabic and is clear to readers. Preferring ",
+        "\"متيقّنًا\" is a matter of style, not a fault. CLEAR ",
+        "F7 Same as F1. The lexicon lacks this word, but it ",
+        "is correct MSA. CLEAR F8 Same as F1. CLEAR F9 ",
+        "\"المعتمدة\" agrees with \"شركة\" (feminine), not with ",
+        "\"التسجيل\", so the agreement is correct. CLEAR F10 ",
+        "Same as F3. CLEAR F11 \"خوادم\" is the established ",
+        "plural of \"خادم\" in computing (\"خوادم الأسماء\" ",
+        "means name servers). It is correct MSA that the ",
+        "lexicon does not list."
+       ]
+      },
+      {
+       "line": "client.guide-ae.s1",
+       "fault": [
+        "حدّد شركة التسجيل لديك. وإن لم تكن لديك شركة بعد، ",
+        "فتنشر الهيئة العامة لتنظيم قطاع الاتصالات والحكومة ",
+        "الرقمية (TDRA) قائمة بالشركات المعتمدة في صفحات ",
+        "`aeDA`. وتُظهر القائمة الإماراتية التي قرأناها (آخر ",
+        "تحديث 20 أغسطس 2025) du، Etisalat، BUZINESSWARE، ",
+        "Gate Hills، Host Arabia، AEserver، وفيها تبويبات ",
+        "أخرى لحماة العلامات التجارية والشركات الدولية. ",
+        "والقائمة ليست توصية. CLEAR F1 ",
+        "[client.guide-ae.title] \"النطاقات\" is the correct ",
+        "plural of نطاق, the standard Arabic term for a ",
+        "domain. The suggestion \"النطافات\" is a non-word. ",
+        "CLEAR F2 [client.guide-ae.intro] \"النطاقات\" is the ",
+        "correct plural of نطاق (domain). The suggested ",
+        "\"النطافات\" is a non-word. CLEAR F3 ",
+        "[client.guide-ae.s2] \"نطاقاتك\" is the plural of ",
+        "نطاق with the second-person pronoun, spelled ",
+        "correctly. The suggested \"نطافاتك\" is a non-word. ",
+        "CLEAR F4 [client.guide-ae.s5] \"القيم\" is a ",
+        "non-human plural, which takes a feminine singular ",
+        "relative. \"التي\" is correct and \"الذي\" would be ",
+        "wrong. CLEAR F5 [client.guide-ae.s6] The relative ",
+        "refers to \"إحدى شركات التسجيل\", which is feminine. ",
+        "\"التي\" is correct and \"الذي\" would be wrong. CLEAR ",
+        "F6 [client.guide-ae.n1] \"متأكدًا\" is established, ",
+        "correct Modern Standard Arabic. \"متيقنًا\" is only a ",
+        "stylistic preference, so this is not a fault. CLEAR ",
+        "F7 [client.guide-ae.title] \"النطاقات\" is missing ",
+        "from the tool's lexicon, but it is a correct, ",
+        "standard Modern Standard Arabic technical plural. ",
+        "CLEAR F8 [client.guide-ae.intro] \"النطاقات\" is a ",
+        "lexicon gap only. The word is correct Modern ",
+        "Standard Arabic. CLEAR F9 [client.guide-ae.intro] ",
+        "In \"شركة التسجيل المعتمدة\", the adjective qualifies ",
+        "the head noun of the construct, شركة, which is ",
+        "feminine. The agreement is correct. CLEAR F10 ",
+        "[client.guide-ae.s2] \"نطاقاتك\" is a lexicon gap ",
+        "only. The word is correct Modern Standard Arabic. ",
+        "CLEAR F11 [client.guide-ae.s3] \"خوادم\" is the ",
+        "standard plural of خادم (server) and is in common ",
+        "technical use in Modern Standard Arabic. This is a ",
+        "lexicon gap, not an error."
+       ]
+      },
+      {
+       "line": "client.guide-ae.title",
+       "fault": [
+        "F1 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-ae.intro",
+       "fault": [
+        "F2 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-ae.s2",
+       "fault": [
+        "F3 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "نطافاتك"
+      },
+      {
+       "line": "client.guide-ae.s5",
+       "fault": [
+        "F4 was neither cleared nor put right: ",
+        "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?\n      "
+       ],
+       "fix": "بالقيم الذي"
+      },
+      {
+       "line": "client.guide-ae.s6",
+       "fault": [
+        "F5 was neither cleared nor put right: ",
+        "gender_0010_alladhi: هل تقصد \"التسجيل الذي\"?\n      "
+       ],
+       "fix": "التسجيل الذي"
+      },
+      {
+       "line": "client.guide-ae.title",
+       "fault": [
+        "F7 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-ae.intro",
+       "fault": [
+        "F8 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-ae.intro",
+       "fault": [
+        "F9 was neither cleared nor put right: agreement: ",
+        "gender does not agree"
+       ]
+      },
+      {
+       "line": "client.guide-ae.s2",
+       "fault": [
+        "F10 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-ae.s3",
+       "fault": [
+        "F11 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-20T22:24:06.627Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "6d8611c5ec5f43ddf8d510242f5daa59a7a31564f38e07d195d7",
+    "c4a7b5397c4b"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.title",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.intro",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s1",
+       "excerpt": "وEtisalat",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s1",
+       "excerpt": "وBUZINESSWARE",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s1",
+       "excerpt": "وGate",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s1",
+       "excerpt": "وHost",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F6"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s1",
+       "excerpt": "وAEserver",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F7"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s2",
+       "excerpt": "نطاقاتك",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "نطافاتك",
+       "ref": "F8"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s5",
+       "excerpt": "بالقيم التي",
+       "message": "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?\n      ",
+       "fix": "بالقيم الذي",
+       "ref": "F9"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.s6",
+       "excerpt": "التسجيل التي",
+       "message": "gender_0010_alladhi: هل تقصد \"التسجيل الذي\"?\n      ",
+       "fix": "التسجيل الذي",
+       "ref": "F10"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-ae.n1",
+       "excerpt": "متأكدًا",
+       "message": [
+        "word_use_0005_muta2akid: يفضل أن يقال:\n        ",
+        "\"متحقِّقا\"\n        \"متيقِّنا\"\nمتيقن أو متحقق بدلا ",
+        "من متأكد"
+       ],
+       "fix": "متحقِّقا",
+       "ref": "F11"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-ae.title",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F12"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.intro",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F13"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.intro",
+       "excerpt": "التسجيل المعتمدة",
+       "message": "agreement: gender does not agree",
+       "ref": "F14"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.s2",
+       "excerpt": "نطاقاتك",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F15"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-ae.s3",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F16"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"النطاقات\" is a correct word (plural of نطاق, ",
+        "domain); the spell checker's suggestion \"النطافات\" ",
+        "is wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": "same as F1, correct spelling."
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"وEtisalat\" is the conjunction و attached to a ",
+        "Latin brand name, which is normal and allowed by ",
+        "the house rule."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "same as F3, \"وBUZINESSWARE\" is a brand in Latin ",
+        "letters."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "same as F3, \"وGate Hills\" is a brand in Latin ",
+        "letters."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "same as F3, \"وHost Arabia\" is a brand in Latin ",
+        "letters."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": "same as F3, \"وAEserver\" is a brand in Latin letters."
+      },
+      {
+       "ref": "F8",
+       "because": [
+        "\"نطاقاتك\" is correctly spelled (نطاقات plus the ",
+        "pronoun ك)."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"القيم التي\" is correct; a non-human plural takes ",
+        "the feminine singular relative pronoun التي, and ",
+        "the suggested \"الذي\" would be wrong."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": [
+        "\"شركات التسجيل التي\" is correct; التي agrees with ",
+        "the non-human plural شركات."
+       ]
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "\"متأكدًا\" is accepted standard usage, and the ",
+        "suggested alternative is a style preference, not a ",
+        "fault."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": [
+        "the lexicon simply does not list \"النطاقات\"; it is ",
+        "a correct, standard word."
+       ]
+      },
+      {
+       "ref": "F13",
+       "because": "same as F12."
+      },
+      {
+       "ref": "F14",
+       "because": [
+        "false positive. \"المعتمدة\" modifies شركة (feminine, ",
+        "\"شركة التسجيل المعتمدة\") and agrees; the checker ",
+        "misread التسجيل as the head noun."
+       ]
+      },
+      {
+       "ref": "F15",
+       "because": "same as F8, a correct word unknown to the lexicon."
+      },
+      {
+       "ref": "F16",
+       "because": [
+        "\"خوادم\" (plural of خادم) is a correct, standard ",
+        "word; the lexicon gap is not a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:25:00.569Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«النطاقات» is the standard plural of «نطاق», the ",
+        "usual Arabic term for a domain. «النطافات» is the ",
+        "dictionary's own error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": "same as F1. «النطاقات» is spelled correctly."
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«وEtisalat» joins the conjunction to a Latin brand ",
+        "name, written as the client knows it. This is ",
+        "normal practice, and the dictionary has no Latin ",
+        "words."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«وBUZINESSWARE» is a brand name in Latin letters as ",
+        "the registry list shows it. The conjunction is ",
+        "attached correctly."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«وGate Hills» is a brand name in Latin letters. The ",
+        "conjunction is attached correctly."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«وHost Arabia» is a brand name in Latin letters. ",
+        "The conjunction is attached correctly."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "«وAEserver» is a brand name in Latin letters. The ",
+        "conjunction is attached correctly."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": [
+        "«نطاقاتك» is the correct plural with the possessive ",
+        "suffix. «نطافاتك» is a false suggestion."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "«القيم» is a non-human plural and takes a feminine ",
+        "singular relative. «التي» is correct and «الذي» ",
+        "would be wrong."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": [
+        "«التي» refers back to «شركات», which is a non-human ",
+        "plural. Feminine agreement is correct."
+       ]
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "«متأكدًا» is standard and widely used in Modern ",
+        "Standard Arabic. «متيقّنًا» is a style preference, ",
+        "not a correction."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": [
+        "«النطاقات» is an established technical term in ",
+        "Modern Standard Arabic. The lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F13",
+       "because": "same as F12."
+      },
+      {
+       "ref": "F14",
+       "because": [
+        "«المعتمدة» describes «شركة», the feminine head of ",
+        "the construct «شركة التسجيل». Agreement is correct."
+       ]
+      },
+      {
+       "ref": "F15",
+       "because": [
+        "«نطاقاتك» is correct. It is a gap in the lexicon, ",
+        "as in F12."
+       ]
+      },
+      {
+       "ref": "F16",
+       "because": [
+        "«خوادم» is the established plural of «خادم» ",
+        "(server). «خوادم الأسماء» is the standard term for ",
+        "name servers."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:25:31.110Z"
+    }
+   ]
+  }
+ ]
+}

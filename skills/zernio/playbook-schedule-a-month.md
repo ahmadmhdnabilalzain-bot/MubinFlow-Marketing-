@@ -4,10 +4,12 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A client bought scheduling (or all in one) and has signed-off
-content (LEDGER 4gq). The social media manager owns the plan and the
-grid; this playbook is the Zernio side of it. Everything the agency
-posts is released by the client first.
+A client on the content creation and scheduling service (16 or 30
+pieces a month, LEDGER 4wn) has signed-off pieces and has connected
+its accounts. The social media manager owns the plan and the grid;
+this playbook is the Zernio side of it. Everything the agency posts
+is released by the client first, or by 48 hours of silence (4ry).
+Each piece is also queued as a story.
 
 ## Inputs
 
@@ -44,7 +46,8 @@ analytics; the workspace's account count (for cost).
    approved artwork and the client has seen the first draft.
 7. **Client sees the month.** Send the grid: day, time (Gulf), platform,
    piece. Done when the client released it, changed it, or 48 hours
-   passed with no reply, which counts as approval (4ft).
+   passed with no reply, which counts as approval (4ry), except for a
+   regulated client: a person releases it.
 8. **Queue.** Create each post with `scheduledFor`, `timezone:
    "Asia/Dubai"`, an `Idempotency-Key` and per-entry captions
    ([posting](posting-request.md),
@@ -74,10 +77,9 @@ analytics; the workspace's account count (for cost).
   missed.
 - The client's file fails the check: send back with reason and date;
   never post an unchecked file.
-- A comment, message or boost request: comments and messages are
-  answered only if the client said yes (4hr), within the client's
-  confirmed reply sheet ([comments](comments-api.md)); boosts belong to
-  campaigns.
+- A comment, message or boost request: not part of this service.
+  Replies and boosts belong to the ads management service (4uo); see
+  [comments](comments-api.md) for how that service reads them.
 
 ## Choosing
 

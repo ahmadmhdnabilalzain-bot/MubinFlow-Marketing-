@@ -1,32 +1,48 @@
-// One concept's preview, made and judged (LEDGER 4qf, 4qg, 4qh): the
-// generation specialist's seat writes the image prompt, code holds it
-// (no Arabic, no "AI", the palette, the signed facts, the limit), Nano
-// Banana 3 makes one PNG, and the creative director's seat judges it
-// against the reference list and against the concept (tools/floor-gate
-// .mjs, kind pictures). A refused prompt is written again once; a
-// judge's fail gets one remake with the whole verdict; the second
-// refusal or fail holds that concept with its reasons and costs the
-// run nothing more (the other concepts go on). Every part that reaches
-// a model or the network is passed in (`d`), so a test runs the whole
+// One concept's preview, made and judged: the generation specialist's
+// seat writes the image prompt, code holds it (no Arabic, no "AI", the
+// palette, the signed facts, the limit), Nano Banana 3 makes one PNG,
+// and the creative director's seat judges it against the reference list
+// and against the concept (tools/floor-gate.mjs, kind pictures).
+// A prompt over the length is trimmed by code, never sent back; any
+// other refused prompt is written again once. A judge's fail is
+// remade up to twice, the writer told only the two worst falls in plain
+// words. The last fail holds that concept with its reasons and the run
+// goes on with the others. No money figure stops a run (4ys): at three
+// times its estimate the team is told once, and the run goes on; the
+// bounded remakes are what end a loop. A concept that crashes keeps the
+// cost it already had. Every part that reaches a
+// model or the network is passed in (`d`), so a test runs the whole
 // loop with fakes.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  conceptText, promptFaults, promptOf, writerTask,
+  conceptText, promptFaults, promptOf, targetOf, writerTask,
 } from './preview-prompt.mjs';
+import { isLength, leftOut, trimPrompt } from './preview-trim.mjs';
+import { previewFactsOf } from './preview-facts.mjs';
+import { ownerFixOf, ownerJudges } from './judge-by.mjs';
 import { makeImage, noWordmarkReason, wordmarkFor, wordmarkPng }
   from './preview-image.mjs';
 import { screensOf } from './preview-screens.mjs';
 
-/** A refused prompt and a judge's fail each get one more try. */
-export const REVISIONS = { gate: 1, floor: 1 };
+/** A refused prompt gets one rewrite; a judge's fail, two remakes. */
+export const REVISIONS = { gate: 1, floor: 2 };
+/** What each row cost to learn: its calls and its best image. */
+export const DETAIL = new WeakMap();
+// what the run returns when the owner judges the picture (a result, not
+// an actor of an order record)
+const JUDGED_BY_OWNER = 'owner';
 const REF_WORDMARK = 'wordmark of the brand (first image; place it exactly '
   + 'as supplied, never redraw it)';
 
-/** The floor verdict's fall-shorts and unmet marks, in plain words. */
+/** The floor verdict's fall-shorts and unmet marks, in plain words,
+ * the biggest fall first. */
 export function plainOf(v) {
-  const falls = (v.falls ?? []).map((f) => `it fell short of the reference `
-    + `list on ${f.criterion} (ours ${f.ours}, the floor ${f.floor})`);
+  const gap = (f) => (f.floor ?? 0) - (f.ours ?? 0);
+  const falls = [...(v.falls ?? [])].sort((a, b) => gap(b) - gap(a))
+    .map((f) => `it fell short of the reference list on ${f.criterion} `
+      + `(ours ${f.ours}, the floor ${f.floor})`);
   const skin = (v.reskin ?? []).map((r) => `it is a re-skin of ${r.url}: `
     + `${r.reason}`);
   const off = (v.matches ?? []).filter((x) => !x.met).map((x) => `it does `
@@ -36,31 +52,55 @@ export function plainOf(v) {
     v.outcome}`];
 }
 
-/** The whole verdict as the writer is given it, and what the judge said. */
-export function wholeVerdict(v, said) {
-  return [`The judge sent the image back (round ${v.round}): ${
-    JSON.stringify(v)}`, ...(said ? [`What the judge said:\n${said}`] : [])];
+/** What the writer is told after a fail: every reason, in plain words
+ * (never the verdict's own JSON). */
+export const fixOf = (v) => plainOf(v).map((x) => `The last `
+  + `image went back: ${x}.`);
+
+/** How near a verdict is to passing: 100 is a pass. */
+export function scoreOf(v) {
+  if (v.outcome === 'pass') return 100;
+  const gaps = (v.falls ?? []).reduce((a, f) => a + Math.max(0,
+    (f.floor ?? 0) - (f.ours ?? 0)), 0);
+  const off = (v.matches ?? []).filter((x) => !x.met).length;
+  return Math.max(0, 100 - 5 * gaps - 20 * (v.reskin ?? []).length
+    - 10 * off);
+}
+
+/** The prompt held to the order: a length fault is cut by code, so it
+ * never costs a round; its other faults stand. */
+function held(prompt, c, i) {
+  const check = (p) => promptFaults({ prompt: p, concept: c,
+    order: i.order, suite: i.suite, m: i.m, limit: i.limit });
+  const faults = check(prompt);
+  if (!faults.some(isLength)) return { prompt, faults };
+  const cut = trimPrompt(prompt, c, targetOf(i.limit));
+  const after = check(cut);
+  return after.some(isLength) ? { prompt, faults }
+    : { prompt: cut, faults: after, cut: [prompt.length, cut.length],
+      leftOut: leftOut(prompt, cut) };
 }
 
 /** One prompt, written and held; a refusal is written again once with
- * its faults. { prompt } or { faults }, and the cost of the writing. */
+ * its faults. { prompt } or { faults }; each call's cost is spent. */
 async function writePrompt(c, i, d, k) {
   let fix = k.fix;
-  let cost = 0;
   for (let n = 0; n <= REVISIONS.gate; n++) {
-    const task = writerTask({ concept: c, shared: i.shared,
+    const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
       context: i.context, refs: k.labels, limit: i.limit, fix });
     const r = await d.ask({ model: i.model, system: i.system, task });
-    cost += r.costUsd ?? 0;
-    const prompt = promptOf(r.text);
-    k.log.push(`=== round ${k.round}, attempt ${n + 1} ===\n${prompt}\n`);
-    const faults = promptFaults({ prompt, concept: c, order: i.order,
-      suite: i.suite, m: i.m, limit: i.limit });
-    if (faults.length === 0) return { prompt, cost };
-    fix = [...k.fix, ...faults];
-    k.faults = faults;
+    k.planId = r.callId;
+    spend(i, k, r.costUsd ?? 0);
+    k.calls.writer += 1;
+    const h = held(promptOf(r.text), c, i);
+    k.log.push(`=== round ${k.round}, attempt ${n + 1} ===\n${h.prompt}\n${
+      h.cut ? `(cut by code from ${h.cut[0]} to ${h.cut[1]} characters)\n`
+        : ''}`);
+    if (h.faults.length === 0) return { prompt: h.prompt };
+    fix = [...k.fix, ...h.faults];
+    k.faults = h.faults;
   }
-  return { faults: k.faults, cost };
+  return { faults: k.faults };
 }
 
 /** The judge's verdict on the PNG, filed with each round's. */
@@ -72,6 +112,7 @@ async function judge(c, i, d, k, png) {
   const said = `${out}.answers.txt`;
   const text = fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : '';
   k.verdicts.push({ round: k.round, verdict });
+  k.calls.judge += 1;
   if (text) fs.appendFileSync(path.join(k.dir, 'verdict.json.answers.txt'),
     `--- round ${k.round}\n${text}`);
   return { verdict, said: text, cost: verdict.costUsd ?? 0 };
@@ -79,45 +120,119 @@ async function judge(c, i, d, k, png) {
 
 const rel = (i, p) => `docs/${path.relative(i.docs, p)}`;
 
+/** The loop record of one concept's preview (4ty): its rounds are the
+ * steps repeated, the writer is the draft, the creative director's
+ * judge the review (held under 4ts), the rewrite with the verdict's
+ * reasons the adjust, the passed picture the final. */
+function loopOf(c, i, k, s) {
+  const png = path.join(k.dir, 'preview.png');
+  const judged = k.calls.judge > 0;
+  const step = (name, status) => ({ name, status });
+  return { version: 1, job: `${i.job}:${c.id}`, kind: 'picture',
+    service: 'website', pool: { segments: i.pool ?? [] },
+    steps: [step('pool', 'done'), step('draft', k.calls.writer
+      ? 'done' : 'held'), step('review', judged ? 'done' : 'held'),
+    step('adjust', k.round > 1 ? 'done' : judged ? 'none-needed'
+      : 'held'), step('final', s.passed ? 'done' : 'held')],
+    draftModel: i.model, reviewModel: 'creative-director',
+    adjustments: k.verdicts.slice(0, -1).map((v) => ({ what: 'rewrite the '
+      + 'prompt', where: `round ${v.round}`, rule: 'the verdict',
+      outcome: 'applied' })),
+    status: s.passed ? 'final' : 'held',
+    ...(s.passed && fs.existsSync(png) ? { finalHash: crypto
+      .createHash('sha256').update(fs.readFileSync(png)).digest('hex') }
+      : {}) };
+}
+
 /** The record row of one concept: how it stands. */
 function rowOf(c, i, k, s) {
   const has = (f) => fs.existsSync(path.join(k.dir, f));
-  return { concept: c.id, headline: c.headline,
-    ...(s.passed ? { image: rel(i, path.join(k.dir, 'preview.png')) } : {}),
+  const row = { concept: c.id, headline: c.headline,
+    ...(s.passed || s.owner ? { image: rel(i, path.join(k.dir,
+      'preview.png')) } : {}),
     ...(has('prompt.txt') ? { prompt: rel(i, path.join(k.dir,
       'prompt.txt')) } : {}),
     ...(has('verdict.json') ? { verdict: rel(i, path.join(k.dir,
       'verdict.json')) } : {}),
-    outcome: s.passed ? 'passed' : 'held', reasons: s.reasons ?? [],
+    ...(s.owner ? { hardChecks: HARD } : {}),
+    outcome: s.passed ? 'passed' : s.owner ? 'awaiting-owner' : 'held',
+    reasons: s.reasons ?? [],
     rounds: Math.max(1, k.round), costUsd: Number(k.cost.toFixed(4)) };
+  const best = k.best && !s.passed ? { image: rel(i, path.join(k.dir,
+    k.best.file)), score: k.best.score, round: k.best.round } : undefined;
+  fs.writeFileSync(path.join(k.dir, 'loop.json'), JSON.stringify(
+    loopOf(c, i, k, s), null, 1));
+  DETAIL.set(row, { calls: k.calls, best });
+  return row;
 }
 
-/** Whether a run cost more than the order's spend rule lets it. */
-const over = (i, k) => k.cost * 1e6 > i.limits.maxCostMicros;
+/** Adds a cost to the concept and to the run's shared ledger. The
+ * additions are synchronous, so concurrent concepts never lose one. */
+function spend(i, k, usd) {
+  k.cost += usd;
+  if (i.ledger) i.ledger.cost += usd;
+  noticeOver(i, k);
+}
 
-/** One round: the prompt, the image, the judge. A result of `pass`,
- * `gate` or `floor` (what failed, with the reasons to write again), or
- * `stop`. */
-async function oneRound(c, i, d, k) {
+/** At three times the run's estimate, one plain notice to the team:
+ * the cost so far, the estimate and what is running. Nothing stops. */
+function noticeOver(i, k) {
+  const run = i.ledger ?? k;
+  const spent = i.ledger ? i.ledger.cost : k.cost;
+  if (run.told || !i.noticeMicros || spent * 1e6 < i.noticeMicros) return;
+  run.told = true;
+  const line = `NOTICE to the team: concept-preview of job ${i.job} has cost `
+    + `USD ${spent.toFixed(2)} so far, three times or more its estimate `
+    + `of USD ${(i.noticeMicros / 3e6).toFixed(2)}. Running: concept `
+    + `${k.concept}, round ${k.round}. The run goes on.`;
+  console.warn(line);
+  fs.mkdirSync(i.docs, { recursive: true });
+  fs.appendFileSync(path.join(i.docs, 'team-notice.txt'), `${line}\n`);
+}
+
+/** Keeps the best image so far (the nearest to a pass) beside the last. */
+function keepBest(k, png, verdict) {
+  const score = scoreOf(verdict);
+  if (k.best && k.best.score >= score) return;
+  fs.copyFileSync(png, path.join(k.dir, 'best.png'));
+  k.best = { score, round: k.round, file: 'best.png' };
+}
+
+/** The writer's and the image's calls of a round; a gate result, else
+ * { png }. */
+async function make(c, i, d, k) {
   const w = await writePrompt(c, i, d, k);
-  k.cost += w.cost;
   fs.writeFileSync(path.join(k.dir, 'prompt.txt'), k.log.join('\n'));
-  if (over(i, k)) return { kind: 'stop', plain: ['the run cost more '
-    + 'than the order\'s spend rule allows'] };
   if (w.faults) return { kind: 'gate', plain: w.faults };
-  const img = await d.image({ prompt: w.prompt, refs: k.refs });
-  k.cost += img.costUsd ?? 0;
+  const img = await d.image({ prompt: w.prompt, refs: k.refs,
+    planId: k.planId });
+  k.calls.image += 1;
+  spend(i, k, img.costUsd ?? 0);
   const png = path.join(k.dir, 'preview.png');
   fs.writeFileSync(png, img.png);
-  if (over(i, k)) return { kind: 'stop', plain: ['the run cost more '
-    + 'than the order\'s spend rule allows'] };
-  const j = await judge(c, i, d, k, png);
-  k.cost += j.cost;
+  return { png };
+}
+
+/** Under judgeBy owner the round ends at the picture: no judge seat, no
+ * floor judge is called (LEDGER 4xe). */
+const HARD = ['prompt gate: no Arabic letters, no "AI" word, no claim, '
+  + 'palette named, signed-brief facts held, length within the limit: '
+  + 'no fault'];
+
+/** One round: the prompt, the image, the judge. A result of `pass`,
+ * `gate` or `floor` (what failed, with the reasons to write again). */
+async function oneRound(c, i, d, k) {
+  const m = await make(c, i, d, k);
+  if (!m.png) return m;
+  if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
+  const j = await judge(c, i, d, k, m.png);
+  spend(i, k, j.cost);
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
     k.verdicts, null, 2)}\n`);
   if (j.verdict.outcome === 'pass') return { kind: 'pass' };
+  keepBest(k, m.png, j.verdict);
   return { kind: 'floor', plain: plainOf(j.verdict),
-    fix: wholeVerdict(j.verdict, j.said) };
+    fix: fixOf(j.verdict) };
 }
 
 /** The references of the concept: the wordmark first, then its screens,
@@ -129,35 +244,49 @@ export async function refsOf(i, d, found) {
   return [{ label: 'wordmark', bytes: wm }, ...shots];
 }
 
+/** The rounds of one concept: until a pass, a gate hold or the last
+ * remake. Returns the row. */
+async function rounds(c, i, d, k) {
+  for (let n = 0; n <= REVISIONS.floor; n++) {
+    k.round += 1;
+    const r = await oneRound(c, i, d, k);
+    if (r.kind === 'pass') return rowOf(c, i, k, { passed: true });
+    if (r.kind === 'owner') return rowOf(c, i, k, { owner: true });
+    k.reasons = r.plain;
+    if (r.kind !== 'floor') break;
+    k.fix = r.fix;
+  }
+  return rowOf(c, i, k, { reasons: k.reasons });
+}
+
 /** One concept's preview. `i`: the run's facts, `d`: its seams.
- * Returns the concept's row, held with its reasons or passed. */
-export async function previewOne(c, i, d) {
+ * Returns the concept's row, held with its reasons or passed. A crash
+ * holds the concept and keeps what its paid calls cost. */
+export async function previewOne(c, i0, d) {
+  const i = { ...i0, pf: i0.pf ?? previewFactsOf(i0.order, i0.suite) };
   const dir = path.join(i.docs, 'concept-preview', c.id);
   fs.mkdirSync(dir, { recursive: true });
-  for (const f of ['prompt.txt', 'verdict.json', 'preview.png',
+  for (const f of ['prompt.txt', 'verdict.json', 'preview.png', 'best.png',
+    'loop.json',
     'verdict.json.answers.txt']) fs.rmSync(path.join(dir, f), { force: true });
-  const k = { dir, round: 0, cost: 0, fix: [], log: [], verdicts: [],
-    used: { floor: 0 }, labels: [] };
+  const k = { dir, concept: c.id, round: 0, cost: 0,
+    fix: ownerFixOf(i.before, c.id),
+    log: [], verdicts: [],
+    labels: [], calls: { writer: 0, image: 0, judge: 0 } };
   const sc = screensOf(c, i.order, i.opts);
   const stop = (reasons) => rowOf(c, i, k, { reasons });
   if (sc.missing.length > 0) return stop([`no file for the screen ${
     sc.missing.join(', ')} in the uploads`]);
   const wmFile = wordmarkFor(c, i);
   if (!wmFile) return stop([noWordmarkReason(c)]);
-  k.refs = await refsOf({ ...i, wmFile }, d, sc.found);
   k.labels = [REF_WORDMARK, ...sc.found.map((s) => `the app screen `
     + `${s.id} (place it as supplied)`)];
-  for (let n = 0; n < 4; n++) {
-    k.round += 1;
-    const r = await oneRound(c, i, d, k);
-    if (r.kind === 'pass') return rowOf(c, i, k, { passed: true });
-    k.reasons = r.plain;
-    if (r.kind === 'stop' || k.used.floor >= REVISIONS.floor
-      || (r.kind === 'gate')) break;
-    k.used.floor += 1;
-    k.fix = r.fix;
+  try {
+    k.refs = await refsOf({ ...i, wmFile }, d, sc.found);
+    return await rounds(c, i, d, k);
+  } catch (e) {
+    return stop([`the call failed: ${String(e.message)}`]);
   }
-  return rowOf(c, i, k, { reasons: k.reasons });
 }
 
 /** The image seam of a real run: the typed fal path (preview-image). */

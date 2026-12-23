@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { normaliseBase } from "./src/lib/base-path";
+import { appHeaders } from "./src/lib/http-headers";
+import { rootRedirects } from "./src/lib/root-routes";
 
 const withIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -13,22 +15,16 @@ const config: NextConfig = {
   // Native addons cannot be bundled; Node loads them as they are.
   serverExternalPackages: [
     "@napi-rs/canvas", "paper", "harfbuzzjs", "fontkit", "opentype.js",
-    "playwright-core",
+    "playwright-core", "esbuild",
   ],
+  // Uploads: a permit and samples, a client's papers and pictures. The
+  // proxy keeps as much, and it holds every other request to a small
+  // size (src/lib/body-limit.ts).
+  experimental: { proxyClientMaxBodySize: "100mb",
+    serverActions: { bodySizeLimit: "100mb" } },
   agentRules: false,
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
-  async headers() {
-    return [{ source: "/:path*", headers: [
-      { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-      { key: "Cache-Control", value: "private, no-store" },
-      { key: "X-Frame-Options", value: "DENY" },
-      { key: "Referrer-Policy", value: "same-origin" },
-      { key: "X-Content-Type-Options", value: "nosniff" },
-      { key: "Strict-Transport-Security",
-        value: "max-age=63072000; includeSubDomains" },
-      { key: "Permissions-Policy",
-        value: "camera=(), microphone=(), geolocation=()" },
-    ] }];
-  },
+  async headers() { return appHeaders(); },
+  async redirects() { return rootRedirects(basePath); },
 };
 export default withIntl(config);

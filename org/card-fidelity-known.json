@@ -1,0 +1,104 @@
+{
+ "note": [
+  "Clauses of ledger entries that their cards do not carry, as they",
+  "stood when check 11 (card fidelity) was built: ids and fingerprints",
+  "only. Check 11 fails on a drop not listed here, and on a row here",
+  "that the card now carries (remove it). The list only shrinks:",
+  "`node tools/pool.mjs fidelity` lists the clauses behind it for the",
+  "lead; fix the card, then drop the row. `noise` holds the hits that",
+  "are only fragments of a split owner quote: id, fingerprint, reason."
+ ],
+ "known": {
+  "4gv": [
+   "qaqyn5",
+   "12ntkfh"
+  ],
+  "4in": [
+   "yjcho1"
+  ],
+  "4jb": [
+   "pzymgi"
+  ],
+  "4jg": [
+   "12meagt"
+  ],
+  "4jh": [
+   "w1xuti",
+   "1wiqku9",
+   "nc894b"
+  ],
+  "4jn": [
+   "18n5964"
+  ],
+  "4jq": [
+   "1gbzyic",
+   "17amb2c",
+   "1biyahx"
+  ],
+  "4jw": [
+   "1dwpt39",
+   "tmly7l"
+  ],
+  "4kh": [
+   "cfw8r6"
+  ],
+  "4kz": [
+   "yiykqv",
+   "1hyzhmb"
+  ],
+  "4lm": [
+   "18u1914",
+   "1rwcib1",
+   "11e5vpd",
+   "57liki",
+   "l2jmqc",
+   "r4po80",
+   "uvt1",
+   "c4aqx"
+  ],
+  "4lp": [
+   "xituub",
+   "thpnvk"
+  ],
+  "4mb": [
+   "1qwcgax"
+  ],
+  "4mg": [
+   "1ww9slu",
+   "s4k6fu"
+  ],
+  "4mw": [
+   "1xn9dxn"
+  ],
+  "4ng": [
+   "ndl55b"
+  ],
+  "4pj": [
+   "hyou3g",
+   "2nms7p"
+  ],
+  "4rz": [
+   "2wqe1w"
+  ],
+  "4wf": [
+   "1tseg0g"
+  ]
+ },
+ "noise": {
+  "4dq": {
+   "uvm9ml": "fragment of a split owner quote; card has it whole"
+  },
+  "4eb": {
+   "gkpa5j": "tail of one owner quote; scope all applies it"
+  },
+  "4ec": {
+   "3jy8u3": "fragment of a split owner quote"
+  },
+  "4fu": {
+   "6g9y6u": "closing words of one owner sentence"
+  },
+  "4nt": {
+   "yiyoci": "empty list marker in the ledger text, no rule"
+  }
+ }
+}

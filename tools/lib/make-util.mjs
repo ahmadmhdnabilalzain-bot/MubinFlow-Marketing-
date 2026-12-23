@@ -1,5 +1,6 @@
 // What `make` and `signoff` share (LEDGER 4lc): the host loaded on
 // first use, the printing of a refusal, the paths and the step's spec.
+import crypto from 'node:crypto';
 import path from 'node:path';
 
 // the product store and runner load the packages' TypeScript: only
@@ -13,7 +14,8 @@ export const confirmWordOf = async (...a) => (await host()).confirmWordOf(...a);
 export const openMakeHost = async (...a) => (await host()).openMakeHost(...a);
 
 /** The most runs one `make` spends on a document: its maker, its
- * signer, and two returns (LEDGER 4kf: after two, a person decides). */
+ * signer, and two returns (LEDGER 4kf, 4rd: after two, the seat above
+ * signs; the final seat's own returns hold the document). */
 export const MAX_RUNS = 6;
 
 export const refuse = (list) => {
@@ -26,6 +28,9 @@ export const rel = (p) => path.relative(process.cwd(), p);
 export const sum = (runs) => runs.reduce((a, r) => a + (r.costUsd ?? 0), 0);
 export const dirOf = (fileName) => path.dirname(path.resolve(fileName));
 export const json = (v) => `${JSON.stringify(v, null, 2)}\n`;
+/** The mark of a document's exact text: what a review was given. */
+export const markOf = (text) => `sha256:${crypto.createHash('sha256')
+  .update(text).digest('hex')}`;
 
 /** The spec of one step for the host: the words are the host's own
  * (`marketingTodoOf`), with the line the artifact adds. */
@@ -41,5 +46,5 @@ export function specOf(w, base, o) {
 
 export const outOfStep = (artifact, bad, runs) => ({ runs, why: 'make-out-of-'
   + `step: ${artifact} still says what the record does not after one `
-  + `revision, so nothing is filed: ${bad.join(' | ').slice(0, 900)}` });
+  + `revision, so nothing is filed: ${bad.join(' | ')}` });
 

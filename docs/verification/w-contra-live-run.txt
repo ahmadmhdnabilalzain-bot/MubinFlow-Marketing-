@@ -1,0 +1,13 @@
+pass mark in force: 90
+post scored 8/10 -> total 80, pass false
+post scored 8.9/10 -> total 89, pass false
+post scored 9/10 -> total 90, pass true
+post scored 10/10 -> total 100, pass true
+49 h of silence, regulated=false -> {"approved":true,"window":48,"hoursWaited":49}
+49 h of silence, regulated=true -> {"approved":false,"why":"person-releases","message":"A person releases this client's public pieces."}
+quote with a VAT line: 1 fault
+quote "No VAT is charged.": 0 faults
+copy "A simple site for a small bakery." -> 1 fault
+copy "A site that makes the bakery the name a whole district reaches for." -> 0 fault
+pool files scanned: 4890
+pass-mark hits 0, one-round hits 0, silence hits 0, picture-route hits 0, second-scorecard hits 0

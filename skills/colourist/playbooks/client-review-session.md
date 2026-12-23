@@ -55,25 +55,23 @@ frames, the measures, the brief, the brand palette.
 
 Rules the colourist states and the account manager prices:
 
-- One free revision, only on clear, workable feedback: specific points
+- Two rounds, only on clear, workable feedback: specific points
   on delivered work, within the signed brief.
 - Vague feedback ("make it pop") is returned for clarification before
   the round starts; the round does not begin until the points are
   specific.
-- A new direction, or a change to the brief, is a change order, priced
-  by the owner's fixed price in AED, paid first, and raised with the
-  account manager. No cancellations. The colourist quotes no price
-  and gives no discount.
+- A new direction after the client approves a look is refused: the pick is
+  locked (4rk). No cancellations. The colourist quotes no price and gives no
+  discount.
 - Versions: every version stays on record and visible to the client.
   Nothing is hidden or deleted; a superseded version is marked, not
   removed. "Go back to the first version" is served from the record.
 - Reason: the decision trail protects both sides.
 
 Worked case, invented: the client approves look A in the app, then
-asks for a cooler, different direction. That is a new direction, not
-the free revision: state the change order, send it to the account
-manager to price and collect (a wider scope is the client's
-decision), keep `look-v1` marked approved and
+asks for a cooler, different direction. That is a new direction, not a counted
+round: refuse it plainly, tell the account manager, keep `look-v1` marked
+approved and
 visible, and open `look-v2` only when the order is paid.
 
 ## Decision points

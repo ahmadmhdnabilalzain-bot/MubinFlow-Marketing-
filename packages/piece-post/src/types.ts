@@ -1,3 +1,4 @@
+import type { CityId } from "@payroll/marketing-field-library";
 import type { PieceSpec } from "@payroll/marketing-package-plan";
 
 export type Network = "instagram" | "tiktok" | "youtube";
@@ -8,6 +9,10 @@ export interface Piece {
   file: Uint8Array; cover: Uint8Array | null;
   /** The client's own tags, written without or with the hash. */
   brandTags: string[];
+  /** Where the client is; no place is tagged when this is not given. */
+  emirate?: CityId;
+  /** What the piece is about, in a few words. */
+  subject?: string;
 }
 
 /** What the client's authorised user approved (LEDGER 4a, 4ez 11). */
@@ -49,7 +54,10 @@ export interface LogEntry {
   approvedAt: string;
 }
 export interface LogSink {
-  find(client: string, pieceId: string): Promise<LogEntry | undefined>;
+  /** A piece id repeats from period to period, and one piece may go to
+   * more than one network: the post is all four. */
+  find(client: string, pieceId: string, period: string, network: Network):
+    Promise<LogEntry | undefined>;
   write(entry: LogEntry): Promise<void>;
 }
 

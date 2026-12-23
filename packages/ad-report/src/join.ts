@@ -3,7 +3,9 @@
 // network and campaign the click came from), then by the network and
 // campaign it names itself. A sale that ties to nothing, or whose
 // currency differs from the campaign's spend, is listed apart: it is
-// never dropped and never added in.
+// never dropped and never added in. Spend in two currencies on one
+// campaign makes two lines, one per currency, never added together. A
+// sale id seen twice counts once; the repeat is listed apart.
 import type { DailySpend, Network } from "./schema";
 
 /** A won deal or sale from the CRM. */
@@ -20,18 +22,19 @@ export type CampaignLine = { network: Network; campaignId: string;
   returnOnSpend: number | null };
 export type Held = { revenue: Revenue; why: string };
 export type Joined = { lines: CampaignLine[]; unmatched: Held[];
-  mismatched: Held[] };
+  mismatched: Held[]; duplicates: Held[] };
 
-const key = (n: string, c: string) => `${n}\u0000${c}`;
+const key = (n: string, c: string, cur = "") =>
+  `${n}\u0000${c}\u0000${cur}`;
 
 function sumSpend(spend: DailySpend[]) {
   const m = new Map<string, CampaignLine>();
   for (const s of spend) {
-    const k = key(s.network, s.campaignId);
+    const k = key(s.network, s.campaignId, s.currency);
     const l = m.get(k) ?? { network: s.network, campaignId: s.campaignId,
       currency: s.currency, spend: 0, revenue: 0, deals: 0,
       returnOnSpend: null };
-    if (l.currency === s.currency) l.spend += s.spend;
+    l.spend += s.spend;
     m.set(k, l);
   }
   return m;
@@ -49,15 +52,25 @@ export function joinRevenue(spend: DailySpend[], revenue: Revenue[],
   clicks: Click[] = []): Joined {
   const lines = sumSpend(spend);
   const byClick = new Map(clicks.map((c) => [c.clickId, c]));
-  const out: Joined = { lines: [], unmatched: [], mismatched: [] };
+  const out: Joined = { lines: [], unmatched: [], mismatched: [],
+    duplicates: [] };
+  const seen = new Set<string>();
   for (const r of revenue) {
+    if (seen.has(r.id)) {
+      out.duplicates.push({ revenue: r, why: "sale id already counted" });
+      continue;
+    }
+    seen.add(r.id);
     const h = homeOf(r, byClick);
-    const l = h && lines.get(key(h.network, h.campaignId));
-    if (!l) out.unmatched.push({ revenue: r, why: h
+    const l = h && lines.get(key(h.network, h.campaignId, r.currency));
+    if (l) { l.revenue += r.amount; l.deals += 1; continue; }
+    const other = h && [...lines.values()].filter((x) =>
+      x.network === h.network && x.campaignId === h.campaignId);
+    if (!other?.length) out.unmatched.push({ revenue: r, why: h
       ? "no spend for its campaign" : "no click id or campaign" });
-    else if (l.currency !== r.currency) out.mismatched.push({
-      revenue: r, why: `sale in ${r.currency}, spend in ${l.currency}` });
-    else { l.revenue += r.amount; l.deals += 1; }
+    else out.mismatched.push({ revenue: r, why:
+      `sale in ${r.currency}, spend in ${other.map((x) => x.currency)
+        .join(", ")}` });
   }
   for (const l of lines.values()) out.lines.push({ ...l,
     returnOnSpend: l.spend > 0 ? l.revenue / l.spend : null });

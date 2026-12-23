@@ -82,6 +82,28 @@ export type Steps = {
 };
 
 type Result = MarketingAnswer<Record<string, unknown>, Code>;
+/** Refusals that show nothing was made. */
+const NOT_MADE = ["rate-limited", "token-lapsed", "not-linked"];
+
+/** Notes a call that makes something before it goes. A repeat that
+ * finds the note sends nothing; only a refusal that shows nothing was
+ * made (the platform's own words, or nothing sent) clears it. */
+export async function sendOnce<T extends object>(st: Steps, name: string,
+  said: string, f: () => Promise<MarketingAnswer<T, Code>>):
+  Promise<MarketingAnswer<T, Code>> {
+  const k = `sending:${name}`;
+  if (st.get(k)) return marketingRefuse("platform-error", "an earlier "
+    + "attempt sent this and its answer was not seen; look at the account "
+    + "before sending it again");
+  await st.set(k, "1");
+  const r = await f();
+  if (!r.ok && (NOT_MADE.includes(r.code) || r.message.startsWith(said)
+    || r.message.startsWith("the clock"))) await st.set(k, "");
+  return r;
+}
+
+/** The shape each running call was started with. */
+const shapes = new WeakMap<Promise<unknown>, string>();
 /** Refusals that left the platform untouched, or whose outcome is not
  * known (no answer): a repeat with the key may try again. An answer
  * of Google's own ("Google said:") is final. */
@@ -96,13 +118,16 @@ const repeatable = (r: { code: Code; message: string }) =>
 export async function once(ctx: GbpCtx, client: string, key: string,
   op: string, input: unknown, act: (s: Steps) => Promise<Result>):
   Promise<Result & { replayed?: boolean }> {
-  const id = `${client}\n${key}`;
+  const id = `${client}\n${key}`, shape = shapeOf(op, input);
   const running = ctx.flying.get(id);
   if (running) {
+    if (shapes.get(running) !== shape) return marketingRefuse(
+      "idempotency-conflict", "that key was used for something else");
     const r = await running as Result;
     return r.ok ? { ...r, replayed: true } : r;
   }
   const job = run(ctx, client, key, op, input, act);
+  shapes.set(job, shape);
   ctx.flying.set(id, job);
   try { return await job; } finally { ctx.flying.delete(id); }
 }

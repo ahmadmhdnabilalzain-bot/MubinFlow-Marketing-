@@ -41,11 +41,6 @@ date; check the aging with `scripts/invoice-aging.mjs`.
   generally hears claims up to AED 500,000 where it has jurisdiction
   [S6324]; onshore courts have their own small-claims and payment-order
   routes whose limits change: confirm with counsel before choosing.
-- VAT: a long-unpaid invoice may qualify for bad debt relief on the
-  output tax, subject to the conditions in the VAT law; the FTA lists
-  the adjustment on its site [S6323]. Time limits quoted by advisers
-  centre on six months from supply [unverified]; the tax adviser
-  confirms before any credit note.
 - Interest: charge it only if the contract says so and the law allows.
 
 ## Quality gate

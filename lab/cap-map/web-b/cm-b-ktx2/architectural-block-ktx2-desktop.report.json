@@ -1,0 +1,52 @@
+{
+  "name": "architectural-block-ktx2-desktop",
+  "tier": "desktop",
+  "measure": {
+    "triangles": 156,
+    "drawCalls": 3,
+    "textureBytes": 1398101,
+    "fileBytes": 147832
+  },
+  "lines": [
+    {
+      "key": "triangles",
+      "used": 156,
+      "limit": 150000,
+      "ok": true
+    },
+    {
+      "key": "drawCalls",
+      "used": 3,
+      "limit": 60,
+      "ok": true
+    },
+    {
+      "key": "textureBytes",
+      "used": 1398101,
+      "limit": 67108864,
+      "ok": true
+    },
+    {
+      "key": "fileBytes",
+      "used": 147832,
+      "limit": 3145728,
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "steps": [
+    "dedup, instance repeats, prune, weld",
+    "ktx2 concrete-grain: colour, etc1s, 1024x1024, 1046.9 KB -> 138.3 KB",
+    "textures: ktx2, at most 2048px",
+    "geometry: meshopt"
+  ],
+  "licences": [
+    {
+      "source": "procedural",
+      "id": "made-in-code",
+      "licence": "MIT",
+      "url": "https://github.com/mrdoob/three.js",
+      "file": "(generated)"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-20T10:55:55.327+04:00",
+      "finished": "2026-12-20T10:58:07.696+04:00",
+      "costUsd": 0.667485,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "account-manager",
+      "done": true,
+      "started": "2026-12-20T10:58:07.852+04:00",
+      "finished": "2026-12-20T10:58:25.478+04:00",
+      "costUsd": 0.210144,
+      "orderFileVersion": 1,
+      "verdict": "approved"
+    }
+  ],
+  "awaiting": {
+    "artifact": "client-brief",
+    "version": 6,
+    "since": "2026-12-20T10:58:25.490+04:00",
+    "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
+  }
+}

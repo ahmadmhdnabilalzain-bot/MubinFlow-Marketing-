@@ -51,23 +51,23 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 <nav><span>Studio</span><span>Work</span><span>Contact</span></nav>
 <main class="hero side">
 <div class="stage">
-<div id="mf-fx-glass" class="mf-fx" data-fx="still"
+<div id="mf-fx-glass-ud7oaa" class="mf-fx" data-fx="still"
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/glass.jpg'),
 radial-gradient(circle at 20% 25%,
 #232b36 0%,
 transparent 60%),
 radial-gradient(circle at 40% 75%,
-#f7c948 0%,
+#786630 0%,
 transparent 60%),
 radial-gradient(circle at 60% 25%,
-#aeb7c4 0%,
+#676e78 0%,
 transparent 60%),
 radial-gradient(circle at 80% 75%,
-#f4f6f8 0%,
+#6b6f74 0%,
 transparent 60%),
 #10151c"></div>
-<script>(function(){var C={id:"mf-fx-glass",
+<script>(function(){var C={id:"mf-fx-glass-ud7oaa",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
 "}"
@@ -102,41 +102,42 @@ fs:[
 "2);\nvec3 c=vec3(0.);\nfor(int i=0;i<5;i++){for(int j=0;j<",
 "5;j++){\nc+=texture2D(u_tex,uv+vec2(float(i)-2.,float(j)-",
 "2.)*vec2(.016,.02)).rgb;}}\nc=pow(c/25.,vec3(2.2))*1.3;\nr",
-"eturn c*smoothstep(1.9,.2,length(p));}\n\nmat2 rot(float a",
-"){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}\nfloat ",
-"box(vec2 p,float b){vec2 d=abs(p)-b;\nreturn length(max(d",
-",0.))+min(max(d.x,d.y),0.);}\nfloat smin(float a,float b,",
-"float k){\nfloat x=clamp(.5+.5*(b-a)/k,0.,1.);\nreturn mix",
-"(b,a,x)-k*x*(1.-x);}\nfloat star(vec2 p){\nfloat a=u_time*",
-".16+(u_mouse.x-.5)*1.2;\nvec2 q=rot(a)*p*(1.+.03*sin(u_ti",
-"me*.7));\nreturn smin(box(q,.6),box(rot(.7854)*q,.6),.09)",
-"-.02;}\nfloat bars(vec2 p,float k,float sp,float w,float ",
-"ph){\nfloat x=p.x*k+u_time*sp+ph;\nfloat f=abs(fract(x)-.5",
-");\nreturn smoothstep(w,w*.3,f);}\nvec3 field(vec2 p){\nvec",
-"3 warm=mix(u_c[2],u_c[4],.12);\nfloat t=u_time*.12;\nvec3 ",
-"s=u_c[0]*.2;\ns+=warm*.2*smoothstep(1.2,.0,length(p-vec2(",
-"-.7+.3*sin(t),.35)));\ns+=u_c[3]*.14*smoothstep(1.2,.0,le",
-"ngth(p-vec2(.75,-.45+.2*cos(t*1.3))));\nfloat sw=p.x*.9+p",
-".y*.35-1.1*sin(t*.9);\ns+=mix(warm,u_c[3],clamp(.5+.5*p.x",
-",0.,1.))*.22*smoothstep(1.1,.0,length(p));\ns+=mix(warm,u",
-"_c[4],.3)*smoothstep(.1,.02,abs(sw))*2.4;\ns+=u_c[3]*smoo",
-"thstep(.03,.0,abs(sw+.3))*1.4;\ns+=u_c[4]*smoothstep(.012",
-",.0,abs(sw-.22))*1.4;\nif(u_hasTex>.5)s+=backdrop(p)*.8;\n",
-"return s;}\nvoid main(){\nvec2 p=(gl_FragCoord.xy*2.-u_res",
-")/min(u_res.x,u_res.y);\np*=1.32;\nfloat px=2.4/min(u_res.",
-"x,u_res.y)*1.32;\nfloat d=star(p);\nvec2 e=vec2(.012,0.);\n",
-"vec2 g=normalize(vec2(star(p+e)-star(p-e),\nstar(p+e.yx)-",
-"star(p-e.yx))+1e-5);\nfloat depth=-d;\nfloat inside=smooth",
-"step(px,-px,d);\nfloat b1=1.-smoothstep(.0,.1,depth);\nflo",
-"at b2=0.;\nfloat slope=b1*b1*1.4;\nvec2 off=-g*slope*.12-p",
-"*.04*inside;\nfloat ca=.09;\nvec3 c=vec3(field(p+off*(1.-c",
-"a)).r,field(p+off).g,\nfield(p+off*(1.+ca)).b);\nc*=mix(ve",
-"c3(1.),u_c[3]*1.1,.3*inside)*mix(1.,.62,inside*(1.-b1));",
-"\nfloat gl=abs(p.x*.6+p.y-.15*sin(u_time*.3));\nc+=mix(u_c",
-"[3],u_c[4],.5)*smoothstep(.1,.0,gl)*.22*inside*(1.-b1);\n",
-"vec3 wc=mix(u_c[2],u_c[4],.1)*.14;\nfloat gx=clamp(.5+.8*",
-"(p.x+p.y*.4),0.,1.);\nc+=mix(wc,u_c[3]*.1,gx)*inside*(1.-",
-"b1);\nfloat eng=smoothstep(px*1.6,0.,abs(depth-.24));\nc+=",
+"eturn c*(1.-smoothstep(.2,1.9,length(p)));}\n\nmat2 rot(fl",
+"oat a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}\nf",
+"loat box(vec2 p,float b){vec2 d=abs(p)-b;\nreturn length(",
+"max(d,0.))+min(max(d.x,d.y),0.);}\nfloat smin(float a,flo",
+"at b,float k){\nfloat x=clamp(.5+.5*(b-a)/k,0.,1.);\nretur",
+"n mix(b,a,x)-k*x*(1.-x);}\nfloat star(vec2 p){\nfloat a=u_",
+"time*.16+(u_mouse.x-.5)*1.2;\nvec2 q=rot(a)*p*(1.+.03*sin",
+"(u_time*.7));\nreturn smin(box(q,.6),box(rot(.7854)*q,.6)",
+",.09)-.02;}\nfloat bars(vec2 p,float k,float sp,float w,f",
+"loat ph){\nfloat x=p.x*k+u_time*sp+ph;\nfloat f=abs(fract(",
+"x)-.5);\nreturn (1.-smoothstep(w*.3,w,f));}\nvec3 field(ve",
+"c2 p){\nvec3 warm=mix(u_c[2],u_c[4],.12);\nfloat t=u_time*",
+".12;\nvec3 s=u_c[0]*.2;\ns+=warm*.2*(1.-smoothstep(.0,1.2,",
+"length(p-vec2(-.7+.3*sin(t),.35))));\ns+=u_c[3]*.14*(1.-s",
+"moothstep(.0,1.2,length(p-vec2(.75,-.45+.2*cos(t*1.3))))",
+");\nfloat sw=p.x*.9+p.y*.35-1.1*sin(t*.9);\ns+=mix(warm,u_",
+"c[3],clamp(.5+.5*p.x,0.,1.))*.22\n*(1.-smoothstep(.0,1.1,",
+"length(p)));\ns+=mix(warm,u_c[4],.3)*(1.-smoothstep(.02,.",
+"1,abs(sw)))*2.4;\ns+=u_c[3]*(1.-smoothstep(.0,.03,abs(sw+",
+".3)))*1.4;\ns+=u_c[4]*(1.-smoothstep(.0,.012,abs(sw-.22))",
+")*1.4;\nif(u_hasTex>.5)s+=backdrop(p)*.8;\nreturn s;}\nvoid",
+" main(){\nvec2 p=(gl_FragCoord.xy*2.-u_res)/min(u_res.x,u",
+"_res.y);\np*=1.32;\nfloat px=2.4/min(u_res.x,u_res.y)*1.32",
+";\nfloat d=star(p);\nvec2 e=vec2(.012,0.);\nvec2 g=normaliz",
+"e(vec2(star(p+e)-star(p-e),\nstar(p+e.yx)-star(p-e.yx))+1",
+"e-5);\nfloat depth=-d;\nfloat inside=(1.-smoothstep(-px,px",
+",d));\nfloat b1=1.-smoothstep(.0,.1,depth);\nfloat b2=0.;\n",
+"float slope=b1*b1*1.4;\nvec2 off=-g*slope*.12-p*.04*insid",
+"e;\nfloat ca=.09;\nvec3 c=vec3(field(p+off*(1.-ca)).r,fiel",
+"d(p+off).g,\nfield(p+off*(1.+ca)).b);\nc*=mix(vec3(1.),u_c",
+"[3]*1.1,.3*inside)*mix(1.,.62,inside*(1.-b1));\nfloat gl=",
+"abs(p.x*.6+p.y-.15*sin(u_time*.3));\nc+=mix(u_c[3],u_c[4]",
+",.5)*(1.-smoothstep(.0,.1,gl))*.22*inside*(1.-b1);\nvec3 ",
+"wc=mix(u_c[2],u_c[4],.1)*.14;\nfloat gx=clamp(.5+.8*(p.x+",
+"p.y*.4),0.,1.);\nc+=mix(wc,u_c[3]*.1,gx)*inside*(1.-b1);\n",
+"float eng=(1.-smoothstep(0.,px*1.6,abs(depth-.24)));\nc+=",
 "u_c[4]*eng*.42*inside*smoothstep(.1,.18,depth);\nvec3 L=n",
 "ormalize(vec3(-.6,.7,.4));\nvec3 n3=normalize(vec3(g*slop",
 "e*.8,1.));\nfloat spc=pow(max(dot(n3,normalize(L+vec3(0.,",
@@ -156,11 +157,44 @@ cols:[
 ],
 n:5,scrollRate:0.6,maxDpr:1.5,
 budget:false,force:false,
-atlas:null},el=document.getElementById(C.id);
+atlas:null},s=document.currentScript,
+p=s&&s.previousElementSibling,
+el=p&&p.id===C.id?p:document.getElementById(C.id);
 if(!el)return;
-function still(why){el.setAttribute("data-fx","still");
+var dead=0,held=false,unpress=null;
+function mfStop(el,set){
+if(!el.closest)return function(){};
+if(el.closest("[data-mf-block]")){var r=document.documentElement;
+var t=function(){set(r.hasAttribute("data-mf-paused"));};
+var o=new MutationObserver(t);
+o.observe(r,{attributeFilter:["data-mf-paused"]});t();
+return function(){o.disconnect();};}
+var a=el.closest("[lang]"),w=/^ar/i.test(a?a.getAttribute("lang"):"")?
+["إيقاف مؤقت","تشغيل"]:
+["Pause","Play"];
+var i=["<svg width=\"20\" height=\"20\" fill=\"currentColor\"><p"
++"ath d=\"M5 4h3v12H5zm7 0h3v12h-3z\"/></svg>",
+"<svg width=\"20\" height=\"20\" fill=\"currentColor\"><p"
++"ath d=\"M6 4l10 6-10 6z\"/></svg>"];
+var b=document.createElement("button"),p=false;b.type="button";
+b.setAttribute("data-mf-stop","");
+b.style.cssText=
+"width:44px;height:44px;padding:0;border-radius:50%"
++";cursor:pointer;color:var(--mf-fg,var(--fg,CanvasT"
++"ext));background:color-mix(in srgb,var(--mf-bg,var"
++"(--bg,Canvas)) 70%,transparent);border:1px solid c"
++"olor-mix(in srgb,currentColor 45%,transparent);pos"
++"ition:absolute;top:8px;inset-inline-end:8px;z-inde"
++"x:2147483000;";
+var d=function(){var v=w[+p];b.innerHTML=i[+p];b.title=v;
+b.setAttribute("aria-label",v);};
+b.onclick=function(){p=!p;d();set(p);};
+d();el.appendChild(b);return function(){b.remove();};}
+function still(why){dead=1;el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");
-if(c)c.remove();}
+if(c)c.remove();
+if(unpress)unpress();var x=gl&&gl.getExtension("WEBGL_lose_context");
+if(x)x.loseContext();}
 var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
 var cv=document.createElement("canvas"),gl=null;
 try{gl=cv.getContext("webgl",{antialias:false,
@@ -195,6 +229,8 @@ var uT=U("u_time"),uR=U("u_res"),uM=U("u_mouse"),uS=U("u_scroll");
 cv.setAttribute("aria-hidden","true");
 cv.style.cssText="position:absolute;inset:0;width:100%;height:100%";
 el.appendChild(cv);el.setAttribute("data-fx","live");
+unpress=mfStop(el,function(on){held=on;last=0;
+if(on)stop();else go();});
 var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
 var t0=performance.now();
 el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
@@ -204,7 +240,10 @@ var w=Math.max(1,Math.round(el.clientWidth*d)),
 h=Math.max(1,Math.round(el.clientHeight*d));
 if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
 function stop(){cancelAnimationFrame(raf);raf=0;}
-function go(){if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(tick);}
+cv.addEventListener("webglcontextlost",function(e){
+if(dead)return;e.preventDefault();stop();still("context-lost");});
+function go(){if(!dead&&!raf&&!held&&seen&&!document.hidden)
+raf=requestAnimationFrame(tick);}
 function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
 gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);
 gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);
@@ -226,8 +265,6 @@ go();})();</script>
 <div class="copy">
 <h1>Clear as glass.</h1>
 <p>A bevelled glass star that bends the light behind it.</p>
-<div class="btns"><a href="#">Start a project</a>
-<a href="#">See the work</a></div>
 </div>
 </main>
 <div class="tag">Glass star</div>

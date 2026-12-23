@@ -53,8 +53,16 @@ background:var(--mf-card-bg);box-shadow:var(--mf-shadow-1);}
 .mf-marquee-view[data-still="false"] .mf-marquee-track{
 animation:mf-drift 40s linear infinite;}
 [dir="rtl"] .mf-marquee-view[data-still="false"] .mf-marquee-track{
-animation-direction:reverse;}
-@keyframes mf-drift{to{transform:translateX(-50%);}}}
+animation-name:mf-drift-rtl;}
+}
+@media (prefers-reduced-motion:reduce){
+/* the visitor pressed Play: their own wish outweighs the page-wide rule */
+.mf-root .mf-marquee-view[data-asked="true"][data-still="false"]
+.mf-marquee-track{animation:mf-drift 40s linear infinite!important;}
+.mf-root[dir="rtl"] .mf-marquee-view[data-asked="true"][data-still="false"]
+.mf-marquee-track{animation-name:mf-drift-rtl!important;}}
+@keyframes mf-drift-rtl{to{transform:translateX(50%);}}
+@keyframes mf-drift{to{transform:translateX(-50%);}}
 .mf-badges{list-style:none;}
 .mf-badges li{display:flex;gap:16px;align-items:flex-start;
 padding:calc(var(--mf-space)*2.5);background:var(--mf-card-bg);

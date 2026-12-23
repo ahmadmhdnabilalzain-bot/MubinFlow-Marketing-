@@ -10,13 +10,14 @@ import {
   marketingServiceOf, type MarketingHave, type MarketingJobFacts,
   type MarketingStartResult,
 } from "@payroll/engine/marketing";
-import type { MarketingServiceId } from "@payroll/contract";
+import { marketingClientLine, type MarketingServiceId }
+  from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
-import { marketingStartJobStep, type MarketingJobEnv } from "./job";
+import { marketingStartStepIn, type MarketingJobEnv } from "./job";
 import { marketingAdjustmentRefusal } from "./job-adjust";
-import { marketingAskAdjustment, marketingRecordHosting }
+import { marketingAskAdjustmentIn, marketingRecordHosting }
   from "./job-launch";
 import { marketingStepAgent, type MarketingStepAgent }
   from "./step-agents";
@@ -97,17 +98,11 @@ export const MARKETING_HOST_CHOICES = ["cloudflare", "uae-registrar",
   "godaddy", "other", "none-yet"] as const;
 export type MarketingHostChoice = (typeof MARKETING_HOST_CHOICES)[number];
 
-/** The steps for a client with no domain or host yet, in order: the
- * client buys them, we record them and connect the site. */
-export const MARKETING_BUY_STEPS = [
-  { id: "pick-registrar", en: "Pick a registrar: a UAE one for a .ae "
-    + "domain, or Cloudflare or GoDaddy for .com." },
-  { id: "buy-domain", en: "Buy the domain in the business's own name "
-    + "and keep the login." },
-  { id: "pick-host", en: "Pick where the site will be hosted: "
-    + "Cloudflare, your registrar's hosting, or another host." },
-  { id: "send-details", en: "Tell us the domain, the host and who "
-    + "holds the DNS; we connect the site and check it live." },
+/** What a client with no host is told (LEDGER 4qt): we never host the
+ * site; it comes as a zip, and the link-up comes when they have a host. */
+export const MARKETING_NONE_YET_STEPS = [
+  { id: "zip", ...marketingClientLine("hosting.zip") },
+  { id: "link-up", ...marketingClientLine("hosting.link-up") },
 ] as const;
 
 export type MarketingHostingAnswer = { host: MarketingHostChoice;
@@ -115,10 +110,11 @@ export type MarketingHostingAnswer = { host: MarketingHostChoice;
     "dnsHolder"] };
 
 /** Files the client's hosting answer on the job. With "none yet" it
- * files no domain and returns the steps to buy one. */
+ * files the domain when one is named (the handover waits for it) and
+ * returns what happens instead: the zip. */
 export async function marketingHostingAnswered(env: Env, client: string,
   job: string, by: MarketingJobBy, a: MarketingHostingAnswer):
-  A<{ steps: readonly { id: string; en: string }[];
+  A<{ steps: readonly { id: string; en: string; ar?: string }[];
     receivedBy: MarketingStepAgent }> {
   if (!MARKETING_HOST_CHOICES.includes(a.host)) {
     return marketingRefuse("bad-host", "that host is not one we know");
@@ -129,9 +125,11 @@ export async function marketingHostingAnswered(env: Env, client: string,
   }
   const r = await marketingRecordHosting(env, { client, jobNumber: job,
     host: a.host, registrar: a.registrar || "not yet chosen",
-    ...(none || !a.domain ? {} : { domain: a.domain }),
+    // a client with no host may still name the domain the site will use:
+    // the handover needs it (4tc), the host comes later
+    ...(a.domain ? { domain: a.domain } : {}),
     dnsHolder: a.dnsHolder, at: env.now(), by });
-  return r.ok ? marketingOk({ steps: none ? MARKETING_BUY_STEPS : [],
+  return r.ok ? marketingOk({ steps: none ? MARKETING_NONE_YET_STEPS : [],
     receivedBy: marketingStepAgent("hosting-answer") }) : r;
 }
 
@@ -144,15 +142,21 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
   job: string, by: MarketingJobBy, request: string, allowed?: number,
   paidBy?: string): A<{ round: number }> {
   const no = await marketingAdjustmentRefusal(env.store, client, job,
-    allowed, paidBy !== undefined);
+    allowed);
   if (no) return marketingRefuse(no.code, no.message);
-  const asked = await marketingAskAdjustment(env, by,
-    { client, jobNumber: job, request,
-      ...(paidBy ? { paidBy } : {}) });
-  if (!asked.ok) return asked;
-  const round = asked.round;
-  const step = await marketingStartJobStep(env, { client, job,
-    artifact: "website-build", kind: "make", role: "web-developer",
-    round }, { kind: "agent", id: "web-developer" }, "sonnet", 1);
-  return step.ok ? marketingOk({ round }) : step;
+  // one transaction: a round with no step would refuse every later ask
+  return env.store.transaction(client, async (tx) => {
+    const own = await tx.get(client, "job", job);
+    if (!own.ok) return marketingRefuse(
+      "no-job", "this client has no such job");
+    const asked = await marketingAskAdjustmentIn(tx, env.now, by,
+      { client, jobNumber: job, request,
+        ...(paidBy ? { paidBy } : {}) });
+    if (!asked.ok) return asked;
+    const round = asked.round;
+    const step = await marketingStartStepIn(tx, env.now, { client, job,
+      artifact: "website-build", kind: "make", role: "web-developer",
+      round }, { kind: "agent", id: "web-developer" }, "sonnet", 1);
+    return step.ok ? marketingOk({ round }) : step;
+  });
 }

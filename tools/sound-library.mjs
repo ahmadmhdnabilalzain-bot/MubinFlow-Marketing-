@@ -7,7 +7,7 @@
 // catalogue, the sha256 list and the covers go to --lab.
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildPacks, catalogueJson, shaList } from "./lib/sound/pack.mjs";
 import { judgeRow } from "./lib/sound/checks.mjs";
 import { RECIPES } from "./lib/sound/recipes.mjs";
@@ -53,7 +53,7 @@ function list() {
 }
 
 const cmd = process.argv[2];
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (cmd === "build") await build();
   else if (cmd === "list") list();
   else console.error("usage: sound-library.mjs build|list");

@@ -1,0 +1,99 @@
+// A model made from a picture (LEDGER 4tl, the made-by path for products
+// and devices): a Nano Banana 3 product picture and an image-to-3D model
+// on fal, both through the usage gateway (`gatedFetch`: a job, a step, a
+// cap, a usage line with the price row). The mesh is cleaned in Blender
+// (blender-clean.py) and checked (glb-check.mjs). Needs
+// NODE_USE_ENV_PROXY=1 where a proxy adds the fal key.
+import { gatedFetch } from "../../lib/usage.mjs";
+import { generateWith } from "../gen-loop-ports.mjs";
+
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["picture-product"];
+
+export const PICTURE = 'google/nano-banana-3';
+export const MESH = 'fal-ai/hunyuan-3d/v3.1/pro/image-to-3d';
+const QUEUE = 'https://queue.fal.run';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** The prompt of a product picture: one object, plain light backdrop, no
+ * words, no logo, a three-quarter view the 3D model can read. */
+export const productPrompt = (what) => `Studio product photograph of ${
+  what}. One single object, centred, three-quarter view, soft even studio `
+  + 'light, plain light grey seamless backdrop, no shadow on the floor '
+  + 'plane, sharp focus, premium finish. No text, no logo, no hands, no '
+  + 'other objects.';
+
+async function json(res, what) {
+  const t = await res.text();
+  if (!res.ok) throw new Error(`${what}: ${res.status} ${t.slice(0, 200)}`);
+  return JSON.parse(t);
+}
+
+/** One fal queue call: submit (metered), poll (free), fetch the result. */
+export async function falCall(model, input, { every = 4000,
+  limit = 100, fetchFn = gatedFetch } = {}) {
+  const sub = await json(await fetchFn(`${QUEUE}/${model}`, { method:
+    'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify(input) }), `${model} submit`);
+  for (let n = 0; n < limit; n++) {
+    const st = await json(await fetchFn(sub.status_url), `${model} status`);
+    if (st.status === 'COMPLETED') {
+      return json(await fetchFn(sub.response_url), `${model} result`);
+    }
+    if (st.status === 'FAILED') throw new Error(`${model} failed`);
+    await sleep(every);
+  }
+  throw new Error(`${model} did not finish in time`);
+}
+
+/** A product picture: its address on fal's file store. */
+export async function makePicture(what, call = falCall) {
+  const out = await call(PICTURE, { prompt: productPrompt(what),
+    aspect_ratio: '1:1', resolution: '2K', num_images: 1,
+    output_format: 'png' });
+  const url = out.images?.[0]?.url;
+  if (!url) throw new Error('no picture came back');
+  return url;
+}
+
+/** The raw mesh of a picture: the address of its glb. */
+export async function makeMesh(imageUrl, call = falCall) {
+  const out = await call(MESH, { input_image_url: imageUrl,
+    generate_type: 'Normal', enable_pbr: true });
+  const url = out.model_glb?.url ?? out.model_urls?.glb?.url;
+  if (!url) throw new Error('no model came back');
+  return url;
+}
+
+export async function download(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`download ${r.status}`);
+  return Buffer.from(await r.arrayBuffer());
+}
+
+/** A model of `what` through the five-step loop (LEDGER 4ty): Sonnet
+ * writes the plan (the product picture's description), the approved
+ * path renders it (a Nano Banana 3 picture, then the image-to-3D mesh;
+ * the pre-make gate asks first), Opus reviews the picture and the model
+ * against the segments, Sonnet adjusts the plan, and the final is made
+ * from it. `d`: { ask, config, premake, call, get } replace the seams
+ * (tests). Returns { held, content (the raw glb), record }; the mesh is
+ * cleaned in Blender after, as before. */
+export async function makeModel3d(what, job, d) {
+  const call = d.call ?? falCall;
+  const get = d.get ?? download;
+  const render = async ({ plan }) => {
+    const pic = await makePicture(plan, call);
+    const glb = await get(await makeMesh(pic, call));
+    return { content: glb, files: [{ name: 'picture.png',
+      bytes: await get(pic) }], note: 'the picture and its model',
+    model: 'hunyuan-3d-v3.1', route: 'fal' };
+  };
+  return generateWith({ actions: ACTIONS,
+    id: job, kind: '3d', service: d.service,
+    madeBy: 'gateway-picture+image-to-3d+blender-clean',
+    premakeKind: 'models-3d', premakeConfig: d.premake,
+    task: 'Write the description of one product for a studio picture '
+      + `that a 3D model is made from. Answer with it only.\n\n${what}` },
+  d.ask, { config: d.config, render });
+}

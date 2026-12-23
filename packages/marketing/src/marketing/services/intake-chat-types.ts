@@ -1,0 +1,88 @@
+// The shapes of the intake chat: what the agent and the reviewer are
+// given and what they give back, and what the service is built from.
+// Split out of `intake-chat.ts` with no change; that file still exports
+// every name.
+import type {
+  MarketingIntakeChatState, MarketingIntakeService, MarketingSiteFinding,
+} from "@payroll/contract";
+import type { MarketingPorts } from "../ports";
+import type { MarketingDossierPort } from "./intake-chat-profile";
+import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
+import type { MarketingTurnFile } from "./intake-chat-facts";
+import type {
+  MarketingSocialGuide, MarketingSocialPort, MarketingSocialTurn,
+} from "./intake-chat-social";
+import type { MarketingPositioningResearcher }
+  from "./intake-chat-positioning";
+import type { MarketingIntakeReader } from "./intake-types";
+import type { SurveyOptions } from "./survey";
+
+/** What the agent is given at each turn. */
+export type MarketingIntakeAgentInput = {
+  state: MarketingIntakeChatState;
+  /** Required answers still to be given. */
+  floorMissing: string[];
+  /** Answers already known (sign-up, the site study): ask the client
+   * only to confirm or correct them, in one short line. */
+  prefilled: { field: string; value: string; source: string }[];
+  /** Everything that still stops the hand-over, in words. */
+  open: string[];
+  /** The sectors we hold, for the agent to resolve the client's words
+   * to one. Never shown to the client (LEDGER 4pi). */
+  sectors: readonly string[];
+  /** Facts of the client's site from the survey (upgrade only). */
+  siteFacts: MarketingSiteFinding[];
+  /** The files of this turn, exactly as the record holds them (LEDGER
+   * 4pt, am-1): the reply is checked against them. */
+  turnFiles: MarketingTurnFile[];
+  /** Why the agent's last try was refused, or the reviewer's gaps. */
+  notice?: string;
+  /** What the research read, each with the source to cite (4ze). */
+  research?: { kind: string; say: string; source: string }[];
+  /** The positioning as it stands. */
+  positioning?: MarketingIntakeChatState["positioning"];
+  /** The social order's own topics (SOC-03); absent for others. */
+  social?: MarketingSocialGuide;
+  /** What the client's profile holds (4zq): never asked again. */
+  profile?: string;
+};
+
+/** The agent that holds the chat: the talk so far in, a turn out. */
+export type MarketingIntakeAgent = (i: MarketingIntakeAgentInput) =>
+  Promise<MarketingIntakeAgentTurn & { social?: MarketingSocialTurn }>;
+
+/** What the reviewer reads: the draft brief and nothing of the talk. */
+export type MarketingIntakeReviewerInput = {
+  service: MarketingIntakeService;
+  scenario: "upgrade" | "new"; floor: Record<string, string>;
+  brief: Record<string, string>; study: MarketingIntakeChatState["study"];
+  uploads: { name: string; summary: string }[];
+  benchmarks: MarketingIntakeChatState["benchmarks"];
+  directionPicked: string | undefined;
+  assetsMissing: MarketingIntakeChatState["assetsMissing"];
+  deliverables: string[];
+  positioning?: MarketingIntakeChatState["positioning"];
+};
+/** "Enough to write concepts and build: yes or no, and the gaps." */
+export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
+  /** Nice to have; never blocks. */ later?: string[] | undefined };
+export type MarketingIntakeReviewer =
+  (i: MarketingIntakeReviewerInput) => Promise<MarketingIntakeVerdict>;
+
+export type ChatPorts = Pick<MarketingPorts, "store" | "files"
+  | "clock" | "site" | "publicFigures">;
+export type MarketingIntakeChatDeps = { ports: ChatPorts;
+  agent: MarketingIntakeAgent; reviewer: MarketingIntakeReviewer;
+  /** Reads an uploaded file to text (the intake reader). */
+  reader?: MarketingIntakeReader; survey?: SurveyOptions;
+  /** The social form record's answers; organic-social is gated by the
+   * social topics only when it is given (the host wiring passes it). */
+  social?: MarketingSocialPort;
+  /** Reads the client's pages and the market before the brief is
+   * written (4ze); without it the chat writes from the client alone. */
+  research?: MarketingPositioningResearcher;
+  /** The client's one profile (4zq): read at the start, filed after. */
+  profile?: MarketingDossierPort | undefined;
+  /** Tries the agent gets for one reply before it is refused. */
+  tries?: number };
+

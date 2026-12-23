@@ -1,0 +1,72 @@
+{
+  "org-complete": [
+    "item 47: Organization lacks foundingDate, founder and",
+    "contactPoint. The owner gave the founder and founding date (4zw)",
+    "and they are on file; this hand-made build does not carry them.",
+    "The website build does."
+  ],
+  "offer-schema": [
+    "item 49: no Service or SoftwareApplication offer. No pricing model",
+    "for MubinFlow - Marketing is released (ruling 6, 4ii); the owner",
+    "releases it."
+  ],
+  "robots-bots": [
+    "item 1: not on the hand-made site-v2 build; until the flow builds",
+    "the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "llms-present": [
+    "item 4: not on the hand-made site-v2 build; until the flow builds",
+    "the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "sitemap-clean": [
+    "item 13: not on the hand-made site-v2 build; until the flow builds",
+    "the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "real-404": [
+    "item 19: not on the hand-made site-v2 build; until the flow builds",
+    "the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "jsonld-valid": [
+    "item 46 and 52: not on the hand-made site-v2 build; until the flow",
+    "builds the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "faq-schema": [
+    "item 48: not on the hand-made site-v2 build; until the flow builds",
+    "the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "in-language": [
+    "item 57: not on the hand-made site-v2 build; until the flow builds",
+    "the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "social-tags": [
+    "item 60: not on the hand-made site-v2 build; until the flow builds",
+    "the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "image-names": [
+    "item 76: not on the hand-made site-v2 build; until the flow builds",
+    "the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "image-alt": [
+    "item 77: not on the hand-made site-v2 build; until the flow builds",
+    "the site: the website build maker (tools/lib/website-build-",
+    "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "bing-verify": [
+    "item 14: needs the verification code from the owner's Bing",
+    "Webmaster account; none is invented. It is added with the owner's",
+    "go, then the gate passes."
+  ],
+  "brand-hub": [
+    "item 32: no About page on the hand-made site-v2 build; the",
+    "website build step writes it from the owner's own facts (4lc, 4ss)."
+  ]
+}

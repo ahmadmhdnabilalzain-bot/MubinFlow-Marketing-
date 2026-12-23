@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
+import { seatRecordHolds } from './past-seats.mjs';
+
 export const CRITERIA = ['idea', 'suite', 'distinct', 'premium'];
 // The judge's model: org/runtime.json is the one place it is set
 // (LEDGER 4mk), the creative director's seat.
@@ -46,15 +48,16 @@ export function blindSet(ours, theirs, seed = 1) {
 }
 
 /** The judge's task: the ten under letters, and the form of the answer. */
-export function benchTask(items) {
+export function benchTask(items, context = '') {
   const body = items.map((x) => `${x.label}. ${x.title}\n${x.text}`)
     .join('\n\n');
+  const tail = context ? `\n${context}\n` : '';
   return `Ten landing-page concepts for a suite of software products, `
     + `unlabelled. Score each from 0 to 10 on: ${CRITERIA.join(', ')} `
     + `(idea strength, suite fit, distinctness from the other nine, `
     + `premium feel). Reply with one JSON object only: `
     + `{"A": {"idea": n, "suite": n, "distinct": n, "premium": n}, ...} `
-    + `for every letter.\n\n${body}\n`;
+    + `for every letter.\n\n${body}\n${tail}`;
 }
 
 /** The judge's scores from its answer; throws if one is missing. */
@@ -107,7 +110,9 @@ export function benchProblems(file, read) {
   let b;
   try { b = JSON.parse(text); } catch { return [`${at}: ${file} is not JSON`]; }
   const out = [];
-  if (b.model !== MODEL) out.push(`${at} was not judged by ${MODEL}`);
+  if (!seatRecordHolds(b.model, 'creative-director', MODEL)) {
+    out.push(`${at} was not judged by ${MODEL}`);
+  }
   if (!(b.costUsd >= 0)) out.push(`${at} has no recorded cost`);
   const from = Object.values(b.mapping ?? {});
   if (from.filter((f) => f === 'ours').length !== 5

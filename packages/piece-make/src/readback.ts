@@ -1,12 +1,14 @@
 // Text read back from the finished film: a frame mid-beat is saved and
 // read by the OCR; every word that was drawn must come back. An Arabic
 // line that was set unjoined or reversed does not read back.
+import { marketingVisibleOf as seen } from
+  "@payroll/marketing-social-templates";
 import path from "node:path";
 import type { PieceSpec } from "@payroll/marketing-spec-cost";
 import { ffmpeg } from "./ff";
 import type { Log } from "./log";
 import { wordsOf } from "./ocr-local";
-import { TEXT_BAND } from "./overlay";
+import { CAPTION_BAND, TEXT_BAND, type Band } from "./overlay";
 import type { Ocr } from "./types";
 
 export const isArabic = (s: string) => /[؀-ۿ]/.test(s);
@@ -40,12 +42,12 @@ export async function frameAt(film: string, at: number, out: string) {
 const SCALES = [0.35, 0.5, 0.7];
 
 export async function readBand(png: string, lang: "ar" | "en",
-  ocr: Ocr, dir: string): Promise<string[]> {
+  ocr: Ocr, dir: string, band: Band = TEXT_BAND): Promise<string[]> {
   const got: string[] = [];
   for (const k of SCALES) {
     const out = path.join(dir, `band-${path.basename(png)}-${k}.png`);
-    await ffmpeg(["-i", png, "-vf", `crop=iw:ih*${TEXT_BAND.h + 0.02}:0:`
-      + `ih*${TEXT_BAND.y - 0.01},scale=trunc(iw*${k}/2)*2:-2`, "-frames:v",
+    await ffmpeg(["-i", png, "-vf", `crop=iw:ih*${band.h + 0.02}:0:`
+      + `ih*${band.y - 0.01},scale=trunc(iw*${k}/2)*2:-2`, "-frames:v",
     "1", out]);
     got.push(...await ocr.words(out, lang));
   }
@@ -74,16 +76,38 @@ export async function readBack(spec: PieceSpec, secs: number[],
   film: string, ocr: Ocr, dir: string, log: Log): Promise<Seen[]> {
   const out: Seen[] = [];
   for (const [i, b] of spec.beats.entries()) {
-    if (!b.text) continue;
+    const text = seen(b.text);
+    if (!text) continue;
     const at = b.t + (secs[i] as number) * 0.5;
     const png = await frameAt(film, at, path.join(dir, `read-${i}.png`));
-    const lang = isArabic(b.text) ? "ar" : "en";
-    const want = wordsOf(b.text);
+    const lang = isArabic(text) ? "ar" : "en";
+    const want = wordsOf(text);
     const got = await readBand(png, lang, ocr, dir);
     const ok = matched(want, got) >= need(want.length, lang);
-    out.push({ beat: i, text: b.text, lang, want, got, ok });
+    out.push({ beat: i, text, lang, want, got, ok });
     log.add("readback", `beat ${i + 1} (${lang}): read ${matched(want,
       got)} of ${want.length} words back${ok ? "" : ": FAILED"}`);
+  }
+  return out;
+}
+
+/** A caption cue at its place in the film, in seconds. */
+export interface Cued { beat: number; at: number; text: string }
+
+/** Reads back the Arabic captions, each in the middle of its cue. */
+export async function readCaptions(cued: Cued[], film: string, ocr: Ocr,
+  dir: string, log: Log): Promise<Seen[]> {
+  const out: Seen[] = [];
+  for (const [n, q] of cued.entries()) {
+    if (!isArabic(q.text)) continue;
+    const png = await frameAt(film, q.at, path.join(dir, `cue-${n}.png`));
+    const want = wordsOf(q.text);
+    const got = await readBand(png, "ar", ocr, dir, CAPTION_BAND);
+    const ok = matched(want, got) >= need(want.length, "ar");
+    out.push({ beat: q.beat, text: q.text, lang: "ar", want, got, ok });
+    log.add("readback", `caption of beat ${q.beat + 1}: read `
+      + `${matched(want, got)} of ${want.length} words back`
+      + `${ok ? "" : ": FAILED"}`);
   }
   return out;
 }

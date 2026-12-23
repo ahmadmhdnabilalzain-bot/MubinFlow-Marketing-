@@ -1,5 +1,7 @@
 # Platform steps: reply, hide, delete, report and limits per platform
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Verified: 2026-12-14 (Instagram, Google Business and WhatsApp lines
 re-read; Facebook, TikTok, X and LinkedIn menus as marked)
 
@@ -96,7 +98,7 @@ the day.
   automation until a lead has read the live page. [judgment]
 - Report: from the comment's menu; the Community Guidelines (effective
   24 September 2026) list harassment, doxing, scams, fake engagement
-  and unlabelled realistic AI media. [S31]
+  and unlabelled realistic generated media. [S31]
 - Limit: ad comments live in Ads Manager and organic ones in the app;
   check both each shift. Menu words are as the pages say on the day.
 

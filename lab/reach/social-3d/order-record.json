@@ -1,0 +1,186 @@
+{
+ "step": "paid",
+ "since": "2026-12-21T10:00:00.000Z",
+ "pieces": [
+  {
+   "id": "p1",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Oud has a way of arriving before you do. Al Seef is at its best once the lamps come on, and so is our shelf. Come by this evening and let your nose choose.",
+    "ar": "للعود حضورٌ يسبقك إلى المكان. والسيف أجمل ما يكون حين تُضاء المصابيح، وكذلك رفوفنا. مرّوا بنا مساءً، ودعوا الرائحة تختار لكم."
+   },
+   "files": [
+    "p1.mp4",
+    "p1.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p1.mp4",
+    "contactSheet": "p1-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ]
+   },
+   "status": "held",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "todo"
+  },
+  {
+   "id": "p2",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "One bottle, turned slowly so you can see every side of it. The scent is better in person. Evenings at Souk Oud, Al Seef.",
+    "ar": "قارورة واحدة تدور ببطء لتروا كل جانب منها. أما العطر فأجمل حين تشمّونه بأنفسكم. مساءً في سوق العود، السيف."
+   },
+   "files": [
+    "p2.mp4",
+    "p2.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p2.mp4",
+    "contactSheet": "p2-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ]
+   },
+   "status": "held",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "todo"
+  },
+  {
+   "id": "p3",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "caption": {
+    "en": "Our name, big enough to walk through. Come to Souk Oud in Al Seef this evening, when the lanterns are lit and the oud is warm.",
+    "ar": "اسمنا هنا بحجمٍ تستطيعون العبور من خلاله. زوروا سوق العود في السيف هذا المساء، حين تُضاء الفوانيس ويدفأ العود."
+   },
+   "files": [
+    "p3.mp4",
+    "p3.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p3.mp4",
+    "contactSheet": "p3-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ]
+   },
+   "status": "held",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "todo"
+  },
+  {
+   "id": "p4",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "caption": {
+    "en": "Al Seef, on the creek. Find us here, between the lanterns and the water. Walk in this evening.",
+    "ar": "السيف على الخور. تجدوننا هنا بين الفوانيس والماء. تفضّلوا بزيارتنا هذا المساء."
+   },
+   "files": [
+    "p4.mp4",
+    "p4.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p4.mp4",
+    "contactSheet": "p4-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ]
+   },
+   "status": "held",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "todo"
+  },
+  {
+   "id": "p5",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2027-01-01",
+   "caption": {
+    "en": "A new year, and someone is waving you in. Come and find the scent you will carry through it. See you at Souk Oud this evening.",
+    "ar": "عامٌ جديد، وهناك من يلوّح لكم بالدخول. تعالوا واختاروا العطر الذي سترافقكم رائحته طوال العام. نلقاكم في سوق العود هذا المساء."
+   },
+   "files": [
+    "p5.mp4",
+    "p5.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p5.mp4",
+    "contactSheet": "p5-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ]
+   },
+   "status": "held",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "todo"
+  }
+ ]
+}

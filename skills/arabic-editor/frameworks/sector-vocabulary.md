@@ -1,11 +1,10 @@
 # Sector vocabulary where a wrong word is costly
-
-Read when a piece belongs to health, finance and tax, or food. In these
-sectors a near-synonym can change a legal meaning, promise a result or mislead;
-the compliance pack says what the rules are
+ Read when a piece belongs to health, finance and tax, or food. In these sectors
+a near-synonym can change a legal meaning, promise a result or mislead; the
+compliance pack says what the rules are
 ([compliance](../../compliance/SKILL.md)); this framework lists the Arabic words
-that fail. All entries are professional judgement unless tagged; the
-attested-usage check and the sector's approver settle them.
+that fail. All entries are professional judgement unless tagged; the Arabic gate
+(4me) and the sector's approver settle them.
 
 ## Health
 
@@ -65,15 +64,15 @@ line the Arabic desk would print under its own name. [judgment]
 3. **Short, then a settling clause.** Four to seven words, then a
    second beat of two or three. Rhyme or saj' (سجع) only where the
    sheet allows; a forced rhyme is level 5.
-4. **Keep the register high but plain**: msa unless the sheet says
-   otherwise. Avoid stock phrases (فخامة لا تضاهى, تجربة لا مثيل
+4. **Keep the register high but plain**: msa unless the client asked
+   for a dialect (4rh). Avoid stock phrases (فخامة لا تضاهى, تجربة لا مثيل
    لها): the superlative with "لا" is stock, and a claim of "the
    only" is a claim (level 2).
 5. **Name before slogan.** The Arabic name of the development or house
    comes from the sheet; the headline does not transliterate it afresh.
 6. **No wordplay claimed.** A pun in Arabic rides on a root or a
    dialect word; the editor offers two plain headlines with a gloss
-   and says the pun, if any, is for the attested-usage check.
+   and says the pun, if any, is for the Arabic gate (4me).
 7. **Never a scripture or hadith line** beside a price, a unit or a
    payment plan (religious framework); remove it, do not correct it.
 

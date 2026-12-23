@@ -1,8 +1,8 @@
 // What every operation answers with: `ok: true` and its data, or a
 // refusal with a code, a sentence for the client, and the next step
-// (4ea: a failure ends in a retry, a second route or the operator,
+// (4ea: a failure ends in a retry, a second route or the triage seat,
 // never in a dead end).
-export type Next = "retry" | "second-route" | "operator" | "client";
+export type Next = "retry" | "second-route" | "triage" | "client";
 export type Refusal = {
   readonly ok: false; readonly code: string; readonly message: string;
   readonly next: Next;

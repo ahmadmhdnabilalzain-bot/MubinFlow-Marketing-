@@ -2,9 +2,9 @@
 
 Artifact id `cost-model`. Producer: Costing Analyst. Reviewer:
 `operations-manager`. Sign-off: `managing-director`. Never released:
-it stays inside the agency and the client never sees it. It prices one
-package line by line and feeds the proposal or the recommendation,
-whichever carries the price, and any change order.
+it stays inside the agency and the client never sees it. It costs one
+package line by line, in USD, and feeds the proposal or the
+recommendation; pricing is parked (4qq, 4qy), so it holds no price.
 
 ```
 # Cost model (`cost-model`)
@@ -19,29 +19,26 @@ whichever carries the price, and any change order.
 - Sign-off: `managing-director`, YYYY-MM-DD
 
 ## The package
-- What is priced, exactly as offered: the mix, the counts, the
+- What is costed, exactly as offered: the mix, the counts, the
   languages and the months, so the mix can be changed in one place
 
 ## Cost lines
-- One row per paid call: line, the priced item it is a cost of, count,
-  unit price in AED, cost in AED (count times unit price), the date the
+- One row per paid call: line, the item it is a cost of, count,
+  unit price in USD, cost in USD (count times unit price), the date the
   rate was read, the source; a rate that cannot be read is tagged
   unverified in the line; at least one row
 
 ## Priced items
-- One row per item sold: its id in the owner's fixed price table, the
-  count, the price (the table price times the count), our cost of it
-  (the sum of its lines) and whether that cost is above half the
-  price. An item not in the table has no price: the owner sets it.
+- One row per item sold: its id, the count and our cost of it (the sum
+  of its lines). No price and no half-price flag: the owner sets the
+  price later (4qq, 4qy).
 
 ## Total and price
-- The cost total in AED (the sum of the lines), the price (the sum of
-  the items sold, never the cost times a number) and the margin (price
-  less cost)
+- The cost total in USD (the sum of the lines). No price and no margin.
 
 ## Listed apart
 - Permits, third-party licences and printing at cost, never
-  multiplied and never inside the total: item and amount in AED; at
+  multiplied and never inside the total: item and amount in USD; at
   least one row
 
 ## Open items

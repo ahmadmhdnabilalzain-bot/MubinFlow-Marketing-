@@ -5,12 +5,10 @@ import { Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import {
-  MarketingClientId,
-  MarketingAdPlatformId,
-  MarketingFileRef,
+  MarketingClientId, MarketingAdPlatformId, MarketingFileRef,
   MarketingPlatformId,
-  marketingData,
 } from "./marketing-product-ids";
+import { boundedData } from "./marketing-product-ids";
 
 const Targeting = z.strictObject({
   locations: z.array(text(1, 120)).min(1),
@@ -92,7 +90,7 @@ export const MarketingCampaignSpec = z.strictObject({
     ctx.addIssue({ code: "custom", path: ["common", "budget", "amount"],
       message: "the budget is not above the total" });
   }
-  if (schedule.end <= schedule.start) {
+  if (Date.parse(schedule.end) <= Date.parse(schedule.start)) {
     ctx.addIssue({ code: "custom", path: ["common", "schedule", "end"],
       message: "the end is after the start" });
   }
@@ -106,7 +104,7 @@ export const MarketingPlatformCampaign = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
   platform: MarketingAdPlatformId,
-  platformCampaignIdData: marketingData(200),
+  platformCampaignIdData: boundedData(200, "id"),
   spec: MarketingId,
   total: Money,
   totalEnforced: z.boolean(),

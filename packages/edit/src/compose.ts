@@ -86,7 +86,8 @@ export function composition(t: Timeline, conformed: Conformed,
   ...(mix ? [{ id: "mix", kind: "sound", path: mix }] : [])];
   const pic = placed.map((p, i) => ({ id: `pic-${p.clip.id}`,
     component: "picture", from: p.start, to: p.start + p.frames - 1,
-    layer: i, props: { source: p.clip.id, scrim: "none", fadeIn: 0 } }));
+    layer: i, props: { source: p.clip.id, scrim: "none", fadeIn: 0,
+      push: 1 } }));
   const titles = t.layers.map((l) => ({ id: l.id, component: l.component,
     from: Math.round(l.at * fps),
     to: Math.min(frames - 1, Math.round((l.at + l.seconds) * fps) - 1),

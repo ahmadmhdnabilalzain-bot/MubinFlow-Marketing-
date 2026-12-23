@@ -1,9 +1,11 @@
 name: gpu-studio-image
 on:
   push:
-    branches: [main, claude/keen-hawking-l3f8cw]
+    branches: [main]
     paths:
       - engines/gpu-studio/**
+      - tools/rerank.py
+      - tools/rerank-requirements.txt
       - packages/studio/three-d/engines/blender/**
       - packages/studio/three-d/assets/**
       - packages/scene-kit/src/render/blender/**

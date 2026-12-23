@@ -1,10 +1,11 @@
 // Each step is shown only the tools it needs (cost, LEDGER 4kg). The
 // table is `src/tool-rules.ts`; these tests fail when it drops a tool
-// a gate needs, when a schema or a step grows past its ceiling, or
-// when the compact form of a schema means something else.
-import { readFileSync, readdirSync } from "node:fs";
+// a gate needs, or when the compact form of a schema means something else.
+import {
+  existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync,
+} from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MARKETING_AGENTS, MARKETING_TOOLS } from "@payroll/contract";
 import { readAgentFile } from "../src/definition";
 import { compactSchema, expandSchema } from "../src/schema-compact";
@@ -14,7 +15,8 @@ import { ALWAYS, LOOPS, RULES, STEP_KINDS } from "../src/tool-rules";
 import { sessionTools } from "../src/tools";
 import { ROOT } from "./kit";
 
-// One tool's schema, as the model is shown it, may not pass this. The
+// Owner rule 4yi: a size ceiling warns and is logged, never a stop.
+// One tool's schema, as the model is shown it: the
 // largest is release_request (its action classes, its document and
 // its payload shapes are the contract); artifact_submit was 20 KB
 // before its repeated lists were written once.
@@ -26,6 +28,25 @@ const MAKER_CEILING = 56_000;
 // Every other step: a review, a sign-off, a release, a consult, a
 // meeting. The widest is a review by the web developer: 32 KB.
 const OTHER_CEILING = 33_000;
+const MONITOR = path.join(ROOT, "org", "monitor", "tool-bytes.json");
+
+/** Files the measurements. The date moves only when a figure does, so a
+ * run that measures the same leaves the tracked file alone. */
+function file(body: string): void {
+  const had = existsSync(MONITOR) ? readFileSync(MONITOR, "utf8") : "";
+  if (had.endsWith(`",\n${body}`)) return;
+  mkdirSync(path.dirname(MONITOR), { recursive: true });
+  const today = new Date().toISOString().slice(0, 10);
+  writeFileSync(MONITOR, `{\n"date": "${today}",\n${body}`);
+}
+
+/** Whether `n` passes its ceiling; a warning then, never an error. */
+function over(label: string, n: number, cap: number): boolean {
+  if (n < cap) return false;
+  console.warn(`WARNING tool bytes ${label}: ${n} is over its ceiling `
+    + `${cap}`);
+  return true;
+}
 
 type Art = { id: string; producer: string };
 const AGENT_IDS: string[] = MARKETING_AGENTS.map((a) => a.id);
@@ -153,26 +174,83 @@ describe("a step that is not a lifecycle step", () => {
   });
 });
 
-describe("the ceilings", () => {
-  it("hold for every tool's own schema", () => {
-    const a = FILES.get("creative-director")!;
-    for (const t of sessionTools(a)) {
-      expect(JSON.stringify(t).length, t.name).toBeLessThan(SINGLE_CEILING);
+describe("artifact_patch (4xx)", () => {
+  it("is on no start step and on every revise step of a maker", () => {
+    for (const agent of AGENTS) for (const a of ARTS) {
+      if (a.producer !== agent) continue;
+      expect(names(agent, a.id, "start"), `${agent} ${a.id}`)
+        .not.toContain("artifact_patch");
+      expect(names(agent, a.id, "submit"), `${agent} ${a.id}`)
+        .toContain("artifact_patch");
     }
   });
-  it("hold for every step of every real pair", { timeout: 120_000 }, () => {
-    for (const k of STEP_KINDS) {
-      let widest = 0;
-      for (const agent of AGENTS) for (const a of ARTS) {
-        const maker = k === "start" || k === "submit";
-        if (maker && a.producer !== agent) continue;
-        const n = bytes(agent, names(agent, a.id, k));
-        widest = Math.max(widest, n);
-        const cap = maker ? MAKER_CEILING : OTHER_CEILING;
-        expect(n, `${agent} ${a.id} ${k}`).toBeLessThan(cap);
-      }
-      expect(widest).toBeGreaterThan(0);
+});
+
+describe("the ceilings", () => {
+  it("4yi: a size over its ceiling is a warning, never a stop", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      expect(over("planted", 2, 1)).toBe(true);
+      expect(over("small", 1, 2)).toBe(false);
+      expect(warn.mock.calls.map((c) => String(c[0]))).toEqual([
+        "WARNING tool bytes planted: 2 is over its ceiling 1"]);
+    } finally { warn.mockRestore(); }
+  });
+  it("are measured for every tool's own schema", () => {
+    for (const t of sessionTools(FILES.get("creative-director")!)) {
+      const n = JSON.stringify(t).length;
+      over(`tool ${t.name}`, n, SINGLE_CEILING);
+      expect(n, t.name).toBeGreaterThan(0);
     }
+  });
+  // Owner rule: an internal size ceiling is measured and monitored, it
+  // never stops work midway. Every real pair's bytes are filed in
+  // org/monitor/tool-bytes.json; a pair over its ceiling is a warning.
+  it("are monitored for every step of every real pair",
+    { timeout: 120_000 }, () => {
+      // pairs that share a tool set share their bytes: one row each,
+      // with the count and the first artifact; a pair at 90% of its
+      // ceiling or more is also named in `near`
+      const groups = new Map<string, [string, string, number, number,
+        string]>();
+      const near: string[][] = [];
+      for (const k of STEP_KINDS) {
+        let widest = 0;
+        for (const agent of AGENTS) for (const a of ARTS) {
+          const maker = k === "start" || k === "submit";
+          if (maker && a.producer !== agent) continue;
+          const n = bytes(agent, names(agent, a.id, k));
+          widest = Math.max(widest, n);
+          const cap = maker ? MAKER_CEILING : OTHER_CEILING;
+          const key = `${agent}|${k}|${n}`;
+          const g = groups.get(key);
+          if (g) g[3] += 1;
+          else groups.set(key, [agent, k, n, 1, a.id]);
+          if (n >= cap * 0.9) near.push([agent, a.id, k, String(n)]);
+          over(`${agent} ${a.id} ${k}`, n, cap);
+        }
+        expect(widest).toBeGreaterThan(0);
+      }
+      file(`"makerCeiling": ${MAKER_CEILING},\n`
+        + `"otherCeiling": ${OTHER_CEILING},\n"columns": ["agent", `
+        + `"step", "bytes", "pairs", "first artifact"],\n"rows": [\n${
+          [...groups.values()].map((r) => JSON.stringify(r)).join(",\n")
+        }\n],\n"near": [\n${near.map((r) => JSON.stringify(r))
+          .join(",\n")}\n]\n}\n`);
+    });
+  it("files its measurements, well formed", () => {
+    const m = JSON.parse(readFileSync(MONITOR, "utf8"));
+    expect(m.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(m.makerCeiling).toBe(MAKER_CEILING);
+    expect(m.rows.length).toBeGreaterThan(0);
+    for (const [agent, step, n, pairs, art] of m.rows) {
+      expect(AGENTS).toContain(agent);
+      expect(STEP_KINDS).toContain(step);
+      expect(typeof art).toBe("string");
+      expect(Number.isInteger(n) && n > 0).toBe(true);
+      expect(Number.isInteger(pairs) && pairs > 0).toBe(true);
+    }
+    expect(Array.isArray(m.near)).toBe(true);
   });
   it("leave the whole list far above any step", () => {
     const all = bytes("creative-director", Object.keys(RULES));

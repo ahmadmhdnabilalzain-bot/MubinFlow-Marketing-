@@ -4,6 +4,7 @@
 // response-windows.md and measuring-answers.md. Windows are starting
 // points marked [judgment] there; a client's own signed windows may be
 // passed in and replace them.
+import { MARKETING_RUNAWAY_ITEMS } from "@payroll/contract";
 import { z } from "zod";
 
 export const CommunityClass = z.enum(["emergency", "complaint",
@@ -20,8 +21,8 @@ export const CommunityReplyKind = z.enum(["answer", "holding",
   "acknowledgement"]);
 
 export const CommunityItem = z.strictObject({
-  id: z.string().min(1).max(80),
-  platform: z.string().min(1).max(40),
+  id: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS),
+  platform: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS),
   cls: CommunityClass,
   receivedAt: Iso,
   /** Received outside the client's duty hours (Gulf time). */

@@ -17,8 +17,6 @@ describe("website-motion", () => {
       "body.concepts"],
     ["a concept with no preview", "body.previews",
       good.body.previews.slice(0, 2), "body.previews"],
-    ["a preview over twenty seconds", "body.previews.0.seconds", 40,
-      "body.previews.0.seconds"],
     ["a winner that is not a concept", "body.choice.winner", "spin",
       "body.choice.winner"],
     ["a winner the cro-specialist did not agree to", "body.checks",
@@ -34,5 +32,11 @@ describe("website-motion", () => {
       "envelope.builtFrom"],
   ] as [string, string, unknown, string][])("rejects %s", (_n, p, v, at) => {
     expect(path(p, v)).toBe(at);
+  });
+  it.each([
+    ["a preview over twenty seconds", "body.previews.0.seconds", 40,
+      "body.previews.0.seconds"],
+  ])("takes %s: no limit (4za)", (_n, p, v, at) => {
+    expect(path(p, v)).toBe("");
   });
 });

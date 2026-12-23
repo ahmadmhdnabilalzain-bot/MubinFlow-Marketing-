@@ -1,0 +1,61 @@
+capc-paper-fx: sticker peel, ticket tear and 3D card flip (closes CP11)
+Run: 21 December 2026, headless Chromium through playwright-core, the
+lab page lab/cap-map/web-c/paper-fx/index.html built from the real
+module (esbuild bundle of packages/site-runtime/src/fx/paper-fx).
+Sample cards are a night-market sticker, a souk-night ticket and an Eid
+offer card, each in English and in Arabic (dir=rtl). No model step, no
+fal call: spend USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/fx/paper-fx/{geometry,events,peel,tear,
+flip,index,lab-entry}.ts and one export line in
+packages/site-runtime/src/index.ts. Nothing in site-runtime or
+cloth-layer already did peel, tear or flip (only pointer tilt exists),
+so nothing was reused beyond interact/math (clamp, damp) and
+interact/budget (frameLoop).
+Tests: peel.test.ts, tear.test.ts, flip.test.ts (23, node) and
+paper-fx.browser.test.ts (12, Chromium).
+Outputs: lab/cap-map/web-c/paper-fx/ (numbers.json, paper-fx.js,
+frames/*.png, 15 frames: 1440 and 375 wide, English and Arabic, plus
+reduced motion).
+
+Before: the three node test files fail on the base (module not found,
+no tests ran). After: 35 pass. Whole site-runtime package: 62 files
+pass, 1 fails, 653 tests pass, 1 fails, 2 skipped. The failure is
+tests/post-chain.test.ts, which fails the same way on the base (not
+fixed). tsc --noEmit passes for tsconfig.json; tsconfig.node.json
+reports two errors in tests/web-b-alpha-review.test.ts (51, 58), the
+same two on the base (not fixed). check-lines and pool ingest-check
+pass.
+
+1. Peel angle follows the drag. Card 260 wide, drag from the start
+   edge to 20, 50, 90, 110 px: angle read 27.7, 69.2, 124.6, 152.3
+   degrees (180 x d / 130). Same numbers in English and Arabic, at 1440
+   and 375 wide.
+2. Peel rests at release: after the mouse is up the angle stays 152.3.
+   Under 2 degrees it lays back down (unit test).
+3. Right to left peels from the start edge: in the Arabic card the
+   pointer is taken from the right edge, and the clip-path of the card
+   reads a largest x of 180 (260 minus the 80 px fold), smallest 0.
+4. Pieces stay in the container. Pure: sticker, flap and both torn
+   pieces stay inside the card at every fold and progress, both
+   directions, phone-size card too; the stub's pose is confined for
+   containers with 0 to 200 px of room (fuzzed). Live: after the stub
+   has dropped, 0 card-coloured pixels lie outside the stage, English
+   and Arabic, at both widths. Taking the confinement out makes the
+   unit test and the live test fail (tried, restored).
+5. Tear: drag down the ticket to the end, let go: progress 1, the stub
+   turns and drops with a jagged repeatable edge. Let go at 30 per cent:
+   it knits back to 0.
+6. Keyboard activates the flip: focus, Enter turns to the back
+   (aria-pressed true, data-face back, computed transform a matrix3d
+   half turn, front face inert, back face not), Space turns it back,
+   Escape returns to the front. English and Arabic, both widths.
+7. Reduced motion (375 wide): flip makes no turn (transform none, front
+   face display none); peel and tear change at once by click, with no
+   drag tracking (peel angle 180, tear 1).
+
+Limits, named: the proof is the files and the checks above; frames
+were not judged for beauty. The stub can only move as far as its
+container leaves room, so a ticket sitting tight in its container tears
+without dropping. Registration in the web catalogue waits for capc-wire.
+Rows closed: CP11.

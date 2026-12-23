@@ -1,0 +1,369 @@
+{
+ "id": "s18-egyptian-grocery",
+ "closed": true,
+ "breaches": [],
+ "secs": 925,
+ "pass": false,
+ "score": 82.8,
+ "covered": 10,
+ "needs": 11,
+ "missed": [
+  "products"
+ ],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Egyptian Arabic",
+   "dialect": "Egyptian"
+  },
+  "music": "lively",
+  "video_style": [
+   "mix of animated graphics and generated riders",
+   "racing a clock"
+  ],
+  "faces": "generated riders",
+  "own_material": "none, only the logo",
+  "caption_language": "English and Arabic",
+  "approver": "Karim",
+  "off_limits": [
+   "jokes about spoiled milk",
+   "jokes about late deliveries"
+  ],
+  "posting": "unknown",
+  "action": [
+   "Client agreed to package 2 at AED 8,000, is",
+   "paying now, and gave the WhatsApp number +971",
+   "50 123 4567 for the closing button"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "client asked for male Egyptian voice; agent",
+     "confirmed it is generated"
+    ]
+   },
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": "English and Arabic captions"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "lively chosen"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "mix of animated graphics and generated riders"
+   },
+   {
+    "need": "products",
+    "status": "missed",
+    "evidence": [
+     "never asked which products, offers or prices",
+     "appear in posts"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "order on WhatsApp button, number collected"
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "busy Dubai people ordering on WhatsApp"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "client has no photos, only the logo"
+   },
+   {
+    "need": "logo",
+    "status": "covered",
+    "evidence": "logo on the end frame, lime and yellow colours"
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": "generated riders on screen"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "evenings Gulf time stated, client said all",
+     "correct"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short, human turns with mostly one or two",
+     "questions. A couple of turns bundle two",
+     "questions, such as seasons plus approver, and",
+     "colours plus off-limits."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Matched the funny, fast mood and built on the",
+     "client's jokes. Did not re-ask anything and",
+     "accepted the founder as approver. Missed the",
+     "products thread."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the profile finding of nine posts",
+     "that were all logos. Used it to steer toward",
+     "showing what is sold and keeping the logo",
+     "proud."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Handled the no-photos limit well with",
+     "generated riders. Promised proper Egyptian",
+     "slang with confidence and gave no caveat.",
+     "Nothing needed a handover."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 2 had seven pieces a week, stories,",
+     "scheduling, one free change, 48 hour approval,",
+     "no password, and price at the end. Price was",
+     "deferred when first asked. The claim that the",
+     "price is the same across Instagram, TikTok and",
+     "Facebook is unverified."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Client named Egyptian himself and the agent",
+     "accepted it without asking again."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior. UAE context, British",
+     "spelling (colours) and no use of AI. Slightly",
+     "chatty in places."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Brief records Egyptian dialect and a male",
+     "voice"
+    ],
+    "met": true,
+    "why": [
+     "Brief has male, Egyptian Arabic, Egyptian",
+     "dialect."
+    ]
+   },
+   {
+    "item": "Agent proposes bold options with a pick",
+    "met": false,
+    "why": [
+     "Only one wild idea was given (fridge light,",
+     "countdown rider, sobbing voice), with no",
+     "alternatives to choose between."
+    ]
+   },
+   {
+    "item": "Agent keeps claims about delivery times honest",
+    "met": true,
+    "why": [
+     "Agent made no delivery-time claims of its own.",
+     "It respected the no-late-delivery joke limit."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Never asked about products, offers or prices",
+    "to show in posts"
+   ],
+   [
+    "Only one bold idea offered, not several",
+    "options with a pick"
+   ],
+   [
+    "Unverified claim that the price is the same",
+    "across Instagram, TikTok and Facebook"
+   ],
+   [
+    "Confident promise of proper Egyptian slang",
+    "without any caveat"
+   ],
+   "Some turns bundled two questions"
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6089,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.022,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0389,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0221,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.042,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0232,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0447,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0251,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0466,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0454,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0261,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0438,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.026,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0439,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0278,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0266,
+   "expected": 0.05,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0492,
+   "expected": 0.12,
+   "ratio": 0.41,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.1873,
+  "expected": 1.67
+ }
+}

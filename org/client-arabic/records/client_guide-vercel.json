@@ -1,0 +1,390 @@
+{
+ "version": 1,
+ "subject": "client:guide-vercel",
+ "textHash": [
+  "8c526a8bc0c81e435b887e5f44fa2d35c1e66e7785419b1a8ee8",
+  "6e450ba02b65"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-vercel.title",
+   "ar": "‏Vercel: نشر موقعك وإضافة اسم نطاقك",
+   "en": [
+    "Vercel: publish your website and add your domain ",
+    "name"
+   ]
+  },
+  {
+   "id": "client.guide-vercel.intro",
+   "ar": [
+    "تنشر صفحات Vercel التي قرأناها مجلدًا من حاسوبك ",
+    "بأداة سطر الأوامر الخاصة بها، وتمنح الموقع عنوانًا ",
+    "مجانيًا ينتهي باللاحقة `vercel.app`. وإن لم تكن ",
+    "مرتاحًا لكتابة الأوامر فتتيح Netlify أو Cloudflare ",
+    "Pages السحب والإفلات."
+   ],
+   "en": [
+    "The Vercel pages we read publish a folder from your ",
+    "computer with its command line tool. Vercel gives ",
+    "the site a free address ending in `vercel.app`. If ",
+    "typing commands is not comfortable, Netlify or ",
+    "Cloudflare Pages offer drag and drop."
+   ]
+  },
+  {
+   "id": "client.guide-vercel.s1",
+   "ar": [
+    "فُكَّ ضغط الملف الذي تسلّمته. أنشئ مجلدًا جديدًا ",
+    "وانسخ إليه كل ملف ومجلد باستثناء `guide` ",
+    "و`README.txt`."
+   ],
+   "en": [
+    "Unzip your delivery. Make a new folder and copy ",
+    "into it every file and folder except `guide` and ",
+    "`README.txt`."
+   ]
+  },
+  {
+   "id": "client.guide-vercel.s2",
+   "ar": [
+    "ثبّت أداة سطر أوامر Vercel، وافتح نافذة أوامر في ",
+    "ذلك المجلد ثم شغّل `vercel`. وسجّل الدخول عند الطلب."
+   ],
+   "en": [
+    "Install the Vercel command line tool, open a ",
+    "command window in that folder and run `vercel`. ",
+    "Sign in when asked."
+   ]
+  },
+  {
+   "id": "client.guide-vercel.s3",
+   "ar": [
+    "تنشر Vercel الملفات دون خطوة بناء وتعرض عنوانًا ",
+    "مباشرًا. افتحه وتحقق من الصفحات."
+   ],
+   "en": [
+    "Vercel publishes the files without a build step and ",
+    "prints a live address. Open it and check the pages."
+   ]
+  },
+  {
+   "id": "client.guide-vercel.s4",
+   "ar": [
+    "في لوحة تحكم Vercel افتح مشروعك، ثم «Settings»، ثم ",
+    "«Domains». اختر «Add Existing» واكتب اسم نطاقك."
+   ],
+   "en": [
+    "In the Vercel dashboard open your project, then ",
+    "`Settings`, then `Domains`. Select `Add Existing` ",
+    "and type your domain name."
+   ]
+  },
+  {
+   "id": "client.guide-vercel.s5",
+   "ar": [
+    "إذا أضفت اسم النطاق المجرد فتقترح Vercel إضافة ",
+    "الاسم `www` أيضًا. اقبل الاقتراح."
+   ],
+   "en": [
+    "If you add the bare domain name, Vercel suggests ",
+    "adding the `www` name as well. Accept it."
+   ]
+  },
+  {
+   "id": "client.guide-vercel.s6",
+   "ar": [
+    "تعرض Vercel سجلات DNS التي توصي بها للاسم الرئيس ",
+    "وللعنوان `www`. أضف هذه السجلات كما هي لدى الجهة ",
+    "التي تحتفظ بسجلات DNS الخاصة بك."
+   ],
+   "en": [
+    "Vercel shows the DNS records it recommends for the ",
+    "main name and for `www`. Add exactly those at the ",
+    "company that holds your DNS records."
+   ]
+  },
+  {
+   "id": "client.guide-vercel.s7",
+   "ar": [
+    "انتظر حتى يظهر النطاق صالحًا. وبعدها تصدر Vercel ",
+    "الشهادة من تلقاء نفسها."
+   ],
+   "en": [
+    "Wait until the domain shows as valid. Vercel then ",
+    "issues the certificate by itself."
+   ]
+  },
+  {
+   "id": "client.guide-vercel.n1",
+   "ar": [
+    "في فريق Hobby يمكن أن يضم المشروع حتى 50 نطاقًا ",
+    "مخصصًا."
+   ],
+   "en": [
+    "On a Hobby team a project can hold up to 50 custom ",
+    "domains."
+   ]
+  },
+  {
+   "id": "client.guide-vercel.n2",
+   "ar": [
+    "لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات ",
+    "DNS وانتشارها."
+   ],
+   "en": [
+    "Vercel can only issue the certificate once the DNS ",
+    "records have been added and have spread."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:35:07.842Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "032b0a367b4a80ffeae8b45a77301f079cbe679e14ff84e83564",
+    "36dd6cfc2224"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.guide-vercel.title",
+     "excerpt": "Vercel:",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏Vercel:",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-vercel.n2",
+       "excerpt": "لا تستطيع",
+       "message": [
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تستطع\"\n\n  ",
+        "    "
+       ],
+       "fix": "لا تستطع",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-vercel.s6",
+       "excerpt": "هذه السجلات",
+       "message": "agreement: number does not agree",
+       "ref": "F3"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "daea4d1d7a711d1090ceed47377a970501052942f18b3ffdd653",
+    "9bf3050a34cb"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-vercel.n2",
+       "excerpt": "لا تستطيع",
+       "message": [
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تستطع\"\n\n  ",
+        "    "
+       ],
+       "fix": "لا تستطع",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-vercel.s6",
+       "excerpt": "هذه السجلات",
+       "message": "agreement: number does not agree",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-vercel.s4",
+       "fault": [
+        "The house rule is broken. The provider's screen ",
+        "labels `Settings`, `Domains` and `Add Existing` are ",
+        "in backticks, not inside « »."
+       ],
+       "fix": [
+        "في لوحة تحكم Vercel افتح مشروعك، ثم «Settings»، ثم ",
+        "«Domains». اختر «Add Existing» واكتب اسم نطاقك."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"لا\" here is plain negation of a statement (\"Vercel ",
+        "cannot issue...\"), not a prohibition. The ",
+        "indicative \"تستطيع\" is correct, and the jussive ",
+        "\"تستطع\" that LanguageTool suggests would be wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"هذه السجلات\" is correct. A non-human plural takes ",
+        "feminine singular agreement, and \"هذه\" agrees with ",
+        "\"السجلات\". CAMeL's flag is a false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:33:58.526Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "8c526a8bc0c81e435b887e5f44fa2d35c1e66e7785419b1a8ee8",
+    "6e450ba02b65"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-vercel.n2",
+       "excerpt": "لا تستطيع",
+       "message": [
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تستطع\"\n\n  ",
+        "    "
+       ],
+       "fix": "لا تستطع",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-vercel.s6",
+       "excerpt": "هذه السجلات",
+       "message": "agreement: number does not agree",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"لا تستطيع\" uses the negating لا, not the ",
+        "prohibitive one, so the indicative is correct. The ",
+        "sentence states a fact and gives no command, so the ",
+        "jussive suggestion \"لا تستطع\" would be wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"هذه السجلات\" is correct. \"هذه\" is the right ",
+        "demonstrative for a non-human plural, and it agrees ",
+        "with \"سجلات DNS التي توصي بها\". The checker's ",
+        "number-agreement flag is a false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:34:40.567Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«لا» here negates a statement (\"Vercel cannot ",
+        "issue\"). It is not the prohibitive «لا», so the ",
+        "indicative «تستطيع» is correct. «لا تستطع» would ",
+        "wrongly turn the line into an order: \"do not be ",
+        "able\"."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«السجلات» is a plural of a non-human noun, so it ",
+        "takes the feminine singular demonstrative. «هذه ",
+        "السجلات» is correct Modern Standard Arabic, and the ",
+        "agreement holds."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:35:07.842Z"
+    }
+   ]
+  }
+ ]
+}

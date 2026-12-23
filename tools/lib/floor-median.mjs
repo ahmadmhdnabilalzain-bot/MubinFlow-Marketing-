@@ -54,6 +54,6 @@ export function medianVerdict(vs, c) {
   return c.MarketingVisualVerdict.parse({ ...base, references, ours,
     oursOriginality, aspects, ...cmp, aspectFalls, liveGaps,
     costUsd: vs.reduce((s, v) => s + v.costUsd, 0),
-    notes: [`median of ${vs.length} runs`, ...base.notes].slice(0, 12),
+    notes: [`median of ${vs.length} runs`, ...base.notes],
     outcome: pass ? 'pass' : 'fail' });
 }

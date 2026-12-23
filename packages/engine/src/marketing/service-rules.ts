@@ -1,7 +1,7 @@
 // Rules of the standalone services sold in advance (LEDGER 4dw, 4ea,
 // 4eb, 4ml): the price of an inquiry (fixed table only), the free
 // checks before any estimate is made, the terms gate, when an order is
-// in force, and whether the feedback of the one free revision is
+// in force, and whether the feedback of a revision round is
 // specific and within the brief.
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -59,7 +59,7 @@ export function marketingServicePrice(input: {
     marginFils: fixed.fils - cost.fils, flag: cost.fils * 2 > fixed.fils };
 }
 
-/** The price of work beyond the estimate (a change order, 4ea): open,
+/** The price of work beyond the estimate (a new order, 4ea): open,
  * the owner's. It is given in whole fils and never worked out from
  * cost; a missing or zero price is refused `no-price`. The cost is
  * shown with the margin. */
@@ -71,7 +71,7 @@ export function marketingChangePrice(input: {
   const fils = input.priceFils;
   if (!Number.isSafeInteger(fils) || fils <= 0) {
     return marketingRefuse("no-price",
-      `A change order: ${MARKETING_NO_PRICE_TEXT}.`);
+      `A new order: ${MARKETING_NO_PRICE_TEXT}.`);
   }
   const cost = costOf(input.workMicros, input.rate);
   if (!cost.ok) return cost;
@@ -119,7 +119,7 @@ export function marketingServiceInForce(input: {
     && marketingChargeCounts(input.chargeState ?? "");
 }
 
-/** The charge equals the estimate or the change order, to the fil. */
+/** The charge equals the estimate or the new order, to the fil. */
 export function marketingServiceAmountOk(input: {
   charged: string; due: string;
 }): boolean {
@@ -140,14 +140,19 @@ const NEW_DIRECTION = ["new direction", "different concept",
   "change the brief", "new idea", "another style", "full rework",
   "rebrand", "start over", "from scratch"];
 
-/** Whether feedback may start the one free revision: every point names
+const WORD_CHAR = "[\\p{L}\\p{N}]";
+/** A vague phrase counts as whole words only: "freshly" is not "fresh". */
+const says = (text: string, phrase: string) => new RegExp(
+  `(?<!${WORD_CHAR})${phrase}(?!${WORD_CHAR})`, "u").test(text);
+
+/** Whether feedback may start a revision round: every point names
  * a delivered item and says what to change in words that can be done;
  * nothing is a new direction. Vague points are listed to be asked
- * again; new directions are listed for a change order. */
+ * again; new directions are listed for a new order. */
 export function marketingRevisionCheck(input: {
   points: readonly MarketingRevisionPoint[];
   delivered: readonly string[]; roundsLeft: number;
-}): { verdict: "start" | "clarify" | "change-order" | "no-round";
+}): { verdict: "start" | "clarify" | "request-routing" | "no-round";
   vague: string[]; outside: string[] } {
   if (input.roundsLeft < 1) {
     return { verdict: "no-round", vague: [], outside: [] };
@@ -161,13 +166,13 @@ export function marketingRevisionCheck(input: {
       || p.kind === "new-direction") {
       outside.push(p.target);
     } else if (!input.delivered.includes(p.target) || words < 4
-      || VAGUE.some((v) => t.includes(v))) {
+      || VAGUE.some((v) => says(t, v))) {
       vague.push(p.target || "(no item named)");
     }
   }
   if (input.points.length === 0) {
     return { verdict: "clarify", vague: ["(no points)"], outside };
   }
-  if (outside.length > 0) return { verdict: "change-order", vague, outside };
+  if (outside.length > 0) return { verdict: "request-routing", vague, outside };
   return { verdict: vague.length > 0 ? "clarify" : "start", vague, outside };
 }

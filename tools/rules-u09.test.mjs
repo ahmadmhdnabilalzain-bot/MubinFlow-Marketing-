@@ -131,9 +131,9 @@ test('4gn: the route puts a connect service first, own Meta app after',
     assert.match(t, /What the client sees on Meta's consent screen/);
   });
 
-test('4gn: the Zernio pack asks for posting rights only by default', () => {
+test('4gn: the Zernio pack asks for posting rights by default (4ul)', () => {
   const t = flat(read('skills/zernio/scopes-and-access.md'));
-  assert.match(t, /posting rights only \(ledger 4gq\)/);
+  assert.match(t, /posting rights and read-only numbers \(ledger 4ul\)/);
   assert.match(t, /scopes=posting/);
 });
 
@@ -142,7 +142,7 @@ const PKG = 'org/logo-package.json';
 const MUST = new RegExp('^## What the client must give[^\\n]*\\n'
   + '([\\s\\S]*?)(?=^## |$(?![\\s\\S]))', 'm');
 const KEYWORDS = { 'confirmed logo': /confirmed logo/i,
-  'six details': /six details|per card person/i,
+  'five details': /five details|per card person/i,
   'QR link': /qr link|its link/i,
   'trade licence copy': /trade licence/i, shape: /shape/i };
 
@@ -178,11 +178,14 @@ export function packageFaults(pkg, files, cost, price) {
 }
 
 const files = (p) => read(p);
-const money = (re) => Number(re.exec(read(
-  'skills/costing-analyst/frameworks/service-costs.md'))[1]
-  .replace(',', ''));
-const COST = money(/Logo package, once \| [\d,]+ \| ([\d,]+)/);
-const PRICE = money(/Logo package, once \| ([\d,]+)/);
+// The costing file shows cost only, in USD (pricing is parked, 4qq);
+// the price is the owner's row in org/prices.json, in AED.
+const USD = Number(/3 Logo package \| - \(-\) \| - \(-\) \| ([\d.]+)/
+  .exec(read('skills/costing-analyst/frameworks/service-costs.md'))[1]);
+const COST = Math.round(USD * 3.6725);
+const PRICES = JSON.parse(read('org/prices.json'));
+const PRICE = (PRICES.items ?? PRICES.prices ?? PRICES)
+  .find((p) => p.id === 'logo-identity').price;
 
 test('4ht/4hu/4hw: the real logo package passes its checks', () => {
   const pkg = JSON.parse(read(PKG));

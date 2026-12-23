@@ -1,0 +1,4 @@
+Run 2026-12-22, in-process PostgreSQL, scripted vendors, no paid call:
+packages/host-prod    394 passed, 4 skipped
+packages/worker-service 822 passed, 2 skipped
+host background       runner and worker hold leases under their own names

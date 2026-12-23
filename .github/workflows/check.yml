@@ -1,14 +1,100 @@
 name: check
 on:
   pull_request:
+  # by hand, for a pull request that GitHub cannot test-merge
+  workflow_dispatch:
   push:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  # a newer push to a pull request replaces the run of the older one;
+  # every push to main is checked to its end
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   quick:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # rules-4up reads when each brief was added
+      - uses: ./.github/actions/checks-setup
+      - name: Dependency audit (high and critical fail the build)
+        run: pnpm audit --audit-level=high
+      - run: npm run check:a
+        if: ${{ !cancelled() }}
+      - run: npm run gen:check
+        if: ${{ !cancelled() }}
+      # what hangs on a pack's text is committed as the command makes it
+      - name: Generated text is committed
+        if: ${{ !cancelled() }}
+        run: |
+          npm run gen:text
+          changed=$(git status --porcelain)
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            echo "Run npm run gen:text and commit what it changes."
+            exit 1
+          fi
+  types:
+    runs-on: ubuntu-latest
     timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: npm run typecheck
+      # types alone do not show what the bundler cannot follow
+      - run: pnpm --filter @payroll/marketing-web build
+        if: ${{ !cancelled() }}
+  # `npm run check:b`, cut into legs that run side by side
+  tools-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/checks-setup
+      - run: npm run pool
+      - run: node tools/test-leg.mjs ${{ matrix.leg }}/8
+        if: ${{ !cancelled() }}
+  check-parts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: pool
+            command: npm run pool:ing
+          - part: packs
+            command: npm run test:packs
+          - part: engines
+            command: npm run test:files && npm run test:py
+          - part: validate
+            command: npm run validate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/checks-setup
+      - run: npm run pool
+      - run: ${{ matrix.command }}
+        if: ${{ !cancelled() }}
+  package-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -20,13 +106,77 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg
       - run: pnpm install --frozen-lockfile
-      - run: npm run check:a
-      - run: npm run check:b
-      - run: npm run gen:check
-      - run: npm run typecheck
-  package-tests:
+      # the road renders a real picture and a real film on its way
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Point the studio at that Chromium
+        run: |
+          echo "MARKETING_STUDIO_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - run: pnpm --filter @payroll/marketing-studio assets
+      - run: npm run test:core
+  studio-tests:
+    # the rendered studio suites run on the real media; a media or
+    # browser gap fails here, it is never a skip
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Point the studio at that Chromium
+        run: |
+          echo "MARKETING_STUDIO_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - run: pnpm --filter @payroll/marketing-studio assets
+      - run: pnpm --filter @payroll/marketing-studio test
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # site-v2 keeps its own lock file, outside the pnpm workspace
+      - working-directory: site-v2
+        run: npm ci
+      - working-directory: site-v2
+        run: npm test
+  python-suites:
+    # one leg per package, side by side: each has its own pins, and the
+    # model libraries are too large to share a runner
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [arabic-nlp, audio-check, captions, clv, image-score,
+          mix-model, topics, video-tools]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - working-directory: packages/${{ matrix.package }}
+        run: >-
+          python -m pip install --no-cache-dir
+          -r py/requirements.txt pytest
+      - working-directory: packages/${{ matrix.package }}
+        run: npm run test:py
+  devices:
+    # LEDGER 4sj: WebKit and mobile Chromium under real device profiles.
+    # A browser that is missing fails the job; nothing is skipped.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -35,4 +185,26 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: npm run test:core
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: node tools/device-run.mjs
+  # every journey, sharded by vitest so that none can be left out
+  journeys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/checks-setup
+      - run: npm run pool
+      - run: >-
+          node tools/tmp.mjs npx vitest run -c vitest.journeys.config.ts
+          --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json
+          --outputFile=.check/journeys.json
+      - name: Every skipped journey test, with its reason
+        if: ${{ !cancelled() }}
+        run: node tools/journeys-skips.mjs .check/journeys.json

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { notRead } from "../src";
+import { adsNotRead, adsNotWrite, notRead } from "../src";
 
 describe("only reads are ever sent", () => {
   it("allows the fixed read addresses", () => {
@@ -21,6 +21,20 @@ describe("only reads are ever sent", () => {
       ["GET", "https://evil.test/"], ["GET", "http://tagmanager."
         + "googleapis.com/"], ["GET", "not an address"]] as const) {
       expect(notRead(m, u)).not.toBeNull();
+    }
+  });
+  it("keeps the Ads reader to searches; one writer door exists", () => {
+    const A = "https://googleads.googleapis.com/v26/customers/1234567890";
+    expect(adsNotRead("POST", `${A}/googleAds:search`)).toBeNull();
+    expect(adsNotRead("POST", `${A}/googleAds:mutate`)).not.toBeNull();
+    expect(adsNotWrite("POST", `${A}/googleAds:mutate`)).toBeNull();
+    for (const [m, u] of [["POST", `${A}/googleAds:search`],
+      ["POST", `${A}/campaigns:mutate`], ["GET", `${A}/googleAds:mutate`],
+      ["POST", `${A}/googleAds:mutate?x=1`],
+      ["POST", "https://evil.test/v26/customers/1/googleAds:mutate"],
+      ["POST", "http://googleads.googleapis.com/v26/customers/1/"
+        + "googleAds:mutate"]] as const) {
+      expect(adsNotWrite(m, u)).not.toBeNull();
     }
   });
 });

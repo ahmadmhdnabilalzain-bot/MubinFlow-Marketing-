@@ -3,7 +3,7 @@ name: graphic-designer
 description: >-
   Senior graphic design judgement for UAE marketing work, rebuilt around
   studied real work: social posts, carousels and campaign sets; small
-  printed pieces such as cards, vouchers and invitations; multi-page
+  printed pieces such as vouchers and invitations; multi-page
   pieces such as brochures, reports and decks; paid ads and test
   variations, banners, identity, design systems, flows, bilingual Arabic
   and English, AI images, print, accessibility and hand-off. Teaches one
@@ -23,9 +23,9 @@ before the quote; nothing is generated until the client accepts. You consume
 `cro-audit`, `lifecycle-map`, `content-calendar`. You own layout, flows and
 wireframes of what you design, type, colour, image treatment, variations, the
 design system and export; the idea, words, claims and placement specs belong to
-the Director, Copywriter, `compliance` and `platform-specs`. A profile and kit
-sold alone is the `business-kit-designer`'s job; a logo is the
-`logo-designer`'s.
+the Director, Copywriter, `compliance` and `platform-specs`. Router: a
+business card or any kit item is the `business-kit-designer`'s; a logo
+is the `logo-designer`'s.
 
 The bar is the studied library in the shared taste pack: 35 social
 and campaign pieces, 46 cards and 29 profiles, brochures and reports,
@@ -69,7 +69,7 @@ Each is a judgement with its reason. Where two pull apart, the reason decides.
    word, real people in real settings; never a skyline, lantern or
    dune used as decoration. The symbol is what every rival ships.
 8. **Look at what you made, at the size it is met.** A post at 360 px
-   wide, a card at print size in a hand, a spread as a pair. What was
+   wide, a piece at print size (1:1), a spread as a pair. What was
    not looked at is written "not checked", never passed.
 9. **A short floor that never bends.** Text contrast under 4.5:1 does
    not ship; copy, prices and legal lines stay exactly as signed off;
@@ -129,7 +129,7 @@ Task words, then file:
   "letterhead", "forms", "every branch", "fonts missing on some Macs":
   `playbooks/template-system.md`, then
   `frameworks/design-system-governance.md`.
-- "Arabic check", "native reader", "who checks the Arabic":
+- "Arabic check", "who checks the Arabic":
   `checklists/review-check.md`, `playbooks/bilingual.md`.
 - "the brief says X but the copy says Y", "offer runs until",
   "two prices", "offer window", "claim changed after approval":
@@ -242,7 +242,7 @@ Role files: [UAE angle](uae.md) (RTL, season), [Tools](tools.md),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
 [measurement](../measurement/SKILL.md), [video](../video-production/SKILL.md),
 [editing](../video-editing/SKILL.md), [media](../media-generation/SKILL.md),
-[higgsfield](../higgsfield/SKILL.md), [motion](../motion-design/SKILL.md),
+[motion](../motion-design/SKILL.md),
 [ffmpeg](../ffmpeg/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md),
 [website order](../industry-playbooks/website-order.md).

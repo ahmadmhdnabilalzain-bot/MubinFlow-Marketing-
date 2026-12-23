@@ -1,0 +1,100 @@
+{
+  "en": {
+    "title": "Hostinger: upload your website and point your domain name",
+    "intro": [
+      "Hostinger is both a registrar and a host. This page covers ",
+      "uploading the website to a Hostinger hosting plan and pointing a ",
+      "domain name that is registered with Hostinger."
+    ],
+    "s1": [
+      "Make a zip file of your website files and folders only. Leave out ",
+      "the `guide` folder and `README.txt`."
+    ],
+    "s2": [
+      "Sign in to the Hostinger dashboard and open `File Manager` under ",
+      "`Files`."
+    ],
+    "s3": "Open the `public_html` folder.",
+    "s4": [
+      "Select the `Upload Files` icon in the upper-right menu and upload ",
+      "your zip file."
+    ],
+    "s5": [
+      "Right-click the uploaded file and choose `Extract`, so that the ",
+      "files sit directly in `public_html`."
+    ],
+    "s6": [
+      "To point a domain name registered with Hostinger, open the ",
+      "`Domain portfolio` page, select `Manage` next to it and choose ",
+      "`DNS / Nameservers`."
+    ],
+    "s7": [
+      "Delete old `A`, `AAAA` or `CNAME` records for `@` and `www`, then ",
+      "add the `A` records with the server address Hostinger shows for ",
+      "your plan."
+    ],
+    "s8": "Wait. The change can take up to 24 hours to reach everyone.",
+    "n1": [
+      "To upload with an FTP program such as FileZilla instead, find the ",
+      "FTP host name, user name and password under `FTP Accounts` in the ",
+      "`Files` section, and upload into `public_html`."
+    ],
+    "n2": [
+      "The `Import Website` tool in the dashboard accepts `.zip`, `.tar` ",
+      "and `.tar.gz` files up to 256 MB and extracts them into ",
+      "`public_html`."
+    ],
+    "n3": [
+      "The Hostinger page we read describes the `A` records for a VPS ",
+      "plan. For another plan, use the address shown in your plan's ",
+      "page."
+    ]
+  },
+  "ar": {
+    "title": "‏Hostinger: رفع موقعك وتوجيه اسم نطاقك",
+    "intro": [
+      "‏Hostinger شركة تسجيل نطاقات وجهة استضافة في آن واحد. تغطي هذه ",
+      "الصفحة رفع الموقع إلى خطة استضافة لدى Hostinger وتوجيه اسم نطاق ",
+      "مسجَّل لديها."
+    ],
+    "s1": [
+      "أنشئ ملف ضغط (zip) يضم ملفات موقعك ومجلداته فقط، واستثنِ المجلد ",
+      "`guide` والملف `README.txt`."
+    ],
+    "s2": [
+      "سجّل الدخول إلى لوحة تحكم Hostinger وافتح «File Manager» ضمن ",
+      "القسم «Files»."
+    ],
+    "s3": "افتح المجلد `public_html`.",
+    "s4": [
+      "اختر أيقونة «Upload Files» في القائمة العلوية اليمنى وارفع ملف ",
+      "الضغط."
+    ],
+    "s5": [
+      "انقر الملف المرفوع بزر الفأرة الأيمن واختر «Extract» لتستقر ",
+      "الملفات مباشرة داخل `public_html`."
+    ],
+    "s6": [
+      "لتوجيه اسم نطاق مسجَّل لدى Hostinger افتح الصفحة «Domain ",
+      "portfolio»، واختر «Manage» بجانبه، ثم اختر «DNS / Nameservers»."
+    ],
+    "s7": [
+      "احذف سجلات `A` أو `AAAA` أو `CNAME` القديمة للاسمين `@` و`www`، ",
+      "ثم أضف سجلات `A` بعنوان الخادم الذي تعرضه Hostinger لخطتك."
+    ],
+    "s8": "انتظر؛ فقد يستغرق وصول التغيير إلى الجميع حتى 24 ساعة.",
+    "n1": [
+      "وللرفع ببرنامج FTP مثل FileZilla بدلًا من ذلك، ستجد اسم مضيف ",
+      "FTP واسم المستخدم وكلمة المرور ضمن «FTP Accounts» في القسم ",
+      "«Files»، ثم ارفع الملفات إلى `public_html`."
+    ],
+    "n2": [
+      "تقبل أداة «Import Website» في لوحة التحكم ملفات `.zip` و`.tar` ",
+      "و`.tar.gz` حتى 256 MB، وتستخرجها داخل `public_html`."
+    ],
+    "n3": [
+      "تصف صفحة Hostinger التي قرأناها سجلات `A` لخطة الخادم الافتراضي ",
+      "(VPS). أما في خطة أخرى فاستخدم العنوان المعروض في صفحة خطتك."
+    ]
+  }
+}

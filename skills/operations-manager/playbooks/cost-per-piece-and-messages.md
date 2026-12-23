@@ -1,9 +1,9 @@
 # Cost per approved piece, and WhatsApp message cost
 
-**Trigger:** monthly close; a new retainer is priced; a client asks
+**Trigger:** monthly close; a new package is priced; a client asks
 what output costs; a WhatsApp programme starts or changes.
 **Inputs:** run logs, time entries, tool inventory, freelancer
-invoices, the community manager's message volumes.
+invoices, the message volumes from the platform.
 **Output:** two lines in the cost section of the `ops-review`
 (see [cost control](cost-control.md)).
 
@@ -55,7 +55,7 @@ for messages from the business [S66]. Rules that move the cost [S66]:
   download on the same page; read the UAE row there, not a blog.
 
 1. Count messages sent last month by category and by free window
-   from the platform report and the community manager's log. Done
+   from the platform report and the message log. Done
    when totals match the provider invoice.
 2. Price each category at the UAE rate in the AED card; record the
    card's effective date.

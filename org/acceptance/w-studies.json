@@ -1,0 +1,23 @@
+{
+  "unit": "W-STUDIES",
+  "branch": "claude/w-studies",
+  "sha": "73a0e6b6",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --test tools/rivals.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/w-studies-checks.txt"
+    }
+  ],
+  "live": "worker report; no separate proof file",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [
+    "no live run of the studies: needs a paid agent run"
+  ],
+  "status": "reopened",
+  "reason": "reopened 2026-12-21: see gaps"
+}

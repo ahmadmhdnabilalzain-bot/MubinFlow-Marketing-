@@ -1,7 +1,7 @@
 # Worked example: a margin memo with a check row (Ajman fit-out brand)
 
 Invented client, invented figures. Use it with the memo steps 7 to 10
-in [scope and change orders](../playbooks/scope-and-change-orders.md).
+in [scope and new orders](../playbooks/scope-and-new-orders.md).
 
 **Case.** Noor Fit-Out, an Ajman interiors brand, adds a monthly
 reels line to its social content. The line lifts the editor's hours by
@@ -38,10 +38,10 @@ on a shoot day the reels are not made that month. Fall-back: the
 second shooter, at the higher end of three dated UAE quotes (4fz),
 AED 6,500 against AED 5,000: cost up AED 1,500, charge up AED 1,800.
 
-## Step 9. One change-order trigger
+## Step 9. One request-routing trigger
 
 Burn on the reels line at amber (1.10 of sold hours) in any month, or
-a third pass on one reel, opens a change order with no meeting.
+a third pass on one reel, opens a new order with no meeting.
 Owner: the project manager. Read date: the end of each month.
 
 ## Step 10. Order limit
@@ -57,6 +57,6 @@ this memo depends on a split.
 ## Memo to the Managing Director (summary)
 
 Finding: margin 70.6 per cent, check row zero. Cause: a new line. Effect:
-+14 editor hours, AED 10,500 a month of price. Prevention: the trigger
++14 editor hours, AED 10,500 per period of price. Prevention: the trigger
 above. Dependency: one shooter, fall-back priced. Limit: real value
 31,500, staged order. Not doing: no split, no discount.

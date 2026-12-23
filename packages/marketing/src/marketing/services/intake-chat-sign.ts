@@ -37,6 +37,7 @@ export function marketingSignIntake(st: MarketingIntakeChatState,
     benchmarks: st.benchmarks, directionPicked: st.directionPicked,
     assetsMissing: st.assetsMissing, deliverables: st.deliverables,
     uploads: st.uploads, brandSource: st.brandSource,
+    ...(st.positioning ? { positioning: st.positioning } : {}),
     sector: st.sector, sectorWords: st.sectorWords,
     ...(st.sectorNew ? { sectorNew: true } : {}),
     ...(st.noLogoConfirmedAt ? { noLogoConfirmedAt:

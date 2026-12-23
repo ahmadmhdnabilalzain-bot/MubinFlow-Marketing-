@@ -28,7 +28,8 @@ const AT = '2026-12-18T09:00:00.000Z';
 /** A signed intake of any service, answering every required question. */
 function signedFor(service, change = {}) {
   const set = intakeSet(service);
-  const floor = Object.fromEntries(requiredFields(set).map((f) => [f,
+  const need = requiredFields(set, 'food-drink');
+  const floor = Object.fromEntries(need.map((f) => [f,
     { value: f === 'site' ? 'none' : `answer ${f}`, at: AT }]));
   const base = signedIntake({ service, floor, ...change });
   if (!set.needs.brandSource) delete base.brandSource;
@@ -133,7 +134,8 @@ test('a handle stays a handle: no page, no made-up address', () => {
   assert.equal(recs[0].url, undefined);
   assert.equal(recs[0].handle, '@pulse.studio');
   assert.equal(recs[0].dir, null);
-  const clone = fs.mkdtempSync(path.join(fs.realpathSync('/tmp'), 'refs-'));
+  const tmp = fs.realpathSync(os.tmpdir());
+  const clone = fs.mkdtempSync(path.join(tmp, 'refs-'));
   const seen = [];
   const r = captureBenchmarks(recs, { refDir: clone,
     run: (a) => { seen.push(a); return 0; } });
@@ -150,7 +152,7 @@ test('a handle stays a handle: no page, no made-up address', () => {
 
 test('captures go into the private references clone, never here', () => {
   const rec = benchmarkRecords(signedFor('website'))[0];
-  const clone = fs.mkdtempSync(path.join(fs.realpathSync('/tmp'),
+  const clone = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),
     'refs-'));
   assert.ok(benchmarkOut(clone, rec).startsWith(clone));
   assert.throws(() => benchmarkOut(path.join(root, 'lab', 'x'), rec),
@@ -218,4 +220,16 @@ test('the order opened from a signed intake keeps the client\'s sites '
     put('s.json', signedFor('organic-social')));
   assert.equal(social.status, 1);
   assert.match(social.stdout, /the visual flow builds websites/);
+});
+
+test('a licence is required only of the sectors the set names', () => {
+  const set = intakeSet('website');
+  assert.ok(!requiredFields(set, 'software').includes('licence'));
+  assert.ok(requiredFields(set, 'health').includes('licence'));
+  const s = signedFor('website', { sector: 'software' });
+  delete s.floor.licence;
+  assert.ok(!problems(s).includes('licence'), problems(s));
+  const h = signedFor('website', { sector: 'health' });
+  delete h.floor.licence;
+  assert.match(problems(h), /answer not given: licence/);
 });

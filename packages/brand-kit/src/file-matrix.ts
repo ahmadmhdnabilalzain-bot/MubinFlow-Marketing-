@@ -7,8 +7,10 @@ import { JPG_WIDTHS } from "./jpg";
 import { type LockupName, VARIANTS } from "./types";
 import { AVATARS } from "./social";
 import { COVERS } from "./covers";
+import { mockupPaths } from "./mockups";
 import { IOS_SIZES } from "./app-icons";
 import { WEBP_WIDTHS } from "./webp";
+import { signagePaths } from "./signage";
 
 export type Row = {
   id: string; use: string; spec: string; status: "made" | "gs" | "none";
@@ -61,6 +63,9 @@ export const MATRIX: Row[] = [
     status: "made", paths: (slug) => COVERS.flatMap((c) =>
       ["light", "dark"].map((s) =>
         `social/${slug}-${c.platform}-${c.w}x${c.h}-${s}.png`)) },
+  { id: "mockups", use: "scenes: card, bag, shirt, box",
+    spec: "the logo on four flat scenes, Arabic right to left, PNG",
+    status: "made", paths: (slug) => mockupPaths(slug) },
   { id: "pdf-x3", use: "print", spec: "CMYK, named profile, marked PDF/X-3",
     status: "gs", paths: printed("x3") },
   { id: "pdf-x4", use: "print with transparency",
@@ -71,6 +76,10 @@ export const MATRIX: Row[] = [
       "per version, trim at clear space; NOT PDF/X (no output intent)",
     status: "made", paths: (slug, lks) => lks.map((l) =>
       `print/${slug}-${l}-vector.pdf`) },
+  { id: "signage", use: "fascia, a-frame, door vinyl, van side",
+    spec: "scaled vector flats (SVG and CMYK PDF), real size in the " +
+      "file and the note, clear space kept; NOT PDF/X", status: "made",
+    paths: (slug) => signagePaths(slug) },
   { id: "ai-native", use: "editing in Illustrator",
     spec: "not written: SVG and PDF masters open in Illustrator",
     status: "none", paths: fixed() },

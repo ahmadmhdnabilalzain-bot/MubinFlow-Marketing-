@@ -1,9 +1,12 @@
+// 4ox-allowed: cuts a still; the viewer refuses a film (viewer.ts).
 // Sampling: the frames of the first two seconds (0, 1 and 2 seconds
 // where the film is that long), the first and the last, and an even
 // spread between, a bounded number, cut from the file with FFmpeg. A
 // still picture is one frame.
 import { execFile } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -79,7 +82,25 @@ export async function cutFrames(bytes: Uint8Array, max: number,
   bins: { ffmpeg: string; ffprobe: string }): Promise<Cut[] | null> {
   const dir = mkdtempSync(path.join(tmpdir(), "viewer-"));
   const src = path.join(dir, "source");
-  writeFileSync(src, bytes);
+  let made: Cut[] | null = null;
+  try {
+    writeFileSync(src, bytes);
+    made = await cutInto(dir, src, bytes, max, bins);
+  } finally {
+    if (!made) rmSync(dir, { recursive: true, force: true });
+  }
+  return made;
+}
+/** Removes the folders these files were made in, with the client's
+ * pictures in them, once they have been shown. */
+export function dropFiles(files: readonly { path: string }[]): void {
+  for (const dir of new Set(files.map((f) => path.dirname(f.path)))) {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+async function cutInto(dir: string, src: string, bytes: Uint8Array,
+  max: number, bins: { ffmpeg: string; ffprobe: string }):
+  Promise<Cut[] | null> {
   if (isStill(bytes)) return cutStill(dir, src, bins.ffmpeg);
   const len = await durationMs(bins.ffprobe, src);
   if (len === null) return null;

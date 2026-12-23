@@ -54,7 +54,7 @@ loss and an aged receivables list as CSV, which is all the agent needs.
 ## Actual spend against the cost sheet
 
 Monthly check, for every client on a package: actual spend on the
-paid services the sheet lists (model tokens, Gemini, Higgsfield,
+paid services the sheet lists (model tokens, Gemini, fal,
 ElevenLabs, ScrapeCreators, RunPod and the rest) against the Costing
 Analyst's estimate for that month.
 
@@ -104,7 +104,7 @@ Operations never re-prices; it reports the gap with the method.
    scope, who delivers, or exit) and the top (what makes it work).
    Done when each client under the test line has a cause: scope creep
    first (see
-   [scope and change orders](../playbooks/scope-and-change-orders.md)),
+   [scope and new orders](../playbooks/scope-and-new-orders.md)),
    then workflow waste, then price at renewal.
 4. **Roll up to the agency.** Fees, delivery margin, overhead, net
    margin, revenue per head (humans only, AI agents counted apart),
@@ -126,7 +126,7 @@ Operations never re-prices; it reports the gap with the method.
 
 Rebuild monthly; never edit last month's forecast, so the error shows.
 
-- **Fees**: signed retainers by month, with each end date and notice
+- **Fees**: signed packages by month, with each end date and notice
   term; one-off fees at their invoice dates; pipeline only at the
   agency's own win rate by stage from the pipeline log, never a hoped
   rate. Show three lines: signed, signed plus likely, and signed with
@@ -152,11 +152,11 @@ floor with cause and owner, the forecast with its scored error, and one
 decision with a recommendation. Never publish client figures outside
 the agency.
 
-## Worked example (Rimal Roastery content retainer, November)
+## Worked example (Rimal Roastery content package, November)
 
 Illustrative numbers invented for this example; the client is a fixture.
 
-- Retainer AED 30,000 for 120 hours sold. Standard rate AED 250.
+- Package AED 30,000 for 120 hours sold. Standard rate AED 250.
 - Hours logged 148. Loaded rate AED 130. Tools AED 420, model spend
   AED 214, no freelancer.
 - Delivery cost = 148 x 130 + 420 + 214 = AED 19,874.
@@ -168,8 +168,8 @@ Illustrative numbers invented for this example; the client is a fixture.
   30,000 / (148 x 250) = 81.1 per cent. The 28 extra hours cost AED
   3,640 and are 12.1 points of margin; at the standard rate that is AED
   7,000 of work not billed.
-- Read it: the price is right and the scope leaked. The fix is a change
-  order for work outside the 120 hours, not a price rise. The account
+- Read it: the price is right and the scope leaked. The fix is a new order for
+  work outside the 120 hours, not a price rise. The account
   manager and Managing Director decide; operations brings the hours by
   task from the log.
 
@@ -194,7 +194,7 @@ invoiced, it is delivery cost.
 **What may leave the agency.** A bank, a buyer or an investor is outside
 the agency, so no client names and no client figures. Offer banded,
 unnamed figures that the Managing Director signs and the accountant's
-books support: for example "four retainers; monthly fees AED 200,000 to
+books support: for example "four packages; package prices AED 200,000 to
 250,000; delivery margin 35 to 45 per cent; largest client between 40
 and 45 per cent of fees". Bands are wide enough not to identify a client,
 and each one is checked against the books before it is sent.

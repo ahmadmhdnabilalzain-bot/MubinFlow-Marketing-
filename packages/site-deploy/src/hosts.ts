@@ -83,4 +83,12 @@ export const HOST_TYPES = Object.keys(HOSTS) as HostType[];
 export const isHostType = (v: unknown): v is HostType =>
   typeof v === "string" && Object.hasOwn(HOSTS, v);
 
+/** The hosts a live launch is built and tested for, so the only ones a
+ * client is offered. Not SFTP or FTP: no client for them is connected.
+ * Not WordPress: its connector writes pages and posts and cannot carry
+ * a built site's styles, scripts and pictures. */
+export const LAUNCH_HOSTS = ["cloudflare", "cpanel", "netlify",
+  "vercel"] as const;
+export type LaunchHost = (typeof LAUNCH_HOSTS)[number];
+
 export const HOST_PURPOSE = "site-host";

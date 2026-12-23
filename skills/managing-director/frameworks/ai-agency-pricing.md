@@ -1,5 +1,10 @@
 # Pricing an agency run by agents
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-10
 
 Use when pricing work that AI agents produce and people review, when a
@@ -20,7 +25,7 @@ the result is in the client's own system.
 - Repeatable, hard to measure (content calendars, community replies):
   counted package plus a quality gate, never a results fee.
 - Not repeatable, measurable (a new channel launch, a CRO test
-  programme): project or retainer with a milestone, then a bonus.
+  programme): project or package with a milestone, then a bonus.
 - Not repeatable, hard to measure (brand strategy, crisis advice):
   senior time, priced on value of the decision, not on hours.
 
@@ -52,9 +57,10 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   sum of its services at their own fixed prices, no bundle discount (4ml).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
-  a period, AED 5,000 (each week a post, a carousel, a motion-graphics
-  reel, a cinematic reel), and 24 pieces, AED 8,000 (a post, a
-  carousel, two of each reel); no VAT charged. The price is not worked
+  a period, AED 5,000 (4 posts, 4 carousels, 4 motion-graphics reels,
+  4 cinematic reels), and 30 pieces, AED 8,000 (6 posts, 8 carousels
+  and 16 videos, 8 motion and 8 cinematic unless the client picks
+  otherwise); no VAT charged. The price is not worked
   out per client; the cost sheet shows the margin, and a discount or
   change is the owner's. One piece is defined in the Costing
   Analyst's sheet.
@@ -68,8 +74,8 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 - There is no minimum package price (4cl). No discount, margin
   test, fee review or retention offer changes the price (4ml, 4bh).
 - Define "approved": passed the automated reader check and was
-  released at the client's release level, with one free revision
-  of clear, workable feedback (4ea).
+  released at the client's release level, with two rounds
+  of clear, workable feedback (4qr).
   A changed brief after approval is a new sheet.
 - Unused pieces lapse at period end; a carry-over of one period is the
   most to offer. [judgment]
@@ -100,7 +106,7 @@ is never the way to a price: the quote is the owner's fixed price.
    (a new sheet at the next renewal). Why: a rise is a new sheet, not a
    wish.
 
-Worked case (fictional): Mirage Fit-out, a retainer. The buyer sends a
+Worked case (fictional): Mirage Fit-out, a package. The buyer sends a
 staff-cost table: a copywriter at AED 380 an hour, a designer at AED 420,
 40 hours a period each, AED 32,000 in all, and asks for a price "a
 little under". The agency sells this category as packages. The sheet for
@@ -137,8 +143,8 @@ A package priced by the rule can still sit below what it costs to
 serve (review-heavy packages, many rounds, Arabic checks).
 
 1. **Cost to serve** = the sheet's API cost plus the automated review
-   and re-run cost the package really triggers: re-runs after the one
-   free revision (on the agency, never a sheet line: take them from
+   and re-run cost the package really triggers: re-runs after the two rounds (on
+   the agency, never a sheet line: take them from
    the run log), automated reader panels, OCR round trips. Take the
    rest from the Costing Analyst's sheet, or mark the missing line as
    a gap for the Costing Analyst. A human reviewer rate is never used.

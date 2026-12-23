@@ -107,9 +107,9 @@ export function wave(sec, hz, shape, amp = () => 1) {
 }
 
 export function add(a, b, at = 0, g = 1) {
-  const o = new Float32Array(Math.max(a.length, at + b.length));
-  o.set(a);
   const s = Math.round(at * SR);
+  const o = new Float32Array(Math.max(a.length, s + b.length));
+  o.set(a);
   for (let i = 0; i < b.length; i++) o[s + i] += b[i] * g;
   return o;
 }

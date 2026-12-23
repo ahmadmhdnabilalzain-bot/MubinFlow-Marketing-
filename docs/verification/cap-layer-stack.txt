@@ -1,0 +1,52 @@
+cap-layer-stack live proof, 20 December 2026 (LEDGER 4vy)
+Real stack, headless Chromium, software WebGL2. No fal, no model call, no
+  spend. Nothing judged (4tr).
+The base is a dusk street scene drawn in the page (a stand-in for a
+  photograph; fal was not used: its pre-make gate, 4tn, asks for answers to
+  the UI guideline files, which a layer proof does not need).
+
+The photo with three layers over it, bottom to top, 1280 x 720:
+  photo   image, cover (the base)
+  glow    solid #ff7a1a, screen, 0.85, masked by a soft spot
+  haze    text DUBAI / دبي, screen, two-pass blur radius 28
+  crisp   text DUBAI / دبي, normal, 0.95
+The blur is the built-in two-pass effect (ping-pong buffers).
+
+source (photo alone):   source.png        215661 bytes
+stack on WebGL2:        stack.png         495975 bytes, mode webgl, 11 passes,
+  563 ms for two frames
+stack without WebGL:    stack-still.png   351238 bytes, mode still
+  reason: WebGL2 is not available; effects are not drawn in a still
+
+mean channel difference from the source: WebGL2 16.80 of 255, still 14.93 of 255
+frame differs from the source: yes
+still fallback differs from the source: yes
+
+Command: pnpm --filter @payroll/marketing-layer-stack live
+  (npx tsx live/run.ts in packages/layer-stack). Frames and this run's
+  text: lab/cap-map/web-a/cap-layer-stack/.
+
+Bug the live run found, fixed, now held by a test: after a masked layer,
+texture unit 1 still held the buffer the next layer pass wrote to, so
+WebGL refused the draw and the text layers were missing from the frame.
+Regression test: "a layer after a masked one still draws" (failed
+before the fix, passes after). The pure tests did not see it.
+
+Tests (packages/layer-stack, vitest, real Chromium for the browser file)
+  before the module existed: 5 test files fail to load, 0 tests run
+  after: 5 files, 75 tests pass
+    sizing 11, blend 8, effect 5, plan 10 (node),
+    browser 41 (13 blend modes against the reference on the GPU,
+    layers of image, text, solid and video, sizing, masks, effect
+    passes and a plugged-in effect, still fallback, refusals)
+  tsc --noEmit (src, and src+tests+live): clean
+  node tools/check-lines.mjs: line length ok (max 80)
+  node tools/pool.mjs ingest-check: ok
+
+Spend: none. No fal call, no model call. A fal picture was tried first
+and refused by our own pre-make gate (4tn) before any call, so nothing
+was sent or spent; the base is a scene drawn in the page instead.
+
+Not shown: nothing is judged (4tr). Left to the fx units: the effect
+families themselves (T22 and after); only six small built-ins ship to
+prove the interface.

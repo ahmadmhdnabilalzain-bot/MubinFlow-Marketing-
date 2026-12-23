@@ -1,0 +1,64 @@
+capc-path-scrub: SVG path drawn or followed by scroll (closes CP03)
+Run: 21 December 2026, headless Chromium (Playwright 1.63), Linux.
+No model step, no fal call: spend USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/fx/path-scrub/{spec,drive,draw,follow,
+index,page-entry}.ts and one export line in site-runtime src/index.ts.
+Reused, not rebuilt: scroll-timeline (chooseMode, supportsScrollTimeline,
+keyframesCss, rangeCss, spanT, addRule, scrollTrack), scroll/math
+(crossProgress), scroll/form (chooseForm), capabilities (isRtl).
+New: dash-offset draw, a marker carried on the path, the path mirror for
+right-to-left, and one shared view timeline for both (timeline-scope).
+Rule 4sf: no drawn artwork. The beam path is built from where the real
+milestone dots sit on the page (pathThrough on measured positions); the
+only other shape is a 7 px round head, a marker, not an illustration.
+
+Tests: src/fx/path-scrub/spec.test.ts (12, node) and beam.browser.test.ts
+(10, Chromium, page lab/cap-map/web-c/path-scrub/index.html).
+Before: both files fail on the base (module './spec' not found, no tests
+ran). After: 12 and 10 pass. Whole site-runtime package: 62 files, 640
+passed, 1 failed, 2 skipped. The one failure, tests/post-chain.test.ts
+(TypeError reading 'value'), also fails on the base without my change.
+tsc --noEmit passes for tsconfig.json; tsconfig.node.json reports 2
+errors in tests/web-b-alpha-review.test.ts, the same 2 on the base.
+check-lines and pool ingest-check pass.
+
+What the tests prove (each in native and motion rung):
+1. Progress equals scroll fraction at five scrolls (0.1 .. 0.9 of the
+   crossing): drawn share read from the page matches beamProgress.
+2. Marker sits on the path point the drawing has reached (< 6 px).
+3. Native: two ViewTimeline animations, no scroll script. With
+   CSS.supports blocked for animation-timeline: mode "motion", no
+   document animations, beam still follows scroll (rAF/Motion).
+4. Right to left: path origin on the right (x > 0.6 of width) against
+   left (< 0.4) left to right; the start meets the first dot within 2 px.
+5. 375 wide: same beam. Reduced motion: mode "still", fully drawn, no
+   animations, unchanged when scrolled.
+
+Live run (lab/cap-map/web-c/path-scrub/proof.mjs, output below, frames
+and numbers.json beside it): 16 frames, four runs, four scrolls each.
+1440-ltr      native  scroll 0.1 drawn 0.191
+1440-ltr      native  scroll 0.4 drawn 0.544
+1440-ltr      native  scroll 0.7 drawn 0.952
+1440-ltr      native  scroll 0.95 drawn 1
+1440-rtl      native  scroll 0.1 drawn 0.191
+1440-rtl      native  scroll 0.4 drawn 0.544
+1440-rtl      native  scroll 0.7 drawn 0.952
+1440-rtl      native  scroll 0.95 drawn 1
+375-ltr       native  scroll 0.1 drawn 0.174
+375-ltr       native  scroll 0.4 drawn 0.544
+375-ltr       native  scroll 0.7 drawn 0.951
+375-ltr       native  scroll 0.95 drawn 1
+1440-reduced  still   scroll 0.1 drawn 1
+1440-reduced  still   scroll 0.4 drawn 1
+1440-reduced  still   scroll 0.7 drawn 1
+1440-reduced  still   scroll 0.95 drawn 1
+
+Reading: native rung at 1440 and 375, left to right and right to left,
+draws 0.19, 0.54, 0.95, 1.00 of the beam across the crossing; reduced
+motion shows it complete at every scroll. The last two native values
+are 0.95 and 1 because the beam finishes at 80 per cent of the crossing
+(span 0..0.8). Judgement of how it looks waits for the lead (4tr).
+
+Closes: CP03 (rival-gaps row ids are the lead's to close).
+Open: registration in the block catalogue waits for capc-wire.

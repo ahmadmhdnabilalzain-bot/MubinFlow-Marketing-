@@ -2,6 +2,7 @@
 // brand is kept; with none, the logo job comes first. Each rule fails
 // when it is broken (planted faults are filed in lab/w-brand-source).
 import './lib/open-hold-for-tests.mjs';
+import { receiveEvent } from './payment-event.fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,6 +15,7 @@ import { heldNeeds } from './lib/order-wiring.mjs';
 import { conceptLoopProblems } from './lib/step-loop.mjs';
 import { refusals } from './visual-flow.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
+import { confirmedReadBack } from './lib/readback-testkit.mjs';
 import {
   brandConditions, brandKept, brandStartProblems, conceptBrandProblems,
   designBrandProblems, logoFiles, logoJobProblems, nextStep,
@@ -196,6 +198,7 @@ test('none records a linked logo order; the next step is the logo job',
     run(['init', o, '--brand', 'none', '--logo-order', 'L-1',
       '--signed', 'client-brief,council-record', '--intake',
       file('in1.json', signedIntake())]);
+    confirmedReadBack(o);
     const order = JSON.parse(fs.readFileSync(o, 'utf8'));
     assert.deepEqual(order.logoOrder, { id: 'L-1', status: 'waiting' });
     assert.equal(nextStep(order).step, 'logo-job');
@@ -281,7 +284,7 @@ test('4lu: later verbs leave an existing brand as it was', () => {
   const before = fs.readFileSync(o, 'utf8');
   assert.deepEqual(JSON.parse(before).brand, EXISTING);
   run(['logo', o, file('l5.json', LOGO)]);
-  run(['paid', o]);
+  receiveEvent(o);
   run(['step', o, file('r5.json', { artifact: 'website-concept',
     role: 'creative-director', kind: 'make', orderFileVersion: 1,
     points: [] })]);

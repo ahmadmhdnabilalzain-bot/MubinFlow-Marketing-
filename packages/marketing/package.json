@@ -5,7 +5,13 @@
   "type": "module",
   "exports": {
     "./marketing": "./src/marketing/index.ts",
+    "./capability": "./src/marketing/ports/capability.ts",
+    "./common": "./src/marketing/ports/common.ts",
+    "./card": "./src/marketing/ports/card.ts",
+    "./clock": "./src/marketing/ports/clock.ts",
+    "./secrets": "./src/marketing/ports/secrets.ts",
     "./records": "./src/marketing/services/records-index.ts",
+    "./owner-terms": "./src/marketing/owner-terms-gate.ts",
     "./first-shot": "./src/marketing/services/first-shot-index.ts"
   },
   "scripts": {

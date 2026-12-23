@@ -9,8 +9,10 @@ import {
 } from "../ports";
 import {
   MARKETING_METER_ACTOR, marketingAuditNow, marketingDoor, marketingNow,
-  marketingTellOperator,
+  marketingKeyedId, marketingTellOperator,
 } from "./common";
+import { z } from "zod";
+import { marketingSizeCheck } from "./meter-size";
 import {
   MarketingAttemptIn, MarketingSettleIn, MarketingStartIn,
 } from "./input";
@@ -32,8 +34,17 @@ export type MarketingAttemptAllowed = {
   attemptNumber: number; via?: object; beyondRules: string[];
 };
 
+/** A step to start, as the door has parsed it. */
+export type MarketingStartInput = z.infer<typeof MarketingStartIn>;
+
 type Attempt = { client: string; piece: string; step: string;
-  callEstimate: number; releaseId?: string | undefined };
+  callEstimate: number; releaseId?: string | undefined;
+  /** A studio render costs nothing and may run beside another render
+   * of the piece: a render in flight does not hold it back. */
+  render?: boolean };
+
+const flying = (j: { state: string }) => j.state === "queued"
+  || j.state === "running";
 
 async function check(ops: MarketingStoreOps, settings: MarketingSettingsReader,
   i: Attempt): Promise<MarketingMeterAnswer<MarketingAttemptAllowed>> {
@@ -46,8 +57,13 @@ async function check(ops: MarketingStoreOps, settings: MarketingSettingsReader,
   if (!jobs.ok || !decisions.ok) {
     return marketingRefuse("store-failed", "the ledger cannot be read");
   }
+  // a render in flight still counts as an attempt of its step, but no
+  // longer holds the piece back: it is read as an unpaid call
+  const stateOf = (j: { step: string; state: string }) =>
+    i.render && j.step === "render" && flying(j) ? "failed" : j.state;
   const history: MarketingAttemptMade[] = jobs.records.map(
-    ({ record: j }) => ({ piece: j.piece, step: j.stepId, state: j.state,
+    ({ record: j }) => ({ piece: j.piece, step: j.stepId,
+      state: stateOf(j) as typeof j.state,
       ...(marketingJobCharged(j.state) ? { cost: j.actualCost ?? 0 } : {}),
       ...(j.via ? { via: j.via } : {}) }));
   // contract: missing. A release cannot be withdrawn: no such field.
@@ -80,6 +96,37 @@ export async function marketingMayStep(
   return a ?? r;
 }
 
+/** Checks a step and writes its job inside a transaction the caller
+ * holds, so a caller's own checks and the attempt count commit or fail
+ * together. Nothing is audited here: the caller's transaction owns the
+ * outcome. */
+export async function marketingStartStepIn(ops: MarketingStoreOps,
+  settings: MarketingSettingsReader, input: unknown):
+  Promise<MarketingMeterAnswer<{ job: object; attemptNumber: number }>> {
+  const d = marketingDoor(MarketingStartIn, input);
+  if (!d.ok) return d;
+  return startIn(ops, settings, d.value);
+}
+
+async function startIn(ops: MarketingStoreOps,
+  settings: MarketingSettingsReader, i: MarketingStartInput):
+  Promise<MarketingMeterAnswer<{ job: object; attemptNumber: number }>> {
+  const ask = { client: i.client, piece: i.piece, step: i.step,
+    callEstimate: i.job.estimate, releaseId: i.releaseId,
+    render: i.job.step === "render" };
+  const sized = await marketingSizeCheck(ops, i);
+  if (!sized.ok) return sized;
+  const r = await check(ops, settings, ask);
+  if (!r.ok) return r;
+  const job = { ...i.job, client: i.client, piece: i.piece,
+    stepId: i.step, attempt: r.attemptNumber, state: "queued",
+    ...(r.via ? { via: r.via } : {}),
+    ...(r.beyondRules.length ? { beyondRules: r.beyondRules } : {}) };
+  const w = await ops.create(i.client, "media-job", job);
+  if (!w.ok) return marketingRefuse(refusalCode(w.code), w.message);
+  return marketingOk({ job, attemptNumber: r.attemptNumber });
+}
+
 /** Checks a step and creates its job in one transaction, so that a
  * release or a decision is used up by the very write that uses it. */
 export async function marketingStartStep(
@@ -90,20 +137,11 @@ export async function marketingStartStep(
   const d = marketingDoor(MarketingStartIn, input);
   if (!d.ok) return d;
   const i = d.value;
-  const ask = { client: i.client, piece: i.piece, step: i.step,
-    callEstimate: i.job.estimate, releaseId: i.releaseId };
   let made: { job: object; attemptNumber: number } | null = null;
   const tx = await p.store.transaction(i.client, async (ops) => {
-    const r = await check(ops, settings, ask);
-    if (!r.ok) return r;
-    const job = { ...i.job, client: i.client, piece: i.piece,
-      stepId: i.step, attempt: r.attemptNumber, state: "queued",
-      ...(r.via ? { via: r.via } : {}),
-      ...(r.beyondRules.length ? { beyondRules: r.beyondRules } : {}) };
-    const w = await ops.create(i.client, "media-job", job);
-    if (!w.ok) return w;
-    made = { job, attemptNumber: r.attemptNumber };
-    return marketingOk();
+    const r = await startIn(ops, settings, i);
+    if (r.ok) made = { job: r.job, attemptNumber: r.attemptNumber };
+    return r.ok ? marketingOk() : r;
   });
   if (tx.ok && made) return marketingOk(made);
   const a = await marketingAuditNow(p, i.client, MARKETING_METER_ACTOR,
@@ -188,15 +226,14 @@ export async function marketingSettlePiece(
   }
   const o = out as { settlement: object; already: boolean;
     dropped: boolean };
-  if (o.already) return marketingOk({ settlement: o.settlement,
-    already: true });
+  // keyed, so a call after a failed write adds it and never twice
   const a = await marketingAuditNow(p, client, MARKETING_METER_ACTOR,
-    "move", [piece]);
+    "move", [piece], marketingKeyedId("settle-audit", client, piece));
   if (a) return a;
   if (o.dropped) {
     await marketingTellOperator(p, client, ["piece-dropped", piece]);
   }
-  return marketingOk({ settlement: o.settlement, already: false });
+  return marketingOk({ settlement: o.settlement, already: o.already });
 }
 
 /** Stores a cost, and, if its piece is settled at that moment, the

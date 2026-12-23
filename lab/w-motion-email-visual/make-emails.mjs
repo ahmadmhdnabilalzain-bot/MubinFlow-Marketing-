@@ -59,7 +59,7 @@ const specs = {
       { type: 'header', brand: 'Sidra Tea House', logo: U('logo.png'),
         logoDark: U('logo-dark.png'), link: { text: 'View online',
           url: 'https://example.ae/view' } },
-      { type: 'hero', image: U('tea-hero.jpg'), alt: 'Tea poured from a '
+      { type: 'hero', image: U('tea-hero.jpg'), imageHeight: 402, alt: 'Tea poured from a '
         + 'brass pot into a glass beside fresh dates and mint',
         eyebrow: 'The autumn menu',
         headline: 'Slow tea, golden hour.',
@@ -70,14 +70,16 @@ const specs = {
         { value: '14', label: 'teas on the menu' },
         { value: '3', label: 'new date pastries' },
         { value: '8am', label: 'doors open daily' }] },
-      { type: 'feature', image: U('tea-pastry.jpg'), alt: 'Date and '
+      { type: 'feature', image: U('tea-pastry.jpg'), imageHeight: 298,
+        alt: 'Date and '
         + 'pistachio pastries beside a glass of tea', eyebrow: 'New',
         title: 'Date and pistachio, baked each morning',
         text: 'Soft, not sweet. Best with the Ceylon, still warm from '
           + 'the oven before ten.',
         link: { text: 'See the pastry list',
           url: 'https://example.ae/menu' } },
-      { type: 'feature', image: U('tea-room.jpg'), alt: 'The tea room '
+      { type: 'feature', image: U('tea-room.jpg'), imageHeight: 298,
+        alt: 'The tea room '
         + 'at golden hour with arched windows', flip: true,
         eyebrow: 'The room', title: 'A table by the arched windows',
         text: 'Ask for the window seats when you book. They fill first '
@@ -92,7 +94,7 @@ const specs = {
       { type: 'header', brand: 'بيت سدرة للشاي', logo: U('logo-ar.png'),
         logoDark: U('logo-ar-dark.png'), link: { text: 'عرض في المتصفح',
           url: 'https://example.ae/view' } },
-      { type: 'hero', image: U('tea-hero.jpg'), alt: 'شاي يُسكب من '
+      { type: 'hero', image: U('tea-hero.jpg'), imageHeight: 402, alt: 'شاي يُسكب من '
         + 'إبريق نحاسي في كأس بجانب التمر والنعناع',
         eyebrow: 'قائمة الخريف', headline: 'شاي هادئ، ساعة ذهبية.',
         text: 'أربعة عشر نوعاً من الشاي الفاخر نقدّمها على طاولتك '
@@ -102,13 +104,15 @@ const specs = {
         { value: '١٤', label: 'نوعاً على القائمة' },
         { value: '٣', label: 'معجنات تمر جديدة' },
         { value: '٨ ص', label: 'نفتح كل يوم' }] },
-      { type: 'feature', image: U('tea-pastry.jpg'), alt: 'معجنات '
+      { type: 'feature', image: U('tea-pastry.jpg'), imageHeight: 298,
+        alt: 'معجنات '
         + 'التمر والفستق بجانب كأس شاي', eyebrow: 'جديد',
         title: 'تمر وفستق، تُخبز كل صباح',
         text: 'طرية وليست حلوة جداً. الأفضل مع شاي سيلان وهي دافئة '
           + 'قبل العاشرة.', link: { text: 'قائمة المعجنات',
           url: 'https://example.ae/menu' } },
-      { type: 'feature', image: U('tea-room.jpg'), alt: 'قاعة الشاي '
+      { type: 'feature', image: U('tea-room.jpg'), imageHeight: 298,
+        alt: 'قاعة الشاي '
         + 'وقت الغروب بنوافذها المقوّسة', flip: true,
         eyebrow: 'المكان', title: 'طاولة عند النوافذ المقوّسة',
         text: 'اطلب مقاعد النافذة عند الحجز، فهي تُحجز أولاً بعد '

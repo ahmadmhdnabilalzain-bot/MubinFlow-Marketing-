@@ -1,0 +1,16 @@
+filed: 2026-12-21
+checks re-run for gap-lib-ui
+
+$ (packages/ui-library) npx vitest run kit
+exit 0
+ Test Files  1 passed (1)
+      Tests  398 passed (398)
+
+$ (.) node --test tools/rival-gaps.test.mjs tools/arabic-site-samples.test.mjs
+   tools/element-library.test.mjs tools/gaplib-pick.test.mjs
+exit 0
+ok 2 - 4me: no other package depends on a demo set
+# tests 51
+# pass 51
+# fail 0
+# skipped 0

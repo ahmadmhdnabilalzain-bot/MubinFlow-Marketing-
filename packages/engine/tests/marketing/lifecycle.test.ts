@@ -85,10 +85,12 @@ describe("next step of a document", () => {
     const e = unreleasable();
     expect(next(doc(e, { status: "signed-off" }))).toEqual([]);
   });
-  it("signed off and releasable: a person releases", () => {
+  it("4qp: signed off and releasable: the named agent seat releases", () => {
     const e = plain();
+    expect(row(e.id).releasedBy).toBe("agent");
     expect(next(doc(e, { status: "signed-off" }))).toMatchObject([
-      { kind: "release", artifact: e.id, version: 1, by: "person" }]);
+      { kind: "release", artifact: e.id, version: 1,
+        by: row(e.id).releaseSeat }]);
   });
   it.each(["released", "superseded"] as const)("%s is finished", (status) => {
     expect(next(doc(clientOwned(), { status }))).toEqual([]);
@@ -131,7 +133,7 @@ describe("agreement with status.ts", () => {
   const synth = (e: Entry, s: ReturnType<typeof next>[number]):
   MarketingMove => {
     const release = (date: string): MarketingMove => ({ kind: "release",
-      by: "Layla", date, level: 1,
+      by: s.by === "person" ? "Layla" : s.by, date, level: 1,
       ...(e.signOff === null && approvalOf(e.id) !== "none"
         ? { clientApproval: { name: "F", role: "R", date, proof: "P" } }
         : {}) });
@@ -160,6 +162,7 @@ describe("agreement with status.ts", () => {
   it("every proposed move is accepted by marketingApplyMove", () => {
     const statuses = ["draft", "changes-requested", "in-review",
       "signed-off"] as const;
+    let proposed = 0;
     for (const e of entries) {
       for (const status of statuses) for (const major of [false, true]) {
         for (const clientApproved of [false, true]) for (const approved of
@@ -168,6 +171,7 @@ describe("agreement with status.ts", () => {
           const d = doc(e, { status, clientApproved, approved, reviewedBy });
           if (status !== "signed-off" && (clientApproved || approved)) continue;
           for (const s of next(d, { ...F, major })) {
+            proposed += 1;
             const r = marketingApplyMove(stateOf(e, d), synth(e, s),
               facts(e, { major }));
             expect(r.ok, `${e.id} ${status} ${s.kind}`).toBe(true);
@@ -175,6 +179,7 @@ describe("agreement with status.ts", () => {
         }
       }
     }
+    expect(proposed).toBeGreaterThan(0);
   });
 });
 

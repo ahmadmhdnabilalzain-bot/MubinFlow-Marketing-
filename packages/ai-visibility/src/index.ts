@@ -1,5 +1,5 @@
 export * from "./types";
-export { buildPromptSet } from "./prompts";
+export { buildPromptSet, KINDS } from "./prompts";
 export type { Intent, Kind, PromptSet } from "./prompts";
 export { collect, recorded } from "./port";
 export type { Engine, RunConditions } from "./port";
@@ -21,3 +21,5 @@ export { marketingReadinessScore, READINESS_SCORE_NOTE, SCORE_COST }
 export type { MarketingReadinessScore } from "./readiness-score";
 export { marketingLlmsFull } from "./llms-full";
 export type { MarketingLlmsPage } from "./llms-full";
+export { pageFacts } from "./page-facts";
+export type { PageFacts } from "./page-facts";

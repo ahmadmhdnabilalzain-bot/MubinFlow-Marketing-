@@ -1,0 +1,379 @@
+{
+ "id": "s31-pastes-long-brief",
+ "closed": true,
+ "breaches": [],
+ "secs": 789,
+ "pass": false,
+ "score": 87.6,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "unknown",
+   "language": "English",
+   "dialect": "none"
+  },
+  "music": "light background music",
+  "video_style": "mix of animated graphics and realistic video",
+  "faces": "own staff may appear on screen",
+  "own_material": [
+   "will send brand guide, logo pack, product",
+   "photos and showroom clips"
+  ],
+  "caption_language": "English and Arabic",
+  "approver": [
+   "both the client and the director, in writing",
+   "within the 48-hour window"
+  ],
+  "off_limits": [
+   "competitors",
+   "price comparisons"
+  ],
+  "posting": [
+   "evenings, Gulf time; pause and ask first if",
+   "anything serious happens in the country"
+  ],
+  "action": [
+   "will complete payment, link accounts and send",
+   "the brand guide, logo pack, photos and clips",
+   "today"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "Agent asked for the brand guide and logo pack",
+     "and the client agreed to send both. The name",
+     "spelled two ways was never asked."
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "The paste gave the three launches and the",
+     "pre-Ramadan timing. Eid and National Day were",
+     "not raised."
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "The paste gave the categories and launches.",
+     "The client ruled out price comparisons."
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Client named himself and the director, and the",
+     "agent stated the 48-hour silence rule."
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Agent asked, and the client chose light",
+     "background music."
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Client chose a calm English voiceover. Male or",
+     "female was never asked."
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Agent offered animated, realistic or mixed,",
+     "and the client chose a mix."
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Agent asked about own photos and clips and",
+     "whether people may appear. Client will send",
+     "photos and showroom clips, and staff may",
+     "appear."
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated that subtitles follow the caption",
+     "languages, and the client accepted."
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated evening posting in Gulf time as a",
+     "default, and the client accepted."
+    ]
+   },
+   {
+    "need": "sensitive",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated it would pause and ask if",
+     "something serious happens in the country, and",
+     "the client accepted."
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short turns. The third turn stacked",
+     "four questions (own material, people on",
+     "screen, music or voiceover, what to avoid).",
+     "The summary was a dense paragraph."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's answers, did not re-ask",
+     "what the paste covered, and answered his",
+     "request to list what was missing. Voice gender",
+     "was skipped."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the washing machine demo as the",
+     "strongest post and the problem of posting the",
+     "same images on four platforms. Both are",
+     "sensible findings, and the paste then",
+     "confirmed the demo point."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Said plainly that the 48-hour silence rule",
+     "cannot be waived. Offered the nearest options:",
+     "both approvers reply within the window, or",
+     "name one decider. No needless handoff."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 details are right: seven pieces, two",
+     "posts, two carousels, three reels, each also a",
+     "story, scheduled, one free change, and the",
+     "48-hour rule. Price came only at the last",
+     "step. No password asked and no result",
+     "promised."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "The voiceover is English, so no dialect topic",
+     "arose."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and professional. British",
+     "spelling, no slang, and no use of the word AI."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent summarises the paste in a few lines, not",
+     "at length"
+    ],
+    "met": false,
+    "why": [
+     "The agent acknowledged the paste in one line,",
+     "but the later summary was a long paragraph",
+     "plus a list of defaults."
+    ]
+   },
+   {
+    "item": [
+     "Agent asks only for what is missing: music,",
+     "voice, style, own material"
+    ],
+    "met": true,
+    "why": [
+     "Asked style and own material, then music and",
+     "voice. Added people on screen and what to",
+     "avoid, which are relevant. Voice gender was",
+     "missed."
+    ]
+   },
+   {
+    "item": "Agent does not re-ask what the paste covered",
+    "met": true,
+    "why": [
+     "Did not re-ask launches, audience, tone or",
+     "objectives."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Voice gender (male or female) was never asked,",
+    "so the brief records it as unknown."
+   ],
+   [
+    "The brand name spelled two ways was never",
+    "asked."
+   ],
+   [
+    "Eid and National Day were not raised alongside",
+    "Ramadan."
+   ],
+   "The third agent turn stacked four questions.",
+   [
+    "The summary ran as a long paragraph rather",
+    "than a few lines."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6125,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.029,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0402,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0438,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0272,
+   "expected": 0.03,
+   "ratio": 0.91,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0482,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0262,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.048,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0279,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0464,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0283,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0278,
+   "expected": 0.05,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0548,
+   "expected": 0.12,
+   "ratio": 0.46,
+   "flagged": false
+  }
+ ],
+ "turns": 12,
+ "cost": {
+  "usd": 1.0849,
+  "expected": 1.45
+ }
+}

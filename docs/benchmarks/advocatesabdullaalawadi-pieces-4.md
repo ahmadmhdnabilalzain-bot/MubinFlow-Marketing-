@@ -23,7 +23,7 @@ Caption line: "Today, we recognize the importance of International Arbitrat"
 - Transitions: not visible
 - Effects: not visible
 - Motion graphics, type: Static blue text: 'INTERNATIONAL ARBITRATION DAY',
-  'ABDULLA ALAWADI & ASSOCIATES', 'www.abdullaalawadi.com'.
+  '[Lawyer A] & ASSOCIATES', 'www.abdullaalawadi.com'.
 - On-screen captions: not visible
 - Music: not visible
 - Voice-over: not visible
@@ -69,10 +69,10 @@ Caption line: "Crypto fraud is on the rise, but UAE regulations provide inv"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Slide 6: 'Call to find our more +971 56 166 6558' and 'Website:
+- Ending, CTA: Slide 6: 'Call to find our more [phone]' and 'Website:
   www.abdullaalawadi.com'.
 - What it does: Educates UAE investors on crypto fraud, local regulations,
-  reporting channels, and promotes Abdulla Alawadi & Associates legal services.
+  reporting channels, and promotes [Lawyer A] & Associates legal services.
 - Real product or venue: No real product or venue needed; uses stock-style
   tech/office visuals and 3D graphics.
 
@@ -105,7 +105,7 @@ Caption line: "Whether it’s a residential, commercial, or infrastructure pr"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Call +971 56 166 6558 or visit www.abdullaalawadi.com.
+- Ending, CTA: Call [phone] or visit www.abdullaalawadi.com.
 - What it does: Promotes construction legal services for developers,
   contractors, and investors.
 - Real product or venue: No real venue needed; can use stock office imagery and
@@ -141,16 +141,17 @@ Caption line: "Will AI Replace Lawyers?  The debate is on! As AI reshapes i"
 - Transitions: Static carousel swipes between slides.
 - Effects: Background blur/bokeh (Slides 1-2), glowing circuit/gear vector
   overlays, and subtle drop shadows on text boxes.
-- Motion graphics, type: Clean sans-serif typography, firm logo at top ('ABDULLA
-  ALAWADI & ASSOCIATES'), gold/yellow section headers, and black body text
+- Motion graphics, type: Clean sans-serif typography, firm logo at top ('[Lawyer
+  A]
+   & ASSOCIATES'), gold/yellow section headers, and black body text
   inside white rounded-rectangle boxes.
 - On-screen captions: None.
 - Music: Not visible.
 - Voice-over: Not visible.
 - Sound effects, mix: Not visible.
 - Edit pace: Not visible.
-- Ending, CTA: Slide 8 credits 'Marc Abdessater, Junior Associate' with phone
-  '+971 56 166 6558' and website 'www.abdullaalawadi.com'.
+- Ending, CTA: Slide 8 credits '[Lawyer D], Junior Associate' with phone
+  '[phone]' and website 'www.abdullaalawadi.com'.
 - What it does: Educates viewers on the DIFC Courts' Practical Guidance Note No.
   2 of 2023 regarding AI use in legal practice, emphasizing human judgment.
 - Real product or venue: No; all visuals are digital graphics, stock, or
@@ -187,9 +188,9 @@ Caption line: "As the UAE leads the way in the tech sector, having the righ"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: "Get in touch today! +9714-335-2200" and
+- Ending, CTA: "Get in touch today! [phone]" and
   "WWW.ABDULLAALAWADI.COM".
-- What it does: Promotes Abdulla Alawadi & Associates legal services for
+- What it does: Promotes [Lawyer A] & Associates legal services for
   businesses in the technology sector.
 - Real product or venue: No; relies on standard legal props and a composite
   stock-style background.
@@ -222,8 +223,8 @@ Caption line: "Behind every successful business is a legal team ensuring it"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Call '+971 56 166 6558' and visit 'WWW.ABDULLAALAWADI.COM'.
-- What it does: Promotes Abdulla Alawadi & Associates legal services for
+- Ending, CTA: Call '[phone]' and visit 'WWW.ABDULLAALAWADI.COM'.
+- What it does: Promotes [Lawyer A] & Associates legal services for
   businesses.
 - Real product or venue: No, uses generic office props and a stock-style desk
   setup.

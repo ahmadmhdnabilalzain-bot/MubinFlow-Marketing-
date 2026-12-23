@@ -1,8 +1,12 @@
 // What the stored action and its releases decide alone.
 import { z } from "zod";
 import {
-  MARKETING_ACTION_CLASSES, MARKETING_CLASS_PAYLOADS, MARKETING_NEVER,
-  MarketingActionPayload, MarketingAgentId,
+  MARKETING_ACTION_CLASSES,
+  MARKETING_CLASS_PAYLOADS,
+  MARKETING_NEVER,
+  MarketingActionPayload,
+  MarketingAgentId,
+  MARKETING_RUNAWAY_ITEMS,
 } from "@payroll/contract";
 import type { MarketingActionClassId } from "@payroll/contract";
 import type { MarketingNeverId } from "@payroll/contract";
@@ -36,7 +40,7 @@ const ActionFacts = z.strictObject({
   agent: MarketingAgentId, classId: z.string(),
   payloadType: z.string(),
   releases: z.array(z.looseObject({ by: z.unknown().optional() }))
-    .max(100),
+    .max(MARKETING_RUNAWAY_ITEMS),
 });
 
 const Signer = z.looseObject({ userId: z.string().min(1),

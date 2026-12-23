@@ -36,7 +36,7 @@ invented.
 3. Ask for the smallest fix, through the Account Manager, once and in one
    message: a numbered list of the exact photographs (front, back, sides,
    top, scale shot in hand), on a plain background, at least 1,500 px on
-   the long side, in daylight; a phone is enough [S23][judgment]. Give a
+   the long side, in daylight; a phone is enough [judgment]. Give a
    date and what moves if it is late.
 4. While waiting, do what does not need the missing picture: sequence
    work that is true without it, for example an invented setting with no
@@ -50,8 +50,8 @@ invented.
    3. A shot without the product's face: hands from behind, a cup, the
       setting, the pack in shadow, with the client's logo laid by the
       designer afterwards.
-   4. Licensed stock or the client's own earlier footage in the true
-      colours, cleared for the use.
+   4. The client's own earlier footage in the true colours, cleared for
+      the use.
    5. A text-led or graphic piece with no product picture.
    Never: an invented product that looks like the real one, a competitor's
    picture, or a face from the web.

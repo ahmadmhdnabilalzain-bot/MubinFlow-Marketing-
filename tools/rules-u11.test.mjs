@@ -141,12 +141,22 @@ export function ungated(name, text) {
   return out;
 }
 
+// These speak to our own rented machine, or read a public address: the
+// rent itself goes through the gateway (tools/lib/visit/rent.mjs).
+const UNPAID = ['agent/cdp', 'agent/copier', 'agent/end', 'agent/push',
+  'client', 'kept', 'robots'].map((f) => `tools/lib/visit/${f}.mjs`);
+
 test('4md: no tool sends a paid call except through the gateway', () => {
   // claude-spawn.mjs only starts the process; its callers are checked
   const bad = files(['tools'], ['.mjs'])
-    .filter((f) => f !== 'tools/lib/claude-spawn.mjs')
+    .filter((f) => f !== 'tools/lib/claude-spawn.mjs'
+      && !UNPAID.includes(f))
     .flatMap((f) => ungated(f, rd(f)));
   assert.deepEqual(bad, []);
+  // only our machine's or a site's own address, never a paid host
+  for (const f of UNPAID.filter((x) => !x.endsWith('/end.mjs'))) {
+    assert.doesNotMatch(rd(f), /runpod\.io|fal\.run|anthropic|google/i, f);
+  }
   assert.deepEqual(ungated('tools/x.mjs', 'await fetch(url)'),
     ['tools/x.mjs']);
   assert.deepEqual(ungated('tools/y.mjs', 'spawn("claude", a)'),
@@ -166,22 +176,21 @@ test('am-26: an alias of the global fetch counts as a send', () => {
     'import { gatedFetch } from "./usage.mjs"; const f = fetch;'), []);
 });
 
-// 4li: generation of our own site's five pictures waits for the
-// owner's go (the 3 USD cap is proved in usage.test.mjs).
-test('4li: no picture call on our own site without the owner go',
+// 4li, 4qp: generation of our own site's five pictures waits for the
+// creative director's sign-off (no person of ours gives a go; the 3 USD
+// cap is proved in usage.test.mjs).
+test('4li: no picture call on our own site before the director signs',
   async () => {
     const { conceptReviewProblems } = await import('./lib/step-loop.mjs');
-    const set = [1, 2, 3, 4, 5].map((n) => ({ id: `c${n}`,
-      status: 'approved' }));
-    const body = (go) => ({ landingConcepts: set, conceptReview: {
-      job: 'agency-only', ...(go ? { ownerGo: go } : {}) } });
-    assert.match(conceptReviewProblems(body(null), 'agency-only')[0],
-      /no owner go/);
-    assert.deepEqual(conceptReviewProblems(body(null), 'agency-only',
-      true), []);
-    const bad = { set: ['c1'], fingerprint: 'x', by: { role: 'owner' } };
-    assert.match(conceptReviewProblems(body(bad), 'agency-only').join(),
-      /other than the five approved/);
+    const { refusals } = await import('./visual-flow.mjs');
+    const order = { job: 'agency-only', signed: [], records: [] };
+    const pictures = { artifact: 'website-concept-pictures',
+      role: 'generation-specialist', kind: 'make', orderFileVersion: 1 };
+    assert.ok(refusals(order, pictures, undefined, [],
+      'generation-specialist').some((p) =>
+      /no picture call before the creative director/.test(p)));
+    assert.deepEqual(conceptReviewProblems({ conceptReview:
+      { job: 'agency-only' } }, 'agency-only'), []);
   });
 
 // 4mf: one legal name on every bill, set in one place.
@@ -219,7 +228,15 @@ test('4mf: invoices and checkout carry the one legal name', () => {
     .join(), /more than once/);
   const other = files(['packages', 'apps'], ['.ts', '.tsx']).filter((f) =>
     /checkout\/sessions|v1\/invoices/.test(rd(f)));
-  assert.deepEqual(other, ['packages/pay-stripe/src/index.ts']);
+  // paid-sessions.ts reads what was paid and closes an unpaid page: its
+  // one post is to that page's own expire address, never a bill
+  assert.deepEqual(other, ['packages/pay-stripe/src/index.ts',
+    'packages/pay-stripe/src/paid-sessions.ts']);
+  const reader = rd('packages/pay-stripe/src/paid-sessions.ts');
+  assert.match(reader, /method: "GET"/);
+  assert.doesNotMatch(reader, /invoices/);
+  assert.deepEqual(reader.match(/"POST",[^,]*/g),
+    ['"POST", url: `${url}/expire`']);
 });
 
 // 4lh: Zernio and Meta spend waits for phase 4. In this repository the
@@ -246,8 +263,11 @@ test('4lh: no tool, price row or lifecycle reaches Zernio or Meta spend',
     ['tools/a.mjs']);
     const prices = Object.keys(JSON.parse(rd('tools/lib/usage-prices.json'))
       .rows);
-    assert.deepEqual(prices.filter((k) => /zernio|meta|facebook/i.test(k)),
-      []);
+    // a picture model Meta makes, bought from fal, is not ad spend
+    const adRow = (k) => !k.startsWith('fal/')
+      && /zernio|meta|facebook/i.test(k);
+    assert.deepEqual(prices.filter(adRow), []);
+    assert.ok(adRow('meta/ads:spend') && adRow('zernio/post:unit'));
   });
 
 // 4ma (cache half): the system prompt of a run is the role card plus
@@ -282,7 +302,10 @@ test('4ma: the system prompt is byte-stable and holds the shared '
 // measured. The prices of the owner's table (4hj, 4ho, 4hp) are held
 // by a fingerprint taken on 2026-12-17; a change needs a measured
 // cost record (org/measured-costs.json) and a new fingerprint.
-const PRICE_PRINT = '30ffaae8469533ba';
+// 2026-12-20: scheduling (AED 800) and paid-ads (AED 3,000) left the table
+// by 4ul, 4un and 4uo (scheduling is inside the content packages, the ads
+// service is quoted); no remaining price changed. New print below.
+const PRICE_PRINT = '2bf2aba5048dd3ff';
 
 /** The fingerprint of the prices (id, price, period) and the talent
  * multiplier. */

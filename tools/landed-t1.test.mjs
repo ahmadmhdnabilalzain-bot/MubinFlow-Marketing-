@@ -80,10 +80,10 @@ test('the checker is linked from the playbook and works', () => {
 
 test('owner rules are in the pack', () => {
   const all = TOPICS.map(read).join('\n') + read('SKILL.md');
-  for (const w of ['4gq', '4hr', '4ml', 'Asia/Dubai', 'posting only']) {
+  for (const w of ['4ul', '4uo', '4uk', 'Asia/Dubai', 'posting only']) {
     assert.ok(all.toLowerCase().includes(w.toLowerCase()), w);
   }
-  assert.match(read('pricing-and-cost.md'), /AED 800/);
+  assert.match(read('pricing-and-cost.md'), /AED 5,000/);
 });
 
 // LEDGER 4gq: the scheduling service connects for posting rights only.
@@ -99,11 +99,11 @@ test('posting-only scope: ads or every scope is an error (4gq)', () => {
   assert.equal(scopeFaults([]).length, 1, 'no list means every scope');
 });
 
-test('posting-only scope: the playbook and the pack say so (4gq)', () => {
+test('posting scope: the playbook and the pack say so (4ul)', () => {
   const play = read('playbook-schedule-a-month.md').toLowerCase();
   assert.match(play, /scopes=posting/);
   const scopes = read('scopes-and-access.md');
   assert.match(scopes.replace(/\s+/g, ' '),
-    /posting rights only \(LEDGER 4gq\)/);
+    /posting rights and read-only numbers \(LEDGER 4ul\)/);
   assert.match(scopes, /## Posting only/);
 });

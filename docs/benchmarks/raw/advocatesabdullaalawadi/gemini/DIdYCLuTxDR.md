@@ -28,7 +28,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **effects**: not visible
 
 **motion_graphics_and_onscreen_type**: Static blue text: 'INTERNATIONAL
-  ARBITRATION DAY', 'ABDULLA ALAWADI & ASSOCIATES', 'www.abdullaalawadi.com'.
+  ARBITRATION DAY', '[Lawyer A] & ASSOCIATES', 'www.abdullaalawadi.com'.
 
 **captions_or_subtitles_on_screen**: not visible
 

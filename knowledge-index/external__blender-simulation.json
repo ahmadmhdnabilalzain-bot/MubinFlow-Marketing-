@@ -1,0 +1,29 @@
+{"pack":"external/blender-simulation","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"5adc3a0f16",
+   "tags":[
+   "skills","file","read","blender","scripts","agents","folder","line"
+  ],"sections":[
+   [1,1,"Provenance: blender-simulation"],
+   [15,2,"Vetting"],
+   [30,2,"What was changed, and why"],
+   [34,2,"Where our pack wins"],
+   [42,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"c7fb6dcdee",
+   "tags":[
+   "blend","cache","cloth","colliders","rigid","bake","collisions",
+   "geometry"
+  ],"sections":[
+   [10,1,"Simulation and cached motion"],
+   [14,2,"Choose a solver and a test interval"],
+   [32,2,"Rigid bodies"],
+   [39,2,"Fabric and hair"],
+   [45,2,"Durable caches"]
+  ]}
+ ]}
+]}

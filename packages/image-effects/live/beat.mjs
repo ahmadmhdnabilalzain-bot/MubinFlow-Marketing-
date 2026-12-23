@@ -7,7 +7,6 @@
 //   node --import tsx packages/image-effects/live/beat.mjs <slug ...>
 //     [--round n] [--seed n] [--source portrait|dunes|bottle]
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -51,7 +50,6 @@ async function ours(slug, source, dir) {
 export async function judge(slug, o) {
   const dir = path.join(LAB, 'pairs', slug);
   fs.mkdirSync(dir, { recursive: true });
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `fx-${slug}-`));
   const mine = await ours(slug, o.source, dir);
   const theirs = theirFilm(slug);
   const { ensureReferences } = await import(
@@ -73,8 +71,8 @@ export async function judge(slug, o) {
     .toISOString(),
   judge: checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: JOB, step: 'image-fx-beat',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
-      task, files }));
+      service: 'website', role: 'creative-director' },
+    () => claudeAsk({ model: seat, system, task, files }));
     fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
       + `${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
@@ -93,7 +91,6 @@ export async function judge(slug, o) {
   prev.rounds = [...prev.rounds.filter((r) => r.round !== o.round), rec]
     .sort((a, b) => a.round - b.round);
   fs.writeFileSync(file, `${JSON.stringify(prev, null, 1)}\n`);
-  fs.rmSync(tmp, { recursive: true, force: true });
   return rec;
 }
 

@@ -10,7 +10,7 @@ description: >-
   picture lock, Arabic and English captions, the edit suite's tools, and
   how an edit hides or exposes the faults of generated footage, auto
   captions, optional hand-over to an editing application, archive and
-  close-out, same-day event edits and AI-assisted post. Load to
+  close-out, same-day event edits and smart-assisted post. Load to
   make a rough-cut, to take in the grade, sound and composite passes, or
   to deliver a video-deliverable.
 ---
@@ -18,6 +18,7 @@ description: >-
 # Film Editor
 
 ## Start here
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 - Price, revision, reorder: [change-after-lock](playbooks/change-after-lock.md).
 - Sensitive, "is this offensive", "prove it is a fault", a disputed
   flicker: [final film audit](checklists/final-film-audit.md),
@@ -91,10 +92,10 @@ The owner's automation: edit generated shots into the film, finish, submit.
   Credentials; report a check nothing measured; say a film is cleared.
 
 ## No people in the loop
-Nothing waits for a person, a native reader or a human reviewer. A
-sensitive sequence, Arabic and culture are checked by the reader panel
-(`packages/reader-panel`) and `viewer-frames`; write `checked by automated
-readers` and the residual risk in a line. What was not seen or heard is
+Nothing waits for a person or a human reviewer. Arabic goes through the
+Arabic gate (4me); a sensitive sequence and culture are read from the
+video note (4or, 4ox); write the residual risk in a line. What was not seen or
+heard is
 `not checked`; an automated read-back is not a listen.
 
 ## Escalate
@@ -140,8 +141,8 @@ Playbooks:
   [take in the passes](playbooks/take-in-the-passes.md): a pass arrives.
 - [Change after lock](playbooks/change-after-lock.md): read on any request to
   change a signed rough cut, or for "how much for a new version", "go back to
-  the first one", "regenerate the shot", "they changed their mind"; for pricing
-  "call by call", a "pack" or a "change order" too.
+  the first one", "regenerate the shot", "they changed their mind"; for listing
+  "call by call" or a "new order" too.
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): `edit_look`,
   `edit_try`, `edit_render`; [creator style](playbooks/cut-creator-style.md).
@@ -152,7 +153,7 @@ Playbooks:
 - [Captions by shape](playbooks/captions-by-shape.md): read when Arabic
   wraps badly, letters look broken, or a language overruns its window.
 - [Claims and small samples](playbooks/review-claims-and-samples.md): read
-  for "fully AI-generated", a limit from a few clips, "their artwork over
+  for "fully generated", a limit from a few clips, "their artwork over
   it", "real photo on the generated shot", "lettering", "logo over a shot",
   "licence" (with [rights scope](checklists/rights-scope-check.md)).
 - [Close out and archive](playbooks/close-out-and-archive.md): a film is
@@ -160,7 +161,7 @@ Playbooks:
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
   judge a cut by others, or brief one.
 - [Same-day event edit](playbooks/same-day-event-edit.md): a film in hours;
-  [AI-assisted post](playbooks/ai-assisted-post.md): an AI tool cut part;
+  [smart-assisted post](playbooks/ai-assisted-post.md): an smart tool cut part;
   [cut a trailer](playbooks/cut-a-trailer.md): a trailer or teaser.
 - [Cut an action sequence](playbooks/cut-an-action-sequence.md): a fight,
   crash or chase; "cut on action", "dust", "empty frame".

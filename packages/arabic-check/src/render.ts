@@ -12,8 +12,10 @@ const SPLIT = new RegExp(
 export type Segment = { text: string; rtl: boolean };
 
 export function segments(line: string): Segment[] {
-  return line.split(SPLIT).filter((s) => s !== "").map((s, i) => ({
-    text: s, rtl: i % 2 === 0 }));
+  // Even places of the split are the other stretches, odd ones digits
+  // and Latin, so the direction is read before empty pieces go.
+  return line.split(SPLIT).map((s, i) => ({ text: s, rtl: i % 2 === 0 }))
+    .filter((s) => s.text !== "");
 }
 
 type Placed = { d: string; x: number };

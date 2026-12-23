@@ -355,7 +355,7 @@ describe("the site comes first (LEDGER 4lz)", () => {
     const r = await rig.chat.reply(CLIENT, "No website yet, a bakery");
     expect(r.ok && r.state).toMatchObject({ scenario: "new" });
     expect(r.ok && Object.keys(r.state.brief)).toEqual(
-      ["The business", "Pages wanted"]);
+      ["The business", "Pages wanted", "Still to settle"]);
   });
   it("refuses an upgrade brand whose logo has no origin", async () => {
     const give = UPGRADE_FLOOR;

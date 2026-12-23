@@ -13,6 +13,12 @@ When you need X, read from the line of Y:
 - the last card: `## End cards`
 - Arabic or two scripts: `## Arabic type`
 
+Fits: joining two shots, building the last card, or a line that is Arabic or
+bilingual.
+
+Not for: joins in depth (transitions.md) or end cards in depth (end-cards.md);
+those files go further.
+
 ## Transitions
 
 A join recipe names the studio join, its window and the sound. The

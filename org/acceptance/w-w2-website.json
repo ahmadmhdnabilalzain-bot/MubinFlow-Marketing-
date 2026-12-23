@@ -1,0 +1,26 @@
+{
+  "unit": "W-W2-website",
+  "branch": "claude/w-w-readiness",
+  "sha": "334ac8d5",
+  "date": "2026-12-21",
+  "ledger": [
+    "4sl",
+    "4sn",
+    "4sq"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --test tools/rival-gaps.test.mjs; (.) node ...",
+      "output": "org/acceptance/runs/reopen/w-w2-website-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/w2web-index.txt",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "no scenario run of an agent on the rows (paid)",
+    "rival rows have no filed truth check"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps"
+}

@@ -1,0 +1,22 @@
+Audit-finish, unit visuals: live runs, 2026-12-23, this container.
+
+1. field-library, the real CLI (cli.ts match),
+   place: Al Nahda, Sharjah
+   Ladies spa: field spa, city sharjah
+   Rent a car: field rental, city sharjah
+   Cloud kitchen: field cloud-kitchen, city sharjah
+   Taxi services: field null, city sharjah
+   Cafes: field cafe, city sharjah
+
+2. scene-events, appear in real Chromium
+   390x700, block 300px: opacity 0 -> 1
+   390x700, block 4000px: opacity 0 -> 1
+
+3. ui-library in Chromium, forced colours and right to left:
+ ✓ tests/audit-finish-look.test.ts > focus in forced colours > a form field keeps an outline
+ ✓ tests/audit-finish-look.test.ts > focus in forced colours > a text element keeps an outline
+ ✓ tests/audit-finish-look.test.ts > focus in forced colours > a code cell keeps an outline
+ ✓ tests/audit-finish-look.test.ts > focus in forced colours > a slider keeps an outline
+ ✓ tests/audit-finish-look.test.ts > focus in forced colours > the question box keeps an outline
+ ✓ tests/audit-finish-look.test.ts > the gauge > is mirrored right to left, and only then
+      Tests  6 passed (6)

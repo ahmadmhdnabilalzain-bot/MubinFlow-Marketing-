@@ -11,6 +11,7 @@ import { bbox_ } from "./page-geom";
 import { mm } from "./page";
 import { parseVcard } from "./vcard";
 import { readZip, textOf } from "./zip";
+import { plain } from "./plain";
 import type { Lang } from "./types";
 
 const PT = 25.4 / 72;
@@ -47,7 +48,9 @@ export function docxCheck(name: string, buf: Buffer, lang: Lang,
     if (!/w:cs="/.test(xml)) bad.push(`${name}: no complex-script font`);
   }
   for (const m of mustHave) {
-    if (!xml.includes(m)) bad.push(`${name}: the text "${m}" is missing`);
+    if (!plain(xml).includes(m)) {
+      bad.push(`${name}: the text "${m}" is missing`);
+    }
   }
   return done(`docx:${name}`, bad, ["styles, direction, text"]);
 }
@@ -73,7 +76,7 @@ export function pptxCheck(name: string, buf: Buffer, lang: Lang,
       bad.push(`${name}: ${s} is not right to left`);
     }
   }
-  const all = textOf(z);
+  const all = plain(textOf(z));
   for (const m of mustHave) {
     if (!all.includes(m)) bad.push(`${name}: the text "${m}" is missing`);
   }
@@ -106,7 +109,8 @@ export function signatureCheck(name: string, html: string,
   if (/lang="ar"/.test(html) && !/dir="rtl"/.test(html)) {
     bad.push(`${name}: the Arabic block is not right to left`);
   }
-  for (const s of must) if (!html.includes(s)) bad.push(`${name}: no "${s}"`);
+  const read = plain(html);
+  for (const s of must) if (!read.includes(s)) bad.push(`${name}: no "${s}"`);
   return done(`signature:${name}`, bad, ["table, inline CSS, text"]);
 }
 

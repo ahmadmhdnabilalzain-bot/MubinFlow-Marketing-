@@ -4,7 +4,7 @@
 or model provider; per-client margin below target; a new client.
 
 **Inputs:** run logs with token cost, tool inventory, freelancer
-invoices, time entries, retainers per client.
+invoices, time entries, packages per client.
 
 **Output:** a cost section in the `ops-review` and any decision note.
 
@@ -12,7 +12,7 @@ invoices, time entries, retainers per client.
 
 `cost = allocated tools + model spend + freelancers + staff hours x
 rate`. Allocate shared tools by active seats or by task count, and
-say which. Margin = retainer minus cost. Done when each client has a
+say which. Margin = package minus cost. Done when each client has a
 line and the method is stated. Do not publish client figures outside
 the agency.
 
@@ -46,7 +46,7 @@ the agency.
 
 Agency-level margin, realisation and the forecast:
 [agency financials](../frameworks/agency-financials.md). Scope leaks:
-[scope and change orders](scope-and-change-orders.md). Cost per
+[scope and new orders](scope-and-new-orders.md). Cost per
 approved piece and WhatsApp message cost:
 [cost-per-piece-and-messages](cost-per-piece-and-messages.md).
 

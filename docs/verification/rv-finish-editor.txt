@@ -1,0 +1,24 @@
+rv-finish-editor live proof, 2026-12-20
+case: a hand-made order picture (1600x1067, brand green/cream, text bar); own order job-1 of client-a; real path: ownPictures, readPicture (ffmpeg), finishExport, colourCheck (ffmpeg)
+
+== run 1: adjusted (brightness .1, contrast .15, warmth .2)
+own pictures client-a/job-1: {"ok":true,"pictures":[{"client":"client-a","job":"job-1","ref":"a/one.png"},{"client":"client-a","job":"job-1","ref":"a/two.jpg"}]}
+other client's job: {"ok":false,"code":"no-job","message":"there is no such order for you"}
+other client's file: {"ok":false,"code":"not-yours","message":"that picture is not in your order"}
+values: {"exposure":0.1,"contrast":0.15,"saturation":0,"warmth":0.2,"autoLevel":false}
+export ok: true
+hero-one-1080x720.jpg 1080x720 35939 bytes; colour ok true maxDeltaE 0.00 edgeKept 0.998 brand patches [{"name":"Green","pixels":0,"deltaE":0},{"name":"Cream","pixels":0,"deltaE":0}]
+  ffprobe: mjpeg,1080,720
+hero-one-1440x960.jpg 1440x960 49680 bytes; colour ok true maxDeltaE 0.00 edgeKept 1.001 brand patches [{"name":"Green","pixels":0,"deltaE":0},{"name":"Cream","pixels":0,"deltaE":0}]
+  ffprobe: mjpeg,1440,960
+files in out: hero-one-1080x720.jpg, hero-one-1440x960.jpg
+
+== run 2: colours untouched (brand patches measured)
+export ok: true
+hero-one-1080x720.jpg 1080x720 37558 bytes; colour ok true maxDeltaE 0.17 edgeKept 0.997 brand patches [{"name":"Green","pixels":85760,"deltaE":0.17388748410279314},{"name":"Cream","pixels":85760,"deltaE":0.007161518223399302}]
+  ffprobe: mjpeg,1080,720
+hero-one-1440x960.jpg 1440x960 49735 bytes; colour ok true maxDeltaE 0.17 edgeKept 1.001 brand patches [{"name":"Green","pixels":153224,"deltaE":0.17056777159564168},{"name":"Cream","pixels":153224,"deltaE":0}]
+  ffprobe: mjpeg,1440,960
+files in out: hero-one-1080x720.jpg, hero-one-1440x960.jpg
+
+note: with colours moved by the client's own adjustment, the brand patches no longer sit at the brand value in the adjusted picture, so the check holds the encoder to the adjusted picture (edges and any patch still at brand); run 2 shows the patch measure live.

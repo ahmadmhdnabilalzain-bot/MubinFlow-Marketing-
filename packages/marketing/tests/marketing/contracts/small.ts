@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { mkdtemp, readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { Readable } from "node:stream";
 import {
   MarketingAuditEntry, MarketingFileRef, MarketingRate,
 } from "@payroll/contract";
 import {
   MARKETING_AUDIT_ROOT,
 } from "@payroll/contract";
+import { marketingFileLimit } from "../../../src/marketing";
 import type {
   MarketingAudit, MarketingClock, MarketingFiles, MarketingFinance,
   MarketingIdentity, MarketingNotify, MarketingPeople, MarketingRates,
@@ -139,6 +144,11 @@ export function auditContract(make: () => Promise<MarketingAudit>) {
 /** Every Files must pass these; `clock` is the one it expires by. */
 export function filesContract(make: () => Promise<{
   files: MarketingFiles; clock: MarketingClock;
+  /** What the browser does with an upload address: sends the bytes to
+   * it. A store that is the server's own folder or database does not
+   * need this; the contract then sends them to `receiveUpload`. */
+  send?: (address: { url: string; upload: string }, bytes: Uint8Array)
+  => Promise<void>;
 }>) {
   const bytes = new Uint8Array([1, 2, 3, 4]);
   describe("files contract", () => {
@@ -150,25 +160,124 @@ export function filesContract(make: () => Promise<{
         expect(MarketingFileRef.safeParse(r.ref).success).toBe(true);
         expect(await files.read(A, r.ref)).toEqual({ ok: true, bytes });
       });
-    it("limits a file by its purpose: 8 MiB, and 256 MiB for media",
+    it("limits a file by its purpose: 8 MiB, 2 GiB for media (4wj), "
+      + "200 MiB for a model", async () => {
+      const { files } = await make();
+      const MiB = 1024 * 1024;
+      const big = (n: number) => new Uint8Array(n);
+      const put = (purpose: string, n: number) => files.put(A,
+        { purpose: purpose as never, bytes: big(n) });
+      expect(marketingFileLimit("media")).toBe(2048 * MiB);
+      expect(marketingFileLimit("model")).toBe(200 * MiB);
+      expect((await put("logo", 8 * MiB)).ok).toBe(true);
+      const over = (await put("logo", 8 * MiB + 1)) as any;
+      expect(over).toMatchObject({ code: "invalid-input" });
+      expect(over.message).toMatch(/8\.0 MB.*at most 8\.0 MB/);
+      expect(await put("master", 8 * MiB + 1))
+        .toMatchObject({ code: "invalid-input" });
+      const m = (await put("media", 256 * MiB + 1)) as any;
+      expect(m.ok).toBe(true);
+      expect(((await files.read(A, m.ref)) as any).bytes.length)
+        .toBe(256 * MiB + 1);
+    }, 180_000);
+    it("says in words why an upload address is refused", async () => {
+      const { files } = await make();
+      const ask = async (o: object) => (await files.uploadAddress(A, {
+        purpose: "media", name: "film.mp4", size: 5, ttlSeconds: 600,
+        ...o })) as any;
+      expect((await ask({ size: 3 * 1024 ** 3 })).message)
+        .toMatch(/3\.0 GB.*at most 2\.0 GB/);
+      expect((await ask({ name: "run.exe" })).message)
+        .toMatch(/"exe" is not a type we take for media; send one of mp4/);
+      expect((await ask({ ttlSeconds: 0 })).code).toBe("invalid-input");
+      expect((await ask({ purpose: "logo" })).message)
+        .toMatch(/not sent this way/);
+    });
+    it("takes a stream, and gives it back as one, to a file too",
       async () => {
         const { files } = await make();
-        const MiB = 1024 * 1024;
-        const big = (n: number) => new Uint8Array(n);
-        const put = (purpose: string, n: number) => files.put(A,
-          { purpose: purpose as never, bytes: big(n) });
-        expect((await put("logo", 8 * MiB)).ok).toBe(true);
-        expect(await put("logo", 8 * MiB + 1))
+        const data = Uint8Array.from({ length: 3_000_000 }, (_, i) => i % 251);
+        async function* pieces() {
+          for (let at = 0; at < data.length; at += 700_000) {
+            yield data.subarray(at, at + 700_000);
+          }
+        }
+        const r = (await files.putStream(A, { purpose: "media",
+          extension: "mp4", stream: pieces() })) as any;
+        expect(r).toMatchObject({ ok: true, size: data.length });
+        expect(MarketingFileRef.safeParse(r.ref).success).toBe(true);
+        const same = (await files.put(A, { purpose: "media", bytes: data,
+          extension: "mp4" })) as any;
+        expect(same.ref).toBe(r.ref);
+        const got = (await files.readStream(A, r.ref)) as any;
+        const chunks: Uint8Array[] = [];
+        for await (const c of got.stream) chunks.push(c);
+        expect(Buffer.concat(chunks).equals(Buffer.from(data))).toBe(true);
+        expect(got.size).toBe(data.length);
+        const out = join(await mkdtemp(join(tmpdir(), "fc-")), "o.mp4");
+        expect(await files.readToFile(A, r.ref, out))
+          .toEqual({ ok: true, size: data.length });
+        expect(Buffer.from(await readFile(out)).equals(Buffer.from(data)))
+          .toBe(true);
+        expect(await files.putFile(A, { purpose: "media", path: out }))
+          .toEqual({ ok: true, ref: r.ref, size: data.length });
+        expect(await files.readStream(B, r.ref))
+          .toMatchObject({ code: "client-mismatch" });
+        expect(await files.putFile(A, { purpose: "media",
+          path: `${out}.none` })).toMatchObject({ code: "invalid-input" });
+      }, 60_000);
+    it("reads a part of a file by a range, both ends included",
+      async () => {
+        const { files } = await make();
+        const data = Uint8Array.from({ length: 2_500_000 },
+          (_, i) => (i * 13) % 253);
+        const r = (await files.put(A, { purpose: "media", bytes: data,
+          extension: "mp4" })) as any;
+        const part = async (start: number, end: number) => {
+          const g = (await files.readStream(A, r.ref, { start, end })) as any;
+          const got: Uint8Array[] = [];
+          for await (const c of g.stream) got.push(c);
+          return { size: g.size, bytes: Buffer.concat(got) };
+        };
+        for (const [s, e] of [[0, 0], [5, 99], [1_048_570, 1_048_600],
+          [2_499_990, 2_499_999]] as const) {
+          const p = await part(s, e);
+          expect(p.size).toBe(data.length);
+          expect(p.bytes.equals(Buffer.from(data.subarray(s, e + 1))))
+            .toBe(true);
+        }
+        expect(await files.readStream(A, r.ref, { start: 10,
+          end: 2_500_000 })).toMatchObject({ code: "invalid-input" });
+        expect(await files.readStream(A, r.ref, { start: 9, end: 3 }))
           .toMatchObject({ code: "invalid-input" });
-        expect(await put("master", 8 * MiB + 1))
-          .toMatchObject({ code: "invalid-input" });
-        const m = (await put("media", 256 * MiB)) as any;
-        expect(m.ok).toBe(true);
-        expect(((await files.read(A, m.ref)) as any).bytes.length)
-          .toBe(256 * MiB);
-        expect(await put("media", 256 * MiB + 1))
-          .toMatchObject({ code: "invalid-input" });
-      }, 120_000);
+      }, 60_000);
+    it("takes a file by a signed address and checks it after", async () => {
+      const { files, send } = await make();
+      const give = async (name: string, bytes: Uint8Array) => {
+        const a = (await files.uploadAddress(A, { purpose: "media", name,
+          size: bytes.length, ttlSeconds: 600 })) as any;
+        expect(a).toMatchObject({ ok: true, method: "PUT" });
+        expect(a.url).toMatch(/^https:\/\//);
+        if (send) await send(a, bytes);
+        else expect(await files.receiveUpload(a.url.split("/").pop(),
+          Readable.from([bytes]), A)).toEqual({ ok: true });
+        return a.upload as string;
+      };
+      const film = new Uint8Array(2000).fill(7);
+      film.set([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d]);
+      const up = await give("a.mp4", film);
+      const ok = (await files.finishUpload(A, up)) as any;
+      expect(ok).toMatchObject({ ok: true, size: 2000 });
+      expect(((await files.read(A, ok.ref)) as any).bytes).toEqual(film);
+      const text = new TextEncoder().encode("MZ a program, not a film");
+      const upload = await give("b.mp4", text);
+      const bad = (await files.finishUpload(A, upload)) as any;
+      expect(bad.message).toMatch(/says it is mp4 but its contents are/);
+      expect(await files.finishUpload(A, upload))
+        .toMatchObject({ code: "not-found" });
+      expect(await files.finishUpload(B, ok.ref))
+        .toMatchObject({ code: "invalid-input" });
+    }, 60_000);
     it("refuses a purpose or a type it does not know", async () => {
       const { files } = await make();
       expect(await files.put(A, { purpose: "nonsense" as never, bytes }))

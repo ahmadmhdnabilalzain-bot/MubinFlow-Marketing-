@@ -117,12 +117,35 @@ test('4oq: a need absent from the map counts as unproven', () =>
     assert.throws(() => assertJudgingOpen('x'), /unproven: 4zz/);
   }));
 
-test('4oq: held:false with every need enforced is open', () =>
-  withMap({ held: false, needs: ['4aa', '4bb'] },
-    [row('4aa', 'enforced'), row('4bb', 'enforced')], () => {
+const BOTH = [row('4aa', 'enforced'), row('4bb', 'enforced')];
+
+test('4oq: every need enforced and an owner lift recorded is open', () =>
+  withMap({ held: false, needs: ['4aa', '4bb'], liftedBy: '4oj' },
+    BOTH, () => {
       assert.equal(judgingHeld(), false);
       assert.doesNotThrow(() => assertJudgingOpen('a judge'));
     }));
+
+test('4ol: every need enforced but no liftedBy stays held', () =>
+  withMap({ held: true, needs: ['4aa', '4bb'] }, BOTH, () => {
+    assert.equal(judgingHeld(), true);
+    assert.throws(() => assertJudgingOpen('a judge'), /liftedBy/);
+  }));
+
+test('4ol: a liftedBy naming no LEDGER item, or one with no owner '
+  + 'quote, stays held', async () => {
+  for (const liftedBy of ['9zz', '4mh', '', 7]) {
+    await withMap({ held: false, needs: ['4aa'], liftedBy },
+      [row('4aa', 'enforced')], () => assert.equal(judgingHeld(), true,
+        String(liftedBy)));
+  }
+});
+
+test('4ol: the real hold file is not lifted by map grades alone', () => {
+  const real = JSON.parse(fs.readFileSync(path.join(here, '..', 'org',
+    'judging-hold.json'), 'utf8'));
+  assert.equal(real.liftedBy, undefined);
+});
 
 test('4oq: held:false with no needs list stays held', () =>
   withMap({ held: false }, [row('4aa', 'enforced')], () => {
@@ -232,4 +255,23 @@ test('allow: open-hold-for-tests still opens judging', () => {
     + 'assertJudgingOpen("x");'], { cwd: path.join(here, '..'),
     encoding: 'utf8', env: { ...process.env, MF_USAGE_JOB: '' } });
   assert.equal(r.status, 0, r.stderr);
+});
+
+test('4qp: held:true opens for any order once every need is enforced '
+  + 'and the owner lift is recorded',
+() => withMap({ held: true, needs: ['4aa', '4bb'], liftedBy: '4oj' },
+    [row('4aa', 'enforced'), row('4bb', 'enforced')], () => {
+      assert.equal(judgingHeld(), false);
+      assert.doesNotThrow(() => assertJudgingOpen('a judge', 'order-z'));
+      assert.doesNotThrow(() => assertJudgingOpen('a judge', null));
+    }));
+
+test('4qp: held:true stays held while a need is unproven or empty', () => {
+  withMap({ held: true, needs: ['4aa', '4bb'] },
+    [row('4aa', 'enforced'), row('4bb', 'partial')], () => {
+      assert.equal(judgingHeld(), true);
+    });
+  withMap({ held: true, needs: [] }, [], () => {
+    assert.equal(judgingHeld(), true);
+  });
 });

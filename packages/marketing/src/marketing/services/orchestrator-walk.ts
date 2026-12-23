@@ -15,6 +15,9 @@ import { marketingTakeBatch } from "./orchestrator-batch";
 import { marketingTakeUp } from "./orchestrator-run";
 import { marketingMeetingTurn } from "./orchestrator-meeting";
 import { marketingExpertApprovals } from "./queue-expert";
+import {
+  marketingIsSeatRelease, marketingSeatReleases,
+} from "./orchestrator-seat-release";
 import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingFigureSteps } from "./orchestrator-figures";
 import { marketingRoundsHold } from "./rounds-meter";
@@ -27,7 +30,8 @@ export type MarketingWalkEnv = {
 };
 type Walked = MarketingAnswer<{ walk: MarketingWalk },
   MarketingOrchestratorCode>;
-const isAgent = (s: MarketingStep) => s.by !== "person" && s.by !== "client";
+const isAgent = (s: MarketingStep) => s.by !== "person" && s.by !== "client"
+  && !marketingIsSeatRelease(s);
 
 async function failClosed(e: MarketingWalkEnv, client: string,
   period: string, message: string) {
@@ -93,10 +97,16 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);
       if (only !== undefined) w.left = s.steps.filter((x) => !inside(x));
-      w.waiting = s.steps.filter((x) => !isAgent(x) && inside(x));
+      w.waiting = s.steps.filter((x) => !isAgent(x)
+        && !marketingIsSeatRelease(x) && inside(x));
+      // a release the document's own seat makes is made by the walk
+      const sr = await marketingSeatReleases(ports,
+        v.view, s.steps.filter(marketingIsSeatRelease));
+      if (sr.released > 0) continue;
+      for (const x of sr.refused) w.stopped.push(x);
       // the client's own choice to let the expert decide, asked first
       const ex = await marketingExpertApprovals(ports, v.view, w.waiting);
-      w.held = ex.held;
+      w.held = marketingHeldAfter(w.held, ex.held);
       if (ex.approved > 0) continue;
       const mt = await marketingMeetingTurn(e, client, period, w, batch);
       if (mt === "bound") return marketingOk({ walk: w });
@@ -110,6 +120,12 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
     }
   } finally { held.stop(); }
 }
+
+/** The pieces a walk holds: those the judge's loop held, with their
+ * verdicts, stay; what the expert could not approve is as last asked. */
+export const marketingHeldAfter = (held: MarketingWalk["held"],
+  expert: NonNullable<MarketingWalk["held"]>) =>
+  [...(held ?? []).filter((h) => h.verdicts !== undefined), ...expert];
 
 /** Takes the client's run lease, walks, and gives the lease back. */
 export async function marketingWalk(e: MarketingWalkEnv, client: string,

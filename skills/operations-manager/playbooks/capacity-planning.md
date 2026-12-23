@@ -4,7 +4,7 @@
 campaign peak (Ramadan, Eid, December gifting, summer peak); the
 load report shows a person above 80 per cent.
 
-**Inputs:** `project-plan` per client, `task-log`, `change-order`, time
+**Inputs:** `project-plan` per client, `task-log`, `request-routing`, time
 entries, calendar and leave, run logs, resource list with roles and
 rates, UAE calendar.
 
@@ -138,7 +138,7 @@ per cent of capacity. The estimate alone (96 per cent) hid it.
   cost of AED 150 an hour, AED 3,750 a week, start in three working
   days after the Managing Director signs; review adds about 4 hours a
   week for the lead (15 per cent). Cutting scope costs nothing in AED
-  but needs a signed change order.
+  but needs a signed new order.
 
 
 ## Smoothing, worked weekly (never a period average)

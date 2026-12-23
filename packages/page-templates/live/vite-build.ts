@@ -6,7 +6,8 @@ import path from "node:path";
 import { marketingTemplateExport } from "../src/index";
 
 const [id, out] = process.argv.slice(2) as [string, string];
-for (const f of marketingTemplateExport(id, {}, "vite")) {
+for (const f of marketingTemplateExport(id, { preview: true },
+  "vite")) {
   const p = path.join(out, f.path);
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, f.bytes ?? f.text);

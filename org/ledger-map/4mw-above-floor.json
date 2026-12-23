@@ -4,15 +4,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "packages/contract/src/marketing-floor-verdict.ts",
-      "packages/contract/src/marketing-floor.ts",
-      "packages/contract/tests/marketing-floor.test.ts",
-      "packages/marketing/src/marketing/services/floor-judge.ts",
-      "packages/marketing/tests/marketing/floor-judge.test.ts",
-      "packages/marketing/tests/marketing/floor-gate.test.ts",
-      "org/floor-margin.json",
-      "tools/lib/flow-graph-spec.mjs",
-      "tools/flow-map.test.mjs"
+      "tools/rules-u12.test.mjs"
     ],
     "fix": "None needed; the lead runs the paid judge on a real page"
   }

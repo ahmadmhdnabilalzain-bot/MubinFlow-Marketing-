@@ -1,0 +1,96 @@
+# Study report: [Name] (@[handle])
+
+**Scope.** This covers the six newest grid posts, seen as a browsing visitor would see them. No sheet exists for any of the three reels, so nothing about their audio, pacing, length or captions is known. Every statement about a reel below comes from its still cover frame or its caption, and anything beyond that is unverified. Post dates, views, comments, saves and shares are not visible.
+
+## Facts
+
+**Profile:** verified account, 74.6K followers (the embed also shows "75K"), 4,367 posts. The six posts are numbered in grid order, newest first as far as the grid shows.
+
+| # | Format | Likes | On-screen text (exact) | Language on screen |
+|---|---|---|---|---|
+| 1 | Reel ("Original audio"); cover frame seen | 29 | "WHY RIHAB CHOOSE PREVENTIVE SURGERY AFTER LOSING HER FATHER TO COLORECTAL CANCER" / "لماذا اختارت رحاب الجراحة الوقائية بعد فقدان والدها بسبب سرطان القولون والمستقيم" | English and Arabic |
+| 2 | Carousel (5 dots); first slide seen | 18 | "ديسمبر" / "18" / "اليوم العالمي للغة العربية" | Arabic only |
+| 3 | Reel ("Original audio"); cover frame seen | 39 | "العلاج الموسيقي" plus the logo lockup "كليفلاند كلينك أبوظبي / [Name]" | Arabic (the lockup is bilingual) |
+| 4 | Reel ("Original audio"), shown as a collaboration with "jb14.80" | 48 | "Dr. Jaya Batra" / "د. جايا باترا"; "PELVIC PAIN CAN HAVE MANY CAUSES"; "Finding the Right Treatment Matters"; "تتعدد أسباب آلام الحوض"; "لكن اختيار العلاج المناسب يُحدث فرقاً حقيقياً" | English and Arabic |
+| 5 | Single image (no carousel dots seen) | 96 | "The National" logo; "US Health Centre Named in Honor of Sheikha Fatima Opens to Boost Infectious Disease Research"; the Arabic headline "افتتاح مركز صحي في الولايات المتحدة يحمل اسم سمو الشيخة فاطمة بنت مبارك، لتعزيز الأبحاث في مجال الأمراض المعدية" | English and Arabic |
+| 6 | Carousel (2 dots); first slide seen | 73 | "[Name] PARTNERS WITH NMC ROYAL HOSPITAL KHALIFA CITY TO EXPAND 24/7 ACCESS TO EXPERT STROKE CARE" | English only on slide 1; slide 2 not seen |
+
+**Hooks as captioned (the caption opening lines):**
+- Post 1: a named patient and a personal loss.
+- Post 2: a celebration of World Arabic Language Day that introduces Melodic Therapy.
+- Post 3: "The ability to speak is something most of us never think about until it is gone."
+- Post 4: "Pelvic pain can impact every aspect of daily life…"
+- Post 5: "New [Name] centre honoring Sheikha Fatima opens…"
+- Post 6: "Every minute counts in stroke care."
+
+**Caption pattern:** every caption is long and stacked, with English first and then a full Arabic version. Posts 1 to 5 end by pointing to the link in the bio. The post 6 excerpt shows no link line. Post 2 ends with two hashtags in each language, and post 3 has English hashtags only (#StrokeRecovery #SpeechTherapy).
+
+**Specific facts in captions:**
+- Post 1: Rihab was "the first patient to have this surgery done robotically", and "a year later" she is back to everyday life.
+- Post 6: "Since July 2026", "365 days a year", "first Telestroke partnership", and a Department of Health, Abu Dhabi designation as a Center of Excellence for Stroke.
+
+## Hooks
+
+- **Strongest on the still:** post 6 puts the whole news in the headline (who, what, "24/7") in about 20 words. Post 4 uses a two-tier hook: the problem in white caps, then a yellow promise ("Finding the Right Treatment Matters"). Post 1 names a person and the stake.
+- **Weakest:** post 2's first slide has no English and no mention of what is being launched, so the reader must open the caption to learn it is Melodic Therapy. Post 3's cover is a title card (the name of the programme) with no human or promise on it.
+- **Post 5** borrows the hook of a news outlet's headline wholesale. Its strength is the news, not the brand.
+- **Not knowable:** the first second of the three reels. Only the cover frames are seen.
+
+## Visual quality
+
+- **The six posts show six different visual systems.** They are: a pastel iridescent gradient with a huge blurred numeral (2), a pastel gradient with multicolour Arabic lettering (3), a grey/blue/green headline over a photo (6), a news-site screenshot (5), a muted video frame with grey and green type (1), and a dark-toned body image with white and yellow type (4). The only constants are the logo in a top corner (white on the videos, colour on the gradients) and the use of both languages.
+- **Logo:** not visible on the first slide of post 6 or on post 5 as seen. Post 6 does carry a green line at left and a green bar at the bottom.
+- **Arabic typography:** letters are stretched with elongation (kashida) in the visible lines, for example "اليــوم", "للغــة العربيــة" and "الجــراحــة الوقــائيــة" on posts 1 and 2. This is used as a design device. It makes some words look spaced out and uneven, especially the multi-line block on post 1. I cannot judge whether this reads as polished or awkward to a native reader.
+- **Post 1:** the English headline reads "WHY RIHAB CHOOSE PREVENTIVE SURGERY…", which is grammatically off ("chose"). A real face is shown to camera, with soft focus and a light overlay. This is the most human frame in the set.
+- **Post 4:** a woman's torso with a red glow on the pelvis, face not shown. The frame looks stock-like or composited (source unconfirmed). Text is clear and high-contrast, with the Arabic reasonably sized.
+- **Post 5:** a clean, sharp group photo of six people in a bright atrium, under a news-site masthead. The image is more document than design.
+- **Post 6:** a smooth, rendered-looking image of a doctor at a desk with a video call on screen. The interface text on the monitor is illegible, so whether the picture is generated or composited cannot be confirmed. The headline is large, with the colour split working as emphasis.
+- **Embed overlay:** the "View more on Instagram" box over reel 3's cover is the embed's own interface, not part of the post.
+
+## Cadence and formats
+
+- **Mix:** 3 reels, 2 carousels, 1 single image. Three of the six are about stroke (Melodic Therapy twice, in a carousel and a reel, plus the Telestroke partnership). Two are institutional news (the Sheikha Fatima centre and the Telestroke partnership). One is a patient story and one is a service explainer fronted by a named doctor.
+- **Cadence:** not measurable. No dates or times are visible. Only that the Telestroke caption says "Since July 2026", and that the Arabic Language Day post is tied to 18 December. The grid does show the Melodic Therapy message used back to back in positions 2 and 3.
+- **Formats not seen** in these six: a Story, a live, and a talking-to-camera clip (not verifiable for the reels).
+
+## What performs
+
+Likes only (views, comments, saves and shares are not visible):
+
+| Post | Likes | Share of 74.6K followers |
+|---|---|---|
+| 5 news screenshot | 96 | ~0.13% |
+| 6 partnership carousel | 73 | ~0.10% |
+| 4 pelvic pain reel | 48 | ~0.06% |
+| 3 Melodic Therapy reel | 39 | ~0.05% |
+| 1 patient story reel | 29 | ~0.04% |
+| 2 Arabic Day carousel | 18 | ~0.02% |
+
+- **Range and average:** 18 to 96 likes, median 43.5, mean 50.5.
+- **Pattern:** the two institutional-news posts (5 and 6) lead. The patient story and the cultural post trail.
+- **Caveat:** the newest posts naturally have fewer likes, and post ages are unknown. So the ranking mixes appeal with age and cannot be read as a clean result.
+- **Reels:** their play counts are not shown, so reel performance is unknown.
+
+## Weaknesses
+
+1. **Low engagement for the audience size.** The best of six reaches only ~0.13% of followers in likes, and the weakest ~0.02%.
+2. **No visual system.** Six different looks in six posts means little recognisability from the grid alone.
+3. **Post 2 and post 3 repeat one launch** (Melodic Therapy) with covers that carry no human face or clear promise. They are two of the three lowest-liked posts.
+4. **Post 5** is another outlet's headline, with third-party branding standing in for the clinic's own design.
+5. **Stretched Arabic** may look overdone in places, and the English headline on post 1 has a visible grammar slip.
+6. **Post 4's body image is anonymous**, and the red-glow effect reads as a generic graphic.
+7. **Post 6 slide 1 is English only as seen.**
+8. **Calls to action are all the same** ("link in bio") and the captions are long.
+9. **Reel hooks, pacing, sound and captions cannot be assessed** because no film sheet exists. This is a gap in the study, not a verdict on the reels.
+
+## The bar we must beat
+
+- **Reach and engagement:** the account's six latest sit at 18 to 96 likes on 74.6K followers, a median of ~43.5 (~0.06%). A rival must plan to clear ~96 likes (the account's high mark) on a normal post, and not rely on one news item.
+- **Credibility the account already has:** a verified badge, a named patient, a named doctor, specific verifiable facts (24/7, 365 days, "since July 2026", a government designation) and an English plus Arabic version of every caption. A rival must match this specificity and not fall below it.
+- **What a better piece looks like against this feed:**
+  - one repeatable visual system across posts, with the logo placed consistently;
+  - a face and a concrete promise on the first frame in both languages;
+  - Arabic typography that is cleaner than the stretched lettering here;
+  - a distinct launch post per angle, not two covers for the same news;
+  - and reel hooks proven in the first second, which this study could not measure.
+- **Still to study:** reels' video content, view counts, comment sentiment, post dates and cadence.

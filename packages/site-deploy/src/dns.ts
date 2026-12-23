@@ -3,6 +3,7 @@
 // and after, any break a stop with the zone put back. Ownership,
 // contacts, transfer and the authorisation code are not here at all.
 import { type Answer, ok, refuse } from "./answer";
+import { HostError } from "./adapter";
 import { checkRelease, hashOf, type ReleaseRecord } from "./release";
 
 export type DnsRecord = {
@@ -83,26 +84,74 @@ export function planChanges(
 
 export type Applied = { applied: number; restored: boolean };
 
-async function run(p: DnsProvider, zone: string, cs: Change[]) {
+/** One thing we did to the zone, enough to take it back. */
+type Done = { op: "create"; id: string }
+  | { op: "update"; id: string; old: DnsRecord; sent: DnsRecord }
+  | { op: "delete"; old: DnsRecord };
+
+async function run(p: DnsProvider, s: Snapshot, cs: Change[],
+  done: Done[]) {
+  const old = (id: string) => s.records.find((r) => r.id === id)!;
   for (const c of cs) {
-    if (c.op === "create") await p.create(zone, c.record);
-    else if (c.op === "update") await p.update(zone, c.id, c.record);
-    else await p.remove(zone, c.id);
+    if (c.op === "create") {
+      const made = await p.create(s.zone, c.record);
+      if (made.id) done.push({ op: "create", id: made.id });
+    } else if (c.op === "update") {
+      // noted first: a lost reply may still have changed it
+      done.push({ op: "update", id: c.id, old: old(c.id),
+        sent: c.record });
+      await p.update(s.zone, c.id, c.record);
+    } else {
+      done.push({ op: "delete", old: old(c.id) });
+      await p.remove(s.zone, c.id);
+    }
   }
 }
 
-/** Puts a zone back to a snapshot: removes extra records, recreates
- * missing ones, restores changed ones. */
-export async function restoreZone(p: DnsProvider, s: Snapshot) {
-  const now = await p.list(s.zone);
-  const want = new Map(s.records.map((r) => [key(r), r]));
-  for (const r of now) {
-    if (!want.has(key(r)) && r.id) await p.remove(s.zone, r.id);
+/** Everything a record says, so a changed time to live, priority or
+ * proxy setting is put back too. */
+const whole = (r: DnsRecord) =>
+  JSON.stringify([key(r), r.ttl, r.priority ?? null, r.proxied ?? null]);
+
+/** Takes back our own changes, last first. A record we did not make is
+ * never removed. */
+async function undo(p: DnsProvider, zone: string, done: Done[]) {
+  for (const d of [...done].reverse()) {
+    const now = await p.list(zone);
+    if (d.op === "create") {
+      if (now.some((r) => r.id === d.id)) await p.remove(zone, d.id);
+    } else if (d.op === "update") {
+      // where a host names a record by what it says, the id has moved
+      const at = now.find((r) => r.id === d.id)
+        ?? now.find((r) => key(r) === key(d.sent));
+      if (at?.id && whole(at) !== whole(d.old)) {
+        await p.update(zone, at.id, d.old);
+      }
+    } else if (!now.some((r) => whole(r) === whole(d.old))) {
+      await p.create(zone, d.old);
+    }
   }
-  const have = new Set(now.map(key));
-  for (const r of s.records) {
-    if (!have.has(key(r))) await p.create(s.zone, r);
-  }
+}
+
+/** True when everything in the copy is in the zone again. */
+async function wholeAgain(p: DnsProvider, s: Snapshot) {
+  const have = new Set((await p.list(s.zone)).map(whole));
+  return s.records.every((r) => have.has(whole(r)));
+}
+
+/** A change that stopped part way: our changes are taken back. */
+async function stopped(p: DnsProvider, s: Snapshot, done: Done[],
+  e: unknown) {
+  const why = e instanceof HostError ? e.message : "fault";
+  let back = false;
+  try {
+    await undo(p, s.zone, done);
+    back = await wholeAgain(p, s);
+  } catch { /* said below */ }
+  return back ? refuse("change-failed", `the change stopped (${why}); `
+    + "our changes are taken back", "triage")
+    : refuse("zone-not-restored", `the change stopped (${why}) and the `
+      + "zone could not be put back: check it against the copy", "triage");
 }
 
 /** Mail records present before and not after, or changed. */
@@ -130,6 +179,10 @@ export async function applyPlan(
     return refuse("zone-changed-since-copy", "the zone changed after the "
       + "copy was taken; copy it again and show the plan again", "retry");
   }
+  if (i.snap.zone !== i.plan.zone || i.snap.hash !== i.plan.base) {
+    return refuse("copy-not-the-plans", "the copy is not the one the plan "
+      + "was made from; make the plan again", "retry");
+  }
   const parts: [Change[], ReleaseRecord | undefined][] =
     [[i.plan.web, i.webRelease], [i.plan.mail, i.mailRelease]];
   for (const [cs, rel] of parts) {
@@ -138,8 +191,12 @@ export async function applyPlan(
     const r = checkRelease(rel, "change-dns-and-mail-records", h);
     if (!r.ok) return r;
   }
-  await run(p, i.plan.zone, [...i.plan.web, ...i.plan.mail]);
-  const after = await p.list(i.plan.zone);
+  let after: DnsRecord[];
+  const done: Done[] = [];
+  try {
+    await run(p, i.snap, [...i.plan.web, ...i.plan.mail], done);
+    after = await p.list(i.plan.zone);
+  } catch (e) { return stopped(p, i.snap, done, e); }
   const planned = new Set(i.plan.mail.flatMap((c) => {
     const old = c.op === "create" ? undefined
       : i.snap.records.find((r) => r.id === c.id);
@@ -148,9 +205,14 @@ export async function applyPlan(
   const d = mailDiff(i.snap.records, after);
   d.lost = d.lost.filter((k) => !planned.has(k));
   if (d.lost.length) {
-    await restoreZone(p, i.snap);
+    await undo(p, i.plan.zone, done);
+    // a lost mail record is written again; nothing else is touched
+    const have = new Set((await p.list(i.plan.zone)).map(key));
+    for (const r of i.snap.records.filter(isMail)) {
+      if (!have.has(key(r))) await p.create(i.plan.zone, r);
+    }
     return refuse("mail-records-broke", "a mail record was lost; the zone "
-      + `is put back (${d.lost.length} mail record). Stopped.`, "operator");
+      + `is put back (${d.lost.length} mail record). Stopped.`, "triage");
   }
   return ok({ applied: i.plan.web.length + i.plan.mail.length,
     restored: false });

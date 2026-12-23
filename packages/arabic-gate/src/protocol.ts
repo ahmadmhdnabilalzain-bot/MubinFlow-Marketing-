@@ -18,7 +18,9 @@ const RULES = "Modern Standard Arabic for readers in the United Arab "
   + "button, menu, tab or field name) is written in Latin letters exactly "
   + "as the screen shows it, inside « », and is not translated; a "
   + "placeholder such as {domain} stays as it is; a brand is written in "
-  + "Arabic letters or Latin as the client knows it. In scope: spelling, "
+  + "Arabic letters or Latin as the client knows it; software that does a "
+  + "task is never called وكلاء (agents), say الذكاء الاصطناعي does it or "
+  + "name the product. In scope: spelling, "
   + "hamza, ta marbuta, agreement, register (no spoken Gulf words), "
   + "punctuation (Arabic marks), numbers, and meaning against the "
   + "English. A FAULT is an error a reader would notice or be misled by, "
@@ -55,7 +57,8 @@ export function rewriteTask(lines: readonly MarketingArabicLine[],
   return `You are the writer of this fixed Arabic text. ${RULES}\n\n`
     + `The text:\n${show(lines)}\n\nFaults to put right:\n${f}\n\n`
     + "Answer with one LINE record for every line you change, in the form "
-    + "LINE <line id>: <the corrected Arabic>. Change nothing else.";
+    + "LINE <line id>: <the corrected Arabic>. Change nothing else. "
+    + "Return the LINE records only: no explanation, no preamble, no notes.";
 }
 
 type Rec = { key: string; id: string; body: string };

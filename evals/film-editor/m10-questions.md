@@ -152,3 +152,25 @@ Re-record. Denoise does not remove room.
 ### M30 What goes in the premix hand-over?
 Unprocessed tracks, the premix, and a list of filters and settings.
 `film-editor/library/m10/dialogue-premix.md`
+
+### M31 (expert) Nearest neighbour scored the highest PSNR in the scaler
+  run. Why do you still not use it for photographs?
+The source was a flat hard-edged test pattern with no fine texture; PSNR
+there is a regression check, not taste. Use lanczos and look.
+`film-editor/library/m10/upscale-and-interpolate.md` [S10900]
+
+### M32 (expert) A shot with lettering arrives at 25 fps for a 50 fps
+  delivery. Do you interpolate?
+No: interpolating frames on lettering, a logo or a fast whip smears the
+letters. Motion compensation scoring higher on PSNR does not change it.
+`film-editor/library/m10/upscale-and-interpolate.md`
+
+### M33 (expert) The flash script passes a cut with a large red strobe.
+  Is the cut cleared?
+No. The script measures luminance only; red flashes and the area test
+are checked by eye and measured region by region if needed.
+`film-editor/library/m10/photosensitivity-check.md`
+
+### M34 (expert) Why upscale once, at the end of the chain?
+Two scalings blur twice; scale once from the best source.
+`film-editor/library/m10/upscale-and-interpolate.md`

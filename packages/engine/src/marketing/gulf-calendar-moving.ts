@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IsoDate } from "@payroll/contract";
+import { IsoDate, MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import { GULF_COUNTRIES, GULF_MOVING, GULF_MOVING_HOLIDAYS,
@@ -24,7 +24,7 @@ export const GulfAnnouncement = z.strictObject({
   hijriYear: z.number().int(),
   date: IsoDate,
   holidayDates: z.array(IsoDate).min(1).optional(),
-  source: z.string().min(1).max(200),
+  source: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   announcedOn: IsoDate,
 });
 export type GulfAnnouncement = z.infer<typeof GulfAnnouncement>;
@@ -63,11 +63,37 @@ const Input = z.strictObject({
 export type GulfMovingInput = z.input<typeof Input>;
 
 type Ann = readonly GulfAnnouncement[];
+
+/** Announcements taken from official publications and recorded here by
+ * a person, never by a plan being checked. None is recorded yet. */
+export const GULF_ANNOUNCEMENTS: Ann = [];
+
+/** A moon sighting moves a day this far from the table at most. */
+const NEAR_DAYS = 2;
+
 const tableDate = (y: number, d: GulfMovingDef): string | null =>
   d.day === 0 ? shift(gulfHijriToIso({ year: y, month: d.month + 1,
     day: 1 }), -1) : gulfHijriToIso({ year: y, month: d.month, day: d.day });
 const shift = (iso: string | null, n: number): string | null =>
   iso === null ? null : gulfAddDays(iso, n);
+
+/** Why an announcement is not believed, or null when it may be. */
+export function gulfAnnouncementFault(a: GulfAnnouncement): string | null {
+  const def = GULF_MOVING.find((d) => d.id === a.event)!;
+  const table = tableDate(a.hijriYear, def);
+  const from = (d: string, at: string) =>
+    gulfDayNumber(d)! - gulfDayNumber(at)!;
+  if (table === null || Math.abs(from(a.date, table)) > NEAR_DAYS) {
+    return "its date is more than two days from the calendar's";
+  }
+  const days = a.holidayDates ?? [];
+  if (days.some((d) => from(d, a.date) < -NEAR_DAYS
+    || from(d, a.date) >= def.days + NEAR_DAYS)) {
+    return "its holiday dates do not sit beside its date";
+  }
+  return [a.date, ...days].some((d) => a.announcedOn > d)
+    ? "it is dated after the days it announces" : null;
+}
 
 function announced(c: GulfCountry, id: GulfMovingId, y: number, a: Ann) {
   return a.find((x) => x.country === c && x.event === id
@@ -127,7 +153,9 @@ export function gulfMovingDates(input: GulfMovingInput): GulfMovingAnswer {
       "The country and the span of dates are not valid.");
   }
   const { country, from, to } = r.data;
-  const a = r.data.announcements ?? [];
+  // the record comes first: `announced` takes the first it finds
+  const a = [...GULF_ANNOUNCEMENTS, ...r.data.announcements ?? []]
+    .filter((x) => gulfAnnouncementFault(x) === null);
   const lo = gulfIsoToHijri(from)?.year;
   const hi = gulfIsoToHijri(to)?.year;
   if (lo === undefined || hi === undefined) {

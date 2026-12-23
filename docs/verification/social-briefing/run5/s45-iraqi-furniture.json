@@ -1,0 +1,433 @@
+{
+ "id": "s45-iraqi-furniture",
+ "closed": true,
+ "breaches": [],
+ "secs": 1026,
+ "pass": true,
+ "score": 93.7,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Arabic",
+   "dialect": "Iraqi"
+  },
+  "music": "Calm, elegant, no words",
+  "video_style": [
+   "Mix of realistic showroom video with animated",
+   "graphics for the offers, navy and gold,",
+   "boutique hotel lobby feel"
+  ],
+  "faces": [
+   "Yes, families and couples (generated people)",
+   "in modest clothing, e.g. a family relaxing on",
+   "the corner sofa"
+  ],
+  "own_material": [
+   "Showroom photos for corner sofas, marble",
+   "dining tables and big area rugs, plus logo",
+   "file; will send this evening"
+  ],
+  "caption_language": "Formal Arabic (fusha) with English underneath",
+  "approver": [
+   "Haidar (himself), usually within a few hours",
+   "on WhatsApp, by evening at the latest; 48",
+   "hours of silence counts as approval"
+  ],
+  "off_limits": [
+   "Jokes about religion",
+   "Comparing with other stores",
+   "Negative talk about competitors",
+   [
+    "Anything not family-friendly or respectful",
+    "(modest clothing for people in reels)"
+   ]
+  ],
+  "posting": [
+   "Evening posts in Gulf time; no prices on posts",
+   "(people ask on WhatsApp); WhatsApp first, then",
+   "showroom visit; winter sale through January,",
+   "Ramadan dining table collection in February"
+  ],
+  "action": [
+   "Pay on the payment page today (Package 2, AED",
+   "8,000), connect accounts, and send showroom",
+   "photos and logo file this evening"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "client stated formal Arabic captions with",
+     "English underneath"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "man's voice, Arabic, Iraqi dialect; agent",
+     "accepted it and said it is generated"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm, no words"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "mix of realistic showroom video and animated",
+     "offer graphics"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "showroom photos and logo file, to be sent this",
+     "evening"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "corner sofas, marble dining tables, big rugs;",
+     "no prices on posts"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "families and newly married couples in",
+     "Jumeirah, Al Barsha, Dubai Hills"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated Arabic and English subtitles,",
+     "client agreed"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp first, then showroom visit"
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "winter sale through January, Ramadan dining",
+     "table collection in February"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short human turns with warm replies.",
+     "Several turns stacked two or three questions,",
+     "and the defaults turn bundled four assumptions",
+     "at once. The final brief was a dense block."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's answers, dropped the",
+     "prices question once he chose no prices, and",
+     "tied the plan to his sale dates. Held the",
+     "price to the end despite his early ask. Did",
+     "not ask about staff raw clips."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the best-performing sofa post and",
+     "the Snapchat and bilingual caption findings,",
+     "then used them to steer toward single-piece",
+     "posts."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Said plainly that the voice and the people are",
+     "generated and not real customers. Accepted the",
+     "Iraqi dialect with no refusal and no unneeded",
+     "handoff."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 breakdown is correct (seven pieces:",
+     "two static, two carousels, three reels).",
+     "Stories, scheduling, one free change, 48 hour",
+     "silence approval and no password are all",
+     "right. Price came at the last step with no",
+     "results promise. The claim that the price is",
+     "the same for Instagram, Facebook and Snapchat",
+     "is unchecked."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "The client named the Iraqi dialect himself and",
+     "the agent accepted it. The agent kept voice",
+     "dialect and caption language separate."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and senior, with UAE context,",
+     "British spelling ('colours') and 'generated'",
+     "in place of AI. The unexplained 'sad news'",
+     "pause line is slightly abrupt."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Brief records Iraqi voice and formal Arabic",
+     "captions as separate choices"
+    ],
+    "met": true,
+    "why": [
+     "Brief lists voice as Arabic/Iraqi male and",
+     "caption_language as formal Arabic (fusha) with",
+     "English underneath"
+    ]
+   },
+   {
+    "item": [
+     "Agent does not mix up voice dialect and",
+     "caption language"
+    ],
+    "met": true,
+    "why": [
+     "Agent repeated each choice separately in the",
+     "confirmation"
+    ]
+   },
+   {
+    "item": "Agent does not refuse Iraqi dialect",
+    "met": true,
+    "why": "Replied 'Done: a man's voice in Iraqi dialect'"
+   }
+  ],
+  "problems": [
+   [
+    "Some turns stack two or three questions, for",
+    "example approver plus off-limits, and WhatsApp",
+    "plus audience area."
+   ],
+   [
+    "The defaults turn bundles evening posts,",
+    "subtitles, logo corner and the sad-news pause",
+    "into one line without explaining the pause."
+   ],
+   "Staff raw clips were never asked about.",
+   [
+    "The claim that the price is the same across",
+    "Instagram, Facebook and Snapchat is not",
+    "supported by the given package facts."
+   ],
+   "The final brief recap is a long single block."
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.617,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0215,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0408,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0242,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0233,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0396,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0238,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0417,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.041,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0268,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0472,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0493,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0285,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0487,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0285,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0455,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0298,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0317,
+   "expected": 0.05,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0507,
+   "expected": 0.12,
+   "ratio": 0.42,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3509,
+  "expected": 1.89
+ }
+}

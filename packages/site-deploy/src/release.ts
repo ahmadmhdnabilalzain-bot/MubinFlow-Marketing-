@@ -20,6 +20,8 @@ export function hashOf(v: unknown): string {
   return createHash("sha256").update(JSON.stringify(norm(v))).digest("hex");
 }
 
+export { fingerprintOf, inboxPrint } from "./fingerprint.mjs";
+
 export function checkRelease(
   r: ReleaseRecord | undefined, classId: ClassId, planHash: string,
 ): Answer {

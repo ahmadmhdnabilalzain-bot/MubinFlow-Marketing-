@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // LEDGER 4mx, unit U05: the owner rules 4bu to 4cy that were text only.
 // Each rule is a pure check on real files, run on the real repository
 // and, in the same test, on a planted fault that it must refuse.
@@ -54,6 +55,28 @@ test('4bw: a worker branch, MF_ROLE or a detached head may edit', () => {
   assert.equal(lead(f, { role: 'worker' }), null);
   assert.equal(lead(f, { branch: 'HEAD' }), null);
   assert.notEqual(lead(f, { branch: 'main' }), null);
+});
+test('4bw: gu-, fix- and w- branches are workers, others lead', () => {
+  const f = '/r/tools/a.mjs';
+  for (const b of ['claude/gu-ads-form', 'claude/fix-reach',
+    'claude/gs-web-b']) {
+    assert.equal(lead(f, { branch: b }), null, b);
+  }
+  for (const b of ['claude/magical-wright-yhgtbn', 'claude/fixer']) {
+    assert.notEqual(lead(f, { branch: b }), null, b);
+  }
+});
+test('4bw: cap- and rows- branches are workers; the lead is refused', () => {
+  const f = '/r/tools/lib/x.mjs';
+  for (const b of ['claude/cap-map-a', 'claude/rows-reach-b']) {
+    assert.equal(lead(f, { branch: b }), null, b);
+  }
+  const b = 'claude/magical-wright-yhgtbn';
+  assert.match(lead(f, { branch: b }), /4bw/);
+  assert.notEqual(lead(f, { branch: 'claude/capital' }), null);
+});
+test('4bw: gap- branches are workers and may edit code', () => {
+  assert.equal(lead('/r/tools/a.mjs', { branch: 'claude/gap-x' }), null);
 });
 test('4bw: settings.json wires the hook to the guard', () => {
   const s = JSON.parse(read('.claude/settings.json'));
@@ -310,9 +333,12 @@ export function fieldProblems(ledgerFields, map, exists) {
   return e;
 }
 const ledgerFields = () => {
-  const t = flat(read('LEDGER.md'));
+  // The lead's text of 4cv sits in docs/ledger/readings (LEDGER 4uh).
+  const dir = 'docs/ledger/readings';
+  const t = flat(fs.readdirSync(path.join(ROOT, dir))
+    .map((f) => read(`${dir}/${f}`)).join('\n'));
   const m = /### 4cv\..*?Fields: (.*?)\. Needs more/.exec(t);
-  assert.ok(m, 'the 4cv field list was not found in LEDGER.md');
+  assert.ok(m, 'the 4cv field list was not found in the ledger readings');
   return m[1].split(', ');
 };
 test('4cv: every ledger field is tracked, covered or listed uncovered',
@@ -360,4 +386,16 @@ test('4cy: the gateway refuses the call that passes a USD 50 cap', async () => {
   await assert.rejects(one, UsageRefusal);
   assert.equal(sent, 5);
   fs.rmSync(root, { recursive: true, force: true });
+});
+
+// ---- 4cg: the walk of any client but the owner's site is refused ----
+test('4cg: the service walk is gated on the owner-site flag', () => {
+  const g = JSON.parse(read('org/gate.json'));
+  assert.equal(g.ownerSiteFirst, 'building');
+  assert.ok(g.ownerSiteClient, 'the owner-site client is named');
+  const host = read('packages/host-prod/src/service-host.ts');
+  const at = host.indexOf('walk: async');
+  const call = host.indexOf('ownerSiteGate(r.client', at);
+  const open = host.indexOf('opened(h, r.client)', at);
+  assert.ok(call > at && call < open, 'the gate runs before the walk');
 });

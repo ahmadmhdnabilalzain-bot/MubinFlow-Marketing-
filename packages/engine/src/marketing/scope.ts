@@ -8,10 +8,12 @@ import {
   MarketingBudgets,
   MarketingClientId,
   MarketingContentChoice,
+  MarketingContentKind,
   MarketingPeriod,
   MarketingPlatformId,
   MarketingScope,
   MarketingServiceId,
+  marketingKindsWithoutCatalogue,
 } from "@payroll/contract";
 import { marketingPaidReason, marketingParse, marketingRefuse }
   from "./common";
@@ -45,6 +47,13 @@ const Input = z.object({
   /** The client bought a website. Nothing stores a purchase yet, so the
    * host sets it; unset, the website service is out. */
   website: z.boolean().default(false),
+  /** The services the client's paid orders include (the services of each
+   * bought route in org/services.json). A service with no budget, platform
+   * or part to read it from is in scope only when it is here (4ri: every
+   * service is on offer, so being on offer is not being bought). */
+  purchased: z.array(MarketingServiceId).default([]),
+  /** The client's own product catalogue is linked (4c). Unset: not. */
+  catalogueLinked: z.boolean().default(false),
 }).superRefine((f, ctx) => {
   const seen = new Set<string>();
   f.connections.forEach((c, i) => {
@@ -80,12 +89,21 @@ function linked(f: Facts): Set<string> {
     && ticked.has(c.platform)).map((c) => c.platform));
 }
 
+/** The ticked kinds a plan may use: a kind that needs a catalogue is
+ * left out until one is linked (4c). */
+function usableKinds(kinds: readonly MarketingContentKind[],
+  catalogue: boolean): MarketingContentKind[] {
+  const out = marketingKindsWithoutCatalogue(kinds, catalogue);
+  return kinds.filter((k) => !out.includes(k));
+}
+
 /** True when a linked publishing platform offers a kind of content the
  * client's choice allows: advertising and measurement accounts carry
  * none. */
 function carries(f: Facts): boolean {
   const on = linked(f);
-  const kinds = f.choice.mode === "boxes" ? f.choice.kinds : null;
+  const kinds = f.choice.mode === "boxes"
+    ? usableKinds(f.choice.kinds, f.catalogueLinked) : null;
   return f.capabilities.some((c) => c.offered && on.has(c.platform)
     && MARKETING_PLATFORM_KIND[c.platform] === "publishing"
     && c.contentKind !== undefined
@@ -120,14 +138,27 @@ function contentWhy(f: Facts): string | null {
   if (marketingFilsOf(f.budgets?.contentCreating ?? "0.00") <= 0) {
     return "The content creating budget is zero.";
   }
+  if (f.choice.mode === "boxes"
+    && usableKinds(f.choice.kinds, f.catalogueLinked).length === 0) {
+    return "The ticked kinds need a linked product catalogue.";
+  }
   return carries(f) ? null
     : "No linked platform carries the content the client chose.";
 }
+
+/** The one reason a service is out when the client did not buy it. */
+export const MARKETING_NOT_BOUGHT = "The client did not buy this service.";
+
+/** Services the client has only by buying them. */
+const ORDERED: readonly string[] = ["search-optimisation", "logo-identity"];
 
 function why(s: Service, f: Facts, held: ReadonlySet<string>): string | null {
   if (s.id === "always") return null;
   if (agencyOnly(s)) return "The agency's own work: no client has it.";
   if (!s.available) return "The product does not offer this service yet.";
+  if (ORDERED.includes(s.id) && !f.purchased.includes(s.id)) {
+    return MARKETING_NOT_BOUGHT;
+  }
   if (f.budgets === undefined) return MARKETING_NO_BUDGET;
   if (s.id === "website") {
     return f.website ? null : "The client did not buy a website.";

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "4ux",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/pick-host.mjs",
+      "tools/pick-host.test.mjs"
+    ],
+    "fix": "Loaded machine: new tasks go to sub sessions"
+  }
+]

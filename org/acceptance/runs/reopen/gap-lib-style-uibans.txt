@@ -1,0 +1,12 @@
+filed: 2026-12-21
+ui-bans over the style libraries of gap-lib-style
+$ node tools/check-ui-bans.mjs packages/{shader,ui,scroll}-library/src
+ui-bans: scanning 236 files
+ui-bans: scanned 236 of 236 files
+NEW packages/shader-library/src/runtime.ts [webgl-budget] 0 -> 1  64: WebGL without a reduced-motion fallback
+NEW packages/ui-library/src/specs/gallery.tsx [scroll-lock] 0 -> 1  1: a modal lets the page scroll behind it
+ui-bans: 236 files, 2 breaches, 2 new, 0 stale
+exit 1
+Left: runtime.ts takes reduced motion from site-shaders choose();
+gallery.tsx only names <dialog in a part list. The detector sees
+neither.

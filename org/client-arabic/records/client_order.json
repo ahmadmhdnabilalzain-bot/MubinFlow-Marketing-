@@ -1,0 +1,299 @@
+{
+ "version": 1,
+ "subject": "client:order",
+ "textHash": [
+  "2ed1f8ca009b8a2a70303ec95a6901c865ce17aa5b21b4ad2ea3",
+  "4c20aef8c448"
+ ],
+ "lines": [
+  {
+   "id": "client.order.step.intake",
+   "ar": "أخبرنا عن عملك في المحادثة القصيرة",
+   "en": "tell us about your business in the short chat"
+  },
+  {
+   "id": "client.order.step.logo-job",
+   "ar": "اعتمد شعارك",
+   "en": "approve your logo"
+  },
+  {
+   "id": "client.order.step.pick",
+   "ar": "اختر تصميم الموقع الذي يعجبك أكثر",
+   "en": "choose the website concept you like best"
+  },
+  {
+   "id": "client.order.step.website-motion-choice",
+   "ar": "اختر مقدار الحركة في الموقع",
+   "en": "choose how much movement the site has"
+  },
+  {
+   "id": "client.order.step.brief-confirm",
+   "ar": "اقرأ ملخص طلبك وأكّد صحته",
+   "en": "read your brief and confirm it"
+  },
+  {
+   "id": "client.order.step.payment",
+   "ar": "أكمل الدفع كاملًا ليبدأ العمل على التصميم",
+   "en": "pay in full, so the design work can start"
+  },
+  {
+   "id": "client.order.step.approve",
+   "ar": "يُرجى مراجعة الموقع واعتماده نهائيًا",
+   "en": "check the site and give your final approval"
+  },
+  {
+   "id": "client.order.step.hosting",
+   "ar": "أخبرنا أين يجب أن يوضع الموقع لنسلّمه إليك",
+   "en": [
+    "tell us where the site should go, so we can hand it ",
+    "over"
+   ]
+  },
+  {
+   "id": "client.order.step.launch",
+   "ar": "يُرجى تأكيد موعد إطلاق الموقع",
+   "en": "confirm the date you want the site to go live"
+  },
+  {
+   "id": "client.order.auto.floor-guidelines",
+   "ar": "أساس التصميم",
+   "en": "the design groundwork"
+  },
+  {
+   "id": "client.order.auto.council-record",
+   "ar": "اتجاه التصميم",
+   "en": "the design direction"
+  },
+  {
+   "id": "client.order.auto.website-concept",
+   "ar": "تصاميم موقعك",
+   "en": "your website concepts"
+  },
+  {
+   "id": "client.order.auto.concept-preview",
+   "ar": "معاينات التصاميم",
+   "en": "the concept previews"
+  },
+  {
+   "id": "client.order.auto.website-concept-pictures",
+   "ar": "صور التصاميم",
+   "en": "the concept pictures"
+  },
+  {
+   "id": "client.order.auto.website-visuals",
+   "ar": "عناصر موقعك المرئية",
+   "en": "your site visuals"
+  },
+  {
+   "id": "client.order.auto.website-design",
+   "ar": "تصميم موقعك",
+   "en": "your site design"
+  },
+  {
+   "id": "client.order.auto.website-motion",
+   "ar": "الحركة في موقعك",
+   "en": "the movement on your site"
+  },
+  {
+   "id": "client.order.auto.website-build",
+   "ar": "موقعك",
+   "en": "your website"
+  },
+  {
+   "id": "client.order.ask-default",
+   "ar": "نحتاج منك الخطوة التالية",
+   "en": "take the next step"
+  },
+  {
+   "id": "client.order.what-default",
+   "ar": "موقعك",
+   "en": "your website"
+  },
+  {
+   "id": "client.order.working",
+   "ar": "نعمل الآن على {what}. موعد التسليم المتوقع: {by}.",
+   "en": "We are now working on {what}. Expect it by {by}."
+  },
+  {
+   "id": "client.order.needs-you",
+   "ar": [
+    "دورك الآن: {step}. نكمل خلال يوم من ردك، ونتوقع ",
+    "الانتهاء بحلول {by}."
+   ],
+   "en": [
+    "Your turn: please {step}. We carry on within a day ",
+    "of your reply, and expect to finish by {by}."
+   ]
+  },
+  {
+   "id": "client.order.remind",
+   "ar": "تذكير لطيف: ننتظر منك: {step}.",
+   "en": [
+    "A friendly reminder: we are waiting for you to ",
+    "{step}."
+   ]
+  },
+  {
+   "id": "client.order.remind-second",
+   "ar": "تذكير لطيف (الثاني): ننتظر منك: {step}.",
+   "en": [
+    "A friendly reminder (our second): we are waiting ",
+    "for you to {step}."
+   ]
+  },
+  {
+   "id": "client.order.parked",
+   "ar": [
+    "أوقفنا طلب موقعك مؤقتًا لأننا لم نسمع منك. راسلنا ",
+    "متى كنت جاهزًا وسنكمل من حيث توقفنا."
+   ],
+   "en": [
+    "We have paused your website order because we have ",
+    "not heard from you. Reply whenever you are ready ",
+    "and we will pick up where we left off."
+   ]
+  },
+  {
+   "id": "client.order.finished",
+   "ar": "اكتمل موقعك. شكرًا لتعاونك معنا.",
+   "en": [
+    "Your website is complete. Thank you for working ",
+    "with us."
+   ]
+  },
+  {
+   "id": "client.order.pick-locked",
+   "ar": [
+    "اخترت تصميمك. يمكنك تغييره خلال خمس دقائق (حتى ",
+    "{time} بالتوقيت العالمي UTC)، ثم نبدأ البناء."
+   ],
+   "en": [
+    "You picked your concept. You can change it for five ",
+    "minutes (until {time} UTC); then we start building."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:27:36.788Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "554b54cfd63acb907423c0227afa69496e2ab79ec2fb5a87306a",
+    "74cf42d209c4"
+   ],
+   "engineFaults": [
+    {
+     "source": "bilingual",
+     "line": "client.order.pick-locked",
+     "excerpt": "UTC",
+     "message": "\"UTC\" is in the English source and not in the Arabic",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.order.pick-locked",
+       "excerpt": "خمس",
+       "message": [
+        "number_under_10_masculine: أتقصد \"خمسة\"؟\nالأعداد ",
+        "المفردة من ثلاثة إلى تسعة، تكون مؤنثة قبل الأسماء ",
+        "المذكرة.  قل ثلاثة رجال، ولا تقل ثلاث رجال.\n      "
+       ],
+       "fix": "خمسة",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "2ed1f8ca009b8a2a70303ec95a6901c865ce17aa5b21b4ad2ea3",
+    "4c20aef8c448"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.order.pick-locked",
+       "excerpt": "خمس",
+       "message": [
+        "number_under_10_masculine: أتقصد \"خمسة\"؟\nالأعداد ",
+        "المفردة من ثلاثة إلى تسعة، تكون مؤنثة قبل الأسماء ",
+        "المذكرة.  قل ثلاثة رجال، ولا تقل ثلاث رجال.\n      "
+       ],
+       "fix": "خمسة",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"خمس دقائق\" is correct. \"دقائق\" is the plural of ",
+        "the feminine \"دقيقة\", so the numeral from three to ",
+        "ten takes the masculine-form (no ta marbuta) \"خمس\". ",
+        "The suggested \"خمسة\" would be wrong."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:27:15.728Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«دقيقة» is a feminine noun, so the number before it ",
+        "takes the masculine form, and «خمس دقائق» is ",
+        "correct. «خمسة» would be the error. The checker's ",
+        "rule applies only to masculine counted nouns."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:27:36.787Z"
+    }
+   ]
+  }
+ ]
+}

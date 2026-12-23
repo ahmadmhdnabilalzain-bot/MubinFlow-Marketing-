@@ -86,6 +86,7 @@ Table two | ID | Signer | Outside party | Start | End | After |
 - Leave and summer: planned leave and dates away
 - Weekend rule: the weekdays removed every week
 - Days removed from the working calendar: list of dates (YYYY-MM-DD)
+- Opens: holiday dates the client has said it works (omit if none)
 
 ## Responsibility matrix
 - One line per deliverable: R, A, C and I, each an agent id in
@@ -103,7 +104,7 @@ Table | Agent | Week | Planned hours | Available hours | Percent |
   recipients as agent ids
 - Alert thresholds and work-in-progress limits in force
 - Escalation ladder: levels with agent ids from org.json
-- Change intake: `work-request` and `change-order` route
+- Change intake: `work-request` and `request-routing` route
 
 ## Open items
 | Item | Owner | Due |

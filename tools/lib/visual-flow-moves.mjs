@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { logoJobProblems } from './brand-source.mjs';
 import { motionChoiceProblems } from './order-wiring.mjs';
 import { pickProblems } from './step-loop.mjs';
+import { pickedIdOf } from './concept-set.mjs';
 import { keepShown } from './option-keep.mjs';
 
 const MOTIONS = ['static', '3d', 'animated'];
@@ -36,7 +37,10 @@ export function logo(file, recFile) {
 export function pick(file, pickFile) {
   const order = read(file);
   const p = read(pickFile);
-  const bad = pickProblems(p, order.job, order.pictures, order.shortlist);
+  const card = pickedIdOf(order);
+  const bad = card ? [`pick: ${card} is picked on its card; it is not `
+    + 'asked again'] : pickProblems(p, order.job, order.pictures,
+    order.shortlist);
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
@@ -62,14 +66,4 @@ export function motion(file, choiceFile) {
   MOTIONS, c.motion, nowOf(c));
   write(file, kept);
   console.log(`RECORDED the motion choice ${c.motion} by ${c.by.role}`);
-}
-
-/** Records a payment: of the job's own order, or with --order of the
- * order named (which does not pay this job's build). */
-export function pay(file, opts) {
-  const o = read(file);
-  const id = opts.order ?? o.orderId;
-  write(file, { ...o, payments: [...(o.payments ?? []),
-    { order: id, paid: true }] });
-  console.log(`PAID order ${id}`);
 }

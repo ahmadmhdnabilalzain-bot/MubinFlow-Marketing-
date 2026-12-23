@@ -7,6 +7,7 @@
 // shape and the gates that need no judgement (LEDGER 4le, 4lc).
 import { z } from "zod";
 import { marketingData } from "./marketing-product-ids";
+import { boundedData } from "./marketing-product-ids";
 
 /** The ten points of the floor (LEDGER 4mi). */
 export const MARKETING_FLOOR_POINTS = [
@@ -46,7 +47,7 @@ export const MarketingFloorGuideline = z.strictObject({
   point: MarketingFloorPoint,
   sentence: marketingData(260, 25).refine((s) => !/[\r\n]/.test(s),
     "a guideline is one line"),
-  sites: z.array(SiteId).min(1).max(MARKETING_FLOOR_SITES_MAX),
+  sites: z.array(SiteId).min(1),
   check: MarketingFloorCheck,
 });
 export type MarketingFloorGuideline = z.infer<typeof MarketingFloorGuideline>;
@@ -59,11 +60,11 @@ export type MarketingFloorStudySite = z.infer<typeof MarketingFloorStudySite>;
 /** What the writer returns: the general set and each sector's extras. */
 export const MarketingFloorDraft = z.strictObject({
   general: z.array(MarketingFloorGuideline).min(1)
-    .max(MARKETING_FLOOR_GENERAL_MAX),
+    ,
   sectors: z.array(z.strictObject({ sector: Slug,
     guidelines: z.array(MarketingFloorGuideline).min(1)
-      .max(MARKETING_FLOOR_SECTOR_MAX) }))
-    .min(1).max(40),
+       }))
+    .min(1),
 });
 export type MarketingFloorDraft = z.infer<typeof MarketingFloorDraft>;
 
@@ -124,12 +125,12 @@ export const MarketingFloorGuidelines = z.strictObject({
   version: z.literal(1),
   studyHash: z.string().regex(/^[a-f0-9]{64}$/),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  writer: z.strictObject({ vendor: marketingData(40),
+  writer: z.strictObject({ vendor: boundedData(40, "id"),
     model: marketingData(80) }),
-  checker: z.strictObject({ vendor: marketingData(40),
+  checker: z.strictObject({ vendor: boundedData(40, "id"),
     model: marketingData(80) }),
   rounds: z.number().int().min(0).max(MARKETING_FLOOR_ROUNDS_BACK_MAX),
-  sites: z.array(MarketingFloorStudySite).min(2).max(400),
+  sites: z.array(MarketingFloorStudySite).min(2),
   general: MarketingFloorDraft.shape.general,
   sectors: MarketingFloorDraft.shape.sectors,
 }).superRefine((g, ctx) => {

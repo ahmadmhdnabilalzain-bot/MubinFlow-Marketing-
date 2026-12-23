@@ -12,7 +12,7 @@ client media budgets; see [media money](media-money-and-transparency.md).
 2. Weight by stage: enquiry 5%, qualified 15%, proposal sent 35%,
    verbal yes 70%, signed 100%. Replace the weights with your own
    after 20 closed proposals. [judgment]
-3. Forecast three months: committed (signed retainers), likely (weighted
+3. Forecast three months: committed (signed packages), likely (weighted
    pipeline), possible (the rest at half weight).
 4. Done when the forecast is split by month and compared with fixed
    costs plus target profit.
@@ -64,7 +64,7 @@ steps add weeks (see [UAE angle](../uae.md)).
 - Forecast cash weekly for 6 weeks, and review receivables against
   payables weekly; chase anything past 60 days and treat 45 as the
   trigger for a first call [S5]. [judgment]
-- Invoice on the first working day; retainers in advance; projects at
+- Invoice on the first working day; packages in advance; projects at
   50% start, balance on delivery; milestones for larger work.
 - Reserve: three months of fixed costs in cash. Below two, stop
   discretionary hiring. [judgment]
@@ -147,7 +147,7 @@ agency. See [media money](media-money-and-transparency.md).
 
 ## Worked mini-example
 
-Fictional: three retainers (AED 9,000, 12,000, 15,000) are signed;
+Fictional: three packages (AED 9,000, 12,000, 15,000) are signed;
 pipeline has a AED 20,000 proposal at 35% and a AED 30,000 verbal yes at
 70%. Next month: committed 36,000; likely 7,000 plus 21,000. Total
 64,000 against fixed cost 45,000 and target profit 8,000: covered at

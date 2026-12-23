@@ -25,6 +25,8 @@ export type TargetCard = {
   pathLow: number | null; pathHigh: number | null;
   baseline: number | null; steps: { d30: [number, number];
     d60: [number, number]; d90: [number, number] } | null;
+  /** The day we began to measure toward this target. */
+  since?: string;
   /** The engine's reason, in its own words (English). */
   reason: string; series: TargetDay[];
 };
@@ -67,8 +69,28 @@ export type ReadingRow = {
   failure?: { code: string; reason: string; attempts: number };
 };
 
+/** One figure of one platform, this period beside the previous one of
+ * the same length (4wk). `tone` is never neutral for a fall. Values are
+ * rates per 30 days; null where too few days were read to compare. */
+export type CompareCard = {
+  platform: string; figure: string; length: number;
+  direction: "rose" | "fell" | "level" | "not-compared";
+  tone: "accent" | "warn" | "neutral";
+  now: number | null; previous: number | null; change: number | null;
+  changePct: number | null; daysNow: number; daysPrevious: number;
+  minDays: number;
+};
+
+/** A corrective step added to the plan because a figure was behind the
+ * previous period at the same day (4wk), in the client's words. */
+export type PacingCard = {
+  platform: string; figure: string; raisedOn: string; periodEnd: string;
+  behindPct: number; words: string; held: string[];
+};
+
 export type FiguresView = {
   today: string; span: Span; targets: TargetCard[];
+  comparisons: CompareCard[]; pacing: PacingCard[];
   unread: UnreadDay[]; posts: PostCard[];
   note?: { week: string; findings: NoteFinding[] } | undefined;
   alarms: AlarmCard[]; readings?: ReadingRow[];

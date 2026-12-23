@@ -1,0 +1,101 @@
+{
+  "title": "Customer thank-you, 3 s",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 90
+  },
+  "safe": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+  },
+  "fonts": [
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 400,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Regular.woff2"
+    },
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 700,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Bold.woff2"
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 400,
+      "scale": 1.17,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Regular.woff2"
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 700,
+      "scale": 1.17,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Bold.woff2"
+    }
+  ],
+  "sources": [],
+  "tracks": [
+    {
+      "id": "type",
+      "clips": [
+        {
+          "id": "thanks",
+          "component": "headline",
+          "from": 0,
+          "to": 89,
+          "preroll": 8,
+          "props": {
+            "text": {
+              "text": "{{thanks}}",
+              "lang": "{{lang}}"
+            },
+            "size": 80,
+            "build": "word",
+            "y": 0.12,
+            "exitFrames": 8
+          }
+        },
+        {
+          "id": "name",
+          "component": "headline",
+          "from": 15,
+          "to": 89,
+          "props": {
+            "text": {
+              "text": "{{name}}",
+              "lang": "{{lang}}"
+            },
+            "size": 120,
+            "build": "word",
+            "y": 0.5,
+            "exitFrames": 8
+          }
+        },
+        {
+          "id": "city",
+          "component": "headline",
+          "from": 30,
+          "to": 89,
+          "props": {
+            "text": {
+              "text": "{{city}}",
+              "lang": "{{lang}}"
+            },
+            "size": 70,
+            "build": "word",
+            "y": 0.88,
+            "exitFrames": 8
+          }
+        }
+      ]
+    }
+  ],
+  "cues": []
+}

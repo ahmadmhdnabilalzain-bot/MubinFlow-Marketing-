@@ -19,6 +19,10 @@ export type Session = {
   /** When (ms since 1970) each token stops working, if known. */
   accessAt?: number; refreshAt?: number;
   name?: string;
+  /** Advertising link only: the advertiser accounts it reaches. */
+  advertisers?: string[];
+  /** Advertising link only: it reads, and makes no campaign. */
+  readOnly?: boolean;
 };
 
 /** Scopes the connector uses that the client has not granted. A bare

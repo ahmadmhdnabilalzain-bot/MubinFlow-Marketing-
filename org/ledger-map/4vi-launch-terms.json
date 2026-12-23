@@ -1,0 +1,1325 @@
+[
+ {
+  "id": "4vi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/launch-services.test.mjs",
+   "tools/arabic-check.test.mjs"
+  ],
+  "fix": "None needed",
+  "why": "owner: launch all but ugc-photo-video; Arabic by a tool"
+ },
+ {
+  "id": "4vj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/licence-file.test.mjs: 4vj: no trade licence document is tracked",
+   "tools/licence-file.test.mjs: planted 4vj: a licence scan or PDF is",
+   "apps/web/tests/invoice-issuer.test.ts: the invoice issuer"
+  ]
+ },
+ {
+  "id": "4vk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/invoice-issuer.test.ts"
+  ],
+  "why": "issuer from the published footer; no VAT number"
+ },
+ {
+  "id": "4vl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/debt-w1.test.mjs",
+   "test: 4vl: no shipped file holds the invoice contact address;",
+   "test: 4vl: the licence folder is git-ignored; the issuer is",
+   "test: whole",
+   "apps/web/tests/invoice-issuer.test.ts"
+  ],
+  "why": "licence kept private; contact set on the host"
+ },
+ {
+  "id": "4vm",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "owner settled licence scope and VAT; nothing to build"
+ },
+ {
+  "id": "4vn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-scope.test.mjs: the real doors",
+   "tools/door-split.test.mjs: ceilings once switched"
+  ],
+  "why": "doors carry own-service cards only; audit is lead conduct"
+ },
+ {
+  "id": "4vo",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/pool-report.test.mjs",
+   "test: 4vo: every service has a section answering every question;",
+   "test: planted: a page with a service or a question cut is",
+   "test: refused",
+   "docs/verification/pool-report.md"
+  ],
+  "why": "pool report built by W-DOOR-SPLIT item 8"
+ },
+ {
+  "id": "4vp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/pre-make.test.mjs"
+  ],
+  "why": "the real pre-make file holds making open; workers never judge"
+ },
+ {
+  "id": "4vq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/arabic-gate/tests/tools-record.test.ts"
+  ],
+  "why": "a tools-tier record passes only with all three tools run"
+ },
+ {
+  "id": "4vr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/arabic-gate-scope.test.mjs: the gate's scope only",
+   "tools/arabic-gate-uncapped.test.mjs: no money cap stops a Claude call"
+  ],
+  "why": "scope lifted; the USD 15 cap is superseded by 4ui, 4ys"
+ },
+ {
+  "id": "4vs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "invoice made by the business-kit designer, W-INVOICE-DESIGN"
+ },
+ {
+  "id": "4vt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/invoice-hold.test.mjs: 4vt: the real repository honours the",
+   "tools/invoice-hold.test.mjs: planted 4vt: an invoice order under a HELD",
+   "tools/invoice-hold.test.mjs: planted 4vt: an acceptance record under a"
+  ]
+ },
+ {
+  "id": "4vu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "director-led concepts, unit W-DIRECTOR-LED"
+ },
+ {
+  "id": "4vv",
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner 4xd and 4xj: the own site is made now, not after the audit"
+ },
+ {
+  "id": "4vw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "gaps, then Fable on the pool, then a Fable code audit"
+ },
+ {
+  "id": "4vx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "judging lifts once builds are merged and checks green"
+ },
+ {
+  "id": "4vy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: planted: closed without proof, or with a",
+   "tools/rival-gaps.test.mjs: planted: both or neither of aspect and",
+   "tools/rival-gaps.test.mjs: the gate refuses a service with an open row"
+  ]
+ },
+ {
+  "id": "4vz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "4K export off for clients; the code switch is briefed"
+ },
+ {
+  "id": "4wa",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/arabic-bypass.test.mjs"
+  ],
+  "why": "the gate stays; no unchecked Arabic is shown, English is"
+ },
+ {
+  "id": "4wb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: 4wb"
+  ],
+  "why": "self-serve rows must be exceptions"
+ },
+ {
+  "id": "4wc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/talent-join-page.test.ts: both sign-up pages",
+   "apps/web/tests/talent-services-closed.test.ts: stays closed",
+   "packages/signup/tests/talent-not-orderable.test.ts: not orderable"
+  ],
+  "why": "both sign-up pages serve; no client can order talent work"
+ },
+ {
+  "id": "4wd",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: 4wd",
+   "tools/rival-gaps-after-launch.test.mjs: 4wd"
+  ],
+  "why": "app-edit and studio-meeting rows must be exceptions"
+ },
+ {
+  "id": "4we",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "the 4vz debt date in org/ledger-debt.json"
+ },
+ {
+  "id": "4wf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/web-exports.test.mjs: 4wf"
+  ],
+  "why": "no 4K offered; a 4K ask is made at 1920 and said so"
+ },
+ {
+  "id": "4wg",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "docs/briefs/w-e2e.md"
+  ],
+  "why": "the E2E brief is marked HELD and no worker runs it"
+ },
+ {
+  "id": "4wh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps-after-launch.test.mjs"
+  ],
+  "why": "rows marked after-launch 4wh, not excepted; gate holds them"
+ },
+ {
+  "id": "4wi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-genfilm-long.test.mjs: limits, cap, 61 s"
+  ],
+  "why": "60 s ceiling, 30-45 standard, spend cap before making"
+ },
+ {
+  "id": "4wj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/host-file/tests/large-media.test.ts",
+   "packages/host-pg/tests/object-stream.test.ts",
+   "packages/marketing/tests/marketing/contracts/small.ts",
+   "apps/web/tests/large-upload.test.ts",
+   "apps/web/tests/film-upload.test.tsx",
+   "apps/web/tests/file-range.test.ts",
+   "packages/connect-zernio/tests/media.test.ts",
+   "packages/connect-tiktok/tests/large-film.test.ts",
+   "packages/connect-youtube/tests/large-film.test.ts",
+   "packages/connect-meta/tests/large-film.test.ts"
+  ],
+  "fix": "None needed",
+  "why": "client film of 500 MB and more is stored and delivered by streams"
+ },
+ {
+  "id": "4wk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/client-memory.test.mjs: no repeat, targets",
+   "tools/client-memory-wiring.test.mjs: a repeated idea goes back",
+   "packages/engine/tests/marketing/period-compare.test.ts: pacing",
+   "apps/web/tests/figures-compare.test.ts: dashboard comparison",
+   "packages/worker-service/tests/client-memory.test.ts: service hooks"
+  ],
+  "why": "no repeat, targets, comparison and pacing are tested"
+ },
+ {
+  "id": "4wl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/result-lessons.test.mjs: candidates",
+   "tools/result-lessons-route.test.mjs: 4wl",
+   "packages/marketing/tests/marketing/services/result-lessons.test.ts",
+   "packages/worker-service/tests/result-lessons-job.test.ts",
+   "packages/host-prod/tests/result-lessons-clock.test.ts"
+  ],
+  "why": "one loop, client-free candidates, no code writes a pack"
+ },
+ {
+  "id": "4wm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/social-month.test.ts: 24 h, 48 h",
+   "apps/web/tests/month-plan.test.tsx: caption, hashtags, date",
+   "packages/worker-service/tests/social-calendar.test.ts: floor"
+  ],
+  "why": "24 h month, preview, clock; 72 h floor replaced by 4xa"
+ },
+ {
+  "id": "4wn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/spec-cost/tests/spec-cost.test.ts: package data, counted (4wn)",
+   "apps/web/tests/social-form.test.ts: sizes the month (4wn)"
+  ],
+  "why": "package sizes and video split are held as data"
+ },
+ {
+  "id": "4wo",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/capacity.test.mjs: a full queue",
+   "apps/web/tests/social-capacity.test.ts: a crowded queue",
+   "packages/worker-service/tests/social-month.test.ts: first day"
+  ],
+  "why": "a queue that cannot make it moves the day and refuses"
+ },
+ {
+  "id": "4wp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/verdict-lift-cut.test.mjs: 4wp",
+   "tools/verdict-void.test.mjs: old and undated verdicts not counted"
+  ],
+  "why": "one dated cut for verdicts; it must move to the lift time"
+ },
+ {
+  "id": "4wq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/judged-runs.test.mjs",
+   "tools/judging-hold.test.mjs"
+  ],
+  "why": "the judge door refuses a run that is not on the list"
+ },
+ {
+  "id": "4wr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/social-one-by-one.test.ts",
+   "tools/social-order-next.test.mjs",
+   "docs/verification/social-order-1-rehearsal.txt"
+  ],
+  "why": "the own test order is filed one piece at a time (four, 4yu)"
+ },
+ {
+  "id": "4ws",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/publisher-one.test.mjs: 4ws"
+  ],
+  "why": "one publisher: the Zernio port; no other vendor dependency"
+ },
+ {
+  "id": "4wt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/retrieval.test.mjs"
+  ],
+  "why": "W-RETRIEVAL round 3 adds embeddings and the 85 per cent floor"
+ },
+ {
+  "id": "4wu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/craft-lines.test.mjs: motion",
+   "tools/sound-craft-plan.test.mjs: sound",
+   "tools/camera-craft.test.mjs: camera and colour",
+   "tools/social-genfilm-craft.test.mjs: effects",
+   "tools/craft-retrieval.test.mjs: retrieval",
+   "tools/craft-cgi-vfx-retrieval.test.mjs: retrieval"
+  ],
+  "why": "four craft slices are cited by their order steps"
+ },
+ {
+  "id": "4wv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-lines.test.mjs"
+  ],
+  "why": "check-lines fails any line over 80 characters"
+ },
+ {
+  "id": "4ww",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "W-STAGING deploys the free private staging service"
+ },
+ {
+  "id": "4wx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/app-visuals.test.mjs",
+   "org/app-visuals.json"
+  ],
+  "why": "no unlisted app visual passes; app screens cannot be made yet"
+ },
+ {
+  "id": "4wy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/logo-scope.test.mjs",
+   "packages/worker-service/tests/logo-scope.test.ts"
+  ]
+ },
+ {
+  "id": "4wz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ads-no-call.test.mjs: 4wz",
+   "tools/rival-gaps.test.mjs: 4wz",
+   "packages/worker-service/tests/ads-roi-proof.test.ts: cost and credit"
+  ],
+  "why": "no call offered; report shows cost and return"
+ },
+ {
+  "id": "4xa",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/social-script.test.ts",
+   "packages/worker-service/tests/review-scriptfirst.test.ts"
+  ]
+ },
+ {
+  "id": "4xb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/social-calendar.test.ts"
+  ]
+ },
+ {
+  "id": "4xc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "connect-button test planned in the staging run (W-STAGING follow-up)"
+ },
+ {
+  "id": "4xd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "own-site order runs after the green suite, before the Fable units"
+ },
+ {
+  "id": "4xe",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/own-site-owner-judge.test.mjs"
+  ]
+ },
+ {
+  "id": "4xf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/gemini-leak.test.mjs",
+   "tools/no-gemini-arabic.test.mjs"
+  ],
+  "why": "no key in code; Gemini calls go through the Arabic door"
+ },
+ {
+  "id": "4xg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-owner-rules.test.mjs",
+   "tools/site-host-settings.test.mjs",
+   "packages/site-deploy/tests/form-server.test.ts",
+   "docs/verification/4x-site-owner-rules-run.txt"
+  ],
+  "why": "inbox read from the host setting by name, never on a page"
+ },
+ {
+  "id": "4xh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-owner-rules.test.mjs",
+   "tools/site-host-settings.test.mjs",
+   "docs/verification/4x-site-owner-rules-run.txt"
+  ],
+  "why": "Start opens SITE_APP_URL, never written in the code"
+ },
+ {
+  "id": "4xi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-owner-rules.test.mjs",
+   "docs/verification/4x-site-owner-rules-run.txt"
+  ],
+  "why": "the built footer links the owner accounts only"
+ },
+ {
+  "id": "4xj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-owner-rules.test.mjs"
+  ]
+ },
+ {
+  "id": "4xk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-owner-rules.test.mjs",
+   "docs/verification/4x-site-owner-rules-run.txt"
+  ],
+  "why": "no claim, a walkthrough link in the page body, no PDF committed"
+ },
+ {
+  "id": "4xl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/own-site-owner-director.test.mjs"
+  ]
+ },
+ {
+  "id": "4xm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/no-days-promised.test.ts"
+  ],
+  "why": "no days or dates outside social; step minutes"
+ },
+ {
+  "id": "4xn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/web-fix-site.test.mjs",
+   "tools/web-rebuild.test.mjs"
+  ]
+ },
+ {
+  "id": "4xo",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/own-site-brief-signoff.test.mjs"
+  ]
+ },
+ {
+  "id": "4xp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/web-fix-keeps-motion.test.mjs"
+  ]
+ },
+ {
+  "id": "4xq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/web-fix-site.test.mjs",
+   "tools/site-qa.test.mjs"
+  ]
+ },
+ {
+  "id": "4xr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-gate-wiring.test.mjs",
+   "tools/concept-whole-offer.test.mjs"
+  ]
+ },
+ {
+  "id": "4xs",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-gate-wiring.test.mjs",
+   "tools/brief-coverage.test.mjs"
+  ]
+ },
+ {
+  "id": "4xt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-gate-wiring.test.mjs",
+   "tools/own-site-owner-director.test.mjs"
+  ]
+ },
+ {
+  "id": "4xu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/owner-pick.test.mjs"
+  ]
+ },
+ {
+  "id": "4xv",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "owner set the Supabase URL; nothing to build"
+ },
+ {
+  "id": "4xw",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "cap and repair pass set for one unit"
+ },
+ {
+  "id": "4xx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/converge.test.mjs",
+   "tools/review-converge.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
+ },
+ {
+  "id": "4xy",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "handover and chat record filed"
+ },
+ {
+  "id": "4xz",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "Fable unit W-CONVERGE started"
+ },
+ {
+  "id": "4ya",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/own-site-brief-v9.test.mjs",
+   "tools/concept-gate-wiring.test.mjs"
+  ]
+ },
+ {
+  "id": "4yb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/own-site-brief-v9.test.mjs",
+   "tools/review-own-site-4.test.mjs"
+  ]
+ },
+ {
+  "id": "4yc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/pick-lock.test.mjs",
+   "apps/web/tests/concepts.test.ts"
+  ]
+ },
+ {
+  "id": "4yd",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "W-CONVERGE stopped at spec; Sonnet worker applies"
+ },
+ {
+  "id": "4ye",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "withdrawn by 4yf"
+ },
+ {
+  "id": "4yf",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "own site first; Fable advice pending"
+ },
+ {
+  "id": "4yg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/gate-rules-card.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
+ },
+ {
+  "id": "4yh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/card-preview.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
+ },
+ {
+  "id": "4yi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/sheet-ceiling-warns.test.mjs",
+   "packages/runner/tests/tool-subsets.test.ts"
+  ]
+ },
+ {
+  "id": "4yj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/intake-rival-scan.test.mjs",
+   "tools/library-parity.test.mjs",
+   "tools/lib/rival-scan.mjs",
+   "docs/verification/4yj-intake-rival-scan-run.txt"
+  ],
+  "why": "intake scans world leaders, drops weak sites; live search not run"
+ },
+ {
+  "id": "4yk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/library-parity.test.mjs",
+   "org/library-parity.json"
+  ],
+  "why": "higher bar held; library behind on four kinds"
+ },
+ {
+  "id": "4yl",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "owner signed brief v9"
+ },
+ {
+  "id": "4ym",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "one-step owner lift of 4ua"
+ },
+ {
+  "id": "4yn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/timeline-records.test.ts",
+   "apps/web/tests/order-timeline.test.tsx"
+  ]
+ },
+ {
+  "id": "4yo",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "owner picked card-s-3"
+ },
+ {
+  "id": "4yp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs: 4fn tests (Sonnet 5.6)",
+   "CLAUDE.md"
+  ],
+  "why": "worker model named in lead step 3; the test fails on 5.5"
+ },
+ {
+  "id": "4yq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/review-lift.test.mjs",
+   "tools/cards-expand.test.mjs",
+   "org/gen-loop.json"
+  ],
+  "why": "each lift names one review of this order and quotes the owner"
+ },
+ {
+  "id": "4yr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-ids.test.mjs"
+  ]
+ },
+ {
+  "id": "4ys",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/claude-uncapped.test.mjs",
+   "tools/lib/claude-uncapped.mjs"
+  ],
+  "why": "no Claude call is refused on cost; the rest is how the lead works"
+ },
+ {
+  "id": "4yt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs",
+   "tools/lib/done-gate.mjs"
+  ],
+  "why": "a done visual record without a trace is refused, whatever it says"
+ },
+ {
+  "id": "4yu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-own-order.test.mjs",
+   "packages/worker-service/tests/social-one-by-one.test.ts",
+   "tools/social-order-next.test.mjs",
+   "docs/verification/round2-ledger.txt"
+  ],
+  "why": "own order: named pieces (three, per 4yy), one at a time"
+ },
+ {
+  "id": "4yv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/judging-hold.test.mjs",
+   "tools/judged-runs.test.mjs",
+   "tools/lib/host-settings.mjs"
+  ],
+  "why": "one more order is lifted by the owner; every other stays held"
+ },
+ {
+  "id": "4yw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-social-links.test.mjs"
+  ],
+  "why": "the order files all five accounts; the build links only those"
+ },
+ {
+  "id": "4yx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-approval.test.mjs"
+  ],
+  "why": "our site builds on signed documents; live only on his approval"
+ },
+ {
+  "id": "4yy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-one-product.test.mjs"
+  ],
+  "why": "each product has its own set; a piece that mixes two is refused"
+ },
+ {
+  "id": "4yz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-languages.test.mjs"
+  ],
+  "why": "social pieces are English unless the brief asks for Arabic"
+ },
+ {
+  "id": "4za",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-build-pages-gates.test.mjs"
+  ],
+  "why": "no length of a title or description refuses a finished site"
+ },
+ {
+  "id": "4zb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-idea.test.mjs"
+  ],
+  "why": "a piece is a real moment, never a symbol or a screen tour"
+ },
+ {
+  "id": "4zc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/client-wording.test.mjs"
+  ],
+  "why": "a client's later wording is read into every page of the build"
+ },
+ {
+  "id": "4zd",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-positioning.test.mjs",
+   "tools/social-contrast.test.mjs",
+   "tools/social-buyer-fix.test.mjs",
+   "tools/social-safe.test.mjs"
+  ],
+  "why": "a social piece speaks to the buyer and lands one difference"
+ },
+ {
+  "id": "4ze",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/review-profile-positioning.test.mjs",
+   "packages/worker-service/tests/social-buyer-wait.test.ts",
+   "packages/host-prod/tests/social-buyer.test.ts"
+  ],
+  "why": "every client is asked who buys and why them; the writer researches"
+ },
+ {
+  "id": "4zf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/brand-positioning.test.mjs",
+   "tools/positioning-own.test.mjs",
+   "docs/verification/round2-ledger.txt"
+  ],
+  "why": "our brand in the profile all services read; breaks are refused"
+ },
+ {
+  "id": "4zg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/brand-positioning.test.mjs",
+   "docs/verification/round2-ledger.txt"
+  ],
+  "why": "Marketing positioning filed and told; no demo, no job-cut talk"
+ },
+ {
+  "id": "4zh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/comment-wishes.test.mjs",
+   "tools/comment-reading.test.mjs",
+   "packages/worker-service/tests/social-direction.test.ts"
+  ],
+  "why": "a comment mends, is remembered, and teaches the app"
+ },
+ {
+  "id": "4zi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/craft-handover.test.mjs",
+   "tools/people-picture.test.mjs"
+  ],
+  "why": "realism knowledge reaches every picture prompt"
+ },
+ {
+  "id": "4zj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/people-bar.test.mjs",
+   "tools/people-picture.test.mjs",
+   "tools/social-genfilm-people.test.mjs",
+   "tools/social-genfilm-refused.test.mjs",
+   "docs/verification/round2-ledger.txt"
+  ],
+  "why": "pictures and film shots judged to the bar; judge not run live"
+ },
+ {
+  "id": "4zk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/people-picture.test.mjs"
+  ],
+  "why": "a person is made by steps, then used in scenes and films"
+ },
+ {
+  "id": "4zl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/actions-sites.test.mjs",
+   "tools/actions.test.mjs"
+  ],
+  "fix": "None needed",
+  "why": "every seat is handed the pool's guide for its work, by code"
+ },
+ {
+  "id": "4zm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-models.test.mjs",
+   "tools/people-picture.test.mjs",
+   "tools/people-bar.test.mjs",
+   "tools/usage-fal-pictures.test.mjs"
+  ],
+  "why": "three models, chosen by kind; a change names judged sheets"
+ },
+ {
+  "id": "4zn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/actions.test.mjs",
+   "tools/actions-sites.test.mjs",
+   "tools/rule-binding.test.mjs",
+   "tools/social-seat-guides.test.mjs",
+   "tools/action-steps.test.mjs"
+  ],
+  "fix": "None needed",
+  "why": "each action opens the guides written for it"
+ },
+ {
+  "id": "4zo",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/actions.test.mjs",
+   "tools/web-guide.test.mjs"
+  ],
+  "fix": "None needed",
+  "why": "a missing guide is researched, used, recorded and filed"
+ },
+ {
+  "id": "4zr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/chat-record.test.mjs"
+  ],
+  "why": "the chat record tool and its test"
+ },
+ {
+  "id": "4zs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "the film's work is refused; a new one starts from its script"
+ },
+ {
+  "id": "4zt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/actions-sites.test.mjs",
+   "tools/social-seat-guides.test.mjs",
+   "tools/action-steps.test.mjs",
+   "tools/social-receipt.test.mjs",
+   "tools/pool-wanted.test.mjs"
+  ],
+  "why": "a call takes its step's action; no guide opened, not shown"
+ },
+ {
+  "id": "4zu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "the social set starts again from its ideas, words read first"
+ },
+ {
+  "id": "4zv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "new dates of the late rules; the test holds them to the day"
+ },
+ {
+  "id": "4zw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "founder and company from the profile; the product is no company"
+ },
+ {
+  "id": "4zx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/order-steps-replay.test.mjs",
+   "tools/pool-wanted.test.mjs",
+   "tools/social-receipt.test.mjs"
+  ],
+  "why": "every website step opens its own guides; ours is judged again"
+ },
+ {
+  "id": "4zy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/secret-scan.test.mjs"
+  ],
+  "why": "public stays (4af); the scan holds secrets out of the files"
+ },
+ {
+  "id": "4zz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/image-effects/tests/round2-spend.test.ts",
+   "packages/scene-kit/tests/round2-spend.test.ts"
+  ],
+  "why": "both runs go past a dollar already spent and print the total"
+ },
+ {
+  "id": "5aa",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "a late rule turns the check red; the owner's launch list is open"
+ },
+ {
+  "id": "5ab",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/audit-read.test.mjs"
+  ],
+  "why": "code keeps the reading record; the lists are not at zero yet"
+ },
+ {
+  "id": "5ac",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/app-look.test.mjs",
+   "tools/app-look-carried.test.mjs"
+  ],
+  "why": "the order holds his pick; the screens are still to be made"
+ },
+ {
+  "id": "5ad",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/library-door.test.mjs"
+  ],
+  "why": "a design with no record of all four steps fails the check"
+ },
+ {
+  "id": "5ae",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "dates moved on his word; the check still names each open rule"
+ },
+ {
+  "id": "5af",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/sector-bar.json"
+  ],
+  "why": "the list is filed; study, guides, 3D scene step and gate are open"
+ },
+ {
+  "id": "5ag",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/sector-bar.json"
+  ],
+  "why": "visits, study, binding and the accepted proof are open"
+ },
+ {
+  "id": "5ah",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "why": "comparison waits for the study; code in work"
+ },
+ {
+  "id": "5ai",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-frame-rate.md"
+  ],
+  "why": "the makers, the checks and the guides are being brought to it"
+ },
+ {
+  "id": "5aj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/site-study-pass.test.mjs",
+   "tools/lib/visit/pass.mjs",
+   "docs/briefs/attachments/site-study-list.md"
+  ],
+  "why": "a mark set too early is refused; the second looks are in work"
+ },
+ {
+  "id": "5ak",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-agency-parity.md"
+  ],
+  "why": "the agency list, the comparison and the proof follow the study"
+ },
+ {
+  "id": "5al",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/visit-shots.mjs",
+   "tools/visit-shots.test.mjs"
+  ],
+  "why": "the picture tool is tested; the visitor drops its old watch step"
+ },
+ {
+  "id": "5am",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "why": "the four steps follow the study, which is under way"
+ },
+ {
+  "id": "5an",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "a one-time order, carried out in the handover"
+ },
+ {
+  "id": "5ao",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/sector-bar.json",
+   "tools/site-study-pass.test.mjs"
+  ],
+  "why": "a test fails when the dropped site is back on the list"
+ },
+ {
+  "id": "5ap",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "docs/briefs/w-three-video-sources.md"
+  ],
+  "why": "a one-time order, given out as one brief; its test follows"
+ }
+]

@@ -1,0 +1,161 @@
+{
+ "note": "Exempt by kind: fixture svg-art, vendored bundle, lab study folders.",
+ "fixtures": [
+  {
+   "kind": "supplied-fixture",
+   "path": "lab/w-intake-stages/assets/pearl-logo.svg",
+   "reason": "The made-up client's own logo, uploaded in the intake run.",
+   "usedBy": "lab/w-intake-stages/live-run.ts"
+  },
+  {
+   "kind": "vendored-bundle",
+   "path": "lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js",
+   "reason": "three.js code in a vite build; source has no sphere or orb"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/app-directions",
+   "reason": "directions for the owner to choose from; the app is apps/web"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/craft-layout",
+   "reason": "layout craft study: one technique per page, never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/craft-3d",
+   "reason": "3D craft study: one technique per page, never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-shaders",
+   "reason": "capability study of shaders; proves a technique, never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-kinetic",
+   "reason": "capability study of kinetic type; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-layoutsys",
+   "reason": "capability study of layout systems and scroll; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/w-motion-email-visual",
+   "reason": "worker study of motion, email and visual checks; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-transitions",
+   "reason": "capability study of page transitions; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-domgl",
+   "reason": "capability study of DOM and WebGL; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-a11y",
+   "reason": "capability study of accessibility techniques; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-physics",
+   "reason": "capability study of physics motion; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-camera",
+   "reason": "capability study of camera moves; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/w-brand-beat",
+   "reason": "worker study of brand pictures and pages; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-gpgpu",
+   "reason": "capability study of GPU compute; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-scrollseq",
+   "reason": "capability study of scroll sequences; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/w-component-library",
+   "reason": "component demos; the product library is packages/ui-library"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/w-gap-shaders",
+   "reason": "worker gap study of shaders; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-aiux",
+   "reason": "capability study of smart-product patterns; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-blender",
+   "reason": "capability study of Blender output; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-depth",
+   "reason": "capability study of depth effects; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/cap-perf",
+   "reason": "capability study of performance budgets; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/w-domain-connect",
+   "reason": "worker study of domain connection screens; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/w-gap-props",
+   "reason": "worker gap study of 3D props; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/w-editor",
+   "reason": "worker study of the editor; never shipped"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/w-site-mubinflow",
+   "reason": "worker run of the site engine; the site is built by the flow"
+  },
+  {
+   "kind": "lab-study",
+   "path": "lab/w-adjust-guide",
+   "reason": "worker study of the adjust guide; never shipped"
+  },
+  {
+   "kind": "lab-capture",
+   "path": "lab/reach",
+   "reason": "proof builds of live reach runs (FIX-GREEN-4); source: packages/"
+  },
+  {
+   "kind": "lab-capture",
+   "path": "lab/cap-map",
+   "reason": "rival site captures and proof pages, never client output"
+  },
+  {
+   "kind": "lab-capture",
+   "path": "lab/w-site-blocks",
+   "reason": "proof pages of the web blocks: a study, never client output"
+  }
+ ]
+}

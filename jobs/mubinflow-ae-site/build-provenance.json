@@ -1,0 +1,38 @@
+[
+ {
+  "path": "fonts/ibm-plex-sans-arabic-arabic-400.8974b3c6.woff2",
+  "origin": "our-font",
+  "font": "IBM-Plex-Sans-Arabic",
+  "sha256": "8974b3c65b8d4805a4f8f64d05522db44c162b32cdfa4f35f8a67be3971b6961"
+ },
+ {
+  "path": "fonts/ibm-plex-sans-arabic-arabic-500.b08a6feb.woff2",
+  "origin": "our-font",
+  "font": "IBM-Plex-Sans-Arabic",
+  "sha256": "b08a6feb5a2209294534a13317e5424e2750e3583224c776c39bad2f51afaa77"
+ },
+ {
+  "path": "fonts/ibm-plex-sans-arabic-arabic-600.1587ea03.woff2",
+  "origin": "our-font",
+  "font": "IBM-Plex-Sans-Arabic",
+  "sha256": "1587ea036dd97106fde317c51de9e6ffdc1b2e5c735b7b7d1420025b6c099f3e"
+ },
+ {
+  "path": "fonts/inter-latin-400.8909904a.woff2",
+  "origin": "our-font",
+  "font": "Inter",
+  "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+ },
+ {
+  "path": "fonts/inter-latin-500.f3779f1e.woff2",
+  "origin": "our-font",
+  "font": "Inter",
+  "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f"
+ },
+ {
+  "path": "fonts/inter-latin-600.f9a06e79.woff2",
+  "origin": "our-font",
+  "font": "Inter",
+  "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+ }
+]

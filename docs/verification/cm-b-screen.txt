@@ -1,0 +1,48 @@
+cm-b-screen: a video or canvas on a 3D screen mesh (closes L11)
+Run: 20 December 2026, headless Chromium (software GL), real three.js,
+the real mountScreen on a made phone model. The model is made in code
+(scripts/make-phone-glb.ts): a dark body and a quad named "Screen". The
+loop is a 2 s VP8 test pattern made with ffmpeg; the poster is one flat
+colour. No model step, no fal call: spend USD 0.00 (no spend lines).
+
+Code: packages/site-runtime/src/web-b/screen/{index,texture}.ts,
+scripts/make-phone-glb.ts, scripts/proof-web-b-screen.ts, one export
+line in src/index.ts.
+Tests: tests/web-b-screen.test.ts (19, node), tests/web-b-screen.
+browser.test.ts (8, Chromium; page script tests/web-b-screen-entry.ts).
+Outputs: lab/cap-map/web-b/cm-b-screen/ (numbers.json, four pictures:
+canvas-screen, video-a, video-b, poster-after-failure).
+
+Before: both test files fail on the base (module ../src/web-b/screen
+not found, 0 tests ran). After: 19 of 19 and 8 of 8 pass; whole package
+34 files, 388 tests pass (2 skipped, not ours); tsc --noEmit passes
+(both configs); check-lines and pool ingest-check pass.
+
+1. A canvas or a video becomes the map of the mesh named by the page.
+   A missing name falls back to the page poster with the reason
+   'failed: no mesh named "Display"'; a loader's underscore spelling of
+   a spaced name matches.
+2. Muted autoplay: the video is muted, looping, inline, autoplay (flags
+   and attributes) and is playing at the first frame shown.
+3. Paused off screen: scrolled away it pauses and its time stops (0.124
+   s held for 400 ms); scrolled back it plays again. A hidden tab
+   counts as off screen (node test). A failed video is never retried.
+4. Poster when the video fails: a 404 video gives why "video error" and
+   the glass shows the poster. A refused play and an 8 s stall do the
+   same (node tests). With no poster the glass stays dark, source none.
+5. Colour (measured in the screenshot against the source canvas):
+   source left 200,100,60 right 42,127,184; glass left 200,100,60
+   right 42,127,184 (exact, tolerance 4). The texture is sRGB and the
+   screen material is not tone mapped. Break the space on purpose and
+   the glass reads 229,168,133 for the left half, so the measure fails
+   when it should. Poster 60,180,100 reads 59,179,100 on the glass.
+6. Live: phone model, 800 x 600, a slow sway. Two frames 500 ms apart
+   differ in 2738 of 14400 pixels at the screen centre (video-a, video-b).
+7. Reduced motion: form still, source poster, no video element made.
+   No WebGL, data saver and low memory keep the page poster. A phone
+   takes videoPhone when one is given.
+
+Rows closed: L11 (named for the lead to close; no row file edited).
+Left open: HEVC and Safari playback are not tested here; the video is
+VP8 webm. A video texture on a mesh with its own UV mirror is not
+handled. No picture is judged.

@@ -1,0 +1,46 @@
+{
+ "id": "0758fbb02d2c",
+ "turn": "cast-face-2",
+ "prompt": "A wide photograph of a real, busy UAE insurance brokerage office, mid-morning, seen from a slightly raised eye line about two metres up, looking straight down the central aisle. A still from a live-action feature film in an upright 4:5 composition, a 35 mm lens look with deep focus, on 35 mm motion picture stock with gentle grain and true-to-life colour.\n\nThe aisle runs as a clear, open path from the bottom edge of the frame into the room. Tall windows along the left side of the office give warm natural daylight, the walls are deep navy-charcoal, the desktops pale oak, with a warm amber accent. The upper two fifths of the frame are calm, plain, dark navy-charcoal wall, kept empty for the headline. Every person and object stands whole in the lower three fifths of the frame, heads included. The bottom edge is plain ground.\n\nTwo desks stand on the left of the aisle and two on the right, one pair nearer the camera and one pair a little further back. A colleague works at every desk, seated to one side of the monitor so that the whole screen stays uncovered. There are exactly four monitors, one on each desk, each large, clearly separated from the others, turned to face the camera, with a plain, bright, evenly lit white screen inside a thin dark bezel. From left to right: the first monitor is on the nearer left desk at the left of the frame, the second on the further left desk closer to the aisle, the third on the further right desk closer to the aisle, the fourth on the nearer right desk at the right of the frame. Every screen is seen whole with all four corners, with open space in front of it.\n\nThe lead is the colleague at the nearer left desk, the person closest to the camera, the largest figure and the sharpest, most brightly lit face in the picture. He is an invented adult man aged 28, clearly a grown man in his late twenties who reads as that age and no older: slim, with a round face, full firm cheeks, deep brown skin, a slightly crooked nose, slightly uneven eyebrows and one dimple. His short, thick hair is solid black-brown from root to tip, with a full, low hairline and a few loose hairs at the crown. His short beard is the same solid dark colour, a little patchy at the cheeks. His forehead is even and the skin around his eyes is firm and fresh, with visible pores, slightly uneven tone and a little natural shine. Soft window light from the left models his face. Seated beside his monitor, he turns his face three-quarters to the camera, lips parted mid-word in an uneven half smile that shows the dimple. He wears his own long-sleeved muted blue cotton shirt and trousers, modest cut, creased from the day.\n\nThe owner, an invented man in his mid-forties, short dark hair greying at the temples, a short trimmed beard, white long-sleeved shirt, charcoal trousers, is mid-stride in the middle of the aisle, noticeably further from the camera than the young colleague and smaller in the frame, a coffee cup in one hand, turning with his other hand open in a question to that colleague, who looks up and answers. He stands within the width of the aisle, between the two pairs of desks, and neither he, his cup nor his open hand overlaps any monitor.\n\nPeople and desks are brightly and crisply lit so they read at thumbnail size. Everyone is caught mid-action, with skin as their age and the daylight show it, stray hairs, creased cloth and one catchlight in each eye. Desks are clear of paper, and all surfaces are smooth and unmarked, with no lettering. Everyone shown is an invented adult, nobody known, dressed modestly in their own everyday clothes.",
+ "model": "nano_banana_3",
+ "size": "2K",
+ "verdict": {
+  "believed": false,
+  "tells": [
+   {
+    "where": "central walking man, face and hair",
+    "tell": "Reads as about 45 to 50: grey in the beard and temples, lined forehead and eye area. The person is meant to be 28, so this alone fails the picture."
+   },
+   {
+    "where": "whole frame",
+    "tell": "Not a casting picture of one person: a wide office scene with about ten people. The lead's face is small and turned down to the side, so it cannot serve as a face reference."
+   },
+   {
+    "where": "all the lit monitors facing the camera",
+    "tell": "Every one is the same blank, evenly glowing white, with no interface, reflection or falloff. A viewer would notice this at once as staged or generated."
+   },
+   {
+    "where": "room and desk layout",
+    "tell": "Near-mirrored rows of identical desks, monitors and chairs with almost no personal items or cables; it looks sterile and rendered."
+   },
+   {
+    "where": "seated man in the blue shirt, left",
+    "tell": "Fine tell: smooth, even skin and a posed catalogue smile. He reads as about 25 to 30, but he is a secondary figure."
+   },
+   {
+    "where": "walking man's skin and shirt",
+    "tell": "Fine tell: skin slightly smoothed and evenly lit for a strong window on one side. Eyes are cast down, teeth are not visible, and the ear and hair edge look natural."
+   },
+   {
+    "where": "walking man's hand on the cup",
+    "tell": "Fine tell: a small white shape under the cup has no clear cause. The fingers of both hands look plausible."
+   },
+   {
+    "where": "background heads behind the monitors",
+    "tell": "Fine tell: soft, partial heads with little detail, cut off by the screens."
+   }
+  ],
+  "crops": 8,
+  "change": "Age is wrong: the main man reads as about 45 to 50, not 28. Remake as a single-person casting portrait of an adult who clearly reads as 28: no grey, light natural skin lines, visible pores on the cheek. Frame head and shoulders or waist up, face to camera or three-quarter, eyes open and visible, soft window light from one side, plain background, with no other people and no screens. If the seated man in the blue shirt was the intended person, make that portrait of him alone."
+ }
+}

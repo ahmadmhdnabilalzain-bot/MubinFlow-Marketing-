@@ -9,7 +9,7 @@ pass" is a decline.
 - [ ] The asset delivers the brief's proposition; the one message can
   be restated in a sentence.
 - [ ] The source log lists every image, font, track, template and
-  AI-generated element with a licence line.
+  smart-made element with a licence line.
 - [ ] A signed consent form exists for every identifiable person.
 - [ ] No flag, emblem, ruler or religious imagery without written
   permission on file.
@@ -19,15 +19,17 @@ pass" is a decline.
 - [ ] No cut changes what a person meant; the person's approval is on
   file for any testimonial.
 - [ ] Arabic reads correctly, with joins intact and no letter-spacing.
-- [ ] Any Arabic or religious-subject element carries the Arabic
-  editor's dated line on this version. No line, no sign-off; a line
-  skipped under time pressure is a decline, and the skip is recorded
-  internally. The 200 per cent read-back is logged.
+- [ ] Any Arabic or religious-subject element carries the Arabic gate record
+      (4me) on this version. No line, no sign-off; a line skipped under time
+      pressure is a decline, and the skip is recorded internally. The 200 per
+      cent read-back is logged.
 - [ ] The piece beats the client's existing content and every rival's
   on each content type it contains (visuals, transitions, voice,
   effects, animation). Name the rival piece and the type compared for
   each; equal fails, and a type with no comparison fails. Where the
   comparison cannot be made, decline and ask for the reference set.
+  A website copy that carries a general outlook row meets this by that
+  row: no company is named or followed (4yj, 4yk).
 - [ ] Text contrast meets the guidelines' computed ratios.
 - [ ] Brand assets used per the guidelines.
 - [ ] The case for attention passes, field by field, and the
@@ -38,7 +40,8 @@ pass" is a decline.
   part: the hook as written, or the first frame. A field that repeats
   another, a bare "none", a finding that points nowhere, a claim in a
   hook with no proof, a generality: each fails, and a failed field
-  leaves one choice, decline.
+  leaves one choice, decline. A website copy carries its case in the
+  document, taken from the signed concept, and needs no `caseOf`.
 - [ ] The hook's promise is kept by the piece. No invented fact,
   figure, scarcity or testimonial; regulated wording as the rules
   have it; nothing promises reach or a trend.
@@ -73,7 +76,7 @@ pass" is a decline.
 
 - [ ] Hierarchy holds at thumbnail size.
 - [ ] Safe zones respected in the platform's own preview.
-- [ ] Captions on video in both languages.
+- [ ] Captions on video in the order's languages.
 - [ ] Voice matches the guide.
 - [ ] Distinctiveness: with the logo covered, the asset is still
   recognisable.

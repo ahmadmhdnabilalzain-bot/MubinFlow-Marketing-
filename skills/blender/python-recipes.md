@@ -9,6 +9,12 @@ folder, and produced the files described [S40]. The product's engine
 builds its own jobs (engine-support.md); these show the data API the
 engine relies on and what a failure looks like.
 
+Fits: working starting points for an edit, a compositor pass and a log of the
+environment.
+
+Not for: the product's own engine jobs, which it builds itself (engine-
+support.md).
+
 ## Install and start
 
 - `pip install bpy==5.3.1` pulled a 427.6 MB wheel for CPython 3.13

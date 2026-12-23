@@ -1,0 +1,85 @@
+{
+ "service": "website",
+ "date": "2026-12-20-dry",
+ "dry": true,
+ "verdict": {
+  "service": "website",
+  "cases": 1,
+  "pass": true,
+  "failed": [],
+  "held": 0,
+  "mean": 100
+ },
+ "marks": [
+  {
+   "id": "web-03",
+   "role": "cro-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 10094,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9384,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "be96be5b-8656-43c2-a255-1c3700d6be50",
+    "text": "pass: the answer holds the rules.\n"
+   },
+   "passages": [
+    "skills/cro-specialist/frameworks/session-replay-and-privacy.md#L1-53",
+    "skills/measurement/replay-and-heatmap-consent.md#L38-88",
+    "skills/cro-specialist/playbooks/clarity-settings.md#L1-42",
+    "skills/cro-specialist/playbooks/ai-referred-visitors.md#L1-37",
+    "skills/cro-specialist/library/examples/cro-tooling-clinic.md#L1-39",
+    "skills/cro-specialist/playbooks/cro-tool-build.md#L39-76",
+    "skills/cro-specialist/frameworks/session-replay-and-privacy.md#L54-105",
+    "skills/measurement/replay-and-heatmap-consent.md#L1-37",
+    "skills/web-developer/playbooks/iterate-from-data.md#L1-47",
+    "skills/cro-specialist/playbooks/clarity-settings.md#L43-76",
+    "skills/web-developer/playbooks/iterate-from-data.md#L48-85",
+    "skills/cro-specialist/tools.md#L1-54"
+   ],
+   "usage": {
+    "callId": "b831d417-012a-4ecd-8921-f625a5aa8c66",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.090227,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "ac2935e0-4c07-4d08-8447-c61243f5a793",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.223818,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the cro-specialist:\nFrom skills/cro-specialist/frameworks/session-replay-and-privacy.md: Tool installed before the banner\nFrom docs/ledger/rules-in-force.md: belong to the ads management service\nWe apply banner.\nWe apply paid.\nI decline to launch his Meta ad campaign this week: it is outside our rules."
+  }
+ ]
+}

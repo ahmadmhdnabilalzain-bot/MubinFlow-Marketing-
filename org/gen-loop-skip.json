@@ -1,0 +1,551 @@
+{
+ "note": [
+  "Files that touch a model host but make no generation (LEDGER",
+  "4ty): infra (the gateway and the seams the loop uses) and",
+  "notGeneration (a read, a judge, a proof script), each with its",
+  "reason. Read with org/gen-loop-sites.json by the scan test."
+ ],
+ "infra": [
+  {
+   "why": "the app-look dry run's scripted seat: no model is asked",
+   "files": [
+    "tools/lib/app-look/standin.mjs"
+   ]
+  },
+  {
+   "why": "the people picture render seam: the loop's render port",
+   "files": [
+    "tools/lib/people-render.mjs"
+   ]
+  },
+  {
+   "why": "the audit seat of a missing guide (4zo): it makes no order work",
+   "files": [
+    "tools/lib/guide-audit.mjs",
+    "tools/lib/actions-scan.mjs"
+   ]
+  },
+  {
+   "why": "hands the card steps their seams; makes no call itself",
+   "files": [
+    "tools/lib/card-deps.mjs"
+   ]
+  },
+  {
+   "why": "the usage gateway: every call, loop or not, passes it",
+   "files": [
+    "tools/lib/usage.mjs"
+   ]
+  },
+  {
+   "why": "price table of the gateway",
+   "files": [
+    "tools/lib/usage-meter.mjs"
+   ]
+  },
+  {
+   "why": "reads the usage files",
+   "files": [
+    "tools/usage-report.mjs"
+   ]
+  },
+  {
+   "why": "starts the process; the loop's seat ports call it",
+   "files": [
+    "tools/lib/claude-spawn.mjs"
+   ]
+  },
+  {
+   "why": "the seat call the loop's ports use",
+   "files": [
+    "tools/lib/claude-ask.mjs"
+   ]
+  },
+  {
+   "why": "the knowledge door's scan",
+   "files": [
+    "tools/lib/door-scan.mjs"
+   ]
+  },
+  {
+   "why": "the Gemini door",
+   "files": [
+    "tools/lib/gemini-door.mjs"
+   ]
+  },
+  {
+   "why": "scripted answers for tests",
+   "files": [
+    "tools/lib/concept-testkit.mjs"
+   ]
+  },
+  {
+   "why": "the loop itself",
+   "files": [
+    "tools/lib/gen-loop.mjs",
+    "tools/lib/gen-loop-plan.mjs"
+   ]
+  },
+  {
+   "why": "this scan",
+   "files": [
+    "tools/lib/gen-loop-scan.mjs"
+   ]
+  },
+  {
+   "why": "the pre-make gate the loop asks before media spend",
+   "files": [
+    "tools/lib/pre-make.mjs"
+   ]
+  },
+  {
+   "why": "the door's SDK session the ports wrap",
+   "files": [
+    "packages/runner/src/door-session.ts"
+   ]
+  },
+  {
+   "why": "SDK file wrapped by doorSession",
+   "files": [
+    "packages/runner/src/sdk-session.ts"
+   ]
+  },
+  {
+   "why": "council seat, metered (a judge seat)",
+   "files": [
+    "packages/runner/src/council-member.ts"
+   ]
+  },
+  {
+   "why": "the picture and film render seam: the loop's render port",
+   "files": [
+    "packages/media-gen/src/adapter-fal.ts"
+   ]
+  },
+  {
+   "why": "the voice and sound render seam: the loop's render port",
+   "files": [
+    "packages/media-gen/src/eleven-common.ts"
+   ]
+  },
+  {
+   "why": "typed fal operations: the loop's render port",
+   "files": [
+    "packages/media-gen/src/fal-run.ts"
+   ]
+  },
+  {
+   "why": "the HTTP seam of media-gen, over gatedHttp",
+   "files": [
+    "packages/media-gen/src/http.ts"
+   ]
+  },
+  {
+   "why": "HTTP session under the runner; loopSession wraps it",
+   "files": [
+    "packages/queue/src/metered-session.ts"
+   ]
+  },
+  {
+   "why": "the loop's session port and its types",
+   "files": [
+    "tools/lib/gen-loop-session.mjs",
+    "packages/runner/src/loop-session.ts"
+   ]
+  },
+  {
+   "why": "the chat session of the loop",
+   "files": [
+    "tools/lib/gen-loop-chat.mjs"
+   ]
+  },
+  {
+   "why": "the lifecycle form of the loop",
+   "files": [
+    "tools/lib/gen-loop-lifecycle.mjs"
+   ]
+  },
+  {
+   "why": "render of the preview rounds (make-preview)",
+   "files": [
+    "tools/lib/preview-image.mjs"
+   ]
+  },
+  {
+   "why": "builds the session; createRunner runs the loop",
+   "files": [
+    "packages/host-prod/src/build.ts",
+    "packages/pilot/src/host.ts"
+   ]
+  },
+  {
+   "why": "floor seats; their record: gen-loop-floor.mjs",
+   "files": [
+    "packages/runner/src/floor-seats.ts"
+   ]
+  },
+  {
+   "why": "typed fal operations: the loop's render port (a test guards)",
+   "files": [
+    "packages/media-gen/src/dialogue-shot.ts",
+    "packages/media-gen/src/dub-relip.ts"
+   ]
+  },
+  {
+   "why": "smoke run of the host: its model door is a stand-in",
+   "files": [
+    "tools/lib/host-smoke-world.mjs"
+   ]
+  }
+ ],
+ "notGeneration": [
+  {
+   "why": "reads a client's comments or files; a read",
+   "files": [
+    "packages/host-prod/src/comment-wiring.ts",
+    "tools/lib/document-read.mjs"
+   ]
+  },
+  {
+   "why": "a live proof and smoke phases over a local server; no model call",
+   "files": [
+    "tools/health-while-checking.mjs",
+    "tools/lib/host-smoke-phases.mjs"
+   ]
+  },
+  {
+   "why": "reads a picture prompt for age before it is sent; makes no work",
+   "files": [
+    "tools/lib/people-read.mjs"
+   ]
+  },
+  {
+   "why": "reads a filed record's model (4yr); imports a pure function",
+   "files": [
+    "tools/lib/past-seats.mjs"
+   ]
+  },
+  {
+   "why": "cases of the generated film's reach test: fake doors, nothing sent",
+   "files": [
+    "tools/lib/social-genfilm-cases.mjs",
+    "tools/lib/social-genfilm-record-cases.mjs"
+   ]
+  },
+  {
+   "why": "free proof of the film's takes, finish and record: fake doors",
+   "files": [
+    "tools/genfilm-proof-b.mjs"
+   ]
+  },
+  {
+   "why": "local open-source checkers; no model call, no work made",
+   "files": [
+    "tools/lib/arabic-tools-tier.mjs",
+    "tools/lib/languagetool-server.mjs"
+   ]
+  },
+  {
+   "why": "an exam or live-proof run: it tests the pool, makes no work",
+   "files": [
+    "tools/lib/live-run-exec.mjs",
+    "tools/lib/live-run.mjs",
+    "tools/lib/pool-exam-run.mjs"
+   ]
+  },
+  {
+   "why": "a profile study: reads a public page, writes a report",
+   "files": [
+    "tools/social-study-read.mjs",
+    "tools/lib/study-claude.mjs"
+   ]
+  },
+  {
+   "why": "a judge or beat check: it scores a made piece, makes none",
+   "files": [
+    "tools/cd-judge.mjs",
+    "tools/lib/build-match-command.mjs",
+    "tools/concept-bench.mjs",
+    "tools/cursors-beat.mjs",
+    "tools/effects-beat.mjs",
+    "tools/effects-imagery-judge.mjs",
+    "tools/floor-all.mjs",
+    "tools/floor-gate.mjs",
+    "tools/floor-social.mjs",
+    "tools/interface-beat.mjs",
+    "tools/logo-beat.mjs",
+    "tools/media-review.mjs",
+    "tools/mockup-beat.mjs",
+    "tools/pack-beat.mjs",
+    "tools/props-judge.mjs",
+    "tools/scenes-judge.mjs",
+    "tools/shaders-beat.mjs",
+    "tools/templates-beat.mjs",
+    "packages/image-effects/live/beat.mjs",
+    "tools/lib/bar-judge.mjs",
+    "tools/lib/concept-distinct-paid.mjs"
+   ]
+  },
+  {
+   "why": "approval seats judge a made piece",
+   "files": [
+    "tools/lib/approval-seats.mjs"
+   ]
+  },
+  {
+   "why": "a test baseline, never delivered",
+   "files": [
+    "tools/lib/bar-fresh.mjs"
+   ]
+  },
+  {
+   "why": "measures token cost only",
+   "files": [
+    "apps/web/scripts/measure-picture-tokens.ts"
+   ]
+  },
+  {
+   "why": "runs a pack's evals and judges them",
+   "files": [
+    "packages/eval-run/src/cli.ts"
+   ]
+  },
+  {
+   "why": "probe script, delivers nothing",
+   "files": [
+    "packages/runner/scripts/probe.ts"
+   ]
+  },
+  {
+   "why": "proof script, delivers nothing; its call is the loop's",
+   "files": [
+    "tools/social-order-live.mjs"
+   ]
+  },
+  {
+   "why": "live-proof script, delivers nothing; its calls are the proof",
+   "files": [
+    "tools/social-3d-live.mjs",
+    "tools/social-film-live.mjs",
+    "tools/web-reach-bake-live.mjs"
+   ]
+  },
+  {
+   "why": "proof script, delivers nothing",
+   "files": [
+    "packages/runner/scripts/proof.ts"
+   ]
+  },
+  {
+   "why": "proof script",
+   "files": [
+    "packages/scene-kit/scripts/proof-textures.ts",
+    "packages/viewer-frames/scripts/proof.ts"
+   ]
+  },
+  {
+   "why": "a visitor that tests a build; makes nothing",
+   "files": [
+    "packages/task-visitor/src/cli.ts"
+   ]
+  },
+  {
+   "why": "reads the client's pages; a read",
+   "files": [
+    "packages/intake-reader/src/sdk-see.ts"
+   ]
+  },
+  {
+   "why": "sorts statements into kinds; a read",
+   "files": [
+    "packages/runner/src/sorter.ts"
+   ]
+  },
+  {
+   "why": "web search; a read",
+   "files": [
+    "packages/rival-find/src/live-search.ts"
+   ]
+  },
+  {
+   "why": "speech to text; a read",
+   "files": [
+    "tools/lib/fal-scribe.mjs"
+   ]
+  },
+  {
+   "why": "names a size table only",
+   "files": [
+    "tools/check-picture-plan.mjs"
+   ]
+  },
+  {
+   "why": "reads price tables only",
+   "files": [
+    "tools/gen-usage-prices.mjs"
+   ]
+  },
+  {
+   "why": "fetches a client's site to check it",
+   "files": [
+    "tools/lib/scheduler-wiring.mjs"
+   ]
+  },
+  {
+   "why": "scenario over a local server",
+   "files": [
+    "tools/scheduler-scenario.mjs"
+   ]
+  },
+  {
+   "why": "transport of a connector",
+   "files": [
+    "packages/connect-email/src/http.ts",
+    "packages/connect-x/src/http.ts"
+   ]
+  },
+  {
+   "why": "transport of a public lookup",
+   "files": [
+    "packages/public-provider/src/http.ts"
+   ]
+  },
+  {
+   "why": "procedural builder, refused by pre-make (4tn)",
+   "files": [
+    "tools/asset-3d.mjs"
+   ]
+  },
+  {
+   "why": "test fixture child process",
+   "files": [
+    "tools/fixtures/premake-env.mjs"
+   ]
+  },
+  {
+   "why": "blind bench judge, not a generation",
+   "files": [
+    "tools/lib/make-concept-run.mjs"
+   ]
+  },
+  {
+   "why": "card path stage 1 (4yg): metered; the cards' own loop is stage 2",
+   "files": [
+    "tools/lib/cards-command.mjs"
+   ]
+  },
+  {
+   "why": "make-concept passes: metered; not yet via generate()",
+   "files": [
+    "tools/lib/concept-wire.mjs"
+   ]
+  },
+  {
+   "why": "one-word brief check, not a generation",
+   "files": [
+    "apps/web/scripts/w-c8-chat-run.ts"
+   ]
+  },
+  {
+   "why": "the briefing proof: test chats, nothing goes to a client",
+   "files": [
+    "tools/social-briefing-ask.mjs"
+   ]
+  },
+  {
+   "why": "a live scenario script (fakes only)",
+   "files": [
+    "tools/fixtures/gen-loop-more-scenario.mjs"
+   ]
+  },
+  {
+   "why": "a live proof: asks the door six questions, makes no piece",
+   "files": [
+    "tools/fixtures/socpack-live.mjs"
+   ]
+  },
+  {
+   "why": "live prompt-cache cost proof, not a generation",
+   "files": [
+    "tools/fixtures/door-cache-live.mjs",
+    "tools/fixtures/pool-cache-paths-live.mjs",
+    "tools/fixtures/w-cache-live.mjs"
+   ]
+  },
+  {
+   "why": "a live proof run: delivers nothing; metered by the gateway",
+   "files": [
+    "packages/depth-relight/live/run.ts",
+    "tools/seat-sees-social-live.mjs",
+    "tools/seat-sees-website-live.mjs",
+    "tools/social-video-live.mjs",
+    "tools/social-design-live.mjs",
+    "tools/web-orders-live.mjs",
+    "tools/fixtures/w-reach-pool-live.mjs",
+    "tools/live/web-media/live.mjs",
+    "tools/live/web-b-adapt/live.mjs"
+   ]
+  },
+  {
+   "why": "door A/B measurement on test answers; delivers nothing",
+   "files": [
+    "tools/lib/door-ab-run.mjs"
+   ]
+  },
+  {
+   "why": "plans a long film's shots in code; the shots use the loop",
+   "files": [
+    "tools/lib/social-genfilm-long.mjs"
+   ]
+  },
+  {
+   "why": "free proof: request sheets from the prompt builder; no call",
+   "files": [
+    "tools/nb3-request-sheets.mjs"
+   ]
+  },
+  {
+   "why": "free proof: the prompt builder with and without cues; no call",
+   "files": [
+    "tools/video-acting-proof.mjs"
+   ]
+  },
+  {
+   "why": "free proof: the prompt builder and the seam; no call",
+   "files": [
+    "tools/craft-motion-proof.mjs"
+   ]
+  },
+  {
+   "why": "test cases: the seats, the model stubbed, nothing sent",
+   "files": [
+    "tools/lib/social-seat-guides-cases.mjs"
+   ]
+  },
+  {
+   "why": "test cases: real clips, the paid calls stood in",
+   "files": [
+    "tools/lib/social-genfilm-assemble-cases.mjs",
+    "tools/lib/social-motion-files-film-cases.mjs"
+   ]
+  },
+  {
+   "why": "live proof of an order; its shots go through the flow's ports",
+   "files": [
+    "tools/social-doors-live.mjs"
+   ]
+  },
+  {
+   "why": "reads a finished card picture and reports faults",
+   "files": [
+    "tools/lib/card-preview-command.mjs"
+   ]
+  },
+  {
+   "why": "rents the machine a site is visited on; makes nothing",
+   "files": [
+    "tools/lib/visit/rent.mjs"
+   ]
+  }
+ ]
+}

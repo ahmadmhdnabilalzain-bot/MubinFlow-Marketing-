@@ -1,0 +1,1650 @@
+{
+ "note": [
+  "Client lines held in English (LEDGER 4wa): lines added after their",
+  "group passed the Arabic gate. The group stays gated and unchanged;",
+  "a held line is shown in English in both languages until its Arabic",
+  "is written in the weekly upgrade, when it moves into ar.json,",
+  "en.json or the group file and leaves this file. Keyed like the",
+  "store: group, then key. English only, never Arabic letters."
+ ],
+ "lines": {
+  "app-logo": {
+   "title": [
+    "Your logo"
+   ],
+   "not-open": [
+    "Your logo ideas start once your order is pai",
+    "d."
+   ],
+   "waiting": [
+    "We are making your ideas. They show here whe",
+    "n ready."
+   ],
+   "set": [
+    "Set {n}"
+   ],
+   "no-picture": [
+    "The picture of this idea is not ready yet."
+   ],
+   "pick": [
+    "Pick this one"
+   ],
+   "picked": [
+    "Your pick"
+   ],
+   "pick-open": [
+    "You can change your pick for {minutes} more ",
+    "minutes."
+   ],
+   "pick-locked-note": [
+    "Your pick is locked."
+   ],
+   "more": [
+    "Ask for one more set"
+   ],
+   "feedback-title": [
+    "Tell us what to change"
+   ],
+   "about": [
+    "About which idea"
+   ],
+   "all": [
+    "All of them"
+   ],
+   "words": [
+    "In your own words"
+   ],
+   "send": [
+    "Send"
+   ],
+   "change-title": [
+    "Ask for a change"
+   ],
+   "piece": [
+    "Which piece"
+   ],
+   "piece-logo": [
+    "Logo"
+   ],
+   "piece-business-cards": [
+    "Business cards"
+   ],
+   "piece-signature": [
+    "Email signature"
+   ],
+   "piece-stamp": [
+    "Stamp"
+   ],
+   "fact": [
+    "This corrects a fact of mine, such as a phon",
+    "e number"
+   ],
+   "accept": [
+    "I accept these files"
+   ],
+   "files": [
+    "Your files"
+   ],
+   "download": [
+    "Download all files"
+   ],
+   "making": [
+    "We are making your files."
+   ],
+   "done": [
+    "Your files are ready."
+   ],
+   "asked": [
+    "What you asked"
+   ],
+   "saved": [
+    "Saved. We have it."
+   ],
+   "r-pick-locked": [
+    "Your pick is locked and cannot be changed no",
+    "w."
+   ],
+   "r-more-used": [
+    "You already asked for one more set."
+   ],
+   "r-no-third-set": [
+    "There is no third set. Tell us what to chang",
+    "e instead."
+   ],
+   "r-no-more-rounds": [
+    "Both change rounds for this piece are used."
+   ],
+   "r-unpaid": [
+    "This starts once your order is paid."
+   ],
+   "r-not-waiting": [
+    "Nothing waits for your acceptance now."
+   ],
+   "r-say-what": [
+    "Please write what you would like changed."
+   ],
+   "r-too-long": [
+    "Your words are too long. Please shorten them",
+    "."
+   ],
+   "r-card": [
+    "Please take card numbers out of your words."
+   ],
+   "r-owner-only": [
+    "Only the account owner can do this."
+   ],
+   "r-other": [
+    "That was not saved. Please try again."
+   ]
+  },
+  "app-home": {
+   "orders-unread": [
+    "We could not read your orders just now."
+   ],
+   "figure": [
+    "Now {actual} per 30 days · target {low} to ",
+    "{high} · plan since {date}"
+   ],
+   "figure-never": [
+    "No daily figure is read for this one."
+   ],
+   "not-started": [
+    "We have your order. We have not started yet."
+   ],
+   "figure-none": [
+    "We measure since {date}. No value yet."
+   ],
+   "figure-unstarted": [
+    "Not measured yet."
+   ],
+   "count": [
+    "{n} things wait for you. Each moves on once you ",
+    "pay, approve or answer it."
+   ]
+  },
+  "signup-change": {
+   "title": [
+    "You have an unpaid order"
+   ],
+   "own": [
+    "Change its dates"
+   ],
+   "more": [
+    "Keep it, and add another"
+   ]
+  },
+  "testimonial": {
+   "filed": [
+    "Filed from your answer, word for word: {",
+    "list}"
+   ],
+   "none": [
+    "We filed no testimonial from that answer",
+    "."
+   ],
+   "quote": [
+    "Not filed, put the exact words in quotat",
+    "ion marks: {text}"
+   ],
+   "name": [
+    "Not filed, who said it? Add the name: {t",
+    "ext}"
+   ],
+   "agreed": [
+    "Not filed, did they agree to it being sh",
+    "own? Add (agreed): {text}"
+   ],
+   "form": [
+    "Send it like this: \"words\" - Name (agree",
+    "d)."
+   ]
+  },
+  "signup-error": {
+   "order-replaced": [
+    "Dates changed: old page closed. Pay this o",
+    "rder."
+   ]
+  },
+  "site-forms": {
+   "full": [
+    "This form cannot take more messages today. Please try ",
+    "again tomorrow or contact the business another way."
+   ],
+   "digest": [
+    "{count} more enquiries from your website form"
+   ],
+   "card": [
+    "Please do not send a card number here. Remove it ",
+    "and send again. We never ask for card details."
+   ]
+  },
+  "profile": {
+   "title": [
+    "Your profile"
+   ],
+   "lead": [
+    "What we know about your business. Every service wo",
+    "rks from it."
+   ],
+   "empty": [
+    "Nothing here yet"
+   ],
+   "emptyBody": [
+    "What you tell us or send us in any chat or order a",
+    "ppears here."
+   ],
+   "business": [
+    "Your business"
+   ],
+   "documents": [
+    "Your documents"
+   ],
+   "read": [
+    "Points kept: {n}"
+   ],
+   "unread": [
+    "Not read yet"
+   ],
+   "change": [
+    "Change"
+   ],
+   "save": [
+    "Save"
+   ],
+   "remove": [
+    "Remove"
+   ],
+   "right": [
+    "That is right"
+   ],
+   "unsure": [
+    "Please confirm"
+   ],
+   "before": [
+    "Before: {words}"
+   ],
+   "page": [
+    "page {page}"
+   ],
+   "from.chat": [
+    "You told us in {ref}, {day}"
+   ],
+   "from.form": [
+    "From {ref}, {day}"
+   ],
+   "from.document": [
+    "From your document {ref}, {day}"
+   ],
+   "from.link": [
+    "From the page {ref}, {day}"
+   ],
+   "from.comment": [
+    "From your comment, {day}"
+   ],
+   "from.client-page": [
+    "You wrote this here, {day}"
+   ],
+   "from.brief": [
+    "From {ref}, {day}"
+   ],
+   "from.owner": [
+    "From {ref}, {day}"
+   ],
+   "area.business": [
+    "The business"
+   ],
+   "area.product": [
+    "What it does"
+   ],
+   "area.buyer": [
+    "Who buys"
+   ],
+   "area.today": [
+    "What they use today"
+   ],
+   "area.cost": [
+    "What that costs them"
+   ],
+   "area.difference": [
+    "Why you are different"
+   ],
+   "area.proof": [
+    "Proof"
+   ],
+   "area.brand": [
+    "Brand"
+   ],
+   "area.language": [
+    "Languages"
+   ],
+   "area.reach": [
+    "People to reach"
+   ],
+   "area.link": [
+    "Links"
+   ],
+   "area.answer": [
+    "Your answers"
+   ],
+   "area.wish": [
+    "How you like things"
+   ],
+   "area.refusal": [
+    "What you do not want"
+   ],
+   "area.not-yet": [
+    "Not ready yet"
+   ],
+   "add": [
+    "Add something"
+   ],
+   "addAbout": [
+    "What it is about"
+   ],
+   "also": [
+    "said {n} more time(s)"
+   ],
+   "both": [
+    "About {names}"
+   ],
+   "pages": [
+    "Pages: {n}"
+   ],
+   "full": [
+    "read in full"
+   ],
+   "partly": [
+    "Pages not read: {n}"
+   ],
+   "missed": [
+    "What was left out ({n})"
+   ],
+   "removeDocument": [
+    "Takes this out, with everything that came only from it."
+   ],
+   "removeAll": [
+    "Remove it all"
+   ]
+  },
+  "app-start-social": {
+   "language-of-your-posts": [
+    "Language of your posts"
+   ],
+   "english": [
+    "English"
+   ],
+   "arabic": [
+    "Arabic"
+   ],
+   "english-and-arabic": [
+    "English and Arabic"
+   ]
+  },
+  "app-pages": {
+   "problemTitle": [
+    "This page did not load"
+   ],
+   "problemBody": [
+    "Nothing is lost. Try again soon, or tell your manager."
+   ],
+   "maintenanceBody": [
+    "The service will be back in a few minutes. Your work ",
+    "is safe."
+   ]
+  },
+  "intake-logo-identity": {
+   "q.oldmark": [
+    "Are you changing from an old name or mark? If so, tell ",
+    "me what it is and what you want to keep."
+   ],
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "logo": {
+   "msg.working-time": [
+    "We are now working on {what}. We expect it in {time}."
+   ],
+   "msg.needs-you-time": [
+    "Your turn: please {step}. We carry on at once when ",
+    "you reply, and expect to finish in {time}."
+   ]
+  },
+  "social": {
+   "month.learnt": [
+    "What we have learnt about how you like things"
+   ],
+   "direction.title": [
+    "Pick the idea for this campaign"
+   ],
+   "direction.lead": [
+    "Choose one before we design anything. ",
+    "Every post will follow it."
+   ],
+   "direction.pick": [
+    "Our pick"
+   ],
+   "direction.choose": [
+    "Use this one"
+   ],
+   "direction.other": [
+    "Or tell us what you would rather"
+   ],
+   "direction.send": [
+    "Send"
+   ],
+   "direction.chosen": [
+    "The idea of this campaign"
+   ],
+   "learnt.title": [
+    "What we have learnt about how you like things"
+   ],
+   "learnt.lead": [
+    "We keep these for all your work. ",
+    "Remove any line that is not right."
+   ],
+   "learnt.empty": [
+    "Nothing yet. ",
+    "When you tell us what you like, it appears here."
+   ],
+   "learnt.said": [
+    "You said on {day}: ",
+    "{words}"
+   ],
+   "learnt.remove": [
+    "Remove"
+   ],
+   "learnt.facts": [
+    "About your business"
+   ],
+   "learnt.right": [
+    "That is right"
+   ],
+   "learnt.confirmed": [
+    "Confirmed"
+   ],
+   "lines.direction-choose": [
+    "Before we design anything, pick the idea for this campaign. {list} ",
+    "We would pick number {pick}. Tap one, or tell us what you would ",
+    "rather. With no answer in {hours} hours we use number {pick}."
+   ],
+   "lines.direction-reminder": [
+    "Your campaign idea is waiting for you. With no answer in {left} ",
+    "hours we use the one we recommended."
+   ],
+   "lines.direction-chosen": [
+    "Thank you. We are building your posts on this idea: {idea}"
+   ],
+   "lines.direction-silence": [
+    "We did not hear from you, so we are using the idea we recommended: ",
+    "{idea}"
+   ],
+   "lines.answer": [
+    "{answer}"
+   ],
+   "lines.comment-noted": [
+    "We have your note. Your post is unchanged: approve it, or tell us ",
+    "what to change."
+   ],
+   "lines.buyer-ask": [
+    "Before we write: tell us {list}. With no answer in a day we will ",
+    "draft it ourselves, for you to confirm, and carry on."
+   ],
+   "lines.wish-noted": [
+    "Noted for all your work from now on: {wish}"
+   ],
+   "lines.wish-replaced": [
+    "Noted: {wish} This replaces what you told us before: {old}"
+   ],
+   "lines.fact-check": [
+    "We want to have this right about you: {fact} Please confirm it or ",
+    "remove it on your list."
+   ],
+   "lines.making-one": [
+    "Payment received. We are writing and designing your ",
+    "first {count} posts now."
+   ],
+   "lines.month-making": [
+    "Payment received. We are making your whole month, ",
+    "{count} posts, now. It will be ready within 24 hours, by ",
+    "{by}, and your first post is planned for {first}."
+   ],
+   "lines.month-ready": [
+    "Your month is ready: {count} posts, each with its ",
+    "caption, hashtags, date and time. Sign in to approve them or ",
+    "tell us what to change. Posts with no answer in {hours} hours ",
+    "are approved for you."
+   ],
+   "lines.month-reminder": [
+    "A reminder: {count} of your posts are still ",
+    "waiting for you. With no answer they are approved for you in ",
+    "{left} hours."
+   ],
+   "lines.month-silence": [
+    "You did not answer in {hours} hours, so ",
+    "{count} of your posts were approved as agreed."
+   ],
+   "lines.month-late": [
+    "Your month is taking longer than the 24 hours we ",
+    "promised: {made} of {total} posts are ready. We are sorry. The ",
+    "rest will follow as soon as they are made."
+   ],
+   "lines.slot-moved": [
+    "Your post for {day} on {platform} was not ",
+    "approved in time, so it was not published. It moves to {to} at ",
+    "{time}."
+   ],
+   "lines.first-day-moved": [
+    "Your first publishing day is now {first}, so ",
+    "that it stays 5 working days after your payment."
+   ],
+   "month.title": [
+    "Your month"
+   ],
+   "month.lead": [
+    "Every post of your month is made and has its date and time. ",
+    "Approve a post or tell us what to change. A post with no ",
+    "answer in {hours} hours is approved for you."
+   ],
+   "month.calendar": [
+    "Calendar"
+   ],
+   "month.list": [
+    "Posts"
+   ],
+   "month.approve": [
+    "Approve"
+   ],
+   "month.change": [
+    "What should change?"
+   ],
+   "month.send": [
+    "Send your change"
+   ],
+   "month.hashtags": [
+    "Hashtags"
+   ],
+   "month.story": [
+    "Also shared as a story"
+   ],
+   "month.film": [
+    "Video"
+   ],
+   "month.at": [
+    "{day} at {time}"
+   ],
+   "month.status.waiting": [
+    "Waiting for you"
+   ],
+   "month.status.approved": [
+    "Approved"
+   ],
+   "month.status.revising": [
+    "Being changed"
+   ],
+   "month.status.held": [
+    "Still being made"
+   ],
+   "month.progress": [
+    "{made} of {total} posts are made."
+   ],
+   "month.deadline": [
+    "Your month is due by {by}."
+   ],
+   "month.empty": [
+    "Your month is not ready yet. It is made within 24 ",
+    "hours of payment."
+   ],
+   "month.moved": [
+    "Moved to a new slot because it was not approved in ",
+    "time."
+   ],
+   "month.first": [
+    "First post"
+   ],
+   "month.review": [
+    "Review closes {by}"
+   ],
+   "month.help": [
+    "Tap a day to jump to its post."
+   ],
+   "month.standin": [
+    "A placeholder picture stands in for this post."
+   ],
+   "start.firstday": [
+    "First publishing day"
+   ],
+   "start.firstday.after": [
+    "5 working days after you pay"
+   ],
+   "start.firstday.hint": [
+    "Choose the day your first post goes out, in ",
+    "Dubai time. It cannot be sooner than 5 working days after you ",
+    "pay (weekends and UAE public holidays do not count)."
+   ],
+   "start.firstday.save": [
+    "Save the day"
+   ],
+   "start.split": [
+    "Your 16 videos"
+   ],
+   "start.split.hint": [
+    "Choose how many of your 16 videos a month are ",
+    "motion reels and how many are cinematic reels. They must add up ",
+    "to 16. We use 8 and 8 if you do not choose."
+   ],
+   "start.split.motion": [
+    "Motion reels"
+   ],
+   "start.split.cinematic": [
+    "Cinematic reels"
+   ],
+   "start.split.save": [
+    "Save my split"
+   ],
+   "month.time.insights": [
+    "Time chosen from your account's own results."
+   ],
+   "month.time.default": [
+    "A starting time: we learn your best hours as ",
+    "your posts earn results."
+   ],
+   "lines.scripts-open": [
+    "Your month plan is ready. It shows every post with its day, ",
+    "time, hook, caption and hashtags. {count} video scripts wait for ",
+    "you: approve or edit each one by {by}. A script with no answer by ",
+    "then is approved as written. No video is made before its script is ",
+    "approved."
+   ],
+   "lines.scripts-closed": [
+    "The time for your video scripts has closed. {count} scripts ",
+    "with no answer were approved as written, and those videos are ",
+    "now being made."
+   ],
+   "lines.script-returned": [
+    "Your edit to the script for {day} on {platform} did not ",
+    "pass our checks, so it was not used: {why}. The script stays as ",
+    "it was. You can edit it again or approve it."
+   ],
+   "lines.script-approved": [
+    "Your script for {day} on {platform} is approved. The ",
+    "video is being made now."
+   ],
+   "lines.script-ready": [
+    "The script of your video for {day} on {platform} is ready. ",
+    "Approve it or tell us what to change. Nothing is made until ",
+    "you approve it."
+   ],
+   "lines.script-settled": [
+    "The script for {day} on {platform} is already ",
+    "approved, so this change was not used."
+   ],
+   "lines.month-making-plan": [
+    "Payment received. We are making your month plan now: ",
+    "every post with its day, time, hook, caption and hashtags, and ",
+    "the script of every video. Posts without a video will be ready ",
+    "within 24 hours, by {by}. Each video is made only after you ",
+    "approve its script. Your first post is planned for {first}."
+   ],
+   "month.plan.title": [
+    "Your month plan"
+   ],
+   "month.plan.lead": [
+    "Every post with its day, time, hook, caption and hashtags. ",
+    "Posts without a video are already made. A video is made only ",
+    "after you approve its script."
+   ],
+   "month.plan.window": [
+    "Approve or edit each video script by {by}. A script with ",
+    "no answer by then is approved as written."
+   ],
+   "month.script.label": [
+    "Video script"
+   ],
+   "month.script.approve": [
+    "Approve this script"
+   ],
+   "month.script.edit": [
+    "Or edit the script"
+   ],
+   "month.script.send": [
+    "Send my edit"
+   ],
+   "month.script.approved": [
+    "Script approved"
+   ],
+   "month.script.silence": [
+    "Approved as written: no answer in time"
+   ],
+   "month.script.returned": [
+    "Your last edit did not pass our checks and was not used: {why}."
+   ],
+   "lines.preview-wait": [
+    "Your post for {day} on {platform} is ready. Sign in to approve ",
+    "it or tell us what to change. Nothing is approved without your ",
+    "answer."
+   ],
+   "lines.revised-wait": [
+    "Your changed post for {day} on {platform} is ready. Sign in to ",
+    "approve it. Nothing is approved without your answer."
+   ],
+   "lines.reminder-wait": [
+    "A reminder: your post for {day} on {platform} is waiting for ",
+    "you. It stays waiting until you answer."
+   ],
+   "lines.month-ready-wait": [
+    "Your month is ready: {count} posts, each with its caption, ",
+    "hashtags, date and time. Sign in to approve them or tell us ",
+    "what to change. Nothing is approved without your answer."
+   ],
+   "lines.month-reminder-wait": [
+    "A reminder: {count} of your posts are still waiting for you. ",
+    "They stay waiting until you answer."
+   ],
+   "lines.direction-choose-wait": [
+    "Before we design anything, pick the idea for this campaign. ",
+    "{list} We would pick number {pick}. Tap one, or tell us what ",
+    "you would rather. We start when you answer."
+   ],
+   "lines.direction-reminder-wait": [
+    "Your campaign idea is waiting for you. We start your posts ",
+    "when you answer."
+   ],
+   "month.lead-wait": [
+    "Every post of your month is made and has its date and time. ",
+    "Approve a post or tell us what to change. Nothing is approved ",
+    "without your answer."
+   ],
+   "lines.window-changed": [
+    "Your answer time has changed. Nothing waiting for you is ",
+    "approved before {by}."
+   ],
+   "lines.window-changed-wait": [
+    "Your answer time has changed. Nothing waiting for you is ",
+    "approved without your answer."
+   ]
+  },
+  "ads-order": {
+   "belowMinimum": [
+    "Your {name} ads were not set up: the share of your budget ",
+    "for {name} is AED {daily} a day, and {name} needs at least ",
+    "AED {minimum} a day. Nothing was spent. Please raise the ",
+    "monthly budget so every platform you chose reaches its ",
+    "minimum, or drop {name}. We will then make a new plan and ",
+    "ask you to approve it."
+   ],
+   "retired": [
+    "Stopped, replaced by the new plan."
+   ]
+  },
+  "ads-run": {
+   "costClick": [
+    "Your {name} ads were paused after {days} days: each click ",
+    "was dearer than we expected, with AED {spent} of your own ",
+    "budget spent so far. Nothing was deleted. Tell us if you ",
+    "want them started again."
+   ],
+   "costThousand": [
+    "Your {name} ads were paused after {days} days: showing them ",
+    "was dearer than we expected, with AED {spent} of your own ",
+    "budget spent so far. Nothing was deleted. Tell us if you ",
+    "want them started again."
+   ]
+  },
+  "intake-website": {
+   "q.exports": [
+    "Would you like a video file of a moving scene to keep in your ",
+    "hand-off folder? Name the format (MP4 or WebM), the width (1280 ",
+    "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast ",
+    "files make the build much longer and heavier (1920 at 120 is the ",
+    "most we make). Say none if you do not need one."
+   ],
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "fx-marquee": {
+   "pause": [
+    "Pause moving text"
+   ],
+   "play": [
+    "Play moving text"
+   ]
+  },
+  "notices": {
+   "siteDeliveredTitle": [
+    "Your website is ready to download"
+   ],
+   "siteDeliveredBody": [
+    "It comes as a zip with simple steps to put it ",
+    "online."
+   ]
+  },
+  "order": {
+   "documents-wait": [
+    "Your website documents are ready. Read them and approve ",
+    "them once, so we can carry on."
+   ],
+   "auto.concept-cards": [
+    "your website ideas"
+   ],
+   "auto.build-match": [
+    "a check of your website against your picture"
+   ],
+   "auto.card-preview": [
+    "a first screen for each idea"
+   ],
+   "working-time": [
+    "We are now working on {what}. We expect it in {time}."
+   ],
+   "needs-you-time": [
+    "Your turn: please {step}. We carry on at once when you ",
+    "reply, and expect to finish in {time}."
+   ],
+   "waiting-us": [
+    "Your order is waiting on our side, so work on this step is ",
+    "not under way yet. We are working on it and you do not need ",
+    "to do anything. We will tell you when work starts."
+   ],
+   "looking-into-it": [
+    "Something on our side is holding your work. We are working on ",
+    "it and you do not need to do anything. We will tell you when ",
+    "it carries on."
+   ]
+  },
+  "delay": {
+   "still-trying": [
+    "We have not been able to finish {what} yet. We try again on our ",
+    "own, next in {time}. You do not need to do anything."
+   ],
+   "message-time": [
+    "There is a short delay with {what}. We are on it and ",
+    "expect to be back on track in {time}."
+   ],
+   "picture-composed": [
+    "We made one part of your site from your brand, type and ",
+    "screens, without a picture. You can ask for another picture ",
+    "when you check your site."
+   ]
+  },
+  "documents": {
+   "title": [
+    "Approve your website documents"
+   ],
+   "lead": [
+    "Read the three documents, then approve them with your confirming word."
+   ],
+   "brief": [
+    "Website brief"
+   ],
+   "sheet": [
+    "Arabic brand sheet"
+   ],
+   "copy": [
+    "Site copy"
+   ],
+   "page": [
+    "Page {path}"
+   ],
+   "english": [
+    "English"
+   ],
+   "arabic": [
+    "Arabic"
+   ],
+   "word": [
+    "Your confirming word"
+   ],
+   "approve": [
+    "Approve all three"
+   ],
+   "change": [
+    "Ask for a change to this document"
+   ],
+   "note": [
+    "What should change?"
+   ],
+   "send": [
+    "Send the change"
+   ],
+   "state-approved": [
+    "You approved this document."
+   ],
+   "state-change-asked": [
+    "Your change is with us. This document comes back to you for approval."
+   ],
+   "state-preparing": [
+    "This document is being prepared."
+   ],
+   "wait-all": [
+    "One approval opens when all three are with you."
+   ],
+   "err-wrong-word": [
+    "That is not the confirming word. Nothing was approved."
+   ],
+   "err-changed": [
+    "A document changed while you were reading. Read the new version first."
+   ],
+   "err-no-note": [
+    "Write what should change."
+   ],
+   "err-not-ready": [
+    "This cannot be done now. Nothing was changed."
+   ],
+   "done-approved": [
+    "Approved. Thank you."
+   ],
+   "done-sent": [
+    "Your change was sent."
+   ],
+   "owner-only": [
+    "Only the account owner can approve or ask for a change."
+   ],
+   "none-title": [
+    "Nothing to approve yet"
+   ],
+   "none": [
+    "Your website documents appear here when they are ready."
+   ],
+   "banner": [
+    "Your website documents wait for your approval"
+   ],
+   "banner-action": [
+    "Read and approve"
+   ]
+  },
+  "timeline": {
+   "title": [
+    "Your order so far"
+   ],
+   "empty": [
+    "Each step of your order will appear here, with its date."
+   ],
+   "open": [
+    "Open"
+   ],
+   "order-placed": [
+    "Order placed"
+   ],
+   "paid": [
+    "Payment received"
+   ],
+   "brief-signed": [
+    "You approved your brief"
+   ],
+   "brief-amended": [
+    "Your brief was updated"
+   ],
+   "concepts-shown": [
+    "Your concepts are ready"
+   ],
+   "concepts-asked": [
+    "You asked for five new concepts"
+   ],
+   "concept-picked": [
+    "You picked your concept"
+   ],
+   "pictures-made": [
+    "Your pictures were made"
+   ],
+   "build-started": [
+    "We started building your website"
+   ],
+   "build-finished": [
+    "Your website was built"
+   ],
+   "ready-for-review": [
+    "Your website is ready for your review"
+   ],
+   "change-asked": [
+    "You asked for a change"
+   ],
+   "approved": [
+    "You approved your website"
+   ],
+   "delivered": [
+    "Your website files were delivered"
+   ],
+   "site-live": [
+    "Your website went live"
+   ],
+   "concepts-written": [
+    "Your concept ideas were written"
+   ],
+   "concept-chosen": [
+    "You chose {name}"
+   ],
+   "group-changes": [
+    "{n} changes, last on {date}"
+   ],
+   "group-times": [
+    "{n} times, last on {date}"
+   ],
+   "next": [
+    "Now and next"
+   ],
+   "now": [
+    "Now"
+   ],
+   "done": [
+    "Done"
+   ],
+   "show-all": [
+    "Show all"
+   ],
+   "social-shown": [
+    "Your posts were ready for you to check"
+   ],
+   "social-changed": [
+    "You asked for a change to a post"
+   ],
+   "social-approved": [
+    "You approved a post"
+   ],
+   "documents-ready": [
+    "Your website documents are ready for your approval"
+   ],
+   "documents-changed": [
+    "You asked for a change to a website document"
+   ],
+   "documents-approved": [
+    "You approved your website documents"
+   ],
+   "social-briefed": [
+    "You confirmed your brief"
+   ],
+   "social-silence": [
+    "Posts approved because no answer came in time"
+   ],
+   "social-settled": [
+    "Every post of this order is approved"
+   ],
+   "logo-briefed": [
+    "You confirmed your logo brief"
+   ],
+   "logo-files": [
+    "Your logo files were made"
+   ],
+   "logo-checked": [
+    "Your logo files passed our final review"
+   ],
+   "logo-delivered": [
+    "Your logo files were delivered"
+   ],
+   "ads-linked": [
+    "Your ad accounts were connected"
+   ],
+   "ads-planned": [
+    "Your ad plan was made"
+   ],
+   "ads-built": [
+    "Your campaigns were set up, paused"
+   ],
+   "ads-changed": [
+    "You asked for a change to an ad"
+   ],
+   "social-delivered": [
+    "Your content package was delivered"
+   ],
+   "logo-shown": [
+    "Your logo ideas were ready"
+   ],
+   "logo-more": [
+    "You asked for more logo ideas"
+   ],
+   "logo-picked": [
+    "You picked your logo idea"
+   ],
+   "logo-changed": [
+    "You asked for a change to your logo"
+   ],
+   "logo-updated": [
+    "Your logo was updated"
+   ],
+   "logo-accepted": [
+    "You accepted your logo"
+   ],
+   "ads-shown": [
+    "Your adverts were ready for you to check"
+   ],
+   "ads-money": [
+    "You approved the advert budget"
+   ],
+   "ads-live": [
+    "Your adverts started running"
+   ],
+   "flow-social-brief": [
+    "Confirm your brief"
+   ],
+   "flow-social-payment": [
+    "Pay for your order, so work can start"
+   ],
+   "flow-social-make": [
+    "We make your posts"
+   ],
+   "flow-social-approve": [
+    "Check and approve your posts"
+   ],
+   "flow-social-deliver": [
+    "Your content package"
+   ],
+   "flow-logo-brief": [
+    "Confirm your brief"
+   ],
+   "flow-logo-payment": [
+    "Pay for your order, so work can start"
+   ],
+   "flow-logo-ideas": [
+    "We make your logo ideas"
+   ],
+   "flow-logo-pick": [
+    "Pick your logo idea"
+   ],
+   "flow-logo-kit": [
+    "We make your logo files"
+   ],
+   "flow-logo-accept": [
+    "Check and accept your logo"
+   ],
+   "flow-logo-deliver": [
+    "Your logo files"
+   ],
+   "flow-ads-payment": [
+    "Pay for your order, so work can start"
+   ],
+   "flow-ads-link": [
+    "Link your advert accounts"
+   ],
+   "flow-ads-plan": [
+    "We plan your budget"
+   ],
+   "flow-ads-creatives": [
+    "Check your adverts"
+   ],
+   "flow-ads-build": [
+    "We set up your campaigns"
+   ],
+   "flow-ads-money": [
+    "Approve the advert budget"
+   ],
+   "flow-ads-launch": [
+    "Your adverts start"
+   ],
+   "flow-with-us": [
+    "We are working on your change"
+   ],
+   "half-logo": [
+    "Your logo"
+   ],
+   "half-website": [
+    "Your website"
+   ]
+  },
+  "search": {
+   "title.cro-cta-missing": [
+    "No call to action found"
+   ],
+   "fix.cro-cta-missing": [
+    "Add one clear action (book, call, order, WhatsApp) ",
+    "near the top of the page."
+   ],
+   "title.cro-cta-below-fold": [
+    "The first call to action comes late in the page"
+   ],
+   "fix.cro-cta-below-fold": [
+    "Move one clear action into the first screen (a ",
+    "markup-order estimate, not a layout measure)."
+   ],
+   "title.cro-form-long": [
+    "Forms that ask for many fields"
+   ],
+   "fix.cro-form-long": [
+    "Ask only for what a reply needs (a name and one ",
+    "contact route); collect the rest after the first ",
+    "reply."
+   ],
+   "title.cro-no-trust-marks": [
+    "No trust marks on the home page"
+   ],
+   "fix.cro-no-trust-marks": [
+    "Show proof the client really holds: reviews, a ",
+    "licence number, a guarantee, years or clients ",
+    "served."
+   ],
+   "title.engine-raw-html-thin": [
+    "Pages that are nearly empty without script"
+   ],
+   "fix.engine-raw-html-thin": [
+    "Put the main text in the HTML itself; other search ",
+    "engines may not run script."
+   ],
+   "title.engine-bing-tag-missing": [
+    "No Bing Webmaster Tools tag on the home page"
+   ],
+   "fix.engine-bing-tag-missing": [
+    "If the site is not yet verified in Bing, add the ",
+    "msvalidate.01 tag (verification by file or DNS, ",
+    "which this audit cannot see, also counts)."
+   ],
+   "title.engine-video-no-markup": [
+    "Pages with a video and no VideoObject markup"
+   ],
+   "fix.engine-video-no-markup": [
+    "Add VideoObject JSON-LD (name, description, ",
+    "thumbnail, upload date) so video search can read ",
+    "the page."
+   ],
+   "title.store-no-product-schema": [
+    "Product pages with no Product markup"
+   ],
+   "fix.store-no-product-schema": [
+    "Add Product JSON-LD with an offer (price, AED, ",
+    "availability) that matches the page."
+   ],
+   "title.store-offer-incomplete": [
+    "Product markup missing its offer, price, currency ",
+    "or stock status"
+   ],
+   "fix.store-offer-incomplete": [
+    "Give each Product an offer with price, ",
+    "priceCurrency and availability."
+   ],
+   "title.store-currency-not-aed": [
+    "Product markup priced in a currency other than AED"
+   ],
+   "fix.store-currency-not-aed": [
+    "Check the currency: a store selling in the UAE ",
+    "names AED."
+   ],
+   "title.store-price-mismatch": [
+    "Price in the markup is not the price shown on the ",
+    "page"
+   ],
+   "fix.store-price-mismatch": [
+    "Make the markup read the same price the shopper ",
+    "sees."
+   ]
+  },
+  "site-frame": {
+   "faq": [
+    "Frequently asked questions"
+   ],
+   "notFoundTitle": [
+    "This page is not here"
+   ],
+   "notFoundText": [
+    "The address may be mistyped, or the page may have moved. ",
+    "You can carry on from the home page or contact us."
+   ],
+   "wrongName": [
+    "Please enter your name."
+   ],
+   "wrongEmail": [
+    "Please enter a full email address, such as ",
+    "name@company.ae."
+   ],
+   "wrongMessage": [
+    "Please write your message."
+   ]
+  },
+  "intake-organic-social": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-paid": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-paid-social": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-paid-search": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-search-keywords": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-search-optimisation": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-email-and-messaging": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-conversion": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "app-client-job": {
+   "held-step": [
+    "We are on it: this step is waiting on our side"
+   ],
+   "held-note": [
+    "Work on this step is not under way yet. We are working on it, ",
+    "and you do not need to do anything."
+   ]
+  },
+  "app-client-chat": {
+   "answers-in": [
+    "Thank you. Your answers are in. We will tell you when work ",
+    "on your order starts."
+   ]
+  },
+  "app-setup": {
+   "start-label": [
+    "Start of the period"
+   ],
+   "days-label": [
+    "Number of days"
+   ],
+   "days-hint": [
+    "The two sums below are for these days. Leave 30 if you are not ",
+    "sure."
+   ],
+   "period-fixed": [
+    "Your current period starts on {start} and runs for {days} days."
+   ]
+  },
+  "ads-crisis": {
+   "causeTitle": [
+    "Something people may be commenting about"
+   ],
+   "causeLead": [
+    "If something happened, such as a late delivery or a price ",
+    "change, tell us. We count it for seven days when we watch your ",
+    "comments. When comments turn, we pause your ads and replies ",
+    "until you lift the pause here."
+   ],
+   "alertSeen": [
+    "We have seen comments on {name} that complain or make serious ",
+    "claims. Your ads there are paused and no automatic reply goes ",
+    "out. Please read the comments and tell us the line you want. ",
+    "Nothing restarts by itself: when it is calm, lift the pause on ",
+    "your ads page. Silence never restarts it."
+   ],
+   "askCause": [
+    "Has something happened that people on {name} are commenting ",
+    "about? Tell us on your ads page."
+   ],
+   "liftTitle": [
+    "Your ads are paused"
+   ],
+   "liftSince": [
+    "Paused since"
+   ],
+   "liftWhere": [
+    "Paused"
+   ],
+   "liftWhy": [
+    "Why: comments that complain or make serious claims. Automatic ",
+    "replies are held too."
+   ],
+   "liftButton": [
+    "It is calm: start my ads again"
+   ],
+   "liftNote": [
+    "Ads start again at our next check, only within the budget you ",
+    "approved."
+   ],
+   "liftOther": [
+    "Another alarm also holds your ads: they start again when each ",
+    "one is lifted."
+   ],
+   "liftSaved": [
+    "Thank you. We have recorded that you lifted the pause."
+   ],
+   "causeAbout": [
+    "Where do the comments appear?"
+   ],
+   "causeAll": [
+    "Everywhere"
+   ],
+   "causeNote": [
+    "What happened?"
+   ],
+   "causeSend": [
+    "Tell us"
+   ],
+   "causeSaved": [
+    "Thank you. We have noted it."
+   ],
+   "causeFiled": [
+    "You told us"
+   ]
+  },
+  "connection": {
+   "lapsed": [
+    "Your {platform} connection has ended. Please open ",
+    "the app and connect {platform} again."
+   ]
+  },
+  "host-backup": {
+   "title": [
+    "Publishing is waiting for your backup"
+   ],
+   "titleDone": [
+    "Your backup is confirmed"
+   ],
+   "lead": [
+    "Publishing would write over files on your hosting that we ",
+    "cannot copy first. Make a backup in your host's control panel, ",
+    "then confirm it here."
+   ],
+   "files": [
+    "Files this covers"
+   ],
+   "tick": [
+    "I have made a backup of these files in my host's control ",
+    "panel."
+   ],
+   "confirm": [
+    "Confirm the backup"
+   ],
+   "confirmed": [
+    "Your confirmation is kept. Our team has been told that ",
+    "the site can be published."
+   ],
+   "ownerOnly": [
+    "Only the account owner can confirm the backup."
+   ],
+   "unknown": [
+    "We cannot list the files yet. Our team will send you the ",
+    "list."
+   ],
+   "untick": [
+    "Tick the box once the backup is made."
+   ],
+   "failed": [
+    "Your confirmation was not kept. Try again."
+   ]
+  },
+  "piece": {
+   "preview-wait": [
+    "A new piece is ready. Sign in to see it, then approve it or ",
+    "send your comments. You have two revision rounds on each ",
+    "piece. Nothing is approved without your answer."
+   ],
+   "reminder-wait": [
+    "A reminder: a piece is waiting for you. Sign in to approve it ",
+    "or send your comments. It stays waiting until you answer."
+   ]
+  },
+  "commerce-owner": {
+   "pageTitle": [
+    "Bookings and orders"
+   ]
+  }
+ }
+}

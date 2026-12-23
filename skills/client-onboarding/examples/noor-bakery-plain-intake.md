@@ -26,9 +26,9 @@ carousels, and the line says "this leaves out short films of you".
 ## Mina Grill: no footage
 Six small dark photos fail quality for a hero piece. Source per
 piece: opening announcement, a shoot (2 hours, Dubai Marina, photo
-and video, booked first); menu pieces, AI-made from the menu; the
+and video, booked first); menu pieces, made by smart tools from the menu; the
 voice-over reel needs a Khaleeji-Arabic voice artist, a real-world
-line for the costing desk. A reshoot is never in the free revision.
+line for the costing desk. A reshoot is never in the two revision rounds.
 
 ## Zahra Jewels: a product set
 30 pieces, 360 video wanted on 8. The set is 20 items, 5 in 360;

@@ -7,6 +7,7 @@ import {
   MarketingClientId,
   MarketingRole,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** What an inbox item asks of its reader. */
 export const MarketingInboxKind = z.enum([
@@ -19,7 +20,7 @@ export type MarketingInboxKind = z.infer<typeof MarketingInboxKind>;
 export const MarketingInboxRecipient = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("user"),
-    userId: text(1, 80),
+    userId: boundedText(1, 80, "id"),
     role: MarketingRole.refine((r) => r !== "operator",
       { message: "a client's user is not the operator" }),
   }),

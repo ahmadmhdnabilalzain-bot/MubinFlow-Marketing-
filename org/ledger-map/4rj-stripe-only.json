@@ -1,0 +1,12 @@
+[
+  {
+    "id": "4rj",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "apps/web/tests/stripe-only.test.ts",
+      "lab/w-q-pay-first/planted-faults.txt",
+      "docs/verification/pay-first-run.txt"
+    ]
+  }
+]

@@ -38,6 +38,8 @@
     "council-record",
     "website-concept",
     "concept-preview",
+    "concept-cards",
+    "card-preview",
     "website-concept-pictures",
     "website-motion-choice",
     "website-copy",
@@ -53,6 +55,7 @@
           "when": "the job upgrades an existing website",
           "whenId": "site-is-upgrade", "holdsWhen": "client" }
       ],
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -81,14 +84,32 @@
         { "artifact": "website-brief", "status": "signed-off" }
       ],
       "needsBrandSource": true,
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "feeds": ["website-copy", "website-concept-pictures"]
+    },
+    "concept-cards": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "needsPaid": true,
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["card-preview", "website-concept"]
+    },
+    "card-preview": {
+      "needs": [{ "artifact": "concept-cards", "status": "draft" }],
+      "needsPaid": true,
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-concept"]
     },
     "concept-preview": {
       "needs": [{ "artifact": "council-record", "status": "signed-off" }],
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -109,6 +130,7 @@
           "whenId": "brand-guidelines-ordered", "holdsWhen": "client" }
       ],
       "needsBrandSource": true,
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -121,7 +143,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "feeds": ["website-motion", "website-build"]
     },
     "website-copy": {
@@ -132,7 +154,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "feeds": ["website-build"]
     },
     "website-visuals": {
@@ -193,7 +215,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "brand-guidelines": {
       "needs": [],
@@ -264,7 +286,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "feeds": ["copy-deliverable"]
     },
     "creative-brief": {
@@ -335,7 +357,7 @@
       "cadence": "monthly",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "copy-deliverable": {
       "needs": [
@@ -361,7 +383,7 @@
         "released-paid-plan"
       ],
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "feeds": [
         "content-calendar",
         "landing-page-spec",
@@ -413,7 +435,7 @@
       "clientApproval": "unless-standing",
       "waivedBy": ["released-content-calendar", "released-paid-plan"],
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "feeds": ["video-brief"]
     },
     "production-plan": {
@@ -544,7 +566,7 @@
       "perPiece": ["video"],
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "feeds": ["social-report"]
     },
     "review-decision": {
@@ -588,7 +610,7 @@
       "cadence": "monthly",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "feeds": ["social-report"]
     },
     "video-brief": {
@@ -623,7 +645,7 @@
       "clientApproval": "unless-standing",
       "waivedBy": ["template-reexport-rules"],
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     }
   }
 }

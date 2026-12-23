@@ -4,6 +4,7 @@
 // holds only gates: a tiny floor of facts the business cannot run
 // without, the site survey for an upgrade, a second agent's recorded
 // "enough" on the current brief, and the client's own confirmation.
+import { MarketingArabicVariety } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { MarketingBrandSource } from "./marketing-brand-source";
 import {
@@ -13,15 +14,33 @@ import {
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
 import { MarketingSector } from "./marketing-reference-index";
+import { boundedData } from "./marketing-product-ids";
+import { MARKETING_RUNAWAY_ITEMS } from "./marketing-bounds";
+import {
+  MarketingPositioning, MarketingPositioningResearch,
+} from "./marketing-positioning";
 
 /** The services a client may pick at sign-up. */
-export const MARKETING_SIGNUP_SERVICES = ["website"] as const;
+export const MARKETING_SIGNUP_SERVICES = ["website", "logo-identity",
+  "organic-social", "search-optimisation", "paid-social"] as const;
 export const MarketingSignupService = z.enum(MARKETING_SIGNUP_SERVICES);
 export type MarketingSignupService = z.infer<typeof MarketingSignupService>;
 /** Services shown at sign-up as coming: not yet open to order (the
  * ones org/services.json marks as not available, sold to a client). */
-export const MARKETING_SIGNUP_COMING = ["search-optimisation",
-  "email-and-messaging", "conversion", "logo-identity"] as const;
+export const MARKETING_SIGNUP_COMING = ["email-and-messaging",
+  "conversion"] as const;
+
+/** One chat for each service of a client (LEDGER 4rw, 4rk): the
+ * website's keeps the client's own key, the others the client and the
+ * service. `ref` is a client, or `client/service`. */
+export const marketingChatKey = (client: string, service: string) =>
+  service === "website" ? client : `${client}/${service}`;
+export const marketingChatRef = (client: string, service?: string) =>
+  !service || service === "website" ? client : `${client}/${service}`;
+export const marketingChatSplit = (ref: string) => {
+  const [client = "", service = "website"] = ref.split("/");
+  return { client, service };
+};
 
 /** `upgrade`: the client has a site, which is surveyed. `new`: it has
  * none; no survey, and the conversation differs (LEDGER 4ls). */
@@ -37,7 +56,7 @@ const At = z.strictObject({ value: marketingData(600), at: Timestamp });
 
 /** A fact of the client's own site, from the survey. */
 export const MarketingSiteFinding = z.strictObject({
-  id: marketingData(40), fact: marketingData(400) });
+  id: boundedData(40, "id"), fact: marketingData(400) });
 export type MarketingSiteFinding = z.infer<typeof MarketingSiteFinding>;
 
 /** What the survey of the client's own site gave, kept short. */
@@ -49,7 +68,7 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
     byKind: z.array(z.strictObject({ kind: marketingData(20),
       of: z.number().int().min(0), read: z.number().int().min(0) })),
     homeTitle: marketingData(300, 0), homeWords: z.number().int().min(0),
-    homeHeadings: z.array(marketingData(200)).max(12),
+    homeHeadings: z.array(marketingData(200)),
     linkedAccounts: z.number().int().min(0),
     /** Whether the survey found a logo on the site (LEDGER 4lx): `yes`
      * on a strong hint (a logo in the header or navigation, or the
@@ -57,7 +76,7 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
      * `unknown` when it did not look or had only an og:image. */
     logoFound: z.enum(["yes", "no", "unknown"]).default("unknown"),
     /** The address of the logo found, the site copy for the brand. */
-    logoUrl: marketingData(400).optional(),
+    logoUrl: boundedData(400, "url").optional(),
     findings: z.array(MarketingSiteFinding) }),
   z.strictObject({
     read: z.literal(false), address: marketingData(400), at: Timestamp,
@@ -72,15 +91,15 @@ export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */
 export const MarketingIntakeUpload = z.strictObject({
-  name: marketingData(120), ref: marketingData(200),
+  name: marketingData(120), ref: boundedData(200, "id"),
   read: z.boolean(), summary: marketingData(1000, 0), at: Timestamp });
 export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
 
 /** The second agent's judgement of the draft brief, read cold. */
 export const MarketingIntakeReview = z.strictObject({
-  enough: z.boolean(), gaps: z.array(marketingData(400)).max(3),
+  enough: z.boolean(), gaps: z.array(marketingData(400)),
   /** Nice to have, never blocking. */
-  later: z.array(marketingData(400)).max(20).default([]),
+  later: z.array(marketingData(400)).default([]),
   by: z.literal("account-manager"), briefVersion: z.number().int().min(0),
   scenario: MarketingIntakeScenario, at: Timestamp });
 export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
@@ -88,15 +107,24 @@ export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
 /** The chat of one order. Key: the client. */
 export const MarketingIntakeChatState = z.strictObject({
   client: MarketingClientId,
+  /** The Arabic the client asked for (LEDGER 4rh); absent: formal. */
+  arabicVariety: MarketingArabicVariety.optional(),
   order: marketingData(100),
   service: MarketingIntakeService,
   status: z.enum(["open", "confirmed", "handed-over"]),
   /** Set when the site fact is known: an address is `upgrade`. */
   scenario: MarketingIntakeScenario.nullable(),
-  turns: z.array(Turn).max(500),
+  turns: z.array(Turn).max(MARKETING_RUNAWAY_ITEMS),
   floor: z.record(marketingData(40), At),
+  /** Answers already known, put in `floor` before the client spoke and
+   * still to be confirmed or corrected by the client: field -> where it
+   * came from. A field leaves this list when the client answers it. */
+  prefilled: z.record(marketingData(40), z.enum(["sign-up",
+    "site-study", "profile"])).optional(),
+  /** The product of the client this order is for (4yy, 4zq). */
+  product: marketingData(120).optional(),
   /** Reference sites the client named, with what they like (4pj). */
-  benchmarks: z.array(MarketingBenchmark).max(5).default([]),
+  benchmarks: z.array(MarketingBenchmark).default([]),
   /** The style direction the client picked when it named no sites. */
   directionPicked: marketingData(40).optional(),
   /** Which assets the client lacks; absent until recorded. */
@@ -107,7 +135,7 @@ export const MarketingIntakeChatState = z.strictObject({
   brief: z.record(marketingData(60), marketingData(2000)),
   /** Rises each time the brief changes; a review is of one version. */
   briefVersion: z.number().int().min(0),
-  uploads: z.array(MarketingIntakeUpload).max(40),
+  uploads: z.array(MarketingIntakeUpload).max(MARKETING_RUNAWAY_ITEMS),
   /** Whether the client has a brand; absent until the agent records it. */
   brandSource: MarketingBrandSource.optional(),
   /** The business sector, asked first (LEDGER 4ph, 4pi): the client's
@@ -120,6 +148,14 @@ export const MarketingIntakeChatState = z.strictObject({
    * for brand `none`, beside the survey finding none (LEDGER 4lx). */
   noLogoConfirmedAt: Timestamp.optional(),
   study: MarketingWebsiteStudy.nullable(),
+  /** What the research read of the buyer and the market (4ze). */
+  research: MarketingPositioningResearch.optional(),
+  /** Who buys and why the client is stronger, as it will be written
+   * from; each line with its client answer or source. */
+  positioning: MarketingPositioning.optional(),
+  /** Questions already followed up once after a vague answer. */
+  followedUp: z.array(marketingData(40)).max(MARKETING_RUNAWAY_ITEMS)
+    .optional(),
   /** The latest review of the brief, if any. */
   review: MarketingIntakeReview.optional(),
   /** The current brief has the reviewer's yes: the client may confirm. */
@@ -128,16 +164,27 @@ export const MarketingIntakeChatState = z.strictObject({
   notice: marketingData(1200, 0).optional(),
   confirmedAt: Timestamp.optional(),
   /** The file of the signed intake, once handed over. */
-  signedRef: marketingData(200).optional(),
+  signedRef: boundedData(200, "id").optional(),
   /** Each time the client changed the list after confirming: when,
    * why, and the signed intake file it superseded (kept, not deleted). */
   reopenings: z.array(z.strictObject({ at: Timestamp,
-    reason: marketingData(500), supersededRef: marketingData(200)
-      .optional() })).max(20).optional(),
+    reason: marketingData(500), supersededRef: boundedData(200, "id")
+      .optional() })).max(MARKETING_RUNAWAY_ITEMS).optional(),
   startedAt: Timestamp,
 });
 export type MarketingIntakeChatState =
   z.infer<typeof MarketingIntakeChatState>;
+
+/** One line of an upgrade's change list (LEDGER 4py): a product, page or
+ * service of the current site, kept, changed, removed or added. */
+export const MarketingChangeItem = z.strictObject({
+  kind: z.enum(["product", "page", "service"]),
+  action: z.enum(["keep", "change", "remove", "add"]),
+  name: marketingData(120),
+  was: marketingData(120).optional(),
+  status: z.enum(["live", "next", "coming"]).optional(),
+});
+export type MarketingChangeItem = z.infer<typeof MarketingChangeItem>;
 
 /** The signed intake: the client brief of the website service with
  * the website study attached, the reviewer's yes and the transcript's
@@ -153,7 +200,7 @@ export const MarketingSignedIntake = z.strictObject({
   signedAt: Timestamp,
   clientConfirmedAt: Timestamp,
   floor: z.record(marketingData(40), At),
-  benchmarks: z.array(MarketingBenchmark).max(5),
+  benchmarks: z.array(MarketingBenchmark),
   directionPicked: marketingData(40).optional(),
   assetsMissing: MarketingAssetsMissing,
   deliverables: MarketingDeliverables.extend({
@@ -161,6 +208,7 @@ export const MarketingSignedIntake = z.strictObject({
     confirmedAt: Timestamp }),
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
+  positioning: MarketingPositioning.optional(),
   brandSource: MarketingBrandSource.optional(),
   /** The client's business sector, asked first (LEDGER 4ph, 4pi): the
    * client's words, the sector id they resolve to, and whether the flow
@@ -170,6 +218,8 @@ export const MarketingSignedIntake = z.strictObject({
   sectorNew: z.boolean().optional(),
   noLogoConfirmedAt: Timestamp.optional(),
   websiteStudy: MarketingWebsiteStudy.nullable(),
+  /** An upgrade's change list against the current site (LEDGER 4py b). */
+  changeList: z.array(MarketingChangeItem).optional(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),
   transcript: z.strictObject({
     turns: z.number().int().min(1),

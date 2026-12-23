@@ -1,0 +1,26 @@
+{
+  "unit": "FIX-STUDIO-RENDERED",
+  "branch": "claude/fix-studio-rendered",
+  "sha": "dfc23258",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "(packages/studio) npx vitest run ; (.) node --test ...",
+      "output": "org/acceptance/runs/reopen/fix-studio-rendered-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/reopen/fix-studio-rendered-live.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "ui-bans: 5 unjudged finding(s) on studio sources",
+    "stylise frame budget fails under load (122 ms vs 120 ms)"
+  ],
+  "status": "reopened",
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/fix-studio-rendered-uibans.txt"
+}

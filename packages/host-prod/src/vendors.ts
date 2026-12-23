@@ -26,10 +26,10 @@ import {
 import type { Source } from "@payroll/marketing-field-library";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { choosePay } from "@payroll/marketing-pay-stripe";
-import { chooseTelr } from "@payroll/marketing-pay-telr";
 import { createPublicProvider } from "@payroll/marketing-public-provider";
 import { priceTable, type MeteredConfig } from "@payroll/marketing-queue";
 import { scriptedPay, type PayPort } from "@payroll/marketing-signup";
+import { paidRendersRefused } from "./paid-renders";
 import type { HostConfig } from "./config";
 import { ledgerService } from "./ledger";
 import type { HostClock } from "./clock";
@@ -56,9 +56,10 @@ export type Vendors = {
   whatsapp?: ReturnType<typeof createWhatsAppConnector>;
   /** The asset locks of each client, read by the gate (4db). */
   locks: LockBook;
-  /** The payment provider: Telr or Stripe when its secrets open. */
+  /** The payment provider: Stripe when its secrets open (LEDGER 4rj:
+   * Stripe only). */
   pay(scripted?: PayPort): Promise<{ port: PayPort;
-    name: "telr" | "stripe" | "scripted" }>;
+    name: "stripe" | "scripted" }>;
 };
 
 export type VendorDeps = {
@@ -135,6 +136,13 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
       slots[id] = slot(d.vault, c?.keySecret);
     }
   }
+  // said at start, for the operator: no queue or GPU purchase without it
+  const refused = paidRendersRefused();
+  if (refused) {
+    delete slots.fal;
+    delete slots.runpod;
+    d.parts.off("paid renders", refused);
+  }
   const rp = m.runpod;
   const shots = rp?.on && rp.blenderShots && rp.endpointId
     && slots.runpod?.ref ? { shotEngine: "runpod-blender" as const,
@@ -161,24 +169,13 @@ const withRows = (t: ReturnType<typeof priceTable>,
   rows: Record<string, PriceRow> = {}) => ({ ...t, models:
   { ...t.models, ...rows } });
 
-/** What the report says of payments: Telr first, then Stripe, and each
- * missing secret by name. */
+/** What the report says of payments: Stripe (the only provider,
+ * LEDGER 4rj), and each missing secret by name. */
 function payParts(d: VendorDeps) {
-  const t = d.config.vendors.telr, s = d.config.vendors.stripe;
-  const lacking = [t.storeSecret, t.authSecret, t.webhookSecret]
-    .map((n, i) => d.vault.has(n) ? undefined : n
-      ?? ["storeSecret", "authSecret", "webhookSecret"][i])
-    .filter((n): n is string => n !== undefined);
-  if (t.on && lacking.length === 0) {
-    d.parts.on("payments", `Telr hosted page, ${t.mode} mode`); return;
-  }
-  if (t.on) d.parts.notConnected("payments:telr", "Telr is on and "
-    + `lacks the secrets: ${lacking.join(", ")}`);
+  const s = d.config.vendors.stripe;
   if (s.on) gate(d, "payments", true, s.keySecret);
-  else if (!t.on) d.parts.off("payments",
-    "the scripted provider stands: no payment is taken");
-  else d.parts.notConnected("payments", "no provider opens: the "
-    + "scripted one stands and no payment is taken");
+  // in production the test provider is closed (livePayOnly)
+  else d.parts.off("payments", "Stripe is off: no payment is taken");
 }
 
 export function buildVendors(d: VendorDeps): Vendors {
@@ -201,17 +198,7 @@ export function buildVendors(d: VendorDeps): Vendors {
       today: () => d.time.iso().slice(0, 10),
       ...(d.http?.model ? { http: d.http.model } : {}) },
     pay: async (given) => {
-      const t = c.vendors.telr, s = c.vendors.stripe;
-      if (t.on) {
-        const r = await chooseTelr({ secrets: d.ports.secrets,
-          adapter: d.cap.adapter, holder: c.holder, mode: t.mode,
-          storeRef: d.vault.ref(t.storeSecret),
-          authRef: d.vault.ref(t.authSecret),
-          webhookRef: d.vault.ref(t.webhookSecret),
-          ...(t.webhookUrl ? { webhookUrl: t.webhookUrl } : {}) },
-        given ?? scriptedPay().port, d.http?.telr);
-        if (r.name === "telr") return r;
-      }
+      const s = c.vendors.stripe;
       const r = await choosePay({ secrets: d.ports.secrets,
         adapter: d.cap.adapter, holder: c.holder,
         keyRef: s.on ? d.vault.ref(s.keySecret) : undefined,

@@ -52,7 +52,7 @@ sum of platform claims therefore exceeds real orders.
    the ratio only after that check.
 4. Compute **blended efficiency (MER)**: total revenue divided by
    total marketing spend, all channels and fees included. Rimal:
-   AED 210,000 / AED 35,000 = 6.0 on media alone; with a retainer and
+   AED 210,000 / AED 35,000 = 6.0 on media alone; with a package and
    tools counted it is lower. State which basis you use.
 5. Divide each platform's claimed ROAS by the over-claim ratio to get
    a **deflated ROAS** for decisions. A claimed 4.2 with a ratio of

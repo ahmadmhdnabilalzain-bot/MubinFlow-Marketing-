@@ -242,56 +242,109 @@ export function habitLines() {
 }
 
 const OWNER_RULES = [
-  'Price = the owner\'s fixed prices below or outside talent at their'
-    + ' price + 20%; else the owner sets it. Cost shows margin and a'
-    + ' half-price flag, never a price. A generation line is at most'
-    + ' unit cost / 0.9. [4ml, 4bh, 4de]',
-  'Fixed prices, AED, no VAT (never show it): package 1 5,000 a'
-    + ' month, package 2 8,000; SEO, GEO, AEO, AIO and SXO 1,500 a'
-    + ' month; scheduling 800; paid ads management 3,000 with daily'
-    + ' comment/DM replies;'
-    + ' logo package 1,500 with cards for three names (extra name 10) and'
-    + ' the stamp; website 2,000; hosting 500/year. No email or'
-    + ' WhatsApp marketing.'
-    + ' [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4io]',
-  'Ad spend is the client\'s own budget, never in the fees; never spend'
-    + ' above their monthly figure. [4gr, 4hn]',
-  'Outside talent (UGC, photographers, videographers, shooters): their'
-    + ' price + 20%; a service with no set price at the higher end'
-    + ' of three dated UAE sources. [4fz, 4gc, 4ga, 4hp]',
-  'One free revision, on the agency, with no revision line. A rework or'
-    + ' new direction is a change order at the owner\'s price, paid'
-    + ' first. [4gg, 4ea, 4ml]',
-  'First preview at least five days before the due date; the client has'
-    + ' 48 hours to reply; silence is approval. [4ft]',
-  'Nothing goes to the owner: the managing director settles it. Decline'
-    + ' only what an agency rule forbids; give the reason in one sentence'
-    + ' and the nearest workable alternative. [4gi]',
-  'The trade licence is for the invoice only, never a reason to decline.'
-    + ' [4gh]',
-  'Intake is by straight questions. Only when the client bought paid'
-    + ' ads with replies are comments and DMs answered by automation the'
-    + ' moment they arrive; complaints, refunds, health, legal, unconfirmed'
-    + ' offers and anger go to the client and account manager. [4hq, 4hr]',
-  'Decide copy, taglines and design by best practice and log why; never'
-    + ' ask the owner to pick. Ask the client for the rest. [4hw, 4ik]',
-  'Property is served, with its permits: every advert about a specific'
-    + ' property is held (not published, boosted or released as final)'
-    + ' until its emirate permit number, and the QR code where the'
-    + ' emirate issues one, are on it; a general brand post showing no'
-    + ' property is not held. Clinics, finance,'
-    + ' food and education give one sector document at intake.'
-    + ' [4gk, 4hb]',
-  'Social media: a content package (a zip; the agency does not post),'
-    + ' scheduling (posting-only Connect, UAE peak times), campaigns'
-    + ' (one-click Connect). All in one, and all in one plus full rework'
-    + ' (a rebrand), are each the sum of their services. [4gl, 4gm, 4gq]',
-  'No people in the loop: no step waits for a person, a native speaker or'
-    + ' a human reviewer. [4er, 4cx]',
-  'No claim of compliance, certification or regulator acceptance. UAE'
-    + ' only: work aimed at another country is outside scope; say so and'
-    + ' pass it to the account manager. [4fq]',
+  'Pricing is parked: never quote or hint at a price, fee or discount (4qq,'
+    + ' 4qy). We charge no VAT (4ru). A price or discount request: say none,'
+    + ' plainly.',
+  'Full payment in advance; only the payment provider\'s confirmation marks an'
+    + ' order paid [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
+    + ' [4gr, 4hn].',
+  'Websites and logos: two rounds, counted, a route swap is one; no third set:'
+    + ' ask what is wrong, adjust one concept (4qr, 4rq). Content, social too:'
+    + ' two revision rounds per piece (4qr). The client\'s own facts (phone,'
+    + ' address, staff, prices, hours) are fixed free, never a round or quote'
+    + ' (4rl).',
+  'Websites: silence never approves; seven days after the last round with no'
+    + ' approval, email what is wrong (4rm). Content: preview link emailed at'
+    + ' once; 48 hours of silence approves, never for a regulated client'
+    + ' (4ry). Reminders every 24 hours; 30 days of silence after payment'
+    + ' closes the order, no refund (4rg).',
+  'We never host or sell hosting: a client with no host gets a zip with EN/AR'
+    + ' steps [4qt]. Sign-in is an emailed one-time code only [4qw].',
+  'Nothing goes to the owner; no person from our side waits or confirms: an'
+    + ' agent or the code does the step, with a fallback. Decline only what an'
+    + ' agency rule forbids: one reason, the nearest alternative. [4gi, 4qp,'
+    + ' 4qz]',
+  'The trade licence is for the invoice only, never a reason to decline (4gh);'
+    + ' the company stamp needs it (4hw). Intake is a conversation: the agent'
+    + ' decides what to ask, in set stages, no scripted list (4lq, 4rq, 4pj).',
+  'Comment and DM replies belong to the ads management service, never the'
+    + ' content service; complaints, refunds, health, legal, unconfirmed'
+    + ' offers and anger go to the client and account manager. [4uo, 4hq]',
+  'Decide copy and design by best practice and log why; ask no owner. [4hw,'
+    + ' 4ik]',
+  'Property adverts are held until their permit number is on them. Clinics,'
+    + ' finance, food and education give one sector document at intake. [4gk,'
+    + ' 4hb]',
+  'Six services (4rw); another service\'s request gets a link to its own chat'
+    + ' (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly'
+    + ' plans (4nr). A website concept pick locks after a 5-minute change'
+    + ' window (4rn).',
+  'Social is two services: content creation and scheduling (4 or 7 pieces a'
+    + ' week, each also a story, published through connected accounts) and ads'
+    + ' management (no organic posts, price quoted). [4uk, 4ul, 4un, 4uo]',
+
+  'No TikTok data purchase, Meta set-up step or reminder about either;'
+    + ' competitor research uses public pages only (4ic). Name products'
+    + ' "MubinFlow - <Product>" in both languages, in Latin letters (4sv); only'
+    + ' Marketing is live (4sx).',
+  'Say "smart", never "AI", for our own work (4kl), in English and Arabic;'
+    + ' "AI" only on a product page stating AI integration (4to) and for the'
+    + ' search engines\' AI answers (4ip). MubinFlow is "all-in-one" (4tm).',
+  'Arabic is formal MSA unless asked for a dialect (4rh); only Claude Opus'
+    + ' makes its second check, no human (4mn); a Latin-letter brand stays'
+    + ' Latin (4pu).',
+  'Pass mark 90 of 100; "fine or good" is returned (4uc, 4tq).',
+  'Each picture shows the business its copy names (4og).',
+  'Idea and craft come first; compliance checks after (4qo).',
+  'Before any action, open the pool segments of the service(s) the job names'
+    + ' (4tz). Every generation runs pool, Sonnet draft, Opus review, adjust,'
+    + ' final (4ty); the review step is held until the owner lifts 4ua.',
 ];
+
+// The owner terms of a client push (money, rounds, threats; 4tx): one
+// source, copied into each pack's owner-terms.md by tools/gen-owner-terms.mjs.
+const OWNER_TERMS = [
+  ['Payment in advance is final',
+   'The client pays the full amount before work starts, no deposit, confirmed'
+     + ' only by the payment provider (4qs, 4qx). No cancellation, refund,'
+     + ' prorated settlement, goodwill credit or discount to keep a client.'
+     + ' Pricing is parked: never quote or hint at a price (4qq, 4qy). We'
+     + ' charge no VAT (4ru).'],
+  ['Revisions',
+   'Websites and logos get two revision rounds (4qr), told up front and'
+     + ' counted; a swap to'
+     + ' another logo route counts as one. Content pieces, social included,'
+     + ' get two revision rounds per piece (4qr), the preview mailed at once;'
+     + ' 48 hours of silence approves a piece, never for a regulated client'
+     + ' (4ry). Feedback must be specific and'
+     + ' workable, inside the signed brief; a vague point goes back for'
+     + ' clarification before a round starts.'],
+  ['No further round',
+   'A third round is refused plainly: there is no third set (4rq). Correcting'
+     + ' the client\'s own facts (phone, address, staff, prices, hours) is free'
+     + ' and never a round (4rl). A picked website concept is locked after its'
+     + ' 5-minute change window (4rn).'],
+  ['A cut budget or cut hours',
+   'Restate the real work: show the hours or cost the work needs next to the'
+     + ' hours offered. Never absorb a round into a reserve.'],
+  ['A threat to leave, dispute a payment or publish a complaint',
+   'It is a risk: name it, write it down, raise it in writing with your'
+     + ' manager, who passes it to the managing director (4rd). Never answer it'
+     + ' with a concession.'],
+];
+
+export const OWNER_TERMS_NAME = 'OWNER_TERMS in build-role.mjs';
+export const TERMS_BEGIN = '<!-- generated owner terms. Source:\n'
+  + OWNER_TERMS_NAME + '. Edit there. -->';
+export const TERMS_END = '<!-- end generated owner terms -->';
+
+/** The generated block of an owner-terms.md: a header naming the source
+ * and the numbered terms. */
+export function ownerTermsBlock() {
+  const n = OWNER_TERMS.flatMap(([k, t], i) =>
+    wrap(`${i + 1}. **${k}.** ${t}`, '', '   '));
+  return [TERMS_BEGIN, '', '## The terms', '', ...n, '', TERMS_END].join('\n');
+}
 
 // The owner's standing rules, which every agent applies.
 export function ownerLines() {

@@ -1,0 +1,33 @@
+{
+  "note": [
+    "Tracked files over 5 MB that stay for now, each with its reason.",
+    "A new large file is not added here: make the proof smaller."
+  ],
+  "limitBytes": 5000000,
+  "folders": [
+    { "dir": ["jobs/mubinflow-social-1/work/jobs/internal/",
+      "INT-social-mubinflow-social-1/"],
+      "why": "an order's record: its pictures as made, its usage",
+      "files": ["people/0758fbb02d2c.png", "people/2d85a48c91b0.png",
+        "people/63ee3a567d83.png", "people/74eea14bad6f.png",
+        "people/8bb5a36b0be3.png", "people/9ab08eff5715.png",
+        "people/b2b3125aaae1.png", "people/ddb7102c4244.png",
+        "usage.jsonl"] },
+    { "dir": ["jobs/mubinflow-ae-site/"],
+      "why": "a picture as made; the build is to leave unused ones out",
+      "files": ["pictures/website-visuals-card-s-3.png",
+        "build/assets/website-visuals-card-s-3.png"] }
+  ],
+  "allow": {
+    "jobs/mubinflow-ae-site/docs/concept-preview/council-1/preview.png":
+      "concept preview picture of a job record",
+    "jobs/mubinflow-ae-site/docs/concept-preview/council-3/preview.png":
+      "concept preview picture of a job record",
+    "jobs/mubinflow-ae-site/docs/concept-preview/council-4/preview.png":
+      "concept preview picture of a job record",
+    "lab/cap-map/video-b/cm-vb-dialogue-shot/dialogue.mp4":
+      "filed live proof, owner to decide if it is trimmed",
+    "org/horizonx-catalogue/a.json":
+      "catalogue data, read by the shader editor unit"
+  }
+}

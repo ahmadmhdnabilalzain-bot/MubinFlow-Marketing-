@@ -1,0 +1,317 @@
+{
+ "version": 1,
+ "subject": "client:guide-dns",
+ "textHash": [
+  "8f1f4cf08324180252d5b46b0e0e28e0d8ab1476bc307243f545",
+  "e9e1e9d58e09"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-dns.title",
+   "ar": "سجلات DNS: كيف يجد اسم نطاقك موقعك الإلكتروني",
+   "en": "DNS records: how your domain name finds your website"
+  },
+  {
+   "id": "client.guide-dns.intro",
+   "ar": [
+    "سجلات DNS هي المدخلات التي تخبر الإنترنت بمكان ",
+    "موقعك. وتزوّدك جهة الاستضافة بالقيم، وتُدخلها في ",
+    "الموضع الذي تُحفظ فيه سجلات DNS لاسم نطاقك."
+   ],
+   "en": [
+    "DNS records are the entries that tell the internet ",
+    "where your website lives. Your host gives you the ",
+    "values. You enter them where your domain name's DNS ",
+    "records are kept."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s1",
+   "ar": [
+    "احصل على القيم من جهة الاستضافة. وتبيّن صفحة كل جهة ",
+    "أين تجدها. تحتاج إلى عنوان (سجل `A`) للاسم الرئيس ",
+    "واسم (سجل `CNAME`) للعنوان `www`."
+   ],
+   "en": [
+    "Get the values from your host. Each host page says ",
+    "where to find them. You need an address (an `A` ",
+    "record) for the main name and a name (a `CNAME` ",
+    "record) for `www`."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s2",
+   "ar": [
+    "حدّد الموضع الذي تُحفظ فيه سجلات DNS لديك. إنه ",
+    "الجهة التي تشير إليها خوادم الأسماء، وقد تكون شركة ",
+    "التسجيل أو جهة الاستضافة أو خدمة مثل Cloudflare. ",
+    "وإن لم تكن متأكدًا فاسأل شركة التسجيل."
+   ],
+   "en": [
+    "Find where your DNS records are kept. It is the ",
+    "company that your name servers point to. That may ",
+    "be your registrar, your host or a service such as ",
+    "Cloudflare. If you are unsure, ask your registrar."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s3",
+   "ar": [
+    "افتح إعدادات DNS هناك. وتبيّن لك صفحة شركة التسجيل ",
+    "في هذا الدليل الأزرار المطلوبة."
+   ],
+   "en": [
+    "Open the DNS settings there. Your registrar's page ",
+    "in this guide shows the buttons to use."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s4",
+   "ar": [
+    "احذف السجلات القديمة للأسماء نفسها إن كانت تشير إلى ",
+    "جهة أخرى، مثل صفحة مؤقتة؛ فوجود سجلين للاسم الواحد ",
+    "يسبب تعارضًا."
+   ],
+   "en": [
+    "Remove old records for the same names that point ",
+    "somewhere else, such as a temporary page. Two ",
+    "records for one name conflict."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s5",
+   "ar": [
+    "أضف سجل `A`: الاسم هو `@` (أو فارغ بحسب ما يعرضه ",
+    "مزوّدك) والقيمة هي العنوان الذي زوّدتك به جهة ",
+    "الاستضافة."
+   ],
+   "en": [
+    "Add the `A` record: the name is `@` (or blank, as ",
+    "your provider shows) and the value is the address ",
+    "from your host."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s6",
+   "ar": [
+    "أضف سجل `CNAME`: الاسم هو `www` والقيمة هي الاسم ",
+    "الذي زوّدتك به جهة الاستضافة."
+   ],
+   "en": [
+    "Add the `CNAME` record: the name is `www` and the ",
+    "value is the name your host gave you."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s7",
+   "ar": [
+    "احفظ. ثم انتظر؛ فقد يستغرق وصول التغيير إلى الجميع ",
+    "من بضع دقائق إلى 24 ساعة، وأحيانًا حتى 48 ساعة."
+   ],
+   "en": [
+    "Save. Then wait: a change can take from a few ",
+    "minutes to 24 hours, and sometimes up to 48 hours, ",
+    "to reach everyone."
+   ]
+  },
+  {
+   "id": "client.guide-dns.n1",
+   "ar": [
+    "لا تغيّر سجلات البريد الإلكتروني (`MX` و`TXT`) ما ",
+    "لم يطلب منك مزوّد بريدك ذلك؛ فتغييرها قد يوقف بريدك."
+   ],
+   "en": [
+    "Leave email records (`MX` and `TXT`) alone unless ",
+    "your email provider asks you to change them. ",
+    "Changing them can stop your email."
+   ]
+  },
+  {
+   "id": "client.guide-dns.n2",
+   "ar": [
+    "لا يقبل معظم المزوّدين سجل `CNAME` على الاسم الرئيس ",
+    "المجرد. والجهات التي تدعم الاسم المجرد تعطيك بدلًا ",
+    "من ذلك سجل `A` أو سجل `ALIAS` أو `ANAME`."
+   ],
+   "en": [
+    "A `CNAME` record cannot sit on the bare name at ",
+    "most providers. Hosts that support the bare name ",
+    "give an `A` record, or an `ALIAS` or `ANAME` ",
+    "record, for it instead."
+   ]
+  },
+  {
+   "id": "client.guide-dns.n3",
+   "ar": [
+    "أبقِ مدة الصلاحية (`TTL`) على قيمتها الافتراضية ما ",
+    "لم تطلب جهة الاستضافة غير ذلك."
+   ],
+   "en": [
+    "Leave the lifetime (`TTL`) at its default unless ",
+    "your host says otherwise."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:36:22.195Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "8f1f4cf08324180252d5b46b0e0e28e0d8ab1476bc307243f545",
+    "e9e1e9d58e09"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-dns.s2",
+       "excerpt": "متأكدًا",
+       "message": [
+        "word_use_0005_muta2akid: يفضل أن يقال:\n        ",
+        "\"متحقِّقا\"\n        \"متيقِّنا\"\nمتيقن أو متحقق بدلا ",
+        "من متأكد"
+       ],
+       "fix": "متحقِّقا",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-dns.s5",
+       "excerpt": "بحسب",
+       "message": [
+        "worduse_0067_bihasabi: \n        ويفضل أن يقال:\n     ",
+        "   \"حَسَبَ\"\n        \"تَبَعاً لـِ\"\n        \"طِبْقاً ",
+        "لـِ\"\n        \"وَفْقاً لـِ\"\n        \"بمقتضى\"\n        ",
+        "\"بمُوْجب\"\n        \"بناءً على\"\n        \"استناداً ",
+        "إلى\"\n        \"عملاً بـ\"\n        \"انطلاقاً من\"\n      ",
+        "  (ترجمة غير صحيحة لـ According to)\n        حَسَبُ ",
+        "الشيءِ: قَدْرُه وعددُه، فيقال على الصواب:حَسَبَ ما ",
+        "ذُكر. وليكن عملك بحَسَبِ ذلك: أي على وفاقه وعدده.\n  ",
+        "    "
+       ],
+       "fix": "حَسَبَ",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-dns.intro",
+       "excerpt": "المدخلات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-dns.s2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«متأكدًا» is standard Modern Standard Arabic in ",
+        "everyday and formal use. The tool's «متحقِّقًا» is ",
+        "a style preference, not an error, and it does not ",
+        "mislead the reader."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«بحسب ما يعرضه مزوّدك» means \"as your provider ",
+        "shows\", which is correct. The tool's objection to ",
+        "«بحسب» as a calque of \"according to\" is a purist ",
+        "preference, not a fault."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«المدخلات» is a correct plural of «مدخل» and is in ",
+        "current use for \"entries\". It is only missing from ",
+        "the camel lexicon, and the meaning is clear."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«خوادم» is the correct broken plural of «خادم» and ",
+        "is the standard term for servers. «خوادم الأسماء» ",
+        "is the usual rendering of \"name servers\". The ",
+        "lexicon gap does not make it an error."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:35:55.483Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«متأكدًا» is standard Modern Standard Arabic for ",
+        "\"sure\", in common use in formal writing. The ",
+        "checker's suggestion is a purist preference, not a ",
+        "fault."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«بحسب» is accepted Modern Standard Arabic for \"as, ",
+        "according to\". The checker's suggested alternatives ",
+        "are a style preference, not a fault."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«المدخلات» is the plural of «مُدخَل» (entry, input) ",
+        "and is established technical Modern Standard ",
+        "Arabic. The flag is a gap in the checker's lexicon, ",
+        "and the word matches \"entries\" in the English."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«خوادم» is the standard plural of «خادم» (server). ",
+        "«خوادم الأسماء» is the usual term for \"name ",
+        "servers\". The flag is a gap in the checker's ",
+        "lexicon."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:36:22.195Z"
+    }
+   ]
+  }
+ ]
+}

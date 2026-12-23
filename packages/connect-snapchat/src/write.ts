@@ -12,7 +12,10 @@ import type { SnapCtx } from "./ctx";
 import { once } from "./ledger";
 import { planOf } from "./plan";
 import { snapPublish, snapRemove } from "./publish";
-import { nowMs, openSession } from "./session";
+import { clockMs, noClock, openSession } from "./session";
+
+/** The states a post holds once it is cleared to go out. */
+const APPROVED: readonly string[] = ["ready", "scheduled", "publishing"];
 
 type Writes = Pick<MarketingConnector, "publish" | "removePost">;
 const bad = (m: string) => marketingRefuse("invalid-input", m);
@@ -33,12 +36,17 @@ async function publish(ctx: SnapCtx, client: string,
   const post = p.value;
   if (post.client !== client) return marketingRefuse("client-mismatch",
     "that post belongs to another client");
+  if (!APPROVED.includes(post.state)) return marketingRefuse(
+    "not-permitted", `a post in state "${post.state}" is not approved, `
+    + "so it is not published");
   if (post.platform !== "snapchat") return marketingRefuse(
     "operation-not-offered", `${post.platform} is not published to here`);
   if (post.words !== undefined && !marketingIsPlainText(post.words)) {
     return bad("words that could hold a card number");
   }
-  const plan = planOf(post, await nowMs(ctx));
+  const nowAt = await clockMs(ctx);
+  if (nowAt === undefined) return noClock();
+  const plan = planOf(post, nowAt);
   if ("refuse" in plan) return marketingRefuse(plan.code ?? "invalid-input",
     `Snapchat: ${plan.refuse}`);
   const o = await openSession(ctx, client);

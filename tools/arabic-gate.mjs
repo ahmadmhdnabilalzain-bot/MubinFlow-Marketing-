@@ -11,12 +11,22 @@
 //   node tools/arabic-gate.mjs index    (write src/guide-records.ts)
 //   node tools/arabic-gate.mjs run <subject> --job INT-w-arabic
 //        --jobs-root <dir> [--out dir] [--log file] [--apply yes]
-// Subjects: a guide id, `common`, `plain`, or `messages:<file>:<prefix>`
-// (the strings of an apps/web messages file under a key prefix).
+//        [--brand name]   (the brand kept in Latin letters, LEDGER 4pu)
+//   node tools/arabic-gate.mjs run client:<group> --tier tools   (4vq:
+//        the open-source checkers alone, no seat, no spend; files the
+//        record and writes gated.json)
+//   node tools/arabic-gate.mjs gated   (gated.json from passing records)
+// Subjects: a guide id, `common`, `plain`, `messages:<file>:<prefix>`
+// (the strings of an apps/web messages file under a key prefix), or
+// `client:<group>` (a group of org/client-arabic/, the client-facing
+// Arabic that code reads; its record is filed in org/client-arabic/
+// records/ and the group is then added to org/client-arabic/gated.json).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { applyToFiles } from "./lib/arabic-apply.mjs";
+import { runToolsTier, writeGated } from "./lib/arabic-tools-gate.mjs";
+import { withScope } from "./lib/judging-hold.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = (p) => pathToFileURL(path.join(ROOT, p)).href;
@@ -59,6 +69,14 @@ export async function linesOf(subject) {
   if (subject === "plain") return dc.marketingPlainArabicLines();
   const g = dc.MARKETING_GUIDES.find((x) => x.id === subject);
   if (g) return dc.marketingGuideArabicLines(g);
+  const cg = /^client:([a-z-]+)$/.exec(subject ?? "");
+  if (cg) {
+    const st = await import(SRC(
+      "packages/contract/src/marketing-client-arabic.ts"));
+    const l = st.marketingClientArabicLines(cg[1]);
+    if (l.length === 0) throw new Error(`no group ${cg[1]}`);
+    return l;
+  }
   const m = /^messages:([^:]+):(.+)$/.exec(subject ?? "");
   if (m) {
     const dir = path.join(ROOT, "apps/web/src/messages");
@@ -103,6 +121,9 @@ function applyAll(lines, changed) {
   }
 }
 
+/** The brand every platform text keeps in Latin letters (LEDGER 4pu). */
+export const PLATFORM_BRAND = "MubinFlow";
+
 async function run(subject, f) {
   const gate = await import(SRC("packages/arabic-gate/src/index.ts"));
   const lines = await linesOf(subject);
@@ -117,13 +138,16 @@ async function run(subject, f) {
     path.join(ROOT, "org/runtime.json"), "utf8")));
   const seat = (name, role, model) => gate.marketingClaudeSeat(name,
     { ...o, role }, model);
-  const r = await gate.marketingArabicApproved({ subject, lines, known }, {
+  const keptBrand = { name: f.brand ?? PLATFORM_BRAND };
+  const r = await gate.marketingArabicApproved({ subject, lines, known,
+    keptBrand }, {
     editor: seat("arabic-editor", "arabic-editor", rt.editor),
     second: seat("arabic-second", "arabic-editor", rt.second),
     writer: seat("writer", "copywriter", rt.editor),
   });
   const out = f.out ?? (subject.startsWith("messages:")
-    ? path.join(ROOT, "apps/web/src/messages/arabic-records") : RECORDS);
+    ? path.join(ROOT, "apps/web/src/messages/arabic-records")
+    : subject.startsWith("client:") ? CLIENT_RECORDS : RECORDS);
   fs.mkdirSync(out, { recursive: true });
   const file = path.join(out, `${subject.replace(/[^a-z0-9.-]+/gi, "_")}.json`);
   fs.writeFileSync(file, gate.marketingArabicRecordJson(r.record));
@@ -140,15 +164,26 @@ async function run(subject, f) {
   // run starts from them, and the held record is never served.
   if (f.apply === "yes" && changed.length > 0) {
     if (subject.startsWith("messages:")) applyMessages(changed);
-    else applyAll(lines, changed);
+    else if (subject.startsWith("client:")) {
+      console.log("  client lines: set the changed lines in "
+        + "org/client-arabic/ar.json by hand (they wrap at 80)");
+    } else applyAll(lines, changed);
   }
   return r.approved ? 0 : 3;
 }
 
+const CLIENT_RECORDS = path.join(ROOT, "org/client-arabic/records");
 const RECORDS = path.join(ROOT,
   "packages/domain-connect/guides/arabic-records");
 const recordFile = (s) => path.join(RECORDS,
   `${s.replace(/[^a-z0-9.-]+/gi, "_")}.json`);
+
+/** A served line holding the brand in Arabic letters (LEDGER 4pu). */
+export async function keptProblems(gate, lines) {
+  return gate.marketingKeptBrandFaults(lines.map((l) => ({ id: l.id,
+    ar: l.ar })), { name: PLATFORM_BRAND }).map((x) => `${x.line}: ${
+    x.message}`);
+}
 
 /** Whether each filed record passes for the text now in the source. */
 async function verify() {
@@ -161,7 +196,8 @@ async function verify() {
     const rec = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8"))
       : null;
     const why = rec === null ? ["no record"]
-      : gate.marketingArabicRecordProblems(rec, await linesOf(s));
+      : [...gate.marketingArabicRecordProblems(rec, await linesOf(s)),
+        ...await keptProblems(gate, await linesOf(s))];
     console.log(`${s}: ${why.length === 0 ? "PASS" : `NOT SERVED (${
       why.join("; ")})`}`);
     bad += why.length > 0;
@@ -201,14 +237,17 @@ export async function main(argv) {
     return 0;
   }
   if (cmd === "verify") return verify();
+  if (cmd === "gated") return writeGated();
   if (cmd === "index") return writeIndex();
   if (cmd === "lines") {
     for (const l of await linesOf(subject)) console.log(JSON.stringify(l));
     return 0;
   }
   if (cmd === "run") {
+    if (flags.tier === "tools") return runToolsTier(subject);
     if (!flags.job) throw new Error("--job is required (INT-<name>)");
-    return run(subject, flags);
+    // 4vr: the owner lifted the judging hold for this scope only.
+    return withScope("arabic-gate", () => run(subject, flags));
   }
   throw new Error("usage: list | lines <subject> | run <subject> --job ...");
 }

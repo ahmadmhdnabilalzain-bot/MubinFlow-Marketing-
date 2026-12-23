@@ -1,0 +1,25 @@
+{
+  "unit": "W-WEB-FIX-SITE",
+  "branch": "claude/w-web-fix-site",
+  "sha": "a22ddf8fa",
+  "date": "2026-12-21",
+  "ledger": [
+    "4xn",
+    "4xp",
+    "4xq"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --test tools/web-fix-site.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/w-web-fix-site-checks.txt"
+    }
+  ],
+  "live": "docs/verification/w-web-fix-site.txt",
+  "visual": "n/a",
+  "review": "lead read",
+  "gaps": [
+    "font paint time on WebGL pages: software GL only (needs GPU)"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps"
+}

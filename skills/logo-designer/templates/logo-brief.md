@@ -1,7 +1,7 @@
 # Template: logo-brief
 
 Artifact id `logo-brief`. Producer: Logo Designer. Sign-off: `creative-
-director`. The discovery answers for a logo sold alone.
+director`. The discovery answers for the logo package.
 
 ```
 # Logo brief (`logo-brief`)
@@ -45,8 +45,8 @@ director`. The discovery answers for a logo sold alone.
   check-plan.md))
 
 ## Trade mark note
-- The search is the client's own step, not ours; not legal advice; no
-  claim that a mark is available, unique or registrable
+- The search is the client's own step, not ours; the statement is in
+  the [trade mark hand-over](../frameworks/trade-mark-hand-over.md)
 
 ## Open items
 | Item | Owner | Due |

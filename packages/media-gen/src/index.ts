@@ -3,6 +3,7 @@
 // studio's). A paid call is checked in full first, made once, stored
 // through Files and recorded as made. Nothing is bought unless the
 // host connected a key through the Secrets port.
+import { paidJobsDir } from "../../../tools/lib/paid-jobs.mjs";
 import {
   marketingOk, marketingRefuse, type MarketingMedia,
   type MarketingMediaRequest,
@@ -36,8 +37,13 @@ export {
 export { falCost } from "./fal-cost";
 export type { CostFacts } from "./fal-cost";
 export { falAdapter, falSpec } from "./adapter-fal";
+export {
+  falVoice, planFalDub, planFalSpeech, runFalDub, runFalSpeech,
+  voiceProvider, FAL_VOICE_MODEL,
+} from "./fal-speech";
 export { planFal } from "./fal-plan";
-export { planFalEndpoint, planFalOp, runFalOp } from "./fal-run";
+export { planFalEndpoint, planFalOp, resumeFalJob, runFalOp }
+  from "./fal-run";
 export type { FalInputs } from "./fal-run";
 export type { FalOp } from "./fal-run";
 export { pickNb3Size } from "./fal-sizes";
@@ -114,7 +120,7 @@ export { createFirstShot } from "./first-shot";
 export type {
   FirstShotDeps, FirstShotGate, FirstShotUse,
 } from "./first-shot";
-export { routeGuard, withinCap } from "./route-guard";
+export { routeGuard } from "./route-guard";
 export { elevenTools } from "./route-eleven";
 export type { DubJob, RecordingRef } from "./route-eleven";
 export { RUNPOD_STUDIO_PRICES } from "./prices-runpod-studio";
@@ -182,13 +188,16 @@ async function make(o: GeneratingMediaOptions, client: string,
     pass.message);
   const timeoutMs = o.timeoutMs ?? 600_000;
   const out = await p.adapter.generate({ client, key: k.key, timeoutMs,
+    ...(r.planId ? { planId: r.planId } : {}),
     ...(o.jobGuard ? { join: o.jobGuard.join } : {}),
     http: withTimeout(o.http ?? fetchHttp, timeoutMs),
     ...(relay === undefined ? {} : { relay }),
     filmDelivery: o.filmDelivery ?? "inline", sleep: o.sleep ?? sleepReal,
+    ...(o.jobs || !o.http ? { jobs: o.jobs ?? paidJobsDir() } : {}),
     ceilings: o.ceilings ?? {},
     ...(o.keepSeconds === undefined ? {} : { keepSeconds: o.keepSeconds }),
-    references: refs.references }, r, p.sheet);
+    references: refs.references,
+    work: `${r.piece}:${r.stepId ?? ""}` }, r, p.sheet);
   if (!out.ok && out.code === "not-connected") {
     return marketingRefuse("not-connected" as const,
       `${p.adapter.provider} did not accept the key in the secret "${
@@ -209,6 +218,7 @@ async function store(o: GeneratingMediaOptions, client: string,
   const at = await o.clock.now();
   const put = await storePictures(o.files, client, made);
   if (!put.ok) return lost(put.failed);
+  made.stored?.();
   if (!at.ok) return lost();
   const first = put.pictures[0]!.ref;
   const retention = made.providerRequestId === undefined ? undefined
@@ -310,3 +320,24 @@ export {
   applyUploads, makeUpload, sniff, UPLOAD_CAPS, uploadRecords,
 } from "./fal-upload";
 export type { Upload, UploadKind, UploadRecord } from "./fal-upload";
+export { findSpeaker, lineLanguage, planVoices } from "./storyboard-voice";
+export type { VoiceJob, VoicePlan } from "./storyboard-voice";
+export {
+  dubAudio, dubThenRelip, planRelip, RELIP_PROMPT, relipFilmCheck,
+  relipLimits,
+} from "./dub-relip";
+export type { DubAudioArgs, DubRelipArgs, RelipArgs } from "./dub-relip";
+export { joinVoices } from "./film-voice-join";
+export type {
+  JoinOptions, JoinOut, VoicedBoard, VoicedTake, VoiceSlice,
+} from "./film-voice-join";
+export {
+  dialogueLimits, dialoguePrompt, fitDialogue, planDialogueShot,
+  runDialogueShot,
+} from "./dialogue-shot";
+export type {
+  DialogueArgs, DialogueModel, DialoguePlan, Fit as DialogueFit, Speaker,
+} from "./dialogue-shot";
+export { checkDialogue } from "./dialogue-check";
+export type { DialogueCheckIn, DialogueReport } from "./dialogue-check";
+export type { PaidJob } from "./types";

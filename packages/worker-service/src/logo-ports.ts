@@ -1,0 +1,153 @@
+// The logo order as the order job's door (WebsiteOrderPorts): what an
+// order's events say is the state (logo-order.ts); each automatic step
+// is run by a maker the host gives (routes, adjust, revise, fix, kit,
+// gates, approval, delivery) and recorded as one event. The makers
+// are tools made over the real agents and files (tools/lib/logo-*.mjs);
+// tests stand in. A maker's refusal holds the step and says why.
+import { fileHandOver, openClientRecord } from "./client-memory";
+import {
+  logoState, setsMade, revisionsPending, CLIENT_STEPS, PAID_STEPS,
+  MAX_ROUNDS, type LogoEvent,
+} from "./logo-order";
+import type { JobEnv, JobRan } from "./jobs";
+import type { JobRow } from "./jobs-table";
+import type { JobResult, WebsiteOrderPorts } from "./types";
+import { logoClientSteps } from "./logo-client";
+import { logoWords } from "./logo-words";
+import { ordersOf } from "./website-order";
+
+export interface LogoEvents {
+  orders(client: string): Promise<string[]>;
+  list(client: string, order: string): Promise<LogoEvent[]>;
+  add(client: string, order: string, e: LogoEvent): Promise<void>;
+}
+
+export type Made = JobResult;
+/** The makers: each does its work and answers ok or says why not. */
+export interface LogoMakers {
+  routes(c: string, o: string, set: number): Promise<Made>;
+  /** `said`: the client's own words for this run, oldest first. */
+  adjust(c: string, o: string, said?: string[]): Promise<Made>;
+  revise(c: string, o: string, said?: string[]): Promise<Made>;
+  fix(c: string, o: string, said?: string[]): Promise<Made>;
+  kit(c: string, o: string): Promise<Made & { languages?: string[] }>;
+  gates(c: string, o: string): Promise<Made>;
+  approve(c: string, o: string): Promise<Made>;
+  deliver(c: string, o: string): Promise<Made>;
+  maySpend(c: string, o: string, step: string):
+  Promise<{ ok: true } | { ok: false; reason: string }>;
+}
+
+export function logoOrderPorts(ev: LogoEvents, m: LogoMakers,
+  now: () => string): WebsiteOrderPorts {
+  return {
+    orders: (c) => ev.orders(c),
+    state: async (c, o) => {
+      const list = await ev.list(c, o);
+      const st = logoState(list, now());
+      // a step asked for again is a new round, never the one done
+      const n = madeBefore(st.step, list);
+      return n > 0 ? { ...st, round: n + 1 } : st;
+    },
+    maySpend: (c, o, step) => m.maySpend(c, o, step),
+    async run(c, o, step, at) {
+      const list = await ev.list(c, o);
+      const r = await work(m, step, c, o, list);
+      if (!r.ok) return r;
+      for (const e of eventsAfter(step, list, at, r)) await ev.add(c, o, e);
+      return { ok: true };
+    },
+  };
+}
+
+const LEAVES: Record<string, LogoEvent["kind"]> = { adjust: "adjusted",
+  revise: "revision-made", fix: "fixed", kit: "kit",
+  "kit-gates": "kit-gates", approval: "approved" };
+
+/** The words the client wrote that no run has answered yet. */
+function said(list: LogoEvent[], of: "feedback" | "taste" | "fact") {
+  const asked = list.flatMap((e) => e.kind === "feedback"
+    && of === "feedback" && e.text
+    ? [e.concept ? `${e.concept}: ${e.text}` : e.text]
+    : e.kind === "revision-asked" && e.matter === of && e.text
+      ? [e.piece ? `${e.piece}: ${e.text}` : e.text] : []);
+  const done = of === "feedback" ? "adjusted"
+    : of === "taste" ? "revision-made" : "fixed";
+  return asked.slice(list.filter((e) => e.kind === done).length);
+}
+
+const madeBefore = (step: string, list: LogoEvent[]) =>
+  list.filter((e) => e.kind === LEAVES[step]).length;
+
+function work(m: LogoMakers, step: string, c: string, o: string,
+  list: LogoEvent[]): Promise<Made & { languages?: string[] }> {
+  switch (step) {
+    case "routes":
+    case "routes-more": return m.routes(c, o, setsMade(list) + 1);
+    case "adjust": return m.adjust(c, o, said(list, "feedback"));
+    case "revise": return m.revise(c, o, said(list, "taste"));
+    case "fix": return m.fix(c, o, said(list, "fact"));
+    case "kit": return m.kit(c, o);
+    case "kit-gates": return m.gates(c, o);
+    case "approval": return m.approve(c, o);
+    case "delivery": return m.deliver(c, o);
+    default: return Promise.resolve({ ok: false, code: "failed",
+      message: `the logo order has no automatic step ${step}` });
+  }
+}
+
+function eventsAfter(step: string, list: LogoEvent[], at: string,
+  r: { languages?: string[] }): LogoEvent[] {
+  switch (step) {
+    case "routes":
+    case "routes-more": return [{ kind: "routes", set: setsMade(list) + 1,
+      routes: 5, at }];
+    case "adjust": return [{ kind: "adjusted", at }];
+    // one run makes every change asked so far, so each ask is closed
+    case "revise": return Array.from({ length: Math.max(1,
+      revisionsPending(list, "taste")) }, () => ({
+      kind: "revision-made" as const, at }));
+    case "fix": return Array.from({ length: Math.max(1,
+      revisionsPending(list, "fact")) }, () => ({
+      kind: "fixed" as const, at }));
+    case "kit": return [{ kind: "kit", languages: r.languages
+      ?? ["en", "ar"], at }];
+    case "kit-gates": return [{ kind: "kit-gates", at }];
+    case "approval": return [{ kind: "approved", at }];
+    case "delivery": return [{ kind: "delivered", at }];
+    default: return [];
+  }
+}
+
+/** Takes each logo order of a client forward as far as it goes: the
+ * client's own steps first (silence may approve), then the machine,
+ * then what the machine made is mailed and the delivery told. */
+export async function logoJobs(e: JobEnv, row: JobRow, client: string,
+  at: string, zone: string): Promise<JobRan[]> {
+  const c = e.ports.logoClient;
+  if (c) await logoClientSteps(e, c.events, client, at);
+  const out = await ordersOf(e, row,
+    e.ports.logoOrders ? { record: "logo-order",
+      ports: e.ports.logoOrders,
+      isClient: (s) => (CLIENT_STEPS as readonly string[]).includes(s),
+      paid: PAID_STEPS, words: logoWords } : null, client, at, zone);
+  if (c) await logoClientSteps(e, c.events, client, at);
+  await logoMemory(e, client, at);
+  return out;
+}
+
+/** Client memory: each logo order has the client's record, and a
+ * delivered one is filed in it (once; a filed piece is left as it is). */
+async function logoMemory(e: JobEnv, client: string, at: string) {
+  const p = e.ports.logoOrders;
+  if (!p) return;
+  for (const o of await p.orders(client)) {
+    await openClientRecord(e.records, client);
+    if (!(await p.state(client, o)).done) continue;
+    await fileHandOver(e.records, client, [{ id: `${o}/logo`,
+      date: at.slice(0, 10), channel: "logo", format: "logo-kit",
+      idea: `the logo identity of order ${o}`, hook: "the logo kit" }]);
+  }
+}
+
+export { MAX_ROUNDS };

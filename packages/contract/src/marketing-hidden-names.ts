@@ -3,6 +3,9 @@
 // the adapters' catalogues and price tables, and the names of the
 // tools the agents call. A name matches only as a whole name, in any
 // case; "Google" alone is a platform a client knows and is not here.
+import {
+  MARKETING_AGENT_SOURCES, MARKETING_ARABIC_MARKS,
+} from "./marketing-agent-words";
 import { MARKETING_TOOLS } from "./marketing-tools";
 
 /** Providers and models of the adapters (see the media-gen package). */
@@ -17,7 +20,8 @@ export const MARKETING_HIDDEN_MODELS: readonly string[] = [
   "minimax", "mini max", "hailuo", "alibaba", "happy wan", "happy-wan",
   "happywan", "bria", "wan 3.0", "wan-3.0", "wan 3", "wan3",
   "wan 3.0 prime", "muse video", "muse video 2.0", "muse_video_2_0",
-  "happy_wan", "falcon",
+  "happy_wan", "falcon", "muse image", "muse-image",
+  "muse_image_2",
 ];
 
 /** The tools' own names, as written with their underscore and nothing
@@ -51,11 +55,9 @@ const NUM = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten"
   + "|eleven|twelve|several|many|dozens of)";
 const MADE = "(?:worked|ran|made|produced|were used|spent)";
 const SOURCES: readonly string[] = [
-  "\\bai\\s+agents?\\b",
-  "\\b(?:our|the agency'?s|specialist)\\s+agents\\b",
   "\\b(?:how many|number of|count of)\\s+(?:ai\\s+)?(?:agents|runs)\\b",
   `\\b${NUM}\\s+(?:agents?|runs?)\\s+${MADE}\\b`,
-  `\\bagents?\\s+${MADE}\\b`,
+  ...MARKETING_AGENT_SOURCES,
   "\\bagent[- ]?(?:count|hours|time|runs?)\\b",
   "\\b(?:machine|compute|gpu|model|processing|rendering)[- ]"
     + "(?:time|hours|minutes|seconds)\\b",
@@ -65,7 +67,7 @@ const SOURCES: readonly string[] = [
     + "\\s+costs?\\b",
   "\\bcosts?\\s+(?:of|per)\\s+(?:generation|generating|a run|each run)\\b",
   "\\btokens?\\s+(?:used|spent|count)\\b",
-  "وكلاء|وقت (?:الآلة|المعالجة|الحوسبة)|تكلفة (?:التوليد|التشغيل)",
+  "وقت (?:الآلة|المعالجة|الحوسبة)|تكلفة (?:التوليد|التشغيل)",
 ];
 /** How the work was made, which is the agency's own: how many agents
  * or runs, what it cost the agency, the time the machines took (4bn).
@@ -79,8 +81,9 @@ export const MARKETING_MAKING_WORDS: readonly RegExp[] =
 export function marketingClientWordIn(text: string): string | null {
   const n = marketingHiddenNameIn(text);
   if (n !== null) return n;
+  const plain = text.replace(MARKETING_ARABIC_MARKS, "");
   for (const re of MARKETING_MAKING_WORDS) {
-    const m = re.exec(text);
+    const m = re.exec(plain);
     if (m) return m[0];
   }
   return null;

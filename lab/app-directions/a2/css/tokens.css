@@ -1,0 +1,20 @@
+/* Mirrors tokens.json. Brand colours are binding (LEDGER 4sb). */
+:root{
+  --void:#08080a;--ink:#10151c;--ink2:#232b36;
+  --s1:#434c59;--s2:#5b6471;--s3:#aeb7c4;
+  --paper:#f4f6f8;--gold:#f7c948;
+  --t-hi:rgba(244,246,248,.95);--t-mid:rgba(244,246,248,.5);
+  --t-lo:rgba(244,246,248,.3);
+  --hair:rgba(244,246,248,.06);--hair2:rgba(244,246,248,.12);
+  --spec:rgba(244,246,248,.2);
+  --gold-a:rgba(247,201,72,.14);--gold-b:rgba(247,201,72,.42);
+  --bad:#e8a79b;
+  --r1:12px;--r2:20px;--r3:32px;--rp:999px;
+  --f-en:"Inter",system-ui,sans-serif;
+  --f-txt:"Inter",system-ui,sans-serif;
+  --f-ar:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f:var(--f-txt);--f-d:var(--f-en);
+  --gut:16px;--e:right;
+}
+html[lang=ar]{--f:var(--f-ar);--f-d:var(--f-ar);--e:left}
+@media (min-width:900px){:root{--gut:40px}}

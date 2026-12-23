@@ -18,8 +18,8 @@ async function hosting(s: Ops, c: string, job: string) {
   if (!r.ok) return ["no hosting record: where the site is hosted, "
     + "its registrar and who holds its DNS"];
   if (r.record.host === "none-yet" || !r.record.domain) {
-    return ["no domain and host recorded yet: the client buys them and "
-      + "we record them before launch"];
+    return ["no domain and host recorded yet, and no zip delivered: "
+      + "the site goes out as a zip, or the client names a host"];
   }
   return [];
 }
@@ -32,10 +32,12 @@ Promise<number> {
     Math.max(m, x.record.envelope.version), 0) : 0;
 }
 
-async function approval(s: Ops, c: string, job: string) {
+async function approval(s: Ops, c: string, job: string,
+  stands?: string) {
   const out: string[] = [];
   const rounds = await s.list(c, "job-adjustment",
     (x) => x.jobNumber === job);
+  if (!rounds.ok) out.push("the change rounds cannot be read");
   const open = rounds.ok ? rounds.records.filter((r) => !r.record.done)
     : [];
   for (const r of open) {
@@ -43,7 +45,8 @@ async function approval(s: Ops, c: string, job: string) {
   }
   const all = await s.list(c, "job-approval", (x) => x.jobNumber === job);
   const last = all.ok ? all.records.map((x) => x.record)
-    .sort((a, b) => a.version - b.version).at(-1) : undefined;
+    .sort((a, b) => a.version - b.version
+      || a.at.localeCompare(b.at)).at(-1) : undefined;
   if (!last) {
     return [...out, "the client has not approved the final version"];
   }
@@ -51,6 +54,10 @@ async function approval(s: Ops, c: string, job: string) {
   if (last.version !== built) {
     out.push(`the client approved version ${last.version}, the build is `
       + `at version ${built}`);
+  }
+  if (stands !== undefined && stands !== last.fingerprint) {
+    out.push("the site or its contact form changed since the client "
+      + "approved it: the client approves it again");
   }
   const late = rounds.ok ? rounds.records.filter((r) =>
     r.record.askedAt > last.at) : [];
@@ -97,18 +104,34 @@ async function siteBar(s: Ops, c: string, job: string) {
   return buildGateProblems({ results: last.results, cold: last.cold });
 }
 
-const CHECKS: Record<string, (s: Ops, c: string, j: string) =>
-Promise<string[]>> = { "hosting-record": hosting,
+async function zipSent(s: Ops, c: string, job: string) {
+  const r = await s.list(c, "job-delivery", (x) => x.jobNumber === job);
+  return r.ok && r.records.length > 0;
+}
+
+const CHECKS: Record<string, (s: Ops, c: string, j: string,
+  stands?: string) => Promise<string[]>> = { "hosting-record": hosting,
   "final-approval": approval, "live-check": live, "site-bar": siteBar };
 
-/** What stops the launch closing; [] when nothing does. */
+/** Records a zip hand-over does not need (LEDGER 4qt): the client has
+ * no host, so there is no host to record and no live site to check;
+ * the approval and the site bar still stand. */
+const ZIP_SKIPS = ["hosting-record", "live-check"];
+
+/** What stops the launch closing; [] when nothing does. With `zip`, or
+ * once the zip is filed, the host and the live check are not needed.
+ * `stands` is the fingerprint of what is on disk now, when known: an
+ * approval of anything else does not count. */
 export async function marketingLaunchProblems(
   s: Ops, client: string, job: string,
+  o: { zip?: boolean; stands?: string | undefined } = {},
 ): Promise<string[]> {
   const out: string[] = [];
+  const sent = o.zip || await zipSent(s, client, job);
   for (const n of NEEDED) {
+    if (sent && ZIP_SKIPS.includes(n)) continue;
     const check = CHECKS[n];
-    out.push(...(check ? await check(s, client, job)
+    out.push(...(check ? await check(s, client, job, o.stands)
       : [`the record ${n} has no check`]));
   }
   return out;

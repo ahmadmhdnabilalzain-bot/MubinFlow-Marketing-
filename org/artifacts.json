@@ -1,9 +1,18 @@
 {
-  "note": "signOff null: none. consumers all: every agent. approval: org.json.",
+  "note": "signOff null: none. consumers all: everyone. approval: org.json.",
   "artifacts": [
     {
+      "id": "proposal-draft",
+      "name": "Proposal draft: scope of work only, no prices or figures",
+      "stage": "onboarding",
+      "inProduct": false,
+      "producer": "managing-director",
+      "consumers": ["client-onboarding", "account-manager"],
+      "signOff": null
+    },
+    {
       "id": "proposal",
-      "name": "Proposal with pricing and scope of work",
+      "name": "Costed proposal with pricing and scope of work",
       "stage": "onboarding",
       "inProduct": false,
       "producer": "managing-director",
@@ -441,8 +450,8 @@
       "signOff": null
     },
     {
-      "id": "change-order",
-      "name": "Change to scope, price or dates, for approval",
+      "id": "request-routing",
+      "name": "Where a request goes: scope and dates, no price",
       "stage": "planning",
       "inProduct": true,
       "producer": "account-manager",
@@ -962,6 +971,32 @@
         "marketing-strategist"
       ],
       "signOff": "creative-director"
+    },
+    {
+      "id": "concept-cards",
+      "name": "Concept cards: the written cards and the five shown",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "creative-director",
+      "signOff": null,
+      "settledBy": "client-pick",
+      "consumers": [
+        "generation-specialist",
+        "account-manager"
+      ]
+    },
+    {
+      "id": "card-preview",
+      "name": "Card previews: the first screen of each shown card",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "generation-specialist",
+      "signOff": null,
+      "settledBy": "client-pick",
+      "consumers": [
+        "creative-director",
+        "account-manager"
+      ]
     },
     {
       "id": "concept-preview",

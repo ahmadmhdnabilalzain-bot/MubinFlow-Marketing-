@@ -1,0 +1,37 @@
+Live proof: rv-site-blog (LEDGER 4kg) - 2026-12-20
+Run: node --import tsx packages/site-blog/scripts/proof.ts
+What ran: the real package code (draft, show, approve, plan, publish)
+and the real site-deploy go-live and Vercel adapter, against a scripted
+Vercel stand-in: no real host account (4uo). An Arabic post for a
+made-up UAE bakery, Modern Standard Arabic, Gulf Standard Time stamps.
+The build folder is read back with the site deploy's own readBuildOf;
+the feed is parsed again by python3's XML parser, an independent check.
+Note: readBuildOf lists only .html and .txt files, so feed.xml is read
+from the files the host was sent, not from the build folder.
+----------------------------------------------------------------------
+1. The agent drafts an Arabic post for the client (UAE, MSA).
+   status=draft slug=awqat-ramadan lang=ar
+2. Publishing the draft is refused: no approval.
+   {"ok":false,"code":"post-not-approved","message":"no approval of the current words for: post-1; show them to the client and ask","next":"client"}
+3. The client is shown the page (noindex preview).
+   status=shown hash=c3fe19c48d3fd8e1
+   preview noindex=true
+4. A team member's approval is refused; the client owner's holds.
+   team: approver-wrong
+   owner: status=approved
+5. The plan the client owner releases (blog laid over the site).
+   files: index.html, menu/index.html, blog/index.html, blog/feed.xml, blog/awqat-ramadan/index.html
+   planHash=ac815ebde76394fd
+6. Published through the site deploy (go-live, smoke, build).
+   url=https://demo.vercel.example deploy=dpl_new
+   post status now=published
+7. The built page, read back from the build folder.
+   pages: /blog/awqat-ramadan/  /blog/  /  /menu/
+   has: <html lang="ar-AE" dir="rtl">
+   has: <body dir="rtl">
+   has: <h1>أوقات العمل في رمضان</h1>
+   has: rel="canonical"
+8. The feed: our check, then an independent parser.
+   checkFeed problems: []
+   python parsed: {http://www.w3.org/2005/Atom}feed entries= 1 title= أوقات العمل في رمضان
+   729 bytes of feed

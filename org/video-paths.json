@@ -23,8 +23,8 @@
   },
   {
    "path": "packages/contract/src/marketing-tools-media.ts",
-   "status": "open",
-   "why": "render tool answer holds frames, contact sheet"
+   "status": "not-claude",
+   "why": "tool answer for people; vision (4ox) shows no film frame to a model"
   },
   {
    "path": "packages/delivery-profiles/src/market-check.ts",
@@ -47,24 +47,29 @@
    "why": "ffmpeg or pixel work; no model call"
   },
   {
+   "path": "packages/edit/src/hls-pack.ts",
+   "status": "not-claude",
+   "why": "ffmpeg packing and one poster still; no model call"
+  },
+  {
    "path": "packages/edit/src/index.ts",
    "status": "not-claude",
    "why": "ffmpeg or pixel work; no model call"
   },
   {
    "path": "packages/edit/src/look.ts",
-   "status": "open",
-   "why": "editing tool answer: contact sheet"
+   "status": "not-claude",
+   "why": "tool answer for people; vision (4ox) shows no film frame to a model"
   },
   {
    "path": "packages/edit/src/render.ts",
-   "status": "open",
-   "why": "editing tool answer: render stills"
+   "status": "not-claude",
+   "why": "tool answer for people; vision (4ox) shows no film frame to a model"
   },
   {
    "path": "packages/edit/src/review.ts",
-   "status": "open",
-   "why": "editing tool answer: before/after frames"
+   "status": "not-claude",
+   "why": "tool answer for people; vision (4ox) shows no film frame to a model"
   },
   {
    "path": "packages/edit/src/smart-cut.ts",
@@ -73,8 +78,13 @@
   },
   {
    "path": "packages/edit/src/takes.ts",
-   "status": "open",
-   "why": "editing tool answer: frames of takes"
+   "status": "not-claude",
+   "why": "tool answer for people; vision (4ox) shows no film frame to a model"
+  },
+  {
+   "path": "packages/finish-editor/src/decode.ts",
+   "status": "not-claude",
+   "why": "ffmpeg decode to pixels for the editor; no model call"
   },
   {
    "path": "packages/finish/src/grade-frames.ts",
@@ -103,8 +113,8 @@
   },
   {
    "path": "packages/marketing/src/marketing/services/toolhost-render.ts",
-   "status": "open",
-   "why": "render frames shown by the runner (out of scope)"
+   "status": "not-claude",
+   "why": "tool answer for people; vision (4ox) shows no film frame to a model"
   },
   {
    "path": "packages/media-studio/src/ff.ts",
@@ -113,8 +123,18 @@
   },
   {
    "path": "packages/media-studio/src/store.ts",
-   "status": "open",
-   "why": "frames stored for the runner to show"
+   "status": "not-claude",
+   "why": "tool answer for people; vision (4ox) shows no film frame to a model"
+  },
+  {
+   "path": "packages/mockup-screen/live/run.ts",
+   "status": "not-claude",
+   "why": "ffmpeg still for the live proof; spend nil, no model call"
+  },
+  {
+   "path": "packages/mockup-screen/src/decode.ts",
+   "status": "not-claude",
+   "why": "ffmpeg decode to frames for the screen mock-up; no model call"
   },
   {
    "path": "packages/motion-html/src/probe.ts",
@@ -147,14 +167,34 @@
    "why": "ffmpeg or pixel work; no model call"
   },
   {
+   "path": "packages/scene-sequence/src/render.ts",
+   "status": "not-claude",
+   "why": "ffmpeg render of a scene sequence to a film; no model call"
+  },
+  {
+   "path": "packages/scroll-kit/live/address-bar.ts",
+   "status": "not-claude",
+   "why": "a test film for a browser run; no model call"
+  },
+  {
    "path": "packages/scroll-kit/src/extract.ts",
-   "status": "open",
-   "why": "film frames for the scroll-building agent"
+   "status": "not-claude",
+   "why": "web scroll assets for a page build; no model call"
   },
   {
    "path": "packages/scroll-kit/src/seam.ts",
    "status": "not-claude",
    "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/sdf-solids/live/run.ts",
+   "status": "not-claude",
+   "why": "ffmpeg contact sheet for the live proof; spend 0, no model call"
+  },
+  {
+   "path": "packages/shader-author/live/run.ts",
+   "status": "not-claude",
+   "why": "ffmpeg contact sheet for the live proof; no model call, no spend"
   },
   {
    "path": "packages/studio/scripts/make-sounds.mjs",
@@ -183,13 +223,23 @@
   },
   {
    "path": "packages/video-tools/src/contact-sheet.ts",
-   "status": "open",
-   "why": "contact sheet for a viewer model"
+   "status": "not-claude",
+   "why": "contact sheet for people; no model call reads it"
+  },
+  {
+   "path": "packages/video-tools/src/frames.ts",
+   "status": "not-claude",
+   "why": "single frames to chain shots; code only, no model call"
   },
   {
    "path": "packages/video-tools/src/index.ts",
    "status": "not-claude",
    "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/video-tools/src/loop-check.ts",
+   "status": "not-claude",
+   "why": "pixel measures on grey thumbnails; no model call"
   },
   {
    "path": "packages/video-tools/src/motion-checks.ts",
@@ -213,28 +263,53 @@
   },
   {
    "path": "packages/viewer-frames/src/frames.ts",
-   "status": "open",
-   "why": "frame sampling for that viewer"
+   "status": "notes",
+   "why": "used for a still; the viewer refuses a film (4ox)"
   },
   {
    "path": "packages/viewer-frames/src/index.ts",
-   "status": "open",
-   "why": "frame sampling for that viewer"
+   "status": "notes",
+   "why": "exports only; the viewer refuses a film (4ox)"
   },
   {
    "path": "packages/viewer-frames/src/viewer.ts",
-   "status": "open",
-   "why": "shows frames of a film to a model (pilot)"
-  },
-  {
-   "path": "packages/vision/src/collect.ts",
-   "status": "open",
-   "why": "tool answer pictures shown to the model"
+   "status": "notes",
+   "why": "a film is refused; only a still goes to the model (4ox)"
   },
   {
    "path": "packages/vision/src/scale.ts",
-   "status": "open",
-   "why": "scales those pictures"
+   "status": "not-claude",
+   "why": "scales a picture already given; cuts no film"
+  },
+  {
+   "path": "packages/worker-service/src/social-look.ts",
+   "status": "not-claude",
+   "why": "one ffmpeg decode for an image look; no model call"
+  },
+  {
+   "path": "packages/worker-service/src/social-order-types.ts",
+   "status": "notes",
+   "why": "names a contact sheet file; a model reads the note"
+  },
+  {
+   "path": "tools/film-long-proof.mjs",
+   "status": "not-claude",
+   "why": "grabs the last frame for a proof; no model call"
+  },
+  {
+   "path": "tools/lib/captions-run.mjs",
+   "status": "not-claude",
+   "why": "grabs one frame for a proof; no model call"
+  },
+  {
+   "path": "tools/lib/export-probe.mjs",
+   "status": "not-claude",
+   "why": "reads a frame header of an export; no model call"
+  },
+  {
+   "path": "tools/lib/genfilm-proof-doors.mjs",
+   "status": "not-claude",
+   "why": "grabs the last frame for a proof; no model call"
   },
   {
    "path": "tools/lib/live-ours.mjs",
@@ -247,9 +322,89 @@
    "why": "crop of an Arabic caption only (4na)"
   },
   {
+   "path": "tools/lib/pace-review.mjs",
+   "status": "not-claude",
+   "why": "measures frame change in code; no model call"
+  },
+  {
+   "path": "tools/lib/people-size.mjs",
+   "status": "not-claude",
+   "why": "scales one still picture up; no film and no model call"
+  },
+  {
+   "path": "tools/lib/reframe.mjs",
+   "status": "not-claude",
+   "why": "makes a test frame; no model call"
+  },
+  {
    "path": "tools/lib/shaders-beat.mjs",
    "status": "notes",
    "why": "code pixel check; judge gets the film note"
+  },
+  {
+   "path": "tools/lib/social-calendar-dry-agents.mjs",
+   "status": "not-claude",
+   "why": "makes a test frame for a dry run; no model call"
+  },
+  {
+   "path": "tools/lib/social-design-cases.mjs",
+   "status": "not-claude",
+   "why": "makes one test image with ffmpeg; no video, no model call"
+  },
+  {
+   "path": "tools/lib/social-film.mjs",
+   "status": "notes",
+   "why": "the creative director reads paths and measures, never the bytes"
+  },
+  {
+   "path": "tools/lib/social-genfilm-assemble-cases.mjs",
+   "status": "not-claude",
+   "why": "frames for the cases or ports; no model call"
+  },
+  {
+   "path": "tools/lib/social-genfilm-assemble-ports.mjs",
+   "status": "not-claude",
+   "why": "frames for the cases or ports; no model call"
+  },
+  {
+   "path": "tools/lib/social-motion.mjs",
+   "status": "notes",
+   "why": "writes the contact sheet; a model reads the note, not frames"
+  },
+  {
+   "path": "tools/lib/visit/agent/recorder.mjs",
+   "status": "not-claude",
+   "why": "records a website visit on a rented machine; no model call"
+  },
+  {
+   "path": "tools/lib/web-bake-blocks.mjs",
+   "status": "not-claude",
+   "why": "ffmpeg poster still at build time; no model call"
+  },
+  {
+   "path": "tools/lib/web-bake-clip.mjs",
+   "status": "not-claude",
+   "why": "ffmpeg poster still of a baked clip; no model call"
+  },
+  {
+   "path": "tools/lib/web-bake-gen.mjs",
+   "status": "not-claude",
+   "why": "cuts a poster frame for the page; no model is shown it"
+  },
+  {
+   "path": "tools/live/parity-image-look.mjs",
+   "status": "not-claude",
+   "why": "makes a test picture; no model call"
+  },
+  {
+   "path": "tools/live/parity-mockup-still.mjs",
+   "status": "not-claude",
+   "why": "makes a test picture; no model call"
+  },
+  {
+   "path": "tools/live/web-reach-bake/proof.mjs",
+   "status": "not-claude",
+   "why": "hashes frames to prove a clip moves; no model call"
   },
   {
    "path": "tools/props-3d.mjs",
@@ -260,6 +415,26 @@
    "path": "tools/shaders-beat.mjs",
    "status": "notes",
    "why": "rival film goes to the judge as its note"
+  },
+  {
+   "path": "tools/social-3d-live.mjs",
+   "status": "not-claude",
+   "why": "makes a stand-in plate frame with ffmpeg; no model call"
+  },
+  {
+   "path": "tools/social-design-live.mjs",
+   "status": "not-claude",
+   "why": "makes one plate image with ffmpeg; no model sees a film cut"
+  },
+  {
+   "path": "tools/social-video-live.mjs",
+   "status": "notes",
+   "why": "live proof prints the sheet path; a model gets the note, not frames"
+  },
+  {
+   "path": "tools/visit-shots.mjs",
+   "status": "not-claude",
+   "why": "pictures of a website visit; no model call"
   }
  ]
 }

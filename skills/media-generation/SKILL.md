@@ -8,7 +8,7 @@ description: >-
   goes in a request (text, logos, Arabic lettering, real people),
   Arabic and English voice, pre-flight checks, judging a result from
   analysed frames and sound, the single change for the second
-  attempt, and fallbacks. Covers ElevenLabs and Higgsfield. Load it
+  attempt, and fallbacks. Covers ElevenLabs and the film models. Load it
   before writing any generation request, and when judging or
   retrying one.
 ---
@@ -103,6 +103,8 @@ piece, with its steps, worst case, route table and evidence.
 
 - [The attempt budget](attempt-budget.md): read first, always; pieces,
   steps, what counts, the ceiling, keys and retention.
+- [Muse Video 2.0 prompting](muse-prompting.md): read before writing or
+  judging a Muse request; official and reported facts marked.
 - [Model parameters, dated](model-parameters.md): read when filling
   any field of a request, and to see defaults, limits and seeds.
 - [The route decision](route-decision.md): read before anything is
@@ -126,6 +128,9 @@ piece, with its steps, worst case, route table and evidence.
   scene exists and a clip is needed.
 - [Video from a still or frames](video-from-image.md): read when a
   clip should start from, or run between, the client's pictures.
+- [People who read as photographed](photographed-people.md): read
+  whenever a person is in a picture or a film shot: casting, skin,
+  light and what the judge refuses.
 - [References and consistency](references-consistency.md): read when
   a product or character must match the client's real one or stay
   the same across pieces.
@@ -138,6 +143,18 @@ piece, with its steps, worst case, route table and evidence.
   Arabic, or any name, number or date is read aloud.
 - [Sound effects and music](sound-and-music.md): read when sound or
   music is requested, alone or under speech.
+- [CGI and effects: the method](cgi-vfx-method.md): read before any shot
+  that shows what was never filmed; the route ladder, one effect a shot.
+- [Product CGI](cgi-product-shots.md): read when the sold thing is the
+  star of an effect shot; looks, light, material, camera.
+- [Liquids, fabric, smoke, particles](cgi-simulation-looks.md): read
+  when a shot flows, billows or sparkles.
+- [Compositing, clean plates, set extension](cgi-compositing-and-plates.md):
+  read when pictures must join, an object goes, or a frame grows.
+- [Effects review bar, failures and gaps](cgi-vfx-review-bar.md): read
+  before handing over an effect shot, and when judging one.
+- [Effects for UAE businesses](cgi-vfx-uae-briefs.md): read for worked
+  decisions on a cafe, property, perfume, clinic and app brief.
 - [Pre-flight checklist](preflight.md): read before every attempt.
 - [Judging a result](judging.md): read after every result.
 - [The second attempt](second-attempt.md): read when a first result

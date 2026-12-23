@@ -2,18 +2,20 @@
 // what the client's job page shows and what its acts do. The rules
 // are the packages' own functions; this file only reads the book and
 // the Store and hands them over. Loaded by file address (load.ts).
+import { tooLong } from "@payroll/marketing-client-api/limits";
 import path from "node:path";
 import {
   marketingAdjustmentAsked, marketingBuildFactsOf, marketingPeriodAt,
   marketingTicketsOf, marketingFinalApproval,
   marketingHostingAnswered, marketingMayBuild, marketingOrderFacts,
   marketingStepAgent,
-  MARKETING_BUY_STEPS, MARKETING_HOST_CHOICES,
+  MARKETING_NONE_YET_STEPS, MARKETING_HOST_CHOICES,
   type MarketingHostChoice, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import {
-  fetchHttp, marketingCheckLiveAndFile, readBuildOf, systemResolver,
-  withTimeout, type Http, type HostingAnswer,
+  fetchHttp, liveRetryIn, readBuildOf, runAutoLiveCheck, systemResolver,
+  withTimeout, type AutoLiveDeps, type Http, type HostingAnswer,
+  type LiveNotice,
 } from "@payroll/marketing-site-deploy";
 import {
   marketingCfDeleteAdvice, marketingConnectCloudflare,
@@ -24,12 +26,25 @@ import {
 } from "@payroll/marketing-domain-connect";
 import {
   marketingDayPeriodKey, type MarketingHostGrant,
+  type MarketingJobRequestRouting,
 } from "@payroll/contract";
+import { clockOf } from "../lib/job-clock";
+import { uaeDayAt } from "../lib/uae-day";
+import { endedFrom } from "../lib/ended";
+import { loadServer } from "./load";
+import type * as OrderNode from "./order-clock-node";
+import {
+  stageOf, stagingOf, timelineOf, type StageFacts,
+} from "../lib/job-stage";
+import { qualityOf, type BuildBody, type QaBody }
+  from "../lib/job-quality";
 import type { HostKit } from "./kit";
+import { guardChange } from "./change-guard";
 import type { Seat } from "./seat";
+import { buildGate, shownLaunch, standsNow } from "./build-gate";
 
 const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
-  now: () => new Date().toISOString(),
+  stands: standsNow, now: () => new Date().toISOString(),
   ...(k.ports.visualEvidence ? { evidence: k.ports.visualEvidence } : {}) });
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });
@@ -85,6 +100,42 @@ async function builtVersion(s: HostKit["ports"]["store"], client: string,
     Math.max(m, x.record.envelope.version), 0) : 0;
 }
 
+type Doc = { envelope: { version: number; status: string }; body: unknown };
+
+/** The latest document of one kind on the job, or null. */
+async function latestDoc(s: HostKit["ports"]["store"], client: string,
+  job: string, artifact: string): Promise<Doc | null> {
+  const d = await s.list(client, "document", (x) => x.jobNumber === job
+    && x.envelope.artifact === artifact);
+  if (!d.ok) return null;
+  const all = d.records.map((r) => r.record as unknown as Doc);
+  return all.sort((a, b) => b.envelope.version
+    - a.envelope.version)[0] ?? null;
+}
+
+/** The stage, the private link and the passed checks of the job. */
+async function progressOf(s: HostKit["ports"]["store"], client: string,
+  job: string, f: Omit<StageFacts, "checked">) {
+  const [b, q] = await Promise.all([
+    latestDoc(s, client, job, "website-build"),
+    latestDoc(s, client, job, "qa-report")]);
+  const qa = q && q.envelope.status === "signed-off"
+    ? q.body as QaBody : null;
+  const build = b ? b.body as BuildBody & { round: Parameters<
+    typeof stagingOf>[0] } : null;
+  const quality = qualityOf(qa, build);
+  const facts = { ...f, checked: quality !== null };
+  return { facts, quality, staging: stagingOf(build?.round) };
+}
+
+/** How the job ended: its history, or its site checked live. */
+async function endedOf(s: HostKit["ports"]["store"], client: string,
+  job: string, live: boolean) {
+  const h = await s.list(client, "job-history", (x) => x.jobNumber === job);
+  return endedFrom(h.ok ? h.records.map((r) => r.record) : [],
+    live ? ["site-live"] : []);
+}
+
 /** What the job page shows, read in one place. */
 export async function jobView(k: HostKit, client: string, job: string,
   deps?: HostingDeps | null, lang: Lang = "en") {
@@ -92,37 +143,61 @@ export async function jobView(k: HostKit, client: string, job: string,
   const j = await s.get(client, "job", job);
   if (!j.ok) return null;
   const period = await marketingPeriodAt(s, client,
-    new Date().toISOString().slice(0, 10))
-    ?? marketingDayPeriodKey(new Date().toISOString());
+    uaeDayAt()) ?? marketingDayPeriodKey(uaeDayAt());
   const gate = await marketingMayBuild(s, client, job,
     await marketingBuildFactsOf(s, client, job, period));
   const pay = await marketingOrderFacts(s, client, job);
-  const [h, rounds, ap, lc, gr, cos, chat] = await Promise.all([
+  const [h, rounds, ap, lc, gr, chat] = await Promise.all([
     s.get(client, "job-hosting", job),
     s.list(client, "job-adjustment", (x) => x.jobNumber === job),
     s.list(client, "job-approval", (x) => x.jobNumber === job),
     s.list(client, "job-live-check", (x) => x.jobNumber === job),
     s.list(client, "job-grant", (x) => x.jobNumber === job),
-    s.list(client, "job-change-order", (x) => x.jobNumber === job),
     s.get(client, "adjust-chat", job)]);
   const paid = pay.orders.find((o) => o.id === pay.order)?.paid === true;
   const next = await nextOf(k, h.ok ? h.record : null, job, deps, lang);
   const tickets = await marketingTicketsOf(s, client, job);
   const waiting = gate.missing.map((m) => m.artifact);
-  return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
+  const prog = await progressOf(s, client, job, { paid,
+    documentsIn: waiting.length === 0, built: false,
+    live: lc.ok && lc.records.at(-1)?.record.passed === true });
+  const built = await builtVersion(s, client, job);
+  const now = new Date().toISOString();
+  const node = await loadServer<typeof OrderNode>("order-clock-node.ts");
+  const order = await node.orderClockFor(client, now, k.records);
+  const facts = { ...prog.facts, built: built > 0,
+    buildStarted: order?.stage === "building" };
+  return { ended: await endedOf(s, client, job,
+    lc.ok && lc.records.at(-1)?.record.passed === true),
+  job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
     waiting }, order: pay.order ?? null, paid,
   hosting: h.ok ? h.record : null,
   rounds: rounds.ok ? rounds.records.map((r) => r.record) : [],
-  approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
+  approval: ap.ok ? ap.records.map((r) => r.record).sort((x, y) =>
+    x.version - y.version || x.at.localeCompare(y.at)).at(-1) ?? null : null,
+  shown: (await shownLaunch(client, job))?.fingerprint ?? null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
-  changeOrders: cos.ok ? cos.records.map((r) => r.record) : [],
+  // LEDGER 4qy: no new order is shown, priced or paid
+  requestRoutings: [] as MarketingJobRequestRouting[],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
-  built: await builtVersion(s, client, job),
-  steps: MARKETING_BUY_STEPS.map((x) => x.id),
+  built, stage: { rows: timelineOf(facts), now: stageOf(facts),
+    progress: clockOf(facts, { now, order }) },
+  staging: prog.staging, quality: prog.quality,
+  steps: MARKETING_NONE_YET_STEPS.map((x) => ({ id: x.id, en: x.en,
+    ar: x.ar })),
+  delivery: await zipOf(s, client, job),
   next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state,
     offers: t.offers })),
   paths: marketingHostingPaths(next, { asked: false, tickets }) };
+}
+
+/** The zip handed over for this job, if any (LEDGER 4qt). */
+async function zipOf(s: HostKit["ports"]["store"], client: string,
+  job: string) {
+  const r = await s.list(client, "job-delivery", (x) => x.jobNumber === job);
+  const d = r.ok ? r.records.at(-1)?.record : undefined;
+  return d ? { name: d.name, bytes: d.bytes, at: d.at } : null;
 }
 
 /** The client's grant as the page shows it: never the token's
@@ -156,49 +231,91 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
   return g.ok || g.code === "not-a-guide-case" ? r : g;
 }
 
-/** A change the client asks for: one round, one patch step. */
-export const askChange = (k: HostKit, seat: Seat, client: string,
-  job: string, f: FormData) => marketingAdjustmentAsked(envOf(k), client,
-  job, byClient(seat), text(f, "request"));
+/** Files a change request for the reading agent, which is paid for:
+ * never an empty one, nor one too long to be taken (4za). */
+async function keepWords(client: string, job: string, words: string) {
+  if (!words || tooLong(words, "chat")) return;
+  const notes = await loadServer<typeof import("./social-view-node")>(
+    "social-view-node.ts");
+  await notes.noteComment(client, { id: `site-${job}-${Date.now()}`,
+    words, at: new Date().toISOString(), piece: job, order: "",
+    service: "website" });
+}
 
-/** The client's approval of the final version. */
+/** A change the client asks for: one round, one patch step. */
+export async function askChange(k: HostKit, seat: Seat, client: string,
+  job: string, f: FormData) {
+  // the words are kept before anything is decided about them (4zh)
+  await keepWords(client, job, text(f, "request").trim());
+  const g = await guardChange(k, seat, client, job, text(f, "request"));
+  if (g) return g;
+  return marketingAdjustmentAsked(envOf(k), client, job, byClient(seat),
+    text(f, "request"));
+}
+
+/** The client's approval of the final version. `posted` is what the page
+ * showed: it counts only if it is what stands now. */
 export async function approveFinal(k: HostKit, seat: Seat, client: string,
-  job: string) {
+  job: string, posted = "") {
   const d = await k.ports.store.list(client, "document", (x) =>
     x.jobNumber === job && x.envelope.artifact === "website-build");
   const version = d.ok ? d.records.reduce((m, x) =>
     Math.max(m, x.record.envelope.version), 0) : 0;
   if (version === 0) return { ok: false as const, code: "no-build",
     message: "there is no build to approve yet" };
+  const held = await buildGate(k, client, job, version); // LEDGER 4qh
+  if (held) return held;
+  const now = await shownLaunch(client, job);
+  if (now && posted !== now.fingerprint) {
+    return { ok: false as const, code: "approve-again", message: "the site "
+      + "changed since the page was opened: check it and approve again" };
+  }
   const env = envOf(k);
   return marketingFinalApproval(env, byClient(seat), { client,
     jobNumber: job, version, at: env.now(), approvedBy: {
       name: seat.signer.name, role: seat.signer.role },
+    ...(now ? { fingerprint: now.fingerprint,
+      ...(now.inbox ? { inbox: now.inbox } : {}) } : {}),
     proof: "the approve button on the job page" });
 }
 
-type LiveDeps = Parameters<typeof marketingCheckLiveAndFile>[3];
+type LiveDeps = Pick<AutoLiveDeps, "http" | "resolver">;
 const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000),
   resolver: systemResolver };
 
-/** The agency's live check of the deployed site, filed on the job. The
- * built files are read from a named folder under the builds root. */
-export async function runLiveCheck(k: HostKit, client: string, job: string,
-  f: FormData, deps: LiveDeps = REAL) {
-  const name = text(f, "build") || buildName(job);
-  if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(name)) return { ok: false as const,
-    code: "bad-build", message: "name the build folder" };
-  const root = buildsRoot();
-  const pages = readBuildOf({ root, name });
-  const type = text(f, "type") === "CNAME" ? "CNAME" as const : "A" as const;
-  const r = await marketingCheckLiveAndFile(envOf(k), client,
-    { kind: "person", id: "operator" },
-    deps, { jobNumber: job, domain: text(f, "domain"),
-      pointsAt: { type, content: text(f, "points-at") },
-      version: Number(text(f, "version")) || 1, pages });
-  return r.filed.ok ? { ok: true as const, passed: r.result.passed,
-    problems: r.result.problems }
-    : { ok: false as const, code: r.filed.code, message: r.filed.message };
+/** The live check (LEDGER 4qz): no person runs it and no screen
+ * confirms it. It reads the domain the client named and the build
+ * delivered, checks the site live and files the result as the
+ * system's own; the client is told once, in both languages, when the
+ * site is live. A site not yet live returns the wait before the next
+ * run, for the scheduler (`liveRetryIn`). */
+export async function autoLiveCheck(k: HostKit, client: string,
+  job: string, attempt = 0, deps: LiveDeps = REAL) {
+  const h = await k.ports.store.get(client, "job-hosting", job);
+  const host = hostingDeps(job, "en");
+  if (!h.ok || !h.record.domain) return { ok: false as const,
+    code: "no-hosting", message: "the domain is not named yet",
+    retryInMs: liveRetryIn(attempt) };
+  let pages: ReturnType<typeof readBuildOf>;
+  try {
+    pages = readBuildOf({ root: buildsRoot(), name: buildName(job) });
+  } catch {
+    return { ok: false as const, code: "no-build",
+      message: "the built site is not in its folder yet",
+      retryInMs: liveRetryIn(attempt) };
+  }
+  const sw = await k.ports.store.get(client, "switch", client);
+  const owner = sw.ok ? sw.record.changedBy.userId : "";
+  const tell = async (n: LiveNotice) => {
+    if (owner === "") return;
+    await k.ports.notify.put(client, { to: { kind: "user", userId: owner,
+      role: "client-owner" }, kind: "to-read",
+    refersTo: [`site-${n.kind}`, job.toLowerCase()] });
+  };
+  return runAutoLiveCheck(envOf(k), client, { jobNumber: job,
+    domain: h.record.domain, pages, version: 1,
+    pointsAt: { type: "A", content: host?.records.ip ?? "" } },
+  { ...deps, tell }, attempt);
 }
 
 export { MARKETING_HOST_CHOICES };

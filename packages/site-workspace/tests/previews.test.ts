@@ -1,5 +1,5 @@
 import {
-  mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync,
+  mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -43,7 +43,7 @@ describe("previews", () => {
     const id = store.register("c1", "t1", dist);
     writeFileSync(path.join(dist, "index.html"), "<p>changed</p>");
     const f = fileOf(store, `/${id}/`);
-    expect("file" in f).toBe(true);
+    expect("file" in f && readFileSync(f.file, "utf8")).toBe("<p>home</p>");
   });
   it("need a built index.html", () => {
     rmSync(path.join(dist, "index.html"));

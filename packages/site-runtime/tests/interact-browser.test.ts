@@ -15,8 +15,6 @@ async function open(path: string, ctx: Parameters<Browser["newContext"]>[0]
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto(site.url + path);
   await p.waitForFunction(() => (window as never as { __ix?: unknown }).__ix);
-  await p.waitForFunction(() =>
-    (document.getElementById("pre") as HTMLElement).hidden);
   return { c, p, errors };
 }
 const has = (p: Page, k: string) => p.evaluate((key) =>
@@ -62,14 +60,6 @@ describe("desktop, full motion", () => {
       (e as HTMLElement).style.transform)).toBe("");
     await c.close();
   });
-  it("preloader measures loading and finishes", async () => {
-    const { c, p } = await open("/interact.en.html");
-    await p.waitForSelector("#pre[data-state=done]",
-      { state: "attached" });
-    expect(await p.locator("#pre").getAttribute("aria-valuenow"))
-      .toBe("100");
-    await c.close();
-  });
   it("sound is off by default and the toggle works", async () => {
     const { c, p } = await open("/interact.en.html");
     const b = p.locator(".mf-sound");
@@ -86,10 +76,25 @@ describe("desktop, full motion", () => {
     await p.mouse.move(100, 400);
     await c.close();
   });
+  it("stops the distortion once the picture is off screen", async () => {
+    const { c, p } = await open("/interact.en.html");
+    const img = p.locator("#pimg");
+    await img.scrollIntoViewIfNeeded();
+    const r = (await img.boundingBox())!;
+    await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    const shown = () => img.evaluate((e) => (e.parentElement!
+      .querySelector("canvas") as HTMLElement).style.opacity);
+    await expect.poll(shown).toBe("1");
+    await img.evaluate((e) => {
+      e.parentElement!.style.transform = "translateY(20000px)";
+    });
+    await expect.poll(shown).toBe("0");
+    await c.close();
+  });
 });
 
 describe("reduced motion", () => {
-  it("mounts no cursor, tilt or distortion; preloader goes at once",
+  it("mounts no cursor, tilt or distortion",
     async () => {
       const { c, p } = await open("/interact.en.html",
         { reducedMotion: "reduce" });
@@ -97,8 +102,6 @@ describe("reduced motion", () => {
         expect(await has(p, k)).toBe(false);
       }
       expect(await p.locator(".mf-cursor").count()).toBe(0);
-      expect(await p.locator("#pre").evaluate((e) =>
-        (e as HTMLElement).hidden)).toBe(true);
       expect(await has(p, "sound")).toBe(true);
       await c.close();
     });
@@ -129,6 +132,18 @@ describe("no WebGL", () => {
   });
 });
 
+describe("no IntersectionObserver", () => {
+  it("leaves the plain picture, no canvas over it and no error",
+    async () => {
+      const { c, p, errors } = await open("/interact.en.html", {},
+        "delete window.IntersectionObserver;");
+      expect(await has(p, "distort")).toBe(false);
+      expect(await p.locator("#pimg ~ canvas").count()).toBe(0);
+      expect(errors).toEqual([]);
+      await c.close();
+    });
+});
+
 describe("right to left", () => {
   it("places the sound toggle at the inline end (left in Arabic)",
     async () => {
@@ -139,12 +154,4 @@ describe("right to left", () => {
       expect(errors).toEqual([]);
       await c.close();
     });
-  it("shows the preloader count in Arabic digits", async () => {
-    const { c, p } = await open("/interact.ar.html");
-    await p.waitForSelector("#pre[data-state=done]",
-      { state: "attached" });
-    const t = await p.locator("[data-preloader-count]").textContent();
-    expect(t).not.toMatch(/[0-9]/);
-    await c.close();
-  });
 });

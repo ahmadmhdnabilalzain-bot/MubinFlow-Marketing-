@@ -139,8 +139,9 @@ to change. Write it through the [prompt method](
 > frosted glass with a brushed brass cap, soft window light from the
 > left, a pale stone counter, a shallow depth of field.
 
-No words, logos or Arabic lettering are asked of the model (SKILL
-principle 5). Thinking level, background, tier and ratio: see
+No words, logos or Arabic are asked of the model
+([rule](../frameworks/arabic-in-images.md)). Thinking level, background, tier
+and ratio: see
 "What the adapter does today".
 
 ### 4. Check it still lines up (drift)
@@ -247,7 +248,7 @@ model call.
   same size; the camera and framing equal the clay beauty.
 - The look comes from the style reference, and the brand colours
   match the sheet.
-- No lettering, logo or Arabic text came from the model.
+- No lettering, logo or Arabic came from the model.
 - A set of pictures: the same lens feel, light direction and
   materials in every view; a page match: the picture overlays the
   live 3D page's frame.

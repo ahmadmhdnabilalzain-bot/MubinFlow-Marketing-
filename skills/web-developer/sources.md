@@ -906,22 +906,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-06
 - tier: P
 - supports: manager, WHOIS server, DNSSEC status snapshot
-## S103
-- title: VAT registration service
-- publisher: UAE Federal Tax Authority
-- url: https://tax.gov.ae/en/services/vat.registration.aspx
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: AED 375,000 and 187,500 thresholds
-## S104
-- title: Value Added Tax (VAT)
-- publisher: UAE Ministry of Finance
-- url: https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: VAT introduced 2018 at a 5% standard rate
 ## S105
 - title: Data protection laws
 - publisher: UAE Government portal (u.ae)
@@ -4645,16 +4629,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: npm licence field MIT; file not located
-## S8801
-- title: Lenis README, Reduced motion (package lenis 1.3.30)
-- publisher: darkroom.engineering
-- url: https://registry.npmjs.org/lenis/-/lenis-1.3.30.tgz
-- published: 2026-12-01
-- retrieved: 2026-12-14
-- tier: P
-- supports: respectReducedMotion defaults to true; with reduce, smoothing is
-  disabled (lerp forced to 1), programmatic scrolls are instant, Lenis keeps
-  running; prefersReducedMotion getter; MIT licence
 ## S8802
 - title: animation-timeline
 - publisher: MDN Web Docs
@@ -7062,14 +7036,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: EffectComposer, EffectPass, BloomEffect mipmapBlur,
   DepthOfFieldEffect, NoiseEffect, VignetteEffect, ToneMappingEffect
-## S39215
-- title: Lenis 1.3.30 README
-- publisher: darkroom.engineering
-- url: https://github.com/darkroomengineering/lenis
-- published: 2026
-- retrieved: 2026-12-14
-- tier: P
-- supports: autoRaf option, manual lenis.raf, scrollTo immediate, limit
 ## S39216
 - title: Observed live: lusion.co network and bundle
 - publisher: Lusion (observed, not copied)
@@ -8218,71 +8184,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-15
 - tier: P
 - supports: BSD-style licence; MP4 demuxer for the browser
-
-## S41135
-- title: FLUX [dev] Non-Commercial License v2.0
-- publisher: Black Forest Labs
-- url: https://github.com/black-forest-labs/flux2/blob/main/model_licenses/LICENSE-FLUX-DEV
-- published: n.d.
-- retrieved: 2026-12-15
-- tier: P
-- supports: Non-commercial purposes only; revenue-generating use excluded;
-  outputs clause
-
-## S41136
-- title: FLUX.2 README
-- publisher: Black Forest Labs
-- url: https://github.com/black-forest-labs/flux2
-- published: n.d.
-- retrieved: 2026-12-15
-- tier: P
-- supports: Table of licences: klein 4B Apache 2.0; 9B and dev non-commercial
-
-## S41137
-- title: RMBG-2.0 model card
-- publisher: BRIA AI
-- url: https://huggingface.co/briaai/RMBG-2.0
-- published: n.d.
-- retrieved: 2026-12-15
-- tier: P
-- supports: CC BY-NC 4.0 weights; commercial use by agreement or API
-
-## S41138
-- title: Stability AI licence and FAQ
-- publisher: Stability AI
-- url: https://stability.ai/license
-- published: n.d.
-- retrieved: 2026-12-15
-- tier: P
-- supports: Community licence free under USD 1M annual revenue; enterprise above
-
-## S41139
-- title: Tencent Hunyuan 3D 2.0 Community License
-- publisher: Tencent
-- url: https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE
-- published: 2025-01-21
-- retrieved: 2026-12-15
-- tier: P
-- supports: Territory excludes EU, UK, South Korea; 1 million MAU clause
-
-## S41140
-- title: Tencent Hunyuan 3D 2.1 Community License
-- publisher: Tencent
-- url: https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/LICENSE
-- published: 2025-06-13
-- retrieved: 2026-12-15
-- tier: P
-- supports: Same territory exclusion
-
-## S41141
-- title: LTX-2 Community License Agreement
-- publisher: Lightricks
-- url: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2
-- published: 2026-01-05
-- retrieved: 2026-12-15
-- tier: P
-- supports: USD 10M annual revenue needs a paid licence; affiliates counted;
-  use restrictions
 
 ## S41142
 - title: Readex Pro (Google Fonts metadata and OFL.txt)
@@ -10079,3 +9980,39 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-17
 - tier: P
 - supports: the study in library/floor/home-services.md
+
+## S17630
+- title: The ultimate Nano Banana prompting guide (Nano Banana 3 edition)
+- publisher: Google Cloud blog
+- url: https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: layer decomposition
+
+## S17631
+- title: How to use Nano Banana 3: prompts and workflows
+- publisher: fal
+- url: https://fal.ai/learn/tools/how-to-use-nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: layer split endpoint
+
+## S17632
+- title: Nano Banana 3 cheat guide
+- publisher: The Ai Impact
+- url: https://www.theaiimpact.co/guides/nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: shadows lost on restack
+
+## S17635
+- title: How to build layered AI websites with Nano Banana 3
+- publisher: MindStudio
+- url: https://www.mindstudio.ai/blog/nano-banana-3-layered-web-design
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: layers on depth planes, set consistency

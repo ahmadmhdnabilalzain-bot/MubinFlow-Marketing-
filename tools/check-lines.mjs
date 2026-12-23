@@ -6,15 +6,20 @@ import { fileURLToPath } from 'node:url';
 
 export const MAX = 80;
 export const ROOTS = ['engines', 'skills', 'evals', 'org', 'tools', 'agents',
-  'packages', 'apps', 'scripts', 'docs', 'protocol', 'knowledge-index'];
+  'packages', 'apps', 'scripts', 'docs', 'protocol', 'knowledge-index',
+  'tests'];
 // The owner's words are kept verbatim: never reflowed, never checked.
-export const SKIP_PATHS = ['docs/direction'];
+// site-v2/en and site-v2/ar are written by `npm run render` and are not in
+// git; their JSON-LD holds long strings that no line break can split.
+// packages/studio/assets is fetched or made on a machine (git-ignored).
+export const SKIP_PATHS = ['docs/direction', 'site-v2/en', 'site-v2/ar',
+  'packages/studio/assets'];
 // Skills copied from public sources keep their own text; a folder that
 // starts with "_" there is ours and is checked.
 export const EXTERNAL = 'skills/external';
 // Site projects at the root: `site` and every `site-*` folder.
 export const SITE_DIR = /^site(-.+)?$/;
-const ROOT_EXTS = new Set(['.md', '.json']);
+const ROOT_EXTS = new Set(['.md', '.json', '.ts']);
 const EXTS = new Set(['.ts', '.tsx', '.css', '.html', '.json', '.mjs',
   '.md', '.sql']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'test-results',

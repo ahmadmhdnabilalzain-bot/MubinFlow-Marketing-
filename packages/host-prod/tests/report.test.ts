@@ -13,7 +13,8 @@ describe("the configuration is data", () => {
   });
   it("fills the defaults, with the table of kinds as data", () => {
     const c = config();
-    expect(c.queue.slots).toBe(4);
+    expect(c.queue.slots).toBe(16);
+    expect(c.queue.lendClient).toBeUndefined();
     expect(c.kinds).toBeUndefined();
   });
 });

@@ -1,0 +1,8 @@
+shot1-speaks
+[Parsed_volumedetect_0 @ 0x5564a8885f40] mean_volume: -25.2 dB
+[Parsed_volumedetect_0 @ 0x5564a8885f40] max_volume: -8.9 dB
+0
+shot2-same-face
+[Parsed_volumedetect_0 @ 0x55a03bd19100] mean_volume: -32.0 dB
+[Parsed_volumedetect_0 @ 0x55a03bd19100] max_volume: -7.8 dB
+0

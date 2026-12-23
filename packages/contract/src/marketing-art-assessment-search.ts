@@ -20,7 +20,7 @@ const StrandRow = z.strictObject({
 });
 
 const Body = MarketingAssessmentBody.safeExtend({
-  strands: marketingTable(StrandRow, { min: 5, max: 5 }),
+  strands: marketingTable(StrandRow, { min: 5 }),
 }).superRefine((b, ctx) => {
   if (!marketingHasEveryStrand(b.strands)) {
     ctx.addIssue({ code: "custom", path: ["strands"],

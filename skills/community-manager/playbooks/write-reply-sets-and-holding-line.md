@@ -1,5 +1,7 @@
 # Write every reply set, greeting and holding line
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Read before a launch. A promise of replies is not a reply: judges
 found the sets missing, and the crisis line only a draft. Write each
 one, in Arabic and English, and show it for approval before the first
@@ -17,14 +19,15 @@ post goes live.
    spelling. A greeting carries no offer and no slogan.
 
 Every set is the client-confirmed reply sheet the live flow answers from
-(comments and direct messages, inside 15 minutes, any hour): a reply
+(comments and direct messages, inside the reply window of
+[operating principles](../SKILL.md#operating-principles)): a reply
 outside the sheet is not sent. Complaint, refund, health, legal, price or
 offer not confirmed, anger and abuse have no set: they go to the client
 and the Account Manager. No set for WhatsApp.
 
-Write them in white dialect for the market, with address stated
-(feminine, masculine or plural), the Arabic Editor's read and the
-check's sheet on file.
+Write them in formal Arabic (MSA), a dialect only when the client
+asked for it (4rh), with address stated (feminine, masculine or
+plural). Arabic goes through the Arabic gate (4me).
 
 ## The Arabic holding line
 

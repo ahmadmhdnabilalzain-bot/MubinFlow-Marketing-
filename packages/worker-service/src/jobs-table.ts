@@ -6,7 +6,7 @@ import { daysBefore, localOf } from "./clock-time";
 
 export type JobRow = {
   id: string; what: string;
-  every: "day" | "week" | "quarter" | "after-post" | "tick";
+  every: "day" | "week" | "quarter" | "after-post" | "tick" | "order";
   /** Hour of the client's own day from which the job is due. */
   hour: number;
   /** After a post: hours after it went out. */
@@ -21,10 +21,45 @@ export const JOBS: readonly JobRow[] = [
   { id: "read-post", every: "after-post", hour: 0, afterHours: 72,
     marks: [1, 24, 72, 168],
     what: "Read a post's figures at 1, 24 and 72 hours and 7 days" },
+  { id: "pacing-watch", every: "day", hour: 8,
+    what: "Add a corrective step where a figure is behind the last period" },
+  { id: "pacing-week", every: "week", hour: 8,
+    what: "Tell the client the week's corrective steps, in plain words" },
   { id: "trend-watch", every: "week", hour: 7,
     what: "Start the weekly trend watch (Mondays)" },
   { id: "rival-study", every: "quarter", hour: 5,
     what: "Refresh the study of the rivals, each quarter" },
+  { id: "website-order", every: "order", hour: 0,
+    what: "Take each website order to its next automatic step" },
+  { id: "logo-order", every: "order", hour: 0,
+    what: "Take each logo order to its next automatic step" },
+  { id: "search-order", every: "order", hour: 0,
+    what: "Take each search and AI-visibility order to its next step" },
+  { id: "social-order", every: "order", hour: 0,
+    what: "Take each social content order to its next automatic step" },
+  { id: "social-insights", every: "order", hour: 0,
+    what: "Read each social order's best posting hours, once a day" },
+  { id: "schedule-order", every: "order", hour: 0,
+    what: "Take each scheduling and campaigns order to its next step" },
+  { id: "ads-order", every: "order", hour: 0,
+    what: "Take each ads management order to its next step" },
+  { id: "ads-run", every: "order", hour: 0,
+    what: "Read what each started ad campaign spent; warn and pause" },
+  { id: "ads-close", every: "order", hour: 0,
+    what: "Pause every started ad of a closed ads order, once" },
+  { id: "ads-report", every: "order", hour: 0,
+    what: "Make each ads order's month report once the month is over" },
+  { id: "ads-figures", every: "order", hour: 0,
+    what: "Tell each started ads order's client its figures, at 72 hours "
+      + "and weekly" },
+  { id: "ads-listen", every: "order", hour: 0,
+    what: "Make each ads order's weekly listening digest, once a week" },
+  { id: "ads-commerce", every: "order", hour: 0,
+    what: "Take each ads order's catalogue ads to their next step" },
+  { id: "ads-crisis", every: "order", hour: 0,
+    what: "Watch each started ads order's comments for a crisis; hold" },
+  { id: "disk-clean", every: "day", hour: 3,
+    what: "Move an approved month's takes, joins and renders to storage" },
   { id: "actions-due", every: "tick", hour: 0,
     what: "Run what the action worker has due" },
 ];
@@ -37,7 +72,7 @@ export function dueSlot(row: JobRow, now: string, zone: string):
   string | null {
   const l = localOf(now, zone);
   if (row.every === "tick") return now;
-  if (row.every === "after-post") return null;
+  if (row.every === "after-post" || row.every === "order") return null;
   if (row.every === "day") return l.hour >= row.hour ? l.date : null;
   if (row.every === "week") {
     return l.weekday === 1 && l.hour < row.hour ? null

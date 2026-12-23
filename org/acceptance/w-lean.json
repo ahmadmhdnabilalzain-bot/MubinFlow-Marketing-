@@ -1,0 +1,25 @@
+{
+  "unit": "W-LEAN",
+  "branch": "claude/w-lean",
+  "sha": "30e92cc5",
+  "date": "2026-12-20",
+  "ledger": [
+    "4bz",
+    "4ck",
+    "4fn",
+    "4kg",
+    "4sq",
+    "4up"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-lean-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-lean-run.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

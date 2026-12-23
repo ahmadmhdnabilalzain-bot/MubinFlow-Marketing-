@@ -1,0 +1,20 @@
+{
+  "unit": "W-POOL-CHECKS",
+  "branch": "claude/w-pool-checks",
+  "sha": "fc7f041e",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, pool audit --full",
+      "output": "org/acceptance/runs/batch-0725-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-pool-checks.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [],
+  "status": "done"
+}

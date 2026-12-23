@@ -4,6 +4,7 @@ import { marketingTable } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import { MarketingStepId } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** One concept's preview image (LEDGER 4qf, 4qg): the PNG that Nano
  * Banana 3 made from the concept's image prompt, the last round's prompt
@@ -17,8 +18,12 @@ const Preview = z.strictObject({
   image: text(1, 200).optional(),
   prompt: text(1, 200).optional(),
   verdict: text(1, 200).optional(),
-  outcome: z.enum(["passed", "held"]),
-  reasons: z.array(text(1, 2000)).max(40),
+  outcome: z.enum(["passed", "held", "awaiting-owner"]),
+  /** The hard checks that ran on the concept, in plain words. */
+  hardChecks: z.array(text(1, 400)).optional(),
+  /** What the owner answered, once the owner has judged it. */
+  ownerDecision: z.enum(["pick", "reject", "change"]).optional(),
+  reasons: z.array(text(1, 2000)),
   rounds: z.number().int().min(1).max(4),
   costUsd: z.number().min(0),
 });
@@ -28,7 +33,7 @@ export type MarketingConceptPreviewRow = z.infer<typeof Preview>;
  * fingerprint of the concept set they were made for and what they cost
  * are header facts. */
 export const MarketingConceptPreviewBody = z.strictObject({
-  fingerprint: text(1, 40),
+  fingerprint: boundedText(1, 40, "id"),
   costUsd: z.number().min(0),
   previews: marketingTable(Preview, { min: 1 }),
 });
@@ -45,9 +50,15 @@ export function marketingConceptPreviewProblems(
     if (seen.has(p.concept)) out.push(`${p.concept}: two previews`);
     seen.add(p.concept);
     if (p.outcome === "passed" && (p.image === undefined
-      || p.prompt === undefined || p.verdict === undefined)) {
+      || p.prompt === undefined || (p.verdict === undefined
+        && p.ownerDecision !== "pick"))) {
       out.push(`${p.concept}: a preview that passed has its image, `
         + "its prompt and its floor verdict");
+    }
+    if (p.outcome === "awaiting-owner" && (p.image === undefined
+      || p.prompt === undefined || (p.hardChecks ?? []).length === 0)) {
+      out.push(`${p.concept}: a concept awaiting the owner has its image, `
+        + "its prompt and its hard-check results");
     }
     if (p.outcome === "held" && p.reasons.length === 0) {
       out.push(`${p.concept}: a held concept keeps its reasons`);

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { cardPage } from "../src/card-page";
+import { cardPage, cardRecOf } from "../src/card-page";
+import { INSET } from "../src/card-css";
+import { esc } from "../src/signature";
 import { cardPageCheck } from "../src/card-check";
 import { initials, mapUri, socialLink } from "../src/card-icons";
 import { PAIRS, cardPals, ensure, mix } from "../src/card-style";
@@ -11,7 +13,9 @@ import { identity, rawSheet, sheet } from "./fixtures";
 import { PLACEHOLDER_PORTRAIT, cafeIdentity, cafeSheet, clinicIdentity,
   clinicSheet } from "./fixtures-more";
 
-const en = viewOf(sheet, "en"), ar = viewOf(sheet, "ar");
+// a shop or clinic: only then may the page show its street address
+const shop = { ...sheet, store: true };
+const en = viewOf(shop, "en"), ar = viewOf(shop, "ar");
 const html = cardPage(identity, en, en, ar, 0);
 const pa = cardPage(identity, ar, en, ar, 0);
 const ok = (h: string, l = "en") => cardPageCheck("x", h, l, []).ok;
@@ -107,11 +111,42 @@ describe("contact rows: one list, nothing said twice", () => {
   });
 });
 
+describe("card bans on the page (LEDGER 4tb)", () => {
+  it("shows no street address unless the sheet says it is a store", () => {
+    const v = viewOf(sheet, "en");
+    const h = cardPage(identity, v, v, undefined, 0);
+    expect(h).not.toContain("Office 1");
+    expect(h).not.toContain("maps/search");
+    expect(html).toContain("Office 1");
+  });
+  it("shows the web address bare and links the full one", () => {
+    expect(html).toContain('<bdi dir="ltr">kuthban.example</bdi>');
+    expect(html).not.toContain(">https://kuthban.example<");
+    expect(html).toContain('href="https://kuthban.example"');
+  });
+  it("makes a record that says what the page says", () => {
+    for (const [v, page] of [[en, html], [ar, pa]] as const) {
+      const r = cardRecOf(identity, v, 0);
+      for (const l of r.lines.filter((x) => x.role !== "label")) {
+        expect(page).toContain(esc(l.text));
+      }
+      expect(r.insetPx).toBe(INSET);
+      expect(page).toContain(`margin:24px ${INSET}px 0`);
+      expect(r.dir).toBe(v.dir);
+      for (const h of r.hexes) expect(page.toUpperCase()).toContain(h);
+    }
+  });
+  it("sets no tracking on the Arabic title line", () => {
+    const css = /<style>([\s\S]*?)<\/style>/.exec(pa)![1]!;
+    expect(css).toContain("[dir=rtl] .role{letter-spacing:0}");
+  });
+});
+
 describe("Arabic mirror", () => {
   it("is right to left, with Arabic words on every control", () => {
     expect(pa).toContain('<html lang="ar" dir="rtl">');
     for (const w of ["حفظ جهة الاتصال", "الهاتف", "البريد الإلكتروني",
-      "الموقع الإلكتروني", "العنوان", "واتساب", "مشاركة", "امسح للحفظ"]) {
+      "الموقع الإلكتروني", "العنوان", "WhatsApp", "مشاركة", "امسح للحفظ"]) {
       expect(pa).toContain(w);
     }
     expect(pa).not.toContain(">Save contact<");
@@ -125,7 +160,7 @@ describe("Arabic mirror", () => {
   });
   it("keeps numbers, links and addresses in left-to-right islands", () => {
     expect(pa).toContain('<bdi dir="ltr">+971 50 111 1111</bdi>');
-    expect(pa).toContain('<bdi dir="ltr">https://kuthban.example</bdi>');
+    expect(pa).toContain('<bdi dir="ltr">kuthban.example</bdi>');
     expect(pa).toContain("مكتب 1، برج المثال، دبي");
   });
   it("renders mirrored in Chromium: icons sit at the right", async () => {

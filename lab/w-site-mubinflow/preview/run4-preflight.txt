@@ -1,0 +1,3 @@
+REFUSED held-by-read-back: the client has not yet confirmed the page; concept-preview waits
+REFUSED unpaid-order: concept-preview is concept work and starts only when the order mubinflow-ae-site is paid in full by the verified Stripe event (LEDGER 4re)
+REFUSED make-needs: concept-preview needs the filed website-concept

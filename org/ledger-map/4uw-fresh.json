@@ -1,0 +1,12 @@
+[
+  {
+    "id": "4uw",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/check-handover-fresh.mjs",
+      "tools/check-handover-fresh.test.mjs"
+    ],
+    "fix": "HANDOVER.md stamp within 30 minutes of the newest commit"
+  }
+]

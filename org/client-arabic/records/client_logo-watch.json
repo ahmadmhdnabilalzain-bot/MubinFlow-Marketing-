@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "subject": "client:logo-watch",
+ "textHash": [
+  "c21528e2f58fd20f7b11ac496053d4afc8718fb89fa7d3b4498d",
+  "1197f9ed1e64"
+ ],
+ "lines": [
+  {
+   "id": "client.logo-watch.brief-confirm",
+   "ar": "تأكيد ملخص طلبك",
+   "en": "confirm your brief"
+  },
+  {
+   "id": "client.logo-watch.intake",
+   "ar": "الإجابة عن أسئلتنا حول نشاطك",
+   "en": "answer our questions about your business"
+  },
+  {
+   "id": "client.logo-watch.payment",
+   "ar": "إتمام الدفع",
+   "en": "complete your payment"
+  },
+  {
+   "id": "client.logo-watch.pick",
+   "ar": "اختيار شعارك",
+   "en": "pick your logo"
+  },
+  {
+   "id": "client.logo-watch.review",
+   "ar": "اعتماد حقيبة شعارك أو إخبارنا بما نغيّره",
+   "en": "approve your logo kit or tell us what to change"
+  }
+ ],
+ "date": "2026-12-21T03:19:53.435Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "c21528e2f58fd20f7b11ac496053d4afc8718fb89fa7d3b4498d",
+    "1197f9ed1e64"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T03:19:46.786Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T03:19:53.435Z"
+    }
+   ]
+  }
+ ]
+}

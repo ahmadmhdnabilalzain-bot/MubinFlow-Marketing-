@@ -41,12 +41,12 @@ you could not see or hear; an automated read-back is not a listen.
 
 ## Process
 
-- [ ] Two routes were shown, never three; the recommendation came
-      first.
+- [ ] Five routes were shown; the recommendation came first.
 - [ ] The revision log holds the client's own words and the status of
       each note.
 - [ ] The client signed one route before any file was built.
-- [ ] No second revision was given without a paid change order.
+- [ ] No round beyond the two was given without a paid new order
+      (a swap to another route counted as one).
 - [ ] After two returns the signer decided alone; a consult carried
       no sign-off.
 

@@ -1,0 +1,292 @@
+{
+ "results": [
+  {
+   "name": "support-phone-en",
+   "route": "/support",
+   "size": "phone",
+   "lang": "en",
+   "shot": "lab/w-s-support/judge/support-phone-en.png",
+   "cls": 0,
+   "lcp": null,
+   "findings": [],
+   "fail": 0,
+   "warn": 0
+  },
+  {
+   "name": "support-phone-ar",
+   "route": "/support",
+   "size": "phone",
+   "lang": "ar",
+   "shot": "lab/w-s-support/judge/support-phone-ar.png",
+   "cls": 0,
+   "lcp": null,
+   "findings": [],
+   "fail": 0,
+   "warn": 0
+  },
+  {
+   "name": "support-desktop-en",
+   "route": "/support",
+   "size": "desktop",
+   "lang": "en",
+   "shot": "lab/w-s-support/judge/support-desktop-en.png",
+   "cls": 0,
+   "lcp": null,
+   "findings": [],
+   "fail": 0,
+   "warn": 0
+  },
+  {
+   "name": "support-desktop-ar",
+   "route": "/support",
+   "size": "desktop",
+   "lang": "ar",
+   "shot": "lab/w-s-support/judge/support-desktop-ar.png",
+   "cls": 0,
+   "lcp": null,
+   "findings": [],
+   "fail": 0,
+   "warn": 0
+  }
+ ],
+ "tokens": [
+  {
+   "mode": "light",
+   "pair": "ink on canvas",
+   "ratio": 16.9,
+   "need": 7,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "ink on surface",
+   "ratio": 17.81,
+   "need": 7,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "ink on sunken",
+   "ratio": 15.6,
+   "need": 7,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "text-2 on canvas",
+   "ratio": 8,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "text-2 on surface",
+   "ratio": 8.43,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "text-2 on sunken",
+   "ratio": 7.39,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "text-3 on canvas",
+   "ratio": 5.53,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "text-3 on surface",
+   "ratio": 5.83,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "text-3 on sunken",
+   "ratio": 5.1,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "on-ink on ink",
+   "ratio": 16.9,
+   "need": 7,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "on-ink on ink-2",
+   "ratio": 13.19,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "ok on ok-wash",
+   "ratio": 6,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "warn on warn-wash",
+   "ratio": 6.29,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "bad on bad-wash",
+   "ratio": 6.07,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "info on info-wash",
+   "ratio": 6.3,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "mark-ink on mark-wash",
+   "ratio": 8.06,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "light",
+   "pair": "bad on surface",
+   "ratio": 6.95,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "ink on canvas",
+   "ratio": 16.78,
+   "need": 7,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "ink on surface",
+   "ratio": 15.37,
+   "need": 7,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "ink on sunken",
+   "ratio": 17.37,
+   "need": 7,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "text-2 on canvas",
+   "ratio": 9.43,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "text-2 on surface",
+   "ratio": 8.64,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "text-2 on sunken",
+   "ratio": 9.76,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "text-3 on canvas",
+   "ratio": 6.64,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "text-3 on surface",
+   "ratio": 6.08,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "text-3 on sunken",
+   "ratio": 6.88,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "on-ink on ink",
+   "ratio": 16.08,
+   "need": 7,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "on-ink on ink-2",
+   "ratio": 12.77,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "ok on ok-wash",
+   "ratio": 8.07,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "warn on warn-wash",
+   "ratio": 7.77,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "bad on bad-wash",
+   "ratio": 6.83,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "info on info-wash",
+   "ratio": 7.82,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "mark-ink on mark-wash",
+   "ratio": 9.5,
+   "need": 4.5,
+   "ok": true
+  },
+  {
+   "mode": "dark",
+   "pair": "bad on surface",
+   "ratio": 8.28,
+   "need": 4.5,
+   "ok": true
+  }
+ ]
+}

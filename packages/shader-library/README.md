@@ -18,6 +18,22 @@ import { MarketingShader } from "@payroll/marketing-shader-library";
 
 Without React: `marketingMountShader(canvas, id, { settings })`.
 
+## Pointer in an order
+
+Every shader block takes `pointer`: `off` (default), `follow` or `hold`.
+`src/pointer.ts` reads the pointer only while the shader runs; a still
+frame (reduced motion, low power) never leans. A touch tap leans for
+1.6 s. The fragment shader's `u_p` is zero unless a block asked.
+
+## Scene variables in an order
+
+The `scene-variables` web block takes numbers, colours and switches,
+named variants, a `drives` shader block with a `map` of variable to
+setting, and a `source` of clock or microphone (the microphone only
+through a visible toggle the visitor presses). `src/variables-block.ts`
+turns the order's props into the definitions above and gives the
+refusals in words.
+
 ## What each shader has
 
 - `MARKETING_SHADERS`: the list (`id`, `name`, `family`, `about`,

@@ -7,6 +7,10 @@
 // a 100 KB model read by a 60-line reader, no loader library.
 import { mountBlock, type Block, type Built, type Ctx, type Env }
   from "@payroll/marketing-site-runtime";
+import { setThree, THREE_KIT }
+  from "@payroll/marketing-site-runtime/three-kit";
+import { DoubleSide, MeshLambertMaterial, MeshPhongMaterial, PointLight,
+  RepeatWrapping, SRGBColorSpace } from "three";
 import { readGlb } from "./glb-read";
 import { paintKraft, paintLabel, paintOrigin, paintShadow, type LabelText,
   type OriginText } from "./label";
@@ -114,7 +118,15 @@ function floorShadow(THREE: T, doc: Document): import("three").Mesh {
 // bag leans a little towards it. The pointer is read on the event.
 function trackPointer(el: HTMLElement, aim: { x: number; y: number }):
   void {
+  const rest = { ...aim };
+  const calm = el.ownerDocument.defaultView
+    ?.matchMedia("(prefers-reduced-motion: reduce)");
+  // asked for while the page is open: the lamp goes back to rest
+  calm?.addEventListener("change", () => {
+    if (calm.matches) Object.assign(aim, rest);
+  });
   el.addEventListener("pointermove", (e) => {
+    if (calm?.matches) return;
     const b = el.getBoundingClientRect();
     aim.x = ((e.clientX - b.left) / b.width) * 2 - 1;
     aim.y = 1 - ((e.clientY - b.top) / b.height) * 2;
@@ -152,6 +164,11 @@ function pointerDraw(ctx: Ctx, rig: import("three").Group,
     renderer.render(scene, camera);
   };
 }
+
+// The bag is this page's own scene: what it draws with beyond the
+// shared kit is named here, so no other page's script carries it.
+setThree({ ...THREE_KIT, DoubleSide, MeshLambertMaterial,
+  MeshPhongMaterial, PointLight, RepeatWrapping, SRGBColorSpace });
 
 export function mountBagHero(el: HTMLElement, env: Env,
   o: HeroOptions): Block {

@@ -86,8 +86,8 @@ study, with its limits; **Plausible** reasoning without direct proof;
   the date and the limits; Plausible rows as a test list.
 - Brief: agency pitch quoting "up to 40%". Cite the lab setup
   [S26]; ask for the client's own page test instead.
-- Brief: client wants llms.txt. Say Google ignores it [S3]; it is
-  cheap but not a plan; do not charge for it.
+- Brief: client wants llms.txt. We make it and `llms-full.txt` for
+  every site (4tc); Google ignores it [S3], so it is no ranking plan.
 
 ## Choosing how to use it
 

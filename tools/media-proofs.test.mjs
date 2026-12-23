@@ -24,6 +24,8 @@ const kindsOf = () => {
   assert.ok(m, "MarketingMediaKind not found");
   return [...m[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1]);
 };
+const tracked = () => execFileSync("git", ["ls-files"], { cwd: ROOT,
+  encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").filter(Boolean);
 const field = (text, name) =>
   new RegExp(`^${name}: *(.+)$`, "m").exec(text)?.[1]?.trim();
 const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
@@ -109,14 +111,42 @@ test("4bv: a missing film type, or a proof with no verdict, is found",
       missing: ["live-action", "creator-style"], bad: ["generated"] });
   });
 
-test("4bv: the repo's film proofs are well formed", () => {
-  const s = filmStatus(FILM, FILM_TYPES);
-  assert.deepEqual(s.bad, []);
-  assert.ok(s.missing.length <= 4);
+/** Films filed for a client, by path: a delivered film. */
+export const deliveredFilms = (files) => files.filter((f) =>
+  /^jobs\/(?!fixtures\/|internal\/).+\.(mp4|mov|webm)$/.test(f));
+
+/** Delivered films that no proof with a verdict names. */
+export function unproven(dir, types, films) {
+  const { missing, bad } = filmStatus(dir, types);
+  const named = types.filter((t) => !missing.includes(t)
+    && !bad.includes(t)).map((t) => field(fs.readFileSync(path.join(dir,
+    `${t}.md`), "utf8"), "file"));
+  return films.filter((f) => !named.includes(f));
+}
+
+test("4bv: a delivered film with no proof is found", () => {
+  const d = tmp();
+  const films = deliveredFilms(["jobs/c-1/films/a.mp4",
+    "jobs/c-1/films/b.mov", "jobs/fixtures/x/c.mp4", "lab/d.mp4"]);
+  assert.deepEqual(unproven(d, FILM_TYPES, films), films);
+  assert.equal(films.length, 2);
+  fs.writeFileSync(path.join(d, "product.md"), "type: product\n"
+    + "viewer: v\nfile: jobs/c-1/films/a.mp4\nverdict: pass\n");
+  assert.deepEqual(unproven(d, FILM_TYPES, films), [films[1]]);
 });
 
-const tracked = () => execFileSync("git", ["ls-files"], { cwd: ROOT,
-  encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").filter(Boolean);
+test("4bv: the repo's film proofs are well formed and cover every "
+  + "delivered film", (t) => {
+  const s = filmStatus(FILM, FILM_TYPES);
+  assert.deepEqual(s.bad, []);
+  const films = deliveredFilms(tracked());
+  if (s.missing.length === FILM_TYPES.length) {
+    t.diagnostic("NO FILM PROOF IS FILED: nothing here shows a film was "
+      + `watched and passed (${films.length} delivered films)`);
+  }
+  assert.deepEqual(unproven(FILM, FILM_TYPES, films), [],
+    "a delivered film has no proof");
+});
 
 const TOPAZ_KEY = /TOPAZ_[A-Z_]*(KEY|TOKEN)/;
 // A tracked path can be a submodule or a dangling link: not a file.
@@ -149,7 +179,4 @@ test("4do: no Topaz file, adapter, key or vendor study remains", () => {
   // File by file: joining all tracked files into one string nears
   // V8's string limit (about 543 MB tracked).
   assert.deepEqual(namesTopazKey(files), [], "a Topaz key is named");
-  const lib = read("skills/generation-specialist/library/m9/"
-    + "tools-outside-the-route.md");
-  assert.ok(!/Topaz Labs/.test(lib), "the Topaz Labs study is back");
 });

@@ -15,7 +15,7 @@ import {
   type MarketingJobEnv, type MarketingStepKey,
 } from "@payroll/marketing/marketing";
 import {
-  AGENCY_VAT_BP, createFlow, loadTexts, scriptedPay, scriptedProof,
+  createFlow, loadTexts, scriptedPay, scriptedProof,
   storeBook, storeStudyFee, storeTiers,
 } from "../../signup/src";
 import { openFileHost, writeClientFolder } from "../src";
@@ -37,14 +37,14 @@ const agent = (id: string) => ({ kind: "agent", id }) as const;
 
 async function signUp(host: Awaited<ReturnType<typeof openHost>>) {
   const supplier = { issuer: "operator-own", tradeName: "Example Agency",
-    address: "Placeholder address", contact: "placeholder@example.test",
-    taxNumber: "100000000000003", placeholder: true };
+    address: "Dubai, United Arab Emirates",
+    contact: "billing@example.test", placeholder: true };
   const proof = scriptedProof(() => clock().getTime());
   const flow = createFlow({
     book: storeBook(host.ports.store, host.capabilities.billing),
     proof: proof.port, pay: scriptedPay().port, supplier,
     texts: loadTexts(join(import.meta.dirname, "../../signup/texts")),
-    now: clock, vatBp: AGENCY_VAT_BP, strictJobs: true,
+    now: clock, strictJobs: true,
     tiers: storeTiers(host.ports.store, clock),
     studyFee: storeStudyFee(host.ports.store, supplier.issuer) });
   const email = "owner@example.test";
@@ -54,7 +54,7 @@ async function signUp(host: Awaited<ReturnType<typeof openHost>>) {
   const texts = loadTexts(join(import.meta.dirname, "../../signup/texts"));
   const c = await flow.complete({
     mobile: "0500000001",
-    email, business: "Dune Bakery",
+    email, proof: s.proof, business: "Dune Bakery",
     terms: texts.terms.version, privacy: texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
   return c;

@@ -6,12 +6,17 @@
 // host-file.ts, so the bundler never reads the workspace packages.
 import path from "node:path";
 import {
-  AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadTexts, maySpendOn, mayStudy, scriptedPay, scriptedProof,
+  buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
+  invoiceRows, loadPriceTable, loadTexts, marketingPriceOf, maySpendOn,
+  mayStudy, priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
-  tierLinesFrom, type Supplier, type Tiers,
+  tierLinesFrom, uaeDay, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
-import { choosePay } from "@payroll/marketing-pay-stripe";
+import { choosePay, livePayOnly } from "@payroll/marketing-pay-stripe";
+import { supplierOf } from "./issuer";
+import { briefConfirmed } from "./brief-confirmed";
+import { paymentsOn } from "./flags";
+import { paySecret } from "./pay-secret";
 import type { HostKit } from "./kit";
 
 /** Demonstration tiers, in the shape of the recommendation's tier
@@ -48,13 +53,6 @@ function tiersOf(k: HostKit, now: () => Date): Tiers {
   } };
 }
 
-/** The issuer of invoices: placeholders until the operator supplies. */
-const SUPPLIER: Supplier = { issuer: "operator-own",
-  tradeName: "Operator trade name (placeholder)",
-  address: "Operator address (placeholder)",
-  contact: "contact@operator.example (placeholder)",
-  taxNumber: "000000000000000", placeholder: true };
-
 /** Where the payment secrets are: the production host's vault by the
  * names its configuration gives (and only when Stripe is switched
  * on), otherwise the variables a development run names. */
@@ -72,27 +70,58 @@ function payRefs(k: HostKit, env: NodeJS.ProcessEnv) {
 async function open(k: HostKit) {
   const env = process.env;
   const proof = scriptedProof(() => Date.now());
-  const scripted = scriptedPay(env.MARKETING_PAY_SECRET
-    ?? "scripted-secret");
-  const chosen = await choosePay({ secrets: k.ports.secrets,
+  const scripted = scriptedPay(paySecret(env));
+  // in production Stripe takes the money or nobody does
+  const chosen = livePayOnly(await choosePay({ secrets: k.ports.secrets,
     adapter: k.capabilities.adapter, ...payRefs(k, env) },
-  scripted.port);
+  scripted.port), env);
+  const SUPPLIER = supplierOf(env);
   const book = storeBook(k.ports.store, k.capabilities.billing);
   const studyFee = storeStudyFee(k.ports.store, SUPPLIER.issuer);
   const texts = loadTexts(path.join(process.cwd(), "..", "..",
     "packages", "signup", "texts"));
   const now = () => new Date();
+  // the owner's price table: empty until set (LEDGER 4qq, 4qs)
+  const prices = loadPriceTable(env.MARKETING_PRICES_FILE
+    ?? path.join(process.cwd(), "..", "..", "packages", "signup",
+      "texts", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
-    supplier: SUPPLIER, texts, now, vatBp: AGENCY_VAT_BP,
-    tiers: tiersOf(k, now), studyFee });
+    supplier: SUPPLIER, texts, now,
+    tiers: tiersOf(k, now), studyFee, prices,
+    briefConfirmed: briefConfirmed(k), paymentsOn: () => paymentsOn() });
+  // LEDGER 4rp: a verified payment puts a unit that starts the order
+  // at once (the host's queue), so the concept run waits for no tick
+  const onPaid = async (order: { client: string; id: string;
+    service?: string | undefined }) => {
+    if (order.service === undefined || !k.prod) return;
+    await k.prod.queue.enqueue({ client: order.client,
+      kind: "website-order-start", key: `order:${order.id}`,
+      payload: { order: order.id } });
+  };
+  /** The month's price of a content package in fils, from the one
+   * table (LEDGER 4vf); null for anything but package 1 or 2. */
+  const socialPrice = (pkg: number | undefined) => {
+    const key = priceKeyOf({ service: SOCIAL_CONTENT_SERVICE,
+      ...(pkg === undefined ? {} : { package: pkg }) });
+    return key === null ? null : marketingPriceOf(prices, key);
+  };
+  /** Keeps the package the client picked on the content order, so the
+   * checkout and every renewal charge its price. */
+  const stampPackage = async (client: string, id: string, pkg: 1 | 2) => {
+    const o = await book.order(client, id);
+    if (o && o.service === SOCIAL_CONTENT_SERVICE) {
+      await book.saveOrder({ ...o, package: pkg });
+    }
+  };
   return { flow, book, proof, texts, now, showAed, fromFils,
+    socialPrice, stampPackage,
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call,
     /** May this client's spending work start today: its period of the
      * day (its plan, budget or order) must be paid. */
     spend: (client: string) => maySpendOn(book, k.ports.store, client,
-      now().toISOString().slice(0, 10)),
+      uaeDay(now())),
     /** The study fee in fils (null: none) and whether the study of
      * a client may start. */
     studyFee,
@@ -101,7 +130,7 @@ async function open(k: HostKit) {
     progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
-      pay: chosen.port, supplier: SUPPLIER, now }, body, sig),
+      pay: chosen.port, supplier: SUPPLIER, now, onPaid }, body, sig),
     /** An invoice as a PDF: asked of the book, never from the URL. */
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);

@@ -56,8 +56,9 @@ never tracking or bars in our file.
    says otherwise. Check each against the sheet, digit by digit.
 5. Record per field: read value, sheet value, result. A bar that is
    found goes into the incident note as a fault in the file.
-6. Arabic wording is marked `[AU pending]` until the automated readers
-   have passed it; never say a person checked it.
+6. Arabic wording goes through the Arabic gate (4me); never say a
+   person checked it (see
+   automated review (`docs/standards/automated-review.md`)).
 
 ## Worked mini-example
 

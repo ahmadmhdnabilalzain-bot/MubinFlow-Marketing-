@@ -1,0 +1,2493 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:search",
+ "textHash": [
+  "9c450d89a0dfcdd19b32be7f3d4e3eb75e0f5b6055df51e34fe7",
+  "fd12cbb426d8"
+ ],
+ "lines": [
+  {
+   "id": "client.search.title.home-unreachable",
+   "ar": "تعذّر فتح الصفحة الرئيسية",
+   "en": "The home page could not be read"
+  },
+  {
+   "id": "client.search.fix.home-unreachable",
+   "ar": [
+    "أعد الصفحة الرئيسية للعمل؛ لا يمكن تقييم أي شيء قبل ",
+    "أن تُفتح."
+   ],
+   "en": [
+    "Restore the home page; nothing else can be judged ",
+    "until it loads."
+   ]
+  },
+  {
+   "id": "client.search.title.page-error",
+   "ar": "صفحات تُرجع خطأً",
+   "en": "Pages that return an error"
+  },
+  {
+   "id": "client.search.fix.page-error",
+   "ar": [
+    "أعد كل صفحة للعمل، أو حوّلها إلى الصفحة التي حلّت ",
+    "محلها."
+   ],
+   "en": [
+    "Restore each page, or redirect it to the page that ",
+    "replaced it."
+   ]
+  },
+  {
+   "id": "client.search.title.broken-link",
+   "ar": "روابط داخلية تؤدي إلى لا شيء",
+   "en": "Internal links that lead nowhere"
+  },
+  {
+   "id": "client.search.fix.broken-link",
+   "ar": "أصلح كل رابط أو احذفه، أو حوّل العنوان القديم.",
+   "en": [
+    "Fix or remove each link, or redirect the old ",
+    "address."
+   ]
+  },
+  {
+   "id": "client.search.title.redirect-chain",
+   "ar": "سلاسل تحويل من خطوتين أو أكثر",
+   "en": "Redirect chains of two or more hops"
+  },
+  {
+   "id": "client.search.fix.redirect-chain",
+   "ar": [
+    "اربط مباشرة بالعنوان النهائي، واجعل العناوين ",
+    "القديمة تتحوّل مرة واحدة."
+   ],
+   "en": [
+    "Link straight to the final address; make old ",
+    "addresses redirect once."
+   ]
+  },
+  {
+   "id": "client.search.title.redirect-loop",
+   "ar": "تحويلات تدور بلا نهاية",
+   "en": "Redirects that loop forever"
+  },
+  {
+   "id": "client.search.fix.redirect-loop",
+   "ar": [
+    "اكسر الحلقة: يجب أن ينتهي كل عنوان قديم عند صفحة ",
+    "واحدة حيّة."
+   ],
+   "en": [
+    "Break the loop: each old address must end at one ",
+    "live page."
+   ]
+  },
+  {
+   "id": "client.search.title.redirect-temporary",
+   "ar": "تحويلات مؤقتة (302 و303 و307)",
+   "en": "Temporary redirects (302, 303, 307)"
+  },
+  {
+   "id": "client.search.fix.redirect-temporary",
+   "ar": "استخدم 301 أو 308 حيث يكون الانتقال دائمًا.",
+   "en": "Use a 301 or 308 where the move is permanent."
+  },
+  {
+   "id": "client.search.title.soft-404",
+   "ar": "صفحات مفقودة تردّ بالرمز 200",
+   "en": "Missing pages that answer 200"
+  },
+  {
+   "id": "client.search.fix.soft-404",
+   "ar": "أرجع 404 أو 410 حقيقيًا، أو أعد الصفحة أو حوّلها.",
+   "en": [
+    "Return a real 404 or 410, or restore or redirect ",
+    "the page."
+   ]
+  },
+  {
+   "id": "client.search.title.soft-404-probe",
+   "ar": "كل عنوان يردّ بالرمز 200",
+   "en": "Any address answers 200"
+  },
+  {
+   "id": "client.search.fix.soft-404-probe",
+   "ar": [
+    "اجعل العناوين المجهولة تُرجع 404؛ الخادم يُخفي كل ",
+    "الأخطاء."
+   ],
+   "en": [
+    "Make unknown addresses return 404; the server hides ",
+    "every error."
+   ]
+  },
+  {
+   "id": "client.search.title.orphan-page",
+   "ar": "صفحات في خريطة الموقع لا تشير إليها أي صفحة",
+   "en": "Pages in the sitemap no page links to"
+  },
+  {
+   "id": "client.search.fix.orphan-page",
+   "ar": [
+    "اربط بكل صفحة من صفحة مناسبة، أو احذفها من خريطة ",
+    "الموقع."
+   ],
+   "en": [
+    "Link to each from a page that fits, or drop it from ",
+    "the sitemap."
+   ]
+  },
+  {
+   "id": "client.search.title.no-https-redirect",
+   "ar": "عنوان http لا ينتقل إلى https",
+   "en": "The http address does not move to https"
+  },
+  {
+   "id": "client.search.fix.no-https-redirect",
+   "ar": "حوّل كل عنوان http إلى نظيره https بتحويل 301.",
+   "en": [
+    "Redirect every http address to its https twin with ",
+    "a 301."
+   ]
+  },
+  {
+   "id": "client.search.title.robots-blocks-all",
+   "ar": "ملف robots.txt يمنع كل الزواحف",
+   "en": "robots.txt blocks every crawler"
+  },
+  {
+   "id": "client.search.fix.robots-blocks-all",
+   "ar": [
+    "احذف المنع الشامل إلا إذا كان الموقع مقصودًا أن ",
+    "يكون مخفيًا."
+   ],
+   "en": [
+    "Remove the blanket Disallow unless the site is ",
+    "meant to be hidden."
+   ]
+  },
+  {
+   "id": "client.search.title.robots-unreachable",
+   "ar": "تعذّرت قراءة robots.txt",
+   "en": "robots.txt could not be read"
+  },
+  {
+   "id": "client.search.fix.robots-unreachable",
+   "ar": [
+    "اجعل /robots.txt يردّ بالرمز 200 أو 404؛ خطأ الخادم ",
+    "يمنع الزواحف."
+   ],
+   "en": [
+    "Make /robots.txt answer 200 or 404; a server error ",
+    "bars crawlers."
+   ]
+  },
+  {
+   "id": "client.search.title.robots-missing",
+   "ar": "لا يوجد ملف robots.txt",
+   "en": "No robots.txt"
+  },
+  {
+   "id": "client.search.fix.robots-missing",
+   "ar": "أضف ملف robots.txt يذكر خريطة الموقع.",
+   "en": "Add a robots.txt that names the sitemap."
+  },
+  {
+   "id": "client.search.title.sitemap-missing",
+   "ar": "لم نجد خريطة للموقع",
+   "en": "No sitemap found"
+  },
+  {
+   "id": "client.search.fix.sitemap-missing",
+   "ar": "انشر /sitemap.xml واذكرها في robots.txt.",
+   "en": "Publish /sitemap.xml and name it in robots.txt."
+  },
+  {
+   "id": "client.search.title.sitemap-problems",
+   "ar": "أخطاء في خريطة الموقع",
+   "en": "The sitemap has faults"
+  },
+  {
+   "id": "client.search.fix.sitemap-problems",
+   "ar": "أصلح الإدخالات المذكورة لتتبع الخريطة البروتوكول.",
+   "en": [
+    "Fix the entries named so the sitemap follows the ",
+    "protocol."
+   ]
+  },
+  {
+   "id": "client.search.title.sitemap-bad-urls",
+   "ar": "صفحات في الخريطة تفشل أو تنتقل",
+   "en": "Sitemap pages that fail or move"
+  },
+  {
+   "id": "client.search.fix.sitemap-bad-urls",
+   "ar": [
+    "اذكر في الخريطة العناوين الحيّة النهائية القابلة ",
+    "للفهرسة فقط."
+   ],
+   "en": [
+    "List only live, final, indexable addresses in the ",
+    "sitemap."
+   ]
+  },
+  {
+   "id": "client.search.title.title-missing",
+   "ar": "صفحات بلا عنوان",
+   "en": "Pages with no title"
+  },
+  {
+   "id": "client.search.fix.title-missing",
+   "ar": "امنح كل صفحة عنوانًا فريدًا يسمّي ما هي.",
+   "en": [
+    "Give every page a unique title that names what it ",
+    "is."
+   ]
+  },
+  {
+   "id": "client.search.title.title-length",
+   "ar": "عناوين قصيرة جدًا أو طويلة جدًا",
+   "en": "Titles too short or too long"
+  },
+  {
+   "id": "client.search.fix.title-length",
+   "ar": "اجعل العناوين بين 20 و65 حرفًا تقريبًا.",
+   "en": "Keep titles between about 20 and 65 characters."
+  },
+  {
+   "id": "client.search.title.title-duplicate",
+   "ar": "صفحات تتشارك العنوان نفسه",
+   "en": "Pages that share a title"
+  },
+  {
+   "id": "client.search.fix.title-duplicate",
+   "ar": "اكتب عنوانًا مختلفًا لكل صفحة.",
+   "en": "Write a distinct title for each page."
+  },
+  {
+   "id": "client.search.title.desc-missing",
+   "ar": "صفحات بلا وصف",
+   "en": "Pages with no meta description"
+  },
+  {
+   "id": "client.search.fix.desc-missing",
+   "ar": "اكتب وصفًا من 70 إلى 160 حرفًا تقريبًا لكل صفحة.",
+   "en": [
+    "Write a description of about 70 to 160 characters ",
+    "for each page."
+   ]
+  },
+  {
+   "id": "client.search.title.desc-length",
+   "ar": "أوصاف قصيرة جدًا أو طويلة جدًا",
+   "en": "Descriptions too short or too long"
+  },
+  {
+   "id": "client.search.fix.desc-length",
+   "ar": "اجعل الأوصاف بين 70 و160 حرفًا تقريبًا.",
+   "en": [
+    "Keep descriptions between about 70 and 160 ",
+    "characters."
+   ]
+  },
+  {
+   "id": "client.search.title.desc-duplicate",
+   "ar": "صفحات تتشارك الوصف نفسه",
+   "en": "Pages that share a description"
+  },
+  {
+   "id": "client.search.fix.desc-duplicate",
+   "ar": "اكتب وصفًا مختلفًا لكل صفحة.",
+   "en": "Write a distinct description for each page."
+  },
+  {
+   "id": "client.search.title.h1-missing",
+   "ar": "صفحات بلا عنوان رئيسي h1",
+   "en": "Pages with no h1"
+  },
+  {
+   "id": "client.search.fix.h1-missing",
+   "ar": "امنح كل صفحة h1 واحدًا يذكر موضوعها.",
+   "en": "Give each page one h1 that states its subject."
+  },
+  {
+   "id": "client.search.title.h1-multiple",
+   "ar": "صفحات فيها أكثر من h1",
+   "en": "Pages with more than one h1"
+  },
+  {
+   "id": "client.search.fix.h1-multiple",
+   "ar": [
+    "أبقِ h1 واحدًا في كل صفحة، واستخدم h2 وما دونه ",
+    "للباقي."
+   ],
+   "en": "Keep one h1 per page; use h2 and below for the rest."
+  },
+  {
+   "id": "client.search.title.canonical-missing",
+   "ar": "صفحات بلا رابط canonical",
+   "en": "Pages with no canonical link"
+  },
+  {
+   "id": "client.search.fix.canonical-missing",
+   "ar": "أضف رابط canonical يشير إلى الصفحة نفسها.",
+   "en": "Add a self-referencing canonical link to each page."
+  },
+  {
+   "id": "client.search.title.canonical-offsite",
+   "ar": "رابط canonical يشير إلى موقع آخر",
+   "en": "Canonical points to another site"
+  },
+  {
+   "id": "client.search.fix.canonical-offsite",
+   "ar": [
+    "وجّه canonical إلى هذا الموقع إلا إذا كانت الصفحة ",
+    "نسخة."
+   ],
+   "en": [
+    "Point the canonical at this site unless the page is ",
+    "a copy."
+   ]
+  },
+  {
+   "id": "client.search.title.canonical-elsewhere",
+   "ar": "رابط canonical يشير إلى صفحة أخرى",
+   "en": "Canonical points to another page"
+  },
+  {
+   "id": "client.search.fix.canonical-elsewhere",
+   "ar": [
+    "تأكّد أن كل صفحة من هذه الصفحات يُقصد بها أن تُحيل ",
+    "إلى رابط canonical الخاص بها."
+   ],
+   "en": [
+    "Check that each of these pages is meant to defer to ",
+    "its canonical."
+   ]
+  },
+  {
+   "id": "client.search.title.noindex-home",
+   "ar": "الصفحة الرئيسية تطلب من محركات البحث تجاهلها",
+   "en": "The home page tells search engines to skip it"
+  },
+  {
+   "id": "client.search.fix.noindex-home",
+   "ar": "احذف noindex من الصفحة الرئيسية.",
+   "en": "Remove noindex from the home page."
+  },
+  {
+   "id": "client.search.title.noindex",
+   "ar": "صفحات تطلب من محركات البحث تجاهلها",
+   "en": "Pages that tell search engines to skip them"
+  },
+  {
+   "id": "client.search.fix.noindex",
+   "ar": "احذف noindex من الصفحات التي يجب أن تُوجد في البحث.",
+   "en": "Remove noindex from pages that should be found."
+  },
+  {
+   "id": "client.search.title.no-structured-data",
+   "ar": "لا بيانات مهيكلة في الصفحة الرئيسية",
+   "en": "No structured data on the home page"
+  },
+  {
+   "id": "client.search.fix.no-structured-data",
+   "ar": [
+    "أضف JSON-LD (Organization أو LocalBusiness) إلى ",
+    "الصفحة الرئيسية."
+   ],
+   "en": [
+    "Add JSON-LD (Organization or LocalBusiness) to the ",
+    "home page."
+   ]
+  },
+  {
+   "id": "client.search.title.jsonld-invalid",
+   "ar": "بيانات مهيكلة لا يمكن قراءتها",
+   "en": "Structured data that does not parse"
+  },
+  {
+   "id": "client.search.fix.jsonld-invalid",
+   "ar": "أصلح JSON ليصبح الجزء قابلًا للقراءة.",
+   "en": "Fix the JSON so the block can be read."
+  },
+  {
+   "id": "client.search.title.jsonld-issues",
+   "ar": "بيانات مهيكلة ينقصها حقول مطلوبة",
+   "en": "Structured data missing required fields"
+  },
+  {
+   "id": "client.search.fix.jsonld-issues",
+   "ar": "أضف الحقول المذكورة لكل نوع.",
+   "en": "Add the fields named for each type."
+  },
+  {
+   "id": "client.search.title.hreflang-missing",
+   "ar": "صفحات عربية وإنجليزية غير مرتبطة",
+   "en": "Arabic and English pages not tied"
+  },
+  {
+   "id": "client.search.fix.hreflang-missing",
+   "ar": [
+    "أضف روابط hreflang بين كل صفحة إنجليزية ونظيرتها ",
+    "العربية."
+   ],
+   "en": [
+    "Add hreflang links between each English page and ",
+    "its Arabic twin."
+   ]
+  },
+  {
+   "id": "client.search.title.hreflang-faults",
+   "ar": "روابط hreflang فيها أخطاء",
+   "en": "hreflang links with faults"
+  },
+  {
+   "id": "client.search.fix.hreflang-faults",
+   "ar": [
+    "يجب أن تذكر كل نسخة نفسها وكل النسخ الأخرى بعناوين ",
+    "كاملة."
+   ],
+   "en": [
+    "Each version must list itself and all others, with ",
+    "full addresses."
+   ]
+  },
+  {
+   "id": "client.search.title.hreflang-no-return",
+   "ar": "‏hreflang بلا رابط عودة",
+   "en": "hreflang with no link back"
+  },
+  {
+   "id": "client.search.fix.hreflang-no-return",
+   "ar": [
+    "إذا ربطت صفحةٌ بنسخة لغوية، فاجعل تلك النسخة تربط ",
+    "بها أيضًا."
+   ],
+   "en": [
+    "Make each language version link back to the page ",
+    "that links to it."
+   ]
+  },
+  {
+   "id": "client.search.title.hreflang-language-code",
+   "ar": "رموز hreflang خاطئة",
+   "en": "hreflang codes that are wrong"
+  },
+  {
+   "id": "client.search.fix.hreflang-language-code",
+   "ar": "استخدم حرفين للغة ثم منطقة اختيارية: en أو ar-AE.",
+   "en": [
+    "Use a two-letter language, then an optional region: ",
+    "en, ar-AE."
+   ]
+  },
+  {
+   "id": "client.search.title.hreflang-no-x-default",
+   "ar": "عربي وإنجليزي بلا x-default",
+   "en": "English and Arabic with no x-default"
+  },
+  {
+   "id": "client.search.fix.hreflang-no-x-default",
+   "ar": "أضف x-default يسمّي الصفحة المخصصة لبقية الزوار.",
+   "en": [
+    "Add an x-default alternate naming the page for ",
+    "everyone else."
+   ]
+  },
+  {
+   "id": "client.search.title.hreflang-lang-mismatch",
+   "ar": "‏hreflang يذكر لغة والصفحة بلغة أخرى",
+   "en": "hreflang says one language, the page another"
+  },
+  {
+   "id": "client.search.fix.hreflang-lang-mismatch",
+   "ar": "اجعل lang في html يطابق رمز hreflang.",
+   "en": "Make the html lang match the hreflang code."
+  },
+  {
+   "id": "client.search.title.viewport-missing",
+   "ar": "صفحات بلا وسم viewport",
+   "en": "Pages with no viewport meta"
+  },
+  {
+   "id": "client.search.fix.viewport-missing",
+   "ar": [
+    "أضف وسم meta باسم viewport وقيمة content فيه ",
+    "width=device-width ثم فاصلة ثم initial-scale=1."
+   ],
+   "en": [
+    "Add <meta name=\"viewport\" content=\"width=device-widt",
+    "h, initial-scale=1\">."
+   ]
+  },
+  {
+   "id": "client.search.title.lang-missing",
+   "ar": "صفحات بلا lang في عنصر html",
+   "en": "Pages with no lang on the html element"
+  },
+  {
+   "id": "client.search.fix.lang-missing",
+   "ar": "اضبط lang في html (en أو ar) في كل صفحة.",
+   "en": "Set lang on html (en or ar) on every page."
+  },
+  {
+   "id": "client.search.title.mixed-content-active",
+   "ar": "سكربتات أو أنماط تُحمَّل عبر http",
+   "en": "Scripts or styles loaded over http"
+  },
+  {
+   "id": "client.search.fix.mixed-content-active",
+   "ar": "حمّل كل سكربت وملف أنماط وإطار عبر https.",
+   "en": "Load every script, style and frame over https."
+  },
+  {
+   "id": "client.search.title.mixed-content",
+   "ar": "صور أو وسائط تُحمَّل عبر http",
+   "en": "Images or media loaded over http"
+  },
+  {
+   "id": "client.search.fix.mixed-content",
+   "ar": "حمّل كل صورة وملف وسائط عبر https.",
+   "en": "Load every image and media file over https."
+  },
+  {
+   "id": "client.search.title.image-alt-missing",
+   "ar": "صور بلا نص بديل",
+   "en": "Images with no alt attribute"
+  },
+  {
+   "id": "client.search.fix.image-alt-missing",
+   "ar": "صف كل صورة مهمة، واستخدم alt فارغًا للزينة فقط.",
+   "en": [
+    "Describe each meaningful image; use alt=\"\" for pure ",
+    "decoration."
+   ]
+  },
+  {
+   "id": "client.search.title.image-no-size",
+   "ar": "صور بلا عرض وارتفاع",
+   "en": "Images with no width and height"
+  },
+  {
+   "id": "client.search.fix.image-no-size",
+   "ar": [
+    "حدّد العرض والارتفاع حتى لا تقفز الصفحة أثناء ",
+    "التحميل."
+   ],
+   "en": [
+    "Set width and height so the page does not jump as ",
+    "images load."
+   ]
+  },
+  {
+   "id": "client.search.title.image-heavy",
+   "ar": "صور تتجاوز 300 KB",
+   "en": "Images over 300 KB"
+  },
+  {
+   "id": "client.search.fix.image-heavy",
+   "ar": "صغّر الحجم واضغط، وقدّم WebP أو AVIF.",
+   "en": "Resize and compress; serve WebP or AVIF."
+  },
+  {
+   "id": "client.search.title.image-broken",
+   "ar": "صور لا تُحمَّل",
+   "en": "Images that do not load"
+  },
+  {
+   "id": "client.search.fix.image-broken",
+   "ar": "أصلح عنوان كل صورة أو احذفها.",
+   "en": "Fix or remove each image address."
+  },
+  {
+   "id": "client.search.title.no-contact-route",
+   "ar": "لا طريقة للتواصل في الصفحة الرئيسية",
+   "en": "No way to get in touch on home"
+  },
+  {
+   "id": "client.search.fix.no-contact-route",
+   "ar": [
+    "ضع رقم هاتف أو رابط WhatsApp أو بريدًا أو نموذجًا ",
+    "في الصفحة الرئيسية."
+   ],
+   "en": [
+    "Put a phone number, WhatsApp link, email or form on ",
+    "the home page."
+   ]
+  },
+  {
+   "id": "client.search.title.lcp-slow",
+   "ar": "أكبر عنصر يظهر ببطء على الهاتف",
+   "en": "Slow Largest Contentful Paint on a phone"
+  },
+  {
+   "id": "client.search.fix.lcp-slow",
+   "ar": "اعرف أكبر عنصر فوق الطيّة واجعله يُحمَّل أولًا.",
+   "en": [
+    "Find what is largest above the fold and make it ",
+    "load first."
+   ]
+  },
+  {
+   "id": "client.search.title.cls-high",
+   "ar": "اهتزاز في التخطيط أثناء التحميل",
+   "en": "Layout shifts while loading"
+  },
+  {
+   "id": "client.search.fix.cls-high",
+   "ar": "احجز مساحة للصور والخطوط واللافتات قبل تحميلها.",
+   "en": [
+    "Reserve space for images, fonts and banners before ",
+    "they load."
+   ]
+  },
+  {
+   "id": "client.search.title.inp-slow",
+   "ar": "بطء الاستجابة للمس والنقر",
+   "en": "Slow response to taps and clicks"
+  },
+  {
+   "id": "client.search.fix.inp-slow",
+   "ar": "قسّم السكربتات الطويلة وأجّل ما لا يلزم عند أول عرض.",
+   "en": [
+    "Break up long scripts; defer what is not needed at ",
+    "first paint."
+   ]
+  },
+  {
+   "id": "client.search.title.page-heavy",
+   "ar": "صفحات ثقيلة",
+   "en": "Heavy pages"
+  },
+  {
+   "id": "client.search.fix.page-heavy",
+   "ar": "قلّل ما يُحمَّل: الصور والسكربتات والخطوط والفيديو.",
+   "en": [
+    "Cut what is loaded: images, scripts, fonts and ",
+    "video."
+   ]
+  },
+  {
+   "id": "client.search.title.fps-low",
+   "ar": "تمرير متقطع",
+   "en": "Choppy scrolling"
+  },
+  {
+   "id": "client.search.fix.fps-low",
+   "ar": [
+    "ابحث عن مؤثرات ثقيلة ومساحات رسم كبيرة (القياس هنا ",
+    "بالرسم البرمجي)."
+   ],
+   "en": [
+    "Look for heavy effects and large paints (software ",
+    "rendering here)."
+   ]
+  },
+  {
+   "id": "client.search.title.console-errors",
+   "ar": "أخطاء سكربت في وحدة التحكم",
+   "en": "Script errors in the console"
+  },
+  {
+   "id": "client.search.fix.console-errors",
+   "ar": "أصلح الأخطاء المذكورة.",
+   "en": "Fix the errors named."
+  },
+  {
+   "id": "client.search.title.phone-overflow",
+   "ar": "يمكن تمرير صفحة الهاتف أفقيًا",
+   "en": "The phone page scrolls sideways"
+  },
+  {
+   "id": "client.search.fix.phone-overflow",
+   "ar": "ابحث عن العنصر الأعرض من الشاشة وقيّده.",
+   "en": [
+    "Find the element wider than the screen and ",
+    "constrain it."
+   ]
+  },
+  {
+   "id": "client.search.title.browser-failed",
+   "ar": "تعذّر قياس صفحة",
+   "en": "A page could not be measured"
+  },
+  {
+   "id": "client.search.fix.browser-failed",
+   "ar": "تأكد أن الصفحة تُحمَّل للزائر مع تشغيل السكربتات.",
+   "en": "Check the page loads for a visitor with scripts on."
+  },
+  {
+   "id": "client.search.title.arabic-missing",
+   "ar": "لا صفحات عربية",
+   "en": "No Arabic pages found"
+  },
+  {
+   "id": "client.search.fix.arabic-missing",
+   "ar": [
+    "خطّط لصفحات عربية للمسارات الرئيسية، ودع كاتبًا ",
+    "يكتبها."
+   ],
+   "en": [
+    "Plan Arabic pages for the main journeys; have a ",
+    "person write them."
+   ]
+  },
+  {
+   "id": "client.search.title.arabic-unlinked",
+   "ar": "صفحات عربية موجودة لكنها غير مرتبطة",
+   "en": "Arabic pages exist but are not linked"
+  },
+  {
+   "id": "client.search.fix.arabic-unlinked",
+   "ar": "أضف مبدّل لغة ظاهرًا في كل صفحة إلى نظيرتها.",
+   "en": [
+    "Add a visible language switch on every page to its ",
+    "twin."
+   ]
+  },
+  {
+   "id": "client.search.title.arabic-lang",
+   "ar": "صفحات عربية بلا lang=ar",
+   "en": "Arabic pages not marked lang=ar"
+  },
+  {
+   "id": "client.search.fix.arabic-lang",
+   "ar": "اضبط lang=ar في عنصر html للصفحات العربية.",
+   "en": "Set lang=\"ar\" on the html element of Arabic pages."
+  },
+  {
+   "id": "client.search.title.arabic-dir",
+   "ar": "صفحات عربية ليست من اليمين إلى اليسار",
+   "en": "Arabic pages not set to right to left"
+  },
+  {
+   "id": "client.search.fix.arabic-dir",
+   "ar": "اضبط dir=rtl في عنصر html للصفحات العربية.",
+   "en": "Set dir=\"rtl\" on the html element of Arabic pages."
+  },
+  {
+   "id": "client.search.title.arabic-mirror",
+   "ar": "التخطيط العربي لا يبدو معكوسًا",
+   "en": "Arabic layout does not look mirrored"
+  },
+  {
+   "id": "client.search.fix.arabic-mirror",
+   "ar": [
+    "افحص التخطيط من اليمين إلى اليسار، وأصلح العناصر ",
+    "التي بقيت على اليسار."
+   ],
+   "en": [
+    "Check the layout in right-to-left; fix elements ",
+    "that stay left."
+   ]
+  },
+  {
+   "id": "client.search.title.arabic-digits",
+   "ar": "صفحات عربية تخلط نوعين من الأرقام",
+   "en": "Arabic pages mix two kinds of digits"
+  },
+  {
+   "id": "client.search.fix.arabic-digits",
+   "ar": [
+    "اختر نمط أرقام واحدًا للصفحات العربية وطبّقه في كل ",
+    "مكان."
+   ],
+   "en": [
+    "Choose one digit style for the Arabic pages and ",
+    "apply it throughout."
+   ]
+  },
+  {
+   "id": "client.search.title.arabic-unread",
+   "ar": "لم يقرأ قارئ آلي النص العربي",
+   "en": "The Arabic has not been read by a machine reader"
+  },
+  {
+   "id": "client.search.fix.arabic-unread",
+   "ar": "شغّل فحص العربية ولجنة القراءة على هذه الصفحات.",
+   "en": [
+    "Run the Arabic check and the reader panel over ",
+    "these pages."
+   ]
+  },
+  {
+   "id": "client.search.title.ai-robots-unreachable",
+   "ar": [
+    "تعذّرت قراءة robots.txt فتبقى زواحف البحث الذكية ",
+    "خارج الموقع"
+   ],
+   "en": [
+    "robots.txt cannot be read, so smart-search crawlers ",
+    "stay out"
+   ]
+  },
+  {
+   "id": "client.search.fix.ai-robots-unreachable",
+   "ar": [
+    "اجعل /robots.txt يردّ بالرمز 200 أو 404 لتتمكّن ",
+    "محرّكات الإجابة من قراءة الموقع."
+   ],
+   "en": [
+    "Make /robots.txt answer 200 or 404 so answer ",
+    "engines may read the site."
+   ]
+  },
+  {
+   "id": "client.search.title.ai-crawler-blocked",
+   "ar": "زاحف بحث ذكي محجوب",
+   "en": "A smart-search crawler is blocked"
+  },
+  {
+   "id": "client.search.fix.ai-crawler-blocked",
+   "ar": [
+    "اسمح للزواحف التي تجلب الصفحات للإجابات بقراءة ",
+    "الصفحات العامة."
+   ],
+   "en": [
+    "Let the crawlers that fetch pages for answers read ",
+    "the public pages."
+   ]
+  },
+  {
+   "id": "client.search.title.ai-crawler-partly",
+   "ar": "زاحف بحث ذكي محجوب عن بعض الصفحات",
+   "en": "A smart-search crawler is blocked on some pages"
+  },
+  {
+   "id": "client.search.fix.ai-crawler-partly",
+   "ar": [
+    "افتح الصفحات التي يجب الاقتباس منها أمام الزواحف ",
+    "التي تجلب للإجابات."
+   ],
+   "en": [
+    "Open the pages that should be quoted to the ",
+    "crawlers that fetch for answers."
+   ]
+  },
+  {
+   "id": "client.search.title.ai-h1",
+   "ar": "صفحات بلا h1 أو بأكثر من h1 واحد",
+   "en": "Pages without exactly one h1"
+  },
+  {
+   "id": "client.search.fix.ai-h1",
+   "ar": "امنح كل صفحة h1 واحدًا يقول ما موضوعها.",
+   "en": [
+    "Give each page one h1 that says what the page is ",
+    "about."
+   ]
+  },
+  {
+   "id": "client.search.title.ai-thin-html",
+   "ar": "صفحات فيها نص قليل جدًا في HTML المُقدَّم",
+   "en": "Pages with very little text in the served HTML"
+  },
+  {
+   "id": "client.search.fix.ai-thin-html",
+   "ar": "ضع النص الأساسي في HTML نفسه لا في السكربتات فقط.",
+   "en": [
+    "Put the main text in the HTML itself, not only in ",
+    "scripts."
+   ]
+  },
+  {
+   "id": "client.search.title.ai-answer-first",
+   "ar": "الفقرة الأولى أطول من أن تُقتبس",
+   "en": "The first paragraph is too long to quote"
+  },
+  {
+   "id": "client.search.fix.ai-answer-first",
+   "ar": "ابدأ بجواب مباشر قصير أقل من 70 كلمة.",
+   "en": "Open with a short direct answer of under 70 words."
+  },
+  {
+   "id": "client.search.title.ai-no-list",
+   "ar": "لا قائمة ولا جدول في الصفحة",
+   "en": "No list or table on the page"
+  },
+  {
+   "id": "client.search.fix.ai-no-list",
+   "ar": "اعرض الحقائق في قائمة أو جدول ليسهل اقتباسها.",
+   "en": [
+    "Set facts in a list or a table so they are easy to ",
+    "lift."
+   ]
+  },
+  {
+   "id": "client.search.title.ai-lang",
+   "ar": "لم تُحدَّد لغة الصفحة",
+   "en": "No language set on the page"
+  },
+  {
+   "id": "client.search.fix.ai-lang",
+   "ar": "اضبط lang في عنصر html (en أو ar).",
+   "en": "Set lang on the html element (en or ar)."
+  },
+  {
+   "id": "client.search.title.ai-dir",
+   "ar": "صفحة عربية ليست من اليمين إلى اليسار",
+   "en": "An Arabic page without right to left"
+  },
+  {
+   "id": "client.search.fix.ai-dir",
+   "ar": "اضبط dir=rtl في عنصر html للصفحات العربية.",
+   "en": "Set dir=rtl on the html element of Arabic pages."
+  },
+  {
+   "id": "client.search.title.ai-no-jsonld",
+   "ar": "النشاط غير مذكور في بيانات مهيكلة",
+   "en": "The business is not stated in structured data"
+  },
+  {
+   "id": "client.search.fix.ai-no-jsonld",
+   "ar": "أضف JSON-LD يذكر النشاط وعنوانه وخدماته.",
+   "en": [
+    "Add JSON-LD that names the business, its address ",
+    "and its services."
+   ]
+  },
+  {
+   "id": "client.search.title.ai-canonical",
+   "ar": "لا رابط canonical في الصفحة",
+   "en": "No canonical link on the page"
+  },
+  {
+   "id": "client.search.fix.ai-canonical",
+   "ar": "أضف رابط canonical إلى كل صفحة.",
+   "en": "Add a canonical link to each page."
+  },
+  {
+   "id": "client.search.title.ai-no-date",
+   "ar": "لا تاريخ في الصفحة",
+   "en": "No date on the page"
+  },
+  {
+   "id": "client.search.fix.ai-no-date",
+   "ar": [
+    "أظهر تاريخ آخر تعديل للصفحة، وأضِفه إلى البيانات ",
+    "المهيكلة."
+   ],
+   "en": "Show and mark up the date a page was last changed."
+  },
+  {
+   "id": "client.search.sec.technical",
+   "ar": "سلامة الموقع التقنية",
+   "en": "Technical health"
+  },
+  {
+   "id": "client.search.sec.onpage",
+   "ar": "البحث داخل الصفحات",
+   "en": "On-page search"
+  },
+  {
+   "id": "client.search.sec.local",
+   "ar": "البحث المحلي في الإمارات (بالإنجليزية والعربية)",
+   "en": "Local search in the UAE (English and Arabic)"
+  },
+  {
+   "id": "client.search.sec.geo",
+   "ar": "الظهور في محركات الإجابة الذكية",
+   "en": "Visibility in smart answer engines"
+  },
+  {
+   "id": "client.search.level.high",
+   "ar": "مرتفع",
+   "en": "High"
+  },
+  {
+   "id": "client.search.level.medium",
+   "ar": "متوسط",
+   "en": "Medium"
+  },
+  {
+   "id": "client.search.level.low",
+   "ar": "منخفض",
+   "en": "Low"
+  },
+  {
+   "id": "client.search.owner.seo-specialist",
+   "ar": "أخصائي البحث",
+   "en": "Search specialist"
+  },
+  {
+   "id": "client.search.owner.web-developer",
+   "ar": "مطوّر الويب",
+   "en": "Web developer"
+  },
+  {
+   "id": "client.search.owner.cro-specialist",
+   "ar": "أخصائي التحويل",
+   "en": "Conversion specialist"
+  },
+  {
+   "id": "client.search.owner.arabic-editor",
+   "ar": "محرّر العربية",
+   "en": "Arabic editor"
+  },
+  {
+   "id": "client.search.set.title",
+   "ar": "مجموعة تغييرات البحث والظهور في الإجابات الذكية",
+   "en": "Your search and smart-answer visibility change set"
+  },
+  {
+   "id": "client.search.set.lead",
+   "ar": [
+    "كل تغيير أدناه مكتوب لموقعك ومرتّب حسب الأثر، مع ",
+    "موضع ظهوره."
+   ],
+   "en": [
+    "Each change below is written for your site, ranked ",
+    "by impact, with where it was seen."
+   ]
+  },
+  {
+   "id": "client.search.guide.title",
+   "ar": "كيف تطبّق التغييرات",
+   "en": "How to apply the changes"
+  },
+  {
+   "id": "client.search.guide.intro",
+   "ar": [
+    "نحن نرشدك ولا نستضيف موقعك ولا نبيع النطاقات. أعطِ ",
+    "كل تغيير لمن يدير موقعك بهذا الترتيب."
+   ],
+   "en": [
+    "We guide you; we do not host your site or sell ",
+    "domains. Give each change to whoever manages your ",
+    "site, in this order."
+   ]
+  },
+  {
+   "id": "client.search.guide.step",
+   "ar": "طبّق التغيير ثم افتح الصفحة للتأكد منه.",
+   "en": "Apply the change, then open the page to check it."
+  },
+  {
+   "id": "client.search.guide.verify",
+   "ar": [
+    "عند الانتهاء أخبرنا في المحادثة ونقرأ الموقع من ",
+    "جديد."
+   ],
+   "en": [
+    "When you are done, tell us in the chat and we read ",
+    "the site again."
+   ]
+  },
+  {
+   "id": "client.search.report.title",
+   "ar": "تقرير البحث والظهور في الإجابات الذكية",
+   "en": "Search and smart-answer visibility report"
+  },
+  {
+   "id": "client.search.pack.readme",
+   "ar": "كل ما في هذه الحزمة وكيف تستخدمها.",
+   "en": "Everything in this pack, and how to use it."
+  },
+  {
+   "id": "client.search.msg.brief",
+   "ar": "أخبرنا عن موقعك وما تريده من البحث.",
+   "en": [
+    "Tell us about your site and what you want from ",
+    "search."
+   ]
+  },
+  {
+   "id": "client.search.msg.readback",
+   "ar": "اقرأ ملخصنا لطلبك وأكّد صحته.",
+   "en": "Read our summary of your brief and confirm it."
+  },
+  {
+   "id": "client.search.msg.payment",
+   "ar": "ادفع لنبدأ فحص موقعك.",
+   "en": "Pay to start the audit of your site."
+  },
+  {
+   "id": "client.search.msg.working",
+   "ar": "نقرأ موقعك ونكتب تغييراتك.",
+   "en": "We are reading your site and writing your changes."
+  },
+  {
+   "id": "client.search.msg.done",
+   "ar": "تغييراتك ودليلك جاهزة في حزمتك.",
+   "en": "Your changes and guide are ready in your pack."
+  },
+  {
+   "id": "client.search.msg.preview",
+   "ar": [
+    "مجموعة التغييرات جاهزة للقراءة. سجّل الدخول لتراها، ",
+    "ثم اعتمدها أو أرسل ملاحظاتك. لك جولتا تعديل. إن لم ",
+    "نسمع منك خلال {hours} ساعة اعتمدناها."
+   ],
+   "en": [
+    "Your change set is ready to read. Sign in to see ",
+    "it, then approve it or send your comments. You have ",
+    "two revision rounds. If we hear nothing in {hours} ",
+    "hours, we approve it."
+   ]
+  },
+  {
+   "id": "client.search.msg.reminder",
+   "ar": [
+    "تذكير: مجموعة التغييرات بانتظارك. سجّل الدخول ",
+    "لاعتمادها أو أرسل ملاحظاتك. بعد {hours} ساعة من ",
+    "الصمت نعتمدها."
+   ],
+   "en": [
+    "A reminder: your change set is waiting for you. ",
+    "Sign in to approve it or send your comments. After ",
+    "{hours} hours of silence we approve it."
+   ]
+  },
+  {
+   "id": "client.search.msg.silence",
+   "ar": [
+    "لم نسمع منك خلال {hours} ساعة، فاعتُمدت مجموعة ",
+    "التغييرات ونُجهّز حزمتك."
+   ],
+   "en": [
+    "We heard nothing in {hours} hours, so your change ",
+    "set is approved and your pack is being prepared."
+   ]
+  },
+  {
+   "id": "client.search.msg.revising",
+   "ar": [
+    "نعدّل مجموعة التغييرات كما طلبت. ستراها مرة أخرى ",
+    "لتعتمدها."
+   ],
+   "en": [
+    "We are changing your change set as you asked. You ",
+    "will see it again to approve."
+   ]
+  },
+  {
+   "id": "client.search.msg.revision-used",
+   "ar": [
+    "استُخدمت جولتا التعديل المشمولتان. يسعدنا أن نُعدّ ",
+    "لك مجموعة تغييرات جديدة."
+   ],
+   "en": [
+    "Your two revision rounds are used. We would be glad ",
+    "to make you a new change set instead."
+   ]
+  },
+  {
+   "id": "client.search.msg.delivery",
+   "ar": [
+    "حزمتك جاهزة: مجموعة التغييرات والدليل وخطوات ",
+    "الإعداد لنطاقك واستضافتك، بالإنجليزية والعربية."
+   ],
+   "en": [
+    "Your pack is ready: the change set, the guide and ",
+    "the set-up steps for your domain and host, in ",
+    "English and Arabic."
+   ]
+  },
+  {
+   "id": "client.search.form.title",
+   "ar": "إعداد عمل البحث",
+   "en": "Set up your search work"
+  },
+  {
+   "id": "client.search.form.lead",
+   "ar": [
+    "أخبرنا بموقعك وقطاعك والمناطق التي تخدمها وما ",
+    "تريده. نفحص موقعك ونكتب الإصلاحات لتوافق عليها."
+   ],
+   "en": [
+    "Tell us your site, your sector, where you serve and ",
+    "what you want. We check your site and write the ",
+    "fixes for your approval."
+   ]
+  },
+  {
+   "id": "client.search.form.site",
+   "ar": "عنوان موقعك",
+   "en": "Your site address"
+  },
+  {
+   "id": "client.search.form.sector",
+   "ar": "قطاعك",
+   "en": "Your sector"
+  },
+  {
+   "id": "client.search.form.areas",
+   "ar": "المناطق التي تخدمها (حتى خمس)",
+   "en": "Where you serve (up to five)"
+  },
+  {
+   "id": "client.search.form.goals",
+   "ar": "ما تريده (حتى ثلاثة)",
+   "en": "What you want (up to three)"
+  },
+  {
+   "id": "client.search.form.send",
+   "ar": "حفظ",
+   "en": "Save"
+  },
+  {
+   "id": "client.search.form.done",
+   "ar": "تم الحفظ",
+   "en": "Saved"
+  },
+  {
+   "id": "client.search.form.doneBody",
+   "ar": "وصلتنا اختياراتك. يبدأ فحص الموقع فور استلام الدفعة.",
+   "en": [
+    "We have your choices. The site check starts once ",
+    "payment is received."
+   ]
+  },
+  {
+   "id": "client.search.form.price",
+   "ar": "السعر",
+   "en": "Your price"
+  },
+  {
+   "id": "client.search.form.month",
+   "ar": "شهريًا، يُدفع مقدّمًا",
+   "en": "a month, paid in advance"
+  },
+  {
+   "id": "client.search.form.pay",
+   "ar": "ادفع الآن",
+   "en": "Pay now"
+  },
+  {
+   "id": "client.search.form.payWait",
+   "ar": "يمكنك الدفع بعد تأكيد الملخص.",
+   "en": "You can pay once your brief is confirmed."
+  },
+  {
+   "id": "client.search.form.none",
+   "ar": "لا يوجد طلب بحث لإعداده بعد.",
+   "en": "There is no search order to set up yet."
+  },
+  {
+   "id": "client.search.form.err.bad-site",
+   "ar": "أدخل عنوان موقعك العام.",
+   "en": "Give the address of your public site."
+  },
+  {
+   "id": "client.search.form.err.bad-sector",
+   "ar": "اختر قطاعك.",
+   "en": "Choose your sector."
+  },
+  {
+   "id": "client.search.form.err.no-area",
+   "ar": "اختر منطقة واحدة على الأقل.",
+   "en": "Choose at least one area."
+  },
+  {
+   "id": "client.search.form.err.bad-area",
+   "ar": "اختر حتى خمس مناطق من المناطق المعروضة.",
+   "en": "Choose up to five of the areas offered."
+  },
+  {
+   "id": "client.search.form.err.no-goal",
+   "ar": "اختر هدفًا واحدًا على الأقل.",
+   "en": "Choose at least one goal."
+  },
+  {
+   "id": "client.search.form.err.bad-goal",
+   "ar": "اختر حتى ثلاثة أهداف من الأهداف المعروضة.",
+   "en": "Choose up to three of the goals offered."
+  },
+  {
+   "id": "client.search.form.err.already-filed",
+   "ar": "تم إعداد هذا الطلب من قبل.",
+   "en": "This order is already set up."
+  },
+  {
+   "id": "client.search.form.err.too-many",
+   "ar": "محاولات كثيرة. يرجى الانتظار قليلًا.",
+   "en": "Too many tries. Please wait a little."
+  },
+  {
+   "id": "client.search.form.err.other",
+   "ar": "تعذّر الحفظ. يرجى المحاولة مرة أخرى.",
+   "en": "This could not be saved. Please try again."
+  },
+  {
+   "id": "client.search.form.sector.food",
+   "ar": "الأغذية والمشروبات",
+   "en": "Food and drink"
+  },
+  {
+   "id": "client.search.form.sector.retail",
+   "ar": "التجزئة والمتاجر الإلكترونية",
+   "en": "Retail and online shops"
+  },
+  {
+   "id": "client.search.form.sector.health",
+   "ar": "الصحة والعيادات",
+   "en": "Health and clinics"
+  },
+  {
+   "id": "client.search.form.sector.beauty",
+   "ar": "التجميل والعافية",
+   "en": "Beauty and wellness"
+  },
+  {
+   "id": "client.search.form.sector.property",
+   "ar": "العقارات",
+   "en": "Property"
+  },
+  {
+   "id": "client.search.form.sector.education",
+   "ar": "التعليم",
+   "en": "Education"
+  },
+  {
+   "id": "client.search.form.sector.hospitality",
+   "ar": "الفنادق والسياحة",
+   "en": "Hotels and tourism"
+  },
+  {
+   "id": "client.search.form.sector.automotive",
+   "ar": "السيارات والورش",
+   "en": "Cars and workshops"
+  },
+  {
+   "id": "client.search.form.sector.professional",
+   "ar": "الخدمات المهنية",
+   "en": "Professional services"
+  },
+  {
+   "id": "client.search.form.sector.trades",
+   "ar": "خدمات المنازل والحِرَف",
+   "en": "Home and trade services"
+  },
+  {
+   "id": "client.search.form.sector.technology",
+   "ar": "التقنية",
+   "en": "Technology"
+  },
+  {
+   "id": "client.search.form.sector.other",
+   "ar": "نشاط آخر",
+   "en": "Something else"
+  },
+  {
+   "id": "client.search.form.area.dubai",
+   "ar": "دبي",
+   "en": "Dubai"
+  },
+  {
+   "id": "client.search.form.area.abu-dhabi",
+   "ar": "أبوظبي",
+   "en": "Abu Dhabi"
+  },
+  {
+   "id": "client.search.form.area.sharjah",
+   "ar": "الشارقة",
+   "en": "Sharjah"
+  },
+  {
+   "id": "client.search.form.area.ajman",
+   "ar": "عجمان",
+   "en": "Ajman"
+  },
+  {
+   "id": "client.search.form.area.umm-al-quwain",
+   "ar": "أم القيوين",
+   "en": "Umm Al Quwain"
+  },
+  {
+   "id": "client.search.form.area.ras-al-khaimah",
+   "ar": "رأس الخيمة",
+   "en": "Ras Al Khaimah"
+  },
+  {
+   "id": "client.search.form.area.fujairah",
+   "ar": "الفجيرة",
+   "en": "Fujairah"
+  },
+  {
+   "id": "client.search.form.area.al-ain",
+   "ar": "العين",
+   "en": "Al Ain"
+  },
+  {
+   "id": "client.search.form.area.dubai-marina",
+   "ar": "مرسى دبي",
+   "en": "Dubai Marina"
+  },
+  {
+   "id": "client.search.form.area.downtown-dubai",
+   "ar": "وسط مدينة دبي",
+   "en": "Downtown Dubai"
+  },
+  {
+   "id": "client.search.form.area.business-bay",
+   "ar": "الخليج التجاري",
+   "en": "Business Bay"
+  },
+  {
+   "id": "client.search.form.area.jumeirah",
+   "ar": "جميرا",
+   "en": "Jumeirah"
+  },
+  {
+   "id": "client.search.form.area.yas-island",
+   "ar": "جزيرة ياس",
+   "en": "Yas Island"
+  },
+  {
+   "id": "client.search.form.goal.calls",
+   "ar": "مكالمات أكثر",
+   "en": "More phone calls"
+  },
+  {
+   "id": "client.search.form.goal.enquiries",
+   "ar": "استفسارات أكثر",
+   "en": "More enquiries"
+  },
+  {
+   "id": "client.search.form.goal.bookings",
+   "ar": "حجوزات أكثر",
+   "en": "More bookings"
+  },
+  {
+   "id": "client.search.form.goal.orders",
+   "ar": "طلبات أكثر عبر الإنترنت",
+   "en": "More online orders"
+  },
+  {
+   "id": "client.search.form.goal.footfall",
+   "ar": "زوار أكثر لمتجري",
+   "en": "More visitors to my shop"
+  },
+  {
+   "id": "client.search.form.goal.ai-answers",
+   "ar": "أن يُذكر نشاطي في إجابات المساعد الذكي",
+   "en": "Be named in smart assistant answers"
+  },
+  {
+   "id": "client.search.pages.title",
+   "ar": "صفحات للكتابة",
+   "en": "Pages to write"
+  },
+  {
+   "id": "client.search.pages.lead",
+   "ar": [
+    "صفحات جديدة يحتاجها موقعك بحسب القطاع والمناطق ",
+    "والأهداف التي ذكرتها لنا."
+   ],
+   "en": [
+    "New pages your site needs for the sector, areas and ",
+    "goals you gave us."
+   ]
+  },
+  {
+   "id": "client.search.pages.area.title",
+   "ar": "{sector} في {area}",
+   "en": "{sector} in {area}"
+  },
+  {
+   "id": "client.search.pages.area.fix",
+   "ar": [
+    "اكتب صفحة واحدة للعملاء في {area}. اذكر ما تقدمه ",
+    "والأحياء التي تصل إليها وعنوانك أو نطاق خدمتك ",
+    "وساعات عملك، بالإنجليزية والعربية."
+   ],
+   "en": [
+    "Write one page for customers in {area}. Say what ",
+    "you offer, the districts you reach, your address or ",
+    "service area and your opening hours, in English and ",
+    "Arabic."
+   ]
+  },
+  {
+   "id": "client.search.pages.goal.calls.title",
+   "ar": "صفحة تدفع الزائر إلى الاتصال بك",
+   "en": "A page that gets the phone ringing"
+  },
+  {
+   "id": "client.search.pages.goal.calls.fix",
+   "ar": [
+    "ضع رقم هاتفك وزر الاتصال وساعات عملك في أعلى ",
+    "الصفحة، مع الأسئلة الثلاثة التي يسألها المتصلون ",
+    "أولًا."
+   ],
+   "en": [
+    "Put your phone number, a call button and your ",
+    "opening hours at the top, with the three questions ",
+    "callers ask first."
+   ]
+  },
+  {
+   "id": "client.search.pages.goal.enquiries.title",
+   "ar": "صفحة تجلب الاستفسارات",
+   "en": "A page that brings enquiries"
+  },
+  {
+   "id": "client.search.pages.goal.enquiries.fix",
+   "ar": [
+    "أضف نموذج استفسار قصيرًا يذكر موعد ردّك، وأجب عن ",
+    "الأسئلة التي يطرحها الناس قبل أن يكتبوا لك."
+   ],
+   "en": [
+    "Add a short enquiry form that says when you reply, ",
+    "and answer the questions people ask before they ",
+    "write."
+   ]
+  },
+  {
+   "id": "client.search.pages.goal.bookings.title",
+   "ar": "صفحة تستقبل الحجوزات",
+   "en": "A page that takes bookings"
+  },
+  {
+   "id": "client.search.pages.goal.bookings.fix",
+   "ar": [
+    "اعرض خدماتك وأسعارها والأوقات المتاحة، مع زر واضح ",
+    "واحد للحجز."
+   ],
+   "en": [
+    "Show your services, their prices and the free ",
+    "times, with one clear button to book."
+   ]
+  },
+  {
+   "id": "client.search.pages.goal.orders.title",
+   "ar": "صفحة تستقبل الطلبات",
+   "en": "A page that takes orders"
+  },
+  {
+   "id": "client.search.pages.goal.orders.fix",
+   "ar": [
+    "اعرض ما يمكن طلبه وسعره ومناطق التوصيل وأوقاته، مع ",
+    "زر واضح واحد للطلب."
+   ],
+   "en": [
+    "Show what can be ordered, its price, your delivery ",
+    "areas and times, with one clear button to order."
+   ]
+  },
+  {
+   "id": "client.search.pages.goal.footfall.title",
+   "ar": "صفحة تجلب الزوار إلى متجرك",
+   "en": "A page that brings people to your shop"
+  },
+  {
+   "id": "client.search.pages.goal.footfall.fix",
+   "ar": [
+    "اعرض عنوانك وخريطة توضّح مكانك وساعات عملك وأماكن ",
+    "الوقوف وأقرب معلم."
+   ],
+   "en": [
+    "Show your address, a map, your opening hours, where ",
+    "to park and the nearest landmark."
+   ]
+  },
+  {
+   "id": "client.search.pages.goal.ai-answers.title",
+   "ar": "صفحة أسئلة وأجوبة",
+   "en": "A questions and answers page"
+  },
+  {
+   "id": "client.search.pages.goal.ai-answers.fix",
+   "ar": [
+    "أجب عن الأسئلة العشرة التي يطرحها العملاء أكثر من ",
+    "غيرها. ابدأ كل جواب بجملة واضحة يستطيع المساعد ",
+    "الذكي اقتباسها، واذكر اسم نشاطك فيها."
+   ],
+   "en": [
+    "Answer the ten questions customers ask most. Start ",
+    "each answer with a plain sentence that a smart ",
+    "assistant can quote, and name your business in it."
+   ]
+  },
+  {
+   "id": "client.search.report.gsc.read",
+   "ar": [
+    "‏Google Search Console، من {from} إلى {to}: النقرات ",
+    "{clicks}، ومرات الظهور {impressions}، ومتوسط ",
+    "الترتيب {position}."
+   ],
+   "en": [
+    "Google Search Console, {from} to {to}: {clicks} ",
+    "clicks, {impressions} impressions, average position ",
+    "{position}."
+   ]
+  },
+  {
+   "id": "client.search.report.gsc.empty",
+   "ar": [
+    "‏Google Search Console، من {from} إلى {to}: لم يظهر ",
+    "موقعك في أي بحث بعد."
+   ],
+   "en": [
+    "Google Search Console, {from} to {to}: your site ",
+    "has not shown in any search yet."
+   ]
+  },
+  {
+   "id": "client.search.report.gsc.none",
+   "ar": [
+    "‏Google Search Console غير مربوط بحسابك، لذلك لا ",
+    "توجد نقرات أو ظهور أو ترتيب لعرضها. اربطه من حسابك ",
+    "وسيتضمنها تقرير الشهر القادم."
+   ],
+   "en": [
+    "Google Search Console is not connected, so there ",
+    "are no clicks, impressions or positions to show. ",
+    "Connect it in your account and next month's report ",
+    "will include them."
+   ]
+  },
+  {
+   "id": "client.search.report.gsc.failed",
+   "ar": [
+    "‏Google Search Console مربوط لكن تعذّرت قراءته هذا ",
+    "الشهر، لذلك لا نعرض أي أرقام. سنحاول مرة أخرى الشهر ",
+    "القادم."
+   ],
+   "en": [
+    "Google Search Console is connected but could not be ",
+    "read this month, so no figures are shown. We will ",
+    "try again next month."
+   ]
+  },
+  {
+   "id": "client.search.report.ai.line",
+   "ar": [
+    "طرحنا {asked} من أسئلتك المتفق عليها على مساعد ذكي، ",
+    "وذكر نشاطك في {named} منها."
+   ],
+   "en": [
+    "We put {asked} of your agreed questions to a smart ",
+    "assistant; it named your business in {named}."
+   ]
+  },
+  {
+   "id": "client.search.report.ai.none",
+   "ar": "لم يُجرَ فحص لإجابات المساعد الذكي هذا الشهر.",
+   "en": "No smart assistant check was made this month."
+  },
+  {
+   "id": "client.search.report.ai.failed",
+   "ar": [
+    "تعذّر إجراء فحص إجابات المساعد الذكي هذا الشهر، ",
+    "لذلك لا نعرض نتيجة."
+   ],
+   "en": [
+    "The smart assistant check could not be made this ",
+    "month, so no result is shown."
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 48
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 33
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.home-unreachable",
+   "excerpt": "الرئيسية",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"الرئيسة\""
+   ],
+   "fix": "الرئيسة",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.home-unreachable",
+   "excerpt": "الرئيسية",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"الرئيسة\""
+   ],
+   "fix": "الرئيسة",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.redirect-chain",
+   "excerpt": "مباشرة",
+   "message": [
+    "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+    "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+    "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+    "تهاونًا بها"
+   ],
+   "fix": "قاصدًا",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.orphan-page",
+   "excerpt": "صفحات في",
+   "message": [
+    "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+    "تصبح \"عندك كتابان\" : \"في صفحات\""
+   ],
+   "fix": "في صفحات",
+   "clearedBecause": "misfire: a heading phrase, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.orphan-page",
+   "excerpt": "لا تشير",
+   "message": [
+    "grammar_0010_jazem_la_nahia: الفعل المضارع بعد \"لا ",
+    "الناهية\" يأتي مجزوما. أتقصد؟ \"لا تشر\""
+   ],
+   "fix": "لا تشر",
+   "clearedBecause": "misfire: لا negates a relative clause, not a ban"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.sitemap-problems",
+   "excerpt": "أخطاء في",
+   "message": [
+    "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+    "تصبح \"عندك كتابان\" : \"في أخطاء\""
+   ],
+   "fix": "في أخطاء",
+   "clearedBecause": "misfire: a heading phrase, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.sitemap-problems",
+   "excerpt": "البروتوكول",
+   "message": "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية",
+   "fix": "العرف",
+   "clearedBecause": "correct, standard word for protocol"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.sitemap-bad-urls",
+   "excerpt": "صفحات في الخريطة",
+   "message": [
+    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
+    "تصبح \"في البيت كتاب\" : \"في الخريطة صفحات\""
+   ],
+   "fix": "في الخريطة صفحات",
+   "clearedBecause": "misfire: a heading phrase, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.h1-missing",
+   "excerpt": "رئيسي",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"رئيس\""
+   ],
+   "fix": "رئيس",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.h1-multiple",
+   "excerpt": "صفحات فيها",
+   "message": [
+    "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+    "تصبح \"عندك كتابان\" : \"فيها صفحات\""
+   ],
+   "fix": "فيها صفحات",
+   "clearedBecause": "misfire: a heading phrase, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.noindex-home",
+   "excerpt": "الرئيسية",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"الرئيسة\""
+   ],
+   "fix": "الرئيسة",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.noindex-home",
+   "excerpt": "الرئيسية",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"الرئيسة\""
+   ],
+   "fix": "الرئيسة",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.no-structured-data",
+   "excerpt": "الرئيسية",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"الرئيسة\""
+   ],
+   "fix": "الرئيسة",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.no-structured-data",
+   "excerpt": "الرئيسية",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"الرئيسة\""
+   ],
+   "fix": "الرئيسة",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.mixed-content-active",
+   "excerpt": "سكربتات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "سكر بتات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.mixed-content-active",
+   "excerpt": "كل سكربت",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "كلس كربت",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.image-no-size",
+   "excerpt": "أثناء",
+   "message": [
+    "collo_0086_fi_athnaa: ويفضل أن يقال: \"في أثناء\" ",
+    "\"خلال\" لأن \"أثناء\" ليست ظرفًا ولا مضافة إلى ما تكسب ",
+    "منه الظرفية، ولهذا يجب أن تقترن بحرف الجر، أما خلال ",
+    "فهي ظرفية. جاء في القرآن ﴿فجاسوا خلال الديار﴾[17:5]."
+   ],
+   "fix": "في أثناء",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.no-contact-route",
+   "excerpt": "الرئيسية",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"الرئيسة\""
+   ],
+   "fix": "الرئيسة",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.no-contact-route",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.no-contact-route",
+   "excerpt": "الرئيسية",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"الرئيسة\""
+   ],
+   "fix": "الرئيسة",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.cls-high",
+   "excerpt": "اهتزاز في التخطيط",
+   "message": [
+    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
+    "تصبح \"في البيت كتاب\" : \"في التخطيط اهتزاز\""
+   ],
+   "fix": "في التخطيط اهتزاز",
+   "clearedBecause": "misfire: a heading phrase, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.cls-high",
+   "excerpt": "أثناء",
+   "message": [
+    "collo_0086_fi_athnaa: ويفضل أن يقال: \"في أثناء\" ",
+    "\"خلال\" لأن \"أثناء\" ليست ظرفًا ولا مضافة إلى ما تكسب ",
+    "منه الظرفية، ولهذا يجب أن تقترن بحرف الجر، أما خلال ",
+    "فهي ظرفية. جاء في القرآن ﴿فجاسوا خلال الديار﴾[17:5]."
+   ],
+   "fix": "في أثناء",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.inp-slow",
+   "excerpt": "السكربتات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "السكر بتات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.page-heavy",
+   "excerpt": "والسكربتات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "والسكر بتات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.console-errors",
+   "excerpt": "سكربت",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "ستربك",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.console-errors",
+   "excerpt": "أصلح",
+   "message": "verb_256_SlH_AkhTA2: يفضل أن يقال: \"أصحّح\"",
+   "fix": "أصحّح",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.phone-overflow",
+   "excerpt": "الأعرض",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "ألأغرض",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.browser-failed",
+   "excerpt": "السكربتات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "السكر بتات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.ai-thin-html",
+   "excerpt": "صفحات فيها",
+   "message": [
+    "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+    "تصبح \"عندك كتابان\" : \"فيها صفحات\""
+   ],
+   "fix": "فيها صفحات",
+   "clearedBecause": "misfire: a heading phrase, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.ai-thin-html",
+   "excerpt": "السكربتات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "السكر بتات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.ai-answer-first",
+   "excerpt": "الفقرة",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن \"الفِقْر ة\" جزء من ",
+    "موضوع، أما \"الفَقَرة\" فواحدة من عظام سلسلة الظهر، ",
+    "وتجمع \"فِقْرة\" على فِقْرات وتجمع فَقَرة على فَقَرات"
+   ],
+   "fix": "الفَقَرة",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.fix.ai-answer-first",
+   "excerpt": "أقل من 70 كلمة",
+   "message": [
+    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
+    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
+    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". \"أقل ",
+    "من 70 كلمة\", \"أقل من 70 كلمتة\", \"أقل من 70 لمة\", ",
+    "\"أقل من 70 لمتة\" \"أقل من 70 بصفة لمة\""
+   ],
+   "fix": "أقل من 70 كلمة",
+   "clearedBecause": "misfire: no as-ka use in this phrase"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.owner.seo-specialist",
+   "excerpt": "أخصائي",
+   "message": [
+    "worduse_0065_akhiSaI: ويفضل أن يقال اختصاصي. ",
+    "\"اختصاصي\""
+   ],
+   "fix": "اختصاصي",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.owner.cro-specialist",
+   "excerpt": "أخصائي",
+   "message": [
+    "worduse_0065_akhiSaI: ويفضل أن يقال اختصاصي. ",
+    "\"اختصاصي\""
+   ],
+   "fix": "اختصاصي",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.guide.intro",
+   "excerpt": "النطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "النطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.pack.readme",
+   "excerpt": "كل ما",
+   "message": [
+    "AR_SIMPLE_REPLACE: تُوصل \"ما\" المصدرية ب \"كل\" ",
+    "المنصوبة على الظرفية"
+   ],
+   "fix": "كلّما",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.form.err.no-area",
+   "excerpt": "على الأقل",
+   "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+   "fix": "في الأقل",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.form.err.no-goal",
+   "excerpt": "على الأقل",
+   "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+   "fix": "في الأقل",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.form.area.umm-al-quwain",
+   "excerpt": "القيوين",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "القويين",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.form.area.downtown-dubai",
+   "excerpt": "وسط",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن \"وَسْطَ\" ظرف بمعنى \"بين\" ",
+    "والوَسَط هو المعتدل من كل شيء، وما بين طرفي الشيء"
+   ],
+   "fix": "وَسَط",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.form.area.jumeirah",
+   "excerpt": "جميرا",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "خميرا",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.form.area.yas-island",
+   "excerpt": "ياس",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "يأس",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.form.goal.bookings",
+   "excerpt": "حجوزات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "كجوزات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.pages.title",
+   "excerpt": "صفحات للكتابة",
+   "message": [
+    "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب بالبيت\" ",
+    "تصبح \"بالبيت كتاب\" : \"للكتابة صفحات\""
+   ],
+   "fix": "للكتابة صفحات",
+   "clearedBecause": "misfire: a heading phrase, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.pages.lead",
+   "excerpt": "يحتاجها",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "يجتاحها",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.pages.lead",
+   "excerpt": "بحسب",
+   "message": [
+    "worduse_0067_bihasabi: ويفضل أن يقال: \"حَسَبَ\" ",
+    "\"تَبَعاً لـِ\" \"طِبْقاً لـِ\" \"وَفْقاً لـِ\" \"بمقتضى\" ",
+    "\"بمُوْجب\" \"بناءً على\" \"استناداً إلى\" \"عملاً بـ\" ",
+    "\"انطلاقاً من\" (ترجمة غير صحيحة لـ According to) ",
+    "حَسَبُ الشيءِ: قَدْرُه وعددُه، فيقال على ",
+    "الصواب:حَسَبَ ما ذُكر. وليكن عملك بحَسَبِ ذلك"
+   ],
+   "fix": "حَسَبَ",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.pages.goal.calls.fix",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.pages.goal.bookings.title",
+   "excerpt": "الحجوزات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "الحجزات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.canonical-elsewhere",
+   "excerpt": "هذه الصفحات",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.no-structured-data",
+   "excerpt": "مهيكلة",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.jsonld-invalid",
+   "excerpt": "مهيكلة",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.jsonld-issues",
+   "excerpt": "مهيكلة",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.hreflang-faults",
+   "excerpt": "روابط hreflang فيها أخطاء",
+   "message": [
+    "dialect: reads as Maghreb Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": [
+    "a short technical phrase with Latin words; no ",
+    "dialect"
+   ]
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.mixed-content-active",
+   "excerpt": "سكربتات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.mixed-content-active",
+   "excerpt": "سكربت",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.no-contact-route",
+   "excerpt": "ضع",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.inp-slow",
+   "excerpt": "السكربتات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.page-heavy",
+   "excerpt": "والسكربتات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.console-errors",
+   "excerpt": "سكربت",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.console-errors",
+   "excerpt": "أخطاء سكربت في وحدة التحكم",
+   "message": [
+    "dialect: reads as Maghreb Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": [
+    "a short technical phrase with Latin words; no ",
+    "dialect"
+   ]
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.phone-overflow",
+   "excerpt": "الهاتف أفقيًا",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "misread: أفقيًا is an adverb, not an adjective"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.phone-overflow",
+   "excerpt": "الأعرض",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.browser-failed",
+   "excerpt": "السكربتات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.arabic-missing",
+   "excerpt": "لا صفحات عربية",
+   "message": [
+    "dialect: reads as Nile Basin Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": [
+    "a short technical phrase with Latin words; no ",
+    "dialect"
+   ]
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.arabic-unread",
+   "excerpt": "هذه الصفحات",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.ai-robots-unreachable",
+   "excerpt": "البحث الذكية",
+   "message": "agreement: gender does not agree",
+   "clearedBecause": "misread: the adjective belongs to another word"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.ai-thin-html",
+   "excerpt": "ضع",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.ai-thin-html",
+   "excerpt": "السكربتات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.ai-answer-first",
+   "excerpt": "الفقرة الأولى",
+   "message": "agreement: gender does not agree",
+   "clearedBecause": "misread: the adjective belongs to another word"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.title.ai-no-jsonld",
+   "excerpt": "مهيكلة",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.fix.ai-no-date",
+   "excerpt": "المهيكلة",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": [
+    "correct: structured data (بيانات مهيكلة); not in ",
+    "lexicon"
+   ]
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.sec.technical",
+   "excerpt": "الموقع التقنية",
+   "message": "agreement: gender does not agree",
+   "clearedBecause": "misread: the adjective belongs to another word"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.owner.arabic-editor",
+   "excerpt": "محرّر العربية",
+   "message": [
+    "dialect: reads as Nile Basin Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": [
+    "a short technical phrase with Latin words; no ",
+    "dialect"
+   ]
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.guide.intro",
+   "excerpt": "النطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.msg.revision-used",
+   "excerpt": "التعديل المشمولتان",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "misread: the adjective belongs to another word"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.form.area.jumeirah",
+   "excerpt": "جميرا",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.form.area.yas-island",
+   "excerpt": "ياس",
+   "message": "spelling: the lexicon writes this word as يأس",
+   "fix": "يأس",
+   "clearedBecause": "correct place name"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.form.goal.bookings",
+   "excerpt": "حجوزات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.pages.goal.calls.fix",
+   "excerpt": "ضع",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.pages.goal.bookings.title",
+   "excerpt": "الحجوزات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.search.pages.goal.ai-answers.fix",
+   "excerpt": "العملاء أكثر",
+   "message": [
+    "agreement: plural noun with a masculine singular ",
+    "adjective"
+   ],
+   "clearedBecause": "misread: the adjective belongs to another word"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+W-CACHE-GUARD live proof, 20 Dec 2026 (LEDGER 4vb, 4kg). Real Claude calls
+through the door and the usage gateway (tools/lib/claude-ask.mjs ->
+gatedCommand), model claude-haiku-5-5 (the cheapest seat model), one
+service per run, the same prefix both times, about a minute apart. The
+cache check then reads the usage lines and says whether the second call
+read from the cache.
+
+Script (not committed; scratch run, MF_JOBS_ROOT a scratch folder):
+  for i in 0, 1: withUsage({ job, step: s<i+1>, role: "account-manager",
+    service: "seo-geo" }, () => claudeAsk({ model: "claude-haiku-5-5",
+    system: "You are the account-manager. One sentence.",
+    task: "Call <i+1>: reply with the single word ready." }));
+  sleep 60 s between the two calls.
+
+== Run 1: service seo-geo, two calls, same role ==
+21:06:31 s1 ok in 121207 read 0 write 121205 hit 0.0% USD 0.121216 pool 7e6e5b744767cddc+3e95b3afac6fd74e rules 21eb1ec35ac8
+21:07:50 s2 ok in 121206 read 112600 write 8604 hit 92.9% USD 0.014245 pool 7e6e5b744767cddc+3e95b3afac6fd74e rules 21eb1ec35ac8
+
+$ node tools/cache-check.mjs live --day 2026-12-20 --root <scratch> \
+    --only-roots
+cache check live 2026-12-20: read share 92.9%; cold 1, warm 1, too close to 
+judge 0, no pool record 0; read 112600 of 121206 input tokens on warm calls; 
+saved 101340 input-token equivalents (a read costs a tenth)
+
+== Run 0 (first try): service social-content, two roles ==
+The second call's words broke a copy rule (outcome breach, "as small");
+that is a verdict on the words, the call and its cache were real, so the
+check counts a breach line (a test plants it).
+21:04:13 s1 account-manager ok in 170320 read 0 write 170318 hit 0.0% USD 0.175224
+21:05:40 s2 copywriter breach in 171107 read 158583 write 12522 hit 92.7% USD 0.024312
+
+== Both runs together ==
+$ node tools/cache-check.mjs live --day 2026-12-20 --root <scratch> \
+    --only-roots
+cache check live 2026-12-20: read share 92.8%; cold 2, warm 2, too close to 
+judge 0, no pool record 0; read 271183 of 292313 input tokens on warm calls; 
+saved 244065 input-token equivalents (a read costs a tenth)
+
+The repository's own committed usage lines for the day carry the pool
+record on one line only (the door files it since 4tz), so the repository
+run has nothing to judge yet:
+cache check live 2026-12-20: read share n/a (no repeat call); cold 1, warm 0, 
+too close to judge 0, no pool record 1; read 0 of 0 input tokens on warm 
+calls; saved 0 input-token equivalents (a read costs a tenth)
+
+== Planted breaks, on the real files (restored after) ==
+CACHE_TTL = "5m" in tools/lib/prompt-cache.mjs:
+  the cache TTL is "5m", not "1h"
+  the cache mark's ttl is "5m", not "1h"
+a clock inside systemWith, before CACHE_BOUNDARY:
+  before the boundary: "PREFIX\nToday is 2026-12-20T17:08:47.864Z", not
+  the stable prefix alone
+  tools/lib/prompt-cache.mjs: reads a clock or a random value, so the
+  prefix could vary
+
+== Static, on the real tree ==
+$ node tools/cache-check.mjs static
+cache check static: every call path carries the door's boundary; 1 hour TTL; 
+nothing varies before it
+(about 80 to 90 seconds: the door assembles each of 6 services, 7 s each)
+
+== Tests ==
+$ node --test tools/cache-check.test.mjs
+ok 1 - a call path without the boundary fails; one that carries passes
+ok 2 - planted: a wrapper that lost the boundary fails its callers
+ok 3 - planted: a TTL that is not 1 hour fails
+ok 4 - planted: a date, an id or the task before the boundary fails
+ok 5 - planted: a clock in the door's source fails
+ok 6 - a warm call that read 0 cache tokens fails the day
+ok 7 - the day's read share under 90 per cent fails, 90 and over passes
+ok 8 - cold calls are not held to a read: first, and after the TTL
+ok 9 - a call filed beside another of its prefix is not judged
+ok 10 - a call whose words broke a rule still counts: its cache was real
+ok 11 - lines with no pool record, other days, errors are left out
+ok 12 - the CLI: live passes with no calls, fails on a planted miss
+ok 13 - planted: a file with a call site, found by the finder, fails
+ok 14 - the real wiring: every call path passes the boundary check
+ok 15 - the real door: one service's prefix and request pass
+# tests 15
+# pass 15
+# fail 0
+
+$ node tools/check-lines.mjs
+line length ok (max 80)

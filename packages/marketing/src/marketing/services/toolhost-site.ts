@@ -4,6 +4,7 @@
 // against the task, asks the Site port, and returns the pictures by
 // reference with the facts that were measured. Nothing is typed into
 // the page; nothing is bought, published or sent to anyone.
+import { MARKETING_LOOP_GUARD } from "./loop-guards";
 import {
   MARKETING_SITE_LIMITS, MarketingSiteFacts, MarketingSiteOutput,
   marketingLooksLikeCardNumber,
@@ -11,7 +12,7 @@ import {
   type MarketingSiteLookInput,
 } from "@payroll/contract";
 import {
-  marketingOk, marketingRefuse, type MarketingStoreOps,
+  marketingFileThere, marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
 import {
@@ -67,7 +68,7 @@ async function reserve(env: MarketingToolEnv, i: MarketingSiteLookInput,
   const { run, ports } = env;
   const rival = whose !== "client";
   const limit = rival ? env.opts.rivalLooks
-    ?? MARKETING_SITE_LIMITS.rivalsPerTask
+    ?? MARKETING_LOOP_GUARD.rivalLooks
     : env.opts.looks ?? MARKETING_SITE_LIMITS.perTask;
   let n = 0;
   let used = 0;
@@ -117,7 +118,7 @@ async function held(env: MarketingToolEnv, refs: string[]) {
   for (const r of refs) {
     const [who, purpose] = r.split("/");
     if (who !== client || purpose !== PICTURE_PURPOSE) return false;
-    if (!(await env.ports.files.read(client, r)).ok) return false;
+    if (!(await marketingFileThere(env.ports.files, client, r))) return false;
   }
   return true;
 }

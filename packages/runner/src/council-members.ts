@@ -15,7 +15,10 @@ import { marketingCheckCouncilSeats } from "./council-seats";
 import { marketingClaudeCouncilMember } from "./council-member";
 import { marketingMeteredSeat } from "./floor-seats";
 
-export type MarketingCouncilSeatsConfig = { root: string; dir?: string };
+/** `service`: the council's service (LEDGER 4tz); none by default: a
+ * sitting with no service is refused at the door. */
+export type MarketingCouncilSeatsConfig = { root: string; dir?: string;
+  service?: string };
 
 /** The creative director's model, as org/runtime.json gives it. */
 function directorModel(root: string): string {
@@ -37,6 +40,8 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
     ...(m.worstAskUsd === undefined ? {}
       : { worstAskUsd: (p: MarketingCouncilPhase, n: number) =>
           m.worstAskUsd!(p, n) }),
+    ...(m.renew === undefined ? {}
+      : { renew: () => filed(m.renew!(), dir) }),
     async ask(a) {
       const t0 = Date.now();
       try {
@@ -53,9 +58,10 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
 }
 
 /** The seat, every ask of it through the usage gateway. */
-function metered(job: string, agent: string, m: MarketingCouncilMember):
-  MarketingCouncilMember {
+function metered(job: string, agent: string, m: MarketingCouncilMember,
+  service: string | undefined): MarketingCouncilMember {
   return marketingMeteredSeat(m, { job, step: "council", role: agent,
+    service,
     estimateUsd: 0.35, estimateOf: (a) => m.worstAskUsd?.(a.phase as never, 0)
       ?? 0.35 });
 }
@@ -69,16 +75,18 @@ export function marketingCouncilMembers(job: string,
   }
   // every call of a seat, the refill rounds too, is metered (LEDGER 4la)
   // under the job, the step `council` and the seat's agent as its role
-  const claude = (id: string, agent: string, model = "claude-sonnet-5-5") =>
+  const claude = (id: string, agent: string, model = "claude-sonnet-5-6") =>
     metered(job, agent, marketingClaudeCouncilMember({
     id, agent: agent as never, model, root: c.root,
     client: "mubinflow-council", clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 20, maxCostUsd: 0.35,
     maxSeconds: 150, perPhaseLimits: true,
+    ...(c.service ? { service: c.service } : {}),
     ...(dir === undefined ? {} : { onEvent: (m, e) => fs.appendFileSync(
       path.join(dir, "agent-events", `${m}.jsonl`), `${JSON.stringify(
         e.kind === "start" ? { ...e, system: `[${e.system.length} chars: `
-          + "the agent file]" } : e)}\n`) }) }));
+          + "the agent file]" } : e)}\n`) }) }),
+    c.service);
   const seats = [
     claude("claude-opus-creative-director", "creative-director",
       directorModel(c.root)),

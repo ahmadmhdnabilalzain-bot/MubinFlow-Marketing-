@@ -34,6 +34,7 @@ export { gtmRead } from "./gtm-read";
 
 // Google Ads, read only (API v26): see gads-limits.ts.
 export { adsRead, rangeWhy } from "./gads-read";
+export { googleReadSpend } from "./gads-spend";
 export type { AdsRange, AdsTarget } from "./gads-read";
 export { createAdsReader, adsNotRead } from "./gads-auth";
 export type { AdsOptions, AdsOp } from "./gads-auth";
@@ -53,3 +54,11 @@ export { printDryRun } from "./gads-print";
 export { wasteReport, UNWANTED_DEFAULT } from "./gads-waste";
 export type { TermRow, WasteContext, WasteReport, Proposal }
   from "./gads-waste";
+
+// The one approved Google Ads writer: create only, paused, capped.
+export { createAdsWriter, adsNotWrite, mutateWhy, toOps }
+  from "./gads-write";
+export type { Op, WriteLimit, WriteOptions, Written } from "./gads-write";
+// Enabling after an approval, and pausing: the status and no more.
+export { createAdsStatus, statusOps } from "./gads-status";
+export type { CampaignStatus, StatusAsk } from "./gads-status";

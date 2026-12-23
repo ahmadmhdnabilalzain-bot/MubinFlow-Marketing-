@@ -22,6 +22,9 @@ export type MarketingRunnerCode =
   | "invalid-input" | "client-mismatch" | "no-script" | "unavailable"
   /** The run never left the queue: no run exists, nothing failed. */
   | "not-started"
+  /** The knowledge pool refused the job (an unknown service): the run
+   * failed with its reason and is not retried (LEDGER 4tz). */
+  | "pool-refused"
   /** The run is placed and still going: a later pass takes it up. */
   | "pending";
 

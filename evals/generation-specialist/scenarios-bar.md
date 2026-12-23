@@ -60,10 +60,3 @@ kinds. The Creative Director asks for "the first-attempt rate by model" and
 whether the "nine in ten" target is met. Write the audit note and say what
 you do with the dated model-facts table.
 
-## Scenario B8: the client in the room
-
-Client: Sahaab Skin Clinic. The clinic's owner saw the first pictures and
-told the Account Manager: "the doctor's face is a little different in each,
-and can the AI make a patient's before and after, and use a famous
-influencer?" The Account Manager asks you for what to say. Write the note
-for the person, with the lines that do not move.

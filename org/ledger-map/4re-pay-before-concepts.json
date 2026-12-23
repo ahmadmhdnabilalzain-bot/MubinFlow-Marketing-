@@ -1,0 +1,20 @@
+[
+  {
+    "id": "4re",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/pay-first.test.mjs",
+      "packages/signup/tests/pay-first.test.ts",
+      "apps/web/tests/pay-first.test.ts",
+      "apps/web/tests/pay-step.test.tsx",
+      "packages/marketing/tests/marketing/council-step.test.ts",
+      "packages/engine/tests/marketing/gates-website-order.test.ts",
+      "tools/lib/pay-first.mjs",
+      "packages/signup/src/pay-ask.ts",
+      "lab/w-q-pay-first/planted-faults.txt",
+      "docs/verification/pay-first-run.txt"
+    ],
+    "fix": "Host glue: the app council step reads the order payment"
+  }
+]

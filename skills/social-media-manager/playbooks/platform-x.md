@@ -65,12 +65,12 @@ not self-serve.
 
 ## Automation rules from X
 
-- Allowed: automated broadcast posts, automated replies to users who
-  engaged with you, automated replies to DMs. [S36]
+- Allowed: automated broadcast posts. Automated replies are the ads
+  management service's work (4uo); X's limits on them follow. [S36]
 - A user must have opted in first (replied to you or messaged you;
   following alone is not enough), the opt-out must be honoured, and
   there is one automated reply or mention per interaction. [S36]
-- Replies chosen by keyword search alone are not permitted; AI-powered
+- Replies chosen by keyword search alone are not permitted; smart
   reply bots need X's prior written and explicit approval. [S36]
 - Automated likes, automated hiding of replies, posting about
   trending topics by automation, and duplicate posts across accounts
@@ -107,9 +107,8 @@ Two hours a week for broadcast; service accounts need staffed hours.
 - X's guidance on Arabic, dialect or translation: not found. A
   search on 2026-12-11 returned no X Help Centre page; not reached.
 
-No platform gives dialect advice; the dialect choice is ours
-(`copywriter` dialect files). Search summaries only; re-read the
-official page before quoting. Arabic lines stay `[4cx pending]`.
+Arabic register and dialect: see
+[arabic register](../frameworks/arabic-register.md).
 
 ## Advanced method: the X role test
 

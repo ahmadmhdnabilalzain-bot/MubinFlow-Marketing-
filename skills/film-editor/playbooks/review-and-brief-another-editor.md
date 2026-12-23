@@ -69,18 +69,16 @@ words:".
 5. What to hand back: the project or interchange file, a render with burned
    timecode, the captions, the changelog, the licence rows for anything
    they added. No asset without a licence row enters the cut.
-6. Deadline and rounds: one revision round is included on clear
-   feedback, on the agency, with no revision line on the quote; a
-   further round is a change order at the owner's price, paid first
-   (4ea, 4ch, 4gg).
+6. Deadline and change: two revision rounds per piece on clear feedback (4qr);
+   a third is a new order, refused plainly as a change (4qy).
 7. A test: ask for the first five seconds before the rest when the person is
    new, and judge those with the steps above.
 
-## Judging AI-assisted or generated rough cuts
+## Judging smart-assisted or generated rough cuts
 
 An AI rough cut or an auto-assembled sequence is a junior's first pass:
 review it with the same list and the fault list in [generated faults](
-../frameworks/generated-faults.md); see [AI-assisted post](
+../frameworks/generated-faults.md); see [smart-assisted post](
 ai-assisted-post.md).
 
 ## Fixture example
@@ -91,8 +89,7 @@ against a plan of 480 (4 over, within half a second); the hook line holds
 (must fix, class C: trim 2 frames); the end card holds 18 frames, under
 the floor of 20 (must fix). Taste: the second shot sits 41 frames longer
 than the room needs (should fix). Praise: the cut on the spoken word at
-frame 96. One revision round is included, on the agency, with no revision line;
-a further round is a change order at the owner's price, paid first.
+frame 96. Two rounds are included; a third is a new order.
 
 ## Failure modes
 

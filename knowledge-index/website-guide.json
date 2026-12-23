@@ -13,9 +13,9 @@
   ]},
   {"file":
    "anti-patterns-2.md",
-   "hash":"bda297f8e8",
+   "hash":"a87ba4cfb9",
    "tags":[
-   "rules","checked","instead","motion","page","copy","scene","arabic"
+   "rules","checked","instead","motion","page","copy","scene","scroll"
   ],"sections":[
    [1,1,"The web never list (part 2: Motion, Copy, Tech, 2D SaaS…"],
    [10,2,"Motion and interaction"],
@@ -25,34 +25,34 @@
    [31,3,"M4. Layout-thrashing animation"],
    [38,3,"M5. Motion with no still, sound unasked, intro with no …"],
    [45,3,"M6. Scroll that fights the visitor"],
-   [52,2,"Copy"],
-   [54,3,"C1. CSS or technical terms as visible copy"],
-   [61,3,"C2. Brand copy that is not real"],
-   [67,3,"C3. A fact, figure, review, logo or person not supplied"],
-   [73,3,"C4. A claim of compliance or approval without evidence"],
-   [79,3,"C5. Machine-written phrasing"],
-   [87,3,"C6. Arabic that is wrong or flipped English"],
-   [95,2,"Tech"],
-   [97,3,"T1. GSAP and other closed motion tools"],
-   [105,3,"T2. Controls you cannot reach or see by keyboard"],
-   [112,3,"T3. A form or button that does nothing"],
-   [118,3,"T4. A consent choice that is not even-handed"],
-   [125,3,"T5. A scene or film that blocks the first paint"],
-   [131,2,"2D SaaS widgets"],
-   [138,3,"D1. Mock browser windows and app-window frames"],
-   [144,3,"D2. Dashboards and widget panels as page content"],
-   [150,3,"D3. Pill buttons and pill filter or segment bars"],
-   [156,3,"D4. Rounded rectangular cards as the content unit"],
-   [162,3,"D5. HTML boxes on dark standing in for an experience"],
-   [168,2,"Added from the master guide (LEDGER 4jg)"],
-   [175,3,"S7. Pure black or pure white"],
-   [185,3,"M7. transition: all and unnamed fades"],
-   [193,3,"C7. Generic fluff or labels"],
-   [202,3,"I7. Media off the site's grade"]
+   [53,2,"Copy"],
+   [55,3,"C1. CSS or technical terms as visible copy"],
+   [62,3,"C2. Brand copy that is not real"],
+   [68,3,"C3. A fact, figure, review, logo or person not supplied"],
+   [74,3,"C4. A claim of compliance or approval without evidence"],
+   [80,3,"C5. Machine-written phrasing"],
+   [88,3,"C6. Arabic that is wrong or flipped English"],
+   [96,2,"Tech"],
+   [98,3,"T1. GSAP and other closed motion tools"],
+   [106,3,"T2. Controls you cannot reach or see by keyboard"],
+   [113,3,"T3. A form or button that does nothing"],
+   [119,3,"T4. A consent choice that is not even-handed"],
+   [126,3,"T5. A scene or film that blocks the first paint"],
+   [132,2,"2D SaaS widgets"],
+   [139,3,"D1. Mock browser windows and app-window frames"],
+   [146,3,"D2. Dashboards and widget panels as page content"],
+   [154,3,"D3. Pill buttons and pill filter or segment bars"],
+   [161,3,"D4. Rounded rectangular cards as the content unit"],
+   [169,3,"D5. HTML boxes on dark standing in for an experience"],
+   [175,2,"Added from the master guide (LEDGER 4jg)"],
+   [182,3,"S7. Pure black or pure white"],
+   [192,3,"M7. transition: all and unnamed fades"],
+   [200,3,"C7. Generic fluff or labels"],
+   [209,3,"I7. Media off the site's grade"]
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"7f70756348",
+   "hash":"885f925399",
    "tags":[
    "checked","instead","rule","fails","page","text","every","flat"
   ],"sections":[
@@ -60,26 +60,26 @@
    [20,2,"Layout"],
    [22,3,"L1. Generic three-column feature grid"],
    [29,3,"L2. Cookie-cutter hero"],
-   [35,3,"L3. Alternating image and text rows"],
-   [43,3,"L4. Boxed-in monotony"],
-   [49,3,"L5. Stacked flat colour-block bands"],
-   [55,3,"L6. Default tiny pill buttons"],
-   [62,3,"L7. Voids, filler and covered content"],
-   [70,3,"L8. A page that breaks at some width"],
-   [77,2,"Surface and colour"],
-   [79,3,"S1. Default library look"],
-   [85,3,"S2. Cliché AI palettes"],
-   [100,3,"S3. Flat, lifeless surfaces"],
-   [106,3,"S4. Glass with no edge, or ornament by habit"],
-   [118,3,"S5. Text that cannot be read"],
-   [126,3,"S6. Emoji or stock icons as decoration"],
-   [132,2,"Imagery"],
-   [134,3,"I1. Hand-drawn placeholder art"],
-   [143,3,"I2. Generic stock visuals"],
-   [149,3,"I3. Work that would not sit on the reference page"],
-   [155,3,"I4. Placeholder, lorem or broken frames"],
-   [162,3,"I5. 3D with no job or no light"],
-   [169,3,"I6. Another maker's work"]
+   [38,3,"L3. Alternating image and text rows"],
+   [46,3,"L4. Boxed-in monotony"],
+   [52,3,"L5. Stacked flat colour-block bands"],
+   [58,3,"L6. Default tiny pill buttons"],
+   [65,3,"L7. Voids, filler and covered content"],
+   [73,3,"L8. A page that breaks at some width"],
+   [80,2,"Surface and colour"],
+   [82,3,"S1. Default library look"],
+   [88,3,"S2. Cliché AI palettes"],
+   [103,3,"S3. Flat, lifeless surfaces"],
+   [109,3,"S4. Glass with no edge, or ornament by habit"],
+   [121,3,"S5. Text that cannot be read"],
+   [129,3,"S6. Emoji or stock icons as decoration"],
+   [135,2,"Imagery"],
+   [137,3,"I1. Hand-drawn placeholder art"],
+   [146,3,"I2. Generic stock visuals"],
+   [152,3,"I3. Work that would not sit on the reference page"],
+   [158,3,"I4. Placeholder, lorem or broken frames"],
+   [165,3,"I5. 3D with no job or no light"],
+   [172,3,"I6. Another maker's work"]
   ]},
   {"file":
    "concept-lessons.md",
@@ -96,9 +96,9 @@
   ]},
   {"file":
    "master-guide-2.md",
-   "hash":"b07acd987d",
+   "hash":"51d0f200ce",
    "tags":[
-   "checked","motion","never","scrolls","shows","read","site",
+   "checked","never","motion","scrolls","read","shows","site",
    "transitions"
   ],"sections":[
    [1,1,"The master guide (part 2: layout, motion, loading, perf…"],
@@ -120,19 +120,19 @@
    [123,3,"G34. Magnetic controls"],
    [130,3,"G35. Audio: Web Audio, muted by default"],
    [139,2,"Loading, pacing and atmosphere"],
-   [141,3,"G36. Intentional preloader"],
-   [157,3,"G37. Visual pacing"],
-   [163,3,"G38. The 60 fps GPU budget"],
-   [172,3,"G39. Mobile gets lighter work"],
-   [180,3,"G40. Grain or vignette"],
-   [188,2,"Tools the guide names, and what you use"],
-   [190,3,"G41. Substitutions (LEDGER 4jg)"],
-   [198,2,"The guide's avoid list, mapped to the never list"],
-   [214,3,"G42. Report"]
+   [141,3,"G36. No preloader curtain"],
+   [151,3,"G37. Visual pacing"],
+   [157,3,"G38. The 60 fps GPU budget"],
+   [166,3,"G39. Mobile gets lighter work"],
+   [174,3,"G40. Grain or vignette"],
+   [182,2,"Tools the guide names, and what you use"],
+   [184,3,"G41. Substitutions (LEDGER 4jg)"],
+   [192,2,"The guide's avoid list, mapped to the never list"],
+   [208,3,"G42. Report"]
   ]},
   {"file":
    "master-guide-3.md",
-   "hash":"11129a7142",
+   "hash":"23e56a9cb9",
    "tags":[
    "checked","light","link","every","glass","media","edge","fails"
   ],"sections":[
@@ -154,9 +154,9 @@
   ]},
   {"file":
    "master-guide.md",
-   "hash":"30fd24c93b",
+   "hash":"7b51e2e15e",
    "tags":[
-   "check","text","token","colour","read","fail","accent","display"
+   "check","token","text","colour","every","read","fail","accent"
   ],"sections":[
    [1,1,"The master guide (part 1: colour, spacing, type)"],
    [25,2,"Colour"],
@@ -165,28 +165,28 @@
    [48,3,"G3. Tinted neutrals"],
    [54,3,"G4. Contrast ratio"],
    [63,3,"G5. Three text tones"],
-   [73,3,"G6. Semantic colours only for feedback"],
-   [85,3,"G7. Saturation and harmony"],
-   [91,3,"G8. Palette size"],
-   [97,3,"G9. OKLCH in the CSS"],
-   [105,3,"G10. 3D light over flat fills"],
-   [114,2,"Spacing"],
-   [116,3,"G11. The spacing scale, in rem"],
-   [124,3,"G12. Proximity"],
-   [131,3,"G13. Fluid spacing and gutters"],
-   [138,3,"G14. Buttons"],
-   [144,3,"G15. Paragraph measure"],
-   [150,3,"G16. Negative space"],
-   [156,3,"G17. Gap over margins; optical alignment"],
-   [163,2,"Typography"],
-   [165,3,"G18. Extreme scale contrast"],
-   [182,3,"G19. Tight display tracking"],
-   [188,3,"G20. Kinetic split-text reveals"],
-   [201,3,"G21. At most two typefaces"]
+   [72,3,"G6. Semantic colours only for feedback"],
+   [84,3,"G7. Saturation and harmony"],
+   [90,3,"G8. Palette size"],
+   [96,3,"G9. OKLCH in the CSS"],
+   [104,3,"G10. 3D light over flat fills"],
+   [113,2,"Spacing"],
+   [115,3,"G11. The spacing scale, in rem"],
+   [123,3,"G12. Proximity"],
+   [130,3,"G13. Fluid spacing and gutters"],
+   [137,3,"G14. Buttons"],
+   [143,3,"G15. Paragraph measure"],
+   [149,3,"G16. Negative space"],
+   [155,3,"G17. Gap over margins; optical alignment"],
+   [162,2,"Typography"],
+   [164,3,"G18. Extreme scale contrast"],
+   [181,3,"G19. Tight display tracking"],
+   [187,3,"G20. Kinetic split-text reveals"],
+   [200,3,"G21. At most two typefaces"]
   ]},
   {"file":
    "minimum-bar.md",
-   "hash":"d3732ef997",
+   "hash":"0f14bb8f1e",
    "tags":[
    "sets","item","site","apple","siri","fail","first","real"
   ],"sections":[
@@ -204,9 +204,9 @@
   ]},
   {"file":
    "premium-brand-site.md",
-   "hash":"325d074a73",
+   "hash":"484794dd5f",
    "tags":[
-   "scene","scroll","motion","never","section","skills","type",
+   "scene","never","scroll","motion","section","skills","type",
    "web-developer"
   ],"sections":[
    [1,1,"Premium brand site checklist"],

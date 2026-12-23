@@ -11,10 +11,10 @@
 ## Voice
 
 Piece c0142, the 22-second roast film; destination D1 speaks Arabic.
-Register from the brand sheet: white dialect, no Gulf line.
+Register from the brand sheet: formal Arabic (MSA), no Gulf line.
 
 - V1. Line L1: "من حبة خضراء إلى فنجانك" (min habba khadra' ila fenjanik;
-  from a green bean to your cup). White dialect. Voice
+  from a green bean to your cup). Formal Arabic (MSA). Voice
   `voice-rimal-ar-01`, designed in the library tool, no clone. Model
   `eleven_v4`; stability 0.6, similarity 0.75, style 0, speed 1.0; seed
   4410. Asset A-v1. Start frame 12 (0.40 s), end 87 (2.90 s). Transcript
@@ -23,7 +23,7 @@ Register from the brand sheet: white dialect, no Gulf line.
   generation-plan row. `arabic-editor`: agree, 2027-02-18.
 - V2. Line L2: "نحمّصها صباح اليوم، وتصلك خلال خمسة أيام" (nuhammisuha
   sabah al-yawm, wa tasiluk khilal khamsat ayyam; we roast it this
-  morning, and it reaches you within five days). White dialect; same
+  morning, and it reaches you within five days). Formal Arabic (MSA); same
   voice, model and settings; seed 4410. Asset A-v2. Start frame 240
   (8.00 s), end 366 (12.20 s). Transcript check: equal (the number is
   written in words in the script). Right: as V1. `arabic-editor`:

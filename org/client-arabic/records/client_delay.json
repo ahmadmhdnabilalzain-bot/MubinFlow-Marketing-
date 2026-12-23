@@ -1,0 +1,138 @@
+{
+ "version": 1,
+ "subject": "client:delay",
+ "textHash": [
+  "5cf7aefd154bfc9ae7cb6eaa25ab131f2d77e280bd8ea84af37f",
+  "aecf70fcf604"
+ ],
+ "lines": [
+  {
+   "id": "client.delay.website",
+   "ar": "موقعك الإلكتروني",
+   "en": "your website"
+  },
+  {
+   "id": "client.delay.report",
+   "ar": "تقرير نتائجك",
+   "en": "your results report"
+  },
+  {
+   "id": "client.delay.work",
+   "ar": "أعمالك التسويقية",
+   "en": "your marketing work"
+  },
+  {
+   "id": "client.delay.message",
+   "ar": [
+    "هناك تأخير قصير في {what}. نعمل على حله ونتوقع ",
+    "العودة إلى المسار الصحيح بحلول {by}."
+   ],
+   "en": [
+    "There is a short delay with {what}. We are on it ",
+    "and expect to be back on track by {by}."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:27:30.031Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "2f65c9921e4119c5e709d784fe8fdaebc62a7cc9357712f215a3",
+    "a96c95540dda"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:26:16.873Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.delay.message",
+       "fault": [
+        ": \"تأخير بسيط\" puts a size word right after the ",
+        "noun. The ambition gate (copyAmbitionFaults, Arabic ",
+        "rule 5) refuses this pattern. \"قصير\" also matches ",
+        "the English \"short\" more closely."
+       ],
+       "fix": [
+        "هناك تأخير قصير في {what}. نعمل على حله ونتوقع ",
+        "العودة إلى المسار الصحيح بحلول {by}."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-20T20:26:37.287Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "5cf7aefd154bfc9ae7cb6eaa25ab131f2d77e280bd8ea84af37f",
+    "aecf70fcf604"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:27:11.048Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:27:30.031Z"
+    }
+   ]
+  }
+ ]
+}

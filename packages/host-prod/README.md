@@ -57,9 +57,9 @@ pilot's and the application's kits take it, and:
   of the queue; the call waits for it), `ports.site`.
 - `queue`: `enqueue`, the table of kinds, the handlers. `alerts`: the
   health port over the queue's tables and the cost records, a durable
-  alert book and the notifier. `vendors.pay()`: Telr when its three
-  secrets open (`vendors.telr`, test mode unless `live` is written),
-  else Stripe when its secrets open, scripted otherwise. `finishing`,
+  alert book and the notifier. `vendors.pay()`: Stripe when its
+  secrets open, scripted otherwise (Stripe is the only provider, LEDGER
+  4rj). `finishing`,
   `brandKit`.
 - Round 35 (HW1). `terms`: the service terms in force; the operator
   sets them, and `hostServices(h).billing` refuses a paid service order
@@ -169,3 +169,11 @@ application's sign-up service (`HostDeps.callback`); the trend watch
 and the rivals' study still answer "not connected" (their units are
 not joined); a professional finishing engine needs a machine and a
 licence this build does not hold.
+
+## Booking and shop
+
+`commerce-*.ts`: the public doors at `/site/<client>/` (`book`, `shop`),
+the client's settings (`host_kv`), mail through the outbox, the client's
+list (`/client/commerce` in the app) and the runner step
+`commerce-release`. Live run on a real PostgreSQL:
+`MARKETING_PG_URL=... node --import tsx scripts/commerce-live.ts`.

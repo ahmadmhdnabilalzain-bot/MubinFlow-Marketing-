@@ -63,6 +63,11 @@ test('evals: 3+ per file, half expert, a third selection', () => {
 test('edge: no question key is empty', () => {
   for (const pack of Object.keys(DEEPENED)) {
     const t = read(`evals/${pack}/d5-questions.md`);
-    assert.ok(!/Expected:\s*\n\s*\nFile/.test(t));
+    const keys = t.split('Expected:').slice(1);
+    assert.ok(keys.length > 0, `${pack}: no key`);
+    for (const k of keys) {
+      const text = k.split(/\n\s*\n|^File:|^###/m)[0].trim();
+      assert.ok(text.length > 0, `${pack}: an empty key`);
+    }
   }
 });

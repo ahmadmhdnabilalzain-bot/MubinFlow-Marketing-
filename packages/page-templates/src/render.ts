@@ -1,9 +1,11 @@
+import type { SiteData } from "./site-data";
 import type { MarketingCopy, MarketingLang,
   MarketingTemplateSettings } from "./types";
 import { MARKETING_SAMPLES } from "./copy";
 import { CSS_BASE } from "./css-base";
 import { CSS_BLOCKS } from "./css-blocks";
 import { CSS_APP } from "./css-app";
+import { MARKETING_SEND_JS } from "./send-js";
 import { marketingPalette } from "./colour";
 import { esc } from "./html";
 import { marketingArtDataUri, marketingArtId } from "./art";
@@ -14,7 +16,7 @@ import { marketingNormalise } from "./schema";
 
 export const MARKETING_TEMPLATE_CSS = CSS_BASE + CSS_BLOCKS + CSS_APP;
 
-/** Reveal on scroll and the tab buttons; nothing else runs. */
+/** Reveal on scroll, the tab buttons and the forms; no more runs. */
 const SCRIPT = `(function(){var r=document.querySelector(".mt");
 r.classList.add("js");var q=matchMedia("(prefers-reduced-motion:reduce)");
 var els=r.querySelectorAll(".mt-rise");
@@ -26,12 +28,20 @@ if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}
 r.querySelectorAll(".mt-tabs").forEach(function(g){
 g.addEventListener("click",function(e){var b=e.target.closest("button");
 if(!b)return;g.querySelectorAll("button").forEach(function(x){
-x.setAttribute("aria-pressed",String(x===b))})})})})();`;
+x.setAttribute("aria-pressed",String(x===b))})})});
+${MARKETING_SEND_JS}
+wireForms(r)})();`;
 
 export interface MarketingRenderOptions {
   settings?: unknown;
   /** Words to replace; unknown keys throw. */
   copy?: Partial<MarketingCopy>;
+  /** The client's data for the site blocks (form, booking, blog, shop). */
+  site?: SiteData;
+  /** Sample pages only: without it a contact form needs an address. */
+  preview?: boolean;
+  /** Block ids to use instead of the template's own (marketingLayoutFor). */
+  blocks?: string[];
 }
 
 export interface MarketingRendered {
@@ -50,7 +60,7 @@ function copyFor(sample: string, lang: MarketingLang,
   if (!base) throw new Error(`unknown sample: ${sample}`);
   const out: MarketingCopy = { ...base };
   for (const [k, v] of Object.entries(over ?? {})) {
-    if (!(k in base)) throw new Error(`unknown copy field: ${k}`);
+    if (!Object.hasOwn(base, k)) throw new Error(`unknown copy field: ${k}`);
     (out as unknown as Record<string, unknown>)[k] = v;
   }
   return out;
@@ -63,6 +73,23 @@ const vars = (s: MarketingTemplateSettings): string => {
     + `--on-accent:${p.onAccent};`
     + `--r:${s["radius"]}px;--d:${s["density"]};--m:${s["motion"]}`;
 };
+
+const EMPTY_MENU = new RegExp('<details class="mt-menu"><summary[^>]*>'
+  + '(?:(?!</summary>)[\\s\\S])*</summary><div></div></details>', "g");
+
+/** A link to a part of the page that was not drawn is not drawn either:
+ * the brand stays as words, and a menu left empty goes with its links. */
+export function liveLinks(inner: string): string {
+  const ids = new Set([...inner.matchAll(/ id="([^"]*)"/g)]
+    .map((m) => m[1]));
+  return inner.replace(/<a ([^>]*?)href="#([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,
+    (all, a: string, to: string, b: string, words: string) => {
+      if (ids.has(to)) return all;
+      return /mt-brand/.test(a + b) ? `<span ${a}${b}>${words}</span>` : "";
+    })
+    .replace(/<nav aria-label="Main"><\/nav>/g, "")
+    .replace(EMPTY_MENU, "");
+}
 
 /** The template's parts, before they are put in a page or a project. */
 export interface MarketingParts {
@@ -83,11 +110,15 @@ export function marketingTemplateParts(id: string,
   const t = copyFor(def.sample, lang, opts.copy);
   const artId = marketingArtId(id, def.family, def.sample);
   const heads = MARKETING_HEADS[def.sample]![lang];
-  const inner = def.blocks.map((b) => marketingBlockById(b).render({
-    s: settings, t, lang, h: heads, art: artId !== null })).join("\n");
+  const drawn = opts.blocks ?? def.blocks;
+  const inner = liveLinks(drawn.map((b) =>
+    marketingBlockById(b).render({ s: settings, t, lang, h: heads,
+      art: artId !== null,
+      ...(opts.preview ? { preview: true } : {}),
+      ...(opts.site ? { site: opts.site } : {}) })).join("\n"));
   const cls = `mt${settings["dark"] === true ? " mt-dark" : ""}${
     settings["display"] === "serif" ? " mt-serif" : ""}${
-    def.blocks.length === 1 ? " mt-solo" : ""}`;
+    drawn.length === 1 ? " mt-solo" : ""}`;
   return { id, lang, settings, cls, dir: lang === "ar" ? "rtl" : "ltr",
     style: vars(settings), inner, artId, title: t.brand };
 }

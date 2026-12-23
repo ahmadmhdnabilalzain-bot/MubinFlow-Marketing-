@@ -1,0 +1,180 @@
+// The ports of the ads management order (LEDGER 4un). The machine
+// (`ads-order.ts`) knows only these doors; each later unit implements
+// ONE door and touches no shared file:
+//
+//   AdsAccountsPort  gu-ads-accounts  the client's own linked ad accounts
+//   AdsCampaignPort  gu-ads-meta (and one writer per other platform)
+//   AdsPreviewPort   gu-ads-preview   creatives, preview mail, revisions
+//   AdsRunPort       gu-ads-run       daily spend, pause, figures
+//   AdsRepliesPort   gu-ads-replies   comments and messages
+//   AdsOrderPort     gu-ads-wire      the order list and its settings
+//
+// Rules every door keeps: money is whole dirhams; a campaign is built
+// and left PAUSED; the only start is `AdsCampaignPort.start`, called by
+// the machine after the client signed in and approved the money; no
+// door raises a limit; no door asks for a password. Prices are held, so
+// no door shows or stores our fee. All doors are plain async functions:
+// tests and recorded runs stand in for each one.
+import type { MarketingAdsForm } from "@payroll/contract";
+import type { AdScript } from "@payroll/engine/marketing";
+import type { AdsForecast } from "./ads-forecast";
+import type { NewUnit } from "@payroll/marketing-queue";
+
+export type AdsPlatform = MarketingAdsForm["platforms"][number]["platform"];
+export type AdsMoney = { ok: true } | { ok: false; reason: string };
+
+/** What the machine reads of an order. `form` is the order's record
+ * (CAM-03); absent: the order is a named hold, nothing is done. */
+export type AdsConfig = { form?: MarketingAdsForm; regulated: boolean;
+  /** The client's own silence window in hours, or never. */
+  silenceHours: number | "never"; closed?: boolean;
+  periodStart: string; periodDays: number };
+
+/** The order list and its settings; implemented by gu-ads-wire over the
+ * `ads-form` record and the client's rules (`rulesOf`). */
+export interface AdsOrderPort {
+  /** The ads orders of a client, open or not. */
+  orders(client: string): Promise<string[]>;
+  config(client: string, order: string): Promise<AdsConfig>;
+}
+
+/** An ad account the client linked. `owned` is true only when it is the
+ * client's own (never ours, never another client's). */
+export type AdsLinked = { platform: AdsPlatform; accountId: string;
+  username: string; owned: boolean;
+  /** The Zernio ad account (`/v2/ad-accounts` id) behind the linked
+   * account, found at the link step; absent when it is not known (none
+   * reached, or several and none chosen on the form). */
+  adAccountId?: string };
+
+/** gu-ads-accounts. One connect button per ticked platform, asking for
+ * the rights to ads, comments and messages only (4gm: no password). */
+export interface AdsAccountsPort {
+  /** Every account linked so far for the order's client. */
+  linked(client: string, order: string): Promise<AdsLinked[]>;
+  /** The page where the client links one platform; one per platform. */
+  connectUrl(client: string, order: string, platform: AdsPlatform):
+  Promise<string>;
+}
+
+/** What the plan holds for one platform; dirhams, whole numbers. */
+export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
+  dailyAed: number; days: number; totalAed: number };
+/** The proposed plan: the client's own monthly budget, split. The sum of
+ * the platforms' totals never exceeds `monthlyAed`. */
+export type AdsPlan = { id: string; monthlyAed: number; totalAed: number;
+  startDate: string; platforms: AdsPlatformPlan[];
+  /** Sourced estimate ranges, never promises (`ads-forecast`). */
+  forecast?: AdsForecast };
+
+/** What a seat sees of a creative (LEDGER 4or, 4vc): a still is a file
+ * path to its picture; a video is the written description of the film
+ * (Gemini Flash, with the figures code measured), never frames. */
+export type AdsPicture = { kind: "still"; file: string }
+  | { kind: "video"; description: string };
+/** One ad the client is shown. `picture` is what the campaign-build
+ * seat looks at; a creative without it is refused by the seat. */
+export type AdsCreative = { id: string; platform: AdsPlatform;
+  text: { en: string; ar: string }; picture?: AdsPicture;
+  /** A spoken or shown video creative carries its script; the order
+   * refuses one that fails the script check (`scriptReasons`). */
+  script?: AdScript;
+  /** A creative that names a shape MUST carry a script of that shape. */
+  shape?: string };
+export type AdsShown = { link: string; creatives: AdsCreative[] };
+
+/** What the client did in the app. The act source (signed-in) fills
+ * `signedInAs`; the machine refuses an act of another client. */
+export type AdsAct = { id: string; at: string; by: string;
+  signedInAs: string } & (
+  | { kind: "approve-creative"; creative: string }
+  | { kind: "revise"; creative: string; note: string }
+  | { kind: "approve-money"; plan: string; totalAed: number });
+export type AdsRevision = { ok: true; round: number }
+  | { ok: false; why: string };
+
+/** gu-ads-preview. Makes the creatives, mails the plan, creatives and
+ * budget with a preview link at once, and applies the two-round rule. */
+export interface AdsPreviewPort {
+  /** Idempotent for a plan id: the mail goes once. */
+  show(client: string, order: string, plan: AdsPlan): Promise<AdsShown>;
+  /** The client's acts on the order so far, oldest first. */
+  acts(client: string, order: string): Promise<AdsAct[]>;
+  /** One revision asked on a creative (`decideRevision`). `actId` is
+   * the client's act: the same act again is the same round. */
+  revise(client: string, order: string, creative: string, note: string,
+    actId?: string): Promise<AdsRevision>;
+}
+
+/** The approval of the money: the client's signed-in act only. */
+export type AdsMoneyApproval = { plan: string; totalAed: number;
+  by: string; at: string; how: "client-signed-in" };
+/** A campaign as built: always paused; the limit it was built under. */
+export type AdsBuilt = { platform: AdsPlatform; campaignId: string;
+  status: "paused"; dailyAed: number; totalAed: number };
+export type AdsBuildAnswer = { ok: true; built: AdsBuilt }
+  | { ok: false; why: string };
+
+/** gu-ads-meta, and one writer for each other platform. A platform with
+ * no writer is a named hold, never a failure. */
+export interface AdsCampaignPort {
+  /** Builds the platform's campaign (campaign, ad sets, creatives, ads)
+   * PAUSED, within the plan's budget and the account's own limit; a plan
+   * above either is refused with a reason, nothing is created. */
+  build(client: string, order: string, p: AdsPlatformPlan,
+    creatives: AdsCreative[]): Promise<AdsBuildAnswer>;
+  /** Starts a built campaign. Called only after the approval. */
+  start(client: string, order: string, built: AdsBuilt,
+    approval: AdsMoneyApproval): Promise<void>;
+}
+
+/** Figures of one platform over a range of Gulf days (inclusive). */
+export type AdsTotals = { spendAed: number; reach: number;
+  clicks: number; results: number };
+export type AdsDay = { spentAed: number; results: number };
+
+/** gu-ads-run. The daily read and the month's figures. */
+export interface AdsRunPort {
+  /** What a campaign spent on one Gulf day (YYYY-MM-DD). */
+  spend(client: string, order: string, platform: AdsPlatform,
+    campaignId: string, day: string): Promise<AdsDay>;
+  pause(client: string, order: string, platform: AdsPlatform,
+    campaignId: string): Promise<void>;
+  /** Figures for a range; the machine reads the 30 days before we
+   * started (the baseline), the month's report reads the month. */
+  totals(client: string, order: string, platform: AdsPlatform,
+    from: string, to: string): Promise<AdsTotals>;
+  /** One Gulf day's clicks and impressions of a campaign, for the cost
+   * rule. Absent: that rule has no figures and does not run. */
+  insights?(client: string, order: string, platform: AdsPlatform,
+    campaignId: string, day: string): Promise<{ clicks: number;
+      impressions: number; plays3?: number; plays15?: number }>;
+}
+
+/** A comment or a direct message on the client's ads or pages. */
+export type AdsInbound = { id: string; platform: AdsPlatform;
+  kind: "comment" | "message"; from: string; text: string; at: string };
+export type AdsSent = { ok: true } | { ok: false;
+  why: "no-reply-door" | "window-closed" | "refused" };
+
+/** gu-ads-replies. The reply model is a recorded stand-in (4sm). */
+export interface AdsRepliesPort {
+  inbox(client: string, order: string, platform: AdsPlatform,
+    since: string): Promise<AdsInbound[]>;
+  send(client: string, order: string, to: AdsInbound, text: string):
+  Promise<AdsSent>;
+  draft(client: string, order: string, from: AdsInbound):
+  Promise<{ text: string; hold?: string }>;
+}
+
+/** Every door of the order. `writers` is a partial map: the platforms
+ * attach as their writers land. `maySpend` is the run budget's own
+ * gate (`spendGates(...).unit`), asked before a start. */
+export interface AdsPorts {
+  order: AdsOrderPort; accounts: AdsAccountsPort; preview: AdsPreviewPort;
+  writers: Partial<Record<AdsPlatform, AdsCampaignPort>>;
+  run: AdsRunPort; replies: AdsRepliesPort;
+  maySpend(client: string, order: string, step: string): Promise<AdsMoney>;
+  /** Optional: a queue door, for units that enqueue work. */
+  enqueue?(u: NewUnit): Promise<void>;
+}

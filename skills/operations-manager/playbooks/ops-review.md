@@ -4,7 +4,7 @@
 renewal; when the Managing Director asks.
 
 **Inputs:** `task-log` (one row per task state change), `status-report`,
-`project-plan` per client, `change-order` (scope changes in the
+`project-plan` per client, `request-routing` (scope changes in the
 period), `agency-scorecard`, run logs, time entries, tool inventory,
 change log, the last `ops-review`.
 
@@ -29,7 +29,7 @@ signed off by the Managing Director.
 5. Read quality: error log counts by cause, rework by stage, sign-off
    declines. Done when the top two causes are named.
 6. Read cost: model, tool and freelancer spend per client against the
-   retainer. Done when each client has a margin line, or the gap in
+   package. Done when each client has a margin line, or the gap in
    data is named. Add realisation, the hours-sold ratio, service-level
    attainment and the forecast score (see
    [agency financials](../frameworks/agency-financials.md) and
@@ -40,7 +40,7 @@ signed off by the Managing Director.
    client: what was sold (the signed `proposal` and `scope`), what the
    client now measures, and what changed without a signed order. Done
    when all three lines are filled, and each "changed without an order"
-   row has an owner and a `change-order` id or a reason. Write "None:"
+   row has an owner and a `request-routing` id or a reason. Write "None:"
    and why when nothing changed; the shape refuses an empty line.
 9. Check last period's changes: for each change-log line due for
    review, state kept, adapted or undone with the metric. Done when

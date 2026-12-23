@@ -1,6 +1,9 @@
 # Template: proposal
 
-Artifact `proposal`. Producer: Managing Director. No sign-off step:
+Artifact `proposal`, the costed one that goes to the client; it
+needs the signed-off `cost-model`, and the scope-only
+[proposal draft](proposal-draft.md) comes first. Producer: Managing
+Director. No sign-off step:
 run [proposal checks](../checklists/proposal-checks.md) first. Parts
 and their reasons are in [anatomy](
 ../frameworks/proposal-and-sow-anatomy.md). Short form (fee under AED
@@ -68,14 +71,13 @@ Filling note (never printed): each fee is the Costing Analyst's cost
 the owner's fixed price; quote the sheet's date
 in the file, not here. The client sees amounts, never the price,
 the sheet or any cost (LEDGER 4bh).
-Fee model: retainer | project | performance | hybrid.
+Fee model: package | project | performance | hybrid.
 Fees: plain amounts in AED; no VAT is charged.
 At cost, not multiplied: permits, third-party licences, printing, or
 Not applicable. Ad spend is the client's own, never on this page's
 totals.
-VAT: none is charged; write "No VAT is charged" once, no VAT line.
-Deposit: set-up or advance in AED, invoiced when.
-Billing date, payment term in days, method.
+Billing date (the full amount is paid in advance, no deposit, 4qs),
+payment term in days, method.
 Media: budget in AED a month, paid by the client direct to the platform.
 Performance element: base, bonus, trigger, cap, data source, or Not
 applicable.
@@ -83,16 +85,16 @@ Price changes: only by the owner, at the changed scope.
 Valid until: <YYYY-MM-DD> (30 days from issue).
 
 ## Change control
-How extra work is raised, estimated, approved and billed: a change
-order at the owner's fixed price, paid first; the client's named approver.
+How extra work is raised, estimated, approved and billed: a new order, paid
+first; the client's named approver.
 
-## Governance and AI use
+## Governance and smart-tool use
 Contacts: named person and role on each side, one per line; the role is
 the job (an agent id or a title), never how often they act.
 Meeting rhythm: who meets (agent ids and named people), minutes, and
 how often.
 Report date and escalation route.
-AI use: which work AI agents do, that automated readers check it
+Smart-tool use: which work smart agents do, that automated readers check it
 (the `reader-panel` package), the release level for this client, and
 that no person works in the loop: the client may hold any item
 before release.

@@ -4,6 +4,8 @@
 // input: { surge: [startMinute, endMinute], orders: ["order wording"],
 //   rows: [{ id, ageDays, followers, minute, text, order }] }
 // `order` is true when the account has an order or service on file.
+import { pathToFileURL } from 'node:url';
+
 export const NEW_DAYS = 30;
 export const FEW_FOLLOWERS = 50;
 export const COPY_SHARE = 0.6;
@@ -50,7 +52,7 @@ export function counts(result) {
   return c;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const fs = await import('node:fs');
   const out = flagRows(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')));
   for (const r of out) console.log(`${r.id}\t${r.class}\t${r.flags.join(',')}`);

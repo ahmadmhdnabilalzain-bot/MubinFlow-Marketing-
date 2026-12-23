@@ -1,16 +1,22 @@
 // An invoice: a record with a number in sequence and the fields the
 // compliance pack lists for an invoice (supplier name, address and
 // contact, date, description, quantity and price in dirhams, the
-// registration and tax numbers if any). The agency charges no VAT,
-// so none shows; with a rate set, VAT is a line of its own. It is
-// a record the product keeps, not a claim that it meets any rule.
+// registration number if any). Nothing is added to the price and no
+// tax line shows (LEDGER 4ru). It is a record the product keeps, not
+// a claim that it meets any rule.
+import { marketingClientLine } from "@payroll/contract";
 import type { Book, Invoice, Order } from "./book";
 import { fromFils } from "./money";
+import { uaeDay } from "./period";
 
 /** Who issues invoices; the operator supplies it. A placeholder is
  * marked so and shown so. */
 export type Supplier = {
-  issuer: string; tradeName: string; address: string; contact: string;
+  issuer: string; tradeName: string; address: string; contact?: string;
+  /** The trade licence, shown as "Licence number". */
+  licence?: string;
+  /** The trade name in Arabic, as licensed. */
+  nameAr?: string;
   commercialRegistration?: string; taxNumber?: string;
   placeholder: boolean;
 };
@@ -24,30 +30,37 @@ export async function ensureInvoice(i: {
   if (o.state !== "paid") return null;
   const number = await i.book.invoiceNumber({ client: o.client,
     order: o.id, issuer: i.supplier.issuer,
-    year: Number(i.at.slice(0, 4)) });
+    // the contract ties a number's year to the UAE's day of issue
+    year: Number(uaeDay(new Date(i.at)).slice(0, 4)) });
   if (!number) return null;
   const have = await i.book.invoice(o.client, number);
   if (have) return have;
   const a = await i.book.account(o.client);
   const s = i.supplier;
   const inv: Invoice = { number, client: o.client, order: o.id,
-    issuedOn: i.at.slice(0, 10),
+    issuedOn: uaeDay(new Date(i.at)),
     supplier: { issuer: s.issuer, name: s.tradeName, address: s.address,
-      contact: s.contact, placeholder: s.placeholder,
+      placeholder: s.placeholder,
+      ...(s.contact ? { contact: s.contact } : {}),
+      ...(s.licence ? { licence: s.licence } : {}),
+      ...(s.nameAr ? { nameAr: s.nameAr } : {}),
       ...(s.commercialRegistration
         ? { commercialRegistration: s.commercialRegistration } : {}),
       ...(s.taxNumber ? { taxNumber: s.taxNumber } : {}) },
     customer: { name: a?.business ?? o.client,
       ...(a ? { contact: a.email } : {}) },
-    lines: o.lines, netFils: o.netFils, vat: o.vat,
+    lines: o.lines, netFils: o.netFils,
     grossFils: o.grossFils, creditFils: o.creditFils,
     ...(o.creditFrom ? { creditFrom: o.creditFrom } : {}),
     currency: "AED",
-    title: s.taxNumber && o.vat.rateBp > 0
-      ? "Tax invoice" : "Invoice" };
+    title: "Invoice" };
   await i.book.saveInvoice(inv);
   return inv;
 }
+
+/** A printed Arabic label: gated Arabic, or the English before that. */
+const row = (id: string): string =>
+  marketingClientLine(`invoice.${id}`).ar;
 
 /** One printed row of an invoice, in English and in Arabic. */
 export type Row = { en: string; ar: string; value?: string;
@@ -59,45 +72,39 @@ export type Row = { en: string; ar: string; value?: string;
 export function invoiceRows(v: Invoice): Row[] {
   const s = v.supplier;
   const rows: Row[] = [
-    { en: v.title, ar: v.title === "Tax invoice" ? "فاتورة ضريبية"
-      : "فاتورة" },
-    { en: "Number", ar: "الرقم", value: v.number },
-    { en: "Date", ar: "التاريخ", value: v.issuedOn },
-    { en: "From", ar: "من", value: s.name },
-    ...(s.address ? [{ en: "Address", ar: "العنوان",
+    { en: v.title, ar: row("invoice") },
+    { en: "Number", ar: row("number"), value: v.number },
+    { en: "Date", ar: row("date"), value: v.issuedOn },
+    { en: "From", ar: row("from"), value: s.name },
+    ...(s.nameAr ? [{ en: "Trade name (Arabic)", ar: row("trade-name-arabic"),
+      value: s.nameAr }] : []),
+    ...(s.address ? [{ en: "Address", ar: row("address"),
       value: s.address }] : []),
-    ...(s.contact ? [{ en: "Contact", ar: "التواصل",
+    ...(s.contact ? [{ en: "Contact", ar: row("contact"),
       value: s.contact }] : []),
+    ...(s.licence ? [{ en: "Licence number", ar: row("licence-number"),
+      value: s.licence }] : []),
     ...(s.commercialRegistration ? [{ en: "Registration number",
-      ar: "رقم السجل", value: s.commercialRegistration }] : []),
-    ...(s.taxNumber ? [{ en: "Tax number", ar: "الرقم الضريبي",
-      value: s.taxNumber }] : []),
-    { en: "To", ar: "إلى", value: v.customer.name }];
+      ar: row("registration-number"), value: s.commercialRegistration }] : []),
+    { en: "To", ar: row("to"), value: v.customer.name }];
   for (const l of v.lines) {
     rows.push({ en: l.description, ar: lineAr(l.kind),
       value: `${l.quantity} x ${fromFils(l.unitFils)} = `
         + fromFils(l.netFils) });
   }
-  if (v.vat.rateBp > 0) {
-    rows.push({ en: "Net (AED)", ar: "الصافي بالدرهم",
-      value: fromFils(v.netFils) },
-    { en: `VAT ${v.vat.rateBp / 100}% (AED)`,
-      ar: "ضريبة القيمة المضافة بالدرهم",
-      value: fromFils(v.vat.amountFils) });
-  }
-  rows.push({ en: "Total (AED)", ar: "الإجمالي بالدرهم",
+  // LEDGER 4ru: no VAT line, rate or wording on an invoice
+  rows.push({ en: "Total (AED)", ar: row("total-aed"),
     value: fromFils(v.grossFils) });
   if (v.creditFils > 0) {
     rows.push({ en: "Credit for the study fee paid (AED)",
-      ar: "رصيد رسوم الدراسة المدفوعة بالدرهم",
+      ar: row("credit-for-the-study-fee-paid"),
       value: fromFils(v.creditFils) },
-    { en: "Amount due (AED)", ar: "المبلغ المستحق بالدرهم",
+    { en: "Amount due (AED)", ar: row("amount-due-aed"),
       value: fromFils(v.grossFils - v.creditFils) });
   }
-  if (s.placeholder) rows.push({ en: "Supplier details are placeholders.",
-    ar: "بيانات المورّد نصوص بديلة." });
+  // the placeholder flag is a record; it prints no line (LEDGER 4vk)
   return rows;
 }
 
-const lineAr = (k: string) => k === "content" ? "محتوى"
-  : k === "boosting" ? "ترويج" : "خدمة";
+const lineAr = (k: string) => k === "content" ? row("line-content")
+  : k === "boosting" ? row("line-boosting") : row("line-service");

@@ -1,5 +1,7 @@
 # Instagram controls: comments, Hidden Words and the spam folder
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when writing or reviewing the moderation rules for an Instagram

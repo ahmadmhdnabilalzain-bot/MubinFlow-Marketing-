@@ -4,7 +4,8 @@ export type { MarketingApprovalDeps, MarketingApprovalResult,
   MarketingSeat } from "./approve";
 export { marketingBilingualFaults, marketingEngineFaults,
   marketingProtectedTerms, marketingRewriteDrift } from "./engine-checks";
-export { marketingKeptBrandFaults } from "./brand-kept";
+export { marketingBrandTransliteration, marketingKeptBrandFaults }
+  from "./brand-kept";
 export type { MarketingKeptBrand } from "./brand-kept";
 export { marketingArabicRules, MARKETING_ARABIC_SPOKEN } from "./rules";
 export { marketingRunDefaultTools, MARKETING_ARABIC_TOOLS_ON }
@@ -21,3 +22,5 @@ export { marketingArabicRecordJson, marketingArabicRecordPasses,
   from "./record";
 export type { MarketingArabicLine, MarketingArabicFinding,
   MarketingToolRun, MarketingArabicTool } from "./types";
+export { marketingToolsRecordProblems, MarketingToolsRecord,
+  MARKETING_TOOLS_TIER } from "./tools-record";

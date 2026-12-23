@@ -1,0 +1,299 @@
+filed: 2026-12-21
+TAP version 13
+# Subtest: finds a text the source splits and writes the new one
+ok 1 - finds a text the source splits and writes the new one
+  ---
+  duration_ms: 14.802114
+  type: 'test'
+  ...
+# Subtest: pieces fit the line and rejoin to the same text
+ok 2 - pieces fit the line and rejoin to the same text
+  ---
+  duration_ms: 0.346188
+  type: 'test'
+  ...
+# Subtest: refuses a text that is not there, or is there twice
+ok 3 - refuses a text that is not there, or is there twice
+  ---
+  duration_ms: 1.163068
+  type: 'test'
+  ...
+# Subtest: 4me: no client-facing Arabic in code bypasses the gate
+ok 4 - 4me: no client-facing Arabic in code bypasses the gate
+  ---
+  duration_ms: 6.789058
+  type: 'test'
+  ...
+# Subtest: 4me: a planted violation is caught
+ok 5 - 4me: a planted violation is caught
+  ---
+  duration_ms: 21.07243
+  type: 'test'
+  ...
+# Subtest: 4me: the places moved into the gated store hold no Arabic
+ok 6 - 4me: the places moved into the gated store hold no Arabic
+  ---
+  duration_ms: 0.304915
+  type: 'test'
+  ...
+# Subtest: 4me: every rule covers a file, so none is left stale
+ok 7 - 4me: every rule covers a file, so none is left stale
+  ---
+  duration_ms: 56.635002
+  type: 'test'
+  ...
+# Subtest: 4me: the queued list is the one the queue document names
+ok 8 - 4me: the queued list is the one the queue document names
+  ---
+  duration_ms: 6.659162
+  type: 'test'
+  ...
+# Subtest: FIX-GREEN-2: the generated block catalogue holds one sample word
+ok 9 - FIX-GREEN-2: the generated block catalogue holds one sample word
+  ---
+  duration_ms: 0.566915
+  type: 'test'
+  ...
+# Subtest: good Arabic passes
+ok 10 - good Arabic passes
+  ---
+  duration_ms: 5.363635
+  type: 'test'
+  ...
+# Subtest: planted punctuation faults are found
+ok 11 - planted punctuation faults are found
+  ---
+  duration_ms: 0.745457
+  type: 'test'
+  ...
+# Subtest: planted other-country and spoken words are found
+ok 12 - planted other-country and spoken words are found
+  ---
+  duration_ms: 0.567353
+  type: 'test'
+  ...
+# Subtest: planted brand spellings and broken mixed script are found
+ok 13 - planted brand spellings and broken mixed script are found
+  ---
+  duration_ms: 0.668723
+  type: 'test'
+  ...
+# Subtest: a word that stands for itself is not a brand slip
+ok 14 - a word that stands for itself is not a brand slip
+  ---
+  duration_ms: 1.15759
+  type: 'test'
+  ...
+# Subtest: a planted misspelling is found by the dictionary
+ok 15 - a planted misspelling is found by the dictionary
+  ---
+  duration_ms: 540.704369
+  type: 'test'
+  ...
+# Subtest: the real client strings pass, every one
+ok 16 - the real client strings pass, every one
+  ---
+  duration_ms: 2898.590729
+  type: 'test'
+  ...
+# Subtest: a fault planted in a client file fails the scan
+ok 17 - a fault planted in a client file fails the scan
+  ---
+  duration_ms: 1133.505671
+  type: 'test'
+  ...
+# Subtest: the allow list gives a reason for every word
+ok 18 - the allow list gives a reason for every word
+  ---
+  duration_ms: 0.535573
+  type: 'test'
+  ...
+# Subtest: the command exits 1 on a fault and 0 on clean text
+ok 19 - the command exits 1 on a fault and 0 on clean text
+  ---
+  duration_ms: 130.185692
+  type: 'test'
+  ...
+# Subtest: 4rh: client-facing Arabic is formal unless the client asked for a dialect (org/client-arabic/ar.json)
+ok 20 - 4rh: client-facing Arabic is formal unless the client asked for a dialect (org/client-arabic/ar.json)
+  ---
+  duration_ms: 38.884352
+  type: 'test'
+  ...
+# Subtest: 4rh: client-facing Arabic is formal unless the client asked for a dialect (apps/web/src/messages/ar.json)
+ok 21 - 4rh: client-facing Arabic is formal unless the client asked for a dialect (apps/web/src/messages/ar.json)
+  ---
+  duration_ms: 22.081015
+  type: 'test'
+  ...
+# Subtest: 4rh: a planted dialect word is caught in either store
+ok 22 - 4rh: a planted dialect word is caught in either store
+  ---
+  duration_ms: 35.171783
+  type: 'test'
+  ...
+# Subtest: the vendored dictionary and its licence are present
+ok 23 - the vendored dictionary and its licence are present
+  ---
+  duration_ms: 0.762017
+  type: 'test'
+  ...
+# Subtest: the check runs on the vendored dictionary
+ok 24 - the check runs on the vendored dictionary
+  ---
+  duration_ms: 308.694947
+  type: 'test'
+  ...
+# Subtest: 4vq: the extracted groups are the ones the code holds
+ok 25 - 4vq: the extracted groups are the ones the code holds
+  ---
+  duration_ms: 1269.274114
+  type: 'test'
+  ...
+# Subtest: 4vr: the hold file names the arabic-gate scope and stays held
+ok 26 - 4vr: the hold file names the arabic-gate scope and stays held
+  ---
+  duration_ms: 0.741851
+  type: 'test'
+  ...
+# Subtest: 4vr: it opens inside withScope("arabic-gate") only
+ok 27 - 4vr: it opens inside withScope("arabic-gate") only
+  ---
+  duration_ms: 2.357002
+  type: 'test'
+  ...
+# Subtest: 4vr: the gate wraps its seat runs in the scope
+ok 28 - 4vr: the gate wraps its seat runs in the scope
+  ---
+  duration_ms: 4.429315
+  type: 'test'
+  ...
+# Subtest: 4vr: the seat enters the scope for INT-arabic-gate only
+ok 29 - 4vr: the seat enters the scope for INT-arabic-gate only
+  ---
+  duration_ms: 0.328208
+  type: 'test'
+  ...
+# Subtest: 4vr: a gate call passes the hold at ensureReferences
+ok 30 - 4vr: a gate call passes the hold at ensureReferences
+  ---
+  duration_ms: 21.572002
+  type: 'test'
+  ...
+# Subtest: 4vr: any other seat call is still refused by the hold
+ok 31 - 4vr: any other seat call is still refused by the hold
+  ---
+  duration_ms: 7.154852
+  type: 'test'
+  ...
+# Subtest: arguments are pairs of --flag value
+ok 32 - arguments are pairs of --flag value
+  ---
+  duration_ms: 1.25436
+  type: 'test'
+  ...
+# Subtest: the strings of a messages key become lines with their English
+ok 33 - the strings of a messages key become lines with their English
+  ---
+  duration_ms: 0.611779
+  type: 'test'
+  ...
+# Subtest: org/runtime.json names an Opus second check and a Sonnet editor
+ok 34 - org/runtime.json names an Opus second check and a Sonnet editor
+  ---
+  duration_ms: 0.806025
+  type: 'test'
+  ...
+# Subtest: no Arabic code names Gemini or the relay (4mn)
+ok 35 - no Arabic code names Gemini or the relay (4mn)
+  ---
+  duration_ms: 4.677377
+  type: 'test'
+  ...
+# Subtest: the seats read their models from the file, not from a name
+ok 36 - the seats read their models from the file, not from a name
+  ---
+  duration_ms: 0.206433
+  type: 'test'
+  ...
+# Subtest: 4me: no code that makes a client page reads the demo sets
+ok 37 - 4me: no code that makes a client page reads the demo sets
+  ---
+  duration_ms: 166.916061
+  type: 'test'
+  ...
+# Subtest: 4me: no other package depends on a demo set
+ok 38 - 4me: no other package depends on a demo set
+  ---
+  duration_ms: 4.414659
+  type: 'test'
+  ...
+# Subtest: 4me: the demo Arabic is a known list, so a new file is seen
+ok 39 - 4me: the demo Arabic is a known list, so a new file is seen
+  ---
+  duration_ms: 2.293746
+  type: 'test'
+  ...
+# Subtest: 4me: the gallery and docs only name samples, never the build
+ok 40 - 4me: the gallery and docs only name samples, never the build
+  ---
+  duration_ms: 0.35577
+  type: 'test'
+  ...
+# Subtest: 4me: the moved site words hold no Arabic in code
+ok 41 - 4me: the moved site words hold no Arabic in code
+  ---
+  duration_ms: 2.181357
+  type: 'test'
+  ...
+# Subtest: 4me: both languages hold the same keys, with the same slots
+ok 42 - 4me: both languages hold the same keys, with the same slots
+  ---
+  duration_ms: 2.017793
+  type: 'test'
+  ...
+# Subtest: 4me: before the gate passes the client reads the English
+ok 43 - 4me: before the gate passes the client reads the English
+  ---
+  duration_ms: 185.982752
+  type: 'test'
+  ...
+# Subtest: 4me: once the gate passes the client reads the Arabic
+ok 44 - 4me: once the gate passes the client reads the Arabic
+  ---
+  duration_ms: 50.915064
+  type: 'test'
+  ...
+# Subtest: 4me: the four groups have a passing record, both tiers
+ok 45 - 4me: the four groups have a passing record, both tiers
+  ---
+  duration_ms: 0.542477
+  type: 'test'
+  ...
+# Subtest: 4me: before the gate passes the Arabic place holds the English
+ok 46 - 4me: before the gate passes the Arabic place holds the English
+  ---
+  duration_ms: 5.284778
+  type: 'test'
+  ...
+# Subtest: 4me: once the group is gated the Arabic is shown
+ok 47 - 4me: once the group is gated the Arabic is shown
+  ---
+  duration_ms: 8.209447
+  type: 'test'
+  ...
+# Subtest: 4me: the flow tools write no Arabic of their own
+ok 48 - 4me: the flow tools write no Arabic of their own
+  ---
+  duration_ms: 0.498891
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5477.549465

@@ -7,6 +7,7 @@ import { lockedBrowser, AGENT, type Locked } from "./browser";
 import { collector } from "./frames";
 import { itemsOf, walk, type Walk } from "./judge";
 import { BAR_NEVER, neverOf } from "./never";
+import { tabletOf, tagsOf } from "./tablet";
 import { CheckFailed, CheckRefused, type CheckItem, type SiteCheckOptions,
   type SiteCheckRun } from "./types";
 
@@ -29,8 +30,10 @@ function barItems(bar: BarRun): CheckItem[] {
 
 async function judged(d: Deps, l: Locked, o: SiteCheckOptions,
   widths: readonly number[]): Promise<CheckItem[]> {
-  const tags = [...widths.some((w) => w < 768) ? ["phone"] : [],
-    ...widths.some((w) => w >= 768) ? ["desktop"] : []];
+  // The judge has a phone and a desktop profile only: a tablet width
+  // is walked with the desktop one.
+  const tags = [...new Set(tagsOf(widths)
+    .map((t) => t === "tablet" ? "desktop" : t))];
   const walks = [];
   for (const tag of tags) {
     const checks = await d.walk({ url: o.url, phone: tag === "phone",
@@ -51,7 +54,9 @@ async function inside(d: Deps, l: Locked, o: SiteCheckOptions,
   const gone2 = l.stopped();
   if (gone2 !== null) throw new CheckRefused(gone2);
   const { frames, notes } = col.take();
-  return { checks: [...barItems(bar), ...a11y],
+  const tablet = tabletOf(bar.results, widths);
+  notes.push(...tablet.notes);
+  return { checks: [...barItems(bar), ...tablet.checks, ...a11y],
     pictures: bar.pictures.map((p) => ({ width: p.width,
       bytes: p.bytes, extension: p.ext })),
     frames, notes };

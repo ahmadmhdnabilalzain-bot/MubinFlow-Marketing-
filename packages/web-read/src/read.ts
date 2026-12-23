@@ -4,7 +4,9 @@ import { cacheGet, cachePut } from "./cache";
 import { extract, type Extracted } from "./extract";
 import { pdfText } from "./pdf";
 import { render } from "./render";
+import { shutOut } from "./deny";
 import { robotsCheck } from "./robots";
+import { UNREACHABLE } from "@payroll/marketing-site-look";
 import { judge, Refusal, safeFetch } from "./safe";
 import { DATA_NOTE, type ReadOptions, type ReadResult } from "./types";
 
@@ -71,6 +73,8 @@ async function viaBrowser(url: string, o: ReadOptions, only: boolean,
     return null;
   });
   if (r === null) return fill(base, plain, false);
+  const shut = shutOut(r.finalUrl);
+  if (shut !== null) throw new Refusal(shut);
   const out = { ...base, status: r.status, finalUrl: r.finalUrl,
     notes: [...base.notes, ...r.notes] };
   if (r.wall) return out;
@@ -80,14 +84,18 @@ async function viaBrowser(url: string, o: ReadOptions, only: boolean,
 /** Reads one page into clean markdown. */
 export async function read(url: string, o: ReadOptions = {}):
   Promise<ReadResult> {
-  const key = `${url}|${o.render ? 1 : 0}|${o.onlyMain ?? true}`;
+  const shut = shutOut(url);
+  if (shut !== null) throw new Refusal(shut);
+  const key = `${url}|${o.render ? 1 : 0}|${o.onlyMain ?? true}|`
+    + `${o.obeyRobots === true}`;
   const hit = await cacheGet(o.cacheDir, key);
   if (hit !== null) return clip({ ...hit, notes: [...hit.notes,
     "from today's cache"] }, o.maxChars);
   const notes: string[] = [];
   const so = { ...(o.allowLocal ? { allowLocal: true } : {}),
     ...(o.gapMs !== undefined ? { gapMs: o.gapMs } : {}) };
-  const c = await robotsCheck(url, so).catch(() => ({ ok: true }));
+  const c = await robotsCheck(url, so);
+  if (c.unreachable) throw new Refusal(UNREACHABLE);
   if (!c.ok && o.obeyRobots === true) {
     throw new Refusal("robots.txt disallows this page");
   }

@@ -13,6 +13,12 @@ viewer's report. This file adds the measures that matter for motion and
 says what each can and cannot show. What the agent concludes goes into
 [faults-and-diagnosis.md](faults-and-diagnosis.md).
 
+Fits: judging any rendered motion by numbers and frames, since an agent cannot
+watch a render.
+
+Not for: defining the inputs themselves, which are those of video-editing
+`inputs.md`.
+
 ## What a still gives and does not give
 
 A frame shows where things are, how big, what colour, what is

@@ -1,12 +1,11 @@
 # Template: ranking-report
 
-Artifact `ranking-report`: monthly organic search ranking and traffic
-report. Built with [the report playbook](../playbooks/monitoring-report.md).
-The client reads the headline and next steps; the marketing-analyst
-reads the scorecard and method note. KPI names and definitions come from
-the measurement pack. The optimisation plan is written from this
-report and also useful here as context. The whole structure is in the
-block below.
+Artifact `ranking-report`: organic search ranking and traffic report for an
+order. Built with [the report playbook](../playbooks/monitoring-report.md). The
+client reads the headline and next steps; the marketing-analyst reads the
+scorecard and method note. KPI names and definitions come from the measurement
+pack. The optimisation plan is written from this report and also useful here as
+context. The whole structure is in the block below.
 
 ```
 # Organic search ranking and traffic report (`ranking-report`)
@@ -57,7 +56,7 @@ assistants), AEO (the direct answer: snippets, people-also-ask, voice),
 AIO (included in a search engine's own generated answer) and SXO (the
 page a searcher lands on). One measure each: for example non-brand
 clicks; share of prompts naming the client, as a range; pages holding a
-snippet; Search Console generative AI clicks; conversions per organic
+snippet; Search Console generative-answer clicks; conversions per organic
 visit. Cells are numbers or percentages in their own unit, or "Not
 known:" and how it will be found. Reading: one line, the cause or "cause
 not established"; no rank, citation or inclusion is promised.

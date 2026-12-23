@@ -1,0 +1,34 @@
+[en] order demo-bakery-00283f-2026-12-20-45d for client demo-bakery-00283f; sign-up by e-mail code
+[en] the brief filed: sector food, area dubai, goal enquiries
+[en] steps: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > preview > client-approval > handover > monthly-report > fix-proposal; approved by client
+[en] set: ai-lang, soft-404-probe, title-missing, ai-canonical, ai-no-jsonld, ai-thin-html, canonical-missing, desc-missing, lang-missing, viewport-missing, arabic-missing, no-contact-route, no-structured-data, soft-404, ai-no-date, ai-no-list, sitemap-problems, title-length
+[en] shown to the client (en): Pages with no title [title] "About us" -> "Demo Bakery | About us" | Pages with no meta description [meta:_yoast_wpseo_metadesc] "Bakery" -> "Fresh sourdough and Arabic bread baked daily in Dubai (/)." | Pages with no meta description [meta:_yoast_wpseo_metadesc] "Bakery in Dubai" -> "Fresh sourdough and Arabic bread baked daily in Dubai (/about)."
+[en] left for the developer: 0; writes before the yes: 0
+[en] offer sent: We can make 3 small changes to your WordPress site for you: page titles and descriptions. Sign in to see each one as it is now and as it will be, then say yes or no. Nothing is changed until you say yes.
+[en] files changed on the site: page:1 (http://127.0.0.1:35417/about) title "Demo Bakery | About us", description "Fresh sourdough and Arabic bread baked daily in Dubai (/about)."; page:2 (http://127.0.0.1:35417/) description "Fresh sourdough and Arabic bread baked daily in Dubai (/)."
+[en] rolled back: page:1 title "About us"
+[en] log proposed 3 change(s) shown
+[en] log approved approved by Client owner
+[en] log applied c1 applied
+[en] log applied c2 applied
+[en] log applied c3 applied
+[en] log rolled-back c3 reverted
+[en] log rolled-back c2 reverted
+[en] log rolled-back c1 reverted
+[ar] order demo-bakery-d57355-2026-12-20-45d for client demo-bakery-d57355; sign-up by e-mail code
+[ar] the brief filed: sector food, area dubai, goal enquiries
+[ar] steps: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > preview > client-approval > handover > monthly-report > fix-proposal; approved by client
+[ar] set: ai-lang, soft-404-probe, title-missing, ai-canonical, ai-no-jsonld, ai-thin-html, canonical-missing, desc-missing, lang-missing, viewport-missing, arabic-missing, no-contact-route, no-structured-data, soft-404, ai-no-date, ai-no-list, sitemap-problems, title-length
+[ar] shown to the client (ar): صفحات بلا عنوان [title] "About us" -> "Demo Bakery | About us" | صفحات بلا وصف [meta:_yoast_wpseo_metadesc] "Bakery" -> "Fresh sourdough and Arabic bread baked daily in Dubai (/)." | صفحات بلا وصف [meta:_yoast_wpseo_metadesc] "Bakery in Dubai" -> "Fresh sourdough and Arabic bread baked daily in Dubai (/about)."
+[ar] left for the developer: 0; writes before the yes: 0
+[ar] offer sent: We can make 3 small changes to your WordPress site for you: page titles and descriptions. Sign in to see each one as it is now and as it will be, then say yes or no. Nothing is changed until you say yes.
+[ar] files changed on the site: page:1 (http://127.0.0.1:37645/about) title "Demo Bakery | About us", description "Fresh sourdough and Arabic bread baked daily in Dubai (/about)."; page:2 (http://127.0.0.1:37645/) description "Fresh sourdough and Arabic bread baked daily in Dubai (/)."
+[ar] rolled back: page:1 title "About us"
+[ar] log proposed 3 change(s) shown
+[ar] log approved approved by Client owner
+[ar] log applied c1 applied
+[ar] log applied c2 applied
+[ar] log applied c3 applied
+[ar] log rolled-back c3 reverted
+[ar] log rolled-back c2 reverted
+[ar] log rolled-back c1 reverted

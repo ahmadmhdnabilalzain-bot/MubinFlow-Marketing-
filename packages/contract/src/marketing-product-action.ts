@@ -21,12 +21,13 @@ import {
   MarketingPlatformId,
   MarketingSigner,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** The types of payload an action may carry. */
 export const MarketingActionPayloadType = z.enum([
   "post", "campaign", "audience", "boost", "reply", "pause",
   "activate", "account-limit", "charge", "report", "remove-post",
-  "moderate", "update-campaign", "raise-campaign-total",
+  "moderate", "update-campaign", "raise-campaign-total", "send",
 ]);
 export type MarketingActionPayloadType =
   z.infer<typeof MarketingActionPayloadType>;
@@ -64,9 +65,11 @@ export const MarketingActionState = z.enum([
 /** What an action acts on, by id: a calendar slot, a campaign, a
  * reply class or a piece. */
 export const MarketingActionItem = z.discriminatedUnion("type", [
-  z.strictObject({ type: z.literal("calendar-slot"), id: text(1, 120) }),
+  z.strictObject({ type: z.literal("calendar-slot"), id: boundedText(1, 120,
+    "id") }),
   z.strictObject({ type: z.literal("campaign"), id: MarketingId }),
-  z.strictObject({ type: z.literal("reply-class"), id: text(1, 120) }),
+  z.strictObject({ type: z.literal("reply-class"), id: boundedText(1, 120,
+    "id") }),
   z.strictObject({ type: z.literal("piece"), id: MarketingId }),
 ]);
 
@@ -109,6 +112,7 @@ function checkAllowed(classId: string, by: Allowed, ctx: Ctx) {
 type Target = {
   classId: string; platform?: string | undefined;
   carriesArabic?: boolean | undefined; amount?: string | undefined;
+  payload?: { type: string } | undefined;
 };
 
 /** The platform, the Arabic flag and the amount a class's kind needs. */
@@ -116,7 +120,9 @@ function checkTarget(a: Target, ctx: Ctx) {
   const kind = MARKETING_ACTION_CLASSES.find((k) => k.id === a.classId)
     ?.kind as string | undefined;
   if (kind === undefined) return;
-  if (NEEDS_PLATFORM.includes(kind) && !a.platform) {
+  // an email or a WhatsApp message goes to people, on no platform
+  if (NEEDS_PLATFORM.includes(kind) && !a.platform
+    && a.payload?.type !== "send") {
     fail(ctx, ["platform"], `a ${kind} action names its platform`);
   }
   if ((kind === "public" || kind === "paid")
@@ -142,7 +148,7 @@ export const MarketingAction = z.strictObject({
   carriesArabic: z.boolean().optional(),
   amount: Money.optional(),
   dueAt: Timestamp,
-  idempotencyKey: text(8, 120),
+  idempotencyKey: boundedText(8, 120, "id"),
   allowedBy: MarketingAllowedBy,
   state: MarketingActionState,
   attempts: z.number().int().min(0),
@@ -150,6 +156,9 @@ export const MarketingAction = z.strictObject({
   awaitingSince: Timestamp.optional(),
   /** When the client was first shown it in their queue. */
   shownAt: Timestamp.optional(),
+  /** The earliest time silence may release it, as the client was told
+   * on their screen; "never" while they were told it will not. */
+  silenceUntil: z.union([Timestamp, z.literal("never")]).optional(),
   /** The latest time it may still be carried out; after it a held
    * action expires. Not before the due time. */
   notAfter: Timestamp.optional(),

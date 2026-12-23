@@ -32,7 +32,64 @@ export const materialSchema = z.object({
   texture: z.string().min(1).optional(),
 }).strict();
 
-const modelSchema = z.discriminatedUnion("kind", [
+/** Licences a supplied model may carry (the ones asset-pipe records). */
+/** "client-supplied" is a model the client gave us with their order
+ * (org/asset-rights.json clientSupplied); its holder is the client. */
+export const GLB_LICENCES = ["CC0-1.0", "MIT", "client-supplied"] as const;
+const licenceWords = "a supplied model needs its licence stated as one of "
+  + GLB_LICENCES.join(", ") + "; no other licence is accepted";
+
+/** A GLB the writer supplies: fitted to `size` cm, base on the floor. */
+const glbSchema = z.object({
+  kind: z.literal("glb"),
+  file: z.string().min(1),
+  /** Longest side of the model once placed, in cm. */
+  size: pos,
+  licence: z.enum(GLB_LICENCES, { error: licenceWords }),
+  source: z.string().min(1, "say where the model came from"),
+  /** A clip of the file to play (Three.js), by its name. */
+  clip: z.string().min(1).optional(),
+  loop: z.boolean().default(true),
+  rate: pos.default(1),
+}).strict();
+
+/** Licences a supplied font may carry (open fonts only). */
+export const FONT_LICENCES = ["OFL-1.1", "Apache-2.0", "CC0-1.0",
+  "MIT"] as const;
+/** Largest extrusion: depth up to 2 em, a bevel up to 3% of the em. */
+export const TYPE_RANGE = { minDepth: 0.02, maxDepth: 2, maxBevel: 0.03 };
+
+/** Extruded type: a line of text cut out of a font file, in cm. */
+const textSchema = z.object({
+  kind: z.literal("text"),
+  text: z.string().min(1).max(64),
+  /** A TTF or OTF file, looked up like a GLB's file. */
+  font: z.string().min(1),
+  licence: z.enum(FONT_LICENCES, { error: "a font needs its licence stated "
+    + "as one of " + FONT_LICENCES.join(", ") }),
+  source: z.string().min(1, "say where the font came from"),
+  /** The em of the font in cm. */
+  size: pos,
+  /** Front to back, in cm. */
+  depth: pos,
+  /** Rounded edge in cm; 0 is a sharp edge. */
+  bevel: z.number().min(0).default(0),
+  bevelSegments: z.number().int().min(1).max(8).default(3),
+  direction: z.enum(["auto", "ltr", "rtl"]).default("auto"),
+}).strict().superRefine((m, ctx) => {
+  const say = (message: string) => ctx.addIssue({ code: "custom", message });
+  const { minDepth, maxDepth, maxBevel } = TYPE_RANGE;
+  if (m.depth < m.size * minDepth || m.depth > m.size * maxDepth) {
+    say(`depth ${m.depth} cm must be between ${m.size * minDepth} and `
+      + `${m.size * maxDepth} cm for this size`);
+  }
+  if (m.bevel > m.depth / 2) say("the bevel may be at most half the depth");
+  if (m.bevel > m.size * maxBevel) {
+    say(`the bevel may be at most ${m.size * maxBevel} cm for this size`);
+  }
+});
+
+const proceduralModel = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("bean"), length: pos.default(1.2),
     crease: unit.default(0.5) }).strict(),
   z.object({ kind: z.literal("sphere"), radius: pos }).strict(),
@@ -46,6 +103,9 @@ const modelSchema = z.discriminatedUnion("kind", [
     finish: z.enum(["glass", "plastic", "anodised"]).default("glass") })
     .strict(),
 ]);
+
+const modelSchema = z.discriminatedUnion("kind", [
+  ...proceduralModel.options, glbSchema, textSchema]);
 
 export const pourSchema = z.object({
   source: vec3,
@@ -100,6 +160,15 @@ const lightSchema = z.object({
     .strict().optional(),
 }).strict();
 
+/** A spline through keys: the camera is at each key's position at its
+ * time (seconds) and looks at its point, or at the shot's lookAt. */
+const pathSchema = z.object({
+  keys: z.array(z.object({ at: z.number().min(0), position: vec3,
+    lookAt: z.union([vec3, z.string()]).optional() }).strict())
+    .min(2).max(32),
+  ends: z.enum(["eased", "constant"]).default("eased"),
+}).strict();
+
 const cameraSchema = z.object({
   position: vec3,
   lookAt: vec3,
@@ -109,6 +178,9 @@ const cameraSchema = z.object({
   orbit: z.object({ degrees: z.number(), easing: curveSchema.default("ease") })
     .strict().optional(),
   dof: z.object({ focus: vec3, aperture: pos }).strict().optional(),
+  /** Fly a spline through keyed positions; replaces push, orbit and
+   * frame, which it refuses to share a shot with. */
+  path: pathSchema.optional(),
   /** Hold named objects inside a safe zone at a share of it, solved
    * for every frame (distance and aim); position gives the direction. */
   frame: z.object({
@@ -206,4 +278,8 @@ export type ShotInput = z.input<typeof shotSchema>;
 export type Material = z.infer<typeof materialSchema>;
 export type SetInput = z.infer<typeof setSchema>;
 export type Light = z.infer<typeof lightSchema>;
-export type Model = z.infer<typeof modelSchema>;
+/** Models made in code; a GLB is `GlbModel` (see model-glb.ts). */
+export type Model = z.infer<typeof proceduralModel>;
+export type GlbModel = z.infer<typeof glbSchema>;
+export type TextModel = z.infer<typeof textSchema>;
+export type AnyModel = z.infer<typeof modelSchema>;

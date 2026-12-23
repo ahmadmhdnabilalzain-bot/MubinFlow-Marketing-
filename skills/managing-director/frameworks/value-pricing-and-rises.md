@@ -32,7 +32,7 @@ client's numbers and compare it with the price.
 
 Worked case: Rawdah Dental (fictional) books 40 new patients a month
 from ads; a patient is worth AED 2,400 in gross profit over a year. The
-full package costs AED 16,000 a month (AED 192,000 over 12 months); the
+full package costs AED 16,000 per period (AED 192,000 over 12 periods); the
 plan expects 6 to 12 extra patients a month. Yearly incremental gross
 profit: low end 6 x 12 x 2,400 = AED 172,800, ratio 0.9; high end 345,600,
 ratio 1.8. The low end is under 1, so the full package is not sold as it
@@ -112,6 +112,6 @@ the answer is the smaller scope, never a smaller price.
   business.
 - **Value share** (a percentage of incremental contribution): the
   existing pricing-models file allows it only after six months of data
-  and a retainer base. Misfit: any new account.
+  and a package base. Misfit: any new account.
 - **Fixed project fee**: fits a defined end product. Misfit: ongoing
   optimisation.

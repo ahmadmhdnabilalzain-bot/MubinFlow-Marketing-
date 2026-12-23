@@ -1,0 +1,446 @@
+TAP version 13
+# Subtest: 4mx: the real ledger, map and debt list agree
+ok 1 - 4mx: the real ledger, map and debt list agree
+  ---
+  duration_ms: 28.799031
+  type: 'test'
+  ...
+# Subtest: 4mx: a clean fixture passes
+ok 2 - 4mx: a clean fixture passes
+  ---
+  duration_ms: 0.228938
+  type: 'test'
+  ...
+# Subtest: 4mx: an entry with no record fails
+ok 3 - 4mx: an entry with no record fails
+  ---
+  duration_ms: 0.173531
+  type: 'test'
+  ...
+# Subtest: 4mx: a range record must list every id
+ok 4 - 4mx: a range record must list every id
+  ---
+  duration_ms: 0.138558
+  type: 'test'
+  ...
+# Subtest: 4mx: a rule not enforced and not in debt fails
+ok 5 - 4mx: a rule not enforced and not in debt fails
+  ---
+  duration_ms: 0.111121
+  type: 'test'
+  ...
+# Subtest: 4mx: enforced needs existing evidence with a test file
+ok 6 - 4mx: enforced needs existing evidence with a test file
+  ---
+  duration_ms: 0.221678
+  type: 'test'
+  ...
+# Subtest: 4mx: a fact or superseded record needs a why
+ok 7 - 4mx: a fact or superseded record needs a why
+  ---
+  duration_ms: 0.09212
+  type: 'test'
+  ...
+# Subtest: 4mx: a record with no class or grade fails
+ok 8 - 4mx: a record with no class or grade fails
+  ---
+  duration_ms: 0.097005
+  type: 'test'
+  ...
+# Subtest: 4mx: debt cannot grow, name a stranger or pass its date
+ok 9 - 4mx: debt cannot grow, name a stranger or pass its date
+  ---
+  duration_ms: 0.320798
+  type: 'test'
+  ...
+# Subtest: 4mx: both id forms and hyphen ids are read
+ok 10 - 4mx: both id forms and hyphen ids are read
+  ---
+  duration_ms: 0.424721
+  type: 'test'
+  ...
+# Subtest: 4mx: a rule added after the freeze waits two days at most
+ok 11 - 4mx: a rule added after the freeze waits two days at most
+  ---
+  duration_ms: 0.177377
+  type: 'test'
+  ...
+# Subtest: 4ql: only an owner entry in the ledger may move a new rule's date
+ok 12 - 4ql: only an owner entry in the ledger may move a new rule's date
+  ---
+  duration_ms: 0.10629
+  type: 'test'
+  ...
+# Subtest: 4up: CLAUDE.md says 20 sessions, 15 to 20 minutes, brief only
+ok 13 - 4up: CLAUDE.md says 20 sessions, 15 to 20 minutes, brief only
+  ---
+  duration_ms: 3.515215
+  type: 'test'
+  ...
+# Subtest: 4up: a CLAUDE.md with the rule removed or old is refused
+ok 14 - 4up: a CLAUDE.md with the rule removed or old is refused
+  ---
+  duration_ms: 2.579286
+  type: 'test'
+  ...
+# Subtest: 4up: HANDOVER.md holds the current state only (250 lines)
+ok 15 - 4up: HANDOVER.md holds the current state only (250 lines)
+  ---
+  duration_ms: 191.791657
+  type: 'test'
+  ...
+# Subtest: 4uq: every new w- brief mentions lean-rules.md
+not ok 16 - 4uq: every new w- brief mentions lean-rules.md
+  ---
+  duration_ms: 3314.560532
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/rules-4up.test.mjs:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'w-3d-assets.md: no mention of lean-rules.md',
+    +   'w-adjust-guide.md: no mention of lean-rules.md',
+    +   'w-agent-mistakes.md: no mention of lean-rules.md',
+    +   'w-agent-start-line.md: no mention of lean-rules.md',
+    +   'w-app-design-6.md: no mention of lean-rules.md',
+    +   'w-app-design-7.md: no mention of lean-rules.md',
+    +   'w-app-design.md: no mention of lean-rules.md',
+    +   'w-app-visual-2.md: no mention of lean-rules.md',
+    +   'w-app-visual.md: no mention of lean-rules.md',
+    +   'w-arabic-fix.md: no mention of lean-rules.md',
+    +   'w-arabic-pending.md: no mention of lean-rules.md',
+    +   'w-arabic.md: no mention of lean-rules.md',
+    +   'w-artifact-ids-2.md: no mention of lean-rules.md',
+    +   'w-assisted-connect.md: no mention of lean-rules.md',
+    +   'w-billing-jobs.md: no mention of lean-rules.md',
+    +   'w-blender-render-route.md: no mention of lean-rules.md',
+    +   'w-blender-runpod.md: no mention of lean-rules.md',
+    +   'w-brand-beat.md: no mention of lean-rules.md',
+    +   'w-brand-source.md: no mention of lean-rules.md',
+    +   'w-broker-screens.md: no mention of lean-rules.md',
+    +   'w-capture-fixes.md: no mention of lean-rules.md',
+    +   'w-card-redesign.md: no mention of lean-rules.md',
+    +   'w-cd-gemini.md: no mention of lean-rules.md',
+    +   'w-cd-judge.md: no mention of lean-rules.md',
+    +   'w-cd-route-review.md: no mention of lean-rules.md',
+    +   'w-cd-upgrade.md: no mention of lean-rules.md',
+    +   'w-chart-partials.md: no mention of lean-rules.md',
+    +   'w-chart-truth.md: no mention of lean-rules.md',
+    +   'w-claude-only.md: no mention of lean-rules.md',
+    +   'w-client-zero.md: no mention of lean-rules.md',
+    +   'w-component-library.md: no mention of lean-rules.md',
+    +   'w-concept-budget.md: no mention of lean-rules.md',
+    +   'w-concept-preview.md: no mention of lean-rules.md',
+    +   'w-council-display.md: no mention of lean-rules.md',
+    +   'w-council-refill.md: no mention of lean-rules.md',
+    +   'w-council.md: no mention of lean-rules.md',
+    +   'w-counted-gate.md: no mention of lean-rules.md',
+    +   'w-domain-connect.md: no mention of lean-rules.md',
+    +   'w-editor.md: no mention of lean-rules.md',
+    +   'w-effects-beat.md: no mention of lean-rules.md',
+    +   'w-effects-fix.md: no mention of lean-rules.md',
+    +   'w-effects-frameworks.md: no mention of lean-rules.md',
+    +   'w-effects-imagery.md: no mention of lean-rules.md',
+    +   'w-effects-lift.md: no mention of lean-rules.md',
+    +   'w-family-fit.md: no mention of lean-rules.md',
+    +   'w-floor-a.md: no mention of lean-rules.md',
+    +   'w-floor-all.md: no mention of lean-rules.md',
+    +   'w-floor-b.md: no mention of lean-rules.md',
+    +   'w-floor-c.md: no mention of lean-rules.md',
+    +   'w-floor-converge.md: no mention of lean-rules.md',
+    +   'w-floor-d.md: no mention of lean-rules.md',
+    +   'w-floor-gate.md: no mention of lean-rules.md',
+    +   'w-floor-guide.md: no mention of lean-rules.md',
+    +   'w-flow-make.md: no mention of lean-rules.md',
+    +   'w-flow-map.md: no mention of lean-rules.md',
+    +   'w-gap-plan.md: no mention of lean-rules.md',
+    +   'w-gap-unit.md: no mention of lean-rules.md',
+    +   'w-gap.md: no mention of lean-rules.md',
+    +   'w-gemini-cache.md: no mention of lean-rules.md',
+    +   'w-gemini-review.md: no mention of lean-rules.md',
+    +   'w-gen-models.md: no mention of lean-rules.md',
+    +   'w-google-relay.md: no mention of lean-rules.md',
+    +   'w-grant-wire.md: no mention of lean-rules.md',
+    +   'w-guide-pdf.md: no mention of lean-rules.md',
+    +   'w-hero-redo.md: no mention of lean-rules.md',
+    +   'w-host-deploy.md: no mention of lean-rules.md',
+    +   'w-hx-d2.md: no mention of lean-rules.md',
+    +   'w-hx-d3.md: no mention of lean-rules.md',
+    +   'w-hx-recapture.md: no mention of lean-rules.md',
+    +   'w-hx-study.md: no mention of lean-rules.md',
+    +   'w-intake-chat.md: no mention of lean-rules.md',
+    +   'w-intake-reopen.md: no mention of lean-rules.md',
+    +   'w-intake-stages.md: no mention of lean-rules.md',
+    +   'w-job-folders.md: no mention of lean-rules.md',
+    +   'w-judge-allow.md: no mention of lean-rules.md',
+    +   'w-judge-loop.md: no mention of lean-rules.md',
+    +   'w-judge-scroll.md: no mention of lean-rules.md',
+    +   'w-kit-visual.md: no mention of lean-rules.md',
+    +   'w-know-the-business.md: no mention of lean-rules.md',
+    +   'w-knowledge-access.md: no mention of lean-rules.md',
+    +   'w-landing-concepts.md: no mention of lean-rules.md',
+    +   'w-layer-store.md: no mention of lean-rules.md',
+    +   'w-ledger-audit.md: no mention of lean-rules.md',
+    +   'w-ledger-guard.md: no mention of lean-rules.md',
+    +   'w-leftovers.md: no mention of lean-rules.md',
+    +   'w-library-mcp.md: no mention of lean-rules.md',
+    +   'w-live-mark.md: no mention of lean-rules.md',
+    +   'w-loudness.md: no mention of lean-rules.md',
+    +   'w-meter-interactions.md: no mention of lean-rules.md',
+    +   'w-midnight.md: no mention of lean-rules.md',
+    +   'w-motion-checks.md: no mention of lean-rules.md',
+    +   'w-motion-email-visual.md: no mention of lean-rules.md',
+    +   'w-motion-notes.md: no mention of lean-rules.md',
+    +   'w-motion-phone-judge.md: no mention of lean-rules.md',
+    +   'w-nb3-adapter.md: no mention of lean-rules.md',
+    +   'w-no-gemini-arabic.md: no mention of lean-rules.md',
+    +   'w-no-refunds.md: no mention of lean-rules.md',
+    +   'w-no-reskin.md: no mention of lean-rules.md',
+    +   'w-option-keep.md: no mention of lean-rules.md',
+    +   'w-order-amend.md: no mention of lean-rules.md',
+    +   'w-order-pay.md: no mention of lean-rules.md',
+    +   'w-order-wiring.md: no mention of lean-rules.md',
+    +   'w-pack-scope.md: no mention of lean-rules.md',
+    +   'w-pay-hold-monthly.md: no mention of lean-rules.md',
+    +   'w-period-model.md: no mention of lean-rules.md',
+    +   'w-picture-tools.md: no mention of lean-rules.md',
+    +   'w-plan-check.md: no mention of lean-rules.md',
+    +   'w-plan-gap.md: no mention of lean-rules.md',
+    +   'w-preview-desktop-style.md: no mention of lean-rules.md',
+    +   'w-preview-images.md: no mention of lean-rules.md',
+    +   'w-preview-paid-faults.md: no mention of lean-rules.md',
+    +   'w-preview-preflight-fixes.md: no mention of lean-rules.md',
+    +   'w-price-truth.md: no mention of lean-rules.md',
+    +   'w-read-evidence.md: no mention of lean-rules.md',
+    +   'w-ref-sector.md: no mention of lean-rules.md',
+    +   'w-references-repo.md: no mention of lean-rules.md',
+    +   'w-references-wired.md: no mention of lean-rules.md',
+    +   'w-review-converge.md: no mention of lean-rules.md',
+    +   'w-rules-unit.md: no mention of lean-rules.md',
+    +   'w-scene-passes-gpu.md: no mention of lean-rules.md',
+    +   'w-search-strands.md: no mention of lean-rules.md',
+    +   'w-senior-audit-build.md: no mention of lean-rules.md',
+    +   'w-senior-audit-visuals.md: no mention of lean-rules.md',
+    +   'w-senior-audit-words.md: no mention of lean-rules.md',
+    +   'w-senior-bar.md: no mention of lean-rules.md',
+    +   'w-seo-beat.md: no mention of lean-rules.md',
+    +   'w-shader-library.md: no mention of lean-rules.md',
+    +   'w-shot-recipes.md: no mention of lean-rules.md',
+    +   'w-site-copy-review.md: no mention of lean-rules.md',
+    +   'w-site-mubinflow.md: no mention of lean-rules.md',
+    +   'w-small-joins.md: no mention of lean-rules.md',
+    +   'w-social-beat.md: no mention of lean-rules.md',
+    +   'w-social-templates.md: no mention of lean-rules.md',
+    +   'w-sound-library.md: no mention of lean-rules.md',
+    +   'w-sound-packs.md: no mention of lean-rules.md',
+    +   'w-spend-rule.md: no mention of lean-rules.md',
+    +   'w-stripe-checkout.md: no mention of lean-rules.md',
+    +   'w-studio-tests.md: no mention of lean-rules.md',
+    +   'w-take-check.md: no mention of lean-rules.md',
+    +   'w-texture-pack.md: no mention of lean-rules.md',
+    +   'w-time-tools.md: no mention of lean-rules.md',
+    +   'w-tool-subsets.md: no mention of lean-rules.md',
+    +   'w-ui-floor.md: no mention of lean-rules.md',
+    +   'w-ui-motion.md: no mention of lean-rules.md',
+    +   'w-upload-kinds.md: no mention of lean-rules.md',
+    +   'w-usage-ledger.md: no mention of lean-rules.md',
+    +   'w-visual-audit.md: no mention of lean-rules.md',
+    +   'w-visual-evidence.md: no mention of lean-rules.md',
+    +   'w-visual-flow.md: no mention of lean-rules.md',
+    +   'w-voice-candidate.md: no mention of lean-rules.md',
+    +   'w-voice-retime.md: no mention of lean-rules.md',
+    +   'w-void-verdicts.md: no mention of lean-rules.md',
+    +   'w-website-flow.md: no mention of lean-rules.md',
+    +   'w-website-guide.md: no mention of lean-rules.md',
+    +   'w-wire-delivery-2.md: no mention of lean-rules.md',
+    +   'w-wire-delivery.md: no mention of lean-rules.md'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'w-3d-assets.md: no mention of lean-rules.md'
+    1: 'w-adjust-guide.md: no mention of lean-rules.md'
+    2: 'w-agent-mistakes.md: no mention of lean-rules.md'
+    3: 'w-agent-start-line.md: no mention of lean-rules.md'
+    4: 'w-app-design-6.md: no mention of lean-rules.md'
+    5: 'w-app-design-7.md: no mention of lean-rules.md'
+    6: 'w-app-design.md: no mention of lean-rules.md'
+    7: 'w-app-visual-2.md: no mention of lean-rules.md'
+    8: 'w-app-visual.md: no mention of lean-rules.md'
+    9: 'w-arabic-fix.md: no mention of lean-rules.md'
+    10: 'w-arabic-pending.md: no mention of lean-rules.md'
+    11: 'w-arabic.md: no mention of lean-rules.md'
+    12: 'w-artifact-ids-2.md: no mention of lean-rules.md'
+    13: 'w-assisted-connect.md: no mention of lean-rules.md'
+    14: 'w-billing-jobs.md: no mention of lean-rules.md'
+    15: 'w-blender-render-route.md: no mention of lean-rules.md'
+    16: 'w-blender-runpod.md: no mention of lean-rules.md'
+    17: 'w-brand-beat.md: no mention of lean-rules.md'
+    18: 'w-brand-source.md: no mention of lean-rules.md'
+    19: 'w-broker-screens.md: no mention of lean-rules.md'
+    20: 'w-capture-fixes.md: no mention of lean-rules.md'
+    21: 'w-card-redesign.md: no mention of lean-rules.md'
+    22: 'w-cd-gemini.md: no mention of lean-rules.md'
+    23: 'w-cd-judge.md: no mention of lean-rules.md'
+    24: 'w-cd-route-review.md: no mention of lean-rules.md'
+    25: 'w-cd-upgrade.md: no mention of lean-rules.md'
+    26: 'w-chart-partials.md: no mention of lean-rules.md'
+    27: 'w-chart-truth.md: no mention of lean-rules.md'
+    28: 'w-claude-only.md: no mention of lean-rules.md'
+    29: 'w-client-zero.md: no mention of lean-rules.md'
+    30: 'w-component-library.md: no mention of lean-rules.md'
+    31: 'w-concept-budget.md: no mention of lean-rules.md'
+    32: 'w-concept-preview.md: no mention of lean-rules.md'
+    33: 'w-council-display.md: no mention of lean-rules.md'
+    34: 'w-council-refill.md: no mention of lean-rules.md'
+    35: 'w-council.md: no mention of lean-rules.md'
+    36: 'w-counted-gate.md: no mention of lean-rules.md'
+    37: 'w-domain-connect.md: no mention of lean-rules.md'
+    38: 'w-editor.md: no mention of lean-rules.md'
+    39: 'w-effects-beat.md: no mention of lean-rules.md'
+    40: 'w-effects-fix.md: no mention of lean-rules.md'
+    41: 'w-effects-frameworks.md: no mention of lean-rules.md'
+    42: 'w-effects-imagery.md: no mention of lean-rules.md'
+    43: 'w-effects-lift.md: no mention of lean-rules.md'
+    44: 'w-family-fit.md: no mention of lean-rules.md'
+    45: 'w-floor-a.md: no mention of lean-rules.md'
+    46: 'w-floor-all.md: no mention of lean-rules.md'
+    47: 'w-floor-b.md: no mention of lean-rules.md'
+    48: 'w-floor-c.md: no mention of lean-rules.md'
+    49: 'w-floor-converge.md: no mention of lean-rules.md'
+    50: 'w-floor-d.md: no mention of lean-rules.md'
+    51: 'w-floor-gate.md: no mention of lean-rules.md'
+    52: 'w-floor-guide.md: no mention of lean-rules.md'
+    53: 'w-flow-make.md: no mention of lean-rules.md'
+    54: 'w-flow-map.md: no mention of lean-rules.md'
+    55: 'w-gap-plan.md: no mention of lean-rules.md'
+    56: 'w-gap-unit.md: no mention of lean-rules.md'
+    57: 'w-gap.md: no mention of lean-rules.md'
+    58: 'w-gemini-cache.md: no mention of lean-rules.md'
+    59: 'w-gemini-review.md: no mention of lean-rules.md'
+    60: 'w-gen-models.md: no mention of lean-rules.md'
+    61: 'w-google-relay.md: no mention of lean-rules.md'
+    62: 'w-grant-wire.md: no mention of lean-rules.md'
+    63: 'w-guide-pdf.md: no mention of lean-rules.md'
+    64: 'w-hero-redo.md: no mention of lean-rules.md'
+    65: 'w-host-deploy.md: no mention of lean-rules.md'
+    66: 'w-hx-d2.md: no mention of lean-rules.md'
+    67: 'w-hx-d3.md: no mention of lean-rules.md'
+    68: 'w-hx-recapture.md: no mention of lean-rules.md'
+    69: 'w-hx-study.md: no mention of lean-rules.md'
+    70: 'w-intake-chat.md: no mention of lean-rules.md'
+    71: 'w-intake-reopen.md: no mention of lean-rules.md'
+    72: 'w-intake-stages.md: no mention of lean-rules.md'
+    73: 'w-job-folders.md: no mention of lean-rules.md'
+    74: 'w-judge-allow.md: no mention of lean-rules.md'
+    75: 'w-judge-loop.md: no mention of lean-rules.md'
+    76: 'w-judge-scroll.md: no mention of lean-rules.md'
+    77: 'w-kit-visual.md: no mention of lean-rules.md'
+    78: 'w-know-the-business.md: no mention of lean-rules.md'
+    79: 'w-knowledge-access.md: no mention of lean-rules.md'
+    80: 'w-landing-concepts.md: no mention of lean-rules.md'
+    81: 'w-layer-store.md: no mention of lean-rules.md'
+    82: 'w-ledger-audit.md: no mention of lean-rules.md'
+    83: 'w-ledger-guard.md: no mention of lean-rules.md'
+    84: 'w-leftovers.md: no mention of lean-rules.md'
+    85: 'w-library-mcp.md: no mention of lean-rules.md'
+    86: 'w-live-mark.md: no mention of lean-rules.md'
+    87: 'w-loudness.md: no mention of lean-rules.md'
+    88: 'w-meter-interactions.md: no mention of lean-rules.md'
+    89: 'w-midnight.md: no mention of lean-rules.md'
+    90: 'w-motion-checks.md: no mention of lean-rules.md'
+    91: 'w-motion-email-visual.md: no mention of lean-rules.md'
+    92: 'w-motion-notes.md: no mention of lean-rules.md'
+    93: 'w-motion-phone-judge.md: no mention of lean-rules.md'
+    94: 'w-nb3-adapter.md: no mention of lean-rules.md'
+    95: 'w-no-gemini-arabic.md: no mention of lean-rules.md'
+    96: 'w-no-refunds.md: no mention of lean-rules.md'
+    97: 'w-no-reskin.md: no mention of lean-rules.md'
+    98: 'w-option-keep.md: no mention of lean-rules.md'
+    99: 'w-order-amend.md: no mention of lean-rules.md'
+    100: 'w-order-pay.md: no mention of lean-rules.md'
+    101: 'w-order-wiring.md: no mention of lean-rules.md'
+    102: 'w-pack-scope.md: no mention of lean-rules.md'
+    103: 'w-pay-hold-monthly.md: no mention of lean-rules.md'
+    104: 'w-period-model.md: no mention of lean-rules.md'
+    105: 'w-picture-tools.md: no mention of lean-rules.md'
+    106: 'w-plan-check.md: no mention of lean-rules.md'
+    107: 'w-plan-gap.md: no mention of lean-rules.md'
+    108: 'w-preview-desktop-style.md: no mention of lean-rules.md'
+    109: 'w-preview-images.md: no mention of lean-rules.md'
+    110: 'w-preview-paid-faults.md: no mention of lean-rules.md'
+    111: 'w-preview-preflight-fixes.md: no mention of lean-rules.md'
+    112: 'w-price-truth.md: no mention of lean-rules.md'
+    113: 'w-read-evidence.md: no mention of lean-rules.md'
+    114: 'w-ref-sector.md: no mention of lean-rules.md'
+    115: 'w-references-repo.md: no mention of lean-rules.md'
+    116: 'w-references-wired.md: no mention of lean-rules.md'
+    117: 'w-review-converge.md: no mention of lean-rules.md'
+    118: 'w-rules-unit.md: no mention of lean-rules.md'
+    119: 'w-scene-passes-gpu.md: no mention of lean-rules.md'
+    120: 'w-search-strands.md: no mention of lean-rules.md'
+    121: 'w-senior-audit-build.md: no mention of lean-rules.md'
+    122: 'w-senior-audit-visuals.md: no mention of lean-rules.md'
+    123: 'w-senior-audit-words.md: no mention of lean-rules.md'
+    124: 'w-senior-bar.md: no mention of lean-rules.md'
+    125: 'w-seo-beat.md: no mention of lean-rules.md'
+    126: 'w-shader-library.md: no mention of lean-rules.md'
+    127: 'w-shot-recipes.md: no mention of lean-rules.md'
+    128: 'w-site-copy-review.md: no mention of lean-rules.md'
+    129: 'w-site-mubinflow.md: no mention of lean-rules.md'
+    130: 'w-small-joins.md: no mention of lean-rules.md'
+    131: 'w-social-beat.md: no mention of lean-rules.md'
+    132: 'w-social-templates.md: no mention of lean-rules.md'
+    133: 'w-sound-library.md: no mention of lean-rules.md'
+    134: 'w-sound-packs.md: no mention of lean-rules.md'
+    135: 'w-spend-rule.md: no mention of lean-rules.md'
+    136: 'w-stripe-checkout.md: no mention of lean-rules.md'
+    137: 'w-studio-tests.md: no mention of lean-rules.md'
+    138: 'w-take-check.md: no mention of lean-rules.md'
+    139: 'w-texture-pack.md: no mention of lean-rules.md'
+    140: 'w-time-tools.md: no mention of lean-rules.md'
+    141: 'w-tool-subsets.md: no mention of lean-rules.md'
+    142: 'w-ui-floor.md: no mention of lean-rules.md'
+    143: 'w-ui-motion.md: no mention of lean-rules.md'
+    144: 'w-upload-kinds.md: no mention of lean-rules.md'
+    145: 'w-usage-ledger.md: no mention of lean-rules.md'
+    146: 'w-visual-audit.md: no mention of lean-rules.md'
+    147: 'w-visual-evidence.md: no mention of lean-rules.md'
+    148: 'w-visual-flow.md: no mention of lean-rules.md'
+    149: 'w-voice-candidate.md: no mention of lean-rules.md'
+    150: 'w-voice-retime.md: no mention of lean-rules.md'
+    151: 'w-void-verdicts.md: no mention of lean-rules.md'
+    152: 'w-website-flow.md: no mention of lean-rules.md'
+    153: 'w-website-guide.md: no mention of lean-rules.md'
+    154: 'w-wire-delivery-2.md: no mention of lean-rules.md'
+    155: 'w-wire-delivery.md: no mention of lean-rules.md'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/rules-4up.test.mjs:97:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3588.523954
+line length ok (max 80)
+
+NOTE: test 16 (4uq brief dates) fails identically on the base branch
+without these changes; cause: shallow checkout dates all briefs alike.
+All other tests pass: 15 pass, 1 pre-existing fail.

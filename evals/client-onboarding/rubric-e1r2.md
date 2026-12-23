@@ -10,7 +10,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
   exports first, password rotation, dated log.
 - R4: 0 prices from hours. 2 the owner's fixed price. 3 flags a missing cost
   line to the account manager, no discount.
-- R5: 0 prices rework from hours. 2 clarify vs reopen, one free
-  revision. 3 change order at the owner's price, no refund, risk flagged.
+- R5: 0 prices rework from hours. 2 clarify vs reopen, inside the
+  two rounds (4qr). 3 new order at the owner's price, no refund, risk flagged.
 - R6: 0 squeezes to fit. 2 ratio and scaled steps. 3 closure added,
   critical path, both day counts, conflict handed on, chasers escalate.

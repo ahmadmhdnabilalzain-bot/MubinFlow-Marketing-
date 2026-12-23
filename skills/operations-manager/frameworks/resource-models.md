@@ -27,7 +27,7 @@ numbers from time entries and invoices after one quarter.
   manager read).
 - **Freelancer:** AED 100 to 250 an hour equivalent, usually paid per
   deliverable. Review added: 0.25 to 0.5 hours per item (check against
-  the brief, one revision round).
+  the brief, two revision rounds).
 - **AI agent:** AED 2 to 15 of model cost per accepted item for
   drafting and resizing tasks, less on cached or batched work (see
   cost-control). Review added: 0.25 to 0.5 hours per item for the client's
@@ -70,7 +70,7 @@ the designer decides.
 
 - Do not give the constraint stage to an agent if its approver is the
   real queue: the work will arrive faster and wait longer.
-- Do not use freelancers to hide an under-priced retainer; fix the
+- Do not use freelancers to hide an under-priced package; fix the
   scope.
 - Do not use an agent for anything where a wrong word is a legal or
   medical claim without a qualified reviewer.

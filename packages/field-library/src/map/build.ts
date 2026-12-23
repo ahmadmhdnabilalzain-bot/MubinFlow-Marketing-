@@ -1,3 +1,4 @@
+import { marketingClientLine } from "@payroll/contract";
 import type { Form, Leaf, PlaybookId, Watch } from "../types";
 
 export const W: Record<string, Watch> = {
@@ -27,11 +28,12 @@ export const NOT_READ = "not found: the activity lists were not read; " +
 
 /** acts: words joined by "|". watch: a key of W, or "". */
 export function leaf(
-  group: string, id: string, en: string, ar: string, acts: string,
+  group: string, id: string, en: string, acts: string,
   mapCategory: string, playbook: PlaybookId, watch = "",
 ): Leaf {
   return {
-    id, group, en, ar, activities: acts.split("|"), mapCategory,
+    id, group, en, ar: marketingClientLine(`sectors.${id}`).ar,
+    activities: acts.split("|"), mapCategory,
     playbook, watched: watch ? (W[watch] ?? null) : null,
     activitySource: NOT_READ, forms: formsOf(group), siblings: [],
   };

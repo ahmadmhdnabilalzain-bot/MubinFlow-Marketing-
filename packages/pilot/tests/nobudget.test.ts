@@ -1,11 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { MarketingContentKind } from "@payroll/contract";
 import { buildPage } from "../src/page";
 import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
 import { readEntered } from "../src/ledger";
 import type { Decisions } from "../src/decisions";
-import { CLIENT, ROOT, operatorCosts, scripted, tempRun } from "./kit";
+import {
+  CLIENT, ROOT, operatorCosts, scripted, tempRun, pinnedClock }
+  from "./kit";
 
 const ONLY = ["client-brief", "research-dossier", "assessment-social",
   "assessment-copy", "assessment-design", "assessment-arabic",
@@ -15,7 +18,7 @@ const ONLY = ["client-brief", "research-dossier", "assessment-social",
   "content-calendar", "win-plan", "agency-recommendation"];
 const OWNER = { userId: "u-owner-9", name: "Noor Owner",
   role: "client-owner" as const };
-const at = () => new Date().toISOString();
+const at = () => "2026-12-07T08:00:00.000Z";
 /** The client's approval and release of what it approves with the tier. */
 const WAITING = ["agency-recommendation", "arabic-brand-sheet",
   "brand-guidelines", "marketing-strategy"];
@@ -50,11 +53,17 @@ function fileOf(extra: Partial<Decisions> = {}): Decisions {
     ...extra } as Decisions;
 }
 
+/** The owner's price of a piece, for this test only (4ml; the product
+ * sets none while prices wait, 4ro): AED 40 of every kind. */
+const PRICES = Object.fromEntries(MarketingContentKind.options.map(
+  (k) => [k, 4_000]));
+
 describe("a client with no budget yet", () => {
   it("goes to the recommendation and stops for the client's choice",
     async () => {
       const folder = tempRun();
-      const o = await openPilot({ folder, root: ROOT, session: scripted(),
+      const o = await openPilot({ folder, root: ROOT,
+        clock: pinnedClock(), session: scripted(),
         parallel: 12 });
       if (!o.ok) throw new Error(o.message);
       const s = await drive(o.pilot, fileOf());
@@ -114,7 +123,8 @@ describe("a client with no budget yet", () => {
 
   it("keeps nothing of the sample, and shows no budget", async () => {
     const folder = tempRun();
-    const o = await openPilot({ folder, root: ROOT, session: scripted() });
+    const o = await openPilot({ folder, root: ROOT,
+      clock: pinnedClock(), session: scripted() });
     if (!o.ok) throw new Error(o.message);
     await drive(o.pilot, fileOf());
     const st = o.pilot.ports.store;
@@ -124,7 +134,7 @@ describe("a client with no budget yet", () => {
     expect(sc.record.inScope).toEqual(["always"]);
     expect(sc.record.out.every((x: any) => x.reason
       === "No budget is entered yet."
-      || /does not offer|agency's own/.test(x.reason))).toBe(true);
+      || /does not offer|agency's own|did not buy/.test(x.reason))).toBe(true);
     const pr: any = await st.get(CLIENT, "profile", CLIENT);
     expect(JSON.stringify(pr.record)).not.toMatch(/sample/i);
     const conn = await st.list(CLIENT, "connection");
@@ -140,7 +150,8 @@ describe("a client with no budget yet", () => {
   it("refuses a file with no profile or no content choice", async () => {
     for (const drop of ["profile", "contentChoice"] as const) {
       const folder = tempRun();
-      const o = await openPilot({ folder, root: ROOT, session: scripted() });
+      const o = await openPilot({ folder, root: ROOT,
+        clock: pinnedClock(), session: scripted() });
       if (!o.ok) throw new Error(o.message);
       const d = fileOf();
       delete (d.choices as any)[drop];
@@ -154,7 +165,9 @@ describe("a client with no budget yet", () => {
   it("refuses a plan above what an account keeps",
     async () => {
       const folder = tempRun();
-      const o = await openPilot({ folder, root: ROOT, parallel: 12,
+      const o = await openPilot({ folder, root: ROOT,
+        clock: pinnedClock(), parallel: 12,
+        ownerPriceFils: PRICES,
         session: scripted([], { excess: 50 }) });
       if (!o.ok) throw new Error(o.message);
       const s = await drive(o.pilot, fileOf());
@@ -168,7 +181,8 @@ describe("a client with no budget yet", () => {
   it("writes the budget from the choice; the work after waits for the plan",
     async () => {
       const folder = tempRun();
-      const o = await openPilot({ folder, root: ROOT, parallel: 12,
+      const o = await openPilot({ folder, root: ROOT,
+        clock: pinnedClock(), parallel: 12,
         session: scripted() });
       if (!o.ok) throw new Error(o.message);
       const st = o.pilot.ports.store;
@@ -216,7 +230,8 @@ describe("a client with no budget yet", () => {
 
   it("says plainly when the client chooses to buy nothing", async () => {
     const folder = tempRun();
-    const o = await openPilot({ folder, root: ROOT, parallel: 12,
+    const o = await openPilot({ folder, root: ROOT,
+      clock: pinnedClock(), parallel: 12,
       session: scripted() });
     if (!o.ok) throw new Error(o.message);
     const d = fileOf();

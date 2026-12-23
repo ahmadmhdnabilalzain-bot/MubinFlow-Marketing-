@@ -1,15 +1,20 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { ChevronRight, PartyPopper } from "lucide-react";
+import { paymentsOn } from "../../../server/flags";
 import { DocView } from "../../../components/doc-view";
 import {
-  ApproveDoc, ApprovePiece, NoBox,
+  ApproveDoc, ApprovePiece, DeclineSend, NoBox,
 } from "../../../components/client/decide";
 import { Notice } from "../../../components/client/notice";
 import { Versions } from "../../../components/client/versions";
 import { PieceFrame } from "../../../components/client/piece-frame";
 import { Tiers } from "../../../components/client/tiers";
+import { moreWaiting, OwedCards }
+  from "../../../components/client/owed-cards";
 import { Refusal } from "../../../components/refusal";
+import { OrdersUnread } from
+  "../../../components/client/orders-unread";
 import { Badge } from "../../../components/ui/badge";
 import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
@@ -32,6 +37,9 @@ export default async function Waiting({ searchParams }: {
   const locale = isLocale(raw) ? raw : "en";
   const r = await asksOf(seat, seat.client);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
+  const more = await moreWaiting(seat);
+  const clear = !more.unread && !more.docs
+    && r.value.length + more.owed.length + more.steps.length === 0;
   const card = async (a: Ask) => {
     if (a.type === "piece") return <Card key={a.action}>
       <Badge tone="warn">{t("piece")}</Badge>
@@ -49,6 +57,20 @@ export default async function Waiting({ searchParams }: {
         }>{t("open")}<ChevronRight size={16} aria-hidden
           className="rtl:rotate-180" /></Link>
       </div></Card>;
+    if (a.type === "send") return <Card key={a.action}>
+      <Badge tone="warn">{a.channel === "email" ? t("sendEmail")
+        : t("sendWhatsapp")}</Badge>
+      <p className="mt-2 font-medium">{t("sendPeople", { n: a.people })}</p>
+      {a.subject ? <p className="mt-2 text-sm font-medium" dir="auto">
+        {a.subject}</p> : null}
+      <p className="mt-2 whitespace-pre-wrap text-sm" dir="auto">
+        {a.words}</p>
+      {a.failed ? <p className="mt-3 text-sm font-medium" dir="auto">
+        {t("sendFailed", { why: a.failed })}</p>
+        : <div className="mt-3"><ApprovePiece action={a.action}
+          hash={a.hash} to="/client/waiting" />
+          <DeclineSend action={a.action} to="/client/waiting" /></div>}
+    </Card>;
     if (a.type === "other") return <Card key={a.action}>
       <Badge>{t("action")}</Badge>
       <p className="mt-2 font-medium">{t("otherTitle")}</p>
@@ -70,7 +92,7 @@ export default async function Waiting({ searchParams }: {
       <details className="mt-4">
         <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">
           {t("read")}</summary>
-        <div className="doc-body"><DocView body={a.body} /></div>
+        <div className="doc-body"><DocView body={shownBody(a.body)} /></div>
       </details>
     </Card>;
   };
@@ -79,9 +101,21 @@ export default async function Waiting({ searchParams }: {
     </h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>
     <div className="mt-4"><Notice q={q} /></div>
-    {r.value.length === 0 ? <Empty Icon={PartyPopper} testId="nothing-waits"
+    {more.unread ? <OrdersUnread again="/client/waiting" /> : null}
+    <OwedCards more={more} client={seat.client} />
+    {clear ? <Empty Icon={PartyPopper} testId="nothing-waits"
       title={t("nothing")} lead={t("nothingLead")} /> : null}
     <div className="grid gap-4">{await Promise.all(r.value.map(card))}
     </div>
   </div>;
+}
+
+/** With payment off a recommendation shows no sums (LEDGER 4qq). */
+function shownBody(body: Record<string, unknown>) {
+  if (paymentsOn() || !Array.isArray(body.tiers)) return body;
+  const tiers = (body.tiers as Record<string, unknown>[]).map((t) => {
+    const { contentForPeriod: _c, boostingForPeriod: _b, ...rest } = t;
+    return rest;
+  });
+  return { ...body, tiers };
 }

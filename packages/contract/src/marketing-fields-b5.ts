@@ -1,6 +1,6 @@
 // Field kinds shared by the reach-stage artifacts (unit b5).
 import { z } from "zod";
-import { text } from "./primitives";
+import { boundedText } from "./marketing-bounds";
 
 /** Who answers a message: the handler words of the response matrix. */
 export const MarketingReplyHandler = z.enum([
@@ -17,7 +17,7 @@ export const MarketingEngagementHandler = z.enum([
 ]);
 
 /** A row whose first key is a log id; the id is the join key. */
-export const MarketingLogId = text(1, 60);
+export const MarketingLogId = boundedText(1, 60, "id");
 
 /** Whether a string holds Arabic script. */
 export const marketingHasArabic = (s: string) => /[؀-ۿ]/.test(s);

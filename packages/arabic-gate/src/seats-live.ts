@@ -13,6 +13,9 @@ import type { MarketingSeat } from "./approve";
 export type SeatCall = { seat: string; model: string };
 export type SeatOptions = { repo: string; role: string; step: string;
   jobsRoot: string; job: string;
+  /** The service and the order the call is paid under; without them the
+   * caller's own environment says. */
+  service?: string; order?: string;
   onCall?: (c: SeatCall) => void };
 
 /** The models of the two review seats, from org/runtime.json: the
@@ -54,8 +57,14 @@ export function marketingClaudeSeat(name: string, o: SeatOptions,
     fs.writeFileSync(t, task);
     await run(["tools/claude-seat.mjs", "--model", model, "--system",
       path.join(o.repo, "skills", o.role, "SKILL.md"), "--task", t, "--out",
-      out, "--job", o.job, "--step", `${o.step}-${++n}`, "--role", o.role],
-    { ...process.env, MF_JOBS_ROOT: o.jobsRoot }, o.repo);
+      out, "--job", o.job, "--step", `${o.step}-${++n}`, "--role", o.role,
+      ...(name === "writer" ? ["--answers", "lines"] : [])],
+    // the seat is its own process: it must know the job it works for, so
+    // the owner's judging hold reads that job's order (4oj, 4pq)
+    { ...process.env, MF_JOBS_ROOT: o.jobsRoot, MF_USAGE_JOB: o.job,
+      ...(o.service ? { MF_USAGE_SERVICE: o.service } : {}),
+      ...(o.order ? { MF_USAGE_ORDER: o.order } : {}) },
+    o.repo);
     o.onCall?.({ seat: name, model });
     return fs.readFileSync(out, "utf8");
   } };

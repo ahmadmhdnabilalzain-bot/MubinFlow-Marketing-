@@ -10,10 +10,13 @@ import {
 import { isPost, rl, send, type Ans } from "./api";
 import { commentOf, deleteComment, replyTo, waiting } from "./comments";
 import type { LiCtx } from "./ctx";
-import { once } from "./ledger";
+import { once, sendOnce } from "./ledger";
 import { liPublish } from "./publish";
 import { extrasOf } from "./plan";
 import { openSession } from "./session";
+
+/** The states a post holds once it is cleared to go out. */
+const APPROVED: readonly string[] = ["ready", "scheduled", "publishing"];
 
 type Writes = Pick<MarketingConnector, "publish" | "removePost" | "reply"
   | "moderate" | "listConversations">;
@@ -36,6 +39,9 @@ async function publish(ctx: LiCtx, client: string,
   const post = p.value;
   if (post.client !== client) return marketingRefuse("client-mismatch",
     "that post belongs to another client");
+  if (!APPROVED.includes(post.state)) return marketingRefuse(
+    "not-permitted", `a post in state "${post.state}" is not approved, `
+    + "so it is not published");
   if (post.platform !== "linkedin") return marketingRefuse(
     "operation-not-offered", `${post.platform} is not published to here`);
   if (post.words !== undefined && !marketingIsPlainText(post.words)) {
@@ -88,9 +94,9 @@ async function talk(ctx: LiCtx, client: string, i: {
   if (!o.ok) return o;
   const { session } = o;
   return once(ctx, client, i.idempotencyKey, reply ? "reply"
-    : "moderate", i, async () => reply ? replyTo(ctx, client, session,
-    c.comment, String(i.words)) : deleteComment(ctx, client, session,
-    c.comment));
+    : "moderate", i, async (st) => reply ? sendOnce(st, "reply",
+    () => replyTo(ctx, client, session, c.comment, String(i.words)))
+    : deleteComment(ctx, client, session, c.comment));
 }
 
 /** The writing operations offered. */

@@ -6,6 +6,8 @@
 // another process takes the work up when the leases lapse.
 import { randomUUID } from "node:crypto";
 import { joinedJobs } from "./joined";
+import { idFrom, logError } from "./error-log";
+import { idle } from "./idle";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
@@ -26,8 +28,17 @@ export type ServiceOptions = {
   host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
   settings?: Partial<ServiceSettings>; owner?: string;
   log?: (line: string) => void;
+  /** Runs the tick only while this host may (one host at a time); null
+   * when another holds it. */
+  single?: (run: () => Promise<TickReport>) => Promise<TickReport | null>;
   /** The payment gate for walks; the store's own facts if unset. */
   maySpend?: WalkGate;
+  /** The clock's own work for one client (follow-up reminders, live
+   * checks, queued messages): the scheduler, run by the system. */
+  timed?: (client: string, at: string) => Promise<unknown>;
+  /** The seats' answers to open support entries (LEDGER 4rm): once a
+   * tick, over every client; absent: none are answered here. */
+  support?: (at: string) => Promise<unknown>;
 };
 
 /** What one tick did. */
@@ -104,7 +115,9 @@ export function createService(o: ServiceOptions) {
     }
     report.ran += r.walk.ran.length;
     const why = r.walk.skipped ? "held by another process"
-      : r.walk.boundReached ? "more steps open: next turn" : "up to date";
+      : r.walk.boundReached ? "more steps open: next turn"
+        : r.walk.waiting.length > 0 ? "waiting for the client"
+          : "up to date";
     if (r.walk.skipped) report.waiting.push({ client: w.client, why });
     await keep.client(w.client, since, { state: r.walk.skipped ? "held"
       : "walked", why, open: r.walk.waiting.length });
@@ -127,8 +140,12 @@ export function createService(o: ServiceOptions) {
         Math.max(1, w.agent.length));
       slots.free -= p;
       const job: Promise<void> = walkOne(w, slots, p, report, now)
-        .catch((x) => { report.waiting.push({ client: w.client,
-          why: String((x as Error)?.message ?? x) }); })
+        .catch((x) => {
+          logError(x, { correlationId: idFrom(w.client, "walk", now.at),
+            client: w.client, ts: now.at });
+          report.waiting.push({ client: w.client,
+            why: String((x as Error)?.message ?? x) });
+        })
         .finally(() => { slots.free += p; slots.active.delete(job); });
       slots.active.add(job);
     }
@@ -145,6 +162,9 @@ export function createService(o: ServiceOptions) {
     }
     await host.collect?.(client, period);
     let r = await readWork(host.ports, client, period);
+    // an alert that cannot be filed never stops the client's turn
+    await host.unreadable?.(client, r.ok ? null : r.message)
+      .catch((x) => log(`${client}: ${String(x)}`));
     if (!r.ok) {
       await keep.client(client, now.at, { state: "unreadable",
         why: r.message });
@@ -169,9 +189,14 @@ export function createService(o: ServiceOptions) {
     const ran = await runJobs({ host, ports: jobs, records, settings,
       owner }, client, now.at);
     for (const j of ran) report.jobs.push({ ...j, client });
+    await o.timed?.(client, now.at).catch((x) => {
+      logError(x, { correlationId: idFrom(client, "timed", now.at),
+        client, job: "timed", ts: now.at });
+      log(`${client}: timed work: ${String((x as Error)?.message ?? x)}`);
+    });
     if (r.work.agent.length === 0) {
       await keep.client(client, now.at, { state: "idle", why: r.work.waiting
-        .length > 0 ? "waiting for a person" : "nothing is open",
+        .length > 0 ? "waiting for the client" : "nothing is open",
       open: 0 });
       return undefined;
     }
@@ -204,11 +229,14 @@ export function createService(o: ServiceOptions) {
         const w = await perClient(c, period, now, report, busy);
         if (w) work.push(w);
       } catch (x) {
+        logError(x, { correlationId: idFrom(c, "walk", now.at),
+          client: c, ts: now.at });
         log(`${c}: ${String((x as Error)?.message ?? x)}`);
       }
     }
     await pool(work, report, now);
     await dueActions(now.at);
+    await supportAnswers(now.at);
     keep.hb.waiting = report.waiting.map((x) => ({ ...x, since: now.at }));
     await keep.beat(new Date().toISOString(), { state: "idle" });
     return report;
@@ -224,16 +252,31 @@ export function createService(o: ServiceOptions) {
         : { lastError: r.message, state: "retrying" }) });
   }
 
+  async function supportAnswers(at: string) {
+    if (!o.support) return;
+    const r = await o.support(at).then((v) => ({ ok: true as const, v }),
+      (x) => ({ ok: false as const, message: String(
+        (x as Error)?.message ?? x).slice(0, 300) }));
+    await records.put("job-state", "-/support-answer", {
+      job: "support-answer", client: "-", slot: at, failures: 0,
+      lastRunAt: at, ...(r.ok ? { lastOk: at, state: "done" }
+        : { lastError: r.message, state: "retrying" }) });
+  }
+
   /** Ticks until told to stop; when a tick did nothing, waits. */
   async function run(signal: AbortSignal) {
     while (!signal.aborted) {
-      const r = await tick();
-      if (r.ran + r.silence.length + r.jobs.length > 0) continue;
-      await new Promise<void>((done) => {
-        const t = setTimeout(done, settings.idleSeconds * 1000);
-        signal.addEventListener("abort", () => { clearTimeout(t); done(); },
-          { once: true });
+      // a tick that fails is logged and the next one runs
+      const turn = o.single ? o.single(tick) : tick();
+      const r = await turn.catch((x) => {
+        const at = new Date().toISOString();
+        logError(x, { correlationId: idFrom("tick", at), owner, ts: at });
+        log(`tick: ${String((x as Error)?.message ?? x)}`);
+        return null;
       });
+      // waiting orders report a job every tick: only new work hurries
+      if (r && r.ran + r.silence.length > 0) continue;
+      await idle(settings.idleSeconds * 1000, signal);
     }
     await keep.beat(new Date().toISOString(), { state: "stopped",
       running: [] });

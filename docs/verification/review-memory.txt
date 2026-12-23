@@ -1,0 +1,36 @@
+Review: memory scope (client memory and result lessons), 2026-12-21
+
+Bugs found and fixed (each with a failing test first):
+1. result-lessons.ts marketingResultLessons: a month with no results, or
+   another service's step (ads/search), put every approved lesson of the
+   client up for retirement ("trait not in the latest results").
+   Fix: judge only this service's artifact and channels read this period.
+   Tests: packages/marketing/tests/marketing/services/
+   review-result-lessons.test.ts (3).
+2. tools/lib/client-history.mjs historyOf: long lessonsText pushed the
+   history past the 1,500-token cap (1730 seen). Fix: the lessons are cut
+   to fit after the listing. Test: tools/review-memory.test.mjs.
+3. tools/lib/client-record.mjs monthsBefore: 31 March less one month gave
+   3 March (setUTCMonth overflow); the window edge moved. Fix: clamp to
+   the month's last day. Test: tools/review-memory.test.mjs.
+4. worker-service records.ts safe(): lossy key encoding; client "a" order
+   "b_2Fc" read client "a_2Fb" order "c" (cross-client read). Fix: "_" is
+   escaped first so the mapping is one-to-one. Test: packages/
+   worker-service/tests/review-memory-records.test.ts.
+5. billing-more.test.ts (red on the base): result-lessons-trait.ts and
+   result-lessons.ts used Math.round(x*100) and toFixed, which the money
+   float scan rejects (they are rates). Fix: roundTo helper, Intl format.
+
+Checks after the fixes:
+- packages/marketing vitest: 250 files passed, 1 failed (see open item);
+  before: 1977 passed, 1 failed (billing-more). tsc --noEmit clean.
+- packages/worker-service vitest: 89 files passed, 753 tests passed, 2
+  skipped; tsc --noEmit clean. (Baseline run did not finish in time.)
+- tools tests for client/result/memory: 71 pass, 0 fail.
+- node tools/check-lines.mjs: ok.
+
+Open (not fixed, outside scope of a small fix):
+- packages/marketing capabilities.test.ts "starts every export with
+  marketing/MARKETING_" is red on the base: 21 exports (SCENE_*, RESULT_*,
+  resultRule, resultEvidence, parseResultEvidence, resultTrait*, medianOf,
+  resultSeasonOf, ...) lack the prefix. Renaming touches other importers.

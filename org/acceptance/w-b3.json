@@ -1,0 +1,25 @@
+{
+  "unit": "W-B3",
+  "branch": "claude/w-b-screens",
+  "sha": "3f59ee45",
+  "date": "2026-12-21",
+  "ledger": [
+    "4kg"
+  ],
+  "checks": [
+    {
+      "cmd": "(packages/worker-service) npx vitest run search-order ...",
+      "output": "org/acceptance/runs/reopen/w-b3-checks.txt"
+    }
+  ],
+  "live": "docs/verification/w-b3-run.txt",
+  "visual": true,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "live run not repeated: its public site is named only to the lead"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/w-b3-uibans.txt"
+}

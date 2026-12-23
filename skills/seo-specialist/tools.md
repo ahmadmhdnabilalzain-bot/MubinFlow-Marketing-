@@ -154,7 +154,7 @@ is their home, with the sources:
   cloud crawler (needs the owner), plus the bulk export.
 - Brief: field speed for many URLs. CrUX API with a key, not the PSI
   field fields.
-- Brief: rank tracking for a monthly report. A fixed-sample tracker
+- Brief: rank tracking for the order's report. A fixed-sample tracker
   beside Search Console; paid trackers need the owner.
 - Brief: link research. Search Console links as a sample first; a paid
   backlink index only for a defined job.
@@ -245,7 +245,7 @@ tool it cannot run.
 - Does not: type, log in, send a form, buy, or read a page behind a
   sign-in. A site that bars it in `robots.txt` is not read.
 - Arabic is never scored. It reports machine signs only; `arabic-check`
-  (OCR read-back, shaping) and the three-reader panel read those
+  (OCR read-back, shaping) and the Arabic gate (4me) read those
   pages.
 - Also reads: broken links, soft 404s, orphan pages, redirect chains
   and loops, and hreflang between English and Arabic pairs (return

@@ -1,0 +1,44 @@
+{
+  "master": "master.m3u8",
+  "poster": "poster.jpg",
+  "seconds": 20,
+  "fps": 30,
+  "segmentSeconds": 2,
+  "audio": true,
+  "codecs": "avc1.4d401f,mp4a.40.2",
+  "rungs": [
+    {
+      "name": "r360",
+      "width": 640,
+      "height": 360,
+      "audioKbps": 96,
+      "videoKbps": 484,
+      "playlist": "r360/index.m3u8",
+      "segments": 10,
+      "bandwidth": 618292,
+      "averageBandwidth": 581298
+    },
+    {
+      "name": "r540",
+      "width": 960,
+      "height": 540,
+      "audioKbps": 96,
+      "videoKbps": 1089,
+      "playlist": "r540/index.m3u8",
+      "segments": 10,
+      "bandwidth": 1259272,
+      "averageBandwidth": 1191773
+    },
+    {
+      "name": "r720",
+      "width": 1280,
+      "height": 720,
+      "audioKbps": 96,
+      "videoKbps": 1935,
+      "playlist": "r720/index.m3u8",
+      "segments": 10,
+      "bandwidth": 2064456,
+      "averageBandwidth": 2037433
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import {
   MarketingOwner,
   marketingKnown,
 } from "./marketing-fields";
+import { boundedText } from "./marketing-bounds";
 
 /** A metric cell: a measure, or a loose one for a count per week. */
 export const MarketingOpsCell = z.union([
@@ -16,7 +17,7 @@ const Day = z.union([z.number().int().min(1), IsoDate]);
 
 /** One item of the log extract: a working-day number or a date. */
 export const MarketingOpsLogRow = z.strictObject({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   type: text(1, 40),
   created: Day,
   started: Day,
@@ -89,12 +90,12 @@ export const MarketingOpsChangeRow = z.strictObject({
 });
 
 /** One thing that changed without a signed order: who owns it, and the
- * `change-order` that prices it or the reason there is none. */
+ * `request-routing` that prices it or the reason there is none. */
 export const MarketingOpsPromiseRow = z.strictObject({
   change: text(1, 300),
   owner: MarketingOwner,
   route: z.union([
-    z.strictObject({ changeOrder: text(1, 40) }),
+    z.strictObject({ requestRouting: text(1, 40) }),
     z.strictObject({ reason: text(1, 300) }),
   ]),
 });

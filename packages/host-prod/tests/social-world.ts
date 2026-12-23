@@ -1,0 +1,70 @@
+// A client with a sign-up order for the content package, its signed
+// brief and (when asked) its verified payment: shared by the tests of
+// the social order on the production host. Nothing here is live.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { expect } from "vitest";
+import { hostServices } from "../src";
+import { CLIENT, freshDb, host } from "./kit";
+
+const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "sp-")),
+  "prices.json");
+// the owner's own file: the two content packages (LEDGER 4vf)
+fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "texts",
+  "prices.json"), PRICES);
+
+/** A client with a sign-up order for the content package, its brief. */
+export async function world(opts: { brief?: boolean; pay?: boolean } = {}) {
+  process.env["MARKETING_PRICES_FILE"] = PRICES;
+  process.env["MARKETING_PAYMENTS"] = "1";
+  const h = await host(await freshDb());
+  const s = await hostServices(h).signup();
+  const store = h.ports.store, at = new Date().toISOString();
+  await store.create("operator-own", "client-number", { client:
+    "operator-own", n: 12, owner: CLIENT, at });
+  await store.create(CLIENT, "client-file", { client: CLIENT,
+    number: "C-0012", strict: false, createdAt: at });
+  await store.create(CLIENT, "signup-account", { client: CLIENT,
+    business: "Demo Bakery", email: "o@demo.example",
+    mobile: "+971500000000", createdAt: at });
+  const { giveRecommendation } = await import("../../signup/tests/kit");
+  await giveRecommendation({ host: { ports: { store } } } as never, CLIENT);
+  const c = await s.flow.choose(CLIENT, "standard",
+    { start: "2026-12-20", days: 45 }, "organic-social");
+  if (!c.ok) throw new Error(c.message);
+  // the form's package names the price (4vf): package 1 here
+  await s.book.saveOrder({ ...c.order, package: 1 });
+  if (opts.brief !== false) await signBrief(h, c.job!);
+  if (opts.pay) await pay(h, s, c.order.id);
+  return { h, s, order: c.order.id, job: c.job };
+}
+
+export async function signBrief(h: Awaited<ReturnType<typeof host>>,
+  job: string) {
+  const { loadFixture } = await import(
+    "../../contract/tests/marketing-fixture");
+  const f = loadFixture("client-brief");
+  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
+  await h.ports.store.create(CLIENT, "document", { client: CLIENT,
+    jobNumber: job, envelope: { ...base, client: CLIENT, version: 1,
+      status: "signed-off", signOff: { by: "account-manager",
+        date: "2026-12-20" }, clientApproval: { name: "Noor",
+        role: "client-owner", date: "2026-12-20", proof: "chat" } },
+    body: f["body"] } as never);
+}
+
+type Services = ReturnType<typeof hostServices>;
+export type Svc = Awaited<ReturnType<Services["signup"]>>;
+export async function pay(_h: unknown, s: Svc, order: string) {
+  const asked = await s.flow.pay(CLIENT, order,
+    { success: "/ok", cancel: "/no" });
+  expect(asked.ok).toBe(true);
+  const o = (await s.book.order(CLIENT, order))!;
+  const input = s.pending.get(o.session!)!;
+  const ev = s.callPending({ id: "evt-1", kind: "paid", session: o.session!,
+    client: CLIENT, period: input.period, amount: input.amount,
+    currency: "AED" });
+  expect((await s.callback(ev.body, ev.signature)).ok).toBe(true);
+}
+

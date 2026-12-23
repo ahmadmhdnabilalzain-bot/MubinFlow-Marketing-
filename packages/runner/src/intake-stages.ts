@@ -4,7 +4,8 @@
 // already answered, and the rules of the stages and their guardrails.
 // The set itself is org/intake/<service>.json; nothing is asked here.
 import {
-  MARKETING_HANDLE_PLATFORMS, MARKETING_INTAKE_FIELDS,
+  MARKETING_CHAT_ASKED, MARKETING_HANDLE_PLATFORMS,
+  MARKETING_INTAKE_FIELDS,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -65,7 +66,10 @@ export function stagedSetData(st: MarketingIntakeChatState) {
   return { service: set.name.en, stages: set.stages.map((s) => ({
     stage: s.id, title: s.title.en, questions: s.questions.map((q) => ({
       id: q.id, ...(q.field ? { field: q.field } : { records: q.records }),
-      required: q.required, ...(q.askLast ? { askLast: true } : {}),
+      required: q.required
+        || (MARKETING_CHAT_ASKED as readonly string[]).includes(q.field ?? ""),
+      ...(q.requiredFor ? { requiredFor: q.requiredFor } : {}),
+      ...(q.askLast ? { askLast: true } : {}),
       ...(q.alsoFills ? { alsoFills: q.alsoFills } : {}),
       ask: marketingIntakeText(q.en), askInArabic: marketingIntakeText(q.ar),
       ...(q.choices ? { choices: q.choices.map((c) => c.en) } : {}),
@@ -129,13 +133,28 @@ export function stagedChatRules(
     + "makes the pictures, marked as placeholders for the client. "
     + "The read-back comes last, in the one turn in which you set "
     + "`ready`: put the same lines in `deliverables`, show them in "
-    + "`say` line by line, and ask the client to type the confirming "
-    + "word, which only the client can do. Settle everything in `open` "
+    + "`say` line by line, and ask the client to press Approve or say "
+    + "yes, which only the client can do. Settle everything in `open` "
     + "first (the brand source of a website included) and ask for the "
-    + "confirming word at no other time. A changed list needs a new "
+    + "approval at no other time. A changed list needs a new "
     + "read-back. In a client's footer we show only the licence, tax "
     + "or permit numbers the client gives, and never claim "
     + "compliance.",
+    "Never ask what you already know. `toConfirmWithClient` lists "
+    + "answers taken from sign-up or the client's site: say them back "
+    + "in one short line (for example \"I have your number as ...: "
+    + "right?\") and record the field again, with the client's "
+    + "correction if it gave one. Ask a question marked `requiredFor` "
+    + "only when the client's sector is one it names. The client may "
+    + "have no reference sites: offering the three `directions` is a "
+    + "normal first answer, never a gap.",
+    "Never ask the same question a third time. A question the client "
+    + "has not answered after two asks is put once more as a plain "
+    + "choice with your recommended answer first; if it is still not "
+    + "answered, take that recommended answer, record it, say plainly "
+    + "that you took it, and move on: the client corrects it at the "
+    + "read-back. A choice between directions or routes is worded in "
+    + "everyday words, never as a number to reply with alone.",
     "Each turn call `reply` once: `say` is what the client reads. Keep "
     + "your draft brief up to date under your own headings, and set "
     + "`ready` only when `open` is empty apart from the client's "
@@ -145,6 +164,8 @@ export function stagedChatRules(
     "Keep each turn short: one stage, at most 5 sentences and 3 "
     + "questions, no running summary until the read-back before you set "
     + "`ready`. Keep the draft brief itself in `brief`, not in `say`. "
+    + "Never write a \"Still to settle\" section: the system lists what "
+    + "is unanswered. "
     + "When the client will check something, record it in the brief "
     + "with who checks it and by when.", ""].filter((x) => x !== "")
     .join("\n");

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -94,8 +95,8 @@ test('every playbook with a new method ends with a hand-in check', () => {
 
 test('stale lines are corrected', () => {
   has('SKILL.md', 'authorised user or the managing director', 'acting');
-  has('owner-terms.md', 'on the agency', 'term 2');
-  has('owner-terms.md', 'works to avoid', 'term 2');
+  has('owner-terms.md', 'two revision rounds', 'term 2');
+  has('owner-terms.md', 'refused plainly', 'term 3');
   has('playbooks/client-feedback-repair.md', '48 hours', 'preview window');
   has('playbooks/client-feedback-repair.md', 'silence is approval',
     '4ft');
@@ -115,7 +116,7 @@ test('stale phrases are gone from every pack file', () => {
     /client's own sign-off/i, /final yes/i, /a frame late is safe/i,
     /frame late reads as (in )?sync/i, /a frame late as in sync/i,
     /frame early (reads )?as (a )?(fault|error)/i];
-  for (const file of walk(PACK)) {
+  for (const file of nonEmpty(walk(PACK))) {
     const text = flat(fs.readFileSync(file, 'utf8'));
     for (const re of stale) {
       assert.ok(!re.test(text),

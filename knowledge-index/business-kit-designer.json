@@ -2,24 +2,33 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"877c18953c",
+   "hash":"877dbdff68",
    "tags":[
    "playbook","frameworks","read","library","arabic","files","print",
    "cards"
   ],"sections":[
-   [16,1,"Business Kit Designer"],
-   [18,2,"Role in brief"],
-   [31,2,"The studied library"],
-   [41,2,"The method"],
-   [55,2,"Operating principles"],
-   [101,2,"Definition of done"],
-   [113,2,"Acting alone"],
-   [133,2,"Escalate"],
-   [146,2,"Router"]
+   [17,1,"Business Kit Designer"],
+   [19,2,"Role in brief"],
+   [32,2,"The studied library"],
+   [42,2,"The method"],
+   [56,2,"Operating principles"],
+   [102,2,"Definition of done"],
+   [114,2,"Acting alone"],
+   [134,2,"Escalate"],
+   [147,2,"Router"]
+  ]},
+  {"file":
+   "owner-terms.md",
+   "hash":"a9d3d98064",
+   "tags":[
+   "round","client","hours","never","terms","owner","leave","payment"
+  ],"sections":[
+   [1,1,"Owner terms for a client push"],
+   [12,2,"The terms"]
   ]},
   {"file":
    "sources.md",
-   "hash":"2bbccf38d6",
+   "hash":"aadbfa346d",
    "tags":[
    "support","https","title","published","publisher","retrieved","tier",
    "print"
@@ -131,57 +140,56 @@
    [1108,2,"S10657"],
    [1118,2,"S13210"],
    [1129,2,"S15813"],
-   [1139,2,"S15814"],
-   [1149,2,"S15815"],
-   [1159,2,"S15816"],
-   [1168,2,"S17200"],
-   [1178,2,"S17201"],
-   [1188,2,"S17202"],
-   [1198,2,"S17203"],
-   [1208,2,"S17204"],
-   [1218,2,"S17205"],
-   [1228,2,"S17206"],
-   [1237,2,"S17207"],
-   [1247,2,"S34400"],
-   [1257,2,"S34401"],
-   [1268,2,"S34402"],
-   [1279,2,"S34403"],
-   [1290,2,"S34404"],
-   [1302,2,"S34405"],
-   [1313,2,"S34406"],
-   [1324,2,"S34407"],
-   [1334,2,"S34408"],
-   [1345,2,"S34409"],
-   [1356,2,"S34410"],
-   [1366,2,"S34411"],
-   [1377,2,"S34412"],
-   [1387,2,"S34413"],
-   [1397,2,"S34414"],
-   [1409,2,"S38300"],
-   [1422,2,"S38301"],
-   [1434,2,"S38302"],
-   [1446,2,"S38303"],
-   [1457,2,"S38304"],
-   [1468,2,"S38305"],
-   [1480,2,"S38306"],
-   [1490,2,"S40000"],
-   [1503,2,"S40001"],
-   [1520,2,"S40002"],
-   [1535,2,"S40003"],
-   [1553,2,"S40600"],
-   [1565,2,"S40601"],
-   [1579,2,"S40602"],
-   [1596,2,"S40603"],
-   [1624,2,"S40604"],
-   [1639,2,"S40605"],
-   [1658,2,"S40606"],
-   [1679,2,"S40607"],
-   [1695,2,"S40608"],
-   [1706,2,"S40609"]
+   [1139,2,"S15815"],
+   [1149,2,"S15816"],
+   [1158,2,"S17200"],
+   [1168,2,"S17201"],
+   [1178,2,"S17202"],
+   [1188,2,"S17203"],
+   [1198,2,"S17204"],
+   [1208,2,"S17205"],
+   [1218,2,"S17206"],
+   [1227,2,"S17207"],
+   [1237,2,"S34400"],
+   [1247,2,"S34401"],
+   [1258,2,"S34402"],
+   [1269,2,"S34403"],
+   [1280,2,"S34404"],
+   [1292,2,"S34405"],
+   [1303,2,"S34406"],
+   [1314,2,"S34407"],
+   [1324,2,"S34408"],
+   [1335,2,"S34409"],
+   [1346,2,"S34410"],
+   [1356,2,"S34411"],
+   [1367,2,"S34412"],
+   [1377,2,"S34413"],
+   [1387,2,"S34414"],
+   [1399,2,"S38300"],
+   [1412,2,"S38301"],
+   [1424,2,"S38302"],
+   [1436,2,"S38303"],
+   [1447,2,"S38304"],
+   [1458,2,"S38305"],
+   [1470,2,"S38306"],
+   [1480,2,"S40000"],
+   [1493,2,"S40001"],
+   [1510,2,"S40002"],
+   [1525,2,"S40003"],
+   [1543,2,"S40600"],
+   [1555,2,"S40601"],
+   [1569,2,"S40602"],
+   [1586,2,"S40603"],
+   [1614,2,"S40604"],
+   [1629,2,"S40605"],
+   [1648,2,"S40606"],
+   [1669,2,"S40607"],
+   [1685,2,"S40608"],
+   [1696,2,"S40609"]
   ]},
   {"file":
    "tools.md",
-   "hash":"62b0a8b868",
+   "hash":"1636489eee",
    "tags":[
    "arabic","fonts","limits","profile","marks","client","open","word"
   ],"sections":[
@@ -196,35 +204,35 @@
    [107,2,"Image and font sources"],
    [115,2,"Client apps"],
    [122,2,"What the role does not use"],
-   [128,2,"IDML templates (packages/business-kit/src/idml)"],
-   [142,2,"Choosing"],
-   [151,2,"Traps"]
+   [127,2,"IDML templates (packages/business-kit/src/idml)"],
+   [141,2,"Choosing"],
+   [150,2,"Traps"]
   ]},
   {"file":
    "uae.md",
-   "hash":"24d06f525d",
+   "hash":"fcb8fa15bc",
    "tags":[
-   "client","authority","check","lines","arabic","compliance","documents",
-   "first"
+   "client","arabic","authority","lines","checked","compliance",
+   "documents","first"
   ],"sections":[
    [1,1,"The UAE angle for the profile and kit"],
    [10,2,"Mainland or free zone decides the licence lines"],
    [23,2,"Arabic comes first for some readers"],
-   [35,2,"Documents and signage"],
-   [49,2,"People and data"],
-   [56,2,"Buying and printing habits [judgment]"],
-   [67,2,"Sector rules"],
-   [73,2,"No person reads anything (4cx, 4er)"],
-   [93,2,"Choosing"],
-   [102,2,"Traps"]
+   [34,2,"Documents and signage"],
+   [48,2,"People and data"],
+   [55,2,"Buying and printing habits [judgment]"],
+   [66,2,"Sector rules"],
+   [72,2,"No person reads anything (4er, 4me)"],
+   [92,2,"Choosing"],
+   [101,2,"Traps"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"a207877339",
+   "hash":"12d6779539",
    "tags":[
-   "file","every","both","checked","item","line","note","sheet"
+   "file","every","both","arabic","checked","item","line","note"
   ],"sections":[
    [1,1,"Checklist: before a kit job goes to the Creative Direct…"],
    [6,2,"Direction"],
@@ -249,16 +257,16 @@
  {"dir":"examples","files":[
   {"file":
    "hadaf-book-plan.md",
-   "hash":"73b68faf0e",
+   "hash":"f30285b914",
    "tags":[
    "pages","proof","method","foil","november","ribbon","slipcase","base"
   ],"sections":[
    [1,1,"Example: printed book plan, Hadaf Foundation"],
-   [8,2,"Printer's sheet (invented)"],
-   [15,2,"Pages and spine"],
-   [26,2,"Dates"],
-   [37,2,"Spend"],
-   [52,2,"Proof and foil"]
+   [9,2,"Printer's sheet (invented)"],
+   [16,2,"Pages and spine"],
+   [27,2,"Dates"],
+   [38,2,"Spend"],
+   [51,2,"Proof and foil"]
   ]},
   {"file":
    "instruction-in-a-brief.md",
@@ -273,7 +281,7 @@
   ]},
   {"file":
    "lamsa-printed-error.md",
-   "hash":"b6bc521769",
+   "hash":"6011013fad",
    "tags":[
    "page","sheet","matches","method","printed","number","opens","client"
   ],"sections":[
@@ -297,10 +305,10 @@
   ]},
   {"file":
    "sahaab-profile-and-sheet.md",
-   "hash":"b21aa307bb",
+   "hash":"bdddd8af2f",
    "tags":[
-   "confirms","doctors","pages","arabic","client","licence","sheet",
-   "clinic"
+   "confirms","arabic","doctors","pages","client","licence","clinic",
+   "patients"
   ],"sections":[
    [1,1,"Example: health profile and data sheet, Sahaab Skin Cli…"],
    [7,2,"The job note"],
@@ -327,7 +335,7 @@
   ]},
   {"file":
    "tharwa-card-and-letterhead.md",
-   "hash":"58ae5cdaf5",
+   "hash":"928ec0e002",
    "tags":[
    "lines","arabic","licence","card","confirmed","contact","letterhead",
    "printing"
@@ -345,19 +353,19 @@
   ]},
   {"file":
    "wahat-fleet-and-facade-sizing.md",
-   "hash":"cd2e1e0008",
+   "hash":"defe94828c",
    "tags":[
    "side","days","facade","rear","method","read","august","plus"
   ],"sections":[
    [1,1,"Example: sizing a fleet and a facade, Wahat Ice Cream"],
-   [10,2,"Money"],
+   [11,2,"Money"],
    [22,2,"Distance, speed and letters"],
    [36,2,"Language placement"],
    [43,2,"Schedule"]
   ]},
   {"file":
    "warda-small-budget-triage.md",
-   "hash":"7060ac9788",
+   "hash":"2f8601a74b",
    "tags":[
    "method","printer","days","sprig","stickers","bags","cards","free"
   ],"sections":[
@@ -389,7 +397,7 @@
   ]},
   {"file":
    "bilingual-options.md",
-   "hash":"84e7b1b7c1",
+   "hash":"78dacd310a",
    "tags":[
    "pages","arabic","edition","option","english","object","profile",
    "blocks"
@@ -399,15 +407,15 @@
    [12,2,"The four options [judgment]"],
    [28,2,"How to choose"],
    [39,2,"Rules for every option"],
-   [56,2,"Worked mini-example"],
-   [65,2,"When the standard move is wrong"],
-   [71,2,"Choosing"]
+   [55,2,"Worked mini-example"],
+   [64,2,"When the standard move is wrong"],
+   [70,2,"Choosing"]
   ]},
   {"file":
    "brochure-library-built-environment.md",
-   "hash":"5ad9737084",
+   "hash":"fc6b4f753c",
    "tags":[
-   "cover","pages","colour","finish","arabic","client","grid","type"
+   "cover","pages","colour","arabic","finish","client","grid","type"
   ],"sections":[
    [1,1,"Framework: brochure library, built environment"],
    [5,2,"When to use it"],
@@ -428,9 +436,9 @@
   ]},
   {"file":
    "brochure-library-commerce.md",
-   "hash":"48d51a3869",
+   "hash":"6d2a482a16",
    "tags":[
-   "colour","cover","pages","product","client","arabic","grid","line"
+   "colour","cover","pages","product","arabic","client","grid","line"
   ],"sections":[
    [1,1,"Framework: brochure library, commerce"],
    [5,2,"When to use it"],
@@ -451,7 +459,7 @@
   ]},
   {"file":
    "brochure-library-people.md",
-   "hash":"b5a5c00b94",
+   "hash":"58b2aad61d",
    "tags":[
    "page","colour","cover","arabic","grid","says","type","finish"
   ],"sections":[
@@ -480,7 +488,7 @@
   ]},
   {"file":
    "brochure-library-services.md",
-   "hash":"9e226f3704",
+   "hash":"2916f1c9e6",
    "tags":[
    "colour","cover","pages","print","arabic","type","finish","grid"
   ],"sections":[
@@ -509,7 +517,7 @@
   ]},
   {"file":
    "brochure-library.md",
-   "hash":"ddb4ce593e",
+   "hash":"9e8cf5daa1",
    "tags":[
    "page","patterns","arabic","fold","print","line","category","profile"
   ],"sections":[
@@ -527,9 +535,9 @@
   ]},
   {"file":
    "card-library-commerce.md",
-   "hash":"fb043efa21",
+   "hash":"3d1c5ae3ee",
    "tags":[
-   "arabic","colour","stock","finish","lines","type","layout","print"
+   "arabic","colour","stock","finish","type","layout","lines","print"
   ],"sections":[
    [1,1,"Framework: card library, shops, food and personal care"],
    [5,2,"When to use it"],
@@ -540,122 +548,108 @@
    [46,3,"R4 Soft-touch with one detail"],
    [55,3,"R5 Mini card with a single focus"],
    [64,2,"Food and cafe"],
-   [66,3,"F1 Stamp grid with a prize line"],
-   [75,3,"F2 Order QR with a scan prompt"],
-   [84,3,"F3 Kraft and a green accent"],
-   [93,3,"F4 Recipe or menu-taster back"],
-   [102,3,"F5 Edible card for a launch"],
-   [111,2,"Beauty and wellness"],
-   [113,3,"B1 Spot gloss on a botanical line"],
-   [122,3,"B2 Appointment card"],
-   [131,3,"B3 Swatch back"],
-   [140,3,"B4 Deep colour with metal"],
-   [149,3,"B5 Natural paper for holistic care"],
-   [158,2,"Fitness and coaching"],
-   [160,3,"G1 Strong mark, bold colour"],
-   [169,3,"G2 Equipment silhouette"],
-   [178,3,"G3 Soft palette for restorative work"],
-   [187,3,"G4 Class schedule back"],
-   [196,3,"G5 Clear tagline front"],
-   [205,2,"Choosing"],
-   [213,2,"Traps"]
+   [66,3,"F2 Order QR with a scan prompt"],
+   [75,3,"F3 Kraft and a green accent"],
+   [84,3,"F4 Recipe or menu-taster back"],
+   [94,3,"F5 Edible card for a launch"],
+   [103,2,"Beauty and wellness"],
+   [105,3,"B1 Spot gloss on a botanical line"],
+   [114,3,"B2 Appointment card"],
+   [123,3,"B3 Swatch back"],
+   [132,3,"B4 Deep colour with metal"],
+   [141,3,"B5 Natural paper for holistic care"],
+   [150,2,"Fitness and coaching"],
+   [152,3,"G1 Strong mark, bold colour"],
+   [161,3,"G2 Equipment silhouette"],
+   [170,3,"G3 Soft palette for restorative work"],
+   [179,2,"Choosing"],
+   [187,2,"Traps"]
   ]},
   {"file":
    "card-library-studios-and-services.md",
-   "hash":"7574a43243",
+   "hash":"a3a42b19f0",
    "tags":[
-   "arabic","stock","colour","card","print","finish","type","layout"
+   "stock","arabic","colour","card","print","finish","type","layout"
   ],"sections":[
    [1,1,"Framework: card library, studios, advisory, field servi…"],
    [5,2,"When to use it"],
-   [17,2,"Creative studios"],
-   [19,3,"D1 Portfolio back"],
-   [28,3,"D2 Colour drench"],
-   [37,3,"D3 Heavy cotton"],
-   [46,3,"D4 Mascot card"],
-   [55,3,"D5 Dark ground with metal"],
-   [64,2,"Advisory"],
-   [66,3,"A1 Slate, gold line, soft-touch"],
-   [75,3,"A2 Adviser headshot"],
-   [84,3,"A3 Two-tone with a bold back"],
-   [93,3,"A4 Neighbourhood list back"],
-   [102,3,"A5 Digital companion"],
-   [111,2,"Home and field services"],
-   [113,3,"M1 Emergency line first"],
-   [122,3,"M2 Magnet card"],
-   [131,3,"M3 Service list back"],
-   [140,3,"M4 Kraft and trade colour"],
-   [149,3,"M5 Appointment slip"],
-   [158,2,"Technology and start-ups"],
-   [160,3,"K1 Transparent edge"],
-   [169,3,"K2 NFC plus print"],
-   [178,3,"K3 Mono and one colour"],
-   [187,3,"K4 Founder card, short"],
-   [196,3,"K5 Gradient and QR"],
-   [205,2,"Eco and sustainable brands"],
-   [207,3,"E1 Recycled stock, one ink"],
-   [216,3,"E2 Seed or plant card"],
-   [225,3,"E3 Kraft with deep colour"],
-   [234,3,"E4 Plain card, strong QR"],
-   [243,3,"E5 Blind emboss on natural paper"],
-   [252,2,"Choosing"],
-   [261,2,"Traps"]
+   [18,2,"Creative studios"],
+   [20,3,"D1 Portfolio back"],
+   [29,3,"D3 Heavy cotton"],
+   [38,3,"D4 Mascot card"],
+   [47,3,"D5 Dark ground with metal"],
+   [56,2,"Advisory"],
+   [58,3,"A1 Slate, gold line, soft-touch"],
+   [67,3,"A3 Two-tone with a bold back"],
+   [76,3,"A5 Digital companion"],
+   [85,2,"Home and field services"],
+   [87,3,"M1 Emergency line first"],
+   [96,3,"M2 Magnet card"],
+   [105,3,"M4 Kraft and trade colour"],
+   [114,3,"M5 Appointment slip"],
+   [123,2,"Technology and start-ups"],
+   [125,3,"K1 Transparent edge"],
+   [134,3,"K2 NFC plus print"],
+   [143,3,"K3 Mono and one colour"],
+   [152,3,"K4 Founder card, short"],
+   [161,2,"Eco and sustainable brands"],
+   [163,3,"E1 Recycled stock, one ink"],
+   [172,3,"E2 Seed or plant card"],
+   [181,3,"E3 Kraft with deep colour"],
+   [190,3,"E5 Blind emboss on natural paper"],
+   [199,2,"Choosing"],
+   [208,2,"Traps"]
   ]},
   {"file":
    "card-library-uae-sectors.md",
-   "hash":"f3f530d9dc",
+   "hash":"8b26a1fdce",
    "tags":[
-   "arabic","colour","stock","lines","finish","types","card","layout"
+   "arabic","stock","colour","finish","card","types","lines","layout"
   ],"sections":[
    [1,1,"Framework: card library, UAE sectors"],
    [5,2,"When to use it"],
    [19,2,"Contracting"],
    [21,3,"C1 Two-tone trade card"],
-   [33,3,"C2 Kraft and one ink"],
-   [42,3,"C3 Scope line under the name"],
-   [53,3,"C4 Service list on the back"],
-   [64,3,"C5 Square site card"],
-   [73,2,"Health"],
-   [75,3,"H1 Calm white with one tint"],
-   [85,3,"H2 Appointment reminder back"],
-   [94,3,"H3 Booking QR with a clear prompt"],
-   [103,3,"H4 Thick matt, name and credentials"],
-   [113,3,"H5 Soft-touch with a spot gloss mark"],
-   [122,2,"Hospitality"],
-   [124,3,"O1 Menu-side QR card"],
-   [133,3,"O2 Loyalty stamp grid"],
-   [142,3,"O3 Raised foil on dark stock"],
-   [151,3,"O4 Concierge card with a handwritten line"],
-   [160,3,"O5 Kraft menu card for a sustainable kitchen"],
-   [169,2,"Professional services"],
-   [171,3,"P1 Serif name, sans contacts"],
-   [180,3,"P2 Headshot beside contacts"],
-   [189,3,"P3 Transparent accent card"],
-   [198,3,"P4 Two-sided bilingual pair"],
-   [208,3,"P5 Edge colour on a plain card"],
-   [217,2,"Trade"],
-   [219,3,"T1 Range line and price-list route"],
-   [228,3,"T2 Catalogue QR on the back"],
-   [237,3,"T3 Product silhouette mark"],
-   [246,3,"T4 Country-served strip"],
-   [255,3,"T5 Mini card for a sample set"],
-   [264,2,"Choosing"],
-   [273,2,"Traps"]
+   [34,3,"C2 Kraft and one ink"],
+   [43,3,"C5 Square site card"],
+   [52,2,"Health"],
+   [54,3,"H1 Calm white with one tint"],
+   [64,3,"H2 Appointment reminder back"],
+   [73,3,"H3 Booking QR with a clear prompt"],
+   [82,3,"H4 Thick matt, name and credentials"],
+   [93,3,"H5 Soft-touch with a spot gloss mark"],
+   [102,2,"Hospitality"],
+   [104,3,"O1 Menu-side QR card"],
+   [113,3,"O3 Raised foil on dark stock"],
+   [122,3,"O4 Concierge card with a handwritten line"],
+   [131,3,"O5 Kraft menu card for a sustainable kitchen"],
+   [140,2,"Professional services"],
+   [142,3,"P1 Serif name, sans contacts"],
+   [151,3,"P3 Transparent accent card"],
+   [160,3,"P4 Two-sided bilingual pair"],
+   [170,3,"P5 Edge colour on a plain card"],
+   [179,2,"Trade"],
+   [181,3,"T1 Range line and price-list route"],
+   [190,3,"T2 Catalogue QR on the back"],
+   [199,3,"T3 Product silhouette mark"],
+   [208,3,"T5 Mini card for a sample set"],
+   [217,2,"Choosing"],
+   [226,2,"Traps"]
   ]},
   {"file":
    "card-library.md",
-   "hash":"58793edae5",
+   "hash":"64a08cd65c",
    "tags":[
-   "arabic","patterns","card","line","category","finish","print","stock"
+   "arabic","card","patterns","line","category","finish","print","sheet"
   ],"sections":[
    [1,1,"Framework: card production notes by category, index"],
    [5,2,"When to use it"],
    [17,2,"The groups"],
    [32,2,"How to use a pattern"],
    [41,2,"Rules that hold for every pattern"],
-   [58,2,"What the sources could and could not give"],
-   [67,2,"Choosing"],
-   [77,2,"Traps"]
+   [61,2,"What the sources could and could not give"],
+   [70,2,"Choosing"],
+   [80,2,"Traps"]
   ]},
   {"file":
    "data-charts.md",
@@ -672,9 +666,9 @@
   ]},
   {"file":
    "formats-and-libraries.md",
-   "hash":"4d70d8a3be",
+   "hash":"5124a06ccb",
    "tags":[
-   "client","docx","file","decision","indesign","formats","misfit","pptx"
+   "client","docx","file","indesign","formats","misfit","pptx","wording"
   ],"sections":[
    [1,1,"Framework: file formats and what code may use"],
    [5,2,"When to use it"],
@@ -687,7 +681,7 @@
   ]},
   {"file":
    "halal-and-municipality-claims.md",
-   "hash":"4b8899f348",
+   "hash":"603e6d3b99",
    "tags":[
    "certificate","halal","licence","mark","name","client","states",
    "documents"
@@ -702,39 +696,40 @@
   ]},
   {"file":
    "kit-spec-table.md",
-   "hash":"9b0d4b3a92",
+   "hash":"fe9756d3fe",
    "tags":[
-   "minimum","card","item","printer","sheet","printer's","proof","arabic"
+   "card","item","sheet","minimums","printer","printer's","proof",
+   "arabic"
   ],"sections":[
    [1,1,"Framework: kit spec by item"],
    [5,2,"When to use it"],
    [12,2,"Print items"],
-   [34,2,"Arabic type minimums [judgment]"],
+   [33,2,"Arabic type minimums [judgment]"],
    [43,2,"Common rules"],
-   [57,2,"Digital items"],
-   [67,2,"Proofs every item passes [judgment]"],
-   [77,2,"Worked mini-example"],
-   [83,2,"When the standard move is wrong"],
-   [88,2,"Choosing"]
+   [59,2,"Digital items"],
+   [70,2,"Proofs every item passes [judgment]"],
+   [80,2,"Worked mini-example"],
+   [86,2,"When the standard move is wrong"],
+   [91,2,"Choosing"]
   ]},
   {"file":
    "print-arithmetic.md",
-   "hash":"9b6bb0c003",
+   "hash":"92db349853",
    "tags":[
-   "page","sheet","version","leaf","modules","margins","capacity","creep"
+   "page","sheet","modules","version","leaf","margins","bytes","capacity"
   ],"sections":[
    [1,1,"Framework: print arithmetic"],
    [5,2,"When to use"],
    [16,2,"Catalogue grid capacity with overhead rows"],
    [47,2,"QR version from payload and modules"],
-   [83,2,"Creep, with two leaves on every sheet"],
-   [121,2,"Ramadan and Eid capacity in a schedule"],
-   [133,2,"Traps"],
-   [142,2,"Choosing"]
+   [88,2,"Creep, with two leaves on every sheet"],
+   [126,2,"Ramadan and Eid capacity in a schedule"],
+   [138,2,"Traps"],
+   [147,2,"Choosing"]
   ]},
   {"file":
    "printed-arabic-bars-check.md",
-   "hash":"4b6d85dafa",
+   "hash":"e1fddf796b",
    "tags":[
    "line","name","reading","arabic","checking","short","measure",
    "stretch"
@@ -744,8 +739,8 @@
    [13,2,"The report, line by line"],
    [38,2,"Names are never stretched"],
    [46,2,"Checking printed or proofed Arabic"],
-   [62,2,"Worked mini-example"],
-   [72,2,"Choosing"]
+   [63,2,"Worked mini-example"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "profile-core-order.md",
@@ -902,10 +897,10 @@
   ]},
   {"file":
    "what-we-never-state.md",
-   "hash":"0d71341a52",
+   "hash":"657ca0f917",
    "tags":[
-   "client","licence","authority","claim","client's","note","number",
-   "approved"
+   "client","licence","arabic","authority","claim","client's","note",
+   "number"
   ],"sections":[
    [1,1,"Framework: what we never state"],
    [5,2,"When to use it"],
@@ -983,7 +978,7 @@
   ]},
   {"file":
    "make-certificates-and-vouchers.md",
-   "hash":"718d11aaf0",
+   "hash":"37f152b9ad",
    "tags":[
    "name","code","client","vouchers","done","list","terms","number"
   ],"sections":[
@@ -1100,7 +1095,7 @@
   ]},
   {"file":
    "najma-print-spec.md",
-   "hash":"8439efb017",
+   "hash":"6f0ec0c844",
    "tags":[
    "foil","sheet","stock","boards","fold","grain","leaflets","short"
   ],"sections":[
@@ -1265,9 +1260,9 @@
   ]},
   {"file":
    "image-rules.md",
-   "hash":"23733a4456",
+   "hash":"388af0909c",
    "tags":[
-   "image","picture","gave","client","compliance","cropping","keep",
+   "picture","gave","image","client","compliance","cropping","keep",
    "light"
   ],"sections":[
    [1,1,"Framework: photography and image rules for documents"],
@@ -1715,10 +1710,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "build-the-data-sheet.md",
-   "hash":"e70d048527",
+   "hash":"64fdc481b5",
    "tags":[
-   "client","name","sheet","documents","licence","every","value",
-   "client's"
+   "client","name","sheet","documents","licence","arabic","every","value"
   ],"sections":[
    [1,1,"Playbook: build the client data sheet"],
    [3,2,"Trigger"],
@@ -1787,7 +1781,7 @@
   ]},
   {"file":
    "handle-a-printed-error.md",
-   "hash":"251dbcaf8e",
+   "hash":"1d09d1acfa",
    "tags":[
    "printed","field","reprint","client","items","cost","every","wrong"
   ],"sections":[
@@ -1795,12 +1789,12 @@
    [3,2,"Trigger"],
    [10,2,"Inputs"],
    [16,2,"Steps"],
-   [67,2,"Decision points"],
-   [75,2,"Quality gate"],
-   [82,2,"Output"],
-   [87,2,"Failure modes"],
-   [93,2,"Effort"],
-   [97,2,"Choosing"]
+   [65,2,"Decision points"],
+   [73,2,"Quality gate"],
+   [80,2,"Output"],
+   [85,2,"Failure modes"],
+   [91,2,"Effort"],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "make-brochures-and-folders.md",
@@ -1859,7 +1853,7 @@
   ]},
   {"file":
    "make-social-and-whatsapp-kit.md",
-   "hash":"16756fceae",
+   "hash":"5275378442",
    "tags":[
    "client","done","text","number","platforms","profile","sizes",
    "business"
@@ -1877,24 +1871,24 @@
   ]},
   {"file":
    "make-the-business-card.md",
-   "hash":"b5d85b1561",
+   "hash":"a88bc51d14",
    "tags":[
-   "card","face","sheet","done","client","arabic","line","name"
+   "card","faces","sheet","client","done","arabic","sizes","line"
   ],"sections":[
    [1,1,"Playbook: make the business card"],
    [6,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Ask before drafting (logo package)"],
-   [44,2,"Steps"],
-   [104,2,"First-read panel (blind model readers) [judgment]"],
-   [132,2,"Decision points"],
-   [150,2,"Quality gate"],
-   [159,2,"Output"],
-   [164,2,"Failure modes"],
-   [174,2,"Effort"],
-   [179,2,"Choosing"],
-   [192,2,"What the client must give"],
-   [197,2,"Sourced figures and traps"]
+   [51,2,"Steps"],
+   [110,2,"First-read panel (blind model readers) [judgment]"],
+   [138,2,"Decision points"],
+   [156,2,"Quality gate"],
+   [165,2,"Output"],
+   [170,2,"Failure modes"],
+   [180,2,"Effort"],
+   [185,2,"Choosing"],
+   [197,2,"What the client must give"],
+   [204,2,"Sourced figures and traps"]
   ]},
   {"file":
    "make-the-deck.md",
@@ -1916,9 +1910,9 @@
   ]},
   {"file":
    "make-the-email-signature.md",
-   "hash":"e251dc3501",
+   "hash":"befb32ee51",
    "tags":[
-   "client","signature","done","mail","blocked","text","table","gmail"
+   "client","signature","mail","done","blocked","text","table","files"
   ],"sections":[
    [1,1,"Playbook: make the email signature"],
    [6,2,"Trigger"],
@@ -1930,26 +1924,26 @@
    [89,2,"Failure modes"],
    [95,2,"Effort"],
    [99,2,"Choosing"],
-   [109,2,"Sourced figures and traps"]
+   [109,2,"What the client must give"],
+   [120,2,"Sourced figures and traps"]
   ]},
   {"file":
    "make-the-stamp-artwork.md",
-   "hash":"cd1d1dcd1f",
+   "hash":"f1fba897f1",
    "tags":[
-   "stamp","artwork","client","done","licence","maker","wording",
-   "client's"
+   "stamp","artwork","client","licence","done","maker","wording","arabic"
   ],"sections":[
    [1,1,"Playbook: make the stamp artwork"],
    [3,2,"Trigger"],
    [10,2,"Inputs"],
-   [22,2,"What the client must give"],
-   [27,2,"Steps"],
-   [54,2,"Decision points"],
-   [64,2,"Quality gate"],
-   [69,2,"Output"],
-   [73,2,"Failure modes"],
-   [81,2,"Effort"],
-   [85,2,"Choosing"]
+   [23,2,"What the client must give"],
+   [28,2,"Steps"],
+   [55,2,"Decision points"],
+   [65,2,"Quality gate"],
+   [70,2,"Output"],
+   [74,2,"Failure modes"],
+   [82,2,"Effort"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "make-the-stationery.md",
@@ -1972,46 +1966,46 @@
   ]},
   {"file":
    "make-the-vcard-and-qr.md",
-   "hash":"cf02ebe2b9",
+   "hash":"54a10c3da0",
    "tags":[
-   "altid","lines","name","code","arabic","language","card","form"
+   "altid","lines","name","code","arabic","card","language","form"
   ],"sections":[
    [1,1,"Playbook: make the vCard and the QR code"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [15,2,"Steps"],
-   [69,2,"Bilingual names: ALTID and LANGUAGE on each line"],
-   [105,2,"Sorting and the three name forms"],
-   [151,2,"Decision points"],
-   [159,2,"Quality gate"],
-   [165,2,"Output"],
-   [169,2,"Failure modes"],
-   [176,2,"Effort"],
-   [180,2,"Choosing"],
-   [189,2,"Sourced figures and traps"]
+   [70,2,"Bilingual names: ALTID and LANGUAGE on each line"],
+   [106,2,"Sorting and the three name forms"],
+   [152,2,"Decision points"],
+   [160,2,"Quality gate"],
+   [166,2,"Output"],
+   [170,2,"Failure modes"],
+   [177,2,"Effort"],
+   [181,2,"Choosing"],
+   [191,2,"Sourced figures and traps"]
   ]},
   {"file":
    "open-the-kit-job.md",
-   "hash":"0652a84584",
+   "hash":"baef963a56",
    "tags":[
-   "client","items","note","done","logo","director","creative","prints"
+   "client","items","logo","note","done","order","director","stamp"
   ],"sections":[
    [1,1,"Playbook: open the kit job"],
    [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [16,2,"Steps"],
-   [66,2,"What the client must give (logo package)"],
-   [75,2,"Decision points"],
-   [88,2,"Escalating"],
-   [111,2,"Quality gate"],
-   [116,2,"Output"],
-   [121,2,"Failure modes"],
-   [128,2,"Effort"],
-   [133,2,"Choosing"]
+   [10,2,"Inputs"],
+   [17,2,"Steps"],
+   [68,2,"What the client must give (logo package)"],
+   [82,2,"Decision points"],
+   [95,2,"Escalating"],
+   [118,2,"Quality gate"],
+   [123,2,"Output"],
+   [128,2,"Failure modes"],
+   [135,2,"Effort"],
+   [139,2,"Choosing"]
   ]},
   {"file":
    "plan-large-format-and-fleet.md",
-   "hash":"8ba7b0f5a2",
+   "hash":"9ab549958b",
    "tags":[
    "read","side","date","letters","budget","colour","fleet","sign"
   ],"sections":[
@@ -2029,14 +2023,14 @@
   ]},
   {"file":
    "plan-the-book-print.md",
-   "hash":"8d5afe6161",
+   "hash":"ac909aceae",
    "tags":[
-   "pages","date","printers","proof","spine","printer's","budget","book"
+   "pages","date","printer's","printers","proof","spine","budget","book"
   ],"sections":[
    [1,1,"Playbook: plan the printed book"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
-   [18,2,"Steps"],
+   [19,2,"Steps"],
    [93,2,"Decision points"],
    [101,2,"Quality gate"],
    [107,2,"Output"],
@@ -2065,7 +2059,7 @@
   ]},
   {"file":
    "run-the-confirm-gate.md",
-   "hash":"1e750faa0c",
+   "hash":"e9405b6cdd",
    "tags":[
    "confirm","client","licence","sheet","done","fact","number","show"
   ],"sections":[
@@ -2075,16 +2069,16 @@
    [13,2,"Steps"],
    [31,2,"What is gated [judgment]"],
    [43,2,"Logo package: card and stamp"],
-   [53,2,"Decision points"],
-   [65,2,"Quality gate"],
-   [70,2,"Output"],
-   [75,2,"Failure modes"],
-   [85,2,"Effort"],
-   [89,2,"Choosing"]
+   [54,2,"Decision points"],
+   [66,2,"Quality gate"],
+   [71,2,"Output"],
+   [76,2,"Failure modes"],
+   [86,2,"Effort"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "set-the-bilingual-editions.md",
-   "hash":"bcf7e6557e",
+   "hash":"083b47039a",
    "tags":[
    "arabic","done","editions","page","text","reads","both","language"
   ],"sections":[
@@ -2101,9 +2095,9 @@
   ]},
   {"file":
    "take-changes-after-signoff.md",
-   "hash":"d35cf342a9",
+   "hash":"cf6599bd36",
    "tags":[
-   "change","client","revision","fact","version","done","feedback","item"
+   "change","client","fact","version","done","feedback","item","revision"
   ],"sections":[
    [1,1,"Playbook: take changes after sign-off"],
    [3,2,"Trigger"],
@@ -2118,21 +2112,21 @@
   ]},
   {"file":
    "triage-a-small-budget.md",
-   "hash":"5cd0b6923a",
+   "hash":"da428782ce",
    "tags":[
-   "item","price","free","budget","idea","number","never","carries"
+   "item","budget","idea","number","never","price","carries","finishes"
   ],"sections":[
    [1,1,"Playbook: triage a small-budget kit"],
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [15,2,"Steps"],
-   [54,2,"Decision points"],
-   [68,2,"What a smaller budget changes, and what it does not"],
-   [87,2,"Quality gate"],
-   [93,2,"Output"],
-   [98,2,"Failure modes"],
-   [103,2,"Effort"],
-   [110,2,"Choosing"]
+   [53,2,"Decision points"],
+   [66,2,"What a smaller budget changes, and what it does not"],
+   [85,2,"Quality gate"],
+   [91,2,"Output"],
+   [96,2,"Failure modes"],
+   [101,2,"Effort"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "write-the-company-profile.md",
@@ -2165,7 +2159,7 @@
   ]},
   {"file":
    "review-client-data-sheet.md",
-   "hash":"f2ef096817",
+   "hash":"4699f89dd0",
    "tags":[
    "status","source","client","name","licence","value","values","file"
   ],"sections":[

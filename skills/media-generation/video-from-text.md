@@ -1,6 +1,6 @@
 # Requests for video from text
 
-Verified: 2026-12-14
+Verified: 2026-12-20
 
 Use text to video only when no picture of the scene exists and none
 should (mood plates, abstract motion, atmosphere, b-roll with no
@@ -8,49 +8,42 @@ product). A product, dish, place or person the client owns starts
 from a picture (video-from-image.md). Fields and defaults:
 model-parameters.md.
 
-## The anatomy, by model guide
+## The anatomy
 
-Write in the order the chosen model's own guide gives. For the
-models the operator can call:
+Write in one order for both film models (Muse Video 2.0 and Happy
+Wan): precise subject, action details, scene and environment, lighting
+and colour tone, camera movement, visual style, image quality, then
+constraints. Define a subject by two or three stable visible features
+and use one label every time. For several shots, "Shot 1, Shot 2, Shot
+3" in event order; per shot: camera move, subject action, position,
+sound. Subject description is a few short sentences of visible facts;
+movement simple enough for the clip's length; the scene short.
 
-- Kling: subject with description, subject movement, scene, then
-  optionally camera language, lighting and atmosphere [S26][S17633]. Subject
-  description is a few short sentences of visible facts; movement
-  simple enough for the clip's length; the scene short.
-- Seedance 2.0: precise subject, action details, scene and
-  environment, lighting and colour tone, camera movement, visual
-  style, image quality, then constraints [S23][S17630]. Define a subject by
-  two or three stable visible features and use one label every time
-  [S23]. For several shots, "Shot 1, Shot 2, Shot 3" in event order;
-  per shot: camera move, subject action, position, sound [S23].
-
-Google's Veo guide (split the idea into subject, background and
-action; one specific moment per short prompt) is borrowed craft:
-the operator cannot call Veo [S24][S25][S17631][S17632]. Use it for
-the one-moment
-habit only. [judgment]
+One habit holds for any model: split the idea into subject,
+background and action, and ask for one specific moment per short
+prompt. [judgment]
 
 Sheet order of your own: subject, action, setting, camera, light,
 style, length, exclusions; then reorder to the chosen model's guide.
 
-## Rules that apply to the callable families
+## Rules that apply to both film models
 
 1. One moment per short clip. A 5-second clip carries one action.
    [judgment]
-2. One camera move per shot (Seedance guide) [S23].
+2. One camera move per shot.
 3. Slow, small, continuous movement; large bursts are where models
-   fail [S23].
+   fail.
 4. Plain camera terms: close-up, medium, wide, slow push-in, lateral
-   track, fixed shot [S23].
-5. Feeling as visible detail: the Seedance guide turns "nervous" into
-   glances at a watch, tapping fingers, quick breathing [S23].
-6. No timings inside the prompt: the Seedance guide says precise
-   timing is unstable [S23]. Length goes in the field.
-7. Exclusions: Seedance takes constraint wording inside the prompt
-   (subtitle-free, no logo, no watermark) [S23]. Kling 3.0 has no
-   exclusion field in its schema [S18]; keep Kling requests
-   positive and put no unwanted object in the text. [judgment]
-8. Audio is a separate decision: set `generate_audio` or `sound`
+   track, fixed shot.
+5. Feeling as visible detail: turn "nervous" into glances at a
+   watch, tapping fingers, quick breathing.
+6. Length goes in the field. On Muse Video 2 timed shots are allowed
+   as guidance (Meta's guide, read 2026-12-22).
+7. Exclusions: put constraint wording inside the prompt (subtitle-free,
+   no logo, no watermark); name no unwanted object more than once.
+   [judgment]
+8. Audio is a separate decision: Muse Video 2 has no audio field, so
+   say the sound in words (fal page, 2026-12-22); else set the flag
    explicitly; the usual setting is off, with voice and music made
    separately (sound-and-music.md).
 9. Speech inside a clip is not used for client words
@@ -59,16 +52,16 @@ style, length, exclusions; then reorder to the chosen model's guide.
 ## Parameters that matter
 
 Fields and defaults are in model-parameters.md. Set explicitly:
-duration, resolution or tier, aspect ratio, audio flag. Kling's
-multi-shot is one step (video-from-image.md, sequences).
+duration, resolution or tier, aspect ratio, audio flag. A
+sequence is shots planned one by one (video-from-image.md, sequences).
 
 ## Shot lengths
 
 - Ask for the shortest length that serves: a hook shot of 3 to 5
   seconds; a cutaway of 2 to 4 seconds trimmed from the minimum.
   [judgment]
-- Seedance cannot go below 4 seconds and Kling 3.0 below 3
-  [S16][S18][S17601][S17603]; trim in editing.
+- Muse Video 2.0 cannot go below 4 seconds and Happy Wan below 2;
+  trim in editing.
 - Never generate 10 seconds to cut 3. [judgment]
 - A story longer than one shot: plan it as shots first
   (video-from-image.md, sequences).
@@ -80,8 +73,8 @@ on top; no people, no product. One piece, one step; worst case two
 paid calls. Size: the vertical master (model-parameters.md, sizes),
 so tier 1080p.
 
-- Model: Seedance 2.0 text to video; `duration` 4; `resolution`
-  1080p; `aspect_ratio` 9:16; `generate_audio` false [S16][S17601].
+- Model: Happy Wan text to video; duration 4; resolution 1080p;
+  aspect ratio 9:16; audio off (Muse Video 2.0 stops at 720p).
 - Request: "Slow fixed shot of a bright empty living room floor with
   pale tiles. Warm morning sunlight enters from a window on the left
   and the patch of light drifts slowly to the right across the
@@ -89,11 +82,21 @@ so tier 1080p.
   half of the frame is plain. Keep it subtitle-free. Do not generate
   a logo. Do not generate a watermark."
 - Why it lands: one slow action, fixed camera, plain upper half for
-  words, Seedance's own constraint wording, audio off.
+  words, constraint wording in the prompt, audio off.
 - Judge: shot boundaries (none), technical data (4.0 s, 9:16, 1080p),
   samples for new objects and subtitles. Flicker and smoothness of
   the light: the viewer's report if sure, otherwise a measured check
   (judging.md).
+
+## People and movement
+
+A shot with a person or a body in motion names the visible face cues
+(eyes, brow, mouth, breath, blink, gaze target) and the beats of the
+action (anticipation, contact, follow-through, recovery), one emotion
+and one action per shot. Read
+[performance-prompts.md](../video-editing/performance-prompts.md);
+the reviewer reads
+[performance-failures.md](../video-editing/performance-failures.md).
 
 ## Failure modes
 
@@ -106,13 +109,14 @@ so tier 1080p.
 - No picture of the scene exists and none should: mood plates,
   abstract motion, atmosphere. Anything with the client's product or
   premises goes through video-from-image.md instead.
-- Which model: the one whose own guide describes the shot; Seedance for
-  a single slow move with constraint wording, Kling for a multi-shot
-  call from one description.
-- A 15-second need: shots on paper, one action each, then one
-  multi-shot call or separate clips (video-from-image.md sets the
-  count).
-- Never borrow a Veo or other uncallable model's field names; borrow the
-  one-moment habit only.
-- Never put quoted speech in a text-to-video request: the Veo guide
-  advises against quotation marks because text may be rendered.
+- Which model: Muse Video 2.0 for live action, UGC and cinematic work
+  at 720p; Happy Wan when the shot needs 1080p, a start or end frame
+  or more than 30 seconds.
+- A 15-second need: shots on paper, one action each, then separate
+  clips (video-from-image.md sets the count).
+- Never borrow an uncallable model's field names; the one-moment habit
+  is the only thing that carries over.
+- On Muse Video 2 put each spoken line in quotes with the speaker
+  named, once (Meta's guide, read 2026-12-22:
+  https://dev.meta.ai/docs/skills/muse-video-2-guide).
+  On other models quoted words may be drawn: check the frames.

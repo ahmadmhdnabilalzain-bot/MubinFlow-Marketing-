@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_FIELDS, MARKETING_INTAKE_SERVICES,
   MarketingSignedIntake, type MarketingIntakeService,
+  marketingChatRef,
 } from "@payroll/contract";
 import {
   marketingChatProblems, marketingIntakeSet, marketingScopeReadBack,
@@ -24,7 +25,8 @@ const ask = (say: string) => () => ({ say });
 function answers(service: MarketingIntakeService) {
   const c = MARKETING_INTAKE_FIELDS[service];
   return [...c.required, ...c.optional].map((field) => ({ field,
-    value: field === "site" && c.site ? "none" : `answer for ${field}` }));
+    value: field === "site" && c.site ? "none"
+      : field === "notReady" ? "nothing" : `answer for ${field}` }));
 }
 const turn = (s: MarketingIntakeService, over: object = {}) => () => ({
   say: `Shall I send this? ${READBACK}`, floor: answers(s), brief: BRIEF,
@@ -36,9 +38,11 @@ async function whole(s: MarketingIntakeService, over: object = {},
   const rig = await chatRig([ask("Tell me about the business."),
     turn(s, over)]);
   await rig.chat.start(OPEN(s));
-  const r = await rig.chat.reply(CLIENT, said);
+  // the chat of a service keeps its own key (LEDGER 4rw, 4rk)
+  const ref = marketingChatRef(CLIENT, s);
+  const r = await rig.chat.reply(ref, said);
   if (!r.ok) throw new Error(r.message);
-  return { rig, st: r.state };
+  return { rig, st: r.state, ref };
 }
 
 describe.each([...MARKETING_INTAKE_SERVICES])("%s", (service) => {
@@ -54,9 +58,9 @@ describe.each([...MARKETING_INTAKE_SERVICES])("%s", (service) => {
       }
     });
   it("signs a confirmed chat for this service", async () => {
-    const { rig } = await whole(service);
-    expect((await rig.chat.confirm(CLIENT, "Confirmed")).ok).toBe(true);
-    const h = await rig.chat.handOver(CLIENT);
+    const { rig, ref } = await whole(service);
+    expect((await rig.chat.confirm(ref, "Confirmed")).ok).toBe(true);
+    const h = await rig.chat.handOver(ref);
     if (!h.ok) throw new Error(h.message);
     const signed = MarketingSignedIntake.parse(h.signed);
     expect(signed.service).toBe(service);
@@ -110,6 +114,28 @@ describe("no reference sites: three style directions", () => {
   });
 });
 
+describe("the logo intake's old-mark question (4wy: no naming)", () => {
+  const qs = () => marketingIntakeSet("logo-identity").stages
+    .flatMap((st) => st.questions);
+  it("is asked, is optional, and is held in English until its "
+    + "Arabic is written (4wa); no name is offered", () => {
+    expect(qs().some((x) => x.field === "naming")).toBe(false);
+    for (const f of ["oldmark"]) {
+      const q = qs().find((x) => x.field === f);
+      expect(q?.required, f).toBe(false);
+      expect(MARKETING_INTAKE_FIELDS["logo-identity"].optional).toContain(f);
+      expect(MARKETING_INTAKE_FIELDS["logo-identity"].required)
+        .not.toContain(f);
+      expect(q!.ar).toEqual(q!.en);
+    }
+  });
+  it("lands in the chat's floor under its key", async () => {
+    const { st } = await whole("logo-identity");
+    expect(st.floor["oldmark"]?.value).toBe("answer for oldmark");
+    expect(marketingChatProblems(st, true)).toEqual([]);
+  });
+});
+
 describe("missing assets", () => {
   it("must be recorded, for copy, photos and logo", async () => {
     const { st } = await whole("website");
@@ -153,9 +179,9 @@ describe("the scope lock", () => {
       .toBe(false);
     expect(marketingScopeReadBack("1 landing page only", d)).toBe(false);
   });
-  it("is confirmed only by the word the client types", async () => {
+  it("is confirmed only by a yes the client types", async () => {
     const { rig } = await whole("website");
-    for (const no of ["yes", "ok", "Confirmed, but add a blog", ""]) {
+    for (const no of ["Confirmed, but add a blog", "maybe", ""]) {
       expect((await rig.chat.confirm(CLIENT, no)).ok).toBe(false);
     }
     const st = await rig.chat.state(CLIENT);
@@ -251,7 +277,7 @@ describe("a service other than the website", () => {
     const rig = await chatRig([ask("Hi"), turn("organic-social", {
       floor: [{ field: "enquiries", value: "x" }] }), ask("ok")]);
     await rig.chat.start(OPEN("organic-social"));
-    await rig.chat.reply(CLIENT, "go");
+    await rig.chat.reply(marketingChatRef(CLIENT, "organic-social"), "go");
     expect(rig.seen[2]!.notice).toMatch(/"enquiries" is not a field/);
     const { st } = await whole("organic-social");
     expect(st.scenario).toBe("new");

@@ -1,0 +1,98 @@
+parity-shader-pointer: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-web-chain-c. Closes technique T02 of
+docs/plan/parity/web-a.md (a pointer-reactive shader on a page). No
+model call, no paid service, no real order (4wg). Nothing is judged
+(4tr): every line below is a number.
+
+WHAT WAS BUILT
+- Every shader-library block (13 of them; not shader-extra, not
+  shader-author-loop) takes `pointer`: off (default), follow or hold.
+  follow leans toward the pointer while it is over the block and lets
+  go when it leaves; hold keeps the last place; a touch tap leans for
+  1.6 s then lets go, in either mode.
+- packages/shader-library/src/pointer.ts: the feed (smoothed place and
+  strength, no event read until one arrives). glsl.ts: a `u_p`
+  uniform (the pointer in the shader's own space, z the strength): a
+  gentle swell of the coordinates and a soft lift around the pointer;
+  with z = 0 the picture is bit for bit what it was. render.ts sends
+  it, runtime.ts builds the feed only when the shader runs (never for
+  a still frame: reduced motion, low power).
+- Page side: tools/lib/web-runtime/shader.ts passes the choice (and
+  "off" under reduced motion). The block note says when it fits: a hero
+  or a card with a shader behind its words.
+- org/web-blocks.json and skills/web-blocks regenerated (npm run
+  gen:web-blocks) and ingested (node tools/pool.mjs ingest-generated).
+- Note: looks/render.ts already took a pointer for the looks editor; it
+  is not on the order path, so the pointer was added to the renderer
+  the blocks use (render.ts).
+
+TESTS (each fails without the change)
+- tools/web-shader-pointer.test.mjs: 4 passed (catalogue choice on all
+  shader-library blocks, follow and hold placeable, "drag" refused in
+  words, a pointer move changes u_p in Chromium and off sends none,
+  reduced motion sends none). With the source stashed: 0 passed, 4
+  failed.
+- packages/shader-library/tests/pointer.test.ts: 8 passed (feed: idle,
+  move, follow versus hold on leave, touch hold 1.6 s, dispose; the
+  space maths; the uniform declared; the renderer sends it).
+
+ORDER PATH
+Any shader-* block with `pointer` set goes through assemble()
+(tools/lib/web-assemble.mjs); a value outside the choice is refused
+with "pointer: not one of the listed values".
+
+LIVE RUN (node --import tsx tools/live/parity-shader-pointer.mjs)
+One shader block (curtain-aurora, speed 0, so only the pointer changes
+a frame) built through assemble(), headless Chromium, software GL.
+Counts are of 960 sampled pixels (40 x 24) that differ by more than 6
+in summed channels, and the summed absolute difference (l1).
+assembled pointer=off: ok=true
+assembled pointer=follow: ok=true
+assembled pointer=hold: ok=true
+390px normal pointer=off:
+    {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px normal pointer=follow:
+    {"consoleErrors":0,"leftVsRight":{"differing":592,"of":960,"l1":33678},"restVsLeft":{"differing":375,"of":960,"l1":17899},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px normal pointer=hold:
+    {"consoleErrors":0,"leftVsRight":{"differing":592,"of":960,"l1":33678},"restVsLeft":{"differing":375,"of":960,"l1":17899},"afterLeaveVsRest":{"differing":315,"of":960,"l1":18126}}
+1440px normal pointer=off:
+    {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px normal pointer=follow:
+    {"consoleErrors":0,"leftVsRight":{"differing":592,"of":960,"l1":33678},"restVsLeft":{"differing":375,"of":960,"l1":17899},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px normal pointer=hold:
+    {"consoleErrors":0,"leftVsRight":{"differing":592,"of":960,"l1":33678},"restVsLeft":{"differing":375,"of":960,"l1":17899},"afterLeaveVsRest":{"differing":315,"of":960,"l1":18126}}
+390px reduced-motion pointer=off:
+    {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px reduced-motion pointer=follow:
+    {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px reduced-motion pointer=hold:
+    {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px reduced-motion pointer=off:
+    {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px reduced-motion pointer=follow:
+    {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px reduced-motion pointer=hold:
+    {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px touch tap (hold mode): leans for about 1.6 s, then lets go:
+    {"restVsTapped":{"differing":375,"of":960,"l1":20476},"restAfter3s":{"differing":0,"of":960,"l1":0},"consoleErrors":0}
+
+READING THE NUMBERS
+- pointer=off: no frame differs, pointer anywhere (0 of 960).
+- follow: left versus right pointer differ in 592 of 960; the pointer
+  against rest in 375; after the pointer leaves, the frame is the rest
+  frame again (0 differing).
+- hold: the same lean, and after the pointer leaves 315 pixels still
+  differ from rest (it kept its last place).
+- Reduced motion: no pointer mode changes a pixel (0 everywhere).
+- Touch (390 px, hold): a tap leans (375 differing at 0.9 s) and 3 s
+  later the frame equals rest (0).
+- 0 console errors in every run, at 390 and 1440 px.
+
+NOT DONE HERE
+- Judged seats and a real order run wait for the lead (4wg, 4tr).
+- packages/shader-library typecheck fails in tests/dpr-cap.test.ts
+  (exactOptionalPropertyTypes), a file this unit does not touch.
+
+
+A second run the same day gave the same differing counts; l1 moved by
+at most 2 (pointer smoothing depends on frame timing).

@@ -1,5 +1,5 @@
 {
- "note": "The only picture and video models (4pa to 4pc); no fallback.",
+ "note": "The only picture and video models (4pa, 4pb, 4zm); no fallback.",
  "readAt": "2026-12-18",
  "picture": [
   {
@@ -53,6 +53,54 @@
     {
      "fn": "video-to-image",
      "endpoint": "google/nano-banana-3/video-to-image"
+    }
+   ]
+  },
+  {
+   "id": "flux_3_1",
+   "name": "Flux 3.1",
+   "ledger": "4zm",
+   "maker": "Black Forest Labs",
+   "names": [
+    "flux_3_1",
+    "blackforestlabs/flux-3.1/text-to-image",
+    "blackforestlabs/flux-3.1/edit-image"
+   ],
+   "path": "fal.ai queue: 2 endpoints",
+   "why": "realism with people (4zm)",
+   "provider": "fal",
+   "functions": [
+    {
+     "fn": "generate",
+     "endpoint": "blackforestlabs/flux-3.1/text-to-image"
+    },
+    {
+     "fn": "edit",
+     "endpoint": "blackforestlabs/flux-3.1/edit-image"
+    }
+   ]
+  },
+  {
+   "id": "muse_image_2",
+   "name": "Muse Image 2",
+   "ledger": "4zm",
+   "maker": "Meta",
+   "names": [
+    "muse_image_2",
+    "meta/muse-image-2",
+    "meta/muse-image-2/edit"
+   ],
+   "path": "fal.ai queue: 2 endpoints",
+   "why": "the owner allows it (4zm)",
+   "provider": "fal",
+   "functions": [
+    {
+     "fn": "generate",
+     "endpoint": "meta/muse-image-2"
+    },
+    {
+     "fn": "edit",
+     "endpoint": "meta/muse-image-2/edit"
     }
    ]
   }
@@ -139,12 +187,28 @@
  ],
  "exemptions": [
   {
+   "path": "org/craft-handover.json",
+   "reason": "names the maker pages that are kept unread, and why"
+  },
+  {
+   "path": "org/rules-register.json",
+   "reason": "quotes the owner's ledger words, which name models"
+  },
+  {
    "path": "packages/contract/src/marketing-hidden-names.ts",
    "reason": "names a client must never read; keeps removed ones"
   },
   {
    "path": "tools/lib/gen-models.mjs",
    "reason": "the scan's own list of removed model names"
+  },
+  {
+   "path": "tools/lib/pool-audit-owner.mjs",
+   "reason": "detects banned generators in pack text; generates nothing"
+  },
+  {
+   "path": "tools/lib/contra-pool.mjs",
+   "reason": "the pool text scan's list of picture models; no model call"
   },
   {
    "path": "packages/media-gen/src/fal-schemas.json",
@@ -161,6 +225,22 @@
   {
    "area": "tests and lab history",
    "reason": "tests name removed models to prove refusal; labs are history"
+  },
+  {
+   "path": "org/knowledge-pool.json",
+   "reason": "the pool's index of file names and titles, not a path"
+  },
+  {
+   "path": "org/pool-baseline.json",
+   "reason": "file names and hashes of the pool sources; calls nothing"
+  },
+  {
+   "path": "org/address-reasons.json",
+   "reason": "mailboxes found in our files; a vendor's names the vendor"
+  },
+  {
+   "path": "org/rival-gaps/",
+   "reason": "findings about rival tools; makes no picture or film"
   }
  ],
  "recorded": [

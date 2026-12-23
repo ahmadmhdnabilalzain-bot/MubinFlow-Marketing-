@@ -1,5 +1,7 @@
 # Holding lines: pre-approved, per platform
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Produced for each client inside `community-rules` and re-read each
@@ -140,8 +142,8 @@ and hold ([religion](religion-and-our-own-error.md)).
 
 Before release read each line aloud as the person who wrote the
 complaint. If it sounds like a brush-off, rewrite until it names a
-time and a person's role. Test the Arabic with the Arabic Editor and
-the English with a colleague who is not on the account; both must say
+time and a person's role. Test the Arabic through the Arabic gate (4me)
+and the English with a second agent reading cold; both must say
 what happens next.
 
 ## Traps

@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:fx-tactile",
+ "textHash": [
+  "85d3a05598a1e084c64382201aa78e0aea8970fd8878cd8405c1",
+  "4c971df04617"
+ ],
+ "lines": [
+  {
+   "id": "client.fx-tactile.digits",
+   "ar": "٠١٢٣٤٥٦٧٨٩",
+   "en": "0123456789"
+  },
+  {
+   "id": "client.fx-tactile.holdHint",
+   "ar": "اضغط باستمرار مدة {s} ثوانٍ",
+   "en": "Hold Enter or press and hold for {s} seconds"
+  },
+  {
+   "id": "client.fx-tactile.holdDone",
+   "ar": "تم التأكيد",
+   "en": "Confirmed"
+  },
+  {
+   "id": "client.fx-tactile.holdCancel",
+   "ar": "تم الإلغاء، اضغط مدة أطول",
+   "en": "Cancelled, hold for longer"
+  },
+  {
+   "id": "client.fx-tactile.slideHint",
+   "ar": "استخدم مفاتيح الأسهم للوصول إلى النهاية",
+   "en": "Use the arrow keys to slide to the end"
+  },
+  {
+   "id": "client.fx-tactile.slideDone",
+   "ar": "تم التأكيد",
+   "en": "Confirmed"
+  },
+  {
+   "id": "client.fx-tactile.switchOn",
+   "ar": "مفعّل",
+   "en": "On"
+  },
+  {
+   "id": "client.fx-tactile.switchOff",
+   "ar": "متوقف",
+   "en": "Off"
+  },
+  {
+   "id": "client.fx-tactile.scrubHint",
+   "ar": "اسحب أو استخدم مفاتيح الأسهم أو اكتب رقمًا",
+   "en": "Drag, use the arrow keys, or type a number"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

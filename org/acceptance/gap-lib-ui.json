@@ -1,0 +1,25 @@
+{
+  "unit": "GAP-LIB-UI",
+  "branch": "claude/gap-lib-ui",
+  "sha": "a97e91e7",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "(packages/ui-library) npx vitest run kit; (.) node --test ...",
+      "output": "org/acceptance/runs/reopen/gap-lib-ui-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/reopen/gap-lib-ui-live.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "ui-bans: 32 unjudged finding(s) on proof sheet pages"
+  ],
+  "status": "reopened",
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/gap-lib-ui-uibans.txt"
+}

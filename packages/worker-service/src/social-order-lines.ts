@@ -1,0 +1,70 @@
+// What the client of a social content order reads (LEDGER 4rs): both
+// languages from the `social` group of the client Arabic store
+// (org/client-arabic/), with the `{slot}` words filled. The Arabic is
+// shown once the group has its gate record (4me); until then the client
+// reads the English. A missing line or an unfilled slot throws, so no
+// message leaves with a hole in it.
+import { marketingClientLine } from "@payroll/contract";
+
+export type Words = { en: string; ar: string };
+
+const IDS = ["intake", "payment", "making",
+  "making-one", "preview", "reminder",
+  "silence", "revising", "revised", "revision-used", "delivery", "done",
+  "hold", "busy-revising", "busy-approved", "month-making", "month-ready",
+  "month-reminder", "month-silence", "month-late", "slot-moved",
+  "first-day-moved", "scripts-open", "scripts-closed", "script-returned",
+  "script-approved", "script-settled", "script-ready",
+  "month-making-plan", "direction-choose", "direction-reminder",
+  "direction-chosen", "direction-silence", "answer", "wish-noted",
+  "wish-replaced", "fact-check", "comment-noted", "buyer-ask",
+  "preview-wait", "revised-wait", "reminder-wait", "month-ready-wait",
+  "month-reminder-wait", "direction-choose-wait",
+  "direction-reminder-wait", "window-changed",
+  "window-changed-wait"] as const;
+
+const NAMES: Record<string, string> = { instagram: "Instagram",
+  tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn",
+  x: "X", youtube: "YouTube", snapchat: "Snapchat", pinterest: "Pinterest",
+  threads: "Threads" };
+
+/** A day as the reader says it: `28 Dec 2026`, and in Arabic words
+ * with Western digits (the Gulf's habit in print). */
+function dayIn(iso: string, lang: "en" | "ar"): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-AE-u-nu-latn"
+    : "en-GB", { day: "numeric", month: "short", year: "numeric",
+    timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+}
+
+const word = (n: string, v: string | number, lang: "en" | "ar") =>
+  ["day", "first", "to"].includes(n) ? dayIn(String(v), lang)
+    : n === "platform" ? NAMES[String(v)] ?? String(v) : String(v);
+
+type Vars = Readonly<Record<string, string | number>>;
+
+/** "Payment received, we are making your posts": the two languages are
+ * named only to an order that asked for both (4yz). */
+export function makingLine(f: object, count: number): Words {
+  const langs = (f as { brief?: { languages?: string[] } }).brief?.languages;
+  return socialLine(langs?.length === 2 ? "making" : "making-one",
+    { count });
+}
+
+/** The line `id` in both languages, its slots filled from `vars`. */
+export function socialLine(id: string, vars: Vars = {}): Words {
+  if (!(IDS as readonly string[]).includes(id)) {
+    throw new Error(`no social line ${id}`);
+  }
+  const fill = (lang: "en" | "ar") => Object.fromEntries(Object.entries(
+    vars).map(([n, v]) => [n, word(n, v, lang)]));
+  const key = `social.lines.${id}`;
+  const e = marketingClientLine(key, fill("en"));
+  const hole = /\{(\w+)\}/.exec(e.en);
+  if (hole) throw new Error(`social line ${id}: no ${hole[1]}`);
+  // Arabic day words only go where the Arabic is shown
+  return { en: e.en, ar: e.ar === e.en ? e.en
+    : marketingClientLine(key, fill("ar")).ar };
+}
+
+export const socialLineIds = (): string[] => [...IDS];

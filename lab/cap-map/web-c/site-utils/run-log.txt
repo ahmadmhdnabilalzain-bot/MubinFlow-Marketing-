@@ -1,0 +1,16 @@
+capc-site-utils live proof (LEDGER 4kg, 4vy)
+Real modules on the lab page, headless Chromium. No model call, no fal, no spend. Nothing judged (4tr).
+
+1440: progress bar 0 at top, 0.50 at half, 1 at the bottom (page 2829px scrollable)
+1440: header hidden after scroll down true, hidden after scroll up false
+1440: share result "shared" with a share sheet; "copied" with none, link copied: http://127.0.0.1:44183/?nonative=1
+1440: J moved the page 720px, / focused the search; typing "jjj/" in it gave "jjj/" and moved the page 0px
+1440: card clip-path is a polygon of 52 points
+1440: exit prompts before consent 0, after the choice and two exits 1
+375: progress bar 0 at top, 0.50 at half, 1 at the bottom (page 2555px scrollable)
+375: header hidden after scroll down true, hidden after scroll up false
+375: share result "shared" with a share sheet; "copied" with none, link copied: http://127.0.0.1:44183/?nonative=1
+375: J moved the page 560px, / focused the search; typing "jjj/" in it gave "jjj/" and moved the page 0px
+375: card clip-path is a polygon of 52 points
+375: exit prompts before consent 0, after the choice and two exits 1
+reduced motion: bar transition 0s, header transition 0s, header hidden true, bar at the bottom 1.00

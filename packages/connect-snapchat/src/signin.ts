@@ -9,7 +9,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { ACCOUNTS, SCOPE, type SnapCtx } from "./ctx";
 import { snapLinks } from "./link";
-import { nowMs } from "./session";
+import { clockMs, noClock } from "./session";
 import { appOf, tokenCall } from "./token";
 
 type Link = Parameters<MarketingConnector["link"]>;
@@ -26,9 +26,11 @@ export function snapSignIn(ctx: SnapCtx) {
       }
       const app = await appOf(ctx);
       if (!app.ok) return app;
+      const nowAt = await clockMs(ctx);
+      if (nowAt === undefined) return noClock();
       const state = randomBytes(24).toString("base64url");
       await ctx.ledger.put(client, `state:${state}`, { shape: "",
-        op: "state", steps: { at: String(await nowMs(ctx)),
+        op: "state", steps: { at: String(nowAt),
           redirect: i.redirectUri } });
       const q = new URLSearchParams({ response_type: "code",
         client_id: app.id, redirect_uri: i.redirectUri, scope: SCOPE,
@@ -44,8 +46,9 @@ export function snapSignIn(ctx: SnapCtx) {
         "not-permitted", "the linking service alone links");
       const seen = typeof i?.state === "string"
         ? await ctx.ledger.get(client, `state:${i.state}`) : undefined;
-      const at = await nowMs(ctx);
-      if (!seen || seen.steps.used || !at
+      const at = await clockMs(ctx);
+      if (at === undefined) return noClock();
+      if (!seen || seen.steps.used
         || at - Number(seen.steps.at) > STATE_MINUTES * 60_000
         || typeof i.code !== "string" || i.code.length < 4
         || i.code.length > 1000) return bad("the state or code is not "

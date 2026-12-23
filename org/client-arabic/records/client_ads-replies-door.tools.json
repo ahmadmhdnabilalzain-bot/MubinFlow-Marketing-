@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads-replies-door",
+ "textHash": [
+  "498c6fcd91f281f0df34a9f723bda3faf220ef3fac7b35a65d23",
+  "68c6dc57c22a"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-replies-door.heldOne",
+   "ar": [
+    "هناك رسالة على إعلاناتكم تحتاج إلى ردكم الشخصي. لم ",
+    "نرد عليها. يرجى قراءتها والرد بكلماتكم."
+   ],
+   "en": [
+    "A message on your ads needs your own answer. We did ",
+    "not reply to it. Please read it and answer in your ",
+    "own words."
+   ]
+  },
+  {
+   "id": "client.ads-replies-door.heldMany",
+   "ar": [
+    "هناك رسائل على إعلاناتكم تحتاج إلى ردكم الشخصي، ",
+    "وعددها {n}. لم نرد عليها. يرجى قراءتها والرد ",
+    "بكلماتكم."
+   ],
+   "en": [
+    "{n} messages on your ads need your own answer. We ",
+    "did not reply to them. Please read them and answer ",
+    "in your own words."
+   ]
+  },
+  {
+   "id": "client.ads-replies-door.address",
+   "ar": "عنواننا: {address}",
+   "en": "Our address: {address}"
+  },
+  {
+   "id": "client.ads-replies-door.hours",
+   "ar": "ساعات عملنا: {hours}",
+   "en": "Our hours: {hours}"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

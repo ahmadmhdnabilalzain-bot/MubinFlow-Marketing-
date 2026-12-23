@@ -1,0 +1,81 @@
+{
+ "note": [
+  "Guides of the pool no action opens, by group, with the reason and",
+  "how many there were when judged (LEDGER 4zn). A new unopened guide",
+  "raises its group and turns actions-sites.test.mjs red.",
+  "Out-of-date pages have not been looked for."
+ ],
+ "groups": [
+  {
+   "why": "worked examples: reached by retrieval, not a rule to follow",
+   "match": "/examples/|/worked/",
+   "count": 335
+  },
+  {
+   "why": "study and reading notes: reached by retrieval",
+   "match": "/library/|/catalogue/|^skills/studio-catalogue/",
+   "count": 1584
+  },
+  {
+   "why": "shapes of a deliverable: reached by retrieval or the step",
+   "match": "/templates/",
+   "count": 54
+  },
+  {
+   "why": "standards: the door carries rules; the rest build standards",
+   "match": "^docs/standards/",
+   "count": 60
+  },
+  {
+   "why": "maker indexes and study pages: no guide to one action",
+   "match": "^docs/benchmarks/",
+   "count": 16
+  },
+  {
+   "why": "outside skills kept for builders: no order call makes this",
+   "match": "^skills/external/",
+   "count": 72
+  },
+  {
+   "why": "roles with no making action yet: decide per role",
+   "match": {
+    "join": [
+     "^skills/(account-manager|operations-manager|proj",
+     "ect-manager|managing-director|costing-analyst|qu",
+     "ality-reviewer|compliance|client-onboarding|indu",
+     "stry-playbooks|judge-standards)/"
+    ]
+   },
+   "count": 456
+  },
+  {
+   "why": "media craft with no call site yet, or planning first",
+   "match": {
+    "join": [
+     "^skills/(blender|compositor|colourist|ffmpeg|vid",
+     "eo-editing|video-production|film-editor|film-pro",
+     "ducer|motion-design|media-generation|generation-",
+     "specialist|sound-designer|elevenlabs|gemini)/"
+    ]
+   },
+   "count": 629
+  },
+  {
+   "why": "platform, tool, market facts: reached by retrieval",
+   "match": {
+    "join": [
+     "^skills/(platform-specs|zernio|scrapecreators|go",
+     "ogle-data|web-library|web-blocks|social-listenin",
+     "g|uae-media-buying|measurement|ecommerce|app-mar",
+     "keting|out-of-home|uae-market)/"
+    ]
+   },
+   "count": 336
+  },
+  {
+   "why": "not yet tied to an action: retrieval only today",
+   "match": "^skills/",
+   "count": 1183
+  }
+ ]
+}

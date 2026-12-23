@@ -1,14 +1,14 @@
 # Confirm resources for a new client
 
 **Trigger:** the onboarding stage reaches "operations-manager confirms
-resources", or a client's scope changes (`change-order`).
+resources", or a client's scope changes (`request-routing`).
 
 **Order of work:** `client-brief`, `access-checklist`,
 `onboarding-pack`, then `resource-confirmation`. The `project-plan`
 comes later, after the roadmap, and is built from this confirmation.
 
 **Inputs:** `proposal` (scope and price), `client-brief`,
-`onboarding-pack`, `access-checklist`, `change-order` when scope
+`onboarding-pack`, `access-checklist`, `request-routing` when scope
 changes, capacity table, tool inventory.
 
 **Output:** `resource-confirmation`
@@ -44,7 +44,7 @@ Operations Manager confirms; the project manager schedules from it.
 6. Start date: the earliest date at which steps 1 to 5 are all true,
    plus the client's own approval time. Done when it is a date, not
    "as soon as possible".
-7. Margin check: cost to serve against the retainer, using the
+7. Margin check: cost to serve against the package, using the
    client's margin context if given. Done when the Managing Director
    has seen the number.
 8. Issue the confirmation. Done when the project manager confirms it can
@@ -66,7 +66,7 @@ done before the meeting. Done when each has an owner and a tick.
    [client service levels](client-service-levels.md)); the escalation
    path has names and backups.
 5. The change log and the scope line are open for the client (see
-   [scope and change orders](scope-and-change-orders.md)); the hours sold
+   [scope and new orders](scope-and-new-orders.md)); the hours sold
    are entered as the burn baseline.
 6. Backups named for each workflow; SOPs for the client's recurring tasks
    exist or are scheduled.
@@ -144,7 +144,7 @@ Verified: 2026-12-14. Load is capped to keep flow predictable
   start; name the fix and the approver.
 - A residual red nothing removes: the Managing Director accepts it in
   writing with the person, weeks and load; otherwise do not confirm.
-- Scope grew by change order: re-run steps 1 to 3 before the new date.
+- Scope grew by new order: re-run steps 1 to 3 before the new date.
 - A tool seat missing: request it through tool governance; the start
   date waits for it.
 - Client brings personal data: check the tool's data terms first.

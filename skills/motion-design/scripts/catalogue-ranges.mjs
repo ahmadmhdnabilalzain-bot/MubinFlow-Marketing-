@@ -44,7 +44,7 @@ const ROWS = [
   ['marquee-loop', 'scroll', 20000, 45000, 30000, 'linear'],
   ['gsap-pin-scrub', 'scroll', 0, 0, 0, 'linear'],
   ['gsap-batch-reveal', 'scroll', 500, 900, 700, 'out-quart'],
-  ['lenis-smooth', 'scroll', 0, 0, 0, 'out-expo'],
+  ['native-scroll', 'scroll', 0, 0, 0, 'out-expo'],
   ['scroll-counter', 'scroll', 800, 1800, 1200, 'out-expo'],
   ['sticky-card-stack', 'scroll', 0, 0, 0, 'linear'],
   ['section-colour-shift', 'scroll', 400, 800, 600, 'standard'],

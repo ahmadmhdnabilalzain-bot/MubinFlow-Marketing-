@@ -203,7 +203,7 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Mastery: runs the whole intake in Arabic when the client writes in
   Arabic, with brand names, numerals and terms right.
 - Proof task: run the intake for an Arabic-only client end to end.
-- Measured by: engine Arabic first tests; the reader panel.
+- Measured by: engine Arabic first tests; the Arabic gate (4me).
 - Pass line: no direction, numeral or term fault; reader accepts every
   question with no change.
 - State: partly built
@@ -214,7 +214,7 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Taught in: language, numerals and message norms in `uae.md`; the
   Arabic welcome in `welcome-and-setup.md`; Arabic fields in
   `templates/client-brief.md`.
-- Gap: faults are detected by code (run, pass); the reader panel and
+- Gap: faults are detected by code (run, pass); the Arabic gate (4me) and
   the machine Arabic checks exist and pass on recorded answers. No
   Arabic intake has been run end to end and read live (waits for the
   key, 4er).
@@ -225,7 +225,7 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
   tier and pays on a hosted page, with no step a stranger can skip.
 - Proof task: run the sign-up flow with a fake mail, a fake payment
   page, a refused payment and a repeated callback.
-- Measured by: signup tests; pay-telr and pay-stripe tests.
+- Measured by: signup tests; pay-stripe tests.
 - Pass line: no order opens without a proven e-mail, accepted terms
   and a verified payment; a repeated callback opens one order; an
   amount that differs is refused.
@@ -233,14 +233,13 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Backed by: packages/signup/src/flow.ts,
   packages/signup/src/gate.ts,
   packages/signup/src/callback.ts,
-  packages/pay-telr/src/verify.ts,
   packages/pay-stripe/src/index.ts
 - Taught in: the scope and approver check in
   `contract-scope-handoff.md`; counts and rounds in
   `scope-and-rounds.md`; what the product does and does not have in
   `tools.md`. Sign-up and payment are product code, not taught here.
-- Gap: signup (21 tests) and pay-telr (28 pass, 1 skipped) pass on
-  fakes; no payment was taken on a live Telr or Stripe account; the
+- Gap: signup and pay-stripe tests pass on
+  fakes; no payment was taken on a live Stripe account; the
   terms text has no legal review and claims none.
 
 ### CO11. The study of the field and the client's own start

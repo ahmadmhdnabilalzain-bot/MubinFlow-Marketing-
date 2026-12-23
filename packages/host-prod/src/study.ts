@@ -16,9 +16,8 @@ import { marketingPeriodAt } from "@payroll/marketing/marketing";
 import type { JobPorts } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgKeyValue } from "./kv";
+import { ordered } from "./ordered";
 
-const not = (message: string) => ({ ok: false as const,
-  code: "not-connected" as const, message });
 const fail = (message: string) => ({ ok: false as const,
   code: "failed" as const, message });
 
@@ -28,6 +27,10 @@ const periodOf = async (h: ProdHost, client: string, week: string) =>
   await marketingPeriodAt(h.ports.store, client, week)
     ?? marketingDayPeriodKey(week);
 
+/** What the read says when Google's maps source is off here. */
+const GAP = "the places of the field are not read: Google's maps source "
+  + "is off on this host, so the record holds no rivals from it";
+
 /** The study jobs over a host. `city` is the place the client's field
  * is read in until the client's profile names one. */
 export function studyJobs(h: ProdHost, city = "Dubai"):
@@ -35,12 +38,19 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
   const kv = pgKeyValue(h.db, "field-library", h.time.iso);
   return {
     startTrendWatch: async (client, week) => {
+      // a run with no scope stored can only fail, at every try
+      const period = await periodOf(h, client, week);
+      if (!await ordered(h, client, period)) {
+        // not done: the week is asked again, so none is lost
+        return { ok: false, code: "not-connected",
+          message: `${week}: no scope yet, nothing queued` };
+      }
       const r = await h.queue.enqueue({ client, kind: "agent-run",
         key: `trend:${week}`, payload: { task: {
           id: randomUUID(), client, agent: "trend-analyst",
           artifact: "trend-watch", step: "start", builtFrom: [],
           todo: `Make the trend watch for the week of ${week}.`,
-          period: await periodOf(h, client, week), key: week, version: 1,
+          period, key: week, version: 1,
             state: "queued",
           createdAt: h.time.iso() } } });
       return { ok: true, note: r.created ? `queued ${week}`
@@ -48,10 +58,9 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
     },
     refreshRivals: async (client, quarter) => {
       const maps = h.vendors.mapsSource;
-      if (!maps) return not("vendor:google is not connected: the maps "
-        + "source needs its key");
       const p = await h.ports.store.get(client, "profile", client);
-      if (!p.ok) return not("no profile: the field is not known yet");
+      if (!p.ok) return { ok: true, note: "gap: no profile is on record, "
+        + "so the field is not known yet; nothing was read" };
       const fixed = fixClient({ activities: [p.record.sector],
         place: city });
       const leaf = fixed.leafId ? leafById(fixed.leafId) : undefined;
@@ -59,11 +68,16 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
       if (!leaf || !where) return fail("the client's kind or city is not "
         + "fixed from its profile");
       const today = h.time.iso().slice(0, 10);
-      const rec = await buildRecord(leaf, where, { sources: [maps],
-        reader: offReader, today });
+      // with the maps source off the study answers with what it has,
+      // and the read names the gap (WL-3); it is never "not connected"
+      const built = await buildRecord(leaf, where, {
+        sources: maps ? [maps] : [], reader: offReader, today });
+      const rec = maps ? built : { ...built, sourceNotes: [GAP,
+        ...built.sourceNotes] };
       await kv.put(`${leaf.id}/${where.id}/${quarter}`,
         JSON.stringify(rec));
-      return { ok: true, note: `${leaf.id} in ${where.id}, ${quarter}` };
+      return { ok: true, note: `${leaf.id} in ${where.id}, ${quarter}`
+        + (maps ? "" : ` (gap: ${GAP})`) };
     },
   };
 }

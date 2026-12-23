@@ -1,0 +1,12 @@
+filed: 2026-12-21
+live re-run for gap-depth-relight (free, no paid call)
+$ node --import tsx tools/live/web-depth-order/proof.mjs <out>
+order set depth: blocks depth-relight
+assembled: depth-relight; runtime 15642 bytes, gzip 6580
+390 px normal: console errors 0; state mounted; canvases 1; plain <img> kept true; pointer corner to corner moved the picture by 0.0027 (pointer still: 0.0000; 0..1)
+390 px reduced: console errors 0; state mounted; canvases 1; plain <img> kept true
+390 px no-script: console errors 0; state null; canvases 0; plain <img> kept true
+1440 px normal: console errors 0; state mounted; canvases 1; plain <img> kept true; pointer corner to corner moved the picture by 0.0026 (pointer still: 0.0002; 0..1)
+1440 px reduced: console errors 0; state mounted; canvases 1; plain <img> kept true
+1440 px no-script: console errors 0; state null; canvases 0; plain <img> kept true
+exit 0

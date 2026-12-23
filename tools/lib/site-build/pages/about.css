@@ -1,0 +1,64 @@
+.ab-open{display:grid;gap:3rem;grid-template-columns:minmax(0,1fr);
+padding:3rem var(--edge) 5rem}
+.pl.ab-open h1{font-size:clamp(2.25rem,3.8vw,3.5rem);max-inline-size:none}
+.ab-say p{font-size:1.25rem;max-inline-size:36rem;
+color:var(--body)}
+.ab-family{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;
+align-items:start}
+.ab-one{display:grid;gap:.75rem;align-content:start}
+/* one size for both, each screen whole inside its frame */
+.ab-shot img{aspect-ratio:16/10;object-fit:contain;object-position:50% 0;
+background:#f4f6f8}
+.ab-shot.ab-mobile img{aspect-ratio:auto;background:none}
+/* one scene: the two stand on one lit bed, level top and bottom */
+.ab-family:has(.ab-mobile){background:var(--raised,#1a212b);gap:2rem;
+border:1px solid var(--line);border-radius:16px;padding:2rem 1rem}
+.ab-one:has(.ab-mobile){inline-size:100%;max-inline-size:30rem;
+justify-self:center;align-self:stretch;display:flex;flex-direction:column}
+.ab-shot.ab-mobile{flex:1;background:#f4f6f8}
+.ab-spread{display:grid;grid-template-columns:minmax(0,1fr);
+column-gap:2rem;padding:0 var(--edge)}
+.ab-is{border-block-start:1px solid var(--line);padding-block:3rem 4rem}
+.ab-is h2{font-size:clamp(1.5rem,2.4vw,2rem);margin-block-end:1.5rem}
+.ab-is p{font-size:1.125rem;margin:0;
+color:var(--body)}
+.ab-named{display:block}
+.ab-named+.ab-named{border-block-start:1px solid var(--line);
+margin-block-start:1.5rem;padding-block-start:1.5rem}
+.ab-aim{display:grid;justify-items:start;padding:5rem var(--edge) 6rem;
+border-block-start:1px solid var(--line)}
+.ab-aim h2{font-size:1rem;color:var(--muted);letter-spacing:0;
+margin-block-end:1.5rem}
+.ab-aim p{margin:0;max-inline-size:none}
+.ab-first{display:block;font-size:clamp(1.75rem,3.8vw,3.25rem);
+font-weight:600;max-inline-size:22em;text-wrap:balance}
+:where(:root:not(:lang(ar))) .ab-first{line-height:1.2;
+letter-spacing:-.02em}
+:where(:lang(ar)) .ab-first{line-height:1.6}
+.ab-rest{display:block;font-size:1.25rem;max-inline-size:40rem;
+margin-block-start:2rem;
+color:var(--body)}
+.ab-note{margin-block-start:4rem}
+.ab-note h2{margin-block-end:.75rem}
+.ab-note p{font-size:1.125rem;max-inline-size:40rem;color:var(--body)}
+.ab-aim .acts{margin-block-start:2.5rem}
+@media(min-width:48rem){
+.ab-family:not(:has(.ab-mobile)){grid-template-columns:repeat(2,
+minmax(0,1fr))}
+.ab-spread{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:64rem){
+.ab-open{padding-block:5rem 6rem}
+.ab-say{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+column-gap:4rem;align-items:start}
+.ab-say h1{grid-row:1/span 4}
+.ab-say>:not(h1){grid-column:2}
+/* the two stand under the words, each at a size it can be read */
+.ab-family{justify-content:center;column-gap:4rem;padding-block:3rem}
+.ab-family{column-gap:2rem}
+.ab-aim{padding-block:8rem}
+}
+@media(min-width:72rem){
+.ab-family:has(.ab-mobile){grid-template-columns:repeat(2,
+minmax(0,30rem))}
+}

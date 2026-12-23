@@ -1,7 +1,7 @@
 # Logo routes (`logo-routes`)
 
-Fictional client, made-up marks: Rimal Roastery. A logo sold alone, paid
-in advance, one revision. Arabic below is a draft until its
+Fictional client, made-up marks: Rimal Roastery. The logo package,
+paid in advance, two revision rounds. Arabic below is a draft until its
 attested-usage sheet is attached. Rival marks named here are invented.
 
 - Client: Rimal Roastery (fictional)
@@ -55,15 +55,17 @@ the first crack roasters listen for; (7) the drum seen end-on, a
 ring and three vanes; (8) the leg of the Latin R and the Arabic ر
 as one shared stroke; (9) a frame that holds each bag's roast date;
 (10) a cone of ten grains, sand at rest. Picked and built: 1 (found
-in the name, one move), 8 (the scripts share a form) and 9 (says
-fresh, which is what a mail-order roaster sells). Concept 8 was
-dropped after its test sheet: at 24 px it read as an R alone, so
-the Arabic had become a caption. It stays in the file, not shown.
+in the name, one move), 9 (says fresh, which is what a mail-order
+roaster sells), 2, 3 and 6 (each a different idea), and 8 (the
+scripts share a form). Concept 8 was dropped after its test sheet:
+at 24 px it read as an R alone, so the Arabic had become a caption.
+Five routes remain, shown with the recommendation first.
 Moves log: left "bean in a badge" by mining the Arabic name.
 
 ## Built and dropped
 
-- Built: concepts 1, 8 and 9 (route A, route B and the dropped one).
+- Built: concepts 1, 9, 2, 3, 6 and 8 (routes A to E and the dropped
+  one).
 - Dropped: concept 8. At 24 pixels it read as an R alone, so the
   Arabic had become a caption.
 
@@ -103,10 +105,32 @@ Moves log: left "bean in a badge" by mining the Arabic name.
   pixels. Mock-ups: bag label with a date, shipping box, store
   header. Weakest point: with no date inside and no name beside
   it, the small form is a box.
+- Route C, nine dots: nine grains in a row, one darker, a batch drawn
+  from the sands. Found in the trade: the lot a roaster cups.
+  Construction: dots of 1 unit on a 2 unit pitch. Arabic and Latin:
+  names stacked, Arabic first. Colours: ink on paper; mono and
+  reverse tested. Test sheet: blurred, a dotted bar with one dark
+  dot; small form: three dots and the م. Mock-ups: bag, cup sleeve.
+  Weakest point: dots can read as a loading bar.
+- Route D, the roast ramp: the letters step from pale to dark like a
+  roast curve, one tint a letter. Found in the process. Construction:
+  five tints on the module. Arabic and Latin: both ramp left to
+  right in their own direction. Colours: five steps of one brown;
+  the flat twin is solid ink. Test sheet: in one colour the ramp is
+  lost, so the flat twin carries it. Weakest point: the idea needs
+  colour to be seen.
+- Route E, the first crack: one letter split by a hairline, the
+  first crack roasters listen for. Found in the trade. Construction:
+  the split is 0.5 unit, widened to 1 unit in the small form.
+  Arabic and Latin: the split sits in the Latin R; the Arabic is
+  whole. Colours: ink on paper. Test sheet: at 16 pixels the split
+  closes, so the small form widens it. Weakest point: a hairline
+  is the first thing a stamp or a sack loses.
 - Recommendation: route A. Its idea is in the client's own name,
   it holds in one colour on kraft, and its small form is a letter
   of the name and not an empty frame. Route B is sound and suits
-  the bag best; it depends on the date to be itself.
+  the bag best; it depends on the date to be itself. Routes C to E
+  are sound; each needs a small form to hold.
 
 ## Check plan
 - Name reads at 32 px: test sheet, four grounds, against `rimal-a.svg`
@@ -120,7 +144,7 @@ Moves log: left "bean in a badge" by mining the Arabic name.
 
 ## Choice
 
-- Chosen: route A. The one revision round is used. Client note: "Make
+- Chosen: route A. The two revision rounds are used. Client note: "Make
   the grain a little larger and the Arabic a little bolder."
   Accepted, as specific and inside the brief: grain from 3 to 3.5
   units in both scripts; Arabic stem to 1.1 of the Latin stem. The

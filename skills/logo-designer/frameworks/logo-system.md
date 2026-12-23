@@ -42,9 +42,9 @@ that never bends so the others can.
    idea is ink traps for printed small text [S19][S19100]; here the small form
    is a design choice, not a trap.
 3. Set sizes from use, not from taste. For each use write the smallest
-   size, and the form: favicon 16 and 32 px (symbol only), avatar
-   (symbol, round crop), lockup 80 px wide on screen and 20 mm wide on
-   print [judgment].
+   size and the form. The minimum sizes are in
+   [marks that scale](marks-that-scale.md), the one source; do not
+   restate them here.
 4. Build the clear space as a count of one unit taken from the mark
    (such as the bowl height), and use half of it for small forms
    [judgment].

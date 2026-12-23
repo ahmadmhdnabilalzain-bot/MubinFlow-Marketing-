@@ -1,0 +1,10 @@
+$ S=<scratch> node --import tsx lab/w-web-green/run/comment-picture.mjs
+before: website-design
+comment: Can we have another picture at the top? Something with the flower counter in morning light. And please never use red.
+read: 1; change to the piece: true
+  told: wish-noted {"wish":"Never use the colour red."}
+  told: fact-check {"fact":"The business has a flower counter."}
+  call: anthropic claude-sonnet-5-6 pending
+  call: anthropic claude-sonnet-5-6 ok
+reopened: true; again: false
+after: website-visuals; kept aside: 2 records

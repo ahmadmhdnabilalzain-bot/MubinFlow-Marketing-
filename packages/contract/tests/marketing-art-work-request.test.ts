@@ -25,13 +25,13 @@ describe("work-request", () => {
     const want = p === "envelope.status" ? "envelope.release" : p;
     expect(path(p, value)).toBe(want);
   });
-  it("rejects out of scope with change-order none, at its path", () => {
+  it("rejects out of scope with request-routing none, at its path", () => {
     expect(path("body.scopeCheck.result", "out-of-scope"))
-      .toBe("body.scopeCheck.changeOrder");
+      .toBe("body.scopeCheck.requestRouting");
   });
-  it("rejects in scope that names a change-order, at its path", () => {
-    expect(path("body.scopeCheck.changeOrder", "CO-4"))
-      .toBe("body.scopeCheck.changeOrder");
+  it("rejects in scope that names a request-routing, at its path", () => {
+    expect(path("body.scopeCheck.requestRouting", "CO-4"))
+      .toBe("body.scopeCheck.requestRouting");
   });
   it("rejects a quantity that is not a count, at its path", () => {
     const q = { value: 2, unit: "days" };

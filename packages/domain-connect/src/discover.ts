@@ -4,7 +4,8 @@
 // says what that provider offers. Whether our own template is onboarded
 // is a separate question (`/v2/domainTemplates/providers/<id>/services/
 // <service>`: 200 yes, 404 no). Nothing here changes anything.
-import { type Http } from "@payroll/marketing-site-deploy";
+import { publicHost, type Http }
+  from "@payroll/marketing-site-deploy";
 import { type Lookup } from "./doh";
 import { type Provider, providerOf } from "./providers";
 import { MARKETING_TEMPLATE, type MarketingTemplate } from "./template";
@@ -38,17 +39,30 @@ async function findZone(lk: Lookup, domain: string) {
   throw new Error(`no name servers found for ${domain}`);
 }
 
+/** A plain https address of a public host, no port or login. */
+function publicUrl(v: string): boolean {
+  if (!URL.canParse(v)) return false;
+  const u = new URL(v);
+  return u.protocol === "https:" && !u.port && !u.username && !u.password
+    && publicHost(u.hostname);
+}
+
 async function settingsOf(http: Http, lk: Lookup, zone: string) {
   const txt = (await lk.txt(`_domainconnect.${zone}`))[0];
   if (!txt) return { why: "no _domainconnect record on the zone" };
   // The value is a URL prefix and may carry a path (Cloudflare's does).
   const prefix = txt.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  // the record is the client's to write: only a public host is asked
+  if (!publicUrl(`https://${prefix}`)) {
+    return { why: "the _domainconnect record names no public host" };
+  }
   try {
     const r = await http({ method: "GET", headers: {},
       url: `https://${prefix}/v2/${zone}/settings` });
     if (r.status !== 200) return { why: `settings answered ${r.status}` };
     const s = JSON.parse(new TextDecoder().decode(r.body)) as DcSettings;
-    return s.providerId && s.urlAPI ? { settings: s }
+    return s.providerId && s.urlAPI && publicUrl(s.urlAPI)
+      ? { settings: s }
       : { why: "settings had no providerId or urlAPI" };
   } catch (e) {
     return { why: `settings could not be read: ${(e as Error).message}` };

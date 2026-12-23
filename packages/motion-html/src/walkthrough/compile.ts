@@ -33,9 +33,10 @@ function checkArt(spec: WalkthroughSpec, brand: {
 
 export function compileWalkthrough(input: unknown,
   sizes: Map<string, Size>,
-  brand: { ground: string; accent: string }, notes?: NoteCheck): Plan {
+  brand: { ground: string; accent: string }, notes: NoteCheck): Plan {
   const spec = parseWalkthrough(input);
-  if (notes) refuseCopiedWalkthrough(spec, notes);
+  // 4pk: the check is required, never optional: no check, no spec.
+  refuseCopiedWalkthrough(spec, notes);
   checkArt(spec, brand);
   checkWords(spec);
   const plan = planOf(spec, sizes);

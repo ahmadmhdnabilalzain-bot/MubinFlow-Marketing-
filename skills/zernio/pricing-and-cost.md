@@ -1,13 +1,19 @@
 # Pricing and the cost of a client's month
 
+> The content creation and scheduling service has two prices set by the
+> owner, AED 5,000 (4 a week) and AED 8,000 (7 a week) a month, paid in
+> full in advance, no deposit, no VAT (4uk, 4uo, 4qs, 4ru). The ads
+> management service has no price set: it is quoted. Nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-13
 
 ## When to read
 
-When costing a scheduling client, checking its cost against half the
-fixed price (LEDGER 4ho, 4ml), or explaining a Zernio invoice line. The
-agency price is the owner's fixed AED 800 a month; this file gives the
-cost only.
+When costing a content creation and scheduling client, checking its
+cost against half the package price, or explaining a Zernio invoice
+line. The agency price is the owner's (see the note above); this file
+gives the cost only.
 
 ## Map
 
@@ -31,9 +37,9 @@ prorates by the day [S5].
 - X calls pass through at X's rate with no markup: a post $0.015, with
   a link $0.200 [S5].
 - Inbox messages: 10,000 outbound a month per team free, then $1 per
-  10,000; it applies only where the client said yes to replies
-  [S14624]. Ads, automations, phone and WhatsApp stay unconnected
-  [S4].
+  10,000; it applies only to ads management clients, whose service
+  includes the replies (4uo) [S14624]. On the content service ads,
+  automations, phone and WhatsApp stay unconnected [S4].
 - Billing: the card is charged as usage accrues, first at a $10
   threshold that doubles [S6]. Items on the prepaid balance (phone,
   X, ad accounts by Zernio) are paid from it [S4].
@@ -60,20 +66,20 @@ Five accounts (Instagram, TikTok, Facebook, LinkedIn, YouTube):
 | 100 accounts | 101 to 105 | 5 | 18 |
 
 All from the ladder in [S5]; the peg is [judgment]. The client's
-price is not worked out from this cost: scheduling is the owner's fixed
-AED 800 a month (4ho, 4ml).
+price is not worked out from this cost: it is the owner's package price
+(4uk).
 
 ## The cost check
 
 The cost column is shown with the margin against the fixed price and
-flagged when it passes half the price, AED 400 (4hj, 4ho). The first
-client (AED 66), the client past 10 accounts and the ordinary 5-account
-client all sit far under it; a client with dozens of accounts in the
-dear band does not (AED 496 for 40 accounts after 5). A flag is a
+flagged when it passes half the smaller package price, AED 2,500
+(4uk). The first client (AED 66), the client past 10 accounts and the
+ordinary 5-account client all sit far under it; a client with hundreds
+of accounts does not (AED 2,956 for 600 accounts after 5). A flag is a
 finding, not an error: the costing analyst reports why, and the
 managing director settles it. The price does not change.
 
-- Do not connect an ad account for a scheduling client; it adds a
+- Do not connect an ad account for a content service client; it adds a
   billed account and an ads right nobody asked for [S5].
 - Leave out X by default: the account counts and each post costs
   $0.015, $0.200 with a link [S5][S33].

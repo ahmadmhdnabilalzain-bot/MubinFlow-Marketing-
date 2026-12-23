@@ -101,7 +101,7 @@ Not applicable: no test.
 - Music and footage: Not applicable: still images only.
 - Templates: Not applicable: this job creates the template; no
   third-party template is used.
-- AI output: Not applicable: no AI imagery is used.
+- Smart-tool output: Not applicable: no AI imagery is used.
 
 ## Checks
 

@@ -1,0 +1,103 @@
+cap-fx-blur-lens live proof, 20 December 2026 (LEDGER 4vy)
+Closes T22 of docs/plan/cap-map/web-a.md (row id
+website.unicorn-studio.capmap-t22, closed by the lead).
+
+Real stack (packages/layer-stack) and the real effects of
+packages/fx-blur-lens, headless Chromium, software WebGL2 (SwiftShader, no
+GPU). No fal call, no model call, no spend. Nothing judged (4tr).
+The base is a dusk street scene drawn in the page at phone size, 390 x 844
+(a stand-in for a photograph; fal was not used: a layer-effect proof does
+not need a made picture, and nothing is spent).
+
+Each of the nine effects alone on that scene, then eight in a chain on one
+layer (the stack allows eight effects a layer, so the nine do not fit on
+one). Every row must pass: mode webgl, mean channel difference from the
+source above 0.4 of 255 (it changes pixels), luma spread above 10 and more
+than 40 red levels (it is not blank).
+
+gaussian-blur         gaussian-blur.png        mode webgl, 5 stack passes, 66
+    reads a pixel, differs 11.18 of 255, spread 31.5, 196 levels, 85 ms a
+    frame: pass
+fast-blur             fast-blur.png            mode webgl, 8 stack passes, 20
+    reads a pixel, differs 11.59 of 255, spread 31.4, 197 levels, 44 ms a
+    frame: pass
+bokeh-blur            bokeh-blur.png           mode webgl, 4 stack passes, 96
+    reads a pixel, differs 15.04 of 255, spread 31.6, 197 levels, 216 ms a
+    frame: pass
+progressive-blur      progressive-blur.png     mode webgl, 5 stack passes, 50
+    reads a pixel, differs 2.60 of 255, spread 41.5, 228 levels, 60 ms a
+    frame: pass
+radial-blur           radial-blur.png          mode webgl, 4 stack passes, 64
+    reads a pixel, differs 13.17 of 255, spread 30.6, 196 levels, 90 ms a
+    frame: pass
+zoom-blur             zoom-blur.png            mode webgl, 4 stack passes, 64
+    reads a pixel, differs 19.46 of 255, spread 32.8, 213 levels, 52 ms a
+    frame: pass
+bloom                 bloom.png                mode webgl, 4 stack passes, 97
+    reads a pixel, differs 8.23 of 255, spread 42.7, 230 levels, 224 ms a
+    frame: pass
+halation              halation.png             mode webgl, 4 stack passes, 97
+    reads a pixel, differs 3.58 of 255, spread 43.0, 230 levels, 226 ms a
+    frame: pass
+chromatic-aberration  chromatic-aberration.png mode webgl, 4 stack passes, 9
+    reads a pixel, differs 6.06 of 255, spread 39.0, 227 levels, 26 ms a
+    frame: pass
+chain of eight        chain.png                mode webgl, 13 stack passes,
+    differs 12.80 of 255, spread 33.0, 203 levels, 821 ms a frame: pass
+
+Frames and run text: lab/cap-map/web-a/cap-fx-blur-lens/ (source.png, one
+png for each effect, chain.png, run.txt).
+Command: pnpm --filter @payroll/marketing-fx-blur-lens live
+
+Frame budget at phone size (390 x 844 = 329160 pixels)
+  Cost is held as a number a test checks: each effect takes at most 100
+  texture reads a pixel (66, 20, 96, 50, up to 64, up to 64, 97, 97, 9 as
+  listed above). The chain of eight reads 543 a pixel, about 179 million
+  reads a frame.
+  Measured: each effect alone took 26 to 228 ms a frame and the chain 821
+  ms, on a CPU software renderer. That bounds the cost; it is not a phone
+  GPU figure and no frame rate is claimed. The fast blur takes 20 reads
+  against the gaussian's 66 and ran in about half the time (43 ms against
+  85 ms).
+
+Faults seen in the frames (named, not hidden)
+  - Bloom and halation show faint static grain across the towers: the glow
+    is a sampled estimate (96 taps with a fixed per-pixel rotation). Taps
+    were raised from 72 to 96 after the first look.
+  - The chain frame shows faint horizontal banding in the sky: the stack's
+    buffers are 8 bit and many passes re-round a smooth gradient. A stack
+    limit, not this unit's.
+  Both are in the README under Known limits.
+
+Tests (packages/fx-blur-lens, vitest, real Chromium for the browser files)
+  before the module existed: 3 files fail to load, 0 tests run
+  after: 3 files, 47 tests pass
+    register 11 (the nine register through the stack's own door, repeat is
+    harmless, controls and ranges, bad value refused with its reason, cost
+    budget, eight in a stack, the limit of eight),
+    blurs.browser 19 (edge ramp symmetric and monotonic, light kept, a
+    clear layer's rim not darkened, fast blur near the gaussian, bokeh disc
+    of its radius, progressive band sharp and movable, spin smears sideways
+    and zoom along the radius with the centre kept, each blur on a photo,
+    each at zero is the picture),
+    glow.browser 17 (bloom spills and stops, threshold, intensity, radius,
+    colour, glow round a clear shape; halation warm and tintable; chromatic
+    aberration splits red and blue radially or at an angle and leaves the
+    centre; each on a photo; eight in a row; no-WebGL still fallback).
+  layer-stack, merged base: 5 files, 75 tests pass (unchanged).
+  tsc --noEmit (src, and src+tests+live): clean
+  node tools/check-lines.mjs: line length ok (max 80)
+  node tools/pool.mjs ingest-check: ok
+
+Found while testing, fixed
+  - Progressive blur measured its band position from the bottom (the
+    stack's y is up); it now counts from the top, as a panel expects. A
+    test holds it.
+  - A single-pixel test of bloom at 30 px from a 3 px spot failed: with a
+    sampled gather a pixel can miss the spot. The test now reads a ring
+    average; the limit is in the README.
+
+Shared files touched: pnpm-lock.yaml only (one importer entry for the new
+package, needed for the workspace link to the layer stack). The export
+line asked for in the brief does not apply: this unit has its own package
+and no neighbour's index.ts changed.

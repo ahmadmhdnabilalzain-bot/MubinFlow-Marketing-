@@ -1,14 +1,16 @@
 // What the operator may change without a new build: the limits, the
 // pace, and how a failing job is tried again. Every figure is a
 // setting with its basis written beside it.
+import { MONTH_MAX_RUNS } from "./month-runs";
+
 export type ServiceSettings = {
   /** Steps at once for one client: the pilot's own side-by-side bound
    * (six), each step a model session of its own. */
   perClient: number;
   /** Steps at once in all: two clients' worth. */
   inAll: number;
-  /** Agent runs a day for one client, by the Gulf date: the
-   * orchestrator's own bound for one walk, taken for a day. */
+  /** Agent runs a day for one client, by the Gulf date: a whole
+   * package 2 month is made in the first day (month-runs.ts). */
   runsPerDay: number;
   /** Agent runs in one turn of one client: four batches of six, so one
    * client cannot hold the process while others wait. */
@@ -25,7 +27,7 @@ export type ServiceSettings = {
 };
 
 export const SERVICE_DEFAULTS: Readonly<ServiceSettings> = {
-  perClient: 6, inAll: 12, runsPerDay: 100, runsPerTurn: 24,
+  perClient: 6, inAll: 12, runsPerDay: MONTH_MAX_RUNS, runsPerTurn: 24,
   idleSeconds: 30, leaseSeconds: 60, retryMinutes: [15, 60, 240],
   heartbeatSeconds: 120,
 };
@@ -37,6 +39,7 @@ export function serviceSettings(own: Partial<ServiceSettings> = {}):
   const out = { ...SERVICE_DEFAULTS, retryMinutes:
     [...SERVICE_DEFAULTS.retryMinutes] };
   for (const k of Object.keys(own) as (keyof ServiceSettings)[]) {
+    if (!Object.hasOwn(SERVICE_DEFAULTS, k)) continue;
     const v = own[k];
     if (k === "retryMinutes") {
       if (Array.isArray(v) && v.length > 0 && v.every(whole)) {
@@ -53,12 +56,12 @@ const whole = (v: unknown): v is number =>
 
 /** One client's own rules the service reads: how long silence waits, and
  * the zone of its clock. The application writes them; the default is
- * the day and the Gulf. */
+ * two days and the Gulf. */
 export type ClientRules = {
   silenceHours: number | "never";
   timeZone: string;
 };
 
 export const CLIENT_RULES_DEFAULT: Readonly<ClientRules> = {
-  silenceHours: 24, timeZone: "Asia/Dubai",
+  silenceHours: 48, timeZone: "Asia/Dubai",
 };

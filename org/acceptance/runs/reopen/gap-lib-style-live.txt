@@ -1,0 +1,116 @@
+filed: 2026-12-21
+live re-run for gap-lib-style (free, no paid call)
+$ node --import tsx tools/gap-lib-style-run.mjs <out>
+built scene-sky
+built scene-coast
+built scene-terrain
+built scene-interior
+built scene-abstract
+built scene-dunes
+built scene-skyline
+built scene-studio
+built scene-arcade
+built scene-oasis
+built scene-creek
+built scene-fort
+built scene-gallery
+built shader-particles-1
+built shader-particles-2
+built shader-particles-3
+built shader-lines-1
+built shader-lines-2
+built shader-lines-3
+built shader-ripples-1
+built shader-ripples-2
+built shader-ripples-3
+built shader-waves-1
+built shader-waves-2
+built shader-waves-3
+built style-gulf-editorial
+built style-dune-minimal
+built style-lagoon-clinic
+built style-midnight-atelier
+built style-rose-salon
+built style-souk-ledger
+built style-atlas-bold
+built style-quiet-gallery
+built style-harbour-navy
+built style-orchard-fresh
+built style-void-signal
+built story
+{"page":"scene-sky","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.1841,"bytes":10960,"sha256":"ab9c4a978d4b4309"}
+{"page":"scene-sky","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.1632,"bytes":27470,"sha256":"a0d75f744eb72b13"}
+{"page":"scene-coast","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.1915,"bytes":9158,"sha256":"eecdc2311999205c"}
+{"page":"scene-coast","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.2006,"bytes":15842,"sha256":"ff9128d8889e1a9e"}
+{"page":"scene-terrain","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.162,"bytes":9392,"sha256":"deb897f9cce3a30e"}
+{"page":"scene-terrain","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.1619,"bytes":18408,"sha256":"04543e396be3cc34"}
+{"page":"scene-interior","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.2536,"bytes":9484,"sha256":"d2f532761fb4bb9d"}
+{"page":"scene-interior","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.1998,"bytes":17960,"sha256":"e2666c8438880005"}
+{"page":"scene-abstract","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.1234,"bytes":10192,"sha256":"69e567cfab5f3bfd"}
+{"page":"scene-abstract","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.1349,"bytes":26264,"sha256":"ea3e0dffb0c02273"}
+{"page":"scene-dunes","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.1538,"bytes":9524,"sha256":"21dc577ffdc7636e"}
+{"page":"scene-dunes","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.1628,"bytes":19442,"sha256":"8afd6225c5cadfc4"}
+{"page":"scene-skyline","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.1361,"bytes":9818,"sha256":"21bf1c361ecb4230"}
+{"page":"scene-skyline","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.1327,"bytes":18236,"sha256":"660f86ca3458b698"}
+{"page":"scene-studio","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.2085,"bytes":9174,"sha256":"3a6a03bde88f310f"}
+{"page":"scene-studio","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.2069,"bytes":15116,"sha256":"da7e20d66976b942"}
+{"page":"scene-arcade","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.224,"bytes":8604,"sha256":"e51aca46ce249090"}
+{"page":"scene-arcade","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.2295,"bytes":19888,"sha256":"3986e9d59159dd33"}
+{"page":"scene-oasis","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.1619,"bytes":9318,"sha256":"91d363905019779b"}
+{"page":"scene-oasis","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.1694,"bytes":20512,"sha256":"f7e8e97b0343f4a4"}
+{"page":"scene-creek","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.1809,"bytes":10092,"sha256":"b04b8e3e23cc754c"}
+{"page":"scene-creek","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.185,"bytes":21832,"sha256":"3b2ddddd91d1907c"}
+{"page":"scene-fort","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.1481,"bytes":9128,"sha256":"81739d672f444016"}
+{"page":"scene-fort","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.1494,"bytes":17018,"sha256":"2a6dc54dafc89df3"}
+{"page":"scene-gallery","blocks":["env-scene"],"gzip":203274,"size":"390x844","states":["mounted"],"errors":[],"std":0.3356,"bytes":8450,"sha256":"f9c1b46f7a99753f"}
+{"page":"scene-gallery","blocks":["env-scene"],"gzip":203274,"size":"1440x900","states":["mounted"],"errors":[],"std":0.3534,"bytes":17738,"sha256":"54aec04303407e70"}
+{"page":"shader-particles-1","blocks":["shader-particles"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.0716,"bytes":13236,"sha256":"7c5325518a2e9981"}
+{"page":"shader-particles-1","blocks":["shader-particles"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.0529,"bytes":36908,"sha256":"c202546747f23d1b"}
+{"page":"shader-particles-2","blocks":["shader-particles"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.1005,"bytes":15834,"sha256":"1db9c0cd58be1c12"}
+{"page":"shader-particles-2","blocks":["shader-particles"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.0908,"bytes":46160,"sha256":"818bf946722faabe"}
+{"page":"shader-particles-3","blocks":["shader-particles"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.0694,"bytes":11534,"sha256":"86fc2fd24d51d9d6"}
+{"page":"shader-particles-3","blocks":["shader-particles"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.0456,"bytes":30234,"sha256":"5d2e641ebbaa29cc"}
+{"page":"shader-lines-1","blocks":["shader-lines"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.2379,"bytes":67726,"sha256":"30ccadcfcb37fa36"}
+{"page":"shader-lines-1","blocks":["shader-lines"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.2033,"bytes":164970,"sha256":"1c145ab4617ab0b7"}
+{"page":"shader-lines-2","blocks":["shader-lines"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.2023,"bytes":78620,"sha256":"3e6c8f89c1709f38"}
+{"page":"shader-lines-2","blocks":["shader-lines"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.1694,"bytes":211224,"sha256":"e28e25c3fbbd525b"}
+{"page":"shader-lines-3","blocks":["shader-lines"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.1962,"bytes":41162,"sha256":"cf8eadbb7715830a"}
+{"page":"shader-lines-3","blocks":["shader-lines"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.1609,"bytes":99232,"sha256":"5622c484b9e5bf69"}
+{"page":"shader-ripples-1","blocks":["shader-ripples"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.1816,"bytes":12220,"sha256":"e73b7197207b16ad"}
+{"page":"shader-ripples-1","blocks":["shader-ripples"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.1103,"bytes":22336,"sha256":"0fa91b04bbee0f16"}
+{"page":"shader-ripples-2","blocks":["shader-ripples"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.1977,"bytes":10796,"sha256":"4f2fc6b110245763"}
+{"page":"shader-ripples-2","blocks":["shader-ripples"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.1167,"bytes":17878,"sha256":"2a6ea1a9b44e1722"}
+{"page":"shader-ripples-3","blocks":["shader-ripples"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.1591,"bytes":14808,"sha256":"afc1afdddf169153"}
+{"page":"shader-ripples-3","blocks":["shader-ripples"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.0991,"bytes":27786,"sha256":"1318797adb0dc9f0"}
+{"page":"shader-waves-1","blocks":["shader-waves"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.2349,"bytes":9090,"sha256":"28b8a1a6155824af"}
+{"page":"shader-waves-1","blocks":["shader-waves"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.2335,"bytes":13610,"sha256":"677e19ee55137069"}
+{"page":"shader-waves-2","blocks":["shader-waves"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.237,"bytes":9336,"sha256":"4ab5b9d8368a7e74"}
+{"page":"shader-waves-2","blocks":["shader-waves"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.2505,"bytes":15292,"sha256":"8a60bdf380c5ae1d"}
+{"page":"shader-waves-3","blocks":["shader-waves"],"gzip":40322,"size":"390x844","states":["mounted","mounted","mounted"],"errors":[],"std":0.2681,"bytes":7874,"sha256":"e6bb5b21d515c9df"}
+{"page":"shader-waves-3","blocks":["shader-waves"],"gzip":40322,"size":"1440x900","states":["mounted","mounted","mounted"],"errors":[],"std":0.2838,"bytes":13982,"sha256":"62abe56a7a2e9d0d"}
+{"page":"style-gulf-editorial","blocks":["style-system","shader-particles"],"gzip":43061,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.3472,"bytes":11314,"sha256":"555d8e79274779
+{"page":"style-gulf-editorial","blocks":["style-system","shader-particles"],"gzip":43061,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.3696,"bytes":17154,"sha256":"33abeb22bbe19
+{"page":"style-dune-minimal","blocks":["style-system","shader-waves"],"gzip":43060,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.287,"bytes":13218,"sha256":"c7208a2367864088"}
+{"page":"style-dune-minimal","blocks":["style-system","shader-waves"],"gzip":43060,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.2888,"bytes":23708,"sha256":"44e290c5fd718db7"}
+{"page":"style-lagoon-clinic","blocks":["style-system","shader-ripples"],"gzip":43061,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.3569,"bytes":13382,"sha256":"53c58a9e6c3c987d"
+{"page":"style-lagoon-clinic","blocks":["style-system","shader-ripples"],"gzip":43061,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.389,"bytes":19342,"sha256":"9bdc0b31753a64be"
+{"page":"style-midnight-atelier","blocks":["style-system","shader-particles"],"gzip":43061,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.1417,"bytes":15346,"sha256":"f11394978cfd
+{"page":"style-midnight-atelier","blocks":["style-system","shader-particles"],"gzip":43061,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.1258,"bytes":32406,"sha256":"9e1dffb7e7e
+{"page":"style-rose-salon","blocks":["style-system","shader-waves"],"gzip":43060,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.3112,"bytes":10822,"sha256":"6d8cbf47a82898b9"}
+{"page":"style-rose-salon","blocks":["style-system","shader-waves"],"gzip":43060,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.3218,"bytes":18808,"sha256":"d2d185edac27d4b6"}
+{"page":"style-souk-ledger","blocks":["style-system","shader-lines"],"gzip":43061,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.2576,"bytes":44940,"sha256":"fe6afb37164e75b9"}
+{"page":"style-souk-ledger","blocks":["style-system","shader-lines"],"gzip":43061,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.2811,"bytes":144182,"sha256":"c90ed3972b061e65"}
+{"page":"style-atlas-bold","blocks":["style-system","shader-waves"],"gzip":43060,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.3117,"bytes":21326,"sha256":"6a13609ec36dd007"}
+{"page":"style-atlas-bold","blocks":["style-system","shader-waves"],"gzip":43060,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.3317,"bytes":46826,"sha256":"c83c52e890718dfa"}
+{"page":"style-quiet-gallery","blocks":["style-system","shader-lines"],"gzip":43061,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.3601,"bytes":22468,"sha256":"6c10688bcc3fad76"}
+{"page":"style-quiet-gallery","blocks":["style-system","shader-lines"],"gzip":43061,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.3698,"bytes":52168,"sha256":"8275531d2731e75a"}
+{"page":"style-harbour-navy","blocks":["style-system","shader-lines"],"gzip":43061,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.3091,"bytes":51116,"sha256":"befbfae297dab5da"}
+{"page":"style-harbour-navy","blocks":["style-system","shader-lines"],"gzip":43061,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.325,"bytes":148404,"sha256":"cd94615fb1d69a51"}
+{"page":"style-orchard-fresh","blocks":["style-system","shader-particles"],"gzip":43061,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.3907,"bytes":14392,"sha256":"5a7642ffee4248e
+{"page":"style-orchard-fresh","blocks":["style-system","shader-particles"],"gzip":43061,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.4034,"bytes":27024,"sha256":"9183929ff5a768
+{"page":"style-void-signal","blocks":["style-system","shader-ripples"],"gzip":43061,"size":"390x844","states":["mounted","mounted"],"errors":[],"std":0.1655,"bytes":17996,"sha256":"8b3b20bbd8ef528d"}
+{"page":"style-void-signal","blocks":["style-system","shader-ripples"],"gzip":43061,"size":"1440x900","states":["mounted","mounted"],"errors":[],"std":0.1525,"bytes":39024,"sha256":"fdc2657245fa8083"}
+{"page":"story","blocks":["feature-story"],"gzip":96241,"size":"390x844","states":["mounted"],"errors":[],"std":0.3445,"bytes":28850,"sha256":"46d5f146b56af854"}
+{"page":"story","blocks":["feature-story"],"gzip":96241,"size":"1440x900","states":["mounted"],"errors":[],"std":0.3218,"bytes":46662,"sha256":"59841077fb4e1db2"}
+wrote 77 rows
+exit 0

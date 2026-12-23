@@ -63,6 +63,10 @@ function slot(
   rest: boolean,
 ): StudioNode {
   const place = at.place;
+  // An emptied place of a count down takes no room at rest.
+  if (rest && ch === ' ') {
+    return { key: `k${i}`, tag: 'div', style: { width: 0 } };
+  }
   const lang = pr.digits === 'eastern' ? 'ar' : 'en';
   const st = textStyle(ctx, lang, px, { color: pr.color });
   const wide = `${place === null ? MARK : slotOf(pr.digits)}em`;
@@ -93,7 +97,11 @@ function slot(
 
 function render(pr: Props, ctx: Ctx): StudioNode[] {
   const lang = pr.digits === 'eastern' ? 'ar' : 'en';
-  const final = fmt(pr.to, pr.decimals, 'western');
+  // Places for the longer end, so a count down shows its start.
+  const [a, b] = [pr.from, pr.to].map((n) => fmt(n, pr.decimals, 'western'));
+  const final = (a as string).length > (b as string).length
+    ? a as string : b as string;
+  const end = (b as string).padStart(final.length, ' ');
   const font = pickFont(ctx.fonts, lang, 700);
   const dw = slotOf(pr.digits);
   const em = [...final].reduce((n, c) => n + (/[0-9]/.test(c) ? dw
@@ -105,7 +113,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const pl = places(final);
   const rest = ctx.frame >= pr.delay + pr.duration;
   const row: StudioNode = { key: 'num', tag: 'div', children: [...final]
-    .map((c, i) => slot(pr, ctx, c, { place: pl[i] ?? null,
+    .map((c, i) => slot(pr, ctx, rest ? end[i] ?? c : c, { place: pl[i] ?? null,
       left: pl[i - 1] ?? 0 }, i, px * font.scale, lh, v, rest)),
   style: { display: 'flex', flexDirection: 'row', direction: 'ltr',
     fontSize: px * font.scale, justifyContent: 'center' } };

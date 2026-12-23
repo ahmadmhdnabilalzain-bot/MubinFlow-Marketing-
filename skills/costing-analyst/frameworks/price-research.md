@@ -17,9 +17,9 @@ study](../playbooks/run-a-price-study.md).
 
 ## What the study can change
 
-- The scope of a variant: a client's fair-price range tops out at AED
-  9,000 a month and the full package prices at AED 14,000; build a
-  variant whose fixed price lands inside the range.
+- The scope of a variant: a client's fair-price range tops out below the
+  full package's reference level; build a variant that lands inside
+  the range.
 - The tier names and steps ([price ladder and cuts](
   price-ladder-and-cuts.md)).
 - Which feature to add or drop: conjoint shows what buyers trade off.
@@ -75,8 +75,8 @@ where the fewest people reject the price from either side [S5828].
 **Starting point.**
 
 1. Write the four questions in the respondent's language, one sentence of
-   package description above them, and the price unit stated (a month, in
-   AED, no VAT charged).
+   package description above them, and the price unit stated (a month, as an
+   index of the reference level, no VAT line).
 2. Collect at least 100 respondents `[judgment]`; below 50 the curves
    are noise.
 3. Drop illogical rows (too cheap above cheap, or expensive below cheap):
@@ -96,8 +96,8 @@ optimal point as the price to charge. Here it is a check on the rule
 price, nothing more.
 
 **Ran here.** On a fictional 12-respondent file for a monthly social
-package in AED thousands, the script returned marginal cheapness 7,
-optimal point 7, indifference 9.5, marginal expensiveness 10; the sample
+package as an index, the script returned marginal cheapness 50,
+optimal point 50, indifference 68, marginal expensiveness 71; the sample
 is far below 100 and the numbers only prove the arithmetic.
 
 ## Gabor-Granger

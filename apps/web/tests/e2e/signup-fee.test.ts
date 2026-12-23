@@ -13,7 +13,7 @@ beforeAll(async () => {
   const r = spawnSync("npx", ["tsx", "scripts/set-study-fee.ts", folder,
     "250.00"], { cwd: WEB, encoding: "utf8" });
   if (r.status !== 0) throw new Error(r.stderr || r.stdout);
-  app = await startApp(folder, 3132, { MARKETING_SIGNUP: "scripted" });
+  app = await startApp(folder, 3133, { MARKETING_SIGNUP: "scripted" });
   browser = await chromium.launch();
 }, 300_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
@@ -23,14 +23,14 @@ type Page = import("playwright").Page;
 async function signUp(p: Page, email: string, business: string) {
   await p.goto(`${app.url}/sign-up`);
   await p.fill("#email", email);
-  await p.click("button[type=submit]");
+  await p.click("form:has(#email) button[type=submit]");
   const note = await p.locator("[data-testid=scripted-note]").innerText();
   await p.fill("#code", /\d{6}/.exec(note)![0]);
-  await p.click("button[type=submit]");
+  await p.click("form:has(#code) button[type=submit]");
   await p.fill("#business", business);
   await p.fill("#mobile", "050 000 0001");
   await p.check("input[name=accept]");
-  await p.click("button[type=submit]");
+  await p.click("form:has(#business) button[type=submit]");
   await p.waitForURL(/\/checkout\/[^/?]+$/);
 }
 

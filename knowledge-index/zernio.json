@@ -2,15 +2,16 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"07a1060f3e",
+   "hash":"55c041a9fa",
    "tags":[
-   "read","post","client","accounts","platform","media","time","comments"
+   "read","post","client","accounts","platform","comments","connect",
+   "media"
   ],"sections":[
    [16,1,"Zernio"],
    [18,2,"What this pack is for"],
-   [37,2,"How to use it"],
-   [47,2,"Operating principles"],
-   [64,2,"Router"]
+   [40,2,"How to use it"],
+   [50,2,"Operating principles"],
+   [68,2,"Router"]
   ]},
   {"file":
    "account-model.md",
@@ -30,7 +31,7 @@
   ]},
   {"file":
    "advanced-methods.md",
-   "hash":"03d2ebd17a",
+   "hash":"e6b68676fc",
    "tags":[
    "posting","prevents","platforms","slot","client","month","read",
    "accounts"
@@ -53,7 +54,7 @@
   ]},
   {"file":
    "analytics.md",
-   "hash":"b9e3727c40",
+   "hash":"fd9f3a9f0e",
    "tags":[
    "posts","analytics","read","hours","platform","accounts","likes",
    "client"
@@ -72,7 +73,7 @@
   ]},
   {"file":
    "captions-and-first-comment.md",
-   "hash":"68f5f20757",
+   "hash":"894339d603",
    "tags":[
    "captions","links","comment","limits","first","platforms","post",
    "counts"
@@ -84,26 +85,26 @@
    [35,2,"Fitting one piece"],
    [49,2,"Where a link goes"],
    [63,2,"The first comment"],
-   [75,2,"Failure modes"]
+   [76,2,"Failure modes"]
   ]},
   {"file":
    "comments-api.md",
-   "hash":"4b40b44d44",
+   "hash":"238ce1fcd1",
    "tags":[
-   "replying","comments","message","client","event","post","s14600",
-   "reading"
+   "replying","comments","message","event","post","s14600","client",
+   "messages"
   ],"sections":[
    [1,1,"Comments: reading, replying, and the comment-received e…"],
    [5,2,"When to read"],
-   [13,2,"Map"],
-   [19,2,"Owner rule first"],
-   [32,2,"Read"],
-   [54,2,"Reply"],
-   [90,2,"The event"],
-   [116,2,"Direct messages"],
-   [159,2,"Rate limits"],
-   [176,2,"Traps"],
-   [190,2,"Choosing"]
+   [14,2,"Map"],
+   [20,2,"Owner rule first"],
+   [33,2,"Read"],
+   [55,2,"Reply"],
+   [91,2,"The event"],
+   [117,2,"Direct messages"],
+   [160,2,"Rate limits"],
+   [177,2,"Traps"],
+   [191,2,"Choosing"]
   ]},
   {"file":
    "connect-flow.md",
@@ -161,10 +162,10 @@
   ]},
   {"file":
    "examples-b2b-gym.md",
-   "hash":"85083ecb22",
+   "hash":"f76ea5ec49",
    "tags":[
-   "posts","page","clients","linkedin","times","account","document",
-   "week"
+   "posts","page","linkedin","times","account","clients","analytics",
+   "document"
   ],"sections":[
    [1,1,"Worked examples: a B2B firm and a gym (invented clients)"],
    [8,2,"Example 3: Mizan Logistics Consulting, Abu Dhabi (B2B f…"],
@@ -173,16 +174,16 @@
   ]},
   {"file":
    "examples-cafe-clinic.md",
-   "hash":"539aaa7c8b",
+   "hash":"f57032e1b1",
    "tags":[
    "comments","posts","replies","instagram","platforms","accounts",
-   "clients","clinic"
+   "clients","google"
   ],"sections":[
    [1,1,"Worked examples: a café and a clinic (invented clients)"],
    [8,2,"Example 1: Sidra Roastery, Dubai (café)"],
    [62,2,"Example 2: Al Noor Dental Clinic, Sharjah (clinic)"],
-   [107,2,"Example 3: Sidra Roastery says yes to replies (added 20…"],
-   [136,2,"Choosing, as the examples show"]
+   [107,2,"Example 3: Sidra Roastery orders ads management with re…"],
+   [137,2,"Choosing, as the examples show"]
   ]},
   {"file":
    "facebook-posting.md",
@@ -201,7 +202,7 @@
   ]},
   {"file":
    "instagram-posting.md",
-   "hash":"4af1b91c9f",
+   "hash":"690ed4045e",
    "tags":[
    "post","story","reel","videos","instagram","read","carousel","caption"
   ],"sections":[
@@ -211,13 +212,13 @@
    [17,2,"Quick limits"],
    [31,2,"Formats"],
    [45,2,"Fields that change the post"],
-   [74,2,"Decision rules for a UAE client"],
-   [85,2,"The 100-post window"],
-   [92,2,"Failure modes"]
+   [75,2,"Decision rules for a UAE client"],
+   [86,2,"The 100-post window"],
+   [93,2,"Failure modes"]
   ]},
   {"file":
    "limits-against-native.md",
-   "hash":"a8bc403c48",
+   "hash":"bc4bb2cb70",
    "tags":[
    "post","page","sticker","through","edit","link","client","stories"
   ],"sections":[
@@ -250,7 +251,7 @@
   ]},
   {"file":
    "other-platforms-posting.md",
-   "hash":"f433126828",
+   "hash":"c8659f7da4",
    "tags":[
    "post","text","video","characters","google","linkedin","platform",
    "threads"
@@ -270,22 +271,22 @@
   ]},
   {"file":
    "playbook-schedule-a-month.md",
-   "hash":"4e69686704",
+   "hash":"b58984cc46",
    "tags":[
-   "posts","client","platforms","done","time","account","client's",
-   "first"
+   "posts","client","platforms","done","accounts","time","month",
+   "client's"
   ],"sections":[
    [1,1,"Playbook: from brief to hand-in, scheduling a client's …"],
    [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [19,2,"Steps"],
-   [65,2,"Decision points"],
-   [82,2,"Choosing"],
-   [99,2,"Safe-stop"],
-   [105,2,"Quality gate"],
-   [114,2,"Output"],
-   [120,2,"Failure modes"],
-   [128,2,"Effort"]
+   [14,2,"Inputs"],
+   [21,2,"Steps"],
+   [68,2,"Decision points"],
+   [84,2,"Choosing"],
+   [101,2,"Safe-stop"],
+   [107,2,"Quality gate"],
+   [116,2,"Output"],
+   [122,2,"Failure modes"],
+   [130,2,"Effort"]
   ]},
   {"file":
    "posting-request.md",
@@ -306,17 +307,18 @@
   ]},
   {"file":
    "pricing-and-cost.md",
-   "hash":"4e4e4f3ddf",
+   "hash":"b4e4681fdf",
    "tags":[
-   "accounts","cost","client","counts","price","bills","month","client's"
+   "accounts","cost","client","price","counts","bills","service",
+   "client's"
   ],"sections":[
    [1,1,"Pricing and the cost of a client's month"],
-   [5,2,"When to read"],
-   [12,2,"Map"],
-   [17,2,"What Zernio charges"],
-   [41,2,"The cost of one client"],
-   [66,2,"The cost check"],
-   [82,2,"Failure modes"]
+   [11,2,"When to read"],
+   [18,2,"Map"],
+   [23,2,"What Zernio charges"],
+   [47,2,"The cost of one client"],
+   [72,2,"The cost check"],
+   [88,2,"Failure modes"]
   ]},
   {"file":
    "rate-limits-and-caps.md",
@@ -355,20 +357,20 @@
   ]},
   {"file":
    "scopes-and-access.md",
-   "hash":"44991e89ae",
+   "hash":"a190894c01",
    "tags":[
    "account","read","posting","scopes","analytics","comments","connect",
    "areas"
   ],"sections":[
    [1,1,"Scopes and access levels"],
    [5,2,"When to read"],
-   [11,2,"Map"],
-   [17,2,"The five areas"],
-   [34,2,"Posting only (the scheduling service)"],
-   [63,2,"Read-only"],
-   [81,2,"Presets on the client's side"],
-   [89,2,"Parking"],
-   [98,2,"Failure modes"]
+   [12,2,"Map"],
+   [18,2,"The five areas"],
+   [35,2,"Posting only (the content creation and scheduling servi…"],
+   [65,2,"Read-only"],
+   [83,2,"Presets on the client's side"],
+   [91,2,"Parking"],
+   [100,2,"Failure modes"]
   ]},
   {"file":
    "sources.md",
@@ -447,7 +449,7 @@
   ]},
   {"file":
    "time-zones-gulf.md",
-   "hash":"bfa46cb49a",
+   "hash":"54df2b89a9",
    "tags":[
    "time","timezone","read","grid","zones","queue","post","scheduledfor"
   ],"sections":[
@@ -465,7 +467,7 @@
   ]},
   {"file":
    "webhooks.md",
-   "hash":"970ec04f43",
+   "hash":"64b8f8c003",
    "tags":[
    "events","post","account","s14604","platform","webhooks","endpoints",
    "every"

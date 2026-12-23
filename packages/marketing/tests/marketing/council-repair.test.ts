@@ -39,11 +39,11 @@ function flaky(m: M, bad: (phase: string) => string | undefined,
     return m.ask(a);
   } };
 }
-/** The member's own draft answer with a layout name over 80 characters
+/** The member's own draft answer with a runaway layout line
  * (a list that is too long: code cannot cut words, so it is asked). */
 const longLayout = (m: M) => (text: string) => {
   const o = JSON.parse(text) as { concepts: { layout: string[] }[] };
-  o.concepts.forEach((c) => { c.layout[0] = "x".repeat(90); });
+  o.concepts.forEach((c) => { c.layout[0] = "x".repeat(100_001); });
   return JSON.stringify(o);
 };
 const slip = (p: string) => p === "draft" ? "not json at all" : undefined;
@@ -58,6 +58,14 @@ describe("a repair turn for a shape or reading slip", () => {
     const a = flaky(base, () => undefined);
     const ask = a.ask;
     a.ask = async (x) => {
+      if (x.phase === "draft" && x.prompt.includes("FIELD REPAIR")) {
+        a.asks.push({ phase: x.phase, prompt: x.prompt });
+        // LEDGER 4xx: only the faulty fields come back, each to be fixed
+        const paths = [...x.prompt.matchAll(/^- (\S+): now/gm)]
+          .map((q) => q[1]!);
+        return { text: JSON.stringify(Object.fromEntries(paths.map((q) =>
+          [q, "A short line"]))), costUsd: 0.01 };
+      }
       const got = await ask(x);
       return x.phase === "draft" && !x.prompt.includes(REPAIRED)
         ? { ...got, text: longLayout(base)(got.text) } : got;
@@ -68,10 +76,10 @@ describe("a repair turn for a shape or reading slip", () => {
     expect(r.repairs).toHaveLength(1);
     const [f] = r.repairs!;
     expect(f).toMatchObject({ seat: "alpha", phase: "draft", fixed: true });
-    expect(f!.problem).toMatch(/layout.*80/);
+    expect(f!.problem).toMatch(/layout.*100000/);
     expect(drafts(a)).toHaveLength(2);
-    expect(drafts(a)[1]!.prompt).toContain(REPAIRED);
-    expect(drafts(a)[1]!.prompt).toContain(f!.problem);
+    expect(drafts(a)[1]!.prompt).toContain("FIELD REPAIR");
+    expect(drafts(a)[1]!.prompt).toMatch(/layout/);
     expect(r.drafts.some((d) => d.drafter === "alpha")).toBe(true);
     expect(r.seats[0]!.failures).toEqual([]);
     expect(MarketingCouncilRun.safeParse(r).success).toBe(true);

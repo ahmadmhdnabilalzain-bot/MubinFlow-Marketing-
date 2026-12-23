@@ -1,5 +1,8 @@
 import { checkCopyFor, getCopyLimit } from
   "@payroll/marketing-delivery-profiles";
+import { cityById } from "@payroll/marketing-field-library";
+import { marketingVisibleOf as seen } from
+  "@payroll/marketing-social-templates";
 import type { PieceSpec } from "@payroll/marketing-package-plan";
 import type { Network, Piece } from "./types";
 
@@ -11,11 +14,24 @@ export interface Words {
 const tag = (t: string) => "#" + t.replace(/^#+/, "")
   .replace(/[^\p{L}\p{N}_]/gu, "");
 
-/** Brand tags, then the kind's own, no repeats, up to the network's
- * hashtag limit (a limit the profiles hold as data). */
+/** The client's emirate, in the piece's first language. */
+function placeOf(p: Piece): string {
+  const city = p.emirate ? cityById(p.emirate) : undefined;
+  if (!city) return "";
+  return p.spec.languages[0] === "ar" ? city.ar.replace(/ /g, "_") : city.en;
+}
+
+/** A subject longer than a few words makes no hashtag. */
+function subjectOf(p: Piece): string {
+  const s = p.subject?.trim() ?? "";
+  return s.split(/\s+/).length > 3 || s.length > 30 ? "" : s;
+}
+
+/** Brand tags, the client's emirate and subject, then the kind, no
+ * repeats, up to the network's hashtag limit (the profiles' data). */
 function tagsOf(p: Piece): string[] {
-  const own = [...p.brandTags, p.spec.kind, "Dubai"].map(tag)
-    .filter((t) => t.length > 1);
+  const own = [...p.brandTags, placeOf(p), subjectOf(p), p.spec.kind]
+    .map(tag).filter((t) => t.length > 1);
   const max = getCopyLimit(LIMIT[p.network])?.hashtagsMax ?? 30;
   return [...new Set(own)].slice(0, max);
 }
@@ -25,8 +41,9 @@ const LIMIT: Record<Network, string> = { instagram: "instagram.caption",
 
 /** What the picture says to someone who cannot see it. */
 function altOf(s: PieceSpec): string {
-  const pics = s.beats.map((b) => b.picture.trim()).filter(Boolean);
-  const lead = s.cover.trim();
+  const pics = s.beats.map((b) => seen(b.picture).trim())
+    .filter(Boolean);
+  const lead = seen(s.cover).trim();
   const body = s.kind === "carousel"
     ? pics.map((x, i) => `Slide ${i + 1}: ${x}.`).join(" ")
     : (pics[0] ?? "") + ".";
@@ -40,15 +57,16 @@ export function wordsOf(p: Piece): Words {
     // Instagram takes no caption on a story (connect-meta refuses one).
     return { caption: "", hashtags: [], altText: altOf(s), title: null };
   }
-  const last = s.beats.at(-1)?.text.trim() ?? "";
-  const lines = [s.hook.trim(), last && last !== s.hook.trim() ? last
+  const hook = seen(s.hook).trim();
+  const last = seen(s.beats.at(-1)?.text ?? "").trim();
+  const lines = [hook, last && last !== hook ? last
     : ""].filter(Boolean);
   const hashtags = tagsOf(p);
   const body = lines.join("\n\n");
   const caption = p.network === "youtube" ? body
     : `${body}\n\n${hashtags.join(" ")}`;
   return { caption, hashtags, altText: altOf(s),
-    title: p.network === "youtube" ? s.hook.trim() : null };
+    title: p.network === "youtube" ? hook : null };
 }
 
 /** The first published limit the words break, or undefined. */

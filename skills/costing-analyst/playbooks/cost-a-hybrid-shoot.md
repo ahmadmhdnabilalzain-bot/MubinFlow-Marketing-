@@ -24,8 +24,8 @@ The quotes in hand (supplier, figure, validity); the shot list; the
 5. Ask the Account Manager to reconfirm each quote the day the
    proposal goes out. Done when the ask is written.
 6. Add no contingency to the sheet or proposal (a kept-apart shoot
-   budget may hold one). Done when an overrun is described as a change
-   order against its quote.
+   budget may hold one). Done when an overrun is described as a new order
+   against its quote.
 7. Add no handling fee and work out no figure for one (4ch). Done
    when no fee line or number is on the sheet.
 8. Write the note: the package is not API-led, the price covers what
@@ -38,7 +38,7 @@ The quotes in hand (supplier, figure, validity); the shot list; the
   fresh one; no stale figure goes to the client.
 
 ## Quality gate
-Seedance is on generated seconds only; apart lines are outside the
+Happy Wan is on generated seconds only; apart lines are outside the
 total and not multiplied; each has a validity.
 
 ## Output

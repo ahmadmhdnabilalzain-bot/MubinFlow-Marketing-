@@ -1,0 +1,14 @@
+filed: 2026-12-21
+checks re-run for gap-lib-3d
+
+$ (.) node --test tools/env-scene-library.test.mjs tools/web-orders.test.mjs
+exit 0
+# tests 12
+# pass 12
+# fail 0
+# skipped 0
+
+$ (packages/env-scenes) npx vitest run 
+exit 0
+ Test Files  9 passed (9)
+      Tests  194 passed (194)

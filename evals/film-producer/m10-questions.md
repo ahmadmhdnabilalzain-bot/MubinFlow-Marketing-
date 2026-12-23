@@ -128,7 +128,7 @@ Multi-camera with ISO and a sync plan if a day is allowed for the edit;
 two cameras otherwise.
 `film-producer/library/m10/event-and-documentary-plan.md`
 
-### P27 Name the animation gate after which change is a change order.
+### P27 Name the animation gate after which change is a new order.
 The locked animatic.
 `film-producer/library/m10/animation-planning.md`
 
@@ -144,3 +144,33 @@ No primary page was readable on 14 Dec 2026; the method stands.
 ### P30 (selection) Quote of a foreign day rate to fill a gap: use it?
 No. Mark "no UAE quote yet" and ask in writing.
 `film-producer/library/m10/uae-rates-and-drones-today.md`
+
+### P31 (expert) A talent release covers the shoot day only. The client
+  wants a six-month cut-down in a new market. What is the finding?
+A gap in the chain of title: the scope must match the plan, versions
+included. Get the wider grant before release, or replace the element and
+log the replacement.
+`film-producer/library/m10/chain-of-title.md`
+
+### P32 (expert) A generated shot is in the film. What do you save for
+  it in the chain of title, and why on the day it is made?
+The tool, the plan, the date and the tool's terms in force, saved as a
+file with its address and date: the terms can change later.
+`film-producer/library/m10/chain-of-title.md`
+
+### P33 (expert) How do you read a chain-of-title table to find a gap?
+Down the rows: each row's grantee must be the grantor of the next, or
+the film's owner. A row that does not link is a gap to close.
+`film-producer/library/m10/chain-of-title.md`
+
+### P34 (expert) Why is the animatic locked, and what is a change after
+  it?
+Each later stage is built on the one before and costs more to change; a
+change after the locked animatic is a new order.
+`film-producer/library/m10/animation-planning.md`
+
+### P35 (expert) The asset build started before the animatic was locked.
+  What fails, and what should have been done?
+A shot can need a new angle on a finished model. Lock the animatic
+first, then build characters, props and places.
+`film-producer/library/m10/animation-planning.md`

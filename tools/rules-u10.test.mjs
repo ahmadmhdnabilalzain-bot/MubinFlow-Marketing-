@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Rules of ledger build-out unit U10 (LEDGER 4mx): 4hv, 4ic, 4ja, 4jn,
 // 4kg, 4kl, 4ku, 4kv, 4kx, 4kz, 4la. Each test fails when its rule breaks.
 import test from 'node:test';
@@ -26,8 +27,9 @@ const sharp = createRequire(path.join(ROOT,
 test('4hv: the card asks face, QR, language, size; stamp in two', () => {
   const card = read('skills/business-kit-designer/playbooks/'
     + 'make-the-business-card.md');
-  for (const q of [/One face or two/, /QR code or not/,
-    /Language or languages/, /Size: state the UAE standard.*\[S40609\]/s,
+  for (const q of [/Faces: two by default/, /QR code or not/,
+    /Language: English and Arabic by default/,
+    /Size: state the UAE standard.*\[S40609\]/s,
     /approve it or give their own/, /test the\s+code on two phones/]) {
     assert.match(card, q);
   }
@@ -44,11 +46,17 @@ const HOLD = new RegExp('scrapecreators|apify|brightdata|'
   + 'meta.{0,40}(business verification|set-?up)', 'i');
 test('4ic: no TikTok data purchase or Meta set-up step in the org', () => {
   const rows = ['org/artifacts.json', 'org/services.json',
-    'org/prices.json', 'tools/lib/usage-prices.json'];
+    'org/prices.json'];
   for (const f of [...rows, ...files('org/lifecycle')
     .map((x) => `org/lifecycle/${x}`)]) {
     assert.doesNotMatch(read(f), HOLD, `${f} holds a spend on the hold`);
   }
+  // the price table only reads what a vendor charges (4ro): the paid
+  // seam of public figures is priced, never bought; no other vendor of
+  // the hold may appear in it
+  assert.doesNotMatch(read('tools/lib/usage-prices.json'),
+    /apify|brightdata|tiktok.{0,40}(purchase|buy)|meta.{0,40}set-?up/i,
+    'the price table holds a spend on the hold');
   assert.match('TikTok data pack purchase', HOLD);
 });
 
@@ -63,9 +71,13 @@ test('4ja: every never-list item reaches the web agent file', () => {
   const skill = read('skills/web-developer/SKILL.md');
   for (const { id } of items) {
     assert.match(agent, new RegExp(`\\b${id}\\b`), `${id} not in agent`);
-    assert.match(skill, new RegExp(`\\b${id}\\b`), `${id} not in skill`);
   }
+  // the skill names the one never list and links both parts (the ids
+  // live in the guide and are carried by the agent file)
   assert.match(skill, /## Step one: the never list/);
+  assert.match(skill, /checklists\/anti-patterns\.md/);
+  assert.match(skill, /checklists\/anti-patterns-2\.md/);
+  assert.match(skill, /one never list/);
 });
 
 test('4jd: the GPU kit tests are in the repo and pass', () => {

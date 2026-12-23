@@ -1,0 +1,98 @@
+// The client's one message thread (LEDGER 4qt, 4qu, 4qp): the intake
+// chat, the messages we queued (delivery, reminders), the notices that
+// the site is live or still waiting, and the adjustment chat, merged
+// in time order. Pure: the loader reads the records and hands them
+// here, so a test can build a thread from plain facts.
+import { liveNotice } from "@payroll/marketing-site-deploy";
+
+export type Both = { en: string; ar: string };
+export type ThreadKind = "intake" | "adjust" | "delivery" | "reminder"
+  | "site-live" | "site-waiting" | "piece" | "notice";
+export type ThreadEntry = {
+  id: string; at: string; kind: ThreadKind;
+  /** Who speaks: the agent, the client, or the system's own notice. */
+  from: "agent" | "you" | "system";
+  text: Both; job: string | null;
+  /** Not yet read: a notice not opened, or an agent turn that waits
+   * for the client's answer. */
+  unread: boolean;
+  /** A page to open for this entry (a post waiting to be answered). */
+  link: string | null;
+  download: { job: string; version: number; name: string; bytes: number;
+    sha256: string; url: string } | null;
+};
+type Turn = { from: "agent" | "client"; text: string; at: string };
+export type ThreadInput = {
+  intake: { status: string; turns: Turn[] } | null;
+  adjust: { job: string; turns: Turn[]; open: boolean }[];
+  messages: { id: string; job?: string | undefined; reason: string;
+    text: Both; delivery?: string | undefined; at: string;
+    direction: "out" | "in"; read: boolean;
+    link?: string | undefined }[];
+  deliveries: { job: string; version: number; name: string;
+    bytes: number; sha256: string }[];
+  notices: { id: string; kind: "live" | "waiting"; job: string;
+    domain: string; at: string; read: boolean }[];
+};
+
+const same = (t: string): Both => ({ en: t, ar: t });
+export const downloadUrl = (job: string, version: number) =>
+  `/client/messages/download/${encodeURIComponent(job)}/${version}`;
+
+/** An agent turn waits for an answer only while its chat takes one. */
+function turnsOf(kind: "intake" | "adjust", job: string | null,
+  turns: Turn[], open: boolean): ThreadEntry[] {
+  const last = turns.length - 1;
+  return turns.map((t, i) => ({ id: `${kind}:${job ?? "intake"}:${i}`,
+    at: t.at, kind, from: t.from === "agent" ? "agent" : "you",
+    text: same(t.text), job, download: null, link: null,
+    unread: open && t.from === "agent" && i === last }));
+}
+
+/** What a queued message is, by the reason the flow gave it. */
+function kindOf(reason: string): ThreadKind {
+  return reason === "delivery" ? "delivery"
+    : reason === "site-live" ? "site-live"
+      : reason === "site-waiting" ? "site-waiting"
+        : reason === "preview" ? "piece" : reason === "stage" ? "notice"
+          : "reminder";
+}
+
+/** The sender files a `<id>/sent` copy of each message it hands on:
+ * the thread shows the message once, not its copy. */
+const mirror = (id: string) => id.endsWith("/sent");
+
+function messageEntry(m: ThreadInput["messages"][number],
+  by: Map<string, ThreadInput["deliveries"][number]>): ThreadEntry {
+  const d = m.delivery ? by.get(m.delivery) : undefined;
+  return { id: `message:${m.id}`, at: m.at,
+    kind: kindOf(m.reason),
+    from: m.direction === "in" ? "you" : "system", text: m.text,
+    job: m.job ?? null, unread: !m.read, link: m.link ?? null,
+    download: d ? { job: d.job, version: d.version, name: d.name,
+      bytes: d.bytes, sha256: d.sha256,
+      url: downloadUrl(d.job, d.version) } : null };
+}
+
+/** Every entry in time order (ties keep the order they were read). */
+export function buildThread(i: ThreadInput): ThreadEntry[] {
+  const by = new Map(i.deliveries.map((d) =>
+    [`${d.job}/v${d.version}`, d]));
+  const all: ThreadEntry[] = [
+    ...(i.intake ? turnsOf("intake", null, i.intake.turns,
+      i.intake.status === "open") : []),
+    ...i.adjust.flatMap((a) => turnsOf("adjust", a.job, a.turns, a.open)),
+    ...i.messages.filter((m) => !mirror(m.id))
+      .map((m) => messageEntry(m, by)),
+    ...i.notices.map((n): ThreadEntry => ({ id: `notice:${n.id}`,
+      at: n.at, kind: n.kind === "live" ? "site-live" : "site-waiting",
+      from: "system", text: liveNotice(n.kind, n.domain), job: n.job,
+      unread: !n.read, download: null, link: null })),
+  ];
+  return all.map((e, n) => ({ e, n }))
+    .sort((a, b) => a.e.at < b.e.at ? -1 : a.e.at > b.e.at ? 1
+      : a.n - b.n).map((x) => x.e);
+}
+
+export const unreadOf = (e: ThreadEntry[]) =>
+  e.filter((x) => x.unread).length;

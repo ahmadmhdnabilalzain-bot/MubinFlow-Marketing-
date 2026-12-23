@@ -27,7 +27,8 @@ import type { MarketingMove } from "./status";
  * its own steps; a person acts on a screen, and `person` says which
  * kind of person. */
 export type MarketingStep = {
-  kind: Exclude<MarketingMove["kind"], "client-return"> | "start";
+  kind: Exclude<MarketingMove["kind"],
+    "client-return" | "source-corrected"> | "start";
   artifact: MarketingArtifactId;
   version: number;
   /** The period of the document the step is on or starts. */
@@ -139,6 +140,10 @@ function show(d: D, e: Entry): Out {
 
 function release(d: D, e: Entry, r: Row, f: F): Out {
   if (r.releasedBy === "show") return show(d, e);
+  if (r.releasedBy === "agent") {
+    return r.releaseSeat === undefined ? []
+      : [step(d, "release", r.releaseSeat as MarketingAgentId)];
+  }
   if (r.clientApproval === "none" || d.clientApproved) {
     return [person(d, "release")];
   }
@@ -247,7 +252,8 @@ function movesFor(d: D, f: F):
       + waiting(all) });
   }
   if (product && !inScope) {
-    keep = all.filter((s) => CLIENT_SIDE.includes(s.kind));
+    keep = all.filter((s) => CLIENT_SIDE.includes(s.kind)
+      && s.person === "client");
     const lost = all.filter((s) => !keep.includes(s));
     if (lost.length > 0) {
       blocked.push({ ...id, why: "out of scope: it was waiting for "

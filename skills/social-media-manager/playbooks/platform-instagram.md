@@ -172,8 +172,8 @@ Each value below was read again on the Help page named; the figures in
 3. Test risky or new formats as trial reels first. [S66]
 4. Write alt text and a caption with the target keyword in the first
    sentence; put hashtags last, within the limit.
-5. Publish; check the first 30 minutes; reply to every comment in the
-   first hour on posts that carry a question [judgment].
+5. Publish; check the first 30 minutes; a reply to a comment is the ads
+   management service's work (4uo), not this service's [judgment].
 6. Log the post. After 24 hours read reach, saves and shares.
 
 ## Decision points
@@ -237,6 +237,5 @@ assets supplied.
   Reels: not found. Looked at Meta Business Help via search,
   2026-12-11; Instagram's Creators pages not reached.
 
-No platform gives dialect advice; the dialect choice is ours
-(`copywriter` dialect files). Search summaries only; re-read the
-official page before quoting. Arabic lines stay `[4cx pending]`.
+Arabic register and dialect: see
+[arabic register](../frameworks/arabic-register.md).

@@ -9,6 +9,11 @@ import {
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const PHONE = /\+?\d[\d ()-]{6,18}\d/;
 
+const DATE = /(?<!\d)(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}-\d{1,2}-\d{4})(?!\d)/g;
+/** Arabic-Indic and Persian digits, read as 0 to 9. */
+const latin = (t: string) => t.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
+  (d) => String(d.charCodeAt(0) & 0xf));
+
 /** The key: the same client, channel and reference, the same key. */
 export function marketingLeadKey(
   i: Pick<MarketingLeadInput, "client" | "channel" | "ref">):
@@ -24,7 +29,8 @@ const no = (code: "no-contact" | "no-consent-basis" | "bad-lead",
 /** The lead a message or comment makes, or the reason it makes none. */
 export function marketingMakeLead(i: MarketingLeadInput): MarketingLeadAnswer {
   const email = EMAIL.exec(i.text)?.[0];
-  const phone = PHONE.exec(i.text.replace(EMAIL, ""))?.[0]?.trim();
+  const phone = PHONE.exec(latin(i.text).replace(EMAIL, "")
+    .replace(DATE, ";"))?.[0]?.trim();
   if (!email && !phone && !i.handle) {
     return no("no-contact", "the text gives no way to reach the person");
   }
@@ -43,7 +49,7 @@ export function marketingMakeLead(i: MarketingLeadInput): MarketingLeadAnswer {
     ...(email ? { email } : {}),
     ...(phone ? { phone } : {}),
     ...(i.handle ? { handle: i.handle } : {}),
-    note: i.text.slice(0, 500),
+    note: i.text,
     consent: { basis: i.basis, at: i.at },
   });
   return lead.success ? { ok: true, lead: lead.data }

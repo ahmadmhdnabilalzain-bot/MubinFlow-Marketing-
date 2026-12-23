@@ -33,9 +33,8 @@ Inputs: `audit.json` and `audit.md`; the client brief and goals.
 - The audit's level is not a priority; page type and traffic decide.
 - A measure is one lab reading. Say "measured once"; re-test after the
   fix before you call it fixed.
-- The audit never reads the Arabic. `arabic-unread` is always open
-  until the machine check and the reader panel have read the pages; you write
-  the
+- The audit never reads the Arabic. `arabic-unread` is always open until the
+  machine check and the Arabic gate (4me) have read the pages; you write the
   reading list, not a verdict.
 - `arabic-digits` shows two kinds of digits in use; the choice follows
   [numerals](../frameworks/numerals-dates-currency.md) and the sheet.

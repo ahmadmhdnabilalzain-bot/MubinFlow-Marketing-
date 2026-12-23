@@ -1,0 +1,21 @@
+{
+  "unit": "W-O2",
+  "branch": "claude/w-o-security",
+  "sha": "15de5835",
+  "date": "2026-12-21",
+  "ledger": [
+    "4lc",
+    "4mx"
+  ],
+  "checks": [
+    {
+      "cmd": "(apps/web) npx vitest run limit-store sign-in-security ...",
+      "output": "org/acceptance/runs/reopen/w-o2-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/reopen/w-o2-live.txt",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [],
+  "status": "done"
+}

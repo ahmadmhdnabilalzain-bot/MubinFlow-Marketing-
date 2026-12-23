@@ -74,6 +74,10 @@ page builders and failure modes last.
   use `novalidate` only when you replace it with inline errors linked by
   `aria-describedby`. Never drop validation and show nothing.
 - The server validates again; client checks are a courtesy.
+- Form details [judgment]: show errors inline beside the field; use the
+  right `type` (`email`, `tel`, `url`, `number`) and `autocomplete`
+  token on each input; disable the submit button once pressed, until
+  the reply, so a double tap cannot send twice.
 
 ## Responsive CSS
 

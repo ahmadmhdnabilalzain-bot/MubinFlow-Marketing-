@@ -1,0 +1,12 @@
+badge.json (made by run.mts from packages/studio/tests/lottie/fixtures.ts)
+
+Origin: written in this repository on 2026-12-20 for this unit, by
+code. It is not copied from any third-party file, library sample or
+rival product, so no third-party licence applies to it. The Lottie
+player (lottie-web 5.13.0, MIT licence) is a tool the studio runs; none
+of its sample files is used.
+
+A CC0 file from a public library was not used: no source whose licence
+could be checked from here was found, and an unchecked file would put an
+unknown licence into the repository. The owner decides whether a CC0
+sample from outside should be added later.

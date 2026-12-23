@@ -1,13 +1,14 @@
 // Proposal price. No price is ever cost times a number (LEDGER 4ml):
 // an item in the fixed price table sells at its fixed AED price (4hj,
-// 4ho, 4hq, 4hs, 4hz, mirrored in org/prices.json); outside talent is
-// its price times 1.2 (4hp); anything else is refused with `no-price`,
-// for the owner to set. Cost is still worked out, to show the margin
-// and flag a cost above half the price (4hj, 4ho), never to set a
-// price. One piece is made once and resized per platform, each resize
-// at its own cost (4df). Third-party costs are separate lines at cost.
-// Figures are computed here from records, never taken from the agent's
-// text.
+// 4ho, 4hs, 4hz, mirrored in org/prices.json; scheduling is inside the
+// content packages, 4ul, and the ads service is quoted, 4un, 4uo);
+// outside talent is its price times 1.2 (4hp); anything else is refused
+// with `no-price`, for the owner to set. Cost is still worked out, to
+// show the margin and flag a cost above half the price (4hj, 4ho),
+// never to set a price. One piece is made once and resized per platform,
+// each resize at its own cost (4df). Third-party costs are separate
+// lines at cost. Figures are computed here from records, never taken
+// from the agent's text.
 import type { MarketingRate } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -19,7 +20,7 @@ import {
 /** Fixed selling prices in whole AED, plain, no VAT (4io). */
 export const MARKETING_FIXED_PRICES = {
   "social-package-1": 5000, "social-package-2": 8000,
-  "seo-geo": 1500, "scheduling": 800, "paid-ads": 3000,
+  "seo-geo": 1500,
   "logo-identity": 1500, "website": 2000, "hosting": 500,
   "extra-card-name": 10,
 } as const;

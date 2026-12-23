@@ -34,22 +34,22 @@ export function marketingFieldText(v: unknown): string {
     ? MARKETING_NOT_SET : JSON.stringify(v);
 }
 
-const Situation = marketingSection({
+export const MarketingProposalSituation = marketingSection({
   goal: clientGiven(marketingProse(500)),
   baseline: marketingKnown(marketingProse(700)),
   constraints: clientGiven(marketingProse(400)),
   valueCheck: marketingProse(1200),
 });
 
-const Approach = marketingOptionalSection({
+export const MarketingProposalApproach = marketingOptionalSection({
   moves: marketingTable(z.strictObject({
     move: text(1, 300),
     measure: text(1, 120),
-  }), { min: 3, max: 5 }),
+  }), { min: 1 }),
   whyThis: text(1, 300),
 });
 
-const Deliverable = z.strictObject({
+export const MarketingProposalDeliverable = z.strictObject({
   deliverable: text(1, 200),
   count: z.number().int().min(1),
   frequency: text(1, 80),
@@ -62,7 +62,7 @@ const Diagnostic = z.union([
 ]);
 
 const ScopeOfWork = marketingSection({
-  deliverables: marketingTable(Deliverable, { min: 1 }),
+  deliverables: marketingTable(MarketingProposalDeliverable, { min: 1 }),
   diagnostic: Diagnostic,
   serviceLevels: z.strictObject({
     replyBusinessDays: z.number().int().min(1),
@@ -74,7 +74,7 @@ const ScopeOfWork = marketingSection({
   }),
 });
 
-const Assumptions = marketingOptionalSection({
+export const MarketingProposalAssumptions = marketingOptionalSection({
   accessAndAssets: clientGiven(z.strictObject({
     what: text(1, 300),
     withinDays: z.number().int().min(1),
@@ -87,7 +87,7 @@ const Assumptions = marketingOptionalSection({
   thirdParties: marketingProse(500),
 });
 
-const Timeline = marketingOptionalSection({
+export const MarketingProposalTimeline = marketingOptionalSection({
   startTrigger: text(1, 200),
   firstDeliverable: z.strictObject({ what: text(1, 200), date: IsoDate }),
   firstReport: IsoDate,
@@ -118,14 +118,6 @@ const Performance = z.union([
 const FeesAndBilling = marketingSection({
   feeModel: z.enum(["retainer", "project", "performance", "hybrid"]),
   fees: marketingTable(FeeLine, { min: 1 }),
-  vat: z.strictObject({
-    rate: MarketingMeasure,
-    amounts: marketingTable(z.strictObject({
-      invoice: text(1, 120),
-      amount: Money,
-    }), { min: 1 }),
-  }),
-  deposit: z.strictObject({ amount: Money, invoiced: text(1, 200) }),
   billing: z.strictObject({
     date: text(1, 200),
     paymentTermDays: z.number().int().min(0),
@@ -192,14 +184,14 @@ const Terms = marketingSection({
 
 /** The body of a proposal, one key per template section. */
 export const MarketingProposalBody = z.strictObject({
-  situation: Situation,
-  approach: Approach,
+  situation: MarketingProposalSituation,
+  approach: MarketingProposalApproach,
   scopeOfWork: ScopeOfWork,
-  assumptions: Assumptions,
+  assumptions: MarketingProposalAssumptions,
   exclusions: marketingSection({
     items: z.array(text(1, 200)).min(1),
   }),
-  timeline: Timeline,
+  timeline: MarketingProposalTimeline,
   feesAndBilling: FeesAndBilling,
   changeControl: ChangeControl,
   governanceAndAiUse: Governance,
@@ -222,7 +214,7 @@ export const MARKETING_PROPOSAL_SECTIONS = {
   "Timeline": "timeline",
   "Fees and billing": "feesAndBilling",
   "Change control": "changeControl",
-  "Governance and AI use": "governanceAndAiUse",
+  "Governance and smart-tool use": "governanceAndAiUse",
   "Terms": "terms",
 } as const;
 

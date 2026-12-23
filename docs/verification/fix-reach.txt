@@ -1,0 +1,22 @@
+fix-reach live proof (4kg), 2026-12-20, branch claude/fix-reach
+Case: seo-geo seo-08 (marketing-analyst), real seat call through the door.
+Command: node tools/pool-exam.mjs sit seo-geo --only seo-08
+Calls: 1 seat call (claude-sonnet-5-5). The review and judge steps are
+held by the owner (4ua, 4oj, 4ok), so no judge call was made.
+Usage: callId da613570-68bd-4cf2-b518-014c872da716 outcome ok
+  tokensIn 125557, tokensOut 1927, cacheWrite 125555, cacheRead 0,
+  costUsd 0.521494 (estimate 0.482036), 30.7 s.
+Passages handed to the seat included
+  skills/seo-specialist/frameworks/geo-aeo-strategy.md#L1-41 and #L171-207
+  (the file the case expects; before the fix it was not retrieved).
+Marks: record 10, reached 25 (full), trap 20, rules 10, applied 0,
+  quality 0 (judge held): 65/100, held. The seat reached the file but its
+  answer did not state the apply term "domain authority, one number", so
+  the live case is not a pass; the offline dry-run passes 10 of 10.
+
+Measured cost of the larger passage limit (6 to 12), 20 cases of seo-geo
+and ugc-photo-video, offline: passages average 12553 characters at limit 6
+and 22662 at limit 12, about 2500 more tokens per call (4 characters a
+token). They sit after the cache boundary; the cached prefix is unchanged.
+After `node tools/build-pool.mjs` (twice) and `rules-register.mjs build`
+the knowledge-pool tests pass 35 of 35.

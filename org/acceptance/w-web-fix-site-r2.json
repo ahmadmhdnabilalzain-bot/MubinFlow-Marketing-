@@ -1,0 +1,24 @@
+{
+  "unit": "W-WEB-FIX-SITE r2 + ui-bans",
+  "branch": "claude/w-web-fix-site",
+  "sha": "8678b3a84",
+  "date": "2026-12-21",
+  "ledger": [
+    "4xq",
+    "4xp"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node tools/check-ui-bans.mjs; (.) node --test ...",
+      "output": "org/acceptance/runs/reopen/w-web-fix-site-r2-checks.txt"
+    }
+  ],
+  "live": "lab/gpu-lighthouse/probe-result.json",
+  "visual": "owner judges own site (4xe)",
+  "review": "lead read diff; probe allow-marked as a measuring tool",
+  "gaps": [
+    "largest-paint time on a real GPU not measured (paid)"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps"
+}

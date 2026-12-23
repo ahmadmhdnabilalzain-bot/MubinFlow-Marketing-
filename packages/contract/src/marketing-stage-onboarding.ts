@@ -35,6 +35,11 @@ import {
   MarketingProposal,
 } from "./marketing-art-proposal";
 import {
+  MARKETING_PROPOSAL_DRAFT_HEADER,
+  MARKETING_PROPOSAL_DRAFT_SECTIONS,
+  MarketingProposalDraft,
+} from "./marketing-art-proposal-draft";
+import {
   MARKETING_ASSESSMENT_SOCIAL_HEADER,
   MARKETING_ASSESSMENT_SOCIAL_SECTIONS,
   MarketingAssessmentSocial,
@@ -96,7 +101,7 @@ import {
   MarketingLogoBrief,
 } from "./marketing-art-logo-brief";
 // Artifact ids that belong in this map:
-// proposal, security-questionnaire-answers, client-brief,
+// proposal-draft, proposal, security-questionnaire-answers, client-brief,
 // access-checklist, onboarding-pack,
 // resource-confirmation, cost-model, the nine assessments and
 // the agency recommendation.
@@ -116,6 +121,11 @@ export const MARKETING_STAGE_ONBOARDING = {
     schema: MarketingProposal,
     sections: MARKETING_PROPOSAL_SECTIONS,
     header: MARKETING_PROPOSAL_HEADER,
+  },
+  "proposal-draft": {
+    schema: MarketingProposalDraft,
+    sections: MARKETING_PROPOSAL_DRAFT_SECTIONS,
+    header: MARKETING_PROPOSAL_DRAFT_HEADER,
   },
   "security-questionnaire-answers": {
     schema: MarketingSecurityQuestionnaireAnswers,
@@ -195,6 +205,6 @@ export const MARKETING_STAGE_ONBOARDING = {
   "client-brief": {
     schema: MarketingClientBrief,
     sections: MARKETING_CLIENT_BRIEF_SECTIONS,
-    header: ["sectorWords", "sector", "sectorNew"],
+    header: ["sectorWords", "sector", "sectorNew", "positioning"],
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

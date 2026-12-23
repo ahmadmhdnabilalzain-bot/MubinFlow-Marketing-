@@ -1,0 +1,106 @@
+{
+  "en": {
+    "title": "DNS records: how your domain name finds your website",
+    "intro": [
+      "DNS records are the entries that tell the internet where your ",
+      "website lives. Your host gives you the values. You enter them ",
+      "where your domain name's DNS records are kept."
+    ],
+    "s1": [
+      "Get the values from your host. Each host page says where to find ",
+      "them. You need an address (an `A` record) for the main name and a ",
+      "name (a `CNAME` record) for `www`."
+    ],
+    "s2": [
+      "Find where your DNS records are kept. It is the company that your ",
+      "name servers point to. That may be your registrar, your host or a ",
+      "service such as Cloudflare. If you are unsure, ask your ",
+      "registrar."
+    ],
+    "s3": [
+      "Open the DNS settings there. Your registrar's page in this guide ",
+      "shows the buttons to use."
+    ],
+    "s4": [
+      "Remove old records for the same names that point somewhere else, ",
+      "such as a temporary page. Two records for one name conflict."
+    ],
+    "s5": [
+      "Add the `A` record: the name is `@` (or blank, as your provider ",
+      "shows) and the value is the address from your host."
+    ],
+    "s6": [
+      "Add the `CNAME` record: the name is `www` and the value is the ",
+      "name your host gave you."
+    ],
+    "s7": [
+      "Save. Then wait: a change can take from a few minutes to 24 ",
+      "hours, and sometimes up to 48 hours, to reach everyone."
+    ],
+    "n1": [
+      "Leave email records (`MX` and `TXT`) alone unless your email ",
+      "provider asks you to change them. Changing them can stop your ",
+      "email."
+    ],
+    "n2": [
+      "A `CNAME` record cannot sit on the bare name at most providers. ",
+      "Hosts that support the bare name give an `A` record, or an ",
+      "`ALIAS` or `ANAME` record, for it instead."
+    ],
+    "n3": [
+      "Leave the lifetime (`TTL`) at its default unless your host says ",
+      "otherwise."
+    ]
+  },
+  "ar": {
+    "title": "سجلات DNS: كيف يجد اسم نطاقك موقعك الإلكتروني",
+    "intro": [
+      "سجلات DNS هي المدخلات التي تخبر الإنترنت بمكان موقعك. وتزوّدك جهة ",
+      "الاستضافة بالقيم، وتُدخلها في الموضع الذي تُحفظ فيه سجلات DNS ",
+      "لاسم نطاقك."
+    ],
+    "s1": [
+      "احصل على القيم من جهة الاستضافة. وتبيّن صفحة كل جهة أين تجدها. ",
+      "تحتاج إلى عنوان (سجل `A`) للاسم الرئيس واسم (سجل `CNAME`) للعنوان ",
+      "`www`."
+    ],
+    "s2": [
+      "حدّد الموضع الذي تُحفظ فيه سجلات DNS لديك. إنه الجهة التي تشير ",
+      "إليها خوادم الأسماء، وقد تكون شركة التسجيل أو جهة الاستضافة أو ",
+      "خدمة مثل Cloudflare. وإن لم تكن متأكدًا فاسأل شركة التسجيل."
+    ],
+    "s3": [
+      "افتح إعدادات DNS هناك. وتبيّن لك صفحة شركة التسجيل في هذا الدليل ",
+      "الأزرار المطلوبة."
+    ],
+    "s4": [
+      "احذف السجلات القديمة للأسماء نفسها إن كانت تشير إلى جهة أخرى، مثل ",
+      "صفحة مؤقتة؛ فوجود سجلين للاسم الواحد يسبب تعارضًا."
+    ],
+    "s5": [
+      "أضف سجل `A`: الاسم هو `@` (أو فارغ بحسب ما يعرضه مزوّدك) والقيمة ",
+      "هي العنوان الذي زوّدتك به جهة الاستضافة."
+    ],
+    "s6": [
+      "أضف سجل `CNAME`: الاسم هو `www` والقيمة هي الاسم الذي زوّدتك به ",
+      "جهة الاستضافة."
+    ],
+    "s7": [
+      "احفظ. ثم انتظر؛ فقد يستغرق وصول التغيير إلى الجميع من بضع دقائق ",
+      "إلى 24 ساعة، وأحيانًا حتى 48 ساعة."
+    ],
+    "n1": [
+      "لا تغيّر سجلات البريد الإلكتروني (`MX` و`TXT`) ما لم يطلب منك ",
+      "مزوّد بريدك ذلك؛ فتغييرها قد يوقف بريدك."
+    ],
+    "n2": [
+      "لا يقبل معظم المزوّدين سجل `CNAME` على الاسم الرئيس المجرد. ",
+      "والجهات التي تدعم الاسم المجرد تعطيك بدلًا من ذلك سجل `A` أو سجل ",
+      "`ALIAS` أو `ANAME`."
+    ],
+    "n3": [
+      "أبقِ مدة الصلاحية (`TTL`) على قيمتها الافتراضية ما لم تطلب جهة ",
+      "الاستضافة غير ذلك."
+    ]
+  }
+}

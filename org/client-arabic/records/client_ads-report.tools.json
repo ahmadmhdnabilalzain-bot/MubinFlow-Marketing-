@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads-report",
+ "textHash": [
+  "0df83b1ff260934713795919000d9ad848688a5969f283604982",
+  "717404613548"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-report.reach",
+   "ar": "أشخاص وصلنا إليهم",
+   "en": "people reached"
+  },
+  {
+   "id": "client.ads-report.clicks",
+   "ar": "نقرات",
+   "en": "clicks"
+  },
+  {
+   "id": "client.ads-report.results",
+   "ar": "نتائج",
+   "en": "results"
+  },
+  {
+   "id": "client.ads-report.fresh",
+   "ar": "جديد",
+   "en": "new"
+  },
+  {
+   "id": "client.ads-report.up",
+   "ar": "ارتفاع {c}%",
+   "en": "up {c}%"
+  },
+  {
+   "id": "client.ads-report.down",
+   "ar": "انخفاض {c}%",
+   "en": "down {c}%"
+  },
+  {
+   "id": "client.ads-report.bit",
+   "ar": "{now} {label} (قبل {was}؛ {delta})",
+   "en": "{now} {label} (before {was}; {delta})"
+  },
+  {
+   "id": "client.ads-report.gap",
+   "ar": " حيث تغيب أرقام سابقة، لا نعرض شيئًا.",
+   "en": " Where earlier figures are missing, we show none."
+  },
+  {
+   "id": "client.ads-report.report",
+   "ar": [
+    "اكتمل شهركم الأول من الإعلانات ({from} إلى {to}). ",
+    "صُرف مبلغ {spent} درهم من مبلغ {approved} درهم الذي ",
+    "وافقتم عليه. هذا الشهر مقابل 30 يومًا قبل أن نبدأ: ",
+    "{lines}{gap} هذه هي الأرقام كما تعلنها كل منصة.{roi}"
+   ],
+   "en": [
+    "Your first month of ads is complete ({from} to ",
+    "{to}). Spent AED {spent} of the AED {approved} you ",
+    "approved. This month beside the 30 days before we ",
+    "started: {lines}{gap} These are the figures each ",
+    "platform reports.{roi}"
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

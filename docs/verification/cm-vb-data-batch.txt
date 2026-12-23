@@ -1,0 +1,69 @@
+cm-vb-data-batch (closes t24): one film template, many data rows
+Run on 2026-12-20 through the real code: the batch module fills one
+3-second template with five fictional UAE customer rows and the studio
+renderer captures and encodes each one. No model step, no fal call:
+spend is USD 0.
+
+What was built
+- packages/studio/src/batch/ fill, run, manifest, index.
+- packages/studio/tests/batch/batch.test.ts.
+- One export line at the end of packages/studio/src/index.ts.
+- lab/cap-map/video-b/cm-vb-data-batch/ template.json, rows.json,
+  run.mts (the live proof), run.log, out/ and out-refusal/.
+- No family is added; the package script is the lead's line.
+
+How it works
+- A template is a composition whose strings may hold {{key}} holes. A
+  string that is only a hole keeps the row value's type (a number stays
+  a number); a hole inside text is replaced as text.
+- A hole with no value (missing, empty, blank) is refused in words, and
+  so is a value that itself holds {{ or }}. The template is never
+  changed; a filled copy is made.
+- Each row names its file from its id (lower-case letters, digits and
+  hyphens); a missing, unsafe or repeated id refuses that row.
+- A row that is refused or fails to render is recorded and the batch
+  carries on. manifest.json lists every row, in order, with status
+  (done, refused, failed), frames, bytes, seconds and the reason.
+
+Tests (before the change: 1 file fails, nothing to import; after: 1
+file, 11 tests pass)
+- placeholders listed once each; filling keeps a whole-string number
+  and leaves the template intact; unfilled, empty and nested-hole values
+  refused in words; a half-written hole refused; file names refused in
+  words (no id, path-like id, Arabic id).
+- run: each row gives one named file and the manifest lists all rows;
+  the renderer is handed the filled composition with absolute font
+  paths; an unfilled row is refused and the others still run; a failed
+  render does not stop the rest; no id or a repeated id refuses only
+  that row.
+
+Checks
+- Whole studio package: 1440 pass, 1 fails: tests/families.test.ts "are
+  the eight folders", which also fails on the base (checked by running
+  it with this unit's files stashed); other units' family folders are
+  the cause, not this unit.
+- tsc --noEmit for packages/studio, both tsconfigs: clean.
+- node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check: ok.
+
+Live proof (lab/cap-map/video-b/cm-vb-data-batch/)
+  Template: 90 frames, 1080x1920, 30 fps; three text lines a row.
+  mariam-dubai: done 90 frames 36515 bytes 5.9 s
+  khalid-sharjah: done 90 frames 31866 bytes 4.5 s
+  noura-abudhabi (Arabic): done 90 frames 43716 bytes 4.8 s
+  omar-ajman (Arabic): done 90 frames 30587 bytes 5.3 s
+  layla-fujairah: done 90 frames 31943 bytes 5.2 s
+  total 5 done 5 refused 0 failed 0 in 25.8 s
+- ffprobe on each mp4: 1080x1920, 3.0 s, 90 frames. Frame 60 of the
+  Arabic row is not blank (pixel range 0 to 255).
+- out/manifest.json lists the five rows. out-refusal/ is a second
+  batch where a row lacks its city: it is refused with "placeholder
+  {{city}} has no value in this row", the other two are made, the
+  manifest lists all three.
+- The first attempt failed all five rows at the studio's own text
+  spacing check (lines too close); the batch recorded each as failed
+  with that reason and went on. The template's sizes and y were then
+  changed and the run above is the second attempt.
+
+Spend: USD 0 (no fal call).
+Rows closed: t24 (name the rival-gaps row ids that carry t24; the lead
+closes them).

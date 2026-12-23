@@ -1,16 +1,19 @@
-# Playbook: scheduling service
+# Playbook: scheduling and publishing (part of the content service)
 
-The client gives the content, the agency's own or the client's. The
-agency posts it at the best UAE times (LEDGER 4gq). This is its own
-service, between the content and campaigns packages.
+The agency schedules and publishes each signed-off piece through the
+client's connected accounts at the best UAE times (LEDGER 4ul, 4un).
+This is the second half of the content creation and scheduling
+service; it is not a separate purchase. Packages, per month: 16
+pieces (4 static posts, 4 carousels, 4 motion reels, 4 cinematic
+reels) or 30 (6 static posts, 8 carousels, 16 videos, 8 and 8 by
+default). Every piece, posts included, is also shared as a
+story. The ads management service is a different service (4un).
 
 ## Trigger
 
-A client bought **scheduling**, or **all in one**, or **all in one
-plus full rework**, and has content ready: from the agency's content
-package or its own files. A content-package client who asks "can you
-post it?" is offered scheduling as a straight question (yes or no);
-the content package alone never posts.
+A client on the content creation and scheduling service has signed-off
+pieces and has pressed the one-click Connect buttons for its accounts
+(4ul). All in one and all in one plus full rework include this service.
 
 ## Inputs
 
@@ -19,14 +22,14 @@ release, the platforms wanted, the account's insights if it has them,
 the [best time to post](../frameworks/best-time-to-post.md), the
 platform playbooks.
 
-## Access: posting only
+## Access: posting and its own numbers
 
 The client presses Connect, says yes on the platform's own page and
-picks the accounts. Ask for **posting rights only**: no comment
-replies and no DM replies (they belong to paid ads with replies and
-need the client's yes, LEDGER 4hr), no ad spend, no account
-settings. Done when the access checklist row says "posting only"
-and the first draft was seen.
+picks the accounts. Ask for **posting rights, and read-only numbers
+for the monthly check**: no comment replies and no DM replies (they
+belong to the ads management service, LEDGER 4uo), no ad spend, no
+account settings. Done when the access checklist row says "content
+service" and the first draft was seen.
 
 ## Steps
 
@@ -41,19 +44,38 @@ and the first draft was seen.
 3. Set the posting times (peak-time method below). Done when every
    slot has a day, a time in Gulf Standard Time (UTC plus 4), a
    platform and its reason: "starting hours" or "own best hours".
+   For Instagram, read `content_publishing_limit` for the live
+   publishing limit before the first slot, and plan under it. Re-read
+   the platform page of each limit on the day you plan, because the
+   printed figure can change ([api limits](../frameworks/api-limits.md)).
 4. Queue each piece with its caption, tags, link, alt text and
-   disclosures ([pre-publish](../checklists/pre-publish.md)). Done
-   when the queue preview matches the approved artwork.
+   disclosures ([pre-publish](../checklists/pre-publish.md)), and a
+   story version of the same piece ([stories](stories.md)). Done when
+   the queue preview matches the approved artwork and every piece has
+   its story.
 5. Show the client the month's grid before the first post: day, time,
    platform, piece. Done when the client released it or changed it,
-   or 48 hours passed with no reply, which counts as approval (4ft).
+   or 48 hours passed with no reply, which counts as approval (4ry),
+   except for a regulated client, whose month a person releases.
 6. At each slot open the live post within 30 minutes: media, caption,
    link, comments on. Done when the check passes; fix by editing.
+   For the first live post of a run, also check its time against the
+   zone the queue tool reports: it must read Gulf Standard Time
+   (`Asia/Dubai`); on any other zone, stop the queue and fix it first.
 7. Log each post in `publishing-log` within one working day, with the
    queue tool's status, not only the "accepted" reply.
 8. Monthly check, posted against planned (below). Done when the
    month's note is in the log and the next month's grid is changed
    where the check says so.
+
+## Terms that apply to this service
+
+- Billed monthly, paid in full in advance; no deposit, no VAT (4uo,
+  4qs, 4ru). No refund and no credit (4no).
+- Two revision rounds, told up front and counted (4qr).
+- A piece the client leaves unanswered for 48 hours is approved, except
+  for a regulated client, whose pieces a person releases (4ry).
+- No email marketing and no replies to comments or DMs (4uf, 4uo).
 
 ## The peak-time method
 
@@ -90,8 +112,8 @@ the reason for each miss and the one change for next month.
 - News breaks: safe-stop the queue, check the news, then resume
   ([crisis](crisis.md)).
 - A comment, a message or a request to boost arrives: not part of this
-  service. Comments go to the client unless it said yes at intake;
-  boosts and ads belong to the campaigns package.
+  service. Replies and boosts belong to the ads management service
+  (4uo); tell the client so in one line and point to that service.
 - The client's file fails the check: send it back with the reason and
   a date; never post an unchecked file.
 
@@ -106,14 +128,16 @@ is posting only; the monthly note exists.
 - A tool that posts at the user's location time, not Gulf time.
 - A global "best hour" kept after four weeks of the account's own data.
 - Posting a client's file with music or faces the client cannot clear.
-- Replying to a comment because the connection allows it.
+- Replying to a comment because the connection allows it: replies
+  belong to the ads management service.
 - A reach promise in a message to the client.
 
 ## Worked example: Lulwa Bakery, January 2027 (invented client)
 
 Five accounts: Instagram, TikTok, Facebook, LinkedIn, YouTube. The
-client sends 16 signed-off pieces for four weeks (Mon 4 to Sun 31
-Jan), four a week. No account insights yet, so every slot is
+agency makes 16 signed-off pieces for four weeks (Mon 4 to Sun 31
+Jan), four a week: the 16-piece package (4 static, 4 carousels, 4
+motion reels, 4 cinematic reels). No account insights yet, so every slot is
 "starting hours" (weekday evenings for leisure, lunch for Facebook,
 afternoon for LinkedIn). Times are Gulf Standard Time.
 
@@ -122,14 +146,15 @@ afternoon for LinkedIn). Times are Gulf Standard Time.
 | Tue | reel | Instagram 19:30, TikTok 20:00, YouTube 20:30 |
 | Wed | carousel | Facebook 12:30, LinkedIn 15:30 |
 | Thu | reel | Instagram 19:30, TikTok 20:00 |
-| Sun | photo | Instagram 20:00, Facebook 20:00 |
+| Sun | static | Instagram 20:00, Facebook 20:00 |
 
 That is 9 platform posts a week, 36 in the month, from 16 pieces. At
 the end of week 4 the account has its own four weeks: the check finds
 Instagram Thursday 19:30 at 5.1% reach per follower against a median
 of 3.9% (31% above, on 4 posts, so not yet a move) and keeps the
 grid. Month note: 36 planned, 35 on time, 1 late by 20 minutes (a
-tool delay), 0 failed. Cost and price of this month: the
-costing pack's example, `scheduling-four-times-a-week`.
+tool delay), 0 failed. Each of the 16 pieces also went out as a story.
+The month is the 16-piece package: AED 5,000, paid in full in advance,
+no VAT charged.
 
 Effort: about two hours to set up a month, then 10 minutes a post.

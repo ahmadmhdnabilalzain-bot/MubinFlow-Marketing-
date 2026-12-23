@@ -32,7 +32,7 @@ so each is compared on the day.
   settlement time, chargeback fee, monthly fee, reserve held back,
   and currency conversion on foreign cards.
 - Starting point: for invoices above AED 10,000 prefer bank transfer;
-  cards suit small retainers and trials, where the fee is a few per
+  cards suit small packages and trials, where the fee is a few per
   cent. [judgment]
 - Depart: card links make sense for a client that insists on paying
   by card or a self-serve product; then add the fee to the price

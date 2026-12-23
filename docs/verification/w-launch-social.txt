@@ -1,0 +1,105 @@
+W-LAUNCH-SOCIAL: one UAE social-content client, end to end, on the
+production door (host-prod machines, real store on an in-process
+PostgreSQL, signed Stripe event, real order watch and runOrderRules).
+Stood in: the makers and seats (4sm), Zernio's network edge (4uo).
+Run: npx vitest run --config vitest.journeys.config.ts
+  tests/journeys/social-launch.test.ts   (4 walks: en/ar x package 1/2)
+
+THE WALK (printed by the test; each line is one step)
+  door: production records on an in-process PostgreSQL; sign-up, queue and order machine of the host (model steps recorded, 4sm)
+  form: first filing ok=true; second ok=false (already-filed)
+  chat: 3 turns ok=true; answers {"material":["shop photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dialect":"Emirati Arabic"},"notes":"Anything else: nothing."}
+  study: done; made {"handle":"rivala","total":4,"byKind":{"reel":2,"motion":0,"carousel":1,"picture":1},"recent":[{"id":"rivala_00","kind":"reel","lead":"New oak cot, hand finishe; 5 bar lines
+  pay and start: {"state":"done","result":{"started":"demo-bakery-bd3095-2026-12-20-31d"}}
+  first set: 17 previews for the client; the form's package 1 over 31 days gives 17
+  no price in the form answers or the study: true
+  [en p1] sign-up by e-mail code ok; organic-social chosen; order demo-bakery-7235c6-2026-12-20-31d, period 2026-12-20 for 31 days
+  [en p1] form: instagram+tiktok, goal orders, package 1; a second filing is refused
+  [en p1] brief chat: 3 turns; answers {"material":["shop photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dialect":"Emirati Arabic"},"notes":"Anything else: nothing."}
+  [en p1] payment by a signed event; the production door: {"state":"done","result":{"started":"demo-bakery-7235c6-2026-12-20-31d"}}
+  [en p1] first set: 17 previews (package 1 over 31 days gives 17); each link is a route of the app
+  [en p1] client sees (en): "Your post for 22 Dec 2026 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with n" with link /client/chat?piece=demo-bakery-7235c6-2026-12-20-31d/p1
+  [en p1] revision asked on p1; client lines: p1/preview/first, p1/revised/final, p1/revising
+  [en p1] scheduling: state kept
+  [en p1] zernio recorded 1 scheduled posts, 10 calls, none to an account of ours
+  [en p1] month: Zernio holds 17 of 17 scheduled posts; accounts used: ig1 (the client's own)
+  [en p1] every one of 42 lines the client was sent reads in en
+  [en p1] month report message: sent
+  [en p1] report (en): Your report for 2026-12-20 to 2027-01-18. What we posted: 17 posts. What the platforms recorded: reach 4200, there is no earlier period to compare with; 310 engagements; 45 link clicks. Enquiries: not measurable yet. We 
+  [en p1] order rules at the end: []
+  [en p2] sign-up by e-mail code ok; organic-social chosen; order demo-bakery-75775c-2026-12-20-31d, period 2026-12-20 for 31 days
+  [en p2] form: instagram+tiktok, goal orders, package 2; a second filing is refused
+  [en p2] brief chat: 3 turns; answers {"material":["shop photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dialect":"Emirati Arabic"},"notes":"Anything else: nothing."}
+  [en p2] payment by a signed event; the production door: {"state":"done","result":{"started":"demo-bakery-75775c-2026-12-20-31d"}}
+  [en p2] first set: 31 previews (package 2 over 31 days gives 31); each link is a route of the app
+  [en p2] client sees (en): "Your post for 22 Dec 2026 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with n" with link /client/chat?piece=demo-bakery-75775c-2026-12-20-31d/p1
+  [en p2] revision asked on p1; client lines: p1/preview/first, p1/revised/final, p1/revising
+  [en p2] scheduling: state kept
+  [en p2] zernio recorded 1 scheduled posts, 10 calls, none to an account of ours
+  [en p2] month: Zernio holds 31 of 31 scheduled posts; accounts used: ig1 (the client's own)
+  [en p2] every one of 70 lines the client was sent reads in en
+  [en p2] month report message: sent
+  [en p2] report (en): Your report for 2026-12-20 to 2027-01-18. What we posted: 31 posts. What the platforms recorded: reach 4200, there is no earlier period to compare with; 310 engagements; 45 link clicks. Enquiries: not measurable yet. We 
+  [en p2] order rules at the end: []
+  [ar p1] sign-up by e-mail code ok; organic-social chosen; order demo-bakery-32837d-2026-12-20-31d, period 2026-12-20 for 31 days
+  [ar p1] form: instagram+tiktok, goal orders, package 1; a second filing is refused
+  [ar p1] brief chat: 3 turns; answers {"material":["shop photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dialect":"Emirati Arabic"},"notes":"Anything else: nothing."}
+  [ar p1] payment by a signed event; the production door: {"state":"done","result":{"started":"demo-bakery-32837d-2026-12-20-31d"}}
+  [ar p1] first set: 17 previews (package 1 over 31 days gives 17); each link is a route of the app
+  [ar p1] client sees (ar): "منشورك ليوم 22 ديسمبر 2026 على Instagram جاهز. سجّل الدخول لاعتماده أو لإخبارنا بما تريد تغييره. المنشور الذي " with link /client/chat?piece=demo-ba
+  [ar p1] revision asked on p1; client lines: p1/preview/first, p1/revised/final, p1/revising
+  [ar p1] scheduling: state kept
+  [ar p1] zernio recorded 1 scheduled posts, 10 calls, none to an account of ours
+  [ar p1] month: Zernio holds 17 of 17 scheduled posts; accounts used: ig1 (the client's own)
+  [ar p1] every one of 42 lines the client was sent reads in ar
+  [ar p1] month report message: sent
+  [ar p1] report (ar): تقريركم عن الفترة من 2026-12-20 إلى 2027-01-18. ما نشرناه: عدد المنشورات 17. ما سجّلته المنصات: الوصول 4200، لا توجد فترة سابقة للمقارنة؛ عد�
+  [ar p1] order rules at the end: []
+  [ar p2] sign-up by e-mail code ok; organic-social chosen; order demo-bakery-9563ca-2026-12-20-31d, period 2026-12-20 for 31 days
+  [ar p2] form: instagram+tiktok, goal orders, package 2; a second filing is refused
+  [ar p2] brief chat: 3 turns; answers {"material":["shop photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dialect":"Emirati Arabic"},"notes":"Anything else: nothing."}
+  [ar p2] payment by a signed event; the production door: {"state":"done","result":{"started":"demo-bakery-9563ca-2026-12-20-31d"}}
+  [ar p2] first set: 31 previews (package 2 over 31 days gives 31); each link is a route of the app
+  [ar p2] client sees (ar): "منشورك ليوم 22 ديسمبر 2026 على Instagram جاهز. سجّل الدخول لاعتماده أو لإخبارنا بما تريد تغييره. المنشور الذي " with link /client/chat?piece=demo-ba
+  [ar p2] revision asked on p1; client lines: p1/preview/first, p1/revised/final, p1/revising
+  [ar p2] scheduling: state kept
+  [ar p2] zernio recorded 1 scheduled posts, 10 calls, none to an account of ours
+  [ar p2] month: Zernio holds 31 of 31 scheduled posts; accounts used: ig1 (the client's own)
+  [ar p2] every one of 70 lines the client was sent reads in ar
+  [ar p2] month report message: sent
+  [ar p2] report (ar): تقريركم عن الفترة من 2026-12-20 إلى 2027-01-18. ما نشرناه: عدد المنشورات 31. ما سجّلته المنصات: الوصول 4200، لا توجد فترة سابقة للمقارنة؛ عد�
+  [ar p2] order rules at the end: []
+
+BREAKS FOUND
+id      where                                          state
+SOC-L1  tests/journeys/social-content.test.ts:302      FIXED. Stale
+        expectation: 25 previews for a 45-day period; a social order is
+        sold by the month (31 days, 17 pieces for package 1).
+SOC-L2  packages/worker-service/src/schedule-machine.ts:28-32 and
+        packages/host-prod/src/order-machines.ts:112   LEFT FOR LEAD.
+        The scheduling record takes payment day and 30 days, not the
+        order's own period (start, 31 days). The report covers 20 Dec
+        to 18 Jan, a day short; a client who starts later than they pay
+        finds the spend gate saying "no period today".
+SOC-L3  packages/marketing/src/marketing/services/pay-period.ts:15-22
+        (the gate behind host-prod/src/schedule-doors.ts maySpend)
+        LEFT FOR LEAD, LAUNCH BLOCKER. A signed-up client's verified
+        payment is never turned into a plan-approval record, so the run
+        budget gate answers "no approved plan" and no scheduled post
+        leaves for a real paid client. The walk shows the real refusal,
+        then stands in the one fact sign-up does record (order paid).
+SOC-L4  packages/worker-service/src/schedule-send.ts (runPostUnit) and
+        figures-jobs.ts:180-200  LEFT FOR LEAD. A Zernio send writes no
+        `post` record (state public, platformPostId) in the store, so
+        the 1, 24, 72-hour and 7-day readers find nothing: no 72-hour
+        figures for scheduled posts (0 records after the month).
+SOC-L5  packages/marketing/src/marketing/services/billing.ts:63
+        LEFT FOR LEAD. The renewal notice for month 2 works when called
+        (sent: true) but no job or runner step calls it; nothing sends
+        it on its own. It also needs the owner from a plan-approval
+        (SOC-L3) or it answers "no-owner".
+SOC-L6  tests/journeys/world.ts  NOT A BREAK. world() takes an optional
+        scheduling door (host scheduleWiringOf, fake Zernio edge).
+GAPS OF THE WALK (not breaks): pictures and TikTok are not walked (the
+shared maker stand-in makes Instagram pieces only); the form page is not
+rendered, only its links and the lines the client is sent are checked.

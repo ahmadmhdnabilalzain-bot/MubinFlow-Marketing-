@@ -78,9 +78,8 @@ Managing Director ([risk controls](frameworks/risk-controls.md)).
 
 ## Our fee
 
-Our price is the owner's fixed price, in AED; the campaigns service
-(audit, build, launch, optimise, report) is paid ads management at AED
-3,000 a month (LEDGER 4hq, 4ml). Ad
+Pricing is parked (4qq, 4qy): state no price. The campaigns service
+(audit, build, launch, optimise, report) is paid ads management. Ad
 spend is the client's own money on their own account, never on our invoice. No
 fee review, discount, bonus, guarantee or retention offer changes it (4ch). A
 performance fee, a bonus, a fee cut, or a threat to leave over a conflict
@@ -97,6 +96,7 @@ to the Account Manager. Contracts with other parties:
 
 ## Router
 Task words, then file (client words first; open every file named):
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 - "tests", "what would prove it", "did the spend cause it", "switch it off for a
   month", "the test was confounded", "sample size", "holdout": open all three
   before writing a test: [testing roadmap](frameworks/testing-roadmap.md), then

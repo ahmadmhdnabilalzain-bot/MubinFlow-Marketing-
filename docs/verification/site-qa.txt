@@ -1,0 +1,41 @@
+Site QA gate: free proof run (fix-site-qa)
+==========================================
+Date: 2026-12-21. No model was called; Chromium only.
+Command: siteQaFaults('lab/w-site-mubinflow/engine-run4/index.html')
+  (tools/lib/site-qa.mjs), the page served from its own folder on this
+  machine and opened at 390 and 1440 px.
+
+Result of the run, as printed:
+
+    page: lab/w-site-mubinflow/engine-run4/index.html
+    faults: 12 (1215 ms)
+     - 390 px: dead link: <a> "About" goes to about.html, which answers 404
+     - 390 px: dead link: <a> "العربية" goes to ar.html, which answers 404
+     - 390 px: dead link: <a> "Start Marketing" goes to start.html, which answers 404
+     - 390 px: dead link: <a> "Book a demo" goes to demo.html, which answers 404
+     - 390 px: dead link: <a> "Privacy" goes to privacy.html, which answers 404
+     - 390 px: dead link: <a> "Terms" goes to terms.html, which answers 404
+     - 1440 px: dead link: <a> "About" goes to about.html, which answers 404
+     - 1440 px: dead link: <a> "العربية" goes to ar.html, which answers 404
+     - 1440 px: dead link: <a> "Start Marketing" goes to start.html, which answers 404
+     - 1440 px: dead link: <a> "Book a demo" goes to demo.html, which answers 404
+     - 1440 px: dead link: <a> "Privacy" goes to privacy.html, which answers 404
+     - 1440 px: dead link: <a> "Terms" goes to terms.html, which answers 404
+
+Reading of the run:
+- The page throws no error, no request fails, every control is at least
+  24 by 24 px and uncovered, Tab reaches every control in reading order
+  with a visible focus, and the accessibility read is clean.
+- Six links point at pages the build never made (about.html, ar.html,
+  start.html, demo.html, privacy.html, terms.html). Each answers 404, so
+  the gate refuses this page at both widths. This is a true fault the
+  build step could not see before.
+- First run of the gate gave false "covered" faults: the page uses
+  scroll-behavior:smooth, so scrollIntoView was animated and the
+  centre was read before the control arrived, and the skip link is
+  parked off screen. The gate now scrolls instantly and skips the cover
+  test for a control wholly outside the window. A test keeps the
+  smooth-scroll case.
+- Inline links inside running text are exempt from the 24 px size test
+  (the WCAG 2.5.8 inline exception); every other link, button, input
+  and summary is held to it.

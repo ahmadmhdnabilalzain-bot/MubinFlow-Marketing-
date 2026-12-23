@@ -4,11 +4,12 @@
 // file whose bytes no longer match the hash in its name reads as not
 // found, as on disk.
 import { createHash, randomBytes } from "node:crypto";
-import { MarketingFileRef } from "@payroll/contract";
+import { MarketingClientId, MarketingFileRef } from "@payroll/contract";
 import {
   MARKETING_FILE_PURPOSES, marketingFileLimit,
   MARKETING_PUBLIC_PURPOSES, marketingGuard, marketingOk, marketingRefuse,
-  type MarketingClock, type MarketingFiles,
+  marketingStreamFiles, marketingTooLarge,
+  type FileBackend, type MarketingClock, type MarketingFiles,
 } from "@payroll/marketing/marketing";
 import { BlobError, type BlobStore } from "./blobs";
 import { forClient } from "./scope";
@@ -21,6 +22,53 @@ const hashOf = (b: Uint8Array) =>
 const wanted = (ref: string) => /\/([0-9a-f]{24})\.[a-z0-9]+$/.exec(ref)?.[1];
 const mismatch = () =>
   marketingRefuse("client-mismatch", "another client's file");
+
+/** Upload addresses in progress, one row each among the client's
+ * pieces, so that every copy of the host sees them. */
+function slotsOver(db: SqlRunner): NonNullable<FileBackend["slots"]> {
+  const ref = (c: string, id: string) => `${c}/slot/${id}`;
+  return {
+    keep: async (client, id, slot) => {
+      const own = forClient(db, client);
+      await own.run(S.slotSweep, Date.now() - 86_400_000);
+      await own.run(S.pieceAdd, ref(client, id), 0,
+        Buffer.from(JSON.stringify(slot)).toString("base64"));
+    },
+    take: async (client, id) => {
+      if (!MarketingClientId.safeParse(client).success) return null;
+      const r = await forClient(db, client).run(S.slotTake, ref(client, id));
+      const text = r.rows[0]?.text;
+      return text ? JSON.parse(Buffer.from(String(text), "base64")
+        .toString("utf8")) : null;
+    },
+  };
+}
+
+/** The rows and the blobs as a backend for the streaming calls: the
+ * bytes go to the blob store under their pending name, and a file's
+ * row is made when it is moved to its own name. */
+function backendOver(db: SqlRunner, blobs: BlobStore): FileBackend {
+  const sign = blobs.sign?.bind(blobs);
+  return {
+    slots: slotsOver(db),
+    write: (client, ref, s) => blobs.putStream(client, ref, s),
+    open: async (client, ref) => {
+      const pending = ref.includes("/pending/");
+      if (!pending) {
+        const r = (await forClient(db, client).run(S.fileGet, ref)).rows[0];
+        if (!r || r.store !== blobs.kind) return null;
+      }
+      return blobs.getStream(client, ref);
+    },
+    move: async (client, from, to, size) => {
+      await blobs.move(client, from, to);
+      await forClient(db, client).run(S.filePut, to, size, blobs.kind);
+    },
+    drop: (client, ref) => blobs.remove(client, ref),
+    ...(sign ? { sign: (client: string, ref: string, ttl: number,
+      size: number) => sign(client, ref, ttl, size) } : {}),
+  };
+}
 
 /** Makes the files port; addresses expire by `clock`. */
 export function pgFiles(db: SqlRunner, blobs: BlobStore,
@@ -40,12 +88,16 @@ export function pgFiles(db: SqlRunner, blobs: BlobStore,
       ? b : null;
   };
   const port: MarketingFiles = {
+    ...marketingStreamFiles(backendOver(db, blobs), clock),
     put: async (client, { purpose, bytes, extension }) => {
       const ext = extension ?? "bin";
       if (!MARKETING_FILE_PURPOSES.includes(purpose) || !EXT.test(ext)
         || !(bytes instanceof Uint8Array)
         || bytes.length > marketingFileLimit(purpose)) {
-        return marketingRefuse("invalid-input", "purpose, type or size");
+        return marketingRefuse("invalid-input", bytes instanceof Uint8Array
+          && bytes.length > marketingFileLimit(purpose)
+          ? marketingTooLarge(purpose, bytes.length)
+          : "the purpose or the type is not one we keep");
       }
       const ref = `${client}/${purpose}/${hashOf(bytes)}.${ext}`;
       if (!MarketingFileRef.safeParse(ref).success) {

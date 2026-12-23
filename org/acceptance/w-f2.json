@@ -1,0 +1,28 @@
+{
+  "unit": "W-F2",
+  "branch": "claude/w-f-notify",
+  "sha": "2da63d06",
+  "date": "2026-12-21",
+  "ledger": [
+    "4kg",
+    "4qu",
+    "4rv"
+  ],
+  "checks": [
+    {
+      "cmd": "(packages/notify) npx vitest run --testTimeout=60000; ...",
+      "output": "org/acceptance/runs/reopen/w-f2-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/reopen/w-f2-live.txt",
+  "visual": true,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "opt-in and bell are on no client screen (live run mounts them)",
+    "push service is a local stand-in: no vendor or device"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/w-f2-uibans.txt"
+}

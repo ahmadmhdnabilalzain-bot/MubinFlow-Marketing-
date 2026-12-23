@@ -1,0 +1,88 @@
+LEDGER 4kg live run, rv-front-walk: the client's front on the real screens
+Run: npx vitest run -c vitest.journeys.config.ts
+  tests/journeys/front-walk.test.ts tests/journeys/front-walk-machines.test.ts
+  (SHOTS=<folder> keeps a picture of each screen)
+Setup: the real application (next dev) on a made-up bakery's run folder,
+  a phone-sized Chromium (390 px), signed in as the owner or a member.
+  Screens run on the run-folder host; the machines run in-process on the
+  production wiring (recorded network and ad doors, no account, no price).
+
+Result: 2 files, 14 tests, all pass (2026-12-21, 166 s).
+
+Screens walked (English and Arabic, each fits the phone):
+  piece page   picture, words, "Waiting for you", Approve, Say no, silence
+               note; member refused; owner's comment sends it back
+               ("Sent back, with the maker"); returned post (Version 2)
+               approved in one touch; Arabic post approved in Arabic, RTL
+  concepts     five concept pictures load, no staging link while the
+               site is not built, Arabic screen reads in Arabic
+  plan, figures  render in both languages, no VAT line
+  preview viewer  opens behind a signed link; no <img>, no file address;
+               Arabic label; unknown job shows no canvas; signed-out is
+               redirected; every tile request answers 200
+  ads plan     /ads-preview/o1/o1-plan1 on the phone screen, signed in as
+               the owner, over the real ads order machine with recorded
+               platforms (no account, no spend), tests/e2e/ads-fixture.ts:
+               English: budget AED 3000 and each ad in both languages, no
+               money button while an ad waits, no fee or VAT line; a wrong
+               plan is a 404; signed-out is redirected; a member's tap on
+               Approve is refused and writes nothing; a change asked on one
+               ad is told ("We have your note") and the ad shows "Changes
+               left for this ad: 1".
+               Arabic, right to left, fits the phone: a change asked in
+               Arabic, then both ads approved in Arabic, each told in
+               Arabic. English: "Approve AED 3000" appears only now; the tap
+               is told and the page shows "You approved this budget"; in
+               Arabic the same line reads in Arabic.
+Stored approval, read by a second process after the app stopped:
+  gate rows: sentBack {cancelled, awaiting}; approved {stored, person};
+  returned {stored, person}; none scheduled, publishing or public.
+Stored acts of the ads plan, read after the app stopped:
+  approve-creative x2, revise x2, approve-money x1, all by the signed-in
+  owner; the member's refused tap wrote none. The machine built both
+  campaigns paused (build:meta, build:tiktok) and started them
+  (start:meta, start:tiktok) only after the money act.
+Machines:
+  piece-post   no send without approval, with another file's approval,
+               from a stranger, or unpaid; one send once approved and paid
+  ads order    built paused; money asked once ("Nothing is spent until you
+               approve"; Arabic present); silence over 30 days and an
+               approval of a wrong total start nothing; the signed-in
+               approval of the full plan starts meta and tiktok
+
+FINDINGS of the first walk, and where each stands today (2026-12-21):
+  F1 concept preview viewer never drew (tile route read a constant from a
+     "use client" file). FIXED since: every tile request answers 200 in
+     this run (31 tiles).
+  F2 the mailed ads plan link /ads-preview/o1/o1-plan1 led to no page.
+     FIXED since: the page exists and is walked above. This walk found
+     and fixed three faults on it: (a) it sat outside the client frame, so
+     it had no language switch or help widget (apps/web/src/app/ads-preview
+     /layout.tsx now gives it the client layout); (b) it ignored the
+     answer its three buttons redirect with, so a tap told the client
+     nothing (it now shows a line in both languages for an approved ad, a
+     change asked, the budget approved, a refusal and a failure); (c) any
+     member of the account could approve the budget, where the posts are
+     the owner's alone (only the owner writes an act now, before any door).
+  F3 no signed-in door wrote an ads-act. FIXED since: the three buttons
+     write the client's own act (approve ad, ask a change, approve the
+     money) through the host's one door; the stored acts above are the
+     proof, and the machine acted on them.
+  F4 (minor) on the piece screen the "Say no" line sits under the fixed
+     bottom bar in a full-page picture; not checked again here; check on
+     a real phone.
+The two machine findings are no longer asserted as findings: the machines
+test (front-walk-machines.test.ts) now fails if the mailed link leads to no
+page, the page stops asking for the money, or no signed-in door writes an
+act.
+
+The ads plan is walked over a recorded door selected by
+MARKETING_ADS_FIXTURE, which the application refuses in production
+(apps/web/src/server/config.ts); the page's own reader and writer
+(viewOver, actOver of packages/host-prod/src/ads-doors.ts) run on the
+fixture's records. No ad platform, account or money is reached (4uo).
+
+tools/capture.mjs: refused http://localhost ("no name is resolved here");
+it takes public named hosts only and no sign-in, so the signed-in screens
+were taken by Playwright inside the test (14 pictures, kept outside the
+repository).

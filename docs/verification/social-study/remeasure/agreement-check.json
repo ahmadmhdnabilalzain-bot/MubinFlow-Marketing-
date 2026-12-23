@@ -1,0 +1,40 @@
+{
+ "out": [
+  {
+   "n": "reel0",
+   "problems": [],
+   "single": 5,
+   "singleHasBad": [],
+   "keptTrue": 6,
+   "unverifiedTrue": 2,
+   "falseKept": 0,
+   "falseFlagged": 0,
+   "kept": 5,
+   "unverified": [
+    "arabian tea house",
+    "make your new year extra special with us"
+   ]
+  },
+  {
+   "n": "reel3",
+   "problems": [],
+   "single": 2,
+   "singleHasBad": [],
+   "keptTrue": 2,
+   "unverifiedTrue": 1,
+   "falseKept": 0,
+   "falseFlagged": 0,
+   "kept": 2,
+   "unverified": [
+    "happy uae national day"
+   ]
+  }
+ ],
+ "fal": [
+  0.008028,
+  0.007557,
+  0.00842905,
+  0.00734,
+  0.00762805
+ ]
+}

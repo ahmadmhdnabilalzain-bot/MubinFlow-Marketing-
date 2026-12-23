@@ -2,7 +2,7 @@
 
 ## When to use it
 Use it on every piece, from the day the brief is taken to the day the
-preview goes out. The one free revision per piece is on the agency
+preview goes out. The two rounds per piece is on the agency
 (LEDGER 4gg): the owner's fixed price covers it and no sheet carries a line for
 it. The agency's margin is kept by not needing it. Each step below
 is a standard studio practice; none rests on a statistic. Run them in
@@ -25,13 +25,15 @@ this order, because each one is cheaper than the one after it.
    generation or edit. Practice: the concept approved before
    production (mood boards, style frames, a script or storyboard).
    Done when the approval is recorded against the brief version.
-3. **Show the preview as agreed (LEDGER 4ft).** The first preview
-   goes out at least five days before the piece is due. The client
-   has 48 hours; a revision comes back within 24 hours; the client
-   has 24 hours on the final preview. Silence on a preview is
-   approval, so the piece goes out as it stands: nothing may reach
-   a preview that the agency would not publish. Practice: a proof
-   stage before final release.
+3. **Show the preview as agreed (4ry, 4rm, 4qr).** A social piece:
+   the preview link is emailed at once, the client has two
+   revision rounds (4qr), and 48 hours of silence approves it (4ry;
+   never for a regulated client). A website: two revision rounds (4qr);
+   silence never approves it (4rm), and
+   seven days after the last round with no approval the client is
+   asked by email what exactly is wrong. A logo: two revision
+   rounds (4qr). Nothing may reach a preview that the agency would
+   not publish. Practice: a proof stage before final release.
 4. **Take feedback as one list from one decision-maker.** The
    client names who decides (the stakeholder map). Notes from
    others reach that person first; the account manager returns one
@@ -57,8 +59,8 @@ this order, because each one is cheaper than the one after it.
   step 2 is told why in one sentence (the first look costs less to
   correct on a page than in a made piece), and offered a
   one-day turnaround on the direction page, not a skip.
-- The free revision is spent on a clear, workable note. A reshoot is
-  never in it: a reshoot is a change order, paid first.
+- The two rounds are spent on a clear, workable note. A reshoot is never in it:
+  it is refused, or the client orders it afresh.
 - Never promise "no revision". Promise the steps.
 
 ## Failure modes
@@ -82,8 +84,9 @@ this order, because each one is cheaper than the one after it.
   alone leaves words and voice open.
 - Consolidated notes through the stakeholder map: fits any client with
   more than one voice; not a founder who decides alone.
-- Preview timing: five days before due, 48 hours for the client, 24
-  for a revision, 24 for the final (LEDGER 4ft); silence is approval.
+- Preview timing: a social piece's preview link is emailed at once and
+  48 hours of silence approves it (4ry; not for a regulated client);
+  silence never approves a website (4rm).
 
 ## More traps
 

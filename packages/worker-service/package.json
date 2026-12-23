@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./error-log": "./src/error-log.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
@@ -15,7 +16,13 @@
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
-    "@payroll/marketing-pilot": "workspace:*"
+    "@payroll/marketing-delivery-profiles": "workspace:*",
+    "@payroll/marketing-attribution": "workspace:*",
+    "@payroll/marketing-connect-zernio": "workspace:*",
+    "@payroll/marketing-conversions": "workspace:*",
+    "@payroll/marketing-listening": "workspace:*",
+    "@payroll/marketing-pilot": "workspace:*",
+    "@payroll/marketing-queue": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

@@ -291,7 +291,9 @@ test('4ee: an Envato record that is no longer "not readable" is named', () => {
 const API_CALLERS = ['packages/package-plan/src/live.ts',
   'packages/rival-find/src/live-search.ts',
   'packages/queue/src/metered-session.ts',
-  'packages/queue/src/batch-session.ts', 'packages/runner/src/env.ts'];
+  'packages/queue/src/batch-session.ts', 'packages/runner/src/env.ts',
+  // names the host to meter (4ro); takes no key
+  'tools/lib/usage-meter.mjs'];
 const SRC = /^(packages\/[^/]+\/src|tools|apps\/[^/]+\/src)\/.*\.(ts|mjs)$/;
 export function keyProblems(src) {
   const e = [];
@@ -333,7 +335,9 @@ const PAID = new RegExp(['api\\.envato\\.com', 'elements\\.envato\\.com',
   'epidemicsound\\.com', 'motionarray\\.com'].join('|'), 'i');
 export function subscriptionProblems(src) {
   return src.list().filter((f) => /^(packages|apps|tools|org)\//.test(f)
-    && /\.(ts|tsx|mjs|json|py|sh)$/.test(f) && !/rules-u06/.test(f))
+    && /\.(ts|tsx|mjs|json|py|sh)$/.test(f) && !/rules-u06/.test(f)
+    // these tests name the services to prove the readers refuse them
+    && !/^packages\/web-(capture|read)\/tests\//.test(f))
     .filter((f) => PAID.test(src.read(f)))
     .map((f) => `${f}: reaches a template or asset subscription`);
 }

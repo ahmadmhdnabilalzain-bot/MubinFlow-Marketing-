@@ -55,6 +55,12 @@ asked, what came back and why a second attempt was or was not made.
   and the start state this shot inherits (references-consistency.md).
 - For a transformation, repair, upscale or transcription step: the
   fields listed for it in transformations.md.
+- For a Nano Banana 3 still, three elements are required, and a
+  sheet without one is not sent (the prompt builder flags it): the
+  aspect ratio as a field, the light (direction and source), and a
+  role for every reference (what to take, what not to take). Also
+  set: `resolution`, `thinking_level`, the keep clause and, for an
+  edit, `mask_url`'s size (still-requests.md, makers-picture-nano-banana.md).
 - `preflight`: items passed.
 - `expected`: one line.
 - `changed` and `cause` (attempt 2 only): one change.
@@ -74,16 +80,16 @@ Done when every field is filled or "not applicable".
 piece: P-014, clip, Reel b-roll (fictional client Rimal Roastery)
 brief_line: cup with rising steam, space for the real bag and price
 route: plate and composite (the bag has print)
-steps: S1 plate still (Marketing Studio Image),
-       S2 animation (Seedance 2.0 image to video)
+steps: S1 plate still (Nano Banana 3, fal),
+       S2 animation (Happy Wan image to video)
 worst_case_calls: 4
 estimate: <from the host>; ceiling twice that; spent_so_far: 0
-parameters_source: pack, 2026-12-14
+parameters_source: pack, 2026-12-20
 
 step: S2  attempt: 1  idempotency_key: P-014-S2-a1
-model: Seedance 2.0 image to video
-parameters: image_url = S1 plate (9:16, 2k); duration 5;
-  resolution 1080p; generate_audio false; seed none in its schema
+model: Happy Wan image to video
+parameters: first frame = S1 plate (9:16, 2k); duration 5;
+  resolution 1080p; audio off; seed none in its schema
 request_text: The steam above the cup rises slowly in a steady
   column and curls gently to the left. Fixed camera. The cup, the
   table, the wall and the clear space stay exactly as in the

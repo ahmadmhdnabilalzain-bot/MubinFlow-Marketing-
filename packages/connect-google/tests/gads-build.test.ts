@@ -31,6 +31,15 @@ describe("dry run", () => {
     expect(d.changes.map((c) => c.step)).toEqual(
       d.changes.map((_, i) => i + 1));
   });
+  it("refuses a plan aimed outside the UAE, writing nothing", () => {
+    for (const locations of [["2840"], ["2784", "2826"]]) {
+      const d = buildPlan(plan({ campaign: { ...plan().campaign,
+        locations } }));
+      expect(d.ready).toBe(false);
+      expect(d.changes).toEqual([]);
+      expect(d.problems.join(" ")).toContain("UAE");
+    }
+  });
   it("prints each change and says none was sent", () => {
     const t = printDryRun(buildPlan(plan()));
     expect(t).toContain("11 changes, none sent");

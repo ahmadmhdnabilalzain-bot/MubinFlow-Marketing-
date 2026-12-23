@@ -23,18 +23,16 @@ licence rules from the client, platform labelling rules.
    shown as real customers, doctors or staff; evidence images
    (results, before and after); news-like scenes. Done when the use is
    recorded as background, texture, concept or edit.
-2. Choose the tool by terms and need: commercial terms and indemnity
-   (licensing framework), reference-image support, output size,
-   transparency, seed control (see tools). Every generated picture is
-   Nano Banana 3 (owner, 4pc); the generation specialist runs it.
+2. The tool is fixed: every generated picture is Nano Banana 3
+   through fal (owner, 4pc, 4ud, 4qi); the generation specialist runs
+   it. No other picture maker is used. No Arabic and no logo in any
+   image prompt (4qg, 4r).
 3. Write the prompt as a spec: subject, setting, composition and crop
    (leave a quiet area for text), lens and light, palette in colour
    words and hex hints, style anchors; negative terms if supported.
 4. Keep consistency: reuse the same prompt skeleton, reference images
-   and, where supported, seeds or custom models [S51]. Gemini
-   accepts up to 14 reference images [S59]; OpenAI's image API accepts
-   reference images in edits and has no seed parameter on its docs page
-   [S58]. Save every prompt, settings and output ID.
+   and, where supported, seeds [S51]. The model accepts up to 14
+   reference images [S59]. Save every prompt, settings and output ID.
 5. Generate 8 to 16 candidates; reject on a checklist: hands, text in
    the image, brand marks, distorted objects, culturally wrong details
    (dress, architecture, script), plastic skin.
@@ -43,8 +41,7 @@ licence rules from the client, platform labelling rules.
    text, never rely on generated text.
 7. Rights: record the tool, plan, date, prompt, and the vendor's
    commercial terms. Keep Content Credentials (the C2PA provenance
-   standard [S30]) intact: Firefly applies them when 100% of pixels are
-   generated [S19713], and Adobe's guidelines forbid removing,
+   standard [S30]) intact; Adobe's guidelines forbid removing,
    altering or disabling them [S19714].
 8. Disclosure: Meta applies an AI info label automatically to ads made or
    significantly edited with its tools, and to third-party output it detects
@@ -88,10 +85,9 @@ as step 5; the log records which step solved it and the seed.
 
 ## Time for the compliant alternative
 
-If AI people are refused, offer a licensed stock photo with a model
-release (half a day), a consented client photo or a studio shoot
-(three to five days with `video-production`), or an illustration or
-typographic design (one to two days) [judgment].
+If AI people are refused, offer a consented client photo (a shoot is
+held, 4so), or an illustration or typographic design. No stock or
+free-library photograph is used (4sg).
 
 ## Decision points
 
@@ -130,8 +126,7 @@ date read before acting.
 
 - Background, texture or concept image: generate, with the log. Not a
   logo, a real person shown as a customer, or an evidence picture.
-- A named tool: read its own page for parameters and terms first (see
-  [Midjourney](../library/d39/midjourney-depth.md) for one example).
+- The tool: Nano Banana 3 through fal, always; read its terms first.
   Not a habit from the last job.
 - Brand-consistent set: one reference image or style code and a
   pinned version. Not a fresh prompt each time.
@@ -143,7 +138,6 @@ date read before acting.
 
 ## Traps
 
-- Plan terms: a company over a revenue line may need a higher plan
-  to own the output (see the Midjourney file).
+- Terms: read the vendor's terms for the output's ownership.
 - Confidential work generated in a public room.
 - Text in the image left as generated; set live text instead.

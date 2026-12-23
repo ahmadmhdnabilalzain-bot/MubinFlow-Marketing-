@@ -1,0 +1,12 @@
+W-PAUD pool audit: counts and pass/fail only (2026-12-20)
+build: node tools/build-pool.mjs ran; npm run pool: PASS
+knowledge files indexed: 6435; copies: 20363; services: 6; segments each: 6
+check 1 coverage: knowledge files in no rule: 0; empty segments: 0; FAIL (items outside the map named in report)
+check 2 duplication: copies equal sources: 20363 of 20363; FAIL (semantic gaps named in report)
+check 3 scoping: FAIL (cross-service items named in report)
+check 4 contradictions: FAIL (pairs named in report)
+check 5 model call paths: FAIL (paths named in report)
+check 6 staleness: copies differing from source: 0; index shas differing: 0; PASS
+check 7 owner rules: ledger entries: 537; mapped to a record: 537; reached by a call's text: FAIL (named in report)
+tests run: tools ledger-current, ledger-map, knowledge-pool, pool-audit: 54 pass 0 fail; model-door: 41 pass 0 fail
+model calls made: 0; spend: USD 0

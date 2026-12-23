@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.FLOOR_ADDED_ROOT || path.join(here, '..');
@@ -78,7 +79,7 @@ test('each sector file studies its three kept sites on every point', () => {
         assert.ok(x.body.includes(`- ${f}:`), `${s}/${x.head}: no ${f}`);
       }
     }
-    for (const e of c.filter((e) => e.sector === s && e.kept)) {
+    for (const e of nonEmpty(c.filter((e) => e.sector === s && e.kept))) {
       const host = new URL(e.url).host.replace(/^www\./, '');
       assert.ok(sites.some((x) => x.head.includes(`(${host})`)), host);
     }
@@ -102,7 +103,8 @@ test('every kept site has a measured speed line', () => {
 
 test('sources.md cites every kept site', () => {
   const src = read(path.join(ROOT, 'skills/web-developer/sources.md'));
-  for (const e of JSON.parse(read(CANDIDATES)).filter((x) => x.kept)) {
+  for (const e of
+    nonEmpty(JSON.parse(read(CANDIDATES)).filter((x) => x.kept))) {
     assert.ok(src.includes(`- url: ${e.url}\n`), e.url);
   }
 });
@@ -187,3 +189,30 @@ test('4mh: three measured kept sites per missing sector', () => {
   }
   assert.ok(c.some((e) => !e.kept), 'a site below the bar is dropped');
 });
+
+// LEDGER 4mh (the rest of its rule that code can hold): added sites only
+// raise the bar and never replace the owner's 47; a sector with no floor
+// of its own keeps the whole owner set as its floor. Whether each added
+// site passes the floor gate against the owner's median needs the paid
+// judge seat, so it is not proved here.
+test('4mh: added sites never replace or enter the owner\'s floor set',
+  async () => {
+    const { register } = await import('tsx/esm/api');
+    register();
+    const c = await import('../packages/contract/src/index.ts');
+    const hosts = c.MARKETING_FLOOR_SITES.map((s) => s.url);
+    assert.equal(hosts.length, 48, 'the owner\'s 47 and HorizonX');
+    for (const e of JSON.parse(read(CANDIDATES))) {
+      const host = new URL(e.url).host.replace(/^www\./, '');
+      assert.ok(!hosts.some((h) => h.includes(host)),
+        `${host} is in the owner's set`);
+    }
+    for (const s of SECTORS) {
+      const own = c.marketingFloorSectorOf(s);
+      const floor = c.marketingFloorFor(s);
+      if (own === null) assert.equal(floor.length, hosts.length, s);
+      else assert.ok(floor.every((x) => x.sector === own
+        || x.sector === null), s);
+    }
+    assert.ok(c.marketingFloorFor('software').length < hosts.length);
+  });

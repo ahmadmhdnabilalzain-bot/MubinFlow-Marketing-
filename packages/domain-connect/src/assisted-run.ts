@@ -6,7 +6,7 @@
 // is logged with a masked screenshot. The login, and the sign-in code,
 // are redacted from every line, error and name the run writes.
 import type { GuideRecord } from "./guide-types";
-import type { AssistedPage } from "./assisted-page";
+import type { AssistedPage, PageRow } from "./assisted-page";
 import {
   marketingPageAllowed, type AssistedProvider,
 } from "./assisted-pages";
@@ -70,6 +70,8 @@ async function signIn(s: State): Promise<RunResult | null> {
     return stop(s, "the sign-in page is not on the allowed list");
   }
   await page.goto(startUrl);
+  // the password is typed only on a page of the list
+  if (!onList(s)) return stop(s, "the sign-in page sent us elsewhere");
   await page.signIn(login.user, login.pass);
   await note(s, "signed in");
   if (await page.wantsCode()) {
@@ -82,6 +84,27 @@ async function signIn(s: State): Promise<RunResult | null> {
   }
   return onList(s) ? null : stop(s, "the provider sent us to a page "
     + "that is not on the allowed list");
+}
+
+const ADDRESS = new Set(["A", "AAAA", "CNAME"]);
+
+/** An address record already there that ours would sit beside: a
+ * person looks, as the guide tells a client to. */
+function taken(rows: readonly PageRow[], want: readonly GuideRecord[],
+  domain: string): string | null {
+  const bare = (n: string) => n.trim().toLowerCase().replace(/\.$/, "");
+  const at = (n: string) => {
+    const x = bare(n);
+    return x === domain || x === "@" ? "@"
+      : x.endsWith(`.${domain}`) ? x.slice(0, -domain.length - 1) : x;
+  };
+  // several records of ours may share a name; any of them is ours
+  const mine = (r: PageRow) => want.some((w) =>
+    at(w.name) === at(r.name) && bare(w.value) === bare(r.value));
+  const hit = rows.find((r) => ADDRESS.has(r.type.toUpperCase()) && !mine(r)
+    && want.some((w) => at(w.name) === at(r.name)));
+  return hit ? `an address record named ${at(hit.name)} is already there; `
+    + "nothing was added" : null;
 }
 
 async function readBack(s: State, want: readonly GuideRecord[]):
@@ -103,7 +126,13 @@ export async function marketingRunAssisted(d: RunDeps, domain: string,
   try {
     const early = await signIn(s);
     if (early) return early;
-    for (const a of marketingAssistedPlan(d.provider, domain, records)) {
+    const plan = marketingAssistedPlan(d.provider, domain, records);
+    const lead = marketingAssistedPlan(d.provider, domain, []).length;
+    for (const [i, a] of plan.entries()) {
+      if (i === lead) {
+        const why = taken(await d.page.rows(), records, domain);
+        if (why) return stop(s, why);
+      }
       await act(d.page, a);
       if (!onList(s)) return stop(s, `${a.id} led to a page that is not `
         + "on the allowed list");

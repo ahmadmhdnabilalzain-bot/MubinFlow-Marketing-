@@ -10,6 +10,7 @@ const GATES = 'tools/lib/step-gates.mjs';
 const LIFE = 'tools/lib/lifecycle.mjs';
 const READ = 'tools/lib/business-read.mjs';
 const OW = 'tools/lib/order-wiring.mjs';
+const PF = 'tools/lib/pay-first.mjs';
 const INTAKE = 'tools/lib/intake-gate.mjs';
 const sl = (fn) => ({ file: LOOP, fn });
 const ow = (fn) => ({ file: OW, fn });
@@ -34,20 +35,27 @@ export const STEPS = [
       'brand-guidelines', 'creative-direction', 'website-brief'],
     clientSees: 'strategy and brand are shown for approval',
     gates: [chain, life] },
+  { id: 'payment', title: 'The brief is confirmed, then the client ' +
+    'pays in full, before any concept', artifacts: [], actors: ['client'],
+  clientSees: 'the brief read back; then the payment page and invoice',
+  gates: [{ file: PF, fn: 'askProblems' }, { file: PF, fn: 'payHolds' },
+    ow('payProblems')] },
   { id: 'council', title: 'A council of agents on different models ' +
     'brainstorms', artifacts: ['council-record'],
     clientSees: 'nothing', gates: [ow('councilProblems')] },
-  { id: 'concepts', title: 'Five landing concepts drafted',
-    artifacts: ['website-concept'],
+  { id: 'concepts', title: 'Five landing concepts created, edited, ' +
+    'checked and blind-tested', artifacts: ['website-concept'],
     clientSees: 'no concept on a client job (the director approves)',
-    gates: [chain, sl('conceptProblems'), sl('conceptLoopProblems'),
+    gates: [chain, { file: 'tools/lib/concept-wire.mjs',
+      fn: 'directionFaults' }, { file: 'tools/lib/concept-wire.mjs',
+      fn: 'narrowOf' }, sl('conceptProblems'), sl('conceptLoopProblems'),
       sl('citeProblems'), sl('conceptReviewProblems'),
       sl('conceptFingerprint')] },
   { id: 'previews', title: 'Each concept shown as an image, ' +
     'floor-judged', artifacts: ['concept-preview'],
   clientSees: 'no preview on a client job (the director\'s seat judges)',
   gates: [{ file: 'tools/lib/preview-prompt.mjs', fn: 'promptFaults' },
-    { file: 'tools/lib/preview-flow.mjs', fn: 'goPreviewProblems' },
+    { file: 'tools/lib/preview-flow.mjs', fn: 'signoffPreviewProblems' },
     needs, life] },
   { id: 'pictures', title: 'Prompts, then the five pictures made',
     artifacts: ['website-concept-pictures'],
@@ -62,10 +70,6 @@ export const STEPS = [
   { id: 'motion-choice', title: 'Static, 3D or animated asked',
     artifacts: [], actors: ['client'], clientSees: 'the question',
     gates: [ow('motionChoiceProblems')] },
-  { id: 'payment', title: 'The client pays, then the build starts',
-    artifacts: [], actors: ['client'],
-    clientSees: 'the invoice and the payment page',
-    gates: [ow('payProblems'), sl('sendProblems')] },
   { id: 'details', title: 'Copy, visual set and design details',
     artifacts: ['website-copy', 'website-visuals', 'website-design'],
     clientSees: 'copy is approved by the client; the rest is not',

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f4db697d97",
+   "hash":"ad26b5797d",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","examples",
    "baseline"
@@ -252,7 +252,7 @@
   ]},
   {"file":
    "daleel-access-checklist.md",
-   "hash":"542e849330",
+   "hash":"40619494aa",
    "tags":[
    "owner","khalid","agency","status","platform","account","asset","care"
   ],"sections":[
@@ -296,7 +296,7 @@
   ]},
   {"file":
    "noor-bakery-plain-intake.md",
-   "hash":"6212bce0fc",
+   "hash":"34facd0fa5",
    "tags":[
    "photos","cake","line","pictures","videos","customers","instagram",
    "orders"
@@ -356,7 +356,7 @@
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"e5956098db",
+   "hash":"dc13d1a363",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
@@ -476,7 +476,7 @@
   ]},
   {"file":
    "client-words.md",
-   "hash":"0720d888cc",
+   "hash":"6fed052432",
    "tags":[
    "client's","words","escalate","note","account-manager","intake","item",
    "client"
@@ -593,7 +593,7 @@
   ]},
   {"file":
    "media-source-per-piece.md",
-   "hash":"ecede18d80",
+   "hash":"6185d8f954",
    "tags":[
    "piece","client","client's","photos","costed","needed","product",
    "shoot"
@@ -611,28 +611,28 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"b27d60d415",
+   "hash":"f9089a0375",
    "tags":[
-   "clients","know","line","don't","never","questions","reels","answer"
+   "clients","know","never","line","don't","questions","answer","plain"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
-   [8,2,"Map"],
-   [12,2,"The rule"],
-   [20,2,"The questions (plain words)"],
-   [35,2,"\"I don't know\" and wrong answers"],
-   [46,2,"A clear request wins"],
-   [53,2,"The package offer (LEDGER 4hi, 4hj)"],
-   [69,2,"The plan is what is costed"],
-   [74,2,"Worked"],
-   [81,2,"Failure modes"],
-   [87,2,"Choosing"],
-   [94,2,"Traps"]
+   [13,2,"Map"],
+   [17,2,"The rule"],
+   [25,2,"The questions (plain words)"],
+   [40,2,"\"I don't know\" and wrong answers"],
+   [51,2,"A clear request wins"],
+   [58,2,"The package offer (LEDGER 4hi, 4hj)"],
+   [77,2,"The plan is what is costed"],
+   [82,2,"Worked"],
+   [89,2,"Failure modes"],
+   [95,2,"Choosing"],
+   [102,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
-   "hash":"eeb4b12751",
+   "hash":"a7c97f1b9c",
    "tags":[
-   "client","account","admin","manager","agency","owner","page","request"
+   "account","client","admin","manager","agency","owner","page","request"
   ],"sections":[
    [1,1,"Platform access models"],
    [7,2,"The rules that apply everywhere"],
@@ -655,7 +655,7 @@
   ]},
   {"file":
    "qualification-and-budget-ratios.md",
-   "hash":"b139a8a70a",
+   "hash":"09d281c0c9",
    "tags":[
    "revenue","budget","client","goal","spend","return","lead","media"
   ],"sections":[
@@ -672,19 +672,19 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"d104a1d91d",
+   "hash":"0f796baa9f",
    "tags":[
-   "question","content","first","clients","margin","post","sector",
+   "question","clients","first","content","margin","sector","form",
    "permit"
   ],"sections":[
    [1,1,"Question banks"],
    [7,2,"Core (all clients)"],
    [19,2,"By service line"],
-   [54,2,"By sector"],
-   [89,2,"Sensitive questions: phrasing"],
-   [98,2,"Failure modes"],
-   [104,2,"Choosing"],
-   [110,2,"Traps"]
+   [55,2,"By sector"],
+   [90,2,"Sensitive questions: phrasing"],
+   [99,2,"Failure modes"],
+   [105,2,"Choosing"],
+   [111,2,"Traps"]
   ]},
   {"file":
    "question-design.md",
@@ -720,24 +720,24 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"3ae27a1e11",
+   "hash":"4d77f9ac2e",
    "tags":[
-   "rounds","accounts","proposal","manager","brief","change","counts",
-   "price"
+   "rounds","accounts","client","counts","proposal","brief","manager",
+   "never"
   ],"sections":[
    [1,1,"Framework: scope, deliverables and revision rounds"],
-   [11,2,"What a senior does, and refuses"],
-   [29,2,"The scope grid"],
-   [50,2,"Revision rounds: definitions to confirm"],
-   [77,2,"Price and revision rules (owner rules; you quote them, …"],
-   [93,3,"A new decision-maker reopens a signed brief"],
-   [106,2,"Regulated-sector rounds"],
-   [114,2,"Deliverable acceptance"],
-   [123,2,"Scope changes: pointer"],
-   [139,2,"Common failures and how to catch them"],
-   [150,2,"Worked example: Daleel Home Care"],
-   [161,2,"Choosing"],
-   [171,2,"Traps"]
+   [12,2,"What a senior does, and refuses"],
+   [30,2,"The scope grid"],
+   [51,2,"Revision rounds: definitions to confirm"],
+   [85,2,"Price and revision rules (owner rules; you state them, …"],
+   [101,3,"A new decision-maker reopens a signed brief"],
+   [115,2,"Regulated-sector rounds"],
+   [123,2,"Deliverable acceptance"],
+   [132,2,"Scope changes: pointer"],
+   [148,2,"Common failures and how to catch them"],
+   [159,2,"Worked example: Daleel Home Care"],
+   [170,2,"Choosing"],
+   [180,2,"Traps"]
   ]},
   {"file":
    "setup-domain-email.md",
@@ -938,7 +938,7 @@
   ]},
   {"file":
    "client-due-diligence.md",
-   "hash":"73f202346f",
+   "hash":"5c0b786980",
    "tags":[
    "list","client","name","record","checks","licence","date","number"
   ],"sections":[
@@ -1147,7 +1147,7 @@
   ]},
   {"file":
    "success-plan-90.md",
-   "hash":"91bc7516f3",
+   "hash":"91670460e7",
    "tags":[
    "gate","plan","client","days","date","first","access","brief"
   ],"sections":[
@@ -1254,26 +1254,26 @@
   ]},
   {"file":
    "collect-access-assets.md",
-   "hash":"bb59e95353",
+   "hash":"c0d4e86b81",
    "tags":[
-   "client","accounts","access","done","manager","connect","assets",
-   "never"
+   "client","accounts","access","connect","done","manager","platform",
+   "assets"
   ],"sections":[
    [1,1,"Playbook: collect access and assets"],
    [25,2,"Steps"],
-   [56,2,"The reply sheet (paid ads with replies, LEDGER 4hr)"],
-   [83,2,"Check the limits before you ask"],
-   [103,2,"When a client offers a password"],
-   [111,2,"Decision points"],
-   [126,2,"Quality gate"],
-   [131,2,"Failure modes"],
-   [140,2,"Choosing"]
+   [56,2,"The reply sheet (ads management service, LEDGER 4uo)"],
+   [84,2,"Check the limits before you ask"],
+   [104,2,"When a client offers a password"],
+   [112,2,"Decision points"],
+   [127,2,"Quality gate"],
+   [132,2,"Failure modes"],
+   [141,2,"Choosing"]
   ]},
   {"file":
    "contract-scope-handoff.md",
-   "hash":"ed7cfcd7d3",
+   "hash":"953bee6cbb",
    "tags":[
-   "terms","account","accepted","manager","confirmed","scope","stated",
+   "terms","account","manager","accepted","confirmed","scope","stated",
    "done"
   ],"sections":[
    [1,1,"Playbook: check the terms and scope before work starts"],
@@ -1316,9 +1316,9 @@
   ]},
   {"file":
    "kickoff-meeting.md",
-   "hash":"7084f67da5",
+   "hash":"3e662e2e16",
    "tags":[
-   "note","dates","client","first","call","agent","client's","time"
+   "note","dates","client","call","first","agent","client's","time"
   ],"sections":[
    [1,1,"Playbook: the kick-off note and the client's optional c…"],
    [12,2,"Who does what"],
@@ -1335,7 +1335,7 @@
   ]},
   {"file":
    "lead-a-non-marketer.md",
-   "hash":"c854a3f728",
+   "hash":"97707272c8",
    "tags":[
    "client","done","intake","plan","words","answer","piece","questions"
   ],"sections":[
@@ -1367,18 +1367,18 @@
   ]},
   {"file":
    "project-setup.md",
-   "hash":"533ced3cd9",
+   "hash":"19270ffd7b",
    "tags":[
-   "client","days","manager","done","date","account","folders","hours"
+   "client","days","manager","done","date","hours","account","folders"
   ],"sections":[
    [1,1,"Playbook: set up the project"],
    [10,2,"Steps"],
-   [64,2,"Worked case: Wadi Print Works"],
-   [76,2,"Folder tree and naming"],
-   [96,2,"Decision points"],
-   [103,2,"Quality gate"],
-   [108,2,"Failure modes"],
-   [116,2,"Choosing"]
+   [66,2,"Worked case: Wadi Print Works"],
+   [78,2,"Folder tree and naming"],
+   [98,2,"Decision points"],
+   [105,2,"Quality gate"],
+   [110,2,"Failure modes"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch-path.md",
@@ -1447,23 +1447,24 @@
   ]},
   {"file":
    "welcome-and-setup.md",
-   "hash":"98936d07df",
+   "hash":"9b32bab2ea",
    "tags":[
-   "client","welcome","message","account","done","set-up","ends","lines"
+   "client","welcome","account","done","message","set-up","ends",
+   "manager"
   ],"sections":[
    [1,1,"Playbook: welcome sequence and set-up walk-through"],
    [13,2,"The welcome sequence"],
-   [50,2,"The set-up walk-through (Part B of the pack)"],
-   [74,2,"The Arabic welcome and the forward-ready summary"],
-   [98,2,"Relationship norms"],
-   [116,2,"Decision points"],
-   [125,2,"Quality gate"],
-   [130,2,"Failure modes"],
-   [139,2,"Choosing"]
+   [48,2,"The set-up walk-through (Part B of the pack)"],
+   [72,2,"The Arabic welcome and the forward-ready summary"],
+   [96,2,"Relationship norms"],
+   [114,2,"Decision points"],
+   [123,2,"Quality gate"],
+   [128,2,"Failure modes"],
+   [137,2,"Choosing"]
   ]},
   {"file":
    "write-client-brief.md",
-   "hash":"5387ac01d3",
+   "hash":"8451a712e1",
    "tags":[
    "client","intake","write","brief","done","every","read","date"
   ],"sections":[
@@ -1478,18 +1479,18 @@
  {"dir":"templates","files":[
   {"file":
    "access-checklist.md",
-   "hash":"c7fb5d7f77",
+   "hash":"8bd7933c20",
    "tags":[
-   "yyyy-mm-dd","access","client","asset","owner","date","platform",
-   "account"
+   "yyyy-mm-dd","access","client","asset","owner","platform","date",
+   "connect"
   ],"sections":[
   ]},
   {"file":
    "client-brief.md",
-   "hash":"fbafeb8fdd",
+   "hash":"88e617d86a",
    "tags":[
-   "client","name","customers","source","yyyy-mm-dd","date","known",
-   "role"
+   "client","name","source","customers","date","yyyy-mm-dd","known",
+   "client's"
   ],"sections":[
   ]},
   {"file":

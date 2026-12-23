@@ -1,0 +1,11 @@
+FIX-LOGO-LAUNCH live run: npx vitest run -c vitest.journeys.config.ts tests/journeys/logo-launch.test.ts
+Door: host-prod machines, real store, signed Stripe event. Makers stood in (4tr, 4ts). USD 0.
+
+[en] order total before the payment ask: AED 1,500.00 on 1 lines (Your logo-identity, full price)
+[en] paid by a signed event, AED 1,500.00 on 1 line; the production door: {"state":"done","result":{"started":"demo-bakery-5b8722-2026-12-20-45d"}}
+[en] reminder to a client with regulated=true: "Your logo kit is waiting for you. Open it to approve it or tell us what to change. We will not treat silence as approval: your kit waits for your answer."
+[en] download: logo-kit.zip, 534c3248a77a; files: logo/logo.txt, business-cards/card-1.txt, business-cards/card-2.txt, business-cards/card-3.txt, signature/signature.txt, stamp/round-blue.svg, stamp/round-black.svg, stamp/rect-blue.svg, stamp/rect-black.svg, README.txt, guide/index.html, guide/godad
+[ar] order total before the payment ask: AED 1,500.00 on 1 lines (Your logo-identity, full price)
+[ar] paid by a signed event, AED 1,500.00 on 1 line; the production door: {"state":"done","result":{"started":"demo-bakery-cf3a9f-2026-12-20-45d"}}
+[ar] reminder to a client with regulated=true: "Your logo kit is waiting for you. Open it to approve it or tell us what to change. We will not treat silence as approval: your kit waits for your answer."
+[ar] download: logo-kit.zip, 534c3248a77a; files: logo/logo.txt, business-cards/card-1.txt, business-cards/card-2.txt, business-cards/card-3.txt, signature/signature.txt, stamp/round-blue.svg, stamp/round-black.svg, stamp/rect-blue.svg, stamp/rect-black.svg, README.txt, guide/index.html, guide/godad

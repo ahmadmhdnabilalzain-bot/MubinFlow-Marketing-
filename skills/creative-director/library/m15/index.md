@@ -11,6 +11,8 @@ and why (4gx). Nothing here is legal advice. Paid tools are marked
 ## Frameworks
 
 - [Directing copy: the six-pass line review](copy-direction.md)
+- [Script review check list](../../checklists/script-review.md): the
+  check a spoken script passes before a client sees it.
 - [Design and whiteboard tools](design-and-whiteboard-tools.md): Figma,
   FigJam, Miro, Penpot, Excalidraw, by who must edit.
 - [Review and annotation](review-and-annotation.md): Frame.io, Figma
@@ -35,14 +37,13 @@ and why (4gx). Nothing here is legal advice. Paid tools are marked
 
 ## What was run here, 14 Dec 2026
 
-The line check on six invented bilingual lines, and its tests. Facts
-about Figma, Miro, Frame.io, Are.na, Penpot, Excalidraw, Adobe Stock,
-Creative Commons and Unsplash come from the vendors' own pages, read the
-same day. Nothing was bought and no account was opened.
+The line check on six invented bilingual lines, and its tests. Facts about
+Figma, Miro, Frame.io, Are.na, Penpot and Excalidraw come from the vendors'
+own pages, read the same day. Nothing was bought and no account was opened.
 
 ## What could not be read
 
-The pricing and terms pages of Canva, Adobe Express and Adobe Firefly
+The pricing and terms pages of Canva and Adobe Express
 (refused), the Pinterest terms (not read), the comment features of
 Penpot and Excalidraw, and any UAE price for a shoot, a licence or a
 tool. Each is stated as unread where it matters.

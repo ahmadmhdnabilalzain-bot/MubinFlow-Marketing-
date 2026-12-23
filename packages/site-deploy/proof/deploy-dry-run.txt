@@ -1,0 +1,17 @@
+Worker script mubinflow-ae-form
+binding COUNTS (d1)
+binding HOLD_KEYS (kv_namespace)
+binding LIMIT (ratelimit)
+binding CLICKS (ratelimit)
+binding EMAIL (send_email)
+binding STAGE (plain_text)
+binding SITE_FORM_INBOX (plain_text)
+binding MAIL_FROM (plain_text)
+table counts, if not there
+table seen, if not there
+table beat, if not there
+table held, if not there
+hourly job 17 * * * *
+sending: off
+script size 978601 bytes
+DRY RUN: nothing was created

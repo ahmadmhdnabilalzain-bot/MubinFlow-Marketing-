@@ -11,6 +11,12 @@ accept the display name and list the valid choices in the error when wrong
 [S40]. Defaults below are the socket defaults of a new node; the list after
 `of` is the choice set [S40].
 
+Fits: keying, mattes, masks, tracking nodes, crops, transforms and lens
+distortion.
+
+Not for: colour nodes, input and output nodes, or alpha, maths and filter
+nodes, which have their own compositor-nodes files.
+
 ## Notes
 
 - Keying outputs Image, Matte and Edges; Key Color, Balance, Black Level, White

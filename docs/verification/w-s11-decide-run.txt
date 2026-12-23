@@ -1,0 +1,25 @@
+seats: {"answered":0,"escalated":1,"held":0,"owner":3,"failed":0,"deferred":0}
+stranger: GET /decide/support -> 404
+dashboard link: Decisions waiting for you
+landed on /decide/support
+open decisions: 3
+wrong word -> Type approve, decline or reply.
+approve: sent; open decisions 3 -> 2
+decline: sent; open decisions 2 -> 1
+reply: sent; open decisions 1 -> 0
+open decisions now: 0
+
+== filed (read back from the host) ==
+oa-sp-kestrel-bakery-0001 | reply | by owner-dashboard-boss@example.test | 2026-12-20T07:34:58.445Z
+oa-sp-kestrel-bakery-0002 | decline | by owner-dashboard-boss@example.test | 2026-12-20T07:34:58.329Z
+oa-sp-kestrel-bakery-0003 | approve | by owner-dashboard-boss@example.test | 2026-12-20T07:34:58.163Z
+sent msg-oa-sp-kestrel-bakery-0001 to owner@kestrel.example [queued]
+  EN: We can offer a credit instead.
+  AR: يمكننا تقديم رصيد بدلًا من ذلك.
+sent msg-oa-sp-kestrel-bakery-0002 to owner@kestrel.example [queued]
+  EN: Management has looked at your request and cannot approve it. Everything agreed in your order stays as it is.
+  AR: نظرت الإدارة في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما اتُّفق عليه في طلبك كما هو.
+sent msg-oa-sp-kestrel-bakery-0003 to owner@kestrel.example [queued]
+  EN: Management has approved your request. We will carry it out and write to you with the details.
+  AR: وافقت الإدارة على طلبك. سنقوم بتنفيذه ونراسلك بالتفاصيل.
+decisions on file: 3

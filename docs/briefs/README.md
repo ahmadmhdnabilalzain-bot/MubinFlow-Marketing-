@@ -11,7 +11,7 @@ Create a session with:
 - source: this repository, at the integration branch
   `claude/zen-fermi-i987q2` (to resume a unit, at its own branch);
 - outcome branch: `claude/kb-<pack-id>`;
-- model: Sonnet 5.5;
+- model: Sonnet 5.6 (4yp);
 - title: `KB: <pack-id>`; tags: `mubinflow-marketing`, `kb`;
 - prompt: the kickoff message below, with `<pack-id>` and the lead's
   session id filled in.

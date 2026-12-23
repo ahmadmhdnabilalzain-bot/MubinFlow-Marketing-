@@ -29,9 +29,9 @@ describe("design-deliverable", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });
-  it("rejects a message and action over 20 words", () => {
+  it("takes a message and action over 20 words (rule 4za)", () => {
     const p = "body.summary.messageAndAction";
-    expect(path(p, Array(21).fill("word").join(" "))).toBe(p);
+    expect(path(p, Array(21).fill("word").join(" "))).toBe("");
   });
   it("rejects a document without its brand-guidelines", () => {
     const refs = (good as any).envelope.builtFrom

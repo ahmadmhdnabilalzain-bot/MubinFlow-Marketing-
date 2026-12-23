@@ -64,13 +64,15 @@ Source log complete (yes or no); anything missing named.
 Reviewer, YYYY-MM-DD and outcome.
 
 ## Release scorecard
-The scorecard of the quality bar, for a piece of media; or "Not
+The scorecard of the review bar, for a piece of media; or "Not
 applicable:" and why (a layout reviewed before an export exists).
-- Pass mark: 85 for a routine piece, 90 for the campaign's leading
-  piece.
-- Areas: Markdown table, Area | Weight | Points. The ten areas in the
-  bar's order, each with its fixed weight; Points is a number up to the
-  weight, or "Not scored:" and the input missing.
+- Pass mark: see [review bar](../checklists/review-bar.md); it is not
+  restated here (R9, 4uc).
+- Scores: Markdown table, Score | Weight | Points. The six scores of
+  the review bar in its order (hook, arc, brand, copy, proof,
+  restraint), each with its fixed weight; Points is a number up to the
+  weight, or "Not scored:" and the input missing. The ten areas of the
+  quality bar are the checklist behind them and carry no weights here.
 - Feeders not scored: each feeder left out and why, or "none".
 - Total: the sum of the points, to one decimal; never rounded up.
 

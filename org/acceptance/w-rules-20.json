@@ -1,0 +1,21 @@
+{
+  "unit": "W-RULES-20",
+  "branch": "claude/w-rules-20",
+  "sha": "20ce7106",
+  "date": "2026-12-20",
+  "ledger": [
+    "4uz",
+    "4uy"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-rules-20-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-rules-20.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

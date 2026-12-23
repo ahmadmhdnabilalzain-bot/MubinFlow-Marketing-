@@ -60,8 +60,8 @@ client or its lawyer, the mail apps the client uses.
 6. Disclaimers and legal footers: the client or its lawyer supplies the
    text; place it, never write it. Done when the footer is `confirmed by
    client`.
-7. Tracking pixels or tracked links: the client's call, disclosed to the
-   client first. Done when the choice is on the sheet.
+7. No tracking pixels and no tracked links: every link goes to its
+   plain address. Done when the links are checked as plain.
 8. Test in Gmail, Outlook and Apple Mail; send a test to the client's own
    test address, never to their customers. Done when a screenshot of each
    is on file.
@@ -105,6 +105,17 @@ Half a day for the template; minutes per extra person.
   redesign its site; the logo vanishes then.
 - Banner block: a campaign, as a swap-in. Misfit: a permanent layout.
 - Outlook-safe inline styles: always. Misfit: none.
+
+## What the client must give
+
+- Per signature: name, title, one direct phone, email on the client's
+  own domain, website.
+- The confirmed logo files from the logo designer.
+- The mail apps in use (step 0), and whether Microsoft 365 manages
+  signatures centrally (step 5a).
+- The legal footer text, from the client or its lawyer, if they want
+  one (step 6).
+- A banner link, only if the client chooses a banner block.
 
 ## Sourced figures and traps
 

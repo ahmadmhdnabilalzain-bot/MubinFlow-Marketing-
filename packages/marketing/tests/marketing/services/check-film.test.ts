@@ -185,9 +185,10 @@ describe("site_check film", () => {
     expect(gpuCheck(a)).toBeUndefined();
   });
 
-  it("counts films against the task: 24 a task", async () => {
+  it("stops filming only at the films guard of a task", async () => {
     const { p, asks } = port();
     const { env } = await rig(p);
+    env.opts.films = 24;
     const film = { references: [REF, "https://b.example/",
       "https://c.example/"] };
     for (let k = 0; k < 4; k++) {
@@ -202,5 +203,25 @@ describe("site_check film", () => {
     expect(a.output.notes.join(" ")).toMatch(/24 films/);
     expect(gpuCheck(a).status).toBe("FAIL");
     expect(asks).toHaveLength(20);
+  });
+});
+
+describe("a film is let go only once it is kept", () => {
+  const film = (stored: () => void): Partial<MarketingFilmPort> => ({
+    film: async (a) => ({ ok: true as const, video: BYTES, frames: [],
+      seconds: a.seconds, gpu: true, renderer: "L4", stored }) });
+
+  it("after the store succeeds, and not when it fails", async () => {
+    for (const [fails, want] of [[false, 2], [true, 0]] as const) {
+      let released = 0;
+      const { env } = await rig(port(undefined,
+        film(() => { released++; })).p);
+      if (fails) {
+        env.ports.files.put = async () => ({ ok: false,
+          code: "not-found", message: "full" }) as never;
+      }
+      await marketingToolCheck(env, { preview: "pv_abc1", film: {} });
+      expect(released).toBe(want);
+    }
   });
 });

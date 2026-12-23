@@ -29,7 +29,7 @@ const cutters = (files, read = (f) => fs.readFileSync(f, 'utf8')) => files
 const found = () => cutters(['tools', 'packages', 'apps'].flatMap((r) =>
   walk(r))).map((f) => f.split(path.sep).join('/')).sort();
 
-const OPEN_DEBT = 14; // 4ox: lower as paths are routed; never raise
+const OPEN_DEBT = 0; // 4ox: no open path is left; never raise
 
 test('4ot: every place that cuts frames is listed', () => {
   const have = new Set(list.paths.map((p) => p.path));

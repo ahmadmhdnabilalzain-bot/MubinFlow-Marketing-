@@ -7,17 +7,23 @@ import { isIP } from "node:net";
 import {
   marketingSiteAddressCheck, marketingSiteIpPrivate,
 } from "@payroll/contract";
+import { shutOut } from "./deny";
 import { pace } from "./pace";
+import { pinnedFetch } from "./pinned";
 import { AGENT, MAX_PAGE_BYTES, MIN_GAP_MS } from "./types";
 
 export class Refusal extends Error {}
+/** A chain longer than the five redirects that are followed. */
+export class TooManyRedirects extends Refusal {}
 
 export type Fetched = { status: number; finalUrl: string;
   type: string; body: Buffer; capped: boolean;
   notes: string[] };
 
 export type SafeOptions = { timeoutMs?: number; allowLocal?: boolean;
-  gapMs?: number; maxBytes?: number; accept?: string };
+  gapMs?: number; maxBytes?: number; accept?: string;
+  /** How one hop is asked for, in place of the pinned connection. */
+  send?: typeof fetch };
 
 /** Throws a Refusal if the address may not be requested. */
 export async function judge(url: string, local: boolean): Promise<void> {
@@ -52,15 +58,28 @@ async function take(res: Response, max: number) {
   return { body: Buffer.concat(chunks), capped };
 }
 
+/** The connection goes to the address it has judged. Tests that serve
+ * from this machine, and a host that sends all of Node's requests out
+ * through a proxy (which then resolves the names), keep `fetch`. */
+function sender(local: boolean): typeof fetch {
+  const proxied = process.env["NODE_USE_ENV_PROXY"] === "1"
+    && (process.env["HTTPS_PROXY"] ?? process.env["https_proxy"]);
+  return local || proxied ? fetch : pinnedFetch();
+}
+
 /** Fetches one address, up to five redirects, judged at each hop. */
 export async function safeFetch(url: string, o: SafeOptions = {}):
   Promise<Fetched> {
   const max = o.maxBytes ?? MAX_PAGE_BYTES;
+  const send = o.send ?? sender(o.allowLocal === true);
   let here = url;
   for (let hop = 0; hop < 6; hop++) {
     await judge(here, o.allowLocal === true);
+    // a redirect may not lead to a site that shuts us out
+    const shut = shutOut(here);
+    if (shut !== null) throw new Refusal(shut);
     await pace(new URL(here).hostname, o.gapMs ?? MIN_GAP_MS);
-    const res = await fetch(here, { redirect: "manual",
+    const res = await send(here, { redirect: "manual",
       signal: AbortSignal.timeout(o.timeoutMs ?? 20000),
       headers: { "user-agent": AGENT, accept: o.accept
         ?? "text/html,application/pdf;q=0.9,*/*;q=0.5" } });
@@ -74,5 +93,5 @@ export async function safeFetch(url: string, o: SafeOptions = {}):
       type: (res.headers.get("content-type") ?? "").toLowerCase(),
       notes: capped ? [`page cut at ${max} bytes`] : [] };
   }
-  throw new Refusal("too many redirects");
+  throw new TooManyRedirects("too many redirects");
 }

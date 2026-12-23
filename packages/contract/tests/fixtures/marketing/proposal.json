@@ -274,26 +274,6 @@
           "per": "month"
         }
       ],
-      "vat": {
-        "rate": {
-          "value": 5,
-          "unit": "percent"
-        },
-        "amounts": [
-          {
-            "invoice": "set-up invoice",
-            "amount": "600.00"
-          },
-          {
-            "invoice": "each retainer invoice",
-            "amount": "925.00"
-          }
-        ]
-      },
-      "deposit": {
-        "amount": "12000.00",
-        "invoiced": "the set-up fee, invoiced on signature"
-      },
       "billing": {
         "date": "first working day of each month in advance",
         "paymentTermDays": 30,

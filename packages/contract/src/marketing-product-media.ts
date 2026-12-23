@@ -1,7 +1,9 @@
 // A paid media call, and the customer material the module is given.
 import { z } from "zod";
-import { IsoDate, Timestamp, text } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, IsoDate, Timestamp, text }
+  from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingOutputKind } from "./marketing-output-ceilings";
 import {
   MarketingClientId,
   MarketingFileRef,
@@ -20,6 +22,7 @@ import {
   marketingProfileExcess,
   marketingProfileMissing,
 } from "./marketing-product-media-profile";
+import { boundedText } from "./marketing-bounds";
 
 /** Where a media job stands. */
 export const MarketingMediaJobState = z.enum([
@@ -110,6 +113,30 @@ function checkState(j: Job, ctx: Ctx) {
   }
 }
 
+/** How a job's size was worked out (4i): where the piece will show,
+ * the ceiling each place stated or did not, and the size asked before
+ * it was held to them. The size made is the job's `rightSize`. */
+export const MarketingJobSizing = z.strictObject({
+  destinations: z.array(z.strictObject({
+    // bound: id
+    platform: z.string().min(1).max(40), kind: MarketingOutputKind,
+  })).min(1),
+  uses: z.array(z.strictObject({
+    // bound: id: a platform id
+    platform: z.string().min(1).max(40), kind: MarketingOutputKind,
+    use: z.enum(["stated", "none"]), note: z.string()
+      .max(MARKETING_RUNAWAY_CHARS),
+    source: z.httpUrl().optional(), read: IsoDate.optional(),
+  })),
+  requested: z.strictObject({
+    width: z.number().int().min(1).optional(),
+    height: z.number().int().min(1).optional(),
+    frameRate: z.number().positive().optional(),
+    bitRateKbps: z.number().int().min(1).optional(),
+  }),
+});
+export type MarketingJobSizing = z.infer<typeof MarketingJobSizing>;
+
 /** One paid call that produces or changes media, with its cost. */
 export const MarketingMediaJob = z.strictObject({
   id: MarketingId,
@@ -119,11 +146,12 @@ export const MarketingMediaJob = z.strictObject({
   stepId: MarketingStepId,
   component: text(1, 80),
   kind: MarketingMediaKind,
-  provider: text(1, 60),
-  model: text(1, 80),
+  provider: boundedText(1, 60, "id"),
+  model: boundedText(1, 80, "id"),
   requestSheet: MarketingFileRef,
   asked: MarketingOutputProfile,
   rightSize: MarketingOutputProfile,
+  sizing: MarketingJobSizing.optional(),
   attempt: z.number().int().min(1),
   task: MarketingId.optional(),
   via: MarketingJobVia.optional(),

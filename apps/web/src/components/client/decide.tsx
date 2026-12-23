@@ -2,10 +2,12 @@
 // one touch, or say no with a comment the agency puts right.
 import { getTranslations } from "next-intl/server";
 import { Check, MessageSquareWarning } from "lucide-react";
-import { approvePiece, decideDocument, sayNo } from
+import { approvePiece, declineSend, decideDocument, sayNo } from
   "../../app/client/actions";
 import { Button } from "../ui/button";
 import { Area } from "./form";
+import { WordGuard }
+  from "./word-guard";
 
 type About = { type: "piece"; action: string } | { type: "document";
   artifact: string; version: number; period?: string | undefined };
@@ -27,8 +29,10 @@ export async function NoBox({ about, to }: { about: About; to: string }) {
           <input type="hidden" name="period" value={about.period ?? ""} />
         </>}
       <input type="hidden" name="to" value={to} />
-      <Area name="comment" required maxLength={1500}
-        aria-label={t("comment")} placeholder={t("commentHint")} />
+      <WordGuard kind="change">
+        <Area name="comment" required
+          aria-label={t("comment")} placeholder={t("commentHint")} />
+      </WordGuard>
       <Button type="submit" variant="outline">{t("send")}</Button>
     </form>
   </details>;
@@ -43,6 +47,17 @@ export async function ApprovePiece({ action, hash, to }:
     <input type="hidden" name="to" value={to} />
     <Button type="submit" className="w-full"><Check size={18}
       aria-hidden />{t("approve")}</Button>
+  </form>;
+}
+
+export async function DeclineSend({ action, to }:
+  { action: string; to: string }) {
+  const t = await getTranslations("me.waiting");
+  return <form action={declineSend} className="mt-2">
+    <input type="hidden" name="action" value={action} />
+    <input type="hidden" name="to" value={to} />
+    <Button type="submit" variant="outline" className="w-full">
+      {t("sendNo")}</Button>
   </form>;
 }
 

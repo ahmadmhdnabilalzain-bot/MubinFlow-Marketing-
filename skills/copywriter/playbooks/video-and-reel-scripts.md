@@ -64,7 +64,7 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    frame, not by mirroring the English card. Record the check per
    card in the script table.
 6. **Subtitles**: write them for sound-off viewing; break by meaning,
-   not by character count; both languages if the audience is mixed.
+   not by character count; in the order's languages.
 7. **Ending and call to action.** One rule, chosen by job. Short
    organic feed: a loop-friendly ending, the last frame leading back
    to the first, one action. Paid placement: an end card with the
@@ -85,10 +85,9 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
 9. **Claims and policy**: demonstration scenes are claims too (a "5
    minute fix" must take five minutes on camera). Run the
    [checklist](../checklists/claims-and-policy.md).
-10. **Arabic**: write the Arabic script in Arabic; choose dialect by the
-    character: MSA for a presenter or ad voice, Khaleeji for a local customer
-    character, always put through the attested-usage voice step ([Arabic
-    craft](../frameworks/arabic-craft.md)).
+10. **Arabic**: write the Arabic script in Arabic; write formal MSA for every
+    voice (4rh; a dialect only if the client asked), always put through the
+    Arabic gate (4me) ([Arabic craft](../frameworks/arabic-craft.md)).
 
 ## Sound-off test
 
@@ -106,7 +105,7 @@ the voice-over.
   captions.
 - **UGC style vs polished**: UGC style for stage 1 to 2 prospecting;
   polished for brand and stage 4 to 5 [judgment].
-- **Humour**: only if the voice guide permits and the attested-usage check
+- **Humour**: only if the voice guide permits and the Arabic gate (4me)
   confirms it travels across nationalities in the UAE audience.
 - **Trending audio**: leave to the Social Media Manager; licensing
   differs for ads.
@@ -114,7 +113,7 @@ the voice-over.
 ## Quality gate
 
 The hook window works silent; one action; timing fits; claims shown
-on camera are true; two languages if needed; on-screen text within
+on camera are true; the order's languages; on-screen text within
 safe zones.
 
 ## Output
@@ -168,8 +167,8 @@ so treat them as defaults and check the platform's own caption tool.
   from on-screen text; currency is never converted in a subtitle
   [S14105]. Keep AED as spoken.
 - Neither source gives an Arabic reading-speed figure on the pages
-  read today: set the Arabic line length from a phone proof and a
-  native reader, not from the English count `[unverified]`.
+  read today: set the Arabic line length from a phone proof and
+  the Arabic gate (4me), not from the English count `[unverified]`.
 
 ## Methods
 1. **Subtitle pass after the picture lock.** Write the on-screen
@@ -216,4 +215,31 @@ children's; the page also lists a 23 figure in another rule, so read
 the page for which applies) [S14112]. It sets numerals above 10 and
 MSA only for subtitles. This replaces the "unverified" note above for
 broadcast-style subtitles; on a 9:16 phone frame still proof the
-lines with a native reader.
+lines through the Arabic gate (4me).
+
+## Ad and video script craft, read 2026-12-21
+
+The craft is in [ad script craft](../frameworks/ad-script-craft.md); the
+fields are in the [script fields](../frameworks/ad-script-fields.md);
+hook seeds are in the [bank](../frameworks/hook-starter-bank.md). Do not
+repeat them here. What changes in the steps above:
+
+- **Pin the job** also writes `job` (reach or revenue, one), one
+  `person` by trade and place, and one awareness `stage` [G].
+- **Write the hook** writes three, H1 to H3, each with a spoken line, a
+  different visual and a 4 to 6 word on-screen line; the lead's second
+  line confirms the hook and the third is proof [G].
+- **Body**: one open question in the first four lines; one loop in 15
+  seconds, two past 45; never 20 seconds without an open question; the
+  turn's clue is planted before it is paid [G].
+- **Every line has a picture** from own, licensed or built footage; no
+  celebrity photo, no film still [G].
+- **One ask, one place**, said once, and the page after the tap matches
+  the ad [G][N].
+- **Name the version** (V new cut, H hook change, C body change) [G].
+- **Run the check** `node tools/ad-script-check.mjs <script.json>`
+  before the script leaves you; the social and ads orders run the same
+  check, and the Creative Director reads the same list in
+  `skills/creative-director/checklists/script-review.md`.
+- Sources: `[G]` owner-supplied guide, 2026-12-21; `[N]`
+  https://anubhavbhatt.com/blog/how-to-write-an-ad-script/

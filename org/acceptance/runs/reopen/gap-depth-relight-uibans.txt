@@ -1,0 +1,7 @@
+filed: 2026-12-21
+ui-bans over the built output of gap-depth-relight
+$ node tools/check-ui-bans.mjs <out>
+ui-bans: scanning 2 files
+ui-bans: scanned 2 of 2 files
+ui-bans: 2 files, 0 breaches, 0 new, 0 stale
+exit 0

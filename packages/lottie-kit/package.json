@@ -1,0 +1,15 @@
+{
+  "name": "@payroll/marketing-lottie-kit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "live": "tsx live/run.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  }
+}

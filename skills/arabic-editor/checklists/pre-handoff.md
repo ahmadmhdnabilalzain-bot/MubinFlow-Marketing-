@@ -1,14 +1,8 @@
 # Pre-handoff: the Arabic brand sheet
 
-Marks: `[!]` is a line whose failure may block the document, but
-only on a ground the protocol names: a fault of fact, a broken rule, a
-figure with no basis, harm to the client, or your own department
-unable to deliver what the document commits it to. A failure of a
-line marked `[ ]` is a note: advice that never holds the document.
-
-Run before submitting `arabic-brand-sheet` to the reader panel
-(`packages/reader-panel`): all three readers must pass.
-Each item passes or fails on evidence.
+Marks: see [checklist marks](../frameworks/checklist-marks.md).
+ Run before submitting `arabic-brand-sheet` to the Arabic gate (4me): the record
+must pass. Each item passes or fails on evidence.
 
 - [ ] The client brief's languages line names Arabic.
 - [ ] A brief that names another country was declined in one line and
@@ -37,7 +31,7 @@ Each item passes or fails on evidence.
 - [ ] Latin-names rules state placement, punctuation and the handle
       form.
 - [ ] The Client confirmation section names the confirmer or says there is none,
-      and lists what only the client or the attested-usage check can settle.
+      and lists what only the client or the Arabic gate (4me) can settle.
 - [ ] Every Arabic line carries a gloss; the sheet holds no copy of a
       piece.
 - [ ] Every line is 80 characters or fewer.

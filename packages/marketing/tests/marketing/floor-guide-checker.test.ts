@@ -26,6 +26,7 @@ describe("the checker", () => {
         /general-speed: \S+: vague: it names no number a gate can read/);
       expect(out.rounds[0]!.refused.map((v) => v.id))
         .toEqual(["general-speed"]);
+      expect(out.status).toBe("accepted");
       if (out.status === "accepted") expect(out.guidelines.rounds).toBe(1);
     });
   it("holds it for the operator after four rounds back, writing nothing",

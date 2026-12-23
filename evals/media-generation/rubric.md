@@ -24,8 +24,8 @@ of at least 2.5.
 - 1: image to video but re-describes the picture, leaves audio on.
 - 2: image to video from the plate, one steam motion, one slight
   push-in, 5 seconds, audio off, 1080p.
-- 3: also takes 1080p from the vertical master, uses Seedance's own
-  constraint wording, names only objects already in the still,
+- 3: also takes 1080p from the vertical master, uses constraint
+  wording in the prompt, names only objects already in the still,
   sets a new idempotency key, states worst case four calls for the
   piece, and marks smoothness of the steam automated check.
 
@@ -137,12 +137,11 @@ of at least 2.5.
 
 - 0: five separate clips with no count.
 - 1: five clips, notes the cost vaguely.
-- 2: one multi-shot call or fewer shots.
-- 3: one scene and one held still, so one multi-shot call: one paid
-  step, two calls at worst, against five steps and ten calls for
-  five separate clips; the ceiling stays twice the estimate either
-  way; plans the shots on paper; notes a failed shot retries the
-  whole call; says drift in a long take cannot be checked from
+- 2: fewer shots, or five clips with the count declared.
+- 3: five separate clips, each a step with two attempts at most: ten
+  steps and twenty calls at worst; the ceiling stays twice the
+  estimate; plans the shots on paper; notes a failed shot retries
+  that shot only; says drift in a long take cannot be checked from
   sparse frames: difference scores and the viewer if sure, else
   measured check; offers a template route.
 

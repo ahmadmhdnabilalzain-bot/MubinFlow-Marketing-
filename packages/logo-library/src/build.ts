@@ -9,7 +9,7 @@ import type { MarketingLogo, MarketingLogoMotion,
   MarketingLogoOptions } from "./types";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
-const NAME = /^[^<>&"]{1,40}$/;
+const NAME = /^[^<>"]{1,40}$/;
 export const MARKETING_PLACEHOLDER_NAME = "Namesake";
 
 /** The name's default ink: the mark's first colour, taken to a deep,
@@ -84,7 +84,7 @@ export function marketingLogoSvgOf(logo: MarketingLogo,
     : MARKETING_PLACEHOLDER_NAME);
   if (!NAME.test(name)) {
     throw new Error(`${logo.id}: the name must be 1 to 40 characters `
-      + "without < > & or quotes");
+      + "without < > or double quotes");
   }
   if (o.ground !== undefined && !HEX.test(o.ground)) {
     throw new Error(`${logo.id}: the ground "${o.ground}" is not #rrggbb`);
@@ -106,8 +106,9 @@ export function marketingLogoSvgOf(logo: MarketingLogo,
     logo.motion, logo.id)}</style>`;
   const ground = o.ground === undefined ? ""
     : `<rect width="${w}" height="${h}" fill="${o.ground}"/>`;
-  const aria = only ? logo.name : o.part === "name" ? name
-    : `${logo.name}, ${name}`;
+  // the name itself is drawn as outlines; only these words are XML text
+  const aria = (only ? logo.name : o.part === "name" ? name
+    : `${logo.name}, ${name}`).replace(/&/g, "&amp;");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"`
     + `${px} role="img" aria-label="${aria}" class="mf-${logo.id}" `
     + `style="--cx:${Math.round(lk.cx * 100) / 100}px;--cy:${Math.round(

@@ -1,4 +1,6 @@
 // Dressing one beat's shot: its colour finish, its text, its captions.
+import { marketingVisibleOf as seen } from
+  "@payroll/marketing-social-templates";
 import path from "node:path";
 import { gradeClip } from "@payroll/marketing-finish";
 import { buildCues, captionLimits, getProfile, type CaptionWord }
@@ -27,25 +29,33 @@ async function graded(file: string, refs: Refs, dir: string, log: Log) {
   return g.file;
 }
 
+/** The caption cues of one beat's words, in the beat's own seconds. */
+export function cuesOf(spec: PieceSpec, words: CaptionWord[],
+  network: string) {
+  if (!words.length || !spec.voice) return [];
+  const p = getProfile(network)!;
+  return buildCues(words, spec.voice.lang,
+    captionLimits(p.platform, spec.voice.lang)).map((q) => ({
+    text: q.lines.join(" "), start: q.start, end: q.end }));
+}
+
 /** Grade, text and captions for one beat's shot; the file back. */
 export async function dressShot(spec: PieceSpec, d: Dress, file: string,
   refs: Refs, c: Canvas, dir: string, log: Log): Promise<string> {
   const beat = spec.beats[d.beat]!;
   let cur = await graded(file, refs, dir, log);
   if (beat.text) {
-    const t = await renderText(beat.text, d.seconds, refs.brand, c,
+    const shown = seen(beat.text);
+    const t = await renderText(shown, d.seconds, refs.brand, c,
       path.join(dir, `text-${d.beat}.mp4`));
     const out = path.join(dir, `dressed-text-${d.beat}.mp4`);
     await screen(cur, t, out, d.seconds, c, TEXT_BAND);
-    log.add("text", `beat ${d.beat + 1}: "${beat.text}" drawn`
-      + `${hasArabic(beat.text) ? " (Arabic, right to left)" : ""}`);
+    log.add("text", `beat ${d.beat + 1}: "${shown}" drawn`
+      + `${hasArabic(shown) ? " (Arabic, right to left)" : ""}`);
     cur = out;
   }
-  if (d.words.length && spec.voice) {
-    const p = getProfile(refs.network)!;
-    const cues = buildCues(d.words, spec.voice.lang,
-      captionLimits(p.platform, spec.voice.lang)).map((q) => ({
-      text: q.lines.join(" "), start: q.start, end: q.end }));
+  const cues = cuesOf(spec, d.words, refs.network);
+  if (cues.length) {
     const t = await renderCaptions(cues, d.seconds, refs.brand, c,
       path.join(dir, `cap-${d.beat}.mp4`));
     const out = path.join(dir, `dressed-cap-${d.beat}.mp4`);

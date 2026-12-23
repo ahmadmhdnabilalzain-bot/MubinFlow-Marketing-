@@ -4,7 +4,7 @@
 
 A client's output is uneven, the team misses slots, or a month needs
 more pieces than the days allow. This sets the pipeline, the batch
-schedule and the review rhythm. The monthly plan itself is in
+schedule and the review rhythm. The plan for a period is in
 [monthly calendar](monthly-calendar.md).
 
 ## Tools

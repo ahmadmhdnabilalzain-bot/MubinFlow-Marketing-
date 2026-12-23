@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { blenderRenderer } from "./blender";
 import { encode } from "./encode";
+import { DEFAULT_TEXTURES } from "./renderer";
 import { coffeeShot, packShot } from "./shots";
 import { heapShot, panelDepthShot, panelTurnShot } from "./shots2";
 import type { ShotInput } from "./schema";
@@ -45,7 +46,7 @@ async function main() {
     ...(num("--step") ? { step: num("--step")! } : {}),
     ...(num("--samples") ? { samples: num("--samples")! } : {}),
     ...(tracks ? { tracks } : {}),
-    ...(opt("--textures") ? { textureDir: opt("--textures")! } : {}) });
+    textureDir: opt("--textures") ?? DEFAULT_TEXTURES });
   writeFileSync(`${opt("--out") ?? "out"}/report.json`, JSON.stringify({
     engine: res.engine, frames: res.files.length,
     seconds: res.secondsTotal, simSeconds: res.simSeconds,

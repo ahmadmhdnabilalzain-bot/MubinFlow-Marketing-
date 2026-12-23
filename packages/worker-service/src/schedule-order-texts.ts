@@ -1,0 +1,66 @@
+// What the client of the scheduling and campaigns service is told, in
+// English and in Arabic. Plain sentences: no ids, no rule numbers, no
+// jargon (the outbox refuses them). Dates are Gulf dates (YYYY-MM-DD).
+// The words are the `schedule-order` group of the client Arabic store
+// (org/client-arabic/): the Arabic is shown once the group has its gate
+// record (4me); until then the client reads the English.
+import { marketingClientLine } from "@payroll/contract";
+
+export type Words = { en: string; ar: string };
+
+const say = (key: string, vars: Record<string, string | number> = {}):
+  Words => marketingClientLine(`schedule-order.${key}`, vars);
+
+export const linkAccounts = (links: string[]): Words => {
+  const l = links.length === 0 ? { en: "", ar: "" }
+    : links.slice(1).reduce<Words>((a, b) => ({
+      en: say("listJoin", { a: a.en, b }).en,
+      ar: say("listJoin", { a: a.ar, b }).ar }),
+    { en: links[0]!, ar: links[0]! });
+  return { en: say("linkAccounts", { links: l.en }).en,
+    ar: say("linkAccounts", { links: l.ar }).ar };
+};
+
+export const payFirst = (): Words => say("payFirst");
+
+export const calendarReady = (n: number, first: string): Words =>
+  say("calendarReady", { n, first });
+
+
+export const silenceReminder = (id: string, by: string): Words =>
+  say("silenceReminder", { id, by });
+export const posted = (id: string, when: string): Words =>
+  say("posted", { id, when });
+
+export const held = (id: string, why: string): Words =>
+  say("held", { id, why });
+
+export const tiktokChoices = (account: string): Words =>
+  marketingClientLine("tiktok-choices.ask", { account });
+
+export const partly = (id: string, went: string, missed: string): Words =>
+  marketingClientLine("tiktok-choices.partly", { id, went, missed });
+
+export const campaignAsk = (aed: number, days: number): Words =>
+  say("campaignAsk", { aed, days });
+
+export const campaignNear = (spent: number, total: number): Words =>
+  say("campaignNear", { spent, total });
+
+export const campaignStopped = (total: number): Words =>
+  say("campaignStopped", { total });
+
+type Range = { from: string; to: string };
+type Figures = { reach: number; engagements: number; posts: number;
+  reachChange: number | null };
+
+export const report = (g: Range, r: Figures): Words => {
+  const vars = { from: g.from, to: g.to, posts: r.posts, reach: r.reach,
+    engagements: r.engagements };
+  return r.reachChange === null ? say("reportNoBase", vars)
+    : say("report", { ...vars, reachChange: r.reachChange });
+};
+
+export const paidAndStarting = (): Words => say("paidAndStarting");
+
+export const paidAndWaiting = (): Words => say("paidAndWaiting");

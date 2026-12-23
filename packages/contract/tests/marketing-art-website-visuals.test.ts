@@ -15,7 +15,6 @@ describe("website-visuals", () => {
   it.each([
     ["a kind that is not listed", "body.assets.0.kind", "video"],
     ["a graphic made by someone else", "body.assets.6.maker", "blender"],
-    ["one check only", "body.assets.0.checks", ["no text"]],
     ["no alt text", "body.assets.0.alt", undefined],
     ["a last review that is not agree", "body.promptReview", [
       { asset: "home-hero", verdict: "change", note: "x",
@@ -23,6 +22,11 @@ describe("website-visuals", () => {
     ]],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toContain(p.split(".").slice(0, 2).join("."));
+  });
+  it.each([
+    ["one check only", "body.assets.0.checks", ["no text"]],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
   it.each([
     ["an edit that names nothing", "body.assets.1.editOf", undefined,

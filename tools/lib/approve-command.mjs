@@ -1,0 +1,81 @@
+// `approve <order> <subject>` of tools/visual-flow.mjs (LEDGER 4rd): the
+// seat the approval matrix names for an artefact or a decision reviews
+// it, may send it back, consult or escalate, and every decision is filed
+// on the order. No person approves; a name on the command is refused.
+import fs from 'node:fs';
+import { decideOnOrder, documentMark, documentOf, seatNameProblems }
+  from './approval-gate.mjs';
+import { loadApprovals, matterOf } from './approvals.mjs';
+import { startProblems } from './step-loop.mjs';
+import { seatAsk } from './approval-seats.mjs';
+import { isVisual } from './seat-eyes.mjs';
+import { refuse } from './make-util.mjs';
+import { orderLook } from './order-look.mjs';
+
+const root = new URL('../../', import.meta.url).pathname;
+
+/** The text a seat is shown: the filed document of an artefact, or the
+ * words given with `--about` for a decision. */
+function docText(order, subject, opts) {
+  const rec = documentOf(order, subject);
+  if (rec) return fs.readFileSync(rec.files[0], 'utf8');
+  return String(opts.about ?? '');
+}
+
+function problems(order, subject, opts, matrix, deps) {
+  const art = matterOf(matrix, subject) !== undefined;
+  if (!art && !matrix.decisions?.[subject]) {
+    return [`approve: ${subject} is neither a matrix artefact nor a `
+      + 'decision (org/approvals.json)'];
+  }
+  const bad = [];
+  for (const k of ['by', 'seat', 'owner']) {
+    if (opts[k] !== undefined) {
+      bad.push(`approve: no --${k}: the matrix names the seat (4rd)`);
+    }
+  }
+  if (art) {
+    const { needs } = deps.needsOf(subject, order);
+    bad.push(...startProblems(subject, order.signed ?? [], needs));
+    // a seat decides on what it is shown, never on an empty page; a
+    // visual artefact is shown its pictures (seat-eyes refuses none)
+    if (!isVisual(subject) && !docText(order, subject, opts).trim()) {
+      bad.push(`approve: ${subject} has no filed document to show the seat`);
+    }
+  } else if (!String(opts.about ?? '').trim()) {
+    bad.push(`approve: ${subject} needs --about "<what is decided>"`);
+  }
+  return bad;
+}
+
+/** The returns an order already holds against a seat on a subject. */
+const priorOf = (order, subject) => (seat) => (order.approvals ?? [])
+  .filter((a) => a.kind === 'return' && a.artifact === subject
+    && a.seat === seat).length;
+
+export async function approveCommand(file, subject, opts, deps) {
+  const order = deps.read(file);
+  const matrix = loadApprovals(root);
+  const bad = problems(order, subject, opts, matrix, deps);
+  if (bad.length > 0) return refuse(bad);
+  const ask = deps.ask ?? seatAsk({ root, order: file,
+    docOf: () => docText(order, subject, opts),
+    look: (artifact) => orderLook(order, artifact) });
+  const r = await decideOnOrder(order, subject, { root, matrix, ask,
+    stopOnReturn: true, prior: priorOf(order, subject),
+    now: () => new Date().toISOString(),
+    docMark: documentMark(order, subject) });
+  if (matrix.decisions?.[subject]) {
+    order.decisions = [...(order.decisions ?? []), { subject,
+      status: r.status, by: r.by, about: String(opts.about) }];
+  }
+  deps.write(file, order);
+  for (const x of r.records) {
+    console.log(`FILED ${x.kind} ${subject} by ${x.seat}`
+      + `${x.verdict ? ` (${x.verdict})` : ''}`);
+  }
+  console.log(`${r.status.toUpperCase()} ${subject} by ${r.by}`);
+  if (r.status !== 'signed-off') process.exitCode = 1;
+}
+
+export { seatNameProblems };

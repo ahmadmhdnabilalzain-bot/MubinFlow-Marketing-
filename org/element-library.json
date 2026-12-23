@@ -1,0 +1,220 @@
+{
+ "note": [
+  "Element library of ours (LEDGER 4tl, 4tj): made by us, drawn",
+  "on by our makers, never sold. Theirs: HorizonX public sitemap,",
+  "read 20 December 2026. Records per kind: org/element-library/."
+ ],
+ "theirsSource": "https://horizonx.so/sitemap.xml",
+ "readOn": "2026-12-20",
+ "kinds": [
+  {
+   "id": "ui-elements",
+   "label": "UI elements",
+   "theirs": 354,
+   "theirsFrom": "tools sitemap, live tunable pieces",
+   "target": 400,
+   "madeBy": "code in packages/ui-library; no hand-drawn svg art",
+   "unit": "LIB-2a LIB-2b LIB-2c",
+   "approvedMadeBy": [
+    [
+     "code:ui-library"
+    ]
+   ]
+  },
+  {
+   "id": "shaders",
+   "label": "Shader looks",
+   "theirs": 251,
+   "theirsFrom": "editors/shaders sitemap",
+   "target": 300,
+   "madeBy": "GLSL in packages/shader-library under the WebGL budget",
+   "unit": "LIB-1",
+   "approvedMadeBy": [
+    [
+     "code:shader-library"
+    ]
+   ]
+  },
+  {
+   "id": "image-looks",
+   "label": "Image effect looks (textures)",
+   "theirs": 84,
+   "theirsFrom": "editors/textures sitemap",
+   "target": 100,
+   "madeBy": "packages/image-effects engines on gateway sources",
+   "unit": "LIB-6",
+   "approvedMadeBy": [
+    [
+     "code:image-effects"
+    ],
+    [
+     "gateway-picture",
+     "code:image-effects"
+    ]
+   ]
+  },
+  {
+   "id": "cursors",
+   "label": "Cursors",
+   "theirs": 42,
+   "theirsFrom": "tools/cursors sitemap",
+   "target": 50,
+   "madeBy": "packages/cursor-library",
+   "unit": "LIB-7",
+   "approvedMadeBy": [
+    [
+     "code:cursor-library"
+    ]
+   ]
+  },
+  {
+   "id": "logo-marks",
+   "label": "Logo marks",
+   "theirs": 75,
+   "theirsFrom": "editors/logos sitemap",
+   "target": 90,
+   "madeBy": "packages/logo-library with the logo service gates",
+   "unit": "LIB-9",
+   "approvedMadeBy": [
+    [
+     "code:logo-library"
+    ]
+   ]
+  },
+  {
+   "id": "icons",
+   "label": "Icon sets",
+   "theirs": 12,
+   "theirsFrom": "products-icons sitemap",
+   "target": 20,
+   "madeBy": "icon sets under the svg and emoji bans",
+   "unit": "LIB-8",
+   "approvedMadeBy": [
+    [
+     "code:ui-library-icons"
+    ]
+   ]
+  },
+  {
+   "id": "mockups",
+   "label": "Mockup scenes",
+   "theirs": 46,
+   "theirsFrom": "editors/mockups sitemap",
+   "target": 60,
+   "madeBy": "packages/mockup-studio with Blender scenes",
+   "unit": "LIB-5",
+   "approvedMadeBy": [
+    [
+     "code:mockup-studio"
+    ],
+    [
+     "gateway-picture",
+     "gateway-image-to-3d",
+     "blender-cleanup"
+    ]
+   ]
+  },
+  {
+   "id": "models-3d",
+   "label": "3D models and props",
+   "theirs": 520,
+   "theirsFrom": "products-3d-models sitemap",
+   "target": 600,
+   "madeBy": "Blender engine and tools/lib/asset-3d pipeline, glb",
+   "unit": "LIB-3a LIB-3b LIB-3c",
+   "approvedMadeBy": [
+    [
+     "gateway-picture",
+     "gateway-image-to-3d",
+     "blender-cleanup"
+    ]
+   ]
+  },
+  {
+   "id": "worlds-3d",
+   "label": "3D environments",
+   "theirs": 33,
+   "theirsFrom": "products-3d-environments sitemap",
+   "target": 40,
+   "madeBy": "tools/lib/asset-3d envs and scene-kit terrain",
+   "unit": "LIB-4",
+   "approvedMadeBy": [
+    [
+     "code:asset-3d-env"
+    ],
+    [
+     "code:scene-kit-terrain"
+    ],
+    [
+     "gateway-picture",
+     "gateway-image-to-3d",
+     "blender-cleanup"
+    ]
+   ]
+  },
+  {
+   "id": "sounds",
+   "label": "Sound effects and UI sounds",
+   "theirs": 4853,
+   "theirsFrom": "products-sounds sitemap",
+   "target": 5000,
+   "madeBy": "the gateway sound model only; staged",
+   "unit": "LIB-12",
+   "approvedMadeBy": [
+    [
+     "code:sound-synthesis"
+    ],
+    [
+     "gateway-sound"
+    ]
+   ]
+  },
+  {
+   "id": "svg-to-3d",
+   "label": "SVG to 3D maker",
+   "theirs": 1,
+   "theirsFrom": "tools/svg-to-3d sitemap",
+   "target": 1,
+   "madeBy": "one maker turning a client mark into a lit 3D object",
+   "unit": "LIB-10",
+   "single": true,
+   "approvedMadeBy": [
+    [
+     "code:svg-to-3d"
+    ]
+   ]
+  }
+ ],
+ "existingRule": [
+  "existing is computed, not stored: the source scan",
+  "plus the records of each kind (tools/lib/element-library.mjs)."
+ ],
+ "steps": {
+  "gateway-picture": {
+   "paid": true,
+   "models": "nano-banana-3"
+  },
+  "gateway-image-to-3d": {
+   "paid": true,
+   "models": "3d|tripo|trellis|hunyuan|meshy|rodin"
+  },
+  "gateway-sound": {
+   "paid": true,
+   "models": "sound|audio|eleven"
+  },
+  "blender-cleanup": {
+   "paid": false
+  }
+ },
+ "pathRule": [
+  "A record's `path` must be one of its kind's `approvedMadeBy`, step by",
+  "step. A paid step needs `proof`: the usage.jsonl line (file, line,",
+  "job, model) that shows the call (LEDGER 4tn). 3D models: gateway",
+  "picture, image-to-3D through the gateway, Blender clean-up; never",
+  "code-drawn shapes."
+ ],
+ "recordFiles": [
+  "One file per unit: org/element-library/<kind>.json or",
+  "<kind>-<unit>.json; a kind's records are all of them."
+ ]
+}

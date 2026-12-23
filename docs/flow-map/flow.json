@@ -405,19 +405,19 @@
       "agents": [
         {
           "role": "account-manager",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "client-onboarding",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "web-developer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -481,6 +481,7 @@
           "fn": "intakeProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/intake-plain.mjs",
             "tools/lib/visual-flow-init.mjs"
           ],
           "runners": [
@@ -526,11 +527,18 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/approvals-live.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -576,23 +584,23 @@
       "agents": [
         {
           "role": "account-manager",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "arabic-editor",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -728,10 +736,20 @@
           "fn": "chainProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approvals.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/approvals-live.mjs",
+            "tools/approvals-scenario.mjs",
+            "tools/check-org.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/social-order-scenario.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -749,6 +767,253 @@
     },
     {
       "order": 4,
+      "id": "payment",
+      "title": [
+        "The brief is confirmed, then the client pays in",
+        "full, before any concept"
+      ],
+      "inCode": true,
+      "status": "proven",
+      "actors": [
+        "client"
+      ],
+      "requirements": [
+        {
+          "id": "pay-first",
+          "ledger": "4re, 4qs",
+          "text": [
+            "no concept work starts on an unpaid order: every",
+            "concept entry point refuses it with",
+            "unpaid-order, and the full amount is asked, no",
+            "deposit"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/pay-first.mjs",
+              "fn": "payHolds",
+              "test": "tools/pay-first.test.mjs",
+              "label": "tools/lib/pay-first.mjs payHolds",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/pay-first.mjs",
+              "fn": "paymentOwed",
+              "test": "tools/pay-first.test.mjs",
+              "label": "tools/lib/pay-first.mjs paymentOwed",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-ask",
+          "ledger": "4re, 4qq, 4qx",
+          "text": [
+            "payment is asked only after the intake is",
+            "complete and the brief confirmed; with payments",
+            "off or no price the order waits at payment; only",
+            "the signed Stripe event pays"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/pay-first.mjs",
+              "fn": "askProblems",
+              "test": "tools/pay-first.test.mjs",
+              "label": "tools/lib/pay-first.mjs askProblems",
+              "problems": []
+            },
+            {
+              "file": "packages/signup/src/pay-ask.ts",
+              "fn": "marketingPayAsk",
+              "test": "packages/signup/tests/pay-first.test.ts",
+              "says": "refuses while the brief is not confirmed",
+              "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-gate",
+          "ledger": "4lo, 4lt",
+          "text": [
+            "the build is refused until the job's own order",
+            "is paid; another order's payment does not count"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/order-wiring.mjs",
+              "fn": "payProblems",
+              "test": "tools/order-wiring.test.mjs",
+              "label": "tools/lib/order-wiring.mjs payProblems",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-invoice",
+          "ledger": "4mf",
+          "text": [
+            "the checkout asks for an invoice in the seller's",
+            "name (no tax line) and the paid order keeps the",
+            "invoice id and link"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/pay-stripe/src/index.ts",
+              "fn": "sessionForm",
+              "test": "packages/pay-stripe/tests/checkout-form.test.ts",
+              "says": "asks Stripe for an invoice naming the seller",
+              "label": "packages/pay-stripe/src/index.ts sessionForm",
+              "problems": []
+            },
+            {
+              "file": "packages/signup/src/callback.ts",
+              "fn": "handleCallback",
+              "test": "packages/signup/tests/proof.test.ts",
+              "says": "providerInvoice",
+              "label": "packages/signup/src/callback.ts handleCallback",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-link",
+          "ledger": "4lo, 4lt",
+          "text": [
+            "the build gate reads the payment of the job's",
+            "own order from the sign-up book; another order's",
+            "payment does not release it"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts"
+              ],
+              "fn": "marketingMayBuild",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-delivery.test.ts"
+              ],
+              "says": "is not released by another order",
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts marketingMayBuild"
+              ],
+              "problems": []
+            },
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts"
+              ],
+              "fn": "marketingOrderFacts",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-delivery.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts marketingOrderFacts"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-order",
+          "ledger": "4lt",
+          "text": [
+            "each metered call carries its order id and the",
+            "margin is shown per order"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/usage.mjs",
+              "fn": "writeOrderId",
+              "test": "tools/usage-order.test.mjs",
+              "label": "tools/lib/usage.mjs writeOrderId",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/order-usage.mjs",
+              "fn": "orderUsage",
+              "test": "tools/order-margin.test.mjs",
+              "label": "tools/lib/order-usage.mjs orderUsage",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [],
+      "artifacts": [],
+      "passes": [],
+      "records": [],
+      "roles": [],
+      "clientSees": [
+        "the brief read back; then the payment page and",
+        "invoice"
+      ],
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/pay-first.mjs",
+          "fn": "askProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/concept-elements.mjs",
+            "tools/lib/pay-first.mjs",
+            "tools/lib/website-state.mjs"
+          ],
+          "runners": [
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/pay-first.mjs",
+          "fn": "payHolds",
+          "found": true,
+          "calledBy": [
+            "tools/lib/card-concept-pictures.mjs",
+            "tools/lib/order-holds.mjs",
+            "tools/lib/website-steps.mjs",
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
+            "tools/website-tick.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/order-wiring.mjs",
+          "fn": "payProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
       "id": "council",
       "title": [
         "A council of agents on different models",
@@ -928,15 +1193,15 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -990,15 +1255,23 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
-            "tools/visual-flow.mjs"
+            "tools/converge-replay.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         }
       ]
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "concepts",
-      "title": "Five landing concepts drafted",
+      "title": [
+        "Five landing concepts created, edited, checked",
+        "and blind-tested"
+      ],
       "inCode": true,
       "status": "proven",
       "actors": [],
@@ -1048,11 +1321,11 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -1100,23 +1373,62 @@
           "fn": "chainProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approvals.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/approvals-live.mjs",
+            "tools/approvals-scenario.mjs",
+            "tools/check-org.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/social-order-scenario.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
+        },
+        {
+          "file": "tools/lib/concept-wire.mjs",
+          "fn": "directionFaults",
+          "found": true,
+          "calledBy": [
+            "tools/lib/card-ban-surface.mjs",
+            "tools/lib/concept-wire.mjs",
+            "tools/lib/social-direct.mjs"
+          ],
+          "runners": []
+        },
+        {
+          "file": "tools/lib/concept-wire.mjs",
+          "fn": "narrowOf",
+          "found": true,
+          "calledBy": [
+            "tools/lib/concept-wire.mjs"
+          ],
+          "runners": []
         },
         {
           "file": "tools/lib/step-loop.mjs",
           "fn": "conceptProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
-            "tools/visual-flow.mjs"
+            "tools/converge-replay.mjs",
+            "tools/create-pass.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1126,12 +1438,21 @@
           "calledBy": [
             "tools/lib/concept-loop.mjs",
             "tools/lib/flow-graph-reqs.mjs",
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
-            "tools/visual-flow.mjs"
+            "tools/converge-replay.mjs",
+            "tools/create-pass.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1139,12 +1460,21 @@
           "fn": "citeProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
-            "tools/visual-flow.mjs"
+            "tools/converge-replay.mjs",
+            "tools/create-pass.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1152,12 +1482,21 @@
           "fn": "conceptReviewProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
-            "tools/visual-flow.mjs"
+            "tools/converge-replay.mjs",
+            "tools/create-pass.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1166,20 +1505,24 @@
           "found": true,
           "calledBy": [
             "tools/lib/brand-source.mjs",
-            "tools/lib/concept-show.mjs",
+            "tools/lib/concept-distinct-paid.mjs",
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept-run.mjs",
             "tools/lib/make-preview.mjs",
             "tools/lib/preview-flow.mjs",
-            "tools/lib/step-loop.mjs"
+            "tools/w-makers-live.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/concept-distinct.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs"
           ]
         }
       ]
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "previews",
       "title": "Each concept shown as an image, floor-judged",
       "inCode": true,
@@ -1226,19 +1569,22 @@
           ]
         },
         {
-          "id": "previews-go",
-          "ledger": "4qe",
+          "id": "previews-signoff",
+          "ledger": "4qe, 4qp",
           "text": [
-            "no owner-go without a standing preview, and only",
-            "on a concept whose preview passed"
+            "no creative director sign-off without a standing",
+            "preview, and one that passed"
           ],
           "proven": true,
           "probes": [
             {
               "file": "tools/lib/preview-flow.mjs",
-              "fn": "goPreviewProblems",
+              "fn": "signoffPreviewProblems",
               "test": "tools/concept-preview.test.mjs",
-              "label": "tools/lib/preview-flow.mjs goPreviewProblems",
+              "label": [
+                "tools/lib/preview-flow.mjs",
+                "signoffPreviewProblems"
+              ],
               "problems": []
             }
           ]
@@ -1247,15 +1593,15 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "generation-specialist",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -1305,19 +1651,27 @@
           "fn": "promptFaults",
           "found": true,
           "calledBy": [
-            "tools/lib/preview-run.mjs"
+            "tools/lib/pre-make.mjs",
+            "tools/lib/preview-run.mjs",
+            "tools/lib/rules-prompt-words.mjs"
           ],
-          "runners": []
+          "runners": [
+            "tools/asset-3d.mjs"
+          ]
         },
         {
           "file": "tools/lib/preview-flow.mjs",
-          "fn": "goPreviewProblems",
+          "fn": "signoffPreviewProblems",
           "found": true,
           "calledBy": [
-            "tools/lib/concept-show.mjs"
+            "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1325,11 +1679,18 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/approvals-live.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1346,7 +1707,7 @@
       ]
     },
     {
-      "order": 7,
+      "order": 8,
       "id": "pictures",
       "title": "Prompts, then the five pictures made",
       "inCode": true,
@@ -1418,19 +1779,19 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "generation-specialist",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -1484,11 +1845,18 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/approvals-live.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1501,7 +1869,12 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1512,7 +1885,12 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1524,7 +1902,12 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -1532,10 +1915,12 @@
           "fn": "sendProblems",
           "found": true,
           "calledBy": [
-            "tools/visual-flow.mjs"
+            "tools/lib/visual-flow-send.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs"
           ]
         },
         {
@@ -1548,14 +1933,13 @@
             "tools/watermark.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs",
             "tools/watermark.mjs"
           ]
         }
       ]
     },
     {
-      "order": 8,
+      "order": 9,
       "id": "client-pick",
       "title": "The client picks one picture",
       "inCode": true,
@@ -1604,10 +1988,13 @@
           "found": true,
           "calledBy": [
             "tools/lib/flow-graph-reqs.mjs",
+            "tools/lib/pick-lock.mjs",
             "tools/lib/visual-flow-moves.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs"
           ]
         },
         {
@@ -1618,13 +2005,17 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         }
       ]
     },
     {
-      "order": 9,
+      "order": 10,
       "id": "motion-choice",
       "title": "Static, 3D or animated asked",
       "inCode": true,
@@ -1692,165 +2083,6 @@
       ]
     },
     {
-      "order": 10,
-      "id": "payment",
-      "title": "The client pays, then the build starts",
-      "inCode": true,
-      "status": "proven",
-      "actors": [
-        "client"
-      ],
-      "requirements": [
-        {
-          "id": "pay-gate",
-          "ledger": "4lo, 4lt",
-          "text": [
-            "the build is refused until the job's own order",
-            "is paid; another order's payment does not count"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "tools/lib/order-wiring.mjs",
-              "fn": "payProblems",
-              "test": "tools/order-wiring.test.mjs",
-              "label": "tools/lib/order-wiring.mjs payProblems",
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "pay-invoice",
-          "ledger": "4mf",
-          "text": [
-            "the checkout asks for an invoice in the seller's",
-            "name (no tax line) and the paid order keeps the",
-            "invoice id and link"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "packages/pay-stripe/src/index.ts",
-              "fn": "sessionForm",
-              "test": "packages/pay-stripe/tests/checkout-form.test.ts",
-              "says": "asks Stripe for an invoice naming the seller",
-              "label": "packages/pay-stripe/src/index.ts sessionForm",
-              "problems": []
-            },
-            {
-              "file": "packages/signup/src/callback.ts",
-              "fn": "handleCallback",
-              "test": "packages/signup/tests/proof.test.ts",
-              "says": "providerInvoice",
-              "label": "packages/signup/src/callback.ts handleCallback",
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "pay-link",
-          "ledger": "4lo, 4lt",
-          "text": [
-            "the build gate reads the payment of the job's",
-            "own order from the sign-up book; another order's",
-            "payment does not release it"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": [
-                "packages/marketing/src/marketing/services/",
-                "job-delivery.ts"
-              ],
-              "fn": "marketingMayBuild",
-              "test": [
-                "packages/marketing/tests/marketing/",
-                "job-delivery.test.ts"
-              ],
-              "says": "is not released by another order",
-              "label": [
-                "packages/marketing/src/marketing/services/",
-                "job-delivery.ts marketingMayBuild"
-              ],
-              "problems": []
-            },
-            {
-              "file": [
-                "packages/marketing/src/marketing/services/",
-                "job-delivery.ts"
-              ],
-              "fn": "marketingOrderFacts",
-              "test": [
-                "packages/marketing/tests/marketing/",
-                "job-delivery.test.ts"
-              ],
-              "label": [
-                "packages/marketing/src/marketing/services/",
-                "job-delivery.ts marketingOrderFacts"
-              ],
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "pay-order",
-          "ledger": "4lt",
-          "text": [
-            "each metered call carries its order id and the",
-            "margin is shown per order"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "tools/lib/usage.mjs",
-              "fn": "writeOrderId",
-              "test": "tools/usage-order.test.mjs",
-              "label": "tools/lib/usage.mjs writeOrderId",
-              "problems": []
-            },
-            {
-              "file": "tools/lib/order-usage.mjs",
-              "fn": "orderUsage",
-              "test": "tools/order-margin.test.mjs",
-              "label": "tools/lib/order-usage.mjs orderUsage",
-              "problems": []
-            }
-          ]
-        }
-      ],
-      "agents": [],
-      "artifacts": [],
-      "passes": [],
-      "records": [],
-      "roles": [],
-      "clientSees": "the invoice and the payment page",
-      "inStepLoop": false,
-      "gates": [
-        {
-          "file": "tools/lib/order-wiring.mjs",
-          "fn": "payProblems",
-          "found": true,
-          "calledBy": [
-            "tools/visual-flow.mjs"
-          ],
-          "runners": [
-            "tools/visual-flow.mjs"
-          ]
-        },
-        {
-          "file": "tools/lib/step-loop.mjs",
-          "fn": "sendProblems",
-          "found": true,
-          "calledBy": [
-            "tools/visual-flow.mjs"
-          ],
-          "runners": [
-            "tools/visual-flow.mjs"
-          ]
-        }
-      ]
-    },
-    {
       "order": 11,
       "id": "details",
       "title": "Copy, visual set and design details",
@@ -1881,35 +2113,35 @@
       "agents": [
         {
           "role": "arabic-editor",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "copywriter",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "cro-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "generation-specialist",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "graphic-designer",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "gulf-reader",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -2017,11 +2249,18 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/approvals-live.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2034,7 +2273,12 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2045,7 +2289,12 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2056,7 +2305,11 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2102,19 +2355,19 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "cro-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "web-developer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -2160,11 +2413,18 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/approvals-live.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2177,7 +2437,12 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2188,7 +2453,11 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         }
       ]
@@ -2230,27 +2499,27 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "cro-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "seo-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "web-developer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -2305,11 +2574,18 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/approvals-live.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2318,10 +2594,16 @@
           "found": true,
           "calledBy": [
             "tools/lib/visual-flow-make.mjs",
+            "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2839,23 +3121,23 @@
       "agents": [
         {
           "role": "cro-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "project-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "seo-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "web-developer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -2935,11 +3217,18 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/approvals-live.mjs",
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2948,10 +3237,16 @@
           "found": true,
           "calledBy": [
             "tools/lib/visual-flow-make.mjs",
+            "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/visual-flow.mjs"
+            "tools/retrieval-live.mjs",
+            "tools/site-build-run.mjs",
+            "tools/visual-flow.mjs",
+            "tools/w-makers-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs"
           ]
         },
         {
@@ -2982,7 +3277,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3046,11 +3341,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3120,11 +3415,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3214,15 +3509,15 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3311,11 +3606,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3379,23 +3674,23 @@
         "agents": [
           {
             "role": "arabic-editor",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "gulf-reader",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "logo-designer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3436,11 +3731,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3498,11 +3793,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3552,23 +3847,23 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "arabic-editor",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3600,7 +3895,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3650,6 +3945,164 @@
         ]
       },
       {
+        "id": "pay",
+        "kind": "step",
+        "label": "Brief confirmed, then the client pays in full",
+        "step": "payment",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-6"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "pay-first",
+            "ledger": "4re, 4qs",
+            "text": [
+              "no concept work starts on an unpaid order: every",
+              "concept entry point refuses it with",
+              "unpaid-order, and the full amount is asked, no",
+              "deposit"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/pay-first.mjs payHolds",
+                "test": "tools/pay-first.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/pay-first.mjs paymentOwed",
+                "test": "tools/pay-first.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-ask",
+            "ledger": "4re, 4qq, 4qx",
+            "text": [
+              "payment is asked only after the intake is",
+              "complete and the brief confirmed; with payments",
+              "off or no price the order waits at payment; only",
+              "the signed Stripe event pays"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/pay-first.mjs askProblems",
+                "test": "tools/pay-first.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
+                "test": "packages/signup/tests/pay-first.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-gate",
+            "ledger": "4lo, 4lt",
+            "text": [
+              "the build is refused until the job's own order",
+              "is paid; another order's payment does not count"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs payProblems",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-invoice",
+            "ledger": "4mf",
+            "text": [
+              "the checkout asks for an invoice in the seller's",
+              "name (no tax line) and the paid order keeps the",
+              "invoice id and link"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/pay-stripe/src/index.ts sessionForm",
+                "test": "packages/pay-stripe/tests/checkout-form.test.ts",
+                "problems": []
+              },
+              {
+                "label": "packages/signup/src/callback.ts handleCallback",
+                "test": "packages/signup/tests/proof.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-link",
+            "ledger": "4lo, 4lt",
+            "text": [
+              "the build gate reads the payment of the job's",
+              "own order from the sign-up book; another order's",
+              "payment does not release it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-delivery.ts marketingMayBuild"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-delivery.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-delivery.ts marketingOrderFacts"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-delivery.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-order",
+            "ledger": "4lt",
+            "text": [
+              "each metered call carries its order id and the",
+              "margin is shown per order"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/usage.mjs writeOrderId",
+                "test": "tools/usage-order.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/order-usage.mjs orderUsage",
+                "test": "tools/order-margin.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "council",
         "kind": "step",
         "label": "Council on different models",
@@ -3662,27 +4115,27 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3814,15 +4267,15 @@
         "agents": [
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3864,11 +4317,11 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3923,31 +4376,31 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "generation-specialist",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3988,16 +4441,19 @@
             ]
           },
           {
-            "id": "previews-go",
-            "ledger": "4qe",
+            "id": "previews-signoff",
+            "ledger": "4qe, 4qp",
             "text": [
-              "no owner-go without a standing preview, and only",
-              "on a concept whose preview passed"
+              "no creative director sign-off without a standing",
+              "preview, and one that passed"
             ],
             "proven": true,
             "probes": [
               {
-                "label": "tools/lib/preview-flow.mjs goPreviewProblems",
+                "label": [
+                  "tools/lib/preview-flow.mjs",
+                  "signoffPreviewProblems"
+                ],
                 "test": "tools/concept-preview.test.mjs",
                 "problems": []
               }
@@ -4017,19 +4473,19 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "generation-specialist",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4077,7 +4533,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4110,15 +4566,15 @@
         "agents": [
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4209,7 +4665,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4249,7 +4705,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4291,15 +4747,15 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4335,118 +4791,6 @@
         ]
       },
       {
-        "id": "pay",
-        "kind": "step",
-        "label": "Client pays the order",
-        "step": "payment",
-        "actors": [
-          "client"
-        ],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "account-manager",
-            "model": "claude-opus-5-5"
-          }
-        ],
-        "state": "proven",
-        "proof": [
-          {
-            "id": "pay-gate",
-            "ledger": "4lo, 4lt",
-            "text": [
-              "the build is refused until the job's own order",
-              "is paid; another order's payment does not count"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": "tools/lib/order-wiring.mjs payProblems",
-                "test": "tools/order-wiring.test.mjs",
-                "problems": []
-              }
-            ]
-          },
-          {
-            "id": "pay-invoice",
-            "ledger": "4mf",
-            "text": [
-              "the checkout asks for an invoice in the seller's",
-              "name (no tax line) and the paid order keeps the",
-              "invoice id and link"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": "packages/pay-stripe/src/index.ts sessionForm",
-                "test": "packages/pay-stripe/tests/checkout-form.test.ts",
-                "problems": []
-              },
-              {
-                "label": "packages/signup/src/callback.ts handleCallback",
-                "test": "packages/signup/tests/proof.test.ts",
-                "problems": []
-              }
-            ]
-          },
-          {
-            "id": "pay-link",
-            "ledger": "4lo, 4lt",
-            "text": [
-              "the build gate reads the payment of the job's",
-              "own order from the sign-up book; another order's",
-              "payment does not release it"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-delivery.ts marketingMayBuild"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "job-delivery.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-delivery.ts marketingOrderFacts"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "job-delivery.test.ts"
-                ],
-                "problems": []
-              }
-            ]
-          },
-          {
-            "id": "pay-order",
-            "ledger": "4lt",
-            "text": [
-              "each metered call carries its order id and the",
-              "margin is shown per order"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": "tools/lib/usage.mjs writeOrderId",
-                "test": "tools/usage-order.test.mjs",
-                "problems": []
-              },
-              {
-                "label": "tools/lib/order-usage.mjs orderUsage",
-                "test": "tools/order-margin.test.mjs",
-                "problems": []
-              }
-            ]
-          }
-        ]
-      },
-      {
         "id": "details",
         "kind": "step",
         "label": "Copy, visuals, design details",
@@ -4462,35 +4806,35 @@
         "agents": [
           {
             "role": "arabic-editor",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "copywriter",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "cro-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "generation-specialist",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "graphic-designer",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "gulf-reader",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4525,27 +4869,27 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "cro-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "seo-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4601,11 +4945,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4674,7 +5018,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4730,11 +5074,11 @@
         "agents": [
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4788,7 +5132,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4825,7 +5169,7 @@
         "agents": [
           {
             "role": "project-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4867,7 +5211,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4911,7 +5255,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4956,19 +5300,19 @@
         "agents": [
           {
             "role": "cro-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "seo-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4997,7 +5341,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5042,7 +5386,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5068,31 +5412,32 @@
       {
         "id": "free",
         "kind": "decision",
-        "label": "Free revision left?",
+        "label": "Revision round left?",
         "col": 1,
         "actors": [],
         "artifacts": [],
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
         "proof": [
           {
             "id": "free-revision",
-            "ledger": "4ea",
+            "ledger": "4qr, 4qy",
             "text": [
-              "one revision is free; once used, the form",
-              "refuses and the chat routes to a change order"
+              "two revision rounds are included; a third is",
+              "refused (rounds-used), and nothing is priced: no",
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
               {
                 "label": [
                   "packages/marketing/src/marketing/services/",
-                  "job-adjust.ts marketingAdjustmentRefusal"
+                  "job-delivery.ts marketingAdjustmentAsked"
                 ],
                 "test": [
                   "packages/marketing/tests/marketing/",
@@ -5107,65 +5452,32 @@
       {
         "id": "corder",
         "kind": "step",
-        "label": "Change order: quote, client pays, then the round",
+        "label": "Outside the order: refused, may be a new order",
         "col": 1,
         "actors": [],
         "artifacts": [],
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
         "proof": [
           {
-            "id": "change-order",
-            "ledger": "4ea, 4ml, 4mm",
+            "id": "free-revision",
+            "ledger": "4qr, 4qy",
             "text": [
-              "past the free round a change order is opened,",
-              "quoted, paid and then worked; its price is the",
-              "owner's and open"
+              "two revision rounds are included; a third is",
+              "refused (rounds-used), and nothing is priced: no",
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
               {
                 "label": [
                   "packages/marketing/src/marketing/services/",
-                  "job-change-order.ts marketingChangeOrderOpen"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "adjust-chat.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-change-order.ts marketingChangeOrderQuote"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "adjust-chat.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-change-order.ts marketingChangeOrderPaid"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "adjust-chat.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-change-order.ts marketingChangeOrderRound"
+                  "job-delivery.ts marketingAdjustmentAsked"
                 ],
                 "test": [
                   "packages/marketing/tests/marketing/",
@@ -5187,15 +5499,15 @@
         "agents": [
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5291,7 +5603,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5357,23 +5669,23 @@
         "agents": [
           {
             "role": "cro-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "project-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "seo-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -6008,6 +6320,13 @@
       },
       {
         "from": "floorg",
+        "to": "pay",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "pay",
         "to": "council",
         "kind": "next",
         "proof": [],
@@ -6282,13 +6601,6 @@
       },
       {
         "from": "motion-choice",
-        "to": "pay",
-        "kind": "next",
-        "proof": [],
-        "state": "proven"
-      },
-      {
-        "from": "pay",
         "to": "details",
         "kind": "next",
         "proof": [],
@@ -6606,7 +6918,7 @@
         "from": "free",
         "to": "changes",
         "kind": "loop",
-        "label": "free round: fixed, client looks again",
+        "label": "round: fixed, client looks again",
         "reqs": [
           "free-revision",
           "changes-loop"
@@ -6614,17 +6926,18 @@
         "proof": [
           {
             "id": "free-revision",
-            "ledger": "4ea",
+            "ledger": "4qr, 4qy",
             "text": [
-              "one revision is free; once used, the form",
-              "refuses and the chat routes to a change order"
+              "two revision rounds are included; a third is",
+              "refused (rounds-used), and nothing is priced: no",
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
               {
                 "label": [
                   "packages/marketing/src/marketing/services/",
-                  "job-adjust.ts marketingAdjustmentRefusal"
+                  "job-delivery.ts marketingAdjustmentAsked"
                 ],
                 "test": [
                   "packages/marketing/tests/marketing/",
@@ -6657,24 +6970,25 @@
         "from": "free",
         "to": "corder",
         "kind": "no",
-        "label": "no: free round used",
+        "label": "no: both rounds used",
         "reqs": [
           "free-revision"
         ],
         "proof": [
           {
             "id": "free-revision",
-            "ledger": "4ea",
+            "ledger": "4qr, 4qy",
             "text": [
-              "one revision is free; once used, the form",
-              "refuses and the chat routes to a change order"
+              "two revision rounds are included; a third is",
+              "refused (rounds-used), and nothing is priced: no",
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
               {
                 "label": [
                   "packages/marketing/src/marketing/services/",
-                  "job-adjust.ts marketingAdjustmentRefusal"
+                  "job-delivery.ts marketingAdjustmentAsked"
                 ],
                 "test": [
                   "packages/marketing/tests/marketing/",
@@ -6691,58 +7005,25 @@
         "from": "corder",
         "to": "changes",
         "kind": "loop",
-        "label": "round done after payment",
+        "label": "client may ask again",
         "reqs": [
-          "change-order"
+          "free-revision"
         ],
         "proof": [
           {
-            "id": "change-order",
-            "ledger": "4ea, 4ml, 4mm",
+            "id": "free-revision",
+            "ledger": "4qr, 4qy",
             "text": [
-              "past the free round a change order is opened,",
-              "quoted, paid and then worked; its price is the",
-              "owner's and open"
+              "two revision rounds are included; a third is",
+              "refused (rounds-used), and nothing is priced: no",
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
               {
                 "label": [
                   "packages/marketing/src/marketing/services/",
-                  "job-change-order.ts marketingChangeOrderOpen"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "adjust-chat.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-change-order.ts marketingChangeOrderQuote"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "adjust-chat.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-change-order.ts marketingChangeOrderPaid"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "adjust-chat.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-change-order.ts marketingChangeOrderRound"
+                  "job-delivery.ts marketingAdjustmentAsked"
                 ],
                 "test": [
                   "packages/marketing/tests/marketing/",
@@ -6940,7 +7221,7 @@
   "roles": {
     "account-manager": {
       "agentFile": "agents/account-manager/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "account-manager",
         "compliance",
@@ -6960,7 +7241,7 @@
     },
     "arabic-editor": {
       "agentFile": "agents/arabic-editor/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "arabic-editor",
         "compliance",
@@ -6978,7 +7259,7 @@
     },
     "client-onboarding": {
       "agentFile": "agents/client-onboarding/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "client-onboarding",
         "ai-search",
@@ -6996,11 +7277,12 @@
     },
     "copywriter": {
       "agentFile": "agents/copywriter/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "copywriter",
         "ai-search",
         "compliance",
+        "design-foundations",
         "document-shapes",
         "ecommerce",
         "elevenlabs",
@@ -7009,6 +7291,7 @@
         "media-generation",
         "out-of-home",
         "platform-specs",
+        "studio-catalogue",
         "taste",
         "uae-market",
         "video-editing",
@@ -7018,30 +7301,57 @@
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "creative-director",
         "blender",
+        "business-kit-designer",
+        "colourist",
         "compliance",
+        "compositor",
+        "copywriter",
         "design-foundations",
         "document-shapes",
         "ecommerce",
+        "elevenlabs",
         "ffmpeg",
+        "film-editor",
+        "film-producer",
+        "gemini",
+        "generation-specialist",
+        "graphic-designer",
         "industry-playbooks",
         "judge-standards",
+        "logo-designer",
         "measurement",
         "media-generation",
         "motion-design",
         "out-of-home",
         "platform-specs",
+        "sound-designer",
+        "studio-catalogue",
         "studio-catalogue",
         "taste",
         "uae-market",
         "uae-media-buying",
         "video-editing",
         "video-production",
+        "web-developer",
+        "web-library",
         "website-guide",
+        "external/_blender-bridge",
         "external/_bridge",
+        "external/blender-animation",
+        "external/blender-asset-qa",
+        "external/blender-camera-framing",
+        "external/blender-compositing",
+        "external/blender-core",
+        "external/blender-export",
+        "external/blender-geometry-nodes",
+        "external/blender-lighting-lookdev",
+        "external/blender-rendering",
+        "external/blender-simulation",
+        "external/blender-video-editing",
         "external/explainer-default",
         "external/explainer-engaging",
         "external/explainer-high-energy",
@@ -7053,7 +7363,7 @@
     },
     "cro-specialist": {
       "agentFile": "agents/cro-specialist/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "cro-specialist",
         "ai-search",
@@ -7066,25 +7376,27 @@
         "judge-standards",
         "measurement",
         "platform-specs",
+        "studio-catalogue",
         "taste",
         "uae-market",
-        "website-guide"
+        "website-guide",
+        "external/cro"
       ],
       "websiteGuide": true
     },
     "generation-specialist": {
       "agentFile": "agents/generation-specialist/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "generation-specialist",
         "blender",
         "compliance",
+        "design-foundations",
         "document-shapes",
         "ecommerce",
         "elevenlabs",
         "ffmpeg",
         "gemini",
-        "higgsfield",
         "industry-playbooks",
         "judge-standards",
         "measurement",
@@ -7092,11 +7404,24 @@
         "motion-design",
         "platform-specs",
         "studio-catalogue",
+        "studio-catalogue",
         "taste",
         "uae-market",
         "video-production",
         "website-guide",
+        "external/_blender-bridge",
         "external/_bridge",
+        "external/blender-animation",
+        "external/blender-asset-qa",
+        "external/blender-camera-framing",
+        "external/blender-compositing",
+        "external/blender-core",
+        "external/blender-export",
+        "external/blender-geometry-nodes",
+        "external/blender-lighting-lookdev",
+        "external/blender-rendering",
+        "external/blender-simulation",
+        "external/blender-video-editing",
         "external/explainer-default",
         "external/explainer-engaging",
         "external/explainer-high-energy",
@@ -7108,7 +7433,7 @@
     },
     "graphic-designer": {
       "agentFile": "agents/graphic-designer/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "graphic-designer",
         "compliance",
@@ -7116,7 +7441,6 @@
         "document-shapes",
         "ecommerce",
         "ffmpeg",
-        "higgsfield",
         "industry-playbooks",
         "judge-standards",
         "measurement",
@@ -7124,6 +7448,7 @@
         "motion-design",
         "out-of-home",
         "platform-specs",
+        "studio-catalogue",
         "studio-catalogue",
         "taste",
         "uae-market",
@@ -7142,7 +7467,7 @@
     },
     "gulf-reader": {
       "agentFile": "agents/gulf-reader/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "gulf-reader",
         "compliance",
@@ -7161,7 +7486,7 @@
     },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "marketing-strategist",
         "ai-search",
@@ -7179,13 +7504,14 @@
         "uae-market",
         "uae-media-buying",
         "video-production",
-        "website-guide"
+        "website-guide",
+        "external/status-report"
       ],
       "websiteGuide": true
     },
     "operations-manager": {
       "agentFile": "agents/operations-manager/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "operations-manager",
         "compliance",
@@ -7198,13 +7524,14 @@
         "platform-specs",
         "taste",
         "uae-market",
-        "website-guide"
+        "website-guide",
+        "external/risk-assessment"
       ],
       "websiteGuide": true
     },
     "project-manager": {
       "agentFile": "agents/project-manager/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "project-manager",
         "compliance",
@@ -7215,39 +7542,65 @@
         "out-of-home",
         "platform-specs",
         "uae-market",
-        "website-guide"
+        "website-guide",
+        "external/risk-assessment"
       ],
       "websiteGuide": true
     },
     "quality-reviewer": {
       "agentFile": "agents/quality-reviewer/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "quality-reviewer",
         "blender",
+        "business-kit-designer",
+        "colourist",
         "compliance",
+        "compositor",
+        "copywriter",
         "document-shapes",
         "ecommerce",
+        "elevenlabs",
         "ffmpeg",
+        "film-editor",
+        "film-producer",
         "gemini",
-        "higgsfield",
+        "generation-specialist",
+        "graphic-designer",
         "industry-playbooks",
         "judge-standards",
+        "logo-designer",
         "measurement",
         "media-generation",
         "out-of-home",
         "platform-specs",
+        "sound-designer",
         "taste",
         "uae-market",
         "video-editing",
         "video-production",
-        "website-guide"
+        "web-developer",
+        "web-library",
+        "website-guide",
+        "external/_blender-bridge",
+        "external/blender-animation",
+        "external/blender-asset-qa",
+        "external/blender-camera-framing",
+        "external/blender-compositing",
+        "external/blender-core",
+        "external/blender-export",
+        "external/blender-geometry-nodes",
+        "external/blender-lighting-lookdev",
+        "external/blender-rendering",
+        "external/blender-simulation",
+        "external/blender-video-editing",
+        "external/risk-assessment"
       ],
       "websiteGuide": true
     },
     "seo-specialist": {
       "agentFile": "agents/seo-specialist/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "seo-specialist",
         "ai-search",
@@ -7268,7 +7621,7 @@
     },
     "web-developer": {
       "agentFile": "agents/web-developer/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "web-developer",
         "ai-search",
@@ -7281,10 +7634,23 @@
         "judge-standards",
         "measurement",
         "platform-specs",
+        "studio-catalogue",
         "taste",
         "uae-market",
         "web-library",
-        "website-guide"
+        "website-guide",
+        "external/_blender-bridge",
+        "external/blender-animation",
+        "external/blender-asset-qa",
+        "external/blender-camera-framing",
+        "external/blender-compositing",
+        "external/blender-core",
+        "external/blender-export",
+        "external/blender-geometry-nodes",
+        "external/blender-lighting-lookdev",
+        "external/blender-rendering",
+        "external/blender-simulation",
+        "external/blender-video-editing"
       ],
       "websiteGuide": true
     }
@@ -7297,7 +7663,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 12,
-        "frameworks": 17,
+        "frameworks": 18,
         "playbooks": 22,
         "named": {
           "count": 0,
@@ -7342,7 +7708,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 9,
-        "frameworks": 22,
+        "frameworks": 23,
         "playbooks": 20,
         "named": {
           "count": 1,
@@ -7367,6 +7733,24 @@
         }
       }
     },
+    "business-kit-designer": {
+      "id": "business-kit-designer",
+      "path": "skills/business-kit-designer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 27,
+        "playbooks": 24,
+        "named": {
+          "count": 2,
+          "files": [
+            "frameworks/what-we-never-state.md",
+            "library/j3/image-rules.md"
+          ]
+        }
+      }
+    },
     "client-onboarding": {
       "id": "client-onboarding",
       "path": "skills/client-onboarding",
@@ -7381,6 +7765,21 @@
           "files": [
             "frameworks/question-banks.md"
           ]
+        }
+      }
+    },
+    "colourist": {
+      "id": "colourist",
+      "path": "skills/colourist",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 16,
+        "playbooks": 20,
+        "named": {
+          "count": 0,
+          "files": []
         }
       }
     },
@@ -7405,6 +7804,23 @@
         }
       }
     },
+    "compositor": {
+      "id": "compositor",
+      "path": "skills/compositor",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 20,
+        "playbooks": 23,
+        "named": {
+          "count": 1,
+          "files": [
+            "frameworks/safe-areas-and-bands.md"
+          ]
+        }
+      }
+    },
     "copywriter": {
       "id": "copywriter",
       "path": "skills/copywriter",
@@ -7412,12 +7828,13 @@
       "validation": "PASS",
       "rules": {
         "checklists": 7,
-        "frameworks": 34,
-        "playbooks": 24,
+        "frameworks": 38,
+        "playbooks": 25,
         "named": {
-          "count": 1,
+          "count": 2,
           "files": [
-            "examples/fragrance-test-rule.md"
+            "examples/fragrance-test-rule.md",
+            "frameworks/hook-starter-bank.md"
           ]
         }
       }
@@ -7428,9 +7845,9 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 6,
+        "checklists": 8,
         "frameworks": 50,
-        "playbooks": 18,
+        "playbooks": 19,
         "named": {
           "count": 0,
           "files": []
@@ -7519,9 +7936,204 @@
         }
       }
     },
+    "external/_blender-bridge": {
+      "id": "external/_blender-bridge",
+      "path": "skills/external/_blender-bridge",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "external/_bridge": {
       "id": "external/_bridge",
       "path": "skills/external/_bridge",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-animation": {
+      "id": "external/blender-animation",
+      "path": "skills/external/blender-animation",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-asset-qa": {
+      "id": "external/blender-asset-qa",
+      "path": "skills/external/blender-asset-qa",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-camera-framing": {
+      "id": "external/blender-camera-framing",
+      "path": "skills/external/blender-camera-framing",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-compositing": {
+      "id": "external/blender-compositing",
+      "path": "skills/external/blender-compositing",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-core": {
+      "id": "external/blender-core",
+      "path": "skills/external/blender-core",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-export": {
+      "id": "external/blender-export",
+      "path": "skills/external/blender-export",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-geometry-nodes": {
+      "id": "external/blender-geometry-nodes",
+      "path": "skills/external/blender-geometry-nodes",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-lighting-lookdev": {
+      "id": "external/blender-lighting-lookdev",
+      "path": "skills/external/blender-lighting-lookdev",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-rendering": {
+      "id": "external/blender-rendering",
+      "path": "skills/external/blender-rendering",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-simulation": {
+      "id": "external/blender-simulation",
+      "path": "skills/external/blender-simulation",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-video-editing": {
+      "id": "external/blender-video-editing",
+      "path": "skills/external/blender-video-editing",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/cro": {
+      "id": "external/cro",
+      "path": "skills/external/cro",
       "exists": true,
       "validation": "not-in-packs-json",
       "rules": {
@@ -7609,9 +8221,39 @@
         }
       }
     },
+    "external/risk-assessment": {
+      "id": "external/risk-assessment",
+      "path": "skills/external/risk-assessment",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "external/sound-effects": {
       "id": "external/sound-effects",
       "path": "skills/external/sound-effects",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/status-report": {
+      "id": "external/status-report",
+      "path": "skills/external/status-report",
       "exists": true,
       "validation": "not-in-packs-json",
       "rules": {
@@ -7639,6 +8281,39 @@
         }
       }
     },
+    "film-editor": {
+      "id": "film-editor",
+      "path": "skills/film-editor",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 5,
+        "frameworks": 26,
+        "playbooks": 34,
+        "named": {
+          "count": 2,
+          "files": [
+            "frameworks/action-cut-rules.md",
+            "frameworks/cut-point-rule.md"
+          ]
+        }
+      }
+    },
+    "film-producer": {
+      "id": "film-producer",
+      "path": "skills/film-producer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 1,
+        "frameworks": 11,
+        "playbooks": 14,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "gemini": {
       "id": "gemini",
       "path": "skills/gemini",
@@ -7649,10 +8324,8 @@
         "frameworks": 0,
         "playbooks": 0,
         "named": {
-          "count": 1,
-          "files": [
-            "nano-banana.md"
-          ]
+          "count": 0,
+          "files": []
         }
       }
     },
@@ -7662,9 +8335,9 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 2,
-        "frameworks": 64,
-        "playbooks": 40,
+        "checklists": 3,
+        "frameworks": 42,
+        "playbooks": 38,
         "named": {
           "count": 1,
           "files": [
@@ -7721,21 +8394,6 @@
         }
       }
     },
-    "higgsfield": {
-      "id": "higgsfield",
-      "path": "skills/higgsfield",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
     "industry-playbooks": {
       "id": "industry-playbooks",
       "path": "skills/industry-playbooks",
@@ -7766,6 +8424,24 @@
         }
       }
     },
+    "logo-designer": {
+      "id": "logo-designer",
+      "path": "skills/logo-designer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 27,
+        "playbooks": 14,
+        "named": {
+          "count": 2,
+          "files": [
+            "frameworks/revision-rules.md",
+            "library/m15/playbook-voice-and-image-rules.md"
+          ]
+        }
+      }
+    },
     "marketing-strategist": {
       "id": "marketing-strategist",
       "path": "skills/marketing-strategist",
@@ -7774,7 +8450,7 @@
       "rules": {
         "checklists": 5,
         "frameworks": 49,
-        "playbooks": 24,
+        "playbooks": 25,
         "named": {
           "count": 0,
           "files": []
@@ -7913,8 +8589,8 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 2,
-        "frameworks": 33,
+        "checklists": 3,
+        "frameworks": 34,
         "playbooks": 34,
         "named": {
           "count": 0,
@@ -7934,6 +8610,23 @@
         "named": {
           "count": 0,
           "files": []
+        }
+      }
+    },
+    "sound-designer": {
+      "id": "sound-designer",
+      "path": "skills/sound-designer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 4,
+        "frameworks": 23,
+        "playbooks": 25,
+        "named": {
+          "count": 1,
+          "files": [
+            "frameworks/levels-ducking-and-bands.md"
+          ]
         }
       }
     },
@@ -8039,7 +8732,7 @@
       "rules": {
         "checklists": 11,
         "frameworks": 50,
-        "playbooks": 37,
+        "playbooks": 38,
         "named": {
           "count": 2,
           "files": [
@@ -8111,15 +8804,19 @@
       ]
     },
     {
+      "step": "concepts",
+      "gap": "directionFaults is run by no tool"
+    },
+    {
+      "step": "concepts",
+      "gap": "narrowOf is run by no tool"
+    },
+    {
       "step": "previews",
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
       ]
-    },
-    {
-      "step": "previews",
-      "gap": "promptFaults is run by no tool"
     },
     {
       "step": "details",
@@ -8164,9 +8861,104 @@
       ]
     },
     {
+      "pack": "external/_blender-bridge",
+      "gap": [
+        "a role loads skills/external/_blender-bridge,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
       "pack": "external/_bridge",
       "gap": [
         "a role loads skills/external/_bridge, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-animation",
+      "gap": [
+        "a role loads skills/external/blender-animation,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/blender-asset-qa",
+      "gap": [
+        "a role loads skills/external/blender-asset-qa,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/blender-camera-framing",
+      "gap": [
+        "a role loads",
+        "skills/external/blender-camera-framing, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-compositing",
+      "gap": [
+        "a role loads",
+        "skills/external/blender-compositing, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-core",
+      "gap": [
+        "a role loads skills/external/blender-core, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-export",
+      "gap": [
+        "a role loads skills/external/blender-export,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/blender-geometry-nodes",
+      "gap": [
+        "a role loads",
+        "skills/external/blender-geometry-nodes, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-lighting-lookdev",
+      "gap": [
+        "a role loads skills/external/",
+        "blender-lighting-lookdev, which org/packs.json",
+        "does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-rendering",
+      "gap": [
+        "a role loads skills/external/blender-rendering,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/blender-simulation",
+      "gap": [
+        "a role loads skills/external/blender-simulation,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/blender-video-editing",
+      "gap": [
+        "a role loads",
+        "skills/external/blender-video-editing, which",
         "org/packs.json does not list: not validated"
       ]
     },
@@ -8214,6 +9006,29 @@
       "pack": "external/sound-effects",
       "gap": [
         "a role loads skills/external/sound-effects,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/cro",
+      "gap": [
+        "a role loads skills/external/cro, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/status-report",
+      "gap": [
+        "a role loads skills/external/status-report,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/risk-assessment",
+      "gap": [
+        "a role loads skills/external/risk-assessment,",
         "which org/packs.json does not list: not",
         "validated"
       ]

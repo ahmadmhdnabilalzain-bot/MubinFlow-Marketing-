@@ -5,6 +5,10 @@
 // store folder beside the order file. Run with `node --import tsx`.
 import fs from 'node:fs';
 import path from 'node:path';
+import { launchPrint } from './launch-print.mjs';
+import {
+  buildMatchProblems, deliveredCopy, releaseProblems,
+} from './build-match.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 
@@ -16,8 +20,11 @@ async function open(file, order) {
   if (!r.ok) throw new Error(`${r.code}: ${r.message}`);
   const store = r.host.ports.store;
   const { evidenceNow } = await import('./visual-floor.mjs');
+  // what an approval binds to, read from the order file as it is now
+  const printed = () => launchPrint(
+    JSON.parse(fs.readFileSync(file, 'utf8')), file);
   const env = { store, now: () => new Date().toISOString(),
-    evidence: evidenceNow() };
+    evidence: evidenceNow(), stands: async () => printed()?.fingerprint };
   const client = order.client;
   const at = env.now();
   await store.create('operator-own', 'client-number',
@@ -30,7 +37,7 @@ async function open(file, order) {
     const o = await m.marketingOpenJob(env, { client, kind: 'website',
       title: `${client} website`, ...(order.orderId
         ? { order: order.orderId } : {}),
-      by: { kind: 'person', id: 'lead' } });
+      by: { kind: 'system', id: 'order-open' } });
     if (!o.ok) throw new Error(o.message);
     job = o.job;
   }
@@ -44,6 +51,18 @@ const say = (r, ok) => {
   process.exitCode = 1;
 };
 const own = { kind: 'client', id: 'owner' };
+
+/** The approved site joins the client's record (client memory), or
+ * the line says why it did not. */
+async function fileDelivery(order, file) {
+  if (!order.clientRecord?.dir) return;
+  const h = await import('./client-memory-hooks.mjs');
+  const w = h.websitePiece(order, file);
+  if (!w.piece) return console.log(`NOT FILED in client record: ${w.why}`);
+  const ids = h.fileDelivered(order.clientRecord.dir, [w.piece]);
+  console.log(ids.length ? `FILED ${ids[0]} in the client record`
+    : 'already in the client record');
+}
 
 /** The command of a delivery step; true when it was one. */
 export async function deliveryCommand(cmd, file, arg, opts) {
@@ -82,16 +101,32 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       say(r, a.round ? `RECORDED round ${a.round} done`
         : `RECORDED adjustment round ${r.round}`);
     } else if (cmd === 'approve') {
+      // a concept binds the build (4qh)
+      const unmatched = buildMatchProblems(order, Number(opts.version),
+        path.resolve(file), { copy: deliveredCopy(w.job) });
+      if (unmatched.length > 0) {
+        for (const x of unmatched) console.log(`REFUSED ${x}`);
+        process.exitCode = 1;
+        return true;
+      }
+      const shown = launchPrint(order, path.resolve(file));
       const r = await w.m.marketingFinalApproval(w.env, own, {
+        ...(shown ? { fingerprint: shown.fingerprint,
+          ...(shown.inbox ? { inbox: shown.inbox } : {}) } : {}),
         client: w.client, jobNumber: w.job,
         version: Number(opts.version), at: w.env.now(),
         approvedBy: { name: opts.by ?? 'owner', role: 'owner' },
         proof: 'the approve command of the flow tool' });
       say(r, `RECORDED approval of version ${opts.version}`);
+      if (r.ok) await fileDelivery(order, file);
     } else if (cmd === 'live-check') {
       await liveCheck(w, opts);
     } else if (cmd === 'launch') {
-      const p = await w.m.marketingLaunchProblems(w.store, w.client, w.job);
+      // go-live: the folder is still the approved one (4qh)
+      const p = [...releaseProblems(order, path.resolve(file),
+        { copy: deliveredCopy(w.job) }),
+      ...await w.m.marketingLaunchProblems(w.store, w.client, w.job,
+        { stands: await w.env.stands() })];
       console.log(p.length ? p.map((x) => `OPEN ${x}`).join('\n')
         : 'LAUNCH may close');
       if (p.length) process.exitCode = 1;
@@ -99,6 +134,14 @@ export async function deliveryCommand(cmd, file, arg, opts) {
   } finally { await w.close(); }
   return true;
 }
+
+/** Where the client is pointed (LEDGER 4rz): we never choose, sell or
+ * host; the zip's guide shows how, for the provider they chose. */
+const GUIDE_PAGE = { cloudflare: 'cloudflare', 'uae-registrar': 'ae',
+  godaddy: 'godaddy' };
+const guideFor = (host) => `guide/${GUIDE_PAGE[host] ?? 'index'}.html in `
+  + 'the zip shows, step by step, how to connect your own domain name '
+  + 'and hosting; you buy them from the provider you choose';
 
 /** Records the hosting answer and says what to do next to connect it
  * (the provider's guide, the route); without --ip and --cname the
@@ -117,6 +160,7 @@ async function hosting(w, h, o) {
     w.job, own, h);
   say(r, `RECORDED hosting ${h.host}`);
   for (const s of r.steps ?? []) console.log(`STEP ${s.en}`);
+  if (r.ok) console.log(`GUIDE ${guideFor(h.host)}`);
   const n = r.next;
   if (n?.kind === 'connect') {
     if (n.guide.ready) {
@@ -125,8 +169,8 @@ async function hosting(w, h, o) {
     if (n.route?.url) console.log(`LINK ${n.route.url}`);
     for (const s of n.route?.steps ?? []) console.log(`STEP ${s}`);
   } else if (r.ok && !n && h.domain && h.host !== 'none-yet') {
-    console.log('NEXT no guide yet: give --ip and --cname (the site '
-      + "host's records) to fill the provider's guide");
+    console.log('NEXT to fill the provider guide with the site host\'s '
+      + 'records, give --ip and --cname');
   }
 }
 
@@ -134,7 +178,8 @@ async function liveCheck(w, o) {
   const d = await import(pkg('site-deploy/src/index.ts'));
   const pages = d.readBuild(path.resolve(o['pages-dir'] ?? '.'));
   const r = await d.marketingCheckLiveAndFile(w.env, w.client,
-    { kind: 'person', id: 'lead' }, { http: d.withTimeout(d.fetchHttp, 15000),
+    { kind: 'system', id: 'live-check' },
+    { http: d.withTimeout(d.fetchHttp, 15000),
       resolver: d.systemResolver }, { jobNumber: w.job, domain: o.domain,
       pointsAt: { type: o.type ?? 'A', content: o['points-at'] },
       version: Number(o.version ?? 1), pages });

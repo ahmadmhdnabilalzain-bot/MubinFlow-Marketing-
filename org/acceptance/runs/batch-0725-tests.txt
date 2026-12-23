@@ -1,0 +1,8 @@
+filed: 2026-12-21
+studio rendered (MARKETING_STUDIO_CHROMIUM set): 554 passed
+studio vitest: 1241 passed, 715 skipped (no browser var)
+site-runtime vitest: 1233 passed
+contract, marketing tsc: exit 0
+pool audit --full: checks 1-4,6-12 PASS 0; check 5 FAIL 2 (FIX-SUITE-3)
+targeted tools tests after merges: 914 pass 19 fail (FIX-SUITE-3)
+pool-checks tests: 63 pass 0 fail

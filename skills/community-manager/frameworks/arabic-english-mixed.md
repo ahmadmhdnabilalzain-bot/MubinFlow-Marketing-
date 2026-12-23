@@ -1,5 +1,7 @@
 # Arabic, English and mixed writing in replies
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when choosing the language of a reply, when a comment mixes scripts,
@@ -33,7 +35,8 @@ owns Arabic quality; this file says what you decide before asking.
    language and keep brand and product names in their own script.
 4. A language outside the rules (Urdu, Hindi, Tagalog, Russian,
    Mandarin): reply once in English with a line that offers a phone
-   call, and mark the item for the machine Arabic check and the reader panel. Do
+   call, and mark the item for the machine Arabic check and the Arabic gate
+   (4me). Do
    not machine-translate a complaint, and do not guess the meaning.
 5. Both-language reply for a public question that many will read: put
    Arabic and English in two paragraphs, never one line, so punctuation
@@ -80,7 +83,7 @@ native check is claimed.
 ## Who reads the Arabic
 
 When the client asks who reads the Arabic, say it plainly: the Arabic
-Editor agent and the automated check read it. No person does, and none
+gate (4me) reads it. No person does, and none
 is claimed. Do not claim a native reader, and do not invite the client
 to add a reader or make a named person's release a language gate.
 The client's authorised user still releases the content that needs

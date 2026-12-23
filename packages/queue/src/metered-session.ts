@@ -14,8 +14,10 @@
 // the four breakpoints the page allows; a prompt under the model's
 // minimum is simply not cached, with no error). Cost is the usage
 // fields times the price table. A 429 or 529 is data: the session
-// waits `retry-after` seconds (when given) up to twice, tells
-// `onSlowDown`, and then ends as an error in the provider's words.
+// waits at least `retry-after` seconds, longer each time, up to eight
+// times, tells `onSlowDown`, and then ends in the provider's words. A
+// 500, 502 or 503 asks for the same turn again, three times, so the
+// turns already paid for are kept.
 // NOT FOUND on the pages: whether a long non-streamed request is
 // refused for its length; and the server tool type strings were read
 // from a summary of the page, so the live proof must confirm them.
@@ -25,9 +27,11 @@ import type {
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
-import { batchRun, type BatchHttp } from "./batch-session";
-import { costOf, priceOf, type ModelPrice, type PriceTable } from
-  "./vendor-data";
+import { batchRun, type BatchHttp, type BatchKeep }
+  from "./batch-session";
+import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
+  type PriceTable } from "./vendor-data";
+import { gatedFetch } from "../../../tools/lib/usage.mjs";
 
 export const API_URL = "https://api.anthropic.com/v1/messages";
 export const API_VERSION = "2026-10-21";
@@ -42,7 +46,7 @@ Promise<{ status: number; headers: Record<string, string>; body: string }>;
 
 /** The default seam: the platform's `fetch`. */
 export const fetchMetered: MeteredHttp = async (r) => {
-  const x = await fetch(r.url, { method: "POST", headers: r.headers,
+  const x = await gatedFetch(r.url, { method: "POST", headers: r.headers,
     body: r.body, signal: r.signal });
   return { status: x.status, headers: Object.fromEntries(x.headers),
     body: await x.text() };
@@ -50,7 +54,7 @@ export const fetchMetered: MeteredHttp = async (r) => {
 
 /** The batch seam by default: the platform's `fetch`. */
 const fetchBatch: BatchHttp = async (r) => {
-  const x = await fetch(r.url, { method: r.method, headers: r.headers,
+  const x = await gatedFetch(r.url, { method: r.method, headers: r.headers,
     ...(r.body === undefined ? {} : { body: r.body }), signal: r.signal });
   return { status: x.status, body: await x.text() };
 };
@@ -68,7 +72,10 @@ export type MeteredConfig = {
   maxTokens?: number;
   /** The seam of the batch path (LEDGER 4ma), `fetch` if unset, and
    * how it is looked at: every `everyMs`, at most `looks` times. */
-  batch?: { http?: BatchHttp; everyMs?: number; looks?: number };
+  batch?: { http?: BatchHttp; everyMs?: number; looks?: number;
+    /** Where a sent batch's id is kept; with none, nothing is batched,
+     * for a restart would pay twice. */
+    keep?: BatchKeep };
 };
 
 type Json = Record<string, any>;
@@ -138,13 +145,17 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       price.refused);
     const msgs: Json[] = [{ role: "user", content: [{ type: "text",
       text: r.first }] }];
-    if (r.batch && r.tools.length === 0 && r.native.length === 0) {
-      return batchRun({ http: c.batch?.http ?? fetchBatch,
+    const keep = c.batch?.keep;
+    if (r.batch && keep && r.runKey && r.tools.length === 0
+      && r.native.length === 0) {
+      const got = await batchRun({ keep, http: c.batch?.http ?? fetchBatch,
         headers: { "x-api-key": key, "anthropic-version": API_VERSION,
           "content-type": "application/json" }, sleep,
         everyMs: c.batch?.everyMs ?? 60_000,
         looks: c.batch?.looks ?? 1440 }, r, price,
-      body(r, marked(msgs), c.maxTokens ?? 16_000));
+      body(r, marked(msgs), c.maxTokens
+        ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
+      if (got !== "live") return got;
     }
     const usage = zero();
     let cost = 0, turns = 0;
@@ -152,7 +163,8 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       const stop = await before(c, r, turns, usage, cost);
       if (stop) return stop;
       const a = await post(http, sleep, c, key, r, body(r, marked(msgs),
-        c.maxTokens ?? 16_000));
+        c.maxTokens
+          ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
       if ("error" in a) return fin("error", turns, usage, cost, a.error);
       turns += 1;
       cost += tally(price, a.json.usage ?? {}, usage);
@@ -162,8 +174,8 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       if (next === "finished") return fin("finished", turns, usage, cost);
       if (next === "cut") return fin("error", turns, usage, cost,
         "the reply was cut at max_tokens");
-      if (cost > r.limits.maxCostMicros) return fin("max-cost", turns,
-        usage, cost);
+      // no money limit on a Claude run (LEDGER 4ui): the cost is
+      // reported on each turn and flagged in the end record
     }
   } };
 }
@@ -179,10 +191,23 @@ async function before(c: MeteredConfig, r: SessionRequest, turns: number,
   return null;
 }
 
+/** Times a "slow down" answer is waited out: each wait at least the
+ * provider's own and longer than the last, up to a minute; the run's
+ * time limit still ends a stuck one. */
+const SLOW_TRIES = 8;
+/** Times a passing fault of the provider is asked again. */
+const FAULT_TRIES = 3;
+const FAULTS = new Set([500, 502, 503]);
+const LONGEST_WAIT_SEC = 60;
+
+const waitSec = (after: number, tries: number): number => Math.max(
+  Number.isFinite(after) ? after : 0,
+  Math.min(2 ** tries, LONGEST_WAIT_SEC));
+
 async function post(http: MeteredHttp, sleep: (ms: number) => Promise<void>,
   c: MeteredConfig, key: string, r: SessionRequest, payload: string):
 Promise<{ json: Json } | { error: string }> {
-  for (let tries = 0; ; tries++) {
+  for (let tries = 0, faults = 0; ; tries++) {
     let x;
     try {
       x = await http({ url: API_URL, body: payload, signal: r.signal,
@@ -192,10 +217,15 @@ Promise<{ json: Json } | { error: string }> {
       return { error: words(String((e as Error).message), key) };
     }
     if (x.status === 200) return { json: JSON.parse(x.body) as Json };
-    if ((x.status === 429 || x.status === 529) && tries < 2) {
+    if (FAULTS.has(x.status) && faults < FAULT_TRIES && !r.signal.aborted) {
+      await sleep(waitSec(Number(x.headers["retry-after"]), faults++) * 1000);
+      continue;
+    }
+    if ((x.status === 429 || x.status === 529) && tries < SLOW_TRIES
+      && !r.signal.aborted) {
       const after = Number(x.headers["retry-after"]);
       await c.onSlowDown?.(Number.isFinite(after) ? after : undefined);
-      await sleep((Number.isFinite(after) ? after : 2 ** tries) * 1000);
+      await sleep(waitSec(after, tries) * 1000);
       continue;
     }
     if (x.status === 429 || x.status === 529) {

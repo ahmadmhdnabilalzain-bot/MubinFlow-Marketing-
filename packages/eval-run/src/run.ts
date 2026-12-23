@@ -35,8 +35,8 @@ const JUDGE: RunLimits = { maxTurns: 4, maxSeconds: 240,
 export function judgeModelFor(agentModel: string, named?: string):
   string {
   if (named) return named;
-  return ["claude-opus-5-5", "claude-sonnet-5-5"]
-    .find((m) => m !== agentModel) ?? "claude-sonnet-5-5";
+  return ["claude-opus-5-6", "claude-sonnet-5-6"]
+    .find((m) => m !== agentModel) ?? "claude-sonnet-5-6";
 }
 
 /** Counts calls and spend, and says when to stop. */

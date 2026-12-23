@@ -1,0 +1,19 @@
+{
+  "name": "@payroll/marketing-site-shop",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7"
+  },
+  "dependencies": {
+    "@payroll/marketing": "workspace:*"
+  }
+}

@@ -73,7 +73,7 @@ small default face round the foot.
 Route A, clearly: it has an idea that belongs to this name and
 survives every size. The choice between routes is the client's;
 route B should not go to the client as it stands, and `LEDGER.md`
-4ea asks for two routes, so a second route is owed.
+4qr asks for two routes, so a second route is owed.
 
 ## Record
 

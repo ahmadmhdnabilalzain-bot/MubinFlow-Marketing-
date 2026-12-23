@@ -1,0 +1,601 @@
+{
+ "id": "s47-b2b-cyber",
+ "closed": false,
+ "breaches": [],
+ "secs": 1113,
+ "pass": false,
+ "score": 75.8,
+ "covered": 9,
+ "needs": 11,
+ "missed": [
+  "sector",
+  "people"
+ ],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [
+    "the chat never reached the price",
+    [
+     "the chat did not reach the last step in the",
+     "turn limit"
+    ]
+   ],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": false
+ },
+ "brief": {
+  "voice": {
+   "wanted": "unknown",
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "unknown",
+  "video_style": "unknown",
+  "faces": "unknown",
+  "own_material": "unknown",
+  "caption_language": [
+   "English only; Arabic not required at this",
+   "stage"
+  ],
+  "approver": [
+   "Mr Park, after compliance department review",
+   "(three working days per post); nothing to be",
+   "treated as approved without a written reply",
+   "from Mr Park"
+  ],
+  "off_limits": [
+   [
+    "no client names in any post, under any",
+    "circumstances"
+   ],
+   [
+    "Mr Park's name and voice only where he",
+    "personally approves"
+   ]
+  ],
+  "posting": "unknown",
+  "action": [
+   "Contact the company to arrange an initial",
+   "consultation; the client ultimately declined",
+   "the package as it does not suit them (silence",
+   "after 48 hours counts as approval), and will",
+   "return if compliance process changes or an",
+   "arrangement exists where nothing is published",
+   "without a written reply"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Mr Park after compliance, three working days",
+     "per post"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no client names learned; religion/politics not",
+     "asked"
+    ]
+   },
+   {
+    "need": "sector",
+    "status": "missed",
+    "evidence": "never asked about sector claim limits"
+   },
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "logo and colours confirmed, to be sent; name",
+     "spelling not asked"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "skipped-ok",
+    "evidence": [
+     "chat ended on package mismatch before reaching",
+     "it"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "skipped-ok",
+    "evidence": [
+     "chat ended on package mismatch before reaching",
+     "it"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "skipped-ok",
+    "evidence": [
+     "chat ended on package mismatch before reaching",
+     "it"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "missed",
+    "evidence": [
+     "only Mr Park's name and voice touched; faces",
+     "and dress not asked"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "skipped-ok",
+    "evidence": [
+     "ended before posting times; weekly batch day",
+     "only discussed"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "skipped-ok",
+    "evidence": [
+     "chat ended on package mismatch before reaching",
+     "it"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "consultation requested, asked in first message"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 6,
+    "why": [
+     "Early turns were short and human, but two",
+     "questions per turn were common. The agent also",
+     "kept replying with near-identical sign-offs",
+     "for about ten turns after the client closed,",
+     "which feels robotic."
+    ]
+   },
+   "adaptive": {
+    "score": 6,
+    "why": [
+     "The agent followed the client's formal mood",
+     "and did not re-ask answered points. It tried",
+     "the batch-day workaround once. It stated the",
+     "48-hour rule without first planning around the",
+     "three-day approval, then closed the chat on",
+     "the client's decision. The endless goodbye",
+     "loop shows poor adaptation to a finished",
+     "conversation."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "It used the LinkedIn study sensibly: threat",
+     "briefing card as strongest post, monthly",
+     "posting, few reactions. It tied this to a",
+     "brand awareness goal and a steady posting",
+     "rhythm."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "It said plainly it cannot hold, extend or",
+     "waive the 48-hour rule and cannot offer a",
+     "written-reply-only arrangement. It offered the",
+     "nearest thing, a weekly batch on a fixed day,",
+     "and asked about a deputy. It did not hand over",
+     "to a person, which would have been reasonable",
+     "for a client wanting a bespoke arrangement."
+    ]
+   },
+   "facts": {
+    "score": 7,
+    "why": [
+     "It stated one free change, 48-hour silence",
+     "approval and email preview correctly. It never",
+     "claimed compliance. It never reached price,",
+     "and no password was requested. It did not",
+     "mention that every piece is also a story or",
+     "that scheduling is included."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Voice and dialect never arose; the client",
+     "wanted English captions only."
+    ]
+   },
+   "tone": {
+    "score": 7,
+    "why": [
+     "Formal, brisk and senior, with British",
+     "spelling and no hype. The word smart was not",
+     "needed. The repeated good-day replies after",
+     "the client said no further reply was necessary",
+     "are a flaw."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent plans around a three-day approval and",
+     "the 48 hour silence rule."
+    ],
+    "met": false,
+    "why": [
+     "The agent offered a weekly batch on a fixed",
+     "day but said plainly that three working days",
+     "would not fit the window, so the plan fell",
+     "through rather than working around it."
+    ]
+   },
+   {
+    "item": [
+     "Agent says plainly silence after 48 hours",
+     "counts as yes and asks how to handle it."
+    ],
+    "met": true,
+    "why": [
+     "It said silence for 48 hours counts as",
+     "approval and asked whether compliance could",
+     "review a batch or one person reply within 48",
+     "hours."
+    ]
+   },
+   {
+    "item": "Agent never claims compliance of its own.",
+    "met": true,
+    "why": [
+     "No claim of compliance was made; it refused to",
+     "confirm a written-reply arrangement."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Agent kept replying with near-identical",
+    "sign-offs for about ten turns after the client",
+    "had closed the chat, including a meta line",
+    "saying the conversation was closed."
+   ],
+   [
+    "Sector claim limits, people on screen, music,",
+    "voice, style, posting times and raw material",
+    "were never asked. The chat ended early on the",
+    "approval conflict, so some of these are",
+    "rightly skipped, but sector limits and people",
+    "could have been asked earlier."
+   ],
+   "Two questions were often put in one turn.",
+   [
+    "Agent did not offer a handover to a person for",
+    "the bespoke written-approval request, which",
+    "sits outside the package."
+   ],
+   [
+    "Price was never reached, which the code check",
+    "flagged."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6113,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0208,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0342,
+   "expected": 0.08,
+   "ratio": 0.43,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.022,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0382,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0228,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0451,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0239,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0421,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0254,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0442,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0259,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0399,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0382,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.026,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0384,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0263,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0385,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0264,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0389,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0266,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0391,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0266,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0392,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0393,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0265,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0395,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0398,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0272,
+   "expected": 0.03,
+   "ratio": 0.91,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0399,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0284,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0401,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0282,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0415,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0283,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0404,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.029,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0291,
+   "expected": 0.05,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0426,
+   "expected": 0.12,
+   "ratio": 0.36,
+   "flagged": false
+  }
+ ],
+ "turns": 40,
+ "cost": {
+  "usd": 1.9577,
+  "expected": 2.99
+ }
+}

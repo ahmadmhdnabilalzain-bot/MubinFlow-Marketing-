@@ -1,0 +1,77 @@
+// The card path's written record (LEDGER 4yg, 4yn), filed as a job
+// document: `concept-cards`, the written cards and which are shown. The
+// pictures are `card-preview`. The client's pick closes both. Costs,
+// faults and seats stay internal: a client page takes the card's words
+// and picture only.
+import { z } from "zod";
+import { text } from "./primitives";
+import { marketingTable } from "./marketing-fields";
+import { marketingArtifact } from "./marketing-envelope";
+import { MarketingStepId } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
+
+const Money = z.number().min(0);
+const Words = text(1, 2000);
+
+/** One kept card: its gate score and its slots filled. */
+const Kept = z.strictObject({
+  id: MarketingStepId, lens: boundedText(1, 40, "id"), total: z.number().int(),
+  scores: z.record(z.string(), z.unknown()),
+  /** The writer call that drafted it (LEDGER 4tz); internal. */
+  planCallId: boundedText(1, 80, "id").optional(),
+  filled: z.strictObject({
+    id: MarketingStepId, lens: boundedText(1, 40, "id"), idea: Words,
+    firstScreen: Words, headline: text(1, 200), lead: Words, look: Words,
+    motion: Words, sectorPattern: Words,
+  }),
+});
+
+const Dropped = z.array(z.looseObject({ id: boundedText(1, 40, "id") }));
+
+export const MarketingConceptCardsBody = z.strictObject({
+  mode: z.enum(["paid", "rehearsal"]),
+  rounds: z.number().int().min(1),
+  seats: z.array(z.looseObject({ lens: boundedText(1, 40, "id") })),
+  drafted: z.number().int().min(0),
+  gateDropped: Dropped,
+  readerDropped: Dropped,
+  costUsd: Money,
+  sheetBytes: z.number().int().min(0),
+  status: z.enum(["ready", "held"]),
+  reasons: z.array(text(1, 2000)),
+  kept: marketingTable(Kept, { min: 0 }),
+  shown: z.array(MarketingStepId),
+  spare: MarketingStepId.nullish(),
+  /** How often each part was asked afresh; internal. */
+  asked: z.record(z.string(), z.number().int().min(0)).optional(),
+  at: z.iso.datetime(),
+});
+export type MarketingConceptCardsBody =
+  z.infer<typeof MarketingConceptCardsBody>;
+
+/** A ready set shows only cards it kept, and at least one. */
+export function marketingConceptCardsProblems(
+  b: MarketingConceptCardsBody): string[] {
+  const kept = new Set(b.kept.map((k) => k.id));
+  const out = b.shown.filter((id) => !kept.has(id))
+    .map((id) => `${id}: shown but not kept`);
+  if (b.status === "ready" && b.shown.length === 0) {
+    out.push("a ready set shows at least one card");
+  }
+  return out;
+}
+
+export const MarketingConceptCardsDoc = marketingArtifact(
+  "concept-cards", MarketingConceptCardsBody,
+).superRefine((doc, ctx) => {
+  for (const message of marketingConceptCardsProblems(doc.body)) {
+    ctx.addIssue({ code: "custom", path: ["body", "shown"], message });
+  }
+});
+
+export const MARKETING_CONCEPT_CARDS_SECTIONS = {
+  "Cards": "kept",
+} as const;
+export const MARKETING_CONCEPT_CARDS_HEADER = ["mode", "rounds", "seats",
+  "drafted", "gateDropped", "readerDropped", "costUsd", "sheetBytes",
+  "status", "reasons", "shown", "spare", "asked", "at"] as const;

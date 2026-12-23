@@ -60,12 +60,21 @@ async function openChoice(s: MarketingExpertOps, client: string) {
   return l.ok ? l.records : null;
 }
 
+/** The choice that runs on `today`: the latest chosen of those not
+ * lapsed. A lapsed choice stays "active" in its record. */
+export function marketingLiveChoice(open: readonly Rec[],
+  today: string): Rec | undefined {
+  const at = (r: Rec) => String(r.record["chosenAt"]);
+  return open.filter((r) => String(r.record["end"]) >= today)
+    .sort((a, b) => at(b).localeCompare(at(a)))[0];
+}
+
 async function chooseStep(s: MarketingExpertOps, client: string,
   chosen: { by: { name: string; role: string }; at: string; end: string }):
   Promise<MarketingActAnswer<{ already: boolean; choice: string }>> {
   const open = await openChoice(s, client);
   if (open === null) return marketingActRefuse("facts-missing", "unreadable");
-  const live = open.find((r) => (r.record.end as string) >= day(chosen.at));
+  const live = marketingLiveChoice(open, day(chosen.at));
   if (live) return marketingOk({ already: true,
     choice: live.record.id as string });
   const all = await s.list(client, "expert-choice");
@@ -103,13 +112,14 @@ async function endStep(s: MarketingExpertOps, client: string,
   by: { name: string; role: string }, at: string): Promise<Said> {
   const open = await openChoice(s, client);
   if (open === null) return marketingActRefuse("facts-missing", "unreadable");
-  const top = open[0];
+  const top = marketingLiveChoice(open, day(at)) ?? open[0];
   if (!top) return marketingOk({ already: true });
-  const w = await s.replace(client, "expert-choice", { ...top.record,
-    status: "ended", endedBy: by, endedAt: at }, top.version);
-  return w.ok ? marketingOk({ already: false,
-    choice: top.record.id as string })
-    : marketingActRefuse("store-failed", w.message);
+  for (const r of open) {
+    const w = await s.replace(client, "expert-choice", { ...r.record,
+      status: "ended", endedBy: by, endedAt: at }, r.version);
+    if (!w.ok) return marketingActRefuse("store-failed", w.message);
+  }
+  return marketingOk({ already: false, choice: top.record.id as string });
 }
 
 async function finish(p: Ports, input: unknown): Promise<Said> {
@@ -140,7 +150,8 @@ export async function marketingExpertUseStep(
 ): Promise<MarketingActAnswer<{ use: MarketingExpertUse;
     already: boolean }>> {
   const l = await openChoice(s, ask.client);
-  const choice = l?.[0]?.record;
+  const open = l ?? [];
+  const choice = (marketingLiveChoice(open, today) ?? open[0])?.record;
   const { ref, ...facts } = ask;
   const r = marketingExpertCover({ ...facts, choice: choice as never,
     today });

@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "subject": "client:site-blog",
+ "textHash": [
+  "9c872cbea25f487d4fcb6b9e1848e69a37149f727031323f53f5",
+  "bd3679df5de6"
+ ],
+ "lines": [
+  {
+   "id": "client.site-blog.blog",
+   "ar": "المدونة",
+   "en": "Blog"
+  }
+ ],
+ "date": "2026-12-21T05:00:51.587Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "9c872cbea25f487d4fcb6b9e1848e69a37149f727031323f53f5",
+    "bd3679df5de6"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:00:46.737Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:00:51.587Z"
+    }
+   ]
+  }
+ ]
+}

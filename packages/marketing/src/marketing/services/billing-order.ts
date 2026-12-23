@@ -1,10 +1,11 @@
 // A service order paid in advance (LEDGER 4dw, 4ea, 4eb): the estimate
 // from an inquiry, the one payment in full through `marketingTake`, a
-// change order as a second charge, and the check of revision feedback.
+// new order as a second charge, and the check of revision feedback.
 // Every free check runs before a card is touched. No money logic is
 // here: sums and rules come from the engine.
 import {
-  MarketingServiceOrder, type MarketingServiceChange,
+  MARKETING_REVISION_ROUNDS, MarketingServiceOrder,
+  type MarketingServiceChange,
 } from "@payroll/contract";
 import {
   marketingChangePrice, marketingInquiryGaps, marketingRevisionCheck,
@@ -225,7 +226,7 @@ export const marketingOrderPaidByEvent = (tx: MarketingStoreOps,
   client: string, orderId: string, chargeId: string) =>
   bindOrder(tx, client, orderId, chargeId, "succeeded");
 
-/** A change order is quoted by the operator at the owner's price
+/** A new order is quoted by the operator at the owner's price
  * (4ea, 4ml): the price is given, never worked out from the sheet's
  * cost. A client owner cannot set it. */
 export async function marketingOrderQuote(e: Env, input: unknown):
@@ -259,7 +260,7 @@ export async function marketingOrderQuote(e: Env, input: unknown):
     : marketingBillingRefuse("store-failed", r.message);
 }
 
-/** The client owner pays a quoted change order: a second charge by the
+/** The client owner pays a quoted new order: a second charge by the
  * same path. Work on it starts when it succeeds. */
 export async function marketingOrderChange(e: Env, input: unknown):
   Promise<MarketingBillingAnswer<{ charge: object; already: boolean }>> {
@@ -271,7 +272,7 @@ export async function marketingOrderChange(e: Env, input: unknown):
   const held = await load(e, i.client, i.order);
   if (!held.ok) return held;
   const ch = held.record.changes.find((c) => c.id === i.id);
-  if (!ch) return marketingBillingRefuse("no-change", "no such change order");
+  if (!ch) return marketingBillingRefuse("no-change", "no such new order");
   if (!["paid", "working", "delivered"].includes(held.record.state)) {
     return marketingBillingRefuse("order-not-open",
       "the order itself is not yet paid");
@@ -279,7 +280,7 @@ export async function marketingOrderChange(e: Env, input: unknown):
   if (!marketingServiceAmountOk({ charged: i.expectedPrice,
     due: ch.price })) {
     return marketingBillingRefuse("estimate-changed",
-      `the change order is ${ch.price}, not ${i.expectedPrice}`);
+      `the new order is ${ch.price}, not ${i.expectedPrice}`);
   }
   return marketingTake(e, { client: i.client, signer: w.signer,
     cardRef: i.cardRef, id: i.id, amount: ch.price,
@@ -293,7 +294,7 @@ export async function marketingOrderChange(e: Env, input: unknown):
 
 /** The account manager's check of revision feedback; a good round
  * starts and is counted. A vague point is sent back to be clear; a new
- * direction is for a change order. */
+ * direction is for a new order. */
 export async function marketingOrderRevision(e: Env, input: unknown):
   Promise<MarketingBillingAnswer<{ verdict: string; vague: string[];
     outside: string[] }>> {
@@ -308,9 +309,10 @@ export async function marketingOrderRevision(e: Env, input: unknown):
   const r = marketingRevisionCheck({ points: i.points,
     delivered: i.delivered,
     roundsLeft: o.state === "delivered" || o.state === "working"
-      ? 1 - o.roundsUsed : 0 });
+      ? MARKETING_REVISION_ROUNDS - o.roundsUsed : 0 });
   if (r.verdict === "start") {
-    const next = { ...o, roundsUsed: 1, state: "working" as const };
+    const next = { ...o, roundsUsed: o.roundsUsed + 1,
+      state: "working" as const };
     const wr = await e.ports.store.replace(i.client, COLLECTION, next,
       held.version);
     if (!wr.ok) return marketingBillingRefuse("store-failed", wr.message);

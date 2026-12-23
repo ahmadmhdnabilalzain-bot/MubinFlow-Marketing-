@@ -1,0 +1,116 @@
+{
+ "id": "char-2a60e67f",
+ "accepted": true,
+ "bible": {
+  "age": 50,
+  "who": "man",
+  "face": "oval to long, squared jaw, high forehead, straight strong nose, dark brows",
+  "skin": "light olive to medium tan, warm, with visible lines and pores",
+  "signature": "short grey-black hair, silver at the temples, with a small mole on the cheek",
+  "sheet": "One adult, aged 50, slim, short grey-flecked hair, slightly uneven eyebrows, wearing their own long-sleeved shirt or blouse and trousers, modest cut, creased from the day."
+ },
+ "views": [
+  {
+   "id": "face",
+   "prompt": "cropped from the chosen take",
+   "verdict": {
+    "believed": true,
+    "tells": [
+     {
+      "where": "four lit monitors, front left, front right and second row",
+      "tell": "identical blank white screens with no interface, glare or reflection; the most visible staged sign, but it is in the set, not on the person"
+     },
+     {
+      "where": "main man, cheek and forehead",
+      "tell": "pores, lines and moles are present, but the skin is slightly smoothed and evenly lit for a room with strong window light from the left"
+     },
+     {
+      "where": "main man, open hand on the left",
+      "tell": "the fingers are slightly soft and bunched in a posed gesture; the count and joints look plausible"
+     },
+     {
+      "where": "main man, hand on the cup",
+      "tell": "the grip is a little loose and the finger edges are soft; no extra or fused finger is clear"
+     },
+     {
+      "where": "main man, eyes",
+      "tell": "the gaze is lowered and falls between the two seated colleagues, not clearly on either; no clear catchlight at this size"
+     },
+     {
+      "where": "main man, hair edge and ear",
+      "tell": "the hair edge is slightly crisp against the dark wall; the greying is natural and the visible ear is well formed"
+     },
+     {
+      "where": "main man, mouth",
+      "tell": "the lips are slightly parted and no teeth are clearly visible, so teeth cannot be judged"
+     },
+     {
+      "where": "back rows",
+      "tell": "small faces are soft, with similar dark-haired looks and matching pale shirts and beige blouses"
+     },
+     {
+      "where": "folder on the front right desk",
+      "tell": "odd dark marks on the cover and an unclear ring mechanism"
+     },
+     {
+      "where": "whole room",
+      "tell": "near-symmetrical desks with the subject centred in the aisle, which reads as staged"
+     }
+    ],
+    "crops": 8,
+    "change": "No change needed for belief or age: he reads as about 48 to 53, and nobody reads as under 18. For use as a one-person reference, crop to him alone or remake him alone on a plain ground, because the frame holds about a dozen other people."
+   }
+  },
+  {
+   "id": "full",
+   "prompt": "cropped from the chosen take",
+   "verdict": {
+    "believed": true,
+    "tells": [
+     {
+      "where": "four lit monitors, front left, front right and second row",
+      "tell": "identical blank white screens with no interface, glare or reflection; the most visible staged sign, but it is in the set, not on the person"
+     },
+     {
+      "where": "main man, cheek and forehead",
+      "tell": "pores, lines and moles are present, but the skin is slightly smoothed and evenly lit for a room with strong window light from the left"
+     },
+     {
+      "where": "main man, open hand on the left",
+      "tell": "the fingers are slightly soft and bunched in a posed gesture; the count and joints look plausible"
+     },
+     {
+      "where": "main man, hand on the cup",
+      "tell": "the grip is a little loose and the finger edges are soft; no extra or fused finger is clear"
+     },
+     {
+      "where": "main man, eyes",
+      "tell": "the gaze is lowered and falls between the two seated colleagues, not clearly on either; no clear catchlight at this size"
+     },
+     {
+      "where": "main man, hair edge and ear",
+      "tell": "the hair edge is slightly crisp against the dark wall; the greying is natural and the visible ear is well formed"
+     },
+     {
+      "where": "main man, mouth",
+      "tell": "the lips are slightly parted and no teeth are clearly visible, so teeth cannot be judged"
+     },
+     {
+      "where": "back rows",
+      "tell": "small faces are soft, with similar dark-haired looks and matching pale shirts and beige blouses"
+     },
+     {
+      "where": "folder on the front right desk",
+      "tell": "odd dark marks on the cover and an unclear ring mechanism"
+     },
+     {
+      "where": "whole room",
+      "tell": "near-symmetrical desks with the subject centred in the aisle, which reads as staged"
+     }
+    ],
+    "crops": 8,
+    "change": "No change needed for belief or age: he reads as about 48 to 53, and nobody reads as under 18. For use as a one-person reference, crop to him alone or remake him alone on a plain ground, because the frame holds about a dozen other people."
+   }
+  }
+ ]
+}

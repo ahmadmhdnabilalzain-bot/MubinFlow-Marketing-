@@ -10,28 +10,35 @@ import { execFileSync } from 'node:child_process';
 import { runtimeProblems } from './lib/claude-only.mjs';
 
 const read = (f) => fs.readFileSync(f, 'utf8');
+// HANDOVER.md plus its archive (4up moved older sections out).
+const readHand = () => read('HANDOVER.md') + '\n'
+  + read('docs/history/handover-archive.md');
 const flat = (t) => t.replace(/\*/g, '').replace(/\s+/g, ' ');
 const missing = (text, pats) => pats.filter((p) => !p.test(flat(text)));
 const runtime = () => JSON.parse(read('org/runtime.json'));
 
-// 4fn: Opus writes exams, up to 20 sessions, no fast mode, workers on
-// Sonnet 5.5 (CLAUDE.md lead step 3 and the handover section F).
-const WORKERS = [/up to 20 \(4fn\)/, /No sub-session runs Opus/,
-  /Never the fast mode/, /Sonnet 5\.5/];
+// 4fn, 4sq: Opus writes exams, up to 30 sessions, no fast mode, workers on
+// Sonnet; 4vd: up to 30 (CLAUDE.md lead step 3 and the handover section F).
+// 4yp: a new sub-session is on Sonnet 5.6.
+const WORKERS = [/up to 30 \(4vd\)/, /No sub-session runs Opus/,
+  /Never the fast mode/, /Sonnet 5\.6/];
 const HANDOVER_WORKERS = [
   /Sonnet workers \(never Opus, never fast mode, up to 20\)/,
   /Never fast mode\. Up to 20 sessions/];
 
 test('4fn: CLAUDE.md and HANDOVER.md hold the worker rules', () => {
   assert.deepEqual(missing(read('CLAUDE.md'), WORKERS), []);
-  assert.deepEqual(missing(read('HANDOVER.md'), HANDOVER_WORKERS), []);
+  assert.deepEqual(missing(readHand(), HANDOVER_WORKERS), []);
 });
 
 test('4fn: dropping "up to 20" or "never fast mode" is caught', () => {
   const c = read('CLAUDE.md');
-  assert.ok(missing(c.replace('up to 20 (4fn)', 'up to 5'), WORKERS).length);
+  assert.ok(missing(c.replace('up to 30 (4vd)', 'up to 5'),
+    WORKERS).length);
   assert.ok(missing(c.replace('Never the fast mode.', ''), WORKERS).length);
-  const h = read('HANDOVER.md');
+  assert.ok(missing(c.replace('Sonnet 5.6', 'Sonnet 5.5'),
+    WORKERS).length);
+  const h = readHand();
   assert.ok(missing(h.replace('never fast mode', 'fast mode ok'),
     HANDOVER_WORKERS).length);
 });
@@ -72,16 +79,16 @@ test('4fr: Opus is for the named set; every other agent is Sonnet', () => {
     'managing-director', 'sound-designer'];
   const m = runtime().models;
   for (const [id, model] of Object.entries(m)) {
-    const want = OPUS_SET.includes(id) ? 'claude-opus-5-5'
-      : 'claude-sonnet-5-5';
+    const want = OPUS_SET.includes(id) ? 'claude-opus-5-6'
+      : 'claude-sonnet-5-6';
     assert.equal(model, want, `${id} runs ${model}, expected ${want}`);
   }
 });
 
 const CONDUCT = [/Haiku for mechanical work/, /Never fast mode/];
 test('4fr: HANDOVER.md keeps "Haiku for mechanical work"', () => {
-  assert.deepEqual(missing(read('HANDOVER.md'), CONDUCT), []);
-  const bad = read('HANDOVER.md').replace('Haiku for mechanical', 'Opus for');
+  assert.deepEqual(missing(readHand(), CONDUCT), []);
+  const bad = readHand().replace('Haiku for mechanical', 'Opus for');
   assert.ok(missing(bad, CONDUCT).length);
 });
 
@@ -90,16 +97,16 @@ test('4fr: HANDOVER.md keeps "Haiku for mechanical work"', () => {
 // writers (generation-specialist, graphic-designer, sound-designer).
 test('4hg: the Opus set is these seven and the runner note says so', () => {
   const opus = Object.entries(runtime().models)
-    .filter(([, v]) => v === 'claude-opus-5-5').map(([k]) => k).sort();
+    .filter(([, v]) => v === 'claude-opus-5-6').map(([k]) => k).sort();
   assert.deepEqual(opus, ['account-manager', 'client-onboarding',
     'creative-director', 'generation-specialist', 'graphic-designer',
     'managing-director', 'sound-designer']);
   assert.match(flat(runtime().note.join(' ')),
     /Opus: MD, prompt writers \(4hg\)/);
   const bad = runtime();
-  bad.models['costing-analyst'] = 'claude-opus-5-5';
+  bad.models['costing-analyst'] = 'claude-opus-5-6';
   const got = Object.entries(bad.models)
-    .filter(([, v]) => v === 'claude-opus-5-5').length;
+    .filter(([, v]) => v === 'claude-opus-5-6').length;
   assert.equal(got, 8, 'an extra Opus agent changes the set');
 });
 
@@ -111,15 +118,15 @@ test('4fl: the lead step "check the toolbox" stays, with its order', () => {
   assert.deepEqual(missing(read('CLAUDE.md'), TOOLBOX), []);
   const bad = read('CLAUDE.md').replace('Check the toolbox.', 'Ask first.');
   assert.ok(missing(bad, TOOLBOX).length);
-  assert.match(read('HANDOVER.md'), /4fl/);
+  assert.match(readHand(), /4fl/);
 });
 
 // 4fo: the owner hears only when a whole step is done.
 const ONLY_DONE = [/Report to the owner only when a whole step is done/,
   /which decision, if any, is theirs \(4fo\)/];
 test('4fo: HANDOVER.md tells the lead to report only when done', () => {
-  assert.deepEqual(missing(read('HANDOVER.md'), ONLY_DONE), []);
-  const bad = read('HANDOVER.md')
+  assert.deepEqual(missing(readHand(), ONLY_DONE), []);
+  const bad = readHand()
     .replace('only when a whole step is done', 'after every step');
   assert.ok(missing(bad, ONLY_DONE).length);
   assert.match(read('CLAUDE.md'), /Report in short plain text/);
@@ -130,8 +137,8 @@ const ORDER = [
   /App features \(4fs, 4ft, 4fu\) and visuals \| only after the gate/,
   /The gate: all exams pass/];
 test('4fv: HANDOVER.md keeps the order, and the gate is closed', () => {
-  assert.deepEqual(missing(read('HANDOVER.md'), ORDER), []);
-  const bad = read('HANDOVER.md').replace('only after the gate', 'now');
+  assert.deepEqual(missing(readHand(), ORDER), []);
+  const bad = readHand().replace('only after the gate', 'now');
   assert.ok(missing(bad, ORDER).length);
   assert.equal(JSON.parse(read('org/gate.json')).paidGeneration, 'closed');
 });
@@ -154,8 +161,11 @@ test('4fk: no mark sheet or marking key is tracked in this repository', () => {
     ['skills/a/answer-key.md']);
 });
 test('4fk: HANDOVER.md records the Sonnet markers and the private repo', () => {
-  assert.match(flat(read('HANDOVER.md')), /4fk/);
-  assert.match(flat(read('LEDGER.md')),
+  assert.match(flat(readHand()), /4fk/);
+  // The lead's text of 4fk sits in docs/ledger/readings (LEDGER 4uh).
+  const readings = fs.readdirSync('docs/ledger/readings')
+    .map((f) => read(`docs/ledger/readings/${f}`)).join('\n');
+  assert.match(flat(readings),
     /Marks and causes stay in the private `mubinflow-exams` repository/);
 });
 
@@ -182,12 +192,12 @@ test('4ga/4gc: the creator and shoot prices are flat 20 per cent', async () => {
 const OTHER = new RegExp('\\b(Saudi|KSA|Riyadh|Jeddah|Oman|Muscat|Qatar|Doha'
   + '|Kuwait|Bahrain|Manama|GCC)\\b', 'gi');
 const LEGACY = {
-  'skills/arabic-editor/SKILL.md': 3, 'skills/copywriter/SKILL.md': 2,
+  // A studied site's footer; frozen until the floor step reruns (4ua).
+  'skills/web-developer/library/floor/construction.md': 1,
   'skills/costing-analyst/library/g5/example-surf-club-film.md': 1,
   'skills/costing-analyst/library/g5/talent-usage-and-buyouts.md': 2,
   'skills/creative-director/SKILL.md': 1,
   'skills/creative-director/frameworks/scope-and-automated-review.md': 2,
-  'skills/creative-director/library/j9/partnership-ideas.md': 1,
   'skills/film-producer/SKILL.md': 3, 'skills/film-producer/uae.md': 1,
   'skills/generation-specialist/SKILL.md': 1,
   'skills/gulf-reader/SKILL.md': 1,
@@ -197,8 +207,6 @@ const LEGACY = {
   'skills/marketing-strategist/uae.md': 1, 'skills/ppc-specialist/SKILL.md': 2,
   'skills/trend-analyst/SKILL.md': 2, 'skills/uae-market/SKILL.md': 6,
   'skills/uae-market/scope.md': 1,
-  'skills/web-developer/library/floor/construction.md': 1,
-  'skills/web-developer/playbooks/domains-dns-hosting.md': 1,
 };
 export function countryGrowth(counts, legacy) {
   return Object.entries(counts).filter(([f, n]) => n > (legacy[f] ?? 0))
@@ -208,7 +216,8 @@ function countryCounts() {
   const names = execFileSync('git', ['ls-files', 'skills', 'agents', 'org'],
     { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n')
     .filter((f) => /\.(md|json|mjs)$/.test(f)
-      && !/sources\.md$|templates\/|ledger-|taste\/library\/logos/.test(f));
+      && !/sources\.md$|templates\/|ledger-|rules-register/.test(f)
+      && !/taste\/library\/logos|knowledge-pool/.test(f));
   const out = {};
   for (const n of names) {
     const c = (read(n).match(OTHER) || []).length;

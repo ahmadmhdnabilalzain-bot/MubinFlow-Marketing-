@@ -42,7 +42,7 @@ export const PINTEREST: DeliveryProfile[] = [
       "ratio"), "pixels.deliver": own("1080 x 1920, the page's 9:16 "
       + "full-bleed advice"), safeZone: ZONE_FACT,
     loudness: LOUD_FACT } }),
-  paid({ id: "pinterest.ad-image", platform: "pinterest",
+  paid({ id: "pinterest.ad-image", platform: "pinterest-ads",
     placement: "standard-image-ad", use: "ad", kind: "image",
     formats: ["png", "jpg"], pixels: { deliver: { w: 1000, h: 1500 } },
     fileBytes: { max: 32 * MB },
@@ -52,7 +52,7 @@ export const PINTEREST: DeliveryProfile[] = [
       + "description 800."],
     facts: { ...F("pin-ad-specs", "formats", "fileBytes"),
       "pixels.deliver": own("1000 x 1500 (2:3) as the page advises") } }),
-  paid({ id: "pinterest.ad-video", platform: "pinterest",
+  paid({ id: "pinterest.ad-video", platform: "pinterest-ads",
     placement: "standard-video-ad", use: "ad", kind: "video",
     formats: ["mp4", "mov", "m4v"], videoCodec: ["h264", "hevc"],
     lengthSeconds: { min: 4, max: 900 }, fileBytes: { max: 2 * 1024 * MB },

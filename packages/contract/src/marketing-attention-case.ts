@@ -13,6 +13,7 @@ import {
   checkReach,
   checkReasons,
 } from "./marketing-attention-rules";
+import { boundedText } from "./marketing-bounds";
 
 /**
  * The case for attention: why anyone would stop, stay, and pass a
@@ -112,7 +113,7 @@ export const MarketingAttentionRoute = z.strictObject({
 
 /** The brief's section: three routes, the choice, the full case. */
 export const MarketingAttentionRoutes = marketingSection({
-  routes: marketingTable(MarketingAttentionRoute, { min: 3 }),
+  routes: marketingTable(MarketingAttentionRoute, { min: 2 }),
   chosen: text(1, 80),
   whyChosen: marketingProse(600),
   case: MarketingAttentionCase,
@@ -155,7 +156,7 @@ export type MarketingShortCase = z.infer<typeof MarketingShortCase>;
 
 /** One short case for the post it names. */
 export const MarketingAttentionRow = z.strictObject({
-  id: text(1, 80),
+  id: boundedText(1, 80, "id"),
   case: MarketingShortCase,
 });
 
@@ -180,7 +181,7 @@ export const MarketingCopyCaseRow = z.strictObject({
   caseOf: MarketingCaseOf,
   hookAsWritten: MarketingHooks,
   changed: text(1, 300).describe("what changed and why, or \"nothing\""),
-  claimIds: z.array(text(1, 40)).optional()
+  claimIds: z.array(boundedText(1, 40, "id")).optional()
     .describe("claims-log rows that prove the claim"),
 }).superRefine((r, ctx) => checkReach(r, ctx, []));
 

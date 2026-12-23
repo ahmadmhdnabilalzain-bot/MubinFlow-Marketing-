@@ -64,7 +64,7 @@ from "Contrast"; the choice from "Choosing".
   difference (Lc); its notes suggest Lc 75 as the floor for body text
   columns and Lc 90 as a ceiling for very large bold text. It is a
   candidate for a future standard, not the required test today. [S8635]
-- Rule: pass WCAG 2.2 for the claim, and use APCA as a second opinion
+- Rule: test against the WCAG 2.2 ratio, and use APCA as a second opinion
   on thin type, light text on colour and dark mode. [judgment]
 - Never claim compliance from a ratio alone; say what was measured.
 

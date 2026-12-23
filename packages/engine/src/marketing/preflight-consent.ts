@@ -4,6 +4,7 @@
 // log fields; S35 TDRA FAQs: SMS window 07:00 to 21:00 Gulf time,
 // unsubscribe), skills/compliance/data-protection.md (PDPL), retrieved
 // 6 Dec 2026.
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import { z } from "zod";
 import {
   marketingPreflightBad, marketingPreflightDate,
@@ -16,17 +17,21 @@ import type {
 
 const EM = "skills/compliance/electronic-marketing.md";
 const TDRA = "S35 TDRA FAQs (SMS window)";
+const Channel = z.enum(["email", "sms", "whatsapp", "push", "call",
+  "other"]);
 const Input = z.strictObject({
   today: marketingPreflightDate,
-  channel: z.enum(["email", "sms", "whatsapp", "push", "call", "other"]),
+  channel: Channel,
   basis: z.enum(["opt-in", "existing-customer", "purchased", "scraped",
     "event-scan", "unknown"]),
-  /** Who, when, the wording shown, and where it was given. */
+  /** Who, when, the wording shown, how (where it was given) and
+   * for which channel. */
   record: z.strictObject({
-    identity: z.string().min(1).max(200).optional(),
+    identity: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
     capturedOn: marketingPreflightDate.optional(),
-    wording: z.string().min(1).max(1000).optional(),
-    source: z.string().min(1).max(200).optional(),
+    wording: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
+    source: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
+    channel: Channel.optional(),
   }).optional(),
   withdrawnRemoved: z.boolean().optional(),
   unsubscribeInPiece: z.boolean().optional(),
@@ -34,9 +39,42 @@ const Input = z.strictObject({
   sendTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
 });
 
-function recordGaps(r: NonNullable<z.infer<typeof Input>["record"]>) {
+type Kept = NonNullable<z.infer<typeof Input>["record"]>;
+
+function recordGaps(r: Kept) {
   const need = ["identity", "capturedOn", "wording", "source"] as const;
   return need.filter((k) => r[k] === undefined);
+}
+
+/** What a customer's or an event contact's record still lacks. */
+function contactGaps(r: Kept | undefined): string[] {
+  const need = [["identity", "who"], ["capturedOn", "when"],
+    ["source", "how"], ["channel", "which channel"]] as const;
+  return need.filter(([k]) => r?.[k] === undefined)
+    .map(([k, word]) => `${word} (${k})`);
+}
+
+type Hold = (rule: string, reason: string, source?: string) => void;
+
+function basisHolds(f: z.infer<typeof Input>, hold: Hold): void {
+  if (["purchased", "scraped", "unknown"].includes(f.basis)) hold(
+    "no-usable-basis", `A list with the basis "${f.basis}" cannot be `
+    + "used for marketing.");
+  if (f.basis === "existing-customer" || f.basis === "event-scan") {
+    const gaps = contactGaps(f.record);
+    if (gaps.length) hold("basis-needs-record", `${f.basis} contacts need `
+      + `a consent record; it lacks: ${gaps.join(", ")}.`);
+  }
+  if (f.basis === "opt-in") {
+    const gaps = f.record === undefined ? ["the whole record"]
+      : recordGaps(f.record);
+    if (gaps.length) hold("consent-record-incomplete",
+      `The consent record lacks: ${gaps.join(", ")}.`);
+  }
+  const given = f.record?.channel;
+  if (given !== undefined && given !== f.channel) hold(
+    "consent-other-channel",
+    `The consent was given for ${given}, not for ${f.channel}.`);
 }
 
 /** Checks a send against the list's basis and the channel's rules. */
@@ -48,20 +86,7 @@ export function marketingPreflightConsent(input: unknown):
   const holds: MarketingPreflightFinding[] = [];
   const hold = (rule: string, reason: string, source = EM) =>
     holds.push({ rule, reason, source });
-  if (["purchased", "scraped", "unknown"].includes(f.basis)) hold(
-    "no-usable-basis", `A list with the basis "${f.basis}" cannot be `
-    + "used for marketing.");
-  if (f.basis === "event-scan") hold("basis-needs-record",
-    "Contacts taken at an event need a record of what they agreed to.");
-  if (f.basis === "existing-customer") hold("basis-needs-record",
-    "Existing customers need a record that the message is within what "
-    + "they bought.");
-  if (f.basis === "opt-in") {
-    const gaps = f.record === undefined ? ["the whole record"]
-      : recordGaps(f.record);
-    if (gaps.length) hold("consent-record-incomplete",
-      `The consent record lacks: ${gaps.join(", ")}.`);
-  }
+  basisHolds(f, hold);
   if (f.withdrawnRemoved !== true) hold("withdrawn-not-removed",
     "People who withdrew are not shown to be removed from the list.");
   if (["email", "sms", "whatsapp"].includes(f.channel)

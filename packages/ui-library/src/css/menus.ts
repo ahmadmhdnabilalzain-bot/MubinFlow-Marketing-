@@ -3,7 +3,9 @@ export const CSS_MENUS = `
 .mf-dd-btn .mf-icon{transition:transform var(--mf-fast) var(--mf-ease);}
 .mf-dd-btn[aria-expanded="true"] .mf-icon{transform:rotate(180deg);}
 .mf-dd-panel{position:absolute;inset-block-start:calc(100% + 8px);
-inset-inline-start:0;z-index:10;min-inline-size:19rem;padding:8px;
+inset-inline-start:0;z-index:10;padding:8px;
+min-inline-size:min(19rem,calc(100vw - 32px));
+max-inline-size:calc(100vw - 32px);
 background:var(--mf-card-bg);border:1px solid var(--mf-hair);
 border-radius:var(--mf-r3);box-shadow:var(--mf-shadow-3),var(--mf-hl);}
 .mf-dd-panel[hidden]{display:none;}
@@ -35,7 +37,7 @@ var(--mf-hl);}
 .mf-cmd-h{font-size:.75rem;font-weight:700;letter-spacing:.04em;
 text-transform:uppercase;color:var(--mf-fg-2);padding:6px 12px;}
 .mf-root[lang="ar"] .mf-cmd-h{letter-spacing:0;text-transform:none;
-font-size:.875rem;}
+font-size:1rem;}
 .mf-command ul{display:grid;gap:2px;}
 .mf-command li a{display:flex;align-items:center;gap:12px;
 min-block-size:var(--mf-target);padding:8px 12px;text-decoration:none;

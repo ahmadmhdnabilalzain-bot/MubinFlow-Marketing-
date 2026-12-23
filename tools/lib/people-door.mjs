@@ -1,0 +1,154 @@
+// The real door of a people picture: every take through the five-step
+// loop (LEDGER 4ty) with the craft pages of the work, rendered by the
+// typed fal path, judged by crops (4zi) and kept with its prompt. A
+// scene with nobody in it goes the place way. Finals are 2K.
+import { changeTask, FACELESS, momentTask, writeTask } from
+  './people-brief.mjs';
+import { bibleText, requirePerson } from './people-cast.mjs';
+import { adultsOnly, AgeRefused } from './people-age.mjs';
+import { castFor } from './cast-of.mjs';
+import { DRESS } from './social-people.mjs';
+import { personOf } from './people-casting.mjs';
+import { QUESTION } from './people-judge.mjs';
+import { ageOf, judgeOf } from './people-verdict.mjs';
+import { needOf } from './people-render.mjs';
+import { pictureFor } from './people-size.mjs';
+import { makeReader, makeRewriter } from './people-read.mjs';
+import { keepTake, shootJudged, takeFiles, turnTake } from
+  './people-shoot.mjs';
+import { takeOf } from './people-take.mjs';
+
+export { MODELS, pictureModel, renderPeople, SIZES, VIEW_SIZES, needOf }
+  from './people-render.mjs';
+export { seatOf } from './people-take.mjs';
+export { personOf } from './people-casting.mjs';
+
+const mainTask = (prompt, scene, model, bible) => writeTask(`${prompt}\n\n`
+  + `The main person, unchanged: ${bibleText(bible)} Anyone else is a `
+  + 'different person, as the picture describes them, never with the main '
+  + 'person\'s face.', scene, model);
+
+const FACELESS_QUESTION = 'No face was to be shown. Answer no when any face '
+  + 'can be seen, when the place or the trade is not the one asked for, when '
+  + 'the dress on any arm, hand or back is not as asked, or when any hand or '
+  + 'body could be a child\'s. ';
+
+/** The words of the picture left without faces: no sheet, no bible. */
+export function facelessTask(prompt, person, model) {
+  const wears = DRESS[person.bible.dress];
+  const place = prompt
+    .replace(/The main person is one adult [^.]*?wearing [^.]*\./, '')
+    .replace(/Keep the same person[^:]*: /, '').trim();
+  return `${writeTask(place, place, model)}\n\n${FACELESS}${wears
+    ? ` Any hands, sleeves or back are an adult's, dressed in ${wears}.`
+    : ' Any hands, sleeves or back are an adult\'s, modestly dressed.'}`;
+}
+
+const keyOf = (o, words, uploads) => `${o.model} ${o.ratio} ${words} ${
+  uploads.map((u) => u.bytes?.length).join()}`;
+
+/** One believed scene with the accepted person, or an error: never
+ * one that looks made, never a person who is not on file. */
+export function peopleShot(o, { prompt, uploads = [], character, scene }) {
+  adultsOnly(prompt);
+  const person = requirePerson(o.dir, character ?? o.character);
+  const refs = [...person.refs, ...uploads.filter((u) =>
+    u.label !== 'character-sheet')];
+  const task = mainTask(prompt, prompt, o.model, person.bible);
+  const take = (more) => takeOf(o, { task, uploads: refs, ...more });
+  return shootJudged({
+    first: () => take({}),
+    change: (t, words) => take({ task: changeTask(task, t.prompt, words) }),
+    fresh: (t) => take({ task: momentTask(task, t.prompt) }),
+    faceless: () => take({ task: facelessTask(prompt, person, o.model),
+      uploads: [], people: false }),
+    judge: (bytes) => judgeOf(o, bytes, { reference: person.refs[0],
+      age: person.bible.age, scene: scene ?? prompt }),
+    judgeFaceless: (bytes) => judgeOf(o, bytes, { scene: scene ?? prompt,
+      question: `${FACELESS_QUESTION}${QUESTION}` }),
+    files: takeFiles(o.dir, keyOf(o, `${person.id} ${task}`, refs)),
+    keep: (t, verdict, turn) => o.dir
+      && keepTake(o.dir, t, verdict, turn) });
+}
+
+const EMPTY_WORDS = ' No person and no part of a person is in the picture.';
+
+/** A scene with nobody: the place or product way, looked at for age. */
+export async function placeShot(o, { prompt, uploads = [] }) {
+  adultsOnly(prompt);
+  const at = pictureFor('place', o.need);
+  const own = { ...o, model: at.model, finalSize: at.size,
+    enlarge: at.enlarge };
+  const task = 'Write the full prompt of one picture for this art '
+    + `direction. Answer with the prompt only.\n\n${prompt}`;
+  const files = takeFiles(o.dir, keyOf(own, task, uploads));
+  let cost = 0;
+  let t;
+  for (const [turn, more] of [['place', ''], ['place-again', EMPTY_WORDS]]) {
+    t = await turnTake({ turn, files, judge: async (bytes) => {
+      const seen = await ageOf(o, bytes);
+      return { believed: seen.ok && seen.youngest === 'nobody',
+        underage: !seen.ok, ...seen };
+    }, make: () => takeOf(own, { task: `${task}${more}`, uploads,
+      people: false, role: '' }) });
+    cost += t.paid;
+    if (t.verdict.believed) break;
+  }
+  if (t.verdict.underage) {
+    files.drop?.();
+    throw new AgeRefused('the picture may show someone under age');
+  }
+  // people in it were judged for age only, never for looking made
+  if (!t.verdict.believed) {
+    files.drop?.();
+    throw new Error('the scene asked with nobody in it still shows people');
+  }
+  return { ...t, costUsd: cost };
+}
+
+/** One take of a scene with the accepted person, judged and kept: the
+ * blind side-by-side of the models uses it. */
+export async function oneTake(o, { prompt, character, label = 'one' }) {
+  adultsOnly(prompt);
+  const person = requirePerson(o.dir, character);
+  const t = await takeOf(o, { task: mainTask(prompt, prompt, o.model,
+    person.bible), uploads: person.refs });
+  const verdict = await judgeOf(o, t.bytes, { reference: person.refs[0],
+    age: person.bible.age, scene: prompt });
+  return { ...t, verdict, record: o.dir
+    && keepTake(o.dir, t, verdict, label) };
+}
+
+/** The scene's own person, cast when not on file, or the door's id. */
+async function idFor(o, cast, { character, scene, prompt }) {
+  if (!character || typeof character === 'string') {
+    return character ?? o.character;
+  }
+  const words = scene ?? prompt;
+  return (await personOf(o, await cast(character, { scene: words }), words))
+    .id;
+}
+
+/** `{ make, edit, person, cast, read, rewrite }`. `d` replaces the
+ * network (`media`, `run`, `http`), the seats (`ask`, `small` for the
+ * age, cast and rewrite seat) and the judge. */
+export function falDoor({ job, dir, planId, need = needOf('4:5'), model,
+  character, ...d }) {
+  const read = d.read ?? makeReader({ job, dir, ask: d.small });
+  const p = pictureFor('people', need);
+  const o = { job, dir, planId, character, need, model: model ?? p.model,
+    finalSize: p.size, enlarge: p.enlarge, d: { ...d, read } };
+  const cast = (who, more) => castFor({ character: who, job, dir,
+    ask: d.small, ...more });
+  const shot = async (a) => {
+    const own = { ...o, ratio: a.ratio };
+    const uploads = a.refs ?? [];
+    if (a.people === false) return placeShot(own, { ...a, uploads });
+    return peopleShot(own, { prompt: a.prompt, scene: a.scene, uploads,
+      character: await idFor(own, cast, a) });
+  };
+  return { make: shot, edit: shot, cast, read,
+    person: async (who, scene = '', fields) => personOf(o,
+      await cast(who, { scene, fields }), scene),
+    rewrite: d.rewrite ?? makeRewriter({ job, ask: d.small }) };
+}

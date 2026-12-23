@@ -1,0 +1,43 @@
+HOST SMOKE, 2026-12-22: the host as start.sh starts it, no key, no paid call.
+Stand-ins: the model command (recorded replies) and the orders (made up). Real: PostgreSQL, LanguageTool, CAMeL, hunspell.
+
+1. Start, health, a first order
+PASS host-a: health answers ok
+  35 parts, 25 off or not connected: connector:meta, connector:tiktok, connector:youtube, connector:gbp, connector:linkedin, connector:snapchat, connector:x, vendor:public-provider, vendor:google, vendor:media:google, vendor:media:fal, vendor:media:elevenlabs, vendor:media:runpod, payments, email, whatsapp, vendor:model, finishing:blender, finishing:resolve, notifier, service-terms, site-host, site-integration, film, mail
+PASS order smoke-a took its first step (concept cards filed)
+PASS its model calls went to the stand-in: 5 metered
+PASS its record (concept cards) reached the client's store
+
+2. LanguageTool killed
+PASS the host runs one LanguageTool of its own
+PASS the payment of order smoke-b was taken while LanguageTool was down
+PASS order smoke-b waits: no step made
+PASS the team has an alert naming languagetool
+PASS its client is told it waits, never that work has started
+PASS the host started LanguageTool again
+PASS order smoke-b was taken up 50 s after LanguageTool answered again
+PASS order smoke-b took its step 51 s after LanguageTool answered again
+
+3. A second host over the same database and orders
+PASS host-b: health answers ok
+  35 parts, 25 off or not connected: connector:meta, connector:tiktok, connector:youtube, connector:gbp, connector:linkedin, connector:snapchat, connector:x, vendor:public-provider, vendor:google, vendor:media:google, vendor:media:fal, vendor:media:elevenlabs, vendor:media:runpod, payments, email, whatsapp, vendor:model, finishing:blender, finishing:resolve, notifier, service-terms, site-host, site-integration, film, mail
+PASS the second host uses the LanguageTool already running
+PASS order smoke-c took its step
+PASS its records are filed once each
+PASS smoke-c made 5 model calls, as one order on one host did (5): no step ran twice
+PASS each clock slot has one owner; 2 runner(s) took slots
+  host-b stopped: {"code":0,"signal":null}
+
+4. SIGTERM during a running step, then a restart
+PASS a step of order smoke-d is running (model call in flight)
+PASS the host ended 48 s after SIGTERM: {"code":0,"signal":null}
+PASS the running step was finished and filed before the end
+PASS no process left behind (0)
+PASS host-a-again: health answers ok
+  35 parts, 25 off or not connected: connector:meta, connector:tiktok, connector:youtube, connector:gbp, connector:linkedin, connector:snapchat, connector:x, vendor:public-provider, vendor:google, vendor:media:google, vendor:media:fal, vendor:media:elevenlabs, vendor:media:runpod, payments, email, whatsapp, vendor:model, finishing:blender, finishing:resolve, notifier, service-terms, site-host, site-integration, film, mail
+PASS work that came while the host was down (smoke-e) is taken up
+PASS the finished step of smoke-d was not made again
+PASS an idle host ends on SIGTERM
+PASS no step of any host failed (0 error lines)
+kept: /tmp/host-smoke-YIBwsy
+RESULT: all checks passed

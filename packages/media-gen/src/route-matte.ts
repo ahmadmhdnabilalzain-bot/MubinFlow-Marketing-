@@ -1,8 +1,8 @@
 // The cut-out through the router's own checks. A still, and a film the
 // CPU does inside its budget, cost nothing and need no key. A film for
 // RunPod is estimated first from the host's measured seconds per frame
-// (`runpodMatteSecondsPerFrame`), held to the caller's cap, and only
-// sent if the RunPod price table is in date, the client's setting lets
+// (`runpodMatteSecondsPerFrame`), and only sent
+// if the RunPod price table is in date, the client's setting lets
 // the film leave and the RunPod key opens through Secrets. Without the
 // measured rate no RunPod film is estimated or started.
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
@@ -13,7 +13,7 @@ import { RUNPOD_PRICES } from "./matte-prices";
 import { estimateRunpod, type Transfer } from "./matte-runpod";
 import type { MatteJob } from "./matte-types";
 import { callContext } from "./route-context";
-import { routeGuard, withinCap } from "./route-guard";
+import { routeGuard } from "./route-guard";
 import type { GeneratingMediaOptions } from "./types";
 
 export type MatteRoute = { endpointId?: string; transfer?: Transfer;
@@ -38,13 +38,11 @@ export function matteTools(o: GeneratingMediaOptions, m: MatteRoute = {}) {
   };
   return {
     plan,
-    async cut(client: string, job: MatteJob, maxCost?: number) {
+    async cut(client: string, job: MatteJob) {
       const p = plan(job);
       if (!p.ok) return p;
       let key = "";
       if (p.where === "runpod") {
-        const over = withinCap(p.estimate, maxCost);
-        if (over) return over;
         const g = await routeGuard(o, client, "runpod", RUNPOD_PRICES);
         if (!g.ok) return g;
         key = g.key;

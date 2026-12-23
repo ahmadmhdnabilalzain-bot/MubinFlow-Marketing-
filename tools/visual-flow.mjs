@@ -2,131 +2,58 @@
 // no set before a chosen concept picture, no motion before an approved
 // set, no approval by anyone but the creative director, five distinct
 // concepts. It records each step and refuses one out of sequence.
-//   node tools/visual-flow.mjs init <order.json> [--client n]
-//     [--signed a,b] [--job agency-only|client] [--order-version n]
-//     [--scenario new|upgrade] [--order-id id]
-//     [--stand-in file --stand-in-by role]
-//     [--read file --read-by role --read-signed-by role]
-//     (the business read of the order, LEDGER 4jz; without it no step)
-//     --intake <signed-intake.json> (a client job: the intake chat's
-//     output, LEDGER 4lm) or, for our own site (--job agency-only)
-//     only, --stand-in-brief <file> (the recorded stand-in for the
-//     chat); neither: refused
-//     [--brand existing|none --brand-file source.json --guidelines yes
-//     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
-//     with none, a linked logo order is recorded and the job waits)
-//   node tools/visual-flow.mjs reintake <order.json> --intake <signed>
-//     (LEDGER 4pr: the client changed the list after confirming; only
-//     before any step is recorded; the old intake is kept superseded)
-//   node tools/visual-flow.mjs council <order.json> [--run-dir d]
-//     [--rehearse | --preflight]
-//     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
-//     [--screens file] [--old-copy file,...] [--out run.json]
-//     (--screens: ids, or {screens, screenOf: id -> product}; a family
-//     brief needs screens of every live product; --old-copy: the
-//     current site's copy files, on a rework, LEDGER 4ih)
-//     (LEDGER 4lm 3-4: runs the council; only an accepted run is
-//     recorded as the council-record, and no concept starts without it)
-//   node tools/visual-flow.mjs logo <order.json> <logo.json>
-//     (the logo job delivered and approved by the client)
-//   node tools/visual-flow.mjs make <order.json> <artifact>
-//     --job-number <n>  (the agents make business-read, client-brief or
-//     assessment-website; run under tsx, LEDGER 4lc) and
-//     signoff <order.json> <artifact> --typed <word> [--by name]
-//   node tools/visual-flow.mjs make <order.json> website-concept
-//     --job-number <n> [--council-run run.json] [--model m]  (the
-//     creative director's team writes the document around the council's
-//     five; blind bench and the director's review; filed awaiting the
-//     owner's go on our own site, LEDGER 4ld, 4lk)
-//   node tools/visual-flow.mjs show <order.json>   (the five, in plain
-//     text, filed as the sheet the owner is shown)
-//   node tools/visual-flow.mjs go <order.json> --by <owner's name>
-//     --said "<the owner's words>"  (the owner's go on the five shown)
-//   node tools/visual-flow.mjs next <order.json>
-//   node tools/visual-flow.mjs step <order.json> <record.json>
-//     [--doc <document.json>]
-//   node tools/visual-flow.mjs pick <order.json> <pick.json>
-//   node tools/visual-flow.mjs motion <order.json> <choice.json>
-//     (LEDGER 4lo: static, 3d or animated, after the pick)
-//   node tools/visual-flow.mjs build <order.json> <record.json>
-//     [--doc <website-build.json>]  (with --doc, run under `--import
-//     tsx`: the build is also filed on the job, so approval and the
-//     live check name its version)
-//     (refused unpaid unless our own site, stand-in recorded)
-//   node tools/visual-flow.mjs paid <order.json> [--order id]
-//     (LEDGER 4lt: payment is by order; only the job's own order pays
-//     its build)
-//   node --import tsx tools/visual-flow.mjs hosting <order.json> <h.json>
-//     [--ip a --cname c]   (with them, the provider is read and its
-//     route shown; without, the guide is said to be needed)
-//   node --import tsx tools/visual-flow.mjs adjust <order.json> <a.json>
-//     ({"request": "..."} asks a round; {"round": n, "change": "..."}
-//     records it done)
-//   node --import tsx tools/visual-flow.mjs approve <order.json>
-//     --version n   (the client's final approval, LEDGER 4lo)
-//   node --import tsx tools/visual-flow.mjs live-check <order.json>
-//     --domain d --points-at ip --pages-dir dir [--type A|CNAME]
-//     [--version n]   (the same functions as the web app's job page)
-//   node --import tsx tools/visual-flow.mjs launch <order.json>
-//     (what still stops the website launch closing)
-//   node --import tsx tools/visual-flow.mjs visual-floor <order.json>
-//     <v.json> (LEDGER 4nt: files a verdict beside the whole list)
-//   node --import tsx tools/visual-flow.mjs floor <order.json> <v.json>
-//     (LEDGER 4mg: files a verdict of the floor gate, from
-//     tools/floor-gate.mjs; a page's also goes on the job)
-//   node tools/visual-flow.mjs send <order.json> <picture> --job <id>
-//     --concept <id> [--to client] [--own-site yes]   (LEDGER 4kv: a
-//     client gets only the watermarked preview until the order is paid
-//     and approved; LEDGER 4mg: no picture is shown to the client or the
-//     owner before its concept passed the floor gate)
-import fs from 'node:fs';
+// Every command and its flags: tools/lib/visual-flow-args.mjs. The
+// commands themselves: tools/lib/visual-flow-commands.mjs.
+import { withUsage } from './lib/usage.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { trailProblems } from './lib/approval-gate.mjs';
+import { onCardPath } from './lib/card-path.mjs';
+import { standsOn } from './lib/site-approval.mjs';
+import { countsOf } from './lib/concept-expand.mjs';
+import {
+  benchOfFive, cardDesignFaults, conceptDocFaults, conceptSetFaults,
+  withCardPick,
+} from './lib/concept-set.mjs';
+import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
   pagePictureProblems,
   citeProblems, conceptLoopProblems, conceptProblems,
   conceptReviewProblems, doneProblems, openPoints, selfSignProblems,
-  sendProblems, startProblems,
+  startProblems,
 } from './lib/step-loop.mjs';
 import { gateProblems } from './lib/step-gates.mjs';
-import { init } from './lib/visual-flow-init.mjs';
-import { reintake } from './lib/visual-flow-reintake.mjs';
-import { amendCommand } from './lib/visual-flow-amend.mjs';
-import { spendCommand } from './lib/spend-rule.mjs';
-import {
-  logo, motion, pay, pick,
-} from './lib/visual-flow-moves.mjs';
-import {
-  councilCommand, floorReady, suiteRecordOf,
-} from './lib/visual-flow-council.mjs';
-import { makeDispatch } from './lib/visual-flow-make.mjs';
+import { intakeRivalStep } from './lib/rival-scan.mjs';
+import { payHolds } from './lib/pay-first.mjs';
 import { sectorReadyProblems } from './lib/reference-index.mjs';
-import { floorSendProblems, floorSignProblems } from './lib/floor-gate.mjs';
-import { floorCommand } from './lib/floor-cli.mjs';
-import { visualFloorCommand } from './lib/visual-floor-cli.mjs';
+import { floorSignProblems } from './lib/floor-gate.mjs';
 import {
-  NO_FILE, deliveryCommand, isDelivery,
+  deliveryCommand, isDelivery,
 } from './lib/delivery-dispatch.mjs';
+import { composedSign } from './lib/picture-composed.mjs';
 import { judgementProblems } from './media-review.mjs';
 import { readText } from './lib/read-text.mjs';
-import { goCommand, showCommand } from './lib/concept-show.mjs';
+import { signoffPreviewProblems } from './lib/preview-flow.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
-import { readMark } from './lib/watermark.mjs';
+import { arabicHeadlineProblems } from './lib/arabic-headlines.mjs';
+import { conceptOf } from './lib/concept-of.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { seoGeoRefusals, vitalsRefusals } from './lib/build-seo-gate.mjs';
 import {
-  brandKept, brandStartProblems, designBrandProblems, nextStep,
-  sourceShapeProblems,
+  brandKept, brandStartProblems, designBrandProblems,
 } from './lib/brand-source.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, onlyWhenProblems,
-  orderIsPaid, payProblems, shortlistOf,
+  payProblems, shortlistOf,
 } from './lib/order-wiring.mjs';
+import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
+import { NO_REFERENCES, optionsOf } from './lib/visual-flow-args.mjs';
+import { runCommand } from './lib/visual-flow-commands.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
+const read = readOrderFile, write = writeOrderFile; // stamped (4aj)
 
 const agents = read(path.join(root, 'org', 'org.json')).agents
   .map((a) => a.id);
@@ -137,7 +64,22 @@ const STEPS = ['council-record', 'website-concept', ...PICTURE_STEPS];
 // it needs the creative director's media-review file in the record.
 const approves = (rec, doc) => rec.artifact === 'website-concept'
   && (rec.kind === 'sign-off' || rec.verdict === 'approved'
-    || doc?.body?.conceptReview?.awaitingGo === true);
+    || doc?.body?.conceptReview?.job === 'agency-only');
+
+const readJsonOrNull = (f) => {
+  try { return JSON.parse(readText(f)); } catch { return null; }
+};
+
+/** Why a step could not be filed whatever is made for it: asked before
+ * anything is paid for, so no finished work is refused at the door. */
+export function earlyFaults(order, step) {
+  const { needs, row } = needsOf(step, order);
+  return [...startProblems(step, standsOn(order), needs),
+    ...chainProblems(step, order.signed ?? [], order.scenario,
+      onCardPath(order)),
+    ...onlyWhenProblems(step, row, order),
+    ...brandStartProblems(step, row, order)];
+}
 
 /** Every reason a record is refused for this order; [] when it stands. */
 export function refusals(order, rec, doc, needs, producer, row) {
@@ -145,36 +87,52 @@ export function refusals(order, rec, doc, needs, producer, row) {
     r.artifact !== rec.artifact);
   const out = [...gateProblems(rec, { orderVersion: order.orderVersion,
     businessRead: order.businessRead, agents,
-    businessVersion: order.businessRead?.version }),
-  ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
-    readText),
-  ...sectorReadyProblems(order),
-  ...startProblems(rec.artifact, order.signed, needs),
+    businessVersion: order.businessRead?.version,
+    cardPicked: Boolean(order.ownerPick?.card) }),
+  ...(composedSign(order, rec) ? [] : judgementProblems(
+    approves(rec, doc) ? { ...rec, judgement: true } : rec, readText)),
+  ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
+  ...startProblems(rec.artifact, standsOn(order), needs),
     ...(rec.artifact === 'council-record' ? []
-      : chainProblems(rec.artifact, order.signed, order.scenario)),
+      : chainProblems(rec.artifact, order.signed, order.scenario,
+        onCardPath(order))),
     ...onlyWhenProblems(rec.artifact, row, order),
     ...brandStartProblems(rec.artifact, row, order),
     ...(rec.artifact === 'council-record' && !doc?.preflight
       ? councilProblems(doc?.body) : []),
     ...designBuildProblems(rec.artifact, rec, order),
+    ...arabicHeadlineProblems(rec.artifact, order, conceptOf(order,
+      readJsonOrNull)),
     ...openPoints(other), ...approvalProblems(rec),
+    ...trailProblems(order, rec),
     ...selfSignProblems(rec, producer),
     ...(rec.artifact === 'website-concept-pictures'
       && rec.kind === 'sign-off' ? floorSignProblems(order, doc?.body) : []),
     ...(PICTURE_STEPS.includes(rec.artifact) && order.job === 'agency-only'
-      && !order.ownerGo ? ['no picture call before the owner\'s go on '
-      + 'the five concepts'] : [])];
-  const awaiting = doc?.body?.conceptReview?.awaitingGo === true;
-  if (rec.kind !== 'sign-off' && !(awaiting
-    && rec.artifact === 'website-concept')) return out;
+      && !order.signed.includes('website-concept') ? ['no picture call '
+      + 'before the creative director has signed off the concept'] : []),
+    ...(rec.artifact === 'website-concept' && rec.kind === 'sign-off'
+      && order.job === 'agency-only'
+      ? signoffPreviewProblems(order, doc?.body) : [])];
+  if (rec.artifact === 'website-concept-pictures' && doc) {
+    out.push(...conceptSetFaults(order, doc.body));
+  }
+  if (rec.artifact === 'website-concept' && rec.kind === 'sign-off'
+    && doc) {
+    out.push(...conceptDocFaults(order, doc.body));
+  }
+  out.push(...cardDesignFaults(order, rec));
+  const whole = rec.artifact === 'website-concept'
+    && order.job === 'agency-only';
+  if (rec.kind !== 'sign-off' && !whole) return out;
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
     out.push(...conceptLoopProblems(doc?.body, { whole: true,
-      job: order.job, brand: brandKept(order),
+      job: order.job, counts: countsOf(order), brand: brandKept(order),
       suite: suiteRecordOf(order) }),
     ...citeProblems(doc?.body, order.signed),
-    ...conceptReviewProblems(doc?.body, order.job, awaiting));
-    if (order.job === 'agency-only') {
+    ...conceptReviewProblems(doc?.body, order.job));
+    if (order.job === 'agency-only' && benchOfFive(order)) {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
   }
@@ -182,7 +140,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
     out.push(...designBrandProblems(doc?.body, brandKept(order)));
   }
   if (rec.artifact === 'website-concept-pictures') {
-    out.push(...conceptProblems(doc?.body?.concepts),
+    out.push(...conceptProblems(doc?.body?.concepts,
+      countsOf(order).approved),
       ...pagePictureProblems(doc?.body?.pictures),
       ...chosenProblems(doc?.body));
   }
@@ -197,6 +156,19 @@ export function needsOf(step, order) {
     .find((a) => a.id === step);
   return { needs: heldNeeds(life, order), row: life,
     producer: made?.producer };
+}
+
+/** The order with a record that passed its gates filed on it. */
+export function filed(order, rec, doc) {
+  order.records.push(rec);
+  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
+  if (rec.artifact !== 'website-concept-pictures') return order;
+  if (doc) {
+    order.pictures = doc.body?.pictures?.length ?? 0;
+    order.shortlist = shortlistOf(doc.body);
+  }
+  // the card pick is the pick among these pictures (4yg)
+  return withCardPick(order);
 }
 
 function step(file, recFile, opts) {
@@ -219,115 +191,77 @@ function step(file, recFile, opts) {
     process.exitCode = 1;
     return;
   }
-  order.records.push(rec);
-  if (rec.artifact === 'website-concept-pictures' && doc) {
-    order.pictures = doc.body?.pictures?.length ?? 0;
-    order.shortlist = shortlistOf(doc.body);
-  }
-  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
-  if (rec.artifact === 'website-concept' && rec.kind === 'sign-off') {
-    order.ownerGo = Boolean(doc?.body?.conceptReview?.ownerGo);
-  }
-  write(file, order);
+  write(file, filed(order, rec, doc));
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
 }
 
-function build(file, recFile) {
+async function build(file, recFile) {
   const order = read(file);
   const rec = read(recFile);
   const { needs, row } = needsOf('website-build', order);
-  const bad = [...startProblems('website-build', order.signed, needs),
-    ...payProblems(row, order)];
+  const bad = [...startProblems('website-build', standsOn(order), needs),
+    ...payProblems(row, order), ...seoGeoRefusals(rec, file),
+    ...cardDesignFaults(order, rec)];
+  // 4tc: the lab vitals run, only on a build that passed every gate
+  if (bad.length === 0) bad.push(...await vitalsRefusals(rec, file));
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
     return;
   }
   order.records.push({ ...rec, artifact: 'website-build' });
-  order.signed.push('website-build');
+  if (!order.signed.includes('website-build')) {
+    order.signed.push('website-build');
+  }
   write(file, order);
   console.log(`RECORDED website-build ${rec.kind} by ${rec.role}`);
 }
 
-async function send(file, picture, opts) {
-  const order = read(file);
-  const to = opts.to ?? 'client';
-  const marked = (await readMark(picture)) === opts.job;
-  const own = opts['own-site'] === 'yes';
-  const bad = [...floorSendProblems(order, { to, ownSite: own,
-    concept: opts.concept, picture }),
-    ...sendProblems({ to, marked, ownSite: own,
-    paid: orderIsPaid(order),
-    approved: order.signed.includes('website-concept-pictures') })];
-  if (bad.length > 0) {
-    for (const b of bad) console.log(`REFUSED ${b}`);
-    process.exitCode = 1;
-    return;
-  }
-  order.sent = [...(order.sent ?? []), { picture: path.basename(picture),
-    to, preview: marked, job: opts.job,
-    ...(opts.concept ? { concept: opts.concept } : {}) }];
-  write(file, order);
-  console.log(`SENT ${path.basename(picture)} to ${to} ` +
-    `(${marked ? 'preview' : 'original'})`);
-}
+/** What `make` needs of the flow. */
+export const makeDeps = () => ({ read, write, needsOf, agents, root,
+  refusals });
 
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
+  if ((cmd === 'make' || cmd === 'signoff') && !(file && rec)) {
+    console.log(`usage: node tools/visual-flow.mjs ${cmd} <order.json> `
+      + '<artifact> [--job-number <n>]');
+    process.exitCode = 1;
+    return;
+  }
   // make and signoff make and judge no picture: text products only
-  if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff', 'show',
-    'go', 'amend', 'spend']
-    .includes(cmd)) {
-    await ensureReferences({ pack: ['creative-director'],
-      guidelines: true, evidence: true });
-  }
-  const opts = {};
-  const args = ['init', 'paid', 'next', 'reintake', 'council', 'show', 'go',
-    'amend', 'spend', ...NO_FILE]
-    .includes(cmd) ? [rec, ...rest] : rest;
-  for (let i = 0; i < args.length;) {
-    const flag = args[i]?.startsWith('--');
-    const value = args[i + 1];
-    // a flag with no value after it (--rehearse) is on
-    const bare = flag && (value === undefined || value.startsWith('--'));
-    if (flag) opts[args[i].slice(2)] = bare ? true : value;
-    i += !flag || bare ? 1 : 2;
-  }
-  if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
-  else if (cmd === 'init') init(file, opts);
-  else if (cmd === 'reintake') reintake(file, opts);
-  else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
-  else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
-  else if (cmd === 'step') step(file, rec, opts);
-  else if (cmd === 'make' || cmd === 'signoff') {
-    await makeDispatch(cmd, file, rec, opts,
-      { read, write, needsOf, agents, root, refusals });
-  }
-  else if (cmd === 'logo') logo(file, rec);
-  else if (cmd === 'council') {
-    await councilCommand(file, opts, { read, write, needsOf, refusals });
-  }
-  else if (cmd === 'next') {
-    const o = read(file);
-    const doc = (f) => { const t = readText(f); return t && JSON.parse(t); };
-    console.log(JSON.stringify(nextStep(o, await floorReady(o), doc)));
-  }
-  else if (cmd === 'show') showCommand(file, { read });
-  else if (cmd === 'go') goCommand(file, opts, { read, write, needsOf,
-    refusals });
-  else if (cmd === 'pick') pick(file, rec);
-  else if (cmd === 'motion') motion(file, rec);
-  else if (cmd === 'build') {
-    build(file, rec);
-    if (opts.doc && !process.exitCode) {
-      await deliveryCommand('file-build', file, opts.doc, opts);
+  // a maker's own record judges no picture (4sm): no references needed
+  const makeRecord = ['step', 'build'].includes(cmd)
+    && read(rec).kind === 'make';
+  if (!makeRecord && !NO_REFERENCES.includes(cmd)) {
+    // a hold is a refusal with its reason, never a throw: a job that
+    // met it waits, it is not killed (WL-8)
+    try {
+      // the hold reads the order from the job's folder: name the job
+      const at = argv.indexOf('--job-number');
+      const job = at >= 0 ? argv[at + 1] : undefined;
+      const check = () => ensureReferences({ pack: ['creative-director'],
+        guidelines: true, evidence: true });
+      await (job ? withUsage({ job, step: cmd, service: 'website',
+        root: process.env.MF_JOBS_ROOT }, check) : check());
+    } catch (e) {
+      console.log(`REFUSED held: ${cmd}: ${e.message}`);
+      process.exitCode = 1;
+      return;
     }
   }
-  else if (cmd === 'paid') pay(file, opts);
-  else if (cmd === 'send') await send(file, rec, opts);
-  else if (cmd === 'floor') await floorCommand(file, rec, opts);
-  else if (cmd === 'visual-floor') await visualFloorCommand(file, rec, opts);
-  else throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
+  const opts = optionsOf(cmd, rec, rest);
+  if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
+  else if (cmd === 'init' || cmd === 'reintake') {
+    // loaded on use, as every command is (visual-flow-commands.mjs)
+    const run = cmd === 'init'
+      ? (await import('./lib/visual-flow-init.mjs')).init
+      : (await import('./lib/visual-flow-reintake.mjs')).reintake;
+    await run(file, opts);
+    await intakeRivalStep(file); // LEDGER 4yj
+  } else {
+    await runCommand(cmd, file, rec, opts, { ...makeDeps(), step, build });
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

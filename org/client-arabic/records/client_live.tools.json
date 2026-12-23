@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:live",
+ "textHash": [
+  "89730b356350c7e7637f76431fb0223561b069e0483f1b908eea",
+  "fcb90c24e599"
+ ],
+ "lines": [
+  {
+   "id": "client.live.live",
+   "ar": "موقعك الإلكتروني متاح الآن على {domain}.",
+   "en": "Your website is live at {domain}."
+  },
+  {
+   "id": "client.live.waiting",
+   "ar": [
+    "ما زلنا ننتظر أن يرتبط {domain} بموقعك. نواصل الفحص ",
+    "وسنخبرك فور أن يصبح الموقع متاحًا."
+   ],
+   "en": [
+    "We are still waiting for {domain} to point at your ",
+    "site. We keep checking and will tell you when it is ",
+    "live."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

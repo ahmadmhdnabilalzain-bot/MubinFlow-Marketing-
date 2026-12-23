@@ -31,7 +31,10 @@ const LOCAL: Record<string, SessionTool> = {
     + "(`my-role/role.md`: your artifacts, action classes, owner rules). "
     + "Ask in your own words: it finds the best sections by meaning, "
     + "not only by exact wording, and returns their file, lines and the "
-    + "best lines. Then `read` the file before you rely on it.",
+    + "best lines. Then `read` the file before you rely on it. You may "
+    + "search up to 3 times for one doubt: if the result says the match "
+    + "is weak, ask again in other words (the name of the thing, its "
+    + "purpose, the problem).",
   inputSchema: obj({ query: str("what you need to know, in words"),
     skill: str("a skill id, to search that skill only"),
     limit: int("sections to return, 1 to 8 (default 5)") }, ["query"]) },
@@ -101,7 +104,8 @@ async function custom(d: Deps, name: string, input: unknown):
     text: asData(name, JSON.stringify({ ok: true, output: r.output })) } };
 }
 
-function local(d: Deps, name: string, input: unknown): string {
+async function local(d: Deps, name: string, input: unknown):
+  Promise<string> {
   const i = (input ?? {}) as Record<string, unknown>;
   const s = (k: string) => typeof i[k] === "string" ? i[k] as string
     : undefined;
@@ -117,7 +121,7 @@ function local(d: Deps, name: string, input: unknown): string {
     if (!q || q.trim() === "") {
       throw new PackRefusal("knowledge_search needs a query");
     }
-    return d.knowledge.search(q, s("skill"), n("limit"));
+    return d.knowledge.searchRanked(q, s("skill"), n("limit"));
   }
   const pattern = s("pattern");
   if (!pattern) throw new PackRefusal(`${name} needs a pattern`);
@@ -153,7 +157,7 @@ export function makeDispatch(d: Deps) {
       return c.reply;
     }
     try {
-      const text = local(d, name, input);
+      const text = await local(d, name, input);
       const p = (input as { path?: string } | undefined)?.path;
       done(text, true, name === "read" && p ? { packFile: p } : {});
       return { text: asData(name, text), images: [] };

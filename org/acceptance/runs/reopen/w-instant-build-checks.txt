@@ -1,0 +1,7 @@
+filed: 2026-12-21
+checks re-run for w-instant-build
+
+$ (packages/host-prod) npx vitest run 
+exit 0
+ Test Files  77 passed | 2 skipped (79)
+      Tests  387 passed | 2 skipped (389)

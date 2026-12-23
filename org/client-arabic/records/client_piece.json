@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "subject": "client:piece",
+ "textHash": [
+  "501184cd1b7558105a6c29a7cb674d5b8838c10e7f4e100b2c58",
+  "d5069f52bd12"
+ ],
+ "lines": [
+  {
+   "id": "client.piece.preview",
+   "ar": [
+    "مادة جديدة جاهزة. سجّل الدخول لمعاينتها ثم اعتمدها ",
+    "أو أرسل ملاحظاتك. لك جولتا تعديل لكل مادة. إن لم ",
+    "نسمع منك خلال {hours} ساعة نعتمدها."
+   ],
+   "en": [
+    "A new piece is ready. Sign in to see it, then ",
+    "approve it or send your comments. You have two ",
+    "revision rounds on each piece. If we hear nothing ",
+    "in {hours} hours, we approve it."
+   ]
+  },
+  {
+   "id": "client.piece.reminder",
+   "ar": [
+    "تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو ",
+    "إرسال ملاحظاتك. بعد {hours} ساعة من الصمت نعتمدها."
+   ],
+   "en": [
+    "A reminder: a piece is waiting for you. Sign in to ",
+    "approve it or send your comments. After {hours} ",
+    "hours of silence we approve it."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:27:16.098Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "501184cd1b7558105a6c29a7cb674d5b8838c10e7f4e100b2c58",
+    "d5069f52bd12"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:26:53.885Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:27:16.098Z"
+    }
+   ]
+  }
+ ]
+}

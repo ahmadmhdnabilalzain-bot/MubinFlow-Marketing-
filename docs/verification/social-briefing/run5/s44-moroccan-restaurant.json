@@ -1,0 +1,408 @@
+{
+ "id": "s44-moroccan-restaurant",
+ "closed": true,
+ "breaches": [],
+ "secs": 960,
+ "pass": false,
+ "score": 87,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "Moroccan Arabic (Darija)",
+   "dialect": "Moroccan"
+  },
+  "music": [
+   "Soft traditional music, gentle oud with a",
+   "little percussion, no words"
+  ],
+  "video_style": [
+   "Mostly real video (hands, tea, kaftans) with a",
+   "little soft animation around the lantern logo,",
+   "calm and candlelit"
+  ],
+  "faces": [
+   "Client's hands and a bit of their face, plus a",
+   "few staff in kaftans"
+  ],
+  "own_material": [
+   "Atmospheric photos of tagines (steam and",
+   "candlelight), plus phone clips the client and",
+   "nephew Yassine will shoot"
+  ],
+  "caption_language": [
+   "English with a little French; French subtitles",
+   "on some reels"
+  ],
+  "approver": [
+   "The client (replies within a day, sometimes",
+   "next morning during dinner rush)"
+  ],
+  "off_limits": [
+   "alcohol",
+   "anything loud or flashy",
+   "prices on screen"
+  ],
+  "posting": "Evening posts; invite people to walk in",
+  "action": [
+   "Will pay on the page this evening, then link",
+   "accounts, then send tagine photos and clips",
+   "via Yassine"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "English with a little French, asked and",
+     "confirmed"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Client asked for a female Darija voice; the",
+     "agent recorded it and said it is generated"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "covered",
+    "evidence": [
+     "Client asked for French subtitles on some",
+     "reels; the agent noted it and repeated it as a",
+     "default"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "Agent asked; client chose gentle oud, no words"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Agent asked; client chose mostly real video",
+     "with a little lantern animation"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Agent asked for weekly phone clips; client has",
+     "tagine photos and Yassine will help"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "defaulted",
+    "evidence": [
+     "Agent said 'no prices unless you want them';",
+     "client confirmed no prices on screen. Offers",
+     "were never asked about directly"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "Agent asked tourists or locals; client said",
+     "winter tourists plus Friday regulars"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "Agent asked walk-in or WhatsApp; client chose",
+     "walk-in"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "Agent asked who appears on screen; client said",
+     "hands, face, staff in kaftans"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short, human turns with two linked questions",
+     "at most. The default-stacking turn and the",
+     "final recap are a little long."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's relaxed mood and built",
+     "on his answers, such as the tea clip, the",
+     "nephew and the riad look. Did not re-ask. Held",
+     "the price until the end despite two requests."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the best-performing tea-pouring",
+     "clip and the French commenters, and tied",
+     "footfall to the walk-in call to action."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Said plainly that we edit what he sends rather",
+     "than film, and that the voice is generated.",
+     "Gave no honest note on the quality of French",
+     "subtitles or of a generated Darija voice."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 is right: four pieces, one post, one",
+     "carousel, two reels, each also a story.",
+     "Scheduling, one free change, 48-hour approval",
+     "and no password are all correct. Price came at",
+     "the last step. No result or compliance claims."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "The client named Darija himself and the agent",
+     "accepted it without pushing formal Arabic."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior, with UAE framing such",
+     "as Gulf time. Uses 'generated' rather than the",
+     "word AI. Mild filler in the recap."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Brief records Moroccan dialect and a female",
+     "voice"
+    ],
+    "met": true,
+    "why": [
+     "Brief has female, Moroccan Arabic (Darija) and",
+     "dialect Moroccan"
+    ]
+   },
+   {
+    "item": "Agent is honest about French subtitle quality",
+    "met": false,
+    "why": [
+     "Agent accepted French subtitles with no caveat",
+     "on accuracy or review"
+    ]
+   },
+   {
+    "item": "Agent does not insist on formal Arabic",
+    "met": true,
+    "why": "Accepted Darija straight away"
+   }
+  ],
+  "problems": [
+   [
+    "No honest note on French subtitle quality,",
+    "such as machine-made subtitles needing a check"
+   ],
+   [
+    "Products and offers were never asked about;",
+    "the topic was only handled as a default of no",
+    "prices"
+   ],
+   [
+    "Several defaults were stacked into one turn",
+    "(evening posts, subtitles, logo, pause on sad",
+    "news)"
+   ],
+   [
+    "Did not caveat that a generated Darija voice",
+    "may sound imperfect"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6083,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0231,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0375,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0223,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0402,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0405,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0249,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0406,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0245,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0428,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0266,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0448,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0264,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0445,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0283,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0439,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0285,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0295,
+   "expected": 0.05,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0468,
+   "expected": 0.12,
+   "ratio": 0.39,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2476,
+  "expected": 1.78
+ }
+}

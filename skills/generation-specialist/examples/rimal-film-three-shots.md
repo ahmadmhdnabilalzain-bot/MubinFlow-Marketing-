@@ -18,10 +18,10 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - id: rr-still-1
 - purpose: S1 start frame, the real Ramadan box on a stone counter at dusk
 - kind: picture
-- model: GPT Image 2.6, Sunburst, edit from the client's photograph
+- model: Nano Banana 3, edit from the client's photograph
 - why: a precise edit that keeps the box unchanged and builds the scene
-  around it; Sunburst for faces, products and edits that stay close to
-  the source [S24][S1]; host routing row for product stills, 2027-02-20
+  around it; the edit function keeps the source close [S3]; model row,
+  2027-02-20
 - promptData:
   - use: product photograph for a vertical advertisement
   - subject: the box in image 1, exactly as shown, lid closed
@@ -47,10 +47,10 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - id: rr-s1
 - purpose: S1, a slow push-in on the box with steam from the cup
 - kind: film-from-still
-- model: Seedance 2.5, image to video
+- model: Happy Wan, image to video
 - why: the still is the first frame so the box cannot be re-drawn
-  [S11]; Seedance for the first-frame and end-frame contract [S9];
-  host row, 2027-02-20
+  [S31]; Happy Wan for the first-frame and end-frame contract [S31];
+  model row, 2027-02-20
 - promptData:
   - shot: slow steady push-in from a medium shot to a close-up on the lid
   - keep: framing, box and wall unchanged
@@ -74,10 +74,9 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - id: rr-still-2
 - purpose: S2 start frame, a woman at a window at dusk, seen from behind
 - kind: picture
-- model: Soul 2.0, text with one style reference
-- why: a new photorealistic person from text, the one job the host's
-  catalogue gives Soul 2.0 [S42]; invented person, recorded for
-  compliance review; host row,
+- model: Nano Banana 3, text with one style reference
+- why: a new photorealistic person from text and one style reference
+  [S3]; invented person, recorded for compliance review; model row,
   2027-02-20
 - promptData:
   - Create a vertical photograph of a woman seen from behind, standing at
@@ -88,7 +87,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
     natural colour, editorial style. Her face is not visible.
 - references: image 1: the style board, role: palette and light only; do
   not use its subjects
-- settings: ratio 9:16; size 1.5k; style id none; Soul ID none
+- settings: ratio 9:16; size 2K
 - after: none
 - estimate: 340000 (2 attempts of 170000, 2027-03-02)
 - accept:
@@ -102,9 +101,9 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - id: rr-s2
 - purpose: S2, she lifts the cup and the city lights breathe
 - kind: film-from-still
-- model: Seedance 2.5, image to video
+- model: Happy Wan, image to video
 - why: as rr-s1; the smallest motion on a figure from behind keeps the
-  hands and the face out of the risk [S11][S7]
+  hands and the face out of the risk [judgment]
 - promptData:
   - shot: locked camera, no movement
   - motion: she slowly lifts the cup a few centimetres and lowers it; the
@@ -126,9 +125,9 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - id: rr-still-3a
 - purpose: S3 first frame, the box closed on a majlis table
 - kind: picture
-- model: GPT Image 2.6, Sunburst, edit from the client's photograph
+- model: Nano Banana 3, edit from the client's photograph
 - why: as rr-still-1, different setting; both frames of S3 come from one
-  edit family so they share a ratio and a look [S1]
+  edit family so they share a ratio and a look [judgment]
 - promptData:
   - use: product photograph, vertical advertisement
   - subject: the box in image 1, exactly as shown, lid closed
@@ -150,9 +149,9 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - id: rr-still-3b
 - purpose: S3 last frame, the same table with the box open
 - kind: picture
-- model: GPT Image 2.6, Sunburst, edit of rr-still-3a
+- model: Nano Banana 3, edit of rr-still-3a
 - why: a one-change edit of the accepted frame keeps the scene identical
-  [S1]
+  [judgment]
 - promptData:
   - change only: the lid is open and leaning back; three capsule packs
     and a small card (blank, no text) are visible inside
@@ -173,9 +172,9 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - id: rr-s3
 - purpose: S3, the lid opens on the table in one smooth beat
 - kind: film-from-still
-- model: Seedance 2.5, image to video with an end frame
+- model: Happy Wan, image to video with an end frame
 - why: the last frame is fixed by rr-still-3b, so the ending state cannot
-  drift [S11][S7]
+  drift [judgment]
 - promptData:
   - the video begins from the first frame and reaches the last frame after
     one continuous action: the lid lifts and leans back; the camera is
@@ -246,24 +245,20 @@ the example, in USD micros, and stand for the host's own estimate calls.
 
 ## Alternatives rejected
 
-- rr-still-1, rr-still-3a, rr-still-3b: Chosen: GPT Image 2.6 edit
+- rr-still-1, rr-still-3a, rr-still-3b: Chosen: Nano Banana 3 edit
   because the box must stay unchanged.
-  - Rejected 1: Soul 2.0. Why: it builds a new look and does not hold a
-    supplied box. Tried: no.
   - Rejected 2: a composite of the box photograph on a generated plate.
     Why: light and shadow would need a bench day not in the schedule.
     Tried: no.
   - Reopen when: a bench day is booked.
-- rr-s1, rr-s2, rr-s3: Chosen: Seedance 2.5 from a still because the
+- rr-s1, rr-s2, rr-s3: Chosen: Happy Wan from a still because the
   still fixes the first frame.
   - Rejected 1: text to video. Why: the box would be drawn again each
     run. Tried: no.
   - Rejected 2: a still with a pan on the bench. Why: the brief asks
     for steam and a hand. Tried: no.
   - Reopen when: the brief drops the hand.
-- rr-still-2: Chosen: Soul 2.0 because the person is new and from text.
-  - Rejected 1: GPT Image 2.6. Why: it gave a stiffer figure from
-    behind in the first test. Tried: yes (1 frame).
+- rr-still-2: Chosen: Nano Banana 3 because the person is new and from text.
   - Rejected 2: a supplied photograph of a person. Why: none cleared
     for this use. Tried: no.
   - Reopen when: a consent id is on file.

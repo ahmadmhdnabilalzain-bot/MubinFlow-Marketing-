@@ -177,9 +177,9 @@ rule above applies.
 
 ## UAE and Arabic points
 
-1. Arabic hooks are written in the register of the speaker
-   ([Arabic craft](arabic-craft.md)); a Khaleeji viewer hears a
-   translated question as foreign in the first second.
+1. Arabic hooks are written in formal MSA (4rh;
+   [Arabic craft](arabic-craft.md)); a translated question sounds
+   foreign in the first second, so write the hook in Arabic first.
 2. Address gender is decided before the first word
    ([address and gender](arabic-address-gender.md)).
 3. Voice: on-camera creator hooks need the creator's own words; give
@@ -190,16 +190,16 @@ rule above applies.
    address). Then the greeting is the hook, and it carries a "you" or
    the face in the first frame. TikTok reports higher recall for
    creators who greet and higher intent for "you" in the first five
-   seconds; US, sample not shown, so use as direction [S111]. A
-   proverb as an opener must pass the attested-usage check; Arabic
-   lines in this file are marked for it.
+   seconds; sample not shown, so use as direction [S111]. A
+   proverb as an opener must pass the Arabic gate (4me); Arabic
+   lines in this file go through it.
 5. **Arabic hook patterns for the first seconds** [judgment], each
-   `[AU pending]` until checked. Write the hook for the Arabic ear
+   Write the hook for the Arabic ear
    first; never translate the English line.
    - *A fact in a pair*: two verbs of equal weight and one fact,
      "نحمّص ونوصّل" (we roast and we deliver).
    - *A known form turned*: a greeting or saying the audience knows,
-     twisted in the same beat; needs the reader panel (`reader-panel`) to
+     twisted in the same beat; needs the Arabic gate (4me) to
      pass it and a source for the form.
    - *The question as people ask it*: spoken, in the white register
      ("بارد من جديد؟"), not a written-style question.
@@ -243,5 +243,29 @@ quote".
 - Variants: A question, B result plus time ("Cool again in two
   hours"), C contrast. Metric: hook rate on the platform's window,
   same audience, same length band; one variable, the form.
-- Arabic: "بارد من جديد؟" passes the attested-usage check; the household address
+- Arabic: "بارد من جديد؟" passes the Arabic gate (4me); the household address
   needs no gendered verb.
+
+## What the ad-script reading adds, 2026-12-21
+
+[Ad script craft](ad-script-craft.md) holds the order of work; these are
+the points that change a hook.
+
+- A hook runs about 1.5 seconds and is three things that differ: the
+  spoken line, the visual, and an on-screen line of 4 to 6 words [G].
+- **Call-outs** that name the person fast: place plus trade label, a
+  yes-question, if-then, a true surprising result, or no words [G].
+- **Five checks**: the viewer is in it; something is broken; their own
+  words; a question left open; it is about them [G].
+- **Grade** on clear, relevant, new, specific, believable; cut an empty
+  teaser that tells nothing [G].
+- **Three intros on one body**: H1 to H3 over a body that does not
+  change, so the test tells you about the hook [G][Z]. This is the test
+  set of the count rule above, not another count.
+- A recognisable moment beats a clever line: name the problem in the
+  viewer's own words [R][Z]. Never open on the logo or a greeting [X].
+- Seeds for UAE trades are in the [hook bank](hook-starter-bank.md).
+- Sources: `[G]` owner-supplied guide, 2026-12-21; `[Z]`
+  https://zeely.ai/blog/how-to-write-ad-scripts-that-convert/; `[R]`
+  https://www.retiplex.com/blog/ugc-ad-script-guide; `[X]`
+  https://www.arcads.ai/blog/how-to-write-a-video-ad-script

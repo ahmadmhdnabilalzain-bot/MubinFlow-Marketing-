@@ -8,7 +8,7 @@ restaurant for the opening, and to make the menu pieces ourselves from
 your menu. Tell us if you would rather use your own photos instead.
 The shoot is two hours in Dubai Marina, photos and video: AED 2,160.
 We book it first, and need your yes by Thursday 17 December to keep
-your opening date. Your package has one free change on each piece:
+your opening date. Your package has two revision rounds on each piece:
 wording, colour, order, a swap of a photo. A reshoot, such as a new
 day or a new look, is not in it; it is priced separately and paid
 before we book it. One line, the voice-over for the Arabic reel, is
@@ -18,12 +18,12 @@ What the page leaves out: the shooter's price, the 20%, the sources.
 
 ## Zahra Jewels asks for a redo
 "This ring looks wrong, do it again." Check the photo: if the colour or
-crop is wrong, an edit inside the free revision. If the ring was
+crop is wrong, an edit inside a counted round. If the ring was
 missing from the set or must be shot again on another day, it is a
-reshoot: a change order.
+reshoot: a new order.
 - Request: quote the client's words and date.
 - Change: reshoot of one item on a new session.
 - Price: the costing desk's line (shooter's per-item price + 20%, or a
   session if a new day is needed).
 - Options: shoot it with the next batch, or a separate session.
-- Work starts when the change order is paid.
+- Work starts when the new order is paid.

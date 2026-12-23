@@ -1,0 +1,56 @@
+Round two, unit infra: live runs, 2026-12-23
+
+1. Starter brief form, built and driven in Chromium
+not-connected: state=error label="Form not connected" posts=0
+server-says-yes: state=done label="Brief sent" posts=1 fields=email, trn, 
+scope, Arabic and English, Needed within two weeks
+server-says-no: state=error label="Could not send. Retry" posts=1 fields=email, 
+trn, scope, Arabic and English, Needed within two weeks
+
+2. Files gateway over real HTTP (curl)
+sized upload: HTTP 200
+chunked upload: HTTP 411
+stored: a.bin:3
+
+3. Secret scan on planted values
+free-mail address: 1 finding(s)
+UAE mobile: 1 finding(s)
+bearer token: 1 finding(s)
+made-up mobile: 0 finding(s)
+
+4. Setup script run for real with stand-in downloads
+test_a_new_revision_is_downloaded_and_marked 
+(test_marker.Marker.test_a_new_revision_is_downloaded_and_marked) ... ok
+test_a_volume_of_another_revision_is_not_ready 
+(test_marker.Marker.test_a_volume_of_another_revision_is_not_ready) ... ok
+test_an_old_volume_keeps_the_first_revision 
+(test_marker.Marker.test_an_old_volume_keeps_the_first_revision) ... ok
+Ran 3 tests in 0.124s
+OK
+
+5. Spatial starter: npm ci and vite build of a copy
+✓ built in 6.67s
+
+6. Python suites of the packages, installed from their pins
+arabic-nlp: 13 passed in 1.47s
+audio-check: 4 passed in 0.41s
+captions: 8 passed in 0.02s
+clv: 12 passed in 27.43s
+mix-model: 9 passed in 27.39s
+topics: 7 passed in 22.54s
+video-tools: 22 passed, 6 skipped in 12.08s
+image-score: Ran 5 tests in 0.188s OK 
+
+7. Each job's commands run once here (four cores, legs two at a time)
+quick:       check:a 23 s; gen:check 42 s with no pool built
+types:       web build 55 s; typecheck about 1 min on an idle machine
+tools legs:  1: 573 s, 1615 pass   2: 859 s, 1835 pass
+             3: 727 s, 1578 pass   5: 617 s, 1463 pass
+             4: 207 files, run file by file in about 13 min
+check parts: pool:ing 1 s, packs 9 s, engines 8 s, validate 3 s
+The five legs hold every tools test file exactly once
+(tools/review-ci-legs.test.mjs).
+
+8. Redacted study files through the batch ingest
+pool.mjs ingest-redacted: 146 files accepted, audit counts unchanged;
+ingest-check green. A file with any other change was refused by name.

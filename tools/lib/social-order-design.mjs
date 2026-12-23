@@ -1,0 +1,119 @@
+// The design step inside the social order (LEDGER 4vy, cap map group
+// social-static): the order's seams hand a written post to these doors.
+// The words drawn in a picture are client text and pass the owner terms
+// gate like a caption; the layout is tried on a stand-in picture before
+// any picture is paid for, so a headline that spills goes back to the
+// writer, not to the client; a post that cannot be designed after two
+// tries stays a plain picture and says why (the order never stops).
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { gateClientText } from './owner-terms-gate.mjs';
+import { makeDesign } from './social-design.mjs';
+import { designFaults, familyOffered, sceneProblems }
+  from './social-design-spec.mjs';
+import { standInPng } from './social-pictures.mjs';
+import { characterOf, makePeopleSet, falDoor }
+  from './social-people.mjs';
+import { usesLayout } from './social-layout.mjs';
+
+/** What the designer is told of a new round: what the client asked and
+ * what our director faulted, neither pushing the other out. */
+export const designerNotes = (faults = [], request) => [
+  ...(request ? [`the client asked: ${request}`] : []),
+  ...(faults.length ? [`our creative director returned it: ${
+    faults.join('; ')}`] : [])].join('. ');
+
+const strs = (x) => typeof x === 'string' ? [x] : x && typeof x === 'object'
+  ? Object.values(x).filter((v) => typeof v === 'string') : [];
+
+/** Every text of a design a client could read (a line given in two
+ * languages counts in both). */
+export function designTexts(d) {
+  if (!d) return [];
+  const own = ['en', 'ar'].flatMap((l) => Object.values(d.copy?.[l] ?? {}));
+  const tr = ['en', 'ar'].flatMap((l) => [d.trend?.reply?.[l],
+    ...(d.trend?.labels?.[l] ?? [])]);
+  const frames = (d.slides ?? []).flatMap((s) => ['en', 'ar'].flatMap(
+    (l) => Object.values(s?.[l] ?? {})));
+  return [...own, ...frames, ...tr, ...strs(d.loop?.line),
+    ...(d.variants?.hooks ?? []).flatMap(strs),
+    ...(d.variants?.ctas ?? []).flatMap(strs)]
+    .filter((x) => typeof x === 'string');
+}
+
+/** The owner terms gate on the words of a design (post-copy). */
+export function gateDesign(d) {
+  for (const t of designTexts(d)) gateClientText(t, 'post-copy');
+}
+
+/** Faults of a post's design in words, before any picture is made: the
+ * spec, the people scene, and a trial layout on a stand-in picture. */
+export async function designReasons(w, { proof, brand, business, trial,
+  languages }) {
+  const d = w.design;
+  // a carousel without its slides goes back, once a family can draw them
+  const bare = w.kind === 'carousel' && !d?.slides;
+  const missing = bare && await familyOffered(proof)
+    ? ['a carousel needs design.slides: the frames after its cover'] : [];
+  if (!d) return missing;
+  const out = [...missing, ...await designFaults(d, { proof,
+    languages })];
+  if (d.people) out.push(...sceneProblems(w.picture));
+  if (out.length) return out;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sd-trial-'));
+  try {
+    const t = await (trial ?? makeDesign)({ id: 'trial', d: { ...d,
+      loop: undefined }, art: standInPng(64), standIn: true, dir, brand,
+    proof, business, languages });
+    return t.ok ? [] : t.reasons;
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
+/** The pictures of the post of this set that carry a person: one
+ * invented character across the set (first frame text to image, later
+ * frames edited from it), each through the generation loop, so every
+ * render names the plan call that wrote its prompt. `door` replaces
+ * the loop's fal door (a test). Returns { index: { bytes, standIn } }. */
+export async function peopleFrames({ ws, business, order, job, dir, door,
+  ratio = '4:5' }) {
+  // a video is its script until approved: no frame is made for it
+  const idx = ws.map((w, i) => w.design?.people && w.kind !== 'reel'
+    && w.kind !== 'story' ? i : -1)
+    .filter((i) => i >= 0);
+  if (!idx.length) return {};
+  const c = characterOf({ business, order,
+    dress: ws[idx[0]].design.people.dress });
+  if (!c.ok) throw new Error(c.why);
+  // the written fields of the post's own person go to the casting
+  const written = ws[idx[0]].design.people;
+  const set = await makePeopleSet({ character: { ...c.character,
+    ...(written.sex ? written : {}) },
+    scenes: idx.map((i) => ws[i].picture), ratio,
+    ...(door ?? falDoor({ job, dir })) });
+  if (!set.ok) throw new Error(set.why);
+  return Object.fromEntries(idx.map((i, k) => [i, { bytes:
+    set.frames[k].bytes, standIn: set.frames[k].standIn,
+    character: set.character.id, why: set.frames[k].why }]));
+}
+
+/** A post's finished files: designed (through `draw`), or the plain
+ * picture. Returns { files, design?, standIn }. */
+export async function finishPost({ id, w, r, dir, draw, layout,
+  ...ctx }) {
+  const plain = () => { fs.writeFileSync(path.join(dir, `${id}.png`),
+    r.bytes); return [`${id}.png`]; };
+  if (!w.design) return { files: plain(), standIn: r.standIn };
+  if (layout && usesLayout(w)) {
+    const l = await layout({ id, w, art: r.bytes,
+      scenes: r.scenes, dir });
+    return { files: l.files, standIn: r.standIn, design: l.design };
+  }
+  const d = await draw({ id, d: w.design, art: r.bytes, standIn:
+    r.standIn, dir, ...ctx });
+  if (!d.ok) return { files: plain(), standIn: r.standIn,
+    design: { skipped: d.reasons } };
+  return { files: d.files, standIn: r.standIn, design: {
+    ...d.design, ...(w.design.seed ? { seed: w.design.seed } : {}),
+    ...(w.design.people ? { people: r.character ?? true } : {}) } };
+}

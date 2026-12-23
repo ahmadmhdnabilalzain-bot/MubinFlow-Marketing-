@@ -1,0 +1,311 @@
+{
+ "step": "done",
+ "since": "2026-12-21T10:00:00.000Z",
+ "pieces": [
+  {
+   "id": "p1",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Which one leaves the oven first on a weekday morning? Sourdough, croissant, zaatar manoushe or date loaf: watch them race. Come by Dune Bakery in Al Quoz and pick your favourite while it is still warm.",
+    "ar": "أيّ رغيف يخرج من الفرن أولاً صباح يوم عمل؟ العجين المخمّر، الكرواسون، مناقيش الزعتر أم كعك التمر؟ تابعوا السباق، ثم مرّوا علينا في مخبز الكثيب بالقوز واختاروا ما يعجبكم وهو دافئ."
+   },
+   "files": [
+    "p1.mp4",
+    "p1.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p1.mp4",
+    "contactSheet": "p1-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "data-bar-race"
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p2",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "One shape, then the next: from our loaf to our croissant. Both are baked at Dune Bakery in Al Quoz. Stop in on a weekday morning and see which one you leave with.",
+    "ar": "شكلٌ يتحوّل إلى شكل: من رغيفنا إلى الكرواسون. كلاهما يُخبز في مخبز الكثيب بالقوز. زورونا صباح يوم عمل وانظروا أيّهما ستحملونه معكم."
+   },
+   "files": [
+    "p2.mp4",
+    "p2.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p2.mp4",
+    "contactSheet": "p2-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "path-morph"
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p3",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "caption": {
+    "en": "Out of the oven in Al Quoz. Dune Bakery opens for the weekday morning walk-in: come by on your way to work.",
+    "ar": "طازج من الفرن في القوز. مخبز الكثيب يستقبلكم صباح أيام العمل: مرّوا علينا في طريقكم إلى العمل."
+   },
+   "files": [
+    "p3.mp4",
+    "p3.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p3.mp4",
+    "contactSheet": "p3-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "text-warp"
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p4",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "caption": {
+    "en": "Flour in the air, warmth at the counter. That is a Dune Bakery morning in Al Quoz. Walk in on a weekday and take something home still warm.",
+    "ar": "طحين يتطاير في الهواء ودفء عند الطاولة. هذا صباحٌ في مخبز الكثيب بالقوز. ادخلوا في أي يوم عمل وخذوا معكم شيئاً ما زال دافئاً."
+   },
+   "files": [
+    "p4.mp4",
+    "p4.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p4.mp4",
+    "contactSheet": "p4-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "particles"
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  }
+ ],
+ "stories": [
+  {
+   "id": "p1-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Which one leaves the oven first on a weekday morning? Sourdough, croissant, zaatar manoushe or date loaf: watch them race. Come by Dune Bakery in Al Quoz and pick your favourite while it is still warm.",
+    "ar": "أيّ رغيف يخرج من الفرن أولاً صباح يوم عمل؟ العجين المخمّر، الكرواسون، مناقيش الزعتر أم كعك التمر؟ تابعوا السباق، ثم مرّوا علينا في مخبز الكثيب بالقوز واختاروا ما يعجبكم وهو دافئ."
+   },
+   "files": [
+    "p1.mp4",
+    "p1.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p1.mp4",
+    "contactSheet": "p1-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "data-bar-race"
+    }
+   }
+  },
+  {
+   "id": "p2-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "One shape, then the next: from our loaf to our croissant. Both are baked at Dune Bakery in Al Quoz. Stop in on a weekday morning and see which one you leave with.",
+    "ar": "شكلٌ يتحوّل إلى شكل: من رغيفنا إلى الكرواسون. كلاهما يُخبز في مخبز الكثيب بالقوز. زورونا صباح يوم عمل وانظروا أيّهما ستحملونه معكم."
+   },
+   "files": [
+    "p2.mp4",
+    "p2.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p2.mp4",
+    "contactSheet": "p2-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "path-morph"
+    }
+   }
+  },
+  {
+   "id": "p3-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "caption": {
+    "en": "Out of the oven in Al Quoz. Dune Bakery opens for the weekday morning walk-in: come by on your way to work.",
+    "ar": "طازج من الفرن في القوز. مخبز الكثيب يستقبلكم صباح أيام العمل: مرّوا علينا في طريقكم إلى العمل."
+   },
+   "files": [
+    "p3.mp4",
+    "p3.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p3.mp4",
+    "contactSheet": "p3-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "text-warp"
+    }
+   }
+  },
+  {
+   "id": "p4-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "caption": {
+    "en": "Flour in the air, warmth at the counter. That is a Dune Bakery morning in Al Quoz. Walk in on a weekday and take something home still warm.",
+    "ar": "طحين يتطاير في الهواء ودفء عند الطاولة. هذا صباحٌ في مخبز الكثيب بالقوز. ادخلوا في أي يوم عمل وخذوا معكم شيئاً ما زال دافئاً."
+   },
+   "files": [
+    "p4.mp4",
+    "p4.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p4.mp4",
+    "contactSheet": "p4-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "particles"
+    }
+   }
+  }
+ ],
+ "made": true,
+ "delivered": true,
+ "done": true
+}

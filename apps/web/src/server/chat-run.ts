@@ -1,23 +1,37 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
+import { tooLong } from "@payroll/marketing-client-api/limits";
+
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import { loadServer } from "./load";
+import { startServiceOrder } from "./service-hooks";
+import { marketingChatKey, marketingChatRef,
+  type MarketingIntakeService } from "@payroll/contract";
 import {
   marketingIntakeChat, type MarketingIntakeAgent,
+  type MarketingIntakeChatDeps,
   type MarketingIntakeReader, type MarketingIntakeReviewer,
   type MarketingPorts,
 } from "@payroll/marketing/marketing";
 
 export type ChatPorts = Pick<MarketingPorts, "store" | "files" | "clock"
   | "site" | "publicFigures">;
+/** Each act names the client and, for a service's own chat, the
+ * service (LEDGER 4rw, 4rk): the website's chat when it is absent. */
+type Of = { client: string; service?: string };
 export type ChatAct =
-  | { kind: "start"; client: string; order: string }
-  | { kind: "reply"; client: string; text: string }
-  | { kind: "upload"; client: string; text: string;
-    files: { name: string; bytes: Uint8Array }[] }
-  | { kind: "confirm"; client: string; text: string }
-  | { kind: "reopen"; client: string; text: string }
-  | { kind: "hand-over"; client: string };
-export type ChatSaid = { ok: boolean; code?: string; message?: string };
+  | ({ kind: "start"; order: string } & Of)
+  | ({ kind: "reply"; text: string } & Of)
+  | ({ kind: "upload"; text: string;
+    files: { name: string; bytes: Uint8Array }[] } & Of)
+  | ({ kind: "confirm"; text: string } & Of)
+  | ({ kind: "approve" } & Of)
+  | ({ kind: "reopen"; text: string } & Of)
+  | ({ kind: "hand-over" } & Of);
+export type ChatSaid = { ok: boolean; code?: string; message?: string;
+  /** Which order machine the signed intake started (LEDGER 4rw). */
+  machine?: string; note?: string };
 
 /** The agent of a host that has none: every turn is refused loudly. */
 export const noChatAgent: MarketingIntakeAgent = async () => {
@@ -31,35 +45,75 @@ export const noChatReviewer: MarketingIntakeReviewer = async () => {
 
 /** Who holds a chat: the agent, the reviewer, the file reader. */
 export type ChatPeople = { agent: MarketingIntakeAgent;
-  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader };
+  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
+  /** The service's records: the search order is filed here. */
+  records?: ServiceRecords;
+  /** The social form record's answers (the content order's chat is
+   * gated by its topics only when the host gives this). */
+  social?: NonNullable<MarketingIntakeChatDeps["social"]>;
+  /** The client's one profile (4zq). */
+  profile?: MarketingIntakeChatDeps["profile"] };
 
 async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {
+  const ref = marketingChatRef(a.client, a.service);
   switch (a.kind) {
     case "start": return chat.start({ client: a.client, order: a.order,
-      service: "website" });
-    case "reply": return chat.reply(a.client, a.text);
-    case "upload": return chat.upload(a.client, a.files, a.text);
-    case "confirm": return chat.confirm(a.client, a.text);
-    case "reopen": return chat.reopen(a.client, a.text);
-    default: return chat.handOver(a.client);
+      service: (a.service ?? "website") as MarketingIntakeService });
+    case "reply": return chat.reply(ref, a.text);
+    case "upload": return chat.upload(ref, a.files, a.text);
+    case "confirm": return chat.confirm(ref, a.text);
+    case "approve": return chat.approve(ref);
+    case "reopen": return chat.reopen(ref, a.text);
+    default: return chat.handOver(ref);
   }
 }
 
 /** Runs one act of the chat and says how it went. */
 export async function chatAct(ports: ChatPorts, who: ChatPeople,
   a: ChatAct): Promise<ChatSaid> {
+  if ("text" in a && tooLong(a.text, "chat")) {
+    return { ok: false, code: "too-long",
+      message: "shorten the words and send them again" };
+  }
   const r = await run(marketingIntakeChat({ ports, ...who }), a);
-  return r.ok ? { ok: true }
-    : { ok: false, code: r.code, message: r.message };
+  if (!r.ok) return { ok: false, code: r.code, message: r.message };
+  if (a.kind !== "hand-over") return { ok: true };
+  const svc = a.service ?? "website";
+  const s = await startOf(ports, a.client, svc);
+  // the search order is filed by a file Node loads itself: it reaches
+  // the worker service, which the bundler cannot follow (host-pg's SQL)
+  const o = svc === "search-optimisation" && who.records
+    ? await (await loadServer<typeof import("./search-start")>(
+      "search-start.ts")).startSearchFromChat(ports, who.records,
+      a.client) : null;
+  const machine = s?.machine ?? (o?.started ? "search-order" : undefined);
+  return machine ? { ok: true, machine } : { ok: true };
+}
+
+/** The signed intake starts its service's order machine (4rw). */
+async function startOf(ports: ChatPorts, client: string, service: string) {
+  const g = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service));
+  if (!g.ok) return null;
+  const jobs = await ports.store.list(client, "job",
+    (j) => j.order === g.record.order);
+  const job = jobs.ok ? jobs.records[0]?.record.number : undefined;
+  const at = await ports.clock.now();
+  if (!job || !at.ok) return null;
+  return startServiceOrder({ ports, client, order: g.record.order, job,
+    service, at: at.instant, site: g.record.floor["site"]?.value ?? "" });
 }
 
 /** What the page shows of a client's chat: null when none is open. */
-export async function chatView(ports: ChatPorts, client: string) {
-  const r = await ports.store.get(client, "intake-chat", client);
+export async function chatView(ports: ChatPorts, client: string,
+  service?: string) {
+  const r = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service ?? "website"));
   if (!r.ok) return null;
   const s = r.record;
   return { status: s.status, ready: s.ready, order: s.order,
+    service: s.service,
     scenario: s.scenario, uploads: s.uploads.map((u) => u.name),
     turns: s.turns.map((t) => ({ from: t.from, text: t.text })),
     notice: s.notice ?? null };

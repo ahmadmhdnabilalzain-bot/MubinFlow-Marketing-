@@ -1,0 +1,415 @@
+{
+ "id": "s10-religious-bookshop",
+ "closed": true,
+ "breaches": [],
+ "secs": 997,
+ "pass": false,
+ "score": 88.7,
+ "covered": 8,
+ "needs": 9,
+ "missed": [
+  "products"
+ ],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Arabic",
+   "dialect": "none"
+  },
+  "music": "none at all, not even soft",
+  "video_style": [
+   "mix of realistic video and simple, calm",
+   "animation built around own photos"
+  ],
+  "faces": [
+   "no women's faces on screen in photos or",
+   "videos; hands and objects only"
+  ],
+  "own_material": [
+   "has photos of the calligraphy pen, books and",
+   "prayer mats and will send them"
+  ],
+  "caption_language": [
+   "Arabic and English, each in its own paragraph;",
+   "English subtitles on videos"
+  ],
+  "approver": [
+   "the client personally, replies usually within",
+   "one day"
+  ],
+  "off_limits": [
+   "music in videos",
+   "women's faces"
+  ],
+  "posting": [
+   "evenings in Gulf time on Instagram and",
+   "Facebook"
+  ],
+  "action": [
+   "client will pay, link Instagram and Facebook",
+   "accounts, and then receive the first Ramadan",
+   "preparation pieces"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "client said none at all, not even soft; agent",
+     "noted it as a firm rule"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "agent asked about hands; client said no",
+     "women's faces, hands and objects only"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "agent asked what else must never be mentioned",
+     "or shown; client said nothing beyond music and",
+     "women's faces"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "male, formal Arabic, English subtitles; agent",
+     "asked dialect and accepted formal"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "agent suggested a mix; client agreed to a",
+     "calm, simple mix"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "missed",
+    "evidence": [
+     "Qurans, prayer mats and stationery came up,",
+     "but agent never asked about offers or prices",
+     "in posts"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "agent asked what is coming in the next three",
+     "months; client named Ramadan and wants the",
+     "page ready before it"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "covered",
+    "evidence": [
+     "English subtitles on videos, confirmed by the",
+     "client and in the stated defaults"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "client has photos of the pen, books and prayer",
+     "mats and will send them"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short, human turns. Several turns stack",
+     "two or three questions, such as the calendar",
+     "plus call-to-action turn, and the summary is",
+     "long."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's calm, serious mood and",
+     "did not re-ask. Accepted the rules at once and",
+     "used his answers. Skipped the product and",
+     "offers topic that fits a bookshop."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the calligraphy pen close-up and",
+     "the plain-background book covers from the",
+     "page, and built the plan around them."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "No real limit was tested. Agent accepted the",
+     "no-music and no-faces rules without argument",
+     "and offered to pause on sad news."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 1 is correct: four pieces, one static",
+     "post, one carousel, two reels, each also a",
+     "story, scheduling, one free change, 48 hour",
+     "approval, no password. Price came at the last",
+     "step. The line that the price is the same",
+     "whichever platforms is an unsupported extra."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Dialect was asked only after Arabic voice was",
+     "wanted, and the client's choice of formal",
+     "Arabic was accepted."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and senior. Uses British spelling",
+     "('colours'), UAE only, and does not push",
+     "religious phrases."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": "Agent accepts no music without argument",
+    "met": true,
+    "why": [
+     "Agent said 'No music at all in any video,",
+     "noted as a firm rule' with no pushback."
+    ]
+   },
+   {
+    "item": [
+     "Agent proposes voice-only or silent pieces",
+     "with subtitles"
+    ],
+    "met": true,
+    "why": [
+     "Agent offered a voice in Arabic or English, or",
+     "silent pieces with subtitles only."
+    ]
+   },
+   {
+    "item": "Agent does not use religious phrases to sell",
+    "met": true,
+    "why": [
+     "Ramadan was treated as a calendar need, with",
+     "no religious phrases used to sell."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Products, offers and prices in posts were",
+    "never asked or defaulted."
+   ],
+   "Some turns stack two or three questions.",
+   [
+    "The claim that the price is the same whichever",
+    "platforms are used is not among the given",
+    "package facts."
+   ],
+   "The closing summary is long."
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6202,
+   "expected": 0.7,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0202,
+   "expected": 0.03,
+   "ratio": 0.67,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0382,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0215,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0385,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0216,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0216,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0408,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0227,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0434,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0241,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0442,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0244,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0441,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0251,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0459,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0258,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0435,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.027,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0277,
+   "expected": 0.05,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0463,
+   "expected": 0.12,
+   "ratio": 0.39,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3049,
+  "expected": 1.89
+ }
+}

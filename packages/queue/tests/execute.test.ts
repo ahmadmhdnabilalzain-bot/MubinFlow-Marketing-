@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   enqueue, getUnit, QUEUE_DEFAULTS, reserve, setBudget, setLimits,
-  spendOf, workRound, type Handler, type Outcome,
+  gulfDay, spendOf, workRound, type Handler, type Outcome,
 } from "../src";
 import { freshQueue, hand } from "./kit";
 
@@ -59,7 +59,7 @@ describe("running units", () => {
     expect((await getUnit(db, back.id))!.state).toBe("done");
   });
 
-  it("holds a unit that would pass the client's budget, and says so",
+  it("runs a unit past the expected daily spend: money never stops (4ys)",
     async () => {
       const { db, now, o } = await rig(() => ({ ok: true, costMicros: 600 }),
         1, 600);
@@ -71,9 +71,10 @@ describe("running units", () => {
       await workRound({ ...o, settings: { ...QUEUE_DEFAULTS,
         perKind: 1 } });
       const held = [(await getUnit(db, "u1"))!, (await getUnit(db, "u2"))!]
-        .filter((u) => u.state === "held");
-      expect(held).toHaveLength(1);
-      expect(held[0]!.heldReason).toMatch(/budget.*operator/);
+        .filter((u) => u.state === "done");
+      expect(held).toHaveLength(2);
+      expect((await spendOf(db, "acme-co", gulfDay(now()))).spent)
+        .toBe(1200);
     });
 
   it("holds a request over a limit on its own, and lowers the rate on "
@@ -132,5 +133,18 @@ describe("the payment gate", () => {
     await workRound(o);
     expect((await getUnit(db, "u1"))!.state).toBe("done");
     expect(asked).toBe(0);
+  });
+
+  it("says once that a unit stopped, after its last try", async () => {
+    const { db, now, o } = await rig(() => ({ ok: false, retryable: true,
+      cause: "no scope stored" }));
+    await setLimits(db, lim(100_000));
+    const said: string[] = [];
+    const all = { ...o, onStopped: async (u: { id: string },
+      cause: string) => { said.push(`${u.id} ${cause}`); } };
+    await add(db, now, "u1");
+    for (let i = 0; i < 6; i++) { await workRound(all); now.add(3600e3); }
+    expect((await getUnit(db, "u1"))!.state).toBe("failed");
+    expect(said).toEqual(["u1 no scope stored"]);
   });
 });

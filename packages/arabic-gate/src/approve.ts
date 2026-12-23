@@ -8,6 +8,7 @@
 import {
   marketingEngineFaults, marketingRewriteDrift,
 } from "./engine-checks";
+import type { MarketingKeptBrand } from "./brand-kept";
 import {
   parseReview, parseRewrite, reviewTask, rewriteTask,
   type RefFinding, type ReviewAnswer,
@@ -102,7 +103,7 @@ const hasArabic = (l: MarketingArabicLine) =>
 
 async function evaluate(n: number, all: readonly MarketingArabicLine[],
   drift: MarketingArabicFinding[], known0: readonly string[],
-  earlier: readonly string[],
+  kept: MarketingKeptBrand | undefined, earlier: readonly string[],
   d: MarketingApprovalDeps,
   now: () => string): Promise<{ round: Round; faults: Fault[];
   unreadable?: string }> {
@@ -114,7 +115,7 @@ async function evaluate(n: number, all: readonly MarketingArabicLine[],
       !known.has(norm(f.excerpt))) } : r);
   let k = 0;
   const ref = () => `F${++k}`;
-  const engine = [...marketingEngineFaults(lines), ...drift]
+  const engine = [...marketingEngineFaults(lines, kept), ...drift]
     .map((f) => tag(f, ref()));
   const tools = runs.map((r) => ({ tool: r.tool, ran: r.ran,
     ...(r.ran ? {} : { why: r.why }),
@@ -149,11 +150,34 @@ async function evaluate(n: number, all: readonly MarketingArabicLine[],
   return { round, faults: [] };
 }
 
+/** What a rewritten line is compared with. A line a reader faulted
+ * against its English is meant to change, and both readers read it again,
+ * so the corrected line stands for itself; with no English to read
+ * against, it is the reader's own correction. Any other line is held to
+ * the words it came with (22 December: the editor asked for a missing
+ * clause and this check refused it, twice, so the text was lost). */
+function comparedWith(was: MarketingArabicLine, now: MarketingArabicLine,
+  asked: readonly Fault[]): MarketingArabicLine {
+  const its = asked.filter((f) => f.line === was.id);
+  if (its.length === 0) return was;
+  if (was.en !== undefined) return now;
+  const fix = its.find((f) => f.fix)?.fix;
+  return fix ? { ...was, ar: fix } : was;
+}
+
+/** Arabic that opens with a Latin name is set right to left by a mark:
+ * code puts it, no round is spent on asking the writer for it. */
+const led = (l: MarketingArabicLine): MarketingArabicLine =>
+  (/^\s*[A-Za-z]/u.test(l.ar) && hasArabic(l)
+    ? { ...l, ar: `\u200F${l.ar.trimStart()}` } : l);
+
 /** Runs the whole gate on one text and returns the record. */
 export async function marketingArabicApproved(
   input: { subject: string; lines: readonly MarketingArabicLine[];
     /** Words the checkers may not judge, such as a brand's spelling. */
-    known?: readonly string[] },
+    known?: readonly string[];
+    /** A brand kept in Latin letters (LEDGER 4pu): no Arabic spelling. */
+    keptBrand?: MarketingKeptBrand },
   d: MarketingApprovalDeps,
 ): Promise<MarketingApprovalResult> {
   if (d.editor.model === d.second.model) {
@@ -162,13 +186,15 @@ export async function marketingArabicApproved(
   const now = d.now ?? (() => new Date().toISOString());
   let lines = input.lines.map((l) => ({ ...l }));
   let drift: MarketingArabicFinding[] = [];
+  let base = input.lines;
   const rounds: Round[] = [];
   let held: string | undefined;
   const earlier: string[] = [];
   for (let n = 0; n <= MARKETING_ARABIC_MAX_REWRITES; n++) {
     let r;
     try {
-      r = await evaluate(n, lines, drift, input.known ?? [], earlier, d,
+      r = await evaluate(n, lines, drift, input.known ?? [], input.keptBrand,
+        earlier, d,
         now);
     } catch (e) {
       if (!(e instanceof SeatDown)) throw e;
@@ -183,13 +209,28 @@ export async function marketingArabicApproved(
       held = `${r.faults.length} fault(s) stand after ${n} rewrites`;
       break;
     }
-    const next = parseRewrite(await d.writer.ask(rewriteTask(lines,
-      r.faults)), lines, new Set(r.faults.map((f) => f.line)));
+    let reply: string;
+    try {
+      reply = await ask(d.writer, rewriteTask(lines, r.faults));
+    } catch (e) {
+      if (!(e instanceof SeatDown)) throw e;
+      held = e.message;
+      break;
+    }
+    const said = parseRewrite(reply, lines,
+      new Set(r.faults.map((f) => f.line)));
+    const next = said?.map(led);
     if (!next) { held = "the writer answered in no readable form"; break; }
+    const gone = lines.filter((l, i) => hasArabic(l) && !hasArabic(next[i]!));
+    if (gone.length > 0) {
+      held = `the writer left no Arabic in ${gone.map((l) => l.id).join(", ")}`;
+      break;
+    }
     r.round.rewrittenBy = { seat: d.writer.seat,
       model: d.writer.model };
-    drift = next.flatMap((l, i) => marketingRewriteDrift(
-      input.lines[i]!, l));
+    const asked = r.round.reviews.flatMap((v) => v.faults);
+    base = base.map((l, i) => comparedWith(l, next[i]!, asked));
+    drift = next.flatMap((l, i) => marketingRewriteDrift(base[i]!, l));
     earlier.push(...r.faults.map((f) => `[${f.line}] ${f.fault}`));
     lines = next;
   }

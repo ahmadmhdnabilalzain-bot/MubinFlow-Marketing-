@@ -1,0 +1,56 @@
+Round 2, unit engine: live run of the real code, 23 December 2026.
+Stand-ins only: no paid call, nothing sent or posted.
+
+## creator post, paid
+{"text":"#ad We loved the coffee","outcome":"pass","rules":[]}
+## creator post, paid
+{"text":"Winter 
+promotion","outcome":"read","rules":["endorsement:disclosure-doubtful"]}
+## creator post, paid
+{"text":"هدية من 
+المقهى","outcome":"read","rules":["endorsement:disclosure-doubtful"]}
+## claim with evidence
+{"text":"The best coffee in Dubai.","outcome":"pass","rules":[]}
+## claim with evidence
+{"text":"The best service in 
+Dubai.","outcome":"hold","rules":["claims:superlative-without-evidence"]}
+## message, full record
+{"text":"Hello","outcome":"pass","rules":[]}
+## message, no channel
+{"text":"Hello","outcome":"hold","rules":["consent:basis-needs-record"]}
+## sector retail
+{"text":"Book today","outcome":"pass","rules":[]}
+## sector property
+{"text":"Book today","outcome":"hold","rules":["policy:approval-missing"]}
+## sector space-mining
+{"text":"Book today","outcome":"hold","rules":["policy:sector-unknown"]}
+## back schedule over Eid
+{"startBy":"2027-03-04","dueOn":"2027-03-15","publicHolidays":[{"date":"2027-0
+3-08","name":"Eid al-Fitr","estimate":true},{"date":"2027-03-09","name":"Eid 
+al-Fitr","estimate":true},{"date":"2027-03-10","name":"Eid 
+al-Fitr","estimate":true},{"date":"2027-03-11","name":"Eid 
+al-Fitr","estimate":true},{"date":"2027-03-12","name":"Eid 
+al-Fitr","estimate":true}]}
+## National Day
+{"date":"2026-12-02","name":"National Day (Eid Al Etihad)","estimate":false}
+## alarm raised 1 Dec, answer by
+"2026-12-04T06:00:00.000Z"
+## 4 comments, 4 people
+[]
+## 5 comments, 3 people
+[1]
+## 1 safety comment
+[2]
+## feed, no date passed
+[["image-small","warning","the image is 300 by 300; the minimum is 500 by 500 
+(enforced from 2027-01-31)"]]
+## silence sweep (marketing host with stand-in ports)
+A piece with nothing against it was released by silence; one held
+for a flag and one under a platform hold stayed awaiting, and the
+client's sent list stayed empty.
+## concept preview past three times its estimate (stand-in calls)
+NOTICE to the team: concept-preview of job INT-test has cost USD 0.32 so far, 
+three times or more its estimate of USD 0.10. Running: concept council-1, 
+round 1. The run goes on.
+All rounds ran to the bounded number of remakes; the next concept
+was still made and passed.

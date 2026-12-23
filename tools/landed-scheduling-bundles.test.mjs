@@ -43,28 +43,30 @@ test('peak-time step and posting-only access are stated', () => {
   assert.match(play, /own best hours/);
   assert.match(play, /recheck monthly/);
   assert.match(play, /gulf standard time/);
-  assert.match(play, /posting rights only/);
+  assert.match(play, /posting rights, and read-only numbers/);
   assert.match(play, /no comment\s+replies/);
   assert.match(play, /no ad spend/);
   assert.match(play, /posted against planned/);
 });
 
-test('the costing example shows cost, the fixed price and the margin', () => {
+test('the costing example totals its own lines and prices nothing', () => {
   const t = read(SHEET);
-  const rate = 3.6725;
   const claude = 0.847 + 16 * 0.453 + 0.618;
-  for (const [band, aed] of [[6, 142.16], [3, 87.08]]) {
-    const usd = Math.round((5 * band + claude) * 100) / 100;
-    assert.ok(Math.abs(usd * rate - aed) <= 0.011, `${band}: ${usd * rate}`);
-  }
+  assert.equal(Math.round((5 * 6 + claude) * 100) / 100, 38.71);
   assert.match(t, /5 connected accounts x USD 6\.00: 30\.00/);
   assert.match(t, /schedule x16 pieces at 0\.453: 7\.248/);
-  assert.match(t, /Total: USD 38\.71\. In AED: 142\.16\./);
-  assert.match(t, /fixed \*\*AED 800\*\* a period/);
-  assert.match(t, /Margin AED 657\.84/);
-  assert.match(t, /no VAT charged/i);
+  assert.match(t, /Total: USD 38\.71\./);
+  assert.match(t, /Price: none of its own/);
+  assert.doesNotMatch(t, /AED ?\d/);
+  assert.match(t, /no VAT line/i);
   assert.doesNotMatch(t, /gross AED 756|Times five/);
-  assert.ok(142.16 * 2 < 800, 'the cost is under half the fixed price');
+  const lines = t.split('## Lines')[1].split('Total:')[0]
+    .replace(/\s+/g, ' ');
+  const amounts = [...lines.matchAll(/(?:: |at [\d.]+: |once: )([\d.]+)/g)]
+    .map((m) => Number(m[1]));
+  assert.equal(amounts.length, 5, 'every cost line is read');
+  const sum = amounts.reduce((a, b) => a + b, 0);
+  assert.equal(Math.round(sum * 100) / 100, 38.71);
 });
 
 test('each pack service list names all three new offers', () => {
@@ -91,21 +93,19 @@ test('each pack service list names all three new offers', () => {
   assert.match(bundle, /pass-through/);
 });
 
-test('no pack line says the content package posts', () => {
-  const bad = new RegExp('content package[^.\\n]{0,60}'
-    + '\\b(posts it|will post|posts for|posts the)', 'i');
-  for (const p of walk(path.join(root, 'skills'))) {
-    const text = fs.readFileSync(p, 'utf8').replace(/\n(?=\S)/g, ' ');
-    assert.doesNotMatch(text, bad, p);
-  }
+test('the content service schedules and publishes (4ul, 4un)', () => {
+  // replaces the old line that the content package does not post; the
+  // wrong claims are scanned in tools/socpack-4un.test.mjs
   const hand = flat(read(
     'skills/social-media-manager/playbooks/content-package-handoff.md'));
-  assert.match(hand, /does not post/);
+  assert.match(hand, /connected accounts/);
+  assert.match(flat(read(PLAY)), /schedules and publishes/);
 });
 
 test('campaigns are the fixed ads service, not x 20 (4gr, 4hq)', () => {
   const skill = flat(read('skills/costing-analyst/SKILL.md'));
-  assert.match(skill, /paid ads management is one service at aed 3,000/);
+  assert.match(skill, /ads management is one service with its replies, price/);
+  assert.match(skill, /not set, quoted/);
   assert.doesNotMatch(skill, /campaign work is cost x 20/);
   const bundle = flat(read(
     'skills/costing-analyst/playbooks/estimate-a-package.md'));
@@ -116,9 +116,9 @@ test('no pack prices campaign work at x 20; the price is the sheet (4gr)',
   () => {
     const x20 = /campaign[^.\n]{0,80}(\bx|×|times) ?20\b/i;
     const prices = JSON.parse(read('org/prices.json'));
-    const ads = (prices.items ?? prices.prices ?? prices)
-      .find((p) => p.id === 'paid-ads');
-    assert.equal(ads.price, 3000);
+    // the ads service has no fixed price (4un, 4uo); scheduling none (4ul)
+    const ids = (prices.items ?? prices.prices ?? prices).map((p) => p.id);
+    assert.ok(!ids.includes('paid-ads') && !ids.includes('scheduling'));
     for (const pack of ['costing-analyst', 'ppc-specialist',
       'account-manager', 'performance-lead', 'client-onboarding']) {
       for (const p of walk(path.join(root, 'skills', pack))) {

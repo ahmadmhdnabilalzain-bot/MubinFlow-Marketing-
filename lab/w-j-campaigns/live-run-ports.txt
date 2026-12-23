@@ -1,0 +1,29 @@
+LIVE RUN of the real doors on a real queue and fakes (cost USD 0)
+secret read by name only: ["zernio-key"]
+2026-12-21T06:00:00Z  pieces read from the social order; posts queued
+   -> campaign:waiting-client
+   units: reel-1: queued; post-2: queued; post-3: not queued; post-4: not queued
+   worker round 1 (unpaid): ran 2; posts at the fake: 0
+   reel-1: held (payment: unpaid)
+   post-2: held (payment: unpaid)
+   (post-3 was never approved; post-4 was approved by silence at 46 hours, which the engine's rule refuses: held, not queued)
+   payment arrives; worker round 2: ran 2; posts at the fake: 2
+2026-12-21T07:00:00Z  the order takes the results in; the campaign is proposed
+   -> campaign:waiting-client
+   proposed: {"id":"o1-c1","adAccountId":"ad1","objective":"engagement","postId":"post-1","dailyAed":50,"days":4,"startDate":"2026-12-22","sendsTo":"https://bakery.example/menu"}
+   a stranger's tap: {"ok":false,"why":"another client is signed in"}
+   the client's tap:  {"ok":true}
+2026-12-21T08:00:00Z  campaign started as approved
+   -> monitor:done
+   campaigns at the fake: 1
+   files uploaded once for the same bytes: 1 upload for 2 posts; attached: ["https://cdn.fake/m1","https://cdn.fake/m1"]
+   what storage was sent: [{"type":"image/png","bytes":16}]
+   any call naming an account of ours: false
+   with live off: refused: post refused: instagram needs a picture or a video; posts at the fake unchanged: true
+
+Messages queued for the client:
+   [schedule/o1/calendar/4] Your posting calendar is ready: 4 posts, the first on 2026-12-21 12:30. Each one goes out only after you approve it.
+   [schedule/o1/campaign-ask/o1-c1] We suggest boosting one post for 4 days at AED 50 a day, from your own ad account. Nothing is spent until you approve it.
+   [schedule/o1/held/post-4/silence-early] The post "post-4" was not sent: it did not pass our checks. We are fixing it.
+   [schedule/o1/posted/post-2] The post "post-2" is scheduled for 2026-12-21 19:30 (Gulf time) on your own account.
+   [schedule/o1/posted/reel-1] The post "reel-1" is scheduled for 2026-12-21 12:30 (Gulf time) on your own account.

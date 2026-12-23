@@ -1,5 +1,5 @@
 import type { RuleSpec } from "../types";
-import { arTerms, arx, enTerms, enx, pat } from "../words";
+import { arClaims, arx, enTerms, enx, pat } from "../words";
 
 const RISK = "promise the copy cannot keep for every reader";
 
@@ -18,7 +18,7 @@ export const health: RuleSpec = {
       + "pounds) in"), `weight-loss promise: ${RISK}`),
     pat(enx("prevents? (?:cancer|diabetes|disease|infection|covid)"),
       `prevention claim: ${RISK}`),
-    pat(arTerms(["يعالج", "تعالج", "علاج نهائي", "يشفي", "تشفي",
+    pat(arClaims(["يعالج", "تعالج", "علاج نهائي", "يشفي", "تشفي",
       "شفاء تام", "بدون آثار جانبية", "بلا آثار جانبية",
       "معجزة", "يحرق الدهون", "تحرق الدهون", "مثبت سريريا",
       "ثبت سريريا", "نتائج مضمونة", "يقوي المناعة",
@@ -42,12 +42,16 @@ export const finance: RuleSpec = {
     `finance promise: ${RISK}`),
     pat(enx("\\d+(?:\\.\\d+)?\\s?% (?:return|returns|roi|profit|"
       + "interest|yield)"), `return figure: ${RISK}`),
-    pat(arTerms(["أرباح مضمونة", "عوائد مضمونة", "عائد مضمون",
+    pat(arClaims(["أرباح مضمونة", "عوائد مضمونة", "عائد مضمون",
       "ربح مضمون", "بدون مخاطر", "بلا مخاطر", "خال من المخاطر",
       "ضاعف أموالك", "دخل سلبي", "الحرية المالية",
       "ثراء سريع", "اكسب المال بسرعة"]),
     `وعد مالي: ${RISK}`),
     pat(arx("\\d+(?:\\.\\d+)?\\s?% (?:عائد|ربح|أرباح|فائدة)"),
       `رقم عائد: ${RISK}`),
+    // The usual Arabic order: the noun, then the figure.
+    pat(arx("(?:عائد|عوائد|ربح|أرباح|فائدة)(?:هم|ها|ه|كم|ك|نا)?(?: سنوي(?:ا)?)?"
+      + "(?: (?:يصل|تصل) (?:إلى|الى)| بنسبة)? \\d+(?:\\.\\d+)?\\s?%"),
+    `رقم عائد: ${RISK}`),
   ],
 };

@@ -7,10 +7,12 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import {
-  generate, checkAgents, writeAgents, linkedPacks, HOME_PACKS,
+  generate, checkAgents, writeAgents, linkedPacks, HOME_PACKS, MAKERS,
 } from './build-agents.mjs';
 import { bodySchema, jsonText } from './lib/build-shapes.mjs';
 import { scalarLines } from './lib/build-yaml.mjs';
+import { fileLineCaps, LINES_CAP } from './lib/line-caps.mjs';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'tools/build-agents.mjs');
@@ -137,17 +139,17 @@ test('the body is router, habits, role, then the digest', () => {
   assert.ok(at('## Pack router') < at('## House habits'));
   assert.ok(at('## House habits') < at('## Owner rules'));
   assert.ok(at('## Owner rules') < at('## Your role'));
-  assert.match(body, /Price = the owner's fixed prices below/);
+  assert.match(body, /Pricing is parked: never quote/);
   assert.doesNotMatch(body, /cost sheet x 5/);
-  assert.match(body, /paid ads\s+management 3,000/);
-  assert.match(body, /\[4gg, 4ea, 4ml\]/);
-  assert.match(body, /\[4fq\]/);
+  assert.match(body, /Websites and logos: two rounds/);
+  assert.match(body, /\(4qr, 4rq\)/);
+  assert.match(body, /\(4fq\)/);
   assert.match(body, /open the playbook for this task\s+type/);
   assert.ok(at('## Your role') < at('## Core protocol'));
   assert.ok(at('## Core protocol') < at('## Hard rules'));
   assert.ok(at('## Hard rules') < at('## Protocol digest'));
   assert.match(body, /call\s+`knowledge_search`/);
-  assert.match(body, /say "smart", never "AI"/);
+  assert.match(body, /Say "smart", never "AI"/);
   assert.match(body, /to its last\s+line/);
   assert.match(body, /Close by shape: A number: what it changes/);
   assert.match(body, /Exact values: Before an exact value/);
@@ -328,7 +330,9 @@ test('the real files carry the tools and no shell', () => {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['ad_build', 'ad_math', 'alarm_answer',
-      'artifact_read', 'artifact_submit', 'brand_kit', 'comment_moderate',
+      'artifact_check', 'artifact_patch', 'artifact_read',
+      'artifact_submit', 'brand_kit',
+      'comment_moderate',
       'consult', 'consult_answer', 'escalate', 'film_finish', 'hour_to_post',
       'intake_read', 'learning_note', 'lesson_decide', 'lesson_list',
       'lesson_propose',
@@ -465,7 +469,7 @@ test('the real shape files cover every artifact and name its keys', () => {
 });
 
 test('every agent file attaches the shapes skill', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const text = fs.readFileSync(
       path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
     assert.match(text, /\n {2}- "\.\.\/\.\.\/skills\/document-shapes"\n/);
@@ -511,12 +515,13 @@ test('an agent that holds motion-design also gets studio-catalogue', () => {
 });
 
 test('the real agents that hold motion-design get studio-catalogue', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const text = fs.readFileSync(
       path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
     const motion = text.includes('  - "../../skills/motion-design"\n');
+    const holds = motion || MAKERS.includes(id) || id === 'creative-director';
     assert.equal(
-      text.includes('  - "../../skills/studio-catalogue"\n'), motion, id);
+      text.includes('  - "../../skills/studio-catalogue"\n'), holds, id);
   }
 });
 
@@ -546,7 +551,7 @@ test('the real agents that hold motion-design hold the shared skills', () => {
   const held = ['_bridge', 'explainer-default', 'explainer-engaging',
     'explainer-high-energy', 'lottiefiles-motion-design',
     'product-launch-motion', 'sound-effects'];
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const text = fs.readFileSync(
       path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
     const motion = text.includes('  - "../../skills/motion-design"\n');
@@ -570,11 +575,11 @@ function realFile(id) {
   return { text, body: lines.slice(end + 1) };
 }
 
-// 105: the judge-standards pack (LEDGER 4ok) wraps the creative
-// director's router list by one more line.
-test('real files: the role is in the first 105 lines of the body', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
-    const head = realFile(id).body.slice(0, 105).join('\n');
+// 125: the judge-standards pack (LEDGER 4ok) and the craft packs of the
+// makers (the reviewers hold them all) wrap the director's router list.
+test('real files: the role is in the first 125 lines of the body', () => {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
+    const head = realFile(id).body.slice(0, 125).join('\n');
     assert.match(head, /## Your role/, id);
     assert.match(head, /You report to:|a person is above you/, id);
     assert.match(head, /- You make: /, id);
@@ -583,7 +588,7 @@ test('real files: the role is in the first 105 lines of the body', () => {
 });
 
 test('real files: no body over 600 lines, none repeats the protocol', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const { text, body } = realFile(id);
     assert.ok(body.length <= 600, `${id} body is ${body.length} lines`);
     assert.ok(!text.includes('## 6. Release'), id);
@@ -677,9 +682,10 @@ test('the digest says work the reviewer asked to change goes back', () => {
   assert.match(body, /reviewed\s+and\s+asked\s+to\s+change\s+goes\s+back/);
 });
 
-const RULE_IDS = ['4ml', '4bh', '4de', '4gr', '4fz', '4gc', '4ga', '4gg',
-  '4ea', '4ft', '4gi', '4gh', '4gk', '4hb', '4gl', '4gm', '4gq', '4er',
-  '4cx', '4fq', '4hj', '4hq', '4hr', '4hs', '4ik'];
+const RULE_IDS = ['4qq', '4qy', '4qs', '4qx', '4qr', '4qt', '4qw',
+  '4qp', '4qz', '4gr', '4rm', '4gi', '4gh', '4gk', '4hb', '4uk', '4ul',
+  '4un', '4uo', '4fq', '4hq', '4ik', '4ry', '4rg', '4rl', '4lq', '4ru',
+  '4kl', '4sv', '4uc'];
 const realAgents = () => fs.readdirSync(path.join(ROOT, 'agents'))
   .map((d) => path.join(ROOT, 'agents', d, 'agent.md'))
   .filter((p) => fs.existsSync(p));
@@ -769,7 +775,7 @@ test('every front matter parses to the object the generator builds', () => {
 });
 
 test('line 3 names the line where the instructions start', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const lines = fs.readFileSync(
       path.join(ROOT, `agents/${id}/agent.md`), 'utf8').split('\n');
     const n = Number(/AT LINE (\d+):/.exec(lines[2])[1]);
@@ -786,20 +792,35 @@ test('flow style: input schemas are wrapped and indented under the key', () => {
 });
 
 // Every agent carries every platform tool's schema in its front matter,
-// so each new tool adds its block to all files; the cap keeps that
-// growth visible rather than fixed.
-test('an agent file is at most 1300 lines', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
-    const n = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
-      'utf8').split('\n').length;
-    assert.ok(n <= 1300, `${id} has ${n} lines`);
+// so each new tool adds its block to all files. Owner rule 4yi: a size
+// cap is measured and monitored, never a stop (tools/lib/line-caps.mjs).
+test('agent file lines are monitored, never a stop', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'caps-'));
+  const file = path.join(dir, 'org', 'line-caps.json');
+  const m = fileLineCaps(ROOT, file);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), m);
+  assert.match(m.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(m.cap, LINES_CAP);
+  const ids = fs.readdirSync(path.join(ROOT, 'agents')).sort();
+  assert.deepEqual(Object.keys(m.lines).sort(), ids);
+  for (const n of Object.values(m.lines)) {
+    assert.ok(Number.isInteger(n) && n > 0);
   }
+  // unchanged figures keep their date; a file over the cap only warns
+  fs.writeFileSync(file, JSON.stringify({ ...m, date: '2000-01-01' }));
+  assert.equal(fileLineCaps(ROOT, file).date, '2000-01-01');
+  const long = path.join(dir, 'agents', 'long');
+  fs.mkdirSync(long, { recursive: true });
+  fs.writeFileSync(path.join(long, 'agent.md'), '\n'.repeat(LINES_CAP));
+  const warned = t.mock.method(console, 'warn', () => {});
+  fileLineCaps(dir, file);
+  assert.match(warned.mock.calls[0].arguments[0], /long has 1321 lines/);
 });
 
 test('every agent file lists every never item id', () => {
   const never = JSON.parse(fs.readFileSync(
     path.join(ROOT, 'org/release-policy/never.json'), 'utf8')).never;
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const text = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
       'utf8');
     for (const n of never) {

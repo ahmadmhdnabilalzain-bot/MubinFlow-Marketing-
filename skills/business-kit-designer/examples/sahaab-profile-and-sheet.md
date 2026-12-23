@@ -17,7 +17,7 @@ standard band (14 pages) in two editions.
   on its sheet.
 - Client's own steps: printing, sending the profile, any approval from
   the health regulator for advertising wording.
-- Revision: one included round; more by change order.
+- Revision: two included rounds; more by new order.
 
 ## The data sheet (extract)
 
@@ -25,7 +25,7 @@ standard band (14 pages) in two editions.
 - Version: 2, 2026-12-14
 - Signer: Dr Reem, medical director (named by the client)
 - Legal name EN: Sahaab Skin Clinic | clinic-licence.pdf | confirmed
-- Legal name AR: عيادة سحاب للجلدية [AU pending] | clinic-licence.pdf |
+- Legal name AR: عيادة سحاب للجلدية | clinic-licence.pdf |
   confirmed (gloss: Sahaab Clinic for Dermatology)
 - Licence number: FAKE-0000-01 | clinic-licence.pdf | to confirm
 - Issuing authority: as the licence states | to confirm
@@ -101,8 +101,8 @@ before the client saw a proof. Its answer is attached to the job record.
 We laid out what you gave us. You are responsible for what it says and
 for what your licence allows. We have not checked it against any
 authority and make no claim that it is approved or compliant.
-Printing and sending are yours. [AU pending] on the Arabic lines until
-the attested-usage sheet is attached.
+Printing and sending are yours. Arabic goes through the Arabic
+gate (4me).
 
 ## Checks run
 

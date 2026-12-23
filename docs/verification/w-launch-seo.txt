@@ -1,0 +1,88 @@
+W-LAUNCH-SEO: one seo-geo client, sign-up to the renewal notice
+(tests/journeys/seo-launch.test.ts, production door; English and Arabic)
+
+Stood in (recorded): the approving seat's judgement and the month
+report's writer (4sm); the site audited is a small one on this machine,
+read with real HTTP. No paid call, nothing published, nobody contacted.
+Printed story of the walk (GU_PROOF_FILE):
+
+[en] sign-up by e-mail code ok; SEO and GEO chosen; order demo-bakery-8b81c0-2026-12-20-45d
+[en] form: site, sector food, areas dubai + sharjah, goals enquiries + ai-answers; bad entries and a second filing refused; the order holds the brief and waits for payment
+[en] signed payment verified; start unit: {"state":"done","result":{"started":"demo-bakery-8b81c0-2026-12-20-45d"}}
+[en] audit read: 3 findings, 3 changes in the plan; steps: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > preview
+[en] plan (en): No Arabic pages found; robots.txt could not be read; No sitemap found
+[en] preview mailed (en): "Your change set is ready to read. Sign in to see it, then approve it or send your comments. You have" link /client/messages?piece=search%2Fdemo-bakery-8b81c0-2026-12-20-45d
+[en] revision round used: 1; second preview mailed
+[en] approved by the client; pack of 6 files, zip search-pack.zip
+[en] BREAK SEO-L3 month report: written from the brief and the steps; rank and AI-answer checks in its facts: false
+[en] every one of 6 lines the client was sent reads in en
+[en] renewal notice for month 2: at the start {"ok":true,"sent":false}; four days before the period ends {"ok":true,"sent":true}
+[en] order rules at the end: []
+[ar] sign-up by e-mail code ok; SEO and GEO chosen; order demo-bakery-b19e73-2026-12-20-45d
+[ar] form: site, sector food, areas dubai + sharjah, goals enquiries + ai-answers; bad entries and a second filing refused; the order holds the brief and waits for payment
+[ar] signed payment verified; start unit: {"state":"done","result":{"started":"demo-bakery-b19e73-2026-12-20-45d"}}
+[ar] audit read: 3 findings, 3 changes in the plan; steps: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > preview
+[ar] plan (ar): No Arabic pages found; robots.txt could not be read; No sitemap found
+[ar] preview mailed (ar): "Your change set is ready to read. Sign in to see it, then approve it or send your comments. You have" link /client/messages?piece=search%2Fdemo-bakery-b19e73-2026-12-20-45d
+[ar] revision round used: 1; second preview mailed
+[ar] approved by the client; pack of 6 files, zip search-pack.zip
+[ar] BREAK SEO-L3 month report: written from the brief and the steps; rank and AI-answer checks in its facts: false
+[ar] every one of 6 lines the client was sent reads in ar
+[ar] renewal notice for month 2: at the start {"ok":true,"sent":false}; four days before the period ends {"ok":true,"sent":true}
+[ar] order rules at the end: []
+[ar] BREAK SEO-L1 13 client lines are served in English: the group has no Arabic gate record
+
+What the client sees at each step (asserted in the test, both languages)
+- sign-up: e-mail code, then SEO and GEO (service search-optimisation).
+- form (/start/seo, new): site address, sector, areas in the UAE (up to
+  five), goals (up to three). Bad entries are refused with the field
+  named; a second filing is refused; the filed form starts the order
+  and is the client's brief and read-back.
+- checkout and paid: the page is refused before the brief is confirmed;
+  a forged event is refused; the signed event pays; the unit starts.
+- audit and plan: four audits read the site; the plan lists each fix
+  with a title and fix text in both languages (t.line asserts each).
+- fixes shown: one preview mail with a link to a route of the app.
+- revision: one round used; the set is written, judged and shown again
+  (two previews mailed).
+- approval: client approves; hand-over zip with guides in both
+  languages; month report reaches the log; the writer is given the
+  form's sector, areas and goals.
+- renewal: the notice is sent when called four days before the period
+  ends (and not at the start of it).
+
+Breaks found
+id      break                                               status
+SEO-L0  No search form existed: the order started only      FIXED
+        from a chat, which never asked sector, areas in the
+        UAE or goals. Added packages/host-prod/src/
+        search-form.ts (checks, once-only filing, order
+        start), apps/web/src/app/start/seo/{page,actions,
+        words}.ts(x), apps/web/src/server/data/
+        search-form-write.ts; the order keeps the brief
+        (search-order.ts, search-jobs.ts), the month
+        report writer is told it (search-doors.ts).
+SEO-L1  The client's search lines are served in English in   LEFT FOR LEAD
+        Arabic: group "search" has no Arabic gate record
+        (org/client-arabic/gated.json; paid gate run:
+        node tools/arabic-gate.mjs run client:search).
+        13 lines in the Arabic walk. The test holds the
+        gap exactly while the gate is missing.
+SEO-L2  The plan has fixes only; "pages to write" (for the   LEFT FOR LEAD
+        sector and areas) is not built. Needs new client
+        lines in org/client-arabic/{en,ar}.json (out of
+        scope) and the gate; the form now holds the data.
+SEO-L3  The month report has no rank or AI-answer checks:    LEFT FOR LEAD
+        packages/host-prod/src/search-doors.ts:132 gives
+        the writer the site, steps and brief only. A rank
+        or AI-answer source costs money: owner's decision.
+SEO-L4  Nothing calls billing.renewal on the clock:          LEFT FOR LEAD
+        packages/marketing/src/marketing/services/
+        billing-renewal.ts:23 sends when called (proved),
+        but no job or handler calls it (same as SOC-L5).
+SEO-L5  The form page's own words (EN and AR, words.ts)      LEFT FOR LEAD
+        are not in the gated store; an Arabic review is
+        due as for the social form page.
+SEO-L6  The site address check refuses private hosts (IPs,   NOTE
+        localhost, .local); the chat path (siteOf) does not.
+        Left as is: the chat path is out of scope.

@@ -1,0 +1,40 @@
+{
+ "path": "lab/cap-map/video-a/va-animatic/animatic.mp4",
+ "seconds": 20,
+ "fps": 30,
+ "shots": [
+  {
+   "id": "s1-1",
+   "start": 0,
+   "end": 3
+  },
+  {
+   "id": "s1-2",
+   "start": 3,
+   "end": 7
+  },
+  {
+   "id": "s1-3",
+   "start": 7,
+   "end": 9
+  },
+  {
+   "id": "s1-4",
+   "start": 9,
+   "end": 12.5
+  },
+  {
+   "id": "s2-1",
+   "start": 12.5,
+   "end": 15.5
+  },
+  {
+   "id": "s2-2",
+   "start": 15.5,
+   "end": 20
+  }
+ ],
+ "audio": null,
+ "probedSeconds": 20,
+ "shotSeconds": 20
+}

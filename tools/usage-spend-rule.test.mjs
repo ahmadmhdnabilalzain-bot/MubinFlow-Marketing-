@@ -1,6 +1,7 @@
 // The gateway and the owner's spend rule (LEDGER 4qb, am-31, am-32):
 // a no-cap rule lifts the cap test, a half-written one does not, and
 // the free `capRefusal` answers what the gateway would.
+import './lib/gate-testkit.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -15,8 +16,10 @@ const real = globalThis.fetch;
 const rule = { cap: "none", until: "order-finished", by: "Ahmad",
   said: "No cap until the order is finished.", date: "2026-12-19" };
 let root, dir, sent;
+// a fal call that is not a render from a prompt (a render names its plan
+// call, 4tz): the spend rule is what these tests read
 const call = () => gatedFetch(FAL, { method: "POST",
-  body: JSON.stringify({ prompt: "x" }) });
+  body: JSON.stringify({ image_url: "https://x.test/a.png" }) });
 const as = (spend, fn) => withUsage({ job: "INT-spend", step: "step",
   role: "r", root, spend }, fn);
 

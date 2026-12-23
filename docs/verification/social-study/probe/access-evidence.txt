@@ -1,0 +1,72 @@
+Access probe evidence, 2026-12-20. Logged out, from the session's own
+network, headless Chromium (Playwright) and curl. Handles removed.
+Order is the order things happened.
+
+1. Instagram profile page, logged out, mobile user agent
+   run 1: 2 profile pages (restaurant A, clinic A) opened: name,
+          followers, bio and a 3-column grid with a "See full profile
+          in the app" dialog. DOM held 0 anchors: no post address can
+          be read from this page.
+   run 2: third load: no grid; a scroll redirected to
+          /accounts/login/?next=...&is_from_rle  (rle = rate limit)
+   run 3: every profile load redirects to login, mobile and desktop,
+          10 s of watching: path /accounts/login/ for all 10 s.
+   run 4: HTTP 429 on the profile address, then 302 to login by curl.
+   still walled when last tried, about 70 minutes after the first load.
+   Verdict: 2 clean profile loads from one address, then a wall that
+   lasted more than an hour. No bypass tried.
+
+2. Instagram profile embed  /<handle>/embed/   (not walled meanwhile)
+   200 in a headless browser while the profile page above was walled.
+   Gives: followers, post count, 6 newest tiles (pictures; alt text =
+   the caption's start; a play mark on reels).
+   Clicking a tile opens the post address (shortcode readable).
+   Raw page by curl is an empty shell: it needs a browser to run.
+
+3. Instagram post embed  /p/<code>/embed/captioned/  (also /reel/<code>/)
+   200, logged out. Gives: caption, like count, audio credit for reels,
+   date line, and for many reels a direct <video src> on the CDN
+   (scontent...cdninstagram.com/.../m86/...mp4): downloaded without
+   login, 3.9 MB and 10.5 MB, 720x1280, with an audio stream, 23 s and
+   27 s. A direct post page /reel/<code>/ also opens logged out (caption,
+   likes, comments line, date) and the reel plays in the browser (13 mp4
+   range responses, video src a blob).
+   Reels that carry licensed library audio gave no video src in 2 of 4
+   cases on the first profile (hypothesis: matches Meta's own note that
+   media_url is omitted for such reels; not proved).
+
+4. Load count with no wall on routes 2 and 3
+   About 13 page loads per profile (1 embed, 6 post addresses opened by
+   a click, 6 post embeds). 7 profile runs in about 90 minutes: about
+   90 loads, zero walls, zero 429 on the embed routes.
+
+5. Facebook
+   facebook.com/<page>/ and /<page>/posts : login redirect on the first
+   load, desktop and mobile user agent (6 of 6 tries).
+   facebook.com/plugins/page.php?href=<page url>&tabs=timeline :
+   200 logged out. Gives: name, followers, category, phone, and the
+   6 newest posts with text, date, reaction, comment and share counts,
+   and a play time on videos. No video file, no picture addresses used.
+   Worked for 3 of the pages tried (restaurant A 40K, gym A 27K,
+   restaurant B 6.1K followers). Returned a header only or nothing for
+   3 others (page names were guesses; not conclusive).
+
+6. TikTok
+   curl of /@handle: 200, page JSON (__UNIVERSAL_DATA_FOR_REHYDRATION__)
+   holds followers, likes, video count, bio, but no video list.
+   /oembed?url=.../@handle : 200 for existing accounts (a name only).
+   Headless browser: profile header renders, then
+   /api/post/item_list/ = 403 and /api/story/item_list/ = 403; the
+   grid says "Something went wrong"; 0 videos in 4 scrolls.
+   2 of 5 business handles tried exist on TikTok.
+   Verdict: counts yes, videos no, with our own means.
+
+7. Meta Graph API oembed (graph.facebook.com/v21.0/oembed_post): 400
+   "Param url is not a valid URI" without a token: a token is needed.
+   Not pursued (no app, no token: held, 4ic).
+
+8. Hosts reachable from the session: instagram.com, tiktok.com,
+   facebook.com, graph.facebook.com, queue.fal.run (with credential).
+   generativelanguage.googleapis.com is reachable but the session holds
+   no Google key (400 API_KEY_INVALID). api.scrapecreators.com answers
+   404 on the bare host. Nothing was changed in the environment.

@@ -1,0 +1,11 @@
+{
+ "note": [
+  "Technique files that state no fit or no misfit (LEDGER 4gx).",
+  "The two lists are empty since 2026-12-21: every file of the motion",
+  "catalogue and the Blender genres states what it fits and what it",
+  "does not. A file may not join a list; a new file with no fit and",
+  "misfit line fails tools/rules-u03.test.mjs."
+ ],
+ "the motion catalogue": [],
+ "the Blender genres": []
+}

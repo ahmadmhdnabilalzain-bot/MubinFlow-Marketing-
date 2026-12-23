@@ -124,7 +124,7 @@ Escape rate 0 of 4 = 0 per cent: none reached the client.
 | tool seats | 120 | 150 | 80 |
 
 Margin per client: Not known: freelancer invoices for November are due
-2026-12-04; margin = retainer less cost to serve. Price lists:
+2026-12-04; margin = package less cost to serve. Price lists:
 Not applicable: spend was read from the run log, not recalculated.
 Drivers: the four reworked items used 18 of the 38 runs (47 per cent).
 Levers chosen: cache the brand voice prefix; batch the weekly emails at
@@ -139,7 +139,7 @@ order: one change.
 
 | Change | Owner | Order or reason |
 |---|---|---|
-| Two Arabic story sets | `account-manager` | Reason: change order, paid first |
+| Two Arabic story sets | `account-manager` | Reason: new order, paid first |
 
 ## Changes reviewed
 

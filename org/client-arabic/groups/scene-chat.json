@@ -1,0 +1,23 @@
+{
+  "en": {
+    "colour": "colour",
+    "speed": "speed",
+    "density": "density",
+    "outside": [
+      "This chat moves only the colour, speed and ",
+      "density of the scene. I cannot change that ",
+      "here."
+    ],
+    "missing": "This scene has no {word} setting I can move."
+  },
+  "ar": {
+    "colour": "اللون",
+    "speed": "السرعة",
+    "density": "الكثافة",
+    "outside": [
+      "هذه المحادثة تغيّر لون المشهد وسرعته وكثافته فقط، ",
+      "ولا يمكنني تغيير ذلك هنا."
+    ],
+    "missing": "ليس في هذا المشهد إعداد {word} يمكنني تغييره."
+  }
+}

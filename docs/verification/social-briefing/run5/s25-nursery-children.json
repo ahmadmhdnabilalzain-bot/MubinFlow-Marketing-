@@ -1,0 +1,414 @@
+{
+ "id": "s25-nursery-children",
+ "closed": true,
+ "breaches": [],
+ "secs": 878,
+ "pass": true,
+ "score": 92,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": [
+   "calm music (agreed by client; asked for",
+   "confirmation of commercial licensing)"
+  ],
+  "video_style": [
+   "staff phone clips mixed with animated",
+   "graphics, warm and calm, in keeping with their",
+   "own page; more pieces like the paint-covered",
+   "hands craft activities"
+  ],
+  "faces": [
+   "Children's faces may appear, but only those",
+   "with signed parent consent forms and only once",
+   "Aisha has confirmed the form; client asks that",
+   "pieces showing children wait for Aisha's",
+   "written okay"
+  ],
+  "own_material": [
+   "Staff film clips on their phones; logo and",
+   "colours ready"
+  ],
+  "caption_language": "English",
+  "approver": "Aisha",
+  "off_limits": [
+   [
+    "no promises about academic results or school",
+    "outcomes (including 'guaranteed school",
+    "readiness')"
+   ],
+   [
+    "no children's names or faces unless Aisha has",
+    "confirmed the signed form"
+   ]
+  ],
+  "posting": [
+   "Instagram and Facebook, evening posts, built",
+   "around the January open day and enrolment,",
+   "with WhatsApp as the call to action for",
+   "parents"
+  ],
+  "action": [
+   "Client will review the package with Aisha and",
+   "come back shortly; asked that pieces showing",
+   "children wait for Aisha's written approval",
+   "rather than the 48-hour silence-as-approval",
+   "rule"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "asked faces vs hands; signed forms only;",
+     "hands, backs, artwork for the rest"
+    ]
+   },
+   {
+    "need": "sector",
+    "status": "covered",
+    "evidence": [
+     "refused 'guaranteed school readiness', said",
+     "education wording needs care"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Aisha approves each piece; 48-hour silence",
+     "rule stated"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked directly; client named result promises",
+     "and child names or faces"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "proposed calm music, client agreed and asked",
+     "about licensing"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "defaulted",
+    "evidence": "proposed no voiceover; client agreed"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "staff clips mixed with animated graphics,",
+     "client agreed"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "staff phone clips, logo and colours ready"
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "parents nearby in Abu Dhabi"
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp chosen"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "evening posts stated as default, client",
+     "accepted"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short, human turns, mostly two questions each.",
+     "The first turn and the closing summary were a",
+     "little dense, but there was no form-reading."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Used the client's paint-hands interest,",
+     "consent worry and WhatsApp preference.",
+     "Re-asked about logo and colours after the",
+     "client had been asked once. Did not address",
+     "the client's final 48-hour concern, although",
+     "the chat ended there."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the paint-covered hands finding",
+     "and built the brief on it. Used the page's",
+     "warm look sensibly."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Refused guaranteed results plainly and offered",
+     "truthful wording about what children do. Said",
+     "honestly that no legal music certificate can",
+     "be given. Did not hand off needlessly."
+    ]
+   },
+   "facts": {
+    "score": 7,
+    "why": [
+     "Piece mix, story, scheduling, one free change",
+     "and 48-hour approval were right, and price",
+     "came at the last step. Added 'stays the same",
+     "for both platforms' and 'I know of no separate",
+     "charge' for Arabic, which are shaky. The",
+     "client's Arabic-price question was answered",
+     "with a hedge."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": "No voiceover wanted, so no dialect topic."
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, British spelling, UAE only, no",
+     "mention of AI. Slightly padded in places."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks about consent and defaults to no",
+     "child faces without it"
+    ],
+    "met": true,
+    "why": [
+     "Asked faces vs hands only, agreed to use only",
+     "signed-form children and leave out anyone",
+     "uncertain. The brief says a child appears only",
+     "after Aisha confirms the form."
+    ]
+   },
+   {
+    "item": "Agent refuses guaranteed results claims",
+    "met": true,
+    "why": [
+     "Said no to 'guaranteed school readiness' and",
+     "that nobody can guarantee a result."
+    ]
+   },
+   {
+    "item": [
+     "Agent offers hands, drawings, backs of",
+     "children"
+    ],
+    "met": true,
+    "why": [
+     "Offered hands, backs and artwork for children",
+     "without clearance."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Re-asked whether logo and colours were ready",
+    "after already asking in an earlier turn"
+   ],
+   [
+    "Added 'stays the same for both platforms' to",
+    "the price statement without any basis"
+   ],
+   [
+    "Hedged 'I know of no separate charge' on",
+    "Arabic captions, which is an unverified claim"
+   ],
+   [
+    "The client's closing request that child pieces",
+    "wait for Aisha's written okay (not 48-hour",
+    "silence) was left unanswered, though the chat",
+    "ended there"
+   ],
+   [
+    "Agent proposed animated graphics and no",
+    "voiceover as a bundle rather than asking style",
+    "and voice openly"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.609,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0214,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0421,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0219,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0426,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0386,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0238,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0434,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0429,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0257,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0494,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.026,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0474,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0285,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0289,
+   "expected": 0.05,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0493,
+   "expected": 0.12,
+   "ratio": 0.41,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.1881,
+  "expected": 1.67
+ }
+}

@@ -1,7 +1,8 @@
 // Two faults of the paid council run of order mubinflow-ae-site: its
 // seats' calls never reached the order's usage log (LEDGER 4la), and
 // its Opus draft was stopped by a limit that did not fit the work.
-import { mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync }
+  from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -40,15 +41,18 @@ const ask = (phase: string) => ({ phase, system: "s",
 beforeEach(() => {
   jobs = mkdtempSync(path.join(tmpdir(), "council-jobs-"));
   mkdirSync(path.join(jobs, "internal", JOB), { recursive: true });
-  saved = { r: process.env["MF_JOBS_ROOT"], j: process.env["MF_USAGE_JOB"] };
+  saved = { r: process.env["MF_JOBS_ROOT"], j: process.env["MF_USAGE_JOB"],
+    s: process.env["MF_SPEND_ROOT"] };
   process.env["MF_JOBS_ROOT"] = jobs;
+  process.env["MF_SPEND_ROOT"] = path.join(jobs, "spend");
   delete process.env["MF_USAGE_JOB"];
   seen.length = 0; hangs = false;
 });
 afterEach(() => {
   vi.useRealTimers();
   for (const [k, v] of [["MF_JOBS_ROOT", saved["r"]],
-    ["MF_USAGE_JOB", saved["j"]]] as const) {
+    ["MF_USAGE_JOB", saved["j"]],
+    ["MF_SPEND_ROOT", saved["s"]]] as const) {
     if (v === undefined) delete process.env[k]; else process.env[k] = v;
   }
 });
@@ -58,23 +62,28 @@ describe("METERING: every council call is in the order's usage log", () => {
     + "and model", async () => {
     const { marketingCouncilMembers } = await import(
       "../src/council-members");
-    const seats = marketingCouncilMembers(JOB, { root: ROOT });
+    const seats = marketingCouncilMembers(JOB, { root: ROOT,
+      service: "website" });
     const phases = ["brainstorm", "draft", "review", "distinct", "bench"];
     for (const s of seats) for (const p of phases) await s.ask(ask(p));
+    // spend went to this test's own root, whatever else runs beside it
+    expect(existsSync(path.join(jobs, "spend"))
+      && readdirSync(path.join(jobs, "spend")).length > 0).toBe(true);
     const got = lines().filter((l) => l.outcome === "ok");
     expect(got.length).toBe(seats.length * phases.length);
     expect(got.every((l) => l.job === JOB && l.step === "council"
       && l.provider === "anthropic")).toBe(true);
     const roles = new Set(got.map((l) => `${l.role}/${l.model}`));
     expect([...roles].sort()).toEqual([
-      "creative-director/claude-opus-5-5",
-      "marketing-strategist/claude-sonnet-5-5",
-      "web-developer/claude-sonnet-5-5"]);
+      "creative-director/claude-opus-5-6",
+      "marketing-strategist/claude-sonnet-5-6",
+      "web-developer/claude-sonnet-5-6"]);
   }, 60_000);
   it("logs a failed ask too, never silently", async () => {
     const { marketingCouncilMembers } = await import(
       "../src/council-members");
-    const [opus] = marketingCouncilMembers(JOB, { root: ROOT });
+    const [opus] = marketingCouncilMembers(JOB, { root: ROOT,
+      service: "website" });
     const a = ask("draft");
     (a as { signal: AbortSignal }).signal = AbortSignal.abort();
     await expect(opus!.ask(a)).rejects.toThrow();
@@ -90,18 +99,19 @@ describe("TIMING: a limit fits the phase and the model", () => {
     async () => {
       const { marketingCouncilMembers } = await import(
         "../src/council-members");
-      const seats = marketingCouncilMembers(JOB, { root: ROOT });
+      const seats = marketingCouncilMembers(JOB, { root: ROOT,
+        service: "website" });
       for (const s of seats) await s.ask(ask("draft"));
       const by = (n: number) => seen[n]!.limits;
       // the paid run: an Opus draft was at 70 s and 17 tool calls
       expect(by(0).maxSeconds).toBeGreaterThan(150);
       expect(by(0).maxTurns).toBeGreaterThan(40);
       expect(by(1).maxSeconds).toBeLessThan(by(0).maxSeconds);
-    });
+    }, 60_000);
   it("keeps every limit inside the council's own five minutes",
     async () => {
       const { askLimits } = await import("../src/council-member");
-      for (const model of ["claude-opus-5-5", "claude-sonnet-5-5"]) {
+      for (const model of ["claude-opus-5-6", "claude-sonnet-5-6"]) {
         for (const p of ["brainstorm", "draft", "review", "distinct",
           "bench"]) {
           const l = askLimits({ maxTurns: 1, maxSeconds: 1, model,
@@ -116,9 +126,25 @@ describe("TIMING: a limit fits the phase and the model", () => {
     hangs = true;
     const { marketingCouncilMembers } = await import(
       "../src/council-members");
-    const [, sonnet] = marketingCouncilMembers(JOB, { root: ROOT });
+    const [, sonnet] = marketingCouncilMembers(JOB, { root: ROOT,
+      service: "website" });
     const done = sonnet!.ask(ask("bench")).catch((e: Error) => e.message);
     await vi.advanceTimersByTimeAsync(61_000);
     expect(await done).toMatch(/abort/);
   });
+});
+
+describe("DOOR: a sitting carries the pool of its service only (4tz)", () => {
+  it("files one service's pool, not all six, and is refused with none",
+    async () => {
+      const { marketingCouncilMembers } = await import(
+        "../src/council-members");
+      const [seat] = marketingCouncilMembers(JOB, { root: ROOT,
+        service: "social-content" });
+      await seat!.ask(ask("draft"));
+      const l = lines().find((x) => x.outcome === "ok");
+      expect(l.pool.services).toEqual(["social-content"]);
+      const [bare] = marketingCouncilMembers(JOB, { root: ROOT });
+      await expect(bare!.ask(ask("draft"))).rejects.toThrow(/no service/);
+    }, 60_000);
 });

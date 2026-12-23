@@ -1,7 +1,9 @@
 // `map`: a site's addresses, from the sitemaps robots.txt names,
 // /sitemap.xml (indexes followed, a few files only) and the links of
 // the start page. Same host only; a search word filters; capped.
-import { parseSitemap } from "@payroll/marketing-site-look";
+import { parseSitemap, UNREACHABLE }
+  from "@payroll/marketing-site-look";
+import { sameSite } from "./deny";
 import { read } from "./read";
 import { robotsOf } from "./robots";
 import { safeFetch, type SafeOptions } from "./safe";
@@ -21,7 +23,8 @@ async function sitemapUrls(start: string, host: string, o: SafeOptions,
     const f = await safeFetch(next, { ...o, accept: "application/xml,*/*",
       maxBytes: 10 * 1024 * 1024 }).catch(() => null);
     if (f === null || f.status >= 300) continue;
-    const s = parseSitemap(f.body.toString("utf8"), [host]);
+    const bare = host.replace(/^www\./, "");
+    const s = parseSitemap(f.body.toString("utf8"), [bare, `www.${bare}`]);
     if (s.kind === "bad") { notes.push(`${next}: not a sitemap`); continue; }
     for (const e of s.entries) (s.kind === "index" ? queue : out).push(e.loc);
   }
@@ -35,7 +38,8 @@ export async function map(url: string, o: MapOptions = {}):
   const so: SafeOptions = { ...(o.allowLocal ? { allowLocal: true } : {}),
     ...(o.gapMs !== undefined ? { gapMs: o.gapMs } : {}) };
   const notes: string[] = [];
-  const robots = await robotsOf(u.origin, so);
+  const { robots, unreachable } = await robotsOf(u.origin, so);
+  if (unreachable) return { url, urls: [], notes: [UNREACHABLE] };
   const starts = robots.sitemaps.length > 0 ? robots.sitemaps
     : [`${u.origin}/sitemap.xml`];
   const found = new Set<string>([u.href]);
@@ -51,7 +55,7 @@ export async function map(url: string, o: MapOptions = {}):
   for (const l of page?.links ?? []) found.add(l.href);
   const w = o.search?.toLowerCase();
   const urls = [...found].filter((a) => {
-    try { return new URL(a).hostname === u.hostname; } catch {
+    try { return sameSite(new URL(a).hostname, u.hostname); } catch {
       return false;
     }
   }).filter((a) => w === undefined || a.toLowerCase().includes(w))

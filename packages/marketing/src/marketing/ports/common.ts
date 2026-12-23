@@ -47,8 +47,27 @@ export function marketingParse<S extends z.ZodType, C extends string>(
     `does not match its schema at ${paths.slice(0, 5).join(", ")}`);
 }
 
+/** What may be logged of an error: its kind, its code and where it was
+ * thrown. Never its message, which can carry a secret or a client's
+ * text. */
+function marketingCauseLine(e: unknown): string {
+  if (!(e instanceof Error)) return `thrown ${typeof e}`;
+  const code = (e as { code?: unknown }).code;
+  const safe = typeof code === "string" && /^[A-Z0-9_]{1,32}$/i.test(code)
+    ? ` ${code}` : "";
+  // the header holds the message once: frames are read only after it
+  const stack = e.stack ?? "";
+  const from = e.message ? stack.indexOf(e.message) : -1;
+  const trace = from < 0 ? stack : stack.slice(from + e.message.length);
+  const at = trace.split("\n").map((l) => l.trim())
+    .filter((l) => /^at .*(\/|file:|node:).*:\d+:\d+\)?$/.test(l)).slice(0, 3);
+  return [`${e.constructor.name}${safe}`, ...at].join(" | ");
+}
+
 /** Wraps every method of a port so that a call that fails inside it
- * becomes a refusal with `code`, never a throw. Keys are unchanged. */
+ * becomes a refusal with `code`, never a throw. Keys are unchanged.
+ * The error itself is kept on the refusal as `cause`, which does not
+ * enumerate, so it is never serialised to a client. */
 export function marketingGuard<P extends object>(
   port: P, code: string,
 ): P {
@@ -58,8 +77,10 @@ export function marketingGuard<P extends object>(
       : async (...args: unknown[]) => {
         try {
           return await (fn as (...a: unknown[]) => unknown)(...args);
-        } catch {
-          return marketingRefuse(code, `${name} could not take that input`);
+        } catch (cause) {
+          console.warn(`port ${name} failed: ${marketingCauseLine(cause)}`);
+          return Object.defineProperty(marketingRefuse(code,
+            `${name} could not take that input`), "cause", { value: cause });
         }
       };
   }

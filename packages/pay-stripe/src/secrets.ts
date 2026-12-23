@@ -6,6 +6,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import type { PayPort } from "@payroll/marketing-signup";
 import { stripePay, type Http } from "./index";
+import { closedPort, launchGated } from "./launch-gate";
 
 /** The purpose both secrets are sealed under. */
 export const PURPOSE = "payment-provider";
@@ -20,8 +21,14 @@ export type StripeSecrets = {
 async function open(s: StripeSecrets, ref: string | undefined):
 Promise<string | null> {
   if (!ref) return null;
-  const r = await s.secrets.open(s.holder, ref, s.adapter);
-  return r.ok && r.value ? r.value : null;
+  try {
+    const r = await s.secrets.open(s.holder, ref, s.adapter);
+    return r.ok && r.value ? r.value : null;
+  } catch {
+    // a secret that cannot be read is a secret we do not have
+    console.error("payment secret could not be read");
+    return null;
+  }
 }
 
 /** The chosen provider and its name, for a page to say. */
@@ -30,7 +37,24 @@ export async function choosePay(s: StripeSecrets, scripted: PayPort,
   const [key, hook] = await Promise.all([open(s, s.keyRef),
     open(s, s.webhookRef)]);
   if (!key || !hook) return { port: scripted, name: "scripted" };
-  return { name: "stripe", port: stripePay({
+  const port = stripePay({
     key: () => open(s, s.keyRef), webhookSecret: () => open(s, s.webhookRef),
-    ...(http ? { http } : {}) }) };
+    ...(http ? { http } : {}) });
+  return { name: "stripe", port: launchGated(key, port) };
+}
+
+/** `none`: no money can be taken here. */
+export type PayChoice = { port: PayPort;
+  name: "stripe" | "scripted" | "none" };
+
+/** The one rule of who may take money: in production, Stripe or
+ * nothing; the test provider is never reachable there. Every host and
+ * application passes its choice through this:
+ * `const chosen = livePayOnly(await choosePay(...), process.env)`. */
+export function livePayOnly(chosen: PayChoice,
+  env: Record<string, string | undefined>): PayChoice {
+  if (chosen.name === "stripe" || env["NODE_ENV"] !== "production") {
+    return chosen;
+  }
+  return { port: closedPort, name: "none" };
 }

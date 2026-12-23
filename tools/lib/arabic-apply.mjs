@@ -31,11 +31,14 @@ export function literal(text, col, max = 80) {
   return parts.map(lit).join(`\n${" ".repeat(Math.max(col - 2, 0))}+ `);
 }
 
+const hitsIn = (file, text) => [...fs.readFileSync(file, "utf8")
+  .matchAll(sourcePattern(text))];
+
 /** Replaces `oldAr` by `newAr` in one file; refuses when the old text
  * is not there exactly once. Returns true when it changed. */
 export function applyChange(file, oldAr, newAr) {
   const src = fs.readFileSync(file, "utf8");
-  const hits = [...src.matchAll(sourcePattern(oldAr))];
+  const hits = hitsIn(file, oldAr);
   if (hits.length !== 1) return false;
   const at = hits[0].index;
   const col = at - src.lastIndexOf("\n", at - 1) - 1;
@@ -44,12 +47,14 @@ export function applyChange(file, oldAr, newAr) {
   return true;
 }
 
-/** Tries each file; throws when the text is in none or in several. */
+/** Finds the one file that holds the text, then changes it; throws,
+ * with no file written, when it is in none or in several. */
 export function applyToFiles(files, oldAr, newAr) {
-  const done = files.filter((f) => applyChange(f, oldAr, newAr));
-  if (done.length !== 1) {
-    throw new Error(`the old text is in ${done.length} of ${files.length}`
+  const held = files.filter((f) => hitsIn(f, oldAr).length === 1);
+  if (held.length !== 1) {
+    throw new Error(`the old text is in ${held.length} of ${files.length}`
       + ` files: ${oldAr.slice(0, 40)}`);
   }
-  return done[0];
+  applyChange(held[0], oldAr, newAr);
+  return held[0];
 }

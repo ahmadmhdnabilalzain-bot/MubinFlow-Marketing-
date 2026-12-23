@@ -5,10 +5,11 @@
 Weekly report review, or a campaign that needs paid reach. You choose
 candidates; the PPC Specialist owns the paid campaign.
 
-Campaigns package: ask the client first whether it has something in
-mind to boost. If not, choose the post or reel, the aim and the
-destination (the booking link or WhatsApp chosen at intake). Ad spend
-stays on the client's own ad account.
+Ads management service (it makes no organic posts, 4un): ask the
+client first whether it has something in mind to promote. If not,
+choose the offer, the aim and the destination (the booking link or
+WhatsApp chosen at intake); a post or reel the content service already
+published may be boosted. Ad spend stays on the client's own ad account.
 
 ## Inputs
 

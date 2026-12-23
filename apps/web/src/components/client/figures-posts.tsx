@@ -3,7 +3,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { PostCard } from "../../client/figures";
 import { isLocale } from "../../i18n/config";
-import { dateTime, num } from "../../lib/format";
+import { dateTime, num, DOT } from
+  "../../lib/format";
 import { Badge } from "../ui/badge";
 import { Inbox } from "lucide-react";
 import { Empty } from "../states/empty";
@@ -27,7 +28,7 @@ export async function PostsView({ posts }: { posts: PostCard[] }) {
       return <li key={p.post}><Card className="p-4" data-testid="post">
         <p className="font-medium">{p.title || t(`kind.${p.kind}`)}</p>
         <p className="text-xs text-ink-2">{t(`platform.${p.platform}`)}
-          {" · "}{dateTime(locale, p.postedAt)}</p>
+          {DOT}{dateTime(locale, p.postedAt)}</p>
         <dl className="mt-3 grid grid-cols-2 gap-2 text-center">
           {SHOWN.map((k) => {
             const v = last?.figures[k];
@@ -36,7 +37,7 @@ export async function PostsView({ posts }: { posts: PostCard[] }) {
                 {v === null || v === undefined ? <span
                   className="text-sm font-normal text-ink-2">
                   {t("notGiven")}</span> : num(locale, v, 0)}</dd>
-              <dt className="text-[11px] text-ink-2">
+              <dt className="text-xs text-ink-2">
                 {t(`measure.${k}`)}</dt></div>;
           })}
         </dl>

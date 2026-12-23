@@ -15,7 +15,7 @@ import {
 import { MarketingId } from "./marketing-id";
 import { MARKETING_CLASS_PAYLOADS }
   from "./marketing-product-class-payloads";
-import { MarketingPayloadBody } from "./marketing-product-payload";
+import { MarketingRequestPayloadBody } from "./marketing-product-payload";
 import { marketingSchemaFor } from "./marketing-registry";
 import { MarketingStandingReleaseRecordId }
   from "./marketing-standing-release";
@@ -57,6 +57,7 @@ import {
   MarketingCommentModerateInput, MarketingHourToPostInput,
   MarketingMessageSendInput, MarketingReplySendInput,
 } from "./marketing-tools-parts";
+import { MARKETING_PATH_CHARS } from "./marketing-bounds";
 
 type Ctx = z.RefinementCtx;
 type Path = (string | number)[];
@@ -79,7 +80,7 @@ export const MARKETING_READ_PARTS =
 const ReadPart = z.strictObject({
   kind: z.enum(MARKETING_READ_PARTS),
   /** With `sections`: the body keys wanted. */
-  names: z.array(MarketingSection).min(1).max(20).optional(),
+  names: z.array(MarketingSection).min(1).optional(),
   /** With `reviews`: one reviewer's review; all if absent. */
   by: MarketingAgentId.optional(),
   /** With `effort`: the period summed, its key; all if absent. With
@@ -159,6 +160,33 @@ export const MarketingArtifactSubmitInput = z.strictObject({
 export type MarketingArtifactSubmitInput =
   z.infer<typeof MarketingArtifactSubmitInput>;
 
+/** A draft to check before it is submitted (am-40): the same input as
+ * `artifact_submit`, taken loosely so that the host can tell every
+ * fault of its shape with every other fault, in one answer. */
+export const MarketingArtifactCheckInput = z.strictObject({
+  document: z.unknown(),
+  as: SubmitAs,
+});
+export type MarketingArtifactCheckInput =
+  z.infer<typeof MarketingArtifactCheckInput>;
+
+/** A field-level repair of the draft last sent (4xx): only the faulted
+ * paths travel, and the host checks or submits the patched document. */
+export const MarketingArtifactPatchInput = z.strictObject({
+  client,
+  // bound: id
+  artifact: z.string().min(1).max(80),
+  patches: z.array(z.strictObject({
+    // bound: path
+    path: z.string().min(1).max(MARKETING_PATH_CHARS),
+    value: z.unknown(),
+  })).min(1),
+  then: z.enum(["check", "submit"]),
+  as: SubmitAs,
+});
+export type MarketingArtifactPatchInput =
+  z.infer<typeof MarketingArtifactPatchInput>;
+
 /** The host records the calling agent's review of a version: points,
  * and the closing of its own earlier blocking points. The verdict
  * follows from them; one given must agree with them. */
@@ -167,9 +195,9 @@ export const MarketingReviewRecordInput = z.strictObject({
   ref: MarketingRef,
   verdict: z.enum(["agree", "change", "object"]).optional(),
   note: note.optional(),
-  points: z.array(MarketingPoint).max(30).optional(),
-  closes: z.array(MarketingPointClose).max(30).optional(),
-  touches: z.array(MarketingSection).max(30).optional(),
+  points: z.array(MarketingPoint).optional(),
+  closes: z.array(MarketingPointClose).optional(),
+  touches: z.array(MarketingSection).optional(),
   /** A lesson shown in the maker's task that this return names. */
   lesson: MarketingId.optional(),
 }).superRefine((v, ctx) => {
@@ -192,12 +220,16 @@ export type MarketingReviewRecordInput =
 export const MarketingSignoffDecideInput = z.strictObject({
   client,
   ref: MarketingRef,
-  kind: z.enum(["sign-off", "approval"]),
+  kind: z.enum(["sign-off", "approval", "release"]),
   decision: z.enum(["pass", "return"]),
   openItems: OpenItems,
 }).superRefine((v, ctx) => {
   if (v.decision === "return" && v.openItems.length === 0) {
     fail(ctx, ["openItems"], "a return lists at least one open item");
+  }
+  if (v.kind === "release" && v.decision !== "pass") {
+    fail(ctx, ["decision"], "a seat releases a document or leaves it; "
+      + "a return is a sign-off's");
   }
 });
 export type MarketingSignoffDecideInput =
@@ -236,7 +268,7 @@ export const MarketingReleaseRequestInput = z.strictObject({
   action: MarketingActionClassId,
   summary: note,
   ref: MarketingRef.optional(),
-  payload: MarketingPayloadBody.optional(),
+  payload: MarketingRequestPayloadBody.optional(),
   post: MarketingId.optional(),
   standingRelease: MarketingStandingReleaseRecordId.optional(),
   amount: Money.optional(),
@@ -299,11 +331,13 @@ const MAX_READ_METRICS = 20;
 /** The host asks one linked platform a read-only question; no release. */
 export const MarketingPlatformReadInput = z.strictObject({
   client,
+  // bound: id
   platform: z.string().min(1).max(40).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   question: MarketingPlatformQuestion,
   about: text(1, 200).optional(),
   from: IsoDate.optional(),
   to: IsoDate.optional(),
+  // bound: platform: metrics one platform read may ask for
   metrics: z.array(text(1, 60)).max(MAX_READ_METRICS).optional(),
   spec: MarketingRef.optional(),
   params: z.record(z.string(), text(1, 300))
@@ -324,6 +358,11 @@ export const MARKETING_TOOLS = {
       + "facts and an outline; with a part, that part, paged by `cursor`." },
   artifact_submit: { input: MarketingArtifactSubmitInput,
     description: "Store your document as a draft, or put it in review." },
+  artifact_check: { input: MarketingArtifactCheckInput,
+    description: "Dry run of `artifact_submit` (same input): all "
+      + "faults; stores nothing." },
+  artifact_patch: { input: MarketingArtifactPatchInput,
+    description: "Repair fields of your last draft; then check or submit." },
   review_record: { input: MarketingReviewRecordInput,
     description: "Record your verdict on a version you review." },
   signoff_decide: { input: MarketingSignoffDecideInput,
@@ -361,12 +400,11 @@ export const MARKETING_TOOLS = {
       + "your piece to the renderer for stills, a draft or the final; "
       + "you get the measures and the frames, not the film." },
   media_make: { input: MarketingMediaMakeInput,
-    description: "Make the picture, film, voice, music or effects an "
-      + "asset of your signed generation plan names (act make), or, as "
-      + "the quality reviewer, accept or refuse an attempt (act judge). "
-      + "The host picks the model, checks the plan's money and "
-      + "attempts first, keeps every attempt and has the viewer look "
-      + "at what was made." },
+    description: "Make the media an asset of your signed generation "
+      + "plan names (act make), or, as quality reviewer, accept or "
+      + "refuse an attempt (act judge). The host picks the model, "
+      + "checks money and attempts, keeps every try and has it "
+      + "looked at." },
   public_read: { input: MarketingPublicReadInput,
     description: "Read a public business account's figures or recent "
       + "posts, or the computed measures of what was stored: what the "
@@ -498,10 +536,9 @@ export const MARKETING_TOOLS = {
       + "the PPC specialist may." },
   lesson_propose: { input: MarketingLessonProposeInput,
     description: "Propose a lesson: one \"Do ...\" or \"Do not ...\" "
-      + "rule of at most 300 characters, for named roles and artifacts, "
-      + "from a return, a client amend, a failed check or a retro. It "
-      + "is filed as proposed; a decider approves it. Never put a "
-      + "client's words in a rule." },
+      + "rule, at most 300 characters, for named roles and artifacts, "
+      + "from a return, amend, failed check or retro. A decider "
+      + "approves it. Never put a client's words in a rule." },
   lesson_decide: { input: MarketingLessonDecideInput,
     description: "Approve or retire a proposed lesson, with a reason. "
       + "A client lesson is decided by the signer of its artifact or "

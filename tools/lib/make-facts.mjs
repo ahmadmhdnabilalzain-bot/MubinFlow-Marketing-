@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { metaFaults, textOf } from './make-meta.mjs';
 import { countedGroupProblems } from './counted-group.mjs';
+import { brandKeptFaults } from './brand-kept-text.mjs';
 
 /** A sentence that says files were sent: only there is a stated count
  * of screens or images the count of uploads (not "3 hero images"). */
@@ -90,7 +91,7 @@ export function producedFaults(m, order, v) {
   const files = distinctFiles(sends);
   return [...m.marketingUploadFaults(text, files, sends.length, SENT,
     files.length, fileGroups(files).map((g) => g.count)),
-  ...metaFaults(text)];
+  ...metaFaults(text), ...brandKeptFaults(order, text)];
 }
 
 /** The faults of a client brief's own content when it is made or

@@ -1,0 +1,63 @@
+parity-cursor-block: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-web-chain-e. Closes technique T08 of
+docs/plan/parity/web-a.md (one of the 41 cursors, placeable by an order).
+No model call, no paid service, no real order (4wg). Nothing is judged
+(4tr): every line below is a number.
+
+WHAT WAS BUILT
+- packages/cursor-library/src/web-blocks.ts: block cursor-piece, props
+  cursor (one of the 41 ids) and tune (colour0 to colour2, size, speed and
+  the cursor's own sliders). Exported as WEB_BLOCKS from the package index.
+- tools/lib/web-runtime/fx/cursor-piece.ts: the adapter. It mounts the
+  library's own runtime on the block's mount. A touch screen, reduced
+  motion and a low-power hint mount nothing, so the native pointer stays.
+  A beige default colour is swapped for a light grey.
+- tools/lib/web-runtime/fx/cursor-check.mjs (called from stage/checks.mjs):
+  an unknown tune key is refused naming the cursor's keys; a beige colour
+  is refused (the design bans); a "paused" key is refused (preview only).
+- tools/lib/web-runtime/registry.mjs: adapter and a one-line hint.
+- org/web-blocks.json and skills/web-blocks regenerated (npm run
+  gen:web-blocks) and ingested (node tools/pool.mjs ingest-generated).
+
+TESTS (each fails without the change)
+- tools/web-cursor-piece.test.mjs: 5 passed. With the registry entry
+  removed: 0 passed, 5 failed. With the check call removed: 3 passed,
+  2 failed (the tune key and the beige colour).
+- packages/cursor-library/tests/web-blocks.test.ts: 3 passed (the
+  descriptor is listable, the enum is the 41 ids, a stray prop refused).
+- packages/cursor-library: vitest run 141 passed; tsc --noEmit clean.
+
+ORDER PATH
+A cursor-piece mount goes through assemble() (tools/lib/web-assemble.mjs):
+the id and tune are checked, the adapter is bundled, the mount keeps its
+own content as the no-script fallback. The built page carries no
+"cursor: none" without script (a test reads the built HTML).
+
+LIVE RUN (node --import tsx tools/live/parity-cursor-block.mjs)
+Built through assemble(), opened in headless Chromium. The pointer moves
+in 20 steps across the mount; each step the cursor canvas is read and
+compared with the step before.
+
+  assembled silky: ok=true runtime gzip=43723
+  assembled rope: ok=true runtime gzip=43723
+  assembled crosshair: ok=true runtime gzip=43723
+  390px silky: {"frames":20,"framesWithInk":20,"stepsThatDiffer":19,"consoleErrors":0,"errors":[]}
+  390px rope: {"frames":20,"framesWithInk":20,"stepsThatDiffer":19,"consoleErrors":0,"errors":[]}
+  390px crosshair: {"frames":20,"framesWithInk":16,"stepsThatDiffer":16,"consoleErrors":0,"errors":[]}
+  1440px silky: {"frames":20,"framesWithInk":20,"stepsThatDiffer":19,"consoleErrors":0,"errors":[]}
+  1440px rope: {"frames":20,"framesWithInk":20,"stepsThatDiffer":19,"consoleErrors":0,"errors":[]}
+  1440px crosshair: {"frames":20,"framesWithInk":16,"stepsThatDiffer":16,"consoleErrors":0,"errors":[]}
+  touch 390px: {"canvases":0,"pointer":"auto","state":"mounted"} errors=0
+  reduced-motion 1440px: {"canvases":0,"pointer":"auto","state":"mounted"} errors=0
+
+Reading the numbers: framesWithInk is how many of the 20 frames hold any
+drawn pixel; stepsThatDiffer is how many of the 19 steps changed the
+canvas. consoleErrors is 0 at 390 and 1440 px for all three cursors. The
+touch and reduced-motion pages mount no canvas and keep the native pointer.
+
+RULES HELD
+Cursor art is drawn by the library; no rival look or name. No price. UAE
+only. Declared budget 42000 gzip bytes (the whole page runtime measured
+43723 with the 41 cursors in it). The website door is over its ceiling on
+the base already (door-split test, 102927 against 102385); this unit adds
+one list line and does not touch the ceiling.

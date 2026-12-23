@@ -1,0 +1,33 @@
+# 2026-12-22, our own site's order copied to a scratch folder. Stand-ins:
+# the review, the two pictures, the Arabic editor. No model call.
+# The judging hold is opened by the test-only hold file for both runs.
+
+## every picture refused
+state "ready-to-judge"
+holds in force: the review step is held by the owner (4ua)
+RECORDED website-visuals make by generation-specialist
+round 2 state ready-to-judge signed=false
+  website-visuals: remade once, waits for the creative director's second review
+RECORDED website-visuals make by generation-specialist
+RECORDED website-visuals sign-off by creative-director
+round 3 state website-design signed=true
+  made without the picture
+models tried ["flux_3_1","muse_image_2"]
+# website-visuals: composed
+
+Made without a new picture: a designed composition from the brand's
+type and marks and the filed screens and photographs.
+
+Pictures that were not used, oldest first:
+- p1.png
+- p2.png
+
+What the creative director asked of them:
+- the sky is flat
+
+
+## an approved review
+state "ready-to-judge"
+RECORDED website-visuals sign-off by creative-director
+{"ok":true}
+"website-design"

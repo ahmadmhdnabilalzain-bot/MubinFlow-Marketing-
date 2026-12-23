@@ -3,7 +3,8 @@ import {
   buildPdf, handleCallback, invoiceRows, maySpend, type PayEvent,
 } from "../src";
 import {
-  giveRecommendation, keyOf, PERIOD, PERIOD_KEY, signedUp, world,
+  giveRecommendation, keyOf, payByEvent, PERIOD, PERIOD_KEY, signedUp,
+  world,
 } from "./kit";
 
 async function toPayPage(w: ReturnType<typeof world>) {
@@ -35,9 +36,8 @@ describe("sign-up to open work, on the scripted provider", () => {
       .toEqual({ ok: true, by: "payment" });
     const [inv] = await w.book.invoices(client);
     expect(inv!.number).toBe("INV-operator-own-2026-00001");
-    expect(inv!.netFils + inv!.vat.amountFils).toBe(inv!.grossFils);
     expect(inv!.title).toBe("Invoice");
-    expect(inv!.vat.amountFils).toBe(0);
+    expect("vat" in inv!).toBe(false);
     expect(inv!.grossFils).toBe(inv!.netFils);
     expect(inv!.lines.some((l) => l.taxNote)).toBe(true);
     const pdf = buildPdf(invoiceRows(inv!));
@@ -89,15 +89,6 @@ describe("sign-up to open work, on the scripted provider", () => {
     expect(r).toMatchObject({ ok: false, code: "amount-mismatch" });
   });
 
-  it("the operator may mark an order paid", async () => {
-    const w = world();
-    const { client, p } = await toPayPage(w);
-    const r = await w.flow.markPaid(client, p.id, "operator-1");
-    expect(r.ok).toBe(true);
-    expect(await maySpend(w.book, client, keyOf(p)))
-      .toEqual({ ok: true, by: "operator" });
-  });
-
   it("two clients' invoices take numbers in one sequence", async () => {
     const w = world();
     const a = await toPayPage(w);
@@ -107,37 +98,28 @@ describe("sign-up to open work, on the scripted provider", () => {
     await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
     const c = await w.flow.complete({
       mobile: "0500000001",
-      email: "two@example.test",
+      email: "two@example.test", proof: s.proof,
       business: "Dune Studio", terms: w.texts.terms.version,
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();
     await giveRecommendation(w, c.client);
     const o = await w.flow.choose(c.client, "standard", PERIOD);
     if (!o.ok) throw new Error();
-    const r = await w.flow.markPaid(c.client, o.order.id, "op");
-    expect(r).toEqual({ ok: true, invoice: "INV-operator-own-2026-00002" });
+    await payByEvent(w, c.client, o.order.id);
+    const paid = await w.book.order(c.client, o.order.id);
+    expect(paid?.invoice).toBe("INV-operator-own-2026-00002");
   });
 });
 
-describe("only the operator mark opens the gate without payment", () => {
+describe("nothing but the verified event opens the gate", () => {
   const spendFor = async (w: ReturnType<typeof world>, client: string,
     patch: Record<string, unknown>) => {
     const { order } = { order: (await w.book.orders(client))[0]! };
     await w.book.saveOrder({ ...order, ...patch } as typeof order);
     return maySpend(w.book, client, keyOf(order));
   };
-  it("opens on the operator's mark, naming the operator", async () => {
-    const w = world();
-    const { client, order } = await signedUp(w);
-    await w.flow.markPaid(client, order.id, "operator-1");
-    expect(await maySpend(w.book, client, keyOf(order)))
-      .toEqual({ ok: true, by: "operator" });
-  });
-  it("stays shut for a mark on an unpaid order", async () => {
-    const w = world();
-    const { client } = await signedUp(w);
-    expect(await spendFor(w, client, { markedBy: "operator-1" }))
-      .toMatchObject({ ok: false, code: "unpaid" });
+  it("offers no flow call that marks an order paid", () => {
+    expect("markPaid" in world().flow).toBe(false);
   });
   it("stays shut for credit, notices, a session or a failed payment",
     async () => {

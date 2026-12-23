@@ -2,28 +2,32 @@
 // sorted by rules, then the classifier, else sent back to the client
 // with the two choices. A minor change is one per piece; a full rework
 // is once per piece and within a quarter of the period's pieces. Past
-// that it is a change order, kept as an order for the operator with the
+// that it is a new order, kept as an order for the operator with the
 // piece and the reason. The kind is a field of the change record, and
 // the package size is the one stored on the period's approved plan, so
 // the count is read from what was kept, never from memory.
+import { marketingCardRefusal } from "./card-words";
 import { marketingPeriodHas } from "@payroll/contract";
 import {
   classifyRequest, decideRevision, revisionsLeft, type Classifier,
   type RevisionDecision, type RevisionKind, type RevisionState,
 } from "@payroll/engine/marketing";
-import type { MarketingStore } from "../ports";
+import type { MarketingStore, MarketingStoreOps } from "../ports";
 import type { MarketingChanges } from "./changes";
+import { marketingGulfDay } from "./period-at";
+import { marketingToldCut } from "./told-cut";
 
 /** The period's revisions as kept: pieces in the package (the size on
  * the approved plan; the posts of the period when the plan has none),
  * and the revisions used so far (changes of a piece, by their kind). */
-export async function marketingRevisionState(store: MarketingStore,
+export async function marketingRevisionState(
+  store: Pick<MarketingStoreOps, "list">,
   client: string, period: string): Promise<RevisionState | null> {
   const posts = await store.list(client, "post",
-    (p) => marketingPeriodHas(period, p.dueAt)
+    (p) => marketingPeriodHas(period, marketingGulfDay(p.dueAt))
       && p.state !== "removed");
   const changes = await store.list(client, "client-change",
-    (c) => marketingPeriodHas(period, c.at)
+    (c) => marketingPeriodHas(period, marketingGulfDay(c.at))
       && c.about.type === "piece");
   const plans = await store.list(client, "plan-approval",
     (a) => a.period === period);
@@ -59,13 +63,31 @@ export type RevisionAnswer =
   | { ok: true; kind: RevisionKind }
   | { ok: false; code: "ask-client"; choices: ["minor", "full"];
     message: string }
-  | { ok: false; code: "change-order"; message: string;
-    order: string }
-  | { ok: false; code: "unreadable" | "refused"; message: string };
+  | { ok: false; code: "request-routing"; message: string;
+    order: string; offer?: "new-piece" }
+  | { ok: false; code: "unreadable" | "refused" | "card-number-refused";
+    message: string };
+
+/** What a change record holds of the client's words (the contract's
+ * ceiling). A longer change is refused in words, never cut. */
+const CHANGE_HELD = 2000;
 
 /** Sorts, counts, and only then sends the piece back. */
 export async function marketingRequestRevision(
   d: Deps, a: RevisionAsk): Promise<RevisionAnswer> {
+  const card = marketingCardRefusal(a.words);
+  if (card) return card;
+  if (a.words.length > CHANGE_HELD) {
+    return { ok: false, code: "refused", message: `a change is `
+      + `${CHANGE_HELD} characters or less; nothing was recorded` };
+  }
+  // the same request sent again is answered as it was, not counted anew
+  const had = await d.store.get(a.client, "client-change", a.id);
+  if (had.ok && had.record.revision !== undefined
+    && had.record.wordsData === a.words && had.record.about.type === "piece"
+    && had.record.about.action === a.action) {
+    return { ok: true, kind: had.record.revision };
+  }
   const c = a.chosen ? { kind: a.chosen }
     : await classifyRequest(a.words, d.classifier);
   if (c.kind === "ask-client") return { ok: false, code: "ask-client",
@@ -76,10 +98,20 @@ export async function marketingRequestRevision(
     message: "the period's revisions cannot be read" };
   const v = decideRevision(s, a.piece, c.kind as RevisionKind);
   if (!v.ok) return orderFor(d, a, c.kind as RevisionKind, v);
+  let late: Extract<RevisionDecision, { ok: false }> | undefined;
   const r = await d.changes.ask({ client: a.client, id: a.id,
     session: a.session,
     about: { type: "piece", action: a.action }, revision: v.kind,
-    wordsData: a.words.slice(0, 2000) });
+    wordsData: a.words }, async (tx) => {
+    // counted again inside the write: another may have taken the last
+    const now = await marketingRevisionState(tx, a.client, a.period);
+    if (now === null) return "the period's revisions cannot be read";
+    const still = decideRevision(now, a.piece, v.kind);
+    if (still.ok) return null;
+    late = still;
+    return still.message;
+  });
+  if (late) return orderFor(d, a, v.kind, late);
   return (r as { ok: boolean }).ok ? { ok: true, kind: v.kind }
     : { ok: false, code: "refused", message: String(
       (r as { message?: string }).message ?? "refused") };
@@ -92,10 +124,11 @@ async function orderFor(d: Deps, a: RevisionAsk,
   Promise<RevisionAnswer> {
   const w = await d.store.create(a.client, "revision-order", { id: a.id,
     client: a.client, period: a.period, piece: a.piece, kind,
-    reason: v.reason, reasonData: v.message.slice(0, 300),
-    wordsData: a.words.slice(0, 2000), state: "open",
+    reason: v.reason, reasonData: marketingToldCut(v.message, 300),
+    wordsData: a.words, state: "open",
     at: (d.now ?? (() => new Date().toISOString()))() });
-  return w.ok || w.code === "exists" ? { ok: false, code: "change-order",
-    message: v.message, order: a.id }
+  return w.ok || w.code === "exists" ? { ok: false, code: "request-routing",
+    message: v.message, order: a.id,
+    ...(v.offer ? { offer: v.offer } : {}) }
     : { ok: false, code: "refused", message: w.message };
 }

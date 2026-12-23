@@ -12,6 +12,7 @@ import path from 'node:path';
 import { countedGroupProblems } from './counted-group.mjs';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeSectorProblems } from './reference-index.mjs';
+import { changeProblems } from './visual-flow-amend.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -29,9 +30,10 @@ export function intakeSet(service) {
 
 /** The answers a set requires: each required question's field and the
  * fields it also fills. */
-export function requiredFields(set) {
+export function requiredFields(set, sector) {
   return set.stages.flatMap((s) => s.questions).filter((q) =>
-    q.required && q.field).flatMap((q) => [q.field, ...(q.alsoFills ?? [])]);
+    (q.required || q.requiredFor?.includes(sector)) && q.field)
+    .flatMap((q) => [q.field, ...(q.alsoFills ?? [])]);
 }
 
 /** The hash of a deliverable list (the same as the chat's). */
@@ -46,7 +48,8 @@ function guardrailProblems(s, set) {
     out.push('no reference sites and no style direction picked');
   }
   for (const b of s.benchmarks ?? []) {
-    const site = typeof b.url === 'string' && !b.handle;
+    const site = typeof b.url === 'string' && b.url.trim() !== ''
+      && !b.handle;
     const acct = /^@[\w.]{1,60}$/.test(b.handle ?? '') && b.platform
       && !b.url;
     if (!(site || acct) || !b.like) out.push('a reference is a web '
@@ -70,7 +73,7 @@ function guardrailProblems(s, set) {
 
 const readJson = (file) => {
   try { return { ok: true, json: JSON.parse(fs.readFileSync(file, 'utf8')) };
-  } catch (e) { return { ok: false, why: e.message.slice(0, 120) }; }
+  } catch (e) { return { ok: false, why: e.message }; }
 };
 
 function brandProblems(s) {
@@ -102,7 +105,7 @@ export function signedIntakeProblems(s) {
   if (!FIELDS.scenarios.includes(s.scenario)) {
     out.push('the scenario is not upgrade or new');
   }
-  for (const f of set ? requiredFields(set) : []) {
+  for (const f of set ? requiredFields(set, s.sector) : []) {
     if (!s.floor?.[f]?.value) {
       out.push(f === 'sector' ? 'sector is not set: the client\'s '
         + 'business sector is not recorded' : `answer not given: ${f}`);
@@ -115,6 +118,8 @@ export function signedIntakeProblems(s) {
   if (s.scenario === 'upgrade' && !s.websiteStudy) {
     out.push('an upgrade needs the website study');
   }
+  (Array.isArray(s.changeList) ? s.changeList : []).forEach((c, n) =>
+    out.push(...changeProblems(c, n + 1)));
   if (set?.needs.brandSource) out.push(...brandProblems(s));
   const r = s.review;
   if (!r || r.enough !== true || r.by !== FIELDS.reviewer) {

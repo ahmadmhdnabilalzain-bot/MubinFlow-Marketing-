@@ -52,9 +52,9 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
    cleared music at low level, sound effects sparing, end card. Done
    when the brief names the master and every export.
 6. Review: watch on a phone with sound off, then on. Use the
-   [brief review](../checklists/video-brief-review.md). One free
-   revision round with clear, workable feedback; any further round is
-   a change order at the owner's price; the Creative Director signs off
+   [brief review](../checklists/video-brief-review.md). Two rounds with clear,
+   workable feedback; any a third round is refused plainly; the Creative
+   Director signs off
    the `video-brief`.
 7. Deliver the one master, then each platform's size of it (see
    [make assets](produce-video-and-graphic.md)).
@@ -67,7 +67,7 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
   phone with a microphone beats a studio the client cannot repeat
   weekly.
 - Generated or filmed: realistic people are always filmed (see
-  [AI-accelerated production](../frameworks/ai-production.md)).
+  [smart production](../frameworks/ai-production.md)).
 
 ## Failure modes
 
@@ -82,7 +82,7 @@ Sahaab, a 35-second doctor reel. Script in spoken Gulf-neutral
 Arabic with English captions. Shoot: window light, doctor at eye
 level, lavalier microphone, 3 hook takes, 8 B-roll shots of the clinic
 (no patient faces). Edit brief: hook inside the window, cut every 3
-seconds, captions in both languages. Dr Reem approves every claim
+seconds, captions in the order's languages. Dr Reem approves every claim
 before the Creative Director signs the brief.
 
 [hl]: ../../copywriter/frameworks/verbal-hooks-retention.md

@@ -9,6 +9,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import type { MarketingSigner } from "@payroll/contract";
 import type { ProdHost } from "@payroll/marketing-host-prod";
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import type { ConnectDriver } from "./connect";
 
 /** What one tool call of an agent's run left. */
@@ -59,5 +60,10 @@ export type HostKit = {
   /** The production host, when that is the host: its report of every
    * part, its alerts and its vendors (the payment provider). */
   prod?: ProdHost;
+  /** The receiver of client sites' forms (production host). */
+  forms?: (req: Request, site: string, form: string) => Promise<Response>;
+  /** Where the worker service keeps its records, when it is not the
+   * run folder (the production host: its database). */
+  records?: ServiceRecords;
   close(): Promise<void>;
 };

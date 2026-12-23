@@ -140,15 +140,17 @@ describe("the preload of a step", () => {
     expect(text).toContain("Rules and do's and don'ts for this step");
     const labels = [...text.matchAll(/^\[from ([^\]:]+):(\d+)-(\d+)/gm)];
     expect(labels.length).toBeGreaterThanOrEqual(2);
-    expect(text.length).toBeLessThan(7_000);
     // every label names a real file of the agent's packs or role file
-    for (const [, file] of labels) {
+    for (const [, file, , end] of labels) {
       const [pack, ...rest] = (file as string).split("/");
       if (pack === "my-role") continue;
       const dir = a.packs.find((p) => p.id === pack)?.dir;
       expect(dir, file).toBeDefined();
-      expect(readFileSync(path.join(dir!, rest.join("/")), "utf8"))
-        .toBeTruthy();
+      // the section is given whole, to its last line (LEDGER 4za)
+      const lines = readFileSync(path.join(dir!, rest.join("/")), "utf8")
+        .split("\n").slice(0, Number(end));
+      const last = lines.reverse().find((l) => l.trim() !== "")!;
+      expect(text, file).toContain(last.trim());
     }
     // at least one section is a rule, checklist or never list
     expect(text).toMatch(RULEISH);
@@ -161,4 +163,17 @@ describe("the preload of a step", () => {
     expect(s.seen[0]!.first).toContain("Rules and do's and don'ts");
     expect(s.seen[0]!.first).toContain("to do:");
   });
+});
+
+describe("the door's text and the prompt cache (LEDGER 4tz)", () => {
+  it("puts this call's passages in front of the message, not the system",
+    async () => {
+      const { knowledgeMessage, knowledgeSystem } = await import("../src");
+      const k = { prefix: "RULES", tail: "PACKS", passageBlock: "## P\nx" };
+      expect(knowledgeMessage("hello", k)).toBe("## P\nx\n\nhello");
+      expect(knowledgeMessage("hello", { passageBlock: "" })).toBe("hello");
+      expect(knowledgeSystem("S", k)).not.toContain("## P");
+      expect(knowledgeSystem("S", k)).toBe(knowledgeSystem("S",
+        { ...k, passageBlock: "## Q\ny" }));
+    });
 });

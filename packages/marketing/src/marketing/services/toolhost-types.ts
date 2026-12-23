@@ -11,6 +11,7 @@ import {
   type MarketingToolCode,
 } from "../ports";
 import type { MarketingFlagger } from "./flagger";
+import type { MarketingMeter } from "./meter";
 import type { MakeAttempts } from "./make-attempts";
 import type { MakeRoute } from "./make-routes";
 import type { MarketingToolParts } from "./toolhost-parts-types";
@@ -56,6 +57,18 @@ export type MarketingToolRun = {
 
 /** What the host is given besides ports. */
 export type MarketingToolOptions = {
+  /** The gates the host's own code applies to a step's document after
+   * the run (am-40): `artifact_check` runs them on a draft, so the
+   * maker sees every fault before it submits. None: no step gates. */
+  stepGates?: (artifact: string, body: Record<string, unknown>) =>
+    readonly string[] | Promise<readonly string[]>;
+  /** With `stepGates`, a for-review submit needs a clean
+   * `artifact_check` of the same document (am-40); false lifts that,
+   * for a test that stands in a maker that never checks. True if unset. */
+  checkFirst?: boolean;
+  /** The maker credit sentences of the order's signed footer: the one
+   * place a brief may name the brand alone. None: none. */
+  signedCredits?: readonly string[];
   /** Hours a held action may wait past its due time; 168 if unset. */
   notAfterHours?: number;
   /** The most bytes of a platform's answer returned; 8000 if unset. */
@@ -63,8 +76,15 @@ export type MarketingToolOptions = {
   /** The most characters one tool answer holds; the contract's if
    * unset. Longer answers are paged. */
   answerChars?: number;
+  /** The meter that counts each render as an attempt (4k) and checks
+   * its size (4i); one over the ports with the ledger's defaults if
+   * unset. */
+  meter?: Pick<MarketingMeter, "startAttemptIn">;
   /** Renders one task may make, by mode; the contract's if unset. */
   renders?: { stills: number; draft: number; final: number };
+  /** The same over every task of one piece; none: the loop guard. */
+  pieceRenders?: Partial<Record<"stills" | "draft" | "final" | "model",
+    number>>;
   /** Failed renders one task may have; the contract's if unset. */
   failedRenders?: number;
   /** Looks at the client's site one task may make; the contract's
@@ -106,6 +126,8 @@ export type MarketingToolOptions = {
    * own if unset), and the checks one task may make. */
   check?: MarketingCheckHost;
   checks?: number;
+  /** Films one task may make; none: the loop guard. */
+  films?: number;
   /** Right first time (4eb): the media package's gate (rules, prompt
    * lint, locks, route), the waste log (in memory if unset) and the
    * service a client's paid work is booked to ("marketing" if unset). */
@@ -117,7 +139,7 @@ export type MarketingToolOptions = {
 /** Everything a tool needs. */
 export type MarketingToolEnv = {
   ports: MarketingToolPorts;
-  flagger: Pick<MarketingFlagger, "flagAction">;
+  flagger: Pick<MarketingFlagger, "flagAction" | "flagSend">;
   opts: MarketingToolOptions; run: MarketingToolRun;
   /** What this run has read of documents, and of paged answers. */
   reads?: MarketingReads;
@@ -128,10 +150,15 @@ export type MarketingToolEnv = {
 export type MarketingReads = {
   outline: Set<string>; done: Set<string>; seen: Map<string, Set<number>>;
   cache: Map<string, string>;
+  /** Artifact to the hash of its last clean `artifact_check` draft. */
+  checked: Map<string, string>;
+  /** Artifact to the last whole draft sent (checked or refused). */
+  draft: Map<string, unknown>;
 };
 /** An empty record of reads. */
 export const marketingNewReads = (): MarketingReads => ({
-  outline: new Set(), done: new Set(), seen: new Map(), cache: new Map() });
+  outline: new Set(), done: new Set(), seen: new Map(), cache: new Map(),
+  checked: new Map(), draft: new Map() });
 
 /** The answer of a tool: its output, or a refusal. */
 export type MarketingToolAnswer =

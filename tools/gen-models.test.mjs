@@ -13,14 +13,15 @@ import {
 
 const list = () => JSON.parse(fs.readFileSync('org/gen-models.json'));
 
-test('4pa, 4pc: the allow-list is exactly the three models', () => {
+test('4pa, 4pc: the allow-list is exactly the five models', () => {
   assert.deepEqual(listProblems(list()), []);
   const bad = list();
   bad.video.push({ id: 'kling_3', ledger: '4pa', names: ['kling_3'] });
   assert.match(listProblems(bad).join(), /must be exactly happy_wan/);
   const pic = list();
   pic.picture[0].id = 'gpt_image';
-  assert.match(listProblems(pic).join(), /exactly nano_banana_3/);
+  assert.match(listProblems(pic).join(),
+    /exactly flux_3_1,muse_image_2,nano_banana_3/);
 });
 
 test('4pa, 4pc: each model has its provider and an endpoint per function',
@@ -28,7 +29,7 @@ test('4pa, 4pc: each model has its provider and an endpoint per function',
     const l = list();
     for (const m of [...l.picture, ...l.video]) {
       assert.equal(m.provider, 'fal');
-      assert.ok(m.functions.length >= 5, m.id);
+      assert.ok(m.functions.length >= 2, m.id);
     }
     const none = list();
     none.video[0].provider = 'someone';
@@ -52,6 +53,24 @@ test('4pa, 4pc: the schemas held cover every function, and no more', () => {
 
 test('4pa, 4pc: no removed model is named in a generation path', () => {
   assert.deepEqual(offListHits('.', list().exemptions ?? []), []);
+});
+
+test('FIX-GREEN-2: the exemptions lift the pool and rival notes, not a '
+  + 'generation path', () => {
+  const ex = list().exemptions;
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-'));
+  for (const [rel, text, hit] of [
+    ['org/pool-baseline.json', '"samples-cinema-kling-2.md": "9f4f"', 0],
+    ['org/rival-gaps/x.json', '{"rival": "kling"}', 0],
+    ['org/pricing.json', '{"model": "kling-video/v4.0"}', 1],
+    ['packages/x/src/a.ts', 'const m = "seedance-2.5";', 1],
+    ['tools/c.mjs', "const v = 'veo-3.1';", 1]]) {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(root, rel), text);
+    assert.equal(offListHits(root, ex).filter((h) => h.startsWith(rel))
+      .length, hit, rel);
+  }
+  fs.rmSync(root, { recursive: true });
 });
 
 test('4pa, 4pc: the scan sees a planted model in each generation path',

@@ -33,17 +33,37 @@ function intakeUploads(order) {
   } catch { return []; }
 }
 
+/** The screens registered on the order: `screenAssets`, each
+ * { id, product, file } (file from the repository root). Throws on an
+ * entry that is not whole or has no file: never silently none. */
+export function screenAssetsOf(order) {
+  return list(order?.screenAssets).map((a) => {
+    if (!a?.id || !a.product || !a.file || !IMAGE.test(a.file)
+      || !fs.existsSync(a.file)) {
+      throw new Error(`screenAssets: ${a?.id ?? '?'} needs id, product `
+        + 'and a picture file that exists');
+    }
+    return a;
+  });
+}
+
 /** The file of one screen id, or undefined: a file named by the id (or
  * the id and an extension) in a folder, or an upload's own `ref`. */
 export function screenFile(id, order, opts = {}) {
+  // an id is a name, never a path: nothing outside the folders
+  if (id !== path.basename(id) || id.startsWith('.')) return undefined;
+  const asset = screenAssetsOf(order).find((a) => a.id === id);
+  if (asset) return path.resolve(asset.file);
   const uploads = intakeUploads(order);
   const named = uploads.find((u) => stem(String(u.name)) === id
-    .toLowerCase() && u.ref && fs.existsSync(u.ref));
+    .toLowerCase() && u.ref && IMAGE.test(u.ref) && fs.existsSync(u.ref));
   if (named) return path.resolve(named.ref);
   for (const dir of screenFolders(order, opts)) {
     for (const e of ['', ...EXT]) {
       const f = path.join(dir, `${id}${e}`);
-      if (fs.existsSync(f) && fs.statSync(f).isFile()) return f;
+      if (IMAGE.test(f) && fs.existsSync(f) && fs.statSync(f).isFile()) {
+        return f;
+      }
     }
   }
   return undefined;

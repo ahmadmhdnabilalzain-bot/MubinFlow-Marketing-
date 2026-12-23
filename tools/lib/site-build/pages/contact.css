@@ -1,0 +1,73 @@
+.ct{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+padding:3rem var(--edge) 6rem}
+.ct p{color:var(--body);font-size:1.125rem}
+.ct-say .lede,.ct-say p{margin:0}
+.ct-form{display:grid;gap:.5rem;padding:1.5rem;border-radius:16px;
+border:1px solid var(--line);background:#161d26;align-content:start}
+.ct-form label{font-weight:500;margin-block-start:.75rem}
+.ct-form :is(input,select,textarea){font:inherit;color:var(--ink);
+background:var(--bg);border:1px solid #7b8494;border-radius:8px;
+padding:.75rem .9rem;min-block-size:48px;inline-size:100%}
+.ct-form textarea{resize:vertical}
+.ct-form [aria-invalid=true]{border:2px solid #ff9a8a}
+.ct-form .ct-err,.sec .ct-form .ct-err{color:#ff9a8a;font-size:1rem;
+line-height:1.6;margin:0;max-inline-size:none}
+.ct-consent a{color:var(--ink);text-decoration:underline;white-space:nowrap;
+text-underline-offset:.25em}
+.ct-kind{display:grid;gap:.5rem}
+.ct-list{position:relative;display:block}
+.ct-form select{appearance:none;padding-inline-end:2.25rem}
+.ct-list::after{content:"";position:absolute;inset-inline-end:1rem;
+inset-block-start:40%;inline-size:8px;block-size:8px;pointer-events:none;
+border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ct-form .ct-consent{display:flex;gap:.25rem;align-items:start;
+font-weight:400;line-height:1.7;margin-inline-start:-12px}
+/* a 20 px box drawn over an input that fills a 44 px target */
+.ct-box{position:relative;flex:none;inline-size:44px;block-size:44px;
+margin-block-start:-8px}
+.ct-form .ct-box input{position:absolute;inset:0;margin:0;opacity:0;
+min-block-size:44px;block-size:44px;cursor:pointer}
+.ct-box i{position:absolute;inset:12px;border:1px solid #aeb7c4;
+border-radius:4px;background:var(--bg);pointer-events:none}
+.ct-box input:checked+i{background:var(--ink);border-color:var(--ink)}
+.ct-box input:checked+i::after{content:"";position:absolute;left:6px;
+top:2px;inline-size:5px;block-size:10px;border:solid var(--bg);
+border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ct-box input:focus-visible+i{outline:3px solid var(--ink);
+outline-offset:3px}
+.ct-box input[aria-invalid=true]+i{border:2px solid #ff9a8a}
+.ct-consent>span:last-child{padding-block-start:0}
+.ct-trap{position:absolute;inset-inline-start:-200vw;inline-size:1px;
+opacity:0}
+.ct-form .btn{justify-content:center;margin-block-start:1.25rem;
+font:inherit;font-weight:600;cursor:pointer}
+.ct-state{margin:1rem 0 0;padding:.75rem 1rem;border-radius:8px;
+border:1px solid var(--line);color:var(--ink)}
+.sec p.ct-state,p.ct-state{color:var(--ink)}
+.ct-more{display:flex;flex-direction:column;
+justify-content:space-between}
+.ct-q{border-block-start:1px solid var(--line);padding-block:1.5rem}
+.ct-q:last-child{border-block-end:1px solid var(--line)}
+.ct-q h2{font-size:1.25rem;margin:0 0 .75rem}
+.ct-q p{margin:0}
+/* the longest product name stays whole in its field */
+@media(max-width:40rem){
+.ct-form{padding:1.25rem 1rem}
+.ct-form select{font-size:1rem;padding-inline:.6rem 1.75rem}
+.ct-list::after{inset-inline-end:.75rem}
+}
+@media(max-width:22.5rem){
+.ct-form{padding-inline:0;border-inline:0;border-radius:0;
+background:none}
+}
+@media(min-width:64rem){
+.ct{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+grid-template-rows:auto 1fr;column-gap:4rem;row-gap:3rem;
+padding:5rem var(--edge) 6rem}
+.ct-say{grid-column:1;grid-row:1}
+.ct-form{grid-column:2;grid-row:1/span 2;padding:2.5rem;display:flex;
+flex-direction:column}
+/* the message takes the room left, so both columns end level */
+.ct-form textarea{flex:1}
+.ct-more{grid-column:1;grid-row:2}
+}

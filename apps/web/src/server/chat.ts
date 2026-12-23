@@ -6,13 +6,19 @@ import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
 import { kit } from "./host";
+import { chatStandIn } from "./chat-standin";
+import { chatSocialPort, SOCIAL_SERVICE }
+  from "./data/social-form-write";
 import { loadServer } from "./load";
 import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
   type ChatPeople,
 } from "./chat-run";
+import { withUsage } from "./usage-context";
 
-const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople> };
+const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
+  __mubinRecords?: import("@payroll/marketing-worker-service")
+    .ServiceRecords };
 
 /** The host sets who holds the chats. */
 export function setChatPeople(p: { agent: MarketingIntakeAgent;
@@ -23,6 +29,8 @@ export function setChatPeople(p: { agent: MarketingIntakeAgent;
 /** With MARKETING_CHAT_MODEL set and no people set, the runner's. */
 async function people(): Promise<Partial<ChatPeople>> {
   if (slot.__mubinChat) return slot.__mubinChat;
+  const standIn = chatStandIn();
+  if (standIn) return (slot.__mubinChat = standIn);
   const model = process.env.MARKETING_CHAT_MODEL;
   if (!model) return {};
   const m = await loadServer<typeof import("./chat-people")>(
@@ -31,13 +39,54 @@ async function people(): Promise<Partial<ChatPeople>> {
   return (slot.__mubinChat = { agent, reviewer, reader });
 }
 
-export async function runChat(a: ChatAct) {
-  const p = await people();
-  return chatAct((await kit()).ports, { agent: p.agent ?? noChatAgent,
-    reviewer: p.reviewer ?? noChatReviewer,
-    ...(p.reader ? { reader: p.reader } : {}) }, a);
+/** The service's records: the host's database on the production host,
+ * else files when a folder is named. */
+export async function records() {
+  const held = (await kit()).records;
+  if (held) return held;
+  const w = await loadServer<typeof import("./search-start")>(
+    "search-start.ts");
+  return (slot.__mubinRecords ??= w.serviceRecords(
+    process.env.MARKETING_SERVICE_FOLDER));
 }
 
-export async function viewChat(client: string) {
-  return chatView((await kit()).ports, client);
+/** The client's one profile for this host (4zq). */
+async function profileFor(k: Awaited<ReturnType<typeof kit>>,
+  p: Partial<ChatPeople>) {
+  const m = await loadServer<typeof import("./profile-node")>(
+    "profile-node.ts");
+  const chat = p.reader && !chatStandIn()
+    ? await loadServer<typeof import("./chat-people")>("chat-people.ts")
+    : undefined;
+  const h = { ports: k.ports, reader: p.reader,
+    records: await m.profileRecords(k.prod, records),
+    ask: chat?.runnerSheetAsk };
+  return { port: m.profilePort(h),
+    sheets: (client: string) => m.sheetOldUploads(h, client) };
+}
+
+export async function runChat(a: ChatAct) {
+  const p = await people();
+  // the call names its job, step and role: the door (4sk) needs them
+  const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chat"}`;
+  return withUsage({ job, step: "intake-chat", role: "client-onboarding",
+      service: (a as { service?: string }).service,
+      preBrief: true },
+    async () => {
+      const k = await kit();
+      const social = (a as { service?: string }).service
+        === SOCIAL_SERVICE ? await chatSocialPort(k.prod) : undefined;
+      const profile = await profileFor(k, p);
+      if (a.kind === "start") await profile.sheets(a.client);
+      return chatAct(k.ports, { profile: profile.port, agent: p.agent
+        ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
+      ...(p.reader ? { reader: p.reader } : {}),
+      ...(social ? { social } : {}),
+      records: await records() }, a);
+    });
+}
+
+export async function viewChat(client: string, service?: string) {
+  return chatView((await kit()).ports, client, service);
 }

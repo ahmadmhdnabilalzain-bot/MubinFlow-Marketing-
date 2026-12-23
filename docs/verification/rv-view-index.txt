@@ -1,0 +1,40 @@
+rv-view-index live proof (LEDGER 4kg), run 2026-12-20
+Unit: packages/ui-library/src/elements/index-views (closes obys cap18)
+
+What ran: the real component, bundled with esbuild into one page
+(page.ts), served from localhost, opened in Chromium. One six-item list
+(hand-made fixture, English and Arabic) drawn in the three views.
+No quality is claimed (4tr); this records behaviour only.
+
+1. tools/capture.mjs on the page, English and Arabic (--local):
+   desktop 900px tall and phone 844px tall captured for both
+   (manifest and shots written to a temporary folder, not the repo).
+
+2. Each view at phone (390px) and desktop (1280px), both languages,
+   read from the live page: view, direction, items, grid columns, rows,
+   page sideways overflow, list scrolls sideways.
+   en phone 390px {"view":"vertical","dir":"ltr","items":6,"cols":1,"rows":6,"p
+   en phone 390px {"view":"horizontal","dir":"ltr","items":6,"cols":6,"rows":1,
+   en phone 390px {"view":"grid","dir":"ltr","items":6,"cols":1,"rows":6,"pageO
+   en desktop 1280px {"view":"vertical","dir":"ltr","items":6,"cols":1,"rows":6
+   en desktop 1280px {"view":"horizontal","dir":"ltr","items":6,"cols":6,"rows"
+   en desktop 1280px {"view":"grid","dir":"ltr","items":6,"cols":4,"rows":2,"pa
+   ar phone 390px {"view":"vertical","dir":"rtl","items":6,"cols":1,"rows":6,"p
+   ar phone 390px {"view":"horizontal","dir":"rtl","items":6,"cols":6,"rows":1,
+   ar phone 390px {"view":"grid","dir":"rtl","items":6,"cols":1,"rows":6,"pageO
+   ar desktop 1280px {"view":"vertical","dir":"rtl","items":6,"cols":1,"rows":6
+   ar desktop 1280px {"view":"horizontal","dir":"rtl","items":6,"cols":6,"rows"
+   ar desktop 1280px {"view":"grid","dir":"rtl","items":6,"cols":4,"rows":2,"pa
+
+   Reading: every view shows all 6 items; the page never scrolls
+   sideways; the row view scrolls inside its own list; the grid is 4
+   columns on desktop and 1 on a phone; Arabic runs right to left.
+
+3. Checks run the same day:
+   - vitest, packages/ui-library (all files): 9 files, 1323 tests pass,
+     including 15 new in index-views.test.tsx (shared list, keys,
+     Arabic, reduced motion, phone overflow, Chromium keyboard).
+   - tsc --noEmit in packages/ui-library: clean.
+   - node tools/check-ui-bans.mjs packages/ui-library/src/elements/
+     index-views: 9 files, 0 breaches.
+   - node tools/check-lines.mjs: line length ok (max 80).

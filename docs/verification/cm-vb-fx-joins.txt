@@ -1,0 +1,77 @@
+cm-vb-fx-joins: filter-built transitions (video-b map, closes t13)
+Date: 2026-12-20. Branch claude/w-cm-vb-fx-joins.
+
+Built: packages/studio/src/families/joins-fx/ (index, ripple, liquid,
+slices, iris, checker, cases) and packages/studio/tests/families/
+joins-fx/. One export line added at the end of packages/studio/src/
+index.ts (MARKETING_STUDIO_JOINS_FX). Five joins, box effects only
+(SVG filter primitives and CSS clip), no WebGL:
+- ripple: both clips bent by seeded water noise (feTurbulence plus
+  feDisplacementMap), bend swells mid-window, new clip fades in.
+- liquid: new clip arrives through a seeded noise thresholded to an
+  alpha in one filter chain, with a slow bend on both clips.
+- slices: bars open in turn, alternate bars from opposite sides; rows
+  or columns; Arabic starts from the right.
+- iris: n-sided aperture (3 to 12) on a chosen point, open or close,
+  can turn; clip path.
+- checker: grid of cells each opening from its own centre; wave or
+  true checkerboard order; Arabic wave starts from the right.
+The family is NOT registered in src/families/index.ts (lead's line):
+add "import { family as joinsFx } from './joins-fx'" and list it.
+
+Tests (tests/families/joins-fx/)
+- before the change: both files fail to import, 0 tests ran.
+- after: joins-fx.test.ts 45 passed: progress 0 is the old clip and
+  1 the new clip for every case; no black frame (old clip never
+  faded or clipped, bent clips grown past the frame by the largest
+  shift, revealed area never shrinks, always covers at 1); same input
+  gives byte-identical output; seeds differ; Arabic mirror; refusals;
+  example and case props valid against the join schema.
+- joins-fx-rendered.test.ts (real Chromium renderer, 24 tests): old
+  picture before, new after, a frame that is neither, no dark frame,
+  same bytes on a repeated frame. Skipped unless the family is listed;
+  run today with the family registered for the run only (index.ts
+  edit reverted): 24 passed.
+
+Checks (run today on this branch)
+- tsc --noEmit (studio and tsconfig.node.json): pass.
+- node tools/check-lines.mjs: pass. node tools/pool.mjs ingest-check:
+  pass.
+- Studio package, all test files (family not registered): 1474 passed,
+  1 failed, 26 skipped. The failure is tests/families.test.ts "are the
+  eight folders": it hard-codes the folder list and the new folder is
+  not listed yet. It passes on the base without this folder; the lead
+  adds the name when registering.
+
+Live proof (real renderer, src/cli.ts render, family registered for
+the run only)
+- lab/cap-map/video-b/cm-vb-fx-joins/: make.mjs builds comp-<kind>.json
+  from cases.ts; two stand-in plate pictures (skyline, villa) joined by
+  each of the five kinds at 1080x1920, 30 fps.
+- Outputs: join-ripple.mp4 (44 frames, 11.3 s render), join-liquid.mp4
+  (46, 11.1 s), join-slices.mp4 (40, 8.3 s), join-iris.mp4 (42, 8.5 s),
+  join-checker.mp4 (42, 8.7 s); render.log; contact-sheet.png (one row
+  a kind, six frames across the window).
+- luma.log: mean luma per frame in every clip never falls below the old
+  plate's own (49.5); the last frame equals the new plate (about 135).
+- Plates are the neutral stand-ins of the assets script, not client
+  pictures. Nothing here is called good: the files and checks are the
+  proof.
+
+Spend: USD 0. No fal call; no model step.
+Rows closed (for the lead): t13.
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- ripple water: old vs new 80.8, last vs new 0.0, 11/16 window frames are neither picture
+- liquid spill: old vs new 80.8, last vs new 0.0, 12/18 window frames are neither picture
+- slices rows: old vs new 80.8, last vs new 0.0, 5/12 window frames are neither picture
+- slices columns arabic: old vs new 80.8, last vs new 0.0, 5/12 window frames are neither picture
+- iris open: old vs new 80.8, last vs new 0.0, 5/14 window frames are neither picture
+- iris close: old vs new 80.8, last vs new 0.0, 5/14 window frames are neither picture
+- checker wave: old vs new 80.8, last vs new 0.0, 4/14 window frames are neither picture
+- checker board: old vs new 80.8, last vs new 0.0, 9/14 window frames are neither picture
+Spend: USD 0.

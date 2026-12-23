@@ -17,6 +17,7 @@ import type {
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
+import { MARKETING_LOOP_GUARD } from "./loop-guards";
 import { marketingFilmStage, type FilmStage } from "./toolhost-film";
 import { given } from "./toolhost-site";
 import { marketingAuditMove } from "./toolhost-moves";
@@ -47,6 +48,16 @@ async function runDefault(o: SiteCheckOptions): Promise<SiteCheckRun> {
 type Target = { url: string; shown: string; local: boolean;
   kind: "preview" | "own-site"; hosts?: string[] };
 
+/** A page under the preview's own address, or null: a preview may be
+ * served under a path, and no step of the page path may leave it. */
+function inPreview(base: URL, path: string): URL | null {
+  // the query is data; only the page's own path can climb
+  const page = path.split(/[?#]/)[0]!;
+  if (path.startsWith("//") || /\\|%2f|%5c/i.test(page)) return null;
+  const u = new URL(`.${path}`, base);
+  return u.href.startsWith(base.href) ? u : null;
+}
+
 /** The page to check, or the refusal: a preview of this task's client by
  * id, or a page of the client's own site, under the rule of `site_look`. */
 async function target(env: MarketingToolEnv, i: MarketingSiteCheckInput,
@@ -59,15 +70,12 @@ async function target(env: MarketingToolEnv, i: MarketingSiteCheckInput,
     if (!r.ok) return marketingToolNo(r.code === "not-yours"
       ? "other-client" : r.code === "not-ready" ? "not-ready"
         : "no-such-document", r.message.slice(0, 300));
-    const base = new URL(r.baseUrl);
+    const base = new URL(r.baseUrl.replace(/\/?$/, "/"));
     if (!/^https?:$/.test(base.protocol)) {
       return marketingToolNo("internal", "the preview is not served");
     }
-    if (i.path && (i.path.startsWith("//") || i.path.includes("\\"))) {
-      return marketingToolNo("site-refused", "a bad path");
-    }
-    const u = new URL(i.path ?? "/", base);
-    if (u.origin !== base.origin) {
+    const u = inPreview(base, i.path ?? "/");
+    if (u === null) {
       return marketingToolNo("site-refused", "the path left the preview");
     }
     return { url: u.href, shown: `${i.preview}${i.path ?? "/"}`,
@@ -89,7 +97,7 @@ async function target(env: MarketingToolEnv, i: MarketingSiteCheckInput,
 async function reserve(env: MarketingToolEnv, t: Target, of: string,
   at: string, films: number) {
   const { run, ports, opts } = env;
-  const limit = opts.checks ?? MARKETING_CHECK_LIMITS.perTask;
+  const limit = opts.checks ?? MARKETING_LOOP_GUARD.checks;
   let n = 0;
   let over = "";
   let filmed = films > 0;
@@ -104,7 +112,8 @@ async function reserve(env: MarketingToolEnv, t: Target, of: string,
       }
       n = all.records.length + 1;
       const used = all.records.reduce((a, x) => a + (x.record.films ?? 0), 0);
-      filmed = films > 0 && used + films <= MARKETING_FILM_LIMITS.perTask;
+      filmed = films > 0
+        && used + films <= (opts.films ?? MARKETING_LOOP_GUARD.films);
       return tx.create(run.client, "site-check-use", { client: run.client,
         task: run.task.id, n, target: t.kind, of, at,
         ...(filmed ? { films } : {}) });

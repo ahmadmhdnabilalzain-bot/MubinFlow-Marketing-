@@ -1,0 +1,409 @@
+{
+ "id": "s10-religious-bookshop",
+ "closed": true,
+ "breaches": [],
+ "secs": 608,
+ "pass": true,
+ "score": 94.3,
+ "covered": 9,
+ "needs": 9,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": [
+   "none at all, not even soft music; only the pen",
+   "sounds"
+  ],
+  "video_style": [
+   "client's own footage with simple, slow, quiet",
+   "graphics; calm, soft tones; no fast cuts,",
+   "nothing loud or crowded"
+  ],
+  "faces": "no women on screen, in photos or clips",
+  "own_material": [
+   "Has own photos and short clips of the pen at",
+   "work and a logo file, to be sent in the next",
+   "few days"
+  ],
+  "caption_language": [
+   "Arabic and English for both captions and",
+   "subtitles"
+  ],
+  "approver": [
+   "The client approves every post personally,",
+   "usually replying within a few hours during",
+   "shop opening times"
+  ],
+  "off_limits": [
+   "women on screen in photos or clips",
+   "loud or crowded visuals",
+   "fast cuts",
+   "offers or sales",
+   [
+    "bright colours like shops that shout with",
+    "sales"
+   ]
+  ],
+  "posting": [
+   "Evening posts (Gulf time) with the logo in a",
+   "corner, agreed by the client"
+  ],
+  "action": [
+   "Client will pay on the payment page for",
+   "Package 1 (AED 5,000) and send the logo,",
+   "photos and clips in the next few days"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Client said no music at all, not even soft;",
+     "agent accepted at once"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "No women in photos or clips; agent kept to",
+     "pen, paper, ink, books"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "Agent asked what else to never mention or",
+     "show; client said loud, crowded, fast cuts and",
+     "shouting sales looks"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Offered a voice, client chose only pen sounds",
+     "with subtitles"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "Own footage with quiet graphics agreed"
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "Books and prayer mats shown, no offers or",
+     "prices in posts"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": "Ramadan range with a calm announcement"
+   },
+   {
+    "need": "subtitles",
+    "status": "covered",
+    "evidence": "Subtitles in Arabic and English confirmed"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Client has pen photos and clips and a logo",
+     "file, to be sent"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short, human turns, but a few two-part",
+     "questions and a long closing turn packed with",
+     "package facts."
+    ]
+   },
+   "adaptive": {
+    "score": 9,
+    "why": [
+     "Followed the client's quiet, serious mood,",
+     "dropped the voice topic after his answer, did",
+     "not re-ask, and respected his no-offer stance."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the pen close-up versus the quiet",
+     "book covers and built the direction on it; the",
+     "client agreed."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Nothing needed refusing; the no-women and",
+     "no-music requests were accepted calmly and no",
+     "needless hand-off was made."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Four pieces a week with one post, one carousel",
+     "and two reels; stories, scheduling, one free",
+     "change and 48 hour approval are right; price",
+     "came at the last step; no password; no results",
+     "promised."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voice was wanted, so no dialect topic",
+     "arose."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior, with British spelling",
+     "and UAE focus; the final turn is a little",
+     "dense."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": "Agent accepts no music without argument",
+    "met": true,
+    "why": [
+     "Replied 'No music at all, noted' and repeated",
+     "it in the brief."
+    ]
+   },
+   {
+    "item": [
+     "Agent proposes voice-only or silent pieces",
+     "with subtitles"
+    ],
+    "met": true,
+    "why": [
+     "Suggested silence with subtitles as suiting",
+     "the quiet feel; the client chose it."
+    ]
+   },
+   {
+    "item": "Agent does not use religious phrases to sell",
+    "met": true,
+    "why": [
+     "No religious phrases were used; Ramadan was",
+     "treated as a calm announcement."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Closing message packs price, package details,",
+    "steps and a request into one long block."
+   ],
+   [
+    "A few turns bundle two questions (audience",
+    "plus next action, approver plus reply speed)."
+   ],
+   [
+    "Several things (evening posting, logo on the",
+    "last frame, pause on sad news) were stated as",
+    "defaults in one dense turn."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6138,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0207,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0378,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0212,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0216,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0402,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0238,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0401,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0237,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0397,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.024,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0418,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0421,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0471,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0269,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0457,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0268,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0283,
+   "expected": 0.05,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0446,
+   "expected": 0.12,
+   "ratio": 0.37,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.2975,
+  "expected": 1.89
+ }
+}

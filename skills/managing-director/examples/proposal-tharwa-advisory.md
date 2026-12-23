@@ -60,7 +60,7 @@ gulf-reader's attested-usage check
 Access and assets: LinkedIn, CRM and website access within five working
 days of signature.
 Approvals: Hessa, for the client, approves tax content within two
-working days; one round of changes included.
+working days; two rounds of changes included.
 Third parties: LinkedIn ad policies and costs as at signature.
 
 ## Exclusions
@@ -77,31 +77,30 @@ Decision at the review point: go or stop on the LinkedIn search test,
 on cost per qualified lead against the AED 900 ceiling.
 
 ## Fees and billing
-Fee model: hybrid (retainer plus bonus).
-Fees: set-up AED 12,000; retainer AED 18,500 a month; no VAT is
+Fee model: hybrid (package plus bonus).
+Fees: set-up AED 12,000; package AED 18,500 per period; no VAT is
 charged, so there is no VAT line.
-Deposit: the AED 12,000 set-up fee, invoiced on signature.
 Billing date: first working day of each month in advance; payable in 30
 days by bank transfer.
 Media: AED 12,000 a month, paid by the client direct to LinkedIn.
 Performance element: bonus AED 3,000 in a month with 20 or more
-qualified leads recorded in the client's CRM; cap AED 3,000 a month.
+qualified leads recorded in the client's CRM; cap AED 3,000 per period.
 Price change: only by the owner, paid in advance.
 Valid until: 2026-12-18.
 
 ## Change control
 Extra work is raised in writing by `account-manager`, quoted as a
-change order from a new sheet (the owner's price), approved by Arjun, business
+new order from a new sheet (the owner's price), approved by Arjun, business
 development, and paid first, before it starts.
 
-## Governance and AI use
+## Governance and smart-tool use
 Contacts: `account-manager`, account lead for the agency; Hessa,
 managing partner, and Arjun, business development, for the client.
 Meeting rhythm: `account-manager`, Hessa and Arjun; 45 minutes; once a
 month, after the report.
 Report date and escalation: fifth working day; escalation to
 `managing-director` after two missed deadlines.
-AI use: AI agents draft posts, emails and reports; automated
+Smart-tool use: smart agents draft posts, emails and reports; automated
 readers check every item before it goes out and Hessa, the client,
 approves every tax statement. Release level 0 for 30 days, then 1.
 No person in the loop; the client may hold any item before release.

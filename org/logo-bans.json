@@ -1,0 +1,219 @@
+{
+  "note": [
+    "The cliche vocabulary of the logo bans (LEDGER 4ta, owner items",
+    "1 to 25, 44). Each library mark carries tags; a tag in this list",
+    "is refused unless the route's sector is a named exception. The",
+    "route records the sector (ruling 8). Items 9 and 14 and 44 are the",
+    "only exceptions.",
+    "'gates' maps each gate (tools/lib/logo-ban-*.mjs) to the",
+    "owner's items it enforces; a test keeps it equal to GATES in",
+    "tools/lib/logo-bans.mjs."
+  ],
+  "tags": {
+    "sparkle": {
+      "ban": 1
+    },
+    "brain": {
+      "ban": 2
+    },
+    "circuit": {
+      "ban": 2
+    },
+    "arrow-up": {
+      "ban": 3
+    },
+    "rocket": {
+      "ban": 3
+    },
+    "bar-chart": {
+      "ban": 3
+    },
+    "swoosh": {
+      "ban": 4
+    },
+    "orbit": {
+      "ban": 4
+    },
+    "globe": {
+      "ban": 5
+    },
+    "wifi": {
+      "ban": 5
+    },
+    "pixel-grid": {
+      "ban": 5
+    },
+    "puzzle": {
+      "ban": 6
+    },
+    "handshake": {
+      "ban": 6
+    },
+    "bulb": {
+      "ban": 7
+    },
+    "bubble": {
+      "ban": 8
+    },
+    "paper-plane": {
+      "ban": 8
+    },
+    "padlock": {
+      "ban": 9,
+      "except": [
+        "security-hardware"
+      ]
+    },
+    "shield": {
+      "ban": 9,
+      "except": [
+        "security-hardware"
+      ]
+    },
+    "check": {
+      "ban": 10
+    },
+    "target": {
+      "ban": 10
+    },
+    "infinity": {
+      "ban": 11
+    },
+    "venn": {
+      "ban": 12
+    },
+    "hex-cube": {
+      "ban": 13
+    },
+    "leaf": {
+      "ban": 14,
+      "except": [
+        "eco-hardware",
+        "outdoor-hardware"
+      ]
+    },
+    "drop": {
+      "ban": 14,
+      "except": [
+        "eco-hardware",
+        "outdoor-hardware"
+      ]
+    },
+    "mountain": {
+      "ban": 14,
+      "except": [
+        "eco-hardware",
+        "outdoor-hardware"
+      ]
+    },
+    "crown": {
+      "ban": 15
+    },
+    "lion": {
+      "ban": 15
+    },
+    "laurel": {
+      "ban": 15
+    },
+    "lens": {
+      "ban": 16
+    },
+    "nib": {
+      "ban": 16
+    },
+    "splash": {
+      "ban": 16
+    },
+    "skyline": {
+      "ban": 22
+    },
+    "person": {
+      "ban": 22
+    },
+    "ribbon-letter": {
+      "ban": 24
+    },
+    "hand-drawn": {
+      "ban": 44,
+      "except": [
+        "artisanal-craft"
+      ]
+    }
+  },
+  "gates": {
+    "svg": [
+      50,
+      110,
+      111,
+      114,
+      116,
+      124,
+      125,
+      136,
+      137
+    ],
+    "colour": [
+      51,
+      58,
+      61,
+      62,
+      67,
+      74,
+      130
+    ],
+    "stroke": [
+      33,
+      80
+    ],
+    "size": [
+      99,
+      106,
+      121,
+      144
+    ],
+    "lockup": [
+      105,
+      108,
+      109,
+      115,
+      142
+    ],
+    "surface": [
+      60,
+      75
+    ],
+    "kit": [
+      146
+    ],
+    "guide": [
+      119
+    ],
+    "cliche": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      22,
+      24,
+      44
+    ],
+    "reuse": [
+      17,
+      18,
+      143,
+      145
+    ]
+  }
+}

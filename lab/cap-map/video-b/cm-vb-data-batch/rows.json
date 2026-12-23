@@ -1,0 +1,12 @@
+[
+  { "id": "mariam-dubai", "lang": "en", "thanks": "Thank you",
+    "name": "Mariam", "city": "Dubai Marina" },
+  { "id": "khalid-sharjah", "lang": "en", "thanks": "Thank you",
+    "name": "Khalid", "city": "Sharjah" },
+  { "id": "noura-abudhabi", "lang": "ar", "thanks": "شكراً لك",
+    "name": "نورة", "city": "أبوظبي" },
+  { "id": "omar-ajman", "lang": "ar", "thanks": "شكراً لك",
+    "name": "عمر", "city": "عجمان" },
+  { "id": "layla-fujairah", "lang": "en", "thanks": "Thank you",
+    "name": "Layla", "city": "Fujairah" }
+]

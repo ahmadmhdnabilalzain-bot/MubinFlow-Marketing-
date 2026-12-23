@@ -1,0 +1,10 @@
+filed: 2026-12-21
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/scroll-kit
+
+
+ Test Files  7 passed (7)
+      Tests  56 passed (56)
+   Start at  16:34:51
+   Duration  2.45s (tests 81%, transform 11%, import 7%, worker 1%)
+

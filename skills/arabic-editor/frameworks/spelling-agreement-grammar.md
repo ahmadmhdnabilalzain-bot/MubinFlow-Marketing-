@@ -85,7 +85,7 @@ from professional practice. [judgment]
 - Written as ى with no dots: على, إلى, مستشفى, حتى, متى, هدى. Written ي
   with dots: في, الذي, التي, علي (the name Ali, or "on me").
 - A swapped form can change meaning: "إلى" (to) against "إلي" (to
-  me). Where Egyptian typing habit has replaced ى with ي, restore it.
+  me). Where a typing habit has replaced ى with ي, restore it.
 
 ## Tanwin
 
@@ -156,7 +156,7 @@ are both in use (مسؤول and مسئول), follow the sheet and never raise it
 - A spelling that changes meaning (انشاء الله): level 1, escalate.
   Why not a plain fix: the same-day alert is the rule.
 - A dialect line allowed by the sheet: leave the grammar, check the
-  spelling of the dialect word against the attested-usage check.
-Fits: proofing finished copy in standard or white-dialect register.
+  spelling of the dialect word against the Arabic gate (4me).
+Fits: proofing finished copy in standard register.
 Does not fit: scoring a translation (use the MQM file) or judging
 voice (use the registers framework).

@@ -5,7 +5,7 @@ import { RULES, VOICE_RULE } from "./rules/index";
 import type { Finding, Kind, RuleEntry } from "./types";
 import { verdict, type Verdict } from "./verdict";
 import type { Voice } from "./voice";
-import { countWords } from "./words";
+import { countWords, hasArabic } from "./words";
 
 export interface LintOptions {
   format?: "text" | "markdown";
@@ -42,6 +42,12 @@ function toFinding(m: Record<string, unknown>,
   };
 }
 
+function wordsAround(s: string, from: number, to: number) {
+  while (from > 0 && /[\p{L}\p{M}]/u.test(s[from - 1]!)) from--;
+  while (to < s.length && /[\p{L}\p{M}]/u.test(s[to]!)) to++;
+  return [from, to] as const;
+}
+
 function covered(f: Finding, src: string, proven: string[]): boolean {
   const low = src.toLowerCase();
   return proven.some((p) => {
@@ -49,7 +55,12 @@ function covered(f: Finding, src: string, proven: string[]): boolean {
     if (!needle) return false;
     for (let at = low.indexOf(needle); at >= 0;
       at = low.indexOf(needle, at + 1)) {
-      if (f.index >= at && f.index < at + needle.length) return true;
+      // an Arabic phrase grows to the words it stands in: what is
+      // written onto it is part of the same claim
+      const [from, to] = hasArabic(needle)
+        ? wordsAround(low, at, at + needle.length)
+        : [at, at + needle.length];
+      if (f.index >= from && f.index + f.words.length <= to) return true;
     }
     return false;
   });

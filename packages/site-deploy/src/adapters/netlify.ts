@@ -26,11 +26,9 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
         broad: false, why: str(s["name"]) };
     },
     async backup(): Promise<Backup> {
-      const rows = await call(o.http, { method: "GET", headers,
-        url: `${BASE}/sites/${site}/deploys?per_page=1` });
-      const first = obj(arr(JSON.parse(new TextDecoder()
-        .decode(rows.body)))[0]);
-      const ref = str(first["id"]);
+      // the published deploy: the newest one may be a draft of staging
+      const ref = str(obj((await get(`/sites/${site}`))
+        ["published_deploy"])["id"]);
       return { files: [], liveRef: ref, limits: ["Netlify keeps every "
         + "deploy; the restore point is the deploy now live"],
       notes: [ref ? `deploy ${ref} is the restore point`

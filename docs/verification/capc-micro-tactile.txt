@@ -1,0 +1,68 @@
+capc-micro-tactile live proof, 21 December 2026 (LEDGER 4vy, 4kg)
+
+Closes CP06 of docs/plan/cap-map/web-c.md (row id website.reactbits.cp06,
+closed by the lead). Nothing judged (4tr): the proof is the files made and
+the checks passed.
+
+Real code: packages/site-runtime/src/fx/micro-tactile (hold, slide, squish,
+scrub, confetti, with shared copy, live region and style). Real Chromium
+through playwright-core, the bench page lab/cap-map/web-c/micro-tactile/
+index.html, five controls on one page, bundled by esbuild from demo.ts.
+No fal call, no model call, no spend: the controls are DOM and canvas, no
+picture or voice step. Spend: USD 0.00.
+
+Command (from packages/site-runtime):
+  PROOF_DIR=<lab>/lab/cap-map/web-c/micro-tactile/proof \
+    npx vitest run src/fx/micro-tactile
+Result: 2 files, 29 tests, all pass (17 logic, 12 in the browser).
+
+Frames, in lab/cap-map/web-c/micro-tactile/proof/:
+  en-1440.png            English, 1440 wide, the five controls
+  ar-1440.png            Arabic, right to left, after typing ٢٠٠٠ in scrub
+  en-375.png, ar-375.png the same two at 375 wide (phone)
+  en-1440-confetti.png   a burst on screen
+  en-1440-reduced.png    reduced motion, after the slide confirmed
+Run log, proof/run-log.txt, copied here:
+  hold: Enter 500 ms cancels, Enter 1800 ms confirms, announced
+  hold: mouse press 1800 ms confirms
+  slide: 5 arrows reach 50, 10 arrows confirm, announced
+  slide: pointer drag to half springs back, to the end confirms
+  squish: Space turns on (On), Enter turns off (Off), announced
+  scrub: Arabic digits shown ١٬٢٥٠, ArrowUp 1300, typed ٢٠٠٠ = 2000
+  confetti: 90 pieces, canvas aria-hidden, removed itself
+  reduced motion: confetti pieces 0, no canvas, slide still confirms
+  375 wide en: scroll overflow 0px, all five in view
+  375 wide ar: scroll overflow 0px, all five in view
+
+What each test of the section shows
+  Every control works by keyboard: hold = Enter held (500 ms cancels, 1800
+    ms confirms; Space works too); slide = arrow keys (5 presses reach 50,
+    10 confirm; Home and End jump; right to left reverses the arrows); squish
+    = Space and Enter; scrub = arrows, Page keys, typed digits. Real key
+    events in Chromium, not calls into the code.
+  Success announced to readers: one polite role=status region; the text
+    read after each result was "Confirmed" (hold, slide), "On" and "Off"
+    (switch), "Cancelled, hold for longer" (early release).
+  Confetti off under reduced motion: with reduced motion set in the
+    browser, the burst plans 0 pieces, no canvas is made, and the slide
+    and switch still work and still announce. With motion allowed, 90
+    pieces draw on an aria-hidden canvas that removes itself.
+  Arabic numerals in the scrub field: with arabicDigits on, 1250 shows
+    as ١٬٢٥٠ درهم; ArrowUp gives 1300; typing ٢٠٠٠ and Enter gives 2000,
+    shown ٢٬٠٠٠. Western and Persian digits are read too.
+
+Before and after (tests fail without the change, pass with it)
+  Before (sources moved aside): 2 test files failed, 0 of 29 tests ran,
+    "Cannot find module './hold'" and the bench build failed.
+  After: 2 files passed, 29 of 29 tests.
+
+Checks
+  node tools/check-lines.mjs: line length ok (max 80).
+  node tools/pool.mjs ingest-check: pool ingests, every source at baseline.
+  tsc --noEmit (packages/site-runtime): clean.
+  tsc --noEmit -p tsconfig.node.json: 2 errors in
+    tests/web-b-alpha-review.test.ts, also present on the base, not fixed.
+  Full site-runtime test run (all files): 647 passed, 2 skipped, 1 failed.
+    The one failure, tests/post-chain.test.ts "builds the same passes in
+    the same order, then the grade", also fails on the base: named, not
+    fixed.

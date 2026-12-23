@@ -2,15 +2,17 @@
 // form (a reference is the client, the purpose and a hash of the bytes),
 // the bytes under `files/` at that path. A file is written whole, then
 // renamed into place, so a half-written file is never there to read.
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { mkdir, readFile, unlink } from "node:fs/promises";
+import { mkdir, open, readdir, readFile, rename, stat, unlink }
+  from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { MarketingFileRef } from "@payroll/contract";
+import { MarketingClientId, MarketingFileRef } from "@payroll/contract";
 import {
   MARKETING_FILE_PURPOSES, marketingFileLimit,
   MARKETING_PUBLIC_PURPOSES, marketingGuard, marketingOk, marketingRefuse,
-  type MarketingClock, type MarketingFiles,
+  marketingStreamFiles, marketingStreamToFile, marketingTooLarge,
+  type FileBackend, type MarketingClock, type MarketingFiles,
 } from "@payroll/marketing/marketing";
 import { syncDir, writeWhole } from "./disk";
 
@@ -28,9 +30,73 @@ const hashFile = (path: string) => new Promise<string | null>((done) => {
     .on("end", () => done(h.digest("hex").slice(0, 24)));
 });
 
-/** Makes the files port over `dir`; addresses expire by `clock`. */
-export function openFileFiles(dir: string, clock: MarketingClock):
-MarketingFiles {
+/** Upload addresses in progress, a small file each, so that a restart
+ * loses none. A rename takes one: only one caller can. */
+function slotsOver(dir: string): NonNullable<FileBackend["slots"]> {
+  const folder = (client: string) => join(dir, client, "slot");
+  return {
+    keep: async (client, id, slot) => {
+      await mkdir(folder(client), { recursive: true });
+      for (const name of await readdir(folder(client))) {
+        const at = join(folder(client), name);
+        const st = await stat(at).catch(() => null);
+        if (st && Date.now() - st.mtimeMs > 86_400_000) {
+          await unlink(at).catch(() => {});
+        }
+      }
+      await writeWhole(join(folder(client), id), JSON.stringify(slot));
+    },
+    take: async (client, id) => {
+      if (!MarketingClientId.safeParse(client).success) return null;
+      const taken = join(folder(client), `${id}.${randomUUID()}`);
+      try { await rename(join(folder(client), id), taken); }
+      catch { return null; }
+      const slot = JSON.parse(await readFile(taken, "utf8"));
+      await unlink(taken).catch(() => {});
+      return slot;
+    },
+  };
+}
+
+/** The folder as a backend for the streaming calls: a stream is
+ * written to its pending name in pieces, synced, and renamed. */
+function backendOver(dir: string): FileBackend {
+  const where = (ref: string) => join(dir, ref);
+  return {
+    slots: slotsOver(dir),
+    write: async (_c, ref, s) => {
+      await mkdir(dirname(where(ref)), { recursive: true });
+      await marketingStreamToFile(s, where(ref));
+      const fh = await open(where(ref), "r+");
+      try { await fh.sync(); } finally { await fh.close(); }
+    },
+    open: async (_c, ref) => {
+      const st = await stat(where(ref)).catch(() => null);
+      return st?.isFile() ? { stream: createReadStream(where(ref)),
+        size: st.size } : null;
+    },
+    openRange: async (_c, ref, start, end) => {
+      const st = await stat(where(ref)).catch(() => null);
+      return st?.isFile() ? { size: st.size, stream: createReadStream(
+        where(ref), { start, end: Math.min(end, st.size - 1) }) } : null;
+    },
+    move: async (_c, from, to) => {
+      const made = await mkdir(dirname(where(to)), { recursive: true });
+      await rename(where(from), where(to));
+      await syncDir(where(to));
+      if (made) await syncDir(dirname(where(to)));
+    },
+    drop: async (_c, ref) => { await unlink(where(ref)).catch(() => {}); },
+  };
+}
+
+/** Makes the files port over `dir`; addresses expire by `clock`. The
+ * folder also answers the address it gives for an upload, by
+ * `receiveUpload`; `uploadBase` is where that address points. */
+export function openFileFiles(dir: string, clock: MarketingClock,
+  uploadBase?: string): MarketingFiles {
+  const streaming = marketingStreamFiles(
+    backendOver(dir), clock, uploadBase);
   const addresses = new Map<string, { ref: string; until: number }>();
   const own = (client: string, ref: string) => typeof ref === "string"
     && ref.startsWith(`${client}/`);
@@ -48,12 +114,16 @@ MarketingFiles {
   const mismatch = () =>
     marketingRefuse("client-mismatch", "another client's file");
   const port: MarketingFiles = {
+    ...streaming,
     put: async (client, { purpose, bytes, extension }) => {
       const ext = extension ?? "bin";
       if (!MARKETING_FILE_PURPOSES.includes(purpose) || !EXT.test(ext)
         || !(bytes instanceof Uint8Array)
         || bytes.length > marketingFileLimit(purpose)) {
-        return marketingRefuse("invalid-input", "purpose, type or size");
+        return marketingRefuse("invalid-input", bytes instanceof Uint8Array
+          && bytes.length > marketingFileLimit(purpose)
+          ? marketingTooLarge(purpose, bytes.length)
+          : "the purpose or the type is not one we keep");
       }
       const ref = `${client}/${purpose}/${hashOf(bytes)}.${ext}`;
       if (!MarketingFileRef.safeParse(ref).success) {

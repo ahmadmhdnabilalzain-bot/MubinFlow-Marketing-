@@ -16,21 +16,20 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"91654a330d",
+   "hash":"e9693c9012",
    "tags":[
-   "works","round","change","client","revision","order","refund",
-   "account"
+   "round","client","never","work","hours","terms","owner","refund"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
-   [10,2,"The terms"],
-   [30,2,"For a reviewer"],
-   [38,2,"Worked case (fictional)"]
+   [14,2,"The terms"],
+   [40,2,"For a reviewer"],
+   [48,2,"Worked case (fictional)"]
   ]},
   {"file":
    "sources.md",
-   "hash":"3f5acd69a5",
+   "hash":"bacc9efac3",
    "tags":[
-   "supports","published","retrieved","tier","https","publisher","title",
+   "supports","published","publisher","retrieved","tier","title","https",
    "understanding"
   ],"sections":[
    [1,1,"Sources"],
@@ -48,170 +47,168 @@
    [113,2,"S12"],
    [122,2,"S13"],
    [131,2,"S14"],
-   [140,2,"S15"],
-   [149,2,"S16"],
-   [158,2,"S17"],
-   [167,2,"S18"],
-   [176,2,"S19"],
-   [185,2,"S20"],
-   [200,2,"S21"],
-   [212,2,"S22"],
-   [222,2,"S23"],
-   [231,2,"S24"],
-   [241,2,"S25"],
-   [250,2,"S26"],
-   [259,2,"S27"],
-   [268,2,"S28"],
-   [278,2,"S29"],
-   [288,2,"S30"],
-   [298,2,"S31"],
-   [307,2,"S32"],
-   [317,2,"S33"],
-   [326,2,"S34"],
-   [336,2,"S35"],
-   [346,2,"S36"],
-   [358,2,"S37"],
-   [368,2,"S38"],
-   [377,2,"S39"],
-   [387,2,"S40"],
-   [397,2,"S41"],
-   [407,2,"S42"],
-   [420,2,"S43"],
-   [432,2,"S44"],
-   [442,2,"S45"],
-   [452,2,"S46"],
-   [465,2,"S47"],
-   [476,2,"S48"],
-   [487,2,"S49"],
-   [497,2,"S50"],
-   [508,2,"S51"],
-   [519,2,"S52"],
-   [530,2,"S4001"],
-   [541,2,"S4002"],
-   [552,2,"S4003"],
-   [562,2,"S61"],
-   [573,2,"S62"],
-   [584,2,"S63"],
-   [594,2,"S64"],
-   [604,2,"S65"],
-   [616,2,"S6800"],
-   [629,2,"S6801"],
-   [639,2,"S6802"],
-   [649,2,"S6803"],
-   [658,2,"S6804"],
-   [668,2,"S6805"],
-   [678,2,"S6807"],
-   [689,2,"S6808"],
-   [699,2,"S6809"],
-   [709,2,"S6810"],
-   [718,2,"S6811"],
-   [727,2,"S6812"],
-   [736,2,"S6813"],
-   [746,2,"S6814"],
-   [756,2,"S6815"],
-   [766,2,"S6816"],
-   [775,2,"S6817"],
-   [785,2,"S6818"],
-   [794,2,"S6819"],
-   [803,2,"S6820"],
-   [813,2,"S6821"],
-   [822,2,"S6822"],
-   [831,2,"S6823"],
-   [840,2,"S6824"],
-   [850,2,"S6825"],
-   [860,2,"S6826"],
-   [869,2,"S6827"],
-   [879,2,"S6828"],
-   [889,2,"S6829"],
-   [899,2,"S7500"],
-   [910,2,"S7501"],
-   [921,2,"S7502"],
-   [932,2,"S7503"],
-   [943,2,"S7504"],
-   [954,2,"S7505"],
-   [964,2,"S7506"],
-   [975,2,"S7507"],
-   [986,2,"S7508"],
-   [996,2,"S7509"],
-   [1006,2,"S13800"],
-   [1018,2,"S13801"],
-   [1028,2,"S13802"],
-   [1038,2,"S13803"],
-   [1048,2,"S13804"],
-   [1057,2,"S13805"],
-   [1066,2,"S13806"],
-   [1076,2,"S13807"],
-   [1086,2,"S13808"],
-   [1095,2,"S13809"],
-   [1104,2,"S13810"],
-   [1114,2,"S13811"],
-   [1123,2,"S13812"],
-   [1133,2,"S13813"],
-   [1143,2,"S13814"],
-   [1154,2,"S13815"],
-   [1164,2,"S13816"],
-   [1175,2,"S15610"],
-   [1185,2,"S15611"],
-   [1194,2,"S15612"],
-   [1204,2,"S15613"],
-   [1214,2,"S15614"],
-   [1224,2,"S15615"],
-   [1234,2,"S15616"],
-   [1244,2,"S16310"],
-   [1259,2,"S16311"],
-   [1272,2,"S17110"],
-   [1284,2,"S18600"],
-   [1298,2,"S18601"],
-   [1309,2,"S18602"],
-   [1320,2,"S18603"],
-   [1330,2,"S18604"],
-   [1342,2,"S18605"],
-   [1352,2,"S18606"],
-   [1363,2,"S18607"],
-   [1372,2,"S18608"],
-   [1384,2,"S18609"],
-   [1396,2,"S18610"],
-   [1409,2,"S18611"],
-   [1421,2,"S18612"],
-   [1431,2,"S18613"],
-   [1443,2,"S18614"],
-   [1457,2,"S18615"],
-   [1467,2,"S18616"],
-   [1481,2,"S18617"],
-   [1492,2,"S18618"],
-   [1502,2,"S18619"],
-   [1518,2,"S18620"],
-   [1534,2,"S18621"],
-   [1546,2,"S18622"],
-   [1558,2,"S18623"],
-   [1570,2,"S18624"],
-   [1582,2,"S18625"],
-   [1597,2,"S21000"],
-   [1612,2,"S21001"],
-   [1626,2,"S21002"],
-   [1637,2,"S21003"],
-   [1649,2,"S21004"],
-   [1660,2,"S21005"],
-   [1671,2,"S21006"],
-   [1685,2,"S21007"],
-   [1694,2,"S36000"],
-   [1715,2,"S37700"],
-   [1736,2,"S39500"],
-   [1786,2,"S39501"],
-   [1805,2,"S40900"],
-   [1838,2,"S40901"],
-   [1857,2,"S40902"],
-   [1873,2,"S40903"],
-   [1885,2,"S40904"],
-   [1897,2,"S40905"],
-   [1908,2,"S40906"],
-   [1919,2,"S40907"]
+   [140,2,"S17"],
+   [149,2,"S18"],
+   [158,2,"S19"],
+   [167,2,"S20"],
+   [182,2,"S21"],
+   [194,2,"S22"],
+   [204,2,"S23"],
+   [213,2,"S24"],
+   [223,2,"S25"],
+   [232,2,"S26"],
+   [241,2,"S27"],
+   [250,2,"S28"],
+   [260,2,"S29"],
+   [270,2,"S30"],
+   [280,2,"S31"],
+   [289,2,"S32"],
+   [299,2,"S33"],
+   [308,2,"S34"],
+   [318,2,"S35"],
+   [328,2,"S36"],
+   [340,2,"S37"],
+   [350,2,"S38"],
+   [359,2,"S39"],
+   [369,2,"S40"],
+   [379,2,"S41"],
+   [389,2,"S42"],
+   [402,2,"S43"],
+   [414,2,"S44"],
+   [424,2,"S45"],
+   [434,2,"S46"],
+   [447,2,"S47"],
+   [458,2,"S48"],
+   [469,2,"S49"],
+   [479,2,"S50"],
+   [490,2,"S51"],
+   [501,2,"S52"],
+   [512,2,"S4001"],
+   [523,2,"S4002"],
+   [534,2,"S4003"],
+   [544,2,"S61"],
+   [555,2,"S62"],
+   [566,2,"S63"],
+   [576,2,"S64"],
+   [586,2,"S65"],
+   [598,2,"S6800"],
+   [611,2,"S6801"],
+   [621,2,"S6802"],
+   [631,2,"S6803"],
+   [640,2,"S6804"],
+   [650,2,"S6805"],
+   [660,2,"S6807"],
+   [671,2,"S6808"],
+   [681,2,"S6809"],
+   [691,2,"S6810"],
+   [700,2,"S6811"],
+   [709,2,"S6812"],
+   [718,2,"S6813"],
+   [728,2,"S6814"],
+   [738,2,"S6815"],
+   [748,2,"S6816"],
+   [757,2,"S6817"],
+   [767,2,"S6818"],
+   [776,2,"S6819"],
+   [785,2,"S6820"],
+   [795,2,"S6821"],
+   [804,2,"S6822"],
+   [813,2,"S6823"],
+   [822,2,"S6824"],
+   [832,2,"S6825"],
+   [842,2,"S6826"],
+   [851,2,"S6827"],
+   [861,2,"S6828"],
+   [871,2,"S6829"],
+   [881,2,"S7500"],
+   [892,2,"S7501"],
+   [903,2,"S7502"],
+   [914,2,"S7503"],
+   [925,2,"S7504"],
+   [936,2,"S7505"],
+   [946,2,"S7506"],
+   [957,2,"S7507"],
+   [968,2,"S7508"],
+   [978,2,"S7509"],
+   [988,2,"S13800"],
+   [1000,2,"S13801"],
+   [1010,2,"S13802"],
+   [1020,2,"S13803"],
+   [1030,2,"S13804"],
+   [1039,2,"S13805"],
+   [1048,2,"S13806"],
+   [1058,2,"S13807"],
+   [1068,2,"S13808"],
+   [1077,2,"S13809"],
+   [1086,2,"S13810"],
+   [1096,2,"S13811"],
+   [1105,2,"S13812"],
+   [1115,2,"S13813"],
+   [1125,2,"S13814"],
+   [1136,2,"S13815"],
+   [1146,2,"S13816"],
+   [1157,2,"S15610"],
+   [1167,2,"S15611"],
+   [1176,2,"S15612"],
+   [1186,2,"S15613"],
+   [1196,2,"S15614"],
+   [1206,2,"S15615"],
+   [1216,2,"S15616"],
+   [1226,2,"S16310"],
+   [1241,2,"S16311"],
+   [1254,2,"S17110"],
+   [1266,2,"S18600"],
+   [1280,2,"S18601"],
+   [1291,2,"S18602"],
+   [1302,2,"S18603"],
+   [1312,2,"S18604"],
+   [1324,2,"S18605"],
+   [1334,2,"S18606"],
+   [1345,2,"S18607"],
+   [1354,2,"S18608"],
+   [1366,2,"S18609"],
+   [1378,2,"S18610"],
+   [1391,2,"S18611"],
+   [1403,2,"S18612"],
+   [1413,2,"S18613"],
+   [1425,2,"S18614"],
+   [1439,2,"S18615"],
+   [1449,2,"S18616"],
+   [1463,2,"S18617"],
+   [1474,2,"S18618"],
+   [1484,2,"S18619"],
+   [1500,2,"S18620"],
+   [1516,2,"S18621"],
+   [1528,2,"S18622"],
+   [1540,2,"S18623"],
+   [1552,2,"S18624"],
+   [1564,2,"S18625"],
+   [1579,2,"S21000"],
+   [1594,2,"S21001"],
+   [1608,2,"S21002"],
+   [1619,2,"S21003"],
+   [1631,2,"S21004"],
+   [1642,2,"S21005"],
+   [1653,2,"S21006"],
+   [1667,2,"S21007"],
+   [1676,2,"S36000"],
+   [1697,2,"S37700"],
+   [1718,2,"S39500"],
+   [1768,2,"S39501"],
+   [1787,2,"S40900"],
+   [1820,2,"S40901"],
+   [1839,2,"S40902"],
+   [1855,2,"S40903"],
+   [1867,2,"S40904"],
+   [1879,2,"S40905"],
+   [1890,2,"S40906"],
+   [1901,2,"S40907"]
   ]},
   {"file":
    "tools.md",
-   "hash":"e392f8d4c1",
+   "hash":"523bcd614f",
    "tags":[
-   "host","read","checks","file","page","gemini","model","viewer"
+   "host","checks","file","page","read","gemini","viewer","film"
   ],"sections":[
    [1,1,"Tools the Quality Reviewer uses"],
    [7,2,"The viewer"],
@@ -327,16 +324,16 @@
   ]},
   {"file":
    "logo-sheet.md",
-   "hash":"d2c26eb5a6",
+   "hash":"a29f3227a4",
    "tags":[
-   "line","mark","fails","pass","scoring","sizes","colour","every"
+   "line","mark","sizes","fails","pass","scoring","arabic","every"
   ],"sections":[
    [1,1,"Logo sheet: 20 points, pass 16, with floors"],
    [20,2,"Header"],
    [28,2,"The sheet"],
-   [64,2,"Totals"],
-   [77,2,"Verdict"],
-   [85,2,"Failure modes"]
+   [65,2,"Totals"],
+   [78,2,"Verdict"],
+   [86,2,"Failure modes"]
   ]},
   {"file":
    "plan-review.md",
@@ -396,7 +393,7 @@
   ]},
   {"file":
    "website-sheet.md",
-   "hash":"9f1810a720",
+   "hash":"58b5f3e254",
    "tags":[
    "line","check","gates","page","pass","evidence","fail","score"
   ],"sections":[
@@ -405,8 +402,8 @@
    [17,2,"Gates first"],
    [30,2,"The sheet"],
    [57,2,"Totals"],
-   [65,2,"Verdict"],
-   [76,2,"Failure modes"]
+   [66,2,"Verdict"],
+   [77,2,"Failure modes"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -465,7 +462,7 @@
   ]},
   {"file":
    "disclosure-record-picture.md",
-   "hash":"253fe1812e",
+   "hash":"10e26780ea",
    "tags":[
    "page","post","generated","label","organic","record","account",
    "assumed"
@@ -484,7 +481,7 @@
   ]},
   {"file":
    "disclosure-record-voice.md",
-   "hash":"cca9c01b28",
+   "hash":"25ade0d5c6",
    "tags":[
    "voice","line","arabic","record","version","checks","generated","pass"
   ],"sections":[
@@ -561,7 +558,7 @@
   ]},
   {"file":
    "rimal-logo-critique.md",
-   "hash":"dfab3735f6",
+   "hash":"323749d320",
    "tags":[
    "beans","route","arabic","latin","name","sheets","stroke","logo"
   ],"sections":[
@@ -657,7 +654,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accept-rows.md",
-   "hash":"8c4cbdfca9",
+   "hash":"0b582b0f3e",
    "tags":[
    "rows","input","loudness","plan","number","page","pass","return"
   ],"sections":[
@@ -814,7 +811,7 @@
   ]},
   {"file":
    "expected-spend.md",
-   "hash":"091b50701e",
+   "hash":"bb8084c782",
    "tags":[
    "assets","attempts","expected","plan","share","ceiling","redo","cost"
   ],"sections":[
@@ -830,7 +827,7 @@
   ]},
   {"file":
    "fault-catalogue.md",
-   "hash":"813c97ee0c",
+   "hash":"714851fee7",
    "tags":[
    "cure","shows","major","code","critical","shot","faults","picture"
   ],"sections":[
@@ -909,24 +906,24 @@
   ]},
   {"file":
    "judge-calibration.md",
-   "hash":"5f7e5e356f",
+   "hash":"f5630a031e",
    "tags":[
-   "judge","scores","line","agreement","pass","swap","calibration","cent"
+   "judge","scores","line","agreement","calibration","pass","swap","cent"
   ],"sections":[
    [1,1,"Judge calibration: before a score counts, and after it …"],
-   [11,2,"The known pieces"],
-   [31,2,"The calibration run"],
-   [42,2,"The pass line"],
-   [61,2,"Keeping it honest while live"],
-   [70,2,"Drift and what happens"],
-   [90,2,"Two judge families"],
-   [97,2,"Failure modes"],
-   [108,2,"Method depth (read 2026-12-14)"],
-   [147,2,"Choosing"]
+   [12,2,"The known pieces"],
+   [32,2,"The calibration run"],
+   [43,2,"The pass line"],
+   [62,2,"Keeping it honest while live"],
+   [71,2,"Drift and what happens"],
+   [91,2,"Two judge families"],
+   [100,2,"Failure modes"],
+   [111,2,"Method depth (read 2026-12-14)"],
+   [150,2,"Choosing"]
   ]},
   {"file":
    "marks-through-the-chain.md",
-   "hash":"789feaa70e",
+   "hash":"c5c2091151",
    "tags":[
    "credentials","label","read","marks","file","platform","visible",
    "export"
@@ -962,21 +959,21 @@
   ]},
   {"file":
    "reading-the-viewer.md",
-   "hash":"cf086aa8ee",
+   "hash":"db0bceb554",
    "tags":[
-   "viewer","answer","questions","frames","clean","motion","problem",
-   "reading"
+   "viewer","answer","questions","reading","measured","clean","motion",
+   "problem"
   ],"sections":[
    [1,1,"Reading the viewer's report"],
    [10,2,"Which viewer, and what it cannot do"],
-   [27,2,"The eleven questions"],
-   [37,2,"Rules for using an answer"],
-   [60,2,"What you read yourself"],
-   [70,2,"When the viewer and the measures disagree"],
-   [78,2,"Agreement over time"],
-   [85,2,"Choosing"],
-   [99,2,"Traps"],
-   [110,2,"Worked mini-example"]
+   [29,2,"The eleven questions"],
+   [39,2,"Rules for using an answer"],
+   [62,2,"What you read yourself"],
+   [72,2,"When the viewer and the measures disagree"],
+   [80,2,"Agreement over time"],
+   [87,2,"Choosing"],
+   [101,2,"Traps"],
+   [112,2,"Worked mini-example"]
   ]},
   {"file":
    "reference-sets.md",
@@ -1164,18 +1161,18 @@
   ]},
   {"file":
    "design-print-qa.md",
-   "hash":"ea6a6d1042",
+   "hash":"656692e172",
    "tags":[
-   "judgment","size","print","text","read","test","arabic","line"
+   "judgment","size","text","print","read","test","arabic","line"
   ],"sections":[
    [1,1,"Design and print QA: type, layout, preflight and the gl…"],
    [11,2,"1. Typography rows"],
    [60,2,"2. Layout and spacing rows"],
    [81,2,"3. The squint test and the grey test"],
    [99,2,"4. Print preflight, run from a PDF"],
-   [157,2,"Choosing"],
-   [168,2,"Traps"],
-   [175,2,"5. The glance test as a reviewer's row"]
+   [159,2,"Choosing"],
+   [170,2,"Traps"],
+   [177,2,"5. The glance test as a reviewer's row"]
   ]},
   {"file":
    "index.md",
@@ -1275,7 +1272,7 @@
   ]},
   {"file":
    "web-qa.md",
-   "hash":"3f430fa44c",
+   "hash":"93024815ba",
    "tags":[
    "page","here","judgment","test","site","blocking","field","pass"
   ],"sections":[
@@ -1286,8 +1283,8 @@
    [89,2,"3. Cross-browser and device matrix"],
    [124,2,"4. Visual regression and screenshot diff"],
    [162,2,"5. Accessibility, automated part"],
-   [180,2,"6. Links, redirects and structured data"],
-   [200,2,"7. The web QA hand-in"]
+   [181,2,"6. Links, redirects and structured data"],
+   [201,2,"7. The web QA hand-in"]
   ]}
  ]},
  {"dir":"library/review-method","files":[
@@ -1306,7 +1303,7 @@
   ]},
   {"file":
    "approach-fit.md",
-   "hash":"fefab2264f",
+   "hash":"92cf5c1ce5",
    "tags":[
    "plan","alternatives","brief","misfit","film","approach","rejected",
    "change"
@@ -1350,7 +1347,7 @@
   ]},
   {"file":
    "brief-traceability.md",
-   "hash":"a452229f12",
+   "hash":"496e399184",
    "tags":[
    "brief","plan","line","matrix","every","answers","cost","read"
   ],"sections":[
@@ -1411,7 +1408,7 @@
   ]},
   {"file":
    "defect-root-cause.md",
-   "hash":"fb5d48b936",
+   "hash":"d499fa7b39",
    "tags":[
    "cause","defect","check","causes","change","code","record","counts"
   ],"sections":[
@@ -1427,21 +1424,21 @@
   ]},
   {"file":
    "gulf-register-rubric.md",
-   "hash":"89182169e0",
+   "hash":"a5ec15e226",
    "tags":[
-   "line","word","read","reader","register","criterion","scored","arabic"
+   "line","word","register","arabic","criterion","read","scored","reader"
   ],"sections":[
    [1,1,"Gulf register and tone: a scored rubric for UAE Arabic"],
    [15,2,"What was read"],
    [25,2,"1. The registers"],
-   [40,2,"2. The rubric: eight criteria, scored 0 to 2"],
-   [82,2,"3. Who scores, and how many"],
+   [41,2,"2. The rubric: eight criteria, scored 0 to 2"],
+   [83,2,"3. Who scores, and how many"],
    [93,2,"4. Worked example (invented)"],
    [107,2,"5. Choosing"]
   ]},
   {"file":
    "index.md",
-   "hash":"b4ee590d74",
+   "hash":"e495ac8ed3",
    "tags":[
    "read","rows","claims","file","arabic","beside","check","method"
   ],"sections":[
@@ -1454,7 +1451,7 @@
   ]},
   {"file":
    "platform-policy-rows.md",
-   "hash":"8c76ea097d",
+   "hash":"a31edd7a7e",
    "tags":[
    "read","page","areas","policy","platform","compliance","content",
    "review"
@@ -1470,7 +1467,7 @@
   ]},
   {"file":
    "provenance-check.md",
-   "hash":"5800ad407c",
+   "hash":"b85bafb139",
    "tags":[
    "file","manifests","marks","read","claim","record","valid","found"
   ],"sections":[
@@ -1500,7 +1497,7 @@
   ]},
   {"file":
    "review-method-run.md",
-   "hash":"3f2293a512",
+   "hash":"18d7cd25c8",
    "tags":[
    "done","plan","arabic","checks","brief","cause","every","fault"
   ],"sections":[
@@ -1550,9 +1547,9 @@
   ]},
   {"file":
    "accept-a-shot.md",
-   "hash":"38591184c2",
+   "hash":"b6fe56e73f",
    "tags":[
-   "clean","shot","range","frames","last","accept","check","clip"
+   "clean","shot","range","accept","last","note","check","clip"
   ],"sections":[
    [1,1,"Playbook: accept or refuse a generated shot (film)"],
    [3,2,"Trigger"],
@@ -1589,7 +1586,7 @@
   ]},
   {"file":
    "audit-finished-film.md",
-   "hash":"8982ae5fd3",
+   "hash":"6d6ddad7a6",
    "tags":[
    "file","platform","film","flash","seconds","line","measured","test"
   ],"sections":[
@@ -1662,7 +1659,7 @@
   ]},
   {"file":
    "first-attempt-share.md",
-   "hash":"99bb005a6c",
+   "hash":"a9e38640bf",
    "tags":[
    "share","attempt","assets","counted","report","accepted","blank",
    "fault"
@@ -1722,7 +1719,7 @@
   ]},
   {"file":
    "label-the-piece.md",
-   "hash":"93aeddfd15",
+   "hash":"1a38b72fa9",
    "tags":[
    "piece","label","rule","platform","read","pages","record","every"
   ],"sections":[
@@ -1902,9 +1899,9 @@
   ]},
   {"file":
    "write-a-refusal.md",
-   "hash":"793bc63957",
+   "hash":"2f7e2a42d7",
    "tags":[
-   "change","attempt","fault","cause","fall-backs","refusal","shot",
+   "attempt","change","fault","cause","fall-backs","refusal","shot",
    "maker"
   ],"sections":[
    [1,1,"Playbook: write a refusal the maker can act on at once"],

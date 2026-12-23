@@ -107,7 +107,7 @@ describe("service order: its job", () => {
 
 describe("service order: pay in full first", () => {
   it("takes the estimate once, with one invoice, order paid", async () => {
-    const { est, pay, order, r, billing } = await setup();
+    const { est, pay, order, r } = await setup();
     const e: any = await est();
     const a: any = await pay({ expectedPrice: e.order.estimate.price });
     expect(a).toMatchObject({ ok: true, already: false });
@@ -120,7 +120,9 @@ describe("service order: pay in full first", () => {
     const b: any = await pay({ expectedPrice: e.order.estimate.price });
     expect(b).toMatchObject({ ok: true, already: true });
     expect(r.host.test.payments.effects()).toBe(1);
-    expect(billing).toBeTruthy();
+    const all: any = await r.host.ports.store.list(r.client, "charge");
+    expect(all.records.map((x: any) => x.record.invoice?.gross))
+      .toEqual([e.order.estimate.price]);
   });
   it("no estimate: nothing is charged", async () => {
     const { pay, r } = await setup();
@@ -182,7 +184,7 @@ describe("service order: pay in full first", () => {
     });
 });
 
-describe("service order: moves, change orders, revision, refund", () => {
+describe("service order: moves, new orders, revision, refund", () => {
   async function paidOrder() {
     const s = await setup();
     const e: any = await s.est();
@@ -202,7 +204,7 @@ describe("service order: moves, change orders, revision, refund", () => {
     expect(await move(p, "working")).toMatchObject({ ok: true });
     expect(await move(p, "delivered")).toMatchObject({ ok: true });
   });
-  it("a change order is a second charge by the same path", async () => {
+  it("a new order is a second charge by the same path", async () => {
     const s = await paidOrder();
     const q: any = await s.billing.orderQuoteChange({
       session: s.r.operator, client: s.r.client, order: uid(10),
@@ -220,7 +222,7 @@ describe("service order: moves, change orders, revision, refund", () => {
     expect((await s.order()).changes[0].charge).toBe(a.charge.id);
     expect((await s.order()).state).toBe("paid");
   });
-  it("a change order has no price unless the operator gives one (4ml)",
+  it("a new order has no price unless the operator gives one (4ml)",
     async () => {
       const s = await paidOrder();
       const ask = (over: object, session = s.r.operator) =>
@@ -236,7 +238,7 @@ describe("service order: moves, change orders, revision, refund", () => {
         .toMatchObject({ ok: false });
       expect((await s.order()).changes).toHaveLength(0);
     });
-  it("a change order before the order is paid is refused", async () => {
+  it("a new order before the order is paid is refused", async () => {
     const s = await setup();
     await s.est();
     await s.billing.orderQuoteChange({ session: s.r.operator,
@@ -248,7 +250,7 @@ describe("service order: moves, change orders, revision, refund", () => {
       .toMatchObject({ ok: false, code: "order-not-open" });
     expect(s.r.host.test.payments.effects()).toBe(0);
   });
-  it("one revision: vague asks again, clear starts, a second is refused",
+  it("two rounds: vague asks again, clear starts, a third is refused",
     async () => {
       const s = await paidOrder();
       await move(s, "working"); await move(s, "delivered");
@@ -263,6 +265,8 @@ describe("service order: moves, change orders, revision, refund", () => {
         change: "enlarge the arabic letters by ten percent" }];
       expect(await rev(ok)).toMatchObject({ ok: true, verdict: "start" });
       expect((await s.order()).roundsUsed).toBe(1);
+      expect(await rev(ok)).toMatchObject({ ok: true, verdict: "start" });
+      expect((await s.order()).roundsUsed).toBe(2);
       expect(await rev(ok)).toMatchObject({ ok: true,
         verdict: "no-round" });
     });

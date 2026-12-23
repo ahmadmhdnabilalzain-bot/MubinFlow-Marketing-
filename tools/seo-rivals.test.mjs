@@ -1,13 +1,16 @@
 // LEDGER 4nj: the five search rivals and the capability matrix are in
 // code, and this test fails on a rival row we neither hold nor list as
-// a gap, on a dropped rival, and on a measured table older than 30
-// days.
+// a gap and on a dropped rival. The 30-day rule of the measured table
+// is measured with dates of the test's own; the real table's age is a
+// warning of `node tools/check-seo-rivals.mjs`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkSeoRivals, text, RIVAL_HOSTS } from './lib/seo-rivals.mjs';
+import { execFileSync } from 'node:child_process';
+import { checkSeoRivals, seoRivalsReport, text, RIVAL_HOSTS }
+  from './lib/seo-rivals.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -70,8 +73,24 @@ test('4nj: a row nobody holds, or an unknown rival, fails', () => {
     'unknown rival ghost');
 });
 
-test('4nj: the filed table is no older than 30 days today', () => {
-  assert.deepEqual(checkSeoRivals({ ...real(), now: Date.now() }), []);
+test('4nj: an old real table is a warning, not a fault', () => {
+  const late = fresh + 90 * 86400000;
+  const got = seoRivalsReport({ ...real(), now: late });
+  assert.deepEqual(got.problems, []);
+  assert.deepEqual(got.warnings, ['measured table is older than 30 days']);
+  assert.deepEqual(seoRivalsReport({ ...real(), now: fresh }).warnings, []);
+});
+
+test('4nj: any other fault stays a fault in the report', () => {
+  const o = real();
+  o.measured.rows.pop();
+  assert.equal(seoRivalsReport({ ...o, now: fresh }).problems.length, 1);
+});
+
+test('4nj: the tool runs on the filed records and passes', () => {
+  const out = execFileSync(process.execPath,
+    [path.join(ROOT, 'tools/check-seo-rivals.mjs')], { encoding: 'utf8' });
+  assert.match(out, /seo rivals: PASS/);
 });
 
 test('4nj: a measured table older than 30 days fails', () => {

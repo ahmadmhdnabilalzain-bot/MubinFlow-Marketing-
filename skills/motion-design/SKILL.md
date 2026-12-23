@@ -32,10 +32,9 @@ refuse beginner tells: [reference first](../taste/reference-first.md).
 The eye comes from real pieces studied as pictures and scroll video
 in the taste pack: [social index](../taste/library/social/index.md) (thirty-five
 campaign and product pages of brands active in the UAE) and
-[websites index](../taste/library/websites/index.md)
-(forty-one sites). Open each
-group's `index.md` first. In this pack a file name in code, such as
-`websites/kvart-cafe.md`, means the study of that name there.
+[websites index](../taste/library/websites/index.md) (forty-one sites).
+Open each group's `index.md` first. In this pack a file name in code,
+such as `websites/kvart-cafe.md`, means the study of that name there.
 [Studied motion](studied-motion.md) gathers what they teach about
 movement. Read a study before leaning on it; learn why it works and
 never copy the piece.
@@ -167,21 +166,22 @@ Craft, once an idea is chosen:
 - [The product and the hook frame](product-and-hook-frame.md):
   read to plan the first seconds or draw a product in code.
 - [End cards](end-cards.md): read to design the last card.
-- [Transitions](transitions.md): read when joining scenes.
-- [Templates and systems](templates-and-systems.md): read for
-  tokens and reusable motion.
+- [Transitions](transitions.md): read when joining scenes;
+  [timings](transition-timings.md) for eight joins by job.
+- [Templates and systems](templates-and-systems.md): read for tokens
+  and reusable motion.
 - [Shot recipes](recipes.md): read to pick a worked recipe by job.
-- [Hook and product recipes](recipes-hook-product.md): read for the
-  first seconds and a product shown.
-- [Proof, list and offer recipes](recipes-proof-list-offer.md): read
-  for a figure, a list, a price or an offer.
-- [Join, end and Arabic recipes](recipes-transition-end-arabic.md):
-  read for a transition, the last card or Arabic type.
-- [Code or generation](code-or-generation.md): read when a shot
-  could be drawn in code or generated.
+- Recipes by job: [hook and product](recipes-hook-product.md),
+  [proof, list, offer](recipes-proof-list-offer.md),
+  [join, end, Arabic](recipes-transition-end-arabic.md).
+- [Craft lines](craft-lines.md): read to plan or review motion by cited
+  line; [plates by model](craft-plates-by-model.md),
+  [grid and timing](craft-grid-and-timing.md),
+  [faults and fixes](craft-faults-and-fixes.md).
+- [Code or generation](code-or-generation.md): read when a shot could
+  be drawn in code or generated.
 - [Reduced motion and Lottie weight](reduced-motion-and-lottie-weight.md):
-  read when motion ships on a page or app; the single rule other
-  packs point to.
+  read when motion ships on a page or app; the one rule other packs use.
 
 Compositing and three dimensions:
 - [Compositing basics](compositing-basics.md): read for alpha,

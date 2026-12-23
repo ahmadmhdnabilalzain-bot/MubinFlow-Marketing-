@@ -90,10 +90,14 @@ describe.each(["en", "ar"] as const)("keyboard in %s", (lang) => {
       const open = p.getByRole("button", { name: S(lang).ui.modalOpen });
       await open.click();
       expect(await p.locator("dialog[open]").count()).toBe(1);
+      expect(await p.evaluate(() =>
+        document.documentElement.style.overflow)).toBe("hidden");
       expect(await p.evaluate(() => !!document.activeElement
         ?.closest("dialog"))).toBe(true);
       await p.keyboard.press("Escape");
       expect(await p.locator("dialog[open]").count()).toBe(0);
+      await expect.poll(() => p.evaluate(() =>
+        document.documentElement.style.overflow)).toBe("");
       expect(await p.evaluate(() => document.activeElement?.textContent))
         .toBe(S(lang).ui.modalOpen);
     });
@@ -165,6 +169,23 @@ describe.each(["en", "ar"] as const)("keyboard in %s", (lang) => {
     await on("cookie-notice", lang, async (p) => {
       await p.getByRole("button", { name: T(lang).accept }).click();
       expect(await p.locator(".mf-cookie").count()).toBe(0);
+    });
+  });
+
+  it("cookie notice: takes focus, lets it go, gives it back", async () => {
+    await on("cookie-notice", lang, async (p) => {
+      const at = () => p.evaluate(() => document.activeElement?.id
+        || document.activeElement?.className || "");
+      await p.waitForFunction(() =>
+        document.activeElement?.classList.contains("mf-cookie"));
+      await p.evaluate(() => {
+        const b = document.createElement("button");
+        b.id = "page"; b.textContent = "page";
+        document.body.prepend(b); b.focus();
+      });
+      await p.getByRole("button", { name: T(lang).accept }).focus();
+      await p.keyboard.press("Enter");
+      expect(await at()).toBe("page");
     });
   });
 

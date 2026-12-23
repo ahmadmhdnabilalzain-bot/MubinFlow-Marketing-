@@ -5,7 +5,7 @@
 // 2026-12-06. The key goes in the `xi-api-key` header alone. The
 // pages state no billed figure in an answer, so cost is by table.
 import {
-  errorWords, keyRefused, providerWords, unknownCharge,
+  noPlan, errorWords, keyRefused, providerWords, unknownCharge,
 } from "./answer";
 import type { CallContext, Failure } from "./types";
 
@@ -14,6 +14,8 @@ export const ELEVEN_BASE = "https://api.elevenlabs.io";
 /** Makes the one paid call and returns the audio bytes. */
 export async function postAudio(c: CallContext, path: string, body: object):
 Promise<{ ok: true; bytes: Uint8Array } | Failure> {
+  const unplanned = noPlan(c.planId);
+  if (unplanned) return unplanned;
   let res;
   try {
     res = await c.http({ method: "POST", url: `${ELEVEN_BASE}${path}`,

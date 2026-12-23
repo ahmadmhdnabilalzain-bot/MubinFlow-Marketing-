@@ -1,0 +1,49 @@
+parity-seo-checks proof, 2026-12-21
+== Site "bare" (http://127.0.0.1:46817/) ==
+-- step audit-technical: 6 findings, 3 new --
+engine-raw-html-thin [medium, seo-specialist] x1
+    /spa body 0 chars, 3 scripts
+engine-bing-tag-missing [low, seo-specialist] x1
+    / meta[name=msvalidate.01] 
+engine-video-no-markup [low, seo-specialist] x1
+    /video iframe, video https://www.youtube.com/embed/abc
+-- step audit-onpage: 13 findings, 8 new --
+store-price-mismatch [high, seo-specialist] x1
+    /shop/mismatch Offer.price markup 49, page 59
+cro-cta-below-fold [medium, cro-specialist] x1
+    /late a "Order now" element 93 of the body
+cro-cta-missing [medium, cro-specialist] x1
+    / a, button none found
+store-no-product-schema [medium, seo-specialist] x1
+    /shop/plain script[type=application/ld+json] 
+store-offer-incomplete [medium, seo-specialist] x1
+    /shop/bare Product.offers no offer
+cro-form-long [low, cro-specialist] x1
+    /late form 9 fields
+cro-no-trust-marks [low, cro-specialist] x1
+    / body none of 5 kinds
+store-currency-not-aed [low, seo-specialist] x1
+    /shop/usd Offer.priceCurrency USD
+-- step audit-local: 3 findings, 0 new --
+
+== Site "good" (http://127.0.0.1:43705/) ==
+-- step audit-technical: 5 findings, 2 new --
+engine-raw-html-thin [medium, seo-specialist] x1
+    /spa body 0 chars, 3 scripts
+engine-video-no-markup [low, seo-specialist] x1
+    /video iframe, video https://www.youtube.com/embed/abc
+-- step audit-onpage: 11 findings, 6 new --
+store-price-mismatch [high, seo-specialist] x1
+    /shop/mismatch Offer.price markup 49, page 59
+cro-cta-below-fold [medium, cro-specialist] x1
+    /late a "Order now" element 93 of the body
+store-no-product-schema [medium, seo-specialist] x1
+    /shop/plain script[type=application/ld+json] 
+store-offer-incomplete [medium, seo-specialist] x1
+    /shop/bare Product.offers no offer
+cro-form-long [low, cro-specialist] x1
+    /late form 9 fields
+store-currency-not-aed [low, seo-specialist] x1
+    /shop/usd Offer.priceCurrency USD
+-- step audit-local: 3 findings, 0 new --
+

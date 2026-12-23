@@ -1,0 +1,6 @@
+$ S=<scratch> node --import tsx lab/w-web-green/run/retry-wait.mjs
+first month: 30 days, 6 paid tries
+two more months, nothing changed: 60 days, 0 paid tries
+after a new version: 10 days, 1 paid tries
+after the client answered: 10 days, 1 paid tries
+all: 8 tries; still at website-visuals

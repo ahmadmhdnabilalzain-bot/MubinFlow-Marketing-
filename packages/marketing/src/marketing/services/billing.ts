@@ -62,7 +62,7 @@ export function marketingBilling(
     /** Tells the client the next plan awaits approval. */
     renewal: guard((i) => marketingRenewalNotice(env, i)),
     /** A service order: the estimate of an inquiry, paid in full in
-     * advance, its change orders, its one revision, its moves. */
+     * advance, its new orders, its two revision rounds, its moves. */
     orderEstimate: guard((i) => marketingOrderEstimate(env, i)),
     orderService: guard((i) => marketingOrderPay(env, i)),
     orderQuoteChange: guard((i) => marketingOrderQuote(env, i)),
@@ -195,9 +195,20 @@ async function plan(e: Env, i: PlanIn, w: Who,
     cardRef: i.cardRef, id: i.id, amount,
     keyParts: [i.client, "plan", i.period],
     part: { kind: "plan", planApproval: i.id,
-      contentCreatingBudget: amount },
-    bind: (tx, chargeId) => tx.create(i.client, "plan-approval",
-      record(chargeId)) });
+      contentCreatingBudget: amount,
+      approval: { period: i.period, approvedBy: w.signer,
+        approvedAt: w.now, budgets, documents: i.documents,
+        standingReleases: i.standingReleases } },
+    bind: async (tx, chargeId) => {
+      // an approval left on a charge that failed moves to the paid one
+      const cur = await tx.get(i.client, "plan-approval", i.id);
+      if (!cur.ok) {
+        return tx.create(i.client, "plan-approval", record(chargeId));
+      }
+      return cur.record.charge === chargeId ? marketingOk()
+        : tx.replace(i.client, "plan-approval", record(chargeId),
+          cur.version);
+    } });
 }
 
 async function topUp(e: Env, input: unknown) {

@@ -1,0 +1,48 @@
+capc-nav-fx: dock magnification, gooey nav, flowing menu (closes CP04)
+Run today, 2026-12-21, Chromium (pre-installed), through the real module
+packages/site-runtime/src/fx/nav-fx (bundled by esbuild, no stand-ins).
+Case: a five-item Dubai agency nav (Home, Services, Work, Pricing,
+Contact; Arabic for the right-to-left run) in all three menus.
+
+Command: node --import tsx lab/cap-map/web-c/nav-fx/proof.mjs
+Output (lab/cap-map/web-c/nav-fx/frames/run.log):
+desktop-1440: 1440x900 {"dock":true,"goo":"goo","flow":"flow","items":[5,5,5]} errors=0
+desktop-1440: flowing row 2 entered by top
+phone-375: 375x800 {"dock":false,"goo":"goo","flow":"static","items":[5,5,5]} errors=0
+phone-375: flowing row 2 entered by top
+reduced-1440: 1440x900 {"dock":false,"goo":"plain","flow":"static","items":[5,5,5]} errors=0
+reduced-1440: flowing row 2 entered by top
+arabic-1440: 1440x900 {"dock":true,"goo":"goo","flow":"flow","items":[5,5,5]} errors=0
+arabic-1440: flowing row 2 entered by top
+
+Frames (mid hover, then settled), in lab/cap-map/web-c/nav-fx/frames/:
+desktop-1440, phone-375, reduced-1440, arabic-1440 (-mid.png, -settled.png)
+Reading the log: dock magnifies only on the 1440 runs; on the phone
+(coarse pointer) and with reduced motion it does not. Gooey uses the goo
+filter, and drops to one plain pill with reduced motion. The flowing
+menu is a still highlight on the phone and with reduced motion.
+
+Tests (packages/site-runtime/src/fx/nav-fx):
+- nav-fx.test.ts (11) and nav-fx.browser.test.ts (14), 25 in all.
+- Without the sources both files fail (cannot find ./common, ./fixture;
+  no tests run). With them: 2 files, 25 passed.
+- Named tests: keyboard reaches every item (Tab over five items in each
+  menu, Home, End and arrows); magnification off for coarse pointers and
+  for reduced motion; goo filter has a plain, filter-free fallback
+  (CSS.supports forced false: one blob, no filter); RTL order (layout,
+  arrow keys and highlight position, marquee direction).
+
+Package checks:
+- site-runtime, all files: 643 passed, 1 failed, 2 skipped. The one failure
+  is tests/post-chain.test.ts "builds the same passes in the same order,
+  then the grade" (TypeError on 'value'); it fails the same on the base
+  without my files. Named, not fixed.
+- tsc --noEmit: clean. tsc --noEmit -p tsconfig.node.json: two errors in
+  tests/web-b-alpha-review.test.ts, identical on the base. Named, not
+  fixed.
+- node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check: ok.
+
+Spend: USD 0. No fal call, no model call.
+Reuse check: packages/site-runtime and packages/ui-motion hold no dock,
+gooey, flowing or menu technique (grep); interact/ has only tilt, magnet,
+cursor and page transition. Only Env from capabilities is reused.

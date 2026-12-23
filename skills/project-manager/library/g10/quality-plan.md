@@ -27,7 +27,7 @@ read the faults found.
    before the approval step, not after.
 5. How faults are recorded: the defect log below.
 6. The audit: a sample read of finished work for the rules, after
-   launch, monthly in a retainer.
+   launch, monthly in a package.
 
 Starting point: five targets for the project, no more. A list of
 thirty is ticked, not read.
@@ -73,7 +73,7 @@ Count per deliverable type per week. Three numbers:
   faults found. Escapes measure the gate's misses.
 - First-pass rate: deliverables that pass the gate with no fault.
 
-Worked reading (invented): a retainer, four weeks, 20 posts a week.
+Worked reading (invented): a package, four weeks, 20 posts a week.
 Gate faults found: 9, 7, 6, 5. Escapes (client found): 1, 2, 3, 4.
 Escape rate: 1/10, 2/9, 3/9, 4/9 = 10, 22, 33, 44 per cent. The gate
 finds fewer faults and the client finds more: the gate is getting
@@ -97,7 +97,7 @@ perfect.
 ## Choosing
 
 - Fixed launch, many reviewers: full plan and defect log.
-- Retainer: definition of done per type, monthly audit sample, escape
+- Package: definition of done per type, monthly audit sample, escape
   rate each month.
 - Regulated claim: add a claim check against the source and the
   licence record before any other check.

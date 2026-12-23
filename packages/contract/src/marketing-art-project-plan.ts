@@ -19,6 +19,7 @@ import {
   MarketingPlanRaci,
   MarketingPlanTask,
 } from "./marketing-art-project-plan-rows";
+import { boundedText } from "./marketing-bounds";
 
 function sameIds(ctx: z.RefinementCtx, at: (string | number)[],
   one: string[], two: string[]) {
@@ -60,7 +61,7 @@ const Objective = marketingSection({
   monthlyMediaBudget: Money,
 });
 
-const TaskIds = z.array(text(1, 20));
+const TaskIds = z.array(boundedText(1, 20, "id"));
 
 const Deliverables = marketingSection({
   list: marketingTable(MarketingPlanDeliverable, { min: 1 }),
@@ -112,6 +113,8 @@ const Calendar = marketingSection({
   leaveAndSummer: marketingProse(400),
   weekendRule: z.array(MarketingWeekday).min(1),
   daysRemoved: z.array(IsoDate),
+  /** Holiday dates the client says it opens on. */
+  opens: z.array(IsoDate).optional(),
 });
 
 const Capacity = marketingSection({

@@ -4,6 +4,7 @@
 // repair and resume are on. Each condition has its own test; the
 // rehearsal and the resume are run through the real flow. Nothing is
 // paid: the "live" seats here are scripted and declare their cost.
+import { receiveEvent } from './payment-event.fixture.mjs';
 import test, { before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -87,6 +88,7 @@ function openOrder(name, brief = BRIEF) {
   init(order, { intake, job: 'client', client: 'demo-bakery',
     signed: 'client-brief', read: 'b.md', 'read-by': 'strategist',
     'read-signed-by': 'creative-director' });
+  receiveEvent(order); // LEDGER 4re: concept work needs a paid order
   return order;
 }
 
@@ -524,7 +526,7 @@ test('--preflight prints the worst case seat by seat and asks nothing',
     const out = lines.join('\n');
     assert.match(out, /WORST CASE/);
     assert.match(out, /alpha: 1 brainstorm, 3 draft, 3 review/);
-    assert.match(out, /2 slips at the largest ask/);
+    assert.match(out, /6 slips at the largest ask/);
     assert.match(out, /total USD/);
     assert.deepEqual(globalThis.__asks, []);
     assert.equal(process.exitCode, 1, 'no rehearsal: the gate would refuse');

@@ -13,10 +13,12 @@ import {
   MARKETING_CONCEPT_COUNT,
   MARKETING_PAGE_PICTURE_TARGET,
   MarketingLandingConcept,
-  checkFiveDistinct,
 } from "./marketing-landing-concepts";
+import { checkWantedConcepts, marketingWantedConcepts } from
+  "./marketing-concept-set";
 import { checkPictureWords, marketingPictureWords }
   from "./marketing-picture-words";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 /** The bar of the creative director's check (LEDGER 4km). */
 export const MARKETING_PREMIUM_BAR = ["premium", "not premium"] as const;
@@ -36,8 +38,8 @@ const Picture = z.strictObject({
   exactShapeOf: text(1, 200).optional(),
   promptData: marketingData(2000),
   model: text(1, 120),
-  file: text(1, 200),
-  previewFile: text(1, 200),
+  file: boundedText(1, MARKETING_PATH_CHARS, "path"),
+  previewFile: boundedText(1, MARKETING_PATH_CHARS, "path"),
   size: text(1, 80),
   ...marketingPictureWords,
 });
@@ -51,7 +53,7 @@ const PromptReview = z.strictObject({
 });
 
 const Reference = z.strictObject({
-  file: text(1, 200),
+  file: boundedText(1, MARKETING_PATH_CHARS, "path"),
   from: z.enum(["owner", "client", "outside"]),
 });
 
@@ -67,7 +69,7 @@ const Rank = z.strictObject({
 /** The build-stage review of the chosen design (LEDGER 4ll): the
  * sector file's hero judgement, which is not run at the idea stage. */
 const HeroCheck = z.strictObject({
-  file: text(1, 200),
+  file: boundedText(1, MARKETING_PATH_CHARS, "path"),
   passed: z.boolean(),
   note: marketingProse(300),
 });
@@ -96,6 +98,7 @@ const ClientPick = z.strictObject({
   heroCheck: HeroCheck.optional(),
   /** Every picture the client saw, best first: the shortlist when the
    * creative director held some back (4lo), else all five. */
+  // bound: rule: 4ku, five concepts
   order: z.array(MarketingStepId).min(1).max(MARKETING_CONCEPT_COUNT),
   turnedDown: z.array(z.strictObject({ concept: MarketingStepId,
     why: marketingProse(300) })),
@@ -109,24 +112,49 @@ const ClientPick = z.strictObject({
  * reach the client, all passed as premium. It gates what is shown; the
  * pick, not the director's winner, is what every later step builds. */
 const Shortlist = z.array(MarketingStepId).min(1)
+  // bound: rule: 4ku, five concepts
   .max(MARKETING_CONCEPT_COUNT);
+
+const CardPick = z.strictObject({
+  id: MarketingStepId,
+  picture: z.strictObject({
+    file: boundedText(1, MARKETING_PATH_CHARS, "path"),
+    sha256: z.string().regex(/^sha256:[0-9a-f]{64}$/),
+    readerOutcome: text(1, 80),
+    fixes: z.record(z.string(), z.array(text(1, 300))),
+  }),
+});
+
+/** The sections a pictures document of five holds, a card's none. */
+const REVIEWED = ["pictures", "promptReview", "references", "ranking",
+  "choice", "retired"] as const;
+const OF_FIVE = [...REVIEWED, "shortlist", "clientPick"] as const;
 
 /** The body of the concept pictures, one key per template section. */
 export const MarketingWebsiteConceptPicturesBody = z.strictObject({
   concepts: marketingTable(MarketingLandingConcept, { min: 1 }),
-  pictures: marketingTable(Picture, { min: 1 }),
-  promptReview: marketingTable(PromptReview, { min: 1 }),
-  references: marketingTable(Reference, { min: 1 }),
-  ranking: marketingTable(Rank, { min: 1 }),
-  choice: Choice,
+  pictures: marketingTable(Picture, { min: 1 }).optional(),
+  promptReview: marketingTable(PromptReview, { min: 1 }).optional(),
+  references: marketingTable(Reference, { min: 1 }).optional(),
+  ranking: marketingTable(Rank, { min: 1 }).optional(),
+  choice: Choice.optional(),
   shortlist: Shortlist.optional(),
   clientPick: ClientPick.optional(),
-  retired: marketingOrNotApplicable(marketingTable(Retired, { min: 1 })),
+  retired: marketingOrNotApplicable(marketingTable(Retired, { min: 1 }))
+    .optional(),
+  /** The concept card the owner picked (LEDGER 4yg): the document then
+   * holds that one concept and the picture it was picked from, and none
+   * of the reviews of five pictures, because none was held. */
+  cardPick: CardPick.optional(),
 });
 export type MarketingWebsiteConceptPicturesBody =
   z.infer<typeof MarketingWebsiteConceptPicturesBody>;
 
-type Body = MarketingWebsiteConceptPicturesBody;
+type Raw = MarketingWebsiteConceptPicturesBody;
+/** A document of five: every reviewed section is there. */
+type Body = Raw & {
+  [K in (typeof REVIEWED)[number]]: NonNullable<Raw[K]>;
+};
 type Ctx = z.RefinementCtx;
 const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
   ctx.addIssue({ code: "custom", path: ["body", ...path], message });
@@ -213,7 +241,7 @@ function checkClientPick(b: Body, ctx: Ctx) {
   if (!p) return;
   const have = b.pictures.map((x) => x.concept);
   const seen = b.shortlist ?? have;
-  if (have.length !== MARKETING_CONCEPT_COUNT
+  if (have.length !== marketingWantedConcepts(b.cardPick)
     || [...p.order].sort().join() !== [...seen].sort().join()) {
     fail(ctx, ["clientPick", "order"], "the client orders every picture "
       + "shown (the shortlist, else all five), once all five exist");
@@ -241,11 +269,28 @@ function checkClientPick(b: Body, ctx: Ctx) {
   });
 }
 
+function checkCard(b: Raw, ctx: Ctx) {
+  OF_FIVE.filter((k) => b[k] !== undefined).forEach((k) => fail(ctx, [k],
+    "a picked card's document holds no review of five pictures"));
+}
+
+function checkFive(raw: Raw, ctx: Ctx) {
+  const missing = REVIEWED.filter((k) => raw[k] === undefined);
+  missing.forEach((k) => fail(ctx, [k], `${k} is required`));
+  if (missing.length > 0) return;
+  const b = raw as Body;
+  checkPictures(b, ctx);
+  checkRanking(b, ctx);
+  checkClientPick(b, ctx);
+}
+
 /** The design every later step builds (LEDGER 4lo): on a client job the
  * client's pick, on our own site the owner's; the creative director's
  * winner is a recommendation, never the build. Null until it is made. */
 export function marketingChosenDesign(b: MarketingWebsiteConceptPicturesBody,
   job: "client" | "agency-only"): string | null {
+  // the card was picked before the pictures: it is never asked again
+  if (b.cardPick) return b.cardPick.id;
   const p = b.clientPick;
   const want = job === "client" ? "client" : "owner";
   return p !== undefined && p.by.role === want ? p.pick : null;
@@ -255,12 +300,12 @@ export function marketingChosenDesign(b: MarketingWebsiteConceptPicturesBody,
 export const MarketingWebsiteConceptPictures = marketingArtifact(
   "website-concept-pictures", MarketingWebsiteConceptPicturesBody,
 ).superRefine((doc, ctx) => {
-  checkFiveDistinct(doc.body.concepts, ["concepts"], ctx);
-  checkPictures(doc.body, ctx);
-  checkRanking(doc.body, ctx);
-  checkClientPick(doc.body, ctx);
-  requireBuiltFrom(doc, ctx, ["website-concept", "brand-guidelines"],
-    "the concept pictures");
+  checkWantedConcepts(doc.body.concepts, doc.body.cardPick,
+    ["concepts"], ctx);
+  if (doc.body.cardPick) checkCard(doc.body, ctx);
+  else checkFive(doc.body, ctx);
+  requireBuiltFrom(doc, ctx, doc.body.cardPick ? ["website-concept"]
+    : ["website-concept", "brand-guidelines"], "the concept pictures");
   for (const k of ["clientApproval", "release"] as const) {
     if (doc.envelope[k] !== undefined) {
       ctx.addIssue({ code: "custom", path: ["envelope", k],
@@ -286,4 +331,5 @@ export const MARKETING_WEBSITE_CONCEPT_PICTURES_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_CONCEPT_PICTURES_HEADER = [] as const;
+export const MARKETING_WEBSITE_CONCEPT_PICTURES_HEADER =
+  ["cardPick"] as const;

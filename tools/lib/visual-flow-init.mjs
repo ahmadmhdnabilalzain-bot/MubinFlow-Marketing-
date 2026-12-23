@@ -9,9 +9,11 @@ import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeFields } from './client-benchmarks.mjs';
 import { intakeProblems, intakeRecord } from './intake-gate.mjs';
+import { withClientRecord } from './client-memory-hooks.mjs';
 import {
   addSector, sectorProblem,
 } from './reference-index.mjs';
+import { CARD_MARK } from './card-path.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
@@ -98,7 +100,12 @@ export function openedOrder(opts) {
   const cross = signed ? brandCrossProblems(signed.brandSource,
     optionBrand(opts)) : [];
   if (cross.length > 0) return { problems: cross };
+  const route = opts['concept-path'];
+  if (route !== undefined && route !== CARD_MARK) {
+    return { problems: [`order: unknown concept path ${route}`] };
+  }
   return { order: { ...brandOf(opts, signed), sector,
+    conceptPath: route,
     sectorWords: signed?.sectorWords ?? opts['sector-words'],
     sectorNew: sectorNew || undefined,
     client,
@@ -114,6 +121,10 @@ export function openedOrder(opts) {
       briefVersion: signed?.version, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
     intake: intakeRecord(intake), ...intakeFields(signed),
+    // An order on a signed intake is always held until a second seat
+    // has restated the brief and the client confirmed it (read-back).
+    // A stand-in brief has no signed intake, so it is exempt.
+    ...(signed ? { readBackRequired: true } : {}),
     records: [], sent: [] } };
 }
 
@@ -152,7 +163,7 @@ export function init(file, opts) {
     }
     kept = keepSuperseded(file);
   }
-  write(file, r.order);
+  write(file, withClientRecord(r.order, file));
   if (kept) console.log(`old order kept as superseded: ${kept}`);
   console.log(`order opened: ${file}`);
 }

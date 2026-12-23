@@ -1,0 +1,19 @@
+# capture run
+shot marketing-dashboard.png /client
+shot marketing-dashboard-ar.png /client
+shot marketing-order-timeline.png /client/job/C-0012-J001
+shot marketing-order-timeline-ar.png /client/job/C-0012-J001
+shot marketing-concepts.png /client/job/C-0012-J001/concepts
+shot marketing-content-calendar.png /client/month/january
+shot marketing-results.png /client/figures
+shot marketing-approvals.png /client/waiting
+
+# sheet line after filing
+bytes 6044
+Real product screens on file (16): broker home; broker insurance; client
+claims; client cover; client home; company fleet; company medical; company
+overview; marketing dashboard; marketing dashboard ar; marketing order
+timeline; marketing order timeline ar; marketing concepts; marketing content
+calendar; marketing approvals; marketing results. A first screen may show
+them; never draw a screen.
+

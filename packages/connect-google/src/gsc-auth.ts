@@ -211,6 +211,10 @@ async function exchange(o: OauthOptions, http: Http, known: Set<string>,
     + "came from the token address");
   let j: any = {};
   try { j = JSON.parse(new TextDecoder().decode(res.body)); } catch {}
+  // the token address being down is not a grant that was revoked
+  if (res.status === 429 || res.status >= 500) return refuse(
+    "provider-error", `google sign-in: the token address answered `
+    + `HTTP ${res.status}; try again later`);
   if (res.status !== 200 || typeof j.access_token !== "string"
     || j.access_token.length < 8) {
     const lapsed = /invalid_grant/.test(String(j.error));

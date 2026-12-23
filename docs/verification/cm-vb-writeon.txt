@@ -1,0 +1,91 @@
+cm-vb-writeon (closes t09): write-on text, Latin and Arabic
+Run on 2026-12-20 through the real code: vector-kit outlineText shapes
+the word as one run, the studio write-on component writes it on, the
+studio renderer captures and encodes. No model step, no fal call: spend
+is USD 0.
+
+What was built
+- packages/studio/src/families/write-on/ index, outline, reveal, cases.
+- packages/studio/tests/families/write-on/ outline, reveal, write-on.
+- lab/cap-map/video-b/cm-vb-writeon/run.mts, the live proof, and out/.
+- Nothing else is changed. The family is not listed in
+  src/families/index.ts: that line is the lead's.
+
+How the word is written
+- The word is shaped before the render, as one whole run, by vector-kit
+  (Noto Sans Bold, Noto Sans Arabic Bold, SIL OFL 1.1). Arabic keeps its
+  joined forms: 5 glyphs, 2 of them contextual, for the Arabic Dubai.
+- The component draws that one outline. A traced edge goes round each
+  shape in reading order (left first for English, right first for
+  Arabic) while a fill sweeps behind it from the same side.
+- When the writing ends the frame is the plain outline: one filled path,
+  no clip, no edge. It is held to the end of the clip.
+
+Tests (before the change: 3 files fail, no tests run, nothing to import;
+after: 3 files, 27 tests pass)
+- outline: path data cut into closed shapes, small and capital commands
+  agree, arcs refused in words; the Arabic outline is one path (one
+  node, tag path) shaped whole-run with joined forms; the frozen outline
+  data equals what the shaper makes today; faults named in words.
+- reveal: Latin reads left to right, Arabic right to left; the sweep for
+  Arabic starts at the right edge; trace windows overlap, never go back
+  and every shape ends at 1; the edge is gone when the writing ends.
+- write-on: the final frame equals the plain frame (same nodes, one path,
+  no stroke) in English and Arabic; before the start nothing shows; the
+  revealed part only grows; same input gives the same nodes; the box
+  stays inside the safe zone at span 1; refusals in words (two lines, a
+  bad outline, no rest to read in); the example and cases validate.
+
+Checks
+- tests/rendered.test.ts with the family listed (temporary line, not
+  committed): the 4 write-on cases pass all 20 of its checks (element in
+  every frame, text inside the safe zone at rest, contrast of 4.5 or
+  more, centred when laid out centred, same frame twice byte for byte).
+  Whole file: 409 pass; the only 5 failures were these cases before two
+  fixes (ink colour not set on the box; one case missing its start flag).
+- Whole studio package, family not listed: 1362 pass, 1 fails:
+  tests/families.test.ts "are the eight folders": it reads the folders
+  of src/families and finds write-on, which only the lead's registration
+  line (and the folder list in that test) can settle. Not caused by
+  anything in the unit's code.
+- tsc --noEmit for packages/studio, both tsconfigs: clean.
+- node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check: ok.
+
+Live proof (lab/cap-map/video-b/cm-vb-writeon/out/, run.log is the log)
+  en: shaped 5 glyphs, 0 joined forms, one path of 2791 characters
+  en: 72 frames, 1725464 bytes, 14.7 s   (1080x1920, 30 fps)
+  en: frame 54 and frame 71 are byte for byte the same file
+  en: last frame against the plain outline drawn by another path: mean
+      difference 0.1013 of 255, 2256 of 2073600 pixels differ by more
+      than 32
+  ar: shaped 5 glyphs, 2 joined forms, one path of 2621 characters
+  ar: 72 frames, 1736788 bytes, 15.4 s
+  ar: frame 54 and frame 71 are byte for byte the same file
+  ar: last frame against the plain outline drawn by another path: mean
+      difference 0.1095 of 255, 2571 of 2073600 pixels differ by more
+      than 32
+Files: en.mp4, ar.mp4 (over the stand-in plate), en-sheet.png and
+ar-sheet.png (frames 0, 10, 20, 30, 40, 54, 71), en-last.png and
+ar-last.png (frame 71 on black), en-plain.png and ar-plain.png (the same
+outline filled through @napi-rs/canvas), the compositions as JSON.
+The remaining difference is the edge of the letters (two rasterisers);
+it is a measure, not a claim about how the film looks.
+
+Limits, named
+- One line, one word or short phrase; the outline must be made before
+  the render (the proof script shows how); there is no pen centre line,
+  so the edge goes round each shape, it does not follow a hand.
+- Fonts are fetched by vector-kit into its cache at run time.
+
+Re-run with the family registered (2026-12-20, fix-studio-families)
+  packages/studio/src/families/index.ts now lists write-on. Command, from
+  packages/studio: npx tsx ../../lab/cap-map/video-b/cm-vb-writeon/run.mts
+  Through the real renderer (renderFile, Chromium frames, FFmpeg):
+  en: 72 frames, 1696211 bytes, 15.678 s; frame 54 = frame 71 byte for
+      byte; against the plain outline: mean difference 0.1013 of 255,
+      2256 of 2073600 pixels differ by more than 32.
+  ar: 72 frames, 1697129 bytes, 14.467 s; frame 54 = frame 71 byte for
+      byte; mean difference 0.1095 of 255, 2571 of 2073600 pixels
+      differ by more than 32.
+  Full output: lab/cap-map/video-b/cm-vb-writeon/out/run.log.
+  Spend: USD 0.00. No judgement of the look made.

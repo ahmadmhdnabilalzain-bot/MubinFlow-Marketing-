@@ -1,0 +1,173 @@
+/* The product tours. Without motion (no support, reduced motion, small
+screen) the lead screen stands large and the others are read beside it in
+a hairline-ruled list; a pair stands offset. With it, a held tour keeps
+its screen in place while the next ones rise over it. */
+.tr{--rule:#5b6471;--paper:#f5f6f8;--gap:3rem;scroll-margin-block:1rem}
+.tr-hold{display:grid;grid-template-columns:minmax(0,1fr);
+gap:2.5rem;padding:var(--gap) var(--edge)}
+.tr-head{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.tr .tr-head p.st-name{display:flex;flex-wrap:wrap;align-items:center;
+align-self:stretch;column-gap:.75rem;margin:0;color:var(--ink);
+font-size:clamp(1.25rem,5.3vw,1.6rem);text-wrap:balance}
+:where(:root:not(:lang(ar))) .tr-head .st-name{line-height:1.2}
+:where(:lang(ar)) .tr-head .st-name{line-height:1.7}
+.tr-head .st-name .st-live{margin:0}
+.tr-head .st-name::after{content:"";flex:1 1 1rem;block-size:1px;
+background:var(--rule)}
+.tr p.st-note,.tr-demo{color:var(--muted);margin:0}
+:where(:root:not(:lang(ar))) .tr p.st-note,
+:where(:root:not(:lang(ar))) .tr-demo{font-size:.875rem}
+:where(:lang(ar)) .tr p.st-note,:where(:lang(ar)) .tr-demo{font-size:1rem}
+.tr-head .btn{min-height:52px}
+.tr-item{margin:0;min-inline-size:0;display:grid;gap:1rem;
+align-content:start}
+.tr-face{border-radius:8px;overflow:hidden;background:var(--paper);
+border:1px solid #434c59;box-shadow:0 40px 80px -40px rgb(0 0 0/.34)}
+.tr .tr-face picture{display:block}
+/* every crop ends on a whole row: nothing is cut or faded here */
+.tr .tr-face img{display:block;inline-size:100%;block-size:auto;
+mask-image:none}
+.tr figcaption{display:flex;flex-direction:column;gap:.5rem;
+color:var(--ink);font-size:clamp(1.0625rem,1.35vw,1.3rem);line-height:1.6;
+max-inline-size:34em}
+:where(:lang(ar)) .tr figcaption{line-height:1.9}
+/* the lead is larger in type as in picture */
+.tr-item:first-of-type figcaption{font-size:clamp(1.2rem,1.8vw,1.7rem)}
+@media(min-width:64rem){
+.tr{--gap:4rem}
+.tr-hold{gap:4rem 3rem}
+.tr-head{flex-direction:row;align-items:center;column-gap:2rem}
+.tr .tr-head p.st-name{font-size:clamp(1.6rem,2.6vw,2.5rem)}
+.tr-head .st-name{flex:1}
+.tr-head .btn{order:3;white-space:nowrap}
+.tr-held .tr-hold{grid-template-columns:repeat(12,minmax(0,1fr));
+grid-auto-rows:max-content;row-gap:2rem}
+.tr-held .tr-head{grid-column:1/-1;margin-block-end:2rem}
+/* still (reduced motion, or a low window): the lead screen across, the
+others side by side under it, each from the same line */
+.tr-held .tr-item{grid-column:span 4;align-content:start}
+.tr-held.n3 .tr-item{grid-column:span 6}
+.tr-held .tr-item:first-of-type{grid-column:1/-1}
+/* side by side they end on one line: each frame is as tall as the tallest,
+and a shorter screen's own ground fills it */
+.tr-held .tr-item:not(:first-of-type){grid-row:span 2;row-gap:1rem;
+grid-template-rows:subgrid;align-content:stretch}
+.tr-held .tr-item:not(:first-of-type) :is(.tr-shot,.tr-face){
+display:flex;flex-direction:column}
+.tr-held .tr-item:not(:first-of-type) .tr-face{flex:1;background:#f4f6f8}
+/* a long name takes its own line, the note and action under it */
+.tr-held .tr-head{flex-wrap:wrap}
+.tr-held .tr-head .st-name{flex-basis:100%}
+.tr-pair .tr-hold{grid-template-columns:repeat(12,minmax(0,1fr));
+row-gap:6rem}
+.tr-pair>.tr-hold>*{grid-column:1/-1}
+.tr-pair .tr-item{grid-template-columns:repeat(12,minmax(0,1fr));
+column-gap:3rem;align-items:end}
+.tr-pair .tr-shot{grid-column:1/10;grid-row:1}
+.tr-pair figcaption{grid-column:10/-1;grid-row:1;
+border-block-start:1px solid var(--rule);padding-block-start:1.5rem}
+.tr-pair .tr-item:nth-of-type(even) .tr-shot{grid-column:4/-1}
+.tr-pair .tr-item:nth-of-type(even) figcaption{grid-column:1/4}
+.tr-pair .tr-item:first-of-type figcaption{
+font-size:clamp(1.2rem,1.6vw,1.5rem)}
+}
+@media(min-width:64rem) and (min-height:36rem) and
+(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.tr-held{view-timeline-name:--tour}
+.tr-held.n3{block-size:260dvh}
+.tr-held.n4{block-size:330dvh}
+.tr-held.n5{block-size:400dvh}
+.tr-held.n6{block-size:470dvh}
+/* the words on one side, one large screen on the other, held still */
+.tr-held .tr-hold{position:sticky;inset-block-start:0;
+box-sizing:border-box;block-size:100dvh;padding-block:2rem;
+grid-template-columns:minmax(19rem,4fr) minmax(0,9fr);gap:0 3.5vw;
+grid-template-rows:1fr auto repeat(6,auto) 1fr}
+.tr-held .tr-head{grid-column:1;grid-row:2;flex-direction:column;
+align-items:flex-start;gap:min(.75rem,1.4dvh);
+margin-block-end:min(2rem,3dvh)}
+.tr.tr-held .tr-head p.st-name{flex:none;align-self:stretch;
+font-size:clamp(1.15rem,1.65vw,2rem)}
+.tr-held .tr-head .btn{order:0;white-space:normal;
+padding-inline:1.25rem;font-size:clamp(.85rem,1.05vw,1rem)}
+.tr-held .tr-item{display:contents}
+.tr-held .tr-shot{grid-column:2;grid-row:1/-1;align-self:center;
+justify-self:end;inline-size:min(100%,138dvh);overflow:hidden;
+border-radius:8px}
+/* one frame for all, so each screen covers the one before it */
+.tr-held .tr-face{aspect-ratio:16/10;box-sizing:border-box}
+.tr-held figcaption,.tr-held .tr-item:first-of-type figcaption{
+grid-column:1;position:relative;padding-block:min(1.25rem,1.6dvh);
+opacity:.55;border-block-start:1px solid var(--rule);
+font-size:clamp(1rem,min(1.2vw,2dvh),1.25rem)}
+:where(:lang(ar)) .tr-held figcaption{line-height:1.65}
+.tr-held figcaption::after{content:"";position:absolute;
+inset-inline:0;inset-block-start:-2px;block-size:3px;background:var(--ink);
+transform:scaleX(0);transform-origin:left}
+html[dir=rtl] .tr-held figcaption::after{transform-origin:right}
+.tr-held .tr-item:nth-of-type(1) figcaption{grid-row:3}
+.tr-held .tr-item:nth-of-type(2) figcaption{grid-row:4}
+.tr-held .tr-item:nth-of-type(3) figcaption{grid-row:5}
+.tr-held .tr-item:nth-of-type(4) figcaption{grid-row:6}
+.tr-held .tr-item:nth-of-type(5) figcaption{grid-row:7}
+.tr-held .tr-item:nth-of-type(6) figcaption{grid-row:8}
+/* leaving, the held screen's own air is all that parts the two tours: at
+most a fifth of a screen */
+.tr-held+.tr{margin-block-start:-6dvh;position:relative;z-index:1}
+.tr-held+.tr .tr-hold{padding-block-start:0}
+/* each screen's share of the held scroll */
+.n3 .tr-item:nth-of-type(1){--out:contain 30% contain 36%}
+.n3 .tr-item:nth-of-type(2){--in:contain 30% contain 36%;
+--out:contain 64% contain 70%}
+.n3 .tr-item:nth-of-type(3){--in:contain 64% contain 70%}
+.n4 .tr-item:nth-of-type(1){--out:contain 22% contain 27%}
+.n4 .tr-item:nth-of-type(2){--in:contain 22% contain 27%;
+--out:contain 48% contain 53%}
+.n4 .tr-item:nth-of-type(3){--in:contain 48% contain 53%;
+--out:contain 74% contain 79%}
+.n4 .tr-item:nth-of-type(4){--in:contain 74% contain 79%}
+.tr-held figcaption{animation:tr-lit linear both,tr-dim linear forwards;
+animation-timeline:--tour;animation-range:var(--in,entry 0% entry 1%),
+var(--out,exit 99% exit 100%)}
+.tr-held figcaption::after{animation:tr-rule linear both,
+tr-unrule linear forwards;animation-timeline:--tour;
+animation-range:var(--in,entry 0% entry 1%),var(--out,exit 99% exit 100%)}
+.tr-held .tr-item:not(:first-of-type) .tr-face{
+animation:tr-rise cubic-bezier(.3,.6,.3,1) both;
+animation-timeline:--tour;animation-range:var(--in)}
+.tr-held .tr-item:first-of-type .tr-shot{
+animation:tr-land linear both;animation-timeline:--tour;
+animation-range:entry 20% contain 4%}
+}
+}
+/* a pair lands flat as it is reached */
+@media(min-width:64rem) and (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.tr-pair .tr-shot{animation:tr-land linear both;animation-timeline:view();
+animation-range:entry 0% cover 45%}
+.tr-pair figcaption{animation:tr-settle linear both;
+animation-timeline:view();animation-range:entry 30% cover 45%}
+}}
+@media(max-width:63.99rem){
+.tr-held .tr-item:not(:first-of-type){padding-block-start:2rem;
+border-block-start:1px solid var(--rule)}
+.tr-pair .tr-item+.tr-item{padding-block-start:2rem;
+border-block-start:1px solid var(--rule)}
+.tr-held .tr-item figcaption{order:0}
+}
+.tr-square{inline-size:100%;max-inline-size:44rem;justify-self:center;
+margin-inline:auto}
+@keyframes tr-land{from{transform:perspective(1800px) rotateX(20deg)
+scale(.9)}to{transform:none}}
+@keyframes tr-rise{from{transform:translateY(101%)}to{transform:none}}
+@keyframes tr-lit{from{opacity:.55}to{opacity:1}}
+@keyframes tr-dim{from{opacity:1}to{opacity:.55}}
+@keyframes tr-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tr-unrule{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes tr-settle{from{transform:translateY(40px)}to{transform:none}}
+/* the home page's turn motion, which the product pages share */
+@keyframes forward{
+from{transform:translateX(var(--away,115%)) scale(.94)
+perspective(1600px) rotateY(var(--turn,-12deg)) translateY(var(--lift,0))}
+to{transform:none}}

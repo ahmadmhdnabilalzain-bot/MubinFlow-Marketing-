@@ -1,0 +1,79 @@
+cm-vb-geo-motion: map route and globe arcs (video-b map, closes t23)
+Date: 2026-12-20. Branch claude/w-cm-vb-geo-motion.
+
+Built: packages/studio/src/families/geo/ (index, project, route,
+globe, cases, data/uae.json, json.d.ts) and
+packages/studio/tests/families/geo/geo.test.ts. One export line (a
+three-line statement) added at the end of packages/studio/src/index.ts.
+Two components: geo-route and geo-globe. Not registered in
+src/families/index.ts (the lead does that).
+d3-geo: not present in the lockfile at the base, so the maths is our
+own and small (local Mercator fit, orthographic projection, great-
+circle slerp in project.ts). No dependency added or needed.
+json.d.ts: the studio tsconfig has no resolveJsonModule; the file
+declares the *.json module so tsc passes; esbuild bundles the JSON.
+
+Tests (tests/families/geo/geo.test.ts, 16 tests)
+- before: the file cannot import the module: 1 file failed, 0 ran.
+- after: 16 passed. Mutation check: arc lift set to 0 fails the "rise
+  between the ends" test (1 failed, 15 passed), then restored.
+- Covered: UAE data only, every point inside the UAE bounds, Arabic
+  names in Arabic script, no component can offer an outside city
+  (4fq); public domain licence and the source written in the file;
+  route length: the stroke shown at the end equals the length of the
+  drawn path re-parsed from its own text, the mid frame shows a share
+  of it, frame 0 shows none, the head dot sits on the route's end;
+  arcs: first and last point equal the city dots in frames 0, 15, 45
+  and 89 (the globe turns 4 degrees across the clip), an arc rises off
+  its chord, three arcs and four dots, each arc drawn by its length;
+  Arabic labels are rtl, lang ar, no letter spacing, ink, whole
+  words, inside the safe zone sideways; English labels ltr; refusals
+  (same city, unknown city, a draw longer than the clip); same input
+  gives the same frames.
+
+Checks (all run today on this branch)
+- tsc --noEmit (studio and tsconfig.node.json): pass.
+- node tools/check-lines.mjs: pass. node tools/pool.mjs ingest-check:
+  pass.
+- Studio package, all test files: 928 passed, 1 failed, 519 skipped.
+  The one failure, tests/families.test.ts "are the eight folders", also
+  fails on the base with my folder moved away (the folder list has
+  grown past eight). Named, not fixed.
+
+Live proof (real code, real components)
+- Script: lab/cap-map/video-b/cm-vb-geo-motion/prove.ts, run with tsx
+  from packages/studio. Output: lab/cap-map/video-b/cm-vb-geo-motion/
+  frames/{route-en,route-ar,globe-en,globe-ar}/ (90 SVG and 90 PNG
+  each, plus frames.log with the drawn length and the labels with
+  their direction per frame).
+- Cases: Dubai to Abu Dhabi route; globe with three arcs (Dubai to
+  Abu Dhabi, Ras Al Khaimah and Fujairah), English and Arabic.
+- Result: route 90 frames, 60 of 89 steps change the picture (the
+  draw is 60 frames after a 6 frame delay, then it holds); globe 90
+  frames, 89 of 89 steps change it (the arcs draw, then the globe
+  keeps turning). I looked at frame 89 of each: the route is one curve
+  from the Dubai dot to a larger head dot on Abu Dhabi; the globe shows
+  three curves leaving the Dubai dot and ending on three dots. This is
+  a description, not a verdict on the look (4tr).
+- Not run: the full renderer with fonts (the family is not registered,
+  so a composition cannot name it yet). The PNGs hold the drawing
+  without the labels (vector-kit draws SVG, not the page's text); the
+  labels are proven by the node tests and frames.log.
+
+Spend: USD 0. No fal call was made.
+Rows closed: t23 (named in the map). The lead closes the row in
+org/rival-gaps; this worker did not edit it.
+Open: register the family in src/families/index.ts and the family
+count test; rendered cases (kinds-rendered / rendered tests) run only
+after registration, so labels over a real frame are not yet proven.
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- route Dubai to Abu Dhabi: 9 frames sampled, 8 distinct, drawn in 9/9; ink 2 (2 inside safe); rest frame twice identical
+- route Dubai to Abu Dhabi in Arabic: 9 frames sampled, 8 distinct, drawn in 9/9; ink 2 (2 inside safe); rest frame twice identical
+- globe with three arcs: 9 frames sampled, 9 distinct, drawn in 9/9; ink 4 (4 inside safe); rest frame twice identical
+- globe with three arcs in Arabic: 9 frames sampled, 9 distinct, drawn in 9/9; ink 4 (4 inside safe); rest frame twice identical
+Spend: USD 0.

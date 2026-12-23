@@ -43,16 +43,18 @@
     var cv = sec.querySelector("canvas");
     var set = K.pickSet(cfg.sets, function (q) {
       return win.matchMedia(q).matches; });
-    if (win.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      sec.classList.add("sk-still"); return { mode: "still" };
-    }
-    var ctx = cv.getContext("2d");
+    var calm = win.matchMedia("(prefers-reduced-motion: reduce)");
+    var ctx = !calm.matches && cv.getContext("2d");
+    if (!ctx) { sec.classList.add("sk-still"); return { mode: "still" }; }
     var loader = K.createLoader({ count: set.count, load: pic,
       url: function (i) { return set.base + set.names[i]; },
       release: function (im) { im.src = ""; },
       maxLive: cfg.maxLive || 60, onframe: function () { draw(want); } });
-    var want = 0, shown = null, busy = false;
+    var want = 0, shown = null, busy = false, gone = false;
+    var viewW = 0, viewH = 0;
+    var touch = win.matchMedia("(hover: none)").matches;
     function size() {
+      viewW = win.innerWidth; viewH = win.innerHeight;
       var r = Math.min(win.devicePixelRatio || 1, 2);
       cv.width = Math.round(cv.clientWidth * r);
       cv.height = Math.round(cv.clientHeight * r);
@@ -60,8 +62,10 @@
     }
     function draw(i) {
       var b = loader.best(i);
-      if (!b || b.img === shown) return;
+      if (gone || !b || b.img === shown) return;
       shown = b.img; cover(ctx, b.img, cv.width, cv.height);
+      // Only now does the canvas have something to take over with.
+      sec.classList.add("sk-drawn");
     }
     function words(p) {
       var items = sec.querySelectorAll("[data-beat]");
@@ -73,8 +77,9 @@
     }
     function tick() {
       busy = false;
+      if (gone) return;
       var r = sec.getBoundingClientRect();
-      var span = r.height - win.innerHeight;
+      var span = r.height - viewH;
       var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
       want = K.frameAt(set.stops, set.total, p);
       loader.set(want); draw(want); words(p);
@@ -85,7 +90,23 @@
     sec.style.height = set.sectionVh + "vh";
     sec.classList.add("sk-live");
     win.addEventListener("scroll", ask, { passive: true });
-    win.addEventListener("resize", size);
+    // A phone's address bar showing or hiding fires a resize that only
+    // changes the height, mid-scroll: redrawing then flashes the canvas
+    // and moves the progress. Only a new width (a turned phone) counts.
+    function resize() {
+      if (!touch || win.innerWidth !== viewW) size();
+    }
+    win.addEventListener("resize", resize);
+    // Less motion asked for while the page is open: back to the poster.
+    function settle() {
+      if (gone || !calm.matches) return;
+      gone = true; loader.dispose();
+      win.removeEventListener("scroll", ask);
+      win.removeEventListener("resize", resize);
+      sec.classList.remove("sk-live", "sk-drawn");
+      sec.classList.add("sk-still"); sec.style.height = "";
+    }
+    if (calm.addEventListener) calm.addEventListener("change", settle);
     size(); tick();
     return { mode: "live", loader: loader };
   };

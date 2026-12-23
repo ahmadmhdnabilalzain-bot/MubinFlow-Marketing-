@@ -1,0 +1,96 @@
+{
+  "en": {
+    "costHead": [
+      "What was spent for each result, from what each platform ",
+      "showed for this month: {list}."
+    ],
+    "costMore": [
+      "{place}: AED {cost} for each result (AED {spent} spent, ",
+      "{results} results);"
+    ],
+    "costLast": [
+      "{place}: AED {cost} for each result (AED {spent} spent, ",
+      "{results} results)"
+    ],
+    "costNone": [
+      "{place}: AED {spent} spent and no result shown, so there ",
+      "is nothing to divide by;"
+    ],
+    "costNoneLast": [
+      "{place}: AED {spent} spent and no result shown, so there ",
+      "is nothing to divide by"
+    ],
+    "creditHead": [
+      "Credit along your customers' recorded paths, by two ",
+      "methods (Markov: how many paths would be lost without the ",
+      "place; Shapley: an even split among the places each path ",
+      "met): {list}. This shows the places along the way, not ",
+      "what caused the sale or enquiry."
+    ],
+    "creditMore": [
+      "{place}: about {markov}% by Markov and {shapley}% by ",
+      "Shapley{value};"
+    ],
+    "creditLast": [
+      "{place}: about {markov}% by Markov and {shapley}% by ",
+      "Shapley{value}"
+    ],
+    "creditValue": [
+      ", which credits it with about AED {low} to {high} of your ",
+      "recorded value for each dirham spent (our estimate)"
+    ],
+    "creditNoValue": [
+      "; the value of your sales is not recorded, so credit for ",
+      "each dirham spent is not recorded"
+    ],
+    "creditNoShare": [
+      "Credit for each platform is not recorded: there are too ",
+      "few recorded customer paths."
+    ]
+  },
+  "ar": {
+    "costHead": "المصروف لكل نتيجة، مما أظهرته كل منصة لهذا الشهر: {list}.",
+    "costMore": [
+      "{place}: {cost} درهم لكل نتيجة ({spent} درهم مصروفة ",
+      "و{results} نتيجة)؛"
+    ],
+    "costLast": [
+      "{place}: {cost} درهم لكل نتيجة ({spent} درهم مصروفة ",
+      "و{results} نتيجة)"
+    ],
+    "costNone": [
+      "{place}: صُرف {spent} درهم ولم تظهر نتيجة، فلا يوجد ما ",
+      "نقسم عليه؛"
+    ],
+    "costNoneLast": [
+      "{place}: صُرف {spent} درهم ولم تظهر نتيجة، فلا يوجد ما ",
+      "نقسم عليه"
+    ],
+    "creditHead": [
+      "الفضل على مسارات عملائكم المسجلة، بطريقتين (طريقة الإزالة: كم ",
+      "مسارًا يضيع بدون المكان؛ شابلي: توزيع متساوٍ بين الأماكن ",
+      "التي مرّ بها كل مسار): {list}. وهو يبيّن الأماكن في ",
+      "الطريق، لا ما تسبب في الشراء أو الاستفسار."
+    ],
+    "creditMore": [
+      "{place}: نحو {markov}% بطريقة الإزالة و{shapley}% بطريقة ",
+      "شابلي{value}؛"
+    ],
+    "creditLast": [
+      "{place}: نحو {markov}% بطريقة الإزالة و{shapley}% بطريقة ",
+      "شابلي{value}"
+    ],
+    "creditValue": [
+      "، أي ما يعادل نحو {low} إلى {high} درهم من القيمة المسجلة ",
+      "لديكم عن كل درهم مصروف (تقدير منا)"
+    ],
+    "creditNoValue": [
+      "؛ قيمة مبيعاتكم غير مسجلة، فالفضل عن كل درهم مصروف غير ",
+      "مسجل"
+    ],
+    "creditNoShare": [
+      "الفضل لكل منصة غير مسجل: عدد مسارات العملاء المسجلة قليل ",
+      "جدًّا."
+    ]
+  }
+}

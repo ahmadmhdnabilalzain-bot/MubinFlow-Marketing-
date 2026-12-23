@@ -2,6 +2,7 @@
 // Fetches the fonts and the test media into packages/studio/assets
 // (git-ignored), and makes the test sounds with FFmpeg. Sources and
 // licences are recorded in THIRD-PARTY.md. Safe to run again.
+// `--fonts` fetches the fonts alone.
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -134,10 +135,15 @@ function media() {
   fs.writeFileSync(path.join(dir, 'SOURCES.txt'),
     `licensed: ${real.join(', ') || 'none'}\n`
     + 'all other files here are neutral stand-ins made by FFmpeg\n');
+  // CI must test the real media, never a quiet stand-in
+  if (process.env.CI && real.length < MEDIA.length) {
+    const lost = MEDIA.map((m) => m[0]).filter((o) => !real.includes(o));
+    throw new Error(`CI: media not fetched: ${lost.join(', ')}`);
+  }
 }
 
 fs.mkdirSync(tmp, { recursive: true });
 fonts();
-media();
+if (!process.argv.includes('--fonts')) media();
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('assets ready in', assets);

@@ -1,0 +1,14 @@
+{
+  "en": {
+    "choices": "Your choices",
+    "save": "Save your choices",
+    "connect": "What we ask you to connect",
+    "expect": "What to expect"
+  },
+  "ar": {
+    "choices": "اختياراتك",
+    "save": "حفظ الاختيارات",
+    "connect": "ما نطلب منك ربطه",
+    "expect": "ما يمكن توقعه"
+  }
+}

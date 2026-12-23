@@ -1,6 +1,7 @@
 import { chromium, type Browser, type BrowserContext, type Page }
   from "playwright-core";
 import { findChromium } from "../../site-look/src/chromium";
+import { NAME_SHIM } from "../../site-look/src/name-shim.mjs";
 import { INIT_SCRIPT } from "./inpage";
 import { PHONE_PROFILE as PP, type Locale, type Viewport }
   from "./types";
@@ -55,6 +56,7 @@ export async function open(b: Browser, v: Viewport, l: Locale,
   const ok = o.allow === undefined ? (u: string) => LOCAL.test(u) : o.allow;
   if (ok !== null) await ctx.route("**/*", (r) => ok(r.request().url())
     || r.request().url().startsWith("data:") ? r.continue() : r.abort());
+  await ctx.addInitScript(NAME_SHIM);
   await ctx.addInitScript(INIT_SCRIPT);
   if (o.noGL) await ctx.addInitScript("window.__noGL = true;");
   const page = await ctx.newPage();

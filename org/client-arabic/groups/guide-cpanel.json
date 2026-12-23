@@ -1,0 +1,94 @@
+{
+  "en": {
+    "title": "cPanel shared hosting: upload your website",
+    "intro": [
+      "Many shared hosting plans use cPanel. Your host gives you the ",
+      "address of cPanel and your user name and password. You can upload ",
+      "with File Manager or with FTP."
+    ],
+    "s1": [
+      "Make a zip file of your website files and folders only. Leave out ",
+      "the `guide` folder and `README.txt`."
+    ],
+    "s2": "Sign in to cPanel and open `File Manager` under `Files`.",
+    "s3": "Open the document root of your domain name, normally `public_html`.",
+    "s4": [
+      "Select `Upload` in the toolbar and upload your zip file by ",
+      "dragging it in or with `Select File`."
+    ],
+    "s5": [
+      "Select the uploaded zip file and click `Extract` in the toolbar. ",
+      "The files must sit directly in the document root."
+    ],
+    "s6": [
+      "To use FTP instead, open `FTP Accounts` in cPanel, type a user ",
+      "name, choose the domain name, set a password and select `Create ",
+      "FTP Account`."
+    ],
+    "s7": [
+      "In an FTP program such as FileZilla, connect with that user name ",
+      "and password and the host name your host gives you, and upload ",
+      "your files into the document root."
+    ],
+    "s8": "Open your domain name in a browser and check the pages.",
+    "n1": [
+      "File Manager cannot upload a folder, only files, so upload the ",
+      "zip file and extract it."
+    ],
+    "n2": [
+      "If your host has not turned FTP on for your account, use File ",
+      "Manager."
+    ],
+    "n3": [
+      "If your name servers point to your host, DNS records are edited ",
+      "in `Zone Editor` in cPanel. Otherwise edit them at your ",
+      "registrar."
+    ]
+  },
+  "ar": {
+    "title": "استضافة cPanel المشتركة: رفع موقعك",
+    "intro": [
+      "تستخدم كثير من خطط الاستضافة المشتركة لوحة cPanel. وتزوّدك جهة ",
+      "الاستضافة بعنوان cPanel واسم المستخدم وكلمة المرور. ويمكنك ",
+      "الرفع بأداة «File Manager» أو ببروتوكول FTP."
+    ],
+    "s1": [
+      "أنشئ ملف ضغط (zip) يضم ملفات موقعك ومجلداته فقط، واستثنِ المجلد ",
+      "`guide` والملف `README.txt`."
+    ],
+    "s2": "سجّل الدخول إلى cPanel وافتح «File Manager» ضمن «Files».",
+    "s3": [
+      "افتح المجلد الجذري لاسم نطاقك (document root)، وهو عادةً ",
+      "`public_html`."
+    ],
+    "s4": [
+      "اختر «Upload» من شريط الأدوات وارفع ملف الضغط بسحبه وإفلاته أو ",
+      "باستخدام «Select File»."
+    ],
+    "s5": [
+      "اختر ملف الضغط المرفوع وانقر «Extract» في شريط الأدوات. ويجب أن ",
+      "تستقر الملفات مباشرة داخل المجلد الجذري."
+    ],
+    "s6": [
+      "للرفع عبر FTP بدلًا من ذلك افتح «FTP Accounts» في cPanel، واكتب ",
+      "اسم مستخدم، واختر اسم النطاق، وعيّن كلمة مرور، ثم اختر «Create ",
+      "FTP Account»."
+    ],
+    "s7": [
+      "في برنامج FTP مثل FileZilla اتصل باسم المستخدم وكلمة المرور ",
+      "اللذين أنشأتهما، واسم المضيف الذي تزوّدك به جهة الاستضافة، ",
+      "وارفع ملفاتك إلى المجلد الجذري."
+    ],
+    "s8": "افتح اسم نطاقك في المتصفح وتحقق من الصفحات.",
+    "n1": [
+      "لا تستطيع أداة «File Manager» رفع مجلد، بل ملفات فقط؛ لذلك ارفع ",
+      "ملف الضغط ثم استخرجه."
+    ],
+    "n2": "إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم «File Manager».",
+    "n3": [
+      "إذا كانت خوادم أسماء نطاقك تشير إلى جهة الاستضافة فتُعدَّل ",
+      "سجلات DNS في «Zone Editor» داخل cPanel، وإلا فعدّلها لدى شركة ",
+      "التسجيل."
+    ]
+  }
+}

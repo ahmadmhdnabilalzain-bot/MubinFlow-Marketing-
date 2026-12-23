@@ -1,0 +1,59 @@
+parity-mockup-still: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-mockup-still. Closes technique T09 of
+docs/plan/parity/web-a.md (still mockups: print, pack, apparel).
+No model call, no paid service, no real order (4wg). Nothing is judged
+(4tr): every line below is a number.
+
+WHAT WAS BUILT
+- packages/mockup-studio/src/still.ts: marketingStill(recipe, pose,
+  frame, longEdge) turns a recipe and a pose it offers into the studio
+  settings and a pixel size. A recipe outside the 46, a pose the recipe
+  does not offer and a frame outside the four are refused in words.
+- packages/mockup-studio/src/web-blocks.ts: block mockup-still (kind
+  bake): recipe (one of the 46), design (an order file), pose, frame,
+  longEdge. Exported as MARKETING_WEB_BLOCKS.
+- packages/mockup-studio/live/still.ts: the page that prints the
+  order's picture on the recipe (cover fit, never stretched).
+- tools/lib/web-bake-still.mjs: the maker. Design must be a png, jpg or
+  webp file of the order; the fallback <p> is the client's own alt
+  text. At most 3 per page (each bake starts its own Chromium).
+- tools/lib/web-bake-blocks.mjs, tools/lib/web-notes.mjs: entries
+  appended only. org/web-blocks.json and skills/web-blocks regenerated
+  (npm run gen:web-blocks).
+
+TESTS (each fails without the change)
+- packages/mockup-studio: npx vitest run tests/still.test.ts: 6 passed
+  (46 recipes; unknown recipe, unoffered pose and bad frame refused;
+  two poses give different settings; every recipe paints in each of its
+  poses; the block lists the 46).
+- tools/web-bake-mockup-still.test.mjs: 5 passed in headless Chromium
+  (recipe outside the 46 refused; design empty or not an order file
+  refused; unoffered pose refused naming the poses; no alt refused; two
+  poses bake two PNGs with a mean pixel difference above 0.005).
+  With the maker, notes and catalogue stashed the same file gives
+  5 failed, 0 passed.
+- tsc --noEmit on packages/mockup-studio (both configs): no output.
+
+ORDER PATH
+A mockup-still block in the page's markup goes through assemble()
+(tools/lib/web-assemble.mjs, maker via tools/lib/web-bake-blocks.mjs),
+bakes a PNG into baked/ and leaves an <img> with the client's alt text.
+It works with the script off.
+
+LIVE RUN (node --import tsx tools/live/parity-mockup-still.mjs
+docs/verification/parity-mockup-still)
+One stand-in picture (640x480 test pattern, no client picture), frame
+4:5, long edge 800, software WebGL:
+  source: 39358 bytes, 640x480 PNG
+  cube-box/hero: ok=true png 640x800 81831 bytes, 2821 ms, alt kept
+  tote-bag/hero: ok=true png 640x800 107577 bytes, 2248 ms, alt kept
+  device/standing: ok=true png 640x800 77221 bytes, 2335 ms, alt kept
+  cube-box/front: ok=true png 640x800 59053 bytes, 2164 ms, alt kept
+  mean pixel difference cube-box/hero vs tote-bag/hero: 0.0717
+  mean pixel difference cube-box/hero vs device/standing: 0.1070
+  mean pixel difference cube-box/hero vs cube-box/front: 0.0748
+The four PNGs are filed beside this text in
+docs/verification/parity-mockup-still/.
+
+ROW CLOSED
+website.horizonx.parity-t09 (org/rival-gaps/website.json).

@@ -28,7 +28,7 @@ and gates), the sector fields, the permits list and the delivery plan.
 ## Quality gate
 
 - Each moment that happens once has two recorders.
-- The animatic is locked in the schedule, with a change-order line.
+- The animatic is locked in the schedule, with a request-routing line.
 - Every permit has a trigger date and a fallback.
 - Each regulated claim has its compliance file named.
 
@@ -37,7 +37,8 @@ and gates), the sector fields, the permits list and the delivery plan.
 A clinic open day: three cameras (wide, speaker, detail), a house feed
 plus a backup recorder, a clap at the start and end of every recording,
 a same-day 60 s cut and a longer film in a week. An animated 20 s
-explainer is planned by stages with the animatic locked after one round.
+explainer is planned by stages with the animatic locked after the
+client's notes (two rounds at most, 4qr).
 
 Failure modes: one camera per person and none wide; no sync plan;
 animation built before the animatic is locked; a health claim implied

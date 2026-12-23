@@ -1,5 +1,7 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The Interactions route is paid and metered, and a model alias reads
 // its table row (w-meter-interactions).
+import './lib/gate-testkit.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";

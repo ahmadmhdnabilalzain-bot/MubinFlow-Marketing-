@@ -1,0 +1,32 @@
+Round 2, unit connect-b: live run of the real code, 2026-12-23.
+Stand-ins for Mailgun and for the Threads account read; real DNS over
+HTTPS and real token addresses with made-up tokens. Nothing was sent,
+posted or changed, and no paid call was made.
+
+spf gmail.com ["v=spf1 redirect=_spf.google.com"] {"verdict":"ok","notes":[]}
+zoho made-up grant {"ok":false,"code":"token-lapsed","message":"Zoho would not
+ renew the connection to your CRM. Please connect Zoho CRM again."}
+threads link (stand-in me) true
+threads renew made-up token {"ok":false,"code":"token-lapsed","message":"Threa
+ds would not renew the connection to your account. Please link your Threads ac
+count again. (Threads said: HTTP 400 (#190) Invalid OAuth access token - Canno
+t parse access token)"}
+second run while first holds amal: sent bader unknown amal 
+repeat after: sent amal,bader unknown [] requests to the stand-in: 2
+
+Second piece, 2026-12-23. No provider was called. The WordPress connector
+spoke real HTTP to a stand-in site on 127.0.0.1; Google was scripted.
+
+wordpress two runs at once: done [ true, true ] title Second redirects 1
+youtube two renewals at once: [ true, true ] link reads true
+
+Third piece, 2026-12-23: two real processes on one real PostgreSQL 16,
+each told the same things at the same moment. Providers were a stand-in
+on 127.0.0.1; every credential was made up; no provider was called.
+
+{"setup":[true,true,true],"why":[null,null]}
+{"pid":7386,"told":false,"snapchat":true,"board":"that key is in use by another call; repeat it shortly","wordpress":true}
+{"pid":7387,"told":true,"snapchat":true,"board":"made","wordpress":true}
+{"sends_to_one_device":1,"bell_lines":1,"refresh_tokens_spent":1,"boards_made":1,"redirects_set":1}
+sender, bell write failing: {"pid":7427,"bell":0}
+scheduler, run twice:       {"pid":7444,"bell":1}

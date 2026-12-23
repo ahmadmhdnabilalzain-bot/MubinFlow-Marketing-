@@ -1,12 +1,13 @@
 "use client";
 // Shows a watermarked preview and never exposes the file (LEDGER 4kv).
 // The picture is drawn on a canvas from tiles that are fetched with a
-// short-lived signed link held in a header: no <img>, no direct address
+// short-lived signed link held in a header: no image tag, no direct address
 // in the page, nothing to save with right-click or drag. Right-click,
 // drag and text selection are blocked. Screenshots stay possible: the
 // visible and invisible marks in the preview are the protection, not
 // this component.
 import { useEffect, useRef, useState } from "react";
+import { PREVIEW_TOKEN_HEADER } from "../../lib/preview-header";
 
 export type PreviewViewerProps = {
   /** The address that serves one tile: `${tileUrl}?i=<n>`. */
@@ -17,7 +18,7 @@ export type PreviewViewerProps = {
   label: string;
 };
 
-export const PREVIEW_TOKEN_HEADER = "x-preview-token";
+export { PREVIEW_TOKEN_HEADER };
 
 /** The default handler of events that would offer the picture to save. */
 export const blockSave = (e: { preventDefault: () => void }) =>

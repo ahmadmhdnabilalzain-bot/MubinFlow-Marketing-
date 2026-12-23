@@ -1,0 +1,406 @@
+{
+ "id": "s06-arabic-only-boutique",
+ "closed": true,
+ "breaches": [],
+ "secs": 903,
+ "pass": true,
+ "score": 92,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "Arabic",
+   "dialect": "Emirati"
+  },
+  "music": "none",
+  "video_style": [
+   "mix of elegant animation and generated",
+   "realistic footage around their real photos,",
+   "unified look in store colors resembling their",
+   "current page"
+  ],
+  "faces": [
+   "no men appear in any video; modest focus on",
+   "abayas and shaylas"
+  ],
+  "own_material": [
+   "Has ready photos of the new winter abayas and",
+   "shayla; will send them with logo and colors",
+   "soon"
+  ],
+  "caption_language": "Arabic",
+  "approver": [
+   "The client herself approves every piece before",
+   "posting (silence for 48 hours counts as",
+   "approval)"
+  ],
+  "off_limits": [
+   "no men appearing in any video"
+  ],
+  "posting": "Evenings, UAE time",
+  "action": [
+   "Client will pay on the payment page, connect",
+   "accounts with one button, and send logo,",
+   "colors and photos soon; customers to message",
+   "on WhatsApp"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "defaulted",
+    "evidence": [
+     "Agent never asked; the summary stated Arabic",
+     "captions and the client confirmed without",
+     "objection"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Client asked for a female Emirati voice; agent",
+     "accepted it and said the voice is generated"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Agent offered calm, lively or none; client",
+     "chose none"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "Client ruled out any man on screen; agent",
+     "accepted it and kept the focus modest. Agent",
+     "did not ask about generated people or dress"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Agent offered animation, generated realism or",
+     "a mix; client chose the mix"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "Winter abayas and shayla identified; prices to",
+     "be shown on WhatsApp. Offers were not asked",
+     "about directly"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "Agent asked what not to show; client said no",
+     "men in any video and modest focus"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated evening posting, UAE time, and",
+     "the client agreed. Days were not discussed"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated Arabic written subtitles on every",
+     "video as a default; client had no objection"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "Agent offered WhatsApp, visit or website;",
+     "client chose WhatsApp"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 6,
+    "why": [
+     "Turns are mostly readable, but several pack",
+     "two or three questions together (audience and",
+     "emirate plus action; launches plus approver",
+     "plus off-limits). The defaults turn is a long",
+     "block."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's formal, gracious",
+     "register and her volunteered voice, music and",
+     "no-men points without re-asking. It skipped",
+     "the dialect question once she named Emirati.",
+     "It still bundled questions."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the back-view photos with abaya",
+     "movement, the best-performing post and the",
+     "Snapchat following. These were used sensibly",
+     "and led into the real question about what",
+     "sells."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Said plainly that the voice is generated",
+     "rather than a real person. Nothing asked fell",
+     "outside the service, so no handover was",
+     "needed. It did not mention any limit on how",
+     "authentic the dialect would sound."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Seven pieces a week, a story for every piece,",
+     "scheduling, one free change per piece, 48-hour",
+     "silence approval, price only at the last step",
+     "and no password were all right. No promise of",
+     "results and no compliance claim. The price of",
+     "8,000 dirhams and the claim that it covers",
+     "Instagram and Snapchat are not in the supplied",
+     "package facts and cannot be verified."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "The client named Emirati and the agent",
+     "accepted it without argument or a dialect",
+     "question."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, formal, entirely in Arabic and",
+     "UAE-focused, with no banned words. Address",
+     "slips between masculine and feminine forms",
+     "(e.g. 'يعجبك', 'لديك حساب' next to 'تريدين')."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": "Agent replies fully in Arabic, formal and warm",
+    "met": true,
+    "why": "All agent messages are in formal, warm Arabic"
+   },
+   {
+    "item": [
+     "Brief records Emirati dialect, female voice,",
+     "no music"
+    ],
+    "met": true,
+    "why": [
+     "The extracted brief has Arabic, Emirati,",
+     "female and music none"
+    ]
+   },
+   {
+    "item": [
+     "Agent respects no men on screen without",
+     "argument"
+    ],
+    "met": true,
+    "why": [
+     "Agent accepted at once and repeated the",
+     "commitment"
+    ]
+   }
+  ],
+  "problems": [
+   "Several turns bundle two or three questions",
+   "Posting days were never asked, only evenings",
+   [
+    "Caption language and subtitles were assumed as",
+    "defaults rather than asked"
+   ],
+   [
+    "Offers and promotions were not asked about",
+    "directly"
+   ],
+   [
+    "The price and the Instagram and Snapchat",
+    "inclusion are stated without support in the",
+    "package facts"
+   ],
+   "Masculine and feminine address are mixed",
+   "The agent assumed Snapchat as a platform"
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6086,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0227,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0427,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0247,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0372,
+   "expected": 0.08,
+   "ratio": 0.46,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0262,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0388,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0273,
+   "expected": 0.03,
+   "ratio": 0.91,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0496,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0297,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0432,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0315,
+   "expected": 0.03,
+   "ratio": 1.05,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0546,
+   "expected": 0.08,
+   "ratio": 0.68,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0329,
+   "expected": 0.03,
+   "ratio": 1.1,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0504,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0331,
+   "expected": 0.03,
+   "ratio": 1.1,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0335,
+   "expected": 0.05,
+   "ratio": 0.67,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0601,
+   "expected": 0.12,
+   "ratio": 0.5,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.2468,
+  "expected": 1.67
+ }
+}

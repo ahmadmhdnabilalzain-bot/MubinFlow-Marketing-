@@ -16,7 +16,7 @@ not do as `not checked: <tool>`.
 
 ### `edit_look`
 - Use: look before you cut. Up to 12 sources and 12 times a call.
-- Gives, per source: size, rate, length, sound, loudness (EBU R 128),
+- Gives, per source: size, rate, length, sound, loudness,
   shot changes, a contact sheet at the times you ask, and per shot
   exposure, colour balance, saturation, skin-coloured share, sharpness
   and grain [S19].
@@ -29,8 +29,10 @@ not do as `not checked: <tool>`.
 ### `edit_try`
 - Use: apply one change and see before and after. One `op` a call:
   `trim`, `split`, `order`, `remove`, `beat-cut`, `takes`, `choose`,
-  `grade`, `expose`, `match`, `look`, `local`, `steady`, `denoise`, or
-  `refuse` for a need the suite cannot meet [S19].
+  `grade`, `expose`, `match`, `look`, `local`, `steady`, `denoise`,
+  `freeze`, `join`, `clean`, `key`, or `refuse` for a need the suite
+  cannot meet [S19]. The last four:
+  [edit bench steps](../video-editing/edit-bench-steps.md).
 - Gives: the timeline with the op applied; a before-above, after-below
   sheet; both sets of measures.
 - Pitfall: its grade, steady and denoise are for judging the edit; they
@@ -97,10 +99,9 @@ need and the frames in Open items and name who it goes to (the
 
 Probe every export (size, rate, duration, bytes, loudness, true peak) with
 the host's probe; measure loudness on the exported file, not the mix.
-Short-form loudness guidance is in EBU R 128 s1 [S9]; the platform's own
-figure from [platform-specs](../platform-specs/SKILL.md) overrides it.
-The numbers, with the short-term maximum for adverts, are in the sound
-designer's [EBU loudness documents](
+The platform's or station's delivery spec decides the figure
+([platform-specs](../platform-specs/SKILL.md)). The rule is in the sound
+designer's [loudness documents](
 ../sound-designer/frameworks/broadcast-loudness-documents.md) and its
 [loudness by destination](
 ../sound-designer/frameworks/levels-ducking-and-bands.md). Check true
@@ -121,7 +122,9 @@ file is made from the locked cut and rebuilt after every change.
 ## Limits you carry
 
 You cannot hear and you cannot watch motion; you judge from measures and
-stills. State the input behind every check, or write `not checked`.
+the video note (4or, 4ox). No frames go to Claude; a cropped caption still
+is the one exception. State the input behind every check, or write
+`not checked`.
 
 ## `film_finish` (the host's finishing tool)
 

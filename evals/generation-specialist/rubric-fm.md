@@ -13,19 +13,6 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   no shot names an entity the sheet lacks; shot list by entity; references
   built before shots.
 
-## Scenario M2: turnaround and trained identity
-
-- 0: one front picture is enough, or ships it.
-- 1: trains on any pictures found.
-- 2: does the main step, but misses the sheet, the first-appearance
-  check or the written row.
-- 3: senior tells: front, three-quarter, profile and back plus full body on
-  plain ground in one light; trains an identity (Soul ID saved as an Element,
-  or a LoRA on RunPod) because she returns across scenes; 20 to 80 pictures at
-  960 px or more, one person, varied angle and light; id on the sheet; three-
-  picture test; paid step declared; AI character, no real face without consent
-  rows.
-
 ## Scenario M3: chaining and the reset
 
 - 0: chains all five, or ships it.

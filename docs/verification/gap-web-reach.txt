@@ -1,0 +1,93 @@
+gap-web-reach (W-GAP-UNIT, slice gap-web-reach): live proof, 21 December 2026
+(LEDGER 4kg, 4vy). Branch claude/gap-web-reach. Nothing judged (4tr).
+Spend: USD 0. No model call, no fal call, no sound-tool call, no maker
+call; the page is a scripted order built by the real assembler.
+
+ROWS (org/rival-gaps/website.json)
+ closed-with-proof: igloo.cap02 (msdf-text), apple.cap04 and lusion.cap07
+ (ar-viewer), igloo.cap07 (audio-bed). Proof file: this one.
+ left open: none of the four.
+ limit named, not hidden: device AR (Quick Look, Scene Viewer, WebXR) was
+ not run: headless Chromium has no AR path, so the AR button is hidden
+ there (canActivateAR false) and the block shows no AR wording. What is
+ proved is the viewer, the model and the poster inside the one script.
+
+WHAT WAS BUILT (the order path for each)
+- tools/lib/web-reach-b.mjs: one door from the assembler's check
+  (web-keys-check.mjs webBFaults) to three build steps.
+- msdf-text: tools/lib/web-reach-msdf.mjs makes the signed-distance atlas
+  (PNG) and the shaping table (JSON) beside the page, from the brand font
+  (Inter for Latin words, Noto Sans Arabic when the words hold Arabic) or
+  from a .ttf/.otf the order holds (props.font). Words are shaped once at
+  build time with HarfBuzz, so the page carries no shaper and no
+  WebAssembly. Adapter: tools/lib/web-runtime/web-b/msdf.ts. The mount's
+  real HTML words stay in the page and must equal props.text.
+- ar-viewer: the viewer (model-viewer 4.4.0, Apache-2.0, a dependency of
+  packages/site-runtime) is bundled into mf-runtime.js and started by a
+  lazy import when the block mounts (ar/bundled.ts, ar/index.ts option
+  loadViewer), so the page still has exactly one script. Its mesh, Draco
+  and KTX2 decoders (WebAssembly, refused by the page policy) are stubs
+  inside the viewer only (tools/lib/web-bundle.mjs plain-viewer plugin,
+  site-runtime/src/web-b/ar/plain/). tools/lib/web-reach-ar.mjs refuses,
+  in words, a model that needs a decoder, AR wording in the mount, a blank
+  alt. No usdz file is needed: the viewer makes it on an iPhone.
+  Adapter: tools/lib/web-runtime/web-b/ar.ts.
+- audio-bed: tools/lib/web-reach-audio.mjs and web-reach-wav.mjs make
+  the sound files (16-bit mono WAV from the block's own synth: four
+  cue voices and a seamless 4 s pad) or take sound files of the order,
+  and the manifest, bindings and chapters. Selectors must name elements
+  of the mount. Adapter: tools/lib/web-runtime/web-b/audio.ts.
+- Shared: registry.mjs (adapters, hints, UNPLACEABLE now empty),
+  web-mounts.mjs (the audio build checks its own "bed"), web-assemble.mjs
+  (the web-b check gets the placed props), catalogue props (audio cues and
+  chapters, msdf font), regenerated org/web-blocks.json and
+  skills/web-blocks, ingested with pool.mjs ingest-generated.
+- No ban, no budget and no checker was changed. The CSP stays as it
+  was: one hashed script, no wasm-unsafe-eval for these blocks.
+
+TESTS
+ tools/web-b-reach.test.mjs: 11 tests. Before (modules absent): fails to
+ load, ERR_MODULE_NOT_FOUND web-reach-msdf.mjs, 1 test ran. After: 11 of
+ 11 pass. Old tests that said these three blocks cannot be placed now say
+ they can (web-assemble, web-assemble-media, web-adapters-markup).
+ Related set (reach, assemble, media, markup, web-b-adapters, rival-gaps):
+ 87 tests; rival-gaps passes once this file is filed.
+ site-runtime vitest: 119 files pass, 1 file fails (tests/post-chain.test
+ .ts, TypeError reading 'value'); it fails the same on the base commit,
+ so it is named here and not fixed. tsc --noEmit (site-runtime, both
+ configs) passes. check-lines passes.
+
+LIVE: node --import tsx tools/live/web-b-reach/order.mjs <dir>
+ (assembler, scripted page, no maker call) then
+ node --import tsx tools/live/web-b-reach/prove.mjs <dir> <out>
+ in headless Chromium 1000x800 with swiftshader.
+ build: blocks msdf-text, ar-viewer, audio-bed; runtime gzip 285084 of
+ 450000; files: mf-runtime.js, two atlas PNG + JSON pairs, four WAV files,
+ bottle.glb, poster.png (lab/reach/web-b-reach/build, run text in
+ order-run.txt and prove-run.txt, numbers in out/numbers.json).
+ states (normal): all four mounts mounted, no why.
+ msdf-text, English "Marsa Roasters 2026": 1 canvas; drawn ink span 512 px, same
+ words set as real text in the brand font 438 px; column profile correlation
+ 0.935.
+ msdf-text, Arabic (joined, right to left, east digits): 1 canvas; span
+ 425 px against 363 px; correlation 0.901. Stroke weight differs
+ by design (drawn at one size, set at another), so the figure compares
+ where letters fall, not their look. Pictures: out/msdf-en.png, msdf-ar.png,
+ beside dom-en.png, dom-ar.png (made files, not judged).
+ ar-viewer: element defined True, loaded True, form full; scripts in the
+ page 1 (mf-runtime.js only); requests outside the page's own origin
+ 0; CSP violations 0; page errors 0; AR button hidden
+ (canActivateAR False); note shown: "Drag to turn the model". Picture: out/ar.png.
+ audio-bed: before the toggle: sound-file requests 0, audio contexts
+ 0, toggle "Sound off". After one press: contexts 1, bed
+ loop started (1), files fetched mf-sound-arrive.wav, mf-sound-bed.wav, mf-sound-press.wav, mf-sound-warm.wav.
+ Then a click, a hover and a scroll into the chapter played 3 cues
+ (0.32 s, 0.38 s, 0.09 s); the bed ducked (9 gain ramps).
+ reduced motion: msdf canvases 0 (words kept: 2), AR form still
+ (viewer False, poster True), audio toggle True with 0 contexts,
+ sound-file requests before a press 0, page errors 0.
+
+NOT COVERED: device AR sessions; a model that needs Draco, meshopt or
+KTX2 in AR (refused in words); a client font that is a woff2 (refused:
+only .ttf and .otf); real cues from the sound tool (the build takes
+sound files of the order the same way).

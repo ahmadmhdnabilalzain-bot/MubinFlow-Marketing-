@@ -1,5 +1,6 @@
 // The client's own records: who it is, what it handed over, the
 // switch, the settings, its scope and its content choice.
+import { MarketingArabicVariety } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { Lang, Timestamp, text } from "./primitives";
 import { MarketingPeriod } from "./marketing-fields";
@@ -15,7 +16,16 @@ import {
 } from "./marketing-product-ids";
 import { MarketingRegulatedAnswer } from "./marketing-product-regulated";
 
-const ARABIC = /[؀-ۿ]/;
+import { marketingClientLine } from "./marketing-client-arabic";
+import { boundedText } from "./marketing-bounds";
+
+/** One line of the gated store in both languages. */
+const both = (id: string) => {
+  const l = marketingClientLine(`setup-choices.${id}`);
+  return { en: l.en, ar: l.ar };
+};
+
+const ARABIC = /[\u0600-\u06FF]/;
 const arabic = text(1, 200).refine((v) => ARABIC.test(v),
   { message: "must hold Arabic letters" });
 
@@ -42,6 +52,8 @@ export const MarketingClientProfile = z.strictObject({
   cameBy: z.enum(["self-serve", "proposal"]),
   /** A made-up client: it may be priced with demonstration costs. */
   sample: z.literal(true).optional(),
+  /** The Arabic the client asked for (LEDGER 4rh); absent: formal. */
+  arabicVariety: MarketingArabicVariety.optional(),
   languages: z.array(Lang).min(1).refine(
     (l) => new Set(l).size === l.length, { message: "no repeats" }),
   links: z.array(z.strictObject({
@@ -93,7 +105,7 @@ export type MarketingReadField = z.infer<typeof MarketingReadField>;
  * agent reads it. A held part counts as unproven claims. */
 export const MarketingReadPart = z.strictObject({
   held: z.boolean(),
-  claims: z.array(marketingData(400)).max(60),
+  claims: z.array(marketingData(400)),
 });
 
 /** How a paper was read: its whole text kept in Files in parts, the
@@ -104,8 +116,8 @@ export const MarketingIntakeRead = z.strictObject({
   chars: z.number().int().min(0),
   /** The characters of one part; the last may be shorter. */
   partChars: z.number().int().min(100),
-  parts: z.array(MarketingReadPart).min(1).max(200),
-  fields: z.array(MarketingReadField).max(80),
+  parts: z.array(MarketingReadPart).min(1),
+  fields: z.array(MarketingReadField),
 });
 export type MarketingIntakeRead = z.infer<typeof MarketingIntakeRead>;
 
@@ -126,9 +138,9 @@ export const MarketingClientIntake = z.strictObject({
   })),
   notesData: marketingData(5000, 0),
   /** The notes, statement by statement; absent until sorted. */
-  sorted: z.array(MarketingSortedStatement).max(60).optional(),
+  sorted: z.array(MarketingSortedStatement).optional(),
   /** How each long or field-bearing paper was read; absent if none. */
-  reads: z.array(MarketingIntakeRead).max(20).optional(),
+  reads: z.array(MarketingIntakeRead).optional(),
   submittedAt: Timestamp,
 });
 export type MarketingClientIntake = z.infer<typeof MarketingClientIntake>;
@@ -161,42 +173,34 @@ type SetupChoice = { value: string; en: string; ar: string };
  * is what holds until a choice is made, and it holds nothing up. */
 export const MARKETING_SETUP_SETTINGS = [
   { id: "offers", default: "no",
-    legend: { en: "Prices or special offers in the campaign",
-      ar: "الأسعار أو العروض الخاصة في الحملة" },
+    legend: both("offers.legend"),
     choices: [
-      { value: "yes", en: "Yes, show them", ar: "نعم، تُعرض" },
-      { value: "no", en: "No, leave them out", ar: "لا، لا تُعرض" },
+      { value: "yes", ...both("offers.yes") },
+      { value: "no", ...both("offers.no") },
     ] },
   { id: "leads", default: "platform",
-    legend: { en: "Where interested people are sent",
-      ar: "وجهة المهتمين" },
+    legend: both("leads.legend"),
     choices: [
-      { value: "whatsapp", en: "My WhatsApp", ar: "واتساب الخاص بي" },
-      { value: "platform", en: "Messages kept on the platform",
-        ar: "الرسائل على المنصة نفسها" },
+      { value: "whatsapp", ...both("leads.whatsapp") },
+      { value: "platform", ...both("leads.platform") },
     ] },
   { id: "focus", default: "uae",
-    legend: { en: "Where to focus", ar: "نطاق الاستهداف" },
+    legend: both("focus.legend"),
     choices: [
-      { value: "emirate", en: "The emirate of my trade licence",
-        ar: "الإمارة المذكورة في رخصتي التجارية" },
-      { value: "uae", en: "The whole UAE",
-        ar: "دولة الإمارات العربية المتحدة كاملة" },
+      { value: "emirate", ...both("focus.emirate") },
+      { value: "uae", ...both("focus.uae") },
     ] },
   { id: "messages", default: "client",
-    legend: { en: "Messages", ar: "الرسائل" },
+    legend: both("messages.legend"),
     choices: [
-      { value: "agency", en: "The agency replies",
-        ar: "تتولى الوكالة الرد" },
-      { value: "client", en: "I reply", ar: "أتولى الرد بنفسي" },
+      { value: "agency", ...both("messages.agency") },
+      { value: "client", ...both("messages.client") },
     ] },
   { id: "comments", default: "client",
-    legend: { en: "Comments from the audience",
-      ar: "تعليقات الجمهور" },
+    legend: both("comments.legend"),
     choices: [
-      { value: "agency", en: "The agency replies",
-        ar: "تتولى الوكالة الرد" },
-      { value: "client", en: "I reply", ar: "أتولى الرد بنفسي" },
+      { value: "agency", ...both("comments.agency") },
+      { value: "client", ...both("comments.client") },
     ] },
 ] as const satisfies readonly {
   id: string; default: string; legend: { en: string; ar: string };
@@ -206,8 +210,7 @@ export const MARKETING_SETUP_SETTINGS = [
 /** The box beside the five (`LEDGER.md` 4bm): unticked by default. */
 export const MARKETING_CONSIDER_ARABIC = {
   id: "considerArabic",
-  en: "Consider Arabic for content creation",
-  ar: "النظر في إنتاج محتوى باللغة العربية",
+  ...both("consider"),
 } as const;
 
 type Setting = (typeof MARKETING_SETUP_SETTINGS)[number];
@@ -289,7 +292,7 @@ export const MarketingTermsAcceptance = z.strictObject({
   client: MarketingClientId,
   by: MarketingSigner,
   at: Timestamp,
-  termsVersion: text(1, 40),
+  termsVersion: boundedText(1, 40, "id"),
   wordingHash: MarketingHash,
 }).refine((t) => t.by.role === "client-owner",
   { message: "the client owner accepts", path: ["by", "role"] });
@@ -310,22 +313,13 @@ export type MarketingAccessLine = (typeof MARKETING_ACCESS_LINES)[number];
 export const MARKETING_SETUP_ITEMS: readonly {
   line: MarketingAccessLine; en: string; ar: string;
 }[] = [
-  { line: "pages-and-profiles", en: "Pages and profiles",
-    ar: "الصفحات والحسابات" },
-  { line: "advertising-accounts", en: "Advertising accounts",
-    ar: "الحسابات الإعلانية" },
-  { line: "analytics-and-tags", en: "Analytics and tags",
-    ar: "التحليلات والوسوم" },
-  { line: "search-console", en: "Search console",
-    ar: "أداة بحث الموقع" },
-  { line: "website-and-domain", en: "Website and domain",
-    ar: "الموقع الإلكتروني والنطاق" },
-  { line: "store-and-product-feed", en: "Store and product feed",
-    ar: "المتجر وقائمة المنتجات" },
-  { line: "customer-list-and-email", en: "Customer list and email",
-    ar: "قائمة العملاء والبريد الإلكتروني" },
-  { line: "crm-and-messaging", en: "CRM and messaging platforms",
-    ar: "أنظمة إدارة العملاء ومنصات المراسلة" },
-  { line: "brand-files", en: "The brand's own files",
-    ar: "ملفات العلامة التجارية" },
+  { line: "pages-and-profiles", ...both("item.pages-and-profiles") },
+  { line: "advertising-accounts", ...both("item.advertising-accounts") },
+  { line: "analytics-and-tags", ...both("item.analytics-and-tags") },
+  { line: "search-console", ...both("item.search-console") },
+  { line: "website-and-domain", ...both("item.website-and-domain") },
+  { line: "store-and-product-feed", ...both("item.store-and-product-feed") },
+  { line: "customer-list-and-email", ...both("item.customer-list-and-email") },
+  { line: "crm-and-messaging", ...both("item.crm-and-messaging") },
+  { line: "brand-files", ...both("item.brand-files") },
 ];

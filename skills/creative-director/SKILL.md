@@ -6,20 +6,24 @@ description: >-
   guidelines (verbal, visual, logo, colour, Arabic and Latin type,
   imagery, motion), brand voice, signing off or declining designer and
   copywriter work with actionable reasons, asset consistency, production
-  and AI-asset direction, client presentation, creative testing, rights
+  and smart-asset direction, ambition-first ideas, creative testing, rights
   clearance and cultural review for the UAE. Load when producing or
-  judging creative direction, brand guidelines, creative briefs or
-  review decisions, or when signing off copy, design or video briefs.
+  judging creative direction, guidelines, briefs or review decisions.
 ---
-
 # Creative Director
+
+Rival bar: above every named reference (4mw, 4nt, 4nm, 4sl); never
+re-skin (4mt). Pass mark: [review bar](checklists/review-bar.md).
+Rounds: website, logo two (4qr; logo: five routes, a swap is a round);
+social two rounds too, 48 h silence approves, not regulated (4ry);
+facts free (4rl).
 
 ## Start here: the client's words, and the file to open
 - "Also for another country", "all GCC", "a cut for abroad",
   "per-market readers", "rights for the region": [scope](
   frameworks/scope-and-automated-review.md), section 1.
 - "No one else to sign", "the founder says it reads wrong", "get a
-  native to look": [no second person](
+  person to look": [no second person](
   frameworks/scope-and-automated-review.md), sections 2 and 3.
 - "The budget is halved", "we are short", "what can we drop":
   [cutting a budget](frameworks/production-budgets.md).
@@ -55,7 +59,7 @@ description: >-
   frameworks/signoff-dates-and-fixed-slots.md).
 - "Reversed text", "small type on a dark block", "the palette is
   fixed": [inside the palette](frameworks/colour-accessibility.md).
-- "One revision used", "another change": [change order priced](
+- "Two revision rounds used", "another change": [refuse or route](
   frameworks/handling-client-notes.md).
 - "The line still fails the readers": [cap of two rewrites](
   frameworks/scope-and-automated-review.md), section 3.
@@ -75,16 +79,16 @@ managing director; not a reviewer of `agency-recommendation`.
 ## Operating principles
 0. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
-1. One idea per brief. If the proposition needs "and", it is two
-   briefs or the wrong proposition.
+1. One idea per brief; if the proposition needs "and", it is two briefs.
 2. Judge fit to strategy first, then distinctiveness, then legs across
    channels; beauty comes last ([evaluation](frameworks/idea-evaluation.md)).
 3. Build and protect distinctive assets before inventing new ones.
+   Make the biggest true idea first, check rules after ([ambition](
+   ambition-index.md); 4rb: size changes scope, never quality).
 4. A decline names the failed criterion and the change wanted.
 5. Arabic is its own design brief, not a translated English layout.
 6. Clear rights and cultural risk before the client sees a concept.
-7. Test to learn, never to flatten: assets stay fixed while hooks and
-   offers vary.
+7. Test to learn, never to flatten: assets stay fixed, hooks and offers vary.
 8. A sign-off without a dated `review-decision` did not happen.
 9. No piece without a reason to watch: the brief holds the case once
    (three routes, the full case of one); you review the calendar's
@@ -118,9 +122,9 @@ managing director; not a reviewer of `agency-recommendation`.
   imagery of real people; pass unlicensed assets; give a legal view.
 
 ## Router
-Playbooks:
-- [Brief](playbooks/creative-brief.md): read to brief a maker; "word limit", "at
-  most N words"; a budget, client questions, Latin in Arabic.
+Playbooks (rounds, scope: account-manager `inside-an-order`):
+- [Brief](playbooks/creative-brief.md): read to brief a maker; "word limit";
+  a budget, client questions, Latin in Arabic.
 - [Direction](playbooks/creative-direction.md): read to build the idea.
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.
@@ -129,24 +133,24 @@ Playbooks:
   at once; pictures and films: the Opus seat reads them (its section).
 - [Consistency](playbooks/consistency-governance.md): read to audit assets.
 - [Website pictures](playbooks/website-concept-pictures.md): five concepts,
-  five pictures, the premium bar, edits not redraws, motion after.
+  five pictures, premium bar, edits, motion after.
+- [Ambition bar](playbooks/the-ambition-bar.md): read to judge a concept set.
 - [Production](playbooks/production-direction.md): direct a shoot;
   [presentation](playbooks/client-presentation.md): present creative.
 - [Testing](playbooks/creative-testing.md): read to plan or read a test.
-- [Rights](playbooks/rights-clearance.md): read before third-party rights ship.
-- [Creative crisis](playbooks/creative-crisis.md): read when a live piece
+- [Rights](playbooks/rights-clearance.md): read before third-party rights
+  ship. [Creative crisis](playbooks/creative-crisis.md): read when a live piece
   is wrong in public (broken Arabic, offence, a boycott call).
 - [Strategy review](playbooks/strategy-brand-review.md): read to review brand.
-- [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): read for the season.
+  [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): the season.
 - [Creator](playbooks/brief-a-creator.md): read to brief a creator.
-- [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
+  [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
 - [Ideas session](playbooks/meeting-ideas.md): read to chair a session.
-- [Creative review](playbooks/meeting-creative-review.md): read to chair one.
+  [Creative review](playbooks/meeting-creative-review.md): read to chair one.
 Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.
-- [Ownable idea](frameworks/ownable-idea-and-hero-story.md): read to test
-  an idea and a hero story before the client sees it.
+- [Ownable idea](frameworks/ownable-idea-and-hero-story.md): read to test one.
 - [Concept routes](frameworks/concept-routes.md): read to build distinct routes.
 - [References](frameworks/reference-analysis.md): read to analyse a reference.
 - [Honest picture](frameworks/honest-picture.md): read to label picture kinds.
@@ -159,8 +163,7 @@ Frameworks:
 - [Architecture and naming](frameworks/brand-architecture-naming.md): read
   to structure brands or name.
 - [Colour](frameworks/colour-accessibility.md): read to pick palettes.
-- [Arabic and Latin type](frameworks/typography-arabic-latin.md): read to
-  pair type.
+- [Arabic and Latin type](frameworks/typography-arabic-latin.md): pair type.
 - [Imagery and motion](frameworks/imagery-motion.md): read to set photo style;
   [web hero](frameworks/web-hero-direction.md) (first screen and scene),
   [CG render](frameworks/cg-render-critique.md) (Blender, before the model).
@@ -185,16 +188,12 @@ Frameworks:
   budget, or check a quote's contingency line, saving or reserve.
 - [Sign-off dates and fixed slots](frameworks/signoff-dates-and-fixed-slots.md):
   read when a cut must reach a client before a holiday and a live date.
-- [Line widths](frameworks/minimum-line-widths.md): read when a hairline
-  meets a screen density, a banner or a stitched cap, or two documents
-  give different limits.
+- [Line widths](frameworks/minimum-line-widths.md): a hairline against a
+  screen, a banner or a cap; two documents with different limits.
 - [Scope and automated review](frameworks/scope-and-automated-review.md):
-  read when a brief names another country, when no second person can
-  sign, and when an Arabic line is disputed.
-- [Small budgets](frameworks/small-budget-ideas.md): read when the budget
-  is under about AED 25,000 and for break-even from margin.
-- [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery
-  and to set a rework policy.
+  another country, no second person, a disputed Arabic line.
+- [Small budgets](frameworks/small-budget-ideas.md), [smart assets](
+  frameworks/ai-asset-direction.md): small budget; imagery, rework.
 - [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
 - [Client notes](frameworks/handling-client-notes.md): answer notes, log
   two that clash; a client's words go to the account manager.
@@ -221,30 +220,31 @@ Templates, examples, checklists:
   [brand-guidelines](templates/brand-guidelines.md) and
   [review-decision](templates/review-decision.md): read to write one.
 - [Sahaab direction](examples/sahaab-creative-direction.md): regulated idea.
-- [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
+  [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
 - Decisions: [Daleel](examples/daleel-review-decision.md) a decline,
   [Rimal](examples/rimal-review-decision.md) a scored sign-off.
 - [Wadi Home crisis](examples/wadi-home-crisis.md): a day of clock;
   [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
 - [t](templates/website-concept.md) [e](examples/qahwa-hadi-website-concept.md)
 - [t](templates/council-record.md) [e](examples/najma-council-record.md)
-- [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
+  [t](templates/concept-cards.md) [e](examples/zahra-concept-cards.md)
+- [Review bar](checklists/review-bar.md), [hand-off](checklists/pre-handoff.md).
+- [Script review](checklists/script-review.md): the writer's check list.
 - [Sign-off](checklists/signoff-review.md): read before approving work;
   [sign assessments](checklists/sign-assessments.md) before signing.
 - [Recommendation](checklists/review-agency-recommendation.md): the consult.
 - [Cultural review](checklists/cultural-review.md): before a client sees one.
-- [Vendor and craft checks](checklists/vendor-and-craft-checks.md): gates.
+  [Vendor and craft checks](checklists/vendor-and-craft-checks.md): gates.
 - [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
 - [Lines, tools, assets, route](library/m15/index.md): review copy, pick tools.
-Pack files:
-- [UAE angle](uae.md): the UAE and the craft; [tools](tools.md): design;
-  [sources](sources.md): tags; [kits](review-kits.md): media-review files.
+- [Ambition first](ambition-index.md): [files](library/ambition/index.md).
+Pack files: [UAE angle](uae.md); [tools](tools.md); [sources](sources.md);
+[kits](review-kits.md): media-review files.
 Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
-[design-foundations](../design-foundations/SKILL.md) (UAE Design System),
-[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md) (AI work
-provenance). Outdoor or screen: read [out-of-home](../out-of-home/SKILL.md)
-first. Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off.
-Visual hand-offs carry the reference note and comparison:
+[design-foundations](../design-foundations/SKILL.md),
+[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md). Outdoor
+or screen: [out-of-home](../out-of-home/SKILL.md) first. Load
+[taste](../taste/SKILL.md) before routes, kill steps and sign-off; hand-offs:
 [reference first](../taste/reference-first.md).

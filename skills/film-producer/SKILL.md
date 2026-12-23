@@ -49,9 +49,9 @@ to a person.
   Permits, location fees, licences pass through at cost; ad spend never.
   A service with no set price takes the higher end of three dated UAE
   sources (4fz).
-- One free revision on clear feedback, on the agency, with no revision
-  line on the quote (4gg); work to avoid revisions. A rework or new
-  direction is a change order, paid first (4ea).
+- Two rounds on clear feedback, on the agency, with no revision
+  line on the quote (4gg); work to avoid revisions. A new direction after the
+  pick is refused: the pick is locked (4rk) (4qr).
 - Payment in advance and committed spend are final; no cancellation.
 Worked sum and spec-cost: [tools.md](tools.md), "The edit suite and the
 cost sheet"; the shoot method: "A shoot".
@@ -195,6 +195,7 @@ Playbooks:
 
 Frameworks:
 
+- [Short-film concepts](frameworks/short-film-concepts.md): story ideas.
 - [Camera and lens language](frameworks/camera-and-lens-language.md):
   read to choose focal length, lens family and movement.
 - [Light design](frameworks/light-design.md): read to set light ratio,
@@ -236,7 +237,6 @@ length or a version from the numbers.
 
 When a voice changes between clips or parts, open `media-generation`
 (`voice.md`) before the plan changes the script.
-
 Role files: [UAE angle](uae.md) (the UAE's effect on a plan),
 [Tools](tools.md) (driving a tool), [Sources](sources.md).
 

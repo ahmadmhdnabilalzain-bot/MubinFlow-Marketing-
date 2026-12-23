@@ -57,9 +57,17 @@ export function exampleClip(def: ComponentDef): string {
   const ex = def.meta.example;
   const clip = { id: 'example', component: def.meta.id, from: ex.from,
     to: ex.to, props: ex.props };
-  return JSON.stringify(clip, null, 2).split('\n')
-    .map((l) => (l.length > 76 ? l.replace(/^(\s*)("text": )/, '$1$2') : l))
-    .join('\n');
+  return JSON.stringify(clip, null, 2).split('\n').map(elide).join('\n');
+}
+
+/** A JSON string cannot wrap, so one too long for the 80 character
+ * line (a whole word's path data) is shown by its length; the clip
+ * itself is checked in full by checkExample. */
+function elide(line: string): string {
+  if (line.length <= 80) return line;
+  const m = /^(\s*"[^"]+": )"(.*)"(,?)$/.exec(line);
+  if (!m) return line;
+  return `${m[1]}"<${m[2]?.length} characters of path data>"${m[3]}`;
 }
 
 /** A worked example must be a valid composition: refuse to write if not. */

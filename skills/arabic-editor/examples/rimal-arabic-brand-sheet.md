@@ -6,9 +6,9 @@
 - Status: released
 - Built from: `client-brief` v1, the client's site, packaging and licence
   wording
-- Reader panel: passed (editor, Gulf, back-translation), 2026-12-09,
+- Arabic gate (4me): passed, 2026-12-09,
   rewrites 0
-- Sign-off: `creative-director`, 2026-12-09, after the panel
+- Sign-off: `creative-director`, 2026-12-09, after the gate
 - Client approval: Layla, founder, 2026-12-10, email thread "Arabic
   sheet v1: entries"
 - Release: Layla, founder and client owner, 2026-12-10, level 1
@@ -17,7 +17,7 @@ All names are fictional.
 
 ## Register
 - Channel: Instagram and TikTok captions.
-- Register: white-dialect.
+- Register: msa.
 - Where and why: Gulf home brewers aged 25 to 44 read on a phone. Plain
   standard grammar with light Gulf vocabulary keeps the brand close
   without claiming an accent the team cannot check.
@@ -34,7 +34,7 @@ All names are fictional.
   within five days of roasting).
 
 - Channel: Email and WhatsApp.
-- Register: white-dialect.
+- Register: msa.
 - Where and why: Customers write to the brand in short Gulf phrases,
   and the reply matches their language, as on the English side.
 - Sample line: طلبك في الطريق إليك، وسيصلك غداً قبل الظهر (Your order
@@ -44,8 +44,7 @@ All names are fictional.
 - Register: msa.
 - Where and why: The Arabic voice is chosen from a library and the agency cannot
   hear it; standard Arabic stays safe until a Gulf voice has passed the voice
-  step of the gulf-reader's attested-usage check
-  (`../../gulf-reader/frameworks/attested-usage.md`).
+  step of the Arabic gate (4me).
 - Sample line: من الحبة إلى الفنجان، كل شيء طازج (From the bean to the
   cup, everything is fresh).
 
@@ -140,7 +139,7 @@ All names are fictional.
 - Percentage: written 20%; read عشرون بالمئة.
 - Unit: written 250 غرام; read مئتان وخمسون غراماً.
 - Calendars: Gregorian dates by default, with the Gulf month names
-  (ديسمبر, يناير), never the Levantine ones. A Hijri date appears only
+  (ديسمبر, يناير). A Hijri date appears only
   for Ramadan and Eid, from Layla's own calendar after the moon is
   announced; the agency never writes one from memory.
 
@@ -186,7 +185,7 @@ All names are fictional.
 ## Open items
 | Item | Owner | Due |
 | Drip bags word against the box print | `account-manager` | 2026-12-14 |
-| Gulf voice-over: attested-usage voice step | `account-manager` | 2026-12-18 |
+| Gulf voice-over: Arabic gate (4me) | `account-manager` | 2026-12-18 |
 
 ## Hand-off
 | To | What they do next | By |

@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"44f4552783",
+   "hash":"0e94f79e5a",
    "tags":[
-   "read","frameworks","playbooks","examples","test","plan","strategy",
+   "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
   ],"sections":[
    [14,1,"Marketing Strategist"],
@@ -15,7 +15,16 @@
    [79,2,"Escalate to the Account Manager"],
    [87,2,"Start here: client words, then the file and section"],
    [123,2,"Scope"],
-   [129,2,"Router"]
+   [128,2,"Router"]
+  ]},
+  {"file":
+   "ambition-index.md",
+   "hash":"613c257960",
+   "tags":[
+   "ambition","library","strategy","read","index","vision","every",
+   "first"
+  ],"sections":[
+   [1,1,"Ambition first: strategy that thinks big"]
   ]},
   {"file":
    "sources.md",
@@ -323,9 +332,9 @@
   ]},
   {"file":
    "calendar-shift-nujum-tutoring.md",
-   "hash":"aae46ee090",
+   "hash":"9eb2f5da38",
    "tags":[
-   "february","march","days","monthly","year","cent","last","playbooks"
+   "february","march","days","month","year","cent","last","playbooks"
   ],"sections":[
    [1,1,"Example: calendar shift check, Nujum Tutoring"],
    [10,2,"The strategy and its roadmap"],
@@ -776,7 +785,7 @@
   ]},
   {"file":
    "creator-programme.md",
-   "hash":"0df80cdf20",
+   "hash":"79f85b230f",
    "tags":[
    "post","creator","cent","brand","creator's","permit","judgment",
    "programme"
@@ -833,7 +842,7 @@
   ]},
   {"file":
    "derive-the-plan.md",
-   "hash":"dcb4042775",
+   "hash":"a9fad9363d",
    "tags":[
    "platforms","client","pictures","first","formats","carousels","offer",
    "piece"
@@ -1439,6 +1448,79 @@
    [81,2,"Worked example: Tharwa Advisory"]
   ]}
  ]},
+ {"dir":"library/ambition","files":[
+  {"file":
+   "before-after-strategies.md",
+   "hash":"0577d32c6a",
+   "tags":[
+   "route","second","metric","pass","booked","month","first","openings"
+  ],"sections":[
+   [1,1,"Before and after: twelve strategy openings for UAE busi…"],
+   [25,2,"1. Dermatology clinic (Sahaab)"],
+   [37,2,"2. Roastery (Rimal)"],
+   [48,2,"3. Home care (Daleel)"],
+   [59,2,"4. One-van laundry, Sharjah"],
+   [71,2,"5. Multi-sector software company"],
+   [81,2,"6. Payments app"],
+   [92,2,"7. Furniture maker (Dar Leen)"],
+   [101,2,"8. EV charging network (Wadi Charge)"],
+   [110,2,"9. Restaurant group (Saffron Row)"],
+   [119,2,"10. Accounting firm"],
+   [128,2,"11. Property brokerage"],
+   [137,2,"12. Nursery and school"],
+   [145,2,"What the twelve share"]
+  ]},
+  {"file":
+   "biggest-picture.md",
+   "hash":"a7d31fd4f3",
+   "tags":[
+   "picture","constraints","strategy","client's","done","route","scope",
+   "size"
+  ],"sections":[
+   [1,1,"The biggest credible picture: method"],
+   [7,2,"Trigger"],
+   [14,2,"Rule (4rb)"],
+   [20,2,"Eight steps"],
+   [44,2,"Scope, not quality"],
+   [58,2,"Constraints come second"],
+   [67,2,"Failure modes"]
+  ]},
+  {"file":
+   "how-leaders-frame.md",
+   "hash":"0fb769b8b3",
+   "tags":[
+   "read","claim","first","page","route","size","category","leaders"
+  ],"sections":[
+   [1,1,"How the best frame a category"],
+   [7,2,"Why this file exists"],
+   [15,2,"What they claim"],
+   [34,2,"Six moves"],
+   [50,2,"Gulf leaders"],
+   [63,2,"Check before use"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"6b5323b17a",
+   "tags":[
+   "strategy","ambition-index","files","ambition",
+   "before-after-strategies","best","biggest","biggest-picture"
+  ],"sections":[
+   [1,1,"Ambition first (strategy): files"]
+  ]},
+  {"file":
+   "strategy-self-check.md",
+   "hash":"844c229fca",
+   "tags":[
+   "test","five","picture","strategy","line","open","paragraph","pass"
+  ],"sections":[
+   [1,1,"Strategy self-check: run it before you hand over"],
+   [6,2,"Trigger"],
+   [11,2,"The five questions"],
+   [31,2,"The second pass (after the five)"],
+   [39,2,"Hand-over note"],
+   [44,2,"Failure modes"]
+  ]}
+ ]},
  {"dir":"library/g9","files":[
   {"file":
    "board-and-okrs-noor-clinic.md",
@@ -1867,7 +1949,7 @@
   ]},
   {"file":
    "operating-model.md",
-   "hash":"d41933b66b",
+   "hash":"8dbfeaed57",
    "tags":[
    "agency","client","rule","tools","in-house","owner","cost","data"
   ],"sections":[
@@ -2123,9 +2205,9 @@
   ]},
   {"file":
    "budget-forecast.md",
-   "hash":"49dea88f68",
+   "hash":"1d86d7b866",
    "tags":[
-   "cost","customers","month","targets","rates","done","budget","inputs"
+   "cost","customers","targets","month","rates","done","budget","inputs"
   ],"sections":[
    [1,1,"Playbook: budget and forecast model"],
    [9,2,"Trigger"],
@@ -2138,6 +2220,24 @@
    [191,2,"Quality gate"],
    [204,2,"Failure modes"],
    [216,2,"Effort"]
+  ]},
+  {"file":
+   "capture-the-client-vision.md",
+   "hash":"bf7398b912",
+   "tags":[
+   "client","business","client's","read","company","line","main","agency"
+  ],"sections":[
+   [1,1,"Playbook: capturing the client's vision"],
+   [7,2,"Trigger"],
+   [16,2,"Why this playbook exists"],
+   [26,2,"Rules"],
+   [41,2,"What to record"],
+   [58,2,"Two things, kept apart"],
+   [78,2,"Steps"],
+   [92,2,"Quality gate"],
+   [103,2,"Failure modes"],
+   [115,2,"Output"],
+   [121,2,"Effort"]
   ]},
   {"file":
    "choose-for-a-non-marketer.md",

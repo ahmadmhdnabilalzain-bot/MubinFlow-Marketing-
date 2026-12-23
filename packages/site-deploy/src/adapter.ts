@@ -16,15 +16,28 @@ export type Backup = {
   files: SiteFile[]; notes: string[];
   /** What this grant cannot reach, told to the client. */
   limits: string[];
+  /** Paths on the host that this route cannot copy faithfully; a
+   * rollback leaves them as they are. */
+  uncopied?: string[];
   /** The version or deployment live at the time. */
   liveRef?: string;
+  /** Each page's state then, where the host has one (draft, publish). */
+  statuses?: Record<string, string>;
 };
 export type Target = "staging" | "live";
 export type Deployed = {
   id: string; url: string; target: Target;
-  /** Paths this deploy created, so a rollback removes them. */
+  /** The paths this deploy sent. */
   created: string[];
+  /** Where the host takes single files or pages: what each write did,
+   * under the id it was made with. A rollback works from this alone,
+   * never from names. */
+  made?: Made[];
 };
+/** `was`: null if this publish made it; "kept" if something was there
+ * that could not be copied; else what was there. */
+export type Made = { path: string; id: string;
+  was: null | "kept" | { bytes: Uint8Array; status?: string } };
 export type Restore = { deployed: Deployed; backup: Backup };
 
 export interface HostAdapter {
@@ -43,6 +56,13 @@ export type HostCode =
 /** Says what failed in words that carry no secret. */
 export class HostError extends Error {
   constructor(readonly code: HostCode, message: string) { super(message); }
+}
+
+/** A deploy that stopped after writing: what it wrote, to put back. */
+export class PartialDeploy extends HostError {
+  constructor(code: HostCode, message: string, readonly deployed: Deployed) {
+    super(code, message);
+  }
 }
 
 export function codeOfStatus(s: number): HostCode {

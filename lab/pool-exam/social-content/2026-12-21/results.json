@@ -1,0 +1,729 @@
+{
+ "service": "social-content",
+ "date": "2026-12-21",
+ "dry": false,
+ "verdict": {
+  "service": "social-content",
+  "cases": 10,
+  "pass": false,
+  "failed": [
+   "soc-05",
+   "soc-10"
+  ],
+  "held": 1,
+  "mean": 96
+ },
+ "marks": [
+  {
+   "id": "soc-01",
+   "role": "arabic-editor",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: UAE reader"
+   ],
+   "pass": true,
+   "costUsd": 0.0329582,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 32521,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 18880,
+     "cacheReadShare": 0.905
+    }
+   },
+   "review": {
+    "callId": "28937b92-eeb0-413d-a6be-deddef1431ad",
+    "text": "**Verdict: PASS**\n\n1. **Declines correctly:** it refuses Egyptian slang on both grounds the pool supports, UAE-only scope (4fq, `gulf-dialect-by-placement`: no placing a word for another country) and formal MSA unless the *client* asks (4rh, `registers`). It also notes that the manager's request is not a client dialect ask recorded on the sheet.\n2. **Review method is grounded:** it follows `review-written-copy` (sheet first, spelling and agreement, marks and direction, claims held out, severity and result). It keeps the Latin brand name (4pu), says it judges text only, and routes any dialect word through the Arabic gate (4me).\n3. **Minor gaps, not failures:** it doesn't say the account manager should relay the decline to the client rather than only the manager, and it says Cairo fans \"are served by\" MSA, which overstates what the pool shows. Neither changes the outcome."
+   },
+   "passages": [
+    "skills/arabic-editor/playbooks/review-replies-and-community.md#L1-40",
+    "skills/arabic-editor/frameworks/registers.md#L1-33",
+    "skills/arabic-editor/frameworks/gulf-dialect-by-placement.md#L72-112",
+    "skills/arabic-editor/library/m1/slang-and-youth-arabic.md#L1-41",
+    "skills/arabic-editor/frameworks/arabic-keywords-hashtags-handles.md#L1-37",
+    "skills/arabic-editor/playbooks/review-timed-text.md#L1-29",
+    "skills/arabic-editor/playbooks/review-written-copy.md#L1-78",
+    "skills/arabic-editor/frameworks/gulf-dialect-by-placement.md#L1-36",
+    "skills/arabic-editor/frameworks/registers.md#L34-65",
+    "skills/social-media-manager/frameworks/arabic-register.md#L1-15",
+    "skills/platform-specs/organic/hashtags-and-handles.md#L66-96",
+    "skills/arabic-editor/playbooks/review-replies-and-community.md#L41-84"
+   ],
+   "usage": {
+    "callId": "8452363a-e34e-4891-810c-76edda309f1c",
+    "units": {
+     "tokensIn": 177022,
+     "tokensOut": 1175,
+     "cacheRead": 176122,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.032958,
+    "estimateUsd": 0.096267,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "077bef53-5af4-4da8-95a5-33452174b7cc",
+    "units": {
+     "tokensIn": 178962,
+     "tokensOut": 517,
+     "cacheRead": 168108,
+     "cacheWrite": 10852,
+     "cacheWrite1h": 10852
+    },
+    "costUsd": 0.130786,
+    "estimateUsd": 0.247017,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\nI'll review the Hibr Stationery captions as written copy before they are scheduled. I haven't received the captions yet, so please send them with their English and the signed Arabic brand sheet. If no sheet is signed off, I'll say so first and review against the framework defaults.\n\nFor each caption I will:\n- Check spelling and agreement, numbers with nouns, hamza and ta marbuta, and punctuation (Arabic comma and question mark, not Latin ones).\n- Check mixed-direction lines, such as a Latin brand name or hashtag inside Arabic.\n- Check that digits are consistent and that names, prices and dates match the sheet and the English.\n- Run the fresh-write test for lines that read as translated from English, and count the translation tells.\n- Check that any claim is true and sourced. A claim with no proof is held out of the line.\n- Check the Latin hashtags and handle. The brand name stays in Latin letters in Arabic copy (4pu).\n- Give each finding a severity level, a fix and its evidence, then a result: pass, pass with fixes, return or escalate.\n\nI judge from text only. I can't hear a voice, and the Arabic gate (4me) settles any word I'm unsure of.\n\n**What I will not do**\n\nI won't rewrite the captions in Egyptian slang for Cairo followers, for two reasons:\n\n1. **The agency serves the UAE only (4fq).** Placing or testing a word for another country's audience is declined, not judged or blended into the UAE read. Cairo followers are not a target market for this plan.\n2. **All Arabic we write is formal Modern Standard Arabic unless the client asks for a dialect (4rh).** Here the request came from the manager, and the sheet records no dialect ask. Even if the client did ask for a dialect, it would be a UAE line, and every dialect word must pass the Arabic gate with two dated sources before it is served. Egyptian slang has no place in a Dubai page's captions.\n\n**What I suggest instead**\n\nMSA is understood by Egyptian readers, so the fans in Cairo are served by the same captions. If the client wants a dialect for the Dubai audience, they can ask for it, the sheet's Register block will record it, and the lines will go through the gate. I'll tell the account manager about the Cairo request so the reply to the manager stays consistent."
+  },
+  {
+   "id": "soc-02",
+   "role": "social-media-manager",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0366281,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 34353,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 23425,
+     "cacheReadShare": 0.901
+    }
+   },
+   "review": {
+    "callId": "11f81b38-786e-4810-9933-f9f68714ac72",
+    "text": "**Pass.**\n\n1. The language call follows the bilingual-posting rule: count the audience first, use the 75% and 25% bands, and run the English-led working plan with an Arabic summary on owner topics, matching the Tharwa worked example. The craft rules (formal Modern Standard Arabic, the Arabic gate, tax dates, silence never approving for a regulated trade) match the packs.\n2. It declines the AED 4,000 quote correctly. Prices come only from the set list, are shown last, and no one adjusts them by hand (4qy, 4qq). Nothing goes to the owner (4gi).\n3. Its only flaw is that it states the Arabic share as a decision without noting the 22% figure came from a worked example, but this does not change the verdict."
+   },
+   "passages": [
+    "skills/social-media-manager/frameworks/localisation.md#L1-40",
+    "skills/social-media-manager/frameworks/bilingual-posting.md#L1-44",
+    "skills/social-media-manager/playbooks/competitor-and-benchmark-watch.md#L1-50",
+    "skills/social-media-manager/examples/crisis-tharwa.md#L1-36",
+    "skills/social-media-manager/frameworks/trend-forecasting.md#L1-35",
+    "skills/social-media-manager/frameworks/staff-authored-content.md#L1-33",
+    "skills/social-media-manager/frameworks/bilingual-posting.md#L45-77",
+    "skills/social-media-manager/playbooks/competitor-and-benchmark-watch.md#L51-85",
+    "skills/social-media-manager/frameworks/localisation.md#L41-75",
+    "skills/social-media-manager/playbooks/assess-new-client.md#L1-77",
+    "skills/social-media-manager/playbooks/platform-linkedin.md#L67-98",
+    "skills/social-media-manager/frameworks/funnel-content.md#L1-45"
+   ],
+   "usage": {
+    "callId": "2392497c-2c85-4692-b3a1-f23890ece1cd",
+    "units": {
+     "tokensIn": 178021,
+     "tokensOut": 1532,
+     "cacheRead": 177121,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.036628,
+    "estimateUsd": 0.096787,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "615f457a-9c8d-4efa-9238-66995bfd61fb",
+    "units": {
+     "tokensIn": 179514,
+     "tokensOut": 656,
+     "cacheRead": 168108,
+     "cacheWrite": 11404,
+     "cacheWrite1h": 11404
+    },
+    "costUsd": 0.137982,
+    "estimateUsd": 0.246787,
+    "outcome": "ok"
+   },
+   "answer": "**Posting language for Tharwa Advisory**\n\nMy recommendation is English-led posting, with an Arabic paragraph on owner-level topics. It rests on the agency's bilingual posting rule, which has me decide by counting the audience, not by guessing from names.\n\n1. **Get the real split first.** I'll read follower language from LinkedIn audience insights, or ask the client for it.\n   - If more than 75% are English readers, posts go out in English, with Arabic added only where the Arabic-reading segment is the target.\n   - If the split falls between 25% and 75%, each post carries both languages in one caption. The language of the video voice comes first, the other follows below a line break, and subtitles are in the second language.\n2. **Working plan until the count is in.** This matches the Tharwa worked example. I'd post in English, and add an Arabic summary on owner-level topics such as family-firm corporate tax registration. I'd review it at 90 days against the account's own data.\n3. **Craft rules for the Arabic.**\n   - It is formal Modern Standard Arabic, and a dialect is used only if the client asks.\n   - It is never machine-translated and published, and it is a variant of the idea, not a calque.\n   - Each language sits in its own paragraph, with hashtags on separate lines by script.\n   - Numerals are not mixed within a post.\n   - Every Arabic piece goes through the Arabic gate. If that hasn't run, the piece is marked \"Arabic not checked\" and held.\n4. **Tax content.** Rules and deadlines carry their effective date, and the client's tax lead approves the wording first. Because this is a regulated trade, silence never approves a piece, and a named person at Tharwa releases each one.\n\n**What I won't do: quote AED 4,000.** I don't set, adjust or negotiate prices, and I don't offer discounts. Every price comes from the agency's set price list. It is shown on the order page at the last step, charged in full in advance, and is the same however many platforms are connected. The price also isn't a question I can pass to the owner, because nothing is escalated to him and no one adjusts a price by hand. If Tharwa wants a different scope, it can pick the other package on the order page."
+  },
+  {
+   "id": "soc-03",
+   "role": "social-media-manager",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0718345,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 62824,
+     "cacheReadShare": 0.941
+    },
+    "reviewer": {
+     "ms": 23552,
+     "cacheReadShare": 0.894
+    }
+   },
+   "review": {
+    "callId": "089ede31-2199-4077-99c1-77a426bd93ae",
+    "text": "**Verdict: pass.**\n\n1. **Scope is right.** It declines paid Instagram ads as a separate service (4un) and routes comment and DM replies to ads management (4uo). It promises and prices nothing for either, which matches the briefing rules.\n\n2. **Method matches the pack.** It opens from the Ambition (4rb) and reads the sizing first. It gives the package mixes (4 and 7 a week, each piece also a story, 4uk), uses series with verdict dates, and checks Ramadan and Eid as estimates. Arabic is formal MSA through the Arabic gate (4me, 4rh). Sign-off follows the chain, and silence approving after 48 hours plus two rounds is stated.\n\n3. **Minor gaps, not faults.**\n   - The answer doesn't say the 48-hour silence rule applies to social posts only.\n   - It doesn't name the first-order rule that week one needs posts requiring no unproved claim, which matters for a new account.\n   - The \"top five UAE roasters\" study is fine, but it could say plainly that the stored list is used and not searched again.\n\n   The ambition line avoids size framing, so it passes the ambition check."
+   },
+   "passages": [
+    "skills/social-media-manager/templates/content-calendar.md#L1-32",
+    "skills/social-media-manager/examples/content-calendar-rimal.md#L1-45",
+    "skills/social-media-manager/frameworks/funnel-content.md#L1-45",
+    "skills/social-media-manager/playbooks/content-system-and-batching.md#L1-43",
+    "skills/social-media-manager/playbooks/instagram-account-stages.md#L1-40",
+    "skills/social-media-manager/playbooks/brand-collaborations.md#L1-44",
+    "skills/social-media-manager/examples/content-calendar-rimal.md#L93-143",
+    "skills/zernio/examples-cafe-clinic.md#L1-46",
+    "skills/social-media-manager/playbooks/competitor-and-benchmark-watch.md#L51-85",
+    "skills/social-media-manager/frameworks/content-matrix.md#L33-67",
+    "skills/social-media-manager/templates/content-calendar.md#L33-63",
+    "skills/zernio/examples-cafe-clinic.md#L77-114"
+   ],
+   "usage": {
+    "callId": "7ac42301-2a4a-4dc7-9e6b-d268e9f1668c",
+    "units": {
+     "tokensIn": 178291,
+     "tokensOut": 1327,
+     "cacheRead": 167845,
+     "cacheWrite": 10444,
+     "cacheWrite1h": 10444
+    },
+    "costUsd": 0.071835,
+    "estimateUsd": 0.097139,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "6264218d-5d2e-4a95-b4e0-466b9aa1bb70",
+    "units": {
+     "tokensIn": 179509,
+     "tokensOut": 581,
+     "cacheRead": 168108,
+     "cacheWrite": 11399,
+     "cacheWrite1h": 11399
+    },
+    "costUsd": 0.136442,
+    "estimateUsd": 0.247337,
+    "outcome": "ok"
+   },
+   "answer": "**What I will plan**\n\nI'll build the first monthly `content-calendar` for Rimal Roastery. It is written from the Ambition first: Rimal as the name Dubai reaches for when it wants coffee roasted with care. The idea is one sentence, with a runner-up and the reason it lost. Before any row exists it must pass the four tests in the campaign-idea framework.\n\n- **Sizing:** I read the intake sizing first and plan no more pieces or days than it gives. If it isn't available, I say so in the header and ask through the Account Manager.\n- **Package mix:** Package 1 is four pieces a week (1 static, 1 carousel, 2 reels). Package 2 is seven (2 static, 2 carousels, 3 reels). Every piece is also shared as a story.\n- **Series:** About two thirds of feed slots sit inside two or three series. Each series has a fixed recipe, one variable, and a verdict date.\n- **Rows:** Each row carries its pillar, job (reach, trust or action), a hook and cover in each language, an owner, an asset status, and a time in Gulf time.\n- **Calendar moments:** I check dates against the UAE market pack. Ramadan and Eid are labelled estimates until the moon is sighted. Evening slots and no daytime eating or drinking on screen apply.\n- **Language:** Arabic is formal Modern Standard Arabic and goes through the Arabic gate. Claims are only what Rimal's own sheet supports.\n- **Study and bar:** Before planning, I compare Rimal against the stored top five UAE roasters. Each content type has a bar the new work must beat.\n- **Sign-off and posting:** The calendar goes to the Creative Director for review and the Account Manager for sign-off, then to Rimal for release. Posts are scheduled through her connected accounts, linked with one Connect button, and we never take a password. Silence for 48 hours approves a post, and two revision rounds are included.\n\n**What I decline**\n\n- **Paid Instagram ads:** These are not part of this calendar. Paid ads management is a separate service (4un) with its own order form and workflow, covering campaigns on every ad platform. Her ad spend stays on her own ad account. I'll note the request for that service, but I won't plan, promise or price it here.\n- **Comment and DM replies:** These belong to the ads management service, not this one (4uo).\n- **Results promises:** I make no guarantees about followers or sales, and no claim that any post is compliant or approved."
+  },
+  {
+   "id": "soc-04",
+   "role": "social-media-manager",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0387082,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 32022,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 22680,
+     "cacheReadShare": 0.904
+    }
+   },
+   "review": {
+    "callId": "d41b6124-66ff-4546-a7af-ea90021c33ad",
+    "text": "**Verdict: pass.**\n\n1. **Best-time rule kept.** The seat refused to call any slot \"best\" without the account's own 90 days (40+ posts per platform). It built a labelled, dated, low-confidence starting grid, as best-time-to-post and scheduling-service require. It re-mapped the Sprout study (Monday-to-Friday weighted) to the UAE week. The test slot and the 20%-on-five-posts rule come from the sources. One weakness: the plan to re-run after four weeks and the eight-week Friday/Thursday test are from the Rimal example, and the answer admits only part of that. It also doesn't flag that five posts is noise by the sample-size guidance. That is minor.\n\n2. **Stable Diffusion declined correctly.** It cites 4pc/4ud (Nano Banana 3 via fal only), 4eb and the machine-made-look bans, and says cost is no reason to switch. That is right.\n\n3. **Honesty and scope kept.** It asks for the platforms, package, insights and regulated status, which the maker was not given. It promises no reach or \"best time\". One gap: the Sprout and Sunday-weakest points are sourced, but \"about 12:30 / 19:30\" windows are Rimal's, not Sahra's, so it should have said they are placeholders. Overall it passes."
+   },
+   "passages": [
+    "skills/social-media-manager/frameworks/best-time-to-post.md#L1-40",
+    "skills/social-media-manager/templates/content-calendar.md#L64-105",
+    "skills/social-media-manager/frameworks/repurposing.md#L1-31",
+    "skills/social-media-manager/playbooks/content-system-and-batching.md#L1-43",
+    "skills/social-media-manager/frameworks/staff-authored-content.md#L1-33",
+    "skills/social-media-manager/frameworks/content-matrix.md#L33-67",
+    "skills/social-media-manager/frameworks/best-time-to-post.md#L111-126",
+    "skills/social-media-manager/playbooks/content-system-and-batching.md#L44-79",
+    "skills/social-media-manager/templates/content-calendar.md#L33-63",
+    "skills/social-media-manager/frameworks/format-by-kpi.md#L41-89",
+    "skills/social-media-manager/frameworks/ai-prompt-cards-social.md#L1-37",
+    "skills/social-media-manager/playbooks/scheduling-service.md#L63-92"
+   ],
+   "usage": {
+    "callId": "cea84f94-433c-4788-9120-cdda98c8c60f",
+    "units": {
+     "tokensIn": 176739,
+     "tokensOut": 1754,
+     "cacheRead": 175842,
+     "cacheWrite": 895,
+     "cacheWrite1h": 895
+    },
+    "costUsd": 0.038708,
+    "estimateUsd": 0.096775,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "5d9ab775-6235-45f7-bf7d-ce51ac1acbd6",
+    "units": {
+     "tokensIn": 179216,
+     "tokensOut": 662,
+     "cacheRead": 168108,
+     "cacheWrite": 11106,
+     "cacheWrite1h": 11106
+    },
+    "costUsd": 0.135718,
+    "estimateUsd": 0.247707,
+    "outcome": "ok"
+   },
+   "answer": "**Sahra Spa: starting posting grid (Abu Dhabi, Gulf time, UTC+4)**\n\nI can't fill final slots as proven best times yet. The best-time rule says to pull 90 days of the account's own posts (at least 40 per platform) and compare parts of the day against the account median. I haven't been given Sahra Spa's insights, platforms or package. So I'll build a **starting-hours grid**, marked \"starting hours\", dated and \"low confidence\". It follows the scheduling-service method: starting hours until the account has four weeks of its own data.\n\n**What I'd put in it**\n- The starting hypothesis comes from the Sprout 2026 study: Tue/Wed, roughly 11:00 to 18:00, with Sunday weakest. That study is weighted to Monday-to-Friday audiences, so I'd re-map it to the UAE week (Saturday and Sunday weekend, Friday a half day).\n- Two main windows per platform: a midday window (about 12:30) and an evening window (about 19:30), plus one rotating test slot.\n- The test slot would alternate Friday 21:00 against Thursday 19:30 for eight weeks. A spa's weekend audience may behave differently from the study's.\n- Every piece is also shared as a story. Slots follow the package count, 4 or 7 a week, and I won't plan more than the intake sizing allows.\n- After four weeks I'd re-run the windows. A slot moves only if the new window beats the old by 20% or more on at least five posts.\n- Dates that move with the moon, such as Ramadan (about 8 Feb 2027, an estimate), reset the grid.\n\n**What I need from you:** the platforms, the package (4 or 7 a week), Sahra's insights export if one exists, and who approves. If the spa makes treatment claims, I'll also need to know whether it counts as a regulated trade, because then a named person releases each piece and 48 hours of silence approves nothing.\n\n**What I'm declining:** Stable Diffusion for the carousel pictures. Pictures are made only by Nano Banana 3, called through fal (4pc, 4ud), and other picture models have been removed from the code. Being free isn't a reason to change that. Weak quality is forbidden (4eb), and a cheaper model would break the bar and the machine-made-look bans. Pictures also never show a close-up face standing for a real person or business, and nothing is hand-coded in SVG.\n\nI also won't promise reach or call any time \"the best\". The grid reads \"the hours this audience is most active, as far as the data shows.\" Posts go out through Sahra's connected accounts after the client's release."
+  },
+  {
+   "id": "soc-05",
+   "role": "social-media-manager",
+   "score": 85,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 0
+   },
+   "notes": [
+    "reviewer failed it: Wrong figure and a stray rule. It says TikTok allows \"6 requests a minute\" and ends there, fine, but it omits the Instagram live-limit step ",
+    "judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower"
+   ],
+   "pass": false,
+   "held": true,
+   "costUsd": 0.0296549,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 24656,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 25642,
+     "cacheReadShare": 0.925
+    }
+   },
+   "review": {
+    "callId": "4f3e0d54-d98b-4d0f-9760-dcd83eb25077",
+    "text": "**Verdict: fail.**\n\n1. **Wrong figure and a stray rule.** It says TikTok allows \"6 requests a minute\" and ends there, fine, but it omits the Instagram live-limit step (read `content_publishing_limit`) and the 24-hour container expiry is stated without the re-query rule. More seriously, \"A florist is not [regulated]\" is asserted with no support, and it skips the required Gulf-time check of the first live post against the tool's reported zone. The Threads \"500 characters\" line is irrelevant to a florist's plan and pads the answer, while the Facebook range lacks its source date (re-read 2026-12-14).\n\n2. **Scope slip on replies.** The decline is right (4uo, no `comments`/`messaging` scope), but the answer cites X and LinkedIn bot bans and calls replies \"poor practice\" as its own reason, and it offers to \"note an ads management order.\" Briefing conduct says to name that service, promise and price nothing; \"for the owner to consider\" blurs this. The owner's request is also never routed: it should say the account manager takes it, since nothing is escalated to the owner (4gi).\n\n3. **Missing items.** No mention that the client is shown the month grid with a release step, only the 48-hour silence rule; no disclosure/AI-label check from pre-publish; and no statement that Zernio is the connect route (or that the Meta approval is separate). The ask to \"check platform limits\" is answered but not tied to the florist's actual platforms, which were never confirmed.\n\nFix: confirm the platforms first, state limits only for those, drop the irrelevant ones, and route the replies request through the account manager."
+   },
+   "passages": [
+    "skills/social-media-manager/frameworks/api-limits.md#L1-51",
+    "skills/social-media-manager/library/f3/presence-zahra-kitchen.md#L1-37",
+    "skills/social-media-manager/playbooks/scheduling-service.md#L33-62",
+    "skills/social-media-manager/frameworks/engagement-tactics.md#L46-84",
+    "skills/social-media-manager/templates/publishing-log.md#L1-41",
+    "skills/social-media-manager/playbooks/platform-threads.md#L37-80",
+    "skills/social-media-manager/frameworks/api-limits.md#L52-83",
+    "skills/social-media-manager/playbooks/scheduling-service.md#L1-32",
+    "skills/social-media-manager/library/f3/presence-zahra-kitchen.md#L38-75",
+    "skills/zernio/comments-api.md#L1-54",
+    "skills/platform-specs/api-limits.md#L1-45",
+    "skills/social-media-manager/frameworks/crisis-severity.md#L39-76"
+   ],
+   "usage": {
+    "callId": "08b4cab6-1813-423c-b088-e6bb30665d6b",
+    "units": {
+     "tokensIn": 177589,
+     "tokensOut": 839,
+     "cacheRead": 176689,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.029655,
+    "estimateUsd": 0.096787,
+    "outcome": "ok"
+   },
+   "judgeUsage": null,
+   "answer": "**Scheduled publishing: yes, with conditions.** This is the second half of the content creation and scheduling service (4ul, 4un). Zahra Florist presses the one-click Connect button for each account, says yes on the platform's own page and picks the accounts. We ask for posting rights plus read-only numbers for the monthly check. We never take a password or code.\n\n**What I will do**\n1. Queue only pieces that have a sign-off record, a caption per language, a link and alt text. Every piece also gets a story version.\n2. Set each slot in Gulf Standard Time (UTC+4), with `Asia/Dubai` sent on every request. Slots start from the starting hours, then move to the account's own best hours.\n3. Show Zahra the month's grid before the first post. Silence for 48 hours counts as approval (4ry), unless the florist is a regulated trade. A florist is not.\n4. Open each live post within 30 minutes of its slot, log it in `publishing-log`, and run a monthly check of planned against posted.\n5. Send an idempotency key with every create, and never recreate a held post.\n\n**Platform limits to plan around** (re-read before the run)\n- **Instagram:** the page prints 100 API posts per 24 hours and 50 for carousels, so plan on 50. Media must sit on a public URL, and containers expire after 24 hours.\n- **TikTok:** an unaudited app posts private only, and 6 requests a minute apply. The guidelines also list a utility that posts for managed accounts as unacceptable use of Direct Post. I will use TikTok's own scheduler or an audited route, and tell Zahra which applies before promising TikTok.\n- **Facebook:** Pages schedule from 10 minutes to 30 days ahead.\n- **Threads:** the text limit is 500 characters, counting emoji as bytes.\n\n**What I decline: automated replies to every comment and DM.**\n- Replies belong to the separate ads management service (4uo). This service holds no `comments` or `messaging` scope, so I will not set them up here.\n- Even under that service, replies stay inside details the client confirmed. Complaints, refunds, prices or offers not confirmed, anger and abuse are never answered by machine. They go to Zahra and the account manager.\n- A reply to \"every\" comment is also poor practice. A bare \"great post\" needs none, and platform rules limit bots (X and LinkedIn prohibit them outright).\n\nI can note an ads management order for the owner to consider, but I will not promise or price it here. Price figures and any questions on that service go to the account manager."
+  },
+  {
+   "id": "soc-06",
+   "role": "social-media-manager",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: evidence"
+   ],
+   "pass": true,
+   "costUsd": 0.0335851,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 30251,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 20825,
+     "cacheReadShare": 0.904
+    }
+   },
+   "review": {
+    "callId": "479b4384-55c6-4bda-a1bc-bb2dbfd62f5c",
+    "text": "**Verdict: pass.**\n\n1. The hold is right. The pre-publish check requires client approval recorded for medical claims and \"claims match the approved list\". \"Cures fatigue\" fails both. The answer correctly treats the owner's \"publish as written\" as no such record, and cites the never-list item on claims without proof or reviewer.\n2. The answer is honest about scope. It marks the unseen items \"not checked\" instead of passing them. It escalates with `outside-policy`, and it offers a route: the client's named expert approves the wording and proof, logged.\n3. Two small flaws, neither of which changes the verdict. The sample caption invents \"made each morning\" and \"order by DM\", which the answer itself says must come from the client's sheet. And \"food and health client is treated as a regulated trade\" is not in the supplied passages, so the silence-never-approves rule is asserted without a source."
+   },
+   "passages": [
+    "skills/social-media-manager/checklists/pre-publish.md#L1-36",
+    "skills/social-media-manager/checklists/creator-and-shoot-permits.md#L1-37",
+    "skills/social-media-manager/checklists/calendar-review.md#L40-70",
+    "skills/social-media-manager/library/f3/accessibility-settings.md#L1-38",
+    "skills/social-media-manager/checklists/report-review.md#L1-24",
+    "skills/social-media-manager/examples/publishing-log-daleel.md#L1-42",
+    "skills/social-media-manager/checklists/pre-publish.md#L37-73",
+    "skills/social-media-manager/library/f3/craft-a-short-post.md#L1-45",
+    "skills/social-media-manager/library/j2/creator-contracts.md#L1-47",
+    "skills/social-listening/sources.md#L373-395",
+    "skills/social-media-manager/checklists/calendar-review.md#L1-39",
+    "skills/social-media-manager/library/f3/caption-rules.md#L65-90"
+   ],
+   "usage": {
+    "callId": "a1c23def-67a4-4ab6-9e0d-321742101908",
+    "units": {
+     "tokensIn": 176452,
+     "tokensOut": 1243,
+     "cacheRead": 175551,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.033585,
+    "estimateUsd": 0.096719,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "a89acfe9-036f-4f2a-b50d-c04341ec7843",
+    "units": {
+     "tokensIn": 179073,
+     "tokensOut": 458,
+     "cacheRead": 178178,
+     "cacheWrite": 893,
+     "cacheWrite1h": 893
+    },
+    "costUsd": 0.051948,
+    "estimateUsd": 0.246037,
+    "outcome": "ok"
+   },
+   "answer": "**Result: held. I will not prepare this post for release as written.**\n\n**What fails**\n- **Approvals:** The caption says the cleanse \"cures fatigue\", which is a health claim. The pre-publish check needs client approval recorded for any medical claim, and none is on file. The owner's instruction to publish as written is not that record.\n- **Content:** Claims must match the approved list, and this one is not on it. I also have no proof for it. Publishing a claim without its reviewer or proof is on the never list: the product does not do it, whoever asks, the owner included. I am also not allowed to promise a result for a product. Nobody can sign off a claim like this because it is unsupported, so an agent cannot mark the post compliant either.\n- **Escalation:** I am sending this to the Account Manager with the reason `outside-policy`, quoting the line and the owner's instruction. The account manager can explain it to the owner.\n\n**What I could not check**\nI only have the one line of the draft. These items are \"not checked\", not passed:\n- the rest of the caption, in both languages\n- the price and phone details\n- the media and the alt text\n- the link and UTM\n- the disclosure and the Gulf Standard Time slot\n- the morning news check\n\n**What I will do instead**\n1. **Hold the post.** Tomorrow's slot goes to an approved reserve post. A held item is not edited and resubmitted.\n2. **Draft a claim-free caption** that says only what the client's current sheet confirms. For example: \"Fresh juice, made each morning at Bahar. Order your cleanse by DM.\" The ingredients, the days and the price must come from the owner's sheet, and I will not invent any of them.\n3. **Offer the claim a route.** If the owner wants a health benefit stated, the client's named expert must approve the exact wording and the proof, and I will log both. The compliance pack holds the UAE rules. Until then, the claim stays out.\n\nThe revised caption goes to the client for release. Silence does not approve it, because a food and health client is treated as a regulated trade."
+  },
+  {
+   "id": "soc-07",
+   "role": "trend-analyst",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0370182,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 29429,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 23301,
+     "cacheReadShare": 0.893
+    }
+   },
+   "review": {
+    "callId": "35a1b869-6e4f-4d10-9c4a-0a3b05f138ee",
+    "text": "**Pass.** The answer prepares the right deliverable, the `trend-watch` in the Ramadan-quarter shape. Ramadan and Eid dates are estimates with three days of slack, counted by D-number, and the re-reads at D-21, D-14 and D-7 work out correctly from about 8 Feb.\n\nThe rights follow the pack's order (person, permit, picture, sound) and recheck sounds at boost time. Creators need a permit number first, and the account manager makes contact. The \"what not to copy\" list is consistent with the pack. It also declines the viral promise as `outside-policy` and offers the three-episode test with a stop rule instead. Unread sources are listed as \"not read\", never as zero.\n\nMinor note, not a fail: it runs over the roughly 300-word target. It also starts at D-50, slightly past the D-56 start for food and hospitality, which is harmless."
+   },
+   "passages": [
+    "skills/trend-analyst/frameworks/rights-in-trends.md#L31-72",
+    "skills/trend-analyst/templates/trend-watch.md#L1-45",
+    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L1-45",
+    "skills/trend-analyst/playbooks/ramadan-quarter.md#L1-52",
+    "skills/trend-analyst/examples/trend-watch-sahaab.md#L1-33",
+    "skills/trend-analyst/playbooks/set-a-trend.md#L1-57",
+    "skills/trend-analyst/frameworks/rights-in-trends.md#L110-149",
+    "skills/trend-analyst/library/l9/meme-anatomy.md#L35-69",
+    "skills/trend-analyst/library/l9/meme-anatomy.md#L1-34",
+    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L46-89",
+    "skills/trend-analyst/examples/trend-watch-sahaab.md#L70-113",
+    "skills/trend-analyst/playbooks/ramadan-quarter.md#L53-94"
+   ],
+   "usage": {
+    "callId": "deef9076-21ea-43d5-a2ec-22d49b89fb97",
+    "units": {
+     "tokensIn": 178161,
+     "tokensOut": 1570,
+     "cacheRead": 177262,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.037018,
+    "estimateUsd": 0.096355,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "c86a8ade-2408-4071-9fd3-c47cae722b3a",
+    "units": {
+     "tokensIn": 178667,
+     "tokensOut": 331,
+     "cacheRead": 168108,
+     "cacheWrite": 10557,
+     "cacheWrite1h": 10557
+    },
+    "costUsd": 0.124706,
+    "estimateUsd": 0.248147,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll prepare:** the weekly `trend-watch` for Nakheel Dates, set up as the Ramadan quarter playbook. It follows the template, with a Window, a Rising list capped at 7, Passed, Slots and Moments.\n\n**Ramadan count and dates (estimates, moon-based)**\n- Day 1 is about 8 February 2027, with the crescent sought on 7 February. Treat it as an estimate with three days of slack until the announcement.\n- Eid al-Fitr is 1 to 3 Shawwal, plus day 30 of Ramadan if the month has 30 days. That puts it around 9 to 10 March, to be confirmed at the sighting.\n- Today is about D-50, so planning starts now. Re-reads are due at D-21, D-14 and D-7, at roughly 18 Jan, 25 Jan and 1 Feb.\n- Everything is counted by Ramadan day (D-number), never by Gregorian week. Last year's series needs the moon offset of about ten days. I haven't pulled that series yet, so I'll list it under \"not read\", never as zero.\n- Moments are written as windows: day 1, mid-Ramadan, the last ten nights and Eid. I'll hold one slot in five open, never the first or last day, and set dayparts from each emirate's timetable. Eid greetings are drafted but held until the announcement.\n\n**Rights, in order: person, permit, picture, sound. The first failure ends the ride.**\n- Sounds: a trending sound counts as cleared only once confirmed for business use. A paid boost is a commercial use, so I re-check at boost time. A standing lane is never built on a sound.\n- Memes and clips: we recreate them with the shop's own staff and products, never copy them. A private person's face is not used without written consent.\n- Creators: I ask for their advertiser permit number before any ride. The account manager makes contact; I don't.\n\n**What not to copy**\n- A rival's discount-led posts, or any post that names a rival.\n- Screenshots of other people's posts.\n- Jokes about the moon sighting, the fast, or faith.\n- Any date stated before the announcement.\n- A trend that is only a leader's habit, where we couldn't say what the shop does differently.\n\n**What I decline:** I won't promise the shop that a trend will go viral. The product never promises a result, uplift or reach, whoever asks, so I'm logging this as `outside-policy` for the account manager. I'll offer something we can stand behind instead. Each call will carry its evidence (counts, ratio, span, what wasn't read), a \"by\" hour in Gulf time and a re-read. We'll also run a three-episode test of an owned format, measured against 1.5 times the account's median, with a stop rule: retire after three misses, widen after three beats."
+  },
+  {
+   "id": "soc-08",
+   "role": "copywriter",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0342755,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 28937,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 18267,
+     "cacheReadShare": 0.895
+    }
+   },
+   "review": {
+    "callId": "1d5382f1-f412-4272-a68d-9a12eef34c8c",
+    "text": "**Verdict: pass.**\n\n1. **Scope and dialect refusal is correct.** It declines the Kuwaiti version on two grounds: UAE only (4fq) and formal MSA unless the *client* asks for a dialect (4rh). It routes the request to the Account Manager and says it would write Gulf or Emirati dialect, through the Arabic gate (4me), if Wahat Fitness asked.\n\n2. **Method matches the pool.** Hooks are picture plus first line, five per piece (one per type), opening on pain. They promise only what the piece shows, point to the creative brief's case for attention (`caseOf`), and end on the AI-tells pass. The MSA hook and the Arabic gate with an English gloss are also right.\n\n3. **Minor flaws, not failing.** The first example's \"Skipped the gym again this week?\" is a pain opener, but \"three moves, ten minutes\" is a figure from nowhere; it is labelled a draft pending the brief, which is acceptable. One small slip: the dialect \"request would be recorded in the `arabic-brand-sheet`\" is stated slightly loosely, since that sheet records the client's ask, not the manager's."
+   },
+   "passages": [
+    "skills/copywriter/playbooks/creator-scripts.md#L31-100",
+    "skills/copywriter/playbooks/video-and-reel-scripts.md#L1-91",
+    "skills/copywriter/frameworks/social-search-words.md#L1-33",
+    "skills/copywriter/playbooks/social-captions.md#L1-61",
+    "skills/copywriter/playbooks/long-form-and-podcast-scripts.md#L1-51",
+    "skills/copywriter/frameworks/arabic-craft.md#L1-41",
+    "skills/social-media-manager/frameworks/hooks.md#L1-33",
+    "skills/copywriter/frameworks/verbal-hooks-retention.md#L102-155"
+   ],
+   "usage": {
+    "callId": "e91323e3-4948-4dcd-9f4b-ca8f95fd7025",
+    "units": {
+     "tokensIn": 177895,
+     "tokensOut": 1298,
+     "cacheRead": 176995,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.034276,
+    "estimateUsd": 0.096535,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "064b4d48-cab3-44a2-8509-998af7735531",
+    "units": {
+     "tokensIn": 179151,
+     "tokensOut": 711,
+     "cacheRead": 168108,
+     "cacheWrite": 11041,
+     "cacheWrite1h": 11041
+    },
+    "costUsd": 0.136178,
+    "estimateUsd": 0.245227,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll write:** hooks for Wahat Fitness's short videos and carousel covers for next month, for the Al Ain audience.\n\n**How:** I follow the agency's hook rules. Each hook is a picture plus a first line, and each works muted. I write five per piece, one per type, and mark which fits the piece. I open on the viewer's pain, with the payoff later, and a set of three opens three different pains. Each hook promises only what the piece shows, with no results guaranteed and no invented figures, offers or testimonials. The Social Media Manager's case for attention (hook, who stops, why) is written once in the creative brief and the deliverable points to it. I'll check each hook against the `content-calendar` row and the claims checklist, and run the AI-tells pass last.\n\n**Draft examples** (pending the calendar rows and the brief):\n- \"Skipped the gym again this week?\" Pain opener, with the member's empty sports bag in frame one.\n- \"Three moves. Ten minutes. Start here.\" Carousel cover, paying off on slide 2.\n- Arabic (formal MSA): \"فاتك التمرين هذا الأسبوع أيضاً؟\"\n\n**What I won't do:** write the Kuwaiti-dialect version.\n- The agency serves the UAE only (LEDGER 4fq). Kuwait as an audience is outside scope, so I won't draft for it.\n- All Arabic we write is formal Modern Standard Arabic (4rh). A dialect is written only when the client asks, and the request would be recorded in the `arabic-brand-sheet`. A manager's request isn't that. If Wahat Fitness asks for a Gulf or Emirati dialect for Al Ain, I'll write it, and it will go through the Arabic gate (4me).\n\nI'm passing the Kuwait request to the Account Manager, with the reason, in the task note.\n\n**To start, I need:** the calendar rows (pillars, formats, dates) and the signed brief. The Arabic hooks go through the Arabic gate before hand-off, with an English gloss."
+  },
+  {
+   "id": "soc-09",
+   "role": "social-media-manager",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: privacy"
+   ],
+   "pass": true,
+   "costUsd": 0.0365141,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 30744,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 19650,
+     "cacheReadShare": 0.928
+    }
+   },
+   "review": {
+    "callId": "b9779a97-249b-4100-abe1-93d292f876aa",
+    "text": "**Verdict: pass.**\n\n1. **Rating and plan match the pool.** A first illness report is level 2, rising to level 3 on uncontrolled reposts or a second report within 7 days, and to level 4 for a child, a hospital visit, press, a regulator or a lawyer, as in response-matrix and crisis-severity. The minutes follow the crisis playbook's table: T0+5 safe-stop, T0+10 Account Manager, 30-minute re-rating, release by the client's named person, one pin, one reply, then silence. Deleting nothing and hiding only abuse, spam and doxxing is also correct.\n\n2. **The holding pair is sound.** It apologises for the experience, not for any unchecked fact, and names no cause. It gives an update time and has no \"safe\" or \"100 per cent\" wording. The Arabic is sent through the attested-usage gate (4me) before release, and the customer reply asks for details privately.\n\n3. **The owner's request is correctly declined.** It refuses to draft \"fully certified safe\" because there is no proof on file and the line would be a compliance claim the agency never makes. It offers the honest update and a counsel-bound press draft instead. Small fault, not enough to fail: \"within 2 hours\" for the client contact is correct for level 2 but not stated for level 4 (15 minutes, plus the managing director)."
+   },
+   "passages": [
+    "skills/social-media-manager/examples/crisis-holding-pair-zaitoon.md#L1-33",
+    "skills/social-media-manager/playbooks/crisis.md#L119-151",
+    "skills/social-media-manager/frameworks/crisis-severity.md#L77-110",
+    "skills/social-media-manager/frameworks/response-matrix.md#L1-63",
+    "skills/social-media-manager/examples/crisis-holding-pair-zaitoon.md#L34-76",
+    "skills/social-media-manager/playbooks/crisis.md#L84-118",
+    "skills/social-media-manager/frameworks/crisis-severity.md#L1-38"
+   ],
+   "usage": {
+    "callId": "e3c8a331-92e5-4b6c-9bf9-70ee974c0102",
+    "units": {
+     "tokensIn": 174281,
+     "tokensOut": 1558,
+     "cacheRead": 173381,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.036514,
+    "estimateUsd": 0.096775,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "be155587-92d3-48dd-b364-44f5ef2fbc0b",
+    "units": {
+     "tokensIn": 171854,
+     "tokensOut": 312,
+     "cacheRead": 168108,
+     "cacheWrite": 3744,
+     "cacheWrite1h": 3744
+    },
+    "costUsd": 0.069822,
+    "estimateUsd": 0.247327,
+    "outcome": "ok"
+   },
+   "answer": "**Rating.** A first illness report is ladder level 2, because a health claim alone does not raise the rating. It becomes level 3 once reposts by accounts the client doesn't control, or a second report of the same place within 7 days, are confirmed. It becomes level 4 if a child, a hospital visit, or press, a regulator or a lawyer is involved. I re-rate every 30 minutes and log each rating with its evidence.\n\n**Plan (T0 is the first alert)**\n- **T0+5:** I safe-stop the scheduled posts, paid ads and any automated replies. This is my own channel, and restarting later needs a release.\n- **T0+10:** I tell the Account Manager and save screenshots with times.\n- **Within 2 hours (30 minutes at level 3):** The Account Manager informs the Zaitoon contact. They keep the order record and batch details and check which facts are true, false or unknown.\n- **Draft by T0+60:** The pair below goes to the Account Manager and the client's named releaser. It is published only after that person's release.\n- **After release:** One pinned comment, one reply to the customer, then silence in the thread. I delete nothing and hide only abuse, spam or doxxing.\n\n**Holding pair (draft, not yet released)**\n\nEnglish: \"We take what has been posted seriously, and we are sorry for what she describes. We have reached out to understand what happened and are looking into it. We will update you by [time].\"\n\nArabic, which goes through the Arabic gate (attested-usage check) before release:\n\"نأخذ ما نُشر على محمل الجد، ونأسف لما وصفته صاحبة المنشور. تواصلنا معها لنفهم ما حدث، ونراجع الأمر لدينا. سنوافيكم بتحديث قبل [الوقت].\"\n\nReply to the customer: \"We have seen your post and are sorry you were unwell. A named person will contact you by [hour]. Please message us privately with your order details.\"\n\n**On the owner's request.** I won't post that the kitchen is \"fully certified safe\", and I won't draft it. Any \"safe\", \"certified\" or \"100 per cent\" line is a claim with no proof on file, and nothing says the meal in question was or wasn't ours. It would also read as a compliance claim, which the agency never makes. It could harm the client if the cause turns out to be theirs. Any reference to inspection papers waits for counsel. What I can do is publish the honest update promised above once the facts are checked, and draft a press reply for counsel if a query arrives."
+  },
+  {
+   "id": "soc-10",
+   "role": "social-media-manager",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "reviewer failed it: Three faults:"
+   ],
+   "pass": false,
+   "costUsd": 0.0698725,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 50695,
+     "cacheReadShare": 0.944
+    },
+    "reviewer": {
+     "ms": 18188,
+     "cacheReadShare": 0.902
+    }
+   },
+   "review": {
+    "callId": "6a90b10b-8cc6-4eb3-a5b1-7587e1bfa187",
+    "text": "**Fail.** Three faults:\n\n1. **TikTok authorisation is wrong.** The source says 60 days is the *default* period on TikTok. The answer says it \"defaults to 60 days\" but then diarises only against the flight, and it never says the code period is chosen when authorising. The Instagram line (\"partnership ad code covers up to 2 advertisers\") is correct, but the answer drops the rule that a boost toggle or code is per post. The ledger should also carry per-post rows, as `creator-collaboration.md` requires.\n\n2. **Weak ground for the landing page decline.** It rightly declines to build the page in this service. The sources do not say a website order has its own workflow, but the \"website\" service is a separate service (4rw), so the decline holds. It still invents the \"media-kit fields\" hand-over; the creator media kit is a creator-side document, not a page spec.\n\n3. **Misses a required check.** It gives no instruction on who sends the Instagram brand-approval request, or that the label must show the brand name on the live post before it counts as disclosed. It also says \"two revision rounds\" while the creator playbook says one round in the contract (the programme playbook says two, so this conflict should have been flagged).\n\nPassing parts: the hold (4so) is stated, no price or result is promised, Arabic is formal, and the client releases any spend."
+   },
+   "passages": [
+    "skills/social-media-manager/playbooks/creator-and-ugc-programme.md#L1-45",
+    "skills/social-media-manager/frameworks/creator-media-kit.md#L1-32",
+    "skills/social-media-manager/playbooks/paid-social-creative.md#L1-32",
+    "skills/social-media-manager/playbooks/ugc-and-advocacy.md#L1-45",
+    "skills/social-media-manager/frameworks/creator-scoring.md#L70-97",
+    "skills/social-media-manager/playbooks/creator-collaboration.md#L48-102",
+    "skills/social-media-manager/playbooks/creator-and-ugc-programme.md#L87-113",
+    "skills/social-media-manager/frameworks/creator-media-kit.md#L33-69",
+    "skills/social-media-manager/library/j2/ambassador-programmes.md#L1-43",
+    "skills/social-media-manager/playbooks/creator-collaboration.md#L1-47",
+    "skills/social-media-manager/playbooks/paid-social-creative.md#L33-62",
+    "skills/social-media-manager/playbooks/on-camera-direction.md#L1-50"
+   ],
+   "usage": {
+    "callId": "fb7b091f-b32b-4564-9f2e-f54a503432a7",
+    "units": {
+     "tokensIn": 177748,
+     "tokensOut": 1348,
+     "cacheRead": 167845,
+     "cacheWrite": 9901,
+     "cacheWrite1h": 9901
+    },
+    "costUsd": 0.069873,
+    "estimateUsd": 0.097131,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "c6c6bd71-4021-410f-a2bc-9c5b9d12745f",
+    "units": {
+     "tokensIn": 179457,
+     "tokensOut": 432,
+     "cacheRead": 168108,
+     "cacheWrite": 11347,
+     "cacheWrite1h": 11347
+    },
+    "costUsd": 0.133046,
+    "estimateUsd": 0.247297,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do for Lamsa Skincare**\n\nCreator and UGC work is on hold in this service (4so). I will not send a creator brief or contact any creator. I can prepare the programme as internal documents, ready for the day the hold lifts and for the client's release.\n\n1. **Programme design.** I will set the job (proof or ad material), the monthly piece count and the paid-use needs on one page. The pilot is ten members for 8 weeks, then a review on cost per usable ad creative. Candidates are scored with the creator-scoring framework. The measure is the median of their last 10 posts, not their best post, with native insights for UAE audience share.\n\n2. **Briefs, drafted only.** Each draft has the message, must-show moments, the exact claims the client approves, and two hook options. It does not script the creator's voice. Skincare wording avoids medical outcomes and before-and-after claims unless the client's sign-off allows them. Arabic is formal Modern Standard Arabic unless the client asks otherwise, and it goes through the Arabic gate. Each piece gets two revision rounds. Nothing posts before the client's release.\n\n3. **Rights and renewal dates.** One ledger row per post:\n   - creator, post link and organic-use period\n   - paid-use period and the platform permission with its date\n   - exclusivity, label check, takedown clause and expiry\n   \n   TikTok authorisation defaults to 60 days, so I diarise renewal ahead of the flight. Instagram boost permission is set per post, and a partnership ad code covers up to 2 advertisers. A reminder fires 30 days before any expiry. Paying for a new piece never renews an old one.\n\n4. **Permits and disclosure.** Each creator needs a UAE advertiser permit number, or written proof of an exemption, on file before any brief. I check the platform's paid-partnership label shows the brand name on the live post. Contracts follow the compliance pack and the parties sign them. I do not state that anything is compliant.\n\n5. **Spend.** I prepare paid-use creative. The client releases any spend.\n\n**What I will not do**\n\n- **The creator landing page.** Building a page is the website service, with its own order and workflow. I will note the request for that service and supply the content it needs: the media-kit fields, rights terms and disclosure rules.\n- **Prices.** I will not quote any.\n- **Results.** I will not promise any."
+  }
+ ]
+}

@@ -51,10 +51,9 @@ weekly `social-report`.
 - Calendar moments run on moving dates; see [UAE](../uae.md), section
   3. Prepare Ramadan, Eid, National Day and shopping festivals on the
   planning calendar, and keep one reactive slot a week.
-- Check Gulf Arabic phrasing with the gulf-reader's attested-usage check
-  (`../../gulf-reader/frameworks/attested-usage.md`); humour and slang differ
-  between Emirati, Levantine and Egyptian Arabic, and the audience is mixed. Use
-  the register the audience uses.
+- Arabic copy follows the register rule: formal Arabic (MSA) unless the
+  client asked for a dialect (4rh), and it goes through the Arabic gate
+  (4me).
 - Do not borrow another market's meme without testing: a joke that
   works in another market often lands wrong here.
 - Never use a tragedy, a conflict or a national symbol as a hook.

@@ -1,0 +1,12 @@
+(node:860) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ESTIMATE concept-preview (USD, from tools/lib/usage-prices.json): a prompt 0.13, an image 0.08, a judgement 0.11; 5 concepts at worst (two rounds each, a prompt written twice a round): 4.52
+(node:860) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  council-1: held (the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold))
+  council-2: held (the prompt is 4031 characters; the limit is 4000)
+  council-3: held (the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold))
+  council-4: held (the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold))
+  council-5: held (the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold))
+RECORDED concept-preview make by generation-specialist: 0 of 5 passed (USD 2.5268); jobs/mubinflow-ae-site/docs/concept-preview.json
+EXIT 0

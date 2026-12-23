@@ -5,11 +5,13 @@
 import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
-import { MarketingJobNumber } from "./marketing-product-job";
+import { MARKETING_REVISION_ROUNDS, MarketingJobNumber }
+  from "./marketing-product-job";
 import {
   MarketingClientId, MarketingHash, MarketingPositiveMoney,
   MarketingSigner,
 } from "./marketing-product-ids";
+import { MARKETING_RUNAWAY_ITEMS } from "./marketing-bounds";
 
 /** The three services sold alone. */
 export const MarketingServiceRoute = z.enum(
@@ -37,7 +39,7 @@ export const MarketingServiceEstimate = z.strictObject({
   /** The rounds line, shown apart and included in `price`, only when
    * the owner has set one (4ml): it is never worked out from cost. */
   roundsPrice: MarketingPositiveMoney.optional(),
-  lines: z.array(Line).min(1).max(60),
+  lines: z.array(Line).min(1).max(MARKETING_RUNAWAY_ITEMS),
 });
 
 /** The terms the client owner accepted before paying. */
@@ -78,8 +80,9 @@ export const MarketingServiceOrder = z.strictObject({
   terms: MarketingServiceTerms.optional(),
   charge: MarketingId.optional(),
   paidAt: Timestamp.optional(),
-  roundsUsed: z.number().int().min(0).max(1).default(0),
-  changes: z.array(MarketingServiceChange).max(20).default([]),
+  roundsUsed: z.number().int().min(0).max(MARKETING_REVISION_ROUNDS)
+    .default(0),
+  changes: z.array(MarketingServiceChange).default([]),
   openedAt: Timestamp,
 }).superRefine((o, ctx) => {
   const bad = (path: string[], message: string) =>
@@ -116,7 +119,7 @@ export const MarketingPaidRequest = z.strictObject({
   client: MarketingClientId,
   route: MarketingServiceRoute,
   inquiry: text(1, 200),
-  lines: z.array(Line).min(1).max(60),
+  lines: z.array(Line).min(1).max(MARKETING_RUNAWAY_ITEMS),
   price: MarketingPositiveMoney,
   charge: MarketingId,
   termsHash: MarketingHash,

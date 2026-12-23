@@ -8,16 +8,24 @@ import { createHash, randomUUID } from "node:crypto";
 import { buildJob, DEFAULT_EXPORT, type ExportSettings, type LayerFile }
   from "../../edit/src/blender-job";
 import { blenderChange } from "../../edit/src/blender-change";
-import { layout, totalFrames } from "../../edit/src/layout";
-import { loudnessOf } from "../../edit/src/probe";
+import { totalFrames } from "../../edit/src/layout";
 import { checkRanges, sources, type EngineTag, type Refused,
   type Rendered, type RenderOptions } from "../../edit/src/render";
 import type { FinishingEngine } from "../../edit/src/finishing";
 import type { Timeline } from "../../edit/src/timeline";
 import type { Gateway, Http } from "./gateway";
-import { costOf, MAX_POD_MINUTES, startPod, terminatePod, type Gpu }
+import { claim, inProgress, paidJobsDir, type Claim }
+  from "../../../tools/lib/paid-jobs.mjs";
+import { bookEnd } from "../../../tools/lib/usage.mjs";
+import { KIND, reapPods } from "./open-pods";
+import { cleared, collect, refuse, waitFor, workKey, type Ctx, type Done }
+  from "./collect";
+import { again, fetchResults, finish, type Ran } from "./results";
+import { costOf, PodMayRun, startPod, terminatePod,
+  type Gpu }
   from "./runpod";
-import { POD, stageFiles, stageManifest } from "./stage";
+import { POD, stageFiles, stageManifest, unstage,
+  type Media } from "./stage";
 
 export const IMAGE = "ghcr.io/ahmadmhdnabilalzain-bot/mf-blender:latest";
 
@@ -25,10 +33,12 @@ export type RemoteOptions = { gateway: Gateway; image?: string;
   gpus?: Gpu[]; http?: Http; runpodBase?: string;
   export?: ExportSettings; layers?: Record<string, LayerFile>;
   pollMs?: number; maxMinutes?: number; now?: () => number;
-  sleep?: (ms: number) => Promise<void>; jobId?: () => string };
-
-const refuse = (message: string): Refused => ({ ok: false,
-  refusals: [{ where: "blender-remote", message }] });
+  sleep?: (ms: number) => Promise<void>; jobId?: () => string;
+  /** Where open pods are recorded. With the platform's fetch it is the
+   * home folder; a caller with its own `http` names it, or none. */
+  jobs?: string; requestMs?: number;
+  /** Whose edit it is: one client never collects another's. */
+  client?: string };
 
 export function remoteBlenderEngine(o: RemoteOptions): FinishingEngine {
   const info = { id: "blender-vse-remote", tier: "professional" as const,
@@ -69,18 +79,70 @@ async function render(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   return finish(t, ro, ran, { draft, stills, info });
 }
 
-type Ctx = Exclude<Awaited<ReturnType<typeof sources>>, Refused>;
-type Ran = { ok: true; report: Record<string, unknown>;
-  film: string | null; stills: string[]; remote: Record<string, unknown> };
-
 async function onPod(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   ctx: Ctx, x: { draft: boolean; stills: number[] }):
   Promise<Ran | Refused> {
   const gw = o.gateway;
+  const jobs = o.jobs ?? (o.http ? undefined : paidJobsDir());
+  await reapPods({ ...o, jobs });
+  const work = claim(jobs, jobs ? workKey(t, o, ctx, x) : "");
+  if (work.busy) return refuse(inProgress("this edit's render"));
+  try {
+    const had = await collect(o, ro, { ...o, jobs }, work, x.stills);
+    if (had) return had;
+    return await buy(t, ro, o, ctx, x, work);
+  } finally {
+    work.done();
+  }
+}
+
+/** Stages the media and pays for one pod. */
+async function buy(t: Timeline, ro: RenderOptions, o: RemoteOptions,
+  ctx: Ctx, x: { draft: boolean; stills: number[] }, work: Claim):
+  Promise<Ran | Refused> {
+  const gw = o.gateway;
   const id = (o.jobId ?? randomUUID)();
+  const media: Media = { in: [], out: [] };
+  let done: Done;
+  // each note adds to the ones before
+  const said: Record<string, unknown> = {};
+  const note = (more: object) => work.put({ kind: KIND, id,
+    name: `mf-${id}`, media, ...Object.assign(said, more) });
+  // recorded from the first upload on, and again as it goes
+  media.save = () => note({});
+  try {
+    const url = await stageJob(t, ro, o, ctx, x, id, media);
+    if (typeof url !== "string") {
+      await unstage(gw, media.in);
+      work.drop();
+      return url;
+    }
+    note({ startedAt: (o.now ?? Date.now)() });
+    done = await runPod(o, ro, id, url, x.stills, note);
+  } catch (e) {
+    // a pod that may be running still reads its inputs
+    if (!(e instanceof PodMayRun)) {
+      await unstage(gw, media.in);
+      if (!await gw.get(`jobs/${id}/out/status.json`).catch(() => true)) {
+        work.drop();
+      } else note({ ended: true });
+    } else note({ orphan: true });
+    throw e;
+  }
+  if (done.running) note({ orphan: true });
+  else if (done.collected) work.drop();
+  else note({ ended: true });
+  return cleared(gw, media, done);
+}
+
+/** Uploads the media and the job; the manifest's address. */
+async function stageJob(t: Timeline, ro: RenderOptions, o: RemoteOptions,
+  ctx: Ctx, x: { draft: boolean; stills: number[] }, id: string,
+  media: Media): Promise<string | Refused> {
+  const gw = o.gateway;
   const layerFiles = Object.values(o.layers ?? {}).flatMap((l) => l.files);
   const staged = await stageFiles(gw, id,
-    [...ctx.files.values(), ...layerFiles]);
+    [...ctx.files.values(), ...layerFiles], media);
   const rm = (f: string) => staged.remote.get(f) as string;
   const layers = Object.fromEntries(Object.entries(o.layers ?? {})
     .map(([k, l]) => [k, { ...l, files: l.files.map(rm) }]));
@@ -92,80 +154,65 @@ async function onPod(t: Timeline, ro: RenderOptions, o: RemoteOptions,
     device: { compositor: "GPU", gpus: [] }, stills: x.stills });
   if (!b.ok) return { ok: false, refusals: b.refusals };
   const job = { ...b.job, percentage: x.draft ? 50 : 100 };
-  const url = await stageManifest(gw, id, staged, job, x.stills);
-  return runPod(o, ro, id, url, x.stills);
+  return stageManifest(gw, id, staged, job, x.stills, media);
 }
 
 async function runPod(o: RemoteOptions, ro: RenderOptions, id: string,
-  jobUrl: string, stills: number[]): Promise<Ran | Refused> {
+  jobUrl: string, stills: number[], note: (more: object) => void):
+  Promise<Done> {
   const now = o.now ?? Date.now;
   const gw = o.gateway;
   const t0 = now();
   const pod = await startPod({ image: o.image ?? IMAGE, name: `mf-${id}`,
     env: { JOB_URL: jobUrl }, ...(o.gpus ? { gpus: o.gpus } : {}),
     ...(o.runpodBase ? { base: o.runpodBase } : {}),
-    ...(o.http ? { http: o.http } : {}) });
+    ...(o.http ? { http: o.http } : {}),
+    ...(o.sleep ? { sleep: o.sleep } : {}),
+    ...(o.requestMs ? { requestMs: o.requestMs } : {}) });
+  /** Books the pod's time on the call that started it. */
+  const book = (ok: boolean, reason?: string) => bookEnd(pod.id, { ok,
+    costUsd: costOf(pod.usdPerHour, (now() - t0) / 1000),
+    ...(reason ? { reason } : {}) });
+  let ran: Ran | Refused;
+  // nothing is left to collect where the pod itself said it failed
+  let collected = false;
+  note({ remote: { podId: pod.id, gpu: pod.gpu,
+    usdPerHour: pod.usdPerHour } });
   try {
     const st = await waitFor(o, `jobs/${id}/out/status.json`, t0);
     const seconds = Math.round((now() - t0) / 1000);
     const remote = { podId: pod.id, gpu: pod.gpu, usdPerHour:
       pod.usdPerHour, seconds, costUsd: costOf(pod.usdPerHour, seconds) };
-    if (!st.ok) return refuse(`the pod failed: ${st.error ?? "no reason"
-      }`);
-    return await fetchResults(gw, ro, id, stills, remote);
-  } finally {
-    await terminatePod(pod.id, o.runpodBase, o.http);
+    ran = !st.ok ? refuse(`the pod failed: ${st.error ?? "no reason"}`)
+      : await again(o, () => fetchResults(gw, ro, id, stills, remote));
+    collected = ran.ok || !st.ok;
+  } catch (e) {
+    const left = await end(o, pod.id);
+    book(false, (e as Error).message);
+    if (!left) throw e;
+    throw new PodMayRun(
+      `${e instanceof Error ? e.message : String(e)}; ${left}`);
   }
+  // A finished film is never thrown away because the pod would not end:
+  // the report says which pod is still running.
+  const left = await end(o, pod.id);
+  book(ran.ok, ran.ok ? undefined : ran.refusals[0]!.message);
+  const done = { running: left !== null, collected };
+  if (!left) return { ...done, ran };
+  if (ran.ok) return { ...done,
+    ran: { ...ran, remote: { ...ran.remote, notEnded: left } } };
+  return { ...done, ran: refuse(`${ran.refusals[0]!.message}; ${left}`) };
 }
 
-async function waitFor(o: RemoteOptions, key: string, t0: number):
-  Promise<{ ok: boolean; error?: string }> {
-  const now = o.now ?? Date.now;
-  const sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
-  const limit = (o.maxMinutes ?? MAX_POD_MINUTES - 5) * 60000;
-  for (;;) {
-    const got = await o.gateway.get(key);
-    if (got) return JSON.parse(new TextDecoder().decode(got));
-    if (now() - t0 > limit) return { ok: false, error: "time limit" };
-    await sleep(o.pollMs ?? 5000);
+/** Ends the pod; the words to say where it would not end. */
+async function end(o: RemoteOptions, id: string): Promise<string | null> {
+  try {
+    await terminatePod(id, o.runpodBase, o.http, o.sleep, o.requestMs);
+    return null;
+  } catch (e) {
+    const said = `pod ${id} was NOT ended and is still billed: end it by `
+      + `hand (${e instanceof Error ? e.message : String(e)})`;
+    console.error(said);
+    return said;
   }
-}
-
-async function fetchResults(gw: Gateway, ro: RenderOptions, id: string,
-  stills: number[], remote: Record<string, unknown>): Promise<Ran> {
-  const grab = async (name: string) => {
-    const d = await gw.get(`jobs/${id}/out/${name}`);
-    if (!d) throw new Error(`result ${name} is missing`);
-    const f = path.join(ro.work, name);
-    fs.writeFileSync(f, d);
-    return f;
-  };
-  const rep = JSON.parse(fs.readFileSync(await grab("report.json"),
-    "utf8"));
-  const names = stills.map((f) => `still-${String(f).padStart(5, "0")}.png`);
-  const files = await Promise.all(names.map(grab));
-  const film = stills.length ? null : await grab("film.mp4");
-  return { ok: true, report: rep, film, stills: files, remote };
-}
-
-async function finish(t: Timeline, ro: RenderOptions, a: Ran, x: {
-  draft: boolean; stills: number[]; info: EngineTag }): Promise<Rendered> {
-  const fps = t.canvas.fps;
-  const total = totalFrames(t);
-  const plan = layout(t).map((p) => ({ clip: p.clip.id,
-    startSec: p.start / fps, seconds: p.frames / fps }));
-  const base = { frames: total, seconds: total / fps,
-    width: t.canvas.width, height: t.canvas.height, fps };
-  const report = { ...a.report, remote: a.remote, engine: x.info };
-  if (!a.film) return { ok: true, mode: "stills", engine: x.info,
-    draft: false, report, file: null, plan, frames: a.stills.map((p, i) =>
-      ({ path: p, atMs: Math.round(((x.stills[i] as number) - 1) / fps
-        * 1000) })), measures: { ...base, bytes: null,
-      loudnessLufs: null, sha256: null } };
-  const l = await loudnessOf(a.film);
-  return { ok: true, mode: ro.mode, engine: x.info, draft: x.draft,
-    report, file: a.film, frames: [], plan, measures: { ...base,
-      bytes: fs.statSync(a.film).size, loudnessLufs: l?.integrated ?? null,
-      sha256: createHash("sha256").update(fs.readFileSync(a.film))
-        .digest("hex") } };
 }

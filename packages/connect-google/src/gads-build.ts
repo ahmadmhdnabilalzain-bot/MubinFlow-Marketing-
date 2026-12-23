@@ -59,6 +59,10 @@ export function buildPlan(p: Plan): DryRun {
     { campaignOperation: { create: { resourceName: camp, name: c.name,
       status: "PAUSED", advertisingChannelType: "SEARCH",
       campaignBudget: budget, ...biddingOf(c.bidding),
+      // v23 and later name the end `endDateTime` (read 2026-12-23).
+      ...(c.endDate ? { endDateTime: `${c.endDate} 23:59:59` } : {}),
+      // People in the place only: never those just interested in it.
+      geoTargetTypeSetting: { positiveGeoTargetType: "PRESENCE" },
       networkSettings: { targetGoogleSearch: true,
         targetSearchNetwork: false, targetContentNetwork: false } } } });
   c.locations.forEach((l) => add("location",

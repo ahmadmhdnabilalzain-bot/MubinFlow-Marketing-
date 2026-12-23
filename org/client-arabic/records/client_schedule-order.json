@@ -1,0 +1,346 @@
+{
+ "version": 1,
+ "subject": "client:schedule-order",
+ "textHash": [
+  "85a3fc39560126f56e8a9081b32de7aa0df187a62b3f4fce67ba",
+  "cd5b28078c98"
+ ],
+ "lines": [
+  {
+   "id": "client.schedule-order.calendarReady",
+   "ar": [
+    "جدول النشر جاهز: {n} منشورات، أولها بتاريخ {first}. ",
+    "لا يُنشر أي منها إلا بعد موافقتكم."
+   ],
+   "en": [
+    "Your posting calendar is ready: {n} posts, the ",
+    "first on {first}. Each one goes out only after you ",
+    "approve it."
+   ]
+  },
+  {
+   "id": "client.schedule-order.campaignAsk",
+   "ar": [
+    "نقترح الترويج لمنشور واحد لمدة {days} أيام بمبلغ ",
+    "{aed} درهمًا يوميًا من حسابكم الإعلاني. لن يُصرف ",
+    "شيء قبل موافقتكم."
+   ],
+   "en": [
+    "We suggest boosting one post for {days} days at AED ",
+    "{aed} a day, from your own ad account. Nothing is ",
+    "spent until you approve it."
+   ]
+  },
+  {
+   "id": "client.schedule-order.campaignNear",
+   "ar": [
+    "استهلكت حملتكم {spent} درهمًا من أصل {total} درهمًا ",
+    "وافقتم عليها. ستتوقف عند المبلغ كاملًا."
+   ],
+   "en": [
+    "Your campaign has used AED {spent} of the AED ",
+    "{total} you approved. It stops at the full amount."
+   ]
+  },
+  {
+   "id": "client.schedule-order.campaignStopped",
+   "ar": [
+    "بلغت حملتكم المبلغ الذي وافقتم عليه، وهو {total} ",
+    "درهمًا، وأُوقفت."
+   ],
+   "en": [
+    "Your campaign reached the AED {total} you approved ",
+    "and was paused."
+   ]
+  },
+  {
+   "id": "client.schedule-order.held",
+   "ar": "لم يُرسل المنشور «{id}»: {why}. نعمل على إصلاحه.",
+   "en": [
+    "The post \"{id}\" was not sent: {why}. We are fixing ",
+    "it."
+   ]
+  },
+  {
+   "id": "client.schedule-order.linkAccounts",
+   "ar": [
+    "للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: ",
+    "{links}. نطلب فقط صلاحية النشر."
+   ],
+   "en": [
+    "To start, link your own accounts with one tap each: ",
+    "{links}. We only ask for the right to post."
+   ]
+  },
+  {
+   "id": "client.schedule-order.listJoin",
+   "ar": "{a}، {b}",
+   "en": "{a}, {b}"
+  },
+  {
+   "id": "client.schedule-order.paidAndStarting",
+   "ar": [
+    "وصلنا دفعكم. نجهّز الآن جدول النشر وسنطلب منكم ربط ",
+    "حساباتكم."
+   ],
+   "en": [
+    "Your payment is received. We are setting up your ",
+    "posting calendar now and will ask you to link your ",
+    "accounts."
+   ]
+  },
+  {
+   "id": "client.schedule-order.paidAndWaiting",
+   "ar": [
+    "وصلنا دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال ",
+    "بحساباتكم، وسنخبركم."
+   ],
+   "en": [
+    "Your payment is received. Your scheduling service ",
+    "starts as soon as the connection to your accounts ",
+    "is ready; we will tell you."
+   ]
+  },
+  {
+   "id": "client.schedule-order.payFirst",
+   "ar": [
+    "تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ",
+    "ذلك."
+   ],
+   "en": [
+    "Your scheduling service starts once the payment is ",
+    "made. Nothing is posted before then."
+   ]
+  },
+  {
+   "id": "client.schedule-order.posted",
+   "ar": [
+    "المنشور «{id}» مجدول في {when} (بتوقيت الخليج) على ",
+    "حسابكم."
+   ],
+   "en": [
+    "The post \"{id}\" is scheduled for {when} (Gulf time) ",
+    "on your own account."
+   ]
+  },
+  {
+   "id": "client.schedule-order.report",
+   "ar": [
+    "تقريركم عن الفترة من {from} إلى {to}: {posts} ",
+    "منشورات، الوصول {reach}، {engagements} تفاعلًا؛ ",
+    "تغيّر الوصول بنسبة {reachChange} بالمئة مقارنة ",
+    "بالفترة التي سبقت بدايتنا."
+   ],
+   "en": [
+    "Your report for {from} to {to}: {posts} posts, ",
+    "reach {reach}, {engagements} engagements; reach ",
+    "changed by {reachChange} per cent against the ",
+    "period before we started."
+   ]
+  },
+  {
+   "id": "client.schedule-order.reportNoBase",
+   "ar": [
+    "تقريركم عن الفترة من {from} إلى {to}: {posts} ",
+    "منشورات، الوصول {reach}، {engagements} تفاعلًا؛ لا ",
+    "توجد مدة سابقة للمقارنة."
+   ],
+   "en": [
+    "Your report for {from} to {to}: {posts} posts, ",
+    "reach {reach}, {engagements} engagements; there is ",
+    "no earlier period to compare with."
+   ]
+  },
+  {
+   "id": "client.schedule-order.silenceReminder",
+   "ar": [
+    "المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} ",
+    "فسيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل."
+   ],
+   "en": [
+    "The post \"{id}\" waits for you. If we hear nothing ",
+    "by {by} it goes out as approved. Sign in to approve ",
+    "it or ask for a change."
+   ]
+  }
+ ],
+ "date": "2026-12-21T03:31:15.777Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "85a3fc39560126f56e8a9081b32de7aa0df187a62b3f4fce67ba",
+    "cd5b28078c98"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.schedule-order.calendarReady",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.schedule-order.campaignAsk",
+       "excerpt": "واحد لمدة",
+       "message": [
+        "syntax_1492_L_modda_1: \n            التعبير ",
+        "بالظرفية \"ساعتين، ثلاث ساعات\" هو المراد، وليس ",
+        "بالجار والمجرور\"\nاللام تحذف فلا ضرورة لها، قبل ",
+        "الظرف\n            : \"واحد مدة\"\n\n      "
+       ],
+       "fix": "واحد مدة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.schedule-order.report",
+       "excerpt": "الفترة",
+       "message": [
+        "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+        "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+        "نبيين"
+       ],
+       "fix": "المدّة",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.schedule-order.reportNoBase",
+       "excerpt": "الفترة",
+       "message": [
+        "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+        "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+        "نبيين"
+       ],
+       "fix": "المدّة",
+       "ref": "F4"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.schedule-order.linkAccounts",
+       "excerpt": "اربطوا",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is correct Modern Standard Arabic, and the ",
+        "checker's objection is a false positive."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"لمدة {days} أيام\" is correct and idiomatic, so ",
+        "dropping the لام as the checker suggests is not ",
+        "needed."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"الفترة\" is standard modern usage for a time ",
+        "period, so this is not a fault."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "the line uses \"مدة\", and the \"الفترة\" flag does not ",
+        "apply to it as a fault."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"اربطوا\" is a correct plural imperative of ربط with ",
+        "hamzat al-wasl, and the lexicon simply lacks the ",
+        "inflected form."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:31:00.131Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "standard Modern Standard Arabic for \"ready\", ",
+        "attested in current usage (جدول جاهز). The ",
+        "checker's lexical objection is an archaic reading ",
+        "and does not apply here."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"لمدة\" before a stated duration is correct, common ",
+        "MSA. Dropping the lam is an optional style, not a ",
+        "correction."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"الفترة\" for a span of time is established modern ",
+        "usage. The classical sense the checker cites would ",
+        "not mislead a reader."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": "same reason as F3."
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "this is the correct plural imperative of ربط ",
+        "(اربطوا), standard MSA. The word is missing from ",
+        "the checker's lexicon, but it is not an error."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:31:15.777Z"
+    }
+   ]
+  }
+ ]
+}

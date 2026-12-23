@@ -32,12 +32,12 @@ export type HostRef = {
   facts: Record<string, string>;
 };
 
-const NEXT: Record<HostCode, "retry" | "second-route" | "operator"
+const NEXT: Record<HostCode, "retry" | "second-route" | "triage"
   | "client"> = {
   "token-rejected": "client", "scope-too-narrow": "client",
   "not-found": "client", "rate-limited": "retry",
-  "host-error": "retry", "bad-answer": "operator",
-  "refused-by-host": "second-route", "rolled-back": "operator",
+  "host-error": "retry", "bad-answer": "triage",
+  "refused-by-host": "second-route", "rolled-back": "triage",
 };
 
 /** Removes the secret and its base64 forms from a message. */
@@ -87,6 +87,26 @@ export async function withHost<T extends object>(
     const m = e instanceof Error ? e.message : "unknown fault";
     return refuse("host-error", scrub(m, secret), "retry");
   }
+}
+
+const API = "https://api.cloudflare.com/client/v4/";
+
+/** The host's API with the token added inside this module: the caller
+ * makes calls and never sees it. A call that brings its own short-lived
+ * token (an upload) keeps it. */
+export const authorised = (http: Http, secret: string): Http => (r) =>
+  http(r.url.startsWith(API) && !r.headers["authorization"]?.slice(7)
+    ? { ...r, headers: { ...r.headers,
+      authorization: `Bearer ${secret}` } } : r);
+
+/** As `withHost`, for work on a Cloudflare account beyond the adapter. */
+export async function withAccount<T extends object>(
+  o: DeployOptions, h: HostRef,
+  fn: (http: Http, adapter: HostAdapter) => Promise<T>,
+): Promise<Answer<T>> {
+  const opened = await o.secrets.open(h.client, h.ref, o.adapter);
+  const secret = opened.ok ? opened.value : "";
+  return withHost(o, h, (a) => fn(authorised(o.http, secret), a));
 }
 
 export { HOST_PURPOSE };

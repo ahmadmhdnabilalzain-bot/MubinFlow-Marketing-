@@ -28,9 +28,8 @@ function heroFrame(t) {
   fitWidth(word, pin.querySelector('.kicker'));
   $('m-wght').style.setProperty('--m', (wght - w0) / (w1 - w0));
   $('m-wdth').style.setProperty('--m', (wdth - d0) / (d1 - d0));
-  $('m-opsz').style.setProperty('--m', 1);
   readout.textContent =
-    `wght ${Math.round(wght)} / wdth ${Math.round(wdth)} / opsz 144`;
+    `wght ${Math.round(wght)} / wdth ${Math.round(wdth)}`;
 }
 
 function proximity(chars, R) {
@@ -40,8 +39,8 @@ function proximity(chars, R) {
     const dx = pointer.sx * innerWidth - (r.left + r.width / 2);
     const dy = pointer.sy * innerHeight - (r.top + r.height / 2);
     const k = reduced ? 0.3 : clamp(1 - Math.hypot(dx, dy) / R) ** 1.4;
-    setAxes(c, { wght: Math.round(lerp(120, 1000, k)),
-      wdth: Math.round(lerp(70, 130, k)), opsz: 144 });
+    setAxes(c, { wght: Math.round(lerp(120, 900, k)),
+      wdth: Math.round(lerp(62.5, 100, k)) });
   });
 }
 
@@ -73,7 +72,6 @@ ready(() => {
   const chars = [...splitChars($('line1')), ...splitChars($('line2'))];
   const prox = $('prox');
   if (!pointer.live) { pointer.x = 0.4; pointer.y = 0.45; }
-  setAxes($('opsz'), { wght: 380, wdth: 100, opsz: 14 });
   startLoop((dt, v, t) => {
     pointer.sx = lerp(pointer.sx, pointer.x, 1 - Math.exp(-dt * 10));
     pointer.sy = lerp(pointer.sy, pointer.y, 1 - Math.exp(-dt * 10));
@@ -84,8 +82,5 @@ ready(() => {
     const pr = prox.getBoundingClientRect();
     if (pr.top < innerHeight && pr.bottom > 0)
       proximity(chars, Math.max(220, innerWidth * 0.2));
-    const o = clamp(1 - pr.top / innerHeight);
-    const opsz = Math.round(lerp(8, 144, o));
-    setAxes($('opsz'), { wght: 380, wdth: 100, opsz });
   });
 });

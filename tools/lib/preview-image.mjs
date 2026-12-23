@@ -12,6 +12,9 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { logoFiles } from './brand-source.mjs';
+import { paidImage } from './paid-job.mjs';
+import { MODELS } from './people-door.mjs';
+import { FIRST_MODEL } from './picture-models.mjs';
 import { screenFolders } from './preview-screens.mjs';
 
 export const ENDPOINT = 'google/nano-banana-3/edit';
@@ -25,27 +28,41 @@ const here = new URL('../../', import.meta.url);
 const PNG = [0x89, 0x50, 0x4e, 0x47];
 export const isPng = (b) => PNG.every((x, i) => b[i] === x);
 
+const LOGO = /\.(svg|png|jpe?g|webp|gif|avif|ico)$/i;
+const isFile = (f) => fs.existsSync(f) && fs.statSync(f).isFile();
+const inside = (dir, f) => f.startsWith(`${dir}${path.sep}`);
+
+/** The logo files the order itself names: the client's kept ones, or
+ * the one made and approved for a client with none. */
+export const keptLogos = (order) => logoFiles(order?.brand?.kind
+  === 'existing' ? order.brand.logo?.file : order?.logoJob?.file);
+
 /** The wordmark file of a concept, or undefined. The concept's own
- * `logo` file name comes first; only a concept that names none falls
- * back to the order's kept logo files, then the supplied wordmark. A
- * named file that is not found is never swapped for another. The
- * folders: `--brand-dir`, then the screen folders. */
+ * `logo` names come first; only a concept that names none falls back to
+ * the order's kept logo files, and only an order that names none (never
+ * a client job) to the supplied wordmark. A named file that is not
+ * found is never swapped for another. The folders: the order's
+ * `brandDir`, else (never a client job) `--brand-dir`, then the screen
+ * folders: a client's order never reads the shared folder. A name is
+ * data: only a picture inside those folders is taken, plus the file the
+ * order's logo job recorded. */
 export function wordmarkFile(order, opts = {}, concept) {
-  const kept = [];
-  try {
-    const s = order?.brand;
-    kept.push(...logoFiles(s?.kind === 'existing' ? s.logo?.file
-      : order?.logoJob?.file));
-  } catch { /* none recorded */ }
-  const folders = [opts['brand-dir'], ...screenFolders(order, opts)]
-    .filter(Boolean).map((d) => path.resolve(d));
-  const names = concept?.logo ? [concept.logo] : [...kept, WORDMARK];
-  for (const name of names) {
+  const kept = keptLogos(order);
+  const own = order?.job === 'client' ? [] : [WORDMARK];
+  // an order's own brand folder stands alone: never another's mark
+  const shared = order?.job === 'client' ? null : opts['brand-dir'];
+  const folders = [order?.brandDir || shared,
+    ...screenFolders(order, opts)].filter(Boolean).map((d) => path.resolve(d));
+  const recorded = order?.logoJob?.file && path.resolve(order.logoJob.file);
+  const names = concept?.logo ? logoFiles(concept.logo)
+    : kept.length ? kept : own;
+  for (const name of names.filter((n) => LOGO.test(n))) {
     const direct = path.resolve(name);
-    if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
+    if ((direct === recorded || folders.some((d) => inside(d, direct)))
+      && isFile(direct)) return direct;
     for (const dir of folders) {
       const f = path.join(dir, path.basename(name));
-      if (fs.existsSync(f) && fs.statSync(f).isFile()) return f;
+      if (isFile(f)) return f;
     }
   }
   return undefined;
@@ -134,7 +151,9 @@ async function seamOf(d, seen) {
 /** The context of a media-gen call: the gateway is the seam; the key is
  * a dummy, the proxy adds the real one. */
 async function contextOf(d, seen) {
+  const { guidelinesOf } = await import('./plan-guidelines.mjs');
   return { client: d.client ?? 'agency', key: 'x',
+    checklist: guidelinesOf().files,
     http: await seamOf(d, seen), timeoutMs: 600_000, filmDelivery: 'inline',
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), ceilings: {},
     references: [] };
@@ -161,18 +180,45 @@ export async function makeImage(i, d = {}) {
     r.bytes));
   const bad = uploads.find((u) => u.ok === false);
   if (bad) throw new Error(`reference refused: ${bad.message}`);
-  const op = m.planFalEndpoint(ENDPOINT, { prompt: i.prompt,
-    aspect_ratio: RATIO, resolution: SIZE, num_images: 1,
-    output_format: 'png' }, { check: await noteCheck(d), uploads,
+  const maker = MODELS[i.model ?? FIRST_MODEL];
+  const op = m.planFalEndpoint(maker.edit, { prompt: i.prompt,
+    aspect_ratio: RATIO, ...maker.body(SIZE), output_format: 'png' }, {
+    check: await noteCheck(d), uploads,
     facts: { inputPictures: i.refs.length } });
   if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
   const seen = { refusal: null };
-  const got = await (d.run ?? m.runFalOp)(await contextOf(d, seen), op);
-  if (got.ok === false && seen.refusal) throw new Error(`image call `
-    + `failed: ${seen.refusal.message}; nothing was sent`);
-  if (got.ok === false) throw new Error(`image call failed: ${
-    got.message}`);
-  if (!got.files?.[0]) throw new Error('no picture came back');
-  return { png: asPng(got.files[0]), costUsd: got.cost / 1e6,
-    plan: op };
+  const ctx = { ...await contextOf(d, seen), planId: i.planId };
+  // the caller's context stays whole: its job, step and service (4tz)
+  const u = await import('./usage.mjs');
+  const now = u.usageContext();
+  const metered = (fn) => u.withUsage({ ...now, service: now.service,
+    planId: i.planId, checklist: ctx.checklist }, fn);
+  const answer = (got) => {
+    if (got.ok === false) throw failed(got, seen, maker.edit, op.cost);
+    if (!got.files?.[0]) throw new Error('no picture came back');
+    return got;
+  };
+  // a purchase whose answer was lost is looked up, never made again
+  const out = await paidImage({
+    buy: async () => ({ png: asPng(answer(await metered(() => (d.run
+      ?? m.runFalOp)(ctx, op))).files[0]), costUsd: op.cost / 1e6 }),
+    look: async (had) => {
+      const got = await metered(() => (d.resume ?? m.resumeFalJob)(ctx,
+        { endpoint: had.endpoint, job: had.job }));
+      if (seen.refusal) throw failed(got, seen);
+      if (got.ok) return { png: asPng(got.files[0]) };
+      return got.chargeUnknown ? { open: got.message } : { gone: true };
+    } });
+  return { ...out, plan: op };
+}
+
+/** The error of a failed call; a lost answer carries its job. */
+function failed(got, seen, endpoint, cost) {
+  if (seen.refusal) {
+    return new Error(`image call failed: ${seen.refusal.message}; `
+      + 'nothing was sent');
+  }
+  return Object.assign(new Error(`image call failed: ${got.message}`),
+    got.chargeUnknown ? { chargeUnknown: true, job: got.job ?? null,
+      endpoint, costUsd: cost / 1e6 } : {});
 }

@@ -8,7 +8,8 @@ describe("the migrations", () => {
     const db = await freshDb();
     const first = await migrateAll(db);
     expect(first.host).toContain("001_records.sql");
-    expect(first.queue).toEqual(["001_queue.sql"]);
+    expect(first.queue).toEqual(["001_queue.sql", "002_batches.sql",
+      "003_untold.sql"]);
     expect(first.own).toEqual(["101_host.sql", "102_secrets.sql"]);
     expect(first.isolated).toContain("queue_units");
     const again = await migrateAll(db);
@@ -133,12 +134,19 @@ describe("the passes by the clock", () => {
         new Uint8Array([1]), extension: "txt" });
       await h.ports.audit.append(CLIENT, { actor: "test", action: "x",
         subject: "y" } as never).catch(() => undefined);
+      // a client the operator view knows: one with a record
+      await db.query("insert into records (client, collection, key, "
+        + "version, record) values ($1, 'note', 'n1', 1, '{}')", [CLIENT]);
       const at = Date.UTC(2026, 11, 7, 6);
       await putPasses(h, at);
       await putPasses(h, at);
       const r = await db.query("select kind, client from queue_units "
         + "order by seq");
       expect(r.rows.filter((x) => x.kind === "alert-pass")).toHaveLength(1);
+      const alarms = r.rows.filter((x) => x.kind === "alarm-pass")
+        .map((x) => x.client);
+      expect(alarms).toEqual([...new Set(alarms)]);
+      expect(alarms).toContain(CLIENT);
       await h.close();
     });
 });

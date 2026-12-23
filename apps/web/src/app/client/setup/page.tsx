@@ -22,18 +22,18 @@ import { setupOf } from "../../../server/data/mine-setup";
 import { requireClientPerson } from "../../../server/seat";
 import { cn } from "../../../lib/cn";
 import { pageTitle } from "../../../lib/page-title";
+import { appArabic } from "../../../lib/app-lines";
 
 const STEPS = ["business", "files", "platforms", "content", "budgets",
   "people"] as const;
 type Step = (typeof STEPS)[number];
 export const generateMetadata = pageTitle("clientSetup");
 
-const WORDS = {
-  en: { choices: "Your choices", save: "Save your choices",
-    connect: "What we ask you to connect", expect: "What to expect" },
-  ar: { choices: "اختياراتك", save: "حفظ الاختيارات",
-    connect: "ما نطلب ربطه أو تسليمه", expect: "ما يمكن توقعه" },
+const EN = {
+  choices: "Your choices", save: "Save your choices",
+  connect: "What we ask you to connect", expect: "What to expect",
 } as const;
+const WORDS = { en: EN, ar: appArabic("app-setup", EN) } as const;
 
 export default async function Setup({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {
@@ -59,15 +59,16 @@ export default async function Setup({ searchParams }: {
     <div role="progressbar" aria-valuemin={0} aria-valuemax={STEPS.length}
       aria-valuenow={done} aria-label={t("steps")} className={
         "mt-4 h-1.5 overflow-hidden rounded-full bg-wash"}>
-      <div className="h-full rounded-full bg-accent transition-all"
-        style={{ width: `${Math.round(100 * done / STEPS.length)}%` }} />
+      <div className={"h-full w-full rounded-full bg-accent "
+        + "transition-transform ltr:origin-left rtl:origin-right"}
+        style={{ transform: `scaleX(${done / STEPS.length})` }} />
     </div>
     <ol className="mt-4 flex gap-1.5" aria-label={t("steps")}>
       {STEPS.map((s, n) => <li key={s} className="flex-1">
         <Link href={`/client/setup?step=${s}`}
           aria-current={s === step ? "step" : undefined}
           className={cn("flex min-h-11 flex-col items-center "
-            + "justify-center rounded-xl border text-[11px] font-medium",
+            + "justify-center rounded-xl border text-xs font-medium",
           s === step ? "border-accent bg-accent-wash text-accent"
             : v.steps[s] ? "border-accent/25 bg-card text-accent"
               : "border-line bg-card text-ink-2")}>

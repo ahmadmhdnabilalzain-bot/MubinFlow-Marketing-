@@ -1,5 +1,7 @@
 # Intent classes: what an item is before you answer it
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use on every inbound comment, mention, message and review, before any
@@ -159,7 +161,7 @@ release first, then R. C: the client decides.
    and a time, then the care route.
 4. A customer's own phone number or order detail posted publicly: hide
    by rule and ask for it in private.
-5. Arabic is checked by the automated check and the reader panel; the
+5. Arabic is checked by the automated check and the Arabic gate (4me); the
    residual risk is written in the rules and raised in writing. No
    comment waits for a named reader.
 

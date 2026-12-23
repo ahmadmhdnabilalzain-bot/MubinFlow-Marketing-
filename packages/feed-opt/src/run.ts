@@ -64,9 +64,13 @@ export async function rewriteFeed(
     ...(opts.lint && { lint: opts.lint }) };
   const run: FeedRun = { accepted: [], rejected: [] };
   for (const raw of products) {
-    const p = productSchema.parse(raw);
+    const read = productSchema.safeParse(raw);
     for (const ch of opts.channels ?? (["google", "meta"] as const)) {
-      const r = await one(p, ch, ctx);
+      const r = read.success ? await one(read.data, ch, ctx) : {
+        productId: String((raw as { id?: unknown } | null)?.id ?? ""),
+        channel: ch, reasons: [{ code: "bad_facts", lang: "both" as const,
+          words: read.error.issues.map((i) => i.path.join(".")).join(", "),
+          message: "the product's facts are not complete" }] };
       if ("answer" in r) run.accepted.push(r);
       else run.rejected.push(r);
     }

@@ -74,11 +74,18 @@ Connector {
     } };
 }
 
-/** A log held in memory, for tests and for a dry run. */
+/** A log held in memory, for tests and for a dry run. `rows` is the
+ * latest entry of each client's piece; every post is kept beside it. */
 export function memoryLog(): LogSink & { rows: Map<string, LogEntry> } {
   const rows = new Map<string, LogEntry>();
-  const key = (c: string, p: string) => `${c}:${p}`;
+  const all = new Map<string, LogEntry>();
+  const key = (...parts: string[]) => JSON.stringify(parts);
   return { rows,
-    async find(c, p) { return rows.get(key(c, p)); },
-    async write(e) { rows.set(key(e.client, e.pieceId), e); } };
+    async find(c, p, period, network) {
+      return all.get(key(c, p, period, network));
+    },
+    async write(e) {
+      rows.set(`${e.client}:${e.pieceId}`, e);
+      all.set(key(e.client, e.pieceId, e.period, e.network), e);
+    } };
 }

@@ -100,7 +100,7 @@ stated"; hold or release, and the one change for each hold
 Worked example (invented): Al Nakheel Mobile Car Wash asks for a launch
 film. The plan chooses one 30-second generated hero film. Goal: the brief
 wants 40 bookings in a month; the film has no booking line (misfit).
-Audience: Gulf white dialect, right. Constraint: 1.9 attempts per shot
+Audience: formal Arabic, right. Constraint: 1.9 attempts per shot
 against a budget of 1.5 (misfit). Risk: the car-and-person shot carries the
 offer (partial). Reversibility: spend at once (partial). Alternatives: none
 stated. Result: hold; one change: a 15-second film plus a booking link end

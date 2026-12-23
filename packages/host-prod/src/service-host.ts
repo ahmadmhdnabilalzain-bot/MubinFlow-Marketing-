@@ -7,15 +7,20 @@ import {
 } from "@payroll/marketing/marketing";
 import {
   figuresJobs, spendGates, unjoinedJobs, type JobPorts, type ServiceHost,
+  type SocialSeams,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
-import { budgetWait } from "./budget";
 import { opened } from "./open-client";
+import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
+import { socialBookPorts } from "./social-ports";
+import { holdOrders } from "./outside-tools";
+import { readBlocked, walkBlocked } from "./stopped";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
-export function serviceHost(h: ProdHost): ServiceHost {
+export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
+  ServiceHost {
   const meter = marketingMeter(h.ports, h.operator.read);
   const gate = spendGates(h.ports.store, h.time.ms).walk;
   const orchestrator = (owner: string, maxRuns: number, parallel: number) =>
@@ -26,10 +31,13 @@ export function serviceHost(h: ProdHost): ServiceHost {
   return {
     ports: h.ports, run: h.capabilities.run,
     walk: async (r) => {
+      const first = ownerSiteGate(r.client, site);
+      if (!first.ok) return first;
       const open = await opened(h, r.client);
       if (!open.ok) return open;
-      const wait = await budgetWait(h, r.client, h.time.ms());
-      if (wait) return { ok: false, message: wait };
+      // no scope stored: a run placed now could only fail
+      const stuck = await walkBlocked(h, r.client, r.period);
+      if (stuck) return { ok: false, message: stuck };
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);
@@ -37,6 +45,7 @@ export function serviceHost(h: ProdHost): ServiceHost {
       return w.ok ? { ok: true, walk: w.walk }
         : { ok: false, message: w.message };
     },
+    unreadable: (client, why) => readBlocked(h, client, why),
     collect: async (client, period) => {
       const open = await opened(h, client);
       if (!open.ok) return;
@@ -45,8 +54,8 @@ export function serviceHost(h: ProdHost): ServiceHost {
     },
     busy: async () => (await h.db.query("select distinct client from "
       + "queue_units where kind = 'agent-run' and (state in ('queued', "
-      + "'running') or (state = 'held' and (held_reason like 'budget:%' "
-      + "or held_reason like 'payment:%')))"))
+      + "'running') or (state = 'held' and "
+      + "held_reason like 'payment:%'))"))
       .rows.map((x) => String(x.client)),
     runDue: async () => {
       const all = await h.ports.store.operatorViewClientIds();
@@ -74,10 +83,13 @@ export function serviceHost(h: ProdHost): ServiceHost {
 /** The clock's jobs: a read is a unit of the queue, put once for its
  * day or its mark; the rest keep saying "not connected" until their
  * own units are joined. */
-export function serviceJobs(h: ProdHost): JobPorts {
+export function serviceJobs(h: ProdHost, social?: SocialSeams):
+JobPorts {
   const f = figuresJobs({ store: h.ports.store, read: (c, i) =>
     h.ports.connector.read(c, i), now: async () => h.time.iso() });
-  return { ...unjoinedJobs(), ...studyJobs(h), platforms: f.platforms,
+  return { ...unjoinedJobs(), ...studyJobs(h),
+    socialOrders: holdOrders(h, "social", socialBookPorts(h, social)),
+    platforms: f.platforms,
     posts: f.posts,
     readDay: async (client, platform, day) => {
       await h.queue.enqueue({ client, kind: "daily-read",

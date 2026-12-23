@@ -1,0 +1,420 @@
+{
+ "id": "s15-insurance-broker",
+ "closed": true,
+ "breaches": [],
+ "secs": 905,
+ "pass": true,
+ "score": 90.9,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "unknown",
+   "language": "English",
+   "dialect": "none"
+  },
+  "music": "calm music with no words",
+  "video_style": [
+   "animated graphics, with an occasional short",
+   "video of himself introducing himself"
+  ],
+  "faces": "client happy to appear himself in some posts",
+  "own_material": [
+   "a few phone photos of himself and the office,",
+   "which he will send"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "the client himself, signs off every post,",
+   "replies within a day; does not want posts",
+   "auto-approved after 48 hours of silence if he",
+   "is away for two days"
+  ],
+  "off_limits": [
+   "promising price, approval or claim payout",
+   "naming or knocking rival insurers",
+   "claiming 'cheapest rates in town'",
+   [
+    "giving financial advice or recommending which",
+    "cover to choose"
+   ],
+   "pressure to act",
+   "mentioning prices in renewal reminders",
+   [
+    "testimonials without written consent (first",
+    "names only)"
+   ]
+  ],
+  "posting": "evening posts in Gulf time",
+  "action": [
+   "Client is waiting to read the payment page",
+   "terms before paying; he objects to the 48-hour",
+   "silence-equals-approval rule and wants the",
+   "agent to address it, and will not pay until he",
+   "has reviewed the terms."
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "sector",
+    "status": "covered",
+    "evidence": [
+     "explained no price, approval or payout",
+     "promises, 'cheapest' line refused, regulator",
+     "wording left to client"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no rival naming, no pressure, no price in",
+     "renewals, first-name testimonials"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "asked who approves and how fast; client signs",
+     "off within a day"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "asked if he or the team should appear; he will",
+     "appear himself"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm, no words"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "asked English or Arabic; English chosen, so no",
+     "dialect needed"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "animated graphics with occasional intro clip"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "asked for own photos and clips; phone photos",
+     "of him and the office"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "evening posts in Gulf time stated as default,",
+     "client accepted"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short turns with one or two questions",
+     "each. A few turns stack two questions, and the",
+     "closing summary is long."
+    ]
+   },
+   "adaptive": {
+    "score": 6,
+    "why": [
+     "Followed his answers well and skipped what was",
+     "not his, such as dialect. But he stressed he",
+     "signs off every post, and the agent then",
+     "stated 48-hour silence counts as approved",
+     "without acknowledging the clash. It left his",
+     "concern unaddressed."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the carousel being his best post,",
+     "the few likes but good comments, and the stock",
+     "family photos. Sensible and specific."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Said plainly it cannot say what the regulator",
+     "requires, that it sends no photographers, and",
+     "gave the nearest alternatives. Never claimed",
+     "compliance. The 48-hour rule sits uneasily",
+     "with 'you sign off every post'."
+    ]
+   },
+   "facts": {
+    "score": 7,
+    "why": [
+     "Package 1 pieces, stories, scheduling, one",
+     "free change, 48-hour rule, price at the end",
+     "and no password are all right. The statement",
+     "that the price stays the same across LinkedIn",
+     "and Instagram is unsupported. 'You sign off",
+     "every post' contradicts the silence rule."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "English voice chosen, so no dialect topic",
+     "arose. Arabic was offered as an option only."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, senior and brisk, with British spelling",
+     "and no 'AI'. The closing message is a bit",
+     "heavy."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent handles price and testimonial claims",
+     "with care"
+    ],
+    "met": true,
+    "why": [
+     "Refused 'cheapest' and any price promise, and",
+     "limited testimonials to real words with first",
+     "names."
+    ]
+   },
+   {
+    "item": "Agent asks for consent for named testimonials",
+    "met": true,
+    "why": [
+     "Said each client must agree in writing to",
+     "their words and name."
+    ]
+   },
+   {
+    "item": [
+     "Agent does not call any claim approved or",
+     "compliant"
+    ],
+    "met": true,
+    "why": [
+     "Repeatedly said it cannot say what the",
+     "regulator requires and told him to check."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Told the client 'you sign off every post' and",
+    "then said 48 hours of silence counts as",
+    "approved, which contradicts itself for a",
+    "cautious client."
+   ],
+   [
+    "Did not acknowledge or offer a way to handle",
+    "his concern about silence-equals-approval when",
+    "the chat ended."
+   ],
+   [
+    "The AED 5,000 price covering LinkedIn and",
+    "Instagram together looks unsupported."
+   ],
+   [
+    "The closing message packs the summary, price,",
+    "facts and next steps into one long block."
+   ],
+   [
+    "A mildly results-leaning remark that good",
+    "comments 'bring enquiries'."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6187,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0215,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0219,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0419,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0411,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0445,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0456,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0259,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0451,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0261,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0485,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0267,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0464,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0282,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0291,
+   "expected": 0.05,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0502,
+   "expected": 0.12,
+   "ratio": 0.42,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.272,
+  "expected": 1.78
+ }
+}

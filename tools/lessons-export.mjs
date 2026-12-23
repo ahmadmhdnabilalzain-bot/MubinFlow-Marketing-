@@ -4,12 +4,15 @@
 // repeat or at least three hits, shown to two or more distinct
 // clients, each with the target pack and marked as a rule to be
 // rewritten by the lead. Client scope, client ids and evidence are
-// dropped. The lead turns candidates into
-// briefs; a pack changes only through the pack checks and review.
+// dropped. Result traits held by three clients of one sector and channel
+// are listed apart (lib/result-trait-export.mjs). The lead turns
+// candidates into briefs; a pack changes only through the pack checks
+// and review.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { traitCandidates } from './lib/result-trait-export.mjs';
 
 const HELP = `Usage: node tools/lessons-export.mjs LESSONS.json [--out FILE]
 
@@ -51,7 +54,8 @@ function main(argv) {
     return argv.length === 0 ? 1 : 0;
   }
   const i = argv.indexOf('--out');
-  const input = argv.find((a, k) => !a.startsWith('--') && k !== i + 1);
+  const input = argv.find((a, k) => !a.startsWith('--')
+    && (i < 0 || k !== i + 1));
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
     '..');
   const out = i >= 0 ? argv[i + 1] : path.join(os.tmpdir(),
@@ -61,10 +65,14 @@ function main(argv) {
     console.error('refused: the output must lie outside the repository');
     return 1;
   }
-  const cands = candidates(JSON.parse(fs.readFileSync(input, 'utf8')));
-  fs.writeFileSync(out, JSON.stringify({ candidates: cands }, null, 2)
-    + '\n');
-  console.log(`${cands.length} candidate(s) written to ${out}`);
+  const all = JSON.parse(fs.readFileSync(input, 'utf8'));
+  const cands = candidates(all);
+  const list = Array.isArray(all) ? all : (all?.items ?? []);
+  const traits = traitCandidates(list);
+  fs.writeFileSync(out, JSON.stringify({ candidates: cands,
+    traitCandidates: traits }, null, 2) + '\n');
+  console.log(`${cands.length} candidate(s) and ${traits.length} trait `
+    + `candidate(s) written to ${out}`);
   return 0;
 }
 

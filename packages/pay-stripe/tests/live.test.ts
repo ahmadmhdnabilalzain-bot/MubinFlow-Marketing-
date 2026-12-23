@@ -19,7 +19,7 @@ describe.skipIf(!live)("live: Stripe", () => {
       successUrl: "https://example.test/ok",
       cancelUrl: "https://example.test/no",
       lines: [{ description: "Live proof", quantity: 1, unit: 1_000 },
-        { description: "VAT 5%", quantity: 1, unit: 50 }] });
+        { description: "Ad boosting", quantity: 1, unit: 50 }] });
     expect(r.ok).toBe(true);
     expect(JSON.stringify(r)).not.toContain(key);
   });

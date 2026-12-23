@@ -161,6 +161,21 @@ describe("google ads refusals", () => {
     expect(r).toMatchObject({ ok: false, code: "not-connected" });
     expect(apiCalls(x.seen)).toHaveLength(0);
   });
+  it("sends no developer token and is not refused when none is set",
+    async () => {
+      const { run } = await rig();
+      const x = run(search([]));
+      const o: any = { ...x.o };
+      delete o.developerTokenRef;
+      const r: any = await adsRead(o).campaigns("c", R);
+      expect(r.ok).not.toBe(false);
+      const calls = apiCalls(x.seen) as any[];
+      expect(calls.length).toBeGreaterThan(0);
+      for (const c of calls) {
+        expect(JSON.stringify(c.headers ?? {}).toLowerCase())
+          .not.toContain("developer-token");
+      }
+    });
   it("maps quota and access answers, with no secret in them",
     async () => {
       const { run, s, dev, clock } = await rig() as any;

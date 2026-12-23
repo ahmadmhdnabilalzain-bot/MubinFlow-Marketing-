@@ -1,0 +1,21 @@
+4qp live run, 2026-12-22: the real `marketing-host app` command against a
+real PostgreSQL 16, example configuration, no client, no paid call.
+
+First life (stopped after 75 s): "app up", no error lines. Every runner
+step claimed its slot and ended "done": scheduler, paid, jobs,
+ads-replies, delivery, lessons-export, site-bar, mail-outbox,
+renewal-notice, notify-watch. The service tick wrote its heartbeat and
+its job states (actions-due, support-answer, rival-study, trend-watch,
+pacing-week, disk-clean).
+
+Second life (same database, stop signal after 45 s): exit 0 in 2 s, no
+error lines. Heartbeats: first life stopped at tick 3, second life
+stopped at tick 2.
+
+Two hosts at once (one PostgreSQL 16 database, both `app`, 70 s), with
+the one-host tick lease: no error lines, both exit 0 on the stop signal.
+Lease rows: tick-done noted, tick-until released (epoch) by its last
+holder. Both hosts ticked (3 each), taking turns; the tick-watch step
+claimed one slot for each five minutes, once for the two hosts. The
+silence alert is shown by host-prod tests/tick-lease.test.ts (a clock is
+moved; no real ten-minute silence was waited for).

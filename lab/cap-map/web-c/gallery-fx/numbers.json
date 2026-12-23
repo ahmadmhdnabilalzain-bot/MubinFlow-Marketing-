@@ -1,0 +1,68 @@
+{
+  "masonry-1440": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "masonry-375": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "masonry-1440-reduced": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "expand-1440": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "expand-375": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "expand-1440-reduced": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "panels-1440": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "panels-375": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "panels-1440-reduced": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "masonry-1440-rtl": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  },
+  "panels-1440-rtl": {
+    "cls": 0,
+    "images": 12,
+    "withAlt": 12,
+    "errors": []
+  }
+}

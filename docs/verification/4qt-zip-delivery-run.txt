@@ -1,0 +1,213 @@
+LEDGER 4qt live scenario run (2026-12-20): stubbed client, no host.
+Run: npx vitest run tests/marketing/zip-scenario.test.ts (packages/marketing)
+
+=== ZIP LISTING ===
+ar.html  (63 bytes)
+assets/logo.svg  (6 bytes)
+assets/style.css  (14 bytes)
+index.html  (73 bytes)
+README.txt  (729 bytes)
+=== README.txt ===
+Rimal Cafe
+
+This is your website. When you get a host, tell us and we will connect it for you.
+
+What is inside:
+  index.html and the pages: your website, ready to upload
+  assets/: the pictures, fonts and scripts the pages use
+  README.txt: this note
+
+Files:
+  ar.html
+  assets/logo.svg
+  assets/style.css
+  index.html
+
+To put it online, upload every file to your host, keeping the folders as they are.
+
+========================================
+
+هذا هو موقعك. عندما تحصل على استضافة، أخبرنا وسنربطه لك.
+
+محتويات الملف:
+  index.html وبقية الصفحات: موقعك جاهز للرفع
+  assets/: الصور والخطوط والملفات التي تستخدمها الصفحات
+  README.txt: هذه الملاحظة
+
+لنشره على الإنترنت، ارفع كل الملفات إلى استضافتك مع الإبقاء على المجلدات كما هي.
+
+=== CLIENT RECORD ===
+{
+ "client": "rimal-cafe",
+ "number": "C-0042",
+ "orders": [
+  {
+   "job": "C-0042-J001",
+   "kind": "website",
+   "title": "Site",
+   "openedAt": "2026-12-20T09:00:02.000Z",
+   "state": "closed",
+   "closedAt": "2026-12-20T09:00:16.000Z",
+   "history": [
+    {
+     "seq": 1,
+     "at": "2026-12-20T09:00:03.000Z",
+     "kind": "opened",
+     "what": "Job opened: Site"
+    },
+    {
+     "seq": 2,
+     "at": "2026-12-20T09:00:05.000Z",
+     "kind": "step-started",
+     "what": "operations-manager began sign-off, round 1"
+    },
+    {
+     "seq": 3,
+     "at": "2026-12-20T09:00:06.000Z",
+     "kind": "review-filed",
+     "what": "Floor gate, page v10, round 1: pass"
+    },
+    {
+     "seq": 4,
+     "at": "2026-12-20T09:00:08.000Z",
+     "kind": "client-approval",
+     "what": "Final version 10 approved by Layla"
+    },
+    {
+     "seq": 5,
+     "at": "2026-12-20T09:00:10.000Z",
+     "kind": "live-check",
+     "what": "Site bar of version 10 filed: 0 failing"
+    },
+    {
+     "seq": 6,
+     "at": "2026-12-20T09:00:12.000Z",
+     "kind": "hosting-recorded",
+     "what": "Hosting: none-yet, registrar not yet chosen, DNS at unknown"
+    },
+    {
+     "seq": 7,
+     "at": "2026-12-20T09:00:14.000Z",
+     "kind": "delivered",
+     "what": "Site delivered as a zip (C-0042-J001-v1.zip, no host yet)"
+    },
+    {
+     "seq": 8,
+     "at": "2026-12-20T09:00:15.000Z",
+     "kind": "follow-up",
+     "what": "Follow-up raised: no host yet; reminders at 30 and 90 days"
+    },
+    {
+     "seq": 9,
+     "at": "2026-12-20T09:00:16.000Z",
+     "kind": "closed",
+     "what": "Closed on our side: delivered, nothing waits on a host"
+    }
+   ],
+   "deliveries": [
+    {
+     "name": "C-0042-J001-v1.zip",
+     "at": "2026-12-20T09:00:13.000Z",
+     "sha256": "c62b1ec2050571db203918d905d2543f79a3493033847453aace660931c2817a",
+     "bytes": 1182,
+     "files": 5
+    }
+   ],
+   "host": "none-yet",
+   "revisions": {
+    "used": 0,
+    "included": 1,
+    "left": 1
+   },
+   "linkUp": {
+    "via": "hosting-answer",
+    "job": "C-0042-J001"
+   }
+  }
+ ],
+ "messages": [
+  {
+   "id": "C-0042-J001/delivery-v1",
+   "at": "2026-12-20T09:00:13.000Z",
+   "direction": "out",
+   "state": "queued",
+   "reason": "delivery",
+   "job": "C-0042-J001"
+  },
+  {
+   "id": "C-0042-J001/no-host-yet/reminder-30",
+   "at": "2027-01-20T09:00:17.000Z",
+   "direction": "out",
+   "state": "queued",
+   "reason": "reminder-30",
+   "job": "C-0042-J001"
+  },
+  {
+   "id": "C-0042-J001/no-host-yet/reminder-90",
+   "at": "2027-03-21T09:00:18.000Z",
+   "direction": "out",
+   "state": "queued",
+   "reason": "reminder-90",
+   "job": "C-0042-J001"
+  }
+ ],
+ "followUps": [
+  {
+   "id": "C-0042-J001/no-host-yet",
+   "client": "rimal-cafe",
+   "jobNumber": "C-0042-J001",
+   "kind": "no-host-yet",
+   "state": "open",
+   "raisedAt": "2026-12-20T09:00:13.000Z",
+   "reminders": [
+    {
+     "afterDays": 30,
+     "dueAt": "2027-01-19T09:00:13.000Z",
+     "queuedAt": "2027-01-20T09:00:17.000Z",
+     "message": "C-0042-J001/no-host-yet/reminder-30"
+    },
+    {
+     "afterDays": 90,
+     "dueAt": "2027-03-20T09:00:13.000Z",
+     "queuedAt": "2027-03-21T09:00:18.000Z",
+     "message": "C-0042-J001/no-host-yet/reminder-90"
+    }
+   ]
+  }
+ ],
+ "openFollowUps": [
+  {
+   "id": "C-0042-J001/no-host-yet",
+   "client": "rimal-cafe",
+   "jobNumber": "C-0042-J001",
+   "kind": "no-host-yet",
+   "state": "open",
+   "raisedAt": "2026-12-20T09:00:13.000Z",
+   "reminders": [
+    {
+     "afterDays": 30,
+     "dueAt": "2027-01-19T09:00:13.000Z",
+     "queuedAt": "2027-01-20T09:00:17.000Z",
+     "message": "C-0042-J001/no-host-yet/reminder-30"
+    },
+    {
+     "afterDays": 90,
+     "dueAt": "2027-03-20T09:00:13.000Z",
+     "queuedAt": "2027-03-21T09:00:18.000Z",
+     "message": "C-0042-J001/no-host-yet/reminder-90"
+    }
+   ]
+  }
+ ]
+}
+=== FOLLOW-UP SCHEDULE ===
+no-host-yet open: day 30 due 2027-01-19T09:00:13.000Z queued 2027-01-20T09:00:17.000Z (C-0042-J001/no-host-yet/reminder-30)
+no-host-yet open: day 90 due 2027-03-20T09:00:13.000Z queued 2027-03-21T09:00:18.000Z (C-0042-J001/no-host-yet/reminder-90)
+=== QUEUED MESSAGES ===
+C-0042-J001/delivery-v1 [queued] EN: Your website Rimal Cafe is finished. Download it from your order page. This is your website. When you get a host, tell us and we will connect it for you.
+    AR: موقعك Rimal Cafe جاهز. حمّله من صفحة طلبك. هذا هو موقعك. عندما تحصل على استضافة، أخبرنا وسنربطه لك.
+C-0042-J001/no-host-yet/reminder-30 [queued] EN: It has been 30 days since we delivered your website (C-0042-J001). Whenever you have a host, tell us and we will help you connect it. There is nothing else to do until then.
+    AR: مرّت 30 يومًا على تسليم موقعك (C-0042-J001). متى حصلت على استضافة، أخبرنا وسنساعدك في ربط الموقع. لا شيء مطلوب منك قبل ذلك.
+C-0042-J001/no-host-yet/reminder-90 [queued] EN: It has been 90 days since we delivered your website (C-0042-J001). Whenever you have a host, tell us and we will help you connect it. There is nothing else to do until then.
+    AR: مرّت 90 يومًا على تسليم موقعك (C-0042-J001). متى حصلت على استضافة، أخبرنا وسنساعدك في ربط الموقع. لا شيء مطلوب منك قبل ذلك.
+

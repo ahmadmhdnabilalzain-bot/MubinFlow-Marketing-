@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dueSlot, JOBS } from "../src/jobs-table";
 import { createService } from "../src/service";
 import { memoryRecords } from "../src/records";
+import { queuedMessages } from "../src/client-messages";
 import type { JobState } from "../src/jobs";
 import {
   addClient, fakeJobs, jobsOnly, movingClock, open, operatorItems,
@@ -43,6 +44,9 @@ describe("the table of jobs", () => {
       .toBe("2026-12-07");
   });
 });
+
+// longer than any old ceiling: the team reads it whole
+const LONG = `the reader refused ${"because ".repeat(60)}of-the-end`;
 
 describe("the jobs, run by the service", () => {
   it("a daily read happens at its hour, once, for the day before",
@@ -96,7 +100,7 @@ describe("the jobs, run by the service", () => {
       const p = await open({ clock: c.clock });
       await addClient(p, "demo-bakery");
       const j = fakeJobs((w) => w === "trend" ? { ok: false, code: "failed",
-        message: "the reader refused" } : { ok: true });
+        message: LONG } : { ok: true });
       const rec = memoryRecords();
       const s = createService({ host: jobsOnly(p), jobs: j.ports,
         records: rec });
@@ -120,7 +124,19 @@ describe("the jobs, run by the service", () => {
       const last = await state();
       expect(last?.state).toBe("gave-up");
       expect(last?.lastError).toContain("refused");
-      expect(await operatorItems(p)).toBe(1);
+      const filed = await rec.get<{ reasons: string[] }>("senior-queue",
+        `demo-bakery/triage/trend-watch/${last?.slot}`);
+      expect(filed?.reasons[0]).toContain(LONG);
+      expect(await operatorItems(p)).toBe(0);
+      const t = await rec.get<{ seat: string }>("triage",
+        `demo-bakery/trend-watch/${last?.slot}`);
+      expect(t?.seat).toBe("operations-manager");
+      const told = await queuedMessages(rec, "demo-bakery");
+      expect(told.length).toBe(1);
+      expect(told[0]!.en).toContain("in about 1 hour");
+      expect(told[0]!.en).not.toMatch(/\d{4}-\d{2}-\d{2}|\bdays?\b/);
+      expect((t as { expectedMinutes?: number } | undefined)
+        ?.expectedMinutes).toBe(60);
       c.hours(5);
       await s.tick();
       expect(j.calls.trend.length).toBe(3);

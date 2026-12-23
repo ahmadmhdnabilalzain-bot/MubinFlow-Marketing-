@@ -5,7 +5,12 @@
 // clients (`studio/three-d/src/blender-runpod.ts`).
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { gatedFetch } from "../../../../tools/lib/usage.mjs";
+import { bookEnd, gatedFetch } from "../../../../tools/lib/usage.mjs";
+import {
+  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
+  scope, unknownWords, type Claim,
+} from "../../../../tools/lib/paid-jobs.mjs";
+import { limitedFetch } from "../../../../tools/lib/within.mjs";
 import { compileScene, type RenderJob } from "./job";
 import type { Manifest, RenderOutput } from "./runner";
 import type { SceneSpec } from "./spec";
@@ -22,6 +27,13 @@ export interface StudioDeps {
   sleep?: (ms: number) => Promise<void>;
   /** Most milliseconds to wait for the job; 900,000 if unset. */
   maxWaitMs?: number;
+  /** Most milliseconds for one call; 120,000 if unset. */
+  requestMs?: number;
+  /** Where open jobs are recorded; the home folder if unset and no
+   * `fetch` is given. */
+  jobs?: string;
+  /** Whose scene it is: one client never collects another's. */
+  client?: string;
 }
 
 interface Out { name: string; kind: string; text?: string;
@@ -31,7 +43,9 @@ interface Status { status?: string; error?: string;
 
 async function call(d: StudioDeps, method: string, url: string,
   body?: object): Promise<any> {
-  const res = await (d.fetch ?? gatedFetch)(url, { method, headers: {
+  const f = limitedFetch(d.fetch ?? gatedFetch, d.requestMs ?? 120_000,
+    "runpod");
+  const res = await f(url, { method, headers: {
     authorization: `Bearer ${d.key}`, "content-type": "application/json" },
   ...(body ? { body: JSON.stringify(body) } : {}) });
   const text = await res.text();
@@ -45,9 +59,17 @@ async function call(d: StudioDeps, method: string, url: string,
 async function finished(d: StudioDeps, id: string): Promise<Status> {
   const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
   const base = `${BASE}/${d.endpointId}`;
-  let spent = 0, gap = 1000;
+  let spent = 0, gap = 1000, failed = 0;
   for (;;) {
-    const s: Status = await call(d, "GET", `${base}/status/${id}`);
+    let s: Status = {};
+    try {
+      s = await call(d, "GET", `${base}/status/${id}`);
+      failed = 0;
+    } catch (e) {
+      // the job runs on and is paid: a dropped read is read again
+      if (/HTTP 404|accept the key/.test((e as Error).message)
+        || ++failed >= 5) throw e;
+    }
     if (s.status && END.includes(s.status)) return s;
     if (spent >= (d.maxWaitMs ?? 900_000)) {
       await call(d, "POST", `${base}/cancel/${id}`).catch(() => undefined);
@@ -75,25 +97,68 @@ export function sceneJob(job: RenderJob) {
     files: { "job.json": JSON.stringify(job) }, collect: "out" };
 }
 
+/** The end of the job for this scene: one already sent is read, not
+ * sent again, unless the provider no longer has it. */
+async function end(d: StudioDeps, input: object, open: Claim):
+Promise<{ id: string; s: Status }> {
+  const had = open.rec?.id;
+  if (had) {
+    try { return { id: had, s: await finished(d, had) }; } catch (e) {
+      if (!/HTTP 404/.test((e as Error).message)) throw e;
+    }
+  }
+  let sub;
+  // noted before it is sent: a run killed now does not buy it again
+  open.put({ unknown: true });
+  try {
+    sub = await call(d, "POST", `${BASE}/${d.endpointId}/run`, { input,
+      policy: { executionTimeout: d.maxWaitMs ?? 900_000,
+        ttl: 1_800_000 } });
+  } catch (e) {
+    if (!mayHaveBeenTaken(e)) open.drop();
+    throw e;
+  }
+  const id = String(sub.id);
+  open.put({ id, keepMs: 2 * 3_600_000 });
+  return { id, s: await finished(d, id) };
+}
+
 /** The whole path on the GPU studio: spec in, files and manifest out. */
 export async function renderSceneRemote(spec: SceneSpec, outDir: string,
   d: StudioDeps): Promise<RenderOutput> {
   const refused = remoteRefusal(spec);
   if (refused) throw new Error(refused);
   const job = compileScene(spec);
-  const base = `${BASE}/${d.endpointId}`;
-  const sub = await call(d, "POST", `${base}/run`, { input: sceneJob(job),
-    policy: { executionTimeout: d.maxWaitMs ?? 900_000,
-      ttl: 1_800_000 } });
-  const s = await finished(d, String(sub.id));
-  if (s.status !== "COMPLETED" || !s.output?.ok) {
-    throw new Error(`runpod blender ${sub.id} ended ${s.status}: ${
-      String(s.output?.error ?? s.error ?? "no reason given")
-        .slice(0, 400)}`);
+  const jobs = d.jobs ?? (d.fetch ? undefined : paidJobsDir());
+  const input = sceneJob(job);
+  const key = jobs ? jobKey("scene", scope(d.client), d.endpointId, input)
+    : "";
+  const open = claim(jobs, key);
+  if (open.busy) throw new Error(inProgress("this scene"));
+  try {
+    if (heldUnknown(open.rec)) throw new Error(unknownWords(jobs!, key));
+    const { id, s } = await end(d, input, open);
+    if (s.status !== "COMPLETED" || !s.output?.ok) {
+      const why = `runpod blender ${id} ended ${s.status}: ${
+        String(s.output?.error ?? s.error ?? "no reason given")
+          .slice(0, 400)}`;
+      open.drop();
+      bookEnd(id, { ok: false, reason: why });
+      throw new Error(why);
+    }
+    const out = written(s, job, outDir);
+    open.drop();
+    return out;
+  } finally {
+    open.done();
   }
+}
+
+/** The files of a finished job, written, and its manifest. */
+function written(s: Status, job: RenderJob, outDir: string): RenderOutput {
   mkdirSync(outDir, { recursive: true });
-  for (const f of s.output.files ?? []) writeOut(outDir, f);
-  const manifest = JSON.parse(readText(s.output.files ?? [],
+  for (const f of s.output?.files ?? []) writeOut(outDir, f);
+  const manifest = JSON.parse(readText(s.output?.files ?? [],
     "manifest.json")) as Manifest;
   return { job, manifest, dir: outDir };
 }

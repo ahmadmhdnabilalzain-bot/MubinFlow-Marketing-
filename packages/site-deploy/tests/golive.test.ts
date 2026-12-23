@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   backUp, buildHandover, checkRemoval, deleteDue, forgetAccess,
-  freeChecks, goLive, hashFiles, hashOf, isFresh, preLaunchGate,
+  freeChecks, goLive, hashFiles, fingerprintOf, isFresh, preLaunchGate,
   PRE_LAUNCH, smokeTest, type ReleaseRecord,
 } from "../src";
 import type { GoLiveInput, PreLaunch } from "../src/golive";
@@ -16,12 +16,12 @@ const pass: PreLaunch = Object.fromEntries(PRE_LAUNCH.map((c) =>
 const files = [file("index.html", "<h1>Demo Bakery</h1>")];
 const release = (): ReleaseRecord => ({ classId:
   "publish-page-or-site-change", by: "client-owner", at: "t",
-planHash: hashOf(files.map((f) => [f.path, f.bytes.length])) });
+planHash: fingerprintOf(files, null) });
 const record = (over = {}) => ({ takenAt: "2026-12-12T20:30:00Z",
   hash: "h", fileCount: 0, limits: [], liveRef: "dpl_old",
   rehearsal: { state: "platform-rollback" as const }, ...over });
 const input = (over: Partial<GoLiveInput> = {}): GoLiveInput => ({
-  host: hostRef("vercel"), files, backup: { files: [], notes: [],
+  host: hostRef("vercel"), files, config: null, backup: { files: [], notes: [],
     limits: [], liveRef: "dpl_old" }, record: record(), release: release(),
   preLaunch: pass, stagingProved: true, now: NOW,
   smoke: { base: "https://demobakery.example", pages: ["/", "/contact"],
@@ -40,6 +40,15 @@ describe("the free checks before any write", () => {
       expect(preLaunchGate(bare)).toMatchObject({
         message: "no evidence: mail" });
     });
+  it("refuse a site that fails an SEO or GEO gate (4tc)", () => {
+    const bad = { ...pass, "seo-geo": { pass: false,
+      evidence: "robots-bots: OAI-SearchBot is blocked" } };
+    expect(preLaunchGate(bad)).toMatchObject({ ok: false,
+      message: "failed: seo-geo" });
+    const none = { ...pass }; delete none["seo-geo"];
+    expect(preLaunchGate(none)).toMatchObject({
+      message: "not run: seo-geo" });
+  });
   it("refuse each missing piece, each naming what to do", () => {
     const some = { ...pass }; delete some["phones"];
     const cases: [Partial<GoLiveInput>, string][] = [
@@ -56,6 +65,19 @@ describe("the free checks before any write", () => {
         code });
     }
     expect(freeChecks(input()).ok).toBe(true);
+  });
+  it("refuse a release of another build of the same size (W-GO-LIVE)",
+    () => {
+      const other = [file("index.html", "<h1>Demo Cakery</h1>")];
+      expect(freeChecks(input({ files: other })))
+        .toMatchObject({ ok: false, code: "release-stale" });
+    });
+  it("refuse a build that still lacks an address, naming it", () => {
+    const needs = file("golive-needs.json", JSON.stringify({ missing:
+      ["the inbox of the contact form (the setting SITE_FORM_INBOX)"] }));
+    expect(freeChecks(input({ files: [...files, needs] })))
+      .toMatchObject({ ok: false, code: "not-connected",
+        message: expect.stringContaining("SITE_FORM_INBOX") });
   });
   it("write nothing when they fail", async () => {
     const { http, seen } = scripted();
@@ -90,7 +112,7 @@ describe("going live", () => {
       const { http, seen } = scripted(...vercel, site(false));
       const r = await goLive(opts(http), input());
       expect(r).toMatchObject({ ok: false, code: "rolled-back",
-        next: "operator" });
+        next: "triage" });
       expect(seen.at(-1)?.url).toContain("/promote/dpl_old");
     });
   it("rolls back when the 60-minute watch sees a failure", async () => {
@@ -106,14 +128,14 @@ describe("going live", () => {
     expect(r).toMatchObject({ ok: false, code: "rolled-back" });
     expect(slept[0]).toBe(900_000);
   });
-  it("sends a failed rollback of a first launch to the operator",
+  it("sends a failed rollback of a first launch to the triage seat",
     async () => {
       const { http } = scripted(...vercel.slice(0, 1), site(false));
       const r = await goLive(opts(http), input({ backup: { files: [],
         notes: [], limits: [] } }));
       expect(r).toMatchObject({ ok: false, code: "rolled-back",
-        next: "operator" });
-      if (!r.ok) expect(r.message).toContain("operator restores");
+        next: "triage" });
+      if (!r.ok) expect(r.message).toContain("triage seat restores");
     });
   it("smoke test names a missing marker and an unreachable page",
     async () => {
@@ -192,7 +214,7 @@ describe("hand-over and revoke", () => {
       const { http, seen } = scripted(...probe);
       const r = await checkRemoval(opts(http), hostRef("vercel"));
       expect(r).toMatchObject({ ok: true,
-        removal: { state: "still-active" }, tell: ["client", "operator"] });
+        removal: { state: "still-active" }, tell: ["client", "triage"] });
       expect(seen.every((x) => x.method === "GET")).toBe(true);
     });
   it("reports unknown when the host is down, for another try",
@@ -216,4 +238,25 @@ describe("hand-over and revoke", () => {
       expect(v.forgotten).toEqual(["secret:site-host:abcd1234"]);
       expect(CLIENT).toBe("demo-bakery");
     });
+});
+
+describe("a site with a contact form", () => {
+  const form = [...files, file("contact.html",
+    '<form action="/api/forms/contact" method="post">')];
+  const withForm = input({ files: form, release: { ...release(), planHash:
+    fingerprintOf(form, null) } });
+  it("is not switched with no form server address", async () => {
+    const { http, seen } = scripted();
+    const r = await goLive(opts(http), withForm);
+    expect(r).toMatchObject({ ok: false, code: "not-connected" });
+    expect(seen).toHaveLength(0);
+  });
+  it("is not switched when the server part does not answer", async () => {
+    const { http, seen } = scripted(() => reply(404, {}));
+    const r = await goLive(opts(http), { ...withForm,
+      formServer: "https://forms.demo.example" });
+    expect(r).toMatchObject({ ok: false, code: "not-connected" });
+    expect(seen.map((s) => s.url))
+      .toEqual(["https://forms.demo.example/api/forms/contact"]);
+  });
 });

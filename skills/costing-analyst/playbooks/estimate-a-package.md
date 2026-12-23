@@ -52,9 +52,9 @@ durations, periods); the client's plan of post types if one exists; the
   ([service lines](../frameworks/service-route-lines.md)); each
   service's price is its own fixed price; the bundle price is the sum
   of those prices. No bundle discount (LEDGER 4cl, 4ml).
-- **Campaigns are paid ads management** (LEDGER 4hq, 4ml): AED 3,000 a
-  period with the daily replies, never worked from the campaigns
-  service's cost lines (profile audit, build, launch, optimise,
+- **Campaigns are ads management** (LEDGER 4un, 4uo): the price is not
+  set, it is quoted, with the daily replies, never worked from the
+  campaigns service's cost lines (profile audit, build, launch, optimise,
   report). Those lines are our cost, shown with the margin.
 - Ad spend is the client's own money on its own ad account and never
   appears on the agency's invoice. Other pass-throughs stay at cost,

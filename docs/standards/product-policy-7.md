@@ -42,25 +42,25 @@ search-optimisation, search-keywords, email-and-messaging, conversion, website.
 
 #### `client-brief`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: intake.
-Needs: proposal (came-by-proposal).
+Needs: proposal-draft (came-by-proposal).
 
 #### `access-checklist`
 Service: always. Cadence: once.
-Client approval: none. Release: yes, by person.
+Client approval: none. Release: yes, by agent (account-manager).
 Screen: setup.
 Needs: client-brief.
 
 #### `onboarding-pack`
 Service: always. Cadence: once.
-Client approval: none. Release: yes, by person.
+Client approval: none. Release: yes, by agent (account-manager).
 Screen: setup.
 Needs: client-brief, access-checklist.
 
 #### `arabic-brand-sheet`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: strategy.
 Needs: client-brief, marketing-strategy (logo-not-sold-alone).
 
@@ -90,7 +90,7 @@ Needs: client-brief.
 
 #### `agency-recommendation`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: recommendation.
 Needs: client-brief, assessment-social, assessment-copy, assessment-design,
 assessment-arabic, marketing-strategy, content-calendar, cost-model, win-plan
@@ -121,7 +121,7 @@ Needs: client-brief.
 
 #### `marketing-strategy`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: strategy.
 Needs: client-brief, research-dossier.
 
@@ -145,7 +145,7 @@ Needs: client-brief, access-checklist, agency-recommendation.
 
 #### `budget-allocation`
 Service: always. Cadence: monthly.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: marketing-strategy.
 
@@ -172,17 +172,18 @@ Needs: none.
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
-Needs: client-brief, proposal, marketing-strategy.
+Needs: client-brief, proposal-draft, marketing-strategy.
 
-#### `change-order`
+#### `request-routing`
 Service: always. Cadence: on-event.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: change.
-Needs: proposal, roadmap-90d, work-request, service-plan (service-sold-alone).
+Needs: proposal-draft, roadmap-90d, work-request, service-plan
+(service-sold-alone).
 
 #### `brand-guidelines`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: strategy.
 Needs: marketing-strategy (logo-not-sold-alone), research-dossier
 (logo-not-sold-alone), arabic-brand-sheet (piece-carries-arabic),
@@ -191,7 +192,7 @@ logo-routes (logo-sold-alone).
 
 #### `creative-direction`
 Service: always. Cadence: monthly.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: marketing-strategy, content-pillars, research-dossier, brand-guidelines,
 work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic),
@@ -220,7 +221,7 @@ Needs: none.
 #### `copy-deliverable`
 Service: always. Cadence: per-campaign.
 Client approval: unless-standing, waived by released-content-calendar,
-approved-message-flow, released-paid-plan. Release: yes, by person.
+approved-message-flow, released-paid-plan. Release: yes, by client.
 Screen: batch.
 Needs: creative-brief, creative-direction, brand-guidelines, arabic-brand-sheet
 (piece-carries-arabic).
@@ -228,7 +229,7 @@ Needs: creative-brief, creative-direction, brand-guidelines, arabic-brand-sheet
 #### `design-deliverable`
 Service: always. Cadence: per-campaign.
 Client approval: unless-standing, waived by released-content-calendar,
-released-paid-plan. Release: yes, by person.
+released-paid-plan. Release: yes, by client.
 Screen: batch, handover.
 Needs: creative-brief, creative-direction, brand-guidelines,
 agency-recommendation, copy-deliverable (asset-carries-copy), generation-plan
@@ -275,7 +276,7 @@ Needs: rough-cut.
 
 #### `video-deliverable`
 Service: always. Cadence: per-campaign.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: batch.
 Needs: production-plan, rough-cut, grade-pass, sound-pass, composite-pass
 (piece-needs-compositing), copy-deliverable (asset-carries-copy),

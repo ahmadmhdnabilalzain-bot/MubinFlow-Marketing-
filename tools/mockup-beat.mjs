@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Mockup beat (LEDGER 4oa, 4nt): each of our mockups is drawn beside
 // the rival's render of the same kind of piece and judged blind by the
 // floor judge's seat (Claude, org/runtime.json, metered). Only pages
@@ -41,6 +42,15 @@ export function rivalStill(page, out) {
   return out;
 }
 
+/** Our mockup drawn in an open browser, which is closed whatever
+ * happens: a browser left open keeps a failed run from ending. */
+export async function drawStage({ browser, page }, id, pose) {
+  try {
+    return await page.evaluate(([i, q]) => globalThis.LIVE.shoot(i, q,
+      804, 880), [id, pose]);
+  } finally { await browser.close(); }
+}
+
 async function ours(id, out) {
   const { bundle, openPage } = await import(
     '../packages/mockup-studio/live/bundle.ts');
@@ -49,10 +59,7 @@ async function ours(id, out) {
   const p = m.marketingPose(model.poses[0]);
   const s = { tilt: p.tilt, turn: p.turn, lean: p.lean, zoom: p.zoom,
     perspective: p.perspective, mood: model.mood, frame: 'fill' };
-  const { browser, page } = await openPage(await bundle());
-  const url = await page.evaluate(([i, q]) => globalThis.LIVE.shoot(i, q,
-    804, 880), [id, s]);
-  await browser.close();
+  const url = await drawStage(await openPage(await bundle()), id, s);
   fs.writeFileSync(out, Buffer.from(url.split(',')[1], 'base64'));
   return out;
 }

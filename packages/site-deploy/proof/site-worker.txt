@@ -1,0 +1,18 @@
+script bytes: 981301
+ok   stage not set, form: 503 {"ok":false,"code":"not-connected"}
+ok   nothing counted when refused: []
+ok   preview send: 200 {"ok":true,"notice":"Thank you. We have your message.","receipt":{"formId":"contact","submissionId":"proof-0001","at":"2
+ok   spam trap filled: 422 {"ok":false,"code":"spam","notice":"We could not accept this message.","message":"We could not accept this message.","re
+ok   no consent: 422 {"ok":false,"code":"no-consent","notice":"Please tick the box to agree before sending.","message":"Please tick the box t
+ok   other site: 403 {"ok":false}
+ok   click in preview: 204 
+ok   unknown event: 422 {"ok":false}
+ok   preview sends are kept apart, marked TEST: ["TEST contact_request_sent|product=insurance-brokers|language=en 1","TEST marketing_start_clicked|language=ar 1"]
+ok   longest Arabic message: 200 {"ok":true,"notice":"Thank you. We have your message.","receipt":{"formId":"contact","submissionId":"proof-0004","at":"2
+ok   a forged subject: 422 {"ok":false,"code":"invalid-input"}
+ok   a huge body: 400 {"ok":false,"code":"invalid-input"}
+ok   a long click id: 422 {"ok":false}
+ok   one connection over the limit: 429 {"ok":false,"code":"rate-limited"}
+ok   20 at once, one repeat, one Arabic: ["marketing_start_clicked|language=ar 1","marketing_start_clicked|language=en 20"]
+ok   go-live test, no mail: {"handler":"mf-form-server","ready":false}
+all passed

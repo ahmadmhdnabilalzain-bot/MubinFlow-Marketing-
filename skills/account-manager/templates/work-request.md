@@ -12,7 +12,7 @@ is in [Brief standard](../checklists/brief-standard.md). Process:
 - Version: v<n>, YYYY-MM-DD
 - Author: `account-manager`
 - Status: draft | in review | changes requested | superseded
-- Built from: `client-brief` v<n>, `proposal` v<n>, `roadmap-90d` v<n>
+- Built from: `client-brief` v<n>, `proposal-draft` v<n>, `roadmap-90d` v<n>
 
 ## Request
 Sender (name and role); date (YYYY-MM-DD); channel; then the client's words,
@@ -29,7 +29,7 @@ one message; call to action; mandatories (what must appear); exclusions.
 ## Scope check
 Result: in scope | in scope over volume | out of scope. Scope line: quoted.
 Source: document and section. Use by this request: the quantity it takes.
-Change order: the `change-order` id, or "none" when the result is in scope.
+New order: the `request-routing` id, or "none" when the result is in scope.
 
 ## Constraints
 Delivery date, review date, live date (YYYY-MM-DD); hours; media budget (AED

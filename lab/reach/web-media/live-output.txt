@@ -1,0 +1,56 @@
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+run: {"ok":true,"doc":{"envelope":{"artifact":"website-build","client":"stand-in-dar-oud","version":1,"date":"2026-12-21","author":"web-developer","status":"in-review","builtFrom":[],"reviews":[],"openItems":[],"handOff":[]},"body":{"round":{"round":1,"stagingUrl":"build/index.html","buildReference":{"ref":"build of INT-w-reach-web-assemble","date":"2026-12-21"},"pages":[{"path":"/","lang":"en","dir":"ltr","state":"new"}],"changedSinceLastRound":{"notApplicable":"the first round"}},"buildAndTests":{"checks":[{"check":"Page kept after the build gates","result":"pass","evidence":"doctype, language, t
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["explode-product","screen-device","hls-film"],"runtimeGzip":406224,"hash":"sha256-XxnBSrH//sUYqCfgxblKU1Mr4TZp5TV4K/T6S6jOCMA="},"layer":{"files":["robots.txt","sitemap.xml","llms.txt","llms-full.txt","404.html"],"pages":1,"renamed":1},"costUsd":0.2504017,"model":"claude-sonnet-5-5"}
+
+390 px, normal: console errors 0
+  frames: draws 1288, frames that drew 320, in the last second 0; mounted 3/3, runtime says reduced=false
+  in view: explode-product: draws 1075, frames in the last second 60, explode progress 1.000, at 0, 900, 1800 px down: 0.000 / 0.500 / 1.000
+  in view: screen-device: draws 211, frames in the last second 60, video 4/playing/1.79s
+  in view: hls-film: draws 2, frames in the last second 0, video 4/playing/1.70s, film playing
+  explode-product: state mounted, canvases 1, text 118 chars, 294x900px, shown true, data {"mfBlock":"explode-product","mfAt":"0","mfProps":"{\"glbUrl\":\"assets/explode.glb\",\"prefix\":\"\",\"outline\":false,\"spread\":1,\"stagger\":0.5,\"mode\":\"pin\"}","block":"explode","form":"phone","ready":"true","mfState":"mounted","explodeProgress":"1.000","outline":"false","video":null}
+  screen-device: state mounted, canvases 1, text 67 chars, 294x228px, shown true, data {"mfBlock":"screen-device","mfAt":"1","mfProps":"{\"glbUrl\":\"assets/phone.glb\",\"screen\":\"Screen\",\"video\":\"assets/loop.mp4\",\"videoPhone\":\"assets/loop.mp4\",\"poster\":\"assets/dar-oud-burner.png\",\"sway\":0}","block":"screen","form":"phone","ready":"true","mfState":"mounted","video":"4/paused/1.80s"}
+  hls-film: state mounted, canvases 0, text 46 chars, 294x165px, shown true, data {"mfBlock":"hls-film","mfAt":"2","mfProps":"{\"base\":\"assets/film/\",\"master\":\"assets/film/master.m3u8\",\"poster\":\"assets/film/dar-al-oud-bakhoor-being-blended-by-hand-at-dar-al-oud-in-deira.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","hls":"playing","video":"4/playing/1.70s"}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 14, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  in view: explode-product: draws 0, frames in the last second 0, explode progress 0.000, at 0, 900, 1800 px down: 0.000 / 0.000 / 0.000
+  in view: screen-device: draws 0, frames in the last second 0
+  in view: hls-film: draws 0, frames in the last second 0, video 0/paused/0.00s
+  explode-product: state mounted, canvases 1, text 118 chars, 294x900px, shown true, data {"mfBlock":"explode-product","mfAt":"0","mfProps":"{\"glbUrl\":\"assets/explode.glb\",\"prefix\":\"\",\"outline\":false,\"spread\":1,\"stagger\":0.5,\"mode\":\"pin\"}","block":"explode","form":"still","explodeProgress":"0.000","outline":"false","ready":"true","mfState":"mounted","video":null}
+  screen-device: state mounted, canvases 1, text 67 chars, 294x228px, shown true, data {"mfBlock":"screen-device","mfAt":"1","mfProps":"{\"glbUrl\":\"assets/phone.glb\",\"screen\":\"Screen\",\"video\":\"assets/loop.mp4\",\"videoPhone\":\"assets/loop.mp4\",\"poster\":\"assets/dar-oud-burner.png\",\"sway\":0}","block":"screen","form":"still","ready":"true","mfState":"mounted","video":null}
+  hls-film: state mounted, canvases 0, text 56 chars, 294x165px, shown true, data {"mfBlock":"hls-film","mfAt":"2","mfProps":"{\"base\":\"assets/film/\",\"master\":\"assets/film/master.m3u8\",\"poster\":\"assets/film/dar-al-oud-bakhoor-being-blended-by-hand-at-dar-al-oud-in-deira.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","video":"0/paused/0.00s"}
+
+390 px, no-script: console errors 0
+  explode-product: state null, canvases 0, text 98 chars, 294x253px, shown true
+  screen-device: state null, canvases 0, text 67 chars, 294x228px, shown true
+  hls-film: state null, canvases 0, text 46 chars, 294x239px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 1288, frames that drew 320, in the last second 0; mounted 3/3, runtime says reduced=false
+  in view: explode-product: draws 1075, frames in the last second 60, explode progress 1.000, at 0, 900, 1800 px down: 0.000 / 0.500 / 1.000
+  in view: screen-device: draws 211, frames in the last second 60, video 4/playing/1.80s
+  in view: hls-film: draws 2, frames in the last second 0, video 4/playing/1.72s, film playing
+  explode-product: state mounted, canvases 1, text 118 chars, 1008x900px, shown true, data {"mfBlock":"explode-product","mfAt":"0","mfProps":"{\"glbUrl\":\"assets/explode.glb\",\"prefix\":\"\",\"outline\":false,\"spread\":1,\"stagger\":0.5,\"mode\":\"pin\"}","block":"explode","form":"full","ready":"true","mfState":"mounted","explodeProgress":"1.000","outline":"false","video":null}
+  screen-device: state mounted, canvases 1, text 67 chars, 1008x301px, shown true, data {"mfBlock":"screen-device","mfAt":"1","mfProps":"{\"glbUrl\":\"assets/phone.glb\",\"screen\":\"Screen\",\"video\":\"assets/loop.mp4\",\"videoPhone\":\"assets/loop.mp4\",\"poster\":\"assets/dar-oud-burner.png\",\"sway\":0}","block":"screen","form":"full","ready":"true","mfState":"mounted","video":"4/paused/1.81s"}
+  hls-film: state mounted, canvases 0, text 46 chars, 1008x567px, shown true, data {"mfBlock":"hls-film","mfAt":"2","mfProps":"{\"base\":\"assets/film/\",\"master\":\"assets/film/master.m3u8\",\"poster\":\"assets/film/dar-al-oud-bakhoor-being-blended-by-hand-at-dar-al-oud-in-deira.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","hls":"playing","video":"4/playing/1.72s"}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 14, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  in view: explode-product: draws 0, frames in the last second 0, explode progress 0.000, at 0, 900, 1800 px down: 0.000 / 0.000 / 0.000
+  in view: screen-device: draws 0, frames in the last second 0
+  in view: hls-film: draws 0, frames in the last second 0, video 0/paused/0.00s
+  explode-product: state mounted, canvases 1, text 118 chars, 1008x900px, shown true, data {"mfBlock":"explode-product","mfAt":"0","mfProps":"{\"glbUrl\":\"assets/explode.glb\",\"prefix\":\"\",\"outline\":false,\"spread\":1,\"stagger\":0.5,\"mode\":\"pin\"}","block":"explode","form":"still","explodeProgress":"0.000","outline":"false","ready":"true","mfState":"mounted","video":null}
+  screen-device: state mounted, canvases 1, text 67 chars, 1008x301px, shown true, data {"mfBlock":"screen-device","mfAt":"1","mfProps":"{\"glbUrl\":\"assets/phone.glb\",\"screen\":\"Screen\",\"video\":\"assets/loop.mp4\",\"videoPhone\":\"assets/loop.mp4\",\"poster\":\"assets/dar-oud-burner.png\",\"sway\":0}","block":"screen","form":"still","ready":"true","mfState":"mounted","video":null}
+  hls-film: state mounted, canvases 0, text 56 chars, 1008x567px, shown true, data {"mfBlock":"hls-film","mfAt":"2","mfProps":"{\"base\":\"assets/film/\",\"master\":\"assets/film/master.m3u8\",\"poster\":\"assets/film/dar-al-oud-bakhoor-being-blended-by-hand-at-dar-al-oud-in-deira.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","video":"0/paused/0.00s"}
+
+1440 px, no-script: console errors 0
+  explode-product: state null, canvases 0, text 98 chars, 1008x326px, shown true
+  screen-device: state null, canvases 0, text 67 chars, 1008x301px, shown true
+  hls-film: state null, canvases 0, text 46 chars, 1008x319px, shown true
+
+weight (gzip, every file of the build): 3391743 bytes (3312 KiB) in 29 files
+  404.html: 393 bytes, gzip 264
+  index.html: 12625 bytes, gzip 3729
+  mf-runtime.js: 1421328 bytes, gzip 406224

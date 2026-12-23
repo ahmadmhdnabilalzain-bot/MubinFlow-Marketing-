@@ -1,0 +1,382 @@
+{
+ "version": 1,
+ "subject": "client:guide-check",
+ "textHash": [
+  "5eb771f57a56d1a28b7d63fe0c4abb7ab89f52a161ba33135877",
+  "ba026f56a51b"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-check.title",
+   "ar": "تحقّق من أن موقعك يعمل",
+   "en": "Check that your website is live"
+  },
+  {
+   "id": "client.guide-check.intro",
+   "ar": [
+    "بعد أن تأخذ سجلات DNS وقتها في الانتشار، تحقّق من ",
+    "أن اسم نطاقك يفتح موقعك، وأنه آمن، وأن كل صفحة تعمل."
+   ],
+   "en": [
+    "When the DNS records have had time to spread, check ",
+    "that your domain name opens your website, that it ",
+    "is secure, and that every page works."
+   ]
+  },
+  {
+   "id": "client.guide-check.s1",
+   "ar": [
+    "انتظر المدة التي ذكرتها شركة التسجيل؛ فهي غالبًا ",
+    "أقل من ساعة وقد تصل إلى 48 ساعة."
+   ],
+   "en": [
+    "Wait for the time your registrar gave. It is often ",
+    "under an hour and can be up to 48 hours."
+   ]
+  },
+  {
+   "id": "client.guide-check.s2",
+   "ar": [
+    "افتح `https://yourdomain.ae` ",
+    "و`https://www.yourdomain.ae` في نافذة متصفح خاصة. ",
+    "ينبغي أن يفتح كلاهما موقعك."
+   ],
+   "en": [
+    "Open `https://yourdomain.ae` and ",
+    "`https://www.yourdomain.ae` in a private browser ",
+    "window. Both should open your website."
+   ]
+  },
+  {
+   "id": "client.guide-check.s3",
+   "ar": [
+    "ابحث عن القفل بجانب العنوان. وإذا حذّر المتصفح من ",
+    "الاتصال فاقرأ صفحة HTTPS."
+   ],
+   "en": [
+    "Look for the padlock beside the address. If the ",
+    "browser warns about the connection, read the HTTPS ",
+    "page."
+   ]
+  },
+  {
+   "id": "client.guide-check.s4",
+   "ar": [
+    "جرّب على هاتفك باستخدام بيانات الجوال بدلًا من شبكة ",
+    "الواي فاي؛ فقد تتذكر شبكتك الخاصة العنوان القديم."
+   ],
+   "en": [
+    "Test on your phone using mobile data instead of ",
+    "your Wi-Fi. Your own network may still remember the ",
+    "old address."
+   ]
+  },
+  {
+   "id": "client.guide-check.s5",
+   "ar": [
+    "اختياري: في نافذة أوامر شغّل `nslookup ",
+    "yourdomain.ae`. ينبغي أن تُظهر الإجابة العنوان الذي ",
+    "زوّدتك به جهة الاستضافة."
+   ],
+   "en": [
+    "Optional: in a command window run `nslookup ",
+    "yourdomain.ae`. The answer should show the address ",
+    "from your host."
+   ]
+  },
+  {
+   "id": "client.guide-check.s6",
+   "ar": [
+    "افتح كل صفحة. وتحقق من الصور وروابط القائمة وأي ",
+    "نماذج، ومن النسختين الإنجليزية والعربية."
+   ],
+   "en": [
+    "Open every page. Check the pictures, the menu ",
+    "links, any forms and both the English and Arabic ",
+    "versions."
+   ]
+  },
+  {
+   "id": "client.guide-check.s7",
+   "ar": "إذا وجدت خللًا فدوّن الصفحة وما تراه، وأخبرنا به.",
+   "en": [
+    "If something is wrong, note the page and what you ",
+    "see, and tell us."
+   ]
+  },
+  {
+   "id": "client.guide-check.n1",
+   "ar": [
+    "قد يحتفظ متصفحك بنسخة قديمة. اضغط `Ctrl+F5` في ",
+    "Windows أو `Cmd+Shift+R` في Mac لتحميل الصفحة من ",
+    "جديد."
+   ],
+   "en": [
+    "Your browser may keep an old copy. Press `Ctrl+F5` ",
+    "on Windows or `Cmd+Shift+R` on a Mac to load the ",
+    "page again."
+   ]
+  },
+  {
+   "id": "client.guide-check.n2",
+   "ar": [
+    "لا تقلق إن لم يعمل الموقع فورًا؛ فالانتظار أمر ",
+    "طبيعي بعد تغيير DNS."
+   ],
+   "en": [
+    "Do not worry if it does not work at once. Waiting ",
+    "is normal after a DNS change."
+   ]
+  }
+ ],
+ "date": "2026-12-20T20:37:16.094Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "5eb771f57a56d1a28b7d63fe0c4abb7ab89f52a161ba33135877",
+    "ba026f56a51b"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-check.s4",
+       "excerpt": "جرّب على هاتفك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"على هاتفك جرّب\"\n\n   ",
+        "   "
+       ],
+       "fix": "على هاتفك جرّب",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-check.s4",
+       "excerpt": "الواي",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ألواي",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-check.s6",
+       "excerpt": "نماذج",
+       "message": "AR_SIMPLE_REPLACE: قل \"نموذجات\" أو  \"أنموذجات\"",
+       "fix": "نموذجات",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-check.s2",
+       "excerpt": "متصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.s3",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.s4",
+       "excerpt": "الواي",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.s4",
+       "excerpt": "فاي",
+       "message": "spelling: the lexicon writes this word as فأي",
+       "fix": "فأي",
+       "ref": "F7"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.s6",
+       "excerpt": "النسختين الإنجليزية",
+       "message": "agreement: number does not agree",
+       "ref": "F8"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.n1",
+       "excerpt": "متصفحك",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F9"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "The sentence is verbal and starts with the ",
+        "imperative \"جرّب\", so the rule against starting ",
+        "with an indefinite noun does not apply. The ",
+        "suggested reordering is wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"الواي فاي\" is the usual Arabic rendering of Wi-Fi. ",
+        "It is correctly spelled, and it is not a provider ",
+        "screen label, so the house rule does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"نماذج\" is the correct, standard plural of \"نموذج\". ",
+        "The suggestion \"نموذجات\" is not better."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"متصفح\" is a standard word for a browser, and the ",
+        "lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"المتصفح\" is correct. This is the same lexicon gap ",
+        "as F4."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": "\"الواي\" is a correct transliteration. See F2."
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "\"فاي\" is the standard transliteration of \"Fi\". The ",
+        "suggested \"فأي\" would change the word."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": [
+        "\"النسختين الإنجليزية والعربية\" agrees correctly. ",
+        "The dual noun is followed by two singular ",
+        "adjectives, each describing one of the two versions."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"متصفحك\" is a correct word with a possessive ",
+        "suffix. This is the same lexicon gap as F4."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:36:51.601Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جرّب\" is an imperative verb that opens a verbal ",
+        "sentence. There is no indefinite subject here, so ",
+        "the rule does not apply."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"الواي فاي\" is the standard Arabic spelling of ",
+        "Wi-Fi. \"ألواي\" means nothing."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"نماذج\" is the correct broken plural of \"نموذج\". ",
+        "\"نموذجات\" is the wrong form."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"متصفح\" is the established Modern Standard Arabic ",
+        "word for a web browser. It is correctly spelled."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"المتصفح\" is the established term for \"the ",
+        "browser\". It is correctly spelled."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"الواي\" is the first part of the accepted ",
+        "transliteration \"الواي فاي\" (Wi-Fi). It is not a ",
+        "misspelling."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "\"فاي\" is the second syllable of \"واي فاي\". Changing ",
+        "it to \"فأي\" (\"so which\") would break the word."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": [
+        "A dual noun can correctly take two singular ",
+        "adjectives joined by \"و\", one for each item. So ",
+        "\"النسختين الإنجليزية والعربية\" is correct agreement."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"متصفحك\" is \"متصفح\" with the possessive suffix. It ",
+        "is correct Modern Standard Arabic."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:37:16.093Z"
+    }
+   ]
+  }
+ ]
+}

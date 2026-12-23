@@ -2,13 +2,13 @@
 
 Verified: 2026-12-13
 
-Read when you plan a review for a retainer or a long project. A QBR
+Read when you plan a review for a package or a long project. A QBR
 earns trust by showing return on the client's money and by settling the
 next quarter's goals [S6328]. Use [the template](qbr-template.md).
 
 ## Trigger
 
-Every quarter for retainers above the agency's review threshold, and
+Every quarter for packages above the agency's review threshold, and
 before any renewal.
 
 ## Steps
@@ -52,8 +52,8 @@ decision; internal costs absent
 
 | Client | Format | Why not the others |
 | --- | --- | --- |
-| Large retainer | Full QBR, deck | A call alone lacks record |
-| Small retainer | One-page, 20-min call | A deck is overkill |
+| Large package | Full QBR, deck | A call alone lacks record |
+| Small package | One-page, 20-min call | A deck is overkill |
 | At-risk account | In person, sponsor first | A deck hides emotion |
 | Quiet month | Skip, send a one-pager | A forced QBR wastes time |
 

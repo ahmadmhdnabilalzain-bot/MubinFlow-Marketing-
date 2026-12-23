@@ -47,9 +47,9 @@ describe("the run", () => {
     const r = await go(a, judge(rule), { only: ["1"], model: "m-other" });
     const req = a.seen[0]!;
     expect(req.system).toContain("TESTBODY");
-    expect(req.system).toContain("- test-pack:");
+    expect(req.system).toContain("`test-pack`");
     expect(req.tools.map((t) => t.name)).toEqual(["read",
-      "artifact_submit", "escalate"]);
+      "knowledge_search", "artifact_submit", "escalate"]);
     expect(req.first).toContain("the bakery wants three captions");
     expect(req.model).toBe("m-other");
     expect(r.agentModel).toBe("m-other");
@@ -58,14 +58,14 @@ describe("the run", () => {
     const j = judge(rule);
     await go(says(GOOD), j, { only: ["1"] });
     const q = j.seen[0]!;
-    expect(q.model).toBe("claude-opus-5-5");
+    expect(q.model).toBe("claude-opus-5-6");
     expect(q.tools.map((t) => t.name)).toEqual(["submit_scores"]);
     expect(q.first + q.system).not.toMatch(/sonnet|opus|agent|copywriter/i);
     expect(answerOf(q)).toBe(GOOD);
   });
   it("picks a judge that is not the agent's model", () => {
-    expect(judgeModelFor("claude-opus-5-5")).toBe("claude-sonnet-5-5");
-    expect(judgeModelFor("claude-sonnet-5-5")).toBe("claude-opus-5-5");
+    expect(judgeModelFor("claude-opus-5-6")).toBe("claude-sonnet-5-6");
+    expect(judgeModelFor("claude-sonnet-5-6")).toBe("claude-opus-5-6");
     expect(judgeModelFor("x", "y")).toBe("y");
   });
 });
@@ -143,7 +143,10 @@ describe("the ceilings", () => {
     expect(r.stopped?.left.join(" ")).toContain("scenario 2");
   });
   it("stops at the spend ceiling", async () => {
-    const r = await go({ maxSpendMicros: 2000 });
+    // the runner refuses a turn whose estimate passes its own limit, so
+    // the first scenario must fit under the ceiling and then pass it
+    const r = await go({ maxSpendMicros: 60_000,
+      agentSession: says(GOOD, 70_000) });
     expect(r.stopped?.reason).toContain("spend");
     expect(r.totals.calls).toBeLessThan(6);
   });

@@ -1,0 +1,31 @@
+run folder seeded; client kestrel-bakery; SUPPORT_FORWARD_TO=forward@placeholder.example
+visitor (Arabic) sent a delivery entry
+signed-in owner (English) sent a payment entry
+
+== filed entries ==
+sp-kestrel-bakery-0001 | filed under kestrel-bakery | signedIn=true | payment | en | owner@kestrel.example | order=kestrel-bakery-2026-12-20-45d | seat=managing-director | escalatesTo=null | open
+   message: I would like a refund because I changed my mind.
+   outbox: msg-sp-kestrel-bakery-0001 queued -> We have your message and will reply by e-mail.
+sp-operator-own-0001 | filed under operator-own | signedIn=false | delivery | ar | zaid@placeholder.example | order=- | seat=operations-manager | escalatesTo=managing-director | open
+   message: لم أتمكن من فتح الملف المضغوط. أرجو المساعدة.
+   outbox: msg-sp-operator-own-0001 queued -> We have your message and will reply by e-mail.
+
+== the seats answer (Sonnet, through the usage gateway) ==
+seat managing-director round 1 on payment: settled=false
+seat operations-manager round 1 on delivery: settled=true
+pass: {"answered":1,"escalated":0,"held":1,"failed":0}
+reply record sp-kestrel-bakery-0001/r1: seat=managing-director held
+outbox fwd-sp-kestrel-bakery-0001 [support-forward] to=forward@placeholder.example queued
+   EN: Support entry sp-kestrel-bakery-0001: payment | owner@kestrel.example | client kestrel-bakery | order kestrel-bakery-2026-12-20-45d | seat managing-director | I would like a refund because I changed my mind.
+   AR: طلب دعم sp-kestrel-bakery-0001: payment | owner@kestrel.example | client kestrel-bakery | order kestrel-bakery-2026-12-20-45d | seat managing-director | I would like a refund because I changed my mind.
+outbox reply-sp-kestrel-bakery-0001-r1 [support-reply] to=owner@kestrel.example queued
+   EN: We are looking into this and will write to you again soon.
+   AR: ننظر في طلبك وسنراسلك مجددًا قريبًا.
+reply record sp-operator-own-0001/r1: seat=operations-manager answered
+outbox fwd-sp-operator-own-0001 [support-forward] to=forward@placeholder.example queued
+   EN: Support entry sp-operator-own-0001: delivery | zaid@placeholder.example | visitor | seat operations-manager | لم أتمكن من فتح الملف المضغوط. أرجو المساعدة.
+   AR: طلب دعم sp-operator-own-0001: delivery | zaid@placeholder.example | visitor | seat operations-manager | لم أتمكن من فتح الملف المضغوط. أرجو المساعدة.
+outbox reply-sp-operator-own-0001-r1 [support-reply] to=zaid@placeholder.example queued
+   EN: I am sorry the zip would not open. Please try a different tool, such as 7-Zip or your phone's file manager, and tell us what message you see. We can also send the files again in a fresh zip, and the set-up guides are inside it. Please share your order number if you have one.
+   AR: نعتذر لأنّ الملف المضغوط لم يُفتح. جرّب من فضلك برنامجًا آخر مثل 7-Zip أو مدير الملفات في هاتفك، وأخبرنا بالرسالة التي تظهر لك. ويمكننا أيضًا إعادة إرسال الملفات في ملف مضغوط جديد، وأدلّة الإعداد بداخله. يُرجى تزويدنا برقم طلبك إن وُجد.
+usage: 4 calls of claude-sonnet-5-5, USD NaN (cap 0.50)

@@ -51,23 +51,23 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 <nav><span>Studio</span><span>Work</span><span>Contact</span></nav>
 <main class="hero side">
 <div class="stage">
-<div id="mf-fx-star" class="mf-fx" data-fx="still"
+<div id="mf-fx-star-1742mk1" class="mf-fx" data-fx="still"
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/star.jpg'),
 radial-gradient(circle at 20% 25%,
 #232b36 0%,
 transparent 60%),
 radial-gradient(circle at 40% 75%,
-#f7c948 0%,
+#786630 0%,
 transparent 60%),
 radial-gradient(circle at 60% 25%,
-#aeb7c4 0%,
+#676e78 0%,
 transparent 60%),
 radial-gradient(circle at 80% 75%,
-#f4f6f8 0%,
+#6b6f74 0%,
 transparent 60%),
 #10151c"></div>
-<script>(function(){var C={id:"mf-fx-star",
+<script>(function(){var C={id:"mf-fx-star-1742mk1",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
 "}"
@@ -125,61 +125,62 @@ fs:[
 ".4),.04*cos(T*.33));\nfloat wf=fract(T*.37);\nvec3 gc=glas",
 "s(q,T,.012+.03*bev,glint,exp(-length(p-cp)*1.6));\nfloat ",
 "sw=dot(p,normalize(vec2(1.,.55)))-(fract(T*.24)*3.4-1.7)",
-";\ngc+=mix(u_c[3],u_c[4],.5)*smoothstep(.09,.0,abs(sw))*.",
-"4*edge;\ngc+=mix(u_c[2],u_c[4],.3)*exp(-pow((length(p-cp)",
-"-wf*1.5)*13.,2.))*(1.-wf)*.28;\ngc*=.7+.45*edge;\ngc+=u_c[",
-"3]*rim*.5+u_c[4]*pow(bev,9.)*.45;\nvec2 rp=p-cp;\nfloat hr",
-"=length(rp);\nfloat pulse=.82+.18*sin(T*2.2);\nvec3 core=u",
-"_c[2]*exp(-hr*2.4)*.55+u_c[4]*exp(-hr*7.)*.9*pulse\n+u_c[",
-"4]*exp(-hr*24.)*1.3;\nfloat ln=2.4-.5*pulse;\ncore+=mix(u_",
-"c[2],u_c[4],.5)*(exp(-abs(rp.y)*34.-abs(rp.x)*ln)\n+exp(-",
-"abs(rp.x)*34.-abs(rp.y)*ln))*.5;\nfloat wv=exp(-pow((hr-w",
-"f*1.5)*8.,2.))*(1.-wf);\ncore+=mix(u_c[2],u_c[4],.4)*wv*.",
-"6;\nvec3 hv=u_c[0]*.5+core;\nvec2 dp=p-cp*.25;\nfloat fl=fr",
-"act(T*.32);\nfor(int i=0;i<6;i++){float k=pow(.62,float(i",
-")-fl+1.);\nfloat sd=abs(sdStar(dp/k))*k;\nfloat fade=smoot",
-"hstep(.0,.5,k)*smoothstep(1.6,.7,k)*(.35+.65*k);\nvec3 lc",
-"=mix(u_c[2],u_c[3],clamp(float(i)*.2+.15,0.,1.));\nhv+=lc",
-"*smoothstep(.012*k+.004,.0,sd)*fade*.9\n+lc*exp(-sd*28./k",
-")*fade*.07;}\nhv*=.3+.7*smoothstep(.0,.14,-hole);\nvec3 co",
-"l=u_c[0]*(.75-.4*length(p));\ncol+=mix(u_c[2],u_c[3],.3)*",
-"exp(-max(d,0.)*5.5)*.2*step(0.,fr);\ncol=mix(col,hv,smoot",
-"hstep(.003,-.003,hole)*step(fr,0.));\ncol=mix(col,gc,smoo",
-"thstep(.003,-.003,d));\ncol+=u_c[2]*exp(-abs(d)*44.)*.16+",
-"u_c[4]*smoothstep(.005,.0,abs(d))*.5;\nreturn col;}\nvec3 ",
-"dialFx(vec2 b,float T){\nfloat rr=length(b);\nfloat tk=abs",
-"(fract(atan(b.y,b.x)*7.639)-.5);\nfloat dial=smoothstep(.",
-"006,.0,abs(rr-1.05));\nvec3 c=u_c[3]*(dial*.16+smoothstep",
-"(.1,.0,tk)\n*smoothstep(.02,.0,abs(rr-1.09))*.3);\nfloat a",
-"ng=T*.6;\nreturn c+u_c[4]*exp(-length(b-1.05*vec2(cos(ang",
-"),sin(ang)))*60.)*.9;}\nvec3 motes(float T){\nvec2 mc=floo",
-"r(gl_FragCoord.xy/5.);\nvec2 mf=fract(gl_FragCoord.xy/5.)",
-"-.5;\nfloat m=step(.985,h(mc))*exp(-dot(mf,mf)*14.)\n*(.4+",
-".6*sin(T*1.6+h(mc+3.)*30.));\nreturn mix(u_c[2],u_c[4],.5",
-")*m*.7;}\nvec3 pager(vec2 sp,float T){\nfloat ex=max(u_res",
-".x,u_res.y)/min(u_res.x,u_res.y);\nfloat cyc=floor(mod(T*",
-".5,3.));\nfloat dots=0.;\nfor(int i=0;i<3;i++){float f=flo",
-"at(i);\nfloat act=step(abs(f-cyc),.5);\nvec2 dq=sp-vec2((f",
-"-1.)*.11,-(u_res.y>u_res.x?ex:1.)+.13);\nfloat w=.012+.03",
-"*act;\nfloat dd=length(max(abs(dq)-vec2(w,.0),0.))-.0045;",
-"\ndots+=smoothstep(.006,.0,dd)*(.35+.65*act);}\nreturn u_c",
-"[4]*dots*.8;}\nvoid main(){\nvec2 p0=(gl_FragCoord.xy*2.-u",
-"_res)/min(u_res.x,u_res.y);\nfloat asp=u_res.y/u_res.x;\nf",
-"loat T=u_time;\nfloat Z=asp>1.2?1.12:1.2;\nvec2 p=(p0-vec2",
-"(0.,asp>1.2?.12:.26))*Z;\nfloat hz=asp>1.2?-.78:-.76;\nvec",
-"2 lean=(u_mouse-.5)*.5;\nfloat sw=.06*sin(T*.8);\nmat2 rot",
-"=mat2(cos(sw),sin(sw),-sin(sw),cos(sw));\nfloat bob=.03*s",
-"in(T*1.1);\nvec2 b=rot*(p+vec2(0.,bob));\nvec3 col;\nif(p.y",
-">hz){col=scene(b,lean,T);\ncol+=u_c[2]*exp(-(p.y-hz)*5.)*",
-".07;}\nelse{vec2 m=vec2(p.x+.006*sin(p.y*34.+T*.8),2.*hz-",
-"p.y);\ncol=scene(rot*(m+vec2(0.,bob)),lean,T)*.62*exp(-(h",
-"z-p.y)*2.6);\ncol+=u_c[2]*.05*exp(-abs(p.x)*1.8)*exp(-(hz",
-"-p.y)*3.);\ncol+=u_c[2]*.1*exp(-abs(p.x)*1.6)*exp(-(hz-p.",
-"y)*4.);}\ncol+=mix(u_c[2],u_c[3],.4)*smoothstep(.004,.0,a",
-"bs(p.y-hz))*.35\n*smoothstep(1.1,.0,abs(p.x));\ncol+=dialF",
-"x(b,T)+motes(T)+pager(p0,T);\ncol=1.-exp(-col*1.05);\ncol=",
-"pow(col,vec3(1.04,1.08,1.14));\ncol+=(h(gl_FragCoord.xy+T",
-")-.5)*.018;\ngl_FragColor=vec4(col,1.);}"
+";\ngc+=mix(u_c[3],u_c[4],.5)*(1.-smoothstep(.0,.09,abs(sw",
+")))*.4*edge;\ngc+=mix(u_c[2],u_c[4],.3)*exp(-pow((length(",
+"p-cp)-wf*1.5)*13.,2.))*(1.-wf)*.28;\ngc*=.7+.45*edge;\ngc+",
+"=u_c[3]*rim*.5+u_c[4]*pow(bev,9.)*.45;\nvec2 rp=p-cp;\nflo",
+"at hr=length(rp);\nfloat pulse=.82+.18*sin(T*2.2);\nvec3 c",
+"ore=u_c[2]*exp(-hr*2.4)*.55+u_c[4]*exp(-hr*7.)*.9*pulse\n",
+"+u_c[4]*exp(-hr*24.)*1.3;\nfloat ln=2.4-.5*pulse;\ncore+=m",
+"ix(u_c[2],u_c[4],.5)*(exp(-abs(rp.y)*34.-abs(rp.x)*ln)\n+",
+"exp(-abs(rp.x)*34.-abs(rp.y)*ln))*.5;\nfloat wv=exp(-pow(",
+"(hr-wf*1.5)*8.,2.))*(1.-wf);\ncore+=mix(u_c[2],u_c[4],.4)",
+"*wv*.6;\nvec3 hv=u_c[0]*.5+core;\nvec2 dp=p-cp*.25;\nfloat ",
+"fl=fract(T*.32);\nfor(int i=0;i<6;i++){float k=pow(.62,fl",
+"oat(i)-fl+1.);\nfloat sd=abs(sdStar(dp/k))*k;\nfloat fade=",
+"smoothstep(.0,.5,k)*(1.-smoothstep(.7,1.6,k))*(.35+.65*k",
+");\nvec3 lc=mix(u_c[2],u_c[3],clamp(float(i)*.2+.15,0.,1.",
+"));\nhv+=lc*(1.-smoothstep(.0,.012*k+.004,sd))*fade*.9\n+l",
+"c*exp(-sd*28./k)*fade*.07;}\nhv*=.3+.7*smoothstep(.0,.14,",
+"-hole);\nvec3 col=u_c[0]*(.75-.4*length(p));\ncol+=mix(u_c",
+"[2],u_c[3],.3)*exp(-max(d,0.)*5.5)*.2*step(0.,fr);\ncol=m",
+"ix(col,hv,(1.-smoothstep(-.003,.003,hole))*step(fr,0.));",
+"\ncol=mix(col,gc,(1.-smoothstep(-.003,.003,d)));\ncol+=u_c",
+"[2]*exp(-abs(d)*44.)*.16+u_c[4]*(1.-smoothstep(.0,.005,a",
+"bs(d)))*.5;\nreturn col;}\nvec3 dialFx(vec2 b,float T){\nfl",
+"oat rr=length(b);\nfloat tk=abs(fract(atan(b.y,b.x)*7.639",
+")-.5);\nfloat dial=(1.-smoothstep(.0,.006,abs(rr-1.05)));",
+"\nvec3 c=u_c[3]*(dial*.16+(1.-smoothstep(.0,.1,tk))\n*(1.-",
+"smoothstep(.0,.02,abs(rr-1.09)))*.3);\nfloat ang=T*.6;\nre",
+"turn c+u_c[4]*exp(-length(b-1.05*vec2(cos(ang),sin(ang))",
+")*60.)*.9;}\nvec3 motes(float T){\nvec2 mc=floor(gl_FragCo",
+"ord.xy/5.);\nvec2 mf=fract(gl_FragCoord.xy/5.)-.5;\nfloat ",
+"m=step(.985,h(mc))*exp(-dot(mf,mf)*14.)\n*(.4+.6*sin(T*1.",
+"6+h(mc+3.)*30.));\nreturn mix(u_c[2],u_c[4],.5)*m*.7;}\nve",
+"c3 pager(vec2 sp,float T){\nfloat ex=max(u_res.x,u_res.y)",
+"/min(u_res.x,u_res.y);\nfloat cyc=floor(mod(T*.5,3.));\nfl",
+"oat dots=0.;\nfor(int i=0;i<3;i++){float f=float(i);\nfloa",
+"t act=step(abs(f-cyc),.5);\nvec2 dq=sp-vec2((f-1.)*.11,-(",
+"u_res.y>u_res.x?ex:1.)+.13);\nfloat w=.012+.03*act;\nfloat",
+" dd=length(max(abs(dq)-vec2(w,.0),0.))-.0045;\ndots+=(1.-",
+"smoothstep(.0,.006,dd))*(.35+.65*act);}\nreturn u_c[4]*do",
+"ts*.8;}\nvoid main(){\nvec2 p0=(gl_FragCoord.xy*2.-u_res)/",
+"min(u_res.x,u_res.y);\nfloat asp=u_res.y/u_res.x;\nfloat T",
+"=u_time;\nfloat Z=asp>1.2?1.12:1.2;\nvec2 p=(p0-vec2(0.,as",
+"p>1.2?.12:.26))*Z;\nfloat hz=asp>1.2?-.78:-.76;\nvec2 lean",
+"=(u_mouse-.5)*.5;\nfloat sw=.06*sin(T*.8);\nmat2 rot=mat2(",
+"cos(sw),sin(sw),-sin(sw),cos(sw));\nfloat bob=.03*sin(T*1",
+".1);\nvec2 b=rot*(p+vec2(0.,bob));\nvec3 col;\nif(p.y>hz){c",
+"ol=scene(b,lean,T);\ncol+=u_c[2]*exp(-(p.y-hz)*5.)*.07;}\n",
+"else{vec2 m=vec2(p.x+.006*sin(p.y*34.+T*.8),2.*hz-p.y);\n",
+"col=scene(rot*(m+vec2(0.,bob)),lean,T)*.62*exp(-(hz-p.y)",
+"*2.6);\ncol+=u_c[2]*.05*exp(-abs(p.x)*1.8)*exp(-(hz-p.y)*",
+"3.);\ncol+=u_c[2]*.1*exp(-abs(p.x)*1.6)*exp(-(hz-p.y)*4.)",
+";}\ncol+=mix(u_c[2],u_c[3],.4)*(1.-smoothstep(.0,.004,abs",
+"(p.y-hz)))*.35\n*(1.-smoothstep(.0,1.1,abs(p.x)));\ncol+=d",
+"ialFx(b,T)+motes(T)+pager(p0,T);\ncol=1.-exp(-col*1.05);\n",
+"col=pow(col,vec3(1.04,1.08,1.14));\ncol+=(h(gl_FragCoord.",
+"xy+T)-.5)*.018;\ngl_FragColor=vec4(col,1.);}"
 ].join(""),
 cols:[
 0.0627,0.0824,0.1098,0.1373,0.1686,0.2118,0.9686,0.7882,
@@ -188,11 +189,44 @@ cols:[
 ],
 n:5,scrollRate:0.6,maxDpr:1.5,
 budget:true,force:false,
-atlas:null},el=document.getElementById(C.id);
+atlas:null},s=document.currentScript,
+p=s&&s.previousElementSibling,
+el=p&&p.id===C.id?p:document.getElementById(C.id);
 if(!el)return;
-function still(why){el.setAttribute("data-fx","still");
+var dead=0,held=false,unpress=null;
+function mfStop(el,set){
+if(!el.closest)return function(){};
+if(el.closest("[data-mf-block]")){var r=document.documentElement;
+var t=function(){set(r.hasAttribute("data-mf-paused"));};
+var o=new MutationObserver(t);
+o.observe(r,{attributeFilter:["data-mf-paused"]});t();
+return function(){o.disconnect();};}
+var a=el.closest("[lang]"),w=/^ar/i.test(a?a.getAttribute("lang"):"")?
+["إيقاف مؤقت","تشغيل"]:
+["Pause","Play"];
+var i=["<svg width=\"20\" height=\"20\" fill=\"currentColor\"><p"
++"ath d=\"M5 4h3v12H5zm7 0h3v12h-3z\"/></svg>",
+"<svg width=\"20\" height=\"20\" fill=\"currentColor\"><p"
++"ath d=\"M6 4l10 6-10 6z\"/></svg>"];
+var b=document.createElement("button"),p=false;b.type="button";
+b.setAttribute("data-mf-stop","");
+b.style.cssText=
+"width:44px;height:44px;padding:0;border-radius:50%"
++";cursor:pointer;color:var(--mf-fg,var(--fg,CanvasT"
++"ext));background:color-mix(in srgb,var(--mf-bg,var"
++"(--bg,Canvas)) 70%,transparent);border:1px solid c"
++"olor-mix(in srgb,currentColor 45%,transparent);pos"
++"ition:absolute;top:8px;inset-inline-end:8px;z-inde"
++"x:2147483000;";
+var d=function(){var v=w[+p];b.innerHTML=i[+p];b.title=v;
+b.setAttribute("aria-label",v);};
+b.onclick=function(){p=!p;d();set(p);};
+d();el.appendChild(b);return function(){b.remove();};}
+function still(why){dead=1;el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");
-if(c)c.remove();}
+if(c)c.remove();
+if(unpress)unpress();var x=gl&&gl.getExtension("WEBGL_lose_context");
+if(x)x.loseContext();}
 var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
 var cv=document.createElement("canvas"),gl=null;
 try{gl=cv.getContext("webgl",{antialias:false,
@@ -227,6 +261,8 @@ var uT=U("u_time"),uR=U("u_res"),uM=U("u_mouse"),uS=U("u_scroll");
 cv.setAttribute("aria-hidden","true");
 cv.style.cssText="position:absolute;inset:0;width:100%;height:100%";
 el.appendChild(cv);el.setAttribute("data-fx","live");
+unpress=mfStop(el,function(on){held=on;last=0;
+if(on)stop();else go();});
 var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
 var t0=performance.now();
 el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
@@ -236,7 +272,10 @@ var w=Math.max(1,Math.round(el.clientWidth*d)),
 h=Math.max(1,Math.round(el.clientHeight*d));
 if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
 function stop(){cancelAnimationFrame(raf);raf=0;}
-function go(){if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(tick);}
+cv.addEventListener("webglcontextlost",function(e){
+if(dead)return;e.preventDefault();stop();still("context-lost");});
+function go(){if(!dead&&!raf&&!held&&seen&&!document.hidden)
+raf=requestAnimationFrame(tick);}
 function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
 gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);
 gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);
@@ -258,8 +297,6 @@ go();})();</script>
 <div class="copy">
 <h1>Open on something live.</h1>
 <p>A star cut from a frame of moving light.</p>
-<div class="btns"><a href="#">Start a project</a>
-<a href="#">See the work</a></div>
 </div>
 </main>
 <div class="tag">Star portal</div>

@@ -1,0 +1,20 @@
+FIX-SUITE-3 slice 4: the full host-prod suite, 21 December 2026
+cd packages/host-prod && npx vitest run
+Test Files  69 passed | 2 skipped (71)
+Tests       341 passed | 2 skipped (343)
+Duration    349 s
+
+Fixes in this slice
+1. order-watch "search order": passes on the merged base (fixed there).
+2. live-fix-social-order "runs the whole story": the month is shown whole
+   (4wm): when every piece has passed, or 24 hours after payment (Making
+   MAKE_HOURS). The retry of the story ran 3 hours after payment, so no
+   piece was shown yet; the retry now runs 25 hours after payment, so the
+   passed pieces are shown and the held one is not. Every assertion of
+   the story stays as written.
+3. Arabic check: "تحتاجونه" (you need it) and "جيجابايت" (gigabyte) are
+   added to the vendored dictionary tools/dict/ar_AE.dic (count raised).
+4. web-*-live --stub: the site QA now ignores only the page's own
+   apple-touch-icon blocked by its img-src policy (the icon is on the
+   site's live address, which the local server is not); and the capc-wire
+   stub's nav links are 24 px high.

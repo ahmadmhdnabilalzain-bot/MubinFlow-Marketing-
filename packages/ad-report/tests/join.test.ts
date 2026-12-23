@@ -50,3 +50,33 @@ describe("joinRevenue", () => {
       .toBeNull();
   });
 });
+
+describe("follow-ups 3a: items 3 and 4", () => {
+  const two = [s("meta", "m9", 100), s("meta", "m9", 40, "2026-12-02",
+    "USD")];
+  const sale = (id: string, currency = "AED") => ({ id, amount: 500,
+    currency, closedOn: "2026-12-05", network: "meta" as const,
+    campaignId: "m9" });
+  it("spend in two currencies keeps both, never added", () => {
+    const j = joinRevenue(two, []);
+    const m = j.lines.filter((l) => l.campaignId === "m9");
+    expect(m.map((l) => [l.currency, l.spend]).sort())
+      .toEqual([["AED", 100], ["USD", 40]]);
+  });
+  it("each sale joins the line of its own currency", () => {
+    const j = joinRevenue(two, [sale("a"), sale("b", "USD")]);
+    const m = j.lines.filter((l) => l.campaignId === "m9");
+    expect(m.map((l) => [l.currency, l.revenue, l.deals]).sort())
+      .toEqual([["AED", 500, 1], ["USD", 500, 1]]);
+  });
+  it("a sale in a third currency is held, naming both spends", () => {
+    const j = joinRevenue(two, [sale("c", "EUR")]);
+    expect(j.mismatched[0]!.why).toBe("sale in EUR, spend in AED, USD");
+  });
+  it("a repeated sale id counts once", () => {
+    const j = joinRevenue(two, [sale("a"), sale("a"), sale("a")]);
+    expect(j.lines.find((l) => l.currency === "AED")).toMatchObject(
+      { revenue: 500, deals: 1 });
+    expect(j.duplicates).toHaveLength(2);
+  });
+});

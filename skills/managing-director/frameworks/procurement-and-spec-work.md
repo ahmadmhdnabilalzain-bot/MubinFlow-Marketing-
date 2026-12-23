@@ -75,7 +75,7 @@ quoting either [S5816]. [unverified]
 - Termination for convenience: decline; offer a shorter fixed term.
 - Unlimited liability or indemnity: decline; offer a higher cap
   ([liability](liability-and-insurance.md)).
-- Free revisions: one round included; more by change order.
+- Counted rounds: one round included; more by new order.
 - IP assignment on creation: assignment on payment in full.
 - Audit rights: written questionnaire yearly; report on controls.
 - Retention of 5 to 10%: decline; offer milestone invoicing.
@@ -116,7 +116,7 @@ it is issued before it starts.
   committee needing a visible idea. Misfit: a buyer who will not pay
   for anything; do not pitch.
 - **Paid diagnostic (2 to 4 weeks) credited against the first
-  retainer**: fits an uncertain scope or a big strategic question.
+  package**: fits an uncertain scope or a big strategic question.
   Misfit: a buyer who has chosen the supplier and needs only a quote.
 - **Credentials and method session**: fits a first meeting. Misfit: a
   committee that scores creative against rivals.

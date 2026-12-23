@@ -2,7 +2,8 @@
 // Snapchat's sign-in, publish Spotlights, Stories and Saved Stories,
 // and read the profile's figures. Everything the pages read on
 // 2026-12-07 do not show (comments, replies, campaigns, boosts...) is
-// refused `operation-not-offered`.
+// refused `operation-not-offered`, except `createCampaign`: a paused
+// campaign with its ad squads (`ads-write.ts`).
 import {
   marketingGuard, marketingHolds, marketingRefuse,
   MARKETING_WRITING_METHODS, type MarketingConnector,
@@ -12,7 +13,8 @@ import type { SnapCtx, SnapchatOptions } from "./ctx";
 import { memoryLedger } from "./ledger";
 import { snapLinks } from "./link";
 import { snapReads } from "./read";
-import { createSnapchatAdSpend } from "./ads-read";
+import { adSpendOf } from "./ads-read";
+import { snapAds } from "./ads-write";
 import { snapchatReadSpend } from "./spend-join";
 import { snapSignIn } from "./signin";
 import { snapWrites } from "./write";
@@ -44,14 +46,14 @@ export function createSnapchatConnector(o: SnapchatOptions): {
       : marketingRefuse("operation-not-offered",
         `${name}: ${WHY[name] ?? NOT_OFFERED}`);
   };
-  const offered = ["publish", "removePost"];
+  const offered = ["publish", "removePost", "createCampaign"];
   const others = ["readInvoices", "handleCallback",
     "listConversations", ...MARKETING_WRITING_METHODS]
     .filter((n) => !offered.includes(n));
   const port = { ...Object.fromEntries(others.map((n) =>
     [n, refused(n)])), ...snapLinks(ctx), ...snapReads(ctx),
-  ...snapWrites(ctx),
-    readSpend: snapchatReadSpend(createSnapchatAdSpend(o)) };
+  ...snapWrites(ctx), ...snapAds(ctx),
+    readSpend: snapchatReadSpend(adSpendOf(ctx)) };
   return { signIn: snapSignIn(ctx), connector: marketingGuard(
     port as unknown as MarketingConnector, "invalid-input") };
 }

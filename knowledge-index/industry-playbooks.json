@@ -38,7 +38,7 @@
   ]},
   {"file":
    "b2b-professional-services.md",
-   "hash":"86a7cef0ae",
+   "hash":"fb3a2c286d",
    "tags":[
    "lead","judgment","clients","cent","companies","compliance",
    "qualified","search"
@@ -176,24 +176,24 @@
   ]},
   {"file":
    "fmcg.md",
-   "hash":"4af59b080c",
+   "hash":"ceba86656c",
    "tags":[
-   "cent","retail","ramadan","sampling","judgment","sale","buyers",
-   "media"
+   "cent","retail","sampling","judgment","buyers","media","pack",
+   "ramadan"
   ],"sections":[
    [1,1,"FMCG: packaged food, drink, household and personal care"],
    [7,2,"Who buys, and how it is sold"],
    [26,2,"Shelf, retail media and quick commerce"],
    [42,2,"Ramadan as the peak"],
-   [64,2,"Sampling and in-store activation"],
-   [75,2,"Many-language audiences"],
-   [87,2,"Measures and benchmarks"],
-   [105,2,"Rules to check"],
-   [118,2,"Worked case (fictional): Hayat Dairy Labneh"],
-   [135,2,"What a budget buys [judgment]"],
-   [143,2,"The first 90 days"],
-   [150,2,"How it goes wrong"],
-   [162,2,"Hand-offs"]
+   [58,2,"Sampling and in-store activation"],
+   [69,2,"Many-language audiences"],
+   [81,2,"Measures and benchmarks"],
+   [99,2,"Rules to check"],
+   [112,2,"Worked case (fictional): Hayat Dairy Labneh"],
+   [129,2,"What a budget buys [judgment]"],
+   [137,2,"The first 90 days"],
+   [144,2,"How it goes wrong"],
+   [156,2,"Hand-offs"]
   ]},
   {"file":
    "food-and-delivery.md",
@@ -397,25 +397,25 @@
   ]},
   {"file":
    "luxury.md",
-   "hash":"1f6975fc76",
+   "hash":"d0eca3766b",
    "tags":[
-   "appointment","cent","branded","list","luxury","gifting","judgment",
+   "appointment","cent","branded","judgment","list","gifting","luxury",
    "discount"
   ],"sections":[
    [1,1,"Luxury and premium: maisons, boutiques and premium reta…"],
    [7,2,"Who buys, the trigger, the decision time"],
-   [28,2,"The journey"],
-   [40,2,"Channels and their roles"],
-   [54,2,"Events and private sales"],
-   [64,2,"The Gulf luxury calendar"],
-   [85,2,"Measures beyond clicks"],
-   [104,2,"No discount language"],
-   [112,2,"Rules to check"],
-   [148,2,"Worked case (fictional): Maison Noor Jewellery"],
-   [164,2,"What a budget buys [judgment]"],
-   [172,2,"The first 90 days"],
-   [179,2,"How it goes wrong"],
-   [188,2,"Hand-offs"]
+   [21,2,"The journey"],
+   [31,2,"Channels and their roles"],
+   [45,2,"Events and private sales"],
+   [55,2,"The Gulf luxury calendar"],
+   [76,2,"Measures beyond clicks"],
+   [91,2,"No discount language"],
+   [99,2,"Rules to check"],
+   [135,2,"Worked case (fictional): Maison Noor Jewellery"],
+   [151,2,"What a budget buys [judgment]"],
+   [159,2,"The first 90 days"],
+   [166,2,"How it goes wrong"],
+   [175,2,"Hand-offs"]
   ]},
   {"file":
    "real-estate.md",
@@ -480,7 +480,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"d1a4a79459",
+   "hash":"2d1a6e52d5",
    "tags":[
    "supports","https","published","publisher","retrieved","tiers","title",
    "dubai"
@@ -603,19 +603,18 @@
    [1061,2,"S190"],
    [1072,2,"S191"],
    [1082,2,"S192"],
-   [1091,2,"S193"],
-   [1101,2,"S194"],
-   [1111,2,"S195"],
-   [1121,2,"S196"],
-   [1130,2,"S197"],
-   [1140,2,"S39304"],
-   [1150,2,"S39306"],
-   [1159,2,"S39307"],
-   [1169,2,"S39308"]
+   [1092,2,"S194"],
+   [1102,2,"S195"],
+   [1112,2,"S196"],
+   [1121,2,"S197"],
+   [1131,2,"S39304"],
+   [1141,2,"S39306"],
+   [1150,2,"S39307"],
+   [1160,2,"S39308"]
   ]},
   {"file":
    "technology-and-software.md",
-   "hash":"843be7563c",
+   "hash":"dc1eab18e4",
    "tags":[
    "lead","trial","page","data","judgment","price","buyer","month"
   ],"sections":[
@@ -638,19 +637,18 @@
   ]},
   {"file":
    "website-order.md",
-   "hash":"15076d6205",
+   "hash":"2b911ca373",
    "tags":[
-   "approved","picture","concept","reads","steps","client","point",
-   "record"
+   "concept","round","never","picture","client","step","approves","every"
   ],"sections":[
    [1,1,"The website order: who makes, who reviews, what done me…"],
    [7,2,"The rule that comes first"],
-   [16,2,"The steps, in order"],
-   [112,2,"The order file (LEDGER 4kh)"],
-   [127,2,"The loop: back and forth until everyone agrees (LEDGER …"],
-   [161,2,"What \"done\" means"],
-   [172,2,"The record"],
-   [185,2,"Common mistakes"]
+   [32,2,"The steps, in order"],
+   [156,2,"The order file (LEDGER 4kh)"],
+   [171,2,"The loop: back and forth until everyone agrees (LEDGER …"],
+   [205,2,"What \"done\" means"],
+   [216,2,"The record"],
+   [229,2,"Common mistakes"]
   ]}
  ]}
 ]}

@@ -2,6 +2,18 @@
 
 Part 9 of 9.
 
+#### `website-motion-choice`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: website-concept-pictures.
+
+#### `website-copy`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: website-concept, arabic-brand-sheet.
+
 #### `website-visuals`
 Service: website. Cadence: once.
 Client approval: none. Release: no.
@@ -30,13 +42,19 @@ website-brief, website-motion-choice, website-motion (motion-is-moving).
 
 #### `website-launch`
 Service: website. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
 Needs: website-build, qa-report, usage-report.
 
 #### `proposal`
 Service: agency-only. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
+Screen: not in the product.
+Needs: cost-model.
+
+#### `proposal-draft`
+Service: agency-only. Cadence: once.
+Client approval: none. Release: no.
 Screen: not in the product.
 Needs: none.
 
@@ -48,7 +66,7 @@ Needs: generation-plan, production-plan.
 
 #### `security-questionnaire-answers`
 Service: agency-only. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: not in the product.
 Needs: none.
 
@@ -84,26 +102,26 @@ Needs: measurement-plan, client-report.
 
 #### `logo-brief`
 Service: logo-identity. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
 Needs: client-brief.
 
 #### `logo-routes`
 Service: logo-identity. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: concepts.
 Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).
 
 #### `business-kit`
 Service: logo-identity. Cadence: once.
 Client approval: unless-standing, waived by template-reexport-rules. Release:
-yes, by person.
+yes, by client.
 Screen: queue, with the action it feeds.
 Needs: brand-guidelines, logo-routes, usage-report.
 
 #### `service-plan`
 Service: standalone. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: order.
 Needs: client-brief.
 

@@ -6,6 +6,14 @@ rest is method.)
 Trigger: low form completion, poor lead quality, slow response, or a
 phone-first business. Output: findings and a spec section in a
 `cro-audit` or `landing-page-spec`. Effort: 2 to 4 hours.
+
+Write from the Ambition first (LEDGER 4rb). Every output opens with the
+client's Ambition: one big line on what the business will be (for a
+property agent in Dubai Marina: the first name buyers think of in its
+area), then the plan. Guardrails, limits and measurement come after
+that line, as checks run once it is written, never as the opening.
+Arabic goes through the Arabic gate (4me), in formal Modern Standard
+Arabic (4rh).
 Evidence and rules: [form design](../frameworks/form-design-evidence.md);
 design-system field rules (labels, markers, autocomplete, country
 code) [S39902] are in its section [design-system form rules](

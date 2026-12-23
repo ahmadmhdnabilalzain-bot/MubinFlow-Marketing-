@@ -4,6 +4,7 @@
 import { z } from "zod";
 import { text } from "./primitives";
 import { marketingProse, marketingTable } from "./marketing-fields";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const Rejected = z.strictObject({
   route: text(1, 200),
@@ -22,7 +23,7 @@ export function marketingAlternativesBlock<I extends z.ZodType>(ids: I) {
     z.strictObject({
       covers: z.array(ids).min(1),
       chosen: marketingProse(400),
-      rejected: z.array(Rejected).length(2),
+      rejected: z.array(Rejected).min(1),
       reopenWhen: marketingProse(300),
     }),
     z.strictObject({
@@ -42,7 +43,7 @@ export function marketingAlternatives<I extends z.ZodType>(ids: I) {
 export const MarketingCheckRow = z.strictObject({
   check: text(1, 200),
   how: text(1, 300),
-  file: text(1, 200),
+  file: boundedText(1, MARKETING_PATH_CHARS, "path"),
   passLine: text(1, 200),
   when: text(1, 200),
 });

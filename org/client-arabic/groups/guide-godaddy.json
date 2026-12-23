@@ -1,0 +1,78 @@
+{
+  "en": {
+    "title": "GoDaddy: point your domain name to your website",
+    "intro": [
+      "Use this page when your domain name is registered with GoDaddy ",
+      "and uses GoDaddy name servers. Your host gives you the values to ",
+      "enter: an address for the main name and a name for `www`."
+    ],
+    "s1": "Sign in to your GoDaddy `Domain Portfolio`.",
+    "s2": [
+      "Select your domain name to open `Domain Settings`, then select ",
+      "`DNS`."
+    ],
+    "s3": [
+      "Delete any old `A` or `CNAME` record for the same name, such as a ",
+      "temporary page. Two records for one name conflict."
+    ],
+    "s4": [
+      "Select `Add New Record` and choose `A` as the `Type`. Enter `@` ",
+      "as the `Name` and the address from your host as the `Value`."
+    ],
+    "s5": [
+      "Select `Add New Record` again and choose `CNAME`. Enter `www` as ",
+      "the `Name` and the name your host gave you as the `Value`."
+    ],
+    "s6": [
+      "Select `Save`. If GoDaddy asks for a verification code, enter the ",
+      "code it sends you."
+    ],
+    "s7": "Wait. Most changes work within an hour and can take up to 48 hours.",
+    "n1": [
+      "To make `www` open the same page as your main name, use `@` as ",
+      "the `Value` of the `www` record."
+    ],
+    "n2": [
+      "These steps apply when your domain name uses GoDaddy name ",
+      "servers. If it does not, edit the records where the name servers ",
+      "point, as the DNS records page explains."
+    ]
+  },
+  "ar": {
+    "title": "‏GoDaddy: توجيه اسم النطاق إلى موقعك الإلكتروني",
+    "intro": [
+      "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلًا لدى GoDaddy ويستخدم ",
+      "خوادم الأسماء الخاصة بها. تزوّدك جهة الاستضافة بالقيم المطلوبة: ",
+      "عنوان للاسم الرئيس واسم للعنوان `www`."
+    ],
+    "s1": "سجّل الدخول إلى «Domain Portfolio» في حسابك لدى GoDaddy.",
+    "s2": "اختر اسم النطاق لفتح «Domain Settings»، ثم اختر «DNS».",
+    "s3": [
+      "احذف أي سجل `A` أو `CNAME` قديم للاسم نفسه، مثل صفحة مؤقتة؛ فوجود ",
+      "سجلين للاسم الواحد يسبب تعارضًا."
+    ],
+    "s4": [
+      "اختر «Add New Record» ثم اختر `A` في خانة «Type». أدخل `@` في ",
+      "خانة «Name» والعنوان الذي زوّدتك به جهة الاستضافة في خانة ",
+      "«Value»."
+    ],
+    "s5": [
+      "اختر «Add New Record» مرة أخرى ثم اختر `CNAME`. أدخل `www` في ",
+      "خانة «Name» والاسم الذي زوّدتك به جهة الاستضافة في خانة «Value»."
+    ],
+    "s6": [
+      "اختر «Save». وإذا طلبت GoDaddy رمز تحقق فأدخل الرمز الذي ترسله ",
+      "إليك."
+    ],
+    "s7": "انتظر؛ تسري معظم التغييرات خلال ساعة، وقد تستغرق حتى 48 ساعة.",
+    "n1": [
+      "لكي يفتح `www` الصفحة نفسها التي يفتحها الاسم الرئيس، أدخل `@` ",
+      "في خانة «Value» لسجل `www`."
+    ],
+    "n2": [
+      "تنطبق هذه الخطوات متى كان اسم النطاق يستخدم خوادم أسماء GoDaddy. ",
+      "وإن لم يكن كذلك فعدّل السجلات في الجهة التي تشير إليها خوادم ",
+      "الأسماء، كما تبيّن صفحة سجلات DNS."
+    ]
+  }
+}

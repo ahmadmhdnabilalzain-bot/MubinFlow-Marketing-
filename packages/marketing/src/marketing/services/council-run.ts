@@ -40,12 +40,13 @@ import {
   readConcepts, readNote, reviewPrompt,
 } from "./council-prompts";
 import {
-  each, elapsed, Hold, overLimit, startRun, type CouncilRun,
+  budgetSpent, each, elapsed, Hold, overLimit, startRun, type CouncilRun,
 } from "./council-round";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
   MarketingCouncilOptions,
 } from "./council-types";
+import { marketingToldCut } from "./told-cut";
 
 type Work = { notes: MarketingCouncilNote[];
   distinct?: MarketingCouncilDistinct;
@@ -144,7 +145,7 @@ async function draft(r: CouncilRun, i: MarketingCouncilInput,
       const why = slotProblems(c, i, kept, dealt.get(member.id)?.[n],
         rooms.get(member.id)?.[n] ?? []);
       if (why.length > 0) w.dropped.push({ id, drafter: member.id,
-        why: why.join("; ").slice(0, 600) });
+        why: marketingToldCut(why.join("; "), 600) });
       else w.drafts.push({ ...c, id, drafter: member.id });
     });
   }
@@ -170,8 +171,10 @@ const DISTINCT_ROUNDS = 3;
  * than five, a refill round asks for replacements (council-refill). */
 async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
   kept: MarketingBrandKept, ranked: ReturnType<typeof tally>, w: Work,
-  named?: string) {
+  named?: string, ownerJudged = false) {
   const kin = isFamily(i) ? i.family : undefined;
+  if (ownerJudged) return refilled({ r, i, kept, w, check: (x) =>
+    quorum(r, x) }, ranked, new Set<string>());
   const judge = judgeOf(r.members, named);
   if (!judge) stop("there is no member to judge distinctness");
   const banned = new Set<string>();
@@ -189,7 +192,7 @@ async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
     const said = got[0]?.value;
     if (!said) stop("the judge of distinctness gave no verdict");
     const scope = said.scope?.map((x) => ({ pick: ids[x.n - 1] as string,
-      holds: x.holds, why: x.why.slice(0, 300) || "none" }));
+      holds: x.holds, why: marketingToldCut(x.why, 300) || "none" }));
     rounds.push({ picks: ids, why: said.why || "none",
       pairs: said.pairs.map(([a, b]) => [ids[a] as string,
         ids[b] as string]),
@@ -226,7 +229,8 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   quorum(r, "round 3");
   const ranked = tally(w.drafts, w.reviews)
     .filter((x) => x.backers.length > 0);
-  const five = await distinctFive(r, i, kept, ranked, w, o.judge);
+  const five = await distinctFive(r, i, kept, ranked, w, o.judge,
+    o.ownerJudged === true);
   w.picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
   const bad = [...brandProblems(w.picks, kept),
     ...conceptProblems(councilConcepts(w.picks))];
@@ -258,18 +262,19 @@ function seatsOf(r: CouncilRun, w: Work) {
 }
 
 function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
-  why?: string) {
+  why?: string, ownerJudged = false) {
   const ms = Math.round(elapsed(r));
   const seats = seatsOf(r, w);
   const { refills, ...rest } = w;
   return MarketingCouncilRun.parse({ job: i.job, coreHash: i.core.hash,
     status: why === undefined ? "accepted" : "refused",
-    ...(why === undefined ? {} : { refusedWhy: why.slice(0, 600) }),
-    seats, ...rest, ...(refills.length === 0 ? {} : { refills }),
+    ...(why === undefined ? {} : { refusedWhy: marketingToldCut(why, 600) }),
+    seats, ...rest, ...(ownerJudged ? { ownerJudged } : {}),
+    ...(refills.length === 0 ? {} : { refills }),
     ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),
     ...(r.slips === 0 ? {} : { failureBudget: { limit:
       MARKETING_COUNCIL_FAILURES_MAX, used: r.slips,
-      held: r.slips > MARKETING_COUNCIL_FAILURES_MAX } }),
+      held: budgetSpent(r) } }),
     elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
     limitMs: r.limitMs, withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
     phaseMs: Object.fromEntries(Object.entries(r.phaseMs).map(
@@ -296,8 +301,8 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     await brainstorm(r, input, kept, w);
     await draft(r, input, kept, w);
     await review(r, input, kept, w, options);
-    await judge(r, input, w);
-    return record(r, input, w);
+    if (options.ownerJudged !== true) await judge(r, input, w);
+    return record(r, input, w, undefined, options.ownerJudged === true);
   } catch (e) {
     if (e instanceof Refused || e instanceof Hold) {
       return record(r, input, w, e.message);

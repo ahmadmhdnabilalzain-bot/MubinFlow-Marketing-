@@ -5,9 +5,10 @@ import { z } from "zod";
 import type { MarketingPost } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingWorkerAnswer } from "./worker-answer";
-import type { MarketingWorkerCtx } from "./worker-finish";
+import {
+  marketingWorkerSettleAudit, type MarketingWorkerCtx,
+} from "./worker-finish";
 import { marketingWorkerSettle } from "./worker-store";
-import { marketingWorkerAudit } from "./worker-tell";
 
 const Stored = z.looseObject({ outcome: z.literal("awaiting-holder"),
   answer: z.looseObject({ platformPostId: z.string().min(1) }) });
@@ -36,11 +37,14 @@ export async function marketingWorkerConfirm(
   const post = await c.deps.store.get(client, "post", a.payload.ref);
   const w = post.ok ? { post: { ...post.record, state: "public" as const,
     platformPostId: pid, publishedAt: c.now } as MarketingPost } : {};
+  const answer = { at: c.now, outcome: "done", auditOwed: true,
+    answer: marketingWorkerAnswer({ platformPostId: pid,
+      confirmed: true }) };
   const ok = await marketingWorkerSettle(c.deps, client,
     { action: a, version: got.version }, { state: "done",
-      attempts: a.attempts, answer: { at: c.now, outcome: "done",
-        answer: marketingWorkerAnswer({ platformPostId: pid,
-          confirmed: true }) } }, w, "awaiting-holder");
-  if (ok) await marketingWorkerAudit(c.deps, client, a, c.now, "done");
+      attempts: a.attempts, answer }, w, "awaiting-holder");
+  // the debt stays on the action until its entry is written
+  if (ok) await marketingWorkerSettleAudit(c, { action: a,
+    version: got.version }, answer);
   return marketingOk({ confirmed: ok });
 }

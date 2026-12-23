@@ -18,10 +18,11 @@ import {
   type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
   type MarketingCouncilMember, type MarketingToolHost,
-  MARKETING_CLAUDE_UNCAPPED_DURING_BUILD as CLAUDE_UNCAPPED_DURING_BUILD,
 } from "@payroll/marketing/marketing";
 import ceilings from
   "../../../org/council-claude-limits.json" with { type: "json" };
+import { CACHE_ENV, claudeUnits, runUnits, sdkSystem }
+  from "../../../tools/lib/prompt-cache.mjs";
 import { cleanEnv } from "./env";
 import { serviceIds } from "./pack-scope";
 import { createRunner } from "./runner";
@@ -33,6 +34,9 @@ export type MarketingClaudeMemberConfig = {
   client: string; clock: MarketingClock; ids: () => string;
   maxTurns: number; maxCostUsd: number; maxSeconds: number;
   exe?: string;
+  /** The service the sitting is for (LEDGER 4tz): the door carries its
+   * pool, not every service's. None: the door refuses the sitting. */
+  service?: string;
   /** Hold each ask to the limits of its phase and model in
    * org/council-claude-limits.json, not to `maxTurns`/`maxSeconds`. */
   perPhaseLimits?: boolean;
@@ -49,13 +53,13 @@ export const askCeilingUsd = (c: { maxCostUsd: number; model?: string },
   phase: string, own?: number) => own ?? (perPhase[phase]?.ceilingUsd
   ?? c.maxCostUsd) * (/opus/i.test(c.model ?? "") ? ceilings.opusFactor : 1);
 
-/** The cost limit of a Claude ask: none while Claude runs uncapped
- * (LEDGER 4nd, one switch in org/claude-uncapped.json), else the
- * ceiling above. The turns and the time stay limited. */
+/** What a Claude ask is expected to cost, in micro-dollars: the figure
+ * above, kept as an expectation only (LEDGER 4ui): no cost limit stops
+ * the ask; one over its expectation by half is flagged. The turns and
+ * the time stay limited. */
 const askLimitMicros = (c: { maxCostUsd: number; model?: string },
-  phase: string, own?: number): number => CLAUDE_UNCAPPED_DURING_BUILD
-  ? Number.POSITIVE_INFINITY
-  : Math.round(askCeilingUsd(c, phase, own) * 1e6);
+  phase: string, own?: number): number =>
+  Math.round(askCeilingUsd(c, phase, own) * 1e6);
 
 
 /** The wall-clock and turn limits of an ask: by phase and model from
@@ -76,9 +80,17 @@ export const askLimits = (c: { maxTurns: number; maxSeconds: number;
 
 /** A session that runs the member's model whatever the agent file
  * names: the file is the agent's, the model is the council's seat. */
-const sit = (model: string, signal: AbortSignal, exe?: string):
-  ModelSession => ({ run: (r) => sdkSession(exe).run({ ...r, model,
+const sit = (model: string, signal: AbortSignal, exe?: string,
+  held = ""): ModelSession => ({ run: (r) => sdkSession(exe).run({ ...r,
+  model, system: seatSystem(held, r.system),
   signal: AbortSignal.any([r.signal, signal]) }) });
+
+/** The seat's system prompt: the council's own system text with the
+ * door's knowledge (`held`), first, the same bytes on every ask of the
+ * seat so the cache holds (LEDGER 4ut, 4vb), then the agent's file.
+ * What is here is not served again by `host`. */
+export const seatSystem = (held: string, agent: string): string =>
+  held === "" ? agent : `${held}\n\n${agent}`;
 
 /** The agent's answer: the last of its messages that holds a JSON
  * object (it may say more after the object, in a later message), else
@@ -102,8 +114,9 @@ export function pages(packet: string): string[] {
   return out.length === 0 ? [""] : out;
 }
 
-/** A host that answers `artifact_read` with the council's packet, a
- * page at a time by `cursor`, and a `task_update` with a bare yes.
+/** A host that answers `artifact_read` with the council's data (the
+ * system text is in the seat's system prompt, not here), a page at a
+ * time by `cursor`, and a `task_update` with a bare yes.
  * Nothing else is given to a council member. */
 export function host(packet: string): MarketingToolHost {
   const all = pages(packet);
@@ -139,25 +152,26 @@ async function plain(c: MarketingClaudeMemberConfig,
   const home = mkdtempSync(path.join(tmpdir(), "council-home-"));
   let text = "";
   let cost = 0;
+  let units = claudeUnits({});
   const ctl = abortOn(a.signal);
   const hang = setTimeout(() => ctl.abort(),
     askLimits(c, a.phase).maxSeconds * 1000);
   try {
     const q = query({ prompt: a.prompt, options: { model: c.model,
-      ...(CLAUDE_UNCAPPED_DURING_BUILD ? {}
-        : { maxBudgetUsd: askCeilingUsd(c, a.phase, a.maxCostUsd) }),
-      systemPrompt: a.system, tools: [], maxTurns: 1,
+      systemPrompt: sdkSystem(a.system), tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
       settings: { disableBundledSkills: true },
       abortController: ctl,
-      env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home }),
+      env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
+        ...CACHE_ENV }),
       ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}) } });
     for await (const m of q) {
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {
         text = String(x["result"] ?? "");
         cost = Number(x["total_cost_usd"] ?? 0);
+        units = claudeUnits(x["usage"]);
       }
     }
   } finally {
@@ -165,7 +179,7 @@ async function plain(c: MarketingClaudeMemberConfig,
     rmSync(home, { recursive: true, force: true });
   }
   if (text === "") throw new Error(`${c.id}: no answer`);
-  return { text, costUsd: cost };
+  return { text, costUsd: cost, units } as MarketingCouncilAnswer;
 }
 
 const abortOn = (s: AbortSignal) => {
@@ -195,6 +209,8 @@ export function marketingClaudeCouncilMember(
   c: MarketingClaudeMemberConfig): MarketingCouncilMember {
   return {
     id: c.id, vendor: "anthropic", model: c.model, readsPacks: true,
+    /** Each ask is its own session: a fresh member is the same seat. */
+    renew: () => marketingClaudeCouncilMember(c),
     /** An ask is held to the ceiling measured for its phase. */
     worstAskUsd: (phase) => askCeilingUsd(c, phase),
     async ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
@@ -204,10 +220,11 @@ export function marketingClaudeCouncilMember(
       const { data, todo } = split(a.prompt);
       // The seat's one session answers for every model an agent file
       // names: the file is the agent's, the model is the seat's.
-      const seat = sit(c.model, a.signal, c.exe);
+      const seat = sit(c.model, a.signal, c.exe, a.system);
       // a sitting is the agency's own work, in no job: every service
       const runner = createRunner({ root: c.root, clock: c.clock,
         services: serviceIds(c.root),
+        doorServices: c.service ? [c.service] : [],
         ids: c.ids, session: seat,
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { ...askLimits(c, a.phase),
@@ -216,7 +233,7 @@ export function marketingClaudeCouncilMember(
       if (!now.ok) throw new Error(`${c.id}: no clock`);
       // a council sitting is in no plan's period: it is filed under its day
       const period = marketingDayPeriodKey(now.instant);
-      const tools = host(`${a.system}\n\n${data}`);
+      const tools = host(data);
       const r = await runner.run(c.client, { tools,
         task: council(c, todo, a, period, now.instant) });
       if (!r.ok) throw new Error(r.message);
@@ -225,7 +242,9 @@ export function marketingClaudeCouncilMember(
         + `ended as ${r.run.state}: ${r.run.errorData ?? "no reason"}`);
       return { text: lastMessage(events),
         costUsd: end?.kind === "end" ? end.costMicros / 1e6 : 0,
-        filesRead: end?.kind === "end" ? end.packFilesRead : [] };
+        filesRead: end?.kind === "end" ? end.packFilesRead : [],
+        ...(end?.kind === "end" ? { units: runUnits(end.usage) } : {}),
+      } as MarketingCouncilAnswer;
     },
   };
 }

@@ -1,0 +1,54 @@
+{
+ "id": "2d85a48c91b0",
+ "turn": "cast-face-0",
+ "prompt": "Create an upright 4:5 photograph, a close still from a live-action feature film, shot on 35 mm motion picture stock with gentle grain, inside the real, busy office of a UAE insurance brokerage of ten to thirty people, mid-morning. The last reference picture is the chosen take of this very scene: keep its central aisle, desks and colleagues, with the changes described here. The main person, the owner, is the man of the first two references; take only his face, hair and build from them.\n\nThe room has a normal suspended ceiling about three metres high, daylight through window blinds on the left, a plain navy-charcoal accent wall at the far end, pale oak desks and a warm amber accent on the chair backs. The square ceiling lights are switched off and show as dim grey squares.\n\nThe camera is low and near the front desks, about one point six metres high, level or tilted only slightly down, looking up the central aisle, which stays a clear path from the bottom edge into the room. The bottom edge is plain floor. One 35 mm lens look covers the whole frame, sharp from the front desks to the back pair of monitors, with only the desks beyond them falling soft.\n\nWarm window light from the left is the clear key light. It rakes across faces, shirts and desktops, leaves the far side of each face in gentle shade and throws soft, visible shadows to the right.\n\nTwo front desks are large in the foreground, one left and one right. The desks themselves are cropped by the frame edges, and they stand at different angles: the left one turned more sharply towards the camera, the right one only slightly. Their monitors sit inward on the desks, each entirely inside the picture with a clear margin of room between its bezel and the frame edge. Two back desks stand close behind, one on each side of the aisle, their monitors large and clearly distinct. Exactly four computer monitors face the camera, one on each of these four desks, from left to right: front left, back left, back right, front right. Open space separates each monitor from the next. Each is switched on and shows an empty, evenly lit, bright white screen from corner to corner inside a thin dark bezel. All four corners of every screen are in clear view, and every head, shoulder, hand, cup, lamp and plant stays well clear of them. These four are the only lit screens in the room. Every monitor further back shows its dark back to the camera.\n\nThe owner is an invented adult, a man aged 50 who looks exactly that age. He is slim, with a distinctly round face, a slightly crooked nose, slightly uneven eyebrows, warm olive skin, short grey-flecked hair and a small, visible mole on his own right cheek, on the window side. He wears his own plain white long-sleeved shirt and charcoal trousers, modest in cut and creased from the day. He is caught mid-step in the aisle between the two back monitors, slightly right of the centre line, walking towards the camera, a plain coffee cup held low in his left hand and his right hand open in a question to the colleague at the front left desk. His lit cheek shows pores, fine lines and uneven tone, with a few stray hairs, creased cloth and one catchlight in each eye.\n\nThe colleague at the front left desk, in a plain long-sleeved shirt, is seated at that desk, on the outer side of its monitor. They look up at the owner and answer with an open hand raised beside their own shoulder, pointing further along the office. The colleague at the front right desk, in smart, covered office dress, is seated at that desk and has swung their chair round to look at the owner, face in three-quarter view. Further colleagues sit at the back desks, well out to the side of each back monitor with a visible gap between body, hands and bezel, also in smart, covered office dress. Everyone shown is an invented adult, dressed modestly, with natural skin texture.\n\nThe desks look lived-in, each differently. The front left desk holds a stack of closed plain folders, a keyboard and a desk phone with a handset and buttons. The front right desk holds a closed plain box file, a small plant and a mouse, and a jacket hangs over its chair back. These things sit low and clear of every screen. Every object has a smooth, plain surface in a single material or colour.\n\nThe upper two fifths of the frame are calm, darker, even background: mostly the smooth navy-charcoal wall, with only a narrow, dim strip of plain ceiling at the very top, softly and evenly toned. All people, desks and monitors sit whole within the lower three fifths, apart from the cropped desk edges, with the owner's head complete and just below that line.",
+ "model": "nano_banana_3",
+ "size": "2K",
+ "verdict": {
+  "believed": true,
+  "tells": [
+   {
+    "where": "four lit monitors, front left, front right and second row",
+    "tell": "identical blank white screens with no interface, glare or reflection; the most visible staged sign, but it is in the set, not on the person"
+   },
+   {
+    "where": "main man, cheek and forehead",
+    "tell": "pores, lines and moles are present, but the skin is slightly smoothed and evenly lit for a room with strong window light from the left"
+   },
+   {
+    "where": "main man, open hand on the left",
+    "tell": "the fingers are slightly soft and bunched in a posed gesture; the count and joints look plausible"
+   },
+   {
+    "where": "main man, hand on the cup",
+    "tell": "the grip is a little loose and the finger edges are soft; no extra or fused finger is clear"
+   },
+   {
+    "where": "main man, eyes",
+    "tell": "the gaze is lowered and falls between the two seated colleagues, not clearly on either; no clear catchlight at this size"
+   },
+   {
+    "where": "main man, hair edge and ear",
+    "tell": "the hair edge is slightly crisp against the dark wall; the greying is natural and the visible ear is well formed"
+   },
+   {
+    "where": "main man, mouth",
+    "tell": "the lips are slightly parted and no teeth are clearly visible, so teeth cannot be judged"
+   },
+   {
+    "where": "back rows",
+    "tell": "small faces are soft, with similar dark-haired looks and matching pale shirts and beige blouses"
+   },
+   {
+    "where": "folder on the front right desk",
+    "tell": "odd dark marks on the cover and an unclear ring mechanism"
+   },
+   {
+    "where": "whole room",
+    "tell": "near-symmetrical desks with the subject centred in the aisle, which reads as staged"
+   }
+  ],
+  "crops": 8,
+  "change": "No change needed for belief or age: he reads as about 48 to 53, and nobody reads as under 18. For use as a one-person reference, crop to him alone or remake him alone on a plain ground, because the frame holds about a dozen other people."
+ }
+}

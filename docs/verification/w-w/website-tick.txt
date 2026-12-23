@@ -1,0 +1,6 @@
+RAN [{"job":"website-order:mubinflow-ae-site","slot":"owner-go","state":"waiting-client"}]
+STATE {"step":"owner-go","ahead":["website-concept-pictures","pick","website-visuals","website-design","website-motion-choice","website-motion","payment","website-build","approve","hosting","launch"]}
+REPORT {"step":"owner-go","bound":false,"spend":"allowed","jobNumber":"INT-mubinflow-ae-site","stepsAhead":11}
+MSG [stage] EN: Your turn: please choose the website concept you like best. We carry on within a day of your reply, and expect to finish by 2026-12-23.
+    AR: Your turn: please choose the website concept you like best. We carry on within a day of your reply, and expect to finish by 2026-12-23.
+exit 0

@@ -71,3 +71,33 @@ export function afterLcp(ms = 2500) {
     setTimeout(resolve, ms);
   });
 }
+
+// WebGL budget (4sh 67): never above DPR 2, and fewer device pixels per
+// frame as the canvas grows past `budget` (device pixels per frame).
+export function pixelRatio(rect, budget) {
+  const dpr = Math.min(devicePixelRatio, 2);
+  const area = Math.max(1, rect.width * rect.height);
+  return Math.max(1, Math.min(dpr, Math.sqrt(budget / area)));
+}
+
+// onChange(false) while `el` is off screen or the tab is hidden; true
+// when it is back. Returns a function that stops watching.
+export function watchVisible(el, onChange) {
+  let seen = true;
+  let shown = !document.hidden;
+  const emit = () => onChange(seen && shown);
+  const io = new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    emit();
+  });
+  io.observe(el);
+  const vis = () => {
+    shown = !document.hidden;
+    emit();
+  };
+  document.addEventListener('visibilitychange', vis);
+  return () => {
+    io.disconnect();
+    document.removeEventListener('visibilitychange', vis);
+  };
+}

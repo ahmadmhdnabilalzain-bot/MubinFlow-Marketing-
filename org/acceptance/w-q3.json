@@ -1,0 +1,27 @@
+{
+  "unit": "W-Q3",
+  "branch": "claude/w-q-pay-first",
+  "sha": "f98530e9a",
+  "date": "2026-12-21",
+  "ledger": [
+    "4re",
+    "4qs",
+    "4qx",
+    "4rj",
+    "4rp"
+  ],
+  "checks": [
+    {
+      "cmd": "(.) node --import tsx --test tools/pay-first.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/w-q3-checks.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/reopen/w-q3-live.txt",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "no run with a real Stripe test key (needs a key)"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps"
+}

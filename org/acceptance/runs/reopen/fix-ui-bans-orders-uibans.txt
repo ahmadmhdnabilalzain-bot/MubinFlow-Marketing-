@@ -1,0 +1,31 @@
+filed: 2026-12-21
+ui-bans over the runtime sources of fix-ui-bans-orders
+$ node tools/check-ui-bans.mjs packages/sdf-solids/src packages/shader-extra/src packages/shader-library/src packages/site-runtime/src
+ui-bans: scanning 343 files
+ui-bans: scanned 250 of 343 files
+ui-bans: scanned 343 of 343 files
+NEW packages/shader-extra/src/mount.ts [webgl-budget] 0 -> 1  31: WebGL without a reduced-motion fallback
+NEW packages/shader-library/src/runtime.ts [webgl-budget] 0 -> 1  64: WebGL without a reduced-motion fallback
+NEW packages/site-runtime/src/fx/bg-liquid/gl.ts [webgl-budget] 0 -> 3  36: WebGL not paused off screen or when hidden; 36: WebGL without a device pixel ratio cap of 2; 36: WebGL without a reduced-motion fallback
+NEW packages/site-runtime/src/fx/bg-liquid/index.ts [webgl-budget] 0 -> 2  77: WebGL not paused off screen or when hidden; 77: WebGL without a device pixel ratio cap of 2
+NEW packages/site-runtime/src/fx/bg-retro/gl.ts [webgl-budget] 0 -> 3  31: WebGL not paused off screen or when hidden; 31: WebGL without a device pixel ratio cap of 2; 31: WebGL without a reduced-motion fallback
+NEW packages/site-runtime/src/fx/micro-tactile/index.ts [gamification] 0 -> 2  2: consumer gamification in a B2B workflow; 11: consumer gamification in a B2B workflow
+NEW packages/site-runtime/src/fx/nav-fx/common.ts [off-band-void] 0 -> 2  9: dark void outside #070709-#0D0D11; use #08080A; 13: dark void outside #070709-#0D0D11; use #08080A
+NEW packages/site-runtime/src/fx/text-cycle/index.ts [gimmick-libs] 0 -> 6  1: particle field or typewriter headline; 8: particle field or typewriter headline; 10: particle field or typewriter headline
+NEW packages/site-runtime/src/fx/text-cycle/typewriter.ts [gimmick-libs] 0 -> 2  1: particle field or typewriter headline; 109: particle field or typewriter headline
+NEW packages/site-runtime/src/fx/text-gl/warp.ts [webgl-budget] 0 -> 3  65: WebGL not paused off screen or when hidden; 65: WebGL without a device pixel ratio cap of 2; 65: WebGL without a reduced-motion fallback
+NEW packages/site-runtime/src/gpu/webgl2.ts [webgl-budget] 0 -> 3  43: WebGL not paused off screen or when hidden; 43: WebGL without a device pixel ratio cap of 2; 43: WebGL without a reduced-motion fallback
+NEW packages/site-runtime/src/hero-scene.ts [webgl-budget] 0 -> 3  24: WebGL not paused off screen or when hidden; 24: WebGL without a device pixel ratio cap of 2; 24: WebGL without a reduced-motion fallback
+NEW packages/site-runtime/src/index.ts [gimmick-libs] 0 -> 1  129: particle field or typewriter headline
+NEW packages/site-runtime/src/interact/hover-distort.ts [webgl-budget] 0 -> 1  69: WebGL without a device pixel ratio cap of 2
+NEW packages/site-runtime/src/scenes/camera-path.ts [decorative-3d] 0 -> 1  26: code-drawn decorative 3D object (TorusGeometry) (4sz)
+NEW packages/site-runtime/src/scenes/glass.ts [decorative-3d] 0 -> 1  43: code-drawn decorative 3D object (TorusKnotGeometry) (4sz)
+NEW packages/site-runtime/src/scenes/mount.ts [webgl-budget] 0 -> 2  75: WebGL without a device pixel ratio cap of 2; 75: WebGL without a reduced-motion fallback
+NEW packages/site-runtime/src/shader-bg.ts [webgl-budget] 0 -> 1  46: WebGL without a device pixel ratio cap of 2
+NEW packages/site-runtime/src/shaders/pass.ts [webgl-budget] 0 -> 1  106: WebGL without a device pixel ratio cap of 2
+NEW packages/site-runtime/src/smooth-scroll.ts [scroll-hijack] 0 -> 10  1: the native scroll is hijacked; 11: the native scroll is hijacked; 13: the native scroll is hijacked
+NEW packages/site-runtime/src/web-b/fluid/index.ts [webgl-budget] 0 -> 1  81: WebGL without a device pixel ratio cap of 2
+NEW packages/site-runtime/src/web-b/portal/index.ts [webgl-budget] 0 -> 2  126: WebGL without a device pixel ratio cap of 2; 126: WebGL without a reduced-motion fallback
+NEW packages/site-runtime/src/web-b/strands/index.ts [webgl-budget] 0 -> 1  96: WebGL without a device pixel ratio cap of 2
+ui-bans: 343 files, 53 breaches, 23 new, 0 stale
+exit 1
