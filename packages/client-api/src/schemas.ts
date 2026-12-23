@@ -229,7 +229,7 @@ export const Concepts = z.strictObject({
   concepts: z.array(Concept),
   pick: z.nullable(z.strictObject({ concept: z.string(),
     comments: z.string(), at: Stamp, by: z.string(),
-    /** The client may change the pick until then (LEDGER 4rn). */
+    /** When the pick locked: at once, no window (LEDGER 4yc). */
     changeUntil: Stamp,
     /** Seconds left to change it, by the store's clock; 0 = locked. */
     secondsLeft: z.number().int() })),

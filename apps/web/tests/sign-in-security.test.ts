@@ -42,10 +42,9 @@ describe("the web sign-in limits its tries", () => {
     expect(out).toContain("limited");
     // once limited, even the right code does not open a session
     const right = scriptedCode(OWNER);
-    if (right) {
-      const r = await openSession(OWNER, right, "5.5.5.5");
-      expect(r.ok).toBe(false);
-    }
+    expect(right).toBeDefined();
+    const r = await openSession(OWNER, right!, "5.5.5.5");
+    expect(r.ok).toBe(false);
   });
   it("stops one address from many requests", async () => {
     const s: string[] = [];

@@ -8,7 +8,7 @@ import { openPilot, type Pilot, type PilotOptions }
 import { sessions, enterIntake } from "../../pilot/src/enter";
 import { seedClient } from "../../pilot/src/seed";
 import {
-  ROOT, decisionsOf, scripted, tempRun,
+  ROOT, decisionsOf, pinnedClock, scripted, tempRun,
 } from "../../pilot/tests/kit";
 import type { JobPorts, JobResult, ServiceHost } from "../src/types";
 import { pilotHost } from "../src/pilot-host";
@@ -32,7 +32,7 @@ export function movingClock(start: string) {
 
 export async function open(o: Partial<PilotOptions> = {}): Promise<Pilot> {
   const r = await openPilot({ folder: o.folder ?? tempRun(), root: ROOT,
-    session: scripted(), ...o });
+    session: scripted(), clock: pinnedClock(), ...o });
   if (!r.ok) throw new Error(r.message);
   return r.pilot;
 }

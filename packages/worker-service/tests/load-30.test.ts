@@ -158,6 +158,7 @@ describe.skipIf(!ON)("thirty clients at once", () => {
       JSON.stringify(out, null, 1));
     console.log(JSON.stringify(out, null, 1));
     expect(counters.twice).toEqual([]);
+    expect(got.size).toBe(N);
     await h.close();
   }, (MAX_MIN + 5) * 60_000);
 });

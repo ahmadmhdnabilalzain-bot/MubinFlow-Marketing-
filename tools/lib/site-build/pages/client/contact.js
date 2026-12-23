@@ -43,11 +43,20 @@
   form.addEventListener('input', mended);
   form.addEventListener('change', mended);
   form.noValidate = true;
-  const post = () => fetch(form.action, { method: 'POST',
-    body: new URLSearchParams({ ...Object.fromEntries(new FormData(form)),
-      formId: form.dataset.form, lang: form.dataset.lang,
-      submissionId: sendId,
-      filledMs: Math.round(performance.now() - opened) }) });
+  // a card number is never sent (`hasCard` is put above this script)
+  const card = () => [...new FormData(form)].some(([, v]) => hasCard(v));
+  // no answer in 20 seconds is no answer: the button comes back
+  const post = () => {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(),
+      Number(form.dataset.timeout) || 20000);
+    return fetch(form.action, { method: 'POST', signal: stop.signal,
+      body: new URLSearchParams({ ...Object.fromEntries(new FormData(form)),
+        formId: form.dataset.form, lang: form.dataset.lang,
+        submissionId: sendId,
+        filledMs: Math.round(performance.now() - opened) }) })
+      .finally(() => clearTimeout(timer));
+  };
   // a held send is never repeated by the doors, so the next is a new one;
   // no answer at all keeps the id, so a resend cannot double
   const deliver = () => post().then(async (r) => {
@@ -60,6 +69,7 @@
     e.preventDefault();
     show(null);
     if (!mark()) return;
+    if (card()) return show('card');
     const button = form.querySelector('button');
     button.disabled = true;
     const ok = await deliver();

@@ -53,7 +53,9 @@ export function planFalOp(model: string, fn: string,
     falFunctions(id).join(", ")}`);
   const copied = refuseCopied(promptsOf(input), o.check);
   if (copied) return copied;
-  const young = refuseYoung(promptsOf(input));
+  const given = (input as { image_urls?: unknown[] }).image_urls;
+  const young = refuseYoung(promptsOf(input),
+    uploads.length > 0 || (Array.isArray(given) && given.length > 0));
   if (young) return young;
   const put = applyUploads(endpoint, input, uploads);
   if ("ok" in put) return put as Failure;

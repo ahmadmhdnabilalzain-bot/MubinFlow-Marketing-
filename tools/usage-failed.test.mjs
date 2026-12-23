@@ -1,0 +1,57 @@
+// A paid call that failed is booked with its cost and its reason, a
+// lost body included; a job that ended later is told on its own line.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import {
+  bookEnd, gatedFetch, readUsage, spentUsd, withUsage, writeCap,
+} from './lib/usage.mjs';
+
+const URL_ = 'https://api.runpod.ai/v2/e/run';
+const post = { method: 'POST',
+  body: JSON.stringify({ policy: { executionTimeout: 10_000 } }) };
+
+async function call(answer) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'usage-failed-'));
+  writeCap(dir, 100);
+  const real = globalThis.fetch;
+  globalThis.fetch = answer;
+  const as = (fn) => withUsage({ job: 'INT-failed', step: 'render', dir },
+    fn);
+  try {
+    await as(() => gatedFetch(URL_, post)).catch(() => undefined);
+  } finally {
+    globalThis.fetch = real;
+  }
+  return { dir, as, line: () => readUsage(dir)[0] };
+}
+
+test('an error answer is booked with its reason', async () => {
+  const c = await call(async () => new Response('no workers',
+    { status: 500 }));
+  assert.equal(c.line().outcome, 'error');
+  assert.match(c.line().reason, /HTTP 500 no workers/);
+  assert.equal(c.line().costUsd, c.line().estimateUsd);
+});
+
+test('an answer that breaks off closes its line', async () => {
+  const c = await call(async () => new Response(new ReadableStream({
+    pull(s) { s.error(new Error('socket hang up')); } })));
+  assert.equal(c.line().outcome, 'unknown');
+  assert.match(c.line().reason, /hang up/);
+  assert.ok(c.line().costUsd > 0);
+});
+
+test('a job that failed later replaces its line, once', async () => {
+  const c = await call(async () => new Response('{"id":"j9"}',
+    { headers: { 'content-type': 'application/json' } }));
+  c.as(() => bookEnd('j9', { ok: false, costUsd: 0.002,
+    reason: 'out of memory' }));
+  const lines = readUsage(c.dir);
+  assert.equal(lines.length, 1);
+  assert.equal(lines[0].outcome, 'error');
+  assert.equal(lines[0].reason, 'out of memory');
+  assert.equal(spentUsd(lines), 0.002);
+});

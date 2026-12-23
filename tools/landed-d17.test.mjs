@@ -34,7 +34,9 @@ test('3 every eval File line names a file that exists', () => {
   for (const p of PACKS) {
     const t = rd(`evals/${p}/d17-questions.md`).replace(/\n(?! *\n|###)/g,
       ' ');
-    for (const m of t.matchAll(/File: ([\w/.-]+\.md)/g)) {
+    const named = [...t.matchAll(/File: ([\w/.-]+\.md)/g)];
+    assert.ok(named.length > 0, `${p}: no File line`);
+    for (const m of named) {
       assert.ok(fs.existsSync(path.join(REPO, 'skills', p, m[1])), m[1]);
     }
   }
@@ -44,7 +46,9 @@ test('4 evaluated files carry a Choosing section', () => {
   for (const p of PACKS) {
     const t = rd(`evals/${p}/d17-questions.md`).replace(/\n(?! *\n|###)/g,
       ' ');
-    for (const m of t.matchAll(/File: ([\w/.-]+\.md)/g)) {
+    const named = [...t.matchAll(/File: ([\w/.-]+\.md)/g)];
+    assert.ok(named.length > 0, `${p}: no File line`);
+    for (const m of named) {
       const f = rd(`skills/${p}/${m[1]}`);
       assert.ok(/^## Choosing/m.test(f), `${p}/${m[1]}`);
       assert.ok(f.split('\n').length <= 300, `${m[1]} long`);

@@ -174,8 +174,12 @@ describe("silence approves a piece", () => {
       log.push(`t+50h: ${r.silence.length} pieces approved by silence`);
       expect(r.silence.length).toBeGreaterThan(0);
       expect((await piece(p))?.clientApproval?.name).toBe("Silence rule");
-      fs.writeFileSync(new URL("../../../lab/w-site-mubinflow/4ry-run.txt",
-        import.meta.url), `4ry: one piece, fake clock\n${log.join("\n")}\n`);
+      // the filed run is rewritten only when asked (PROOF=1)
+      if (process.env.PROOF) {
+        fs.writeFileSync(new URL("../../../lab/w-site-mubinflow/4ry-run.txt",
+          import.meta.url), `4ry: one piece, fake clock\n${
+          log.join("\n")}\n`);
+      }
       await p.close();
     }, 300_000);
 

@@ -34,7 +34,7 @@ describe("a run killed and started again", () => {
     const cut = tempRun();
     const child = spawnSync("node", ["--import", "tsx", path.join(
       import.meta.dirname, "child.ts"), cut, "3"], { cwd: ROOT,
-      encoding: "utf8" });
+      encoding: "utf8", timeout: 100_000 });
     expect(child.signal).toBe("SIGKILL");
     const mid = await names(cut);
     expect(mid.tasks).toContain("running");

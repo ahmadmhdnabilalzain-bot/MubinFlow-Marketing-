@@ -16,8 +16,7 @@ INV-090,5000,2026-01-01,2026-01-31
 
 ```
 INV-114 AED 23100 43 days late: formal letter
-INV-090 AED 5000 316 days late: counsel letter (ask the tax adviser about bad
-debt relief)
+INV-090 AED 5000 316 days late: counsel letter
 ```
 
 ## What the account manager does
@@ -30,10 +29,9 @@ is not sent: the dispute is ours, the date is agreed.
 
 INV-090 is older than 180 days from issue. It is small, the work was
 accepted, and the client has stopped replying. The managing director
-agent receives the case; the tax adviser is asked about bad debt relief;
-counsel is asked about a demand letter. The account manager keeps
-contact warm with a statement of account, and pauses new scope under the
-contract's suspension clause.
+agent receives the case; counsel is asked about a demand letter. The
+account manager keeps contact warm with a statement of account, and
+pauses new scope under the contract's suspension clause.
 
 ## What the example shows
 
@@ -49,8 +47,7 @@ Not legal advice or tax advice.
 - Cause unknown, client silent after 30 days: the call first, then the
   formal letter. Not a third email.
 - Old, small, accepted work and a silent client: the managing-director
-  agent settles; the tax adviser is asked about bad debt relief
-  eligibility and counsel about a demand letter. Cost of action is
+  agent settles; counsel is asked about a demand letter. Cost of action is
   weighed against the sum.
 - Client in cash trouble but engaged: a part-payment plan in writing.
 

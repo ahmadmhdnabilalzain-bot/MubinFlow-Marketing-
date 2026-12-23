@@ -55,7 +55,7 @@ describe("concept previews", () => {
     expect(await conceptImage(w.owner, CLIENT, w.job, "idea-held"))
       .toBeNull();
   });
-  it("makes the fixture pictures without words", () => {
+  it("makes the fixture pictures as PNG files", () => {
     expect(pictureOf(0)[0]).toBe(0x89);
   });
   it("splits a headline into its two languages", () => {
