@@ -213,3 +213,11 @@ b89fbae0d92c packages/runner/tests/positioning-seat.test.ts
 1f4db8070c60 packages/runner/tests/review-retrieval.test.ts
 3708cfdc234a packages/runner/tests/runner.test.ts
 008b097d98d9 packages/runner/tests/setup-spend.ts
+2a67acf7181d packages/runner/tests/social-agents.test.ts
+006fe139593c packages/runner/tests/social-campaign.test.ts
+fa1b48a2948b packages/runner/tests/social-no-limits.test.ts
+512fc4eefccc packages/runner/tests/sorter.test.ts
+1d7778743fc6 packages/runner/tests/spend-isolation.test.ts
+ad6c4395a9d2 packages/runner/tests/standards.test.ts
+6e8d18d8d1d2 packages/runner/tests/tool-subsets.test.ts
+0068e87c350a packages/runner/tests/usage.test.ts
