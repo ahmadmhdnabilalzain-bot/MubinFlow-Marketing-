@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-31 commits touched the pool's map, scope, cards or door in the last day:
+32 commits touched the pool's map, scope, cards or door in the last day:
+- Study lane j wrap-up: where each finance study and the guide stand
 - Montfort study with its return visit: ready for the second look: montfort
 - Zentry study at full depth from its recordings, no return visit yet
 - Montfort study rewritten at full desktop depth, visit-only list at end
@@ -18,7 +19,6 @@ token is counted as four characters unless a line says it was measured.
 - Igloo study to the deeper level: shot by shot, figures, controls
 - Igloo study in full (21 points), linked from the library index
 - One Lando Norris study in the pool: study-a's full one
-- Studies of igloo.inc and landonorris.com, filed in the pool
 
 Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
