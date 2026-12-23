@@ -56,7 +56,9 @@ export default async function JobPage({ params, searchParams }: {
   const motion = await motionCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
   const backup = await backupCard(seat, seat.client, job);
-  const canLaunch = launchOn() && v.hosting !== null
+  // closed for no reply: nothing of it goes live, so nothing is asked
+  const shut = v.ended === "closed";
+  const canLaunch = !shut && launchOn() && v.hosting !== null
     && v.hosting !== undefined && v.hosting.host !== "none-yet"
     && Boolean(v.hosting.domain);
   const launch = canLaunch ? await launchOf(seat, seat.client, job) : null;
@@ -88,7 +90,8 @@ export default async function JobPage({ params, searchParams }: {
     {backup.ok && backup.value ? <HostBackup card={backup.value} job={job}
       outcome={q.hb} /> : null}
     <JobApproval {...p} />
-    <JobHosting v={v} job={job} launched={onCloudflare} typed={typed} />
+    {shut ? null : <JobHosting v={v} job={job} launched={onCloudflare}
+      typed={typed} />}
     {launch?.ok ? <><HostAccess job={job} access={launch.value.access}
       owner={seat.signer.role === "client-owner"} outcome={q.la}
       rights={q.rights} typed={typed} picked={q.on} kept={

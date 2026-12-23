@@ -27,8 +27,11 @@ const changesIn = (text) => {
   } catch { return null; }
 };
 
-/** Writes the corrected sheet, or says why the step must wait. */
+/** Writes the corrected sheet, or says why the step must wait. The same
+ * words are put in once: a step run again finds them done. */
 export async function correctSheet(st, ask, said) {
+  const words = said.join('\n');
+  if (st.get('corrected.json', null)?.words === words) return { ok: true };
   st.save('corrections.txt', said.join('\n'));
   const sheet = st.get('sheet.json');
   const task = `The sheet of a business:\n${JSON.stringify(sheet)}\n\n`
@@ -40,6 +43,7 @@ export async function correctSheet(st, ask, said) {
     const next = changes && laidOver(sheet, changes);
     if (next && JSON.stringify(next) !== JSON.stringify(sheet)) {
       st.put('sheet.json', next);
+      st.put('corrected.json', { words });
       return { ok: true };
     }
   }

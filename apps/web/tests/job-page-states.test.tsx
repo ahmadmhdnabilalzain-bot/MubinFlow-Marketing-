@@ -19,8 +19,9 @@ vi.mock("../src/server/data/mine-scene", () => ({
 vi.mock("../src/server/data/mine-backup", () => ({
   backupCard: async () => ({ ok: false }) }));
 
-import { JobApproval, JobPay } from
+import { JobApproval, JobChanges, JobPay } from
   "../src/components/client/job-cards";
+import { JobHosting } from "../src/components/client/job-hosting";
 import { JobProgress } from "../src/components/client/job-progress";
 import JobPage from "../src/app/client/job/[job]/page";
 
@@ -40,6 +41,32 @@ describe("4: a job that is over", () => {
         expect(words(h)).not.toContain("The build can start");
         expect(h).not.toContain('data-testid="pay-link"');
       }
+    });
+});
+
+describe("a closed job asks for nothing more", () => {
+  const changes = async (o: object) => {
+    const h = await JobChanges({ v: view(o), job: "J", client: "C-1" });
+    return h === null ? "" : html(h);
+  };
+  it("invites no change, and keeps what was asked", async () => {
+    expect(await changes({ ended: "closed" })).toBe("");
+    const asked = await changes({ ended: "closed", rounds: [
+      { round: 1, request: "Bigger logo", done: true }] });
+    expect(asked).toContain("Bigger logo");
+    expect(asked).not.toContain("<form");
+    expect(words(asked)).not.toContain("Write what should change");
+    expect(words(await changes({}))).toContain("Write what should change");
+  });
+  it.each([["closed", 0], ["delivered", 1], [undefined, 1]])(
+    "%s: the hosting form shows %i times", async (ended, times) => {
+      state.job = view({ ended }) as never;
+      const page = await JobPage({ params: Promise.resolve({ job: "J" }),
+        searchParams: Promise.resolve({}) });
+      const kids = [(page as { props: { children: unknown } }).props
+        .children].flat(3) as { type?: unknown }[];
+      expect(kids.filter((k) => k?.type === JobHosting)).toHaveLength(
+        times as number);
     });
 });
 

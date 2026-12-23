@@ -32,6 +32,18 @@ test('a correction changes the named field of the sheet', async () => {
     'utf8'), /555 0199/);
 });
 
+test('the same words are put in once, new words again', async () => {
+  const st = store();
+  let n = 0;
+  const m = makers({ st, ask: async () => { n += 1;
+    return `{"sheet":{"phones":["+971 4 555 020${n}"]}}`; } });
+  for (const x of [said, said, ['phone: another number']]) {
+    assert.deepEqual(await m.fix('c', 'o', x), { ok: true });
+  }
+  assert.equal(n, 2);
+  assert.deepEqual(st.get('sheet.json').phones, ['+971 4 555 0202']);
+});
+
 test('an unknown field or a changed type holds the step', async () => {
   for (const reply of ['no', '{"sheet":{}}', '{"sheet":{"fax":"1"}}',
     '{"sheet":{"phones":"1"}}', '{"sheet":{"tradeName":{"fr":"x"}}}']) {

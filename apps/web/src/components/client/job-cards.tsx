@@ -59,9 +59,11 @@ export async function JobChanges({ v, job, typed }:
   const total = MARKETING_REVISION_ROUNDS;
   const used = v.rounds.length;
   const left = Math.max(0, total - used);
+  // a job that is over takes no change: only what was asked is kept
+  if (v.ended && used === 0) return null;
   return <Card data-testid="changes">
     <CardHeader level={2} title={t("changes.title")}
-      hint={a("changesLead")} />
+      {...(v.ended ? {} : { hint: a("changesLead") })} />
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <ol aria-hidden className="m-0 flex list-none gap-1.5 p-0">
         {Array.from({ length: total }, (_, i) => <li key={i} className={
