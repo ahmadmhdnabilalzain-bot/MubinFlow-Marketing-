@@ -27,7 +27,7 @@ export function capAt(usd) {
 
 export function graphql(query, variables) {
   return withUsage({ job: 'INT-site-visit', step: 'machine',
-    role: 'visitor', root: ROOT() }, async () => {
+    role: 'visitor', service: 'website', root: ROOT() }, async () => {
     const r = await gatedFetch(API, { method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ query, variables }) });
