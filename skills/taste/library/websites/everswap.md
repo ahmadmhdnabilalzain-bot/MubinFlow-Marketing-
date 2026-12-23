@@ -8,9 +8,8 @@
   our bar file: Lusion (not checked on an award page yet)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
-- Status: first draft, not ready for the second look. Read from an
-  index of each walk and selected sheets, not every sheet; no
-  return visit yet.
+- Status: second look begun, not finished (see "Where this stands").
+  Both walks read sheet by sheet; no return visit.
 - Store: everswap/ (desktop-walk.mp4, phone-walk.mp4, frames in
   *-study-j-everswap-frames.tar with its list frames.md)
 
@@ -25,12 +24,14 @@ no footer links, no legal page on the page. An unknown address: to check.
 ## 2. Arrival
 
 - A dark green screen (#213826) with a small diamond holding the logo and a
-  serif percentage below (seen 88% at 5.4 s).
+  serif percentage below, counting from 2.5 s.
 - 6.3 s 100%; 6.5 s the diamond grows; 6.6 to 7.0 s it becomes a window
   onto the mountain and opens to the full screen (0.5 s).
-- 7.4 to 9.5 s: the name "EverSwap" appears letter by letter, huge, centred,
-  with "DeFi at Peak" above and "Scroll to start" below.
-- About 3 s of loader on the phone walk. No gate.
+- 7.5 to 9 s: the name "EverSwap", huge and centred, draws as an outline,
+  letters out of order, then fills white; "DeFi at Peak" above and
+  "Scroll to start" below; logo and Launch App arrive at about 8.4 s.
+- Phone: loader counts to 100% in about 1 s (1.3 to 2.4 s), the diamond
+  opens by 3.0 s, "Scroll to start" at 4.8 s. No gate.
 
 ## 3. Shot list
 
@@ -47,11 +48,15 @@ Flight (45 to 65 s; ch1-close)
   on terraced slopes. A thin bright stream of light runs along the ground.
 Ch 2, one pool (65 to 100 s; ch2-one-pool)
 - Gliding low over hills and a river. "One" and "Pool" part to the sides, a
-  diamond draws its outline between them with "Swap. Lend. Borrow." inside;
-  one sentence at the foot. The light line leads the eye along the river.
-Change (100 to 113 s)
-- The view blurs into mist, then a flat lilac field with one thin line
-  holds for about 7 s (108 to 114 s was a wait between pushes).
+  diamond draws its outline between them (75.2 to 76.3 s) with "Swap.
+  Lend. Borrow." inside; one sentence at the foot. The light line leads
+  the eye along the river.
+Change (93 to 114 s)
+- The view rises to a wide valley with snow peaks; the diamond leaves
+  (93.6 s), the words draw back into a line (to 104 s), the picture fades
+  to flat lilac (#8a82d4) with one thin line (105.6 to 111.5 s), and
+  "Flows" rises from behind that line (112 to 113.6 s). Part of the hold
+  is a wait between pushes.
 Ch 3, flows (114 to 126 s; ch3-flows)
 - The lilac clears into a straight-down view of a river. "Where liquidity
   Flows", a small diamond mark, one sentence. The camera travels up-river,
@@ -63,10 +68,14 @@ Ch 4, made for everyone (126 to 183 s; ch4-lps, -borrowers, -traders)
   one channel.
 Ch 5, redefined (184 to 200 s; ch5-redefined)
 - A diamond window opens onto a flat violet water surface that fills the
-  screen (about 1 s); "ReDeFined", one line.
+  screen (183.6 to 184.8 s); the water moves by itself; "ReDeFined" and
+  one sentence.
 Ch 6, every function (203 to 232 s; ch6-every-function)
-- Violet lifts into a new valley with a lake, peaks and mist; "One Pool,
-  Every Function", a line, a pale lime "Launch App" button.
+- Violet dissolves into a pine forest under a violet tint with scan
+  streaks (204 to 211 s); true colour returns in about 1.2 s.
+- It is a new valley with a lake, peaks and mist; "One Pool,
+  Every Function", its letters arriving out of order as one scrolls
+  (213 to 221 s), a line, a pale lime "Launch App" button (221.9 s).
 Ch 7, foot (232 to 282 s; ch7-climb)
 - The picture shrinks into a diamond at the top of a dark green screen:
   "Stay close to the summit / Climb with EverSwap", two social pills.
@@ -92,7 +101,8 @@ reads as brush painting, not photography. The camera alone tells the story.
 | Loader and foot | #213826 |
 | Sky | #e9faf4 near the horizon |
 | Grass | #93b254 to #4c623b |
-| Redefined | violet #381385 to lilac #8a83d4 |
+| Redefined | violet #381385 to lilac #7448d0 (by eye) |
+| Flows transition | flat lilac #8a82d4 |
 | Button and pills | pale lime |
 
 Themes turn by scroll: day sky, green valley, lilac, forest from above,
@@ -159,9 +169,14 @@ team or risk text was seen. No form.
 
 ## 17. Phone
 
-- Same story in a tall crop: the name fills the width, the peak centred, the
-  five diamonds move to the foot.
-- "Launch App" stays at the top right.
+- Tall crop: the name fills the width, the peak centred; the bird and the
+  tilting name as on desktop; the five diamonds move to the foot, centred.
+- A fixed frosted bar holds the logo and "Launch App".
+- "One Pool" stays half hidden on its line for about 5 s (32 to 37 s)
+  while the walk pauses.
+- The 60 s walk stops in chapter 2 (the diamond with "Swap. Lend.
+  Borrow."): chapters 3 to 7 are not seen on a phone. The white loader
+  at its end is the next site.
 - Tablet and frame rate: not measured yet.
 
 ## 18. Speed
@@ -202,3 +217,15 @@ cards.
   screen, risk and licence text, contact, and a still image where 3D cannot
   run.
 - An idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Sheets opened of made: desktop walk 99 of 99, phone walk 14 of 14.
+No return visit: the machine was stopped when the lane was wrapped up.
+Open: hover and press of Launch App, Telegram and X; whether the five
+diamonds click; drag, keys, pointer reaction; a not-found address; the
+phone page past chapter 2; tablet; speed, weight and frame rate; sound
+(none heard in either walk, no switch seen, not tried twice).
+Sections 1, 4, 5, 7 to 9, 11 to 16 and 19 to 21 still rest on the
+writer's draft; the desktop sheets did not contradict them.
+Next step: one visit for the open list.

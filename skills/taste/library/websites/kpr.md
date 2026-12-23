@@ -8,21 +8,33 @@
   our bar file: Resn (not checked on an award page yet)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
-- Status: first draft, not ready for the second look. Read from an
-  index of each walk and selected sheets, not every sheet; no
-  return visit yet.
+- Status: second look begun, not finished (see "Where this stands").
+  Both walks read sheet by sheet; a short return visit for the menu
+  and the inner pages.
 - Store: kpr/ (desktop-walk.mp4, phone-walk.mp4, frames in
-  *-study-j-kpr-frames.tar with its list frames.md)
+  *-study-j-kpr-frames.tar with its list frames.md); return visit at
+  1920 x 1080: rec-20261223-185258-check-16-001-desktop1080.mp4
 
 Times are on desktop-walk.mp4. 0 to 2.3 s is the previous page leaving.
 
 ## 1. Page list
 
-Home (a long story), About (a separate page with the brand statement), and in
-the footer: Story, Journal, Media, Gallery, About, Careers, Twitter, Discord,
-a mail address, a brand-book download, Privacy Policy, Terms, Legal Licence;
-a Sign in button. Visited: home to foot, About top. Not yet: Journal, Media,
-Gallery, sign-in, legal pages, not-found.
+Home (a long story) and, from the menu at top left: Story, Protocol,
+Journal, Media, Gallery, About; Twitter, Discord, "Buy on OpenSea", a
+language list (English, two Chinese, Japanese). The footer adds Careers,
+a mail address, a brand-book download and legal links.
+Kinds seen:
+- Journal: a list with filters All, Updates, Community, Finders Lab, a
+  film-like banner, and an article page (wide art, then a narrow column).
+- Gallery: 10,000 portraits in a grid, search by ID, 13 trait filters,
+  a shuffle button, "Connect wallet"; a portrait opens a black panel with
+  its traits and "View on OpenSea".
+- Media: filters All 71, Image 31, Video 34, Audio 6; a floating file
+  viewer (trailer 0:41 with a play ring) and a column of file data.
+- Protocol: its own blue theme, tabs Vision, World, Characters, Portal,
+  Union, and "Hold [spacebar] for K.A.I mode".
+- Not found: "Oh no" at giant size, one line, "Go to homepage".
+Not opened: Careers, sign-in, legal pages.
 
 ## 2. Arrival
 
@@ -40,7 +52,9 @@ Gallery, sign-in, legal pages, not-found.
 - 33.4 s: "Keep. Protect. Reimagine." lands in three stepped lines. The
   paragraph types itself at the top left with random letters settling,
   about 2 s. Ready at about 31 s after the page opens; phone about 3 s.
-- About 30 s on desktop is far too slow to copy. To be timed again.
+- About 30 s in the first walk. On the return visit the hero was
+  already there at the first still, about 12 s after opening: the long
+  wait is not every visit. Neither figure is a model to copy.
 
 ## 3. Shot list
 
@@ -69,7 +83,7 @@ Ch 5, the collection (114 to 128 s; ch5-collection)
 Ch 6, the Keep (128 to 166 s; ch6-keep)
 - Cards of a city fly apart and join into one painting: floating towers,
   ships with blue jets, rays of light; a pillar pulses pink, violet and teal
-  about once a second. A figure stands on a ledge. A "Click and hold" pill
+  on a cycle of about 3 s. A figure stands on a ledge. A "Click and hold" pill
   follows the pointer (not tried).
 Ch 7, two factions (166 to 188 s; ch7-factions)
 - Pink painting, a man near the camera, a woman with a floating robot
@@ -129,10 +143,15 @@ bleed art elsewhere.
 
 ## 9. Menu and moving about
 
-- Header: Project, The Keep, Factions, The World; the current one carries a
-  dot and follows the scroll.
-- A two-line menu mark at top left: its open panel was not opened. To check.
-- A grey progress strip fills behind the header as you go down.
+- Header: Project, The Keep, Factions, The World; the current one carries
+  a dot and follows the scroll. Hover: a bullet, the others dim at once.
+- The two-line mark at top left opens a black panel from the left, about
+  44% of the width; the page behind washes out to pale. Six names in huge
+  capitals: the current one sits in a lime notched box with its page
+  number, a hovered one in a white box with its number.
+- Below them: Connect, Buy on, language, year; a sound mark at the foot
+  and a cross to close. Escape did not close it in this visit.
+- Each inner page keeps the frame, the mark and its own header tabs.
 - Footer links on a four-column black grid; current item boxed white.
 
 ## 10. Page changes
@@ -144,17 +163,23 @@ white loader, about 1.6 s (303.9 to 305.6 s).
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Sign in | white notched tab | to check | not used |
-| Header name | small grey | to check | jump (to check) |
-| Play ring | circle and triangle | to check | plays (to check) |
-| "Click and hold" | pill at pointer | follows | to check |
+| Menu mark | two lines | a box draws round it | opens the panel |
+| Menu name | white capitals | white notched box | page opens |
+| Header name | small grey | bullet, rest dim | jump |
+| Portrait | flat tile | picture insets in tile | black panel |
+| Sign in | white notched tab | not read | not used |
+| Play ring | circle and triangle | not read | not tried |
+| "Click and hold" | crosshair and label | follows | not tried |
 
-System pointer plus the pill near interactive art.
+System pointer plus a hand on controls.
 
 ## 12. Play
 
-A wheel of cards that turns by itself; a hold gesture offered on two
-paintings; a video ring on the framed picture. None pressed yet.
+A wheel of cards that turns by itself (a step about every 1.3 s: 0.3 s
+moving, the rest held); gallery search, filters, shuffle and portrait
+panel; media file viewer; a hold gesture on the Keep painting and a
+spacebar mode on Protocol. Neither hold was carried out: not seen what
+they give back.
 
 ## 13. Pictures and film
 
@@ -168,6 +193,9 @@ Silent in the walk until 290.7 s; then a steady beat about every 0.54 s
 (roughly 111 a minute) until 303 s, and again at 313.6 s. Invited by "Click
 to enable sound" in the loader. What starts it: not established; not heard
 by a person.
+A sound mark sits at the foot of the menu panel and of the inner pages;
+it was clicked once. On the return recording sound runs from 78.8 to
+123.2 s and is silent otherwise; what started it is not established.
 
 ## 15. Words
 
@@ -178,21 +206,31 @@ two sentences. Fiction first; the commercial offer is almost absent.
 ## 16. How it sells
 
 Proof and offer are the collection itself (10,000 pieces, 400 traits) and the
-world's quality. Sign in at the top; mail, social links and a brand book at
-the foot. No price and no buy step on the home page.
+world's quality, all 10,000 shown in the gallery. "Buy on OpenSea" in the
+menu and on each portrait; wallet connect in the gallery; Sign in at the
+top; mail, social links and a brand book at the foot. No price was seen.
 
 ## 17. Phone
 
-- The same chapters in one column; hero crops to the face; the 10K counts
-  up; stripes glitch between chapters; a two-line menu at top left and Sign
-  in at the right.
-- Menu panel, tablet and frame rate: to check.
+- One column. Seen in the 57 s walk: loader with "Tap to enable sound",
+  the word KPR opening onto the face, the three-word line, the floating
+  cards, the sky with "You are a Keeper" and its question on one screen,
+  and the 10K count-up.
+- A large white bracket mark wipes in over the sky words and stays for
+  about 9 s (37.5 to 46.9 s), covering letters.
+- The walk ended before the collection wheel, the Keep, the factions,
+  the world and the footer: not seen on a phone.
+- Menu panel on phone, tablet and frame rate: not seen.
 
 ## 18. Speed
 
 - Desktop: about 30 s to the hero in this walk, with 22 s stuck at 0%
   (RTX 4090, data centre line); About page 1.6 s. Phone walk: hero within
-  about 3 s. Weight and frames a second to be read on the return visit.
+  about 3 s. 60 frames a second read at rest on the hero.
+  Weight not read.
+- Two gaps in the first walk: about 10 s of blank white after the word
+  Keepers, before the footer (210 to 220 s), and mostly blank chapters
+  when scrolling back up quickly (255 to 277 s).
 
 ## 19. The owner's words
 
@@ -228,3 +266,16 @@ card grid.
 - A small business would keep: a loader under 2 s or none, labels of 12 px
   or more, and a buy or contact step in view.
 - An idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Sheets opened of made: desktop walk 110 of 110, phone walk 16 of 16.
+Return visit recording: stored, watched only through live stills, not
+cut into sheets.
+Open: hold on the Keep and spacebar mode; video play; sign-in panel;
+hover and press at 30 a second; the rest of the phone page; phone menu;
+tablet; sound heard with the switch; weight; fresh-load timing.
+Sections 4 to 8 and 10, 13, 15, 19 to 21 were not rewritten and still
+rest on the writer's draft; inner-page type, layout and colour are not
+in them yet.
+Next step: cut the return recording, then one visit for the open list.
