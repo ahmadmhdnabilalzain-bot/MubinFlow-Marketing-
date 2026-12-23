@@ -84,9 +84,23 @@ async function check(m, cat, { files = [], dir, onFile }) {
   try { given = m.propsText ? JSON.parse(m.propsText) : {}; } catch {
     return { faults: [`${m.id}: data-mf-props is not valid JSON`] };
   }
+  if (!given || typeof given !== 'object' || Array.isArray(given)) {
+    return { faults: [`${m.id}: data-mf-props must be an object`] };
+  }
   const faults = withEnumRef(d, t.validateValue(d.props, given,
     `${m.id}.props`));
   const full = { ...t.defaultsOf(d.props), ...given };
+  try {
+    return await rest(m, d, { given, full, faults }, { files, dir, onFile });
+  } catch (e) {
+    // props the schema already refused must not crash a later check
+    if (faults.length) return { d, faults, props: full };
+    throw e;
+  }
+}
+
+/** The checks past the schema: files, stage, fill and media. */
+async function rest(m, d, { given, full, faults }, { files, dir, onFile }) {
   const placed = d.id === 'hls-film' ? { props: full, faults: [] }
     : placeFiles(d, full, files);
   faults.push(...placed.faults);

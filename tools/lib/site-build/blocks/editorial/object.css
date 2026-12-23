@@ -1,7 +1,6 @@
 /* editorial: the words hold one column, the object faces the reader */
 .blk-object .bk-space{padding:clamp(1.5rem,5vw,4rem);background:var(--raised);
 border-radius:var(--bk-r)}
-.blk-object .bk-ghost,.blk-object .bk-edge,.blk-object .bk-base{display:none}
 .blk-object img,.blk-object .bk-solid{border-radius:8px}
 .blk-object img{box-shadow:var(--bk-lift)}
 .blk-object .bk-facts li{border-block-start:1px solid var(--ink);

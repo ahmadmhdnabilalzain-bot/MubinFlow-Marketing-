@@ -6,24 +6,12 @@ transform:rotateY(calc(var(--dir) * -20deg)) rotateX(8deg)}
 .blk-object img{width:100%;position:relative;border-radius:4px;
 border:1px solid var(--line);
 transform:translateZ(1px)}
-.blk-object i{position:absolute}
-.blk-object .bk-ghost{inset:0;border:1.5px solid var(--accent);
-border-radius:4px;transform:translateZ(-90px) translate(3%,-6%)}
-.blk-object .bk-far{border-color:var(--line);
-transform:translateZ(-180px) translate(6%,-12%)}
-.blk-object .bk-edge{inset-block:0;inset-inline-end:-28px;width:28px;
-background:var(--accent);transform-origin:calc(50% - var(--dir) * 50%) 50%;
-transform:rotateY(calc(var(--dir) * 90deg))}
-.blk-object .bk-base{inset-inline:0;inset-block-end:-28px;height:28px;
-background:var(--line);transform-origin:top;transform:rotateX(-90deg)}
 .blk-object .bk-facts{display:grid;gap:0 2rem;
 grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
 .blk-object .bk-facts li{border-block-start:2px solid var(--ink);
 padding-block:1rem 1.5rem;font-size:1.2rem}
 @media(max-width:47.99rem){
-.blk-object .bk-space{padding-inline:1.5rem}
-.blk-object .bk-ghost{transform:translateZ(-60px) translate(1%,-5%)}
-.blk-object .bk-far{transform:translateZ(-120px) translate(2%,-10%)}}
+.blk-object .bk-space{padding-inline:1.5rem}}
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
 .blk-object .bk-space{view-timeline-name:--bk-object}

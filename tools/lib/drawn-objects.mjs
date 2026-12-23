@@ -51,8 +51,11 @@ const CARD_PIECES = ['tunnel', 'helix', 'tilt'];
 export const blockReason = (id) => (DRAWN_BLOCKS[id]
   ? `${id}: refused, ${DRAWN_BLOCKS[id]}; ${WHY}` : null);
 
+// props that are not an object are left to the block's schema to refuse
+const plain = (v) => (v && typeof v === 'object' && !Array.isArray(v)
+  ? v : {});
 const propsOf = (m) => {
-  try { return JSON.parse(m.propsText || '{}'); } catch { return {}; }
+  try { return plain(JSON.parse(m.propsText || '{}')); } catch { return {}; }
 };
 
 /** A particle path must be taken from an SVG file of the order. */
@@ -83,7 +86,8 @@ function layerFaults(m, props) {
   if (m.id !== 'layer-stack') return [];
   const stays = (l) => l.scene === 'env-scene'
     && LAND_WORLDS.includes(l.family ?? 'sky');
-  return (props.layers ?? []).filter((l) => l?.kind === 'scene' && !stays(l))
+  const layers = Array.isArray(props.layers) ? props.layers : [];
+  return layers.filter((l) => l?.kind === 'scene' && !stays(l))
     .map((l) => `layer-stack: scene layer "${l.id ?? '?'}" refused, it `
       + `draws objects in code; ${WHY}`);
 }

@@ -54,7 +54,7 @@ font-size:1.05rem}
 background:#f4f6f8;box-shadow:var(--lift-high)}
 .sty-mine .sty-glass{max-inline-size:19rem;margin-inline:auto;
 inline-size:100%}
-.sty-mine .sty-glass>.sty-shot{border:9px solid #05070a;border-radius:32px;
+.sty-mine .sty-glass>.sty-shot{border-radius:16px;
 overflow:hidden;box-shadow:var(--lift)}
 /* a scrolling row would cut a soft shadow into a grey box: a line only */
 .sty-run .sty-shot,.sty-shelf .sty-shot,.sty-wall .sty-shot{
@@ -141,7 +141,7 @@ margin-inline-start:-12px;border-radius:0}
 .sty-twin .sty-on-desk{display:none}
 .sty-twin .sty-on-phone{display:inline}
 .sty-twin .sty-desk{max-inline-size:22rem;margin-inline:auto;
-border-radius:32px}
+border-radius:16px}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
