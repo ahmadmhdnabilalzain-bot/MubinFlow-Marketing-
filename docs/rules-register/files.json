@@ -18165,13 +18165,11 @@
    "kinds": "all",
    "words": [
     "// under reduced motion it is drawn once, settled, and ",
-    "never moves. It"
+    "never moves. A"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/cloth-layer/tests/phone.test.ts"
    ]
   },
   {
@@ -21889,7 +21887,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-period.test.ts"
+    "packages/contract/tests/marketing-period.test.ts",
+    "packages/contract/tests/round2-dubai-day.test.ts"
    ]
   },
   {
@@ -22468,11 +22467,9 @@
     "// source did not give is absent and named in `notRead`, ",
     "never 0 and ⏎ // never an estimate."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/round2-dubai-day.test.ts"
    ]
   },
   {
@@ -23065,7 +23062,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/audit-connect.test.ts"
+    "packages/domain-connect/tests/audit-connect.test.ts",
+    "packages/domain-connect/tests/review-connect.test.ts"
    ]
   },
   {
@@ -23125,7 +23123,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/audit-connect.test.ts"
+    "packages/domain-connect/tests/audit-connect.test.ts",
+    "packages/domain-connect/tests/review-connect.test.ts"
    ]
   },
   {
@@ -23441,18 +23440,21 @@
    "check": "code",
    "evidence": [
     "packages/edit-remote/tests/audit-pod-render.test.ts",
-    "packages/edit-remote/tests/remote.test.ts"
+    "packages/edit-remote/tests/audit-unstage.test.ts"
    ]
   },
   {
    "id": "packages/edit-remote/src/runpod.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** NVIDIA cards with at least `gb`, cheapest first. */"
+    "/** NVIDIA cards with at least `gb`, cheapest first. */ ⏎ ",
+    "* first: a second paid machine is never started beside the ",
+    "first. */"
    ],
    "check": "code",
    "evidence": [
+    "packages/edit-remote/tests/audit-pod-start.test.ts",
     "packages/edit-remote/tests/audit-pod.test.ts"
    ]
   },
@@ -23831,10 +23833,12 @@
   },
   {
    "id": "packages/effects-stylise/src/stretch.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Luminance a pixel must pass to start a stretch. */"
+    "/** Luminance a pixel must pass to start a stretch. */ ⏎ ",
+    "// A band under one line, or not a whole one, would never ",
+    "move on."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26374,17 +26378,16 @@
   },
   {
    "id": "packages/host-file/src/folder.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// The folder a host lives in: never inside the ",
-    "repository, held by one"
+    "repository, held by one ⏎ /** Writes a file that must not ",
+    "exist yet, holding our process id. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-file/tests/review-stale-lock.test.ts"
    ]
   },
   {
@@ -26474,11 +26477,12 @@
   },
   {
    "id": "packages/host-pg/src/ids.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Ids that two processes never give twice. A process ",
-    "takes a block of"
+    "takes a block of ⏎ // larger than the blocks in hand is ",
+    "never refused."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26489,10 +26493,11 @@
   },
   {
    "id": "packages/host-pg/src/migrate.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// for each other, so a file is never applied twice."
+    "// for each other, so a file is never applied twice. ⏎ // ",
+    "the lock first: two at once must not both make the table"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26878,6 +26883,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/migrate.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the lock first: two at once must not both make the ",
+    "table"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/sessions.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/operator.ts",
    "rules": 1,
    "kinds": "all",
@@ -27049,6 +27067,19 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/audit-mail.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/runner-payments.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// our orders, so a call-back that never came loses no ",
+    "payment; a paid"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-payments-pass.test.ts"
    ]
   },
   {
@@ -28007,6 +28038,20 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/owner-terms-gate.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// that negated an earlier match do not count again"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/owner-terms-table.ts",
    "rules": 1,
    "kinds": "all",
@@ -28442,11 +28487,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/billing-ugc-time.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// quiet for 3 working days, warned or banned, the request ",
-    "reopened."
+    "reopened. ⏎ * (the save after the capture failed): ",
+    "recorded, so it is never taken"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30347,6 +30393,36 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/queue-allow.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a send stays held: the tool sends it, never the action ",
+    "worker"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/queue-decline.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// same action a release would name. A declined send never ",
+    "goes."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/queue-expert.ts",
    "rules": 1,
    "kinds": "all",
@@ -30797,7 +30873,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
+    "packages/marketing/tests/limits/allowed-cuts.json",
+    [
+     "packages/marketing/tests/marketing/services/round2-spend",
+     ".test.ts"
+    ]
    ]
   },
   {
@@ -31166,17 +31246,40 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-messa",
+    "ge-held.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// sends it: the action worker never carries a message. ⏎ ",
+    "/** Records that a kept send went, so it is never sent ",
+    "again. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/toolhost-message.ts",
    "rules": 2,
    "kinds": "all",
    "words": [
     "// to; a key makes the send act once. A send a person must ",
-    "release is ⏎ * not withdrawn. A people port that is off ",
+    "release, or ⏎ * not withdrawn. A people port that is off ",
     "refuses the whole send. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
+    "packages/marketing/tests/limits/allowed-cuts.json",
+    [
+     "packages/marketing/tests/marketing/services/round2-messa",
+     "ge.test.ts"
+    ]
    ]
   },
   {
@@ -31879,11 +31982,9 @@
     "first shot ⏎ // its identity id. Characters are AI ",
     "characters, never real people."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/audit-ref-limit.test.ts"
    ]
   },
   {
@@ -32238,11 +32339,9 @@
     "never guessed. ⏎ /** What a subject adds: pictures first, ",
     "else refuse. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/audit-ref-limit.test.ts"
    ]
   },
   {
@@ -32823,7 +32922,7 @@
   },
   {
    "id": "packages/media-gen/src/queue-film.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// only to the hosts the spec names, never to the film's ",
@@ -32905,7 +33004,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/audit-paid.test.ts"
+    "packages/media-gen/tests/audit-dub-meter.test.ts",
+    "packages/media-gen/tests/audit-eleven-plan.test.ts"
    ]
   },
   {
@@ -33227,17 +33327,17 @@
   },
   {
    "id": "packages/media-gen/src/types.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Limits the pages do not give, set by the host from a ",
-    "measured run. */ ⏎ * (LEDGER 4pk, copy-guard.ts): ",
-    "required, never defaulted. Resolving"
+    "measured run. */ ⏎ /** What the usage log cannot read from ",
+    "the request; never sent. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/audit-paid.test.ts",
-    "packages/media-gen/tests/fault.test.ts"
+    "packages/media-gen/tests/audit-dub-meter.test.ts",
+    "packages/media-gen/tests/audit-eleven-plan.test.ts"
    ]
   },
   {
@@ -33344,7 +33444,7 @@
    "words": [
     "// the key is opened when a render starts (never held), ",
     "and a render ⏎ /** The guard: words to refuse the render, ",
-    "or undefined to go on. */"
+    "or undefined to go on. Only"
    ],
    "check": "code",
    "evidence": [
@@ -33420,11 +33520,9 @@
    "words": [
     "* never past the 4096 an image may be. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/mockup-studio/tests/backdrop.test.ts"
    ]
   },
   {
@@ -33470,6 +33568,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/mockup-studio/src/stage.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The backdrop for these settings, made again only when ",
+    "its colours"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/mockup-studio/tests/backdrop.test.ts"
    ]
   },
   {
@@ -33896,6 +34007,37 @@
    "words": [
     "// authentication page allows it) and never in an address. ",
     "The page ⏎ /** Names of the secrets a host must store. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/pay-stripe/src/paid-sessions.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a call-back that never came loses no payment. Written ",
+    "from Stripe's"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/pay-stripe/src/secrets.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// a secret that cannot be read is a secret we do not have ",
+    "⏎ * nothing; the test provider is never reachable there. ",
+    "Every host and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35287,6 +35429,19 @@
    ]
   },
   {
+   "id": "packages/shader-library/src/looks/export.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* one page do not share an id. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/shader-library/tests/audit-fallback.test.ts",
+    "packages/shader-library/tests/context.test.ts"
+   ]
+  },
+  {
    "id": "packages/shader-library/src/looks/schema.ts",
    "rules": 1,
    "kinds": "all",
@@ -35392,11 +35547,12 @@
   },
   {
    "id": "packages/signup/src/callback.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* no person, no cancel window. Never called for a repeat ",
-    "event, a"
+    "* no `startedAt` (the first call threw), so it must keep ",
+    "one start ⏎ * for one order. Never for a forged event or a ",
+    "failed payment. */"
    ],
    "check": "code",
    "evidence": [
@@ -35420,7 +35576,7 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
@@ -35482,12 +35638,12 @@
   },
   {
    "id": "packages/signup/src/pay.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** Present only when the provider can authorise and ",
-    "capture apart ⏎ * adapter refuse a call-back that is too ",
-    "old. */"
+    "capture apart ⏎ * that a call-back that never came loses ",
+    "no payment. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36125,11 +36281,13 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "/** A file that was never written is already gone. */"
+    "/** A file that was never written is already gone, but ",
+    "only a host"
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/audit-hosts.test.ts"
+    "packages/site-deploy/tests/audit-hosts.test.ts",
+    "packages/site-deploy/tests/review-deploy.test.ts"
    ]
   },
   {
@@ -36172,7 +36330,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/audit-dns-form.test.ts"
+    "packages/site-deploy/tests/audit-dns-form.test.ts",
+    "packages/site-deploy/tests/review-deploy.test.ts"
    ]
   },
   {
@@ -36371,7 +36530,7 @@
   },
   {
    "id": "packages/site-deploy/src/scheduler.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "// once, a check not yet due is skipped, a passed check is ",
@@ -36624,7 +36783,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-look/tests/audit.test.ts"
+    "packages/site-look/tests/audit.test.ts",
+    "packages/site-look/tests/review-audit.test.ts"
    ]
   },
   {
@@ -37664,7 +37824,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-runtime/tests/audit-blocks.browser.test.ts"
+    "packages/site-runtime/tests/audit-blocks.browser.test.ts",
+    "packages/site-runtime/tests/review-hscroll.browser.test.ts"
    ]
   },
   {
@@ -38131,16 +38292,17 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-shaders/tests/audit-lifecycle.test.ts"
+    "packages/site-shaders/tests/audit-lifecycle.test.ts",
+    "packages/site-shaders/tests/runtime-phone.test.ts"
    ]
   },
   {
    "id": "packages/site-shaders/src/export.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// request). The box shows the still first and the live ",
-    "effect only when"
+    "effect only when ⏎ * one page do not share an id. */"
    ],
    "check": "code",
    "evidence": [
@@ -38159,6 +38321,20 @@
    "check": "code",
    "evidence": [
     "packages/site-shaders/tests/shaders.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-shaders/src/runtime.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A new width or height drops the drawing buffer, so set ",
+    "it only when"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-shaders/tests/audit-lifecycle.test.ts",
+    "packages/site-shaders/tests/runtime-phone.test.ts"
    ]
   },
   {
@@ -102560,6 +102736,22 @@
    ]
   },
   {
+   "id": "skills/web-blocks/section.md",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "Generated by `npm run gen`. Do not edit by hand. ⏎ ",
+    "**Reduced motion:** Cards do not lift and no light follows ",
+    "the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-blocks/shaders.md",
    "rules": 17,
    "kinds": "website",
@@ -107430,6 +107622,20 @@
    ]
   },
   {
+   "id": "skills/web-developer/scripts/review-spatial-field.test.mjs",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// count, so the new material must be displaced again."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-developer/scripts/webhook-check.mjs",
    "rules": 1,
    "kinds": "website",
@@ -107671,6 +107877,21 @@
    "words": [
     "// Run a spring only when movement is allowed; otherwise ",
     "jump."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-developer/templates/micro-starter/src/submit.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// button can never say \"sent\" for a brief that went ",
+    "nowhere."
    ],
    "check": "review",
    "reasonKey": "guidance",
