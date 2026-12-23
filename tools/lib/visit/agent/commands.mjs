@@ -52,12 +52,28 @@ async function pull(m, a) {
   const from = point(m, a);
   const to = point(m, a, 'x2', 'y2');
   const ms = Math.min(8000, num(a.ms ?? 900, 'ms'));
-  if (phone(m)) await swipe(m, from, to, ms);
-  else {
+  if (phone(m)) {
+    await swipe(m, from, to, ms);
+    await unpick(m);
+  } else {
     await glide(m, from);
     await drag(m, to, ms);
   }
   return { dragged: ms };
+}
+
+/** A finger that has pressed and moved leaves text picked out. */
+const unpick = (m) => m.evaluate('getSelection().removeAllRanges()');
+
+/** A phone reads on by quick finger flicks, most of the screen each. */
+async function flick(m, at, dy) {
+  const reach = MODES.phone.css.h * 0.7;
+  for (let left = Math.abs(dy); left > 1; left -= reach) {
+    const d = Math.sign(dy) * Math.min(left, reach);
+    await swipe(m, { x: at.x, y: at.y + d / 2 },
+      { x: at.x, y: at.y - d / 2 }, 200);
+  }
+  await unpick(m);
 }
 
 /** dy is in pixels of the last picture; positive reads on. */
@@ -69,9 +85,7 @@ async function scroll(m, a) {
   const at = a.x === undefined
     ? { x: MODES[m.mode].css.w / 2, y: MODES[m.mode].css.h / 2 }
     : toPage(m.mode, num(a.x, 'x'), num(a.y, 'y'));
-  if (phone(m)) await m.send('Input.synthesizeScrollGesture', {
-    x: at.x, y: at.y, yDistance: -dy, gestureSourceType: 'touch',
-    speed: Math.round(Math.abs(dy) * 1000 / ms) });
+  if (phone(m)) await flick(m, at, dy);
   else await wheel(m, { dy, at, ms });
   return { scrolled: Math.round(dy), ms };
 }
@@ -104,7 +118,7 @@ async function size(m, mode) {
   await applyMode(m.send, mode);
   await m.send('Page.reload');
   await m.sleep(3000);
-  return { mode, picture: MODES[mode].look, records: rect(mode) };
+  return { mode, pictureWidth: MODES[mode].look, records: rect(mode) };
 }
 
 async function look(m, a) {
