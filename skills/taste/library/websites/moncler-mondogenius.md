@@ -9,19 +9,22 @@ house's 2021 WebGL show world, studied as the nearest real Moncler work.
 - Business and audience: an outerwear house; a global show audience
 - Source: the owner's list names Moncler Grenoble; maker of this one: Monks
   with Villa Eugenie (their case page)
-- Seen: 2026-12-23: four films on the case page (27.6, 12.6, 5.0 and 4.4 s),
-  every sheet at ten pictures a second
+- Seen: 2026-12-23, lane r23: four films on the case page (27.6, 12.6, 5.0
+  and 4.4 s), every sheet at ten pictures a second (see "Second look")
 - Store: kept moncler-grenoble (four monks mp4)
 
 ## 1. Page list
 
 Seen: five city worlds (Milan, New York, Seoul, Shanghai, Tokyo), a last
 moon scene, a live stream page with chat and a poll, a phone boarding pass
-maker. Other pages: could not be seen.
+maker.
+
+Unseen: any other page. Reason: the films show no others.
 
 ## 2. Arrival
 
-Could not be seen: the films start inside the worlds.
+Unseen: the loader and first screen. Reason: the films start inside the
+worlds.
 
 ## 3. Shot list
 
@@ -63,19 +66,24 @@ ticker line along the bottom; a small planet icon top right.
 
 ## 9. Menu and moving about
 
-Drag to travel. The ticker carries the news and the boarding pass link. A
-menu could not be seen.
+Drag to travel; the ticker carries the news and the boarding pass link; a
+small planet mark top right keeps turning.
+
+Unseen: a menu. Reason: no film opens one.
 
 ## 10. Page changes
 
-A slanted wipe brings the next city in over the last in about 0.5 s, five
-times in one film; each name leaves upward first.
+The city name flies up out of frame (about 0.4 s), then a slanted edge
+sweeps the next world in from the right (about 0.6 s), five times in one
+film. On the phone the name form slides in from the right (about 0.2 s).
 
 ## 11. Buttons, links, cursor
 
-Yellow "Watch the show" with an arrow square; a small ring trails the
-pointer; the moon tower flashes solid yellow once. Hover states: could not
-be seen.
+Yellow "Watch the show" with an arrow square, up before the last wipe ends;
+a small ring trails the pointer; the moon tower flashes solid yellow once.
+On the phone, the generate button turns yellow once a name is typed.
+
+Unseen: hover states. Reason: no film hovers a control.
 
 ## 12. Play
 
@@ -90,7 +98,9 @@ worlds themselves are 3D, with no product in them.
 
 ## 14. Sound
 
-Three films carry a sound track; what it is was not judged by ear.
+Three films carry a sound track; all three are silent from start to end.
+
+Unseen: what the site sounds like. Reason: the films are silent.
 
 ## 15. Words
 
@@ -103,12 +113,16 @@ name and a destination.
 
 ## 17. Phone
 
-A boarding pass maker in a phone frame: swipe cards, name field, keyboard,
-yellow generate button. The city worlds on a phone: could not be seen.
+A boarding pass maker in a phone frame, Chinese text: swipe pass designs
+(about 0.3 s each), a form with name, fixed destination and photo upload, a
+keyboard, and a card that fills in the name as you finish typing.
+
+Unseen: the city worlds on a phone. Reason: no film shows them.
 
 ## 18. Speed
 
-Could not be seen.
+Unseen: load time and frame rate. Reason: not in any film, and the site is
+not to be opened.
 
 ## 19. The owner's words
 
@@ -137,15 +151,27 @@ A cheaper version would be one video embed with a countdown.
 - A small client's site would use two or three chapters and one share card.
 - Use it as an idea to adapt, never a scene to copy.
 
+## Second look
+
+23 December 2026, lane r23. From films; no house site was opened. Sheets
+were opened at most eight at a time (tools/sheets-seen.mjs).
+
+- Film sheets: 25 of 25.
+- Close-up sheets at thirty a second (wipe, name leaving): 2 of 2.
+
+What this pass changed: the sound tracks are silent; wipe and name times
+measured; the phone form and poll read.
+
+The Grenoble project (3D terrain, particle snow, expedition) was searched
+for again. Two leads were opened: a 3D window display concept for Moncler
+Grenoble in Cortina (still pictures) and a set of holiday videos for the
+house. Neither is that website. A third lead reset the connection and was
+left.
+
 ## Where this stands
 
-23 December 2026, checker check-11. `studied` not set.
+23 December 2026. Counted "from films", as a stand-in for Grenoble.
+`studied` not set. Unseen: arrival, menu, hovers, sound, speed, and the
+worlds on a phone, for the reasons above; and the Grenoble site itself,
+which was not found.
 
-- The right Grenoble project (3D terrain, particle snow, expedition) was
-  NOT found in several searches. This stand-in is not that.
-- Sheets: this checker opened none of the four films; the lines above are
-  the first writer's and are not checked a second time.
-- Open: the second look at this study; the Grenoble search.
-- Next: unread leads are silviorondelli.com/moncler-cortina-spring-2026,
-  offsite.productions/moncler and mhedman.com (Mondogenius). Then cut the
-  four stored films and check every line.
