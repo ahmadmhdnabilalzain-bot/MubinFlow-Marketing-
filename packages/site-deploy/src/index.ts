@@ -34,6 +34,10 @@ export {
   freeChecks, goLive, PRE_LAUNCH, preLaunchGate, smokeTest,
 } from "./golive";
 export {
+  atRisk, confirmHostBackup, hostBackupGate, hostBackups, hostKey,
+} from "./host-backup";
+export type { BackupConfirm } from "./host-backup";
+export {
   buildHandover, checkRemoval, deleteDue, forgetAccess,
 } from "./handover";
 export { fetchHttp, withTimeout } from "./http";
