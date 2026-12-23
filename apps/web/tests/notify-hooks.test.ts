@@ -134,7 +134,7 @@ describe("the flow watcher tells of what is new", () => {
     const x = await world();
     const out = await runNotifyWatch({ ...x.d, ops: w.kit.ports.store,
       clients: async () => [CLIENT] });
-    expect(out.told).toBeGreaterThanOrEqual(0);
+    expect(out.told).toBeGreaterThan(0);
     expect(out.released).toBe(0);
   });
 });
