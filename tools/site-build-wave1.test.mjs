@@ -14,6 +14,9 @@ import { openGate } from './lib/pre-make.mjs';
 import { paidOnce } from './lib/website-paid.mjs';
 import { productIn } from './lib/site-build/compose.mjs';
 import { offerSchema } from './lib/seo-geo-g-schema.mjs';
+import { faqPresent } from './lib/seo-geo-g-more.mjs';
+import { pageRecord } from './lib/seo-geo-site.mjs';
+import { headTags } from './lib/site-layer.mjs';
 import { renamed } from './lib/site-layer-apply.mjs';
 import { prepareStories, storyFaults }
   from './lib/site-build/story/file.mjs';
@@ -179,3 +182,17 @@ test('a story whose phone twin names a screen shown nowhere else builds',
     const r = await prepareStories(path.join(dir, 'out'), [s]);
     assert.ok(r.stories.P.pictures.wide.en.onPhone);
   });
+
+test('a built product page passes the FAQ gate, not only fails it', () => {
+  const url = 'https://a.example';
+  const spec = { origin: url, brand: 'Mubin', org: { name: 'Mubin' },
+    pages: [{ lang: 'en' }] };
+  const service = { '@type': 'SoftwareApplication', name: 'Marketing' };
+  const faq = '<details><summary>How?</summary><p>So.</p></details>';
+  const read = (body) => ({ pages: [pageRecord(`${url}/en/marketing.html`,
+    `<html><head>${headTags(spec, { path: '/en/marketing.html',
+      lang: 'en', title: 't', description: 'd', service })}</head><body>`
+    + `<main><h1>Marketing</h1>${body}</main></body></html>`)] });
+  assert.deepEqual(faqPresent(read(faq)), []);
+  assert.equal(faqPresent(read('<p>No questions.</p>')).length, 1);
+});
