@@ -26,7 +26,8 @@
 > org/ledger-scope.json, so no agent was handed them. Unit w-rule-cards
 > (session of conflicts owner-1) gives them cards and proves the reach.
 > NEVER file a new entry `lead` when it binds client work.
-> First lists in: words, service, people, websites, design, owner-1 (all sent back to read packs whole).
+> First lists in: words, service, people, websites, design, owner-1
+> (all sent back to read packs whole).
 > FOR HIM, asked: changes on a social post, one free (4ry, his words) or
 > two (4qr); until he says, two stands. Settled by his newest words:
 > dialect only when asked (4rh, 4um), Arabic posts and ads only when the
