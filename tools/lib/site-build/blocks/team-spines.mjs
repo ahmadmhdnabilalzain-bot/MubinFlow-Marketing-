@@ -12,8 +12,8 @@ export default worded({
   html(d, p) {
     const g = `ts${p.n}`;
     return `<div class="bk-shelf">\n${d.items.map((x, i) => `<div class=`
-      + `"bk-book">\n<input type="radio" name="${g}" id="${g}-${i}"${i ? ''
-        : ' checked'}>\n<label for="${g}-${i}"><i aria-hidden="true">${
+      + `"bk-book">\n<label><input type="radio" name="${g}"${i ? ''
+        : ' checked'}><i aria-hidden="true">${
         initial(x.name)}</i><b>${esc(x.name)}</b></label>\n<p>${esc(x.say)
       }</p>\n</div>`).join('\n')}\n</div>`;
   },

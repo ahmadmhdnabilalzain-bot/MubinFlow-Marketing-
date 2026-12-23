@@ -10,9 +10,9 @@ export default priced({
   html(d, p) {
     const first = Math.max(d.plans.findIndex((x) => x.featured), 0);
     const g = `pc${p.n}`;
-    const tabs = d.plans.map((x, i) => `<input type="radio" name="${g}" `
-      + `id="${g}-${i}"${i === first ? ' checked' : ''}>\n<label for="${g
-      }-${i}">${esc(x.name)}</label>`).join('\n');
+    const tabs = d.plans.map((x, i) => `<label><input type="radio" name="${
+      g}"${i === first ? ' checked' : ''}><span>${esc(x.name)
+      }</span></label>`).join('\n');
     const panels = d.plans.map((x) => `<div class="bk-plan">\n<p class=`
       + `"bk-sum">${money(x)}</p>\n<div>\n<h3>${esc(x.name)
       }</h3>${x.per ? `\n<p>${esc(x.per)}</p>`

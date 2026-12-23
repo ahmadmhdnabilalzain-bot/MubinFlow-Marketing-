@@ -1,0 +1,28 @@
+/* the letter stands above the pocket it came out of */
+.blk-enquire-envelope .bk-post{max-width:44rem;margin-inline:auto;
+perspective:1200px}
+.blk-enquire-envelope .bk-letter{background:var(--raised);
+padding:clamp(1.5rem,5vw,3.5rem);margin-inline:clamp(.75rem,4vw,2.5rem);
+border-block-start:1px solid
+color-mix(in srgb,var(--ink) 30%,transparent)}
+.blk-enquire-envelope .bk-letter ol{list-style:decimal;
+padding-inline-start:1.5rem}
+.blk-enquire-envelope li{font-size:1.3rem;padding-block:.75rem}
+.blk-enquire-envelope .bk-flap{position:relative;height:9rem;
+background:var(--ink)}
+.blk-enquire-envelope .bk-flap i{position:absolute;inset:0;
+background:color-mix(in srgb,var(--bg) 14%,var(--ink));
+clip-path:polygon(0 0,50% 75%,0 100%)}
+.blk-enquire-envelope .bk-flap i+i{
+background:color-mix(in srgb,var(--bg) 22%,var(--ink));
+clip-path:polygon(100% 0,50% 75%,100% 100%)}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-enquire-envelope .bk-post{view-timeline-name:--ee}
+.blk-enquire-envelope .bk-letter{animation:ee-rise both ease-out;
+animation-timeline:--ee;animation-range:entry 20% cover 45%}
+.blk-enquire-envelope .bk-flap{animation:ee-tip both ease-out;
+animation-timeline:--ee;animation-range:entry 0% cover 30%;
+transform-origin:top;z-index:1}}
+@keyframes ee-rise{from{transform:translateY(9rem)}}
+@keyframes ee-tip{from{transform:rotateX(50deg)}}}

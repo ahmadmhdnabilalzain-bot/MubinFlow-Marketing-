@@ -1,0 +1,25 @@
+.blk-faq-drawers .bk-cabinet{display:grid;gap:8px;padding:8px;
+background:color-mix(in srgb,var(--ink) 18%,var(--bg));
+border-radius:var(--bk-r);perspective:1400px;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));
+align-items:start}
+.blk-faq-drawers summary{list-style:none;cursor:pointer;display:grid;
+justify-items:center;text-align:center;gap:1rem;min-height:9rem;
+align-content:center;padding:1.5rem;background:var(--raised);
+font-size:1.3rem;font-weight:600;border-block-end:6px solid
+color-mix(in srgb,var(--ink) 30%,var(--bg))}
+.blk-faq-drawers summary::-webkit-details-marker{display:none}
+.blk-faq-drawers summary i{width:4.5rem;height:12px;border-radius:99px;
+background:var(--ink)}
+.blk-faq-drawers [open] summary{background:var(--ink);color:var(--bg)}
+.blk-faq-drawers [open] summary i{background:var(--accent)}
+.blk-faq-drawers details>div{background:var(--bg);padding:var(--pad);
+transform-origin:50% 0}
+.blk-faq-drawers details p{margin:0;font-size:1.15rem}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-faq-drawers [open]>div{animation:fd-pull .5s ease-out both}
+.blk-faq-drawers summary{animation:fd-in both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 30%}}
+@keyframes fd-pull{from{transform:rotateX(-70deg)}}
+@keyframes fd-in{from{transform:translateZ(-160px)}}}

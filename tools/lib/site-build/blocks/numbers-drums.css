@@ -1,0 +1,26 @@
+/* drums behind a window, shaded at top and bottom */
+.blk-numbers-drums .bk-meters{display:grid;gap:1rem;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.blk-numbers-drums li{background:var(--raised);padding:var(--pad);
+border-radius:var(--bk-r);border-block-start:3px solid var(--accent)}
+.blk-numbers-drums .bk-meter{display:flex;direction:ltr;margin:0;
+color:var(--ink);font-weight:600;font-size:clamp(3.5rem,7vw,6rem);
+font-variant-numeric:tabular-nums;justify-content:flex-start}
+.blk-numbers-drums .bk-meter>*{display:block;height:1.2em;
+overflow:hidden;font-style:normal}
+.blk-numbers-drums i{perspective:300px;
+background:color-mix(in srgb,var(--ink) 6%,transparent);
+margin-inline-end:2px}
+.blk-numbers-drums i span{display:block;
+transform:translateY(calc(var(--n) * -1.2em))}
+.blk-numbers-drums b{display:block;height:1.2em;text-align:center;
+font-weight:600}
+.blk-numbers-drums .bk-label{font-size:1.25rem;margin:1rem 0 0}
+html[lang=en] .blk-numbers-drums .bk-meter{line-height:1.2}
+html[lang=ar] .blk-numbers-drums .bk-meter{line-height:1.2em}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-numbers-drums li{view-timeline-name:--nd}
+.blk-numbers-drums i span{animation:nd-roll both cubic-bezier(.2,.7,.2,1);
+animation-timeline:--nd;animation-range:entry 20% cover 45%}}
+@keyframes nd-roll{from{transform:translateY(0)}}}

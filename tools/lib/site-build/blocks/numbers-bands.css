@@ -1,0 +1,22 @@
+/* full bands, ground alternating; the figure is the picture */
+.blk-numbers-bands .bk-bands{overflow:clip;border-radius:var(--bk-r)}
+.blk-numbers-bands li{display:flex;flex-wrap:wrap;align-items:center;
+justify-content:space-between;gap:.5rem 3rem;padding:var(--pad);
+background:var(--raised)}
+.blk-numbers-bands li:nth-child(even){background:var(--ink);
+flex-direction:row-reverse}
+.blk-numbers-bands .bk-num{margin:0;font-weight:600;color:var(--ink);
+font-size:clamp(4.5rem,17vw,14rem);font-variant-numeric:tabular-nums}
+.blk-numbers-bands .bk-label{margin:0;font-size:1.5rem;max-width:16ch;
+color:var(--ink)}
+.blk-numbers-bands li:nth-child(even) p{color:var(--bg)}
+html[lang=en] .blk-numbers-bands .bk-num{line-height:1}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-numbers-bands .bk-num{animation:nb-a both linear;
+animation-timeline:view();animation-range:entry 0% exit 100%}
+.blk-numbers-bands li:nth-child(even) .bk-num{animation-name:nb-b}}
+@keyframes nb-a{from{transform:translateX(calc(var(--dir) * -12vw))}
+to{transform:translateX(calc(var(--dir) * 6vw))}}
+@keyframes nb-b{from{transform:translateX(calc(var(--dir) * 12vw))}
+to{transform:translateX(calc(var(--dir) * -6vw))}}}}

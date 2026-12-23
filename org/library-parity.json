@@ -7,7 +7,7 @@
  ],
  "open": {
   "template": { "ours": 0 },
-  "section": { "ours": 32 },
+  "section": { "ours": 48 },
   "component": { "ours": 106 },
   "shader": { "ours": 251 }
  }

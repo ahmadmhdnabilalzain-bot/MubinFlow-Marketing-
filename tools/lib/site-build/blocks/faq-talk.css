@@ -1,0 +1,19 @@
+.blk-faq-talk .bk-talk{display:grid;gap:2.5rem;max-width:56rem;
+margin-inline:auto;perspective:900px}
+.blk-faq-talk .bk-talk>div{display:grid;gap:.75rem}
+.blk-faq-talk h3,.blk-faq-talk .bk-talk p{margin:0;max-width:85%;
+padding:1.25rem 1.75rem;border-radius:16px}
+.blk-faq-talk h3{justify-self:start;background:var(--raised);
+font-size:clamp(1.3rem,2.4vw,1.8rem);border-end-start-radius:4px}
+.blk-faq-talk .bk-talk p{justify-self:end;background:var(--ink);
+color:var(--bg);font-size:1.2rem;border-end-end-radius:4px}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-faq-talk h3{animation:ft-q both ease-out;animation-timeline:view();
+animation-range:entry 0% cover 30%;transform-origin:0 100%}
+.blk-faq-talk .bk-talk p{animation:ft-a both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 35%}}
+@keyframes ft-q{from{transform:translateZ(-200px)
+translateX(calc(var(--dir) * -5rem))}}
+@keyframes ft-a{from{transform:translateZ(-200px)
+translateX(calc(var(--dir) * 5rem))}}}

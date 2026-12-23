@@ -1,0 +1,37 @@
+/* a pole down the middle; arrow-headed arms to either side */
+.blk-places-signpost .bk-post{position:relative;display:grid;gap:1.25rem;
+padding-block:2rem;perspective:1200px}
+.blk-places-signpost .bk-post::before{content:"";position:absolute;
+inset-block:0;inset-inline-start:0;width:16px;
+background:color-mix(in srgb,var(--ink) 70%,var(--bg));border-radius:8px}
+.blk-places-signpost li div{position:relative;background:var(--ink);
+padding:1.25rem 3.5rem 1.25rem 2rem;
+clip-path:polygon(0 0,calc(100% - 2.5rem) 0,100% 50%,
+calc(100% - 2.5rem) 100%,0 100%)}
+html[dir=rtl] .blk-places-signpost li div{padding:1.25rem 2rem 1.25rem
+3.5rem;clip-path:polygon(2.5rem 0,100% 0,100% 100%,2.5rem 100%,0 50%)}
+.blk-places-signpost li:nth-child(even) div{background:var(--accent)}
+.blk-places-signpost li:nth-child(even) :is(h3,p){color:var(--accent-ink)}
+.blk-places-signpost :is(h3,p){color:var(--bg);margin:0}
+.blk-places-signpost h3{font-size:clamp(1.5rem,3vw,2.25rem)}
+.blk-places-signpost p{font-size:1.1rem}
+@media(min-width:56rem){
+.blk-places-signpost .bk-post::before{inset-inline-start:calc(50% - 8px)}
+.blk-places-signpost li{width:50%;padding-inline:16px 0;
+justify-self:end}
+.blk-places-signpost li:nth-child(even){justify-self:start;
+padding-inline:0 16px}
+.blk-places-signpost li:nth-child(even) div{
+padding:1.25rem 2rem 1.25rem 3.5rem;
+clip-path:polygon(2.5rem 0,100% 0,100% 100%,2.5rem 100%,0 50%)}
+html[dir=rtl] .blk-places-signpost li:nth-child(even) div{
+padding:1.25rem 3.5rem 1.25rem 2rem;
+clip-path:polygon(0 0,calc(100% - 2.5rem) 0,100% 50%,
+calc(100% - 2.5rem) 100%,0 100%)}}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-places-signpost li{view-timeline-name:--pg}
+.blk-places-signpost li div{animation:pg-swing both ease-out;
+animation-timeline:--pg;animation-range:entry 0% cover 40%;
+transform-origin:calc(50% - var(--dir) * 50%) 50%}}
+@keyframes pg-swing{from{transform:rotateY(calc(var(--dir) * -70deg))}}}

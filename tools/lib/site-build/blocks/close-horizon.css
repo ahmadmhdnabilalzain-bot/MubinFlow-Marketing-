@@ -1,0 +1,28 @@
+.blk-close-horizon{text-align:center}
+.blk-close-horizon .bk-head{display:block}
+.blk-close-horizon .bk-head :is(h2,p){margin-inline:auto}
+.blk-close-horizon .bk-head p{margin-block-start:1.5rem}
+.blk-close-horizon .bk-land{position:relative;isolation:isolate;
+overflow:clip;padding-block:3rem 9rem}
+.blk-close-horizon .bk-floor{position:absolute;z-index:-1;inset-inline:-50%;
+bottom:0;height:16rem;transform:perspective(320px) rotateX(58deg);
+transform-origin:bottom;background:repeating-linear-gradient(90deg,
+color-mix(in srgb,var(--accent) 45%,transparent) 0 2px,transparent 2px 45px,
+color-mix(in srgb,var(--accent) 20%,transparent) 45px 46px,
+transparent 46px 90px),
+radial-gradient(50% 100% at 50% 0,
+color-mix(in srgb,var(--accent) 40%,transparent),transparent 70%)}
+.blk-close-horizon ul{display:flex;flex-wrap:wrap;justify-content:center;
+gap:1rem}
+.blk-close-horizon li{padding:1rem 1.75rem;background:var(--raised);
+border-radius:99px;font-size:1.2rem}
+.blk-close-horizon .acts{justify-content:center}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-close-horizon .bk-land{view-timeline-name:--ch}
+.blk-close-horizon .bk-floor{animation:ch-run both linear;
+animation-timeline:--ch;animation-range:entry 0% cover 70%}
+.blk-close-horizon li{animation:ch-come both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 30%}}
+@keyframes ch-run{from{transform:perspective(320px) rotateX(82deg)}}
+@keyframes ch-come{from{transform:perspective(600px) translateZ(-300px)}}}

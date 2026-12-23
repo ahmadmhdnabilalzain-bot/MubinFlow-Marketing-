@@ -1,0 +1,27 @@
+/* at rest the drapes are drawn back to the sides, clear of the words */
+.blk-close-drapes .bk-house{position:relative;overflow:clip;
+min-height:24rem;display:flex;flex-direction:column;justify-content:center;
+align-items:center;text-align:center;padding:3rem clamp(2.5rem,10vw,9rem);
+border-radius:var(--bk-r);background:
+radial-gradient(60% 70% at 50% 0,
+color-mix(in srgb,var(--accent) 24%,transparent),transparent 70%),
+var(--raised)}
+.blk-close-drapes li{font-size:clamp(1.5rem,3.4vw,2.75rem);font-weight:600;
+padding-block:.5rem}
+.blk-close-drapes .acts{justify-content:center}
+.blk-close-drapes i{position:absolute;inset-block:0;
+width:clamp(1.25rem,7vw,6rem);
+background:repeating-radial-gradient(80% 200% at 50% 0,
+var(--accent) 0 14px,color-mix(in srgb,var(--accent) 70%,var(--ink)) 28px);
+inset-inline-start:0}
+.blk-close-drapes i+i{inset-inline:auto 0}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-close-drapes .bk-house{view-timeline-name:--cc}
+.blk-close-drapes i{animation:cc-a both ease-in-out;
+animation-timeline:--cc;animation-range:entry 30% cover 55%;
+transform-origin:calc(50% - var(--dir) * 50%) 50%}
+.blk-close-drapes i+i{animation-name:cc-b;
+transform-origin:calc(50% + var(--dir) * 50%) 50%}}
+@keyframes cc-a{from{transform:scaleX(8)}}
+@keyframes cc-b{from{transform:scaleX(8)}}}

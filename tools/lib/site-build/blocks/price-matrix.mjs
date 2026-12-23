@@ -22,7 +22,7 @@ export default priced({
       d.plans.map((p) => `<td${on(p)}><i class="${p.points.includes(t)
         ? 'bk-y' : 'bk-n'}" role="img" aria-label="${p.points.includes(t)
         ? yes : no}"></i></td>`).join('')}</tr>`);
-    return `<div class="bk-scroll" tabindex="0">\n<table>\n<thead>${headRow
+    return `<div class="bk-scroll">\n<table>\n<thead>${headRow
     }</thead>\n<tbody>\n${rows.join('\n')}\n</tbody>\n</table>\n</div>`;
   },
 });

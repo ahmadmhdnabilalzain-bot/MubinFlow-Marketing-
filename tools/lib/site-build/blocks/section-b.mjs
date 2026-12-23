@@ -16,8 +16,27 @@ import stepsFold from './steps-fold.mjs';
 import stepsTunnel from './steps-tunnel.mjs';
 import stepsTrack from './steps-track.mjs';
 import stepsDial from './steps-dial.mjs';
+import numbersDrums from './numbers-drums.mjs';
+import numbersPillars from './numbers-pillars.mjs';
+import numbersBands from './numbers-bands.mjs';
+import hoursWeek from './hours-week.mjs';
+import hoursBoard from './hours-board.mjs';
+import placesSignpost from './places-signpost.mjs';
+import placesDoors from './places-doors.mjs';
+import faqTurn from './faq-turn.mjs';
+import faqTalk from './faq-talk.mjs';
+import faqDrawers from './faq-drawers.mjs';
+import enquireEnvelope from './enquire-envelope.mjs';
+import enquireTicket from './enquire-ticket.mjs';
+import enquireChannels from './enquire-channels.mjs';
+import closeHorizon from './close-horizon.mjs';
+import closeDrapes from './close-drapes.mjs';
+import closeStack from './close-stack.mjs';
 
 export default [priceLedger, priceStairs, priceMatrix, priceFan,
   priceChoose, proofStack, proofSpotlight, proofPlane, proofMarker,
   teamSpines, teamRoster, teamPlates, stepsFold, stepsTunnel, stepsTrack,
-  stepsDial];
+  stepsDial, numbersDrums, numbersPillars, numbersBands, hoursWeek,
+  hoursBoard, placesSignpost, placesDoors, faqTurn, faqTalk, faqDrawers,
+  enquireEnvelope, enquireTicket, enquireChannels, closeHorizon,
+  closeDrapes, closeStack];

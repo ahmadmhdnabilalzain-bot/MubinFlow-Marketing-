@@ -1,0 +1,25 @@
+.blk-enquire-ticket .bk-ticket{display:grid;max-width:64rem;
+margin-inline:auto;background:var(--ink);border-radius:16px;overflow:hidden}
+.blk-enquire-ticket dl{margin:0;padding:clamp(1.5rem,4vw,3rem);display:grid;
+gap:2rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+.blk-enquire-ticket dt{font-size:1rem;
+color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.blk-enquire-ticket dd{margin:.25rem 0 0;color:var(--bg);
+font-size:clamp(1.35rem,2.4vw,2rem);font-weight:600}
+.blk-enquire-ticket .bk-stub{background:var(--accent);min-height:7rem;
+display:grid;place-content:center;padding:1.5rem;
+border-block-start:4px dashed var(--bg)}
+.blk-enquire-ticket .bk-stub .acts{margin:0;justify-content:center}
+.blk-enquire-ticket .bk-stub .btn{background:var(--bg);color:var(--ink);
+border-color:var(--bg)}
+.blk-enquire-ticket .bk-stub .btn:hover{transform:translateY(-4px)}
+@media(min-width:56rem){
+.blk-enquire-ticket .bk-has{grid-template-columns:1fr 17rem}
+.blk-enquire-ticket .bk-stub{border-block-start:0;
+border-inline-start:4px dashed var(--bg)}}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-enquire-ticket .bk-ticket{animation:et-tilt both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 45%}}
+@keyframes et-tilt{from{transform:perspective(900px) rotateX(28deg)
+rotate(calc(var(--dir) * -4deg))}}}

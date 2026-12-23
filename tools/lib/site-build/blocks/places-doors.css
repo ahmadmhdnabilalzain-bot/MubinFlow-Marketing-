@@ -1,0 +1,23 @@
+/* at rest each door stands open beside its room, never over the words */
+.blk-places-doors .bk-street{display:grid;gap:2rem;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.blk-places-doors li{display:flex;flex-direction:column;perspective:1100px}
+.blk-places-doors .bk-door{order:-1;position:relative;min-height:15rem;
+background:var(--ink);padding:var(--pad);display:flex;flex-direction:column;
+justify-content:space-between;border-radius:12rem 12rem 0 0;
+padding-block-start:3.5rem;text-align:center;
+transform-origin:calc(50% - var(--dir) * 50%) 50%}
+.blk-places-doors .bk-door :is(h3,span){color:var(--bg);margin:0}
+.blk-places-doors .bk-door span{font-size:3rem;font-weight:600}
+.blk-places-doors h3{font-size:1.75rem}
+.blk-places-doors .bk-door i{position:absolute;inset-inline-end:1.25rem;
+top:55%;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.blk-places-doors .bk-room{padding:var(--pad);background:var(--raised);
+flex:1;border-block-start:6px solid var(--accent)}
+.blk-places-doors .bk-room p{margin:0;font-size:1.2rem;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-places-doors li{view-timeline-name:--pd}
+.blk-places-doors .bk-door{animation:pd-open both ease-in-out;
+animation-timeline:--pd;animation-range:entry 0% cover 45%}}
+@keyframes pd-open{from{transform:rotateY(calc(var(--dir) * -68deg))}}}

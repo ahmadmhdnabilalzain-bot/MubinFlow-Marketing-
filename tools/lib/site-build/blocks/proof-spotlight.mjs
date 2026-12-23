@@ -9,9 +9,9 @@ export default quoted({
   not: 'the givers are unnamed or there is one quote',
   html(d, p) {
     const g = `ps${p.n}`;
-    const parts = d.quotes.map((q, i) => `<input type="radio" name="${g}" `
-      + `id="${g}-${i}"${i ? '' : ' checked'}>\n<label for="${g}-${i}"><b>${
-        esc(q.who)}</b>${q.role ? `<span>${esc(q.role)}</span>` : ''
+    const parts = d.quotes.map((q, i) => `<label><input type="radio" name="${
+      g}"${i ? '' : ' checked'}><b>${esc(q.who)
+      }</b>${q.role ? `<span>${esc(q.role)}</span>` : ''
       }</label>\n<blockquote><p>${esc(q.quote)}</p></blockquote>`);
     return `<div class="bk-lit" style="--n:${d.quotes.length}">\n${
       parts.join('\n')}\n</div>`;

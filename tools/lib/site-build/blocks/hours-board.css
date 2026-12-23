@@ -1,0 +1,20 @@
+/* a dark board whatever the page: the ink of the client is its ground */
+.blk-hours-board .bk-board{background:var(--ink);border-radius:var(--bk-r);
+padding:clamp(.75rem,2vw,1.5rem);display:grid;gap:8px}
+.blk-hours-board li{display:grid;gap:8px;perspective:700px}
+.blk-hours-board :is(b,span){display:block;padding:1rem 1.25rem;
+background:color-mix(in srgb,var(--bg) 12%,var(--ink));color:var(--bg);
+font-variant-numeric:tabular-nums;font-size:clamp(1.25rem,3vw,2.25rem);
+position:relative;transform-origin:50% 50%}
+.blk-hours-board :is(b,span)::after{content:"";position:absolute;
+inset-inline:0;top:50%;height:2px;
+background:color-mix(in srgb,var(--ink) 55%,transparent)}
+.blk-hours-board b{font-weight:600}
+@media(min-width:48rem){.blk-hours-board li{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-hours-board li{view-timeline-name:--hb}
+.blk-hours-board :is(b,span){animation:hb-flip both ease-out;
+animation-timeline:--hb;animation-range:entry 0% cover 30%}
+.blk-hours-board span{animation-range:entry 30% cover 40%}}
+@keyframes hb-flip{from{transform:rotateX(-88deg)}}}

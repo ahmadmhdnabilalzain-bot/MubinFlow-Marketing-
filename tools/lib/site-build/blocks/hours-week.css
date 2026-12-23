@@ -1,0 +1,25 @@
+/* days down, the clock across; bars stand proud of their tracks */
+.blk-hours-week .bk-week{margin:0;perspective:1400px}
+.blk-hours-week .bk-week>div{display:grid;gap:.5rem 2rem;
+padding-block:1.25rem;border-block-start:1px solid
+color-mix(in srgb,var(--ink) 16%,transparent)}
+.blk-hours-week dt{font-size:1.35rem;font-weight:600}
+.blk-hours-week dd{margin:0;position:relative;padding-block-start:1.75rem;
+font-variant-numeric:tabular-nums}
+.blk-hours-week i{position:absolute;inset-block-start:0;height:1.1rem;
+inset-inline-start:calc(var(--a) * 100%);width:calc(var(--w) * 100%);
+background:var(--accent);border-block-end:5px solid
+color-mix(in srgb,var(--accent) 60%,var(--ink));
+transform-origin:calc(50% - var(--dir) * 50%) 50%}
+.blk-hours-week span{font-size:1.15rem}
+@media(min-width:48rem){
+.blk-hours-week .bk-week>div{grid-template-columns:16rem 1fr}}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-hours-week .bk-week>div{animation:hw-tip both ease-out;
+animation-timeline:view();animation-range:entry 0% entry 100%;
+transform-origin:50% 0}
+.blk-hours-week i{animation:hw-run both ease-out;animation-timeline:view();
+animation-range:entry 40% cover 40%}}
+@keyframes hw-tip{from{transform:rotateX(-35deg)}}
+@keyframes hw-run{from{transform:scaleX(0)}}}

@@ -1,0 +1,15 @@
+.blk-enquire-channels .bk-keys{display:grid;gap:1rem;perspective:1000px}
+.blk-enquire-channels li{display:flex;flex-wrap:wrap;gap:.5rem 2rem;
+align-items:baseline;justify-content:space-between;padding:var(--pad);
+background:var(--raised);border-radius:var(--bk-r);
+border-block-end:8px solid color-mix(in srgb,var(--ink) 28%,var(--bg));
+transition:transform .2s ease}
+.blk-enquire-channels li:hover{transform:translateY(4px)}
+.blk-enquire-channels h3{margin:0;font-size:clamp(2rem,5vw,4rem);
+line-height:1.2}
+.blk-enquire-channels li p{margin:0;font-size:1.3rem;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference) and (update:fast){
+@supports(animation-timeline:view()){
+.blk-enquire-channels li{animation:ec-up both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 30%}}
+@keyframes ec-up{from{transform:rotateX(55deg) translateY(2rem)}}}

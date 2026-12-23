@@ -10,3 +10,5 @@ margin-inline-end:.3em}
 .blk figcaption{display:flex;flex-wrap:wrap;gap:.25rem 1rem;
 color:var(--muted);margin-block-start:1.25rem}
 .blk figcaption b{color:var(--ink);font-weight:600}
+/* a turned or lifted part never widens the page */
+.blk{overflow-x:clip}

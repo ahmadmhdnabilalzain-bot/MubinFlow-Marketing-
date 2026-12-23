@@ -1,7 +1,7 @@
 /* a lit column in a quiet table */
-.blk-price-matrix .bk-scroll{overflow-x:auto;perspective:1200px}
+.blk-price-matrix .bk-scroll{perspective:1200px}
 .blk-price-matrix table{width:100%;border-collapse:collapse;
-table-layout:fixed}
+table-layout:fixed;overflow-wrap:break-word}
 .blk-price-matrix :is(th,td){padding:1rem .5rem;text-align:center;
 vertical-align:bottom;
 border-block-end:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -23,7 +23,10 @@ border-radius:50%;background:var(--accent)}
 .blk-price-matrix i.bk-n{width:14px;height:1px;background:var(--muted)}
 @media(max-width:39.99rem){
 .blk-price-matrix :is(th,td){padding:.75rem .25rem;font-size:1rem}
-.blk-price-matrix thead b{font-size:1.15rem}}
+.blk-price-matrix thead b{font-size:1.15rem}
+.blk-price-matrix thead td{width:28%}
+.blk-price-matrix thead th{font-size:1rem;padding-inline:0}
+.blk-price-matrix tbody th{font-size:1rem}}
 html[lang=en] .blk-price-matrix thead b{line-height:1.2}
 @media(prefers-reduced-motion:no-preference) and (update:fast){
 @supports(animation-timeline:view()){
