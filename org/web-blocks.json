@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 116,
+  "count": 126,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -1038,6 +1038,44 @@
       ]
     },
     {
+      "id": "cube-turn",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "cubeTurn",
+      "what": [
+        "Four faces of one cube, turned a quarter at a time by",
+        "drag, keys or arrows, the next face lit as it arrives.",
+        "Use when: exactly four equal things belong together",
+        "(four seasons of work, four rooms, four ways to order).",
+        "Not when: there are more or fewer than four, or a face",
+        "needs long text."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2600
+      },
+      "reducedMotion": [
+        "The next face is shown at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The cube turns the mirrored way and arrows swap."
+        ]
+      },
+      "fallback": [
+        "The four parts one after another."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "cursor-image",
       "package": "@payroll/marketing-site-runtime",
       "family": "pictures",
@@ -1310,6 +1348,81 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "depth-timeline",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "depthTimeline",
+      "what": [
+        "Dated milestones that swing forward out of depth as the",
+        "reader reaches them, while the line beside them fills.",
+        "Use when: the client has a true history or a project",
+        "plan of three or more dated steps. Not when: no dates",
+        "were filed (never make any up), or the page is short."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "All milestones stand in place and the line is full."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The line runs down the right."
+        ]
+      },
+      "fallback": [
+        "The ordered list as written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "dial-select",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "dialSelect",
+      "what": [
+        "A round dial of names that turns the chosen one to the",
+        "top mark while its words appear beside it. Use when:",
+        "three to eight choices of equal weight, where the act of",
+        "choosing suits the brand (blends, programmes, spaces).",
+        "Not when: names are longer than two words, or visitors",
+        "must see all the descriptions together."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The dial is set without turning."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The words sit on the other side."
+        ]
+      },
+      "fallback": [
+        "The list with every description."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -1922,6 +2035,44 @@
       ]
     },
     {
+      "id": "flip-board",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "flipBoard",
+      "what": [
+        "A dark board whose rows turn over piece by piece, like a",
+        "station departure board; Arabic turns word by word so",
+        "letters stay joined. Use when: a short timetable or list",
+        "that changes by day (classes, sittings, sailings,",
+        "sessions) as the client filed it. Not when: the list is",
+        "long, or prices are to be compared (use a price list)."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The rows are shown, unmoved."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Columns start on the right."
+        ]
+      },
+      "fallback": [
+        "The table as written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "fluid-ink",
       "package": "@payroll/marketing-site-runtime",
       "family": "scene",
@@ -2361,6 +2512,44 @@
       ]
     },
     {
+      "id": "hotspot-picture",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "hotspotPicture",
+      "what": [
+        "Numbered points floating above a picture, which leans a",
+        "little with the pointer; a point opens its note below.",
+        "Use when: one picture of a room, product or dish holds",
+        "several things worth naming. Not when: the points cannot",
+        "be placed truthfully, or the picture is busy."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2600
+      },
+      "reducedMotion": [
+        "The picture stays flat; notes change at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Positions are on the picture and do not mirror; notes",
+          "read right."
+        ]
+      },
+      "fallback": [
+        "The picture and the numbered notes."
+      ],
+      "needs": [
+        "picture"
+      ]
+    },
+    {
       "id": "image-look",
       "package": "@payroll/marketing-image-effects",
       "family": "pictures",
@@ -2491,6 +2680,44 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "iso-stack",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "isoStack",
+      "what": [
+        "Layers of an offer drawn as isometric slabs that part",
+        "when seen; choosing a layer lifts its slab and opens its",
+        "words. Use when: the service is built in layers or",
+        "stages that sit on one another (a build-up, a care plan,",
+        "what is inside). Not when: the items are unrelated, or",
+        "there are more than six."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2800
+      },
+      "reducedMotion": [
+        "The slabs stand apart, unmoving."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The slabs face the other way and words sit on the right."
+        ]
+      },
+      "fallback": [
+        "The numbered list with every description."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -2963,6 +3190,51 @@
       ],
       "needs": [
         "none"
+      ]
+    },
+    {
+      "id": "loupe-glass",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "loupeGlass",
+      "what": [
+        "A round glass over a picture that magnifies what is",
+        "under it, moved by pointer, touch or arrow keys. Use",
+        "when: detail sells: stitching, stone setting, grain,",
+        "plating. The picture is at least twice the size it is",
+        "shown at. Not when: the picture is small or soft, or",
+        "nothing in it rewards a close look."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "zoom": {
+            "type": "number",
+            "default": 2.4,
+            "minimum": 1.5,
+            "maximum": 4
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The glass moves only as the visitor moves it."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is direction free."
+        ]
+      },
+      "fallback": [
+        "The picture."
+      ],
+      "needs": [
+        "picture"
       ]
     },
     {
@@ -3500,6 +3772,44 @@
       ],
       "needs": [
         "none"
+      ]
+    },
+    {
+      "id": "orbit-ring",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "orbitRing",
+      "what": [
+        "Pictures standing round a ring seen slightly from above;",
+        "the ring turns and the far ones fall into shade. Use",
+        "when: a collection of six to twelve upright pictures",
+        "that feel like one family (finishes, pieces, plates).",
+        "Not when: there are fewer than five, or each needs to be",
+        "read carefully."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2700
+      },
+      "reducedMotion": [
+        "The ring is turned without movement."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The order runs the mirrored way round."
+        ]
+      },
+      "fallback": [
+        "The pictures in order."
+      ],
+      "needs": [
+        "picture"
       ]
     },
     {
@@ -6251,6 +6561,44 @@
       ]
     },
     {
+      "id": "sort-table",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "sortTable",
+      "what": [
+        "A quiet table whose column headings sort it, the rows",
+        "gliding to their new places. Use when: five or more rows",
+        "of facts a visitor weighs by different columns (plot,",
+        "size, date). Not when: the order of rows carries",
+        "meaning, or there are two or three rows."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "Rows change place at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Columns start on the right; Arabic digits sort as",
+          "numbers."
+        ]
+      },
+      "fallback": [
+        "The table as written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "stat-count",
       "package": "tools/web-runtime",
       "family": "section",
@@ -6898,6 +7246,44 @@
       },
       "fallback": [
         "The phrases as a plain list."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "tilt-tabs",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "tiltTabs",
+      "what": [
+        "A rounded tab bar whose lit capsule slides to the choice",
+        "while the panel swings in from that side. Use when: two",
+        "to five views of one subject (for homes, for offices)",
+        "that should share one space. Not when: search engines",
+        "must rank each view alone (give each a page), or there",
+        "are many views."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2400
+      },
+      "reducedMotion": [
+        "The panel changes at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Tabs start on the right and the swing mirrors."
+        ]
+      },
+      "fallback": [
+        "Every panel, one after another."
       ],
       "needs": [
         "none"

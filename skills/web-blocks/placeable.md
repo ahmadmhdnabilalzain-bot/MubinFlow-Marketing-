@@ -201,6 +201,12 @@ deserves the light. Not when: the pictures must be compared side by side, or are
 wide groups that lose their meaning when cropped tall. props: tilt:number=48
 three to twelve <figure> children, each <img src alt width height> and
 <figcaption>; data-label="(name of the set)". Budget: 2.8 KB gzip. RTL: yes.
+- cube-turn: Four faces of one cube, turned a quarter at a time by drag, keys or
+arrows, the next face lit as it arrives. Use when: exactly four equal things
+belong together (four seasons of work, four rooms, four ways to order). Not
+when: there are more or fewer than four, or a face needs long text. props:
+exactly four <article> children, each a short <h3> and <p>, an <img> optional;
+data-label="(name of the set)". Budget: 2.6 KB gzip. RTL: yes.
 - cursor-image: The mount's own pictures follow the pointer as a trail, or one
 picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
@@ -216,6 +222,18 @@ the order) alt=...>: that is its picture FALLBACK: the order's own picture as
 <img src="an order file" alt="client words">; "light" is point, window or tri (a
 cone); the build writes the depth file, do not write one. Budget: 5.0 KB gzip.
 RTL: yes.
+- depth-timeline: Dated milestones that swing forward out of depth as the reader
+reaches them, while the line beside them fills. Use when: the client has a true
+history or a project plan of three or more dated steps. Not when: no dates were
+filed (never make any up), or the page is short. props: one <ol> of three or
+more <li>, each <time>, <h3> and <p>; only dates the client filed. Budget: 2.4
+KB gzip. RTL: yes.
+- dial-select: A round dial of names that turns the chosen one to the top mark
+while its words appear beside it. Use when: three to eight choices of equal
+weight, where the act of choosing suits the brand (blends, programmes, spaces).
+Not when: names are longer than two words, or visitors must see all the
+descriptions together. props: one <ul> of three to eight <li>, each a short <h3>
+and a <p>; data-label="(name of the choice)". Budget: 2.4 KB gzip. RTL: yes.
 - distort-effects: Six distortions a layer of the stack may carry. props: <2
 props in skills/web-blocks/enums.md#distort-effects> the mount holds <img src=(a
 file of the order) alt=...>: that is its picture. Budget: 5.0 KB gzip. RTL: yes.
@@ -259,6 +277,13 @@ two to five plain groups (work by trade, menu by course). Not when: there are
 few items, or an item belongs to several groups. props: six or more children
 each with data-kind="(group name, page language)"; data-all="(word for all)" on
 the mount. Budget: 2.4 KB gzip. RTL: yes.
+- flip-board: A dark board whose rows turn over piece by piece, like a station
+departure board; Arabic turns word by word so letters stay joined. Use when: a
+short timetable or list that changes by day (classes, sittings, sailings,
+sessions) as the client filed it. Not when: the list is long, or prices are to
+be compared (use a price list). props: the mount holds one <table> with
+<caption>, <thead> and <tbody>, at most four columns; data-label="(words of the
+replay button)". Budget: 2.4 KB gzip. RTL: yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
 sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
 force:number=1. Budget: 8.0 KB gzip. RTL: yes.
@@ -288,12 +313,24 @@ Budget: 0.9 KB gzip. RTL: yes.
 - hls-film: An adaptive muted looping film that pauses off screen and keeps its
 poster as the floor. props: <5 props in skills/web-blocks/enums.md#hls-film>.
 Budget: 3.0 KB gzip. RTL: yes.
+- hotspot-picture: Numbered points floating above a picture, which leans a
+little with the pointer; a point opens its note below. Use when: one picture of
+a room, product or dish holds several things worth naming. Not when: the points
+cannot be placed truthfully, or the picture is busy. props: <figure> with one
+<img>, then <ol> of two to eight <li data-x data-y> (percent from the left and
+top), each <h3> and <p>. Budget: 2.6 KB gzip. RTL: yes.
 - image-look: Puts one of 84 texture looks (ASCII, dither, halftone, riso, CRT,
 stipple and more) on a picture of the order, as a baked picture. props: <2 props
 in skills/web-blocks/enums.md#image-look> FALLBACK: the order's own picture as
 <img src="an order file" alt="client words">; "look" is one of the 84 look
 slugs; the page gets the picture with that look, the original underneath.
 Budget: 64.5 KB gzip. RTL: yes.
+- iso-stack: Layers of an offer drawn as isometric slabs that part when seen;
+choosing a layer lifts its slab and opens its words. Use when: the service is
+built in layers or stages that sit on one another (a build-up, a care plan, what
+is inside). Not when: the items are unrelated, or there are more than six.
+props: one <ol> of three to six <li>, top layer first, each <h3> and <p>.
+Budget: 2.8 KB gzip. RTL: yes.
 - keys-scroll: Many elements with three or more stops each on one scroll
 timeline, sharing named anchors. props: range:cover|contain="cover",
 force:native|motion="native", tracks:array=[], anchors:object={} props.tracks:
@@ -330,6 +367,12 @@ on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
 the main content; props.on must be true and a relay must answer at props.relay
 on the site's own host (none is placed for you); only rings, no names. Budget:
 3.0 KB gzip. RTL: yes.
+- loupe-glass: A round glass over a picture that magnifies what is under it,
+moved by pointer, touch or arrow keys. Use when: detail sells: stitching, stone
+setting, grain, plating. The picture is at least twice the size it is shown at.
+Not when: the picture is small or soft, or nothing in it rewards a close look.
+props: zoom:number=2.4 the mount holds one <img src alt width height> of the
+order. Budget: 2.4 KB gzip. RTL: yes.
 - mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes kept,
 and shows it turning on a light rig. props: <4 props in
 skills/web-blocks/enums.md#mark-3d> FALLBACK: the client's mark as <img src="an
@@ -368,6 +411,12 @@ data-day="sun".."sat", data-open and data-close as HH:MM (or data-closed), and
 one <p data-state data-open-word="Open now until {time}"
 data-closed-word="Closed now"> in the page's language; hours as the client gave
 them. Budget: 0.9 KB gzip. RTL: yes.
+- orbit-ring: Pictures standing round a ring seen slightly from above; the ring
+turns and the far ones fall into shade. Use when: a collection of six to twelve
+upright pictures that feel like one family (finishes, pieces, plates). Not when:
+there are fewer than five, or each needs to be read carefully. props: five to
+twelve <figure> children, each <img src alt width height> and <figcaption>;
+data-label="(name of the set)". Budget: 2.7 KB gzip. RTL: yes.
 - paper-fx: A card that flips between two faces, a card with a perforated stub
 that tears off, or a sticker whose corner peels. props: <6 props in
 skills/web-blocks/enums.md#paper-fx> flip: two children, data-face=front and
@@ -485,6 +534,12 @@ consent. props: <4 props in skills/web-blocks/enums.md#site-utils> progress,
 squircle: the mount's text is the label; hide: the mount is the <header>; share:
 its text is the label; keys: its text names the shortcuts (J down, K up, /
 search). Budget: 2.5 KB gzip. RTL: yes.
+- sort-table: A quiet table whose column headings sort it, the rows gliding to
+their new places. Use when: five or more rows of facts a visitor weighs by
+different columns (plot, size, date). Not when: the order of rows carries
+meaning, or there are two or three rows. props: one <table> with <thead> and
+<tbody> of at least four rows; put only facts the client gave. Budget: 2.4 KB
+gzip. RTL: yes.
 - stat-count: Numbers count up once when seen and end exactly as written, in
 Latin or Arabic digits. props: put data-count on the element that holds each
 number; only numbers the client gave. Budget: 1.0 KB gzip. RTL: yes.
@@ -540,6 +595,12 @@ skills/web-blocks/enums.md#text-preset> FALLBACK: the same headline as the
 a split-flap board changes them letter by letter. props:
 mode:rotate|flap="rotate", dwell:integer=2400, cols:integer=12 the phrases are
 the mount's <li> or <span> children, in order. Budget: 3.5 KB gzip. RTL: yes.
+- tilt-tabs: A rounded tab bar whose lit capsule slides to the choice while the
+panel swings in from that side. Use when: two to five views of one subject (for
+homes, for offices) that should share one space. Not when: search engines must
+rank each view alone (give each a page), or there are many views. props: two to
+five children each with data-tab="(short name)" holding <h3>, words and an
+optional <img>. Budget: 2.4 KB gzip. RTL: yes.
 - ui-micro-accordion: A small accordion control, English and Arabic. props:
 +micro FALLBACK: <details><summary>client question</summary>client
 answer</details> (one per item; the technical layer adds the FAQPage data, so

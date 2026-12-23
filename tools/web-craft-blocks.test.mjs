@@ -121,7 +121,7 @@ test('craft: the words are on the page without script', { skip },
       const pg = await open(id, 'en', 390, { javaScriptEnabled: false });
       const seen = await pg.locator('#blk').evaluate((e) => e.textContent
         + [...e.querySelectorAll('img')].map((i) => i.alt).join(' '));
-      assert.match(seen, /Morning|Sample|Stone/, id);
+      assert.match(seen, /Morning|Sample|Stone|Long/, id);
       await pg.context().close();
     }
   });

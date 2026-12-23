@@ -177,6 +177,61 @@ Props (JSON):
 - `tilt` (number, default `48`): how far side pictures turn, degrees.
   values: 0 to 70
 
+## cube-turn
+
+Four faces of one cube, turned a quarter at a time by drag, keys or
+arrows, the next face lit as it arrives. Use when: exactly four equal
+things belong together (four seasons of work, four rooms, four ways to
+order). Not when: there are more or fewer than four, or a face needs
+long text.
+
+**Package:** `tools/web-runtime`, `cubeTurn` (mount)
+**Needs:** none
+**Budget:** 2600 bytes gzip
+**Reduced motion:** The next face is shown at once.
+**Right to left:** yes; The cube turns the mirrored way and arrows
+swap.
+**No-script fallback:** The four parts one after another.
+
+Props (JSON):
+
+
+## depth-timeline
+
+Dated milestones that swing forward out of depth as the reader reaches
+them, while the line beside them fills. Use when: the client has a
+true history or a project plan of three or more dated steps. Not when:
+no dates were filed (never make any up), or the page is short.
+
+**Package:** `tools/web-runtime`, `depthTimeline` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** All milestones stand in place and the line is
+full.
+**Right to left:** yes; The line runs down the right.
+**No-script fallback:** The ordered list as written.
+
+Props (JSON):
+
+
+## dial-select
+
+A round dial of names that turns the chosen one to the top mark while
+its words appear beside it. Use when: three to eight choices of equal
+weight, where the act of choosing suits the brand (blends, programmes,
+spaces). Not when: names are longer than two words, or visitors must
+see all the descriptions together.
+
+**Package:** `tools/web-runtime`, `dialSelect` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The dial is set without turning.
+**Right to left:** yes; The words sit on the other side.
+**No-script fallback:** The list with every description.
+
+Props (JSON):
+
+
 ## drawer-menu
 
 A menu button that swings a side drawer in, its links turning into
@@ -229,6 +284,24 @@ are few items, or an item belongs to several groups.
 Props (JSON):
 
 
+## flip-board
+
+A dark board whose rows turn over piece by piece, like a station
+departure board; Arabic turns word by word so letters stay joined. Use
+when: a short timetable or list that changes by day (classes,
+sittings, sailings, sessions) as the client filed it. Not when: the
+list is long, or prices are to be compared (use a price list).
+
+**Package:** `tools/web-runtime`, `flipBoard` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The rows are shown, unmoved.
+**Right to left:** yes; Columns start on the right.
+**No-script fallback:** The table as written.
+
+Props (JSON):
+
+
 ## hero
 
 The opening of a page: the headline, one line of support, the actions,
@@ -244,6 +317,43 @@ do next.
 moves to the left.
 **No-script fallback:** The headline, the words, the links and the
 picture, in order.
+
+Props (JSON):
+
+
+## hotspot-picture
+
+Numbered points floating above a picture, which leans a little with
+the pointer; a point opens its note below. Use when: one picture of a
+room, product or dish holds several things worth naming. Not when: the
+points cannot be placed truthfully, or the picture is busy.
+
+**Package:** `tools/web-runtime`, `hotspotPicture` (mount)
+**Needs:** picture
+**Budget:** 2600 bytes gzip
+**Reduced motion:** The picture stays flat; notes change at once.
+**Right to left:** yes; Positions are on the picture and do not
+mirror; notes read right.
+**No-script fallback:** The picture and the numbered notes.
+
+Props (JSON):
+
+
+## iso-stack
+
+Layers of an offer drawn as isometric slabs that part when seen;
+choosing a layer lifts its slab and opens its words. Use when: the
+service is built in layers or stages that sit on one another (a
+build-up, a care plan, what is inside). Not when: the items are
+unrelated, or there are more than six.
+
+**Package:** `tools/web-runtime`, `isoStack` (mount)
+**Needs:** none
+**Budget:** 2800 bytes gzip
+**Reduced motion:** The slabs stand apart, unmoving.
+**Right to left:** yes; The slabs face the other way and words sit on
+the right.
+**No-script fallback:** The numbered list with every description.
 
 Props (JSON):
 
@@ -265,6 +375,26 @@ there are only one or two pictures, or they are low resolution.
 Props (JSON):
 
 
+## loupe-glass
+
+A round glass over a picture that magnifies what is under it, moved by
+pointer, touch or arrow keys. Use when: detail sells: stitching, stone
+setting, grain, plating. The picture is at least twice the size it is
+shown at. Not when: the picture is small or soft, or nothing in it
+rewards a close look.
+
+**Package:** `tools/web-runtime`, `loupeGlass` (mount)
+**Needs:** picture
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The glass moves only as the visitor moves it.
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** The picture.
+
+Props (JSON):
+
+- `zoom` (number, default `2.4`): how much the glass magnifies. values:
+  1.5 to 4
+
 ## open-hours
 
 Says whether the business is open now, by the clock in Dubai, and
@@ -276,6 +406,24 @@ marks today in the client's own table of hours.
 **Reduced motion:** It adds no motion.
 **Right to left:** yes; The words are the page's own.
 **No-script fallback:** The table of hours as written.
+
+Props (JSON):
+
+
+## orbit-ring
+
+Pictures standing round a ring seen slightly from above; the ring
+turns and the far ones fall into shade. Use when: a collection of six
+to twelve upright pictures that feel like one family (finishes,
+pieces, plates). Not when: there are fewer than five, or each needs to
+be read carefully.
+
+**Package:** `tools/web-runtime`, `orbitRing` (mount)
+**Needs:** picture
+**Budget:** 2700 bytes gzip
+**Reduced motion:** The ring is turned without movement.
+**Right to left:** yes; The order runs the mirrored way round.
+**No-script fallback:** The pictures in order.
 
 Props (JSON):
 
@@ -364,6 +512,24 @@ legal line, in columns when wide. Use it once, last on the page.
 Props (JSON):
 
 
+## sort-table
+
+A quiet table whose column headings sort it, the rows gliding to their
+new places. Use when: five or more rows of facts a visitor weighs by
+different columns (plot, size, date). Not when: the order of rows
+carries meaning, or there are two or three rows.
+
+**Package:** `tools/web-runtime`, `sortTable` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** Rows change place at once.
+**Right to left:** yes; Columns start on the right; Arabic digits sort
+as numbers.
+**No-script fallback:** The table as written.
+
+Props (JSON):
+
+
 ## stat-count
 
 Numbers count up once when seen and end exactly as written, in Latin
@@ -409,5 +575,23 @@ none on file it is refused, so leave it off the page.
 **Reduced motion:** It adds no motion.
 **Right to left:** yes; The first card is on the right.
 **No-script fallback:** The quotes and names in order.
+
+Props (JSON):
+
+
+## tilt-tabs
+
+A rounded tab bar whose lit capsule slides to the choice while the
+panel swings in from that side. Use when: two to five views of one
+subject (for homes, for offices) that should share one space. Not
+when: search engines must rank each view alone (give each a page), or
+there are many views.
+
+**Package:** `tools/web-runtime`, `tiltTabs` (mount)
+**Needs:** none
+**Budget:** 2400 bytes gzip
+**Reduced motion:** The panel changes at once.
+**Right to left:** yes; Tabs start on the right and the swing mirrors.
+**No-script fallback:** Every panel, one after another.
 
 Props (JSON):

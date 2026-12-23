@@ -18,6 +18,9 @@ const attr = (name) => (_, open) => (new RegExp(`\\s${name}=("[^"]+"|`
   + `'[^']+')`).test(open) ? null : `needs ${name}="(words in the page's `
   + 'language)" on the mount');
 
+const table = some(/<thead\b[\s\S]*<tbody\b/gi, 1,
+  'holds a <table> with <thead> and <tbody>');
+
 export const RULES = {
   'drawer-menu': [some(/<a\b[^>]*\shref=/gi, 2, 'holds two to twelve <a> '
     + 'links', 12)],
@@ -38,6 +41,26 @@ export const RULES = {
   'swipe-deck': [attr('data-label'), kids(3, 8)],
   'filter-shuffle': [attr('data-all'), kids(6, 60),
     some(/\sdata-kind="[^"]+"/gi, 6, 'each item holds data-kind')],
+  'cube-turn': [attr('data-label'), kids(4, 4)],
+  'orbit-ring': [attr('data-label'), kids(5, 12),
+    some(/<figure\b[^>]*>\s*<img\b/gi, 5, 'holds five <figure> with <img>')],
+  'flip-board': [attr('data-label'), table, some(/<tr\b/gi, 3,
+    'holds a heading row and two to twelve rows', 13)],
+  'sort-table': [table, some(/<tr\b/gi, 5, 'holds at least four rows')],
+  'iso-stack': [some(/<li\b/gi, 3, 'holds an <ol> of three to six <li>', 6),
+    some(/<h3\b/gi, 3, 'each <li> has an <h3> and a <p>')],
+  'depth-timeline': [some(/<ol\b/gi, 1, 'holds one <ol>', 1),
+    some(/<time\b/gi, 3, 'holds three <li> each with a <time>')],
+  'dial-select': [attr('data-label'), some(/<li\b/gi, 3,
+    'holds a <ul> of three to eight <li>', 8),
+    some(/<h3\b/gi, 3, 'each <li> has an <h3>')],
+  'tilt-tabs': [kids(2, 5), some(/\sdata-tab="[^"]+"/gi, 2,
+    'gives each child data-tab', 5)],
+  'loupe-glass': [some(/<img\b/gi, 1, 'holds one <img>', 1)],
+  'hotspot-picture': [some(/<figure\b[^>]*>\s*<img\b/gi, 1,
+    'holds a <figure> with one <img>', 1),
+    some(/<li\b[^>]*\sdata-x=[^>]*\sdata-y=/gi, 2,
+      'holds two to eight <li data-x data-y>', 8)],
 };
 
 /** Faults of one craft mount; [] for a block with no craft rule. */
