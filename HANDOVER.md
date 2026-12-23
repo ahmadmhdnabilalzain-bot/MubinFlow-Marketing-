@@ -54,10 +54,8 @@ the whole app ready for customers, without a break (5ae).
 - Launch: MARKETING_PAID_JOBS on a lasting disk; deploy the file gateway.
 - Library (5ad): lanes refused, claude/w-library-* never joined; a design
   enters only through tools/lib/library-door.mjs.
-- No date presses any unit (5ae): never ask him about one again.
-- With the owner, asked once, no answer yet: prices of five services and
-  of outside talent; keys (secure form only); children in client
-  pictures; an older price page; removing the last money stops.
+- With the owner, asked once: prices of five services and outside talent;
+  keys (secure form); children in pictures; old price page; money stops.
 - Pool (4zt, 4zx): the code hands every step its own guides; not yet
   proven on a full order. Still to do: search recall to 85 (4wt), the
   six services' exam again, a graded run per pack (4t).
