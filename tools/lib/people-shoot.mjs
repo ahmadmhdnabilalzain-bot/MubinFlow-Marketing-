@@ -51,7 +51,15 @@ export function takeFiles(dir, what) {
       fs.writeFileSync(at(turn, 'json'), JSON.stringify({ ...rest, loop,
         verdict }));
     },
-    drop: () => fs.rmSync(to, { recursive: true, force: true }),
+    // every turn failed: the next run judges the paid takes on file
+    // again instead of buying them; one with no picture is bought anew
+    drop: () => { for (const f of fs.existsSync(to) ? fs.readdirSync(to)
+      : []) {
+      if (!f.endsWith('.json')) continue;
+      const file = path.join(to, f);
+      const { verdict: _v, ...kept } = JSON.parse(fs.readFileSync(file));
+      fs.writeFileSync(file, JSON.stringify(kept));
+    } },
   };
 }
 
