@@ -36,3 +36,20 @@ After: pnpm --filter @payroll/marketing-studio assets
 ✓ tests/road.test.ts > the road > 19 the month is invoiced 37ms
 Test Files  4 passed (4)
 Tests  27 passed (27)
+
+Item 2. A known cause, and a level 1 alert.
+An inbound comment carries no post, so no record we hold ties one
+to a cause. The client files it on their ads page; the watch reads
+it for seven days. Run over the host's own doors (stand-in inbox),
+the watch and the page in Chromium (phone, computer, both
+languages; new words are held in English until their Arabic
+passes the gate). Tests:
+
+✓ tests/ads-crisis-cause.test.ts > a known cause > is what turns one signal 
+✓ tests/ads-crisis-cause.test.ts > a known cause > is raised by a cause file
+✓ tests/ads-crisis-cause.test.ts > a known cause > counts only the client's 
+✓ tests/ads-crisis-cause.test.ts > a known cause > needs three people, not o
+Tests  21 passed (21)
+✓ tests/ads-cause.test.ts > a cause the client files > turns a watched rise 
+✓ tests/ads-cause.test.ts > a cause the client files > is refused empty, too
+Tests  2 passed (2)

@@ -27,6 +27,7 @@ import { queueClientMessage } from "./client-messages";
 import { platformAds } from "./platform-names";
 import { adsLine, AR_COMMA } from "./ads-lines";
 import { COMPLAINT } from "./ads-reply-rules";
+import { causesBySubject, type CrisisCause } from "./ads-crisis-cause";
 import type { JobEnv, JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 
@@ -47,6 +48,9 @@ export type CrisisDeps = {
   baseline(client: string, order: string): Promise<SpikeBaseline | undefined>;
   /** The client's lift acts, from the app's signed-in act source. */
   lifts(client: string, order: string): Promise<CrisisLift[]>;
+  /** What the client says happened (their signed-in act); a level 1
+   * alert needs one. */
+  causes?(client: string, order: string): Promise<CrisisCause[]>;
   /** True or false where the sentiment test passed; else undefined. */
   negative?(text: string): boolean | undefined;
   voice?(m: AdsInbound): SpikeVoice | undefined;
@@ -153,7 +157,8 @@ Promise<SpikeComment[]> {
       if (m.at <= (c.s.lifted[subject] ?? "")) continue;
       const neg = c.d.negative?.(m.text), voice = c.d.voice?.(m);
       out.push({ id: m.id, platform: m.platform, subject, at: m.at,
-        text: m.text, ...(neg === undefined ? {} : { negative: neg }),
+        text: m.text, author: m.from,
+        ...(neg === undefined ? {} : { negative: neg }),
         ...(voice ? { voice } : {}) });
     }
   }
@@ -219,11 +224,14 @@ async function restart(c: Ctx): Promise<void> {
   }
 }
 
-async function raised(c: Ctx, found: SpikeAlarm[]): Promise<void> {
+async function raised(c: Ctx, found: SpikeAlarm[],
+  why: Map<string, CrisisCause>): Promise<void> {
   for (const a of found) {
     const failed = await pauseSpend(c, a.key);
     c.s.pending = [...new Set([...c.s.pending, ...failed])];
-    note(c.s, c.at, `alarm ${a.key} level ${a.level}; playbook ${PLAYBOOK}`);
+    const cause = why.get(a.subject);
+    note(c.s, c.at, `alarm ${a.key} level ${a.level}; playbook ${PLAYBOOK}`
+      + (cause ? `; cause from ${cause.by}: ${cause.words}` : ""));
     await tell(c, `${a.key}/${a.level}`, alertWords(a.subject, a.level,
       a.routeToAccountManager));
     if (failed.length > 0) await tell(c, `${a.key}/pause-failed`,
@@ -236,16 +244,21 @@ async function pass(c: Ctx, platforms: AdsPlatform[]): Promise<JobRan> {
   c.s.held = [];
   const done = await lifts(c);
   const base = await c.d.baseline(c.client, c.order) ?? NO_BASELINE;
-  let all: SpikeComment[];
-  try { all = await comments(c, platforms); } catch (x) {
+  let all: SpikeComment[], filed: CrisisCause[];
+  try {
+    all = await comments(c, platforms);
+    filed = await c.d.causes?.(c.client, c.order) ?? [];
+  } catch (x) {
     c.s.held = [String((x as Error).message).slice(0, 200)];
     await c.e.records.put(CRISIS, keyOf(c.client, c.order), c.s);
     return { job, slot: c.at, state: "retrying" };
   }
+  const why = causesBySubject(filed, c.client, c.at, all,
+    c.s.lifted);
   const r = spikeRaise(c.s.alarms, detectSpikes(all, { now: c.at,
-    baseline: base }), c.at);
+    baseline: base, causeKnown: new Set(why.keys()) }), c.at);
   c.s.alarms = [...r.alarms];
-  await raised(c, [...r.raised, ...r.raisedLevel]);
+  await raised(c, [...r.raised, ...r.raisedLevel], why);
   const retry = await pauseSpend(c, "retry", c.s.pending);
   c.s.pending = retry;
   await restart(c);

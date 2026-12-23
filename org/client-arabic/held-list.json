@@ -6,6 +6,14 @@
   "reviewed change (tools/held-keys.test.mjs). Sorted, group.key."
  ],
  "keys": [
+  "ads-crisis.causeAbout",
+  "ads-crisis.causeAll",
+  "ads-crisis.causeFiled",
+  "ads-crisis.causeLead",
+  "ads-crisis.causeNote",
+  "ads-crisis.causeSaved",
+  "ads-crisis.causeSend",
+  "ads-crisis.causeTitle",
   "ads-order.belowMinimum",
   "ads-order.retired",
   "ads-run.costClick",

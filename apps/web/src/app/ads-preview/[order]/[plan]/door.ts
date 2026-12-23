@@ -15,7 +15,16 @@ moneyApproved: boolean };
 export type AdsAct = { kind: "approve-creative"; creative: string }
   | { kind: "revise"; creative: string; note: string }
   | { kind: "approve-money"; plan: string; totalAed: number };
+type Words = { en: string; ar: string };
+export type CauseView = { max: number; lines: Record<"title" | "lead"
+  | "about" | "all" | "note" | "send" | "saved" | "filed", Words>;
+filed: { id: string; at: string; about: string; words: string }[] };
+export type CauseInput = { about: string; words: string };
 type Door = {
+  adsCauseView(h: unknown, c: string, o: string): Promise<CauseView>;
+  fileAdsCause(h: unknown, seat: { client: string; name: string },
+    o: string, a: CauseInput): Promise<{ ok: true } | { ok: false;
+    why: string }>;
   adsViewOf(h: unknown, c: string, o: string, p: string):
   Promise<AdsView | null>;
   actAds(h: unknown, seat: { client: string; name: string }, o: string,
@@ -37,5 +46,8 @@ export async function adsDoor() {
   return { view: (c: string, o: string, p: string) =>
     m.adsViewOf(prod, c, o, p),
   act: (s: { client: string; name: string }, o: string, a: AdsAct) =>
-    m.actAds(prod, s, o, a) };
+    m.actAds(prod, s, o, a),
+  causes: (c: string, o: string) => m.adsCauseView(prod, c, o),
+  cause: (s: { client: string; name: string }, o: string, a: CauseInput) =>
+    m.fileAdsCause(prod, s, o, a) };
 }

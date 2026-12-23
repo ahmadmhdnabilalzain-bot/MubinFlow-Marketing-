@@ -4,63 +4,14 @@
 // does. The ad doors are recorded stand-ins (4uo); nothing is real.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { spikeBaseline } from "@payroll/engine/marketing";
-import type { SpikeBaseline } from "@payroll/engine/marketing";
 import {
-  adsCrisisJobs, CRISIS, crisisReplyGate, crisisSpendGate, guardReplies,
-  guardSpend, PLAYBOOK, recordedNegative, type CrisisLift, type CrisisState,
+  adsCrisisJobs, crisisReplyGate, crisisSpendGate, guardReplies,
+  guardSpend, PLAYBOOK, recordedNegative,
 } from "../src/ads-crisis";
 import type { AdsInbound, AdsPlatform } from "../src/ads-ports";
-import { at, C, FORM, ORDER, own, rig, START } from "./ads-kit";
+import { BASE, crisis, KEY, say, type Crisis } from "./ads-crisis-kit";
+import { at, C, FORM, ORDER, rig, START } from "./ads-kit";
 
-const PLAN = `${ORDER}-plan1`, KEY = `${C}/${ORDER}`;
-const BASE = spikeBaseline([4, 5, 6, 5, 4, 6, 5, 5, 4, 6, 5, 5], 0.1);
-
-/** A paid order, linked, approved, built paused and started. */
-async function crisis() {
-  const r = rig({ form: { ...FORM, platforms: [
-    { platform: "meta", adAccount: null },
-    { platform: "tiktok", adAccount: null }] } });
-  const t = { inbox: [] as AdsInbound[], lifts: [] as CrisisLift[],
-    baseline: BASE as SpikeBaseline | undefined, fail: new Set<AdsPlatform>(),
-    deaf: false };
-  const calls: string[] = [];
-  r.ports.run.pause = async (_c, _o, x) => {
-    if (t.fail.has(x)) throw new Error("the platform did not answer");
-    calls.push(`pause:${x}`);
-  };
-  r.ports.replies.inbox = async (_c, _o, x, since) => {
-    if (t.deaf) throw new Error("the inbox did not answer");
-    return t.inbox.filter((m) => m.platform === x && m.at >= since);
-  };
-  for (const x of ["meta", "tiktok"] as const) {
-    r.ports.writers[x]!.start = async () => { calls.push(`start:${x}`); };
-  }
-  await r.pay();
-  r.st.linked = ["meta", "tiktok"].map((x) => own(x as AdsPlatform));
-  await r.tick(START);
-  for (const x of ["meta", "tiktok"]) r.act({ kind: "approve-creative",
-    creative: `cr-${x}` });
-  await r.tick(at(1));
-  const s = (await r.records.get<{ plan: { totalAed: number } }>(
-    "ads-order", KEY))!;
-  r.act({ kind: "approve-money", plan: PLAN, totalAed: s.plan.totalAed,
-    at: at(3) });
-  await r.tick(at(4));
-  calls.length = 0;
-  const deps = { baseline: async () => t.baseline,
-    lifts: async () => t.lifts, negative: recordedNegative };
-  const watch = (when: string) => adsCrisisJobs(r.e, r.ports, deps, C, when);
-  const state = () => r.records.get<CrisisState>(CRISIS, KEY);
-  const open = async () => (await state())!.alarms.filter((a) =>
-    a.clearedAt === undefined);
-  return { ...r, t, calls, watch, state, open };
-}
-type Crisis = Awaited<ReturnType<typeof crisis>>;
-
-const say = (id: string, text: string, when: string,
-  platform: AdsPlatform = "meta"): AdsInbound => ({ id, platform,
-  kind: "comment", from: `u${id}`, text, at: when });
 /** `n` comments in the hour before `h` hours after the start. */
 const storm = (n: number, h: number, text = "terrible, the worst",
   tag = "s"): AdsInbound[] => Array.from({ length: n }, (_, i) =>

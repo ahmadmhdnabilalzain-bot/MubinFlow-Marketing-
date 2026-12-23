@@ -11,6 +11,8 @@ import { adsPreviewOver, standInCreatives }
   from "../../../../packages/worker-service/src";
 import { actOver, viewOver }
   from "../../../../packages/host-prod/src/ads-doors";
+import { causeViewOver, fileCauseOver }
+  from "../../../../packages/host-prod/src/ads-cause";
 import { at, own, rig, START }
   from "../../../../packages/worker-service/tests/ads-kit";
 
@@ -32,7 +34,7 @@ const world = (async () => {
     const rows: Kept["rows"] = {};
     for (const c of ["ads-order-config", "ads-order", "ads-act-row",
       "ads-shown", "ads-pieces", "ads-rounds", "client-message",
-      "ads-hold"]) {
+      "ads-hold", "ads-cause"]) {
       rows[c] = Object.fromEntries((await r.records.list(c)).map((x) =>
         [x.key, x.value as unknown]));
     }
@@ -61,6 +63,21 @@ export async function actAds(_h: unknown, seat: { client: string;
   w.kept.hours += 1;
   const done = await actOver(w.r.records as never, w.now(), seat, order, a);
   await w.r.tick(w.now());
+  await w.save();
+  return done;
+}
+
+/** The cause form's doors, over the same records. */
+export async function adsCauseView(_h: unknown, client: string,
+  order: string) {
+  const w = await world;
+  return causeViewOver(w.r.records as never, w.now(), client, order);
+}
+export async function fileAdsCause(_h: unknown, seat: { client: string;
+  name: string }, order: string, a: { about: string; words: string }) {
+  const w = await world;
+  const done = await fileCauseOver(w.r.records as never, w.now(), seat,
+    order, a);
   await w.save();
   return done;
 }

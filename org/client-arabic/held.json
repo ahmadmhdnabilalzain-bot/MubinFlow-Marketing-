@@ -1262,6 +1262,34 @@
    "period-fixed": [
     "Your current period starts on {start} and runs for {days} days."
    ]
+  },
+  "ads-crisis": {
+   "causeTitle": [
+    "Something people may be commenting about"
+   ],
+   "causeLead": [
+    "If something happened, such as a late delivery or a price ",
+    "change, tell us. We count it for seven days when we watch your ",
+    "comments, so we can warn you sooner."
+   ],
+   "causeAbout": [
+    "Where do the comments appear?"
+   ],
+   "causeAll": [
+    "Everywhere"
+   ],
+   "causeNote": [
+    "What happened?"
+   ],
+   "causeSend": [
+    "Tell us"
+   ],
+   "causeSaved": [
+    "Thank you. We have noted it."
+   ],
+   "causeFiled": [
+    "You told us"
+   ]
   }
  }
 }

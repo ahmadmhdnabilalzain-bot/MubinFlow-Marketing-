@@ -29,6 +29,9 @@ import type { ProdHost } from "./build";
 import { adsAccountsOver } from "./ads-accounts";
 import { withGoogleAds } from "./google-ads-doors";
 import { adsFormStore } from "./ads-form";
+import {
+  causesOver, causeViewOver, fileCauseOver, type CauseInput,
+} from "./ads-cause";
 import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
@@ -257,12 +260,21 @@ Promise<{ ok: true } | { ok: false; why: string }> {
 }
 const LIFTS = "ads-lift";
 
+/** The client files what happened, under their own order. */
+export const fileAdsCause = (h: ProdHost, seat: { client: string;
+  name: string }, order: string, a: CauseInput) =>
+  fileCauseOver(records(h), h.time.iso(), seat, order, a);
+/** The form's words and what the client told us, for the ads page. */
+export const adsCauseView = (h: ProdHost, client: string, order: string) =>
+  causeViewOver(records(h), h.time.iso(), client, order);
+
 /** The comment crisis watch on this host: its counts of comments are
  * not held yet (so only a voice or a trigger word raises an alarm, never
  * a volume), and a lift is the client's own signed-in act. */
 function crisisDoors(h: ProdHost): CrisisDeps {
   const rec = records(h);
   return { baseline: async () => undefined,
+    causes: (c, o) => causesOver(rec, c, o),
     lifts: async (c, o) => (await rec.list<CrisisLift>(LIFTS,
       `${c}/${o}/`)).map((x) => x.value) };
 }
