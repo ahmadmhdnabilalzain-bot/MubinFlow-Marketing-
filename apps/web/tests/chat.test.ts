@@ -20,7 +20,8 @@ const FLOOR = ["contact", "site", "offer", "action", "whyUs",
   value: field === "site" ? "none" : `answer for ${field}` }))
   .concat(ASKED);
 const LIST = ["1 landing page", "WhatsApp link"];
-const GUARD = { positioning: POSITIONING, sector: { words: "A home bakery", id: "food-drink" },
+const GUARD = { positioning: POSITIONING, sector: { words: "A home bakery",
+  id: "food-drink" },
   benchmarks: [{ url: "https://example.com/", like: "calm" }],
   assets: { copy: true, photos: false, logo: false }, deliverables: LIST };
 const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
