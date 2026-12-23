@@ -46,9 +46,12 @@ Timed on A (the recorder's previous page fills the first 1.3 s):
 - 4.3 s: cookie box dims the page (counter at 90). 7.2 to 7.6 s: the header
   slides up and out, the hall appears behind the box. A white strip of the
   shop (its delivery-date bar) stays across the top of every room.
-- Phone: a country box covers the first 14 s; only the first loader line
-  was seen there.
-- After the box: title and subtitle are there at once, sound starts later.
+- Phone: the loader runs from 1.2 to 3.3 s (counter 07 to 99, the same
+  words in one block of three lines), then a country box covers the page
+  until it is closed at 14.1 s; the hall is there by 14.4 s.
+- Behind the cookie box the hall and subtitle show from 7.6 s. The title
+  appears within 0.1 s of closing it (A 0:38) and the room brightens.
+  Sound starts later.
 - No start button. A country box also appears for some visitors; once it
   showed unfilled template text in place of the country name.
 
@@ -63,7 +66,8 @@ Opening hall (A 0:38 to 1:10)
 - Camera: low, head on, down a long warm room. Three lattice screens in
   red-brown frames stand at back, left and right; thin wires hang.
 - By itself: the floor's light ripples like water, the back glow breathes.
-- A reader's push: the camera swings right 0.6 s, the hall darkens to black.
+- A reader's push: the camera swings right 0.6 s, the title rides off to
+  the left, the hall darkens to black; the next watch flies up from a dot.
 
 Room 1, Tailored Crafts (A 1:12, Roadster, steel)
 - Change from the hall about 1.8 s: black, the watch spins in (71.6), title
@@ -90,7 +94,9 @@ Room 5, The Film (A 2:05 and B 6:30)
 
 Room 6, The Sound of Craft (A 1:35, B 6:38)
 - A pale peach room with about fifteen hanging product photographs and one
-  long cushion. The camera turns widely with the pointer.
+  long cushion. The camera turns widely with the pointer. A button with
+  a headphone icon, "Listen to the sound of craft", comes with the name
+  and fades first when the room is left.
 
 Loop: after room 6 the room fades, full black for 1.3 to 1.8 s, room 1
 again; 3.7 to 4 s in all (A 1:41, 2:18, 3:26, 6:21).
@@ -188,8 +194,9 @@ inside the rooms.
   Crash case's outline closes on the watch in 0.7 s with white around it,
   the watch turns, subtitle and title fade up; click to readable about
   1.9 s.
-- Back: X fills black on hover in 0.25 s (A 5:56.3); on press the text
-  fades, the watch spins, the mask opens on the same room by about 5:58.
+- Back: X fills black on hover in 0.25 s (A 5:56.3 to 5:56.6); on press
+  the watch spins (5:56.8), the text fades by 5:57.2, and from 5:57.1 the
+  same mask opens from the watch outwards over 0.65 s on the same room.
   "Retour" does the same (B 5:54 to 5:56).
 - Phone: room changes 1.4 to 1.9 s, the same moves.
 
@@ -204,7 +211,8 @@ inside the rooms.
 | Sound | caps | hand | struck through when off |
 | Picture (sound room) | photograph | name label by cursor | listen |
 | Text / Close | small caps | hand | transcript on and off |
-| All pictures | black pill on photo | grey on white | not opened |
+| All pictures | white pill, grows from a dot | not tried | not opened |
+| Listen to the sound of craft | headphone, words | not tried | not pressed |
 | X (item page) | white square | black square | back to room |
 | Contact your ambassador | black button | not tried | not pressed |
 | Retour | tiny caps, line | hand | back to room |
@@ -212,6 +220,7 @@ inside the rooms.
 
 Cursor: system arrow and hand; a thin ring with a small label follows it on
 the item page, and on the 3D watch there a circle with a hand and "360".
+The ring glides a fraction of a second behind the real pointer.
 
 ## 12. Play
 
@@ -272,8 +281,9 @@ boutiques.
 - Same six rooms, tall framing: the watch much larger (about 55% of the
   width), name at the top, "Explore" and the six dots at the foot; the
   white delivery bar stays, taller, over the top eighth of the screen.
+  The hall title runs to both edges. The ringed dot is in rooms 1 to 4.
 - The film room has a large ringed play button that drifts with the view,
-  and no "watch the film" words.
+  and no "watch the film" words and no "Explore".
 - The sound room lays seven pictures in a loose cluster over the cushion; a
   ring at the foot fills in about 5 s, "1/2" turns to "2/2" and the set of
   pictures changes by itself (1:12 to 1:20).
