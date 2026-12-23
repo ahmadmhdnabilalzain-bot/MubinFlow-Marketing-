@@ -1,0 +1,57 @@
+// The team's queue for a signed-in member (team/access.ts). Every read
+// and act asks the seat first; a client's person is refused here as
+// well as at the page.
+import type {
+  Act, QueueDetail, QueueItem,
+} from "@payroll/marketing-host-prod/team-queue";
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import { loadServer } from "../load";
+import type { Seat } from "../seat";
+import type * as Node from "../team-queue-node";
+import { isTeamSeat, personOf } from "./access";
+
+export type { Act, QueueDetail, QueueItem };
+
+const node = () => loadServer<typeof Node>("team-queue-node.ts");
+
+/** The records, for a team seat; null when the seat is not one or the
+ * host keeps none. */
+async function open(seat: Seat): Promise<ServiceRecords | null> {
+  if (!isTeamSeat(seat)) return null;
+  const { kit } = await import("../host");
+  return (await kit()).records ?? (await node()).serviceRecords();
+}
+
+/** Every matter; null when the queue cannot be read. */
+export async function teamQueue(seat: Seat):
+Promise<QueueItem[] | null> {
+  try {
+    const r = await open(seat);
+    return r ? await (await node()).listQueue(r) : null;
+  } catch { return null; }
+}
+
+export async function teamItem(seat: Seat, id: string):
+Promise<QueueDetail | null> {
+  try {
+    const r = await open(seat);
+    return r ? await (await node()).queueDetail(r, id) : null;
+  } catch { return null; }
+}
+
+export type Move = "take" | "give-back" | "done";
+export type Moved = { ok: true } | { ok: false;
+  code: Extract<Act, { ok: false }>["code"] | "failed" };
+
+export async function teamMove(seat: Seat, id: string, move: Move,
+  note: string, at = new Date().toISOString()): Promise<Moved> {
+  try {
+    const r = await open(seat);
+    if (!r) return { ok: false, code: "failed" };
+    const q = await node();
+    const who = personOf(seat);
+    if (move === "take") return await q.takeItem(r, id, who, at);
+    if (move === "give-back") return await q.giveBack(r, id, who, at);
+    return await q.finishItem(r, id, who, note, at);
+  } catch { return { ok: false, code: "failed" }; }
+}
