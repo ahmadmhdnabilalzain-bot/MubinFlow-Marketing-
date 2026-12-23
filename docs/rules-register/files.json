@@ -37463,6 +37463,20 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/consent/focus.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// only when the close would leave the visitor nowhere"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/consent/store.ts",
    "rules": 1,
    "kinds": "website",
@@ -38157,6 +38171,21 @@
    "evidence": [
     "packages/site-runtime/tests/lang-gate.test.ts",
     "packages/site-runtime/tests/web-b-ar.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/text-swap/clock.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// only a wait between two turns is held by a pause, never ",
+    "a step of a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -38898,15 +38927,17 @@
   },
   {
    "id": "packages/site-shaders/src/fallback.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// When the shader must not run, and what the page shows ",
-    "instead."
+    "instead. ⏎ // above 4.5, so that two spots mixing do not ",
+    "fall under it."
    ],
    "check": "code",
    "evidence": [
-    "packages/site-shaders/tests/shaders.test.ts"
+    "packages/site-shaders/tests/shaders.test.ts",
+    "packages/site-shaders/tests/still-contrast.browser.test.ts"
    ]
   },
   {
@@ -38920,7 +38951,7 @@
    "check": "code",
    "evidence": [
     "packages/site-shaders/tests/audit-lifecycle.test.ts",
-    "packages/site-shaders/tests/runtime-phone.test.ts"
+    "packages/site-shaders/tests/pause.browser.test.ts"
    ]
   },
   {
@@ -40589,6 +40620,21 @@
    ]
   },
   {
+   "id": "packages/ui-library/src/components/footer.tsx",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never taken from someone already on a control of the ",
+    "page"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/ui-library/src/elements/bank-motion/css-text.ts",
    "rules": 1,
    "kinds": "all",
@@ -40625,6 +40671,20 @@
    "words": [
     "* words or in the key, never by colour alone. Every motion ",
     "stops when"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/elements/check/access.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// pressed, not only found: the picture must then hold"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40762,6 +40822,18 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/strings.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never an English sentence on an Arabic page."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/ui-library/tests/results-count.test.tsx"
    ]
   },
   {
