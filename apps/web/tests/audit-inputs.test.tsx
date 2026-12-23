@@ -45,7 +45,8 @@ describe("words for the team", () => {
     const { JobChanges } = await import(
       "../src/components/client/job-cards");
     const v = { rounds: [] };
-    const out = await html(await JobChanges({ v: v as never, job: "J" }));
+    const out = await html(await JobChanges({ v: v as never, job: "J",
+      client: "c" } as never));
     expect(out).toContain('data-guard="chat"');
   });
   it("guards a scene request too", async () => {

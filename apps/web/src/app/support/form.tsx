@@ -16,7 +16,8 @@ export type FormWords = { topic: string; topicPick: string;
   email: string; emailHint: string; emailSaved: string; message: string;
   messageHint: string; send: string; errors: Record<string, string> };
 
-/** The support form; what was written stays after a refusal. A signed-in client's e-mail is theirs and stays
+/** The support form; what was written stays after a refusal.
+ * A signed-in client's e-mail is theirs and stays
  * read-only; their orders are offered; a visitor gives an e-mail. */
 export function SupportForm({ w, email, orders, error, typed }: {
   w: FormWords; email: string | null; orders: string[];
