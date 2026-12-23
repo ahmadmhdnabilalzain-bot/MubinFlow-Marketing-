@@ -1,0 +1,165 @@
+# Into the Storm
+
+- Link: https://www.airforce.com/intothestorm
+- Kind: a documentary microsite about a rescue mission
+- Business and audience: the US Air Force; possible recruits
+- Source: the owner's list; Media.Monks (search). It is a rescue story, not a
+  climate piece, whatever sector it was listed under.
+- Seen: 2026-12-23. RTX 4090, desktop and phone. Store: into-the-storm/
+- Sector: climate, sustainability and non-profit
+
+Times below are seconds in the desktop recording (233 s) unless "phone"
+(4.5 s) is named. All sheets were read at ten pictures a second.
+
+## 1. Page list
+
+Sound notice, intro film, title screen; "Connect" and "Apply now" in the
+header. Seen: notice, film, title. Not reached: the mission chapters, the
+header's forms, not-found.
+
+## 2. Arrival
+
+A pale blue-grey screen: "This experience is better with sound", a line about
+speakers, a yellow OK. After OK (12.1 s) the button turns black and the text
+fades (0.6 s) into the film.
+
+## 3. Shot list
+
+First screen, nobody touching: 0 to 12 s. The notice is entirely still.
+
+1. 13 to 19 s: white haze with drifting snow; a small plane grows out of the
+   distance.
+2. 19.3 to 20.4 s: a date tag, then "A civilian plane carrying five people"
+   types in letter by letter beside the plane.
+3. 24.4 s: the line changes to say it crashed in the Chugach mountains of
+   Alaska; the camera swings round the plane (25 to 28 s) to look straight
+   down.
+4. 28 s: the letters SOS, the width of the screen, rise into the snow with
+   the plane inside the O; "It was up to an Air Force special warfare team to
+   save them" types in.
+5. 34.3 to 36 s: "None of them could have imagined how their mission would
+   unfold."
+6. 37.3 to 39.2 s: a rescuer's face and helmet fade up with a mountain inside
+   them (double exposure).
+7. 40 to 42.7 s: "Into the Storm" assembles letter by letter, two lines of
+   summary and "Start the mission".
+8. 43 s to the end: the title stays with snow falling (more than 3 minutes).
+
+The button was pressed once (181.3 s); it squashed and came back, and no
+chapter followed in the 50 s recorded after. Scrolling on this screen did
+nothing in the visit. Whether this is the site or our browser is not known.
+
+## 4. Models and scenes
+
+A rendered light plane on snow, a flat lettering layer, a photographic
+composite and snow particles. Seven canvases; no model files (computed).
+
+## 5. Materials, light, effects
+
+Soft overcast light, haze that hides the horizon, a dark vignette, snow in
+several sizes with near flakes out of focus.
+
+## 6. Colour and theme
+
+Blue-greys #c6d2ea to #96a2ba, white, one yellow for the action, black for
+the pressed or resting button, red only on the plane's wing tips and tail.
+
+## 7. Type
+
+A squared condensed sans (computed: Stratum) in capitals. Measured on the
+frames at 1920 wide: title about 80 px, film captions about 30 px, the SOS
+about 300 px, header links and button labels under 15 px.
+
+## 8. Layout
+
+Centred title stack; captions set beside the subject, left or right; mark top
+left, header links and a sound waveform top right, "Skip" bottom right during
+the film.
+
+## 9. Menu and moving about
+
+Header links and Skip only. No menu.
+
+## 10. Page changes
+
+No page loads; the film is one continuous take with fades.
+
+## 11. Buttons, links, cursor
+
+| Item | Rest | Pointer or press | Time |
+|---|---|---|---|
+| OK | yellow | black on press | 0.1 s |
+| Start the mission | black, yellow text | fills yellow | 0.3 s |
+| Start the mission | yellow | squashes to a line on press | 0.5 s |
+| Skip | small, with triangle | not filmed | |
+| Header links | small white | not filmed | |
+
+## 12. Play
+
+Start and skip only, as far as was reached.
+
+## 13. Pictures and film
+
+A rendered aircraft and one real portrait composited with a mountain.
+
+## 14. Sound
+
+Asked for first. The desktop track starts at 12.3 s, right after OK, and runs
+to the end; the phone track starts at 3.8 s. It was not heard by the viewer.
+
+## 15. Words
+
+Short factual sentences in order: who, what happened, who went, and a hook.
+Under the title: two short lines about five civilians, one team and a battle
+against the odds.
+
+## 16. How it sells
+
+"Apply now" and "Connect" stay in the header from the first film frame, small.
+The story is the offer: join a team that does this.
+
+## 17. Phone
+
+Only the sound notice was filmed: the same words stacked, a wide OK button.
+The film and title were not seen on the phone.
+
+Tablet: not looked at.
+
+## 18. Speed
+
+First picture 1.2 s desktop, 1.1 s phone; load 8.2 s and 3.7 s (computed).
+
+### Figures
+
+- First load 17.6 MB desktop, 12.8 MB phone; 7 canvases; no model files.
+- Computed type 4 to 140 px.
+
+## 19. The owner's words
+
+"Real-time volumetric clouds, wind particles, spatial telemetry." Snow
+particles and haze: found. Volumetric clouds and telemetry: not seen; the
+chapters that might hold them were not reached.
+
+## 20. Why it feels expensive
+
+1. Sound is asked for before anything plays.
+2. One cold palette with a single warm button.
+3. A real event told in four sentences.
+4. Giant lettering used as part of the landscape.
+
+A cheap version would be a news article with a video.
+
+Weak points: very small header action and button text; the one button did
+nothing in our visit; a wait of 30 s before the title unless skipped.
+
+## 21. For our agents
+
+- Tell a true event as short lines over one strong image, one fact a line.
+- Keep skip and the action visible from the first frame, at a readable size.
+- A small client: one film, three lines, one button that always works.
+- Recipe: one rendered or filmed scene, typed captions, CSS snow, a double
+  exposure still. A scripted film with a 3D aircraft is beyond a small
+  budget.
+
+Missing before this is complete: the mission chapters, a second try of the
+button, header forms, the phone past the notice, tablet, not-found.
