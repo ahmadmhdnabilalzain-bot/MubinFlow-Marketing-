@@ -8,8 +8,10 @@ export function ElWords(p: { text: string; level?: 1 | 2 | 3 }) {
   const H = `h${p.level ?? 2}` as "h2";
   return (
     <H className="mfe-words">
+      <span className="mf-sr">{p.text}</span>
       {p.text.split(" ").map((w, k) => (
-        <span key={`${w}${k}`} style={{ "--k": k } as CSSProperties}>
+        <span key={`${w}${k}`} aria-hidden="true"
+          style={{ "--k": k } as CSSProperties}>
           {w}{" "}</span>
       ))}
     </H>
