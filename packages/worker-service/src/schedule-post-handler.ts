@@ -15,7 +15,8 @@ async function lastFailure(e: JobEnv, client: string, body: PostPayload,
   at: string) {
   const key = postKey({ client, order: body.order }, body.piece);
   const had = await e.records.get<PostResult>(POSTS, key);
-  if (had?.state === "posted") return;
+  // a try that wrote its own answer (a refusal) keeps it
+  if (had?.state === "posted" || had?.attempt === body.attempt) return;
   await e.records.put(POSTS, key, { state: "failed", at,
     attempt: body.attempt, reasons: ["send-failed"] });
 }

@@ -120,6 +120,16 @@ describe("publishing an approved post", () => {
       expect((await t.msgs()).join()).toContain("held/a/1");
     });
 
+  it("a refused post keeps its reasons when the queue ends it",
+    async () => {
+      const t = await started({ post: "refuse" });
+      await t.tick();
+      await t.run(t.p, 0);
+      await t.giveUp(t.p, 0);
+      expect(await t.records.get("schedule-post", "demo-bakery/o1/a"))
+        .toMatchObject({ reasons: ["zernio-refused"] });
+    });
+
   it("one refusal is counted once, however many ticks pass", async () => {
     const t = await started({ post: "refuse" });
     await t.tick();

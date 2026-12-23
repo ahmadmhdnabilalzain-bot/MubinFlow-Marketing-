@@ -12,6 +12,8 @@ import type { MarketingStoreOps } from "@payroll/marketing/marketing";
 
 const CLASS = "publish-post-made-after-calendar-release";
 const HOUR = 3_600_000, DAY = 24 * HOUR;
+/** A slot older than this is not moved on: the piece is old news. */
+const LATEST = 7 * DAY;
 const KINDS: Record<string, string> = { reel: "short-video",
   video: "short-video", short: "short-video", carousel: "carousel",
   static: "image", "story-set": "story", text: "text" };
@@ -67,9 +69,12 @@ function wordsOf(copy: Doc | undefined, said: Body): string {
     .slice(0, 5000);
 }
 
+const slotAt = (slot: string) =>
+  Date.parse(`${slot.replace(" ", "T")}:00+04:00`);
+
 /** The slot's Gulf hour; one already past moves on a day at a time. */
 function dueOf(slot: string, at: string): string {
-  let t = Date.parse(`${slot.replace(" ", "T")}:00+04:00`);
+  let t = slotAt(slot);
   const now = Date.parse(at);
   if (t <= now) t += Math.ceil((now - t + 1) / DAY) * DAY;
   return new Date(t).toISOString();
@@ -145,6 +150,9 @@ export async function storeApprovedPosts(s: MarketingStoreOps,
     if (!slot) { left("no released calendar slot"); continue; }
     if (!KINDS[slot.content.contentType]) {
       left("this kind is not posted"); continue;
+    }
+    if (Date.parse(at) - slotAt(slot.slot.slot) > LATEST) {
+      left("its slot is long past"); continue;
     }
     const media = filesOf(d, jobs);
     if (media.length === 0) { left("no rendered file is kept"); continue; }

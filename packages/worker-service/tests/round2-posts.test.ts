@@ -76,4 +76,12 @@ describe("an approved piece", () => {
       expect([...x.all["post"]!.values()][0].dueAt)
         .toBe("2026-12-31T15:30:00.000Z");
     });
+  it("whose slot is long past is named, not scheduled", async () => {
+    const x = store([calendar, film("rim-202612-001")]);
+    const got = await storeApprovedPosts(x.s, "acme",
+      "2027-01-20T06:00:00.000Z");
+    expect(got).toMatchObject([{ state: "left",
+      why: "its slot is long past" }]);
+    expect(x.all["post"]!.size).toBe(0);
+  });
 });
