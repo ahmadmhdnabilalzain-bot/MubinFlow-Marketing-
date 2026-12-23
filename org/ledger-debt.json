@@ -1084,5 +1084,19 @@
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
+ },
+ {
+  "id": "5az",
+  "grade": "partial",
+  "unit": "w-pool-conflicts",
+  "plan": [
+   "One settled answer per question, filed by topic with its authority;",
+   "a check fails when a pack line says otherwise again."
+  ],
+  "files": [
+   "org/knowledge-map.json"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
  }
 ]

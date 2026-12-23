@@ -4980,3 +4980,10 @@ The owner's words are in
   1080p and 720p". Rule: films are made and delivered in 1080p and 720p
   only; no 4K request, enlargement or export until he says so (4vz
   stands, without its month).
+- **5az** (2026-12-23) Owner: "seems like we have to audit the pool.
+  clearly there are many issues"; "the problem is i have been sharing alot
+  for the past 2 weeks. i cant remember everything"; "so lets start with
+  conflicts first". Rule: the whole pool is audited, conflicts first, topic
+  by topic across all packs; every question has one answer with its
+  authority on file; everything he said or shared is traced to where it
+  stands and he is given that list, never asked to recall it.
