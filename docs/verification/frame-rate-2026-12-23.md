@@ -87,3 +87,27 @@ container. Output, long lines wrapped:
   replaces the renderer probe to show the measuring refusing a slow
   page.
 - Page planted faults: `node --test tools/page-rate.test.mjs`.
+
+## Films already in the repository, one or more for each class
+
+Run: `node tools/live/frame-rate/existing.mjs` (the same measure the
+delivery uses; films made by the tools before this rule, under
+`lab/cap-map/`).
+
+| Class | Film | Written | Slowest new | Verdict |
+|---|---|---|---|---|
+| cinematic | video-b dialogue shot | 24 | 24 | pass |
+| cinematic | video-b puppet figure | 24 | 24 | pass |
+| animation | video-b bar race | 30 | 29 | pass |
+| animation | video-b diagram, Arabic | 30 | 30 | pass |
+| film | video-b tracked pin | 30 | 30 | pass |
+| film | video-b data film | 30 | 25 | refused: repeats |
+| animation | web-a shader loop, 12 fps | 12 | none | refused |
+
+## The cap of 60 and the step down, in a real browser
+
+`node --import tsx --test tools/frame-cap.test.mjs` runs headless
+Chromium with its own frame limit switched off: the governor, an exported
+look, an exported background effect and an embed asked for 120 each draw
+at most 62 a second. `node --test tools/step-down.test.mjs`: after slow
+frames the layer stack and the cloth draw smaller pictures.
