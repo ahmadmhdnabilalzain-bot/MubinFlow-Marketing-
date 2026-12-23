@@ -377,6 +377,33 @@ two approval lines, lines listed by w-comments and w-positioning.
 - After every handover refresh run `node --test tools/done-gate.test.mjs`:
   a unit named there as done without a filed record turns it red online.
 - Before a branch with new tools is joined, the whole of `npm run -s
-  test:tools` (or its five online parts), not only the tests beside it.
+  test:tools` (or its eight online parts), not only the tests beside it.
 - Second looks: several checkers, two or three sites each
   (claude/w-sector-bar-check-3 to -5); nobody marks a site from a sample.
+
+## 23 December, 18:15Z
+
+- A machine needs half an hour of credit, not two hours; each site's
+  recordings are stored before the next is opened.
+- A study file may run to 500 lines (docs/standards/knowledge-pack.md).
+- An online tools part once spent 20 of 30 minutes on a slow package
+  server: eight parts now, 50 minutes each. Look at the timestamps in a
+  job's log before calling it a hang.
+- The approve button of a built site never hangs on payment: the build
+  waits for payment, and our own site has no paid order.
+
+## 23 December, 18:35Z
+
+- The owner allows more sessions; every site has a lane or a checker.
+- Checkers: 3 Lando, Messenger; 4 BBF, Primland, Casa Momo; 5 both
+  Cartier, Lightship; 6 Forge, Pebble, Polestar; 7 the five museums; 8
+  Oryzo, Kriss, ON.energy; 9 food; 10 Siena, Star Atlas, Tracing Art; 11
+  Gucci, Moncler, Dior, Springs (public films only); 12 Animal Futures,
+  Floema, Into the Storm; 13 finance; 14 Seed, Anima, Google Cloud. 7 and
+  8 run in the lead's container, worktrees check7 and check8.
+- Hold every study's address against org/sector-bar.json when it comes in:
+  one was written on a resort's sales site, not on its 3D map.
+- A study claimed as passed is read by the lead. "Not rechecked", "not
+  tried" or "could not be confirmed" in its table sends it back.
+- A lane refused a machine for credit usually carries the old tool: it
+  merges this branch first.
