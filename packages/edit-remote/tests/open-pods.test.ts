@@ -163,3 +163,19 @@ describe("a pod that failed", () => {
     expect(line.costUsd).toBeGreaterThan(0);
   }, 120_000);
 });
+
+describe("the gateway's delete", () => {
+  it("removes only for the holder of the token", async () => {
+    const env = await deletable();
+    env.BUCKET.m.set("a/b", new Uint8Array([1]));
+    const http = seam(env, async () => Response.json({}));
+    const ask = (token: string, key: string) => http(`${BASE}/delete`, {
+      method: "POST", headers: { authorization: `Bearer ${token}` },
+      body: JSON.stringify({ key }) });
+    expect((await ask("wrong", "a/b")).status).toBe(401);
+    expect((await ask(TOKEN, "../b")).status).toBe(400);
+    expect(env.BUCKET.m.has("a/b")).toBe(true);
+    expect((await ask(TOKEN, "a/b")).status).toBe(200);
+    expect(env.BUCKET.m.has("a/b")).toBe(false);
+  });
+});

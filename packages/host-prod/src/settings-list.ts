@@ -122,6 +122,9 @@ const HOST = rows("optional", [
   ["LIGHTHOUSE_BIN", "the Lighthouse command", "no vitals gate"],
   ["RERANK_PYTHON", "Python of the knowledge reranker",
     "searches keep word order only"],
+  ["MARKETING_PAID_JOBS", "folder that records paid renders not yet "
+    + "collected; keep it on a disk that survives a restart",
+    "it is in the home folder"],
 ]);
 
 const WEB = rows("optional", [
