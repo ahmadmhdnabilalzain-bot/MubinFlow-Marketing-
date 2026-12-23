@@ -83,8 +83,10 @@ const infiniteScroll = ({ text }) => matches(text,
 const lorem = ({ text }) => matches(text,
   /lorem ipsum|dolor sit amet/gi, 'dummy Lorem ipsum text');
 
-const exclaim = ({ text }) => matches(text, />[^<>{}]*!{2,}[^<>]*</g,
-    'excessive exclamation marks');
+// `!!value` after an operator is code turning a value to yes or no
+const BOOLEAN = /((?:=>|&&|\|\||[=(,?:[]|\breturn\b)\s*)!!(?=[\w$(])/g;
+const exclaim = ({ text }) => matches(text.replace(BOOLEAN, '$1'),
+  />[^<>{}]*!{2,}[^<>]*</g, 'excessive exclamation marks');
 
 const dateFormat = ({ text }) => matches(text,
   />[^<>]*\b\d{1,2}\/\d{1,2}\/\d{2,4}\b[^<>]*</g,
