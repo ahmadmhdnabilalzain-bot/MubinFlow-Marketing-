@@ -219,3 +219,15 @@ caddbcdf7800 tools/pack-services.test.mjs
 665cd7989e93 tools/paid-job.test.mjs
 e96fce1a3456 tools/parallel.test.mjs
 708be61faeef tools/parked-journeys.test.mjs
+7a380dc0f300 tools/pay-first.test.mjs
+2213ad11a5e9 tools/period-model-packs.test.mjs
+f1e0eaca53e6 tools/period-model.test.mjs
+ec127b7fd589 tools/pick-host.test.mjs
+c0d786da80cf tools/pick-lock.test.mjs
+83dc959d8bf8 tools/picture-file.test.mjs
+e074829e89d3 tools/picture-fit.test.mjs
+49f2d7dc2929 tools/picture-judge.test.mjs
+b6d916582e97 tools/picture-outage.test.mjs
+59f97a650f5f tools/picture-remake.test.mjs
+3f021d3d6e92 tools/pieces.test.mjs
+590b18557567 tools/plan-trace-seams.test.mjs
