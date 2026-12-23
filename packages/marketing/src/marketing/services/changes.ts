@@ -23,12 +23,15 @@ const OWNER = ["client-owner"] as const;
 const OPEN = ["stored", "held", "awaiting-holder"];
 const SENDABLE = ["draft", "ready", "scheduled"];
 
+/** A rule read inside the write itself: why not, or null. */
+type Allow = (s: MarketingStoreOps) => Promise<string | null>;
+
 /** Makes the service that sends things back. */
 export function marketingChanges(ports: Ports) {
   return {
     /** Says no to a piece or a document, with a comment. */
-    ask: (i: unknown) => marketingSafely(() => ask(ports, i),
-      marketingRefuseInternal),
+    ask: (i: unknown, allow?: Allow) => marketingSafely(
+      () => ask(ports, i, allow), marketingRefuseInternal),
   };
 }
 
@@ -90,7 +93,7 @@ async function alreadySent(s: MarketingStoreOps, i: In): Promise<boolean> {
     && was.key === i.about.key;
 }
 
-async function ask(p: Ports, input: unknown):
+async function ask(p: Ports, input: unknown, allow?: Allow):
   Promise<MarketingActAnswer<{ id: string }>> {
   const d = marketingDoor(MarketingChangesIn, input);
   if (!d.ok) return d;
@@ -102,6 +105,8 @@ async function ask(p: Ports, input: unknown):
   const tx = await marketingTx(p.store, i.client, async (s) => {
     // the same change sent again is answered as it was
     if (await alreadySent(s, i)) return marketingOk({});
+    const why = allow ? await allow(s) : null;
+    if (why !== null) return marketingActRefuse("rule-refused", why);
     const g = { s, i, signer: seat.signer, now: seat.now, today: day.date };
     const moved = i.about.type === "piece"
       ? await piece(g, i.about.action) : await document(g, i.about);
