@@ -39375,6 +39375,120 @@
     "social-campaigns",
     "ugc-photo-video"
    ]
+  },
+  {
+   "file": "skills/taste/SKILL.md",
+   "sha": "08ab14362273dca2",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "seo-geo",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/taste/library/websites/index.md",
+   "sha": "811816f81c68e3cb",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 6,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/taste/library/sector-bars/index.md",
+   "sha": "f48a09ba67c53ca9",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-23",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 6,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
   }
  ]
 }

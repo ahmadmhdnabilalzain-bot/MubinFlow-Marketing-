@@ -154,7 +154,6 @@ Round 58 added three UAE government sites; round 59 added two more.
    affiliated" line, a stated reading time, the audience named.
    Seen in: breakpoint-club, ironflow, nova-pharmaceuticals, monet-100,
    rasa-mantle, varazdin-novogradnja, atlas-motion.
-
 ## Gulf and Arabic pieces
 Sites of UAE businesses, each seen in English and Arabic except
 where the table says otherwise. They are commercial sites doing a job, not
@@ -208,7 +207,6 @@ building with floor chips and a sun slider for towers
 inside a physical window (nether), one contrasting word per line
 (kvart-cafe, rasa-mantle), and care with humour and nightlife gates (shaky,
 colors-la-garriga).
-
 ## Gulf government services
 Three UAE government and semi-government sites, added in round 58 and
 captured on 2026-12-11. They are judged as service sites: can a person
@@ -240,7 +238,6 @@ Faults seen, each a check for our own service pages:
 - Left-to-right dates dropped into right-to-left fields (gulf-rta).
 - English left in the Arabic page: consent text, events, a film frame
   (gulf-dmcc).
-
 ## Not studied
 Captured pictures were required for a study. These were attempted and are not
 studied:
@@ -288,7 +285,6 @@ Dhabi's DMT (Arabic page not reached).
 Limits of the method: the tool reads and scrolls but never clicks, so gated
 experiences were judged at the door; slow software rendering leaves the
 heaviest 3D scenes under-represented; phones show layout, not touch.
-
 ## Choosing
 - A site people must complete a task on (hospital, authority, bank):
   the Gulf studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D showpieces.

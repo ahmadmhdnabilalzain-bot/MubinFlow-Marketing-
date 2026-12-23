@@ -22,17 +22,17 @@ measured.
 - All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
 - The study wins over the pool (LEDGER 5ah) [skip ci]
 
-Ingest journal: 131 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 132 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-2829 sources, 17201 KB.
+2829 sources, 17200 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 199 KB |
 | craft | 1504 | 9951 KB |
-| taste | 48 | 155 KB |
+| taste | 48 | 154 KB |
 | studies | 988 | 5408 KB |
 | review-bar | 226 | 1251 KB |
 | order-steps | 36 | 238 KB |

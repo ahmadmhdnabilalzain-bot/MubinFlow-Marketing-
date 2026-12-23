@@ -21,7 +21,7 @@ token is counted as four characters unless a line says it was measured.
 - All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
 - The study wins over the pool (LEDGER 5ah) [skip ci]
 
-Ingest journal: 55 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 56 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
@@ -31,7 +31,7 @@ Ingest journal: 55 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | --- | --- | --- |
 | rules | 26 | 200 KB |
 | craft | 956 | 6477 KB |
-| taste | 48 | 155 KB |
+| taste | 48 | 154 KB |
 | studies | 835 | 4493 KB |
 | review-bar | 215 | 1222 KB |
 | order-steps | 21 | 136 KB |

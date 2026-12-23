@@ -111,18 +111,8 @@ of work; learn the technique, never copy the design.
   read when planning or judging a post, carousel or campaign.
 - [Websites](library/websites/index.md): read when designing or
   judging a website; 41 live sites studied by eye, with ten patterns.
-<<<<<<< HEAD
-<<<<<<< HEAD
 - [Sector floors for websites](library/sector-bars/index.md): read
   the client's sector guide before planning or judging its site.
-=======
-- [Sector bars](library/sector-bars/index.md): the least a website in
-  a sector must have; open the sector's guide before planning one.
->>>>>>> origin/claude/w-sector-bar-study-g
-=======
-- [Sector bars](library/sector-bars/index.md): the least a website in
-  a sector must have; open the sector's guide before planning one.
->>>>>>> origin/claude/w-sector-bar-study-i
 
 ## Routing from agents
 

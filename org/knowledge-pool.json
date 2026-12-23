@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2797,
-   "bytes": 14989742
+   "files": 2798,
+   "bytes": 14990490
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1738,
-   "bytes": 11311458
+   "bytes": 11311056
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 246,
-   "bytes": 1334111
+   "files": 245,
+   "bytes": 1333308
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -741,23 +741,23 @@
   },
   "logo-and-identity/taste": {
    "files": 148,
-   "bytes": 426796
+   "bytes": 426343
   },
   "social-content/taste": {
    "files": 84,
-   "bytes": 260051
+   "bytes": 259598
   },
   "seo-geo/taste": {
    "files": 48,
-   "bytes": 158406
+   "bytes": 157953
   },
   "social-campaigns/taste": {
    "files": 84,
-   "bytes": 260051
+   "bytes": 259598
   },
   "ugc-photo-video/taste": {
    "files": 48,
-   "bytes": 158406
+   "bytes": 157953
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "5477237fa12e88ac",
+     "08ab14362273dca2",
      "craft",
-     6412
+     6010
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42154,9 +42154,9 @@
       "index.md": [
        "Sector floors for websites",
        "The least a client's website must do in its sec...",
-       "7136a12fc3c38ba2",
-       "review-bar",
-       803
+       "f48a09ba67c53ca9",
+       "studies",
+       752
       ],
       "luxury-fashion-watchmaking.md": [
        "Sector bar: luxury, fashion and watchmaking",
@@ -42690,9 +42690,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "4a1141a6e6a3e918",
+       "811816f81c68e3cb",
        "studies",
-       16759
+       16755
       ],
       "into-the-storm.md": [
        "Into the Storm",
