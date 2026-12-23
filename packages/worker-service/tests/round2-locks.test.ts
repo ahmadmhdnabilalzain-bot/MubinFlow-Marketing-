@@ -66,7 +66,7 @@ describe("an act on the order the tick is working on", () => {
 
 describe("a campaign start", () => {
   const run = async (fail: (n: number) => Error | undefined) => {
-    const t = rig({ pieces: [piece({ approval: { how: "client",
+    const t = rig({ pieces: [piece({ approval: { how: "client-signed-in",
       at: "2026-12-20T09:00:00Z", fingerprint: "f1" } })],
     approval: { by: "client", at: "2026-12-21T09:00:00Z",
       campaign: "c1", dailyAed: 50, days: 4 } as never });

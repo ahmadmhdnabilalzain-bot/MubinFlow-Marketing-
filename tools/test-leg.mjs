@@ -29,7 +29,8 @@ if (process.argv[1]
   if (process.argv.includes('--list')) console.log(files.join('\n'));
   else {
     console.log(`leg ${i} of ${n}: ${files.length} test files`);
-    const { code, changed } = await checked('node', ['--test', ...files]);
+    const { code, changed } = await checked('node',
+      ['--import', 'tsx', '--test', ...files]);
     for (const f of changed) {
       console.error(`a tools test left a tracked file changed: ${f}`);
     }
