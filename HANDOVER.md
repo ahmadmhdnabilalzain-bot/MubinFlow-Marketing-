@@ -6,7 +6,7 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 11:48Z (read this before the rest)
+## 23 December, 12:50Z (read this before the rest)
 
 The owner's order of work today (5aa, 5ab): FIRST finish the audit and
 give him one plan of all fixes and upgrades; then everything else, the
@@ -19,12 +19,11 @@ whole app ready for customers. He stays awake; no due date is moved.
   in the lead's scratchpad (plan/plan.md, out/).
 - Fixes, brief docs/briefs/w-wave1.md, branches claude/w-wave1-*. Each
   is read by the lead, reviewed by an independent worker, tested in a
-  side copy, then joined. Joined: reach part 1, screens. Under test
-  together, in the lead's side copy: renders, forms, paid-work, posts,
-  silence (first part). On a second round after a review: road, proofs,
-  motion, site-build, launch (joins after commerce), commerce, reach,
-  small-faults, silence (second part), round two social
-  (claude/w-round2-social).
+  side copy, then joined. Joined: reach part 1, screens, renders, road,
+  forms, paid-work, posts, silence, site-build, commerce, motion,
+  proofs, launch, small-faults part 1. Still open: reach part 2,
+  small-faults part 2, round two social (claude/w-round2-social), which
+  also mends the month of a paid social order (its three journeys).
 - Pool search to the 85 bar: claude/w-recall, second free search model
   built, being measured. Exam case web-03 is red until then.
 - Pull request 67: red for the exam case above, the road walk's dates
@@ -34,13 +33,13 @@ whole app ready for customers. He stays awake; no due date is moved.
   gateway engine must be deployed anew before real deletion works.
 - Next, once the fixes are in: one whole order for each service by the
   real agents, brief docs/briefs/w-whole-order.md (five lanes).
-- The app's look (4wx, claude/w-app-visuals): three directions made by
-  our agents, USD 9.23, guides opened on all 17 answers. The page went to
-  the owner at 11:44Z; he answers A, B or C (the lead recommends A).
-  Then: `app-look.mjs pick`, the open faults of the picked one mended,
-  the screens. The order folder joins with the next push.
-  Library (4yk): four lanes run, three wait. Both are due today:
-  tools/ledger-map.test.mjs is red from the 24th if open.
+- The app's look (4wx, 5ac): he picked direction B. Our agents are
+  making the screens (tools/app-look.mjs run, in the lead's side copy);
+  he says yes to the finished screens before `apply`. Due the 24th.
+- Library (4yk, 5ad): the six library lanes are REFUSED and closed;
+  their branches (claude/w-library-*) are never joined. A design enters
+  only through tools/lib/library-door.mjs. 4yk is due today and stays
+  open: tools/ledger-map.test.mjs is red from the 24th until he decides.
 - With the owner, asked once, no answer yet: prices of the five services;
   the keys for payment, sign-up e-mail, hosting and our agents (secure
   form only); children in client pictures; the price of outside talent;
@@ -70,7 +69,7 @@ whole app ready for customers. He stays awake; no due date is moved.
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T11:48Z (lead)
+Updated: 2026-12-23T12:50Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
