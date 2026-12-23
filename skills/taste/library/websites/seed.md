@@ -5,15 +5,14 @@
 - Business and audience: probiotic supplements sold by subscription; adults
   who read the science before they buy
 - Source: the owner's reference list (rule 5af), which credits BASIC/DEPT.
-  That credit could not be confirmed; the public case page found for this
-  redesign is by another agency (Landscape).
+  The public case page found for this redesign is by another agency
+  (Landscape), so that credit is left open to the owner's list.
 - Seen: 2026-12-23, live, RTX 4090; desktop page recorded at 2560 x 1440,
   60 frames a second; tablet 768 x 1024; phone 390 x 844
 - Store: kept seed (rec-119/185-desktop.mp4, rec-171-phone.mp4,
   frames-seed.zip, files.md)
-- Second look (2026-12-23), not finished: desktop walk (rec-119) 126 of
-  126 sheets, phone walk (rec-171) 14 of 14 sheets by tools/sheets-seen.mjs;
-  rec-185 and the earlier mixed file at one picture a second.
+- A second look and a return visit (2026-12-23) are folded in below; counts
+  are under "Second look".
 
 Frame names: frame-119-desktop-NNNN is at (NNNN-1) x 5 s; frame-185 x 4 s.
 
@@ -21,7 +20,7 @@ Frame names: frame-119-desktop-NNNN is at (NNNN-1) x 5 s; frame-185 x 4 s.
 
 Header: Shop, Science, Learn, Sign in, Cart. Seen on recordings: home,
 product (daily synbiotic), shop all, science approach, a learning article
-(Microbiome 101, in the "Cultured" section), quiz (first question),
+(Microbiome 101, in the "Cultured" section), quiz (to its last screen),
 SeedLabs, sustainability, practitioners, privacy policy, cart drawer,
 not-found (/science/ gave the 404). Linked, not opened: other products,
 press, careers, terms, accessibility, account, help, contact,
@@ -58,8 +57,7 @@ Each block has one moving thing that plays by itself.
    small label above the headline types itself letter by letter (desktop
    about 0.2 s, phone about 0.8 s). The loop is 7.0 s: whole capsule, fibre,
    burst, white inner capsule, powder, shells apart, closed. A round pause
-   button sits
-   on the film.
+   button on the film freezes the microbe field with one press.
 4. Product row: four jars (synbiotic, multivitamin, energy, sleep), a
    one-line promise and "Shop Now" each.
 5. Body film (frame-119-desktop-0019 to -0021). Green lines appear on a
@@ -97,8 +95,8 @@ a row.
   tipping on deep green: one full cycle about 14 s, by itself.
 - Translucent body with vessels and gut.
 - Microbe field; microscope footage of cells and a petri dish (article).
-Detail is high and photographic. Whether real-time or rendered film cannot
-be told from the pictures; checked on the return visit.
+Detail is high and photographic. The home page loads no 3D model file on
+desktop or phone, so these read as films and pictures, not live 3D.
 
 ## 5. Materials, light, effects
 
@@ -172,30 +170,42 @@ then a two-by-two of stills and the facts table), narrow buy column right.
 
 ## 11. Buttons, links, cursor
 
-| Control | At rest | Under the pointer (seen) | After press |
+| Control | At rest | Under the pointer | After press |
 |---|---|---|---|
 | Menu word | text | pale pill, panel opens | page |
 | Menu row | picture and name | pale row | page |
 | Reject all | dark green | lighter green | bar leaves |
+| Take the Quiz | white pill | arrow slides in | quiz |
+| Text link (Shop) | underline, arrow | little change | page |
 | Shop Now (jar row) | dark pill | lighter | product page |
+| Start Now (product) | dark pill | lighter | cart drawer |
 | Start Now (sticky) | white pill | little change | cart drawer |
-| Checkout | dark green | lighter | not pressed |
-| Accordion | row with plus | not rechecked | opens |
+| Checkout | dark green | lighter | left alone |
+| Cart stepper | minus, 1, plus | hand | total doubles |
+| Question row | plus | hand | opens, others shut |
+| Story tile | still | lifts | left alone |
+| Gallery picture | still or film | hand | full-screen view |
 
-No custom cursor. Primary, text link, pause, sound and accordion states
-are checked close up on the return visit.
+Keyboard: Tab draws a white square outline round Shop, Science, Learn and
+Sign in in turn. No custom cursor. Pause stops the capsule card's film.
 
 ## 12. Play
 
-- Quiz: its first question is "how often do you go" with four choice
-  cards and only the logo above; the offer bar promises 25% and a free
-  gift. Number of steps not yet walked.
-- Product accordions (benefits open, formulation, clinical trials), a
-  benefits timeline whose four rows light one by one as one scrolls, a
-  comparison table, subscription cards, a questions accordion, review
-  search and topic chips, video stories, cart quantity and promo code.
-- Capsule, body, jar, footer words and tile strip move by themselves.
-  Dragging them is tried on the return visit.
+- Quiz, twelve screens under a thin progress line, Back on each after the
+  first: (1) how often you go, four cards, a press moves on, a lime line
+  promises 25% and a gift; (2) which complaints, several may be chosen, the
+  card greys under the pointer and turns sage with a tick, "Continue" stays
+  pale until one is; (3) the product with three ticks; (4) other areas,
+  several; (5) gut and whole body, numbers counting up to 24 strains and
+  53.6B, three blend cards; (6) daily probiotic yes, no, not sure; (7) a
+  capsule pulled apart; (8) a tick table against "most others"; (9) how much
+  clinical studies matter; (10) ten trials with "Study details" rows; (11) a
+  timeline 7 days, 4 weeks, 3 months; (12) an email field for 25% off and two
+  free gifts. Nothing was typed or sent.
+- Product page: accordions, a benefits timeline lighting row by row, a
+  comparison table, subscription cards, questions, reviews, video stories.
+- Capsule, body, jar, footer words and tile strip move by themselves. A drag
+  on the capsule card only selects the words and the picture, like text.
 
 ## 13. Pictures and film
 
@@ -209,9 +219,10 @@ simulator; advisor portraits four to a row; a two-up photo slideshow
 
 ## 14. Sound
 
-No sound switch in the header. The desktop walk's sound track is silent
-throughout (measured on rec-119). Member films have their own
-sound button; playing one with sound is done on the return visit.
+No sound switch in the header. Every take of the home, product and quiz
+pages is silent (-91 dB). A member film has its own sound button: its icon
+changed on press, yet the take stayed silent, on a recorder that captured
+another site's sound the same hour.
 
 ## 15. Words
 
@@ -246,20 +257,21 @@ discount for attention or an email. Two presses from the hero to the cart
 
 ## 18. Speed
 
-Time to first picture, weight and frame rates are measured on the return
-visit. In our desktop recording a white, later green, block covered the
-header and hero words from about 2 s to 56 s, gone when the menu opened;
-its cause is checked on the return visit.
+Desktop: first picture 0.6 s, load event 1.1 s, network quiet at 2.5 s, 89
+requests, 3.3 MB (2.1 MB pictures, 0.9 MB script), 61 frames a second.
+Phone: 0.3 s, 0.7 s, 88 requests, 1.5 MB, 60 frames a second. In the first
+desktop take a pale block lay over the header and hero words from about 2 s
+to 56 s; three later takes of the home page show nothing of the kind, so it
+reads as a fault of that one capture.
 
 ## 19. The owner's words
 
 - "Macro-photographic aesthetics": found (microbe field, cell footage,
   jar, capsule).
-- "Smooth WebGL shaders": smooth motion found; whether it is WebGL is
-  checked on the return visit.
-- "Interactive 3D biological visualisations": capsule, body and jar move
-  by themselves; whether they answer the pointer is checked by dragging on
-  the return visit.
+- "Smooth WebGL shaders": smooth motion found; no 3D model file loads, and
+  the drawing code is under "Unseen".
+- "Interactive 3D biological visualisations": capsule, body and jar move by
+  themselves; a drag on the capsule card selects text and turns nothing.
 
 ## 20. Why it feels expensive
 
@@ -287,17 +299,27 @@ walls of claims.
   checked for the UAE market.
 - Use it as an idea to adapt, never a scene to copy.
 
+## Second look
+
+Walk sheets opened, at ten pictures a second: desktop 126 of 126 sheets and
+phone 14 of 14 sheets (tools/sheets-seen.mjs, sound picture too).
+
+Return visit, one machine, 2026-12-23: the quiz walked to its email screen;
+a take of the home page (pause, drag, film sound button, story strip,
+footer); a take of the product page (gallery, accordions, cart, stepper); a
+tablet take (768 x 1024). Weight and frame rate measured on desktop and
+phone. Tablet: menu button and cart pill, hero jar filling the width, jars
+two by two, member film with name and sound button.
+
 ## Where this stands
 
-- Sheets (tools/sheets-seen.mjs): desktop 126 of 126 sheets, phone 14 of 14
-  sheets, all opened at most eight at once. Other files at one picture a
-  second, partly sampled for the mixed desktop-walk.mp4 (its first seconds
-  are another site).
-- Open (return visit): quiz steps, pressed and hover states of primary, text
-  link, pause, sound and accordion, drag on capsule, body and tiles, keyboard,
-  member film with sound, whether WebGL, speed and weight, the white-block
-  capture fault over the hero, a tablet recording.
-- Lane second-look pushed its own Seed version (1fe5a85dfd on
-  claude/w-sector-bar-second-look): not compared with this one.
-- Next: the return visit, then the "Second look" table. Not marked
-  studied.
+Studied except what stands under "Unseen". Not marked studied by this lane.
+
+Unseen:
+
+- Checkout and the steps after it: nothing is bought or sent.
+- What follows the quiz's email screen: no address is given.
+- Member films by ear: the takes held no sound for them.
+- Which drawing code moves the capsule and body: the visit tool lists files,
+  not the page's code, and no code of a site is copied.
+- Linked pages that were not opened (section 1): outside this study's walk.

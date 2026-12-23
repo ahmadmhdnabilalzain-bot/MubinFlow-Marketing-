@@ -13,9 +13,8 @@
 - Store: kept anima-wellness (rec-052-desktop.mp4, rec-095-phone.mp4,
   frames-anima-wellness.zip, files.md)
 
-Second look (2026-12-23), not finished: desktop-walk.mp4 79 of 80 sheets
-and phone-walk.mp4 19 of 19 opened at ten a second; rec-052 and rec-095 at one
-a second; hovers, door, phone menu at thirty a second.
+A second look and a return visit (2026-12-23) are folded in below; counts
+are under "Second look".
 
 Frame names: frame-052-desktop-NNNN is the frame at (NNNN-1) x 5 s.
 
@@ -24,7 +23,9 @@ Frame names: frame-052-desktop-NNNN is the frame at (NNNN-1) x 5 s.
 One page. Header links (Services, Approach, About, Blog, Get in touch),
 footer "Privacy Policy" and social icons. A press on "Get in touch" reloads
 the same page, loader and all (seen twice, rec-052 10:52 and 11:02); no
-contact page or form appears. An unknown address
+contact page or form appears. "Book session" leaves the site for the front
+page of a public booking tool (calendly.com), not a page for a practice.
+An unknown address
 and /privacy-policy both show the home page with status 200. No separate
 list, item, about, contact, legal or not-found page exists to visit.
 
@@ -32,7 +33,7 @@ list, item, about, contact, legal or not-found page exists to visit.
 
 - Dark navy screen, the wordmark in a hairline ring, "build with" and the
   builder's mark low down. About 7 s on a cold load (rec-052 2 to 9 s),
-  under 3 s on a warm one. A progress fill in the ring was not seen.
+  under 3 s on a warm one. The ring stays a plain hairline; nothing fills it.
 - Then the room appears, the headline fades up 0.2 s later, the paragraph
   0.5 s after that, "Book session" 0.4 s after that: all in about 1.2 s,
   the same on desktop-walk and phone-walk.
@@ -46,6 +47,8 @@ The page scroll drives one camera along a fixed path through connected
 rooms; scrolling back replays it. It eases behind the hand and settles in
 about a second (estimate). Words are pinned over the scene and fade between
 chapters. Frame names frame-052-desktop-00NN.
+The walk loops: from the testimonial a press on "Read more" cross-fades
+back to the hero in about half a second.
 
 1. Hero (-0002 to -0017): white plaster bust and framed mirror right, arch
    with a hanging key behind. Camera drifts forward through the arch.
@@ -124,23 +127,26 @@ No page changes; chapters flow by camera movement only.
 
 ## 11. Buttons, links, cursor
 
-| Control | At rest | Hover | After press |
+| Control | At rest | Under the pointer | After press |
 |---|---|---|---|
-| Book session | white pill, arrow | hand, soft halo, 0.1 s | not seen |
+| Book session | white pill, arrow | hand, soft halo | booking tool |
 | Get in touch | white pill | hand, ring | page reloads |
-| Header link | small capitals | word brightens | Services: top |
-| Learn/Read more | ghost outline pill | hand | not tried |
+| Header link | small capitals | brightens, small mark | see below |
+| Learn more | ghost outline pill | fill brightens | no change |
+| Read more | ghost outline pill | fill brightens | back to hero |
 | Sound | waveform ring | hand | bars move |
-| Scroll cue | text and arrow | hand | not tried |
+| Method cards | frosted | no change seen | not links |
 
-System cursor. Phone menu: a pale sheet drops from the top over about
-0.3 s with four links, a black button, privacy, three social icons and a
-cross.
+Presses on "About" and "Blog" changed nothing on the page; "Services" went
+to the top. System cursor. Phone menu: a pale sheet drops from the top over
+about 0.3 s with four links, a black button, privacy, three social icons and
+a cross.
 
 ## 12. Play
 
-Scroll only. No drag, choice or game seen. Whether the pointer moves the
-camera could not be told from these recordings.
+Scroll only. A drag does not turn or move any object: it selects the words,
+like plain text. Moving the pointer to the four corners of the hero left the
+view where it was. No choice or game.
 
 ## 13. Pictures and film
 
@@ -148,10 +154,10 @@ No photographs or film; all 3D. No photo of a person or of the practice.
 
 ## 14. Sound
 
-Off until the button bottom left is pressed; then a soft looping track
-(gaps about every 250 s; mean -36 dB over the long recording). Not
-listened to; no effects told apart. The button's bars move while on. Same
-button on the phone.
+A soft looping track starts by itself on the first press or touch anywhere
+(three takes: silent until the first click or touch, then sound; max about
+-21 dB). The button bottom left shows moving bars while it plays. Not
+listened to, so no effects are told apart. Same button on the phone.
 
 ## 15. Words
 
@@ -163,7 +169,8 @@ methods, what you gain, who it helps, a client's words, a door.
 
 "Book session" on the first screen and at the door; "Get in touch" always in
 the header. No price, no therapist, no address, no form; the buttons did
-not open anything (template). One testimonial signed with a first name and
+not open anything of the practice's own (template; "Book session" goes to a
+booking tool's front page). One testimonial signed with a first name and
 initial, placeholder content.
 
 ## 17. Phone
@@ -177,15 +184,18 @@ initial, placeholder content.
 
 ## 18. Speed
 
-Loader about 7 s on our line, then ready. 60 frames a second at rest on
-desktop proof, phone and tablet. Download size not measured.
+Desktop: first picture 0.33 s, load event 0.9 s, then about 6 s until the
+network goes quiet; 141 requests, 8.5 MB (23 3D model files, two sky
+textures, 1.6 MB of pictures, 0.6 MB of script); 60 frames a second. Phone:
+0.3 s, 0.7 s, 8.6 MB, 60 frames a second. The loader is what the visitor
+sees: about 7 s cold on our line.
 
 ## 19. The owner's words
 
 - "Organic floating 3D sculptural meshes": found partly (bust, stones,
   shell, butterflies); most are solid objects in rooms, not floating.
-- "Custom lighting shaders": soft, consistent light seen; shaders not
-  confirmed.
+- "Custom lighting shaders": soft, consistent light lit by one sky
+  texture pair; see "Unseen" for the drawing code.
 - "Fluid scroll-triggered transitions": found; one continuous camera path.
 
 ## 20. Why it feels expensive
@@ -212,15 +222,29 @@ boxes.
   WhatsApp that works, and a short page that reads without 3D.
 - Use it as an idea to adapt, never a scene to copy.
 
+## Second look
+
+Walk sheets opened, at ten pictures a second: desktop 80 of 80 sheets and
+phone 16 of 16 sheets (tools/sheets-seen.mjs, sound picture too).
+
+Return visit, one machine, 2026-12-23: a 92 s take of hover and press on
+the hero and header, a 5.5 min take of a wheel walk with hovers, drags and
+presses, and a tablet take (768 x 1024), each looked through at one picture
+every 2 s, closer at the "Read more" press. Frame rate and weight measured
+on desktop and phone. Tablet: the same rooms composed tall, words centred,
+cards three across, header links all shown, no menu button.
+
 ## Where this stands
 
-- Sheets (tools/sheets-seen.mjs): desktop 79 of 80 sheets (sheet 9 not
-  opened), phone 19 of 19 sheets. Of the one-a-second sheets, ten of 28
-  were opened more than eight at once and do not count. Close-ups: 8.
-- Now with lane check-19; these notes are for its use.
-- Open: pressed states, keyboard, drag, Book session and Learn/Read more
-  presses, header links About and Blog, pointer effect on the camera,
-  scroll settle time, sound toggle off, tablet on a recording, frame rate
-  and weight, the owner's words (shaders, floating meshes), footer links.
-- Next: one return visit for those, then the "Second look" table. Not
-  marked studied.
+Studied except what stands under "Unseen". Not marked studied by this lane.
+
+Unseen:
+
+- Keyboard focus on the practice page: the Tab presses of the one take
+  landed after "Book session" had already left for the booking tool.
+- Switching the sound off again: that press landed on the booking tool too.
+- The "scroll to discover" press: same take, same reason.
+- The sound by ear, and any short effects: recordings only were measured.
+- Which drawing code lights the scene: the visit tool lists files, not the
+  page's code, and no code of a site is copied.
+- Footer social and privacy links: template stubs, not pressed.
