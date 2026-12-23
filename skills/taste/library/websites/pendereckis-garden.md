@@ -9,7 +9,8 @@
 
 Times are seconds in the desktop recording (172 s, 2560 x 1440 at 60
 frames) unless "phone" (45 s, 520 x 1126) or "second" (the second
-desktop recording, 67 s) is named. Sizes are pixels at 2560 x 1440.
+desktop recording, 67 s) is named. Sizes are pixels at 2560 x 1440. "Return"
+means the third visit (desktop 583 s, phone 101 s, and a tablet view).
 
 ## 1. Page list
 
@@ -157,6 +158,21 @@ logo stays put; nothing else carries over.
 | Close | | photo slides down, map returns | 0.3 s |
 | Logo | alone | line grows, "Home" | 0.37 s |
 | Cursor | arrow or hand | a thin ring in the Labyrinth | |
+| Side arrow | chevron | pointer: "Next 02" or "Previous 07" | |
+| Cookie Accept | pale | press: turns grey | |
+| Play button | foot left | press: play and pause icons swap | |
+| Track chevron | | opens a list of about 25 works | |
+| Visited marker | icon | takes a tick | |
+
+Inside the Manor (return): drifting markers for text, quotes and film; a
+compass bottom right; the chapter number and name; and a counter "You have
+discovered X% of this chapter" that climbs as markers are opened. A quote
+dims the scene hard and sets large outline quotation marks, title, quote
+and "Read more"; that slides a grey drawer in from the right, about half
+the width, with the full quote, a painting, links, previous, next and a
+cross. A film marker slides a sage page over the whole screen with title,
+player, text, previous and next; the film did not visibly advance in the
+frames. Unseen: the film playing.
 
 ## 12. Play
 
@@ -174,18 +190,23 @@ aubergine at both sides. Memory cards hold small film stills.
 
 ## 14. Sound
 
-Headphones are asked for at the door. No on-screen mute or sound switch
-was seen on any recording. Measured on the desktop track, not heard:
-silent until the press at 10.2 s, sound from 11.4 s; short silences at
-58 to 59, 126 to 128 and 149 to 151 s, which coincide with room changes;
-in the Labyrinth it comes in bursts with gaps of 1 to 4 s (153 to 172 s);
-under the lightbox it goes on.
+Headphones are asked for at the door, which shows no sound switch. Inside
+the rooms (return) a small play and pause button sits bottom left, with a
+chevron opening a track list; the track name changes with the room. Measured
+on the desktop track, not heard: silent until the press at 10.2 s, sound
+from 11.4 s; short silences at 58 to 59, 126 to 128 and 149 to 151 s, which
+coincide with room changes; in the Labyrinth it comes in bursts with gaps of
+1 to 4 s (153 to 172 s); under the lightbox it goes on.
 
 ## 15. Words
 
 Warm and short. Room lines are one sentence inviting a walk or a
 discovery; the gate has about sixty words about the composer and garden;
 marker labels are item names.
+
+In the Music Salon many markers are tracks: pointing at one shows the work's
+name on a line ("Stabat Mater"), and the view pans sideways with the
+pointer. Drag, wheel and arrow keys made no further visible change there.
 
 ## 16. How it sells
 
@@ -202,11 +223,20 @@ memory" is the only action it asks of the visitor.
 - Menu: full screen, cross top left, names slide in left to right (41.7 to
   42.4 s), Polski, accessibility icon, Instagram, two legal links.
 
+Return: after loading it asks for the motion and orientation sensors with
+an "Allow" button, then thanks and shows the intro. A swipe changes room.
+The Park is a flat scatter of tagged category markers (leaf, photo, quote,
+microphone, pencil, path) over a top-down particle map. The menu is full
+screen. Tablet (768 x 1024): the same layout as desktop.
+
 ## 18. Speed
 
 Desktop first picture about 1.2 s, phone 1.0 s; load 1.6 s (computed by
 the recorder). First load 28.3 MB desktop, 25.1 MB phone; 14 videos; no
 model files. Menu, lightbox and camera moves look even on the recording.
+Return, on an RTX 4090: 60 frames a second desktop and phone; first
+picture 1.8 s desktop and 0.6 s phone; load 3.1 and 1.2 s; 80 requests and
+28.5 MB desktop (24.5 MB phone), most of it data requests (23.5 MB).
 
 ## 19. The owner's words
 
@@ -226,7 +256,9 @@ soundscape": the Studio's question and the Labyrinth's hidden fragments.
 
 A cheap version would be a photo gallery and a playlist. Weak points: tiny
 labels; 1.5 to 4 s between rooms; a hundred unlabelled markers on one map
-give no order; no sound switch; the cookie bar covers much of the phone.
+give no order; no sound switch at the door and a very small one inside;
+the cookie bar covers much of the phone; dragging the memory cards also
+selects their text.
 
 ## 21. For our agents
 
@@ -240,29 +272,45 @@ give no order; no sound switch; the cookie bar covers much of the phone.
   marker data in a list, a lightbox, an audio file per room. The client
   supplies the walk-through and recordings.
 
-## Still to be seen on a visit
+## Return visit
 
-Inside the Manor, the two legal pages and a not-found address; pointer on
-ENTER, arrows, markers and cards; drag of the memory row and keys in the
-Labyrinth; tablet; frames per second; whether any sound control exists.
+- Gate: ENTER slides up from below (8 to 10 s); rooms assemble from loose
+  particles in about 2 s.
+- Menu: seven rooms, Polski, Privacy Policy, Accessibility, About,
+  Instagram. Privacy Policy leaves the garden for the institute's own site.
+- Accessibility is a drawer with the site's own statement, published 22
+  March 2021, calling itself partially compliant and listing gaps (no
+  extended subtitles or audio description, links unclear out of context,
+  missing on and off states, video timeline not usable by keyboard, no
+  search or site map, some pages without unique titles). That is the
+  site's claim; we make none.
+- An address that does not exist shows "Page not found" and a link to the
+  homepage, which starts the intro again (status 200).
+- Labyrinth: centred instructions fade in (four fragments, keyboard and
+  mouse), then "1 of 4"; flight steered by the pointer (a ring with an
+  arrow shows the way) and the arrow keys.
+- Garden of Memory: the card row drags sideways and has side arrows; cards
+  carry running times and dates; a season button reads "AUTUMN" and a
+  press changed nothing visible. "Leave a memory" was left alone.
+- Unseen: what "Leave a memory" does (it sends); sound by ear; where sound
+  sits in space (a recording gives no direction).
 
 ## Second look
 
 | Item | Result |
 | --- | --- |
 | Date | 2026-12-23 |
-| Desktop sheets | 64 made, 64 opened |
-| Phone sheets | 10 made, read as 21 halves |
-| Second recording | 4 sheets at one picture a second, all opened |
+| Desktop sheets | 65 of 65 sheets (one a sound picture) |
+| Phone sheets | 11 of 11 sheets (one a sound picture) |
+| Second recording | 4 of 4 sheets, one picture a second |
+| Return, desktop | 15 of 15 sheets, one picture every two seconds |
+| Return, phone | 3 of 3 sheets, one picture every two seconds |
 | Close-ups | gate, menu, row, lightbox, cross, logo, flip at 30 a second |
-| Corrected | marker count, times, flip, lightbox, colours, type, idle |
-| Unseen | the list above; sound by ear |
+| Corrected | marker count, times, flip, lightbox, colours, type, sound |
+| Unseen | the list under "Return visit" |
 
 ## Where this stands
 
-- `tools/sheets-seen.mjs`: desktop walk 65 of 65, phone walk 21 of 21
-  (sheets and sound picture; the phone sheets read as halves). Twelve
-  phone halves first failed to reach the checker and were opened again.
-  Second recording 4 of 4 (one a second).
-- Open: "Still to be seen on a visit" above; no return visit was made.
-- Next: one return visit, then the table and the `studied` mark.
+One return visit made with pointer, press, drag, keys, phone, tablet and
+figures. What stays unseen is listed with its reason. The lead sets the
+`studied` mark.

@@ -10,7 +10,8 @@
 
 Times are seconds in the desktop recording (160 s, 2560 x 1440 at 60
 frames) unless "second" (the return recording, 106 s) or "phone" (8 s,
-520 x 1126) is named. Sizes are pixels at 2560 x 1440.
+520 x 1126) is named. Sizes are pixels at 2560 x 1440. "Return" means
+the third visit (desktop 432 s, phone 93 s, and a tablet view).
 
 ## 1. Page list
 
@@ -18,9 +19,9 @@ Warning gate, title, chapter player, chapter list (six chapters), chapter
 content page (script, facts, picture slider). Footer of the gate and title:
 language menu, a cookie chip, sound. Chapters on the list: 1 Darkening Sky,
 2 Anschluss, 3 The Broken Morning, 4 Life in the Shadows, 5 The Void,
-6 The Light of Humanity. Seen: gate, title, chapters 1, 3, 4 and 6,
-content pages of 3 and 6. Not seen: chapters 2 and 5, the end screen, the
-language menu, privacy, a not-found address.
+6 The Light of Humanity. All six have been opened, as have the About page,
+language menu, privacy link and a wrong address (see "Return visit").
+Unseen: the end screen (it follows watching every chapter to its end).
 
 ## 2. Arrival
 
@@ -82,15 +83,19 @@ No camera; a fixed frame whose content changes.
 ## 4. Models and scenes
 
 A colour film of one man cut from its background, over flat plum or a soft
-parchment; framed archive photographs and film; paper cards. No character
-models, no lit 3D rooms. One small 3D file (129 KB) loads; no 3D thing was
-seen on screen in any chapter opened.
+parchment; framed archive photographs and film; paper cards. Chapters 2 and
+5 also play real-time 3D scenes (return): sculpted, stone-like figures of a
+family at a Sabbath table with candles and a radio, and people by railway
+cars at a camp gate. The camera moves from a close profile to a wide view
+over the table.
 
 ## 5. Materials, light, effects
 
 Mottled smoke and paper textures on the grounds; soft shadows under the
 cards; cross-fades with offset ghost copies; no glow, fog or depth of field.
-The speaker is lit warm and soft, from the front.
+The speaker is lit warm and soft, from the front. The 3D scenes are dim,
+two-toned (plum shadow, cream light) with a bright bloom on candle flames
+and on a light in a figure's chest.
 
 ## 6. Colour and theme
 
@@ -150,13 +155,23 @@ photo pulses slowly between a clear and a darker state.
 | Chapter card | cream | bar blue, card forward | 0.25 s |
 | Content button | cream | blue | 0.2 s |
 | Progress line | cream | blue, press opens the list | 0.3 s |
-| Close, previous, next | plum blocks | not hovered on recordings | |
-| Sound bars | moving | not pressed on recordings | |
+| Close, previous, next | plum blocks | pale blue under pointer | |
+| Slider next, previous | 01/03 | press changes picture and count | |
+| Pause | cream square | press: play icon; round "PLAY" disc | |
+| Sound bars | moving | pressed twice; sound not heard | |
+| Tap and hold (ch 2) | blue disc | held: ring fills, scene starts | |
+| Space key | | pauses and resumes (read from timing) | |
+| Right arrow, Escape | | no change noticed | |
+
+Chapter 2 waits on a lit figure with "tap & hold" until the visitor holds
+the button down (held 6 s); a ring fills round it, a candle light blooms in
+the figure's chest and the scene begins. It waited about 30 s untouched.
 
 ## 12. Play
 
 Choose a chapter, pause, open the content page, page the slider, pick a
-language. The film plays on its own; the visitor does not steer the story.
+language. The film plays on its own; the one act asked of the visitor is the
+hold that lights the candle in chapter 2.
 
 ## 13. Pictures and film
 
@@ -170,8 +185,9 @@ Measured on the desktop track, not heard. Silent until the gate is pressed
 (sound at 9.5 s after the cookie box), a low steady tone on the title, dense
 speech-like sound through chapter 1 with short breaks, silent on the loading
 screen (125 to 131 s), sound again in chapter 3. Bars bottom right move
-while sound plays. Unseen: sound by ear, so music and effects are not
-told apart (nobody listens; the track is only measured).
+while sound plays. On the return recording the track stayed above silence
+through a pause. Unseen: sound by ear, so music and effects are not told
+apart (nobody listens; the track is only measured).
 
 ## 15. Words
 
@@ -186,24 +202,34 @@ last chapter is addressed to their children.
 
 ## 17. Phone
 
-The clip holds only the gate and title: same words stacked, the button
+The first clip holds only the gate and title: same words stacked, the button
 fills blue and the lines clip away as on desktop, the title stacks to fill
 the width, the card rises with the eyes strip and "enter Benno's memories";
-language and sound bars bottom right. Everything after the title, touch and
-speed are not yet seen. Tablet: not yet looked at.
+language and sound bars bottom right.
+
+Return (390 x 844): the film is recomposed, not scaled: the man cut out on
+plum with the photograph above him and captions below, a pause button, and a
+top bar cut to a menu icon, the marquee and "+" for the content page. The
+content page is one column ("01.", "scroll down to explore", the script).
+The menu is the chapter list with About, Privacy Policy and Language.
+Tablet (768 x 1024): the title stacks as on the phone, but the film frame is
+badly cropped, with the childhood photo and the man cut off at the edges: a
+real layout fault.
 
 ## 18. Speed
 
 First picture about 1.1 s desktop, 0.4 s phone; ready 1.4 s (computed by
 the recorder). First load 5.6 MB both sizes. The film and cross-fades look
-even; the loading step costs about 6 s.
+even; the loading step costs about 6 s. Return, on an RTX 4090: 60 frames a
+second on desktop and phone; a chapter's own loading screen counts percent.
 
 ## 19. The owner's words
 
-"Interactive 3D narrative": the chaptered narrative is here. "Stylised
-WebGL characters": not found; the person is filmed. "Volumetric lighting":
-not found. "Spatial storytelling": found in the sideways-panning fields of
-chapters 3 and 4. Chapters 2 and 5 not yet opened.
+"Interactive 3D narrative": found, the chaptered story with 3D scenes in
+chapters 2 and 5. "Stylised WebGL characters": found there; the speaker
+himself is filmed. "Volumetric lighting": a bloom glow on the candle light
+is found; true shafts of light are not. "Spatial storytelling": found in the
+sideways-panning fields of chapters 3, 4 and 5.
 
 ## 20. Why it feels expensive
 
@@ -214,7 +240,8 @@ chapters 3 and 4. Chapters 2 and 5 not yet opened.
 5. Chapter changes are designed, not spinners.
 
 A cheap version would be one long video player. Weak points: tiny spaced
-body type; 6 s waits between chapters; no back control seen in the player.
+body type; 6 s waits between chapters; no back control seen in the player;
+the tablet crop; no page for a wrong address.
 
 ## 21. For our agents
 
@@ -228,28 +255,40 @@ body type; 6 s waits between chapters; no back control seen in the player.
   index, caption track. The client supplies footage and photographs; keying
   and caption timing are our work.
 
-## Still to be seen on a visit
+## Return visit
 
-Chapters 2 and 5 (for 3D characters and light); the phone past the title;
-tablet; pointer and press on close, previous, next, pause and sound; keys;
-the slider beyond picture 1; language menu; a not-found address; frame rate.
+- Language menu: German, English, Hebrew. Choosing reloads to the start;
+  Hebrew turns the captions Hebrew, and the interface stays English.
+- About: title, a short description naming the makers, a logo, credits and
+  close. Privacy Policy leaves for the Claims Conference's own website.
+- A wrong address shows the opening warning (status 200); there is no
+  not-found page.
+- Chapter list: "in progress" stamp on the current card, ticks on a finished
+  one. Share sits there and was left alone.
+- Chapter 5: parchment with a handwritten line, a film inset, huge sliding
+  years, archive photos with captions, a content page with a picture slider
+  (01/03, previous, next), then a 3D scene.
+- The network figures returned were for the privacy site, so none are
+  given for this one.
+- Unseen: the end screen (it needs every chapter watched through); chapter
+  2 to its end; what Share does (it shares outward); sound by ear.
 
 ## Second look
 
 | Item | Result |
 | --- | --- |
 | Date | 2026-12-23 |
-| Desktop sheets | 75 made, 75 opened |
-| Phone sheets | 3 made, 3 opened (in halves) |
-| Second recording | 6 sheets at one picture a second, all opened |
-| Close-ups | gate, title card, chapter card, phone gate at 30 a second |
-| Corrected | chapter names, pictures of ch 1, timings, colours, type sizes |
-| Unseen | the list above; sound by ear |
+| Desktop sheets | 76 of 76 sheets (one a sound picture) |
+| Phone sheets | 4 of 4 sheets (one a sound picture) |
+| Second recording | 6 of 6 sheets, one picture a second |
+| Return, desktop | 11 of 11 sheets, one picture every two seconds |
+| Return, phone | 3 of 3 sheets, one picture every two seconds |
+| Close-ups | gate, title card, chapter card, phone gate, pause |
+| Corrected | chapter names, timings, colours, type, 3D scenes exist |
+| Unseen | the list under "Return visit" |
 
 ## Where this stands
 
-- Sheets seen of made: desktop 75 of 75, phone 3 of 3, second
-  recording 6 of 6 (one a second).
-- Open: "Still to be seen on a visit" above; no return visit was made.
-- Next: one return visit (chapters 2 and 5, the phone past the title),
-  then the table and the `studied` mark.
+One return visit made with chapters 2 and 5, pointer, press and hold, keys,
+slider, language, phone and tablet. What stays unseen is listed with its
+reason. The lead sets the `studied` mark.
