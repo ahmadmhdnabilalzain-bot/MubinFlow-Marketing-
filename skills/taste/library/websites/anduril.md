@@ -27,7 +27,8 @@ capitals into place, finished about 1.3 s after the black. A small year
 counter runs 2016 to 2023 and becomes "-> FUTURE". A grey cookie box
 (Accept, Reject) fades in bottom right and stays until answered. The
 same black, lime line and typed headline return on a reload. On the
-phone the letters settle about 1.6 s after they start.
+phone the letters settle about 1.6 s after they start. One earlier desktop
+load held a flat blue blank for about 2 s before the letters began.
 
 ## 3. Shot list
 
@@ -59,24 +60,33 @@ Arsenal-2: name, factory renders, stations seen from above numbered
 figures in rows (3.7 billion invested, 2 million square feet, 3100 jobs,
 2 billion a year) and a "Partner With Us" button.
 
-Command & Control: pale grey page with a faint field of dots that rises
+Lower down the home page the ArsenalOS and Arsenal-1 bands turn black
+under the pointer. The product blocks on a Fury page are scrubbed by the
+scroll: hangar doors part to show the aircraft in a wind tunnel.
+
+Command & Control: pale grey-green page with a faint field of dots that rises
 like terrain behind the title; "Kill Chain" as three black panels
 (01 Understand, 02 Decide, 03 Act), each with a moving dot picture
 (rough sea, flat bands, ringed disc); very large "Accelerate complex
 kill chains"; "Features" as four black cards with grids of small arrows
-in white and lime that turn.
+in white and lime that turn. Below them "Battle Management Platform" sets
+point-cloud figures beside four numbered rows, then an olive resources
+band. The title area was held for about 45 s and kept its dots moving.
 
 Mission: off-white, one heading, a close photograph of an airframe with
 a "Jet inlet" warning, a test rig, then "Autonomy for every mission".
 
 Newsroom: off-white, lead story with picture, "All Articles" with a
-black search bar and All / News filter, rows of title and thumbnail.
+black search bar and All / News filter, rows of title and thumbnail that
+slide in from the left, page numbers up to 20.
 
 Careers: black, "Find Your Future at Anduril", a film of work places,
 "How We Work" with tabs on a grey card, "We are built different",
-benefits by country as an accordion whose open row turns black.
+five tabs, benefits by country tabs over an accordion whose open row turns
+black.
 Open roles: a giant count (2649), filters for department, location and
-type, rows by team, a lime "Top" square.
+type, rows grouped by team with a count per group; a black bar wipes in
+under the pointed row; a lime "Top" square.
 
 Not-found page: black, the same dot terrain rolling slowly, "Page not
 found" on the left, a huge "404" on the right, then the footer.
@@ -123,16 +133,18 @@ column. On the phone everything is one column.
 Header: Subterranean (on later visits), Sea, Land, Air, Space, Lattice,
 Arsenal; Search; Company +. Hovering a word drops a full-width panel
 (black on dark pages, frosted grey on light ones) with a one-paragraph
-description and a list of sub-pages; the page behind goes blurred and
-dim. Company: mission, newsroom, leadership, gear store; careers,
-early, veteran, open roles; Armory, BlueChip; contact e-mail and social
-links. Search opens a full-width field "Search Anduril". Long plain
+description and a list of sub-pages; the page behind goes blurred and dim.
+The lists differ by word: Sea one link, Land three, Air six, Lattice five.
+Company is three link columns: mission, newsroom, leadership, gear store;
+careers, early, veteran, open roles; Armory, BlueChip; contact e-mail and
+social links. Search opens a full-width field "Search Anduril". Long plain
 scroll, no snapping.
 
 ## 10. Page changes
 
-A black frame between pages, then the new page appears at its top (the
-newsroom came up this way). The same lime line runs on a reload.
+A black frame with a thin lime line growing along the top, then the new
+page appears at its top (seen going to the Fury page and the newsroom).
+The same line runs on a reload.
 
 ## 11. Buttons, links, cursor
 
@@ -244,7 +256,16 @@ article pages beyond the samples named above.
 
 ## Second look
 
-Main walk and phone walk read in full: desktop 51 of 51 sheets, phone
-35 of 35 sheets. The visit's desktop recording was read at one picture a
-second with repeats dropped; the other four earlier recordings at one
-picture every two seconds.
+Every recording kept for this site was opened whole, at one picture a
+second or finer. Counts are from tools/sheets-seen.mjs; the walk counts
+include the sound picture.
+
+- desktop-walk (main walk): 51 of 51 sheets
+- r16 phone visit: 35 of 35 sheets
+- desktop-lattice: 3 of 3 sheets
+- study-h2-001 desktop: 7 of 7 sheets
+- study-h2-008 desktop: 18 of 18 sheets
+- study-h2-016 desktop: 15 of 15 sheets
+- r16 desktop visit: 9 of 9 sheets
+
+No tablet recording is kept.

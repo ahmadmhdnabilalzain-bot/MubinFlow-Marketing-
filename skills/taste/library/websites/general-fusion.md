@@ -58,7 +58,8 @@ Home scroll:
 
 Fusion technology page: dark title over a blurred field of glossy rods,
 "What is Fusion?" and "The Energy Opportunity"; then a six-step story,
-"Step 1" to "Step 6" marked down the right edge:
+"Step 1" to "Step 6" marked down the right edge, with dots; a "Blueprint
+View" switch and white hotspot dots sit on the machine:
 1. "Plasma": two soft pink lobes on black.
 2. "The Machine": the whole machine on pale grey, ringed by hundreds of
    pistons, with a "Plasma Creation" card.
@@ -73,12 +74,13 @@ Fusion technology page: dark title over a blurred field of glossy rods,
 LM26 page: title over a photograph of the machine with staff in red,
 giant outlined letters, "What is LM26?" with milestones, a cyan slab
 "Built and Operating at Large Scale", then a timeline on a thin line:
-each step has its own video player, the last two marked "Advancing
-toward".
+each step has its own video player, marked "Achieved" or, for the last
+two, "Advancing toward".
 
 What sets it apart: a photograph of the vessel from above, text rows,
-then dark question cards over a black and white machine photograph with
-one thin line down the centre.
+then dark question cards over a black and white pipe photograph, set left
+and right of one thin centre line, each pairing an approach with a
+result.
 
 Not-found page: "404 / Page Not Found" on white above the footer.
 
@@ -121,7 +123,8 @@ Header: a red logo tab, three numbered grey pills (01 A Clean Energy
 Opportunity, 02 Our Fusion Technology, 03 Path to Commercialization),
 then Investors, News & Insights, Careers, About and search. A hovered
 pill turns black and drops a frosted grey list of sub-pages; the right
-links get a red underline and a smaller list. On scroll the header
+links get a red underline and a smaller list. Lists: technology four
+links, commercialisation three, about three, news two. On scroll the header
 folds to the red tab and the search mark. Phone and tablet: the tab
 opens a dark drawer from the left with search, 01 to 03 with plus marks
 and the other links.
@@ -139,6 +142,7 @@ A plain load: a grey or blank frame, the title bar, then the picture.
 | Bracket button | text in corners | none seen | opens page |
 | Red slider | red handle | hand pointer | drag swaps scene |
 | Plus hotspot | white disc | none seen | not pressed |
+| Blueprint View | switch, off | none seen | not pressed |
 | News card | red art, title | none seen | not pressed |
 | Cookie buttons | red | none seen | box closes |
 
@@ -219,6 +223,12 @@ contact forms (nothing is sent).
 
 ## Second look
 
-Home walk and phone walk read in full: desktop 22 of 22 sheets, phone 13
-of 13 sheets. The visit's desktop recording was read at one picture a
-second with repeats dropped, which is where the machine story was found.
+Every recording kept for this site was opened whole, at one picture a
+second or finer. Counts are from tools/sheets-seen.mjs; the walk counts
+include the sound picture.
+
+- desktop-walk (home walk): 22 of 22 sheets
+- r16 phone visit: 13 of 13 sheets
+- r16 desktop visit: 10 of 10 sheets, where the machine story was found
+
+No tablet recording is kept.

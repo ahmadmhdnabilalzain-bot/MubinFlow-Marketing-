@@ -79,15 +79,31 @@ camera through three chapters, each with the chapter marker lit:
    P-79 under construction. Camera comes close and higher.
 3. "Development of Hanwha Ocean's Unique Model": three short claims.
    Camera moves to the stern, then turns to look along the deck.
-Footer rises over the model's water at the end.
+Footer rises over the model's water at the end, the ship still turning
+behind it until it shows its stern.
+
+Business pages (offshore, commercial vessels): small label, large title,
+two-column text and a black "Major Performance" pill; a ship photograph
+grows to full width under the text as the page scrolls; then tabs (on
+offshore) and a grid of product cards that fade in, one badged for its 3D
+page. Other pages: news as three picture cards a row with a search line
+and page numbers; directions with three text tabs over a yard photograph;
+FAQ with four tabs, a search line and ruled question rows; a plain
+not-found page with "Back" and "Main" pills.
+
+Showroom entry: three full-height live panels (LNG carrier, FPSO,
+submarine). The submarine one plays torpedoes and fish under water, then
+a missile breaks the surface at sunset.
 
 360 showroom (/en/whatwedo/3dvs/ob/): spinner, a "360°" badge with
 turning orbit rings and corner brackets, then coach marks over a dimmed
 scene (back to list, other product, find out more) with a 5 s countdown,
 "Don't Show Again" and "Close". Then orange dots pulse on the hull, a
 title and paragraph rise, and a list of six systems sits at the side.
-Choosing one flies the camera in and opens a panel with a drawing and
-text (seen: gas compression, power generation).
+The six: hydrocarbon separation, gas compression, mooring, hull storage
+tanks, power generation, risers. Choosing one flies the camera in and
+opens a panel with a drawing, an enlarge mark, a cross and text (seen:
+gas compression, power generation).
 
 ## 4. Models and scenes
 
@@ -229,13 +245,23 @@ and phone, and the showroom adds drag and hotspots.
 - Do not put a long full-page loader in front of every page.
 
 Unseen: investors, careers and sustainability pages; wind, plant and
-brochure pages (outside the 3D story); a contact or enquiry form (none
-was found); the type face's name (the server reset the stylesheet fetch
-twice, and it was left alone); the tablet layout past the loaders; hover
-states marked with a dash in point 11.
+brochure pages (outside the 3D story); a contact or enquiry form (none was
+found); the FAQ answers (no row was opened); the type face's name (the
+server reset the stylesheet fetch twice, and it was left alone); the
+tablet layout past the loaders; hover states marked with a dash in point
+11.
 
 ## Second look
 
-Both main walks read in full: desktop 43 of 43 sheets, phone 75 of 75
-sheets. The showroom, naval and pages recordings were read at one picture
-every two seconds, the visit recording at one a second.
+Every recording kept for this site was opened whole, at one picture a
+second or finer. Counts are from tools/sheets-seen.mjs; the walk counts
+include the sound picture.
+
+- desktop-walk (main walk): 43 of 43 sheets
+- study-h phone walk: 75 of 75 sheets
+- study-h desktop pages (21 minutes): 55 of 55 sheets
+- desktop-naval: 3 of 3 sheets
+- desktop-showroom: 3 of 3 sheets
+- r16 desktop visit: 2 of 2 sheets
+
+No tablet recording is kept.
