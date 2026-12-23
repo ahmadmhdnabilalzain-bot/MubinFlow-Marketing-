@@ -28,6 +28,8 @@ const BOXES: Record<string, [number, string[]]> = {
   "app/support/form.tsx": [1, [SVC + "support-entry.ts"]],
   "app/client/job/[job]/concepts/page.tsx": [2,
     [WEB + "server/data/mine-concepts.ts"]],
+  "app/client/logo/[order]/parts.tsx": [1,
+    [WEB + "server/logo-view.ts"]],
   "app/client/job/[job]/concepts/chat.tsx": [1,
     [SVC + "concept-chat.ts", SVC + "combo-chat.ts"]],
   "app/client/connect/google-ads-account/page.tsx": [1,
