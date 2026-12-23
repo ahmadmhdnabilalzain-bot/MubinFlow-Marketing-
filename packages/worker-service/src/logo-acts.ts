@@ -17,7 +17,8 @@ export const LOGO_PIECES = ["logo", "business-cards", "signature",
 
 export type LogoAct =
   | { kind: "pick"; concept: string } | { kind: "more" }
-  | { kind: "feedback" } | { kind: "accept" }
+  | { kind: "feedback"; text?: string; concept?: string }
+  | { kind: "accept" }
   | { kind: "change"; piece: (typeof LOGO_PIECES)[number];
     text: string; fact?: boolean };
 export type ActAnswer = { ok: true } | { ok: false; code: string;
@@ -52,7 +53,9 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
   if (a.kind === "feedback") {
     const m = mayAsk(list, at, "revision-fact");
     if (!m.ok) return refuse(m.code, m.message);
-    await ev.add(client, order, { kind: "feedback", at });
+    await ev.add(client, order, { kind: "feedback", at,
+      ...(a.text ? { text: a.text } : {}),
+      ...(a.concept ? { concept: a.concept } : {}) });
     return { ok: true };
   }
   if (a.kind === "accept") {
@@ -83,6 +86,6 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
       "revising");
   }
   await ev.add(client, order, { kind: "revision-asked", matter,
-    piece: a.piece, at });
+    piece: a.piece, text: a.text, at });
   return { ok: true };
 }

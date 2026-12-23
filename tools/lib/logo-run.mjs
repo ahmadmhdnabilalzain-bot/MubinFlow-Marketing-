@@ -114,8 +114,8 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
       for (const x of r.routes) st.save(`routes/set${set}/${x.id}.svg`, x.svg);
       return ok;
     },
-    adjust: (_c, _o) => adjustRoute(st, ask, 'feedback.txt'),
-    revise: (_c, _o) => adjustRoute(st, ask, 'revision.txt'),
+    adjust: (_c, _o, said) => adjustRoute(st, ask, 'feedback.txt', said),
+    revise: (_c, _o, said) => adjustRoute(st, ask, 'revision.txt', said),
     async fix() {
       const fixes = st.get('corrections.json', {});
       const sheet = { ...st.get('sheet.json'), ...fixes };
@@ -161,7 +161,8 @@ function listKit(dir) {
 
 /** The agent adjusts the one route in question from the client's words
  * (LEDGER 4rq, 4rl): same checks as a made route, one route only. */
-async function adjustRoute(st, ask, file) {
+async function adjustRoute(st, ask, file, said) {
+  if (said?.length) st.save(file, said.join('\n'));
   const words = fs.readFileSync(path.join(st.dir, file), 'utf8');
   const pick = st.get('pick.json', null) ?? st.get('target.json');
   const all = st.get('sets.json', []).flatMap((s) => s.routes);

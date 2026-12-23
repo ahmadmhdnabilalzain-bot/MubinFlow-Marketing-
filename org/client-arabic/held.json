@@ -8,6 +8,135 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "app-logo": {
+   "title": [
+    "Your logo"
+   ],
+   "not-open": [
+    "Your logo ideas start once your order is pai",
+    "d."
+   ],
+   "waiting": [
+    "We are making your ideas. They show here whe",
+    "n ready."
+   ],
+   "set": [
+    "Set {n}"
+   ],
+   "no-picture": [
+    "The picture of this idea is not ready yet."
+   ],
+   "pick": [
+    "Pick this one"
+   ],
+   "picked": [
+    "Your pick"
+   ],
+   "pick-open": [
+    "You can change your pick for {minutes} more ",
+    "minutes."
+   ],
+   "pick-locked-note": [
+    "Your pick is locked."
+   ],
+   "more": [
+    "Ask for one more set"
+   ],
+   "feedback-title": [
+    "Tell us what to change"
+   ],
+   "about": [
+    "About which idea"
+   ],
+   "all": [
+    "All of them"
+   ],
+   "words": [
+    "In your own words"
+   ],
+   "send": [
+    "Send"
+   ],
+   "change-title": [
+    "Ask for a change"
+   ],
+   "piece": [
+    "Which piece"
+   ],
+   "piece-logo": [
+    "Logo"
+   ],
+   "piece-business-cards": [
+    "Business cards"
+   ],
+   "piece-signature": [
+    "Email signature"
+   ],
+   "piece-stamp": [
+    "Stamp"
+   ],
+   "fact": [
+    "This corrects a fact of mine, such as a phon",
+    "e number"
+   ],
+   "accept": [
+    "I accept these files"
+   ],
+   "files": [
+    "Your files"
+   ],
+   "download": [
+    "Download all files"
+   ],
+   "making": [
+    "We are making your files."
+   ],
+   "done": [
+    "Your files are ready."
+   ],
+   "asked": [
+    "What you asked"
+   ],
+   "saved": [
+    "Saved. We have it."
+   ],
+   "r-pick-locked": [
+    "Your pick is locked and cannot be changed no",
+    "w."
+   ],
+   "r-more-used": [
+    "You already asked for one more set."
+   ],
+   "r-no-third-set": [
+    "There is no third set. Tell us what to chang",
+    "e instead."
+   ],
+   "r-no-more-rounds": [
+    "Both change rounds for this piece are used."
+   ],
+   "r-unpaid": [
+    "This starts once your order is paid."
+   ],
+   "r-not-waiting": [
+    "Nothing waits for your acceptance now."
+   ],
+   "r-say-what": [
+    "Please write what you would like changed."
+   ],
+   "r-too-long": [
+    "Your words are too long. Please shorten them",
+    "."
+   ],
+   "r-card": [
+    "Please take card numbers out of your words."
+   ],
+   "r-owner-only": [
+    "Only the account owner can do this."
+   ],
+   "r-other": [
+    "That was not saved. Please try again."
+   ]
+  },
   "app-home": {
    "figure": [
     "Now {actual} per 30 days · target {low} to ",
