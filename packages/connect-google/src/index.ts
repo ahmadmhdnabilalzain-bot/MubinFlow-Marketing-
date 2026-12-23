@@ -59,3 +59,6 @@ export type { TermRow, WasteContext, WasteReport, Proposal }
 export { createAdsWriter, adsNotWrite, mutateWhy, toOps }
   from "./gads-write";
 export type { Op, WriteLimit, WriteOptions, Written } from "./gads-write";
+// Enabling after an approval, and pausing: the status and no more.
+export { createAdsStatus, statusOps } from "./gads-status";
+export type { CampaignStatus, StatusAsk } from "./gads-status";

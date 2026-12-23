@@ -5,8 +5,15 @@ export const POSTING = ["instagram", "facebook", "tiktok", "youtube",
   "x", "linkedin", "snapchat", "google-business-profile"] as const;
 export type Posting = (typeof POSTING)[number];
 
+/** Signed in to on their own page, with no address to give first. */
+export const SIGNED = ["threads", "google-ads"] as const;
+export type Connectable = Posting | (typeof SIGNED)[number];
+
+export const signsAlone = (p: string) =>
+  (SIGNED as readonly string[]).includes(p);
+
 /** A platform in an address, or a page that does not exist. */
-export function platformParam(raw: string): Posting {
-  return (POSTING as readonly string[]).includes(raw)
-    ? raw as Posting : notFound();
+export function platformParam(raw: string): Connectable {
+  return (POSTING as readonly string[]).includes(raw) || signsAlone(raw)
+    ? raw as Connectable : notFound();
 }

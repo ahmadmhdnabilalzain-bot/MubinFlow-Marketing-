@@ -13,6 +13,7 @@ import { watchPass, type AlertBook, type HealthPort, type Notifier }
 import {
   escalateAlarms, figuresJobs, type FigureDeps, type JobResult,
 } from "@payroll/marketing-worker-service";
+import { lapseIfDead } from "./threads-renew";
 
 /** What the handlers are built over. */
 export type Work = {
@@ -98,6 +99,8 @@ export function kindHandlers(w: Work): Record<string, Handler> {
     "grant-renewal": job(async (u) => {
       const r = await w.ports.connector.refresh(w.cap.link, u.client,
         pay(u).platform as never);
+      if (!r.ok) await lapseIfDead(w.ports.store, u.client,
+        pay(u).platform, r.code, w.now());
       return r.ok ? { ok: true, result: { renewed: pay(u).platform } }
         : r.code === "not-linked"
           ? { ok: true, result: { notConnected: r.message } }

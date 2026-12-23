@@ -8,7 +8,7 @@ import { WorkspaceConfigSchema } from "./workspace-config";
 
 /** The seven platform connectors, by the name of their package. */
 export const CONNECTORS = ["meta", "tiktok", "youtube", "gbp",
-  "linkedin", "snapchat", "x"] as const;
+  "linkedin", "snapchat", "x", "threads", "google-ads"] as const;
 export type ConnectorId = (typeof CONNECTORS)[number];
 
 /** A name for a secret: lower-case words, as the vault keeps them. */
