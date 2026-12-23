@@ -1,0 +1,13 @@
+Audit, scope visuals: live run, 2026-12-23
+Real code in headless Chromium (swiftshader, and once with WebGL
+off) and the real Arabic font and shaper. What ran and passed:
+
+PASS shader snippet stays still after reduced motion: 
+{"live":"live","framesBefore":4,"f":4,"s":"still","c":0}
+PASS Arabic headline cut into words: {"parts":["مرحبا"," ","بكم"," 
+","في"," ","دبي"],"label":"مرحبا بكم في دبي"}
+PASS no GPU: gradient in chosen colour: 
+{"canvases":0,"bg":"linear-gradient(160deg, rgb(18, 52, 86), rgb(58, 63, 72), 
+rg"}
+PASS hover answers keyboard focus: {"focused":1.2,"left":1}
+PASS Arabic atlas covers copy: {"glyphs":50,"missing":0}
