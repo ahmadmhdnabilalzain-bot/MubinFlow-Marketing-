@@ -17,22 +17,31 @@ painting, end screen. Not seen: all-works grid, not-found.
 
 ## 2. Arrival
 
-A count in a swash display face becomes the title over a painted 3D house
-door with willow and flowers; round ENTER, "Sound on", an unofficial note.
-Enter starts the film (about 30 s, Skip offered).
+A large "100" in a swash display face (about 1.2 s) opens on a painted 3D
+house front with willow and flowers. The title rises out of masks (about
+0.4 s) and both shutters swing open (about 1 s); then a ring ENTER and
+"Sound on" fade in, about 3.5 s in all. Only the foliage moves after that.
+The ENTER ring fills cream under the pointer. On press the camera pushes
+through the door while the title grows past it (about 1.4 s), then black,
+and the film comes up through a soft vignette.
 
 ## 3. Shot list
 
-1. Intro film: painted scenes (boy drawing, the shore, light on water),
-   the year large top right, narration left, chapter name and progress bar.
-2. Gallery: a navy corridor with gilt frames under picture lights; a black
-   mirror water floor with lilies; an arched lily painting at the end.
-   Scrolling walks forward.
-3. Huge statements hang in the air and mirror in the water ("Light, not
-   things."; "One subject, every hour.").
-4. The camera enters the lily painting.
-5. A closing quote on black with museum links.
-The page is about 21 600 px (20 screens).
+1. Intro film (about 37 s, Skip offered): painted moving scenes (the boy
+   drawing, painting on the shore, clouds, water). A year counter top right
+   runs from 1841 to 1926, one year in about 0.5 s at first and then thirty
+   in under 2 s. The story arrives word by word; the chapter name and a
+   progress line sit at the foot (I Le Havre, II The shore, III Light).
+2. The film dissolves into the gallery (about 2 s): a navy corridor, gilt
+   frames under picture lamps, a black water floor with lilies, an arched
+   lily painting at the end. Scrolling walks forward.
+3. Three statements stand in the air and mirror in the water: "Light, not
+   things.", "One subject, every hour.", "His sight faded. He kept
+   painting." Each rises out of masks (about 1.5 s) with a small line under
+   it, and leaves by breaking into curled strokes.
+4. The arch grows until the lily painting fills the view.
+5. Black end screen: a quote, museum links, sources, "not affiliated",
+   the designer and "back to the garden".
 
 ## 4. Models and scenes
 
@@ -65,7 +74,12 @@ Esc closes a painting; "Back to the garden" at the end.
 
 ## 10. Page changes
 
-Painting opens as an overlay with the frame on a wall, about 1 s.
+Choosing a painting flies the camera to it (about 2 s): the frame squares up
+on its wall, the title builds at the left in the display face with date,
+medium, size and place, and two short paragraphs of its story arrive at the
+right behind a large first letter. "Close, Esc" top right; "hover the
+painting to bring it to life" at the foot. Closing turns back to the
+corridor at the same spot (about 1.5 s).
 
 ## 11. Buttons, links, cursor
 
@@ -132,5 +146,13 @@ A cheap version would be a carousel of paintings with captions.
 - Recipe: a simple corridor mesh, image planes, a mirror shader, a scroll
   camera. Client supplies the works and text.
 
-Missing: all-works view, phone gallery, hover-life effect, tablet,
-not-found.
+## Second look
+
+| Item | Result |
+| --- | --- |
+| Date | 2026-12-23 |
+| Frames read | desktop and phone film, sampled through, 1 to 10 a second |
+| Corrected | arrival, film length, third statement, detail view |
+| Not rechecked | colour values, type sizes, section 18 figures |
+| Unseen | all works, the hover-life effect, gallery on the phone |
+| Also unseen | sound by ear, not-found, tablet |
