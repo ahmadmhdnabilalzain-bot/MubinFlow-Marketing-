@@ -1,5 +1,6 @@
 // LEDGER 4rm, 4qp: the service's tick gives open support entries to
 // their seats, and a failing drafter never stops the tick.
+import { tryCounter } from "../../marketing/tests/marketing/try-counter-kit";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -20,10 +21,12 @@ describe("support answers by the clock", () => {
       const p = await open();
       await addClient(p, "demo-bakery");
       const store = p.ports.store;
-      const f = await marketingFileSupport({ store, now: () =>
+      const f = await marketingFileSupport({ limit: tryCounter(), store,
+        now: () =>
         "2026-12-20T09:00:00.000Z", fallbackClient: "demo-bakery" },
       { client: "demo-bakery", topic: "delivery",
-        email: "owner@placeholder.example", message: "Where is it?",
+        visitor: "v-1", email: "owner@placeholder.example",
+          message: "Where is it?",
         lang: "en" });
       expect(f.ok).toBe(true);
       const seen: string[] = [];

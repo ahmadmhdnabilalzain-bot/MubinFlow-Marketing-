@@ -5,6 +5,7 @@ export {
   type ConnectorId, type HostConfig, type HostConfigInput,
 } from "./config";
 export { ledgerService, type PlatformLedger } from "./ledger";
+export { marketingPgTries } from "./try-counter";
 export { migrateAll, type Migrated } from "./migrate";
 export { partBook, type Part, type PartReport, type PartState }
   from "./parts";
