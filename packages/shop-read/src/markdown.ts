@@ -13,7 +13,7 @@ export function profileMarkdown(p: ClientProfile): string {
   const c = p.counts;
   const L: string[] = [`# Client profile: ${p.host}`, "",
     `Read on ${p.readAt.slice(0, 10)} from ${p.url} by ${p.method}.`
-    + (p.capped ? " The read stopped at the safety cap." : ""), "",
+    + (p.capped ? " The read is partial." : ""), "",
     "## What the shop sells", "",
     `${c.total} products: ${c.inStock} in stock, ${c.outOfStock} out of `
     + `stock, ${c.preOrder} pre-order, ${c.unknown} unknown. ${c.onSale} `
