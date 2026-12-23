@@ -12,7 +12,9 @@
 Times are from each recording's clock. Store folder `floema/`:
 A `-desktop.mp4` (main walk, 243 s), P `-phone.mp4` (18 s),
 C `...return-desktop.mp4` (586 s), Q `...return-phone.mp4`,
-T `...return-tablet.mp4`. Sizes are CSS px at 1920 wide.
+T `...return-tablet.mp4`; second visit D `floema-v2-desktop.mp4`
+(606 s, 2560 wide), U `-v2-phone.mp4` (79 s), V `-v2-tablet.mp4`
+(36 s). Sizes are CSS px at 1920 wide.
 
 ## 1. Page list
 
@@ -26,8 +28,12 @@ T `...return-tablet.mp4`. Sizes are CSS px at 1920 wide.
 | Jornal | articles with category filters |
 | not-found | a designed 404 with a way home |
 
-Search opens a field in the header (C 555 to 569); nothing was
-typed. Language switch (PT) and legal pages: not yet opened.
+Search opens a field in the header (C 555 to 569) with a close
+cross. The language switch lists English, Português (ticked), Español
+and Français. The privacy page (D 7:12) is numbered sections in one
+narrow column on cream, headed "Política". The footer also links
+recruitment, complaints book, terms, sales conditions, a reporting
+channel and two policies (phone menu, U 13).
 
 ## 2. Arrival
 
@@ -84,7 +90,10 @@ headline over products drawn in thin lines. Scrolling brings one
 e-bike charging post forward and turns it, drawn as line art, while
 three value statements pass, then a quote frames it, then the same
 post appears as a photograph with a product card. After that: a yellow
-quote from the manager and the material cube.
+quote from the manager and the material cube, then a viewpoint shown
+half in snow and half in sun with a handle that moves the split (D 6:40),
+a sentence with tiny product pictures set inside it, three pillars
+uncovered by yellow blinds (D 6:50) and a newsletter field.
 
 **Produtos** (A 180 to 214). One line of text, a row of nine filter
 tiles (five collections, four product kinds), a count ("... de 234
@@ -103,14 +112,19 @@ draws itself (A 237.7 to 238).
 
 ## 4. Models and scenes
 
-- The material cube: a real-time textured cube of recycled plastic
-  (dark, speckled), with an orange disc engraved with the name on one
-  face, turning by itself, about 12 s a turn, on a changing axis.
+- The material cube: a real-time textured cube (dark plastic, tan HPL,
+  grey steel), with a disc engraved with the name on one face, turning
+  by itself on a changing axis; the same view comes back about every
+  33 s (D 9:07, 9:40). A drag spins it with the pointer, a quarter turn
+  or more in 0.6 s (D 9:04.4 to 9:05.0).
 - The Sobre rock: a detailed scene of stone, plants and snow with soft
   daylight; whether it is real-time or film is not proven.
 - Line drawings of products that turn with the scroll.
 - Catalogue pictures and the product object: studio renders with one
-  soft shadow. The product page object stays still while scrolling.
+  soft shadow. The product page object does not move with the scroll;
+  on phone and tablet it turns into place as the page opens (about
+  1 s), then a round turn sign appears on it (U 58, V 18.3). Whether it
+  is a model or a run of pictures is not proven.
 - Hero thumbnails: flat pictures at different depths.
 
 ## 5. Materials, light, effects
@@ -132,11 +146,11 @@ subject one is in.
 
 ## 7. Type
 
-A grotesque sans for nearly everything (the files list Zimula for
-display). Measured: hero sentence about 45, product name about 45,
-chapter claim about 30, filter labels and specs under 15. Computed 11
-to 64 desktop, 11 to 33 phone. Headings are centred, two or three
-lines; they fade up.
+One web font, a variable file of the grotesque Zimula, used for
+everything (read from the style files). Measured: hero sentence about
+45, product name about 45, chapter claim about 30, filter labels and
+specs under 15. Computed 11 to 64 desktop, 11 to 33 phone. Headings are
+centred, two or three lines; they fade up.
 
 ## 8. Layout
 
@@ -153,9 +167,13 @@ caret. The pills touch at rest. Under the pointer one turns pale yellow
 and pulls away from its neighbour, a thin neck still joining them like
 a drop (A 178.30 to 178.40, 0.1 s); on dark pages the pills are
 yellow. A product has a "back to
-products" chip top left. Phone: logo, PT and one pill with menu lines
-and a search glass. Phone menu: not yet opened. Footer:
-yellow, with line drawings.
+products" chip top left. Phone and tablet: logo, PT and one pill with
+menu lines and a search glass. The phone menu fades in over the page in
+0.7 s (U 12.0 to 12.7): the button turns into a dark cross, a search
+field drops from the top, then the four page names arrive one after
+another, the current one marked by an arrow, and small legal links sit
+at the foot. It closes in 0.4 s (U 19.0 to 19.4). Footer: yellow, with
+line drawings.
 
 ## 10. Page changes
 
@@ -174,26 +192,31 @@ yellow, with line drawings.
 | item | at rest | pointer or press | time |
 | --- | --- | --- | --- |
 | nav pill | white | pale yellow, necks | 0.1 s |
+| "see products" | icon and label touch | they part, a neck joins | 0.3 s |
 | Deny | outline | box fades | 0.2 s |
 | product card | cream | its tag fills with colour | 0.13 s |
+| filter tile | picture tile | outline and cross, grid reloads | 1 s |
+| floating filter | white pill | hand only; opens a panel, dims page | |
+| colour dots | dots | hand only, no other change | |
+| catalogue card | card | a small "Descarregar" tip | |
 | files and codes rows | tinted bar | a shade darker | 0.1 s |
-| filter button | floating pill | hover not filmed | |
-| "see products" | white pill | hover not filmed | |
-| timeline | years | a round "drag" cursor | |
-| colour dots | dots | hover not filmed | |
+| timeline | years | a round "drag" cursor, drags | |
+| timeline arrows | arrows | hand and a small tip, steps a year | |
 
-Elsewhere the system pointer.
+Times on D: "see products" 1:53.4 to 1:53.7; dots 0:31.5; filter pill
+0:39.3. Elsewhere the system pointer.
 
 ## 12. Play
 
-Filter by collection or type; open a product; open references and
-files. The material cube turns by itself; the pointer was held over
-each of its three swatches (plastic, HPL, steel, C 456 to 511) and
-the list did not change: a click on a swatch has not yet been tried.
-A thin arc grows round its ring (C 492 to 520); it may be what
-changes the material. The writer read a drag as tipping the cube:
-to be tried again. The timeline offers a
-drag; not yet dragged.
+Filter by collection or type (choosing Urban shows 51 of 234 and four
+sub-filters; the floating pill opens the same lists); open a product;
+open references and files. The material cube changes material by itself
+on the first pass, about 11 s each, as a thin arc fills its ring (D 6:05
+plastic, 6:17 HPL, 6:28 steel). On a later pass it stayed on HPL from
+8:33 to the end at 10:05; why is unseen. Clicks and a 1.2 s press on the
+steel and dark swatches and on the word for steel changed nothing. A
+drag spins the cube. The timeline drags (D 4:40 to 4:52, to 2023 and
+2021) and its arrows step a year at a time.
 
 ## 13. Pictures and film
 
@@ -203,12 +226,13 @@ for the catalogue; large in-use photographs under each product.
 
 ## 14. Sound
 
-No switch is offered anywhere. C carries sound from 29 to 314 s (the
-Sobre and film part) and again from 447 to 574 s; A is silent but for
-its last second. Levels: a quiet bed of about -44 dB mean on Sobre and
-Sustentabilidade, none on Journal (the writer's reading). From the
-spectrum, not heard: steady tones with a repeating chirp, as of an
-outdoor ambience.
+No sound switch is offered anywhere. Sound comes in stretches: on C from
+29 to 314 s and 447 to 574 s; on D from 4:28 to 5:11 (the company page,
+about -49 dB mean) and from 8:52 to the end (the cube section, about
+-44 dB mean), with one brief blip at 7:11. Phone and tablet recordings
+are silent throughout. From levels and the spectrogram, not by ear: a
+quiet bed of held low tones with regular high chirps, like an outdoor
+ambience with birds.
 
 ## 15. Words
 
@@ -229,19 +253,28 @@ same collection. No price. One click from product to request.
 Same order in one column: flying thumbnails and sentence; the town
 chapter rises over them as a tall photograph with chip, claim, button
 and a catalogue card that slides in last (P 2.2 to 9.6). The header is
-logo, language and one menu-and-search pill. Sustainability
-stacked, the line drawing tall behind the statements, the cube smaller
-and still turning, with "saber mais". The 404 is stacked. Frame rate
-on the test machine 60. Tablet (T, 1024 wide): the quote band and the
-hero with flying photographs, laid out as the desktop in one column.
-Products and product page were not filmed on phone or tablet.
+logo, language and one menu-and-search pill. Sustainability stacked, the
+line drawing tall behind the statements, the cube smaller and still
+turning, with "saber mais". The 404 is stacked. Products (U): two
+columns with a wide card every third row, a floating filter button that
+raises a white sheet of five colour collections and four kinds (opens
+0.3 s, closes 0.5 s). A tap on a card fills its tag, then the product
+page slides up (0.5 s): object, chip, name, text, "request information",
+line drawings, a size toggle 3 or 4, dimensions, display options and a
+list of 13 named plate colours. Tablet (T, V; 1024 wide): the home quote
+band and flying photographs as on desktop in one column; products and
+the product page as on phone, wider.
 
 ## 18. Speed
 
-First picture 1.1 s desktop, 0.5 s phone; load 3.2 and 2.5 s. First
-load 18.6 MB desktop, 18.9 MB phone; no model files; 3 canvases; home
-16 527 px high (the writer's figures). Frames a second on the cube
-and Sobre scenes: not yet read.
+First picture 1.1 s desktop, 0.5 s phone; load 3.2 and 2.5 s. First load
+18.6 MB desktop, 18.9 MB phone; no model files; 3 canvases; home
+16 527 px high (first visit). Products page on the second visit: 17.2 MB
+desktop and phone, 93 requests, of which 14.3 MB data requests and
+1.3 MB script; first picture 0.4 s. Frames a second 61 desktop, 60 phone
+and tablet. Built with Nuxt (Vue), three.js r181, GSAP with
+ScrollTrigger and Lenis smooth scrolling; pictures from Sanity's image
+store; a Cookiebot consent box (read from the page's own files).
 
 ## 19. The owner's words
 
@@ -281,24 +314,30 @@ wipes on scroll; a textured cube with one directional light and a slow
 turn; line art exported from the product drawings. The client supplies
 photographs, drawings, material samples and specifications.
 
-## Where this stands
+## Second look
 
-Second look by check-12, 2026-12-23. Not marked `studied`.
+Second look by check-12, finished by w-study-close (r21), 2026-12-23.
+Not marked `studied`.
 
-Sheets seen of made, counted by `tools/sheets-seen.mjs` (which takes
-no sheet opened with more than eight others): main walk desktop 88
-of 97 (089 to 097 to be opened again) and phone 6 of 6, ten a second
-(the two sound pictures not opened); return desktop 0 of 30, phone
-0 of 4, tablet 0 of 1. They were opened more than eight at once, so
-what this text takes from them (Sobre, Sustentabilidade, Jornal, the
-404, the cube) is to be checked against them again. Close-ups: 5 of 9.
+Sheets seen of made, counted by `tools/sheets-seen.mjs`, at most eight
+opened at once (counts include the sound pictures): main walk desktop
+98 of 98 sheets, phone 7 of 7 sheets; return desktop 30 of 30 sheets,
+phone 4 of 4 sheets, tablet 1 of 1 sheets; second visit desktop 31 of 31
+sheets (one picture a second), phone 9 of 9 sheets, tablet 5 of 5
+sheets. Hovers on the second visit were cut at thirty a second.
 
-Corrected: About, Sustainability, Journal, not-found and the material
-cube were missing from the first text; page changes and pill hover.
+Corrected on these looks: company, sustainability, journal, not-found
+and the cube were missing from the first text; the menus, language list,
+privacy page, products on phone and tablet, hovers, timeline drag, cube
+drag, sound, frame rate and libraries were added.
 
-Still open: click on the cube's swatches and drag of the cube; timeline
-drag; phone menu; search typing; language switch; legal pages; products
-and product page on phone and tablet; hovers on dots, filter and "see
-products"; frame rate; the kind of sound.
+Unseen:
+- Search results and the newsletter's answer: the visit tool types into
+  no form, and nothing is sent.
+- The catalogue files: nothing is downloaded.
+- Legal pages other than privacy: only their links were seen.
+- Why the cube stopped changing material on the later pass.
+- Whether a drag turns the product object on phone or tablet: the sign
+  was seen only on the recordings, after the visit had ended.
+- The sound by ear: levels and spectrogram only.
 
-Next step: one visit for those points, then `site-study-pass`.
