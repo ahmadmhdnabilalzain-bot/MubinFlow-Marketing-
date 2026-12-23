@@ -18,7 +18,8 @@
     {
      "name": "Messenger by Abeto",
      "url": "https://messenger.abeto.co/",
-     "studied": null
+     "studied": null,
+     "studio": "Abeto"
     },
     {
      "name": "Star Atlas",
@@ -27,13 +28,15 @@
     },
     {
      "name": "Tracing Art",
-     "url": null,
-     "studied": null
+     "url": "https://www.getty.edu/tracingart/",
+     "studied": null,
+     "studio": "Getty with Resn"
     },
     {
      "name": "Siena Film Foundation",
-     "url": null,
-     "studied": null
+     "url": "https://siena.film/",
+     "studied": null,
+     "note": "award and studio pages disagree on the credit"
     }
    ]
   },
@@ -43,8 +46,9 @@
    "references": [
     {
      "name": "Forge Automotive",
-     "url": null,
-     "studied": null
+     "url": "https://forgeautomotive.co.uk/",
+     "studied": null,
+     "studio": "Joe Ben Taylor"
     },
     {
      "name": "Rivian",
@@ -53,8 +57,9 @@
     },
     {
      "name": "Lightship",
-     "url": "https://lightshiprv.com/",
-     "studied": null
+     "url": "https://www.lightshiprv.com/",
+     "studied": null,
+     "studio": "Locomotive with Manual"
     },
     {
      "name": "Pebble",
@@ -75,27 +80,34 @@
     {
      "name": "Hubtown",
      "url": "https://hubtown.co.in/",
-     "studied": null
+     "studied": null,
+     "studio": "Unseen Studio"
     },
     {
      "name": "BBF",
      "url": "https://bbf.com/",
-     "studied": null
+     "studied": null,
+     "studio": "Immersive Garden"
     },
     {
      "name": "Explore Primland",
-     "url": "https://ownprimland.com/",
-     "studied": null
+     "url": "https://explore.ownprimland.com/",
+     "studied": null,
+     "studio": "Outpost",
+     "note": "ownprimland.com is the separate sales site"
     },
     {
      "name": "Springs",
-     "url": null,
-     "studied": null
+     "url": "https://springs.estate/",
+     "studied": null,
+     "studio": "Vide Infra"
     },
     {
      "name": "Casa Momo",
-     "url": null,
-     "studied": null
+     "url": "https://www.casamomo.at/",
+     "studied": null,
+     "studio": "Lucas Roßmann",
+     "note": "the Graz apartments, not the Haarlem studio of that name"
     }
    ]
   },
@@ -105,28 +117,35 @@
    "references": [
     {
      "name": "Cartier Watches & Wonders",
-     "url": null,
-     "studied": null
+     "url": "https://www.cartier.com/en-fr/watchesandwonders",
+     "studied": null,
+     "studio": "Immersive Garden",
+     "note": "the 2026 edition"
     },
     {
      "name": "Cartier, Le Choeur des Pierres",
-     "url": "https://www.cartier.com/",
-     "studied": null
+     "url": "https://www.cartier.com/en-fr/lechoeurdespierres",
+     "studied": null,
+     "studio": "makemepulse"
     },
     {
      "name": "Gucci Dive",
-     "url": "https://www.gucci.com/",
-     "studied": null
+     "url": null,
+     "studied": null,
+     "studio": "Gucci with AQuest",
+     "note": "gucci.com refuses automated visits; award pages only"
     },
     {
      "name": "Moncler Grenoble",
      "url": null,
-     "studied": null
+     "studied": null,
+     "note": "moncler.com refuses automated visits; no case page found"
     },
     {
      "name": "Dior Sauvage and Parfums",
-     "url": "https://www.dior.com/",
-     "studied": null
+     "url": null,
+     "studied": null,
+     "note": "dior.com refuses automated visits; no case page found"
     }
    ]
   },
