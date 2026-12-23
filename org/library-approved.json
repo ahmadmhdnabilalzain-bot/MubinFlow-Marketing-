@@ -1,0 +1,10 @@
+{
+ "ledger": "5ad",
+ "note": [
+  "Designs that entered the library after 23 December 2026. Each row:",
+  "kind, id, job, made (call ids), pictures (call ids), shows, review",
+  "(call, passed) and yes (the owner's words, quoted in the ledger).",
+  "tools/lib/library-door.mjs reads every call in the job's usage."
+ ],
+ "designs": []
+}

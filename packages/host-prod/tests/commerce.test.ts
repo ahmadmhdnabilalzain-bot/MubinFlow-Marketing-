@@ -17,15 +17,16 @@ const open = { "1": [{ from: "09:00", to: "12:00" }],
 const settings = (account?: string) => ({
   booking: { service: { en: "Consultation", ar: "استشارة" }, open,
     closed: [], durationMin: 60, bufferMin: 0 },
-  shop: { seller: "Demo Bakery", products: [{ id: "cake",
+  shop: { seller: "Demo Bakery", vat: "included", products: [{ id: "cake",
     name: { en: "Cake", ar: "كعكة" }, priceFils: 5000, stock: 2 }],
-  delivery: { dubai: 1500 }, refund: { en: "7 days.", ar: "٧ أيام.",
+  delivery: { dubai: 1500 }, returns: { en: "7 days.", ar: "٧ أيام.",
     windowDays: 7 }, ...(account ? { account } : {}) },
 });
 
 async function world(deps: CommerceDeps = {}, account?: string) {
   const now = hand(at - 20 * 3_600_000);
-  const h = await host(await freshDb(), { now });
+  const h = await host(await freshDb(), { now },
+    { app: { origin: "https://app.example.ae" } });
   expect(await saveSettings(h, CLIENT, settings(account))).toEqual(
     { ok: true });
   const door = commerceDoor(h, deps);
@@ -143,6 +144,7 @@ describe("the shop door", () => {
       await commerceSweep(w.h, deps);
       expect((await w.call("shop")).text).not.toContain("Sold out");
       bank.settle("rec_1", "paid");
+      await commerceSweep(w.h, deps);
       const back = await w.call(`shop/order/${orderId(2)}`);
       expect(back.text).toContain("Your payment is being returned");
       expect(bank.calls.filter((c) => c.call === "refund")).toHaveLength(1);
@@ -154,6 +156,14 @@ describe("the shop door", () => {
       order: "00000001-0000-4000-8000-000000000000" });
     expect(r.status).toBe(200);
   });
+
+  it("sweeps the other clients past a record that no longer reads",
+    async () => {
+      const w = await world();
+      await w.h.db.query("insert into host_kv values "
+        + "('svc/commerce-settings', 'broken', '{}', 'x')");
+      await expect(commerceSweep(w.h)).resolves.toBeUndefined();
+    });
 
   it("never uses a door that is not the client's", async () => {
     const ours = recordedDoor("acct-ours");
@@ -167,6 +177,7 @@ describe("the shop door", () => {
     const w = await world();
     const page = await w.call("shop?lang=ar");
     // until both review tiers pass, the page is wholly English
-    expect(page.text).toMatch(/<html lang="(en" dir="ltr|ar" dir="rtl)"/);
+    // these words have not passed the gate: the page is wholly English
+    expect(page.text).toContain('<html lang="en" dir="ltr">');
   });
 });

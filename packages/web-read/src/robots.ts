@@ -1,27 +1,36 @@
 // robots.txt of a host: asked once a run, obeyed by crawl and map.
-// The rules are parsed by the look package's reader (RFC 9309).
-import { parseRobots, robotsAllowed } from "@payroll/marketing-site-look";
-import { safeFetch, type SafeOptions } from "./safe";
+// What an answer means is the look package's one rule (RFC 9309).
+import { parseRobots, readStatus, robotsAllowed, robotsFor }
+  from "@payroll/marketing-site-look";
+import { Refusal, safeFetch, type SafeOptions } from "./safe";
 import { TOKEN } from "./types";
 
-type Robots = ReturnType<typeof parseRobots>;
-const seen = new Map<string, Promise<Robots>>();
+type Read = { robots: ReturnType<typeof parseRobots>;
+  unreachable: boolean };
+const seen = new Map<string, Promise<Read>>();
 
-/** The parsed robots.txt of an origin; no file means all allowed. */
+function answer(status: number, text: string): Read {
+  return { robots: robotsFor(status, text), unreachable:
+    readStatus(status) === "unreachable-all-disallowed" };
+}
+
+/** The robots.txt of an origin; no file means all allowed, no answer
+ * or a server fault means nothing is, and is asked again next time. */
 export function robotsOf(origin: string, o: SafeOptions):
-  Promise<Robots> {
+  Promise<Read> {
   let p = seen.get(origin);
   if (p === undefined) {
     p = safeFetch(`${origin}/robots.txt`,
       { ...o, maxBytes: 512 * 1024, accept: "text/plain" })
       .then((r) => {
-        if (r.status >= 500) return parseRobots("User-agent: *\n"
-          + "Disallow: /");
-        return parseRobots(r.status < 300 ? r.body.toString("utf8") : "");
-      }).catch(() => {
-        // not remembered: one failed fetch does not open the site
+        const got = answer(r.status, r.body.toString("utf8"));
+        if (got.unreachable) seen.delete(origin);
+        return got;
+      }).catch((e: unknown) => {
         seen.delete(origin);
-        return parseRobots("");
+        // the guard's own refusal keeps its own reason
+        if (e instanceof Refusal) throw e;
+        return answer(0, "");
       });
     seen.set(origin, p);
   }
@@ -31,9 +40,9 @@ export function robotsOf(origin: string, o: SafeOptions):
 /** Whether our token may read the page; the sitemaps it names. */
 export async function robotsCheck(url: string, o: SafeOptions) {
   const u = new URL(url);
-  const r = await robotsOf(u.origin, o);
-  return { ok: robotsAllowed(r, TOKEN, u.pathname + u.search),
-    sitemaps: r.sitemaps };
+  const { robots, unreachable } = await robotsOf(u.origin, o);
+  return { ok: robotsAllowed(robots, TOKEN, u.pathname + u.search),
+    unreachable, sitemaps: robots.sitemaps };
 }
 
 /** Forgets what was asked (tests). */

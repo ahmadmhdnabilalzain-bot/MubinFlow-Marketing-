@@ -47,6 +47,12 @@ export interface Booking {
   status: BookingStatus; calendarId?: string;
   /** Events of an earlier time the calendar has not yet let go. */
   stale?: string[];
+  confirmedAt?: string;
+  confirmKey?: string;
+  from?: string;
+  madeAt?: number;
+  /** Times moved, so each move has its own message. */
+  changes?: number;
 }
 
 /** A named hold: the booking is kept, not confirmed, and says why. */

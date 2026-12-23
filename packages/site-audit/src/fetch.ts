@@ -2,7 +2,7 @@
 // request a second to a host, robots.txt asked first for our agent,
 // public addresses only (judged at every redirect hop), bytes capped.
 // Nothing is sent but a read: no forms, no log-in, no purchase.
-import { allowed as robotsAllowed, parseRobots, type Robots }
+import { allowed as robotsAllowed, robotsFor, type Robots }
   from "../../site-look/src/audit-robots";
 import { pace } from "../../web-read/src/pace";
 import { judge } from "../../web-read/src/safe";
@@ -35,14 +35,11 @@ export class Fetcher {
     let p = this.cache.get(origin);
     if (p === undefined) {
       p = this.rawGet(`${origin}/robots.txt`, "GET", 512 * 1024)
-        .then((r): RobotsInfo => {
-          const ok = r.status >= 200 && r.status < 300;
-          const barred = r.status >= 500;
-          return { status: r.status, text: ok ? r.body : null,
-            robots: parseRobots(barred ? "User-agent: *\nDisallow: /"
-              : ok ? r.body : "") };
-        }, (): RobotsInfo => ({ status: 0, text: null,
-          robots: parseRobots("User-agent: *\nDisallow: /") }));
+        .then((r): RobotsInfo => ({ status: r.status,
+          text: r.status >= 200 && r.status < 300 ? r.body : null,
+          robots: robotsFor(r.status, r.body) }),
+        (): RobotsInfo => ({ status: 0, text: null,
+          robots: robotsFor(0, "") }));
       this.cache.set(origin, p);
     }
     return p;

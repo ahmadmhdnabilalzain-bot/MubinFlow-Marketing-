@@ -72,7 +72,9 @@ function priceLines(cart: Cart, catalog: Catalog): Result<Order["lines"]> {
 
 /** The same order asked again, or another one under its id. */
 function asAsked(had: Order, cart: Cart, buyer: Buyer): Result<Order> {
-  return sameLines(had.lines, cart.lines) && had.buyer.phone === buyer.phone
+  const same = (["name", "phone", "email", "emirate", "address"] as const)
+    .every((k) => had.buyer[k] === buyer[k]);
+  return sameLines(had.lines, cart.lines) && same
     ? ok(had) : fail("order-exists", `order ${had.id} is another order`);
 }
 

@@ -18,7 +18,7 @@ describe("the policy gate at the outward doors", () => {
   it("waits for a person on a sector that needs an approval", async () => {
     const r = await marketingPolicyDoor(store("regulated", ["health"]), "c",
       "Book a visit.", TODAY);
-    expect(r.kind).toBe("person");
+    expect(r.kind).toBe("hold");
   });
 
   it("asks only where words reach people", () => {

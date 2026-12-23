@@ -8,6 +8,7 @@ import path from "node:path";
 import { flickerIndex } from
   "../skills/generation-specialist/scripts/flicker-index.mjs";
 import { adFit } from "../skills/sound-designer/scripts/ad-fit.mjs";
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const read = (p) => fs.readFileSync(p, "utf8");
 const UNITS = [
@@ -26,7 +27,7 @@ for (const u of UNITS) {
     .map((n) => `${u.dir}/${n}.md`);
 
   test(`${u.map}: every file has a Choosing part and a run record`, () => {
-    for (const f of files.filter((x) => !x.endsWith("index.md"))) {
+    for (const f of nonEmpty(files.filter((x) => !x.endsWith("index.md")))) {
       const t = pk(f);
       assert.match(t, /Choosing|Quality gate/, `${f} lacks Choosing`);
       assert.match(t, /What was run, and what was not|## Steps/, f);

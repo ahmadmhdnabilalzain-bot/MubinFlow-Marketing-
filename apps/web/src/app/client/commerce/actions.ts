@@ -19,7 +19,13 @@ export async function saveCommerce(form: FormData) {
   const { h, m, client } = await mine();
   const had = await m.readSettings(h, client);
   const r = await m.saveSettings(h, client,
-    settingsOf(form, had?.shop?.account));
+    settingsOf(form, had));
+  // a refused save keeps everything typed
+  if (!r.ok) {
+    await m.saveDraft(h, client, Object.fromEntries([...form]
+      .filter(([k]) => !k.startsWith("$"))
+      .map(([k, v]) => [k, String(v)])));
+  }
   redirect(r.ok ? `${PAGE}?r=saved`
     : `${PAGE}?field=${encodeURIComponent(r.field)}`);
 }
@@ -28,6 +34,14 @@ export async function actOnBooking(form: FormData) {
   const { h, m, client } = await mine();
   const r = await m.cancelBooking(h, client, String(form.get("id")));
   redirect(r.ok ? PAGE : `${PAGE}?e=1`);
+}
+
+export async function confirmIt(form: FormData) {
+  const { h, m, client } = await mine();
+  const kind = form.get("kind") === "booking" ? "booking" : "order";
+  const ok = await m.confirmByOwner(h, client, kind,
+    String(form.get("id")));
+  redirect(ok ? PAGE : `${PAGE}?e=1`);
 }
 
 export async function actOnOrder(form: FormData) {

@@ -26538,7 +26538,11 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"Email is. Management@quotesdone.com\""
+    "Owner sent the trade licence and the invoice e-mail ",
+    "address (kept on the host only, never here). Licence: DET ",
+    "Dubai Trader Licence 1633275, trade name QuotesDone ",
+    "Technologies / كوتس دن للتكنولوجيا, expires 2027-06-24. ",
+    "The document holds per"
    ],
    "applies": [
     "process"
@@ -29258,6 +29262,45 @@
    "also": [
     "tools/app-look.test.mjs",
     "tools/app-look-carried.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ad",
+   "source": {
+    "ledger": "5ad",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"what are these? didnt i say all pictures have to be ",
+    "generated and we dont use such cheap quality\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/library-door.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ae",
+   "source": {
+    "ledger": "5ae",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"stop worrying about the date deadline. we will work ",
+    "contiuously till you give me the app i want\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/ledger-map.test.mjs"
    ],
    "kinds": "all"
   },

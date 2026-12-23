@@ -27,7 +27,10 @@ export function marketingPlanCalendar(
   plan: MarketingProjectPlanBody): MarketingCalendar {
   const c = plan.calendar;
   return { weekend: c.weekendRule.map((d) => DAYS.indexOf(d)),
-    holidays: [...c.holidays.flatMap((h) => h.dates), ...c.daysRemoved] };
+    holidays: [...c.holidays.flatMap((h) => h.dates), ...c.daysRemoved],
+    ...(c.opens ? { opens: c.opens } : {}),
+    ...(c.announcements ? { announced: c.announcements.map((a) =>
+      ({ ...a, country: "ae" as const })) } : {}) };
 }
 
 /** The plan scheduled forward from its window start, or null when it

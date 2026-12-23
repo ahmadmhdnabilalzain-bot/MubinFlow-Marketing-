@@ -37,6 +37,8 @@ export type MarketingSilenceActionFacts = {
   /** When the client was first shown it. */
   shownAt?: string | undefined;
   now: string;
+  /** The date the client was told; "never": told it will not. */
+  toldUntil?: string | undefined;
   /** The client's setting; the default when unset. */
   window?: MarketingSilenceWindow | undefined;
   /** True unless the licence verdict is a plain no. */
@@ -99,7 +101,10 @@ export function marketingSilenceOnAction(f: MarketingSilenceActionFacts):
   if (!Number.isFinite(from) || !Number.isFinite(now) || now < from) {
     return no("bad-time");
   }
-  const at = from + win * 3_600_000;
+  // told it will not: they are shown the new date before it counts
+  if (f.toldUntil === "never") return no("not-shown");
+  const at = Math.max(from + win * 3_600_000,
+    f.toldUntil === undefined ? 0 : Date.parse(f.toldUntil));
   const last = f.notAfter === undefined ? Infinity : Date.parse(f.notAfter);
   if (at > last || now > last) return no("lapsed");
   if (now <= at) return no("not-yet");
@@ -119,8 +124,12 @@ export function marketingSilenceWhen(f: MarketingSilenceActionFacts):
     return { never: "bad-window", message: MESSAGE["bad-window"] };
   }
   const win = hoursOf(w);
-  const from = Date.parse(f.shownAt ?? f.now);
-  const at = from + win * 3_600_000;
+  // told "never" before: the new window runs from this showing
+  const from = Date.parse(f.toldUntil === "never" ? f.now
+    : f.shownAt ?? f.now);
+  const at = Math.max(from + win * 3_600_000,
+    f.toldUntil === undefined || f.toldUntil === "never" ? 0
+      : Date.parse(f.toldUntil));
   if (f.notAfter !== undefined && at > Date.parse(f.notAfter)) {
     return { never: "lapsed", message: "Its latest time comes first, so it "
       + "will lapse." };

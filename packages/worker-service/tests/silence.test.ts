@@ -92,6 +92,12 @@ describe("silence approves a piece", () => {
       // back to the first window of 48 hours (4ft); 24 is lifted to it
       c.hours(16);
       await rec.put("client-rules", CLIENT, { silenceHours: 24 });
+      // they were told nothing goes without their answer: the new
+      // window runs from the notice that says otherwise
+      expect((await s.tick()).silence).toEqual([]);
+      c.hours(47);
+      expect((await s.tick()).silence).toEqual([]);
+      c.hours(2);
       const r = await s.tick();
       expect(r.silence.length).toBeGreaterThan(0);
       expect(r.silence.every((x) => x.kind === "client-approve"
@@ -112,6 +118,22 @@ describe("silence approves a piece", () => {
       // the next tick lets the document go on, still by the same rule
       await s.tick();
       expect((await piece(p))?.status).toBe("released");
+      await p.close();
+    }, 300_000);
+
+  it("a shorter choice never brings the told window forward",
+    async () => {
+      const { p, c } = await atThePieces(false);
+      const { rec, s } = service(p);
+      await rec.put("client-rules", CLIENT, { silenceHours: 72 });
+      await s.tick();
+      c.hours(9);
+      await rec.put("client-rules", CLIENT, { silenceHours: 48 });
+      await s.tick();
+      c.hours(51);
+      expect((await s.tick()).silence).toEqual([]);
+      c.hours(13);
+      expect((await s.tick()).silence.length).toBeGreaterThan(0);
       await p.close();
     }, 300_000);
 

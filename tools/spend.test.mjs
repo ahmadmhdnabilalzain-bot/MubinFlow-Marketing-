@@ -8,7 +8,7 @@ import path from "node:path";
 import { beforeEach, test } from "node:test";
 import { gatedCommand, readUsageRaw, withUsage, writeCap }
   from "./lib/usage.mjs";
-import { importLines, readSpend, utcDay } from "./lib/spend.mjs";
+import { importLines, readSpend, dubaiDay } from "./lib/spend.mjs";
 import { missing, summarise } from "./lib/spend-report.mjs";
 import { compare, fetchUsage } from "./lib/spend-fal.mjs";
 
@@ -40,7 +40,7 @@ test("a gated call writes a spend line beside its usage line",
     assert.equal(ok.session, "sess-1");
     assert.equal(ok.job, "INT-test");
     assert.ok("branch" in ok && "service" in ok && ok.units.tokensIn);
-    assert.ok(fs.existsSync(path.join(spend, `${utcDay(ok.at)}.jsonl`)));
+    assert.ok(fs.existsSync(path.join(spend, `${dubaiDay(ok.at)}.jsonl`)));
   });
 
 test("a failed call is in the ledger too", async () => {

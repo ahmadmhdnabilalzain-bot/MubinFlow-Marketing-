@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 18,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "3,826 of 3,826. The audit is closed only when every ",
@@ -5775,7 +5775,7 @@
   },
   {
    "id": "evals/film-producer/m10-questions.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "### P15 (selection) A hero film with a character that must ",
@@ -15169,7 +15169,7 @@
   },
   {
    "id": "org/client-arabic/en.json",
-   "rules": 6,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "\"Break the loop: each old address must end at \", ⏎ \"Each ",
@@ -21800,11 +21800,12 @@
   },
   {
    "id": "packages/contract/src/marketing-host-access.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Secrets port, never the token; the domain record is ",
-    "what the launch"
+    "what the launch ⏎ /** The host's non-secret facts, by ",
+    "field name; never a key. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22020,6 +22021,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-product-action.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* on their screen; \"never\" while they were told it will ",
+    "not. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-product-actions.test.ts",
+    "packages/contract/tests/marketing-product-c9.test.ts"
    ]
   },
   {
@@ -25578,7 +25593,7 @@
   },
   {
    "id": "packages/engine/src/marketing/silence-action.ts",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// by the rule: 48 hours unless the client chose longer, ",
@@ -26938,6 +26953,48 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/commerce-settings.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A record that no longer reads is no settings, never a ",
+    "crash that"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/commerce.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/commerce-shop.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// paid on delivery, and ours is never used."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/commerce-site.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* lookup that fails is logged and never holds the delivery ",
+    "back. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/config.ts",
    "rules": 5,
    "kinds": "all",
@@ -27631,6 +27688,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/team-notice.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// host's own notification, at most one message for each ",
+    "matter."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/team-notice.test.ts"
    ]
   },
   {
@@ -30865,12 +30935,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/queue-silence.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "/** The client's hours from their own setting: whole ",
-    "hours, \"never\", or ⏎ // Stamped only if the engine would ",
-    "then carry it out: a flag, an"
+    "/** The client's own setting: whole hours, \"never\", or ",
+    "absent for the ⏎ /** The date to keep for a screen shown ",
+    "at `now`: never earlier than"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36414,12 +36484,27 @@
    ]
   },
   {
+   "id": "packages/site-booking/src/store.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** Writes `b` only if the booking still stands as `seen`: ",
+    "false when"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-booking/src/types.ts",
    "rules": 1,
    "kinds": "website",
    "words": [
     "/** The client's own calendar. The package never owns one. ",
-    "*/"
+    "A connector"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36449,11 +36534,9 @@
     "/** 4jg: a custom cursor never replaces the native one on ",
     "touch or"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-check/tests/sample-quotes-gate.test.ts"
    ]
   },
   {
@@ -36523,11 +36606,9 @@
     "// In a right-to-left line the previous logical character ",
     "must sit to"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-check/tests/sample-quotes-gate.test.ts"
    ]
   },
   {
@@ -36961,6 +37042,20 @@
    "kinds": "website",
    "words": [
     "// Their mail records are never replaced."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/launch/host-check.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* sealed. `refuse` codes name the field that is wrong. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -41317,7 +41412,7 @@
    "check": "code",
    "evidence": [
     "packages/web-capture/tests/fixes.test.ts",
-    "packages/web-capture/tests/round2-robots.test.ts"
+    "packages/web-capture/tests/robots-unreachable.test.ts"
    ]
   },
   {
@@ -41448,7 +41543,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/web-read/tests/review-site.test.ts"
+    "packages/web-read/tests/review-site.test.ts",
+    "packages/web-read/tests/robots-unreachable.test.ts"
    ]
   },
   {
@@ -41919,6 +42015,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/client-told.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// sent), their setting can be read, and the window is ",
+    "their own, never ⏎ /** The messages that told the client ",
+    "of it; all must have gone. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/silence-told.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/clock-time.ts",
    "rules": 1,
    "kinds": "all",
@@ -42032,7 +42142,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-client.test.ts"
+    "packages/worker-service/tests/logo-client.test.ts",
+    "packages/worker-service/tests/silence-told.test.ts"
    ]
   },
   {
@@ -42207,7 +42318,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/order-timing.test.ts"
+    "packages/worker-service/tests/order-timing.test.ts",
+    "packages/worker-service/tests/team-matter.test.ts"
    ]
   },
   {
@@ -42217,6 +42329,21 @@
    "words": [
     "// leaves from here). Websites are never mailed this way ",
     "(4rm)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/promise.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never brings approval forward: what waits keeps the ",
+    "longest window it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -42803,6 +42930,22 @@
    "evidence": [
     "packages/worker-service/tests/social-month-kit.ts",
     "packages/worker-service/tests/social-order-kit.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-promise.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// matter for a campaign idea a \"never\" client has not ",
+    "picked. ⏎ /** A \"never\" client with no idea picked after ",
+    "two days is one matter"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

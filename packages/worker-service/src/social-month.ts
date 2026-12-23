@@ -115,15 +115,18 @@ export async function showMonth(c: Ctx) {
 /** The one mail that shows the month; queued once. */
 async function tellMonth(c: Ctx, count: number) {
   if (c.unread) return;
-  await tell(c, "month/preview", "preview",
-    lineFor(answerOf(c), "month-ready", { count }), monthLink(c));
+  if (!await tell(c, "month/preview", "preview",
+    lineFor(answerOf(c), "month-ready", { count }), monthLink(c))) return;
+  for (const p of c.rec.pieces) {
+    if (p.shownAt === c.rec.making?.shownAt) p.told = answerOf(c);
+  }
 }
 
 /** One reminder for the month, one note when silence approved it. A
  * month whose mail did not go is told again. */
 export async function monthSilence(c: Ctx, due: {
   remind: PieceState[]; approved: PieceState[]; since: string;
-  window: number }) {
+  window: number; hours: number | undefined }) {
   const at = c.rec.making?.shownAt;
   if (!at) return;
   if (await heardAt(c, "month/preview") === null) {
@@ -132,7 +135,7 @@ export async function monthSilence(c: Ctx, due: {
     if (n > 0) await tellMonth(c, n);
     return;
   }
-  const hours = answerOf(c);
+  const hours = due.hours ?? answerOf(c);
   const r = due.remind.length;
   if (r > 0) await tell(c, "month/reminder", "reminder", hours === null
     ? lineFor(null, "month-reminder", { count: r })

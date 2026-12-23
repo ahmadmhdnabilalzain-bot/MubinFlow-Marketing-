@@ -1,6 +1,7 @@
 // Live run (4kg) of a client's booking page and shop: two hosts, each
 // with its own pool, on one real PostgreSQL, through the public doors.
-// Stand-in payment door; nothing is sent. Needs MARKETING_PG_URL.
+// Stand-in payment door; nothing is sent. MARKETING_PG_URL names an
+// empty database.
 import { connectPg } from "@payroll/marketing-host-pg";
 import {
   createBooking, recordedCalendar, storedBookings,
@@ -35,9 +36,9 @@ const open = Object.fromEntries(["1", "2", "3", "4"].map((d) =>
 const settings = (account?: string, stock = 1) => ({
   booking: { service: { en: "Consultation", ar: ar("bookTitle") }, open,
     closed: [], durationMin: 30, bufferMin: 0 },
-  shop: { seller: "Demo Bakery", products: [{ id: "cake",
+  shop: { seller: "Demo Bakery", vat: "included", products: [{ id: "cake",
     name: { en: "Cake", ar: ar("shopTitle") }, priceFils: 5000, stock }],
-  delivery: { dubai: 1500 }, refund: { en: "7 days.", ar: ar("payDelivery"),
+  delivery: { dubai: 1500 }, returns: { en: "7 days.", ar: ar("payDelivery"),
     windowDays: 7 }, ...(account ? { account } : {}) },
 });
 

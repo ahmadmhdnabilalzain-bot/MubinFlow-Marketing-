@@ -6,6 +6,7 @@ import { cropCheck } from '../skills/creative-director/scripts/crop-check.mjs';
 import { gap } from '../skills/creative-director/scripts/budget-gap.mjs';
 import { plan } from '../skills/creative-director/scripts/rework-plan.mjs';
 import { hoursFit } from '../skills/creative-director/scripts/hours-fit.mjs';
+import { nonEmpty } from './lib/non-empty.mjs';
 import { ratio, matrix }
   from '../skills/creative-director/scripts/contrast.mjs';
 
@@ -114,7 +115,7 @@ test('stale phrases are gone pack-wide', () => {
     /add us as a partner/i, /share your login/i,
     /the managing director and the owner/i, /grants in writing/i,
     /goes to the owner in writing/i, /treats? a crop as free/i];
-  for (const f of walk(ROOT)) {
+  for (const f of nonEmpty(walk(ROOT))) {
     const t = fs.readFileSync(f, 'utf8');
     for (const re of stale) assert.ok(!re.test(t), `${f} has ${re}`);
   }

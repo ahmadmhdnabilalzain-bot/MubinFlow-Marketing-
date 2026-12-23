@@ -36,6 +36,20 @@ export function remaining(l: Ledger, catalog: Catalog): Catalog {
   return { ...catalog, products };
 }
 
+/** What the client still holds: their count less what was delivered. */
+export function onHand(l: Ledger, catalog: Catalog): Map<string, number> {
+  const now = restated(l, catalog);
+  return new Map([...catalog.products].map(([id, p]) => [id, Math.max(0,
+    p.stock - used({ ...now, taken: now.taken.filter((t) => t.gone) },
+      id))]));
+}
+
+/** The client states their count anew: it leaves out what has gone. */
+export const recount = (l: Ledger, catalog: Catalog): Ledger => ({
+  stated: Object.fromEntries([...catalog.products].map(([id, p]) =>
+    [id, p.stock])),
+  taken: l.taken.filter((t) => !t.gone) });
+
 type Line = { productId: string; qty: number };
 
 export const sameLines = (a: Line[], b: Line[]): boolean => {

@@ -31,11 +31,16 @@ export async function expireOrders(
   store: OrderStore, door: PayDoor | undefined, now: string,
 ): Promise<void> {
   for (const o of await store.all()) {
-    if (o.payment === "on-delivery") continue;
+    if (o.payment === "on-delivery") {
+      await releaseStock(store, o.id);
+      continue;
+    }
     if (o.state === "awaiting-payment" && age(o, now) >= HOLD_MIN * 60_000) {
       await expire(store, door, o, now);
     } else if (o.state === "cancelled" && o.payRef && door
       && age(o, now) < LATE_MS) {
+      await confirmPayment(store, door, o.id, now);
+    } else if (o.state === "awaiting-payment" && o.payRef && door) {
       await confirmPayment(store, door, o.id, now);
     }
     await releaseStock(store, o.id);

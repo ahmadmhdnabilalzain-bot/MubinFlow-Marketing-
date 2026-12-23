@@ -4,8 +4,8 @@
 // mount it, and leaves the no-script fallback in place when anything
 // fails. No request leaves the page except for the order's own files.
 import { detectEnv } from "@rt/capabilities";
-import { anythingMoves, installPause, pauseControl, type Words }
-  from "./pause";
+// the pause control comes with a page only when a block on it can move
+import type * as Pause from "./pause";
 
 export interface Done { dispose?: () => void }
 export type Adapter = (host: HTMLElement, props: Record<string, any>,
@@ -60,8 +60,9 @@ function stack() {
 }
 
 export function boot(adapters: Record<string, Adapter>,
-  shapes: Record<string, unknown>, words: Words = {}) {
-  installPause();
+  shapes: Record<string, unknown>, words: Pause.Words = {},
+  pause?: typeof Pause) {
+  pause?.installPause();
   stack();
   const query = matchMedia("(prefers-reduced-motion: reduce)");
   const w = (window as any).__mf = { reduced: query.matches, mounted: 0,
@@ -83,7 +84,8 @@ export function boot(adapters: Record<string, Adapter>,
         h.getAttribute("data-mf-state") === "mounted").length;
       w.done = true;
       // whatever moves by itself gets the visitor's pause control
-      pauseControl(!reduced && anythingMoves(hosts), words, hosts);
+      pause?.pauseControl(!reduced && pause.anythingMoves(hosts), words,
+        hosts);
     });
   };
   // a change made after mount (the visitor's own setting) is followed:

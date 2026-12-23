@@ -39,16 +39,21 @@ export function bookingOf(h: ProdHost, client: string, s: Saved) {
 /** The visitor's mail and the client's line about it. */
 export async function tellBooking(h: ProdHost, client: string,
   kind: "confirmed" | "changed" | "cancelled", b: Booking,
-  links: { change: string; cancel: string } | null) {
-  const en = message(kind, { ...b, lang: "en" }, links);
-  const ar = b.lang === "ar" ? message(kind, b, links) : undefined;
-  const id = `booking-${client}-${b.id}-${kind}-${b.start}`;
+  links: { change: string; cancel: string } | null, confirm?: string) {
+  // a booking not yet confirmed is held, and says how to confirm it
+  const as = confirm ? "held" : kind;
+  const en = message(as, { ...b, lang: "en" }, links);
+  const ar = b.lang === "ar" ? message(as, b, links) : undefined;
+  const ask = confirm ? `\n\nConfirm within 24 hours: ${confirm}` : "";
+  const id = `booking-${client}-${b.id}-${kind}-${b.changes ?? 0}`;
   await toVisitor(h, { id, client, to: b.contact, subject:
-    ar?.subject ?? en.subject, en: en.body,
-    ...(ar?.lang === "ar" ? { ar: ar.body } : {}) });
+    ar?.subject ?? en.subject, en: en.body + ask,
+    ...(ar?.lang === "ar" ? { ar: ar.body + ask } : {}) });
+  const call = b.contact.includes("@") ? ""
+    : "\nCall them: they left no email, so no message reaches them.";
   await toClient(h, { id: `${id}-client`, client,
     subject: `Booking ${kind}: ${when(b, "en")}`,
-    en: `${b.name}, ${b.contact}\n${when(b, "en")}` });
+    en: `${b.name}, ${b.contact}\n${when(b, "en")}${call}` });
 }
 
 export async function said(h: ProdHost, client: string, r: Result,

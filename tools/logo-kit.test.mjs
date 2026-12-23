@@ -55,6 +55,9 @@ test('the logo order kit is the full kit: signage and the file matrix',
 test('a stamp is refused until the client clears the wording', async () => {
   const s = cafeSheet(); s.wordingCleared = false;
   const kit = await makeKit(withSvg(), s);
+  // the rest of the kit is made; only the stamps are held back
+  assert.equal(kit.files.filter((f) => f.path === 'logo/route-lockup.svg')
+    .length, 1);
   assert.ok(!kit.files.some((f) => f.path.startsWith('stamp/')));
 });
 

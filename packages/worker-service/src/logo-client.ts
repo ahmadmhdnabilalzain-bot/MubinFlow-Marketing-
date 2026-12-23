@@ -12,6 +12,8 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
+import { clientTold } from "./client-told";
+import { rulesOf } from "./silence";
 import type { JobEnv } from "./jobs";
 import { logoState, PICK_CHANGE_MS } from "./logo-order";
 import type { LogoEvents } from "./logo-ports";
@@ -72,10 +74,17 @@ async function watchReview(e: JobEnv, ev: LogoEvents, say: Say,
     r = { shownAt: at, stage, reminded: false, round };
   }
   const file = await logoFileOf(e.records, client, order);
-  const v = marketingSilenceVerdict({ artifact: "design-deliverable",
-    step: "client-approve", shownAt: r.shownAt, now: at,
-    regulated: file?.regulated ?? true, stage });
-  if (v.approved) {
+  // silence counts only once every card's mail was really sent
+  const rules = await rulesOf(e.records, client, e.host.ports);
+  const heard = await clientTold(e.host.ports, e.records, client, {
+    base: `logo/${order}/kit/${tag}`, keys: cardDraftIds().map((id) =>
+      `logo/${order}/${id}/preview/${tagOf(stage, round)}`),
+    shownAt: r.shownAt, now: at });
+  const v = heard && marketingSilenceVerdict({ artifact:
+    "design-deliverable", step: "client-approve", shownAt: heard.since,
+  now: at, window: heard.window, regulated: file?.regulated ?? true,
+  stage });
+  if (v?.approved) {
     await ev.add(client, order, { kind: "accepted", at });
     await say(`silence/${tag}`, "stage", "silence", undefined,
       { hours: MARKETING_FIRST_WINDOW_HOURS });
@@ -83,7 +92,8 @@ async function watchReview(e: JobEnv, ev: LogoEvents, say: Say,
     && hoursSince(r.shownAt, at) >= MARKETING_REMINDER_HOURS) {
     r = { ...r, reminded: true };
     // a regulated client's silence never approves: its line says so
-    const regulated = file?.regulated ?? true;
+    const regulated = (file?.regulated ?? true)
+      || rules.silenceHours === "never";
     await say(`reminder/${tag}`, "reminder",
       regulated ? "reminder-regulated" : "reminder",
       logoPieceLink(order, "kit"), { hours: MARKETING_FIRST_WINDOW_HOURS });

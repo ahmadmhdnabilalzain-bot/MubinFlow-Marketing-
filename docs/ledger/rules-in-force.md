@@ -1617,9 +1617,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   trade license".
 - 4vk: "i already mentioned we dont have vat before". Correction to 4vj: no TRN
   is asked or shown (4io, 4ru).
-- 4vl: "Email is. Management@quotesdone.com". Licence: DET Dubai Trader Licence
-  1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا, expires
-  2027-06-24.
+- 4vl: Owner sent the trade licence and the invoice e-mail address (kept on the
+  host only, never here). Licence: DET Dubai Trader Licence 1633275, trade name
+  QuotesDone Technologies / كوتس دن...
 - 4vm: "Portal covers it dont worry" / "Ya i know about vat so dont worry". The
   licence activities are settled and VAT watching is the owner's; neither is
   raised again.
@@ -2056,3 +2056,13 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   make the screens; the faults the creative director still held on it are mended
   before he sees them, and no hand-made screen takes their place (4wx). He says
   yes to the finished screens before they go in.
+- 5ad: that batch is refused and none of it is joined. No worker session makes a
+  visual: a design enters the library only when our own seats made it with their
+  guides opened, its pictures were generated, the creative director passed it
+  and he said yes. A count is never a reason to add one; one finished design is
+  shown to him before a second is started.
+- 5ae: no date closes or rushes a unit and he is not asked about one again. The
+  work goes on without a break, in order of what a paying client needs, until he
+  says the app is what he wants; quality decides when a unit is done. Open rules
+  that had a date up to 31 December carry a later one for the check alone. It
+  does not lower 4yk or any other rule.

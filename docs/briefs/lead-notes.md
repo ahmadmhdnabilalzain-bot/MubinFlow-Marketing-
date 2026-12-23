@@ -4,6 +4,12 @@ What the next lead needs and cannot see in the code. HANDOVER.md holds
 the state; this file holds the how, the open points and the ideas. Keep
 it true at every handover (LEDGER 4zr).
 
+## Visuals (5ad)
+
+- Never give a worker session a design to make. Our own seats make every
+  visual, through the coded order; the lead briefs code only.
+- Show the owner one finished design before a second is started.
+
 ## Commands
 
 - Website run (unset TMPDIR first): NODE_USE_ENV_PROXY=1,

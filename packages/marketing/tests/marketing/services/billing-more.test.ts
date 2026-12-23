@@ -158,6 +158,8 @@ describe("no float holds money", () => {
   });
   it("takes no card number, expiry or code in its inputs", () => {
     const bad = /\b(cardNumber|expiry|cvv|cvc|securityCode)\b/;
+    expect(files.length).toBeGreaterThan(5);
+    expect("card: { cardNumber: string }").toMatch(bad);
     for (const f of files) {
       const text = readFileSync(new URL(f, dir), "utf8");
       expect(text).not.toMatch(bad);

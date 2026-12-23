@@ -5,6 +5,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { runScriptTests } from './lib/script-test.mjs';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
@@ -118,7 +119,7 @@ test("6 index links every file; one router item", () => {
 
 test("7 UAE only: no other country's regulator or market named", () => {
   const bad = /\b(GDPR|FCA|Ofcom|FTC|Saudi|Qatar|Kuwait|Egypt)\b/;
-  for (const f of readdirSync(LIB)) {
+  for (const f of nonEmpty(readdirSync(LIB))) {
     assert.ok(!bad.test(read(join(LIB, f))), `${f} names a foreign body`);
   }
 });

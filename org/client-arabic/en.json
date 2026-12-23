@@ -1386,6 +1386,17 @@
   "policy": "Policy"
  },
  "commerce": {
+  "confirmAsk": "Confirm your request",
+  "confirmYes": "Confirm",
+  "confirmedThanks": "Thank you. It is confirmed.",
+  "confirmNote": [
+   "Held for 24 hours. Confirm with the link in your ",
+   "mail, or wait for our call."
+  ],
+  "byShop": "The shop cancelled this order. Nothing was taken.",
+  "vatIncluded": "Prices include VAT.",
+  "vatNone": "No VAT is charged.",
+  "passed": "That booking has passed.",
   "email": "Email (optional)",
   "bookTitle": "Book a time",
   "free": "Free times",
@@ -1417,7 +1428,15 @@
   "back": "Back"
  },
  "commerce-owner": {
-  "pageTitle": "Bookings and orders",
+  "callThem": "Not confirmed. Call them to confirm.",
+  "confirm": "Confirm",
+  "noOrigin": [
+   "Your public pages are closed until we set the app ",
+   "address."
+  ],
+  "vatLabel": "Your prices",
+  "vatIncludedChoice": "Include VAT",
+  "vatNoneChoice": "I charge no VAT",
   "bookings": "Bookings",
   "noBookings": "No bookings yet.",
   "orders": "Orders",
@@ -1447,7 +1466,12 @@
   "productEn": "Name in English",
   "productAr": "Name in Arabic",
   "price": "Price in AED",
-  "stock": "In stock",
+  "stock": "All you hold",
+  "stockNote": [
+   "Stock is every unit you hold, counting those in orders not ",
+   "yet marked delivered. Type the new figure after you count or",
+   " restock."
+  ],
   "fees": "Delivery fee in AED",
   "refundEn": "Refund rule in English",
   "refundAr": "Refund rule in Arabic",

@@ -1,6 +1,6 @@
 // The public shop routes under /site/<client>/.
 import { randomUUID } from "node:crypto";
-import { money, type Cart } from "@payroll/marketing-site-shop";
+import { esc, money, type Cart } from "@payroll/marketing-site-shop";
 import type { ProdHost } from "./build";
 import { note, page, say, shopPage, type Ctx } from "./commerce-pages";
 import type { Saved } from "./commerce-settings";
@@ -23,33 +23,50 @@ const cartOf = (form: Record<string, string>): Cart => ({
 
 export async function shopFront(h: ProdHost, deps: CommerceDeps, c: Ctx,
   client: string, s: Saved, add: string | null): Promise<Response> {
-  const left = await shopStock(h, deps, client, s);
+  const left = await shopStock(h, client, s);
   return shopPage(c, s, { action: `${c.base}/shop/order`, order:
     randomUUID(), online: !!doorOf(deps, client, s), add,
   left: left.products });
 }
 
 /** The order's own page: what was placed and how it is paid. */
-export async function orderPage(h: ProdHost, deps: CommerceDeps, c: Ctx,
+export async function orderPage(h: ProdHost, c: Ctx,
   client: string, s: Saved, id: string, pay?: string): Promise<Response> {
-  const r = await orderState(h, deps, client, s, id);
+  const r = await orderState(h, client, id);
   if (!r.ok) {
     return note(c, say(c, "shopTitle"), "closedPage", `${c.base}/shop`, 404);
   }
   const o = r.value;
-  const state = o.state === "cancelled" ? "lapsed"
+  const state = o.state === "cancelled"
+    ? (o.cancelledBy === "shop" ? "byShop" : "lapsed")
     : o.state === "refunded" || o.state === "refund-requested" ? "late"
       : o.payment ? "payDelivery" : o.state === "awaiting-payment"
         ? "unpaid" : "paid";
-  const link = pay && o.state === "awaiting-payment"
-    ? `<p><a href="${pay}">${say(c, "payNow")}</a></p>` : "";
-  return page(c, say(c, "shopTitle"), `<p>${say(c, "placed", { id: o.id })}`
-    + `</p><p>${say(c, "orderTotal", { total: money(o.totalFils, c.lang) })}`
-    + `</p><p role="status">${say(c, state)}</p>${link}`);
+  // the pay address is kept on the order, so a reload still offers it
+  const url = pay ?? (o.payment ? undefined : o.payUrl);
+  const link = url && o.state === "awaiting-payment"
+    ? `<a class="act" href="${esc(url)}">${say(c, "payNow")}</a>` : "";
+  const lines = o.lines.map((l) => {
+    const p = s.shop!.products.find((x) => x.id === l.productId);
+    const what = esc(p?.name[c.lang] ?? l.productId);
+    return `<li><bdi>${l.qty} × ${what}</bdi>`
+      + ` — <bdi>${money(l.unitFils * l.qty, c.lang)}</bdi></li>`;
+  }).join("");
+  const placed = esc(say(c, "placed", { id: o.id }))
+    .replace(esc(o.id), `<bdi dir="ltr">${esc(o.id)}</bdi>`);
+  return page(c, say(c, "shopTitle"), `<p>${placed}</p>`
+    + `<div class="sum"><ul>${lines}</ul><p>${
+      say(c, "site-shop.delivery")}: ${money(o.deliveryFils, c.lang)}</p>`
+    + `<p><strong>${say(c, "orderTotal",
+      { total: money(o.totalFils, c.lang) })}</strong></p><p>${
+      say(c, s.shop!.vat === "included" ? "vatIncluded" : "vatNone")}</p>`
+    + `${o.payment && !o.confirmedAt && o.state === "awaiting-payment"
+      ? `<p>${say(c, "confirmNote")}</p>` : ""}</div>`
+    + `<p role="status">${say(c, state)}</p>${link}`);
 }
 
 export async function shopPost(h: ProdHost, deps: CommerceDeps, c: Ctx,
-  client: string, s: Saved, form: Record<string, string>):
+  client: string, s: Saved, form: Record<string, string>, from: string):
 Promise<Response> {
   const at = `${c.base}/shop`, title = say(c, "shopTitle");
   const long = Object.values(form).some((v) => v.length > 300);
@@ -57,11 +74,12 @@ Promise<Response> {
     return note(c, title, "badForm", at, 400);
   }
   const r = await orderNow(h, deps, client, s, form.order!, cartOf(form),
-    typed(form));
+    typed(form), from);
   if (!r.ok) {
+    if (r.code === "too-many") return note(c, title, "tooMany", at, 429);
     return note(c, title, r.code === "no-stock" ? "noStock" : "badForm", at,
       409);
   }
   const pay = "pay" in r ? String(r.pay) : undefined;
-  return orderPage(h, deps, c, client, s, r.value.id, pay);
+  return orderPage(h, c, client, s, r.value.id, pay);
 }

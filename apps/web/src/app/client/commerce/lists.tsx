@@ -7,7 +7,7 @@ import { Button, Card } from "../../../components/app";
 import { Empty } from "../../../components/states/empty";
 import type { Locale } from "../../../i18n/config";
 import type { ownerLists } from "../../../server/commerce-node";
-import { actOnBooking, actOnOrder } from "./actions";
+import { actOnBooking, actOnOrder, confirmIt } from "./actions";
 import type { Say } from "./words";
 
 type Lists = Awaited<ReturnType<typeof ownerLists>>;
@@ -33,7 +33,12 @@ export function Bookings({ list, say, locale }:
     {list.map((b) => <li key={b.id} className={ROW} data-testid="booking">
       <span><bdi>{b.name}</bdi> · <bdi dir="ltr">{b.contact}</bdi>
         <br /><span className="app-t-small">{when(b, locale)} ·{" "}
-          {say(b.status)}</span></span>
+          {say(b.status)}</span>
+        {!b.confirmedAt && b.status !== "cancelled" && <span
+          className="app-t-small block" data-testid="call">
+          {say("callThem")}</span>}</span>
+      {!b.confirmedAt && b.status !== "cancelled" && <Act action={confirmIt}
+        label={say("confirm")} fields={{ id: b.id, kind: "booking" }} />}
       {b.status !== "cancelled" && <Act action={actOnBooking}
         label={clientLine("site-booking.cancel")[locale]}
         fields={{ id: b.id }} />}
@@ -67,7 +72,11 @@ export function Orders({ list, say, locale, products }: {
             {say(stateOf(o))}<br />
             <bdi>{o.buyer.address}</bdi>,{" "}
             {clientLine(`site-shop.${o.buyer.emirate}`)[locale]}</span></span>
-        <span className="flex gap-2">
+        {cash && !o.confirmedAt && <span className="app-t-small w-full"
+          data-testid="call">{say("callThem")}</span>}
+        <span className="flex flex-wrap gap-2">
+          {cash && !o.confirmedAt && <Act action={confirmIt}
+            label={say("confirm")} fields={{ id: o.id, kind: "order" }} />}
           {(cash || o.state === "paid") && <Act action={actOnOrder}
             label={say("markDelivered")}
             fields={{ id: o.id, act: "delivered" }} />}
