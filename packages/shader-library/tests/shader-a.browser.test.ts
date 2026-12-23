@@ -43,6 +43,7 @@ const PLACES: [string, number, number, object, Box][] = [
   ["wide", 160, 90, {}, [.04, .3, .4, .65]],
   ["wide Arabic", 160, 90, { textSide: "right" }, [.6, .3, .96, .65]],
   ["narrow", 78, 140, {}, [.06, .05, .94, .28]],
+  ["tablet", 90, 106, {}, [.06, .05, .94, .28]],
 ];
 
 describe.skipIf(!has)("shader-a designs as used", () => {

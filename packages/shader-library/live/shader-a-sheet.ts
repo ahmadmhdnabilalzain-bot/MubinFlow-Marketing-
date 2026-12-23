@@ -1,12 +1,18 @@
 // Pictures of lane shader-a's looks as they are used: behind a headline,
 // English left and Arabic right, wide, tablet and phone.
 //   npx tsx live/shader-a-sheet.ts <out.jpg> [from] [to]
+// REAL=1 draws each at 1440, 768 and 390 px wide, then shrinks to fit.
 import { writeFileSync } from "node:fs";
 import { openLooks } from "./looks-bundle";
 import { ROWS_A, SPECS_A } from "../src/looks/shader-a";
 
 const [out, from = "0", to = "999"] = process.argv.slice(2);
 const rows = ROWS_A.slice(Number(from), Number(to));
+type Size = [w: number, h: number];
+const real = process.env["REAL"] === "1";
+const SIZES: Size[] = real ? [[1440, 810], [768, 900], [390, 760]]
+  : [[480, 270], [320, 270], [150, 270]];
+const SHOWN: Size[] = real ? [[480, 270], [230, 270], [139, 270]] : SIZES;
 const { browser, page, frame } = await openLooks();
 const uri = async (i: number, w: number, h: number, t: number,
   over: object) => `data:image/jpeg;base64,${(await frame(rows[i]!, over,
@@ -18,13 +24,16 @@ const cell = (src: string, w: number, h: number, cls: string,
 let html = "";
 for (let i = 0; i < rows.length; i++) {
   const t = SPECS_A[Number(from) + i]!.still ?? 2;
-  html += `<section><b>${rows[i]!.id}</b><div>`
-    + cell(await uri(i, 480, 270, t, {}), 480, 270, "l",
-      "Your headline sits here")
-    + cell(await uri(i, 320, 270, t + 2.7, { textSide: "right" }), 320,
-      270, "r", "العنوان هنا")
-    + cell(await uri(i, 150, 270, t, {}), 150, 270, "p", "Headline here")
-    + "</div></section>";
+  const words = ["Your headline sits here", "العنوان هنا",
+    "Headline here"];
+  let cells = "";
+  for (const [j, cls] of ["l", "r", "p"].entries()) {
+    const [w, h] = SIZES[j]!, [sw, sh] = SHOWN[j]!;
+    const src = await uri(i, w, h, j === 1 ? t + 2.7 : t,
+      j === 1 ? { textSide: "right" } : {});
+    cells += cell(src, sw, sh, cls, words[j]!);
+  }
+  html += `<section><b>${rows[i]!.id}</b><div>${cells}</div></section>`;
 }
 await page.setViewportSize({ width: 980, height: 600 });
 await page.setContent(`<style>body{margin:0;background:#222;width:980px;

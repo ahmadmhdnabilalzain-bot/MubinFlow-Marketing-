@@ -221,41 +221,48 @@ float tail=sat(1.-(head-s)*2.6)*step(s,head);
 float d=length(p-v.xy*R);
 c+=C*(.10*fill(d-.004)+tail*fill(d-.008));}}
 return c;}` },
-{ id: "cut-gem", name: "Cut gem", family: "solids", pace: 0.4,
-  mood: ["quiet", "editorial"],
-  about: "A faceted stone turning under studio lamps, flashing colour.",
-  use: "Jewellers, watch houses and premium gifting.",
-  avoid: "Never present it as a real stone from the client's stock.",
-  colours: ["#ffffff", "#9ec6d8", "#e8b48a", "#07080b"],
-  names: ["Lamp", "Cool fire", "Warm fire", "Velvet"],
-  sliders: [["Stone size", 0.6, 1.1, 0.88], ["Crown height", 0.2, 0.55, 0.36],
-    ["Fire", 0, 1.5, 0.8]],
-  body: `float map(vec3 q){q.xz*=rot(u_a);q.yz*=rot(.55);
-float R=S(0),d=-1e3;
-for(int i=0;i<8;i++){float a=float(i)*.7854;
-vec2 n=vec2(cos(a),sin(a));float r=dot(q.xz,n);
-d=max(d,(r*.75+q.y*.66)-R*(.55+S(1)*.4));
-d=max(d,(r*.66-q.y*.75)-R*.6);
-vec2 m=vec2(cos(a+.3927),sin(a+.3927));
-d=max(d,(dot(q.xz,m)*.9+q.y*.44)-R*(.66+S(1)*.2));}
-return max(d,q.y-R*S(1));}
-vec3 fire(vec3 r){float a=atan(r.z,r.x),e=r.y;
-float f=step(.55,h21(floor(vec2(a*3.,e*7.))));
-return envl(r)+A*f*.55*smoothstep(-.2,.8,e+.3);}
+{ id: "raked-sand", name: "Raked garden", family: "material",
+  mood: ["quiet", "calm"],
+  about: "Raked sand ringing three smooth stones as the sun walks round.",
+  use: "Spas, wellness, landscape design and calm consultancies.",
+  avoid: "Too still a mood for sales, sport or events.",
+  colours: ["#e6cfa8", "#77706c", "#fff0d6", "#1c1612"],
+  names: ["Sand", "Stone", "Sunlight", "Shade"],
+  sliders: [["Rake spacing", 0.045, 0.12, 0.072],
+    ["Stone size", 0.1, 0.26, 0.18],
+    ["Sun height", 0.3, 1.2, 0.6]], calm: 0.84,
+  body: `vec3 stn(int i){return i==0?vec3(.04,.12,1.):
+i==1?vec3(.52,-.24,.7):vec3(-.34,-.4,.48);}
+float ht(vec2 p){float R=S(1),d=1e3,h=0.;
+for(int i=0;i<3;i++){vec3 s=stn(i);
+vec2 q=(p-s.xy)*vec2(1.,1.18);
+float e=length(q)-R*s.z;d=min(d,e);
+float r=R*s.z,z=1.-dot(q,q)/(r*r);
+if(z>0.)h=max(h,sqrt(z)*r*(.75+.12*vn(q*22.)));}
+float sp=S(0);
+float line=p.y+.035*sin(p.x*3.1);
+float k=smoothstep(sp*3.,sp*4.6,d);
+float ring=sin(d/sp*TAU),flat_=sin(line/sp*TAU);
+float g=mix(ring,flat_,k)*sp*.16*smoothstep(.0,.03,d);
+return h+g;}
 vec3 scene(vec2 p){p=stage(p);
-vec3 ro=vec3(0,0,3.6),rd=ray(p,ro,vec3(0),2.3);
-float t;bool hit;MARCH(ro,rd,t,hit,8.,90)
-vec3 col=bgg(p)+B*.08*exp(-dot(p,p)*3.);
-if(!hit){vec2 s=p;float fl1=pow(.5+.5*sin(u_a*2.),8.);
-s-=vec2(-.25,.3);col+=A*fl1*.003/(abs(s.x*s.y)*40.+dot(s,s)+.02);
-return col;}
-vec3 q=ro+rd*t,n;NRM(q,n)
-vec3 r=reflect(rd,n);vec3 c=fire(r)*1.15+B*.12;
-vec3 a1=refract(rd,n,.67),in1=reflect(a1,-n.zyx);
-c.r+=fire(in1).r*.9*S(2);
-c.g+=fire(normalize(in1+vec3(.08,0,0))).g*.9*S(2);
-c.b+=fire(normalize(in1+vec3(.16,0,0))).b*.9*S(2);
-return c*mix(vec3(1.),mix(B,C,.5+.5*n.x),.45);}` },
+float an=2.4+.7*sin(u_a);
+vec3 l=normalize(vec3(cos(an),sin(an),S(2)));
+float h=ht(p),e=.003;
+vec3 n=normalize(vec3(h-ht(p+vec2(e,0)),h-ht(p+vec2(0,e)),e));
+float sh=1.;
+for(int i=1;i<=28;i++){float s=float(i)*.012;
+vec2 q=p+l.xy/length(l.xy)*s;
+float rise=h+s*l.z/length(l.xy);
+sh=min(sh,sat(1.-(ht(q)-rise)*55.));}
+float stone=0.;
+for(int i=0;i<3;i++){vec3 s=stn(i);
+stone=max(stone,fill(length((p-s.xy)*vec2(1.,1.18))-S(1)*s.z));}
+float grain=vn(p*190.)-.5;
+vec3 base=mix(A*(.93+.16*grain),B*(.8+.5*vn(p*26.)),stone);
+float d=sat(dot(n,l));
+vec3 c=base*(.24+.9*d*sh)+C*pow(d,14.)*.22*stone*sh;
+return mix(c,u_b,sat(dot(p,p)*.34-.12));}` },
 { id: "pearl-strand", name: "Pearl strand", family: "solids",
   mood: ["quiet", "calm"],
   about: "A strand of pearls swaying in soft studio light.",

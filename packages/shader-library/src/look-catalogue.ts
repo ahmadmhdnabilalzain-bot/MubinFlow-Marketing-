@@ -27,7 +27,8 @@ const NAMED: LookCatalogueEntry[] =
 const DESIGNS_A: LookCatalogueEntry[] = SPECS_A.map((s) => ({
   id: `look.${s.id}`, unit: "shader-library", family: s.family,
   name: s.name, mood: s.mood,
-  summary: `${s.about} Use: ${s.use} Not: ${s.avoid}`,
+  summary: `${s.about} Use: ${s.use} Not: ${s.avoid} `
+    + "Words: wider than tall, on the chosen text side; else at the top.",
   tune: [...rowA(s).ranges.map((r) => marketingLookKey(
     techniqueA(s).labels[r.slot]!)), "speed", "textSide",
     "colour0", "colour1", "colour2", "colour3"] }));
