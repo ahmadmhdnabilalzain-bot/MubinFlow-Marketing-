@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2771,
-   "bytes": 14748152
+   "bytes": 14754081
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42591,10 +42591,10 @@
       ],
       "kriss-ai.md": [
        "Kriss.ai",
-       "staff (the site prints \"$199 / month\" and a s...",
-       "300095067018f977",
+       "3D clinic whose rooms are the product's uses",
+       "4c296f8e2e19df56",
        "studies",
-       4821
+       10750
       ],
       "kvart-cafe.md": [
        "Kvart café",
