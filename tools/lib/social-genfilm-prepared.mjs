@@ -5,6 +5,8 @@
 // from `<id>-made-parts.json`. Free: nothing is sent.
 import fs from 'node:fs';
 import path from 'node:path';
+import { keepResult, modelFaults, readRecord, unbacked }
+  from './social-genfilm-models.mjs';
 
 const str = (x) => typeof x === 'string' && x.trim() !== '';
 const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
@@ -44,15 +46,26 @@ function entryFaults(rule, e, at, dir) {
     .map((f) => `${at}: ${key} file ${f ?? '(none)'} is not on file`)];
 }
 
+/** The last take must be on file and judged to pass. */
+function takeFaults(takes, dir) {
+  const last = Array.isArray(takes) ? takes.at(-1) : undefined;
+  if (!last) return ['testTake: no take is on file'];
+  const out = (last.files ?? []).filter((f) => !onFile(dir, f.file))
+    .map((f) => `testTake: file ${f.file ?? '(none)'} is not on file`);
+  if (!last.files?.length) out.push('testTake: its take names no file');
+  if (last.pass === undefined || !str(last.judged)) out.push('testTake: '
+    + 'its verdict is not on file');
+  else if (last.pass !== true) out.push('testTake: it was judged to fail');
+  else if (last.files?.length > 1 && !last.moreReal) out.push('testTake: '
+    + 'the pair names no moreReal model');
+  return out;
+}
+
 function partFaults(name, value, { film, dir }) {
   if (value === undefined) return [`the list has no ${name}`];
   if (name === 'look') return LOOK.filter((k) => !str(value?.[k]))
     .map((k) => `look has no ${k}`);
-  if (name === 'testTake') return [
-    ...(onFile(dir, value?.file) ? [] : ['testTake: its file is not on '
-      + 'file']),
-    ...(str(value?.judged) ? [] : ['testTake: nothing says what was '
-      + 'judged'])];
+  if (name === 'testTake') return takeFaults(value, dir);
   const rule = PARTS[name];
   if (rule.none && str(value?.none)) {
     return rule.none === 'people' && (film.speaker || film.guest)
@@ -67,39 +80,72 @@ function partFaults(name, value, { film, dir }) {
 }
 
 /** The reasons, each naming its part, that paid calls must not be made;
- * [] when the list is whole. `shots`: the planned shot ids. */
-export function preparedRefusal(film, { dir, shots = [], list
+ * [] when the list is whole. `plan`: the planned shots. */
+export function preparedRefusal(film, { dir, plan = [], list
   = film.prepared }) {
   if (!obj(list)) return [`the film has no prepared list (${PREPARED
     .join(', ')})`];
   const out = PREPARED.flatMap((n) => partFaults(n, list[n], { film,
     dir }));
-  if (Array.isArray(list.shotList)) out.push(...shots.filter((id) =>
-    !list.shotList.some((e) => e?.shot === id))
-    .map((id) => `shotList has no line for shot ${id}`));
+  if (Array.isArray(list.shotList)) out.push(...plan.filter((p) =>
+    !list.shotList.some((e) => e?.shot === p.id))
+    .map((p) => `shotList has no line for shot ${p.id}`),
+  ...modelFaults(list.shotList, plan));
   return out;
 }
 
-const readMade = (file) => {
+export const madeFile = (dir, id) => path.join(dir, `${id}-made-parts.json`);
+
+export const readMade = (file) => {
   if (!fs.existsSync(file)) return {};
   const made = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (!obj(made)) throw new Error(`${path.basename(file)} is not a list`);
   return made;
 };
 
-/** Files the film's list beside the piece and returns the refusal:
- * `null` when the film may spend, else `{ error, unprepared, prepared }`.
- * `check` is the test's own door; a real run leaves it unset. */
-export function preparedGate({ film, shots, id, dir,
-  check = preparedRefusal }) {
+const refused = (name, why) => ({ unprepared: true, prepared: name, error:
+  `the film is not prepared, so nothing paid was sent: ${why.join('; ')}` });
+
+/** Whether one short test take may be asked for instead of refusing: all
+ * else is on file, the script approved, at most one judged take before. */
+function takeAllowed({ rest, takes, approved }) {
+  const last = takes.at(-1);
+  if (rest.length || takes.length >= 2 || last?.pass === true) return false;
+  return (!last || (last.pass === false && str(last.judged))) && approved;
+}
+
+/** Files the film's list beside the piece and says what may happen:
+ * `{ models }` when the film may spend, `{ test }` when only the test take
+ * may be made, else `{ refused }`. The test take is read from the made
+ * file alone, never from the writer's list. `check` is the test's door. */
+export function preparedGate({ film, plan, id, dir, approved = false,
+  check, record }) {
+  if (check) {
+    const why = check(film, { dir, plan });
+    return why.length ? { refused: refused(undefined, why) } : {};
+  }
   fs.mkdirSync(dir, { recursive: true });
-  const list = { ...film.prepared,
-    ...readMade(path.join(dir, `${id}-made-parts.json`)) };
-  const missing = check(film, { dir, shots, list });
+  const made = readMade(madeFile(dir, id));
+  const takes = Array.isArray(made.testTake) ? made.testTake : [];
+  takes.forEach((take, index) => keepResult({ id, take, index,
+    file: record }));
+  const list = obj(film.prepared) || Object.keys(made).length
+    ? { ...film.prepared, ...made, testTake: takes } : undefined;
+  if (list && !takes.length) delete list.testTake;
+  const all = preparedRefusal(film, { dir, plan, list });
+  const shotList = Array.isArray(list?.shotList) ? list.shotList : [];
+  const open = unbacked(shotList, plan, readRecord(record), takes);
+  const why = [...all, ...open.map((s) => `shot ${s}: nothing backs its `
+    + 'model, so the test take runs both models')];
   const name = `${id}-prepared.json`;
   fs.writeFileSync(path.join(dir, name), `${JSON.stringify({ list,
-    missing }, null, 1)}\n`);
-  return missing.length ? { unprepared: true, prepared: name, error:
-    `the film is not prepared, so nothing paid was sent: ${missing
-      .join('; ')}` } : null;
+    missing: why }, null, 1)}\n`);
+  if (!why.length) return { models: Object.fromEntries(shotList.map((e) =>
+    [e.shot, { model: e.model, modelReason: e.reason }])) };
+  const rest = all.filter((x) => !x.startsWith('testTake')
+    && x !== 'the list has no testTake');
+  if (takeAllowed({ rest, takes, approved })) return { test: { list, takes,
+    pair: open.length > 0, name } };
+  return { refused: refused(name, [...why, ...approved ? []
+    : ['the script is not approved, so no test take is asked']]) };
 }

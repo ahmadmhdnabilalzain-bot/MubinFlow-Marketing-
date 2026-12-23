@@ -22,6 +22,7 @@ import { bedOf, beatCut, beatRecord, captioned }
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
 import { preparedGate } from './social-genfilm-prepared.mjs';
+import { makeTestTake } from './social-genfilm-testtake.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
@@ -32,7 +33,8 @@ import { anchorsOf, extendCall, extensionRecord, settle }
 import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
-export async function makeGenFilm({ w, plate, id, dir, d: doors, files }) {
+export async function makeGenFilm({ w, plate, id, dir, d: doors, files,
+  approved }) {
   // what was paid for is taken up again, never bought twice
   const d = paidOnce(doors, dir, id);
   if (isRestyle(w.film)) {
@@ -43,10 +45,13 @@ export async function makeGenFilm({ w, plate, id, dir, d: doors, files }) {
   const ex = await expandFilm(w.film);
   if (ex.faults.length) return { error: ex.faults.join('; ') };
   try {
-    const held = preparedGate({ film: ex.film, id, dir, check: d.prepared,
-      shots: planShots(ex.film).shots.map((s) => s.id) });
-    if (held) return held;
-    return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d });
+    const gate = preparedGate({ film: ex.film, id, dir, check: d.prepared,
+      plan: planShots(ex.film).shots, approved, record: d.modelRecord });
+    if (gate.refused) return gate.refused;
+    if (gate.test) return await makeTestTake({ film: ex.film, id, dir, d,
+      ...gate.test });
+    return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d,
+      models: gate.models });
   } catch (e) {
     return { error: String(e?.message ?? e) };
   }
@@ -110,7 +115,8 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
     planned: film.shots[Number(s.id.slice(1)) - 1] });
   if (t.faults.length) throw new Error(t.faults.join('; '));
   const got = await d.shot({ fn: s.fn, seconds: s.seconds, shot: s.id,
-    ...call, ...(s.spoken ? { audio: voice.bytes } : {}) });
+    ...(s.model ? { model: s.model } : {}), ...call,
+    ...(s.spoken ? { audio: voice.bytes } : {}) });
   return { ...got, trace: { shot: t.shot, prompt: t.prompt } };
 }
 
@@ -141,7 +147,8 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
     const last = at(dir, `${id}-${s.id}-last.png`);
     await d.lastFrame(file, last);
     start = fs.readFileSync(last);
-    made.push({ id: s.id, spoken: s.spoken, start: s.start, fn: s.fn,
+    made.push({ id: s.id, model: s.model, modelReason: s.modelReason,
+      spoken: s.spoken, start: s.start, fn: s.fn,
       look: s.look, with: s.with, end: s.end, extends: s.extends,
       scene: s.scene,
       ...(ext ? { holdsSource: ext.holdsSource } : {}), seconds: secs,
@@ -225,7 +232,9 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
     soundPlan: r.sound,
     shots: made.map((m) => ({ id: m.id, spoken: m.spoken,
       ...(m.spoken && voice ? { voice: voice.voice } : {}),
-      start: m.start, fn: m.fn, look: m.look, with: m.with, end: m.end,
+      start: m.start, fn: m.fn, ...(m.model ? { model: m.model,
+        modelReason: m.modelReason } : {}), look: m.look, with: m.with,
+      end: m.end,
       extends: m.extends, holdsSource: m.holdsSource, seconds: m.seconds,
       file: path.basename(m.file), costUsd: m.costUsd,
       ...(m.prompt ? { prompt: m.prompt } : {}),
@@ -243,13 +252,15 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
     checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend };
 }
 
-async function run({ film, cut, plate, id, dir, d }) {
+async function run({ film, cut, plate, id, dir, d, models = {} }) {
   // the film's length is checked before anything is made (4wi); its
   // price is recorded on the piece, never a stop (4ys)
   const budget = await d.budget?.();
   const over = spendRefusal(film, budget);
   if (over.length) throw new Error(over.join('; '));
-  const plan = anchorsOf(await looksOf({ plan: planShots(film), d }));
+  const looked = anchorsOf(await looksOf({ plan: planShots(film), d }));
+  const plan = { ...looked, shots: looked.shots.map((s) => ({ ...s,
+    ...models[s.id] })) };
   const sound = soundPlan(film, planShots(film),
     { sector: film.sector });
   const animatic = await previs({ plan, plate, id, dir, d });

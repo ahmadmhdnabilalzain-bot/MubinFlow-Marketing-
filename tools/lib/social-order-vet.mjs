@@ -44,7 +44,9 @@ export function vettingDoors(k) {
     `${id}.png`));
   // a `film` ask is made by the generated film (soc-film): its doors
   // are the real ones unless `genPorts(c, o, dir)` gives a test's own
-  const gen = (c, o) => async (a) => makeGenFilm({ ...a, d: genPorts
+  // `filmOf` has already asserted the script's approval
+  const gen = (c, o) => async (a) => makeGenFilm({ ...a, approved: true,
+    d: genPorts
     ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir) });
   const realPorts = async (c, o, d) => (await import(
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,

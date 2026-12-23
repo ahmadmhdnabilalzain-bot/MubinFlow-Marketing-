@@ -18,8 +18,16 @@ export function wholeList(dir) {
     places: [{ name: 'counter', picture: 'place.png' }],
     props: [{ name: 'loaf tray', use: 'slid onto the counter',
       pictures: ['prop.png'] }],
-    testTake: { file: 'test.mp4', judged: 'face, light and acting' },
     shotList: ['s1', 's2'].map((shot) => ({ shot, action: 'one action',
-      camera: 'one move' })),
+      camera: 'one move', framing: 'medium', person: false,
+      model: 'muse_video_2_0', reason: 'no face in question' })),
   };
+}
+
+/** A judged test take, filed where only the flow files it. */
+export function filedTake(dir, id = 'p1', over = {}) {
+  fs.writeFileSync(path.join(dir, `${id}-made-parts.json`),
+    JSON.stringify({ testTake: [{ files: [{ model: 'muse_video_2_0',
+      file: 'test.mp4' }], pass: true, judged: 'face, light and acting',
+    shot: { framing: 'medium' }, ...over }] }));
 }

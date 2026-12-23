@@ -168,17 +168,18 @@
   ]},
   {"file":
    "film-method.md",
-   "hash":"07ebcb16cd",
+   "hash":"43e2cf9f53",
    "tags":[
-   "reported","film","light","shots","camera","sheet","cast","first"
+   "reported","shots","film","light","face","sheet","camera","first"
   ],"sections":[
    [1,1,"A film is prepared before any request is written"],
    [14,2,"Story, look, storyboard"],
    [31,2,"Cast, clothes, places, props"],
-   [52,2,"The shot request"],
-   [71,2,"Takes and edit"],
-   [81,2,"Where makers disagree"],
-   [89,2,"The prepared list"]
+   [51,2,"The shot request"],
+   [70,2,"Takes and edit"],
+   [80,2,"Which film model makes a shot"],
+   [106,2,"Where makers disagree"],
+   [114,2,"The prepared list"]
   ]},
   {"file":
    "judging.md",
@@ -458,7 +459,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"ad74ad8075",
+   "hash":"1ae22a8cc1",
    "tags":[
    "elevenlabs","https","published","publisher","retrieved","supports",
    "tier","title"
@@ -504,10 +505,12 @@
    [353,2,"S18105"],
    [362,2,"S18106"],
    [371,2,"S18107"],
-   [380,2,"S21110"],
-   [389,2,"S21111"],
-   [398,2,"S21112"],
-   [408,2,"S21113"]
+   [381,2,"S21114"],
+   [391,2,"S21115"],
+   [401,2,"S21116"],
+   [411,2,"S21117"],
+   [421,2,"S21118"],
+   [431,2,"S21119"]
   ]},
   {"file":
    "still-requests.md",

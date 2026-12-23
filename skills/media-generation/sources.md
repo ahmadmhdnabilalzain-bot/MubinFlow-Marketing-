@@ -377,40 +377,63 @@ Every source below was opened on the retrieval date.
 - tier: S
 - supports: cloth moves by weight, gravity and pinned points
 
-## S21110
-- title: How to make AI video look real in 2026
+
+## S21114
+- title: Higgsfield: realism in three steps (film, transcript)
 - publisher: Higgsfield
-- url: https://higgsfield.ai/blog/ai-video-look-real-2026
-- published: 2026
+- url: https://www.youtube.com/watch?v=1BzzdY-nK9A
+- published: n.d.
 - retrieved: 2026-12-23
 - tier: X
-- supports: named light source, a camera that is not too steady; a claim
+- supports: story and realism practice; a claim,
+  as read by the lead
 
-## S21111
-- title: Muse Video 2.0 guide
+## S21115
+- title: Higgsfield: a fashion commercial (film, transcript)
 - publisher: Higgsfield
-- url: https://higgsfield.ai/guides/muse-video-2
+- url: https://www.youtube.com/watch?v=oqtXc0yI1S8
 - published: n.d.
 - retrieved: 2026-12-23
 - tier: X
-- supports: character sheets per role as references; a claim
+- supports: casting, clothes and places for a fashion film; a claim,
+  as read by the lead
 
-## S21112
-- title: AI for one-person short film production
-- publisher: MindStudio
-- url: https://mindstudio.ai/blog/ai-one-person-short-film-production-workflow
+## S21116
+- title: Higgsfield: a Muse Video 2 film (film, transcript)
+- publisher: Higgsfield
+- url: https://www.youtube.com/watch?v=s2-LIwEI2cQ
 - published: n.d.
 - retrieved: 2026-12-23
 - tier: X
-- supports: storyboard as a guide, location references, specific acting,
-  fast cuts and one grade; a claim
+- supports: look rules, four blocks, acting, shadow side, test takes; a claim,
+  as read by the lead
 
-## S21113
-- title: AI filmmaking: from storyboard to multi-shot video
-- publisher: WaveSpeed
-- url: https://wavespeed.ai/blog/ai-workflows/ai-filmmaking/
+## S21117
+- title: Artlist: why AI video looks fake (film, transcript)
+- publisher: Artlist
+- url: https://www.youtube.com/watch?v=VHEWQVyA1f0
 - published: n.d.
 - retrieved: 2026-12-23
 - tier: X
-- supports: story in one line before the shots, one camera move a shot,
-  sounds named per shot; a claim
+- supports: detail budget, storyboard for framing only, grain; a claim,
+  as read by the lead
+
+## S21118
+- title: An independent maker's film method (transcript)
+- publisher: independent film maker
+- url: https://www.youtube.com/watch?v=DKgJlhdmwAw
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: outdoor sheet, 3D preview, screens laid on after; a claim,
+  as read by the lead
+
+## S21119
+- title: An independent maker's Muse Video 2 workflow (transcript)
+- publisher: independent film maker
+- url: https://www.youtube.com/watch?v=VNbNPngTN_I
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: Muse Video 2 workflow; a claim,
+  as read by the lead

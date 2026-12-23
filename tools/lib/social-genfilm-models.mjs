@@ -1,0 +1,72 @@
+// Which film model makes a shot (LEDGER 5at): the agent names a model and
+// writes why; a person shot, or any shot off the default, must be backed
+// by a kept side-by-side result or by the film's own test take. No model
+// is fixed to a kind of shot. The record is org/film-model-results.json.
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+export const DEFAULT_MODEL = 'muse_video_2_0';
+export const MODELS = [DEFAULT_MODEL, 'happy_wan'];
+export const FRAMINGS = ['close-up', 'medium', 'wide'];
+/** Muse makes no film shorter than this (fal schema). */
+export const MUSE_MIN_SECONDS = 4;
+export const RECORD = fileURLToPath(new URL(
+  '../../org/film-model-results.json', import.meta.url));
+
+export const readRecord = (file = RECORD) => JSON.parse(fs.readFileSync(
+  file, 'utf8'));
+
+const str = (x) => typeof x === 'string' && x.trim() !== '';
+
+/** Faults of the shot list's own model words. `plan`: the planned shots. */
+export function modelFaults(shotList, plan) {
+  return plan.flatMap((p) => {
+    const e = shotList.find((x) => x?.shot === p.id);
+    if (!e) return [];
+    const at = `shot ${p.id}`;
+    if (!MODELS.includes(e.model)) return [`${at} names no film model `
+      + `(${MODELS.join(' or ')})`];
+    const out = [];
+    if (!str(e.reason)) out.push(`${at} has no written reason for its model`);
+    if (!FRAMINGS.includes(e.framing)) out.push(`${at}: framing is one of `
+      + FRAMINGS.join(', '));
+    if (typeof e.person !== 'boolean') out.push(`${at}: person is true or `
+      + 'false');
+    if (e.model === DEFAULT_MODEL && p.seconds < MUSE_MIN_SECONDS) out.push(
+      `${at} is ${p.seconds} s and Muse makes ${MUSE_MIN_SECONDS} s at `
+      + 'least: lengthen it or name happy_wan');
+    if (e.model === DEFAULT_MODEL && p.end) out.push(`${at}: Muse takes no `
+      + 'last frame: name happy_wan');
+    return out;
+  });
+}
+
+/** Shots whose model nothing backs: a person shot, or one off the
+ * default, with no matching kept result and no test verdict for it.
+ * `takes`: the film's test takes with their verdicts. */
+export function unbacked(shotList, plan, record, takes = []) {
+  const matches = (e) => record.entries.some((r) => r.shot.framing
+    === e.framing && r.moreReal === e.model);
+  const tested = (e) => takes.some((t) => t.pass === true
+    && t.moreReal === e.model && t.shot?.framing === e.framing);
+  return plan.filter((p) => {
+    const e = shotList.find((x) => x?.shot === p.id);
+    if (!e || !MODELS.includes(e.model)) return false;
+    if (!e.person && e.model === DEFAULT_MODEL) return false;
+    return !matches(e) && !tested(e);
+  }).map((p) => p.id);
+}
+
+/** A judged pair goes into the record, once. */
+export function keepResult({ id, take, index, file = RECORD }) {
+  if (!take.moreReal || take.pass === undefined) return false;
+  const rec = readRecord(file);
+  const key = `${id}-test${index + 1}`;
+  if (rec.entries.some((e) => e.id === key)) return false;
+  rec.entries.push({ id: key, shot: take.shot, models: take.files.map(
+    (f) => f.model), moreReal: take.moreReal, judge: take.judge
+    ?? 'not stated', clips: 1, real: take.real ?? [], fake: take.fake
+    ?? [] });
+  fs.writeFileSync(file, `${JSON.stringify(rec, null, 1)}\n`);
+  return true;
+}

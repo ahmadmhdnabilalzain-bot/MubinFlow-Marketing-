@@ -95,14 +95,15 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
  * in as uploads and are checked against the endpoint's schema (`m` is
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
-  end, refs, audio, source, sourceSeconds }) {
+  end, refs, audio, source, sourceSeconds, model = 'happy_wan' }) {
+  const muse = model === 'muse_video_2_0';
   const ups = [];
   const add = (field, label, bytes) => {
     const u = m.makeUpload(field, label, bytes);
     if (u.ok === false) throw new Error(u.message);
     ups.push(u);
   };
-  if (start) add('start_image_url', 'start', start);
+  if (start) add(muse ? 'image_url' : 'start_image_url', 'start', start);
   if (end) add('end_image_url', 'end', end);
   for (const [i, r] of (refs ?? []).entries()) add(
     'reference_image_urls', `reference-${i + 1}`, r);
@@ -111,9 +112,12 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   // an extension takes the source film and the new seconds; fal bills
   // the source's seconds too and takes no ratio (it keeps the source's)
   const ext = fn === 'extend-video';
-  return m.planFalOp('happy_wan', fn, { prompt, duration: secs,
-    resolution: '480p', ...(ext ? {} : { aspect_ratio: '9:16' }),
-    audio: true }, { check, uploads: ups,
+  // Muse makes 720p only, no sound switch, and calls an extension
+  // continue-video
+  return m.planFalOp(model, muse && ext ? 'continue-video' : fn, { prompt,
+    duration: secs, resolution: muse ? '720p' : '480p',
+    ...(ext ? {} : { aspect_ratio: '9:16' }),
+    ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
     ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });
 }
 

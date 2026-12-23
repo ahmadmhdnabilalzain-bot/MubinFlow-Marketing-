@@ -21,7 +21,12 @@ before the shots. Write the parts that are words:
 - `look`: { light, colour, lens, texture }, light from named sources.
 - `storyboard`: a frame per beat, { beat, who, size, camera }.
 - `clothes`: each { who, wear }, set against the room.
-- `shotList`: one { shot: "s1", action, camera } for each shot.
+- `shotList`: one line a shot: { shot: "s1", action, camera, framing
+  ("close-up", "medium" or "wide"), person (true or false), model, reason }.
+  The model is "muse_video_2_0" (the default; 4 s at least, no `endsOn`)
+  or "happy_wan"; the reason is written from the kept side-by-side results
+  (`org/film-model-results.json`), and the film's test take settles what
+  they do not.
 - `places`, `props`, `cast`: name each; their pictures and the `testTake`
   are files made later. A film with no people writes { "none": "why" } for
   `cast` and `clothes`, one with no product for `props`.
