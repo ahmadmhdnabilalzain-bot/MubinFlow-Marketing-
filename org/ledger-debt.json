@@ -866,5 +866,21 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5ag",
+  "grade": "partial",
+  "unit": "w-site-visitor",
+  "plan": [
+   "Recorder on a graphics machine, visits, study, binding, then one",
+   "finished opening of a real site that the owner accepts."
+  ],
+  "files": [
+   "docs/briefs/w-site-visitor.md",
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  }
 ]

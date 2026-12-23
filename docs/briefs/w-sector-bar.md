@@ -28,30 +28,54 @@ For every reference:
    the right project and studio, and correct a wrong credit). A project
    that is offline is studied from the studio's case page and the award
    page; say so.
-2. Open it as a visitor on desktop and phone (`tools/capture.mjs`), go
-   through the entry gate, scroll and move the pointer, record it, and
-   look at the frames. A site that refuses automated visits is left
-   alone: no way round it; use the public case page and award page.
-3. Write `skills/taste/library/websites/<id>.md` in the form of the
-   files there, and add what those lack: the shot list (what the camera
-   does, chapter by chapter, with scroll share), the models (what they
-   are, how detailed, how lit), materials and shaders by name, what
-   reacts to the pointer, sound, how text sits with the scene, loading,
-   the phone version, and what a small business would need instead.
+2. Visit it as a person, with the recorder of `docs/briefs/
+   w-site-visitor.md` (a real browser on a graphics machine, at full
+   speed): wait through the loading, press enter, turn sound on, move
+   the pointer slowly over the scene, scroll at a reader's pace and back
+   up, open the menu and go through it, hover every kind of button,
+   open at least three inner pages, drag or play what can be dragged or
+   played, reach the contact or buying step (send nothing, buy nothing).
+   Decide each next move from what you see. Then the same on a phone
+   size. A site that refuses automated visits is left alone: no way
+   round it; use the studio's own film and case page.
+3. Have the recordings watched (Gemini Flash, through
+   `tools/lib/gemini-door.mjs`): a timed account of every movement,
+   transition, light, camera move and sound. Look at the frames yourself
+   at full size, compare them with that account, and correct it.
+4. Write `skills/taste/library/websites/<id>.md` in the form of the
+   files there, and add what those lack: first ten seconds; the shot
+   list (what the camera does, chapter by chapter, with scroll share);
+   the models (what, how detailed, how lit); materials and shaders;
+   colour and theme with values; type and sizes; menu and how one moves
+   between pages; buttons, cursor and small reactions; what reacts to
+   the pointer; sound; how text sits with the scene; loading; the phone
+   version; what makes it feel expensive; what a small business would
+   need instead. No line without having seen it.
 
-Then one guide per sector, `skills/taste/library/sector-bars/<id>.md`:
-the least a site must have there as points a reviewer can answer yes or
-no from looking, three scene ideas' worth of principles (never a scene
-to copy), how it still sells (offer, proof, contact and price within
-reach, words readable without the scene), and typical weak versions.
-File through `node tools/pool.mjs ingest`, set `guide` and `studied`.
+Then the guides, filed through `node tools/pool.mjs ingest`:
+
+- `skills/taste/library/sector-bars/<id>.md`, one per sector: the least
+  a site must have there as points a reviewer answers yes or no from
+  looking, principles for a scene (never a scene to copy), how it still
+  sells (offer, proof, contact and price within reach, words readable
+  without the scene), and typical weak versions. Set `guide` and
+  `studied` in `org/sector-bar.json`.
+- `study-c` also writes `skills/taste/library/sector-bars/any-site.md`
+  from all lanes' studies: what every one of these sites does whatever
+  its sector. This is the floor for any website we make.
 
 Study only. Copy no code, model, picture, text or layout; keep captures
 out of the repository; describe in your own words.
 
 ## Lane `wire`
 
+- Every website call that plans, makes or judges opens `any-site.md`
+  and its sector's guide, and its answer says point by point how it
+  meets them. A call without them is refused by the door.
 - An order's sector finds its row (nearest row when none fits, recorded).
+- The order of work is fixed: brief and questions, study, concept, media
+  generated for this client's brief (Nano Banana and the film and 3D
+  makers), then the build. No media before the concept has passed.
 - The concept step gets the sector guide and must state, per scene, the
   subject, its model or picture source, the camera's path and what the
   visitor can do. The creative director returns a concept that would not

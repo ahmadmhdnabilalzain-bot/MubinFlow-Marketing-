@@ -4809,3 +4809,26 @@ The owner's words are in
   studied, never copied (4yj, 4tj). Objects in 3D are real models with
   real materials and light, never simple shapes (5ad). A sector not on
   the list takes the nearest one until he names its own.
+- **5ag** (2026-12-23) Owner, on the references of 5af: "they're gonna
+  browse into these like a real human ... You don't browse these by
+  code, you browse them as a human because you want to see the
+  animation, how things are going, the experience, the colors, the
+  themes, the visuals, the UI, the menus, every single aspect and detail
+  of the website, so that you can prepare a study. That study ... is
+  gonna be your reference for any website you do ... if these are the
+  standards, we will always end up with something good. Anything below
+  these will never be accepted ... they have the brief and everything
+  from the client ... then they have their references. Now it's time to
+  generate related media from Nano Banana ... and then we apply. So this
+  is mandatory, and you have to confirm to me that this is applied 100%.
+  Otherwise, we don't move anywhere else. You can hold all the other
+  work except the fixes that are already there, but do not work on the
+  social media now ... let's finish them one by one."
+  Rule: order of work: (1) every reference visited as a person on a real
+  graphics machine, recorded, watched and studied; (2) one study for any
+  website and one part per sector; (3) every website call that plans,
+  makes or judges opens it and says how it met it, and a site below it
+  is refused by code; (4) then the client's brief, then media generated
+  for that brief, then the build. Nothing else but mends already begun
+  goes on, no social work at all, until this is proven on a finished
+  opening of a real site that he accepts.
