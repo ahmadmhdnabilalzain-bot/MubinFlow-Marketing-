@@ -28,17 +28,22 @@ ResolveSession & { kill(): void } {
   const waits = new Map<number, [(v: unknown) => void,
     (e: Error) => void]>();
   readline.createInterface({ input: p.stdout }).on("line", (l) => {
-    const r = JSON.parse(l) as { id: number; ok: boolean; result?: unknown;
-      error?: string };
+    let r: { id: number; ok: boolean; result?: unknown; error?: string };
+    // Resolve's own notices share the pipe: not every line is an answer.
+    try { r = JSON.parse(l); } catch { return; }
+    if (!r || typeof r !== "object") return;
     const w = waits.get(r.id);
     waits.delete(r.id);
     if (w) r.ok ? w[0](r.result) : w[1](new Error(r.error));
   });
   let dead = false;
-  p.on("exit", () => {
+  const stopped = () => {
     dead = true;
     waits.forEach(([, no]) => no(new Error("the bridge stopped")));
-  });
+    waits.clear();
+  };
+  p.on("exit", stopped);
+  p.on("error", stopped); // it never started
   p.stdin.on("error", () => undefined);
   let n = 0;
   const s = proxy((method, params) => new Promise((ok, no) => {

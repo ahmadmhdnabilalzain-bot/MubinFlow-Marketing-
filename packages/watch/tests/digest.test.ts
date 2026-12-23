@@ -46,7 +46,7 @@ describe("the task digest", () => {
     const { book, n } = mk();
     const r = await digestPass({ port: scriptedTasks({ ok: true,
       tasks: tasksDay }), book, notifiers: [n], now: () => NOW,
-    digestFromHour: 10 });
+    digestFromHour: 14 });
     if (!r.ok) throw new Error("failed");
     expect(r.digest).toBeNull();
     expect(r.raised).toHaveLength(3);

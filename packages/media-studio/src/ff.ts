@@ -63,6 +63,7 @@ Promise<Uint8Array[]> {
       `scale=${w}:${h}:flags=area,format=gray`, "-f", "rawvideo", "-"]);
     const chunks: Buffer[] = [];
     p.stdout.on("data", (c: Buffer) => chunks.push(c));
+    p.stderr.resume(); // unread warnings would stall the program
     p.on("error", reject);
     p.on("close", (code) => {
       if (code !== 0) return reject(new Error("ffmpeg could not scan"));
@@ -82,6 +83,7 @@ Promise<Buffer> {
       file, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"]);
     const chunks: Buffer[] = [];
     p.stdout.on("data", (c: Buffer) => chunks.push(c));
+    p.stderr.resume(); // unread warnings would stall the program
     p.on("error", reject);
     p.on("close", (code) => {
       const b = Buffer.concat(chunks);

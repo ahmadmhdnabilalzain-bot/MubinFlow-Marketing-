@@ -12,7 +12,7 @@ import type {
   ModelSession, RunLimits, SessionEnd, ToolReply,
 } from "@payroll/marketing-runner";
 import {
-  cutFrames, earlyFrames, frameReply, isStill, tmpWrite, type Cut,
+  cutFrames, dropFiles, earlyFrames, frameReply, isStill, tmpWrite, type Cut,
   type Ref,
 } from "./frames";
 import { firstMessage, SYSTEM, SYSTEM_STILL } from "./prompt";
@@ -133,6 +133,12 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
     if (!cuts) return marketingRefuse("invalid-input",
       "the file could not be read as a video with a length or a picture");
     const refs = await references(client);
+    try {
+      return await shownTo(client, file, cuts, refs);
+    } finally { dropFiles([...cuts, ...refs]); }
+  }
+  async function shownTo(client: string, file: string, cuts: Cut[],
+    refs: Ref[]): Promise<Out> {
     const shown = await store(client, cuts);
     const t0 = Date.now();
     const still = cuts[0]?.role === "still";

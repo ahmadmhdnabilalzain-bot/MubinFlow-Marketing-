@@ -81,6 +81,7 @@ export function readThumbs(file: string): Promise<Uint8Array[]> {
       "-f", "rawvideo", "-"]);
     const chunks: Buffer[] = [];
     p.stdout.on("data", (c: Buffer) => chunks.push(c));
+    p.stderr.resume(); // unread warnings would stall the program
     p.on("error", reject);
     p.on("close", (code) => {
       if (code !== 0) {

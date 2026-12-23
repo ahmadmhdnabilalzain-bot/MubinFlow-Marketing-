@@ -74,8 +74,10 @@ async function call(d: RunpodDeps, method: "GET" | "POST", url: string,
   }
   if (res.status === 401 || res.status === 403) return { ok: false,
     code: "not-connected", message: "runpod did not accept the key" };
+  // A 5xx to a submit does not say the job was not taken.
   if (res.status < 200 || res.status > 299) return fail(
-    `runpod ${errorWords(res, d.key)}`);
+    `runpod ${errorWords(res, d.key)}`, method === "POST"
+      && res.status >= 500 ? { chargeUnknown: true } : {});
   try { return { ok: true, j: JSON.parse(new TextDecoder()
     .decode(res.body)) }; } catch { return fail("runpod: the answer "
     + "was not JSON"); }
@@ -83,11 +85,16 @@ async function call(d: RunpodDeps, method: "GET" | "POST", url: string,
 
 async function wait(d: RunpodDeps, id: string): Promise<Status | MatteFail> {
   const until = (d.maxWaitMs ?? 1_800_000);
-  let spent = 0, gap = 1000;
+  let spent = 0, gap = 1000, misses = 0;
   for (;;) {
     const r = await call(d, "GET", `${BASE}/${d.endpointId}/status/${id}`);
-    if (!r.ok) return r;
-    if (END.includes(r.j.status)) return r.j as Status;
+    // The job is running and paid: a failed read is read again.
+    if (!r.ok) {
+      if (++misses >= 4 || r.code === "not-connected") {
+        return { ...r, chargeUnknown: true };
+      }
+    } else if (END.includes(r.j.status)) return r.j as Status;
+    else misses = 0;
     if (spent >= until) {
       await call(d, "POST", `${BASE}/${d.endpointId}/cancel/${id}`);
       return fail("runpod: the job did not finish in time and was "
@@ -120,9 +127,13 @@ Promise<MatteDone | MatteFail> {
   if (done.status !== "COMPLETED" || !done.output?.ok) return fail(
     `runpod: the job ended ${done.status}`, cost === undefined ? {}
       : { charged: cost });
-  const out = await d.transfer.fetch(slot.get);
   const file = path.join(j.outDir, "cut.mov");
-  await (d.write ?? writeFile)(file, out);
+  try {
+    await (d.write ?? writeFile)(file, await d.transfer.fetch(slot.get));
+  } catch {
+    return fail("runpod: the film was cut but the result could not be "
+      + "fetched or written", { charged: cost ?? est.estimate });
+  }
   return { ok: true, where: "runpod", cut: file, video: file,
     frames: Number(done.output.frames ?? j.frames),
     seconds: (done.executionTime ?? 0) / 1000, cost: cost ?? est.estimate,
