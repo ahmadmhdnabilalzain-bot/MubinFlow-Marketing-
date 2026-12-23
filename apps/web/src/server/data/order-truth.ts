@@ -6,6 +6,7 @@ import { stepsToCome } from "../../lib/order-timeline-view";
 import { isClientStep, stepOffer, type StepFacts }
   from "../../lib/step-action";
 import type { Ended } from "../../lib/ended";
+import type { Service } from "../../lib/order-flows";
 import { loadServer } from "../load";
 import { paymentsOn } from "../flags";
 import { signupWorld } from "../signup";
@@ -65,9 +66,8 @@ async function adsFacts(client: string, order: string) {
 }
 
 async function factsOf(seat: Seat, client: string, t: ClientTimeline,
-  step: string, payable: boolean): Promise<StepFacts> {
+  service: Service, step: string, payable: boolean): Promise<StepFacts> {
   const done = new Set(t.entries.map((e) => e.step as string));
-  const service = t.service ?? "website";
   const brief = service === "website" ? await briefOf(seat, client) : null;
   const motion = step === "website-motion-choice" && t.job
     ? await motionCard(seat, client, t.job) : null;
@@ -93,10 +93,11 @@ async function truthOfOne(seat: Seat, client: string, id: string,
       ...(t ? { timeline: t } : {}) };
   }
   const next = stepsToCome(t.entries, t)[0];
-  if (!next || !isClientStep(next.id)) {
+  if (!next || !t.service || !isClientStep(next.id)) {
     return { payable, step: null, timeline: t };
   }
-  const facts = await factsOf(seat, client, t, next.id, payable);
+  const facts = await factsOf(seat, client, t, t.service, next.id,
+    payable);
   return { payable, timeline: t, step: { id: next.id, line: next.line,
     href: stepOffer(next.id, facts) } };
 }

@@ -4,6 +4,7 @@
 // a sheet counts only when it was opened with at most MOST others.
 import fs from 'node:fs';
 import path from 'node:path';
+import { StringDecoder } from 'node:string_decoder';
 
 export const MOST = 8;
 const PICTURE = /\.(?:jpe?g|png)$/i;
@@ -16,14 +17,37 @@ const parts = (row) => {
   return Array.isArray(c) ? c : [];
 };
 
+/** A file's lines, read piece by piece: a long session's record is
+ * larger than one string may be. */
+export function* linesOf(file, piece = 1 << 24) {
+  const fd = fs.openSync(file, 'r');
+  const text = new StringDecoder('utf8');
+  const buf = Buffer.alloc(piece);
+  let rest = '';
+  try {
+    for (let n; (n = fs.readSync(fd, buf, 0, piece, null)) > 0;) {
+      const rows = (rest + text.write(buf.subarray(0, n))).split('\n');
+      rest = rows.pop();
+      yield* rows;
+    }
+    if (rest) yield rest;
+  } finally { fs.closeSync(fd); }
+}
+
 /** Adds one record's openings to `into`: picture -> the smallest batch
- * it came back in. */
-export function addOpened(text, into = new Map()) {
-  const rows = text.split('\n').filter(Boolean).map(parse);
+ * it came back in. The record is its text or its lines. */
+export function addOpened(record, into = new Map()) {
   const asked = new Map();
   const batch = new Map();
-  for (const row of rows) {
+  const shown = new Set();
+  const lines = typeof record === 'string' ? record.split('\n') : record;
+  for (const line of lines) {
+    const row = parse(line);
     for (const p of parts(row)) {
+      if (p?.type === 'tool_result' && Array.isArray(p.content)
+        && p.content.some((c) => c.type === 'image')) {
+        shown.add(p.tool_use_id);
+      }
       const file = p?.type === 'tool_use' && p.name === 'Read'
         && p.input?.file_path;
       if (!file || !PICTURE.test(file) || asked.has(p.id)) continue;
@@ -32,12 +56,9 @@ export function addOpened(text, into = new Map()) {
       batch.set(turn, (batch.get(turn) ?? 0) + 1);
     }
   }
-  for (const p of rows.flatMap(parts)) {
-    const a = p?.type === 'tool_result' && asked.get(p.tool_use_id);
-    if (!a || !Array.isArray(p.content)
-      || !p.content.some((c) => c.type === 'image')) continue;
-    const size = batch.get(a.turn);
-    into.set(a.file, Math.min(size, into.get(a.file) ?? Infinity));
+  for (const [id, { file, turn }] of asked) {
+    if (!shown.has(id)) continue;
+    into.set(file, Math.min(batch.get(turn), into.get(file) ?? Infinity));
   }
   return into;
 }

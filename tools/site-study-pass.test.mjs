@@ -47,6 +47,18 @@ test('sheets made and sheets opened are the same number', () => {
   assert.match(faults(ref, study({ look: 'All read.' }))[0], /no sheet/);
 });
 
+test('a site known from desktop films only passes on its film count', () => {
+  const look = 'films: 172 of 172 sheets, desktop films only; no phone\n'
+    + 'film exists.';
+  assert.deepEqual(faults(ref, study({ look })), []);
+  assert.match(faults(ref, study({ look: 'films: 172 of 172 sheets.' }))[0],
+    /no sheet/);
+  assert.match(faults(ref, study({ look: 'Desktop films only; no phone film'
+    + ' exists.' }))[0], /no sheet/);
+  assert.match(faults(ref, study({ look: look.replace('172', '90') }))[0],
+    /90 of 172/);
+});
+
 test('a count of something else is not a sheet count', () => {
   const look = 'Sheets: desktop 60 of 60, phone 16 of 16.\n\n| 9 | errands'
     + ' stand at 0 of 3 |';

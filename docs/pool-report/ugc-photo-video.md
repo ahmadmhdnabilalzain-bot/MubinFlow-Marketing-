@@ -21,7 +21,7 @@ measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 122 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
@@ -29,8 +29,8 @@ Ingest journal: 122 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 28 | 213 KB |
-| craft | 1503 | 9937 KB |
+| rules | 27 | 199 KB |
+| craft | 1504 | 9951 KB |
 | taste | 41 | 130 KB |
 | studies | 988 | 5408 KB |
 | review-bar | 226 | 1251 KB |
@@ -56,7 +56,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 41 rule and order-step files
+The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 141 cards of 95 owner rules (13310 characters) bind this service;
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 365 KB | 93513 |
-| review | 215 KB | 55040 |
-| plan | 184 KB | 47000 |
-| study | 309 KB | 79024 |
-| all | 179 KB | 45876 |
+| make | 351 KB | 89914 |
+| review | 201 KB | 51415 |
+| plan | 169 KB | 43375 |
+| study | 295 KB | 75399 |
+| all | 165 KB | 42251 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,10 +101,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 345969 | 86492 |
+| stable door prefix (cached) | 331429 | 82857 |
 | pack list after it | 462 | 116 |
 
-By size, 92.6 per cent of a call is the stable prefix, which a warm call reads
+By size, 92.3 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

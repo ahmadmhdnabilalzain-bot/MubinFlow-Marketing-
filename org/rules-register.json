@@ -29549,6 +29549,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ap",
+   "source": {
+    "ledger": "5ap",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"fine install what is needed only and skip the rest\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): a one-time order, given out as one ",
+    "brief; its test follows"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
