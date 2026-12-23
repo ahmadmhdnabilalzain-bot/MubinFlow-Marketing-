@@ -4,11 +4,14 @@
 // use this.
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { maintenanceReply } from "../../../../lib/maintenance";
 import { kit } from "../../../../server/host";
 import { clientOnly, givenTo, say } from "../../../../server/uploads";
 
 export async function PUT(req: NextRequest,
   { params }: { params: Promise<{ token: string }> }) {
+  const down = maintenanceReply(new URL(req.url).pathname);
+  if (down) return down;
   const who = await clientOnly();
   if (who.err) return who.err;
   const { token } = await params;
