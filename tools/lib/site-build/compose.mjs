@@ -21,7 +21,6 @@ import { urlOf } from './inputs.mjs';
 import { uaeToday } from '../uae-today.mjs';
 import { orgOf } from './org.mjs';
 import { decode, faqOf } from '../seo-geo-page.mjs';
-import { PRICE } from '../seo-geo-g-schema.mjs';
 import { esc } from './html.mjs';
 import { keepNames, unheld } from './names.mjs';
 import { withMenu } from './menu.mjs';
@@ -88,23 +87,34 @@ function faqIn(ctx, file) {
   return faq.length ? { faq } : {};
 }
 
-/** The price the page itself shows, as an offer; none is invented. */
-function offerIn(page, lang) {
+const plain = (t) => String(t ?? '').toLowerCase().replace(/[\s,]+/g, ' ')
+  .trim();
+const amount = (t) => /\d[\d,]*(?:\.\d+)?/.exec(t)?.[0].replaceAll(',', '');
+
+/** The offers of one product: its filed prices that the page shows. No
+ * sentence of the page is ever read as a price. */
+function offerIn(page, ctx, lang, name) {
   const doc = page.doc?.[lang];
-  const said = [...(doc?.lead ?? []), ...(doc?.sections ?? []).flat()]
-    .map((n) => n.t).find((t) => PRICE.test(t ?? ''));
-  return said ? { offers: { '@type': 'Offer', priceCurrency: 'AED',
-    description: said } } : {};
+  const shown = plain([...(doc?.lead ?? []), ...(doc?.sections ?? [])
+    .flat()].map((n) => n.t).join(' ')).replaceAll(' ', '');
+  const mine = (item) => plain(name) === plain(item)
+    || plain(name).endsWith(`- ${plain(item)}`);
+  const offers = (ctx.onFile?.prices ?? [])
+    .filter((p) => mine(p.item) && new RegExp(`(?<![\\d.])${
+      amount(p.price)}(?![\\d.]*\\d)`).test(shown))
+    .map((p) => ({ '@type': 'Offer', priceCurrency: 'AED',
+      price: amount(p.price), description: p.price }));
+  return offers.length ? { offers } : {};
 }
 
 /** What a product page tells search engines: the product by its name,
- * the page's own words, and an offer only where the page shows a price. */
+ * the page's own words, and an offer only of a filed price it shows. */
 export function productIn(page, ctx, lang, description) {
   if (kindOf(page, ctx) !== 'product') return {};
-  return { service: { '@type': 'SoftwareApplication', description,
-    name: productOf(page, ctx).name,
+  const { name } = productOf(page, ctx);
+  return { service: { '@type': 'SoftwareApplication', description, name,
     applicationCategory: 'BusinessApplication',
-    ...offerIn(page, lang) } };
+    ...offerIn(page, ctx, lang, name) } };
 }
 
 /** The technical layer spec of the whole site. */

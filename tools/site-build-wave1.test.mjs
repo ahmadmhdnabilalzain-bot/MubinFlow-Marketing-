@@ -142,20 +142,37 @@ test('paid drafts are kept until the order holds the record', async () => {
   assert.equal(drafts, 2);
 });
 
-test('a product page that shows its price says so to the gates', () => {
-  const ctx = { screens: {}, captures: [], first: { groups: [{
+test('an offer is a filed price the page shows, never a sentence', () => {
+  const base = { screens: {}, captures: [], first: { groups: [{
     product: { en: 'Mubin - Marketing' }, screens: [] }] } };
   const page = (t) => ({ key: 'marketing', name: 'Marketing', doc: { en: {
     lead: [{ k: 'p', t }], sections: [] } } });
-  const gate = (t) => {
-    const { service } = productIn(page(t), ctx, 'en', t);
-    return offerSchema({ pages: [{ url: 'https://a.example/en/',
-      p: { text: t, ldAll: [service] } }] });
-  };
-  assert.deepEqual(gate('From AED 90 a month.'), []);
-  assert.deepEqual(gate('Books your jobs.'), []);
-  assert.equal(productIn(page('Books.'), ctx, 'en', 'x').service.offers,
-    undefined);
+  const made = (t, prices = []) => productIn(page(t), { ...base,
+    onFile: { prices } }, 'en', t).service;
+  const gate = (t, service) => offerSchema({ pages: [{
+    url: 'https://a.example/en/', p: { text: t, ldAll: [service] } }] });
+  const filed = [{ item: 'Marketing', price: 'AED 1,200 a month' }];
+  const said = 'From AED 1,200 a month.';
+  assert.equal(made(said, filed).offers[0].price, '1200');
+  assert.deepEqual(gate(said, made(said, filed)), []);
+  for (const t of ['VAT is compulsory above AED 375,000.',
+    'We recovered AED 40,000.', 'A garage that bills AED 800.',
+    'We recovered AED 11,200.']) {
+    assert.equal(made(t, filed).offers, undefined, t);
+    assert.deepEqual(gate(t, made(t, filed)), [], t);
+  }
+  // another product's price is not this one's
+  assert.equal(made(said, [{ item: 'Brokers', price: filed[0].price }])
+    .offers, undefined);
+  assert.equal(gate(said, made(said)).length, 1);
+});
+
+test('a price asked on one page fails no other product page', () => {
+  const app = { '@type': 'SoftwareApplication', description: 'd' };
+  const pg = (p, text, ld) => ({ url: `https://a.example/${p}`,
+    p: { text, ldAll: ld } });
+  assert.deepEqual(offerSchema({ pages: [pg('price', 'From AED 90.', []),
+    pg('app', 'Books jobs.', [app])] }), []);
 });
 
 test('a renamed picture leaves a longer path alone', () => {

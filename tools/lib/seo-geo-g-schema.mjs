@@ -49,12 +49,19 @@ export const faqSchema = (site) => indexable(site)
   });
 
 const OFFERED = ['Service', 'Product', 'SoftwareApplication'];
-export const PRICE = /(AED|درهم|د\.إ)\s?\d|\d\s?(AED|درهم|د\.إ)/;
+const COIN = '(?:AED|درهم|د\\.إ)';
+const SUM = `(?:${COIN}\\s?\\d[\\d,.]*|\\d[\\d,.]*\\s?${COIN})`;
+// an amount the page asks for, not one it only speaks of
+const ASKED = new RegExp([
+  `(?:\\bfrom|\\bprice[sd]?\\b[^.\\d]{0,20}|\\bfor only|السعر|بسعر|ابتداءً? من)`
+    + `\\s*:?\\s*${SUM}`,
+  `${SUM}\\s*(?:a|per|each|/)\\s*(?:month|year|user|seat)`,
+  `${SUM}\\s*(?:monthly|yearly|شهري|سنوي|في الشهر|في السنة)`,
+].join('|'), 'i');
 
-/** An offer is owed only where a price is released: while no page of the
- * site shows one, none is written and none is invented. */
+/** An offer is owed only on a page that asks a price: elsewhere none is
+ * written and none is invented. */
 export const offerSchema = (site) => {
-  const priced = site.pages.some((pg) => PRICE.test(pg.p.text ?? ''));
   const hits = allNodes(site).filter(({ n }) => isType(n, ...OFFERED));
   if (hits.length === 0) return [msg('site', 'no Service, Product or '
     + 'SoftwareApplication JSON-LD')];
@@ -62,8 +69,8 @@ export const offerSchema = (site) => {
     const e = [];
     if (!n.description) e.push(msg(pg.url, `${T(n)[0]} has no description`));
     const o = list(n.offers);
-    if (o.length === 0 && priced) e.push(msg(pg.url,
-      `${T(n)[0]} has no offers, and the site shows a price`));
+    if (o.length === 0 && ASKED.test(pg.p.text ?? '')) e.push(msg(pg.url,
+      `${T(n)[0]} has no offers, and the page shows a price`));
     for (const x of o) {
       if (!/^[A-Z]{3}$/.test(x.priceCurrency ?? '')) e.push(msg(pg.url,
         'an offer has no priceCurrency'));
