@@ -69,6 +69,7 @@ describe.skipIf(reason !== null)('every component, rendered', () => {
       it('keeps contrast of 4.5 behind its ink, in and at rest',
         async () => {
           if (c.noInk || c.filled) return;
+          let measured = 0;
           for (const f of [Math.floor(c.rest * 0.2), Math.floor(c.rest * 0.5),
             c.rest]) {
             const [png] = await r.capture([at(f)]);
@@ -79,10 +80,12 @@ describe.skipIf(reason !== null)('every component, rendered', () => {
             for (const b of boxes) {
               const m = await inkContrast(png as Buffer, bg, b);
               if (m.pixels < 40) continue;
+              measured += 1;
               expect(m.ratio, `${b.key} frame ${f} ${b.color}`)
                 .toBeGreaterThanOrEqual(4.5);
             }
           }
+          expect(measured, 'no ink was measured').toBeGreaterThan(0);
         }, 120_000);
 
       it('is centred on the safe zone when it is laid out centred',
