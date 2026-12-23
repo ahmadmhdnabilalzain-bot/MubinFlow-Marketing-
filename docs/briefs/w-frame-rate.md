@@ -42,8 +42,8 @@ days old.
 2. Find every maker, template, default, schema, exporter, bake, player,
    preview and loop under `tools`, `packages`, `engines` and `apps`
    that can give a rate outside its class, and bring it in. Default 30
-   for graphic motion and plain films, 60 for interface motion and real-time scenes
-   where the device holds it. Loops stay within their file size by
+   for graphic motion and plain films, 60 for interface motion and
+   real-time scenes where the device holds it. Loops stay within their file size by
    length, size or quality, never by rate.
 3. Clips from a generator at another rate than the piece needs (many
    give 24, which suits a cinematic film as it is): ask it for the right
@@ -64,8 +64,8 @@ days old.
 6. The pool: correct at the source every pack line, card, playbook,
    recipe, figure table and exam item that teaches a delivery rate
    against the three classes (graphic motion at 24, a film at 25, 12 or
-   "on twos", loops at 15; 24 for a cinematic film is right), recompute the numbers
-   that hang on it (frames, beats, cost, time), and regenerate. A rate a
+   "on twos", loops at 15; 24 for a cinematic film is right), recompute
+   the numbers that hang on it (frames, beats, cost, time), and regenerate. A rate a
    camera records at for slow motion is not a delivery rate and stays.
    A test fails when such a line comes back.
 
