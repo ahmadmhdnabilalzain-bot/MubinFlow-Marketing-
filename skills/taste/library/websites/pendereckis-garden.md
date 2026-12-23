@@ -7,189 +7,247 @@
 - Seen: 2026-12-23. RTX 4090, desktop and phone. Store: pendereckis-garden/
 - Sector: museums, culture and education
 
-Times below are seconds in the desktop recording (172 s) unless "phone"
-(45 s) is named. All sheets were read at ten pictures a second.
+Times are seconds in the desktop recording (172 s, 2560 x 1440 at 60
+frames) unless "phone" (45 s, 520 x 1126) or "second" (the second
+desktop recording, 67 s) is named. Sizes are pixels at 2560 x 1440.
 
 ## 1. Page list
 
-Entry, seven rooms (Maestro's Manor, The Park, Music Salon, Amphitheatre,
-Labyrinth, Studio, Garden of Memory), pop-ups, privacy, accessibility.
-Seen over two visits: entry, the Manor title and every room but the inside
-of the Manor. Not opened: that, privacy, accessibility, not-found. Each
-room has a number (01 to 07) by its name.
+One entry screen and seven rooms, each with its number (01 to 07) and a
+title screen with ENTER: Maestro's Manor, The Park, The Music Salon, The
+Amphitheatre, The Labyrinth (spelt "Labirynth" on the site), The Studio,
+The Garden of Memory. Pop-ups for one item. The phone menu also lists
+Privacy Policy and Accessibility (spelt "Accesibility"), an accessibility
+icon, Instagram and Polski. Opened on these recordings: the entry, the
+Manor's title screen, and every other room.
 
 ## 2. Arrival
 
-Aubergine screen with headphone icon, "use headphones", a short story, a
-round ENTER on a thin upright line. A cookie bar covers the foot. After the
-press (10.1 s) the text and button collapse (0.6 s), a dark second, then the
-first room's name assembles (11.6 to 12 s) and points stream in; the garden
-is built by about 14.5 s. About 4.5 s from press to scene.
+- 0 to 10 s: aubergine ground, logo and map coordinates top right, a
+  headphones icon in a ring, "Use headphones for the best experience", a
+  short story about the composer and garden (six lines, centred), a round
+  slate-blue ENTER on a thin upright line, and a pale cookie bar across
+  the foot (about an eighth of the screen, never dismissed on these).
+- 10.2 s: press. The button squashes sideways to nothing (10.2 to 10.47,
+  0.27 s) and the text wipes away line by line from the top (10.2 to 10.8,
+  0.6 s). A dark second.
+- 11.1 s: dust drifts in; side arrows fade up (11.2 to 11.4); a teal ENTER
+  rises on its line (11.6); the room name and one line rise out of a mask
+  (11.7 to 11.9).
+- 12.3 to 14.2 s: points multiply and settle into the scene: a lilac
+  flower ground, green and teal trees, a white blossom arch, the manor far
+  off. Press to finished scene about 4 s; the name is readable at 1.7 s.
 
 ## 3. Shot list
 
-First screen, nobody touching: 0 to 9 s desktop, 0 to 27 s phone. Static.
+There is no scroll. The page is one screen; rooms change by menu or arrow.
 
-1. Room title (15 to 52 s, 37 s untouched): a pavilion drawn in coloured
-   points, the room name in the middle, ENTER below, arrows at the edges. Only
-   the points shimmer; the camera scarcely moves.
-2. Menu (52.3 s).
-3. Park (58.6 to 60 s fly-in): the garden seen from above as dots, carrying
-   about seventy round markers; a compass bottom right.
-4. A photograph (74 to 118 s): dark garden with a small deer, in a lightbox
-   with arrows and a cross.
-5. Music Salon (126.6 to 128.5 s): points gather into a house with about
-   thirty markers (play and quotation marks) floating round it and one
-   larger play button on a line, "Stabat Mater"; the view pans slowly.
-6. Labyrinth: a short text on plain ground (128.6 s) says the hedge maze
-   hides music: find four fragments, using keyboard and mouse. The camera
-   then flies low over the hedges for 24 s; near points grow into large
-   discs; a spot found answers "Amazing! Please, find another spot!"; four
-   numbered steps at the foot count the fragments.
+1. **Manor title** (14 to 52 s, 38 s untouched): the point-cloud arch and
+   path seen head on at a low height; camera still; only the points
+   shimmer. Name centred, one line under it, ENTER below, arrows at the
+   sides. Idle loop: nothing else moves.
+2. **Menu** over that scene (52.3 to 58 s).
+3. **Park** (58.3 to 74 s): flat aubergine, then the garden fades in seen
+   from above and at a slant (58.6 to 59.2), dense dots; about a hundred
+   round markers pop in one after another (59.0 to 60.0, 1 s); a small
+   compass appears bottom right. The camera stays put.
+4. **Lightbox** (74 to 118 s): a marker opens a photograph (section 11).
+   Held still 44 s: no zoom or parallax.
+5. **Music Salon** (126 to 148 s): flat aubergine (126.3 to 126.6), drifting
+   dust, a house builds from points (126.7 to 127.9, 1.2 s), about thirty
+   markers pop (127.6 to 128.0); one large play button on a thin line
+   labelled "Stabat Mater". Idle for 7 s, then the view turns slowly
+   sideways (135 to 141 s, about a quarter of the width) with the markers
+   sliding at different rates, which shows their depth.
+6. **Labyrinth** (148 to 172 s): text on flat ground first (148.6 to 150),
+   then the camera flies low through hedge rows. It turns and tilts freely
+   and the near dots swell into large soft discs while far ones stay
+   fine. 150.4 to 152.3 s: "Amazing! Please, find another spot!" centred.
+7. **Amphitheatre** (second, 2 to 18 s): a dim avenue of clipped hedge and
+   trees in points with a flight of low steps, one marker with a string
+   quartet's name and "Available until 31.12.2024".
+8. **Studio** (second, 24 to 41 s): a question on flat ground ("What does
+   Penderecki's music sound like in his own park and garden?"), a slim
+   timeline at the foot with coloured pins, then a bright green cloud of
+   points that grows and glitters; the camera drifts forward a little.
+9. **Garden of Memory** (second, 46 to 66 s): a dim hill in points and a
+   horizontal row of dated cards (film stills with a play mark, sound
+   items with a running time, short notes) that drifts and slides under
+   the pointer; a small "Leave a memory" button centred below.
 
 ## 4. Models and scenes
 
-A scanned garden as a cloud of coloured points; no model files and two
-canvases. Buildings exist only as points. Photographs and videos in pop-ups.
+A scanned garden drawn as clouds of coloured points, one per room. The
+house, hedges, arch and trees exist only as points; no surfaces and no
+lighting. Room clouds differ in palette: lilac-white at the Manor, green
+in the Park and Labyrinth, violet-grey in the Salon. Photographs and film
+in pop-ups and cards.
 
 ## 5. Materials, light, effects
 
-Soft round points whose size grows with nearness; no lighting. Depth and
-focus come from dot size alone. Arriving scenes start as sparse drifting
-dots that settle into shape.
+Soft round points, size growing with nearness, so depth and focus come
+from dot size alone. No glow, fog or grain seen. Every room arrives as
+sparse drifting dots that settle into shape over 1 to 2 s.
 
 ## 6. Colour and theme
 
-Aubergine #362a36, cream #d2d2d2, markers in muted blue, green, pink and
-grey, plant points green, lilac and navy.
+Read from pixels: ground #352832 (every room); light text and logo
+#dfd4cf; ENTER slate blue #667d98 at the gate, teal #587f85 at the Manor,
+pale blue #9cacc5 for the Park (phone); cookie bar #d3d3d0. Marker discs
+in teal #598589, blue #6b849e, pink, cream and leaf green. One dark theme,
+no light theme.
 
 ## 7. Type
 
-A serif (Suisse Works) for room names, menu and numbers, a geometric sans
-(Hurme) for notes. Measured on the frames: room name about 45 px and menu
-rows about 30 px on a 48 px pitch at 1920 wide; the story text and marker
-labels are very small (under 15 px).
+A serif with sharp wedges for names, menu and numbers; a light geometric
+sans for the story, sub-lines and the logo's "Garden". The studio's case
+page was not used to name them; the files measured as Suisse Works and
+Hurme in the earlier visit. Measured on the letters: room name capitals
+62 px high (4.3 % of the screen height); menu capitals about 52 px on
+rows 104 px apart; sub-lines and marker labels about 20 px capitals and
+less, which is hard to read. Centred, sentence case, tight line spacing.
+Names enter by rising out of a mask; story text leaves by wiping lines.
 
 ## 8. Layout
 
-Centred name and button; logo and map coordinates top right; five thin lines
-as the menu button top left; compass bottom right.
+Everything on a single centred axis on the title screens: name, line,
+button, stalk. Logo top right with the garden's map position beneath it.
+Menu lines top left (five thin parallel rules, like a music stave, with
+the word "Menu" on the phone). Compass bottom right in scenes; four
+progress dots bottom centre in the Labyrinth. Wide empty sky above; the
+ground of each scene sits in the lower third.
 
 ## 9. Menu and moving about
 
-Open (52.3 to 52.7 s, 0.4 s): the seven room names slide in from the left
-with thin rules over the dimmed scene. Under the pointer a row pulls apart
-from its neighbours; choosing it (57.6 to 58.2 s) slides the list out, plain
-ground for about 0.5 s, and the new scene builds from dots (1 to 2 s).
-Near the logo a line and "Home" slide out beside it (about 0.3 s). Arrows
-on the room title change room (phone 36.3 to 39 s: title slides left, the
-next name rises; about 2.5 s).
+- Closed: the five rules. Opening (52.33 to 52.73 s, 0.4 s): the scene
+  dims, seven names slide in from the left with fading-in thin rules and a
+  cross replaces the menu; Polski in small capitals under them.
+- Under the pointer the chosen row pulls apart from its neighbours (rules
+  part above and below over about 0.2 s, 57.47 to 57.67). No colour change.
+- Choosing (57.97 s): the list slides out left, flat ground, new room
+  builds. Menu to finished room about 2 s.
+- Pointer on the logo: a thin line grows left from it (0.2 s), then "Home"
+  fades in (all in 0.37 s, 59.0 to 59.37 of the 2 m mark, 119 s).
+- Arrows on a title screen change room: on the phone the name slides out
+  left (36.3 to 37.6 s), the cloud dissolves, the button flips and returns
+  in the new colour, and the next name rises (38.4 to 38.9): 2.5 s.
+- No footer, no scroll header, no breadcrumbs, no back button.
 
 ## 10. Page changes
 
-Every change goes through plain aubergine and a cloud of dots. 2 to 4 s.
+Every change passes through flat aubergine with nothing on it for about
+0.3 to 0.6 s, then dust, then the scene assembles: 1.5 to 4 s in all. The
+logo stays put; nothing else carries over.
 
 ## 11. Buttons, links, cursor
 
 | Item | Rest | Pointer or press | Time |
 |---|---|---|---|
-| ENTER | round, per-room colour | squeezes flat, flips | 0.4 s |
-| Menu row | cream | row under pointer shifts apart | 0.3 s |
-| Marker | round icon | press opens a lightbox | 0.5 s |
-| Lightbox | wipes up, blurred, then sharp | cross: wipes down | 1 s |
-| Step numbers | 1 to 4 | current one lit | |
-| Logo | alone | "Home" slides out | 0.3 s |
-| Pointer in flight | ring | | |
+| ENTER (gate, room) | filled disc | press: squashes to a line | 0.27 s |
+| ENTER, room change | colour A | flips like a coin to colour B | 0.43 s |
+| Menu row | cream, thin rule | rules part around it | 0.2 s |
+| Marker disc | tinted, icon | press opens its lightbox | 1 s |
+| Lightbox sheet | rises from foot | photo unrolls from the top | 0.3, 0.55 s |
+| Cross in lightbox | thin X | turns a quarter turn | 0.2 s |
+| Close | | photo slides down, map returns | 0.3 s |
+| Logo | alone | line grows, "Home" | 0.37 s |
+| Cursor | arrow or hand | a thin ring in the Labyrinth | |
 
 ## 12. Play
 
-Choose rooms, press markers, and search the Labyrinth for four music
-fragments, moving with keyboard and mouse. The search is the one game, and
-it gives a reason to stay.
+Choose a room, press markers (quotes, films, sound, notes) on the map and
+in the salon, drag the row of memory cards, leave a memory, and search the
+Labyrinth with keyboard and mouse for four music fragments (four numbered
+dots show the count). The search is the one game, and gives a reason to
+stay.
 
 ## 13. Pictures and film
 
-Dim, natural photographs of the real garden. A deer stands in the one opened.
+Natural, dim photographs of the real garden: dark clipped yews on a slope
+with a small dog-like animal, shown at about four fifths of the width with
+aubergine at both sides. Memory cards hold small film stills.
 
 ## 14. Sound
 
-Headphones are asked for. Measured on the desktop track, not heard: silent
-until ENTER, then a broad swell; a quieter bed in the Park; melody-like
-lines under the photograph; short repeated bursts in the Labyrinth.
-Placement in space and which piece plays where are not judged.
+Headphones are asked for at the door. No on-screen mute or sound switch
+was seen on any recording. Measured on the desktop track, not heard:
+silent until the press at 10.2 s, sound from 11.4 s; short silences at
+58 to 59, 126 to 128 and 149 to 156 s, which coincide with room changes;
+under the lightbox it goes on.
 
 ## 15. Words
 
-Warm and short: "Discover the Maestro's unknown side", "Take a walk in the
-park designed by Penderecki; see the trees, architecture, and all of its
-parts."
+Warm and short. Room lines are one sentence inviting a walk or a
+discovery; the gate has about sixty words about the composer and garden;
+marker labels are item names.
 
 ## 16. How it sells
 
-No sale. The aim is time spent and listening.
+Nothing is sold. The offer is time in the garden and listening; "Leave a
+memory" is the only action it asks of the visitor.
 
 ## 17. Phone
 
-Same entry (without the headphone line) and point garden, taller; room name
-wraps to two lines; rooms change with arrows; menu fills the screen with
-the seven rooms, Polski, an accessibility icon, Instagram, privacy and
-accessibility. The cookie bar takes about a fifth of the screen until
-accepted. 60 frames a second on the test machine.
-
-Tablet: not looked at.
+- Same gate words, without the headphones line; ENTER above a cookie bar
+  that takes about a quarter of the screen until accepted.
+- Room titles wrap to two lines with a small number; side arrows; point
+  scene thinner and less readable than on desktop (the house does not
+  resolve).
+- Menu: full screen, cross top left, names slide in left to right (41.8 to
+  42.2 s), Polski, accessibility icon, Instagram, two legal links.
 
 ## 18. Speed
 
-First picture about 1.2 s desktop, 1.0 s phone (computed); load 1.6 s.
-
-### Figures
-
-- First load 28.3 MB desktop, 25.1 MB phone; 14 videos; no model files.
-- Page height equals the screen; computed type 9 to 64 px.
+Desktop first picture about 1.2 s, phone 1.0 s; load 1.6 s (computed by
+the recorder). First load 28.3 MB desktop, 25.1 MB phone; 14 videos; no
+model files. Menu, lightbox and camera moves look even on the recording.
 
 ## 19. The owner's words
 
-"3D photogrammetry, custom shaders, spatial Web Audio." The scanned garden
-and point shading: found. Audio is asked for at the door; its spatial
-behaviour could not be judged.
+"3D photogrammetry": found, the scanned garden drawn as points. "Custom
+GLSL shaders": found, point size and arrival. "Spatial Web Audio": the
+garden asks for headphones and plays sound; its placement in space cannot
+be judged from a recording. "Botanical soundscape": the Studio's question
+and the Labyrinth's hidden fragments.
 
 ## 20. Why it feels expensive
 
 1. A real place, scanned, not invented.
-2. One dark palette and one primitive, the soft point, for everything.
+2. One dark ground and one primitive, the soft point, for every room.
 3. Content sits on the place itself, not in lists.
-4. Each arrival builds from dust.
-5. Composer and garden are one idea.
+4. Every arrival builds from dust, so waiting is part of the picture.
+5. One idea joins composer and garden.
 
-A cheap version would be a gallery and a playlist.
-
-Weak points: tiny text; 2 to 4 s between rooms; seventy unlabelled markers
-on one map give no order to follow.
+A cheap version would be a photo gallery and a playlist. Weak points: tiny
+labels; 1.5 to 4 s between rooms; a hundred unlabelled markers on one map
+give no order; no sound switch; the cookie bar covers much of the phone.
 
 ## 21. For our agents
 
-- A scanned place drawn as points is light and atmospheric.
-- Put content markers on a plan view, but number or group them.
-- A small client (a venue or farm): one scan, five stops, audio per stop.
-- Recipe: phone photogrammetry to a point cloud, a point shader, marker data,
-  lightbox. The client supplies the walk-through and recordings.
+- A scanned place drawn as points is light on the machine and atmospheric.
+- Put content markers on a plan view, but number them or group them.
+- Give each room one question or task; a hidden-item hunt holds people.
+- Always give a visible sound switch.
+- A small client (a venue, nursery or farm): one phone scan, five stops,
+  one recording per stop.
+- Recipe: phone photogrammetry to a point cloud, a point-size shader,
+  marker data in a list, a lightbox, an audio file per room. The client
+  supplies the walk-through and recordings.
 
-## Return visit
+## Still to be seen on a visit
 
-2026-12-23, desktop, file `rec-...-165447-...-003`. Three more rooms:
-- Amphitheatre: a dim avenue of clipped trees in points, one large marker
-  naming a string quartet and a date.
-- Studio: a question on plain ground (what would the music sound like in his
-  own park?), then a bright cloud of points that grows and brightens.
-- Garden of Memory: a horizontal row of dated cards (films, recordings with
-  running time, notes) drifting over the dim scene.
+Inside the Manor, the two legal pages and a not-found address; pointer on
+ENTER, arrows, markers and cards; drag of the memory row and keys in the
+Labyrinth; tablet; frames per second; whether any sound control exists.
 
 ## Second look
 
 | Item | Result |
 | --- | --- |
 | Date | 2026-12-23 |
-| Frames read | desktop and phone sheets, sampled through, 10 a second |
-| Corrected | Labyrinth and its game, room names, logo hover, lightbox |
-| Not rechecked | colour values, type sizes, section 18 figures |
-| Unseen | inside the Manor, drag, legal, sound by ear, hover, tablet |
+| Desktop sheets | 64 made, 64 opened |
+| Phone sheets | 10 made, 10 opened (read in halves) |
+| Second recording | 4 sheets at one picture a second, all opened |
+| Close-ups | gate, menu, row, lightbox, cross, logo, flip at 30 a second |
+| Corrected | marker count, times, flip, lightbox, colours, type, idle |
+| Unseen | the list above; sound by ear |
