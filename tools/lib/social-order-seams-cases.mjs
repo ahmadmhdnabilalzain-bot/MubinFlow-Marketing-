@@ -4,10 +4,13 @@ import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { socialSeams } from './social-order-seams.mjs';
+import { socialSeams } from './social-approved-seams.mjs';
+import { standInPng } from './social-pictures.mjs';
 
 const base = fs.mkdtempSync(path.join(os.tmpdir(), 'seams-'));
 const AR = /[\u0600-\u06FF]/;
+// no model and no picture maker is ever reached from a test
+const pictures = async () => ({ bytes: standInPng(), standIn: true });
 const post = { kind: 'post', platform: 'instagram', day: '2026-12-28',
   hashtags: ['#bakery', '#Dubai', '#KestrelBakery'],
   picture: 'Loaves on marble in morning light',
@@ -26,7 +29,7 @@ function run({ failFirst }) {
       return { ...p, caption: { en: 'Bread, ready by 3 pm.',
         ar: p.caption.ar } }; },
     revise: async (_b, p) => p };
-  const seams = socialSeams({ arabicGate: standInArabic,
+  const seams = socialSeams({ arabicGate: standInArabic, pictures,
   agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     briefOf: async () => ({ languages: ['en', 'ar'],
@@ -52,7 +55,7 @@ const gated = {};
 for (const [name, agents] of [['write', { write: async () => [bad] }],
   ['repair', { repair: async () => bad }],
   ['revise', { revise: async () => bad }]]) {
-  const seams = socialSeams({ arabicGate: standInArabic,
+  const seams = socialSeams({ arabicGate: standInArabic, pictures,
   agents: { seat: async () => ({ ok: true }),
     ...agents }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
@@ -64,7 +67,7 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
     .catch(() => null);
   if (name === 'write') { gated.write = ok.ok === false
     && /4sv/.test(ok.message); continue; }
-  const base1 = (await (socialSeams({ arabicGate: standInArabic,
+  const base1 = (await (socialSeams({ arabicGate: standInArabic, pictures,
   agents: { write: async () => [post],
     seat: async () => ({ ok: true }) }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
@@ -81,7 +84,7 @@ out.gated = gated;
 {
   const tags = { ...post, hashtags: ['#followforfollow'] };
   let fixed = 0;
-  const mk = (repair) => socialSeams({ arabicGate: standInArabic,
+  const mk = (repair) => socialSeams({ arabicGate: standInArabic, pictures,
   agents: { write: async () => [tags],
     seat: async () => ({ ok: true }), repair }, base, hashtags: true,
   platform: 'instagram', jobsRoot: path.join(base, 'jobs'),

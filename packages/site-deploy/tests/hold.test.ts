@@ -83,7 +83,8 @@ describe("the 7-day hold", () => {
       } };
       const to = { mail: port, cap: {}, client: "demo",
         alertTo: "team@demo.example" };
-      await holdingInbox(m.store, port, () => 0).deliver({}, "demo", note);
+      await holdingInbox(m.store, port, () => 0).deliver({}, "demo",
+        { ...note, text: "typed-by-the-visitor" });
       await retryHeld(m.store, to, 4 * DAY);
       await retryHeld(m.store, to, 5 * DAY + 1);
       up = true;
@@ -91,6 +92,6 @@ describe("the 7-day hold", () => {
       await retryHeld(m.store, to, 5 * DAY + 3);
       expect(sent.map((n) => n.to)).toEqual(["team@demo.example"]);
       expect(sent[0]!.text).toContain("1 form request");
-      expect(sent[0]!.text).not.toContain("t\n");
+      expect(JSON.stringify(sent)).not.toContain("typed-by-the-visitor");
     });
 });

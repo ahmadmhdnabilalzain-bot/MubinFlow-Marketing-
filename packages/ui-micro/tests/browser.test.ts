@@ -15,6 +15,7 @@ for (const lang of ["en", "ar"] as const)
 let browser: Browser;
 const issues = new Map<string, Issue[]>();
 const dirs = new Map<string, string>();
+const drawn = new Map<string, string[]>();
 
 beforeAll(async () => {
   const g = await startGallery();
@@ -22,6 +23,10 @@ beforeAll(async () => {
   for (const v of VIEWS) {
     const page = await openView(browser, g.file, v);
     issues.set(viewName(v), await auditAll(page));
+    drawn.set(viewName(v), await page.evaluate(() =>
+      [...document.querySelectorAll("[data-spec]")].filter((s) =>
+        s.querySelector("[data-sample] *")).map((s) =>
+        s.getAttribute("data-spec")!)));
     dirs.set(viewName(v), await page.evaluate(() =>
       document.documentElement.dir + "/" + document.documentElement.lang
       + "/" + document.documentElement.dataset["mode"]));
@@ -33,6 +38,8 @@ afterAll(async () => { await browser?.close(); });
 describe.each(MICRO_SPECS.map((s) => [s.id] as const))("%s", (id) => {
   it.each(VIEWS.map((v) => [viewName(v)] as const))(
     "passes the audit at %s", (view) => {
+      // a sample that never drew has nothing to find fault with
+      expect(drawn.get(view)).toContain(id);
       expect(issues.get(view)!.filter((i) => i.spec === id)).toEqual([]);
     });
 });

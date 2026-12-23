@@ -33,6 +33,7 @@ async function serve(host: string, html: (path: string) => string) {
     const u = req.url ?? "/";
     if (!["GET", "HEAD"].includes(req.method ?? "")) got.push(u);
     const js = u.startsWith("/w.js");
+    if (u.startsWith("/pop")) got.push(`opened ${u}`);
     res.writeHead(200, { "content-type": js ? "text/javascript"
       : "text/html" });
     res.end(js ? `const t = location.search.slice(1);
@@ -63,6 +64,8 @@ describe.skipIf(findChromium() === null)("review-look: nothing is sent",
       const r = await port.look("c1", { address: page, view: "desktop",
         allowed: ["127.0.0.1"] });
       expect(r.ok).toBe(true);
+      // whatever a closing window let go has arrived by now
+      await new Promise((ok) => setTimeout(ok, 500));
       expect(got).toEqual([]);
     }, 60_000);
   });

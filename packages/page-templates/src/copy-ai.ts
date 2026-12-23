@@ -1,14 +1,14 @@
 import type { MarketingCopy } from "./types";
 
 export const AI_EN: MarketingCopy = {
-  brand: "Rafeeq", city: "Dubai",
+  brand: "Example Assistant", city: "Dubai",
   nav: ["Product", "Agents", "Pricing", "Docs"],
   eyebrow: "AI assistant for UAE teams",
   title: "An assistant that answers customers in Arabic and English",
-  lead: "Rafeeq reads your policies, answers on WhatsApp and web chat, "
+  lead: "The assistant reads your policies, answers on WhatsApp and web chat, "
     + "and hands over to a person when it should.",
   cta: "Start free", cta2: "Watch a demo",
-  proof: "Answers in under four seconds",
+  proof: "Example line: your own figure goes here",
   features: [
     { title: "Grounded answers", text: "Replies cite your own "
       + "documents, never guesses." },
@@ -16,21 +16,24 @@ export const AI_EN: MarketingCopy = {
       + "English in one conversation." },
     { title: "Human handover", text: "Hard cases go to your team "
       + "with the full thread." },
-    { title: "Private by default", text: "Your data stays in the "
-      + "UAE region." }],
-  stats: [{ value: "<4 s", label: "to first answer" },
-    { value: "82%", label: "resolved without a person" },
-    { value: "2", label: "languages, one thread" },
-    { value: "UAE", label: "data region" }],
-  quotes: [
-    { text: "Half our tickets now close before an agent opens them.",
-      name: "Sara L.", role: "Head of support" },
-    { text: "It cites the policy page, so we trust the answer.",
-      name: "Khalid R.", role: "Compliance" }],
+    { title: "Data location", text: "Say here where "
+      + "the data is kept." }],
+  stats: [{ value: "<4 s",
+      label: "Example: to first answer" },
+    { value: "82%",
+      label: "Example: resolved alone" },
+    { value: "2",
+      label: "Example: languages, one thread" },
+    { value: "AED",
+      label: "Example: billing" }],
+  quotes: [{ text: "Your client's own words go here, with their permission.",
+      name: "Client name", role: "Example quote" },
+    { text: "A second client's words go here, with their permission.",
+      name: "Client name", role: "Example quote" }],
   faq: [
     { q: "Which channels work?", a: "WhatsApp Business, web chat "
       + "and email." },
-    { q: "Where is data stored?", a: "In a UAE region by default." }],
+    { q: "Where is data stored?", a: "Say here where the data is kept." }],
   plans: [
     { name: "Starter", price: "AED 0", note: "to begin",
       points: ["500 answers", "One channel", "Email support"] },
@@ -54,14 +57,14 @@ export const AI_EN: MarketingCopy = {
 };
 
 export const AI_AR: MarketingCopy = {
-  brand: "رفيق", city: "دبي",
+  brand: "مساعد المثال", city: "دبي",
   nav: ["المنتج", "الوكلاء", "الأسعار", "التوثيق"],
   eyebrow: "مساعد ذكي لفرق الإمارات",
   title: "مساعد يجيب عملاءك بالعربية والإنجليزية",
-  lead: "يقرأ رفيق سياساتك ويجيب على واتساب والمحادثة المباشرة "
+  lead: "يقرأ المساعد سياساتك ويجيب على واتساب والمحادثة المباشرة "
     + "ويحيل إلى موظف حين يلزم.",
   cta: "ابدأ مجاناً", cta2: "شاهد عرضاً",
-  proof: "يجيب في أقل من أربع ثوانٍ",
+  proof: "سطر مثال: ضع رقمك هنا",
   features: [
     { title: "إجابات موثقة", text: "ردود تستند إلى مستنداتك "
       + "ولا تخمّن." },
@@ -69,21 +72,24 @@ export const AI_AR: MarketingCopy = {
       + "محادثة واحدة." },
     { title: "تحويل إلى موظف", text: "تنتقل الحالات الصعبة إلى "
       + "فريقك مع كامل المحادثة." },
-    { title: "خاص بطبيعته", text: "تبقى بياناتك في منطقة "
-      + "الإمارات." }],
-  stats: [{ value: "<٤ ث", label: "حتى أول إجابة" },
-    { value: "٨٢٪", label: "تُحل دون موظف" },
-    { value: "٢", label: "لغتان في محادثة" },
-    { value: "الإمارات", label: "منطقة البيانات" }],
-  quotes: [
-    { text: "نصف طلباتنا تُغلق قبل أن يفتحها موظف.",
-      name: "سارة ل.", role: "رئيسة الدعم" },
-    { text: "يذكر صفحة السياسة، فنثق بالإجابة.",
-      name: "خالد ر.", role: "الامتثال" }],
+    { title: "مكان البيانات", text: "اذكر هنا أين "
+      + "تُحفظ البيانات." }],
+  stats: [{ value: "<٤ ث",
+      label: "مثال: حتى أول إجابة" },
+    { value: "٨٢٪",
+      label: "مثال: تُحل دون موظف" },
+    { value: "٢",
+      label: "مثال: لغتان في محادثة" },
+    { value: "د.إ",
+      label: "مثال: عملة الفوترة" }],
+  quotes: [{ text: "هنا تُكتب كلمات عميلك بإذنه.",
+      name: "اسم العميل", role: "رأي توضيحي" },
+    { text: "هنا كلمات عميل ثانٍ بإذنه.",
+      name: "اسم العميل", role: "رأي توضيحي" }],
   faq: [
     { q: "أي القنوات تعمل؟", a: "واتساب للأعمال والمحادثة "
       + "المباشرة والبريد." },
-    { q: "أين تُخزَّن البيانات؟", a: "في منطقة الإمارات افتراضياً." }],
+    { q: "أين تُخزَّن البيانات؟", a: "اذكر هنا أين تُحفظ البيانات." }],
   plans: [
     { name: "البداية", price: "٠ د.إ", note: "للتجربة",
       points: ["٥٠٠ إجابة", "قناة واحدة", "دعم بالبريد"] },

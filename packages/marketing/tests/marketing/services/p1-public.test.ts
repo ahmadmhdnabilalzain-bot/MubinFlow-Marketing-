@@ -174,11 +174,11 @@ describe("public_read: the rules", () => {
   it("refuses with not-connected when no source is behind the port",
     async () => {
       const r = await publicRig();
-      const ports = { ...r.ports, publicFigures: marketingPublicOff() };
-      const off = await ports.publicFigures.account(CLIENT,
-        { platform: "instagram", handle: "rich.cafe" });
-      expect(off.ok).toBe(false);
-      expect(off.ok === false && off.code).toBe("not-connected");
+      r.ports.publicFigures = marketingPublicOff();
+      const { host } = await r.run();
+      const a = ask(await host.call("public_read", read("account",
+        "rich.cafe")));
+      expect(said(a)).toMatch(/^not-connected/);
     });
 });
 

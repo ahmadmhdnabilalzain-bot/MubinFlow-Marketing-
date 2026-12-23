@@ -128,5 +128,6 @@ describe("planted faults: the checks can fail on these pages", () => {
     expect(found).toMatch(/name:/);
     expect(found).toMatch(/target:/);
     expect(found).toMatch(/overflow/);
+    expect(found).toMatch(/contrast:/);
   });
 });

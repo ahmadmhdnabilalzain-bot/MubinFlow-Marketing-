@@ -246,3 +246,50 @@ describe.skipIf(!has)("less motion asked for while the page is open", () => {
     await ctx.close();
   });
 });
+
+describe.skipIf(!has)("a background can be stopped", () => {
+  const frames = async (p: Page) => (await info(p)).frames;
+  const started = async (reduced: boolean, lang: string) => {
+    const ctx = await browser.newContext({ ...VP,
+      reducedMotion: reduced ? "reduce" : "no-preference" });
+    const page = await ctx.newPage();
+    await page.setContent(`<html lang="${lang}"><body style="margin:0">`
+      + `${BOX()}</body></html>`);
+    await mount(page, { lazyLoad: false });
+    await page.waitForTimeout(400);
+    return { ctx, page };
+  };
+  const moving = async (p: Page) => {
+    const a = await frames(p);
+    await p.waitForTimeout(400);
+    return await frames(p) > a;
+  };
+  it.each([["en", "Pause", "Play"], ["ar", "إيقاف مؤقت", "تشغيل"]])(
+    "%s: a named 44px button stops and restarts it",
+    async (lang, stop, go) => {
+      const { ctx, page } = await started(false, lang);
+      const b = page.getByRole("button", { name: stop });
+      const box = (await b.boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      await b.focus();
+      await page.keyboard.press("Enter");
+      expect(await moving(page)).toBe(false);
+      await page.getByRole("button", { name: go }).click();
+      expect(await moving(page)).toBe(true);
+      await ctx.close();
+    });
+  it("starts stopped with less motion, and plays if asked", async () => {
+    const { ctx, page } = await started(true, "en");
+    expect(await moving(page)).toBe(false);
+    await page.getByRole("button", { name: "Play" }).click();
+    expect(await moving(page)).toBe(true);
+    await ctx.close();
+  });
+  it("stop() takes the button away", async () => {
+    const { ctx, page } = await started(false, "en");
+    await page.evaluate(() => (window as unknown as { stop: () => void })
+      .stop());
+    expect(await page.locator("button").count()).toBe(0);
+    await ctx.close();
+  });
+});

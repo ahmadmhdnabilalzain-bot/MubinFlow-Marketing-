@@ -28,7 +28,7 @@ if (fin.captions?.verdict === 'burned') {
   const plain = path.join(a.dir, 'p1-plain.mp4');
   out.burned = { audio: audioOf(file),
     diff: frameHash(file, 1) === frameHash(plain, 1) ? 0 : 1 };
-} else out.captions = undefined;
+}
 
 const b = await made({ dub: true });
 const dubLog = b.log.find((l) => l.name === 'dubRelip');

@@ -32,6 +32,8 @@ export type MarketingCursorMounted = {
 };
 
 const HOVER = "a,button,[data-cursor]";
+/** Nothing goes on moving by itself for longer than this. */
+const REST_S = 4.5;
 
 export function marketingCursorOffReason(h: MarketingCursorHints):
   string | null {
@@ -96,7 +98,7 @@ export function marketingMountCursorDef(stage: HTMLElement,
   let inst = make();
   const budget = new FrameBudget(opts.budget);
   const native = stage.style.cursor;
-  let raf = 0, stopped = false, hidden = false;
+  let raf = 0, stopped = false, hidden = false, touched = 0;
   const sel = opts.hoverSelector ?? HOVER;
   const pos = (e: PointerEvent): [number, number] => {
     const r = stage.getBoundingClientRect();
@@ -109,11 +111,13 @@ export function marketingMountCursorDef(stage: HTMLElement,
   const now = (): number => performance.now() / 1000;
   const move = (e: PointerEvent): void => {
     if (e.pointerType === "touch") return;
-    tr.move(...pos(e), now()); tr.setHover(hoverOf(stage, e, sel));
+    touched = now();
+    tr.move(...pos(e), touched); tr.setHover(hoverOf(stage, e, sel));
     wake();
   };
   const down = (e: PointerEvent): void => {
-    if (e.pointerType !== "touch") { tr.press(...pos(e), now()); wake(); }
+    if (e.pointerType === "touch") return;
+    touched = now(); tr.press(...pos(e), touched); wake();
   };
   const up = (): void => tr.release();
   const leave = (): void => { tr.leave(); tr.setHover(null); };
@@ -139,6 +143,8 @@ export function marketingMountCursorDef(stage: HTMLElement,
       state.mode = "off"; state.reason = "slow";
       g.clearRect(0, 0, cv.width, cv.height); give(); return;
     }
+    // a still or departed pointer: what moves on its own comes to rest
+    if (ms / 1000 - touched >= REST_S) return;
     if (f.inside || inst.alive?.() === true) wake();
   };
   const wake = (): void => {

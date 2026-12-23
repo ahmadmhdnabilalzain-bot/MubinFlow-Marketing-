@@ -1,9 +1,6 @@
 Live run of the real code, 2026-12-23
 node --import tsx lab/w-round2-rules/live.ts
 Stand-in providers; in-process Postgres; real Chromium.
-The two refused addresses show the browser's own words for a
-request the guard stopped.
-
 client words "Our agents finished it": "Our agents"
 client words "أنجزه وكلاؤنا": "أنجزه وكلاؤنا"
 client words "Our estate agents finished the viewing": null
@@ -23,8 +20,12 @@ the tool asked later: [true,true]
 messages handed to the sender: 1
 seven filings from one address, counted in Postgres: 
 ["filed","filed","filed","filed","filed","too-many","too-many"]
+step filing down, the ask answers: false
+rounds left in Postgres: 0
+asked again: true
+rounds in Postgres: 1
 a public name: {"status":200}
 a name resolving to a private address: "page.goto: 
 net::ERR_HTTP_RESPONSE_CODE_FAILURE at http://inside.example/"
 a redirect to the metadata address: "page.goto: net::ERR_BLOCKED_BY_CLIENT at 
-http://shop.example:40805/go"
+http://shop.example:39453/go"

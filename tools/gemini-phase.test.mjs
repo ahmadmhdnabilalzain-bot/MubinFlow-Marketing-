@@ -29,6 +29,7 @@ export const withoutPhase = (text) => calls(text)
   .filter((c) => !/phase\s*[:,]/.test(c));
 
 test("every geminiReview call site names a phase", () => {
+  assert.ok(sources().length > 500, "the walk saw no source");
   const bad = sources().filter((f) => {
     const t = fs.readFileSync(f, "utf8");
     return !/export (async )?function geminiReview/.test(t)

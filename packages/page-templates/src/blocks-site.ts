@@ -3,7 +3,7 @@
 // site-data.ts) through the site-* packages and has no sample.
 import type { MarketingBlock, MarketingBlockCtx } from "./types";
 import { esc } from "./html";
-import { renderBlock } from "@payroll/marketing-site-forms";
+import { FormSpec, renderBlock } from "@payroll/marketing-site-forms";
 import { when } from "@payroll/marketing-site-booking";
 import { dirOf, isApproved, langTag, newestFirst, postPath }
   from "@payroll/marketing-site-blog";
@@ -32,7 +32,7 @@ const section = (id: string, title: string, inner: string): string =>
   + `<h2>${esc(title)}</h2>${inner}</div></section>`;
 
 const form = (c: MarketingBlockCtx): string => {
-  const spec = need(c.site?.form, "form spec", "site-form");
+  const spec = FormSpec.parse(need(c.site?.form, "form spec", "site-form"));
   if (!spec.languages.includes(c.lang)) {
     throw new Error(`site-form does not speak ${c.lang}`);
   }
@@ -42,6 +42,9 @@ const form = (c: MarketingBlockCtx): string => {
 
 const booking = (c: MarketingBlockCtx): string => {
   const d = need(c.site?.booking, "booking data", "site-booking");
+  if (!FormSpec.shape.action.safeParse(d.action).success) {
+    throw new Error("site-booking needs a real address to post to");
+  }
   const w = WORDS[c.lang];
   const slots = d.slots.length === 0 ? `<p class="mt-muted">${w.none}</p>`
     : d.slots.map((s, i) => `<label class="mt-slot"><input type="radio" `
@@ -49,6 +52,7 @@ const booking = (c: MarketingBlockCtx): string => {
       + ` <span>${esc(when(s, c.lang))}</span></label>`).join("");
   return section("booking", `${w.book}: ${d.service[c.lang]}`,
     `<form class="mt-form mt-site mt-site-booking" method="post" `
+    + `data-mt-send="" `
     + `action="${esc(d.action)}" lang="${c.lang}"><fieldset>`
     + `<legend>${w.free}</legend>${slots}</fieldset>`
     + `<label>${w.name}<input name="name" autocomplete="name" required>`

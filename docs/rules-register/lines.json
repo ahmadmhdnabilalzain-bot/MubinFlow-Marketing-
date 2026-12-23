@@ -38793,9 +38793,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3576",
+   "id": "org/knowledge-map.json:3560",
    "file": "org/knowledge-map.json",
-   "line": 3576,
+   "line": 3560,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38808,9 +38808,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3580",
+   "id": "org/knowledge-map.json:3564",
    "file": "org/knowledge-map.json",
-   "line": 3580,
+   "line": 3564,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38823,9 +38823,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3584",
+   "id": "org/knowledge-map.json:3568",
    "file": "org/knowledge-map.json",
-   "line": 3584,
+   "line": 3568,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38838,9 +38838,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3588",
+   "id": "org/knowledge-map.json:3572",
    "file": "org/knowledge-map.json",
-   "line": 3588,
+   "line": 3572,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -42411,9 +42411,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2095",
+   "id": "org/web-blocks.json:2110",
    "file": "org/web-blocks.json",
-   "line": 2095,
+   "line": 2110,
    "words": [
     "\"The poster stays; the film never plays.\""
    ],
@@ -42425,9 +42425,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2672",
+   "id": "org/web-blocks.json:2687",
    "file": "org/web-blocks.json",
-   "line": 2672,
+   "line": 2687,
    "words": [
     "\"never hides it.\""
    ],
@@ -42439,9 +42439,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2730",
+   "id": "org/web-blocks.json:2745",
    "file": "org/web-blocks.json",
-   "line": 2730,
+   "line": 2745,
    "words": [
     "\"the mark itself is never mirrored.\""
    ],
@@ -42453,9 +42453,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3095",
+   "id": "org/web-blocks.json:3110",
    "file": "org/web-blocks.json",
-   "line": 3095,
+   "line": 3110,
    "words": [
     "\"The text is drawn still; it never moves on its own.\""
    ],
@@ -42467,9 +42467,23 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3901",
+   "id": "org/web-blocks.json:3581",
    "file": "org/web-blocks.json",
-   "line": 3901,
+   "line": 3581,
+   "words": [
+    "\"only when the client gave the prices to be shown; with\","
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/arabic-bypass.test.mjs",
+    "tools/env-scene-library.test.mjs"
+   ]
+  },
+  {
+   "id": "org/web-blocks.json:3923",
+   "file": "org/web-blocks.json",
+   "line": 3923,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -42481,9 +42495,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:4525",
+   "id": "org/web-blocks.json:4547",
    "file": "org/web-blocks.json",
-   "line": 4525,
+   "line": 4547,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -42495,9 +42509,23 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:7114",
+   "id": "org/web-blocks.json:6124",
    "file": "org/web-blocks.json",
-   "line": 7114,
+   "line": 6124,
+   "words": [
+    "\"their names. Use it only when the client filed\","
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/arabic-bypass.test.mjs",
+    "tools/env-scene-library.test.mjs"
+   ]
+  },
+  {
+   "id": "org/web-blocks.json:7141",
+   "file": "org/web-blocks.json",
+   "line": 7141,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],

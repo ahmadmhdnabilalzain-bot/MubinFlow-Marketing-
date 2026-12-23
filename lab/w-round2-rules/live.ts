@@ -3,6 +3,13 @@
 // and message providers; no paid call, nobody contacted.
 //   node --import tsx lab/w-round2-rules/live.ts
 import { createServer } from "node:http";
+import { loadFixture } from
+  "../../packages/contract/tests/marketing-fixture";
+import { pgStore } from "../../packages/host-pg/src/store";
+import {
+  marketingAdjustmentAsked, marketingOpenJob,
+  marketingRefuse,
+} from "../../packages/marketing/src/marketing";
 import { createRequire } from "node:module";
 import { marketingClientWordIn } from
   "../../packages/contract/src/marketing-hidden-names";
@@ -31,6 +38,8 @@ import { rig, uid } from
 const say = (what: string, got: unknown) =>
   console.log(`${what}: ${JSON.stringify(got)}`);
 const PERIOD = "2026-12-01-31d";
+
+const C = "rimal-cafe";
 
 async function billing() {
   const r = await rig();
@@ -167,6 +176,54 @@ async function heldSend() {
   say("messages handed to the sender", m.log.length);
 }
 
+/** A change asked on a Postgres store whose step filing fails once: no
+ * round may be left, and the next ask must go through. */
+async function change() {
+  const require = createRequire(new URL(
+    "../../packages/host-prod/package.json", import.meta.url));
+  const { PGlite } = require("@electric-sql/pglite");
+  const db = pgliteRunner(await PGlite.create());
+  const now = () => new Date().toISOString();
+  await migrateAll(db, { at: now });
+  const clock = {
+    now: async () => ({ ok: true as const, instant: now() }),
+    localDate: async () => ({ ok: true as const, date: now().slice(0, 10) }),
+  };
+  const store = pgStore(db, { clock });
+  await store.create("operator-own", "client-number",
+    { client: "operator-own", n: 42, owner: C, at: now() });
+  await store.create(C, "client-file", { client: C, number: "C-0042",
+    strict: true, createdAt: now() });
+  const j = await marketingOpenJob({ store, now }, { client: C,
+    kind: "website", title: "Site",
+    by: { kind: "agent", id: "operations-manager" } });
+  const job = j.ok ? j.job.number : "";
+  const f = loadFixture("website-build");
+  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
+  await store.create(C, "document", { client: C, jobNumber: job,
+    envelope: { ...base, client: C, version: 40, status: "signed-off",
+      signOff: { by: "operations-manager", date: "2027-07-01" } },
+    body: f["body"] } as never);
+  let down = true;
+  const flaky: typeof store = { ...store, transaction: (c, work) =>
+    store.transaction(c, (tx) => work({ ...tx, create: ((cl, col, rec) =>
+      col === "step-record" && down
+        ? Promise.resolve(marketingRefuse("store-failed", "down"))
+        : tx.create(cl, col, rec)) as typeof tx.create })) };
+  const ask = () => marketingAdjustmentAsked({ store: flaky, now }, C, job,
+    { kind: "client", id: "owner" }, "Make the phone number larger");
+  const count = async () => {
+    const r = await store.list(C, "job-adjustment");
+    return r.ok ? r.records.length : -1;
+  };
+  say("step filing down, the ask answers", (await ask()).ok);
+  say("rounds left in Postgres", await count());
+  down = false;
+  say("asked again", (await ask()).ok);
+  say("rounds in Postgres", await count());
+  await db.close?.();
+}
+
 async function words() {
   for (const t of ["Our agents finished it", "أنجزه وكلاؤنا",
     "Our estate agents finished the viewing"]) {
@@ -179,4 +236,5 @@ await billing();
 await release();
 await heldSend();
 await support();
+await change();
 await site();

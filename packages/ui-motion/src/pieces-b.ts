@@ -20,7 +20,7 @@ border-radius:1em;background:#0f172a;color:#f8fafc;overflow:hidden}
 .mfu-card::before{content:"";position:absolute;inset:-40% -40% auto auto;
 inset-inline:auto -40%;width:70%;height:90%;border-radius:50%;
 background:var(--mfu-accent);opacity:.45;filter:blur(2.2em);
-animation:mfu-drift 6s ease-in-out infinite alternate}
+animation:mfu-drift 2.4s ease-in-out 2 alternate}
 .mfu-card>*{position:relative}.mfu-card strong{display:block}
 @keyframes mfu-drift{from{transform:translateX(calc(-30% * var(--mfu-dir)))
 scale(.8);opacity:.2}to{transform:translateX(0) scale(1);opacity:.45}}`;

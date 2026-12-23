@@ -64,13 +64,13 @@ export const PROOF_SPECS: MarketingSpec[] = [
       "names*|string[]|Names or sectors."],
     parts: ["Region|section|region named by title|aria-label=",
       "Track|ul|list; the second copy is hidden|aria-hidden=\"true\"",
-      "Pause|button|toggle: Pause or Play|aria-pressed="],
+      "Pause|button|named Pause or Play|type=\"button\""],
     keyboard: ["Tab reaches the pause button; Enter or Space toggles.",
       TARGETS],
     screenReader: ["Only one copy of the list is read.",
-      "The button reports pressed when paused."],
-    motion: "Drifts left (right in Arabic) at 40s a loop; stops with "
-      + "the button and never starts with reduced motion.",
+      "The button is named for what it does next: Pause or Play."],
+    motion: "Drifts left (right in Arabic) at 40s a loop; the button "
+      + "stops it; it starts stopped with reduced motion.",
     sample: (s) => <MarketingLogoMarquee title={s.titles.logos}
       names={s.logos} /> },
   { id: "trust-badges", name: "MarketingTrustBadges", family: "proof",

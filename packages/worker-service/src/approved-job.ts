@@ -1,0 +1,31 @@
+// The post step as the service's tick runs it: what became a post is
+// reported, and what cannot be one reaches the account manager.
+import { storeApprovedPosts } from "./approved-posts";
+import { jobFailed, type JobEnv, type JobRan } from "./jobs";
+
+/** Once for each piece and reason, never at every tick. */
+async function fileLeft(e: JobEnv, client: string, piece: string,
+  why: string, at: string): Promise<void> {
+  const key = `${client}/piece/${piece}/${why.replace(/\W+/g, "-")}`;
+  if (await e.records.get("senior-queue", key)) return;
+  await e.records.put("senior-queue", key, { client, piece,
+    seat: "account-manager", kind: "piece-not-posted", status: "open", at,
+    reasons: [why], by: { kind: "system", id: "piece-post" } });
+}
+
+/** Each approved piece not yet a post becomes one, held for the client.
+ * A host with no document store has no pieces. */
+export async function approvedPieces(e: JobEnv, client: string,
+  at: string, out: JobRan[]): Promise<void> {
+  const s = e.host?.ports?.store;
+  if (typeof s?.list !== "function" || typeof s.create !== "function") {
+    return;
+  }
+  try {
+    for (const r of await storeApprovedPosts(s, client, at)) {
+      if (r.state === "left") await fileLeft(e, client, r.piece, r.why, at);
+      else out.push({ job: `piece-post:${r.piece}`, slot: r.piece,
+        state: "done" });
+    }
+  } catch (x) { out.push(jobFailed("piece-post", client, at, x)); }
+}

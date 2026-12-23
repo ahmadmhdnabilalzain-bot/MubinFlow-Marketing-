@@ -40,6 +40,8 @@ export const keyReaders = (files, read = (f) => fs.readFileSync(f,
   && /test/.test(f)).filter((f) => KEY.test(read(f)));
 
 test("no source reaches a Gemini host with the bare fetch", () => {
+  // the roots are relative: run elsewhere, the walk would see nothing
+  assert.ok(all().length > 500, "the walk saw no source");
   assert.deepEqual(sideDoors(all()), []);
 });
 

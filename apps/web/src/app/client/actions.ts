@@ -259,7 +259,9 @@ export async function disconnectPlatform(f: FormData) {
   const { seat } = await seatOf();
   const platform = text(f, "platform");
   const to = "/client/setup?step=platforms";
-  if (!(POSTING as readonly string[]).includes(platform)) {
+  // the reading-only advertising link is ended from its own page
+  if (![...POSTING as readonly string[], "tiktok-ads"]
+    .includes(platform)) {
     back(to, { ok: false, code: "bad-input", message: "no such platform" });
   }
   const r = await (await kit()).connect.unlink({ client: seat.client,

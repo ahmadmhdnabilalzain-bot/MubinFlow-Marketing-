@@ -47,7 +47,8 @@ describe.each(ids)("%s", (id) => {
   for (const lang of ["en", "ar"] as const) {
     it(`renders in ${lang}, direction right, no network, escaped`,
       () => {
-      const r = marketingTemplateRender(id, { settings: { lang } });
+      const r = marketingTemplateRender(id,
+        { preview: true, settings: { lang } });
       expect(r.html).toContain(lang === "ar" ? 'dir="rtl"' : 'dir="ltr"');
       expect(r.html).not.toMatch(/https?:\/\/(?!www\.w3\.org)/);
       expect(r.html).not.toMatch(/<img|<link|src=/);
@@ -55,17 +56,20 @@ describe.each(ids)("%s", (id) => {
     });
   }
   it("dark mode keeps text readable", () => {
-    const r = marketingTemplateRender(id, { settings: { dark: true } });
+    const r = marketingTemplateRender(id,
+      { preview: true, settings: { dark: true } });
     expect(r.body).toContain("mt-dark");
   });
 });
 
 describe("palette and words", () => {
   it("refuses text that cannot be read on the page", () => {
-    expect(() => marketingTemplateRender("clinic-calm", { settings: {
+    expect(() => marketingTemplateRender("clinic-calm", { preview: true,
+      settings: {
       ink: "#f0f0f0", paper: "#ffffff", surface: "#000000" } }))
       .toThrow(/page colours/);
-    expect(() => marketingTemplateRender("clinic-calm", { settings: {
+    expect(() => marketingTemplateRender("clinic-calm", { preview: true,
+      settings: {
       surface: "#1a1a1a" } })).toThrow(/card colours/);
   });
   it("defaults meet 4.5:1", () => {
@@ -73,7 +77,7 @@ describe("palette and words", () => {
   });
   it("replaced words are escaped; unknown fields throw", () => {
     const r = marketingTemplateRender("clinic-calm",
-      { copy: { brand: "<b>x</b>" } });
+      { preview: true, copy: { brand: "<b>x</b>" } });
     expect(r.html).toContain("&lt;b&gt;x&lt;/b&gt;");
     expect(() => marketingTemplateRender("clinic-calm",
       { copy: { nope: "x" } as never })).toThrow(/unknown copy/);
@@ -86,11 +90,11 @@ describe("palette and words", () => {
 describe("look", () => {
   it("each sample wears its own colours and every default reads", () => {
     const acc = new Set(["clinic-calm", "freight-line", "store-front",
-      "ai-assistant"].map((i) => marketingTemplateRender(i)
+      "ai-assistant"].map((i) => marketingTemplateRender(i, { preview: true })
       .settings["accent"]));
     expect(acc.size).toBe(4);
     for (const t of ids) {
-      expect(() => marketingTemplateRender(t, { settings: {
+      expect(() => marketingTemplateRender(t, { preview: true, settings: {
         dark: true } })).not.toThrow();
     }
   });
@@ -113,16 +117,16 @@ describe("pictures", () => {
       }
     });
   it("dashboards and screens wear none, pages do", () => {
-    expect(marketingTemplateRender("clinic-calm").html)
+    expect(marketingTemplateRender("clinic-calm", { preview: true }).html)
       .toContain("--art:url(data:image/jpeg");
-    expect(marketingTemplateRender("dashboard-ops").html)
+    expect(marketingTemplateRender("dashboard-ops", { preview: true }).html)
       .not.toContain("--art:");
   });
 });
 
 describe("export", () => {
   it("holds page, settings, README and licence", () => {
-    const f = marketingTemplateExport("saas-ops");
+    const f = marketingTemplateExport("saas-ops", { preview: true });
     expect(f.map((x) => x.path)).toEqual(["index.html",
       "settings.json", "README.md", "LICENCE.txt"]);
     expect(JSON.parse(f[1]!.text).accent).toBe("#a14a08");

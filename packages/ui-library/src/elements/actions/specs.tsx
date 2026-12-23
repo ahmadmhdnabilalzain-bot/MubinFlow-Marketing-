@@ -48,10 +48,10 @@ export const ACTION_ELEMENTS: KitSpec[] = [
     sample: (l) => wrap(<ElWords text={w(l).reveal!} />) },
   { id: "word-ticker", name: "Word ticker", family: "text-effects",
     mood: ["playful", "bold"],
-    summary: "A strip of words that drifts; read once as a list.",
+    summary: "A strip of words that drifts, with a button to stop it.",
     props: ["label*|string|names the strip", "items*|list|the words"],
-    tune: ["items"], keyboard: ["None"],
-    motion: "drifts; pauses on hover; still when reduced",
+    tune: ["items"], keyboard: ["Tab reaches the button; Enter or Space"],
+    motion: "drifts; stops by button or hover; starts stopped if reduced",
     sample: (l) => wrap(<ElTicker label={w(l).services!}
       items={[w(l).s1!, w(l).s2!, w(l).s3!, w(l).s4!, w(l).s5!]} />) },
   { id: "curtain-divider", name: "Curtain divider", family:

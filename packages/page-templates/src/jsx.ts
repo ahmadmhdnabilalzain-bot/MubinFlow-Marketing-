@@ -3,7 +3,8 @@
 // and throws on one it does not know.
 const VOID = new Set(["input", "br", "hr", "img", "meta", "link"]);
 const RENAME: Record<string, string> = { class: "className",
-  for: "htmlFor", autocomplete: "autoComplete" };
+  for: "htmlFor", autocomplete: "autoComplete", tabindex: "tabIndex",
+  maxlength: "maxLength" };
 const TOKEN = /<!--[\s\S]*?-->|<\/?[a-zA-Z][^>]*>|[^<]+/g;
 const ATTR = /([^\s=/>]+)(?:=(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
 
@@ -24,10 +25,8 @@ function styleObject(css: string): string {
 
 function attr(name: string, value: string | undefined): string {
   if (name === "style") return `style=${styleObject(value ?? "")}`;
-  if (name === "onsubmit") {
-    if (value !== "return false") throw new Error("unknown handler");
-    return "onSubmit={(e) => e.preventDefault()}";
-  }
+  // no handler is turned into code: behave.ts wires the forms
+  if (/^on/i.test(name)) throw new Error("unknown handler");
   const n = RENAME[name] ?? (/^(aria|data)-/.test(name) ? name
     : camel(name));
   if (value === undefined) return n;

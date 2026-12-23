@@ -26,7 +26,7 @@ import {
   type PayPort, type R,
 } from "@payroll/marketing-signup";
 import { stripeHold } from "./hold";
-import { paidSessions } from "./paid-sessions";
+import { expireSession, paidSessions } from "./paid-sessions";
 
 export type HttpRequest = {
   method: "GET" | "POST"; url: string; headers: Record<string, string>;
@@ -182,6 +182,7 @@ export function stripePay(o: StripeOptions): PayPort {
   return {
     hold: stripeHold(o, http),
     paidSince: (sinceMs) => paidSessions(o, http, sinceMs),
+    expire: (session) => expireSession(o, http, session),
     async create(i) {
       const key = await o.key();
       if (!key) return refuse("not-connected",
@@ -249,6 +250,7 @@ PayCode> {
 }
 
 export { holdEventOf, holdForm, stripeHold } from "./hold";
+export { TEST_KEY } from "./launch-gate";
 export {
   choosePay, livePayOnly, PURPOSE, type PayChoice, type StripeSecrets,
 } from "./secrets";

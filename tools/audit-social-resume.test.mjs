@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { socialSeams } from './lib/social-order-seams.mjs';
+import { socialSeams } from './lib/social-approved-seams.mjs';
 import { standInPng } from './lib/social-pictures.mjs';
 import { standInArabic } from './lib/social-arabic.mjs';
 

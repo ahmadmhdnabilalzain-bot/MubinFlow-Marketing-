@@ -51,7 +51,8 @@ rows apart by rule of the database.
   request larger than the limit alone is held for the operator.
 - **A vendor's "slow down"** (429 or 529, or `retry-after`) halves the
   rate for ten minutes for each answer in that time (to a tenth) and
-  pauses the key for the vendor's own `retry-after`.
+  pauses the key for the vendor's own `retry-after`. A shorter pause
+  never cuts a longer one short.
 - **A budget** for each client and day (millionths of a US dollar). A run
   reserves its ceiling before it starts; one that would pass the day is
   held, and the unit says `budget: ... waits for the operator`.

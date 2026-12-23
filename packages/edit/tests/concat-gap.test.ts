@@ -67,6 +67,13 @@ describe("freeze in the middle of a clip", () => {
   });
   it("refuses a freeze outside the clip or on a ramp", () => {
     expect(() => freeze(tl(["flat"]), "c-flat", 9, 1)).toThrow(/outside/);
+    const t = tl(["flat"]);
+    const [c] = videoTrack(t)!.items;
+    for (const extra of [{ ramp: {} }, { hold: 1 }, { reverse: true }]) {
+      const marked = { ...t, tracks: t.tracks.map((k) => ({ ...k,
+        items: [{ ...c, ...extra }] })) } as unknown as Timeline;
+      expect(() => freeze(marked, "c-flat", 1, 1)).toThrow(/not frozen/);
+    }
   });
   it("holds one picture for the whole freeze when rendered", async () => {
     const f = freeze(tl(["flat"]), "c-flat", 1, 1);

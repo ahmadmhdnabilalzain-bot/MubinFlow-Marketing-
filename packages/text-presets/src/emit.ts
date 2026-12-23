@@ -1,6 +1,6 @@
 // Two ways out of a plan. `toAnims` feeds the motion-html runtime (a
-// rendered clip); `toCss` is for a page. Both keep reduced motion:
-// the clip is drawn finished, the page gets the media query.
+// rendered clip); `toCss` is for a page. Both keep reduced motion: the
+// whole line is shown and nothing moves.
 import { REST } from "./plan";
 import type { Plan, Props } from "./types";
 
@@ -26,12 +26,14 @@ export function toAnims(plan: Plan, size: number, prefix = "g"): PxAnim[] {
   return plan.units.map((_, i) => {
     const tm = plan.timings[i]!;
     const f = plan.frames[i]!;
+    // with less motion the unit holds its shown side, in or out
+    const shown = plan.preset.kind === "in" ? f.to : f.from;
     return {
       sel: `#${prefix}${i}`,
       start: plan.reducedMotion ? 0 : tm.start,
       dur: plan.reducedMotion ? 0.001 : tm.dur,
-      from: inPx(plan.reducedMotion ? f.to : f.from, size),
-      to: inPx(f.to, size),
+      from: inPx(plan.reducedMotion ? shown : f.from, size),
+      to: inPx(plan.reducedMotion ? shown : f.to, size),
       ease: plan.preset.ease,
     };
   });
@@ -65,7 +67,7 @@ const SHOWN = "opacity:1;transform:none;filter:none;clip-path:none";
 
 /** Page CSS for the plan's preset: one keyframes rule, each unit's
  * look and delay from its own variables (`unitStyle`). A joined
- * script gets no letter spacing, and reduced motion shows the end. */
+ * script gets no letter spacing, and reduced motion shows the line. */
 export function toCss(plan: Plan, cls = "tp"): string {
   const name = `${cls}-${plan.preset.id}`;
   const inn = plan.preset.kind === "in";
@@ -76,6 +78,6 @@ export function toCss(plan: Plan, cls = "tp"): string {
     `${px(plan.timings[0]!.dur)}s ${CSS_EASE[plan.preset.ease]} ` +
     `var(--d,0s) both}`;
   const still = `@media (prefers-reduced-motion:reduce){.${cls}-u{` +
-    `animation:none;${inn ? SHOWN : "opacity:0"}}}`;
+    `animation:none;${SHOWN}}}`;
   return [rule, unit, gap, still].filter(Boolean).join("\n");
 }

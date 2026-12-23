@@ -31,6 +31,7 @@ test('the piece is kept and the senior seat can read it', () => {
 });
 test('a video is its script: nothing is made before approval', () => {
   assert.deepEqual(got.rendered, []);
+  assert.ok(got.videos.length > 0, 'no video case ran');
   for (const v of got.videos) {
     assert.equal(v.ok, true, v.message);
     assert.equal(v.piece.kind, 'reel');

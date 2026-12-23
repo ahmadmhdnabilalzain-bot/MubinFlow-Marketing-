@@ -145,6 +145,7 @@ describe("a listed document with Arabic never signs off unreviewed", () => {
       { kind: "submit", by: e.producer }, ...e.reviewers.map((by) =>
         review(by)), review(ED), signOff(e),
       { kind: "return", by: signer(e), date: TODAY }];
+    let signed = 0;
     fc.assert(fc.property(fc.constantFrom(...pool), fc.array(fc.nat(),
       { maxLength: 30 }), (e, picks) => {
       let env = envelope(e);
@@ -154,10 +155,12 @@ describe("a listed document with Arabic never signs off unreviewed", () => {
         if (!r.ok) continue;
         env = r.envelope;
         if (env.status === "signed-off") {
+          signed += 1;
           expect(env.reviews.map((x) => x.by)).toContain(ED);
         }
       }
     }), { numRuns: 600 });
+    expect(signed).toBeGreaterThan(0);
   });
 });
 

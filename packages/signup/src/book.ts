@@ -51,8 +51,8 @@ export interface Book {
   settle(p: MarketingSignupPayment,
     next: Order | ((now: Order) => Order)): Promise<boolean>;
   /** Adds fields to an order as it now stands, whoever else writes. */
-  amend(client: string, id: string, more: Partial<Order>):
-  Promise<void>;
+  amend(client: string, id: string, more: Partial<Order>
+    | ((now: Order) => Partial<Order>)): Promise<void>;
   /** The number shown for an order's invoice: issued once. */
   invoiceNumber(i: { client: string; order: string; issuer: string;
     year: number }): Promise<string | null>;
@@ -168,7 +168,8 @@ export function storeBook(store: MarketingStore,
         const had = await get(client, "signup-order", id);
         if (!had) return;
         const r = await store.replace(client, "signup-order",
-          { ...had.record as Order, ...more }, had.version);
+          { ...had.record as Order, ...(typeof more === "function"
+            ? more(had.record as Order) : more) }, had.version);
         if (r.ok) return;
       }
       throw new Error("order not kept: it kept changing");

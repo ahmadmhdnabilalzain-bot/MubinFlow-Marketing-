@@ -15,11 +15,11 @@ const refused = (cut) => {
   return guardFaults(order, 'website-copy', doc).join('\n');
 };
 const hole = (name, cut, what) => test(name, () => {
-  if (fs.existsSync(ORDER)) assert.match(refused(cut), what);
+  assert.match(refused(cut), what);
 });
 
 test('the first screen as made passes', () => {
-  if (fs.existsSync(ORDER)) assert.equal(refused(() => {}), '');
+  assert.equal(refused(() => {}), '');
 });
 hole('no first screen', (s, b) => { delete b.firstScreen; }, /firstScreen/);
 hole('headline reworded', (s) => { s.headline.en = 'Buy now.'; },

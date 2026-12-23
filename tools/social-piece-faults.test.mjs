@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { listFaults, standInFaults } from './lib/social-piece-faults.mjs';
 import { buyerFaults, buyerReader } from './lib/social-buyer.mjs';
-import { socialSeams } from './lib/social-order-seams.mjs';
+import { socialSeams } from './lib/social-approved-seams.mjs';
 
 test('a stand-in object is refused in the picture brief', () => {
   const brief = { business: 'K', sector: 'software for brokers' };

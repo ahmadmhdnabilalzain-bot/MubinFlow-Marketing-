@@ -172,8 +172,9 @@ own (its value); the part that uses it is "not connected" without it.
   off.
 - `MARKETING_CONNECT`: `scripted` connections (test). Without it: the real
   ones.
-- `MARKETING_LIMITS`: `memory` rate limits for one process. Without it: limits
-  are kept in the database.
+- `MARKETING_LIMITS`: `memory` keeps rate limits and whom each upload link was
+  given to in one process. Without it: both are kept in the database, for
+  every process.
 - `MARKETING_TRUSTED_HOPS`: proxies in front of the app. Without it: none
   trusted.
 - `MARKETING_STAGING_HOSTS`: hosts a private preview may live on. Without it:

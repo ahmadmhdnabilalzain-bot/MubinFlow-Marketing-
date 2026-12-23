@@ -47,7 +47,8 @@ function momentFaults(w, passed) {
 export function refusedFaults(things, w, passed = []) {
   const places = { things: (w.campaign?.things ?? []).map((x) => x?.thing)
     .join(' '), picture: [w.picture, ...(w.design?.slides ?? [])
-    .map((s) => s.picture)].join(' '),
+    .map((s) => s.picture), JSON.stringify([w.adScript, w.film] ?? '')]
+    .join(' '),
   words: wordsOfPiece(w).join(' . ') };
   const found = [things ?? []].flat().filter(Boolean)
     .flatMap((thing) => Object.entries(places)

@@ -21,7 +21,7 @@ Family: proof. Wrap it in `MarketingProvider`.
 | --- | --- | --- |
 | Region | `section` | region named by title |
 | Track | `ul` | list; the second copy is hidden |
-| Pause | `button` | toggle: Pause or Play |
+| Pause | `button` | named Pause or Play |
 
 ## Keyboard
 
@@ -31,12 +31,12 @@ Family: proof. Wrap it in `MarketingProvider`.
 ## Screen reader
 
 - Only one copy of the list is read.
-- The button reports pressed when paused.
+- The button is named for what it does next: Pause or Play.
 
 ## Motion and reduced motion
 
-Drifts left (right in Arabic) at 40s a loop; stops with the button and never
-starts with reduced motion.
+Drifts left (right in Arabic) at 40s a loop; the button stops it; it starts
+stopped with reduced motion.
 
 ## Targets
 

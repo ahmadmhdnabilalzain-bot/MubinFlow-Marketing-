@@ -41,10 +41,10 @@ export const FAQ = (l: MicroLang) => l === "ar"
     { title: "هل أحتاج إلى الهوية الإماراتية؟",
       body: "نعم، لصاحب الرخصة أو الوكيل المفوّض." },
     { title: "ما أوقات الدعم؟",
-      body: "من الأحد إلى الخميس، بتوقيت الإمارات." }]
+      body: "من الاثنين إلى الجمعة، بتوقيت الإمارات." }]
   : [{ title: "How do I renew my trade licence?",
       body: "Upload the documents and we confirm within one working day." },
     { title: "Do I need my Emirates ID?",
       body: "Yes, for the licence holder or the authorised agent." },
     { title: "When is support open?",
-      body: "Sunday to Thursday, UAE time." }];
+      body: "Monday to Friday, UAE time." }];

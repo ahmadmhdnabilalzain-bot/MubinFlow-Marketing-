@@ -74,7 +74,6 @@ test('4me: the places moved into the gated store hold no Arabic', () => {
     'packages/worker-service/src/ads-roi.ts',
     'packages/worker-service/src/logo-watch.ts',
     'packages/worker-service/src/schedule-order-texts.ts',
-    'org/social-client-lines.json',
     'packages/worker-service/src/ads-close.ts',
     'packages/worker-service/src/ads-commerce.ts',
     'packages/worker-service/src/ads-core.ts',
@@ -97,7 +96,6 @@ test('4me: the places moved into the gated store hold no Arabic', () => {
     'packages/marketing/src/marketing/services/support-entry.ts',
     'tools/lib/client-questions.mjs', 'tools/lib/watermark.mjs',
     'tools/lib/client-lines.mjs', 'tools/lib/preview-facts.mjs',
-    'org/client-lines.json',
     'packages/site-blog/src/render.ts',
     'packages/site-booking/src/confirm.ts',
     'packages/site-forms/src/block.ts',
@@ -108,6 +106,8 @@ test('4me: the places moved into the gated store hold no Arabic', () => {
     'packages/site-runtime/src/fx/micro-tactile/copy.ts',
     'packages/site-runtime/src/fx/webcam-grid/texts.ts',
   ]) {
+    // a renamed file would pass the next line having read nothing
+    assert.ok(fs.existsSync(path.join(ROOT, f)), `${f} is gone`);
     assert.ok(!found.includes(f), `${f} holds Arabic in code again`);
   }
 });
