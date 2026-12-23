@@ -125,3 +125,12 @@ export function keepFrame(dir, key, png, meta) {
     } catch { /* another run removed it */ }
   }
 }
+
+/** Whether a submit that failed this way may still have been taken: it
+ * went out and nothing sure came back. A refusal (ours or a 4xx) and a
+ * connection never made were not. */
+export function mayHaveBeenTaken(e) {
+  const words = `${e?.name ?? ''} ${e?.message ?? e} ${e?.cause?.code ?? ''}`;
+  if (/ECONNREFUSED|ENOTFOUND|EAI_AGAIN/.test(words)) return false;
+  return /time(d)? ?out|abort|socket|hang up|reset|terminated|fetch failed|network|HTTP 5\d\d|no answer/i.test(words);
+}

@@ -3,6 +3,7 @@
 // studio's). A paid call is checked in full first, made once, stored
 // through Files and recorded as made. Nothing is bought unless the
 // host connected a key through the Secrets port.
+import { paidJobsDir } from "../../../tools/lib/paid-jobs.mjs";
 import {
   marketingOk, marketingRefuse, type MarketingMedia,
   type MarketingMediaRequest,
@@ -192,6 +193,7 @@ async function make(o: GeneratingMediaOptions, client: string,
     http: withTimeout(o.http ?? fetchHttp, timeoutMs),
     ...(relay === undefined ? {} : { relay }),
     filmDelivery: o.filmDelivery ?? "inline", sleep: o.sleep ?? sleepReal,
+    ...(o.jobs || !o.http ? { jobs: o.jobs ?? paidJobsDir() } : {}),
     ceilings: o.ceilings ?? {},
     ...(o.keepSeconds === undefined ? {} : { keepSeconds: o.keepSeconds }),
     references: refs.references }, r, p.sheet);

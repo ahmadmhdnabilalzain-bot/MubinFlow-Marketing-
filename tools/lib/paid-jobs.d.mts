@@ -18,3 +18,4 @@ export function keptFrame(dir: string | undefined, key: string):
   { png: Buffer; meta: any } | null;
 export function keepFrame(dir: string | undefined, key: string,
   png: Uint8Array, meta: unknown): void;
+export function mayHaveBeenTaken(e: unknown): boolean;
