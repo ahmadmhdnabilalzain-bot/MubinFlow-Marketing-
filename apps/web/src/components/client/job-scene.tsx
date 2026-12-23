@@ -7,6 +7,7 @@ import { sceneWords } from "../../lib/scene-words";
 import type { SceneCard } from "../../server/data/mine-scene";
 import { Card, CardHeader, Field, Textarea } from "../app";
 import { Submit } from "./submit";
+import { WordGuard } from "./word-guard";
 import { sceneSay } from "../../app/client/job/[job]/actions";
 
 export function JobScene({ job, card, lang }: { job: string;
@@ -31,8 +32,10 @@ export function JobScene({ job, card, lang }: { job: string;
     {card.canSay && card.left > 0 ? <form action={sceneSay}
       className="mt-3 grid gap-3">
       <input type="hidden" name="job" value={job} />
-      <Field id="scene-words" label={w.label}>
-        <Textarea name="words" required /></Field>
+      <WordGuard kind="chat">
+        <Field id="scene-words" label={w.label}>
+          <Textarea name="words" required /></Field>
+      </WordGuard>
       <Submit className="w-full sm:w-auto sm:justify-self-start">
         {w.send}</Submit>
     </form> : null}

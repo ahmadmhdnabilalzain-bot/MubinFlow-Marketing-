@@ -26,6 +26,7 @@ import { withUsage } from './usage.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { floorMaker } from './floor-preflight.mjs';
+import { paidOnce, refsKey } from './website-paid.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
@@ -70,7 +71,7 @@ const SYSTEM = 'You write one image prompt for a picture model. Answer '
 /** One picture maker. `deps`: { live, ask, image, jobsRoot } (a test's
  * stand-ins replace the real seams). */
 function pictureMaker(step, deps) {
-  return async (ctx) => {
+  const make = async (ctx, paid) => {
     // a stand-in picture seam renders the first model only, unless the
     // caller names what else it takes: nothing is paid for the rest
     const joined = deps.pictureModels
@@ -96,7 +97,7 @@ function pictureMaker(step, deps) {
     const meter = (fn, as = step) => withUsage({ job: ctx.jobNumber,
       step: as, role: WRITER, service: 'website', root: deps.jobsRoot,
       spend: ctx.order.spend }, fn);
-    const ask = deps.ask ?? claudeAsk;
+    const ask = paid.ask(deps.ask ?? claudeAsk);
     const image = deps.image ?? imageSeam();
     // the edit endpoint needs a picture to work from: the order's own
     // wordmark, as the previews do (a concept's `logo` first)
@@ -121,8 +122,10 @@ function pictureMaker(step, deps) {
       `${id}-${q.step}`),
     { config: deps.loop, render: async ({ plan, stage, planId }) => {
       // the gateway refuses a render that names no plan call (4tz)
-      const pic = await meter(() => image({ prompt: promptOf(plan), refs,
-        planId, model: ctx.model }), `${id}-render-${stage}`);
+      const prompt = promptOf(plan);
+      const pic = await paid.render([id, stage, prompt, ctx.model,
+        refsKey(refs)], () => meter(() => image({ prompt, refs, planId,
+        model: ctx.model }), `${id}-render-${stage}`));
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',
         bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd,
@@ -160,6 +163,7 @@ function pictureMaker(step, deps) {
       finished: uae(Date.now()), costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }], cost };
   };
+  return (ctx) => paidOnce(ctx.file, step, (paid) => make(ctx, paid));
 }
 
 /** Every maker, for the engine port's `makers`. */

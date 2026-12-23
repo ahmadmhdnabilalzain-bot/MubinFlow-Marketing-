@@ -10,7 +10,7 @@ import {
 import { send, isId, type Ans } from "./call";
 import { commentOf, moderateOn, replyTo, waiting } from "./comments";
 import { HOST, PLATFORM, type YtCtx } from "./ctx";
-import { once } from "./ledger";
+import { once, sendOnce } from "./ledger";
 import { ytPublish } from "./publish";
 import { authed } from "./session";
 
@@ -80,8 +80,9 @@ async function talk(ctx: YtCtx, client: string, i: {
     reply ? i.conversationId : i.commentId);
   if (!c.ok) return c;
   return once(ctx, client, i.idempotencyKey, reply ? "reply" : "moderate",
-    i, () => authed(ctx, client, async (token) => reply
-      ? replyTo(ctx, client, token, c.comment, String(i.words))
+    i, (steps) => authed(ctx, client, async (token) => reply
+      ? sendOnce(steps, "reply", "YouTube said:", () => replyTo(ctx,
+        client, token, c.comment, String(i.words)))
       : moderateOn(ctx, client, token, c.comment, i.action as "hide")));
 }
 

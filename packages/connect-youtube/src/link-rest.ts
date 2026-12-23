@@ -32,7 +32,8 @@ export function youtubeRest(ctx: YtCtx, keep: Keep): Rest {
           method: "POST", url: HOST.revoke, form: {
             token: o.session.refresh ?? o.session.access } },
         [o.session.access, o.session.refresh ?? ""]);
-        if (!r.ok) return r;
+        // Google no longer knowing the token means nothing to revoke.
+        if (!r.ok && !r.message.includes("invalid_token")) return r;
       }
       // Forget first: a failure leaves the link as it was, to retry.
       const gone = await forgetSecret(ctx, client, secretRef);

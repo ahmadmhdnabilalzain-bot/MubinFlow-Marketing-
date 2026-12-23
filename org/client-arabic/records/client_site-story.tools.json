@@ -1,0 +1,77 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:site-story",
+ "textHash": [
+  "71742d41cdade30c6a606b5fa79149321190bad48d9c57a52414",
+  "d821d95951e8"
+ ],
+ "lines": [
+  {
+   "id": "client.site-story.claim",
+   "ar": "مطالبة",
+   "en": "A claim"
+  },
+  {
+   "id": "client.site-story.client",
+   "ar": "عميل",
+   "en": "A client"
+  },
+  {
+   "id": "client.site-story.company",
+   "ar": "شركة",
+   "en": "A company"
+  },
+  {
+   "id": "client.site-story.about",
+   "ar": "بياناتك",
+   "en": "About you"
+  },
+  {
+   "id": "client.site-story.papers",
+   "ar": "المستندات",
+   "en": "Documents"
+  },
+  {
+   "id": "client.site-story.quotes",
+   "ar": "العروض",
+   "en": "Quotes"
+  },
+  {
+   "id": "client.site-story.pay",
+   "ar": "الدفع",
+   "en": "Payment"
+  },
+  {
+   "id": "client.site-story.policy",
+   "ar": "الوثيقة",
+   "en": "Policy"
+  }
+ ],
+ "date": "2026-12-22",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary afbab3710dd4",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

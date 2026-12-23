@@ -80,8 +80,9 @@ export async function gradeClip(r: GradeRequest): Promise<GradeAnswer> {
   if (!before) return { ok: false, why: `${r.input} is not a clip `
     + "this machine can read" };
   const lut = `lut3d=file='${quote(r.look)}':interp=tetrahedral`;
+  // blend's opacity is the share of its first input: the graded one.
   const graph = strength === 1 ? lut : `split[a][b];[b]${lut}[c];`
-    + `[a][c]blend=all_mode=normal:all_opacity=${strength}`;
+    + `[c][a]blend=all_mode=normal:all_opacity=${strength}`;
   const err = await ff(["-i", r.input, "-vf", graph, ...ENCODE, r.out]);
   if (err) return { ok: false, why: `ffmpeg could not grade: ${err}` };
   const after = await figures(r.out);

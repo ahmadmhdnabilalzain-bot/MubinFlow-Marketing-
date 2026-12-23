@@ -1,6 +1,8 @@
 // Logo checks a senior runs by hand: which form of a responsive family
 // fits a width, contrast of a variant on its ground, and the
 // adaptive-icon safe zone. Pure functions; CLI at the end.
+import { pathToFileURL } from 'node:url';
+
 const FORMS = [
   { name: 'optical-small', max: 32 },
   { name: 'symbol', max: 64 },
@@ -51,7 +53,7 @@ export function run(argv) {
   throw new Error('commands: ladder, contrast, safezone');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   try { console.log(JSON.stringify(run(process.argv.slice(2)))); }
   catch (e) { console.error(e.message); process.exit(1); }
 }

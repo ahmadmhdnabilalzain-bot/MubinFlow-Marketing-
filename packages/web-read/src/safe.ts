@@ -7,6 +7,7 @@ import { isIP } from "node:net";
 import {
   marketingSiteAddressCheck, marketingSiteIpPrivate,
 } from "@payroll/contract";
+import { shutOut } from "./deny";
 import { pace } from "./pace";
 import { AGENT, MAX_PAGE_BYTES, MIN_GAP_MS } from "./types";
 
@@ -59,6 +60,9 @@ export async function safeFetch(url: string, o: SafeOptions = {}):
   let here = url;
   for (let hop = 0; hop < 6; hop++) {
     await judge(here, o.allowLocal === true);
+    // a redirect may not lead to a site that shuts us out
+    const shut = shutOut(here);
+    if (shut !== null) throw new Refusal(shut);
     await pace(new URL(here).hostname, o.gapMs ?? MIN_GAP_MS);
     const res = await fetch(here, { redirect: "manual",
       signal: AbortSignal.timeout(o.timeoutMs ?? 20000),

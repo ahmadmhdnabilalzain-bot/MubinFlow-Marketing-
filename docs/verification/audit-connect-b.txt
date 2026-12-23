@@ -1,0 +1,21 @@
+Audit of scope connect-b, 2026-12-23. Stand-ins, local servers, and one
+free read-only GET to Zernio. No paid call, post, message or deploy.
+
+Live scenario, with the packages' own code (real sockets and DNS):
+wordpress https://127.0.0.1 false not-connected no public https WordPress site address is set for this clien
+wordpress https://10.0.0.5 false not-connected no public https WordPress site address is set for this clien
+pinterest call 1 false Pinterest gave no answer: fetch failed
+pinterest call 2 false an earlier attempt sent this and its answer was not seen; look at the 
+pinterest POST pins received by the server: 1
+shop products 1 price 1299.5 partial true
+zernio GET metrics/campaigns last 730 days: 200 keys data,pagination,meta read as null
+
+The first run of the Zernio read, asking from 2020-01-01, was answered
+400 "Date range cannot exceed 730 days"; the request now starts 729
+days back and the live answer is 200.
+
+Proofs, the 18 packages of the scope:
+  tests before (base 70f069f2): 855 passed, 10 skipped (live, off)
+  tests after: 935 passed, 10 skipped (live, off)
+  tsc --noEmit, both configs of each package: clean
+  node tools/check-lines.mjs: ok

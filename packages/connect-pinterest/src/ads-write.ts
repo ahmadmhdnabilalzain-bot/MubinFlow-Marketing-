@@ -22,6 +22,7 @@ import { send, type Ans, type Json } from "./call";
 import type { PinCtx, PinOptions } from "./ctx";
 import { once, type Steps } from "./ledger";
 import { openSession } from "./session";
+import { flip } from "./ads-switch";
 
 /** What the host adds for the paid side. */
 export type PinAdsOptions = { ads?: {
@@ -33,7 +34,7 @@ const SPEND_PHASE = 4;
 
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 type Keyed = { idempotencyKey: string };
-type Opened = { token: string; acct: string };
+export type Opened = { token: string; acct: string };
 type Rec = MarketingPlatformCampaign;
 
 const ads = (ctx: PinCtx) =>
@@ -66,7 +67,7 @@ async function recOf(ctx: PinCtx, client: string, id: unknown):
   }
   return marketingOk({ rec: r, acct: m[1]!, pid: m[2]! });
 }
-async function opened(ctx: PinCtx, client: string, acct: string):
+export async function opened(ctx: PinCtx, client: string, acct: string):
   Ans<{ o: Opened }> {
   const s = await openSession(ctx, client);
   return s.ok ? marketingOk({ o: { token: s.session.user, acct } }) : s;
@@ -74,7 +75,7 @@ async function opened(ctx: PinCtx, client: string, acct: string):
 
 type Item = { data?: { id?: string; status?: string };
   exceptions?: { message?: string }[] };
-const call = (ctx: PinCtx, client: string, o: Opened, method:
+export const call = (ctx: PinCtx, client: string, o: Opened, method:
   "GET" | "POST" | "PATCH", edge: string, json?: object,
 query?: Record<string, string | number>) => send(ctx, { client },
   o.token, { method: method as "GET", path: `ad_accounts/${o.acct}${
@@ -96,6 +97,14 @@ async function sendOnce(st: Steps, name: string,
   return r;
 }
 
+/** Why a batch answer is not wholly done, or null. */
+export const refused = (json: Json): string | null => {
+  const it = (Array.isArray(json.items) ? json.items : []) as Item[];
+  const ex = it.find((x) => x.exceptions?.length);
+  return ex ? String(ex.exceptions?.[0]?.message ?? "an item was refused")
+    : null;
+};
+
 /** Creates a batch, once for each step; pauses what came back live. */
 async function make(ctx: PinCtx, client: string, o: Opened, edge: string,
   items: object[], st: Steps): Ans<{ ids: string[] }> {
@@ -105,19 +114,20 @@ async function make(ctx: PinCtx, client: string, o: Opened, edge: string,
     edge, items));
   if (!r.ok) return r;
   const it = (Array.isArray(r.json.items) ? r.json.items : []) as Item[];
-  const ex = it.find((x) => x.exceptions?.length);
-  if (ex) return marketingRefuse("platform-error", "Pinterest said: "
-    + String(ex.exceptions?.[0]?.message ?? "an item was refused"));
+  const no = refused(r.json);
+  if (no) return marketingRefuse("platform-error", `Pinterest said: ${no}`);
   const ids = it.map((x) => x.data?.id ?? "");
   if (ids.length !== items.length || ids.some((v) => !/^\d{1,25}$/
     .test(v))) return marketingRefuse("platform-error", "Pinterest's "
     + "answer did not name each item made");
   if (it.some((x) => x.data?.status !== "PAUSED")) {
-    await call(ctx, client, o, "PATCH", edge, ids.map((id) => ({ id,
-      status: "PAUSED", ...(edge === "ads" ? { ad_account_id: o.acct }
+    const p = await call(ctx, client, o, "PATCH", edge, ids.map((id) => ({
+      id, status: "PAUSED", ...(edge === "ads" ? { ad_account_id: o.acct }
         : {}) })));
     return marketingRefuse("platform-error", `Pinterest made a ${edge} `
-      + "that was not paused; it was paused again");
+      + "that was not paused; " + (p.ok && !refused(p.json)
+      ? "it was paused again"
+      : "pausing it failed: look at the account now"));
   }
   await st.set(edge, JSON.stringify(ids));
   return marketingOk({ ids });
@@ -210,7 +220,7 @@ async function updateCampaign(ctx: PinCtx, client: string,
     () => lower(ctx, client, o.o, r, p.value));
 }
 
-type Named = { rec: Rec; acct: string; pid: string };
+export type Named = { rec: Rec; acct: string; pid: string };
 async function lower(ctx: PinCtx, client: string, o: Opened,
   { rec, pid: id }: Named, spec: Spec) {
   const g = await call(ctx, client, o, "GET", "campaigns", undefined,
@@ -234,48 +244,6 @@ async function lower(ctx: PinCtx, client: string, o: Opened,
     if (!u.ok) return u;
   }
   return marketingOk({ campaign: { ...rec, total: spec.common.total } });
-}
-
-/** The ids of a campaign's ad groups or ads, from Pinterest. */
-async function idsOf(ctx: PinCtx, client: string, o: Opened,
-  edge: string, pid: string): Ans<{ ids: string[] }> {
-  const r = await call(ctx, client, o, "GET", edge, undefined,
-    { campaign_ids: pid, page_size: 250 });
-  if (!r.ok) return r;
-  if (r.json.bookmark) return marketingRefuse("platform-error",
-    `Pinterest holds more ${edge} than one page of this campaign`);
-  const it = (Array.isArray(r.json.items) ? r.json.items : []) as
-    { id?: unknown }[];
-  const ids = it.map((x) => String(x.id));
-  return ids.every((v) => /^\d{1,25}$/.test(v)) ? marketingOk({ ids })
-    : marketingRefuse("platform-error", `Pinterest's ${edge} answer did `
-      + "not name each item");
-}
-
-/** Sets the state of the ads, the ad groups, then the campaign (the
- * campaign first when pausing, so spend stops at once). */
-async function flip(ctx: PinCtx, client: string, { rec, acct, pid }:
-  Named, status: "ACTIVE" | "PAUSED", st: Steps) {
-  const o = await opened(ctx, client, acct);
-  if (!o.ok) return o;
-  const g = await idsOf(ctx, client, o.o, "ad_groups", pid);
-  if (!g.ok) return g;
-  const a = await idsOf(ctx, client, o.o, "ads", pid);
-  if (!a.ok) return a;
-  const cs: [string, string[]] = ["campaigns", [pid]];
-  const order: [string, string[]][] = status === "PAUSED"
-    ? [cs, ["ad_groups", g.ids], ["ads", a.ids]]
-    : [["ads", a.ids], ["ad_groups", g.ids], cs];
-  for (const [edge, ids] of order) {
-    if (st.get(`${status}:${edge}`)) continue;
-    const r = await call(ctx, client, o.o, "PATCH", edge, ids.map((id) =>
-      ({ id, status, ...(edge === "ads" ? { ad_account_id: acct }
-        : {}) })));
-    if (!r.ok) return r;
-    await st.set(`${status}:${edge}`, "done");
-  }
-  return marketingOk({ campaign: { ...rec, state: status === "ACTIVE"
-    ? "active" as const : "paused" as const } });
 }
 
 const spendRefusal = (ctx: PinCtx) =>

@@ -9,6 +9,9 @@ export const STEPS = [[60, 'counsel letter'], [30, 'formal letter'],
   [21, 'sponsor call'], [14, 'statement'], [7, 'call'], [1, 'reminder'],
   [0, 'due today']];
 
+// The UAE is UTC+4 all year.
+export const dubaiDay = (now = Date.now()) =>
+  new Date(now + 4 * 3600000).toISOString().slice(0, 10);
 export function ageInvoice(inv, today) {
   const due = Date.parse(inv.due);
   const issued = Date.parse(inv.issued);
@@ -31,7 +34,7 @@ export function parse(text) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [file, today = new Date().toISOString().slice(0, 10)] =
+  const [file, today = dubaiDay()] =
     process.argv.slice(2);
   for (const inv of parse(fs.readFileSync(file, 'utf8'))) {
     const r = ageInvoice(inv, today);

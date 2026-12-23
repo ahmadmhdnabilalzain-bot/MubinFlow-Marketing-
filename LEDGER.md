@@ -4730,3 +4730,28 @@ The owner's words are in
   passed on 22 December may have new dates: "Yea adjust date". Rule: the
   23 rules of the debt list that were due on 22 December are due on
   31 December. No other date moves.
+- **4zw** (2026-12-23) Owner, asked for the founder and the founding
+  date for the site: "Ahmad alzain is the founder And mubinflow is a
+  software solution that belongs to quotesdone technologies. You can
+  check the about us page on quotesdone-technologies.ae", with the
+  company's licence attached. Rule: the site names him as founder of
+  QuotesDone Technologies, the company behind MubinFlow; MubinFlow is
+  its product and never shown as a company of its own. The founding date
+  is the licence's issue date, June 2026, and belongs to the company
+  only. Nothing else on the licence (phone, email, personal details) is
+  filed or published, and the document stays out of the repository.
+- **4zx** (2026-12-23) Owner: "And confirm that there wasnt a single
+  step where the agents didnt actually use the pool through out the
+  website building process and design". Not confirmed: the order's own
+  record shows that from 21 December the seats' calls carried the pool's
+  rules, and most of them passages, but none opened the guide of its own
+  work, and the calls of 18 to 20 December recorded no pool at all.
+  Rule: every step of a website order opens the guides of its own work,
+  proven by a replay of the recorded steps; our own site's words and
+  design are judged again by those guides, what fails is made again, and
+  only then is he told that the site is ready.
+- **4zy** (2026-12-23) Owner, asked whether to make the repository
+  private: "Its ok leave it public". Rule: 4af stands and the question
+  is closed; no lead asks it again. What keeps it safe is the check:
+  no client names, figures, secrets or personal contact details in the
+  current files.

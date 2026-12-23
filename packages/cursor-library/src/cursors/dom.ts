@@ -201,8 +201,14 @@ export const VARIABLE_TYPE: MarketingCursorDef = { id: "variable-type",
       ?? stage.querySelector<HTMLElement>("h1,h2");
     if (!host) throw new Error("variable-type needs a headline in the stage");
     const original = host.innerHTML, text = host.textContent ?? "";
+    // Joined scripts lose their shapes if cut into letters: cut Arabic
+    // into words, and give the headline one name for screen readers.
+    const pieces = /\p{Script=Arabic}/u.test(text)
+      ? text.split(/(\s+)/).filter(Boolean) : [...text];
+    const label = host.getAttribute("aria-label");
+    host.setAttribute("aria-label", text);
     host.textContent = "";
-    const spans = [...text].map((ch) => { const s = document
+    const spans = pieces.map((ch) => { const s = document
       .createElement("span"); s.textContent = ch; s.style.display =
       "inline-block"; s.style.whiteSpace = "pre"; host.append(s); return s; });
     const w = spans.map(() => num(m.s, "min"));
@@ -223,6 +229,10 @@ export const VARIABLE_TYPE: MarketingCursorDef = { id: "variable-type",
         });
       },
       draw() { /* the headline is a page element */ },
-      dispose() { host.innerHTML = original; },
+      dispose() {
+        host.innerHTML = original;
+        if (label === null) host.removeAttribute("aria-label");
+        else host.setAttribute("aria-label", label);
+      },
     };
   } };

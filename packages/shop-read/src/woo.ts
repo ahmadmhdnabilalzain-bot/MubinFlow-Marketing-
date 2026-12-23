@@ -58,9 +58,11 @@ export async function readWoo(f: Fetcher, origin: string):
     const body = json(await f.get(`${origin}/wp-json/wc/store/v1/products`
       + `?per_page=100&page=${page}`));
     if (!Array.isArray(body)) return page === 1 ? null
-      : { products: out, capped: false };
-    if (body.length === 0) break;
+      : { products: out, capped: true };
+    if (body.length === 0) {
+      return out.length === 0 ? null : { products: out, capped: false };
+    }
     for (const r of rows(body)) out.push(wooProduct(r));
   }
-  return out.length === 0 ? null : { products: out, capped: false };
+  return out.length === 0 ? null : { products: out, capped: true };
 }

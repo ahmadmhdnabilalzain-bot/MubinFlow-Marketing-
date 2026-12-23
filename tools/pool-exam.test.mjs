@@ -257,7 +257,7 @@ test("4vc: a judge or review without the maker's prefix is no pass, "
   const c = loadCases("website")[1];
   const mk = () => ({ line: line("website", c), text: goodAnswer(c),
     faults: [], judge: { oursWins: true, line: line("website", c) },
-    review: { line: line("website", c), text: "ok" } });
+    review: { line: line("website", c), text: "pass" } });
   assert.equal(markCase(c, mk(), "website", REPO).pass, true);
   const cases = {
     "judge: no usage line": { ...mk(), judge: { oursWins: true } },

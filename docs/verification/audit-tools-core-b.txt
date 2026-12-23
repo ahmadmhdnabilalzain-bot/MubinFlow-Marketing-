@@ -1,0 +1,16 @@
+Audit tools-core-b: live runs of the changed paths, 23 December 2026.
+Real code on the real repository; no paid call. Figures are left out.
+
+spend.mjs check: every usage line has a spend line (by call and outcome).
+spend.mjs report: the Claude block prints its total with what is held
+  for calls of unknown cost, and stops at --to.
+usage-report.mjs on a job with no cap: Cap none, Within cap yes.
+order-margin.mjs on a job with no order: the unassigned line is printed.
+pool retrieval, a task in Arabic alone, social-content pool: passages
+  came back (before this change such a task got none).
+pool-exam.mjs sit website, one case, dry run: the case went through the
+  real door with stand-in seats and wrote its DRY line.
+Gemini door scan over the repository: no problem found.
+Reranker: the runtime is not installed in this container, so the model
+  server was proved with a stand-in server script in
+  tools/audit-rerank.test.mjs, not with the model.

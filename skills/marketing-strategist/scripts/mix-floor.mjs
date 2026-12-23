@@ -4,6 +4,8 @@
 // platform or seller on the day; they are inputs, not built in.
 // Usage: node mix-floor.mjs budget name:share:floor ...
 
+import { pathToFileURL } from 'node:url';
+
 export function mixFloor({ budget, channels }) {
   if (!(budget > 0) || !Array.isArray(channels) || !channels.length) {
     return { ok: false, reason: 'budget and channels are required' };
@@ -27,7 +29,7 @@ export function mixFloor({ budget, channels }) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const [b, ...rest] = process.argv.slice(2);
   const channels = rest.map((s) => {
     const [name, share, floor] = s.split(':');

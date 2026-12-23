@@ -164,13 +164,13 @@ export function judgeProblems(maker, judge, service) {
  * the first such word of its reply, and its first fault (the words
  * that follow). `{ verdict: null }` when the reply names neither. */
 export function reviewVerdict(text) {
-  const m = /\b(pass|fail)\b/i.exec(String(text ?? ""));
+  const m = /\b(pass(?:es|ed)?|fail(?:s|ed)?)\b/i.exec(String(text ?? ""));
   if (!m) return { verdict: null, fault: "" };
   const rest = String(text).slice(m.index + m[0].length)
     .replace(/^[\s*_:.,;()\-]+(\d+[.)]\s*)?/, "");
   const fault = (sentences(rest)[0] ?? "").replace(/[*_`]/g, "")
     .slice(0, 140);
-  return { verdict: m[1].toLowerCase(), fault };
+  return { verdict: m[1].toLowerCase().slice(0, 4), fault };
 }
 
 const share = (n, of) => of === 0 ? 1 : n / of;
@@ -213,6 +213,9 @@ export function markCase(c, r, service, root) {
     : reviewVerdict(r.review?.text);
   if (rv.verdict === "fail") notes.push("reviewer failed it: "
     + rv.fault);
+  // a review that ran and named neither is no pass
+  const unread = !!r.review && !r.review.held && rv.verdict === null;
+  if (unread) notes.push("the reviewer gave no verdict");
   if (r.review?.held) notes.push(`review held: ${r.review.held}`);
   if (r.judge?.held) notes.push(`judge held: ${r.judge.held}`);
   else if (!r.judge?.oursWins) notes.push("the judge preferred the "
@@ -220,7 +223,7 @@ export function markCase(c, r, service, root) {
   const score = Object.values(parts).reduce((a, b) => a + b, 0);
   return { id: c.id, role: c.role, score, parts, notes,
     pass: score >= PASS && !r.judge?.held && !jp.length
-      && rv.verdict !== "fail",
+      && rv.verdict !== "fail" && !unread,
     ...(r.judge?.held ? { held: true } : {}) };
 }
 

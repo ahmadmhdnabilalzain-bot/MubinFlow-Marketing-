@@ -49,7 +49,10 @@ export interface LogEntry {
   approvedAt: string;
 }
 export interface LogSink {
-  find(client: string, pieceId: string): Promise<LogEntry | undefined>;
+  /** A piece id repeats from period to period, and one piece may go to
+   * more than one network: the post is all four. */
+  find(client: string, pieceId: string, period: string, network: Network):
+    Promise<LogEntry | undefined>;
   write(entry: LogEntry): Promise<void>;
 }
 

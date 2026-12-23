@@ -11,7 +11,7 @@ it, how long it is kept and how to ask us about your data.">
 <link rel="alternate" hreflang="x-default"
 href="https://mubinflow.ae/en/privacy.html">
 <style>
-:root{--bg:#10151C;--raised:#20252b;--ink:#F4F6F8;--muted:#a4a7ab;--line:#393e44;--accent:#F7C948;--accent-ink:#10151C;--glow:#61542b;color-scheme:dark}
+:root{--bg:#10151C;--raised:#20252b;--ink:#F4F6F8;--muted:#a4a7ab;--line:#393e44;--accent:#f7c948;--accent-ink:#10151C;--glow:#61542b;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -48,7 +48,11 @@ color:var(--muted)}
 .nav a[aria-current=page]{color:var(--ink);
 border-block-end:2px solid var(--accent)}
 .lang{border:1px solid var(--line);border-radius:99px;padding-inline:1rem}
-.nm{white-space:nowrap}
+/* a product name: one box that moves whole, broken after its dash only
+   when the box is narrower than the name */
+.nm,.nm>span{display:inline-block;max-inline-size:100%;
+text-decoration:inherit}
+.nm>span:first-child{white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:1.75rem}
 .btn{display:inline-flex;align-items:center;min-height:52px;
 padding:.5rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:600;
@@ -126,6 +130,19 @@ color:var(--muted);font-size:1rem;font-variant-numeric:tabular-nums}
 .foot .wrap{display:grid;gap:1.25rem}
 .foot .nav{margin-inline-start:0}
 .foot p{margin:0}
+/* one footer on every page, on twelve columns: the client's lines at the
+   start, the links and accounts at the end */
+@media(min-width:64rem){
+.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
+gap:.5rem 2rem;align-items:center}
+.foot p{grid-column:1/7}
+.foot p:first-of-type{grid-row:1}
+.foot p:last-of-type{grid-row:2}
+.foot p:only-of-type{grid-row:1/span 2}
+.foot .wrap>:is(.nav,.social){grid-column:7/-1;justify-self:end}
+.foot .wrap>.nav{grid-row:1}
+.foot .wrap>.social{grid-row:2}
+}
 /* the menu is a popover: always shown from 480px, behind a button below */
 .top .menu{display:none}
 .top .nav[popover]{display:flex;position:static;inset:auto;border:0;
@@ -199,6 +216,13 @@ min-height:44px;min-width:44px;color:var(--muted)}
 .social a:hover{color:var(--ink)}
 /* one run of text: a flex button sets a product name as its own column */
 .btn{display:inline-block;align-content:center;text-align:center}
+/* a phone's button holds one line where it can, else two even ones: its
+   type and sides give way first. Weighted to stand over a design
+   system's own button rules, which follow this sheet. */
+@media(max-width:40rem){
+:root body .btn{font-size:clamp(.875rem,3.6vw,1rem);padding-inline:.5rem;
+text-wrap:balance}
+}
 /* a phone reads the near part of a wide screen: its far side fades, so
 no word ends in a cut */
 @media(max-width:40rem){
@@ -216,42 +240,47 @@ picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
 }
 
 /* What every inner page shares: one hairline, one reading colour (a plain
-   value, so the contrast check reads it), and a footer on the same twelve
-   columns as the closing action above it. */
+   value, so the contrast check reads it) and the heading over a product's
+   questions. */
 :root{--line:#5b6471;--body:#c9ced6}
-@media(min-width:64rem){
-.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
-gap:.5rem 2rem;align-items:center}
-.foot p{grid-column:1/7}
-.foot p:first-of-type{grid-row:1}
-.foot p:last-of-type{grid-row:2}
-.foot p:only-of-type{grid-row:1/span 2}
-.foot :is(.nav,.social){grid-column:7/-1;justify-self:end}
-.foot .nav{grid-row:1}
-.foot .social{grid-row:2}
-}
-.sec::after{display:none}
+.pp-faq>h2{grid-column:1/-1;margin:0 0 2rem;
+font-size:clamp(1.75rem,3vw,2.5rem);color:var(--ink)}
 
-/* Reading type: one column, generous leading, contents beside it. */
-.legal{padding-block:3rem 6rem}
-.legal .wrap{width:auto;margin-inline:var(--edge)}
-.legal .words{max-inline-size:40rem}
-.legal h1{font-size:clamp(2.25rem,4.4vw,3.75rem);margin-block-end:1.5rem}
-.legal h2{font-size:1.5rem;margin:3rem 0 1rem;scroll-margin-block-start:2rem}
-html[lang=ar] .legal h2{font-size:1.6rem}
-.legal p,.legal li{color:var(--ink);font-size:1.125rem;line-height:1.75}
-html[lang=ar] .legal :is(p,li){font-size:1.25rem;line-height:1.9}
-.toc ol{margin:0 0 2rem;padding:0;list-style:none;
+/* A reading page: one column of about 68 characters, its contents beside
+   it on a wide screen. No class a design system styles, and widths given
+   here so none of its general rules can squeeze the text. */
+.legal{padding-block:4rem 6rem}
+.legal .lg{inline-size:auto;max-inline-size:none;margin-inline:var(--edge)}
+.legal .lg-text{max-inline-size:68ch;font-size:1.0625rem;min-inline-size:0;
+margin:0}
+.legal h1{font-size:clamp(2.25rem,4.4vw,3.5rem);line-height:1.1;
+margin:0 0 1.25rem;max-inline-size:none;color:var(--ink)}
+.legal .lg-lead p{color:var(--muted)}
+.legal h2{font-size:1.4rem;line-height:1.35;margin:3rem 0 .75rem;
+max-inline-size:none;scroll-margin-block-start:2rem;color:var(--ink)}
+.legal .lg-text :is(p,li){color:var(--body);font-size:1.0625rem;
+line-height:1.75;max-inline-size:none;margin:0 0 1rem}
+.legal .lg-text ul{margin:0 0 1rem;padding-inline-start:1.25rem}
+.legal .lg-text li{margin-block-end:.5rem}
+.legal .lg-text li::marker{color:var(--muted)}
+html[lang=ar] .legal .lg-text{font-size:1.1875rem}
+html[lang=ar] .legal h1{line-height:1.5}
+html[lang=ar] .legal h2{font-size:1.5rem;line-height:1.6}
+html[lang=ar] .legal .lg-text :is(p,li){font-size:1.1875rem;line-height:2}
+.legal .toc ol{margin:0 0 2rem;padding:.5rem 0;list-style:none;
 border-block:1px solid var(--line)}
-.toc a{display:flex;align-items:center;min-height:44px;
-text-decoration:none;color:var(--muted)}
-.toc a:hover{color:var(--ink);text-decoration:underline}
+.legal .toc a{display:flex;align-items:center;min-block-size:44px;
+text-decoration:none;color:var(--muted);line-height:1.4}
+.legal .toc a:hover{color:var(--ink);text-decoration:underline}
 @media(min-width:64rem){
-.legal .wrap:has(.toc){display:grid;column-gap:6vw;
-grid-template-columns:14rem minmax(0,40rem);justify-content:start}
-.toc{grid-column:1;grid-row:1/span 2;position:sticky;inset-block-start:2rem;
-align-self:start;padding-block-start:1rem}
-.legal .wrap:has(.toc) .words{grid-column:2}
+.legal .lg:has(.toc){display:grid;column-gap:clamp(3rem,7vw,8rem);
+grid-template-columns:15rem minmax(0,44rem);justify-content:center}
+.legal .lg:not(:has(.toc)){display:grid;justify-content:center;
+grid-template-columns:minmax(0,44rem)}
+.legal .toc{grid-column:1;grid-row:1/span 2;position:sticky;
+inset-block-start:2rem;align-self:start;margin-block-start:.5rem}
+.legal .toc ol{border-block-start:0;border-block-end:0;padding:0 0 0 0}
+.legal .lg:has(.toc) .lg-text{grid-column:2}
 }
 
 .top{border-block-end:0.5px solid color-mix(in srgb,var(--ink)
@@ -305,15 +334,18 @@ translateY(0)}}}}
 <meta property="og:url" content="https://mubinflow.ae/en/privacy.html">
 <meta property="og:title" content="Privacy policy | QuotesDone Technologies">
 <meta property="og:description" content="Last updated 4 December 2026">
-<meta property="og:image" content="https://mubinflow.ae/assets/broker-home.png">
-<meta property="og:image:alt" content="MubinFlow">
+<meta property="og:image"
+content="https://mubinflow.ae/assets/share-en-privacy.jpg">
+<meta property="og:image:alt" content="MubinFlow: Privacy policy">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy policy | QuotesDone Technologies">
 <meta name="twitter:description" content="Last updated 4 December 2026">
 <meta name="twitter:image"
-content="https://mubinflow.ae/assets/broker-home.png">
+content="https://mubinflow.ae/assets/share-en-privacy.jpg">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"MubinFlow","url":"https://mubinflow.ae","brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/en/privacy.html#webpage","url":"https://mubinflow.ae/en/privacy.html","name":"Privacy\u0020policy\u0020|\u0020QuotesDone\u0020Technologies","description":"Last\u0020updated\u00204\u0020December\u00202026","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/en/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://mubinflow.ae/en/privacy.html"}]}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"MubinFlow","url":"https://mubinflow.ae","logo":"https://mubinflow.ae/icon-512.png","areaServed":"AE","sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/en/privacy.html#webpage","url":"https://mubinflow.ae/en/privacy.html","name":"Privacy\u0020policy\u0020|\u0020QuotesDone\u0020Technologies","description":"Last\u0020updated\u00204\u0020December\u00202026","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/en/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://mubinflow.ae/en/privacy.html"}]}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -378,9 +410,9 @@ width="5739" height="795" alt="MubinFlow" fetchpriority="high"></a>
 <a class="lang" lang="ar" hreflang="ar" href="/ar/privacy.html">العربية</a>
 </div></header>
 <main id="main">
-<section class="sec prose legal">
-<div class="wrap">
-<div class="words lead">
+<section class="pl legal">
+<div class="lg">
+<div class="lg-text lg-lead">
 <h1 id="h-page">Privacy policy</h1>
 <p>Last updated 4 December 2026</p>
 </div>
@@ -396,7 +428,7 @@ width="5739" height="795" alt="MubinFlow" fetchpriority="high"></a>
 <li><a href="#c8">Other points</a></li>
 </ol>
 </nav>
-<div class="words">
+<div class="lg-text">
 <h2 id="c1">Who we are</h2>
 <p>This website is run by QuotesDone Technologies, Dubai, United Arab Emirates
 (DET Dubai Trader Licence No. 1633275), the maker of MubinFlow. We decide how

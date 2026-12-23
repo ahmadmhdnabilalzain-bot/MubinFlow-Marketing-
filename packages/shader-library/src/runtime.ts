@@ -73,14 +73,17 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
     canvas.style.background = cssGradient(def.colours);
     state.mode = "gradient";
   };
-  if (!gl || choice.reason === "no-webgl") {
+  const flat = (): MarketingMounted => {
     gradient();
     return { get mode() { return state.mode; },
       get reason() { return state.reason; }, frames: 0,
       update: () => undefined, stop: () => undefined,
       dispose: () => undefined };
-  }
-  const r = marketingRenderer(gl, def);
+  };
+  if (!gl || choice.reason === "no-webgl") return flat();
+  let r: ReturnType<typeof marketingRenderer>;
+  try { r = marketingRenderer(gl, def); }
+  catch { state.reason = "shader-failed"; return flat(); }
   const unwatch = watchContextLoss(canvas, () => {
     stopped = true; cancelAnimationFrame(raf);
     state.reason = "context-lost"; gradient();

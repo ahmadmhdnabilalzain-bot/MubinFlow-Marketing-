@@ -1117,5 +1117,28 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "new dates of the late rules; the test holds them to the day"
+ },
+ {
+  "id": "4zw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "founder and company from the profile; the product is no company"
+ },
+ {
+  "id": "4zx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "every website step opens its own guides; ours is judged again"
+ },
+ {
+  "id": "4zy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/secret-scan.test.mjs"
+  ],
+  "why": "public stays (4af); the scan holds secrets out of the files"
  }
 ]

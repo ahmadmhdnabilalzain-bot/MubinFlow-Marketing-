@@ -7,7 +7,7 @@ import type { Notifier } from "./notifier";
 import type { DigestRules, TaskPort } from "./digest-types";
 import { DEFAULT_DIGEST_RULES } from "./digest-types";
 import { causeFor, classify } from "./digest-rules";
-import { digestAlert } from "./digest-build";
+import { digestAlert, inDubai } from "./digest-build";
 
 const MAX_ATTEMPTS = 3;
 
@@ -30,7 +30,7 @@ async function send(a: Alert, ns: readonly Notifier[]): Promise<Alert> {
 export type DigestOptions = {
   port: TaskPort; book: AlertBook; notifiers: readonly Notifier[];
   rules?: DigestRules; now: () => string;
-  /** Hour of the day (UTC) from which the digest may go; default 0. */
+  /** Hour of the day in Dubai from which the digest may go; default 0. */
   digestFromHour?: number;
 };
 export type DigestResult =
@@ -69,7 +69,7 @@ export async function digestPass(o: DigestOptions): Promise<DigestResult> {
       message: c.message, raisedAt: at, sends: {} }, o.notifiers));
   }
   const d = digestAlert(r.tasks, items, at);
-  const hour = new Date(at).getUTCHours();
+  const hour = inDubai(at).getUTCHours();
   let digest: Alert | null = null;
   if (hour >= (o.digestFromHour ?? 0) && !(await o.book.get(d.id))) {
     digest = await settle(o.book, d, o.notifiers);

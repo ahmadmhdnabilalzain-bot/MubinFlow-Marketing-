@@ -12,6 +12,7 @@ import { checkCopy, digitsFor, esc, fitPx } from "./fit";
 import { facesOf, stackOf } from "./fonts";
 import { fill } from "./page";
 import { visibleOf } from "./runs";
+import { safeSvg } from "./svg-guard";
 import { REFLOW_AUDIT, REFLOW_CSS, REFLOW_FIT } from "./reflow-css";
 import { launch } from "./render";
 import { assertPictureTag } from "./tag";
@@ -131,19 +132,13 @@ function valuesOf(i: ReflowInput, t: Tokens, side: boolean) {
   return { order: side ? text + pic : pic + text };
 }
 
-function safeLogo(svg: string | undefined): void {
-  if (svg && /<script|<foreignObject|\son\w+\s*=|javascript:/i.test(svg)) {
-    throw new Error("brand: the logo SVG holds script or a handler");
-  }
-}
-
 /** The page of one reflowed post. Pure, so it is tested without a
  * browser. Refuses what a family layout refuses: a bad brand, copy over
  * its limits, a picture tagged for another business. */
 export function reflowPage(i: ReflowInput): string {
   checkBrand(i.brand);
   checkCopy({ ...i.copy, headline: visibleOf(i.copy.headline) }, i.lang);
-  safeLogo(i.brand.logoSvg);
+  if (i.brand.logoSvg) safeSvg(i.brand.logoSvg);
   const t = tokensOf(i.brand), g = geometryOf(i), ar = i.lang === "ar";
   const f = i.focus ?? { x: 0.5, y: 0.5 };
   const fd = ar ? `${stackOf("kufi")},${stackOf("fraunces")}`

@@ -11,6 +11,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { send, isId, type Ans, type Json } from "./call";
 import type { XCtx } from "./ctx";
+import { sendOnce, type Steps } from "./ledger";
 import type { Session } from "./session";
 import { TEXT_MAX } from "./publish";
 
@@ -67,7 +68,7 @@ async function commentOf(ctx: XCtx, client: string, conversation: unknown):
 /** Resolves the listed id, then replies or hides. */
 export async function answer(ctx: XCtx, client: string, s: Session,
   i: { conversationId?: unknown; commentId?: unknown; words?: unknown;
-    action?: unknown }): Ans<object> {
+    action?: unknown }, steps: Steps): Ans<object> {
   const reply = i.action === undefined;
   if (!reply && i.action !== "hide") return marketingRefuse(
     "operation-not-offered", i.action === "report" ? "no way to report "
@@ -86,8 +87,8 @@ export async function answer(ctx: XCtx, client: string, s: Session,
   if (typeof w !== "string" || !w.trim() || [...w].length > TEXT_MAX) {
     return marketingRefuse("invalid-input", "words: 1 to 280 characters");
   }
-  const r = await send(ctx, { client }, s.user, { method: "POST",
-    path: "2/tweets", json: { text: w, reply: {
-      in_reply_to_tweet_id: c.comment } } });
+  const r = await sendOnce(steps, "reply", "X said:", () => send(ctx,
+    { client }, s.user, { method: "POST", path: "2/tweets", json: {
+      text: w, reply: { in_reply_to_tweet_id: c.comment } } }));
   return r.ok ? marketingOk() : r;
 }

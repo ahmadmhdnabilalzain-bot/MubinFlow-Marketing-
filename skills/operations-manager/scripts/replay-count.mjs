@@ -11,7 +11,8 @@ export function classify(items, now) {
   const c = { done: 0, expired: 0, valid: 0 };
   for (const it of items) {
     if (it.sent) c.done++;
-    else if (it.expiry !== "-" && Date.parse(it.expiry) < t) c.expired++;
+    // An unreadable expiry is not proof the message is still wanted.
+    else if (it.expiry !== "-" && !(Date.parse(it.expiry) >= t)) c.expired++;
     else c.valid++;
   }
   const wrong = c.done + c.expired;

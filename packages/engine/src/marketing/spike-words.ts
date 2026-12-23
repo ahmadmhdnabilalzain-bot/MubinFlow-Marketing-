@@ -10,6 +10,7 @@
 // marketingArabicNormalise, so spelling variants of alef, ya and ta
 // marbuta meet.
 import { marketingArabicNormalise } from "./arabic-normalise";
+import { marketingArabicStems } from "./arabic-words";
 
 export type SpikeTopic = "safety-health" | "finance" | "legal"
   | "religious-national" | "government" | "boycott";
@@ -59,15 +60,26 @@ export const SPIKE_LEVEL2_TOPICS: readonly SpikeTopic[] =
 export const SPIKE_DIRECT_TOPICS: readonly SpikeTopic[] =
   ["religious-national", "government"];
 
-const pad = (t: string) => ` ${t} `;
-const PREPARED = SPIKE_WORDS.map((e) => ({ e,
-  key: pad(marketingArabicNormalise(e.word)) }));
+/** A word as written and with its attached particles taken off; "lil"
+ * is also read back as the article, for words listed with it. */
+function readings(word: string): Set<string> {
+  const stems = marketingArabicStems(word);
+  return new Set([...stems, ...stems.filter((x) => x.startsWith("لل"))
+    .map((x) => `ال${x.slice(2)}`)]);
+}
+
+const words = (t: string) => marketingArabicNormalise(t).split(" ")
+  .filter(Boolean);
+const prepare = (list: readonly SpikeWord[]) =>
+  list.map((e) => ({ e, key: words(e.word) }));
+const PREPARED = prepare(SPIKE_WORDS);
 
 /** Entries found in a text, on whole words or whole phrases. */
 export function spikeWordHits(text: string,
   list: readonly SpikeWord[] = SPIKE_WORDS): SpikeWord[] {
-  const t = pad(marketingArabicNormalise(text));
-  const prepared = list === SPIKE_WORDS ? PREPARED
-    : list.map((e) => ({ e, key: pad(marketingArabicNormalise(e.word)) }));
-  return prepared.filter((p) => t.includes(p.key)).map((p) => p.e);
+  const t = words(text).map(readings);
+  const found = (key: string[]) => key.length > 0 && t.some((_w, i) =>
+    key.every((k, n) => t[i + n]?.has(k) === true));
+  const prepared = list === SPIKE_WORDS ? PREPARED : prepare(list);
+  return prepared.filter((p) => found(p.key)).map((p) => p.e);
 }

@@ -68,8 +68,15 @@ export function createBooking(o: Options) {
 
   async function busyAround(s: Span, skip?: string): Promise<Span[]> {
     const pad = rules.bufferMin * MIN_MS;
-    const theirs = await o.calendar.busy(s.start - pad, s.end + pad);
+    const theirs = [...await o.calendar.busy(s.start - pad, s.end + pad)];
     const mine = ours(skip);
+    // a booking being moved does not stand in its own way
+    const own = skip ? store.get(skip) : undefined;
+    if (own?.calendarId) {
+      const at = theirs.findIndex((t) =>
+        t.start === own.start && t.end === own.end);
+      if (at >= 0) theirs.splice(at, 1);
+    }
     // Our own confirmed events show on the calendar too; harmless twice.
     return [...theirs, ...mine];
   }
@@ -168,6 +175,13 @@ export function createBooking(o: Options) {
   const retry = (id: string) => serial(async (): Promise<Result> => {
     const b = store.get(id);
     if (!b || b.status !== "held") return { ok: false, code: "unknown" };
+    // the client's calendar may have filled while the booking was held
+    let theirs: Span[];
+    try { theirs = await o.calendar.busy(b.start, b.end); }
+    catch (e) { return held(b, "book", String(e)); }
+    if (padded(theirs, rules.bufferMin).some((t) => overlaps(b, t))) {
+      return { ok: false, code: "clash" };
+    }
     const w = await write(b);
     if (!w.ok) return held(b, "book", w.reason);
     b.status = "confirmed"; b.calendarId = w.id;

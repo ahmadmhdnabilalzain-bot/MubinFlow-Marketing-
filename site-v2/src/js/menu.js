@@ -6,14 +6,16 @@ export function initMenu({ onLock }) {
   const drawer = document.getElementById("drawer");
   const open = document.querySelector("[data-menu]");
   if (!drawer || !open) return;
+  let hide = 0;
   const close = () => {
     drawer.classList.remove("is-open");
     open.setAttribute("aria-expanded", "false");
     onLock(false);
-    setTimeout(() => { drawer.hidden = true; }, 600);
+    hide = setTimeout(() => { drawer.hidden = true; }, 600);
     open.focus();
   };
   const show = () => {
+    clearTimeout(hide);
     drawer.hidden = false;
     drawer.getBoundingClientRect();
     drawer.classList.add("is-open");

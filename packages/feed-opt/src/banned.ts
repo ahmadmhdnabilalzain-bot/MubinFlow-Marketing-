@@ -10,7 +10,7 @@ export const BANNED: Record<Lang, string[]> = {
     "discount", "% off", "lowest price", "lose weight", "official",
   ],
   ar: [
-    "الافضل", "رقم 1", "مضمون", "ضمان", "علاج", "معجزة", "معتمد",
+    "افضل", "رقم 1", "مضمون", "ضمان", "علاج", "معجزة", "معتمد",
     "مثبت سريريا", "شحن مجاني", "توصيل مجاني", "تخفيضات", "خصم",
     "اقل سعر", "انقاص الوزن", "رسمي",
   ],
@@ -20,11 +20,15 @@ export type LintFn = (
   text: string, lang: Lang, proven: string[],
 ) => Finding[] | Promise<Finding[]>;
 
+// Arabic joins "and", "with", "for" and "the" to the front of a word.
+const JOINED = "[وف]?(?:[بك]?ال|لل|[بلك])?";
+
 function hasWord(text: string, term: string): boolean {
   const t = normalise(term);
   const n = normalise(text);
   if (/[^\p{L}\p{N} -]/u.test(t)) return n.includes(t);
-  const re = new RegExp(`(^|[^\\p{L}\\p{N}])${t}`, "u");
+  const lead = /[\u0600-\u06ff]/.test(t) ? JOINED : "";
+  const re = new RegExp(`(^|[^\\p{L}\\p{N}])${lead}${t}`, "u");
   return re.test(n);
 }
 

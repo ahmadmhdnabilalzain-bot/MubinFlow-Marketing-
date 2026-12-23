@@ -62,7 +62,8 @@ const MOUNT = `function mfLook(box, cfg) {
     cv.remove(); };
   const free = () => { cancelAnimationFrame(raf); cv.remove();
     cv.removeEventListener("webglcontextlost", lost);
-    gl.deleteBuffer(buf); gl.deleteProgram(pr); };
+    gl.deleteBuffer(buf); gl.deleteProgram(pr);
+    gl.getExtension("WEBGL_lose_context")?.loseContext(); };
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
@@ -136,7 +137,8 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
     cancelAnimationFrame(raf); cv.remove(); };
   const free = () => { cancelAnimationFrame(raf); cv.remove();
     cv.removeEventListener("webglcontextlost", lost);
-    gl.deleteBuffer(buf); gl.deleteProgram(pr); };
+    gl.deleteBuffer(buf); gl.deleteProgram(pr);
+    gl.getExtension("WEBGL_lose_context")?.loseContext(); };
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
@@ -177,7 +179,10 @@ export function marketingLookExport(row: MarketingLookRow,
   MarketingLookExported {
   const t = marketingTechniqueById(row.tech);
   const name = pascal(row.name) || "Look";
-  const grad = `linear-gradient(160deg, ${row.colours.join(", ")})`;
+  // The fallback wears the chosen colours, not the look's own.
+  const chosen = marketingLookNormalise(marketingLookSchema(row, t), v);
+  const grad = `linear-gradient(160deg, ${row.colours.map(
+    (c, i) => String(chosen[`colour${i}`] ?? c)).join(", ")})`;
   const cfg = config(row, v);
   let code: string, file: string;
   if (format === "html") {

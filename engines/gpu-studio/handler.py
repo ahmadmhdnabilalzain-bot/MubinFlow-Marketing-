@@ -19,6 +19,7 @@ import concurrent.futures
 import fcntl
 import ipaddress
 import os
+import shutil
 import socket
 import subprocess
 import urllib.parse
@@ -140,15 +141,21 @@ def run_blender(job, run=None, put=None):
     run = run or (lambda j: blender_job.run(
         BLENDER_BIN, SCRIPTS, j))
     work, seconds, tail = run(job)
-    got = blender_job.collect(work, job["collect"])
-    files = [_entry(n, k, d, job["put_urls"], put) for n, k, d in got]
-    size = sum(len(f.get("data_b64", "")) + len(f.get("text", ""))
-               for f in files)
-    if size > RESULT_LIMIT:
-        raise RuntimeError("the result is over the 10 MB /run limit: "
-                           "render fewer frames or pass put_urls")
-    return {"ok": True, "kind": "blender", "seconds": round(seconds, 2),
-            "files": files, "log": tail}
+    try:
+        got = blender_job.collect(work, job["collect"])
+        files = [_entry(n, k, d, job["put_urls"], put)
+                 for n, k, d in got]
+        size = sum(len(f.get("data_b64", "")) + len(f.get("text", ""))
+                   for f in files)
+        if size > RESULT_LIMIT:
+            raise RuntimeError("the result is over the 10 MB /run "
+                               "limit: render fewer frames or pass "
+                               "put_urls")
+        return {"ok": True, "kind": "blender",
+                "seconds": round(seconds, 2), "files": files,
+                "log": tail}
+    finally:  # a warm worker must not fill up, or keep a caller's files
+        shutil.rmtree(work, ignore_errors=True)
 
 
 def _off_loop(fn, *args):

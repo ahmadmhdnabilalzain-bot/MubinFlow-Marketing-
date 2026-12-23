@@ -11,7 +11,7 @@ export { HOSTS, HOST_PURPOSE, HOST_TYPES, isHostType } from "./hosts";
 export type { HostFacts, HostType } from "./hosts";
 export { buildAccessRequest } from "./request";
 export type { AccessRequest } from "./request";
-export { answerArgs } from "./form";
+export { answerArgs, publicHost } from "./form";
 export type { FormAnswer } from "./form";
 export { scrub, withHost } from "./credential";
 export type { DeployOptions, HostRef } from "./credential";

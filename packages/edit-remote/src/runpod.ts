@@ -49,12 +49,24 @@ export async function startPod(s: PodSpec): Promise<Pod> {
   throw new Error(`no card had room (${tried.join("; ")})`);
 }
 
-/** Ends the pod; a pod already gone is a success. */
+const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Ends the pod; a pod already gone is a success. A pod left running
+ * is billed by the hour, so it is tried four times. */
 export async function terminatePod(id: string, base = RUNPOD,
-  http: Http = gatedFetch): Promise<void> {
-  const r = await http(`${base}/pods/${id}`, { method: "DELETE" });
-  if (!r.ok && r.status !== 404) throw new Error(
-    `terminate pod ${id}: ${r.status}`);
+  http: Http = gatedFetch, sleep = pause): Promise<void> {
+  let last = "";
+  for (let i = 0; i < 4; i++) {
+    if (i > 0) await sleep(1000 * 2 ** i);
+    try {
+      const r = await http(`${base}/pods/${id}`, { method: "DELETE" });
+      if (r.ok || r.status === 404) return;
+      last = String(r.status);
+    } catch (e) {
+      last = e instanceof Error ? e.message : String(e);
+    }
+  }
+  throw new Error(`terminate pod ${id}: ${last}`);
 }
 
 export const costOf = (usdPerHour: number, seconds: number): number =>

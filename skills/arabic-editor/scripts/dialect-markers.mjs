@@ -37,6 +37,9 @@ export const TABLE = [
 const MARKS = /[ً-ٰٟـ]/gu;
 const PREFIX = /^[وفب]/u;
 
+// "I'd like" and "he'd like" in Gulf Arabic, spelled like a conjunction
+// plus an Egyptian demonstrative: a reader decides, so warn only.
+const EITHER = new Set(['ودي', 'وده']);
 export function scan(text) {
   const out = [];
   for (const m of text.matchAll(/[ؠ-ٟٮ-ۓ]+/gu)) {
@@ -48,7 +51,8 @@ export function scan(text) {
     out.push({
       word: m[0], index: m.index, line: before.length,
       col: before[before.length - 1].length + 1,
-      variety: hit.variety, kind: hit.kind, severity: hit.sev,
+      variety: hit.variety, kind: hit.kind,
+      severity: EITHER.has(raw) ? 'warn' : hit.sev,
       gloss: hit.gloss, source: hit.src,
     });
   }

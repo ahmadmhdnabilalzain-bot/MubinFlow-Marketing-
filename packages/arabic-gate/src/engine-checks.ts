@@ -15,25 +15,36 @@ import type {
   MarketingArabicFinding, MarketingArabicLine,
 } from "./types";
 
+/** Western digits and marks, thousands separators taken out. */
 const WESTERN = (s: string) => s.replace(/[\u0660-\u0669]/g,
-  (d) => String(d.charCodeAt(0) - 0x660));
+  (d) => String(d.charCodeAt(0) - 0x660))
+  .replace(/\u066B/g, ".").replace(/\u066C/g, ",")
+  .replace(/(?<=\d),(?=\d{3}(?!\d))/g, "");
 
 /** The things that must be the same in both languages: placeholders
  * such as {domain}, figures, and acronyms of two letters or more. */
 export function marketingProtectedTerms(en: string): string[] {
   const src = WESTERN(en);
   const found = [...src.match(/\{[a-z]+\}/g) ?? [],
-    ...src.match(/\d+(?:[.,]\d+)?/g) ?? [],
+    ...src.match(/\d+(?:[.,]\d+)*/g) ?? [],
     ...src.match(/\b[A-Z]{2,}[A-Za-z]*\b/g) ?? []];
   return [...new Set(found)];
 }
 
 /** How a small figure reads in words, so "1 hour" may be written
  * "ساعة واحدة" and "2 days" "يومان". */
+/** A whole Arabic word, with the particles and endings it may carry. */
+const word = (stems: string) => new RegExp("(?<![\\p{L}\\p{M}])"
+  + "[وف]?[بلك]?(?:ال|لل)?(?:" + stems + ")(?:ة|ه|ا|تا|تي)?\\p{M}*"
+  + "(?!\\p{L})", "u");
+
 const WORDS: Record<string, RegExp> = {
-  "1": /واحد/u, "2": /اثن|ثنت|(يوم|ساعت|دقيقت|شهر|أسبوع|اسبوع)(ان|ين)/u,
-  "3": /ثلاث/u, "4": /[أا]ربع/u, "5": /خمس/u, "6": /ست/u, "7": /سبع/u,
-  "8": /ثمان/u, "9": /تسع/u, "10": /عشر/u };
+  "1": word("واحد|[إا]حدى|أحد"),
+  "2": word("(?:اثن|اثنت|ثنت)(?:ان|ين)?|"
+    + "(?:يوم|ساعت|دقيقت|شهر|أسبوع|اسبوع)(?:ان|ين)"),
+  "3": word("ثلاث"), "4": word("[أا]ربع"), "5": word("خمس"),
+  "6": word("ست"), "7": word("سبع"), "8": word("ثماني?"),
+  "9": word("تسع"), "10": word("عشر") };
 
 /** A code of the English (a currency, VAT, UAE) may be its name in the
  * Arabic. */
@@ -41,9 +52,14 @@ const NAMES: Record<string, RegExp> = { AED: /درهم|د\.إ/u, USD: /دولا�
   VAT: /القيمة المضافة/u, UAE: /الإمارات|إماراتي/u,
   AI: /ذكاء (?:ال)?[اإ]صطناعي/u, HR: /موارد (?:ال)?بشرية/u };
 
-/** Whether the text holds the code, or its Arabic name. */
-const holds = (ar: string, code: string) => ar.includes(code)
-  || NAMES[code]?.test(ar) === true;
+/** Whether a figure stands in the text as a whole number. */
+const figure = (ar: string, n: string) => new RegExp(
+  `(?<!\\d|\\d[.,])${n.replace(".", "\\.")}(?![.,]?\\d)`).test(ar);
+
+/** Whether the text holds the figure or code, or its Arabic name. */
+const holds = (ar: string, term: string) => (/^\d/.test(term)
+  ? figure(ar, WESTERN(term)) : ar.includes(term))
+  || NAMES[term]?.test(ar) === true;
 
 /** Terms of the English that the Arabic lacks. */
 export function marketingBilingualFaults(

@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 13,
+   "rules": 16,
    "kinds": "all",
    "words": [
-    "the last message of each session, never a pushed file. ⏎ ",
-    "The owner may move to another account at any moment and ",
-    "must never have"
+    "session, never a pushed file (public repository). ⏎ step ",
+    "recorded on our two orders must open the guides of its own ",
+    "work,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16962,11 +16962,9 @@
     "// refuses a page whose text reads as an instruction to a ",
     "model, and a"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/ai-visibility/tests/audit-llms-full.test.ts"
    ]
   },
   {
@@ -17157,7 +17155,7 @@
    "check": "code",
    "evidence": [
     "packages/arabic-gate/tests/approve.test.ts",
-    "packages/arabic-gate/tests/brand-kept.test.ts"
+    "packages/arabic-gate/tests/audit-writer.test.ts"
    ]
   },
   {
@@ -17183,8 +17181,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/arabic-gate/tests/brand-kept.test.ts",
-    "packages/arabic-gate/tests/protocol.test.ts"
+    "packages/arabic-gate/tests/audit-figures.test.ts",
+    "packages/arabic-gate/tests/brand-kept.test.ts"
    ]
   },
   {
@@ -17326,6 +17324,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/asset-pipe/tests/audit-arabic-corpus.test.ts",
     "packages/asset-pipe/tests/msdf-atlas.test.ts"
    ]
   },
@@ -17499,6 +17498,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/brand-kit/tests/audit-names.test.ts",
     "packages/brand-kit/tests/files.test.ts"
    ]
   },
@@ -17749,6 +17749,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/business-kit/tests/audit-names.test.ts",
     "packages/business-kit/tests/checks.test.ts"
    ]
   },
@@ -17835,8 +17836,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-band.test.ts"
+    "packages/business-kit/tests/audit-money.test.ts",
+    "packages/business-kit/tests/card-art.test.ts"
    ]
   },
   {
@@ -18047,7 +18048,7 @@
   },
   {
    "id": "packages/client-api/src/schemas.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** A profile field only: never a way to sign in (LEDGER ",
@@ -18362,6 +18363,21 @@
    ]
   },
   {
+   "id": "packages/connect-email/src/domain.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Up one label, never to a UAE registry's own name such ",
+    "as co.ae."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-email/src/ledger.ts",
    "rules": 2,
    "kinds": "all",
@@ -18439,7 +18455,7 @@
    "kinds": "all",
    "words": [
     "/** Follows `paging.next` on Mailgun's own host, at most ",
-    "`maxPages`. */ ⏎ * is a refusal: a send never goes out on ",
+    "`max` pages. */ ⏎ * is a refusal: a send never goes out on ",
     "a partial list. */"
    ],
    "check": "review",
@@ -20200,6 +20216,21 @@
    "check": "code",
    "evidence": [
     "packages/connect-whatsapp/tests/review-once.test.ts"
+   ]
+  },
+  {
+   "id": "packages/connect-whatsapp/src/rules.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** 8 to 15 digits that start with the country code (never ",
+    "a 0), so"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -22745,18 +22776,16 @@
   },
   {
    "id": "packages/delivery-profiles/src/captions-build.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// little longer, never into the next caption. ⏎ /** ",
-    "Builds the captions for `words`, in order; words must be ",
-    "sorted"
+    "// little longer, never into the next caption. ⏎ // A ",
+    "short floor keeps a caption visible, never over the next ",
+    "one."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/delivery-profiles/tests/audit-overlap.test.ts"
    ]
   },
   {
@@ -22783,11 +22812,9 @@
     "// at most, one event 5/6 of a second at least and 7 ",
     "seconds at most)."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/delivery-profiles/tests/audit-overlap.test.ts"
    ]
   },
   {
@@ -23021,11 +23048,9 @@
     "// one-time secure form hands it here, never the chat. It ",
     "is sealed in ⏎ /** Hours the login is kept at most. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/domain-connect/tests/audit-connect.test.ts"
    ]
   },
   {
@@ -23083,11 +23108,9 @@
     "provider's allowed ⏎ /** Does the steps for adding ",
     "`records` to `domain`. Never throws: a"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/domain-connect/tests/audit-connect.test.ts"
    ]
   },
   {
@@ -23144,8 +23167,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/check.test.ts",
-    "packages/domain-connect/tests/grant.test.ts"
+    "packages/domain-connect/tests/audit-connect.test.ts",
+    "packages/domain-connect/tests/check.test.ts"
    ]
   },
   {
@@ -23393,17 +23416,29 @@
    ]
   },
   {
+   "id": "packages/edit-remote/src/remote.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A finished film is never thrown away because the pod ",
+    "would not end:"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/edit-remote/tests/audit-pod-render.test.ts",
+    "packages/edit-remote/tests/remote.test.ts"
+   ]
+  },
+  {
    "id": "packages/edit-remote/src/runpod.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
     "/** NVIDIA cards with at least `gb`, cheapest first. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/edit-remote/tests/audit-pod.test.ts"
    ]
   },
   {
@@ -23649,6 +23684,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/edit/tests/audit-bridge.test.ts",
     "packages/edit/tests/resolve.test.ts"
    ]
   },
@@ -24005,11 +24041,9 @@
     "// touch time the logs do not hold) and agent run success ",
     "(needs run"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-time.test.ts"
    ]
   },
   {
@@ -24020,11 +24054,9 @@
     "/** The load above which a person must decide (percent). ",
     "*/"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-time.test.ts"
    ]
   },
   {
@@ -24140,11 +24172,9 @@
     "* right digits. Persian digits (U+06F0 to 06F9) are never ",
     "right for"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-arabic.test.ts"
    ]
   },
   {
@@ -24288,7 +24318,7 @@
   },
   {
    "id": "packages/engine/src/marketing/brief-review.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// known\" is never one: a missing answer is a standing, ",
@@ -24297,6 +24327,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/engine/tests/marketing/audit-gates.test.ts",
     "packages/engine/tests/marketing/brief-routes.test.ts"
    ]
   },
@@ -24338,8 +24369,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/carry-out.test.ts",
-    "packages/engine/tests/marketing/fuzz-exports.test.ts"
+    "packages/engine/tests/marketing/audit-carry.test.ts",
+    "packages/engine/tests/marketing/carry-out.test.ts"
    ]
   },
   {
@@ -24420,8 +24451,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/due.test.ts",
-    "packages/engine/tests/marketing/fuzz-exports.test.ts"
+    "packages/engine/tests/marketing/audit-carry.test.ts",
+    "packages/engine/tests/marketing/due.test.ts"
    ]
   },
   {
@@ -24519,11 +24550,9 @@
     "// that were read; a day not read is left out, never ",
     "counted as 0."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-time.test.ts"
    ]
   },
   {
@@ -24963,17 +24992,17 @@
   },
   {
    "id": "packages/engine/src/marketing/plan-triggers.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "* of its content and message tables must say a type and a ",
-    "language the ⏎ * whose rows do not read, or whose id is ",
-    "not its calendar's month or is"
+    "* carries its mark, so that two such names never share a ",
+    "key. */ ⏎ * of its content and message tables must say a ",
+    "type and a language the"
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/chain.test.ts",
-    "packages/engine/tests/marketing/needs-any-of.test.ts"
+    "packages/engine/tests/marketing/audit-arabic.test.ts",
+    "packages/engine/tests/marketing/chain.test.ts"
    ]
   },
   {
@@ -24998,11 +25027,9 @@
     "it says only ⏎ * is a blind reader's ruling ",
     "(preflight-read.ts); never a person. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-gates.test.ts"
    ]
   },
   {
@@ -25059,11 +25086,9 @@
    "words": [
     "* old ones are reported, never read as evidence. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-gates.test.ts"
    ]
   },
   {
@@ -25122,11 +25147,9 @@
     "pass. Facts a ⏎ // as not shown. A pass is \"within the ",
     "rules we hold\", never \"legal\"."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-gates.test.ts"
    ]
   },
   {
@@ -25314,11 +25337,9 @@
     "// start and finish, the day the plan must start, the ",
     "critical path"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-time.test.ts"
    ]
   },
   {
@@ -25375,11 +25396,9 @@
     "never a price. */ ⏎ * above half the price (4hj, 4ho); it ",
     "never sets the price (4ml). A"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-gates.test.ts"
    ]
   },
   {
@@ -25464,8 +25483,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/spend-monthly-u09.test.ts",
-    "packages/engine/tests/marketing/spend-watch-stored.test.ts"
+    "packages/engine/tests/marketing/audit-gates.test.ts",
+    "packages/engine/tests/marketing/spend-monthly-u09.test.ts"
    ]
   },
   {
@@ -25506,6 +25525,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/engine/tests/marketing/audit-arabic.test.ts",
     "packages/engine/tests/marketing/spike.test.ts"
    ]
   },
@@ -25610,7 +25630,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/arabic-review.test.ts",
-    "packages/engine/tests/marketing/client-return.test.ts"
+    "packages/engine/tests/marketing/audit-status.test.ts"
    ]
   },
   {
@@ -25784,11 +25804,9 @@
     "receipt: never before. Delivery is due within 5 days of ",
     "it. A late"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-time.test.ts"
    ]
   },
   {
@@ -25800,11 +25818,9 @@
     "accepts and goes ⏎ // quiet for 3 working days is warned, ",
     "then banned, and the request"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/audit-time.test.ts"
    ]
   },
   {
@@ -26026,11 +26042,9 @@
     "* Banned words in `text`. A word is let through only where ",
     "the text"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/feed-opt/tests/audit-banned.test.ts"
    ]
   },
   {
@@ -26215,7 +26229,7 @@
   },
   {
    "id": "packages/finish/src/runner.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// through the delivery profile and its checker. It never ",
@@ -27017,11 +27031,9 @@
     "/** A mail to our own team, never to a client: it does not ",
     "wait for the"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/audit-mail.test.ts"
    ]
   },
   {
@@ -27058,11 +27070,9 @@
     "* production wiring never sets it. */ ⏎ * nothing. Never ",
     "set for a client who did not connect one. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/audit-reach.test.ts"
    ]
   },
   {
@@ -27335,6 +27345,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/audit-open.test.ts",
     "packages/host-prod/tests/website-open.test.ts"
    ]
   },
@@ -32797,18 +32808,16 @@
   },
   {
    "id": "packages/media-gen/src/queue-film.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// only to the hosts the spec names, never to the film's ",
     "address. One ⏎ // when the time is up is cancelled, never ",
     "submitted again."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/audit-paid.test.ts"
    ]
   },
   {
@@ -32869,6 +32878,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/route-eleven.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// The project is charged for one language at least: a ",
+    "failure from"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/audit-paid.test.ts"
    ]
   },
   {
@@ -33199,8 +33221,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/fault.test.ts",
-    "packages/media-gen/tests/runpod-studio-film.test.ts"
+    "packages/media-gen/tests/audit-paid.test.ts",
+    "packages/media-gen/tests/fault.test.ts"
    ]
   },
   {
@@ -34910,8 +34932,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/runner/tests/claude-uncapped.test.ts",
-    "packages/runner/tests/council-metering-timing.test.ts"
+    "packages/runner/tests/audit-run.test.ts",
+    "packages/runner/tests/claude-uncapped.test.ts"
    ]
   },
   {
@@ -35152,11 +35174,9 @@
     "// invisible layers never take clicks; text selectable and ",
     "in reading"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/scroll-kit/tests/audit-rtl.test.ts"
    ]
   },
   {
@@ -35245,6 +35265,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/shader-extra/tests/audit-fallback.test.ts",
     "packages/shader-extra/tests/dpr-cap.test.ts"
    ]
   },
@@ -35258,8 +35279,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/shader-library/tests/context.test.ts",
-    "packages/shader-library/tests/looks-browser.test.ts"
+    "packages/shader-library/tests/audit-fallback.test.ts",
+    "packages/shader-library/tests/context.test.ts"
    ]
   },
   {
@@ -35288,6 +35309,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/shader-library/tests/audit-fallback.test.ts",
     "packages/shader-library/tests/dpr-cap.test.ts"
    ]
   },
@@ -35718,8 +35740,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-booking/tests/booking.test.ts",
-    "packages/site-booking/tests/confirm.test.ts"
+    "packages/site-booking/tests/audit-booking.test.ts",
+    "packages/site-booking/tests/booking.test.ts"
    ]
   },
   {
@@ -35905,6 +35927,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-deploy/tests/audit-dns-form.test.ts",
     "packages/site-deploy/tests/credential.test.ts"
    ]
   },
@@ -35934,6 +35957,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-deploy/tests/audit-dns-form.test.ts",
     "packages/site-deploy/tests/mail-door.test.ts"
    ]
   },
@@ -35962,6 +35986,20 @@
    "evidence": [
     "packages/site-deploy/tests/adapters.test.ts",
     "packages/site-deploy/tests/golive.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/adapters/wordpress.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// never touched; live is `publish`."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -36032,11 +36070,9 @@
     "// code that calls `withHost` never sees the value; every ",
     "message that ⏎ /** Must cover the purpose `site-host`. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/audit-hosts.test.ts"
    ]
   },
   {
@@ -36065,6 +36101,18 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/fileHost.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A file that was never written is already gone. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/audit-hosts.test.ts"
    ]
   },
   {
@@ -36098,17 +36146,16 @@
   },
   {
    "id": "packages/site-deploy/src/form.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// A fact is a name or an address, never a key: a long ",
-    "unbroken run of"
+    "unbroken run of ⏎ /** The secret is sent to these, so each ",
+    "must be a plain public one. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/audit-dns-form.test.ts"
    ]
   },
   {
@@ -36138,8 +36185,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/build-folder.test.ts",
-    "packages/site-deploy/tests/golive.test.ts"
+    "packages/site-deploy/tests/audit-hosts.test.ts",
+    "packages/site-deploy/tests/build-folder.test.ts"
    ]
   },
   {
@@ -36344,11 +36391,9 @@
     "indexed, and ⏎ // review login is not host access and is ",
     "never the host token."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/audit-hosts.test.ts"
    ]
   },
   {
@@ -36362,6 +36407,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-editor/tests/audit-order-reply.test.ts",
     "packages/site-editor/tests/order-export.test.ts"
    ]
   },
@@ -36697,11 +36743,9 @@
    "words": [
     "* once their category is allowed, and never twice. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/audit-consent.test.ts"
    ]
   },
   {
@@ -37141,6 +37185,19 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/fx/paper-fx/tear.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// the tear is dragged down: the browser must not take ",
+    "that to scroll"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/audit-blocks.browser.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/fx/path-scrub/draw.ts",
    "rules": 1,
    "kinds": "website",
@@ -37524,6 +37581,21 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/reveal.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// there could never scroll further up, and would stay ",
+    "unseen. No ⏎ // share either: a block many screens tall ",
+    "never shows a tenth."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/audit-reveal.browser.test.ts",
+    "packages/site-runtime/tests/units.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/scenes/client-model.ts",
    "rules": 2,
    "kinds": "website",
@@ -37564,6 +37636,18 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/scroll/hscroll.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* never scrolled itself, or the track would end short. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/audit-blocks.browser.test.ts"
    ]
   },
   {
@@ -38003,8 +38087,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-runtime/tests/scroll-blocks.test.ts",
-    "packages/site-runtime/tests/web-blocks.test.ts"
+    "packages/site-runtime/tests/audit-consent.test.ts",
+    "packages/site-runtime/tests/scroll-blocks.test.ts"
    ]
   },
   {
@@ -38028,11 +38112,9 @@
     "unmounts. ⏎ // only when WebGL is present, no ",
     "reduced-motion request, no low-power"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-shaders/tests/audit-lifecycle.test.ts"
    ]
   },
   {
@@ -38045,8 +38127,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-shaders/tests/effects.test.ts",
-    "packages/site-shaders/tests/export-frameworks.test.ts"
+    "packages/site-shaders/tests/audit-lifecycle.test.ts",
+    "packages/site-shaders/tests/effects.test.ts"
    ]
   },
   {
@@ -38236,8 +38318,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-workspace/tests/import-pack.test.ts",
-    "packages/site-workspace/tests/integration.test.ts"
+    "packages/site-workspace/tests/audit-preview-url.test.ts",
+    "packages/site-workspace/tests/import-pack.test.ts"
    ]
   },
   {
@@ -39931,6 +40013,20 @@
    ]
   },
   {
+   "id": "packages/video-fx/src/encode.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// An encoder that has died never drains: wait for either."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/video-fx/src/presets.ts",
    "rules": 1,
    "kinds": "all",
@@ -40015,6 +40111,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/video-tools/tests/audit-temp.test.ts",
     "packages/video-tools/tests/dash-path.test.ts"
    ]
   },
@@ -40145,6 +40242,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/viewer-frames/tests/audit-temp.test.ts",
     "packages/viewer-frames/tests/early-and-still.test.ts"
    ]
   },
@@ -40499,11 +40597,9 @@
     "// judged), redirects followed by hand and judged at each ",
     "hop, at most"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/web-read/tests/audit-redirect.test.ts"
    ]
   },
   {
@@ -40649,7 +40745,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-listen.test.ts"
+    "packages/worker-service/tests/ads-listen.test.ts",
+    "packages/worker-service/tests/audit-messages.test.ts"
    ]
   },
   {
@@ -40954,7 +41051,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-kit.ts",
-    "packages/worker-service/tests/figures-proof.test.ts"
+    "packages/worker-service/tests/audit-jobs.test.ts"
    ]
   },
   {
@@ -40981,8 +41078,22 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/combo-order-live.test.ts",
-    "packages/worker-service/tests/logo-client.test.ts"
+    "packages/worker-service/tests/audit-jobs.test.ts",
+    "packages/worker-service/tests/audit-logo.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/logo-ports.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// a step asked for again is a new round, never the one ",
+    "done"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/audit-jobs.test.ts",
+    "packages/worker-service/tests/audit-logo.test.ts"
    ]
   },
   {
@@ -41170,11 +41281,9 @@
     "// campaign whose platform is not known is never started ⏎ ",
     "// a pause that did not happen is never recorded as one"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/audit-schedule.test.ts"
    ]
   },
   {
@@ -41232,8 +41341,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/schedule-kit.ts",
-    "packages/worker-service/tests/schedule-ports.test.ts"
+    "packages/worker-service/tests/audit-schedule.test.ts",
+    "packages/worker-service/tests/schedule-kit.ts"
    ]
   },
   {
@@ -41247,6 +41356,20 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/audit-schedule.test.ts",
+    "packages/worker-service/tests/schedule-ports.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/schedule-post-handler.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// key is the same, so it never posts twice)"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/audit-schedule.test.ts",
     "packages/worker-service/tests/schedule-ports.test.ts"
    ]
   },
@@ -41276,8 +41399,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/search-audit-seo-checks.test.ts",
-    "packages/worker-service/tests/search-jobs.test.ts"
+    "packages/worker-service/tests/audit-search.test.ts",
+    "packages/worker-service/tests/search-audit-seo-checks.test.ts"
    ]
   },
   {
@@ -41291,8 +41414,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/search-client.test.ts",
-    "packages/worker-service/tests/search-fix-step.test.ts"
+    "packages/worker-service/tests/audit-messages.test.ts",
+    "packages/worker-service/tests/search-client.test.ts"
    ]
   },
   {
@@ -41335,8 +41458,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/search-jobs.test.ts",
-    "packages/worker-service/tests/search-weekly.test.ts"
+    "packages/worker-service/tests/audit-search.test.ts",
+    "packages/worker-service/tests/search-jobs.test.ts"
    ]
   },
   {
@@ -41350,8 +41473,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/review-seo-ads.test.ts",
-    "packages/worker-service/tests/search-client.test.ts"
+    "packages/worker-service/tests/audit-search.test.ts",
+    "packages/worker-service/tests/review-seo-ads.test.ts"
    ]
   },
   {
@@ -41433,8 +41556,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/child.ts",
-    "packages/worker-service/tests/jobs.test.ts"
+    "packages/worker-service/tests/audit-jobs.test.ts",
+    "packages/worker-service/tests/child.ts"
    ]
   },
   {
@@ -41448,7 +41571,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-kit.ts",
-    "packages/worker-service/tests/client-memory.test.ts"
+    "packages/worker-service/tests/audit-jobs.test.ts"
    ]
   },
   {
@@ -41658,11 +41781,12 @@
   },
   {
    "id": "packages/worker-service/src/social-order.ts",
-   "rules": 5,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "* so to the client, never dropped without a word. */ ⏎ // ",
-    "does not pass is made again by the slot, and never shown"
+    "* so to the client, never dropped without a word. */ ⏎ * ",
+    "later failure in the tick never loses the client's word. ",
+    "*/"
    ],
    "check": "code",
    "evidence": [
@@ -41761,8 +41885,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/client-memory.test.ts",
-    "packages/worker-service/tests/combo-order.test.ts"
+    "packages/worker-service/tests/audit-jobs.test.ts",
+    "packages/worker-service/tests/audit-logo.test.ts"
    ]
   },
   {

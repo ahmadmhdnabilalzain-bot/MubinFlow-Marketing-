@@ -46,5 +46,5 @@ test('the repository check passes with its named gaps only', async () => {
   console.log = (s) => out.push(s);
   try { assert.equal(await main([]), 0); } finally { console.log = log; }
   assert.match(out.join('\n'), /mubinflow\.ae build: \d+ problems/);
-  assert.match(out.join('\n'), /OPEN GAP bluf/);
+  assert.match(out.join('\n'), /OPEN GAP org-complete/);
 });

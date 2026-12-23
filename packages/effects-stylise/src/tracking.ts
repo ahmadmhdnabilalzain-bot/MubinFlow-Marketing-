@@ -109,17 +109,21 @@ export function trackingMarkers(src: MarketingRaster,
     marks: marks.length } };
 }
 
+const xml = (s: string): string => s.replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 function svgMark(m: StyliseMark, colour: string, stroke: number): string {
   const f = (n: number): string => n.toFixed(1);
-  const base = `fill="none" stroke="${colour}" stroke-width="${stroke}"`;
+  const ink = xml(colour);
+  const base = `fill="none" stroke="${ink}" stroke-width="${stroke}"`;
   if (m.kind === 'circle') return `<ellipse cx="${f(m.x + m.w / 2)}" cy="${
     f(m.y + m.h / 2)}" rx="${f(m.w / 2)}" ry="${f(m.h / 2)}" ${base}/>`;
   if (m.kind === 'link') return `<line x1="${f(m.x)}" y1="${f(m.y)}" x2="${
     f(m.x + m.w)}" y2="${f(m.y + m.h)}" ${base}/>`;
   if (m.kind === 'label') return `<g><rect x="${f(m.x)}" y="${f(m.y)}" `
-    + `width="${f(m.w)}" height="${f(m.h)}" fill="${colour}"/><text x="${
+    + `width="${f(m.w)}" height="${f(m.h)}" fill="${ink}"/><text x="${
       f(m.x + 4)}" y="${f(m.y + m.h - 4)}" font-size="${f(m.h - 8)}" `
-    + `font-family="monospace">${m.label ?? ''}</text></g>`;
+    + `font-family="monospace">${xml(m.label ?? '')}</text></g>`;
   return `<rect x="${f(m.x)}" y="${f(m.y)}" width="${f(m.w)}" height="${
     f(m.h)}" ${base}/>`;
 }

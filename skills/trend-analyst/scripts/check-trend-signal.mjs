@@ -3,6 +3,7 @@
 // and a CUSUM. It refuses a verdict on a tiny or short series.
 // Method: NIST e-Handbook 6.3.2.3, 6.3.2.4 and 6.4.3.1 [S9800-S9802].
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from 'node:url';
 
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 const sd = (a) => {
@@ -42,7 +43,7 @@ export function analyseSeries(values, opt = {}) {
     cusum: +cusum.toFixed(2), ratio: +ratio.toFixed(2) };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const file = process.argv[2];
   if (!file) {
     console.error("usage: check-trend-signal.mjs series.json");

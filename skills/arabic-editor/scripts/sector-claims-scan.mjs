@@ -4,6 +4,7 @@
 //   (or pipe text on stdin). Lists are in the sector term files; a hit
 //   is a place to look, never a verdict.
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 // Marks and tatweel off; alef, yeh, hamza-seats and teh marbuta folded,
 // so one pattern fits every spelling of a word. Code points, not
@@ -80,7 +81,7 @@ export function scan(text, opts = {}) {
   return { count: hits.length, bySector, top, hits };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const args = process.argv.slice(2);
   const file = args.find((a) => !a.startsWith('--'));
   const text = readFileSync(file || 0, 'utf8');

@@ -1,0 +1,21 @@
+Audit, scope host: live run on 23 December 2026 (container clock).
+Real production host on an in-process PostgreSQL; no live service,
+nothing sent, no money moved.
+Run: cd packages/host-prod && npx tsx scripts/audit-host-run.ts
+
+1b form sent twice at once, clients made: 1
+2 client signed up, order chosen: 
+{"client":"demo-cafe-928cf0","order":"demo-cafe-928cf0-2026-12-20-45d","aed":2
+958.21}
+3 call-back signed with the repository's test secret: 
+{"ok":false,"code":"bad-signature","message":"The call-back is not signed."}
+3b order after it: awaiting-payment
+4 signed call-back: {"ok":true,"applied":true}
+4b the same again: {"ok":true,"applied":false}
+4c order: {"state":"paid","invoice":"INV-operator-own-2026-00001"}
+5 asked to pay again: already-paid
+6 outbox at 23:00 Gulf: {"sent":["alert-1"],"held":60}
+7 read http://127.0.0.1/: refused: a private or local address
+7 read http://10.0.0.1/: refused: a private or local address
+8 push address taken: browser service: true
+8b push address taken: private name: false

@@ -91,6 +91,11 @@ export function mountTear(el: HTMLElement, env: Env,
   ensurePositioned(host);
   host.insertBefore(layer, el.nextSibling);
   const unbutton = asButton(el);
+  // the tear is dragged down: the browser must not take that to scroll
+  const touch = el.style.touchAction;
+  if (!env.reducedMotion) {
+    el.style.touchAction = layer.style.touchAction = "pan-x";
+  }
   let p = 0, goal = 0;
   const draw = () => {
     const s = size(), sh = tearShapes(s, perfAt(), p, edge, rtl);
@@ -129,6 +134,7 @@ export function mountTear(el: HTMLElement, env: Env,
     dispose() {
       loop(); off(); offStub(); layer.remove(); el.style.clipPath = "";
       unbutton(); delete el.dataset.tear;
+      el.style.touchAction = touch;
     },
   };
 }

@@ -55,7 +55,8 @@ const en = {
 const ar: typeof en = appArabic("app-start-ads", en);
 const WORDS = { en, ar };
 
-type Q = { order?: string; saved?: string; error?: string; why?: string };
+type Q = { order?: string; saved?: string; error?: string; why?: string }
+  & Record<string, string | string[] | undefined>;
 const box = "flex items-center gap-2 app-t-small";
 const input = "app-focus rounded-app-control bg-app-sunken px-3 py-2 "
   + "w-full";
@@ -68,6 +69,8 @@ export default async function AdsForm({ searchParams }:
   await requireSeat();
   const q = await searchParams;
   const w = WORDS[(await getLocale()) === "ar" ? "ar" : "en"];
+  const was = (k: string) => [q[k] ?? []].flat()[0] ?? "";
+  const had = (k: string, v: string) => [q[k] ?? []].flat().includes(v);
   return <Frame title={w.title} lead={w.lead}>
     {q.saved ? <p role="status" className="app-t-small">{w.saved}</p>
       : null}
@@ -78,44 +81,52 @@ export default async function AdsForm({ searchParams }:
       <fieldset className="grid gap-3"><legend>{w.platforms}</legend>
         {ADS_PLATFORMS.map((p) => <div key={p} className="grid gap-1">
           <label className={box}><input type="checkbox" name="platform"
-            value={p} />{w.platform[p]}</label>
+            value={p}
+            defaultChecked={had("platform", p)} />{w.platform[p]}</label>
           <input name={`account-${p}`} dir="ltr" className={input}
+            defaultValue={was(`account-${p}`)}
             placeholder={w.account} aria-label={`${w.platform[p]}: `
             + w.account} /></div>)}
       </fieldset>
       <label className="grid gap-1">{w.goal}
-        <select name="goal" required className={input}>
+        <select name="goal" required className={input}
+          defaultValue={was("goal") || undefined}>
           {ADS_GOALS.map((g) => <option key={g} value={g}>{w.goals[g]}
           </option>)}</select></label>
       <fieldset className="grid gap-2"><legend>{w.emirates}</legend>
         {ADS_EMIRATES.map((e) => <label key={e} className={box}>
-          <input type="checkbox" name="emirate" value={e} />
+          <input type="checkbox" name="emirate" value={e}
+            defaultChecked={had("emirate", e)} />
           {w.emirate[e]}</label>)}</fieldset>
       <fieldset className="grid gap-2"><legend>{w.language}</legend>
         {ADS_LANGUAGES.map((l) => <label key={l} className={box}>
-          <input type="checkbox" name="language" value={l} />
+          <input type="checkbox" name="language" value={l}
+            defaultChecked={had("language", l)} />
           {w.languages[l]}</label>)}</fieldset>
       <label className="grid gap-1">{w.budget}
         <input name="budget" inputMode="numeric" required dir="ltr"
-          className={input} /></label>
+          defaultValue={was("budget")} className={input} /></label>
       <p className="app-t-small m-0">{w.budgetNote}</p>
       <fieldset className="grid gap-2"><legend>{w.where}</legend>
         {([["lead-page", w.leadPage], ["lead-form", w.leadForm],
           ["lead-link", w.leadLink], ["pixel-id", w.pixel],
           ["app-id", w.appId], ["app-url", w.appUrl]] as const).map(
           ([n, l]) => <label key={n} className="grid gap-1">{l}
-            <input name={n} dir="ltr" className={input} /></label>)}
+            <input name={n} dir="ltr" className={input}
+              defaultValue={was(n)} /></label>)}
         <label className="grid gap-1">{w.pixelEvent}
-          <select name="pixel-event" className={input}>
+          <select name="pixel-event" className={input}
+            defaultValue={was("pixel-event") || undefined}>
             {ADS_SALES_EVENTS.map((e) => <option key={e} value={e}>{e}
             </option>)}</select></label>
         <label className="grid gap-1">{w.appStore}
-          <select name="app-store" className={input}>
+          <select name="app-store" className={input}
+            defaultValue={was("app-store") || undefined}>
             <option value="apple">App Store</option>
             <option value="google">Google Play</option></select></label>
       </fieldset>
       <label className="grid gap-1">{w.tier}
-        <select name="tier" className={input}>
+        <select name="tier" className={input} defaultValue={was("tier")}>
           <option value="">{w.tierOpen}</option>
           {ADS_TIERS.map((t) => <option key={t} value={t}>{w.tiers[t]}
           </option>)}</select></label>

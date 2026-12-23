@@ -23,8 +23,10 @@ async function attempt(card, k, d, fix) {
   const prompt = cardPrompt(card, k.facts, k.ids, fix);
   fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
     `=== round ${k.rounds + 1} ===\n${prompt}\n`);
+  k.sending = true;
   const img = await d.image({ prompt, refs: k.refs,
     planId: card.planId });
+  k.sending = false;
   k.rounds += 1;
   k.cost += img.costUsd ?? 0;
   fs.writeFileSync(path.join(k.dir, 'preview.png'), img.png);
@@ -37,9 +39,11 @@ async function attempt(card, k, d, fix) {
   return read ? readFaults(read, card, k.facts) : null;
 }
 
-/** Writes check.json and returns the card's row. */
-function fileRow(card, k, reasons) {
-  const row = { card: card.id, headline: card.headline,
+/** Writes check.json and returns the card's row. `unjudged`: nothing
+ * was judged and nothing sent that could be bought again. */
+function fileRow(card, k, reasons, unjudged = false) {
+  const row = { ...(unjudged ? { unjudged } : {}), card: card.id,
+    headline: card.headline,
     outcome: reasons.length ? 'held' : 'passed', reasons,
     rounds: k.rounds, costUsd: Number(k.cost.toFixed(4)),
     seconds: Math.round((Date.now() - k.start) / 1000) };
@@ -57,7 +61,7 @@ export async function previewCard(card, i, d) {
   const k = { dir, facts: i.facts, rounds: 0, cost: 0,
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
   const why = [...refs.reasons, ...(card.planWhy ? [card.planWhy] : [])];
-  if (why.length) return fileRow(card, k, why);
+  if (why.length) return fileRow(card, k, why, true);
   try {
     k.refs = await refBytes(refs, d);
     let faults = [];
@@ -70,8 +74,11 @@ export async function previewCard(card, i, d) {
     }
     return fileRow(card, k, faults);
   } catch (e) {
+    // an image call that may have been sent counts as a try; a call the
+    // gateway refused was not sent, and a picture bought is journalled
+    const free = !k.sending || /usage refused/.test(String(e.message));
     return fileRow(card, k, [`the call failed: ${
-      String(e.message)}`]);
+      String(e.message)}`], free);
   }
 }
 

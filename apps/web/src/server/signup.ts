@@ -10,7 +10,7 @@ export type { SignupWorld };
 export async function signupWorld(): Promise<SignupWorld> {
   if (process.env.NODE_ENV === "production"
     && process.env.MARKETING_SIGNUP !== "scripted") {
-    throw new Error("Sign-up has no real e-mail provider wired yet: "
+    throw new ConfigError("Sign-up has no real e-mail provider wired yet: "
       + "the scripted one is off in production.");
   }
   const mod = await loadServer<{ world(k: Awaited<ReturnType<

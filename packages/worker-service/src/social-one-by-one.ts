@@ -44,13 +44,13 @@ async function carryAndShow(c: Ctx, p: PieceState) {
 
 /** A piece made and kept whose check never ended (the seat failed)
  * is checked again: nothing else would ever take it up. */
-export async function checkMade(c: Ctx) {
+export async function checkMade(c: Ctx, take = carryAndShow) {
   for (const p of c.rec.pieces.filter((x) => x.status === "held"
     && x.check === "todo")) {
     const ran = await runSlot(c.e, c.row, c.client,
       `${c.order}:check:${p.id}`, `social-order:${c.order}`, c.at, c.zone,
       async () => {
-        await carryAndShow(c, p);
+        await take(c, p);
         return { ok: true };
       });
     if (ran) c.out.push(ran);

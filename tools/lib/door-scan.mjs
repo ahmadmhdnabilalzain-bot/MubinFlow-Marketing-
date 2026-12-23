@@ -103,7 +103,7 @@ export function fileProblems(name, text) {
 export function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (/^(node_modules|dist|tests?|lab|\.)/.test(e.name)) continue;
+    if (/^((node_modules|dist|tests?|lab)$|\.)/.test(e.name)) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
     else if (/\.(mjs|ts)$/.test(e.name) && !/\.(test|d)\./.test(e.name)) {
@@ -146,7 +146,7 @@ export function rawHostProblems(name, text) {
 
 function walkAll(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (/^(node_modules|dist|\.)/.test(e.name)) continue;
+    if (/^((node_modules|dist)$|\.)/.test(e.name)) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walkAll(p, out);
     else if (/\.(mjs|js|ts|sh|py)$/.test(e.name)
@@ -159,7 +159,7 @@ function walkAll(dir, out = []) {
  * apps, engines, lab and scripts. */
 export function scanRaw(root) {
   return fs.readdirSync(root, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && !/^(node_modules|dist|\.)/
+    .filter((e) => e.isDirectory() && !/^((node_modules|dist)$|\.)/
       .test(e.name)).flatMap((e) => walkAll(path.join(root, e.name)))
     .flatMap((f) => rawHostProblems(path.relative(root, f),
       fs.readFileSync(f, "utf8")));

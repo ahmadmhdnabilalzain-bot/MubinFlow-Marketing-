@@ -8,7 +8,7 @@ import { AED_PER_USD, costLines, orderUsage } from "./lib/order-usage.mjs";
 
 const arg = (a, k) => (a.includes(k) ? a[a.indexOf(k) + 1] : undefined);
 
-function render(r, order, unknown) {
+function render(r, order, unknown, loose) {
   const o = r.orders[0];
   const out = [`Order ${order} (${o.client})`,
     `  price    AED ${o.price}`];
@@ -19,7 +19,8 @@ function render(r, order, unknown) {
     + `(${o.marginPercent === null ? "no price" : `${o.marginPercent}%`})`);
   if (unknown > 0) out.push(`  ${unknown} call(s) of unknown cost, `
     + 'not priced here');
-  out.push(`  unassigned (jobs with no order): AED ${r.unassigned.total}`);
+  out.push(`  unassigned (jobs with no order): AED ${r.unassigned.total}`
+    + (loose > 0 ? ` and ${loose} call(s) of unknown cost` : ''));
   return out.join("\n");
 }
 
@@ -44,8 +45,9 @@ async function main(a) {
     costs: [...mine.costs, ...free.costs] });
   if (!r.ok) { console.error(`order-margin: ${r.message}`); return 1; }
   console.log(a.includes("--json") ? JSON.stringify({ ...r,
-    rate: AED_PER_USD, unknownCalls: mine.unknown }, null, 2)
-    : render(r, order, mine.unknown));
+    rate: AED_PER_USD, unknownCalls: mine.unknown,
+    unassignedUnknownCalls: free.unknown }, null, 2)
+    : render(r, order, mine.unknown, free.unknown));
   return 0;
 }
 

@@ -14,7 +14,7 @@ import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
   type ChatPeople,
 } from "./chat-run";
-import { withUsage } from "../../../../tools/lib/usage.mjs";
+import { withUsage } from "./usage-context";
 
 const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
   __mubinRecords?: import("@payroll/marketing-worker-service")

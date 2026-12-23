@@ -15,6 +15,10 @@ export type MailEnv = {
   MAIL_FROM?: string;
 };
 
+/** A note to our own mailbox has no list to leave: the connector's
+ * stop-line placeholder is not sent. */
+const STOP_LINE = /\n+Stop these notices: \{unsubscribe\}$/;
+
 export function mailDoor(env: MailEnv): InboxPort | undefined {
   const { EMAIL, MAIL_FROM: from } = env;
   if (env.MAIL_SENDING !== "on" || !EMAIL || !from
@@ -22,7 +26,8 @@ export function mailDoor(env: MailEnv): InboxPort | undefined {
   return { async deliver(_cap, _client, note) {
     try {
       const sent = await EMAIL.send({ from, to: note.to,
-        subject: note.subject, text: note.text });
+        subject: note.subject,
+        text: note.text.replace(STOP_LINE, "") });
       return { ok: true, ref: sent.messageId ?? note.idempotencyKey };
     } catch (e) {
       // the code only: a message may repeat an address

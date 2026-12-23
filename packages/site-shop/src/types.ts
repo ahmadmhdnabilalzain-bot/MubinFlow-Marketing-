@@ -81,6 +81,8 @@ export type Order = {
   state: OrderState;
   /** The payment door's own reference; never card data. */
   payRef?: string;
+  /** The door's hosted page for that reference. */
+  payUrl?: string;
   placedAt: string;
   paidAt?: string;
   deliveredAt?: string;
