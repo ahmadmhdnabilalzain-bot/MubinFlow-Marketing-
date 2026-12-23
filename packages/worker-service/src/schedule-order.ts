@@ -7,6 +7,7 @@
 // the order as far as it goes: link, calendar, approve, post, campaign,
 // monitor, report. Everything outside is a port; tests and live runs on
 // fakes stand in for the real ones.
+import { clearMatter, fileMatter } from "./team-matter";
 import {
   freeInstants, STARTING_SLOTS, targetFault, periodBefore, periodRange,
 } from "@payroll/marketing-connect-zernio";
@@ -178,8 +179,12 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     // a failed read of the order never stops the other jobs of the client
     await e.records.put("schedule-config-fault", `${client}/${order}`,
       { at, why: String((x as Error).message).slice(0, 200) });
+    await fileMatter(e, `${client}/${order}/config`, { client, order,
+      kind: "schedule-config-fault", at, reasons: [
+        String((x as Error).message).slice(0, 200)] });
     return { job, slot: "config", state: "retrying" };
   }
+  await clearMatter(e, `${client}/${order}/config`);
   if (cfg.closed) return null;
   const key = `${client}/${order}`;
   if (cfg.noForm) return noForm(e, job, key, at);

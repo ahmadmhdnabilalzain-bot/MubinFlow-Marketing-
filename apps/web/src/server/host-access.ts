@@ -8,14 +8,22 @@ import { MARKETING_ACCOUNT_ID, type MarketingHostAccess }
 import { CLIENT_WORDS_MAX }
   from "@payroll/marketing-client-api/limits";
 import {
-  checkLaunchAccess, fetchHttp, HOST_PURPOSE, withTimeout, type Http,
+  checkHostAccess, checkLaunchAccess, fetchHttp, HOST_PURPOSE, hostFacts,
+  HOSTS, LAUNCH_HOSTS, withTimeout, type Http, type LaunchHost,
 } from "@payroll/marketing-site-deploy";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 
 const API: Http = withTimeout(fetchHttp, 15_000);
 
-export type AccessInput = { accountId: string; token: string };
+export type AccessInput = { token: string;
+  /** Absent: Cloudflare. */
+  hostType?: string;
+  accountId?: string;
+  /** The other hosts' non-secret facts, by field name. */
+  facts?: Record<string, string>;
+  /** The client's tick that the account is theirs to give. */
+  owns?: boolean };
 /** A refusal's `code` picks the page's own words; no text of ours or
  * of the host's travels with it. */
 export type AccessDone = { ok: true }
@@ -42,18 +50,48 @@ async function keep(k: HostKit, record: MarketingHostAccess) {
 const forget = (k: HostKit, client: string, ref: string) =>
   k.ports.secrets.forget(client, ref, k.capabilities.adapter);
 
+type Chosen = { type: LaunchHost; accountId?: string;
+  facts?: Record<string, string> };
+
+const options = (k: HostKit, api: Http) => ({ secrets: k.ports.secrets,
+  adapter: k.capabilities.adapter, http: api,
+  review: { user: "", pass: "" } });
+
 /** Tries the sealed token's reach; nothing is changed at the host. */
-const check = (k: HostKit, client: string, ref: string,
-  accountId: string, api: Http) => checkLaunchAccess({
-  secrets: k.ports.secrets, adapter: k.capabilities.adapter, http: api,
-  review: { user: "", pass: "" } }, { client, ref, accountId });
+const check = (k: HostKit, client: string, ref: string, c: Chosen,
+  api: Http) => c.type === "cloudflare"
+  ? checkLaunchAccess(options(k, api),
+    { client, ref, accountId: c.accountId! })
+  : checkHostAccess(options(k, api),
+    { client, ref, type: c.type, facts: c.facts! });
+
+/** What was typed, checked before anything is sealed; else its code. */
+function chosenOf(i: AccessInput): Chosen | { code: string } {
+  const type = (i.hostType || "cloudflare") as LaunchHost;
+  if (!(LAUNCH_HOSTS as readonly string[]).includes(type)) {
+    return { code: "other" };
+  }
+  if (type === "cloudflare") {
+    const accountId = (i.accountId ?? "").trim().toLowerCase();
+    return MARKETING_ACCOUNT_ID.test(accountId) ? { type, accountId }
+      : { code: "account-id" };
+  }
+  if (!i.owns) return { code: "ownership-not-confirmed" };
+  const facts = Object.fromEntries(HOSTS[type].fields.map((f) =>
+    [f, (i.facts?.[f] ?? "").trim()]));
+  if (Object.values(facts).some((v) => v.length > 253)) {
+    return { code: "bad-address" };
+  }
+  const ok = hostFacts(type, facts);
+  return ok.ok ? { type, facts } : { code: ok.code };
+}
 
 export async function giveAccess(k: HostKit, seat: Seat, client: string,
   job: string, i: AccessInput, api: Http = API): Promise<AccessDone> {
-  const accountId = i.accountId.trim().toLowerCase();
   const token = i.token.trim();
   if (!await isJob(k, client, job)) return no("no-job");
-  if (!MARKETING_ACCOUNT_ID.test(accountId)) return no("account-id");
+  const chosen = chosenOf(i);
+  if ("code" in chosen) return no(chosen.code);
   // a token is tens of characters: the guard stops abuse only
   if (!token || token.length > CLIENT_WORDS_MAX || /\s/.test(token)) {
     return no("token-missing");
@@ -61,15 +99,18 @@ export async function giveAccess(k: HostKit, seat: Seat, client: string,
   const sealed = await k.ports.secrets.seal(client,
     { purpose: HOST_PURPOSE, value: token });
   if (!sealed.ok) return no("other");
-  const tried = await check(k, client, sealed.ref, accountId, api);
+  const tried = await check(k, client, sealed.ref, chosen, api);
   if (!tried.ok) {
     await forget(k, client, sealed.ref);
-    const missing = tried.missing;
+    const missing = "missing" in tried
+      ? tried.missing as string[] | undefined : undefined;
     return missing?.length === 4 ? no("nothing-opens")
       : no(tried.code, missing);
   }
   const before = (await recordOf(k, client, job))?.record.secretRef;
-  const put = await keep(k, { client, jobNumber: job, accountId,
+  const put = await keep(k, { client, jobNumber: job,
+    ...(chosen.type === "cloudflare" ? { accountId: chosen.accountId }
+      : { hostType: chosen.type, facts: chosen.facts }),
     secretRef: sealed.ref, givenAt: new Date().toISOString(),
     by: { kind: "client", id: seat.signer.userId } });
   if (!put.ok) {
@@ -104,6 +145,8 @@ export async function launchView(k: HostKit, client: string,
     access: !a ? null : a.removedAt
       ? { held: false as const, at: a.removedAt }
       : { held: true as const, at: a.givenAt },
+    /** Which host the record is for; never a fact or a pointer. */
+    hostType: !a ? null : a.hostType ?? "cloudflare",
     domain: d.ok ? { state: d.record.state, host: d.record.host,
       target: d.record.target, checkedAt: d.record.checkedAt } : null };
 }

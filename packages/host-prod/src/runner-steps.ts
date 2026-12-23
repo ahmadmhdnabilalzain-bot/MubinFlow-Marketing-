@@ -26,6 +26,7 @@ import {
   type OrderDeps,
 } from "./runner-orders";
 import { pgRecords } from "./kv";
+import { tellTeam } from "./team-notice";
 import { allOrderWatch } from "./order-watch";
 import { outboxChannel, queueTeamAlert } from "./runner-outbox";
 import { commerceSweep } from "./commerce-shop";
@@ -278,7 +279,12 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     mailStep(h, w),
     { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },
     renewalStep(h), paymentsStep(h),
-    { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
-      ...nd, ops: h.ports.store, clients: clientsOf(h) }) },
+    { id: "notify-watch", everyMs: 5 * MIN, run: async () => {
+      // the team hears of each new job matter on its queue, once
+      await tellTeam(pgRecords(h.db, h.time.iso), h.ports.notify,
+        h.time.iso());
+      return runNotifyWatch({ ...nd, ops: h.ports.store,
+        clients: clientsOf(h) });
+    } },
     ...(w.steps ?? [])];
 }
