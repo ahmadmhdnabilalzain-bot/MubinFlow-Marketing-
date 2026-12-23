@@ -15,6 +15,9 @@ import { paymentsOn } from "../../server/flags";
 import type { Seat } from "../../server/seat";
 import { docLine } from "./doc-words";
 import { StepWords } from "./step-words";
+import { appLine } from "../../lib/app-lines";
+import { shownDir, shownLang }
+  from "../../../../../org/client-arabic/lines";
 
 export type More = { owed: OwedOrder[]; steps: DueStep[]; docs: boolean;
   /** The orders could not be read: nothing can be said of them. */
@@ -66,7 +69,9 @@ export async function OwedCards({ more, client }:
       <h2 className="text-lg font-semibold">
         <StepWords id={x.id} line={x.line} lang={lang} /></h2>
       <Link className={go} href={x.href}>
-        <StepWords id={x.id} line={x.line} lang={lang} /></Link>
+        <span lang={shownLang(lang, "timeline.open")}
+          dir={shownDir(lang, "timeline.open")}>
+          {appLine("timeline", "open", lang)}</span></Link>
     </Card>)}
     {more.docs ? <Card key="docs">
       <h2 className="text-lg font-semibold">

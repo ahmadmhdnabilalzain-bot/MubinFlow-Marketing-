@@ -120,7 +120,7 @@ describe("a logo order, from the ideas to the files", () => {
       text: "Warmer colours, please" });
     await run("adjust");
     expect((await logoWorkOf(records, CLIENT, order)).heard).toEqual([
-      { step: "adjust", said: "Warmer colours, please" }]);
+      { step: "adjust", said: "c1-1: Warmer colours, please" }]);
     // the five minutes pass
     const list = (await events()).map((e) => e.kind === "picked"
       ? { ...e, at: new Date(Date.now() - 360_000).toISOString() } : e);

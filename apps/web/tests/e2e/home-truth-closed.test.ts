@@ -36,5 +36,7 @@ describe("an order closed for silence", () => {
     expect(en["job"]).not.toMatch(
       /minutes left|Ask for this change|Approve this version/i);
     expect(en["home"]).not.toMatch(/Now\n\(Now\)|Go to payment/);
+    expect(en["home"]).toMatch(/Closed: no reply for 30 days/);
+    expect(en["home"]).not.toMatch(/all caught up/);
   }, 400_000);
 });

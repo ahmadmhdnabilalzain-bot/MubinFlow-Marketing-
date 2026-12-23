@@ -912,3 +912,262 @@ AED 2,500.00
 الباقات المعروضة
 لم تصلك توصية بعد.
 
+
+
+SEVERAL ORDERS AT ONCE, 2026-12-23
+One made-up client on the real app: the oldest order closed for
+silence, one logo order delivered, one waiting for approval and the
+newest unpaid with its brief not confirmed. Made by HOME_ORDERS_WALK
+with apps/web/tests/e2e/home-every-order.test.ts. Pictures of home,
+waiting, orders and job pages in both languages were looked at; they
+are not committed.
+
+== several orders / en / home
+Welcome, Noor
+Your work
+Where your order is
+Lean · 21 Jul 2027 → 19 Aug 2027
+Received
+In progress
+Delivered
+Closed
+See progress
+Something waits for you
+2 things wait for you. Each moves on once you pay, approve or answer it.
+See what waits
+Jump to
+What waits for me
+2
+Questions for me
+0
+Set-up steps done
+0 / 6
+My figures
+My plan and prices
+Orders and invoices
+Your order so far
+Now and next
+Confirm your brief
+Now
+(Now)
+Open
+Pay for your order, so work can start
+We make your logo ideas
+Pick your logo idea
+We make your logo files
+Check and accept your logo
+Your logo files
+Done
+Order placed
+(Done)
+23 Dec 2026, 21:15
+== several orders / en / waiting
+What waits for me
+Newest first. Approve with one touch, or say no with a comment.
+Confirm your brief
+Open
+Check and accept your logo
+Open
+== several orders / en / orders
+Orders and invoices
+Your own orders, what is paid, and the invoice for each.
+Bookings and orders
+Lean
+Period:
+21 Jul 2027 → 19 Aug 2027
+Received
+Lines
+Confirm your brief
+See progress
+Lean
+Period:
+22 May 2027 → 20 Jun 2027
+In progress
+Paid
+Lines
+Check and accept your logo
+See progress
+Lean
+Period:
+23 Mar 2027 → 21 Apr 2027
+Delivered
+Paid
+Lines
+See progress
+Lean
+Period:
+23 Dec 2026 → 5 Feb 2027
+Closed
+Closed: no reply for 30 days. Please place a new order.
+Paid
+Lines
+See progress
+Invoices
+No invoice yet.
+An invoice is made for every order you pay.
+== several orders / en / job
+Back to your orders
+Your website
+Where your site is
+Paid
+done
+Designing
+done
+Building
+Closed: no reply for 30 days. Please place a new order.
+Checking
+Ready for you
+Live
+Payment
+This order is paid.
+Changes
+Write what should change, in your own words.
+Rounds left: 2 of 2
+Two change rounds included. Fixing a fact is free.
+You have not asked for a change yet.
+Where is the site hosted?
+Only tailors your guide. We never sell domains or host.
+Guidance only
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+== several orders / ar / home
+أهلاً Noor
+عملك
+أين وصل طلبك
+أساسية · ⁧⁨21 يوليو 2027⁩ ← ⁨19 أغسطس 2027⁩⁩
+تم الاستلام
+قيد التنفيذ
+تم التسليم
+مغلق
+تابع التقدّم
+هناك ما ينتظرك
+2 things wait for you. Each moves on once you pay, approve or answer it.
+اطّلع على ما ينتظرك
+اذهب إلى
+ما ينتظرني
+2
+أسئلة لي
+0
+خطوات الإعداد المنجزة
+0 / 6
+أرقامي
+خطتي وأسعارها
+الطلبات والفواتير
+Your order so far
+Now and next
+Confirm your brief
+Now
+(Now)
+Open
+Pay for your order, so work can start
+We make your logo ideas
+Pick your logo idea
+We make your logo files
+Check and accept your logo
+Your logo files
+Done
+Order placed
+(Done)
+⁨23 ديسمبر 2026 في 9:15 م⁩
+== several orders / ar / waiting
+ما ينتظرني
+الأحدث أولاً. وافق بلمسة واحدة، أو قل لا مع
+تعليق.
+Confirm your brief
+Open
+Check and accept your logo
+Open
+== several orders / ar / orders
+الطلبات والفواتير
+طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
+Bookings and orders
+أساسية
+المدة:
+⁧⁨21 يوليو 2027⁩ ← ⁨19 أغسطس 2027⁩⁩
+تم الاستلام
+البنود
+Confirm your brief
+تابع التقدّم
+أساسية
+المدة:
+⁧⁨22 مايو 2027⁩ ← ⁨20 يونيو 2027⁩⁩
+قيد التنفيذ
+مدفوع
+البنود
+Check and accept your logo
+تابع التقدّم
+أساسية
+المدة:
+⁧⁨23 مارس 2027⁩ ← ⁨21 أبريل 2027⁩⁩
+تم التسليم
+مدفوع
+البنود
+تابع التقدّم
+أساسية
+المدة:
+⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+مغلق
+أُغلق لعدم الرد 30 يومًا. يرجى تقديم طلب جديد.
+مدفوع
+البنود
+تابع التقدّم
+الفواتير
+لا فاتورة بعد.
+تُصدر فاتورة لكل طلب تدفعه.
+== several orders / ar / job
+العودة إلى طلباتك
+موقعك الإلكتروني
+أين وصل موقعك
+تم الدفع
+تم
+التصميم
+تم
+البناء
+أُغلق لعدم الرد 30 يومًا. يرجى تقديم طلب جديد.
+الفحص
+جاهز لك
+منشور
+Payment
+This order is paid.
+Changes
+اكتب ما الذي يجب أن يتغيّر بكلماتك.
+الجولات المتبقية: 2 من 2
+تشمل خدمتك جولتي تعديل. وتصحيح المعلومة
+مجاني.
+لم تطلب أي تعديل بعد.
+Where is the site hosted?
+هذا لتخصيص دليلك فقط. لا نبيع النطاقات ولا
+نستضيف.
+للإرشاد فقط
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+
+The closed order as the newest one (HOME_TRUTH_WALK_CLOSED):
+== closed / en / home
+Welcome, Noor
+Your work
+Where your order is
+Lean · 23 Dec 2026 → 5 Feb 2027
+Received
+In progress
+Delivered
+Closed
+See progress
+Closed: no reply for 30 days. Please place a new order.
+See my plan
+Jump to
+What waits for me
