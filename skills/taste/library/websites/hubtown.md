@@ -183,11 +183,14 @@ scroll. The middle and top are left to the scene.
 | Text button | dim glass | see below | page or panel |
 | Map "enter" | pale block | label decodes | fades, 0.3 s |
 | List row | name, type, city | see below | project panel |
-| Sound | crossed speaker | not filmed | waves, "on" |
+| Sound | crossed speaker | label decodes | waves, "sound on" |
 
 - Text button hover (t 586.7 to 587.2, "open gallery"): the label scrambles and
   decodes left to right in about 0.5 s, the four-square icon shuffles, the face
   brightens for about 0.1 s and short lines run round the outline.
+- Sound button hover (w 112.7 to 112.9): the label "sound off" unscrambles
+  again, as the menu words do; the press at about w 113.3 turns the icon
+  into a speaker with waves. Nothing else on the button moves.
 - List row hover (t 538.5): a near-black fill wipes up from the bottom in about
   0.2 s, the text turns white and steps right, "discover" and an arrow appear
   at the right.
@@ -321,22 +324,21 @@ openings and scrolling, Purpose and Legacy, the phone's waits and map.
 | Walk | Recording | Sheets made | Sheets opened |
 |---|---|---|---|
 | Main desktop | walk 2, 304.6 s | 127 | 127 |
-| Phone | hubtown-phone.mp4, 122.85 s | 43 | 43 |
+| Phone | hubtown-phone.mp4, 122.85 s | 51 | 51 |
 
 Sheets are ten pictures a second, standing pictures dropped to one a second.
-The word, row and button hovers were read again at 30 a second and match. The
+The word, row, button and sound switch hovers were read at 30 a second. The
 other recordings were read at one picture a second or slower.
 
-Unseen: phone size beyond the first two chapters and the map; sound button
-hover; login, terms, approvals, regulation, investor and FAQ pages; a click on
+Unseen: phone size beyond the first two chapters and the map; login, terms, approvals, regulation, investor and FAQ pages; a click on
 a map block; swiping on the phone; download weight.
 
 ## Where this stands
 
-Sheets opened of made: main desktop walk 127 of 127, phone walk 43 of 43
+Sheets opened of made: main desktop walk 127 of 127, phone walk 51 of 51
 (checked with the lead's tools/sheets-seen.mjs; an earlier count of 127 was 15
 short until those were opened again; nothing in them changed the study). Still
 open: the points listed as unseen above, by one return visit (phone chapters
-three to six and the content pages, sound button hover, legal and login pages,
+three to six and the content pages, legal and login pages,
 a map block click, a swipe, download weight). Next step: that visit, then
 tools/site-study-pass.mjs before any mark. Not marked studied.
