@@ -226,8 +226,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/rules-u11.test.mjs",
-   "packages/queue/tests/batch.test.ts: the batch path",
-   "packages/runner/tests/batchable.test.ts: a step may be batched",
+   "packages/queue/tests/round2-queue.test.ts: work that can wait",
    "tools/leftovers.test.mjs: 4ma notLive in the lifecycle"
   ],
   "fix": "None needed"

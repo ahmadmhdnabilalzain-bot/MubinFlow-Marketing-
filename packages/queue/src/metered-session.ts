@@ -27,7 +27,6 @@ import type {
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
-import { batchRun, type BatchHttp } from "./batch-session";
 import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
   type PriceTable } from "./vendor-data";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
@@ -51,13 +50,6 @@ export const fetchMetered: MeteredHttp = async (r) => {
     body: await x.text() };
 };
 
-/** The batch seam by default: the platform's `fetch`. */
-const fetchBatch: BatchHttp = async (r) => {
-  const x = await gatedFetch(r.url, { method: r.method, headers: r.headers,
-    ...(r.body === undefined ? {} : { body: r.body }), signal: r.signal });
-  return { status: x.status, body: await x.text() };
-};
-
 export type MeteredConfig = {
   http?: MeteredHttp; secrets: MarketingSecrets;
   cap: MarketingAdapterCapability; holder: string;
@@ -69,9 +61,6 @@ export type MeteredConfig = {
   /** Asked before each call; false ends the run as limited. */
   gate?: (turn: number) => Promise<boolean>;
   maxTokens?: number;
-  /** The seam of the batch path (LEDGER 4ma), `fetch` if unset, and
-   * how it is looked at: every `everyMs`, at most `looks` times. */
-  batch?: { http?: BatchHttp; everyMs?: number; looks?: number };
 };
 
 type Json = Record<string, any>;
@@ -141,15 +130,6 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       price.refused);
     const msgs: Json[] = [{ role: "user", content: [{ type: "text",
       text: r.first }] }];
-    if (r.batch && r.tools.length === 0 && r.native.length === 0) {
-      return batchRun({ http: c.batch?.http ?? fetchBatch,
-        headers: { "x-api-key": key, "anthropic-version": API_VERSION,
-          "content-type": "application/json" }, sleep,
-        everyMs: c.batch?.everyMs ?? 60_000,
-        looks: c.batch?.looks ?? 1440 }, r, price,
-      body(r, marked(msgs), c.maxTokens
-        ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
-    }
     const usage = zero();
     let cost = 0, turns = 0;
     for (;;) {

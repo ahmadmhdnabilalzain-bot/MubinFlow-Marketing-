@@ -20,9 +20,6 @@ export type RunEvent =
     /** What the run was expected to cost, and, when it cost over half
      * more, why (LEDGER 4ui): nothing stops the run on its cost. */
     expectedCostMicros?: number; costFlag?: string;
-    /** The run went through the batch endpoint, at its half price
-     * (LEDGER 4ma): the cost line says so. */
-    batch?: true;
     packFilesRead: string[]; knowledgeHits: string[];
     /** The sections the run's searches returned (4vc). */
     knowledgeSections?: { id: string; sha: string }[];
@@ -76,9 +73,6 @@ export type SessionRequest = {
   firstImages?: ToolReply["images"];
   tools: SessionTool[]; native: ("web_search" | "web_fetch")[];
   limits: RunLimits; signal: AbortSignal;
-  /** A step with no live answer to wait for, and a single request:
-   * the session may send it through the batch endpoint (LEDGER 4ma). */
-  batch?: true;
   dispatch(name: string, input: unknown): Promise<ToolReply>;
   emit(e: SessionEvent): void;
 };
@@ -89,8 +83,6 @@ export type SessionEnd = {
   turns: number; usage: RunUsage; costMicros: number; error?: string;
   /** Tokens written to the prompt cache, where the session knows. */
   cacheWriteTokens?: number;
-  /** The session sent the run through the batch endpoint. */
-  batch?: true;
 };
 
 /** The model session, behind one small interface. */

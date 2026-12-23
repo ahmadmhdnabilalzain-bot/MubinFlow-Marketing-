@@ -89,7 +89,7 @@ test("the three Claude API seams go through the gateway", () => {
     "utf8");
   assert.match(q, /fetchMetered[^]*await gatedFetch\(/);
   const gaps = findGaps(".").map((g) => g.file);
-  for (const f of [...files, "packages/queue/src/batch-session.ts"]) {
+  for (const f of [...files, "packages/queue/src/metered-session.ts"]) {
     assert.ok(!gaps.includes(f), f);
   }
 });
