@@ -101,7 +101,7 @@ Fine film grain on black, warm shade falling off the stills, a slight
 barrel bend of the frame edges, blur on neighbours and during a spin.
 The title of the frame in view breaks into horizontal slices that slide
 up and down and mend: about 2 s, by itself, every 6 s (121.6 to 123.3,
-127.6 to 129.7). Nothing else on the frame moves so much.
+127.6 to 129.5). Nothing else on the frame moves so much.
 
 ## 6. Colour and theme
 
@@ -137,11 +137,11 @@ Ruled lines run edge to edge behind headings.
 The header is a cream ticket card: thumbnail, film name, a chevron, and
 under it category, year and length; beside it a square with three thin
 lines. The square greys under the pointer. On a press the card's words
-slide up and out (54.47 s), a cream panel drops to about four times the
-card's height (54.50 to 55.0), then the rows rise from behind a mask one
+slide up and out (174.47 s), a cream panel drops to about four times the
+card's height (174.53 to 175.0), then the rows rise from behind a mask one
 after another: 01 Work, 02 About, 03 Contact, then cookie, terms,
-privacy, social icons and the year (all in by 55.33). Open in about 0.9 s;
-the lines turn into a cross. Closing takes about 0.5 s (62.83 to 63.33).
+privacy, social icons and the year (all in by 175.33). Open in about 0.9 s;
+the lines turn into a cross. Closing takes about 0.5 s (182.83 to 183.33).
 A pointer on one row keeps it black and greys the other two. On inner
 pages the card reads "Let's talk". "All work" with an arrow goes back from
 a film. Footer: "Production, Documentary, Film TV" on rules, a mail
