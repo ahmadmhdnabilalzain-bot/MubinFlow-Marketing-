@@ -130,7 +130,9 @@ rises, about 1 s in all.
 | Book now | dark or cream block | label rolls up and a copy | booking, |
 | | with arrow | follows, 0.2 s; a soft | not sent |
 | | | disc grows on the arrow | |
-| Check availability | cream block | pale ring grows 0.4 s | booking |
+| Check availability | cream block | pulses a pale ring | booking |
+| | | by itself, about every | |
+| | | 2.6 s | |
 | Card | photo, name, facts | "Apartment Details" chip | page |
 | | | follows the pointer | |
 | Text link | plain words | line draws left to right | page or |
@@ -180,9 +182,9 @@ sentence with email and phone inside it.
 
 - Film full screen with the name split across top and bottom; header
   becomes the name and "Menu". Same order of chapters, cards one across.
-- Faults seen: card text slides under the fixed wordmark as one scrolls,
-  so words overlap; the host's text leaves a blank dark screen for about
-  2 s with only its button before it rises again.
+- Faults seen: text slides under the header and collides with the "Menu"
+  button as one scrolls; after a fast jump the host's text leaves a blank
+  dark screen for about 2 s with only its button before it rises again.
 - Tablet 768 x 1024: header is the name and "Menu"; the interior photo
   with its two tags, then "Apartments" with one card across.
 
@@ -229,8 +231,8 @@ wide-angle pictures, star icons and many buttons.
 
 ## Second look
 
-23 December 2026. Sheets made: main walk 161, phone 22. Not all were seen;
-see below.
+23 December 2026. Both walks opened again in full: desktop 161 of 161
+sheets, phone 22 of 22.
 
 | Point | Corrected or added |
 |---|---|
@@ -238,21 +240,16 @@ see below.
 | 1 | two apartment pages; imprint, terms, privacy opened |
 | 2, 3 | arrival counted; hero shots, object scene, footer loop |
 | 9, 10, 11 | phone menu, page changes, hovers measured |
+| 11 | the availability button pulses without a pointer |
 | 12, 16, 17 | apartment page, sizes, phone faults, tablet |
+| 14 | both walks' tracks are silent |
 
 Unseen: the booking step (not followed by rule).
 
 ## Where this stands
 
-Sheets: asked for in batches of up to about forty; pictures over the limit
-came back removed and were never seen, so the counts of sheets made (main
-walk 161, phone 22) are not counts of sheets seen. Seen count: not verified.
+Desktop 161 of 161 sheets and phone 22 of 22 sheets seen.
 
-Open (tools/site-study-pass.mjs): download size not measured. Desktop
-frame rate is not stated either. Card to page and header hover were seen
-once, at one picture a second.
+Open: download size and desktop frame rate, for the return visit.
 
-Next: one short visit for weight and frame rate, then pass and mark.
-
-The sheets-seen tool could not run (session record too large).
 `studied` stays null.
