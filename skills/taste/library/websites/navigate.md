@@ -1,5 +1,7 @@
 # Navigate
 
+DRAFT: thin first version, not finished. See "Where this stands".
+
 - Link: https://nvg8.io/ (down on the day: the host answered "SSL
   handshake failed, 525")
 - Kind: data-ownership platform, told as an illustrated scroll film
@@ -76,3 +78,17 @@ sign-up button that stays.
 
 - Suits: a consumer platform explaining an unfamiliar idea.
 - Does not suit: a sober business buyer; a product with no character.
+
+## Where this stands
+
+- Sheets made and opened by lane study-b3: none. Everything above is
+  from lane study-b's first viewing of the studio's film; it was not
+  seen again and is not yet under the 21 headings.
+- No Navigate recording is in the store.
+- 23 December 2026, about 18:40 UTC: https://nvg8.io/ still answered
+  525. The award page reset a plain request from the build container.
+- Open: play the case film from https://www.awwwards.com/sites/navigate
+  in the visit browser, record it, `keep navigate <file>`, cut and open
+  every sheet, write the 21 headings, check each of the owner's words
+  (surreal playable 3D world, custom shaders, spatial chapters).
+- Next step: rent a machine and record the film.
