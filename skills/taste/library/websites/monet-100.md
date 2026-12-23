@@ -278,8 +278,15 @@ First phone recording (32 s, film only) and return (50 s):
 - All works: year and facts on top, one large frame, the ruler, a
   "Museums & sources +" button, credit and "Back to the garden". A
   tapped frame opens the large viewer with the Wikidata link.
-- Unseen: statements three and four and the end screen on the phone:
-  neither phone walk scrolled that far.
+- Second return (110 s): a tap on a work flies the camera from the
+  corridor to it in about 2 s; title, then story, sharpen into place.
+  Close backs out in about 1.2 s. A catalogue frame cross-fades to the
+  viewer in about 0.5 s. "Back to the garden" dissolves to the corridor in
+  about 1 s.
+- Phone end screen: the flowers quotation alone, centred, with "Museums &
+  sources", credit and "Back to the garden" in one row below.
+- Unseen: statements three and four on the phone: no phone walk scrolled
+  the gallery that far.
 - Frame rate: 60 a second (from the figures of the first visit).
 - Tablet (1024 x 1366): the gate is the desktop stack with a smaller
   ring. In the gallery the two near frames fall outside the screen, so
@@ -354,14 +361,14 @@ Unseen: the sound by ear: the brief allows no listening model.
 Return visit, same day: tablet 35 of 35 sheets opened (sound picture
 included). Upright at 1024 x 1366 the walk matches the desktop one: doors
 open in about 0.7 s, Skip fades to the corridor, and "Museums & sources"
-opens in one step under the catalogue. The phone and desktop recordings of
-that visit are still being opened.
+opens in one step under the catalogue. Phone 49 of 49 sheets opened (sound
+picture included). The desktop recording of that visit is still being
+opened.
 
 ## Where this stands
 
 Not marked as studied; the lead decides. The return visit tried the sound
 switch, the hovers, scrolling back, the not-found page, a catalogue frame
-and the phone and tablet looks. Its phone and desktop sheets are still being
-opened.
+and the phone and tablet looks. Its desktop sheets are still being opened.
 
 Unseen: the sound by ear: the brief allows no listening model.
