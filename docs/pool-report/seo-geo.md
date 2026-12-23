@@ -5,32 +5,33 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-62 commits touched the pool's map, scope, cards or door in the last day:
+26 commits touched the pool's map, scope, cards or door in the last day:
+- Sector bar: luxury, fashion and watchmaking (study-i), two studies
+- The owner's four steps after the study (5am) [skip ci]
+- The website study is looked at in frequent pictures, no Google model (5al)
+  [skip ci]
+- Igloo study to the deeper level: shot by shot, figures, controls
+- Igloo study in full (21 points), linked from the library index
+- One Lando Norris study in the pool: study-a's full one
+- Studies of igloo.inc and landonorris.com, filed in the pool
 - The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
 - Every study answers the full list, is kept and checked twice (LEDGER 5aj)
   [skip ci]
 - Regenerate the pool reports and rule register; wrap long lines
 - All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
 - The study wins over the pool (LEDGER 5ah) [skip ci]
-- The study of the owner's references comes first (LEDGER 5ag)
-- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
-- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
-- Regenerate the pool, register and gap index after the joins
-- Close the side door into the design library; mend the open check failures
-- Rebuild after the commerce join
-- Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 45 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 48 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-2094 sources, 12658 KB.
+2096 sources, 12664 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 200 KB |
 | craft | 956 | 6477 KB |
-| taste | 41 | 130 KB |
+| taste | 43 | 135 KB |
 | studies | 835 | 4493 KB |
 | review-bar | 215 | 1222 KB |
 | order-steps | 21 | 136 KB |
@@ -45,7 +46,7 @@ Ingest journal: 45 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-212 (1333 KB) are shared with some services; 95 (704 KB) are this service's
+214 (1339 KB) are shared with some services; 95 (704 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -65,8 +66,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 297 KB | 76103 |
-| review | 207 KB | 52931 |
+| make | 298 KB | 76178 |
+| review | 207 KB | 53006 |
 | plan | 175 KB | 44792 |
 | study | 282 KB | 72255 |
 | all | 172 KB | 44107 |

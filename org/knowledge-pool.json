@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 242,
-   "bytes": 1319953
+   "files": 244,
+   "bytes": 1325623
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 315128
+   "files": 97,
+   "bytes": 339595
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 407000
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 240255
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 138610
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 240255
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 138610
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
+     "8a758e6f31e1db14",
      "taste",
-     5878
+     6015
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42122,6 +42122,22 @@
        2558
       ]
      },
+     "sector-bars": {
+      "index.md": [
+       "Sector bars: the least a website must have, by...",
+       "Written from the studies in `../websites/` (rul...",
+       "6576a4ba4b69551d",
+       "review-bar",
+       296
+      ],
+      "luxury-fashion-watchmaking.md": [
+       "Sector bar: luxury, fashion and watchmaking",
+       "The level of the references, not of a tidy shop...",
+       "a3a4c1fca7eb2cf8",
+       "review-bar",
+       5374
+      ]
+     },
      "social": {
       "apple-airpods-pro.md": [
        "Apple: AirPods Pro product page (UAE)",
@@ -42405,6 +42421,20 @@
        "taste",
        2791
       ],
+      "cartier-le-choeur-des-pierres.md": [
+       "Cartier, Le Choeur des Pierres",
+       "chapters; high-jewellery clients and press",
+       "0aefd041b0603866",
+       "taste",
+       10814
+      ],
+      "cartier-watches-and-wonders.md": [
+       "Cartier at Watches and Wonders",
+       "novelties; buyers, collectors, press",
+       "0523fe2dc8f5cf71",
+       "taste",
+       13362
+      ],
       "cat-labs.md": [
        "Cat Labs",
        "and apps; independent makers",
@@ -42548,9 +42578,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "ac329e5fe540759f",
+       "600129825170aca5",
        "taste",
-       14766
+       14920
       ],
       "ironflow.md": [
        "Ironflow",
