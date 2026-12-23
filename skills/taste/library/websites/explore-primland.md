@@ -13,7 +13,8 @@
 - Store: kept explore-primland. Main walk: explore-desktop, explore-phone,
   tablet-explore. Return takes: rec-20261223-213030-r6-021-desktop,
   213622-r6-040-desktop, 213722-r6-044-phone, 213834-r6-047-tablet,
-  222105-r24-002-desktop. Earlier short takes are under kept primland
+  222105-r24-002-desktop. Earlier takes are under kept primland: five
+  short ones of this address and two walks of the sales site
 - A separate sales site, ownprimland.com, was studied first by mistake;
   it is a scrolling page with a top-down map and is not this reference
 - Capture note: the main desktop film has dark bands at top and foot and a
@@ -78,8 +79,9 @@ arrive with it.
 t 8 to 71). Map still and dimmed a little. A serif card, a line hand that
 traces the gesture and a caps caption; each about 3.4 s, about 0.6 s of
 bare map between, "Drag to move" and "Scroll to zoom" in turn. They end
-when the visitor drags or scrolls. Untouched they faded after about 43 s
-in one take and were still looping after 63 s in another.
+when the visitor drags or scrolls; in two earlier takes the map also came
+live soon after the pointer moved onto it. Untouched they faded after about
+43 s in one take and were still looping after 63 s in another.
 
 **D. Map live** (r24-002 t 71 to 74; explore-desktop t 74 to 77). The map
 brightens over about 0.8 s, then the compass ring, then white pins one by
@@ -343,10 +345,28 @@ over the plan, and a brochure download.
 ## Second look
 
 23 December 2026. The first study was of the sales site, so this one was
-written new from our own films of the reference and every sheet of them was
-opened by one reader. Desktop main walk 181 of 181 sheets, phone 44 of 44
-sheets. Return takes: 160 of 160 sheets, 23 of 23 sheets, 32 of 32 sheets,
-34 of 34 sheets, and the last one, 74 of 74 sheets.
+written new from our own films of the reference. One reader opened every
+sheet of every recording kept for the site, at two pictures a second or
+finer. Where a count includes a sound picture, it is the last sheet.
+
+- Main desktop walk: 182 of 182 sheets.
+- Main phone walk: 45 of 45 sheets.
+- Tablet still: 1 of 1 sheets.
+- Return 021, desktop: 161 of 161 sheets.
+- Return 040, desktop: 24 of 24 sheets.
+- Return 044, phone: 33 of 33 sheets.
+- Return 047, tablet: 35 of 35 sheets.
+- Return 002, desktop: 75 of 75 sheets.
+- Earlier 073, desktop: 3 of 3 sheets.
+- Earlier 077, desktop: 9 of 9 sheets.
+- Earlier 087, phone: 3 of 3 sheets.
+- Earlier 091, phone: 2 of 2 sheets.
+- Earlier 094, desktop: 4 of 4 sheets.
+- Sales site walk, desktop: 48 of 48 sheets.
+- Sales site walk, phone: 6 of 6 sheets.
+
+The earlier takes agree with what is written here. The two sales site
+walks show ownprimland.com and add nothing about this reference.
 
 | Point | Corrected or added |
 |---|---|
