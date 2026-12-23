@@ -99,7 +99,8 @@ test('the order\'s file is read from a recorded or a chat intake', () => {
   // free text is not a filed quote
   assert.deepEqual(onFileOf({ intake: { file: put('c.json',
     { testimonials: 'people love us' }) } }).testimonials, []);
-  assert.deepEqual(onFileOf({}), { testimonials: [], prices: [] });
+  assert.deepEqual(onFileOf({}), { testimonials: [], prices: [],
+    words: [] });
 });
 
 test('a whole page of sections is not refused as too many blocks that draw',
@@ -134,7 +135,8 @@ test('a chat answer is filed only in the asked form, with agreement', () => {
     [['Check-up', 'AED 150'], ['Cleaning', '250 AED a visit'],
       ['فحص', '150 درهم']]);
   for (const none of ['none', 'لا يوجد', 'people love us', '']) {
-    assert.deepEqual(said(none, none), { testimonials: [], prices: [] });
+    const got2 = said(none, none);
+    assert.deepEqual([got2.testimonials, got2.prices], [[], []]);
   }
   assert.deepEqual(onFileOf({ intake: {} }).testimonials, []);
 });

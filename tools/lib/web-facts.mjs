@@ -36,10 +36,14 @@ const pricesIn = (v) => (typeof v === 'string' ? v.split(/[\n;؛]/)
   .map((m) => ({ item: m[1].trim(), price: m[2].trim() }))
   : rows(v, ['item', 'price']));
 
+/** Every word the client filed. */
+const stringsOf = (v) => (typeof v === 'string' ? [v]
+  : v && typeof v === 'object' ? Object.values(v).flatMap(stringsOf) : []);
+
 export function onFileOf(order) {
   const s = intakeOf(order);
   return { testimonials: quotesIn(s.testimonials),
-    prices: pricesIn(s.prices) };
+    prices: pricesIn(s.prices), words: stringsOf(s) };
 }
 
 /** What the maker of a page is told about claims. */

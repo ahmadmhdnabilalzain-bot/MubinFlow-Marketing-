@@ -41,6 +41,7 @@ import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
 import { exportsOf, formatsOf } from './web-exports.mjs';
 import { claimsNote, onFileOf } from './web-facts.mjs';
+import { claimTextFaults } from './web-claims.mjs';
 import { hasSiteDocs } from './site-build/inputs.mjs';
 import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
@@ -192,9 +193,10 @@ function takeAssets(out, list = []) {
 
 /** A page's gates, without the one-page rules of the doctype and length:
  * those stay in pageFaults, which a whole site's pages also pass. */
-const pageGates = (credits) => (html, signed) => [...pageFaults(html,
+const pageGates = (credits, onFile) => (html, signed) => [...pageFaults(html,
   signed),
-  ...banFaults(html), ...termFaults(html, credits)];
+  ...banFaults(html), ...termFaults(html, credits),
+  ...claimTextFaults(html, onFile)];
 // the words are read as a page would hold them, so a ban on a word is
 // found before any seat is paid
 const asPage = (text) => text.split('\n').filter(Boolean)
@@ -238,7 +240,7 @@ export function buildMaker(deps = {}) {
       if (unapproved.length) return { ok: false, code: 'not-connected',
         message: `website-build: ${unapproved.join('; ')}` };
       return siteStep(ctx, c, deps, { check: pageGates(
-        creditsOfIntake(intakeFile(ctx.order))),
+        creditsOfIntake(intakeFile(ctx.order)), onFileOf(ctx.order)),
         textCheck: textGates, doc: buildDoc,
         differences: differenceNote(ctx.differences),
         hero: (out, name) => copyHero(ctx.order, out, name) });
@@ -309,7 +311,8 @@ export function buildMaker(deps = {}) {
     for (let round = 0; round < ROUNDS; round += 1) {
       const html = promptOf(said.content);
       bad = [...pageFaults(html), ...banFaults(html),
-        ...termFaults(html, creditsOfIntake(intakeFile(ctx.order)))];
+        ...termFaults(html, creditsOfIntake(intakeFile(ctx.order))),
+        ...claimTextFaults(html, onFileOf(ctx.order))];
       if (bad.length === 0) {
         // 4vy: the mounts become the vetted runtime, after the model's
         // own page is checked and before the technical layer
