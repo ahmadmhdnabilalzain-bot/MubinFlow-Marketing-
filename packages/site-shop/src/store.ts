@@ -34,6 +34,14 @@ OrderStore {
       if (r.code === "not-found") return undefined;
       throw new Error(`the order was not read: ${r.code}`);
     },
+    async create(order) {
+      const r = await store.create(client, "shop-order",
+        { ...order, client });
+      if (r.ok) return order;
+      const had = await store.get(client, "shop-order", order.id);
+      if (had.ok) return orderOf(had.record);
+      throw new Error(`the order was not saved: ${r.code}`);
+    },
     async put(order) {
       const record = { ...order, client };
       const had = await store.get(client, "shop-order", order.id);

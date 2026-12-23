@@ -7,8 +7,9 @@ export type Ledger = {
   /** The client's count of each product, as last seen. */
   stated: Record<string, number>;
   /** `gone`: delivered, so a new count by the client leaves it out. */
+  /** `by`: the latest call that asked for the lines. */
   taken: { order: string; productId: string; qty: number;
-    gone?: boolean }[];
+    gone?: boolean; by?: string }[];
 };
 
 export const emptyLedger = (): Ledger => ({ stated: {}, taken: [] });
@@ -35,22 +36,38 @@ export function remaining(l: Ledger, catalog: Catalog): Catalog {
   return { ...catalog, products };
 }
 
-/** The ledger with the order's lines taken; null when any of them is
- * no longer there. */
+type Line = { productId: string; qty: number };
+
+export const sameLines = (a: Line[], b: Line[]): boolean => {
+  const key = (l: Line[]) =>
+    l.map((x) => `${x.productId}:${x.qty}`).sort().join();
+  return key(a) === key(b);
+};
+
+/** The ledger with the order's lines taken. An order that already
+ * holds these lines takes nothing more. Null when any of them is no
+ * longer there, or the order holds other lines. */
 export function reserved(
-  l: Ledger, catalog: Catalog, order: string,
-  lines: { productId: string; qty: number }[],
+  l: Ledger, catalog: Catalog, order: string, lines: Line[], by: string,
 ): Ledger | null {
   const now = restated(l, catalog);
+  const held = now.taken.filter((t) => t.order === order);
+  if (held.length) {
+    return sameLines(held, lines) ? { ...now, taken: now.taken.map((t) =>
+      t.order === order ? { ...t, by } : t) } : null;
+  }
   const left = remaining(now, catalog);
   if (lines.some((x) =>
     x.qty > (left.products.get(x.productId)?.stock ?? 0))) return null;
   return { ...now, taken: [...now.taken, ...lines.map((x) =>
-    ({ order, productId: x.productId, qty: x.qty }))] };
+    ({ order, productId: x.productId, qty: x.qty, by }))] };
 }
 
-export const unreserved = (l: Ledger, order: string): Ledger =>
-  ({ ...l, taken: l.taken.filter((t) => t.order !== order) });
+/** Lets the order's lines go; with `by`, only if no later call has
+ * asked for them since. */
+export const unreserved = (l: Ledger, order: string, by?: string): Ledger =>
+  ({ ...l, taken: l.taken.filter((t) =>
+    t.order !== order || (by !== undefined && t.by !== by)) });
 
 export const delivered = (l: Ledger, order: string): Ledger =>
   ({ ...l, taken: l.taken.map((t) =>

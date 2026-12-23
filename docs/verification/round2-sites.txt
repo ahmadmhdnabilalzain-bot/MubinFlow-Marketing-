@@ -43,3 +43,8 @@ passed: a look sends nothing from its page, a frame of another site,
         a worker or a window it opens
 passed: a scroll frame is asked for three times, then the last good
         one stays
+
+Run 6. As run 3, with both servers sending the same order id at once,
+ten rounds, on the real PostgreSQL Store.
+
+passed: both were given the one order; 2 sets taken once, 1 left
