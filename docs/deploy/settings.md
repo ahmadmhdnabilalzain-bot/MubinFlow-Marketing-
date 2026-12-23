@@ -197,3 +197,5 @@ own (its value); the part that uses it is "not connected" without it.
 - `MARKETING_MAINTENANCE_RETRY_SECONDS`: retry hint in maintenance. Without
   it: a default.
 - `MF_VISUAL_EVIDENCE`: where visual evidence is read. Without it: a default.
+- `HTTPS_PROXY`: outbound proxy of the web app's page reader. Without it:
+  pages are read directly.

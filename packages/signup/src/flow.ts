@@ -15,7 +15,7 @@ import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
 import { marketingPayAsk } from "./pay-ask";
 import {
-  dayPeriod, isMonthly, periodOfChoice, type PeriodChoice,
+  dayPeriod, isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
 } from "./period";
 import {
   MARKETING_PRICE_TABLE, marketingPriceOf, priceKeyOf, type PriceTable,
@@ -90,8 +90,11 @@ function atJobPrice(o: Order, netFils: number): Order {
 /** The owner a new client gets; the host opens its session. */
 export type Owner = { userId: string; name: string };
 
+const paidAlready = () =>
+  refuse("already-paid", "This order is paid.");
+
 export function createFlow(d: FlowDeps) {
-  const today = () => d.now().toISOString().slice(0, 10);
+  const today = () => uaeDay(d.now());
   /** Proved addresses, by the proof that proved them: a finish must
    * name the proof, so no one finishes for an address another proved. */
   const verified = new Map<string, string>();
@@ -182,14 +185,16 @@ export function createFlow(d: FlowDeps) {
         return refuse("bad-mobile", "Give a UAE mobile number.");
       }
       const at = d.now().toISOString();
+      // the proof is spent before the client is made: one makes one
+      verified.delete(i.proof);
       const client = await d.book.newClient(slug(business) || "client",
         { business, email: i.email, mobile, createdAt: at },
         { version: `${i.terms}+${i.privacy}`, at,
           wording: d.texts.terms.body + "\n" + d.texts.privacy.body,
           by: { userId: `owner-${i.email}`.slice(0, 80),
             name: business } },
-        { registry: d.supplier.issuer, strict: d.strictJobs === true });
-      verified.delete(i.proof);
+        { registry: d.supplier.issuer, strict: d.strictJobs === true })
+        .catch((e) => { verified.set(i.proof, i.email); throw e; });
       return { ok: true, client, number: (await d.book.number(client))!,
         owner: { userId: `owner-${i.email}`.slice(0, 80),
           name: business }, receivedBy: marketingStepAgent("sign-up") };
@@ -274,7 +279,7 @@ export function createFlow(d: FlowDeps) {
       const order: Order = { ...draft, id, client, period, ...open,
         ...(picked ? { service: picked } : {}), creditFils,
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
-        state: "awaiting-payment", notices: [],
+        state: "awaiting-payment", notices: had?.notices ?? [],
         createdAt: d.now().toISOString() };
       await d.book.saveOrder(order);
       await d.opened?.(client, order);
@@ -296,6 +301,7 @@ export function createFlow(d: FlowDeps) {
     Promise<R<object>> {
       const o = await d.book.order(client, id);
       if (!o) return refuse("no-order", "No such order.");
+      if (o.state === "paid") return paidAlready();
       const r = await priceOfJob(o);
       return r.ok ? { ok: true } : r;
     },
@@ -305,12 +311,17 @@ export function createFlow(d: FlowDeps) {
       const o = await d.book.order(client, id);
       const a = o && await d.book.account(client);
       if (!o || !a) return refuse("no-order", "No such order.");
+      if (o.state === "paid") return paidAlready();
       const priced = await priceOfJob(o);
       if (!priced.ok) return priced;
       const p = priced.order;
       const due = p.grossFils - p.creditFils;
+      // a page that failed or ran out is not handed out again
+      const failures = p.notices
+        .filter((n) => n.kind === "payment-failed").length;
       const r = await d.pay.create({ client, period: p.id,
-        email: a.email, idempotencyKey: `${p.id}:${due}`,
+        email: a.email, idempotencyKey: `${p.id}:${due}`
+          + (failures ? `:${failures}` : ""),
         amount: due, successUrl: urls.success,
         cancelUrl: urls.cancel, lines: p.creditFils > 0
           ? [{ description: `${p.tier} ${p.period.start}, after the credit `

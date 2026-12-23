@@ -14,6 +14,7 @@ import { readiness } from "@payroll/marketing-ai-visibility";
 import type {
   SearchOrder, SearchPorts, SearchRules,
 } from "@payroll/marketing-worker-service";
+import { safeFetch } from "../../web-read/src/safe";
 import type { SearchWiring } from "./order-machines";
 import { reportFacts, weekFacts, type FactsOpts, type GscDoor }
   from "./search-facts";
@@ -31,13 +32,13 @@ type Level = "high" | "medium" | "low";
 type FindingIn = Awaited<ReturnType<SearchPorts["audit"]>>[number];
 const GEO: Record<"fix" | "check" | "note", Level> = { fix: "high",
   check: "medium", note: "low" };
-const UA = "MubinFlowReader";
-
-const get = async (url: string) => {
-  const r = await fetch(url, { headers: { "user-agent": UA },
-    redirect: "follow" });
-  return { status: r.status, text: await r.text() };
-};
+/** One page of the client's site: public addresses only, judged at
+ * every redirect. `allowLocal` is for tests and proofs. */
+export async function siteGet(url: string,
+  o: { allowLocal?: boolean; gapMs?: number } = {}) {
+  const r = await safeFetch(url, o);
+  return { status: r.status, text: r.body.toString("utf8") };
+}
 
 type Read = Awaited<ReturnType<typeof audit>>;
 
@@ -56,7 +57,11 @@ function reader(out: string, o: { maxPages?: number; gapMs?: number;
   };
 }
 
-async function geoFindings(site: string, read: Read): Promise<FindingIn[]> {
+async function geoFindings(site: string, read: Read,
+  o: { allowLocal?: boolean; gapMs?: number }): Promise<FindingIn[]> {
+  const get = (url: string) => siteGet(url, { ...(o.allowLocal
+    ? { allowLocal: true } : {}), ...(o.gapMs === undefined ? {}
+    : { gapMs: o.gapMs }) });
   const base = new URL(site);
   const robots = await get(new URL("/robots.txt", base).href);
   const urls = read.pages.filter((p) => p.status === 200).slice(0, 5)
@@ -149,7 +154,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
         const sec = step === "audit-onpage" ? "onpage" : "local";
         return a.findings.filter((f) => sectionOf(f.id) === sec);
       }
-      return geoFindings(site, a);
+      return geoFindings(site, a, o);
     },
     approve: async (set, seat) => {
       const items = set.items.map((i) => ({ section: i.section,
