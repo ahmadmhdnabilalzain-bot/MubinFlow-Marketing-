@@ -74,8 +74,10 @@ try {
           counted: [...document.querySelectorAll('[data-count]')]
             .map((e) => e.textContent).join(' ') };
       });
-      console.log(`  ${width} px: ${JSON.stringify(seen)} errors: `
-        + `${errs.length}`);
+      console.log(`  ${width} px, errors: ${errs.length}`);
+      for (const [k, v] of Object.entries(seen)) {
+        console.log(`    ${k}: ${v}`);
+      }
       if (out) {
         await pg.screenshot({ fullPage: true,
           path: path.join(out, `${lang}-${width}.png`) });
