@@ -18,9 +18,19 @@
 > found); w-launch-mends (last round after its review);
 > w-review-video-sources; w-review-no-drawn; frame rate. Ids:
 > list_sessions with children.
-> POOL AUDIT (5az), conflicts first, brief w-pool-conflicts: topics
-> `owner` and `films` run first; the other nine start once the lead has
-> read the first list. No pack is mended before that.
+> POOL AUDIT (5az), conflicts first, brief w-pool-conflicts: all topics
+> run since 23:51Z, 12 sessions, branches `claude/w-conflicts-<topic>`
+> (owner in two parts). They list, they mend nothing: the lead reads
+> each list, tells the owner, then the second round mends with a check.
+> FIRST OF ALL: his rules 4wj to 5az were filed `lead` in
+> org/ledger-scope.json, so no agent was handed them. Unit w-rule-cards
+> (session of conflicts owner-1) gives them cards and proves the reach.
+> NEVER file a new entry `lead` when it binds client work.
+> First lists in: words, service, people, websites, design, owner-1 (all sent back to read packs whole).
+> FOR HIM, asked: changes on a social post, one free (4ry, his words) or
+> two (4qr); until he says, two stands. Settled by his newest words:
+> dialect only when asked (4rh, 4um), Arabic posts and ads only when the
+> brief asks (4yz), no price quoted but the two packages (4ro, 4vf).
 > NEXT: read each report, re-run its checks, independent review, join,
 > pull request 69 to green, merge. Then the conflicts list to the owner,
 > weaker lines replaced, mubinflow.ae through the flow. After the film
