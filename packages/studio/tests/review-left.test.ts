@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { runBatch } from '../src/batch/run';
-import { captureMissing } from '../src/resume';
+import { captureMissing, codeFiles, framesDir } from '../src/resume';
 import { limitsOf } from '../src/scenes/limits';
 import { openSession } from '../src/scenes/session';
 import { expandSoundEvents } from '../src/sound/compose';
@@ -95,4 +95,23 @@ describe('the scene command line', () => {
     expect(r.measures.loudness).not.toBeNull();
     fs.rmSync(d, { recursive: true, force: true });
   }, 240000);
+});
+
+describe('the frames of a changed render', () => {
+  it('are not reused after a file it reads changes', () => {
+    const d = tmp('left-key-');
+    const f = path.join(d, 'tone.wav');
+    fs.writeFileSync(f, 'one');
+    const first = framesDir(['same'], [f]);
+    expect(framesDir(['same'], [f])).toBe(first);
+    fs.writeFileSync(f, 'longer');
+    const second = framesDir(['same'], [f]);
+    expect(second).not.toBe(first);
+    for (const p of [d, first, second]) {
+      fs.rmSync(p, { recursive: true, force: true });
+    }
+  });
+  it('are not reused after the studio code changes', () => {
+    expect(codeFiles().some((f) => f.endsWith('renderer.ts'))).toBe(true);
+  });
 });

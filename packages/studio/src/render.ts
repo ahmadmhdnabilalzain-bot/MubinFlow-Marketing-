@@ -80,13 +80,14 @@ async function encodeFromDisk(
 
 /** Where this render's frames are kept. */
 function framesOf(c: Composition, file: string, out: string,
-  o: RenderOptions): string {
+  o: RenderOptions, stage: string): string {
   const base = path.dirname(path.resolve(file));
   return framesDir([fs.readFileSync(file, 'utf8'), path.resolve(out),
     String(o.draft ?? ''), o.transparent ?? ''],
   [...c.fonts.map((f) => path.resolve(base, f.file)),
-    ...c.sources.filter((s) => s.kind !== 'sound')
-      .map((s) => path.resolve(base, (s as { path: string }).path))]);
+    // Made sounds sit in the stage, new each run; the text names them.
+    ...c.sources.map((s) => path.resolve(base, (s as { path: string }).path))
+      .filter((p) => !p.startsWith(stage))]);
 }
 
 export interface RenderOptions {
@@ -179,7 +180,7 @@ export async function renderFile(
       lap('measure', t);
       t = Date.now();
       await encodeFromDisk(c, r, silent, draft,
-        framesOf(c, compositionFile, out, o), o.transparent ?? null);
+        framesOf(c, compositionFile, out, o, stage), o.transparent ?? null);
       lap('captureAndEncode', t);
     } finally {
       await r.close();

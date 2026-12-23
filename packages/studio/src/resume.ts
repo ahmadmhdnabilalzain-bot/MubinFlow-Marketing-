@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const PREFIX = 'studio-resume-';
 const STALE_MS = 2 * 86_400_000;
@@ -33,12 +34,20 @@ function sweep(): void {
   }
 }
 
+/** The studio's own source files: new code draws new frames. */
+export const codeFiles = (): string[] => fs.readdirSync(
+  path.dirname(fileURLToPath(import.meta.url)),
+  { recursive: true, withFileTypes: true })
+  .filter((e) => e.isFile())
+  .map((e) => path.join(e.parentPath, e.name)).sort();
+
 /** The frame folder of one render. `parts` are its texts and options,
  * `files` the fonts and sources it reads. */
 export function framesDir(parts: string[], files: string[]): string {
   sweep();
   const key = createHash('sha256')
-    .update(JSON.stringify([parts, files.map(stamp)])).digest('hex');
+    .update(JSON.stringify([parts, [...files, ...codeFiles()].map(stamp)]))
+    .digest('hex');
   const dir = path.join(os.tmpdir(), `${PREFIX}${key.slice(0, 32)}`);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
