@@ -24,8 +24,8 @@ evidence with its source and date, never from memory. World: the
 agencies and specialist studios at the top of the international award
 rankings and effectiveness rankings of the last three years, for each
 discipline. UAE: every agency at the top of its field here (regional
-award rankings, agency-of-the-year lists, named clients). Disciplines: creative, digital, social, media buying, performance, search,
-branding, production and film, influencer, public relations, events,
+award rankings, agency-of-the-year lists, named clients). Disciplines:
+creative, digital, social, media buying, performance, search, branding, production and film, influencer, public relations, events,
 e-commerce, data. The six agencies already studied are in the list.
 
 ## 2. What each one knows (lanes by discipline)
