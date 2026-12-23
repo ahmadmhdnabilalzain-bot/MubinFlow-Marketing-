@@ -7,6 +7,9 @@ import { createHash } from "node:crypto";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { clientLine } from "../../../org/client-arabic/lines";
 import { pgRecords } from "./kv";
+import {
+  enquiryQueued, queueEnquiry, type Enquiry,
+} from "./runner-outbox";
 import { TEAM_QUEUE } from "./team-queue";
 
 /** Enquiries a site is mailed one by one. */
@@ -20,8 +23,6 @@ const RATE = "form-rate";
 
 export type Keeping = { db: SqlRunner;
   time: { iso(): string; ms(): number } };
-export type Enquiry = { client: string; to: string; subject: string;
-  en: string; reason: "enquiry" };
 
 /** Counted in the database, so every process and a restart agree. */
 async function bump(h: Keeping, key: string): Promise<number> {
@@ -40,16 +41,16 @@ async function tellTeam(h: Keeping, client: string, mark: string,
       status: "open", reasons: [reason], at: h.time.iso() });
 }
 
-const put = (h: Keeping, area: string, key: string, row: object) =>
+const hold = (h: Keeping, key: string, row: Enquiry) =>
   h.db.query("insert into host_kv values ($1, $2, $3, $4) on conflict "
     + "(area, key) do nothing",
-  [area, key, JSON.stringify(row), h.time.iso()]);
+  [HELD, key, JSON.stringify(row), h.time.iso()]);
 
 /** Already kept or mailed: a resend is not a second enquiry. */
 async function known(h: Keeping, key: string, id: string) {
-  const r = await h.db.query("select 1 from host_kv where (area in "
-    + "('outbox', 'mail-done') and key = $1) or (area = $2 and key like "
-    + "$3)", [key, HELD, `%/${id}`]);
+  if (await enquiryQueued(h.db, key)) return true;
+  const r = await h.db.query("select 1 from host_kv where area = $1 and "
+    + "key like $2", [HELD, `%/${id}`]);
   return r.rows.length > 0;
 }
 
@@ -67,10 +68,10 @@ export async function keep(h: Keeping, site: string, id: string,
   }
   const thisHour = await bump(h, `${site}/${hour}`);
   if (thisHour <= SITE_HOUR && today <= SITE_DAY) {
-    await put(h, "outbox", key, row);
+    await queueEnquiry(h.db, key, row, at);
     return true;
   }
-  await put(h, HELD, `${site}/${hour}/${id}`, row);
+  await hold(h, `${site}/${hour}/${id}`, row);
   await tellTeam(h, row.client, `${site}/${day}`, `The form of ${site} `
     + "is far busier than usual: enquiries go in an hourly digest. "
     + "Look whether it is an attack.");
@@ -107,9 +108,10 @@ export async function digestForms(h: Keeping): Promise<number> {
       .slice(0, 12);
     const head = clientLine("site-forms.digest", { count: held.length }).en;
     // queued first, then cleared: a stop between the two repeats nothing
-    await put(h, "outbox", `form/${site}/digest-${mark}`, {
+    await queueEnquiry(h.db, `form/${site}/digest-${mark}`, {
       ...held[0]!.row, subject: head,
-      en: [head, ...held.map((x) => x.row.en)].join("\n\n----\n\n") });
+      en: [head, ...held.map((x) => x.row.en)].join("\n\n----\n\n") },
+    h.time.iso());
     const marks = keys.map((_, i) => `$${i + 2}`).join(", ");
     await h.db.query("delete from host_kv where area = $1 and key in "
       + `(${marks})`, [HELD, ...keys]);

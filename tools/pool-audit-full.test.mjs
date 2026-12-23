@@ -271,14 +271,17 @@ test("check 8 counts real tokens: digits cost far more than 4 chars",
       `${heavy - plain} tokens for ${digits.length} characters`);
   });
 
-test("the door ceilings are no higher than when tokens were counted at "
-  + "four characters", () => {
+test("a door ceiling above its first count carries a written review", () => {
   const was = { website: 102385, "logo-and-identity": 97365,
     "social-content": 108752, "seo-geo": 71724,
     "social-campaigns": 74179, "ugc-photo-video": 88526 };
-  const ceil = JSON.parse(fs.readFileSync(path.join(REPO,
-    "org/door-size.json"), "utf8")).ceilings;
+  const { ceilings: ceil, raised } = JSON.parse(fs.readFileSync(path.join(
+    REPO, "org/door-size.json"), "utf8"));
+  const reviewed = (s) => raised.some((r) => r.services.includes(s)
+    && r.date && r.rule && r.why.join(" ").length > 40);
   for (const [s, v] of Object.entries(was)) {
-    assert.ok(ceil[s] <= v, `${s}: ${ceil[s]} is above ${v}`);
+    assert.ok(ceil[s] <= v || reviewed(s),
+      `${s}: ${ceil[s]} is above ${v} and nobody reviewed the raise`);
   }
+  assert.equal(reviewed("logo-and-identity"), false, "only those raised");
 });

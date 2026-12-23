@@ -16,7 +16,9 @@ import {
 } from "@payroll/marketing-site-forms";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { digestForms, forgetCounts, keep } from "./form-overflow";
-import { queueTeamAlert } from "./runner-outbox";
+import {
+  dropEnquiry, endedEnquiries, queueTeamAlert, retryEnquiry,
+} from "./runner-outbox";
 import { mailTransportOf } from "./mail-transport";
 
 type Env = Record<string, string | undefined>;
@@ -201,25 +203,18 @@ export async function formRequest(h: Receiving, req: Request,
  * queued for another round and our team is told once. */
 export async function tidyForms(h: Receiving, team: string | undefined):
   Promise<{ removed: number; requeued: number }> {
-  const r = await h.db.query("select o.key, d.value from host_kv o join "
-    + "host_kv d on d.area = 'mail-done' and d.key = o.key where o.area = "
-    + "'outbox' and starts_with(o.key, 'form/') and (d.value = 'sent' or "
-    + "d.updated_at < $1)", [new Date(h.time.ms() - 3_600_000)
-    .toISOString()]);
+  const ended = await endedEnquiries(h.db, new Date(h.time.ms()
+    - 3_600_000).toISOString());
   const out = { removed: 0, requeued: 0 };
   await digestForms(h);
   await forgetCounts(h);
-  for (const row of r.rows) {
-    const key = String(row.key);
-    if (row.value === "sent") {
-      await h.db.query("delete from host_kv where area = 'outbox' and "
-        + "key = $1", [key]);
+  for (const { key, sent } of ended) {
+    if (sent) {
+      await dropEnquiry(h.db, key);
       out.removed += 1;
       continue;
     }
-    await h.db.query("delete from host_kv where (area = 'mail-done' and "
-      + "key = $1) or (area = 'mail-try' and starts_with(key, $2))",
-    [key, `${key}/`]);
+    await retryEnquiry(h.db, key);
     out.requeued += 1;
     if (team) await queueTeamAlert(h.db, { id: `form-unsent/${key}`,
       to: team, subject: "A website enquiry could not be e-mailed",
