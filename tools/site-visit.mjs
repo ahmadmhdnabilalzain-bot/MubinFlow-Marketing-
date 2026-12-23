@@ -22,7 +22,8 @@ export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   phone | tablet | desktop [--size 1080]
   record on|off          60 frames a second with sound
   fetch <file> [--out]   copy a recording or picture here
-  watch <recording.mp4>  Gemini's timed account, and frames
+  watch <recording.mp4>  Gemini's timed account, and frames (paid by the
+                         minute: cut long recordings before watching)
   fps | gpu | proof
   keep <site> <files...> put files in our private store (and check them)
   kept [site] | kept fetch <site>/<file> [--out] | kept stop`;

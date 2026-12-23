@@ -11,6 +11,9 @@ import { home } from './client.mjs';
 
 export const MODEL = 'gemini-3.8-flash';
 export const PART_S = 60;
+/** Frames a second Gemini reads: its price follows this number. At 8, a
+ * minute of recording cost about USD 0.20 (23 December). */
+export const LOOK_FPS = 4;
 
 export const PROMPT = 'This is a screen recording of a person visiting a '
   + 'website. Describe it for a web designer who cannot see or hear it, '
@@ -50,7 +53,7 @@ export async function ask(part, usage, fetchFn = geminiFetch) {
   const body = JSON.stringify({ contents: [{ role: 'user', parts: [
     { inline_data: { mime_type: 'video/mp4',
       data: fs.readFileSync(part).toString('base64') },
-    video_metadata: { fps: 8 } }, { text: PROMPT }] }],
+    video_metadata: { fps: LOOK_FPS } }, { text: PROMPT }] }],
   generationConfig: { maxOutputTokens: 16384,
     thinkingConfig: { thinkingLevel: 'low' } } });
   return withUsage(usage, async () => {
