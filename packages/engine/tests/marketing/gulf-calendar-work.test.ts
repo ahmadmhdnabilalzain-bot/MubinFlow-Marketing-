@@ -72,8 +72,10 @@ describe("moving days as windows", () => {
     // 30 days, so Thu 19 Mar is a holiday too (u.ae footnote).
     const r = gulfMovingDates({ country: "ae", from: "2026-03-01",
       to: "2026-03-31", announcements: [
-        ann("ramadan-start", "2026-02-18", { hijriYear: 1447 }),
-        ann("eid-al-fitr", "2026-03-20", { hijriYear: 1447 })] });
+        ann("ramadan-start", "2026-02-18", { hijriYear: 1447,
+          announcedOn: "2026-02-17" }),
+        ann("eid-al-fitr", "2026-03-20", { hijriYear: 1447,
+          announcedOn: "2026-03-18" })] });
     if (!r.ok) throw new Error(r.message);
     const e = r.events.find((x) => x.id === "eid-al-fitr")!;
     expect(e.certain).toEqual(["2026-03-19", "2026-03-20", "2026-03-21",

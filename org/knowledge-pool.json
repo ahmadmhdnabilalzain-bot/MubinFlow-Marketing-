@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11305184
+   "bytes": 11305046
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -649,7 +649,7 @@
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152532
+   "bytes": 11152522
   },
   "ugc-photo-video/craft": {
    "files": 1504,
@@ -681,7 +681,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 289190
+   "bytes": 289311
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -693,7 +693,7 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262184
+   "bytes": 262305
   },
   "seo-geo/rules": {
    "files": 26,
@@ -701,7 +701,7 @@
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227160
+   "bytes": 227281
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 239208
+   "bytes": 239329
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 203416
+   "bytes": 203537
   },
   "website/taste": {
    "files": 94,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "384517da85947c4a",
+   "6ffc1365b6a088f4",
    "rules",
-   267089
+   270773
   ],
   "docs": {
    "benchmarks": {
@@ -10805,7 +10805,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "563f44f19682c6b1",
+     "e20aeed8a866aa23",
      "order-steps",
      13679
     ]
@@ -11913,9 +11913,9 @@
    "gen-models.json": [
     "gen-models.json",
     "\"note\": \"The only picture and video models (...",
-    "b5304dbbafca4349",
+    "50c8fba9fff4703b",
     "rules",
-    6626
+    6747
    ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
@@ -21467,9 +21467,9 @@
      "crm-bulk-and-flows.md": [
       "CRM bulk loads, list-triggered flows, windows a...",
       "Verified: 2026-12-14 against the vendor pages i...",
-      "c7812ba1821a66a3",
+      "cd15912b448aadb7",
       "craft",
-      7386
+      7376
      ],
      "crm-data-model.md": [
       "Framework: the CRM data model",
@@ -37029,9 +37029,9 @@
      "project-plan.md": [
       "Template: project-plan",
       "Artifact id `project-plan`. Producer: Project M...",
-      "dc2272837e79d1f0",
+      "e37f7c9e020ca64a",
       "craft",
-      5748
+      5610
      ],
      "service-plan.md": [
       "Template: service-plan",

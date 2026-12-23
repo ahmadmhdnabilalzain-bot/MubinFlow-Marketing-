@@ -55,9 +55,12 @@ function marketingCauseLine(e: unknown): string {
   const code = (e as { code?: unknown }).code;
   const safe = typeof code === "string" && /^[A-Z0-9_]{1,32}$/i.test(code)
     ? ` ${code}` : "";
-  const trace = (e.stack ?? "").split(e.message || "\n").pop() ?? "";
+  // the header holds the message once: frames are read only after it
+  const stack = e.stack ?? "";
+  const from = e.message ? stack.indexOf(e.message) : -1;
+  const trace = from < 0 ? stack : stack.slice(from + e.message.length);
   const at = trace.split("\n").map((l) => l.trim())
-    .filter((l) => /^at .*:\d+:\d+\)?$/.test(l)).slice(0, 3);
+    .filter((l) => /^at .*(\/|file:|node:).*:\d+:\d+\)?$/.test(l)).slice(0, 3);
   return [`${e.constructor.name}${safe}`, ...at].join(" | ");
 }
 

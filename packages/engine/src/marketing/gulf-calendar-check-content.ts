@@ -4,7 +4,8 @@ import { GULF_COUNTRIES } from "./gulf-calendar-data";
 import { GulfAnnouncement } from "./gulf-calendar-moving";
 import { gulfPostingHours } from "./gulf-calendar-ramadan";
 import type { GulfPostingHours } from "./gulf-calendar-ramadan";
-import { gulfDayIn, gulfFinding, gulfIndexFor, gulfRefuse, gulfVerdict,
+import { gulfAnnouncementFindings, gulfDayIn, gulfFinding, gulfIndexFor,
+  gulfRefuse, gulfVerdict,
   gulfWhy } from "./gulf-calendar-check";
 import type { GulfCheckAnswer, GulfFinding } from "./gulf-calendar-check";
 
@@ -102,7 +103,10 @@ export function gulfCheckContentCalendar(input: GulfContentCalendarInput):
   const a = r.data;
   const dates = [...a.postSlots.map((s) => s.slot.slice(0, 10)),
     ...(a.shootDays ?? [])];
-  if (dates.length === 0) return gulfVerdict(momentFindings(a, a.month));
+  const told = gulfAnnouncementFindings(a.announcements);
+  if (dates.length === 0) {
+    return gulfVerdict([...told, ...momentFindings(a, a.month)]);
+  }
   const ix = gulfIndexFor(a.country, dates, a.announcements);
   if (!ix.ok) return ix;
   const out: GulfFinding[] = [];
@@ -127,5 +131,5 @@ export function gulfCheckContentCalendar(input: GulfContentCalendarInput):
         `shootDays.${i}`, `The shoot day may be off (${gulfWhy(day)}).`, d));
     }
   });
-  return gulfVerdict([...out, ...momentFindings(a, a.month)]);
+  return gulfVerdict([...told, ...out, ...momentFindings(a, a.month)]);
 }

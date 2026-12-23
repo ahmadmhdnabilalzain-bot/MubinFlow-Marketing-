@@ -16,7 +16,21 @@ it true at every handover (LEDGER 4zr).
 - Look at each recording and each finished piece yourself, at full size,
   beside its references, before a word about it to the owner. Say
   "applied" only with that proof, and say what is not reached.
+- A brief names the paid calls a worker may make and their most; check
+  its spend at every visit (one search test ran far past its estimate).
+- Recordings of visits go into the private store with `keep <site>` and
+  are checked with `kept <site>` (tools/site-visit.mjs); files left in a
+  worker's container die with it.
+- Rounds of single patches do not converge on code that spends money or
+  writes on a client's host: ask for one rule every path goes through,
+  failing tests first, stand-ins that behave like the real service, and
+  a fresh reviewer after every round.
+- A conflict in org/pool-ingests.json is joined by keeping the entries of
+  both sides; the pool files are then made again by regen.sh.
+- When a sector moves to another lane, tell both lanes in the same
+  minute and have the first one store and hand over what it recorded.
 - After each round of visits check that no rented machine still runs.
+- About 19 cloud sessions run at once: above that, archive one first.
 
 ## Commands
 

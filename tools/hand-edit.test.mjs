@@ -119,3 +119,13 @@ test('a sign-off or review does not take over the made file', () => {
     assert.throws(() => r.add('sign-off'), /hand edit/, kind);
   }
 });
+
+test('the notice of a hand edit is a warning, never output', (t) => {
+  const out = t.mock.method(console, 'log', () => {});
+  const warn = t.mock.method(console, 'warn', () => {});
+  const r = rig();
+  r.make('by a hand');
+  r.first();
+  assert.match(String(warn.mock.calls[0].arguments[0]), /^HAND EDIT a: /);
+  assert.equal(out.mock.callCount(), 0);
+});

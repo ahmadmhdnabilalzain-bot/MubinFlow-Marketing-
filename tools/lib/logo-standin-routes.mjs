@@ -6,6 +6,7 @@
 // client picks.
 import { cleanMarks } from './logo-ban-cliche.mjs';
 import { OFFERED } from './logo-routes.mjs';
+import { markColours } from './logo-pantone.mjs';
 
 export const PICKED_MARK = 'quarter-split';
 const IDEAS = ['saffron dawn over the dunes', 'coffee cup as a lighthouse',
@@ -13,8 +14,6 @@ const IDEAS = ['saffron dawn over the dunes', 'coffee cup as a lighthouse',
   'quiet geometric tile garden'];
 const HUES = ['#d62828', '#3a0ca3', '#2a9d8f', '#e9c46a', '#6a994e'];
 const FACES = ['inter', 'dm-serif', 'bebas', 'script', 'archivo'];
-const SPEC = Object.fromEntries([...HUES, '#111111'].map((h, i) =>
-  [h, { pantone: `PANTONE STAND-IN ${i + 1} C` }]));
 const CUT = { kind: 'optical-cut',
   note: 'stand-in record for the dry run: no agent drew a cut' };
 
@@ -31,11 +30,18 @@ function five(sector, taken) {
   return ms;
 }
 
+/** A stand-in reference for each colour the drawn mark uses. */
+export const standInSpec = (route) => Object.fromEntries(markColours(route)
+  .map((h, i) => [h, { pantone: `PANTONE STAND-IN ${i + 1} C` }]));
+
 export function standInRoutes(sector, taken = []) {
-  return { routes: five(sector, taken).map((l, i) => ({ name: `Route ${i}`,
-    idea: IDEAS[i], story: `${IDEAS[i]} told in a way ${i}`,
-    mark: l.id, font: FACES[i], layout: 'side', cut: CUT, spec: SPEC,
-    palette: { ground: '#ffffff', ink: '#111111', primary: HUES[i],
-      secondary: '#888888', accent: '#cccccc' },
-    headline: { en: `Head ${i}`, ar: `عنوان ${i}` } })) };
+  return { routes: five(sector, taken).map((l, i) => {
+    const r = { name: `Route ${i}`, idea: IDEAS[i],
+      story: `${IDEAS[i]} told in a way ${i}`, mark: l.id, font: FACES[i],
+      layout: 'side', cut: CUT,
+      palette: { ground: '#ffffff', ink: '#111111', primary: HUES[i],
+        secondary: '#888888', accent: '#cccccc' },
+      headline: { en: `Head ${i}`, ar: `عنوان ${i}` } };
+    return { ...r, spec: standInSpec(r) };
+  }) };
 }

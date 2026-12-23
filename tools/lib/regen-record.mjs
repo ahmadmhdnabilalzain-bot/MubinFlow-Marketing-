@@ -22,19 +22,28 @@ export function toRecord(root) {
   });
 }
 
-export function record(root) {
-  const run = (...args) => spawnSync(process.execPath,
-    ['tools/pool.mjs', ...args], { cwd: root, stdio: 'inherit' }).status;
+const pool = (root) => (...args) => spawnSync(process.execPath,
+  ['tools/pool.mjs', ...args], { cwd: root, stdio: 'inherit' }).status;
+
+/** Each file is judged by a dry run first: a refused one stays as its
+ * author left it, and the audit's own lines say why. */
+export function record(root, run = pool(root), files = null) {
   let status = run('ingest-generated');
-  for (const r of toRecord(root)) {
+  for (const r of files ?? toRecord(root)) {
     if (r.service === null) {
       console.error(`${r.file}: no seat in the map; run node tools/`
         + 'pool.mjs ingest <file> --service <id> --segment <segment>');
       status = 1;
-    } else {
-      status = run('ingest', r.file, '--service', r.service, '--segment',
-        r.segment) || status;
+      continue;
     }
+    const args = ['ingest', r.file, '--service', r.service, '--segment',
+      r.segment];
+    const dry = run(...args, '--dry-run');
+    if (dry) {
+      console.error(`${r.file}: the pool's audit refuses this wording (see `
+        + 'above). The file is left as you wrote it: mend it and run again.');
+      status = dry;
+    } else status = run(...args) || status;
   }
   return status;
 }

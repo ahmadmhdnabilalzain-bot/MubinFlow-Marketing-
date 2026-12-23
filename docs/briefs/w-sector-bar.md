@@ -13,14 +13,36 @@ The owner named the least he expects of a client's website in each
 sector: `org/sector-bar.json`. Our agents must know what those sites do
 and how, and no site of ours may be weaker.
 
-## Study lanes (`study-a`, `study-b`, `study-c`)
+## Study lanes
 
-- `study-a`: gaming, automotive, real estate, luxury.
-- `study-b`: finance, tech, healthcare, energy.
-- `study-c`: food, museums, climate; then the trades of UAE clients the
-  list does not name: beauty and salons, retail and e-commerce, law and
-  professional services, contracting and fit-out, schools and nurseries,
-  events, logistics. For those find five sites each of the same class.
+- `study-a`: gaming, automotive.
+- `study-b`: tech, finance (Igloo is done).
+- `study-c`: food, museums, climate; then `any-site.md` (below).
+- `study-d`: real estate, luxury.
+- `study-e`: healthcare.
+- the visitor session (claude/w-site-visitor): energy.
+- `second-look`: see its own section below.
+
+The trades of UAE clients that the owner's list does not name (beauty,
+retail, law, contracting, schools, events, logistics) wait until his 54
+are done; until then `any-site.md` is their bar.
+
+The model for depth is the Igloo study (claude/w-site-visitor,
+`skills/taste/library/websites/igloo-inc.md`): the same 21 numbered
+headings in the same order.
+
+Money: a graphics machine is about USD 0.90 to 1.40 an hour. No Google
+model watches for us (rule 5al): you look at the pictures yourself. End
+the machine whenever you only look or write.
+Every recording and kept frame goes into the store with `keep` before
+the machine ends. A site is finished when its study is at full depth,
+pushed, and `kept <site>` lists its files; write "ready for the second
+look" in the commit line then, and do not edit that study afterwards.
+
+The full list of what a study holds, how it is kept and the second look
+are in `docs/briefs/attachments/site-study-list.md` (rule 5aj). It
+stands above the shorter list in steps 2 and 4. A site already visited
+is visited again for what that list asks and the notes do not have.
 
 For every reference:
 
@@ -35,15 +57,21 @@ For every reference:
    speed): wait through the loading, press enter, turn sound on, move
    the pointer slowly over the scene, scroll at a reader's pace and back
    up, open the menu and go through it, hover every kind of button,
-   open at least three inner pages, drag or play what can be dragged or
+   open one page of every kind, drag or play what can be dragged or
    played, reach the contact or buying step (send nothing, buy nothing).
    Decide each next move from what you see. Then the same on a phone
    size. A site that refuses automated visits is left alone: no way
    round it; use the studio's own film and case page.
-3. Have the recordings watched (Gemini Flash, through
-   `tools/lib/gemini-door.mjs`): a timed account of every movement,
-   transition, light, camera move and sound. Look at the frames yourself
-   at full size, compare them with that account, and correct it.
+3. Look at every recording yourself (rule 5al):
+   `node tools/visit-shots.mjs <rec.mp4>` cuts it into sheets with ten
+   pictures a second wherever anything moves. Every hover, click and
+   page change again at thirty a second and close up: `--from s --to s
+   --rate 30 --crop w:h:x:y`. Open every sheet in order, none skipped,
+   and write the timed list from what you see on them. `sound.png` and
+   `sound.txt` draw and time the sound: say when it starts, stops and
+   what happens on screen then; do not claim to have heard it. Accounts
+   Gemini wrote earlier stay in the store and may help you find a
+   moment; they prove nothing.
 4. Write `skills/taste/library/websites/<id>.md` in the form of the
    files there, and add what those lack: first ten seconds; the shot
    list (what the camera does, chapter by chapter, with scroll share);
@@ -69,6 +97,25 @@ Then the guides, filed through `node tools/pool.mjs ingest`:
 Study only. Copy no code, model, picture, text or layout; keep captures
 out of the repository; describe in your own words.
 
+## Lane `second-look`
+
+You wrote none of the studies. Base: `claude/dazzling-meitner-68qe52`
+with `claude/w-site-visitor` merged. For every study marked "ready for
+the second look" on the lanes' branches (Igloo first): fetch its files
+with `kept fetch`; look through the frames and the recordings from start
+to end BEFORE reading the study and write your own notes: every scene in
+order, its first and last frame, what moves, colours, words, buttons.
+Then read the study against your notes and against each of the 21 points
+and "How deep". Correct what is wrong, add what is missing when the
+recording shows it, and check every number you can count on frames. What
+the recording does not show is visited again (rent a machine once for
+several sites). End with a short table in the study, "Second look": date,
+what was corrected, what stays unseen. Only then set `studied` in
+`org/sector-bar.json`. A study that is thin is not repaired quietly:
+list it in your report with what it lacks. Take the lanes' study files
+over by merging their branches, never by copying text. Same money rules.
+Look for newly finished studies every 15 minutes until all are in.
+
 ## Lane `wire`
 
 - Every website call that plans, makes or judges opens `any-site.md`
@@ -90,7 +137,28 @@ out of the repository; describe in your own words.
   the hold alone.
 - A test fails when a website order can pass without its sector row, the
   concept's scene lines or the comparison. Planted faults for each.
-- Speed, access, search and Arabic gates stay as they are.
+- The study wins over the pool (rule 5ah). In every website call it
+  stands above the other passages, and the call is told that it wins
+  wherever they differ. A pool card listed in `org/bar-conflicts.json`
+  as beaten reaches no website call; test both with a planted conflict.
+- Access, search and Arabic gates stay as they are. A speed or size
+  limit that the references themselves would fail is a conflict: list
+  it with the measured figures of the references, do not work round it.
+
+## Conflict lane (`conflicts`, once every study is in)
+
+Compare the finished study with everything that reaches a website call:
+packs, cards, templates, checkers and limits. Go through the study point
+by point and search the pool for what says otherwise (words, numbers,
+"never" and "always", and what a checker would refuse on the references
+themselves: run our own checkers over the recordings' figures).
+`org/bar-conflicts.json` gets one row for each: the study's point and
+its source, the pool's file and line, what differs in plain words, and
+the correction made. Correct the pool side at its source and regenerate;
+never bend the study. Only a true conflict counts: say where both hold,
+each for its own case. Where the study meets one of the owner's own
+decisions, change nothing: put it in the report, for him. The test fails
+when a row's old text is still in the pool.
 
 ## Rules and checks
 

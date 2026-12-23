@@ -19,6 +19,22 @@ test('planted: every kind of absence-only test is listed', () => {
   assert.deepEqual(names(src), ['a', 'b', 'c', 'd', 'e']);
 });
 
+test('planted: an empty answer says only that nothing is there', () => {
+  const src = [
+    'it("a", () => { expect(x).toEqual([]); });',
+    'it("b", () => { expect(x).toStrictEqual([ ]); });',
+    'it("c", () => { expect(x).toBeUndefined(); });',
+    'it("d", () => { expect(x).toHaveLength(0); });',
+    'test("e", () => { assert.deepEqual(x, []); });',
+    'test("f", () => { assert.deepStrictEqual(x, []); });'].join('\n');
+  assert.deepEqual(names(src), ['a', 'b', 'c', 'd', 'e', 'f']);
+  const kept = [
+    'it("a", () => { expect(x).toEqual([1]); });',
+    'it("b", () => { expect(x).toHaveLength(2); });',
+    'test("c", () => { assert.deepEqual(x, ["a"]); });'].join('\n');
+  assert.deepEqual(names(kept), []);
+});
+
 test('planted: a test that also shows what happened is not', () => {
   const src = [
     'it("a", () => { expect(x).toBe(1); expect(x).not.toBe(2); });',

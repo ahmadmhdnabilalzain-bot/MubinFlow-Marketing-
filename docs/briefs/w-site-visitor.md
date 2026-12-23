@@ -17,8 +17,9 @@ screen recorded at full speed.
 ## Build `tools/site-visit.mjs`
 
 - `start`: rents one machine through the RunPod API (the proxy adds the
-  key; `api.runpod.io` GraphQL answers, `rest.runpod.io` may not), 16 to
-  24 GB card, the cheapest one that is free, a public image, driver
+  key; `api.runpod.io` GraphQL answers, `rest.runpod.io` may not), a
+  strong card (the owner's word, 23 December): RTX 4090, else RTX 5090,
+  RTX 6000 Ada, L40S, RTX A6000, in the secure cloud, a public image, driver
   capabilities for graphics on. On it: a headed Chrome on a virtual
   screen drawn by the card, a screen recorder at 60 frames a second with
   sound, and a small server behind the machine's https address that
@@ -33,10 +34,8 @@ screen recorded at full speed.
   without a command and after 4 hours at most, and `start` first ends a
   forgotten one of ours by its name. Never touch another machine or the
   endpoint `gpu-studio`.
-- `watch <recording>`: cuts it to parts Gemini accepts, has Gemini Flash
-  give a timed account of what moves and how
-  (`tools/lib/gemini-door.mjs`, usage recorded), and saves frames every
-  half second and at each cut.
+- no `watch`: the owner stopped Gemini for website visits (rule 5al).
+  Recordings are cut into frequent pictures by `tools/visit-shots.mjs`.
 - No key, token or address of the machine in a file or a log that is
   pushed. Nothing is typed into a form of a visited site, nothing sent
   or bought. A site that refuses automated visits is left alone.

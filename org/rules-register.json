@@ -29358,6 +29358,129 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ah",
+   "source": {
+    "ledger": "5ah",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"once the study is done. i need you to tell me if it ",
+    "conflicts with anything in the pool, if it does, the study ",
+    "always win over the pool\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Compare the finished study with the pool, correct the pool ",
+    "side, list every conflict for the owner, and test the ",
+    "precedence."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ai",
+   "source": {
+    "ledger": "5ai",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all animation in general must be 30 fps at least with max ",
+    "at 60 fps\""
+   ],
+   "applies": [
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One rate rule for every maker, measured at delivery, and ",
+    "every guide that teaches a lower rate corrected."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-5aj",
+   "source": {
+    "ledger": "5aj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"is the study involving every aspect of each site? i dont ",
+    "wanna know do this again so you need to capture and do it ",
+    "extremely well\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A check that refuses a study with an unanswered point, ",
+    "recordings kept in a private store, and a second look at ",
+    "every study."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ak",
+   "source": {
+    "ledger": "5ak",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"our pool need to match the brain and knowledge of all top ",
+    "marketing agencies in UAE. there should be a single thing ",
+    "or technique or rule or guide or such thing they have and ",
+    "we dont. otherwise the pool is not sufficient and it needs ",
+    "further upgrades\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "List the best agencies, world and UAE, compare all with ",
+    "the pool, fill what is thin or missing, prove each on a ",
+    "task, test it."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5al",
+   "source": {
+    "ledger": "5al",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"stop gemini and let sonnet do the browser screen shots ",
+    "but they have to be really frequent\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Take the Gemini watch step out of the visitor tool and add ",
+    "a test that no file of the visitor tool calls a Google ",
+    "model."
+   ],
+   "also": [
+    "tools/visit-shots.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

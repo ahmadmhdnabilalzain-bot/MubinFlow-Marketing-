@@ -8,6 +8,7 @@
 import type { Env } from "../../capabilities";
 import { makePeers, makeSender } from "./peers";
 import { newId, readMessage, roomOf, type Message } from "./protocol";
+import { makeTalker } from "./talk";
 
 export interface LiveOptions {
   /** Path of the relay on the page's own site, e.g. /mf-presence. */
@@ -77,7 +78,6 @@ export function mountLiveCursors(host: HTMLElement, env: Env,
   if (offReason(env) || !/^\/[a-z0-9/_-]{1,40}$/.test(o.relay)) return null;
   const doc = host.ownerDocument, win = doc.defaultView!;
   const id = newId(), peers = makePeers(id, o.max ?? 8);
-  const sender = makeSender(id);
   const url = `${o.relay}?room=${encodeURIComponent(
     roomOf(win.location.pathname))}`;
   const layer = doc.createElement("div");
@@ -87,10 +87,13 @@ export function mountLiveCursors(host: HTMLElement, env: Env,
   host.append(layer);
   const els = new Map<string, HTMLElement>();
   let source: EventSource | null = null, frame = 0, last = 0, live = true;
-  let timer = 0;
-  const post = (m: Message) => void win.fetch(url, { method: "POST",
+  const post = (m: Message) => win.fetch(url, { method: "POST",
     body: JSON.stringify(m), keepalive: true, credentials: "omit",
     cache: "no-store" }).catch(() => undefined);
+  const talk = makeTalker(makeSender(id), { send: post,
+    now: () => win.performance.now(),
+    later: (f, ms) => win.setTimeout(f, ms),
+    cancel: (n) => win.clearTimeout(n) });
   const draw = (t: number) => {
     const map = peers.step(t, Math.min(250, t - (last || t)));
     last = t;
@@ -109,18 +112,11 @@ export function mountLiveCursors(host: HTMLElement, env: Env,
     const x = (e.clientX - r.left) / r.width;
     const y = (e.clientY - r.top) / r.height;
     if (x < 0 || x > 1 || y < 0 || y > 1) return;
-    const m = sender.send(x, y, win.performance.now());
-    if (m) post(m);
-    else if (sender.pending() && !timer) timer = win.setTimeout(rest, 60);
+    talk.move(x, y);
   };
-  const rest = () => {
-    timer = 0;
-    const m = sender.flush(win.performance.now());
-    if (m) post(m);
-  };
-  const bye = () => post({ id, gone: true });
+  const bye = () => void post({ id, gone: true });
   const start = () => {
-    live = true;
+    live = true; talk.start();
     source = new win.EventSource(`${url}&id=${id}`);
     source.onmessage = (e) => {
       const m = readMessage(String(e.data));
@@ -136,7 +132,7 @@ export function mountLiveCursors(host: HTMLElement, env: Env,
     host.removeEventListener("pointermove", move);
     win.removeEventListener("pagehide", bye);
     win.cancelAnimationFrame(frame);
-    win.clearTimeout(timer); timer = 0;
+    talk.stop();
     bye(); peers.clear(); layer.replaceChildren(); els.clear();
   };
   const toggle = button(host, o, start, stop);
