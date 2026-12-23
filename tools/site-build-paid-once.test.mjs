@@ -1,0 +1,37 @@
+// A paid draft of the whole-site build is kept the moment it arrives: a
+// review that fails after it never buys the same draft again.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { loopAsk } from './lib/site-build/step.mjs';
+import { seatDesign } from './lib/site-build/seat-run.mjs';
+import { workCache } from './lib/site-build/work-cache.mjs';
+import { config, emptyReview } from './lib/gen-loop-testkit.mjs';
+import { stepOf } from './lib/gen-loop-fake.mjs';
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'paid-once-'));
+const unit = { unit: 'page-home', task: 'Answer {"a":1}.',
+  check: () => [] };
+
+test('a review that fails does not lose the paid draft', async () => {
+  const cache = workCache(path.join(dir, 'site-work'));
+  let drafts = 0;
+  let broken = true;
+  const ask = async (c) => {
+    if (stepOf(c.system) === 'draft') {
+      drafts += 1;
+      return { text: '{"a":1}', costUsd: 1, model: c.model };
+    }
+    if (broken) throw new Error('the review seat did not answer');
+    return emptyReview(c);
+  };
+  const run = () => seatDesign(unit, { cache, ask: loopAsk({ jobNumber:
+    'J-1', order: {} }, { ask, jobsRoot: dir, loop: config(false) }) });
+  await assert.rejects(run(), /did not answer/);
+  broken = false;
+  const r = await run();
+  assert.deepEqual(r.json, { a: 1 });
+  assert.equal(drafts, 1);
+});
