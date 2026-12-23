@@ -3,7 +3,7 @@
 // limit), what is refused with no request at all, and a repeat.
 import { describe, expect, it } from "vitest";
 import {
-  at, CLIENT, json, rig, signedIn, tokens, user, type Handler,
+  at, CLIENT, json, rig, adsSignedIn, signedIn, tokens, user, type Handler,
 } from "./kit";
 
 const ADV = "7001234567890123456", V13 = "/open_api/v1.3";
@@ -61,6 +61,8 @@ const spec = (settings: object = {}, common: object = {}): any => ({
 async function ready(d = door(), a: object | null = aud()) {
   const r = await rig([tokens().h, user(), ...d.handlers]);
   await signedIn(r);
+  r.business.advertisers = [ADV];
+  await adsSignedIn(r, ADV);
   if (a) await r.host.ports.store.create(CLIENT, "audience-spec", a);
   return { r, d, w: r.host.capabilities.worker };
 }
@@ -83,7 +85,7 @@ describe("a campaign from a plan", () => {
     for (const p of x.d.posts) {
       expect(p.body.operation_status).toBe("DISABLE");
       expect(p.body.advertiser_id).toBe(ADV);
-      expect(p.token).toMatch(/^act-/);
+      expect(p.token).toMatch(/^ads-/);
       expect(p.url).not.toContain(p.token!);
     }
   });

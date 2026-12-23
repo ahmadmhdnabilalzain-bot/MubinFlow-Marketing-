@@ -3,7 +3,7 @@
 // called.
 import { describe, expect, it } from "vitest";
 import {
-  at, CLIENT, json, rig, signedIn, tokens, user, type Handler,
+  at, CLIENT, json, rig, adsSignedIn, signedIn, tokens, user, type Handler,
 } from "./kit";
 
 const ADV = "7001234567890123456", V13 = "/open_api/v1.3";
@@ -57,6 +57,8 @@ async function ready(o: Opts = {}) {
   const d = door(o);
   const r = await rig([tokens().h, user(), ...d.handlers]);
   await signedIn(r);
+  r.business.advertisers = [ADV];
+  await adsSignedIn(r, ADV);
   for (const id of [AUD, AUD2]) await r.host.ports.store.create(CLIENT,
     "audience-spec", aud(id) as never);
   const w = r.host.capabilities.worker;

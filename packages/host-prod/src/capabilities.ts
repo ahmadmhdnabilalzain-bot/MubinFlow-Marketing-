@@ -134,5 +134,7 @@ export function signInWithRows<T>(signIn: T,
       return r;
     };
   }
+  const ads = (signIn as { ads?: object }).ads;
+  if (ads) out.ads = signInWithRows(ads, inner, store, platforms, limitOf);
   return out as T;
 }
