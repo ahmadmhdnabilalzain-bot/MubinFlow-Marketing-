@@ -11,6 +11,10 @@
 //     pages: [{ path,
 //       lang, title, description, image, imageAlt, icon, core, faq, crumbs,
 //       service }] }
+import {
+  breadcrumbs, faqPage,
+} from '../../packages/schema-ld/src/index.ts';
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const abs = (spec, p) => (/^https?:/.test(p) ? p : `${spec.origin}${p}`);
@@ -103,13 +107,17 @@ function pageNodes(spec, pg) {
   const out = [{ '@type': 'WebPage', '@id': `${url}#webpage`, url,
     name: pg.title, description: pg.description, inLanguage: pg.lang,
     isPartOf: { '@id': id.site }, publisher: { '@id': id.org } }];
-  if (pg.faq?.length) out.push({ '@type': 'FAQPage', '@id': `${url}#faq`,
-    inLanguage: pg.lang, isPartOf: { '@id': id.site },
-    mainEntity: pg.faq.map(([q, a]) => ({ '@type': 'Question', name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  if (pg.crumbs?.length) out.push({ '@type': 'BreadcrumbList',
-    itemListElement: pg.crumbs.map(([name, item], i) => ({
-      '@type': 'ListItem', position: i + 1, name, item: abs(spec, item) })) });
+  if (pg.faq?.length) {
+    const { '@context': _c, ...faq } = faqPage({ lang: pg.lang,
+      items: pg.faq.map(([q, a]) => ({ q, a })) });
+    out.push({ ...faq, '@id': `${url}#faq`, inLanguage: pg.lang,
+      isPartOf: { '@id': id.site } });
+  }
+  if (pg.crumbs?.length) {
+    const { '@context': _c, ...trail } = breadcrumbs(pg.crumbs
+      .map(([name, item]) => ({ name, url: abs(spec, item) })), pg.lang);
+    out.push(trail);
+  }
   if (pg.service) out.push({ '@type': 'Service', '@id': `${url}#service`,
     url, inLanguage: pg.lang, provider: { '@id': id.org }, ...pg.service });
   return out;

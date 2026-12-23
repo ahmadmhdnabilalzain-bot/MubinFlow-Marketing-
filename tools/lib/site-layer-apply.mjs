@@ -81,7 +81,8 @@ export function applyTechnicalLayer(dir, spec) {
     if (need.length) {
       html = html.replace('</head>', `${need.join('\n')}\n</head>`);
     }
-    if (!/application\/ld\+json/.test(html)) {
+    // the block of filed facts (facts-ld.mjs) is not the page's own
+    if (!/application\/ld\+json(?!" data-mf-facts)/.test(html)) {
       const moved = did.renamed.find((r) => r.from === pg.image);
       const page = moved ? { ...pg, image: moved.to } : pg;
       html = html.replace('</head>', `${headTags(spec, page)}\n</head>`);

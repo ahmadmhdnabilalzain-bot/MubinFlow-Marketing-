@@ -26,6 +26,7 @@ import { keepNames, unheld } from './names.mjs';
 import { withMenu } from './menu.mjs';
 import { notFoundPage } from './not-found.mjs';
 import { drawCards, shareOf } from './share.mjs';
+import { writeFacts } from './facts-ld.mjs';
 
 /** Every (page, language) with its file name. */
 export const targets = (plan) => plan.pages.flatMap((page) =>
@@ -157,6 +158,13 @@ export async function composeSite(ctx, plan, { check, harden }) {
     await drawCards(ctx, list);
     applyTechnicalLayer(ctx.out, siteSpec(ctx, list));
   } else applyPageBasics(ctx.out);
+  const said = writeFacts(ctx.out, { origin: ctx.origin, brand: ctx.brand,
+    facts: ctx.siteFacts }, list.filter((t) => !t.page.legal)
+    .map((t) => ({ file: t.file, key: t.page.key, lang: t.lang,
+      url: urlOf(t.file),
+      description: t.page.doc[t.lang].lead.find((n) => n.k === 'p')?.t })));
+  for (const [file, bad] of said) faults.set(file, bad);
+  if (said.size) return faults;
   // our own page, over the technical layer's bare one
   fs.writeFileSync(path.join(ctx.out, '404.html'),
     `${rootUrls(notFoundPage(ctx))}\n`);

@@ -13,6 +13,7 @@ import { originOf } from '../site-layer-spec.mjs';
 import { docOf, sitePlanOf } from './inputs.mjs';
 import { uiWords } from './ui-words.mjs';
 import { orgFacts } from './org.mjs';
+import { filedFactsOf } from './facts-ld.mjs';
 import { themeOf } from './theme.mjs';
 import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
@@ -126,6 +127,10 @@ export async function buildSite(d) {
   const brief = docOf(d.order, 'website-brief', d.read);
   const filed = withWording(docOf(d.order, 'website-copy', d.read),
     d.order);
+  // a wrong or empty filed fact stops the build before any spend
+  const filedFacts = filedFactsOf(d.order);
+  if (filedFacts.faults.length) return { ok: false, code: 'failed',
+    faults: filedFacts.faults };
   if (!brief || !filed) return { ok: false, code: 'not-connected',
     faults: ['the order holds no filed website-brief and website-copy'] };
   const legal = withLegalChanges(filed, approvedCopy(d.order));
@@ -148,6 +153,7 @@ export async function buildSite(d) {
     onFile: onFileOf(d.order),
     social: d.order.socialLinks,
     org: orgFacts(d.order),
+    siteFacts: filedFacts.facts,
     contactForm: (copy.body ?? copy).contactForm,
     clientApp: process.env.SITE_APP_URL,
     events: docOf(d.order, 'measurement-plan', d.read)?.events?.list,

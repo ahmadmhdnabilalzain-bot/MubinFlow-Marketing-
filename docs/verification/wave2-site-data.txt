@@ -1,0 +1,32 @@
+W-WAVE2 lane site-data: stopped part-way on the lead's word (new
+upgrades on hold). Not finished; this is not a proof run.
+
+Branch claude/w-wave2-site-data, on claude/dazzling-meitner-68qe52.
+
+In place
+- packages/schema-ld: service builder; src/business.ts (filed place,
+  hours, service, products with price and stock; names a wrong or
+  empty field); imports carry .ts so the .mjs tools can load it.
+  typecheck passes, 15 tests pass.
+- tools/lib/site-build/facts-ld.mjs: writes those facts into built
+  pages and runs the validator over every structured data block.
+  Joined to the whole-site build and the one-page build.
+- FAQPage and BreadcrumbList in site-layer.mjs come from schema-ld.
+- site-build-rounds and site-build-org tests: 16 pass. No other
+  tools tests were run after the change.
+
+Still to do
+1. Tests for facts-ld.mjs, with planted faults.
+2. Client's settings screen: an optional place and hours section
+   (commerce-settings.ts, read-form.ts, settings-form.tsx), new
+   lines in held.json and held-list.json; allow a client with no
+   booking and no shop in commerce-doors.ts.
+3. Host: file the facts beside the order as order.siteFacts before
+   the build step (runner-orders.ts).
+4. Shop and booking pages: the same nodes, and en/ar links.
+5. Blog posts (site-blog render.ts): Article from the post.
+6. Live run on the host with a real database and a restart; the
+   full checks (gen:check, tsc of touched packages, tools tests).
+
+Until 2 and 3 are done no order carries siteFacts, so built sites
+gain no new business, service or product nodes.

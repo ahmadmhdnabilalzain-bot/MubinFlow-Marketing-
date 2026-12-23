@@ -20,7 +20,7 @@ describe("filed business facts", () => {
     expect(factFaults(good)).toEqual([]);
     const nodes = [businessNode("Shop", good.place!, AT, AT.base),
       serviceNode(good.service!, "We advise.", AT,
-        `${AT.base}#business`),
+        { "@id": `${AT.base}#business` }),
       productNode(good.products![0]!, AT, "Shop")];
     expect(validate({ "@graph": nodes }).findings.filter((f) =>
       f.level !== "recommended")).toEqual([]);

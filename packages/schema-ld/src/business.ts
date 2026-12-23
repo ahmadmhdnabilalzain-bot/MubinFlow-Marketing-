@@ -104,12 +104,12 @@ export function businessNode(name: string, p: FiledPlace, at: At,
   return named(n, `${at.base}#business`);
 }
 
-/** `providerId` is the node that offers it. */
+/** `provider` is who offers it: a reference or a node of its own. */
 export function serviceNode(name: Words, description: string, at: At,
-  providerId: string): Node {
+  provider: object): Node {
   const n = service({ lang: at.lang, name, description });
   return { ...named(n, `${at.base}#booked-service`),
-    provider: { "@id": providerId } };
+    provider };
 }
 
 export function productNode(p: FiledProduct, at: At,

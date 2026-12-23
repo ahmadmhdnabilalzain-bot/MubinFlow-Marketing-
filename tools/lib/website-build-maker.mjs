@@ -45,6 +45,7 @@ import { claimTextFaults } from './web-claims.mjs';
 import { hasSiteDocs } from './site-build/inputs.mjs';
 import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
+import { filedFactsOf, writeFacts } from './site-build/facts-ld.mjs';
 import { inBuild } from './site-build/swap.mjs';
 import { leaveOut } from './site-build/prune.mjs';
 import { paidOnce } from './website-paid.mjs';
@@ -230,6 +231,9 @@ export function buildMaker(deps = {}) {
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: 'website-build: the order holds no filed concept' };
+    const filed = filedFactsOf(ctx.order);
+    if (filed.faults.length) return { ok: false, code: 'failed',
+      message: `website-build: ${filed.faults.join('; ')}` };
     const site = hasSiteDocs(ctx.order);
     const has = deps.live ? buildInputs(ctx.order, c, deps) : {};
     if (has.refusal) return { ok: false, code: 'not-connected',
@@ -367,6 +371,12 @@ export function buildMaker(deps = {}) {
         heroAlt: `${name} hero picture` } : {}) });
     const layer = made.spec ? applyTechnicalLayer(out, made.spec) : null;
     if (!made.spec) applyPageBasics(out);
+    const lang = /<html[^>]*\blang="ar/i.test(page) ? 'ar' : 'en';
+    const said = writeFacts(out, { origin: made.spec?.origin, brand: name,
+      facts: filed.facts }, [{ file: 'index.html', key: 'home', lang,
+      url: '/' }]);
+    if (said.size) return { ok: false, code: 'failed', message:
+      `website-build: ${[...said.values()].flat().join('; ')}` };
     // W-WEB-FIX-SITE: fonts, icons, pictures, repairs, headers
     // (deps.harden: false or a stand-in, for a test that has no browser)
     const harden = deps.harden === false ? null : deps.harden
