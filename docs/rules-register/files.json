@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 18,
+   "rules": 16,
    "kinds": "all",
    "words": [
-    "message of each session, never a pushed file (public ",
-    "repository). ⏎ pushed: make, core. Sent back with ",
-    "corrections: rules (a person must be"
+    "session, never a pushed file (public repository). ⏎ step ",
+    "recorded on our two orders must open the guides of its own ",
+    "work,"
    ],
    "check": "review",
    "reasonKey": "guidance",
