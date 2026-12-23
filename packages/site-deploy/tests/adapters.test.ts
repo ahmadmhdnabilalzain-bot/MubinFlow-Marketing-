@@ -52,7 +52,8 @@ describe("vercel", () => {
 describe("netlify", () => {
   it("uploads only the files it is asked for, as a draft first", async () => {
     const { http, seen } = scripted(
-      on("GET", "/deploys?per_page=1", reply(200, [{ id: "d_old" }])),
+      on("GET", "/sites/site-demo",
+        reply(200, { published_deploy: { id: "d_old" } })),
       on("POST", "/restore", reply(200, {})),
       on("POST", "/sites/site-demo/deploys", (r) => reply(200, {
         id: "d_new", deploy_ssl_url: "https://d--demo.example",
@@ -122,6 +123,8 @@ describe("wordpress", () => {
     });
   it("deploys as draft on staging and publish live; rolls back", async () => {
     const { http, seen } = scripted(
+      on("GET", "pages?slug=mf-staging-home", reply(200, [])),
+      on("POST", "/pages", reply(201, { id: 9, link: "https://x/s" })),
       on("GET", "pages?slug=home", reply(200, [{ id: 7 }])),
       on("PUT", "pages/7", reply(200, { id: 7, link: "https://x/home" })));
     const r = await withHost(opts(http), hostRef("wordpress"), async (a) => {
@@ -134,9 +137,11 @@ describe("wordpress", () => {
     });
     ok(r);
     const puts = seen.filter((x) => x.method === "PUT");
-    expect(JSON.parse(String(puts[0]?.body))["status"]).toBe("draft");
-    expect(JSON.parse(String(puts[1]?.body))["status"]).toBe("publish");
-    expect(JSON.parse(String(puts[2]?.body))["content"]).toBe("<p>old</p>");
+    const posted = seen.find((x) => x.method === "POST");
+    expect(JSON.parse(String(posted?.body))).toMatchObject(
+      { slug: "mf-staging-home", status: "draft" });
+    expect(JSON.parse(String(puts[0]?.body))["status"]).toBe("publish");
+    expect(JSON.parse(String(puts[1]?.body))["content"]).toBe("<p>old</p>");
     expect(seen[0]?.headers["authorization"]).toMatch(/^Basic /);
     expect(seen[0]?.url).not.toContain(KEY);
   });

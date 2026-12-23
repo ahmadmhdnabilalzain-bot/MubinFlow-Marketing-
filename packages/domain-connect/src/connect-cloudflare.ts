@@ -97,7 +97,11 @@ async function grantOf(d: CloudflareDeps, i: CloudflareInput,
   const held = { ...g, secretRef: ref };
   const saved = held.secretRef === had?.secretRef ? { ok: true }
     : await saveGrant(d.env, held);
-  return saved.ok ? held : null;
+  if (!saved.ok) return null;
+  if (had?.secretRef && had.secretRef !== ref) {
+    await forget(d, i, had.secretRef);
+  }
+  return held;
 }
 
 async function change(d: CloudflareDeps, cf: Cf, zone: string,

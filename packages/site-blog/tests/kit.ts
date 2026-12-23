@@ -96,7 +96,8 @@ export const passAll = Object.fromEntries(PRE_LAUNCH.map((c) =>
 /** The goLive input apart from the files, with a client release for the
  * plan hash given (none when `planHash` is undefined). */
 export function live(planHash?: string) {
-  return { host: hostRef, backup: { files: [], notes: [], limits: [],
+  return { host: hostRef, config: null,
+    backup: { files: [], notes: [], limits: [],
     liveRef: "dpl_old" }, record: { takenAt: "2026-12-20T05:30:00Z",
     hash: "h", fileCount: 0, limits: [], liveRef: "dpl_old",
     rehearsal: { state: "platform-rollback" as const } },

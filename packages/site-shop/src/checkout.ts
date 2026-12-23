@@ -3,6 +3,7 @@
 // client has given the refund rule and the delivery fee for the emirate.
 import type { Catalog } from "./catalog";
 import { arabicDigits, findCardData } from "./card-guard";
+import { MAX_QTY } from "./cart";
 import {
   EMIRATES, fail, ok, type Buyer, type Cart, type Emirate, type Order,
   type Policy, type Result,
@@ -50,7 +51,14 @@ export function policyReady(policy: Policy, emirate: Emirate): Result<true> {
 /** Prices each line from the catalogue; refuses what is not in stock. */
 function priceLines(cart: Cart, catalog: Catalog): Result<Order["lines"]> {
   const lines: Order["lines"] = [];
+  // the cart comes back from the browser: nothing in it is taken on trust
+  const seen = new Set<string>();
   for (const l of cart.lines) {
+    if (!Number.isInteger(l.qty) || l.qty < 1 || l.qty > MAX_QTY
+      || seen.has(l.productId)) {
+      return fail("bad-qty", `${l.productId}: not a usable count`);
+    }
+    seen.add(l.productId);
     const p = catalog.products.get(l.productId);
     if (!p || l.qty > p.stock) {
       return fail("no-stock", `${l.productId} is no longer available`);
