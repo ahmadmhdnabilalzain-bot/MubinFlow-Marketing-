@@ -3444,6 +3444,10 @@
  ],
  "leftOut": [
   {
+   "match": "org/sector-bar.json",
+   "why": "the list of sector references; its guides are pool files (5af)"
+  },
+  {
    "match": "org/library-approved.json",
    "why": "the record of designs let in, read by a check (5ad)"
   },
