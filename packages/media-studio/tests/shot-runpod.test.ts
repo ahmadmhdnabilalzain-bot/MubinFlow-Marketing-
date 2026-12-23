@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { coffeeShot } from "@payroll/marketing-studio-three-d";
 import { routeShot } from "../src/route-shot";
 import { runpodShotEngine, runpodShotGuard } from "../src/runpod-shot";
+import { SHOT } from "./kit";
 
 const fake = (log: string[]) => ({ name: "blender" as const,
   available: async () => ({ ok: true }),
@@ -14,8 +15,7 @@ const fake = (log: string[]) => ({ name: "blender" as const,
     throw new Error("fake runpod renderer reached"); } });
 const input = (opts: object): any => ({
   work: mkdtempSync(path.join(tmpdir(), "rp-")), mode: "stills",
-  times: [0], files: [], opts, source: JSON.stringify(
-    coffeeShot({ width: 270, height: 480, seconds: 1 }, 1)),
+  times: [0], files: [], opts, source: SHOT,
   limits: { maxSeconds: 60, maxFrames: 2000, jobMs: 60_000,
     maxFileBytes: 50_000_000 } });
 

@@ -16,13 +16,13 @@ export type Seeded = { copied: string[]; skipped: string[] };
  * modelling scripts, built models and renders of them. The starter's
  * camera, loading, lighting and physics code is still copied. */
 export const DRAWN_FILES: Record<string, RegExp> = {
-  "blender-products-starter":
-    /^(blender\/(bottle|lantern|phone|build|textures)\.py|public\/(models|posters)\/)/,
+  "blender-products-starter": new RegExp("^(blender/(bottle|lantern|phone|"
+    + "build|textures)\\.py|public/(models|posters)/)"),
   "cap-physics-starter": /^src\/(pile-example\.js|lib\/items\.js)$/,
   "cap-perf-starter": /^public\/poster-\w+\.webp$/,
   "cap-depth-starter": /^public\/art\//,
-  "spatial-starter":
-    /^(public\/stills\/|src\/scene\/(GlassShards|FragmentField|shardGeometry)\.tsx?$)/,
+  "spatial-starter": new RegExp("^(public/stills/|src/scene/(GlassShards|"
+    + "FragmentField|shardGeometry)\\.tsx?$)"),
 };
 const WHY = "objects are never drawn in code: ask the picture seat for a "
   + "generated picture or film, or use a supplied 3D model";
@@ -33,6 +33,12 @@ export function drawnFile(path: string): boolean {
   const at = parts.findIndex((p) => Object.hasOwn(DRAWN_FILES, p));
   return at >= 0 && DRAWN_FILES[parts[at]!]!.test(parts.slice(at + 1)
     .join("/"));
+}
+
+/** Whether a starter's file may be copied under this name. */
+function usable(rel: string): boolean {
+  try { segmentsOf(rel); } catch { return false; }
+  return !/(^|\/)(node_modules|dist)(\/|$)/.test(rel);
 }
 
 /** Copies the files under `from` (`<skill>/<dir>`) into `to`. */
@@ -53,6 +59,7 @@ export function seed(tree: WorkspaceTree, packs: PackSource, from: string,
   if (!take.length) {
     throw new WorkspaceRefusal("bad-input", `${from} is refused: ${WHY}`);
   }
+  const L = WORKSPACE_LIMITS;
   const big = take.find((f) => f.bytes > L.maxSeedFileBytes);
   const sum = take.reduce((n, f) => n + f.bytes, 0);
   if (big || sum > L.maxSeedBytes) {

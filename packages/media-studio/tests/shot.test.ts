@@ -18,6 +18,19 @@ d("a shot on the studio", () => {
     expect(o.measures.frameRate).toBeCloseTo(10, 0);
   }, 300_000);
 
+  it("refuses a model the engine would draw from shapes", async () => {
+    const { media, files } = rig();
+    for (const model of [{ kind: "box", size: [4, 4, 4] },
+      { kind: "can", radius: 3, height: 9 }, { kind: "bean" }]) {
+      const shot = JSON.parse(SHOT);
+      shot.objects[0].model = model;
+      const source = await store(files, "shot", JSON.stringify(shot));
+      const r = await media.renderPiece(CLIENT, { piece: "s1",
+        route: "shot", source, mode: "final" });
+      expect(r.ok === false && r.message).toContain("drawn from shapes");
+    }
+  }, 60_000);
+
   it("refuses a shot in the 3D package's words", async () => {
     const { media, files } = rig();
     const bad = JSON.stringify({ ...JSON.parse(SHOT), version: 2 });
