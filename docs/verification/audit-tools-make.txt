@@ -1,0 +1,21 @@
+Audit of tools/ (making code): live scenario, run 23 December 2026.
+Real flow code and the real usage gateway with its cap; stand-in model
+answers; no paid call, no live service, USD 0.
+
+Card path, one scratch paid order:
+- an unreadable ranking answer stops the step; the next run asks again
+  and files the cards.
+- with the job's cap at USD 0.0001 the gateway refuses the picture
+  calls; no card try is counted.
+- with the cap raised the same step passes; 5 pictures bought for 5
+  cards.
+Picture remake:
+- a refused call returns "not sent"; no remake try and no model try is
+  recorded.
+
+Tests (node --import tsx --test):
+- audit-*.test.mjs of this scope: 16 passed.
+- card, cards, concept-cards, gen-loop, picture and logo test files
+  passed, except the call-site list check of gen-loop-scan.test.mjs.
+- captions.test.mjs passed with tools/py/requirements.txt installed.
+- line length check passed.
