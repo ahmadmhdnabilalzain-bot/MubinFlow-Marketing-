@@ -1,7 +1,7 @@
 // The no-model rebuild (W-WEB-FIX-SITE): a committed build is rebuilt
 // from its own page with the build's steps; a second run changes
 // nothing, and the folder passes the site QA gate and its file checks.
-import test from 'node:test';
+import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
