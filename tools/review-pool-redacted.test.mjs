@@ -75,37 +75,74 @@ test("one other change refuses the batch and names the file", async () => {
   assert.deepEqual(loadIngests(r), []);
 });
 
+const SARA = ["Sara Vale"];
+
 test("a placeholder cannot carry any other edit in with it", () => {
   const was = "Our lawyer Sara Vale answers in one day.";
-  assert.ok(onlyRedacted(was, "Our lawyer [Lawyer A] answers in one day."));
-  assert.ok(onlyRedacted(was, "Our lawyer [Lawyer A] answers\n  in one day."));
+  const ok = (now) => onlyRedacted(was, now, SARA);
+  assert.ok(ok("Our lawyer [Lawyer A] answers in one day."));
+  assert.ok(ok("Our lawyer [Lawyer A] answers\n  in one day."));
   for (const now of ["Our lawyer [Lawyer A] answers in one hour.",
     "Our [Lawyer A] answers in one day.", "Our lawyer [phone] answers in "
-    + "one day.", "Our lawyer [Lawyer A] in one day."]) {
-    assert.equal(onlyRedacted(was, now), false, now);
+    + "one day.", "Our lawyer [Lawyer A] in one day.",
+    "Our lawyer [Lawyer A] answers in oneday."]) {
+    assert.equal(ok(now), false, now);
   }
 });
 
-test("a name takes no neighbouring word with it", () => {
+test("only the listed name may go, in both languages", () => {
+  const names = [...SARA, "سارة الوادي"];
   for (const [was, now] of [
-    // a day, a place and a sentence's first word beside the name
     ["We met Sara Vale Monday.", "We met [Founder]."],
+    ["Sara Vale Invoice 40", "[Founder] 40"],
     ["Sara Vale Dubai office", "[Founder] office"],
     ["Then Ask Sara Vale today.", "Then [Founder] today."],
-    // across a sentence's end, and across a paragraph
     ["by Sara Vale. Prices rise.", "by [Founder] rise."],
-    ["by Sara Vale\n\nPricing\n\nIt rose.", "by [Founder]\n\nIt rose."],
-    // a word the file also writes small is an ordinary word
     ["Sara Vale Clinic. The clinic opens.", "[Founder]. The clinic opens."],
+    ["by Sara Vale\n\nPricing\n\nIt rose.", "by [Founder]\n\nIt rose."],
+    ["دفعت سارة الوادي فاتورة اليوم", "دفعت [Founder] اليوم"],
+    ["قالت سارة الوادي. الأسعار ثابتة", "قالت [Founder] ثابتة"],
   ]) {
-    assert.equal(onlyRedacted(was, now), false, was);
+    assert.equal(onlyRedacted(was, now, names), false, was);
   }
+  assert.ok(onlyRedacted("Sara Vale Invoice 40", "[Founder] Invoice 40",
+    names));
+  assert.ok(onlyRedacted("دفعت سارة\nالوادي فاتورة", "دفعت [Founder] فاتورة",
+    names));
+});
+
+test("a half-done redaction is refused", () => {
+  const names = [...SARA, "سارة الوادي"];
+  for (const [was, now] of [
+    ["Sara Vale and Sara Vale met.", "[Founder] and Sara Vale met."],
+    ["Call Sara Vale. SARA VALE is in.", "Call [Founder]. SARA VALE is in."],
+    ["Ask Sara Vale of Sara\nVale.", "Ask [Founder] of Sara\nVale."],
+    ["سارة الوادي ثم سارة الوادي", "[Founder] ثم سارة الوادي"],
+  ]) {
+    assert.equal(onlyRedacted(was, now, names), false, was);
+  }
+  assert.ok(onlyRedacted("Sara Vale and Sara Vale met.",
+    "[Founder] and [Founder] met.", names));
+});
+
+test("with no list of names, no name may go", () => {
+  assert.equal(onlyRedacted("Ask Sara Vale.", "Ask [Founder]."), false);
 });
 
 test("a name with initials, a title or particles still passes", () => {
   for (const name of ["Sara Vale", "Dr. Sara A. Vale", "Omar bin Salem",
     "Sara al Vale"]) {
-    assert.ok(onlyRedacted(`Ask ${name} first.`, "Ask [Founder] first."),
-      name);
+    assert.ok(onlyRedacted(`Ask ${name} first.`, "Ask [Founder] first.",
+      [name]), name);
   }
+});
+
+test("the batch takes the names it is given", async () => {
+  const [r, base] = root();
+  put(r, B, OLD[B].replace("The clinic", "[Founder]"));
+  assert.equal((await go(r, base)).ok, false);
+  put(r, "lab/private/redacted-names.txt", "The clinic\n");
+  put(r, ".gitignore", "lab/private/\n");
+  const out = await go(r, base);
+  assert.doesNotMatch(out.lines.join("\n"), /changed by more than/);
 });

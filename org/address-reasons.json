@@ -29,13 +29,10 @@
     "souqkeepsakes.ae": "the invented shop of a test order"
   },
   "addresses": {
-    "john.smith@gmail.com": "made up for a test or a template",
-    "johnsmith@gmail.com": "made up for a test or a template",
-    "salma@gmail.com": "made up for a test or a template",
-    "t.u@gmail.com": "made up for a test or a template",
-    "tu@gmail.com": "made up for a test or a template",
-    "test.user@gmail.com": "made up for a test or a template",
-    "testuser@gmail.com": "made up for a test or a template",
+    "user@fcm.googleapis.com": "a test URL the push check refuses",
+    "salma@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "t.u@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "tu@gmail.com": "Gmail's own rules; Gmail cannot issue it",
     "q@yopmail.com": "made up for a test or a template",
     "x.person@mailinator.com": "made up for a test or a template",
     "med.kebdani@gmail.com": "a third party's licence line, kept as published",
@@ -53,6 +50,10 @@
     "noreply@anthropic.com": "a no-reply address in commit trailers",
     "connect@thedigitalnuts.com": "a rival's published business mailbox",
     "hello@seotechexperts.ae": "a rival's published business mailbox",
-    "moreinfo@mubinflow.com": "our own published business mailbox"
+    "moreinfo@mubinflow.com": "our own published business mailbox",
+    "j.doe@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "jdoe@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "an-invented.user@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "an-inventeduser@gmail.com": "Gmail's own rules; Gmail cannot issue it"
   }
 }

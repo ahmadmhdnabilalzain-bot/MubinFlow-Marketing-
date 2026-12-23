@@ -83,7 +83,8 @@ export async function ingest(opts) {
       prefixChanged: prefixChanges(before.prefix, after.prefix)
         .map((c) => c.service) };
     if (refusal || opts.dry) j.restore();
-    if (refusal && place.inRepo) stash(root, place, incoming);
+    // a dry run only looks: the author's file is never touched by it
+    if (refusal && place.inRepo && !opts.dry) stash(root, place, incoming);
     if (!refusal && !opts.dry) addRecord(root, record);
     return { ok: !refusal, dry: !!opts.dry, lines, record };
   } catch (e) { j.restore(); throw e; }

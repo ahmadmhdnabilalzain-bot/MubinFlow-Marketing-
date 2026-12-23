@@ -13,14 +13,38 @@ The owner named the least he expects of a client's website in each
 sector: `org/sector-bar.json`. Our agents must know what those sites do
 and how, and no site of ours may be weaker.
 
-## Study lanes (`study-a`, `study-b`, `study-c`)
+## Study lanes
 
-- `study-a`: gaming, automotive, real estate, luxury.
-- `study-b`: finance, tech, healthcare, energy.
-- `study-c`: food, museums, climate; then the trades of UAE clients the
-  list does not name: beauty and salons, retail and e-commerce, law and
-  professional services, contracting and fit-out, schools and nurseries,
-  events, logistics. For those find five sites each of the same class.
+- `study-a`: gaming, automotive.
+- `study-b`: tech, finance (Igloo is done).
+- `study-c`: food, museums, climate; then `any-site.md` (below).
+- `study-d`: real estate, luxury.
+- `study-e`: healthcare.
+- the visitor session (claude/w-site-visitor): energy.
+- `second-look`: see its own section below.
+
+The trades of UAE clients that the owner's list does not name (beauty,
+retail, law, contracting, schools, events, logistics) wait until his 54
+are done; until then `any-site.md` is their bar.
+
+The model for depth is the Igloo study (claude/w-site-visitor,
+`skills/taste/library/websites/igloo-inc.md`): the same 21 numbered
+headings in the same order.
+
+Money: a graphics machine is about USD 0.90 to 1.40 an hour, and Gemini
+watching costs more than the machine. Look at the frames yourself for
+everything a still can show; send Gemini only what needs time or ears:
+at most six minutes a site, cut to the arrival, the changes and the
+sound, at 4 frames a second. End the machine whenever you only write.
+Every recording and kept frame goes into the store with `keep` before
+the machine ends. A site is finished when its study is at full depth,
+pushed, and `kept <site>` lists its files; write "ready for the second
+look" in the commit line then, and do not edit that study afterwards.
+
+The full list of what a study holds, how it is kept and the second look
+are in `docs/briefs/attachments/site-study-list.md` (rule 5aj). It
+stands above the shorter list in steps 2 and 4. A site already visited
+is visited again for what that list asks and the notes do not have.
 
 For every reference:
 
@@ -35,7 +59,7 @@ For every reference:
    speed): wait through the loading, press enter, turn sound on, move
    the pointer slowly over the scene, scroll at a reader's pace and back
    up, open the menu and go through it, hover every kind of button,
-   open at least three inner pages, drag or play what can be dragged or
+   open one page of every kind, drag or play what can be dragged or
    played, reach the contact or buying step (send nothing, buy nothing).
    Decide each next move from what you see. Then the same on a phone
    size. A site that refuses automated visits is left alone: no way
@@ -68,6 +92,25 @@ Then the guides, filed through `node tools/pool.mjs ingest`:
 
 Study only. Copy no code, model, picture, text or layout; keep captures
 out of the repository; describe in your own words.
+
+## Lane `second-look`
+
+You wrote none of the studies. Base: `claude/dazzling-meitner-68qe52`
+with `claude/w-site-visitor` merged. For every study marked "ready for
+the second look" on the lanes' branches (Igloo first): fetch its files
+with `kept fetch`; look through the frames and the recordings from start
+to end BEFORE reading the study and write your own notes: every scene in
+order, its first and last frame, what moves, colours, words, buttons.
+Then read the study against your notes and against each of the 21 points
+and "How deep". Correct what is wrong, add what is missing when the
+recording shows it, and check every number you can count on frames. What
+the recording does not show is visited again (rent a machine once for
+several sites). End with a short table in the study, "Second look": date,
+what was corrected, what stays unseen. Only then set `studied` in
+`org/sector-bar.json`. A study that is thin is not repaired quietly:
+list it in your report with what it lacks. Take the lanes' study files
+over by merging their branches, never by copying text. Same money rules.
+Look for newly finished studies every 15 minutes until all are in.
 
 ## Lane `wire`
 

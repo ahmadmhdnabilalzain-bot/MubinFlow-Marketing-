@@ -36,4 +36,19 @@ describe("a port call that fails inside", () => {
     expect(logged).not.toContain("sk_live");
     expect(logged).not.toContain("words");
   });
+
+  it("keeps the frames whatever the message is", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const short = marketingGuard({
+      async empty() { throw new Error(""); },
+      async tiny() { throw new Error("a"); },
+      async odd() { throw new Error("at sk_live_x (row 1:2)"); },
+    }, "invalid-input");
+    await short.empty();
+    await short.tiny();
+    await short.odd();
+    const logged = warn.mock.calls.flat() as string[];
+    for (const l of logged) expect(l).toContain("port-cause.test.ts:");
+    expect(logged.join()).not.toContain("sk_live");
+  });
 });

@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 19,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "accepts it before anything more is made. Never say ",
@@ -24836,6 +24836,21 @@
    ]
   },
   {
+   "id": "packages/engine/src/marketing/gulf-calendar-check-plan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// opening lifts a holiday, never a day the plan itself ",
+    "removes"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/engine/src/marketing/gulf-calendar-check.ts",
    "rules": 1,
    "kinds": "all",
@@ -24862,6 +24877,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/gulf-calendar-moving.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* a person, never by a plan being checked. None is ",
+    "recorded yet. */ ⏎ /** A moon sighting moves a day this ",
+    "far from the table at most. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/announcement-guard.test.ts"
    ]
   },
   {
@@ -25530,6 +25559,21 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/audit-time.test.ts"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/schedule-check.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* Announcements come from the record, never from the plan. ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
