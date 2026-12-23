@@ -43,8 +43,8 @@ const FAULTS = [
     'if (i.approved?.fingerprint !== fingerprint) return stop(',
     'if (false) return stop('],
   ['publishes past a file it emptied', 'src/switch/engine.ts',
-    'if (await mendHalf(i) === "lost") return EMPTY;\n    const seen',
-    'await mendHalf(i);\n    const seen'],
+    'if (await mendHalf(i) === "lost") return EMPTY;\n    const left',
+    'await mendHalf(i);\n    const left'],
   ['counts a staged release as live', 'src/adapters/vercel.ts',
     'return s !== "STAGED";', 'return true;'],
 ];

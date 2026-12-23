@@ -87,11 +87,11 @@ it("leaves a build of theirs that was never live where it is", async () => {
   const host = fakePlatform("vercel", DOMAIN);
   let own = "";
   const i = inputOf("vercel", async (r) => {
-    const res = await host.http(r);
+    // ready before ours is, so it is within the time that is looked at
     if (!own && goingLive("vercel", r)) {
       own = host.byClient("<html>STAGED", true);
     }
-    return res;
+    return host.http(r);
   });
   await ok(i);
   expect(host.state.live).not.toBe(own);
