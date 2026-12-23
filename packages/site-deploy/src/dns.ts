@@ -3,6 +3,7 @@
 // and after, any break a stop with the zone put back. Ownership,
 // contacts, transfer and the authorisation code are not here at all.
 import { type Answer, ok, refuse } from "./answer";
+import { HostError } from "./adapter";
 import { checkRelease, hashOf, type ReleaseRecord } from "./release";
 
 export type DnsRecord = {
@@ -91,18 +92,35 @@ async function run(p: DnsProvider, zone: string, cs: Change[]) {
   }
 }
 
+/** Everything a record says, so a changed time to live, priority or
+ * proxy setting is put back too. */
+const whole = (r: DnsRecord) =>
+  JSON.stringify([key(r), r.ttl, r.priority ?? null, r.proxied ?? null]);
+
 /** Puts a zone back to a snapshot: removes extra records, recreates
  * missing ones, restores changed ones. */
 export async function restoreZone(p: DnsProvider, s: Snapshot) {
   const now = await p.list(s.zone);
-  const want = new Map(s.records.map((r) => [key(r), r]));
+  const want = new Set(s.records.map(whole));
   for (const r of now) {
-    if (!want.has(key(r)) && r.id) await p.remove(s.zone, r.id);
+    if (!want.has(whole(r)) && r.id) await p.remove(s.zone, r.id);
   }
-  const have = new Set(now.map(key));
+  const have = new Set(now.map(whole));
   for (const r of s.records) {
-    if (!have.has(key(r))) await p.create(s.zone, r);
+    if (!have.has(whole(r))) await p.create(s.zone, r);
   }
+}
+
+/** A change that stopped part way: the zone goes back to the copy. */
+async function stopped(p: DnsProvider, s: Snapshot, e: unknown) {
+  const why = e instanceof HostError ? e.message : "fault";
+  try { await restoreZone(p, s); } catch {
+    return refuse("zone-not-restored", `the change stopped (${why}) and `
+      + "the zone could not be put back: restore it from the copy",
+    "triage");
+  }
+  return refuse("change-failed", `the change stopped (${why}); the zone `
+    + "is put back", "triage");
 }
 
 /** Mail records present before and not after, or changed. */
@@ -130,6 +148,10 @@ export async function applyPlan(
     return refuse("zone-changed-since-copy", "the zone changed after the "
       + "copy was taken; copy it again and show the plan again", "retry");
   }
+  if (i.snap.zone !== i.plan.zone || i.snap.hash !== i.plan.base) {
+    return refuse("copy-not-the-plans", "the copy is not the one the plan "
+      + "was made from; make the plan again", "retry");
+  }
   const parts: [Change[], ReleaseRecord | undefined][] =
     [[i.plan.web, i.webRelease], [i.plan.mail, i.mailRelease]];
   for (const [cs, rel] of parts) {
@@ -138,8 +160,11 @@ export async function applyPlan(
     const r = checkRelease(rel, "change-dns-and-mail-records", h);
     if (!r.ok) return r;
   }
-  await run(p, i.plan.zone, [...i.plan.web, ...i.plan.mail]);
-  const after = await p.list(i.plan.zone);
+  let after: DnsRecord[];
+  try {
+    await run(p, i.plan.zone, [...i.plan.web, ...i.plan.mail]);
+    after = await p.list(i.plan.zone);
+  } catch (e) { return stopped(p, i.snap, e); }
   const planned = new Set(i.plan.mail.flatMap((c) => {
     const old = c.op === "create" ? undefined
       : i.snap.records.find((r) => r.id === c.id);

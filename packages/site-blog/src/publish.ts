@@ -30,7 +30,7 @@ export type Published = {
 export async function publishBlog(
   o: DeployOptions, i: PublishInput,
 ): Promise<Answer<Published>> {
-  const planned = planBlog(i.site, i.posts, i.siteFiles);
+  const planned = planBlog(i.site, i.posts, i.siteFiles, i.live);
   if (!planned.ok) return planned;
   const { plan } = planned;
   const dir = rtlProblems(i.site, i.posts, plan.files);

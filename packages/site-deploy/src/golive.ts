@@ -3,7 +3,8 @@
 // test, watch, and a rollback the moment a check fails.
 import { type Answer, ok, refuse } from "./answer";
 import {
-  type Backup, type Deployed, type HostAdapter, HostError, type SiteFile,
+  type Backup, type Deployed, type HostAdapter, HostError, PartialDeploy,
+  type SiteFile,
 } from "./adapter";
 import { type BackupRecord, isFresh } from "./backup";
 import { type DeployOptions, type HostRef, withHost } from "./credential";
@@ -159,7 +160,12 @@ export async function goLive(
   const served = await formCheck(o.http, i, forms);
   if (!served.ok) return served;
   return withHost(o, i.host, async (a) => {
-    const d = await a.deploy(i.files, "live");
+    let d: Deployed;
+    try { d = await a.deploy(i.files, "live"); } catch (e) {
+      if (!(e instanceof PartialDeploy)) throw e;
+      return putBack(a, i, e.deployed,
+        [`the deploy stopped part way: ${e.message}`]);
+    }
     const bad = [...await smokeTest(o.http, i.smoke),
       // the live address must reach the same handler
       ...await formServerFaults(o.http, i.smoke.base, forms, i.formKey),
