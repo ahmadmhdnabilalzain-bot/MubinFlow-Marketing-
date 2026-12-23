@@ -1330,5 +1330,14 @@
    "docs/history/chat-lead2-2026-12-23.md"
   ],
   "why": "a one-time order: the record holds the comparison again"
+ },
+ {
+  "id": "5ar",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/lead-notes.md"
+  ],
+  "why": "the bar is noted; the film upgrade and its test follow"
  }
 ]

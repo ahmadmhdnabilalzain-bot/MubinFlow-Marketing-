@@ -4925,3 +4925,12 @@ The owner's words are in
   till we finish", then "I meant the competitor". So the record keeps the
   competitor he named and the comparison he was given, until the work is
   finished. Keys, private details and client names still stay out.
+- **5ar** (2026-12-23) Owner, sharing 21 films in his Dropbox: they "are
+  basically the standards for us in terms of the quality, editing, vfx,
+  sfx"; "tell me honestly what we need to upgrade to let our agents create
+  these. all these were created with claude, muse 2, nano banana 3 and
+  blender"; "so there is no excuse for us not to be able to have this
+  standard". So these films are the bar for every film we make; Google
+  Flash watches them (4ox, 4ud), and what our film making lacks beside
+  them is closed. The films are other people's: study only, never in
+  this repository, never copied (4pk).

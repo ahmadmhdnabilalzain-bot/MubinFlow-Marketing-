@@ -29589,6 +29589,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ar",
+   "source": {
+    "ledger": "5ar",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"are basically the standards for us in terms of the ",
+    "quality, editing, vfx, sfx\""
+   ],
+   "applies": [
+    "3D",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "the bar is noted; the film upgrade and its test follow"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

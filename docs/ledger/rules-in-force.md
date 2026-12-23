@@ -2107,3 +2107,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5aq: Owner, on the lead taking a competitor's name, link and comparison out of
   the public chat record: "dont take anyone out. till we finish", then "I meant
   the competitor".
+- 5ar: they "are basically the standards for us in terms of the quality,
+  editing, vfx, sfx"; "tell me honestly what we need to upgrade to let our
+  agents create these.
