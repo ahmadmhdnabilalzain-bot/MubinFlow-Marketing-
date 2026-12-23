@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildSite } from '../lib/site-build/maker.mjs';
 import { workCache } from '../lib/site-build/work-cache.mjs';
+import { SCREENED } from './site-blocks-copy-a.mjs';
 import { AR, EN, PRICES, PROOF, SECTIONS } from './site-blocks-copy.mjs';
 
 const sharp = createRequire(new URL('../../packages/asset-pipe/'
@@ -53,13 +54,16 @@ const BODIES = {
       ink, 0.06) + bar(392 + i * 394, 800, 190, 56, i ? ink : accent))
       .join(''),
 };
+// a screen is shown once on a page: each object scene gets one of its own
+for (const id of SCREENED) BODIES[`for-${id}`] = BODIES.trend;
 export const SCREEN_IDS = Object.keys(BODIES);
 
 const screenSvg = ({ palette: [ink, paper, accent] }, id) => frame(ink,
   paper, accent, BODIES[id](ink, accent));
 
 // each block that shows a picture has its own: one is never shown twice
-const SHOWN = { bento: 'list', object: 'trend', story: 'week' };
+const SHOWN = { bento: 'list', object: 'trend', story: 'week',
+  ...Object.fromEntries(SCREENED.map((id) => [id, `for-${id}`])) };
 
 const md = (h1, lead, parts) => [`# ${h1}`, lead, ...parts].join('\n\n');
 

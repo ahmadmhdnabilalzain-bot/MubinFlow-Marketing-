@@ -1,0 +1,22 @@
+.blk-flipcards{overflow-x:clip}
+.blk-flipcards .bk-cards{display:grid;gap:1.5rem;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.blk-flipcards .bk-cards li{display:grid;gap:1rem;align-content:start}
+.blk-flipcards h3{margin:0;font-size:clamp(1.35rem,2vw,1.8rem)}
+.blk-flipcards .bk-flip{display:grid;gap:.5rem;perspective:1200px}
+.blk-flipcards .bk-flip p{margin:0;padding:var(--pad);
+border-radius:var(--bk-r);font-size:1.3rem;line-height:1.6}
+.blk-flipcards span{display:block;font-size:1rem;font-weight:600;
+margin-block-end:.5rem}
+.blk-flipcards .bk-front{background:var(--raised);color:var(--muted)}
+.blk-flipcards .bk-flip p.bk-back{background:var(--accent);
+color:var(--accent-ink);min-height:12rem}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-flipcards .bk-flip{gap:0;view-timeline-name:--bk-flip}
+.blk-flipcards .bk-flip p{grid-area:1/1;backface-visibility:hidden;
+animation:bk-fr both ease-in-out;animation-timeline:--bk-flip;
+animation-range:cover 18% cover 48%;min-height:14rem}
+.blk-flipcards .bk-flip p.bk-back{animation-name:bk-bk}}}
+@keyframes bk-fr{to{transform:rotateY(180deg)}}
+@keyframes bk-bk{from{transform:rotateY(-180deg)}}

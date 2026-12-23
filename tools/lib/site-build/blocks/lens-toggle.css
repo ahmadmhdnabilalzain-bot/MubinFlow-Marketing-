@@ -1,0 +1,32 @@
+.blk-lens-toggle{overflow-x:clip}
+.blk-lens-toggle .bk-toggle{display:flex;flex-wrap:wrap;gap:.5rem}
+.blk-lens-toggle input{position:absolute;opacity:0;pointer-events:none}
+.blk-lens-toggle label{cursor:pointer;min-height:52px;display:flex;
+align-items:center;padding:.5rem 1.75rem;border-radius:99px;
+background:var(--raised);font-weight:600;font-size:1.2rem}
+.blk-lens-toggle label:active{transform:scale(.985)}
+.blk-lens-toggle input:focus-visible+label{outline:3px solid var(--ink)}
+.blk-lens-toggle input:checked+label{background:var(--accent);
+color:var(--accent-ink)}
+.blk-lens-toggle .bk-answers{flex-basis:100%;margin-block-start:2rem}
+.blk-lens-toggle .bk-q{display:grid;gap:.75rem 3rem;padding-block:2rem;
+border-block-start:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.blk-lens-toggle h3{margin:0;font-size:1.3rem;color:var(--muted)}
+.blk-lens-toggle .bk-slot{perspective:900px}
+.blk-lens-toggle .bk-slot p{display:none;margin:0;max-width:none;
+font-size:clamp(1.8rem,4.4vw,3.75rem);font-weight:600;
+color:var(--ink)}
+html[lang=ar] .blk-lens-toggle .bk-slot p{line-height:1.6}
+.blk-lens-toggle .bk-w0:checked~.bk-answers .bk-a0,
+.blk-lens-toggle .bk-w1:checked~.bk-answers .bk-a1,
+.blk-lens-toggle .bk-w2:checked~.bk-answers .bk-a2{display:block}
+@media(min-width:56rem){
+.blk-lens-toggle .bk-q{grid-template-columns:4fr 8fr;align-items:center}}
+@media(prefers-reduced-motion:no-preference){
+.blk-lens-toggle .bk-slot p{animation:bk-roll .4s
+cubic-bezier(.2,.9,.25,1) both;transform-origin:50% 100%}
+@supports(animation-timeline:view()){
+.blk-lens-toggle .bk-q{animation:bk-up3 both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 30%}}}
+@keyframes bk-roll{from{transform:rotateX(-90deg);opacity:0}}
+@keyframes bk-up3{from{transform:translateY(2.5rem);opacity:.2}}

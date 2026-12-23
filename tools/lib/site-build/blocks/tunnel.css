@@ -1,0 +1,26 @@
+.blk-tunnel{overflow-x:clip}
+.blk-tunnel .bk-rooms{display:grid;gap:2rem;perspective:1000px}
+.blk-tunnel .bk-room{position:relative;display:grid;
+align-content:center;justify-items:start;padding:4rem var(--pad);
+min-height:26rem;border-radius:var(--bk-r);overflow:hidden;isolation:isolate;
+background:radial-gradient(70% 70% at 50% 50%,
+color-mix(in srgb,var(--accent) 30%,var(--raised)),var(--raised) 75%)}
+.blk-tunnel .bk-room::before,.blk-tunnel .bk-room::after{content:"";
+position:absolute;z-index:-1;inset:7%;border-radius:var(--bk-r);
+border:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.blk-tunnel .bk-room::after{inset:14%}
+.blk-tunnel h3{font-size:clamp(2.2rem,6vw,5rem);margin:0 0 1rem;
+max-width:16ch}
+.blk-tunnel p{font-size:1.25rem;margin:0;max-width:40ch;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-tunnel .bk-rooms{perspective:none}
+.blk-tunnel .bk-rooms>li{view-timeline-name:--bk-room;perspective:1000px}
+.blk-tunnel .bk-room{animation:bk-walk both linear;
+animation-timeline:--bk-room;animation-range:cover}
+.blk-tunnel .bk-room::before{animation:bk-walk2 both linear;
+animation-timeline:--bk-room;animation-range:cover}}}
+@keyframes bk-walk{0%{transform:translateZ(-600px);opacity:0}
+38%,66%{transform:none;opacity:1}
+100%{transform:translateZ(280px);opacity:.1}}
+@keyframes bk-walk2{from{transform:scale(.6)}to{transform:scale(1.25)}}

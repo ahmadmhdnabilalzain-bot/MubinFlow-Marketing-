@@ -1,0 +1,41 @@
+.blk-index-peek{overflow-x:clip}
+.blk-index-peek .bk-index-list{display:grid;gap:.25rem}
+.blk-index-peek .bk-entry{display:grid;gap:.5rem 1.5rem;padding:1.5rem 0;
+grid-template-columns:3rem 1fr;align-items:baseline;
+border-block-end:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.blk-index-peek .bk-no{color:var(--accent-text);
+font-variant-numeric:tabular-nums}
+.blk-index-peek h3{margin:0;font-size:clamp(1.8rem,3.6vw,3.2rem)}
+.blk-index-peek p{grid-column:2;margin:0;font-size:1.15rem}
+.blk-index-peek .bk-pic{grid-column:2;display:block;aspect-ratio:4/3;
+overflow:hidden;border-radius:var(--bk-r)}
+.blk-index-peek .bk-pic img{width:100%;height:100%;object-fit:cover}
+@media(min-width:60rem){
+.blk-index-peek .bk-index-list{position:relative;padding-inline-end:45%;
+min-height:30rem;perspective:1400px}
+.blk-index-peek .bk-index-list::after{content:"";position:absolute;
+inset-block:0;inset-inline-end:0;width:40%;border-radius:var(--bk-r);
+background:radial-gradient(90% 70% at 70% 20%,
+color-mix(in srgb,var(--accent) 50%,var(--raised)),var(--raised) 70%);
+transform:rotateY(calc(var(--dir) * -9deg))}
+.blk-index-peek .bk-entry p{opacity:.75}
+.blk-index-peek .bk-entry .bk-pic{position:absolute;inset-block-start:0;
+inset-inline-end:0;width:40%;height:100%;aspect-ratio:auto;z-index:1;
+opacity:0;transform:rotateY(calc(var(--dir) * -30deg)) scale(.92);
+transition:opacity .4s,transform .4s cubic-bezier(.2,.9,.25,1)}
+.blk-index-peek li:first-child .bk-pic{opacity:1;
+transform:rotateY(calc(var(--dir) * -9deg))}
+.blk-index-peek .bk-index-list:has(.bk-entry:is(:hover,:focus)) .bk-pic{
+opacity:0}
+.blk-index-peek .bk-index-list .bk-entry:is(:hover,:focus) .bk-pic{
+opacity:1;transform:rotateY(calc(var(--dir) * -9deg));z-index:2}
+.blk-index-peek .bk-entry:is(:hover,:focus) h3{color:var(--accent-text)}
+.blk-index-peek .bk-entry:is(:hover,:focus) p{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-index-peek h3{animation:bk-idx both ease-out;animation-timeline:view();
+animation-range:entry 0% cover 30%}}}
+@media(prefers-reduced-motion:reduce){
+.blk-index-peek .bk-pic{transition:none}}
+@keyframes bk-idx{from{transform:translateX(calc(var(--dir) * -3rem));
+opacity:.15}}

@@ -1,0 +1,36 @@
+.blk-dial{overflow-x:clip}
+.blk-dial .bk-clock{display:none}
+.blk-dial .bk-turns{display:grid;gap:1rem}
+.blk-dial .bk-turns li{padding:var(--pad);border-radius:var(--bk-r);
+background:var(--raised)}
+.blk-dial .bk-no{font-size:2.5rem;color:var(--accent-text);
+font-variant-numeric:tabular-nums}
+.blk-dial h3{font-size:clamp(1.8rem,3.2vw,2.8rem);margin:.5rem 0}
+.blk-dial p{font-size:1.2rem;margin:0}
+@media(min-width:56rem){
+.blk-dial .bk-dialbox{display:grid;grid-template-columns:5fr 7fr;
+column-gap:4rem;view-timeline-name:--bk-dial}
+.blk-dial .bk-clock{display:block;position:sticky;align-self:start;
+inset-block-start:calc(50vh - 13rem);width:26rem;max-width:100%;
+aspect-ratio:1}
+.blk-dial .bk-face{position:absolute;inset:0;border-radius:50%;
+background:radial-gradient(circle,var(--bg) 0 46%,transparent 46.5%),
+radial-gradient(circle at 50% 12%,
+color-mix(in srgb,var(--accent) 60%,var(--raised)),var(--raised) 65%);
+box-shadow:var(--bk-lift)}
+.blk-dial .bk-face i{position:absolute;inset:0;
+transform:rotate(calc(var(--i) * 360deg / var(--n)))}
+.blk-dial .bk-face i::before{content:"";position:absolute;
+inset-block-start:4%;inset-inline-start:calc(50% - .4rem);width:.8rem;
+height:.8rem;border-radius:50%;background:var(--ink)}
+.blk-dial .bk-clock em{position:absolute;inset-block-start:-1.5rem;
+inset-inline-start:calc(50% - 2px);width:4px;height:5rem;border-radius:4px;
+background:var(--accent)}
+.blk-dial .bk-turns li{min-height:24rem;display:grid;align-content:center;
+margin-block-end:2rem}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-dial .bk-face{animation:bk-spin both linear;
+animation-timeline:--bk-dial;animation-range:contain}}}
+@keyframes bk-spin{to{transform:rotate(calc(var(--dir) * -360deg
+* (var(--n) - 1) / var(--n)))}}

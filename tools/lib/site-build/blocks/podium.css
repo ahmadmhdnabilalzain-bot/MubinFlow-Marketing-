@@ -1,0 +1,30 @@
+.blk-podium{overflow-x:clip}
+.blk-podium .bk-podium{display:grid;gap:1rem;align-items:end;
+perspective:1500px}
+.blk-podium .bk-podium>li{padding:var(--pad);border-radius:var(--bk-r);
+background:var(--raised);
+border-block-start:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
+.blk-podium .bk-podium>li:last-child{background:radial-gradient(120% 60% at
+50% 0,color-mix(in srgb,var(--accent) 48%,var(--raised)),var(--raised) 75%);
+border-block-start:3px solid var(--accent);padding-block-end:4rem;
+box-shadow:var(--bk-lift)}
+.blk-podium h3{font-size:clamp(1.8rem,3.4vw,3rem);margin:0 0 2rem}
+.blk-podium dl{margin:0;display:grid;gap:1.5rem}
+.blk-podium dt{font-size:1rem;color:var(--muted)}
+.blk-podium dd{margin:0;font-size:1.3rem;}
+.blk-podium li:last-child dd{font-weight:600;font-size:1.55rem}
+.blk-podium li:last-child dt{color:var(--ink)}
+@media(min-width:48rem){
+.blk-podium .bk-podium{grid-auto-flow:column;grid-auto-columns:1fr}
+.blk-podium .bk-podium>li:last-child{grid-row:1;align-self:stretch}
+.blk-podium .bk-podium>li:not(:last-child){margin-block-start:4rem}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-podium .bk-podium{view-timeline-name:--bk-pod}
+.blk-podium .bk-podium>li{transform-origin:50% 100%;
+animation:bk-grow both ease-out;animation-timeline:--bk-pod;
+animation-range:entry 0% cover 40%}
+.blk-podium .bk-podium>li:last-child{
+animation-range:entry 30% cover 52%}}}
+@keyframes bk-grow{from{transform:rotateX(-62deg) translateY(4rem);
+opacity:.1}}

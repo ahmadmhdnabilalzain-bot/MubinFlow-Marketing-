@@ -1,0 +1,25 @@
+.blk-plinth{overflow-x:clip}
+.blk-plinth .bk-scene{margin:0;perspective:1800px;display:grid;
+justify-items:center;padding-block-start:2rem;isolation:isolate;
+background:radial-gradient(60% 55% at 50% 40%,
+color-mix(in srgb,var(--accent) 30%,var(--bg)),transparent 75%)}
+.blk-plinth .bk-turn{width:min(100%,46rem);grid-area:1/1;z-index:1;
+transform:rotateY(calc(var(--dir) * -13deg));margin-block-end:4rem}
+.blk-plinth img{width:100%;border-radius:var(--bk-r);
+border:1px solid var(--line)}
+.blk-plinth .bk-disc{grid-area:1/1;align-self:end;width:min(100%,56rem);
+aspect-ratio:5/1;border-radius:50%;
+background:radial-gradient(50% 50% at 50% 46%,
+color-mix(in srgb,var(--accent) 75%,var(--raised)),var(--raised) 70%);
+box-shadow:var(--bk-lift)}
+.blk-plinth .bk-feet{display:flex;flex-wrap:wrap;justify-content:center;
+gap:1rem 3rem;margin-block-start:3rem}
+.blk-plinth .bk-feet li{font-size:1.25rem;max-width:20rem;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-plinth .bk-scene{view-timeline-name:--bk-plinth}
+.blk-plinth .bk-turn{animation:bk-orbit both linear;
+animation-timeline:--bk-plinth;animation-range:cover}}}
+@keyframes bk-orbit{0%{transform:rotateY(calc(var(--dir) * -42deg))
+translateY(-3rem)}55%{transform:none}
+100%{transform:rotateY(calc(var(--dir) * 22deg))}}

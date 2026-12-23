@@ -14,10 +14,11 @@ import proof from './proof.mjs';
 import story from './story.mjs';
 import beforeAfter from './switch.mjs';
 import timeline from './timeline.mjs';
+import setA from './set-a.mjs';
 import { DIRECTIONS } from './direction.mjs';
 
 export const BLOCKS = Object.fromEntries([bento, compare, figures, object,
-  pricing, proof, story, beforeAfter, timeline].map((b) => [b.id, b]));
+  pricing, proof, story, beforeAfter, timeline, ...setA].map((b) => [b.id, b]));
 
 /** The block's content for these nodes, or null when it cannot be made.
  * `given`: { screen, filed }. */
@@ -84,8 +85,9 @@ export const BLOCK_SHAPES = 'A section may hold, under its paragraph, one '
   + 'never invent an item to fill one; the Arabic keeps the same shape, '
   + 'item for item):\n' + Object.values(BLOCKS)
   .filter((b) => !/the order/.test(b.copy))
+  // many designs read one shape: the writer is told each shape once
   .map((b) => `- ${b.copy.replace(/^"## " heading, (optional )?paragraphs, /,
-    '')};`).join('\n');
+    '')};`).filter((s, i, all) => all.indexOf(s) === i).join('\n');
 
 /** The block a section of a page composed in code is set in: decided by
  * the shape of its English list, so both languages take the same one.

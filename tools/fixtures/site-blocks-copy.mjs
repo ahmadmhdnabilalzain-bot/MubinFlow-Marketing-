@@ -3,6 +3,8 @@
 // a fact about anyone. Each entry is one "## " section in the shape its
 // block reads, in English and Arabic.
 
+import { sectionsA } from './site-blocks-copy-a.mjs';
+
 // every section opens with its 40 to 60 words, as the copy gate asks
 export const EN = 'These are stand-in words, written only to picture the '
   + 'layout. They describe no real business and state no real fact. A real '
@@ -24,6 +26,7 @@ const both = (en, ar, enBody = '', arBody = '') => ({
   ar: [`## ${ar}`, AR, arBody].filter(Boolean).join('\n\n') });
 
 export const SECTIONS = {
+  ...sectionsA({ en: EN, ar: AR }),
   story: both('From request to visit', 'من الطلب إلى الزيارة',
     parts([['Choose a time', 'Pick a free slot from the week. The page shows '
       + 'only what is still open.'], ['Get the confirmation',

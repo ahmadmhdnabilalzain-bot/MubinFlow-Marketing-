@@ -1,0 +1,30 @@
+.blk-faceoff{overflow-x:clip}
+.blk-faceoff .bk-duel{display:grid;gap:3rem}
+.blk-faceoff h3{text-align:center;font-size:clamp(1.4rem,2.6vw,2.2rem);
+margin:0 0 1rem}
+.blk-faceoff .bk-pair{display:grid;gap:.5rem}
+.blk-faceoff .bk-pair p{margin:0;padding:var(--pad);
+border-radius:var(--bk-r);font-size:clamp(1.25rem,2.2vw,1.9rem);
+max-width:none}
+.blk-faceoff .bk-pair span{display:block;font-size:1rem;font-weight:600;
+margin-block-end:.75rem}
+.blk-faceoff .bk-them{background:var(--raised);color:var(--muted)}
+.blk-faceoff .bk-pair p.bk-us{background:radial-gradient(120% 120% at 0 0,
+color-mix(in srgb,var(--accent) 82%,var(--accent-ink)),var(--accent) 60%);
+color:var(--accent-ink);box-shadow:var(--bk-lift);font-weight:600}
+@media(min-width:48rem){
+.blk-faceoff .bk-pair{grid-template-columns:1fr 1.15fr;gap:1rem;
+align-items:center}
+.blk-faceoff .bk-them{text-align:end;padding-block:2rem}
+.blk-faceoff .bk-pair p.bk-us{padding-block:3.5rem}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-faceoff .bk-duel li{view-timeline-name:--bk-duel;overflow-x:clip}
+.blk-faceoff .bk-them{animation:bk-left both cubic-bezier(.2,.9,.25,1);
+animation-timeline:--bk-duel;animation-range:entry 0% cover 40%}
+.blk-faceoff .bk-us{animation:bk-right both cubic-bezier(.2,.9,.25,1);
+animation-timeline:--bk-duel;animation-range:entry 0% cover 40%}}}
+@keyframes bk-left{from{transform:translateX(calc(var(--dir) * -60%))
+rotate(-4deg);opacity:0}}
+@keyframes bk-right{from{transform:translateX(calc(var(--dir) * 60%))
+rotate(4deg);opacity:0}}

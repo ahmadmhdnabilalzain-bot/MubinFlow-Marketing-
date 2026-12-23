@@ -1,0 +1,35 @@
+.blk-crosscurrent{overflow-x:clip}
+.blk-crosscurrent .bk-cross{display:grid;gap:0;overflow:clip;
+padding-block:4rem;margin-inline:calc(50% - 50vw)}
+.blk-crosscurrent .bk-band{display:flex;gap:3rem;justify-content:center;
+flex-wrap:nowrap;white-space:nowrap;padding:1.5rem 0;
+font-size:clamp(1.8rem,4.5vw,3.75rem);font-weight:600}
+.blk-crosscurrent .bk-band li{display:flex;align-items:center;gap:3rem}
+.blk-crosscurrent .bk-band li::after{content:"";width:.3em;height:.3em;
+border-radius:50%;background:currentColor;opacity:.45}
+.blk-crosscurrent .bk-b1{background:var(--accent);color:var(--accent-ink);
+transform:rotate(calc(var(--dir) * -3deg)) scale(1.04);position:relative;
+z-index:1;box-shadow:var(--bk-lift)}
+.blk-crosscurrent .bk-b2{background:var(--raised);
+transform:rotate(calc(var(--dir) * 3deg)) scale(1.04);margin-block-start:-1rem}
+@media(max-width:47.99rem),(prefers-reduced-motion:reduce){
+.blk-crosscurrent .bk-band{white-space:normal;flex-wrap:wrap;gap:1rem 1.5rem;
+padding-inline:1.5rem}
+.blk-crosscurrent .bk-b2{display:none}
+.blk-crosscurrent .bk-band li{gap:1.5rem}}
+@media(min-width:48rem) and (prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-crosscurrent .bk-cross{view-timeline-name:--bk-cross}
+.blk-crosscurrent .bk-band{animation:bk-flow1 both linear;
+animation-timeline:--bk-cross;animation-range:cover}
+.blk-crosscurrent .bk-b2{animation-name:bk-flow2}}}
+@keyframes bk-flow1{
+from{transform:rotate(calc(var(--dir) * -3deg)) scale(1.04)
+translateX(calc(var(--dir) * 8%))}
+to{transform:rotate(calc(var(--dir) * -3deg)) scale(1.04)
+translateX(calc(var(--dir) * -8%))}}
+@keyframes bk-flow2{
+from{transform:rotate(calc(var(--dir) * 3deg)) scale(1.04)
+translateX(calc(var(--dir) * -8%))}
+to{transform:rotate(calc(var(--dir) * 3deg)) scale(1.04)
+translateX(calc(var(--dir) * 8%))}}

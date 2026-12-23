@@ -1,0 +1,28 @@
+.blk-filmstrip{overflow-x:clip}
+.blk-filmstrip .bk-frames{display:grid;gap:1rem}
+.blk-filmstrip .bk-frames li{background:var(--raised);padding:var(--pad);
+border-radius:var(--bk-r);display:grid;gap:1rem;align-content:end;
+min-height:20rem;
+background-image:radial-gradient(90% 70% at 100% 0,
+color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%)}
+.blk-filmstrip .bk-no{font-size:clamp(4rem,9vw,8rem);color:var(--accent-text);
+font-variant-numeric:tabular-nums}
+.blk-filmstrip h3{font-size:clamp(1.8rem,3vw,2.75rem);margin:0}
+.blk-filmstrip p{margin:0;font-size:1.2rem;color:var(--ink)}
+.blk-filmstrip .bk-pic{display:block;aspect-ratio:16/9;overflow:hidden;
+border-radius:var(--bk-r)}
+.blk-filmstrip .bk-pic img{width:100%;height:100%;object-fit:cover}
+@media(min-width:56rem) and (prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-filmstrip .bk-track{height:320vh;height:320svh;
+view-timeline-name:--bk-film}
+.blk-filmstrip .bk-view{position:sticky;inset-block-start:0;height:100vh;
+height:100svh;display:flex;align-items:center;overflow:clip;
+margin-inline:calc(50% - 50vw);
+padding-inline-start:calc(50vw - min(38rem,50vw - 1.25rem))}
+.blk-filmstrip .bk-frames{display:flex;width:max-content;gap:2rem;
+--w:min(36rem,70vw);animation:bk-travel both linear;
+animation-timeline:--bk-film;animation-range:contain}
+.blk-filmstrip .bk-frames li{width:var(--w);min-height:26rem}}}
+@keyframes bk-travel{to{transform:translateX(calc(var(--dir) * -1
+* (var(--n) - 1.4) * (var(--w) + 2rem)))}}

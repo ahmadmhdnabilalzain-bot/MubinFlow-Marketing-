@@ -1,0 +1,26 @@
+.blk-louvres{overflow-x:clip}
+.blk-louvres .bk-shut{position:relative;perspective:1400px;
+border-radius:var(--bk-r);overflow:hidden;
+background:radial-gradient(90% 80% at 80% 0,
+color-mix(in srgb,var(--accent) 45%,var(--bg)),transparent 70%),
+radial-gradient(70% 70% at 0 100%,
+color-mix(in srgb,var(--accent) 24%,var(--bg)),transparent 70%),
+var(--raised)}
+.blk-louvres .bk-wall{display:grid;position:relative;z-index:1;min-height:30rem;align-content:end;
+padding:var(--pad);grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));
+gap:2rem}
+.blk-louvres .bk-wall span{display:block;font-size:clamp(1.5rem,2.6vw,2.4rem);
+font-weight:600}
+.blk-louvres .bk-slats{position:absolute;inset:0;display:grid;
+grid-template-columns:repeat(9,1fr);pointer-events:none;
+transform-style:preserve-3d}
+.blk-louvres .bk-slats i{background:radial-gradient(120% 60% at 0 20%,
+color-mix(in srgb,var(--ink) 14%,var(--bg)),var(--bg) 70%);
+transform-origin:center;transform:rotateY(64deg);opacity:.5}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-louvres .bk-shut{view-timeline-name:--bk-shut}
+.blk-louvres .bk-slats i{animation:bk-slat both ease-in-out;
+animation-timeline:--bk-shut;
+animation-range:entry calc(var(--s) * 6%) cover calc(30% + var(--s) * 3%)}}}
+@keyframes bk-slat{from{transform:rotateY(0deg) scaleX(1.02);opacity:1}}

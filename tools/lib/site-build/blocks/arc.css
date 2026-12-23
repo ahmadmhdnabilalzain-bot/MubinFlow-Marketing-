@@ -1,0 +1,25 @@
+.blk-arc{overflow-x:clip}
+.blk-arc .bk-curve{margin:0;perspective:900px;overflow:clip;
+padding-block:3rem;background:radial-gradient(70% 45% at 50% 85%,
+color-mix(in srgb,var(--accent) 35%,transparent),transparent 75%)}
+.blk-arc .bk-panes{display:flex;justify-content:center;direction:ltr;
+transform-style:preserve-3d;--w:min(13rem,18vw);--a:13deg}
+.blk-arc .bk-panes>div{width:var(--w);aspect-ratio:2/3;overflow:hidden;
+position:relative;flex:none;
+transform:translateZ(calc(var(--c) * var(--c) * var(--w) * .11))
+rotateY(calc(var(--c) * var(--a) * -1))}
+.blk-arc .bk-panes img{position:absolute;inset-block:0;height:100%;
+width:500%;max-width:none;object-fit:cover;
+inset-inline-start:calc((var(--c) + 2) * -100%)}
+.blk-arc .bk-marks{display:flex;flex-wrap:wrap;gap:.75rem;
+justify-content:center;margin-block-start:2rem}
+.blk-arc .bk-marks li{padding:.75rem 1.5rem;border-radius:99px;
+background:var(--raised);font-size:1.15rem}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-arc .bk-curve{view-timeline-name:--bk-arc}
+.blk-arc .bk-panes>div{animation:bk-bend both ease-in-out;
+animation-timeline:--bk-arc;animation-range:entry 0% cover 65%}}}
+@keyframes bk-bend{from{transform:
+translateZ(calc(var(--c) * var(--c) * var(--w) * .42))
+rotateY(calc(var(--c) * -34deg))}}

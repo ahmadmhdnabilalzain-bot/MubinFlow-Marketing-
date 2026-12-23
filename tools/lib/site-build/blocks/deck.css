@@ -1,0 +1,27 @@
+.blk-deck{overflow-x:clip}
+.blk-deck .bk-stack{display:grid;gap:2rem}
+.blk-deck .bk-stack>li{position:sticky;
+inset-block-start:calc(1.5rem + var(--i) * 1.25rem)}
+.blk-deck .bk-sheet{display:grid;gap:1.5rem;padding:var(--pad);
+min-height:24rem;align-content:start;border-radius:var(--bk-r);
+background:radial-gradient(100% 120% at 100% 0,
+color-mix(in srgb,var(--accent) calc(10% + var(--i) * 8%),var(--raised)),
+var(--raised) 65%);
+border-block-start:1px solid color-mix(in srgb,var(--ink) 28%,transparent);
+box-shadow:var(--bk-lift)}
+.blk-deck .bk-no{font-size:clamp(3rem,7vw,6rem);color:var(--accent-text);
+font-variant-numeric:tabular-nums}
+.blk-deck h3{font-size:clamp(1.8rem,3.4vw,3rem);margin:0 0 1rem}
+.blk-deck .bk-say p{font-size:1.2rem;max-width:44ch;margin:0;color:var(--ink)}
+.blk-deck .bk-pic{display:block;overflow:hidden;border-radius:var(--bk-r);
+aspect-ratio:16/10}
+.blk-deck .bk-pic img{width:100%;height:100%;object-fit:cover}
+@media(min-width:56rem){
+.blk-deck .bk-sheet{grid-template-columns:auto 1fr;column-gap:4rem}
+.blk-deck .bk-sheet:has(.bk-pic){grid-template-columns:auto 1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-deck .bk-sheet{transform-origin:top center;
+animation:bk-recede both linear;animation-timeline:view();
+animation-range:exit 0% exit 100%}}}
+@keyframes bk-recede{to{transform:scale(.88);opacity:.55}}

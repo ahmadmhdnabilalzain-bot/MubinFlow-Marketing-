@@ -1,0 +1,44 @@
+.blk-spine{overflow-x:clip}
+.blk-spine .bk-spine{position:relative;perspective:1600px}
+.blk-spine .bk-light{position:absolute;inset-block:0;inset-inline-start:.5rem;
+width:3px;border-radius:4px;background:radial-gradient(100% 50% at 50% 50%,
+var(--accent),color-mix(in srgb,var(--accent) 35%,transparent) 70%,
+transparent)}
+.blk-spine .bk-nodes{display:grid;gap:2.5rem}
+.blk-spine .bk-nodes li{position:relative;padding-inline-start:2.5rem}
+.blk-spine .bk-nodes li::before{content:"";position:absolute;
+inset-inline-start:0;inset-block-start:2rem;width:1.1rem;height:1.1rem;
+border-radius:50%;background:var(--accent);
+box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,var(--bg))}
+.blk-spine .bk-leaf{background:var(--raised);border-radius:var(--bk-r);
+padding:var(--pad)}
+.blk-spine .bk-no{display:block;font-size:2rem;color:var(--accent-text);
+font-variant-numeric:tabular-nums}
+.blk-spine h3{font-size:clamp(1.6rem,3vw,2.6rem);margin:.5rem 0 .75rem}
+.blk-spine p{margin:0;font-size:1.15rem}
+@media(min-width:56rem){
+.blk-spine .bk-light{inset-inline-start:calc(50% - 1.5px)}
+.blk-spine .bk-nodes{gap:0}
+.blk-spine .bk-nodes li{width:50%;padding-inline:0 3.5rem;
+margin-block-start:-2rem}
+.blk-spine .bk-nodes li:first-child{margin-block-start:0}
+.blk-spine .bk-nodes li::before{inset-inline:auto -.55rem}
+.blk-spine .bk-nodes li:nth-child(even){margin-inline-start:50%;
+padding-inline:3.5rem 0}
+.blk-spine .bk-nodes li:nth-child(even)::before{
+inset-inline:-.55rem auto}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-spine .bk-spine{view-timeline-name:--bk-spine}
+.blk-spine .bk-light{transform-origin:top;animation:bk-run both linear;
+animation-timeline:--bk-spine;animation-range:entry 20% exit 60%}
+.blk-spine .bk-leaf{animation:bk-hinge both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 38%;
+transform-origin:calc(50% + var(--dir) * 50%) 50%}
+.blk-spine li:nth-child(even) .bk-leaf{animation-name:bk-hinge2;
+transform-origin:calc(50% - var(--dir) * 50%) 50%}}}
+@keyframes bk-run{from{transform:scaleY(0)}}
+@keyframes bk-hinge{from{transform:rotateY(calc(var(--dir) * -70deg));
+opacity:.1}}
+@keyframes bk-hinge2{from{transform:rotateY(calc(var(--dir) * 70deg));
+opacity:.1}}

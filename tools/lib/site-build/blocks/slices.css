@@ -1,0 +1,21 @@
+.blk-slices{overflow-x:clip}
+.blk-slices .bk-blades{margin:0;perspective:1600px;position:relative;
+transform-style:preserve-3d;aspect-ratio:16/10;max-width:60rem;
+margin-inline:auto}
+.blk-slices .bk-blades>div{position:absolute;inset:0;direction:ltr;
+clip-path:inset(0 calc((5 - var(--c)) * 100% / 6) 0 calc(var(--c) * 100% / 6))}
+.blk-slices img{width:100%;height:100%;object-fit:cover}
+.blk-slices .bk-notes{display:grid;gap:1px 2rem;margin-block-start:3rem;
+grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.blk-slices .bk-notes li{padding-block:1.25rem;font-size:1.25rem;
+border-block-start:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-slices .bk-blades{view-timeline-name:--bk-cut}
+.blk-slices .bk-blades>div{animation:bk-join both cubic-bezier(.2,.8,.2,1);
+animation-timeline:--bk-cut;animation-range:entry 20% cover 50%}
+.blk-slices .bk-blades>div:nth-child(even){animation-name:bk-join2}}}
+@keyframes bk-join{from{transform:translateY(-18%) translateZ(-260px);
+opacity:.25}}
+@keyframes bk-join2{from{transform:translateY(18%) translateZ(160px);
+opacity:.25}}
