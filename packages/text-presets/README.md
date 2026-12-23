@@ -26,9 +26,9 @@ const piece = textPiece("Dubai Marina", "rise-in");  // for renderPiece
 - Arabic and other joined scripts (`isCursive` of the site runtime) are
   cut at the word, never between letters; no letter spacing is set on
   them; slide and wipe start at the right-hand end.
-- Reduced motion: `reducedMotion: true` gives the end state at every
-  moment; `toCss` adds a `prefers-reduced-motion` query that stops the
-  animation (an "in" is left showing, an "out" gone).
+- Reduced motion: `reducedMotion: true` shows the whole line at every
+  moment, for an "out" too; `toCss` adds a `prefers-reduced-motion` query
+  that does the same on a page.
 - Offsets are in em; `toAnims(plan, px)` turns them into pixels.
 
 Splitting uses the site runtime's `split-text` (read only).

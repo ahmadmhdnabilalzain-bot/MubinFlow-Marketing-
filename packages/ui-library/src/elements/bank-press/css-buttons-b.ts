@@ -28,7 +28,8 @@ rotate(calc(45deg * var(--d)));}
 .mfb-btn-swap-up>span,.mfb-btn-swap-down>span{display:inline-grid;
 overflow:hidden;}
 .mfb-btn-swap-up>span::after,.mfb-btn-swap-down>span::after{
-content:attr(data-t);position:absolute;inset-inline:0;
+content:attr(data-t);content:attr(data-t)/"";
+position:absolute;inset-inline:0;
 transition:transform .3s var(--mf-ease);}
 .mfb-btn-swap-up>span{position:relative;}
 .mfb-btn-swap-up>span::after{transform:translateY(120%);}

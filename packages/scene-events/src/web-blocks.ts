@@ -68,7 +68,8 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
         }) },
     }),
     budget: { gzipBytes: 4000 },
-    reducedMotion: "Parameters jump to their end value; no tween.",
+    reducedMotion: "Parameters jump to their end value; no tween. "
+      + "Stages that run over five seconds otherwise carry a stop button.",
     rtl: { supported: true, how: "Pointer x is mirrored in RTL pages." },
     fallback: "The scene's own CSS still; events change nothing without " +
       "script.",

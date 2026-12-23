@@ -5,6 +5,7 @@ import { MARKETING_SAMPLES } from "./copy";
 import { CSS_BASE } from "./css-base";
 import { CSS_BLOCKS } from "./css-blocks";
 import { CSS_APP } from "./css-app";
+import { MARKETING_SEND_JS } from "./send-js";
 import { marketingPalette } from "./colour";
 import { esc } from "./html";
 import { marketingArtDataUri, marketingArtId } from "./art";
@@ -15,7 +16,7 @@ import { marketingNormalise } from "./schema";
 
 export const MARKETING_TEMPLATE_CSS = CSS_BASE + CSS_BLOCKS + CSS_APP;
 
-/** Reveal on scroll and the tab buttons; nothing else runs. */
+/** Reveal on scroll, the tab buttons and the forms; no more runs. */
 const SCRIPT = `(function(){var r=document.querySelector(".mt");
 r.classList.add("js");var q=matchMedia("(prefers-reduced-motion:reduce)");
 var els=r.querySelectorAll(".mt-rise");
@@ -27,7 +28,9 @@ if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}
 r.querySelectorAll(".mt-tabs").forEach(function(g){
 g.addEventListener("click",function(e){var b=e.target.closest("button");
 if(!b)return;g.querySelectorAll("button").forEach(function(x){
-x.setAttribute("aria-pressed",String(x===b))})})})})();`;
+x.setAttribute("aria-pressed",String(x===b))})})});
+${MARKETING_SEND_JS}
+wireForms(r)})();`;
 
 export interface MarketingRenderOptions {
   settings?: unknown;
@@ -35,6 +38,8 @@ export interface MarketingRenderOptions {
   copy?: Partial<MarketingCopy>;
   /** The client's data for the site blocks (form, booking, blog, shop). */
   site?: SiteData;
+  /** Sample pages only: without it a contact form needs an address. */
+  preview?: boolean;
   /** Block ids to use instead of the template's own (marketingLayoutFor). */
   blocks?: string[];
 }
@@ -92,6 +97,7 @@ export function marketingTemplateParts(id: string,
   const inner = drawn.map((b) =>
     marketingBlockById(b).render({ s: settings, t, lang, h: heads,
       art: artId !== null,
+      ...(opts.preview ? { preview: true } : {}),
       ...(opts.site ? { site: opts.site } : {}) })).join("\n");
   const cls = `mt${settings["dark"] === true ? " mt-dark" : ""}${
     settings["display"] === "serif" ? " mt-serif" : ""}${
