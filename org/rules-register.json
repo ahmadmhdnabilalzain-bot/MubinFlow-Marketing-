@@ -29776,6 +29776,29 @@
    "kinds": "all"
   },
   {
+   "id": "L-5az",
+   "source": {
+    "ledger": "5az",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"seems like we have to audit the pool. clearly there are ",
+    "many issues\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One settled answer per question, filed by topic with its ",
+    "authority; a check fails when a pack line says otherwise ",
+    "again."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
