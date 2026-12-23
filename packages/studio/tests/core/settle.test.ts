@@ -7,6 +7,8 @@ import {
 } from '../../src/core/settle';
 import { cubicBezier, bezier } from '../../src/core/curves';
 import peaks from './golden/overshoot-peaks.json';
+import { format, validateComposition } from '../../src/validate';
+import { composition } from '../helpers';
 
 describe('overshoot', () => {
   it('peak is within 0.5 per cent of the stored table', () => {
@@ -153,39 +155,31 @@ describe('bounce', () => {
 });
 
 // LEDGER 4ae: a finished piece carries depth of field and motion blur.
-// The check reads a composition and names what is missing.
-interface Piece {
-  render?: { blurSamples?: number };
-  camera?: { moves?: { aperture?: number; focus?: number }[] };
-}
+// Asked of the real check, so these fail if that check is broken.
+const clip = { id: 'h', component: 'headline', from: 0, to: 89,
+  props: { text: { text: 'Hi', lang: 'en' } } };
 
-function finishGaps(piece: Piece): string[] {
-  const gaps: string[] = [];
-  if ((piece.render?.blurSamples ?? 1) < 2) {
-    gaps.push('no motion blur: set render.blurSamples to 2 or more');
-  }
-  const dof = (piece.camera?.moves ?? []).some((m) =>
-    (m.aperture ?? 0) > 0 && m.focus !== undefined);
-  if (!dof) gaps.push('no depth of field: a camera move needs focus '
-    + 'and aperture');
-  return gaps;
+function finishGaps(blurSamples: number, moves: object[]): string[] {
+  const v = validateComposition(composition([clip],
+    { render: { blurSamples }, camera: { moves } }), { finished: true });
+  return v.ok ? [] : v.refusals.map(format);
 }
 
 describe('the finish check: depth of field and motion blur', () => {
-  const done: Piece = { render: { blurSamples: 4 },
-    camera: { moves: [{ focus: 1.8, aperture: 8 }] } };
+  const dof = [{ id: 'm', kind: 'push', from: 0, to: 89,
+    props: { zoom: 1.1, focus: 1.8, aperture: 8 } }];
 
   it('passes a piece with both', () => {
-    expect(finishGaps(done)).toEqual([]);
+    expect(finishGaps(4, dof)).toEqual([]);
   });
 
   it('fails a piece without motion blur', () => {
-    expect(finishGaps({ ...done, render: { blurSamples: 1 } }))
+    expect(finishGaps(1, dof))
       .toEqual([expect.stringContaining('motion blur')]);
   });
 
   it('fails a piece without depth of field', () => {
-    expect(finishGaps({ ...done, camera: { moves: [] } }))
+    expect(finishGaps(4, []))
       .toEqual([expect.stringContaining('depth of field')]);
   });
 });

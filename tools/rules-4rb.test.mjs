@@ -3,6 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import {
   ambitionOf, conceptAmbitionFaults, readAmbitionFaults, sizeFaults,
 } from './lib/ambition-gate.mjs';
@@ -98,7 +100,7 @@ test('4rb: the read writer is told Ambition first, checks after', () => {
 
 test('4rb: concept writers get the Ambition first and the rule', () => {
   assert.match(conceptShared([], 0, {}, {}, ''), /Start from its Ambition/);
-  const dir = fs.mkdtempSync('/tmp/4rb-');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), '4rb-'));
   const file = `${dir}/read.md`;
   fs.writeFileSync(file, GOOD);
   const order = { businessRead: { file }, intake: { kind: 'stand-in' } };
