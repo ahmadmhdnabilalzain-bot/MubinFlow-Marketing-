@@ -128,3 +128,30 @@ describe("a unit whose worker died twice", () => {
     expect((await getUnit(db, "u1"))?.state).toBe("failed");
   });
 });
+
+describe("a worker that claims while its own units run", () => {
+  it("never takes back a unit it is still running", async () => {
+    const db = await freshQueue(), now = hand();
+    let letGo!: () => void;
+    const slow = new Promise<void>((f) => { letGo = f; });
+    const started: string[] = [];
+    const handlers: Record<string, Handler> = { k: {
+      plan: () => ({ needs: [], costCeilingMicros: 0 }),
+      run: async (u) => { started.push(u.id); await slow;
+        return { ok: true }; } } };
+    await enqueue(db, now, { id: "u1", client: "acme-co", kind: "k" });
+    const stop = new AbortController();
+    // no heartbeat of its own given, and the lease long past
+    const loop = runWorker({ db, now, id: "w", slots: 3, idleMs: 5,
+      handlers }, stop.signal);
+    const wait = () => new Promise((f) => setTimeout(f, 60));
+    await wait();
+    now.add(QUEUE_DEFAULTS.leaseMs + 1);
+    await wait();
+    stop.abort();
+    letGo();
+    await loop;
+    expect(started).toEqual(["u1"]);
+    expect((await getUnit(db, "u1"))?.state).toBe("done");
+  });
+});

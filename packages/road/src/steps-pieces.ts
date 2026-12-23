@@ -84,9 +84,9 @@ export async function piecesWait(r: Road) {
     + "picture, a TikTok film, two posts on X) wait in the client's "
     + "queue, each shown with the hash of its payload.",
   { pieces: defs.map((d) => `${d.platform} ${d.kind}`), limited },
-  "the piece chain (gap: nothing starts creative-direction), so no "
-    + "agent's release_request stored these posts; the road entered the "
-    + "post and the held action the call would have stored");
+  "the calendar and the rules (these four need a slot an hour away, "
+    + "a picture and two X posts, and the client's TikTok choices, none "
+    + "of which the agents' pieces give), so the road entered them");
 }
 
 export async function clientAnswers(r: Road) {
@@ -168,8 +168,11 @@ export async function silenceReleases(r: Road) {
   await twoWorkers(r, "due-3");
   const a: any = await w.ports.store.get(client, "action",
     r.pieces[3]!.action.id);
-  expect(rep.pieces).toMatchObject([{ client,
-    action: r.pieces[3]!.action.id, window: 48 }]);
+  // the three films' own actions were left unanswered too: released by
+  // the same rule, and not sent before their slots
+  expect(rep.pieces).toHaveLength(4);
+  expect(rep.pieces).toContainEqual(expect.objectContaining({ client,
+    action: r.pieces[3]!.action.id, window: 48 }));
   expect(a.record.allowedBy).toEqual({ by: "silence-rule", setting:
     "silenceApprovesAfterHours", hours: 48 });
   expect(a.record.state).toBe("done");
@@ -177,9 +180,9 @@ export async function silenceReleases(r: Road) {
     r.pieces[3]!.post.id);
   expect(post.record.state).toBe("public");
   expect(r.x.log.xPosts).toEqual(["Closing early on Friday."]);
-  expect(await marketingSilenceSent(w.ports.store, client)).toEqual([{
+  expect(await marketingSilenceSent(w.ports.store, client)).toContainEqual({
     action: r.pieces[3]!.action.id, platform: "x", says: "It went out "
-      + "because no answer came within 48 hours (your silence setting)." }]);
+      + "because no answer came within 48 hours (your silence setting)." });
   r.acct.add("Silence", "The piece nobody answered was released by the "
     + "client's own rule (48 hours, in the setting) and published once; "
     + "the client's screen says it went out because no answer came.",
