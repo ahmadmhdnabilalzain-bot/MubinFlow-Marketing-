@@ -19,6 +19,14 @@ async function main(): Promise<void> {
     process.exit(2);
   }
   const fps = Number(values.fps);
+  const numbers = [...(values.times?.split(',') ?? []), values.workers,
+    values.samples === 'auto' ? undefined : values.samples];
+  if (numbers.some((n) => n !== undefined && !(Number(n) >= 0))
+    || (values.workers !== undefined && !(Number(values.workers) >= 1))) {
+    console.error('--times, --samples and --workers take numbers; '
+      + '--workers is 1 or more');
+    process.exit(2);
+  }
   const r = await renderScene({ folder, out: values.out,
     mode: values.mode as SceneMode,
     ...(values.times ? { times: values.times.split(',').map(Number) } : {}),

@@ -77,7 +77,8 @@ function readCues(root: string): RawCue[] {
   const f = path.join(root, 'cues.json');
   if (!fs.existsSync(f)) return [];
   try {
-    const j = JSON.parse(fs.readFileSync(inside(root, 'cues.json'), 'utf8')) as { cues?: RawCue[] };
+    const text = fs.readFileSync(inside(root, 'cues.json'), 'utf8');
+    const j = JSON.parse(text) as { cues?: RawCue[] };
     if (!Array.isArray(j.cues)) throw new Error('"cues" must be a list');
     checkCues(j.cues);
     return j.cues;

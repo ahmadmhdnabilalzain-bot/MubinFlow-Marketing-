@@ -82,6 +82,11 @@ export function parseGlb(b: Buffer): Parsed {
     throw new GlbRefused("the model points at an outside buffer file; "
       + "supply a single GLB with its data inside");
   }
+  if ((json.images ?? []).some((x: Json) => x.uri !== undefined
+    && !String(x.uri).startsWith("data:"))) {
+    throw new GlbRefused("the model points at an outside picture file; "
+      + "supply a single GLB with its data inside");
+  }
   return { json, bin };
 }
 
@@ -162,14 +167,16 @@ function gather(p: Parsed): { pos: number[]; nrm: number[]; uv: number[];
   idx: number[] } {
   const g = { pos: [] as number[], nrm: [] as number[], uv: [] as number[],
     idx: [] as number[] };
-  const open = new Set<number>();
+  // glTF nodes form a tree: each is walked once, so the work is bounded.
+  const seen = new Set<number>();
   const walk = (i: number, parent: M4) => {
     const n = p.json.nodes?.[i];
     if (!n) throw new GlbRefused(`the model names a node ${i} it lacks`);
-    if (open.has(i)) {
-      throw new GlbRefused(`the model's nodes loop back on node ${i}`);
+    if (seen.has(i)) {
+      throw new GlbRefused(`the model's nodes loop back or name node ${i} `
+        + "more than once");
     }
-    open.add(i);
+    seen.add(i);
     const m = mul(parent, local(n));
     if (n.mesh !== undefined) {
       const mesh = p.json.meshes?.[n.mesh];
@@ -177,7 +184,6 @@ function gather(p: Parsed): { pos: number[]; nrm: number[]; uv: number[];
       addMesh(p, mesh, m, g);
     }
     for (const c of n.children ?? []) walk(c, m);
-    open.delete(i);
   };
   const scene = p.json.scenes?.[p.json.scene ?? 0];
   for (const r of scene?.nodes ?? []) walk(r, ident());
@@ -205,6 +211,10 @@ function addMesh(p: Parsed, mesh: Json, m: M4, g: ReturnType<typeof gather>) {
     const ix = pr.indices === undefined ? undefined
       : readAccessor(p, pr.indices);
     const count = ix ? ix.length : pos.length / 3;
+    if ((g.idx.length + count) / 3 > GLB_LIMITS.maxTriangles) {
+      throw new GlbRefused("the model has too many triangles; the limit is "
+        + `${GLB_LIMITS.maxTriangles}`);
+    }
     for (let i = 0; i < count; i++) g.idx.push(base + (ix ? ix[i]! : i));
   }
 }

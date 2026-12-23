@@ -72,7 +72,11 @@ export class Guard {
       this.block(raw, 'outside the scene folder and the kit');
       return void route.abort('blockedbyclient');
     }
-    const rel = decodeURIComponent(u.pathname);
+    let rel: string;
+    try { rel = decodeURIComponent(u.pathname); } catch {
+      this.block(raw, 'not a valid address');
+      return void route.abort('blockedbyclient');
+    }
     if (rel.startsWith('/__kit/')) {
       if (await this.serveKit(route, rel.slice(7))) return;
       this.block(raw, 'not a file of the kit');
@@ -89,6 +93,12 @@ export class Guard {
   }
 
   async install(ctx: BrowserContext): Promise<void> {
+    // Peer connections do not pass the route below, so there are none.
+    await ctx.addInitScript(() => {
+      for (const k of ['RTCPeerConnection', 'webkitRTCPeerConnection']) {
+        Object.defineProperty(window, k, { value: undefined });
+      }
+    });
     await ctx.route('**/*', (r) => this.handle(r));
   }
 
