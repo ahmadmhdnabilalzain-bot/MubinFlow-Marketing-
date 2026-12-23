@@ -76,6 +76,11 @@ Round 58 added three UAE government sites; round 59 added two more.
 | [Star Atlas](star-atlas.md) | space game | D P V |
 | [Tracing Art](tracing-art.md) | museum story | D P V |
 | [Siena Film](siena-film.md) | film producer | D P V |
+| [Forge Automotive](forge-automotive.md) | car atelier | D P V |
+| [Rivian](rivian.md) | car maker | D P V |
+| [Lightship](lightship.md) | trailer maker | D P V |
+| [Pebble](pebble.md) | trailer maker | D P V |
+| [Polestar](polestar.md) | car maker | D P V |
 
 ## Ten patterns that separate the top from the average
 
