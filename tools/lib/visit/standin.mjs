@@ -29,8 +29,14 @@ export function standIn(over = {}) {
       if (cmd === 'ffprobe') return `${page.seconds ?? 5}\n`;
       return cmd === 'nvidia-smi' ? 'NVIDIA GeForce RTX 4090\n' : ''; },
     spawn: (cmd, args) => { log.push(['spawn', cmd, ...args]);
-      const stdin = { text: '', write(s) { this.text += s; } };
-      return { stdin, done: Promise.resolve(page.exit ?? 0) }; } },
+      let quit;
+      const done = new Promise((r) => { quit = r; });
+      const stdin = { text: '', write(s) {
+        this.text += s;
+        quit(page.exit ?? 0);
+      } };
+      if (page.dies) quit(1);
+      return { stdin, done }; } },
     send: async (method, params) => { log.push([method, params]); },
     evaluate: async (js) => {
       if (js === RENDERER) return page.renderer;
