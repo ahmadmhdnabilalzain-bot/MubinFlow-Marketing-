@@ -16,7 +16,7 @@ import { clientAssets } from "./ads-assets";
 import { openGads } from "./google-ads-session";
 import { readerOptions, type GadsDeps } from "./google-ads-reader";
 import {
-  BUILT, googleCampaignPort, switchGads, type GadsBuiltRecord,
+  BUILT, googleCampaignPort, gadsStatus, switchGads, type GadsBuiltRecord,
   type GadsPortDeps,
 } from "./google-ads-port";
 
@@ -156,8 +156,12 @@ function run(h: ProdHost, d: GadsPortDeps, base: AdsRunPort): AdsRunPort {
       return { clicks: sum(rows, (r) => r.clicks),
         impressions: sum(rows, (r) => r.impressions) };
     },
-    pause: async (c, o, x, id) => x !== "google" ? base.pause(c, o, x, id)
+    pause: async (c, o, x, id, intent) => x !== "google"
+      ? base.pause(c, o, x, id, intent)
       : switchGads(d, c, o, id, "PAUSED"),
+    status: async (c, o, x, id) => x !== "google"
+      ? base.status?.(c, o, x, id) ?? "unknown"
+      : gadsStatus(d, c, o, id),
     totals: async (c, o, x, from, to) => {
       if (x !== "google") return base.totals(c, o, x, from, to);
       const built = (await d.records.list<GadsBuiltRecord>(BUILT, `${c}/`))

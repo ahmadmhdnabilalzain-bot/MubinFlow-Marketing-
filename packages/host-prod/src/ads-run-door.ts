@@ -7,7 +7,7 @@
 // past the order. Nothing here starts or raises anything: the only
 // change it can make is a pause.
 import type {
-  AdsPlatform, AdsRunPort, AdsState,
+  AdsPlatform, AdsRunPort, AdsSeen, AdsState,
 } from "@payroll/marketing-worker-service";
 
 /** Zernio's names of the platforms (docs.zernio.com, `platform` of the
@@ -23,7 +23,9 @@ export interface ZernioRun {
   Promise<{ spentAed: number; results: number }>;
   campaignInsights(id: string, day: string):
   Promise<{ clicks: number; impressions: number }>;
-  pauseCampaign(id: string, platform: string): Promise<boolean>;
+  pauseCampaign(id: string, platform: string, intent?: string):
+  Promise<boolean>;
+  campaignStatus?(id: string): Promise<AdsSeen>;
   accountTotals(adAccountId: string, platform: string, from: string,
     to: string): Promise<{ spendAed: number; reach: number;
       clicks: number; results: number }>;
@@ -51,7 +53,9 @@ export function zernioRunDoor(z: ZernioRun, o: {
   const mine = async (client: string, order: string, x: AdsPlatform,
     campaignId: string) => {
     const s = await o.state(client, order);
-    if (!s || s.built[x]?.campaignId !== campaignId) {
+    // one of this order: the plan's own, or one a new plan retired
+    if (!s || s.built[x]?.campaignId !== campaignId && !s.retired?.some(
+      (r) => r.platform === x && r.campaignId === campaignId)) {
       throw new Error(`${x}: not a campaign of this order`);
     }
     return s;
@@ -66,9 +70,13 @@ export function zernioRunDoor(z: ZernioRun, o: {
       await mine(client, order, x, campaignId);
       return z.campaignInsights(campaignId, day);
     },
-    pause: async (client, order, x, campaignId) => {
+    status: async (client, order, x, campaignId) => {
       await mine(client, order, x, campaignId);
-      if (!await z.pauseCampaign(campaignId, ZERNIO_PLATFORM[x])) {
+      return z.campaignStatus?.(campaignId) ?? "unknown";
+    },
+    pause: async (client, order, x, campaignId, intent) => {
+      await mine(client, order, x, campaignId);
+      if (!await z.pauseCampaign(campaignId, ZERNIO_PLATFORM[x], intent)) {
         throw new Error(`${x}: the campaign was not paused`);
       }
     },

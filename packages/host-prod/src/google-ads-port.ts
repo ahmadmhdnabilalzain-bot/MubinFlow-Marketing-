@@ -13,7 +13,7 @@ import { StartRefused, type AdsMend }
   from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
 import type {
-  AdsBuilt, AdsBuildAnswer, AdsCampaignPort, AdsCreative,
+  AdsBuilt, AdsBuildAnswer, AdsCampaignPort, AdsCreative, AdsSeen,
   AdsMoneyApproval, AdsSearchWords,
   AdsPlatformPlan, ServiceRecords,
 } from "@payroll/marketing-worker-service";
@@ -26,7 +26,9 @@ import { readerOptions, type GadsDeps } from "./google-ads-reader";
 export const BUILT = "google-ads-built";
 export type GadsBuiltRecord = { order: string; customer: string;
   campaign: string; ads: string[]; startDate: string; endDate: string;
-  running?: boolean };
+  running?: boolean;
+  /** When a pause of it was last confirmed. */
+  stopped?: string };
 
 /** The UAE and its two languages, as Google's constants. */
 const UAE = "2784";
@@ -132,8 +134,30 @@ export async function switchGads(d: GadsPortDeps, client: string,
     made.customer, campaignId))) throw new Error(
     `google: the campaign was not ${status
     === "PAUSED" ? "paused" : "started"}: ${r.message}`);
+  const { stopped: _, ...rest } = made;
   await d.records.put(BUILT, `${client}/${campaignId}`,
-    { ...made, running: status === "ENABLED" });
+    { ...rest, running: status === "ENABLED",
+      ...(status === "PAUSED" ? { stopped: d.today() } : {}) });
+}
+
+/** The campaign's status as Google says it now. With the sign-in gone
+ * only a pause we had confirmed is known. */
+export async function gadsStatus(d: GadsPortDeps, client: string,
+  order: string, campaignId: string): Promise<AdsSeen> {
+  const made = await d.records.get<GadsBuiltRecord>(BUILT,
+    `${client}/${campaignId}`);
+  if (made?.order !== order) return "unknown";
+  const o = await openGads(d.gads, client);
+  if (!o.ok) return made.stopped ? "paused" : "unknown";
+  const r = await adsRead(readerOptions(d.gads, o.ref, client, true))
+    .campaignStatus(client, { customer: made.customer,
+      campaign: campaignId });
+  const s = r.ok ? (r.items as { status: string }[])[0]?.status : undefined;
+  if (s === "REMOVED") return "ended";
+  if (s === "PAUSED") return "paused";
+  // switched on but past its last day: it serves no more
+  return s !== "ENABLED" ? "unknown" : d.today() > made.endDate ? "ended"
+    : "live";
 }
 
 async function removed(d: GadsPortDeps, ref: string, client: string,

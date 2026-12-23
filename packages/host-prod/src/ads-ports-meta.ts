@@ -117,8 +117,8 @@ export function metaCampaignPort(d: MetaAdsDeps): AdsCampaignPort {
   return {
     build: (client, order, p, creatives) => buildMeta(d, client, order, p,
       creatives),
-    start: (client, order, built, approval) => startMeta(d, client, order,
-      built, approval),
+    start: (client, order, built, approval, intent) => startMeta(d, client,
+      order, built, approval, intent),
   };
 }
 
@@ -181,13 +181,14 @@ async function notPaused(d: MetaAdsDeps, client: string, key: string,
 }
 
 async function startMeta(d: MetaAdsDeps, client: string, order: string,
-  built: AdsBuilt, approval: AdsMoneyApproval): Promise<void> {
+  built: AdsBuilt, approval: AdsMoneyApproval, intent = ""):
+Promise<void> {
   if (approval.how !== "client-signed-in"
     || !(approval.totalAed >= built.totalAed)) {
     throw new Error("no approval of the client for this campaign");
   }
   const r = await d.meta.activate(d.cap, client, { idempotencyKey:
-    uuidOf("start", client, order, built.campaignId),
+    uuidOf("start", client, order, built.campaignId, intent),
   campaignId: built.campaignId });
   if (!r.ok) throw new Error(`the Meta campaign did not start: ${r.message}`);
 }

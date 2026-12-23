@@ -5,7 +5,7 @@
 // made PAUSED in the client's own account, within the plan's budget and
 // between the plan's days; only the client's signed-in approval of the
 // money resumes it. Words, picture and film are the approved creative's.
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import {
   auth, jobRequest, pausedOk, readJob, ZERNIO_API, type Http, type Job,
 } from "@payroll/marketing-connect-zernio";
@@ -178,7 +178,8 @@ Promise<AdsBuildAnswer> {
 }
 
 async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
-  built: AdsBuilt, approval: AdsMoneyApproval) {
+  built: AdsBuilt, approval: AdsMoneyApproval,
+  intent: string = randomUUID()) {
   if (approval.how !== "client-signed-in"
     || !(approval.totalAed >= built.totalAed)) {
     throw new Error("no approval of the client for this campaign");
@@ -189,7 +190,7 @@ async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
   if (d.today() > made.endDate) throw new StartRefused("ended",
     `the campaign's last day, ${made.endDate}, has passed`);
   const r = await post(d, "campaigns/status-changes",
-    `start:${built.campaignId}`, { status: "active", campaigns: [{
+    `active:${built.campaignId}:${intent}`, { status: "active", campaigns: [{
       platformCampaignId: built.campaignId,
       platform: ZERNIO_PLATFORM[x] }] });
   const j = await follow(d, r);
@@ -203,7 +204,7 @@ AdsCampaignPort {
   return {
     build: (client, order, p, creatives) =>
       build(d, x, client, order, p, creatives),
-    start: (client, _order, built, approval) =>
-      start(d, x, client, built, approval),
+    start: (client, _order, built, approval, intent) =>
+      start(d, x, client, built, approval, intent),
   };
 }
