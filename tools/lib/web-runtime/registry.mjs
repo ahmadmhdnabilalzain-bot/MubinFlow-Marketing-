@@ -79,6 +79,14 @@ export const ADAPTERS = {
   'open-hours': ['section/hours.ts', 'openHours'],
   'contact-bar': ['section/bar.ts', 'contactBar'],
   'card-rail': ['section/rail.ts', 'cardRail'],
+  hero: ['section/page.ts', 'heroSection'],
+  'process-steps': ['section/page.ts', 'processSteps'],
+  faq: ['section/page.ts', 'faqList'],
+  'price-table': ['section/offer.ts', 'priceTable'],
+  testimonials: ['section/offer.ts', 'testimonialCards'],
+  'compare-table': ['section/offer.ts', 'compareTable'],
+  'site-footer': ['section/place.ts', 'siteFooter'],
+  'contact-location': ['section/place.ts', 'contactLocation'],
   // the web-b interact and scroll group (W-WEB-ADAPT)
   'loader-intro': ['web-b/loader.ts', 'loaderIntro'],
   'keys-scroll': ['web-b/keys.ts', 'keysScroll'],
@@ -192,6 +200,20 @@ export const HINTS = {
     + 'https://wa.me/, mailto: or a map link; short link words; place it '
     + 'once, high in the page',
   'card-rail': 'two or more children, each one card',
+  hero: 'one h1 or h2, a line, one or more <a>, and if wanted one <img> of '
+    + 'a file of the order',
+  'price-table': 'only the client\'s filed prices: <ul> of <li data-plan> '
+    + 'with <h3>item</h3> and <p data-price>price</p>, word for word',
+  testimonials: 'only the client\'s filed quotes: a heading and <figure> '
+    + 'with <blockquote> and <figcaption><cite>name</cite></figcaption>',
+  'process-steps': 'a heading and <ol> of <li> with <h3> and <p>',
+  faq: 'a heading and two or more <details><summary>question</summary>'
+    + '<p>answer</p></details>',
+  'site-footer': 'on a <footer>: a note, a <nav> of links, the legal line',
+  'contact-location': 'a <div> with a heading and <address>, and a <div> of '
+    + 'call, mail or map <a> links',
+  'compare-table': 'a <table> with <caption>, <thead> and <tbody> rows that '
+    + 'start with <th>',
 };
 
 // Blocks of the web-b group that no page can place, and why. The

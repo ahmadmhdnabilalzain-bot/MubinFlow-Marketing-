@@ -43,6 +43,7 @@ async function writeOne(t, ctx, check) {
     && !toldHome(ctx) ? stageScript : null].filter(Boolean).join('\n') || null;
   const built = own ? withScript(html, ctx.out, runtime, own)
     : await assemble(html, { dir: ctx.out, files: ctx.files, runtime,
+      onFile: ctx.onFile,
       ...(ctx.catalogueFile
         ? { catalogueFile: ctx.catalogueFile } : {}) });
   if (!built.ok) return built.faults;
