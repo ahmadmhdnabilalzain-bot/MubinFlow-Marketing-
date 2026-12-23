@@ -2121,3 +2121,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5av: "exactly. its happy wan"; then, on a fixed rule made from that one clip:
   "its an ocean of knowledge to understand perfect video generation. in some
   videos must 2 was more realistic".
+- 5aw: "so confirm first that the pool contains the exact guidelines for every
+  model fully". Checked the same day: it did not.

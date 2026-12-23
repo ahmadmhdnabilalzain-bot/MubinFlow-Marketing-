@@ -29705,6 +29705,30 @@
    "kinds": "all"
   },
   {
+   "id": "L-5aw",
+   "source": {
+    "ledger": "5aw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"so confirm first that the pool contains the exact ",
+    "guidelines for every model fully\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A record of each maker page and line of advice for every ",
+    "allowed model; a check fails when a page, a line or its ",
+    "hand-over is missing."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
