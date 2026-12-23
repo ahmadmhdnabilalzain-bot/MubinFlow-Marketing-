@@ -39,3 +39,8 @@ filed pages of our own site):
 
 Phone button: held to two lines at 360 and 390 px, English and Arabic,
 in the shipped faces and in DejaVu Sans Bold (test run: 10 passed).
+
+After the independent review, same day:
+   word check: good cases, our section blocks, 19 effect blocks, the
+   filed pages of our own site (16) and the shader demo pages (16) read
+   with no report; planted cases reported in English and Arabic.
