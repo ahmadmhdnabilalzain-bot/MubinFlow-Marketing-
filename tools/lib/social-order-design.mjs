@@ -77,7 +77,9 @@ export async function designReasons(w, { proof, brand, business, trial,
  * the loop's fal door (a test). Returns { index: { bytes, standIn } }. */
 export async function peopleFrames({ ws, business, order, job, dir, door,
   ratio = '4:5' }) {
-  const idx = ws.map((w, i) => w.design?.people ? i : -1)
+  // a video is its script until approved: no frame is made for it
+  const idx = ws.map((w, i) => w.design?.people && w.kind !== 'reel'
+    && w.kind !== 'story' ? i : -1)
     .filter((i) => i >= 0);
   if (!idx.length) return {};
   const c = characterOf({ business, order,

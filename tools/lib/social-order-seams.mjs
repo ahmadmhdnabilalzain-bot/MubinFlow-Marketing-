@@ -11,8 +11,6 @@ import { REAL } from './social-film.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
 import { describeFilm } from './motion-gemini.mjs';
 import { makeDesign } from './social-design.mjs';
-import { inParallel } from './parallel.mjs';
-import { PARALLEL } from './social-order-form.mjs';
 import { nextSeam, ofItsPiece } from './social-order-next.mjs';
 import { gateCopy, postingDays, writeBrief }
   from './social-order-text.mjs';
@@ -76,7 +74,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   Object.assign(k, vettingDoors(k));
   Object.assign(k, makingDoors(k));
   Object.assign(k, changeDoors(k));
-  const { jobOf, script, writeMonth, next, forPiece, whole } = k;
+  const { jobOf, script, writeMonth, next, forPiece } = k;
   // every seam runs as this order's job: a paid call anywhere inside
   // names the job's folder, service and order without being told
   const asJob = (seams) => Object.fromEntries(Object.entries(seams)
@@ -88,16 +86,6 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     ...nextSeam(writeMonth, next, forPiece),
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
-    async makeSet(c, o, n, at, firstDay, mix) {
-      try {
-        const { made, people, win } = await writeMonth(c, o, n, at,
-          firstDay, mix);
-        // every piece of the month is made at once, up to the limit
-        const pieces = await inParallel(made, PARALLEL, async (w, i) =>
-          whole(c, o, w, `p${i + 1}`, people[i]));
-        return { ok: true, pieces, ...(win ? { winners: win } : {}) };
-      } catch (e) { return { ok: false, message: String(e.message) }; }
-    },
     ...seniorSeam(k),
     ...clientSeams(k),
   }, forPiece));

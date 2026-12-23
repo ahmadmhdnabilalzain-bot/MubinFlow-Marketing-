@@ -35,7 +35,8 @@ const written = (form, day, n) => ({
   picture: `A quiet desk in morning light, view ${n}`,
   hashtags: ['#UAE', '#Dubai'],
   caption: { en: `Piece ${`ABCDEFGH`[n - 1] ?? n}: one team, one place.`,
-    ar: `القطعة ${n}: فريق واحد في مكان واحد.` } });
+    // a letter, never a figure: nothing on file would hold one
+    ar: `القطعة ${'أبجدهوزح'[n - 1] ?? 'ط'}: فريق واحد في مكان واحد.` } });
 
 const voiceOf = (t) => /^Voice: (.*)$/m.exec(t)?.[1];
 

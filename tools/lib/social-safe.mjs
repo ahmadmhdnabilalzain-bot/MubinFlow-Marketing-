@@ -2,7 +2,8 @@
 // on file proves, and a thing the client refused, never pass. Nothing
 // stops and nobody is waited for: the offending sentence is taken out;
 // where that leaves no piece, a plain one is written from filed facts
-// only and checked by the same code.
+// only and checked by the same code. A video is never made a post: it
+// is held for our team instead.
 import { textClaims, withoutSentences } from './social-claims.mjs';
 import { claimFaults } from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
@@ -55,15 +56,26 @@ function plain(w, brief, opts) {
     ...(w.campaign ? { campaign: { ...w.campaign, things: [] } } : {}) };
 }
 
-/** `{ w, way, faults }`: the piece a client may be shown. */
+// a line of the video that the cut left with nothing
+const emptied = (a, b) => (typeof a === 'string'
+  ? a.trim() !== '' && !b?.trim()
+  : Object.entries(a ?? {}).some(([k, v]) => emptied(v, b?.[k])));
+const VIDEO = ['reel', 'story'];
+const video = (w) => [w.motion, w.film, w.adScript];
+
+/** `{ w, way, faults }`: the piece a client may be shown. A video that
+ * cannot lose the words is `held`: never turned into a plain post. */
 export function safe(w, brief, { things = [], passed = [],
   langs = ['en'] } = {}) {
   const opts = { things, passed, langs };
   const faults = hardFaults(w, brief, opts);
   if (!faults.length) return { w, way: 'as written', faults };
   const trimmed = cut(w, brief, opts);
-  if (whole(trimmed, langs) && !hardFaults(trimmed, brief, opts).length) {
+  const isVideo = VIDEO.includes(w.kind);
+  if (whole(trimmed, langs) && !hardFaults(trimmed, brief, opts).length
+    && !(isVideo && emptied(video(w), video(trimmed)))) {
     return { w: trimmed, way: 'sentences removed', faults };
   }
+  if (isVideo) return { w, way: 'held', faults };
   return { w: plain(w, brief, opts), way: 'plain from filed facts', faults };
 }

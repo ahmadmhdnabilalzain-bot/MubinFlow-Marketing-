@@ -8,7 +8,7 @@ import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { socialSeams } from './social-order-seams.mjs';
+import { socialSeams } from './social-approved-seams.mjs';
 import { loopWriter } from './social-loop.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { fakePorts } from './genfilm-fakes.mjs';

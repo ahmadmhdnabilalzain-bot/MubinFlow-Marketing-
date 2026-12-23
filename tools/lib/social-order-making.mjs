@@ -10,7 +10,7 @@ import { scriptPiece, scriptSeams } from './social-order-script.mjs';
 export function makingDoors(k) {
   const {
     platform, jobsRoot, catalogue, motion, performanceOf, peopleDoor, metric,
-    agents, jobOf, catFor, door, written, mem, briefOf, tagged, picture,
+    agents, jobOf, catFor, door, written, mem, briefOf, tagged, picture, dir,
     pictured, keep, asPiece, resume, sortOf, saidBefore, chooseIdea,
     designed, vetted, madeFilm, fresh, samePicture, wished
   } = k;
@@ -34,7 +34,7 @@ export function makingDoors(k) {
   const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
     keep, forPiece,
     written, asPiece, door, agents, briefOf, catalogue, motion,
-    samePicture });
+    samePicture, dir });
   // one at a time, a video is its script until that is approved (4xa)
   const next = (c, o, w, id, person) => isFilm(w)
     ? scriptPiece(c, o, id, w, keep)

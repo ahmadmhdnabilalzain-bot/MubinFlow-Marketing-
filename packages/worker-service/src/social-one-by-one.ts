@@ -5,7 +5,7 @@
 // (4xa); no step waits on a clock.
 import { runSlot } from "./jobs";
 import { save, show, tell, type Ctx } from "./social-order-ctx";
-import { socialLine } from "./social-order-lines";
+import { makingLine, socialLine } from "./social-order-lines";
 import { carry } from "./social-order-make";
 import { makeApproved, planned, tellScript } from "./social-script";
 import type { PieceState, SocialFacts } from "./social-order-types";
@@ -67,7 +67,7 @@ export async function makeNextPiece(c: Ctx, f: SocialFacts) {
   const { count } = f;
   if (n >= count || !answered(c.rec.pieces[n - 1]) || !c.p.makeNext) return;
   if (n === 0) await tell(c, "making", "stage",
-    socialLine("making", { count }));
+    makingLine(f, count));
   const ran = await runSlot(c.e, c.row, c.client,
     `${c.order}:make:${n}`, `social-order:${c.order}`, c.at, c.zone,
     () => makeOne(c, n, f));

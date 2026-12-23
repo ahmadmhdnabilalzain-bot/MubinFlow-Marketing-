@@ -18,6 +18,7 @@ import { lockedShot } from './social-lock.mjs';
 import { ownScenes } from './social-own-scene.mjs';
 import { screened, sameDesign } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
+import { assertApproved } from './social-script-approval.mjs';
 
 export function drawingDoors(k) {
   const {
@@ -59,7 +60,7 @@ export function drawingDoors(k) {
       } });
   };
   // the picture, then its layout: `pre` is a picture already in hand
-  const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
+  const steps = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
       ? drawCover(w.picture, screened(await brandFor(c, o)),
         (await langsOf(c, o))[0]) : undefined)),
@@ -76,6 +77,13 @@ export function drawingDoors(k) {
       business: (await briefOf(c, o)).business,
       languages: await langsOf(c, o), ...(lay ? { layout:
         (a) => withPiece(w, () => lay({ c, o, ...a })) } : {}) }) });
+  // a video's picture is paid for only once its script is approved
+  const asked = (make) => async (c, o, id, w, ...rest) => {
+    assertApproved(dir(c, o), id, w);
+    return make(c, o, id, w, ...rest);
+  };
+  const picture = asked(steps.picture);
+  const pictured = asked(steps.pictured);
   const artOf = (c, o, id, p) => {
     const art = path.join(dir(c, o), `${id}-art.png`);
     return { bytes: fs.readFileSync(fs.existsSync(art) ? art
