@@ -27,6 +27,19 @@ describe("product ids from the form", () => {
   });
 });
 
+describe("a row that now holds another product", () => {
+  const was = { shop: { seller: "s", vat: "included" as const,
+    products: [{ id: "item-1", name: { en: "A", ar: "A" }, priceFils: 100,
+      stock: 1 }], delivery: { dubai: 0 },
+    returns: { en: "r", ar: "r", windowDays: 1 } } };
+  it("gets a new id; a renamed one keeps its own", () => {
+    const id = (en: string, ar: string) => settingsOf(form({
+      ...row(0, "item-1", en), ar0: ar }), was).shop!.products[0]!.id;
+    expect(id("B", "B")).not.toBe("item-1");
+    expect(id("A cake", "A")).toBe("item-1");
+  });
+});
+
 describe("what a save keeps", () => {
   it("has a row for every product and three spare", () => {
     expect(rowsFor(0)).toBe(3);

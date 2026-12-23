@@ -22,6 +22,11 @@ export const MarketingShopOrder = z.strictObject({
   state: z.enum(["awaiting-payment", "paid", "fulfilled",
     "refund-requested", "refunded", "cancelled"]),
   payment: z.literal("on-delivery").optional(),
+  /** The buyer's link or the client's word; without it, it lapses. */
+  confirmedAt: z.string().optional(),
+  confirmKey: Words.optional(),
+  from: Words.optional(),
+  cancelledBy: z.enum(["shop", "lapsed"]).optional(),
   payRef: Words.optional(),
   payUrl: Words.optional(),
   placedAt: z.string(),
@@ -45,6 +50,11 @@ export const MarketingSiteBooking = z.strictObject({
   calendarId: Words.optional(),
   /** Events of an earlier time still to be taken off the calendar. */
   stale: z.array(Words).optional(),
+  confirmedAt: z.string().optional(),
+  confirmKey: Words.optional(),
+  from: Words.optional(),
+  madeAt: Ms.optional(),
+  changes: z.number().int().min(0).optional(),
 });
 export type MarketingSiteBooking = z.infer<typeof MarketingSiteBooking>;
 

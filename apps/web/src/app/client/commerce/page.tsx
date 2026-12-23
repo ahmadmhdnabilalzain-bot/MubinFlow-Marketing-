@@ -23,8 +23,10 @@ export default async function Commerce({ searchParams }: {
   const got = await commerce();
   if (!got) return <h1 className="app-t-h1">{say("pageTitle")}</h1>;
   const { h, m } = got;
-  const [lists, settings] = await Promise.all([
-    m.ownerLists(h, seat.client), m.readSettings(h, seat.client)]);
+  const [lists, settings, typed] = await Promise.all([
+    m.ownerLists(h, seat.client), m.formSettings(h, seat.client),
+    q.field !== undefined ? m.readDraft(h, seat.client) : undefined]);
+  const closed = !m.originOf(h);
   const link = (p: string) => withBase(`/site/${seat.client}/${p}`);
   // English words are never set right to left (not yet gated in Arabic)
   const lang = shownLang(locale, "commerce-owner.save");
@@ -36,7 +38,8 @@ export default async function Commerce({ searchParams }: {
     {q.field && <p role="alert">
       {say("notSaved", {
         field: /^[\w.]{1,80}$/.test(q.field) ? q.field : "" })}</p>}
-    {settings && <p className="app-t-small">{say("links")}:{" "}
+    {closed && <p role="alert">{say("noOrigin")}</p>}
+    {settings && !closed && <p className="app-t-small">{say("links")}:{" "}
       {settings.booking && <a className="underline" href={link("book")}>
         {link("book")}</a>}{" "}
       {settings.shop && <a className="underline" href={link("shop")}>
@@ -47,6 +50,7 @@ export default async function Commerce({ searchParams }: {
     <Orders list={lists.orders} say={say} locale={locale}
       products={settings?.shop?.products ?? []} />
     <h2 className="app-t-h2">{say("settings")}</h2>
-    <SettingsForm value={settings} say={say} locale={locale} />
+    <SettingsForm value={settings} say={say} locale={locale}
+      typed={typed} />
   </div>;
 }

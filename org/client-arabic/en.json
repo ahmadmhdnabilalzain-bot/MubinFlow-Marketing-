@@ -1380,6 +1380,17 @@
   "policy": "Policy"
  },
  "commerce": {
+  "confirmAsk": "Confirm your request",
+  "confirmYes": "Confirm",
+  "confirmedThanks": "Thank you. It is confirmed.",
+  "confirmNote": [
+   "Held for 24 hours. Confirm with the link in your ",
+   "mail, or wait for our call."
+  ],
+  "byShop": "The shop cancelled this order. Nothing was taken.",
+  "vatIncluded": "Prices include VAT.",
+  "vatNone": "No VAT is charged.",
+  "passed": "That booking has passed.",
   "email": "Email (optional)",
   "bookTitle": "Book a time",
   "free": "Free times",
@@ -1411,6 +1422,15 @@
   "back": "Back"
  },
  "commerce-owner": {
+  "callThem": "Not confirmed. Call them to confirm.",
+  "confirm": "Confirm",
+  "noOrigin": [
+   "Your public pages are closed until we set the app ",
+   "address."
+  ],
+  "vatLabel": "Your prices",
+  "vatIncludedChoice": "Include VAT",
+  "vatNoneChoice": "I charge no VAT",
   "bookings": "Bookings",
   "noBookings": "No bookings yet.",
   "orders": "Orders",

@@ -15,9 +15,20 @@ async function queue(h: ProdHost, n: Note, reason: string) {
     ar: n.ar ?? "", reason }), h.time.iso()]);
 }
 
+/** The most one mailbox is sent in a day: a stranger's address typed
+ * into our pages is not filled with mail. */
+const A_DAY = 6;
+
 /** To the person who booked or ordered; a phone number gets no mail. */
 export async function toVisitor(h: ProdHost, n: Note): Promise<void> {
-  if (EMAIL.test(n.to)) await queue(h, n, "visitor-reply");
+  if (!EMAIL.test(n.to)) return;
+  const since = new Date(h.time.ms() - 86_400_000).toISOString();
+  const sent = await h.db.query("select count(*) as n from host_kv where "
+    + "area = 'outbox' and updated_at > $1 and value::json->>'to' = $2",
+  [since, n.to]);
+  if (Number(sent.rows[0]?.n ?? 0) < A_DAY) {
+    await queue(h, n, "visitor-reply");
+  }
 }
 
 /** To the client, at the address they signed up with. */

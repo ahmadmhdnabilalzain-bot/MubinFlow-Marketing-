@@ -37,12 +37,15 @@ export async function orderPage(h: ProdHost, c: Ctx,
     return note(c, say(c, "shopTitle"), "closedPage", `${c.base}/shop`, 404);
   }
   const o = r.value;
-  const state = o.state === "cancelled" ? "lapsed"
+  const state = o.state === "cancelled"
+    ? (o.cancelledBy === "shop" ? "byShop" : "lapsed")
     : o.state === "refunded" || o.state === "refund-requested" ? "late"
       : o.payment ? "payDelivery" : o.state === "awaiting-payment"
         ? "unpaid" : "paid";
-  const link = pay && o.state === "awaiting-payment"
-    ? `<a class="act" href="${esc(pay)}">${say(c, "payNow")}</a>` : "";
+  // the pay address is kept on the order, so a reload still offers it
+  const url = pay ?? (o.payment ? undefined : o.payUrl);
+  const link = url && o.state === "awaiting-payment"
+    ? `<a class="act" href="${esc(url)}">${say(c, "payNow")}</a>` : "";
   const lines = o.lines.map((l) => {
     const p = s.shop!.products.find((x) => x.id === l.productId);
     const what = esc(p?.name[c.lang] ?? l.productId);
@@ -55,12 +58,15 @@ export async function orderPage(h: ProdHost, c: Ctx,
     + `<div class="sum"><ul>${lines}</ul><p>${
       say(c, "site-shop.delivery")}: ${money(o.deliveryFils, c.lang)}</p>`
     + `<p><strong>${say(c, "orderTotal",
-      { total: money(o.totalFils, c.lang) })}</strong></p></div>`
+      { total: money(o.totalFils, c.lang) })}</strong></p><p>${
+      say(c, s.shop!.vat === "included" ? "vatIncluded" : "vatNone")}</p>`
+    + `${o.payment && !o.confirmedAt && o.state === "awaiting-payment"
+      ? `<p>${say(c, "confirmNote")}</p>` : ""}</div>`
     + `<p role="status">${say(c, state)}</p>${link}`);
 }
 
 export async function shopPost(h: ProdHost, deps: CommerceDeps, c: Ctx,
-  client: string, s: Saved, form: Record<string, string>):
+  client: string, s: Saved, form: Record<string, string>, from: string):
 Promise<Response> {
   const at = `${c.base}/shop`, title = say(c, "shopTitle");
   const long = Object.values(form).some((v) => v.length > 300);
@@ -68,8 +74,9 @@ Promise<Response> {
     return note(c, title, "badForm", at, 400);
   }
   const r = await orderNow(h, deps, client, s, form.order!, cartOf(form),
-    typed(form));
+    typed(form), from);
   if (!r.ok) {
+    if (r.code === "too-many") return note(c, title, "tooMany", at, 429);
     return note(c, title, r.code === "no-stock" ? "noStock" : "badForm", at,
       409);
   }

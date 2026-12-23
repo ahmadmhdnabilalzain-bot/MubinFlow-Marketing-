@@ -4,16 +4,21 @@
 import type { ProdHost } from "./build";
 import { bookPage, tokenPage } from "./commerce-booking-door";
 import { lookFrom, lookOf } from "./commerce-look";
-import { langFor, note, say, type Ctx } from "./commerce-pages";
+import { originOf } from "./commerce-booking";
+import { confirmByLink } from "./commerce-confirm";
+import { fromOf } from "./commerce-guard";
+import {
+  confirmPage, langFor, note, say, type Ctx,
+} from "./commerce-pages";
 import { readSettings, type Saved } from "./commerce-settings";
 import type { CommerceDeps } from "./commerce-shop";
 import { orderPage, shopFront, shopPost } from "./commerce-shop-door";
 import { TRAP } from "./commerce-trap";
 
 const TEN = 10 * 60_000;
-const PER_ADDRESS = 20, PER_CLIENT = 200;
+const PER_ADDRESS = 20;
 /** Reads are counted too, at a kinder limit. */
-const READS = 120, CLIENT_READS = 2000;
+const READS = 120;
 const CLIENT = /^[a-z0-9][a-z0-9-]{0,63}$/;
 
 async function body(req: Request): Promise<Record<string, string>> {
@@ -23,22 +28,30 @@ async function body(req: Request): Promise<Record<string, string>> {
 }
 
 async function route(h: ProdHost, deps: CommerceDeps, c: Ctx,
-  client: string, s: Saved, path: string[], url: URL,
+  client: string, s: Saved, path: string[], url: URL, from: string,
   form?: Record<string, string>): Promise<Response | null> {
   const [a, b, d] = path;
   if (s.booking && a === "book" && !b) {
-    return bookPage(h, c, client, s, form);
+    return bookPage(h, c, client, s, form, from);
   }
   if (s.booking && a === "booking" && b
     && (d === "change" || d === "cancel")) {
     return tokenPage(h, c, client, s, b, d, form);
+  }
+  if (a === "confirm" && (b === "order" || b === "booking") && d
+    && path[3]) {
+    const at = `${c.base}/${path.join("/")}`;
+    if (!form) return confirmPage(c, at);
+    const ok = await confirmByLink(h, client, b, d, path[3]);
+    return note(c, say(c, "confirmAsk"), ok ? "confirmedThanks"
+      : "closedPage", c.base, ok ? 200 : 404);
   }
   if (!s.shop || a !== "shop") return null;
   if (!b && !form) {
     return shopFront(h, deps, c, client, s, url.searchParams.get("add"));
   }
   if (b !== "order") return null;
-  if (!d) return form ? shopPost(h, deps, c, client, s, form) : null;
+  if (!d) return form ? shopPost(h, deps, c, client, s, form, from) : null;
   return form ? null : orderPage(h, c, client, s, d);
 }
 
@@ -54,18 +67,20 @@ export function commerceDoor(h: ProdHost, deps: CommerceDeps = {}) {
       base: who.base ?? `/site/${client}` };
     const gone = () => note(c, say(c, "back"), "closedPage", c.base, 404);
     const kind = form ? "" : "-get";
-    const mine = await h.tries.hit(`commerce${kind}:${client}:${who.ip}`,
-      form ? PER_ADDRESS : READS, TEN, h.time.ms());
-    const all = mine ? 0 : await h.tries.hit(`commerce${kind}:${client}`,
-      form ? PER_CLIENT : CLIENT_READS, TEN, h.time.ms());
-    if (mine || all) {
+    // counted for each address only: a count for the whole client would
+    // let one program shut every real buyer out
+    if (await h.tries.hit(`commerce${kind}:${client}:${who.ip}`,
+      form ? PER_ADDRESS : READS, TEN, h.time.ms())) {
       return note(c, say(c, "back"), "tooMany", c.base, 429);
     }
     const s = CLIENT.test(client) ? await readSettings(h, client) : undefined;
-    if (!s) return gone();
+    // no links in mail can be right without the app's own address
+    if (!s || !originOf(h)) return gone();
     c.look = await lookOf(h, client, s.shop?.seller
       ?? s.booking!.service[lang], lang);
     if (form && (form[TRAP] ?? "") !== "") return gone();
-    return await route(h, deps, c, client, s, path, url, form) ?? gone();
+    const from = fromOf(client, who.ip);
+    return await route(h, deps, c, client, s, path, url, from, form)
+      ?? gone();
   };
 }

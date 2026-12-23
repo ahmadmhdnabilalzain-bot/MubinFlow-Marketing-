@@ -40,10 +40,20 @@ function booking(f: FormData, had: Had): CommerceSettings["booking"] {
 const newId = () =>
   `item-${globalThis.crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
 
+/** The row's own id, unless the row now holds another product (both of
+ * its names changed): then it is a new one. */
+function idOf(had: Had, id: string, en: string, ar: string) {
+  const was = had.shop?.products.find((p) => p.id === id);
+  if (!id || (was && was.name.en !== en && was.name.ar !== ar)) {
+    return newId();
+  }
+  return id;
+}
+
 function shop(f: FormData, had: Had): CommerceSettings["shop"] {
   const products = Array.from({ length: 100 }, (_, i) => i)
     .filter((i) => text(f, `en${i}`)).map((i) => ({
-      id: text(f, `id${i}`) || newId(),
+      id: idOf(had, text(f, `id${i}`), text(f, `en${i}`), text(f, `ar${i}`)),
       name: { en: text(f, `en${i}`), ar: text(f, `ar${i}`) },
       priceFils: fils(text(f, `price${i}`)),
       stock: Number(text(f, `stock${i}`)) }));
@@ -53,6 +63,7 @@ function shop(f: FormData, had: Had): CommerceSettings["shop"] {
     .map((e) => [e, fils(text(f, `fee-${e}`))]));
   const account = had.shop?.account;
   return { seller: text(f, "seller"), products, delivery,
+    vat: text(f, "vat") === "none" ? "none" : "included",
     ...(account ? { account } : {}),
     returns: { en: text(f, "refundEn"), ar: text(f, "refundAr"),
       windowDays: Number(text(f, "refundDays")) } };

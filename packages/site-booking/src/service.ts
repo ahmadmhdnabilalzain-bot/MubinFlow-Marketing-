@@ -202,7 +202,7 @@ export function createBooking(o: Options) {
       const old = [...b.stale ?? [], ...b.calendarId ? [b.calendarId] : []]
         .filter((id) => id !== w.id);
       const moved: Booking = { ...next, status: "confirmed",
-        calendarId: w.id, stale: old };
+        calendarId: w.id, stale: old, changes: (b.changes ?? 0) + 1 };
       if (!await store.swap(moved, b)) return lost(b.id, s, w.id);
       if (s.start !== b.start) await store.drop(b.id, b.start);
       const left = await clear(old);

@@ -4,7 +4,7 @@ import { recordedDoor } from "@payroll/marketing-site-shop";
 import { describe, expect, it } from "vitest";
 import {
   commerceDoor, commerceSweep, ownerLists, saveSettings,
-  clientOrderAct, type CommerceDeps,
+  clientOrderAct, formSettings, type CommerceDeps,
 } from "../src";
 import { lookFrom } from "../src/commerce-look";
 import { freshDb, hand, host } from "./kit";
@@ -14,7 +14,7 @@ const at = Date.parse("2026-12-07T09:00:00+04:00");
 const cake = (stock: number, id = "cake") => ({ id, priceFils: 5000, stock,
   name: { en: "Cake", ar: "كعكة" } });
 const shop = (stock = 10, account?: string) => ({ shop: {
-  seller: "Demo Bakery", products: [cake(stock)],
+  seller: "Demo Bakery", vat: "included", products: [cake(stock)],
   delivery: { dubai: 1500 }, returns: { en: "7 days.", ar: "٧ أيام.",
     windowDays: 7 }, ...(account ? { account } : {}) } });
 const ORDER = "00000000-0000-4000-8000-000000000009";
@@ -23,7 +23,8 @@ const buy = { order: ORDER, name: "Sample Buyer", phone: "+971501234567",
 
 async function world(deps: CommerceDeps = {}, account?: string) {
   const now = hand(at);
-  const h = await host(await freshDb(), { now });
+  const h = await host(await freshDb(), { now },
+    { app: { origin: "https://app.example.ae" } });
   await saveSettings(h, CLIENT, shop(10, account));
   const door = commerceDoor(h, deps);
   const call = async (path: string, form?: Record<string, string>,
@@ -56,7 +57,10 @@ describe("the stock a client states", () => {
     await saveSettings(w.h, CLIENT, shop(10));
     expect(await w.left()).toBe("7");
     await clientOrderAct(w.h, CLIENT, ORDER, "delivered");
-    await saveSettings(w.h, CLIENT, shop(10));
+    // the form now shows what is held: saving it unchanged keeps it
+    const shown = (await formSettings(w.h, CLIENT))!.shop!.products[0]!;
+    expect(shown.stock).toBe(7);
+    await saveSettings(w.h, CLIENT, shop(shown.stock));
     expect(await w.left()).toBe("7");
     await saveSettings(w.h, CLIENT, shop(12));
     expect(await w.left()).toBe("12");

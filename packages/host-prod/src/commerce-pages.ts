@@ -69,6 +69,10 @@ export const cancelPage = (c: Ctx, action: string,
   page(c, say(c, "cancelAsk"), `<p><bdi>${esc(when(b, c.lang))}</bdi></p>`
     + form(action, c, `<button>${t(c, "cancelYes")}</button>`));
 
+export const confirmPage = (c: Ctx, action: string): Response =>
+  page(c, say(c, "confirmAsk"),
+    form(action, c, `<button>${t(c, "confirmYes")}</button>`));
+
 export function shopPage(c: Ctx, s: Saved, a: { action: string;
   order: string; online: boolean; add: string | null;
   left: Map<string, { stock: number }> }): Response {
@@ -88,6 +92,7 @@ export function shopPage(c: Ctx, s: Saved, a: { action: string;
   const pay = a.online ? "" : `<p>${t(c, "payDelivery")}</p>`;
   return page(c, say(c, "shopTitle"), form(a.action, c,
     `<input type="hidden" name="order" value="${a.order}">`
+    + `<p>${t(c, shop.vat === "included" ? "vatIncluded" : "vatNone")}</p>`
     + `<div class="goods">${goods}</div>`
     + input(c, "name", "nameLabel")
     + input(c, "phone", "site-shop.phone", `required inputmode="tel"`)

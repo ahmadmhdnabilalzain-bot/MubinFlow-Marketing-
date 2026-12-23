@@ -3,8 +3,8 @@
 // payment account. Nothing here is ours and nothing is filled in for
 // them: a shop with no refund rule or fee stays shut.
 import {
-  clientPrice, EMIRATES, loadCatalog, type Catalog, type ClientRow,
-  type Policy,
+  EMIRATES, loadCatalog, onHand, recount, storedOrders, type Catalog,
+  type ClientRow, type Policy,
 } from "@payroll/marketing-site-shop";
 import type { Hours } from "@payroll/marketing-site-booking";
 import { z } from "zod";
@@ -16,6 +16,7 @@ const Both = z.strictObject({ en: Words, ar: Words });
 const Clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const Fils = z.number().int().min(1).max(100_000_000);
+const Fee = z.number().int().min(0).max(100_000_000);
 
 export const CommerceSettings = z.strictObject({
   booking: z.strictObject({
@@ -28,13 +29,16 @@ export const CommerceSettings = z.strictObject({
   }).optional(),
   shop: z.strictObject({
     seller: Words,
+    /** The client's own answer about their prices. */
+    vat: z.enum(["included", "none"]),
     products: z.array(z.strictObject({
       id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/), name: Both,
       priceFils: Fils, stock: z.number().int().min(0).max(1_000_000),
     })).min(1).max(100)
       .refine((l) => new Set(l.map((p) => p.id)).size === l.length,
         "two products share an id"),
-    delivery: z.partialRecord(z.enum(EMIRATES), Fils),
+    delivery: z.partialRecord(z.enum(EMIRATES), Fee)
+      .refine((d) => Object.keys(d).length > 0, "no delivery fee"),
     /** The client's own rule for their buyers. */
     returns: z.strictObject({ en: Words, ar: Words,
       windowDays: z.number().int().min(0).max(365) }),
@@ -68,8 +72,13 @@ export async function saveSettings(h: ProdHost, client: string,
   if (!p.success) {
     return { ok: false, field: p.error.issues[0]!.path.join(".") };
   }
-  await records(h).put("commerce-settings", client,
-    { ...p.data, savedAt: h.time.iso() });
+  const saved = { ...p.data, savedAt: h.time.iso() };
+  await records(h).put("commerce-settings", client, saved);
+  // each save states the count anew
+  if (saved.shop) {
+    await storedOrders(h.ports.store, client)
+      .ledger((l) => recount(l, catalogOf(saved)));
+  }
   return { ok: true };
 }
 
@@ -87,8 +96,8 @@ export function policyOf(s: Saved): Policy {
   const shop = s.shop!, day = s.savedAt.slice(0, 10);
   const delivery: Policy["delivery"] = {};
   for (const [e, fils] of Object.entries(shop.delivery)) {
-    const price = clientPrice(fils, "client", day);
-    if (price.ok) delivery[e as keyof Policy["delivery"]] = price.value;
+    delivery[e as keyof Policy["delivery"]] =
+      { fils, statedBy: "client", statedAt: day };
   }
   const rule: Policy["refund"] = { excluded: [], statedBy: "client",
     text: { en: shop.returns.en, ar: shop.returns.ar },
@@ -97,3 +106,21 @@ export function policyOf(s: Saved): Policy {
     merchant: { accountRef: shop.account ?? "", ownedBy: "client",
       legalName: shop.seller } };
 }
+
+/** The settings as the client's form shows them: stock as held now. */
+export async function formSettings(h: ProdHost, client: string):
+Promise<Saved | undefined> {
+  const s = await readSettings(h, client);
+  if (!s?.shop) return s;
+  const held = onHand(await storedOrders(h.ports.store, client)
+    .ledger(() => null), catalogOf(s));
+  return { ...s, shop: { ...s.shop, products: s.shop.products.map((p) =>
+    ({ ...p, stock: held.get(p.id) ?? p.stock })) } };
+}
+
+/** What a refused save had typed, so none of it is lost. */
+export const saveDraft = (h: ProdHost, client: string,
+  typed: Record<string, string>) =>
+  records(h).put("commerce-draft", client, typed);
+export const readDraft = (h: ProdHost, client: string) =>
+  records(h).get<Record<string, string>>("commerce-draft", client);

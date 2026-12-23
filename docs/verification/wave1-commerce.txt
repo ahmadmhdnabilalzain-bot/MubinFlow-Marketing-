@@ -19,3 +19,16 @@ paid late, two sweeps at once: refunded; refunds asked: 1
 
 write's reply lost, then retried by 2 hosts: 1 calendar entry
 cancel reply lost: hold; asked again: cancelled; entries left: 0
+
+A day of a shop (PGlite), 3 cakes, no payment account
+09:00 order of 2, confirmed by the mailed link
+10:00 order of 1 by phone only, not confirmed
+10:05 the shop page says Sold out
+next day: first delivered, the other lapsed
+shop page: 1 left
+
+A day of a booking client (PGlite), one-hour visits
+booked and confirmed by the mailed link
+a second visitor is refused the same time
+moved, then cancelled; mails: We have your request | Your booking has moved |
+Your booking is cancelled

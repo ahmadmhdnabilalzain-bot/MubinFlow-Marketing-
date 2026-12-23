@@ -3,12 +3,16 @@
 // paid on delivery, and ours is never used.
 import {
   buyerFromForm, checkDoor, expireOrders, fail, inStock,
-  markDelivered, money, placeOrder, releaseStock, startPayment,
+  markDelivered, placeOrder, releaseStock, startPayment,
   storedOrders, type Cart, type Order, type PayDoor,
 } from "@payroll/marketing-site-shop";
+import { randomUUID } from "node:crypto";
 import type { ProdHost } from "./build";
 import { originOf } from "./commerce-booking";
-import { toClient, toVisitor } from "./commerce-outbox";
+import { lapse } from "./commerce-confirm";
+import { ordersFull, plainWords, smallCart } from "./commerce-guard";
+import { tellCancelled, tellOrder, tellPaid } from "./commerce-order-mail";
+import { queueTeamAlert } from "./runner-outbox";
 import {
   catalogOf, commerceClients, policyOf, readSettings, type Saved,
 } from "./commerce-settings";
@@ -35,32 +39,32 @@ export const ordersOf = (h: ProdHost, client: string) =>
 export const shopStock = (h: ProdHost, client: string, s: Saved) =>
   inStock(ordersOf(h, client), catalogOf(s));
 
-export async function tellOrder(h: ProdHost, client: string, o: Order) {
-  const total = money(o.totalFils, "en");
-  const how = o.payment ? "to be paid on delivery" : "to be paid online";
-  const goods = o.lines.map((l) => `${l.qty} x ${l.productId}`).join("\n");
-  await toVisitor(h, { id: `order-${client}-${o.id}`, client,
-    to: o.buyer.email ?? "", subject: `Your order ${o.id}`,
-    en: `Order ${o.id}\n${goods}\nTotal ${total}, ${how}.` });
-  await toClient(h, { id: `order-${client}-${o.id}-client`, client,
-    subject: `New order ${o.id}: ${total}`,
-    en: `${goods}\nTotal ${total}, ${how}.\n${o.buyer.name}, `
-      + `${o.buyer.phone}\n${o.buyer.address}, ${o.buyer.emirate}` });
-}
-
 /** Places the order; with the client's door, opens its payment page. */
 export async function orderNow(h: ProdHost, deps: CommerceDeps,
   client: string, s: Saved, id: string, cart: Cart,
-  form: Record<string, string>) {
+  form: Record<string, string>, from: string) {
   const buyer = buyerFromForm(form);
   if (!buyer.ok) return buyer;
+  if (!smallCart(cart) || !plainWords(buyer.value.name)
+    || !plainWords(buyer.value.address)) {
+    return fail<Order>("bad-buyer", "not a usable order");
+  }
   const door = doorOf(deps, client, s);
   const store = ordersOf(h, client);
+  if (!await store.get(id)
+    && ordersFull(await store.all(), buyer.value, from)) {
+    return fail<Order>("too-many", "too many open orders");
+  }
   const placed = await placeOrder({ id, cart, catalog: catalogOf(s),
     policy: policyOf(s), buyer: buyer.value, now: h.time.iso(), store,
     ...(door ? {} : { payment: "on-delivery" as const }) });
   if (!placed.ok) return placed;
-  await tellOrder(h, client, placed.value);
+  const key = randomUUID();
+  const kept = await store.update(id, (o) => o.confirmKey ? null
+    : { ...o, confirmKey: key, from });
+  await tellOrder(h, client, placed.value, kept && kept.payment
+    ? `${originOf(h)}/site/${client}/confirm/order/${id}/${key}`
+    : undefined);
   if (!door || placed.value.payment) return placed;
   const back = `${originOf(h)}/site/${client}/shop/order/${id}`;
   const page = await startPayment(store, door, policyOf(s).merchant, id, back);
@@ -82,19 +86,39 @@ export async function clientOrderAct(h: ProdHost, client: string,
   if (act === "delivered") return markDelivered(store, id, h.time.iso());
   // only an order no money was taken for can be cancelled here
   const gone = await store.update(id, (o) => o.payment === "on-delivery"
-    && o.state === "awaiting-payment" ? { ...o, state: "cancelled" } : null);
+    && o.state === "awaiting-payment"
+    ? { ...o, state: "cancelled", cancelledBy: "shop" } : null);
   if (!gone) return fail<Order>("not-cancellable", "this order stays");
   await releaseStock(store, id);
+  await tellCancelled(h, client, gone);
   return { ok: true as const, value: gone };
 }
 
-/** One pass of the runner over every client's shop. */
+/** A paid order is told once; a refund the door would not make is the
+ * team's to settle. */
+async function afterSweep(h: ProdHost, client: string,
+  env: Record<string, string | undefined>) {
+  const team = env.MARKETING_OPERATIONS_EMAIL;
+  for (const o of await ordersOf(h, client).all()) {
+    if (o.state === "paid") await tellPaid(h, client, o);
+    if (o.state === "refund-requested" && o.stockReleased && team) {
+      await queueTeamAlert(h.db, { id: `late-refund-${client}-${o.id}`,
+        to: team, subject: `A refund failed: order ${o.id}`,
+        text: `Client ${client}, order ${o.id}: paid after it expired `
+          + "and the door did not return the money." }, h.time.iso());
+    }
+  }
+}
+
+/** One pass of the runner over every client's bookings and shop. */
 export async function commerceSweep(h: ProdHost, deps: CommerceDeps = {}) {
   for (const client of await commerceClients(h)) {
     const s = await readSettings(h, client);
-    if (s?.shop) {
-      await expireOrders(ordersOf(h, client), doorOf(deps, client, s),
-        h.time.iso());
-    }
+    if (!s) continue;
+    await lapse(h, client, s);
+    if (!s.shop) continue;
+    await expireOrders(ordersOf(h, client), doorOf(deps, client, s),
+      h.time.iso());
+    await afterSweep(h, client, process.env);
   }
 }
