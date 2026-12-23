@@ -71,6 +71,11 @@ describe("mock-ups in the kit", () => {
     expect(owed).toHaveLength(4);
     expect(owed[0]!.reason).toContain("objects drawn in code");
     expect(owed[0]!.next).toContain("picture seat");
+    // the team reads it in the kit itself, scene by scene
+    const note = kit.files.find((f) => f.path === "notes/hand-over.md")!;
+    const said = new TextDecoder().decode(note.bytes);
+    expect(said).toContain("Left out: mock-ups");
+    for (const o of owed) expect(said).toContain(o.path);
     expect(kit.checks.filter((c) => !c.ok)).toEqual([]);
   }, 120000);
 });

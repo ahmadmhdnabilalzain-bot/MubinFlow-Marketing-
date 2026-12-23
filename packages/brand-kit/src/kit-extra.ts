@@ -119,10 +119,17 @@ function printFiles(id: Identity, lks: Lockup[], p: PrintProfile | null):
   return { files, pending };
 }
 
+/** Told to the team with the kit: what is not in it, and who makes it. */
+const leftOut = (slug: string) => "\n## Left out: mock-ups\n\nThis kit has "
+  + "no mock-up pictures: no scene is drawn. Ask the picture seat to "
+  + "photograph or generate each of these with the mark on it, or tell the "
+  + "client the kit comes without them.\n\n"
+  + mockupPaths(slug).map((p) => `- ${p}`).join("\n") + "\n";
+
 function noteFiles(id: Identity, lks: Lockup[]): Made[] {
   const names = lks.map((l) => l.name);
   return [text("notes/file-matrix.md", matrixMarkdown(id.slug, names)),
-    text("notes/hand-over.md", HAND_OVER)];
+    text("notes/hand-over.md", HAND_OVER + leftOut(id.slug))];
 }
 
 export async function buildKitFull(raw: unknown,
