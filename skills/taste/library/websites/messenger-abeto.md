@@ -62,6 +62,10 @@ The page is played, not scrolled. Times are on rec-037.
 8. Left alone (117.5 to 123.9 s, the list open): the camera closes in over
    3 s from full figure to a head-and-shoulders profile and holds it.
 
+Standing still, the view also sways slowly from side to side, up to about
+2 percent of the width a second, smoothly, with no step when the pointer
+jumps (r3 021, 126 to 158 s): the sway does not follow the pointer.
+
 ## 4. Models and scenes
 
 A round island town: road, truck, lamp posts, signs, a shed, houses, a

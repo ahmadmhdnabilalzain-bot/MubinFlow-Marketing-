@@ -61,7 +61,8 @@ scrolls upward by itself, "Explore" low right. Nine films, then round.
 
 Left alone, the frame now and then shifts by itself and springs back
 (about 95.5, 100.4, 114, 119, 134 to 138, 152, 189 and 204 s); shifted, it
-shows an award line top left and more press quotes.
+shows an award line top left and more press quotes. The pointer is still
+while it moves (seen at 114 and 133 s), so this is not pointer-following.
 
 Work: a row of tall posters, the middle one bright and titled, neighbours
 dimmer and blurred towards the edges; a tick-mark rail beneath; a toggle
