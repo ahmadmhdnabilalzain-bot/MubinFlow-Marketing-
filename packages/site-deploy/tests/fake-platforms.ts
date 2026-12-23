@@ -179,6 +179,9 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
       }
       // answered before it is done, as the real one is
       state.promoting = { to: p[3]!, left: state.promoteDelay };
+      state.asked = { type: p[2], toDeploymentId: p[3]!,
+        fromDeploymentId: state.live, requestedAt: 100 + ++state.n,
+        jobStatus: "succeeded" };
       // a promote assigns domains by itself again; a rollback stops it
       state.autoAssign = p[2] === "promote";
       if (state.promoteDelay === 0) goes(p[3]!);

@@ -107,14 +107,17 @@ export async function mendHalf(i: Switching):
   return broke ? "mended" : null;
 }
 
-/** The one write: `plan` of the file as it is now. Planned again when
- * it changed under our hand. True when it reads as planned. */
+/** The one write: `plan` of the file as it is now; null takes it away,
+ * undefined leaves it. Planned again when it changed under our hand.
+ * True when it reads as planned. */
 export async function replace(i: Switching, name: string,
-  plan: (rest: Uint8Array) => Uint8Array | null): Promise<boolean> {
+  plan: (rest: Uint8Array, names: string[]) => Uint8Array | null | undefined):
+  Promise<boolean> {
   for (let n = 0; n < 3; n++) {
     const seen = await look(i.site);
     if (seen.broken) return false;
-    const next = plan(seen.rest);
+    const next = plan(seen.rest, seen.names);
+    if (next === undefined) return false;
     if (next) await note(i, name, seen.bytes, next);
     let fault: unknown;
     try {

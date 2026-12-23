@@ -85,6 +85,19 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
       await call(o.http, { method: "POST", headers,
         url: url(`/v1/projects/${projectId}/rollback/${to}`) });
     },
+    // the host says what served when our call was taken
+    async watch(to, ours) {
+      return async () => {
+        const p = await callJson(o.http, { method: "GET", headers,
+          url: `${url(`/v9/projects/${encodeURIComponent(name)}`)
+          }&rollbackInfo=true` });
+        const asked = obj(p["lastAliasRequest"]);
+        const from = str(asked["fromDeploymentId"]);
+        if (str(asked["toDeploymentId"]) !== to || !from || from === ours.id
+          || (ours.mark && await marked(from, ours.mark))) return "";
+        return from;
+      };
+    },
   };
   const self: HostAdapter = {
     type: "vercel",
@@ -142,7 +155,7 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
       return state === "READY" ? "ready"
         : WAITING.includes(state) ? "waiting" : "failed";
     },
-    current, marked, promote: releases.promote,
+    current, marked, promote: releases.promote, watch: releases.watch,
     // this one answers with a list, not an object
     files: async (id) => flat(json(await call(o.http, { method: "GET",
       headers, url: url(`/v6/deployments/${id}/files`) })), ""),

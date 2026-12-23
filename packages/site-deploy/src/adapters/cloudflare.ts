@@ -35,6 +35,12 @@ export function cloudflareAdapter(o: CloudflareOptions): HostAdapter {
       ["metadata"])["commit_message"]) };
   };
   const canonical = async () => (await live()).id;
+  /** Production releases, newest first. */
+  const releases = async () => arr((await get(
+    `${root}/deployments?env=production`))["result"]).map(obj);
+  const to = async (id: string) => obj((await callJson(o.http,
+    { method: "POST", headers: auth,
+      url: `${root}/deployments/${id}/rollback` }))["result"]);
   return {
     type: "cloudflare",
     async probe(): Promise<Probe> {
@@ -77,17 +83,28 @@ export function cloudflareAdapter(o: CloudflareOptions): HostAdapter {
         created: files.map((f) => f.path) };
     },
     async rollback(r) {
-      const to = r.backup.liveRef;
-      if (!to) throw new HostError("refused-by-host", "a first launch has "
+      const back = r.backup.liveRef;
+      if (!back) throw new HostError("refused-by-host", "a first launch has "
         + "no earlier deployment; the pre-launch backup is the baseline");
+      // listed before the read, so nothing falls between the two
+      const known = new Set((await releases()).map((d) => str(d["id"])));
       // only our own release is taken off production
       const now = await canonical();
-      if (now === to) return;
+      if (now === back) return;
       if (now !== r.deployed.id) throw new HostError("not-restored",
         `production serves ${now || "nothing we can name"}, which we did `
         + "not put there, so it was left alone", now ? [now] : []);
-      await callJson(o.http, { method: "POST", headers: auth,
-        url: `${root}/deployments/${to}/rollback` });
+      const made = str((await to(back))["id"]);
+      // one of theirs that appeared meanwhile stays the live one
+      const theirs = (await releases()).map((d) => ({ id: str(d["id"]),
+        mark: str(obj(obj(d["deployment_trigger"])["metadata"])
+          ["commit_message"]) })).find((d) => !known.has(d.id)
+        && d.id !== made && !(r.backup.mark && d.mark === r.backup.mark));
+      if (!theirs) return;
+      if (await canonical() !== theirs.id) await to(theirs.id);
+      throw new HostError("theirs-live", `a release of yours (${theirs.id}) `
+        + "went live as we went back, so it is live again and the way back "
+        + "was not made", [theirs.id]);
     },
   };
 }

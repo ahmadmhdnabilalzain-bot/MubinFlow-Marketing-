@@ -13,6 +13,10 @@ export type Releases = {
   /** Cancels those of ours not in a final state; how many it found. */
   cancelOurs(id: string, mark?: string, keptRef?: string): Promise<number>;
   promote(to: string): Promise<void>;
+  /** Starts watching for a release of theirs that goes live while we
+   * call `to`: asked after the call, it names one, or "". */
+  watch(to: string, ours: { id: string; mark?: string | undefined }):
+    Promise<() => Promise<string>>;
 };
 
 const TRIES = 8;
@@ -30,6 +34,8 @@ export async function restoreRelease(host: Releases, r: Restore,
       + "is still waiting and could yet go live");
     await sleep(3000);
   }
+  // watched from before the read, so nothing falls between the two
+  const theirs = to ? await host.watch(to, { id, mark }) : undefined;
   const now = await host.current();
   if (now === to) return;
   if (!(now === id || (mark && now && await host.marked(now, mark)))) {
@@ -40,10 +46,31 @@ export async function restoreRelease(host: Releases, r: Restore,
   if (!to) throw new HostError("no-earlier-version",
     "a first launch has no earlier version, and ours is still live");
   await host.promote(to);
+  const reached = await serves(host, to, sleep);
+  const landed = await theirs!();
+  if (landed) await putTheirs(host, landed, sleep);
+  if (!reached) throw new HostError("not-restored", `${to} was asked for, `
+    + "but the host does not serve it yet", [now]);
+}
+
+async function serves(host: Releases, id: string,
+  sleep: (ms: number) => Promise<void>) {
   for (let n = 0; n < TRIES; n++) {
-    if (await host.current() === to) return;
+    if (await host.current() === id) return true;
     await sleep(3000);
   }
-  throw new HostError("not-restored", `${to} was asked for, but the host `
-    + "does not serve it yet", [now]);
+  return false;
+}
+
+/** What they published as we went back is theirs to keep live. */
+async function putTheirs(host: Releases, id: string,
+  sleep: (ms: number) => Promise<void>): Promise<never> {
+  if (await host.current() !== id) await host.promote(id);
+  if (!await serves(host, id, sleep)) {
+    throw new HostError("not-restored", `a release of yours (${id}) went `
+      + "live as we went back, and the host does not serve it again yet");
+  }
+  throw new HostError("theirs-live", `a release of yours (${id}) went live `
+    + "as we went back, so it is live again and the way back was not made",
+  [id]);
 }

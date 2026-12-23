@@ -89,6 +89,8 @@ export interface HostAdapter {
     unfit?(): Promise<{ code: "domains-not-assigned" | "locked";
       why: string } | null>;
     promote(id: string): Promise<void>;
+    /** Watches for a release of theirs going live while `to` is called. */
+    watch: import("./adapters/releases").Releases["watch"];
   };
   rollback(r: Restore): Promise<void>;
 }
@@ -96,7 +98,7 @@ export interface HostAdapter {
 export type HostCode =
   | "token-rejected" | "scope-too-narrow" | "not-found" | "rate-limited"
   | "host-error" | "bad-answer" | "refused-by-host" | "rolled-back"
-  | "not-restored" | "no-earlier-version" | "host-too-old";
+  | "not-restored" | "no-earlier-version" | "host-too-old" | "theirs-live";
 
 /** Says what failed in words that carry no secret. */
 export class HostError extends Error {
@@ -134,4 +136,5 @@ export const WHY: Record<HostCode, string> = {
   "no-earlier-version": "the live check failed, and there was no earlier "
     + "version to go back to",
   "host-too-old": "the host's software is too old to publish to safely",
+  "theirs-live": "a release of yours is live and was left so",
 };

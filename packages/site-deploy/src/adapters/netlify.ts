@@ -51,6 +51,19 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
     promote: async (to) => {
       await post(`/sites/${site}/deploys/${to}/restore`);
     },
+    // any other publish since this look is theirs, a restore's own
+    // effect on the record not being written down anywhere
+    async watch(to, ours) {
+      const before = new Map((await deploys())
+        .map((d) => [str(d["id"]), str(d["published_at"])]));
+      return async () => str((await deploys())
+        .filter((d) => ![to, ours.id].includes(str(d["id"]))
+          && (ours.mark === undefined || str(d["title"]) !== ours.mark)
+          && str(d["published_at"]) !== ""
+          && str(d["published_at"]) !== before.get(str(d["id"])))
+        .sort((a, b) => Date.parse(str(b["published_at"]))
+          - Date.parse(str(a["published_at"])))[0]?.["id"]);
+    },
   };
   const self: HostAdapter = {
     type: "netlify",
@@ -109,7 +122,7 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
         : "waiting";
     },
     current: published, marked: releases.marked,
-    promote: releases.promote,
+    promote: releases.promote, watch: releases.watch,
     // the client stopped auto publishing: a restore would go past that
     async unfit() {
       const s = await get(`/sites/${site}`);

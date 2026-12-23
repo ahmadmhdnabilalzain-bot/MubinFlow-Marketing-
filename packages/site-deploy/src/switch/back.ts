@@ -79,9 +79,20 @@ async function stepBack(i: Switching, on: Folder, to: string | undefined,
   i.state.backing = { to: to ?? "" };
   i.save();
   // a file that held only our lines goes; theirs stays as it is now
-  const switched = await replace(i, on.name, (rest) => block
-    ? withBlock(new TextDecoder().decode(block), rest)
-    : !rest.length && i.state.created ? null : rest);
+  let replaced = false;
+  const switched = await replace(i, on.name, (rest, names) => {
+    // their own file is there now: nothing of ours is put into it
+    replaced = !names.includes(on.name);
+    if (replaced) return undefined;
+    return block ? withBlock(new TextDecoder().decode(block), rest)
+      : !rest.length && i.state.created ? null : rest;
+  });
+  if (replaced) {
+    gone(i, 0);
+    return { code: "put-back", now: "", why: "your .htaccess was replaced "
+      + "as we went back, so our lines are out of it and nothing was "
+      + "written" };
+  }
   if (!switched) {
     delete i.state.backing;
     return { code: "stuck", why: "your .htaccess did not take the change" };

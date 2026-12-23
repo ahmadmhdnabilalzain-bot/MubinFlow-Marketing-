@@ -218,6 +218,12 @@ function said(i: BackInput, out: Outcome) {
     i.save(s);
     return stuck(out.why, out.host);
   }
+  if (out.code === "theirs-live") {
+    theirsLive(s, out.print, Date.now(), out.why);
+    (i.finish ?? i.save)(s);
+    return { ok: false as const, code: "theirs-live", next: "triage" as const,
+      message: out.why };
+  }
   if (out.code === "nothing-changed" && out.host) {
     return { ok: false as const, code: out.host, next: "client" as const,
       message: out.why };

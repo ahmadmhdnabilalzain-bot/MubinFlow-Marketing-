@@ -166,6 +166,7 @@ async function undo(i: Releasing, p: NonNullable<ReleaseState["pending"]>,
   id: string): Promise<Outcome> {
   const back = await takeBack(i, { ...p, id });
   if (back.code === "put-back") return { ...back, why: p.failed! };
+  if (back.code === "theirs-live") return back;
   const why = "why" in back ? back.why : "";
   return { code: "stuck", held: true, why: `${p.failed}; ${why}`,
     ...(back.code === "stuck" && back.host ? { host: back.host } : {}) };
@@ -251,7 +252,7 @@ async function giveWay(i: Releasing, p: { print: string },
 
 /** To the release read before ours, only while ours is the live one. */
 export async function takeBack(i: Releasing, ours: { id?: string;
-  mark: string; before: string }): Promise<Outcome> {
+  mark: string; before: string; print: string }): Promise<Outcome> {
   try {
     await i.adapter.rollback({ deployed: { id: ours.id ?? "", url: "",
       target: "live", created: [] }, backup: { files: [], notes: [],
@@ -263,6 +264,10 @@ export async function takeBack(i: Releasing, ours: { id?: string;
     return { code: "put-back", now: ours.before,
       why: "the release before ours is live" };
   } catch (e) {
+    if (e instanceof HostError && e.code === "theirs-live") {
+      return theirs(i, ours.print, e.files![0]!, "went live as we went "
+        + "back, so it is live again and the way back was not made");
+    }
     // anything not said by the host is a fault on the way to it
     return { code: "stuck", why: why(e),
       host: e instanceof HostError ? e.code : "host-error" };
