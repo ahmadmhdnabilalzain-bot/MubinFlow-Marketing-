@@ -77,7 +77,7 @@ function sendFile(req, res, dir, name) {
 }
 
 /** The server. `run(name, args)` carries out a command. */
-export function agent({ token, run, life, dir }) {
+export function agent({ token, run, life, dir, taken = () => {} }) {
   return createServer(async (req, res) => {
     if (!allowed(req.headers['x-token'], token)) {
       return send(res, 403, { error: 'no' });
@@ -90,6 +90,8 @@ export function agent({ token, run, life, dir }) {
       }
       if (req.method === 'GET' && req.url.startsWith('/sum/')) {
         const f = path.join(dir, path.basename(req.url.slice(5)));
+        // the client asks for the sum once it holds the whole file
+        taken(path.basename(f));
         return send(res, 200, { sha256: await sha256(f) });
       }
       if (req.method === 'GET') return send(res, 200, { ready: true });

@@ -12,7 +12,8 @@ import { keepCommand } from './lib/visit/keep-cli.mjs';
 
 export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   start [--replace]      rent a machine and wait until it draws (~4 min)
-  stop                   end it (also: 20 idle minutes, 4 hours at most)
+  stop [--discard]       end it; refused while a recording is not fetched
+                         (also: 20 idle minutes, 4 hours at most)
   status                 mode, address, recording, money left
   open <url>             go to a page
   look [--full]          a picture now (points below are on this picture)
@@ -38,8 +39,9 @@ export function parse(argv) {
   const words = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--full' || a === '--replace') flags[a.slice(2)] = true;
-    else if (a.startsWith('--')) flags[a.slice(2)] = argv[++i];
+    if (['--full', '--replace', '--discard'].includes(a)) {
+      flags[a.slice(2)] = true;
+    } else if (a.startsWith('--')) flags[a.slice(2)] = argv[++i];
     else words.push(a);
   }
   const [cmd = 'help', ...rest] = words;
@@ -77,8 +79,21 @@ async function end_(lane, state, d, why) {
   throw new Error(why);
 }
 
-export async function stop(lane, d = { pods, end }) {
+/** Recordings still only on the machine; none if it cannot be asked. */
+async function left(state, ask) {
+  try {
+    const s = await ask(state, 'status');
+    return [...(s.unfetched ?? []), ...(s.recording ? [s.recording] : [])];
+  } catch { return []; }
+}
+
+export async function stop(lane, d = { pods, end, ask: call }, args = {}) {
   const state = loadState(lane);
+  const only = await left(state, d.ask);
+  if (only.length && !args.discard) {
+    throw new Error(`not stopped: these are only on the machine: `
+      + `${only.join(', ')}. Fetch them, or stop --discard`);
+  }
   const hours = (Date.now() - state.at) / 3600_000;
   const me = await d.pods();
   if (me.pods.some((p) => p.id === state.id
@@ -92,7 +107,7 @@ export async function main(argv) {
   const { cmd, rest, lane, args } = parse(argv);
   if (cmd === 'help') return HELP;
   if (cmd === 'start') return start(lane, args);
-  if (cmd === 'stop') return stop(lane);
+  if (cmd === 'stop') return stop(lane, undefined, args);
   if (cmd === 'watch') return watch(rest[0]);
   if (cmd === 'keep' || cmd === 'kept') {
     return keepCommand(cmd, rest, lane, args);

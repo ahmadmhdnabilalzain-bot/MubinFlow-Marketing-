@@ -177,6 +177,7 @@ export const COMMANDS = {
     return m.proof;
   },
   status: async (m) => ({ mode: m.mode, recording: m.rec.on(),
+    unfetched: [...(m.unfetched ?? [])],
     url: await m.evaluate('location.href') }),
 };
 

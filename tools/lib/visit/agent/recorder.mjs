@@ -72,6 +72,7 @@ export function recorder(m) {
       throw new Error(`${name}: the recorder failed (exit ${code}); `
         + `${seconds || 0} of ${asked} s were written`);
     }
+    m.unfetched?.add(name);
     return { recording: name, seconds, askedSeconds: asked,
       bytes: await m.size(file) };
   }

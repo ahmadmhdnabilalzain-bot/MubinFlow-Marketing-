@@ -45,7 +45,7 @@ function browser() {
   c.on('exit', () => setTimeout(browser, 1000));
 }
 
-const m = { mode: 'desktop', count: 0,
+const m = { mode: 'desktop', count: 0, unfetched: new Set(),
   lane: process.env.VISIT_LANE || 'main', dir: DIR, x, sleep, status: 0,
   clock: Date.now, pointer: { x: 1280, y: 720 }, lightPage: LIGHT_URL,
   read: (f) => fs.readFile(f), size: async (f) => (await fs.stat(f)).size };
@@ -86,5 +86,6 @@ const life = live({ clock: Date.now, terminate,
   idleMs: Number(process.env.VISIT_IDLE_MS) || undefined,
   recording: () => Boolean(m.rec.on()),
   close: () => m.rec.stop().catch((e) => console.log(e.message)) });
-agent({ token: process.env.VISIT_TOKEN, run: runner(m), life, dir: DIR })
+agent({ token: process.env.VISIT_TOKEN, run: runner(m), life, dir: DIR,
+  taken: (name) => m.unfetched.delete(name) })
   .listen(8080, () => writeFileSync('/visit-up', ''));

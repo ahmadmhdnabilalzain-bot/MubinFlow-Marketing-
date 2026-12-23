@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { terminate } from './lib/visit/agent/end.mjs';
-import { CLOSE_MS, IDLE_MS, live, MAX_MS } from
+import { agent, CLOSE_MS, IDLE_MS, live, MAX_MS } from
   './lib/visit/agent/serve.mjs';
 import { put } from './lib/visit/agent/shelf.mjs';
 import { capAt, CARDS, end, rent, spare } from './lib/visit/rent.mjs';
@@ -157,6 +157,7 @@ test('ending writes the cap first and is confirmed', async () => {
 test('stop ends the lane\'s own machine and no other', async () => {
   const ended = [];
   const d = (name) => ({ end: async (id) => ended.push(id),
+    ask: async () => ({ unfetched: [] }),
     pods: async () => ({ pods: [{ id: 'm', name }] }) });
   saveState('a', { id: 'm', at: 0, usdPerHour: 1 });
   await stop('a', d('gpu-studio'));
@@ -227,4 +228,33 @@ test('a cut-off or refused Gemini answer is not an account', async () => {
     await assert.rejects(ask(part, usage, async () => new Response(
       JSON.stringify({ candidates: c ? [c] : [] }))), /nothing is filed/);
   }
+});
+
+test('stop refuses while a recording is only on the machine', async () => {
+  const ended = [];
+  const d = { end: async (id) => ended.push(id),
+    ask: async () => ({ unfetched: ['rec-a.mp4'] }),
+    pods: async () => ({ pods: [{ id: 'm', name: 'mf-site-visit-c' }] }) };
+  saveState('c', { id: 'm', at: 0, usdPerHour: 1 });
+  await assert.rejects(stop('c', d), /rec-a\.mp4/);
+  assert.deepEqual(ended, []);
+  await stop('c', d, { discard: true });
+  assert.deepEqual(ended, ['m']);
+});
+
+test('a recording counts as fetched once its sum is asked', async () => {
+  const m = standIn();
+  m.unfetched = new Set();
+  await run(m, 'record', { on: 'on' });
+  const off = await run(m, 'record', { on: 'off' });
+  assert.deepEqual((await run(m, 'status')).unfetched, [off.recording]);
+  const taken = (name) => m.unfetched.delete(name);
+  const srv = agent({ token: 'k', dir: tmp, life: { begin() {}, end() {} },
+    taken, run: async () => ({}) });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  fs.writeFileSync(path.join(tmp, off.recording), 'x');
+  await fetch(`http://127.0.0.1:${srv.address().port}/sum/${off.recording}`,
+    { headers: { 'x-token': 'k' } });
+  srv.close();
+  assert.equal(m.unfetched.size, 0);
 });
