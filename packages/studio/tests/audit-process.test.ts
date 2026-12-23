@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { ChunkEncoder } from '../src/scenes/encode';
 import { pageFaults } from '../src/renderer';
 import { renderLottie } from '../src/lottie/render-lottie';
+import { skipReason } from './rendered-kit';
 
 const tmp = (): string => fs.mkdtempSync(path.join(os.tmpdir(), 'aud-'));
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAA'
@@ -43,7 +44,8 @@ describe('an error thrown in the render page', () => {
 });
 
 describe('a Lottie file', () => {
-  it('draws from its own bytes only', async () => {
+  it.skipIf(skipReason() !== null)('draws from its own bytes only',
+  async () => {
     let hits = 0;
     const server = http.createServer((_q, res) => { hits += 1; res.end(); });
     await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
@@ -53,7 +55,9 @@ describe('a Lottie file', () => {
       op: 2, w: 64, h: 64, assets: [{ id: 'i', w: 8, h: 8, e: 0, u: '',
         p: `http://127.0.0.1:${port}/x.png` }],
       layers: [{ ty: 2, refId: 'i', ip: 0, op: 2, st: 0, ks: {} }] }));
-    await renderLottie({ file, outDir: tmp() }).catch(() => undefined);
+    // It must have drawn: a run that dies first would fetch nothing too.
+    const drawn = await renderLottie({ file, outDir: tmp() });
+    expect(drawn.count).toBe(2);
     await new Promise((r) => setTimeout(r, 300));
     server.close();
     expect(hits).toBe(0);

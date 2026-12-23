@@ -143,11 +143,10 @@ describe.skipIf(!(await threeRenderer.available()).ok)(
     });
   });
 
+const bothEngines = (await blenderRenderer.available()).ok
+  && (await threeRenderer.available()).ok;
 describe("both engines, one description", () => {
-  it("agree on overall brightness of the same shot", async () => {
-    const [a, b] = [await blenderRenderer.available(),
-      await threeRenderer.available()];
-    if (!a.ok || !b.ok) { console.warn("SKIP engine comparison"); return; }
+  it.skipIf(!bothEngines)("agree on overall brightness", async () => {
     const shot = packShot({ width: 270, height: 480, seconds: 1 });
     const A = await blenderRenderer.render(shot, { outDir: tmp(),
       samples: 24, from: 8, to: 8, textureDir: tex });

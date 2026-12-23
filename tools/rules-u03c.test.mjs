@@ -181,5 +181,8 @@ test('4bv: RunPod calls use api.runpod.io and a pod always ends', () => {
   assert.doesNotMatch(rp, /api\.runpod\.io\/v1/);
   assert.match(rp, /terminateOnExit: true/);
   const remote = read('packages/edit-remote/src/remote.ts');
-  assert.match(remote, /finally \{\s*await terminatePod\(/);
+  // the pod is ended when the wait fails and when it succeeds
+  assert.match(remote, /catch \(e\) \{\s*const left = await end\(o, pod\.id\)/);
+  assert.match(remote, /\n  const left = await end\(o, pod\.id\);/);
+  assert.match(remote, /async function end\([\s\S]{0,120}await terminatePod\(/);
 });

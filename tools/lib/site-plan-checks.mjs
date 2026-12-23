@@ -5,6 +5,7 @@ import {
   DECISIONS, appProducts, eventNames,
 } from './site-plan-rules.mjs';
 import { privacyOf } from './site-privacy.mjs';
+import { uaeToday } from './uae-today.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -77,7 +78,7 @@ const cookies = (b, f) => (privacyOf(f.legal).noCookies
   ? ['the data rule speaks of a cookie the filed text rules out'] : []);
 
 const dates = (b) => (list(b.buildList).some((t) => t.due
-  < new Date().toISOString().slice(0, 10))
+  < uaeToday())
   ? ['the build list has a date in the past'] : []);
 
 export function planFaults(document, f) {

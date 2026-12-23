@@ -76,6 +76,7 @@ export async function scheduleWiringOf(h: ProdHost, o: ScheduleSeams = {}):
   const files = o.files ?? (base ? socialFiles(base) : undefined);
   try {
     const ports = await schedulePorts({ records, now: h.time.iso,
+      ports: h.ports,
       settings: { agencyAccountIds: z.agencyAccountIds, zernio: {
         keySecret: z.keySecret, live: z.live,
         redirectUrl: `${origin}/client/connect/zernio/return` } },

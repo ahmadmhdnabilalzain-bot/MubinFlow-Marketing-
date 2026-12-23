@@ -64,6 +64,7 @@ test('4mt: the free layout check sends a colour-swapped floor site '
   + 'back at no cost, and lets an original layout on', () => {
   const floor = loadFloor(root);
   const sites = Object.keys(floor.prints);
+  assert.ok(sites.length > 0, 'no floor site was read');
   const make = c.marketingFloorLayoutVerdict ?? m.marketingFloorLayoutVerdict;
   const planted = (man) => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rules-u12-'));

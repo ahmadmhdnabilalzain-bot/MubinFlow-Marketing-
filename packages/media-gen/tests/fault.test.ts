@@ -81,7 +81,7 @@ describe("retrying", () => {
   it("does not retry a read that cannot get better", async () => {
     const s = seq(res(400));
     const out = await callRead(s.http, req, opts());
-    expect(out).toMatchObject({ ok: false, tries: 4 });
+    expect(out).toMatchObject({ ok: false, tries: 1 });
     expect(s.calls()).toBe(1);
   });
   it("gives up after the attempts", async () => {
