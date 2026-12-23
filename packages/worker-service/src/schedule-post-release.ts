@@ -15,6 +15,7 @@ import type { JobEnv } from "./jobs";
 
 const CLASS = "publish-post-made-after-calendar-release";
 const AGENT = "social-media-manager";
+type Ports = Pick<MarketingPorts, "store" | "clock" | "audit" | "notify">;
 
 export type PostToRelease = { client: string; order: string; piece: string;
   platform: string; words: string; fingerprint: string;
@@ -34,7 +35,7 @@ const unread = (what: string): never => {
   throw new Error(`busy: ${what} cannot be read`);
 };
 
-async function factsOf(ports: MarketingPorts, client: string) {
+async function factsOf(ports: Ports, client: string) {
   const [sw, st, day, states] = await Promise.all([
     ports.store.get(client, "switch", client),
     ports.store.get(client, "settings", client), ports.clock.localDate(),
@@ -49,7 +50,7 @@ async function factsOf(ports: MarketingPorts, client: string) {
       .map((r) => r.record.platform) };
 }
 
-async function judge(ports: MarketingPorts, x: PostToRelease,
+async function judge(ports: Ports, x: PostToRelease,
   f: Awaited<ReturnType<typeof factsOf>>) {
   const attention = await marketingAttentionHoldOf(ports.store, x.client,
     { type: "calendar-slot", id: x.piece });

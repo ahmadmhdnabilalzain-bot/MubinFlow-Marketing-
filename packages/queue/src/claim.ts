@@ -51,16 +51,25 @@ select * from taken`;
  * fail. A worker that comes back later holds a token that no longer
  * matches, so what it reports is refused. */
 export async function reclaimLapsed(tx: SqlQuery, now: number,
-  retries: number, failed: Unit[] = []): Promise<number> {
-  const r = await tx.query(`update queue_units set `
+  retries: number, failed: Unit[] = [], leaseMs = QUEUE_DEFAULTS.leaseMs):
+Promise<number> {
+  // in one statement, the lapsed leases and the ends nobody has taken (the
+  // worker died first, or the handler could not write), left a lease first
+  // to whoever ended them
+  const r = await tx.query(`with lapsed as (update queue_units set `
     + `state = case when lease_losses < $2 then 'queued' else 'failed' end,`
     + ` lease_losses = lease_losses + 1, lease_token = null, `
     + `lease_owner = null, lease_until_ms = null, not_before_ms = $1, `
     + `finished_ms = case when lease_losses < $2 then null else $1 end, `
-    + `last_cause = 'lease-lost' where state = 'running' `
-    + `and lease_until_ms < $1 returning ${COLS}`, [now, retries]);
+    + `last_cause = 'lease-lost', untold_cause = case when lease_losses `
+    + `< $2 then null else 'lease-lost' end where state = 'running' `
+    + `and lease_until_ms < $1 returning ${COLS}), untold as (select `
+    + `${COLS} from queue_units where untold_cause is not null and `
+    + `finished_ms < $3 order by seq limit 20) select true lapsed, * from `
+    + `lapsed union all select false, * from untold`,
+  [now, retries, now - leaseMs]);
   failed.push(...r.rows.map(unitOf).filter((u) => u.state === "failed"));
-  return r.rows.length;
+  return r.rows.filter((x) => x.lapsed).length;
 }
 
 /** One unit by the caps; when none fits and the settings lend, one
@@ -87,7 +96,7 @@ export async function claim(db: SqlRunner, now: Clock, worker: string,
   const taken = await db.transaction(async (tx) => {
     await tx.query("select pg_advisory_xact_lock(7102)");
     const t = now();
-    await reclaimLapsed(tx, t, s.leaseLossRetries, failed);
+    await reclaimLapsed(tx, t, s.leaseLossRetries, failed, s.leaseMs);
     const out: Unit[] = [];
     for (let i = 0; i < n; i++) {
       const unit = await takeOne(tx, t, worker, s);

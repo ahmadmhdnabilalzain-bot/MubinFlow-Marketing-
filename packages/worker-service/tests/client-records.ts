@@ -4,9 +4,11 @@ import {
   marketingMemoryHost, marketingSeedClient, type MarketingPorts,
 } from "@payroll/marketing/marketing";
 
-export function clientRecords(notify: (n: unknown) => void = () => {}) {
+export function clientRecords(notify: (n: unknown) => void = () => {},
+  client?: string) {
   const market = marketingMemoryHost({ start: "2026-12-21T06:00:00.000Z" });
-  const seeded = marketingSeedClient(market);
+  const seeded = marketingSeedClient(market,
+    client ? { client } : {});
   // every read waits for the seed, so a rig can be made without awaiting
   const store = new Proxy(market.ports.store, { get: (t, k) => {
     const v = (t as never as Record<string | symbol, unknown>)[k];

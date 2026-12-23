@@ -6,7 +6,8 @@
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { reserveBudget, settleBudget, DEFAULT_DAILY_MICROS } from
   "./budget";
-import { complete, fail, heartbeat, hold, putBack } from "./lease";
+import { complete, fail, heartbeat, hold, putBack, taken } from
+  "./lease";
 import { refund, reserve, slowDown, type Reserved, type Want } from
   "./limits";
 import { gulfDay, QUEUE_DEFAULTS, type Clock, type QueueSettings, type
@@ -90,6 +91,7 @@ export async function execute(d: ExecDeps, u: Unit): Promise<Executed> {
     const cause = `no handler for ${u.kind}`;
     if (await fail(d.db, d.now, u, cause, false, s)) {
       await d.onStopped?.(u, cause).catch(() => undefined);
+      await taken(d.db, u.id);
     }
     return "failed";
   }
@@ -159,9 +161,13 @@ async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
 }
 
 /** A unit ended as failed: its handler writes what it must, and the
- * alert is filed. Neither undoes the unit's end when it fails. */
+ * alert is filed. Neither undoes the unit's end when it fails; an end the
+ * handler could not take stays untold, and a later claim tells it. */
 export async function stopped(d: ExecDeps, u: Unit, cause: string) {
-  await d.handlers[u.kind]?.gaveUp?.(u, cause).catch(() => undefined);
+  const h = d.handlers[u.kind];
+  const took = h && await Promise.resolve(h.gaveUp?.(u, cause))
+    .then(() => true, () => false);
+  if (took) await taken(d.db, u.id).catch(() => undefined);
   await d.onStopped?.(u, cause).catch(() => undefined);
 }
 
