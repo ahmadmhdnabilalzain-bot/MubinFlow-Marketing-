@@ -102,6 +102,7 @@ export type MarketingCommandProps = { label: string; placeholder: string;
  *  and Up move from the field through the links. */
 export function MarketingCommandPalette(p: MarketingCommandProps) {
   const id = useId();
+  const { t } = useMarketing();
   const [q, setQ] = useState("");
   const box = useRef<HTMLDivElement>(null);
   const shown = p.groups.map((g) => ({ ...g, items: g.items.filter((i) =>
@@ -128,7 +129,7 @@ export function MarketingCommandPalette(p: MarketingCommandProps) {
           onChange={(e) => setQ(e.target.value)} />
       </div>
       <p role="status" className="mf-sr">{count === 0 ? p.empty
-        : `${count}`}</p>
+        : t.results(count)}</p>
       {count === 0 ? <p className="mf-muted mf-cmd-empty">{p.empty}</p>
         : shown.map((g) => (
           <div key={g.heading} className="mf-cmd-group">
