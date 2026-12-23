@@ -13208,6 +13208,20 @@
      "segment": "studies"
     }
    }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/sea-shepherd-no-fish",
+    "ing-net.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }
