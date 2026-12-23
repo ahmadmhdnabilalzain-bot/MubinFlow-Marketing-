@@ -9,6 +9,7 @@
 import { defaultInputs } from "./lib/capacity-inputs.mjs";
 import { scenarioOrders, monthHours } from "./lib/capacity-orders.mjs";
 import { runScenario, limiting } from "./lib/capacity.mjs";
+import { pathToFileURL } from 'node:url';
 
 const H = 3_600_000;
 
@@ -101,7 +102,7 @@ function args(argv) {
   return o;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const o = args(process.argv);
   if (o.sweep) {
     const { sweep, sweepLine } = await import("./lib/capacity-sweep.mjs");

@@ -13,6 +13,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { probeJobs, placeProbe, runProbe } from './lib/probe-jobs.mjs';
+import { pathToFileURL } from 'node:url';
 
 const LIST = 'lab/w-visual-evidence/shots.sha256';
 const PRIOR = 'lab/w-visual-evidence/prior.sha256';
@@ -229,4 +230,4 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main();

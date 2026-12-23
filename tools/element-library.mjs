@@ -6,6 +6,7 @@
 // org/ledger-debt.json (4tl), not by a red test.
 import { catalogue, existing, refusals, standing }
   from './lib/element-library.mjs';
+import { pathToFileURL } from 'node:url';
 
 const pad = (v, n) => String(v).padStart(n);
 
@@ -29,7 +30,7 @@ export function statusLines(cat = catalogue(), rows = standing(cat),
   return out;
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (process.argv[2] !== 'status') {
     console.error('usage: node tools/element-library.mjs status');
     process.exit(2);

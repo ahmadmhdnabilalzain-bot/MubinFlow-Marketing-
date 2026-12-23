@@ -24,6 +24,7 @@ import { reportOf } from "./lib/door-ab-report.mjs";
 import { useSpawn } from "./lib/claude-spawn.mjs";
 import { fakeSeat } from "./lib/door-ab-fake.mjs";
 import { openHoldFile } from "./lib/pool-exam-run.mjs";
+import { pathToFileURL } from 'node:url';
 
 export const PRIVATE = path.join(REPO, "lab", "private", "door-ab");
 const JUDGE_SYSTEM = "You are a world-class creative director judging two "
@@ -200,7 +201,7 @@ async function main(argv) {
   return 0;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   main(process.argv.slice(2)).then((c) => process.exit(c), (e) => {
     console.error(e.message); process.exit(2);
   });

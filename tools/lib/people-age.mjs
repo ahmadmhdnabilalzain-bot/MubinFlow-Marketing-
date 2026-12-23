@@ -97,7 +97,8 @@ export function castAge(character, scene = '') {
   adultsOnly(`${scene} ${character.sheet ?? ''}`);
   const { age } = character;
   if (age === undefined) return null;
-  if (!Number.isInteger(age) || age < MIN_AGE || age > 100) {
+  // no upper age: nothing breaks past one, and an elder is cast (4za)
+  if (!Number.isInteger(age) || age < MIN_AGE) {
     throw new AgeRefused(
       `a cast person's age is a whole number from ${MIN_AGE}`);
   }

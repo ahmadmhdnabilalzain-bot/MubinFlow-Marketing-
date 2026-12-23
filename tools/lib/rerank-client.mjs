@@ -78,7 +78,10 @@ export class PyServer {
     p.stdout.unref();
     p.stdin.unref();
     process.once('exit', () => p.kill());
-    this.waiting.push((r) => { this.warm = true; this.ready = r; });
+    // a server that ended first was never loaded: it leaves no note
+    this.waiting.push((r) => {
+      if (!r.error) { this.warm = true; this.ready = r; }
+    });
   }
 
   /** One request, one answer; throws with the reason. */
