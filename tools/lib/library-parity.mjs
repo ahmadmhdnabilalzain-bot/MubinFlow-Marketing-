@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BLOCKS } from './site-build/blocks/index.mjs';
+import { designCount } from './site-build/templates/index.mjs';
 
 /** The kinds behind on the day the check was built: never added to. */
 export const BEHIND_AT_FIRST = ['template', 'section', 'component',
@@ -39,8 +40,8 @@ export function ourCounts(root) {
     'utf8'));
   const { blocks } = read('org/web-blocks.json');
   return {
-    // no ready page template by trade is held yet
-    template: 0,
+    // one file a design; tools/site-templates.test.mjs renders each
+    template: designCount(),
     section: CORE.length + Object.keys(BLOCKS).length,
     component: blocks.length,
     shader: len(read('packages/shader-library/src/looks/looks.json')),

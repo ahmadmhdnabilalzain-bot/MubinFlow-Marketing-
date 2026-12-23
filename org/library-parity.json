@@ -6,7 +6,7 @@
   "shrinks and a count never falls: tools/library-parity.test.mjs."
  ],
  "open": {
-  "template": { "ours": 0 },
+  "template": { "ours": 1 },
   "section": { "ours": 16 },
   "component": { "ours": 106 },
   "shader": { "ours": 251 }
