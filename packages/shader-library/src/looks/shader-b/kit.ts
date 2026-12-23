@@ -26,7 +26,8 @@ o=h2(i+g);o=.5+.35*sin(T+TAU*o);float d=length(g+o-f);
 if(d<a){b=a;a=d;id=hs(i+g+3.1);}else if(d<b)b=d;}
 return vec3(a,b,id);}
 vec3 ball(vec2 q,float r,vec3 base,vec3 key,vec3 l){
-float z=sqrt(max(r*r-dot(q,q),0.))/r;vec3 n=vec3(q/r,z);
+float z=sqrt(max(r*r-dot(q,q),0.))/r;
+vec3 n=normalize(vec3(q/r,z));
 float d=max(dot(n,l),0.);vec3 h=normalize(l+vec3(0,0,1));
 float s=pow(max(dot(n,h),0.),60.),f=pow(1.-z,3.);
 return base*(.18+.82*d)+key*(s*.9+f*.35);}
