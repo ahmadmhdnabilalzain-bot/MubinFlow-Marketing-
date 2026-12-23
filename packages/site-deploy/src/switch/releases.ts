@@ -28,6 +28,9 @@ export type ReleaseState = {
     at?: number;
     /** Its pages could not be read before it went live. */
     unread?: boolean };
+  /** A way back left their host no longer putting their own new releases
+   * on the domain by itself. */
+  stopped?: boolean;
   /** Ours that is live, and what was live before it. */
   live?: LiveRelease | undefined };
 export type LiveRelease = { id: string; mark: string; print: string;
@@ -210,6 +213,7 @@ export async function settleRelease(i: Releasing): Promise<Outcome> {
   i.state.live = { id, mark: p.mark, print: p.print, before: p.before,
     ...(gap === undefined ? {} : { gap }),
     earlier: kept(i.state.live, p.before) };
+  delete i.state.stopped;
   delete i.state.pending;
   i.save();
   return { code: "live", name: id, note: noteOf(gap, p.unread) };
@@ -250,6 +254,12 @@ async function giveWay(i: Releasing, p: { print: string },
     + "is live again and ours is not");
 }
 
+/** Read from the host after a way back, not assumed. */
+async function noteStopped(i: Releasing) {
+  const shut = await i.adapter.releases!.unfit?.();
+  if (shut?.code === "domains-not-assigned") i.state.stopped = true;
+}
+
 /** To the release read before ours, only while ours is the live one. */
 export async function takeBack(i: Releasing, ours: { id?: string;
   mark: string; before: string; print: string }): Promise<Outcome> {
@@ -257,6 +267,7 @@ export async function takeBack(i: Releasing, ours: { id?: string;
     await i.adapter.rollback({ deployed: { id: ours.id ?? "", url: "",
       target: "live", created: [] }, backup: { files: [], notes: [],
       limits: [], liveRef: ours.before, mark: ours.mark } });
+    await noteStopped(i);
     delete i.state.pending;
     // what the host now serves stays on record when it is ours too
     i.state.live = kept(i.state.live, ours.before);
@@ -265,6 +276,7 @@ export async function takeBack(i: Releasing, ours: { id?: string;
       why: "the release before ours is live" };
   } catch (e) {
     if (e instanceof HostError && e.code === "theirs-live") {
+      await noteStopped(i);
       return theirs(i, ours.print, e.files![0]!, "went live as we went "
         + "back, so it is live again and the way back was not made");
     }

@@ -204,10 +204,24 @@ export async function rollbackElsewhere(i: BackInput):
     if (!a.releases) return takeOut(switching(i, a));
     const r = releasing(i, a);
     const ours = r.state.pending ?? r.state.live;
+    if (ours && await lockedOnOurs(a, ours)) {
+      return { code: "nothing-changed", host: "locked", why: "publishing "
+        + "is locked in your Netlify site, so the way back was not made. "
+        + "Unlock it there first" };
+    }
     return ours ? takeBack({ ...r, save: () => {} }, ours)
       : { code: "nothing-changed", why: "no release of ours is live" };
   });
   return said(i, out);
+}
+
+/** A lock the client put on our release is theirs to lift. */
+async function lockedOnOurs(a: HostAdapter,
+  ours: { id?: string; mark: string }) {
+  const host = a.releases!;
+  if (!await host.locked?.()) return false;
+  const now = await host.current();
+  return now === ours.id || await host.marked(now, ours.mark);
 }
 
 /** What a way back came to; only what the host shows is recorded. */
@@ -225,8 +239,9 @@ function said(i: BackInput, out: Outcome) {
       message: out.why };
   }
   if (out.code === "nothing-changed" && out.host) {
-    return { ok: false as const, code: out.host, next: "client" as const,
-      message: out.why };
+    const next = out.host === "locked" ? "triage" as const
+      : "client" as const;
+    return { ok: false as const, code: out.host, next, message: out.why };
   }
   // one that failed before this way back does not go up by itself after it
   if (out.code === "put-back" && s.failed && !s.failed.code) {
@@ -247,6 +262,7 @@ function said(i: BackInput, out: Outcome) {
 /** A fault of the host's passes: the way back is tried again. */
 const PASSING = ["host-error", "rate-limited"];
 const stuck = (why: string, host?: string) => ({ ok: false as const,
-  code: host === "no-earlier-version" ? host : "not-restored",
+  code: ["no-earlier-version", "locked", "too-far-back"].includes(host ?? "")
+    ? host! : "not-restored",
   next: PASSING.includes(host ?? "") ? "retry" as const : "triage" as const,
   message: why });

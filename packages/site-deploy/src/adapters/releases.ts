@@ -17,6 +17,10 @@ export type Releases = {
    * call `to`: asked after the call, it names one, or "". */
   watch(to: string, ours: { id: string; mark?: string | undefined }):
     Promise<() => Promise<string>>;
+  /** Whether the client has stopped publishing on the host. */
+  locked?(): Promise<boolean>;
+  /** Whether `to` is further back than their plan can return. */
+  beyond?(to: string): Promise<boolean>;
 };
 
 const TRIES = 8;
@@ -27,6 +31,11 @@ export async function restoreRelease(host: Releases, r: Restore,
   const to = r.backup.liveRef ?? "";
   const { id } = r.deployed;
   const mark = r.backup.mark;
+  if (to && await host.beyond?.(to)) {
+    throw new HostError("too-far-back", "your Vercel plan can only go back "
+      + "to the release just before the live one, and this one is older, "
+      + "so nothing was changed");
+  }
   // ours, and waiting: it must not go live after this, so it is looked
   // at again until none is left
   for (let n = 0; await host.cancelOurs(id, mark, to || undefined); n++) {
@@ -49,6 +58,11 @@ export async function restoreRelease(host: Releases, r: Restore,
   const reached = await serves(host, to, sleep);
   const landed = await theirs!();
   if (landed) await putTheirs(host, landed, sleep);
+  // what a restore does to a lock is not written down: read again
+  if (!reached && await host.locked?.()) {
+    throw new HostError("locked", "publishing is locked in your Netlify "
+      + "site, and the way back did not take");
+  }
   if (!reached) throw new HostError("not-restored", `${to} was asked for, `
     + "but the host does not serve it yet", [now]);
 }

@@ -115,7 +115,7 @@ const WAITS: Record<string, string> = { "wrong-domain": "waits-domain",
   "theirs-live": "waits-theirs-live",
   "unmatched-release": "waits-unmatched", restored: "waits-restored",
   "domains-not-assigned": "waits-domains-not-assigned",
-  locked: "waits-locked" };
+  locked: "waits-locked", "too-far-back": "waits-too-far" };
 
 /** Which host the card shows: the one just chosen or refused, else the
  * one whose key we hold, else the one the client named. */
@@ -163,6 +163,8 @@ export async function HostAccess(p: Props & { named: string;
   liveAt?: string | undefined;
   /** Why the launch waits, as its code. */
   waits?: string | null | undefined;
+  /** Their own new releases no longer go live by themselves. */
+  paused?: boolean | undefined;
   /** The copy of their old site, where it is not whole. */
   copy?: "part" | "none" | null | undefined }) {
   const { say } = await launchWords("access");
@@ -177,6 +179,8 @@ export async function HostAccess(p: Props & { named: string;
       hint={cf ? say("lead") : words("lead")} /></div>
     {p.liveAt ? <p data-testid="site-live" dir="auto" className={
       "app-t-body mb-4"}>{words("live", { host: p.liveAt })}</p> : null}
+    {p.paused ? <p className="app-t-body mb-4" data-testid="launch-paused"
+      dir="auto">{words("pushes-paused")}</p> : null}
     {p.copy ? <p className="app-t-small mb-4" data-testid="launch-copy"
       dir="auto">{words(`copy-${p.copy}`)}</p> : null}
     {p.waits && p.waits !== "host-backup-needed" ? <p role="status"

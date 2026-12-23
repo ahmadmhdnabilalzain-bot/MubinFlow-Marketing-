@@ -36,8 +36,10 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
   /** This one answers with a list, not an object. */
   const deploys = async () => arr(json(await call(o.http, { method: "GET",
     headers, url: `${BASE}/sites/${site}/deploys` }))).map(obj);
+  const locked = async () => obj((await get(`/sites/${site}`))
+    ["published_deploy"])["locked"] === true;
   const releases: Releases = {
-    current: published,
+    locked, current: published,
     marked: async (id, mark) =>
       str((await get(`/deploys/${id}`))["title"]) === mark,
     async cancelOurs(made, mark) {
@@ -123,10 +125,10 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
     },
     current: published, marked: releases.marked,
     promote: releases.promote, watch: releases.watch,
+    locked,
     // the client stopped auto publishing: a restore would go past that
     async unfit() {
-      const s = await get(`/sites/${site}`);
-      return obj(s["published_deploy"])["locked"] === true
+      return await locked()
         ? { code: "locked" as const, why: "publishing is locked in your "
           + "Netlify site, so nothing was published over it. Unlock it "
           + "there to let a new release go live" } : null;

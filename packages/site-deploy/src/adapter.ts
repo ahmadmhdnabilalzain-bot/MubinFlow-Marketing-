@@ -91,6 +91,7 @@ export interface HostAdapter {
     promote(id: string): Promise<void>;
     /** Watches for a release of theirs going live while `to` is called. */
     watch: import("./adapters/releases").Releases["watch"];
+    locked?: import("./adapters/releases").Releases["locked"];
   };
   rollback(r: Restore): Promise<void>;
 }
@@ -98,7 +99,8 @@ export interface HostAdapter {
 export type HostCode =
   | "token-rejected" | "scope-too-narrow" | "not-found" | "rate-limited"
   | "host-error" | "bad-answer" | "refused-by-host" | "rolled-back"
-  | "not-restored" | "no-earlier-version" | "host-too-old" | "theirs-live";
+  | "not-restored" | "no-earlier-version" | "host-too-old" | "theirs-live"
+  | "locked" | "too-far-back";
 
 /** Says what failed in words that carry no secret. */
 export class HostError extends Error {
@@ -137,4 +139,6 @@ export const WHY: Record<HostCode, string> = {
     + "version to go back to",
   "host-too-old": "the host's software is too old to publish to safely",
   "theirs-live": "a release of yours is live and was left so",
+  "locked": "publishing is locked at your host",
+  "too-far-back": "your plan cannot go back that far",
 };

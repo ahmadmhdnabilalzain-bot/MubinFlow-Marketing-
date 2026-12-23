@@ -34,7 +34,9 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     /** Vercel: off after a rollback there, on again by a promote. */
     autoAssign: true, asked: null as object | null,
     /** Netlify: the client locked the published deploy. */
-    locked: false };
+    locked: false,
+    /** Vercel: the team's plan. */
+    plan: "pro" as "hobby" | "pro" };
   const when = (n?: number) => n === undefined ? null
     : new Date(n * 1000).toISOString();
   const goes = (id: string) => {
@@ -196,7 +198,8 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     if (u.pathname === "/v2/user") return out(200, { user: {} });
     // only with `rollbackInfo=true`, as the published description says
     return out(200, { id: "prj_1", autoAssignCustomDomains:
-      state.autoAssign, targets: { production: { id: state.live } },
+      state.autoAssign, targets: { production: { id: state.live,
+        plan: state.plan } },
     lastAliasRequest: u.searchParams.get("rollbackInfo") === "true"
       ? state.asked : null });
   };

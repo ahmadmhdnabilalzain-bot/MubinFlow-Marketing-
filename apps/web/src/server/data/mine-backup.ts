@@ -36,6 +36,13 @@ export async function launchWaits(seat: Seat, client: string,
   return s.ok ? (await mod()).launchCode(client, job) : null;
 }
 
+export async function launchPaused(seat: Seat, client: string,
+  job: string): Promise<boolean> {
+  if (!process.env["MARKETING_ORDERS_DIR"]) return false;
+  const s = await seatFor(seat, client, ["client-owner", "client-member"]);
+  return s.ok ? (await mod()).launchPaused(client, job) : false;
+}
+
 export async function launchCopy(seat: Seat, client: string,
   job: string): Promise<"part" | "none" | null> {
   if (!process.env["MARKETING_ORDERS_DIR"]) return null;

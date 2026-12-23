@@ -190,7 +190,21 @@ async function live(ctx, at) {
 
 /** One launch step of the order; a repeat of a done one changes
  * nothing. */
+const paused = (order) => order.siteLaunch?.release?.stopped === true;
+
 export async function siteLaunchStep({ file, step, jobNumber, deps = {} }) {
+  const was = paused(readJson(file));
+  const done = await runStep({ file, step, jobNumber, deps });
+  const order = readJson(file);
+  // said to the team at the moment of the way back that brought it on
+  if (!was && paused(order)) await deps.tell?.(order.client, jobNumber,
+    `${step}: Vercel no longer puts the client's own new releases on the `
+    + 'domain by itself. A promote in their Vercel project turns it on '
+    + 'again');
+  return done;
+}
+
+async function runStep({ file, step, jobNumber, deps }) {
   const order = readJson(file);
   if (step === BACK) return rollbackStep({ file, jobNumber, deps });
   const ctx = { file, deps, order, jobNumber };

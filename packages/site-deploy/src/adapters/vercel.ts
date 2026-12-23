@@ -55,8 +55,20 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
   const deployment = (id: string) => get(`/v13/deployments/${id}`);
   const marked = async (id: string, mark: string) =>
     str(obj((await deployment(id))["meta"])["mfMark"]) === mark;
+  const asRolled = () => callJson(o.http, { method: "GET", headers,
+    url: `${url(`/v9/projects/${encodeURIComponent(name)}`)
+    }&rollbackInfo=true` });
   const releases: Releases = {
     current, marked,
+    // on Hobby only the release just before the live one: a live one that
+    // was itself rolled back to has an older one than that behind it
+    async beyond(to) {
+      const p = await asRolled();
+      const live = obj(obj(p["targets"])["production"]);
+      const asked = obj(p["lastAliasRequest"]);
+      return live["plan"] === "hobby" && asked["type"] === "rollback"
+        && asked["toDeploymentId"] === live["id"] && to !== live["id"];
+    },
     /** Our own waiting production builds, whether or not we were told
      * their id: a stop may have left one we never heard of. */
     async cancelOurs(made, mark, keptRef) {
@@ -88,9 +100,7 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
     // the host says what served when our call was taken
     async watch(to, ours) {
       return async () => {
-        const p = await callJson(o.http, { method: "GET", headers,
-          url: `${url(`/v9/projects/${encodeURIComponent(name)}`)
-          }&rollbackInfo=true` });
+        const p = await asRolled();
         const asked = obj(p["lastAliasRequest"]);
         const from = str(asked["fromDeploymentId"]);
         if (str(asked["toDeploymentId"]) !== to || !from || from === ours.id
@@ -165,9 +175,7 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
       const ours = Number((await deployment(since))["createdAt"] ?? 0);
       // what became theirs to choose after ours was ready is left as it is
       const end = Number((await deployment(id))["ready"] ?? Infinity);
-      const p = await callJson(o.http, { method: "GET", headers,
-        url: `${url(`/v9/projects/${encodeURIComponent(name)}`)
-        }&rollbackInfo=true` });
+      const p = await asRolled();
       const projectId = str(p["id"]);
       // an older one they promoted or rolled back to while ours was built
       const asked = obj(p["lastAliasRequest"]);

@@ -14,7 +14,8 @@ import { serviceRecords } from "./social-view-node";
 
 type Env = Record<string, string | undefined>;
 type Order = { client?: string; orderId?: string; jobNumber?: string;
-  siteLaunch?: { problem?: { code?: string; files?: string[];
+  siteLaunch?: { release?: { stopped?: boolean };
+    problem?: { code?: string; files?: string[];
     hostKey?: string; attempt?: string;
     stamps?: Record<string, string> };
     copy?: { taken?: boolean; limits?: string[] } } };
@@ -75,6 +76,12 @@ export async function backupWait(store: MarketingStore, client: string,
 export function launchCode(client: string, job: string,
   env: Env = process.env): string | null {
   return orderOf(env, client, job)?.siteLaunch?.problem?.code ?? null;
+}
+
+/** Whether a way back left their own new releases waiting on a promote. */
+export function launchPaused(client: string, job: string,
+  env: Env = process.env): boolean {
+  return orderOf(env, client, job)?.siteLaunch?.release?.stopped === true;
 }
 
 /** What the client is told of the copy of their old site: nothing when
