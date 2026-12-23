@@ -13,13 +13,15 @@
 - Store: kept explore-primland. Main walk: explore-desktop, explore-phone,
   tablet-explore. Return takes: rec-20261223-213030-r6-021-desktop,
   213622-r6-040-desktop, 213722-r6-044-phone, 213834-r6-047-tablet,
-  222105-r24-002-desktop. Earlier takes are under kept primland: five
+  222105-r24-002-desktop, 224026-r24-001-phone, 224647-r24-020-phone,
+  224831-r24-022-tablet. Earlier takes are under kept primland: five
   short ones of this address and two walks of the sales site
 - A separate sales site, ownprimland.com, was studied first by mistake;
   it is a scrolling page with a top-down map and is not this reference
 - Capture note: the main desktop film has dark bands at top and foot and a
   pale hard-edged band across the middle. The return takes have neither,
-  so both are our recorder's fault; take colours from the return takes
+  so both are our recorder's fault; take colours from the return takes.
+  A flat orange screen on the first phone film is taken as the same fault
 
 ## 1. Page list
 
@@ -37,7 +39,9 @@ One page with states, no scrolling page behind it:
 10. Full-view photograph.
 11. Inquiry panel.
 
-A wrong address gave a plain white page with no error words (status 404).
+Phone and tablet open the same states; on them a venue or house panel
+takes nearly the whole screen. A wrong address gave a plain white page
+with no error words (status 404).
 
 ## 2. Arrival
 
@@ -186,8 +190,12 @@ centre.
   0.5 s after it goes.
 - Full view: page dims in 0.1 s, the photograph grows in over 0.35 to 0.4 s;
   closing fades it in 0.2 to 0.5 s.
-- Phone: level wipe held about 9.7 s; a square turns behind the leaf and
-  grows as the green leaves (0.4 s).
+- Phone: the level wipe shows the leaf in its turning ring: about 9.7 s
+  on the first walk, where a square also turned behind the leaf, then 3.5
+  s (to the Auberge Residences) and 5 s (to Stables Saloon) on the last
+  visit. Cloud then clears from the new level in about 2 s.
+- Phone and tablet panels rise from below in under 1 s. Closing one shows
+  a thin white load line at the foot as the map returns.
 - Photographs load after flat blocks (olive, peach, salmon) show in their
   place for about 0.1 to 0.5 s.
 
@@ -273,23 +281,35 @@ move", "Scroll to zoom"). The lessons spell out each gesture once.
 - Same states on a tall crop: sound mark left, logo, "Inquire" right; the
   place bar with home and sun squares fills the foot; no compass.
 - Welcome: headline in three lines; words arrive 14.7 to 15.1 on the main
-  walk. No cookie card shown on the first phone walk or on the returns.
+  walk. On a first visit a cookie card with a cross covers the foot; once
+  closed, "Start without audio" shows in its place.
 - Press: words grow and fade 0.9 s. Lessons "Swipe to move" (dotted arc,
   hand) and "Pinch to zoom" (line growing between two dots), about 3.3 to
   3.5 s each, roughly 8 s a full round. Untouched they never ended (67 s on
-  the phone, 69 s on the tablet), with no skip button.
-- A drag brightens the map (0.6 s); pins pop one by one over 1.8 s; the bar
-  slides up in 0.4 s. A finger drag glides and eases.
+  the phone, 69 s on the tablet), with no skip button. On the last visit
+  our first drags did not end them; a tap and two quick swipes did.
+- Map live: pins pop one by one over about 2 s; the bar slides up in 0.4
+  s. A finger drag glides and eases.
 - List rises 0.6 s, rows from the bottom; folds in 0.4 s.
-- Level wipe about 9.7 s. After choosing Stables Saloon the screen then
-  stayed flat orange for 13 s, with only the header and bar, until the form
-  was opened. Seen once, on an emulated phone.
+- The Lodge: a sheet over nearly the whole screen with photograph, title
+  and text, all in view without scrolling; the cross shuts it.
+- House pin: the house level first, then "Auberge Residence" with flat
+  colour blocks for about 0.5 s, the picture, expand button, text and an
+  open "Gallery (6)" swiped sideways. Expand opens a centred card with the
+  caption "Residence 24 : 4-Bedroom" over the dimmed panel. Gallery folds
+  to show "Floorplan (2)", "Design", "Details"; a floor plan opens in place.
+- Season square: it turns into a cross with a leaf and a sun stacked above.
+  The leaf turns the trees gold in about 1 s and the square shows a leaf.
 - Inquiry sheet rises from below in 0.5 s, full screen.
-- Tablet 768 x 1024: welcome with the headline on two lines; lessons as on
-  the phone.
-- Unseen: a venue or house panel on the phone (our one choice ended on the
-  orange screen); a pinch zoom (our phone takes drag only); the tablet past
-  the lessons (no gesture was made).
+- On the first walk the screen stayed flat orange for 13 s after "Stables
+  Saloon", with strips of map showing through. A second try showed the
+  green ring for 5 s and then the venue, so this is our recorder's fault.
+- Tablet 768 x 1024: headline on two lines; the same lessons; then compass
+  low left, bar low centre and season square low right. A drag pans the
+  map; the Lodge pin raises the same sheet as on the phone. No cookie card
+  showed; the card had been closed earlier in the same browser.
+- Unseen: the foot of the house panel on the phone (our swipes did not
+  scroll it); a pinch zoom (the phone tool cannot pinch).
 
 ## 18. Speed
 
@@ -336,8 +356,8 @@ over the plan, and a brochure download.
   table; a second texture set for a season, revealed by a growing circle.
 - The client supplies survey or height data, the site plan, house models or
   drawings, renderings and prices.
-- Test the level change on a real phone and give it a fallback: a flat
-  colour for seconds loses the buyer.
+- Keep the change of level short on a phone and always show that it is
+  loading; here a ring turned for 3.5 to 10 s.
 - A small client's site would use one rendered top view in three zoom
   layers, pins and side panels.
 - Never copy the artwork, the wording or the estate's data.
@@ -364,6 +384,9 @@ finer. Where a count includes a sound picture, it is the last sheet.
 - Earlier 094, desktop: 4 of 4 sheets.
 - Sales site walk, desktop: 48 of 48 sheets.
 - Sales site walk, phone: 6 of 6 sheets.
+- Last visit 001, phone: 47 of 47 sheets.
+- Last visit 020, phone: 3 of 3 sheets.
+- Last visit 022, tablet: 20 of 20 sheets.
 
 The earlier takes agree with what is written here. The two sales site
 walks show ownprimland.com and add nothing about this reference.
@@ -380,3 +403,5 @@ walks show ownprimland.com and add nothing about this reference.
 | 14 | sound file read for length, loudness and kind |
 | 16 | price is from the inquiry form |
 | 17 | phone and tablet lessons never end by themselves |
+| 17 | phone panels, season switch and tablet map now filmed |
+| 10, 17, 21 | the orange screen was our recorder, not the site |
