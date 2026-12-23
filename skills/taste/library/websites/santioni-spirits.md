@@ -7,129 +7,202 @@
 - Seen: 2026-12-23. RTX 4090, desktop and phone. Store: santioni-spirits/
 - Sector: food, beverage and culinary
 
+Times below are seconds in the desktop recording (371 s) unless "phone"
+(181 s) is named. All sheets were read at ten pictures a second; the gate
+hover and the flavour change at thirty.
+
 ## 1. Page list
 
-Age gate, Experience (the comic), Collection (three flavours), Legal,
-Instagram and email links. Seen: all but Legal and not-found.
+One scrolling experience behind an age gate: the gate, a title screen, the
+comic, the Collection (flavour screen), a stockists line and a footer. A
+three-part box (Experience, a middle item, Collection) sits top right. Footer
+has Instagram, an email address, credits and Legal. Not visited: Legal, the
+middle item, not-found.
 
 ## 2. Arrival
 
-Age gate: "Are you of / legal age?" set huge at the top and bottom edges,
-small YES and NO boxes and an ornament between. Then the title writes itself
-in broken strokes over dark brush streaks, with a white blob rising at the
-foot. Scroll is the next act.
+1. Flat colour, then charcoal with a small round emblem and a hairline; the
+   emblem brightens for about 5 s.
+2. 7.4 s: "ARE YOU OF / LEGAL AGE?" unfolds from a squashed line (0.4 s).
+3. 8.5 to 9.1 s: the two halves part to the top and bottom edges; two small
+   outline boxes, YES and NO, appear between them.
+4. After YES: the words leave up and down (0.6 s), brush streaks fade in,
+   "The Nootturno Experience" draws itself stroke by stroke (about 1.6 s on
+   desktop, about 6 s on phone), a white liquid rises from below.
+
+About 9 s to the gate, then 3 to 7 s more before the story can be scrolled.
 
 ## 3. Shot list
 
-Each chapter is a comic panel on off-white paper; captions in bordered white
-boxes; inset panels slide over the main one.
-1. A hooded figure walks in mist.
-2. Stairs to a red disc portal; he steps in.
-3. A red hall of columns with three small bottles far off.
-4. A pedestal; a hand pours a blue drink ("hold and pour" round cursor).
-5. His eyes, very close ("hold").
-6. He floats; pillars shatter; the title returns with flying stones.
-7. Collection.
-Camera inside panels moves slowly with the scroll.
+First screen after entering, nobody touching: 38 to 54 s desktop (16 s),
+phone 33 to 47 s. The white liquid keeps boiling in a cel-animation loop,
+drops leaving and rejoining; the dark streaks drift; the title is still.
+
+The comic, by scroll (desktop seconds):
+
+1. 54 to 60: the liquid spreads to full width and becomes paper; a hooded
+   figure rises into the panel.
+2. 60 to 76: it walks in white mist; two inset panels slide in from the
+   sides; caption boxes type in.
+3. 76 to 86: a long-haired profile; an engraved moon drifts up past it.
+4. 90 to 110: the figure on stone steps under a red moon; the steps split
+   into depth layers; an inset shows bare feet walking.
+5. 110 to 126: it walks toward a huge red-brown disc with a turning brush
+   swirl.
+6. 126 to 147: a full-width dark red panel and a grey hand reaching in.
+7. 147 to 160: a black figure against a red disc inside a round doorway of
+   columns.
+8. 160 to 174: reed-like hatching floods the screen from white to black.
+9. 174 to 200: a red colonnade; three small bottles far off are the only
+   other colour; close eyes slide across; the figure walks in.
+10. 200 to 242: a white page with a red wall: the figure at a plinth with
+    three bottles (blue, green, yellow); the bottles come forward; a hand
+    tips the blue one and fills a cocktail glass.
+11. 244 to 260: it sits by a column and drinks; the robe turns blue from
+    the bottom up (about 1 s).
+12. 260 to 285: its eyes turn from brown to blue (0.5 s), it falls through a
+    white torrent, two columns crack and shed pieces.
+13. 286 to 305: the title draws again on red among floating stones.
+14. 306 to 309: an arcade, a black then red wipe; the glass flies up and the
+    bottle rises into the Collection.
+15. 329 on: "Select houses forthcoming", then a black footer.
 
 ## 4. Models and scenes
 
-A few characters and simple architecture as 3D with an ink-engraving shader;
-one glass bottle with liquid. No model files were seen loading at the gate.
+Drawn characters and architecture with layered depth and ink-engraving
+shading; the bottle and glass in the Collection are soft-lit 3D with a
+translucent liquid. Character movement is frame-by-frame at a low rate
+against smooth scrolling. How the panels are built could not be told.
 
 ## 5. Materials, light, effects
 
-Hatched line shading (engraving), flat spot colours, liquid and glass in the
-collection, particle splinters.
+Hatched line shading and stipple, flat spot colours, no gradients in the
+story. Liquid, splinters, wind strokes and ink blots are all drawn in the
+same line style. The panels tilt a few degrees in perspective.
 
 ## 6. Colour and theme
 
-Charcoal #121212/#2a2a2a, paper #f6f6f6, blood red #ba2a1e, maroon #5a1e1e,
-tan robe, pastel bottles (blue, green, yellow).
+Charcoal #121212 to #2a2a2a, paper #f6f6f6, red #ba2a1e, maroon #5a1e1e, a
+tan robe, pastel blue, green and yellow for the three drinks. Colour is
+story: the robe and eyes turn the drink's blue when the figure drinks.
 
 ## 7. Type
 
-A decorative high-contrast serif (Charles Rosie) with a plain small
-captions face.
+A high-contrast display serif with interlocked round letters (computed:
+Charles Rosie) and a small plain grotesque in capitals for captions. On the
+desktop frames the gate words are about 110 px tall, the story title two
+lines of about 130 px, captions under 20 px: small for a wide screen.
 
 ## 8. Layout
 
-Panel in the middle with white margins; logo top left; two-word switch box
-top right; sound bars bottom right; a thin red scroll marker at the edge.
+One panel in the middle with wide white margins on desktop; on phone the
+panel fills the width and runs tall. Fixed: brand mark top left, switch box
+top right, sound bars bottom right, thin red marks at the side edges.
 
 ## 9. Menu and moving about
 
-No overlay menu: a box with Experience and Collection. Phone keeps it.
+No overlay menu. The top-right box is the only navigation; its pressing was
+not filmed. Moving on is by scrolling; a tiny chevron sits bottom right.
 
 ## 10. Page changes
 
-The comic scrolls straight into the collection; switching tabs cross-cuts to
-the red bottle screen.
+None as page loads: every chapter change is the scroll pushing one panel out
+and the next in, with a colour flood (white to black, black to red) between
+acts.
 
 ## 11. Buttons, links, cursor
 
-Round white "hold" cursors with words; outline YES and NO; round arrow
-buttons for flavours on the phone.
+| Item | Rest | Pointer or press | Time |
+|---|---|---|---|
+| YES | thin outline | outline turns solid white | 0.1 s |
+| YES, behind | plain | a faint smoke blot grows, fades | about 1 s |
+| Round prompt | | "Hold", "Hold & move" follows | |
+| Prompt leaving | full disc | shrinks to a dot | 0.3 s |
+| Flavour arrow | white disc | follows the pointer's side | |
+| Sound bars | moving | press not filmed | |
+| Switch box | three words | current one bold; press not filmed | |
 
 ## 12. Play
 
-Scroll; press and hold to pour; drag the bottle to turn it; switch flavours.
+Scroll; "hold" prompts on the hand, the pour, the eyes and the fall (what
+holding changes could not be told apart from scrolling in these recordings);
+flavour arrows in the Collection. At 316 s the arrow sent the title out to
+the right in breaking strokes and showed the bottle in layered colours, then
+the same title drew back about 1 s later.
 
 ## 13. Pictures and film
 
-Everything is drawn or rendered in the engraving style.
+Everything is drawn or rendered. No photograph. Inset panels give close-ups
+(face, feet, hand, eyes) beside the wide shot, as a comic page does.
 
 ## 14. Sound
 
-A sound toggle bottom right (bars). Music credit Plan8. Not judged: see the
-account in the store.
+A sound control bottom right. The desktop track is silent except 33 to 56 s;
+the phone track runs from 4 s on. What it sounds like was not judged.
 
 ## 15. Words
 
-A short third-person tale, one or two lines a panel, key words in red on the
-phone.
+A short third-person tale, one or two lines a panel, starting "In an immense
+land of nothingness". On phone, words turn red in reading order while the
+screen is held still, about 2 s a phrase, so the caption reads itself. The
+drink's flavours are named in the story's climax before the shop screen.
 
 ## 16. How it sells
 
-No shop or price: "Select houses forthcoming", an email address, Instagram.
-Strength of the offer is weak; the story does the work.
+No price or shop: the three bottles, the flavour name set huge, two other
+flavours named at the sides, a small line with strength and bottle size,
+"Select houses forthcoming", Instagram and email. The product is first seen
+about three minutes in; an impatient buyer has only the top-right box.
 
 ## 17. Phone
 
-The same story re-laid as tall panels with bigger captions; 60 frames a
-second.
+The same story re-laid as tall panels with the captions larger relative to
+the screen and the red reading highlight. Flavours change with two round
+arrow buttons; glass and labels stack above the bottle. Menu box stays at the
+top. 60 frames a second on the test machine.
+
+Tablet: not looked at.
 
 ## 18. Speed
 
-First picture about 0.4 s (the gate; before entering).
+First picture about 0.4 s (the gate, 0.7 MB). The intro then takes several
+seconds by design. Weight after entering was not measured.
 
 ### Figures
 
-- At the gate 0.7 MB; fonts load; no model files yet. Weight after entering
-  was not measured.
-- Page height equals the screen at the gate; 32 px type at the gate.
+- At the gate: 0.7 MB, no model files, 32 px computed type.
+- Story to Collection: about 250 s of slow scrolling in the recording (the
+  visitor's pace, not a minimum).
 
 ## 19. The owner's words
 
 "Atmospheric 3D bottle lighting, liquid distortion shaders, tactile scroll
-transitions": the bottle and liquid and the tactile scroll were found. The
-3D bottle lighting is plain; the story's engraving is the real strength.
+transitions." Liquid and tactile scroll: found. The bottle lighting is plain
+and soft; the strength is the engraved illustration, which the words do not
+mention.
 
 ## 20. Why it feels expensive
 
 1. One illustration style held for the whole journey.
-2. Comic grammar gives pace.
-3. Three spot colours.
-4. Touch moments ("hold") make the viewer act.
+2. Comic grammar: wide shot plus inset close-up sets the pace.
+3. Colour is rationed; new colour means something happened.
+4. Every still panel keeps breathing (cloak, swirl, wind, liquid).
+5. Lettering draws itself instead of fading in.
 
-A cheap version would be a video and a bottle gallery.
+A cheap version would be a brand video and a bottle gallery.
+
+Weak points: a long wait and a long story before any product fact; captions
+small on desktop.
 
 ## 21. For our agents
 
-- Give a brand story a print grammar (comic, poster, woodcut).
-- One act the visitor performs.
-- A small client: five panels and a product screen.
-- Recipe: flat 3D with a line shader or illustrated layers with parallax,
-  scroll timeline, captions. Client supplies the story.
+- Give a brand story a print grammar (comic, poster, woodcut) and hold it.
+- Keep a still frame alive with one small loop.
+- Let the product's colour enter the world when it is used.
+- Highlight a caption word by word on phone.
+- A small client: five panels and a product screen, with a skip to buy.
+- Recipe: layered line illustrations, sprite loops, scroll timeline, SVG
+  letter drawing. The client supplies the story.
 
-Missing: sound judged, legal page, tablet, loaded weight.
+Missing before this is complete: Legal and the middle menu item, menu
+presses, tablet, not-found, weight after entering, what each hold does.
