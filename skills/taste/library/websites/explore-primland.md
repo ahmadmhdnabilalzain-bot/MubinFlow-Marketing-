@@ -205,3 +205,12 @@ drone clip, and a brochure download instead of a list.
 - A small client's site would use one drawn site plan with numbered
   plots, a list beside it and a still hero.
 - Never copy the night-to-day opening or the wording.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. Nothing
+wrong found at this depth (desktop and phone at one picture every two to
+three seconds, three of eight desktop sheets and part of the phone). No
+close-ups: map, menu and hover timings stand on the first reader's word.
+
+Unseen: the four experience sub-pages, disclaimer, privacy, the booking
+link, the tablet beyond one screen.

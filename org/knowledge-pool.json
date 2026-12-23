@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2795,
-   "bytes": 14966095
+   "files": 2796,
+   "bytes": 14975703
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 310812
+   "files": 94,
+   "bytes": 301621
   },
   "logo-and-identity/taste": {
    "files": 146,
@@ -42529,9 +42529,9 @@
       "explore-primland.md": [
        "Explore Primland (Primland Residences)",
        "dawn opening and a terrain map one can fly into...",
-       "ee637bfb01abcbb5",
-       "taste",
-       9191
+       "d1c8b053f0a72c83",
+       "studies",
+       9608
       ],
       "factura.md": [
        "Factura",
