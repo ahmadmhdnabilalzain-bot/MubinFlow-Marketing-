@@ -12,22 +12,27 @@
   60 frames a second; tablet 768 x 1024; phone 390 x 844. The site showed an
   automatic browser check to a plain script request; the visiting browser
   loaded it normally with nothing to do.
-- Store: kept m2-clinic (rec-198/238-desktop.mp4, rec-243-phone.mp4,
-  frames-m2-clinic.zip, files.md)
+- Store: kept m2-clinic (desktop-walk.mp4, phone-walk.mp4,
+  rec-198/238-desktop.mp4, rec-243-phone.mp4, frames-m2-clinic.zip,
+  files.md). The two takes of the return visit are not in it: the store
+  volume was full.
 
 Frame names below: frame-198-desktop-NNNN is the frame at (NNNN-1) x 5 s.
 
 ## 1. Page list
 
 Header: Specialties, Doctors, Prices, For patients, About, Contacts, RU|EN,
-phone, Book. Visited: home, specialties list, one service page (root canal),
-doctors, prices, for patients, about, contacts, booking window, not-found.
+phone, Book. Visited: home, specialties list, three service pages (root
+canal, tooth decay, dental implants), doctors, one doctor profile, prices,
+for patients, about, contacts, booking window, not-found.
 Linked but not opened: licence and documents, legal, privacy, cookie policy,
 sitemap, site search, visit rating, accessibility, reviews, Telegram blog,
-other service pages, first visit, tax deduction, FAQ, doctor profile.
+other service pages, first visit, tax deduction, FAQ.
 
 ## 2. Arrival
 
+- A first load may show an automatic "Checking your browser" card for a few
+  seconds; it passes by itself.
 - No loader and no gate. Dark page, then words and the tooth fade up on its
   glowing floor within about 0.4 s; one can act at once.
 - First words: "Keep your natural teeth", one bold promise line, two facts,
@@ -70,6 +75,19 @@ states as text scrolls (sound outside, X-ray with a dark patch and a flare,
 canals lit gold, sealed); then a blue X-ray style film with five numbered
 stages (examination to restoration) on a timeline.
 
+Tooth decay page: a wet molar photograph with an instrument over it, a
+large quote, then photographs of the two tools (microscope, rubber dam).
+Implant page: a copper and titanium implant over a bone drawing. Each opens
+with a two-line headline, gold second line, one sentence and a book button.
+Doctor profile: name in gold and ivory, portrait, one quoted line, then a
+cream timeline of education and courses by year.
+
+Specialties page: a drawn tooth in orbit rings, filter pills, then one large
+"flagship" card per group with three floating step cards, and smaller cards.
+Its prices: decay from 9,500, root canal 14,000, implants 82,000 full
+package (the implant page says placement 37,000). The home list says decay
+from 7,000.
+
 Prices page: fine line drawings with drifting points of light, then seven
 numbered cards. Not found: a cream page, a large 404, "Pages here never
 happened, or we've already remade it" and three links.
@@ -90,8 +108,10 @@ happened, or we've already remade it" and three links.
 - Enamel satin-gloss, not mirror; bone matte; implant metal; aligner clear.
 - Effects: glow line, light pool, progress line at the very top of the
   screen. No fog, grain or particles.
-- In rec-198 a dark rectangle covers part of the right half of the tooth. The
-  main walk and the phone show none, so it is taken as a fault of that visit.
+- A hard dark rectangle covers part of the right half of the tooth on the
+  desktop in rec-198 and through the return visit (another graphics card).
+  The walk, phone, tablet and a local software browser show none: a rendering
+  fault on some machines, worth testing for.
 
 ## 6. Colour and theme
 
@@ -128,6 +148,9 @@ covering wipe.
 
 ## 11. Buttons, links, cursor
 
+The home hero's "Book an appointment" goes to the contacts page and its
+form; the header's opens the booking window.
+
 | Control | At rest | Hover | After press |
 |---|---|---|---|
 | Book (cream pill) | cream, icon | ring cursor grows | window |
@@ -142,9 +165,11 @@ a soft disc over controls.
 
 ## 12. Play
 
-- Drag turns the tooth. Slider opens it (it also plays by itself). Tabs
+- Drag turns the tooth. Clicking a slider end jumps to the whole or cut
+  tooth with the same light bar (it also plays by itself every 6 s). Tabs
   swap the field of dentistry.
-- Hint: Ctrl and scroll zooms (not tried).
+- Hint: Ctrl and scroll zooms. Unseen: the zoom itself (the visit tool cannot
+  hold Ctrl; a local browser with no graphics card drew a still tooth).
 - Scroll drives the light line, the icon fills and the four tooth states.
 - Booking window: name, phone, specialty (optional), consent box, send.
 
@@ -183,8 +208,11 @@ step from anywhere. Nothing was sent.
 - Hero: tooth on top, slider and tabs under it, headline below, two full
   width buttons. A drag turns the tooth.
 - Lists and blocks stack; the small objects sit top right of each block.
-- 60 frames a second. Tablet: desktop layout narrowed, tooth partly off the
-  right edge, 59 frames a second.
+- 60 frames a second.
+- Tablet (768 wide, seen moving): phone header with call and menu; words left,
+  whole tooth right, inside the screen, darker than on desktop; slider and
+  tabs under it; cookie bar across the foot; a drag turns it and scrolling
+  cuts it with the lit line. An earlier visit measured 59 frames a second.
 
 ## 18. Speed
 
@@ -194,15 +222,16 @@ Figures on a second visit (empty cache): desktop 66 requests, 11 193 KB,
 first picture 0.21 s, load 0.33 s; phone 78 requests, 11 172 KB, first
 picture 0.84 s. Seven 3D model files (.glb), 715 to 1 848 KB each. The
 loaded scripts name three.js, react-three-fiber, GSAP, Lenis, Draco, KTX2.
+Implant page (no 3D on it): 52 requests, 3 861 KB, first picture 1.0 s,
+load event 2.8 s on the desktop.
 
 ## 19. The owner's words
 
 - "Dark luxury": found (near-black, ivory, gold).
 - "Photorealistic, cursor-reactive 3D anatomical tooth in real-time WebGL":
   found: a detailed tooth that turns by itself and under a drag, and opens
-  on its own, with a slider and with scroll. Following the pointer
-  without a drag could not be
-  confirmed.
+  on its own, with a slider and with scroll. Unseen: whether the turn
+  follows a pointer that is not pressed; it turns by itself at the same time.
 
 ## 20. Why it feels expensive
 
@@ -238,24 +267,19 @@ when the tooth happens to face the right way.
 
 ## Second look
 
+2026-12-23, lane r13. Sheets opened, at most eight at once: desktop 65 of 65
+sheets, phone 10 of 10 sheets. One return visit (RTX 6000 Ada), looked at in
+overview sheets and in windows around each action, not frame by frame.
+
 | Item | Result |
 | --- | --- |
-| Date | 2026-12-23 |
-| Frames read | walks at 10 a s, batches over 8 (see below) |
-| Other films | rec-198, rec-238, rec-243 at one picture every 2 to 3 s |
-| Corrected | self-running cut, light-line mechanics, icon fill, arrival |
-| Added | prices and not-found pages, weak points |
-| Timed at 30 | arrival, tab change, cut sweep |
-| Not rechecked | type sizes, tablet, load time, hover states |
-| Unseen | sound (track silent), drag and zoom in the main walk, RU pages |
+| Self-running cut, light line, icon fill, arrival | corrected from walks |
+| Drag, slider, pointer, hover, held press | tried on the visit |
+| Booking window | opened; nothing typed or sent |
+| Doctor profile, two more service pages | visited |
+| Tablet | recorded |
+| Sound | both walks are silent (-91 dB) |
 
-## Where this stands
-
-A count here takes a sheet only when it was opened with at most eight
-others (larger batches can drop pictures unseen). Sheets seen: desktop 0 of
-65 sheets, phone 0 of 10 sheets.
-Still open: every walk sheet again in batches of eight; the tooth and a
-pointer with no press; drag; the slider; Ctrl and scroll zoom (the visiting
-tool cannot hold Ctrl; a local headless browser can); hover and pressed
-states of each control; tablet; a doctor profile and two more service pages.
-Next step: one recorded take on the desktop for the pointer and controls.
+Unseen: Ctrl and scroll zoom; whether the tooth follows a resting pointer;
+the Russian pages (not opened); the older recordings rec-198, rec-238 and
+rec-243 beyond one picture every 2 to 3 s.

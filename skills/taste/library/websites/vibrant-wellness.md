@@ -10,7 +10,8 @@
   60 frames a second; tablet 768 x 1024; phone 390 x 844
 - Store: kept vibrant-wellness (desktop-walk.mp4, phone-walk.mp4,
   rec-001-desktop.mp4, rec-040-phone.mp4, frames-vibrant-wellness.zip,
-  files.md)
+  files.md, and the two takes of the return visit, names holding
+  r13-001-desktop and r13-015-tablet)
 
 Frame names below: frame-001-desktop-NNNN is the frame at (NNNN-1) x 4 s.
 Times marked "main walk" are from desktop-walk.mp4; others are from
@@ -33,8 +34,10 @@ Not on this site: home/list/item pages, about, contact, buying, legal.
 ## 2. Arrival
 
 - A soft blue disc on white with the molecule mark, rings pulsing outward.
-  On a first load a small white square with a ring of thin arcs sits on it
-  (rec-001, about 3 to 8 s); the main walk and the phone did not show it.
+  In rec-001 a small white square with a ring of thin arcs sits on it
+  (3.1 to 9.0 s); the main walk and both phone takes do not show it.
+- The loader leaves by a cut to the sky (main walk 5.9 s); after a reload it
+  opens as a circle from the centre (227.2 to 228.5 s, about 1.3 s).
 - Loading took about 7 s in rec-001 and about 5 s in the main and phone
   walks.
 - The glass figure forms out of liquid blobs in about 0.6 s (main walk 6.9
@@ -51,25 +54,33 @@ text inside a panel, so scroll share does not apply.
 
 1. Portrait. First: frame-001-desktop-0004; last: -0014. Frontal, head and
    shoulders, centred, about 40% of the width. The head turns after the
-   pointer with a soft lag; slow drifting bubbles. Words sit still. Holds
+   pointer with a soft lag; two hair lines cross at the pointer; the four
+   proof icons light in turn about every 6 s; slow drifting bubbles. Holds
    as long as the visitor likes.
 2. Pull back (after Start). The button's letters roll on hover and a ring
    marks it. The camera pulls back to the hips in 0.5 to 1 s (main walk
    113.3 to 113.8 s). The headline leaves, seven pulsing dots, the category
    panel and the logo (top right) arrive with it, and the organs show red
-   inside the glass for under a second. A 2.8 s wait seen in rec-001 is most
-   likely the pointer resting before the click; the click itself cannot be
-   timed from the frames. First -0015, last -0025.
+   inside the glass for under a second. In the main walk the press is at
+   113.0 s and the camera moves from 113.3 s; the longer 2.8 s wait in
+   rec-001 was the pointer resting. First -0015, last -0025.
 3. Zoom into an area (Gut). The panel fades at 100.5 s; by 101.0 s the
    camera is close on the organs, labels by 101.25 s. About 0.5 s, so it
    reads as a fast push, not a flight. First -0026, last -0030.
 4. Test detail. On hover the label turns solid blue with a chevron; after
    the press the panel swaps in within about 0.25 s while the organs slide
    to the right half. First -0031, last -0059.
-5. Next area (arrow). 261.4 to 262.2 s: the organs dissolve into the next
-   system, the camera re-frames (0.8 s), label by 262.6 s.
+5. Next area (arrow). Hovering the arrow raises a small card naming the
+   next area (261.3 s). On the press the organs break into grains and the
+   next system forms while the camera re-frames (261.8 to 262.3 s), label
+   by 262.5 s.
 6. Longevity. The camera moves through the glass into one large cell that
-   breathes. First -0070, last -0078.
+   breathes; it swings in from the right and settles with three labels
+   (276.0 to 276.5 s). First -0070, last -0078.
+
+The tests on the labels: Gut has two (Food Sensitivity, Gut Zoomer),
+Cardiovascular one (Cardio Zoomer), Hormones one (Hormone Zoomer),
+Longevity three.
 
 ## 4. Models and scenes
 
@@ -105,12 +116,12 @@ colour changes only through the organs. No dark mode.
 
 ## 7. Type
 
-A geometric rounded sans (family not confirmed) with a monospaced face for
-small capital labels (toggle, sound, "Explore categories", badge notes).
-At 1920 wide (estimate from the 1280 look): intro headline about 78 px in
-two lines, light weight, white; proof points about 20 px; detail headline
-about 44 px, semibold, dark; body about 17 px; biomarker notes about 12 px
-capitals, hard to read. Intro letters rise into place from a mask.
+Read from the page at 1920 wide: Plus Jakarta Sans, headline 80 px on an
+80 px line in two lines, light, white; the toggle and sound labels in Ubuntu
+Mono, 12 px capitals; phone headline 48 px. From the frames (estimates):
+proof points about 20 px, detail headline about 44 px semibold dark, body
+about 17 px, biomarker notes about 12 px capitals, hard to read. Intro
+letters rise into place from a mask.
 
 ## 8. Layout
 
@@ -128,7 +139,9 @@ frame, seven rows with icon and chevron. Hover: the row turns white with
 blue text and the matching organs glow inside the body, a preview before the
 click. In system views: previous/next arrows (hovering "next" shows the next
 area's name); the first and last arrow dim. Back circle top left returns one
-level. Logo not tried as a button. No footer, no language switch.
+level. The logo (top right) is a home button: a click restarts the application,
+loader and intro included, on desktop and tablet. No footer, no language
+switch.
 
 ## 10. Page changes
 
@@ -149,6 +162,8 @@ from the left and fade; the panel fades to the right.
 | Arrows | white round squares | name of next | next area |
 | Case tabs | text | hand cursor | blue pill |
 
+A held button keeps its hover look, with no separate pressed style, and
+acts on release (Start, a category row, an organ label; 1.5 s holds).
 System cursor (arrow, hand); no custom cursor apart from the crosshair.
 
 ## 12. Play
@@ -157,7 +172,8 @@ System cursor (arrow, hand); no custom cursor apart from the crosshair.
   the Hormones row's icon changes to match.
 - Hover a row or dot: its organs light.
 - Intro: the head follows the pointer.
-- A 400 px drag across the body did not turn it (one try).
+- A drag across the body does not turn it, in the overview or in a system
+  view.
 - Inside a case: scroll the card; the film beside it plays.
 
 ## 13. Pictures and film
@@ -165,8 +181,15 @@ System cursor (arrow, hand); no custom cursor apart from the crosshair.
 No photographs. Short medical animations inside the detail card: a cut
 intestinal wall with bacteria passing gaps, labelled; an oestrogen pathway
 drawing. They show in a round window on the organ, then fill the right side
-as the card is scrolled. Whether they are rendered films or live could not
-be seen. A QR code offers a sample report.
+as the card is scrolled. A QR code offers a sample report. Cardio Zoomer
+opens a round window on the heart that plays cell footage, then fills the
+right half on scroll. Hormone Zoomer does the same with a bone drawing.
+Unseen: whether these are video files or drawn live (the weight figures were
+read before any card was opened).
+
+Panels opened: Gut Zoomer (two cases and an overview), Cardio Zoomer
+(Endothelial Dysfunction, Metabolic Syndrome, overview) and Hormone Zoomer
+(Postmenopausal Bone Loss, overview). All share one layout.
 
 ## 14. Sound
 
@@ -174,10 +197,13 @@ The intro reads "Sound off" and is silent, but pressing Start Experience
 switches sound on: the label changes to "Sound on" and audio begins (main
 walk 113.9 s; phone walk about 21 s; tablet label too). The switch is bottom
 left on desktop and tablet. The phone has none on any screen seen, so a
-phone visitor cannot turn it off there. A quiet looping track (repeats about
-every 199 s, mean about -32 to -37 dB on the recordings). Character: could
-not be judged. Click or hover effects could not be told apart from the
-track. No voice heard.
+phone visitor cannot turn it off there. A quiet looping track: mean -34 dB
+and peak -15 dB on the desktop walk, -37 and -18 dB on the phone walk. Its
+spectrogram shows a steady low band under about 500 Hz with swells every 12
+to 13 s that reach up to about 16 kHz; no click or hover sound stands out
+from it. It stops at the reload (224.8 s) and starts again on the second
+Start (242.6 s).
+Unseen: what the track sounds like (no one on this work can listen).
 
 ## 15. Words
 
@@ -200,19 +226,25 @@ QR code to a sample report (not scanned). Nothing was sent.
   thumb reach; proof points and sound switch dropped (sound still starts).
 - Overview: bigger dots; the list is a bottom drawer ("Explore categories")
   that opens to seven large rows.
+- The drawer slides up in about 0.2 s and the dots fade; a choice closes it
+  while the camera pushes in (about 0.5 s).
 - System view: organs full width, labels under their dots, one bar at the
   bottom with the area name between two arrows.
 - Detail: full-width sheet over the model, film inline, tab bar fixed at the
-  bottom; body text about 16 px.
-- 60 frames a second. Tablet: the phone composition, larger, with the sound
-  switch kept.
+  bottom; body text about 16 px. Biomarkers are rows with red or orange
+  badges; the sheet ends in a "Next" card to the second case.
+- 60 frames a second. Tablet (seen moving): the phone composition, larger,
+  with the sound switch kept; the same drawer, and the mark top right
+  restarts the intro.
 
 ## 18. Speed
 
 First picture about 1 s after the request, ready about 5 to 10 s after it
 (mostly the loader; shorter on the later walks). 60 frames a second at rest
-on desktop, tablet and phone (RTX 4090). Heaviest moment not measured apart;
-no stall seen. Download size not measured.
+on desktop, tablet and phone (RTX 4090). Before any click, desktop: 62
+requests, 4 864 KB, 18 3D files (.glb, the largest 708 KB), first picture
+0.35 s, load event 0.30 s; emulated phone: 61 requests, 4 828 KB. No stall
+seen in the takes. Unseen: what the panels add to the weight.
 
 ## 19. The owner's words
 
@@ -220,7 +252,7 @@ no stall seen. Download size not measured.
   cardiovascular and neural systems": found, as click-driven camera moves
   (all three seen), not a free flight and not by scrolling.
 - "Real-time Three.js and GSAP": a real-time 3D body is consistent with the
-  frames; the libraries could not be seen.
+  frames, and the loaded scripts name three.js, GSAP, Draco, KTX2 and Nuxt.
 
 ## 20. Why it feels expensive
 
@@ -254,35 +286,21 @@ the tests in a table.
 
 ## Second look
 
-Second-look lane, 2026-12-23. Walks looked through at ten pictures a
-second in batches of more than eight, so not a full view by the counting
-rule; rec-001 and rec-040 at one a second.
+2026-12-23, lane r13. Sheets opened, at most eight at once: desktop 119 of
+119 sheets, phone 10 of 10 sheets. One return visit (RTX 6000 Ada), looked
+at in overview sheets and in windows around each action, not frame by frame.
 
 | What | Result |
 |---|---|
-| Sound | corrected: Start switches it on; no switch on phone |
-| Arrival | corrected: blobs, rising letters, 5 to 7 s load |
-| Start to body | corrected: 0.5 to 1 s pull back; the hold was not the site |
-| Organ labels | corrected: solid blue is the hover state |
-| Idle life | added: 2 s heartbeat in heart, gut and cell; tint drift |
-| Toggle | added: figure re-forms; Hormones icon follows |
-| 404 | corrected wording |
-| Weak points | added |
+| Arrival, pull back, idle life, type | corrected from the walks |
+| Logo, drag, held buttons | tried on the visit |
+| Two more test panels | opened: Cardio and Hormone |
+| Tablet in motion | recorded |
+| Weight and requests | measured before any click |
+| Sound | level and spectrogram read; loop restarts after a reload |
 
-Still unseen: moving tablet footage (only two stills); type family and exact
-sizes; the character of the sound; the sample report behind the QR code
-(not scanned); test panels other than Gut Zoomer; download size.
-
-## Where this stands
-
-A count here takes a sheet only when it was opened with at most eight
-others (larger batches can drop pictures unseen). Sheets seen: desktop 0 of
-119 sheets, phone 0 of 10 sheets.
-Read from the page (headless, 1920 wide): headline 80 px on 80 px line, Plus
-Jakarta Sans; toggle and sound labels Ubuntu Mono 12 px capitals; the loaded
-scripts name three.js, GSAP, Draco, KTX2 and Nuxt. Phone headline 48 px.
-Still open: every walk sheet again in batches of eight; download size and
-requests (the headless load ran no 3D, so its figure is no use); tablet in
-motion; the logo; two more test panels; pressed states; drag in overview and
-system view; the sound by levels and spectrogram; rec-001 and rec-040 at ten
-a second. Next step: one visit for these, then the pass tool.
+Unseen: the sound itself (no one on this work can listen); whether the card
+films are video files or live; the sample report behind the QR code (not
+scanned); the other four areas' panels; the older long recording rec-001
+beyond the windows 0 to 12, 96 to 104, 259 to 265 and 276 to 284 s, and
+about half of rec-040.
