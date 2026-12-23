@@ -200,20 +200,14 @@ export const HINTS = {
     + 'https://wa.me/, mailto: or a map link; short link words; place it '
     + 'once, high in the page',
   'card-rail': 'two or more children, each one card',
-  hero: 'one h1 or h2, a line, one or more <a>, and if wanted one <img> of '
-    + 'a file of the order',
-  'price-table': 'only the client\'s filed prices: <ul> of <li data-plan> '
-    + 'with <h3>item</h3> and <p data-price>price</p>, word for word',
-  testimonials: 'only the client\'s filed quotes: a heading and <figure> '
-    + 'with <blockquote> and <figcaption><cite>name</cite></figcaption>',
-  'process-steps': 'a heading and <ol> of <li> with <h3> and <p>',
-  faq: 'a heading and two or more <details><summary>question</summary>'
-    + '<p>answer</p></details>',
-  'site-footer': 'on a <footer>: a note, a <nav> of links, the legal line',
-  'contact-location': 'a <div> with a heading and <address>, and a <div> of '
-    + 'call, mail or map <a> links',
-  'compare-table': 'a <table> with <caption>, <thead> and <tbody> rows that '
-    + 'start with <th>',
+  hero: 'h2, line, <a>s, maybe one order <img>',
+  'price-table': 'filed only: <li data-plan><h3>item</h3><p data-price>',
+  testimonials: 'filed only: <figure><blockquote><figcaption>',
+  'process-steps': '<ol><li><h3><p>',
+  faq: '2+ <details><summary>',
+  'site-footer': 'on <footer>: note, <nav>, legal line',
+  'contact-location': '<div><address></div><div> call or map <a></div>',
+  'compare-table': '<table> with <caption> <thead> <tbody>',
 };
 
 // Blocks of the web-b group that no page can place, and why. The

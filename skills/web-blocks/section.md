@@ -55,15 +55,14 @@ Props (JSON):
 
 ## compare-table
 
-A comparison table that keeps its first column in view when it scrolls
-sideways on a phone.
+Comparison table.
 
 **Package:** `tools/web-runtime`, `compareTable` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** It adds no motion.
-**Right to left:** yes; The first column is on the right.
-**No-script fallback:** The table as written.
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** The table.
 
 Props (JSON):
 
@@ -86,43 +85,42 @@ Props (JSON):
 
 ## contact-location
 
-The address beside call, mail and map links.
+Address and contact links.
 
 **Package:** `tools/web-runtime`, `contactLocation` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** It adds no motion.
-**Right to left:** yes; The address starts on the right.
-**No-script fallback:** The address and links as written.
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** As written.
 
 Props (JSON):
 
 
 ## faq
 
-Questions that open to their answers.
+Questions that open.
 
 **Package:** `tools/web-runtime`, `faqList` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** It adds no motion.
-**Right to left:** yes; The marker sits at the far end of each line.
-**No-script fallback:** The questions open and close without script.
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** Works without script.
 
 Props (JSON):
 
 
 ## hero
 
-The opening of a page: headline, line, actions, and a picture of the
-order beside them when there is one.
+Page opening: headline, actions, picture.
 
 **Package:** `tools/web-runtime`, `heroSection` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** It adds no motion.
-**Right to left:** yes; The words start on the right.
-**No-script fallback:** The headline, words and links in order.
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** The words and links.
 
 Props (JSON):
 
@@ -144,43 +142,42 @@ Props (JSON):
 
 ## price-table
 
-The client's own prices as plans side by side; refused unless each
-price is on file.
+The client's filed prices as plans.
 
 **Package:** `tools/web-runtime`, `priceTable` (mount)
 **Needs:** client-prices
 **Budget:** 900 bytes gzip
-**Reduced motion:** It adds no motion.
-**Right to left:** yes; Plans start on the right.
-**No-script fallback:** The plans as a list.
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** A list.
 
 Props (JSON):
 
 
 ## process-steps
 
-How the work runs: numbered steps, side by side when wide.
+Numbered steps.
 
 **Package:** `tools/web-runtime`, `processSteps` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** It adds no motion.
-**Right to left:** yes; Step one is on the right.
-**No-script fallback:** A numbered list.
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** A list.
 
 Props (JSON):
 
 
 ## site-footer
 
-The foot of the page: a note, links and the legal line in columns.
+Footer columns.
 
 **Package:** `tools/web-runtime`, `siteFooter` (mount)
 **Needs:** none
 **Budget:** 800 bytes gzip
-**Reduced motion:** It adds no motion.
-**Right to left:** yes; Columns start on the right.
-**No-script fallback:** The same content stacked.
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** Stacked.
 
 Props (JSON):
 
@@ -202,14 +199,13 @@ Props (JSON):
 
 ## testimonials
 
-The client's own quotes as cards; refused unless each is on file word
-for word.
+The client's filed quotes.
 
 **Package:** `tools/web-runtime`, `testimonialCards` (mount)
 **Needs:** client-testimonials
 **Budget:** 900 bytes gzip
-**Reduced motion:** It adds no motion.
-**Right to left:** yes; Cards start on the right.
-**No-script fallback:** The quotes and names in order.
+**Reduced motion:** No motion.
+**Right to left:** yes; Mirrors.
+**No-script fallback:** The quotes.
 
 Props (JSON):
