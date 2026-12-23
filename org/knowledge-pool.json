@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2780,
-   "bytes": 14819292
+   "bytes": 14821860
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42464,9 +42464,9 @@
       "esa-eclipse-trio.md": [
        "Eclipse Trio 2026-2028 (the ESA-backed outreach...",
        "support; the public, schools, teachers",
-       "55711dc1a0b7777e",
+       "6e400bf35e6a12e9",
        "studies",
-       4017
+       6585
       ],
       "estheet.md": [
        "Estheet",
