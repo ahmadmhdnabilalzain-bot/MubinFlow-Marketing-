@@ -1,0 +1,84 @@
+// One seat call of the app-look order: the same model door, generation
+// loop and usage meter as the website order. A call names no action of
+// its own, so the door gives it its step's row (org/action-steps.json).
+// Answers are kept on disk by what was asked: nothing is paid twice.
+import fs from 'node:fs';
+import path from 'node:path';
+import { writeAtomic } from '../atomic-write.mjs';
+import { claudeAsk } from '../claude-ask.mjs';
+import { generateWith } from '../gen-loop-ports.mjs';
+import { loopConfig } from '../gen-loop-config.mjs';
+import { jsonOf } from '../gen-loop-record.mjs';
+import { withUsage } from '../usage.mjs';
+import { dirOf, sha } from './order.mjs';
+
+export const MAKER = 'graphic-designer';
+export const DIRECTOR = 'creative-director';
+
+/** ctx of a run: `ask` is claudeAsk, or a scripted stand-in. */
+export function contextOf(file, order, { ask = claudeAsk, log } = {}) {
+  return { file, order, ask, log: log ?? (() => {}), loop: loopConfig(),
+    jobsRoot: dirOf(file), spent: { usd: 0, calls: 0 },
+    cacheDir: path.join(dirOf(file), 'private', 'answers') };
+}
+
+const meter = (ctx, step, role, fn) => withUsage({ job: ctx.order.job,
+  step, role, service: 'website', root: ctx.jobsRoot }, fn);
+
+const keyOf = (spec) => sha(JSON.stringify([spec.role, spec.system,
+  spec.task, (spec.files ?? []).map((f) => sha(f.bytes))])).slice(0, 16);
+
+/** Through the loop: a making call. */
+async function make(ctx, spec) {
+  const count = async (c) => {
+    const r = await ctx.ask({ ...c, files: spec.files ?? [] });
+    ctx.spent.usd += r.costUsd ?? 0;
+    ctx.spent.calls += 1;
+    return r;
+  };
+  const r = await generateWith({ id: `${ctx.order.job}:${spec.step}`,
+    kind: 'website', service: 'website', madeBy: 'gateway', task: spec.task },
+  (q) => meter(ctx, `${spec.step}-${q.step}`, spec.role, () => count({ ...q,
+    system: `${spec.system}\n\n${q.system}` })), { config: ctx.loop });
+  return r.content ?? r.draft;
+}
+
+/** A judging call: one look by the reviewing model, no loop of its own. */
+async function judge(ctx, spec) {
+  const r = await meter(ctx, spec.step, spec.role, () => ctx.ask({
+    model: ctx.loop.models.review, system: spec.system, task: spec.task,
+    files: spec.files ?? [], step: 'review' }));
+  ctx.spent.usd += r.costUsd ?? 0;
+  ctx.spent.calls += 1;
+  return r.text;
+}
+
+/** spec: { step, role, system, task, files, judging, check }. The text.
+ * An answer `check` refuses is set aside, so a restart asks again. */
+export async function askSeat(ctx, spec) {
+  const held = path.join(ctx.cacheDir, `${spec.step}-${keyOf(spec)}.txt`);
+  if (fs.existsSync(held)) return fs.readFileSync(held, 'utf8');
+  ctx.log(`call ${spec.step} (${spec.role})`);
+  const text = await (spec.judging ? judge : make)(ctx, spec);
+  fs.mkdirSync(ctx.cacheDir, { recursive: true });
+  try { spec.check?.(text); } catch (e) {
+    writeAtomic(`${held}.refused`, text);
+    throw e;
+  }
+  writeAtomic(held, text);
+  return text;
+}
+
+/** A JSON answer; `shape(value)` may refuse it. */
+export async function askJson(ctx, spec, shape) {
+  const read = (text) => {
+    const v = jsonOf(text, `the answer of ${spec.step}`);
+    shape?.(v);
+    return v;
+  };
+  return read(await askSeat(ctx, { ...spec, check: read }));
+}
+
+/** The body of a fenced answer, or the answer as it is. */
+export const unfence = (text) => (/```[a-z]*\n([\s\S]*?)\n```/.exec(text)?.[1]
+  ?? text).trim();

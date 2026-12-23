@@ -132,3 +132,10 @@ lab/w-studies/s/
 # sha256 list and a frame grab: lab/reach/bake/no4k/exports.sha256, shots/.
 lab/reach/bake/no4k/order/build/handoff/exports/*.webm
 .audit-read/
+
+# The app-look order's run files: captures, seat answers and review words
+# stay on the machine that ran it.
+jobs/mubinflow-app-look/work/
+jobs/mubinflow-app-look/private/
+lab/w-app-visuals/**/work/
+lab/w-app-visuals/**/private/
