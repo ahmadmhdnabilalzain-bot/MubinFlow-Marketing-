@@ -169,6 +169,19 @@ Wheel or swipe changes flavour; dots and arrows move it; "discover"; add to
 cart; open the cart. In the return take one press on the dots row moved to
 cherry; a later arrow press, the Right and Down keys and two drags did not
 change the slide. A drag only selects text and paints the can dark.
+
+A drawing fault follows the second drag, in the 041 file only; it is not the
+design. At 31.77 s a plain grey rectangle covers the can and the words,
+until 32.2 s pieces of the page are drawn out of place, and then hard-edged
+white blocks cover the fruit and parts of the band. It outlasts page
+changes: on the cherry and maple pages the lower half of can and title turns
+white and cyan. It lasts until the French switch takes that page away (about
+150 s); the French page is drawn whole. The main walk's flavour page is
+whole too. Unseen: whether the site or our machine causes it; one take on
+one machine does not tell. The phone file 049 also shows coloured blocks
+over the header and behind footer links, cause not known either; they are
+not described here as design.
+
 The cart is a pale panel sliding in from the right over
 the whole screen (about 0.35 s, 115.07-115.45 s) with a turning blue arc and
 "We're getting your cart ready". It never filled in five openings (10 to
@@ -218,7 +231,15 @@ grid, Cocktails runs two columns, Contact pairs name and email.
 ## 18. Speed
 
 First picture 0.6 to 1.6 s; load 1.7 to 2.7 s (software browser). 60 frames
-a second on the RTX 4090 at rest and in changes.
+a second on the RTX 4090 at rest and in changes. In the 041 file the page
+stays wrongly drawn for about two minutes after a drag (section 12).
+
+No colour, layout or band description here rests on the damaged seconds; they
+come from the main walk and the first return. The flavour tile hover
+(section 11) was read inside them, at 63.4 to 63.8 s: the can tipping and the
+block drawing back move smoothly together, so they read as design, but no
+undamaged take confirms the block's shape. Maple's opening line and its
+"01/03" counter were also read there, as text.
 
 ### Figures
 
