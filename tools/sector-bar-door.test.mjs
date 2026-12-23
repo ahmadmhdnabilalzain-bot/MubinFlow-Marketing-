@@ -10,7 +10,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { useBarRoot } from './lib/sector-bar.mjs';
-import { barHttp, takeBar, withSectorBar } from './lib/sector-bar-door.mjs';
+import { barHttp, barless, takeBar, withSectorBar }
+  from './lib/sector-bar-door.mjs';
 import { gatedCommand, withUsage } from './lib/usage.mjs';
 import { barFirst, beaten } from './lib/sector-bar-wins.mjs';
 
@@ -78,6 +79,31 @@ test('planted: no paid picture before the concept passed', () => {
   assert.throws(() => run(ORDER), /before the concept has passed/);
   run({ ...ORDER, signed: ['website-concept'] });
   run(ORDER, { step: 'card-preview' });
+});
+
+test('an agent run is never run twice; what it says is kept, the rest '
+  + 'recorded', async () => {
+  let runs = 0;
+  const said = [];
+  const session = barless({ run: async (r) => { runs += 1;
+    r.emit({ kind: 'message', text: 'Submitted.\n<bar>\nany-1: the '
+      + 'headline says it\n</bar>' });
+    return { reason: 'finished' }; } }, said);
+  const seen = [];
+  await withSectorBar(() => ORDER, () => withUsage({ job: 'INT-bar',
+    step: 'website-concept', root, role: 'creative-director',
+    service: 'website' }, () => gatedCommand({ provider: 'anthropic',
+    model: 'claude-sonnet-5-6', estimateUsd: 0.1, query: 'x' },
+  async () => {
+    const end = await session.run({ emit: (e) => seen.push(e.text) });
+    return { costUsd: 0.01, answer: end, barSaid: said.join('\n') };
+  })));
+  assert.equal(runs, 1);
+  assert.deepEqual(seen, ['Submitted.']);
+  const bar = lines().at(-1).bar;
+  assert.deepEqual(bar.points, ['any-1']);
+  assert.deepEqual(bar.unsaid, ['any-2', 'tech-ai-saas-1',
+    'tech-ai-saas-2']);
 });
 
 test('planted conflict: a beaten card reaches no website call, the study '

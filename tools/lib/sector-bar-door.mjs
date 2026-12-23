@@ -75,10 +75,11 @@ export function barBlock(bar, judging, returns = []) {
   ...bar.guides.flatMap((g) => [`### From ${g.rel}`, g.text.trim(), '']),
   '### The points, by number',
   ...bar.points.map((p) => `- ${p.id}: ${p.text}`), '',
-  'After your answer, add a block taken off before it is read, one line '
-    + 'for every point number, saying how this work meets it (or where '
-    + 'it does not apply to this task):', '<bar>', 'any-1: how', '...',
-  '</bar>'].join('\n');
+  'After your answer, even where you are told to answer with JSON or the '
+    + 'text alone, add a block (taken off before the answer is read), one '
+    + 'line for every point number, saying how this work meets it (or '
+    + 'where it does not apply to this task):', '<bar>', 'any-1: how',
+  '...', '</bar>'].join('\n');
 }
 
 const TAG = /\n?\s*<bar>([\s\S]*?)<\/bar>\s*/g;
@@ -96,6 +97,18 @@ export function takeBar(a) {
     .filter(Boolean).map((m) => [m[1], m[2].trim()]));
 }
 
+/** An agent's session with the block taken off its messages and kept in
+ * `said`: its run returns no text of its own. */
+export function barless(session, said) {
+  return { run: (r) => session.run({ ...r, emit: (e) => {
+    if (e.kind !== 'message') return r.emit(e);
+    const at = { text: e.text };
+    const got = takeBar(at);
+    said.push(...Object.entries(got).map(([k, v]) => `${k}: ${v}`));
+    return at.text === '' ? undefined : r.emit({ ...e, text: at.text });
+  } }) };
+}
+
 /** The points the answer leaves unsaid. */
 export const unsaid = (bar, said) => bar.points.map((p) => p.id)
   .filter((id) => !said[id]);
@@ -106,6 +119,13 @@ function file(dir, step, row, said) {
   fs.mkdirSync(dir, { recursive: true });
   fs.appendFileSync(f, `${JSON.stringify({ at: new Date().toISOString(),
     step, row: row.id, how: row.how, points: said })}\n`);
+}
+
+function agentTake(a, bar, step, dir) {
+  const said = takeBar({ text: `<bar>\n${a.barSaid}\n</bar>` });
+  file(dir, step, bar.row, said);
+  return { answer: a, met: { row: bar.row.id, how: bar.row.how,
+    points: Object.keys(said), unsaid: unsaid(bar, said) } };
 }
 
 /** For a paid seat call. Null when the call needs no bar; else
@@ -120,6 +140,9 @@ export function barDoor(c) {
     /** Reads what the answer said; asks once more when a point is
      * missing. Returns the answer and the point numbers met. */
     take: async (a, again, dir) => {
+      // an agent run is never run twice: it has already filed its work,
+      // so what it left unsaid is recorded (its document is gated)
+      if (a.barSaid !== undefined) return agentTake(a, bar, c.step, dir);
       let got = a;
       let said = takeBar(got);
       if (unsaid(bar, said).length > 0) {
