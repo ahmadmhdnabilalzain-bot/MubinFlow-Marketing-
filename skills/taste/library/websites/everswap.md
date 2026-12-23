@@ -229,3 +229,8 @@ phone page past chapter 2; tablet; speed, weight and frame rate; sound
 Sections 1, 4, 5, 7 to 9, 11 to 16 and 19 to 21 still rest on the
 writer's draft; the desktop sheets did not contradict them.
 Next step: one visit for the open list.
+The store also holds the writer's later recordings, not watched by this
+check:
+rec-20261223-184241-study-j-054-desktop.mp4 and
+rec-20261223-184730-study-j-067-phone.mp4.
+Watch them before any new visit.
