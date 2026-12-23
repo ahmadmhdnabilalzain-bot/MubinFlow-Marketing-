@@ -134,7 +134,7 @@ ar: assembled 6 blocks, runtime 7188 gzip bytes
 
 8. Last follow-up: claims, intake, scanner, full block lines
 - Scripted run through the build maker, stand-in answers, no paid call
-  (tools/live/web-claims/run.mjs):
+  (tools/web-claims-flow.test.mjs, which also asserts it):
   nothing filed, a testimonials block placed: kept after 1 maker answer(s)
     invented words on the page: false
     told what is on file: true
