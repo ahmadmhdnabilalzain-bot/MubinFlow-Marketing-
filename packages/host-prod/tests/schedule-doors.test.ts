@@ -195,7 +195,9 @@ describe("the scheduling starts with the paid content order (4ul)", () => {
       const ms = await machinesOf(h, { env: {} } as never, "t");
       const owners = await Promise.all(ms.map((m) => m.owns("c", "o",
         "paid-social")));
-      expect(owners.some(Boolean)).toBe(false);
+      expect(ms.length).toBeGreaterThan(0);
+      // every machine was asked, and each said no
+      expect(owners).toEqual(ms.map(() => false));
     }, 60_000);
   it("the order stops when the content order is closed", async () => {
     const h = await host(await freshDb(), WITH_KEY, ON);
