@@ -299,3 +299,9 @@ a04d5ff90202 packages/worker-service/tests/social-one-by-one.test.ts
 75f80ca42143 packages/worker-service/tests/spend-gate.test.ts
 92a9dd846823 packages/worker-service/tests/step-times.test.ts
 2d1335cb8a85 packages/worker-service/tests/stops.test.ts
+5080576e7776 packages/worker-service/tests/support-answer.test.ts
+07a3871c1096 packages/worker-service/tests/support-hosts.test.ts
+92e9e6fa6a34 packages/worker-service/tests/timed-hook.test.ts
+b3ec263758ad packages/worker-service/tests/website-order.test.ts
+d798bcf955a7 packages/worker-service/tests/website-waiting.test.ts
+300817403463 packages/worker-service/tests/wire-ads.test.ts
