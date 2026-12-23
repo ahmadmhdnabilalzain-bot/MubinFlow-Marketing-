@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2777,
-   "bytes": 14796658
+   "bytes": 14800103
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42456,10 +42456,10 @@
       ],
       "forge-automotive.md": [
        "Forge Automotive",
-       "forge/rec-001, rec-038 (desktop), rec-060 (phone).",
-       "433f5729606e1c24",
+       "phone, tablet. No 3D model and no sound",
+       "fc97fd33c8650641",
        "studies",
-       5144
+       8589
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
