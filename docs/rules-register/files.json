@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 16,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "message of each session, never a pushed file (public ",
-    "repository). ⏎ step recorded on our two orders must open ",
-    "the guides of its own work,"
+    "repository). ⏎ pushed: make, core. Sent back with ",
+    "corrections: rules (a person must be"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17437,8 +17437,7 @@
    "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "// fetched here the same way, same origin only, at most ",
-    "five."
+    "// are of the same origin, at most five."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18382,9 +18381,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* host must give a durable one, and `claim` must be atomic ",
-    "in it. */ ⏎ /** An address as the ledger knows it: a hash, ",
-    "never the address. */"
+    "* host must give a durable one, and `claim` and ",
+    "`claimStep` must be ⏎ /** An address as the ledger knows ",
+    "it: a hash, never the address. */"
    ],
    "check": "code",
    "evidence": [
@@ -18409,10 +18408,12 @@
   },
   {
    "id": "packages/connect-email/src/once.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// a request whose answer was lost is never sent again."
+    "// a request whose answer was lost is never sent again. ⏎ ",
+    "// A stop is never final, and nor is an answer while a ",
+    "recipient is"
    ],
    "check": "code",
    "evidence": [
@@ -19893,7 +19894,7 @@
    "kinds": "all",
    "words": [
     "// checked: Threads refuses a call a permission does not ",
-    "cover. The"
+    "cover."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -19940,6 +19941,21 @@
     "// noted, so a repeat resumes and never posts twice (the ",
     "page: a ⏎ /** Looks at a container until it is ready: at ",
     "most `max` looks. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-threads/src/refresh.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// gives a token for 60 more days. Only a token at least a ",
+    "day old and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -20197,7 +20213,7 @@
    "kinds": "all",
    "words": [
     "// `true`. An item claimed and never finished stays ",
-    "`claimed`: its ⏎ /** A durable host gives its own; every ",
+    "`claimed` (a run ⏎ /** A durable host gives its own; every ",
     "method must be atomic where"
    ],
    "check": "code",
@@ -20748,12 +20764,11 @@
   },
   {
    "id": "packages/connect-zernio/src/rules.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "* never sent to an ads connection. The older `GET ",
-    "/connect/{platform}` ⏎ * would sit as a draft and never ",
-    "post: the quiet failure. */"
+    "/connect/{platform}` ⏎ * is never sent to Zernio. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33791,6 +33806,20 @@
    ]
   },
   {
+   "id": "packages/page-templates/src/sample-quotes.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a sample testimonial is never shown as a real one."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/page-templates/src/site-data.ts",
    "rules": 2,
    "kinds": "website",
@@ -34035,21 +34064,6 @@
    ]
   },
   {
-   "id": "packages/piece-post/src/period.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* Gulf dates), at `time`, one a day at most, none before ",
-    "`from` (a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/piece-post/src/words.ts",
    "rules": 1,
    "kinds": "all",
@@ -34059,7 +34073,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/piece-post/tests/post.test.ts"
+    "packages/piece-post/tests/post.test.ts",
+    "packages/piece-post/tests/tags.test.ts"
    ]
   },
   {
@@ -34616,7 +34631,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/reader-panel/tests/panel.test.ts"
+    "packages/reader-panel/tests/panel.test.ts",
+    "packages/reader-panel/tests/risk-forms.test.ts"
    ]
   },
   {
@@ -35176,7 +35192,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/scroll-kit/tests/audit-rtl.test.ts"
+    "packages/scroll-kit/tests/audit-rtl.test.ts",
+    "packages/scroll-kit/tests/round2-page.test.ts"
    ]
   },
   {
@@ -39845,11 +39862,9 @@
     "/** A status: a small glowing dot and plain words. Colour ",
     "is never the"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/ui-library/tests/round2-elements.test.tsx"
    ]
   },
   {
@@ -39859,6 +39874,20 @@
    "words": [
     "/** A number with minus and plus buttons; it never leaves ",
     "its range. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/elements/forms/digits.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* it was typed or pasted: nine digits at most. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40537,11 +40566,9 @@
     "/** Reads up to `limit` pages (at most 50) to `depth` ",
     "links deep. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/web-read/tests/review-site.test.ts"
    ]
   },
   {
@@ -40599,7 +40626,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/web-read/tests/audit-redirect.test.ts"
+    "packages/web-read/tests/audit-redirect.test.ts",
+    "packages/web-read/tests/pinned.test.ts"
    ]
   },
   {
