@@ -244,13 +244,16 @@ positions" under a hiring call.
 
 ## 17. Phone and tablet
 
-- Phone, Experience: the pale loader (about 2 s after the tap away from the
-  film strip), then the blue light disc, "click . enter" about 2 s later;
-  after the tap the disc turns to paper in about 3 s and the title
-  sharpens. The six marks sit at left, three dotted arcs top and bottom, a
-  "scroll" arrow, sound bars and a play mark at the foot; the counter is
-  dropped. The trailer sits as a film strip across the top of the entry.
-  On the first visit a cookie card covered the lower third.
+- Phone, Experience: the pale loader ran about 14 s on the cold load (008),
+  over the entry text and the cookie card; on a return from the main site
+  about 2 s. Then the blue light disc and "click . enter" about 2 s later.
+  After the tap the disc turns to paper in about 3 s and the title
+  unblurs letter by letter. The six marks sit at left, three dotted arcs
+  top and bottom, a "scroll" arrow, sound bars and a play mark at the
+  foot; the counter is dropped. The trailer sits as a film strip across
+  the top of the entry. On the first visit a cookie card covered the lower
+  third, the "scroll" arrow included. A swipe turns the first mark orange
+  and blurs the title again.
 - Tablet (025): the desktop page re-set for a tall screen: rings wider than
   the screen, titles centred, scene words low left of centre, the faction
   question moved above the figures, counter and trailer link kept.
@@ -313,5 +316,5 @@ future and direction of Star Atlas".
 ## Where this stands
 
 Second look by W-STUDY-CLOSE (lane r4), in progress. Main site 055: 63 of
-63 sheets seen at own size. Experience 074: 119 of 119. Next the phone
-walk.
+63 sheets seen at own size. Experience 074: 119 of 119. Phone walk (070,
+094, 008, 012): 48 of 48. Next the other recordings and the return visit.
