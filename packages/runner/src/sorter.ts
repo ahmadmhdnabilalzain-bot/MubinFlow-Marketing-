@@ -96,7 +96,10 @@ export function sdkAsk(model = "claude-haiku-5-5", exe?: string):
     const home = mkdtempSync(path.join(tmpdir(), "sorter-home-"));
     let text = ""; let cost = 0; let units = claudeUnits({});
     try {
-      const q = query({ prompt, options: { model,
+      const q = query({ prompt, options: {
+        ...(process.env.VITEST || process.env.NODE_TEST_CONTEXT
+        ? { pathToClaudeCodeExecutable: "/blocked-in-tests" } : {}),
+        model,
         systemPrompt: sdkSystem(system), tools: [], maxTurns: 1,
         permissionMode: "dontAsk",
         settingSources: [], persistSession: false, skills: [], agents: {},

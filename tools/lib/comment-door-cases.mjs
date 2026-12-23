@@ -21,6 +21,7 @@ test('the senior door refuses a piece before any seat', async () => {
   fs.writeFileSync(path.join(dir, 'p1.json'), JSON.stringify(piece));
   const nobody = () => { throw new Error('no seat may be asked'); };
   const seams = socialSeams({ agents: { seat: nobody, repair: nobody },
+    pictures: nobody,
     briefOf: async () => ({}), base: work, jobsRoot: path.join(work,
       'jobs'), platform: 'linkedin', job: () => 'INT-wish',
     wishFaults: async (_c, _o, w) => wishFaults([SEE], w) });

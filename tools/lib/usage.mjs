@@ -17,6 +17,7 @@
 // MF_JOBS_ROOT (clients/<C-0001>/jobs/<job>-<kind>/, LEDGER 4ki;
 // an internal job INT-<name> sits in <root>/internal/<job>/). The cap
 // is `order-file/cap.json` in the job folder: {"capUsd": 5}.
+import { BLOCKED, inTest } from "./test-guard.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
@@ -593,6 +594,7 @@ export async function gatedFetch(url, init = {}) {
       : { delivered: false, exempt: put.exempt };
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
+  if (inTest() && globalThis.fetch === PLATFORM_FETCH) fail(BLOCKED);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   let callId = crypto.randomUUID();

@@ -64,7 +64,10 @@ export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
     let text = ""; let cost = 0; let used = model;
     let units = claudeUnits({});
     try {
-      const q = query({ prompt: once(r), options: { model,
+      const q = query({ prompt: once(r), options: {
+        ...(process.env.VITEST || process.env.NODE_TEST_CONTEXT
+        ? { pathToClaudeCodeExecutable: "/blocked-in-tests" } : {}),
+        model,
         systemPrompt: sdkSystem(r.system), tools: [], maxTurns: 1,
         permissionMode: "dontAsk", settingSources: [],
         persistSession: false, skills: [], agents: {}, cwd: home,

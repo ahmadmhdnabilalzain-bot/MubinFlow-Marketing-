@@ -8,6 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { CACHE_ENV } from "./prompt-cache.mjs";
+import { BLOCKED, inTest, ownStandIn } from "./test-guard.mjs";
 
 /** The directory the command runs in, and whether it is ours to remove. */
 export function claudeCwd({ repo = false, cwd } = {}) {
@@ -73,6 +74,9 @@ export function fileArgs(args, limit = ARG_LIMIT) {
 /** `spawn("claude", args)` in a clean directory (removed on exit),
  * lean unless the call asks for the repository. */
 export function spawnClaude(args, opts = {}, start = standIn ?? spawn) {
+  if (start === spawn && inTest() && !ownStandIn('claude')) {
+    throw new Error(`claude: ${BLOCKED}`);
+  }
   const { dir, temp } = claudeCwd(opts);
   const made = fileArgs(opts.repo ? args : leanArgs(args));
   // the 1 hour prompt cache, whatever the sign-in's own default

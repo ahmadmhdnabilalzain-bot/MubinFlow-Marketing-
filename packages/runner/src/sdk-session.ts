@@ -209,7 +209,8 @@ export function sdkSession(exe?: string,
       CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv });
     const o = options(r, seen);
     const q = query({ prompt: promptOf(r), options: {
-      ...o, env,
+      ...o, env, ...(process.env.VITEST || process.env.NODE_TEST_CONTEXT
+        ? { pathToClaudeCodeExecutable: "/blocked-in-tests" } : {}),
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
     try {
       for await (const m of q) {

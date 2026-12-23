@@ -157,7 +157,10 @@ async function plain(c: MarketingClaudeMemberConfig,
   const hang = setTimeout(() => ctl.abort(),
     askLimits(c, a.phase).maxSeconds * 1000);
   try {
-    const q = query({ prompt: a.prompt, options: { model: c.model,
+    const q = query({ prompt: a.prompt, options: {
+        ...(process.env.VITEST || process.env.NODE_TEST_CONTEXT
+        ? { pathToClaudeCodeExecutable: "/blocked-in-tests" } : {}),
+        model: c.model,
       systemPrompt: sdkSystem(a.system), tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,

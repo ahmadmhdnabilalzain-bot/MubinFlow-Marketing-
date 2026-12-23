@@ -41,5 +41,5 @@ async function askViewer(file) {
 }
 
 /** `{ youngest, seen }` of one shot file, under the order's usage. */
-export const watchPeople = (file, usage) => withUsage(usage,
-  () => askViewer(file));
+export const watchPeople = (file, usage) => withUsage(
+  { service: 'social-content', ...usage }, () => askViewer(file));
