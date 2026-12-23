@@ -96,27 +96,46 @@ export type NotifyDeps = { store: NotifyStore; port: PushPort;
 export type NotifyAsk = { client: string; kind: NotifyKind; ref?: string;
   /** What this is about: a repeat with it adds and sends nothing new. */
   key?: string };
-export type NotifyOut = { id: string; pushed: number; held: boolean };
+export type NotifyOut = { id: string; pushed: number; held: boolean;
+  /** Another sender has a device now: ask again later. */
+  busy?: boolean };
 
 const webSubs = (s: Sub[]) => s.filter((x): x is WebSub =>
   x.kind === "web");
 
-/** Sends to each device once for `id`, marked after it is sent. */
+/** Sends to each device once for `id`: claimed before it is sent, so
+ * two senders push once, and marked after. */
 async function pushTo(d: NotifyDeps, id: string, client: string,
-  kind: NotifyKind, ref: string | undefined): Promise<number> {
-  const subs = webSubs(await d.store.subsOf(client));
-  let n = 0;
-  for (const s of subs) {
+  kind: NotifyKind, ref: string | undefined, at: number):
+  Promise<{ n: number; busy: boolean }> {
+  const out = { n: 0, busy: false };
+  for (const s of webSubs(await d.store.subsOf(client))) {
     const key = `push|${id}|${s.id}`;
     if (await d.store.seen(key)) continue;
-    const w = notificationFor(kind, s.lang,
-      { ...(d.base ? { base: d.base } : {}), ...(ref ? { ref } : {}) });
-    const r = await d.port.send(s, { title: w.title, body: w.body,
-      url: w.url, tag: w.tag, kind, lang: s.lang });
-    if (r === "sent") { n++; await d.store.once(key); }
-    if (r === "gone") await d.store.removeSub(client, s.id);
+    if (!(await d.store.claim(key, at))) {
+      out.busy ||= !(await d.store.seen(key));
+      continue;
+    }
+    let r: SendResult | "had" = "failed";
+    try {
+      // another may have sent and let go since the look above
+      r = await d.store.seen(key) ? "had"
+        : await sendTo(d, s, kind, ref);
+      if (r === "sent") { out.n++; await d.store.once(key); }
+      if (r === "gone") await d.store.removeSub(client, s.id);
+    } finally {
+      if (r !== "sent") await d.store.release(key);
+    }
   }
-  return n;
+  return out;
+}
+
+function sendTo(d: NotifyDeps, s: WebSub, kind: NotifyKind,
+  ref: string | undefined) {
+  const w = notificationFor(kind, s.lang,
+    { ...(d.base ? { base: d.base } : {}), ...(ref ? { ref } : {}) });
+  return d.port.send(s, { title: w.title, body: w.body, url: w.url,
+    tag: w.tag, kind, lang: s.lang });
 }
 
 /** Tells one client: the bell now, the devices now or at 08:00. */
@@ -136,8 +155,8 @@ Promise<NotifyOut> {
       ...(a.ref ? { ref: a.ref } : {}), at: at.toISOString() });
     return { id, pushed: 0, held: true };
   }
-  return { id, pushed: await pushTo(d, id, a.client, a.kind, a.ref),
-    held: false };
+  const p = await pushTo(d, id, a.client, a.kind, a.ref, at.getTime());
+  return { id, pushed: p.n, held: false, ...(p.busy ? { busy: true } : {}) };
 }
 
 /** Sends what was held, once the quiet hours are over; the caller
@@ -150,8 +169,10 @@ export async function releaseHeld(d: NotifyDeps): Promise<number> {
   const failed: unknown[] = [];
   for (const h of await d.store.takeHeld(at.getTime())) {
     try {
-      n += await pushTo(d, h.id, h.client, h.kind, h.ref);
-      await d.store.doneHeld(h.id);
+      const p = await pushTo(d, h.id, h.client, h.kind, h.ref,
+        at.getTime());
+      n += p.n;
+      if (!p.busy) await d.store.doneHeld(h.id);
     } catch (e) { failed.push(e); } // it stays held for a later run
   }
   if (failed.length > 0) throw failed[0];
