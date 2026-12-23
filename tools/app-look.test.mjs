@@ -63,12 +63,13 @@ test('a direction page: the stand-in passes, planted faults are told', () => {
     'x')).join(), /reduced-motion/);
 });
 
-test('a library shader is put in by name; an unknown name is refused', async () => {
-  const html = '<html><body><canvas data-lib-shader="dawn-sky"></canvas>'
-    + '</body></html>';
-  const out = await withShaders(html);
-  assert.match(out, /var LIB=\{"dawn-sky"/);
-  assert.match(out, /#version 300 es/);
-  await assert.rejects(withShaders(html.replace('dawn-sky', 'nowhere')),
-    /no such shader: nowhere/);
-});
+test('a library shader goes in by name; an unknown one is refused',
+  async () => {
+    const html = '<html><body><canvas data-lib-shader="dawn-sky">'
+      + '</canvas></body></html>';
+    const out = await withShaders(html);
+    assert.match(out, /var LIB=\{"dawn-sky"/);
+    assert.match(out, /#version 300 es/);
+    await assert.rejects(withShaders(html.replace('dawn-sky', 'nowhere')),
+      /no such shader: nowhere/);
+  });

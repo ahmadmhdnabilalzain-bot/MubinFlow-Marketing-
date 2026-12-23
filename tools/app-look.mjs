@@ -22,6 +22,11 @@ const opt = (argv, k) => {
 /** Runs the order's next steps until it waits for the owner. */
 async function run(file, argv, log) {
   const live = argv.includes('--live');
+  // a dry run's calls cost nothing and stay out of the owner's spend log
+  if (!live) {
+    process.env.MF_SPEND_ROOT ??= path.join(path.dirname(file), 'private',
+      'spend');
+  }
   const only = opt(argv, 'screens')
     ? { screens: opt(argv, 'screens').split(',') } : undefined;
   if (stepOf(load(file)) === 'app-read') {
