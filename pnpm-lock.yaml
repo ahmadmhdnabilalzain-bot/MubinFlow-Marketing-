@@ -361,6 +361,9 @@ importers:
       '@payroll/marketing-web-capture':
         specifier: workspace:*
         version: link:../web-capture
+      '@payroll/marketing-web-read':
+        specifier: workspace:*
+        version: link:../web-read
       culori:
         specifier: 4.0.2
         version: 4.0.2
@@ -1854,6 +1857,9 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
+      '@payroll/marketing-field-library':
+        specifier: workspace:*
+        version: link:../field-library
       '@payroll/marketing-package-plan':
         specifier: workspace:*
         version: link:../package-plan

@@ -2,7 +2,8 @@
 // may draw with what it holds and nothing else.
 const ACTIVE = /<script|<foreignObject|[\s/"']on\w+\s*=|javascript:/i;
 const OUTSIDE = new RegExp("@import|(?:\\b(?:href|src)\\s*=|url\\()\\s*"
-  + "[\"']?\\s*(?!#|data:image/|[\"'\\s])", "i");
+  + "[\"']?\\s*(?!#|data:image/|data:font/|"
+  + "data:application/(?:x-)?font-|[\"'\\s])", "i");
 
 export function safeSvg(svg: string): string {
   if (ACTIVE.test(svg)) {
