@@ -8,6 +8,7 @@ import { unstable_doesMiddlewareMatch as runs }
   from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 import { describe, expect, it, vi } from "vitest";
+import { CLIENT_WORDS_MAX } from "@payroll/marketing-client-api/limits";
 import config from "../next.config";
 import { config as proxyConfig, proxy } from "../src/proxy";
 
@@ -25,6 +26,17 @@ describe("the request limit", () => {
     }
     expect(send("/support", { "content-length": "900" })).toBe(200);
     expect(send("/support", {}, "GET")).toBe(200);
+  });
+  it("lets the largest honest form and call-back through", async () => {
+    const f = new FormData();
+    f.set("request", "ع".repeat(CLIENT_WORDS_MAX));
+    f.set("job", "C-0001-J001");
+    const size = (await new Response(f).arrayBuffer()).byteLength;
+    for (const [p, n] of [["/client/job/j1", size], ["/client/chat", size],
+      ["/api/pay/callback", 256 * 1024], ["/api/v1/orders", 64 * 1024]] as
+      const) {
+      expect(send(p, { "content-length": String(n) }), p).toBe(200);
+    }
   });
   it("refuses a body of unstated length on a form", () => {
     expect(send("/support", { "transfer-encoding": "chunked" })).toBe(411);

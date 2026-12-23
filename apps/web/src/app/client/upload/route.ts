@@ -19,7 +19,8 @@ export async function POST(req: NextRequest) {
     purpose: b.purpose === "model" ? "model" : "media", name: b.name,
     size: b.size, ttlSeconds: 900 });
   if (!a.ok) return say(422, a.message);
-  giveTo(a.url, who.client, a.expiresAt);
+  const lost = await giveTo(a.url, who.client);
+  if (lost) return lost;
   return NextResponse.json({ ok: true, upload: a.upload, method: a.method,
     url: sendTo(a.url), headers: a.headers, expiresAt: a.expiresAt },
   { headers: { "cache-control": "no-store" } });

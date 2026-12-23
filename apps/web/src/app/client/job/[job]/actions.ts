@@ -2,7 +2,7 @@
 // The acts of the client on a website job: the hosting answer, a
 // change asked for, the final approval. Each goes to the same
 // functions the command line calls, with the signed-in owner's seat.
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { jobAct } from "../../../../server/data/mine-job";
 import { chooseMotion } from "../../../../server/data/mine-motion";
 import { noteTyped } from "../../../../server/job-typed";
@@ -14,6 +14,7 @@ async function act(job: string, what: Parameters<typeof jobAct>[3],
   // a failure of the act itself is a refusal too: the words are kept
   const r = await jobAct(seat, seat.client, job, what, f)
     .catch((e: unknown) => {
+      unstable_rethrow(e); // a redirect or not-found is no failure
       console.error("job act failed", what, e);
       return { ok: false as const, code: "other", message: "" };
     });

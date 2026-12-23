@@ -4,12 +4,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { memoryKv, useSharedKv } from "../src/server/shared-kv";
 import { Went, form, html, went } from "./audit-kit";
 
-const h = vi.hoisted(() => ({ ok: false, broke: false }));
-vi.mock("next/navigation", () => ({ redirect: (to: string) => {
-  throw new Went(to); } }));
+const h = vi.hoisted(() => ({ ok: false, broke: false,
+  thrown: null as unknown }));
+vi.mock("next/navigation", async (real) => ({
+  unstable_rethrow: (await real<typeof import("next/navigation")>())
+    .unstable_rethrow,
+  redirect: (to: string) => { throw new Went(to); } }));
 vi.mock("../src/server/seat", () => ({ requireClientPerson: async () =>
   ({ client: "c1", signer: { userId: "u1" } }) }));
 vi.mock("../src/server/data/mine-job", () => ({ jobAct: async () => {
+  if (h.thrown) throw h.thrown;
   if (h.broke) throw new Error("down");
   return h.ok ? { ok: true } : { ok: false, code: "store-failed" };
 } }));
@@ -35,6 +39,17 @@ describe("a refused act on a job page", () => {
     expect(await went(sceneSay(form({ job: "J1", words: "Slower" }))))
       .toContain("e=other");
     expect(await typed()).toEqual({ words: "Slower" });
+  });
+  it("lets Next's own redirect and not-found pass through", async () => {
+    const real = await vi.importActual<typeof import("next/navigation")>(
+      "next/navigation");
+    const { askChange } = await acts();
+    for (const go of [() => real.redirect("/sign-in"), real.notFound]) {
+      try { go(); } catch (e) { h.thrown = e; }
+      await expect(askChange(form({ job: "J1", request: "x" })))
+        .rejects.toBe(h.thrown);
+    }
+    h.thrown = null;
   });
   it("never keeps a password, token or code", async () => {
     const { keepLogin } = await acts();

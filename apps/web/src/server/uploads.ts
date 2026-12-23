@@ -6,6 +6,7 @@
 // answers for it afterwards.
 import { NextResponse } from "next/server";
 import { currentSeat } from "./seat";
+import { sharedKv } from "./shared-kv";
 
 const CLIENT = /^[a-z0-9][a-z0-9-]{1,62}$/;
 /** Where a folder or database store points an upload address. */
@@ -26,24 +27,41 @@ export async function clientOnly(): Promise<
   return { client: seat.client };
 }
 
-type Given = Map<string, { client: string; until: number }>;
-const slot = globalThis as unknown as { __mubinUploads?: Given };
-const given = () => slot.__mubinUploads ??= new Map();
+const OWNERS = "upload-owner";
+/** Kept well past the store's own expiry, which is the one that refuses. */
+const KEPT_MS = 2 * 3600_000;
 
-/** Remembers whom an address of this server's own sink was given to. */
-export function giveTo(url: string, client: string, expiresAt: string) {
-  if (!url.startsWith(SINK)) return;
-  const now = Date.now();
-  for (const [token, g] of given()) {
-    if (g.until < now) given().delete(token);
+const later = () => say(503, "Please try again in a moment.");
+
+/** Remembers whom an address of this server's own sink was given to, in
+ * the store every copy of the server reads; or says to try again. */
+export async function giveTo(url: string, client: string):
+Promise<NextResponse | null> {
+  if (!url.startsWith(SINK)) return null;
+  try {
+    const kv = await sharedKv();
+    await kv.sweep(OWNERS, Date.now() - KEPT_MS);
+    await kv.put(OWNERS, url.slice(SINK.length), client);
+    return null;
+  } catch (e) {
+    console.error("upload owner not kept", e);
+    return later();
   }
-  // kept past the store's own expiry, which is the one that refuses
-  given().set(url.slice(SINK.length), { client,
-    until: Math.max(now, Date.parse(expiresAt)) + 3_600_000 });
 }
 
-export const givenTo = (token: string, client: string) =>
-  given().get(token)?.client === client;
+/** Null when the address was given to this client, else the refusal. */
+export async function notGivenTo(token: string, client: string):
+Promise<NextResponse | null> {
+  let owner: string | undefined;
+  try {
+    owner = await (await sharedKv()).get(OWNERS, token);
+  } catch (e) {
+    console.error("upload owner not read", e);
+    return later();
+  }
+  return owner === client ? null
+    : say(403, "This upload address is not yours, or has expired.");
+}
 
 /** The address the browser sends to: a signed address of the store is
  * kept as it is; the server's own sink is answered by this server. */

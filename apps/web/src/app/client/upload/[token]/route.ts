@@ -6,7 +6,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { maintenanceReply } from "../../../../lib/maintenance";
 import { kit } from "../../../../server/host";
-import { clientOnly, givenTo, say } from "../../../../server/uploads";
+import { clientOnly, notGivenTo, say } from "../../../../server/uploads";
 
 export async function PUT(req: NextRequest,
   { params }: { params: Promise<{ token: string }> }) {
@@ -18,9 +18,8 @@ export async function PUT(req: NextRequest,
   if (!/^[0-9a-f]{24}$/.test(token) || !req.body) {
     return say(400, "Send the file as the body of the request.");
   }
-  if (!givenTo(token, who.client)) {
-    return say(403, "This upload address is not yours, or has expired.");
-  }
+  const refused = await notGivenTo(token, who.client);
+  if (refused) return refused;
   const r = await (await kit()).ports.files.receiveUpload(token,
     req.body as unknown as AsyncIterable<Uint8Array>);
   return r.ok ? new NextResponse(null, { status: 204 })
