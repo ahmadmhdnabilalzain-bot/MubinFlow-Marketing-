@@ -3364,9 +3364,9 @@
   ]},
   {"file":
    "lightship.md",
-   "hash":"2fd1663d75",
+   "hash":"56ce459c84",
    "tags":[
-   "card","pages","line","photographs","white","film","product","view"
+   "card","pages","line","view","film","photographs","white","product"
   ],"sections":[
    [1,1,"Lightship"],
    [17,2,"1. Page list"],
@@ -3396,7 +3396,8 @@
    [290,2,"18. Speed"],
    [295,2,"19. The owner's words"],
    [304,2,"20. Why it feels expensive"],
-   [312,2,"21. For our agents"]
+   [312,2,"21. For our agents"],
+   [329,2,"Where this stands"]
   ]},
   {"file":
    "likuid-studio.md",
@@ -3580,9 +3581,9 @@
   ]},
   {"file":
    "polestar.md",
-   "hash":"e0b208b2ef",
+   "hash":"ac8baed537",
    "tags":[
-   "model","pages","film","grey","offers","black","cars","buttons"
+   "model","pages","film","grey","cars","offers","black","polestar"
   ],"sections":[
    [1,1,"Polestar"],
    [15,2,"1. Page list"],
@@ -3605,7 +3606,8 @@
    [154,2,"18. Speed"],
    [159,2,"19. The owner's words"],
    [165,2,"20. Why it feels expensive"],
-   [172,2,"21. For our agents"]
+   [172,2,"21. For our agents"],
+   [182,2,"Where this stands"]
   ]},
   {"file":
    "rasa-mantle.md",

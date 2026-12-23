@@ -178,3 +178,24 @@ A cheaper version adds gradients, badges and coloured buttons.
 
 Recipe: one consistent studio photo per model and paint, short road
 clips, one grotesque, a two-tone layout, a pause control on film.
+
+## Where this stands
+
+Not passed; `studied` stays null. The second look has NOT begun: the
+text above is as its first writer left it, and no sheet of it has been
+checked.
+
+| Recording | Sheets made | Sheets opened |
+|---|---|---|
+| main walk (study-g-076 desktop) | 65 | 0 |
+| earlier desktop (study-a rec-163) | 73 | 0 |
+| phone (study-a rec-190) | 11 | 0 |
+| tablet (study-g-089) | 7 | 0 |
+
+- The owner listed this site for its design contest and concept cars.
+  Still to film, and to put first in the study, the main site second:
+  https://www.polestar.com/global/polestar-design-contest/ with its
+  years, https://about.polestar.com/polestar-design-contest/ and the
+  concept cars' pages. If none shows a live 3D scene, say so plainly.
+- Next step: fetch the four recordings (`kept fetch`), cut and open
+  every sheet, correct the text, then the visit.

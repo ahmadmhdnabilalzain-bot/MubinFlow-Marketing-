@@ -325,3 +325,32 @@ for the turn; a frame sequence for a mechanical move; a mark used as a
 mask; one accent; a price bar. The client supplies the product, its
 states and real photographs. A small client can do it with photographs,
 a two-state switch and pinned dots, and no 3D.
+
+## Where this stands
+
+Not passed; `studied` stays null. No "Second look" table yet.
+
+| Recording | Sheets made | Sheets opened |
+|---|---|---|
+| main walk (study-g-032 desktop) | 133 | 133 |
+| phone (study-a rec-129) | 8 | 8 |
+| tablet (study-g-058) | 8 | 4; the rest at 1 picture a second |
+| earlier desktop (study-a rec-107) | 97 | 0; all at 1 a second |
+
+- The notes for main-walk sheets 7 to 24 were made from a second pass
+  at one picture a second (37 to 123 s), not from the sheets themselves.
+- Close-ups at 30 a second done: page change, pill hover, feature panel
+  open and close, camp to road, paint, 360 view opening, floor plan,
+  menu opening, FAQ row. Not done: header link hover, plus button,
+  interior change, hero words, Company text, the 360 drag.
+- No return visit was made. Still to film: hovers not yet seen and all
+  pressed states; keys (Escape, arrows, tab) on the panel, menu and 360
+  view; menu closing and item hovers; interior swatches; the builder's
+  add and review; phone menu, touches on Camp and Road, paints and 360
+  drag, and whether tabs and hotspots exist there; frame rate on the
+  card; the figures (3D files, weights); whether the canopy card moves
+  with the scroll or plays by itself (hold still on it); solar arrays
+  unfolding on any page; Careers, Press, privacy and terms.
+- Next step: that one visit, then correct points 3, 4, 9, 11, 12, 17,
+  18 and 19, add the Second look table and run
+  `tools/site-study-pass.mjs`.
