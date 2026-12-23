@@ -141,7 +141,8 @@ export function marketingPreflightClaims(input: unknown):
     ...numberHits(text),
   ], text).filter((h) => !person.some((q) => q.place.start <= h.place.start
     && q.place.end >= h.place.end));
-  const holds = hits.map((h) => judge(h, p.data.evidence,
-    p.data.text, p.data.today)).filter((x): x is MarketingPreflightFinding => x !== null);
+  const { evidence, today } = p.data;
+  const holds = hits.map((h) => judge(h, evidence, p.data.text, today))
+    .filter((x): x is MarketingPreflightFinding => x !== null);
   return marketingPreflightResult("claims", [...holds, ...unclear]);
 }

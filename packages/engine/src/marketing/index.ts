@@ -70,6 +70,7 @@ export * from "./utm-lists";
 export * from "./utm-names";
 export * from "./utm-build";
 export * from "./utm-events";
+export * from "./schedule-holidays";
 export * from "./schedule-days";
 export * from "./schedule-core";
 export * from "./schedule-back";

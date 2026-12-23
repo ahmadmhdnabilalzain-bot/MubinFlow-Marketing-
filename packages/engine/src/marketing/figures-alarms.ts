@@ -3,6 +3,7 @@
 // answers within one business day with an action or a reason; an
 // unanswered alarm goes to the operations manager.
 import type { MarketingAlarm, MarketingAlarmKind } from "@payroll/contract";
+import { marketingIsWorkingDay } from "./schedule-days";
 
 /** The words the client reads for each kind of alarm. */
 export function marketingAlarmWords(kind: MarketingAlarmKind,
@@ -40,14 +41,13 @@ export function marketingAlarmWords(kind: MarketingAlarmKind,
 /** The Gulf offset in hours. */
 const GULF = 4;
 
-/** The instant an answer is due: one business day after raising. The
- * Gulf weekend is Saturday and Sunday; a day that falls on it moves to
- * Monday at the same Gulf hour. */
+/** The instant an answer is due: one business day after raising. A day
+ * that falls on the Gulf weekend or a UAE public holiday moves to the
+ * next working day at the same Gulf hour. */
 export function marketingAnswerBy(raisedAt: string): string {
   let t = Date.parse(raisedAt) + 86_400_000;
-  for (;;) {
-    const dow = new Date(t + GULF * 3_600_000).getUTCDay();
-    if (dow !== 0 && dow !== 6) break;
+  while (!marketingIsWorkingDay(
+    new Date(t + GULF * 3_600_000).toISOString().slice(0, 10))) {
     t += 86_400_000;
   }
   return new Date(t).toISOString();
