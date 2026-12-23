@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MubinFlow - Marketing: The Machined Line</title>
+<!--
+  Moving design, phone width. Words and figures are the app's own.
+  The post pictures are rendered on canvas and stand in for the client's photographs.
+  The supplied words hold no day-by-day values, so each chart plots the real target path, start and recent pace.
+  "Views" comparison is left out: its sentence arrived cut off.
+  The "A post did less than usual" action line is a proposed client wording.
+-->
+<style>
+:root{
+  --ground:#E9EDF2;--ink:#10151C;--ink2:#232B36;--quiet:#434C59;--hair:rgba(16,21,28,.10);--mark:#10151C;
+  --glass:rgba(244,246,248,.58);--glass2:rgba(244,246,248,.34);--bar:rgba(233,237,242,.94);--shine:rgba(244,246,248,.95);
+  --refl:rgba(244,246,248,.55);--metal:linear-gradient(165deg,rgba(244,246,248,.98),rgba(244,246,248,.7) 48%,rgba(174,183,196,.5) 52%,rgba(244,246,248,.82));
+  --key:#10151C;--keyInk:#F4F6F8;--keyEdge:#434C59;--groove:rgba(91,100,113,.16);--slot:#5B6471;--depth:rgba(35,43,54,.14);
+  --i1:#6f93ad;--i2:#9a86ad;--i3:#6f9d8c;--l1:rgba(143,178,204,.55);--l2:rgba(184,166,205,.45);--l3:rgba(247,201,72,.24);--l4:rgba(160,200,184,.42);
+}
+:root[data-theme="dark"]{
+  --ground:#10151C;--ink:#F4F6F8;--ink2:#C3CAD5;--quiet:#AEB7C4;--hair:rgba(244,246,248,.08);--mark:#F7C948;
+  --glass:rgba(67,76,89,.34);--glass2:rgba(67,76,89,.20);--bar:rgba(22,28,37,.95);--shine:rgba(244,246,248,.34);
+  --refl:rgba(244,246,248,.09);--metal:linear-gradient(165deg,rgba(91,100,113,.55),rgba(67,76,89,.30) 48%,rgba(35,43,54,.75) 52%,rgba(67,76,89,.45));
+  --key:#F4F6F8;--keyInk:#10151C;--keyEdge:#5B6471;--groove:rgba(6,9,13,.55);--slot:#8b95a4;--depth:rgba(3,5,8,.5);
+  --i1:#9fc0d6;--i2:#c4b2d6;--i3:#a6cfbf;--l1:rgba(105,140,170,.36);--l2:rgba(130,112,158,.30);--l3:rgba(247,201,72,.10);--l4:rgba(96,140,124,.24);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--ground);color:var(--ink);font:500 16px/1.5 "Inter",system-ui,-apple-system;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.space{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.space i{position:absolute;left:0;right:0;top:-40px;bottom:-40px;background:radial-gradient(circle var(--r) at var(--at),var(--c),transparent);animation:drift 14s ease-in-out infinite alternate}
+.space i:nth-child(1){--c:var(--l1);--r:260px;--at:40px 140px}
+.space i:nth-child(2){--c:var(--l2);--r:260px;--at:calc(100% + 40px) 480px;animation-delay:-5s}
+.space i:nth-child(3){--c:var(--l4);--r:260px;--at:20px calc(100% - 120px);animation-delay:-9s}
+.space i:nth-child(4){--c:var(--l3);--r:180px;--at:120px 580px}
+.app{max-width:430px;margin:0 auto;position:relative;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+::selection{background:var(--key);color:var(--keyInk)}
+a{color:inherit;text-decoration:none}
+button,summary{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a,button,summary{min-height:44px;min-width:44px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:8px;top:-80px;background:var(--key);color:var(--keyInk);padding:10px 14px;z-index:9;border-radius:8px}
+.skip:focus{top:8px}
+h1,h2,h3{font-family:"Inter Display","Inter",system-ui,-apple-system;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:40px}h2{font-size:28px}h3{font-size:18px;letter-spacing:-.01em}
+.quiet{color:var(--quiet);font-size:14px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* frosted glass, metal and an iridescent edge */
+.glass{position:relative;background:linear-gradient(115deg,transparent 36%,var(--refl) 46%,transparent 58%),linear-gradient(155deg,var(--glass),var(--glass2) 70%);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border-radius:16px;box-shadow:inset 0 1px 0 var(--shine),0 24px 48px -20px var(--depth)}
+.glass::after,.row::after,.chip::after,.key.minor::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(125deg,var(--i1),transparent 28%,var(--i2) 55%,transparent 76%,var(--i3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.glint{position:absolute;left:0;top:0;width:45%;height:2px;background:linear-gradient(90deg,transparent,var(--i1),var(--shine),var(--i2),var(--i3),transparent);transform:translateX(40%);will-change:transform}
+
+/* header and fixed rail */
+header{display:flex;align-items:center;gap:8px;height:64px;padding:0 16px}
+.logo,.av{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--metal);box-shadow:inset 0 1px 0 var(--shine);font-weight:600}
+.lang{display:flex;margin-inline-start:auto;background:var(--groove);border-radius:12px;padding:2px}
+.lang button{padding:0 12px;border-radius:10px;font-size:14px;color:var(--ink2)}
+.lang button[aria-pressed="true"]{background:var(--metal);color:var(--ink);box-shadow:inset 0 1px 0 var(--shine)}
+.iconbtn{display:grid;place-items:center}
+.rail{position:sticky;top:0;z-index:5;height:52px;background:var(--bar);padding:10px 16px 0;border-bottom:.5px solid var(--hair)}
+.rail ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.rail li{font-size:12px;color:var(--quiet)}
+.rail li i{display:block;height:6px;margin-bottom:6px;background:var(--groove);border-radius:3px;box-shadow:inset 0 0 0 1px var(--hair)}
+.rail li.done i{background:linear-gradient(90deg,var(--slot),var(--ink))}
+.rail li.now{color:var(--ink);font-weight:600}
+.rail li.now i{background:var(--mark);box-shadow:0 0 10px var(--l3);transform-origin:left;animation:seatX .8s .3s cubic-bezier(.2,.8,.2,1) both}
+
+/* home: first screen */
+.first{min-height:calc(100vh - 116px);min-height:calc(100svh - 116px)}
+.intro{padding:16px 20px 0}
+.intro p{color:var(--ink2);font-size:14px}
+.intro h1{margin-top:4px}
+.introrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.order{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.textbtn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.ring{position:relative;width:128px;height:128px;flex:none}
+.ring i,.ring canvas,.ring b{position:absolute;border-radius:50%}
+.ring .state{inset:0;background:conic-gradient(var(--slot) 0 86deg,transparent 0 90deg,var(--mark) 0 176deg,transparent 0 180deg,rgba(139,149,164,.32) 0 266deg,transparent 0 270deg,rgba(139,149,164,.32) 0 356deg,transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 11px),#000 calc(100% - 10px));mask:radial-gradient(closest-side,transparent calc(100% - 11px),#000 calc(100% - 10px))}
+.ring .holo{inset:12px;background:conic-gradient(transparent,var(--i1) 60deg,var(--shine) 90deg,var(--i2) 130deg,transparent 190deg,var(--i3) 290deg,transparent 340deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 14s linear infinite}
+.ring canvas{left:17px;top:17px;width:94px;height:94px;opacity:.5}
+.ring b{inset:22px;display:grid;place-items:center;background:var(--ground);font-size:12px;font-weight:600;box-shadow:inset 0 1px 0 var(--shine),0 6px 14px var(--depth)}
+.scene{padding:12px 16px 0}
+.station{padding:20px;transform-origin:50% 100%;animation:seat .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.station::before{content:"";position:absolute;top:20px;bottom:20px;inset-inline-start:0;width:4px;border-radius:2px;background:var(--mark);box-shadow:0 0 14px var(--l3)}
+.nowtag{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
+.nowtag i{width:10px;height:10px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 4px var(--l3)}
+.station h2{font-size:28px;margin-bottom:14px}
+.station h3{font-size:16px}
+.station .quiet{margin:4px 0 16px}
+.ahead{list-style:none;perspective:900px;display:grid;gap:8px;margin-top:14px}
+.ahead li{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 16px;font-size:15px;line-height:1.35;color:var(--ink);border-radius:12px;transform:translateZ(var(--z)) rotateX(10deg);animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.ahead li::before{content:"";width:12px;height:12px;flex:none;border-radius:50%;border:1.5px solid var(--slot);box-shadow:0 0 8px var(--l1)}
+.ahead li:nth-child(1){--z:-20px;animation-delay:.3s}
+.ahead li:nth-child(2){--z:-65px;animation-delay:.42s}
+.ahead li:nth-child(3){--z:-110px;animation-delay:.54s}
+.key{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:0 16px;border-radius:12px;background:var(--key);color:var(--keyInk);font-weight:600;box-shadow:inset 0 1px 0 var(--shine),0 4px 0 var(--keyEdge),0 12px 22px -10px var(--depth);transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+.key:active,.chip:active,.row:active{transform:translateY(3px) scale(.985)}
+.key.minor{background:var(--metal);color:var(--ink);font-size:14px;line-height:1.3;text-align:center;box-shadow:inset 0 1px 0 var(--shine),0 4px 0 var(--depth),0 14px 24px -12px var(--depth)}
+
+/* jump list: glass slabs, one arrow on every row */
+.jump{padding:40px 16px 0}
+.jump h2{font-size:14px;letter-spacing:0;color:var(--quiet);margin:0 4px 10px}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:8px 16px;margin-bottom:10px;border-radius:14px;background:var(--metal);box-shadow:inset 0 1px 0 var(--shine),0 14px 26px -16px var(--depth);transition:transform .16s}
+.end{display:flex;align-items:center;gap:12px}
+.row b{font-size:22px;font-weight:600}
+.row.figs{display:block;padding:12px 16px}
+.figs .top{display:flex;justify-content:space-between;align-items:center;min-height:36px}
+.stat{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:14px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.st i{width:11px;height:11px;background:var(--ink)}
+.up i{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.down i{clip-path:polygon(0 0,100% 0,50% 100%)}
+
+/* order line */
+section.part{padding:64px 20px 0}
+.part>h2{margin-bottom:16px}
+.part h3{margin:24px 0 12px}
+.line{list-style:none;position:relative;padding:8px 16px}
+.line::before{content:"";position:absolute;inset-block:22px;inset-inline-start:23px;width:2px;background:linear-gradient(var(--i1),var(--i2),var(--i3))}
+.line li{position:relative;padding-block:10px;padding-inline-start:36px;font-size:14px;color:var(--ink2);min-height:44px}
+.line li::before{content:"";position:absolute;inset-inline-start:2px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ground);border:1.5px solid var(--slot)}
+.line li.cur{color:var(--ink);font-size:18px;font-weight:600;line-height:1.35}
+.line li.cur::before{background:var(--mark);border-color:var(--mark);box-shadow:0 0 0 5px var(--l3)}
+.line li.done::before{background:var(--ink);border-color:var(--ink)}
+.line small{display:block;color:var(--quiet);font-size:13px}
+
+/* piece review */
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px;color:var(--ink2);gap:8px}
+.tray{margin:12px -8px 0;padding:8px}
+.swipe{display:grid;overflow:hidden;border-radius:10px;touch-action:pan-y;cursor:pointer}
+.pic{grid-area:1/1;min-width:0;aspect-ratio:4/5;background:#2a1e16;opacity:0;transform:scale(.96);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.pic.on{opacity:1;transform:none}
+.pic canvas{display:block;width:100%;height:100%}
+.dots{display:flex;justify-content:center;gap:6px;padding-top:10px}
+.dots i{width:18px;height:4px;background:var(--slot);opacity:.4;border-radius:2px}
+.dots i.on{opacity:1;background:var(--ink)}
+.cap{padding:12px 8px 8px;font-size:18px;line-height:1.45}
+.keys{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-top:20px}
+.note{margin-top:16px}
+.change{margin-top:48px}
+.change .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.chip{position:relative;padding:0 16px;border-radius:12px;font-size:14px;background:var(--metal);box-shadow:inset 0 1px 0 var(--shine),0 3px 0 var(--depth),0 10px 18px -10px var(--depth);transition:transform .16s}
+.chip[aria-pressed="true"]{background:var(--key);color:var(--keyInk);box-shadow:0 0 16px var(--l1);font-weight:600}
+.rework{margin-top:32px}
+
+/* figures: glass slabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:16px 0 8px;border-radius:14px}
+.tabs button{border-radius:10px;font-size:14px;color:var(--ink2)}
+.tabs button[aria-pressed="true"]{background:var(--metal);color:var(--ink);box-shadow:inset 0 1px 0 var(--shine),0 8px 16px -8px var(--depth)}
+.alert{padding:16px;padding-inline-start:36px;margin-bottom:14px;font-size:14px}
+.alert::before{content:"";position:absolute;inset-inline-start:16px;top:21px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);box-shadow:0 0 8px var(--l1)}
+.alert h3{font-size:16px}
+.alert time{display:block;color:var(--quiet);font-size:13px;margin:2px 0 6px}
+.alert p+p{margin-top:6px;color:var(--ink2)}
+.target{padding:20px 16px 12px;margin-bottom:18px}
+.thead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.big{font:600 44px/1.1 "Inter Display","Inter",system-ui;letter-spacing:-.02em;margin-top:12px}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;font-size:13px;color:var(--ink2)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:18px;height:12px}
+.k-path{border:1.5px solid var(--i1);background:var(--l1)}
+.legend .k-pace{height:0;border-top:2px dashed var(--ink)}
+.chart{display:block;width:100%;height:auto;margin:8px 0 12px;overflow:visible}
+.chart text{font:500 13px "Inter",system-ui;fill:var(--quiet);text-anchor:middle;font-variant-numeric:tabular-nums}
+.chart text.val{fill:var(--ink);font-weight:600}
+.chart .grid{stroke:var(--hair);stroke-width:1}
+.chart .under{fill:var(--depth)}
+.chart .band{fill:var(--l1);stroke:var(--i1);stroke-width:1.5;stroke-linejoin:round}
+.chart .dot{fill:var(--ink)}
+.chart .pace{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
+.in .chart .path{animation:grow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:0 170px}
+.how{margin-top:8px;border-top:.5px solid var(--hair)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font-size:14px;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .25s}
+details[open]>summary svg{transform:rotate(90deg)}
+details[open]>.inner{animation:open .35s cubic-bezier(.2,.8,.2,1);transform-origin:top}
+.how .inner{font-size:14px;color:var(--ink2);padding:0 0 10px}
+.how .inner p+p{margin-top:8px}
+
+/* Arabic panel */
+.ar{font-family:"IBM Plex Sans Arabic",system-ui,-apple-system;line-height:1.7;margin-top:64px;padding:32px 16px 0;border-top:.5px solid var(--hair)}
+.ar h2,.ar h3{font-family:inherit;letter-spacing:0;line-height:1.5}
+.ar h2{font-size:28px;margin:12px 0}
+.slabs{list-style:none;display:grid;gap:10px;margin-top:20px}
+.slabs li{padding:14px 16px;padding-inline-start:40px;border-radius:14px}
+.slabs li::before{content:"";position:absolute;inset-inline-start:16px;top:21px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--slot)}
+.slabs li:first-child::before{background:var(--mark);border-color:var(--mark);box-shadow:0 0 0 4px var(--l3)}
+.slab{padding:16px;margin-top:24px}
+.ar h3.acct{margin-top:32px}
+.ar .keys{grid-template-columns:1fr 1fr;margin-top:12px}
+.help{display:inline-flex;align-items:center;gap:8px;margin:40px 20px 8px;padding:0 14px;border-radius:12px;box-shadow:inset 0 1px 0 var(--shine),0 10px 20px -12px var(--depth);background:var(--metal);font-size:14px}
+nav{position:fixed;z-index:6;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bar);border-top:.5px solid var(--hair);box-shadow:inset 0 1px 0 var(--hair);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;font-size:12px;color:var(--quiet)}
+nav a[aria-current]{color:var(--ink);border-top:2px solid var(--mark)}
+
+@keyframes seat{from{opacity:0;transform:perspective(700px) translateY(-24px) translateZ(-120px) rotateX(14deg)}to{opacity:1;transform:none}}
+@keyframes seatX{from{transform:scaleX(0)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px) translateZ(-200px) rotateX(30deg)}to{opacity:1;transform:translateZ(var(--z)) rotateX(10deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{transform:translate3d(0,30px,0)}}
+@keyframes open{from{opacity:0;transform:scaleY(.9)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(.1);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="space" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol></svg>
+<div class="app">
+<header>
+  <span class="logo">M</span>
+  <div class="lang"><button aria-pressed="true">English</button><button aria-pressed="false" data-go="#arabic" lang="ar">العربية</button></div>
+  <a class="iconbtn" href="#review" aria-label="What waits"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></a>
+  <span class="av">NO</span>
+</header>
+<div class="rail">
+  <ol aria-label="Where your order is">
+    <li class="done"><i></i>Received</li>
+    <li class="now" aria-current="step"><i></i>In progress</li>
+    <li><i></i>Delivered</li>
+    <li><i></i>Closed</li>
+  </ol>
+</div>
+
+<main id="main">
+<div id="home" class="first">
+  <div class="intro">
+    <div class="introrow">
+      <div><p>Welcome, Noor</p><h1>Your work</h1></div>
+      <div class="ring" role="img" aria-label="Where your order is: In progress">
+        <i class="state"></i><i class="holo"></i>
+        <canvas aria-hidden="true" data-lib-shader="brushed-disc" data-colours="#10151c,#232b36,#434c59,#aeb7c4,#5b6471"></canvas>
+        <b>In progress</b>
+      </div>
+    </div>
+    <div class="order">
+      <div><p>Where your order is</p><p class="quiet">Standard · 23 Dec 2026 → 5 Feb 2027</p></div>
+      <a class="textbtn" href="#order">See progress →</a>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="glass station">
+      <span class="sheen" aria-hidden="true"><span class="glint"></span></span>
+      <p class="nowtag"><i></i>Now</p>
+      <h2>Pay in full, so the design work can start</h2>
+      <h3>Something waits for you</h3>
+      <p class="quiet">Your work moves on as soon as you have looked at it.</p>
+      <a class="key" href="#review">See what waits →</a>
+    </div>
+    <ol class="ahead" aria-label="Now and next">
+      <li class="glass">Your website concepts</li>
+      <li class="glass">The concept previews</li>
+      <li class="glass">Choose the website concept you like best</li>
+    </ol>
+  </div>
+</div>
+
+<div class="jump">
+  <h2>Jump to</h2>
+  <a class="row" href="#review"><span>What waits for me</span><span class="end"><b>4</b><svg class="i"><use href="#chev"/></svg></span></a>
+  <a class="row" href="#home"><span>Questions for me</span><span class="end"><b>14</b><svg class="i"><use href="#chev"/></svg></span></a>
+  <a class="row" href="#order"><span>Set-up steps done</span><span class="end"><b>2 / 6</b><svg class="i"><use href="#chev"/></svg></span></a>
+  <a class="row figs" href="#figures">
+    <span class="top"><span>My figures</span><svg class="i"><use href="#chev"/></svg></span>
+    <span class="stat"><span>Reach</span><span class="st up"><i></i>Ahead</span></span>
+    <span class="stat"><span>Profile visits</span><span class="st down"><i></i>Behind</span></span>
+  </a>
+  <a class="row" href="#home"><span>My plan and prices</span><svg class="i"><use href="#chev"/></svg></a>
+  <a class="row" href="#order"><span>Orders and invoices</span><svg class="i"><use href="#chev"/></svg></a>
+</div>
+
+<section class="part" id="order">
+  <h2>Your order so far</h2>
+  <h3>Now and next</h3>
+  <ol class="line glass">
+    <li class="cur">Pay in full, so the design work can start<small>Now</small></li>
+    <li>Your website concepts</li>
+    <li>The concept previews</li>
+    <li>Choose the website concept you like best</li>
+    <li>Your site visuals</li>
+    <li>Your site design</li>
+    <li>Choose how much movement the site has</li>
+    <li>Your website</li>
+    <li>Check the site and give your final approval</li>
+    <li>Tell us where the site should go, so we can hand it over</li>
+    <li>Confirm the date you want the site to go live</li>
+  </ol>
+  <h3>Done</h3>
+  <ol class="line glass">
+    <li class="done">You approved your brief<small>23 Dec 2026</small><a class="textbtn" href="#order">Open →</a></li>
+    <li class="done">Order placed<small>23 Dec 2026, 14:57</small></li>
+  </ol>
+</section>
+
+<section class="part" id="review">
+  <p class="quiet">What waits</p>
+  <h2 style="margin:4px 0 12px">Preview</h2>
+  <p class="meta"><span class="st"><i style="background:var(--mark);border-radius:50%"></i>Waiting for you</span><span>Instagram</span></p>
+  <p class="meta"><span>8 Dec 2026, 10:00</span><span>Swipe: 3 pictures</span></p>
+  <div class="glass tray">
+    <span class="sheen" aria-hidden="true"><span class="glint"></span></span>
+    <div class="swipe" tabindex="0" role="group" aria-label="Swipe: 3 pictures">
+      <div class="pic on"><canvas width="480" height="600" aria-hidden="true"></canvas></div>
+      <div class="pic"><canvas width="480" height="600" aria-hidden="true"></canvas></div>
+      <div class="pic"><canvas width="480" height="600" aria-hidden="true"></canvas></div>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="cap">Fresh from the oven at seven. Come early, they go fast.</p>
+  </div>
+  <div class="keys">
+    <button class="key">Approve</button>
+    <button class="key minor">Say no, with a comment</button>
+  </div>
+  <p class="quiet note">Silence counts as approval after the hours you set.</p>
+  <div class="change">
+    <p class="head"><b>Ask for a small change</b><span class="quiet">2 left</span></p>
+    <p class="quiet" style="margin-top:8px" id="quick">Quick choices</p>
+    <div class="chips" role="group" aria-labelledby="quick">
+      <button class="chip" aria-pressed="false">Female voice</button>
+      <button class="chip" aria-pressed="false">Male voice</button>
+      <button class="chip" aria-pressed="false">Music</button>
+      <button class="chip" aria-pressed="false">A colour</button>
+      <button class="chip" aria-pressed="false">A word</button>
+      <button class="chip" aria-pressed="false">A cut</button>
+    </div>
+    <button class="key minor">Send the change</button>
+  </div>
+  <div class="rework"><button class="key minor">Ask for a full rework</button></div>
+  <p class="quiet note">3 left of 15 pieces in this package</p>
+</section>
+
+<section class="part" id="figures">
+  <h2>My figures</h2>
+  <p class="quiet">Where each target stands, day by day, from your accounts.</p>
+  <div class="glass tabs"><button aria-pressed="true">Last 30 days</button><button aria-pressed="false">Last 90 days</button></div>
+  <p class="quiet">As of 23 Dec 2026</p>
+
+  <h3 style="margin-top:32px">What needs attention</h3>
+  <p class="quiet" style="margin-bottom:20px">Where a target is behind, and what we are doing.</p>
+  <article class="glass alert">
+    <h3 style="margin:0">A week behind the path</h3><time>21 Dec 2026, 10:57</time>
+    <p>This week ran under the path to your target (profile visits). Your account manager is reviewing the plan.</p>
+    <p>What we are doing: Your account manager answers by 23 Dec 2026, 18:57.</p>
+  </article>
+  <article class="glass alert">
+    <h3 style="margin:0">A post did less than usual</h3><time>18 Dec 2026, 14:57</time>
+    <p>A post did less than your own posts of its kind usually do (reach). Your account manager is looking at why.</p>
+    <p>What we are doing: We moved the next reel to the evening.</p>
+  </article>
+  <article class="glass alert">
+    <h3 style="margin:0">Figures not read</h3><time>15 Dec 2026, 06:57</time>
+    <p>We could not read your figures for three days running. We are retrying and checking the link.</p>
+    <p>What we are doing: Your account manager answers by 16 Dec 2026, 12:57.</p>
+  </article>
+
+  <h3 style="margin-top:40px">Your targets</h3>
+  <p class="quiet" style="margin-bottom:16px">Each target you chose, against the path to it.</p>
+
+  <article class="glass target">
+    <span class="sheen" aria-hidden="true"><span class="glint"></span></span>
+    <div class="thead"><div><h3 style="margin:0">Reach</h3><p class="quiet">Instagram</p></div><span class="st up"><i></i>Ahead</span></div>
+    <p class="big">5,346</p><p class="quiet">the path is 4,290 to 5,160</p>
+    <ul class="legend"><li><i class="k-path"></i>the path</li><li><i class="k-pace"></i>recent pace 5,346</li></ul>
+    <svg class="chart" viewBox="0 0 318 204" role="img" aria-label="Path: day 30 4,300–5,200, day 60 4,816–5,980, day 90 5,375–6,760. You started at 4,000. Recent pace 5,346.">
+      <path class="grid" d="M8 30H310M8 80H310M8 130H310M8 178H310"/>
+      <g class="path">
+        <path class="under" transform="translate(0 7)" d="M30 152 116 99 202 65 288 31V92L202 116 116 139Z"/>
+        <path class="band" d="M30 152 116 99 202 65 288 31V92L202 116 116 139Z"/>
+        <g class="dot"><circle cx="30" cy="152" r="4"/><circle cx="116" cy="99" r="3"/><circle cx="116" cy="139" r="3"/><circle cx="202" cy="65" r="3"/><circle cx="202" cy="116" r="3"/><circle cx="288" cy="31" r="3"/><circle cx="288" cy="92" r="3"/></g>
+      </g>
+      <path class="pace" d="M8 93H310"/>
+      <g><text class="val" x="30" y="173">4,000</text><text class="val" x="116" y="83">5,200</text><text class="val" x="116" y="159">4,300</text><text class="val" x="202" y="53">5,980</text><text class="val" x="202" y="137">4,816</text><text class="val" x="288" y="19">6,760</text><text class="val" x="288" y="112">5,375</text></g>
+      <g><text x="30" y="198">start</text><text x="116" y="198">day 30</text><text x="202" y="198">day 60</text><text x="288" y="198">day 90</text></g>
+    </svg>
+    <p class="quiet">A target, not a promise. You started at 4,000 a month.</p>
+    <details class="how"><summary>How this was worked out<svg class="i"><use href="#chev"/></svg></summary>
+      <div class="inner"><p>Ahead of the path. 5,346 a month at the recent pace, against 4,290 to 5,160.</p><p>Path: day 30 4,300–5,200, day 60 4,816–5,980, day 90 5,375–6,760.</p></div></details>
+  </article>
+
+  <article class="glass target">
+    <span class="sheen" aria-hidden="true"><span class="glint"></span></span>
+    <div class="thead"><div><h3 style="margin:0">Profile visits</h3><p class="quiet">Instagram</p></div><span class="st down"><i></i>Behind</span></div>
+    <p class="big">439</p><p class="quiet">the path is 517 to 633</p>
+    <ul class="legend"><li><i class="k-path"></i>the path</li><li><i class="k-pace"></i>recent pace 439</li></ul>
+    <svg class="chart" viewBox="0 0 318 204" role="img" aria-label="Path: day 30 520–640, day 60 582–736, day 90 650–832. You started at 440. Recent pace 439.">
+      <path class="grid" d="M8 30H310M8 80H310M8 130H310M8 178H310"/>
+      <g class="path">
+        <path class="under" transform="translate(0 7)" d="M30 151 116 89 202 59 288 29V86L202 107 116 126Z"/>
+        <path class="band" d="M30 151 116 89 202 59 288 29V86L202 107 116 126Z"/>
+        <g class="dot"><circle cx="30" cy="151" r="4"/><circle cx="116" cy="89" r="3"/><circle cx="116" cy="126" r="3"/><circle cx="202" cy="59" r="3"/><circle cx="202" cy="107" r="3"/><circle cx="288" cy="29" r="3"/><circle cx="288" cy="86" r="3"/></g>
+      </g>
+      <path class="pace" d="M8 152H310"/>
+      <g><text class="val" x="30" y="173">440</text><text class="val" x="116" y="76">640</text><text class="val" x="116" y="145">520</text><text class="val" x="202" y="47">736</text><text class="val" x="202" y="128">582</text><text class="val" x="288" y="17">832</text><text class="val" x="288" y="107">650</text></g>
+      <g><text x="30" y="198">start</text><text x="116" y="198">day 30</text><text x="202" y="198">day 60</text><text x="288" y="198">day 90</text></g>
+    </svg>
+    <p class="quiet">A target, not a promise. You started at 440 a month.</p>
+    <details class="how"><summary>How this was worked out<svg class="i"><use href="#chev"/></svg></summary>
+      <div class="inner"><p>Behind the path. 439 a month at the recent pace, against 517 to 633.</p><p>Path: day 30 520–640, day 60 582–736, day 90 650–832.</p></div></details>
+  </article>
+
+  <h3 style="margin-top:32px">This period against the one before</h3>
+  <p class="quiet" style="margin-bottom:20px">Each figure beside the period before, per 30 days.</p>
+  <article class="glass alert"><p class="quiet">Instagram</p><h3 style="margin:0">Reach</h3><p>Not compared: 27 and 0 days read; 7 needed.</p></article>
+</section>
+
+<section class="ar" id="arabic" dir="rtl" lang="ar">
+  <p class="quiet">مبين فلو - التسويق</p>
+  <h2>كل ما يحتاجه عملك ليُعرَف ويُختار ويبقى في الذاكرة.</h2>
+  <p>موقعك وعلامتك وتسويقك، تُبنى معاً كلاً واحداً</p>
+  <ul class="slabs">
+    <li class="glass">كل خطوة تُعرض عليك بعبارات واضحة</li>
+    <li class="glass">بالعربية والإنجليزية، ومصمم لدولة الإمارات</li>
+  </ul>
+  <div class="glass slab">
+    <span class="sheen" aria-hidden="true"><span class="glint"></span></span>
+    <h3>جانبك من العمل</h3>
+    <p class="quiet" style="font-size:16px">يُبنى هنا الإعداد وما ينتظر قرارك وأرقامك.</p>
+  </div>
+  <h3 class="acct">الحساب</h3>
+  <div class="keys">
+    <button class="key minor" data-go="#main">تغيير اللغة</button>
+    <button class="key minor">تسجيل الخروج</button>
+  </div>
+</section>
+
+<a class="help" href="#main"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17v.1"/></svg>Need help?</a>
+</main>
+
+<nav aria-label="Home">
+  <a href="#home" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#order"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Orders</a>
+  <a href="#main"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</a>
+  <a href="#main"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Messages</a>
+  <a href="#main"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Account</a>
+</nav>
+</div>
+
+<script>
+(function(){
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function single(sel){
+    var all = document.querySelectorAll(sel);
+    all.forEach(function(b){ b.addEventListener('click', function(){
+      all.forEach(function(o){ o.setAttribute('aria-pressed', o === b); });
+    }); });
+  }
+  single('.chip'); single('.tabs button');
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ document.querySelector(b.dataset.go).scrollIntoView(); });
+  });
+
+  var swipe = document.querySelector('.swipe'), pics = swipe.querySelectorAll('.pic'), dots = document.querySelectorAll('.dots i'), at = 0, from = null;
+  function show(n){
+    at = (n + pics.length) % pics.length;
+    pics.forEach(function(p, i){ p.classList.toggle('on', i === at); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === at); });
+  }
+  swipe.addEventListener('pointerdown', function(e){ from = e.clientX; });
+  swipe.addEventListener('pointercancel', function(){ from = null; });
+  swipe.addEventListener('pointerup', function(e){
+    if (from === null) return;
+    show(at + (e.clientX - from > 30 ? -1 : 1));
+    from = null;
+  });
+  swipe.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') show(at + 1);
+    if (e.key === 'ArrowLeft') show(at - 1);
+  });
+
+  /* Bread renderer: height field, crust colour, scores, flour and soft light, drawn once. */
+  function hash(x, y){ var n = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; }
+  function noise(x, y){
+    var i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j;
+    u = u*u*(3 - 2*u); v = v*v*(3 - 2*v);
+    var a = hash(i, j), b = hash(i+1, j), c = hash(i, j+1), d = hash(i+1, j+1);
+    return a + (b-a)*u + (c-a)*v + (a-b-c+d)*u*v;
+  }
+  function fbm(x, y){ return noise(x,y)*.53 + noise(x*2.03,y*2.03)*.27 + noise(x*4.11,y*4.11)*.13 + noise(x*8.3,y*8.3)*.07; }
+  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(a, b, v){ var t = clamp((v-a)/(b-a)); return t*t*(3 - 2*t); }
+  function mix(a, b, t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+
+  function radius(l, x, y){
+    var c = Math.cos(l.r), s = Math.sin(l.r), dx = x - l.x, dy = y - l.y;
+    var lx = dx*c + dy*s, ly = dy*c - dx*s, u = lx/l.a, v = ly/l.b;
+    var wob = 1 + (fbm(u*1.6 + l.x*.01, v*1.6 + 7) - .5)*.13;
+    return { q: Math.sqrt(u*u + v*v)/wob, x: lx, y: ly };
+  }
+
+  function bake(canvas, loaves){
+    var W = canvas.width, H = canvas.height, ctx = canvas.getContext('2d');
+    var img = ctx.createImageData(W, H), px = img.data;
+    var height = new Float32Array(W*H), colour = new Float32Array(W*H*3), shade = new Float32Array(W*H);
+    var x, y, i, k;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++){
+      i = y*W + x;
+      var grain = fbm(x*.006 + fbm(x*.01, y*.01)*1.5, y*.075);
+      var col = mix([34,23,16], [96,66,42], ease(.25, .8, grain));
+      var fine = noise(x*.5, y*.9) - .5;
+      col = [col[0] + fine*12, col[1] + fine*9, col[2] + fine*7];
+      var h = grain*2, occ = 1, top = null;
+      for (k = 0; k < loaves.length; k++){
+        var l = loaves[k], near = radius(l, x - 26, y - 34), own = radius(l, x, y);
+        occ *= 1 - .62*ease(1.32, .78, near.q);
+        occ *= 1 - .35*ease(1.14, .98, own.q);
+        var dust = ease(1.55, 1.05, own.q)*ease(.5, .76, fbm(x*.028, y*.028))*ease(.55, .85, noise(x*.42, y*.42));
+        col = mix(col, [214,200,176], dust*.8);
+        if (own.q < 1.02) top = { l: l, p: own };
+      }
+      if (top){
+        var p = top.p, lf = top.l, q = Math.min(p.q, 1), cover = clamp((1 - p.q)*lf.b + .5);
+        var dome = lf.h*Math.pow(1 - q*q, .55);
+        var bumps = (fbm(x*.035, y*.035) - .5)*11 + (fbm(x*.13 + 31, y*.13) - .5)*3.2;
+        var tone = fbm(x*.014 + 11, y*.014 + 3);
+        var crust = mix([112,50,16], [181,102,35], ease(.28, .55, tone));
+        crust = mix(crust, [221,152,66], ease(.52, .76, tone));
+        crust = mix(crust, [82,34,11], ease(.62, .82, fbm(x*.06 + 5, y*.06 + 9))*.65);
+        var blister = ease(.72, .86, noise(x*.17, y*.17));
+        bumps += blister*2.4; crust = mix(crust, [236,172,82], blister*.45);
+        var flour = ease(.42, .68, fbm(x*.017 + 2, y*.017 + 8))*ease(.34, .8, fbm(x*.16, y*.16))*ease(1, .45, q);
+        crust = mix(crust, [231,215,186], clamp(flour*1.15 + ease(.8, .93, noise(x*.55, y*.55))*.25*ease(1, .5, q)));
+        for (k = 0; k < lf.cuts.length; k++){
+          var s = lf.cuts[k], c = Math.cos(s.r), n = Math.sin(s.r), ox = p.x - s.x, oy = p.y - s.y;
+          var t = (ox*c + oy*n)/s.len;
+          if (t <= -1 || t >= 1) continue;
+          var wid = s.w*Math.pow(1 - t*t, .7) + .5;
+          var d = (oy*c - ox*n - s.bend*(t*t - .4))/wid + (fbm(x*.07, y*.07) - .5)*.55;
+          if (d > -1 && d < 1){
+            var open = 1 - d*d, crumb = fbm(x*.09 + 17, y*.04);
+            var inner = mix([174,104,44], [238,202,138], ease(-.9, .5, d)*.75 + crumb*.4);
+            crust = mix(crust, inner, ease(1, .72, Math.abs(d)));
+            bumps += -open*13 + (crumb - .5)*9*open;
+          }
+          var ear = ease(-1.85, -1.08, d)*ease(-.82, -1.08, d);
+          bumps += ear*17*(1 - t*t);
+          crust = mix(crust, [62,24,7], ease(.35, .9, ear)*.85);
+          var lip = ease(.85, 1.05, d)*ease(1.5, 1.05, d);
+          crust = mix(crust, [226,160,78], lip*.6); bumps += lip*3;
+        }
+        var rim = .5 + .5*ease(1.02, .62, q);
+        crust = [crust[0]*rim, crust[1]*rim, crust[2]*rim];
+        col = mix(col, crust, cover);
+        h = h*(1 - cover) + (dome + bumps)*cover;
+        occ = occ + (1 - occ)*cover;
+      }
+      height[i] = h; shade[i] = occ;
+      colour[i*3] = col[0]; colour[i*3+1] = col[1]; colour[i*3+2] = col[2];
+    }
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++){
+      i = y*W + x;
+      var gx = (height[y*W + Math.min(x+1, W-1)] - height[y*W + Math.max(x-1, 0)])*.5;
+      var gy = (height[Math.min(y+1, H-1)*W + x] - height[Math.max(y-1, 0)*W + x])*.5;
+      var len = Math.sqrt(gx*gx + gy*gy + 1);
+      var diff = Math.max(0, (gx*.56 + gy*.6 + .57)/len);
+      var spec = Math.pow(Math.max(0, (gx*.31 + gy*.34 + .89)/len), 22)*(height[i] > 8 ? 34 : 6);
+      var fall = 1.16 - .5*Math.sqrt(Math.pow((x - W*.3)/W, 2) + Math.pow((y - H*.24)/H, 2));
+      var lit = (.34 + 1.02*diff)*fall*shade[i], g = (hash(x, y) - .5)*5;
+      px[i*4] = colour[i*3]*lit*1.03 + spec + g;
+      px[i*4+1] = colour[i*3+1]*lit + spec*.82 + g;
+      px[i*4+2] = colour[i*3+2]*lit*.96 + spec*.56 + g;
+      px[i*4+3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  var scenes = [
+    [{x:240,y:306,a:182,b:172,r:-.15,h:118,cuts:[{x:2,y:-20,r:-.3,len:138,w:31,bend:52}]}],
+    [{x:240,y:312,a:218,b:124,r:-.62,h:96,cuts:[{x:-78,y:2,r:.5,len:76,w:17,bend:12},{x:4,y:0,r:.5,len:88,w:20,bend:12},{x:86,y:-2,r:.5,len:72,w:16,bend:12}]}],
+    [{x:172,y:208,a:132,b:126,r:.2,h:88,cuts:[{x:0,y:-10,r:-.5,len:92,w:22,bend:32}]},
+     {x:314,y:412,a:140,b:132,r:-.4,h:94,cuts:[{x:0,y:0,r:.75,len:96,w:17,bend:14},{x:0,y:0,r:-.82,len:92,w:15,bend:-10}]}]
+  ];
+  var canvases = swipe.querySelectorAll('canvas');
+  (function next(n){
+    if (n >= scenes.length) return;
+    setTimeout(function(){ bake(canvases[n], scenes[n]); next(n + 1); }, 30);
+  })(0);
+
+  var targets = document.querySelectorAll('.target');
+  if (still) return;
+  var glints = document.querySelectorAll('.glint'), waiting = false;
+  function move(){
+    waiting = false;
+    glints.forEach(function(g){
+      var box = g.parentNode.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight) return;
+      var p = 1 - (box.top + box.height) / (innerHeight + box.height);
+      g.style.transform = 'translateX(' + (-100 + p * 320) + '%)';
+    });
+  }
+  addEventListener('scroll', function(){ if (!waiting) { waiting = true; requestAnimationFrame(move); } }, {passive:true});
+  move();
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function(list){
+      list.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+    }, {threshold:.25});
+    targets.forEach(function(t){ seen.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>

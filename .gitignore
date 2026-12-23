@@ -133,3 +133,10 @@ lab/w-studies/s/
 lab/reach/bake/no4k/order/build/handoff/exports/*.webm
 .audit-read/
 .paid-jobs/
+
+# The app-look order's run files: captures, seat answers and review words
+# stay on the machine that ran it.
+jobs/mubinflow-app-look/work/
+jobs/mubinflow-app-look/private/
+lab/w-app-visuals/**/work/
+lab/w-app-visuals/**/private/

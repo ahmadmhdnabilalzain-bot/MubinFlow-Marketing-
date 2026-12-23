@@ -1,0 +1,206 @@
+{
+ "piece": "app-screens",
+ "calls": [
+  {
+   "step": "app-screens-shell-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-restyle",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/design-foundations/interface/modals-and-states.md",
+    "skills/design-foundations/phone/thumb-zones-and-targets.md",
+    "skills/design-foundations/space/rtl-mirroring.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-screens-entry-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-restyle",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/design-foundations/interface/modals-and-states.md",
+    "skills/design-foundations/phone/thumb-zones-and-targets.md",
+    "skills/design-foundations/space/rtl-mirroring.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-screens-chat-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-restyle",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/design-foundations/interface/modals-and-states.md",
+    "skills/design-foundations/phone/thumb-zones-and-targets.md",
+    "skills/design-foundations/space/rtl-mirroring.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-screens-review-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-restyle",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/design-foundations/interface/modals-and-states.md",
+    "skills/design-foundations/phone/thumb-zones-and-targets.md",
+    "skills/design-foundations/space/rtl-mirroring.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-screens-money-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-restyle",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/design-foundations/interface/modals-and-states.md",
+    "skills/design-foundations/phone/thumb-zones-and-targets.md",
+    "skills/design-foundations/space/rtl-mirroring.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-screens-work-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-restyle",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/design-foundations/interface/modals-and-states.md",
+    "skills/design-foundations/phone/thumb-zones-and-targets.md",
+    "skills/design-foundations/space/rtl-mirroring.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-screens-numbers-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-restyle",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/design-foundations/interface/modals-and-states.md",
+    "skills/design-foundations/phone/thumb-zones-and-targets.md",
+    "skills/design-foundations/space/rtl-mirroring.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-screens-states-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-restyle",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/design-foundations/interface/modals-and-states.md",
+    "skills/design-foundations/phone/thumb-zones-and-targets.md",
+    "skills/design-foundations/space/rtl-mirroring.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  }
+ ],
+ "unguided": []
+}

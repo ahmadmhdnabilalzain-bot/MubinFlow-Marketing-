@@ -1,0 +1,124 @@
+{
+ "piece": "app-directions",
+ "calls": [
+  {
+   "step": "app-directions-brief-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-direction",
+    "colour-type",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/motion-design/interface-animation.md",
+    "skills/motion-design/depth-and-richness.md",
+    "skills/web-developer/frameworks/premium-brand-sites.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "skills/design-foundations/fonts/choose-by-register.md",
+    "skills/design-foundations/fonts/pairings-tested.md",
+    "skills/graphic-designer/frameworks/colour.md",
+    "skills/design-foundations/type/hierarchy-and-numerals.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-directions-a-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-direction",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/motion-design/interface-animation.md",
+    "skills/motion-design/depth-and-richness.md",
+    "skills/web-developer/frameworks/premium-brand-sites.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-directions-b-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-direction",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/motion-design/interface-animation.md",
+    "skills/motion-design/depth-and-richness.md",
+    "skills/web-developer/frameworks/premium-brand-sites.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-directions-c-draft",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "app-direction",
+    "arabic-wording"
+   ],
+   "opened": [
+    "skills/graphic-designer/frameworks/product-interface.md",
+    "skills/motion-design/interface-animation.md",
+    "skills/motion-design/depth-and-richness.md",
+    "skills/web-developer/frameworks/premium-brand-sites.md",
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md",
+    "docs/benchmarks/words/ws4-arabic-gulf-copy.md",
+    "skills/copywriter/frameworks/arabic-craft.md",
+    "skills/arabic-editor/frameworks/machine-and-translated-arabic.md",
+    "skills/arabic-editor/frameworks/registers.md",
+    "skills/arabic-editor/frameworks/checklist-marks.md",
+    "skills/arabic-editor/frameworks/severity-ranking.md",
+    "skills/taste/slop-arabic.md"
+   ],
+   "followed": null
+  },
+  {
+   "step": "app-directions-review-1",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:app-direction"
+   ],
+   "opened": [
+    "skills/judge-standards/standards-ui-component.md",
+    "skills/design-foundations/experience/senior-page-review.md"
+   ],
+   "followed": null
+  }
+ ],
+ "unguided": []
+}

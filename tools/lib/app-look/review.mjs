@@ -1,0 +1,35 @@
+// The creative director's review of made work (the regular review, not
+// the bar judge). Only the parts it faults go back to their maker; the
+// words of a fault are kept under private/, never in the pushed order.
+import { askJson, DIRECTOR } from './seat.mjs';
+import { OWNER_BAR } from './brief.mjs';
+
+export const ROUNDS = 2;
+
+const SYSTEM = 'You are the creative director. You look at the pictures '
+  + 'you are sent and judge them as a senior product design lead at a '
+  + 'large technology company would before release. You judge what is '
+  + 'visible. You make no claim of compliance or certification. Answer '
+  + 'with one JSON object only.';
+
+/** { id: [fault] } for the parts named; an empty list passes. */
+export async function directorReview(ctx, { step, what, ids, files, ask }) {
+  const out = await askJson(ctx, { step, role: DIRECTOR, judging: true,
+    system: SYSTEM, files, task: `${what}\n\n${ask}\n\nThe owner's bar, in `
+    + `his words:\n${OWNER_BAR}\n\nName only faults that must be fixed `
+    + 'before the owner sees it: each one concrete, with its place. Answer '
+    + `{"faults": {${ids.map((i) => `"${i}": ["..."]`).join(', ')}}}; an `
+    + 'empty list passes that part.' });
+  return Object.fromEntries(ids.map((id) => [id,
+    (out.faults?.[id] ?? []).map(String)]));
+}
+
+/** The record's points: what was returned, with no words of it. A part
+ * still faulted after the last round stays open as advice: the owner
+ * judges by picking. */
+export function pointsOf(returned, left) {
+  return returned.map((id) => (left.includes(id)
+    ? { id, kind: 'advisory', status: 'open', raisedBy: DIRECTOR }
+    : { id, kind: 'blocking', status: 'closed', raisedBy: DIRECTOR,
+      answer: 'made again by its maker and passed', closedBy: DIRECTOR }));
+}
