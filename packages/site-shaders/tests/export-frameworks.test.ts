@@ -22,20 +22,21 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
  * its still, and lets its WebGL context go; and again when each export
  * got its own id, so two on one page stay two; and again when a lost
  * context began to bring the still back; and again when each live
- * export got its pause button. */
+ * export got its pause button; and again when the loop began to draw
+ * at most 60 a second on a faster screen (that line is the only change). */
 const HTML_BEFORE: Record<string, string> = {
-  grain: "8407ea3488f7c059", mesh: "97bbfe1e38641f17",
-  noise: "c3920dfdaead7ef7", orb: "55e46bdbb9938f0b",
-  blob: "f1e9f5eca8e933a8", glass: "e27fd81997ae3898",
-  gallery: "d4be5d5f395ef1a4", tunnel: "26e30c22408ebdb2",
-  chroma: "49aa7fe48be3b4f0", film: "ff4a91279e11d33b",
-  tilt: "de07b3c8416bc871", beams: "404c57ee8ac3c60e",
-  marquee: "1d7457571be3b211", wobble: "1d204085e098d5e7",
-  carousel: "6f63a2280c24286e",
+  grain: "94907ee79644727b", mesh: "370051aba4cf4dbe",
+  noise: "3025d15bd934dfdf", orb: "967975e586743041",
+  blob: "e862bfbbe3d0b540", glass: "908d5d1dc24c72c4",
+  gallery: "696d1c9ed5e5d772", tunnel: "8afb01a67aa7afd0",
+  chroma: "704b384e192f101a", film: "029342b9784e3154",
+  tilt: "fa1602aaf1cd31b3", beams: "453e9efa0fee9eac",
+  marquee: "b211f1318650a8e5", wobble: "f807922f92958eea",
+  carousel: "0268e082884bb98a",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "f01ae091b2d89365", sculpt: "dbcb3c55f8e65560",
-  glow: "e9202645325900c6", star: "b6c7e626da5915e3",
+  helix: "c007161e2026cb7c", sculpt: "8b1153417f70ce72",
+  glow: "324ec8ea61a0a86c", star: "0464345fede69617",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });
