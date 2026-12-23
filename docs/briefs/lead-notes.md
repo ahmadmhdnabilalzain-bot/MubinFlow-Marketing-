@@ -233,3 +233,9 @@ two approval lines, lines listed by w-comments and w-positioning.
 - A rehearsal had filed three stand-in lines as his approvals in the
   client profile: taken out; the rehearsal now works on a copy.
 - Fast mode is the owner's own switch (/fast); workers never use it.
+- The audit is done only when every file is read, no serious fault is
+  open and all checks are green (told to the owner at 06:36Z). Open
+  points of the host and tools-core-b reports still need a worker each.
+- A push of notes alone carries [skip ci] in its message: a newer push
+  cancels the running checks, and one every 30 minutes would never let
+  them end. Every push with code runs them in full.

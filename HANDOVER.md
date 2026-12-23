@@ -6,15 +6,16 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 06:30Z (read this before the rest)
+## 23 December, 06:38Z (read this before the rest)
 
 The owner asked for a line by line audit of the whole repository, the
 fixes, and the running work carried on, with as many sessions as
 possible. State:
-- Audit, first round: 21 of 22 parts joined and pushed; host is still
-  out (claude/w-audit-host). Not every line is read: the largest rest is
-  in the visual packages and the site tools. Reports are the last
-  message of each session, never a pushed file (public repository).
+- Audit, first round: all 22 parts reported, about 317 errors mended (10
+  critical, 87 high). Host and one last commit of tools-core-b are still
+  to be joined. Unread: most of the visual packages, site tools, some
+  other tools, most old tests. Reports are the last message of each
+  session, never a pushed file (public repository).
 - Audit, second round: brief docs/briefs/w-audit-round2.md, open items in
   each session's first message. Running, each on `claude/w-round2-<unit>`:
   rules, reach, web, service, core, make, site-a, site-b, visuals-a,
@@ -46,13 +47,12 @@ possible. State:
 - This file, the lead's notes and the chat record are refreshed every 30
   minutes by two hourly scheduled tasks (minutes 07 and 37). A new
   session must create its own: they wake the old one.
-- Still open for the owner: make this repository private (recommended:
-  it holds studied posts of real businesses).
+- Asked at 06:36Z, no answer yet: make this repository private.
 - Staging still deploys the former branch.
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T06:31Z (lead)
+Updated: 2026-12-23T06:38Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
