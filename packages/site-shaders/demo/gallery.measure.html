@@ -267,28 +267,35 @@ if(!el)return;
 var dead=0,held=false,unpress=null;
 function mfStop(el,set){
 if(!el.closest)return function(){};
+if(el.closest("[data-mf-block]")){var r=document.documentElement;
+var t=function(){set(r.hasAttribute("data-mf-paused"));};
+var o=new MutationObserver(t);
+o.observe(r,{attributeFilter:["data-mf-paused"]});t();
+return function(){o.disconnect();};}
 var a=el.closest("[lang]"),w=/^ar/i.test(a?a.getAttribute("lang"):"")?
 ["إيقاف مؤقت","تشغيل"]:
 ["Pause","Play"];
+var i=["<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" ar"
++"ia-hidden=\"true\" focusable=\"false\" fill=\"currentCo"
++"lor\"><path d=\"M5 4h3v12H5zM12 4h3v12h-3z\"/></svg>",
+"<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" ar"
++"ia-hidden=\"true\" focusable=\"false\" fill=\"currentCo"
++"lor\"><path d=\"M6 4l10 6-10 6z\"/></svg>"];
 var b=document.createElement("button"),p=false;b.type="button";
 b.setAttribute("data-mf-stop","");
 b.style.cssText=
-"position:absolute;"
-+"bottom:8px;"
-+"inset-inline-end:8px;"
-+"z-index:1;"
-+"min-width:44px;"
-+"height:44px;"
-+"padding:0 14px;"
-+"border-radius:22px;"
-+"border:1px solid #fff;"
-+"background:rgba(0,0,0,.78);"
-+"color:#fff;"
-+"font:600 14px/1 system-ui;"
-+"cursor:pointer";
-b.textContent=w[0];
-b.onclick=function(){p=!p;b.textContent=w[+p];set(p);};
-el.appendChild(b);return function(){b.remove();};}
+"box-sizing:border-box;width:44px;height:44px;min-w"
++"idth:44px;padding:0;margin:0;border-radius:50%;dis"
++"play:inline-grid;place-items:center;cursor:pointer"
++";color:var(--mf-fg,var(--fg,CanvasText));backgroun"
++"d:color-mix(in srgb,var(--mf-bg,var(--bg,Canvas)) "
++"70%,transparent);border:1px solid color-mix(in srg"
++"b,currentColor 45%,transparent);position:absolute;"
++"top:8px;inset-inline-end:8px;z-index:2147483000;";
+var d=function(){var v=w[+p];b.innerHTML=i[+p];b.title=v;
+b.setAttribute("aria-label",v);};
+b.onclick=function(){p=!p;d();set(p);};
+d();el.appendChild(b);return function(){b.remove();};}
 function still(why){dead=1;el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");
 if(c)c.remove();

@@ -83,7 +83,7 @@ export function boot(adapters: Record<string, Adapter>,
         h.getAttribute("data-mf-state") === "mounted").length;
       w.done = true;
       // whatever moves by itself gets the visitor's pause control
-      pauseControl(!reduced && anythingMoves(hosts), words);
+      pauseControl(!reduced && anythingMoves(hosts), words, hosts);
     });
   };
   // a change made after mount (the visitor's own setting) is followed:

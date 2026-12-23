@@ -67,12 +67,13 @@ describe.each([["en", "Pause", "Play"], ["ar", "إيقاف مؤقت", "تشغي�
         for (const [name, page] of await pages(lang)) {
           const b = page.locator("button[data-mf-stop]");
           await b.waitFor();
-          expect(await b.textContent(), name).toBe(pause);
+          expect(await b.getAttribute("aria-label"), name).toBe(pause);
+          expect((await b.textContent())!.trim(), name).toBe("");
           const box = await b.boundingBox();
           expect(box!.height, name).toBeGreaterThanOrEqual(44);
           await page.keyboard.press("Tab");
           await page.keyboard.press("Enter");
-          expect(await b.textContent(), name).toBe(play);
+          expect(await b.getAttribute("aria-label"), name).toBe(play);
           await page.waitForTimeout(200);
           const still = await picture(page);
           await page.waitForTimeout(900);

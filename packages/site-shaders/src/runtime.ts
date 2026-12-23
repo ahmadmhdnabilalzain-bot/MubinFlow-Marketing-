@@ -73,9 +73,6 @@ function loop(el: HTMLElement, canvas: HTMLCanvasElement,
   };
   const unwatch = watch(el, canvas, {
     seen: (on) => { seen = on; vis(); }, give: () => give() });
-  if (typeof getComputedStyle === "function"
-    && getComputedStyle(el).position === "static")
-    el.style.position = "relative";
   const unpress = pauseButton(el, (on) => { paused = on; vis(); });
   const end = (): void => {
     dead = true; cancelAnimationFrame(raf); unwatch(); canvas.remove();

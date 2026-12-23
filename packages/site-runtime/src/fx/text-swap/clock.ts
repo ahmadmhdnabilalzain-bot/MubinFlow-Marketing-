@@ -2,11 +2,20 @@
 // cycle order and timing are proved to the millisecond.
 import { held } from "../../held";
 
-export interface Clock { after(fn: () => void, ms: number): () => void }
+export interface Clock {
+  after(fn: () => void, ms: number): () => void;
+  /** The wait between two turns; a clock without it uses `after`. */
+  rest?(fn: () => void, ms: number): () => void;
+}
 
 export const realClock: Clock = {
   after(fn, ms) {
-    // due while the page is paused: it waits, then runs once
+    const h = setTimeout(fn, ms);
+    return () => clearTimeout(h);
+  },
+  // only a wait between two turns is held by a pause, never a step of a
+  // turn under way: the words are always left whole
+  rest(fn, ms) {
     const run = () => {
       if (held()) h = setTimeout(run, 200); else fn();
     };

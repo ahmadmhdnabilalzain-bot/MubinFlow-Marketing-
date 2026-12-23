@@ -7,8 +7,7 @@ import { useMarketingRun } from "../../motion";
 export function ElWords(p: { text: string; level?: 1 | 2 | 3 }) {
   const H = `h${p.level ?? 2}` as "h2";
   return (
-    <H className="mfe-words">
-      <span className="mf-sr">{p.text}</span>
+    <H className="mfe-words" aria-label={p.text}>
       {p.text.split(" ").map((w, k) => (
         <span key={`${w}${k}`} aria-hidden="true"
           style={{ "--k": k } as CSSProperties}>

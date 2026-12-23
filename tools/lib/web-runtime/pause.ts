@@ -4,6 +4,8 @@
 // for, the page's own CSS animations and its films, and lets them go
 // again. The hold sits on requestAnimationFrame, so no block needs its
 // own switch. Under reduced motion nothing moves, so no button is made.
+import { PAUSE_LOOK, paintPause }
+  from "@src/site-shaders/src/pause-icon";
 import { langOf } from "./lang";
 
 export type Words = Record<string, { en: string; ar: string }>;
@@ -19,6 +21,10 @@ const stopped = new Set<Animation>();
 // so a block's own frame budget does not read the pause as a slow frame
 let offset = 0;
 let since = 0;
+
+// a film the visitor works by its own controls is theirs to play
+const byItself = (v: HTMLVideoElement): boolean =>
+  !v.controls && (v.loop || v.autoplay);
 
 /** Puts the frame hold in place; safe to call twice. */
 export function installPause(): void {
@@ -37,6 +43,7 @@ export function installPause(): void {
   // a clip started while the page is paused (it scrolled into view)
   document.addEventListener("play", (e) => {
     if (!paused || !(e.target instanceof HTMLVideoElement)) return;
+    if (!byItself(e.target)) return;
     films.add(e.target); e.target.pause();
   }, true);
   (window as any).__mfRaf = raf;
@@ -55,7 +62,9 @@ function hold(on: boolean): void {
   }
   // CSS animations, and endless script ones (a strip that drifts)
   for (const x of on ? document.getAnimations() : []) {
-    if (!(x instanceof CSSAnimation) && !endless(x)) continue;
+    // a short finite one (a flap in mid fall) is left to finish
+    if (!endless(x)
+      && Number(x.effect?.getComputedTiming().endTime) <= 5000) continue;
     if (x.playState !== "running") continue;
     x.pause(); stopped.add(x);
   }
@@ -66,7 +75,7 @@ function hold(on: boolean): void {
     stopped.clear();
   }
   for (const v of document.querySelectorAll("video")) {
-    if (on && !v.paused) { films.add(v); v.pause(); }
+    if (on && !v.paused && byItself(v)) { films.add(v); v.pause(); }
     else if (!on && films.delete(v)) void v.play().catch(() => {});
   }
   document.documentElement.toggleAttribute("data-mf-paused", on);
@@ -75,56 +84,74 @@ function hold(on: boolean): void {
 const endless = (a: Animation): boolean =>
   a.effect?.getTiming().iterations === Infinity;
 
+/** The blocks that move by themselves with no end. */
+function movers(hosts: HTMLElement[]): HTMLElement[] {
+  const open = hosts.filter((h) => !h.hasAttribute("data-mf-own-pause"));
+  const ran = document.getAnimations().filter(endless).map((a) =>
+    (a.effect as KeyframeEffect | null)?.target);
+  return open.filter((h) => h.matches("[data-mf-moves]")
+    || !!h.querySelector("canvas,video[loop]:not([controls]),"
+      + "video[autoplay]:not([controls])")
+    || ran.some((t) => !!t && h.contains(t)));
+}
+
+// the page's own endless animation, in no block
+const pageMoves = (): boolean => document.getAnimations().some((a) =>
+  endless(a) && !(a.effect as KeyframeEffect | null)?.target
+    ?.closest("[data-mf-block]"));
+
 /** True when something on the page moves by itself with no end: a
  * drawing, a looping clip, a block on a timer or an endless animation. */
 export function anythingMoves(hosts: HTMLElement[]): boolean {
-  const open = hosts.filter((h) => !h.hasAttribute("data-mf-own-pause"));
-  const block = (h: Element) => h.matches("[data-mf-moves]")
-    || !!h.querySelector("canvas,video[loop]:not([controls]),"
-      + "video[autoplay]:not([controls])");
-  const own = (a: Animation) => !!(a.effect as KeyframeEffect | null)
-    ?.target?.closest("[data-mf-own-pause]");
-  return open.some(block)
-    || document.getAnimations().some((a) => endless(a) && !own(a));
+  return movers(hosts).length > 0 || pageMoves();
 }
 
-// animations that start later are held by the same switch
-const HELD = "html[data-mf-paused] *,html[data-mf-paused] *::before,"
-  + "html[data-mf-paused] *::after{animation-play-state:paused!important}";
+// animations that start later are held by the same switch; the flap
+// board's short falls are not, so a paused board shows whole letters
+const HELD = "html[data-mf-paused] *:not(.mf-flap *),"
+  + "html[data-mf-paused] *:not(.mf-flap *)::before,"
+  + "html[data-mf-paused] *:not(.mf-flap *)::after"
+  + "{animation-play-state:paused!important}";
 
-const CSS = "[data-mf-pause]{position:fixed;inset-block-end:16px;"
-  + "inset-inline-end:16px;z-index:2147483000;min-block-size:44px;"
-  + "min-inline-size:44px;padding:0 16px;border-radius:22px;"
-  + "border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.78);"
-  + "color:#fff;font:600 14px/1 system-ui,-apple-system,sans-serif;"
-  + "cursor:pointer}[data-mf-pause]:focus-visible{outline:3px solid "
-  + "#fff;outline-offset:3px}";
+// in the moving block's own corner, with room made under its words; over
+// the page only when what moves is the page itself
+// (said twice over: a block's own rule for its buttons must not win)
+const ONE = "button[data-mf-pause][data-mf-pause]";
+const CSS = `${ONE}{${PAUSE_LOOK}position:absolute;`
+  + "inset-block-end:8px;inset-inline-end:8px;z-index:2147483000}"
+  + `${ONE}[data-mf-pause=fixed]{position:fixed;inset-block-end:16px;`
+  + "inset-inline-end:16px}"
+  + "[data-mf-pause-room]{padding-block-end:60px!important}";
 
-/** The one control; null when nothing on the page moves. */
-export function pauseControl(moving: boolean, words: Words):
-  HTMLButtonElement | null {
+/** The one control for a page; null when nothing on it moves. */
+export function pauseControl(moving: boolean, words: Words,
+  hosts: HTMLElement[] = []): HTMLButtonElement | null {
   document.querySelector("[data-mf-pause]")?.remove();
+  document.querySelector("[data-mf-pause-room]")
+    ?.removeAttribute("data-mf-pause-room");
   if (!moving) return null;
+  // a block that had its own button gives it up: one control a page
+  document.querySelectorAll("[data-mf-own-pause] > button")
+    .forEach((x) => x.remove());
   // the words come from the build (the gated line store, two lines)
   const lang = langOf(document.documentElement);
-  const say = (k: string) => words[k]?.[lang] ?? (k === "play" ? "Play"
-    : "Pause");
+  const say = ["pause", "play"].map((k) => words[k]?.[lang]
+    ?? (k === "play" ? "Play" : "Pause"));
+  const host = pageMoves() ? undefined : movers(hosts)[0];
   const b = document.createElement("button");
   b.type = "button";
-  b.setAttribute("data-mf-pause", "");
-  b.setAttribute("aria-pressed", String(paused));
-  const label = () => {
-    b.textContent = say(paused ? "play" : "pause");
-    b.setAttribute("aria-pressed", String(paused));
-  };
-  label();
-  b.addEventListener("click", () => { hold(!paused); label(); });
+  b.setAttribute("data-mf-pause", host ? "" : "fixed");
+  paintPause(b, paused, say);
+  b.addEventListener("click", () => {
+    hold(!paused); paintPause(b, paused, say);
+  });
   if (!document.querySelector("style[data-mf-pause-css]")) {
     const s = document.createElement("style");
     s.setAttribute("data-mf-pause-css", "");
     s.textContent = CSS + HELD;
     document.head.append(s);
   }
-  document.body.append(b);
+  host?.setAttribute("data-mf-pause-room", "");
+  (host ?? document.body).append(b);
   return b;
 }

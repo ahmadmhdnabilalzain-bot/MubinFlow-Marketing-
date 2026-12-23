@@ -140,22 +140,57 @@ async function textTwice(open: Open, out: Found): Promise<void> {
   }
 }
 
-async function motion(open: Open, out: Found): Promise<void> {
-  const still = await open("en", true);
-  const a = await still.evaluate(movingInPage, 1500);
-  for (const [id, on] of Object.entries(a)) if (on)
-    (out[id] ??= []).push("still mode: it still moves");
-  await still.close();
-  const p = await open("en", false);
-  await p.waitForTimeout(5200);
-  for (const [id, on] of Object.entries(await p.evaluate(movingInPage, 2500))) {
-    if (!on) continue;
-    const button = p.locator(`[data-spec="${id}"] [data-sample]`)
-      .getByRole("button", { name: /pause/i });
-    if (await button.count() === 0)
-      (out[id] ??= []).push("moves past five seconds with no pause");
+// Whether a block's picture changes: what a canvas draws shows in no
+// animation list and changes no element, so it is looked at.
+const changes = async (p: Page, id: string): Promise<boolean> => {
+  const box = p.locator(`[data-spec="${id}"] [data-sample]`);
+  const first = await box.screenshot({ caret: "hide" });
+  for (const wait of [350, 800]) {
+    await p.waitForTimeout(wait);
+    if (!first.equals(await box.screenshot({ caret: "hide" }))) return true;
   }
-  await p.close();
+  return false;
+};
+
+const drawn = (p: Page): Promise<string[]> => p.evaluate(() =>
+  [...document.querySelectorAll("[data-spec]")].filter((s) =>
+    s.querySelector("canvas,video,img[src$='.gif']"))
+    .map((s) => s.getAttribute("data-spec")!));
+
+const PAUSE = { en: /pause/i, ar: /إيقاف/ };
+
+async function motion(open: Open, out: Found): Promise<void> {
+  for (const lang of ["en", "ar"] as const) {
+    const add1 = (id: string, m: string) =>
+      (out[id] ??= []).push(`${lang} ${m}`);
+    const still = await open(lang, true);
+    const moving = await still.evaluate(movingInPage, 1500);
+    for (const id of await drawn(still))
+      if (await changes(still, id)) moving[id] = true;
+    for (const [id, on] of Object.entries(moving))
+      if (on) add1(id, "still mode: it still moves");
+    await still.close();
+    const p = await open(lang, false);
+    await p.waitForTimeout(5200);
+    const live = await p.evaluate(movingInPage, 2500);
+    for (const id of await drawn(p))
+      if (!live[id] && await changes(p, id)) live[id] = true;
+    for (const [id, on] of Object.entries(live)) {
+      if (!on) continue;
+      const button = p.locator(`[data-spec="${id}"] [data-sample]`)
+        .getByRole("button", { name: PAUSE[lang] }).first();
+      if (await button.count() === 0) {
+        add1(id, "moves past five seconds with no pause");
+        continue;
+      }
+      // pressed, not only found: the picture must then hold
+      await button.click();
+      await p.mouse.move(0, 0);
+      await p.waitForTimeout(500);
+      if (await changes(p, id)) add1(id, "the pause button does nothing");
+    }
+    await p.close();
+  }
 }
 
 /** Every access rule over one built page; problems by spec id. */

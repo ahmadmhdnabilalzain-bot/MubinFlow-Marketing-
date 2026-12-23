@@ -92,7 +92,8 @@ function makeLoad(el: HTMLElement, env: Env, o: HeroOptions, st: State) {
     st.scene?.dispose();
     st.scene = null;
     st.tier = stepDown(el, o, "scene", why);
-    if (!st.visible) run(el, st, false);
+    // the visitor's pause holds over whatever it steps down to
+    run(el, st, st.visible);
   };
   return async () => {
     st.started = true;
