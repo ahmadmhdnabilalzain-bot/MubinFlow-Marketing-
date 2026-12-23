@@ -45,11 +45,12 @@ export async function orderPage(h: ProdHost, c: Ctx,
     ? `<a class="act" href="${esc(pay)}">${say(c, "payNow")}</a>` : "";
   const lines = o.lines.map((l) => {
     const p = s.shop!.products.find((x) => x.id === l.productId);
-    return `<li>${l.qty} × ${esc(p?.name[c.lang] ?? l.productId)} — ${
-      money(l.unitFils * l.qty, c.lang)}</li>`;
+    return `<li><bdi>${l.qty} × ${esc(p?.name[c.lang] ?? l.productId)}</bdi>`
+      + ` — <bdi>${money(l.unitFils * l.qty, c.lang)}</bdi></li>`;
   }).join("");
-  return page(c, say(c, "shopTitle"), `<p>${esc(say(c, "placed",
-    { id: o.id }))}</p><div class="sum"><ul>${lines}</ul><p>${
+  const placed = esc(say(c, "placed", { id: o.id }))
+    .replace(esc(o.id), `<bdi dir="ltr">${esc(o.id)}</bdi>`);
+  return page(c, say(c, "shopTitle"), `<p>${placed}</p><div class="sum"><ul>${lines}</ul><p>${
     say(c, "site-shop.delivery")}: ${money(o.deliveryFils, c.lang)}</p>`
     + `<p><strong>${say(c, "orderTotal",
       { total: money(o.totalFils, c.lang) })}</strong></p></div>`

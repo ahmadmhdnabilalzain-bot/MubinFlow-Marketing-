@@ -55,7 +55,7 @@ export function slotsPage(c: Ctx, s: Saved, action: string,
   const radios = slots.map((x, i) => `<label class="slot"><input `
     + `type="radio" `
     + `name="start" value="${x.start}"${i ? "" : " required"}> ${
-      esc(when(x, c.lang))}</label>`).join("");
+      `<bdi>${esc(when(x, c.lang))}</bdi>`}</label>`).join("");
   const who = moving ? "" : input(c, "name", "nameLabel")
     + input(c, "contact", "contact");
   const pay = moving ? "" : `<p>${t(c, "payArrival")}</p>`;
@@ -66,7 +66,7 @@ export function slotsPage(c: Ctx, s: Saved, action: string,
 
 export const cancelPage = (c: Ctx, action: string,
   b: { start: number; end: number }): Response =>
-  page(c, say(c, "cancelAsk"), `<p>${esc(when(b, c.lang))}</p>`
+  page(c, say(c, "cancelAsk"), `<p><bdi>${esc(when(b, c.lang))}</bdi></p>`
     + form(action, c, `<button>${t(c, "cancelYes")}</button>`));
 
 export function shopPage(c: Ctx, s: Saved, a: { action: string;

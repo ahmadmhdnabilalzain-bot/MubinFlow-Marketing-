@@ -6,6 +6,7 @@ import {
   commerceDoor, commerceSweep, ownerLists, saveSettings,
   clientOrderAct, type CommerceDeps,
 } from "../src";
+import { lookFrom } from "../src/commerce-look";
 import { freshDb, hand, host } from "./kit";
 
 const CLIENT = "demo-bakery";
@@ -117,5 +118,19 @@ describe("the page", () => {
     expect(page).toContain('<p class="brand">Demo Bakery</p>');
     expect(page).toContain("min-height:44px");
     expect(page).toContain(":focus-visible");
+  });
+});
+
+describe("the look from a brand sheet", () => {
+  const sheet = { colour: { colours: [{ role: "core", hex: "F2C94C" }] },
+    typography: { families: [{ script: "arabic", family: "Tajawal" },
+      { script: "latin", family: 'x";}body{' }] } };
+  it("takes its colour and type, with words that read", () => {
+    const l = lookFrom("A", sheet, "ar");
+    expect(l).toMatchObject({ main: "F2C94C", on: "000000" });
+    expect(l.font).toBe('"Tajawal",system-ui,sans-serif');
+  });
+  it("takes nothing that could break the style sheet", () => {
+    expect(lookFrom("A", sheet, "en").font).toBe("system-ui,sans-serif");
   });
 });
