@@ -53,3 +53,8 @@ Tests  21 passed (21)
 ✓ tests/ads-cause.test.ts > a cause the client files > turns a watched rise 
 ✓ tests/ads-cause.test.ts > a cause the client files > is refused empty, too
 Tests  2 passed (2)
+
+Item 3. The hourly alarm pass is queued for clients only: the
+operator's own books (settings, invoice numbers) are holders of
+records, not clients. On the real host: a client, those books,
+putPasses; one alarm-pass unit, the client's (1 passed).
