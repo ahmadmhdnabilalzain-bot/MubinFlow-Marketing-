@@ -600,3 +600,13 @@ two approval lines, lines listed by w-comments and w-positioning.
   fe733d138; 67 closed, it held nothing more. Main builds a new
   mf-gpu-studio image; the live endpoint is pinned to an older one and
   was not touched.
+
+## 23 December, 23:15Z
+
+- The owner: "i have also downloaded a collection of videos which are
+  basically the standards for us in terms of the quality, editing, vfx,
+  sfx". Asked to put them in one Dropbox folder (that connector works;
+  his computer's folders are not offered to cloud sessions). When they
+  arrive: a ledger entry, then a study film by film (shots, cuts, effects,
+  sound), after the last website studies (5ag). The films are other
+  people's: study only, stored privately, never in this repository.
