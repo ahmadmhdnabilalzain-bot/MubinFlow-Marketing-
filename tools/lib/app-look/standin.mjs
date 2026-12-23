@@ -73,6 +73,8 @@ export function standinAnswer({ task, step }) {
   if (task.includes('Write the DESIGN SYSTEM')) return standinCss('system');
   const group = /screens only: ([\w-]+)/.exec(task)?.[1];
   if (group) return standinCss(group);
-  if (step === 'review') return JSON.stringify({ faults: {} });
+  if (step === 'review') {
+    return JSON.stringify({ faults: {}, shows: {} });
+  }
   throw new Error(`no stand-in answer for ${step}`);
 }
