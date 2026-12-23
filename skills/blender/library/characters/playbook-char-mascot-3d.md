@@ -71,8 +71,8 @@ the card's time must still be measured on three frames.
   [render-engines-and-cost.md](../../render-engines-and-cost.md)).
 - Rig or shape keys only: if the mascot never moves its body,
   shape keys alone.
-- On ones or on twos: bouncy squash and stretch reads best on ones;
-  stiff talk on twos.
+- Every frame is a new pose: bouncy squash and stretch and stiff talk
+  alike.
 
 ## Quality gate
 

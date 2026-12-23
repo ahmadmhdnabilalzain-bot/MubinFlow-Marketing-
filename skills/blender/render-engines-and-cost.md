@@ -68,11 +68,11 @@ Formula: cost = frames x seconds per frame / 3,600 x price per hour.
 Convert to AED at 3.6725 per US dollar (Central Bank of the UAE,
 updated 10 Dec 2026, centralbank.ae exchange rates page); round up.
 
-Worked example (a 30-second, 25 fps packshot film, 750 frames, on an
+Worked example (a 30-second, 30 fps packshot film, 900 frames, on an
 L40S at USD 1.09 an hour):
-- EEVEE at 3 s a frame: 2,250 s, 0.63 h, USD 0.68, about AED 2.5.
-- Cycles at 45 s a frame, denoised: 33,750 s, 9.4 h, USD 10.2, about
-  AED 38.
+- EEVEE at 3 s a frame: 2,700 s, 0.75 h, USD 0.82, about AED 3.
+- Cycles at 45 s a frame, denoised: 40,500 s, 11.3 h, USD 12.3, about
+  AED 46.
 - Two full re-renders for notes triple it. Add 20% for boot, upload
   and failures. [judgment]
 The seconds-per-frame figures are examples; measure your scene.

@@ -118,9 +118,9 @@ loses half its vertical detail [S25][judgment]. Probe `field_order`;
 ## Decision rules
 
 - Rule: probe, convert to constant rate early, then everything else.
-- Default: constant 25 fps for UAE broadcast-style and social films
-  unless the client's spec says 30 or 24 [judgment].
-- Depart when: a phone clip at 29.97 joins 25 fps material: choose
+- Default: constant 30 fps for social and screen films, 24 exactly for
+  a cinematic film, and what the broadcaster asks for UAE TV.
+- Depart when: a phone clip at 29.97 joins 25 fps footage: choose
   one rate for the job and convert once (frame-rate-conversion.md).
 - Trap: trusting the container duration. Count frames
   (`-count_frames`) and compare with duration times rate.

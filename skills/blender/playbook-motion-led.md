@@ -58,7 +58,7 @@ motion specification.
   the Arabic version mirrors direction, not just text.
 - **Data motion**: the chart must not mislead; see motion-design
   `animated-data.md`.
-- **Speed**: a motion specification at 25 fps stays at 25 fps through
+- **Speed**: a motion specification keeps its rate (30 to 60) through
   the finish; no retime.
 
 ## Quality gate

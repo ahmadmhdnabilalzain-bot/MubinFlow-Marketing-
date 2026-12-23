@@ -26,9 +26,9 @@ Not for: cutting a timeline, which is vse-cutting.md.
 
 ## Frame rates
 
-- Set the project rate first, from the destination: 25 fps for
-  UAE broadcast, 30 fps for social,
-  24 fps for a film look; keep one rate through the film.
+- Set the project rate first, from the destination: 30 fps for social
+  and screen work, 24 fps for a cinematic film, the broadcaster's own
+  figure for UAE TV; keep one rate through the film.
   [judgment]
 - Footage at another rate: re-time in the sequencer only when
   needed. 24 to 25 plays 4% fast and music pitch changes; 29.97 to

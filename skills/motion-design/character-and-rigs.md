@@ -25,9 +25,9 @@ Character animation is the most expensive kind of motion. Ask:
 
 - Work pose to pose: extremes first, then breakdowns, then
   in-betweens by curve.
-- "On twos": a new drawing every 2 frames at 24 fps (12 drawings a
-  second) is the usual stylised look; on ones is smoother and costs
-  double. [judgment]
+- Rate: every frame is a new drawing or pose (30 a second or more for
+  animation, 24 for a cinematic film); never hold a drawing for two
+  frames to save work.
 - Holds: a held pose of 4 to 12 frames keeps a character alive; a
   frozen one over 24 frames reads as a freeze. Keep a small
   secondary movement (blink, breath at 1 per cent scale) on any hold

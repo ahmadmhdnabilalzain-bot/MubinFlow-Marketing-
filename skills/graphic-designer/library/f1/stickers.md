@@ -53,8 +53,9 @@ the day and add it to `../platform-specs/SKILL.md` (not verified here).
 
 ## Animated
 
-- Rule: fewer frames, fewer colours. A looping 1 to 2 second
-  animation at 8 to 12 frames per second is a start [judgment].
+- Rule: a short loop and few colours. A looping 1 to 2 second
+  animation at 30 frames a second is a start; save weight by length,
+  size and colours, never by rate [judgment].
 - Start: design on 512 px, a limited palette, no gradients that band,
   no full-frame motion; export WebP and check weight; if over 500 KB
   cut frames or colours before cutting size.

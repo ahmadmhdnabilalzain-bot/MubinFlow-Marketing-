@@ -65,7 +65,7 @@ once; the side margin of the safe zone is 120 px.
    margin). P1.
 3. `00:00:06:10 to 00:00:07:10` (f190 to 220) Judder. Observed
    (difference series): `d` is 0 at f192, f197, f202, f207, f212: one
-   repeat in five frames. File data: render 24 fps, export 30 fps.
+   repeat in five frames. File data: rendered at 24, export 30.
    Why: the chips stutter. Change: render at 30 fps to match the spec
    canvas; re-export without conversion; re-run the series. P1.
 4. `00:00:03:20 to 00:00:04:20` (f110 to 140) Brand. Observed (end frame

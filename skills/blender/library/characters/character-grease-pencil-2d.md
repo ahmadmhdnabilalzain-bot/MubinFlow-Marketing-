@@ -36,8 +36,8 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
 ## Methods at a glance
 
 - **Frame by frame.** Decision rule: pick it for one expressive moment.
-  Starting point: on twos. Depart when: the character returns in many shots.
-  Trap: 12 drawings a second sinks a daily schedule.
+  Starting point: one short shot. Depart when: the character returns in
+  many shots. Trap: a drawing for every frame sinks a daily schedule.
 - **Cut-out.** Decision rule: pick it for a speaking mascot. Starting point:
   parts parented to bones [S753]. Depart when: a turn in 3D is needed. Trap:
   pivots away from the joints.
@@ -93,9 +93,8 @@ it. Keep the sheet open beside each shot and compare before render.
 2. One material per colour role; a look change then edits one
    material, not a hundred strokes.
 3. Draw at one scale on a fixed camera, then place in the set.
-4. Hold poses on twos (12 drawings per second) and on threes for
-   slow action; render the same way (see the "twos" note in
-   [character-looks-toon-npr.md](character-looks-toon-npr.md)).
+4. Animate every frame as a new pose: 30 a second or more for
+   animation, 24 for a cinematic film.
 5. Run on 5.3.1 [S755]: a Grease Pencil object can be parented to a
    bone (`parent_type = 'BONE'`, `parent_bone = name`); layers are made
    with `data.layers.new('line')` and frames with `layer.frames.new(n)`;

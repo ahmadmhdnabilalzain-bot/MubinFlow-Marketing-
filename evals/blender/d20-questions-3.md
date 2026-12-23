@@ -121,9 +121,9 @@ Expected answer: Two timelines of one structure, the Arabic mirrored.
 File: `playbook-motion-led.md`
 
 ### E80
-(E) A motion spec at 25 fps?
+(E) A motion spec at 30 fps?
 
-Expected answer: Stays 25 fps through the finish; no retime.
+Expected answer: Stays 30 fps through the finish; no retime.
 File: `playbook-motion-led.md`
 
 ### E81
