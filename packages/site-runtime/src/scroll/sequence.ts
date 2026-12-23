@@ -26,6 +26,19 @@ function load(src: string): Promise<HTMLImageElement> {
   });
 }
 
+/** A frame that fails is asked for twice more, a little later each
+ * time; `alive` stops it when the block has gone. */
+const WAITS = [300, 1000];
+function loadRetried(src: string, alive: () => boolean, n = 0):
+Promise<HTMLImageElement> {
+  return load(src).catch((e: unknown) => {
+    const wait = WAITS[n];
+    if (wait === undefined || !alive()) throw e;
+    return new Promise((ok) => setTimeout(ok, wait))
+      .then(() => loadRetried(src, alive, n + 1));
+  });
+}
+
 export function mountSequence(canvas: HTMLCanvasElement,
   section: HTMLElement, env: Env, o: SequenceOptions): Sequence {
   const win = canvas.ownerDocument.defaultView!;
@@ -36,7 +49,7 @@ export function mountSequence(canvas: HTMLCanvasElement,
   const failed = new Set<number>();
   let asked = 0;
   const wanted = pickFrames(o.count, form === "phone" ? 2 : 1);
-  let alive = true, shown = -1;
+  let alive = true, shown = -1, good = -1;
   const fit = () => {
     const dpr = pixelRatioCap({ ...env, width: win.innerWidth });
     canvas.width = Math.round(canvas.clientWidth * dpr) || canvas.width;
@@ -46,9 +59,11 @@ export function mountSequence(canvas: HTMLCanvasElement,
   const draw = (i: number) => {
     const have = [...cache.keys()];
     if (!ctx || have.length === 0) return;
-    const k = cache.has(i) ? i : nearest(have, i);
+    // a frame that will never come leaves the last good one in place
+    const k = cache.has(i) ? i
+      : failed.has(i) && cache.has(good) ? good : nearest(have, i);
     if (k === shown) return;
-    shown = k;
+    shown = good = k;
     const im = cache.get(k)!;
     const r = coverRect(im.naturalWidth, im.naturalHeight,
       canvas.width, canvas.height);
@@ -58,18 +73,19 @@ export function mountSequence(canvas: HTMLCanvasElement,
   const fetchFrame = (i: number) => {
     if (cache.has(i) || pending.has(i) || failed.has(i) || !alive) return;
     pending.add(i);
-    load(o.src(i)).then((im) => {
+    loadRetried(o.src(i), () => alive).then((im) => {
       if (!alive) return;
       cache.set(i, im);
       draw(asked); // it may be the frame the reader stopped on
-    }, () => { failed.add(i); }).finally(() => pending.delete(i));
+    }, () => {
+      failed.add(i);
+      if (alive) draw(asked);
+    }).finally(() => pending.delete(i));
   };
   fit();
   const first = form === "still" ? (o.stillFrame ?? o.count - 1) : 0;
   asked = first;
-  pending.add(first);
-  load(o.src(first)).then((im) => { cache.set(first, im); draw(asked); },
-    () => { failed.add(first); }).finally(() => pending.delete(first));
+  fetchFrame(first);
   if (form === "still") {
     return { form, loaded: () => cache.size,
       dispose: () => { alive = false; } };
