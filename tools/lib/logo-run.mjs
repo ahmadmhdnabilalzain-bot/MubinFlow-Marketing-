@@ -141,7 +141,7 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
       const files = listKit(st.dir);
       // every file is opened and looked at before the client gets it
       const faults = await openFaults(st.get('sheet.json'), files);
-      if (faults.length) return fail(faults.slice(0, 10).join('; '));
+      if (faults.length) return fail(faults.join('; '));
       const z = buildLogoZip(st.get('sheet.json').tradeName.en, files);
       st.save('delivery/logo-kit.zip', z.bytes);
       st.put('delivery/listing.json', { sha256: z.sha256, files: z.listing });

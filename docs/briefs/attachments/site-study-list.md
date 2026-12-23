@@ -87,8 +87,9 @@ first studies told WHAT is there; they must also tell HOW it behaves.
 
 ## Where first studies went wrong
 
-- Hover, press and close are watched on film, not on stills: a still
-  shows "nothing changes" where a glow spreads or a label scrambles.
+- Hover, press and close are looked at thirty pictures a second, close
+  up (`tools/visit-shots.mjs --rate 30 --crop`): a single still shows
+  "nothing changes" where a glow spreads for a third of a second.
 - Every item of a carousel, menu or row of links is opened or named.
 - Type size is measured on the letters, not guessed from line spacing.
 - The first screen is filmed for 20 seconds with nobody touching it: its
@@ -100,7 +101,8 @@ first studies told WHAT is there; they must also tell HOW it behaves.
 
 ## Second look
 
-Someone who did not write the study watches the recording from start to
-end with the study beside it and lists what is missing or wrong. The
-site is visited again for whatever the recording does not show. Only
+Someone who did not write the study opens every sheet of the recording
+(`tools/visit-shots.mjs`), start to end, with the study beside it, and
+lists what is missing or wrong. The site is visited again for whatever
+the recording does not show. Only
 then is `studied` set in `org/sector-bar.json`.
