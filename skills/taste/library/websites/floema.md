@@ -85,9 +85,20 @@ three value statements pass, then a quote frames it, then the same
 post appears as a photograph with a product card. After that: a yellow
 quote from the manager and the material cube.
 
-**Product** (A 215 to 236). The object holds on the left half, text
-scrolls on the right; then two field photographs with parallax, a
-"same collection" grid and a yellow footer with a line drawing.
+**Produtos** (A 180 to 214). One line of text, a row of nine filter
+tiles (five collections, four product kinds), a count ("... de 234
+resultados") and a grid of cards of unequal size, each a render with
+colour dots and sizes; a case-study photo card sits among them. Cards
+rise as they arrive; once the filter row scrolls off, a floating
+filter button appears bottom centre (A 193.9).
+
+**Product** (A 215 to 236, Disc marker). The text lands first and the
+object by A 215.5. The object holds on the left while the right half
+scrolls: drawings, dimensions, display options, five plate colours,
+materials, specifications, advantages, two file rows. Then two field
+photographs at different speeds, a "same collection" grid whose chips
+colour in under the pointer, and a yellow footer whose line drawing
+draws itself (A 237.7 to 238).
 
 ## 4. Models and scenes
 
@@ -213,8 +224,10 @@ same collection. No price. One click from product to request.
 
 ## 17. Phone
 
-Same order in one column: flying thumbnails and sentence, tall photo
-chapters with full-width button and catalogue card. Sustainability
+Same order in one column: flying thumbnails and sentence; the town
+chapter rises over them as a tall photograph with chip, claim, button
+and a catalogue card that slides in last (P 2.2 to 9.6). The header is
+logo, language and one menu-and-search pill. Sustainability
 stacked, the line drawing tall behind the statements, the cube smaller
 and still turning, with "saber mais". The 404 is stacked. Frame rate
 on the test machine 60. Tablet (T, 1024 wide): the quote band and the
