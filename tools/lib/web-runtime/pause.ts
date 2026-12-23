@@ -13,6 +13,8 @@ let held = new Map<number, FrameRequestCallback>();
 let next = 2_000_000_000;
 let installed = false;
 const films = new Set<HTMLMediaElement>();
+// only what this switch stopped is started again by it
+const stopped = new Set<Animation>();
 // the time spent paused is taken off every frame time a block is told,
 // so a block's own frame budget does not read the pause as a slow frame
 let offset = 0;
@@ -52,9 +54,16 @@ function hold(on: boolean): void {
     todo.forEach((cb) => raf((t) => cb(t - offset)));
   }
   // CSS animations, and endless script ones (a strip that drifts)
-  for (const a of document.getAnimations()) {
-    if (!(a instanceof CSSAnimation) && !endless(a)) continue;
-    try { if (on) a.pause(); else a.play(); } catch { /* it ended */ }
+  for (const x of on ? document.getAnimations() : []) {
+    if (!(x instanceof CSSAnimation) && !endless(x)) continue;
+    if (x.playState !== "running") continue;
+    x.pause(); stopped.add(x);
+  }
+  if (!on) {
+    for (const x of stopped) {
+      try { x.play(); } catch { /* it ended */ }
+    }
+    stopped.clear();
   }
   for (const v of document.querySelectorAll("video")) {
     if (on && !v.paused) { films.add(v); v.pause(); }

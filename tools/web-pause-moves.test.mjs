@@ -95,3 +95,16 @@ test('a looping clip can be paused, and one that starts later waits',
     });
     assert.equal(paused, true);
   });
+
+test('the page Play leaves a strip the visitor stopped', { skip },
+  async () => {
+    const words = Array.from({ length: 8 }, (_, i) => `<span>w${i}</span>`);
+    const pg = await built(`<div data-mf-block="marquee" id="m">${
+      words.join('')}</div>` + mount('text-swap', { mode: 'rotate',
+      dwell: 1200 }, '<ul><li>one</li><li>two</li></ul>'));
+    await pg.locator('#m > button').click();
+    const page = pg.locator('[data-mf-pause]');
+    await page.click(); await page.click();
+    assert.deepEqual(await pg.evaluate(() => document.getAnimations()
+      .map((a) => a.playState)), ['paused']);
+  });
