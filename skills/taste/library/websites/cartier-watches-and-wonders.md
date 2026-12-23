@@ -272,5 +272,6 @@ and a fade, and put a buy button on every screen.
   The client supplies product models or a shoot, a film, room themes and
   one short story per product, with voice audio if wanted.
 - A small client's site would use three rooms of still renders with soft
-  parallax, keep prices and contact in one tap, and hold weight under 8 MB.
+  parallax, keep prices and contact in one tap, and hold weight under 8 MB
+  [judgment].
 - Use it as an idea to adapt, never a scene to copy.
