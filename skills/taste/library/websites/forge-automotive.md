@@ -364,7 +364,7 @@ upload and a message; the earlier recordings are in the store.
 Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 248 of 257,
 phone 31 of 31, tablet 8 of 8, earlier lane 20 of 35. `studied` stays
 null.
-Lane r1 is reading the walks again: desktop 232 of 257 so far.
+Lane r1 is reading the walks again: desktop 257 of 257, phone walk next.
 
 Open: nine desktop sheets and fifteen earlier-lane sheets never reached
 the reader (opened more than eight at once). The Privacy and Terms
