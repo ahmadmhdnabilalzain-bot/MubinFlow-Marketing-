@@ -237,8 +237,10 @@ plots' pages (same layout), phone plot reading page, hover on links.
 2026-12-23, check-17, stopped early on the lead's wrap-up. Not a pass;
 `studied` stays null.
 
-- Main walk (desktop): 190 sheets made, 190 opened.
-- Phone walk: 23 sheets made, 8 opened (to 16 s).
+- Main walk (desktop): 190 sheets made, 190 opened (sheet 8 was missed
+  at first and opened last; `sheets-seen` had counted 189).
+- Phone walk: 23 sheets made, 8 opened (to 16 s), as `sheets-seen`
+  counts them.
 - Return files 085, 090, 100: not opened by this checker, so what the
   study takes from them (Les Oriseaux, legal, not-found, phone second
   visit) is the writer's word only.

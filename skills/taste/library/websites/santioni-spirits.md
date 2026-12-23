@@ -283,6 +283,8 @@ stays null.
 
 - Main walk (desktop): 175 sheets made, 175 opened.
 - Phone walk: 78 sheets made, 78 opened.
+- Both counts confirmed by `sheets-seen`; the desktop sound picture was
+  not opened (sound was measured instead).
 - Open: everything listed under "Still owed to a visit" above. No return
   visit was made.
 - Next step: one visit for those points (machine credit needed), then
