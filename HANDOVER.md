@@ -18,7 +18,7 @@
 
 ## START HERE
 
-Updated: 2026-12-23T19:13Z (lead)
+Updated: 2026-12-23T20:47Z (lead)
 
 The owner must never repeat himself (4zr). Everything he said and decided
 is in this repository. Read, in this order, before the first word to him:
@@ -60,7 +60,8 @@ is in this repository. Read, in this order, before the first word to him:
 
 - THE ORDER (5ag): the study of his 54 websites first. No social work, no
   new design; only mends already begun go on beside it.
-- Confirmed by the lead: 1 of 54 (Lando Norris, 20:50Z). 53 have a study file; most owe one
+- Confirmed by the lead: 1 of 54 (Lando Norris, 20:50Z). 53 have a
+  study file; most owe one
   return visit and some owe sheets.
 - After it, his four steps (5am): study done and proved useful to agents;
   the conflicts report; weaker lines replaced; mubinflow.ae upgraded.
