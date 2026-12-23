@@ -8,8 +8,9 @@
 - Seen: 2026-12-23. RTX 4090, desktop and phone. Store: into-the-storm/
 - Sector: climate, sustainability and non-profit
 
-Times below are seconds in the desktop recording (233 s) unless "phone"
-(4.5 s) is named. The writer read the sheets at ten a second; see "Where this stands".
+Times below are seconds in the desktop recording (233 s) unless "phone" (4.5
+s) is named. The writer read the sheets at ten a second; see "Where this
+stands".
 
 ## 1. Page list
 
