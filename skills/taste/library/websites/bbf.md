@@ -26,36 +26,51 @@
 
 ## 2. Arrival
 
-- White screen. "build." with a black dot that grows; then "better."
-  with a second dot, making the colon of the logo (about t 0.9 to 3.2,
-  2.4 s).
-- The film appears at t 3.25 with "future." beside two white dots for
-  about 0.6 s. A small cookie card sits bottom right.
-- The two dots then leave the middle, rise to the top centre and
-  stretch into the "contact us" pill, its words arriving last (w 3.6
-  to 4.5). The loader hands over to the header: nothing is thrown away.
-  The tagline fades in at the foot meanwhile (w 3.9 to 4.1).
-- One can scroll from about 3 s. No start button, no sound switch.
+- Desktop walk (the dark "loading content" frame at t 0 to 0.8 is our
+  recorder's last tab, not BBF). White screen; "build." and one black
+  dot that grows (0.9 to 1.7); "better." and a second dot, making the
+  logo's colon (2.2 to 2.9).
+- At 3.2 to 3.3 the two dots turn into a colon, the film appears and
+  "future." sits beside white dots for about 0.6 s.
+- The dots leave the middle (3.8), rise to the top centre and stretch
+  into the "contact us" pill (4.3 to 4.6); its words arrive by 5.3,
+  arrow last. The tagline fades in at the foot meanwhile. The loader
+  hands over to the header: nothing is thrown away.
+- A small cookie card sits bottom right until answered. No start
+  button, no sound switch. One can scroll from about 3 s.
+- A reload replays the whole loader; moving between pages does not.
 
 ## 3. Shot list
 
 A scrolling page, not a world. Chapters, top to bottom on home:
 
-1. Hero film, full screen. Hard cuts about every 1.1 to 1.3 s: facades
-   seen from below, a pool from above, curtains, a child on a bicycle,
-   blossom, feet in surf, people on terraces. Each shot drifts slowly.
-   Tagline low centre; it does not change with the shots.
-2. White chapter: colon mark and one line on years and intent; small
+1. Hero film, full screen, muted, about 25 hard cuts in a 29 s loop
+   (0.5 to 1.7 s each, mean about 1.2 s): towers seen from below, a
+   canopy with sun flare, pools from above, curtains, a perforated
+   balcony, a couple on a sea terrace, a boy on a bicycle, blossom, a
+   swing and its shadow, tennis, feet in surf, a laptop, a hanging
+   chair, a car in a garage. Each shot drifts slowly. Tagline low
+   centre; it does not change with the shots.
+2. On scroll the film shrinks upward and keeps playing while a black
+   colon rides down the white page and "19 years of premium and
+   sustainable developments" fades in left to right in 0.4 s. Small
    photographs rise at different speeds left, centre and right.
-3. "Discover some of our finest achievements": two columns of large
-   project cards, two rows.
-4. "Find property that fits your lifestyle" with "explore projects".
-5. Full-bleed still of a sea-view pool; the company line on it in white.
-6. Text left and a tall facade photograph right; then a crane, a room.
-7. "Step into exceptional living" with "enquire" between two pictures.
-8. Footer: large logo, links, address, phone, email, socials, slogan.
+3. "discover some of our finest achievements": two columns of large
+   cards, two rows; a card is a grey block first, then the picture fades
+   in (0.5 s), then the colon and the name. Several cards are films.
+4. "find property that fits your lifestyle" with "explore projects".
+5. Full-bleed still of a sea-view pool rising from below; a white colon
+   and the company line on it; the header pill turns solid white.
+6. Narrow text left with "about us", a tall facade right, then a crane
+   with the logo and a room with a woman at the window.
+7. "step into exceptional living" with "enquire" between two pictures.
+8. Footer: large logo, links stepping in about 0.1 s apart, address,
+   phone, email, socials, the three loader words arriving one by one,
+   terms and privacy. Footer lines roll into place letter by letter.
 
-The scroll is smooth and eased; scrolling back retraces it. No pinning.
+The scroll is smooth and eased; scrolling back retraces it. Home is not
+pinned; the services page holds one picture column still while the next
+picture slides up over it.
 
 ## 4. Models and scenes
 
@@ -66,7 +81,8 @@ from photographs moving at different speeds and from film.
 
 - All light is in the pictures: low warm sun, long shadows, clear blue
   sky, warm lamps at dusk against cool glass.
-- Effects: parallax; a horizontal wipe between pictures; fades to white.
+- Effects: parallax; a wipe from the right on the list's hero; a wipe
+  upward in the services column; fades to white; films inside cards.
 - Glow, grain, distortion, particles: not evident.
 
 ## 6. Colour and theme
@@ -92,43 +108,53 @@ Text blocks sit off-centre against one large picture.
 
 ## 9. Menu and moving about
 
-- Closed: the word "menu". Opening (t 169 to 170): a white panel, 32 %
-  of the width, slides from the right in about 0.4 s; six links step in
-  one after another, settled by about 0.9 s. On a second take (w2 8.33
-  to 8.70) the whole opening took under 0.4 s, the links fading in on a
-  slant and straightening. The page behind dims while its film keeps
-  playing. Top of panel: en, gr, ru, and "close".
-- Hover on an item: a colon appears before it.
+- Closed: the word "menu"; under the pointer a colon appears before it.
+- Open (t 169.03 to 169.4, seen at thirty a second): a white panel about
+  31 % of the width slides from the right in about 0.35 s; six links
+  fade in on a slant and straighten as the panel lands. The page behind
+  dims and its film keeps cutting. Top of panel: en, gr, ru, "close".
+- Hover on an item: a colon grows before the word in 0.2 s. On "close"
+  the colon shows while hovered and shrinks away in 0.2 s on leaving.
 - The header stays on every page; over white the pill turns to a thin
   outline. On the list page "search projects" joins the header.
+- Phone: the panel takes the whole width in about 0.35 s, links centred,
+  languages at the foot.
 
 ## 10. Page changes
 
-- Through the menu (t 235 to 237): the page goes white, the black colon
-  sits centred about 0.6 s, the new hero fades up in about 0.4 s.
-- From a project card (t 554 to 556): fade to white 0.4 s, colon holds
-  about 0.6 s, the project's photograph slides up from below in 0.5 s.
-  About 1.7 s in all. Back: grey card blocks, then pictures.
+- Through the menu (t 193.4 to 196.0, about 2.5 s): links fade, the
+  panel grows leftward to full white (0.5 s), the black colon appears
+  centred and holds, the new hero fades up (0.6 s).
+- From a project card or "discover" (t 554.0 to 555.6, about 1.7 s):
+  fade to white 0.35 s, colon in over 0.25 s and held about 0.4 s, the
+  new photograph slides up from below in 0.55 s and the header returns.
+- Back: fade, colon, then home at the same scroll position, grey card
+  blocks first, pictures fading in within about a second.
 
 ## 11. Buttons, links, cursor
 
 | Control | At rest | Hover | After press |
 |---|---|---|---|
-| Contact us | white pill, arrow | not clearly seen | contact page |
-| Menu item | small black text | colon before it | white, colon, page |
-| Card | picture, two dots | name gains colon | photo takes screen |
-| Ghost buttons | thin pill, arrow | not tried | page |
-| Filter chips | plain words | not tried | not pressed |
+| Contact us | white pill, arrow | not seen | contact page |
+| Menu item | small black text | colon grows, 0.2 s | white, colon |
+| Ghost button | thin pill, arrow | arrow leaves right, comes | page |
+| | | in from the left, label | |
+| | | shifts right, about 0.35 s | |
+| Project name | colon and name | colon closes to one dot, | page |
+| | | about 0.1 s | |
+| "close" | word | colon before it | panel shuts |
+| Filter words | pale grey words | not tried | not pressed |
 
-System cursor only.
+System cursor only: arrow, hand over links.
 
 ## 12. Play
 
 The hero of the project list ("our projects", a name and city at bottom
 left, "discover", four dots) slides between projects by itself, about
-every 5 to 9 s, with a 0.5 s wipe. Cards carry two dots, a
-second medium each; switching them was not tried. The list has a filter
-and a search field (not used). Nothing to drag or turn.
+every 10 s (two takes), the new picture wiping in from the right in
+about 0.4 s. Cards carry two dots, a second medium each; switching them
+was not tried. The list has a filter and a search field (not used).
+Nothing to drag or turn.
 
 ## 13. Pictures and film
 
@@ -155,19 +181,26 @@ long description, interiors.
   or a starting price, from about half a million to 1.6 million euros)
   and city, on the list itself. Filter words above it: all, residential,
   commercial, master-plan developments.
-- Proof: years, staff, units managed, team sizes; named design studio.
+- Proof: "bbf: in numbers" on about (185 projects in the pipeline, 6
+  offices, 300+ employees, 19 years); services give units handed over
+  and managed a year and team sizes; design studios are named.
 - Project page facts: a short line on amenities beside four large
   figures (distance to the sea, bedrooms or apartment sizes, starting
   price, energy rating), the design studio by name, "get a brochure".
+  Projects marked sold out on the list still show a starting price on
+  their page (seen on two), which a buyer can misread.
 - Contact: one tap from every screen. The form asks name, phone (country
   code filled in), email, message, preferred channel (phone, telegram,
-  WhatsApp, email) and consent. Two offices with addresses. Not sent.
+  WhatsApp, email) and consent. Offices in Cyprus and Greece are listed
+  by city with address, phone and email (five seen). Not sent.
 
 ## 17. Phone
 
 - Same order in one column: film full screen, header with logo, pill and
   "menu"; small pictures stack with the same parallax; cards full width.
 - Menu is a full white screen, links centred, languages at the foot.
+- The sea-pool still adds "build. better. future." above the company
+  line; at one scroll point the header pill covers that heading.
 - Project page: tall hero, then text. 60 frames a second.
 - Tablet 768 x 1024: the desktop header and film, tagline low; only the
   first screen was looked at.
@@ -207,6 +240,8 @@ several button colours, and hide prices behind a form.
 - Principle: put status and starting price on the project card itself,
   and the key facts in one short table on the project page.
 - Principle: contact stays one tap away at the top of every screen.
+- Principle: test every section heading under the floating header on
+  the phone; remove a price when a project is sold out.
 - Recipe: a cut film of 10 to 15 short shots (about 1.2 s each), muted,
   with a poster; eased scrolling with two or three parallax speeds; a
   mark-based wipe between pages; a filtered project grid; a plain form.
@@ -216,26 +251,3 @@ several button colours, and hide prices behind a form.
 - A small client's site would use fewer pictures, one still in the hero,
   and ordinary page changes, with the same honesty of facts.
 - Never copy the pictures, the colon device or the words.
-
-## Second look
-
-23 December 2026, by a second reader, from the stored recordings.
-
-| Point | Corrected or added |
-|---|---|
-| 1 | two project pages, not one; magazine page numbers |
-| 2 | the loader's dots become the contact pill |
-| 9 | menu timing on a second take; slanted link entrance |
-| 12, 16 | list hero, price range, filter words, fact block |
-| 14 | confirmed: all five recordings are digitally silent |
-
-How it was looked at: the recordings at one or two pictures a second,
-some sheets left out where the scroll held still; the loader and the
-menu again close up. Only a few ten-a-second sheets of walk w were
-read, as a spot check, so hover states and reveal times stand on the
-first reader's word.
-
-Unseen: an article page, terms, privacy, the card's second medium,
-filter and search in use, button and chip hovers, the tablet beyond the
-first screen.
-
