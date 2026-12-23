@@ -31,8 +31,10 @@ export type AdsOrderRecord = { paid: true; paidAt: string;
 export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
   | "launch" | "running";
 export type CreativeState = { creative: AdsCreative; shownAt: string;
-  status: "shown" | "approved"; how?: "client-signed-in" | "silence";
-  rounds: number };
+  status: "shown" | "approved" | "rewriting";
+  how?: "client-signed-in" | "silence"; rounds: number;
+  /** The change asked for, until the new words are made. */
+  note?: string };
 
 export type AdsRetired = { platform: AdsPlatform; campaignId: string;
   plan: string; replacedBy: string; at: string };

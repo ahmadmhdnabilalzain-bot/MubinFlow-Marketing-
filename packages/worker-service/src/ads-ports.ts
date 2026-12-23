@@ -60,7 +60,8 @@ export interface AdsAccountsPort {
 /** What the plan holds for one platform; dirhams, whole numbers. */
 /** What only the client can put right before a campaign is made. */
 export type AdsMend = "words" | "uae" | "currency" | "timezone"
-  | "refused" | "unknown" | "ended";
+  | "refused" | "unknown" | "ended" | "goal" | "media" | "site" | "long"
+  | "account" | "other";
 export class StartRefused extends Error {
   constructor(readonly mend: AdsMend, why: string) { super(why); }
 }
@@ -117,8 +118,14 @@ export type AdsRevision = { ok: true; round: number }
 /** gu-ads-preview. Makes the creatives, mails the plan, creatives and
  * budget with a preview link at once, and applies the two-round rule. */
 export interface AdsPreviewPort {
-  /** Idempotent for a plan id: the mail goes once. */
-  show(client: string, order: string, plan: AdsPlan): Promise<AdsShown>;
+  /** Idempotent for a plan id: the mail goes once. `keep` holds the
+   * ads already made: they are shown again, never written anew. */
+  show(client: string, order: string, plan: AdsPlan,
+    keep?: AdsCreative[]): Promise<AdsShown>;
+  /** The ad written again with the client's change. Absent: no one is
+   * joined to write it, and the ad is held for the team. */
+  rewrite?(client: string, order: string, old: AdsCreative,
+    note: string): Promise<AdsCreative>;
   /** The client's acts on the order so far, oldest first. */
   acts(client: string, order: string): Promise<AdsAct[]>;
   /** One revision asked on a creative (`decideRevision`). `actId` is
@@ -134,7 +141,8 @@ export type AdsMoneyApproval = { plan: string; totalAed: number;
 export type AdsBuilt = { platform: AdsPlatform; campaignId: string;
   status: "paused"; dailyAed: number; totalAed: number };
 export type AdsBuildAnswer = { ok: true; built: AdsBuilt }
-  | { ok: false; why: string; mend?: AdsMend };
+  /** `retry`: nothing was sent, and the next pass may try again. */
+  | { ok: false; why: string; mend?: AdsMend; retry?: boolean };
 
 /** A campaign's own status as the platform says it now. */
 export type AdsSeen = "live" | "paused" | "ended" | "unknown";

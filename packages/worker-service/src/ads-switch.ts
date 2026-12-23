@@ -74,8 +74,12 @@ export async function switchBuilt(e: JobEnv, client: string,
     }
     return;
   }
-  await keep(e, { client, order, platform: built.platform, built,
-    holds: {}, observed: "paused" });
+  const made: Switch = { client, order, platform: built.platform, built,
+    holds: {}, observed: "paused" };
+  // only if none is there: two passes never write over each other
+  if (!e.records.change) return keep(e, made);
+  await e.records.change<Switch>(SWITCH, key, (held) => held ? undefined
+    : made);
 }
 
 /** Changes what is wanted of one campaign; `settle` then acts on it. */

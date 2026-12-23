@@ -19,9 +19,11 @@ import { PLATFORM_NAMES } from "./platform-names";
 export const SHOWN = "ads-shown", ACTS = "ads-act", ROUNDS = "ads-rounds",
   PIECES = "ads-pieces", ACT_ROWS = "ads-act-row";
 
-/** Makes the creatives of a plan: one for each platform it holds. */
+/** Makes the creatives of a plan: one for each platform it holds. With
+ * `change`, the one ad is written again as the client asked. */
 export type CreativeMaker = (client: string, order: string,
-  plan: AdsPlan) => Promise<AdsCreative[]>;
+  plan: AdsPlan, change?: { note: string; old: AdsCreative }) =>
+  Promise<AdsCreative[]>;
 
 type Env = Pick<JobEnv, "host" | "records">;
 type Rounds = { piece: string; kind: "minor" | "full"; note: string;
@@ -96,11 +98,14 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
     client, key: `ads-preview/${key}`, kind: "stage", at: now(), ...w,
     ...(link ? { link } : {}) });
   return {
-    async show(client, order, plan) {
+    async show(client, order, plan, keep = []) {
       const key = `${client}/${plan.id}`;
       let shown = await e.records.get<AdsShown>(SHOWN, key);
       if (!shown) {
-        const creatives = await make(client, order, plan);
+        const had = plan.platforms.flatMap((p) => keep.filter((c) =>
+          c.platform === p.platform));
+        const creatives = had.length === plan.platforms.length ? had
+          : await make(client, order, plan);
         shown = { link: adsPreviewLink(order, plan.id), creatives };
         // The count first: a shown plan always has its pieces known.
         await e.records.put(PIECES, `${client}/${order}`,
@@ -117,6 +122,15 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
       const t = (a: AdsAct) => Date.parse(a.at);
       return [...all].sort((a, b) => Number.isNaN(t(a) - t(b)) ? 0
         : t(a) - t(b));
+    },
+    async rewrite(client, order, old, note) {
+      const made = await make(client, order, { id: `${order}-rewrite`,
+        monthlyAed: 0, totalAed: 0, startDate: "", platforms: [{
+          platform: old.platform, adAccountId: "", dailyAed: 0, days: 0,
+          totalAed: 0 }] }, { note, old });
+      const next = made.find((c) => c.platform === old.platform);
+      if (!next) throw new Error("no new words were made");
+      return { ...old, ...next, id: old.id };
     },
     async revise(client, order, creative, note, actId) {
       const key = `${client}/${order}`;

@@ -132,8 +132,8 @@ export function inAdviceOrder(cs: AdsCreative[], a: PreflightAdvice):
 export function preflightMaker(e: Env, inner: CreativeMaker,
   read: PanelRead, now: () => string = () => new Date().toISOString()):
   CreativeMaker {
-  return async (client, order, plan) => {
-    const made = await inner(client, order, plan);
+  return async (client, order, plan, change) => {
+    const made = await inner(client, order, plan, change);
     const advice = await preflight(read, made, plan.id, now());
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
     await queueClientMessage(e, { client, kind: "stage", at: advice.at,

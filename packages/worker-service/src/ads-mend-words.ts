@@ -19,8 +19,20 @@ const MEND: Record<AdsMend, string> = {
   unknown: "We could not tell whether your ad was made. Please do not "
     + "make one yourself; our team is checking your account.",
   ended: "The days of your ad passed before it was approved, so we did "
-    + "not start it. Nothing was spent. We are planning new days and will "
-    + "ask you to approve the sum again.",
+    + "not start it. We are planning new days and will ask you to approve "
+    + "the sum again.",
+  goal: "We cannot yet make an ad there for the goal you chose. Please "
+    + "choose another goal or drop that platform. Our team has been told.",
+  media: "We need your own picture or film for this ad and do not have a "
+    + "usable one. Please send it in the app.",
+  site: "We need your website address before we can make your ad. Please "
+    + "add it in the app.",
+  long: "Your business name or the words are too long for this platform. "
+    + "Our team has been told.",
+  account: "We could not use your ad account there. Please open the app "
+    + "and connect it again.",
+  other: "We could not make your ad yet. Our team has been told and is "
+    + "looking into it.",
 };
 
 export function mendWords(x: AdsPlatform, mend: AdsMend): Words {

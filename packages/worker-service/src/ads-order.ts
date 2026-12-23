@@ -6,7 +6,7 @@
 // order as far as it goes; every outside door is a port (`ads-ports`).
 import { createHash } from "node:crypto";
 import { mendWords } from "./ads-mend-words";
-import { fileMatter, TEAM_MATTERS } from "./team-matter";
+import { clearMatter, fileMatter, TEAM_MATTERS } from "./team-matter";
 import { adWordsWhy } from "./ads-words-gate";
 import { recordStops } from "./stops";
 import {
@@ -98,7 +98,7 @@ async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
   return out;
 }
 
-const shape = (p: AdsPlan) => JSON.stringify([p.monthlyAed,
+const shape = (p: AdsPlan) => JSON.stringify([p.monthlyAed, !!p.wholeUae,
   p.platforms.map((x) => [x.platform, x.adAccountId, x.dailyAed, x.days,
     x.totalAed])]);
 
@@ -170,11 +170,37 @@ async function acts(r: AdsRun): Promise<void> {
     } else if (a.kind === "revise" && c) {
       const v = await r.p.preview.revise(r.client, r.order, a.creative,
         a.note, a.id);
-      if (v.ok) { Object.assign(c, { rounds: v.round, status: "shown",
-        shownAt: a.at }); r.s.lastRoundAt = a.at;
+      // held until the new words are made: silence never approves
+      // words the client asked to have changed
+      if (v.ok) { Object.assign(c, { rounds: v.round,
+        status: "rewriting", note: a.note }); delete c.how;
+      r.s.lastRoundAt = a.at;
       (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
       else r.s.held[a.creative] = [v.why];
     } else if (a.kind === "approve-money") money(r, a);
+  }
+}
+
+/** Each ad the client asked to have changed is written again; while it
+ * cannot be, it is held and the team has it. */
+async function rewrite(r: AdsRun) {
+  for (const [id, c] of Object.entries(r.s.creatives)) {
+    if (c.status !== "rewriting") continue;
+    const key = `${r.client}/${r.order}/ads-rewrite/${id}/${c.rounds}`;
+    try {
+      if (!r.p.preview.rewrite) throw new Error("no writer is joined");
+      c.creative = await r.p.preview.rewrite(r.client, r.order, c.creative,
+        c.note ?? "");
+      Object.assign(c, { status: "shown", shownAt: r.at });
+      delete c.note; delete r.s.held[id];
+      await clearMatter(r.e, key);
+    } catch (e) {
+      r.s.held[id] ??= ["the change asked for is not made yet"];
+      await fileMatter(r.e, key, { client: r.client, order: r.order,
+        kind: "ads-held", at: r.at, reasons: [`The client asked for a `
+          + `change to an ad and it is not written: “${c.note}”. ${
+            (e as Error).message}`] });
+    }
   }
 }
 
@@ -208,7 +234,8 @@ function money(r: AdsRun, a: { by: string; at: string; plan: string;
  * released by a person only. */
 async function creatives(r: AdsRun): Promise<Go> {
   if (!r.s.link) {
-    const shown = await r.p.preview.show(r.client, r.order, r.s.plan!);
+    const shown = await r.p.preview.show(r.client, r.order, r.s.plan!,
+      Object.values(r.s.creatives).map((c) => c.creative));
     const bare = r.s.plan!.platforms.filter((x) => !shown.creatives
       .some((c) => c.platform === x.platform));
     if (bare.length > 0) throw new Error("no creatives were made for "
@@ -227,9 +254,10 @@ async function creatives(r: AdsRun): Promise<Go> {
       shownAt: r.at, status: "shown", rounds: 0 };
   }
   await acts(r);
+  await rewrite(r);
   const open = Object.values(r.s.creatives).filter((c) =>
-    c.status === "shown");
-  for (const c of open) {
+    c.status !== "approved");
+  for (const c of open.filter((x) => x.status === "shown")) {
     // silence counts only from the send of the message that says so
     const key = `preview/${Date.parse(c.shownAt)}`;
     await tell(r, key, say.previewReady());
@@ -290,7 +318,10 @@ async function build(r: AdsRun): Promise<Go> {
     if (!a.ok) {
       r.s.held[pp.platform] = [a.why]; waiting = true;
       if (a.mend === "ended") { await renew(r, pp.platform); break; }
-      if (a.mend) await askToMend(r, pp.platform, a.mend);
+      const n = `build-${pp.platform}`;
+      const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
+      if (!a.retry || tries >= MAX_TRIES) await askToMend(r, pp.platform,
+        a.mend ?? "other", a.why);
       continue;
     }
     const b = a.built;
@@ -298,20 +329,34 @@ async function build(r: AdsRun): Promise<Go> {
       || b.dailyAed > pp.dailyAed) throw new Error(`the ${pp.platform} `
       + "campaign was not built paused within the plan");
     delete r.s.held[pp.platform];
+    delete r.s.failures[`build-${pp.platform}`];
+    await clearBuild(r, pp.platform);
     r.s.built[pp.platform] = b;
     await switchBuilt(r.e, r.client, r.order, b);
   }
   return waiting ? "wait" : "next";
 }
 
+const MENDS: AdsMend[] = ["words", "uae", "currency", "timezone",
+  "refused", "unknown", "goal", "media", "site", "long", "account",
+  "other"];
+
 /** A hold only the client can lift is said to them once, in plain
  * words, and put on the team's queue. */
-async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend) {
+async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend,
+  why = "") {
   await tell(r, `mend/${r.s.plan!.id}/${x}/${mend}`,
     mendWords(x, mend));
   await fileMatter(r.e, `${r.client}/${r.order}/ads-${x}/${mend}`,
     { client: r.client, order: r.order, kind: "ads-held", at: r.at,
-      reasons: [mendWords(x, mend).en] });
+      reasons: [mendWords(x, mend).en, ...(why ? [why] : [])] });
+}
+
+/** A platform that is built has nothing left to mend. */
+async function clearBuild(r: AdsRun, x: AdsPlatform) {
+  for (const m of MENDS) {
+    await clearMatter(r.e, `${r.client}/${r.order}/ads-${x}/${m}`);
+  }
 }
 
 const retire = (r: AdsRun, campaignId: string) => want(r.e, r.client,
@@ -349,10 +394,16 @@ async function released(r: AdsRun): Promise<boolean> {
     r.e.records.get<{ at: string }>(TEAM_MATTERS, key),
     r.e.records.get<{ of: string; done?: unknown }>(
       "senior-queue-work", key)]);
-  if (filed && work?.done && work.of === filed.at) return true;
+  if (filed && work?.done && work.of === filed.at) {
+    await clearMatter(r.e, key);
+    return true;
+  }
+  const shown = Object.values(r.s.creatives).map((c) => [c.creative.platform,
+    c.creative.text.en, c.creative.text.ar,
+    ...Object.values(c.creative.search ?? {}).flat()].join(" | "));
   await fileMatter(r.e, key, { client: r.client, order: r.order,
     kind: "ads-release", at: r.at, reasons: ["A regulated business: read "
-      + "the approved ad words. Marking this done releases them."] });
+      + "these ad words. Marking this done releases them.", ...shown] });
   return false;
 }
 
