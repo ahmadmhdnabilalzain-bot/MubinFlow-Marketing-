@@ -3,6 +3,7 @@
 // what a stylesheet can reach. No model call is made.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { captureShots, ROOT, screenList, shotsOf } from './capture.mjs';
 import { dirOf, fileRecord, shaFile } from './order.mjs';
@@ -11,7 +12,8 @@ export const workOf = (file, ...p) => path.join(dirOf(file), 'work', ...p);
 export const readOf = (file) => JSON.parse(fs.readFileSync(
   path.join(dirOf(file), 'docs', 'app-read.json'), 'utf8'));
 
-/** The two made-up worlds, seeded once per run folder. */
+/** The two made-up worlds, seeded once per run folder. They live in the
+ * temporary folder: a host folder is never inside the repository. */
 export function worldsOf(file) {
   const kept = workOf(file, 'worlds.json');
   if (fs.existsSync(kept)) {
@@ -19,7 +21,7 @@ export function worldsOf(file) {
     if (fs.existsSync(w.demo) && fs.existsSync(w.job)) return w;
   }
   const r = spawnSync('npx', ['tsx', 'scripts/app-look-worlds.ts',
-    workOf(file, 'world')], { cwd: path.join(ROOT, 'apps/web'),
+    fs.mkdtempSync(path.join(os.tmpdir(), 'app-look-'))], { cwd: path.join(ROOT, 'apps/web'),
     encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`worlds: ${r.stderr || r.stdout}`);
   const worlds = JSON.parse(r.stdout.trim().split('\n').at(-1));
