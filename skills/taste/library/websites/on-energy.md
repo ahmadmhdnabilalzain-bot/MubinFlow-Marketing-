@@ -392,15 +392,21 @@ datasheet page and downloads serve engineers. Nothing was sent.
 - Team at 390: title, office photo, statement, portraits two to a row each
   with a yellow "+" square, then "Working at ON.energy" with a black-and-white
   photo. A wrong address (/about/team) gives the dotted 404.
-- Unseen: Projects, the comparison page, Financing, the rule pages, Blog,
-  Datasheet, Contact and Media Kit at phone size; the visits spent their time
-  on the pages with the most to press.
+- Contact at 390: headline, office photographs and addresses in one column.
+  Projects: two questions, then a satellite picture, megawatts and grid per
+  site. The contact panel fills the screen, one field a row, under three
+  radio choices with a careers link beside them; a yellow dotted cross.
+- Unseen: the comparison page, Financing, the rule pages, Blog, Datasheet and
+  Media Kit at phone size; the visits went where there is more to press.
 - Tablet 768 x 1024: phone header, desktop-like composition, 60 frames a
   second. Tablet film (32 s): the exploded model with three yellow "+" tags,
   then black (0.7 to 1.7 s), headline sharpening over the yard (2.3 to
   3.3 s), yellow offer card bottom left with scrambling letters, cut to
   top-down at 11 s, yellow sheet at 14 s, header pill turning black at
   18.7 s, the chrome close-up with "See validation" from 22.7 s.
+  A later film: the nine-dot menu again; AI Workloads runs the isometric city
+  full screen, power line pulsing; on Technology all three yellow tags fit,
+  and a tap opens a full-screen dark panel: step arrows, cross, cutaway, name.
 
 ## 18. Speed
 
@@ -467,8 +473,9 @@ film (tablet-look.mp4): 4 of 4 sheets opened. The openings film
 from 1.7 to 16 s. The pages film (desktop-pages.mp4, 48 minutes, three
 pictures a second): 162 of 162 sheets opened. Close cuts of it at thirty a
 second for 26 page changes and presses: 39 of 39 sheets opened; their sound
-pictures are blank, matching the silent track. A short return recording
-shows the "Get in touch" hover (rec-20261223-215534-r15-010-desktop.mp4).
+pictures are blank, matching the silent track. The "Get in touch" hover
+(rec-20261223-215534-r15-010-desktop.mp4, 37 s): 2 of 2 sheets and the
+sound picture opened; silent.
 The text above is corrected from these films.
 
 One later visit pressed what the films only showed; sheets cut at one a
@@ -481,6 +488,10 @@ second, desktop at 480 wide a tile, phone at 260:
   as the yellow sheet rose (2:43 to 2:46), seen once.
 - rec-20261223-225719-r15-046-phone.mp4 (93 s; AI UPS, Press, Team): 5 of 5
   sheets and the sound picture opened; silent.
+- rec-20261223-231130-r15-001-phone.mp4 (contact panel, Contact, Projects):
+  7 of 7 sheets and the sound picture opened; silent.
+- rec-20261223-231352-r15-008-tablet.mp4 (180 s; AI Workloads, Technology,
+  one tag; first 33 s a mistyped address): 9 of 9 and sound opened; silent.
 
 Unseen: the video playing, because YouTube asks to sign in first and that
 refusal was left alone. Unseen: the form's error and sent states, because
