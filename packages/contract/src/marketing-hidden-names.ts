@@ -55,9 +55,9 @@ const NUM = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten"
   + "|eleven|twelve|several|many|dozens of)";
 const MADE = "(?:worked|ran|made|produced|were used|spent)";
 const SOURCES: readonly string[] = [
-  ...MARKETING_AGENT_SOURCES,
   "\\b(?:how many|number of|count of)\\s+(?:ai\\s+)?(?:agents|runs)\\b",
   `\\b${NUM}\\s+(?:agents?|runs?)\\s+${MADE}\\b`,
+  ...MARKETING_AGENT_SOURCES,
   "\\bagent[- ]?(?:count|hours|time|runs?)\\b",
   "\\b(?:machine|compute|gpu|model|processing|rendering)[- ]"
     + "(?:time|hours|minutes|seconds)\\b",
