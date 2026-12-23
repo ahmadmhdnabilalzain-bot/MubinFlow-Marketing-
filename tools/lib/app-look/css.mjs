@@ -31,7 +31,7 @@ export function cssFaults(css) {
   for (const f of scanText('apps/web/src/styles/app-look.css', css)) {
     out.push(`ban ${f.rule} at line ${f.line}: ${f.why}`);
   }
-  return [...new Set(out)].slice(0, 20);
+  return [...new Set(out)];
 }
 
 /** Where a line may break before `max`: after a space, comma or the end

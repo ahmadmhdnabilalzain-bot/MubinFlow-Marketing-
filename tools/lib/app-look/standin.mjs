@@ -7,8 +7,8 @@ import { gatedCommand } from '../usage.mjs';
 
 export function scriptedAsk(answer) {
   return ({ model, system = '', task, step }) => gatedCommand({
-    provider: 'anthropic', model, query: task.slice(0, 2000),
-    actionText: `${system}\n${task}`.slice(0, 2000),
+    provider: 'anthropic', model, query: task,
+    actionText: `${system}\n${task}`,
     stepKind: step === 'review' ? 'review' : 'make', askStep: step,
     estimateUsd: 0 }, async (k) => {
     // what a seat would have been sent: the door's rules and passages

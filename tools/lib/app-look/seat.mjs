@@ -28,7 +28,8 @@ export function contextOf(file, order, { ask = claudeAsk, log } = {}) {
 const meter = (ctx, step, role, fn) => withUsage({ job: ctx.order.job,
   step, role, service: 'website', root: ctx.jobsRoot }, fn);
 
-const keyOf = (ctx, spec) => sha(JSON.stringify([ctx.scripted, spec.role,
+const keyOf = (ctx, spec) => sha(JSON.stringify([
+  ...(ctx.scripted ? ['scripted'] : []), spec.role,
   spec.system,
   spec.task, (spec.files ?? []).map((f) => sha(f.bytes))])).slice(0, 16);
 

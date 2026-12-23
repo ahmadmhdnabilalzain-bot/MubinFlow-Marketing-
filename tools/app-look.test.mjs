@@ -9,7 +9,8 @@ import path from 'node:path';
 import { fileRecord, newOrder, recordProblems, load }
   from './lib/app-look/order.mjs';
 import { sourceFaults } from './lib/app-look/comp-checks.mjs';
-import { withShaders } from './lib/app-look/library.mjs';
+import { pieceLines, withShaders } from './lib/app-look/library.mjs';
+import { faultsOf, returnsOf } from './lib/app-look/checks.mjs';
 import { pointsOf } from './lib/app-look/review.mjs';
 import { standinPage } from './lib/app-look/standin.mjs';
 
@@ -73,3 +74,21 @@ test('a library shader goes in by name; an unknown one is refused',
     await assert.rejects(withShaders(html.replace('dawn-sky', 'nowhere')),
       /no such shader: nowhere/);
   });
+
+test('the later steps are offered every block of our library, none cut',
+  async () => {
+    const { blocks } = JSON.parse(fs.readFileSync(new URL(
+      '../org/web-blocks.json', import.meta.url), 'utf8'));
+    const offered = await pieceLines();
+    for (const b of blocks) assert.ok(offered.includes(`\n${b.id} (`)
+      || offered.startsWith(`${b.id} (`), b.id);
+    assert.match(offered, /loader-dots/);
+    assert.match(offered, /dawn-sky/);
+  });
+
+test('planted: many faults are all told, not the first twenty', () => {
+  const rows = [{ screen: 'chat', lang: 'en', theme: 'dark', width: 390,
+    findings: Array.from({ length: 40 }, (_, i) => ({ id: 'contrast',
+      level: 'fail', where: `p${i}`, note: '2:1' })) }];
+  assert.equal(returnsOf(faultsOf(rows, new Set())).chat.length, 40);
+});

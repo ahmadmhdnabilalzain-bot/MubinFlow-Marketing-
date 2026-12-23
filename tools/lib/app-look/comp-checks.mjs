@@ -70,5 +70,5 @@ export async function checkComp(html) {
       + 'under reduced motion');
   } catch (e) { faults.push(e.message.split('\n')[0]);
   } finally { await browser.close(); }
-  return { faults: [...new Set(faults)].slice(0, 25), shots };
+  return { faults: [...new Set(faults)], shots };
 }

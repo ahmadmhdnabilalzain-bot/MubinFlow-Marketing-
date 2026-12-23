@@ -2,11 +2,12 @@
 // screens, group by group, as stylesheets over the app's real screens.
 import fs from 'node:fs';
 import path from 'node:path';
-import { arabicSample, data, OWNER_BAR, screenText, shotFiles }
+import { data, OWNER_BAR, screenText, shotFiles }
   from './brief.mjs';
 import { ROOT } from './capture.mjs';
 import { cssFaults } from './css.mjs';
 import { directionsOf } from './directions.mjs';
+import { pieceLines } from './library.mjs';
 import { dirOf, fileRecord, guideFaults, lastOf, load, sha } from './order.mjs';
 import { readOf } from './read.mjs';
 import { ROUNDS } from './review.mjs';
@@ -49,17 +50,23 @@ const RULES = 'Rules: plain CSS; no @import and nothing from outside; '
 function picked(file) {
   const id = lastOf(load(file), 'app-pick').pick;
   const d = directionsOf(file).find((x) => x.id === id);
-  return { ...d, html: fs.readFileSync(path.join(dirOf(file), d.file), 'utf8')
-    .slice(0, 30_000) };
+  return { ...d, html: fs.readFileSync(path.join(dirOf(file), d.file),
+    'utf8') };
 }
 
 const tokensNow = () => fs.readFileSync(path.join(ROOT,
   'apps/web/src/styles/app-tokens.css'), 'utf8');
 
-function taskOf(ctx, part, faults) {
+// a stylesheet mounts no component: the maker rebuilds a piece's idea
+const offered = async () => `${data('our library of web blocks, 3D, motion '
+  + 'and shaders', await pieceLines())}\nA stylesheet cannot mount one: take `
+  + 'the ideas, build them in CSS, and name in a comment the ids you drew on.';
+
+async function taskOf(ctx, part, faults) {
   const d = picked(ctx.file);
   const head = `The owner's words:\n${OWNER_BAR}\n\nThe direction he picked: `
-    + `${d.name}. ${d.idea}\n\n${data('the approved design page', d.html)}`;
+    + `${d.name}. ${d.idea}\n\n${data('the approved design page', d.html)}`
+    + `\n\n${await offered()}`;
   const again = faults.length ? `\n\nYour stylesheet was returned. Fix `
     + `these:\n${faults.map((f) => `- ${f}`).join('\n')}\n\n${data(
       'your stylesheet', fs.readFileSync(partFile(ctx.file, part), 'utf8'))}`
@@ -78,7 +85,6 @@ function taskOf(ctx, part, faults) {
   return `${head}\n\n${data('the design system already in force',
     fs.readFileSync(partFile(ctx.file, 'system'), 'utf8'))}\n\n`
     + `${outlines.join('\n\n')}\n\n${screenText(read, ids)}\n\n`
-    + `${data('Arabic strings of the app', arabicSample())}\n\n`
     + `Write the stylesheet for these screens only: ${ids.join(', ')}, with `
     + 'their empty, loading and error states. Reach them by the classes and '
     + 'attributes shown, scoped so no other screen changes. '
@@ -92,7 +98,7 @@ export async function makePart(ctx, part, told = []) {
     const read = readOf(ctx.file);
     const step = part === 'system' ? 'app-system' : `app-screens-${part}`;
     const css = `${unfence(await askSeat(ctx, { step, role: MAKER,
-      system: SYSTEM, task: taskOf(ctx, part, faults), files: shotFiles(
+      system: SYSTEM, task: await taskOf(ctx, part, faults), files: shotFiles(
         ctx.file, read, GROUPS[part] ?? ['home', 'chat']) }))}\n`;
     fs.mkdirSync(lookDir(ctx.file), { recursive: true });
     fs.writeFileSync(partFile(ctx.file, part), css);

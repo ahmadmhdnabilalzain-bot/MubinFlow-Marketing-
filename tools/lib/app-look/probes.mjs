@@ -5,8 +5,9 @@
 export const moving = (page) => page.evaluate(() => document.getAnimations()
   .filter((a) => a.playState === 'running').length);
 
-/** Controls reached by Tab that show nothing when focused. */
-export async function keyboard(page, steps = 14) {
+/** Controls reached by Tab that show nothing when focused. It tabs 120
+ * times at most, which is past every control of any screen here. */
+export async function keyboard(page, steps = 120) {
   const unseen = [];
   let reached = 0;
   for (let i = 0; i < steps; i += 1) {

@@ -16,6 +16,10 @@ import { ROUNDS } from './review.mjs';
 export const LIMITS = { fps: 55, weightKb: 60 };
 const BLOCKS = /^(contrast|tap|overflow|rtl)$/;
 
+/** The app judge lists five boxes that leave a screen: said, not hidden. */
+const more = (r) => (r.findings.filter((f) => f.id === 'overflow'
+  && f.where !== 'page').length >= 5
+  ? ' (the check lists five such boxes; there may be more)' : '');
 const isFault = (f) => BLOCKS.test(f.id)
   && (f.level === 'fail' || f.id === 'tap');
 const key = (r, f) => `${r.screen}|${r.lang}|${r.width}|${f.id}|${f.where}`;
@@ -35,7 +39,8 @@ export function faultsOf(rows, base, today = {}) {
   return rows.flatMap((r) => [
     ...r.findings.filter(isFault).map((f) => ({ screen: r.screen,
       old: base.has(key(r, f)), fault: `${r.lang} ${r.theme} ${r.width}px: `
-        + `${f.id} ${f.where}: ${f.note}` })),
+        + `${f.id} ${f.where}: ${f.note}`
+        + (f.id === 'overflow' ? more(r) : '') })),
     ...(r.probe?.unseen ?? []).map((w) => ({ screen: r.screen,
       fault: `keyboard: no visible focus on ${w}` })),
     ...(r.probe?.moving ? [{ screen: r.screen, fault: `${r.probe.moving} `
@@ -80,7 +85,7 @@ export function returnsOf(faults) {
     (out[groupOf(f.screen) ?? 'system'] ??= new Set()).add(f.fault);
   }
   return Object.fromEntries(Object.entries(out)
-    .map(([g, set]) => [g, [...set].slice(0, 20)]));
+    .map(([g, set]) => [g, [...set]]));
 }
 
 export async function runChecks(ctx) {
