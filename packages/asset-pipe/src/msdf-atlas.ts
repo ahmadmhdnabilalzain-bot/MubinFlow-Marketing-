@@ -38,8 +38,18 @@ const LATIN = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" +
   ".,:;!?-+%/()&@ ";
 const ARABIC_DOT = /[\u0600-\u06FF]/;
 
+// Lam with each alef (alone, joined, and after another lam), and the
+// vowel marks alone and stacked on the shadda: copy uses them daily.
+const LAM_ALEF = ["ا", "أ", "إ", "آ"].flatMap((a) =>
+  [`ل${a}`, `بل${a}`, `لل${a}`]);
+const MARKS = [..."\u064B\u064C\u064D\u064E\u064F\u0650"
+  + "\u0651\u0652\u0670"];
+const VOWELLED = MARKS.flatMap((m) =>
+  [`ب${m}`, `ا${m}`, `ل${m}ا`, `ب\u0651${m}`]);
+
 export const defaultCorpus = (): string[] => [LATIN, DIGITS_WEST,
-  DIGITS_EAST, "لا", "،؟", ...[...ARABIC_LETTERS].flatMap((c) =>
+  DIGITS_EAST, "،؛؟ـ٪«»", ...LAM_ALEF, ...VOWELLED,
+  ...[...ARABIC_LETTERS].flatMap((c) =>
     [c, `ب${c}`, `ب${c}ب`, `${c}ب`])];
 
 /** Glyph ids a corpus needs, shaped per script run (visual order). */
