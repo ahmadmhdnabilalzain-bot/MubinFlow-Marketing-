@@ -10,9 +10,12 @@ import { list, place } from './lib/visit/agent/shelf.mjs';
 import { fetchKept, listKept, sum, upload } from './lib/visit/kept.mjs';
 import { rentKeeper, volume, VOLUME } from './lib/visit/store.mjs';
 import { keep, store } from './lib/visit/keep-cli.mjs';
+import { storage } from './lib/visit/money.mjs';
+import { readSpend } from './lib/spend.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kept-'));
 process.env.SITE_VISIT_HOME = path.join(tmp, 'home');
+process.env.MF_SPEND_ROOT = path.join(tmp, 'spend');
 const OTHERS = [{ id: '1', name: 'mubinflow-gpu-studio' },
   { id: '2', name: 'jewelry-agent' }];
 
@@ -40,7 +43,7 @@ test('our volume is made once and no other is touched', async () => {
   assert.equal((await volume(c.gql, yes)).name, VOLUME);
   await volume(c.gql, yes);
   assert.deepEqual(c.log.map((l) => l[0]), ['createNetworkVolume']);
-  assert.equal(c.log[0][1].size, 40);
+  assert.equal(c.log[0][1].size, 80);
 });
 
 test('the store machine: CPU, our volume, idle end, own name', async () => {
@@ -122,4 +125,14 @@ test('keep reads one file back', async () => {
     fetchKept: async (_s, which) => read.push(which) });
   assert.equal(read.length, 1);
   assert.equal(r.readBack, 's/big');
+});
+
+test('the volume is charged once a day, and again only when grown', () => {
+  const now = Date.parse('2031-01-05T10:00:00Z');
+  storage(40, now);
+  assert.equal(storage(40, now + 1000), null);
+  storage(80, now + 2000);
+  assert.equal(storage(80, now + 3000), null);
+  const rows = readSpend().filter((l) => l.callId.includes('2031-01-05'));
+  assert.deepEqual(rows.map((l) => l.units.gb), [80]);
 });

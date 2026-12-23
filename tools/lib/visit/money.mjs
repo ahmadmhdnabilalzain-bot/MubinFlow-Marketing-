@@ -4,7 +4,7 @@
 // written, only a mark of it.
 import { createHash } from 'node:crypto';
 import { gatedFetch, nowUae } from '../usage.mjs';
-import { recordSpend } from '../spend.mjs';
+import { readSpend, recordSpend } from '../spend.mjs';
 
 export const BILLING = 'https://api.runpod.io/v2/billing/pods';
 const MAX_HOURS = 4.25;
@@ -39,10 +39,13 @@ export function charge(state, { billed: bill = null, now = Date.now() }) {
 }
 
 /** The volume's keep, once for each day it is used (USD 0.07 a GB a
- * month). */
+ * month). A volume grown in the day replaces that day's line. */
 export function storage(gb, now = Date.now()) {
   const day = new Date(now).toISOString().slice(0, 10);
-  return line({ callId: `visit-volume-${day}`, step: 'storage',
-    model: 'network-volume', units: { gb, day } },
+  const callId = `visit-volume-${day}`;
+  const had = readSpend().filter((l) => l.callId === callId);
+  if (had.some((l) => l.units?.gb >= gb)) return null;
+  return line({ callId, step: 'storage', model: 'network-volume',
+    units: { gb, day }, ...(had.length ? { corrects: true } : {}) },
   gb * 0.07 / 30, 'estimate');
 }
