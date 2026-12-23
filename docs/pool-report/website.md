@@ -24,16 +24,16 @@ token is counted as four characters unless a line says it was measured.
   audited, never a stop (4zn, 4zo); three-form proof
 - Join claude/w-chat-record: the chat kept in the repository, lead helpers
 
-Ingest journal: 481 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 632 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4932 sources, 27678 KB.
+4932 sources, 27676 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 32 | 281 KB |
-| craft | 1737 | 11039 KB |
+| rules | 32 | 280 KB |
+| craft | 1737 | 11038 KB |
 | taste | 94 | 297 KB |
 | studies | 2766 | 14372 KB |
 | review-bar | 242 | 1289 KB |
@@ -49,7 +49,7 @@ Ingest journal: 481 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 759 (4588 KB) are this
+2386 (12463 KB) are shared with some services; 759 (4587 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 470 KB | 120402 |
-| review | 290 KB | 74290 |
-| plan | 255 KB | 65207 |
-| study | 608 KB | 155709 |
-| all | 247 KB | 63290 |
+| make | 470 KB | 120219 |
+| review | 289 KB | 74107 |
+| plan | 254 KB | 65024 |
+| study | 608 KB | 155526 |
+| all | 247 KB | 63107 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 389584 | 97396 |
+| stable door prefix (cached) | 388851 | 97213 |
 | pack list after it | 462 | 116 |
 
 By size, 93.4 per cent of a call is the stable prefix, which a warm call reads

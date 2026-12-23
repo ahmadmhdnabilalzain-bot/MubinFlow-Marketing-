@@ -34066,11 +34066,12 @@
   },
   {
    "id": "packages/page-templates/src/types.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** The client's own data for the site blocks; never a ",
-    "sample. */"
+    "/** `rating` (1 to 5) only when the client gave one, on ",
+    "file. */ ⏎ /** The client's own data for the site blocks; ",
+    "never a sample. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36210,11 +36211,11 @@
   },
   {
    "id": "packages/site-deploy/src/adapter.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// adapter is built for one call with the opened secret, ",
-    "which it never"
+    "which it never ⏎ * never from names. */"
    ],
    "check": "code",
    "evidence": [
@@ -36266,6 +36267,19 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/adapters/cpanel.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// hidden files too: one we do not see is one we would ",
+    "take as ours"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/cpanel-binary.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/adapters/sftp.ts",
    "rules": 1,
    "kinds": "website",
@@ -36286,11 +36300,9 @@
    "words": [
     "// never touched; live is `publish`."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/review-delete.test.ts"
    ]
   },
   {
@@ -36395,6 +36407,19 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/dns.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* never removed. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/audit-dns-form.test.ts",
+    "packages/site-deploy/tests/review-delete.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/fileHost.ts",
    "rules": 1,
    "kinds": "website",
@@ -36405,7 +36430,7 @@
    "check": "code",
    "evidence": [
     "packages/site-deploy/tests/audit-hosts.test.ts",
-    "packages/site-deploy/tests/review-deploy.test.ts"
+    "packages/site-deploy/tests/review-delete.test.ts"
    ]
   },
   {
@@ -37230,11 +37255,9 @@
     "// Motion starts after the first paint, so the page never ",
     "slides on load."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/round2-page-entry.ts"
    ]
   },
   {
@@ -37275,11 +37298,9 @@
     "// band parked part-way over the top-left, faint, never ",
     "animated."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/round2-page-entry.ts"
    ]
   },
   {
@@ -37457,11 +37478,9 @@
     "// must cancel it, or the highlight vanishes under the ",
     "pointer."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/round2-page-entry.ts"
    ]
   },
   {
@@ -37845,7 +37864,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-runtime/tests/hero3d-ktx2.test.ts"
+    "packages/site-runtime/tests/hero3d-ktx2.test.ts",
+    "packages/site-runtime/tests/round2-page-entry.ts"
    ]
   },
   {
@@ -37872,7 +37892,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-runtime/tests/interact.test.ts"
+    "packages/site-runtime/tests/interact.test.ts",
+    "packages/site-runtime/tests/round2-page-entry.ts"
    ]
   },
   {
@@ -37944,6 +37965,19 @@
    "evidence": [
     "packages/site-runtime/tests/audit-blocks.browser.test.ts",
     "packages/site-runtime/tests/review-hscroll.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/scroll/marquee.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// copies are only ever added, so the running loop never ",
+    "jumps"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/round2-page-entry.ts"
    ]
   },
   {
@@ -38351,11 +38385,9 @@
     "// What this visitor gets on the screen. Reduced motion ",
     "never starts a"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/round2-page-entry.ts"
    ]
   },
   {
