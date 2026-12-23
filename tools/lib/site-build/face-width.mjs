@@ -109,21 +109,20 @@ const filed = (name) => path.join(FILED, `${name}.woff2`);
 const TEXT = { en: 'inter-latin-600', ar: 'ibm-plex-sans-arabic-arabic-600' };
 const headOf = (lang, direction) => filed(DISPLAY[direction]
   ?.[lang === 'ar' ? 1 : 0]?.[1] ?? TEXT[lang]);
-const widest = new Map();
+const text = new Map();
 
-/** The widest of the faces a headline is filed in: what the sizes of the
- * first screen were drawn for. */
-function ceiling(lang) {
-  if (!widest.has(lang)) {
-    widest.set(lang, Math.max(...[undefined, ...Object.keys(DISPLAY)]
-      .map((d) => faceWidth(headOf(lang, d), lang))));
+/** The text face of a language: what the sizes of the first screen were
+ * drawn for, and what a narrower display face keeps. */
+function ordinary(lang) {
+  if (!text.has(lang)) {
+    text.set(lang, faceWidth(filed(TEXT[lang]), lang));
   }
-  return widest.get(lang);
+  return text.get(lang);
 }
 
-/** How much wider than those a headline's face runs; 1 for any of them,
- * so their pages keep their look. `face`: another face's file. */
+/** How much wider than that a headline's face runs; 1 for any that is no
+ * wider, so those pages keep their look. `face`: another face's file. */
 export function wideOf(lang, direction, face) {
   const width = faceWidth(face ?? headOf(lang, direction), lang);
-  return Math.max(1, Math.round(width / ceiling(lang) * 1000) / 1000);
+  return Math.max(1, Math.round(width / ordinary(lang) * 1000) / 1000);
 }
