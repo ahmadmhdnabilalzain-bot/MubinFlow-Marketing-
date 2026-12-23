@@ -66,8 +66,9 @@ For every reference:
    `node tools/visit-shots.mjs <rec.mp4>` cuts it into sheets with ten
    pictures a second wherever anything moves. Every hover, click and
    page change again at thirty a second and close up: `--from s --to s
-   --rate 30 --crop w:h:x:y`. Open every sheet in order, none skipped,
-   and write the timed list from what you see on them. `sound.png` and
+   --rate 30 --crop w:h:x:y`. How many to open is in the list's part
+   "How many pictures": all of the main walk and the phone walk. Then
+   write the timed list from what you see on them. `sound.png` and
    `sound.txt` draw and time the sound: say when it starts, stops and
    what happens on screen then; do not claim to have heard it. Accounts
    Gemini wrote earlier stay in the store and may help you find a
