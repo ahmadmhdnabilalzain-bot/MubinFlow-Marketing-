@@ -91,6 +91,21 @@ describe("checks that bite", () => {
       const patch = of("M10 10H20V20H10Z", "#B04060");
       expect(palettePng(sidra, "a", encodePng(render([sheet, patch], 40, 40,
         40, 40)), want).ok).toBe(false);
+      // one pixel mixed of the three colours that meet beside it
+      const three = sidra.palette.slice(0, 3).map((p) => [1, 3, 5]
+        .map((i) => parseInt(p.hex.slice(i, i + 2), 16)));
+      const joint = (mix: number[]) => {
+        const data = new Uint8Array(40 * 40 * 4).fill(255);
+        for (let i = 0; i < 1600; i++) {
+          data.set(three[i % 40 < 20 ? 0 : i < 800 ? 1 : 2]!, i * 4);
+        }
+        data.set(mix, (20 * 40 + 20) * 4);
+        return palettePng(sidra, "a", encodePng({ w: 40, h: 40,
+          data: Buffer.from(data) }), want).ok;
+      };
+      expect(joint([0, 1, 2].map((k) => Math.round((three[0]![k]!
+        + three[1]![k]! + three[2]![k]!) / 3)))).toBe(true);
+      expect(joint([255, 0, 255])).toBe(false);
     });
   it("states the contrast ratio and refuses a weak pair", () => {
     const c = contrastCheck(sidra);

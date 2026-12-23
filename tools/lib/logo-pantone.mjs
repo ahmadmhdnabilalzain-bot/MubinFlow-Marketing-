@@ -49,7 +49,12 @@ export const reference = (spec, hex) => {
 export const pantoneProblems = (route) => markColours(route)
   .filter((h) => !reference(route.spec, h))
   .map((h) => `in "spec" give "${h}" a Pantone reference (as `
-    + '"PANTONE 123 C")');
+    + '"PANTONE 123 C"), if you know one');
+
+/** True when only references are asked for: asked once, then a colour
+ * without one goes on without it, so that none is made up. */
+export const onlyPantone = (notes) => notes.every((n) =>
+  /a Pantone reference \(as "PANTONE 123 C"\), if you know one$/.test(n));
 
 const cmyk = (rgb) => {
   const k = 1 - Math.max(...rgb) / 255;

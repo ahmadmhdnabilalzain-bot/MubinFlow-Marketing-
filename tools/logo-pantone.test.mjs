@@ -4,8 +4,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cafeSheet } from './lib/logo-fixture.mjs';
-import { colourRows, colourSheet, markColours, pantoneProblems,
-  SUGGESTED } from './lib/logo-pantone.mjs';
+import { colourRows, colourSheet, markColours, onlyPantone,
+  pantoneProblems, SUGGESTED } from './lib/logo-pantone.mjs';
 import { guidePage } from './lib/logo-guide.mjs';
 import { makeKit, slugOf } from './lib/logo-kit.mjs';
 import { kitBanFaults } from './lib/logo-ban-adapter.mjs';
@@ -39,6 +39,14 @@ test('upper-case keys count; a malformed or old one does not', () => {
   const changed = { ...r, spec: standInSpec(r),
     palette: { ...r.palette, primary: '#3a0ca3' } };
   assert.match(pantoneProblems(changed).join(), /#3a0ca3/);
+});
+
+test('only missing references count as such; any other fault does not', () => {
+  const asked = pantoneProblems(route('date-palm'))
+    .map((p) => `route 1: ${p}`);
+  assert.ok(asked.length > 1);
+  assert.equal(onlyPantone(asked), true);
+  assert.equal(onlyPantone([...asked, 'route 2: face not offered']), false);
 });
 
 test('shown as a suggestion to confirm; a missing one is left out', () => {

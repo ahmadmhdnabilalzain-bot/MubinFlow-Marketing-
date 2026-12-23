@@ -9,7 +9,8 @@ import { LIB } from './logo-lib.mjs';
 import { readFileSync } from 'node:fs';
 import { overlap } from './concept-breadth.mjs';
 import { cleanMarks, clicheFaults } from './logo-ban-cliche.mjs';
-import { lowerSpec, pantoneProblems } from './logo-pantone.mjs';
+import { lowerSpec, onlyPantone, pantoneProblems } from
+  './logo-pantone.mjs';
 
 const { marketingLogo, marketingLogoRoles, marketingLogoSvg } = LIB;
 
@@ -188,7 +189,7 @@ export async function makeRoutes({ brief, name, set = 1, earlier = [], ask,
       + (notes.length ? `\nFix these problems:\n${notes.join('\n')}` : '');
     const routes = parseRoutes(await ask(task, SYSTEM));
     notes = routeProblems(routes, earlier, sector);
-    if (notes.length === 0) {
+    if (notes.length === 0 || (n > 0 && onlyPantone(notes))) {
       return { ok: true, set, routes: routes.map((r, i) => ({
         ...r, spec: lowerSpec(r.spec), id: `s${set}-r${i + 1}`,
         svg: drawRoute(r, name),

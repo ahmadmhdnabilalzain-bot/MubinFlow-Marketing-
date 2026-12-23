@@ -81,24 +81,23 @@ function onPalette(rgb: number[], cols: number[][]): boolean {
   return false;
 }
 
-// Where two pale tints or three colours meet, an edge pixel lies on no
-// line between two palette colours. It passes only as a blend of the
-// pixels around it that are themselves in the palette: a flat patch of
+// Where three colours meet, an edge pixel lies on no line between two of
+// them. It passes only as a blend of three palette colours beside pixels
+// that are themselves in the palette: the inside of a flat patch of
 // another colour has no such neighbours and is still refused.
 function blended(im: Image, i: number, px: number[], cols: number[][]):
 boolean {
   const x0 = i % im.w, y0 = Math.floor(i / im.w);
-  const near = new Map<string, number[]>();
+  const near = new Set<string>();
   for (let y = Math.max(0, y0 - 3); y <= Math.min(im.h - 1, y0 + 3); y++) {
     for (let x = Math.max(0, x0 - 3); x <= Math.min(im.w - 1, x0 + 3); x++) {
       const o = (y * im.w + x) * 4;
       const c = [im.data[o]!, im.data[o + 1]!, im.data[o + 2]!];
-      if (im.data[o + 3] && onPalette(c, cols)) near.set(c.join(), c);
+      if (im.data[o + 3] && onPalette(c, cols)) near.add(c.join());
     }
   }
-  const n = [...near.values()];
-  return n.length > 1 && (onPalette(px, n) || n.some((a, k) => n.some(
-    (b, m) => m > k && n.some((c, l) => l > m && inTriangle(px, a, b, c)))));
+  return near.size > 1 && cols.some((a, k) => cols.some((b, m) => m > k &&
+    cols.some((c, l) => l > m && inTriangle(px, a, b, c))));
 }
 
 const dot = (a: number[], b: number[]) =>
@@ -124,6 +123,14 @@ export function palettePng(id: Identity, file: string, png: Buffer,
     bad.push(`${file}: ${im.w}x${im.h}, wanted ${want.w}x${want.h}`);
   }
   const cols = [...allowed(id)].map(hexToRgb);
+  // a colour is judged once, however many pixels carry it
+  const known = new Map<number, boolean>();
+  const plain = (px: number[]) => {
+    const key = px[0]! * 65536 + px[1]! * 256 + px[2]!;
+    let ok = known.get(key);
+    if (ok === undefined) known.set(key, ok = onPalette(px, cols));
+    return ok;
+  };
   let off = 0, seen = 0;
   for (let i = 0; i < im.w * im.h; i++) {
     const a = im.data[i * 4 + 3]!;
@@ -131,7 +138,7 @@ export function palettePng(id: Identity, file: string, png: Buffer,
     if (a === 0) continue;
     seen++;
     const px = [im.data[i * 4]!, im.data[i * 4 + 1]!, im.data[i * 4 + 2]!];
-    if (!onPalette(px, cols) && !blended(im, i, px, cols)) off++;
+    if (!plain(px) && !blended(im, i, px, cols)) off++;
   }
   if (off) bad.push(`${file}: ${off} pixels outside the palette`);
   if (seen === 0) bad.push(`${file}: empty`);

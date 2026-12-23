@@ -20,8 +20,8 @@ import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
 import { briefWithProfile } from './client-dossier.mjs';
 import { arabicFaults, kitFileFaults } from './logo-open.mjs';
-import { colourRows, lowerSpec, markColours, pantoneProblems,
-  SUGGESTED } from './logo-pantone.mjs';
+import { colourRows, lowerSpec, markColours, onlyPantone,
+  pantoneProblems, SUGGESTED } from './logo-pantone.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -196,7 +196,7 @@ async function adjustRoute(st, ask, file) {
       : ['the reply holds no route as JSON'];
     // a changed route is asked for its colours' references again
     if (route && !notes.length) notes = pantoneProblems(next);
-    if (notes.length === 0) {
+    if (notes.length === 0 || (n > 0 && onlyPantone(notes))) {
       st.put('overrides.json', { ...o, [base.id]: strip(next) });
       return { ok: true };
     }
