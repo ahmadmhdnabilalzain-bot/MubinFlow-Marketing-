@@ -17,7 +17,8 @@ export const ACCESS_SECONDS = 15 * 60;
 export const REFRESH_SECONDS = 30 * 24 * 3600;
 
 type Device = { id: string; name: string; owner: string;
-  email: string; signer: MarketingSigner; client: string | null; session: string;
+  email: string;
+  signer: MarketingSigner; client: string | null; session: string;
   createdAt: string; lastUsedAt: string; refresh: string;
   access: string; refreshUntil: number };
 const DEV = "api-device", RT = "api-refresh", SPENT = "api-spent",
