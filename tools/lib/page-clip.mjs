@@ -27,6 +27,21 @@ function measure() {
     if (s.display === 'none' || s.visibility === 'hidden') continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;
+    // inside a box that scrolls or cuts, the word check judges it
+    let boxed = false;
+    for (let x = el.parentElement; x && x !== document.body;
+      x = x.parentElement) {
+      boxed ||= getComputedStyle(x).overflowX !== 'visible';
+    }
+    if (boxed) continue;
+    // a menu the reader has not opened waits off the screen
+    const shut = (x) => x.matches('[inert]') || (x.id && document
+      .querySelector(`[aria-expanded=false][aria-controls~="${x.id}"]`));
+    let closed = false;
+    for (let x = el; x && x !== document.body; x = x.parentElement) {
+      closed ||= Boolean(shut(x));
+    }
+    if (closed) continue;
     if (r.left < -1 || r.right > w + 1) {
       out.push({ text: el.textContent.trim().slice(0, 40),
         left: Math.round(r.left), right: Math.round(r.right) });

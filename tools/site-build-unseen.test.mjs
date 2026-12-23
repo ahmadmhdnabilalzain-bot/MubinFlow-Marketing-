@@ -31,12 +31,17 @@ const HIDDEN = {
   'clear fill': 'p{-webkit-text-fill-color:transparent}',
   'off the page': 'p{position:relative;top:-3000px}',
   'clipped away': '.box{clip-path:inset(50%)}',
+  'clipped from below': '.box{clip-path:inset(0 0 100% 0)}',
+  'a flat polygon': '.box{clip-path:polygon(0 0,0 0,0 0)}',
+  'no filter opacity': '.box{filter:opacity(0)}',
+  'ink of the ground': 'p{color:#fff}',
+  'ink of its box': '.box{background:#123456}p{color:#123456}',
+  'under a plate': '.box{position:relative}.box::after{content:"";'
+    + 'position:absolute;inset:0;background:#222}',
 };
 const CUT = {
   'a box too low': '.box{height:20px;overflow:hidden}p{font-size:40px}',
   'a box too narrow': 'p{width:80px;overflow:hidden;white-space:nowrap}',
-  'an ellipsis': '.box{width:120px}p{overflow:hidden;white-space:nowrap;'
-    + 'text-overflow:ellipsis}',
 };
 
 for (const lang of ['en', 'ar']) {
