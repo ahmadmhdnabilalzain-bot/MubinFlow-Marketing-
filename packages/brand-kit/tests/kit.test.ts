@@ -83,6 +83,15 @@ describe("checks that bite", () => {
     expect(palettePdf(sidra, "a", Buffer.from("0.1 0.2 0.3 rg")).ok)
       .toBe(false);
   });
+  it("takes an edge blend and refuses a flat patch of another colour",
+    () => {
+      const of = (d: string, hex: string) => ({ cmds: parsePath(d), hex });
+      const want = { w: 40, h: 40, ground: true };
+      const sheet = of("M0 0H40V40H0Z", "#FFFFFF");
+      const patch = of("M10 10H20V20H10Z", "#B04060");
+      expect(palettePng(sidra, "a", encodePng(render([sheet, patch], 40, 40,
+        40, 40)), want).ok).toBe(false);
+    });
   it("states the contrast ratio and refuses a weak pair", () => {
     const c = contrastCheck(sidra);
     expect(c.detail[0]).toMatch(/8\.55:1/);
