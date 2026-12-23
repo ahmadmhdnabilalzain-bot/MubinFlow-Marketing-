@@ -70,7 +70,9 @@ function slots(pr: Props, ctx: Ctx, lang: 'en' | 'ar'): StudioNode[] {
       text: ch === ' ' ? ' ' : glyph(ch, pr.digits),
       lang,
       style: { display: 'inline-block', textAlign: 'center',
-        width: mark ? '0.3em' : '0.62em', whiteSpace: 'pre',
+        // A count down gives its emptied places up, to stay centred.
+        width: ch === ' ' && pr.from > pr.to ? 0 : mark ? '0.3em' : '0.62em',
+        whiteSpace: 'pre',
         opacity: ch === ' ' ? 0 : 1 } } as StudioNode;
   });
 }

@@ -37,6 +37,13 @@ describe('a figure that counts down', () => {
     expect(shown(counter, props, 80)).toBe('0');
   });
 
+  it.each([counter, gfxCounter])('rests in the middle of its line', (def) => {
+    const slots = find(def.render(resolveProps(def, props as never),
+      ctx(80)), 'num').children ?? [];
+    expect(slots.map((s) => s.style?.width).slice(0, -1))
+      .toEqual([0, 0, 0, 0]);
+  });
+
   it('shows the start figure and the end figure (gfx-counter)', () => {
     expect(shown(gfxCounter, props, 80)).toBe('0');
     const moving = find(gfxCounter.render(resolveProps(gfxCounter,

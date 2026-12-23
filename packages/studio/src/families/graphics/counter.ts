@@ -63,6 +63,10 @@ function slot(
   rest: boolean,
 ): StudioNode {
   const place = at.place;
+  // An emptied place of a count down takes no room at rest.
+  if (rest && ch === ' ') {
+    return { key: `k${i}`, tag: 'div', style: { width: 0 } };
+  }
   const lang = pr.digits === 'eastern' ? 'ar' : 'en';
   const st = textStyle(ctx, lang, px, { color: pr.color });
   const wide = `${place === null ? MARK : slotOf(pr.digits)}em`;
