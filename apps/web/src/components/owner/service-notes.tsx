@@ -2,23 +2,12 @@
 // clients it waits on, orders closed after silence, moved first days and
 // lessons due to be retired.
 import { getLocale } from "next-intl/server";
-import { retireLessonAct } from "../../app/owner/health/actions";
-import { l, say, type L, type Lang } from "../../owner/model";
+import Link from "next/link";
+import { say, type L, type Lang } from "../../owner/model";
+import { NOTES as W } from "../../owner/notes-words";
 import { dateTime } from "../../lib/format";
 import type { Notes } from "../../server/data/owner-notes";
-import { Submit } from "../client/submit";
 import { Card } from "../app";
-
-const W = {
-  processes: l("Job process", "عملية المهام"),
-  lost: l("Not heard from", "لا إشارة منها"),
-  clients: l("Clients the jobs wait on", "عملاء تنتظرهم المهام"),
-  closed: l("Orders closed after silence",
-    "طلبات أُغلقت بعد الصمت"),
-  moved: l("First publishing days moved", "أيام نشر أولى تأجلت"),
-  lessons: l("Lessons due to be retired", "دروس حان وقت إيقافها"),
-  retire: l("Retire", "إيقاف"), none: l("None.", "لا شيء."),
-};
 
 function Section({ title, rows, lang, id }: { title: L; lang: Lang;
   id: string; rows: { key: string; line: string;
@@ -53,10 +42,8 @@ export async function ServiceNotes({ notes }: { notes: Notes }) {
     <Section id="lessons" title={W.lessons} lang={lang}
       rows={notes.lessons.map((r) => ({ key: `${r.client}/${r.id}`,
         line: `${r.client} · ${r.rule} · ${r.why}`,
-        act: <form action={retireLessonAct}>
-          <input type="hidden" name="client" value={r.client} />
-          <input type="hidden" name="id" value={r.id} />
-          <Submit variant="secondary">{say(W.retire, lang)}</Submit>
-        </form> }))} />
+        act: <Link href="/decide/lessons" className={"app-focus "
+          + "app-t-label flex min-h-11 items-center underline"}>
+          {say(W.decide, lang)}</Link> }))} />
   </div>;
 }

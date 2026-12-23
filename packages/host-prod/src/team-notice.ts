@@ -4,8 +4,6 @@
 import { marketingKeyedId } from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
-import { pgRecords } from "./kv";
-import type { RunnerStep } from "./runner-steps";
 
 export const TOLD_KINDS = ["triage", "schedule-config-fault"];
 const TOLD = "team-told";
@@ -29,10 +27,3 @@ export async function tellTeam(records: ServiceRecords,
   }
   return told;
 }
-
-export const teamNoticeStep = (h: ProdHost): RunnerStep => ({
-  id: "team-notice", everyMs: 60_000, run: async () => {
-    const n = await tellTeam(pgRecords(h.db, h.time.iso), h.ports.notify,
-      h.time.iso());
-    return n ? [{ told: n }] : [];
-  } });

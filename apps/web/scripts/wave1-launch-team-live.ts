@@ -95,8 +95,9 @@ async function main() {
       url: URL_ }]);
     return ctx.newPage();
   };
-  for (const [at, part, name] of [["/team/queue", "main", "queue"],
-    ["/owner/health", "[data-testid=notes-process]", "owner"]] as const) {
+  for (const [at, name] of [["/team/queue", "queue"],
+    ["/owner/health", "owner"],
+    ["/decide/lessons", "decide"]] as const) {
     for (const lang of ["en", "ar"]) {
       for (const [size, width, height] of
         [["phone", 390, 844], ["computer", 1440, 900]] as const) {
@@ -123,10 +124,11 @@ async function main() {
     say(`owner ${id}: ${(await p.locator(`[data-testid=notes-${id}] p`)
       .allInnerTexts()).join(" | ")}`);
   }
-  await p.locator("[data-testid=notes-lessons] button").click();
-  await p.locator("[data-testid=notes-lessons] >> text=None.")
-    .waitFor({ timeout: 60_000 });
-  say("owner retired the lesson: the list is empty");
+  await p.goto(`${URL_}/decide/lessons?lang=en`,
+    { waitUntil: "networkidle" });
+  await p.locator("[data-testid=retire-lessons] button").click();
+  await p.waitForURL(/r=ok/, { timeout: 120_000 });
+  say("owner retired it at the desk: saved");
   await browser.close();
   stop();
   process.exit(0);

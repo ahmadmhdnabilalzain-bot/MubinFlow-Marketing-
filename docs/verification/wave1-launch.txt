@@ -35,8 +35,8 @@ Run 2: items 4 and 5
   app shows the team queue and the owner's health screen)
 
 told now: 3; told again: 0
-notices: demo-cafe team-queue schedule-config-fault | demo-cafe team-queue 
-triage | demo-cafe team-queue triage
+notices: demo-cafe team-queue schedule-config-fault | demo-cafe team-queue
+  triage | demo-cafe team-queue triage
 screen queue en phone: 200, sideways 0px
 screen queue en computer: 200, sideways 0px
 screen queue ar phone: 200, sideways 0px
@@ -45,17 +45,21 @@ screen owner en phone: 200, sideways 0px
 screen owner en computer: 200, sideways 0px
 screen owner ar phone: 200, sideways 0px
 screen owner ar computer: 200, sideways 0px
-queue: The settings of a scheduling order cannot be read, so nothing is 
-planned for it | A job gave up or ran slow. Read what was recorded | A job 
-gave up or ran slow. Read what was recorded
+screen decide en phone: 200, sideways 0px
+screen decide en computer: 200, sideways 0px
+screen decide ar phone: 200, sideways 0px
+screen decide ar computer: 200, sideways 0px
+queue: The settings of a scheduling order cannot be read, so nothing is
+  planned for it | A job gave up or ran slow. Read what was recorded | A job
+  gave up or ran slow. Read what was recorded
 owner process: runner-1 · Not heard from · 20 Dec 2026, 12:00
-owner clients: demo-cafe · all 8 steps are in use · 23 Dec 2026, 14:53
-owner closed: demo-cafe · DEMO-3 · 30 days without the client after payment 
-· 23 Dec 2026, 14:53
-owner moved: demo-cafe · DEMO-4 · 2027-01-05 · the month cannot be made in 
-24 hours
+owner clients: demo-cafe · all 8 steps are in use · 23 Dec 2026, 16:04
+owner closed: demo-cafe · DEMO-3 · 30 days without the client after payment ·
+  23 Dec 2026, 16:04
+owner moved: demo-cafe · DEMO-4 · 2027-01-05 · the month cannot be made in 24
+  hours
 owner lessons: demo-cafe · Do keep captions short. · no gain in two months
-owner retired the lesson: the list is empty
+owner retired it at the desk: saved
 
 Item 3 (blog publishing): no job writes a client's articles, so nothing
 was wired; see the unit's report.
