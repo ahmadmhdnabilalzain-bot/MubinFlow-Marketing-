@@ -74,7 +74,8 @@ with soft leaf shadows. An owl flies in and perches on it (C 34 to
 36). Scrolling lifts the rock away (C 52 to 55). A centred line stays
 pinned while framed photographs and a product cut-out drift past at
 different speeds (C 60 to 127). Then a statement, a full-width film
-(forest, snow hills, walkers, waterfall, about 12 s of cuts), a yellow
+(forest, snow hills, walkers, waterfall, about 14 s of cuts) with a
+line, "Floema living, made for Life.", and a "watch video" button, a yellow
 timeline of years, then three words (design, build, install) where the
 arrow moves to the next as photographs change (C 160 to 194).
 
