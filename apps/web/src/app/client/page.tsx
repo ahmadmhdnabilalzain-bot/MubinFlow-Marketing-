@@ -12,6 +12,7 @@ import { HomeStatus } from "../../components/client/home-status";
 import { OrderTimeline } from "../../components/client/order-timeline";
 import { timelineOfClient } from "../../server/data/mine-timeline";
 import { day } from "../../lib/format";
+import { answerable } from "../../server/answerable";
 import { readApi } from "../../server/api-call";
 import { requireClientPerson } from "../../server/seat";
 import { paymentsOn } from "../../server/flags";
@@ -35,7 +36,9 @@ export default async function ClientHome() {
   const locale = isLocale(raw) ? raw : "en";
   const r = await readApi<Home>(homeOf, seat);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
-  const { waiting, openQuestions: open, targets } = r.value;
+  const { waiting, targets } = r.value;
+  const open = r.value.openQuestions > 0
+    ? await answerable(seat, r.value.openQuestions) : 0;
   const done = r.value.setup.done;
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;
