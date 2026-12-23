@@ -81,8 +81,10 @@ export async function marketingExpectedForPost(
     d.envelope.artifact === "content-calendar"
     && (d.envelope.status === "signed-off"
       || d.envelope.status === "released"));
+  // versions start again each period: the period decides first
   const docs = (l.ok ? l.records.map((r) => r.record) : [])
-    .sort((a, b) => b.envelope.version - a.envelope.version);
+    .sort((a, b) => (b.period ?? "").localeCompare(a.period ?? "")
+      || b.envelope.version - a.envelope.version);
   for (const d of docs) {
     const b = d.body as Body;
     const slots = new Map((b.postSlots ?? []).map((s) => [s.id, s]));
