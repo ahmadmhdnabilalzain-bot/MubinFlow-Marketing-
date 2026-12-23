@@ -7,6 +7,7 @@ back.
 """
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -48,19 +49,30 @@ def _texture_fix(work, files):
             data = json.loads(p.read_text())
         except ValueError:
             continue
+        if not isinstance(data, dict):
+            continue
         if _unsafe({k: v for k, v in data.items() if k != "textureDir"}):
             raise ValueError("a name in the job climbs out of its folder")
-        if isinstance(data, dict) and "textureDir" in data:
+        if "textureDir" in data:
             data["textureDir"] = tex
             p.write_text(json.dumps(data))
 
 
 def run(blender, scripts, job):
     """Run one Blender job; returns (work Path, seconds, log tail)."""
-    import time
     script = script_path(scripts, job["script"])
     work = Path(tempfile.mkdtemp(prefix="job-", dir=os.environ.get(
         "STUDIO_TMP", None)))
+    try:
+        return (work, *_run_in(work, blender, script, job))
+    except Exception:
+        shutil.rmtree(work, ignore_errors=True)
+        raise
+
+
+def _run_in(work, blender, script, job):
+    """Write the job's files and run; returns (seconds, log tail)."""
+    import time
     (work / job["collect"]).mkdir()
     for name, text in job["files"].items():
         (work / name).write_text(text)
@@ -73,7 +85,7 @@ def run(blender, scripts, job):
     tail = (p.stdout + p.stderr)[-800:]
     if p.returncode != 0:
         raise RuntimeError(f"blender exited {p.returncode}: {tail}")
-    return work, time.time() - t0, tail
+    return time.time() - t0, tail
 
 
 def collect(work, folder):

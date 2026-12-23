@@ -45,16 +45,34 @@ export function normalisePhone(v) {
 const validDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) &&
   !Number.isNaN(Date.parse(s));
 
+const isOptOut = (r) => /^(yes|y|true|1)$/i.test(r.opt_out || '');
+const keysOf = (r) => [normaliseEmail(r.email), normalisePhone(r.phone)]
+  .filter(Boolean);
+// An opt-out belongs to the person, not to the row that carries it: it
+// spreads to every email and phone linked to that row.
+function optedOut(rows) {
+  const out = new Set(rows.filter(isOptOut).flatMap(keysOf));
+  for (let size = -1; size !== out.size;) {
+    size = out.size;
+    for (const keys of rows.map(keysOf)) {
+      if (keys.some((k) => out.has(k))) keys.forEach((k) => out.add(k));
+    }
+  }
+  return out;
+}
 export function clean(rows) {
   const rep = { in: rows.length, kept: 0, duplicates: 0, noConsent: 0,
     optOut: 0, badEmail: 0, badPhone: 0 };
   const ok = [];
+  const gone = optedOut(rows);
   for (const r of rows) {
     const email = normaliseEmail(r.email);
     const phone = normalisePhone(r.phone);
     if (r.email && !email) rep.badEmail++;
     if (r.phone && !phone) rep.badPhone++;
-    if (/^(yes|y|true|1)$/i.test(r.opt_out || '')) { rep.optOut++; continue; }
+    if (isOptOut(r) || keysOf(r).some((k) => gone.has(k))) {
+      rep.optOut++; continue;
+    }
     if (!validDate(r.consent_date || '')) { rep.noConsent++; continue; }
     if (!email && !phone) continue;
     ok.push({ ...r, email, phone });

@@ -4,6 +4,8 @@
 //        [--handling 6] [--seat 40]
 //      node rates.mjs project --rate 14 --hours 9
 //      node rates.mjs sample --hit 9 --of 60 --volume 600
+import { pathToFileURL } from 'node:url';
+
 const WEEK = 168;
 
 export function range(text) {
@@ -74,7 +76,7 @@ export function run(cmd, argv) {
   throw new Error('use: cover, project or sample');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   try {
     console.log(JSON.stringify(run(process.argv[2], process.argv.slice(3)),
       null, 2));

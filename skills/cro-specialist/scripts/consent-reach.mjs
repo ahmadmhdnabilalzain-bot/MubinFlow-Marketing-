@@ -4,6 +4,8 @@
 // Usage: node consent-reach.mjs visitors/day consentRate baseline mde
 //   baseline = conversion rate (0.03), mde = relative lift (0.15).
 
+import { pathToFileURL } from 'node:url';
+
 const Z = { alpha: 1.959964, power: 0.841621 }; // 95% two-sided, 80%
 
 export function perArm(baseline, relMde) {
@@ -35,7 +37,7 @@ export function consentReach({ visitorsPerDay, consentRate, baseline,
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const [v, c, b, m] = process.argv.slice(2).map(Number);
   console.log(JSON.stringify(consentReach({ visitorsPerDay: v,
     consentRate: c, baseline: b, relMde: m }), null, 2));
