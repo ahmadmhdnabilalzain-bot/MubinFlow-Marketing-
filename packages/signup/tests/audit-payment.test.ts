@@ -106,4 +106,21 @@ describe("the date on an invoice", () => {
     const [invoice] = await w.book.invoices(client);
     expect(invoice!.issuedOn).toBe("2026-12-09");
   });
+
+  it("is issued in the first hours of a UAE new year", async () => {
+    const { w, client, order } = await fresh();
+    await w.flow.pay(client, order.id, URLS);
+    const o = (await w.book.order(client, order.id))!;
+    const at = "2026-12-31T21:00:00.000Z";
+    w.host.test.clock.set(at);
+    const c = w.pay.call({ id: "evt-new-year", kind: "paid",
+      session: o.session!, client, period: order.id,
+      amount: o.grossFils, currency: "AED" });
+    await handleCallback({ book: w.book, pay: w.pay.port,
+      supplier: w.supplier, now: () => new Date(at) },
+    c.body, c.signature);
+    const [invoice] = await w.book.invoices(client);
+    expect(invoice?.number).toContain("-2027-");
+    expect(invoice?.issuedOn).toBe("2027-01-01");
+  });
 });

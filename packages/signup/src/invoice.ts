@@ -30,8 +30,8 @@ export async function ensureInvoice(i: {
   if (o.state !== "paid") return null;
   const number = await i.book.invoiceNumber({ client: o.client,
     order: o.id, issuer: i.supplier.issuer,
-    // the contract ties a number's year to the instant it is issued
-    year: Number(i.at.slice(0, 4)) });
+    // the contract ties a number's year to the UAE's day of issue
+    year: Number(uaeDay(new Date(i.at)).slice(0, 4)) });
   if (!number) return null;
   const have = await i.book.invoice(o.client, number);
   if (have) return have;

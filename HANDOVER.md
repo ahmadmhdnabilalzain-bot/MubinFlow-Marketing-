@@ -11,11 +11,10 @@
 The owner asked for a line by line audit of the whole repository, the
 fixes, and the running work carried on, with as many sessions as
 possible. State:
-- Audit, first round: all 22 parts reported, about 317 errors mended (10
-  critical, 87 high). Host and one last commit of tools-core-b are still
-  to be joined. Unread: most of the visual packages, site tools, some
-  other tools, most old tests. Reports are the last message of each
-  session, never a pushed file (public repository).
+- Audit, first round: all 22 parts reported and joined, about 317 errors
+  mended (10 critical, 87 high). Unread: most of the visual packages and
+  the site tools, some other tools, most old tests. Reports are the last
+  message of each session, never a pushed file (public repository).
 - Audit, second round: brief docs/briefs/w-audit-round2.md, open items in
   each session's first message. Running, each on `claude/w-round2-<unit>`:
   rules, reach, web, service, core, make, site-a, site-b, visuals-a,
@@ -47,7 +46,7 @@ possible. State:
 - This file, the lead's notes and the chat record are refreshed every 30
   minutes by two hourly scheduled tasks (minutes 07 and 37). A new
   session must create its own: they wake the old one.
-- Asked at 06:36Z, no answer yet: make this repository private.
+- The repository stays public (4af, said again as 4zy). Never ask again.
 - Staging still deploys the former branch.
 
 ## START HERE (the lead on any account of the owner)
@@ -60,7 +59,7 @@ repository. Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/briefs/lead-notes.md: commands, open points, ideas, what each
    unit owes, questions already answered (never ask those again).
-3. LEDGER.md, newest entries first (latest: 4zr to 4zx).
+3. LEDGER.md, newest entries first (latest: 4zr to 4zy).
 4. The chat, word for word (addresses, keys and ids removed), newest
    first: docs/history/chat-2026-12-23.md, -12-22, -12-21-evening,
    -12-20-21. Refreshed by `node tools/chat-record.mjs <session
