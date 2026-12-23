@@ -75,7 +75,8 @@ describe("after a create with no clear answer", () => {
     w.script.create = "made";
     const after = await build(w, "Warm bread every morning");
     expect(after).toMatchObject({ ok: false, mend: "unknown" });
-    expect(w.creates.every((c) => c.body!.includes("Fresh"))).toBe(true);
+    expect(w.creates.map((c) => c.body))
+      .toEqual(["Fresh bread daily", "Fresh bread daily"]);
   });
   it("a key still being processed is not a refusal", async () => {
     const w = world();

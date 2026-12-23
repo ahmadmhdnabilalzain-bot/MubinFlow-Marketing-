@@ -2123,3 +2123,12 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   videos must 2 was more realistic".
 - 5aw: "so confirm first that the pool contains the exact guidelines for every
   model fully". Checked the same day: it did not.
+- 5ax: both are our film agents' method, the shape follows the platform, and
+  where a maker's page or an earlier decision of his differs the guide's last
+  part says which holds (`docs/briefs/attachments/owner-film-guide.md`).
+- 5ay: films are made and delivered in 1080p and 720p only; no 4K request,
+  enlargement or export until he says so (4vz stands, without its month).
+- 5az: the whole pool is audited, conflicts first, topic by topic across all
+  packs; every question has one answer with its authority on file; everything he
+  said or shared is traced to where it stands and he is given that list, never
+  asked to recall it.

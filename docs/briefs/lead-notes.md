@@ -630,3 +630,15 @@ The owner put a fashion film beside the refused carousel. Causes in code:
 Mend: casting, styling, set, light and posing directed per brief; judge
 side by side with the bar; the cast kept with several views and
 outfits; then film. Modest dress stays.
+
+## 23 December, 23:47Z
+
+- Count studies against the owner's list by name, never by files: two
+  Dior files hid that Umami Land was missing.
+- A shallow clone says "unrelated histories": `git fetch --deepen=60`
+  both branches, then merge.
+- Test a join in its own worktree while suites run in the main tree;
+  remove the worktree after, `npm run org` reads it.
+- CI's "quick" stops at its first fault: run every later step here
+  before pushing the mend.
+- A bot check is a refusal: no second network, no other machine.

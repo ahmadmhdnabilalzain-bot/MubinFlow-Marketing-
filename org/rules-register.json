@@ -29732,6 +29732,76 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5ax",
+   "source": {
+    "ledger": "5ax",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"maybe these guidelines for cinematic movies would help\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The guide reaches every film agent's call, the shape set ",
+    "by platform; Blender blocking, title kit and finishing ",
+    "steps, each with a check."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ay",
+   "source": {
+    "ledger": "5ay",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea no 4k. 1080p and 720p\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One list of allowed film sizes, read by request, ",
+    "enlargement and export; a 4K film is refused before ",
+    "anything is spent, with tests."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5az",
+   "source": {
+    "ledger": "5az",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"seems like we have to audit the pool. clearly there are ",
+    "many issues\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One settled answer per question, filed by topic with its ",
+    "authority; a check fails when a pack line says otherwise ",
+    "again."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

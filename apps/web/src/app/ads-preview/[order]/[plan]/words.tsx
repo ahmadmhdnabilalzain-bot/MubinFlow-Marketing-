@@ -21,7 +21,8 @@ export async function AdWords({ client, order, plan, ad, open }: {
     : "";
   return <div className="mt-2 grid gap-2">
     {ad.media?.kind === "image"
-      ? <img src={src} alt="" className="max-h-64 rounded-xl" />
+      ? <img src={src} alt="" width={1080} height={1080}
+        className="h-64 w-full rounded-xl bg-wash object-contain" />
       : ad.media ? <video src={src} controls
         className="max-h-64 rounded-xl" /> : null}
     {ad.search ? LISTS.map(([k, label]) => <div key={k}>

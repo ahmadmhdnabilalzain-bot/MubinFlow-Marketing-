@@ -4967,3 +4967,23 @@ The owner's words are in
   guide, each piece of advice is in our guide or left out with a reason,
   and the whole guide reaches the agents' calls; no paid film or picture is
   made with a model whose record is not complete.
+- **5ax** (2026-12-23) Owner gave a guide for cinematic films (beat sheet,
+  Blender blocking, sheets and key pictures, clips from named references,
+  finishing, 50 things to avoid) and one for motion graphics (titles from
+  Blender, small words by code, transparent overlays): "maybe these
+  guidelines for cinematic movies would help"; and "for aspect ratio it
+  depends on the platform though". Rule: both are our film agents' method,
+  the shape follows the platform, and where a maker's page or an earlier
+  decision of his differs the guide's last part says which holds
+  (`docs/briefs/attachments/owner-film-guide.md`).
+- **5ay** (2026-12-23) Owner, asked 4K or the current size: "yea no 4k.
+  1080p and 720p". Rule: films are made and delivered in 1080p and 720p
+  only; no 4K request, enlargement or export until he says so (4vz
+  stands, without its month).
+- **5az** (2026-12-23) Owner: "seems like we have to audit the pool.
+  clearly there are many issues"; "the problem is i have been sharing alot
+  for the past 2 weeks. i cant remember everything"; "so lets start with
+  conflicts first". Rule: the whole pool is audited, conflicts first, topic
+  by topic across all packs; every question has one answer with its
+  authority on file; everything he said or shared is traced to where it
+  stands and he is given that list, never asked to recall it.
