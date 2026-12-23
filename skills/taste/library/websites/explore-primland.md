@@ -237,4 +237,4 @@ no clear change, and the film of it is still to be opened.
 ## Where this stands
 
 Interim, not ready: lane r24 is re-reading every sheet. Desktop sheets
-1 to 88 of 181 have been read; sections are not yet rewritten.
+1 to 128 of 181 have been read; sections are not yet rewritten.
