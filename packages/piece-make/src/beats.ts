@@ -29,6 +29,16 @@ async function graded(file: string, refs: Refs, dir: string, log: Log) {
   return g.file;
 }
 
+/** The caption cues of one beat's words, in the beat's own seconds. */
+export function cuesOf(spec: PieceSpec, words: CaptionWord[],
+  network: string) {
+  if (!words.length || !spec.voice) return [];
+  const p = getProfile(network)!;
+  return buildCues(words, spec.voice.lang,
+    captionLimits(p.platform, spec.voice.lang)).map((q) => ({
+    text: q.lines.join(" "), start: q.start, end: q.end }));
+}
+
 /** Grade, text and captions for one beat's shot; the file back. */
 export async function dressShot(spec: PieceSpec, d: Dress, file: string,
   refs: Refs, c: Canvas, dir: string, log: Log): Promise<string> {
@@ -44,11 +54,8 @@ export async function dressShot(spec: PieceSpec, d: Dress, file: string,
       + `${hasArabic(shown) ? " (Arabic, right to left)" : ""}`);
     cur = out;
   }
-  if (d.words.length && spec.voice) {
-    const p = getProfile(refs.network)!;
-    const cues = buildCues(d.words, spec.voice.lang,
-      captionLimits(p.platform, spec.voice.lang)).map((q) => ({
-      text: q.lines.join(" "), start: q.start, end: q.end }));
+  const cues = cuesOf(spec, d.words, refs.network);
+  if (cues.length) {
     const t = await renderCaptions(cues, d.seconds, refs.brand, c,
       path.join(dir, `cap-${d.beat}.mp4`));
     const out = path.join(dir, `dressed-cap-${d.beat}.mp4`);

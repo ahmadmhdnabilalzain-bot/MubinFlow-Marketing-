@@ -75,7 +75,7 @@ export async function keepSession(d: SessionDeps, client: string,
   if (!s.ok) return s;
   const w = await d.store.replace(client, "connection", {
     ...had.record, secretRef: s.ref, updatedAt: await iso(d),
-    accountLabelData: labelOf(next).slice(0, 200) }, had.version);
+    accountLabelData: labelOf(next) }, had.version);
   await d.secrets.forget(client, w.ok ? had.ref : s.ref, d.adapter);
   return w.ok ? marketingOk() : marketingRefuse("platform-error",
     w.message);

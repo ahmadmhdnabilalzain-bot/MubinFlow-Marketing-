@@ -50,10 +50,13 @@ describe("a client cannot reach another's rows or files", () => {
       [c, JSON.stringify({ of: c })]);
       await enqueue(db, () => 1, { id: `u-${c}`, client: c,
         kind: "daily-read" });
+      await h.ports.files.put(c, { purpose: "other", extension: "txt",
+        bytes: new Uint8Array([1]) });
     }
     for (const t of ["records", "queue_units", "files"]) {
       const own = await asClient(db, CLIENT, (tx) =>
         tx.query(`select client from ${t}`));
+      expect(own.rows.length, t).toBeGreaterThan(0);
       expect(own.rows.every((r) => r.client === CLIENT)).toBe(true);
     }
     await expect(asClient(db, CLIENT, (tx) => tx.query("insert into "

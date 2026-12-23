@@ -282,16 +282,19 @@ async function build(r: AdsRun): Promise<Go> {
   return waiting ? "wait" : "next";
 }
 
-/** The team's list of ads orders that wait for a client. */
-export const TEAM_QUEUE = "ads-team-queue";
+/** The team's queue, as the team screen reads it. */
+const TEAM_QUEUE = "senior-queue";
 
 /** A hold only the client can lift is said to them once, in plain
  * words, and put on the team's list. */
 async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend) {
   await tell(r, `mend/${r.s.plan!.id}/${x}/${mend}`,
     mendWords(x, mend));
-  await r.e.records.put(TEAM_QUEUE, `${r.client}/${r.order}/${x}/${mend}`,
-    { client: r.client, order: r.order, platform: x, mend, at: r.at });
+  const key = `${r.client}/${r.order}/ads-${x}/${mend}`;
+  if (await r.e.records.get(TEAM_QUEUE, key)) return;
+  await r.e.records.put(TEAM_QUEUE, key, { client: r.client,
+    order: r.order, kind: "ads-held", status: "open", at: r.at,
+    reasons: [mendWords(x, mend).en] });
 }
 
 /** The client is asked for the money once, after everything is built

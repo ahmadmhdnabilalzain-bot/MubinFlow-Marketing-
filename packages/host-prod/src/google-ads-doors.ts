@@ -11,6 +11,7 @@ import {
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
 import { pgRecords } from "./kv";
+import { TEAM_QUEUE } from "./team-queue";
 import { clientAssets } from "./ads-assets";
 import { openGads } from "./google-ads-session";
 import { readerOptions, type GadsDeps } from "./google-ads-reader";
@@ -21,6 +22,15 @@ import {
 
 export const gadsOf = (h: ProdHost): GadsDeps | undefined =>
   (h.built.signIn["google-ads"] as { deps?: GadsDeps } | undefined)?.deps;
+
+/** One matter on the team's queue for each thing to say. */
+async function tellTeam(d: GadsPortDeps, client: string, mark: string,
+  reason: string, at: string) {
+  const key = `${client}/google-ads/${mark}`;
+  if (await d.records.get(TEAM_QUEUE, key)) return;
+  await d.records.put(TEAM_QUEUE, key, { client, kind: "ads-held",
+    status: "open", reasons: [reason], at });
+}
 
 export function gadsPortDeps(h: ProdHost, gads: GadsDeps): GadsPortDeps {
   const rec = pgRecords(h.db, h.time.iso);
@@ -49,9 +59,9 @@ export function wireGoogleAds(h: ProdHost): void {
       await switchGads(d, client, x.value.order, id, "PAUSED")
         .catch(async () => {
           running += 1;
-          await h.ports.notify.put(client, { to: { kind: "operator" },
-            kind: "operator-advice", refersTo: ["google-ads", id],
-            idempotencyKey: `gads-not-paused-${client}-${id}` });
+          await tellTeam(d, client, `not-paused/${id}`, "A Google Ads "
+            + `campaign (${id}) did not answer paused; the client was told `
+            + "how to stop it.", h.time.iso());
         });
     }
     return running;
@@ -93,9 +103,8 @@ function run(h: ProdHost, d: GadsPortDeps, base: AdsRunPort): AdsRunPort {
     const id = customer ?? o.session.customer;
     if (!id) throw new Error("google: no ad account is chosen");
     const unread = async (why: string) => {
-      await h.ports.notify.put(client, { to: { kind: "operator" },
-        kind: "operator-advice", refersTo: ["google-ads", id],
-        idempotencyKey: `gads-unread-${client}-${id}-${d.today()}` });
+      await tellTeam(d, client, `unread/${id}/${d.today()}`, "A running "
+        + `Google Ads account (${id}) cannot be read: ${why}`, h.time.iso());
       throw new Error(`google: the account ${id} cannot be read: ${why}`);
     };
     if (!o.session.accounts.some((a) => a.id === id)) {

@@ -49,8 +49,8 @@ describe("a build the client can mend", () => {
     await r.tick(at(2));
     const said = (await r.msgs()).filter((m) => m.en.includes("dirhams"));
     expect(said).toHaveLength(1);
-    expect(await r.records.list("ads-team-queue")).toMatchObject([{ value:
-      { client: C, order: ORDER, platform: "meta", mend: "currency" } }]);
+    expect(await r.records.list("senior-queue")).toMatchObject([{ value:
+      { client: C, order: ORDER, kind: "ads-held", status: "open" } }]);
   });
 });
 
