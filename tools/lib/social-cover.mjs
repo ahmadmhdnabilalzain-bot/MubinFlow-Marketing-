@@ -65,6 +65,10 @@ async function cardOf(of, lang) {
     ratio: box.height / box.width };
 }
 
+// a screen's name and label are words on the page, never markup
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;');
+
 // lying on the floor, brighter where it comes nearest
 const ring = (accent) => {
   const { x, y, rx, ry } = RING;
@@ -87,7 +91,7 @@ function card(c, p) {
   const lean = `transform:perspective(1500px) rotateY(${p.turn}deg)`;
   const [x, name] = [p.x - p.w / 2, c.name ? `<b style="left:${
     p.x - p.w / 2 + 6}px;top:${p.foot - h - 44}px;opacity:${1 - p.dim * 2}">${
-    c.name}</b>` : ''];
+    esc(c.name)}</b>` : ''];
   return `${name}<div class="floor" style="left:${p.x - p.w * 0.46}px;top:${
     p.foot - 16}px;width:${p.w * 0.92}px"></div>
 <div class="card" style="${at};${lean}"><img src="${c.src}">
@@ -123,7 +127,7 @@ filter:blur(18px)}</style>${ring(accent)}${
   // the far cards first, so the near ones stand before them
   cards.map((c, i) => [c, places[i]]).sort((a, b) => a[1].foot - b[1].foot)
     .map(([c, p]) => card(c, p)).join('')}<p dir="${
-  rtl ? 'rtl' : 'ltr'}">${note}</p>`;
+  rtl ? 'rtl' : 'ltr'}">${esc(note)}</p>`;
 
 const COLOURS = { ground: '#10151C', accent: '#F7C948', ink: '#F4F6F8' };
 

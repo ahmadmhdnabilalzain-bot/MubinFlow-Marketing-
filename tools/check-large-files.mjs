@@ -12,8 +12,14 @@ const root = path.resolve(here, '..');
 const cfg = JSON.parse(fs.readFileSync(
   path.join(here, 'large-files-allow.json'), 'utf8'));
 
+/** Every allowed file with its reason: the single rows, and the files of
+ * one folder named together (`folders`). */
+export const allowed = (c = cfg) => ({ ...c.allow,
+  ...Object.fromEntries((c.folders ?? []).flatMap((d) =>
+    d.files.map((f) => [d.dir.join('') + f, d.why]))) });
+
 /** Tracked files over the limit that the allow-list does not name. */
-export function tooLarge(files, sizeOf, allow = cfg.allow,
+export function tooLarge(files, sizeOf, allow = allowed(),
   limit = cfg.limitBytes) {
   return files.filter((f) => !(f in allow)).map((f) => [f, sizeOf(f)])
     .filter(([, n]) => n > limit).map(([f, n]) => `${f} (${n} bytes)`);

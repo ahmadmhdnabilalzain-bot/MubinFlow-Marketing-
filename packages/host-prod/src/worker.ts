@@ -16,6 +16,7 @@ import { pgRecords } from "./kv";
 import { pause } from "./pause";
 import { oneAtATime } from "./tick-lease";
 import { socialOf } from "./runner-wiring";
+import { renewPass } from "./threads-renew";
 import { adsDoorsOf } from "./ads-doors";
 import { registerSchedule } from "./schedule-doors";
 import { serviceHost, serviceJobs } from "./service-host";
@@ -37,6 +38,7 @@ export async function putPasses(h: ProdHost, now = h.time.ms()) {
     await h.queue.enqueue({ client, kind: "alarm-pass",
       key: `alarm:${slot.slice(0, 13)}` });
   }
+  await renewPass(h, now);
   return all.clients.length;
 }
 
