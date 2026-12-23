@@ -1411,7 +1411,6 @@
   "back": "Back"
  },
  "commerce-owner": {
-  "pageTitle": "Bookings and orders",
   "bookings": "Bookings",
   "noBookings": "No bookings yet.",
   "orders": "Orders",
@@ -1441,7 +1440,12 @@
   "productEn": "Name in English",
   "productAr": "Name in Arabic",
   "price": "Price in AED",
-  "stock": "In stock",
+  "stock": "All you hold",
+  "stockNote": [
+   "Stock is every unit you hold, counting those in orders not ",
+   "yet marked delivered. Type the new figure after you count or",
+   " restock."
+  ],
   "fees": "Delivery fee in AED",
   "refundEn": "Refund rule in English",
   "refundAr": "Refund rule in Arabic",

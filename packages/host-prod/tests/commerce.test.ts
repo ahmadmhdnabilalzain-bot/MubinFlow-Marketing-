@@ -143,6 +143,7 @@ describe("the shop door", () => {
       await commerceSweep(w.h, deps);
       expect((await w.call("shop")).text).not.toContain("Sold out");
       bank.settle("rec_1", "paid");
+      await commerceSweep(w.h, deps);
       const back = await w.call(`shop/order/${orderId(2)}`);
       expect(back.text).toContain("Your payment is being returned");
       expect(bank.calls.filter((c) => c.call === "refund")).toHaveLength(1);

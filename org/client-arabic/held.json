@@ -8,6 +8,9 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "commerce-owner": {
+   "pageTitle": ["Bookings and orders"]
+  },
   "site-forms": {
    "digest": [
     "{count} more enquiries from your website form"

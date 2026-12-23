@@ -31,7 +31,9 @@ export const CommerceSettings = z.strictObject({
     products: z.array(z.strictObject({
       id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/), name: Both,
       priceFils: Fils, stock: z.number().int().min(0).max(1_000_000),
-    })).min(1).max(100),
+    })).min(1).max(100)
+      .refine((l) => new Set(l.map((p) => p.id)).size === l.length,
+        "two products share an id"),
     delivery: z.partialRecord(z.enum(EMIRATES), Fils),
     /** The client's own rule for their buyers. */
     returns: z.strictObject({ en: Words, ar: Words,

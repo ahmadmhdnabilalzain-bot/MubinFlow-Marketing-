@@ -2,7 +2,7 @@
 // the client's own payment account: with none connected the order is
 // paid on delivery, and ours is never used.
 import {
-  buyerFromForm, checkDoor, confirmPayment, expireOrders, fail, inStock,
+  buyerFromForm, checkDoor, expireOrders, fail, inStock,
   markDelivered, money, placeOrder, releaseStock, startPayment,
   storedOrders, type Cart, type Order, type PayDoor,
 } from "@payroll/marketing-site-shop";
@@ -30,13 +30,10 @@ PayDoor | undefined {
 export const ordersOf = (h: ProdHost, client: string) =>
   storedOrders(h.ports.store, client);
 
-/** Lets go what was not paid in time, then says what is left. */
-export async function shopStock(h: ProdHost, deps: CommerceDeps,
-  client: string, s: Saved) {
-  const store = ordersOf(h, client);
-  await expireOrders(store, doorOf(deps, client, s), h.time.iso());
-  return inStock(store, catalogOf(s));
-}
+/** What is left to sell. A read changes no order: the timed sweep
+ * (`commerceSweep`) alone lets go of what was not paid. */
+export const shopStock = (h: ProdHost, client: string, s: Saved) =>
+  inStock(ordersOf(h, client), catalogOf(s));
 
 export async function tellOrder(h: ProdHost, client: string, o: Order) {
   const total = money(o.totalFils, "en");
@@ -59,7 +56,6 @@ export async function orderNow(h: ProdHost, deps: CommerceDeps,
   if (!buyer.ok) return buyer;
   const door = doorOf(deps, client, s);
   const store = ordersOf(h, client);
-  await expireOrders(store, door, h.time.iso());
   const placed = await placeOrder({ id, cart, catalog: catalogOf(s),
     policy: policyOf(s), buyer: buyer.value, now: h.time.iso(), store,
     ...(door ? {} : { payment: "on-delivery" as const }) });
@@ -71,15 +67,12 @@ export async function orderNow(h: ProdHost, deps: CommerceDeps,
   return page.ok ? { ...placed, pay: page.value.url } : placed;
 }
 
-/** The order as it stands, asking the door about money. */
-export async function orderState(h: ProdHost, deps: CommerceDeps,
-  client: string, s: Saved, id: string) {
-  const store = ordersOf(h, client), door = doorOf(deps, client, s);
-  await expireOrders(store, door, h.time.iso());
-  const o = await store.get(id);
-  if (!o) return fail<Order>("no-order", "no such order");
-  if (!door || !o.payRef) return { ok: true as const, value: o };
-  return confirmPayment(store, door, id, h.time.iso());
+/** The order as it stands; the sweep asks the door about money. */
+export async function orderState(h: ProdHost, client: string,
+  id: string) {
+  const o = await ordersOf(h, client).get(id);
+  return o ? { ok: true as const, value: o }
+    : fail<Order>("no-order", "no such order");
 }
 
 /** The client's own acts on an order. */

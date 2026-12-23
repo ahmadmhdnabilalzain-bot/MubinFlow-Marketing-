@@ -56,10 +56,10 @@ export default async function Orders() {
     <h1 className="app-t-h1">{t(pay ? "title" : "titleFree")}</h1>
     <p className="app-t-lead mt-2 max-w-prose">
       {t(pay ? "lead" : "leadFree")}</p>
-    {/* linked in Arabic only once its words have passed the gate */}
-    {shownLang(locale, "commerce-owner.pageTitle") === locale
-      && <p className="mt-3"><Link className="underline"
-        href="/client/commerce">{wordsFor(locale)("pageTitle")}</Link></p>}
+    <p className="mt-3" data-testid="commerce-link">
+      <Link className="underline" href="/client/commerce">
+        <span lang={shownLang(locale, "commerce-owner.pageTitle")}>
+          {wordsFor(locale)("pageTitle")}</span></Link></p>
     <h2 className="app-t-h2 mb-3 mt-8">{t("orders")}</h2>
     {orders.length === 0 ? <Empty Icon={ReceiptText} testId="no-orders"
       title={t("none")} lead={t("noneLead")}>

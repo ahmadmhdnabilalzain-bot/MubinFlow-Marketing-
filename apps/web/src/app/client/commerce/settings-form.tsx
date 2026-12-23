@@ -1,9 +1,10 @@
 // What the client says about their own booking page and shop. Nothing is
 // filled in for them.
+import { Fragment } from "react";
 import { Button, Card } from "../../../components/app";
 import type { CommerceSettings } from "../../../server/commerce-node";
 import { saveCommerce } from "./actions";
-import { DAY_IDS, EMIRATE_IDS, PRODUCT_ROWS } from "./read-form";
+import { DAY_IDS, EMIRATE_IDS, rowsFor } from "./read-form";
 import type { Say } from "./words";
 import { clientLine } from "../../../../../../org/client-arabic/lines";
 import type { Locale } from "../../../i18n/config";
@@ -34,14 +35,14 @@ function Booking({ v, say, locale }: { say: Say; locale: Locale;
       {DAY_IDS.map((d) => {
         const day = clientLine(`site-booking.${["sun", "mon", "tue", "wed",
           "thu", "fri", "sat"][Number(d)]}`)[locale];
-        const w = v?.open[d]?.[0];
-        return <div key={d} className={"grid grid-cols-2 items-end gap-2 "
-          + "sm:grid-cols-3"}>
-          <span className="col-span-2 sm:col-span-1">{day}</span>
-          <Field name={`from${d}`} label={say("from")} type="time"
-            value={w?.from} />
-          <Field name={`to${d}`} label={say("to")} type="time"
-            value={w?.to} />
+        return <div key={d} className="grid grid-cols-2 items-end gap-2">
+          <span className="col-span-2">{day}</span>
+          {["", "b"].map((x, n) => <Fragment key={x}>
+            <Field name={`from${d}${x}`} label={say("from")} type="time"
+              value={v?.open[d]?.[n]?.from} />
+            <Field name={`to${d}${x}`} label={say("to")} type="time"
+              value={v?.open[d]?.[n]?.to} />
+          </Fragment>)}
         </div>;
       })}
     </fieldset>
@@ -53,7 +54,8 @@ function Shop({ v, say, locale }: { say: Say; locale: Locale;
   return <Card className="grid gap-3 p-5">
     <Field name="seller" label={say("seller")} value={v?.seller} />
     <h3 className="app-t-label">{say("products")}</h3>
-    {Array.from({ length: PRODUCT_ROWS }, (_, i) => {
+    <p className="app-t-small">{say("stockNote")}</p>
+    {Array.from({ length: rowsFor(v?.products.length ?? 0) }, (_, i) => {
       const p = v?.products[i];
       return <div key={i} className="grid gap-2 sm:grid-cols-4">
         <input type="hidden" name={`id${i}`} value={p?.id ?? ""} />

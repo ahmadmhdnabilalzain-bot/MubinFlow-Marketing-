@@ -1,8 +1,9 @@
 // The public booking routes under /site/<client>/.
 import type { ProdHost } from "./build";
 import { bookingOf, said } from "./commerce-booking";
+import { esc } from "@payroll/marketing-site-shop";
 import {
-  cancelPage, note, say, slotsPage, type Ctx,
+  cancelPage, note, page, say, slotsPage, type Ctx,
 } from "./commerce-pages";
 import type { Saved } from "./commerce-settings";
 
@@ -32,19 +33,8 @@ export async function bookPage(h: ProdHost, c: Ctx, client: string,
 }
 
 const doneNote = (c: Ctx, title: string, body: string) =>
-  new Response((
-    `<!doctype html><html lang="${c.lang}" dir="${
-      c.lang === "ar" ? "rtl" : "ltr"}"><head><meta charset="utf-8">`
-    + `<meta name="viewport" content="width=device-width,initial-scale=1">`
-    + `<title>${escape(title)}</title></head><body><h1>${escape(title)}`
-    + `</h1><p role="status" dir="auto">${escape(body)
-      .replace(/\n/g, "<br>")}</p><p>${escape(say(c, "payArrival"))}</p>`
-    + `</body></html>`), { headers: {
-    "content-type": "text/html; charset=utf-8",
-    "cache-control": "no-store" } });
-
-const escape = (s: string) => s.replace(/[&<>"]/g, (x) =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]!);
+  page(c, title, `<p role="status" dir="auto" class="sum">${esc(body)
+    .replace(/\n/g, "<br>")}</p><p>${esc(say(c, "payArrival"))}</p>`);
 
 /** The change and cancel links of a booking message. */
 export async function tokenPage(h: ProdHost, c: Ctx, client: string,

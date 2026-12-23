@@ -19,7 +19,7 @@ export async function saveCommerce(form: FormData) {
   const { h, m, client } = await mine();
   const had = await m.readSettings(h, client);
   const r = await m.saveSettings(h, client,
-    settingsOf(form, had?.shop?.account));
+    settingsOf(form, had));
   redirect(r.ok ? `${PAGE}?r=saved`
     : `${PAGE}?field=${encodeURIComponent(r.field)}`);
 }

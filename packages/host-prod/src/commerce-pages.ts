@@ -4,9 +4,11 @@ import { esc, money, type Lang } from "@payroll/marketing-site-shop";
 import { when } from "@payroll/marketing-site-booking";
 import { clientLine, shownLang } from "../../../org/client-arabic/lines";
 import { TRAP } from "./commerce-trap";
+import { styleOf, type Look } from "./commerce-look";
 import type { Saved } from "./commerce-settings";
 
-export type Ctx = { lang: Lang; nonce: string; base: string };
+export type Ctx = { lang: Lang; nonce: string; base: string;
+  look: Look };
 
 export const langFor = (asked: string | null): Lang =>
   asked === "ar" ? shownLang("ar", "commerce.back") : "en";
@@ -15,28 +17,24 @@ export const say = (c: Ctx, id: string, v = {}): string =>
   clientLine(id.includes(".") ? id : `commerce.${id}`, v)[c.lang];
 const t = (c: Ctx, id: string, v = {}) => esc(say(c, id, v));
 
-const CSS = "body{font:16px/1.6 system-ui,sans-serif;max-width:36rem;"
-  + "margin:0 auto;padding:1rem}label{display:block;margin:.6rem 0}"
-  + "input,select{font:inherit;padding:.5rem;width:100%;"
-  + "box-sizing:border-box}input[type=radio]{width:auto}"
-  + "button{font:inherit;padding:.7rem 1.2rem;margin:.6rem 0}"
-  + ".trap{position:absolute;inset-inline-start:-99rem}";
-
 export function page(c: Ctx, title: string, body: string,
   status = 200): Response {
   const html = `<!doctype html><html lang="${c.lang}" dir="${
     c.lang === "ar" ? "rtl" : "ltr"}"><head><meta charset="utf-8">`
     + `<meta name="viewport" content="width=device-width,initial-scale=1">`
-    + `<title>${esc(title)}</title><style nonce="${esc(c.nonce)}">${CSS}`
-    + `</style></head><body><h1>${esc(title)}</h1>${body}</body></html>`;
+    + `<title>${esc(title)}</title><style nonce="${esc(c.nonce)}">${
+      styleOf(c.look)}</style></head><body><header><p class="brand">${
+      esc(c.look.name)}</p></header><main><h1>${esc(title)}</h1>${body}`
+    + `</main></body></html>`;
   return new Response(html, { status, headers: {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store" } });
 }
 
 export const note = (c: Ctx, title: string, key: string, back: string,
-  status = 200): Response => page(c, title, `<p role="status">${
-  t(c, key)}</p><p><a href="${esc(back)}">${t(c, "back")}</a></p>`, status);
+  status = 200): Response => page(c, title, `<p role="${
+  status < 400 ? "status" : "alert"}">${t(c, key)}</p>`
+  + `<p><a href="${esc(back)}">${t(c, "back")}</a></p>`, status);
 
 const form = (action: string, c: Ctx, inner: string) =>
   `<form method="post" action="${esc(action)}">${inner}`
@@ -54,7 +52,8 @@ export function slotsPage(c: Ctx, s: Saved, action: string,
   if (slots.length === 0) {
     return page(c, service, `<p>${t(c, "noTimes")}</p>`);
   }
-  const radios = slots.map((x, i) => `<label><input type="radio" `
+  const radios = slots.map((x, i) => `<label class="slot"><input `
+    + `type="radio" `
     + `name="start" value="${x.start}"${i ? "" : " required"}> ${
       esc(when(x, c.lang))}</label>`).join("");
   const who = moving ? "" : input(c, "name", "nameLabel")
@@ -76,7 +75,8 @@ export function shopPage(c: Ctx, s: Saved, a: { action: string;
   const shop = s.shop!;
   const goods = shop.products.map((p) => {
     const stock = a.left.get(p.id)?.stock ?? 0;
-    return `<label><strong>${esc(p.name[c.lang])}</strong> — ${
+    return `<label class="${stock ? "" : "sold"}"><strong>${
+      esc(p.name[c.lang])}</strong><br>${
       money(p.priceFils, c.lang)}<br>${stock
       ? `${t(c, "quantity")}<input type="number" name="qty_${p.id}" min="0"`
         + ` max="${Math.min(stock, 99)}" value="${a.add === p.id ? 1 : 0}">`
@@ -87,7 +87,8 @@ export function shopPage(c: Ctx, s: Saved, a: { action: string;
       t(c, "site-shop.delivery")} ${money(fils, c.lang)}</option>`);
   const pay = a.online ? "" : `<p>${t(c, "payDelivery")}</p>`;
   return page(c, say(c, "shopTitle"), form(a.action, c,
-    `<input type="hidden" name="order" value="${a.order}">${goods}`
+    `<input type="hidden" name="order" value="${a.order}">`
+    + `<div class="goods">${goods}</div>`
     + input(c, "name", "nameLabel")
     + input(c, "phone", "site-shop.phone", `required inputmode="tel"`)
     + input(c, "email", "email", `type="email"`)

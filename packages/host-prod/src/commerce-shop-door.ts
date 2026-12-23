@@ -1,6 +1,6 @@
 // The public shop routes under /site/<client>/.
 import { randomUUID } from "node:crypto";
-import { money, type Cart } from "@payroll/marketing-site-shop";
+import { esc, money, type Cart } from "@payroll/marketing-site-shop";
 import type { ProdHost } from "./build";
 import { note, page, say, shopPage, type Ctx } from "./commerce-pages";
 import type { Saved } from "./commerce-settings";
@@ -23,16 +23,16 @@ const cartOf = (form: Record<string, string>): Cart => ({
 
 export async function shopFront(h: ProdHost, deps: CommerceDeps, c: Ctx,
   client: string, s: Saved, add: string | null): Promise<Response> {
-  const left = await shopStock(h, deps, client, s);
+  const left = await shopStock(h, client, s);
   return shopPage(c, s, { action: `${c.base}/shop/order`, order:
     randomUUID(), online: !!doorOf(deps, client, s), add,
   left: left.products });
 }
 
 /** The order's own page: what was placed and how it is paid. */
-export async function orderPage(h: ProdHost, deps: CommerceDeps, c: Ctx,
+export async function orderPage(h: ProdHost, c: Ctx,
   client: string, s: Saved, id: string, pay?: string): Promise<Response> {
-  const r = await orderState(h, deps, client, s, id);
+  const r = await orderState(h, client, id);
   if (!r.ok) {
     return note(c, say(c, "shopTitle"), "closedPage", `${c.base}/shop`, 404);
   }
@@ -42,10 +42,18 @@ export async function orderPage(h: ProdHost, deps: CommerceDeps, c: Ctx,
       : o.payment ? "payDelivery" : o.state === "awaiting-payment"
         ? "unpaid" : "paid";
   const link = pay && o.state === "awaiting-payment"
-    ? `<p><a href="${pay}">${say(c, "payNow")}</a></p>` : "";
-  return page(c, say(c, "shopTitle"), `<p>${say(c, "placed", { id: o.id })}`
-    + `</p><p>${say(c, "orderTotal", { total: money(o.totalFils, c.lang) })}`
-    + `</p><p role="status">${say(c, state)}</p>${link}`);
+    ? `<a class="act" href="${esc(pay)}">${say(c, "payNow")}</a>` : "";
+  const lines = o.lines.map((l) => {
+    const p = s.shop!.products.find((x) => x.id === l.productId);
+    return `<li>${l.qty} × ${esc(p?.name[c.lang] ?? l.productId)} — ${
+      money(l.unitFils * l.qty, c.lang)}</li>`;
+  }).join("");
+  return page(c, say(c, "shopTitle"), `<p>${esc(say(c, "placed",
+    { id: o.id }))}</p><div class="sum"><ul>${lines}</ul><p>${
+    say(c, "site-shop.delivery")}: ${money(o.deliveryFils, c.lang)}</p>`
+    + `<p><strong>${say(c, "orderTotal",
+      { total: money(o.totalFils, c.lang) })}</strong></p></div>`
+    + `<p role="status">${say(c, state)}</p>${link}`);
 }
 
 export async function shopPost(h: ProdHost, deps: CommerceDeps, c: Ctx,
@@ -63,5 +71,5 @@ Promise<Response> {
       409);
   }
   const pay = "pay" in r ? String(r.pay) : undefined;
-  return orderPage(h, deps, c, client, s, r.value.id, pay);
+  return orderPage(h, c, client, s, r.value.id, pay);
 }
