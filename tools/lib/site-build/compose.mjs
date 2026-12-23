@@ -17,6 +17,7 @@ import { NEEDS_FILE } from './pages/needs.mjs';
 import { kindOf } from './pages/kind.mjs';
 import { serverFile } from './pages/server.mjs';
 import { urlOf } from './inputs.mjs';
+import { orgOf } from './org.mjs';
 import { decode, faqOf } from '../seo-geo-page.mjs';
 import { esc } from './html.mjs';
 import { keepNames, unheld } from './names.mjs';
@@ -81,23 +82,6 @@ function faqIn(ctx, file) {
   const faq = faqOf(unheld(fs.readFileSync(at, 'utf8')))
     .map((f) => [decode(f.q), decode(f.a)]).filter(([q, a]) => q && a);
   return faq.length ? { faq } : {};
-}
-
-/** What the site's Organization data says, from what the order holds:
- * the client's accounts, the icon cut from their logo, the contact page,
- * the Emirates. A founder or founding date is not on file, so none is
- * written. */
-export function orgOf(ctx) {
-  const contact = ctx.formKey
-    && ctx.pages.find((p) => p.key === ctx.formKey);
-  const accounts = (ctx.social ?? []).map((s) => s.url).filter(Boolean);
-  return { name: ctx.brand, areaServed: 'AE',
-    ...(ctx.legalName ? { legalName: ctx.legalName } : {}),
-    ...(ctx.icon ? { logo: '/icon-512.png' } : {}),
-    ...(accounts.length ? { sameAs: accounts } : {}),
-    ...(contact ? { contactPoint: { '@type': 'ContactPoint',
-      contactType: 'customer service', availableLanguage: ctx.languages,
-      url: `${ctx.origin}${urlOf(contact.files.en)}` } } : {}) };
 }
 
 /** The technical layer spec of the whole site. */
