@@ -6,7 +6,7 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 06:38Z (read this before the rest)
+## 23 December, 07:16Z (read this before the rest)
 
 The owner asked for a line by line audit of the whole repository, the
 fixes, and the running work carried on, with as many sessions as
@@ -16,12 +16,16 @@ possible. State:
   the site tools, some other tools, most old tests. Reports are the last
   message of each session, never a pushed file (public repository).
 - Audit, second round: brief docs/briefs/w-audit-round2.md, open items in
-  each session's first message. Running, each on `claude/w-round2-<unit>`:
-  rules, reach, web, service, core, make, site-a, site-b, visuals-a,
-  visuals-b, brand, sites, media, connect-b, infra, ledger (rules due 23
-  and 24 December). Still to start: engine, social tests. Also running:
-  the full suite (claude/w-cont-suite).
-- Joining: scratchpad/join, merge, tools/lead/regen.sh, tests, one push.
+  each session's first message, each on `claude/w-round2-<unit>`.
+  Reviewed and merged in scratchpad/join2, last tests running, not yet
+  pushed: make, core. Sent back with corrections: rules (a person must be
+  able to release a flagged send; the web app must not import the host).
+  Running: host, core-z, reach, web, service, site-a, site-b, visuals-a,
+  visuals-b, brand, sites, media, connect-b, infra (also splits the
+  `quick` job, which outran its 20 minutes), ledger (rules due 23 and 24
+  December). Still to start: engine, social tests. Also running: the full
+  suite (claude/w-cont-suite).
+- Joining: scratchpad/join2, merge, tools/lead/regen.sh, tests, one push.
 - Pool (4zt, 4zx): w-guides-bind runs on the lead's machine. The social
   side is proven live (lab/w-guides-bind). It now adds the website: every
   step recorded on our two orders must open the guides of its own work,
@@ -41,8 +45,8 @@ possible. State:
   the ideas after w-guides-bind is joined; he reads the words and script
   before any render.
 - The 23 late rules are due on 31 December (4zv).
-- Pull request 67 replaces 66. `quick` waits for the site's search facts;
-  watch the other three on the newest push.
+- Pull request 67 replaces 66. On e0b7e71c2 devices, studio-tests and
+  package-tests pass; `quick` is red for the site's search facts.
 - This file, the lead's notes and the chat record are refreshed every 30
   minutes by two hourly scheduled tasks (minutes 07 and 37). A new
   session must create its own: they wake the old one.
@@ -51,7 +55,7 @@ possible. State:
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T06:38Z (lead)
+Updated: 2026-12-23T07:16Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -103,32 +107,14 @@ People in pictures (his hottest topic, 4zi to 4zm): they must look real,
 skin and face above all; cinematic is fine. The written steps are proved
 on six scenes (alone, a group, laughter, Emirati dress, the same woman
 in other light, a craftsman's hands) on Nano Banana 3, Flux 3.1 and Muse
-Image 2: the lead accepted them at full size (lab/w-real-people/) and
+Image 2, checked by the lead at full size (lab/w-real-people/), and
 the sheets were sent to the owner, who has not answered yet. A film shot
 each on Muse Video 2 and Happy Wan also holds. Muse Image 2 leads for
 people (first in 6 of 6 unlabelled); Nano Banana 3 for larger finals.
 
-Running now, worktree under /home/user on this session's machine; all
-work is on the branch of that name:
-| Branch claude/ | State at 22:55Z | Next step for the lead |
-|---|---|---|
-| w-social-cover (wt-social) | carousel p1: five slides made, photographs | |
-| | accepted; seven mends asked (slides 2 and 3 need | |
-| | scenes, a hard band at the top) | judge, show owner |
-| w-social-film (wt-real) | cinematic p3: eight changes to script and | |
-| | frames, then one page for the owner | script to owner |
-| w-people-fix (wt-peoplefix) | mends the review of the people work: adults | |
-| | only, right person, slides without people | review, join |
-| w-buyer-fix (wt-buyer) | a real client's social order stops for want of | |
-| | buyer facts; comments misread; eleven findings | review, join |
-| w-motion-art (cloud) | film p2: story and sound hold, look refused; | |
-| | remade calm, real materials | three key frames |
-| w-site-lift (wt-site3) | home, Insurance Brokers and the Marketing | |
-| | opening agreed; two Marketing sections left | look at every page |
-| w-profile-2 (wt-lang) | the client profile, one for every service | |
-| | (4zp, 4zq); last tests and live proof | join |
-| w-web-green (wt-debt) | why apps/web browser tests fail; leftovers of | |
-| | the last join | join |
+The units running at that hour are in docs/history/handover-archive.md;
+the social pieces among them are refused, the rest is joined or carried on
+as listed at the top.
 
 Joined: site-inner, chat-record (and tools/lead/, the lead's helpers),
 social-buyer, real-people, join-6
