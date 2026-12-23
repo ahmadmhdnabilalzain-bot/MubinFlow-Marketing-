@@ -353,10 +353,20 @@ a card grid.
 
 ## Second look
 
-2026-12-23. Every sheet of every recording was opened, eight or fewer at a
-time. Sheets opened of made: desktop 192 of 192 sheets (first walk, second
-look, return); phone 27 of 27 sheets; tablet 4 of 4 sheets; hovers at 30 a
-second 4 of 4 sheets.
+2026-12-23. Every kept recording was opened whole, eight or fewer
+sheets at a time (sheet counts from tools/sheets-seen.mjs, the sound
+picture included where one was made).
+
+- First walk, desktop-walk.mp4: 159 of 159 sheets.
+- Second desktop look, study-j-022: 12 of 12 sheets.
+- Return, desktop, r8-038: 21 of 21 sheets.
+- First phone walk, phone-walk.mp4: 23 of 23 sheets.
+- Second phone look, study-j-035: 2 of 2 sheets.
+- Return, phone, r8-051: 2 of 2 sheets.
+- Return, tablet, r8-057: 1 of 1 sheets.
+- Return, tablet, r8-060: 3 of 3 sheets.
+- Hover cut, footer link, 30 a second: 3 of 3 sheets.
+- Hover cut, two boxes, 30 a second: 3 of 3 sheets.
 
 Corrected: the call heading ends "civilization"; its cover is not constant;
 the empty panels hold at all widths; Contact us is a filled pale pill; About

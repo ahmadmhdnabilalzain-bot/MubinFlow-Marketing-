@@ -405,10 +405,19 @@ A cheaper version: a stock mountain photo, gradient cards, four icons.
 
 ## Second look
 
-2026-12-23. Every sheet of every recording was opened, eight or fewer at a
-time. Sheets opened of made: desktop 207 of 207 sheets (first walk, menu,
-second visit, return); phone 50 of 50 sheets; tablet 5 of 5 sheets; hovers
-at 30 a second 6 of 6 sheets.
+2026-12-23. Every kept recording was opened whole, eight or fewer
+sheets at a time (sheet counts from tools/sheets-seen.mjs, the sound
+picture included where one was made).
+
+- First walk, desktop-walk.mp4: 112 of 112 sheets.
+- Menu and Trading, desktop-menu-trading.mp4: 24 of 24 sheets.
+- Second desktop visit, study-j-001: 38 of 38 sheets.
+- First phone walk, study-j-018: 45 of 45 sheets.
+- Return, desktop, r8-001: 33 of 33 sheets.
+- Return, phone, r8-026: 5 of 5 sheets.
+- Return, tablet, r8-034: 5 of 5 sheets.
+- Hover cut, text button, 30 a second: 4 of 4 sheets.
+- Hover cut, menu name, 30 a second: 4 of 4 sheets.
 
 Corrected: the five Fort Energy advantage blocks each have a round plus;
 the Maritime statement lies across the red hull; a change from division to
